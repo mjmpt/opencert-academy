@@ -1,16 +1,37 @@
 ---
 id: netp-l-1.2b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
 lang: es
 title: "Funciones de red: VPN, QoS, NTP, caché y otros servicios"
 summary: "Las aplicaciones y funciones que corren sobre los dispositivos de red o junto a ellos, desde VPN y QoS hasta distribución de contenido y modelado de tráfico."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["virtual private network"]
+  - url: https://www.rfc-editor.org/rfc/rfc2474
+    title: "RFC 2474, Differentiated Services Field (IETF)"
+    checked: 2026-11-23
+    expect: ["differentiated services"]
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: 2026-11-23
+    expect: ["stratum"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Las llamadas de voz se entrecortan hasta que QoS prioriza tiempo real
 Después de pasar a la telefonía IP, los usuarios se quejan de que las llamadas se escuchan entrecortadas a las 10:00, cuando el equipo de finanzas sube copias de seguridad a un proveedor en la nube. El enlace de subida no está caído. Está saturado. El equipo de redes tiene que decidir si compra más ancho de banda o si aplica calidad de servicio. Al mismo tiempo, un trabajador remoto necesita acceso seguro, y los registros de dos switches muestran marcas de tiempo que difieren tres minutos. Los tres problemas pertenecen al mismo objetivo: las funciones que los dispositivos de red ofrecen más allá del simple reenvío.
+:::
 
-## Lo que necesita saber
+## Comparar VPN, QoS, NTP, proxy, caché y CDN
+
 ### Redes privadas virtuales
 
 Una VPN crea una conexión lógica protegida sobre una red no confiable. NIST define una VPN como una red virtual construida sobre redes existentes que proporciona comunicaciones seguras.
@@ -61,7 +82,7 @@ El modelado consiste en retrasar deliberadamente los paquetes para ajustarse a u
 | Geocercas | Permite o bloquea según la geografía o la ubicación |
 | Wake on LAN | Enciende un PC mediante un paquete mágico |
 
-## Cómo funciona en la práctica
+## Ajustar servicios de soporte de red para mayor fiabilidad
 
 **Arreglar la calidad de las llamadas.** El equipo clasifica el tráfico de voz SIP y RTP y lo marca como EF en el switch de acceso, y luego confía en esa marca solo cuando viene de la VLAN de los teléfonos. En el router de borde WAN crean una cola de prioridad para EF y una cola más pequeña para el tráfico de copias de seguridad. Una política simplificada con estilo Cisco se ve así:
 
@@ -109,27 +130,33 @@ Después de esto, el syslog de todos los dispositivos se ordena correctamente en
 | SSL/TLS sin cliente | Navegador con aplicaciones seleccionadas | Portal de contratistas |
 | Siempre activa | El dispositivo se conecta automáticamente | Portátiles administradas |
 
-## Errores comunes
+Documente las colas DSCP extremo a extremo en switches, routers y salidas WAN.
 
+:::predict ¿Por qué fallan Kerberos y la correlación de registros cuando NTP se desvía más de cinco minutos?
+Kerberos rechaza tickets fuera del margen horario y los relojes desfasados impiden reconstruir líneas temporales en el SIEM.
+:::
+
+:::warning Evitar aplicar marcado QoS sin confiarlo extremo a extremo en troncales
 - **Tratar la QoS como ancho de banda adicional.** Solo elija quién espera. Si el enlace está saturado de forma crónica, compre capacidad.
 - **Marcar sin límites de confianza.** Los usuarios pueden marcar sus propios paquetes como EF. Vuelva a marcarlos en el borde.
 - **Usar túnel completo para todo.** Sobrecarga el concentrador VPN y ralentiza las videollamadas. Use túnel dividido cuando la política lo permita.
 - **Ignorar la sincronización horaria.** Kerberos tolera solo un desfase pequeño (cinco minutos por defecto), y la correlación de registros falla si no se cumple.
 - **Confundir los dos TTL.** El TTL de IP cuenta saltos; el TTL de DNS cuenta segundos de caché.
 - **Mezclar modelado y vigilancia.** El modelado retrasa; la vigilancia descarta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir el servicio de red que resuelve cada brecha operativa
 - Relacione un requisito (acceso remoto seguro, prioridad para la voz, registros sincronizados, descarga de contenido estático) con la función correcta.
 - Explique la diferencia entre VPN de sitio a sitio, de cliente a sitio, de túnel completo y de túnel dividido.
 - Describa qué hacen la clasificación, el marcado y el encolamiento de QoS, y qué métricas necesita la voz.
 - Explique el TTL y la jerarquía de estratos de NTP.
 - Identifique la función de NAT, de la duplicación de puertos y de la agregación de enlaces en un escenario.
 
-## Resumen
+Puntos clave:
 
 - Las VPN protegen el tráfico a través de redes no confiables, en forma de sitio a sitio o de cliente a sitio.
 - La QoS clasifica, marca y encola el tráfico para que los flujos sensibles a la latencia salgan primero durante la congestión.
 - El TTL evita los bucles y permite traceroute, mientras que los estratos de NTP distribuyen la hora precisa.
 - Las CDN y las cachés acercan el contenido a los usuarios y reducen la carga sobre el origen.
 - La duplicación de puertos, la agregación de enlaces y NAT son funciones de apoyo comunes que debe reconocer.
+:::

@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.2b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
 lang: pt-br
 title: "Funções de rede: VPN, QoS, NTP, cache e outros serviços"
 summary: "As aplicações e funções que rodam sobre os dispositivos de rede ou ao lado deles, da VPN e do QoS até a entrega de conteúdo e o traffic shaping."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["virtual private network"]
+  - url: https://www.rfc-editor.org/rfc/rfc2474
+    title: "RFC 2474, Differentiated Services Field (IETF)"
+    checked: 2026-11-23
+    expect: ["differentiated services"]
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4 (IETF)"
+    checked: 2026-11-23
+    expect: ["stratum"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Chamadas de voz picotam até que o QoS priorize tempo real
 Depois da migração para telefonia IP, os usuários reclamam que as chamadas ficam picotadas às 10:00, justamente quando a equipe financeira envia os backups para um provedor de nuvem. O uplink não está fora do ar. Ele está cheio. A equipe de rede precisa decidir se compra mais banda ou se aplica quality of service. Ao mesmo tempo, um trabalhador remoto precisa de acesso seguro, e os logs de dois switches mostram timestamps com três minutos de diferença. Os três problemas pertencem ao mesmo objetivo: as funções que os dispositivos de rede oferecem além do encaminhamento simples.
+:::
 
-## O que você precisa saber
+## Comparar VPN, QoS, NTP, proxy, cache e CDN
 
 ### Redes privadas virtuais
 
@@ -63,7 +82,7 @@ O shaping é atrasar pacotes de propósito para ajustá-los a uma taxa contratad
 | Geofencing | Permite ou bloqueia conforme a geografia ou a localização |
 | Wake on LAN | Liga um PC por um magic packet |
 
-## Como funciona na prática
+## Ajustar serviços de apoio de rede para maior confiabilidade
 
 **Corrigindo a qualidade das chamadas.** A equipe classifica o tráfego de voz SIP e RTP e o marca como EF no switch de acesso, e confia nessa marcação somente vinda da VLAN dos telefones. No roteador de borda da WAN, eles criam uma fila de prioridade para o EF e uma fila menor para o tráfego de backup. Uma política simplificada no estilo Cisco fica assim:
 
@@ -111,27 +130,33 @@ Depois disso, o syslog de todos os dispositivos é ordenado corretamente no SIEM
 | SSL/TLS sem cliente | Navegador com aplicações selecionadas | Portal de terceirizados |
 | Sempre ativa | O dispositivo se conecta automaticamente | Notebooks gerenciados |
 
-## Armadilhas comuns
+Documente filas DSCP de ponta a ponta entre switches, roteadores e conexões WAN.
 
+:::predict Por que a autenticação Kerberos e a correlação de logs falham quando o NTP desvia mais de cinco minutos?
+O Kerberos rejeita tickets fora da janela de horário e relógios desalinhados quebram a linha do tempo no SIEM.
+:::
+
+:::warning Evitar aplicar marcação QoS sem confiança ponta a ponta nos trunks
 - **Tratar o QoS como banda extra.** Ele só escolhe quem espera. Se o enlace está cronicamente cheio, compre capacidade.
 - **Marcar sem limites de confiança.** Usuários podem marcar os próprios pacotes como EF. Refaça a marcação na borda.
 - **Usar túnel completo para tudo.** Isso sobrecarrega o concentrador VPN e atrasa as chamadas de vídeo. Use túnel dividido onde a política permitir.
 - **Ignorar a sincronização de horário.** O Kerberos tolera só uma pequena diferença de relógio (cinco minutos por padrão), e a correlação de logs falha sem sincronização.
 - **Confundir os dois TTLs.** O TTL do IP conta saltos; o TTL do DNS conta segundos de cache.
 - **Trocar shaping por policing.** O shaping atrasa; o policing descarta.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher o serviço de rede que resolve cada lacuna operacional
 - Associar um requisito (acesso remoto seguro, prioridade para voz, logs sincronizados, descarregar conteúdo estático) à função correta.
 - Explicar a diferença entre VPN site a site, cliente para site, túnel completo e túnel dividido.
 - Descrever o que fazem a classificação, a marcação e o enfileiramento do QoS, e quais métricas a voz exige.
 - Explicar o TTL e a hierarquia de strata do NTP.
 - Identificar a função de NAT, espelhamento de porta e agregação de links em um cenário.
 
-## Resumo
+Pontos principais:
 
 - VPNs protegem o tráfego sobre redes não confiáveis, na forma site a site ou cliente para site.
 - O QoS classifica, marca e enfileira o tráfego para que os fluxos sensíveis à latência sejam atendidos primeiro durante o congestionamento.
 - O TTL impede loops e permite o traceroute, enquanto os strata do NTP distribuem a hora correta.
 - CDNs e caches colocam o conteúdo perto dos usuários e reduzem a carga sobre a origem.
 - Espelhamento de porta, agregação de links e NAT são funções de apoio comuns que você deve reconhecer.
+:::

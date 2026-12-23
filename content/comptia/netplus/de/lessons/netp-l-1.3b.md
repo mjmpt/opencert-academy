@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.3b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
 lang: de
 title: "Cloud-Konnektivität: VPN, Direktverbindungen und Gateways"
 summary: "Wie eine Organisation ihr Cloud-Netzwerk erreicht, über VPN, dedizierte Leitungen, Private Endpoints und die jeweiligen Vor- und Nachteile."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipsec"]
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["virtual private network"]
+  - url: https://www.rfc-editor.org/rfc/rfc4364
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-11-23
+    expect: ["vpn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Latenzspitzen im Internet-VPN führen zur Prüfung dedizierter Links
 Der Webshop des Einzelhändlers funktioniert, doch der Checkout-Verkehr zur lokalen Datenbank läuft über ein IPsec-VPN durch das öffentliche Internet. Während einer Verkaufsaktion bricht der Tunnel zweimal ab, die Latenz springt von 20 ms auf 140 ms und Bestellungen laufen in ein Timeout. Der CIO fragt, ob eine "Direktverbindung" besser wäre und was sie kostet. Der Techniker muss die verfügbaren Konnektivitätsoptionen vergleichen und eine Lösung einschließlich eines ausfallsicheren Designs empfehlen.
+:::
 
-## Was Sie wissen müssen
+## Site-to-Site-VPN, direkte Privatleitungen und Cloud-Gateways vergleichen
 
 ### Option 1: Internet-VPN
 
@@ -51,7 +71,7 @@ Externe Benutzer greifen oft direkt über das Internet auf SaaS-Dienste zu, wesh
 
 Statische Routen genügen für jeweils ein Subnetz pro Richtung. Dynamisches Routing mit BGP (RFC 4271) kündigt Präfixe automatisch an und erlaubt es Ihnen, einen Pfad zu bevorzugen. Typisches Design: die primäre dedizierte Leitung mit höherer BGP-Präferenz (Local Preference) und ein VPN als Backup. Denken Sie an die **MTU**: Ein IPsec-Tunnel verringert sie, und eine Begrenzung der Maximum Segment Size (MSS Clamping) auf etwa 1350 bis 1400 Byte verhindert hängende Verbindungen.
 
-## So funktioniert es in der Praxis
+## Kosten, Verschlüsselung und planbare WAN-Bandbreite abwägen
 
 Der Architekt schlägt eine dedizierte Leitung als Primärpfad und das bestehende VPN als Backup vor:
 
@@ -98,27 +118,33 @@ $ iperf3 -c 192.168.5.20 -t 10
 
 Eine hohe Anzahl an Retransmissions (`Retr`) auf einem VPN-Pfad deutet auf Paketverlust oder ein MTU-Missverhältnis hin und liefert ein klares Argument für eine bessere Anbindung.
 
-## Häufige Fehler
+Prüfen Sie vor dem Umstieg BGP-ASNs, redundante Cross-Connects an getrennten Carrier-Standorten und Failover-Timer.
 
+:::predict Warum betreiben Teams trotz dedizierter Cloud-Direktverbindung oft weiterhin IPsec?
+Eine Direktverbindung meidet das öffentliche Internet und stabilisiert die Latenz, IPsec sorgt zusätzlich für Ende-zu-Ende-Verschlüsselung.
+:::
+
+:::warning Nicht auf eine einzelne Cloud-Leitung ohne Failover-Routing setzen
 - **Annehmen, eine dedizierte Leitung sei verschlüsselt.** Privat bedeutet nicht verschlüsselt.
 - **Eine einzige Leitung, ein einziger Anbieter.** Ein Bagger oder ein Carrier-Ausfall unterbricht sie. Planen Sie einen zweiten Pfad ein.
 - **Erwarten, dass VPC-Peering transitiv ist.** Nutzen Sie ein Transit Gateway, sobald viele Netzwerke miteinander kommunizieren müssen.
 - **MTU und MSS vergessen.** Tunnel-Overhead lässt große Übertragungen hängen bleiben.
 - **Überlappende Präfixe.** BGP kann zwei Standorte mit demselben Subnetz nicht reparieren.
 - **SaaS-Verkehr zurück durch die Zentrale leiten.** Microsoft 365 oder ähnliche Dienste über das Rechenzentrum zu schicken erhöht die Latenz ohne Nutzen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Cloud-Konnektivität nach SLA, Durchsatz und Sicherheit wählen
 - Wählen Sie anhand von Anforderungen (Kosten, Latenz, Bereitstellungsdauer, Vertraulichkeit) zwischen VPN, Direktverbindung, Peering und Private Endpoints.
 - Erklären Sie, dass dedizierte Verbindungen zwar privat sind, bei Bedarf aber zusätzlich verschlüsselt werden müssen.
 - Nennen Sie den Zweck eines Transit Gateways und den nicht transitiven Charakter von Peering.
 - Beschreiben Sie Site-to-Site- im Vergleich zu Client-VPN in einem Cloud-Szenario.
 - Nutzen Sie einen Primär- und einen Backup-Pfad mit dynamischem Routing.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Internet-VPNs sind schnell eingerichtet und verschlüsselt, teilen aber die Unberechenbarkeit des Internets.
 - Dedizierte Leitungen liefern stabile Leistung und benötigen bei Bedarf eine separate Verschlüsselung.
 - Private Endpoints halten Dienstverkehr aus dem öffentlichen Internet heraus, und Transit Gateways vereinfachen Hub-and-Spoke-Designs.
 - Mit BGP-Präferenzen lässt sich eine Leitung als Primärpfad und ein VPN als Backup betreiben.
 - Planen Sie eindeutige Adressbereiche, MTU und Redundanz, bevor Sie die Leitung bestellen.
+:::

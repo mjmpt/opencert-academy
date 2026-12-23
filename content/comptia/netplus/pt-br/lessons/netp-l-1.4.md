@@ -1,17 +1,40 @@
 ---
 id: netp-l-1.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
 lang: pt-br
 title: "Portas e protocolos comuns"
 summary: "Os números de porta e os protocolos de transporte dos serviços que todo técnico de rede precisa conhecer, e como encontrá-los em um sistema em operação."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9110
+    title: "RFC 9110, HTTP Semantics (IETF)"
+    checked: 2026-12-23
+    expect: ["method"]
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, SSH Transport Layer Protocol (IETF)"
+    checked: 2026-12-23
+    expect: ["transport"]
+  - url: https://www.rfc-editor.org/rfc/rfc5321
+    title: "RFC 5321, Simple Mail Transfer Protocol (IETF)"
+    checked: 2026-12-23
+    expect: ["smtp"]
+  - url: https://www.rfc-editor.org/rfc/rfc6335
+    title: "RFC 6335, Service Name and Port Number Procedures (IETF)"
+    checked: 2026-12-23
+    expect: ["Service Name and Port Number Procedures"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Auditoria de firewall aponta portas administrativas sem criptografia na borda
 Uma nova política de firewall está sendo escrita para um pequeno data center. A equipe de segurança entrega ao técnico de rede uma lista de aplicações: um portal web, um depósito SFTP para fornecedores, um relay de e-mail, um sistema de monitoramento, um serviço de diretório e um banco de dados. Para cada item, o firewall precisa de um protocolo (TCP ou UDP) e de uma porta. Um número errado ou quebra a aplicação ou abre uma brecha. O técnico precisa conhecer as portas comuns de cabeça e confirmar as desconhecidas em um sistema real.
+:::
 
-## O que você precisa saber
+## Dominar portas TCP/UDP essenciais e riscos de texto claro
 
 ### Como as portas funcionam
 
@@ -74,20 +97,107 @@ Nem todo protocolo usa portas. Protocolos de Camada 3 são identificados pelo n�
 
 Você pode perguntar ao sistema operacional o que está escutando. No Windows, use `netstat -ano`; no Linux, `ss -tuln`.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-1-4-port-policy",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "Endurecimento de portas no firewall de borda (first-match)",
+  "prompt": "Configure as regras para permitir TCP 443 (HTTPS) e TCP 22 (SSH de admin_net), bloqueando Telnet (TCP 23) e HTTP (TCP 80).",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "rules": [
+    {
+      "id": "deny-telnet",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": false
+    },
+    {
+      "id": "allow-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "enabled": true
+    },
+    {
+      "id": "allow-ssh-admin",
+      "effect": "ALLOW",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-old",
+      "effect": "ALLOW",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "deny-all",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "*",
+      "resource": "*",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Cliente da internet acessa portal via TCP 443",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "expect": "ALLOW",
+      "explain": "Tráfego HTTPS corresponde a allow-https."
+    },
+    {
+      "label": "Sub-rede admin conecta ao bastion via SSH (TCP 22)",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "expect": "ALLOW",
+      "explain": "SSH criptografado de admin_net corresponde a allow-ssh-admin."
+    },
+    {
+      "label": "Cliente da internet tenta Telnet na TCP 23",
+      "subject": "internet",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "expect": "DENY",
+      "explain": "Ative deny-telnet acima de allow-telnet-old (first-match)."
+    },
+    {
+      "label": "Cliente da internet tenta HTTP na TCP 80",
+      "subject": "internet",
+      "action": "tcp:80",
+      "resource": "edge/portal",
+      "expect": "DENY",
+      "explain": "O deny-all implícito bloqueia TCP 80 não autorizado."
+    }
+  ]
+}
+```
 
-Monte a tabela de regras de firewall para a lista entregue pela equipe de segurança.
+## Proteja serviços substituindo protocolos inseguros
 
-| Aplicação | Permitir de | Para | Protocolo/porta |
+Build the firewall rule table for the list the security team supplied.
+
+| Application | Allow from | To | Protocol/port |
 |---|---|---|---|
-| Portal web | Internet | Servidores web | TCP 443 |
-| SFTP de fornecedores | IPs dos fornecedores | Servidor SFTP | TCP 22 |
-| Relay de e-mail | Internet | Gateway de e-mail | TCP 25 |
-| Monitoramento | Servidor de monitoramento | Todos os dispositivos | UDP 161 (SNMP), ICMP |
-| Diretório | Servidores | Controladores de domínio | TCP/UDP 389, TCP 636 |
-| Banco de dados | Servidores de aplicação | Servidor de banco | TCP 1433 |
+| Web portal | Internet | web servers | TCP 443 |
+| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
+| Mail relay | Internet | mail gateway | TCP 25 |
+| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
+| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
+| Database | App servers | DB server | TCP 1433 |
 
-Depois, verifique em que portas cada servidor realmente escuta. Em um servidor web Windows:
+Then verify what each server actually listens on. On a Windows web server:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -96,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-As portas 3389 e 445 estão abertas em todas as interfaces. Nenhuma das duas está na lista deste servidor, então devem ser restringidas ou fechadas. No Linux:
+Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
 
 ```
 $ ss -tuln
@@ -106,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-Para testar a alcançabilidade a partir de outra máquina, sem um cliente da aplicação:
+To test reachability from another machine without an application client:
 
 ```
 $ nc -zv 10.30.4.20 1433
@@ -118,27 +228,35 @@ UDP é mais difícil de testar, porque não há handshake. Uma porta silenciosa 
 
 Os nomes padrão no Windows e no Linux associam números a serviços no arquivo `services` (`C:\Windows\System32\drivers\etc\services` ou `/etc/services`), por isso as ferramentas mostram `ms-sql-s` em vez de `1433`.
 
-## Armadilhas comuns
+Confira sempre protocolo e direção em chamados de firewall: liberar só TCP 53 quebra consultas DNS UDP 53.
 
+Confira também as regras de origem e destino e confirme qual serviço está realmente ativo antes de aprovar a mudança. Para a alteração do gateway de borda, registre no chamado o responsável pela aplicação, a faixa de origem, o host de destino, o protocolo, a porta, a justificativa e a data de expiração ou revisão. O portal HTTPS deve aceitar TCP 443 da Internet até a camada web. SSH na TCP 22 deve ser permitido somente da sub-rede administrativa ao bastion. Telnet na TCP 23 e HTTP sem TLS na TCP 80 continuam bloqueados. Não copie uma porta só porque um serviço aparece com aquele nome numa consulta: uma porta registrada não comprova qual aplicação está ouvindo nela. Na janela de manutenção, teste o portal por HTTPS, confirme que uma pessoa administradora autorizada alcança o bastion por SSH e verifique que uma origem não administrativa não consegue acessar o serviço SSH. Confira novamente os listeners no host e os logs do firewall para confirmar os resultados esperados de permissão e bloqueio. Se TCP 3389 ou 445 aparecer no servidor voltado à Internet sem uma função documentada, restrinja a porta pela mudança aprovada em vez de presumir que ela é inofensiva. Uma conexão TCP bem-sucedida só prova que um listener respondeu; não comprova que a aplicação autentica corretamente ou é segura. Atualize o inventário e anexe ao chamado as evidências das regras antes e depois da alteração.
+
+:::predict Qual porta TCP transporta SFTP e como ele difere do FTPS?
+O SFTP usa SSH na porta TCP 22, enquanto o FTPS adiciona TLS sobre o FTP clássico (TCP 21).
+:::
+
+:::warning Evitar confundir consultas DNS via UDP com transferências de zona via TCP
 - **Misturar portas seguras e de texto claro.** 143 e 993, 110 e 995, 389 e 636, 80 e 443 diferem na criptografia.
 - **Esquecer que o DNS também usa TCP.** Bloquear TCP 53 quebra respostas grandes e transferências de zona.
 - **Abrir portas "por precaução".** Cada porta aberta é superfície de ataque. Permita apenas o que a aplicação precisa.
 - **Memorizar só os nomes.** A prova dá um número e pede o serviço, ou o contrário.
 - **Presumir que a porta comprova o serviço.** Qualquer coisa pode rodar em qualquer porta. Uma captura de pacotes ou um banner mostra o protocolo real.
 - **Esquecer os números de protocolo.** ESP e GRE não têm portas. Filtrar "porta 50" não faz sentido.
+:::
 
-## Foco do exame
-
+:::exam-lens Mapear números de porta e protocolos de transporte com precisão
 - Associar um serviço à sua porta e ao protocolo de transporte, incluindo a variante segura.
 - Escolher TCP ou UDP para uma aplicação com base na necessidade de confiabilidade.
 - Reconhecer números de protocolo como ESP, AH, GRE e ICMP.
 - Escrever ou interpretar uma regra simples de permissão para um serviço descrito.
 - Usar netstat ou ss para determinar o que está escutando.
 
-## Resumo
+Pontos principais:
 
 - As portas de 0 a 1023 são well-known, e os clientes usam portas efêmeras altas.
 - Saiba SSH 22, DNS 53, DHCP 67 e 68, HTTP 80, HTTPS 443, SMB 445, RDP 3389, SNMP 161, NTP 123 e syslog 514.
 - O TCP oferece entrega confiável e ordenada; o UDP oferece baixo overhead.
 - Protocolos seguros geralmente usam uma porta diferente da sua versão em texto claro.
 - Protocolos de Camada 3, como ICMP, ESP, AH e GRE, usam números de protocolo em vez de portas.
+:::

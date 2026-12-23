@@ -10,28 +10,31 @@ origin: ai-draft
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc9110
     title: "RFC 9110, HTTP Semantics (IETF)"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["method"]
   - url: https://www.rfc-editor.org/rfc/rfc4253
     title: "RFC 4253, SSH Transport Layer Protocol (IETF)"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["transport"]
   - url: https://www.rfc-editor.org/rfc/rfc5321
     title: "RFC 5321, Simple Mail Transfer Protocol (IETF)"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["smtp"]
+  - url: https://www.rfc-editor.org/rfc/rfc6335
+    title: "RFC 6335, Service Name and Port Number Procedures (IETF)"
+    checked: 2026-12-23
+    expect: ["Service Name and Port Number Procedures"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Firewall audit flags unencrypted administrative ports on edge gateway
 A new firewall policy is being written for a small data center. The security team gives the network technician a list of applications: a web portal, an SFTP drop for suppliers, mail relay, a monitoring system, a directory service and a database. For every line the firewall needs a protocol (TCP or UDP) and a port. A wrong number either breaks the application or opens a hole. The technician has to know the common ports from memory and confirm the unfamiliar ones on a live system.
+:::
 
-## What you need to know
+## Memorize core TCP and UDP ports and plaintext risks
 
 ### How ports work
 
@@ -94,7 +97,94 @@ Not every protocol uses ports. Layer 3 protocols are identified by the protocol 
 
 You can ask the operating system what is listening. On Windows use `netstat -ano` and on Linux `ss -tuln`.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-1-4-port-policy",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "Edge firewall port hardening (first-match)",
+  "prompt": "Configure rules so TCP 443 (HTTPS) and TCP 22 (SSH from admin subnet) are allowed, while plaintext Telnet (TCP 23) and HTTP (TCP 80) are denied.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "rules": [
+    {
+      "id": "deny-telnet",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": false
+    },
+    {
+      "id": "allow-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "enabled": true
+    },
+    {
+      "id": "allow-ssh-admin",
+      "effect": "ALLOW",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-old",
+      "effect": "ALLOW",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "deny-all",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "*",
+      "resource": "*",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Internet client accesses portal over TCP 443",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "expect": "ALLOW",
+      "explain": "HTTPS traffic matches allow-https."
+    },
+    {
+      "label": "Admin subnet connects to bastion over SSH (TCP 22)",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "expect": "ALLOW",
+      "explain": "Encrypted SSH from admin_net matches allow-ssh-admin."
+    },
+    {
+      "label": "Internet client attempts Telnet on TCP 23",
+      "subject": "internet",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "expect": "DENY",
+      "explain": "Enable deny-telnet above allow-telnet-old (first-match) to drop plaintext Telnet."
+    },
+    {
+      "label": "Internet client attempts HTTP on TCP 80",
+      "subject": "internet",
+      "action": "tcp:80",
+      "resource": "edge/portal",
+      "expect": "DENY",
+      "explain": "Implicit deny-all at the bottom blocks unapproved TCP 80."
+    }
+  ]
+}
+```
+
+## Harden services by replacing insecure protocols
 
 Build the firewall rule table for the list the security team supplied.
 
@@ -138,27 +228,37 @@ UDP is harder to test because there is no handshake. A silent port may be open o
 
 The default names on Windows and Linux map numbers to services in the `services` file (`C:\Windows\System32\drivers\etc\services` or `/etc/services`), which is why tools print `ms-sql-s` instead of `1433`.
 
-## Common pitfalls
+Always verify both protocol and direction in firewall change tickets: allowing TCP 53 alone breaks normal UDP 53 DNS lookups, while leaving TCP 23 open exposes credentials in cleartext.
 
+### Validate a port change before closing the ticket
+
+For the edge gateway change, record the application owner, source range, destination host, transport protocol, port, reason, and expiry or review date. The requested HTTPS portal rule is TCP 443 from the internet to the web tier. SSH is TCP 22 only from the administration subnet to the bastion. Telnet TCP 23 and plain HTTP TCP 80 remain denied. Do not copy a port from a service-name lookup without checking the actual application and direction: a registered port does not prove which service is running there. On a maintenance window, confirm the portal over HTTPS, confirm that an authorized admin can reach the bastion over SSH, and verify a non-admin source cannot reach the SSH service. Recheck the relevant listeners on the host and inspect firewall logs for the expected allow and deny decisions. If TCP 3389 or 445 appears on the public-facing host without a documented role, restrict it through the approved change instead of assuming it is harmless. A successful TCP connection proves only that a listener answered, not that the application is correctly authenticated or safe. Update the inventory and attach the before-and-after rule evidence to the ticket.
+
+:::predict Which TCP port carries SFTP file transfers, and how does it differ from FTPS?
+SFTP runs over SSH on TCP 22, whereas FTPS adds TLS encryption on top of classic FTP (TCP 21 control).
+:::
+
+:::warning Avoid confusing UDP DNS queries with TCP DNS zone transfers
 - **Mixing the secure and clear text ports.** 143 versus 993, 110 versus 995, 389 versus 636, and 80 versus 443 differ in encryption.
 - **Forgetting that DNS uses TCP too.** Blocking TCP 53 breaks large responses and zone transfers.
 - **Opening ports "just in case".** Every open port is attack surface. Allow only what the application needs.
 - **Memorising only names.** The exam gives a number and asks for the service, or the reverse.
 - **Assuming the port proves the service.** Anything can run on any port. A packet capture or banner shows the real protocol.
 - **Forgetting protocol numbers.** ESP and GRE have no ports. Filtering "port 50" makes no sense.
+:::
 
-## Exam focus
-
+:::exam-lens Map well-known port numbers and transport protocols accurately
 - Match a service to its port and transport protocol, including the secure variant.
 - Choose TCP or UDP for an application based on its need for reliability.
 - Recognize protocol numbers such as ESP, AH, GRE and ICMP.
 - Write or interpret a simple allow rule for a described service.
 - Use netstat or ss to determine what is listening.
 
-## Summary
+Key takeaways:
 
 - Ports 0 to 1023 are well known, and clients use high ephemeral ports.
 - Know SSH 22, DNS 53, DHCP 67 and 68, HTTP 80, HTTPS 443, SMB 445, RDP 3389, SNMP 161, NTP 123 and syslog 514.
 - TCP gives reliable ordered delivery, UDP gives low overhead.
 - Secure protocols often use a different port from their clear text twin.
 - Layer 3 protocols such as ICMP, ESP, AH and GRE use protocol numbers instead of ports.
+:::

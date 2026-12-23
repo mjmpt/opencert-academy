@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief New 10G uplink fails to link because of mismatched SFP optics
 A technician is asked to terminate 24 cables in a wiring closet and to order optics for a new switch. The patch panel is labelled T568B, the existing wall jacks are wired T568A, and the purchase list says "SFP, SFP+, QSFP, LC, SC, MPO". The technician must know which standard to follow, how a straight-through cable differs from a crossover, and which connector and transceiver belong to which link. A wrong choice does not cause a fire, but it can cost a day of troubleshooting.
+:::
 
-## What you need to know
+## Identify copper connectors, fiber ferrules, and SFP transceivers
 
 ### Copper connectors
 
@@ -100,7 +99,7 @@ The **TIA/EIA-568** standards define the order of the eight wires in an 8P8C plu
 - **Demarcation point (demarc)**: where the provider's responsibility ends and the customer's begins.
 - **MDF** (main distribution frame) and **IDF** (intermediate distribution frame): the main and secondary wiring rooms.
 
-## How it works in practice
+## Follow T568A and T568B termination standards consistently
 
 **Terminating one run.** Follow the single standard used throughout the building (T568B here), because mixing standards on one run gives a split pair with high crosstalk.
 
@@ -144,27 +143,33 @@ Te1/1/1   uplink   connected   trunk full    10G    10GBase-SR
 | 40G or 100G parallel fiber | MPO/MTP |
 | Remove back reflection in PON or CATV | APC (green) |
 
-## Common pitfalls
+Keep spare matched SFP/SFP+ optics labeled by wavelength, reach, and fiber type (LC/UPC vs SC/APC) inside every MDF and IDF so nighttime hardware swaps do not stall on optical mismatches.
 
+:::predict Why must you match identical wavelengths and fiber types on both ends of an SFP link?
+A single-mode 1310 nm optic cannot interoperate reliably with a multimode 850 nm optic or mismatched core diameter, causing link down or excessive bit errors.
+:::
+
+:::warning Avoid mixing T568A on one jack and T568B on the patch panel unintentionally
 - **Mixing T568A and T568B on one cable.** The result is a crossover and, if inside a wall, a mismatch to the panel.
 - **Untwisting too much.** It increases crosstalk. Keep twists up to the connector.
 - **Using unsupported third-party modules.** Some switches reject unknown optics. Check vendor compatibility.
 - **Mating APC to UPC connectors.** Damage and heavy loss.
 - **Not cleaning fiber ends.** A speck of dust causes loss. Inspect and clean before every mate.
 - **Assuming SFP+ fits SFP cages in both directions.** An SFP+ module in a 1 Gbps-only SFP cage will not link at 10G.
+:::
 
-## Exam focus
-
+:::exam-lens Recognize connectors, optical transceivers, and wiring pinouts
 - Identify connectors by picture or description (LC, SC, ST, MPO, RJ11, 8P8C, F-type, BNC).
 - Match transceiver form factors to speeds.
 - Apply T568A and T568B, straight-through and crossover correctly.
 - Read an Ethernet standard name (for example 10GBASE-LR) and infer speed and medium.
 - Name termination hardware and tools (punch-down, patch panel, demarc).
 
-## Summary
+Key takeaways:
 
 - 8P8C Ethernet plugs follow T568A or T568B, with matching ends giving a straight-through cable.
 - LC and SC are the common duplex fiber connectors, and MPO carries many fibers for 40G and 100G.
 - SFP is 1G, SFP+ is 10G, SFP28 is 25G, QSFP+ is 40G and QSFP28 is 100G.
 - Ethernet names such as 10GBASE-SR encode speed, signalling and medium.
 - Terminate with one standard, label both ends and test with a cable tester.
+:::

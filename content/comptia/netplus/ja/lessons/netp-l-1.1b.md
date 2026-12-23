@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.1b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: ja
 title: "TCP/IP モデル、カプセル化、および通信フォーマット"
 summary: "スタックを下る際にデータがどのように包まれるか、TCP/IP モデルが OSI とどう対応するか、そしてキャプチャしたフレームのヘッダーに何が含まれるかを解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["fragment"]
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["datagram"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief パケットキャプチャでMTUフラグメンテーションとRSTフラグが判明
 セキュリティエンジニアがジュニア技術者に対し、「ポート 445」をブロックするファイアウォールルールが、技術者には「単なる IP」に見えていた通信にも影響している理由を尋ねました。技術者がパケットキャプチャを開くと、Ethernet フレームの中に IPv4 パケットが入り、その中に TCP セグメントが入り、さらにその中に SMB メッセージが入っているのが確認できました。ファイアウォールの挙動を説明するには、外側から内側へと入れ子構造を読み解く必要があります。このレッスンでは、その入れ子構造がどのように作られるか、そして TCP/IP モデルが OSI の 7 層とどう関係するかを学びます。
+:::
 
-## 押さえておくべきこと
+## 4層のTCP/IPスタックに沿ってカプセル化を追う
 
 ### TCP/IP モデル
 
@@ -67,9 +87,72 @@ TCP/IP は OSI が完成する前に設計されたものであり、現在の�
 
 TCP は SYN、SYN-ACK、ACK で接続を開始します。クライアントは初期シーケンス番号を添えて SYN を送信します。サーバーは SYN-ACK を返します。クライアントが ACK を送るとデータをやり取りできるようになります。接続の終了は双方向から FIN と ACK を送り合い、RST は接続を即座にリセットします。UDP にはハンドシェイクがありません。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "netp-l-1-1b-tcp-handshake",
+  "mode": "flow",
+  "platform": "TCP/IPトランスポート層",
+  "title": "データ転送前のTCP 3ウェイハンドシェイク",
+  "caption": "シーケンス番号を同期して信頼性ある順序保証通信を開始します。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づく図解です。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "nodes": [
+    {
+      "id": "syn",
+      "label": "1. SYN",
+      "sub": "クライアント -> サーバー"
+    },
+    {
+      "id": "synack",
+      "label": "2. SYN-ACK",
+      "sub": "サーバー -> クライアント"
+    },
+    {
+      "id": "ack",
+      "label": "3. ACK",
+      "sub": "クライアント -> サーバー"
+    },
+    {
+      "id": "est",
+      "label": "ESTABLISHED",
+      "sub": "データ通信開始"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. SYN送信",
+      "note": "クライアントが接続要求と初期シーケンス番号(ISN)を送信します。",
+      "activeNodes": [
+        "syn"
+      ]
+    },
+    {
+      "label": "2. SYN-ACK応答",
+      "note": "サーバーがISN+1を確認し自身のISNを返します。",
+      "activeNodes": [
+        "synack"
+      ]
+    },
+    {
+      "label": "3. ACK送信",
+      "note": "クライアントがサーバーISN+1を確認し確立完了です。",
+      "activeNodes": [
+        "ack"
+      ]
+    },
+    {
+      "label": "4. ESTABLISHED",
+      "note": "双方向でバイト数、ウィンドウ、再送を管理します。",
+      "activeNodes": [
+        "est"
+      ]
+    }
+  ]
+}
+```
 
-クライアントが Web ページを開く際の簡略化したキャプチャを、`tcpdump` などのツールの出力形式で示します。
+## Inspect headers, flags, and MTU boundaries on the wire
+
+Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -77,11 +160,11 @@ TCP は SYN、SYN-ACK、ACK で接続を開始します。クライアントは�
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-読み方は次のとおりです。クライアントはエフェメラル送信元ポート (51514) とウェルノウン宛先ポート 443 を使用しています。`[S]` は SYN、`[S.]` は SYN-ACK、`[.]` は ACK です。クライアントの ACK 番号はサーバーのシーケンス番号に 1 を足した値になっています。
+Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
 
-Windows ホストでカプセル化を確認するには `pktmon` を使うか、Wireshark でパケットツリーを展開します。Frame、Ethernet II、Internet Protocol Version 4、Transmission Control Protocol、そしてアプリケーションプロトコルの順に、カプセル化とまったく同じ順序で表示されます。
+To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
 
-経路上の MTU を確認するには、フラグメンテーション禁止の ping を使用します。Windows ではペイロードが MTU より 28 バイト (IP 20 バイト + ICMP 8 バイト) 小さくなります。
+To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
 
 ```
 C:\> ping -f -l 1472 www.example.com
@@ -102,27 +185,33 @@ Packet needs to be fragmented but DF set.
 | セッション層とプレゼンテーション層 | 独立したレイヤー | アプリケーション層に含まれる |
 | 用途 | 教育、レイヤーの命名 | 実際のプロトコルスイート |
 
-## よくある落とし穴
+VPNトンネルで断続的な遅延が出た場合は、Don't FragmentビットとICMP Packet Too Bigを確認してください。
 
+:::predict TCPの3ウェイハンドシェイクで、2番目のパケットとしてサーバーからクライアントへ返るフラグは何ですか。
+サーバーはSYNとACKを立てたSYN-ACKを返し、クライアントのシーケンス番号+1を確認しつつ自身の初期シーケンス番号を送ります。
+:::
+
+:::warning TCPの信頼性とUDPの低オーバーヘッドを混同しない
 - **宛先 MAC アドレスが宛先ホストのものと一致すると思い込むこと。** リモートホスト宛ての場合、フレームの宛先 MAC はゲートウェイのものです。
 - **ヘッダーのオーバーヘッドを忘れること。** 1500 バイトの MTU の場合、20 バイトずつのヘッダーを差し引くと IP ペイロードは 1480 バイト、TCP データは 1460 バイトになります。VPN やトンネルヘッダーがあるとさらに小さくなります。
 - **すべてのデータ単位をパケットと呼ぶこと。** 試験では具体的に「セグメント」「フレーム」「データグラム」を問われることがあります。
 - **UDP は実用に耐えないと思い込むこと。** DNS、DHCP、音声、NTP、ストリーミングは UDP に依存しています。高速であり、欠損はアプリケーション側で処理します。
 - **ACK 番号を「最後に受信したバイト」と読み違えること。** ACK 番号は受信側が「次に期待しているバイト番号」です。
 - **すべての場所で ICMP を遮断すること。** 「フラグメンテーションが必要 (fragmentation needed)」という ICMP メッセージをブロックすると、パス MTU 探索が機能せず通信がハングします。
+:::
 
-## 試験のポイント
-
+:::exam-lens カプセル化、ヘッダー項目、ハンドシェイク状態を追跡する
 - OSI の各レイヤーを TCP/IP の 4 層に対応付けられるようにする。
 - カプセル化を説明し、各段階の PDU の名称を答えられるようにする。
 - どのヘッダーフィールドが MAC、IP、ポート情報を保持し、どれがホップごとに変化するかを特定する。
 - TCP の 3 ウェイハンドシェイクと UDP との違いを説明する。
 - 症状から MTU の問題を特定できるようにする。
 
-## まとめ
+主なポイント:
 
 - TCP/IP はアプリケーション、トランスポート、インターネット、リンクの 4 層を持ち、OSI の 7 層を統合しています。
 - データは送信時にセグメント、パケット、フレーム、ビットの順に包まれ、受信時に逆順で展開されます。
 - MAC アドレスはルーターのホップごとに書き換えられますが、IP アドレスはエンドツーエンドで変わりません。
 - Ethernet の標準 MTU は 1500 バイトであり、トンネルや VPN を使うと利用可能なサイズが小さくなります。
 - TCP は SYN、SYN-ACK、ACK で接続を開始し、UDP はハンドシェイクがなくヘッダーもわずか 8 バイトです。
+:::

@@ -1,16 +1,37 @@
 ---
 id: netp-l-1.1b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: es
 title: "Modelo TCP/IP, encapsulamiento y formato en el cable"
 summary: "Cómo se envuelven los datos al bajar por la pila, cómo se corresponde el modelo TCP/IP con OSI y qué contienen los encabezados de una trama capturada."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["fragment"]
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768, User Datagram Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["datagram"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["handshake"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Una captura revela fragmentación MTU y banderas de reinicio
 Un ingeniero de seguridad le pregunta a un técnico junior por qué una regla de firewall que bloquea el "puerto 445" también parece afectar el tráfico que el técnico creía que era "solo IP". El técnico abre una captura de paquetes y ve una trama Ethernet que contiene un paquete IPv4, que contiene un segmento TCP, que contiene un mensaje SMB. Para explicar el comportamiento del firewall, el técnico tiene que leer el anidamiento de afuera hacia adentro. Esta lección muestra cómo se construye ese anidamiento y cómo se relaciona el modelo TCP/IP con las siete capas de OSI.
+:::
 
-## Lo que necesita saber
+## Seguir la encapsulación en la pila TCP/IP de cuatro capas
+
 ### El modelo TCP/IP
 
 TCP/IP se diseñó antes de que OSI estuviera terminado, y es lo que usa Internet. Suele mostrarse con cuatro capas (algunos libros dividen la inferior para tener cinco).
@@ -66,9 +87,72 @@ Si un paquete es más grande que la MTU del enlace, IPv4 puede fragmentarlo (RFC
 
 TCP inicia una conexión con SYN, SYN-ACK, ACK. El cliente envía un SYN con un número de secuencia inicial. El servidor responde con SYN-ACK. El cliente envía ACK y los datos pueden fluir. El cierre de la conexión usa FIN y ACK de cada lado, y un RST la reinicia de forma abrupta. UDP no tiene saludo.
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "netp-l-1-1b-tcp-handshake",
+  "mode": "flow",
+  "platform": "Capa de transporte TCP/IP",
+  "title": "Saludo TCP de tres vías antes de transferir datos",
+  "caption": "Sincronizar números de secuencia garantiza entrega fiable y ordenada antes del flujo de datos.",
+  "trademark": "Diagrama ilustrativo alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "nodes": [
+    {
+      "id": "syn",
+      "label": "1. SYN",
+      "sub": "Cliente -> Servidor"
+    },
+    {
+      "id": "synack",
+      "label": "2. SYN-ACK",
+      "sub": "Servidor -> Cliente"
+    },
+    {
+      "id": "ack",
+      "label": "3. ACK",
+      "sub": "Cliente -> Servidor"
+    },
+    {
+      "id": "est",
+      "label": "ESTABLISHED",
+      "sub": "Datos fluyen"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Cliente envía SYN",
+      "note": "Solicita conexión y propone su número de secuencia inicial (ISN).",
+      "activeNodes": [
+        "syn"
+      ]
+    },
+    {
+      "label": "2. Servidor responde SYN-ACK",
+      "note": "Confirma ISN+1 del cliente y propone su propia secuencia.",
+      "activeNodes": [
+        "synack"
+      ]
+    },
+    {
+      "label": "3. Cliente envía ACK",
+      "note": "Confirma ISN+1 del servidor completando el saludo.",
+      "activeNodes": [
+        "ack"
+      ]
+    },
+    {
+      "label": "4. Sesión ESTABLISHED",
+      "note": "Ambos extremos controlan bytes, ventanas y retransmisiones.",
+      "activeNodes": [
+        "est"
+      ]
+    }
+  ]
+}
+```
 
-Esta es una captura simplificada de un cliente que abre una página web, mostrada como la imprime una herramienta como `tcpdump`:
+## Inspect headers, flags, and MTU boundaries on the wire
+
+Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -76,11 +160,11 @@ Esta es una captura simplificada de un cliente que abre una página web, mostrad
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-Cómo leerla: el cliente usa un puerto de origen efímero (51514) y el puerto de destino conocido 443. `[S]` es SYN, `[S.]` es SYN-ACK y `[.]` es ACK. El número de ACK del cliente es el número de secuencia del servidor más uno.
+Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
 
-Para ver el encapsulamiento en un host Windows puede usar `pktmon`, o en Wireshark expandir el árbol del paquete. Muestra Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol y después el protocolo de aplicación, exactamente en el orden del encapsulamiento.
+To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
 
-Para verificar la MTU a lo largo de la ruta, use un ping con no fragmentar. En Windows, la carga es 28 bytes menor que la MTU (20 de IP más 8 de ICMP):
+To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
 
 ```
 C:\> ping -f -l 1472 www.example.com
@@ -101,27 +185,33 @@ Así que la MTU de la ruta es 1500 (1472 + 28). En Linux el equivalente es `ping
 | Sesión y presentación | Capas separadas | Parte de la aplicación |
 | Se usa para | Enseñar, nombrar capas | Suite de protocolos real |
 
-## Errores comunes
+Cuando haya lentitud intermitente en túneles VPN, inspeccione el bit Don't Fragment y los mensajes ICMP Packet Too Big.
 
+:::predict En el saludo TCP de tres vías, ¿qué banderas envía el servidor de vuelta al cliente en el segundo paquete?
+El servidor responde con SYN y ACK activos (SYN-ACK), confirmando el número de secuencia del cliente más uno y enviando su propia secuencia inicial.
+:::
+
+:::warning Evitar mezclar la fiabilidad de TCP con la ligereza de UDP
 - **Esperar que la MAC de destino coincida con el host de destino.** Para hosts remotos, la MAC de la trama es la de la puerta de enlace.
 - **Olvidar la sobrecarga de los encabezados.** Con una MTU de 1500 bytes quedan 1480 para la carga IP y 1460 para datos TCP con encabezados de 20 bytes. Los encabezados de VPN y de túneles reducen esto aún más.
 - **Llamar paquete a cualquier unidad.** El examen puede pedir específicamente "segmento", "trama" o "datagrama".
 - **Creer que UDP no sirve.** DNS, DHCP, voz, NTP y streaming dependen de él. Es rápido y la aplicación maneja la pérdida.
 - **Leer el número de ACK como el último byte recibido.** Es el siguiente byte que el receptor espera.
 - **Bloquear ICMP en todas partes.** Bloquear los mensajes ICMP de "se necesita fragmentación" rompe el descubrimiento de MTU de la ruta y provoca cuelgues.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Rastrear encapsulación, campos de encabezado y estado del saludo
 - Relacione las capas OSI con las cuatro capas de TCP/IP.
 - Describa el encapsulamiento y nombra la PDU en cada paso.
 - Identifique qué campo de encabezado contiene información de MAC, IP y puerto, y cuáles cambian salto a salto.
 - Explique el saludo de tres vías de TCP y la diferencia con UDP.
 - Reconoce un problema de MTU a partir de sus síntomas.
 
-## Resumen
+Puntos clave:
 
 - TCP/IP tiene capas de Aplicación, Transporte, Internet y Enlace que agrupan las siete capas de OSI.
 - Al bajar, los datos se envuelven como segmento, paquete, trama y bits; al subir, se desenvuelven.
 - Las direcciones MAC se reescriben en cada salto por router, mientras que las direcciones IP se mantienen de extremo a extremo.
 - La MTU estándar de Ethernet es de 1500 bytes, y los túneles y las VPN reducen el tamaño útil.
 - TCP usa SYN, SYN-ACK, ACK para iniciar; UDP no tiene saludo y solo tiene un encabezado de 8 bytes.
+:::

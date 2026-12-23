@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.5
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
 lang: de
 title: "Übertragungsmedien: Kupfer, Glasfaser und Funk"
 summary: "Twisted-Pair-Kategorien, Koaxialkabel, Singlemode- und Multimode-Glasfaser, Geschwindigkeiten, Entfernungen und wann Sie welches Medium wählen."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief WLAN-Ausfälle im Lager durch EMI nahe Motorantrieben
 Ein Unternehmen verkabelt ein neues Stockwerk. Der Gebäudetechniker hat Kabel der Kategorie 5e angeboten, weil es günstig ist. Der Netzwerktechniker weiß jedoch, dass im Gebäude Wi-Fi-6-Access-Points, 10-Gbit/s-Uplinks zum Serverraum und Kameras eingesetzt werden, die Strom über das Kabel benötigen. Ein zweites Ticket aus dem Rechenzentrum meldet, dass eine 10-Gbit/s-Verbindung zwischen zwei Gebäuden mit einem kurzen Patchkabel funktioniert, über die lange Strecke jedoch ausfällt. In beiden Fällen geht es um die Wahl des richtigen Übertragungsmediums für Entfernung, Geschwindigkeit und Umgebung.
+:::
 
-## Was Sie wissen müssen
+## Kupfer-Twisted-Pair, Single-Mode- und Multi-Mode-Glasfaser vergleichen
 
 ### Twisted-Pair-Kupferkabel
 
@@ -57,7 +77,7 @@ WLAN, Mobilfunk und Punkt-zu-Punkt-Richtfunk teilen sich ein offenes Medium, das
 
 Standard-Glasfaserverbindungen nutzen zwei Fasern, eine zum Senden und eine zum Empfangen (Duplex). **Bidirektionale (BiDi)** Transceiver senden und empfangen auf unterschiedlichen Wellenlängen über eine einzige Faser und halbieren damit die benötigte Faseranzahl.
 
-## So funktioniert es in der Praxis
+## Übertragungsmedien nach Distanz, Bandbreite und Störfestigkeit wählen
 
 Für das neue Stockwerk wählt der Techniker:
 
@@ -97,27 +117,33 @@ Ethernet    1 Gbps     True
 
 Ein Link mit 1 Gbit/s auf einer Cat-6a-Strecke, die eigentlich 10 Gbit/s liefern sollte, deutet auf ein beschädigtes Kabel, einen schlechten Abschluss oder einen auf 1 Gbit/s begrenzten Switch-Port hin.
 
-## Häufige Fehler
+Prüfen Sie Brandschutzanforderungen (Plenum) vor dem Einziehen von Kabeln in Deckenluftkanäle und dokumentieren Sie Messprotokolle.
 
+:::predict Welche Glasfaserart unterstützt Campus-Strecken über mehrere Kilometer mit Laseroptik?
+Single-Mode-Faser (SMF) nutzt einen schmalen Kern und Laserlicht für deutlich größere Entfernungen.
+:::
+
+:::warning Standard-Kupferkabel nicht neben Hochspannungsleitungen verlegen
 - **Die 100-m-Grenze bei Twisted Pair überschreiten.** Dämpfung und Laufzeit lassen Links abbrechen oder herunterhandeln.
 - **Glasfasertypen mischen.** Singlemode und Multimode arbeiten nicht zusammen, ebenso wenig wie nicht passende Wellenlängen.
 - **Unpassende Transceiver einsetzen.** SR benötigt Multimode, LR benötigt Singlemode, und beide Enden einer Verbindung müssen vom selben Typ sein.
 - **Kabel direkt neben Stromleitungen verlegen.** Störungen verursachen CRC-Fehler. Kreuzen Sie Stromkabel im rechten Winkel oder verwenden Sie Schirmung.
 - **Nicht-Plenum-Kabel in Plenum-Bereichen verlegen.** Das verstößt gegen Brandschutzvorschriften.
 - **Glasfaser zu stark biegen.** Das Unterschreiten des minimalen Biegeradius verursacht Dämpfung. Gehen Sie vorsichtig mit den Fasern um.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Kabelkategorien, Reichweiten und Funkbänder passend auswählen
 - Ordnen Sie eine Anforderung (Entfernung, Geschwindigkeit, EMI, Gebäudetyp) dem passenden Kupfer- oder Glasfasermedium zu.
 - Kennen Sie die 100-m-Grenze und die Geschwindigkeiten der Kabelkategorien.
 - Unterscheiden Sie Singlemode und Multimode anhand von Kerndurchmesser, Lichtquelle und Reichweite.
 - Wissen Sie, wann Plenum-, geschirmte oder Direct-Attach-Kabel angebracht sind.
 - Erkennen Sie ein zueinander passendes Paar aus Transceiver und Glasfaser.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Twisted Pair deckt die letzten 100 m ab, wobei Cat 6a für 10 Gbit/s und PoE geeignet ist.
 - Koax überträgt Dienste von Kabelnetzbetreibern und ist im neuen LAN-Design selten.
 - Multimode-Glasfaser eignet sich für kurze Gebäudestrecken, Singlemode für lange Strecken.
 - Schirmung, Glasfaser und Plenum-Mäntel lösen Anforderungen an Störfestigkeit und Brandschutz.
 - Beide Enden einer Glasfaserverbindung benötigen passende Optiken und denselben Fasertyp.
+:::

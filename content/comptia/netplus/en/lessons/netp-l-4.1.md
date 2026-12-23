@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Shared admin password stops auditors from tracing a config wipe
 An accounting firm with 60 staff has a flat network: every PC, printer, server and the Wi-Fi share one subnet, everyone has the same Wi-Fi password, admin accounts are shared, and the client file server is reachable from the guest Wi-Fi. A client's audit questionnaire asks how the firm protects confidentiality and integrity, who can access client files, how access is logged, and whether data is encrypted. The office manager asks the IT contractor for a plain explanation and a plan.
+:::
 
-## What you need to know
+## Apply CIA triad, zero trust, MFA, segmentation, and encryption
 
 ### The CIA triad
 
@@ -100,7 +100,7 @@ Laws and standards set network security requirements: **PCI DSS** for card data,
 
 A **vulnerability** is a weakness; a **threat** is something that could exploit it; an **exploit** is the method; **risk** combines likelihood and impact. Security controls reduce risk; they rarely remove it, which is why monitoring and response remain necessary.
 
-## How it works in practice
+## Enforce least privilege and non-repudiation across teams
 
 The contractor's plan for the firm:
 
@@ -126,27 +126,37 @@ Deny   any     -> any       (log)
 
 The audit answers become concrete: segmentation and access groups protect confidentiality, logging and change control protect integrity, and redundancy and backups protect availability.
 
-## Common pitfalls
+Eliminate shared local accounts immediately in favor of individual TACACS+ or RADIUS logins backed by MFA so every configuration edit ties to a named engineer.
 
+For the audit, do a small access review before changing the whole office. Name the resource first, then list which role needs it and why. Staff need client shares and approved web applications. Printers need print traffic from staff and management, but no connection to the file server. Guest devices need DNS and internet access, but no route to internal subnets. Network administrators need management access from a controlled admin workstation, with named accounts and MFA. A deny log for a guest-to-server attempt is useful evidence; a successful connection would show that the boundary is still wrong. Record the test device, source and destination zones, rule result, timestamp, and change ticket. This is a safe validation plan because it checks reachability with approved test accounts and does not probe unknown systems or alter production data.
+
+When a contractor leaves, the identity provider should disable the named account, revoke active sessions where supported, and remove group membership. The network team should also review local switch accounts and VPN access, since those may not follow the cloud identity automatically. Test the result with an approved account that should now be denied, then confirm the denial appears in the central log. Keeping the approval, test result, and log event together makes the review repeatable and helps distinguish a blocked request from a missing route or a failed login.
+
+:::predict Which security concept ensures every request is verified regardless of whether it comes from the LAN or WAN?
+Zero trust eliminates implicit network-location trust and validates identity, device health, and authorization on every connection.
+:::
+
+:::warning Avoid keeping default vendor credentials on switches, APs, or cameras
 - **Flat networks.** One infected PC reaches every server. Segment and filter.
 - **Shared admin accounts.** No accountability and passwords spread. Use individual and separate admin accounts.
 - **Calling two passwords MFA.** Both are "something you know". Add a second factor type.
 - **Expired certificates.** Services break and users learn to click through warnings. Track expiry dates.
 - **Encryption in transit only.** A stolen laptop exposes everything. Encrypt at rest too.
 - **Treating zero trust as a product.** It is an approach: identity, device health and context checks for each access.
+:::
 
-## Exam focus
-
+:::exam-lens Connect core security principles to real network architectures
 - Apply the CIA triad and AAA to scenarios, and know RADIUS, TACACS+, LDAP, Kerberos, SAML.
 - Identify MFA factor types.
 - Explain encryption in transit and at rest, symmetric versus asymmetric, PKI and certificates.
 - Apply least privilege, defense in depth, segmentation and zero trust.
 - Recognize compliance drivers such as PCI DSS and GDPR.
 
-## Summary
+Key takeaways:
 
 - Confidentiality, integrity and availability are the goals; AAA controls and records access.
 - MFA uses different factor types and stops most stolen-password attacks.
 - Encrypt in transit and at rest; PKI makes public keys trustworthy.
 - Least privilege, defense in depth, segmentation and zero trust shape secure designs.
 - Compliance rules often turn these principles into requirements.
+:::

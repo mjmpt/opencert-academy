@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Native VLAN mismatch triggers STP blocking on new trunk
 A school's network team gets a ticket on Monday morning: "Whole second floor offline, switch lights blinking like crazy." Over the weekend, a teacher plugged a small desk switch into two wall ports to "get more speed". At the same time, the IT lead wants the student laptops, the staff PCs and the IP phones separated so that a student cannot reach the staff file server, but the building has only one cable run to each classroom. Both problems are about switching: a loop that spanning tree should have stopped, and a need for VLANs and trunks.
+:::
 
-## What you need to know
+## Configure VLANs, 802.1Q trunks, STP, LACP, and port security
 
 ### How a switch forwards frames
 
@@ -65,7 +65,55 @@ Redundant links between switches create **loops**. Ethernet frames have no hop l
 | Power over Ethernet (802.3af, at, bt) | Power to phones, APs, cameras | Power budget exceeded, devices reboot |
 | Port security | Limits MAC addresses per port | Legitimate device blocked after a laptop dock change |
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-2-2-vlan-triage",
+  "type": "branch",
+  "title": "Triage a broken VLAN trunk between two switches",
+  "prompt": "Hosts on VLAN 20 moved to a new access switch cannot reach their default gateway across the uplink trunk.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "start": "trunk",
+  "nodes": {
+    "trunk": {
+      "prompt": "Logs report native VLAN mismatch and VLAN 20 missing from the uplink. What should you inspect first?",
+      "choices": [
+        {
+          "label": "Check allowed VLAN lists and native VLAN IDs on both ends of the 802.1Q trunk",
+          "next": "stp",
+          "verdict": "best",
+          "outcome": "Mismatched native VLAN and pruned VLAN 20 are identified cleanly",
+          "explain": "Both ends of a trunk must agree on native VLAN and allow the required VLAN IDs."
+        },
+        {
+          "label": "Disable Spanning Tree globally on both switches",
+          "verdict": "avoid",
+          "outcome": "Layer 2 loops can trigger a broadcast storm across the campus",
+          "explain": "Never disable STP to troubleshoot VLAN tagging mismatches."
+        }
+      ]
+    },
+    "stp": {
+      "prompt": "VLAN 20 is now allowed on both ends, and native VLANs match. What confirms healthy Layer 2 forwarding?",
+      "choices": [
+        {
+          "label": "Verify STP forwarding state and MAC addresses learned on VLAN 20 across the trunk",
+          "verdict": "best",
+          "outcome": "Traffic flows without loops and hosts reach the gateway",
+          "explain": "Confirmed STP state and MAC learning prove the trunk carries VLAN 20 cleanly."
+        },
+        {
+          "label": "Convert both trunk ports to access VLAN 1",
+          "verdict": "avoid",
+          "outcome": "VLAN segmentation is broken and other VLANs drop offline",
+          "explain": "Multi-VLAN uplinks must remain properly tagged 802.1Q trunks."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Prevent switching loops and unauthorized access-port swaps
 
 **Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
 
@@ -100,26 +148,32 @@ interface GigabitEthernet1/0/48
 
 The core layer 3 switch has SVIs for each VLAN and an access list that blocks VLAN 20 from reaching the staff file server subnet. The team verifies with `show vlan brief`, `show interfaces trunk` and `show spanning-tree`, then tests from a student laptop that the file server no longer answers.
 
-## Common pitfalls
+Shut down unused ports, place them in an isolated parking VLAN, change the native VLAN away from VLAN 1 on trunks, and enable BPDU Guard on edge access ports connected to end devices.
 
+:::predict Why does Spanning Tree Protocol (STP) block redundant switch links?
+Redundant Layer 2 links without STP create broadcast storms and MAC table flapping loops; STP elects a root bridge and blocks loop-forming ports.
+:::
+
+:::warning Avoid leaving unused access ports active on production VLANs
 - **Disabling spanning tree.** It looks harmless until someone creates a loop. Keep RSTP on and protect edge ports with BPDU guard.
 - **Native VLAN mismatch.** Frames land in the wrong VLAN and switches log errors. Match the native VLAN on both ends.
 - **Allowing all VLANs on every trunk.** Broadcasts and risks travel further than needed. Prune trunks to the VLANs in use.
 - **Expecting VLANs to stop traffic on their own between subnets.** A layer 3 switch routes between SVIs by default. Add access lists to block what should not pass.
 - **Hard-coding speed and duplex on one side only.** The other side may fall back to half duplex. Use auto-negotiation on both sides or set both.
 - **Exceeding the PoE budget.** Check the switch's total power and each device's class before adding cameras and access points.
+:::
 
-## Exam focus
-
+:::exam-lens Diagnose VLAN tagging, trunk pruning, STP roles, and LACP lags
 - Explain MAC learning, flooding, broadcast domains and collision domains.
 - Configure access ports, trunks, the native VLAN, voice VLANs and 802.1Q tagging in a scenario.
 - Explain spanning tree roles, port states, RSTP and protection features such as BPDU guard.
 - Choose port settings: speed, duplex, MTU, link aggregation, PoE and port security.
 
-## Summary
+Key takeaways:
 
 - Switches learn MAC addresses and flood unknown and broadcast frames within a VLAN.
 - VLANs separate broadcast domains; trunks carry several VLANs with 802.1Q tags.
 - Spanning tree blocks redundant paths to stop loops; RSTP converges quickly.
 - Edge port features (PortFast, BPDU guard) protect access ports.
 - Speed, duplex, MTU, link aggregation and PoE settings must match the connected device.
+:::

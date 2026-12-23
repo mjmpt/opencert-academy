@@ -1,16 +1,37 @@
 ---
 id: netp-l-1.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
 lang: es
 title: "Dispositivos y equipos de red"
 summary: "Routers, switches, firewalls, puntos de acceso, balanceadores de carga, proxies y otros equipos, qué hace cada uno y dónde se ubica."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+  - url: https://csrc.nist.gov/glossary/term/router
+    title: "Router (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["router"]
+  - url: https://csrc.nist.gov/glossary/term/switch
+    title: "Switch (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Expansión de sucursal reemplaza hubs planos por switches gestionados y firewalls
 Una empresa se muda a un nuevo piso con 60 escritorios, una sala de reuniones, un requisito de Wi-Fi para invitados y una pequeña aplicación web alojada en dos servidores. El técnico de redes recibe una cotización con un router, un switch de núcleo, cuatro switches de acceso, dos firewalls, puntos de acceso inalámbricos, un controlador y un balanceador de carga. El gerente de la oficina pregunta por qué hacen falta tantas cajas. El técnico tiene que explicar qué hace cada dispositivo, en qué capa trabaja y qué pasa si se omite.
+:::
 
-## Lo que necesita saber
+## Comparar routers, switches, firewalls, AP y balanceadores
+
 ### Switches
 
 Un switch conecta dispositivos dentro de una misma red. Un switch de capa 2 aprende la dirección MAC de origen de cada trama que entra, la guarda en la **tabla de direcciones MAC** (también llamada tabla CAM) asociada al puerto, y reenvía las tramas siguientes solo al puerto donde está la MAC de destino. Los destinos desconocidos y los broadcast se inundan por todos los puertos de la VLAN. Cada puerto es su propio dominio de colisión, así que el Ethernet conmutado full-duplex moderno no tiene colisiones.
@@ -56,14 +77,14 @@ Un **IDS** inspecciona copias del tráfico y genera alertas. Un **IPS** se ubica
 | Convertidor de medios | Une cobre y fibra |
 | Teléfono VoIP, cámara, impresora | Equipos finales que necesitan direcciones, VLAN y PoE |
 
-## Cómo funciona en la práctica
+## Ubicar cada dispositivo en la capa empresarial adecuada
 
 El nuevo piso puede construirse así:
 
 ```
-Internet --- módem ISP --- [Par de firewalls] --- [Switch core L3] --- [Switch de acceso x4] --- escritorios, APs
+Internet --- ISP modem --- [Firewall pair] --- [Core L3 switch] --- [Access switch x4] --- desks, APs
                                 |                      |
-                          DMZ: [Balanceador de carga] ---- servidor web 1, servidor web 2
+                          DMZ: [Load balancer] ---- web server 1, web server 2
 ```
 
 1. El **firewall** es la única conexión con el ISP y aplica la política. La VLAN 10 del personal puede navegar hacia afuera, la VLAN 30 de invitados solo puede llegar a Internet, y la DMZ solo acepta TCP 443 desde afuera.
@@ -103,27 +124,33 @@ Vlan    Mac Address       Type        Ports
 | Ocultar usuarios, hacer caché o filtrar la web | Proxy | 7 |
 | Detectar o bloquear ataques | IDS o IPS | 3 a 7 |
 
-## Errores comunes
+Documente antes de comprar si el sitio requiere gestión fuera de banda, presupuesto PoE para AP y teléfonos, y fuentes redundantes.
 
+:::predict ¿Qué dispositivo inspecciona cargas útiles de capa 7 y mantiene tablas de sesión con estado entre zonas?
+Un firewall de nueva generación (NGFW) rastrea sesiones activas e inspecciona tráfico de aplicación.
+:::
+
+:::warning Evitar usar switches de capa 2 donde se requieren fronteras de enrutamiento
 - **Usar un hub o un switch no administrable donde se necesitan VLAN.** Los switches no administrables no pueden etiquetar ni separar el tráfico.
 - **Tratar el firewall como la única seguridad.** Segmenta también dentro de la red.
 - **Poner un IDS donde no puede ver el tráfico.** Un IDS necesita un puerto espejo o un tap en la ruta que debe vigilar.
 - **Puntos únicos de falla.** Un firewall, un switch de núcleo o un balanceador de carga deja todo el sitio caído. Despliegue pares.
 - **Confundir proxy directo con proxy inverso.** El directo atiende a los clientes que salen; el inverso protege a los servidores que reciben conexiones.
 - **Olvidar el presupuesto de PoE.** Un switch tiene un límite total de potencia. Cuente los vatios de teléfonos, cámaras y APs.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Asociar equipos y funciones a los requisitos del negocio
 - Seleccione el equipo correcto para un requisito y nombre su capa OSI.
 - Distingue firewalls sin estado, con estado y de nueva generación.
 - Conoce la diferencia entre IDS (alerta) e IPS (bloquea), y entre proxy directo e inverso.
 - Explique qué agrega un controlador a los puntos de acceso y qué agrega un switch de capa 3 a un switch de capa 2.
 - Explique cómo un balanceador de carga mejora la disponibilidad.
 
-## Resumen
+Puntos clave:
 
 - Los switches conectan hosts dentro de una red por dirección MAC; los routers conectan redes por dirección IP.
 - Los firewalls aplican política, y los tipos con estado y de nueva generación siguen conexiones y aplicaciones.
 - Los puntos de acceso extienden la LAN por radio, y los controladores administran muchos de ellos.
 - Los balanceadores de carga reparten solicitudes y sacan los servidores que fallan mediante verificaciones de estado.
 - Los proxies trabajan en la capa 7, y el IDS detecta mientras el IPS bloquea en línea.
+:::

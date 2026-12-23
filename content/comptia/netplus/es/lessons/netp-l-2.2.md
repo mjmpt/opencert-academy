@@ -1,16 +1,41 @@
 ---
 id: netp-l-2.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.2]
 lang: es
 title: "Tecnologías de conmutación: VLAN, troncales, spanning tree y ajustes de puerto"
 summary: "Cómo los conmutadores reenvían tramas, cómo las VLAN y los troncales 802.1Q separan el tráfico, cómo spanning tree evita los bucles y qué ajustes de puerto (velocidad, dúplex, MTU, agregación de enlaces, PoE) importan en instalaciones reales."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+  - url: https://www.ieee802.org/1/pages/802.1w.html
+    title: "IEEE 802.1w Rapid Reconfiguration of Spanning Tree (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["spanning tree"]
+  - url: https://csrc.nist.gov/glossary/term/vlan
+    title: "VLAN (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["virtual local area network"]
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incompatibilidad de VLAN nativa activa bloqueo STP en nuevo troncal
 El lunes por la mañana el equipo de red de un colegio recibe una incidencia: "Toda la segunda planta sin conexión, las luces del conmutador parpadean como locas". Durante el fin de semana, una profesora conectó un pequeño conmutador de sobremesa a dos tomas de pared "para tener más velocidad". Al mismo tiempo, el responsable de TI quiere separar los portátiles de los alumnos, los PC del personal y los teléfonos IP, de modo que un alumno no pueda llegar al servidor de archivos del personal, pero el edificio tiene un solo tendido de cable hacia cada aula. Los dos problemas son de conmutación: un bucle que spanning tree debería haber detenido, y la necesidad de VLAN y troncales.
+:::
 
-## Lo que necesita saber
+## Configurar VLAN, troncales 802.1Q, STP, LACP y seguridad de puerto
+
 ### Cómo reenvía tramas un conmutador
 
 Un conmutador de capa 2 aprende qué **dirección MAC** está detrás de cada puerto leyendo la dirección de origen de cada trama y guardándola en su **tabla de direcciones MAC** (también llamada tabla CAM). Cuando llega una trama para un destino conocido, el conmutador la envía solo por ese puerto. Las tramas con destino desconocido y los **broadcasts**, como las peticiones ARP, se **inundan** por todos los puertos de la misma VLAN. Las entradas caducan tras unos minutos de silencio. Cada puerto del conmutador es su propio **dominio de colisión**; todos los puertos de una VLAN forman un único **dominio de broadcast**.
@@ -40,9 +65,57 @@ Los enlaces redundantes entre conmutadores crean **bucles**. Las tramas Ethernet
 | Alimentación por Ethernet (802.3af, at, bt) | Alimentación para teléfonos, AP, cámaras | Se supera el presupuesto de potencia y los dispositivos se reinician |
 | Seguridad de puerto | Limita las direcciones MAC por puerto | Un dispositivo legítimo queda bloqueado tras cambiar la base de un portátil |
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "netp-l-2-2-vlan-triage",
+  "type": "branch",
+  "title": "Diagnosticar un troncal VLAN roto entre dos switches",
+  "prompt": "Los hosts de VLAN 20 no alcanzan su gateway predeterminado por el enlace troncal tras el traslado.",
+  "trademark": "Laboratorio simulado en navegador alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "start": "trunk",
+  "nodes": {
+    "trunk": {
+      "prompt": "Los registros indican discrepancia de VLAN nativa y VLAN 20 ausente en el enlace. ¿Qué inspecciona primero?",
+      "choices": [
+        {
+          "label": "Revisar listas de VLAN permitidas e IDs de VLAN nativa en ambos extremos 802.1Q",
+          "next": "stp",
+          "verdict": "best",
+          "outcome": "Se identifican la VLAN nativa dispar y la poda de VLAN 20",
+          "explain": "Ambos extremos deben coincidir en VLAN nativa y VLAN permitidas."
+        },
+        {
+          "label": "Desactivar Spanning Tree globalmente en ambos switches",
+          "verdict": "avoid",
+          "outcome": "Los bucles de capa 2 pueden causar tormenta de broadcast",
+          "explain": "Nunca desactive STP para diagnosticar troncales."
+        }
+      ]
+    },
+    "stp": {
+      "prompt": "VLAN 20 ya está permitida y las nativas coinciden. ¿Qué confirma el funcionamiento correcto?",
+      "choices": [
+        {
+          "label": "Verificar estado STP forwarding y direcciones MAC aprendidas en VLAN 20",
+          "verdict": "best",
+          "outcome": "El tráfico fluye sin bucles y los hosts llegan al gateway",
+          "explain": "STP forwarding y aprendizaje MAC validan el troncal."
+        },
+        {
+          "label": "Convertir ambos puertos troncales a acceso VLAN 1",
+          "verdict": "avoid",
+          "outcome": "Se rompe la segmentación y caen las demás VLAN",
+          "explain": "Los uplinks multi-VLAN deben seguir como troncales 802.1Q."
+        }
+      ]
+    }
+  }
+}
+```
 
-**Resolver el bucle.** El conmutador de sobremesa conectó dos tomas de pared, lo que creó un bucle a través del conmutador de la planta. El conmutador de la planta tenía spanning tree desactivado "para ahorrar tiempo al arrancar". El equipo activa RSTP en todos los conmutadores, configura el conmutador de núcleo como raíz y activa PortFast y BPDU guard en los puertos de las aulas:
+## Prevent switching loops and unauthorized access-port swaps
+
+**Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
 
 ```
 spanning-tree mode rapid-pvst
@@ -52,9 +125,9 @@ interface range GigabitEthernet1/0/1 - 44
  spanning-tree bpduguard enable
 ```
 
-Si alguien vuelve a conectar un conmutador, el puerto pasa a un estado de error deshabilitado en lugar de tumbar la planta.
+If anyone plugs in a switch again, the port goes into an error-disabled state instead of taking down the floor.
 
-**Separar el tráfico con VLAN.** El plan: VLAN 10 personal, VLAN 20 alumnos, VLAN 30 voz, VLAN 99 gestión. Los puertos de las aulas pasan a ser puertos de acceso con una VLAN de voz; el enlace ascendente pasa a ser troncal:
+**Separating traffic with VLANs.** The plan: VLAN 10 staff, VLAN 20 students, VLAN 30 voice, VLAN 99 management. Classroom ports become access ports with a voice VLAN; the uplink becomes a trunk:
 
 ```
 vlan 10
@@ -75,26 +148,32 @@ interface GigabitEthernet1/0/48
 
 El conmutador de capa 3 del núcleo tiene SVI para cada VLAN y una lista de acceso que impide que la VLAN 20 llegue a la subred del servidor de archivos del personal. El equipo verifica con `show vlan brief`, `show interfaces trunk` y `show spanning-tree`, y después prueba desde un portátil de alumno que el servidor de archivos ya no responde.
 
-## Errores comunes
+Apague puertos libres, cambie la VLAN nativa fuera de VLAN 1 y habilite BPDU Guard en puertos de acceso.
 
+:::predict ¿Por qué Spanning Tree Protocol (STP) bloquea enlaces redundantes entre switches?
+Sin STP, los enlaces redundantes de capa 2 crean tormentas de broadcast y bucles MAC; STP elige un puente raíz y bloquea bucles.
+:::
+
+:::warning Evitar dejar puertos de acceso sin usar activos en VLAN de producción
 - **Desactivar spanning tree.** Parece inofensivo hasta que alguien crea un bucle. Mantenga RSTP activo y proteja los puertos de borde con BPDU guard.
 - **Desajuste de la VLAN nativa.** Las tramas llegan a la VLAN equivocada y los conmutadores registran errores. Haga coincidir la VLAN nativa en ambos extremos.
 - **Permitir todas las VLAN en cada troncal.** Los broadcasts y los riesgos viajan más lejos de lo necesario. Recorte las troncales a las VLAN en uso.
 - **Esperar que las VLAN detengan el tráfico por sí solas entre subredes.** Un conmutador de capa 3 enruta entre SVI por defecto. Añada listas de acceso para bloquear lo que no debe pasar.
 - **Fijar velocidad y dúplex en un solo lado.** El otro lado puede caer a semidúplex. Use autonegociación en ambos lados o fíjelos en los dos.
 - **Superar el presupuesto de PoE.** Compruebe la potencia total del conmutador y la clase de cada dispositivo antes de añadir cámaras y puntos de acceso.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Diagnosticar etiquetado VLAN, poda de troncales, roles STP y LACP
 - Explique el aprendizaje de MAC, la inundación, los dominios de broadcast y los dominios de colisión.
 - Configure puertos de acceso, troncales, la VLAN nativa, las VLAN de voz y el etiquetado 802.1Q en un escenario.
 - Explique los roles de spanning tree, los estados de puerto, RSTP y las funciones de protección como BPDU guard.
 - Elija los ajustes de puerto: velocidad, dúplex, MTU, agregación de enlaces, PoE y seguridad de puerto.
 
-## Resumen
+Puntos clave:
 
 - Los conmutadores aprenden direcciones MAC e inundan las tramas desconocidas y de broadcast dentro de una VLAN.
 - Las VLAN separan los dominios de broadcast; las troncales transportan varias VLAN con etiquetas 802.1Q.
 - Spanning tree bloquea las rutas redundantes para detener los bucles; RSTP converge con rapidez.
 - Las funciones de puerto de borde (PortFast, BPDU guard) protegen los puertos de acceso.
 - Los ajustes de velocidad, dúplex, MTU, agregación de enlaces y PoE deben coincidir con el dispositivo conectado.
+:::

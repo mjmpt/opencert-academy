@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.3b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
 lang: pt-br
 title: "Conectividade com a nuvem: VPN, links diretos e gateways"
 summary: "Como uma organização alcança a sua rede na nuvem, com VPN, circuitos dedicados, endpoints privados e as trocas entre eles."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipsec"]
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["virtual private network"]
+  - url: https://www.rfc-editor.org/rfc/rfc4364
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-11-23
+    expect: ["vpn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Picos de latência em VPN pela internet motivam avaliar link dedicado
 A loja virtual do varejista funciona, mas o tráfego do checkout para o banco de dados local atravessa uma VPN IPsec pela Internet pública. Durante uma promoção, o túnel cai duas vezes, a latência sobe de 20 ms para 140 ms e os pedidos dão timeout. O CIO pergunta se uma "conexão direta" seria melhor e quanto custaria. O técnico precisa comparar as opções de conectividade disponíveis e recomendar uma delas, incluindo um projeto resiliente.
+:::
 
-## O que você precisa saber
+## Comparar VPN site-to-site, links privados diretos e gateways
 
 ### Opção 1: VPN pela Internet
 
@@ -52,13 +71,13 @@ Usuários remotos acessam SaaS diretamente pela Internet, por isso muitas empres
 
 Rotas estáticas funcionam para uma sub-rede em cada sentido. O roteamento dinâmico com BGP (RFC 4271) anuncia prefixos automaticamente e permite preferir um caminho. Projeto típico: circuito dedicado principal, com preferência BGP mais alta (local preference), e VPN como backup. Não esqueça de definir o **MTU**: um túnel IPsec o reduz, e uma limitação de MSS em cerca de 1350 a 1400 bytes evita conexões travadas.
 
-## Como funciona na prática
+## Equilibrar custo, criptografia e desempenho WAN previsível
 
 O arquiteto propõe um circuito dedicado como principal, com a VPN atual como backup:
 
 ```
-Roteador da sede  ==== circuito dedicado (BGP AS 65010) ====  Gateway da nuvem
-                  ---- VPN IPsec (backup, BGP AS 65010)  ----
+Head office router  ==== dedicated circuit (BGP AS 65010) ====  Cloud gateway
+                    ---- IPsec VPN (backup, BGP AS 65010)  ----
 ```
 
 Ideia de configuração em um roteador de borda (estilo Cisco, simplificada):
@@ -99,27 +118,33 @@ $ iperf3 -c 192.168.5.20 -t 10
 
 Uma contagem alta de retransmissões (`Retr`) em um caminho VPN sugere perda ou incompatibilidade de MTU, o que é um argumento para um caminho melhor.
 
-## Armadilhas comuns
+Valide ASNs BGP, interconexões redundantes em instalações distintas e temporizadores de failover antes da migração.
 
+:::predict Por que muitas equipes ainda executam IPsec sobre um link privado dedicado à nuvem?
+O link privado evita a internet pública e estabiliza a latência, enquanto o IPsec adiciona criptografia ponta a ponta.
+:::
+
+:::warning Evitar depender de um único link de nuvem sem rota de failover
 - **Presumir que um circuito dedicado é criptografado.** Privado não significa criptografado.
 - **Um único circuito, um único provedor.** Uma escavação acidental ou a queda de uma operadora derruba o link. Planeje um segundo caminho.
 - **Esperar que o VPC peering seja transitivo.** Use um transit gateway quando muitas redes precisarem se falar.
 - **Esquecer MTU e MSS.** O overhead do túnel causa travamentos em transferências grandes.
 - **Prefixos sobrepostos.** O BGP não resolve dois sites com a mesma sub-rede.
 - **Fazer backhaul de tráfego SaaS.** Enviar Microsoft 365 ou tráfego parecido pelo data center aumenta a latência sem benefício.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher conectividade cloud por SLA, vazão e segurança
 - Escolher entre VPN, conexão direta, peering e endpoints privados a partir de requisitos (custo, latência, velocidade de implantação, privacidade).
 - Explicar que links dedicados são privados, mas podem precisar de criptografia adicional.
 - Identificar a finalidade de um transit gateway e a natureza não transitiva do peering.
 - Descrever VPN site a site versus VPN de cliente em um cenário de nuvem.
 - Usar um caminho principal e um de backup com roteamento dinâmico.
 
-## Resumo
+Pontos principais:
 
 - VPNs pela Internet são rápidas e criptografadas, mas compartilham a imprevisibilidade da Internet.
 - Circuitos dedicados entregam desempenho estável e precisam de criptografia separada, se exigida.
 - Endpoints privados mantêm o tráfego de serviços fora da Internet pública, e transit gateways simplificam projetos em hub e spoke.
 - A preferência do BGP permite que um circuito seja o principal e uma VPN seja o backup.
 - Planeje faixas de endereços únicas, MTU e redundância antes de encomendar o circuito.
+:::

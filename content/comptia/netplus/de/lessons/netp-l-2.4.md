@@ -1,16 +1,36 @@
 ---
 id: netp-l-2.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.4]
 lang: de
 title: "Physische Installationen: Racks, Verkabelung, Stromversorgung und Umgebung"
 summary: "Was bei der Installation von Netzwerktechnik zählt: IDF- und MDF-Räume, Höheneinheiten und Luftstrom, Patchfelder und Kabelmanagement, Stromversorgung (USV, PDU, Stromkreise), Umgebungsüberwachung, Brandbekämpfung und physische Sicherheit."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/af/
+    title: "IEEE 802.3af DTE Power via MDI (IEEE 802.3 WG)"
+    checked: 2026-11-24
+    expect: ["power"]
+  - url: https://csrc.nist.gov/glossary/term/availability
+    title: "Availability (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["availability"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-11-24
+    expect: ["security and privacy controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief IDF-Schrank überhitzt nach Einbau neuer PoE-Switches
 Eine wachsende Anwaltskanzlei übernimmt ein zweites Stockwerk. Der Plan sieht vor: "Stellen Sie die Switches in die Putzkammer." Bei der Begehung entdeckt die Netzwerktechnik fehlende Kühlung, eine einzige Wandsteckdose, die mit einem Staubsauger geteilt wird, eine Wasserleitung an der Decke und kein Schloss an der Tür. Im Vorjahr überhitzte der Hauptserverraum im August und zwei Switches fielen aus. Die zuständige Partnerin fragt, was eine ordnungsgemäße Installation erfordert und was sie kosten wird. Diese Lektion behandelt die physische Seite von Netzwerken, die mehr Ausfälle verursacht als die meisten Konfigurationsfehler.
+:::
 
-## Was Sie wissen müssen
+## Rack-Luftstrom, Kabelführung, USV-Leistung und Erdung planen
 
 ### Räume und Verteilung
 
@@ -58,7 +78,7 @@ Schließen Sie Räume und Schränke ab, steuern Sie den Zugang über Ausweise un
 
 Jede Installation benötigt einen kleinen Satz an Unterlagen direkt am Rack und im IT-Wiki: einen **Rack-Belegungsplan (Rack Elevation)** (was in welcher Höheneinheit sitzt), einen **Port-Plan** vom Patchfeld bis zur Wanddose, einen **Stromverteilungsplan** (welches Gerät an welcher PDU, USV und welchem Stromkreis hängt) sowie Kontaktdaten und Leitungs-IDs des Anbieters am Demarc. Wenn nachts jemand gerufen wird, entscheiden diese Unterlagen darüber, ob die Behebung zehn Minuten oder zwei Stunden dauert. Aktualisieren Sie sie im Rahmen jeder Änderung, nicht erst später.
 
-## So funktioniert es in der Praxis
+## Physische Installationen auf Kühlung und Stromlast prüfen
 
 Die Empfehlung der Technik für die neue Etage:
 
@@ -80,26 +100,32 @@ UPS 1500 VA / 1000 W -> about 34 % load; vendor chart gives about 25 minutes run
 
 Die Partnerin genehmigt den Umbau des Büros, nachdem deutlich wird, dass der Kammer-Plan den Ausfall vom letzten Sommer wiederholt hätte.
 
-## Häufige Fehler
+Kalkulieren Sie PoE-Leistungsbudgets einschließlich Einschaltspitzen sowie getrennte A/B-Stromversorgungen.
 
+:::predict Warum stehen Server-Racks in Warm-/Kaltgang-Anordnung Vorderseite an Vorderseite?
+Gleiche Ansaug- und Abluftseiten verhindern, dass warme Abluft wieder in Nachbargeräte eingesaugt wird.
+:::
+
+:::warning Nicht alle Dual-PSU-Switches an einen einzigen USV-Stromkreis hängen
 - **Räume ohne Kühlung.** Switches und USV-Akkus fallen bei Hitze vorzeitig aus. Planen Sie Kühlung von Tag eins an.
 - **Stromkreise mit anderen Verbrauchern teilen.** Ein Wasserkocher oder Staubsauger löst die Sicherung aus. Verwenden Sie einen eigenen Stromkreis.
 - **Die 100-m-Grenze für Kupfer ignorieren.** Zu lange Strecken verursachen Fehler, die wie Softwareprobleme aussehen. Ergänzen Sie einen IDF oder nutzen Sie Glasfaser.
 - **Keine Beschriftung.** Jeder Umzug wird zur manuellen Kabelverfolgung. Beschriften Sie beide Enden.
 - **Gemischte Luftstromrichtungen.** Back-to-Front-Switches in einem Front-to-Back-Rack blasen heiße Luft in den Ansaugbereich. Gleichen Sie den Luftstrom ab.
 - **Netzwerkräume offen stehen lassen.** Physischer Zugriff hebelt die meisten Netzwerksicherheitskontrollen aus.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Rack-Standards, Kühlung, Strombudgets und Beschriftung prüfen
 - Erklären von MDF, IDF, Demarc sowie Backbone- gegenüber Horizontalverkabelung.
 - Planen von Racks: Höheneinheiten, Luftstrom, Warm- und Kaltgänge, Kabelmanagement und Beschriftung.
 - Auswählen von Stromkomponenten: eigene Stromkreise, USV, PDU, redundante Netzteile, Generatoren, PoE-Budget.
 - Erklären von Umgebungskontrollen (Temperatur, Luftfeuchtigkeit, Brandbekämpfung) und physischer Sicherheit.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Der MDF beherbergt zentrale Komponenten; IDFs versorgen Etagen über Backbone-Verbindungen.
 - Racks erfordern geplanten Luftstrom, Kabelmanagement und Beschriftungen.
 - Eigene Stromkreise, USV, PDUs und redundante Netzteile halten die Stromversorgung stabil.
 - Überwachen Sie Temperatur sowie Luftfeuchtigkeit und nutzen Sie eine geeignete Brandbekämpfung.
 - Schließen Sie Netzwerkräume ab; physischer Zugriff umgeht logische Kontrollen.
+:::

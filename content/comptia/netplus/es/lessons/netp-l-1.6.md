@@ -1,17 +1,37 @@
 ---
 id: netp-l-1.6
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.6]
 lang: es
 title: "Topologías, arquitecturas y tipos de red"
 summary: "Topologías físicas y lógicas, diseños de tres capas y spine-leaf, flujos de tráfico y los tipos de red comunes desde PAN hasta WAN."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-11-23
+    expect: ["virtual extensible"]
+  - url: https://www.ieee802.org/1/pages/802.1w.html
+    title: "IEEE 802.1w Rapid Spanning Tree (IEEE)"
+    checked: 2026-11-23
+    expect: ["spanning"]
+  - url: https://csrc.nist.gov/glossary/term/software_defined_networking
+    title: "Software-defined networking (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["software"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Fallo del switch núcleo aísla tres edificios en una estrella heredada
 Una empresa ha crecido más allá de su único conmutador de armario. Ahora tiene tres plantas, un centro de datos con 40 servidores y dos sedes remotas. El director de sistemas pide un diseño que sobreviva al fallo de cualquier conmutador, que añada capacidad sin rediseñar y que mantenga rápido el tráfico entre servidores (este-oeste). El ingeniero sopesa un diseño de campus jerárquico para los usuarios frente a una red spine-leaf para los servidores, y necesita explicar la disposición física y lógica en términos que la junta directiva pueda seguir.
+:::
 
-## Lo que necesita saber
+## Comparar topologías estrella, malla, anillo, bus, spine-leaf y WAN
+
 ### Topología física frente a lógica
 
 La **topología física** es cómo están cableados los dispositivos. La **topología lógica** es cómo fluyen los datos. Una red cableada en estrella con un concentrador (hub) es físicamente una estrella pero lógicamente un bus, porque cada trama llega a todos los puertos. La Ethernet conmutada moderna es una estrella tanto física como lógica.
@@ -46,7 +66,7 @@ Los centros de datos prefieren una red de dos capas. Cada conmutador **leaf** se
         [Spine1]   [Spine2]
         /  |   \  /   |   \
    [Leaf1] [Leaf2] [Leaf3] [Leaf4]
-     servidores  servidores servidores servidores
+     servers  servers servers servers
 ```
 
 Cualquier servidor llega a cualquier otro con el mismo número de saltos (leaf, spine, leaf). Escala añadiendo spines para ancho de banda y leaves para puertos, y usa enrutamiento ECMP (multicamino de igual coste) por todos los spines. Las superposiciones como VXLAN (RFC 7348) estiran los segmentos de capa 2 sobre esta infraestructura enrutada.
@@ -75,7 +95,7 @@ Otras categorías que debe reconocer: **SD-WAN** elige rutas por aplicación sob
 
 Los enlaces redundantes en una red de capa 2 crean bucles. Spanning Tree (IEEE 802.1D, y su versión rápida 802.1w) bloquea algunos puertos para dejar un árbol sin bucles y los desbloquea si falla un enlace. Los diseños enrutados evitan los bucles con el protocolo de enrutamiento y el TTL.
 
-## Cómo funciona en la práctica
+## Elegir arquitecturas que eliminen puntos únicos de fallo
 
 Para el requisito del director de sistemas, el ingeniero elige:
 
@@ -106,27 +126,33 @@ Cálculo de capacidad para la red: con cuatro leaves que tienen cada uno dos enl
 | Muchas sucursales, servicios centrales | Estrella jerárquica o SD-WAN |
 | Máxima resiliencia entre pocas sedes críticas | Malla completa o parcial |
 
-## Errores comunes
+Acompañe los diagramas con rutas explícitas de respaldo, velocidades de enlace y circuitos eléctricos separados.
 
+:::predict ¿Por qué los centros de datos modernos prefieren spine-leaf frente al árbol clásico de tres capas?
+Spine-leaf mantiene la latencia este-oeste predecible (máximo dos saltos entre leaves) y escala añadiendo switches spine.
+:::
+
+:::warning Evitar ignorar el tráfico este-oeste en clústeres virtualizados
 - **Confundir topología física y lógica.** Un concentrador hace que una estrella se comporte como un bus.
 - **Dejar un único punto de fallo.** Un conmutador de distribución o un enlace WAN único anula la redundancia del resto.
 - **Usar bucles de capa 2 sin spanning tree.** Una tormenta de broadcast puede tumbar la red en segundos.
 - **Ignorar la sobresuscripción.** Demasiados puertos de acceso por enlace ascendente provocan congestión.
 - **Aplicar tres capas a un centro de datos.** El tráfico de servidor a servidor que cruza el núcleo crea retardos irregulares.
 - **Usar malla completa en redes grandes.** El número de enlaces crece con el cuadrado del número de nodos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Relacionar topologías físicas y lógicas con resiliencia y flujo de tráfico
 - Identifique topologías y su comportamiento ante fallos a partir de un diagrama o una descripción.
 - Describa las funciones de acceso, distribución y núcleo, y el núcleo colapsado.
 - Explique spine-leaf y por qué encaja con el tráfico este-oeste.
 - Distingue LAN, WAN, MAN, PAN, SAN y WLAN, y reconoce SD-WAN y MPLS.
 - Calcule el número de enlaces de una malla completa.
 
-## Resumen
+Puntos clave:
 
 - Las topologías en estrella dominan las LAN cableadas, y la malla añade resiliencia a cambio de un coste mayor.
 - Los diseños de tres capas sirven para campus, y spine-leaf para centros de datos.
 - El tráfico este-oeste prefiere caminos de igual longitud, y el norte-sur cruza el borde.
 - Spanning tree bloquea las rutas redundantes de capa 2; el enrutamiento usa todas ellas.
 - Los tipos de red se nombran según su alcance, desde PAN hasta WAN.
+:::

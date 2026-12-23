@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Broadcast storm traced to misconfigured multicast video stream
 Three tickets arrive in one morning. A printer cannot be found by a new laptop even though it works on the old one. A video stream to a training room sends the same data to 40 receivers and saturates the access switch. A DNS provider's name servers answer from different data centers depending on where users are. The causes are different traffic types: broadcast discovery that stops at a router, multicast that is flooded because no one is managing it, and anycast routing. This lesson places services into their protocols and explains the four traffic types.
+:::
 
-## What you need to know
+## Compare unicast, broadcast, multicast, and anycast traffic
 
 ### Traffic types
 
@@ -76,7 +75,7 @@ Microsoft SQL Server 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432.
 ### Layer 3 services and discovery
 ICMP provides diagnostics (echo request and reply, destination unreachable, time exceeded). ARP maps IPv4 to MAC. In IPv6, Neighbor Discovery (ICMPv6) replaces ARP and also announces routers.
 
-## How it works in practice
+## Map enterprise service protocols to traffic patterns
 
 **Ticket 1: the printer.** The old laptop discovers the printer through a broadcast-based protocol (such as NetBIOS name lookup or mDNS multicast). The new laptop is on a different VLAN. Broadcasts and link-local multicast do not cross the router, so discovery fails. The fix is to use the printer's IP or DNS name, or to configure a discovery relay.
 
@@ -127,27 +126,33 @@ If the DHCP server sits on another network, the router needs a **DHCP relay** (`
 | Send one stream to many | Multicast |
 | Reach the closest of many replicas | Anycast |
 
-## Common pitfalls
+When troubleshooting sluggish wireless segments, check for chatty broadcast and multicast protocols (mDNS, NetBIOS, SSDP) consuming airtime at low basic data rates across crowded access points.
 
+:::predict Why do IPv6 networks replace IPv4 broadcasts with multicast groups?
+Multicast delivers packets only to subscribed nodes instead of forcing every host on the subnet to interrupt its CPU to inspect broadcast frames.
+:::
+
+:::warning Avoid forwarding unrestricted multicast across low-bandwidth WAN links
 - **Expecting broadcasts across VLANs.** Each VLAN is a broadcast domain. Routers stop broadcasts.
 - **Multicast without IGMP snooping.** It behaves like broadcast on switches.
 - **Looking for IPv6 broadcast.** IPv6 replaced it with multicast.
 - **Choosing POP3 for multi-device users.** IMAP keeps one view across devices.
 - **Sending credentials over Telnet, FTP or HTTP.** Use SSH, SFTP or FTPS, and HTTPS.
 - **Treating anycast as load balancing for sessions.** A route change mid-session can move a TCP connection to another instance, so anycast suits short, stateless exchanges.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish traffic delivery types and core network services
 - Identify unicast, broadcast, multicast and anycast from a description and give an example.
 - Match a protocol to its purpose and port, including secure alternatives.
 - Explain what DHCP DORA, IGMP snooping and ARP do.
 - Predict whether broadcast or multicast discovery works across VLANs and routers.
 - Choose between POP3 and IMAP, or between RADIUS and TACACS+, from a requirement.
 
-## Summary
+Key takeaways:
 
 - Unicast is one to one, broadcast one to all on the segment, multicast one to a group and anycast one to the nearest.
 - IPv6 uses multicast and has no broadcast.
 - DHCP uses DORA, DNS resolves names, NTP syncs time, SNMP monitors and syslog collects logs.
 - Secure protocols (SSH, HTTPS, LDAPS, SNMPv3, IMAPS) replace clear text ones.
 - IGMP snooping stops multicast from flooding every switch port.
+:::

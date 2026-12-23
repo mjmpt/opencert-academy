@@ -8,6 +8,10 @@ title: "Troubleshooting network services: addressing, DHCP, DNS, routing and VLA
 summary: "How to diagnose common service problems: IP conflicts, wrong masks and gateways, DHCP exhaustion and rogue servers, DNS failures, VLAN and trunk mistakes, routing loops and missing routes, ACL blocks and NTP issues."
 origin: ai-draft
 sources:
+  - url: https://bind9.readthedocs.io/en/v9.20.19/manpages.html
+    title: "ISC BIND 9 dig command reference"
+    checked: 2026-12-23
+    expect: ["dig", "timeout for a query"]
   - url: https://www.rfc-editor.org/rfc/rfc2131
     title: "RFC 2131, Dynamic Host Configuration Protocol"
     checked: 2026-11-24
@@ -30,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Users reach internal IPs directly yet fail to load domain names
 A hotel's IT technician has five open tickets on one shift: a guest says "connected, no internet"; the front desk printer is unreachable since a new laptop joined; conference room users get addresses from an unknown 192.168.0.x range; the new VLAN for smart TVs has no connectivity at all; and remote staff can reach the booking system by IP but not by name. Each ticket is a different service problem. This lesson walks through how to identify them quickly.
+:::
 
-## What you need to know
+## Isolate DHCP exhaustion, DNS errors, gateway, and VLAN faults
 
 ### Addressing problems
 
@@ -90,7 +94,65 @@ When a user says "the network is down", walk the services in the order a client 
 
 The first step that fails tells you which service to examine. Write the result of each step into the ticket so an escalation starts from facts.
 
-## How it works in practice
+In this simulated hotel ticket, `198.51.100.10` is a reachability target in another subnet and `10.10.20.53` is the workstation’s internal resolver. Use the interface output to confirm the expected IPv4 address and prefix. Two replies from the numeric target show that ICMP to that address works without a DNS lookup. The BIND `dig` command then queries the named resolver directly. A timeout means no DNS response reached this client. An `NXDOMAIN` response would mean the server replied that the name does not exist. Share the target, resolver, and timeout with the network team to investigate resolver availability and DNS path policy.
+
+```oca-lab
+{
+  "id": "netp-l-5-3-service-terminal",
+  "type": "terminal",
+  "title": "Isolate a DHCP and DNS service failure",
+  "prompt": "Check addressing, numeric reachability, and the internal resolver on the training workstation.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "ipaddr",
+      "prompt": "Show the IPv4 address on eth0 and compare it with the expected 10.10.20.0/24 subnet.",
+      "hint": "ip -4 addr show dev eth0",
+      "accept": [
+        "^ip \\-4 addr show dev eth0$"
+      ],
+      "output": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    inet 10.10.20.45/24 brd 10.10.20.255 scope global dynamic eth0\n       valid_lft 3540sec preferred_lft 3540sec",
+      "success": "eth0 has 10.10.20.45/24. That is within the expected subnet."
+    },
+    {
+      "id": "pingip",
+      "prompt": "Ping the numeric test address twice without asking the system to resolve a name.",
+      "hint": "ping -n -c 2 198.51.100.10",
+      "accept": [
+        "^ping \\-n \\-c 2 198\\.51\\.100\\.10$"
+      ],
+      "output": "PING 198.51.100.10 (198.51.100.10) 56(84) bytes of data.\n64 bytes from 198.51.100.10: icmp_seq=1 ttl=60 time=12.4 ms\n64 bytes from 198.51.100.10: icmp_seq=2 ttl=60 time=12.8 ms\n\n--- 198.51.100.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1001ms\nrtt min/avg/max/mdev = 12.400/12.600/12.800/0.200 ms",
+      "success": "Both ICMP requests reached the test address. This verifies IP reachability to that target.",
+      "diagnostics": [
+        {
+          "match": "^ping \\-n \\-c 2 portal\\.example\\.com$",
+          "why": "This hostname lookup failed before ping could test connectivity. Use the numeric IP to isolate ICMP reachability."
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "prompt": "Ask the internal resolver at 10.10.20.53 for the IPv4 record of portal.example.com. Set a one-second timeout and one attempt.",
+      "hint": "dig @10.10.20.53 portal.example.com A +time=1 +tries=1",
+      "accept": [
+        "^dig @10\\.10\\.20\\.53 portal\\.example\\.com A \\+time=1 \\+tries=1$"
+      ],
+      "output": ";; communications error to 10.10.20.53#53: timed out\n\n; <<>> DiG 9.20.24 <<>> @10.10.20.53 portal.example.com A +time=1 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; no servers could be reached",
+      "success": "No reply arrived from the named DNS resolver. Check the resolver and its permitted network path before changing the workstation address."
+    }
+  ],
+  "hostTitle": "hotel-frontdesk: Linux network diagnostics",
+  "promptText": "netops@hotel-frontdesk$",
+  "envBadge": "Linux / BIND dig",
+  "welcome": "Simulated Linux workstation. The IP addresses, resolver and output describe the hotel training network.",
+  "commands": {
+    "ping -n -c 2 portal.example.com": "ping: portal.example.com: Temporary failure in name resolution"
+  }
+}
+```
+
+## Distinguish reachability failures from name-resolution failures
 
 The technician's shift:
 
@@ -119,8 +181,13 @@ The VPN profile is split tunnel and does not push the internal DNS server. **Fix
 
 Each fix is verified with the affected user, and the ticket notes the cause for the knowledge base.
 
-## Common pitfalls
+Follow a repeatable service check: confirm IP/mask (`ip addr`), verify default gateway (`ip route`), test gateway ping, test external IP ping, then test DNS lookup (`dig` or `nslookup`).
 
+:::predict A laptop pings `8.8.8.8` cleanly but cannot resolve `portal.example.com`. Which service should you inspect first?
+IP routing and gateway connectivity work, so inspect DNS server configuration, reachability on port 53, and domain records first.
+:::
+
+:::warning Avoid blaming the ISP uplink when numeric IP pings already succeed
 - **Assuming "no internet" means the internet link.** Check the client's address first.
 - **Static addresses inside DHCP ranges.** Conflicts follow. Exclude or reserve.
 - **Forgetting the trunk when adding a VLAN.** The VLAN works on one switch only.
@@ -128,19 +195,20 @@ Each fix is verified with the affected user, and the ticket notes the cause for 
 - **Flushing DNS on the client only.** Stale records may be on the server or in a resolver cache with a long TTL.
 - **Ignoring the return path.** A route that exists one way is not enough; check both directions.
 - **Changing several settings at once.** When a VLAN, a route and a DNS record are all edited together, you cannot tell which one fixed or broke the service. Make one change, test it, then move on.
+:::
 
-## Exam focus
-
+:::exam-lens Diagnose broken IP, DHCP, DNS, VLAN, and default-gateway configs
 - Diagnose APIPA addresses, wrong masks or gateways, IP conflicts, rogue DHCP and scope exhaustion.
 - Diagnose DNS issues: wrong server, missing record, stale cache, split tunnel DNS.
 - Diagnose VLAN problems: wrong access VLAN, trunk allowed lists, native VLAN mismatch.
 - Diagnose routing problems: missing routes, loops, asymmetric paths.
 - Recognize ACL, NTP, certificate and NAT exhaustion issues.
 
-## Summary
+Key takeaways:
 
 - Start with the client's own configuration: address, mask, gateway, DNS.
 - DHCP problems show as APIPA addresses, odd ranges or no address for new clients.
 - DNS problems show as "works by IP, not by name".
 - VLAN problems often hide in trunk configuration.
 - Routing problems appear in traceroute; check both directions.
+:::

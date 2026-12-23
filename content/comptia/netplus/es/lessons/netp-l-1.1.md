@@ -1,16 +1,37 @@
 ---
 id: netp-l-1.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: es
 title: "El modelo OSI, capa por capa"
 summary: "Qué hace cada una de las siete capas, qué dispositivos y protocolos viven en ella y cómo usar el modelo para localizar una falla."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Incidencia: las transferencias expiran pese a tener LED de enlace en verde
 A las 09:10 una sucursal informa que "Internet está caído". La mesa de ayuda tiene tres síntomas que aclarar. Un usuario no ve la luz de enlace en su laptop. Otro puede abrir `https://10.20.0.5` pero no `https://intranet`. Un tercero hace ping a la puerta de enlace, pero una aplicación web no responde por tiempo agotado. Tres síntomas distintos, tres capas distintas. El modelo de referencia de interconexión de sistemas abiertos (OSI) le da al equipo un vocabulario común para decir "es un problema de Capa 1" o "esto suena a Capa 7" y pasar a la herramienta correcta en menos de un minuto.
+:::
 
-## Lo que necesita saber
+## Seguir las responsabilidades de las siete capas OSI
+
 ### Por qué existe un modelo por capas
 
 Una red tiene que mover bits por cobre, fibra o radio, direccionar dispositivos, elegir rutas, entregar datos de forma confiable y presentarlos a una aplicación. Ningún programa hace todo eso por sí solo. El modelo OSI divide el trabajo en siete capas. Cada capa se comunica con la capa de arriba y con la de abajo, y con la misma capa del otro host. Una capa solo necesita conocer la interfaz de sus vecinas, así que puede cambiar Wi-Fi por Ethernet en las capas 1 y 2 sin cambiar el navegador web de la capa 7.
@@ -59,12 +80,87 @@ En la práctica, las tres capas superiores suelen tratarse como un solo bloque. 
 
 Una capa del emisor construye una unidad de datos de protocolo (PDU) y la capa par del receptor la lee. La PDU de capa 4 es un segmento (TCP) o un datagrama (UDP); en la capa 3 es un paquete; en la capa 2, una trama; en la capa 1, bits. La siguiente lección explica cómo se agregan y quitan los encabezados (encapsulamiento y desencapsulamiento).
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "netp-l-1-1-osi-encap",
+  "mode": "flow",
+  "platform": "Pila OSI de 7 capas",
+  "title": "Encapsulación desde datos de aplicación hasta bits físicos",
+  "caption": "Cada capa envuelve la carga superior con su propio encabezado (y tráiler en capa 2) antes de transmitir.",
+  "trademark": "Diagrama ilustrativo alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "nodes": [
+    {
+      "id": "l7",
+      "label": "Datos L7 a L5",
+      "sub": "Carga HTTP / DNS"
+    },
+    {
+      "id": "l4",
+      "label": "Segmento L4",
+      "sub": "Puertos TCP / UDP"
+    },
+    {
+      "id": "l3",
+      "label": "Paquete L3",
+      "sub": "IP origen / destino"
+    },
+    {
+      "id": "l2",
+      "label": "Trama L2",
+      "sub": "MAC + FCS"
+    },
+    {
+      "id": "l1",
+      "label": "Bits L1",
+      "sub": "Cobre / fibra / RF"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Crear carga de aplicación",
+      "note": "Las capas 7, 6 y 5 preparan los datos del usuario para el transporte.",
+      "activeNodes": [
+        "l7"
+      ]
+    },
+    {
+      "label": "2. Añadir encabezado L4",
+      "note": "TCP o UDP añade puertos de origen y destino.",
+      "activeNodes": [
+        "l4"
+      ]
+    },
+    {
+      "label": "3. Añadir encabezado IP L3",
+      "note": "La capa de red agrega direcciones IP lógicas para enrutamiento extremo a extremo.",
+      "activeNodes": [
+        "l3"
+      ]
+    },
+    {
+      "label": "4. Entramar para enlace local",
+      "note": "La capa de enlace añade direcciones MAC, etiqueta VLAN si aplica y FCS.",
+      "activeNodes": [
+        "l2"
+      ]
+    },
+    {
+      "label": "5. Transmitir como señales",
+      "note": "La capa física codifica bits como pulsos eléctricos, luz u ondas de radio.",
+      "activeNodes": [
+        "l1"
+      ]
+    }
+  ]
+}
+```
 
-Use el modelo como una lista de verificación de abajo hacia arriba. Empiece con la sucursal del escenario.
+## Isolate faults layer by layer during an outage
 
-1. **Usuario 1: sin luz de enlace.** Revise la capa 1. Cambie el cable de parcheo, pruebe otra toma de pared, mire el LED del puerto del switch. Si cambia el cable, el enlace vuelve.
-2. **Usuario 2: `https://10.20.0.5` funciona, `https://intranet` no.** La ruta IP (capas 1 a 4) claramente funciona, porque la página carga por dirección. La falla es la resolución de nombres en la capa 7. Confírmelo con:
+Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+
+1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
+2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
 
 ```
 C:\> nslookup intranet
@@ -74,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-El servidor DNS interno no tiene el registro, o el cliente tiene un sufijo DNS equivocado. La solución es un registro DNS, no un cable.
+The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
 
-3. **Usuario 3: hace ping a la puerta de enlace, pero la aplicación web no responde.** Las capas 1 a 3 funcionan hasta la puerta de enlace. Pruebe el puerto de transporte directamente:
+3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443
@@ -100,27 +196,33 @@ Un segundo hábito es leer la capa a partir de la herramienta que informa el err
 | Firewall con estado, balanceador de carga (basado en puerto) | 4 | IP y puerto |
 | Proxy, firewall de aplicaciones web, filtro de contenido | 7 | URL, encabezados, contenido |
 
-## Errores comunes
+Durante una incidencia, cite tanto el número de capa como la PDU (bits, tramas, paquetes, segmentos, datos) para coordinar equipos con precisión.
 
+:::predict Un switch descarta tramas porque un puerto está en la VLAN incorrecta. ¿Qué capa OSI toma esa decisión?
+La capa 2 (Enlace de datos) gestiona tramas Ethernet, direcciones MAC y etiquetas VLAN 802.1Q.
+:::
+
+:::warning Evitar confundir puertos de transporte con direcciones de red
 - **Confundir el modelo OSI con el modelo TCP/IP.** OSI tiene siete capas; TCP/IP tiene cuatro o cinco. En el examen, "capa 3" siempre significa la numeración de OSI.
 - **Ubicar un switch en la capa 3.** Un switch básico reenvía por direcciones MAC y es de capa 2. Solo un switch multicapa (capa 3) enruta.
 - **Tratar "la aplicación" como capa 7.** El navegador no es la capa 7. Lo es el protocolo HTTP que habla.
 - **Saltarse la capa 1.** Una gran parte de las caídas reales son cables, SFP o energía. Revise la ruta física antes de cambiar la configuración.
 - **Mezclar los nombres de las PDU.** Un segmento TCP va dentro de un paquete IP, que va dentro de una trama Ethernet. No llame paquete a todo cuando la pregunta pide la unidad de capa 2.
 - **Culpar a la red por un error de capa 7.** Si recibe un código de error HTTP, los paquetes están fluyendo. Revise el servidor o la aplicación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Asignar síntomas, PDU y dispositivos a la capa OSI exacta
 - Nombre el número de cada capa, su función y su PDU.
 - Ubique un dispositivo (hub, switch, router, firewall, proxy) o un protocolo (ARP, IP, ICMP, TCP, UDP, TLS, HTTP) en la capa correcta.
 - Decida, a partir de un síntoma, en qué capa es más probable que esté la falla.
 - Distingue una dirección MAC (capa 2) de una dirección IP (capa 3) y de un puerto (capa 4).
 - Recuerde que el encapsulamiento baja por la pila en el emisor y el desencapsulamiento sube en el receptor.
 
-## Resumen
+Puntos clave:
 
 - OSI tiene siete capas: Física, Enlace de datos, Red, Transporte, Sesión, Presentación y Aplicación.
 - La capa 1 maneja señales, la capa 2 tramas locales y direcciones MAC, la capa 3 direccionamiento IP y enrutamiento, la capa 4 puertos y confiabilidad.
 - Las PDU son bits, tramas, paquetes, segmentos o datagramas, y luego datos.
 - Los hubs son de capa 1, los switches de capa 2, los routers de capa 3, y los proxies y firewalls web de capa 7.
 - Resuelva problemas de abajo hacia arriba o por síntoma, y deje que el mensaje de error le indique la capa.
+:::

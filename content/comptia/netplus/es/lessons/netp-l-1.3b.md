@@ -1,17 +1,37 @@
 ---
 id: netp-l-1.3b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
 lang: es
 title: "Conectividad en la nube: VPN, enlaces directos y puertas de enlace"
 summary: "Cómo una organización llega a su red en la nube mediante VPN, circuitos dedicados y endpoints privados, y los compromisos entre ellos."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4301
+    title: "RFC 4301, Security Architecture for the Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ipsec"]
+  - url: https://csrc.nist.gov/glossary/term/virtual_private_network
+    title: "Virtual private network (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["virtual private network"]
+  - url: https://www.rfc-editor.org/rfc/rfc4364
+    title: "RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)"
+    checked: 2026-11-23
+    expect: ["vpn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Picos de latencia en VPN de internet motivan evaluar un enlace directo
 La tienda web del minorista funciona, pero el tráfico de compra hacia la base de datos local cruza una VPN IPsec sobre Internet público. Durante una rebaja el túnel se cae dos veces, la latencia pasa de 20 ms a 140 ms y los pedidos caducan. El director de sistemas pregunta si una "conexión directa" sería mejor y cuánto cuesta. El técnico tiene que comparar las opciones de conectividad disponibles y recomendar una, incluido un diseño resiliente.
+:::
 
-## Lo que necesita saber
+## Comparar VPN sitio a sitio, enlaces privados directos y gateways
+
 ### Opción 1: VPN por Internet
 
 Una VPN IPsec crea un túnel cifrado a través de Internet entre su puerta de enlace y la puerta de enlace privada virtual del proveedor. IPsec (RFC 4301) ofrece autenticación y cifrado en la capa IP. En modo túnel se encapsula el paquete original completo; en modo transporte solo se protege la carga útil. Puntos clave:
@@ -51,13 +71,13 @@ Los usuarios remotos llegan a los SaaS directamente por Internet, por eso muchas
 
 Las rutas estáticas funcionan para una subred en cada sentido. El enrutamiento dinámico con BGP (RFC 4271) anuncia los prefijos automáticamente y le permite preferir una ruta. Diseño típico: circuito dedicado principal con una preferencia BGP más alta (preferencia local) y una VPN como respaldo. Recuerde configurar la **MTU**: un túnel IPsec la reduce, y fijar el tamaño máximo de segmento (MSS) en unos 1350 a 1400 bytes evita que las conexiones se queden bloqueadas.
 
-## Cómo funciona en la práctica
+## Equilibrar costo, cifrado y rendimiento WAN determinista
 
 El arquitecto propone un circuito dedicado como principal, con la VPN existente como respaldo:
 
 ```
-Router de la sede central  ==== circuito dedicado (BGP AS 65010) ====  Puerta de enlace en la nube
-                           ---- VPN IPsec (respaldo, BGP AS 65010)  ----
+Head office router  ==== dedicated circuit (BGP AS 65010) ====  Cloud gateway
+                    ---- IPsec VPN (backup, BGP AS 65010)  ----
 ```
 
 Idea de configuración en un router de borde (estilo Cisco, simplificada):
@@ -98,27 +118,33 @@ $ iperf3 -c 192.168.5.20 -t 10
 
 Un número alto de retransmisiones (`Retr`) en una ruta VPN sugiere pérdida o una discrepancia de MTU, y eso es una prueba a favor de una ruta mejor.
 
-## Errores comunes
+Verifique números ASN BGP, interconexiones redundantes en instalaciones distintas y temporizadores de conmutación.
 
+:::predict ¿Por qué un equipo sigue ejecutando IPsec sobre un enlace privado dedicado a la nube?
+El enlace dedicado evita internet público y estabiliza la latencia, mientras IPsec aporta cifrado extremo a extremo.
+:::
+
+:::warning Evitar depender de un solo enlace en la nube sin enrutamiento de respaldo
 - **Suponer que un circuito dedicado está cifrado.** Privado no significa cifrado.
 - **Un solo circuito, un solo proveedor.** Una avería del operador lo tumba. Planifique una segunda ruta.
 - **Esperar que el peering de VPC sea transitivo.** Usa una puerta de enlace de tránsito cuando muchas redes deben comunicarse.
 - **Olvidar la MTU y el MSS.** La sobrecarga del túnel provoca bloqueos en transferencias grandes.
 - **Prefijos solapados.** BGP no puede arreglar dos sedes con la misma subred.
 - **Hacer retorno del tráfico SaaS.** Enviar Microsoft 365 o tráfico similar por el centro de datos añade latencia sin beneficio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir conectividad cloud según SLA, rendimiento y seguridad
 - Elija entre VPN, conexión directa, peering y endpoints privados según los requisitos (coste, latencia, velocidad de despliegue, privacidad).
 - Explique que los enlaces dedicados son privados, pero es posible que haya que añadir cifrado.
 - Identifique la función de una puerta de enlace de tránsito y la naturaleza no transitiva del peering.
 - Describa la VPN de sitio a sitio frente a la VPN de cliente en un escenario de nube.
 - Use una ruta principal y una de respaldo con enrutamiento dinámico.
 
-## Resumen
+Puntos clave:
 
 - Las VPN por Internet son rápidas y cifradas, pero comparten la imprevisibilidad de Internet.
 - Los circuitos dedicados ofrecen un rendimiento estable y necesitan cifrado aparte si se exige.
 - Los endpoints privados mantienen el tráfico de servicios fuera de Internet público, y las puertas de enlace de tránsito simplifican los diseños de centro y radios.
 - La preferencia BGP permite que un circuito sea el principal y una VPN el respaldo.
 - Planifique rangos de direcciones únicos, la MTU y la redundancia antes de contratar el circuito.
+:::

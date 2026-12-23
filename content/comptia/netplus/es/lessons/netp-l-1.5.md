@@ -1,17 +1,37 @@
 ---
 id: netp-l-1.5
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
 lang: es
 title: "Medios de transmisión: cobre, fibra e inalámbrico"
 summary: "Categorías de par trenzado, coaxial, fibra monomodo y multimodo, velocidades, distancias y cuándo elegir cada medio."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Cortes de Wi-Fi en almacén causados por EMI cerca de motores
 Una empresa está cableando una nueva planta. El contratista de instalaciones ha presupuestado cable de categoría 5e porque es barato. El técnico de red sabe que el edificio alojará puntos de acceso Wi-Fi 6, enlaces ascendentes de 10 Gbps hacia la sala de servidores y cámaras que necesitan alimentación por el propio cable. Una segunda incidencia del centro de datos informa de que un enlace de 10 Gbps entre dos edificios funciona con un latiguillo corto, pero falla a largo plazo. Los dos casos se reducen a elegir el medio adecuado para la distancia, la velocidad y el entorno.
+:::
 
-## Lo que necesita saber
+## Comparar cobre par trenzado, fibra monomodo y fibra multimodo
+
 ### Cobre de par trenzado
 
 El par trenzado es el cable estándar para equipos de sobremesa, teléfonos y puntos de acceso. Los pares de hilos de cobre se trenzan entre sí para que la interferencia de un hilo se cancele en su pareja. Trenzados más apretados dan mejor rendimiento. Ethernet sobre par trenzado usa conectores 8P8C (llamados habitualmente RJ45) y una longitud máxima de canal de **100 metros** (328 pies), formada por hasta 90 m de cable horizontal permanente más los latiguillos.
@@ -57,7 +77,7 @@ Wi-Fi, la red móvil y los enlaces de radio punto a punto comparten un medio abi
 
 Los enlaces de fibra estándar usan dos hilos, uno para transmitir y otro para recibir (dúplex). Los transceptores **bidireccionales (BiDi)** envían y reciben en longitudes de onda distintas sobre un solo hilo, con lo que se reduce a la mitad el número de fibras.
 
-## Cómo funciona en la práctica
+## Seleccionar medios según distancia, ancho de banda e interferencias
 
 Para la nueva planta el técnico elige:
 
@@ -97,27 +117,33 @@ Ethernet    1 Gbps     True
 
 Un enlace de 1 Gbps en un tramo Cat 6a que debería dar 10 Gbps apunta a un cable dañado, una mala terminación o un puerto del conmutador limitado a 1 Gbps.
 
-## Errores comunes
+Confirme requisitos ignífugos (plenum) antes de pasar cable por falsos techos de ventilación y archive certificaciones.
 
+:::predict ¿Qué tipo de fibra soporta enlaces de campus de varios kilómetros con óptica láser?
+La fibra monomodo (SMF) usa un núcleo estrecho y láser para alcanzar distancias mucho mayores.
+:::
+
+:::warning Evitar tender cableado de cobre estándar junto a líneas de alta tensión
 - **Superar los 100 m en par trenzado.** La atenuación y el retardo hacen que los enlaces se caigan o negocien a menor velocidad.
 - **Mezclar tipos de fibra.** El monomodo y el multimodo no son compatibles entre sí, y tampoco las longitudes de onda distintas.
 - **Transceptores incompatibles.** SR necesita multimodo, LR necesita monomodo, y los dos extremos de un enlace deben ser del mismo tipo.
 - **Tender el cable junto a líneas eléctricas.** La interferencia provoca errores CRC. Cruce los cables de potencia en ángulo recto o use apantallamiento.
 - **Usar cable sin clasificación plenum en un espacio plenum.** Incumple el código de incendios.
 - **Doblar la fibra en exceso.** Superar el radio mínimo de curvatura provoca pérdidas. Manipúlela con cuidado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Ajustar categorías de cable, distancias y bandas inalámbricas al sitio
 - Asocie un requisito (distancia, velocidad, EMI, tipo de edificio) con un medio de cobre o de fibra.
 - Conozca el límite de 100 m y las velocidades de cada categoría.
 - Distingue monomodo de multimodo por el núcleo, la fuente y la distancia.
 - Sabe cuándo son adecuados el plenum, el apantallamiento o la conexión directa.
 - Reconoce un par compatible de transceptor y fibra.
 
-## Resumen
+Puntos clave:
 
 - El par trenzado cubre los últimos 100 m, con Cat 6a para 10 Gbps y PoE.
 - El coaxial lleva el servicio del proveedor de cable y es raro en diseños LAN nuevos.
 - La fibra multimodo sirve para tramos cortos dentro de edificios, y la monomodo para los largos.
 - El apantallamiento, la fibra y las cubiertas plenum responden a necesidades de interferencia y de código de incendios.
 - Los dos extremos de un enlace de fibra necesitan ópticas y tipo de fibra compatibles.
+:::

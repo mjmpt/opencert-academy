@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Lift-and-shift migration exposes public subnet misconfigurations
 A retailer wants to launch a seasonal web shop in six weeks. Buying servers, racking them and waiting for a circuit would take twelve. The architect proposes to host the shop in a public cloud, keep the customer database on-premises for now and connect both sides privately. The network technician must understand the vocabulary of that design: which model is it, who runs which layer, and what a virtual network looks like inside the provider.
+:::
 
-## What you need to know
+## Compare IaaS, PaaS, SaaS, and cloud deployment models
 
 ### The NIST definition
 
@@ -85,7 +84,7 @@ Cloud providers use similar objects under different names:
 
 Address planning uses RFC 1918 private space (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Overlap with the on-premises ranges makes hybrid routing impossible, so plan unique blocks first. Inside the data center, overlay technologies such as VXLAN (RFC 7348) carry Layer 2 segments across a Layer 3 network and allow many more segments than the 4094 VLANs of 802.1Q.
 
-## How it works in practice
+## Design VPC subnets, security groups, and routing tables
 
 For the web shop the architect designs this:
 
@@ -123,27 +122,33 @@ A public subnet differs from a private subnet only by its route to the Internet 
 | Users need email with no infrastructure work | SaaS |
 | Data must stay on-premises but burst capacity is wanted | Hybrid |
 
-## Common pitfalls
+Treat cloud virtual networks like production data centers: tag every subnet and route table with its owner, separate public ingress tiers from private database tiers, and restrict SSH/RDP to bastion hosts or private tunnels.
 
+:::predict In a cloud VPC, what distinguishes a stateful security group from a stateless network ACL?
+A security group tracks connection state and automatically allows return traffic, whereas a stateless NACL evaluates both inbound and outbound rules explicitly.
+:::
+
+:::warning Avoid assuming default cloud subnets block inbound management ports
 - **Overlapping address spaces.** Two sites using `10.0.0.0/16` cannot be routed to each other without NAT.
 - **Assuming the provider secures everything.** Misconfigured security groups and open storage are customer responsibilities.
 - **Believing a private subnet is private by name.** Only the route table decides.
 - **Mixing up stateful and stateless filters.** Security groups track connections; network ACLs do not and need return rules.
 - **Using scale up when scale out is needed.** A bigger VM does not give high availability.
 - **Ignoring egress cost and latency.** Data leaving the provider is usually billed, and distance adds delay.
+:::
 
-## Exam focus
-
+:::exam-lens Align cloud service models with shared security responsibility
 - Identify the deployment model and the service model from a description.
 - Know what NFV and SDN change compared with dedicated appliances.
 - Name cloud network building blocks (VPC, subnet, gateway, security group, ACL) and what each does.
 - Explain elasticity, scalability and multitenancy in your own words.
 - Apply the shared responsibility idea to a misconfiguration.
 
-## Summary
+Key takeaways:
 
 - Public, private, hybrid and community describe where the cloud runs, IaaS, PaaS and SaaS describe how much you manage.
 - The customer always remains responsible for configuring access to their own resources.
 - NFV virtualizes appliances, and SDN separates control from forwarding.
 - A VPC is an isolated address space with subnets, route tables, gateways and filters.
 - Unique, non-overlapping address planning is the first step in any hybrid design.
+:::

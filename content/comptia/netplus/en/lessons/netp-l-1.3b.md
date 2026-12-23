@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Latency spikes over public internet VPN push a direct-connect review
 The retailer's web shop works, but checkout traffic to the on-premises database crosses an IPsec VPN over the public Internet. During a sale the tunnel flaps twice, latency jumps from 20 ms to 140 ms and orders time out. The CIO asks whether a "direct connection" would be better and what it costs. The technician has to compare the available connectivity options and recommend one, including a resilient design.
+:::
 
-## What you need to know
+## Compare site-to-site VPN, direct private links, and cloud gateways
 
 ### Option 1: Internet VPN
 
@@ -72,7 +71,7 @@ Remote users reach SaaS directly over the Internet, which is why many companies 
 
 Static routes work for one subnet each way. Dynamic routing with BGP (RFC 4271) advertises prefixes automatically and lets you prefer one path. Typical design: primary dedicated circuit with a higher BGP preference (local preference) and a VPN as the backup. Remember to set the **MTU**: an IPsec tunnel reduces it, and a maximum segment size clamp of about 1350 to 1400 bytes avoids stalled connections.
 
-## How it works in practice
+## Balance cost, encryption, and deterministic WAN throughput
 
 The architect proposes a dedicated circuit as primary, with the existing VPN as backup:
 
@@ -119,27 +118,33 @@ $ iperf3 -c 192.168.5.20 -t 10
 
 A high retransmission count (`Retr`) on a VPN path suggests loss or an MTU mismatch, which is evidence for a better path.
 
-## Common pitfalls
+Verify BGP ASN assignments, redundant cross-connects in separate carrier facilities, and failover timers before migrating latency-sensitive workloads from IPsec VPNs to dedicated interconnects.
 
+:::predict Why does a team still run IPsec over a dedicated private cloud interconnect?
+A private direct link avoids the public internet and stabilizes latency, but adding IPsec provides end-to-end payload encryption across carrier infrastructure.
+:::
+
+:::warning Avoid relying on a single cloud link without failover routing
 - **Assuming a dedicated circuit is encrypted.** Private does not mean encrypted.
 - **Single circuit, single provider.** A backhoe or carrier outage drops it. Plan a second path.
 - **Expecting VPC peering to be transitive.** Use a transit gateway when many networks must talk.
 - **Forgetting MTU and MSS.** Tunnel overhead causes hangs on large transfers.
 - **Overlapping prefixes.** BGP cannot fix two sites with the same subnet.
 - **Backhauling SaaS traffic.** Sending Microsoft 365 or similar traffic through the data center adds latency without benefit.
+:::
 
-## Exam focus
-
+:::exam-lens Pick cloud connectivity options for SLA, throughput, and security
 - Choose between VPN, direct connection, peering and private endpoints from requirements (cost, latency, speed of deployment, privacy).
 - Explain that dedicated links are private but may need encryption added.
 - Identify the purpose of a transit gateway and the non-transitive nature of peering.
 - Describe site-to-site versus client VPN in a cloud scenario.
 - Use a primary and a backup path with dynamic routing.
 
-## Summary
+Key takeaways:
 
 - Internet VPNs are quick and encrypted but share the Internet's unpredictability.
 - Dedicated circuits deliver stable performance and need separate encryption if required.
 - Private endpoints keep service traffic off the public Internet, and transit gateways simplify hub-and-spoke designs.
 - BGP preference lets a circuit be primary and a VPN be backup.
 - Plan unique address ranges, MTU and redundancy before the circuit is ordered.
+:::

@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Static default route outage halts traffic across backup ISP
 A company has a head office and three branches. Each branch router has a default route to the head office, and the head office router has a static route to each branch LAN. The business now adds a fourth branch and a second WAN link. After the new link goes live, traffic to branch 2 takes a path through branch 3 and a user complains about slow file access. The static routes can no longer keep up with the topology. The engineer has to choose between more static routes and a dynamic routing protocol, and then pick the right one.
+:::
 
-## What you need to know
+## Compare static routing, distance-vector, link-state, and path-vector
 
 ### How a router decides
 
@@ -92,7 +91,70 @@ OSPF routers form neighbour relationships on a link using Hello packets (multica
 
 BGP peers over TCP port 179. **eBGP** connects different autonomous systems and **iBGP** works within one. Policy uses attributes such as AS path length and local preference. Small businesses use BGP mainly to connect to two ISPs (multihoming) or to a cloud provider.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "netp-l-2-1-route-selection",
+  "mode": "flow",
+  "platform": "IPv4 Forwarding Engine",
+  "title": "How a router selects the winning path",
+  "caption": "Prefix specificity always beats administrative distance, which in turn beats protocol metric.",
+  "trademark": "Illustrative schematic aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "nodes": [
+    {
+      "id": "lpm",
+      "label": "1. Longest Prefix Match",
+      "sub": "/24 beats /16"
+    },
+    {
+      "id": "ad",
+      "label": "2. Admin Distance (AD)",
+      "sub": "Lower trust value wins"
+    },
+    {
+      "id": "metric",
+      "label": "3. Protocol Metric",
+      "sub": "Cost / hop count"
+    },
+    {
+      "id": "fwd",
+      "label": "4. Forward Packet",
+      "sub": "Next-hop egress"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Compare prefix length first",
+      "note": "A /24 route always wins over a /16 route for matching destinations regardless of protocol.",
+      "activeNodes": [
+        "lpm"
+      ]
+    },
+    {
+      "label": "2. Break prefix ties with AD",
+      "note": "For identical prefixes, Static (AD 1) beats OSPF (AD 110) and RIP (AD 120).",
+      "activeNodes": [
+        "ad"
+      ]
+    },
+    {
+      "label": "3. Break same-protocol ties with metric",
+      "note": "Within one routing protocol, the lowest metric (cost, bandwidth, or hops) wins.",
+      "activeNodes": [
+        "metric"
+      ]
+    },
+    {
+      "label": "4. Install and forward",
+      "note": "The winning route populates the forwarding table (FIB) and forwards packets to the next hop.",
+      "activeNodes": [
+        "fwd"
+      ]
+    }
+  ]
+}
+```
+
+## Trace route selection with longest prefix match and AD
 
 For the company the engineer reviews the routing table before making a decision:
 
@@ -149,27 +211,33 @@ It stays out of the table while the primary route (AD 1 or learned via BGP) exis
 | Very small, legacy | RIP v2 |
 | Connect to ISPs or cloud, apply policy | BGP |
 
-## Common pitfalls
+Verify neighbor states, area IDs, authentication keys, and matching hello/dead timers whenever OSPF routers get stuck below FULL adjacency during planned maintenance windows.
 
+:::predict A router learns `10.10.0.0/16` via OSPF and `10.10.4.0/24` via RIP. Which route wins for destination `10.10.4.55`?
+The `/24` RIP route wins because longest prefix match always takes precedence over administrative distance when comparing different prefix lengths.
+:::
+
+:::warning Avoid trusting administrative distance before checking prefix length
 - **Forgetting the return route.** Packets reach the destination but replies have nowhere to go.
 - **Mixing up AD and metric.** AD ranks sources, metric ranks paths.
 - **Static routes that point to the wrong next hop.** The next hop must be reachable on a directly connected network.
 - **Overlapping or unsummarized prefixes.** Longest prefix match picks the more specific route, which can attract traffic unexpectedly.
 - **Running routing protocols on user ports.** Use passive interfaces and authentication to prevent rogue neighbours.
 - **Assuming RIP scales.** The hop limit of 15 caps the network diameter.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish dynamic routing families, metrics, and selection rules
 - Explain longest prefix match, default route and routing table sources.
 - Compare static and dynamic routing and name a use for floating static routes.
 - Classify RIP, OSPF, EIGRP and BGP as distance vector, link state or path vector, and IGP or EGP.
 - Use administrative distance and metric to predict the route that is installed.
 - Identify OSPF areas and BGP autonomous systems in a scenario.
 
-## Summary
+Key takeaways:
 
 - Routers forward by longest prefix match and fall back on the default route.
 - Static routes are simple but do not adapt, and dynamic protocols adapt but need design.
 - OSPF is a link-state IGP using cost, BGP is a path-vector EGP between autonomous systems.
 - Administrative distance picks the protocol and the metric picks the path.
 - A floating static route is a backup with a higher distance.
+:::

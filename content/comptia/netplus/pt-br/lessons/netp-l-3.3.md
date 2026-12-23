@@ -1,16 +1,44 @@
 ---
 id: netp-l-3.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.3]
 lang: pt-br
 title: "Recuperação de desastres: RPO, RTO, sites de recuperação e alta disponibilidade"
 summary: "Conceitos de recuperação de desastres e disponibilidade para redes: RPO, RTO, MTTR e MTBF, sites frios, mornos e quentes, projetos ativo-ativo e ativo-passivo, backups e testes de DR."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+    title: "Recovery point objective (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["recovery point objective"]
+  - url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+    title: "Recovery time objective (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["recovery time objective"]
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+  - url: https://csrc.nist.gov/glossary/term/hot_site
+    title: "Hot site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["hot site"]
+  - url: https://csrc.nist.gov/glossary/term/warm_site
+    title: "Warm site (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["warm site"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Falha de storage testa velocidade de restauração frente ao RTO
 Um escritório regional de seguros perdeu o prédio por três dias depois que um cano estourou e inundou o térreo, incluindo a sala de servidores e de rede. A equipe não conseguia atender ligações de clientes nem abrir os arquivos das apólices. A seguradora tinha backups, mas estavam em um NAS na mesma sala. Agora a diretoria pergunta ao gerente de TI: por quanto tempo podemos ficar parados, quanto de dados podemos perder e quanto custaria fazer melhor? Esta lição dá o vocabulário e as opções para responder a essa pergunta.
+:::
 
-## O que você precisa saber
+## Comparar RPO, RTO, MTBF, MTTR e sites frio, morno e quente
 
 ### Os números-chave
 
@@ -60,7 +88,7 @@ Registre os tempos reais de recuperação e compare-os com o RTO.
 
 Um **plano de continuidade de negócios (BCP)** mantém o negócio funcionando durante uma interrupção (pessoas, processos, locais alternativos de trabalho); um **plano de recuperação de desastres (DRP)** restaura os sistemas de TI. Ambos listam contatos, papéis, autoridade de decisão, modelos de comunicação e runbooks passo a passo. Mantenha cópias impressas ou offline, porque os documentos precisam estar acessíveis quando a rede não estiver.
 
-## Como funciona na prática
+## Alinhar replicação e clusters HA aos SLAs do negócio
 
 O gerente de TI faz uma BIA rápida com os chefes de departamento:
 
@@ -81,8 +109,13 @@ Recomendações:
 
 A diretoria aprova o custo depois de compará-lo com a parada de três dias, que custou mais em negócios perdidos do que o orçamento anual de DR.
 
-## Armadilhas comuns
+Faça testes cronometrados de restauração pelo menos duas vezes por ano.
 
+:::predict Qual métrica define o tempo máximo aceitável de perda de dados em uma queda?
+O Recovery Point Objective (RPO) determina a perda tolerável e orienta a frequência de backup.
+:::
+
+:::warning Evitar depender de backups não testados ou réplicas em uma só região
 - **Backups na mesma sala da produção.** Uma inundação ou um incêndio destrói os dois. Mantenha uma cópia fora do local ou na nuvem.
 - **Nunca testar restaurações.** Backups podem estar incompletos ou corrompidos. Restaure regularmente.
 - **Dois circuitos no mesmo caminho físico.** Uma escavadeira corta os dois. Peça diversidade de caminho.
@@ -90,18 +123,19 @@ A diretoria aprova o custo depois de compará-lo com a parada de três dias, que
 - **RTO definido sem o negócio.** Palpites de TI não batem com as necessidades do negócio. Use uma BIA.
 - **Esquecer as configurações dos dispositivos de rede.** Reconstruir um firewall de memória atrasa a recuperação. Faça backup delas.
 - **Esquecer pessoas e acessos no plano.** A equipe precisa saber para onde ir, como se conectar e a quem ligar. Um plano que cobre servidores, mas não a capacidade de VPN, os notebooks e as listas de contatos, falha na primeira manhã de um desastre.
+:::
 
-## Foco do exame
-
+:::exam-lens Avaliar níveis de site de recuperação e disponibilidade
 - Definir RPO, RTO, MTD, MTBF e MTTR e aplicá-los a um cenário.
 - Comparar sites de recuperação frios, mornos, quentes e na nuvem.
 - Explicar projetos ativo-ativo e ativo-passivo, e a redundância em cada camada.
 - Explicar os tipos de backup, a abordagem 3-2-1 e os métodos de teste de DR.
 
-## Resumo
+Pontos principais:
 
 - O RPO limita a perda de dados; o RTO limita a parada; ambos vêm de uma análise de impacto no negócio.
 - Sites de recuperação trocam custo por tempo de recuperação: frio, morno, quente, nuvem.
 - Componentes redundantes e diversos, e pares de alta disponibilidade, eliminam pontos únicos de falha.
 - Backups precisam de cópias fora do local ou imutáveis, e de testes de restauração regulares.
 - Teste o plano e compare os tempos reais de recuperação com as metas.
+:::

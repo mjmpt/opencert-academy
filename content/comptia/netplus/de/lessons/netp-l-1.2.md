@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.2]
 lang: de
 title: "Netzwerkgeräte und Appliances"
 summary: "Router, Switches, Firewalls, Access Points, Load Balancer, Proxys und weitere Appliances, was jedes Gerät leistet und wo es eingesetzt wird."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/firewall
+    title: "Firewall (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["firewall"]
+  - url: https://csrc.nist.gov/glossary/term/router
+    title: "Router (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["router"]
+  - url: https://csrc.nist.gov/glossary/term/switch
+    title: "Switch (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Niederlassung ersetzt einfache Hubs durch Managed Switches und Firewalls
 Ein Unternehmen bezieht ein neues Stockwerk mit 60 Arbeitsplätzen, einem Konferenzraum, einer Anforderung an Gäste-WLAN und einer kleinen Webanwendung auf zwei Servern. Der Netzwerktechniker erhält ein Angebot mit einem Router, einem Core-Switch, vier Access-Switches, zwei Firewalls, Wireless Access Points, einem Controller und einem Load Balancer. Die Büroleitung fragt, warum so viele Geräte nötig sind. Der Techniker muss erklären, was jedes Gerät tut, auf welcher Schicht es arbeitet und was passiert, wenn es weggelassen wird.
+:::
 
-## Was Sie wissen müssen
+## Router, Switches, Firewalls, APs und Load Balancer vergleichen
 
 ### Switches
 
@@ -57,7 +77,7 @@ Ein **IDS** inspiziert Kopien des Datenverkehrs und schlägt Alarm. Ein **IPS** 
 | Medienkonverter | Verbindet Kupfer und Glasfaser |
 | VoIP-Telefon, Kamera, Drucker | Endgeräte, die Adressen, VLANs und PoE benötigen |
 
-## So funktioniert es in der Praxis
+## Jede Appliance in der passenden Enterprise-Ebene platzieren
 
 Das neue Stockwerk lässt sich wie folgt aufbauen:
 
@@ -104,27 +124,33 @@ Vlan    Mac Address       Type        Ports
 | Benutzer verbergen, Webinhalte cachen oder filtern | Proxy | 7 |
 | Angriffe erkennen oder blockieren | IDS oder IPS | 3 bis 7 |
 
-## Häufige Fehler
+Dokumentieren Sie vor dem Hardwarekauf Out-of-Band-Management, PoE-Budgets für APs und Telefone sowie redundante Netzteile.
 
+:::predict Welches Gerät untersucht Layer-7-Anwendungsdaten und führt zustandsbehaftete Sitzungstabellen zwischen Zonen?
+Eine Next-Generation Firewall (NGFW) verfolgt aktive Sitzungen und prüft Anwendungsverkehr, im Gegensatz zu einem Layer-2-Switch.
+:::
+
+:::warning Keine Layer-2-Switches einsetzen, wo Routing-Grenzen nötig sind
 - **Einen Hub oder Unmanaged Switch einsetzen, wo VLANs nötig sind.** Unmanaged Switches können weder VLAN-Tags verarbeiten noch Verkehr trennen.
 - **Die Firewall als einzige Sicherheitsmaßnahme betrachten.** Segmentieren Sie das Netzwerk auch intern.
 - **Ein IDS dort platzieren, wo es den Verkehr nicht sieht.** Ein IDS braucht einen Spiegelport (Mirror Port) oder TAP auf dem zu überwachenden Pfad.
 - **Single Points of Failure belassen.** Eine einzelne Firewall, ein einzelner Core-Switch oder ein einzelner Load Balancer legt den gesamten Standort lahm. Setzen Sie redundante Paare ein.
 - **Forward- und Reverse-Proxy verwechseln.** Forward bedient ausgehende Clients, Reverse schützt eingehend erreichbare Server.
 - **Das PoE-Budget vergessen.** Ein Switch hat eine maximale Gesamtleistung. Rechnen Sie die Wattzahlen für Telefone, Kameras und APs zusammen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Appliances und Rollen auf Geschäftsanforderungen abbilden
 - Wählen Sie die passende Appliance für eine Anforderung aus und benennen Sie deren OSI-Schicht.
 - Unterscheiden Sie zustandslose, zustandsbehaftete und Next-Generation-Firewalls.
 - Kennen Sie den Unterschied zwischen IDS (Alarm) und IPS (Blockierung) sowie zwischen Forward- und Reverse-Proxy.
 - Erklären Sie, welchen Mehrwert ein Controller bei Access Points und ein Layer-3-Switch gegenüber einem Layer-2-Switch bietet.
 - Beschreiben Sie, wie ein Load Balancer die Verfügbarkeit erhöht.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Switches verbinden Hosts innerhalb eines Netzwerks anhand von MAC-Adressen, Router verbinden Netzwerke anhand von IP-Adressen.
 - Firewalls setzen Richtlinien durch; zustandsbehaftete Typen verfolgen Verbindungen, NGFWs zusätzlich Anwendungen.
 - Access Points erweitern das LAN über Funk, und Controller verwalten viele von ihnen zentral.
 - Load Balancer verteilen Anfragen und nehmen ausgefallene Server über Health Checks aus dem Pool.
 - Proxys arbeiten auf Layer 7; ein IDS erkennt Angriffe passiv, während ein IPS sie inline blockiert.
+:::

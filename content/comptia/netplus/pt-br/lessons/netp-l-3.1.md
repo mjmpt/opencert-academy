@@ -1,16 +1,40 @@
 ---
 id: netp-l-3.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-3.1]
 lang: pt-br
 title: "Processos organizacionais: documentação, gestão de mudanças e ciclo de vida"
 summary: "Os processos que mantêm as redes estáveis: documentação (diagramas, inventários, linhas de base), gestão de mudanças, gestão de configuração, gestão de ativos e ciclo de vida, e políticas como uso aceitável e SLAs."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Configuration management (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128, Security-Focused Configuration Management"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://csrc.nist.gov/glossary/term/baseline
+    title: "Baseline (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["baseline"]
+  - url: https://csrc.nist.gov/glossary/term/service_level_agreement
+    title: "Service level agreement (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["service level agreement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Mudança sem aprovação na sexta à tarde causa queda de duas horas
 Uma empresa de logística teve uma interrupção de quatro horas na sexta-feira passada. Um engenheiro alterou uma configuração de roteamento no switch core às 15:00 para resolver um problema pequeno, não avisou ninguém, e a mudança derrubou o link com o armazém. Ninguém mais sabia o que tinha mudado, a última configuração salva tinha oito meses, e o diagrama de rede ainda mostrava um firewall que já havia sido substituído. A revisão do incidente pede processos para que isso não se repita. Esta lição trata do lado organizacional da operação de redes.
+:::
 
-## O que você precisa saber
+## Manter diagramas, baselines, SOPs e controle de mudanças
 
 ### Documentação
 
@@ -73,7 +97,7 @@ Incidentes muitas vezes revelam documentação ausente ou mudanças que não con
 
 Uma **linha de base de segurança** é o conjunto mínimo de configurações que todo dispositivo de um tipo deve ter: serviços não usados desabilitados, protocolos de gerenciamento seguros, registro de logs em um servidor central, texto de aviso, configurações de senha e AAA. As ferramentas de gestão de configuração comparam cada dispositivo com a sua linha de base e informam as diferenças, transformando a política em algo que pode ser verificado todos os dias.
 
-## Como funciona na prática
+## Acompanhar ciclo de vida de ativos da compra ao descarte
 
 A empresa adota um processo leve:
 
@@ -95,8 +119,13 @@ O erro de sexta-feira teria aparecido como este diff de uma linha em poucos minu
 5. **Responsável pela documentação** em cada site, com diagramas revisados trimestralmente e após cada grande mudança.
 6. **Linhas de base**: o monitoramento guarda 90 dias de utilização e latência das interfaces, então a pergunta "está lento?" tem um número para comparar.
 
-## Armadilhas comuns
+Agende atualizações críticas em janelas aprovadas com backup verificado e testes rápidos pós-mudança.
 
+:::predict Por que todo ticket de mudança deve conter plano de rollback documentado?
+Um plano de rollback oferece retorno testado ao último estado funcional caso ocorram falhas.
+:::
+
+:::warning Evitar pular atualização documental após correção emergencial
 - **Mudanças sem plano de rollback.** Quando algo quebra, as pessoas improvisam sob pressão. Escreva o rollback primeiro.
 - **Diagramas que nunca são atualizados.** Documentação errada é pior do que nenhuma. Faça da atualização parte do encerramento de uma mudança.
 - **Sem backups de configuração.** Reconstruir de memória leva horas. Faça backup automático.
@@ -104,18 +133,19 @@ O erro de sexta-feira teria aparecido como este diff de uma linha em poucos minu
 - **Ignorar datas de fim de suporte.** Dispositivos sem correções permanecem na rede por anos. Acompanhe e planeje as substituições.
 - **Sem linha de base.** Você não consegue distinguir o normal do anormal. Colete dados de desempenho continuamente.
 - **Processos tão pesados que as pessoas os evitam.** Se uma mudança trivial precisa de uma semana de aprovações, os engenheiros começam a fazer mudanças por fora. Mantenha as mudanças padrão pré-aprovadas e rápidas, e gaste o tempo de revisão apenas com mudanças arriscadas.
+:::
 
-## Foco do exame
-
+:::exam-lens Aplicar passos de CAB, SOPs e políticas de ciclo de vida
 - Identificar tipos de documentação: diagramas físicos e lógicos, diagramas de rack, IPAM, inventários, linhas de base, SOPs.
 - Explicar as etapas da gestão de mudanças, as aprovações, as janelas de manutenção e o rollback.
 - Explicar a gestão de configuração, as configurações de referência, os backups e o desvio.
 - Descrever a gestão do ciclo de vida (EOL, EOS, atualizações, descomissionamento) e políticas como AUP, SLA, MOU e NDA.
 
-## Resumo
+Pontos principais:
 
 - A documentação registra o que existe, como se conecta e como é o normal.
 - A gestão de mudanças torna as alterações planejadas, aprovadas, agendadas e reversíveis.
 - A gestão de configuração mantém os dispositivos em um estado aprovado, com backup e versionado.
 - A gestão do ciclo de vida acompanha os dispositivos desde a compra até o descarte seguro.
 - Políticas e acordos definem regras e compromissos mensuráveis.
+:::

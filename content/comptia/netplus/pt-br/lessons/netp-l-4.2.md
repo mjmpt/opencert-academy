@@ -1,16 +1,44 @@
 ---
 id: netp-l-4.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-4.2]
 lang: pt-br
 title: "Ataques de rede e seu impacto"
 summary: "Os ataques que um administrador de rede precisa reconhecer: DoS e DDoS, ataques on-path, envenenamento de ARP e de DNS, VLAN hopping, MAC flooding, DHCP e access points falsos, evil twins, phishing e outras engenharias sociais, e malware."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/denial_of_service
+    title: "Denial of service (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["denial"]
+  - url: https://csrc.nist.gov/glossary/term/man_in_the_middle_attack
+    title: "Man-in-the-middle attack (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["attack"]
+  - url: https://csrc.nist.gov/glossary/term/spoofing
+    title: "Spoofing (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["spoofing"]
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-24
+    expect: ["address resolution protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief ARP spoofing intercepta tráfego em andar de visitantes desprotegido
 Na mesma terça-feira, três chamados chegam à equipe de rede de uma universidade. A biblioteca informa que os alunos conectados ao Wi-Fi estão vendo alertas de certificado no portal do aluno. A secretaria financeira relata que o switch do seu setor "ficou lento", e alguém percebeu tráfego dos computadores financeiros passando por um notebook de aluno. E o site público está fora do ar porque recebe vários gigabits por segundo de tráfego lixo. Cada chamado é um ataque diferente. Esta lição trata dos ataques de rede que você precisa reconhecer, o que cada um faz e o que os impede.
+:::
 
-## O que você precisa saber
+## Reconhecer DDoS, envenenamento ARP/DNS, salto de VLAN e phishing
 
 ### Ataques de disponibilidade
 
@@ -61,7 +89,7 @@ Vírus, worms (que se espalham sozinhos pela rede), trojans, ransomware, spyware
 
 A maioria dos ataques deixa rastros nas ferramentas que você já tem: logs do switch para violações de port security e mudanças de MAC, contadores de descarte do DHCP snooping e do dynamic ARP inspection, relatórios de APs falsos no controlador sem fio, logs de firewall e de fluxo para inundações, e logs de DNS para consultas incomuns.
 
-## Como funciona na prática
+## Associar cada vetor de ataque à camada OSI e ao impacto
 
 A equipe da universidade trata os três chamados:
 
@@ -86,26 +114,32 @@ interface GigabitEthernet1/0/48
 
 Cada incidente é documentado com o nome do ataque, as evidências e o controle adicionado.
 
-## Armadilhas comuns
+Combine DHCP snooping, DAI e port security com monitoramento de DNS e fluxos de borda.
 
+:::predict Qual recurso de switch mitiga ARP spoofing validando vínculos IP-MAC via DHCP snooping?
+Dynamic ARP Inspection (DAI) descarta pacotes ARP falsificados que divergem da tabela confiável.
+:::
+
+:::warning Evitar deixar DHCP snooping desativado em switches de acesso
 - **Ignorar alertas de certificado.** Muitas vezes são o único sinal visível de um ataque on-path.
 - **Portas de acesso deixadas em modo de trunk dinâmico.** Isso permite o switch spoofing. Configure o modo de acesso explicitamente.
 - **Não usar DHCP snooping.** Qualquer dispositivo pode virar um servidor DHCP. Ative o recurso e confie apenas nos uplinks.
 - **Manter resolvedores DNS ou servidores NTP abertos.** Eles são usados para amplificar ataques contra outros. Restrinja-os.
 - **Tratar o phishing apenas como problema do usuário.** Adicione filtragem e MFA para que um clique não comprometa a rede.
 - **Redes planas.** Worms e ransomware se espalham por tudo. Segmente.
+:::
 
-## Foco do exame
-
+:::exam-lens Identificar assinaturas de ataque, camadas-alvo e mitigações iniciais
 - Identifique ataques DoS, DDoS, de amplificação e de reflexão, e suas defesas.
 - Reconheça ataques on-path: envenenamento de ARP, envenenamento de DNS, DHCP falso, evil twin e AP falso.
 - Explique o MAC flooding e o VLAN hopping e os recursos do switch que os impedem.
 - Identifique a engenharia social e os ataques a senhas, e o impacto do malware nas redes.
 
-## Resumo
+Pontos principais:
 
 - Ataques DDoS esgotam a largura de banda, as tabelas de conexão ou as aplicações; use a proteção do provedor.
 - Ataques on-path exploram a confiança em ARP, DNS, DHCP e Wi-Fi; recursos de switch e de rede sem fio os bloqueiam.
 - MAC flooding e VLAN hopping têm como alvo os switches; port security e modos de porta estritos os impedem.
 - Engenharia social e ataques a senhas têm como alvo as pessoas; MFA e treinamento reduzem o risco.
 - A segmentação limita o quanto o malware consegue se espalhar.
+:::

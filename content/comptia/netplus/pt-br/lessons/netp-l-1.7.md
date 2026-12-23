@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.7
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
 lang: pt-br
 title: "Endereçamento IPv4 e sub-redes"
 summary: "Classes de endereços, faixas privadas e especiais, notação CIDR, máscaras de sub-rede e a aritmética de dividir uma rede em sub-redes."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-11-23
+    expect: ["private internets"]
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR) (IETF)"
+    checked: 2026-11-23
+    expect: ["prefix"]
+  - url: https://www.rfc-editor.org/rfc/rfc3927
+    title: "RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses (IETF)"
+    checked: 2026-11-23
+    expect: ["169.254"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Novo andar esgota endereços IPv4 em uma rede /24 plana
 Uma empresa em crescimento recebeu o bloco `192.168.10.0/24` para o seu escritório e precisa de quatro redes separadas: 50 funcionários, 25 servidores e impressoras, 12 visitantes e uma rede de gerenciamento com 6 dispositivos. O engenheiro de rede precisa dividir o único `/24` em sub-redes do tamanho certo, sem sobreposição e com espaço para crescer. Errar isso significa dispositivos que não se alcançam ou um bloco que se esgota em seis meses.
+:::
 
-## O que você precisa saber
+## Calcular máscaras IPv4, blocos CIDR e hosts utilizáveis
 
 ### A anatomia de um endereço IPv4
 
@@ -63,20 +82,57 @@ Para qualquer tamanho de prefixo `n`:
 
 Para encontrar a rede, o broadcast e a faixa de um host como `192.168.10.77/26`: o tamanho do bloco é 64, então as sub-redes começam em 0, 64, 128 e 192. O 77 cai no bloco que começa em 64. O endereço de rede é `192.168.10.64`, o broadcast é `192.168.10.127` (o próximo bloco menos 1), e a faixa utilizável vai de `.65` a `.126`.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-1-7-subnet-26",
+  "type": "subnet",
+  "title": "Calcular uma sub-rede IPv4 /26 de filial",
+  "prompt": "Informe máscara de sub-rede, endereço de rede, broadcast e total de hosts utilizáveis.",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "cidr": "192.168.10.64/26",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "Máscara de sub-rede (decimal com pontos)",
+      "answer": "255.255.255.192",
+      "explain": "26 bits usam 2 bits no último octeto: 128 + 64 = 192."
+    },
+    {
+      "field": "network",
+      "label": "Endereço de rede",
+      "answer": "192.168.10.64",
+      "explain": "Bloco de tamanho 64, iniciando a segunda /26 em .64."
+    },
+    {
+      "field": "broadcast",
+      "label": "Endereço de broadcast",
+      "answer": "192.168.10.127",
+      "explain": "A próxima sub-rede começa em .128, logo broadcast é .127."
+    },
+    {
+      "field": "hosts",
+      "label": "Hosts utilizáveis",
+      "answer": "62",
+      "explain": "64 endereços menos rede (.64) e broadcast (.127) resultam em 62."
+    }
+  ]
+}
+```
 
-Ordene os requisitos do maior para o menor e dê a cada um o menor bloco que cabe (variable length subnet masking, VLSM).
+## Verify network IDs, broadcast addresses, and host ranges
 
-| Rede | Hosts necessários | Prefixo | Bloco | Sub-rede |
+Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
+
+| Network | Hosts needed | Prefix | Block | Subnet |
 |---|---|---|---|---|
-| Funcionários | 50 | /26 (62 utilizáveis) | 64 | 192.168.10.0/26 |
-| Servidores | 25 | /27 (30 utilizáveis) | 32 | 192.168.10.64/27 |
-| Visitantes | 12 | /28 (14 utilizáveis) | 16 | 192.168.10.96/28 |
-| Gerenciamento | 6 | /29 (6 utilizáveis) | 8 | 192.168.10.112/29 |
+| Staff | 50 | /26 (62 usable) | 64 | 192.168.10.0/26 |
+| Servers | 25 | /27 (30 usable) | 32 | 192.168.10.64/27 |
+| Guests | 12 | /28 (14 usable) | 16 | 192.168.10.96/28 |
+| Management | 6 | /29 (6 usable) | 8 | 192.168.10.112/29 |
 
-Verifique que não há sobreposição: funcionários cobrem .0 a .63, servidores .64 a .95, visitantes .96 a .111, gerenciamento .112 a .119. O restante, de `192.168.10.120` a `.255`, fica livre para crescimento. Observe que a rede de gerenciamento precisa de exatamente 6 hosts mais um endereço de gateway, então 6 utilizáveis não bastam quando o gateway é contado. Um engenheiro cuidadoso escolheria /28, com 14 utilizáveis.
+Verify there is no overlap: Staff covers .0 to .63, servers .64 to .95, guests .96 to .111, management .112 to .119. The remaining `192.168.10.120` to `.255` is free for growth. Note the management network needs exactly 6 hosts plus a gateway address, so 6 usable hosts is not enough once the gateway is counted. A careful engineer would choose /28 instead, giving 14 usable.
 
-Agora confira o resultado em um host. No Windows:
+Now check the result on a host. On Windows:
 
 ```
 C:\> ipconfig
@@ -86,9 +142,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : 192.168.10.1
 ```
 
-`192.168.10.37` com máscara `.192` está no bloco que começa em 0, então a rede é `192.168.10.0` e o gateway `.1` está na mesma sub-rede. Se o gateway fosse `192.168.10.65`, o host não conseguiria alcançá-lo diretamente.
+`192.168.10.37` with mask `.192` is in the block starting at 0, so the network is `192.168.10.0` and the gateway `.1` is in the same subnet. If the gateway were `192.168.10.65`, the host would not be able to reach it directly.
 
-No Linux, as mesmas informações aparecem com:
+On Linux the same information appears with:
 
 ```
 $ ip -br addr
@@ -110,27 +166,33 @@ Uma fórmula rápida para o número de sub-redes: tomar emprestados `b` bits da 
 
 Repare na segunda linha: com /23, os blocos vão de 4.0 a 5.255 e de 6.0 a 7.255, então 5.10 e 6.10 estão em sub-redes diferentes, mesmo parecendo próximos. Sempre calcule o bloco, nunca adivinhe.
 
-## Armadilhas comuns
+Confira o tamanho do bloco e limites da máscara antes de criar escopos DHCP para evitar sobreposições.
 
+:::predict Quantos endereços IPv4 utilizáveis cabem em uma sub-rede /26?
+Uma /26 deixa 6 bits de host (64 endereços no total). Retirando rede e broadcast restam 62 hosts utilizáveis.
+:::
+
+:::warning Evitar atribuir endereço de rede ou broadcast a interfaces de servidor
 - **Esquecer de subtrair dois.** Os endereços de rede e de broadcast não podem ser atribuídos a hosts (exceto no /31 ponto a ponto).
 - **Sub-redes sobrepostas.** Aloque primeiro as maiores e confirme que cada bloco começa em um múltiplo do seu tamanho.
 - **Usar o gateway errado.** O gateway precisa estar dentro da sub-rede do host.
 - **Dimensionar só para hoje.** Planeje um crescimento de 25 a 50 por cento.
 - **Confundir endereços privados com APIPA.** Um endereço `169.254.x.x` indica que o DHCP falhou, e não que a rede é privada por projeto.
 - **Ler mal as máscaras.** `255.255.255.224` é /27, não /28. Memorize a tabela ou conte os bits.
+:::
 
-## Foco do exame
-
+:::exam-lens Executar cálculos CIDR e de hosts com rapidez e precisão
 - Determinar a rede, o broadcast, o primeiro e o último endereço utilizável a partir de um IP e uma máscara.
 - Escolher uma máscara de sub-rede para um número dado de hosts ou sub-redes.
 - Reconhecer endereços RFC 1918, APIPA, loopback e multicast.
 - Decidir se dois hosts estão na mesma sub-rede.
 - Converter entre máscaras em notação decimal pontuada e notação CIDR.
 
-## Resumo
+Pontos principais:
 
 - Um endereço IPv4 tem 32 bits, divididos pela máscara em parte de rede e parte de host.
 - Hosts utilizáveis são iguais a 2^(bits de host) menos 2, e o tamanho do bloco é igual a 256 menos o octeto interessante da máscara.
 - A RFC 1918 define 10/8, 172.16/12 e 192.168/16 como espaço privado.
 - O VLSM dá a cada rede o menor bloco que cabe, das maiores para as menores.
 - `169.254.0.0/16` indica falha do DHCP, e 127.0.0.0/8 é o loopback.
+:::

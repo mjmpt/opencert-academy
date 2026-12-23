@@ -1,16 +1,44 @@
 ---
 id: netp-l-5.2
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.2]
 lang: de
 title: "Fehlerbehebung bei Verkabelung und physischen Schnittstellen"
 summary: "Wie Sie Layer-1-Probleme finden und beheben: Kabelfehler und Kategorien, Dämpfung, Übersprechen und Störungen, Glasfaserprobleme, Transceiver-Fehlpaarungen, Schnittstellenzähler (CRC, Runts, Giants), PoE-Probleme und Port-Status."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://www.ieee802.org/3/bt/
+    title: "IEEE 802.3bt DTE Power via MDI over 4-Pair (IEEE 802.3 WG)"
+    checked: 2026-11-24
+    expect: ["4-pair"]
+  - url: https://www.man7.org/linux/man-pages/man8/ethtool.8.html
+    title: "ethtool(8), Linux manual page"
+    checked: 2026-12-23
+    expect: ["ethtool"]
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip(8), Linux manual page"
+    checked: 2026-12-23
+    expect: ["statistics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Arbeitsplatz fällt auf 100 Mbit/s Half-Duplex mit steigenden CRC-Fehlern zurück
 Ein Lagerbüro meldet, dass drei PCs nahe der Laderampe tagsüber ständig die Netzwerkverbindung verlieren und eine neue Sicherheitskamera an der Rampenwand überhaupt nicht mit Strom versorgt wird. Der Switch zeigt, dass die Ports der PCs fortlaufend hoch- und herunterfahren. Der Lagerleiter sagt, die Kabel hätten jahrelang problemlos funktioniert, doch letzten Monat wurden Gabelstapler verlegt und ein neuer Förderbandmotor installiert. Der Techniker vermutet physische Probleme und muss dies nachweisen.
+:::
 
-## Was Sie wissen müssen
+## Unterbrechungen, Kurzschlüsse, Dämpfung, Duplex-Konflikte und Übersprechen erkennen
 
 ### Anzeichen eines Layer-1-Problems
 
@@ -66,11 +94,57 @@ Kabeltester und **Zertifizierer** (Verdrahtungsplan, Länge, NEXT, bestanden ode
 
 Vor tiefergehenden Tests: Link-LED und Port-Status prüfen; beide Stecker neu einstecken; ein bekanntermaßen funktionierendes Patchkabel testen; einen anderen Switch-Port ausprobieren; Geschwindigkeit und Duplex prüfen; Fehlerzähler auslesen und zurücksetzen; bei Glasfaser beide Stecker inspizieren und reinigen sowie übereinstimmende Transceiver-Typen bestätigen. Diese Prüfungen dauern Minuten und lösen einen Großteil der physischen Probleme.
 
-## So funktioniert es in der Praxis
+```oca-lab
+{
+  "id": "netp-l-5-2-phy-terminal",
+  "type": "terminal",
+  "title": "Degradierte physische Schnittstelle prüfen",
+  "prompt": "Prüfe Linkgeschwindigkeit, Duplexmodus und Fehlerzähler von eth0, um Kabel- oder Duplexprobleme einzugrenzen. Simulierte Ergebnisse. Diese Befehle lesen nur den Schnittstellenstatus und ändern keine Linkeinstellungen.",
+  "trademark": "Simuliertes Browser-Lab zu Themen der CompTIA Network+ (N10-009) Prüfung. CompTIA und Network+ sind eingetragene Marken von CompTIA, Inc. OpenCert Academy ist nicht mit CompTIA verbunden.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "ethtool",
+      "prompt": "Prüfe ausgehandelte Geschwindigkeit, Duplexmodus und Linkerkennung auf eth0.",
+      "hint": "ethtool eth0",
+      "accept": [
+        "^ethtool\\s+eth0\\s*$"
+      ],
+      "output": "Settings for eth0:\n  Speed: 100Mb/s\n  Duplex: Half\n  Auto-negotiation: off\n  Link detected: yes",
+      "diagnostics": [
+        {
+          "match": "ping",
+          "why": "Prüfe die physischen Linkeinstellungen zuerst mit ethtool eth0, bevor du Layer-3-Pings ausführst."
+        }
+      ]
+    },
+    {
+      "id": "iplink",
+      "prompt": "Prüfe aggregierte RX/TX-Schnittstellenfehler und Kollisionen auf eth0.",
+      "hint": "ip -s link show eth0",
+      "accept": [
+        "^ip\\s+-s\\s+link\\s+show\\s+eth0\\s*$"
+      ],
+      "output": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    RX: bytes packets errors dropped missed mcast\n    9482100 10122 412 0 0 0\n    TX: bytes packets errors dropped carrier collsns\n    4819900 9911 0 0 0 289",
+      "diagnostics": [
+        {
+          "match": "^ip\\s+addr",
+          "why": "Prüfe die physischen Linkeinstellungen zuerst mit ethtool eth0, bevor du Layer-3-Pings ausführst."
+        }
+      ]
+    }
+  ],
+  "hostTitle": "netops@phy-lab:~ - bash (SSH)",
+  "promptText": "[netops@phy-lab ~]$",
+  "envBadge": "RHEL 9 | simulierte schreibgeschützte CLI"
+}
+```
 
-Die Untersuchung des Technikers:
+## Use cable testers, OTDRs, loopbacks, and interface counters
 
-1. **Schnittstellenzähler** auf den drei PC-Ports:
+The technician's investigation:
+
+1. **Interface counters** on the three PC ports:
 
 ```
 switch# show interfaces GigabitEthernet1/0/14 counters errors
@@ -81,12 +155,12 @@ switch# show logging | include 1/0/14
 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to up
 ```
 
-Hohe FCS-Fehler und Link Flaps auf allen drei Ports, die in derselben Kabelrinne liegen.
+High FCS errors and flaps on all three ports, which share one cable tray.
 
-2. **Kabelweg abgehen**: Die Rinne verläuft nun über 8 Meter direkt neben dem Stromkabel des neuen Förderbandmotors. Die Kabel sind ungeschirmte Cat-5e-Leitungen.
-3. **Messen**: Ein Kabelzertifizierer zeigt auf zwei der drei Strecken fehlgeschlagene NEXT-Werte. Ein TDR-Test auf der dritten Strecke lokalisiert einen Fehler bei 63 m, wo ein Gabelstapler die Kabelrinne gequetscht hat.
-4. **Beheben**: Die Kabel in eine eigene Rinne mit mindestens 30 cm Abstand zur Motorstromleitung umverlegen, die beschädigte Strecke durch Cat 6A ersetzen, beide Enden nach T568B neu auflegen und alle drei Strecken erneut zertifizieren.
-5. **Kamera**: `show power inline` zeigt, dass der Port 15,4 W liefert (Klasse 802.3af), die Kamera aber PoE+ mit rund 25 W benötigt. Der Port wird auf einen PoE+-fähigen Switch umgelegt.
+2. **Walk the path**: the tray now runs alongside the new conveyor motor's power cable for 8 meters. The cables are unshielded Cat 5e.
+3. **Test**: a cable certifier shows failing NEXT values on two of the three runs. A TDR test on the third shows a fault at 63 m, where a forklift crushed the tray.
+4. **Fix**: reroute the cables in a separate tray at least 30 cm from the motor power line, replace the damaged run with Cat 6A, re-terminate following T568B at both ends, then recertify all three.
+5. **Camera**: `show power inline` shows the port giving 15.4 W (802.3af class), but the camera needs PoE+ at about 25 W. The port is moved to a PoE+ capable switch.
 
 ```
 switch# show power inline GigabitEthernet1/0/22
@@ -96,8 +170,30 @@ Gi1/0/22  auto   faulty 0.0    n/a     n/a    15.4
 
 6. **Prüfen**: Zähler zurückgesetzt, nach einem vollen Arbeitstag keine neuen Fehler, Kamera liefert Bild.
 
-## Häufige Fehler
+Vergleichen Sie stets beide Link-Enden parallel: Geschwindigkeit, Duplex, Auto-Negotiation und optische Empfangsleistung.
 
+Bei einem Linux-Endgerät sind die ersten beiden Prüfungen schreibgeschützt und liefern einen Ausgangswert, bevor jemand Hardware neu steckt oder ersetzt:
+
+```
+$ ethtool eth0
+Speed: 100Mb/s
+Duplex: Half
+Auto-negotiation: off
+Link detected: yes
+$ ip -s link show dev eth0
+RX: bytes packets errors dropped missed mcast
+   9482100 10122 412 0 0 0
+TX: bytes packets errors dropped carrier collsns
+   4819900 9911 0 0 0 289
+```
+
+Dies ist eine simulierte Ticket-Stichprobe, kein für alle Treiber verbindliches Ausgabeformat. Der Link ist physisch aktiv, aber Half-Duplex und steigende Fehler- und Kollisionszähler sprechen dafür, den Switchport und die gesamte Kabelstrecke zu prüfen. Vergleiche `ethtool eth0` an beiden Enden, wenn auch das andere Endgerät Linux nutzt, und prüfe den ausgehandelten Duplexmodus sowie die Zähler am Switch. Erzwinge nicht nur an einer Seite Full-Duplex als schnelle Lösung: abweichende Einstellungen können weitere Kollisionen verursachen. Wenn beide Seiten korrekt aushandeln und die Fehler weiter steigen, prüfe Patchkabel und Wandstrecke mit einem Zertifizierer und untersuche anschließend die Umgebung auf Schäden oder EMI. Notiere die Ausgangswerte und vergleiche ein neues Zeitintervall, damit alte Summen nicht wie ein aktueller Fehler wirken.
+
+:::predict Was verursacht meist späte Kollisionen und steigende FCS/CRC-Fehler an einem Kupferport?
+Ein Duplex-Mismatch (Full vs. Half Duplex) oder physische Kabelschäden beziehungsweise EMI.
+:::
+
+:::warning Steigende CRC- oder Input-Error-Zähler auf aktiven Links nie ignorieren
 - **Switches tauschen, bevor Kabel getestet wurden.** Die meisten flappenden Links sind Kabel- oder Steckerprobleme.
 - **Alte Zählerstände ignorieren.** Setzen Sie sie zurück und messen Sie neue Fehler.
 - **Datenkabel direkt neben Stromkabeln oder Motoren verlegen.** Halten Sie Abstand ein oder nutzen Sie sauber geerdete geschirmte Kabel.
@@ -105,19 +201,20 @@ Gi1/0/22  auto   faulty 0.0    n/a     n/a    15.4
 - **Gemischte Transceiver-Typen.** Beide Enden einer Glasfaserverbindung müssen zueinander passende Optiken und Fasertypen verwenden.
 - **Unterdimensionierte PoE-Ports.** Prüfen Sie die Geräteklasse und den PoE-Standard des Ports.
 - **Patchkabel und Endgeräteseite vergessen.** Techniker messen häufig nur die fest verlegte Strecke in der Wand und übersehen die kurzen Patchkabel sowie die Netzwerkkarte des Endgeräts. Testen Sie den gesamten Kanal vom Switch-Port bis zum Gerät und tauschen Sie zuerst die Patchkabel, da diese am häufigsten ausfallen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Physical-Layer-Symptome den passenden Kabeln, Optiken und Testern zuordnen
 - Schnittstellenstatus und Zähler auswerten: CRC, Runts, Giants, Late Collisions, Drops, Flaps.
 - Kupferprobleme erkennen: Kategorie- und Längengrenzen, Dämpfung, Übersprechen, EMI, falsche Belegung, Beschädigung.
 - Glasfaserprobleme erkennen: verschmutzte Stecker, Biegeradius, vertauschtes TX/RX, unpassende Transceiver und Fasertypen.
 - PoE-Budget- und Standard-Abweichungen diagnostizieren.
 - Das passende Werkzeug wählen: Zertifizierer, Tester, Toner, TDR, OTDR, Lichtleistungs-Messgerät.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Layer-1-Probleme zeigen sich durch flappende Links, niedrige Geschwindigkeiten und Fehlerzähler.
 - Kupfer fällt durch Länge, Kategorie, Übersprechen, Störungen und schlechte Stecker aus.
 - Glasfaser fällt durch Schmutz, enge Biegungen, vertauschte Fasern und unpassende Optiken aus.
 - PoE-Probleme entstehen durch Budgets und Standards.
 - Messen Sie mit dem richtigen Werkzeug, bevor Sie Hardware austauschen.
+:::

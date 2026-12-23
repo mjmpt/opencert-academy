@@ -1,16 +1,52 @@
 ---
 id: netp-l-5.5
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-5.5]
 lang: pt-br
 title: "Ferramentas e comandos de solução de problemas de rede"
 summary: "Qual ferramenta usar para cada problema: ping, traceroute, nslookup e dig, ipconfig e ip, arp, netstat e ss, tcpdump e Wireshark, nmap, iperf, analisadores de Wi-Fi, ferramentas de cabo e de espectro, e comandos show dos dispositivos."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+    title: "ping (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ping"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+    title: "tracert (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["tracert"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+    title: "netstat (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["netstat"]
+  - url: https://man7.org/linux/man-pages/man8/ip.8.html
+    title: "ip(8), Linux manual page"
+    checked: 2026-11-24
+    expect: ["ip"]
+  - url: https://man7.org/linux/man-pages/man8/ss.8.html
+    title: "ss(8), Linux manual page"
+    checked: 2026-11-24
+    expect: ["socket"]
+  - url: https://man7.org/linux/man-pages/man8/traceroute.8.html
+    title: "traceroute(8), Linux manual page"
+    checked: 2026-11-24
+    expect: ["traceroute"]
+  - url: https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps
+    title: "Test-NetConnection (NetTCPIP) (Microsoft Learn)"
+    checked: 2026-12-23
+    expect: ["TcpTestSucceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Perda intermitente de pacotes exige checagem CLI salto a salto
 Uma nova técnica júnior de redes entra em um provedor de serviços gerenciados. Na primeira semana, ela recebe chamados como "servidor lento", "não consigo alcançar o site do parceiro", "a porta 443 está aberta no novo firewall?" e "o Wi-Fi cai no armazém". Ela conhece os nomes dos comandos, mas não sabe qual deles responde a cada pergunta. Seu mentor lhe dá uma regra: primeiro nomeie a pergunta, depois escolha a ferramenta que responde exatamente a ela. Esta lição é esse conjunto de ferramentas.
+:::
 
-## O que você precisa saber
+## Escolher ping, traceroute, dig, arp, ss, tcpdump e nmap
 
 ### Ferramentas de linha de comando
 
@@ -63,11 +99,54 @@ A maioria dos switches e roteadores tem comandos "show" semelhantes. Os nomes va
 
 Mantenha uma lista pessoal dos comandos que você mais usa, com exemplos de saída de uma rede saudável. Saber como é a saída normal de um `traceroute`, de um `show interfaces` ou de um `ss` na sua própria rede é o que permite identificar rapidamente a linha anormal durante um incidente.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-5-5-tools-terminal",
+  "type": "terminal",
+  "title": "Executar diagnóstico CLI multicamada",
+  "prompt": "Inspecione vizinhos ARP, sockets em escuta e resultados DNS. Saídas simuladas; nenhuma configuração é alterada e nenhuma consulta DNS é enviada neste laboratório.",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "arp",
+      "prompt": "Exiba vizinhos IP-para-MAC de camada 2 em eth0.",
+      "hint": "ip neigh show dev eth0",
+      "accept": [
+        "^ip\\s+neigh\\s+show\\s+dev\\s+eth0\\s*$"
+      ],
+      "output": "192.0.2.1 dev eth0 lladdr 00:1a:2b:3c:4d:5e REACHABLE"
+    },
+    {
+      "id": "ss",
+      "prompt": "Liste sockets TCP e UDP em escuta com portas numéricas.",
+      "hint": "ss -tuln",
+      "accept": [
+        "^ss\\s+-tuln\\s*$"
+      ],
+      "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\\nudp   UNCONN 0      0      0.0.0.0:68       0.0.0.0:*\\ntcp   LISTEN 0      128    0.0.0.0:22       0.0.0.0:*\\ntcp   LISTEN 0      128    0.0.0.0:443      0.0.0.0:*"
+    },
+    {
+      "id": "dig",
+      "prompt": "Resolva o registro A de app.example.com e mostre somente as respostas.",
+      "hint": "dig app.example.com A +noall +answer",
+      "accept": [
+        "^dig\\s+app\\.example\\.com\\s+A\\s+\\+noall\\s+\\+answer\\s*$"
+      ],
+      "output": "app.example.com. 300 IN A 203.0.113.25"
+    }
+  ],
+  "hostTitle": "netops@diag-lab:~ - bash (SSH)",
+  "promptText": "[netops@diag-lab ~]$",
+  "envBadge": "RHEL 9 | CLI simulada somente leitura"
+}
+```
 
-Os primeiros chamados da técnica júnior, resolvidos com a ferramenta certa:
+## Interpret CLI outputs accurately during active incidents
 
-1. **"Não consigo alcançar o site do parceiro"**:
+The junior technician's first tickets, solved with the right tool:
+
+1. **"Can't reach the partner site"**:
 
 ```
 C:\> tracert -d 198.51.100.20
@@ -77,9 +156,9 @@ C:\> tracert -d 198.51.100.20
   4    *        *        *     Request timed out.
 ```
 
-O caminho para depois do roteador do provedor. O `pathping` confirma 100 por cento de perda no salto 4. Ela abre um chamado com o provedor, com o traceroute anexado.
+The path stops after the provider's router. `pathping` confirms 100 percent loss at hop 4. She opens a ticket with the provider, with the traceroute attached.
 
-2. **"A porta 443 está aberta no novo firewall?"**:
+2. **"Is port 443 open on the new firewall?"**:
 
 ```
 PS> Test-NetConnection portal.example.com -Port 443
@@ -92,8 +171,27 @@ Resolvido em um único comando, sem achismos.
 4. **"O Wi-Fi cai no armazém"**: um analisador de Wi-Fi mostra sinal de -80 dBm perto das estantes e um AP do vizinho no mesmo canal. O chamado vai para a equipe de redes sem fio com capturas de tela.
 5. **"Em qual porta está a impressora de etiquetas?"**: a partir do endereço MAC da impressora (na página de configuração dela), o `show mac address-table address 0011.2233.4455` mostra `Gi1/0/17`, e o `show lldp neighbors` confirma o caminho do uplink.
 
-## Armadilhas comuns
+Para um chamado no Windows que informa que um portal não abre, teste o destino e a porta TCP exatos a partir da estação afetada:
 
+```
+PS C:\> Test-NetConnection portal.example.com -Port 443
+ComputerName     : portal.example.com
+RemoteAddress    : 203.0.113.25
+RemotePort       : 443
+TcpTestSucceeded : False
+```
+
+Este é um exemplo simulado. `TcpTestSucceeded : False` significa que a conexão TCP não foi concluída a partir daquela origem naquele momento; isso não identifica o firewall como causa. Verifique a resolução de nomes, a rota e a interface de origem selecionada, o serviço em escuta e a política em cada limite. Se a consulta retornar um endereço diferente do esperado pela equipe da aplicação, corrija o DNS primeiro. Se o DNS estiver correto, mas a rota passar por uma VPN de contingência, compare com uma estação que funciona e registre os endereços de origem antes de pedir à equipe do firewall que revise os logs. Um teste de porta bem-sucedido prova apenas que o handshake TCP foi concluído, não que TLS, autenticação ou a aplicação web estejam funcionando. Se o handshake funcionar, mas o portal continuar falhando, use o navegador ou a verificação de integridade da aplicação que tiver sido aprovada e guarde o status e o horário no chamado.
+
+Para uma verificação autorizada em um switch, capture uma referência antes de mudar qualquer coisa: registre o prompt do dispositivo e o nível de privilégio, execute os comandos somente leitura `show interfaces status` e `show logging` correspondentes e cole as linhas relevantes no chamado de mudança. No Linux, `ss -tuln` lista sockets em escuta, mas não prova que um firewall remoto permite acessá-los. `ip neigh` mostra apenas informações de vizinhos no link local. `dig app.example.com A` consulta o DNS por um registro A, enquanto `dig app.example.com AAAA` consulta IPv6; uma resposta DNS correta não prova que o serviço está acessível. Esses limites evitam tratar uma ferramenta como evidência mais ampla do que ela fornece.
+
+Confirme se o salto apenas limita respostas ICMP TTL-Exceeded antes de culpá-lo.
+
+:::predict Qual ferramenta captura pacotes ao vivo em uma interface para inspeção de cabeçalhos?
+`tcpdump` captura pacotes brutos para inspecionar cabeçalhos, flags e retransmissões.
+:::
+
+:::warning Evitar assumir que um timeout ICMP no traceroute significa perda real de pacotes
 - **Usar o ping como único teste.** O ICMP pode estar bloqueado ou ser tratado de forma diferente da aplicação. Teste a porta real.
 - **Ler timeouts do traceroute como falhas.** Alguns roteadores não respondem às sondas do traceroute, mas encaminham o tráfego. Observe onde o caminho realmente para.
 - **Fazer varreduras sem permissão.** Varreduras de porta podem violar a política interna ou a lei. Obtenha autorização.
@@ -101,15 +199,15 @@ Resolvido em um único comando, sem achismos.
 - **Testes de velocidade com um servidor aleatório.** Os resultados variam; use o iperf3 entre as suas próprias pontas para números reais.
 - **Não salvar as saídas.** Cole as saídas dos comandos no chamado; elas são a evidência.
 - **Executar comandos no dispositivo errado.** Em um incidente movimentado, é fácil digitar na janela SSH errada. Configure nomes de host e prompts descritivos em todos os dispositivos, e confira o prompt antes de executar qualquer coisa que altere o estado, como zerar contadores ou desligar interfaces.
+:::
 
-## Foco do exame
-
+:::exam-lens Associar comandos de diagnóstico às camadas OSI e evidências
 - Escolha o comando certo para cada pergunta: ipconfig ou ip, ping, tracert ou traceroute, pathping ou mtr, nslookup ou dig, arp, netstat ou ss.
 - Escolha ferramentas de análise: analisador de protocolo, scanner de porta, iperf, analisadores de Wi-Fi e de espectro.
 - Conheça os comandos show comuns dos dispositivos e o que o LLDP e o CDP revelam.
 - Associe ferramentas de hardware a problemas físicos.
 
-## Resumo
+Pontos principais:
 
 - Primeiro nomeie a pergunta, depois escolha a ferramenta que a responde.
 - Endereçamento: ipconfig ou ip; alcance: ping; caminho: traceroute; nomes: nslookup ou dig.
@@ -117,3 +215,4 @@ Resolvido em um único comando, sem achismos.
 - Capturas de pacotes mostram o que realmente acontece no meio físico.
 - Os comandos show dos dispositivos e o LLDP ou CDP revelam portas, VLANs, rotas e vizinhos.
 - Cole as saídas dos comandos no chamado, porque elas são a evidência para o próximo técnico que trabalhar nele.
+:::

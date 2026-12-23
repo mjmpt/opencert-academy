@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.1]
 lang: ja
 title: "OSI モデルをレイヤーごとに理解する"
 summary: "7 つの各レイヤーの役割、そこに位置する機器やプロトコル、および障害箇所を特定するためのモデルの使い方を解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["internet protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["transmission control protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief チケット: リンクLEDが緑なのにファイル転送がタイムアウトする
 午前 9 時 10 分、ある支社から「インターネットがダウンしている」と報告が入りました。ヘルプデスクには 3 件の異なる症状を整理する任務が課せられています。1 人目のユーザーはノート PC のリンクランプが点灯していません。2 人目は `https://10.20.0.5` は開けますが `https://intranet` が開けません。3 人目はゲートウェイへの ping は通りますが、Web アプリがタイムアウトします。3 つの異なる症状は、3 つの異なるレイヤーの問題を示しています。Open Systems Interconnection (OSI) 参照モデルは、チームが「それはレイヤー 1 の問題だ」「レイヤー 7 らしい」と共通の語彙で会話し、1 分以内に適切なツールへ移るための枠組みを提供します。
+:::
 
-## 押さえておくべきこと
+## OSI参照モデル7層それぞれの責務を追跡する
 
 ### 階層モデルが存在する理由
 
@@ -60,12 +80,87 @@ summary: "7 つの各レイヤーの役割、そこに位置する機器やプ�
 
 送信側の各レイヤーはプロトコルデータ単位 (PDU) を組み立て、受信側の対向するレイヤーがそれを読み取ります。レイヤー 4 の PDU はセグメント (TCP) またはデータグラム (UDP)、レイヤー 3 ではパケット、レイヤー 2 ではフレーム、レイヤー 1 ではビットです。次のレッスンでは、ヘッダーが付加および除去される仕組み (カプセル化と非カプセル化) を扱います。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "netp-l-1-1-osi-encap",
+  "mode": "flow",
+  "platform": "OSI 7層スタック",
+  "title": "アプリケーションデータから物理ビットまでのカプセル化",
+  "caption": "各層が上位データに自身のヘッダー（第2層ではトレーラーも）を付加して送信します。",
+  "trademark": "CompTIA Network+ (N10-009) 試験領域のトピックに基づく図解です。CompTIA および Network+ は CompTIA, Inc. の登録商標です。OpenCert Academy は CompTIA と提携していません。",
+  "nodes": [
+    {
+      "id": "l7",
+      "label": "L7〜L5 データ",
+      "sub": "HTTP / DNS ペイロード"
+    },
+    {
+      "id": "l4",
+      "label": "L4 セグメント",
+      "sub": "TCP / UDP ポート"
+    },
+    {
+      "id": "l3",
+      "label": "L3 パケット",
+      "sub": "送信元/宛先IP"
+    },
+    {
+      "id": "l2",
+      "label": "L2 フレーム",
+      "sub": "MAC + FCS"
+    },
+    {
+      "id": "l1",
+      "label": "L1 ビット",
+      "sub": "銅線 / 光 / 無線"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. アプリケーションデータ作成",
+      "note": "第7〜5層が転送用のユーザーデータを準備します。",
+      "activeNodes": [
+        "l7"
+      ]
+    },
+    {
+      "label": "2. L4トランスポートヘッダー付加",
+      "note": "TCP/UDPが送信元・宛先ポートを付けます。",
+      "activeNodes": [
+        "l4"
+      ]
+    },
+    {
+      "label": "3. L3 IPヘッダー付加",
+      "note": "ネットワーク層が経路制御用の論理IPを付加します。",
+      "activeNodes": [
+        "l3"
+      ]
+    },
+    {
+      "label": "4. ローカルリンク用フレーム化",
+      "note": "データリンク層がMAC、VLANタグ、FCSを付加します。",
+      "activeNodes": [
+        "l2"
+      ]
+    },
+    {
+      "label": "5. 信号として送出",
+      "note": "物理層が電気パルス、光、電波へ変換します。",
+      "activeNodes": [
+        "l1"
+      ]
+    }
+  ]
+}
+```
 
-モデルを下から上へのチェックリストとして使い、シナリオの支社の事例を切り分けます。
+## Isolate faults layer by layer during an outage
 
-1. **ユーザー 1: リンクランプが点灯しない。** レイヤー 1 を確認します。パッチケーブルを交換し、別の壁コンセントを試し、スイッチポートの LED を確認します。ケーブルの交換でリンクが復旧します。
-2. **ユーザー 2: `https://10.20.0.5` は開けるが、`https://intranet` は開けない。** IP アドレスでページが読み込めているため、IP 経路 (レイヤー 1 から 4) は確実に機能しています。失敗しているのはレイヤー 7 の名前解決です。次のコマンドで確認します。
+Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+
+1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
+2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
 
 ```
 C:\> nslookup intranet
@@ -75,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-社内 DNS サーバーにレコードがないか、クライアントの DNS サフィックスが誤っています。修正対象はケーブルではなく DNS レコードです。
+The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
 
-3. **ユーザー 3: ゲートウェイへの ping は通るが、Web アプリがタイムアウトする。** ゲートウェイまではレイヤー 1 から 3 が機能しています。トランスポート層のポートを直接テストします。
+3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443
@@ -101,27 +196,33 @@ TcpTestSucceeded : False
 | ステートフルファイアウォール、ロードバランサー (ポートベース) | 4 | IP アドレスとポート |
 | プロキシ、Web アプリケーションファイアウォール、コンテンツフィルタ | 7 | URL、ヘッダー、コンテンツ |
 
-## よくある落とし穴
+障害対応会議では層番号とPDU（bits、frames、packets、segments、data）の両方を明示し、配線チームとアプリチームの認識を揃えてください。
 
+:::predict ポートが誤ったVLANにあるためスイッチがフレームを破棄しました。この判断を行うのはどのOSI層ですか。
+第2層（データリンク層）がEthernetフレーム、MACアドレス、802.1Q VLANタグを扱います。
+:::
+
+:::warning トランスポート層のポートとネットワークアドレスを混同しない
 - **OSI モデルと TCP/IP モデルを混同すること。** OSI は 7 層、TCP/IP は 4 層または 5 層です。試験で「レイヤー 3」と出題された場合は、常に OSI の番号を指します。
 - **スイッチをレイヤー 3 に分類すること。** 基本的なスイッチは MAC アドレスで転送するためレイヤー 2 です。ルーティングを行うのはマルチレイヤー (レイヤー 3) スイッチだけです。
 - **「アプリケーション」をレイヤー 7 として扱うこと。** ブラウザ自体はレイヤー 7 ではありません。ブラウザがやり取りする HTTP プロトコルがレイヤー 7 です。
 - **レイヤー 1 を飛ばすこと。** 実際の障害の多くはケーブル、SFP モジュール、電源に起因します。設定を変更する前に物理経路を確認してください。
 - **PDU の名称を混同すること。** TCP セグメントは IP パケットの中に入り、IP パケットは Ethernet フレームの中に入ります。レイヤー 2 の単位を問われているときにすべてをパケットと呼んではいけません。
 - **レイヤー 7 のエラーをネットワークのせいにすること。** HTTP エラーコードが返ってきているならパケットは流れています。サーバーやアプリケーション側を調べてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 症状、PDU、機器を正確なOSI層へ対応付ける
 - 各レイヤーの番号、役割、PDU の名称を答えられるようにする。
 - 機器 (ハブ、スイッチ、ルーター、ファイアウォール、プロキシ) やプロトコル (ARP、IP、ICMP、TCP、UDP、TLS、HTTP) を正しいレイヤーに配置できるようにする。
 - 症状からどのレイヤーに障害がある可能性が最も高いか判断できるようにする。
 - MAC アドレス (レイヤー 2)、IP アドレス (レイヤー 3)、ポート番号 (レイヤー 4) を区別する。
 - カプセル化は送信側でスタックを下り、非カプセル化は受信側でスタックを上ることを理解する。
 
-## まとめ
+主なポイント:
 
 - OSI は物理、データリンク、ネットワーク、トランスポート、セッション、プレゼンテーション、アプリケーションの 7 層で構成されます。
 - レイヤー 1 は信号、レイヤー 2 はローカルフレームと MAC アドレス、レイヤー 3 は IP アドレスとルーティング、レイヤー 4 はポートと信頼性を扱います。
 - PDU はビット、フレーム、パケット、セグメントまたはデータグラム、データの順に変わります。
 - ハブはレイヤー 1、スイッチはレイヤー 2、ルーターはレイヤー 3、プロキシと Web ファイアウォールはレイヤー 7 です。
 - 下層から順、または症状から切り分けを行い、エラーメッセージから該当レイヤーを読み取ることが重要です。
+:::

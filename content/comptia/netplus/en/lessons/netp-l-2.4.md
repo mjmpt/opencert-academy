@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief IDF closet overheats after adding PoE switches to a closed rack
 A growing law firm takes a second floor. The plan says "put the switches in the cleaning cupboard". During the walk-through, the network technician finds no cooling, a single wall socket shared with a vacuum cleaner, a water pipe across the ceiling and no lock on the door. Last year the main server room overheated in August and two switches failed. The partner in charge asks what a proper installation needs and what it will cost. This lesson covers the physical side of networks, which causes more outages than most configuration errors.
+:::
 
-## What you need to know
+## Plan rack airflow, cable management, UPS power, and grounding
 
 ### Rooms and distribution
 
@@ -78,7 +78,7 @@ Lock rooms and cabinets, control access with badges and logs, use cameras where 
 
 Every installation needs a small set of documents kept next to the rack and in the IT wiki: a **rack elevation** (what sits in each U), a **port map** from patch panel to wall outlet, a **power map** (which device sits on which PDU, UPS and circuit), and the contact details and circuit IDs for the provider at the demarc. When a technician is called at night, these documents decide whether the fix takes ten minutes or two hours. Update them as part of every change, not later.
 
-## How it works in practice
+## Audit physical installations for cooling and circuit capacity
 
 The technician's recommendation for the new floor:
 
@@ -100,26 +100,32 @@ UPS 1500 VA / 1000 W -> about 34 % load; vendor chart gives about 25 minutes run
 
 The partner approves the office conversion after seeing that the cupboard plan would have repeated last summer's failure.
 
-## Common pitfalls
+Verify total PoE watt budgets (including peak boot draw) alongside thermal limits and dual A/B power feeds before installing high-density switches in remote branch closets.
 
+:::predict Why should server racks face front-to-front and back-to-back in hot/cold aisle layouts?
+Matching intake fronts and exhaust backs stops hot exhaust air from recirculating into adjacent equipment intakes, maximizing cooling efficiency.
+:::
+
+:::warning Avoid overloading a single UPS circuit with dual-PSU core switches
 - **Closets without cooling.** Switches and UPS batteries fail early in heat. Plan cooling from day one.
 - **Sharing circuits with other loads.** A kettle or vacuum trips the breaker. Use a dedicated circuit.
 - **Ignoring the 100 m copper limit.** Long runs cause errors that look like software problems. Add an IDF or use fiber.
 - **No labels.** Every move turns into tracing cables by hand. Label both ends.
 - **Mixed airflow directions.** Back-to-front switches in a front-to-back rack blow hot air into the intake. Match airflow.
 - **Network rooms left open.** Physical access defeats most network security controls.
+:::
 
-## Exam focus
-
+:::exam-lens Verify physical rack standards, airflow, power budgets, and labeling
 - Explain MDF, IDF, demarc and backbone versus horizontal cabling.
 - Plan racks: rack units, airflow, hot and cold aisles, cable management and labeling.
 - Choose power components: dedicated circuits, UPS, PDU, redundant PSUs, generators, PoE budget.
 - Explain environmental controls (temperature, humidity, fire suppression) and physical security.
 
-## Summary
+Key takeaways:
 
 - The MDF holds core gear; IDFs serve floors through backbone links.
 - Racks need planned airflow, cable management and labels.
 - Dedicated circuits, UPS, PDUs and redundant supplies keep power stable.
 - Monitor temperature and humidity and use suitable fire suppression.
 - Lock network rooms; physical access bypasses logical controls.
+:::

@@ -1,17 +1,41 @@
 ---
 id: netp-l-1.4
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
 lang: es
 title: "Puertos y protocolos comunes"
 summary: "Los números de puerto y los protocolos de transporte de los servicios que todo técnico de red debe conocer, y cómo encontrarlos en un sistema en funcionamiento."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9110
+    title: "RFC 9110, HTTP Semantics (IETF)"
+    checked: 2026-12-23
+    expect: ["method"]
+  - url: https://www.rfc-editor.org/rfc/rfc4253
+    title: "RFC 4253, SSH Transport Layer Protocol (IETF)"
+    checked: 2026-12-23
+    expect: ["transport"]
+  - url: https://www.rfc-editor.org/rfc/rfc5321
+    title: "RFC 5321, Simple Mail Transfer Protocol (IETF)"
+    checked: 2026-12-23
+    expect: ["smtp"]
+  - url: https://www.rfc-editor.org/rfc/rfc6335
+    title: "RFC 6335, Service Name and Port Number Procedures (IETF)"
+    checked: 2026-12-23
+    expect: ["Service Name and Port Number Procedures"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Auditoría de firewall detecta puertos administrativos sin cifrar en el borde
 Se está escribiendo una nueva política de cortafuegos para un pequeño centro de datos. El equipo de seguridad entrega al técnico de red una lista de aplicaciones: un portal web, un buzón SFTP para proveedores, un relé de correo, un sistema de monitorización, un servicio de directorio y una base de datos. Para cada línea, el cortafuegos necesita un protocolo (TCP o UDP) y un puerto. Un número equivocado rompe la aplicación o abre un agujero. El técnico tiene que conocer de memoria los puertos comunes y confirmar los que no le suenan en un sistema real.
+:::
 
-## Lo que necesita saber
+## Memorizar puertos TCP/UDP esenciales y riesgos de texto plano
+
 ### Cómo funcionan los puertos
 
 Un puerto es un número de 16 bits (de 0 a 65535) en la capa 4 que identifica una aplicación en un host. La Autoridad de Números Asignados de Internet (IANA) los agrupa así:
@@ -73,20 +97,107 @@ No todos los protocolos usan puertos. Los protocolos de capa 3 se identifican po
 
 Puede preguntar al sistema operativo qué está escuchando. En Windows use `netstat -ano` y en Linux `ss -tuln`.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "netp-l-1-4-port-policy",
+  "type": "policy",
+  "evaluation": "first-match",
+  "title": "Endurecimiento de puertos en firewall de borde (first-match)",
+  "prompt": "Configure las reglas para permitir TCP 443 (HTTPS) y TCP 22 (SSH desde admin_net), bloqueando Telnet (TCP 23) y HTTP (TCP 80).",
+  "trademark": "Laboratorio simulado en navegador alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "rules": [
+    {
+      "id": "deny-telnet",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": false
+    },
+    {
+      "id": "allow-https",
+      "effect": "ALLOW",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "enabled": true
+    },
+    {
+      "id": "allow-ssh-admin",
+      "effect": "ALLOW",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "allow-telnet-old",
+      "effect": "ALLOW",
+      "subject": "*",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "enabled": true
+    },
+    {
+      "id": "deny-all",
+      "effect": "DENY",
+      "subject": "*",
+      "action": "*",
+      "resource": "*",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "Cliente de internet accede al portal por TCP 443",
+      "subject": "internet",
+      "action": "tcp:443",
+      "resource": "edge/portal",
+      "expect": "ALLOW",
+      "explain": "El tráfico HTTPS coincide con allow-https."
+    },
+    {
+      "label": "Subred admin conecta al bastión por SSH (TCP 22)",
+      "subject": "admin_net",
+      "action": "tcp:22",
+      "resource": "edge/bastion",
+      "expect": "ALLOW",
+      "explain": "SSH cifrado desde admin_net coincide con allow-ssh-admin."
+    },
+    {
+      "label": "Cliente de internet intenta Telnet por TCP 23",
+      "subject": "internet",
+      "action": "tcp:23",
+      "resource": "edge/bastion",
+      "expect": "DENY",
+      "explain": "Active deny-telnet encima de allow-telnet-old (first-match)."
+    },
+    {
+      "label": "Cliente de internet intenta HTTP por TCP 80",
+      "subject": "internet",
+      "action": "tcp:80",
+      "resource": "edge/portal",
+      "expect": "DENY",
+      "explain": "El deny-all implícito bloquea TCP 80 no autorizado."
+    }
+  ]
+}
+```
 
-Construya la tabla de reglas del cortafuegos a partir de la lista que entregó el equipo de seguridad.
+## Harden services by replacing insecure protocols
 
-| Aplicación | Permitir desde | Hacia | Protocolo/puerto |
+Build the firewall rule table for the list the security team supplied.
+
+| Application | Allow from | To | Protocol/port |
 |---|---|---|---|
-| Portal web | Internet | Servidores web | TCP 443 |
-| SFTP de proveedores | IP de los proveedores | Servidor SFTP | TCP 22 |
-| Relé de correo | Internet | Pasarela de correo | TCP 25 |
-| Monitorización | Servidor de monitorización | Todos los dispositivos | UDP 161 (SNMP), ICMP |
-| Directorio | Servidores | Controladores de dominio | TCP/UDP 389, TCP 636 |
-| Base de datos | Servidores de aplicaciones | Servidor de BD | TCP 1433 |
+| Web portal | Internet | web servers | TCP 443 |
+| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
+| Mail relay | Internet | mail gateway | TCP 25 |
+| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
+| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
+| Database | App servers | DB server | TCP 1433 |
 
-Después verifica en qué escucha realmente cada servidor. En un servidor web Windows:
+Then verify what each server actually listens on. On a Windows web server:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -95,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-Los puertos 3389 y 445 están abiertos en todas las interfaces. Ninguno está en la lista de este servidor, así que deben restringirse o cerrarse. En Linux:
+Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
 
 ```
 $ ss -tuln
@@ -105,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-Para probar la accesibilidad desde otra máquina sin un cliente de la aplicación:
+To test reachability from another machine without an application client:
 
 ```
 $ nc -zv 10.30.4.20 1433
@@ -117,27 +228,37 @@ UDP es más difícil de probar porque no hay handshake. Un puerto silencioso pue
 
 Los nombres por defecto en Windows y Linux asocian números con servicios en el archivo `services` (`C:\Windows\System32\drivers\etc\services` o `/etc/services`), por eso las herramientas muestran `ms-sql-s` en lugar de `1433`.
 
-## Errores comunes
+Verifique siempre protocolo y dirección en tickets de firewall: permitir solo TCP 53 rompe consultas DNS UDP 53 normales.
 
+### Validar un cambio de puertos antes de cerrar el ticket
+
+Para el cambio del gateway perimetral, registre el responsable de la aplicación, el rango de origen, el host de destino, el protocolo de transporte, el puerto, la justificación y la fecha de caducidad o revisión. La regla solicitada para el portal HTTPS es TCP 443 desde Internet hasta la capa web. SSH es TCP 22 solo desde la subred administrativa hasta el bastion host. Telnet TCP 23 y HTTP sin cifrar TCP 80 siguen denegados. No copie un puerto de una consulta de nombres de servicio sin comprobar la aplicación y la dirección reales: que un puerto esté registrado no demuestra qué servicio se ejecuta allí. Durante la ventana de mantenimiento, confirme el portal por HTTPS, que una persona administradora autorizada llega al bastion por SSH y que un origen sin autorización no puede alcanzar SSH. Vuelva a comprobar los puertos en escucha del host y los registros de firewall para ver las decisiones permitidas y denegadas esperadas. Si TCP 3389 o 445 aparece en el host público sin una función documentada, restrínjalo mediante el cambio aprobado en lugar de suponer que no supone riesgo. Una conexión TCP exitosa solo demuestra que respondió un proceso en escucha, no que la aplicación tenga autenticación correcta o sea segura. Actualice el inventario y adjunte al ticket la evidencia de las reglas antes y después.
+
+:::predict ¿Qué puerto TCP transporta SFTP y en qué se diferencia de FTPS?
+SFTP funciona sobre SSH en TCP 22, mientras FTPS añade TLS sobre FTP clásico (TCP 21).
+:::
+
+:::warning Evitar confundir consultas DNS por UDP con transferencias de zona por TCP
 - **Mezclar puertos seguros y en texto plano.** 143 frente a 993, 110 frente a 995, 389 frente a 636, y 80 frente a 443 difieren en el cifrado.
 - **Olvidar que DNS también usa TCP.** Bloquear TCP 53 rompe las respuestas grandes y las transferencias de zona.
 - **Abrir puertos "por si acaso".** Cada puerto abierto es superficie de ataque. Permita solo lo que la aplicación necesita.
 - **Memorizar solo los nombres.** El examen da un número y pide el servicio, o al revés.
 - **Suponer que el puerto demuestra el servicio.** Cualquier cosa puede correr en cualquier puerto. Una captura de paquetes o un banner muestran el protocolo real.
 - **Olvidar los números de protocolo.** ESP y GRE no tienen puertos. Filtrar el "puerto 50" no tiene sentido.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Mapear números de puerto y protocolos de transporte con precisión
 - Asocie un servicio con su puerto y protocolo de transporte, incluida la variante segura.
 - Elija TCP o UDP para una aplicación según su necesidad de fiabilidad.
 - Reconoce números de protocolo como ESP, AH, GRE e ICMP.
 - Escriba o interpreta una regla de permiso sencilla para un servicio descrito.
 - Use netstat o ss para determinar qué está escuchando.
 
-## Resumen
+Puntos clave:
 
 - Los puertos del 0 al 1023 son bien conocidos, y los clientes usan puertos altos efímeros.
 - Conoce SSH 22, DNS 53, DHCP 67 y 68, HTTP 80, HTTPS 443, SMB 445, RDP 3389, SNMP 161, NTP 123 y syslog 514.
 - TCP ofrece entrega fiable y ordenada, UDP ofrece poca sobrecarga.
 - Los protocolos seguros suelen usar un puerto distinto de su gemelo en texto plano.
 - Los protocolos de capa 3 como ICMP, ESP, AH y GRE usan números de protocolo en lugar de puertos.
+:::

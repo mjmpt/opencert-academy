@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Acquisition merge creates overlapping RFC 1918 subnets
 The company from the previous lesson has been told that its ISP now offers IPv6 and that a partner will only connect over IPv6. The engineer has to produce an IPv6 plan alongside the existing IPv4 design, explain why the IPv4 hosts still reach the Internet with private addresses, and decide how hosts will get their IPv6 addresses. Along the way a colleague asks why two branch offices cannot be linked: both use `192.168.1.0/24`.
+:::
 
-## What you need to know
+## Plan VLSM allocations, NAT translation, and IPv6 addressing
 
 ### NAT and PAT
 
@@ -102,7 +101,44 @@ Neighbor Discovery (using ICMPv6) replaces ARP: a Neighbor Solicitation asks "wh
 | Tunneling | IPv6 packets wrapped inside IPv4 across an IPv4-only path |
 | NAT64 / DNS64 | IPv6-only clients reach IPv4-only servers |
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-1-7b-subnet-28",
+  "type": "subnet",
+  "title": "Calculate a VLSM /28 point-to-point server block",
+  "prompt": "Verify the exact address boundaries for a small 14-host DMZ subnet before updating firewall NAT rules.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cidr": "10.20.30.16/28",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "Subnet mask (dotted decimal)",
+      "answer": "255.255.255.240",
+      "explain": "28 network bits leave 4 host bits (block size 16): 256 minus 16 = 240."
+    },
+    {
+      "field": "first",
+      "label": "First usable host IP",
+      "answer": "10.20.30.17",
+      "explain": "One address above network ID 10.20.30.16."
+    },
+    {
+      "field": "last",
+      "label": "Last usable host IP",
+      "answer": "10.20.30.30",
+      "explain": "One address below broadcast 10.20.30.31."
+    },
+    {
+      "field": "broadcast",
+      "label": "Broadcast address",
+      "answer": "10.20.30.31",
+      "explain": "Next /28 block begins at .32, so broadcast is .31."
+    }
+  ]
+}
+```
+
+## Compare private ranges, PAT, and IPv6 prefix structure
 
 **Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
 
@@ -142,27 +178,33 @@ $ ping -6 -c 2 2001:db8:a100:10::1
 | Header | Variable, has checksum | Fixed 40 bytes, no checksum |
 | NAT need | High | Not needed |
 
-## Common pitfalls
+Maintain a single IPAM spreadsheet or tool tracking every allocated CIDR block, reservation, and NAT pool so acquisitions and branch turn-ups never collide on RFC 1918 space.
 
+:::predict What is the shortest valid compressed representation of IPv6 address `2001:0db8:0000:0000:0000:ff00:0042:8329`?
+Compressing leading zeros and collapsing one longest run of all-zero hextets gives `2001:db8::ff00:42:8329`.
+:::
+
+:::warning Avoid using `::` twice in the same IPv6 address
 - **Using `::` twice.** It may appear only once in an address.
 - **Using a prefix other than /64 on a LAN.** SLAAC requires /64.
 - **Thinking NAT is a firewall.** Add a stateful firewall in IPv6 as well, since hosts get global addresses.
 - **Forgetting that link-local addresses need a zone.** On a multi-interface host, specify the interface (`%7`, `%eth0`).
 - **Disabling IPv6 to "fix" a problem.** It can break features and hides the real fault. Troubleshoot it properly.
 - **Overlapping branch ranges.** Keep an IP address management (IPAM) register of every allocated prefix.
+:::
 
-## Exam focus
-
+:::exam-lens Apply VLSM sizing, NAT/PAT translation, and IPv6 notation rules
 - Identify an IPv6 address type from its prefix.
 - Shorten or expand an IPv6 address correctly.
 - Explain SLAAC, DHCPv6 and the role of Router Advertisements.
 - Distinguish static NAT, dynamic NAT and PAT.
 - Summarize contiguous subnets and recognize dual stack, tunneling and NAT64.
 
-## Summary
+Key takeaways:
 
 - PAT lets many private hosts share one public address by using different source ports.
 - Summarizing contiguous subnets gives smaller routing tables.
 - IPv6 has 128-bit addresses, no broadcast, and a /64 as the normal subnet.
 - Link-local, unique local and global unicast are the address types to know.
 - Hosts configure with SLAAC or DHCPv6, and Neighbor Discovery replaces ARP.
+:::

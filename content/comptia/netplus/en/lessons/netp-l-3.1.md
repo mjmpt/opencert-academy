@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Friday afternoon unapproved change causes a two-hour outage
 A logistics company had a four-hour outage last Friday. An engineer changed a routing setting on the core switch at 15:00 to fix a small issue, did not tell anyone, and the change broke the link to the warehouse. Nobody else knew what had changed, the last saved configuration was eight months old, and the network diagram still showed a firewall that had been replaced. The incident review asks for processes so this does not happen again. This lesson covers the organizational side of network operations.
+:::
 
-## What you need to know
+## Maintain diagrams, baselines, SOPs, and change control workflows
 
 ### Documentation
 
@@ -97,7 +97,7 @@ Incidents often reveal missing documentation or missing changes in the change lo
 
 A **security baseline** is the minimum set of settings every device of a type must have: disabled unused services, secure management protocols, logging to a central server, banner text, password and AAA settings. Configuration management tools compare each device with its baseline and report differences, which turns policy into something you can check every day.
 
-## How it works in practice
+## Track asset life cycles from procurement through retirement
 
 The company introduces a lightweight process:
 
@@ -119,8 +119,13 @@ The Friday mistake would have shown up as this one-line diff within minutes, and
 5. **Documentation owner** per site, with diagrams reviewed quarterly and after every major change.
 6. **Baselines**: monitoring keeps 90 days of interface utilization and latency, so "is it slow?" has a number to compare.
 
-## Common pitfalls
+Schedule high-risk firmware upgrades inside approved maintenance windows with verified config backups, backout triggers, and post-change smoke tests assigned to named engineers.
 
+:::predict Why must every standard change ticket include a documented rollback plan before approval?
+A rollback plan gives engineers a tested path back to the last known working state if unexpected failures occur during the change window.
+:::
+
+:::warning Avoid skipping documentation updates after an emergency hotfix
 - **Changes without a rollback plan.** When something breaks, people improvise under pressure. Write the rollback first.
 - **Diagrams that are never updated.** Wrong documentation is worse than none. Make updates part of closing a change.
 - **No configuration backups.** Rebuilding from memory takes hours. Back up automatically.
@@ -128,18 +133,19 @@ The Friday mistake would have shown up as this one-line diff within minutes, and
 - **Ignoring end-of-support dates.** Unpatched devices stay in the network for years. Track and plan replacements.
 - **No baseline.** You cannot tell normal from abnormal. Collect performance data continuously.
 - **Processes so heavy that people avoid them.** If a trivial change needs a week of approvals, engineers start making changes on the side. Keep standard changes pre-approved and fast, and spend review time on risky changes only.
+:::
 
-## Exam focus
-
+:::exam-lens Apply change advisory board steps, SOPs, and life-cycle policies
 - Identify documentation types: physical and logical diagrams, rack diagrams, IPAM, inventories, baselines, SOPs.
 - Explain change management steps, approvals, maintenance windows and rollback.
 - Explain configuration management, golden configurations, backups and drift.
 - Describe life-cycle management (EOL, EOS, updates, decommissioning) and policies such as AUP, SLA, MOU and NDA.
 
-## Summary
+Key takeaways:
 
 - Documentation records what exists, how it connects and what normal looks like.
 - Change management makes changes planned, approved, scheduled and reversible.
 - Configuration management keeps devices in an approved, backed-up, versioned state.
 - Life-cycle management tracks devices from purchase to secure disposal.
 - Policies and agreements set rules and measurable commitments.
+:::

@@ -1,17 +1,37 @@
 ---
 id: netp-l-1.4b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
 lang: es
 title: "Protocolos de servicio y tipos de tráfico"
 summary: "Protocolos de directorio, archivos, correo, acceso remoto y bases de datos en contexto, y los tipos de tráfico unicast, multicast, broadcast y anycast."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["lease"]
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture (IETF)"
+    checked: 2026-11-23
+    expect: ["link-local"]
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["severity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Tormenta de broadcast causada por transmisión de video multicast mal configurada
 Llegan tres incidencias en una misma mañana. Un portátil nuevo no encuentra una impresora que sigue funcionando en el portátil antiguo. Un flujo de vídeo hacia una sala de formación envía los mismos datos a 40 receptores y satura el conmutador de acceso. Los servidores de nombres de un proveedor de DNS responden desde distintos centros de datos según dónde estén los usuarios. Las causas son tipos de tráfico distintos: un descubrimiento broadcast que se detiene en un router, un multicast que se inunda porque nadie lo gestiona, y el enrutamiento anycast. Esta lección sitúa los servicios en sus protocolos y explica los cuatro tipos de tráfico.
+:::
 
-## Lo que necesita saber
+## Comparar tráfico unicast, broadcast, multicast y anycast
+
 ### Tipos de tráfico
 
 | Tipo | Se envía a | Ejemplos | Notas |
@@ -55,7 +75,7 @@ Microsoft SQL Server 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432.
 ### Servicios de capa 3 y descubrimiento
 ICMP proporciona diagnóstico (echo request y echo reply, destino inalcanzable, tiempo excedido). ARP asocia IPv4 con MAC. En IPv6, Neighbor Discovery (ICMPv6) sustituye a ARP y además anuncia los routers.
 
-## Cómo funciona en la práctica
+## Relacionar protocolos de servicio empresarial con patrones de tráfico
 
 **Incidencia 1: la impresora.** El portátil antiguo descubre la impresora mediante un protocolo basado en broadcast (como la búsqueda de nombres NetBIOS o multicast mDNS). El portátil nuevo está en otra VLAN. Los broadcasts y el multicast de enlace local no cruzan el router, así que el descubrimiento falla. La solución es usar la IP o el nombre DNS de la impresora, o configurar un relé de descubrimiento.
 
@@ -89,10 +109,10 @@ Una consulta con dig confirma la identidad del servidor que responde si el prove
 En un cliente que acaba de unirse a la red, los cuatro pasos DORA se ven así en una captura. Fíjese en que los dos primeros mensajes son broadcasts, porque el cliente todavía no tiene dirección:
 
 ```
-1 0.0.0.0        > 255.255.255.255  DHCP Discover  (MAC del cliente aa:bb:cc:00:11:22)
-2 10.10.10.2     > 255.255.255.255  DHCP Offer     (ofrece 10.10.10.55, concesión 8 horas)
-3 0.0.0.0        > 255.255.255.255  DHCP Request   (solicita 10.10.10.55)
-4 10.10.10.2     > 255.255.255.255  DHCP ACK       (puerta de enlace 10.10.10.1, DNS 10.10.10.2)
+1 0.0.0.0        > 255.255.255.255  DHCP Discover  (client MAC aa:bb:cc:00:11:22)
+2 10.10.10.2     > 255.255.255.255  DHCP Offer     (offers 10.10.10.55, lease 8 hours)
+3 0.0.0.0        > 255.255.255.255  DHCP Request   (asks for 10.10.10.55)
+4 10.10.10.2     > 255.255.255.255  DHCP ACK       (gateway 10.10.10.1, DNS 10.10.10.2)
 ```
 
 Si el servidor DHCP está en otra red, el router necesita un **relé DHCP** (`ip helper-address` en dispositivos estilo Cisco) que convierta el broadcast en unicast hacia el servidor. Sin él, los clientes de esa VLAN recurren a una dirección privada automática en `169.254.0.0/16` y no pueden llegar a nada fuera de su segmento.
@@ -106,27 +126,33 @@ Si el servidor DHCP está en otra red, el router necesita un **relé DHCP** (`ip
 | Enviar un flujo a muchos | Multicast |
 | Llegar a la más cercana de muchas réplicas | Anycast |
 
-## Errores comunes
+Ante lentitud inalámbrica, revise protocolos ruidosos como mDNS, NetBIOS y SSDP consumiendo tiempo aire.
 
+:::predict ¿Por qué IPv6 reemplaza los broadcasts de IPv4 por grupos multicast?
+Multicast entrega paquetes solo a nodos suscritos en vez de interrumpir a cada host de la subred.
+:::
+
+:::warning Evitar reenviar multicast sin control por enlaces WAN de bajo ancho de banda
 - **Esperar broadcasts a través de VLAN.** Cada VLAN es un dominio de broadcast. Los routers detienen los broadcasts.
 - **Multicast sin IGMP snooping.** Se comporta como broadcast en los conmutadores.
 - **Buscar broadcast en IPv6.** IPv6 lo sustituyó por multicast.
 - **Elegir POP3 para usuarios con varios dispositivos.** IMAP mantiene una única vista en todos los dispositivos.
 - **Enviar credenciales por Telnet, FTP o HTTP.** Usa SSH, SFTP o FTPS, y HTTPS.
 - **Tratar anycast como balanceo de carga para sesiones.** Un cambio de ruta a mitad de sesión puede mover una conexión TCP a otra instancia, así que anycast encaja con intercambios cortos y sin estado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Distinguir tipos de entrega de tráfico y servicios de red
 - Identifique unicast, broadcast, multicast y anycast a partir de una descripción y dé un ejemplo.
 - Asocie un protocolo con su función y su puerto, incluidas las alternativas seguras.
 - Explique qué hacen DHCP DORA, IGMP snooping y ARP.
 - Predice si el descubrimiento broadcast o multicast funciona a través de VLAN y routers.
 - Elija entre POP3 e IMAP, o entre RADIUS y TACACS+, a partir de un requisito.
 
-## Resumen
+Puntos clave:
 
 - Unicast es uno a uno, broadcast uno a todos en el segmento, multicast uno a un grupo y anycast uno al más cercano.
 - IPv6 usa multicast y no tiene broadcast.
 - DHCP usa DORA, DNS resuelve nombres, NTP sincroniza la hora, SNMP monitoriza y syslog recoge registros.
 - Los protocolos seguros (SSH, HTTPS, LDAPS, SNMPv3, IMAPS) sustituyen a los de texto plano.
 - IGMP snooping evita que el multicast inunde todos los puertos del conmutador.
+:::

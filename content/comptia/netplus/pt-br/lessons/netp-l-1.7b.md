@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.7b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
 lang: pt-br
 title: "IPv4 na prática: NAT, planejamento de sub-redes e endereçamento IPv6"
 summary: "Planejamento prático de endereços com NAT e sumarização, depois os tipos de endereço IPv6, a notação e a autoconfiguração que a prova espera."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture (IETF)"
+    checked: 2026-11-23
+    expect: ["link-local"]
+  - url: https://www.rfc-editor.org/rfc/rfc4862
+    title: "RFC 4862, IPv6 Stateless Address Autoconfiguration (IETF)"
+    checked: 2026-11-23
+    expect: ["stateless address autoconfiguration"]
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-11-23
+    expect: ["network address translator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Fusão de empresas gera sub-redes RFC 1918 sobrepostas
 A empresa da lição anterior foi informada de que seu ISP agora oferece IPv6 e de que um parceiro só vai se conectar por IPv6. O engenheiro precisa produzir um plano IPv6 junto com o projeto IPv4 existente, explicar por que os hosts IPv4 ainda alcançam a Internet com endereços privados e decidir como os hosts vão obter seus endereços IPv6. No caminho, um colega pergunta por que duas filiais não podem ser interligadas: as duas usam `192.168.1.0/24`.
+:::
 
-## O que você precisa saber
+## Planejar VLSM, tradução NAT e endereçamento IPv6
 
 ### NAT e PAT
 
@@ -82,11 +101,48 @@ A Neighbor Discovery (usando ICMPv6) substitui o ARP: uma Neighbor Solicitation 
 | Túnel | Pacotes IPv6 encapsulados em IPv4 através de um caminho somente IPv4 |
 | NAT64 / DNS64 | Clientes somente IPv6 alcançam servidores somente IPv4 |
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "netp-l-1-7b-subnet-28",
+  "type": "subnet",
+  "title": "Calcular um bloco VLSM /28 para servidores",
+  "prompt": "Confira os limites exatos de uma sub-rede DMZ de 14 hosts antes de atualizar o NAT.",
+  "trademark": "Laboratório simulado no navegador alinhado aos tópicos do exame CompTIA Network+ (N10-009). CompTIA e Network+ são marcas registradas da CompTIA, Inc. A OpenCert Academy não é afiliada à CompTIA.",
+  "cidr": "10.20.30.16/28",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "Máscara de sub-rede (decimal com pontos)",
+      "answer": "255.255.255.240",
+      "explain": "4 bits de host (bloco 16): 256 menos 16 = 240."
+    },
+    {
+      "field": "first",
+      "label": "Primeiro IP utilizável",
+      "answer": "10.20.30.17",
+      "explain": "Um endereço acima da rede 10.20.30.16."
+    },
+    {
+      "field": "last",
+      "label": "Último IP utilizável",
+      "answer": "10.20.30.30",
+      "explain": "Um endereço abaixo do broadcast 10.20.30.31."
+    },
+    {
+      "field": "broadcast",
+      "label": "Endereço de broadcast",
+      "answer": "10.20.30.31",
+      "explain": "O próximo bloco /28 inicia em .32."
+    }
+  ]
+}
+```
 
-**Resolvendo a sobreposição.** As duas filiais usam `192.168.1.0/24`. A correção definitiva é renumerar uma filial para `192.168.2.0/24`. Se a renumeração não for possível, a sede pode executar NAT entre elas, de modo que a filial B aparece para a filial A como `10.99.2.0/24`. O engenheiro escolhe a renumeração e planeja uma janela de mudança.
+## Compare private ranges, PAT, and IPv6 prefix structure
 
-**Mostrando IPv6 em um cliente.** Depois que o ISP delega `2001:db8:a100::/48`, o engenheiro atribui `2001:db8:a100:10::/64` à VLAN da equipe. Um host nessa VLAN mostra:
+**Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
+
+**Showing IPv6 on a client.** After the ISP delegates `2001:db8:a100::/48`, the engineer assigns `2001:db8:a100:10::/64` to the staff VLAN. A host on that VLAN shows:
 
 ```
 C:\> ipconfig
@@ -97,9 +153,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : fe80::1%7
 ```
 
-Observações. O endereço global compartilha o prefixo `/64`. O endereço temporário é um endereço de privacidade que muda e é usado em conexões de saída. O endereço link-local começa com `fe80`, e a zona `%7` identifica a interface. O gateway padrão é um endereço link-local, o que é normal.
+Observations. The global address shares the `/64` prefix. The temporary address is a privacy address that changes and is used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
 
-No Linux:
+On Linux:
 
 ```
 $ ip -6 addr show dev eth0
@@ -122,27 +178,33 @@ $ ping -6 -c 2 2001:db8:a100:10::1
 | Cabeçalho | Variável, tem checksum | Fixo de 40 bytes, sem checksum |
 | Necessidade de NAT | Alta | Não é necessário |
 
-## Armadilhas comuns
+Mantenha um IPAM centralizado registrando todos os blocos CIDR, reservas e pools NAT.
 
+:::predict Qual é a forma comprimida válida mais curta de `2001:0db8:0000:0000:0000:ff00:0042:8329`?
+Removendo zeros à esquerda e comprimindo a maior sequência de zeros resulta `2001:db8::ff00:42:8329`.
+:::
+
+:::warning Evitar usar `::` duas vezes no mesmo endereço IPv6
 - **Usar `::` duas vezes.** Ele pode aparecer uma única vez em um endereço.
 - **Usar um prefixo diferente de /64 em uma LAN.** O SLAAC exige /64.
 - **Achar que o NAT é um firewall.** Adicione também um firewall stateful no IPv6, já que os hosts recebem endereços globais.
 - **Esquecer que endereços link-local precisam de uma zona.** Em um host com várias interfaces, especifique a interface (`%7`, `%eth0`).
 - **Desabilitar o IPv6 para "resolver" um problema.** Isso pode quebrar recursos e esconde a falha real. Faça o troubleshooting corretamente.
 - **Faixas de filiais sobrepostas.** Mantenha um registro de gerenciamento de endereços IP (IPAM) de cada prefixo alocado.
+:::
 
-## Foco do exame
-
+:::exam-lens Aplicar VLSM, NAT/PAT e regras de notação IPv6
 - Identificar um tipo de endereço IPv6 pelo seu prefixo.
 - Abreviar ou expandir corretamente um endereço IPv6.
 - Explicar o SLAAC, o DHCPv6 e o papel dos Router Advertisements.
 - Diferenciar NAT estático, NAT dinâmico e PAT.
 - Sumarizar sub-redes contíguas e reconhecer dual stack, túnel e NAT64.
 
-## Resumo
+Pontos principais:
 
 - O PAT permite que muitos hosts privados compartilhem um único endereço público, usando portas de origem diferentes.
 - Sumarizar sub-redes contíguas resulta em tabelas de roteamento menores.
 - O IPv6 tem endereços de 128 bits, não tem broadcast, e um /64 é a sub-rede normal.
 - Link-local, unique local e unicast global são os tipos de endereço que você deve conhecer.
 - Os hosts se configuram por SLAAC ou DHCPv6, e a Neighbor Discovery substitui o ARP.
+:::

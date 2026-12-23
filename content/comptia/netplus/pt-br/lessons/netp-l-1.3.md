@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.3
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.3]
 lang: pt-br
 title: "Conceitos de nuvem: modelos, serviços e redes virtuais"
 summary: "Modelos de implantação e de serviço, funções de rede virtualizadas e os blocos de construção de rede virtual de um provedor de nuvem."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/cloud_computing
+    title: "Cloud computing (NIST CSRC glossary)"
+    checked: 2026-11-23
+    expect: ["cloud"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-11-23
+    expect: ["private internets"]
+  - url: https://www.rfc-editor.org/rfc/rfc7348
+    title: "RFC 7348, VXLAN (IETF)"
+    checked: 2026-11-23
+    expect: ["virtual extensible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Migração lift-and-shift expõe sub-redes públicas mal configuradas
 Um varejista quer lançar uma loja virtual sazonal em seis semanas. Comprar servidores, montá-los em racks e esperar por um circuito levaria doze. O arquiteto propõe hospedar a loja em uma nuvem pública, manter por enquanto o banco de dados de clientes no local e conectar os dois lados de forma privada. O técnico de rede precisa entender o vocabulário desse projeto: qual é o modelo, quem administra cada camada e como é uma rede virtual dentro do provedor.
+:::
 
-## O que você precisa saber
+## Comparar IaaS, PaaS, SaaS e modelos de implantação em nuvem
 
 ### A definição da NIST
 
@@ -65,15 +84,15 @@ Os provedores de nuvem usam objetos parecidos com nomes diferentes:
 
 O planejamento de endereços usa o espaço privado da RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Sobreposição com as faixas do local impede o roteamento híbrido, por isso planeje blocos únicos antes de tudo. Dentro do data center, tecnologias de overlay como o VXLAN (RFC 7348) transportam segmentos de Camada 2 sobre uma rede de Camada 3 e permitem muito mais segmentos do que as 4094 VLANs do 802.1Q.
 
-## Como funciona na prática
+## Projetar sub-redes VPC, grupos de segurança e tabelas de rota
 
 Para a loja virtual, o arquiteto desenha o seguinte:
 
 ```
-Local 192.168.0.0/16                      VPC na nuvem 10.20.0.0/16
-  Servidor de banco 192.168.5.20  <== VPN ==>  sub-rede pública  10.20.1.0/24 (load balancer)
-                                              sub-rede privada 10.20.2.0/24 (servidores web)
-                                              gateway NAT para atualizações
+On-premises 192.168.0.0/16                Cloud VPC 10.20.0.0/16
+  DB server 192.168.5.20   <== VPN ==>     public subnet  10.20.1.0/24 (load balancer)
+                                           private subnet 10.20.2.0/24 (web servers)
+                                           NAT gateway for patches
 ```
 
 1. Crie a VPC `10.20.0.0/16`. Ela não se sobrepõe a `192.168.0.0/16`.
@@ -103,27 +122,33 @@ Uma sub-rede pública se diferencia de uma privada apenas pela sua rota para o g
 | Usuários precisam de e-mail sem trabalho de infraestrutura | SaaS |
 | Os dados devem ficar no local, mas há necessidade de capacidade extra sob demanda | Híbrido |
 
-## Armadilhas comuns
+Identifique cada sub-rede e tabela de rota com seu responsável e separe camadas públicas de bancos de dados privados.
 
+:::predict Em uma VPC na nuvem, o que diferencia um security group com estado de uma NACL sem estado?
+O security group acompanha o estado da conexão e libera o retorno automaticamente; a NACL avalia entrada e saída de forma explícita.
+:::
+
+:::warning Evitar assumir que sub-redes padrão bloqueiam portas de gerência
 - **Espaços de endereços sobrepostos.** Dois sites usando `10.0.0.0/16` não conseguem se rotear entre si sem NAT.
 - **Presumir que o provedor protege tudo.** Security groups mal configurados e armazenamento aberto são responsabilidade do cliente.
 - **Acreditar que uma sub-rede privada é privada pelo nome.** Só a tabela de rotas decide.
 - **Confundir filtros stateful e stateless.** Security groups acompanham conexões; as network ACLs não, e precisam de regras de retorno.
 - **Usar escala vertical quando é preciso escala horizontal.** Uma VM maior não dá alta disponibilidade.
 - **Ignorar o custo de saída e a latência.** Dados que saem do provedor costumam ser cobrados, e a distância adiciona atraso.
+:::
 
-## Foco do exame
-
+:::exam-lens Alinhar modelos de nuvem à responsabilidade compartilhada
 - Identificar o modelo de implantação e o modelo de serviço a partir de uma descrição.
 - Saber o que NFV e SDN mudam em relação a appliances dedicados.
 - Nomear os blocos de rede de nuvem (VPC, sub-rede, gateway, security group, ACL) e o que cada um faz.
 - Explicar com suas palavras elasticidade, escalabilidade e multitenancy.
 - Aplicar a ideia de responsabilidade compartilhada a uma configuração incorreta.
 
-## Resumo
+Pontos principais:
 
 - Público, privado, híbrido e comunitário descrevem onde a nuvem roda; IaaS, PaaS e SaaS descrevem quanto você gerencia.
 - O cliente sempre continua responsável por configurar o acesso aos próprios recursos.
 - NFV virtualiza appliances, e SDN separa o controle do encaminhamento.
 - Uma VPC é um espaço de endereços isolado com sub-redes, tabelas de rotas, gateways e filtros.
 - Um planejamento de endereços único e sem sobreposição é o primeiro passo de qualquer projeto híbrido.
+:::

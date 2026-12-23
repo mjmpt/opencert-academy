@@ -1,16 +1,36 @@
 ---
 id: netp-l-1.4b
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.4]
 lang: de
 title: "Dienstprotokolle und Verkehrstypen"
 summary: "Verzeichnis-, Datei-, Mail-, Fernzugriffs- und Datenbankprotokolle im Zusammenhang sowie die Verkehrstypen Unicast, Multicast, Broadcast und Anycast."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["lease"]
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291, IP Version 6 Addressing Architecture (IETF)"
+    checked: 2026-11-23
+    expect: ["link-local"]
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["severity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Broadcast-Sturm durch falsch konfigurierten Multicast-Videostream
 An einem Morgen gehen drei Tickets ein. Ein Drucker wird von einem neuen Laptop nicht gefunden, obwohl er auf dem alten funktioniert. Ein Videostream für einen Schulungsraum sendet dieselben Daten an 40 Empfänger und überlastet den Access-Switch. Die Nameserver eines DNS-Anbieters antworten je nach Standort der Benutzer aus unterschiedlichen Rechenzentren. Die Ursachen liegen in verschiedenen Verkehrstypen: Broadcast-Erkennung, die an einem Router endet, Multicast, das geflutet wird, weil niemand es verwaltet, und Anycast-Routing. Diese Lektion ordnet Dienste ihren Protokollen zu und erklärt die vier Verkehrstypen.
+:::
 
-## Was Sie wissen müssen
+## Unicast, Broadcast, Multicast und Anycast vergleichen
 
 ### Verkehrstypen
 
@@ -55,7 +75,7 @@ Microsoft SQL Server 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432.
 ### Layer-3-Dienste und Erkennung
 ICMP liefert Diagnosefunktionen (Echo Request und Reply, Destination Unreachable, Time Exceeded). ARP ordnet IPv4-Adressen MAC-Adressen zu. In IPv6 ersetzt Neighbor Discovery (ICMPv6) ARP und kündigt außerdem Router an.
 
-## So funktioniert es in der Praxis
+## Unternehmensprotokolle ihren Verkehrsmustern zuordnen
 
 **Ticket 1: Der Drucker.** Der alte Laptop findet den Drucker über ein broadcastbasiertes Protokoll (wie NetBIOS-Namensauflösung oder mDNS-Multicast). Der neue Laptop befindet sich in einem anderen VLAN. Broadcasts und Link-Local-Multicast überqueren keinen Router, weshalb die Erkennung fehlschlägt. Die Lösung besteht darin, die IP-Adresse oder den DNS-Namen des Druckers zu nutzen oder ein Discovery Relay zu konfigurieren.
 
@@ -106,27 +126,33 @@ Steht der DHCP-Server in einem anderen Netzwerk, benötigt der Router ein **DHCP
 | Einen Stream an viele senden | Multicast |
 | Die nächstgelegene von vielen Replikaten erreichen | Anycast |
 
-## Häufige Fehler
+Prüfen Sie bei trägen WLAN-Segmenten auf intensive Broadcast- und Multicast-Protokolle wie mDNS, NetBIOS und SSDP.
 
+:::predict Warum ersetzt IPv6 IPv4-Broadcasts durch Multicast-Gruppen?
+Multicast sendet Pakete nur an abonnierte Knoten, statt jeden Host im Subnetz zu unterbrechen.
+:::
+
+:::warning Unbegrenzten Multicast nicht über schmalbandige WAN-Strecken leiten
 - **Broadcasts über VLAN-Grenzen hinweg erwarten.** Jedes VLAN ist eine eigene Broadcast-Domäne. Router stoppen Broadcasts.
 - **Multicast ohne IGMP Snooping.** Auf Switches verhält sich das wie Broadcast.
 - **Nach einem IPv6-Broadcast suchen.** IPv6 hat ihn durch Multicast ersetzt.
 - **POP3 für Benutzer mit mehreren Geräten wählen.** IMAP hält eine einheitliche Ansicht über alle Geräte hinweg.
 - **Zugangsdaten über Telnet, FTP oder HTTP senden.** Verwenden Sie SSH, SFTP oder FTPS sowie HTTPS.
 - **Anycast als Load Balancing für lange Sitzungen behandeln.** Eine Routenänderung mitten in der Sitzung kann eine TCP-Verbindung zu einer anderen Instanz lenken; Anycast eignet sich daher für kurze, zustandslose Austausche.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Zustellarten und zentrale Netzwerkdienste unterscheiden
 - Erkennen Sie Unicast, Broadcast, Multicast und Anycast anhand einer Beschreibung und nennen Sie jeweils ein Beispiel.
 - Ordnen Sie ein Protokoll seinem Zweck und Port zu, einschließlich sicherer Alternativen.
 - Erklären Sie, was DHCP DORA, IGMP Snooping und ARP leisten.
 - Sagen Sie voraus, ob Broadcast- oder Multicast-Erkennung über VLANs und Router hinweg funktioniert.
 - Entscheiden Sie anhand einer Anforderung zwischen POP3 und IMAP oder zwischen RADIUS und TACACS+.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Unicast geht eins-zu-eins, Broadcast eins-zu-alle im Segment, Multicast eins-zu-einer-Gruppe und Anycast eins-zum-nächstgelegenen Ziel.
 - IPv6 nutzt Multicast und kennt keinen Broadcast.
 - DHCP verwendet DORA, DNS löst Namen auf, NTP synchronisiert Zeit, SNMP überwacht und Syslog sammelt Protokolle.
 - Sichere Protokolle (SSH, HTTPS, LDAPS, SNMPv3, IMAPS) ersetzen Klartextvarianten.
 - IGMP Snooping verhindert, dass Multicast jeden Switch-Port flutet.
+:::

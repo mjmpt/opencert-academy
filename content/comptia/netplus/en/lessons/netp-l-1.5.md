@@ -26,12 +26,11 @@ review:
 status: draft
 ---
 
-
-## Scenario
-
+:::brief Warehouse Wi-Fi dropouts traced to EMI near motor drives
 A company is wiring a new floor. The facilities contractor has quoted category 5e cable because it is cheap. The network technician knows the building will host Wi-Fi 6 access points, 10 Gbps uplinks to the server room and cameras that need power over the cable. A second ticket from the data center reports that a 10 Gbps link between two buildings works on a short jumper but fails over the long run. Both cases come down to choosing the right medium for the distance, speed and environment.
+:::
 
-## What you need to know
+## Compare twisted-pair copper, single-mode fiber, and multimode fiber
 
 ### Twisted pair copper
 
@@ -78,7 +77,7 @@ Wi-Fi, cellular and point-to-point radio links share a medium that is open to in
 
 Standard fiber links use two strands, one to transmit and one to receive (duplex). **Bidirectional (BiDi)** transceivers send and receive on different wavelengths over a single strand, halving the fiber count.
 
-## How it works in practice
+## Select media for distance, bandwidth, and interference limits
 
 For the new floor the technician chooses:
 
@@ -118,27 +117,33 @@ Ethernet    1 Gbps     True
 
 A 1 Gbps link on a Cat 6a run that should deliver 10 Gbps suggests a damaged cable, a bad termination, or a switch port limited to 1 Gbps.
 
-## Common pitfalls
+Check plenum fire-rating requirements (CMP) before pulling copper or fiber through air-handling ceiling spaces, and record tested cable certifications in the rack binder for warranty compliance.
 
+:::predict Which fiber optic type supports multi-kilometer campus backbones using laser optics?
+Single-mode fiber (SMF) uses a narrow core and laser light to carry signals far longer distances with less dispersion than multimode fiber.
+:::
+
+:::warning Avoid running standard copper cabling next to high-voltage ballasts
 - **Exceeding 100 m on twisted pair.** Attenuation and delay make links drop or negotiate down.
 - **Mixing fiber types.** Single-mode and multimode do not interoperate, and neither do mismatched wavelengths.
 - **Mismatched transceivers.** SR needs multimode, LR needs single-mode, and both ends of a link must be the same type.
 - **Running cable beside power lines.** Interference causes CRC errors. Cross power cables at right angles or use shielding.
 - **Using non-plenum cable in plenum space.** It breaks fire code.
 - **Bending fiber too tightly.** Exceeding the minimum bend radius causes loss. Handle with care.
+:::
 
-## Exam focus
-
+:::exam-lens Match cabling grades, distance limits, and wireless bands to sites
 - Match a requirement (distance, speed, EMI, building type) to a copper or fiber medium.
 - Know the 100 m limit and the category speeds.
 - Distinguish single-mode from multimode by core, source and distance.
 - Know when plenum, shielded or direct attach is appropriate.
 - Recognize a matching pair of transceiver and fiber.
 
-## Summary
+Key takeaways:
 
 - Twisted pair covers the last 100 m, with Cat 6a for 10 Gbps and PoE.
 - Coax carries cable-provider service and is rare in new LAN design.
 - Multimode fiber suits short building runs, single-mode suits long ones.
 - Shielding, fiber and plenum jackets answer interference and fire-code needs.
 - Both ends of a fiber link need matching optics and fiber type.
+:::

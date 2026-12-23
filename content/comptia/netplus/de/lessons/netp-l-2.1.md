@@ -1,16 +1,36 @@
 ---
 id: netp-l-2.1
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-2.1]
 lang: de
 title: "Routing-Technologien: statisches Routing, dynamisches Routing und Protokolltypen"
 summary: "Wie Router eine Routing-Tabelle aufbauen und nutzen und wie sich statische Routen, RIP, OSPF, EIGRP und BGP unterscheiden."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-23
+    expect: ["link-state"]
+  - url: https://www.rfc-editor.org/rfc/rfc4271
+    title: "RFC 4271, A Border Gateway Protocol 4 (IETF)"
+    checked: 2026-11-23
+    expect: ["autonomous system"]
+  - url: https://www.rfc-editor.org/rfc/rfc2453
+    title: "RFC 2453, RIP Version 2 (IETF)"
+    checked: 2026-11-23
+    expect: ["distance vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Ausfall einer statischen Default-Route stoppt Backup-ISP-Verkehr
 Ein Unternehmen hat eine Zentrale und drei Zweigstellen. Jeder Zweigstellen-Router besitzt eine Standardroute zur Zentrale, und der Router der Zentrale hat eine statische Route zu jedem Zweigstellen-LAN. Nun fügt das Unternehmen eine vierte Zweigstelle und eine zweite WAN-Verbindung hinzu. Nachdem die neue Leitung in Betrieb ist, nimmt der Datenverkehr zu Zweigstelle 2 einen Umweg über Zweigstelle 3, und ein Mitarbeitender meldet langsamen Dateizugriff. Die statischen Routen können mit der Topologie nicht mehr Schritt halten. Die Netzwerktechnik muss zwischen weiteren statischen Routen und einem dynamischen Routing-Protokoll entscheiden und anschließend das passende Protokoll wählen.
+:::
 
-## Was Sie wissen müssen
+## Statisches Routing, Distance-Vector, Link-State und Path-Vector vergleichen
 
 ### Wie ein Router entscheidet
 
@@ -71,9 +91,72 @@ OSPF-Router bilden auf einer Verbindung Nachbarschaften mithilfe von Hello-Paket
 
 BGP baut Peerings über TCP-Port 179 auf. **eBGP** verbindet unterschiedliche autonome Systeme, **iBGP** arbeitet innerhalb eines Systems. Richtlinien nutzen Attribute wie AS-Pfadlänge und Local Preference. Kleinere Unternehmen setzen BGP vor allem ein, um sich an zwei ISPs (Multihoming) oder an einen Cloud-Anbieter anzubinden.
 
-## So funktioniert es in der Praxis
+```oca-walkthrough
+{
+  "id": "netp-l-2-1-route-selection",
+  "mode": "flow",
+  "platform": "IPv4-Forwarding-Engine",
+  "title": "Wie ein Router den besten Pfad auswählt",
+  "caption": "Präfixlänge schlägt immer administrative Distanz, diese schlägt die Protokollmetrik.",
+  "trademark": "Beispielhafte Darstellung ausgerichtet an den Themen des CompTIA Network+ (N10-009) Prüfungsplans. CompTIA und Network+ sind eingetragene Marken von CompTIA, Inc. OpenCert Academy ist nicht mit CompTIA verbunden.",
+  "nodes": [
+    {
+      "id": "lpm",
+      "label": "1. Longest Prefix Match",
+      "sub": "/24 schlägt /16"
+    },
+    {
+      "id": "ad",
+      "label": "2. Admin Distance (AD)",
+      "sub": "Niedriger Wert gewinnt"
+    },
+    {
+      "id": "metric",
+      "label": "3. Protokollmetrik",
+      "sub": "Kosten / Hops"
+    },
+    {
+      "id": "fwd",
+      "label": "4. Paket weiterleiten",
+      "sub": "Next-Hop-Ausgang"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Zuerst Präfixlänge vergleichen",
+      "note": "Eine /24-Route schlägt für passende Ziele immer eine /16-Route.",
+      "activeNodes": [
+        "lpm"
+      ]
+    },
+    {
+      "label": "2. Gleichstand per AD auflösen",
+      "note": "Bei gleichem Präfix schlägt Static (AD 1) OSPF (AD 110) und RIP (AD 120).",
+      "activeNodes": [
+        "ad"
+      ]
+    },
+    {
+      "label": "3. Im selben Protokoll Metrik prüfen",
+      "note": "Innerhalb eines Protokolls gewinnt die niedrigste Metrik.",
+      "activeNodes": [
+        "metric"
+      ]
+    },
+    {
+      "label": "4. Eintragen und weiterleiten",
+      "note": "Die beste Route wird in die FIB übernommen und leitet Pakete weiter.",
+      "activeNodes": [
+        "fwd"
+      ]
+    }
+  ]
+}
+```
 
-Für das Unternehmen prüft die Technik zunächst die Routing-Tabelle vor einer Entscheidung:
+## Trace route selection with longest prefix match and AD
+
+For the company the engineer reviews the routing table before making a decision:
 
 ```
 R-HQ# show ip route
@@ -83,7 +166,7 @@ C    10.1.0.0/24 is directly connected, GigabitEthernet0/1
 S*   0.0.0.0/0 [1/0] via 198.51.100.1
 ```
 
-Mit einer neuen Verbindung wären mehrere weitere statische Routen auf jedem Router nötig, plus ein Plan, sie bei einem Ausfall zu entfernen. Stattdessen wird auf allen fünf Routern OSPF aktiviert:
+With a new link the engineer would need several more static routes on every router, plus a plan to remove them if a link fails. Instead OSPF is enabled on all five routers:
 
 ```
 router ospf 1
@@ -93,14 +176,14 @@ router ospf 1
  passive-interface GigabitEthernet0/1
 ```
 
-`passive-interface` unterbindet Hello-Pakete im Benutzer-LAN, kündigt das Netz aber weiterhin an. Nach der Konvergenz zeigt die Tabelle gelernte Routen:
+`passive-interface` stops Hellos on the user LAN while still advertising the network. After convergence the table shows learned routes:
 
 ```
 O    10.2.0.0/24 [110/20] via 192.0.2.2, 00:02:14, GigabitEthernet0/0
 O    10.3.0.0/24 [110/30] via 192.0.2.6, 00:02:14, GigabitEthernet0/2
 ```
 
-`O` kennzeichnet OSPF-Routen, `110` ist die Administrative Distance und `20` sind die Kosten. Der langsame Pfad wird behoben, indem die Interface-Kosten so angepasst werden, dass die direkte Verbindung die niedrigere Gesamtsumme erhält. Auf Linux-Hosts und -Servern prüfen Sie dieselbe Logik mit:
+`O` marks OSPF routes, `110` is the administrative distance and `20` the cost. The engineer corrects the slow path by setting the interface cost so the direct link has the lower total. On Linux hosts and servers you verify the same logic:
 
 ```
 $ ip route
@@ -110,7 +193,7 @@ $ ip route get 10.3.0.15
 10.3.0.15 via 10.1.0.1 dev eth0 src 10.1.0.25
 ```
 
-Für eine Backup-Standardroute zu einem sekundären ISP ergänzt die Technik eine Floating Static Route mit AD 250:
+For a backup default route to a secondary ISP the engineer adds a floating static route with AD 250:
 
 ```
 ip route 0.0.0.0 0.0.0.0 203.0.113.1 250
@@ -128,27 +211,33 @@ Sie bleibt außerhalb der Tabelle, solange die primäre Route (AD 1 oder über B
 | Sehr klein, Altbestand | RIP v2 |
 | Anbindung an ISPs oder Cloud, Richtlinien | BGP |
 
-## Häufige Fehler
+Prüfen Sie bei OSPF-Nachbarn unterhalb von FULL zuerst Area-IDs, Authentifizierung sowie Hello-/Dead-Timer.
 
+:::predict Ein Router lernt `10.10.0.0/16` per OSPF und `10.10.4.0/24` per RIP. Welche Route gewinnt für `10.10.4.55`?
+Die `/24`-RIP-Route gewinnt, da Longest Prefix Match bei unterschiedlichen Präfixlängen stets vor der administrativen Distanz liegt.
+:::
+
+:::warning Administrative Distanz nicht vor der Präfixlänge prüfen
 - **Den Rückweg vergessen.** Pakete erreichen das Ziel, aber Antworten haben keinen Rückweg.
 - **AD und Metrik verwechseln.** AD bewertet Quellen, Metrik bewertet Pfade.
 - **Statische Routen mit falschem Next Hop.** Der Next Hop muss über ein direkt verbundenes Netz erreichbar sein.
 - **Überlappende oder nicht zusammengefasste Präfixe.** Longest Prefix Match wählt die spezifischere Route, was Datenverkehr unerwartet anziehen kann.
 - **Routing-Protokolle auf Benutzer-Ports ausführen.** Verwenden Sie Passive Interfaces und Authentifizierung, um fremde Nachbarn zu verhindern.
 - **Annehmen, RIP skaliere beliebig.** Das Hop-Limit von 15 begrenzt den Netzdurchmesser.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Dynamische Routing-Familien, Metriken und Auswahlregeln unterscheiden
 - Erklären von Longest Prefix Match, Standardroute und Quellen der Routing-Tabelle.
 - Vergleichen von statischem und dynamischem Routing sowie Einsatz einer Floating Static Route.
 - Klassifizieren von RIP, OSPF, EIGRP und BGP als Distance Vector, Link State oder Path Vector sowie als IGP oder EGP.
 - Anwenden von Administrative Distance und Metrik zur Vorhersage der installierten Route.
 - Erkennen von OSPF Areas und autonomen BGP-Systemen in einem Szenario.
 
-## Zusammenfassung
+Wichtige Punkte:
 
 - Router leiten nach Longest Prefix Match weiter und greifen auf die Standardroute zurück.
 - Statische Routen sind einfach, passen sich aber nicht an; dynamische Protokolle passen sich an, erfordern jedoch Design.
 - OSPF ist ein Link-State-IGP mit Kosten als Metrik, BGP ist ein Path-Vector-EGP zwischen autonomen Systemen.
 - Die Administrative Distance wählt das Protokoll, die Metrik wählt den Pfad.
 - Eine Floating Static Route ist ein Backup mit höherer Administrative Distance.
+:::

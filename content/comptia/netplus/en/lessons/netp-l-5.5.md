@@ -32,17 +32,21 @@ sources:
     title: "traceroute(8), Linux manual page"
     checked: 2026-11-24
     expect: ["traceroute"]
+  - url: https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps
+    title: "Test-NetConnection (NetTCPIP) (Microsoft Learn)"
+    checked: 2026-12-23
+    expect: ["TcpTestSucceeded"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Intermittent packet loss requires hop-by-hop CLI verification
 A new junior network technician joins a managed service provider. In the first week, she gets tickets like "server slow", "can't reach the partner site", "is port 443 open on the new firewall?" and "Wi-Fi drops in the warehouse". She knows the commands' names but not which one answers which question. Her mentor gives her a rule: name the question first, then pick the tool that answers exactly that question. This lesson is that toolkit.
+:::
 
-## What you need to know
+## Select ping, traceroute, dig, arp, ss, tcpdump, and nmap
 
 ### Command-line tools
 
@@ -95,7 +99,50 @@ Most switches and routers have similar "show" commands. Names vary by vendor, bu
 
 Keep a personal list of the commands you use most with example outputs from a healthy network. Knowing what a normal `traceroute`, `show interfaces` or `ss` output looks like on your own network is what lets you spot the abnormal line quickly during an incident.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "netp-l-5-5-tools-terminal",
+  "type": "terminal",
+  "title": "Run multi-layer CLI diagnostics",
+  "prompt": "Inspect the ARP neighbor cache, active listening sockets, and DNS lookup results. Results are simulated; no device configuration is changed and no DNS request is sent.",
+  "trademark": "Simulated browser lab aligned to the CompTIA Network+ (N10-009) exam domain topics. CompTIA and Network+ are registered trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with CompTIA.",
+  "cwd": "/home/netops",
+  "tasks": [
+    {
+      "id": "arp",
+      "prompt": "Display Layer 2 IP-to-MAC neighbors on eth0.",
+      "hint": "ip neigh show dev eth0",
+      "accept": [
+        "^ip\\s+neigh\\s+show\\s+dev\\s+eth0\\s*$"
+      ],
+      "output": "192.0.2.1 dev eth0 lladdr 00:1a:2b:3c:4d:5e REACHABLE"
+    },
+    {
+      "id": "ss",
+      "prompt": "List listening TCP and UDP sockets with numeric ports.",
+      "hint": "ss -tuln",
+      "accept": [
+        "^ss\\s+-tuln\\s*$"
+      ],
+      "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port\\nudp   UNCONN 0      0      0.0.0.0:68       0.0.0.0:*\\ntcp   LISTEN 0      128    0.0.0.0:22       0.0.0.0:*\\ntcp   LISTEN 0      128    0.0.0.0:443      0.0.0.0:*"
+    },
+    {
+      "id": "dig",
+      "prompt": "Resolve the A record for app.example.com and show only answers.",
+      "hint": "dig app.example.com A +noall +answer",
+      "accept": [
+        "^dig\\s+app\\.example\\.com\\s+A\\s+\\+noall\\s+\\+answer\\s*$"
+      ],
+      "output": "app.example.com. 300 IN A 203.0.113.25"
+    }
+  ],
+  "hostTitle": "netops@diag-lab:~ - bash (SSH)",
+  "promptText": "[netops@diag-lab ~]$",
+  "envBadge": "RHEL 9 | simulated read-only CLI"
+}
+```
+
+## Interpret CLI outputs accurately during active incidents
 
 The junior technician's first tickets, solved with the right tool:
 
@@ -126,8 +173,27 @@ Done in one command, no guesswork.
 
 5. **"Which port is the label printer on?"**: from the printer's MAC address (on its config page), `show mac address-table address 0011.2233.4455` shows `Gi1/0/17`, and `show lldp neighbors` confirms the uplink path.
 
-## Common pitfalls
+For a Windows ticket that says a web portal is unavailable, test the exact destination and TCP port from the affected workstation:
 
+```
+PS C:\> Test-NetConnection portal.example.com -Port 443
+ComputerName     : portal.example.com
+RemoteAddress    : 203.0.113.25
+RemotePort       : 443
+TcpTestSucceeded : False
+```
+
+This is a simulated example. `TcpTestSucceeded : False` means the TCP connection did not complete from that source at that time; it does not identify the firewall as the cause. Check name resolution, the route and selected source interface, the listener, and policy at each boundary. If the lookup returns a different address than the application team expects, resolve DNS first. If DNS is correct but the route points through a backup VPN, compare with a known-good workstation and document the source addresses before asking the firewall team to review logs. A successful port test proves only that a TCP handshake completed, not that TLS, authentication, or the web application is healthy. If the handshake succeeds but the portal still fails, use the approved browser or application health check and save its status and timestamp in the ticket.
+
+For an authorized switch check, capture a baseline before changing anything: record the device prompt and privilege level, run the matching read-only `show interfaces status` and `show logging` commands, and paste the relevant lines into the change ticket. On Linux, `ss -tuln` lists listening sockets but does not prove that a remote firewall allows them. `ip neigh` only shows local-link neighbor information. `dig app.example.com A` asks DNS for an A record, while `dig app.example.com AAAA` asks for IPv6; a correct DNS answer does not prove that the service is reachable. These boundaries prevent a tool from being treated as broader evidence than it provides.
+
+Verify whether a router simply rate-limits ICMP TTL-exceeded replies before blaming a hop that forwards subsequent hops cleanly with zero packet loss.
+
+:::predict Which tool captures live packets on an interface for deep header inspection in Wireshark or the shell?
+`tcpdump` captures raw packets from a network interface so you can inspect headers, flags, and retransmissions.
+:::
+
+:::warning Avoid assuming one ICMP timeout in traceroute means that hop dropped your traffic
 - **Ping as the only test.** ICMP may be blocked or allowed differently from the application. Test the actual port.
 - **Reading traceroute timeouts as failures.** Some routers do not answer traceroute probes but forward traffic. Look at where the path really stops.
 - **Scanning without permission.** Port scans can be against policy or law. Get authorization.
@@ -135,15 +201,15 @@ Done in one command, no guesswork.
 - **Speed tests to a random server.** Results vary; use iperf3 between your own endpoints for real numbers.
 - **Not saving outputs.** Paste command outputs into the ticket; they are the evidence.
 - **Running commands on the wrong device.** In a busy incident it is easy to type into the wrong SSH window. Set descriptive hostnames and prompts on every device, and check the prompt before running anything that changes state, such as clearing counters or shutting interfaces.
+:::
 
-## Exam focus
-
+:::exam-lens Match diagnostic commands to OSI layers and symptom evidence
 - Choose the right command for a question: ipconfig or ip, ping, tracert or traceroute, pathping or mtr, nslookup or dig, arp, netstat or ss.
 - Choose analysis tools: protocol analyzer, port scanner, iperf, Wi-Fi and spectrum analyzers.
 - Know common device show commands and what LLDP and CDP reveal.
 - Match hardware tools to physical problems.
 
-## Summary
+Key takeaways:
 
 - Name the question first, then choose the tool that answers it.
 - Addressing: ipconfig or ip; reachability: ping; path: traceroute; names: nslookup or dig.
@@ -151,3 +217,4 @@ Done in one command, no guesswork.
 - Packet captures show what really happens on the wire.
 - Device show commands and LLDP or CDP reveal ports, VLANs, routes and neighbors.
 - Paste command outputs into the ticket, because they are the evidence for the next person who works on it.
+:::

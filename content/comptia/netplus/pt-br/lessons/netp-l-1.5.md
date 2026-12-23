@@ -1,17 +1,36 @@
 ---
 id: netp-l-1.5
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.5]
 lang: pt-br
 title: "Meios de transmissão: cobre, fibra e wireless"
 summary: "Categorias de par trançado, coaxial, fibra monomodo e multimodo, velocidades, distâncias e quando escolher cada meio."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3 Standard for Ethernet (IEEE)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, Ethernet Address Resolution Protocol (IETF)"
+    checked: 2026-11-23
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Cenário
-
+:::brief Quedas de Wi-Fi no galpão causadas por EMI perto de motores
 Uma empresa está cabeando um novo andar. O terceirizado da obra cotou cabo categoria 5e porque é barato. O técnico de rede sabe que o prédio vai receber access points Wi-Fi 6, uplinks de 10 Gbps para a sala de servidores e câmeras que precisam de energia pelo cabo. Um segundo chamado do data center informa que um link de 10 Gbps entre dois prédios funciona em um jumper curto, mas falha em uma distância maior. Os dois casos se resumem a escolher o meio certo para a distância, a velocidade e o ambiente.
+:::
 
-## O que você precisa saber
+## Comparar cabo de cobre par trançado, fibra monomodo e multimodo
 
 ### Par trançado de cobre
 
@@ -58,7 +77,7 @@ Wi-Fi, celular e enlaces de rádio ponto a ponto compartilham um meio aberto a i
 
 Os enlaces de fibra padrão usam dois filamentos, um para transmitir e outro para receber (duplex). Os transceptores **bidirecionais (BiDi)** enviam e recebem em comprimentos de onda diferentes por um único filamento, reduzindo à metade a quantidade de fibras.
 
-## Como funciona na prática
+## Selecionar mídia conforme distância, banda e interferência
 
 Para o novo andar, o técnico escolhe:
 
@@ -98,27 +117,33 @@ Ethernet    1 Gbps     True
 
 Um link de 1 Gbps em um trecho Cat 6a que deveria entregar 10 Gbps sugere um cabo danificado, uma terminação ruim ou uma porta de switch limitada a 1 Gbps.
 
-## Armadilhas comuns
+Confira exigências antichamas (plenum) antes de passar cabos em forros de ventilação e arquive certificações.
 
+:::predict Qual tipo de fibra suporta backbones de campus de vários quilômetros com laser?
+A fibra monomodo (SMF) usa núcleo estreito e laser para alcançar distâncias muito maiores.
+:::
+
+:::warning Evitar passar cobre comum próximo a cabos de alta tensão
 - **Passar de 100 m em par trançado.** A atenuação e o atraso fazem os links cair ou negociar uma velocidade menor.
 - **Misturar tipos de fibra.** Monomodo e multimodo não interoperam, e o mesmo vale para comprimentos de onda incompatíveis.
 - **Transceptores incompatíveis.** SR precisa de multimodo, LR precisa de monomodo, e as duas pontas de um link devem ser do mesmo tipo.
 - **Passar cabo ao lado de linhas de energia.** A interferência causa erros de CRC. Cruze os cabos de energia em ângulo reto ou use blindagem.
 - **Usar cabo sem classificação plenum em espaço plenum.** Isso viola o código de incêndio.
 - **Dobrar a fibra com raio muito pequeno.** Ultrapassar o raio mínimo de curvatura causa perda. Manuseie com cuidado.
+:::
 
-## Foco do exame
-
+:::exam-lens Adequar categorias de cabo, distâncias e bandas sem fio ao local
 - Associar um requisito (distância, velocidade, EMI, tipo de prédio) a um meio de cobre ou de fibra.
 - Conhecer o limite de 100 m e as velocidades por categoria.
 - Diferenciar monomodo de multimodo pelo núcleo, pela fonte e pela distância.
 - Saber quando cabos plenum, blindados ou de conexão direta são apropriados.
 - Reconhecer um par de transceptor e fibra compatíveis.
 
-## Resumo
+Pontos principais:
 
 - O par trançado cobre os últimos 100 m, com Cat 6a para 10 Gbps e PoE.
 - O coaxial transporta o serviço da operadora e é raro em novos projetos de LAN.
 - A fibra multimodo atende trechos curtos dentro de prédios; a monomodo atende os longos.
 - Blindagem, fibra e jaquetas plenum resolvem necessidades de interferência e de código de incêndio.
 - As duas pontas de um link de fibra precisam de ópticas e de tipo de fibra compatíveis.
+:::

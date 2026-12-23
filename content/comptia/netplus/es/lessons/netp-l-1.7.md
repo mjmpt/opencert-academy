@@ -1,17 +1,37 @@
 ---
 id: netp-l-1.7
 exam: netplus
+exam_version: "V9 (N10-009), launched 2024-06-20"
+objective_ids: [netp-1.7]
 lang: es
 title: "Direccionamiento IPv4 y subnetting"
 summary: "Clases de direcciones, rangos privados y especiales, notación CIDR, máscaras de subred y la aritmética para dividir una red en subredes."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-11-23
+    expect: ["private internets"]
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR) (IETF)"
+    checked: 2026-11-23
+    expect: ["prefix"]
+  - url: https://www.rfc-editor.org/rfc/rfc3927
+    title: "RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses (IETF)"
+    checked: 2026-11-23
+    expect: ["169.254"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-
-## Escenario
-
+:::brief Nueva planta agota direcciones IPv4 en una red /24 plana
 Una empresa en crecimiento tiene asignado el bloque `192.168.10.0/24` para su oficina y necesita cuatro redes separadas: 50 empleados, 25 servidores e impresoras, 12 invitados y una red de gestión con 6 dispositivos. El ingeniero de red debe dividir ese único `/24` en subredes de los tamaños adecuados, sin solapamientos, y dejar espacio para crecer. Hacerlo mal significa dispositivos que no se alcanzan entre sí o un bloque que se queda sin direcciones en seis meses.
+:::
 
-## Lo que necesita saber
+## Calcular máscaras IPv4, bloques CIDR y hosts utilizables
+
 ### Anatomía de una dirección IPv4
 
 Una dirección IPv4 tiene 32 bits, escritos como cuatro octetos en decimal, como `192.168.10.37`. La **máscara de subred** indica qué bits identifican la red y cuáles identifican el host. `255.255.255.0` tiene 24 unos seguidos de 8 ceros, que se escribe **/24** en notación CIDR (enrutamiento entre dominios sin clases, RFC 4632). Todo lo que forma la parte de red debe coincidir para que dos hosts estén en la misma subred. Un host que detecta que el destino está fuera de su subred envía el paquete a su puerta de enlace predeterminada.
@@ -62,20 +82,57 @@ Para cualquier longitud de prefijo `n`:
 
 Para encontrar la red, el broadcast y el rango de un host como `192.168.10.77/26`: el tamaño de bloque es 64, así que las subredes empiezan en 0, 64, 128 y 192. El 77 cae en el bloque que empieza en 64. La dirección de red es `192.168.10.64`, el broadcast es `192.168.10.127` (el bloque siguiente menos 1), y el rango utilizable va de `.65` a `.126`.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "netp-l-1-7-subnet-26",
+  "type": "subnet",
+  "title": "Calcular una subred IPv4 /26 de sucursal",
+  "prompt": "Obtenga máscara de subred, dirección de red, broadcast y hosts utilizables para el bloque indicado.",
+  "trademark": "Laboratorio simulado en navegador alineado con los temas del examen CompTIA Network+ (N10-009). CompTIA y Network+ son marcas registradas de CompTIA, Inc. OpenCert Academy no está afiliada a CompTIA.",
+  "cidr": "192.168.10.64/26",
+  "questions": [
+    {
+      "field": "mask",
+      "label": "Máscara de subred (decimal con puntos)",
+      "answer": "255.255.255.192",
+      "explain": "26 bits de red ocupan 2 bits en el último octeto: 128 + 64 = 192."
+    },
+    {
+      "field": "network",
+      "label": "Dirección de red",
+      "answer": "192.168.10.64",
+      "explain": "Tamaño de bloque 64, por lo que .64 inicia la segunda /26."
+    },
+    {
+      "field": "broadcast",
+      "label": "Dirección de broadcast",
+      "answer": "192.168.10.127",
+      "explain": "La siguiente subred inicia en .128, así que broadcast es .127."
+    },
+    {
+      "field": "hosts",
+      "label": "Direcciones de host utilizables",
+      "answer": "62",
+      "explain": "64 direcciones menos red (.64) y broadcast (.127) dan 62."
+    }
+  ]
+}
+```
 
-Ordene los requisitos de mayor a menor y asigne a cada uno el bloque más pequeño que quepa (máscara de subred de longitud variable, VLSM).
+## Verify network IDs, broadcast addresses, and host ranges
 
-| Red | Hosts necesarios | Prefijo | Bloque | Subred |
+Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
+
+| Network | Hosts needed | Prefix | Block | Subnet |
 |---|---|---|---|---|
-| Empleados | 50 | /26 (62 utilizables) | 64 | 192.168.10.0/26 |
-| Servidores | 25 | /27 (30 utilizables) | 32 | 192.168.10.64/27 |
-| Invitados | 12 | /28 (14 utilizables) | 16 | 192.168.10.96/28 |
-| Gestión | 6 | /29 (6 utilizables) | 8 | 192.168.10.112/29 |
+| Staff | 50 | /26 (62 usable) | 64 | 192.168.10.0/26 |
+| Servers | 25 | /27 (30 usable) | 32 | 192.168.10.64/27 |
+| Guests | 12 | /28 (14 usable) | 16 | 192.168.10.96/28 |
+| Management | 6 | /29 (6 usable) | 8 | 192.168.10.112/29 |
 
-Compruebe que no hay solapamiento: Empleados cubre de .0 a .63, servidores de .64 a .95, invitados de .96 a .111, gestión de .112 a .119. El resto, de `192.168.10.120` a `.255`, queda libre para crecer. Tenga en cuenta que la red de gestión necesita exactamente 6 hosts más una dirección de puerta de enlace, así que 6 utilizables no bastan si se cuenta la puerta de enlace. Un ingeniero cuidadoso elegiría /28, con 14 utilizables.
+Verify there is no overlap: Staff covers .0 to .63, servers .64 to .95, guests .96 to .111, management .112 to .119. The remaining `192.168.10.120` to `.255` is free for growth. Note the management network needs exactly 6 hosts plus a gateway address, so 6 usable hosts is not enough once the gateway is counted. A careful engineer would choose /28 instead, giving 14 usable.
 
-Ahora compruebe el resultado en un host. En Windows:
+Now check the result on a host. On Windows:
 
 ```
 C:\> ipconfig
@@ -85,9 +142,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : 192.168.10.1
 ```
 
-`192.168.10.37` con máscara `.192` está en el bloque que empieza en 0, así que la red es `192.168.10.0` y la puerta de enlace `.1` está en la misma subred. Si la puerta de enlace fuera `192.168.10.65`, el host no podría alcanzarla directamente.
+`192.168.10.37` with mask `.192` is in the block starting at 0, so the network is `192.168.10.0` and the gateway `.1` is in the same subnet. If the gateway were `192.168.10.65`, the host would not be able to reach it directly.
 
-En Linux la misma información aparece con:
+On Linux the same information appears with:
 
 ```
 $ ip -br addr
@@ -109,27 +166,33 @@ Una fórmula rápida para el número de subredes: si toma prestados `b` bits de 
 
 Fíjese en la segunda fila: con /23 los bloques son 4.0 a 5.255 y 6.0 a 7.255, así que 5.10 y 6.10 están en subredes distintas aunque parezcan cercanas. Calcule siempre el bloque, nunca lo suponga.
 
-## Errores comunes
+Verifique tamaño de bloque y límites de máscara antes de crear ámbitos DHCP para evitar solapamientos.
 
+:::predict ¿Cuántas direcciones IPv4 utilizables caben en una subred /26?
+Una /26 deja 6 bits de host (64 direcciones totales). Restando red y broadcast quedan 62 hosts utilizables.
+:::
+
+:::warning Evitar asignar la dirección de red o broadcast a una interfaz de servidor
 - **Olvidar restar dos.** La dirección de red y la de broadcast no se pueden asignar a hosts (salvo en /31 punto a punto).
 - **Subredes solapadas.** Asigne primero las más grandes y compruebe que cada bloque empieza en un múltiplo de su tamaño.
 - **Usar una puerta de enlace equivocada.** La puerta de enlace debe estar dentro de la subred del host.
 - **Dimensionar solo para hoy.** Planifica entre un 25 y un 50 por ciento de crecimiento.
 - **Confundir direcciones privadas y APIPA.** Una dirección `169.254.x.x` significa que DHCP falló, no que la red sea privada por diseño.
 - **Leer mal las máscaras.** `255.255.255.224` es /27, no /28. Memorice la tabla o cuente los bits.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Realizar cálculos CIDR y de hosts sin errores
 - Determine la red, el broadcast, la primera y la última dirección utilizable a partir de una IP y una máscara.
 - Elija una máscara de subred para un número dado de hosts o subredes.
 - Reconoce direcciones RFC 1918, APIPA, loopback y multicast.
 - Decida si dos hosts están en la misma subred.
 - Convierte entre máscaras en notación decimal con puntos y notación CIDR.
 
-## Resumen
+Puntos clave:
 
 - Una dirección IPv4 tiene 32 bits, divididos por la máscara en parte de red y parte de host.
 - Los hosts utilizables son 2^(bits de host) menos 2, y el tamaño de bloque es 256 menos el octeto significativo de la máscara.
 - La RFC 1918 define 10/8, 172.16/12 y 192.168/16 como espacio privado.
 - VLSM asigna a cada red el bloque más pequeño que quepa, empezando por las más grandes.
 - `169.254.0.0/16` indica que DHCP ha fallado, y 127.0.0.0/8 es loopback.
+:::
