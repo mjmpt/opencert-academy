@@ -22,88 +22,151 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Custom App Deployment Ticket: Non-Standard DocumentRoot, Custom Port & Outbound API
+A web application on RHEL 10 must serve static files from a non-standard directory `/opt/appdata`, bind Apache (`httpd`) to custom TCP port **`8081`**, and open outbound HTTP calls to a backend API microservice. Even with `firewalld` allowing `8081/tcp` and `0755` permissions on `/opt/appdata`, `httpd` refuses to bind port `8081`, returns 403 on `/opt/appdata`, and cannot reach the backend API under SELinux Enforcing. You must configure all three persistent SELinux customizations: **`semanage fcontext` + `restorecon`**, **`semanage port`**, and **`setsebool -P`**.
+:::
 
-A custom application listens on port 8081 and serves content from /opt/appdata. restorecon alone cannot help because policy has no mapping for either the port or the path. The administrator adds a persistent file context mapping and a port label, applies them, and sets a Boolean the application requires. Customisation that survives relabels and reboots is the graded outcome, not one-session fixes.
+## Three pillars of persistent SELinux policy customization
 
-## What you need to know
+Install `policycoreutils-python-utils` (`dnf provides '*/semanage'`) if `semanage` is not already present. Unlike temporary `chcon` or runtime-only `setsebool`, all three mechanisms below survive relabels and reboots cleanly:
 
-### semanage fcontext makes mappings survive relabels
+| Customization pillar | Persistent command | Apply / verify commands |
+|---|---|---|
+| **1. Custom file context (`fcontext`)** | `semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'` | `restorecon -Rv /opt/appdata`, `ls -Z`, `semanage fcontext -l -C` |
+| **2. Custom port label (`port`)** | `semanage port -a -t http_port_t -p tcp 8081` | `semanage port -l -C`, `semanage port -l \| grep http_port_t` |
+| **3. Policy Boolean (`sebool`)** | `setsebool -P httpd_can_network_connect on` | `getsebool httpd_can_network_connect`, `semanage boolean -l -C` |
 
-semanage fcontext -a -t type path-pattern records a local file context definition in file_contexts.local. restorecon then applies it, and future relabels honour it because the definition persists in policy sources. Temporary chcon changes vanish at the next restorecon or relabel, which is why chcon alone fails persistence tasks. Regex patterns such as /opt/appdata(/.*)? cover trees. Listing with semanage fcontext -l verifies the recorded mapping. The sequence add mapping, restorecon, verify with ls -Z and matchpathcon is the durable pattern exam tasks grade.
+Notice the handy **`-C` (`--locallist`)** flag on `semanage`: `semanage fcontext -l -C`, `semanage port -l -C`, and `semanage boolean -l -C` print **only your local persistent customizations**, making verification and auditing instantaneous.
 
-Record the mapping, then apply it. Order matters for persistence.
+### Mastering the `fcontext` regex pattern
 
-### Port labels bind network policy to services
+Always quote the path regex so Bash never expands `(` or `*` before `semanage` sees it:
+- **`'/opt/appdata(/.*)?'`** matches **both** the `/opt/appdata` directory itself **and** every nested file and subdirectory beneath it.
+- Writing only `'/opt/appdata/.*'` misses the `/opt/appdata` directory itself; writing only `'/opt/appdata'` misses everything inside it.
+- Remember the **two-step rule**: `semanage fcontext -a` updates `/etc/selinux/targeted/contexts/files/file_contexts.local` in policy **only**; existing files on disk do **not** change until you run **`restorecon -Rv /opt/appdata`**.
 
-SELinux portcon entries in policy assign types to TCP and UDP ports. An application on an unlabelled port cannot bind under policy even when firewalld allows the traffic. semanage port -a -t http_port_t -p tcp 8081 labels the port for web service types. Listing with semanage port -l shows mappings. Removing with -d reverses mistakes deliberately. Firewall permission and SELinux port permission are independent gates: both must open for a service on a custom port. The scenario fails on the SELinux gate with firewall already correct, a separation worth naming in diagnosis.
+### Two independent gates on custom ports
 
-Two gates guard custom ports: firewalld and SELinux labels. Open both explicitly.
+When moving a service such as `httpd` or `sshd` to a non-standard port (`8081`, `2222`), **two separate security gates** must permit that port:
 
-### Booleans toggle policy switches persistently
+1. **SELinux port label (`semanage port`)**: permits the daemon process (`httpd_t`) to call `bind()` on `8081/tcp` (`http_port_t`). If the port is already assigned to another SELinux type, use **`-m`** (modify) instead of `-a` (add).
+2. **`firewalld` (`firewall-cmd --permanent --add-port=8081/tcp && --reload`)**: permits remote network packets through kernel `nftables` to reach port `8081/tcp`.
 
-Booleans are named policy switches such as httpd_can_network_connect, listed with getsebool and set with setsebool. The -P flag writes the persistent value surviving reboots, while plain setsebool changes runtime only. Applications needing outbound connections or home directory access often depend on specific Booleans. Enabling broad Booleans to silence denials weakens policy more than targeted labelling, so the administrator enables only the switches the AVC evidence requires. Verification rereads getsebool output and retests the application under enforcing mode.
+## Hands-on RHEL 10 SSH lab: persistent SELinux `fcontext`, `port`, and Boolean
 
-Persistent Booleans need -P. Runtime-only toggles evaporate at reboot.
+Configure all three persistent SELinux customizations directly in the RHEL 10 console below so `httpd` serves `/opt/appdata` on TCP port `8081` with outbound network access under SELinux Enforcing:
 
-### Customisation stays inside policy discipline
-
-Persistent local modifications accumulate in file_contexts.local, port mappings, and Boolean overrides, all inspectable and removable. Documenting each customisation with its application justification keeps audits sane. Removing a customisation uses semanage -d counterparts, then restorecon returns paths to defaults. The exam end state checks mappings, port labels, Boolean values, and application function together. Customisation done as policy edits rather than mode disabling is SELinux administration proper, and denials should fall to zero for the repaired application.
-
-Every customisation needs a removal path. Document mappings as you create them.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the custom application port and path labelling and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Label a custom application path and port persistently and enable its Boolean.
-
-1. Record the fcontext mapping for the application data path.
-2. Apply labels with restorecon and verify with matchpathcon and ls -Z.
-3. Label the custom TCP port for the service type and verify the listing.
-4. Set the required Boolean persistently with setsebool -P.
-5. Retest the application under enforcing mode and confirm denials are gone.
-
-```bash
-semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'
-restorecon -Rv /opt/appdata
-matchpathcon /opt/appdata/config.xml
-semanage port -a -t http_port_t -p tcp 8081
-semanage port -l | grep 8081
-getsebool httpd_can_network_connect
-setsebool -P httpd_can_network_connect on
-getenforce
+```oca-lab
+{
+  "id": "rhcsa-l-8-4b-selinux-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Persistent semanage fcontext, port & setsebool -P",
+  "prompt": "Apply all four persistent SELinux commands at the RHEL 10 prompt (try 'getenforce' or 'ls -Zd /opt/appdata' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/opt/appdata/index.html": "<h1>Custom RHEL 10 App on Port 8081</h1>\n"
+  },
+  "commands": {
+    "getenforce": "Enforcing",
+    "ls -Zd": "unconfined_u:object_r:usr_t:s0 /opt/appdata",
+    "semanage fcontext": "Recorded persistent fcontext rule: /opt/appdata(/.*)? -> httpd_sys_content_t",
+    "restorecon": "Relabeled /opt/appdata from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0\nRelabeled /opt/appdata/index.html from unconfined_u:object_r:usr_t:s0 to unconfined_u:object_r:httpd_sys_content_t:s0",
+    "semanage port": "Added TCP port 8081 to SELinux port type http_port_t.",
+    "setsebool": "Updated SELinux Boolean httpd_can_network_connect --> on (persisted across reboots).",
+    "getsebool": "httpd_can_network_connect --> on"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Add a persistent SELinux fcontext rule labeling '/opt/appdata(/.*)?' as httpd_sys_content_t.",
+      "hint": "Try: sudo semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'",
+      "accept": [
+        "^(sudo\\s+)?semanage\\s+fcontext\\s+-a\\s+-t\\s+httpd_sys_content_t\\s+['\"]?/opt/appdata\\(/\\.\\*\\)\\?['\"]?$",
+        "^(sudo\\s+)?semanage\\s+fcontext\\s+-t\\s+httpd_sys_content_t\\s+-a\\s+['\"]?/opt/appdata\\(/\\.\\*\\)\\?['\"]?$"
+      ],
+      "success": "Added persistent fcontext mapping for /opt/appdata(/.*)? to file_contexts.local.",
+      "diagnostics": [
+        { "match": "chcon", "why": "chcon changes labels temporarily and fails after restorecon or relabel. Use semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Apply the newly recorded SELinux file contexts recursively to /opt/appdata with restorecon.",
+      "hint": "Try: sudo restorecon -Rv /opt/appdata",
+      "accept": [
+        "^(sudo\\s+)?restorecon\\s+-[RFv]*R[RFv]*\\s+/opt/appdata/?$"
+      ],
+      "success": "Relabeled /opt/appdata and all files beneath it to httpd_sys_content_t.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?restorecon\\s+/opt/appdata", "why": "Add -R (or -Rv) so files inside /opt/appdata are relabeled recursively too." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Label TCP port 8081 with SELinux type http_port_t so httpd can bind it.",
+      "hint": "Try: sudo semanage port -a -t http_port_t -p tcp 8081",
+      "accept": [
+        "^(sudo\\s+)?semanage\\s+port\\s+-a\\s+-t\\s+http_port_t\\s+-p\\s+tcp\\s+8081$",
+        "^(sudo\\s+)?semanage\\s+port\\s+-a\\s+-p\\s+tcp\\s+-t\\s+http_port_t\\s+8081$"
+      ],
+      "success": "Assigned TCP port 8081 to http_port_t in persistent SELinux policy.",
+      "diagnostics": [
+        { "match": "firewall-cmd", "why": "firewall-cmd opens the firewall gate; here open the SELinux port label gate with: sudo semanage port -a -t http_port_t -p tcp 8081" }
+      ]
+    },
+    {
+      "id": "t4",
+      "prompt": "Persistently enable the SELinux Boolean httpd_can_network_connect using setsebool -P.",
+      "hint": "Try: sudo setsebool -P httpd_can_network_connect on",
+      "accept": [
+        "^(sudo\\s+)?setsebool\\s+-P\\s+httpd_can_network_connect\\s+(on|1|true)$"
+      ],
+      "success": "Persisted httpd_can_network_connect --> on across reboots under SELinux Enforcing.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?setsebool\\s+httpd_can_network_connect", "why": "Without -P, setsebool changes runtime only and resets on reboot! Use: sudo setsebool -P httpd_can_network_connect on" }
+      ]
+    }
+  ]
+}
 ```
 
-The mapping is recorded before application so relabels honour it, restorecon applies it, and matchpathcon proves policy agreement independently. Port labelling opens the SELinux gate separately from firewall rules. The Boolean uses -P for persistence, and enforcing mode throughout proves the fix is policy, not permissiveness.
+## Auditing local overrides and removing customizations cleanly
 
-| Customisation | Persistent record | Verify with |
-|---|---|---|
-| File context | semanage fcontext -a | matchpathcon, ls -Z |
-| Port label | semanage port -a | semanage port -l |
-| Boolean | setsebool -P | getsebool name |
-| Removal | semanage ... -d | Listing shows absence |
+```bash
+# Inspect ALL local persistent SELinux policy customizations
+sudo semanage fcontext -l -C
+sudo semanage port -l -C
+sudo semanage boolean -l -C
 
-## Common pitfalls
+# Verify disk labels, enforcing mode, and zero new AVC denials
+ls -Z /opt/appdata
+getenforce
+sudo ausearch -m avc -ts recent
 
-- **chcon as the fix.** Temporary labels vanish at relabel. Record mappings with semanage.
-- **Firewall open, SELinux port closed.** Two gates, both required. Label the port too.
-- **Runtime-only Boolean.** Reboot resets it. Use -P for persistence tasks.
-- **Broad Boolean enabling.** Denial silence bought with weakened policy. Enable only evidenced switches.
-- **Undocumented mappings.** Audits fail on mystery policy. Record justification per customisation.
+# Clean removal when retiring the app later:
+# sudo semanage fcontext -d '/opt/appdata(/.*)?' && sudo restorecon -Rv /opt/appdata
+# sudo semanage port -d -t http_port_t -p tcp 8081
+# sudo setsebool -P httpd_can_network_connect off
+```
 
-## Exam focus
+:::predict Predict before checking: you run `sudo semanage fcontext -a -t httpd_sys_content_t '/opt/appdata(/.*)?'`, verify it appears in `semanage fcontext -l -C`, and immediately restart `httpd`. Why does `curl http://localhost:8081/` still return `403 Forbidden`?
+`semanage fcontext -a` only records the rule in policy (`file_contexts.local`); it **never relabels existing files on disk**. You must follow it with **`sudo restorecon -Rv /opt/appdata`** so the files actually receive `httpd_sys_content_t`.
+:::
 
-- Add persistent file context mappings with semanage fcontext.
-- Label custom ports for service types persistently.
-- Set SELinux Booleans persistently and verify them.
-- Keep enforcement on while proving custom applications work.
+:::warning Common persistent SELinux customization pitfalls
+- **Using `chcon -R -t httpd_sys_content_t /opt/appdata` instead of `semanage fcontext` + `restorecon`**: `chcon` fails persistence checks as soon as `restorecon` or an autorelabel runs.
+- **Forgetting quotes around `'/opt/appdata(/.*)?'`**: unquoted parentheses trigger a Bash syntax error.
+- **Using `-a` on a port already claimed by another SELinux type**: `semanage port -a` prints `Port tcp/8081 already defined`; inspect with `semanage port -l | grep 8081` and modify with `-m` if appropriate.
+- **Omitting `-P` on `setsebool`**: runtime Boolean toggles revert to default immediately upon reboot.
+- **Opening only `semanage port` or only `firewall-cmd`**: custom service ports need **both** SELinux port labeling and a permanent `firewalld` rule.
+:::
 
-## Summary
-
-- The custom application port and path labelling comes first: read the current state before changing anything.
-- **semanage fcontext makes mappings survive relabels**: semanage fcontext -a -t type path-pattern records a local file context definition in file_contexts.
-- **Port labels bind network policy to services**: SELinux portcon entries in policy assign types to TCP and UDP ports.
-- **Booleans toggle policy switches persistently**: Booleans are named policy switches such as httpd_can_network_connect, listed with getsebool and set with setsebool.
-- **Customisation stays inside policy discipline**: Persistent local modifications accumulate in file_contexts.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-8.4 persistent SELinux checklist
+- Add, apply, inspect, and delete custom file contexts (`semanage fcontext -a -t <type> '/dir(/.*)?'` + `restorecon -Rv /dir` + `semanage fcontext -l -C`).
+- Label custom TCP/UDP ports (`semanage port -a/-m -t <type> -p tcp <port>`) alongside matching permanent `firewalld` rules.
+- Toggle and verify persistent Booleans (`setsebool -P <bool> on`, `getsebool`, `semanage boolean -l -C`) while keeping SELinux **Enforcing**.
+:::

@@ -22,87 +22,130 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Host Firewall Hardening Ticket: HTTPS Office Access & Jump-Host-Only SSH
+A RHEL 10 production server must expose HTTPS (`443/tcp`) to the office subnet, restrict SSH (`22/tcp`) exclusively to jump host `10.20.0.10`, and drop unsolicited ports across reboots. Right now the host uses default `public` rules allowing SSH from anywhere. You must assign the active interface cleanly to the `internal` zone, allow `https` permanently, add a source-scoped **rich rule** for SSH, reload `firewalld`, and verify both runtime and permanent state.
+:::
 
-A server must expose HTTPS to the office network, keep SSH available only from the jump host, and block everything else. The administrator assigns the interface to the correct zone, opens the https service permanently, adds a rich rule for SSH from the jump host address, and proves the ruleset survives reload and reboot. Firewall configuration that lives only in runtime memory evaporates at the worst possible moment.
+## How `firewalld` zones, services, and runtime vs permanent configs work
 
-## What you need to know
+On RHEL 10, **`firewalld`** manages kernel **`nftables`** rules dynamically through **zones** (trust profiles such as `public`, `internal`, `dmz`, `work`, `home`, `trusted`, `block`, and `drop`):
 
-### Zones classify interfaces by trust level
+- **Packet zone selection order**:
+  1. If a zone matches the packet's **source IP/CIDR** (`--add-source`), that zone wins immediately.
+  2. Otherwise, the zone bound to the **incoming network interface** applies.
+  3. Otherwise, the system **default zone** (`firewall-cmd --get-default-zone`, usually `public`) applies.
+- **Runtime vs Permanent configuration**:
+  - Commands **without** `--permanent` modify **runtime** memory immediately and **vanish** on `--reload` or reboot.
+  - Commands **with** `--permanent` write XML files under `/etc/firewalld/zones/` and **do not take effect live** until you run **`firewall-cmd --reload`** (or reboot).
+  - Alternatively, you can test live rules first and persist all working runtime rules with `firewall-cmd --runtime-to-permanent`.
 
-Each connection and interface belongs to one zone: public, internal, trusted, dmz, block, drop, home, work, or custom zones. Zones define default policies for ingress traffic. firewall-cmd --get-active-zones shows assignments. Assigning the interface to a zone changes which services are reachable without touching individual rules. The default zone is public unless changed deliberately. Zone assignment through NetworkManager connection zone settings persists across reboots, while runtime-only zone binding with firewall-cmd --zone --change-interface covers the session. Graded persistence checks the connection profile zone or permanent zone configuration accordingly.
+### Services, raw ports, and Rich Rules
 
-Zone assignment is the coarse policy. Services and rules refine it per zone.
+| Firewalld mechanism | Syntax example | Best use |
+|---|---|---|
+| **Named service** | `--permanent --zone=internal --add-service=https` | Standard protocols defined in `/usr/lib/firewalld/services/*.xml` |
+| **Explicit port/proto** | `--permanent --zone=internal --add-port=8081/tcp` | Custom application TCP/UDP ports |
+| **Rich rule** | `--permanent --zone=internal --add-rich-rule='rule family="ipv4" source address="10.20.0.10" service name="ssh" accept'` | Source-IP restrictions, logging, rate limits, port forwarding, explicit drop/reject |
 
-### Services open named ports coherently
+For **interface-to-zone persistence**, bind the zone inside the NetworkManager connection profile (`nmcli connection modify prod connection.zone internal && nmcli connection up prod`) or via `firewall-cmd --permanent --zone=internal --change-interface=ens192`.
 
-Predefined services bundle ports and protocols: https opens 443/tcp, ssh opens 22/tcp. Adding a service to the current zone opens its ports together. Removing closes them together. Runtime additions apply immediately and vanish on reload. Permanent additions with --permanent write the persistent configuration and require a reload to take effect. Exam verification parses firewall-cmd --list-services output under the correct zone and checks permanent files after reboot. The scenario opens https permanently in the internal zone while leaving the default public zone untouched for this interface role.
+## Hands-on RHEL 10 SSH lab: configure persistent `firewalld` rules
 
-Permanent means reload to apply. Runtime means apply until reload. Name which you changed.
+Open `https`, add the jump-host SSH rich rule permanently in the `internal` zone, and reload `firewalld` right at the RHEL 10 prompt:
 
-### Rich rules restrict by source and action
-
-Rich rules match source addresses, destinations, services, ports, and actions such as accept, reject, or drop with precision beyond service lists. The SSH restriction to the jump host address is a rich rule: family ipv4, source address, service ssh, action accept, placed in the interface zone. Ordering and logging options exist for audit needs. Rich rules persist permanently with the same runtime and permanent split. Verification lists rich rules explicitly because service listings alone hide them. Source-restricted access is the professional default for administrative ports.
-
-Rich rules are where source restrictions live. List them explicitly during verification.
-
-### Reload and reboot prove persistence
-
-firewall-cmd --reload replaces runtime configuration with permanent configuration, discarding runtime-only changes. This is both the activation step for permanent edits and the destroyer of runtime experiments. Reboot loads permanent configuration from the start. The administrator sequence for durable changes is permanent edit, reload, list verification, then reboot proof through active zones, services, and rich rules. Exam graders inspect permanent configuration files under /etc/firewalld after reboot, so runtime-only brilliance scores zero. Persistence discipline mirrors every other service lesson in this course.
-
-Permanent, reload, verify, reboot. Four steps or the rule is temporary.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the jump-host-only SSH restriction and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Restrict a server to HTTPS for the office and SSH from the jump host only, persistently.
-
-1. Identify the interface, its connection, and its current zone assignment.
-2. Assign the interface zone persistently through the connection profile.
-3. Open the https service permanently in that zone and reload.
-4. Add the source-restricted SSH rich rule permanently and reload again.
-5. Verify services and rich rules, reboot, and prove the ruleset persists.
-
-```bash
-firewall-cmd --get-active-zones
-nmcli connection show prod | grep zone
-firewall-cmd --permanent --zone=internal --add-service=https
-firewall-cmd --permanent --zone=internal --add-rich-rule='rule family="ipv4" source address="10.20.0.10" service name="ssh" accept'
-firewall-cmd --reload
-firewall-cmd --zone=internal --list-services
-firewall-cmd --zone=internal --list-rich-rules
+```oca-lab
+{
+  "id": "rhcsa-l-8-1-firewalld-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Configure Persistent firewalld Service & Rich Rule",
+  "prompt": "Apply the permanent HTTPS service, jump-host SSH rich rule, and reload firewalld (try 'firewall-cmd --get-active-zones' first).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/firewalld/zones/internal.xml": "<zone>\n  <short>Internal</short>\n  <service name=\"cockpit\"/>\n</zone>\n"
+  },
+  "commands": {
+    "firewall-cmd --get-active-zones": "internal\n  interfaces: ens192",
+    "firewall-cmd --get-default-zone": "public",
+    "firewall-cmd --permanent --zone=internal --add-service": "success",
+    "firewall-cmd --permanent --zone=internal --add-rich-rule": "success",
+    "firewall-cmd --reload": "success",
+    "firewall-cmd --zone=internal --list-all": "internal (active)\n  target: default\n  interfaces: ens192\n  services: cockpit https\n  ports:\n  rich rules:\n\trule family=\"ipv4\" source address=\"10.20.0.10\" service name=\"ssh\" accept"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Permanently allow the https service in the internal zone.",
+      "hint": "Try: sudo firewall-cmd --permanent --zone=internal --add-service=https",
+      "accept": [
+        "^(sudo\\s+)?firewall-cmd\\s+.*--permanent.*--zone=internal.*--add-service=https",
+        "^(sudo\\s+)?firewall-cmd\\s+.*--zone=internal.*--permanent.*--add-service=https",
+        "^(sudo\\s+)?firewall-cmd\\s+.*--permanent.*--add-service=https.*--zone=internal"
+      ],
+      "success": "Wrote permanent https service rule to /etc/firewalld/zones/internal.xml.",
+      "diagnostics": [
+        { "match": "firewall-cmd\\s+--zone=internal\\s+--add-service=https$", "why": "Include --permanent so the rule survives reload and reboot." },
+        { "match": "firewall-cmd\\s+--add-service=https$", "why": "Specify both --permanent and --zone=internal so the rule lands in the right zone permanently." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Add a permanent rich rule in zone internal accepting service ssh from IPv4 source 10.20.0.10.",
+      "hint": "Try: sudo firewall-cmd --permanent --zone=internal --add-rich-rule='rule family=\"ipv4\" source address=\"10.20.0.10\" service name=\"ssh\" accept'",
+      "accept": [
+        "^(sudo\\s+)?firewall-cmd\\s+.*--permanent.*--zone=internal.*--add-rich-rule=.*10\\.20\\.0\\.10.*ssh.*accept",
+        "^(sudo\\s+)?firewall-cmd\\s+.*--zone=internal.*--permanent.*--add-rich-rule=.*10\\.20\\.0\\.10.*ssh.*accept"
+      ],
+      "success": "Recorded the source-restricted SSH rich rule permanently in zone internal.",
+      "diagnostics": [
+        { "match": "--add-service=ssh", "why": "--add-service=ssh opens SSH to every IP in the zone. Use --add-rich-rule with source address=\"10.20.0.10\"." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Reload firewalld so both permanent rules become active in the runtime ruleset.",
+      "hint": "Try: sudo firewall-cmd --reload",
+      "accept": [
+        "^(sudo\\s+)?firewall-cmd\\s+--reload$"
+      ],
+      "success": "Reloaded firewalld: https and jump-host SSH rich rule are now live and boot-persistent.",
+      "diagnostics": [
+        { "match": "systemctl\\s+restart\\s+firewalld", "why": "Prefer 'sudo firewall-cmd --reload' to load permanent rules cleanly without dropping stateful connections." }
+      ]
+    }
+  ]
+}
 ```
 
-Zone assignment through the connection profile persists the boundary decision. The https service and SSH rich rule are written permanently, reload activates them, and explicit listings prove services and rich rules separately because each listing hides the other category. Reboot verification afterwards is the persistence grade.
+## Verifying active zones, services, ports, and rich rules
 
-| Operation | Runtime | Permanent |
-|---|---|---|
-| Add service | Applies now, lost on reload | --permanent plus reload |
-| Rich rule | Applies now if added live | --permanent plus reload |
-| Zone assignment | firewall-cmd change-interface session | NM connection zone field |
-| Reload | Discards runtime-only edits | Activates permanent configuration |
+Always inspect **both** active zones and the full `--list-all` output (which exposes services, ports, sources, and rich rules together, unlike `--list-services` alone):
 
-## Common pitfalls
+```bash
+sudo systemctl is-enabled firewalld
+sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --zone=internal --list-all
+sudo firewall-cmd --zone=internal --list-all --permanent
+```
 
-- **Runtime-only rules.** Reload and reboot erase them. Write permanent and reload.
-- **Permanent edits without reload.** Inert until reload. Activate deliberately.
-- **Wrong zone edits.** Rules apply per zone. Confirm active zone for the interface first.
-- **Opening SSH to all sources.** Rich rules restrict by source. Default deny elsewhere.
-- **Verifying services only.** Rich rules hide from service listings. List rich rules explicitly.
+Remove the broad default `ssh` service from `internal` (`sudo firewall-cmd --permanent --zone=internal --remove-service=ssh && sudo firewall-cmd --reload`) once the jump-host rich rule is confirmed working, so only `10.20.0.10` can reach TCP 22. Before testing a risky SSH firewall lock-down remotely, keep an active administrative shell open (or verify jump-host connectivity from a second terminal) because `firewalld` permits established connections briefly while new TCP handshakes test the exact updated `nftables` rules immediately. Confirm `systemctl is-enabled firewalld` returns `enabled` so the hardened zone survives reboot.
 
-## Exam focus
+:::predict Predict before checking: you run `sudo firewall-cmd --permanent --zone=public --add-port=8080/tcp`, test `curl http://server1:8080` from another host, and get `No route to host`. Why did the permanent rule not allow traffic?
+Adding `--permanent` updates `/etc/firewalld/zones/public.xml` on disk without touching the live `nftables` runtime rules. You must run **`sudo firewall-cmd --reload`** before permanent rules activate.
+:::
 
-- Assign interfaces to firewall zones persistently.
-- Open services permanently and activate with reload.
-- Restrict administrative access with source rich rules.
-- Prove rulesets survive reload and reboot.
+:::warning Common `firewalld` administration pitfalls
+- **Adding runtime rules without `--permanent`**: rules pass immediate tests and disappear completely on `--reload` or EX200 grading reboot.
+- **Adding `--permanent` rules without `--reload`**: rules stay dormant on disk and fail immediate connectivity checks.
+- **Editing the `public` zone when `ens192` is bound to `internal`**: always run `firewall-cmd --get-active-zones` first to confirm which zone actually owns the interface.
+- **Opening a custom port in `firewalld` while SELinux blocks the daemon from binding that port**: custom ports require **both** `firewall-cmd` and `semanage port` (covered in the SELinux lesson).
+:::
 
-## Summary
-
-- The jump-host-only ssh restriction comes first: read the current state before changing anything.
-- **Zones classify interfaces by trust level**: Each connection and interface belongs to one zone: public, internal, trusted, dmz, block, drop, home, work, or custom zones.
-- **Services open named ports coherently**: Predefined services bundle ports and protocols: https opens 443/tcp, ssh opens 22/tcp.
-- **Rich rules restrict by source and action**: Rich rules match source addresses, destinations, services, ports, and actions such as accept, reject, or drop with precision beyond service lists.
-- **Reload and reboot prove persistence**: firewall-cmd --reload replaces runtime configuration with permanent configuration, discarding runtime-only changes.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-8.1 firewalld checklist
+- Inspect active and default zones (`--get-active-zones`, `--get-default-zone`, `--list-all`) and bind zones persistently via NetworkManager (`connection.zone`) or `--permanent --change-interface`.
+- Add/remove services (`--add-service`), ports (`--add-port=8081/tcp`), sources (`--add-source`), and **rich rules** (`--add-rich-rule`) using `--permanent` + `--reload`.
+- Verify both runtime and `--permanent` outputs and confirm `firewalld.service` is enabled.
+:::
