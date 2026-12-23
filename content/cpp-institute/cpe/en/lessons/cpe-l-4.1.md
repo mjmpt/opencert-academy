@@ -1,7 +1,7 @@
 ---
 id: cpe-l-4.1
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-4.1
 lang: en
@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer Certification (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Structures and Strings
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - struct
 review:
@@ -30,13 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report adds a field to a device record
 
 Imagine you are writing a monitoring tool for a server room. Each temperature sensor reports four related values: an integer sensor ID, a room name, a temperature reading in degrees Celsius, and a boolean flag indicating whether the sensor is active. Storing these four values in four separate variables (`sensorId`, `sensorRoom`, `sensorTemp`, `sensorActive`) works for a single sensor, yet it becomes unmanageable as soon as you track ten or fifty sensors. Keeping parallel arrays synchronized is error-prone because sorting or removing an entry in one array requires updating every other array at the exact same index.
 
 C++ solves this problem with structures. By grouping logically related variables of different types under a single user-defined type using the `struct` keyword, you can treat each sensor reading as one cohesive unit. Every `SensorReading` object carries its own ID, location, temperature, and status together, making your code easier to read, pass to functions, and maintain.
 
-## What you need to know
+## Structure declarations, definitions, and aggregates
 
 ### The `struct` keyword and syntax
 
@@ -122,7 +122,7 @@ struct Node; // forward declaration
 
 A forward declaration tells the compiler that `Node` is a structure type without yet specifying its members. Until the full definition appears, `Node` is an incomplete type: you can declare pointers or references to `Node`, but you cannot declare a `Node` value or access its members because the compiler does not yet know its size or layout.
 
-## How it works in practice
+## Construct independent records from known values
 
 Let us walk through a complete program that defines a `SensorReading` structure with default member initializers and creates three instances using default initialization, full aggregate initialization, and partial aggregate initialization.
 
@@ -169,7 +169,34 @@ Partial: 102, Storage, 20, 1
 
 Notice how `partialSensor` receives `102` and `"Storage"` from the brace initializer list, while `celsius` remains `20` and `active` remains `1` (`true`) from the default member initializers.
 
-## Common pitfalls
+## Use a default on an omitted aggregate member
+
+The [Microsoft Learn struct example](https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp#example) defines a named record and declares separate instances. The [aggregate initialization reference](https://learn.microsoft.com/en-us/cpp/cpp/initializers#agginit) describes how brace initializers map to members. The fixture has a sample label, count, and checked flag.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <string>
+
+struct Device {
+    std::string name;
+    int units{};
+    bool checked{false};
+};
+
+int main()
+{
+    Device first{"switch-01", 4};
+    Device second{"device-02", 7, true};
+    assert(first.name == "switch-01" && first.units == 4 && !first.checked);
+    assert(second.units == 7 && second.checked);
+    std::cout << first.units << ' ' << second.units << '\n';
+}
+```
+
+The values in braces follow the declaration order. The first object omits the flag, so the member's default applies. The second explicitly initializes the flag to true. A reordered declaration can change how positional initializers are read. Check the names and values together in tests when members have compatible types, because correct compilation alone might leave a count or flag assigned to the wrong field.
+
+## Keep field order and initialization in view
 
 - **Omitting the trailing semicolon**: Writing `struct Point { int x; int y; }` without `;` at the end causes a syntax error on whatever declaration or function follows the closing brace.
 - **Assuming `struct` variables are zero-initialized without defaults**: If a `struct` has no default member initializers and you write `Point p;` inside a function, built-in members like `int` or `double` hold indeterminate values. Use `Point p{};` or add default member initializers to guarantee safe defaults.
@@ -177,7 +204,7 @@ Notice how `partialSensor` receives `102` and `"Storage"` from the brace initial
 - **Confusing `struct` and `class` default visibility**: Expecting `struct` members to be `private` by default leads to incorrect assumptions about encapsulation; `struct` members are `public` unless you explicitly write `private:`.
 - **Trying to compare two structs with `==` automatically**: In C++17 and earlier, `struct` types do not get an automatic `operator==`. Comparing `a == b` without defining `operator==` results in a compilation error.
 
-## Exam focus
+## Read declarations and definitions for the exam
 
 - Expect questions testing valid `struct` syntax, especially the mandatory semicolon after the closing brace `};`.
 - Be ready to identify the default access specifier for `struct` (`public`) versus `class` (`private`).
@@ -185,7 +212,7 @@ Notice how `partialSensor` receives `102` and `"Storage"` from the brace initial
 - Recognize C++11+ default member initializers inside a `struct` body and understand that explicit brace initializers override them.
 - Understand that a `struct` definition declares a type without allocating memory until an object of that type is instantiated.
 
-## Summary
+## Verify defaults as well as supplied fields
 
 - A `struct` groups variables of potentially different types into a single user-defined type.
 - Every `struct` definition ends with a closing brace followed by a semicolon (`};`).

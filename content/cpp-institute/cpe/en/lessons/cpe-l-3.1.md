@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.1
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.1
 lang: en
@@ -11,19 +11,19 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - vector
       - data
   - url: https://learn.microsoft.com/en-us/cpp/cpp/arrays-cpp
     title: Microsoft Learn Arrays (C++) reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - Arrays
       - array
@@ -37,13 +37,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report mixes fixed rows with growing totals
 
 Imagine you are building a temperature monitoring module for a small laboratory. Each sensor records hourly readings, and your program must store a fixed daily schedule of calibration constants alongside a growing list of live measurements. For the fixed calibration table, the number of rows and columns never changes at runtime. For the live measurements, sensors report new values every minute, so the container must grow dynamically as data arrives.
 
 Choosing between a built-in C-style array and `std::vector` determines how you declare storage, initialize elements, pass dimensions, and guard against out-of-bounds access. On the CPE-20-01 exam, you are expected to read and write code using both one-dimensional and multidimensional containers, predict when `at()` throws an exception versus when `[]` causes undefined behavior, and understand how C++ lays out multidimensional arrays in memory.
 
-## What you need to know
+## Array extents and vector size
 
 ### Declaring and initializing `std::vector`
 
@@ -93,7 +93,7 @@ Both built-in arrays and `std::vector` support multiple dimensions, though their
 | Copy assignment | `v2 = v1;` copies all elements | `a2 = a1;` is a compile error |
 | 2D memory layout | Separate heap buffer per row | Single contiguous row-major block |
 
-## How it works in practice
+## Walk a fixed grid and build a dynamic collection
 
 Let us trace a complete program that exercises vector initialization, `push_back()`, `size()`, `[]` versus `at()` exception handling, a C-style 2D array, and a 2D `std::vector`.
 
@@ -149,7 +149,35 @@ Vector grid[1][2]: 50
 
 Notice how `scores.at(10)` did not corrupt memory or crash the process. Instead, it threw `std::out_of_range`, which the `catch` handler intercepted. Meanwhile, `matrix[1][2]` accesses row `1`, column `2` (the sixth integer in row-major order, `6`), and `grid.at(1).at(2)` safely indexes the second row of the jagged vector (`50`).
 
-## Common pitfalls
+## Produce rack totals with a fixed input and dynamic output
+
+The [Microsoft Learn arrays reference](https://learn.microsoft.com/en-us/cpp/cpp/arrays-cpp) illustrates built-in multidimensional arrays. The [vector reference](https://learn.microsoft.com/en-us/cpp/standard-library/vector-class#push_back) demonstrates appending to a vector. This fixture applies both to two fixed input rows and an output collection filled at run time.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <vector>
+
+int main()
+{
+    const int rack[2][3]{{2, 0, 3}, {4, 1, 0}};
+    std::vector<int> totals;
+    for (const auto& readings : rack) {
+        int total{0};
+        for (int count : readings) {
+            total += count;
+        }
+        totals.push_back(total);
+    }
+    assert(totals.size() == 2);
+    assert(totals.at(0) == 5 && totals.at(1) == 5);
+    std::cout << totals.at(0) << ' ' << totals.at(1) << '\n';
+}
+```
+
+The inner loop walks three integer positions per row. The range declaration uses a reference for each row so it retains the row's array extent. The output vector starts empty, and each completed outer iteration appends one total. A size assertion verifies the number of submitted rows independently of the values inside them. Since both sample totals equal five, a second fixture with distinct totals is useful when checking order. Use the actual number of elements, rather than a remembered capacity or an unrelated array dimension, before making a positional access.
+
+## Check shapes and valid indices before access
 
 - **Confusing parentheses and braces in vector constructors:** Writing `std::vector<int> v(5, 2);` creates five elements all equal to `2`, whereas `std::vector<int> v{5, 2};` creates two elements (`5` and `2`). Always check which delimiter is used on exam questions.
 - **Using `[]` without verifying bounds:** Indexing `vec[vec.size()]` is off by one and causes undefined behavior. Remember that valid indices run from `0` through `size()-1`.
@@ -157,7 +185,7 @@ Notice how `scores.at(10)` did not corrupt memory or crash the process. Instead,
 - **Omitting the inner dimension of a 2D built-in array:** Writing `int m[2][] = {{1, 2}, {3, 4}};` fails to compile. Only the leftmost (first) dimension may be omitted when an initializer is present.
 - **Assuming `std::vector<std::vector<int>>` is a single contiguous block:** Each inner vector allocates its own memory, so row `0` and row `1` are not adjacent in memory like a C-style `int arr[R][C]`.
 
-## Exam focus
+## Trace array and vector behavior for the exam
 
 - Know the exact difference between `vec[i]` (unchecked, undefined behavior on bad index) and `vec.at(i)` (bounds-checked, throws `std::out_of_range`).
 - Expect questions testing `std::vector<int> v(n, val)` versus `std::vector<int> v{n, val}`, as well as partial initialization of built-in arrays where trailing elements become `0`.
@@ -165,7 +193,7 @@ Notice how `scores.at(10)` did not corrupt memory or crash the process. Instead,
 - Be ready to trace `push_back()` increasing `size()` by `1` and adding the element at index `size()-1`.
 - Understand that `std::vector` supports direct assignment (`v2 = v1`) and comparison (`v2 == v1`), whereas built-in arrays cannot be assigned with `=`.
 
-## Summary
+## Match the collection to the required size changes
 
 - `std::vector<T>` manages dynamic contiguous storage, tracks its length with `size()`, and grows with `push_back()`.
 - Use `at(i)` when you need bounds checking (`std::out_of_range` on failure) and `operator[]` when the index is already guaranteed valid.

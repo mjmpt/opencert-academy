@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.6
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.6
 lang: en
@@ -11,19 +11,19 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators
     title: Microsoft Learn new and delete operators reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - new
       - delete
   - url: https://learn.microsoft.com/en-us/cpp/cpp/delete-operator-cpp
     title: Microsoft Learn delete Operator (C++) reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - delete
 review:
@@ -36,13 +36,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A legacy exercise owns a dynamic array
 
 Suppose a function must create an object or a buffer whose size is only known at runtime and whose lifetime must outlast the function call that created it. Local variables live on the stack and are destroyed automatically when their enclosing block exits, so returning a pointer to a local variable leaves the caller with a broken address. To control object lifetime manually and allocate storage whose size is determined at runtime, C++ provides dynamic memory allocation on the **heap** (free store) using `new` and `delete`.
 
 Manual heap management gives you full control, but it also makes you responsible for pairing every allocation with the matching deallocation. On the CPE-20-01 exam, you will be tested on `new` versus `new[]`, `delete` versus `delete[]`, memory leaks, double-delete errors, and dangling pointers.
 
-## What you need to know
+## Matching allocation and deallocation forms
 
 ### Stack versus heap memory
 
@@ -101,7 +101,7 @@ Three classic bugs arise when `new` and `delete` are mismanaged:
 | Single heap (`new T`) | Until `delete` | `int* p = new int(42);` | `delete p;` | `delete[] p;` is undefined behavior |
 | Array heap (`new T[n]`) | Until `delete[]` | `int* a = new int[n]{};` | `delete[] a;` | `delete a;` is undefined behavior |
 
-## How it works in practice
+## Pair a native array allocation with its release
 
 The following program allocates both a single `int` and a dynamic `int` array on the heap, uses them, frees each with its matching `delete` or `delete[]` operator, sets both pointers to `nullptr`, and demonstrates that calling `delete` on `nullptr` is harmless.
 
@@ -148,7 +148,98 @@ Buffer freed: yes
 
 In this example, `new` and `delete` are matched one-to-one, `new[]` and `delete[]` are matched one-to-one, and both pointers are reset to `nullptr` after deallocation so neither can become a dangling pointer or cause a double-delete error.
 
-## Common pitfalls
+## Count cleanup for an allocated array
+
+The [Microsoft Learn new and delete reference](https://learn.microsoft.com/en-us/cpp/cpp/new-and-delete-operators) distinguishes freeing a single object from freeing an array allocated with new[]. The fixture counts destructor calls around one allocation and matching release.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Item {
+    static int destroyed;
+    int value{};
+    ~Item() { ++destroyed; }
+};
+
+int Item::destroyed = 0;
+
+int main()
+{
+    Item* values = new Item[3]{};
+    values[1].value = 7;
+    assert(values[1].value == 7);
+    assert(Item::destroyed == 0);
+    delete[] values;
+    values = nullptr;
+    assert(Item::destroyed == 3 && values == nullptr);
+    std::cout << Item::destroyed << '\n';
+}
+```
+
+The allocation creates three objects with initialized integer members. The indexing operation occurs within the allocated extent. The matching delete[] expression destroys the three elements and releases the allocation. Reassigning the sole local owner to null records that it now owns no allocation. That reassignment would not update any other aliases, so avoid keeping another pointer beyond the release. Test count and release behavior without running a program that uses a mismatched release. Standard containers such as vector give an application-level owner that tracks size and handles destruction when it leaves scope. Keep this explicit allocation example focused on learning the syntax and its ownership obligation.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-3-6-flow",
+  "platform": "C++ collections and object lifetimes",
+  "mode": "flow",
+  "title": "Track the lifetime of a dynamic array",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Allocate three objects"
+    },
+    {
+      "id": "step1",
+      "label": "Use a valid position"
+    },
+    {
+      "id": "step2",
+      "label": "Release with delete[]"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Allocate three objects",
+      "note": "new[] creates the storage and initializes three Item objects.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Use a valid position",
+      "note": "Visit only positions from zero to two while the allocation is live.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Release with delete[]",
+      "note": "The matching expression destroys all three elements and releases the storage.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Distinguish owning storage from a borrowed pointer
 
 - **Mismatched `new[]` and `delete`:** Freeing `new int[10]` with `delete ptr;` instead of `delete[] ptr;` is undefined behavior. Always pair `new` with `delete` and `new[]` with `delete[]`.
 - **Forgetting to reset pointers to `nullptr` after `delete`:** Leaving the old address in `ptr` creates a dangling pointer; a later `delete ptr;` causes a double-delete crash, whereas `delete nullptr;` is safe.
@@ -156,14 +247,14 @@ In this example, `new` and `delete` are matched one-to-one, `new[]` and `delete[
 - **Calling `delete` on a stack variable's address:** Writing `int x = 5; int* p = &x; delete p;` causes undefined behavior because `x` was not allocated with `new`.
 - **Ignoring early returns before `delete`:** If a function returns early on an error path before reaching `delete ptr;`, the allocated memory leaks. (In production C++, prefer `std::vector` or smart pointers like `std::unique_ptr` to avoid manual `delete`.)
 
-## Exam focus
+## Trace memory ownership for the exam
 
 - Know the exact pairing rule: `new` requires `delete`, and `new[]` requires `delete[]`.
 - Remember that `delete p;` does not set `p` to `nullptr`; you must assign `p = nullptr;` yourself.
 - Understand that `delete nullptr;` and `delete[] nullptr;` are guaranteed safe no-ops in C++.
 - Be able to identify memory leaks (lost pointer or missing `delete`), dangling pointers (use after `delete`), and double-delete bugs in short code snippets.
 
-## Summary
+## Prefer a bounded owner for repeated application use
 
 - Stack memory is automatic and tied to scope, whereas heap memory allocated with `new` or `new[]` persists until freed with `delete` or `delete[]`.
 - Always match `new` with `delete` and `new[]` with `delete[]`; mixing them causes undefined behavior.

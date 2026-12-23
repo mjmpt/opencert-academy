@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.4
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.4]
 lang: en
 title: "Arithmetic, relational, logical, and assignment operators"
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["precedence", "associativity"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A storage calculation loses its remainder
 
 A warehouse packing application calculates how many full shipping boxes can be filled from `17` items when each box holds `5` items, how many leftover items remain, and what the exact average items per box is. The developer writes `17 / 5` expecting `3.4` and gets `3`. In another module, she writes `if (status = 1)` instead of `if (status == 1)`, causing every packet to be treated as valid. Mastering C++ arithmetic, increment/decrement, relational, logical, and assignment operators prevents these classic logic bugs.
 
-## What you need to know
+## Arithmetic, comparisons, assignment, and resulting types
 
 ### Arithmetic operators and integer division
 
@@ -92,7 +92,7 @@ For example, `total += 5;` is shorthand for `total = total + 5;` (with the left-
 | `!` | Logical NOT | `!(b == 5)` | `false` (`0`) |
 | `%=` | Compound modulo | `a %= b;` | `a` becomes `2` |
 
-## How it works in practice
+## Reconcile a batch count by hand and in C++
 
 The program below models the warehouse packing check, demonstrating integer division, modulo, `static_cast<double>`, prefix vs. postfix increment, and logical operators.
 
@@ -139,7 +139,34 @@ pre=11 post=11 count=12
 canShip=1
 ```
 
-## Common pitfalls
+## Reconcile a whole-copy plan and a displayed ratio
+
+The [Microsoft Learn multiplicative operators reference](https://learn.microsoft.com/en-us/cpp/cpp/multiplicative-operators-and-the-modulus-operator) distinguishes division and remainder. The published [operator precedence table](https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity) places division before addition and assignment. The capacity and unit size below are course data.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int capacity{959};
+    const int size{48};
+    const int copies = capacity / size;
+    const int remainder = capacity % size;
+    const double ratio = static_cast<double>(capacity) / size;
+    assert(copies == 19);
+    assert(remainder == 47);
+    assert(copies * size + remainder == capacity);
+    assert(ratio > 19.0 && ratio < 20.0);
+    std::cout << copies << ' ' << remainder << '\n';
+}
+```
+
+The two integer operands produce a quotient of 19 and a remainder of 47. The reconstruction checks how many original capacity units are accounted for. The explicit conversion to double occurs before division. Converting the result of the integer division would give 19.0, which no longer contains the fraction. Display a decimal ratio if the operator wants to understand utilization, but use the integer quotient for the number of copies that fit. Changing capacity to 960 produces 20 full copies and zero remaining. Keep that exact boundary next to the one-short case so an inappropriate rounding rule cannot pass both.
+
+The sample's capacity and item size are nonnegative and positive respectively. A zero divisor is outside the arithmetic contract. Reject it before evaluating either division or remainder when the size is populated from a file or input stream. Signed adjustments are a different case. An integer quotient truncates toward zero in modern C++, and a negative dividend can produce a negative remainder. Distinguish the language behavior from how the planning service treats invalid negative capacity. For a reviewer, include which operands are integer and which display value is floating point so the conversion point stays visible.
+
+## Avoid computing with a mismatched numeric representation
 
 - **Expecting decimals from `int / int`**: Writing `double avg = 17 / 5;` still performs integer division first (`3`) and then converts `3` to `3.0`. Cast at least one operand to `double` before the `/` operator runs.
 - **Using `%` with floating-point numbers**: `5.5 % 2.0` does not compile in C++; `%` is strictly for integer types.
@@ -147,14 +174,14 @@ canShip=1
 - **Chaining relational operators like math**: Writing `1 < x < 10` is valid C++ syntax, but it does **not** test whether `x` is between `1` and `10`. It evaluates `(1 < x)` to `0` or `1`, and then compares that `bool` to `10`, which is always `true`. Write `(1 < x) && (x < 10)` instead.
 - **Modifying a variable multiple times in one expression**: Writing `x = x++ + ++x;` has undefined behavior in C++17 and earlier. Keep `++` and `--` to one modification per variable per full expression.
 
-## Exam focus
+## Predict operator values and types for the exam
 
 - Expect trace questions combining integer division (`/`), modulo (`%`), and prefix/postfix `++` or `--`.
 - Watch carefully for `1 < x < 10` traps and `=` vs `==` traps in `if` conditions.
 - Know that `%` requires integer operands and that `static_cast<double>(a) / b` avoids integer truncation.
 - Be able to evaluate compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`) accurately.
 
-## Summary
+## Check arithmetic on both sides of a boundary
 
 - Integer `/` truncates toward zero; floating-point `/` requires at least one floating-point operand.
 - `%` computes the integer remainder and cannot be used on `float` or `double`.

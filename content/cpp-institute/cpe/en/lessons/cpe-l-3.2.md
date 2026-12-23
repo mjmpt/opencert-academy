@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.2
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.2
 lang: en
@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - vector
       - data
@@ -31,13 +31,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A legacy helper needs the address and length of a vector
 
 Suppose you are integrating a modern C++ application with a legacy C library or an operating system API that processes audio samples or sensor buffers. That library expects a raw pointer and a count, such as `void process(const int* samples, std::size_t count)`, because C functions know nothing about `std::vector`. You still want the safety and convenience of `std::vector` in your C++ code, so you need a clean way to hand the underlying buffer to the C function without copying all the elements into a separate array.
 
 The `data()` member function of `std::vector` bridges this gap. To use it safely, you need to understand its return type, the contiguous storage guarantee, what happens on an empty vector, and why operations like `push_back()` can silently invalidate a pointer obtained from `data()`.
 
-## What you need to know
+## Contiguous storage and borrowed pointers
 
 ### The contiguous storage guarantee
 
@@ -75,7 +75,7 @@ Once reallocation occurs, any pointer previously saved from `vec.data()` becomes
 | `vec[i]` | `T&` or `const T&` | No (undefined behavior) | No | Fast indexed element access when `i` is valid |
 | `vec.at(i)` | `T&` or `const T&` | Safe (throws `std::out_of_range`) | Yes | Indexed access when `i` may be out of bounds |
 
-## How it works in practice
+## Borrow an element view for a bounded call
 
 The following program demonstrates how `data()` interacts with C-style functions, both read-only (`const int*`) and in-place mutating (`int*`), checks an empty vector, and shows how `push_back()` triggers reallocation and changes the pointer returned by `data()`.
 
@@ -141,7 +141,100 @@ Pointer changed: yes
 
 In this run, `readings` started with capacity `4` and initial sum `43`. Scaling through `raw_ptr` doubled every element in place, raising the sum to `86`. After the loop pushed `20` more values, capacity grew to `32` and `readings.data()` moved to a new memory address, making `raw_ptr` stale. Notice that we only compared `raw_ptr != readings.data()` after reallocation and did not dereference `raw_ptr`.
 
-## Common pitfalls
+## Pass both storage and element count to a bounded reader
+
+The [Microsoft Learn vector data reference](https://learn.microsoft.com/en-us/cpp/standard-library/vector-class#data) documents obtaining a pointer to a vector's first element and that element data is contiguous. The teaching example borrows the storage only while the vector is stable.
+
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <iostream>
+#include <vector>
+
+int sum(const int* values, std::size_t count)
+{
+    int total{0};
+    for (std::size_t index = 0; index < count; ++index) {
+        total += values[index];
+    }
+    return total;
+}
+
+int main()
+{
+    std::vector<int> readings{2, 4};
+    assert(sum(readings.data(), readings.size()) == 6);
+    readings.push_back(8);
+    assert(sum(readings.data(), readings.size()) == 14);
+    const std::vector<int> empty;
+    assert(sum(empty.data(), empty.size()) == 0);
+    std::cout << sum(readings.data(), readings.size()) << '\n';
+}
+```
+
+Each call receives a current pointer and length. It completes before the vector is modified again. The second call obtains the pointer anew instead of assuming the previous address survived a possible reallocation caused by push_back. An empty vector still supplies a valid empty range to this interface because the loop performs no indexing when count is zero. It is not necessary to assume what pointer value data returns in the empty case. The call borrows storage. The reader does not own it or free it.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-3-2-flow",
+  "platform": "C++ collections and object lifetimes",
+  "mode": "flow",
+  "title": "Borrow contiguous vector storage for one call",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Obtain pointer and length"
+    },
+    {
+      "id": "step1",
+      "label": "Finish the bounded call"
+    },
+    {
+      "id": "step2",
+      "label": "Reacquire after modification"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Obtain pointer and length",
+      "note": "data supplies the current element address and size supplies the range length.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Finish the bounded call",
+      "note": "The reader sums only positions below the supplied length and does not keep the pointer.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Reacquire after modification",
+      "note": "After adding an element, obtain the current pointer and size again before reading.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Acquire the address again after storage changes
 
 - **Dereferencing `vec.data()` when the vector is empty:** Even though calling `vec.data()` on an empty vector does not crash, dereferencing `*vec.data()` or `vec.data()[0]` when `size() == 0` is undefined behavior.
 - **Caching `vec.data()` across `push_back()` or `insert()` calls:** Storing `int* p = vec.data();`, appending elements, and then reading `*p` risks reading freed memory if the vector reallocated.
@@ -149,14 +242,14 @@ In this run, `readings` started with capacity `4` and initial sum `43`. Scaling 
 - **Writing past `vec.size()` into spare `capacity()`:** Even if `capacity() > size()`, elements at indices `>= size()` are unconstructed. Writing through `data()` beyond `size()-1` violates container invariants.
 - **Assuming `std::vector<bool>` has a `data()` pointer to `bool`:** `std::vector<bool>` is a bit-packed specialization and does not store `bool` objects contiguously, so it does not provide a `bool* data()` method.
 
-## Exam focus
+## Trace data and size for the exam
 
 - Know that `vec.data()` returns `T*` for a non-const `std::vector<T>` and `const T*` for a `const std::vector<T>`.
 - Understand why `vec.data()` is safer than `&vec[0]` when a vector might be empty: `vec.data()` is well-defined on an empty vector, whereas `&vec[0]` is undefined behavior.
 - Expect questions where `push_back()` or `reserve()` invalidates a pointer previously obtained from `data()`.
 - Remember that `std::vector` elements (for standard types like `int` or `double`) are guaranteed to be stored contiguously, enabling direct interoperability with C pointer APIs.
 
-## Summary
+## Use the pointer only within its valid lifetime
 
 - `std::vector<T>::data()` returns a raw pointer (`T*` or `const T*`) to the first element of the vector's contiguous internal buffer.
 - Calling `data()` on an empty vector is valid, but the returned pointer must never be dereferenced when `size() == 0`.

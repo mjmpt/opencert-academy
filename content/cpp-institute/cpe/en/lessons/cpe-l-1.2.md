@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.2
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.2]
 lang: en
 title: "C++ built-in data types and literals"
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp
     title: "Built-in types (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Built-in types", "int", "double", "bool"]
 review:
   expert: { by: "", date: "" }
@@ -22,18 +22,18 @@ review:
 status: draft
 ---
 
-## Scenario
+## A monitoring report chooses the wrong numeric type
 
 An embedded sensor team is porting a data logger to C++. Each sensor packet contains a status flag, an ASCII grade code, a 16-bit port number, a high-resolution event counter that exceeds two billion, and a calibrated voltage reading. When a developer stores the event counter in a plain `int` or writes `012` thinking it means decimal twelve, the logger silently records wrong values. Choosing the right built-in data type and writing literals with the exact base prefix, type suffix, or escape sequence prevents these bugs before the code ever ships.
 
-## What you need to know
+## Built-in types, literal bases, and suffixes
 
 ### Categories of built-in data types
 
 C++ provides a set of fundamental (built-in) types that map directly to hardware-supported values:
 
 - **Boolean (`bool`)**: stores logical truth values `true` or `false`. When printed to `std::cout` by default, `true` displays as `1` and `false` displays as `0`. Any non-zero numeric value converts to `true`, while `0` converts to `false`.
-- **Character (`char`)**: stores a single character (typically 1 byte, 8 bits), such as `'A'` or `'7'`. Internally, `char` holds an integer character code (ASCII on most systems, where `'A'` is `65` and `'0'` is `48`).
+- **Character (`char`)**: occupies one C++ byte, which is eight bits on widely used platforms, such as `'A'` or `'7'`. Internally, `char` holds an integer character code (ASCII on most systems, where `'A'` is `65` and `'0'` is `48`).
 - **Signed integer types**: `short` (or `short int`), `int`, `long` (or `long int`), and `long long` (or `long long int`). These represent negative, zero, and positive whole numbers. C++ guarantees minimum widths rather than exact byte counts on every platform: `short` is at least 16 bits, `int` is at least 16 bits (commonly 32 bits on modern desktops), `long` is at least 32 bits, and `long long` is at least 64 bits.
 - **Unsigned integer types**: adding the `unsigned` modifier (`unsigned int`, `unsigned short`, `unsigned long`, `unsigned long long`, or `unsigned char`) restricts the type to non-negative values (`0` and above), doubling the maximum positive range for the same bit width.
 - **Floating-point types**: `float` (single precision, typically 32 bits, about 6 to 7 significant decimal digits) and `double` (double precision, typically 64 bits, about 15 to 17 significant decimal digits) store numbers with fractional parts. `long double` offers extended precision.
@@ -86,7 +86,7 @@ Inside character and string literals, a backslash `\` starts an **escape sequenc
 | `0.75f` | Floating-point | `float` | Single precision because of `f` |
 | `3.14159` | Floating-point | `double` | Default type for floating literals |
 
-## How it works in practice
+## Read the types and values in a trace
 
 The program below declares variables of each core built-in type, initializes them with different literal bases, suffixes, and escape sequences, and prints the results.
 
@@ -121,7 +121,7 @@ Step-by-step walkthrough:
 1. `isReady` is initialized with `true` (`bool`). Printing it outputs `1`.
 2. `grade` holds `'A'` (`char`), using single quotes.
 3. `decVal`, `hexVal`, `octVal`, and `binVal` all store the exact same integer value `42`, written in four different bases.
-4. `port` uses the `u` suffix to match `unsigned int`, and `bigId` uses `LL` to ensure a 64-bit `long long` literal.
+4. `port` uses the `u` suffix to match `unsigned int`, and `bigId` uses `LL` for a `long long` literal, which has a width of at least 64 bits.
 5. `ratio` uses `0.75f` (`float`), while `pi` uses `3.14159` (`double`).
 6. The final `std::cout` line uses `\t` for a tab, `\\` to print each literal backslash in the Windows-style file path, and `\n` for a newline.
 
@@ -135,7 +135,32 @@ ratio: 0.75, pi: 3.14159
 Path:	C:\logs\app.txt
 ```
 
-## Common pitfalls
+## Verify both the literal type and its value
+
+The [Microsoft Learn fundamental types reference](https://learn.microsoft.com/en-us/cpp/cpp/fundamental-types-cpp) describes built-in integer and floating-point categories. Its [numeric literals reference](https://learn.microsoft.com/en-us/cpp/cpp/numeric-boolean-and-pointer-literals-cpp) illustrates type suffixes and alternate integer bases. The fixture uses independent assertions for both spelling and numeric value.
+
+```cpp
+#include <iostream>
+#include <limits>
+#include <type_traits>
+
+int main()
+{
+    constexpr auto mask = 0b1010u;
+    constexpr auto attempts = 4LL;
+    constexpr auto ratio = 0.5f;
+    static_assert(std::is_same_v<decltype(mask), const unsigned int>);
+    static_assert(std::is_same_v<decltype(attempts), const long long>);
+    static_assert(std::is_same_v<decltype(ratio), const float>);
+    static_assert(mask == 10u);
+    static_assert(std::numeric_limits<unsigned int>::digits >= 16);
+    std::cout << mask << ' ' << attempts << ' ' << ratio << '\n';
+}
+```
+
+The prefix determines the base of the integer literal and the suffix chooses the group of candidate types. The small binary value fits unsigned int. The declarations themselves add const through constexpr, so the type assertions include that qualifier. The program prints `10 4 0.5`. Test the property's minimum using `numeric_limits` instead of hard-coding the size observed on a desktop. The suffix LL selects long long for this sample value, even on an implementation whose long long is wider than 64 bits.
+
+## Avoid layout and conversion assumptions
 
 - **Accidental octal literals**: Writing a leading zero on an integer such as `012` makes it octal (`10` in decimal), not `12`, and `08` or `09` fails to compile.
 - **Confusing `'A'` with `"A"`**: `'A'` is a single `char`, whereas `"A"` is a string literal (`const char[2]`). Assigning `"A"` to a `char` variable fails to compile.
@@ -143,14 +168,14 @@ Path:	C:\logs\app.txt
 - **Unescaped backslashes in file paths**: Writing `"C:\new\test.txt"` interprets `\n` as a newline and `\t` as a tab. Always double backslashes (`\\`) when you want literal backslashes.
 - **Assigning negative values to `unsigned` types**: Assigning `-1` to an `unsigned int` does not produce `-1`; it wraps around using modulo arithmetic to a very large positive number.
 
-## Exam focus
+## Interpret a literal's type for the exam
 
 - Know the exact difference between `0x` (hex), `0` (octal), and `0b` (binary) prefixes, and be able to convert small octal or hex literals to decimal.
 - Remember that `void` cannot be used to declare a regular variable, only function return types (or `void*`).
 - Expect questions testing `char` vs string literals (`'x'` vs `"x"`) and escape sequences (`\n`, `\t`, `\\`, `\'`, `\"`, `\0`).
 - Remember that unsuffixed `3.5` is `double` while `3.5f` is `float`, and `10LL` is `long long`.
 
-## Summary
+## Review types independently of their spelling
 
 - Core C++ built-in types include `bool`, `char`, signed/unsigned integers (`short`, `int`, `long`, `long long`), floating-point types (`float`, `double`), and `void`.
 - Integer literals default to decimal (`42`) but support `0x` (hex), `0` (octal), and `0b` (binary) prefixes, plus `u`, `l`, and `ll` suffixes.

@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.2
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.2]
 lang: en
 title: Loop Constructs with while, do-while, and for
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/iteration-statements-cpp
     title: "Iteration Statements (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["while", "for", "do"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/for-statement-cpp
     title: "for Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["for"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A retry path reads the first item twice
 
 You are building a telemetry collector that polls a battery management module. Some tasks require a fixed number of samples, such as summing the first five calibration readings. Other tasks must keep halving a voltage threshold until it drops below a safe limit, or prompt a user at least once before checking whether to retry. Choosing the right C++ loop construct keeps your iteration logic concise, predictable, and free of accidental infinite loops.
 
-## What you need to know
+## Loop entry conditions and iteration updates
 
 ### Entry-controlled loops: while and for
 
@@ -93,7 +93,7 @@ By value (`for (int r : readings)`), each element is copied into `r`, so modifyi
 
 An infinite loop occurs when the loop condition never becomes `false`. Sometimes this is intentional, such as an event loop written as `while (true)` or `for (;;)` that exits via `break` or `return`. More often, an infinite loop is a bug caused by forgetting to update the loop control variable inside a `while` loop, or by using a condition that can never be falsified (for example, decrementing an `unsigned int` past `0`, which wraps around to a huge positive number).
 
-## How it works in practice
+## Compare while, do-while, and for on known data
 
 The following program demonstrates all four loop forms side by side: a `for` loop for summing `1..5`, a `while` loop for halving a level, a `do-while` loop that executes once despite a false condition, and a range-based `for` loop over an array.
 
@@ -153,7 +153,40 @@ Step through each loop:
 3. In the `do-while` loop, `target` is `10`, so `target < 5` is already `false`. Because the condition is checked at the bottom, `++attempts` still runs once, leaving `attempts == 1`.
 4. The range-based `for` loop visits each of the four elements in `readings` in order and prints them separated by spaces.
 
-## Common pitfalls
+## Check whether the first pass must occur
+
+The [Microsoft Learn iteration statements reference](https://learn.microsoft.com/en-us/cpp/cpp/iteration-statements-cpp) compares the loop forms. Its [do-while example](https://learn.microsoft.com/en-us/cpp/cpp/do-while-statement-cpp) places the condition at the end of the body. The training probe intentionally starts with a false condition.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    int free_slots{0};
+    int before{0};
+    while (free_slots > 0) {
+        ++before;
+        --free_slots;
+    }
+
+    int after{0};
+    do {
+        ++after;
+    } while (free_slots > 0);
+
+    int total{0};
+    for (int step = 0; step < 3; ++step) {
+        total += step;
+    }
+    assert(before == 0 && after == 1 && total == 3);
+    std::cout << before << ' ' << after << ' ' << total << '\n';
+}
+```
+
+The while header tests the current condition before the body, which makes the first count zero. The do-while body runs once before reaching the false condition, which makes the second count one. The counted for loop visits step values zero, one, and two. It never uses the exclusive boundary of three as an item. The final output is `0 1 3`. Count checks performed before and after the body separately when migrating a probe from one loop form to another, because equal results for nonempty input can hide an extra pass on empty input.
+
+## Check initialization, range, and termination
 
 * **Missing the semicolon after `do-while`:** Writing `while (cond)` at the end of a `do-while` without `;` causes a syntax error.
 * **Accidental semicolon after `for` or `while`:** Writing `while (x < 10); { ++x; }` creates an empty loop body. If `x < 10` is `true`, the program hangs in an infinite loop because `++x` never executes.
@@ -161,14 +194,14 @@ Step through each loop:
 * **Referencing a `for`-header variable outside the loop:** A variable declared in `for (int i = 0; ...)` exists only inside the loop. Using `i` after the closing brace fails to compile unless `i` was declared before the loop.
 * **Using an unsigned counter that counts down to `>= 0`:** An `unsigned int` can never be negative, so `for (unsigned i = 3; i >= 0; --i)` wraps around after `0` and loops indefinitely.
 
-## Exam focus
+## Trace loop execution for the exam
 
 * Be prepared to count exact iteration counts, especially for `do-while` loops whose initial condition is `false` (always 1 execution) versus `while` or `for` loops (0 executions).
 * Know that `for (;;)` is valid C++ and creates an infinite loop equivalent to `while (true)`.
 * Trace `for` loop execution order carefully: `update` happens after the body and before the next `condition` check, and pre-increment vs post-increment in the update expression (`++i` vs `i++`) produces the same loop count when the result is discarded.
 * Remember that modifying the loop variable by value in a range-based `for` (`for (int x : arr)`) does not modify the array elements; a reference (`int& x`) is required to mutate them.
 
-## Summary
+## Match the loop choice to the required first visit
 
 * `while` and `for` are entry-controlled loops that check their condition before each iteration and may execute zero times.
 * `do-while` is an exit-controlled loop that executes its body at least once before checking its condition and ends with a semicolon.

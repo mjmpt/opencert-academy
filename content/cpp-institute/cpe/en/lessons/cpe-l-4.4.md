@@ -1,7 +1,7 @@
 ---
 id: cpe-l-4.4
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-4.4
 lang: en
@@ -11,18 +11,18 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer Certification (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Structures and Strings
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class
     title: "basic_string class | Microsoft Learn"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - basic_string
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/string
     title: "<string> | Microsoft Learn"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - string
 review:
@@ -35,13 +35,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report loses the spaces in a text label
 
 Suppose you are writing a registration CLI tool that prompts users for their full name, formats a personalized greeting, and validates that the entered name is not empty. If you used C-style `char` arrays (`char name[50]`), you would have to guard against buffer overflows manually, track null terminators (`'\0'`), and call `strcpy` or `strcat` for every operation.
 
 C++ provides `std::string` in the `<string>` header to handle text safely and automatically. A `std::string` manages its own dynamic memory, grows as you append characters, knows its own length in constant time, and integrates directly with `std::cin`, `std::cout`, and `std::getline`.
 
-## What you need to know
+## String construction, storage, and line input
 
 ### Including `<string>` and constructing `std::string` objects
 
@@ -126,7 +126,7 @@ std::getline(std::cin, name); // reads empty string up to that '\n'!
 
 After `std::cin >> id`, the newline character from pressing Enter remains in the stream. The immediate `std::getline` sees that `'\n'` right away and reads an empty line. To fix this, discard the leftover newline with `std::cin.ignore()` (or `std::getline(std::cin >> std::ws, name)` to skip leading whitespace before reading the line).
 
-## How it works in practice
+## Read and update an independent string value
 
 Let us trace a complete program that demonstrates `std::string` constructors, `size()`, `empty()`, `[]`, `at()`, `+`, `+=`, `append()`, and reading a full line with `std::getline` followed by `>>`.
 
@@ -175,7 +175,33 @@ Name: Alice Johnson, Badge: 42
 
 Notice that `std::getline` captured `"Alice Johnson"` intact (13 characters including the space) and consumed the `'\n'`, allowing `input >> badge` to read `42` cleanly on the next line.
 
-## Common pitfalls
+## Preserve a label with spaces when reading and copying
+
+The [Microsoft Learn string getline reference](https://learn.microsoft.com/en-us/cpp/standard-library/string-functions#getline) describes extracting a whole line up to the delimiter. The [basic_string reference](https://learn.microsoft.com/en-us/cpp/standard-library/basic-string-class) documents construction, size, and appending. The exercise feeds a known line through the documented interface.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+int main()
+{
+    std::istringstream input{"rack A\nrack B"};
+    std::string original;
+    assert(std::getline(input, original));
+    assert(original == "rack A");
+    auto label = original;
+    label += " ready";
+    assert(label == "rack A ready");
+    assert(original.size() == 6);
+    std::cout << label << '\n';
+}
+```
+
+Whole-line reading captures the embedded space and consumes the newline delimiter. Ordinary extraction into a string would instead stop at the whitespace, which would violate this fixture's label contract. The copy stored in label changes after appending, and original retains its six character elements. Test an empty line separately from an input stream that has already reached its end, because a valid blank record can exist. The size of an ordinary std::string counts its character elements. For a UTF-8 encoded byte string, that count can differ from the visible number of letters.
+
+## Understand what copy and length describe
 
 - **Concatenating two C-string literals with `+`**: Writing `"foo" + "bar"` fails to compile because neither operand is a `std::string`. Ensure at least one operand is a `std::string`.
 - **Mixing `std::cin >> x` and `std::getline` without clearing the newline**: `>>` leaves the trailing `'\n'` in the stream, causing a subsequent `std::getline` to return an empty string unless you call `std::cin.ignore()` or use `std::ws`.
@@ -183,7 +209,7 @@ Notice that `std::getline` captured `"Alice Johnson"` intact (13 characters incl
 - **Indexing an empty string with `s[0]`**: Calling `s[0]` or `s.at(0)` on an empty string is invalid (`s.at(0)` throws `std::out_of_range`). Check `!s.empty()` first.
 - **Expecting `std::cin >> s` to read spaces**: `>>` stops at the first whitespace character; use `std::getline` whenever input may contain spaces.
 
-## Exam focus
+## Trace operations on std::string for the exam
 
 - Know that `#include <string>` is required for `std::string` and `std::getline`.
 - Understand that `size()` and `length()` return the same value (the character count without any null terminator) and `empty()` returns `true` when `size() == 0`.
@@ -191,7 +217,7 @@ Notice that `std::getline` captured `"Alice Johnson"` intact (13 characters incl
 - Recognize why `std::string("a") + "b"` compiles while `"a" + "b"` does not.
 - Expect questions testing the interaction between `>>` and `std::getline` when reading mixed numeric and line-based input.
 
-## Summary
+## Confirm that input whitespace is handled deliberately
 
 - `std::string` (from `<string>`) manages character storage automatically and supports constructors such as `std::string s("text")` and `std::string s(n, ch)`.
 - `size()` and `length()` return the number of characters, while `empty()` checks whether the string has length `0`.

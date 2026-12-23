@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.6
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.6]
 lang: en
 title: Using return Statements in Typed and void Functions
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp
     title: "return Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["return", "void"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Functions", "return"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A function needs a valid result on every reachable path
 
 You are writing validation and calculation helpers for a quality-control pipeline. One helper logs positive sensor readings and must exit early if a reading is zero or negative. Another helper computes a floating-point average and must guard against dividing by zero, while a third helper returns a `bool` indicating whether a value falls within a valid range. Understanding how `return` behaves in both `void` and non-void functions prevents subtle bugs and undefined behavior.
 
-## What you need to know
+## Typed returns, early exit, and void functions
 
 ### Returning values from typed functions
 
@@ -83,7 +83,7 @@ Even if a compiler emits only a warning (`-Wreturn-type`) rather than an error, 
 
 When a non-void function returns a value, the caller can store it in a variable, pass it to another function, use it in an expression, or discard it. Ignoring a return value is legal in C++ unless the function is marked `[[nodiscard]]`, though discarding error codes is usually poor practice.
 
-## How it works in practice
+## Trace a returned value through its caller
 
 The following program demonstrates all three patterns: a `void` function with an early `return;` guard clause, a `double` function that implicitly converts `int 0` to `0.0` on an empty count, and a `bool` function returning a compound boolean expression directly.
 
@@ -137,7 +137,47 @@ Step through the execution:
 4. `computeAverage(15, 4)` casts `total` to `double` so floating-point division runs, returning `3.75`.
 5. `isInRange(18, 10, 20)` evaluates `18 >= 10 && 18 <= 20` (`true`) and returns it; `std::cout` prints `true` as `1` by default.
 
-## Common pitfalls
+## Use an early return while preserving the output contract
+
+The [Microsoft Learn return statement examples](https://learn.microsoft.com/en-us/cpp/cpp/return-statement-cpp) contrast returning a value with a bare return from a void function. Apply both forms to a sample report that outputs only a nonnegative result.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <sstream>
+
+int adjusted(int measured, int reserved)
+{
+    if (reserved > measured) {
+        return 0;
+    }
+    return measured - reserved;
+}
+
+void emit(std::ostream& output, int value)
+{
+    if (value == 0) {
+        return;
+    }
+    output << value << '\n';
+}
+
+int main()
+{
+    assert(adjusted(5, 6) == 0);
+    assert(adjusted(7, 6) == 1);
+    std::ostringstream result;
+    emit(result, 0);
+    assert(result.str().empty());
+    emit(result, 1);
+    assert(result.str() == "1\n");
+    std::cout << result.str();
+}
+```
+
+The first function returns a numeric value from each path. The second either exits without emitting a line or writes the provided value to a stream. The stream records whether the side effect happened, so the test distinguishes a silent return from a character written before the return. A function's return type serves its callers whether the function is used in arithmetic or checked in a conditional. Printing a correct number inside a helper does not provide the caller a numeric return. Keep fixtures for each reachable path when reviewing a non-void function.
+
+## Distinguish returning from displaying a result
 
 * **Forgetting `return` on one branch of a non-void function:** For example, having `if (a > b) return a;` with no `else return b;`. When `a <= b`, control falls off the end, causing undefined behavior.
 * **Returning a value from a `void` function:** Writing `return 1;` inside `void f()` fails to compile.
@@ -145,14 +185,14 @@ Step through the execution:
 * **Accidental truncation on implicit return conversion:** Returning `3.75` from an `int` function silently truncates to `3` without an error.
 * **Returning a reference or pointer to a local variable:** A local variable is destroyed when the function returns, leaving the caller with a dangling reference or pointer.
 
-## Exam focus
+## Check return behavior by signature for the exam
 
 * Know the exact rule for falling off the end of a function: valid in `void` functions and `main()` (which implicitly returns `0`), but **undefined behavior** in any other non-void function.
 * Expect questions testing implicit conversion on `return` (such as `int` returning `double` `7.9`, which yields `7`).
 * Recognize that `return;` (with no expression) is valid only in `void` functions and constructors/destructors, never in `int` or `double` functions.
 * Trace early `return` statements carefully inside `if` blocks and loops: `return` exits the entire function immediately, not just the enclosing loop.
 
-## Summary
+## Test a normal return and an early return
 
 * Typed functions must return a value on every reachable code path; missing a `return` in a non-void function (other than `main`) causes undefined behavior.
 * Return expressions are implicitly converted to the function's declared return type when a conversion exists.

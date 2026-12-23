@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.2b
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.2]
 lang: en
 title: Loop Control Statements and Nested Loops
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/break-statement-cpp
     title: "break Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["break"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/continue-statement-cpp
     title: "continue Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["continue"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A nested rack scan exits too early
 
 You are writing a seat-allocation routine that scans rows and columns of an auditorium grid to find the first available odd-numbered seat matching a specific product code. Some columns must be skipped immediately, and once a match is found, the search must stop without scanning the rest of the grid. If you misunderstand how `break` and `continue` interact with nested loops, or misjudge loop bounds by one index, your program will either miss valid seats or read past the end of an array.
 
-## What you need to know
+## Which loop owns break and continue
 
 ### The break statement
 
@@ -81,7 +81,7 @@ Using half-open intervals (`for (int i = 0; i < N; ++i)`) makes the iteration co
 
 A loop invariant is a condition that holds true before the loop begins, remains true after every iteration of the loop body, and helps prove that the loop produces the right result when it terminates. For example, in an array summation loop `for (int i = 0; i < n; ++i) { total += a[i]; }`, the invariant at the start of each iteration is that `total` equals the sum of `a[0]` through `a[i-1]`. When the loop ends at `i == n`, the invariant guarantees `total` holds the sum of all `n` elements.
 
-## How it works in practice
+## Trace skipped slots and subsequent racks
 
 The following program searches a 3-by-4 grid using nested `for` loops. It uses `continue` to skip even columns, `break` to exit the inner loop upon finding `r * c == 3`, and a `found` flag to stop the outer loop as well. It also demonstrates off-by-one-safe traversal of a 4-element array.
 
@@ -135,21 +135,53 @@ Walk through the trace:
 5. Control returns to the outer loop's `++r` (`r = 2`), and the condition `2 <= 3 && !found` evaluates to `false` because `found` is `true`. The outer loop exits without checking rows 2 or 3.
 6. The second loop uses `i = 0; i < 4; ++i` to sum indices `0, 1, 2, 3`, producing `100` without reading out of bounds.
 
-## Common pitfalls
+## Verify that an inner break leaves the outer loop running
+
+The [Microsoft Learn break reference](https://learn.microsoft.com/en-us/cpp/cpp/break-statement-cpp) explains that break transfers control out of the closest enclosing loop or switch. The [continue reference](https://learn.microsoft.com/en-us/cpp/cpp/continue-statement-cpp) describes the next iteration. Apply both to rows of synthetic equipment statuses.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    constexpr int racks[2][4]{{0, 1, 2, 1}, {1, 0, 1, 2}};
+    int visited{0};
+    int accepted{0};
+    for (const auto& rack : racks) {
+        for (int status : rack) {
+            ++visited;
+            if (status == 0) {
+                continue;
+            }
+            if (status == 2) {
+                break;
+            }
+            ++accepted;
+        }
+    }
+    assert(visited == 7 && accepted == 3);
+    std::cout << visited << ' ' << accepted << '\n';
+}
+```
+
+The first rack visits three statuses and records one accepted item. Its break skips the last status of that rack. The outer loop then visits the second rack, which contributes four visits and two accepted items. Counting visits before testing status preserves evidence even for skipped and terminating items. If the code needs to stop the entire scan, the inner break alone does not provide that outcome. Compare the number of visited racks and accepted positions in a separate test so a premature outer exit cannot appear correct.
+
+## Avoid confusing inner exits with full-loop completion
 
 * **Assuming `break` exits all nested loops:** `break` only exits the innermost loop. Without a flag or `return`, the outer loop keeps running.
 * **Skipping the counter update with `continue` in a `while` loop:** If `++i;` appears after `if (cond) continue;` inside a `while` loop, `i` never increments when `cond` is true, causing an infinite loop.
 * **Using `continue` inside a `switch` expecting to skip the `switch`:** `continue` only applies to loops, not `switch`. Inside a `switch` nested in a loop, `continue` jumps to the next iteration of the enclosing loop.
 * **Off-by-one bounds (`<=` instead of `<`):** Writing `for (int i = 0; i <= 4; ++i)` on a 4-element array accesses `data[4]`, causing undefined behavior.
 
-## Exam focus
+## Locate loop-control targets for the exam
 
 * Trace nested loops with `break` and `continue` carefully: verify which loop each statement actually controls.
 * Watch for `while` loops that use `continue` before updating the loop variable, a classic exam trap for infinite loops.
 * Check loop boundary operators (`<` vs `<=`, `>` vs `>=`) and starting values (`0` vs `1`) to calculate exact iteration counts.
 * Remember that `break` inside a `switch` statement exits the `switch`, not an outer loop that contains the `switch`.
 
-## Summary
+## Count visits and matching records separately
 
 * `break` exits the innermost enclosing loop or `switch` immediately.
 * `continue` skips the rest of the current iteration and jumps to the update clause (`for`) or condition (`while`, `do-while`).

@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.7
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.7]
 lang: en
 title: Passing Arguments by Value, Reference, and Pointer
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/references-cpp
     title: "References (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["References", "reference"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp
     title: "Functions (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Functions", "return"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A helper unexpectedly changes its caller's count
 
 You are designing a utility library with four operations: doubling a numeric score without altering the caller's original variable, swapping two integers in place, printing a potentially large `std::string` label without copying it, and optionally resetting a counter only if a valid address is provided. Selecting the right parameter-passing mechanism (`T`, `T&`, `const T&`, `T*`, or `const T*`) controls whether a function can mutate caller data, whether copies are made, and whether "no object" (`nullptr`) is allowed.
 
-## What you need to know
+## Value, reference, and pointer parameters
 
 ### Pass by value (T)
 
@@ -69,7 +69,7 @@ Follow this practical rule of thumb in modern C++:
 3. Use **non-const reference (`T&`)** when the function must mutate the caller's variable and an object is always required.
 4. Use **pointer (`T*` or `const T*`)** when passing "nothing" (`nullptr`) is a meaningful option.
 
-## How it works in practice
+## Observe the caller state after each call
 
 The following program demonstrates all five parameter styles in action and shows how each affects the caller's variables.
 
@@ -148,21 +148,125 @@ Trace each call:
 4. `inspectPointer(&counter)` receives the address of `counter`, checks `ptr != nullptr`, and prints `7`. `resetIfPresent(&counter)` sets `*ptr = 0`, mutating `counter` to `0`.
 5. `resetIfPresent(nullptr)` and `inspectPointer(nullptr)` handle `nullptr` safely without dereferencing.
 
-## Common pitfalls
+## Compare one copy with two explicit mutation interfaces
+
+The [Microsoft Learn references example](https://learn.microsoft.com/en-us/cpp/cpp/references-cpp) describes a reference as an alias for an object. The [functions reference](https://learn.microsoft.com/en-us/cpp/cpp/functions-cpp) discusses passing parameters by value or reference. Adapt the parameter forms to a sample counter and observe what each call changes.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int add_copy(int value)
+{
+    return ++value;
+}
+
+void add_reference(int& value)
+{
+    ++value;
+}
+
+bool add_pointer(int* value)
+{
+    if (value == nullptr) {
+        return false;
+    }
+    ++(*value);
+    return true;
+}
+
+int main()
+{
+    int count{4};
+    assert(add_copy(count) == 5 && count == 4);
+    add_reference(count);
+    assert(count == 5);
+    assert(add_pointer(&count) && count == 6);
+    assert(!add_pointer(nullptr));
+    assert(count == 6);
+    std::cout << count << '\n';
+}
+```
+
+The copy receives a distinct integer object, so incrementing it leaves the caller's count at four. The reference parameter names the original object and changes it to five. In the pointer case the pointer value itself is copied, but it contains the address of the caller object. Dereferencing it mutates that object. The null case is explicit and returns false before dereferencing. The exact final count is six.
+
+For a converter that returns a new result, pass small scalar inputs by value under this contract. For a required in-place update with a valid object, the reference makes the parameter type explicit. A pointer can represent the absence of an object, but the parameter contract still needs a rule for null. A reader who sees an ampersand in a reference declaration and the address-of operator in a call should distinguish these uses from one another. Verify the count before and after each call, then test the failure case.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-2-7-flow",
+  "platform": "C++ language fundamentals",
+  "mode": "flow",
+  "title": "Trace caller state under each parameter form",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Pass a copy"
+    },
+    {
+      "id": "step1",
+      "label": "Bind a reference"
+    },
+    {
+      "id": "step2",
+      "label": "Pass an address"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Pass a copy",
+      "note": "add_copy returns a changed integer and the caller's count stays at four.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Bind a reference",
+      "note": "add_reference mutates the caller's integer and raises it to five.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Pass an address",
+      "note": "add_pointer dereferences a validated pointer and raises the same integer to six.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Reserve mutation for a clearly named interface
 
 * **Dereferencing a null pointer:** Calling `*ptr = 0;` without checking `if (ptr != nullptr)` causes undefined behavior (typically a crash) when `nullptr` is passed.
 * **Passing a literal to a non-const reference:** Calling `swapByReference(10, 20)` fails to compile because a non-const `int&` cannot bind to temporary rvalues.
 * **Expecting pass-by-value to mutate caller variables:** Writing `void increment(int x) { ++x; }` leaves the caller's variable unchanged.
 * **Confusing `const int* p` with `int* const p`:** `const int* p` (or `int const* p`) means the pointed-to `int` is read-only; `int* const p` means the pointer address itself cannot be reassigned, though `*p` can still be modified.
 
-## Exam focus
+## Trace argument passing for the exam
 
 * Expect trace-the-output questions mixing value and reference parameters (for example, `void f(int a, int& b)`), asking for the values of variables in `main` after `f` returns.
 * Know which calls compile: `const T&` accepts literals (`f(5)`), while `T&` does not.
 * Verify pointer syntax at call sites (`&x`) versus reference syntax at call sites (`x`).
 * Recognize why `const T&` is preferred over `T` for large read-only objects (avoids copying while protecting against accidental mutation).
 
-## Summary
+## Check caller state and the null case separately
 
 * Pass by value (`T`) copies the argument and leaves the caller's variable unchanged.
 * Pass by non-const reference (`T&`) aliases the caller's variable so the function can mutate it without copying, and requires an lvalue.
