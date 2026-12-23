@@ -413,20 +413,25 @@
     };
     resetFS();
 
-    var cwd = spec.cwd || "/home/admin";
+    var home = spec.cwd || "/home/admin";
+    var cwd = home;
     var userHost = spec.promptText || "[admin@rhel10 ~]$";
     var hostTitle = spec.hostTitle || "admin@rhel10:~ - bash (SSH)";
+    var identity = userHost.match(/^\[?([^@\s]+)@([^:\s\]]+)/);
+    var username = identity ? identity[1] : "admin";
+    var hostname = identity ? identity[2] : "";
+    if (hostname === "rhel10") hostname = "rhel10.lab.local";
 
     var resolvePath = function (p) {
-      if (!p || p === "~") return "/home/admin";
+      if (!p || p === "~") return home;
       if (p[0] === "/") return p.replace(/\/+/g, "/");
       return (cwd === "/" ? "" : cwd) + "/" + p;
     };
 
     var promptForCwd = function () {
-      if (spec.promptText && cwd === (spec.cwd || "/home/admin")) return userHost;
-      var shortCwd = cwd === "/home/admin" ? "~" : cwd.split("/").pop() || "/";
-      return "[admin@rhel10 " + shortCwd + "]$";
+      if (cwd === home) return userHost;
+      var shortCwd = cwd.split("/").pop() || "/";
+      return userHost.replace(/~(?=\]?\$\s*$)/, function () { return shortCwd; });
     };
 
     var taskBox = el("div", "oca-ltasks");
@@ -568,11 +573,15 @@
       if (cmd === "pwd") {
         out = cwd;
       } else if (cmd === "whoami") {
-        out = "admin";
+        out = username;
       } else if (cmd === "hostname") {
-        out = "rhel10.lab.local";
+        if (hostname) out = hostname;
+        else err = "hostname: unavailable in this simulation";
       } else if (cmd === "uname") {
-        out = "Linux rhel10.lab.local 6.12.0-55.el10.x86_64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux";
+        if (!args.length || args[0] === "-s") out = "Linux";
+        else if (args[0] === "-n" && hostname) out = hostname;
+        else if (args[0] === "-a" && hostname === "rhel10.lab.local") out = "Linux rhel10.lab.local 6.12.0-55.el10.x86_64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux";
+        else err = "uname: details unavailable in this simulation";
       } else if (cmd === "cd") {
         var target = resolvePath(args[0] || "~");
         cwd = target;
@@ -845,7 +854,7 @@
     resetBtn.addEventListener("click", function () {
       done = {};
       curIdx = 0;
-      cwd = spec.cwd || "/home/admin";
+      cwd = home;
       resetFS();
       screen.textContent = "";
       bootBanner();
@@ -896,6 +905,12 @@
       }).join(", ") + "}";
     }
     return String(v);
+  };
+
+  var pyTruthy = function (value) {
+    if (Array.isArray(value)) return value.length !== 0;
+    if (value !== null && typeof value === "object") return Object.keys(value).length !== 0;
+    return Boolean(value);
   };
 
   var runMiniPython = function (code) {
@@ -1008,17 +1023,17 @@
       var orSplit = splitTopOp(s, ["or"], false);
       if (orSplit) {
         var orL = evalExpr(orSplit[0], lineNo, env);
-        return orL ? orL : evalExpr(orSplit[2], lineNo, env);
+        return pyTruthy(orL) ? orL : evalExpr(orSplit[2], lineNo, env);
       }
       // Boolean and (short-circuit)
       var andSplit = splitTopOp(s, ["and"], false);
       if (andSplit) {
         var andL = evalExpr(andSplit[0], lineNo, env);
-        return andL ? evalExpr(andSplit[2], lineNo, env) : andL;
+        return pyTruthy(andL) ? evalExpr(andSplit[2], lineNo, env) : andL;
       }
       // Unary not
       if (/^not\s+/.test(s)) {
-        return !Boolean(evalExpr(s.slice(4), lineNo, env));
+        return !pyTruthy(evalExpr(s.slice(4), lineNo, env));
       }
 
       // Comparisons (==, !=, >=, <=, >, <, in)
@@ -1112,17 +1127,20 @@
       var idxM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\[(.+)\]$/);
       if (idxM) {
         var target = evalExpr(idxM[1], lineNo, env);
+        var strChars = typeof target === "string" ? Array.from(target) : null;
         var sliceParts = splitTopLevel(idxM[2], ":");
-        if (sliceParts.length >= 2 && (typeof target === "string" || Array.isArray(target))) {
+        if (sliceParts.length >= 2 && (strChars || Array.isArray(target))) {
+          var sequence = strChars || target;
           var sStart = sliceParts[0].trim() ? evalExpr(sliceParts[0], lineNo, env) : 0;
-          var sStop = sliceParts[1].trim() ? evalExpr(sliceParts[1], lineNo, env) : target.length;
-          return target.slice(sStart, sStop);
+          var sStop = sliceParts[1].trim() ? evalExpr(sliceParts[1], lineNo, env) : sequence.length;
+          var sliced = sequence.slice(sStart, sStop);
+          return strChars ? sliced.join("") : sliced;
         }
         var key = evalExpr(idxM[2], lineNo, env);
-        if (typeof target === "string") {
-          var si2 = key < 0 ? target.length + key : key;
-          if (si2 < 0 || si2 >= target.length) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "IndexError", msg: "string index out of range" };
-          return target[si2];
+        if (strChars) {
+          var si2 = key < 0 ? strChars.length + key : key;
+          if (si2 < 0 || si2 >= strChars.length) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "IndexError", msg: "string index out of range" };
+          return strChars[si2];
         }
         if (Array.isArray(target)) {
           var ki = key < 0 ? target.length + key : key;
@@ -1168,25 +1186,34 @@
         }
         var fargs = rawArgs.map(function (x) { return evalExpr(x, lineNo, env); });
         if (fn === "int") {
-          var iv = parseInt(String(fargs[0]), 10);
-          if (isNaN(iv) || !/^\s*-?\d+\s*$/.test(String(fargs[0]))) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "invalid literal for int(): '" + fargs[0] + "'" };
-          return iv;
+          if (!fargs.length) return 0;
+          var value = fargs[0];
+          if (typeof value === "number" && Number.isFinite(value)) return Math.trunc(value);
+          if (typeof value === "boolean") return Number(value);
+          if (typeof value !== "string") throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: "int() needs a string or a number" };
+          if (!/^\s*[+-]?\d(?:_?\d)*\s*$/.test(value)) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "invalid literal for int(): '" + value + "'" };
+          return Number(value.replace(/_/g, ""));
         }
         if (fn === "float") return parseFloat(String(fargs[0]));
         if (fn === "str") return formatPyVal(fargs[0]);
         if (fn === "abs") return Math.abs(Number(fargs[0]));
         if (fn === "len") {
           var lv = fargs[0];
-          if (typeof lv === "string" || Array.isArray(lv)) return lv.length;
+          if (typeof lv === "string") return Array.from(lv).length;
+          if (Array.isArray(lv)) return lv.length;
           if (lv && typeof lv === "object") return Object.keys(lv).length;
         }
         if (fn === "sum" && Array.isArray(fargs[0])) return fargs[0].reduce(function (ac, x) { return ac + Number(x); }, 0);
         if (fn === "min" && Array.isArray(fargs[0])) return Math.min.apply(null, fargs[0]);
         if (fn === "max" && Array.isArray(fargs[0])) return Math.max.apply(null, fargs[0]);
         if (fn === "range") {
+          if (!fargs.length || fargs.length > 3 || !fargs.every(function (arg) { return Number.isInteger(arg) || typeof arg === "boolean"; })) {
+            throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: "range() needs one to three integer arguments" };
+          }
           var rStart = fargs.length > 1 ? Number(fargs[0]) : 0;
           var rEnd = fargs.length > 1 ? Number(fargs[1]) : Number(fargs[0]);
           var rStep = fargs.length > 2 ? Number(fargs[2]) : 1;
+          if (rStep === 0) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "range() arg 3 must not be zero" };
           var arr = [];
           for (var rv = rStart; rStep > 0 ? rv < rEnd : rv > rEnd; rv += rStep) {
             arr.push(rv);
@@ -1291,7 +1318,7 @@
           var bodyEnd = i + 1;
           while (bodyEnd < endIdx && (!rawLines[bodyEnd].trim() || rawLines[bodyEnd].trim()[0] === "#" || indentOf(rawLines[bodyEnd]) > ind)) bodyEnd++;
           var iterVal = evalExpr(forM[2], lineNo, env);
-          var seq = Array.isArray(iterVal) ? iterVal : (iterVal && typeof iterVal === "object" ? Object.keys(iterVal) : (typeof iterVal === "string" ? iterVal.split("") : []));
+          var seq = Array.isArray(iterVal) ? iterVal : (iterVal && typeof iterVal === "object" ? Object.keys(iterVal) : (typeof iterVal === "string" ? Array.from(iterVal) : []));
           for (var si = 0; si < seq.length; si++) {
             env[forM[1]] = seq[si];
             execBlock(i + 1, bodyEnd, ind + 1, env);
@@ -1304,7 +1331,7 @@
           var matched = false;
           var ifEnd = i + 1;
           while (ifEnd < endIdx && (!rawLines[ifEnd].trim() || rawLines[ifEnd].trim()[0] === "#" || indentOf(rawLines[ifEnd]) > ind)) ifEnd++;
-          if (Boolean(evalExpr(ifM[1], lineNo, env))) {
+          if (pyTruthy(evalExpr(ifM[1], lineNo, env))) {
             matched = true;
             execBlock(i + 1, ifEnd, ind + 1, env);
           }
@@ -1315,7 +1342,7 @@
             if (elifM) {
               var elifEnd = i + 1;
               while (elifEnd < endIdx && (!rawLines[elifEnd].trim() || rawLines[elifEnd].trim()[0] === "#" || indentOf(rawLines[elifEnd]) > ind)) elifEnd++;
-              if (!matched && Boolean(evalExpr(elifM[1], i + 1, env))) {
+              if (!matched && pyTruthy(evalExpr(elifM[1], i + 1, env))) {
                 matched = true;
                 execBlock(i + 1, elifEnd, ind + 1, env);
               }
@@ -1336,7 +1363,7 @@
         if (whM) {
           var whEnd = i + 1;
           while (whEnd < endIdx && (!rawLines[whEnd].trim() || rawLines[whEnd].trim()[0] === "#" || indentOf(rawLines[whEnd]) > ind)) whEnd++;
-          while (Boolean(evalExpr(whM[1], lineNo, env))) {
+          while (pyTruthy(evalExpr(whM[1], lineNo, env))) {
             if (++steps > 2000) throw { line: lineNo, src: rawLines[i], kind: "RuntimeError", msg: "loop iteration limit exceeded" };
             execBlock(i + 1, whEnd, ind + 1, env);
           }
@@ -1345,8 +1372,26 @@
         }
         var pm = line.match(/^print\((.*)\)$/);
         if (pm) {
-          var pargs = pm[1].trim() ? splitTopLevel(pm[1], ",").map(function (x) { return formatPyVal(evalExpr(x, lineNo, env)); }) : [];
-          out.push(pargs.join(" "));
+          var pargs = [];
+          var printOptions = { sep: " ", end: "\n" };
+          var keywordsSeen = new Set();
+          var printArgs = pm[1].trim() ? splitTopLevel(pm[1], ",") : [];
+          printArgs.forEach(function (arg) {
+            var keyword = arg.trim().match(/^(sep|end)\s*=(?!=)\s*(.+)$/);
+            if (!keyword) {
+              if (keywordsSeen.size) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "SyntaxError", msg: "positional argument follows keyword argument" };
+              pargs.push(formatPyVal(evalExpr(arg, lineNo, env)));
+              return;
+            }
+            var name = keyword[1];
+            if (keywordsSeen.has(name)) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "SyntaxError", msg: "keyword argument repeated: " + name };
+            keywordsSeen.add(name);
+            var option = evalExpr(keyword[2], lineNo, env);
+            if (option === null) return;
+            if (typeof option !== "string") throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: name + " must be a string or None" };
+            printOptions[name] = option;
+          });
+          out.push(pargs.join(printOptions.sep) + printOptions.end);
           i++;
           continue;
         }
@@ -1375,7 +1420,7 @@
     } catch (e) {
       err = e;
     }
-    return { output: out.join("\n"), error: err };
+    return { output: out.join(""), error: err };
   };
 
   var initCode = function (root, spec) {
@@ -1433,7 +1478,8 @@
     var consoleBox = el("div", "oca-ide-console");
     consoleBox.setAttribute("aria-live", "polite");
     consoleBox.dir = "ltr";
-    consoleBox.appendChild(el("pre", "oca-tline is-sys", "$ " + (spec.lang === "python" ? "python3 " + fileName : "check " + fileName) + "  (click Run & Check below)"));
+    var sessionLabel = spec.lang === "python" ? "Python exercise simulation" : "Check " + fileName;
+    consoleBox.appendChild(el("pre", "oca-tline is-sys", sessionLabel + "  (click Run & Check below)"));
     win.appendChild(consoleBox);
 
     var ctl = el("div", "oca-wctl");
@@ -1464,7 +1510,7 @@
       consoleBox.textContent = "";
       var src = area.value;
       var failed = false;
-      consoleBox.appendChild(el("pre", "oca-tline is-cmd", "$ " + (spec.lang === "python" ? "python3 " + fileName : "validate " + fileName)));
+      consoleBox.appendChild(el("pre", "oca-tline is-cmd", (spec.lang === "python" ? "Simulating " : "Validating ") + fileName));
 
       (spec.diagnostics || []).forEach(function (d) {
         try {
