@@ -25,97 +25,71 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus Outage Post-Mortem: Unmanaged Switch Loop & Closet Switch Elected Root Bridge
+A school network ground to a halt when an unmanaged desktop switch was patched into two wall jacks, and post-mortem checks revealed that an 8-year-old 100 Mbps closet switch had silently become the STP Root Bridge simply because its aging MAC address was numerically lowest. Eliminating Layer 2 broadcast storms and steering traffic efficiently through core switches starts with **Rapid PVST+**, **Bridge ID priority**, and **path cost**.
+:::
 
-A school network melted down when a teacher connected a small unmanaged switch to two wall ports. Separately, the root bridge turned out to be an old access switch in a closet, because it had the lowest MAC address. You redesign spanning tree so that the core is always the root and the topology is predictable.
+## Why Layer 2 loops melt networks and how STP versions compare
 
-## What you need to know
+Unlike IP packets (which carry a TTL that decrements at every router hop), **Ethernet Layer 2 frames have no TTL**. In an unblocked redundant switch triangle, a single ARP broadcast circulates endlessly, multiplying at every switch until 100% of link bandwidth and switch CPU collapse (**broadcast storm**), while switches constantly overwrite their CAM tables as the same source MAC arrives on alternating ports (**MAC address flapping**). Spanning Tree computes a single loop-free logical tree by blocking redundant ports and unblocking them automatically if an active link fails.
 
-### Why spanning tree exists
-
-Redundant Layer 2 links create loops. Ethernet frames have no TTL, so a broadcast circulates forever, multiplies at every switch and fills every link: a **broadcast storm**. MAC address tables also flap because the same source appears on two ports. Spanning tree builds a loop-free logical tree by blocking redundant ports and unblocking them if the active path fails.
-
-### Spanning tree versions
-
-| Version | Standard | Instances | Convergence |
+| STP flavor | Basis | Instances | Typical failover speed |
 |---|---|---|---|
-| **PVST+** | Cisco, based on 802.1D | One per VLAN | 30 to 50 seconds |
-| **Rapid PVST+** | Cisco, based on 802.1w (RSTP) | One per VLAN | A few seconds |
-| **MSTP** | IEEE 802.1s | Several VLANs per instance | Fast |
+| **PVST+** | Classic IEEE 802.1D (Cisco per-VLAN) | 1 tree per VLAN | Slow (**30 to 50 s** timers) |
+| **Rapid PVST+** | **IEEE 802.1w RSTP** (Cisco per-VLAN, CCNA focus) | 1 tree per VLAN | **Sub-second to ~2 s** |
+| **MSTP** | IEEE 802.1s (open standard) | Groups multiple VLANs per instance | Fast (scales to hundreds of VLANs) |
 
-Rapid PVST+ is the version the exam covers and the default recommendation on Cisco campus networks. Set it with `spanning-tree mode rapid-pvst`. The newer Catalyst software ships with Rapid PVST+ as the default, but check with `show spanning-tree summary`.
+Enable Rapid PVST+ consistently across all switches with **`spanning-tree mode rapid-pvst`** (if a switch connects to a legacy PVST+ neighbor, that port falls back to slow 802.1D timers).
 
-### The bridge ID and root election
+## Root Bridge election: Bridge ID, System ID Extension, and Path Cost
 
-Each switch has a **bridge ID** per VLAN, made of a 16-bit priority and the switch MAC address. In PVST+ the priority field contains the configured priority plus the VLAN number (the system ID extension), which is why the default shows as 32769 for VLAN 1 (32768 plus 1) and 32778 for VLAN 10. Priority is configured in steps of 4096.
+Every switch advertises **BPDUs** every **2 seconds** (Hello Time) containing its **Bridge ID (BID)** per VLAN:
 
-All switches send **BPDUs** (bridge protocol data units) every 2 seconds (hello time). The switch with the **lowest bridge ID** wins and becomes the **root bridge** for that VLAN. Priority is compared first, then the MAC address. With default priorities, the switch with the lowest MAC address wins, which is often the oldest hardware. That is what happened in the school.
+$$\text{Bridge ID} = \text{Configured Priority (multiple of 4096)} + \text{VLAN ID (System ID Extension)} \mid \text{Base MAC Address}$$
 
-### Controlling the root
+- **Lowest Bridge ID wins Root Bridge** (priority compared first; lowest MAC address breaks ties).
+- Default configured priority is **`32768`**, so VLAN 1 displays **`32769`** (`32768 + 1`) and VLAN 10 displays **`32778`** (`32768 + 10`).
+- **Deterministic root placement**: never leave defaults. Assign explicit priorities (multiples of `4096`, e.g., `4096` for primary core `DS1`, `8192` for secondary core `DS2`) or use macro commands (`spanning-tree vlan 10 root primary` sets `24576` or lower; `root secondary` sets `28672`). Per-VLAN trees let you balance traffic: make `DS1` root for VLANs 10/20 and `DS2` root for VLAN 30.
 
-```
-spanning-tree vlan 10,20,30 root primary
-spanning-tree vlan 10,20,30 root secondary
-spanning-tree vlan 10 priority 4096
-```
+### IEEE STP Path Cost (Short vs Long methods)
 
-`root primary` sets the priority to 24576 (or lower than the current root if it needs to), and `root secondary` sets 28672. Setting an explicit priority such as 4096 for the core and 8192 for the backup core is clearer and does not change by itself.
+Non-root switches calculate total **Root Path Cost** by summing ingress port costs along the path to the root (lowest total cost wins; ties break by **lowest sender BID -> lowest sender port priority -> lowest sender port number**):
 
-### Path cost
-
-Each non-root switch finds the best path to the root by the lowest **root path cost**, the sum of the port costs along the path. Catalyst switches use the **short** path cost method by default. The **long** method (spanning-tree pathcost method long) gives finer values for fast links.
-
-| Link speed | Short (default) | Long |
+| Link bandwidth | Short cost (default) | Long cost (`spanning-tree pathcost method long`) |
 |---|---|---|
-| 10 Mbps | 100 | 2,000,000 |
-| 100 Mbps | 19 | 200,000 |
-| 1 Gbps | 4 | 20,000 |
-| 10 Gbps | 2 | 2,000 |
+| **10 Mbps** | `100` | `2,000,000` |
+| **100 Mbps** | `19` | `200,000` |
+| **1 Gbps** | **`4`** | `20,000` |
+| **10 Gbps** | **`2`** | `2,000` |
 
-All switches in a domain should use the same method.
+Ensure every switch in the Layer 2 domain uses the **same** path-cost method (short or long), or path selection becomes inconsistent.
 
-Ties are broken by the lowest sender bridge ID, then by lowest sender port priority, then by lowest port number. You can change the cost per VLAN with `spanning-tree vlan 10 cost 10000` on a port to steer traffic, and you can balance VLANs across two uplinks by making different switches root for different VLANs.
+## Configuring balanced per-VLAN roots and verifying `show spanning-tree`
 
-## How it works in practice
-
-Design for the school: DS1 is the root for VLANs 10 and 20, DS2 for VLAN 30 and the backup for the others.
-
-```
+```text
+! DS1: primary root for VLANs 10 & 20, secondary for VLAN 30
 DS1(config)# spanning-tree mode rapid-pvst
 DS1(config)# spanning-tree vlan 10,20 priority 4096
 DS1(config)# spanning-tree vlan 30 priority 8192
 
+! DS2: primary root for VLAN 30, secondary for VLANs 10 & 20
 DS2(config)# spanning-tree mode rapid-pvst
 DS2(config)# spanning-tree vlan 30 priority 4096
 DS2(config)# spanning-tree vlan 10,20 priority 8192
 ```
 
-Verify:
+Verify root ownership on `DS1` and path cost on access switch `SW-F2`:
 
-```
+```text
 DS1# show spanning-tree vlan 10
 VLAN0010
   Spanning tree enabled protocol rstp
   Root ID    Priority    4106
              Address     0cd2.9a41.1100
              This bridge is the root
-             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
-
   Bridge ID  Priority    4106   (priority 4096 sys-id-ext 10)
              Address     0cd2.9a41.1100
-             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
-             Aging Time  300 sec
 
-Interface           Role Sts Cost      Prio.Nbr Type
-------------------- ---- --- --------- -------- --------------------
-Gi1/0/1             Desg FWD 4         128.1    P2p
-Te1/1/1             Desg FWD 2         128.25   P2p
-Po1                 Desg FWD 3         128.4096 P2p
-```
-
-The key lines: "This bridge is the root" and priority 4106 (4096 plus VLAN 10). On an access switch the same command shows the root's address and the port that leads to it (the root port), with the cost.
-
-```
 SW-F2# show spanning-tree vlan 10
   Root ID    Priority    4106
              Address     0cd2.9a41.1100
@@ -123,40 +97,23 @@ SW-F2# show spanning-tree vlan 10
              Port        49 (GigabitEthernet1/0/49)
 ```
 
-The access switch is not the root and its path to the root is through Gi1/0/49. Summary for all VLANs:
+Also use `show spanning-tree summary` to confirm `Switch is in rapid-pvst mode` and which VLANs each switch owns as root, and `show spanning-tree detail | include occurr|from` whenever repeated Topology Change Notifications (TCNs) flush MAC tables (most commonly caused by flapping host ports missing PortFast).
 
-```
-SW-F2# show spanning-tree summary
-Switch is in rapid-pvst mode
-Root bridge for: none
-```
+:::predict Determine the Root Bridge for VLAN 20 before checking:
+Three switches run Rapid PVST+ for VLAN 20: Switch A (`priority 32768`, MAC `0001.aaaa.1111`), Switch B (`priority 8192`, MAC `ffff.9999.8888`), Switch C (`priority 8192`, MAC `00aa.1111.2222`).
+**Switch C** wins Root Bridge. First compare priority: `8192 + 20 = 8212` (Switch B & C) beats `32788` (Switch A), even though Switch A has the lowest MAC. Between tied priority `8212` switches B and C, lowest MAC (`00aa...` < `ffff...`) elects **Switch C**.
+:::
 
-If an access switch shows itself as root for a VLAN, someone changed the priority, or a rogue switch appeared. The next lesson explains the port roles and states, and the one after that covers protection.
+:::warning Common STP root election and configuration pitfalls
+- **Leaving default priority `32768` everywhere**: lets the oldest access switch with the lowest factory MAC hijack Root Bridge and hairpin all campus traffic.
+- **Entering a priority that is not a multiple of `4096` (such as `5000`)**: IOS XE rejects the command outright (`0, 4096, 8192, ... 61440`).
+- **Forgetting the System ID Extension**: seeing `Priority 32778` on VLAN 10 means default `32768 + 10`, not a custom priority.
+- **Checking only VLAN 1 in `show spanning-tree`**: in Rapid PVST+, every VLAN runs its own independent root election and blocked ports.
+- **Running `spanning-tree vlan 10 root primary` on two switches thinking it builds HA**: the second switch lowers its priority below the first and steals root; configure `root primary` on one and `root secondary` on the other (or explicit `4096` / `8192`).
+:::
 
-### Reading a topology change
-
-A frequent complaint is that the MAC table is flushed and connectivity drops briefly. Check `show spanning-tree detail | include occurr|from`: it lists how many topology changes occurred and the port from which the last one came. A flapping host port without PortFast is the usual source.
-
-## Common pitfalls
-
-- **Leaving the default priority.** The oldest, lowest-MAC switch becomes root and traffic takes poor paths.
-- **Different roots for different VLANs by accident.** Check each VLAN, not only VLAN 1.
-- **Mixing modes.** Rapid PVST+ falls back to slower PVST+ behavior on links to switches that run the old mode.
-- **Setting priority that is not a multiple of 4096.** IOS rejects it.
-- **Blocking a VLAN with an allowed list and then wondering why spanning tree treats the port differently.** Spanning tree runs per VLAN on the trunk.
-- **Using root primary on two switches and assuming it is a pair.** Use `root primary` on one and `root secondary` on the other.
-
-## Exam focus
-
-- Explain loop effects and the role of spanning tree.
-- Identify the root bridge from bridge IDs, with priority first and MAC second.
-- Calculate the effect of the system ID extension and path cost.
-- Configure `spanning-tree mode rapid-pvst`, priority, root primary and secondary, and read `show spanning-tree`.
-
-## Summary
-
-- Layer 2 loops cause broadcast storms and MAC flapping. Spanning tree blocks redundant paths.
-- Rapid PVST+ runs 802.1w per VLAN and converges in seconds.
-- The lowest bridge ID (priority, then MAC) is the root. Priority moves in steps of 4096 and includes the VLAN number.
-- Path cost is the sum of port costs. Faster links cost less.
-- Set the root on purpose, one primary and one secondary.
+:::exam-lens CCNA 200-301 v2.0 objective 2.5 STP basics checklist
+- Explain why Layer 2 Ethernet frames lack TTL (broadcast storms, MAC flapping) and compare PVST+ (802.1D), Rapid PVST+ (802.1w), and MSTP (802.1s).
+- Calculate Bridge IDs (`priority` multiple of 4096 + `sys-id-ext` VLAN ID + MAC), elect the Root Bridge, and apply STP path costs (`10G=2`, `1G=4`, `100M=19`, `10M=100`) and tie-breakers.
+- Configure `spanning-tree mode rapid-pvst`, explicit priorities / `root primary` / `root secondary`, and verify root ownership via `show spanning-tree vlan <id>` and `show spanning-tree summary`.
+:::

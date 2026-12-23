@@ -25,142 +25,114 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Campus Security Ticket: Isolating the Grades Server Without Breaking Student Web & DNS
+After a student reaches the internal grades server (`10.1.1.10`), IT mandates strict filtering: students (`192.168.20.0/24`) may browse HTTP/HTTPS and resolve DNS, must **never** reach `10.1.1.10`, staff (`192.168.10.0/24`) keep unrestricted access, and only IT admins (`192.168.99.0/24`) may SSH into routers. Getting IPv4 ACLs right comes down to **wildcard math**, **top-down first-match ordering**, **the invisible implicit `deny any`**, and **exact placement**.
+:::
 
-A school's network team gets a ticket from the head of IT after an incident in which a student accessed the grades server. The rules are now written down. Students on 192.168.20.0/24 may browse the web but must never reach the grades server at 10.1.1.10. Staff on 192.168.10.0/24 may reach everything. Only the IT subnet 192.168.99.0/24 may open SSH sessions to the routers. You must write the ACLs, choose where to apply them, and prove with counters that they work, without breaking DNS for the students.
+## Standard vs Extended ACLs, wildcards, and placement rules
 
-## What you need to know
+An **Access Control List (ACL)** evaluates Access Control Entries (**ACEs**) strictly **top to bottom**: the **first matching ACE decides** (all later lines are skipped), and every ACL ends with an invisible **implicit `deny any`** (so an ACL containing only `deny` lines blocks 100% of traffic). Each interface holds at most **one IPv4 ACL per direction** (`ip access-group <name> in` or `out`).
 
-### What an ACL is
-
-An **access control list (ACL)** is an ordered list of permit and deny statements. Each statement is an **access control entry (ACE)**. Routers use ACLs to filter traffic on interfaces, to restrict management access, and to select traffic for other features such as NAT.
-
-### How matching works
-
-- ACEs are checked **from top to bottom**. The **first match** decides, and no further lines are checked.
-- Every ACL ends with an invisible **implicit deny any**. Traffic that matches no line is dropped.
-- An ACL with only deny lines blocks everything, because the implicit deny catches the rest.
-- An ACL is applied to an interface in one direction: `ip access-group NAME in` or `out`. Each interface can have one IPv4 ACL per direction.
-- An ACL that is referenced but does not exist permits all traffic on most IOS versions, which hides mistakes.
-
-### Wildcard masks
-
-ACLs match address ranges with **wildcard masks**, the inverse of a subnet mask: a 0 bit means "must match", a 1 bit means "ignore".
-
-| Range | Address and wildcard | Keyword form |
+| Characteristic | Standard ACL | Extended ACL |
 |---|---|---|
-| 192.168.20.0/24 | `192.168.20.0 0.0.0.255` | |
-| 10.1.1.0/26 | `10.1.1.0 0.0.0.63` | |
-| One host 10.1.1.10 | `10.1.1.10 0.0.0.0` | `host 10.1.1.10` |
-| All addresses | `0.0.0.0 255.255.255.255` | `any` |
+| **Matches on** | **Source IP only** | **Protocol, Source IP/port, Destination IP/port**, ICMP type |
+| **Numbered ranges** | `1..99`, `1300..1999` | `100..199`, `2000..2699` |
+| **Recommended placement** | **Close to destination** (avoids over-blocking source everywhere) | **Close to source** (drops unwanted traffic before traversing the core) |
+| **Best use cases** | VTY SSH control (`access-class`), NAT matching, route filters | Granular L3/L4 interface traffic filtering (`ip access-group`) |
 
-To get the wildcard for a subnet mask, subtract each octet from 255: 255.255.255.192 becomes 0.0.0.63.
+### Wildcard mask calculation (`255.255.255.255` minus subnet mask)
 
-### Standard and extended ACLs
+In a wildcard mask, **`0` = bit must match** and **`1` = ignore bit**:
 
-| | Standard | Extended |
-|---|---|---|
-| Matches | Source address only | Protocol, source, destination, ports, and more |
-| Numbered ranges | 1 to 99, 1300 to 1999 | 100 to 199, 2000 to 2699 |
-| Placement | **Close to the destination** | **Close to the source** |
-| Typical use | VTY access, NAT and routing filters | Interface traffic filtering |
+| Prefix / Target | Subnet Mask | Wildcard Mask | IOS Shortcut |
+|---|---|---|---|
+| `192.168.20.0/24` | `255.255.255.0` | **`0.0.0.255`** | n/a (write mask) |
+| `10.1.1.0/26` | `255.255.255.192` | **`0.0.0.63`** | n/a (write mask) |
+| Single host `10.1.1.10/32` | `255.255.255.255` | `0.0.0.0` | **`host 10.1.1.10`** |
+| All IPv4 addresses | `0.0.0.0` | `255.255.255.255` | **`any`** |
 
-A standard ACL near the source would block that source from everywhere, because it cannot look at the destination. An extended ACL near the source drops unwanted traffic before it crosses the network.
+Prefer **Named ACLs** (`ip access-list extended STUDENTS-IN`): they self-document with `remark` statements and assign automatic **sequence numbers** (`10, 20, 30...`) so you can insert (`15 permit icmp ...`), delete (`no 30`), or `ip access-list resequence` individual lines without deleting and rebuilding the whole ACL.
 
-### Numbered and named ACLs
+## Interactive ACL policy lab: tune `STUDENTS-IN` so all four student traffic checks pass
 
-Numbered ACLs are created with `access-list 101 ...` in global configuration. **Named ACLs** use `ip access-list standard NAME` or `ip access-list extended NAME` and have their own configuration mode. Named ACLs are easier to read and to edit: each line has a **sequence number** (10, 20, 30 by default), so you can insert a line between two others or delete one line without rewriting the list. `remark` lines document the purpose of each entry.
+Toggle the ACEs in `STUDENTS-IN` below to enforce top-down first-match evaluation: block `grades-srv` (`10.1.1.10`), allow Web (`tcp_443`) and DNS (`udp_53`), and let the invisible **implicit deny any** drop unauthorized SSH (`tcp_22`):
 
-### Extended ACE syntax
-
-```text
-permit|deny protocol source wildcard [operator port] destination wildcard [operator port]
+```oca-lab
+{
+  "id": "ccna-l-4-6-acl-policy",
+  "type": "policy",
+  "title": "Debug Top-Down Extended ACL Rules on Vlan20 (STUDENTS-IN)",
+  "prompt": "Enable and disable ACEs in STUDENTS-IN so students can reach Internet HTTPS and DNS, are blocked from grades-srv (10.1.1.10), and are denied SSH by implicit deny.",
+  "trademark": "Illustrative Cisco IOS XE IPv4 ACL evaluation exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco Systems, Inc.",
+  "rules": [
+    { "id": "seq10-deny-grades", "effect": "DENY", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "enabled": false },
+    { "id": "seq20-permit-https-any", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_443", "resource": "internet-web", "enabled": true },
+    { "id": "seq25-bad-permit-grades", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "enabled": true },
+    { "id": "seq40-permit-dns", "effect": "ALLOW", "subject": "students-vlan20", "action": "udp_53", "resource": "dns-srv", "enabled": false },
+    { "id": "seq99-bad-permit-ssh", "effect": "ALLOW", "subject": "students-vlan20", "action": "tcp_22", "resource": "core-router", "enabled": true }
+  ],
+  "requests": [
+    { "label": "Student -> Grades Server (10.1.1.10) TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "grades-srv", "expect": "DENY", "explain": "Enable seq10-deny-grades (and remove seq25-bad-permit-grades) so specific deny comes BEFORE broad HTTPS permits." },
+    { "label": "Student -> Internet Web Server TCP 443", "subject": "students-vlan20", "action": "tcp_443", "resource": "internet-web", "expect": "ALLOW", "explain": "seq20-permit-https-any allows normal HTTPS web browsing." },
+    { "label": "Student -> Campus DNS Server UDP 53", "subject": "students-vlan20", "action": "udp_53", "resource": "dns-srv", "expect": "ALLOW", "explain": "Enable seq40-permit-dns; forgetting UDP 53 breaks browsing even when TCP 80/443 are permitted." },
+    { "label": "Student -> Core Router TCP 22 (SSH)", "subject": "students-vlan20", "action": "tcp_22", "resource": "core-router", "expect": "DENY", "explain": "Disable seq99-bad-permit-ssh so the invisible implicit deny any blocks student SSH attempts." }
+  ]
+}
 ```
 
-Protocols include `ip`, `tcp`, `udp` and `icmp`. Operators include `eq`, `gt`, `lt`, `neq` and `range`. Ports can be numbers or names such as `www` or `domain`.
-
-## How it works in practice
-
-### The student ACL
-
-The students' gateway is the switch virtual interface for VLAN 20. Applying an extended ACL inbound there filters traffic as it enters the routed network, close to the source.
+## Production IOS XE ACL configurations and hit-counter proof
 
 ```text
+! Extended Named ACL applied INBOUND on student SVI Vlan20 (close to source)
 ip access-list extended STUDENTS-IN
- remark Block the grades server
- 10 deny   ip 192.168.20.0 0.0.0.255 host 10.1.1.10
- remark Web browsing
+ remark Block grades server BEFORE broad web permits
+ 10 deny   ip  192.168.20.0 0.0.0.255 host 10.1.1.10
+ 15 permit icmp 192.168.20.0 0.0.0.255 any echo
  20 permit tcp 192.168.20.0 0.0.0.255 any eq 80
  30 permit tcp 192.168.20.0 0.0.0.255 any eq 443
- remark Name resolution
  40 permit udp 192.168.20.0 0.0.0.255 any eq 53
 interface Vlan20
  ip access-group STUDENTS-IN in
-```
 
-Order matters: if the permit for port 443 came first, and the grades server listened on 443, students could reach it. Line 10 must stay above the permits. Without line 40, students could not resolve names and browsing would fail. Staff traffic is not affected, because the ACL sits only on VLAN 20.
-
-### Restricting SSH to the routers
-
-```text
-access-list 10 remark IT subnet only
+! Standard ACL restricting router SSH management on VTY lines (uses access-class!)
+access-list 10 remark IT Admin subnet only
 access-list 10 permit 192.168.99.0 0.0.0.255
 line vty 0 15
  access-class 10 in
  transport input ssh
 ```
 
-A standard ACL fits here: the router only needs to check the source, and the destination is the router itself. `access-class` applies it to the VTY lines.
-
-### Editing without rewriting
-
-A week later, students need ping for a lab. The team inserts a line:
-
-```text
-ip access-list extended STUDENTS-IN
- 15 permit icmp 192.168.20.0 0.0.0.255 any echo
-```
-
-`no 30` would remove line 30. `ip access-list resequence STUDENTS-IN 10 10` renumbers the lines after many edits.
-
-### Proving it works
+Verify active placement (`show ip interface Vlan20 | include access list`) and live hit counters (`show access-lists STUDENTS-IN`):
 
 ```text
 School-R1# show access-lists STUDENTS-IN
 Extended IP access list STUDENTS-IN
     10 deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10 (12 matches)
-    15 permit icmp 192.168.20.0 0.0.0.255 any echo (40 matches)
     20 permit tcp 192.168.20.0 0.0.0.255 any eq www (1830 matches)
     30 permit tcp 192.168.20.0 0.0.0.255 any eq 443 (25410 matches)
     40 permit udp 192.168.20.0 0.0.0.255 any eq domain (9102 matches)
-
-School-R1# show ip interface Vlan20 | include access list
-  Outgoing access list is not set
-  Inbound  access list is STUDENTS-IN
 ```
 
-The 12 matches on line 10 show blocked attempts to the grades server. The counters go in the ticket as evidence.
+Notice that referencing a **non-existent** ACL name on an interface (`ip access-group TYPO-IN in`) **permits all traffic silently** on IOS XE rather than denying it, making `show ip interface` verification essential.
 
-## Common pitfalls
+:::predict Predict the outcome before checking:
+An extended ACL contains:
+`10 permit tcp 192.168.20.0 0.0.0.255 any eq 443`
+`20 deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10`
+A student opens `https://10.1.1.10` (TCP 443). Is the packet permitted or denied?
+**Permitted.** Because ACLs evaluate strictly **top to bottom and stop at the first match**, line `10` matches `any eq 443` immediately and line `20` is **never evaluated**. Always place more specific `deny` statements **above** broader `permit` statements.
+:::
 
-- **Forgetting the implicit deny.** A list of denies with no permit blocks everything.
-- **Wrong order.** A broad permit above a specific deny makes the deny useless.
-- **Wrong wildcard**, for example 0.0.0.255 when the subnet is a /26.
-- **Standard ACL placed near the source**, which blocks the source from all destinations.
-- **Using `ip access-group` on VTY lines.** VTY lines use `access-class`.
+:::warning Common IPv4 ACL pitfalls on CCNA 200-301 v2.0
+- **Forgetting the invisible implicit `deny any`**: adding only `10 deny host 10.1.1.10` without a trailing `permit` drops 100% of student traffic.
+- **Placing a broad `permit` above a specific `deny`**: first-match logic bypasses the `deny` completely.
+- **Typing `ip access-group 10 in` on `line vty 0 15`**: interfaces use **`ip access-group`**, whereas VTY lines strictly require **`access-class 10 in`**.
+- **Placing a Standard ACL close to the source**: because standard ACLs match source IP only, placing one inbound on `Vlan20` blocks students from every destination, not just `10.1.1.10`.
+- **Entering a subnet mask instead of a wildcard mask (`255.255.255.192` instead of `0.0.0.63`)**: flips match/ignore bits completely.
+:::
 
-## Exam focus
-
-- Write standard and extended ACEs with correct wildcard masks.
-- Predict the result of an ACL using top-down, first-match logic and the implicit deny.
-- Choose placement: standard near the destination, extended near the source.
-- Configure numbered and named ACLs, edit named ACLs by sequence number.
-- Apply ACLs to interfaces with `ip access-group` and to VTY lines with `access-class`.
-
-## Summary
-
-- ACLs are checked top to bottom; the first match wins, and an implicit deny ends every list.
-- Wildcard masks use 0 for bits that must match and 1 for bits to ignore.
-- Standard ACLs match only the source; extended ACLs match protocol, addresses and ports.
-- Named ACLs with sequence numbers are easier to edit and document.
-- Hit counters in `show access-lists` prove which lines match.
+:::exam-lens CCNA 200-301 v2.0 objective 4.6 IPv4 ACL checklist
+- Compute wildcard masks rapidly (`0` = match, `1` = ignore; `host` = `0.0.0.0`, `any` = `255.255.255.255`) and write standard (`1..99`) and extended (`100..199`, named) ACEs.
+- Trace packets using top-down first-match evaluation + implicit `deny any`, and select optimal placement (Extended near source, Standard near destination).
+- Edit named ACLs cleanly via sequence numbers (`15`, `no 30`, `resequence`), apply via `ip access-group` (interfaces) and `access-class` (VTY), and verify via `show access-lists` and `show ip interface`.
+:::

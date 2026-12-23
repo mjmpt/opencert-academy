@@ -29,75 +29,47 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Security Hardening Ticket: Replacing a Shared `admin` Password Across 120 Devices
+Six engineers share one local `admin` login across 120 routers and switches; when one leaves, rotating 120 boxes manually is slow and audit logs cannot identify who ran which command. Security mandates individual accounts, **per-command authorization and logging**, SSHv2-only management, and guaranteed local break-glass access if the central AAA server goes down.
+:::
 
-A company has 120 switches and routers, each with the same local "admin" password shared by six engineers. An engineer left last month, and nobody is sure where the password was written down. The security team opens a ticket with three requirements: every engineer gets an individual login, every configuration command is logged with the user's name, and engineers can still log in during an outage of the central authentication server. You must design the change, test it on two devices and then roll it out.
+## Hardening local fallback accounts and SSHv2 first
 
-## What you need to know
-
-### Why shared passwords fail
-
-A shared account gives no accountability. Logs show "admin" changed a VLAN, not which person did it. When someone leaves, every device must be changed. The fix has two parts: individual accounts, and a central place to manage them.
-
-### Local users and SSH
-
-Even with a central server, every device needs a secure local setup, because the local account is the fallback.
+Before enabling centralized AAA, configure a resilient local break-glass user and disable cleartext Telnet on every device:
 
 ```text
 hostname core-sw1
 ip domain name corp.example
-username netops privilege 15 algorithm-type scrypt secret <password>
+username netops privilege 15 algorithm-type scrypt secret <strong-secret>
 crypto key generate rsa modulus 3072
 ip ssh version 2
+login block-for 120 attempts 3 within 60
 line vty 0 15
  login local
  transport input ssh
  exec-timeout 10 0
 ```
 
-- Use `secret` (stored as a hash), not `password`.
-- SSH needs a hostname, a domain name and an RSA key pair.
-- `transport input ssh` blocks Telnet, which sends credentials in clear text.
-- `exec-timeout 10 0` closes idle sessions after ten minutes.
-- `login block-for 120 attempts 3 within 60` slows password guessing by blocking logins for 120 seconds after three failures within 60 seconds.
+- Always use **`secret`** (hashed, e.g., Type 9 `scrypt`) rather than reversible `password`.
+- SSHv2 requires a non-default **hostname**, **IP domain name**, and **RSA key pair** (`>= 2048`/`3072` bits).
+- **`transport input ssh`** disables cleartext Telnet; **`exec-timeout 10 0`** terminates idle sessions after 10 minutes; privilege levels run `0..15` (`1` = user EXEC, `15` = full privileged EXEC).
 
-### Privilege levels
+## AAA pillars and TACACS+ vs RADIUS comparison
 
-IOS has privilege levels 0 to 15. Level 1 is user EXEC (limited show commands), level 15 is privileged EXEC (full access). A user created with `privilege 15` lands directly in privileged mode. Central authorization can assign levels per user.
+- **Authentication**: proves *who you are* (identity verification).
+- **Authorization**: enforces *what you are permitted to execute* (privilege level, individual CLI commands).
+- **Accounting**: records *what you actually did* (audit trail of sessions and commands with user + timestamp).
 
-### AAA
-
-AAA stands for:
-
-- **Authentication**: who are you?
-- **Authorization**: what may you do?
-- **Accounting**: what did you do?
-
-With AAA, devices ask a central server, such as Cisco ISE or another TACACS+ or RADIUS server, to check credentials and permissions. Adding or removing an engineer happens in one place.
-
-### TACACS+ and RADIUS
-
-| | TACACS+ | RADIUS |
+| Feature | TACACS+ (RFC 8907) | RADIUS (RFC 2865) |
 |---|---|---|
-| Transport | TCP port 49 | UDP 1812 authentication, 1813 accounting (older 1645/1646) |
-| Encryption | Whole packet body | Only the password field |
-| AAA functions | Separate; supports per-command authorization | Authentication and authorization combined |
-| Main use | **Device administration** | **Network access**: 802.1X, VPN, Wi-Fi |
-| Standard | RFC 8907 | RFC 2865 and related RFCs |
+| **Transport & Ports** | **TCP port `49`** | **UDP ports `1812` (auth) / `1813` (acct)** (legacy `1645/1646`) |
+| **Packet Encryption** | **Entire packet body encrypted** | **Only the password field** inside Access-Request is encrypted |
+| **AAA Separation** | **Strict separation** of A, A, and A; supports **per-command authorization & accounting** | **Combines Authentication + Authorization** in one Access-Accept reply |
+| **Primary Enterprise Use** | **Network device administration** (SSH CLI logins to routers/switches) | **Network access** (802.1X wired/Wi-Fi, VPN, dial-in) |
 
-For engineer logins with per-command logging, TACACS+ fits best.
+Because Security requires **per-command authorization and command accounting**, **TACACS+** is the clear architectural choice.
 
-### Method lists and fallback
-
-A method list names the sources to try, in order. `group ADMIN-AAA local` means: ask the TACACS+ servers first, and use the local database **only if no server answers**. If a server answers and rejects the login, the device does not try local. That rule protects you: an attacker cannot bypass a central rejection by guessing a local password, yet engineers can still log in when the servers are down.
-
-### Accounting records in practice
-
-Command accounting turns the AAA server into an audit trail. Each record holds the device, the user, the time, the privilege level and the command text, for example a `vlan 30` entered by user dana on core-sw1 at 14:02. When a change causes an outage, the team searches these records instead of guessing who did what. Keep the records on the server for as long as your audit policy requires, and protect them like any other security log.
-
-## How it works in practice
-
-### The TACACS+ configuration
+## Method lists and the critical AAA fallback rule
 
 ```text
 aaa new-model
@@ -111,79 +83,79 @@ aaa group server tacacs+ ADMIN-AAA
  server name ISE1
  server name ISE2
  ip tacacs source-interface Loopback0
+
 aaa authentication login default group ADMIN-AAA local
 aaa authorization exec default group ADMIN-AAA local
 aaa authorization commands 15 default group ADMIN-AAA local
 aaa accounting exec default start-stop group ADMIN-AAA
 aaa accounting commands 15 default start-stop group ADMIN-AAA
-```
 
-- `aaa new-model` turns on AAA. From that moment, the default method lists apply to VTY lines.
-- Two servers give redundancy; the device tries the second if the first does not answer.
-- The source interface makes requests come from a fixed loopback address, which the server has as its client entry.
-- Command accounting at level 15 sends every privileged command, with the user name, to the server.
-
-### Protecting the console
-
-Many teams keep the console on local authentication so a broken AAA setup can never lock them out:
-
-```text
+! Keep physical console on local authentication to prevent AAA lockout
 aaa authentication login CONSOLE local
 line con 0
  login authentication CONSOLE
 ```
 
-### The RADIUS equivalent
+**High-frequency exam rule for `group ADMIN-AAA local`**:
+- IOS tries `ADMIN-AAA` first (`ISE1`, then `ISE2`).
+- It falls back to **`local` ONLY IF NO SERVER RESPONDS** (servers unreachable or down).
+- If `ISE1` **responds with a Rejection** (bad password or disabled user), IOS **STOPS and DENIES login immediately** without checking `local`, preventing attackers from bypassing a revoked central account.
 
-Where only RADIUS is available, the structure is the same:
+## Interactive Cisco IOS XE CLI console: verify SSHv2 and test TACACS+ AAA on `core-sw1#`
 
-```text
-radius server RAD1
- address ipv4 10.0.0.61 auth-port 1812 acct-port 1813
- key <shared-secret>
-aaa group server radius NET-AAA
- server name RAD1
-aaa authentication login default group NET-AAA local
+Always keep a second privileged SSH session open while testing AAA changes. Run verification commands directly on `core-sw1#`:
+
+```oca-lab
+{
+  "id": "ccna-l-4-1-aaa-cli",
+  "type": "terminal",
+  "title": "Verify SSHv2 Hardening and TACACS+ AAA Reachability on core-sw1",
+  "prompt": "core-sw1#",
+  "welcome": "Catalyst 9500 IOS XE Switch core-sw1 (lab console)\nTicket: Verify SSHv2 status, TACACS+ server group ADMIN-AAA health, and test authentication.\nTry real IOS XE commands: show ip ssh, show aaa servers, test aaa group ADMIN-AAA netops labpass new-code",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip ssh": "SSH Enabled - version 2.0\nAuthentication methods:publickey,keyboard-interactive,password\nAuthentication timeout: 120 secs; Authentication retries: 3\nMinimum expected Diffie Hellman key size : 2048 bits",
+    "show aaa servers": "TACACS+: id 1, priority 1, host 10.0.0.60, auth-port 49, acct-port 49\n         State: current UP, duration 4120s, previous duration 0s\n         Authen: request 42, timeouts 0, fail 1, unexpected 0\nTACACS+: id 2, priority 2, host 10.0.1.60, auth-port 49, acct-port 49\n         State: current UP, duration 4120s, previous duration 0s",
+    "test aaa group ADMIN-AAA netops labpass new-code": "User was successfully authenticated."
+  },
+  "tasks": [
+    {
+      "prompt": "Confirm SSH version 2.0 is active with show ip ssh",
+      "accept": ["^show\\s+ip\\s+ssh$"],
+      "hint": "Run: show ip ssh",
+      "success": "Verified SSH Enabled - version 2.0 with >=2048-bit DH key minimum."
+    },
+    {
+      "prompt": "Check TACACS+ server states and TCP 49 counters with show aaa servers",
+      "accept": ["^show\\s+aaa\\s+servers$"],
+      "hint": "Run: show aaa servers",
+      "success": "Confirmed both ISE1 (10.0.0.60) and ISE2 (10.0.1.60) are UP on TACACS+ port 49 with 0 timeouts."
+    },
+    {
+      "prompt": "Run a live authentication probe against ADMIN-AAA using test aaa group ADMIN-AAA netops labpass new-code",
+      "accept": ["^test\\s+aaa\\s+group\\s+ADMIN-AAA\\s+\\S+\\s+\\S+\\s+new-code$"],
+      "hint": "Run: test aaa group ADMIN-AAA netops labpass new-code",
+      "success": "Received 'User was successfully authenticated.' from ADMIN-AAA before closing your backup SSH session."
+    }
+  ]
+}
 ```
 
-RADIUS does not offer per-command authorization like TACACS+, so the command logging requirement points to TACACS+.
+:::predict Predict before checking: what happens when a fired engineer enters the local emergency `netops` password while `ISE1` is online?
+The switch has `aaa authentication login default group ADMIN-AAA local`. The engineer types username `netops` and the valid local password; `ISE1` is online and does not recognize `netops`, returning an explicit **Reject**.
+Login **FAILS**. Because `ISE1` answered with a rejection, IOS XE does **not** fall back to `local`. Local fallback triggers **only** when every TACACS+ server in `ADMIN-AAA` times out / is unreachable.
+:::
 
-### Testing before rollout
+:::warning Common AAA and management access pitfalls on CCNA 200-301 v2.0
+- **Confusing TACACS+ and RADIUS ports & encryption**: TACACS+ = **TCP 49**, encrypts **entire body**, best for **device admin** (per-command authorization); RADIUS = **UDP 1812/1813**, encrypts **password only**, best for **network access (802.1X/Wi-Fi/VPN)**.
+- **Thinking `group ADMIN-AAA local` falls back on a wrong password**: fallback triggers **only** when the AAA server is unreachable / does not reply.
+- **Enabling `aaa new-model` without configuring a local fallback user or named console list**: risks immediate lockout from VTY and console lines.
+- **Leaving `transport input telnet ssh` on VTY lines**: permits cleartext credential capture; enforce `transport input ssh` only.
+- **Using `username ... password` instead of `secret`**: stores weak obfuscated/cleartext credentials instead of strong cryptographic hashes.
+:::
 
-Keep a second SSH session open while you change AAA, so a mistake does not lock you out. Then test:
-
-```text
-core-sw1# test aaa group ADMIN-AAA netops <password> new-code
-User was successfully authenticated.
-core-sw1# show aaa servers
-```
-
-`show aaa servers` shows each server's state and request counters. To test fallback, block TCP 49 to both servers from the test switch in a lab, then confirm the local account still works.
-
-### Rolling out
-
-After testing on two devices, the team pushes the same block to all 120 devices with an automation tool, removes the shared "admin" account, and keeps one local emergency account whose secret is stored in the company password vault.
-
-## Common pitfalls
-
-- **Enabling `aaa new-model` without a method list or local user.** You can lock yourself out of the VTY lines.
-- **Expecting fallback to local after a rejection.** Fallback happens only when servers do not respond.
-- **Using RADIUS for per-command authorization.** TACACS+ is the protocol that separates and controls commands.
-- **Leaving Telnet open.** Use `transport input ssh` on VTY lines.
-- **Using `password` instead of `secret`.** Store credentials as hashes.
-
-## Exam focus
-
-- Configure local users with secrets, SSH version 2 and VTY lines limited to SSH.
-- Explain authentication, authorization and accounting.
-- Compare TACACS+ and RADIUS by transport, encryption and typical use.
-- Read an AAA method list and predict fallback behavior.
-- Configure a device as a TACACS+ or RADIUS client for management logins.
-
-## Summary
-
-- Individual accounts and AAA replace shared passwords and give accountability.
-- Local users with hashed secrets and SSH remain the fallback.
-- TACACS+ uses TCP 49, encrypts the whole body and supports command authorization.
-- RADIUS uses UDP 1812 and 1813, encrypts only the password and is common for network access.
-- `group NAME local` falls back to local accounts only when the servers are unreachable.
+:::exam-lens CCNA 200-301 v2.0 objective 4.1 AAA & SSH checklist
+- Configure SSHv2 (`hostname`, `ip domain name`, `crypto key generate rsa`, `ip ssh version 2`, `transport input ssh`, `exec-timeout`, `login block-for`) and hashed `secret` accounts.
+- Distinguish Authentication, Authorization, and Accounting, and compare TACACS+ (TCP 49, full-body encryption, separate AAA, per-command control) vs RADIUS (UDP 1812/1813, password-only encryption, combined AuthN+AuthZ).
+- Trace AAA method-list fallback (`group NAME local`), configure TACACS+/RADIUS server groups, and verify via `test aaa group` and `show aaa servers`.
+:::

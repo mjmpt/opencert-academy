@@ -29,154 +29,101 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Post-Change Incident: Branch Router Pings HQ Server, Yet Every Branch User Fails
+Following an overnight routing adjustment, `BR1` pings HQ payroll server `10.100.5.20` with 100% success, yet no laptop on the branch LAN (`192.168.40.0/24`) can reach it. Separately, a VPN tunnel passes small pings cleanly while large SMB file transfers hang indefinitely. Mastering **extended `ping`**, **DF-bit MTU probing**, and **TTL-driven `traceroute`** isolates asymmetric return-route failures and Path MTU blackholes within two minutes.
+:::
 
-After a routing change, the branch can ping the headquarters server from the router, but users in the branch cannot reach it. Another time, small pings work and file transfers hang. You use ping with options and traceroute to separate a routing problem, a source address problem and an MTU problem.
+## ICMP ping symbols and what a reply truly proves
 
-## What you need to know
+`ping` sends **ICMP Echo Request** packets (RFC 792 for IPv4, RFC 4443 for ICMPv6) and waits for **Echo Replies**. On Cisco IOS XE, every probe prints one compact status character:
 
-### ping and ICMP
-
-`ping` sends ICMP Echo Request packets and waits for Echo Replies. ICMP (RFC 792 for IPv4, RFC 4443 for ICMPv6) carries control and error messages. On IOS the ping output uses one character per probe:
-
-| Symbol | Meaning |
-|---|---|
-| `!` | Reply received |
-| `.` | Timeout. No reply arrived |
-| `U` | Destination unreachable received |
-| `N` | Network unreachable |
-| `P` | Port unreachable |
-| `Q` | Source quench |
-| `M` | Could not fragment (DF set and packet too large) |
-| `?` | Unknown packet type |
-| `&` | TTL exceeded |
-
-A line of dots means the packet was lost, or a firewall or access list blocked ICMP. A `U` means a device in the path answered with an unreachable message, which is more useful because it tells you who objects.
-
-### What a successful ping proves
-
-A reply proves that routing works in both directions between the source address and the destination, that nothing in the path blocks ICMP, and that the destination is alive. It does not prove that TCP or UDP applications work.
-
-### Extended ping
-
-The simple `ping <address>` uses the outgoing interface address as the source. Many faults depend on the source address (an access list, a return route) so you test with other sources. **Extended ping** asks for options interactively, or you can use a one-line form on newer releases:
-
-| Option | Why change it |
-|---|---|
-| Source address or interface | Test return routing and NAT from a given network |
-| Repeat count | Send more than 5 probes to catch intermittent loss |
-| Datagram size | Test MTU: large packets reveal fragmentation faults |
-| Timeout | Wait longer on slow links |
-| Set DF bit | Find the largest packet that crosses without fragmentation |
-| Data pattern, sweep range | Test for pattern-dependent faults, find the MTU in one run |
-
-### traceroute
-
-`traceroute` (called `tracert` on Windows) sends probes with TTL 1, 2, 3 and so on. Each router decrements the TTL. The router that reduces it to zero drops the packet and answers with an ICMP Time Exceeded message, so you learn each hop. On IOS the probes are UDP by default to high ports, and the final destination answers with Port Unreachable. Windows uses ICMP echo.
-
-Reading the result:
-
-| Output | Meaning |
-|---|---|
-| A hop with `* * *` | That hop did not answer. It may filter these messages, and later hops may still work |
-| Same hop repeating | A routing loop |
-| Stops at a hop with `!H`, `!N` | That router returned host or network unreachable |
-| Increasing time at one hop | A slow or congested link at that point |
-
-## How it works in practice
-
-The branch users cannot reach 10.100.5.20, but the router can.
-
+```text
+Symbol  Meaning
+------  --------------------------------------------------------------
+  !     Echo Reply received (round-trip L3 connectivity succeeded)
+  .     Timeout (packet dropped silently or ICMP blocked by firewall)
+  U     ICMP Destination Unreachable returned by an intermediate router
+  N     Network Unreachable
+  P     Protocol / Port Unreachable
+  M     Could not fragment (DF bit set and packet exceeds link MTU)
+  &     TTL exceeded in transit (often a routing loop)
+  ?     Unknown packet type
 ```
+
+A successful ping proves **bidirectional Layer 3 routing** between that **specific source IP** and destination IP, plus that ICMP is permitted along the path. It does **not** guarantee that TCP 443 or an application daemon is listening.
+
+## Why plain `ping` misleads and when to use Extended Ping
+
+Running plain `ping 10.100.5.20` from a router automatically sources packets from the **egress WAN interface** (e.g., `172.16.0.1`), which HQ knows how to reach. It completely fails to test whether HQ has a return route back to the **branch LAN (`192.168.40.0/24`)** or whether an ACL filters branch LAN sources.
+
+**Extended ping** (either interactive `ping` -> `Extended commands [n]: y` or one-line IOS XE syntax) provides four high-value overrides:
+
+| Extended option | One-line IOS XE syntax | Diagnostic question answered |
+|---|---|---|
+| **Source IP / interface** | `ping 10.100.5.20 source 192.168.40.1` | Does return routing, NAT, and ACL policy work for the **LAN subnet**? |
+| **Repeat count** | `ping 10.100.5.20 repeat 100` | Is there intermittent 2% packet loss hidden by 5 probes? |
+| **Datagram size + DF bit** | `ping 10.100.5.20 size 1500 df-bit` | What is the exact **Path MTU** without router fragmentation? |
+| **Sweep range** | Interactive `Sweep range of sizes: y` | Pinpoints the exact byte threshold where a GRE/IPsec tunnel drops frames |
+
+## How `traceroute` maps each hop using IP TTL
+
+`traceroute` (IOS/Linux/macOS; `tracert` on Windows) sends three probes with **`TTL = 1`**, then `TTL = 2`, `TTL = 3`, and so on:
+- Each router decrements TTL by 1. The router reducing TTL to **`0`** drops the packet and returns **ICMP Time Exceeded**, revealing its IP address and round-trip latency.
+- **Protocol difference**: Cisco IOS and Linux send **UDP probes** to high ports (`33434+`), so the final destination answers with **ICMP Port Unreachable**; Windows `tracert` sends **ICMP Echo Requests**, so the destination answers with **ICMP Echo Reply**.
+
+| `traceroute` clue | Operational meaning |
+|---|---|
+| `* * *` on hop 2, replies resume on hop 3 | Hop 2 filters ICMP Time Exceeded; **NOT** a broken link |
+| Same pair of router IPs alternating repeatedly | **Layer 3 routing loop** |
+| Stops at hop 3 with `H` or `N` unreachable code | Hop 3 actively rejected the packet (no route or ACL block) |
+| Latency jumps permanently from 12 ms to 140 ms at hop 4 | WAN congestion or long-haul geographic link starting at hop 4 |
+
+## Diagnosing both branch incidents from `BR1`
+
+### 1. Proving the missing HQ return route
+
+```text
 BR1# ping 10.100.5.20
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 10.100.5.20, timeout is 2 seconds:
-!!!!!
-Success rate is 100 percent (5/5), round-trip min/avg/max = 21/24/31 ms
-```
+!!!!!  Success rate is 100 percent (5/5)
 
-Now test as the users' network, with the source address of the LAN interface:
-
-```
-BR1# ping
-Protocol [ip]:
-Target IP address: 10.100.5.20
-Repeat count [5]: 10
-Datagram size [100]:
-Timeout in seconds [2]:
-Extended commands [n]: y
-Source address or interface: 192.168.40.1
-Type of service [0]:
-Set DF bit in IP header? [no]:
-Validate reply data? [no]:
-Data pattern [0xABCD]:
-Loose, Strict, Record, Timestamp, Verbose[none]:
-Sweep range of sizes [n]:
-Sending 10, 100-byte ICMP Echos to 10.100.5.20, timeout is 2 seconds:
+BR1# ping 10.100.5.20 source 192.168.40.1 repeat 10
 Packet sent with a source address of 192.168.40.1
-..........
-Success rate is 0 percent (0/10)
-```
+..........  Success rate is 0 percent (0/10)
 
-The router interface address works and the LAN source fails. The destination has no route back to 192.168.40.0/24, probably because a route at headquarters was removed in the change. A one-line form does the same test: `ping 10.100.5.20 source 192.168.40.1 repeat 10`.
-
-Trace the path from the LAN source:
-
-```
 BR1# traceroute 10.100.5.20 source 192.168.40.1
-Type escape sequence to abort.
-Tracing the route to 10.100.5.20
-VRF info: (vrf in name/id, vrf out name/id)
   1 172.16.0.2 12 msec 11 msec 12 msec
   2 172.16.0.6 19 msec 19 msec 20 msec
   3 10.100.0.1 22 msec 22 msec 21 msec
   4  *  *  *
-  5  *  *  *
 ```
 
-The trace goes through three hops and then stops. Hop 3 (10.100.0.1) is the last router that answers. Its routing table is the next place to look:
+Hop 3 (`HQ-R1` `10.100.0.1`) is the last router answering. Checking `HQ-R1# show ip route 192.168.40.0` immediately returns `% Network not in table`, confirming the missing return route to the branch LAN.
 
-```
-HQ-R1# show ip route 192.168.40.0
-% Network not in table
-```
+### 2. Exposing a GRE/IPsec tunnel MTU blackhole
 
-Adding the route (or fixing the redistribution) restores the return path.
-
-### Finding an MTU problem
-
-Small pings pass, and file transfers hang. Test with the DF bit and a large size:
-
-```
+```text
 BR1# ping 10.100.5.20 size 1500 df-bit
-Sending 5, 1500-byte ICMP Echos to 10.100.5.20, timeout is 2 seconds:
 Packet sent with the DF bit set
 MMMMM
 Success rate is 0 percent (0/5)
 ```
 
-The `M` means a router needs to fragment but the DF bit forbids it. Reduce the size until the ping passes: 1400 may succeed and 1450 fail. A tunnel (GRE or IPsec) with a lower MTU is the usual cause. Fix by lowering the tunnel MTU or by clamping TCP MSS with `ip tcp adjust-mss`.
+Receiving `M` proves a router along the path needs to fragment the 1500-byte frame over a lower-MTU tunnel (e.g., 1400 bytes) yet cannot because the **Don't Fragment (DF)** bit is set. Lowering the test size until probes succeed (for example `1400` succeeds, `1420` returns `M`) measures the exact Path MTU, which you remediate with tunnel `ip mtu 1400` and **`ip tcp adjust-mss 1360`**.
 
-## Common pitfalls
+:::predict Diagnose before checking: why does `traceroute` show `* * *` at hop 2 yet reach hop 5 cleanly in 24 ms?
+Hop 2 is typically a security firewall or hardened core router configured **not to generate ICMP Time Exceeded** messages (or rate-limiting them). Because hops 3, 4, and 5 all respond normally with low latency, **hop 2 is forwarding user traffic cleanly** and is not dropping packets.
+:::
 
-- **Pinging only from the router.** The source address of the router may take a different return path from the users.
-- **Concluding that a silent hop is broken.** Many routers do not answer Time Exceeded. Look at later hops.
-- **Treating ICMP blocked as host down.** Firewalls often block ping on purpose. Test the real port.
-- **Testing MTU without the DF bit.** Fragmentation hides the problem.
-- **Leaving long extended pings running.** Press the escape sequence (Ctrl+Shift+6 then X) to stop.
-- **Forgetting that traceroute shows the forward path only.** The return path can differ.
+:::warning Common `ping` and `traceroute` pitfalls on CCNA 200-301 v2.0
+- **Testing only with plain `ping` from a router**: defaults to the router's egress WAN IP and hides missing return routes or ACL blocks affecting the user LAN subnet.
+- **Testing Path MTU without `df-bit`**: routers silently fragment large pings, hiding the exact MTU mismatch that stalls real TCP sessions (which set DF by default).
+- **Declaring a router dead because it prints `* * *` mid-traceroute**: inspect whether later hops still answer before suspecting packet loss.
+- **Assuming failed `ping` proves the server is offline**: host firewalls frequently drop ICMP Echo while permitting TCP 443/22.
+- **Forgetting IOS abort shortcut**: press **Ctrl+Shift+6** (`^^`) to cancel a hung DNS lookup or long `traceroute`.
+:::
 
-## Exam focus
-
-- Interpret ping symbols and traceroute output and say where the path fails.
-- Use extended ping to test with a given source address, size and DF bit.
-- Explain how TTL and ICMP Time Exceeded make traceroute work.
-- Pick ping or traceroute for the question: is it reachable, or where does it stop.
-
-## Summary
-
-- `!` is a reply, `.` is a timeout, `U` is unreachable, `M` means it could not fragment.
-- Extended ping changes the source, size, count and DF bit.
-- A ping that works from one source and fails from another points at routing or an access list.
-- Traceroute increments TTL and reads ICMP Time Exceeded messages.
-- Large pings with the DF bit find MTU faults.
+:::exam-lens CCNA 200-301 v2.0 objective 2.4 `ping` & `traceroute` checklist
+- Interpret IOS ping reply characters (reply, `.` timeout, `U` unreachable, `M` could not fragment, `&` TTL exceeded) and explain what a passing ping does and does not prove.
+- Construct extended ping tests overriding `source`, `repeat`, `size`, and `df-bit` to isolate missing return routes, ACL filters, and tunnel MTU blackholes (`ip tcp adjust-mss`).
+- Explain TTL-increment `traceroute` mechanics (ICMP Time Exceeded per hop; UDP probes on IOS vs ICMP probes on Windows) and diagnose loops vs filtered hops.
+:::

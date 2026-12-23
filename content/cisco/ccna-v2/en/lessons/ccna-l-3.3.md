@@ -25,33 +25,23 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Backbone Rollout Ticket: Missing Branch4 Neighbor and Non-Deterministic DR Election
+Three branch routers share an Ethernet VLAN with `HQ` in OSPF Area 0 (dual-stack OSPFv2 + OSPFv3), while `Branch2` and `Branch3` also share a direct point-to-point Ethernet link. After rollout, `Branch4` never appears in `HQ`'s OSPF neighbor table, and `Branch3` accidentally won Designated Router (DR) instead of `HQ`. Troubleshooting OSPF means verifying the exact Hello match criteria, Router ID precedence, DR/BDR non-preemption, and point-to-point network types.
+:::
 
-Three branch routers share an Ethernet segment with the HQ router, and two of the branches also have a direct Ethernet link to each other. The network must run OSPF in area 0 for IPv4 and IPv6. After the first configuration change, one branch never becomes a neighbor of HQ, and the team lead wants HQ to be the designated router on the shared segment every time. The change ticket asks you to find the adjacency fault, set the DR behavior, make the branch-to-branch link efficient, and leave verification output in the ticket.
+## Enabling single-area OSPFv2 (IPv4) and OSPFv3 (IPv6)
 
-## What you need to know
-
-### Why OSPF
-
-OSPF is a link-state routing protocol. Each router learns the topology of its area from link-state advertisements, builds the same map, and runs the shortest path first (SPF) algorithm to find the lowest-cost path to every network. In a single-area design all routers are in area 0, the backbone. OSPFv2 carries IPv4; OSPFv3 carries IPv6 and works the same way for the topics in this lesson.
-
-### Enabling OSPFv2
-
-The interface method is clear and precise:
+OSPF is a **link-state** IGP (AD `110`): every router in Area 0 builds an identical Link-State Database (LSDB) from LSAs and runs Dijkstra's SPF algorithm to pick lowest-cost routes (`Cost = Reference BW / Interface BW`, default Reference BW `100 Mbps`, adjustable globally with `auto-cost reference-bandwidth`).
 
 ```text
+! OSPFv2 (interface method - crisp and exact; process ID 1 is locally significant)
 router ospf 1
  router-id 1.1.1.1
  passive-interface GigabitEthernet0/0/2
 interface GigabitEthernet0/0/0
  ip ospf 1 area 0
-```
 
-The older method uses `network` statements under the process, with a wildcard mask: `network 10.0.0.0 0.0.0.255 area 0` enables OSPF on every interface whose address falls in that range. The process ID (here 1) is local to the router and does not need to match between neighbors.
-
-### Enabling OSPFv3 for IPv6
-
-```text
+! OSPFv3 (IPv6 - runs over FE80:: link-local; STILL requires a 32-bit IPv4-style router-id)
 ipv6 unicast-routing
 ipv6 router ospf 1
  router-id 1.1.1.1
@@ -59,128 +49,95 @@ interface GigabitEthernet0/0/0
  ipv6 ospf 1 area 0
 ```
 
-OSPFv3 runs over the interfaces' link-local addresses. It still uses a 32-bit router ID written like an IPv4 address. On a router with no IPv4 addresses you must set the router ID by hand, or the process does not start.
+You can also enable OSPFv2 with `network 10.0.0.0 0.0.0.255 area 0` (wildcard mask) under `router ospf 1`. Marking a LAN interface **`passive-interface`** suppresses OSPF Hellos (preventing rogue adjacencies) while **still advertising that subnet** into OSPF.
 
-### Router ID
+### Router ID selection precedence (evaluated at process startup)
 
-Each router needs a unique 32-bit router ID. IOS chooses it in this order:
+1. Explicit **`router-id A.B.C.D`** command (recommended; requires `clear ip ospf process` or reload if changed later).
+2. Highest IPv4 address on an **up loopback** interface.
+3. Highest IPv4 address on an **up physical** interface.
+(On an **IPv6-only** router with no IPv4 interfaces, OSPFv3 **will not start** until you manually configure `router-id`.)
 
-1. The `router-id` command.
-2. The highest IPv4 address on an up loopback interface.
-3. The highest IPv4 address on an up physical interface.
+## Adjacency match criteria, states, and DR/BDR election
 
-The ID is chosen when the process starts. A new `router-id` takes effect after `clear ip ospf process` or a reload. Duplicate router IDs cause adjacency and database problems.
+OSPF routers exchange Hellos every **10 s** (Dead interval **40 s**) on broadcast and point-to-point links to multicast `224.0.0.5` (`FF02::5` in OSPFv3; DR/BDR listen on `224.0.0.6` / `FF02::6`):
 
-### Hellos and what must match
+| Parameter | Must match? | Failure symptom if mismatched |
+|---|---|---|
+| **Area ID** | **Yes** | Hellos dropped; neighbor never appears |
+| **Subnet & Mask** (OSPFv2) | **Yes** | Neighbor never appears (e.g., `/24` vs `/25`) |
+| **Hello & Dead timers** | **Yes** | Neighbor never appears |
+| **Authentication type & key** | **Yes** | Neighbor never appears |
+| **Stub area flags** | **Yes** | Neighbor never appears |
+| **Interface MTU** | **Yes** (unless ignored) | Neighbor stuck cycling in **`EXSTART` / `EXCHANGE`** |
+| **Router ID** | Must be **UNIQUE** | Duplicate RIDs corrupt adjacencies and LSDB |
+| **Process ID** | **No** (local only) | Adjacency forms fine (`ospf 1` <-> `ospf 99`) |
 
-OSPF routers discover neighbors with hello packets, sent every 10 seconds by default on broadcast and point-to-point networks, with a dead interval of 40 seconds. Two routers become neighbors only if these match on the link:
+Neighbor state progression: `Down -> Init -> 2-Way -> ExStart -> Exchange -> Loading -> FULL`. On a multi-access **Broadcast** Ethernet segment, routers elect a **DR** and **BDR** using:
+1. **Highest interface OSPF priority** (default `1`; **`ip ospf priority 0`** means **never** become DR or BDR).
+2. **Highest Router ID** as tie-breaker.
+- **No preemption**: adding a router with `priority 255` later does **not** overthrow an existing DR until the DR fails or OSPF resets on the segment.
+- **DROTHER to DROTHER**: stays cleanly in **`2WAY/DROTHER`** (completely normal; full LSDB sync happens only with DR and BDR).
+- **Point-to-point Ethernet (`ip ospf network point-to-point`)**: skips the 40-second Wait timer and DR/BDR election on two-router Ethernet links, speeding up convergence cleanly.
 
-| Must match | Why |
-|---|---|
-| Area ID | Both ends must be in the same area |
-| Subnet and mask | Both interfaces must be on the same IP subnet |
-| Hello and dead timers | Mismatched timers stop the adjacency |
-| Authentication settings | If used, type and key must match |
-| Stub area flags | Area type must agree |
-| MTU | A mismatch lets the adjacency start but stops it in ExStart or Exchange |
+## Interactive Cisco IOS XE CLI console: diagnose missing `Branch4` and verify DR/P2P on `HQ#`
 
-Router IDs must be **different**. A **passive interface** sends no hellos, so no neighbor forms on it, but its network is still advertised.
+Inspect OSPFv2/OSPFv3 adjacencies and interface roles on `HQ#`:
 
-### Neighbor states
-
-Down, Init, 2-Way, ExStart, Exchange, Loading, **Full**. Full means the databases are synchronized. 2-Way between two DROthers on a broadcast segment is normal. A neighbor stuck in ExStart or Exchange often points to an MTU mismatch.
-
-### Network types
-
-| Type | Default on | DR/BDR | Typical use |
-|---|---|---|---|
-| **Broadcast** | Ethernet | Elected | Shared segments with several routers |
-| **Point-to-point** | Serial links, or set by command | None | Links with exactly two routers |
-
-On an Ethernet link that only ever has two routers, `ip ospf network point-to-point` removes the DR election and speeds up adjacency.
-
-### DR and BDR election
-
-On a broadcast segment, routers elect a **designated router (DR)** and a **backup designated router (BDR)**. Other routers are DROthers: Full with the DR and BDR, 2-Way with each other. The election uses:
-
-1. Highest interface **OSPF priority** (default 1; priority 0 means never DR or BDR).
-2. Highest router ID as the tie-breaker.
-
-The election is **not preemptive**. A router with a higher priority that joins later does not take over until the DR fails or OSPF is restarted on the segment.
-
-### Cost
-
-OSPF cost per interface is the reference bandwidth divided by interface bandwidth, 100 Mbps by default. Set it directly with `ip ospf cost`, or raise the reference on every router with `auto-cost reference-bandwidth` so faster links get lower costs.
-
-## How it works in practice
-
-You check neighbors on HQ:
-
-```text
-HQ# show ip ospf neighbor
-Neighbor ID     Pri   State           Dead Time   Address         Interface
-2.2.2.2           1   FULL/DROTHER    00:00:35    10.0.0.2        Gi0/0/0
-3.3.3.3           1   FULL/BDR        00:00:31    10.0.0.3        Gi0/0/0
+```oca-lab
+{
+  "id": "ccna-l-3-3-ospf-cli",
+  "type": "terminal",
+  "title": "Verify OSPF Neighbors, DR/BDR Election, and Interface Parameters on HQ",
+  "prompt": "HQ#",
+  "welcome": "Cisco IOS XE 17.9 Router HQ (lab console)\nArea 0 broadcast segment on Gi0/0/0 (10.0.0.1/24); P2P link on Gi0/0/1.\nTry real IOS XE commands: show ip ospf neighbor, show ip ospf interface brief, show ip ospf interface Gi0/0/0, show ipv6 ospf neighbor",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip ospf neighbor": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           0   FULL/DROTHER    00:00:35    10.0.0.2        GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:31    10.0.0.3        GigabitEthernet0/0/0\n4.4.4.4           0   FULL/DROTHER    00:00:38    10.0.0.4        GigabitEthernet0/0/0",
+    "show ip ospf interface brief": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nLo0          1     0               1.1.1.1/32         1     LOOP  0/0\nGi0/0/0      1     0               10.0.0.1/24        1     DR    3/3\nGi0/0/1      1     0               10.1.12.1/30       1     P2P   1/1",
+    "show ip ospf int brief": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nLo0          1     0               1.1.1.1/32         1     LOOP  0/0\nGi0/0/0      1     0               10.0.0.1/24        1     DR    3/3\nGi0/0/1      1     0               10.1.12.1/30       1     P2P   1/1",
+    "show ip ospf interface Gi0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ip ospf interface GigabitEthernet0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ipv6 ospf neighbor": "OSPFv3 Router with ID (1.1.1.1) (Process ID 1)\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\n2.2.2.2           0   FULL/DROTHER    00:00:34    4               GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:37    4               GigabitEthernet0/0/0"
+  },
+  "tasks": [
+    {
+      "prompt": "Check active OSPFv2 adjacencies and states with show ip ospf neighbor",
+      "accept": ["^show\\s+ip\\s+ospf\\s+neighbor$"],
+      "hint": "Run: show ip ospf neighbor",
+      "success": "Verified all three branches (2.2.2.2, 3.3.3.3, 4.4.4.4) are FULL/DROTHER with Pri 0 after fixing Branch4's /25 mask mismatch."
+    },
+    {
+      "prompt": "Confirm HQ's interface states (DR on Gi0/0/0, P2P on Gi0/0/1) with show ip ospf interface brief",
+      "accept": ["^show\\s+ip\\s+ospf\\s+int(erface)?\\s+brief$"],
+      "hint": "Run: show ip ospf interface brief",
+      "success": "Confirmed Gi0/0/0 is State DR (3/3 Full neighbors) and Gi0/0/1 runs Network Type P2P with no DR overhead."
+    },
+    {
+      "prompt": "Verify Hello/Dead timers (10/40), Area 0, and Priority 255 on Gi0/0/0 with show ip ospf interface Gi0/0/0",
+      "accept": ["^show\\s+ip\\s+ospf\\s+int(erface)?\\s+(GigabitEthernet|Gi)0/0/0$"],
+      "hint": "Run: show ip ospf interface Gi0/0/0",
+      "success": "Confirmed Hello 10, Dead 40, Area 0, Subnet /24, Priority 255, and State DR."
+    }
+  ]
+}
 ```
 
-Branch 4 (10.0.0.4) is missing. On Branch 4:
+:::predict Diagnose before checking: why is an OSPF neighbor stuck permanently in `EXSTART/BDR`?
+Two Ethernet-connected routers have matching Area 0, matching `/30` subnet, matching 10/40 timers, and unique Router IDs, yet `show ip ospf neighbor` never progresses past `EXSTART`.
+The two interfaces have an **IP MTU mismatch** (for example `1500` on one router and `1400` or `9000` on the other). Hello packets are tiny and pass (`2-Way`), yet Database Description (DBD) packets compare MTU values during **`ExStart`/`Exchange`** and stall until the MTUs match.
+:::
 
-```text
-Branch4# show ip ospf interface GigabitEthernet0/0/0
-  Internet Address 10.0.0.4/25, Area 0
-  Timer intervals configured, Hello 10, Dead 40
-```
+:::warning Common OSPF configuration and troubleshooting pitfalls
+- **Expecting a newly configured `ip ospf priority 255` to seize DR immediately**: DR/BDR election is **non-preemptive**; run `clear ip ospf process` during a maintenance window to trigger a fresh election.
+- **Panicking over `2WAY/DROTHER` in `show ip ospf neighbor`**: two DROTHER routers on the same broadcast VLAN intentionally stay in `2-Way` with each other while forming `FULL` with DR and BDR.
+- **Configuring `passive-interface` on a router-to-router link**: stops OSPF Hellos and tears down the neighbor adjacency immediately.
+- **Thinking OSPF process IDs (`router ospf 1` vs `router ospf 50`) must match between neighbors**: process ID is strictly local to each router.
+- **Forgetting a manual `router-id` on an IPv6-only OSPFv3 router**: OSPFv3 refuses to start without a 32-bit router ID.
+:::
 
-The segment is 10.0.0.0/24 everywhere else, but Branch 4 has a /25 mask. The subnets do not match, so hellos are ignored.
-
-### The changes
-
-```text
-Branch4(config)# interface GigabitEthernet0/0/0
-Branch4(config-if)# ip address 10.0.0.4 255.255.255.0
-HQ(config)# interface GigabitEthernet0/0/0
-HQ(config-if)# ip ospf priority 255
-Branch2(config)# interface GigabitEthernet0/0/0
-Branch2(config-if)# ip ospf priority 0
-Branch2(config)# interface GigabitEthernet0/0/1
-Branch2(config-if)# ip ospf network point-to-point
-Branch3(config)# interface GigabitEthernet0/0/1
-Branch3(config-if)# ip ospf network point-to-point
-```
-
-Branch 3 and Branch 4 also get priority 0 on the shared segment. Because the election does not preempt, the team clears the OSPF process on the segment routers inside the change window so HQ becomes DR.
-
-### Verification for the ticket
-
-```text
-show ip ospf neighbor
-show ip ospf interface brief
-show ipv6 ospf neighbor
-show ip route ospf
-```
-
-`show ip ospf interface brief` shows the state column as DR on HQ's segment interface and P2P on the branch-to-branch link. `show ipv6 ospf neighbor` shows the same neighbors for OSPFv3, identified by router ID.
-
-## Common pitfalls
-
-- **Mismatched masks or timers.** The neighbor never appears; compare `show ip ospf interface` on both ends.
-- **Duplicate router IDs**, often after cloning a configuration.
-- **Expecting a new DR to take over at once.** The election is not preemptive.
-- **Passive interface on a link that needs a neighbor.** No hellos are sent there.
-- **OSPFv3 on an IPv6-only router without a router ID.** The process cannot start.
-
-## Exam focus
-
-- Configure single-area OSPFv2 and OSPFv3 with interface commands or network statements.
-- List what must match for an adjacency and recognize symptoms of mismatches.
-- Explain router ID selection and DR/BDR election, including priority 0 and no preemption.
-- Choose between broadcast and point-to-point network types.
-- Verify OSPF with neighbor, interface and route commands.
-
-## Summary
-
-- OSPF builds a map of the area and picks lowest-cost paths with SPF.
-- Neighbors need matching area, subnet, timers, authentication and MTU, and unique router IDs.
-- Router ID: configured value, then highest loopback, then highest interface address.
-- On broadcast segments the highest priority, then highest router ID, becomes DR, without preemption.
-- Point-to-point network type skips the DR election on two-router links.
+:::exam-lens CCNA 200-301 v2.0 objective 3.3 OSPF checklist
+- Configure single-area OSPFv2 (interface `ip ospf <pid> area 0` or `network ... wildcard`) and OSPFv3 (`ipv6 ospf <pid> area 0`), `passive-interface`, and `ip ospf network point-to-point`.
+- Apply Router ID precedence (`router-id` > highest up loopback > highest up physical) and DR/BDR election rules (highest priority, `0` = never, highest RID, **non-preemptive**).
+- Diagnose adjacency failures from mismatched area, mask, Hello/Dead timers, authentication, duplicate RIDs, and MTU mismatch (`EXSTART`/`EXCHANGE`) via `show ip ospf neighbor`, `show ip ospf interface [brief]`, and `show ipv6 ospf neighbor`.
+:::

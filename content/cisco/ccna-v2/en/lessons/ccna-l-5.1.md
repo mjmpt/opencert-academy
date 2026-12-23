@@ -25,109 +25,75 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief NOC Triage Review: Evaluating an AI Agent's Proposal to Bounce a Live Branch WAN Link
+At 09:40 a branch WAN packet-loss alert triggers a pilot AI operations agent. Within two minutes it polls router interface counters, checks the change calendar, queries the carrier portal, and posts a diagnosis: "Rising CRC errors on `Gi0/0/0` since 08:55; likely physical fault. Recommended action: `shutdown` / `no shutdown` the interface and open a carrier ticket." Before executing anything, the CCNA engineer on shift must audit both the agent's evidence and the operational risk of its proposed action.
+:::
 
-A managed service provider pilots an AI agent in its network operations center. At 09:40 an alert fires for packet loss on a branch WAN link. Within two minutes the agent has pulled interface counters from the branch router, compared them with yesterday's baseline, checked the change calendar and the carrier's status page, and posted a summary in the ticket: "CRC errors rising on Gi0/0/0 since 08:55. No changes scheduled. Carrier reports no incident. Likely physical layer fault. Proposed action: shut and re-enable the interface, then open a carrier ticket." The NOC lead asks the CCNA engineer on shift to evaluate the recommendation before anyone acts.
+## Generative AI chatbot vs Agentic AI system
 
-## What you need to know
+CCNA v2.0 tests the architectural shift from passive chat assistants to autonomous, tool-calling **agentic AI** workflows:
 
-### From chatbot to agent
-
-| | Generative AI assistant | Agentic AI system |
+| Dimension | Generative AI Assistant (Chatbot) | Agentic AI System (Network Agent) |
 |---|---|---|
-| Starts from | A question you type | A goal or a trigger, such as an alert |
-| Works with | What you paste into the conversation | Tools it can call: device APIs, monitoring, ticketing, documentation |
-| Steps | Answers once | Plans steps, acts, observes results, decides the next step |
-| Output | Text for a person to use | Findings, recommendations, and sometimes actions |
+| **Initiation** | Waits for a human prompt | Triggered by a **goal, alert, or webhook** |
+| **Data reach** | Limited to text pasted into chat | Calls **external tools/APIs** (RESTCONF/NETCONF, monitoring, ticketing, CMDB, carrier portals) |
+| **Execution loop** | Single-turn answer | Multi-step **plan -> call tool -> observe -> decide next step** loop (or multi-agent **orchestration**) |
+| **Output** | Advisory prose | Correlated evidence, tickets, remediation drafts, or gated actions |
 
-An **agent** combines a language model with **tools** and a loop: plan, call a tool, read the result, repeat until the goal is met or it needs a person. Some agents only recommend. Others are allowed to act. Several agents can also work together, for example one that collects data and one that checks compliance, which is called orchestration.
+### High-value NOC tasks suited for AI agents
 
-The CCNA v2.0 exam expects you to understand this role and to evaluate output and recommendations from agentic AI and network assistants.
+- **Alert triage & correlation**: pulls counters, syslog, recent config diffs, and change windows into a single shift brief within seconds.
+- **Read-only multi-device diagnostics**: compares interface errors, OSPF neighbors, or BGP peers across dozens of routers against historical baselines.
+- **Documentation & drift auditing**: flags switches drifting from golden VLAN, NTP, or AAA templates.
+- **Change preparation**: drafts pre-checks, configuration diffs, post-checks, and rollback commands for human sign-off.
 
-### Where agents help network operations
+## Six-point rubric for evaluating any AI agent recommendation
 
-- **Triage**: correlate alerts, logs and recent changes into one incident summary, so the engineer starts with context.
-- **Troubleshooting**: run read-only commands across many devices quickly and compare them with baselines.
-- **Documentation**: summarize topology, neighbors and configuration differences.
-- **Change preparation**: draft configuration changes with pre-checks, post-checks and rollback for human review.
-- **Compliance**: check configurations against standards and report drift.
-- **Reporting**: write shift handovers and incident timelines from tickets and logs.
+Language models can **hallucinate** non-existent IOS XE syntax, reason cleanly over stale/incomplete telemetry, or pair a valid root cause with a destructive fix. Audit every recommendation against six checks before acting:
 
-### Why human review stays essential
-
-Language models can produce confident answers that are wrong. In networking this shows up as **hallucinated** commands or features that do not exist on a platform, wrong assumptions about topology, or a correct diagnosis with a risky fix. Agents also act on the data they can reach. If a tool returns stale or partial data, the conclusion can be wrong even if the reasoning is sound.
-
-### How to evaluate an agent's recommendation
-
-| Check | Question to ask |
+| Verification Check | Concrete Question to Ask |
 |---|---|
-| **Evidence** | Does it cite the outputs it used, and do they really show what it claims? |
-| **Completeness** | Did it look at both ends of the link, and at logs as well as counters? |
-| **Scope** | Does the action affect only the problem, or more, such as a global command? |
-| **Risk and rollback** | What could go wrong, and how do we undo it? Is it inside a change window? |
-| **Accuracy** | Is every command valid on this platform and release? |
-| **Policy** | Does the action need approval under the change process? |
+| **1. Evidence** | Does raw device output (`show interfaces`, `show logging`) actually confirm every claim? |
+| **2. Completeness** | Did the agent inspect **both ends** of the link (local router + far-end CPE/switch)? |
+| **3. Blast-radius scope** | Is the fix localized to one interface, or does it issue a risky global/process reset? |
+| **4. Risk & rollback** | Does the proposed step cause an immediate outage, and is a tested rollback ready inside a change window? |
+| **5. Platform accuracy** | Is every suggested CLI command valid on this exact **IOS XE version and hardware model**? |
+| **6. Change policy** | Does production policy require a human-approved CAB / change ticket? |
 
-### Controls for safe agents
+### Applying the rubric to the 09:40 WAN recommendation
 
-- **Least privilege**: give agents read-only accounts by default. Write access requires a human approval step.
-- **Guardrails**: allowed command lists, no changes on critical devices without a ticket, rate limits on actions.
-- **Logging and audit**: record every tool call, input and result, so actions can be reviewed.
-- **Data handling**: do not send secrets such as keys, passwords or SNMP communities to external AI services without approval.
-- **Risk management**: frameworks such as the NIST AI Risk Management Framework help an organization decide where AI is acceptable and how to monitor it.
+| Agent Claim / Proposal | Engineer Verification | Verdict |
+|---|---|---|
+| `4,812 CRC` errors rising since 08:55 on `Gi0/0/0` | Verified live via `show interfaces Gi0/0/0` (`Full-duplex, 1000Mb/s, 4812 CRC`) | **Confirmed** |
+| No scheduled changes; carrier status clean | Verified against change calendar & portal | **Confirmed** |
+| Likely Layer 1 physical fault | Agent **did not check far-end CPE counters** | **Incomplete (verify far end)** |
+| **Proposed: `shutdown` / `no shutdown` `Gi0/0/0`** | Drops 100% of live branch traffic immediately and **cannot clean a dirty fiber optic or fix a damaged cable** | **REJECTED** |
+| Proposed: open carrier ticket | Low risk, proper next escalation step + schedule window to clean/reseat SFP & clear counters | **APPROVED** |
 
-### Levels of autonomy
+## Production guardrails and graduated autonomy levels
 
-It helps to describe an agent by how much it may do on its own. At the lowest level it only observes and summarizes. Next it recommends actions that a person carries out. Then it can carry out actions after a person approves each one. At the highest level it acts on its own within narrow, pre-approved limits, such as opening a ticket or collecting extra logs. Most network teams keep agents at the first two levels for production devices and move up one level at a time, only for low-risk actions with a tested rollback.
+Following governance principles such as the **NIST AI Risk Management Framework (AI RMF)**, safe network teams enforce five technical controls:
+1. **Least privilege (read-only default)**: bind agents to read-only RBAC/TACACS+ credentials; require **human-in-the-loop approval** for any write operation.
+2. **Hard guardrails**: command allowlists, mandatory ticket IDs for production writes, rate limits, and hard blocks on core/routing-process resets.
+3. **Immutable tool-call audit logging**: record every API/CLI call, prompt, input payload, and output for incident forensics.
+4. **Data-classification boundaries**: never send secrets (enable secrets, TACACS+ keys, SNMP strings, private keys) to unapproved external AI endpoints.
+5. **Graduated autonomy ladder**: start at Level 1 (*observe & summarize*) -> Level 2 (*recommend actions for humans*) -> Level 3 (*execute after explicit human approval*) -> Level 4 (*autonomous only for narrow, low-risk, reversible actions like opening tickets or collecting extra logs*).
 
-## How it works in practice
+:::predict Evaluate this agent action before approving:
+An AI agent detects an OSPF neighbor flap on `CORE-R1` and recommends running `clear ip ospf process` immediately at 10:30 AM to "reset adjacency state cleanly."
+**Reject immediately.** `clear ip ospf process` tears down **every OSPF neighbor across the entire router** (massive blast radius during business hours) without first checking single-interface root causes (`show ip ospf interface`, MTU mismatch, physical CRC errors, or timer mismatch).
+:::
 
-The engineer reviews the agent's summary against the evidence.
+:::warning Common Agentic AI operational pitfalls on CCNA 200-301 v2.0
+- **Treating fluent AI prose as verified truth**: always cross-check cited metrics directly on the router/switch CLI.
+- **Granting write/config privileges to a brand-new pilot agent**: start strictly read-only with human-in-the-loop approval gates.
+- **Overlooking incomplete tool visibility**: an agent that only queries one end of a link can miss a far-end duplex/optic fault.
+- **Executing hallucinated IOS commands without platform validation**: verify exact syntax against platform docs or a lab before production cutover.
+- **Sending unsanitized running-configs with secrets to external AI services**: violates confidentiality and data-classification policy.
+:::
 
-```text
-Agent claim                          Engineer check                         Result
-CRC errors rising since 08:55        show interfaces Gi0/0/0 on the branch   Confirmed: CRC 4,812, input errors rising
-No changes scheduled                 Change calendar                         Confirmed
-Carrier reports no incident          Carrier portal                          Confirmed
-Likely physical layer fault          Far-end counters (carrier CPE)          Not checked by the agent
-Shut and re-enable the interface     Risk review                             Drops all branch traffic; no evidence it helps
-```
-
-### The engineer's decision
-
-```text
-Branch# show interfaces GigabitEthernet0/0/0 | include CRC|errors|duplex
-  Full-duplex, 1000Mb/s, media type is SFP
-     4812 input errors, 4812 CRC, 0 frame, 0 overrun, 0 ignored
-Branch# show logging | include Gi0/0/0
-```
-
-The counters support a physical problem. The proposed shut and re-enable would cause a short outage and does not fix a dirty optic or a damaged cable. The engineer rejects that step, accepts the carrier ticket, and adds a better action: ask the branch contact to reseat and clean the fiber connector in an agreed window, then clear the counters and watch them.
-
-### Feeding back
-
-The engineer records the review in the ticket and flags to the platform team that the agent should also query the far-end device before concluding a physical fault. Over time, these reviews tune the agent's playbooks. The agent keeps its read-only role until the team has reviewed enough of its recommendations to trust a narrow set of automatic actions.
-
-## Common pitfalls
-
-- **Treating an agent's summary as proof.** Check the evidence it cites.
-- **Giving agents write access on day one.** Start read-only with human approval for changes.
-- **Accepting commands without checking the platform.** Hallucinated or wrong-release syntax is a real risk.
-- **Sending full configurations with secrets to an external AI service.**
-- **Skipping logging.** Without a record of tool calls, nobody can audit what the agent did.
-
-## Exam focus
-
-- Describe what makes an AI system agentic: goals, tools, planning and actions.
-- Identify network operations tasks where agents help.
-- Evaluate an agent's recommendation for evidence, scope, risk and accuracy.
-- Recommend controls: least privilege, human approval, guardrails, logging and data handling.
-- Recognize hallucination as a reason to verify AI output.
-
-## Summary
-
-- An agent plans, calls tools, observes results and works toward a goal; a chatbot only answers.
-- Agents speed up triage, troubleshooting, documentation, change preparation and compliance checks.
-- Every recommendation needs checking against device output, scope, risk and platform syntax.
-- Read-only access, human approval and full logging keep agents safe.
-- Sensitive data stays out of AI services unless policy allows it.
+:::exam-lens CCNA 200-301 v2.0 objective 5.1 Agentic AI checklist
+- Contrast passive generative chatbots against tool-using, goal-driven **Agentic AI** systems and multi-agent orchestration.
+- Identify high-value NOC agent use cases (alert triage, read-only baseline diagnostics, drift detection, change/rollback drafting).
+- Evaluate agent recommendations systematically for evidence, completeness, blast radius, risk/rollback, platform accuracy, and change policy, and apply least-privilege, approval, logging, data-handling, and NIST AI RMF controls.
+:::
