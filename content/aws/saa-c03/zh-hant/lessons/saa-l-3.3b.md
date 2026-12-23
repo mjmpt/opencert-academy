@@ -14,7 +14,7 @@ summary: "透過僅供讀取複本、ElastiCache 與 DAX、RDS Proxy、儲存調
 
 ### 判讀效能症狀
 
-選擇工具之前必須先找出瓶頸所在。CloudWatch 與 Performance Insights 會顯示 CPU、記憶體、IOPS、延遲、連線數、等待事件與熱門 SQL。如果 CPU 偏高是因為重複執行相同的讀取，快取可以提供協助。如果讀取量大但查詢各不相同，複本會有所幫助。如果連線數是問題所在，Proxy 可以解決。如果是由單一慢速查詢主導，先建立索引或改寫查詢最有效。垂直擴展執行個體（升級至較大的類別）是最簡單的垂直方案，但存在上限。
+選擇工具之前必須先找出瓶頸所在。CloudWatch 與 Database Insights 會顯示 CPU、記憶體、IOPS、延遲、連線數、等待事件與熱門 SQL。如果 CPU 偏高是因為重複執行相同的讀取，快取可以提供協助。如果讀取量大但查詢各不相同，複本會有所幫助。如果連線數是問題所在，Proxy 可以解決。如果是由單一慢速查詢主導，先建立索引或改寫查詢最有效。垂直擴展執行個體（升級至較大的類別）是最簡單的垂直方案，但存在上限。
 
 ### 僅供讀取複本
 
@@ -42,7 +42,7 @@ summary: "透過僅供讀取複本、ElastiCache 與 DAX、RDS Proxy、儲存調
 
 ### 儲存與執行個體調校
 
-依據 I/O 型態匹配儲存類型：一般用途選用具備可調式 IOPS 的 gp3，持續高 IOPS 則選用 io2。Aurora 儲存會自動擴展，其 I/O-Optimized 組態能免除高負載工作下的每次 I/O 計費。選擇具備足夠記憶體的執行個體類別，讓工作集能完整容納於緩衝池中。啟用 **Performance Insights** 與增強型監控以取得可視性。參數群組則負責保存引擎設定。對於 DynamoDB，效能關鍵在於良好的索引鍵設計、足夠的容量（或隨選模式）、避免熱分割區以及善用索引。
+依據 I/O 型態匹配儲存類型：一般用途選用具備可調式 IOPS 的 gp3，持續高 IOPS 則選用 io2。Aurora 儲存會自動擴展，其 I/O-Optimized 組態能免除高負載工作下的每次 I/O 計費。選擇具備足夠記憶體的執行個體類別，讓工作集能完整容納於緩衝池中。啟用 **Database Insights** 與增強型監控以取得可視性。參數群組則負責保存引擎設定。對於 DynamoDB，效能關鍵在於良好的索引鍵設計、足夠的容量（或隨選模式）、避免熱分割區以及善用索引。
 
 ### 使用 AWS DMS 與 SCT 進行遷移
 
@@ -52,7 +52,7 @@ summary: "透過僅供讀取複本、ElastiCache 與 DAX、RDS Proxy、儲存調
 
 改善訂房網站效能的步驟如下：
 
-1. 開啟 Performance Insights，確認票價查詢佔了 70% 的負載。
+1. 開啟 Database Insights，確認票價查詢佔了 70% 的負載。
 2. 新增具備 Multi-AZ 的 ElastiCache for Redis 叢集。使用延遲載入將票價查詢結果快取 120 秒。
 3. 建立兩個 Aurora 複本，將搜尋與報表流量導向讀取器端點。訂房確認的讀取仍保留在寫入節點上。
 4. 在叢集前端配置 RDS Proxy。應用程式與 Lambda 價格提醒函式皆連線至 Proxy 端點。
@@ -94,7 +94,7 @@ if fare is None:
 
 ## 總結
 
-- 先行診斷：Performance Insights 與 CloudWatch 能顯示時間消耗在何處。
+- 先行診斷：Database Insights 與 CloudWatch 能顯示時間消耗在何處。
 - 僅供讀取複本以非同步方式擴展讀取能力。Aurora 複本共用儲存空間，提供極低延遲。
 - ElastiCache 與 DAX 從記憶體提供重複讀取的資料。
 - RDS Proxy 為 Lambda 與大型機群匯集資料庫連線。

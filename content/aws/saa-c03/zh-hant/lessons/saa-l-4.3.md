@@ -35,7 +35,7 @@ summary: "如何透過選擇正確的引擎、DynamoDB 容量模式、Aurora Ser
 
 ### 關聯式資料庫選項
 
-- 使用 CloudWatch 與 Performance Insights 對執行個體進行**適當規模調整（Right-size）**。
+- 使用 CloudWatch 與 Database Insights 對執行個體進行**適當規模調整（Right-size）**。
 - RDS 與 Aurora 的**保留執行個體（Reserved Instances）**為 1 年或 3 年的穩定使用提供折扣。
 - **Aurora Serverless v2** 會在最小值與最大值之間以細粒度的 Aurora 容量單位（ACU）擴展容量，讓您依實際使用量付費。適合變動與開發工作負載。
 - **唯讀複本（Read replicas）**分擔讀取流量，使主要執行個體能更小；複本本身需要成本，因此請針對真實的讀取負載再行新增。
@@ -52,7 +52,7 @@ summary: "如何透過選擇正確的引擎、DynamoDB 容量模式、Aurora Ser
 
 ```text
 主要 RDS PostgreSQL（db.r6g.4xlarge，20% CPU）：
-  - Performance Insights：月底報表造成尖峰
+  - Database Insights：月底報表造成尖峰
   - 新增一個唯讀複本用於報表；將 BI 工具指向該複本
   - 經測試後將主要執行個體適當調整為 db.r6g.2xlarge；為主要執行個體購買 1 年期 RI
 DynamoDB 中的工作階段資料表（24/7 依尖峰佈建）：

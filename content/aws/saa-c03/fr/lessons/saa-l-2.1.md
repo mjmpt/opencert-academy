@@ -6,101 +6,127 @@ title: "Couplage faible : SQS, SNS, EventBridge et conception événementielle"
 summary: "Découplez les composants applicatifs avec des files d'attente, des rubriques et des bus d'événements afin que chaque partie puisse évoluer, tomber en panne et changer indépendamment."
 ---
 
-## Scénario
+:::brief Incident à la caisse en ligne : le traitement des factures est bloqué
+Une boutique en ligne accepte les commandes, produit une facture et envoie une confirmation avant de répondre au navigateur. Lors d'une promotion, le service de facturation manque de processus disponibles. Les clients voient leurs requêtes expirer et réessayent. L'équipe des paiements observe deux tentatives pour certaines commandes. Le ticket demande de confirmer l'enregistrement durable de la commande pendant que les traitements en aval rattrapent leur retard. La confirmation doit indiquer si le paiement est en attente ou effectué.
+:::
 
-Une boutique en ligne traite les commandes dans une seule application web monolithique. Lorsque le prestataire de paiement est lent, le passage en caisse se bloque. Lorsque l'équipe marketing lance une promotion, les mêmes serveurs qui affichent les pages génèrent également les factures et envoient les e-mails, ce qui provoque leur saturation. Une modification du code de facturation nécessite un redéploiement complet de toute l'application. Vous devez restructurer le flux de commande afin qu'un composant lent ou défaillant ne bloque pas les autres et que chaque partie évolue séparément.
+## Séparer l'acceptation de la commande des tâches en arrière-plan
 
-## Ce qu'il faut savoir
+Validez la commande et décidez de l'accepter dans le traitement de la requête. Toute commande acceptée doit être enregistrée durablement. Si l'autorisation de paiement est asynchrone, affichez un état de paiement en attente. Après l'autorisation, la facturation et l'envoi du courriel peuvent suivre des processus indépendants. Confirmer le paiement avant d'en recevoir le résultat reste une erreur de l'application même si la file d'attente fonctionne comme prévu.
 
-### Le couplage fort et ses inconvénients
+Publier un événement et enregistrer une commande sont deux opérations distinctes. Si la commande est enregistrée et que la publication échoue, les systèmes en aval doivent attendre une nouvelle tentative du producteur. Une solution consiste à enregistrer une entrée outbox avec la commande, au cours de la même transaction. Un processus de publication distinct transmet l'événement au service de messagerie et note son envoi. Un nouvel essai après la transmission mais avant l'enregistrement du succès peut entraîner une nouvelle livraison. Conservez un identifiant stable de commande ou d'événement pour que les consommateurs détectent les doublons. L'enregistrement durable permet aussi à l'assistance de consulter l'état d'une commande indépendamment de la file d'attente.
 
-Deux composants sont en **couplage fort** lorsque l'un appelle l'autre directement et attend la réponse. Si le destinataire est lent, l'appelant est lent. Si le destinataire est indisponible, l'appelant échoue. Tous deux doivent monter en charge ensemble. Le **couplage faible** place un intermédiaire entre eux. L'émetteur transmet un message et poursuit son travail. Le récepteur le traite lorsqu'il le peut. Chaque côté peut échouer, évoluer, être déployé et remplacé indépendamment. Le couplage faible est un principe clé de fiabilité et de performance du Well-Architected Framework.
+## Choisir le mode de transmission adapté au consommateur
 
-### Files d'attente : Amazon SQS
-
-Amazon SQS est une file d'attente de messages entièrement gérée. Un producteur envoie des messages, les consommateurs interrogent la file, les traitent et les suppriment. La file stocke les messages de manière durable sur plusieurs zones de disponibilité. Points essentiels :
-
-- Les **files Standard** offrent un débit presque illimité, une livraison au moins une fois et un ordre au mieux. Les consommateurs doivent être idempotents, car un message peut arriver deux fois.
-- Les **files FIFO** préservent l'ordre au sein d'un groupe de messages et prennent en charge le traitement exactement une fois (avec déduplication), avec un débit inférieur aux files Standard. Leur nom se termine par `.fifo`.
-- Le **délai de visibilité (visibility timeout)** masque un message aux autres consommateurs pendant qu'un consommateur le traite. Si le consommateur ne le supprime pas à temps, il réapparaît. Définissez-le plus long que le temps de traitement.
-- La **scrutation longue (long polling)** (`ReceiveMessageWaitTimeSeconds` jusqu'à 20 secondes) réduit les réponses vides et les coûts.
-- Une **file de lettres mortes (DLQ)** reçoit les messages dont le traitement a échoué après un nombre défini de tentatives (`maxReceiveCount`). Utilisez-la pour isoler les messages empoisonnés et déclencher des alarmes sur les échecs.
-- Les **files à délai** et les minuteurs de messages reportent la livraison. La rétention est configurable d'une minute à 14 jours.
-
-Une file sert aussi de tampon. Lorsque le producteur est plus rapide que les consommateurs, les messages s'accumulent et la métrique de **profondeur de file** augmente. Un groupe Auto Scaling peut ajuster les consommateurs selon le nombre de messages par instance.
-
-### Rubriques : Amazon SNS
-
-Amazon SNS est un service de publication/abonnement. Un éditeur envoie un message à une **rubrique (topic)** et SNS pousse une copie vers chaque abonné : files SQS, fonctions Lambda, points de terminaison HTTP, e-mail, SMS et notifications push mobiles. C'est le modèle **fan-out**. Le schéma courant consiste à relier SNS à plusieurs files SQS afin que chaque système en aval dispose de son propre tampon durable et de son propre comportement de nouvelle tentative. Le **filtrage de messages** permet à un abonné de ne recevoir que les messages dont les attributs correspondent à sa politique de filtrage. Les rubriques SNS FIFO préservent l'ordre et dédupliquent pour les files FIFO.
-
-### Événements : Amazon EventBridge
-
-EventBridge est un bus d'événements sans serveur. Les événements proviennent des services AWS (par exemple un changement d'état EC2 ou un constat GuardDuty), de vos applications et de partenaires SaaS. Les **règles** associent les événements à des motifs et les acheminent vers des cibles (Lambda, SQS, Step Functions, destinations d'API et bien d'autres). EventBridge fournit également **Scheduler** pour les tâches planifiées de type cron ou ponctuelles et **Pipes** pour les intégrations point à point avec filtrage et enrichissement. Choisissez EventBridge lorsque vous avez besoin d'un routage riche basé sur le contenu de l'événement, de nombreux événements de services AWS, d'une intégration SaaS ou de schémas, et SNS lorsque vous avez besoin d'une diffusion fan-out à haut volume du même message vers de nombreux points de terminaison.
-
-### Comparaison des services
-
-| Besoin | Service | Pourquoi |
+| Besoin | Service | Contrôle à effectuer |
 |---|---|---|
-| Mettre en tampon le travail pour que les consommateurs évoluent et réessayent | SQS | Modèle pull, durable, métrique de file d'attente |
-| Diffuser un message vers de nombreux abonnés | SNS | Modèle push, fan-out, filtrage |
-| Router des événements par contenu, réagir aux événements AWS ou SaaS | EventBridge | Règles, cibles, registre de schémas |
-| Ordre strict et déduplication | SQS FIFO ou SNS FIFO | ID de groupe de messages |
-| Flux avec relecture et lecteurs multiples | Kinesis Data Streams | Traité dans les leçons sur l'ingestion de données |
+| Conserver les tâches de facturation jusqu'à ce qu'un processus soit disponible | Amazon SQS | Le processus traite l'élément puis le supprime explicitement après réussite |
+| Livrer le même événement à la facturation et aux notifications de façon indépendante | Amazon SNS avec des abonnements SQS séparés | Chaque équipe reçoit un exemplaire dans sa file et gère ses propres réessais |
+| Envoyer des événements d'entrepôt vers plusieurs cibles selon leurs champs | Amazon EventBridge | L'événement correspond au modèle de la règle et atteint la cible prévue |
 
-### Architecture événementielle
+Une file SQS standard convient si les factures peuvent être produites dans n'importe quel ordre et si la répétition d'un même identifiant de commande ne crée pas de doublon. Deux processus qui lisent une seule file se répartissent le travail. Si le service d'expédition et le service d'e-mail ont chacun besoin d'une copie, abonnez une file par système à la rubrique SNS. Un retard du service d'e-mail augmente alors sa propre file d'attente sans bloquer l'expédition. EventBridge est adapté au routage selon plusieurs champs. Une règle peut par exemple envoyer les commandes d'une application à un service d'audit, tandis qu'une autre dirige les événements d'entrepôt.
 
-Dans une conception événementielle, les composants émettent des événements qui décrivent ce qui s'est passé (« OrderPlaced ») et d'autres réagissent. Les producteurs ignorent qui consomme l'événement. De nouveaux consommateurs peuvent être ajoutés sans modifier le producteur. Les compromis sont la cohérence à terme, un traçage plus complexe (utilisez X-Ray et des ID de corrélation) et la nécessité de gestionnaires idempotents.
+Un filtre d'abonnement SNS examine les attributs des messages à moins que l'abonnement définisse `FilterPolicyScope` sur `MessageBody`. Si l'application écrit le champ `total` dans le corps JSON, configurez le filtre pour qu'il examine le corps ou publiez `total` sous forme d'attribut. Un envoi direct vers SQS permet de vérifier le processus qui lit la file. Pour tester tout l'abonnement, publiez aussi vers SNS et vérifiez que la politique de la file autorise l'ARN de la rubrique visée à appeler `sqs:SendMessage`.
 
-## Comment cela fonctionne en pratique
+## Suivre un message dans la file de facturation
 
-Restructurer la boutique :
+Le guide AWS CLI donne des [exemples de commandes Amazon SQS](https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html) pour envoyer, recevoir et supprimer des messages. Cette simulation adapte les trois opérations à un exemple de facturation. Les ressources et les sorties sont illustratives. Vous pouvez suivre la présentation sans compte AWS et sans installation d'AWS CLI.
 
-1. La couche web valide la commande, l'écrit dans DynamoDB et publie un événement `OrderPlaced` dans une rubrique SNS, puis renvoie une page de confirmation.
-2. La rubrique diffuse en fan-out vers trois files SQS : `payments`, `invoices` et `emails`. Chacune possède une DLQ avec `maxReceiveCount` défini sur 5.
-3. Un groupe de consommateurs composé d'instances EC2 (ou de fonctions Lambda) lit chaque file. Les workers de facturation montent en charge selon la charge en attente par instance. Des factures lentes ne ralentissent plus le passage en caisse.
-4. Une alarme CloudWatch surveille `ApproximateAgeOfOldestMessage` pour chaque file ainsi que la profondeur de la DLQ.
-5. EventBridge achemine l'événement `OrderShipped` du système d'entrepôt vers la file des e-mails et vers une fonction Lambda d'analytique.
-
-Créer une file avec une DLQ depuis la CLI :
-
-```bash
-aws sqs create-queue --queue-name invoices-dlq
-aws sqs create-queue --queue-name invoices \
-  --attributes '{"VisibilityTimeout":"120","ReceiveMessageWaitTimeSeconds":"20","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:eu-west-1:111122223333:invoices-dlq\",\"maxReceiveCount\":\"5\"}"}'
+```oca-walkthrough
+{
+  "id": "saa-l-2-1-sqs-receipt",
+  "mode": "flow",
+  "platform": "Amazon SQS",
+  "title": "Envoyer, recevoir et acquitter une tâche de facturation",
+  "caption": "Séquence adaptée des exemples Amazon SQS pour AWS CLI v2.",
+  "trademark": "Amazon SQS et AWS sont des marques commerciales d'Amazon.com, Inc. ou de ses sociétés affiliées. OpenCert Academy n'est pas affiliée à AWS.",
+  "nodes": [
+    {
+      "id": "send",
+      "label": "Envoyer",
+      "sub": "send-message"
+    },
+    {
+      "id": "receive",
+      "label": "Recevoir",
+      "sub": "receive-message"
+    },
+    {
+      "id": "commit",
+      "label": "Enregistrer la facture",
+      "sub": "Commande ORD-1042"
+    },
+    {
+      "id": "delete",
+      "label": "Acquitter",
+      "sub": "delete-message"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Envoyer la tâche",
+      "note": "Le producteur envoie un identifiant de commande. SQS attribue un MessageId.",
+      "activeNodes": [
+        "send"
+      ]
+    },
+    {
+      "label": "Lire la tâche",
+      "note": "La réponse contient le corps, le MessageId et le descripteur de réception de cette livraison. Le délai de visibilité commence.",
+      "activeNodes": [
+        "receive"
+      ]
+    },
+    {
+      "label": "Enregistrer la facture",
+      "note": "Le processus enregistre la facture avec l'identifiant stable de la commande. Si le délai de visibilité expire, un processus qui reçoit à nouveau le message peut retrouver la facture enregistrée.",
+      "activeNodes": [
+        "commit"
+      ]
+    },
+    {
+      "label": "Supprimer cette livraison",
+      "note": "Une fois la facture enregistrée de manière durable, fournissez le dernier descripteur de réception à delete-message. Le MessageId identifie le message et le descripteur permet d'acquitter la livraison.",
+      "activeNodes": [
+        "delete"
+      ]
+    }
+  ]
+}
 ```
 
-Abonner une file à une rubrique avec un filtre sur la valeur de la commande :
+Dans un environnement de test AWS, partez d'une file standard existante. Remplacez `queue_url` par son URL et utilisez la Région de la file. L'identité de test doit pouvoir effectuer les trois opérations sur cette file. Utilisez un message jetable puisque la dernière commande le supprime. Le numéro de commande représente l'identifiant métier réel utilisé par le système.
 
 ```bash
-aws sns subscribe --topic-arn arn:aws:sns:eu-west-1:111122223333:orders \
-  --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-1:111122223333:invoices \
-  --attributes '{"FilterPolicy":"{\"total\":[{\"numeric\":[\">=\",100]}]}"}'
+queue_url='https://sqs.eu-west-1.amazonaws.com/111122223333/invoices-training'
+aws sqs send-message --queue-url "$queue_url" --message-body 'ORD-1042'
+aws sqs receive-message --queue-url "$queue_url" \
+  --max-number-of-messages 1 --wait-time-seconds 10 --visibility-timeout 60
 ```
 
-La file a également besoin d'une politique de file autorisant la rubrique à lui envoyer des messages.
+La première commande renvoie un `MessageId`. La seconde renvoie au plus un message disponible avec son `Body` et son `ReceiptHandle`. Un autre processus peut recevoir le message avant vous. La réponse peut donc être vide même si l'envoi a réussi. Pour suivre une seule livraison, répétez le test sans autre consommateur de la file. L'attente de dix secondes s'applique à la requête de réception. Le délai de visibilité de soixante secondes s'applique au message reçu. Réglez le délai de réponse HTTP du client au-delà du temps d'interrogation.
 
-## Pièges courants
+Après avoir enregistré la facture, utilisez le `ReceiptHandle` copié dans sa réponse de réception pour acquitter la livraison. Si le message est relivré, utilisez le descripteur associé à la livraison la plus récente. La commande ne produit aucune sortie en cas de réussite. L'utilisation d'un ancien descripteur peut sembler réussir alors que le message demeure dans la file.
 
-- **Délai de visibilité plus court que le temps de traitement.** Le message réapparaît et est traité deux fois. Rendez de toute façon les gestionnaires idempotents.
-- **Utiliser SQS Standard lorsque l'ordre compte.** Utilisez FIFO avec un ID de groupe de messages et acceptez un débit moindre.
-- **Absence de file de lettres mortes.** Un seul message empoisonné boucle indéfiniment et masque les vrais problèmes.
-- **Utiliser la scrutation courte partout.** Elle renvoie des réponses vides et coûte plus cher. Utilisez la scrutation longue.
-- **Appeler des services en aval de manière synchrone « juste cette fois ».** Un seul appel synchrone réintroduit le couplage.
-- **Oublier la politique de file pour SNS.** L'abonnement existe mais la livraison échoue silencieusement.
+```bash
+receipt_handle='<ReceiptHandle from the most recent receive response>'
+aws sqs delete-message --queue-url "$queue_url" --receipt-handle "$receipt_handle"
+```
 
-## Points clés de l'examen
+## Prévoir les relivraisons et enquêter à partir de la file
 
-- Identifiez le service de découplage d'après le besoin : tampon (SQS), fan-out (SNS), routage d'événements (EventBridge).
-- Choisissez entre files Standard et FIFO, et configurez correctement le délai de visibilité, la DLQ et la scrutation longue.
-- Combinez SNS et SQS pour un fan-out avec des nouvelles tentatives indépendantes.
-- Faites évoluer les consommateurs selon la profondeur de la file, et non uniquement selon le CPU.
-- Expliquez les avantages de l'architecture événementielle et la nécessité de l'idempotence.
+Supposons que le processus reçoive la commande à 10:00:00 et enregistre la facture à 10:00:16. Il s'arrête avant la demande de suppression. Vers 10:01:00, après expiration du délai de visibilité, un autre processus peut recevoir la même tâche. Il recherche la facture avec l'identifiant stable de la commande et acquitte sa propre livraison. Une clé unique dans la base de données empêche deux lignes de facture si les traitements se chevauchent. Appliquez aussi une stratégie de gestion des doublons aux autres effets, comme l'envoi de la facture par courriel.
 
-## Résumé
+Les files FIFO préservent l'ordre des messages à l'intérieur d'un groupe. Par exemple, toutes les modifications d'une commande peuvent utiliser le même identifiant de groupe, tandis que les autres commandes ont leur propre groupe. Une file FIFO déduplique les envois répétés pendant sa fenêtre de cinq minutes. Cela couvre les nouvelles tentatives d'envoi durant l'intervalle. Si un consommateur perd le descripteur de réception ou s'arrête après avoir traité le message, il peut tout de même recevoir le message de nouveau. La facturation doit donc gérer les relivraisons.
 
-- Le couplage faible permet aux composants d'échouer, d'évoluer et d'être déployés indépendamment.
-- SQS met le travail en tampon (pull). SNS diffuse les messages (push). EventBridge achemine les événements selon leur contenu.
-- Les files Standard fonctionnent au moins une fois et sans ordre garanti. Les files FIFO sont ordonnées et dédupliquées.
-- Les files de lettres mortes et les alarmes rendent les pannes visibles.
-- La profondeur de la file pilote la mise à l'échelle des consommateurs.
-- Les systèmes événementiels nécessitent des gestionnaires idempotents et un bon traçage.
+Configurez une dead-letter queue si l'équipe doit examiner les tâches reçues plusieurs fois sans succès. Par exemple, fixez `maxReceiveCount` à cinq et vérifiez un identifiant de client non valide avant de renvoyer le message. Créez d'abord la dead-letter queue. Choisissez un seuil de réception qui permet de reprendre après des pannes transitoires. Pour une file standard, la durée de conservation de la dead-letter queue doit dépasser celle de la file source, puisque l'expiration est calculée à partir de l'heure initiale de mise en file.
+
+En cas d'incident, comparez l'âge de la tâche la plus ancienne avec l'échéance métier. Analysez aussi le temps de traitement et les erreurs des consommateurs. Si la file grossit pendant une promotion, elle peut nécessiter plus de capacité. Une seule tâche invalide peut demander une correction des données. L'interrogation longue réduit les requêtes de réception vides. Attendre plus longtemps ne corrige pas un processus qui dépasse sans cesse son délai avant d'enregistrer son travail.
+
+:::predict La facture existe, mais le processus s'est arrêté avant `delete-message`. Que se passe-t-il après l'expiration du délai de visibilité ?
+La tâche peut de nouveau être reçue. Le prochain consommateur recherche la facture à l'aide de l'identifiant stable de la commande et supprime le message avec le descripteur associé à sa propre réception.
+:::
+
+:::exam-lens Identifier la limite d'intégration à modifier
+Utilisez une file d'attente pour conserver des tâches, une rubrique pour fournir des copies à des abonnés indépendants et un bus d'événements quand les règles choisissent les cibles selon l'événement. Si une option suppose qu'un délai de visibilité élimine tous les effets en double, cherchez comment le consommateur garantit l'idempotence. Si l'ordre compte, identifiez les messages qui doivent rester ensemble avant de choisir le groupe.
+:::

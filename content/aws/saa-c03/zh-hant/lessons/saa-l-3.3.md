@@ -24,7 +24,7 @@ summary: "挑選符合資料模型與存取模式的資料庫類型、服務與�
 
 ### 關聯式資料庫：Amazon RDS 與 Aurora
 
-**Amazon RDS** 可代管 MySQL、MariaDB、PostgreSQL、Oracle Database、SQL Server 與 Db2，涵蓋佈建、修補、備份、Multi-AZ 與僅供讀取複本。您需選擇執行個體類別與儲存類型（如 gp3、io2 等）。**Amazon Aurora** 是相容於 MySQL 與 PostgreSQL 的 AWS 雲端原生關聯式引擎。它將資料儲存在分散式叢集磁碟區中，會自動以區段方式擴展（最高 128 TiB），且根據 AWS 的說明，其吞吐量可達標準 MySQL 與 PostgreSQL 的數倍。Aurora 還具備快速的複本提升、Aurora 複本、Global Database、Serverless v2 以及針對 I/O 密集工作負載的 Aurora I/O-Optimized。請將關聯式資料庫用於結構化資料、聯結查詢與交易處理。
+**Amazon RDS** 可代管 MySQL、MariaDB、PostgreSQL、Oracle Database、SQL Server 與 Db2，涵蓋佈建、修補、備份、Multi-AZ 與僅供讀取複本。您需選擇執行個體類別與儲存類型（如 gp3、io2 等）。**Amazon Aurora** 是相容於 MySQL 與 PostgreSQL 的 AWS 雲端原生關聯式引擎。它將資料儲存在分散式叢集磁碟區中，會自動以區段方式擴展（支援的版本最高 256 TiB，上限依引擎版本而異），且根據 AWS 的說明，其吞吐量可達標準 MySQL 與 PostgreSQL 的數倍。Aurora 還具備快速的複本提升、Aurora 複本、Global Database、Serverless v2 以及針對 I/O 密集工作負載的 Aurora I/O-Optimized。請將關聯式資料庫用於結構化資料、聯結查詢與交易處理。
 
 **引擎選擇**：MySQL 與 PostgreSQL 之間的選擇主要取決於現有技能與功能需求（PostgreSQL 擁有更豐富的資料類型與擴充套件，例如 PostGIS）。選擇 Oracle 與 SQL Server 通常是為了應用程式相容性或授權考量。**同質遷移**（相同引擎，例如 Oracle 遷移至 RDS for Oracle）請使用原生工具或 AWS DMS。**異質遷移**（Oracle 遷移至 Aurora PostgreSQL）請使用 AWS Schema Conversion Tool 或 DMS Schema Conversion，再搭配 DMS 搬移資料。
 
@@ -41,7 +41,7 @@ DynamoDB 是一種無伺服器的鍵值對與文件資料庫，能在任何規�
 | 相容於 MongoDB 的文件資料 | Amazon DocumentDB |
 | 寬欄位、相容於 Cassandra | Amazon Keyspaces |
 | 圖形關聯運算 | Amazon Neptune |
-| 時間序列（IoT、指標） | Amazon Timestream |
+| 時間序列（IoT、指標） | Amazon Timestream for InfluxDB。Timestream for LiveAnalytics 僅供現有客戶使用。 |
 | 搜尋與日誌分析 | Amazon OpenSearch Service |
 
 ### 對應情境需求
@@ -62,7 +62,7 @@ DynamoDB 是一種無伺服器的鍵值對與文件資料庫，能在任何規�
 1. 建立名為 `Players` 的 DynamoDB 資料表，以 `playerId` 作為分割區索引鍵；上線初期採用隨選模式，啟用時間點復原，並為暫時性項目設定 TTL。
 2. 若個人檔案讀取占主導地位且微秒級延遲相當重要，則在前端加上 DAX。
 3. 為排行榜建立 MemoryDB 或 ElastiCache for Redis 叢集，並使用 `ZADD` 與 `ZREVRANGE`。
-4. 透過 Kinesis Data Firehose 將遊戲事件串流寫入 S3，並使用 Redshift 或 Athena 進行留存分析查詢。
+4. 透過 Amazon Data Firehose 將遊戲事件串流寫入 S3，並使用 Redshift 或 Athena 進行留存分析查詢。
 5. 將付款資料保留在具備 Multi-AZ 的 Aurora PostgreSQL 中，並為必須與交易保持一致性的報表提供讀取器端點。
 
 ```bash

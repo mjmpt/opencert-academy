@@ -34,7 +34,7 @@ Global Acceleratorは、アプリケーションの前面に立つ2つの固定*
 
 ### Site-to-Site VPN
 
-AWS Site-to-Site VPNは、自社ネットワークと仮想プライベートゲートウェイまたはTransit Gatewayの間にインターネット経由のIPsecトンネルを作成します。各接続には冗長性のために異なるAZに2本のトンネルがあります。迅速かつ低コストで構築できます。トンネルあたりのスループットには上限（標準トンネルで最大約1.25 Gbps）があり、品質はインターネットに依存します。Transit Gatewayを使用する場合、**Equal Cost Multipath (ECMP)** によって複数トンネルを集約し帯域幅を増やせます。ルーティングにはBGP（動的）または静的ルートを使用します。**Accelerated VPN**はGlobal Acceleratorのエッジロケーション経由でトンネルを送信しパフォーマンスを向上させます。**AWS Client VPN**は個人ユーザー向けのマネージドVPNです。
+AWS Site-to-Site VPNは、自社ネットワークと仮想プライベートゲートウェイまたはTransit Gatewayの間にインターネット経由のIPsecトンネルを作成します。各接続には冗長性のために異なるAZに2本のトンネルがあります。迅速かつ低コストで構築できます。トンネルあたりのスループットには上限（標準トンネルで最大約1.25 Gbps）があり、品質はインターネットに依存します。Transit Gatewayを使用する場合、**Equal Cost Multipath (ECMP)** によって複数トンネルを集約し帯域幅を増やせます。ルーティングにはBGP（動的）または静的ルートを使用します。**Accelerated VPN**はGlobal Acceleratorのエッジロケーション経由でトンネルを送信しパフォーマンスを向上させます。**AWS Client VPN**は個人ユーザー向けのマネージドVPNです。 Transit GatewayまたはAWS Cloud WANに接続する対応のLarge Bandwidth Tunnelは最大5 Gbpsです。実効速度を測定してください。
 
 ### AWS Direct Connect
 
@@ -48,7 +48,7 @@ Direct Connectは、自社拠点（またはパートナーロケーション）
 
 | オプション | 構築時間 | 帯域幅 | 一貫性 | 暗号化 |
 |---|---|---|---|---|
-| Site-to-Site VPN | 数分から数時間 | トンネルあたり最大約1.25 Gbps | 変動あり（インターネット） | IPsec |
+| Site-to-Site VPN | 数分から数時間 | 標準トンネルは最大1.25 Gbps、対応するLarge Bandwidth Tunnelは最大5 Gbps | 変動あり（インターネット） | IPsec |
 | Direct Connect | 数週間 | 接続あたり1から100 Gbps | 一貫している | オプション（MACsecまたはVPN） |
 | Direct Connect上のVPN | 数週間 | トンネル上限に従う | 一貫している | IPsec |
 

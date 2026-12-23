@@ -24,7 +24,7 @@ summary: "데이터 모델과 액세스 패턴에 맞는 데이터베이스 유�
 
 ### 관계형: Amazon RDS 및 Aurora
 
-**Amazon RDS**는 MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server 및 Db2의 프로비저닝, 패치 적용, 백업, Multi-AZ 및 읽기 전용 복제본을 관리합니다. 인스턴스 클래스와 스토리지(gp3, io2 등)를 선택할 수 있습니다. **Amazon Aurora**는 MySQL 및 PostgreSQL과 호환되는 AWS 클라우드 네이티브 관계형 엔진입니다. 세그먼트 단위로 자동 확장(최대 128 TiB)되는 분산 클러스터 볼륨에 데이터를 저장하며, AWS에 따르면 표준 MySQL 및 PostgreSQL보다 최대 몇 배 더 높은 처리량을 제공합니다. Aurora는 빠른 복제본 승격, Aurora Replicas, Global Database, Serverless v2, 그리고 I/O 집약적 워크로드를 위한 Aurora I/O-Optimized를 추가로 제공합니다. 정형 데이터, 조인 및 트랜잭션에는 관계형 데이터베이스를 사용하십시오.
+**Amazon RDS**는 MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server 및 Db2의 프로비저닝, 패치 적용, 백업, Multi-AZ 및 읽기 전용 복제본을 관리합니다. 인스턴스 클래스와 스토리지(gp3, io2 등)를 선택할 수 있습니다. **Amazon Aurora**는 MySQL 및 PostgreSQL과 호환되는 AWS 클라우드 네이티브 관계형 엔진입니다. 세그먼트 단위로 자동 확장(지원되는 버전에서 최대 256 TiB, 엔진 버전에 따라 상한이 다름)되는 분산 클러스터 볼륨에 데이터를 저장하며, AWS에 따르면 표준 MySQL 및 PostgreSQL보다 최대 몇 배 더 높은 처리량을 제공합니다. Aurora는 빠른 복제본 승격, Aurora Replicas, Global Database, Serverless v2, 그리고 I/O 집약적 워크로드를 위한 Aurora I/O-Optimized를 추가로 제공합니다. 정형 데이터, 조인 및 트랜잭션에는 관계형 데이터베이스를 사용하십시오.
 
 **엔진 선택**: MySQL과 PostgreSQL의 선택은 주로 기존 기술 역량과 기능의 문제입니다(PostgreSQL은 PostGIS 같은 더 풍부한 데이터 유형과 확장을 제공합니다). Oracle과 SQL Server는 애플리케이션 호환성이나 라이선스 때문에 선택합니다. **동종 마이그레이션(homogeneous migrations)**(예: Oracle에서 RDS for Oracle 같은 동일 엔진)에는 네이티브 도구나 AWS DMS를 사용합니다. **이종 마이그레이션(heterogeneous migrations)**(Oracle에서 Aurora PostgreSQL)에는 AWS Schema Conversion Tool 또는 DMS Schema Conversion과 데이터를 이동하기 위한 DMS를 함께 사용합니다.
 
@@ -41,7 +41,7 @@ DynamoDB는 자동 다중 AZ 복제를 통해 규모와 무관하게 한 자릿�
 | MongoDB 호환 문서 데이터베이스 | Amazon DocumentDB |
 | 와이드 컬럼, Cassandra 호환 | Amazon Keyspaces |
 | 그래프 관계 | Amazon Neptune |
-| 시계열(IoT, 지표) | Amazon Timestream |
+| 시계열(IoT, 지표) | Amazon Timestream for InfluxDB. Timestream for LiveAnalytics는 기존 고객만 이용할 수 있습니다. |
 | 검색 및 로그 분석 | Amazon OpenSearch Service |
 
 ### 시나리오에 맞춘 선택
@@ -62,7 +62,7 @@ RDS와 Aurora의 경우 인스턴스 클래스(vCPU 및 메모리), 스토리지
 1. 파티션 키 `playerId`를 사용하고, 출시 시점에는 온디맨드 모드를 적용하며, 특정 시점 복구와 임시 항목용 TTL을 활성화한 DynamoDB 테이블 `Players`를 생성합니다.
 2. 프로필 읽기가 압도적으로 많고 마이크로초 단위 지연 시간이 중요하다면 앞단에 DAX를 배치합니다.
 3. 순위표를 위해 MemoryDB 또는 ElastiCache for Redis 클러스터를 생성합니다. `ZADD`와 `ZREVRANGE`를 사용합니다.
-4. 유지율 분석을 위해 Kinesis Data Firehose를 통해 게임 이벤트를 S3로 스트리밍하고 Redshift 또는 Athena로 쿼리합니다.
+4. 유지율 분석을 위해 Amazon Data Firehose를 통해 게임 이벤트를 S3로 스트리밍하고 Redshift 또는 Athena로 쿼리합니다.
 5. 결제는 Multi-AZ가 적용된 Aurora PostgreSQL에 유지하고, 트랜잭션과 일관성이 있어야 하는 보고서에는 리더 엔드포인트를 사용합니다.
 
 ```bash

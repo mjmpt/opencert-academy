@@ -5,121 +5,105 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.4]
 lang: en
 title: "Network architecture design: VPC layout, IP addressing, routing, peering and Transit Gateway"
-summary: "Plan VPC CIDR ranges and subnet tiers, and connect many VPCs with peering, Transit Gateway and shared services."
+summary: "Plan address space and trace traffic in both directions across a VPC peering connection or Transit Gateway."
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html
     title: "VPC CIDR blocks"
-    checked: 2026-11-23
-    expect: ["cidr"]
-  - url: https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html
-    title: "What is VPC peering?"
-    checked: 2026-11-23
-    expect: ["peering"]
-  - url: https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
-    title: "What is a transit gateway?"
-    checked: 2026-11-23
-    expect: ["transit gateway"]
-  - url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
-    title: "Configure route tables"
-    checked: 2026-11-23
-    expect: ["route table"]
+    checked: 2026-12-23
+    expect: ["cidr block", "overlap"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+    title: "Subnet CIDR blocks"
+    checked: 2026-12-23
+    expect: ["first four ip addresses", "last ip address"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html
+    title: "How VPC route priority works"
+    checked: 2026-12-23
+    expect: ["longest prefix match", "static routes"]
+  - url: https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html
+    title: "How VPC peering connections work"
+    checked: 2026-12-23
+    expect: ["transitive peering", "limitations"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html
+    title: "Transit gateways in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["route table", "route propagation"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html
+    title: "Amazon VPC attachments in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["availability zone", "attachment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["--filters", "destinationcidrblock"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A shared service works from one VPC and fails from another
+A retailer adds VPCs for a new application and a test environment. Both must reach an existing internal billing service, while the two environments remain isolated from each other. When the test app moves to a new subnet, DNS still resolves the billing endpoint, but the client cannot complete its request. The change ticket asks for a scalable connection design and proof that return traffic reaches the application.
+:::
 
-A retailer expands from one AWS account to twelve, and each team created its own VPC with the same 10.0.0.0/16 range. Now the shared services team cannot connect the VPCs, because overlapping addresses cannot be routed. Meanwhile, the on-premises network must reach all the VPCs, and a quick peering mesh would need dozens of connections. You are asked to create an addressing plan and a topology that scales to fifty VPCs.
+## Reserve address space before creating attachments
 
-## What you need to know
+Choose nonoverlapping CIDR blocks across the connected VPCs and the on-premises networks you intend to route to. Use Amazon VPC IP Address Manager or a centrally maintained plan to track allocation and growth. A subnet belongs to one AZ. Split each tier across distinct AZs when it must survive an AZ outage, and allow address space for scaling, load balancer interfaces, VPC endpoints and deployments that temporarily run two versions. Record the private subnets needed for each tier and make the expected route table explicit.
 
-### VPC addressing
+A public subnet has a route to an internet gateway for internet traffic. An instance also needs a suitable address and appropriate network controls to communicate with an external peer. A private subnet can reach allowed external IPv4 destinations using a NAT gateway if the route and egress design require it. A database subnet can use a separate route table restricted to its required networks. For standard AWS IPv4 subnet allocation, AWS reserves the first four addresses and the last address in each subnet. An IPv4 /26 contains 64 addresses, of which 59 can be assigned. The number of available interface addresses can govern a rollout even when enough instance quota is available.
 
-A VPC has an IPv4 CIDR block between /16 and /28 (and can have secondary CIDR blocks), plus an optional IPv6 block. Subnets take a part of the VPC range and live in one AZ. AWS reserves five IP addresses in each subnet (the first four and the last), so a /24 has 251 usable addresses. Planning rules:
+For the retailer, choose `10.40.0.0/16` for the application VPC and `10.60.0.0/16` for billing. Reserve a distinct block for test. Carve out the application subnets in a way that leaves room for future tiers. Document which owner controls each address range and which sets can appear in the shared routing hub. An overlapping range may have been harmless when two VPCs were isolated. Once the teams connect them, a route cannot reliably identify which one owns the destination range. Plan a renumbering or service-level access before relying on any overlapping CIDRs for a hub attachment.
 
-- **Do not overlap** ranges between VPCs or with on-premises networks that you will connect. Use private ranges of RFC 1918: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
-- Plan for growth: allocate larger blocks than needed (a /16 per VPC, /20 or /24 per subnet) and reserve ranges per account and Region in a central IP address management plan. **Amazon VPC IP Address Manager (IPAM)** tracks and allocates CIDRs across accounts and Regions.
-- Use **separate subnets per tier and AZ**: public, application, data, and sometimes endpoint and management subnets. Size subnets for the number of ENIs, because services such as Lambda in a VPC, EKS pods and interface endpoints consume addresses.
-- Consider IPv6: dual-stack VPCs avoid NAT for outbound IPv6 using an egress-only internet gateway.
+The exercise adapts the reserved address rule from the [AWS subnet sizing guide](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html). The private subnet and release plan are illustrative. No AWS resources are provisioned.
 
-### Routing
-
-Each subnet is associated with a route table. The `local` route is automatic. Add routes to an internet gateway, NAT gateway, VPC peering connection, transit gateway, virtual private gateway, VPC endpoint or network interface. The **longest prefix match** wins. Routes are not transitive for peering: if A peers with B and B with C, A cannot reach C through B. Edge associations and gateway route tables allow inspection appliances to sit in the path.
-
-### VPC peering
-
-A **VPC peering connection** is a one-to-one private link between two VPCs, in the same or different accounts and Regions. Traffic stays on the AWS network with no gateway or bandwidth bottleneck, and same-Region peering has no hourly fee (data transfer charges apply across AZs and Regions). Limits: no overlapping CIDRs, no transitive routing, no edge-to-edge routing through the peer's VPN or internet gateway, and each side needs routes and security group rules. Peering suits a small number of VPCs. With N VPCs a full mesh needs N(N-1)/2 connections, which becomes unmanageable (50 VPCs would need 1,225).
-
-### AWS Transit Gateway
-
-A **transit gateway** is a regional hub that connects VPCs, VPN connections and Direct Connect gateways, in a hub-and-spoke model. Each VPC creates one **attachment**. Routing is controlled through **transit gateway route tables**, which allow segmentation, for example separating production from development or forcing traffic through an inspection VPC. Properties:
-
-- Transitive routing between attachments, if the route tables allow it.
-- Supports **inter-Region peering** between transit gateways, and multicast.
-- Shared across accounts with AWS RAM.
-- Charges per attachment hour and per GB processed.
-- Scales to thousands of VPCs, with high bandwidth per VPC attachment (with a per-attachment limit).
-
-| Feature | VPC peering | Transit Gateway |
-|---|---|---|
-| Topology | One-to-one | Hub and spoke |
-| Transitive | No | Yes, by route table |
-| Scale | Few VPCs | Hundreds or thousands |
-| Cost | Data transfer only (same Region) | Hourly attachment plus data processing |
-| Central inspection | Hard | Natural |
-| Bandwidth | No gateway limit | Per-attachment limit |
-
-### Other connection patterns
-
-**AWS PrivateLink** exposes a service from one VPC to others as an interface endpoint without exposing the whole network, with no CIDR overlap concerns. It suits SaaS and shared services consumed by many accounts. **AWS Cloud WAN** manages global networks across Regions with a policy. A **shared VPC** (RAM sharing of subnets) lets many accounts use one VPC, avoiding routing between them. **Network Firewall** and **Gateway Load Balancer** insert inspection into a central VPC.
-
-### Placement of resources
-
-Place resources where they meet latency, compliance and cost goals: close to users, in a Region that meets data residency, in subnets of the right tier and in the same AZ as chatty partners to reduce cross-AZ transfer when resilience allows.
-
-## How it works in practice
-
-Repair the retailer's network:
-
-1. Adopt an IPAM pool of 10.0.0.0/8 with allocations of /16 per VPC. Plan: production 10.16.0.0/12 and development 10.32.0.0/12, on-premises 10.0.0.0/16.
-2. Re-address the VPCs that overlap (a rebuild, since a primary CIDR cannot be changed). Use secondary CIDRs only for growth.
-3. Create a transit gateway in the main Region and share it with the organization through RAM.
-4. Attach every VPC and the Site-to-Site VPN or Direct Connect gateway. Create two route tables: `prod` and `dev`. Associate attachments, and propagate routes so prod reaches shared services and on-premises but not dev.
-5. In each VPC, add a route for 10.0.0.0/8 to the transit gateway in every private subnet route table.
-
-```bash
-aws ec2 create-transit-gateway --description "org-hub" --options AmazonSideAsn=64512,DefaultRouteTableAssociation=disable,DefaultRouteTablePropagation=disable
-aws ec2 create-transit-gateway-vpc-attachment --transit-gateway-id tgw-0abc --vpc-id vpc-0111 --subnet-ids subnet-0a subnet-0b
-aws ec2 create-route --route-table-id rtb-0app1 --destination-cidr-block 10.0.0.0/8 --transit-gateway-id tgw-0abc
+```oca-lab
+{
+  "id": "saa-l-3-4-vpc-addresses",
+  "type": "subnet",
+  "title": "Check the address capacity of an AWS subnet",
+  "prompt": "The release uses 10.40.10.0/26 as a standard AWS IPv4 subnet. Calculate how many addresses can be assigned and the usable interval.",
+  "trademark": "Amazon VPC and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "cidr": "10.40.10.0/26",
+  "questions": [
+    {"field":"usable","label":"Assignable IPv4 addresses","answer":"59","explain":"The /26 contains 64 addresses. AWS reserves the first four and the last one, leaving 59."},
+    {"field":"first","label":"First assignable IPv4 address","answer":"10.40.10.4","explain":"The addresses ending in .0, .1, .2 and .3 are reserved in this subnet."},
+    {"field":"last","label":"Last assignable IPv4 address","answer":"10.40.10.62","explain":"The subnet ends at 10.40.10.63. AWS reserves that final address, leaving .62 as the last assignable address."}
+  ]
+}
 ```
 
-Subnet math: a /24 gives 256 addresses, minus 5 reserved, so 251 usable. A /20 gives 4,096, so 4,091 usable.
+If an AZ's subnet currently has 44 interfaces using addresses, the remaining 15 available addresses must cover both the new fleet and any concurrent interface creation. A change that adds 18 interfaces before deleting the old ones needs three more addresses than the subnet can supply. Adjust the placement or staged rollout before the change window. Use actual subnet availability and deployment sequencing in the verification report.
 
-## Common pitfalls
+## Choose a connection model that fits the topology
 
-- **Overlapping CIDRs.** They block peering, VPN and Transit Gateway connections. Plan centrally.
-- **Expecting peering to be transitive.** Use Transit Gateway or a direct peering.
-- **Forgetting routes on both sides.** A peering or attachment alone does nothing without routes and security group rules.
-- **Undersized subnets.** Pods, endpoints and Lambda ENIs consume addresses.
-- **One flat route table for everything.** Use separate transit gateway route tables to enforce segmentation.
-- **Ignoring data processing charges on Transit Gateway.** Heavy east-west traffic can be cheaper over peering.
+| Requirement | Design | What to verify |
+|---|---|---|
+| Two VPCs need direct private traffic | VPC peering | Accepted peering and reciprocal route table entries |
+| Many VPCs need a regional routing hub | AWS Transit Gateway | Subnet routes to the hub and the correct route tables and attachments on the hub |
+| Application teams need one shared service while retaining separate networks | Consider AWS PrivateLink | Endpoint and service configuration without routing between the application VPCs' entire CIDR ranges |
+| A VPC must reach two peers | Two distinct peerings, or a routing design built for transit | Which paths actually exist, especially where a peer would be the intermediary |
 
-## Exam focus
+VPC peering is a one-to-one connection. If the application VPC peers with the billing VPC and the billing VPC peers with the test VPC, that does not create a route from the application VPC to the test VPC through billing. With a hub, an attachment is associated with a Transit Gateway route table. The associated table determines forwarding for traffic arriving from that attachment. Propagation controls where that attachment's routes are advertised to Transit Gateway route tables. These controls can differ. Use separate tables when production and test share some services but must not have general routes to each other.
 
-- Build a CIDR plan that avoids overlap and leaves room to grow.
-- Choose VPC peering for a few VPCs and Transit Gateway for many, hybrid and segmented networks.
-- Use PrivateLink to share a service without full network connectivity.
-- Determine subnet tiers and resource placement for latency and compliance.
-- Design routing that scales as the number of VPCs grows.
+For a VPC attachment, select attachment subnets in the AZs that need Transit Gateway connectivity. Check the source VPC subnet routes, the Transit Gateway route table associated with the source attachment, and the receiving VPC subnet routes needed to return traffic. A matching destination route on the originating subnet is one step. If the destination uses a different Transit Gateway route table for return traffic, it must contain the reverse destination. Test from each expected subnet because a route on a VPC's main route table may not match the table associated with a specific subnet.
 
-## Summary
+## Inspect the subnet's routes without modifying them
 
-- Plan non-overlapping CIDRs centrally. AWS reserves five addresses per subnet.
-- Route tables decide traffic paths. The longest prefix wins.
-- Peering is simple, one-to-one and non-transitive.
-- Transit Gateway is the scalable, transitive hub with route table segmentation.
-- PrivateLink exposes only a service, not the network.
-- Shared VPCs and Cloud WAN simplify multi-account and global networks.
+The [AWS CLI route table example](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html#examples) uses `describe-route-tables` to view route metadata. This read-only adaptation selects one existing sandbox route table and projects routes and subnet associations. Replace the illustrative route table ID and Region.
+
+```bash
+aws ec2 describe-route-tables --region eu-west-1 \
+  --route-table-ids rtb-0123456789abcdef0 \
+  --query 'RouteTables[0].{VPC:VpcId,Subnets:Associations[].SubnetId,IPv4:Routes[?DestinationCidrBlock!=null].{Destination:DestinationCidrBlock,TransitGateway:TransitGatewayId,State:State}}' \
+  --output json
+```
+
+For the simulation, assume that the application subnet's table includes a route to `10.60.0.0/16` via Transit Gateway and another route to `0.0.0.0/0` for general egress. A packet to `10.60.20.15` matches the specific /16. AWS normally selects the longest prefix match. An even more specific route for `10.60.20.0/24` would take precedence and could redirect that service traffic. Review the route entry's state and target. If a subnet has no explicit association, check the VPC main route table as well. A table attached to a different subnet can look correct while the test endpoint still uses another table.
+
+If the source subnet can route to billing but the billing subnet has no return route for `10.40.0.0/16`, a one-way route listing can appear correct while the connection times out. Inspect the route table in the billing VPC and the Transit Gateway table associated with its attachment. Draw a path for both directions and identify the association used on entry to the hub. Add any security rule verification only after confirming the path that the client actually takes. Keep a second checklist for service reachability if the name resolves to several addresses.
+
+Start the acceptance test from a client in each intended application subnet. Resolve the service name, compare the destination with the route, and verify an expected billing request. When only the test subnet fails, compare its actual route association and return route with the working application subnet. Then check the security group rules and subnet network ACLs for the intended application traffic. Record the source subnet, destination address, interface or attachment, and successful application response. Verify that only the approved communication paths are available before closing the change.
+
+:::exam-lens Trace how routes are selected in both directions
+Address plans determine which networks can be connected. Peering connects a pair of VPCs, while Transit Gateway can provide a routing hub with segmentation. Follow the specific source subnet association through each destination lookup and then back to the client. Check subnet capacity separately from the reachability of a network route.
+:::

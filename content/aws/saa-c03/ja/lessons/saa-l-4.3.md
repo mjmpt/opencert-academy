@@ -35,7 +35,7 @@ summary: "適切なエンジン、DynamoDBキャパシティモード、Aurora S
 
 ### リレーショナルの選択肢
 
-- CloudWatchとPerformance Insightsを使用してインスタンスを**適正化**します。
+- CloudWatchとDatabase Insightsを使用してインスタンスを**適正化**します。
 - RDSおよびAuroraの**リザーブドインスタンス**は、1年または3年の安定利用に対して割引を提供します。
 - **Aurora Serverless v2**は、最小値と最大値の間でAuroraキャパシティユニット（ACU）単位できめ細かくキャパシティをスケーリングするため、使った分だけ支払えます。変動のあるワークロードや開発ワークロードに有効です。
 - **リードレプリカ**は読み取りトラフィックをオフロードし、プライマリを小さくできるようにします。レプリカにもコストがかかるため、実際の読み取り負荷に応じて追加します。
@@ -52,7 +52,7 @@ summary: "適切なエンジン、DynamoDBキャパシティモード、Aurora S
 
 ```text
 メイン RDS PostgreSQL (db.r6g.4xlarge, CPU 20%):
-  - Performance Insights: 月末レポートがスパイクの原因
+  - Database Insights: 月末レポートがスパイクの原因
   - レポート用のリードレプリカを1台追加し、BIツールの接続先をそちらへ変更
   - テスト後にプライマリを db.r6g.2xlarge へ適正化し、プライマリ向けに1年RIを購入
 DynamoDBのセッションテーブル（24時間ピーク向けにプロビジョニング）:

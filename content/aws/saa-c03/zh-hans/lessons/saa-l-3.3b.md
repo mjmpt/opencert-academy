@@ -14,7 +14,7 @@ summary: "利用只读副本、ElastiCache 与 DAX、RDS Proxy、经过调优的
 
 ### 判读症状表现
 
-在选择工具之前先找出瓶颈。CloudWatch 与 Performance Insights 会展示 CPU、内存、IOPS、延迟、连接数、等待事件和热点 SQL。如果因重复的相同读取导致 CPU 过高，缓存会有所帮助。如果读取量很大但查询各不相同，只读副本会有所帮助。如果连接数成为问题，代理会有所帮助。如果单条慢查询占据主导，优先创建索引或重写查询最为有效。纵向升级实例规格（更大的实例类）是最直接的垂直扩展方式，但存在上限。
+在选择工具之前先找出瓶颈。CloudWatch 与 Database Insights 会展示 CPU、内存、IOPS、延迟、连接数、等待事件和热点 SQL。如果因重复的相同读取导致 CPU 过高，缓存会有所帮助。如果读取量很大但查询各不相同，只读副本会有所帮助。如果连接数成为问题，代理会有所帮助。如果单条慢查询占据主导，优先创建索引或重写查询最为有效。纵向升级实例规格（更大的实例类）是最直接的垂直扩展方式，但存在上限。
 
 ### 只读副本
 
@@ -42,7 +42,7 @@ summary: "利用只读副本、ElastiCache 与 DAX、RDS Proxy、经过调优的
 
 ### 存储与实例调优
 
-使存储匹配 I/O 特征：通用场景采用可调节 IOPS 的 gp3，持续高 IOPS 场景采用 io2。Aurora 存储可自动扩展，其 I/O-Optimized 配置可为高负载工作负载免除按 I/O 计费的开销。选择内存足够大的实例类，使工作集能够放入缓冲池中。启用 **Performance Insights** 与增强监控以获取可见性。参数组用于保存引擎设置。对于 DynamoDB，性能优化意味着良好的键设计、充足的容量（或按需模式）、避免热点分区以及合理使用索引。
+使存储匹配 I/O 特征：通用场景采用可调节 IOPS 的 gp3，持续高 IOPS 场景采用 io2。Aurora 存储可自动扩展，其 I/O-Optimized 配置可为高负载工作负载免除按 I/O 计费的开销。选择内存足够大的实例类，使工作集能够放入缓冲池中。启用 **Database Insights** 与增强监控以获取可见性。参数组用于保存引擎设置。对于 DynamoDB，性能优化意味着良好的键设计、充足的容量（或按需模式）、避免热点分区以及合理使用索引。
 
 ### 使用 AWS DMS 与 SCT 进行迁移
 
@@ -52,7 +52,7 @@ summary: "利用只读副本、ElastiCache 与 DAX、RDS Proxy、经过调优的
 
 修复该预订网站：
 
-1. 开启 Performance Insights，确认票价查询占用了 70% 的负载。
+1. 开启 Database Insights，确认票价查询占用了 70% 的负载。
 2. 添加一个启用 Multi-AZ 的 ElastiCache for Redis 集群。使用延迟加载将票价结果缓存 120 秒。
 3. 创建两个 Aurora 副本，并将搜索与报表流量发送至读取器终端节点。将预订确认读取保留在写入实例上。
 4. 在集群前端部署 RDS Proxy。应用程序和 Lambda 价格提醒函数均连接到代理终端节点。
@@ -94,7 +94,7 @@ if fare is None:
 
 ## 总结
 
-- 先行诊断：Performance Insights 与 CloudWatch 能揭示耗时所在。
+- 先行诊断：Database Insights 与 CloudWatch 能揭示耗时所在。
 - 只读副本可异步扩展读取能力。Aurora 副本共享存储且延迟极低。
 - ElastiCache 与 DAX 从内存响应重复读取。
 - RDS Proxy 为 Lambda 和大型集群池化连接。

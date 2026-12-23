@@ -35,7 +35,7 @@ Exécuter l'analytique sur la base OLTP de production impose souvent une instanc
 
 ### Options relationnelles
 
-- **Dimensionnez correctement** les instances à l'aide de CloudWatch et Performance Insights.
+- **Dimensionnez correctement** les instances à l'aide de CloudWatch et Database Insights.
 - Les **Reserved Instances** pour RDS et Aurora offrent des remises pour 1 ou 3 ans d'utilisation régulière.
 - **Aurora Serverless v2** adapte la capacité par unités de capacité Aurora granulaires (ACU) entre un minimum et un maximum, afin de payer ce que vous consommez. Utile pour les charges variables et le développement.
 - Les **réplicas en lecture** déchargent le trafic de lecture afin que le primaire puisse être plus petit ; les réplicas ont un coût, ajoutez-les donc pour une réelle charge de lecture.
@@ -52,7 +52,7 @@ Le plan de la startup :
 
 ```text
 RDS PostgreSQL principal (db.r6g.4xlarge, 20 % CPU) :
-  * Performance Insights : les rapports de fin de mois provoquent les pics
+  * Database Insights : les rapports de fin de mois provoquent les pics
   * Ajouter un réplica en lecture pour le reporting ; y pointer l'outil BI
   * Redimensionner le primaire vers db.r6g.2xlarge après tests ; acheter une RI 1 an pour le primaire
 Table de sessions dans DynamoDB (provisionnée pour le pic 24/7) :

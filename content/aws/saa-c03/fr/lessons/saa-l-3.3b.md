@@ -14,7 +14,7 @@ Un site de réservation de voyages constate un ralentissement de sa base de donn
 
 ### Lire les symptômes
 
-Identifiez le goulot d'étranglement avant de choisir un outil. CloudWatch et Performance Insights indiquent le CPU, la mémoire, les IOPS, la latence, le nombre de connexions, les événements d'attente et les requêtes SQL les plus coûteuses. Si le CPU est élevé à cause de lectures identiques répétées, la mise en cache aide. Si les lectures sont nombreuses mais différentes, les réplicas aident. Si les connexions posent problème, un proxy aide. Si une seule requête lente domine, un index ou une réécriture de requête aide en premier. L'augmentation de la taille de l'instance (une classe plus grande) est la réponse verticale simple, mais elle a une limite supérieure.
+Identifiez le goulot d'étranglement avant de choisir un outil. CloudWatch et Database Insights indiquent le CPU, la mémoire, les IOPS, la latence, le nombre de connexions, les événements d'attente et les requêtes SQL les plus coûteuses. Si le CPU est élevé à cause de lectures identiques répétées, la mise en cache aide. Si les lectures sont nombreuses mais différentes, les réplicas aident. Si les connexions posent problème, un proxy aide. Si une seule requête lente domine, un index ou une réécriture de requête aide en premier. L'augmentation de la taille de l'instance (une classe plus grande) est la réponse verticale simple, mais elle a une limite supérieure.
 
 ### Réplicas en lecture
 
@@ -42,7 +42,7 @@ Les bases de données gèrent un nombre limité de connexions simultanées. Les 
 
 ### Réglage du stockage et des instances
 
-Adaptez le stockage aux E/S : gp3 pour un usage général avec IOPS ajustables, io2 pour des IOPS élevées et soutenues. Le stockage Aurora évolue automatiquement et sa configuration I/O-Optimized supprime les frais par E/S pour les charges intensives. Utilisez des classes d'instances disposant d'assez de mémoire pour que l'ensemble de travail tienne dans le pool de tampons. Activez **Performance Insights** et la surveillance améliorée pour la visibilité. Les groupes de paramètres contiennent les réglages du moteur. Pour DynamoDB, les performances reposent sur une bonne conception des clés, une capacité suffisante (ou à la demande), l'évitement des partitions chaudes et l'utilisation d'index.
+Adaptez le stockage aux E/S : gp3 pour un usage général avec IOPS ajustables, io2 pour des IOPS élevées et soutenues. Le stockage Aurora évolue automatiquement et sa configuration I/O-Optimized supprime les frais par E/S pour les charges intensives. Utilisez des classes d'instances disposant d'assez de mémoire pour que l'ensemble de travail tienne dans le pool de tampons. Activez **Database Insights** et la surveillance améliorée pour la visibilité. Les groupes de paramètres contiennent les réglages du moteur. Pour DynamoDB, les performances reposent sur une bonne conception des clés, une capacité suffisante (ou à la demande), l'évitement des partitions chaudes et l'utilisation d'index.
 
 ### Migration avec AWS DMS et SCT
 
@@ -52,7 +52,7 @@ Adaptez le stockage aux E/S : gp3 pour un usage général avec IOPS ajustables, 
 
 Correction du site de réservation :
 
-1. Activez Performance Insights et confirmez que la requête de consultation des tarifs représente 70 % de la charge.
+1. Activez Database Insights et confirmez que la requête de consultation des tarifs représente 70 % de la charge.
 2. Ajoutez un cluster ElastiCache for Redis avec Multi-AZ. Mettez les résultats de tarifs en cache pendant 120 secondes par chargement paresseux.
 3. Créez deux réplicas Aurora et envoyez le trafic de recherche et de reporting vers le point de terminaison de lecteur. Conservez les lectures de confirmation de réservation sur le nœud d'écriture.
 4. Placez un RDS Proxy devant le cluster. L'application et la fonction Lambda d'alerte de prix se connectent au point de terminaison du proxy.
@@ -94,7 +94,7 @@ if fare is None:
 
 ## Résumé
 
-- Diagnostiquez d'abord : Performance Insights et CloudWatch montrent où passe le temps.
+- Diagnostiquez d'abord : Database Insights et CloudWatch montrent où passe le temps.
 - Les réplicas en lecture font évoluer les lectures de façon asynchrone. Les réplicas Aurora partagent le stockage et offrent un faible décalage.
 - ElastiCache et DAX servent les lectures répétées depuis la mémoire.
 - RDS Proxy met les connexions en pool pour Lambda et les grands parcs.

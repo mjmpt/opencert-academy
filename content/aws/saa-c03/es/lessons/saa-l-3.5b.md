@@ -2,7 +2,7 @@
 id: saa-l-3.5b
 exam: saa-c03
 lang: es
-title: "Data lakes, transformación y analítica: S3, Glue, Lake Formation, Athena, EMR y QuickSight"
+title: "Data lakes, transformación y analítica: S3, Glue, Lake Formation, Athena, EMR y AWS Quick Sight"
 summary: "Construya y asegure un data lake, transforme datos entre formatos, y elija los servicios de consulta y de visualización."
 ---
 
@@ -46,9 +46,9 @@ Lake Formation construye y asegura data lakes. Registra ubicaciones de S3 y conc
 
 EMR ejecuta Spark, Hive, Presto y otros a gran escala en clústeres o sin servidor. Elíjalo para procesamiento personalizado a gran escala, preparación para aprendizaje automático, y cuando deba ajustar el framework. Los clústeres transitorios ahorran coste.
 
-### Visualización: Amazon Quick Suite y QuickSight
+### Visualización: AWS Quick Sight
 
-Amazon Quick (el nombre de la guía del examen; su capacidad de inteligencia de negocio surgió de Amazon QuickSight) ofrece paneles, analítica integrada y consultas en lenguaje natural, con datos de Athena, Redshift, S3, RDS y otros. **SPICE** es el motor en memoria para paneles rápidos. La seguridad a nivel de fila restringe lo que ve cada usuario. Compruebe el nombre y las funciones actuales en la documentación al preparar el examen.
+AWS Quick Sight es la capacidad de inteligencia de negocio de AWS Quick, conocida anteriormente como Amazon QuickSight. Ofrece paneles y análisis integrados. SPICE es el motor en memoria. Compruebe los permisos de los conjuntos de datos y el acceso de los usuarios.
 
 ### Cómo elegir
 
@@ -59,7 +59,7 @@ Amazon Quick (el nombre de la guía del examen; su capacidad de inteligencia de 
 | Consultas de BI pesadas y repetidas, combinaciones, muchos usuarios | Redshift |
 | Spark, Hive o Presto personalizados a gran escala | EMR |
 | Permisos centrales sobre un data lake | Lake Formation |
-| Paneles e informes | Quick (QuickSight) |
+| Paneles e informes | AWS Quick Sight |
 | Búsqueda y analítica de registros | OpenSearch Service |
 
 ## Cómo funciona en la práctica
@@ -113,4 +113,4 @@ aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:
 - Glue cataloga y transforma. Athena consulta S3 sin servidores. Redshift atiende el BI pesado.
 - Lake Formation centraliza los permisos de grano fino.
 - EMR atiende el procesamiento personalizado a gran escala.
-- Quick (QuickSight) proporciona paneles, con seguridad a nivel de fila para los usuarios.
+- AWS Quick Sight proporciona paneles, con seguridad a nivel de fila para los usuarios.

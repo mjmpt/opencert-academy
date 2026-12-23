@@ -34,7 +34,7 @@ Global Accelerator는 애플리케이션 앞단에 두 개의 고정 **애니캐
 
 ### Site-to-Site VPN
 
-AWS Site-to-Site VPN은 인터넷을 통해 온프레미스 네트워크와 가상 프라이빗 게이트웨이 또는 트랜짓 게이트웨이 간에 IPsec 터널을 생성합니다. 각 연결에는 이중화를 위해 서로 다른 AZ에 두 개의 터널이 포함됩니다. 설정이 빠르고 비용이 저렴합니다. 처리량은 터널당 제한되며(표준 터널 최대 약 1.25Gbps) 품질은 인터넷 상태에 따라 달라집니다. 트랜짓 게이트웨이를 사용하면 **동일 비용 다중 경로(ECMP)**로 여러 터널을 집계하여 더 많은 대역폭을 확보할 수 있습니다. 라우팅은 BGP(동적) 또는 정적 경로를 사용합니다. **가속화된 VPN**은 성능 향상을 위해 Global Accelerator 엣지 로케이션을 통해 터널을 전송합니다. **AWS Client VPN**은 개별 사용자용 관리형 VPN입니다.
+AWS Site-to-Site VPN은 인터넷을 통해 온프레미스 네트워크와 가상 프라이빗 게이트웨이 또는 트랜짓 게이트웨이 간에 IPsec 터널을 생성합니다. 각 연결에는 이중화를 위해 서로 다른 AZ에 두 개의 터널이 포함됩니다. 설정이 빠르고 비용이 저렴합니다. 처리량은 터널당 제한되며(표준 터널 최대 약 1.25Gbps) 품질은 인터넷 상태에 따라 달라집니다. 트랜짓 게이트웨이를 사용하면 **동일 비용 다중 경로(ECMP)**로 여러 터널을 집계하여 더 많은 대역폭을 확보할 수 있습니다. 라우팅은 BGP(동적) 또는 정적 경로를 사용합니다. **가속화된 VPN**은 성능 향상을 위해 Global Accelerator 엣지 로케이션을 통해 터널을 전송합니다. **AWS Client VPN**은 개별 사용자용 관리형 VPN입니다. Transit Gateway 또는 AWS Cloud WAN에 연결되는 지원 Large Bandwidth Tunnel은 최대 5 Gbps입니다. 실제 처리량을 측정하십시오.
 
 ### AWS Direct Connect
 
@@ -48,7 +48,7 @@ Direct Connect는 온프레미스 사이트(또는 파트너 위치)에서 AWS�
 
 | 옵션 | 설정 시간 | 대역폭 | 일관성 | 암호화 |
 |---|---|---|---|---|
-| Site-to-Site VPN | 수 분에서 수 시간 | 터널당 최대 약 1.25Gbps | 가변적(인터넷) | IPsec |
+| Site-to-Site VPN | 수 분에서 수 시간 | 표준 터널당 최대 1.25 Gbps, 지원되는 Large Bandwidth Tunnel당 최대 5 Gbps | 가변적(인터넷) | IPsec |
 | Direct Connect | 수 주 | 연결당 1~100Gbps | 일관적 | 선택 사항(MACsec 또는 VPN) |
 | Direct Connect 위 VPN | 수 주 | 터널당 제한 | 일관적 | IPsec |
 

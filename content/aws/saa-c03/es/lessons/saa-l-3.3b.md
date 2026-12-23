@@ -13,7 +13,7 @@ Un sitio de reservas de viajes ve cómo su base de datos relacional se ralentiza
 ## Lo que necesita saber
 ### Leer los síntomas
 
-Encuentre el cuello de botella antes de elegir una herramienta. CloudWatch y Performance Insights muestran la CPU, la memoria, las IOPS, la latencia, el número de conexiones, los eventos de espera y el SQL más costoso. Si la CPU está alta por lecturas repetidas idénticas, la caché ayuda. Si hay muchas lecturas pero distintas, ayudan las réplicas. Si el problema son las conexiones, ayuda un proxy. Si una sola consulta lenta domina, primero ayuda un índice o reescribir la consulta. Escalar la instancia hacia arriba (una clase mayor) es la respuesta vertical sencilla y tiene un límite superior.
+Encuentre el cuello de botella antes de elegir una herramienta. CloudWatch y Database Insights muestran la CPU, la memoria, las IOPS, la latencia, el número de conexiones, los eventos de espera y el SQL más costoso. Si la CPU está alta por lecturas repetidas idénticas, la caché ayuda. Si hay muchas lecturas pero distintas, ayudan las réplicas. Si el problema son las conexiones, ayuda un proxy. Si una sola consulta lenta domina, primero ayuda un índice o reescribir la consulta. Escalar la instancia hacia arriba (una clase mayor) es la respuesta vertical sencilla y tiene un límite superior.
 
 ### Réplicas de lectura
 
@@ -41,7 +41,7 @@ Las bases de datos admiten un número limitado de conexiones simultáneas. Las f
 
 ### Ajuste del almacenamiento y de la instancia
 
-Adapte el almacenamiento a la E/S: gp3 para uso general con IOPS ajustables, io2 para IOPS altas sostenidas. El almacenamiento de Aurora escala automáticamente, y su configuración I/O-Optimized elimina los cargos por operación de E/S en cargas intensivas. Use clases de instancia con memoria suficiente para que el conjunto de trabajo quepa en el búfer. Active **Performance Insights** y la monitorización mejorada para tener visibilidad. Los grupos de parámetros guardan la configuración del motor. En DynamoDB, el rendimiento depende de un buen diseño de claves, de capacidad suficiente (o modo bajo demanda), de evitar las particiones calientes y de usar índices.
+Adapte el almacenamiento a la E/S: gp3 para uso general con IOPS ajustables, io2 para IOPS altas sostenidas. El almacenamiento de Aurora escala automáticamente, y su configuración I/O-Optimized elimina los cargos por operación de E/S en cargas intensivas. Use clases de instancia con memoria suficiente para que el conjunto de trabajo quepa en el búfer. Active **Database Insights** y la monitorización mejorada para tener visibilidad. Los grupos de parámetros guardan la configuración del motor. En DynamoDB, el rendimiento depende de un buen diseño de claves, de capacidad suficiente (o modo bajo demanda), de evitar las particiones calientes y de usar índices.
 
 ### Migración con AWS DMS y SCT
 
@@ -51,7 +51,7 @@ Adapte el almacenamiento a la E/S: gp3 para uso general con IOPS ajustables, io2
 
 Corrección del sitio de reservas:
 
-1. Active Performance Insights y confirme que la consulta de búsqueda de tarifas supone el 70 por ciento de la carga.
+1. Active Database Insights y confirme que la consulta de búsqueda de tarifas supone el 70 por ciento de la carga.
 2. Añada un clúster de ElastiCache para Redis con Multi-AZ. Almacene en caché los resultados de tarifas durante 120 segundos con carga diferida.
 3. Cree dos réplicas de Aurora y envíe el tráfico de búsqueda e informes al endpoint de lectura. Mantenga las lecturas de confirmación de reservas en el escritor.
 4. Ponga un RDS Proxy delante del clúster. La aplicación y la función Lambda de alertas de precio se conectan al endpoint del proxy.
@@ -93,7 +93,7 @@ if fare is None:
 
 ## Resumen
 
-- Diagnostique primero: Performance Insights y CloudWatch muestran dónde se va el tiempo.
+- Diagnostique primero: Database Insights y CloudWatch muestran dónde se va el tiempo.
 - Las réplicas de lectura escalan las lecturas de forma asíncrona. Las réplicas de Aurora comparten almacenamiento y tienen poco retraso.
 - ElastiCache y DAX sirven las lecturas repetidas desde memoria.
 - RDS Proxy agrupa conexiones para Lambda y para grandes flotas.

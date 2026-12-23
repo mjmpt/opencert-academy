@@ -35,7 +35,7 @@ summary: "적합한 엔진, DynamoDB 용량 모드, Aurora Serverless v2, 예약
 
 ### 관계형 옵션
 
-- CloudWatch와 Performance Insights를 사용하여 인스턴스의 **적정 크기 조정(Right-size)**을 수행합니다.
+- CloudWatch와 Database Insights를 사용하여 인스턴스의 **적정 크기 조정(Right-size)**을 수행합니다.
 - RDS 및 Aurora용 **Reserved Instances**는 1년 또는 3년의 안정적 사용에 대해 할인을 제공합니다.
 - **Aurora Serverless v2**는 최소값과 최대값 사이에서 세분화된 Aurora 용량 단위(ACU)로 용량을 확장하므로 사용한 만큼만 지불합니다. 가변적 워크로드와 개발 워크로드에 유용합니다.
 - **읽기 전용 복제본(Read replicas)**은 읽기 트래픽을 오프로드하여 기본 인스턴스를 더 작게 유지할 수 있게 해 줍니다. 복제본에도 비용이 들므로 실제 읽기 부하가 있을 때 추가합니다.
@@ -52,7 +52,7 @@ summary: "적합한 엔진, DynamoDB 용량 모드, Aurora Serverless v2, 예약
 
 ```text
 기본 RDS PostgreSQL (db.r6g.4xlarge, CPU 20%):
-  - Performance Insights: 월말 보고서가 스파이크 유발
+  - Database Insights: 월말 보고서가 스파이크 유발
   - 보고용 읽기 전용 복제본 1개 추가. BI 도구가 이를 가리키도록 설정
   - 테스트 후 기본 인스턴스를 db.r6g.2xlarge로 적정 크기 조정. 기본 인스턴스용 1년 RI 구매
 DynamoDB 세션 테이블 (24시간 피크 기준 프로비저닝):
