@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Python data model, metaclasses and class creation
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - By default, classes are constructed using type()
   - The class body is executed in a new namespace
 - url: https://docs.python.org/3/library/functions.html#type
   title: Python built-in function type
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "With one argument, return the type of an object"
   - This is essentially a dynamic form of the class statement
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An inspection report confuses instance and class metadata
 
 A regional software team maintains a Python service that loads validated job definitions from a controlled configuration file. A deployment review found that the loader treats a class and an instance as interchangeable, so inherited defaults are sometimes reported as locally declared fields. You need to inspect class objects accurately and explain when a class can be constructed dynamically.
 
-## What you need to know
+## The type function, class objects, and namespaces
 
 ### Classes are objects too
 
@@ -99,7 +99,7 @@ Metaclasses affect all classes that use them and can interact with inheritance. 
 | Include inherited attributes | `getattr(Class, name, default)` | Normal class attribute lookup |
 | Build a class from trusted runtime data | `type(name, bases, namespace)` | A new class object |
 
-## How it works in practice
+## Match an object's type to the class definition
 
 The service team receives a list of permitted field names from a reviewed schema. It builds a class, then records metadata for diagnostics. Keep the data source constrained and reject invalid identifiers before class creation. This example demonstrates the runtime API, not a recommendation to turn untrusted text into executable behavior.
 
@@ -145,7 +145,31 @@ print("queue" in NightJob.__dict__)     # True
 
 That distinction fixes the deployment report. The schema audit can list direct declarations, while runtime behavior still resolves inherited defaults. If the audit instead used only `hasattr`, it would label inherited values as fields written in the child class. If it only read `__dict__`, it would miss behavior available through the base class.
 
-## Common pitfalls
+## Compare a class namespace with an instance namespace
+
+The [Python class tutorial](https://docs.python.org/3/tutorial/classes.html#class-objects) describes class objects and their attributes. The [type reference](https://docs.python.org/3/library/functions.html#type) gives the one-argument form used for inspection.
+
+```python
+class Base:
+    version = 1
+
+class Record(Base):
+    def __init__(self, name):
+        self.name = name
+
+record = Record("R14")
+record_type = type(record)
+assert record_type is Record
+assert Record.__bases__ == (Base,)
+assert "version" not in Record.__dict__
+assert record.version == 1
+assert vars(record) == {"name": "R14"}
+print(record_type.__name__)
+```
+
+The named class supplies the instance's type. Its own namespace lacks version, which ordinary attribute lookup finds on the base class. The instance dictionary contains name separately. A type audit that lists only the concrete class dictionary will omit inherited members. Use the actual MRO to explain availability rather than equating a missing own entry with an attribute lookup failure.
+
+## Confirm immediate bases separately from inherited members
 
 - **Confusing `type(Class)` with the class's instances.** The default result for an ordinary class is `type`; check instances separately.
 - **Using `type(value) is Base` when subclasses are accepted.** Prefer `isinstance` for hierarchy-aware checks.
@@ -153,14 +177,14 @@ That distinction fixes the deployment report. The schema audit can list direct d
 - **Assuming dynamic creation initializes instance fields.** The third argument supplies class namespace entries. Define or inherit an initializer for per-instance setup.
 - **Treating metadata as provenance.** Names and module fields are descriptive values, not a security boundary or proof of origin.
 
-## Exam focus
+## Read type and class attributes for the exam
 
 - Explain why classes are objects and why ordinary classes are instances of `type`.
 - Identify the three inputs to the dynamic form of `type()`.
 - Distinguish a direct namespace entry from an inherited attribute.
 - Choose `isinstance` when subclass instances should be accepted.
 
-## Summary
+## Verify the class object before drawing membership conclusions
 
 - The one-argument form of `type()` inspects an object's class.
 - Its three-argument form creates a class from a name, bases, and namespace.

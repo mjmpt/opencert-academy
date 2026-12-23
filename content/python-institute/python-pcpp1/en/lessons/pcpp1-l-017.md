@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/errors.html
   title: Errors and Exceptions, Python Tutorial
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The above exception was the direct cause of the following exception
   - During handling of the above exception, another exception occurred
 - url: https://docs.python.org/3/library/exceptions.html
   title: Built-in Exceptions, Python Library Reference
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - __cause__
   - __context__
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A caller needs a domain error with its conversion cause intact
 
 A small payroll service imports a daily CSV export from a vendor. A malformed amount raises `ValueError` deep inside parsing, but the support desk needs a stable `ImportRecordError` with the employee record number. The engineer must add that context without erasing the original failure that helps the on-call developer find the bad conversion.
 
-## What you need to know
+## Explicit causes and exception translation
 
 ### An exception is evidence about a failed operation
 
@@ -70,7 +70,7 @@ Do not catch every exception and relabel it as one generic error. That can hide 
 
 Messages should add information rather than repeat the underlying text. `Invalid amount in payroll.csv at row 18` is useful context. Repeating `invalid literal for int()` in a second message adds little. Avoid placing sensitive record values, credentials, or personal data in exception messages. Diagnostics can include a stable identifier while access-controlled data remains in the source record.
 
-## How it works in practice
+## Trace two exception objects in one failure
 
 A payroll import translates numeric parsing failures into a domain exception. The example uses only Python 3 built-ins and can be run as a script.
 
@@ -113,7 +113,94 @@ If the importer can safely skip a bad row, it may recover instead of translating
 | `raise NewError(...) from exc` | Sets the explicit direct cause | Translate a known lower-level failure |
 | `raise NewError(...) from None` | Hides prior chain in normal display | Deliberately simplify a user-facing display |
 
-## Common pitfalls
+## Assert an explicit cause instead of comparing traceback text
+
+The [Python exception chaining tutorial](https://docs.python.org/3/tutorial/errors.html#exception-chaining) illustrates raising a higher-level exception with `from exc`. The adaptation uses a training record containing a malformed integer.
+
+```python
+class RowError(ValueError):
+    pass
+
+def parse(number, raw):
+    try:
+        return int(raw)
+    except ValueError as error:
+        raise RowError(f"invalid units in row {number}") from error
+
+try:
+    parse(14, "bad")
+except RowError as problem:
+    assert str(problem) == "invalid units in row 14"
+    assert type(problem.__cause__) is ValueError
+    assert problem.__cause__ is not problem
+    print(problem)
+else:
+    raise AssertionError("invalid data")
+```
+
+The caller receives the domain-specific class and a message with the row identifier. The explicit cause preserves the original conversion failure. A test of just the display text could miss a change that drops the explicit cause. Check the structured relation and keep the original message available to a reviewer.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-017-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Translate one failure while retaining its cause",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Observe conversion failure"
+    },
+    {
+      "id": "phase1",
+      "label": "Raise the domain error"
+    },
+    {
+      "id": "phase2",
+      "label": "Inspect structured cause"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Observe conversion failure",
+      "note": "The converter raises ValueError on the controlled invalid text.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Raise the domain error",
+      "note": "The handler adds row context and chains the original error with from.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Inspect structured cause",
+      "note": "The caller sees RowError and the explicit cause remains a separate ValueError instance.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Preserve the cause while narrowing catch scope
 
 - **Replacing an error without a cause.** The caller sees the domain message but loses a clear relationship to the conversion failure. Use `from exc` when the new exception translates that failure.
 - **Catching too broadly.** A generic `except Exception` can turn a programming bug into an ordinary input error. Catch the expected exception classes at the boundary.
@@ -121,14 +208,14 @@ If the importer can safely skip a bad row, it may recover instead of translating
 - **Returning a fake fallback.** A zero amount looks valid and can conceal a corrupt import. Skip only under an explicit business rule and report partial results.
 - **Embedding sensitive data in the message.** Exception text often reaches logs. Prefer row identifiers and safe metadata over full records or secrets.
 
-## Exam focus
+## Recognize chaining attributes for the exam
 
 - Identify the automatic `__context__` relationship when a new error is raised during exception handling.
 - Explain how `raise NewError(...) from exc` establishes an explicit cause.
 - Choose between propagation, recovery, and translation based on what a layer knows.
 - Recognize that `from None` changes normal chain display and should be deliberate.
 
-## Summary
+## Check structured error context as well as messages
 
 - Exception types and values describe failures, while tracebacks show propagation through calls.
 - A new exception raised inside a handler receives implicit context.

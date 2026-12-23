@@ -11,14 +11,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/copy.html
   title: copy module (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A shallow copy constructs a new compound object
   - A deep copy constructs a new compound object and then, recursively, inserts copies
   - keeping a memo dictionary of objects already copied
 - url: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
   title: Objects, values and types (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Objects are never explicitly destroyed
   - Some objects contain references to other objects
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An edited preview mutates its original nested records
 
 A regional operations team maintains a Python 3 service that loads alert-routing rules into a nested dictionary. Before each maintenance window, the service creates a candidate configuration and lets an operator edit one destination list. A shallow copy prevents top-level replacements from changing the live dictionary, but edits to the nested list still leak into production state. The team must choose a copy strategy and understand its limits before adding rollback behavior.
 
-## What you need to know
+## Shallow and deep copy relationships
 
 ### The object graph
 
@@ -60,7 +60,7 @@ For configuration, a purpose-built clone can be easier to audit than copying an 
 
 Copying is not the same as a transaction or rollback. A deep copy of in-memory state does not undo external network calls, database writes, or file changes. Treat the candidate as a staging object, validate it, and apply it through a separate controlled operation. If applying changes can partially fail, record progress and use compensating actions or a transactional storage layer where available.
 
-## How it works in practice
+## Compare outer copies with shared or independent nested lists
 
 First, the operator reproduces the shallow-copy leak. The code creates a new dictionary, but the `targets` list remains shared. Appending a maintenance destination through the candidate changes the live configuration too.
 
@@ -133,7 +133,88 @@ The example registers the partially created clone before copying nested state. T
 | Deep copy | New object | Recursively copied when supported | Stage nested mutable data independently |
 | Purpose-built clone | New by design | Selected children copied or shared | Enforce a documented ownership boundary |
 
-## Common pitfalls
+## Verify which nested list is shared after copying
+
+The [Python copy module reference](https://docs.python.org/3/library/copy.html) defines shallow copying as retaining references to original members. Deep copying recursively copies contents when supported. The fixture compares two previews of a list-backed report.
+
+```python
+from copy import copy, deepcopy
+
+source = {"labels": ["R14"]}
+shallow = copy(source)
+deep = deepcopy(source)
+shallow["labels"].append("R16")
+deep["labels"].append("R18")
+
+assert shallow is not source and shallow["labels"] is source["labels"]
+assert source["labels"] == ["R14", "R16"]
+assert deep["labels"] == ["R14", "R18"]
+print(source["labels"], deep["labels"])
+```
+
+The top-level shallow mapping is new, but its list still refers to the source object. The deep copy has a different list and preserves the state at the time of copying. A field that wraps an external resource may require a deliberate custom copy policy. The fixture uses built-in values with documented semantics.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-020-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Compare nested changes after shallow and deep copy",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Copy the outer mapping"
+    },
+    {
+      "id": "phase1",
+      "label": "Copy nested contents"
+    },
+    {
+      "id": "phase2",
+      "label": "Mutate both previews"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Copy the outer mapping",
+      "note": "The shallow copy creates a distinct mapping with the same nested list.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Copy nested contents",
+      "note": "The deep copy creates a different list for this built-in fixture.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Mutate both previews",
+      "note": "Appending through the shallow preview changes the source. Editing the deep preview does not.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Choose a copy boundary based on intended mutation
 
 - **Assuming `dict.copy()` isolates nested state.** Inspect every mutable level the caller will edit.
 - **Deep-copying external resources blindly.** Files, sockets, and similar handles do not become independent usable resources through generic copying.
@@ -141,14 +222,14 @@ The example registers the partially created clone before copying nested state. T
 - **Ignoring cycles and repeated references in custom code.** Pass the memo through recursive copy calls and register clones early when needed.
 - **Copying data that should remain shared.** Specify ownership before choosing depth, especially for clients, caches, locks, and service handles.
 
-## Exam focus
+## Trace object identity after copying for the exam
 
 - Describe which references remain shared after a shallow copy.
 - Recognize that deep copy recursively copies compound object contents.
 - Explain the memo's role in handling recursive and repeated references.
 - Select a copy strategy based on which state must remain independent.
 
-## Summary
+## Verify nested state before accepting isolation
 
 - Shallow copy creates a new outer object but commonly shares nested values.
 - Deep copy recursively copies supported nested objects and uses a memo.

@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/abc.html
   title: abc, Abstract Base Classes (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A helper class that has ABCMeta as its metaclass
   - A helper class that has ABCMeta as its metaclass
 - url: https://peps.python.org/pep-3119/
   title: PEP 3119, Introducing Abstract Base Classes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A class containing at least one method declared with this decorator that hasn’t been overridden yet cannot be
     instantiated
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An incomplete plugin should fail before deployment
 
 A regional logistics company accepts shipment status from several carrier adapters. One adapter is released without a `fetch_updates` method, so the nightly poller fails after processing earlier carriers. The team needs construction-time checks for required behavior and a shared place for safe, common operations.
 
-## What you need to know
+## Abstract methods and instantiation rules
 
 ### Abstract classes and their purpose
 
@@ -67,7 +67,7 @@ Inheritance combines the abstract requirements of base classes. A subclass can i
 | Concrete base implementation | Subclass may inherit it | Stable shared behavior |
 | Documentation only | No runtime requirement | Informal convention or intentionally flexible protocol |
 
-## How it works in practice
+## Compare a concrete implementation with an incomplete one
 
 The logistics team can define one adapter contract. The example is runnable with Python 3 and uses only the standard library.
 
@@ -137,7 +137,94 @@ The constructor raises `TypeError` because both abstract names remain unresolved
 
 For deployment, the team can import or load each configured adapter during a validation phase and instantiate it with test configuration. That catches missing methods before a scheduled poll. Keep actual network calls out of constructors. Construction should prepare local state; a separate health check can test credentials and endpoint reachability with explicit timeouts. This makes startup predictable and keeps unit tests independent from carrier availability.
 
-## Common pitfalls
+## Instantiate only an implemented abstract contract
+
+The [Python abc reference](https://docs.python.org/3/library/abc.html#abc.abstractmethod) demonstrates that a class with unimplemented abstract methods cannot be instantiated using ABCMeta. The sample applies the contract to a report reader.
+
+```python
+from abc import ABC, abstractmethod
+
+class Reader(ABC):
+    @abstractmethod
+    def read(self):
+        pass
+
+class EmptyReader(Reader):
+    def read(self):
+        return []
+
+assert EmptyReader().read() == []
+try:
+    Reader()
+except TypeError:
+    print("abstract")
+else:
+    raise AssertionError("Reader must remain abstract")
+```
+
+The base class declares the operation as abstract and remains uninstantiable. EmptyReader supplies a concrete implementation and returns an empty list. The runtime abstractness rule verifies that a required method is implemented. It does not by itself prove compatible input requirements or a suitable return value. Verify the concrete behavior at the point where a consumer relies on it.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-011-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Verify an abstract declaration and its concrete implementation",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Declare a required operation"
+    },
+    {
+      "id": "phase1",
+      "label": "Implement the operation"
+    },
+    {
+      "id": "phase2",
+      "label": "Run the client operation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Declare a required operation",
+      "note": "Reader marks read abstract, so constructing Reader directly is rejected.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Implement the operation",
+      "note": "EmptyReader satisfies the abstract-method requirement.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Run the client operation",
+      "note": "A native test proves the concrete reader returns the expected list.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Treat runtime behavior as part of the interface
 
 - **Replacing `@abstractmethod` with `raise NotImplementedError`.** Python will still allow construction. Decorate the required method on an ABC.
 - **Assuming annotations validate return values.** They do not enforce runtime types. Validate data from the carrier response.
@@ -145,7 +232,7 @@ For deployment, the team can import or load each configured adapter during a val
 - **Testing only that an instance can be created.** Construction verifies names, not correct behavior. Add tests for returned data and failure cases.
 - **Doing network work during construction.** This makes import-time or startup validation fragile. Separate setup from connectivity checks.
 
-## Exam focus
+## Predict ABC instantiation for the exam
 
 - Identify `ABC` as a convenient base that enables abstract class behavior through `ABCMeta`.
 - Recognize that unresolved abstract methods block instance creation with `TypeError`.
@@ -153,7 +240,7 @@ For deployment, the team can import or load each configured adapter during a val
 - Select which operations belong in the required contract and which can have shared implementations.
 - Remember that annotations document types but do not validate runtime results.
 
-## Summary
+## Verify both construction and operation
 
 - ABCs define contracts for classes that must not be instantiated while required behavior is missing.
 - `@abstractmethod` marks a method or descriptor as an implementation requirement.

@@ -12,14 +12,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Python data model, metaclasses and class creation
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The class creation process can be customized
   - the appropriate metaclass is determined
   - the class namespace is prepared
 - url: https://docs.python.org/3/reference/compound_stmts.html#class-definitions
   title: Python class definitions
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The order in which attributes are defined in the class body is preserved
   - Class creation can be customized heavily using metaclasses
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A team needs to observe how a class is constructed
 
 A managed service provider has a plugin package with one class per supported report format. The loader needs each plugin class to declare a stable format key and wants to reject duplicate keys when the class is defined. The team is considering a metaclass and must understand when it runs, what it receives, and when a simpler class hook would be enough.
 
-## What you need to know
+## Class namespaces, metaclasses, and the type hook
 
 ### The class statement constructs an object
 
@@ -96,7 +96,7 @@ If a class has multiple bases with different metaclasses, Python must select a m
 
 Do not assume `type` means every class uses exactly the built-in metaclass. A custom metaclass is still commonly derived from `type`, and its instances are class objects. The metaclass is visible through `type(MyClass)` or `MyClass.__class__`. This inspection is useful when investigating a framework, but application code should avoid branching on metaclass identity unless that is an explicit contract.
 
-## How it works in practice
+## Inspect a metadata change during class construction
 
 The operations team can test registration in a small standalone module before loading plugins in production. First import the base class. Then import plugin modules so Python executes their class definitions. Successful definitions register themselves. A duplicate key or missing declaration raises during import, making the error visible before the service accepts jobs.
 
@@ -114,7 +114,91 @@ Testing should cover the base exemption, a valid child, a missing key, and a dup
 
 In production, import policy is part of the trust boundary. A metaclass validates declarations, but it does not make an untrusted Python module safe to import. Importing executable code can run arbitrary statements in the module and class body. Load plugins only from controlled packages, verify their deployment provenance, and keep operational permissions limited. The metaclass solves a structural consistency problem, not code sandboxing.
 
-## Common pitfalls
+## Record the attributes visible when the class is constructed
+
+The [Python data model on creating the class object](https://docs.python.org/3/reference/datamodel.html#creating-the-class-object) documents the call to the selected metaclass with name, bases, and namespace. This local metaclass observes the application field during standard class creation.
+
+```python
+events = []
+
+class Inspect(type):
+    def __new__(meta, name, bases, namespace):
+        events.append((name, "category" in namespace))
+        return super().__new__(meta, name, bases, namespace)
+
+class Report(metaclass=Inspect):
+    category = "audit"
+
+record = Report()
+assert events == [("Report", True)]
+assert type(record) is Report
+assert type(Report) is Inspect
+print(events)
+```
+
+The event occurs while creating Report after its class body has supplied the category entry. Constructing a Report instance later does not repeat the metaclass's class-creation hook. Compare the instance's type with the class object's type to identify which layer is being described. Test with an empty event list before defining the fixture so a previous class declaration cannot create misleading evidence.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-024-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Observe class creation and then instance creation",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Collect the class namespace"
+    },
+    {
+      "id": "phase1",
+      "label": "Call the selected metaclass"
+    },
+    {
+      "id": "phase2",
+      "label": "Construct an instance later"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Collect the class namespace",
+      "note": "Executing the Report body supplies category in the namespace.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Call the selected metaclass",
+      "note": "Inspect observes the name and namespace and delegates creation to type.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Construct an instance later",
+      "note": "The instance has type Report, while the class object has type Inspect.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep metaclass behavior local and measurable
 
 - **Expecting instance methods to run during class construction.** The class body and metaclass operations occur earlier; instance behavior normally waits until an instance is used.
 - **Registering the abstract base as a concrete plugin.** Define and test an explicit exemption or other clear marker.
@@ -122,14 +206,14 @@ In production, import policy is part of the trust boundary. A metaclass validate
 - **Forgetting metaclass conflicts with multiple inheritance.** Check compatibility when combining framework bases.
 - **Treating a metaclass as a security sandbox.** It validates class structure, not the safety of imported Python code.
 
-## Exam focus
+## Trace type and metaclass identity for the exam
 
 - Describe the major stages of class creation and the default role of `type`.
 - Explain what information a metaclass receives when creating a class.
 - Compare metaclasses with `__init_subclass__`, decorators, and dynamic class factories.
 - Recognize that incompatible metaclasses can prevent multiple-inheritance class creation.
 
-## Summary
+## Verify class creation separately from instance creation
 
 - A class statement executes a body in a namespace and uses a metaclass to create a class object.
 - `type` is the default metaclass, while custom metaclasses specialize class construction.

@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://peps.python.org/pep-0020/
   title: PEP 20, The Zen of Python (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Readability counts
   - There should be one
 - url: https://peps.python.org/pep-0008/
   title: PEP 8, Style Guide for Python Code (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Code is read much more often
   - Readability counts
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A confusing report helper needs a clearer design
 
 An operations group inherits two scripts that rotate log archives. One script uses a compact expression with several side effects, while the other has explicit steps and validation. Both appear to work, but a change window is short and the next maintainer must diagnose failures quickly. The reviewer needs a practical way to discuss clarity without claiming that every design principle is a strict Python rule.
 
-## What you need to know
+## Design guidance in the Zen of Python
 
 ### The Zen as a set of prompts
 
@@ -58,7 +58,7 @@ Teams often use formatters and linters to automate mechanical style choices. Tha
 
 Likewise, “Errors should never pass silently” does not require catching every exception and logging it. Catching an exception can be appropriate when the program can recover or add useful context. A broad catch that continues with incomplete state can make an incident harder to diagnose. Let unexpected exceptions propagate when the current layer cannot handle them safely. If a failure is expected, handle the specific exception and make the result visible to the caller or operator.
 
-## How it works in practice
+## Compare a visible decision with an implicit default
 
 Consider a script that deletes old compressed logs. The inherited version builds a path from a date, calls `unlink`, and catches every exception without recording which file failed. A principle-driven review should identify the real decision: which directory is allowed, what age threshold applies, and what happens when deletion fails. Then make those decisions visible in names, validation, and error handling.
 
@@ -95,7 +95,23 @@ Record the decision in the code review or runbook. Name the operational risk, th
 
 Turn that decision into a test at the boundary where the behavior matters. A unit test can verify that an invalid archive name is rejected, while an integration test can exercise a permission failure in a controlled directory. Avoid tests that only confirm the implementation's current line structure. The goal is to preserve the agreed behavior if someone later simplifies the code or changes its helper functions. During an incident, the runbook should also say whether an operator may retry and how to identify files that need manual attention.
 
-## Common pitfalls
+## Make a fallback decision visible to callers
+
+[PEP 20](https://peps.python.org/pep-0020/) collects the Zen of Python's design aphorisms. The [built-in dictionary reference](https://docs.python.org/3/library/stdtypes.html#dict.get) specifies get with an explicit default. Adapt those ideas to a report state whose documented fallback is unknown.
+
+```python
+def report_state(record):
+    return record.get("state", "unknown")
+
+assert report_state({"state": "ready"}) == "ready"
+assert report_state({}) == "unknown"
+assert report_state({"state": ""}) == ""
+print(report_state({}))
+```
+
+This fixture makes the default explicit at the lookup site. It also distinguishes a missing key from an empty stored string. Replacing the return with a truth-based fallback would treat both of those inputs as unknown and change the contract. A code review can use a design principle when identifying unclear intent, but testing the three cases determines whether an alternate implementation is acceptable.
+
+## Use design principles with a testable requirement
 
 - **Treating a Zen aphorism as mandatory syntax.** Use it to frame a design question and consult the relevant specification.
 - **Optimizing for the fewest lines.** Prefer code whose behavior is easy to understand and verify.
@@ -103,14 +119,14 @@ Turn that decision into a test at the boundary where the behavior matters. A uni
 - **Catching every exception to keep a job moving.** Handle known recoverable cases and expose unexpected failures.
 - **Applying one principle without context.** Consider the task, maintainers, and impact of a failure.
 
-## Exam focus
+## Recognize Python design principles for the exam
 
 - Explain the role of PEP 20 and PEP 8 in Python development.
 - Recognize that design principles guide decisions but are not all binding language rules.
 - Apply readability, explicitness, and error visibility to a maintenance scenario.
 - Distinguish a style issue from a correctness or runtime behavior issue.
 
-## Summary
+## Separate readability from unstated behavior
 
 - PEP 20 records broad design principles for Python programmers.
 - Use its ideas as prompts for specific review questions.

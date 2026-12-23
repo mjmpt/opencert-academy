@@ -12,13 +12,13 @@ status: draft
 sources:
 - url: https://docs.python.org/3/library/tkinter.html
   title: tkinter, Python interface to Tcl/Tk
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - standard Python interface
   - mainloop()
 - url: https://docs.python.org/3/library/tkinter.html#bindings-and-events
   title: Tkinter bindings and events
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "An Event instance has the following attributes"
   - bind()
@@ -32,11 +32,11 @@ review:
 exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
 ---
 
-## Scenario
+## A user interface must process a scheduled action
 
 A small equipment room tracks loaner laptops. Staff need a window that shows the selected asset, accepts a checkout action, and reports what happened. The first version uses a command-line prompt, which blocks the operator from checking another field while the prompt waits. The replacement needs controls that remain responsive while the operator decides what to do.
 
-## What you need to know
+## GUI controls, event dispatch, and callbacks
 
 ### Controls represent interaction roles
 
@@ -70,7 +70,7 @@ Different toolkits make different tradeoffs. Tkinter uses Tcl/Tk and may be abse
 | Event loop | Dispatches events and keeps the window responsive | `root.mainloop()` |
 | Toolkit | Supplies widgets and event handling facilities | Tcl/Tk through Tkinter |
 
-## How it works in practice
+## Observe one event from scheduling to state change
 
 The operator enters a tag and activates a button. The callback validates the input, reports a result, and returns quickly. This runnable example keeps persistence out of scope, but it demonstrates the control, event, and callback relationships using Python 3.
 
@@ -119,7 +119,94 @@ When activated, the button causes Tk to invoke `check_asset`. The callback strip
 
 Finally, `mainloop()` begins processing. The program does not call `check_asset` in a loop. It waits for events, dispatches a button activation to the callback, then resumes waiting when the callback returns. Try entering a tag, clicking the button, and then using Tab and Space to activate the focused button. Keyboard activation matters because controls should remain usable without a mouse.
 
-## Common pitfalls
+## Verify callback order in a real Tk event loop
+
+The [tkinter Hello World tutorial](https://docs.python.org/3/library/tkinter.html#a-hello-world-program) connects a control to a callback and starts Tk's event loop. The course fixture schedules one callback directly to make the event sequence deterministic under a native display.
+
+```python
+import tkinter as tk
+
+events = []
+window = tk.Tk()
+try:
+    window.withdraw()
+
+    def complete():
+        events.append("callback")
+        window.quit()
+
+    window.after(0, complete)
+    assert events == []
+    window.mainloop()
+    assert events == ["callback"]
+finally:
+    window.destroy()
+print(events)
+```
+
+The schedule operation returns before the callback runs. Once the event loop starts it dispatches the scheduled callback, which adds its marker and exits the loop. The test owns the window and releases it even if an assertion fails. In a long-running interface callbacks should return promptly so the event loop can continue processing input and redraws.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-031-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Trace a scheduled GUI callback in order",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Register the work"
+    },
+    {
+      "id": "phase1",
+      "label": "Enter the main loop"
+    },
+    {
+      "id": "phase2",
+      "label": "Leave the loop and destroy the window"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Register the work",
+      "note": "after queues the callback and the event trace is still empty.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Enter the main loop",
+      "note": "Tk dispatches the scheduled callback on its event loop.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Leave the loop and destroy the window",
+      "note": "The callback requests loop exit and the fixture releases the native window.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep callback execution bounded
 
 - **Calling a callback while constructing the widget.** Pass the function itself as `command=check_asset`; parentheses execute it immediately.
 - **Treating a label as input.** Labels display information. Use an input control when the operator must supply a value.
@@ -128,7 +215,7 @@ Finally, `mainloop()` begins processing. The program does not call `check_asset`
 - **Creating multiple roots casually.** A normal application should use one root window and additional top-level windows only when the design requires them.
 - **Confusing widget state with application authorization.** UI state is feedback and interaction control, not a security boundary.
 
-## Exam focus
+## Trace a GUI event loop for the exam
 
 - Distinguish a control, an event, a callback, an event loop, and a toolkit.
 - Explain why event-driven code registers handlers and then yields to the GUI loop.
@@ -136,7 +223,7 @@ Finally, `mainloop()` begins processing. The program does not call `check_asset`
 - Recognize why a long-running callback harms responsiveness.
 - Explain the role of Tkinter as Python's interface to Tcl/Tk.
 
-## Summary
+## Check what enters and leaves the event queue
 
 - GUI controls present information or accept user interaction.
 - Events report input or window activity, and callbacks implement responses.

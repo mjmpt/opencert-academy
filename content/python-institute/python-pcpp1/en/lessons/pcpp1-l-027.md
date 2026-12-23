@@ -12,14 +12,14 @@ origin: ai-draft
 sources:
 - url: https://peps.python.org/pep-0008/
   title: PEP 8, Style Guide for Python Code
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Imports should usually be on separate lines
   - Imports should be grouped in the following order
   - Function names should be lowercase, with words separated by underscores
 - url: https://docs.python.org/3/tutorial/
   title: The Python Tutorial
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - This tutorial introduces the reader informally to the basic concepts
   - This tutorial introduces the reader informally to the basic concepts
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A module's imports obscure which names are local
 
 A regional operations team inherits a Python 3 service that reads maintenance windows and pages the on-call engineer. During an incident, responders cannot tell which modules provide the scheduling logic, and a variable named `l` is mistaken for the number one in a log review. You are assigned a small cleanup before the next change window. The task is to make dependencies and responsibilities easy to scan without changing behavior.
 
-## What you need to know
+## PEP 8 import ordering and naming conventions
 
 ### Imports establish visible dependencies
 
@@ -71,7 +71,7 @@ Style changes should preserve semantics. Renaming a local variable is usually st
 | `from module import Name` | Exact imported symbol | One or a few stable names are needed | The defining module is less visible at use |
 | `from module import *` | Names are implicit | Rarely suitable for application modules | Collisions and unclear provenance |
 
-## How it works in practice
+## Separate names by source and purpose
 
 The service has a local schedule parser, uses the standard library for dates and imports an HTTP client for notification delivery. This refactor keeps those categories visible and uses names that match their roles. The example is ordinary Python 3 and can be saved as `notify.py` after installing the project's declared `httpx` dependency.
 
@@ -124,7 +124,27 @@ Before committing, check semantics as well as appearance. The timestamps must be
 
 If the codebase uses a formatter or linter, configure it to match the project's accepted rules and apply it consistently. A formatter can enforce mechanical layout, but it cannot decide whether `owner_email` is accurate or whether a public method can safely be renamed. Review the diff for unexpected movement and ensure the change did not alter imports with side effects. Run the existing unit tests and a focused test of the notification decision.
 
-## Common pitfalls
+## Use a standard-library namespace at the call site
+
+[PEP 8's import section](https://peps.python.org/pep-0008/#imports) describes grouping imports and generally preferring absolute imports. The [Python module tutorial](https://docs.python.org/3/tutorial/modules.html) demonstrates referring to a member through the imported name. The exercise keeps the origin of path and text operations visible.
+
+```python
+import os.path
+from pathlib import PurePosixPath
+
+REPORT_SUFFIX = ".csv"
+
+def report_name(path):
+    name = PurePosixPath(path).name
+    return os.path.splitext(name)[0] + REPORT_SUFFIX
+
+assert report_name("reports/daily.txt") == "daily.csv"
+print(report_name("reports/daily.txt"))
+```
+
+Both imports in this fixture are from the standard library, so they belong to the same group. The module qualification makes the origin of splitext visible. The constant and function names follow convention and provide different cues about purpose. When an application has local and third-party imports as well, separate the groups and avoid reusing an imported name for unrelated data in the same scope.
+
+## Keep imports explicit and avoid shadowing
 
 - **Combining unrelated imports on one line.** Keep separate imports so each dependency is easy to identify.
 - **Using wildcard imports.** Import explicit names to preserve provenance and avoid accidental collisions.
@@ -132,7 +152,7 @@ If the codebase uses a formatter or linter, configure it to match the project's 
 - **Using an ambiguous one-letter name.** Prefer names that remain readable in logs, reviews, and incident notes.
 - **Renaming a public API without checking callers.** Search the repository and plan compatibility before changing an interface.
 
-## Exam focus
+## Recognize common import and naming conventions
 
 - Recognize the conventional grouping and separation of imports.
 - Choose an import form that keeps a name's origin understandable.
@@ -140,7 +160,7 @@ If the codebase uses a formatter or linter, configure it to match the project's 
 - Apply consistency while respecting an existing project's documented style.
 - Distinguish a style-only refactor from a change that alters a public interface.
 
-## Summary
+## Verify what name the caller actually resolves
 
 - Imports make module dependencies visible and should be grouped consistently.
 - Explicit imports help readers trace where a name originates.

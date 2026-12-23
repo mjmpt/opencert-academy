@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Classes (Python Tutorial)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - classes provide a means of bundling data and functionality together
   - a derived class can override any methods of its base class or classes
 - url: https://docs.python.org/3/reference/datamodel.html
   title: Data Model (Python Language Reference)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Every object has an identity, a type and a value
   - Objects are never explicitly destroyed
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A reporting service needs a replaceable formatter
 
 A city transit operations team is consolidating Python services that send status events to different destinations. The old design subclasses a database client, an HTTP client, and a file writer to get their methods, even though each service only needs to use one of them. A library update changed a client method signature and broke an unrelated reporting class. The team must decide where inheritance expresses a genuine subtype and where a contained collaborator is safer.
 
-## What you need to know
+## Composition, inheritance, and polymorphic interfaces
 
 ### Ownership is different from “is a”
 
@@ -63,7 +63,7 @@ Inheritance remains a sound choice for a stable family of interchangeable object
 
 If subclasses need to disable base behavior, override methods with incompatible meanings, or carry many special-case flags, the base contract may be wrong. Prefer smaller collaborators or separate implementations behind one interface. Replacing inheritance with composition is not an automatic rule. The right choice depends on substitutability, shared invariants, lifecycle, and how likely each part is to vary independently.
 
-## How it works in practice
+## Swap a delegate without changing service state
 
 The transit service receives a sender and delegates event delivery. Both implementations expose `send`, but the service does not inherit from either one. A production system would add timeout policy, structured logging, and retry rules based on the idempotency guarantees of its destination. This small example isolates the object relationship and remains executable on Python 3.
 
@@ -134,7 +134,36 @@ For an operations change, document the collaborator contract in one place: metho
 | Resource lifecycle | Owner can explicitly manage a contained resource | Parent lifecycle is part of every child’s contract |
 | Testing | Inject a fake collaborator | Exercise each subtype through base expectations |
 
-## Common pitfalls
+## Inject a formatter and exercise it through one caller
+
+The [Python classes tutorial's discussion of inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance) describes shared methods through a class relationship. Its [names and objects discussion](https://docs.python.org/3/tutorial/classes.html#a-word-about-names-and-objects) explains references to shared objects. The fixture gives a service a formatter object instead of inheriting from its implementation.
+
+```python
+class Report:
+    def __init__(self, formatter):
+        self.formatter = formatter
+
+    def line(self, record):
+        return self.formatter.render(record)
+
+class Text:
+    def render(self, record):
+        return f"record {record}"
+
+class Ticket:
+    def render(self, record):
+        return f"ticket {record}"
+
+report = Report(Text())
+assert report.line("R14") == "record R14"
+report.formatter = Ticket()
+assert report.line("R14") == "ticket R14"
+print(report.line("R14"))
+```
+
+Both delegates implement the one method the caller needs. Neither needs to inherit from Report. Changing the collaborator keeps the service object and its interface intact. A contract test should also check behavior with invalid input if the caller relies on a consistent exception or sentinel across delegates.
+
+## Keep behavioral compatibility visible to callers
 
 - **Subclassing a library client only to reuse its methods.** Store the client and call the small operations the service needs.
 - **Assuming matching method names guarantee compatibility.** Confirm inputs, return values, and failure behavior for every implementation.
@@ -143,7 +172,7 @@ For an operations change, document the collaborator contract in one place: metho
 - **Catching every collaborator exception.** Handle failures only where the service can make a meaningful recovery decision.
 - **Rejecting all inheritance.** Use it when a child preserves the base contract and shares stable behavior or invariants.
 
-## Exam focus
+## Compare delegation and subtype relationships for the exam
 
 - Classify a relationship as subtype inheritance or object composition from the caller’s expectations.
 - Trace runtime method dispatch when different implementations share a method contract.
@@ -151,7 +180,7 @@ For an operations change, document the collaborator contract in one place: metho
 - Identify lifecycle and error-handling decisions created by a contained collaborator.
 - Recognize a subclass that violates substitutability by changing the meaning of an inherited operation.
 
-## Summary
+## Test interchangeable behavior at one call site
 
 - Composition models a “uses” relationship by storing and delegating to another object.
 - Inheritance models a subtype relationship and carries a behavioral contract.

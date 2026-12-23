@@ -12,14 +12,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/socket.html
   title: socket, Low-level networking interface
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - function returns a socket object
   - OSError
   - "Set blocking or non-blocking mode of the socket"
 - url: https://docs.python.org/3/library/urllib.request.html
   title: urllib.request, Extensible library for opening URLs
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "The optional timeout parameter specifies a timeout in seconds"
   - "The optional timeout parameter specifies a timeout in seconds"
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A stream reader waits without a bound
 
 A manufacturing company has an approved internal TCP service that accepts one newline-terminated status request and returns one newline-terminated response. An operations engineer needs a Python 3 diagnostic client that reports connection failures clearly and does not hang when the service stops responding. The protocol is documented by the service owner, so the client must follow its byte encoding and message boundary rules instead of guessing from a successful connection.
 
-## What you need to know
+## Socket lifecycle, byte streams, and timeouts
 
 ### A socket is a managed operating system resource
 
@@ -75,7 +75,7 @@ A connection being accepted proves a limited fact: something at the destination 
 | `recv` returns `b''` | Peer closed its sending side | Detecting EOF | Decide whether EOF is valid for this protocol |
 | `socket.makefile()` | Wraps socket operations with file-like methods | Line-oriented protocols | Coordinate buffering and socket timeouts carefully |
 
-## How it works in practice
+## Verify one complete local message and EOF
 
 The following diagnostic follows the described newline protocol. It uses a reserved documentation address as a placeholder, so the operator must replace it with an explicitly approved service endpoint before execution. The code sets a timeout, sends an encoded request, reads until a newline, and rejects an overlong response.
 
@@ -117,7 +117,90 @@ This code makes the protocol assumptions visible. The `STATUS` command and newli
 
 The code distinguishes transport errors from invalid protocol responses. A timeout can occur while connecting, sending, or reading. An `OSError` covers other socket failures. An empty byte string means the peer closed its sending side; because this example requires a terminating newline, closure before the delimiter is treated as an incomplete response. UTF-8 decoding is strict so corrupted data is not silently replaced. If the protocol permits arbitrary bytes, retain bytes and parse according to that protocol instead.
 
-## Common pitfalls
+## Receive one bounded frame over a local socket pair
+
+The [Python socket reference](https://docs.python.org/3/library/socket.html#socket.socketpair) creates a pair of connected sockets for a local example. Its [sendall reference](https://docs.python.org/3/library/socket.html#socket.socket.sendall) documents sending all bytes or reporting an error. The fixture encodes one newline-delimited report label without contacting a remote host.
+
+```python
+import socket
+
+left, right = socket.socketpair()
+with left, right:
+    right.settimeout(1)
+    left.sendall(b"R14\n")
+    left.shutdown(socket.SHUT_WR)
+    with right.makefile("rb") as records:
+        frame = records.readline(17)
+        if len(frame) > 16 or not frame.endswith(b"\n"):
+            raise ValueError("invalid frame")
+        assert frame == b"R14\n"
+        assert records.readline(17) == b""
+        print(frame[:-1].decode("ascii"))
+```
+
+The receiver applies a maximum read and checks for a line delimiter. A stream transport can split or combine writes, so one send call does not define the receiver's message boundaries. The peer's send-side shutdown makes EOF observable after the single frame. Context managers release the fixture resources. If a timeout occurs while reading from a makefile wrapper, treat the wrapper as no longer suitable for continued parsing, as the socket documentation warns its buffer can be inconsistent after a timeout.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-036-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Receive a bounded local stream message",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Send the fixture bytes"
+    },
+    {
+      "id": "phase1",
+      "label": "Read a bounded frame"
+    },
+    {
+      "id": "phase2",
+      "label": "Confirm end of stream"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Send the fixture bytes",
+      "note": "The local sender writes a label followed by the agreed line delimiter.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Read a bounded frame",
+      "note": "The receiver applies the read limit and confirms that the last byte ends the frame.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Confirm end of stream",
+      "note": "The peer stops writing, so the subsequent read reaches EOF and the fixture closes its sockets.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep message framing and failure handling explicit
 
 - **Assuming one receive call returns the whole reply.** TCP can split or combine data. Accumulate until the documented frame boundary appears.
 - **Using `send` without checking the byte count.** Use `sendall` for a complete small frame or loop over the unsent portion.
@@ -126,7 +209,7 @@ The code distinguishes transport errors from invalid protocol responses. A timeo
 - **Catching only one narrow exception.** DNS and operating system failures may be different `OSError` subclasses. Handle the relevant family while keeping programming errors visible.
 - **Assuming successful TCP means a valid response.** Check framing, encoding, and application-level meaning after connecting.
 
-## Exam focus
+## Trace socket operations for the exam
 
 - Construct a socket using an appropriate family and stream type for a TCP client.
 - Pass host and port in the expected address form and handle connection errors.
@@ -134,7 +217,7 @@ The code distinguishes transport errors from invalid protocol responses. A timeo
 - Account for partial reads and writes in a stream protocol.
 - Set timeouts and close sockets even when an operation fails.
 
-## Summary
+## Check bounds and cleanup without remote access
 
 - A socket is an operating system backed communication resource that must be closed.
 - TCP delivers an ordered byte stream, not application messages.

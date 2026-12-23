@@ -11,14 +11,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/howto/descriptor.html
   title: Descriptor guide (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Descriptor protocol
   - __get__()
   - __set__()
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Classes (Python tutorial)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Attributes may be read-only or writable
   - writable attributes may also be deleted
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two fields need the same validation without shared value state
 
 A regional health equipment company has several configuration classes that store service endpoints and retry limits. Different teams implemented validation independently, and one model accepts an empty endpoint while another rejects it. A maintainer wants one reusable attribute rule that works for multiple fields and reports which field failed.
 
-## What you need to know
+## Descriptors, per-instance storage, and set_name
 
 ### The descriptor protocol
 
@@ -66,7 +66,7 @@ Descriptors are part of Python's normal attribute lookup machinery, so debugging
 | Shared validator function | High for validation logic | Passed as normal arguments | Repeated checks with explicit call sites |
 | Descriptor object | Reusable through class attributes | Captured by `__set_name__` | Repeated managed fields with attribute syntax |
 
-## How it works in practice
+## Observe reads through the instance and class
 
 The configuration team requires non-empty endpoint strings. A descriptor stores each value using a distinct backing name derived from the declared field. Its getter also supports class-level inspection, and its setter rejects values before modifying the instance.
 
@@ -108,7 +108,103 @@ A descriptor can implement deletion if the data model has a meaningful deletion 
 
 Keep the descriptor focused on the field contract. It should not decide whether a host is reachable or whether credentials are authorized. Those checks involve external conditions and can change after validation. The caller that performs a connection can handle availability and authentication failures. A value descriptor should establish local properties of the assigned value, such as type, normalized form, and allowed range.
 
-## Common pitfalls
+## Apply one reusable validator to different attributes
+
+The [Python Descriptor HOWTO](https://docs.python.org/3/howto/descriptor.html#customized-names) shows using `__set_name__()` to learn the managed attribute name. Its validator examples store each instance's value separately. The adapted descriptor accepts nonnegative training counts.
+
+```python
+class Nonnegative:
+    def __set_name__(self, owner, name):
+        self.backing = "_" + name
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        try:
+            return instance.__dict__[self.backing]
+        except KeyError:
+            raise AttributeError(self.backing) from None
+
+    def __set__(self, instance, value):
+        if value < 0:
+            raise ValueError("negative count")
+        instance.__dict__[self.backing] = value
+
+class Counts:
+    planned = Nonnegative()
+    observed = Nonnegative()
+
+first, second = Counts(), Counts()
+first.planned, first.observed, second.planned = 4, 2, 8
+assert first.planned == 4 and first.observed == 2 and second.planned == 8
+assert isinstance(Counts.planned, Nonnegative)
+assert not hasattr(second, "observed")
+print(first.observed)
+```
+
+The descriptor keeps metadata about its backing attribute, and the instance dictionary holds the actual counts. Two instances do not share those stored values. Reading the attribute on the class returns the descriptor itself for inspection. Separate descriptor instances on planned and observed receive distinct names.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-014-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Follow a reusable descriptor across instance accesses",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Bind the field name"
+    },
+    {
+      "id": "phase1",
+      "label": "Validate and store the value"
+    },
+    {
+      "id": "phase2",
+      "label": "Read instance or class metadata"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Bind the field name",
+      "note": "Class creation calls __set_name__ with the managed attribute name.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Validate and store the value",
+      "note": "The descriptor puts data in the owning instance's dictionary.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Read instance or class metadata",
+      "note": "An object read returns its stored value. A class read returns the descriptor.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Verify storage names and descriptor precedence
 
 - **Keeping managed values on the descriptor object.** Descriptor instances are shared by all instances of the owner class. Store per-object values separately.
 - **Assuming the managed instance is always present.** Class-level access normally passes `None`; handle it before reading instance storage.
@@ -116,14 +212,14 @@ Keep the descriptor focused on the field contract. It should not decide whether 
 - **Reusing one name-sensitive descriptor instance for several fields.** Each field should have its own descriptor metadata.
 - **Assuming every host has `__dict__`.** Account for classes using `__slots__` or use another explicit storage strategy.
 
-## Exam focus
+## Trace descriptor calls for the exam
 
 - Recognize `__get__`, `__set__`, and `__delete__` as descriptor hooks for attribute behavior.
 - Trace the roles of the descriptor, managed instance, and owner class in `__get__`.
 - Explain how `__set_name__` helps a descriptor manage distinct fields.
 - Select a property for local behavior and a descriptor when the same attribute policy is reused.
 
-## Summary
+## Confirm validation and state isolation
 
 - A descriptor customizes attribute access when its instance is stored on a class.
 - `__get__`, `__set__`, and `__delete__` define read, assignment, and deletion behavior.

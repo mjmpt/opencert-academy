@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/functions.html#staticmethod
   title: Built-in Functions, staticmethod (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - A static method does not receive an implicit first argument
   - A static method can be called either on the class
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Classes (Python tutorial)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Each class instance can have attributes attached to it for maintaining its state
   - Class instances can also have methods
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A validation rule needs no service instance
 
 A regional utility receives meter readings from several collection systems. A support ticket reports that malformed readings reached the import queue because each caller performed a slightly different check. The Python maintainer wants one visible validation rule beside the reading model, while keeping the rule independent of any particular reading object.
 
-## What you need to know
+## Static methods and unmapped receiver arguments
 
 ### Choose the method from the data it needs
 
@@ -63,7 +63,7 @@ The class body is a namespace and a place to define attributes and methods. The 
 
 Do not select a static method merely because it lacks `self` today. If the operation is expected to vary by subclass, class-level settings, or construction type, a class method may be the better interface. Conversely, adding `cls` without using the class object creates a misleading dependency. The method signature should describe what the operation truly needs.
 
-## How it works in practice
+## Run the same predicate through class and instance
 
 The importer accepts meter codes in the form `MTR-` followed by six digits. Validation must run before a row is queued. The following program uses a static method for syntax and an instance method for a configured meter's label:
 
@@ -108,7 +108,25 @@ If the input contract is stricter than `str`, keep the explicit type test. Witho
 
 Tests should cover valid and invalid boundaries: wrong prefix, too few digits, extra suffix, non-string input, and valid leading zeroes. A leading zero is significant in an identifier, so converting the code to an integer would destroy information. Test through the public class API and through construction because both are supported paths. Avoid tests that inspect the decorator object itself when behavior is what matters.
 
-## Common pitfalls
+## Keep an unbound limit predicate independent of instances
+
+The [Python staticmethod reference](https://docs.python.org/3/library/functions.html#staticmethod) specifies that a static method receives no implicit first argument and can be accessed through either a class or instance. This fixture uses an explicit input and limit.
+
+```python
+class Quota:
+    @staticmethod
+    def allowed(value, limit):
+        return 0 <= value <= limit
+
+assert Quota.allowed(4, 4)
+assert not Quota().allowed(5, 4)
+assert not Quota.allowed(-1, 4)
+print(Quota.allowed(4, 4))
+```
+
+The call behaves the same when looked up through an instance, because the descriptor does not insert the instance into the function arguments. The method is associated with quota validation but gets its relevant data from explicit parameters. Test both neighboring values around the upper threshold. If a later rule needs the object's configured limit, choose an instance method or pass the configuration intentionally. What makes the choice visible is whose state the operation needs.
+
+## Do not force a state dependency into a pure check
 
 - **Leaving `self` in the signature.** A static call would then require a spurious first value. Remove the receiver if the method needs no instance.
 - **Using `cls` in a static method.** Python will not supply it. Choose `@classmethod` if the method needs the calling class.
@@ -116,14 +134,14 @@ Tests should cover valid and invalid boundaries: wrong prefix, too few digits, e
 - **Putting unrelated helpers on a class.** Keep a general-purpose function at module scope when the class does not own its meaning.
 - **Treating a static method as pure by definition.** Review global access, I/O, and mutation separately; the decorator does not prohibit them.
 
-## Exam focus
+## Identify static methods from call behavior
 
 - Recognize that a static method has no automatically supplied receiver.
 - Select a static method for logic that uses explicit arguments without instance or class state.
 - Distinguish a static validator from an instance operation that reads `self`.
 - Predict why both class-level and instance-level access can call a static method.
 
-## Summary
+## Check callable inputs and type contracts
 
 - Static methods keep class-related helpers grouped without implicit binding.
 - Their parameters contain only values supplied by the caller.

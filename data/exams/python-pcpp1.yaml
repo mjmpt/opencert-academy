@@ -1,6 +1,7 @@
-# Python Institute PCPP1-32-101 facts verified against official pages on 2026-12-13.
+# Python Institute PCPP1-32-101 facts verified against official pages on 2026-12-23.
 exams:
   - id: python-pcpp1
+    archetype: dev-code
     vendor: Python Institute
     name: "Certified Professional Python Programmer Level 1"
     code: PCPP-32-101
@@ -8,7 +9,7 @@ exams:
     target_for_content: true
     version_notes: "PCPP1-32-101 remains active until November 30, 2027. PCPP1-32-102 was released November 9, 2026, but is excluded from this record because its version-specific official exam pages do not explicitly state exam languages."
     exam_languages: [en]
-    language_notes: "The PCPP1-32-101 exam information page explicitly lists English. Polish is not listed. The newer PCPP1-32-102 outline does not explicitly list exam languages, so no language is inferred for it. Checked 2026-12-13."
+    language_notes: "The PCPP1-32-101 exam information page explicitly lists English. Polish is not listed. The newer PCPP1-32-102 outline does not explicitly list exam languages, so no language is inferred for it. Checked 2026-12-23."
     question_count: 45
     question_types: [single-select, multiple-select, coding, scenario-based, interactive]
     duration_minutes: 65
@@ -18,7 +19,7 @@ exams:
     price_usd: "from $325 purchase voucher; region-dependent pricing may vary"
     retirement: "Active until November 30, 2027 (sunset date)"
     level: professional
-    checked: 2026-12-13
+    checked: 2026-12-23
     notes: "Professional-level credential. No formal prerequisites; prior PCAP is recommended. Credential validity for this version is lifetime. Syllabus page describes single-select, multiple-select, coding, scenario-based, and interactive items. The certification page's format row lists single- and multiple-select questions with Python 3.x."
     sources:
       - https://pythoninstitute.org/pcpp1-32-101

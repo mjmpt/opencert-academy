@@ -11,18 +11,18 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/datamodel.html#object.__getitem__
   title: 'Python Data Model: Special Method Names'
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Called to implement subscription
   - inappropriate type
 - url: https://docs.python.org/3/reference/datamodel.html#object.__getattr__
   title: 'Python Data Model: Customizing Attribute Access'
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Called when the default attribute access fails
 - url: https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
   title: PCPP1-32-101 Exam Syllabus
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - attribute access
   - container access
@@ -36,11 +36,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A data model needs indexed records and optional metadata
 
 A regional operations group receives device readings from several sites. The ingestion service keeps an ordered sequence of records and a separate mapping of readings by device name. A downstream analyst wants familiar subscription syntax, while a support tool needs a computed attribute for the latest reading. The existing wrapper returns `None` for every missing item, making a bad device name look like a valid empty result. The team needs a predictable interface that preserves Python’s normal error signals.
 
-## What you need to know
+## Item protocols and attribute fallback behavior
 
 ### Subscription is a protocol with a contract
 
@@ -70,7 +70,7 @@ For one-off computed values, a `property` is often simpler than `__getattr__`. U
 | Dynamic optional field family | `__getattr__` | Raise `AttributeError` for unsupported names |
 | Membership check | `__contains__` or iteration | Define whether membership checks keys or values |
 
-## How it works in practice
+## Trace a successful lookup and a missing field
 
 A support dashboard needs a small read-only view over records. The sequence accepts positions and slices. A separate readings view uses string keys. The dynamic device object exposes only `latest` and `count`, while retaining ordinary attributes such as `name`.
 
@@ -143,7 +143,93 @@ Dynamic access deserves tests for ordinary fields too. Confirm that `view.name` 
 
 Avoid implementing `__getattribute__` merely to make a computed property. If interception is required for a proxy, delegate to `object.__getattribute__(self, name)` for ordinary local fields and add a narrow fallback. Otherwise, recursive access such as `self._data` inside `__getattribute__` can invoke itself repeatedly. This is a more advanced hook with a larger correctness cost than `__getattr__`.
 
-## Common pitfalls
+## Return an attribute fallback only for its documented name
+
+The [Python data model on attribute access](https://docs.python.org/3/reference/datamodel.html#object.__getattr__) defines the fallback after ordinary lookup fails. Its [container protocol](https://docs.python.org/3/reference/datamodel.html#object.__getitem__) documents indexed access. The adapted object uses separate paths for these two operations.
+
+```python
+class QueueReport:
+    def __init__(self):
+        self.rows = ("R14", "R16")
+
+    def __getitem__(self, index):
+        return self.rows[index]
+
+    def __getattr__(self, name):
+        if name == "pending":
+            return len(self.rows)
+        raise AttributeError(name)
+
+report = QueueReport()
+assert report[1] == "R16"
+assert report.pending == 2
+assert not hasattr(report, "pendng")
+print(report.pending)
+```
+
+A direct row lookup uses the tuple through the item protocol. The already-present rows attribute never falls back to the hook. Pending is absent from ordinary lookup so the hook computes it. A misspelled field raises `AttributeError`, which lets `hasattr()` report false rather than treating the misspelling as real data.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-004-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Trace lookup for present, calculated, and unknown fields",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Read a stored attribute"
+    },
+    {
+      "id": "phase1",
+      "label": "Compute the virtual count"
+    },
+    {
+      "id": "phase2",
+      "label": "Report an unknown attribute"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Read a stored attribute",
+      "note": "Ordinary lookup finds rows and returns it without running the hook.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Compute the virtual count",
+      "note": "The missing pending attribute reaches __getattr__, which returns the count.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Report an unknown attribute",
+      "note": "An unsupported name raises AttributeError so introspection does not report it present.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Raise the exception expected by the protocol
 
 - **Returning `None` for absent entries.** Preserve `KeyError`, `IndexError`, or `AttributeError` so callers can distinguish missing data from a real null value.
 - **Treating a sequence and mapping as identical.** Validate accepted key types and use the exception that matches the container contract.
@@ -152,7 +238,7 @@ Avoid implementing `__getattribute__` merely to make a computed property. If int
 - **Using `__getattribute__` for a simple derived field.** Prefer a property, and reserve interception for carefully tested proxy behavior.
 - **Allowing open-ended dynamic names.** Restrict the fallback namespace and raise `AttributeError` for everything else.
 
-## Exam focus
+## Distinguish indexing from attribute access for the exam
 
 - Identify the method invoked by subscription and the type of object passed for a slice.
 - Select `TypeError`, `IndexError`, and `KeyError` based on whether the type or value is invalid.
@@ -160,7 +246,7 @@ Avoid implementing `__getattribute__` merely to make a computed property. If int
 - Explain how `in` uses `__contains__`, iteration, or the sequence protocol.
 - Choose a property for a stable computed attribute and a narrow fallback for dynamic names.
 
-## Summary
+## Verify every supported lookup path
 
 - `__getitem__` gives meaning to subscription and can receive keys, integer indexes, or slices.
 - Containers should preserve meaningful Python exceptions for invalid types and missing values.

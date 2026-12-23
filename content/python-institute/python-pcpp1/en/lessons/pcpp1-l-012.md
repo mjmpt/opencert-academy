@@ -12,14 +12,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/abc.html
   title: abc, Abstract Base Classes (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - these and their descendants will be considered subclasses of the registering ABC by the built-in issubclass()
     function
   - the registering ABC won’t show up in their MRO
 - url: https://peps.python.org/pep-3119/
   title: PEP 3119, Introducing Abstract Base Classes
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The last two asserts are equivalent to the following two
   - This implementation can be called via the super mechanism
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A registered type passes type checks but lacks a behavior
 
 A data platform accepts storage backends maintained by internal teams and by an older vendor package. The internal backends can inherit a shared implementation, but the vendor class cannot be edited or made to inherit from the platform’s base class. The platform team must decide whether to require a real inheritance contract or only recognize the external type for classification.
 
-## What you need to know
+## Virtual registration and actual method resolution
 
 ### Regular inheritance carries behavior
 
@@ -72,7 +72,7 @@ ABCs combine nominal inheritance with recognition hooks. A `__subclasshook__` ca
 
 For plugin systems, treat discovery and validation as separate steps. Discovery finds an entry point or configured class. ABC construction checks that ordinary subclasses fulfilled abstract names. A startup validation test checks expected behavior with a controlled fixture. A health check may check environment-dependent services. Keeping those steps separate makes failures easier to explain and avoids treating a true `issubclass` result as proof of operational readiness.
 
-## How it works in practice
+## Check registration and concrete support separately
 
 The platform can use a real ABC for maintained implementations, then wrap an older vendor class. The example runs on Python 3 and illustrates why registration alone would not supply the `describe` method.
 
@@ -137,7 +137,33 @@ Suppose another external class already implements the exact required behavior an
 
 The team should avoid using an ABC as a runtime schema validator for arbitrary objects. `isinstance` answers a relationship question according to the ABC machinery. It does not inspect every value, contact a backend, or guarantee that methods will succeed. At startup, instantiate maintained subclasses, run a small contract test using temporary storage, and separately check production credentials and mounts. For third-party implementations, keep an adapter boundary with explicit error conversion and input validation.
 
-## Common pitfalls
+## Show that virtual registration does not supply an implementation
+
+The [Python ABCMeta reference](https://docs.python.org/3/library/abc.html#abc.ABCMeta) describes `register()` and explains that a registered type is absent from the ABC's actual inheritance path. The adapted test separates the type relationship from a method supplied by the ABC.
+
+```python
+from abc import ABC
+
+class ReportSource(ABC):
+    def source_kind(self):
+        return "report"
+
+class Adapter:
+    def read(self):
+        return ("R14",)
+
+ReportSource.register(Adapter)
+candidate = Adapter()
+assert isinstance(candidate, ReportSource)
+assert ReportSource not in Adapter.__mro__
+assert not hasattr(candidate, "source_kind")
+assert candidate.read() == ("R14",)
+print(isinstance(candidate, ReportSource))
+```
+
+The type check succeeds because the registration identifies a virtual subclass. It does not place ReportSource in Adapter's MRO, so its method is not acquired. A plugin interface that needs both an abstract classification and a source-kind method must check the actual behavior. The registered fixture here demonstrates how those decisions differ without relying on third-party plugin code.
+
+## Avoid assuming registration injects methods
 
 - **Expecting registered classes to inherit helper methods.** Registration changes recognition only. Use inheritance or a delegating adapter when code needs behavior.
 - **Assuming virtual registration enforces abstract members.** The registered class is not made abstract. Test its contract explicitly.
@@ -145,7 +171,7 @@ The team should avoid using an ABC as a runtime schema validator for arbitrary o
 - **Putting `@abstractmethod` outside `@property` or `@classmethod`.** The abstract marker should be the innermost decorator.
 - **Adding a custom metaclass without considering `ABCMeta`.** The abstract tracking can be lost or produce a conflict. Derive compatibly when necessary.
 
-## Exam focus
+## Distinguish actual and virtual subclasses for the exam
 
 - Compare ordinary subclassing with virtual subclass registration.
 - Recall that virtual registration affects `isinstance` and `issubclass` but does not add the ABC to the MRO.
@@ -153,7 +179,7 @@ The team should avoid using an ABC as a runtime schema validator for arbitrary o
 - Recognize that abstract methods can include reusable implementations called through `super()`.
 - Separate type recognition from behavioral testing and operational health checks.
 
-## Summary
+## Verify behavior after any ABC registration
 
 - Ordinary inheritance provides method lookup and abstract requirement enforcement.
 - `register` makes an unrelated class count as a virtual subclass for ABC checks.

@@ -12,13 +12,13 @@ status: draft
 sources:
 - url: https://docs.python.org/3/library/tkinter.html
   title: tkinter, Python interface to Tcl/Tk
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - standard Python interface
   - event queue
 - url: https://docs.python.org/3/library/tkinter.ttk.html
   title: tkinter.ttk, Tk themed widgets
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - themed widget set
   - geometry managers
@@ -32,11 +32,11 @@ review:
 exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
 ---
 
-## Scenario
+## A toolkit choice must preserve a tested application action
 
 A regional support team uses a desktop tool to review device exceptions before a maintenance window. The prototype was written for one technician, but now it must run on several operating systems and be maintained by a rotating team. The lead needs to decide what the GUI toolkit provides, where application rules belong, and how events should trigger safe, understandable responses.
 
-## What you need to know
+## Toolkit interfaces, callbacks, and separation of concerns
 
 ### A toolkit provides a working vocabulary
 
@@ -74,7 +74,7 @@ When comparing toolkits, consider platform support, deployment footprint, contro
 
 For Tkinter specifically, classic Tk and ttk widgets coexist. Ttk widgets share the same widget hierarchy, geometry managers, variable coupling, and event binding machinery. They do not accept every classic styling option. For example, code that expects `fg` and `bg` on a ttk label must be revised to use a style. Thus toolkit migration is not simply a rename of widget classes. Verify the supported options and behavior for the selected widget family.
 
-## How it works in practice
+## Compare a pure operation with a widget-triggered call
 
 The support tool displays one exception and lets the operator acknowledge it. The interface delegates the policy decision to a plain Python function. In this example, the callback is deliberately short, all GUI access stays in the GUI callback, and both the button and Return key share the same action function.
 
@@ -135,7 +135,35 @@ The `<Return>` binding is applied to the root, so the example demonstrates event
 
 Inspect widgets on each target system. Ttk aims to use platform theme behavior, but the application still owns labels, focus order, error messages, and meaningful actions. Check keyboard navigation and readable status text. Run `python -m tkinter` on the target installation if no window appears.
 
-## Common pitfalls
+## Trigger a documented ttk command from a native fixture
+
+The [tkinter.ttk documentation](https://docs.python.org/3/library/tkinter.ttk.html#tkinter.ttk.Button) describes Button and its `invoke()` operation. The fixture keeps the application transformation independent, then connects it to a visible state update.
+
+```python
+import tkinter as tk
+from tkinter import ttk
+
+def normalize(text):
+    return text.strip().lower()
+
+window = tk.Tk()
+try:
+    window.withdraw()
+    status = tk.StringVar(window, value="idle")
+    button = ttk.Button(window, text="Apply", command=lambda: status.set(normalize(" READY ")))
+    button.pack()
+    assert normalize(" READY ") == "ready"
+    assert status.get() == "idle"
+    button.invoke()
+    assert status.get() == "ready"
+    print(status.get())
+finally:
+    window.destroy()
+```
+
+The pure function can be tested without building any toolkit objects, while the native widget test verifies that invoking the control updates the associated StringVar. A future toolkit can keep the string transformation and replace only the event connection. Verify both the application operation and the wiring.
+
+## Keep application rules outside widget implementation
 
 - **Assuming the GUI toolkit enforces business policy.** Keep authorization and state checks in an application layer that can be tested independently.
 - **Using a binding where a semantic command is available.** Prefer the widget's action option when it gives the expected activation behavior.
@@ -144,7 +172,7 @@ Inspect widgets on each target system. Ttk aims to use platform theme behavior, 
 - **Expecting classic style options on ttk widgets.** Ttk uses style configuration for appearance and has a different option set.
 - **Assuming Tkinter is present in every Python package.** Verify the Python distribution and Tcl/Tk installation on supported platforms.
 
-## Exam focus
+## Recognize portable GUI design decisions for the exam
 
 - Describe the responsibilities of a GUI toolkit and distinguish them from application rules.
 - Compare event bindings with semantic widget callbacks.
@@ -152,7 +180,7 @@ Inspect widgets on each target system. Ttk aims to use platform theme behavior, 
 - Identify consequences of a long-running event handler.
 - Choose GUI components that make interaction intent clear.
 
-## Summary
+## Test an event action without depending on pointer input
 
 - A toolkit provides widgets, layout, drawing, and event processing facilities.
 - Tkinter exposes Tcl/Tk through Python; ttk supplies themed widget alternatives.

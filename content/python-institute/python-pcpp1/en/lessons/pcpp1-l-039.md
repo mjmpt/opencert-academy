@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/sqlite3.html
   title: sqlite3, DB-API 2.0 interface for SQLite databases
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - DB-API 2.0 interface for SQLite databases
   - Connection objects
 - url: https://docs.python.org/3/library/sqlite3.html#transaction-control
   title: sqlite3 transaction control
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Transaction control
 review:
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A partially saved report leaves database rows out of sync
 
 A small equipment service company records technician assignments in SQLite. A nightly import should change several work orders as one unit, but an invalid technician identifier currently leaves the team unsure which earlier updates persisted. The operator needs a clear transaction boundary, parameterized statements, and a recovery path that preserves the previous committed data.
 
-## What you need to know
+## Connections, transaction boundaries, and bound parameters
 
 ### Connections, cursors, and SQL
 
@@ -59,7 +59,7 @@ SQLite can enforce constraints such as primary keys and foreign keys. A foreign 
 
 By default, rows are tuples. Setting `Connection.row_factory` to `sqlite3.Row` allows access by column name while retaining indexed access. Choose a row representation that suits the caller. Avoid fetching an unbounded result set into memory when a cursor can be iterated. Use explicit columns instead of `SELECT *` in stable application code because schema changes can otherwise change the shape and meaning of the result.
 
-## How it works in practice
+## Verify rollback after a controlled constraint failure
 
 The service imports assignments with a transaction around all updates. Each incoming record is validated before SQL runs, and values remain bound parameters. If a work order is absent or a database constraint fails, the exception exits the context and the transaction is rolled back.
 
@@ -123,7 +123,96 @@ Use `commit()` only when you intentionally own the transaction boundary and are 
 
 SQLite is an embedded database, not a network database server. Its database file can be copied or backed up, but a live copy must be made using a safe backup method when concurrent activity could modify the database. The Python `Connection.backup()` method is designed to copy a database while it is being accessed. For a small administrative program, avoid hand-copying the file during active writes and then calling the result a consistent backup.
 
-## Common pitfalls
+## Verify rollback of a two-step local SQLite update
+
+The [Python sqlite3 transaction context example](https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager) documents automatic commit or rollback on context exit. Its [placeholder examples](https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) bind data through parameters. The lesson fixture uses an in-memory database with a known constraint.
+
+```python
+import sqlite3
+
+connection = sqlite3.connect(":memory:")
+try:
+    connection.execute("CREATE TABLE reports (identifier TEXT PRIMARY KEY)")
+    with connection:
+        connection.execute("INSERT INTO reports VALUES (?)", ("R14",))
+    try:
+        with connection:
+            connection.execute("INSERT INTO reports VALUES (?)", ("R16",))
+            connection.execute("INSERT INTO reports VALUES (?)", ("R14",))
+    except sqlite3.IntegrityError:
+        pass
+    else:
+        raise AssertionError("duplicate key should fail")
+    rows = connection.execute("SELECT identifier FROM reports ORDER BY identifier").fetchall()
+    assert rows == [("R14",)]
+    print(rows)
+finally:
+    connection.close()
+```
+
+The first work block commits its insert. In the next block the first statement succeeds and the duplicate key fails. Letting that error leave the transaction context triggers rollback of the whole new transaction, so R16 is absent afterward. Binding values preserves the statement's structure. The context manager handles the transaction but does not close the Connection, which is why the fixture closes it explicitly.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-039-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Track a committed row and a failed transaction",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Commit the first transaction"
+    },
+    {
+      "id": "phase1",
+      "label": "Reject the duplicate"
+    },
+    {
+      "id": "phase2",
+      "label": "Roll back the whole second block"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Commit the first transaction",
+      "note": "The R14 insert completes and the first work block exits normally.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Reject the duplicate",
+      "note": "The second work block inserts R16 and then hits the duplicate R14 key constraint.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Roll back the whole second block",
+      "note": "The exception leaves the transaction context and R16 is not persisted.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Separate transaction ownership from connection cleanup
 
 - **Building SQL with f-strings for values.** Use placeholders and a parameter sequence. String interpolation changes data into SQL syntax and can produce injection defects.
 - **Committing every row in a batch.** Keep one explicit transaction for the logical import when all-or-nothing behavior is required.
@@ -132,7 +221,7 @@ SQLite is an embedded database, not a network database server. Its database file
 - **Catching an error and continuing inside a failed transaction.** Propagate it or roll back deliberately before taking another action.
 - **Assuming declared foreign keys are enforced automatically.** Enable and verify enforcement for each relevant connection.
 
-## Exam focus
+## Trace commits and rollbacks for the exam
 
 - Distinguish a connection, which represents the database session, from a cursor, which executes statements and retrieves rows.
 - Bind SQL values with placeholders instead of concatenating them into the statement.
@@ -140,7 +229,7 @@ SQLite is an embedded database, not a network database server. Its database file
 - Select `execute()` for one statement and `executemany()` for repeated parameter sets.
 - Handle result fetching and missing rows explicitly.
 
-## Summary
+## Confirm committed rows and rejected partial work
 
 - A connection controls database interaction and transaction completion; cursors execute statements and expose results.
 - Parameter binding separates data values from SQL code.

@@ -11,14 +11,14 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/library/tkinter.html
   title: tkinter reference
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - the standard Python interface to the Tcl/Tk GUI toolkit
   - StringVar
   - bind
 - url: https://docs.python.org/3/library/tkinter.ttk.html
   title: ttk widgets
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - themed widget set
   - Combobox
@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A field update needs a visible change and stable placement
 
 A help desk is preparing a desktop dashboard for technicians who classify incoming incidents. A prototype has controls that do not retain their values when the view changes, and its buttons are pushed off screen when the window is resized. The team needs observable variables, a geometry strategy, and event handling that makes a selection update the display without duplicating state.
 
-## What you need to know
+## Geometry management, variable traces, and binding
 
 ### Control variables link Python state and widgets
 
@@ -67,7 +67,7 @@ A `ttk.Combobox` can be editable or read-only. Read-only mode is appropriate whe
 
 The themed widget set includes controls designed for familiar desktop interaction. It has appearance options and state behavior that differ from classic Tk widgets. Use the exact widget option supported by the widget family, and consult the reference when configuring a control. Avoid copying option names across widget classes without checking; many options are shared, but not every control accepts every option.
 
-## How it works in practice
+## Verify the grid position and attached variable state
 
 A dispatch panel lets a technician select a queue and see a status message. The combobox and status label share a `StringVar`. The selection event handler refreshes the same display and accepts the event supplied by `bind`.
 
@@ -122,7 +122,96 @@ To test the interface, select each listed queue and confirm that the label chang
 | Grid resizing | Row/column weights plus `sticky` | Forms and aligned controls | Every parent in the expansion path needs configuration |
 | Fixed coordinates | `place` | Deliberately fixed or overlay layout | Test window-size and font changes |
 
-## Common pitfalls
+## Track one Tk variable write and remove its observer
+
+The [tkinter variable coupling reference](https://docs.python.org/3/library/tkinter.html#coupling-widget-variables) describes using a StringVar in a widget option. Its [geometry discussion](https://docs.python.org/3/library/tkinter.html#the-packer) explains delegation of position and size to a geometry manager. This controlled window uses grid and records variable changes.
+
+```python
+import tkinter as tk
+from tkinter import ttk
+
+window = tk.Tk()
+try:
+    window.withdraw()
+    status = tk.StringVar(window, "idle")
+    seen = []
+    monitor = status.trace_add("write", lambda *_: seen.append(status.get()))
+    indicator = ttk.Label(window, textvariable=status)
+    indicator.grid(row=1, column=2)
+    status.set("ready")
+    status.trace_remove("write", monitor)
+    status.set("closed")
+
+    assert seen == ["ready"]
+    assert int(indicator.grid_info()["column"]) == 2
+    print(status.get())
+finally:
+    window.destroy()
+```
+
+The observer sees the supported write and stops receiving updates after removal. The indicator still follows its variable because its textvariable link is a separate relationship. Geometry places the label and does not determine the variable's value. Check the native widget's grid metadata independently of the observer's trace.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-034-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Trace Tk variable observation separately from layout",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Place the label"
+    },
+    {
+      "id": "phase1",
+      "label": "Observe a write"
+    },
+    {
+      "id": "phase2",
+      "label": "Remove the observer"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Place the label",
+      "note": "Grid assigns the label to the declared row and column.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Observe a write",
+      "note": "Writing ready updates the variable and invokes its registered trace.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Remove the observer",
+      "note": "A later write still changes the variable but no longer appends a trace event.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Detach event tracking when the owner is finished
 
 - **Treating a control variable as persistent storage.** Save preferences or records through an explicit storage layer.
 - **Binding a one-argument callback as a button command.** Match the callback signature to the widget mechanism.
@@ -131,7 +220,7 @@ To test the interface, select each listed queue and confirm that the label chang
 - **Using a variable trace to repeatedly set that variable.** Keep traces one-way or guard intentional normalization against recursive updates.
 - **Mixing geometry managers for siblings under one parent.** Use a frame boundary when different layout strategies are needed.
 
-## Exam focus
+## Interpret widget configuration for the exam
 
 - Choose a control variable type that matches the displayed data.
 - Distinguish widget `command` callbacks from event bindings and their arguments.
@@ -139,7 +228,7 @@ To test the interface, select each listed queue and confirm that the label chang
 - Select read-only or editable combobox behavior based on the input policy.
 - Recognize that GUI state is separate from durable storage and backend validation.
 
-## Summary
+## Check observable state independently from rendering
 
 - Tkinter variables connect Python values with compatible widgets in the active interface.
 - Shared variables reduce inconsistent displays, but they do not persist data by themselves.

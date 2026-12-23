@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/reference/compound_stmts.html
   title: Compound statements, decorators (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Decorator expressions are evaluated when the function is defined
   - Multiple decorators are applied in nested fashion
 - url: https://docs.python.org/3/library/functools.html
   title: functools, higher-order functions (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - The functools module is for higher-order functions
   - Decorator to wrap a function with a memoizing callable
@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## An instrumentation wrapper hides a function's metadata
 
 A regional operations group has separate Python jobs that report whether a maintenance task started and finished. Each job needs consistent timing and logging, but the team does not want each author to copy the same clock and audit code. Another requirement is to attach a registration label to a family of task classes without changing how those classes are instantiated.
 
-## What you need to know
+## Decorator application, forwarding, and wraps
 
 ### A decorator transforms a defined object
 
@@ -67,7 +67,7 @@ A class decorator is different from a metaclass. A decorator runs after the clas
 | Metaclass | Class creation inputs | Shared creation rules across a hierarchy | Is creation-time customization necessary? |
 | `functools.wraps` | Wrapped function | Preserve function metadata | Are metadata and signature needs both addressed? |
 
-## How it works in practice
+## Trace arguments and metadata through a wrapper
 
 The operations group implements a timing decorator and a task-class registry. The examples below use only the standard library and work on Python 3.
 
@@ -153,7 +153,97 @@ For production use, replace `print` with the application's logging interface and
 
 Test the undecorated behavior and the decorated behavior. Confirm the wrapper forwards keyword-only arguments, returns the same value, and propagates an intentional exception. Check `reconcile.__name__` after decoration. For class registration, instantiate the class and verify its label, base classes, and constructor behavior. If a decorator returns a replacement class, include identity and subclass checks appropriate to the public API.
 
-## Common pitfalls
+## Preserve wrapped metadata while recording a call
+
+The [functools wraps example](https://docs.python.org/3/library/functools.html#functools.wraps) uses modular wrapping to keep a function's name and docstring accessible. The adapted wrapper records positional argument counts without changing the report result.
+
+```python
+from functools import wraps
+
+calls = []
+
+def traced(function):
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+        calls.append(len(args))
+        return function(*args, **kwargs)
+    return wrapped
+
+@traced
+def label(name, *, prefix):
+    '''Format a report label.'''
+    return f"{prefix}:{name}"
+
+assert label("east", prefix="rack") == "rack:east"
+assert label.__name__ == "label"
+assert label.__wrapped__("west", prefix="rack") == "rack:west"
+assert calls == [1]
+print(calls)
+```
+
+The wrapper forwards both kinds of arguments, then returns the function's value. The `__wrapped__` attribute exposes the original callable for introspection and this fixture's controlled test. The second call uses it directly, so only the decorated invocation changes the trace. Verify the return value as well as the wrapper's side effect.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-008-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Trace the decorator and wrapped call",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Decorate the function"
+    },
+    {
+      "id": "phase1",
+      "label": "Forward the arguments"
+    },
+    {
+      "id": "phase2",
+      "label": "Verify both contracts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Decorate the function",
+      "note": "The definition applies traced and binds the returned wrapper to label.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Forward the arguments",
+      "note": "The wrapper records the call and forwards its positional and keyword arguments.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Verify both contracts",
+      "note": "The result stays rack:east and wraps preserves the original callable metadata.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep decorator effects separate from the wrapped result
 
 - **Reversing stacked decorator order.** Translate the stack into nested calls and check which wrapper receives which object.
 - **Executing work at import time by mistake.** Keep per-call work inside the wrapper, not in the decorator factory or decoration stage.
@@ -162,7 +252,7 @@ Test the undecorated behavior and the decorated behavior. Confirm the wrapper fo
 - **Logging sensitive arguments.** Record only fields required for operations, and apply the application's data handling policy.
 - **Returning a different class without testing it.** Verify construction, inheritance, identity assumptions, and framework discovery.
 
-## Exam focus
+## Read stacked decorators and returned callables
 
 - Expand decorator syntax into the equivalent rebinding and nested-call sequence.
 - Determine when a decorator factory, decorator, and wrapper each execute.
@@ -171,7 +261,7 @@ Test the undecorated behavior and the decorated behavior. Confirm the wrapper fo
 - Predict how decorator order affects the behavior of stacked wrappers.
 - Recognize caching risks when function results depend on changing state or side effects.
 
-## Summary
+## Verify wrapper identity, metadata, and output
 
 - A decorator receives a function or class and returns the object bound to its decorated name.
 - Decorator expressions run during definition; the wrapped function body runs when called.

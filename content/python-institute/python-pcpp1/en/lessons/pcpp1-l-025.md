@@ -12,13 +12,13 @@ origin: ai-draft
 sources:
 - url: https://peps.python.org/pep-0001/
   title: PEP 1, PEP Purpose and Guidelines (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Python Enhancement Proposal
   - PEP process
 - url: https://peps.python.org/pep-0008/
   title: PEP 8, Style Guide for Python Code (Python)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Code is read much more often
   - Readability counts
@@ -32,11 +32,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A feature needs a documented language version
 
 A platform team is reviewing a change that adds a new syntax feature to an internal Python service. A developer says the feature was accepted in a PEP, while another points out that the production runtime does not support it. The team needs to distinguish a proposal, a decision, an implementation, and a version requirement before approving the deployment.
 
-## What you need to know
+## PEP types, lifecycle, and status
 
 ### A PEP is a document in a process
 
@@ -64,7 +64,7 @@ PEPs serve different purposes, while Python design principles help developers re
 
 PEP 8 illustrates how a guideline can evolve without being an interpreter rule. It recommends conventions that make code easier to read across a project. A team may adopt a subset or configure tools to enforce it. A style violation does not generally change Python program semantics. By contrast, a language specification may define syntax or runtime behavior. Identify which kind of document answers the question at hand.
 
-## How it works in practice
+## Check a feature's accepted syntax against the target runtime
 
 Suppose a service team wants to use a feature described in a proposed PEP. Start by opening the canonical document on peps.python.org. Record its number, title, type, status, and any superseding reference. Read the abstract and rationale, then inspect the specification and compatibility notes. Do not treat the first page of a search result as proof that the proposal is final.
 
@@ -88,7 +88,23 @@ Maintain a short decision record with evidence rather than copying the PEP into 
 | Python version documentation | When behavior is available | Set runtime and test requirements |
 | PEP 8 or PEP 20 | How to reason about style and design | Guide review and team conventions |
 
-## Common pitfalls
+## Trace an accepted PEP to a concrete syntax check
+
+[PEP 1](https://peps.python.org/pep-0001/#pep-types) explains the Standards Track, Informational, and Process categories. [PEP 572](https://peps.python.org/pep-0572/) records Python 3.8 for assignment expressions. Use the final documented behavior in a synthetic filter that trims input once.
+
+```python
+values = ["  R14 ", " ", " R16"]
+selected = []
+for raw in values:
+    if (clean := raw.strip()):
+        selected.append(clean)
+assert selected == ["R14", "R16"]
+print(selected)
+```
+
+The assignment expression stores the stripped result and supplies it to the condition. The empty string is false, and both labels are retained. The fact that the expression compiles locally establishes behavior in the tested interpreter. Check the PEP's specified version and the application's runtime constraints before adopting it in a shared module. A feature described in a draft PEP is not, on its own, evidence that the syntax is supported.
+
+## Distinguish a proposal from available implementation
 
 - **Treating publication as acceptance.** Read the current status and any decision notice.
 - **Treating acceptance as immediate availability.** Confirm the implementation and release version.
@@ -96,14 +112,14 @@ Maintain a short decision record with evidence rather than copying the PEP into 
 - **Relying only on the developer workstation.** Test the oldest declared runtime in CI.
 - **Adding a runtime guard around unsupported syntax.** Older parsers can fail before the guard runs.
 
-## Exam focus
+## Read PEP status and version information for the exam
 
 - Explain what PEPs record and how status affects their authority.
 - Distinguish process, informational, standards track, and style documents.
 - Relate an accepted proposal to implementation and Python-version support.
 - Use design principles as guidance while checking concrete behavior against authoritative specifications.
 
-## Summary
+## Verify syntax and supported versions together
 
 - A PEP is a structured document used for proposals, decisions, processes, and guidance.
 - Its status and type determine how to interpret it.

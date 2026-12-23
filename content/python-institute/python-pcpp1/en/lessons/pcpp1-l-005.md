@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/classes.html
   title: Classes (Python Tutorial)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - a derived class can override any methods of its base class or classes
   - "method resolution order changes dynamically to support cooperative calls to super()"
 - url: https://docs.python.org/3/library/stdtypes.html
   title: Built-in Types (Python Library Reference)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - "This method sorts the list in place"
 review:
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Two mixins need to participate in one operation
 
 A regional equipment company has three monitoring agents that report health checks to a central service. Each agent writes a different payload, but all must validate a destination and emit a common audit record. A rushed patch copied the audit code into every class, and one subclass stopped validating the destination. The team needs an inheritance design that preserves shared behavior and makes method lookup predictable.
 
-## What you need to know
+## Inheritance, overriding, and method resolution
 
 ### Inheritance expresses a stable “is a” relationship
 
@@ -64,7 +64,7 @@ In a simple hierarchy, `super().__init__(...)` forwards initialization to the ne
 
 There is no requirement that every class define `__init__`. If a child does not define it, normal lookup finds an inherited initializer. If a child does define it, the parent initializer is not invoked automatically. Omitting the `super()` call can leave a base invariant unset, such as an audit sink or normalized endpoint. Write the invariant down and test it.
 
-## How it works in practice
+## Trace cooperative calls with an actual class order
 
 The monitoring team gives each agent one payload method, while the base class owns endpoint validation and the common report method. The example uses only Python 3 standard language features. The audit method calls an overridable encoder through `self`, so the selected class controls serialization while callers retain one stable operation.
 
@@ -133,7 +133,94 @@ A safe change process starts by identifying the common contract. The team states
 | Composition | A class uses a helper service without being a kind of that service | Caller must delegate explicitly to the contained object |
 | Type checks and branches | Behavior truly depends on an external type boundary | New subclasses require edits to every branch |
 
-## Common pitfalls
+## Reproduce the cooperative method search order
+
+The [Python inheritance tutorial](https://docs.python.org/3/tutorial/classes.html#multiple-inheritance) introduces multiple inheritance and dynamic method lookup. The [super reference](https://docs.python.org/3/library/functions.html#super) explains delegation along the method resolution order. The fixture assembles two contributions into one report.
+
+```python
+class Core:
+    def stages(self):
+        return ["store"]
+
+class Check(Core):
+    def stages(self):
+        return ["check"] + super().stages()
+
+class Label(Core):
+    def stages(self):
+        return ["label"] + super().stages()
+
+class Pipeline(Check, Label):
+    pass
+
+assert Pipeline.__mro__ == (Pipeline, Check, Label, Core, object)
+assert Pipeline().stages() == ["check", "label", "store"]
+print(Pipeline().stages())
+```
+
+The Check implementation delegates to Label because Label follows Check in this instance's MRO. Core is the common ancestor and contributes once. A direct call to Core from Check would skip the sibling at this call site. Verify both the actual class order and the full returned sequence before accepting a new base class.
+
+```oca-walkthrough
+{
+  "id": "pcpp1-l-005-flow",
+  "mode": "flow",
+  "platform": "Python professional programming",
+  "title": "Trace cooperative dispatch through one shared ancestor",
+  "caption": "Illustrative trace of the runnable Python fixture.",
+  "trademark": "Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    {
+      "id": "phase0",
+      "label": "Start at Check"
+    },
+    {
+      "id": "phase1",
+      "label": "Delegate beyond Check"
+    },
+    {
+      "id": "phase2",
+      "label": "Reach the common ancestor once"
+    }
+  ],
+  "edges": [
+    {
+      "from": "phase0",
+      "to": "phase1",
+      "label": "next"
+    },
+    {
+      "from": "phase1",
+      "to": "phase2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Start at Check",
+      "note": "Pipeline inherits the first stages implementation from Check.",
+      "activeNodes": [
+        "phase0"
+      ]
+    },
+    {
+      "label": "Delegate beyond Check",
+      "note": "The MRO places Label after Check, so its implementation contributes next.",
+      "activeNodes": [
+        "phase1"
+      ]
+    },
+    {
+      "label": "Reach the common ancestor once",
+      "note": "Label delegates to Core and the accumulated sequence reaches the caller.",
+      "activeNodes": [
+        "phase2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep cooperative signatures compatible
 
 - **Assuming the child initializer runs the parent initializer.** It does not. Call `super().__init__` when inherited invariants must be established.
 - **Treating `super()` as a direct-parent call.** It follows the MRO. Inspect `__mro__` when multiple bases are involved.
@@ -142,7 +229,7 @@ A safe change process starts by identifying the common contract. The team states
 - **Writing a mixin that stops the chain.** Cooperative methods should call `super()` and use signatures compatible with the next class.
 - **Testing only the base class.** Exercise concrete subclasses because runtime dispatch selects their overrides.
 
-## Exam focus
+## Predict the next method for the exam
 
 - Distinguish inheritance from composition by asking whether the specialized object can honor the base class contract.
 - Predict which override runs by following the class MRO from left to right.
@@ -150,7 +237,7 @@ A safe change process starts by identifying the common contract. The team states
 - Identify the missing parent initialization when a child defines its own `__init__`.
 - Trace polymorphic calls made through a base-class reference.
 
-## Summary
+## Inspect the class MRO before explaining a call
 
 - Inheritance is appropriate when a child can honor the parent’s behavior contract.
 - An override lets a common caller reach specialized behavior through dynamic dispatch.

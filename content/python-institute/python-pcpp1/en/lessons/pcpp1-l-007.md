@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
 - url: https://docs.python.org/3/tutorial/controlflow.html
   title: More Control Flow Tools, function parameters (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - these arguments will be wrapped up in a tuple
   - Unpacking Argument Lists
 - url: https://docs.python.org/3/reference/compound_stmts.html
   title: Compound statements, function definitions (Python documentation)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
   - Default parameter values are evaluated from left to right when the function definition is executed
 review:
@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## One factory call should not affect another configured limit
 
 A campus IT team receives inventory records from three monitoring agents. Each agent adds different optional fields, while the central alert function must preserve the stable fields and tolerate the additions. A technician also needs a separate alert threshold for each building without creating a class for a small piece of policy.
 
-## What you need to know
+## Parameter binding, variadic inputs, and closure state
 
 ### Parameters describe a contract
 
@@ -66,7 +66,7 @@ A common closure trap appears when functions are created in a loop and all refer
 | `**mapping` at call time | Mapping values expanded by name | Configuration mapping for a known signature | Keys must be valid and unique |
 | Closure | Names from an enclosing scope | A small configured callable | State can be hidden or shared unintentionally |
 
-## How it works in practice
+## Trace calls through a returned function
 
 The alert team wants to accept stable fields and preserve optional metadata for structured logging. It also needs a threshold function per building. The example below is complete Python 3 code and avoids shared mutable defaults.
 
@@ -116,7 +116,27 @@ For `publish_alert("node-17", "high", *agent_fields, **extra_fields)`, Python bi
 
 Do not confuse a closure with a default parameter. A default is evaluated once at function definition time. A closure retains a name from an enclosing scope. Both can preserve data, but their lifetime and rebinding rules differ. If a closure captures a mutable object, that object can still be changed. Encapsulation reduces accidental access; it does not make captured state immutable.
 
-## Common pitfalls
+## Check two independent closures over different limits
+
+The [Python tutorial's lambda factory example](https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions) returns a callable that captures an enclosing argument. The [function definitions reference](https://docs.python.org/3/reference/compound_stmts.html#function-definitions) describes keyword-only parameters and variadic positional arguments. Adapt both to counting accepted sizes.
+
+```python
+def checker(*, limit):
+    def count(*sizes):
+        return sum(size <= limit for size in sizes)
+    return count
+
+normal = checker(limit=4)
+large = checker(limit=8)
+assert normal(3, 5, 9) == 1
+assert large(3, 5, 9) == 2
+assert normal() == 0
+print(normal(3, 5, 9), large(3, 5, 9))
+```
+
+Each factory call establishes a different enclosing limit. The returned function packs its variable positional arguments into a tuple and applies its own captured limit. Test a value between the two bounds so an accidental shared binding cannot pass both assertions. Calling without sizes tests the empty tuple independently of how the limit was provided.
+
+## Check the data model of each enclosing binding
 
 - **Using a mutable list as a default.** Each call can see values appended by earlier calls. Use `None` and construct a new list inside the function.
 - **Treating `*args` as a list.** It is a tuple. Convert it explicitly only if mutation is part of the design.
@@ -125,7 +145,7 @@ Do not confuse a closure with a default parameter. A default is evaluated once a
 - **Forgetting `nonlocal` during rebinding.** A nested assignment otherwise targets a local name instead of the enclosing variable.
 - **Creating loop closures over a changing variable.** Bind the intended value at creation time or use a factory for a fresh scope.
 
-## Exam focus
+## Evaluate parameter and free-name binding for the exam
 
 - Distinguish collection of extra positional arguments from collection of extra keyword arguments.
 - Predict how iterable and mapping unpacking bind call arguments.
@@ -133,7 +153,7 @@ Do not confuse a closure with a default parameter. A default is evaluated once a
 - Identify when a nested callable retains an enclosing value and when `nonlocal` is needed.
 - Select a closure for narrow configured behavior and an explicit class when state grows.
 
-## Summary
+## Use overlapping fixtures to detect captured-state defects
 
 - `*items` collects extra positional values as a tuple; `**options` collects extra named values as a mapping.
 - Call-site unpacking expands an iterable or mapping and remains subject to normal parameter binding rules.
