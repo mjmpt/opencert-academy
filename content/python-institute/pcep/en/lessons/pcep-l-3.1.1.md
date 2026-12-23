@@ -26,171 +26,101 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Audit Script Bug: Modifying `hosts` Corrupted the Audit Snapshot
+A sysadmin stores five production hostnames in a Python list (`hosts`). A compliance ticket asks for three outputs: the first and last hostnames, the middle three hosts, and an independent audit snapshot before renaming `hosts[0]`. Writing `audit = hosts` unexpectedly mutated `audit` too whenever `hosts` changed. Understanding zero-based indexing, forgiving slice bounds, and reference aliasing vs shallow copying prevents subtle shared-state bugs.
+:::
 
-A sysadmin keeps the names of her servers in a list: five production hosts, in the order they were installed. A ticket asks three things. Print the first and the last host. Print the three hosts in the middle. Make a separate copy of the list for the audit, so that her later changes do not appear in the audit file. All three tasks are about reading a list by position and about knowing whether two names refer to the same list or to two lists.
+## Creating ordered, mutable lists
 
-## What you need to know
+A Python **`list`** is an **ordered, mutable** sequence written with square brackets (`[...]`). Lists allow duplicates, can start empty (`[]` or `list()`), and can hold mixed types (including nested lists). Passing any iterable to `list()` unpacks it into a list (`list("abc")` -> `['a', 'b', 'c']`), and `len(hosts)` returns element count.
 
-### What a list is
+Lists also support sequence operators without mutating the originals:
+- `+` concatenates two lists into a new list (`[1, 2] + [3]` -> `[1, 2, 3]`).
+- `*` repeats elements into a new list (`[0] * 3` -> `[0, 0, 0]`).
 
-A **list** is an ordered, changeable collection of values. It is written with square brackets and commas:
+## Positive and negative indexing (and `IndexError`)
 
-```python
-hosts = ["web1", "web2", "db1", "db2", "cache1"]
-empty = []
-mixed = ["router", 4, 2.5, True, None]
-```
-
-A list can be **empty**, and it can hold values of **different types** in the same list, even other lists. `list()` with no argument also creates an empty list, and `list("abc")` converts any iterable into a list, here `["a", "b", "c"]`. The built-in `len()` returns the number of elements, so `len(hosts)` is `5`. Lists keep the order of insertion, may contain duplicates, and are **mutable**: their content can change after creation.
-
-### Indexes
-
-Each element has a position called an **index**. Python counts from zero.
+Python indexes start at **`0`**, and negative indexes count backward from **`-1`** (the final element):
 
 | Element | `"web1"` | `"web2"` | `"db1"` | `"db2"` | `"cache1"` |
 |---|---|---|---|---|---|
-| Positive index | 0 | 1 | 2 | 3 | 4 |
-| Negative index | -5 | -4 | -3 | -2 | -1 |
+| Positive index | `0` | `1` | `2` | `3` | `4` |
+| Negative index | `-5` | `-4` | `-3` | `-2` | `-1` |
 
-`hosts[0]` is `"web1"`. Negative indexes count from the end, so `hosts[-1]` is the last element, `"cache1"`, and `hosts[-2]` is `"db2"`. The valid positive indexes run from 0 to `len(hosts)` minus 1. Asking for a position that does not exist, such as `hosts[5]`, raises an **`IndexError`**. Indexing also reads a position for assignment: `hosts[0] = "web9"` replaces the first element.
+Valid indexes span `0` through `len(hosts)-1` (or `-len(hosts)` through `-1`). Indexing outside that range (`hosts[5]` or `hosts[-6]`) raises **`IndexError: list index out of range`**. Because lists are mutable, you can overwrite any valid slot directly: `hosts[0] = "web9"`.
 
-### Slicing
+## Slicing with `[start:stop:step]`
 
-A **slice** takes a part of a list and returns a **new list**. The form is `list[start:stop:step]`.
+A **slice** extracts a subsequence and always returns a **brand-new list**:
 
-- `start` is the first index included. The default is 0 (or the end, for a negative step).
-- `stop` is the first index **not** included. The default is the end of the list.
-- `step` is the distance between the indexes taken. The default is 1.
+- `start` (inclusive; defaults to `0`, or the end when `step` is negative)
+- `stop` (**exclusive**; defaults to the end of the list)
+- `step` (stride; defaults to `1`; `-1` walks right-to-left)
 
-```python
-nums = [10, 20, 30, 40, 50, 60]
-print(nums[1:4])
-print(nums[:3])
-print(nums[3:])
-print(nums[::2])
-print(nums[::-1])
-print(nums[-3:])
-```
+Unlike single-element indexing, **slices never raise `IndexError`** when bounds overshoot: Python silently trims out-of-range bounds (`nums[4:100]` -> `[50, 60]`), and impossible ranges return `[]` (`nums[3:1]` -> `[]`).
 
-The six lines print `[20, 30, 40]`, `[10, 20, 30]`, `[40, 50, 60]`, `[10, 30, 50]`, `[60, 50, 40, 30, 20, 10]` and `[40, 50, 60]`. Slices are forgiving: an index outside the range does not raise an error, it is trimmed. `nums[4:100]` is `[50, 60]`, and `nums[3:1]` is an empty list. A step of `-1` walks backwards, which reverses the list.
+For `nums = [10, 20, 30, 40, 50, 60]`:
 
-### Copies and references
+| Slice expression | Result | Meaning |
+|---|---|---|
+| `nums[1:4]` | `[20, 30, 40]` | Indexes `1, 2, 3` (stops before `4`) |
+| `nums[:3]` | `[10, 20, 30]` | First three items |
+| `nums[3:]` | `[40, 50, 60]` | From index `3` to the end |
+| `nums[-3:]` | `[40, 50, 60]` | Last three items |
+| `nums[::2]` | `[10, 30, 50]` | Every second item |
+| `nums[::-1]` | `[60, 50, 40, 30, 20, 10]` | Reversed copy |
+| `nums[-1:-3:-1]` | `[60, 50]` | Last two items in reverse order |
+| `nums[:]` | `[10, 20, 30, 40, 50, 60]` | Independent **shallow copy** |
 
-The assignment `b = a` does **not** copy a list. It gives the same list a second name. A change through one name is visible through the other:
+## Aliasing (`b = a`) vs shallow copying (`a[:]`)
 
-```python
-a = [1, 2, 3]
-b = a
-b.append(4)
-print(a)
-```
+Assigning `audit = hosts` creates a **second reference (alias) to the exact same list object in memory**. Any mutation through `hosts` (`hosts[0] = "web9"` or `hosts.append(...)`) is instantly visible through `audit`.
 
-This prints `[1, 2, 3, 4]`. To get an independent copy use a full slice, `a[:]`, or `a.copy()`, or `list(a)`:
-
-```python
-a = [1, 2, 3]
-c = a[:]
-c.append(4)
-print(a, c)
-```
-
-This prints `[1, 2, 3] [1, 2, 3, 4]`. The slice creates a new list with the same elements. This copy is **shallow**: if the elements are themselves lists, those inner lists are shared. The lesson on multidimensional lists returns to this point.
-
-### Concatenation and repetition
-
-`+` joins two lists into a new one: `[1, 2] + [3]` is `[1, 2, 3]`. `*` repeats: `[0] * 3` is `[0, 0, 0]`. Neither changes the original lists.
-
-## How it works in practice
-
-The three tasks from the scenario:
+To create a separate outer list object, copy explicitly using **`hosts[:]`**, **`hosts.copy()`**, or **`list(hosts)`**:
 
 ```python
 hosts = ["web1", "web2", "db1", "db2", "cache1"]
 
-print(hosts[0], hosts[-1])
-print(hosts[1:4])
+print(hosts[0], hosts[-1])   # web1 cache1
+print(hosts[1:4])            # ['web2', 'db1', 'db2']
 
-audit = hosts[:]
+audit = hosts[:]             # independent shallow copy
 hosts[0] = "web9"
-print(hosts)
-print(audit)
+print(hosts)                 # ['web9', 'web2', 'db1', 'db2', 'cache1']
+print(audit)                 # ['web1', 'web2', 'db1', 'db2', 'cache1']
 ```
 
-The output is:
+Remember that `hosts[:]`, `hosts.copy()`, and `list(hosts)` all produce a **shallow copy**: for flat lists of immutable strings or integers, the copy is completely independent; for nested lists of lists, inner sublists remain shared between original and copy.
 
-```
-web1 cache1
-['web2', 'db1', 'db2']
-['web9', 'web2', 'db1', 'db2', 'cache1']
-['web1', 'web2', 'db1', 'db2', 'cache1']
-```
+### Slice assignment to replace or delete spans
 
-`hosts[1:4]` starts at index 1 and stops before index 4, so it returns the three hosts in the middle. The audit list keeps the old first name, because `hosts[:]` is a real copy. If the code had been `audit = hosts`, the audit would show `web9` too.
+Because lists are mutable, Python even supports assigning a new sequence to a slice (`nums[1:3] = [200, 300, 350]` replaces elements 1 and 2 with three items, changing list length dynamically, and `nums[1:3] = []` deletes that span). Knowing how slice reads always return a brand-new list while slice assignment mutates the list in place completes your mental model of Python list mechanics.
 
-Reading beyond the end:
+### How `del` behaves with single indexes, slices, and full references
 
+The `del` statement can remove a single element (`del hosts[0]`), remove an entire contiguous span (`del hosts[1:3]`), empty the list while keeping the same list object alive (`del hosts[:]`), or unbind the variable name completely (`del hosts`). Notice the subtle difference between `del hosts[:]` and `hosts = []`: if another variable `backup` aliases `hosts`, `del hosts[:]` empties both references in place, whereas `hosts = []` merely points `hosts` at a fresh empty list while `backup` retains all original elements. Similarly, `len(hosts)` updates immediately after any slice replacement or deletion.
+
+:::predict Predict before running: what does this snippet print?
 ```python
-print(hosts[5])
+a = [10, 20, 30]
+b = a
+c = a[:]
+b[1] = 99
+print(a[1], c[1], a[5:10])
 ```
+It prints **`99 20 []`**. `b` aliases `a`, so updating `b[1]` updates `a[1]` to `99`. `c` is a separate slice copy, so `c[1]` remains `20`. Finally, out-of-range slice `a[5:10]` safely trims to `[]` without raising `IndexError`.
+:::
 
-raises `IndexError: list index out of range`. The list has five elements, with indexes 0 to 4.
+:::warning Common list indexing and slicing pitfalls
+- **Assuming `hosts[1:4]` includes index `4`**: stop is always exclusive (returns `4-1 = 3` items: indexes `1, 2, 3`).
+- **Confusing index bounds with slice bounds**: `hosts[5]` raises `IndexError` on a 5-item list, whereas `hosts[5:6]` safely returns `[]`.
+- **Expecting `b = a` to copy a list**: both names point to the same mutable list; use `a[:]`, `a.copy()`, or `list(a)`.
+- **Assuming `a[:]` deep-copies nested lists**: slice copies are shallow and still share inner sublists.
+- **Using `hosts[-6]` on a 5-element list**: negative indexes below `-len(hosts)` raise `IndexError`.
+:::
 
-A negative-step slice is handy for the last items in reverse order:
-
-```python
-print(hosts[-1:-3:-1])
-```
-
-The slice starts at the last element, moves left, and stops before index -3, so the result is `['cache1', 'db2']`.
-
-Mixing types and measuring:
-
-```python
-record = ["web1", 22, 3.5, True]
-print(len(record))
-print(type(record[1]), type(record[2]))
-```
-
-The first line prints `4`. The second prints `<class 'int'> <class 'float'>`.
-
-### Slicing cheat sheet
-
-For `nums = [10, 20, 30, 40, 50, 60]`:
-
-| Expression | Result | Meaning |
-|---|---|---|
-| `nums[0]` | `10` | First element |
-| `nums[-1]` | `60` | Last element |
-| `nums[1:3]` | `[20, 30]` | Index 1 up to, not including, 3 |
-| `nums[:2]` | `[10, 20]` | From the start |
-| `nums[4:]` | `[50, 60]` | To the end |
-| `nums[::3]` | `[10, 40]` | Every third element |
-| `nums[::-1]` | `[60, 50, 40, 30, 20, 10]` | Reversed copy |
-| `nums[:]` | Copy of the whole list | Shallow copy |
-
-## Common pitfalls
-
-- **Counting from 1.** The first element is index 0, and the last valid index is `len(list)` minus 1.
-- **Expecting the slice stop to be included.** `nums[1:3]` has two elements, not three.
-- **Confusing a slice with an index.** `nums[5]` can raise `IndexError`, while `nums[5:6]` never does.
-- **Assuming `b = a` makes a copy.** Both names point to one list. Use `a[:]` or `a.copy()`.
-- **Thinking a shallow copy is fully independent.** Inner lists are still shared between the original and the copy.
-- **Using a negative index too large for the list.** `hosts[-6]` on a five-element list raises `IndexError`.
-
-## Exam focus
-
-- Create empty and populated lists, with values of one or several types.
-- Predict the result of positive and negative indexes, and recognize `IndexError`.
-- Work out the result of slices with start, stop and step, including `[::-1]`, `[:n]` and `[n:]`.
-- Make a copy of a list with a slice, and say what happens when you only assign a second name.
-- Use `len()` and the operators `+` and `*` on lists.
-
-## Summary
-
-- A list is an ordered, mutable collection written in square brackets. It can be empty and can mix types.
-- Indexes start at 0, and negative indexes count from the end.
-- An index outside the list raises `IndexError`, but a slice with out-of-range limits is trimmed.
-- A slice `list[start:stop:step]` returns a new list, excluding the stop index.
-- `b = a` creates a second name, while `a[:]` creates a shallow copy.
-- `+` joins lists and `*` repeats them without changing the originals.
+:::exam-lens PCEP objective 3.1.1 list indexing & slicing checklist
+- Create empty, mixed-type, and iterable-converted lists (`[]`, `list()`), measure with `len()`, and combine with `+` and `*`.
+- Evaluate positive and negative indexes accurately and recognize out-of-range `IndexError`.
+- Trace `[start:stop:step]` slices (including omitted defaults, out-of-range trimming, and `[::-1]` reversal) and distinguish aliasing (`b = a`) from shallow copying (`a[:]`).
+:::

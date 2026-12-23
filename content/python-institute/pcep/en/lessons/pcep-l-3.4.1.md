@@ -26,202 +26,111 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Inventory Refactor: Replacing Fragile Parallel Lists with `dict`
+A helpdesk script tracked laptop asset tags, models, and assigned users across three separate parallel lists. One sort on the tags list permanently scrambled who owned which laptop. Replacing parallel lists with a **dictionary (`dict`)** maps every unique asset tag directly to its record with fast hash-based key lookup and zero position-alignment fragility.
+:::
 
-A help desk keeps an inventory of laptops. Each laptop has an asset tag, a model and an assigned user. Today's script stores them in three parallel lists, and one day an engineer sorts one list and breaks the link between tag and user. A colleague suggests a dictionary: look up a laptop by its asset tag and read all its data from one place. This lesson covers how to build, read and change dictionaries, and how to loop over them.
+## Creating dictionaries and key rules
 
-## What you need to know
+A **`dict`** stores ordered **key: value** pairs written in `{key: value}` braces (empty dictionary: `{}` or `dict()`):
 
-### Key-value pairs
+- **Keys must be unique and hashable**: strings, numbers, and immutable tuples work; lists and dicts raise `TypeError: unhashable type`. If the same key appears twice in a literal (`{"a": 1, "a": 2}`), **the last value wins** (`{"a": 2}`).
+- **Values can be any type and may duplicate** (including lists and nested dictionaries).
+- **Insertion order preserved** (Python 3.7+): dictionaries remember insertion order, though you still look up entries **by key**, never by numeric position (unless an integer happens to be an explicit key).
+- Construct dicts cleanly from pairs or parallel lists: `dict([("a", 1), ("b", 2)])`, `dict(tag="LT-104", user="ana")`, or `dict(zip(tags, users))`.
 
-A **dictionary** (`dict`) stores **pairs**. Each pair has a **key** and a **value**. You use the key to find the value, the way you use a word to find its meaning in a dictionary. It is written with curly braces, with a colon between key and value:
+## Reading, mutating, and removing dictionary entries
 
-```python
-laptop = {"tag": "LT-104", "model": "X13", "user": "ana"}
-empty = {}
-```
-
-The empty dictionary is `{}`, or `dict()`. Rules for the contents:
-
-- **Keys are unique.** If a key is written twice, the last value wins.
-- Keys must be **hashable**, which means their hash value stays stable and they can be compared for equality. Strings and numbers are common hashable keys; tuples are hashable when all their elements are hashable. Lists and dictionaries are unhashable.
-- **Values** can be anything, including lists and other dictionaries, and may repeat.
-- Dictionaries **keep the order** in which the keys were first inserted. Python guarantees this in current versions, but you do not index a dictionary by position.
-
-### Reading values
-
-`laptop["model"]` returns `"X13"`. A key that does not exist raises a **`KeyError`**. Two safer ways exist:
-
-- `laptop.get("phone")` returns `None` when the key is missing, and `laptop.get("phone", "none")` returns the second argument as a default.
-- `"phone" in laptop` tests whether a **key** exists. `in` and `not in` look at keys, not at values.
-
-`len(laptop)` is the number of pairs.
-
-### Adding, updating and removing
-
-The same assignment form adds a new pair or replaces an existing value:
-
-```python
-laptop["location"] = "Lisbon"
-laptop["user"] = "bruno"
-```
-
-The first line adds a new key. The second changes the value of the existing key `user`. `update()` can apply several changes at once from another dictionary. To remove:
-
-| Tool | Effect |
-|---|---|
-| `del d[key]` | Removes the pair, `KeyError` if the key is missing |
-| `d.pop(key)` | Removes the pair and returns its value, `KeyError` if missing |
-| `d.pop(key, default)` | Same, but returns the default if the key is missing |
-| `d.clear()` | Removes every pair |
-
-### Iterating
-
-A `for` loop over a dictionary gives its **keys**. Three methods give other views:
-
-- `d.keys()` gives the keys.
-- `d.values()` gives the values.
-- `d.items()` gives `(key, value)` pairs, which a loop can unpack into two variables.
-
-```python
-for key, value in laptop.items():
-    print(key, "=", value)
-```
-
-The views reflect later changes to the dictionary. Never add or remove keys while looping over the dictionary itself, because Python raises a `RuntimeError`. Changing the value of an existing key is fine.
-
-### Choosing the data structure
-
-| Structure | Lookup | Best for |
+| Operation | Behavior on existing key | Behavior on missing key |
 |---|---|---|
-| List | By position | Ordered sequence of similar items |
-| Tuple | By position | Fixed record |
-| Set | Membership only | Unique values |
-| Dictionary | By key | Data with names, fast lookup by identifier |
+| `d[key]` | Returns value | Raises **`KeyError`** |
+| `d.get(key)` / `d.get(key, default)` | Returns value | Returns **`None`** (or `default`) safely |
+| `key in d` / `key not in d` | Tests **keys only** (`True`/`False`) | Never checks values (`val in d.values()` checks values) |
+| `d[key] = val` | Overwrites existing value | Inserts new key-value pair |
+| `d.update(other)` | Overwrites matching keys | Inserts new keys from `other` |
+| `del d[key]` | Removes pair | Raises **`KeyError`** |
+| `d.pop(key)` / `d.pop(key, default)` | Removes pair & returns value | Raises `KeyError` (or returns `default` if supplied) |
+| `d.clear()` | Empties entire dict | Safe on empty dict |
 
-### Dictionaries compared with lists
+## Iterating over `keys()`, `values()`, and `items()`
 
-A list finds an element by position, and you need to remember that position. A dictionary finds a value by a name that you choose, such as an asset tag, a host name or a user id. When the data has labels, the dictionary is easier to read: `laptop["user"]` says what it means, while `laptop[2]` does not. Lookup by key is also fast even for large dictionaries, for the same reason as set membership: Python uses a hash of the key to find the pair. The cost is that dictionaries use more memory than lists, and keys must be unique and hashable.
+- `for k in d:` iterates over **keys** (identical to `for k in d.keys():`).
+- `for v in d.values():` iterates over **values**.
+- `for k, v in d.items():` unpacks every **`(key, value)` tuple** cleanly.
+- **Never add or delete keys while iterating over `d` directly**: Python raises **`RuntimeError: dictionary changed size during iteration`**. Iterate over `list(d)` if you must delete keys mid-loop.
 
-### Building dictionaries from other data
+## Interactive Python 3 workbench: total inventory stock from a `dict`
 
-`dict()` builds a dictionary from pairs. `dict([("a", 1), ("b", 2)])` gives `{'a': 1, 'b': 2}`, and keyword arguments work for simple string keys: `dict(tag="LT-104", user="ana")`. The built-in `zip()` pairs two lists, so `dict(zip(tags, users))` turns two parallel lists into one dictionary, which is exactly the repair for the problem in the scenario. The `update()` method merges another dictionary into the current one: existing keys receive the new value, and new keys are added.
+Complete `inventory_lookup.py` below so it loops over every key in `stock`, adds `stock[item]` to `total`, and prints `48`:
 
-## How it works in practice
+```oca-lab
+{
+  "id": "pcep-l-3-4-1-dict-code",
+  "type": "code",
+  "lang": "python",
+  "file": "inventory_lookup.py",
+  "title": "Iterate Over Dictionary Keys and Sum Values",
+  "prompt": "Fix inventory_lookup.py so the loop looks up each key's quantity in stock (stock[item]), adds it to total, and prints 48.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "stock = {\"cable\": 40, \"switch\": 6, \"router\": 2}\ntotal = 0\nfor item in stock:\n    total += 1\nprint(total)",
+  "hint": "Look up each key's value inside the loop: total += stock[item]",
+  "diagnostics": [
+    { "match": "total\\s*\\+=\\s*1", "why": "Adding 1 counts the number of keys (3) instead of summing their values (48). Use total += stock[item]." }
+  ],
+  "tests": [
+    {
+      "name": "Sums stock[item] across all keys and prints 48",
+      "mustMatch": "stock\\[item\\]",
+      "expectOutput": "48",
+      "okMsg": "Summed all dictionary values cleanly: 40 + 6 + 2 = 48.",
+      "failMsg": "Add stock[item] inside the loop so stdout prints exactly 48."
+    }
+  ]
+}
+```
 
-The laptop record in use:
+## Nested dictionaries and frequency counting in practice
 
 ```python
-laptop = {"tag": "LT-104", "model": "X13", "user": "ana"}
-
-print(laptop["model"])
-print(laptop.get("phone"))
-print(laptop.get("phone", "none"))
-print("user" in laptop, "ana" in laptop)
-
-laptop["location"] = "Lisbon"
-laptop["user"] = "bruno"
-del laptop["model"]
-print(laptop)
-print(len(laptop))
-```
-
-The output is:
-
-```
-X13
-None
-none
-True False
-{'tag': 'LT-104', 'user': 'bruno', 'location': 'Lisbon'}
-3
-```
-
-`"ana" in laptop` is `False`, because `ana` is a value, and `in` tests keys. After the assignments, `user` holds `bruno`, `location` is a new key, and `model` is gone.
-
-Reading a key that does not exist:
-
-```python
-print(laptop["phone"])
-```
-
-stops with `KeyError: 'phone'`. Using `get` avoids that.
-
-A dictionary of dictionaries, a typical inventory shape:
-
-```python
+# Nested inventory lookup (outer key first, then inner key)
 inventory = {
     "LT-104": {"model": "X13", "user": "ana"},
     "LT-105": {"model": "X15", "user": "carla"},
 }
+print(inventory["LT-105"]["user"])   # carla
 
-print(inventory["LT-105"]["user"])
-for tag, data in inventory.items():
-    print(tag, data["model"])
-```
-
-The first line prints `carla`. The loop prints `LT-104 X13` and `LT-105 X15`. Two indexes in a row follow the same rule as for nested lists: outer key first.
-
-Counting with a dictionary, a classic pattern:
-
-```python
-words = ["up", "down", "up", "up", "down", "idle"]
+# Frequency-counting idiom using .get()
+statuses = ["up", "down", "up", "up", "down", "idle"]
 counts = {}
-
-for word in words:
-    if word in counts:
-        counts[word] += 1
-    else:
-        counts[word] = 1
-
-print(counts)
+for s in statuses:
+    counts[s] = counts.get(s, 0) + 1
+print(counts)                        # {'up': 3, 'down': 2, 'idle': 1}
 ```
 
-The output is `{'up': 3, 'down': 2, 'idle': 1}`. A shorter form is `counts[word] = counts.get(word, 0) + 1`.
+### Dynamic dictionary views and safe copying
 
-The three views:
+In Python 3, `d.keys()`, `d.values()`, and `d.items()` do not return static lists; they return **live view objects** backed by the dictionary. If you assign `kview = stock.keys()` and then add `stock["firewall"] = 4`, inspecting `list(kview)` immediately includes `"firewall"`. Because views reflect live mutations, mutating a dictionary's keys while iterating directly over `d` or `d.keys()` raises `RuntimeError: dictionary changed size during iteration`. Whenever a loop must add or remove entries, snapshot the keys first with `for k in list(stock.keys()):`.
 
+Like lists, `alias = stock` creates a second reference to the **exact same dictionary**, whereas `clone = stock.copy()` (or `dict(stock)`) creates a shallow copy of the outer mapping. When combining two dictionaries in Python 3.9+, `merged = defaults | overrides` creates a brand-new dictionary where keys in `overrides` replace matching keys from `defaults` without mutating either input, while `defaults.update(overrides)` mutates `defaults` in place and returns `None`.
+
+:::predict Predict before running: what does this snippet print?
 ```python
-stock = {"cable": 40, "switch": 6}
-print(list(stock.keys()))
-print(list(stock.values()))
-print(list(stock.items()))
+laptop = {"tag": "LT-104", "user": "ana", "user": "bruno"}
+print("ana" in laptop, "user" in laptop, laptop.get("phone", "N/A"))
 ```
+It prints **`False True N/A`**. First, duplicate key `"user"` keeps only the last value `"bruno"`. Second, `"ana" in laptop` checks **keys** (not values), returning `False`. Third, `get("phone", "N/A")` returns `"N/A"` without raising `KeyError`.
+:::
 
-The output is `['cable', 'switch']`, `[40, 6]` and `[('cable', 40), ('switch', 6)]`.
+:::warning Common dictionary pitfalls on PCEP-30-03
+- **Using `d[missing]` when a key might be absent**: raises `KeyError`; use `d.get(key, default)` or test `if key in d:`.
+- **Testing `value in d` expecting value lookup**: `in` searches **keys only**; write `value in d.values()` for values.
+- **Using a `list` as a dictionary key**: lists are unhashable (`TypeError`); convert to a `tuple`.
+- **Deleting or adding keys while iterating `for k in d:`**: raises `RuntimeError`; iterate over `list(d.keys())` instead.
+- **Forgetting that duplicate literal keys overwrite silently**: `{"a": 1, "a": 2}` has `len == 1`.
+:::
 
-Removing with a default:
-
-```python
-print(stock.pop("router", 0))
-print(stock.pop("cable"))
-print(stock)
-```
-
-The first call returns the default `0` because the key is missing. The second returns `40`, and the dictionary becomes `{'switch': 6}`.
-
-## Common pitfalls
-
-- **Reading a missing key with brackets.** `d["x"]` raises `KeyError`. Use `get()` or test with `in`.
-- **Testing a value with `in`.** `in` looks only at keys. Use `value in d.values()` for values.
-- **Using a list as a key.** Keys must be hashable. Use a tuple.
-- **Thinking duplicate keys are kept.** Only one pair exists per key, and the last value written wins.
-- **Changing the number of keys while looping over the dictionary.** It raises `RuntimeError`. Loop over `list(d)` or build a new dictionary.
-- **Writing `{}` and expecting a set.** `{}` is an empty dictionary. Use `set()` for an empty set.
-
-## Exam focus
-
-- Create empty and populated dictionaries and read values by key.
-- Test for keys with `in` and `not in`, and use `get()` to avoid `KeyError`.
-- Add new pairs, change values and remove pairs with `del` and `pop()`.
-- Iterate through `keys()`, `values()` and `items()`, and unpack key and value in a `for` loop.
-- Trace code that counts or groups data with a dictionary.
-
-## Summary
-
-- A dictionary maps unique, hashable keys to values.
-- `d[key]` reads a value and raises `KeyError` if the key is missing. `d.get(key)` returns `None` or a default instead.
-- `in` and `not in` test keys.
-- Assignment adds or replaces a pair, and `del` and `pop()` remove one.
-- A `for` loop gives keys. `values()` and `items()` give values and key-value pairs.
-- Do not add or remove keys while looping over the dictionary.
+:::exam-lens PCEP objective 3.4.1 dictionary checklist
+- Build, read (`d[k]` vs `d.get(k, default)`), update (`d[k] = v`, `update()`), and remove (`del`, `pop`) dictionary entries cleanly.
+- Remember `in` tests keys, duplicate keys keep the last value, keys must be hashable, and `len(d)` counts pairs.
+- Iterate over `keys()`, `values()`, and `items()` (unpacking `k, v`), trace nested dicts, and implement frequency counting with `.get(k, 0) + 1`.
+:::

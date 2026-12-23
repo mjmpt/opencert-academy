@@ -26,173 +26,124 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Ticket: Accidental Port Mutation on a Service Endpoint Record
+A monitoring script stored `(host, port)` endpoints in mutable lists. A helper function accidentally mutated `service[1] = 80` on a TLS endpoint (`443`), firing false alarms for 24 hours. Switching fixed records to **tuples** lets Python itself block accidental item reassignments with `TypeError` while keeping sequence indexing, slicing, and clean tuple unpacking.
+:::
 
-A monitoring script stores the address of each service as a pair: a host name and a port. A teammate keeps them in lists, and a bug report arrives: somewhere in the code, a function changed `service[1]` from 443 to 80, and an alert pointed at the wrong port for a whole day. The team decides that a service address is a fixed record that must never be edited by accident, and that is exactly the job of a tuple. This lesson explains how tuples are written, what they allow, and when to use them instead of lists.
+## Creating tuples: the comma makes the tuple
 
-## What you need to know
+A **`tuple`** is an **ordered, immutable** sequence. Pay close attention to the three creation forms tested heavily on PCEP:
 
-### Creating tuples
+```python
+empty = ()                   # or tuple() -> len == 0
+single = (5,)                # trailing comma REQUIRED! (5) is just int 5
+not_a_tuple = (5)            # <class 'int'>
+packed = "web1", 443         # parentheses optional: tuple packing -> ('web1', 443)
+converted = tuple([1, 2])    # (1, 2); tuple("ab") -> ('a', 'b')
+```
 
-A **tuple** is an ordered collection of values, like a list, but **immutable**: once created, it cannot be changed. It is written with commas, and usually with round brackets:
+Like lists, tuples support zero-based and negative indexing (`service[0]`, `service[-1]`), slicing (`service[1:]` returns a new tuple), `len()`, `in` / `not in`, `+` concatenation (`(1, 2) + (3,)` -> `(1, 2, 3)`), and `*` repetition (`(0,) * 3` -> `(0, 0, 0)`). Tuples expose only **two methods**: `.count(x)` and `.index(x)`.
+
+## Immutability and the nested-mutable-object subtlety
+
+Attempting to reassign an element raises **`TypeError: 'tuple' object does not support item assignment`**:
 
 ```python
 service = ("web1", 443)
-empty = ()
-numbers = (1, 2, 3)
-mixed = ("router", 4, 2.5, True)
+# service[1] = 80           # TypeError!
+service = service[:1] + (80,)   # OK: binds 'service' to a brand-new tuple ('web1', 80)
 ```
 
-Three forms need attention.
-
-- The **empty tuple** is `()`, or `tuple()`.
-- A tuple with **one element** needs a trailing comma: `(5,)`. Without the comma, `(5)` is just the number 5 in parentheses. The comma is what makes the tuple, not the brackets.
-- The brackets are optional in many places. `point = 3, 4` creates the tuple `(3, 4)`. This is called **packing**.
-
-`tuple(iterable)` converts another iterable: `tuple([1, 2])` is `(1, 2)` and `tuple("ab")` is `("a", "b")`.
-
-### Access and slicing
-
-Tuples are **sequences**, so everything about reading a list also applies. `service[0]` is `"web1"`, `service[-1]` is `443`, and slices such as `numbers[1:]` return a new tuple, `(2, 3)`. The functions `len()`, `in` and `not in` work as well. Tuples have only two methods: `count(x)` and `index(x)`. Methods that change content, such as `append`, do not exist.
-
-### Immutability
-
-Trying to change a tuple fails:
-
-```python
-service = ("web1", 443)
-service[1] = 80
-```
-
-This raises a `TypeError`, because a tuple does not support item assignment. To "change" a tuple, build a new one: `service = (service[0], 80)`. The elements keep their identity, and the name now refers to the new tuple.
-
-There is one subtlety. A tuple is immutable, but if an element is itself a **mutable object** such as a list, that inner object can still change. The tuple only guarantees that it keeps referring to the same objects.
+**Exam nuance**: immutability means the tuple's **object references** cannot be replaced. If one of those elements is itself a **mutable object** such as a `list`, mutating that inner list is completely legal:
 
 ```python
 record = ("web1", [80, 443])
-record[1].append(8080)
+record[1].append(8080)       # Legal! record is now ('web1', [80, 443, 8080])
 ```
 
-This is legal, and the tuple now displays as `('web1', [80, 443, 8080])`. The tuple still points at the same list.
+Note also that a tuple containing a mutable list (`("web1", [80])`) is **not hashable** and cannot be used as a dictionary key or set element, whereas a tuple containing only immutable elements (`("web1", 443)`) **is hashable**.
 
-### Tuples compared with lists
+## Tuples vs lists at a glance
 
-| Feature | List | Tuple |
+| Property | `list` | `tuple` |
 |---|---|---|
-| Brackets | `[ ]` | `( )` or none |
-| Changeable | Yes | No |
-| Methods | Many (`append`, `sort`, ...) | Only `count` and `index` |
-| Typical content | Many similar items | A fixed record of different parts |
-| Can be a dictionary key | No | Yes, if its elements are also immutable |
-| Memory and speed | Slightly more | Slightly less |
+| Syntax | `[1, 2, 3]` | `(1, 2, 3)` or `1, 2, 3` (`(1,)` for 1 item) |
+| Mutable? | Yes (`append`, `remove`, `sort`, `del`) | **No** (only `count`, `index`) |
+| Dictionary key / set member? | Never (unhashable) | **Yes**, if all elements are immutable |
+| Typical role | Homogeneous growing/sortable collection | Heterogeneous fixed record, multi-value function return |
+| Memory & overhead | Slightly higher | Slightly lower |
 
-Use a **list** when the collection grows, shrinks or is sorted. Use a **tuple** for a record with a fixed meaning for each position (a coordinate, an address, a date), for values that must not change, and as a dictionary key or set element.
+## Packing, unpacking, swaps, and nested collections
 
-### Packing and unpacking
-
-**Unpacking** assigns the elements to separate names in one statement: `host, port = service`. The number of names must match the number of elements, otherwise a `ValueError` is raised. Unpacking also gives the simple swap `a, b = b, a`. Functions often return several values as a tuple, which the caller unpacks.
-
-### Nested tuples and lists
-
-Collections can contain other collections. A tuple of tuples is a fixed table, and a list of tuples is a common shape for rows of data. Reading uses one index per level: if `routes = (("web1", 80), ("db1", 5432))`, then `routes[1][0]` is `"db1"` and `routes[0][1]` is `80`. A tuple can hold lists, and a list can hold tuples.
-
-## How it works in practice
-
-The service address, now safe from accidental edits:
+**Tuple unpacking** assigns every element to separate variables in one line (counts must match exactly, or Python raises `ValueError`):
 
 ```python
 service = ("web1", 443)
-host, port = service
-print(host)
-print(port)
-print(service[1])
+host, port = service         # host = "web1", port = 443
 
-try:
-    service[1] = 80
-except TypeError:
-    print("tuples cannot be changed")
-```
+# Pythonic variable swap (no temporary variable needed)
+a, b = 1, 2
+a, b = b, a                  # a = 2, b = 1
 
-The output is `web1`, `443`, `443` and `tuples cannot be changed`. The `try` and `except` lines show the error without stopping the script. They are covered in a later lesson.
-
-Making a modified version:
-
-```python
-service = ("web1", 443)
-service = service[:1] + (80,)
-print(service)
-```
-
-The slice `service[:1]` is `("web1",)`, and adding `(80,)` creates `("web1", 80)`. The output is `('web1', 80)`. The original tuple was not modified. A new tuple was created and the name was moved to it.
-
-The single element trap:
-
-```python
-a = (5)
-b = (5,)
-print(type(a), type(b))
-```
-
-This prints `<class 'int'> <class 'tuple'>`.
-
-A list of tuples as a table:
-
-```python
+# Unpacking a list of tuples directly in a for loop
 inventory = [("cable", 40), ("switch", 6), ("router", 2)]
-
 for item, qty in inventory:
     print(item, qty)
-
-print(inventory[1][0])
+print(inventory[1][0])       # switch
 ```
 
-The loop unpacks each tuple into two names and prints `cable 40`, `switch 6` and `router 2`. The last line prints `switch`.
+### Returning multiple values and star-unpacking
 
-Swap and counting:
+Whenever a Python function executes `return host, port, status`, Python automatically **packs** those values into a single `tuple` (`("web1", 443, "up")`). Callers can either capture the tuple as one object (`res = check_endpoint()`) or unpack all three values directly (`host, port, state = check_endpoint()`).
+
+When a tuple has variable length, a single starred target (`*rest`) collects any remaining elements into a **`list`** (even if zero elements remain, yielding `[]`):
 
 ```python
-a, b = 1, 2
-a, b = b, a
-print(a, b)
-print((1, 2, 2, 3).count(2))
+first, *middle, last = (10, 20, 30, 40, 50)
+print(first, middle, last)   # 10 [20, 30, 40] 50
 ```
 
-This prints `2 1` and then `2`.
+### Hashability and composite dictionary keys
 
-### Quick checks
+Because an immutable tuple whose elements are all immutable (`("10.0.1.5", 443)`) has a stable hash, you can use it directly as a **dictionary key** or **set element**, something a mutable `list` can never do:
 
-| Expression | Result |
+```python
+service_owner = {
+    ("web1", 443): "frontend-team",
+    ("db1", 5432): "data-team",
+}
+print(service_owner[("web1", 443)])   # frontend-team
+```
+
+If you need to inspect or transform a tuple's order, call `sorted(t)` (which always returns a new `list`), or `tuple(sorted(t))` when the caller strictly expects a tuple back. Keep in mind that `t += (8080,)` works on a tuple variable not because the tuple mutated, but because Python allocates a **new** tuple object and rebinds `t` to it; any other variable aliasing the original tuple continues to see the unmodified original.
+
+| Quick expression check | Result / Behavior |
 |---|---|
-| `type((1))` | `<class 'int'>` |
-| `type((1,))` | `<class 'tuple'>` |
-| `(1, 2) + (3,)` | `(1, 2, 3)` |
-| `(0,) * 3` | `(0, 0, 0)` |
+| `type((7))` vs `type((7,))` | `<class 'int'>` vs `<class 'tuple'>` |
 | `len(())` | `0` |
 | `(1, 2, 3)[1:]` | `(2, 3)` |
-| `x, y = (1, 2, 3)` | `ValueError` |
+| `x, y = (1, 2, 3)` | `ValueError: too many values to unpack` |
+| `sorted((3, 1, 2))` | `[1, 2, 3]` (returns a **`list`**, not a tuple) |
 
-## Common pitfalls
+:::predict Predict before running: what does this snippet print?
+```python
+t = (10, [20, 30])
+t[1].append(40)
+print(t, type((99)), type((99,)))
+```
+It prints **`(10, [20, 30, 40]) <class 'int'> <class 'tuple'>`**. Mutating the inner list inside `t` is valid because `t[1]` still references the same list object, and `(99)` without a trailing comma is plain `int`.
+:::
 
-- **Forgetting the comma in a one-element tuple.** `(7)` is an `int`. Write `(7,)`.
-- **Trying to assign to an element.** `t[0] = 1` raises `TypeError`. Create a new tuple instead.
-- **Assuming a tuple with a list inside is fully frozen.** The list can still be changed.
-- **Unpacking into the wrong number of names.** The counts must match.
-- **Looking for list methods.** There is no `append`, `sort` or `remove` on a tuple. Use `sorted()` to get a sorted list from it.
-- **Using a tuple when the data must grow.** If you keep rebuilding the tuple, a list is the better choice.
+:::warning Common tuple pitfalls on PCEP-30-03
+- **Forgetting the trailing comma on a 1-element tuple**: `(5)` is `int`; write `(5,)`.
+- **Trying `t[0] = 1` or `t.append(1)`**: tuples raise `TypeError` on item assignment and `AttributeError` on missing list methods.
+- **Assuming a tuple freezes mutable lists inside it**: `t[1].append(x)` still mutates the nested list.
+- **Unpacking with mismatched variable counts**: `a, b = (1, 2, 3)` raises `ValueError`.
+- **Assuming `sorted(my_tuple)` returns a tuple**: `sorted()` **always** returns a **`list`**.
+:::
 
-## Exam focus
-
-- Create empty, one-element and multi-element tuples, and recognize the trailing comma rule.
-- Access elements and slices with positive and negative indexes.
-- Explain that tuples are immutable and predict the error when someone tries to change one.
-- Compare tuples and lists, and choose the right one for a described case.
-- Read nested tuples and lists with multiple indexes.
-
-## Summary
-
-- A tuple is an ordered, immutable sequence. The comma makes the tuple.
-- A one-element tuple needs a trailing comma, and an empty tuple is `()`.
-- Indexing, slicing, `len()`, `in`, `+` and `*` work as for lists.
-- Changing an element raises `TypeError`. Create a new tuple instead.
-- A tuple that contains a mutable object lets that object change.
-- Tuples suit fixed records, return values and dictionary keys, and lists suit changing collections.
+:::exam-lens PCEP objective 3.2.1 tuple checklist
+- Create empty `()`, single-element `(x,)`, packed `a, b`, and converted `tuple(...)` tuples and verify types.
+- Index, slice, concatenate (`+`), repeat (`*`), unpack, and traverse nested tuples/lists cleanly.
+- Explain immutability (`TypeError` on assignment vs mutating nested lists), hashability for dict keys, and when to choose a tuple over a list.
+:::
