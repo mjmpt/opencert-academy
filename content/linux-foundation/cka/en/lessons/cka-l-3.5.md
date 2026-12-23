@@ -5,102 +5,111 @@ exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1
 objective_ids: [cka-3.5]
 lang: en
 title: "Ingress controllers and Ingress resources"
-summary: "Route external HTTP traffic with Ingress rules, TLS, and controller behaviour, and distinguish it from Gateway API."
+summary: "Route external HTTP traffic with Ingress rules, TLS, and controller behavior, and distinguish it from Gateway API."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/services-networking/ingress/
-    title: "Ingress (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Ingress"]
-  - url: https://kubernetes.io/docs/concepts/services-networking/service/
-    title: "Service (Kubernetes)"
-    checked: 2026-12-11
-    expect: ["Service abstraction enables this decoupling"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/ingress/
+    title: "Ingress (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Each path in an Ingress", "longest matching path", "tls.crt"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["logical set of endpoints", "targetPort"]
+  - url: https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/
+    title: "Migrating from Ingress (Gateway API)"
+    checked: 2026-12-23
+    expect: ["Migrating from Ingress", "HTTPRoute"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Verify two routes behind the same HTTPS entry point
+The reporting team has a dashboard and a separate service for the exact path `/reports/status`. Both use the same hostname and an existing IngressClass. Create a reviewable specification and test the original hostname and paths. The change ticket needs evidence that the controller selected both backends correctly and used the intended listener certificate.
+:::
 
-Public traffic must reach three web applications by hostname through one entry point with TLS termination. The cluster runs an ingress controller already, so Ingress resources declare host and path rules pointing at Services. The administrator also evaluates which routes should eventually migrate to Gateway API. Ingress remains widely deployed and examinable despite Gateway API succession.
+## Identify the resource, class, and controller
 
-## What you need to know
+An Ingress describes HTTP or HTTPS routing. It is an API object with rules for hosts and paths, backend references, and optionally TLS settings. An Ingress controller implements the configuration using its own managed routing infrastructure. Check how your installation associates the class with a controller before choosing `ingressClassName`. An accepted manifest can sit in the API while no component is responsible for it. IngressClass is cluster-scoped. The Ingress belongs to the application namespace and generally references Services in that namespace.
 
-### Ingress controllers implement Ingress resources
+The implementation also determines how an address is allocated and which settings it supports. A managed controller might reconcile an external load balancer. A controller deployed inside the cluster might report the address of a Service that fronts it. Find the entry point specified by your installed implementation. If the class is wrong for the application, a healthy controller of another class does not establish that the Ingress was reconciled. A default IngressClass can be configured, but explicit selection makes the intended ownership visible for this ticket.
 
-An Ingress resource declares rules: host, paths, backend Services, and TLS blocks referencing Secrets. The Ingress object alone routes nothing until a controller, such as ingress-nginx, Traefik, or a cloud controller, watches Ingresses and programmes its proxy. Controller pods contain the data plane logic with config reloading. One controller can serve many Ingress objects from many namespaces. The scenario verifies controller pods Ready before blaming rules. MVP misdiagnosis blames YAML while controller is down, a layering error debugging discipline prevents.
+Check whether the requested entry point is public or private in the actual deployment configuration. A host field in a routing rule selects traffic addressed to that hostname. Assigning the hostname in the manifest does not create its DNS record, establish network access, or add application authentication. The change ticket should identify who owns the DNS update, certificate issuance and allowlist for the intended clients. Confirm the application owner has approved the required exposure before testing the public route. For this staging example, use the authorized client and address even when production has the same hostname pattern.
 
-Ingress YAML without a controller is inert documentation.
+Ingress routes HTTP and HTTPS. A Service has a different role and can expose a transport endpoint or connect to a set of Pods. For this application the Ingress chooses the Service using HTTP routing rules. The Service's referenced port selects its own network path to the eligible backends. Reading the Ingress yields the Service names and ports, while reading the Service and slices yields the actual backend connectivity evidence.
 
-### Rules map hosts and paths to Services
+## Give the two backends deliberate path rules
 
-Rule hosts match incoming Host headers, path types Exact, Prefix, and ImplementationSpecific govern matching, backends reference Service names and ports. Default backend catches unmatched hosts when configured. Path semantics surprises: Prefix matching is segment-aware in modern specifications yet implementations vary historically. The administrator maps api.example.com slash paths to the API Service port 80. Annotation driven features such as rewrites and rate limits vary by controller and are not portable Ingress standard. Exam tasks stay within portable fields plus controller recognition.
+The [Kubernetes Ingress reference](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/ingress/#path-types) shows an explicit `pathType` on each path and distinct Service ports. The YAML adapts that example to two existing Services in `reports` and an installed class called `reports-ingress`. The two referenced Services expose Service port 80. The TLS Secret `reports-edge-tls` is managed by the cluster's approved certificate process in the same namespace. The manifest contains only the Secret name.
 
-Portable Ingress fields stop at hosts, paths, backends, TLS.
-
-### TLS termination binds Secrets by name
-
-TLS blocks in Ingress reference kubernetes.io/tls Secrets in the same namespace and list hosts they secure. The controller terminates TLS at ingress and forwards HTTP, or passes through with implementation features. Certificate provisioning via cert-manager automates Secret creation in many clusters. The scenario binds the web-tls Secret created in secrets lessons to the shop Ingress. Hostname mismatches between certificates and rules produce browser warnings operable teams recognise instantly.
-
-TLS Secrets live in the Ingress namespace. Hosts must match certificates.
-
-### Ingress yields to Gateway API for new designs
-
-Gateway API supersedes Ingress for new routing needs with richer matching, weighting, delegation, and status. Ingress remains in place where controllers and annotations already encode behaviour. Migration evaluates route features per application rather than flag day rewrites. The curriculum tests both competencies side by side: ingress controllers and resources, plus Gateway API management. Architecture answers distinguish resource models rather than treating them as synonyms, a discrimination examiners probe.
-
-Ingress is legacy-stable. Gateway API is the design-forward model.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the three hostname entry point, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the three hostname entry point as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Publish three hostnames through one ingress controller with TLS.
-
-1. Verify ingress controller pods and class availability.
-2. Create the Ingress with host, path, and backend rules.
-3. Bind the TLS Secret for the shop hostname.
-4. Test hostname routing and certificate presentation externally.
-5. Mark two routes as Gateway API migration candidates.
-
-```bash
-kubectl get pods -n ingress-nginx
-kubectl get ingress -A
-kubectl describe ingress shop -n production
-curl -skI https://shop.example.com/ | head
-kubectl get secret web-tls -n production
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: reports
+  namespace: reports
+spec:
+  ingressClassName: reports-ingress
+  tls:
+    - hosts:
+        - reports.example.com
+      secretName: reports-edge-tls
+  rules:
+    - host: reports.example.com
+      http:
+        paths:
+          - path: /reports/status
+            pathType: Exact
+            backend:
+              service:
+                name: reports-status
+                port:
+                  number: 80
+          - path: /reports
+            pathType: Prefix
+            backend:
+              service:
+                name: reports-dashboard
+                port:
+                  number: 80
 ```
 
-Controller pod verification precedes rule debugging. Ingress listing shows host rules and addresses assigned by the controller. Describe output surfaces rule translation and TLS bindings. External curl checks host routing and certificate validity together, proving the edge path from DNS through controller to Service backends.
+Prefix matching is by slash-delimited path element. `/reports` matches `/reports/` and `/reports/daily`. It does not match `/reports-v2`. Exact matching is literal and case sensitive. `/reports/status/` does not match the Exact rule as written, so it can still go to the dashboard's Prefix rule. In a single Ingress with multiple applicable rules, the longest match wins. If the matching path strings are equally long, Exact takes precedence over Prefix. The third path type, ImplementationSpecific, delegates matching semantics to the class implementation. Use the explicit standardized type to make the expected result reviewable.
 
-| Field | Meaning | Trap |
-|---|---|---|
-| host | Virtual host matching | Wildcard and default backend confusion |
-| pathType | Exact, Prefix, ImplementationSpecific | Segment semantics vary |
-| backend | Service name and port | Port name versus number |
-| tls.secretName | Same namespace TLS Secret | Cross namespace refs invalid |
+When checking a backend reference, read its Service port rather than copying the container port from a Deployment. A Service can expose 80 and forward to a container on 8080. Configuring the Ingress to use 8080 would then refer to a different or missing Service port. If you choose a port name, match the name on the Service's port entry. Then trace the Service target into its EndpointSlices and the application listener. For the ticket, do this for both Services. The fact that the status backend uses a given port does not constrain the dashboard backend's target port.
 
-## Common pitfalls
+| Request for the configured host | Expected rule in the sample |
+|---|---|
+| `/reports/status` | Exact status rule |
+| `/reports/status/` | Dashboard prefix rule |
+| `/reports/daily` | Dashboard prefix rule |
+| `/reports-v2` | Neither rule |
 
-- **No controller running.** Rules sit inert. Verify controller pods first.
-- **Path prefix surprises.** Matching semantics differ from raw string prefixes. Test real paths.
-- **TLS Secret in wrong namespace.** Ingress references are namespace local. Create Secrets correctly.
-- **Annotation portability assumptions.** Features beyond spec are controller specific. Prefer Gateway API for new routing.
-- **Ignoring default backend leaks.** Unmatched hosts land somewhere. Configure deliberately.
+A path match does not specify a rewrite. Check what path the target application actually serves. A rewrite feature expressed through controller annotations is implementation-specific. Rely on supported documented settings where the application needs a rewrite. The no-match result can depend on other rules and the implementation's default backend, so validate the returned application identity or route outcome for the test host.
 
-## Exam focus
+## Check the live certificate and the route from the client side
 
-- Operate Ingress controllers and resources.
-- Map hosts, paths, and backends portably.
-- Bind TLS Secrets to Ingress hostnames correctly.
-- Distinguish Ingress from Gateway API models.
+TLS configuration pairs the hostname with a Secret containing the certificate and key. Use the hostname clients will request in the TLS configuration and host rule. In a shared listener, TLS uses Server Name Indication for host selection when supported. An HTTP Host header sent to a different HTTPS hostname is insufficient to validate the right certificate. Run the test with the intended hostname in the URL from a permitted client. Verify trust and hostname validation with the environment's normal trust store. Keep private key contents out of the ticket.
 
-## Summary
+```bash
+kubectl get ingressclass reports-ingress
+kubectl -n reports describe ingress reports
+kubectl -n reports get service reports-status reports-dashboard
+kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-status
+curl --max-time 5 --resolve reports.example.com:443:192.0.2.40 https://reports.example.com/reports/status
+curl --max-time 5 --resolve reports.example.com:443:192.0.2.40 https://reports.example.com/reports/daily
+```
 
-- The three hostname entry point comes first: read current cluster state before changing anything.
-- **Ingress controllers implement Ingress resources**: An Ingress resource declares rules: host, paths, backend Services, and TLS blocks referencing Secrets.
-- **Rules map hosts and paths to Services**: Rule hosts match incoming Host headers, path types Exact, Prefix, and ImplementationSpecific govern matching, backends reference Service names and ports.
-- **TLS termination binds Secrets by name**: TLS blocks in Ingress reference kubernetes.
-- **Ingress yields to Gateway API for new designs**: Gateway API supersedes Ingress for new routing needs with richer matching, weighting, delegation, and status.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+Use the assigned staging address in place of the reserved documentation address. The DNS override allows testing a known endpoint with the expected hostname before switching DNS. Run the ordinary DNS route as well after publication. If the host resolves to the intended address but the TLS handshake fails, inspect the listener certificate and trust path. If TLS succeeds but the status route reaches the dashboard, inspect the host, path and controller's admitted configuration. If only one of the selected backends returns an error, inspect the Service and slices for that backend and compare a permitted internal health request. An accepted Ingress does not prove that the backend application has started or that the published address is reachable to the intended clients.
+
+Save the exact requested path, HTTP status, and a response detail that distinguishes the two backends. A redirect can hide which rule sent the initial reply if the test client automatically follows it. Inspect the first response separately when the application or controller is configured to redirect. Then continue the expected client workflow through the permitted route.
+
+## Keep the behavior measurable during a migration
+
+The [Gateway API migration guide](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/) explains the mapping from Ingress routing to Gateway and HTTPRoute. Capture the host, paths, TLS expectations, backend ports and controller-specific options before changing the implementation. A replacement route should preserve each required behavior intentionally. Use the original test paths plus the no-match path as a before-and-after check. Include the current IngressClass and application ownership in the ticket so the platform team can tell which controller is responsible for serving each endpoint.
+
+:::exam-lens Verify class, request host, path type, and backend port
+Distinguish the controller's entry point from the Services behind its rules. Verify the expected user request and certificate against the chosen host after the controller reconciles the Ingress.
+:::
