@@ -33,6 +33,7 @@ type walkthroughSpec struct {
 type walkthroughStep struct {
 	Label string `json:"label"`
 	Note  string `json:"note"`
+	Img   string `json:"img,omitempty"`
 }
 
 type labSpec struct {
@@ -108,8 +109,9 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 				rawJSON := strings.TrimSpace(strings.Join(payload, "\n"))
 				switch info {
 				case "oca-walkthrough":
-					markup, text, probs := buildWalkthrough(rawJSON)
+					markup, refs, text, probs := buildWalkthrough(rawJSON)
 					res.Problems = append(res.Problems, probs...)
+					res.FigureRefs = append(res.FigureRefs, refs...)
 					if markup != "" {
 						res.HasInteractive = true
 						addBlock(markup)
@@ -236,17 +238,18 @@ func compactJSON(raw string) (string, error) {
 	return buf.String(), nil
 }
 
-func buildWalkthrough(raw string) (string, string, []string) {
+func buildWalkthrough(raw string) (string, []string, string, []string) {
 	var spec walkthroughSpec
 	if err := json.Unmarshal([]byte(raw), &spec); err != nil {
-		return "", "", []string{"oca-walkthrough invalid JSON: " + err.Error()}
+		return "", nil, "", []string{"oca-walkthrough invalid JSON: " + err.Error()}
 	}
 	var probs []string
+	var refs []string
 	if strings.TrimSpace(spec.ID) == "" {
 		probs = append(probs, "oca-walkthrough missing id")
 	}
-	if spec.Mode != "portal" && spec.Mode != "flow" {
-		probs = append(probs, fmt.Sprintf("oca-walkthrough %q mode must be portal or flow", spec.ID))
+	if spec.Mode != "portal" && spec.Mode != "flow" && spec.Mode != "screen" {
+		probs = append(probs, fmt.Sprintf("oca-walkthrough %q mode must be screen, portal or flow", spec.ID))
 	}
 	if strings.TrimSpace(spec.Title) == "" {
 		probs = append(probs, fmt.Sprintf("oca-walkthrough %q missing title", spec.ID))
@@ -257,10 +260,19 @@ func buildWalkthrough(raw string) (string, string, []string) {
 	if strings.TrimSpace(spec.Platform) != "" && strings.TrimSpace(spec.Trademark) == "" {
 		probs = append(probs, fmt.Sprintf("oca-walkthrough %q references platform %q and must include a trademark attribution notice", spec.ID, spec.Platform))
 	}
+	if spec.Mode == "screen" {
+		for idx, st := range spec.Steps {
+			if !strings.HasPrefix(st.Img, "/static/course/") || strings.Contains(st.Img, "..") {
+				probs = append(probs, fmt.Sprintf("oca-walkthrough %q step %d img %q must start with /static/course/", spec.ID, idx+1, st.Img))
+			} else {
+				refs = append(refs, st.Img)
+			}
+		}
+	}
 	compact, err := compactJSON(raw)
 	if err != nil {
 		probs = append(probs, "oca-walkthrough compact JSON: "+err.Error())
-		return "", "", probs
+		return "", refs, "", probs
 	}
 
 	var b strings.Builder
@@ -307,7 +319,7 @@ func buildWalkthrough(raw string) (string, string, []string) {
 		b.WriteString(`</figcaption>`)
 	}
 	b.WriteString(`</figure>`)
-	return b.String(), words.String(), probs
+	return b.String(), refs, words.String(), probs
 }
 
 func buildLab(raw string) (string, string, []string) {

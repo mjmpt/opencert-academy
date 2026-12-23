@@ -141,3 +141,24 @@ status: draft
 		t.Fatalf("expected PNG rejection, got %v", probs)
 	}
 }
+
+func TestScreenWalkthroughTracksAssetRefs(t *testing.T) {
+	screen := "```oca-walkthrough\n" + `{
+  "id": "sc1",
+  "mode": "screen",
+  "platform": "Microsoft Entra admin center",
+  "title": "Real screen test",
+  "trademark": "Microsoft Entra is a trademark of Microsoft Corporation.",
+  "steps": [{"label": "Step 1", "note": "Click button", "img": "/static/course/ex-1/s1.webp"}]
+}` + "\n```\n"
+	res, err := renderLessonBody([]byte(screen), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Problems) != 0 {
+		t.Fatalf("unexpected problems: %v", res.Problems)
+	}
+	if len(res.FigureRefs) != 1 || res.FigureRefs[0] != "/static/course/ex-1/s1.webp" {
+		t.Fatalf("expected asset ref tracked, got %v", res.FigureRefs)
+	}
+}

@@ -201,7 +201,7 @@ func (lib *Library) Check() []Problem {
 		}
 	}
 
-	const maxRasterBytes = 40 * 1024 // 40 KB cap per WebP/AVIF to protect GitHub Pages 1 GB budget
+	const maxRasterBytes = 85 * 1024 // 85 KB cap per crisp WebP/AVIF UI screenshot for GitHub Pages 1 GB budget
 	const maxVectorBytes = 25 * 1024 // 25 KB cap per SVG/JSON asset
 	for _, a := range lib.Assets {
 		ext := strings.ToLower(path.Ext(a.Name))
