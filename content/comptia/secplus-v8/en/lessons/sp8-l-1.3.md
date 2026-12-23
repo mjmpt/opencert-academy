@@ -34,122 +34,156 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Privacy audit reveals five cryptographic gaps
+A regional medical clinic is preparing for a privacy compliance audit. The internal checklist flags five open findings: clinicians' laptops store cached patient records without disk encryption, the patient portal TLS certificate expires in nine days, a departed contractor's VPN client certificate was never revoked, a legacy portal stores passwords as plain unsalted SHA-256 hashes, and nobody can document where backup encryption keys are stored. The IT lead gets one change window per week to close all five findings safely.
+:::
 
-A medical clinic network is preparing for a privacy audit. The checklist has five open items: laptops carry patient records without disk encryption, the patient portal certificate expires in nine days, a former employee's certificate for the VPN was never revoked, the old portal stored passwords as plain unsalted hashes, and nobody can say where the encryption keys for the backup system are kept. The IT lead has one change window per week and must fix all five before the auditor arrives.
+## Choosing between symmetric, asymmetric, and layered encryption
 
-## What you need to know
+Cryptography solves different problems depending on whether both parties share a secret key beforehand:
 
-### Symmetric and asymmetric encryption
+- **Symmetric encryption** uses one shared key for both encryption and decryption. It is very fast and ideal for bulk data at rest and active network sessions. **AES** (typically AES-128 or AES-256) is the standard choice. Its operational challenge is secure key distribution and rotation.
+- **Asymmetric encryption** uses a mathematically linked key pair: a public key and a private key. Anything encrypted with the public key can only be decrypted with the corresponding private key. Because asymmetric math is slower, systems reserve it for **key exchange**, **digital signatures**, and small payloads. **RSA** and **elliptic curve cryptography (ECC)** are the dominant families.
+- **Key exchange** bridges the two worlds. In **TLS 1.3** (RFC 8446), the client and server perform an ephemeral Diffie-Hellman exchange (commonly ECDHE) to derive short-lived symmetric session keys without ever sending the secret key over the wire. Ephemeral keys also provide **forward secrecy**, meaning a later server private-key leak cannot decrypt previously captured traffic.
+- **Key length and life cycle**: longer keys resist brute-force attacks for longer, though ECC achieves equivalent security strength with much shorter keys than RSA. **NIST SP 800-57 Part 1** provides lifecycle guidance for generating, rotating, archiving, and destroying keys.
 
-- **Symmetric** encryption uses one shared key to encrypt and decrypt. It is fast and suits bulk data. AES is the standard choice. The hard part is sharing the key safely.
-- **Asymmetric** encryption uses a key pair. Data encrypted with the public key can only be decrypted with the private key. It is slower, so it is used for key exchange, signatures and small data. RSA and elliptic curve cryptography (ECC) are common.
-- **Key exchange** solves the sharing problem. In TLS 1.3, the client and server use Diffie-Hellman (usually elliptic curve) to agree on session keys, then encrypt traffic symmetrically.
-- **Key length**: longer keys resist brute force longer. NIST SP 800-57 gives guidance on key sizes, lifetimes and how keys move through their life cycle.
+Match the encryption layer directly to the threat you need to stop:
 
-### Levels of encryption
-
-| Level | What it protects | Example |
+| Encryption level | Threat addressed | Typical implementation |
 |---|---|---|
-| Full disk | Everything on a lost or stolen device | BitLocker, FileVault |
-| Partition or volume | One volume | Encrypted data partition |
-| File | Individual files | Encrypted archive of a report |
-| Database | Whole database files (transparent) | Transparent data encryption |
-| Record or column | Specific fields | Encrypted national ID column |
-| Transport | Data moving across the network | TLS, IPsec, VPN |
+| Full disk | Lost or stolen laptop or desktop | BitLocker, FileVault, LUKS |
+| Partition or volume | Isolating sensitive files on shared media | Encrypted data volume |
+| File | Sharing or archiving individual records | Encrypted ZIP, GPG, age |
+| Database | Theft of underlying database files or backups | Transparent data encryption (TDE) |
+| Record or column | Limiting exposure to DBAs or partial leaks | Encrypted national ID or SSN column |
+| Transport | Eavesdropping or tampering in transit | TLS 1.3, IPsec, SSH |
 
-### Tools that protect keys
+### Hardware and software key protection
 
-- **Trusted Platform Module (TPM)**: a chip on the device that stores keys and checks boot integrity. Disk encryption uses it so the disk opens only on that device in a known state.
-- **Hardware security module (HSM)**: a dedicated, tamper-resistant device or cloud service for creating and using high-value keys, such as a CA's signing key.
-- **Key management system**: software that creates, rotates, stores and retires keys centrally.
-- **Secure enclave**: an isolated area of a processor that protects keys and code from the rest of the system.
+Encryption is only as trustworthy as where the keys live. Leaving a decryption key in a plaintext configuration file beside the database defeats the encryption.
 
-### Hashing, salting and key stretching
+- **Trusted Platform Module (TPM)**: a dedicated chip on the motherboard that protects disk-encryption keys and measures boot integrity. If a thief pulls the drive and mounts it in another machine, the TPM refuses to release the key.
+- **Hardware security module (HSM)**: a dedicated, tamper-resistant appliance or managed cloud service designed for generating, protecting, and using high-value keys such as a root CA signing key.
+- **Key management system (KMS)**: centralized software that handles key creation, automated rotation, access auditing, and retirement across cloud and on-premises workloads.
+- **Secure enclave**: an isolated execution region inside a processor that keeps cryptographic keys and sensitive computation separated from the main operating system kernel.
 
-A **hash** is a one-way, fixed-length fingerprint of data. The same input always gives the same output, and a tiny change gives a very different output. Hashes check integrity. SHA-256 is common. MD5 and SHA-1 are obsolete for security.
+## Integrity, passwords, signatures, and obfuscation
 
-For passwords, a plain hash is not enough. Attackers use precomputed tables and fast hardware. OWASP recommends a **salt**, a unique random value per password, stored with the hash, so identical passwords give different hashes and precomputed tables fail. **Key stretching** makes each guess slow by running a deliberately expensive algorithm such as Argon2id, scrypt, bcrypt or PBKDF2.
+Not every cryptographic tool is meant to hide data reversibly.
 
-### Digital signatures and non-repudiation
+A **cryptographic hash** creates a fixed-length, one-way fingerprint of data. The same input always yields the same digest, and flipping a single bit changes the output completely. Use hashes to verify file and download integrity. **SHA-256** and **SHA-3** are current standards; **MD5** and **SHA-1** are broken against collision attacks and should be retired for security verification.
 
-To sign, the sender hashes the message and encrypts the hash with the **private key**. Anyone with the **public key** can verify it. A valid signature proves integrity and origin, which supports non-repudiation.
+For stored passwords, a fast plain hash like bare SHA-256 fails quickly against modern GPUs and precomputed rainbow tables. OWASP recommends combining two defenses: a **salt** (a unique random value per user stored alongside the hash so identical passwords produce different digests) and **key stretching** (deliberately slow, memory-hard algorithms such as **Argon2id**, **scrypt**, **bcrypt**, or **PBKDF2**).
 
-### Obfuscation
+A **digital signature** proves both integrity and origin. The sender hashes the message and signs the digest using their **private key**. Any recipient holding the sender's **public key** can verify the signature. Because only the sender controls the private key, valid signatures support **non-repudiation**.
 
-- **Steganography** hides data inside other data, such as a picture.
-- **Tokenization** replaces a sensitive value with a random token. The real value lives in a protected vault. Card payment systems use it.
-- **Data masking** shows only part of the value, such as the last four digits.
+Three **obfuscation** techniques reduce sensitive data exposure without relying on full encryption everywhere:
 
-### Public key infrastructure (PKI)
+- **Steganography**: hides data inside another medium such as an image or audio file. Security by hiding alone is weak, so it is rarely a primary defense.
+- **Tokenization**: swaps a sensitive value (such as a payment card number) for a random, non-sensitive placeholder token. The real value resides inside a tightly controlled vault.
+- **Data masking**: hides part of a value in displays or test environments, such as printing only the last four digits of an account number.
 
-A **certificate authority (CA)** signs certificates that bind a public key to a name. RFC 5280 defines the X.509 format. A **certificate signing request (CSR)** carries the public key and the requested name to the CA. The **root of trust** is the root CA certificate stored in browsers and operating systems.
+## Public key infrastructure (PKI) and revocation
 
-- **Self-signed** certificates are signed by their own key. Fine for a lab, not trusted by others.
-- **Third-party** certificates come from a public CA.
-- **Wildcard** certificates cover one level of subdomains, such as `*.clinic.example`.
-- **Key escrow** stores a copy of a key with a trusted party for recovery.
+**Public key infrastructure (PKI)** solves the trust problem: how does a browser know a public key genuinely belongs to `portal.clinic.example`? A **certificate authority (CA)** verifies the requester's identity and digitally signs an **X.509 certificate** (RFC 5280) binding the public key to the domain name inside the Subject Alternative Name (SAN) field.
 
-**Revocation** tells clients to stop trusting a certificate before it expires. A **certificate revocation list (CRL)** is a signed list of revoked serial numbers. The **Online Certificate Status Protocol (OCSP)**, defined in RFC 6960, answers "is this certificate still good?" for one certificate. **OCSP stapling** lets the server attach a recent OCSP response so clients do not query the CA themselves.
+To obtain a certificate, an administrator generates a key pair locally, keeps the private key secret, and sends a **certificate signing request (CSR)** containing the public key and requested names to the CA. Operating systems and browsers maintain a trust store of **root CA** certificates, which serve as the **root of trust**.
 
-### Blockchain and open ledgers
+Common certificate types include **self-signed** certificates (signed by their own key, acceptable for isolated labs but untrusted by default), **third-party public CA** certificates (trusted globally by browsers), and **wildcard** certificates (covering a single subdomain level such as `*.clinic.example`). When recovery matters, **key escrow** stores encrypted backup copies of decryption keys with a trusted authority.
 
-A blockchain is a shared, append-only ledger. Each block includes the hash of the previous block, so changing an old entry breaks the chain. It gives integrity without a single trusted keeper.
+Revoking a certificate matters whenever a private key leaks or an employee leaves before the certificate expires:
 
-## How it works in practice
+- **Certificate revocation list (CRL)**: a signed list of revoked certificate serial numbers published periodically by the CA (RFC 5280).
+- **Online Certificate Status Protocol (OCSP)**: allows clients to query whether one specific certificate serial number is still valid in real time (RFC 6960).
+- **OCSP stapling**: shifts the query to the web server, which fetches a fresh signed OCSP response from the CA and attaches it during the TLS handshake, improving privacy and latency.
 
-The IT lead handles the five audit items over four weeks.
+A **blockchain** (open distributed ledger) applies hashing in a different way: each block embeds the cryptographic hash of the previous block, creating an append-only chain where altering historical entries breaks downstream hashes without needing a single central administrator.
 
-```text
-Week 1  Laptops: enable BitLocker with TPM + PIN via MDM policy.
-        Recovery keys escrowed to the directory. Report: 212/215 encrypted.
-Week 1  Portal certificate: new key pair + CSR, CN=portal.clinic.example,
-        SAN=portal.clinic.example, www.portal.clinic.example
-        Issued by public CA, installed, OCSP stapling enabled.
-Week 2  VPN certificate of former employee: revoked at internal CA,
-        reason=keyCompromise not proven -> reason=cessationOfOperation.
-        CRL republished; VPN gateway set to check OCSP.
-Week 3  Old portal passwords: on next login, verify old hash, then
-        rehash with Argon2id + per-user salt. Force reset after 60 days.
-Week 4  Backup keys: moved into the KMS backed by an HSM; rotation yearly.
+```oca-walkthrough
+{
+  "id": "sp8-1-3-tls-pki-flow",
+  "mode": "flow",
+  "title": "TLS 1.3 handshake and PKI certificate validation",
+  "caption": "Step through how a browser verifies a server certificate chain, checks revocation via OCSP stapling, and derives symmetric session keys.",
+  "trademark": "Illustrative protocol flow based on IETF RFC 8446 (TLS 1.3), RFC 5280 (X.509), and RFC 6960 (OCSP). OpenCert Academy is independent and not affiliated with CompTIA or the IETF.",
+  "nodes": [
+    { "id": "client", "label": "Browser Client" },
+    { "id": "server", "label": "Portal Server" },
+    { "id": "ca", "label": "Issuing & Root CA" },
+    { "id": "ocsp", "label": "OCSP Responder" }
+  ],
+  "steps": [
+    {
+      "label": "1. ClientHello and key share",
+      "note": "The browser initiates TLS 1.3 with supported cipher suites and an ephemeral ECDHE public key share.",
+      "activeNodes": ["client", "server"],
+      "activeEdge": "client->server",
+      "badge": "RFC 8446"
+    },
+    {
+      "label": "2. ServerHello and certificate chain",
+      "note": "The server returns its key share, X.509 leaf certificate, and intermediate CA certificate. Both sides now derive symmetric traffic keys.",
+      "activeNodes": ["server", "client"],
+      "activeEdge": "server->client",
+      "badge": "ECDHE + X.509"
+    },
+    {
+      "label": "3. Verify signature chain",
+      "note": "The browser validates the leaf certificate against the intermediate CA and a trusted Root CA already stored in the OS trust store.",
+      "activeNodes": ["client", "ca"],
+      "activeEdge": "client->ca",
+      "badge": "RFC 5280"
+    },
+    {
+      "label": "4. Check stapled OCSP status",
+      "note": "Before trusting the key, the browser checks the server's stapled OCSP response signed by the CA responder to confirm the certificate is not revoked.",
+      "activeNodes": ["server", "ocsp"],
+      "activeEdge": "server->ocsp",
+      "badge": "RFC 6960"
+    },
+    {
+      "label": "5. Encrypted application traffic",
+      "note": "With identity and revocation confirmed, patient portal traffic flows using fast symmetric AES-GCM encryption.",
+      "activeNodes": ["client", "server"],
+      "activeEdge": "client->server",
+      "badge": "Symmetric AES"
+    }
+  ]
+}
 ```
 
-### Checking a certificate
+## Closing all five clinic audit findings
 
-The team checks what the portal presents and whether the chain is valid:
+The IT lead sequences the remediation across four weekly change windows:
 
 ```text
+Week 1  Laptops: enable BitLocker with TPM + PIN via MDM.
+        Escrow recovery keys in the directory. Result: 212/215 encrypted.
+Week 1  Portal certificate: generate new key pair and CSR for
+        SAN=portal.clinic.example, www.portal.clinic.example.
+        Deploy public CA cert and enable OCSP stapling.
+Week 2  Departed contractor VPN cert: revoke on internal CA with
+        reason=cessationOfOperation. Republish CRL and enforce OCSP.
+Week 3  Legacy portal passwords: verify old hash on next login and
+        transparently rehash with Argon2id plus unique per-user salt.
+Week 4  Backup keys: migrate into centralized KMS backed by an HSM
+        with automated annual key rotation.
+```
+
+After updating the patient portal certificate, the team verifies both the trust chain and stapled revocation status from a Linux workstation:
+
+```bash
 openssl s_client -connect portal.clinic.example:443 -status
-  -> Certificate chain: portal -> Issuing CA -> Root CA
-  -> OCSP Response Status: successful, Cert Status: good
 ```
 
-### Why each fix fits
+:::predict You hash the same password with bare SHA-256 on two different servers. What happens if an attacker dumps both databases?
+Both databases store the exact same digest. An attacker immediately spots duplicate passwords across users and cracks both accounts with a single precomputed lookup. Adding a unique random **salt** per user and switching to **Argon2id** ensures identical passwords produce different hashes and forces slow, per-account guessing.
+:::
 
-Full disk encryption fits lost laptops, because it protects everything at rest without changing user habits. Revocation fits the former employee, because waiting for expiry leaves a valid credential in the wild. Salting and key stretching fit stored passwords, because they slow offline cracking.
+:::warning Common cryptographic mistakes to avoid
+Never store disk recovery keys in a shared folder on the same network drive as backups. Never assume waiting for a certificate to expire is safe after a staff departure or key leak; revoke it immediately via CRL or OCSP. Do not confuse hashing (one-way integrity check) with encryption (reversible confidentiality control), and remember that digital signatures use the **private** key to sign and the **public** key to verify.
+:::
 
-## Common pitfalls
-
-- **Encrypting the disk but leaving the recovery key in a shared file.** Escrow it in a protected system.
-- **Assuming expiry is enough.** A compromised or no-longer-needed certificate must be revoked.
-- **Hashing passwords with SHA-256 and no salt.** Use a salted, slow password hashing function.
-- **Confusing hashing with encryption.** Hashes are one-way. Encryption is reversible with the key.
-- **Signing with the public key.** You sign with your private key, others verify with your public key.
-- **Letting certificates expire.** Track expiry dates and automate renewal where possible.
-
-## Exam focus
-
-- Choose the right level of encryption for a scenario: full disk, file, database, record or transport.
-- Explain where TPM, HSM, KMS and secure enclaves fit.
-- Compare hashing, salting, key stretching, signatures, tokenization and masking.
-- Describe PKI parts: CA, CSR, root of trust, wildcard, self-signed, and revocation with CRL and OCSP.
-- Explain why a blockchain ledger resists tampering.
-
-## Summary
-
-- Symmetric encryption is fast for bulk data. Asymmetric encryption handles key exchange and signatures.
-- Pick the encryption level that matches the threat: device loss, file sharing, database theft or network sniffing.
-- Keys belong in a TPM, HSM or KMS, not in files.
-- Passwords need a unique salt and a slow hashing algorithm.
-- Signatures use the private key and prove origin and integrity.
-- CRL and OCSP revoke certificates before they expire.
+:::exam-lens What SY0-801 tests on sp8-1.3
+Match the encryption level (full disk, file, database, column, transport) directly to the threat described. Distinguish **TPM**, **HSM**, **KMS**, and **secure enclaves**. Know why password storage requires both **salting** and **key stretching**, and be ready to explain how **CSR**, **CA**, **CRL**, **OCSP**, and **OCSP stapling** work together inside PKI.
+:::

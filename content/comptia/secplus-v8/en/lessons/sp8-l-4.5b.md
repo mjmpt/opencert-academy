@@ -30,106 +30,117 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief EHR pre-audit exposes 140 standing admins and spreadsheet passwords
+A regional hospital's pre-audit review of its electronic health record (EHR) platform uncovers severe access governance gaps: 140 staff hold permanent "EHR Admin" privileges left over from old migrations; domain administrator passwords sit inside a shared spreadsheet; password policy still enforces 60-day rotation and rigid symbol rules (causing clinicians to tape sticky notes to monitors); and on-call doctors cannot open emergency-room patient charts overnight without borrowing colleagues' logins. Security must redesign access models, privileged access, and authentication standards before the formal audit.
+:::
 
-A hospital's IT security team is preparing for an audit of its electronic health record system. Findings from the pre-audit: 140 users hold the "EHR Admin" role, many from old projects; domain admin passwords are stored in a spreadsheet; the password policy still forces a change every 60 days with complex character rules, and help desk tickets show staff write the passwords on notes. Doctors also complain they cannot see records of patients in the emergency department at night. The security manager must redesign access control, admin access and the password policy.
+## Comparing the five core access control models
 
-## What you need to know
+Every model enforces **least privilege** and **separation of duties** differently:
 
-### Access control models
-
-- **Mandatory access control (MAC)**: the system enforces access based on labels. Data has a classification, users have a clearance, and users cannot change the rules. Used in military and high-security systems.
-- **Discretionary access control (DAC)**: the owner of a resource decides who gets access, such as file owners setting permissions. Flexible but hard to control at scale.
-- **Role-based access control (RBAC)**: rights belong to roles such as "Nurse" or "Billing clerk". Users get roles. Changes of job mean changes of role.
-- **Rule-based access control**: rules apply to everyone, such as firewall rules or "no access from outside the country".
-- **Attribute-based access control (ABAC)**: decisions use attributes of the user, the resource, the action and the environment. NIST SP 800-162 describes ABAC and its policy decision and enforcement points. Example: allow a doctor to read a record if the doctor's department matches the patient's current ward.
-- **Time-of-day restrictions**: access only during certain hours, often combined with other models.
-- **Least privilege**: in every model, give only the access needed for the job.
-
-| Model | Who decides | Strength | Weakness |
+| Access control model | Decision authority | Operational strength | Typical trade-off |
 |---|---|---|---|
-| MAC | System, by labels | Strong, consistent | Rigid, costly to run |
-| DAC | Resource owner | Flexible | Inconsistent, permissions sprawl |
-| RBAC | Admin, by role | Easy to manage, auditable | Role explosion if roles are too fine |
-| Rule-based | Admin, global rules | Simple to apply to all | Coarse |
-| ABAC | Policy over attributes | Fine-grained, context-aware | Needs good attribute data |
+| **MAC** (Mandatory) | Operating system via fixed classification labels & clearances | Maximum consistency; users cannot weaken rules | Rigid and expensive to administer |
+| **DAC** (Discretionary) | Resource owner setting ACLs/permissions | Flexible collaboration on user files | Prone to permission sprawl |
+| **RBAC** (Role-Based) | Administrator assigning job-function roles | Easy onboarding, auditing, and reviews | Role explosion if overly granular |
+| **Rule-Based** | Administrator defining global system rules (e.g., firewall, geo) | Fast, uniform enforcement across all users | Too coarse for fine record-level logic |
+| **ABAC** (Attribute-Based) | Policy engine evaluating user, resource, action, and environment (**NIST SP 800-162**) | Fine-grained, dynamic, context-aware decisions | Depends on accurate directory attributes |
 
-### Privileged access management
+Combining **time-of-day restrictions** with RBAC or ABAC limits access strictly to scheduled shifts or change windows.
 
-Admin accounts are the most valuable targets. **Privileged access management (PAM)** tools reduce that risk:
-
-- **Just-in-time (JIT) permissions**: admins request elevation for a task and a time window. Rights expire automatically.
-- **Password vaulting**: admin and service passwords live in a vault, are checked out per session and rotated after use. Nobody keeps them in a spreadsheet.
-- **Ephemeral credentials**: short-lived credentials created for one session or task, then destroyed.
-- **Session recording** and approval workflows add accountability.
-
-### Password practice
-
-Current guidance has moved away from old rules. NIST SP 800-63-4, in its authentication volume, asks verifiers to allow long passwords, to check new passwords against lists of known compromised or common values, and not to force periodic changes or composition rules such as "one symbol and one number". A change is required when there is evidence of compromise. For a password used as the only factor, the guidance sets a minimum length of 15 characters. CISA's public advice is similar: long, random, unique passwords for each account, and a password manager to store them.
-
-Concepts to know:
-
-- **Length** matters more than complexity.
-- **Complexity** rules often lead to predictable patterns such as `Summer2026!`.
-- **Reuse** lets a breach on one site open another. Check against breached-password lists.
-- **Expiration** and **age**: forced regular changes lead to small, predictable edits. Change on compromise instead.
-- **Password managers** generate and store unique passwords.
-- **Passwordless**: sign-in with passkeys, security keys or device-bound credentials with biometrics or a PIN. Windows supports passkeys, protected by Windows Hello.
-
-### Separation of duties and access reviews
-
-Least privilege works together with separation of duties. No single person should be able to complete a sensitive process alone, such as creating a vendor and approving its payment, or writing code and deploying it to production without review. Access control models enforce this when roles are designed with conflicts in mind. Regular access reviews then catch drift. Managers or data owners confirm each user's roles, and anything not confirmed is removed. Privileged roles deserve shorter review cycles, often monthly or quarterly, because their misuse causes the most harm. Reviews work best when the tool shows clear, plain information: what the role allows, when it was last used, and who granted it.
-
-## How it works in practice
-
-The security manager's redesign:
-
-```text
-EHR access
-  RBAC roles: Physician, Nurse, Pharmacist, Billing, EHR-Support (no admin)
-  ABAC rule:  Physician may read record IF user.department == patient.ward
-              OR patient.location == "Emergency" AND user.on_call == true
-  Break-glass: emergency access with reason field, alert to privacy office
-EHR Admin
-  140 standing admins -> 6 eligible admins via PAM, JIT for max 4 h,
-  approval by second admin, session recorded
-Domain admin
-  Passwords moved to vault; rotated after each checkout; spreadsheet deleted
-  Daily tasks done with normal accounts; admin accounts only from PAWs
-Passwords (staff)
-  Minimum 15 characters for password-only systems; no composition rules;
-  block known breached and common passwords; no scheduled expiry;
-  forced reset on evidence of compromise
-  Passkeys with Windows Hello on clinical workstations where supported
+```oca-lab
+{
+  "id": "sp8-4-5b-iam-least-priv-policy",
+  "type": "policy",
+  "evaluation": "deny-overrides",
+  "title": "IAM least-privilege and explicit-deny lab (deny-overrides)",
+  "prompt": "Evaluate EHR IAM policies using DENY-OVERRIDES semantics (an explicit DENY always beats any ALLOW regardless of order). Toggle rules to see how least privilege and break-glass guardrails behave.",
+  "trademark": "Simulated IAM policy evaluation aligned with NIST SP 800-162 least-privilege principles. OpenCert Academy is independent and not affiliated with NIST or CompTIA.",
+  "rules": [
+    { "id": "P1-NURSE-READ", "effect": "ALLOW", "subject": "role:nurse", "action": "ehr:ReadChart", "resource": "ward-a/*", "enabled": true },
+    { "id": "P2-ALLOW-BULK", "effect": "ALLOW", "subject": "role:nurse", "action": "ehr:BulkExport", "resource": "ward-a/*", "enabled": true },
+    { "id": "P3-DENY-EXPORT-ALL", "effect": "DENY", "subject": "*", "action": "ehr:BulkExport", "resource": "*", "enabled": true },
+    { "id": "P4-DOC-ER", "effect": "ALLOW", "subject": "role:oncall-md", "action": "ehr:ReadChart", "resource": "emergency/*", "enabled": true },
+    { "id": "P5-ADMIN-JIT", "effect": "ALLOW", "subject": "role:pam-jit-admin", "action": "ehr:ManageConfig", "resource": "system/*", "enabled": false }
+  ],
+  "requests": [
+    { "label": "Ward nurse reading assigned patient chart", "subject": "role:nurse", "action": "ehr:ReadChart", "resource": "ward-a/pt-104", "expect": "ALLOW", "explain": "P1 allows reading charts in ward-a with no explicit deny overriding it." },
+    { "label": "Ward nurse attempting bulk export of patient charts", "subject": "role:nurse", "action": "ehr:BulkExport", "resource": "ward-a/*", "expect": "DENY", "explain": "Under deny-overrides, P3 explicit DENY beats P2 ALLOW regardless of rule ordering." },
+    { "label": "On-call physician reading emergency department chart", "subject": "role:oncall-md", "action": "ehr:ReadChart", "resource": "emergency/pt-882", "expect": "ALLOW", "explain": "P4 dynamically permits on-call doctors to view ER charts safely." },
+    { "label": "Admin changing EHR config without active JIT elevation", "subject": "role:pam-jit-admin", "action": "ehr:ManageConfig", "resource": "system/auth", "expect": "DENY", "explain": "With P5 disabled (no active JIT ticket), implicit deny blocks config modification." }
+  ]
+}
 ```
 
-### Solving the night shift problem
+## Privileged access management (PAM) and modern password guidance
 
-RBAC alone gave physicians access only to their own department's patients. The ABAC rule adds context: an on-call physician can read records of emergency department patients. A break-glass option covers true emergencies, with logging and review afterwards.
+Standing administrator privileges turn any single phished laptop into a domain-wide breach. **PAM** platforms enforce four safeguards:
 
-### Measuring the change
+- **Just-in-time (JIT) elevation**: administrators hold zero standing admin rights day to day; they request time-bounded elevation (e.g., 4 hours) tied to a ticket.
+- **Password vaulting**: eliminates spreadsheets by storing privileged and break-glass secrets encrypted inside a vault with automatic checkout rotation.
+- **Ephemeral credentials**: short-lived session tokens minted for one task and discarded automatically.
+- **Session recording and dual approval**: preserves audit video and keystrokes for sensitive production actions.
 
-After three months, standing admin rights fell from 140 to 0, with an average of 9 JIT elevations a day. Password reset tickets dropped by about half once scheduled expiry ended and passkeys rolled out.
+Modern authentication standards have retired outdated rotation folklore. **NIST SP 800-63-4** and **CISA** recommend:
 
-## Common pitfalls
+- **Length over forced complexity**: require at least **15 characters** when passwords serve as the sole factor (drop arbitrary symbol rules that breed predictable strings like `Summer2026`).
+- **Compromised-password blocklists**: reject common and publicly breached credentials at creation and reset time.
+- **No periodic forced expiration**: rotate passwords immediately on evidence of compromise rather than arbitrary 60-day calendars.
+- **Password managers and passwordless sign-in**: deploy vetted managers for unique passwords and transition managed endpoints to **FIDO2 passkeys** (such as Windows Hello) and hardware security keys.
 
-- **Keeping standing admin rights.** Use JIT so privilege exists only when needed.
-- **Storing admin passwords in files or spreadsheets.** Vault and rotate them.
-- **Forcing regular password changes without cause.** It weakens passwords. Change on compromise.
-- **Confusing rule-based and role-based.** Rules apply to everyone. Roles depend on the job.
-- **Designing ABAC without reliable attributes.** Wrong department data means wrong decisions.
+## Applying separation of duties, access reviews, and context
 
-## Exam focus
+Least privilege operates best alongside **separation of duties (SoD)**: splitting sensitive end-to-end tasks so no single individual can abuse them unilaterally. In finance, one employee creates a vendor record while a second approves wire payouts. In software engineering, one developer writes code while a peer reviews the pull request and a separate pipeline deploys to production. In security, administrators manage servers while auditors independently inspect logs they cannot erase.
 
-- Identify MAC, DAC, RBAC, rule-based and ABAC from a scenario.
-- Apply least privilege and time-of-day restrictions.
-- Explain JIT permissions, password vaulting and ephemeral credentials.
-- Apply current password guidance: length, blocklists, no forced expiry, password managers, passwordless.
+Preventing **privilege creep** requires recurring **access reviews (user access recertifications)**. Standard employee roles typically undergo annual or semi-annual manager confirmation, whereas **privileged and break-glass roles** warrant monthly or quarterly reviews. Effective review dashboards present clear, human-readable context: what exact permissions the role confers, when the user last exercised it, who originally approved it, and whether any conflicting SoD duties overlap. Any entitlement left unconfirmed by the deadline should revoke automatically (**default-revoke**), eliminating rubber-stamp approvals.
 
-## Summary
+## Operational nuances of MAC, DAC, RBAC, rule-based, and ABAC
 
-- MAC uses labels, DAC lets owners decide, RBAC uses roles, rule-based applies global rules, ABAC uses attributes.
-- Least privilege applies to every model.
-- PAM tools give JIT admin rights, vault passwords and use short-lived credentials.
-- Long, unique passwords checked against breach lists beat complexity and forced expiry.
-- Passkeys and other passwordless methods remove the password from sign-in.
+Organizations routinely **blend** models rather than picking just one. A hospital might enforce **RBAC** for broad job titles (`Nurse`, `Pharmacist`, `Physician`), layer **ABAC** attributes (`user.department`, `patient.unit`, `user.on_call`) for dynamic record-level access, enforce **rule-based** firewall policies blocking external non-VPN access across all staff, and apply **DAC** sparingly inside collaborative project folders where team owners share non-regulated drafts. Whenever choosing between models on a design review, verify whether **attribute quality** is reliable: an ABAC engine fed stale HR department data makes bad access decisions instantaneously across thousands of requests.
+
+## Implementing PAM workflows without slowing operations
+
+Engineers resist privileged access controls when emergency fixes require chasing approvals across disconnected email threads. Design **PAM** for speed and auditability simultaneously:
+
+- **Pre-authorized eligible pools**: verify engineers pass MFA and background checks before joining the eligible JIT group; low-risk staging elevations auto-approve instantly with a 2-hour TTL, while Tier-0 production changes require brief peer approval linked directly to a change ticket.
+- **Session brokering and recording**: admins connect through a hardened bastion or cloud SSH/RDP proxy that injects vaulted credentials automatically without ever displaying the underlying password in plaintext.
+- **Privileged Access Workstations (PAWs)**: dedicate locked-down laptops/VMs with zero general web browsing or email access strictly for high-privilege directory, cloud root, and hypervisor administration, isolating admin tokens from everyday phishing lures.
+
+## Why modern passwordless authentication reduces total cost
+
+Moving away from sticky-note rotation schedules toward **FIDO2 passkeys** and **single-sign-on** simultaneously strengthens security and slashes help desk load. Employees stop inventing predictable variations (`Spring2026`, `Autumn2026`) or reusing breached work passwords on personal forums, while IT spends less time resetting locked accounts and forgotten credentials every Monday morning. Reserve passwords as fallback bootstrap credentials checked continuously against updated compromised-password dictionaries, enforced with length minimums (15+ characters for single-factor logins) and strong rate limiting.
+
+Finally, document **emergency break-glass access** directly inside your hospital or enterprise IAM standard: limit eligibility to two named senior leaders, store split hardware keys inside a locked safe, alert the SOC immediately on any use, and rotate credentials after every drill or real incident. Pair PAM reviews with quarterly service-account audits removing orphaned scripts left behind by retired projects or departed contractors, and verify conditional access policies apply consistently across cloud consoles, VPN gateways, and directory administration tools.
+
+## Rebuilding the hospital's access posture
+
+```text
+EHR Access Controls:
+  RBAC roles:  Physician, Nurse, Pharmacist, Billing, Support (zero admin)
+  ABAC policy: Physician READ chart IF user.dept == patient.ward
+               OR (patient.unit == "Emergency" AND user.on_call == true)
+  Break-glass: logged emergency override triggers immediate privacy alert
+
+Privileged Access:
+  140 standing admins -> 0 standing (6 eligible via PAM JIT, max 4 h window)
+  Domain admin credentials vaulted, rotated per checkout; spreadsheet purged
+  Daily tasks use standard accounts; admin sessions run from PAWs only
+
+Authentication Standard:
+  Min 15 chars (password-only), breached-list check, no scheduled expiry
+  Clinical workstations migrated to FIDO2 passkeys where supported
+```
+
+Within ninety days, standing EHR admins dropped from 140 to 0 (averaging 9 audited JIT elevations daily) and help desk password reset tickets fell by roughly half.
+
+:::predict Under deny-overrides policy evaluation, an IAM policy has `ALLOW role:nurse -> ehr:BulkExport` on line 1 and `DENY * -> ehr:BulkExport` on line 5. What happens?
+The request is **DENIED**. Unlike first-match firewall ACLs, **deny-overrides** evaluates all applicable rules and ensures any explicit `DENY` permanently overrides any matching `ALLOW`.
+:::
+
+:::warning Never confuse rule-based with role-based, or keep standing admin
+**Role-based** ties rights to job titles (Nurse, Accountant); **rule-based** applies global conditions across everyone (block traffic from specific regions). Eliminate standing admin rights and spreadsheets containing domain credentials.
+:::
+
+:::exam-lens What SY0-801 tests on sp8-4.5b
+Identify **MAC**, **DAC**, **RBAC**, **rule-based**, and **ABAC** from brief scenarios. Explain **PAM** (**JIT**, **vaulting**, **ephemeral credentials**), **separation of duties**, and modern **NIST SP 800-63-4** password guidance (length, blocklists, no arbitrary expiry, passkeys).
+:::

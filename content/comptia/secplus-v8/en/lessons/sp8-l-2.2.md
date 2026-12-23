@@ -22,114 +22,88 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Three incidents in one month at an engineering supplier
+A mid-sized engineering firm that designs components for wind turbines and defense contractors is refreshing its annual risk register. The board asks: "Who would actually target us, and what do they want?" Within a single month, three distinct events occur. An unknown teenager defaces an unmaintained marketing subdomain using a public exploit kit. An engineer passed over for promotion copies CAD blueprints to a personal cloud drive. Meanwhile, the sector ISAC reports that a state-backed espionage group is sending tailored phishing lures to energy suppliers. The security manager must translate these three incidents into clear defense priorities for the board.
+:::
 
-A mid-sized engineering firm that designs parts for wind turbines and defense suppliers is updating its risk register. The board asks a simple question: "Who would attack us, and what would they want?" In the same month, three events happen. A teenager defaces the firm's old marketing site with a public exploit kit. An engineer who was passed over for promotion copies design files to a personal cloud drive. And the firm's threat feed reports that a state-backed group is targeting suppliers in the energy sector with tailored phishing. The security manager must explain the difference between these actors and what each means for the defense budget.
+## Profiling threat actors by capability and access
 
-## What you need to know
+Defense planning starts with realistic adversary modeling. Basic patching and hardening neutralize opportunistic scripts, whereas a patient, well-funded espionage team tests segmentation, identity controls, and detection engineering over months. Security analysts classify actors across three core attributes:
 
-### Why actors matter
+- **Internal or external**: insiders start behind the perimeter with legitimate credentials and business knowledge; external actors must gain initial access first.
+- **Resources and funding**: determines whether the actor buys zero-day exploits, rents bullet-proof infrastructure, and sustains long campaigns.
+- **Sophistication and capability**: spans from copying public exploit scripts to writing custom malware and living off native administrative tools.
 
-Knowing the likely attacker tells you what to defend and how hard. An unskilled attacker with a public tool is stopped by patching and basic hardening. A well-funded state group may spend months on one target and use custom tools. Planning for the wrong actor wastes money or leaves gaps.
-
-### Types of threat actors
-
-- **Nation-state**: groups working for or sponsored by a government. They have large budgets, skilled staff and patience. Goals include espionage, theft of intellectual property, and preparing to disrupt critical infrastructure in a conflict. Their long campaigns are often called **advanced persistent threats (APTs)**.
-- **Unskilled attacker**: someone who uses tools and exploits written by others. Low sophistication, but the tools can still do real damage to unpatched systems.
-- **Hacktivist**: attacks to promote a political, social or ideological cause. Typical actions are website defacement, data leaks and denial of service against organizations they oppose.
-- **Insider threat**: a current or former employee, contractor or partner with legitimate access. Insiders can be malicious (theft, sabotage) or careless (sending data to the wrong person). Their access lets them skip many perimeter controls.
-- **Organized crime**: criminal groups running attacks as a business. Ransomware, extortion and fraud are the main income. Many operate like companies, with affiliates, help desks and payment portals. CISA's StopRansomware resources track how these groups operate.
-- **Shadow IT**: not an attacker, but a source of risk. Staff use unapproved apps or cloud services that security cannot see or protect.
-
-### Attributes of actors
-
-Three attributes help compare them:
-
-- **Internal or external**: inside actors have access and knowledge. Outside actors must first get in.
-- **Resources and funding**: money buys tools, infrastructure, time and people.
-- **Level of sophistication and capability**: from copying a public script to writing new exploits for unknown flaws.
-
-| Actor | Location | Resources | Sophistication | Typical goal |
+| Actor type | Location | Resources | Sophistication | Typical objectives |
 |---|---|---|---|---|
-| Nation-state | External | Very high | Very high | Espionage, disruption, IP theft |
-| Organized crime | External | High | Medium to high | Financial gain through ransomware or fraud |
-| Hacktivist | External | Low to medium | Low to medium | Publicity for a cause |
-| Unskilled attacker | External | Low | Low | Notoriety, curiosity, chaos |
-| Insider | Internal | Varies | Varies, but has access | Revenge, money, convenience |
-| Shadow IT | Internal | Low | Low | Getting work done faster |
+| Nation-state (APT) | External | Very high | Very high | Espionage, IP theft, critical infrastructure disruption |
+| Organized crime | External | High | Medium to high | Ransomware, fraud, data extortion |
+| Hacktivist | External | Low to medium | Low to medium | Defacement, leaks, publicity for a cause |
+| Unskilled attacker | External | Low | Low | Curiosity, notoriety, opportunistic chaos |
+| Insider threat | Internal | Varies | Varies (has access) | Revenge, financial gain, convenience, or honest error |
+| Shadow IT | Internal | Low | Low | Workarounds to move faster without IT approval |
 
-### Motivations
+**Nation-state** actors often run **advanced persistent threats (APTs)**: multi-stage intrusions optimized for stealth and long-term persistence. **Organized crime** syndicates increasingly operate like businesses using **ransomware-as-a-service (RaaS)**, splitting profits among malware developers, **initial access brokers** who sell stolen footholds, and affiliates who deploy encryption. Many crews practice **double extortion**: encrypting production systems while threatening to leak stolen files publicly if unpaid. That is why backups alone cannot completely neutralize ransomware risk.
 
-Common reasons behind attacks:
+**Shadow IT** is not a malicious adversary, yet it introduces serious risk. Employees signing up for unapproved SaaS note apps, file-sharing services, or AI tools place regulated data outside monitoring, DLP, and offboarding controls.
 
-- **Data exfiltration**: stealing data to sell, use or leak.
-- **Espionage**: gathering secrets for a government or a competitor.
-- **Service disruption**: taking systems offline.
-- **Blackmail and extortion**: ransomware and threats to publish stolen data.
-- **Financial gain**: fraud, theft, ransomware payments.
-- **Philosophical or political beliefs**: the hacktivist's cause.
-- **Ethical**: researchers who look for flaws to report them, ideally under a disclosure program.
-- **Revenge**: often an unhappy insider.
-- **Disruption and chaos**: damage for its own sake.
-- **War**: attacks that support military aims.
+## Common motivations behind security events
 
-### Signs of an insider threat
+Understanding motivation helps investigators anticipate what an attacker will do next once inside:
 
-Insiders are hard to spot because their access is legitimate. Watch for behavior that does not fit the role: downloading far more files than usual, logging in at odd hours, accessing projects the person does not work on, copying data to personal storage, or trying to turn off monitoring tools. HR events matter too. A resignation, a failed promotion or a disciplinary process raises the risk window. Good practice links HR and security, so access is reviewed when such events happen and removed on the last day, not a week later.
+- **Financial gain and extortion**: wire fraud, credential resale, ransomware payments, and blackmail.
+- **Espionage and IP theft**: stealing defense specifications, source code, or M&A plans quietly without causing disruption.
+- **Service disruption and war**: taking utilities, logistics, or government portals offline during geopolitical conflict.
+- **Philosophical, political, or social beliefs**: motivating hacktivists to deface websites or dump internal emails.
+- **Revenge**: frequently linked to a disgruntled employee or contractor.
+- **Disruption and chaos**: damage or notoriety with no direct financial payoff.
+- **Ethical research**: independent researchers probing systems to report flaws responsibly through coordinated disclosure programs.
 
-### How ransomware crews work as a business
+:::predict A legitimate employee downloads 40 GB of engineering blueprints at 02:00 local time two days after giving notice. Which actor attribute makes perimeter firewalls miss this?
+**Internal access.** Because the employee authenticates with valid corporate credentials and authorized network reach, traditional perimeter controls treat the session as normal. Detecting malicious insiders requires **data loss prevention (DLP)**, **user and entity behavior analytics (UEBA)**, tight least-privilege permissions, and fast coordination between HR and IAM during offboarding.
+:::
 
-Many organized crime groups use a ransomware-as-a-service model. Developers build the malware and the payment site. Affiliates break into victims and share the ransom. Initial access brokers sell footholds they have already gained. Double extortion is common: the group encrypts systems and also threatens to publish stolen data. This is why backups alone do not end the threat.
+## Watching for insider threats and mapping ATT&CK
 
-### Using MITRE ATT&CK for actors
+Insiders fall into two buckets: **malicious** (deliberate theft or sabotage) and **unintentional** (misdirected emails, falling for phishing, weak configurations). Operational signals that justify closer monitoring include bulk downloads outside normal job duties, off-hours access to unrelated repositories, uploads to personal cloud drives, or attempts to disable endpoint agents. HR milestones such as resignations, restructurings, and disciplinary reviews warrant timely access reviews and same-day revocation upon departure.
 
-MITRE ATT&CK is a public knowledge base of adversary tactics and techniques based on real observations. It also lists known **groups** and the techniques each has used. Defenders use it to ask: "If this group targets us, which techniques will it use, and can we detect them?"
+To make external actor intelligence actionable, defenders use **MITRE ATT&CK**, a public knowledge base cataloging real-world adversary tactics, techniques, and known threat groups. Rather than guessing where to invest, the SOC looks up a sector-relevant group's documented techniques (for example, spearphishing attachments, valid accounts, and remote services) and verifies whether logs and alert rules actually cover each technique. Mapping existing defenses against ATT&CK turns abstract fear of "nation-states" into concrete detection engineering tickets.
 
-## How it works in practice
+## How different actors shape defensive investment
 
-The security manager maps each recent event and the board's question into a short threat profile.
+Security budgets are finite, so defenders prioritize controls that disrupt the most probable and most damaging adversaries simultaneously:
+
+- **Against unskilled attackers and opportunistic scanners**: automated external vulnerability scanning, timely edge patching, disabling default credentials, and enforcing MFA stop the vast majority of automated compromise attempts before a human ever touches your environment.
+- **Against hacktivists**: web application firewalls (WAFs), upstream DDoS scrubbing capacity, hardened CMS platforms, and decommissioning forgotten public subdomains eliminate easy defacement and disruption targets.
+- **Against organized crime and RaaS crews**: phishing-resistant MFA, network segmentation, EDR behavioral blocking, offline immutable backups with separated credentials, and rehearsed ransomware playbooks neutralize both encryption and extortion leverage.
+- **Against nation-state APTs**: defense-in-depth architecture, privileged access isolation, continuous threat hunting for living-off-the-land binaries (LOLBins), tight vendor supply-chain governance, and long-term log retention give responders visibility into patient, multi-month campaigns.
+- **Against insider threats and shadow IT**: least-privilege role design, separation of duties, cloud access security brokers (CASBs), DLP monitoring on egress channels, and rapid HR-synchronized offboarding limit damage from authorized accounts.
+
+Notice how **ransomware-as-a-service (RaaS)** blurs older lines between sophistication tiers. An operator with moderate technical skill can now rent turnkey encryption payloads and negotiation portals from experienced developers, or purchase pre-compromised VPN credentials from an **initial access broker (IAB)** on criminal forums. Consequently, even mid-sized regional firms face tooling formerly associated only with advanced crews.
+
+## Translating the three incidents into board priorities
+
+The security manager presents the month's incidents side by side with the controls that reduce risk most efficiently:
 
 ```text
-Actor            Event seen                    Likely goal        Key controls
----------------  ----------------------------  -----------------  ------------------------------
-Unskilled        Defaced old marketing site    Notoriety          Retire or patch old sites,
-                 with public exploit kit                          WAF, external scan monthly
-Insider          Design files to personal      IP theft, revenge  DLP on cloud uploads, access
-                 cloud drive                                      review, offboarding checklist
-Nation-state     Sector feed: tailored         Espionage on       Phishing-resistant MFA, EDR,
-                 phishing of energy suppliers  energy designs     segmentation of design vault
-Organized crime  (not yet seen)                Ransom             Immutable backups, patching
-                                                                  of edge devices, IR plan
+Actor            Observed signal                   Primary goal       Priority controls
+---------------  --------------------------------  -----------------  -------------------------------
+Unskilled        Defaced old marketing subdomain   Notoriety          Decommission legacy site, WAF,
+                 with public exploit kit                              monthly external scanning
+Insider          CAD files copied to personal      IP theft, revenge  Cloud upload DLP, access review,
+                 cloud storage                                        same-day HR offboarding workflow
+Nation-state     ISAC alert: targeted phishing     IP espionage       Phishing-resistant MFA, EDR,
+                 against energy suppliers                             segmented CAD vault
+Organized crime  Peer sector ransomware reports    Extortion          Immutable backups, edge patching,
+                                                                      tested IR playbook
 ```
 
-### Prioritizing the budget
+Even though the state-backed group has not breached the firm yet, its targeting of energy and defense suppliers poses the highest strategic risk. The board approves phishing-resistant MFA and tighter segmentation around the CAD vault. Meanwhile, cloud upload DLP and automated offboarding close the active insider gap quickly, and retiring forgotten marketing subdomains eliminates easy opportunistic targets.
 
-The firm's designs feed energy and defense customers, so nation-state espionage is the most dangerous scenario even though nothing has happened yet. The manager asks for phishing-resistant MFA and separation of the design vault. The insider event shows a gap that costs little to close: data loss prevention on uploads and a faster offboarding process. The defacement shows old sites nobody owns, so those get retired.
+:::warning Never assume your organization is too small to be targeted
+Automated scanners owned by organized crime groups sweep the entire public internet continuously for exposed services and default passwords. Smaller suppliers are also targeted specifically as stepping stones into larger defense, healthcare, or energy customers.
+:::
 
-### Checking techniques against detection
-
-For the state group the feed names, the team looks up the group in ATT&CK and lists its known techniques: spearphishing attachments, valid accounts, remote services. For each technique they ask whether a log source and an alert exist. Two have no detection, so they become tickets for the SOC.
-
-## Common pitfalls
-
-- **Assuming "we are too small to be a target".** Criminal groups scan the whole internet for weak systems. Suppliers are targeted to reach bigger customers.
-- **Ignoring insiders because they are trusted.** Least privilege and monitoring apply to staff too.
-- **Treating shadow IT as harmless.** Unapproved services hold data that security cannot protect or find.
-- **Planning only for the most advanced actor.** Most incidents still start with basic gaps. Fix the basics first.
-- **Mixing up hacktivist and nation-state.** Look at the motivation: a public cause versus a government's goals.
-
-## Exam focus
-
-- Identify an actor type from a description of resources, sophistication and goal.
-- Distinguish internal from external actors and explain why insiders are hard to detect.
-- Match a motivation to a scenario: espionage, financial gain, revenge, political beliefs, disruption.
-- Recognize shadow IT as a risk from unapproved technology.
-
-## Summary
-
-- Nation-states have the most resources and patience. Organized crime is driven by money.
-- Hacktivists act for a cause. Unskilled attackers rely on other people's tools.
-- Insiders already have access, so least privilege and monitoring matter.
-- Shadow IT creates blind spots.
-- Motivations range from espionage and money to revenge and chaos.
-- MITRE ATT&CK links groups to techniques so you can test your detection.
+:::exam-lens What SY0-801 tests on sp8-2.2
+Match short incident descriptions to the right **actor type** (nation-state, organized crime, hacktivist, unskilled attacker, insider, or shadow IT) using clues about **resources**, **sophistication**, **internal vs. external access**, and **motivation**. Distinguish hacktivists (ideological cause) from nation-states (government espionage or disruption) and remember that insiders can be careless as well as malicious.
+:::

@@ -26,119 +26,147 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Forty-five cloud apps and one missed offboarding
+A 300-person marketing agency uses 45 separate SaaS applications, each managing its own standalone username and password. When a designer departed last month, IT disabled her corporate email inbox yet overlooked the file-sharing portal and social media scheduler; one week later she posted unauthorized content from a client account. Meanwhile, new hires wait three full days for manual account setup. Leadership tasks IT with deploying single sign-on (SSO), automated HR-driven provisioning, and phishing-resistant MFA.
+:::
 
-A marketing agency with 300 staff uses 45 cloud applications. Each one has its own login. When a designer left last month, IT disabled her email but forgot the file sharing and social media tools, and she posted from a client's account a week later. New hires wait three days for access. The managing director asks IT to fix both problems with single sign-on and automated provisioning, and to add MFA that resists phishing.
+## Account lifecycle, proofing, and attestation
 
-## What you need to know
+Healthy identity management links HR records directly to IT access:
 
-### The account life cycle
+- **Provisioning**: automates account creation and role-based group assignment the moment HR records a start date.
+- **Permission assignment**: binds entitlements to business roles rather than copying a peer's ad-hoc permissions.
+- **Deprovisioning**: disables the central identity and revokes connected SaaS sessions immediately upon departure.
+- **Identity proofing**: verifies an individual really is who they claim before issuing credentials, mapped to assurance levels in **NIST SP 800-63-4**.
+- **Attestation**: recurring manager certifications confirming every direct report still requires their assigned access.
 
-- **Provisioning**: create accounts and grant access when someone joins. Automated provisioning from the HR system means accounts appear on day one with the right groups.
-- **Permission assignment**: give rights by role rather than one by one, so a move between teams changes rights cleanly.
-- **Deprovisioning**: disable and remove access when someone leaves, everywhere at once. This is where the agency failed.
-- **Identity proofing**: confirm that a person is who they claim before issuing credentials. NIST SP 800-63-4 sets identity assurance levels that describe how strongly identity was proved, for example by checking documents in person or remotely.
-- **Attestation**: managers periodically confirm that their staff still need the access they have.
+Non-human **workload identities** (scripts, containers, cloud services) deserve identical rigor: use managed identities or certificate-backed service principals instead of embedded passwords or shared human accounts.
 
-### Directory and protocols
+## Directory services, federation, SSO, and protocols
 
-- **LDAP**: Lightweight Directory Access Protocol, a standard way to query and update directories such as Active Directory. Use LDAP over TLS (LDAPS) to protect credentials in transit.
-- **Single sign-on (SSO)**: one authentication gives access to many applications.
-- **Federation**: trust between separate identity systems, so users from one organization or identity provider can use another's services without a new account.
-- **SAML**: Security Assertion Markup Language. The **identity provider (IdP)** authenticates the user and sends a signed XML assertion to the **service provider (SP)**. Common for enterprise web SSO.
-- **OAuth 2.0**: RFC 6749 defines a framework that lets an application get limited access to a resource on behalf of a user, with an access token issued by an authorization server. It is about **authorization**, not about proving who the user is.
-- **OpenID Connect (OIDC)**: an identity layer on top of OAuth 2.0 that adds an ID token, so apps can authenticate users.
-- **Interoperability**: choose apps and IdPs that support the same standards, or SSO and provisioning will not work.
-
-| Protocol | Main job | Token or format | Typical use |
+| Protocol | Primary purpose | Credential / token format | Common deployment |
 |---|---|---|---|
-| LDAP | Directory queries | Directory entries | Apps checking group membership |
-| SAML 2.0 | Web SSO, authentication | Signed XML assertion | Enterprise SaaS sign-in |
-| OAuth 2.0 | Delegated authorization | Access token | App calling an API for a user |
-| OpenID Connect | Authentication on OAuth | ID token (JWT) | Modern web and mobile sign-in |
+| **LDAP / LDAPS** | Query and update directories | Directory objects over TLS | Internal Active Directory lookups |
+| **SAML 2.0** | Federated web SSO (authentication) | Signed XML assertion | Enterprise SaaS sign-in |
+| **OAuth 2.0** (**RFC 6749**) | Delegated API **authorization** | Opaque or JWT access token | App calling APIs on user's behalf |
+| **OpenID Connect (OIDC)** | Modern **authentication** over OAuth 2.0 | Signed ID token (JWT) | Web, SPA, and mobile sign-in |
 
-### Multifactor authentication
+**Federation** establishes cryptographic trust between separate identity domains so users sign in once at their **Identity Provider (IdP)** and access external **Service Providers (SPs)** without maintaining duplicate passwords.
 
-MFA combines factors from different categories:
-
-- **Something you know**: password, PIN.
-- **Something you have**: phone app, hardware token, smart card, security key.
-- **Something you are**: fingerprint, face.
-- **Somewhere you are**: location, used as a signal rather than a full factor.
-
-Two passwords are still one factor.
-
-Methods:
-
-- **Hard tokens**: dedicated devices that show codes or hold keys.
-- **Soft tokens**: authenticator apps generating time-based codes.
-- **Push notifications**: approve on the phone. Vulnerable to fatigue attacks where users approve to stop repeated prompts; number matching helps.
-- **SMS codes**: better than nothing, but open to SIM swapping and interception.
-- **Security keys and passkeys**: FIDO2 credentials bound to the site's origin. A fake site cannot get a valid response, so they resist phishing. Windows supports passkeys stored on the device, protected by Windows Hello.
-- **Biometrics**: convenient, usually releasing a local key rather than being sent over the network.
-
-### Single sign-on risks
-
-SSO concentrates risk as well as convenience. If an attacker takes over one IdP account, every connected application is open. Protect the IdP accordingly: phishing-resistant MFA, conditional access rules based on device health and location, short session lifetimes for sensitive apps, and alerts on unusual sign-ins. Keep a small number of emergency access accounts that do not depend on the normal MFA path, store their credentials securely, and monitor every use. Review which apps are connected and remove those no longer used, since each trust relationship is a path into the organization.
-
-### Identity for workloads
-
-Not every identity is a person. Applications, scripts and cloud services also authenticate. Give each workload its own identity, such as a managed identity or a service principal with a certificate, instead of sharing a human account or storing a password in code. The same life cycle applies: create it with a purpose, give it least privilege, review it and remove it when the workload is retired.
-
-## How it works in practice
-
-The IT lead's plan:
-
-```text
-Phase 1 (weeks 1-3): SSO
-  IdP: cloud identity provider, HR system as source of truth
-  Apps: 38 of 45 support SAML or OIDC -> connect them
-        7 without SSO -> password vault with shared access logging
-Phase 2 (weeks 3-5): Provisioning
-  SCIM provisioning to apps that support it (31 of 38)
-  Joiner: HR hire date -> account + role groups on day one
-  Leaver: HR end date -> IdP account disabled at 17:00 -> SSO apps blocked
-          -> SCIM deprovisions app accounts within 1 hour
-Phase 3 (weeks 4-8): MFA
-  All staff: passkeys or security keys; authenticator app with number
-  matching as fallback; SMS disabled
-  Admins: security keys only
-Quarterly: manager attestation of app access
+```oca-walkthrough
+{
+  "id": "sp8-4-5-saml-oauth-flow",
+  "mode": "flow",
+  "title": "Federated SSO: SAML 2.0 and OIDC sign-in flow",
+  "caption": "Trace how a user accesses a SaaS application through a central Identity Provider (IdP) with phishing-resistant MFA.",
+  "trademark": "Illustrative federated identity flow aligned with SAML 2.0, IETF RFC 6749 (OAuth 2.0), and OpenID Connect concepts. OpenCert Academy is independent and not affiliated with CompTIA or the IETF.",
+  "nodes": [
+    { "id": "user", "label": "User Browser" },
+    { "id": "sp", "label": "SaaS App (SP / RP)" },
+    { "id": "idp", "label": "Central IdP" },
+    { "id": "api", "label": "Protected API" }
+  ],
+  "steps": [
+    {
+      "label": "1. User accesses SaaS app",
+      "note": "The browser visits files.example-saas.com. Having no active app session, the SP prepares an authentication request.",
+      "activeNodes": ["user", "sp"],
+      "activeEdge": "user->sp",
+      "badge": "No local pwd"
+    },
+    {
+      "label": "2. Redirect to central IdP",
+      "note": "The SP redirects the browser to the corporate IdP, concentrating login enforcement and offboarding control at one door.",
+      "activeNodes": ["user", "idp"],
+      "activeEdge": "user->idp",
+      "badge": "Federation"
+    },
+    {
+      "label": "3. Authenticate with MFA & policy",
+      "note": "The IdP verifies the user with a FIDO2 passkey or security key, evaluates device health, and signs a SAML assertion or OIDC ID token.",
+      "activeNodes": ["idp", "user"],
+      "activeEdge": "idp->user",
+      "badge": "FIDO2 MFA"
+    },
+    {
+      "label": "4. Assertion / code exchanged",
+      "note": "The browser returns the signed assertion (SAML) or authorization code (OIDC) to the SP, which validates signature and logs the user in.",
+      "activeNodes": ["user", "sp"],
+      "activeEdge": "user->sp",
+      "badge": "SSO established"
+    },
+    {
+      "label": "5. Scoped API access (OAuth 2.0)",
+      "note": "When the app needs external data, it presents a least-privilege OAuth 2.0 access token (RFC 6749) to the resource API.",
+      "activeNodes": ["sp", "api"],
+      "activeEdge": "sp->api",
+      "badge": "RFC 6749"
+    }
+  ]
+}
 ```
 
-### How SAML sign-in flows
+## Multifactor authentication factors and phishing resistance
+
+True **MFA** combines factors from **different** categories (two passwords count as one factor):
+
+- **Something you know**: password, passphrase, PIN.
+- **Something you have**: hardware security key, smart card, authenticator app, phone.
+- **Something you are**: fingerprint, facial recognition, iris scan (typically releasing a local cryptographic key securely).
+- **Somewhere you are**: geographic location or network signal used as risk context.
+
+Not all "have" factors resist phishing equally. **SMS codes** face SIM-swapping and interception. Simple **push notifications** suffer from MFA fatigue attacks (mitigated partly with number matching). **FIDO2 security keys and passkeys** (supported natively on platforms like Windows Hello) cryptographically bind authentication to the legitimate site origin, stopping credential phishing even on convincing fake pages.
+
+## Designing lifecycle automation, SCIM, and interoperability
+
+Connecting an **HR system of record** directly to the central Identity Provider eliminates the two most expensive IAM failures: delayed onboarding and forgotten offboarding. Modern SaaS providers expose **SCIM** (System for Cross-domain Identity Management) APIs enabling automated **joiner, mover, and leaver** updates:
+
+- **Joiner**: the moment HR sets an employee's start date and department, the IdP creates the account, maps department attributes into RBAC groups, and triggers SCIM provisioning across every approved application.
+- **Mover**: when an engineer transfers from Finance to Marketing, automated rules revoke Finance entitlements immediately and grant Marketing access, preventing slow **privilege creep**.
+- **Leaver**: on termination (or involuntary immediate offboarding), disabling one IdP record revokes active SSO refresh tokens instantaneously and instructs SCIM connectors to suspend or remove downstream app accounts within minutes.
+
+**Interoperability** should be a hard procurement gate: before signing a contract for any new SaaS application, verify native support for **SAML 2.0** or **OIDC**, **SCIM** automated deprovisioning, and audit-log export to your SIEM. Apps demanding separate local passwords or charging extra "SSO taxes" increase both breach exposure and manual help desk load.
+
+## Identity proofing, assurance levels, and break-glass accounts
+
+Strong MFA means little if an attacker tricks the help desk into enrolling a new phone on someone else's account. **NIST SP 800-63-4** defines **Identity Assurance Levels (IAL)** describing how rigorously identity must be proved before credentials are issued or reset (ranging from self-asserted accounts to verified government photo IDs or live biometric matching). Enforcing strict out-of-band proofing during password and MFA resets stops social-engineering account takeovers directly.
+
+Because SSO concentrates power at the IdP, maintain two dedicated **emergency (break-glass) cloud-only administrator accounts** excluded from routine conditional access policies that could accidentally lock everyone out during an IdP misconfiguration. Protect them with long random passwords vaulted physically or in hardware security keys, monitor **every single login attempt** with a highest-severity SIEM alert, and test them twice yearly during scheduled drills.
+
+## Comparing LDAP, Kerberos, SAML, OAuth 2.0, and OIDC trade-offs
+
+Legacy on-premises applications still depend heavily on **LDAP** (or encrypted **LDAPS** over TCP `636`) to query directory attributes, validate group memberships, and bind credentials. Never run plaintext LDAP (`TCP 389`) across untrusted links because passwords travel exposed unless wrapped in TLS or StartTLS.
+
+Modern cloud and SaaS estates migrate toward token-based **federation** protocols because browsers and mobile apps struggle with corporate VPN dependencies. Choose **SAML 2.0** when integrating enterprise web portals that expect signed XML assertions from an existing IdP. Choose **OAuth 2.0** whenever a third-party app or mobile client needs narrow delegated API access (for instance, reading a calendar without storing the user's password). Layer **OpenID Connect (OIDC)** directly atop OAuth 2.0 whenever the client must authenticate the user's identity cleanly using a signed JSON Web Token (JWT) ID token.
+
+Regularly audit **OAuth consent grants and connected enterprise apps**: unused third-party integrations left authorized after pilots create forgotten lateral tokens capable of reading corporate email or cloud files long after employee passwords change. Requiring administrator approval before non-verified third-party apps can request directory scopes stops accidental shadow-app data exposure cleanly without blocking legitimate productivity tools. Periodic access attestation completes the identity loop.
+
+## Phased rollout plan for the marketing agency
 
 ```text
-1. User opens files.example-saas.com (SP)
-2. SP redirects browser to the agency IdP with a SAML request
-3. IdP authenticates user (passkey) and checks policy
-4. IdP returns a signed SAML assertion to the browser
-5. Browser posts the assertion to the SP; SP verifies the signature and logs user in
+Phase 1 (Weeks 1-3): Central SSO
+  Connect 38 of 45 SaaS apps via SAML 2.0 or OIDC to corporate IdP.
+  Place remaining 7 legacy apps inside an audited enterprise password vault.
+
+Phase 2 (Weeks 3-5): Automated provisioning (SCIM)
+  HR system acts as source of truth.
+  Joiner -> account + role groups active on day one.
+  Leaver -> IdP disabled at 17:00 -> instant SSO block + SCIM removal < 1 hour.
+
+Phase 3 (Weeks 4-8): Phishing-resistant MFA & attestation
+  Staff: passkeys or FIDO2 keys (number-matching authenticator fallback; SMS off).
+  Admins: FIDO2 hardware keys only + tightly monitored break-glass accounts.
+  Quarterly: manager attestation across all SaaS roles.
 ```
 
-### Why disabling at the IdP matters
+:::predict A developer builds mobile sign-in using bare OAuth 2.0 access tokens without OpenID Connect. What security gap can follow?
+**OAuth 2.0 handles delegated authorization**, not user authentication. Misusing raw access tokens for sign-in invites token-confusion bugs where an app accepts a token issued for another audience. Add **OpenID Connect (OIDC)** so the app validates a signed **ID token** specifically identifying the user and intended audience.
+:::
 
-With SSO, the IdP is the front door. Disabling the account there blocks every connected app at once. SCIM provisioning then removes the app-side accounts too, so nothing is left behind for a former employee to use.
+:::warning SSO concentrates blast radius at the IdP
+If an attacker compromises one SSO account, every connected SaaS application opens simultaneously. Protect the IdP with **phishing-resistant MFA**, conditional access checks (device posture and location), short privileged session lifetimes, and tightly audited emergency **break-glass** accounts.
+:::
 
-## Common pitfalls
-
-- **Disabling email only at offboarding.** Disable at the IdP and deprovision every app.
-- **Treating OAuth as authentication.** OAuth delegates authorization. Use OpenID Connect to sign users in.
-- **Counting two passwords as MFA.** Factors must come from different categories.
-- **Relying on SMS or simple push for admins.** Use phishing-resistant methods such as security keys or passkeys.
-- **Skipping attestation.** Access grows silently without regular review.
-
-## Exam focus
-
-- Describe provisioning, deprovisioning, identity proofing and attestation.
-- Compare LDAP, SAML, OAuth 2.0 and OpenID Connect, and explain SSO and federation.
-- Classify MFA factors and choose methods by phishing resistance.
-- Identify the fix for an offboarding gap in a scenario.
-
-## Summary
-
-- Automate joiner and leaver steps from the HR source of truth.
-- Identity proofing confirms who someone is before credentials are issued.
-- SAML and OIDC give SSO. OAuth 2.0 delegates authorization.
-- Federation lets separate identity systems trust each other.
-- MFA needs different factor categories. Passkeys and security keys resist phishing.
+:::exam-lens What SY0-801 tests on sp8-4.5
+Distinguish **SAML** (signed XML assertion, enterprise SSO), **OAuth 2.0** (delegated authorization, access tokens), **OIDC** (authentication layer adding JWT ID tokens), and **LDAPS**. Classify **MFA factor categories** and rank **SMS**, **push**, **TOTP**, and **FIDO2 passkeys/keys** by phishing resistance.
+:::

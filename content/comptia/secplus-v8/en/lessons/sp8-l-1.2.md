@@ -22,117 +22,97 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Outage after an unapproved Friday TLS change
+On a Friday evening an engineer at an online retailer removes older TLS cipher suites from the primary load balancer. He tests from his laptop, sees the homepage load, and signs off for the weekend. By Saturday morning the payment provider's webhook callback service fails TLS negotiation, orders stall in `pending`, and the support desk handles more than 300 complaints. Nobody approved the change, nobody mapped external dependencies, and no written backout plan existed. On Monday the IT director opens a remediation ticket requiring a formal change management process that security and operations both enforce.
+:::
 
-On a Friday evening an engineer at an online retailer updates the TLS settings on the main load balancer to remove old cipher suites. He tests from his laptop and goes home. By Saturday morning the payment provider's callback service cannot connect, orders stick in "pending", and the help desk gets 300 complaints. Nobody approved the change, nobody knew which systems depended on the old ciphers, and there was no written backout plan. On Monday the IT director opens a ticket: "Put a change management process in place that security and operations both follow."
+## Change management as a security control
 
-## What you need to know
+Many production outages and preventable security breaches begin with a well-intentioned change that skipped review. A firewall port opened "temporarily" during troubleshooting stays exposed for a year. An operating system update disables a log forwarding agent without alerting the SOC. An engineer pushes a staging configuration file to a production cluster.
 
-### Why change management is a security control
+Formal change management makes every modification visible, peer-reviewed, tested, and reversible. **NIST SP 800-128** frames this as security-focused configuration management: establish a hardened baseline, require authorization for every deviation, verify the deployed state, and continuously monitor for unauthorized drift. Change control also protects **separation of duties**: the engineer who writes a sensitive rule should not be the same person who approves it for production.
 
-Most outages and many breaches start with a change. A firewall rule opened "for a test" and never closed. A patch that disabled a logging agent. A configuration pushed to the wrong environment. Change management makes changes visible, reviewed, tested and reversible. NIST SP 800-128 ties this to security-focused configuration management: you define a secure baseline, control changes to it, and monitor for drift.
+### Core business workflow and roles
 
-### The business processes
+A complete change request answers who, what, why, when, and how to undo it:
 
-- **Approval process**: a request describes what changes, why, when and who does it. Someone with authority approves it before work starts.
-- **Ownership**: every system has an owner who accepts the change and its risk. The engineer does the work. The owner is accountable.
-- **Stakeholders**: everyone affected. For the TLS change that includes the payments team, the partner who calls the API, and customer support.
-- **Impact analysis**: what could break, how many users are affected, and what security effect the change has. It should list dependencies.
-- **Test results**: evidence that the change works in a test or staging environment that matches production closely enough.
-- **Backout plan**: the exact steps to undo the change, and the trigger for using them.
-- **Maintenance window**: an agreed time when changes are allowed, usually low traffic, with staff available.
-- **Standard operating procedure (SOP)**: the written steps for repeatable changes, so they are done the same way every time.
+- **Approval process**: the requester submits the change ticket with justification and scope before work begins. An authorized approver signs off before execution.
+- **Ownership**: every asset has a named business or platform owner who is accountable for accepting operational and security risk. The engineer performs the task; the owner carries accountability.
+- **Stakeholders**: every team or external partner affected by the change receives advance notice. For the retailer's TLS update, stakeholders include the payments engineering team, the payment gateway vendor, and customer support.
+- **Impact analysis**: identifies affected users, dependent services, security posture changes, and potential failure modes before the change window opens.
+- **Test results**: documented proof from a staging or pre-production environment that mirrors production ciphers, versions, and client behavior.
+- **Backout plan and trigger**: exact rollback commands paired with a measurable trigger (for example, callback error rate above 2% for 10 minutes).
+- **Maintenance window**: a scheduled, low-traffic period when engineers and support staff are available to verify and respond.
+- **Standard operating procedure (SOP)**: repeatable step-by-step instructions so two different engineers execute the change identically.
 
-Many organizations use a **change advisory board (CAB)** to review normal changes. Pre-approved **standard changes** (low risk, well understood) skip the board. **Emergency changes** follow a fast path but are documented and reviewed afterwards.
+Most enterprises classify changes into three tracks:
 
-### Technical implications
-
-Changes have side effects that a good request lists in advance:
-
-- **Allow lists and deny lists**: a new server IP may need adding to firewall or application allow lists. A removed IP may still sit on them.
-- **Restricted activities**: some changes are only allowed in the window or only by certain roles.
-- **Downtime**: does the service stop? For how long?
-- **Service and application restarts**: a restart can reset settings, drop sessions or fail to come back.
-- **Legacy applications**: old systems may depend on old protocols or ciphers, as the retailer found.
-- **Dependencies**: services that call the changed system, or that it calls.
-
-### Documentation and version control
-
-- **Update diagrams** after the change, so the next responder sees the real network.
-- **Update policies and procedures** if the change alters how work is done.
-- **Version control** keeps configuration files, scripts and infrastructure code in a repository. Every change has an author, a time, a reason and a diff. You can roll back to a known good version.
-
-### Baselines and drift
-
-A change process only works if you know what "normal" looks like. A **secure baseline** is the approved configuration of a system type: which services run, which ports are open, which settings are hardened. NIST SP 800-128 treats the baseline as the reference point for every later change. Each approved change updates the baseline. Anything that differs from the baseline without a matching change record is **drift**, and drift is a security finding. It may be a quick fix someone forgot to log, or it may be an attacker who changed a setting. Configuration monitoring tools compare live systems with the baseline on a schedule and raise an alert on any difference. The alert is then matched against open change tickets. No ticket means an investigation.
-
-### Who signs off on what
-
-Security has a defined role in the process. The security team reviews normal changes that touch authentication, encryption, network exposure, logging or data handling. It can ask for extra tests or reject the change. Operations reviews the effect on availability. The owner weighs both and decides. Separating these roles stops one person from both making and approving a risky change, which is a form of separation of duties.
-
-### Change types compared
-
-| Type | Approval | Example | Review |
+| Change type | Approval path | Typical example | Review requirement |
 |---|---|---|---|
-| Standard | Pre-approved template | Add a user to a security group | Periodic sample |
-| Normal | CAB or owner before work | Change TLS settings on a load balancer | Before and after |
-| Emergency | Fast approval by a named authority | Block an actively exploited port | Documented and reviewed after |
+| Standard | Pre-approved template | Add a user to a non-privileged RBAC group | Periodic audit sampling |
+| Normal | CAB or system owner prior to work | Remove legacy TLS versions on a public load balancer | Pre-change review and post-change check |
+| Emergency | Expedited approval by named authority | Block an actively exploited edge port during an attack | Full documentation and retrospective review |
 
-## How it works in practice
+The **change advisory board (CAB)** evaluates normal changes by bringing together operations, security, application owners, and networking so cross-team dependencies surface before downtime occurs. Security specifically reviews changes affecting authentication, cryptography, firewall exposure, logging, or sensitive data flows.
 
-The IT director's team writes a change request template and replays the failed TLS change through it.
+## Technical side effects you must plan for
+
+Even a carefully approved change can trigger secondary failures if the team overlooks technical side effects:
+
+- **Allow lists and deny lists**: rotating a server IP address or NAT gateway breaks partner integrations until firewall and API allow lists are updated. Decommissioned IP addresses must also be removed so they cannot be hijacked later.
+- **Restricted activities**: change freezes around quarterly financial closes or peak retail events limit modifications to emergency security fixes approved by leadership.
+- **Downtime and failover**: confirm whether the change causes a hard outage, a brief drain, or zero-downtime rolling replacement.
+- **Service and application restarts**: restarting a daemon can clear in-memory caches, drop active sessions, or fail to start if a syntax error lurks in a config file.
+- **Legacy applications**: older scanners, medical devices, ERP clients, or partner webhooks may fail when weak protocols or ciphers are disabled. Inventory them first.
+- **Hidden dependencies**: upstream callers and downstream databases may not appear in outdated wiki pages. Validate real traffic using NetFlow, load balancer access logs, or API gateway telemetry.
+
+:::predict A team applies an emergency firewall block at 03:00 UTC to stop brute-force traffic. What must happen after the incident stabilizes?
+They cannot simply close the chat thread and move on. An **emergency change** must still be recorded in the ticketing system, reconciled with the configuration baseline and version control repository, and reviewed retrospectively by the CAB so the team confirms it did not break legitimate services or introduce unintended exposure.
+:::
+
+## Baselines, drift detection, and version control
+
+A change process only works if you know what the approved configuration looks like. A **secure baseline** captures the expected state of a system class: enabled services, listening ports, cipher policies, sysctl parameters, and logging targets. Each approved normal change updates the baseline. Any difference between a live system and the baseline that lacks a matching change ticket is **configuration drift**.
+
+Drift demands investigation because it has only two origins: an unauthorized shortcut taken by staff, or tampering by an attacker. Automated configuration monitoring compares live hosts against the approved baseline on a schedule and alerts the operations queue whenever a mismatch appears.
+
+Modern teams keep firewall rules, load balancer profiles, Ansible playbooks, and Terraform definitions under **version control** (such as Git). Every commit records an author, timestamp, rationale, and exact line-by-line diff. Peer review happens via pull request before deployment, and documentation updates (network diagrams, runbooks, and TLS standards) travel in the same change set so the next responder never debugs from stale diagrams.
+
+## Replaying the retailer's TLS change through CHG-2041
+
+The IT director turns the failed Friday update into a model change record (`CHG-2041`) to train both operations and security teams:
 
 ```text
 Change ID:        CHG-2041
-Title:            Remove TLS 1.0/1.1 and CBC ciphers on lb-web-01
+Title:            Disable TLS 1.0/1.1 and CBC ciphers on lb-web-01
 Owner:            E-commerce platform owner
 Requested by:     Network engineer
-Type:             Normal (CAB review Tuesday)
-Window:           Sunday 02:00-04:00 UTC
-Impact analysis:  Clients that only support old ciphers will fail.
-                  Dependencies: payment callback service, mobile app v3.x,
-                  partner stock API. Payment provider confirmed TLS 1.2 support
-                  on 2026-11-20 (ticket attached).
-Test results:     Staging lb tested with provider sandbox: callbacks OK.
-Security effect:  Removes protocols with known weaknesses. Reduces risk.
-Backout plan:     Re-apply config version a41f2c from Git; reload lb (90 s).
-Backout trigger:  Payment callback errors > 2% for 10 minutes.
-Docs to update:   TLS standard, network diagram, runbook RB-17.
+Type:             Normal (CAB review Tuesday 14:00 UTC)
+Window:           Sunday 02:00 to 04:00 UTC
+Impact analysis:  Clients limited to legacy TLS fail handshake.
+                  Dependencies verified via API gateway logs:
+                  payment webhook, mobile app v3.x, partner stock API.
+                  Payment vendor confirmed TLS 1.2 support on 2026-11-20.
+Test results:     Staging load balancer validated against vendor sandbox.
+Security effect:  Removes deprecated protocols and weak cipher suites.
+Backout plan:     Revert commit 7c19e0b in Git and redeploy via CI/CD (90 s).
+Backout trigger:  Payment callback error rate exceeds 2% for 10 minutes.
+Docs updated:     TLS standard, perimeter diagram, runbook RB-17.
 ```
 
-### Using version control for the backout
+Because the load balancer configuration lives in Git, the rollback path is tested, repeatable, and fast:
 
-The load balancer configuration lives in a Git repository. The engineer commits the change on a branch, a second engineer reviews the diff, and the pipeline deploys it. If the trigger fires, rolling back is one command:
-
-```text
+```bash
 git revert 7c19e0b
-git push origin main     -> pipeline redeploys the previous config
+git push origin main
 ```
 
-### Checking dependencies before approval
+When the CAB reviews `CHG-2041`, the payment lead notices that an older partner polling endpoint still connects from a legacy TLS library. Engineering grants a time-bound exception on a separate virtual host, schedules deprecation with the partner, and completes the primary load balancer cutover on Sunday morning with zero stalled orders.
 
-The CAB asks one question the engineer missed on Friday: "Who connects to this load balancer?" The flow logs and the API gateway logs list the partner and the payment provider. Each gets a notice a week ahead. The change then goes ahead on Sunday with no customer impact.
+:::warning Backout plans without triggers cause paralysis
+Writing "roll back if issues occur" invites long debates at 03:00 UTC while revenue drops. Every backout plan needs a measurable metric, a numeric threshold, and an observation window (for example, HTTP 5xx above 2% for 10 minutes) so the on-call engineer can act immediately.
+:::
 
-## Common pitfalls
-
-- **Testing only from your own machine.** Test from the clients that matter, including partners and old apps.
-- **No backout trigger.** A backout plan without a clear trigger leads to long debates during an outage. Write the metric and the threshold.
-- **Skipping the after-review of emergency changes.** Emergency changes are where unreviewed risk hides.
-- **Forgetting allow lists and firewall rules** when IP addresses or hostnames change.
-- **Not updating diagrams and runbooks.** The next incident team works from wrong information.
-- **Treating version control as optional for network devices.** Configurations are code. Keep them in a repository.
-
-## Exam focus
-
-- Given a scenario, identify the missing part of a change process: approval, impact analysis, test results, backout plan or maintenance window.
-- Explain why ownership and stakeholder notice matter for security.
-- Recognize technical effects of a change: restarts, downtime, legacy dependencies and allow list updates.
-- Explain how documentation updates and version control support security and recovery.
-
-## Summary
-
-- Change management makes changes visible, reviewed, tested and reversible.
-- A request needs an owner, stakeholders, impact analysis, test results, a backout plan and a window.
-- Standard changes are pre-approved, normal changes go to review, emergency changes are reviewed afterwards.
-- Plan for restarts, downtime, dependencies, legacy systems and allow list updates.
-- Keep diagrams, procedures and configuration under version control.
+:::exam-lens What SY0-801 tests on sp8-1.2
+Expect scenario questions where a change fails and you must identify which step was missing: **impact analysis**, **stakeholder notification**, **sandbox testing**, **written backout plan**, or **post-change retrospective**. Watch for cues about updating diagrams, maintaining version control for infrastructure configs, and checking legacy dependencies before disabling weak protocols.
+:::

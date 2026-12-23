@@ -26,117 +26,130 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Stopping a premature reboot during an active intrusion
+At 22:15 on Thursday, EDR alerts at a regional transport company show a ransomware executable blocked on `FS-01` and an unauthorized remote access tool (RAT) running on `FS-02` and `FS-03`. The on-call engineer prepares to reboot all three servers and trigger immediate restores. The incident response lead intervenes immediately: rebooting wipes volatile RAM evidence (active sockets, injected binaries, potential keys), and restoring before closing the attacker's entry point invites an instant second breach.
+:::
 
-At 22:15 on a Thursday, the EDR console of a regional transport company shows a ransomware binary blocked on one file server and an unknown remote access tool running on two others. The on-call engineer's first reaction is to reboot all three servers and restore from backup. The incident response lead tells him to stop. Rebooting would destroy evidence in memory, and restoring before the attacker is removed would let them return. Over the next five days, the team works through the full incident response process, and the board later asks for a written lessons learned report.
+## Core incident response activities
 
-## What you need to know
+**NIST SP 800-61 Rev. 3** integrates incident response directly into enterprise cybersecurity risk management aligned with the NIST CSF 2.0 functions. Rehearsed plans keep teams disciplined under pressure:
 
-### Why a process
-
-Incidents are stressful. People act fast and skip steps. A written process, rehearsed in advance, keeps the team focused on the right order: understand, contain, remove, recover, learn. NIST SP 800-61 Rev. 3 places incident response inside the organization's overall cybersecurity risk management and links it to the NIST Cybersecurity Framework 2.0 functions, so preparation and improvement are part of normal work, not only of a crisis.
-
-### The activities
-
-1. **Preparation**: an incident response plan with roles, contact lists, legal and communications contacts, tools (EDR, forensic kits, clean laptops), access to backups, and training. Also hardening and logging, so incidents are rarer and easier to investigate.
-2. **Detection and identification**: noticing that something is wrong and deciding it is an incident. Sources: alerts, user reports, threat feeds, outside notifications.
-3. **Analysis and investigation**: scope (which systems, accounts and data), the attack timeline, the entry point, and the attacker's tools. Severity and priority come from this.
-4. **Containment**: stop the spread. Short-term containment isolates hosts or blocks accounts. Long-term containment keeps business running safely while the cleanup is prepared, for example with a temporary clean server.
-5. **Eradication**: remove the cause. Delete malware and persistence, close the entry point, reset compromised credentials, patch the exploited flaw.
-6. **Recovery**: restore systems from known good backups or rebuild them, then monitor closely for signs of return.
-7. **Lessons learned**: a review after the incident: what happened, what worked, what failed, and what changes to make.
-
-### Training and testing
-
-- **Training**: responders learn tools and procedures. Staff learn how to report.
-- **Tabletop exercise**: the team talks through a scenario around a table. It finds unclear roles and missing contacts cheaply.
-- **Simulation**: a realistic exercise, sometimes with a red team, that tests technical response.
-
-### Root cause analysis and threat hunting
-
-- **Root cause analysis** asks why the incident was possible, not only how it happened. "The VPN had no MFA" is a root cause. "The attacker logged into the VPN" is a symptom.
-- **Threat hunting** searches proactively for attackers that alerts did not catch, based on hypotheses such as "if this group were here, we would see remote tools on servers".
-
-### Digital forensics
-
-NIST SP 800-86 describes how to integrate forensic techniques into incident response: collection, examination, analysis and reporting.
-
-- **Legal hold**: an instruction to preserve relevant data because of possible litigation or investigation. Normal deletion stops.
-- **Chain of custody**: a record of who collected each item of evidence, when, how it was stored and every transfer. Without it, evidence may not be accepted.
-- **Acquisition**: collect evidence in **order of volatility**, most volatile first: CPU registers and cache, memory, network state and running processes, then disk, then remote logs and backups.
-- **Preservation**: keep evidence unchanged. Work on copies. Hash the originals.
-- **Reporting**: a factual account of findings.
-- **E-discovery**: finding and producing electronic records for legal proceedings.
-
-| Phase | Main question | Example action |
+| Phase | Central question | Representative actions |
 |---|---|---|
-| Preparation | Are we ready? | IR plan, contacts, tabletop |
-| Detection | Is this an incident? | Triage EDR alert, declare incident |
-| Analysis | How big is it? | Timeline, scope, entry point |
-| Containment | How do we stop the spread? | Isolate hosts, disable accounts |
-| Eradication | How do we remove it? | Delete malware, patch, reset credentials |
-| Recovery | How do we return to normal safely? | Restore, monitor |
-| Lessons learned | What do we change? | Report, action items with owners |
+| **Preparation** | Are people, tools, and contacts ready? | IR plan, call tree, legal contacts, EDR/forensic kits, tabletops |
+| **Detection & identification** | Is this a real security incident? | Triage alerts, validate IOCs, declare incident severity |
+| **Analysis & investigation** | What is the scope and entry path? | Build timeline, find affected hosts/accounts, assess data impact |
+| **Containment** | How do we halt spread safely? | EDR network isolation, disable accounts, block C2 (short/long-term) |
+| **Eradication** | How do we eliminate the cause? | Remove persistence, rebuild hosts, patch flaw, rotate credentials |
+| **Recovery** | How do we restore safely? | Restore pre-attack immutable backups, monitor closely |
+| **Lessons learned** | What changes stop recurrence? | Root cause analysis report, owned remediation deadlines |
 
-## How it works in practice
+Proactive **threat hunting** searches unalerted logs using adversary hypotheses (for example, looking for unexpected remote management tools on file servers). **Root cause analysis** digs beneath surface symptoms: "the attacker used valid credentials" is a symptom; "the vendor VPN account lacked MFA" is the root cause.
 
-The IR lead's log of the five days:
-
-```text
-Thu 22:15  Detection: EDR blocked ransomware on FS-01; RAT on FS-02, FS-03
-Thu 22:30  Incident declared, severity High. IR plan activated. Legal + CISO called
-Thu 22:40  Containment: EDR network isolation of FS-01..03 (no reboot)
-Thu 23:00  Acquisition: memory images of all three, hashed (SHA-256), chain of
-           custody forms started; firewall and VPN logs exported
-Fri 02:00  Analysis: entry via VPN account of a vendor, no MFA, password reused
-           from a public breach. Attacker active for 6 days. 2 more hosts found
-Fri 09:00  Containment: vendor account disabled; all VPN sessions reset
-Sat        Eradication: RAT and scheduled tasks removed; hosts rebuilt from gold
-           images; all admin and service passwords rotated; MFA on VPN enforced
-Sun        Recovery: data restored from immutable backup (Wed, pre-compromise
-           check passed); enhanced monitoring for 30 days
-Tue        Lessons learned meeting
+```oca-walkthrough
+{
+  "id": "sp8-4-7-ir-lifecycle-flow",
+  "mode": "flow",
+  "title": "Incident response lifecycle (NIST SP 800-61r3 aligned)",
+  "caption": "Step through how containment, forensic preservation, eradication, and safe recovery sequence during an active intrusion.",
+  "trademark": "Illustrative lifecycle schematic aligned with NIST SP 800-61 Rev. 3 and SP 800-86. OpenCert Academy is independent and not affiliated with NIST or CompTIA.",
+  "nodes": [
+    { "id": "prep", "label": "Prepare & Detect" },
+    { "id": "contain", "label": "Contain & Preserve" },
+    { "id": "eradicate", "label": "Eradicate & Patch" },
+    { "id": "recover", "label": "Recover & Learn" }
+  ],
+  "steps": [
+    {
+      "label": "1. Readiness and detection",
+      "note": "Plans, call trees, and tabletop exercises exist before the crisis. EDR alerts on FS-01..03 trigger formal incident declaration.",
+      "activeNodes": ["prep"],
+      "badge": "Declare"
+    },
+    {
+      "label": "2. Network isolation before reboot",
+      "note": "EDR isolates FS-01..03 from the LAN without powering off, halting lateral spread while preserving volatile memory for SHA-256 hashed capture.",
+      "activeNodes": ["prep", "contain"],
+      "activeEdge": "prep->contain",
+      "badge": "Preserve RAM"
+    },
+    {
+      "label": "3. Remove foothold and root cause",
+      "note": "Investigation reveals a stolen vendor VPN login without MFA. Accounts are disabled, passwords rotated, hosts rebuilt from gold images, and MFA enforced.",
+      "activeNodes": ["contain", "eradicate"],
+      "activeEdge": "contain->eradicate",
+      "badge": "Eradicate"
+    },
+    {
+      "label": "4. Clean restore and lessons learned",
+      "note": "Data returns from Wednesday's verified immutable backup with 30 days of heightened monitoring. Post-incident review assigns owned follow-up fixes.",
+      "activeNodes": ["eradicate", "recover"],
+      "activeEdge": "eradicate->recover",
+      "badge": "Post-incident"
+    }
+  ]
+}
 ```
 
-### Why not reboot
+## Forensic rigor and order of volatility
 
-Memory held the attacker's tools, network connections and possibly encryption keys. A reboot erases all of it. Isolation through EDR stops the spread while keeping the evidence.
+**NIST SP 800-86** describes preserving evidence defensibly when legal action, insurance claims, or regulatory inquiries may follow:
 
-### Lessons learned output
+- **Order of volatility**: capture the most perishable evidence first: **CPU registers/cache -> RAM (memory) -> active network connections and processes -> local disk/storage -> remote logs and backups**.
+- **Preservation and hashing**: compute cryptographic hashes (**SHA-256**) at acquisition and work strictly on verified copies, never originals.
+- **Chain of custody**: maintain a signed log recording who handled every artifact, timestamps, storage seals, and every transfer.
+- **Legal hold and e-discovery**: pause automated deletion schedules immediately when litigation is reasonably anticipated so relevant records survive for legal production.
+
+## Short-term versus long-term containment and preparation kits
+
+Effective containment adapts to business criticality instead of relying blindly on shutting servers down:
+
+- **Short-term containment**: rapid actions executed within minutes to halt active spread (EDR network isolation, disabling compromised IdP accounts, revoking OAuth refresh tokens, blocking C2 IPs/domains at edge firewalls, isolating an infected branch VLAN).
+- **Long-term containment**: interim safeguards keeping essential business operations functioning while full eradication and rebuilding run in parallel (redirecting traffic to a clean temporary web server, running isolated jump hosts with hardware MFA, imposing heightened logging on adjacent subnets).
+
+Preparation makes those minutes count. Maintain an **offline jump bag (incident kit)** accessible even when corporate email and chat are down: printed call trees (CISO, Legal, PR, cyber insurer, external DFIR retainer), clean bootable forensic USB media, hardware write blockers, known-good OS golden images, and out-of-band communication channels (such as encrypted messaging on personal devices or dedicated bridge numbers) so adversaries monitoring corporate Slack or email cannot read your response plans in real time.
+
+## Preparing for regulatory reporting and blameless post-mortems
+
+During a confirmed breach involving personal or regulated customer data, statutory clocks start ticking immediately (ranging from 24 to 72 hours under certain privacy and critical-infrastructure mandates). Involve **Legal counsel** early to determine attorney-client privilege boundaries and coordinate official notifications to regulators, affected customers, business partners, and **cyber insurers**. Keep post-incident **lessons learned** meetings strictly blameless: focus on broken processes, missing MFA, and alert blind spots rather than shaming individual engineers, ensuring every finding turns into a ticket with one named owner and a firm due date.
+
+## Integrating threat hunting and tabletop exercises into readiness
+
+Incident response quality depends on work performed months before an alarm sounds. Schedule **quarterly tabletop exercises** walking cross-functional participants (IT, Legal, HR, Communications, executive sponsors) through realistic crises such as supplier ransomware, insider data theft, or compromised cloud API keys. Tabletops uncover missing contact numbers, unclear approval authority, and forgotten external retainers cheaply without touching production systems.
+
+Follow tabletops with periodic **technical simulations** (purple-team drills) verifying that EDR telemetry arrives on time, SIEM paging rules fire correctly, isolated recovery hosts can reach immutable backups, and responders execute **order-of-volatility** acquisitions smoothly. Between formal incidents, dedicate recurring analyst hours to **proactive threat hunting**: formulating testable hypotheses grounded in **MITRE ATT&CK** (for example, "If an adversary persisted via scheduled tasks on domain controllers, we would see Event 4698 referencing user-writable paths") to catch stealthy intrusions that bypassed automated detection signatures.
+
+## Distinguishing eradication from recovery cleanly
+
+Teams frequently blur eradication and recovery under pressure. **Eradication** removes the threat permanently: wiping compromised hosts, deleting attacker accounts and scheduled tasks, revoking forged certificates/API tokens, rotating domain credentials, and patching the exploited entry vulnerability. **Recovery** brings business services back online cleanly: restoring verified pre-intrusion immutable backups, validating integrity and application health checks, reconnecting production traffic in controlled waves, and enforcing **heightened monitoring** (typically 30 days) watching closely for re-infection indicators or dormant backdoors.
+
+Finally, maintain clear **stakeholder communication templates** prepared in advance for internal executives, help desk staff, external customers, and regulators. Having approved plain-language updates ready avoids rumor mills during stressful multi-day outages and keeps legal disclosures accurate, consistent, and compliant with notification deadlines across every operating jurisdiction. Confirm who holds authority to brief the press, customers, and cyber-insurance counsel before the next incident occurs, and verify alternate phone numbers remain reachable offline if corporate email or VoIP systems go down.
+
+## Five-day timeline from the transport company incident
 
 ```text
-Root cause: vendor VPN account without MFA; no review of third-party access
-Actions:
-  1. MFA for all remote access (owner: network lead, 14 days)
-  2. Quarterly third-party access review (owner: IAM lead)
-  3. Alert on VPN logins from new countries (owner: SOC)
-  4. Update IR plan: EDR isolation before any reboot (owner: IR lead)
+Thu 22:15  Detection: EDR flags ransomware on FS-01, RAT on FS-02 and FS-03.
+Thu 22:30  Declared High severity; Legal, CISO, and IR lead paged.
+Thu 22:40  Containment: EDR network isolation on FS-01..03 (no reboot!).
+Thu 23:00  Forensics: RAM imaged and SHA-256 hashed; custody forms signed.
+Fri 02:00  Analysis: entry traced to vendor VPN lacking MFA (reused password).
+Fri 09:00  Containment: vendor account disabled; active VPN sessions revoked.
+Sat        Eradication: hosts rebuilt from gold images; all admin creds rotated;
+           MFA enforced across every remote access profile.
+Sun        Recovery: restored from Wednesday immutable backup; 30-day watch.
+Tue        Lessons learned: 4 owned actions closing root cause and alerts.
 ```
 
-### Reporting duties
+Legal evaluates personal-data notification deadlines for regulators, customers, and cyber insurers while reviewing **CISA StopRansomware** reporting guidance.
 
-Legal checks whether personal data was taken and which notification rules apply: regulators, customers, partners and the insurer. CISA's StopRansomware resources also encourage reporting ransomware incidents to the authorities.
+:::predict A responder discovers malware actively communicating from a production server and wants to pull the power plug immediately. What is usually better?
+**Network isolation (via EDR or switch port shutdown)** rather than pulling power. Isolation severs attacker command-and-control and lateral spread instantly while keeping volatile RAM intact for forensic imaging. Only pull power if destructive wiping is actively running and network isolation fails.
+:::
 
-## Common pitfalls
+:::warning Ending at recovery invites a repeat breach
+Skipping **lessons learned** leaves the exact vulnerability open (in this case, third-party VPN accounts without MFA). Always produce a blameless post-incident report containing concrete action items, owners, and due dates.
+:::
 
-- **Rebooting or wiping before collecting evidence.** Contain first with isolation, collect volatile data, then clean up.
-- **Restoring before eradication.** The attacker returns through the same door.
-- **Skipping chain of custody.** Evidence without a record may be useless in court.
-- **Ending at recovery.** Lessons learned is where future incidents are prevented.
-- **Fixing the symptom, not the root cause.** Removing malware without closing the VPN gap invites a repeat.
-- **No contact list for legal and communications.** Notification deadlines can be short.
-
-## Exam focus
-
-- Put incident response activities in the right order and identify the current phase in a scenario.
-- Distinguish containment, eradication and recovery actions.
-- Explain tabletop exercises, simulations, root cause analysis and threat hunting.
-- Apply forensic concepts: legal hold, chain of custody, order of volatility, preservation, e-discovery.
-
-## Summary
-
-- Prepare, detect, analyze, contain, eradicate, recover, learn.
-- Contain without destroying evidence. Isolation beats rebooting.
-- Collect evidence in order of volatility and keep chain of custody.
-- Eradicate the cause, including credentials and the entry point, before recovery.
-- Lessons learned produce owned actions that close the root cause.
+:::exam-lens What SY0-801 tests on sp8-4.7
+Order **preparation, detection, analysis, containment, eradication, recovery, and lessons learned**. Recall **order of volatility** (RAM before disk), **chain of custody**, **legal hold**, **e-discovery**, and **root cause analysis** versus fixing surface symptoms.
+:::

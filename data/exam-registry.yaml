@@ -456,6 +456,7 @@ exams:
     vendor: CompTIA
     name: CompTIA Security+ (V8)
     code: SY0-801
+    archetype: net-sec
     version: "V8, launched 2026-11-17, retirement estimated 3 years after launch"
     target_for_content: true
     version_notes: "V7 (SY0-701) retires 2027-06-11 in English and 2027-08-13 in Japanese, Portuguese, Spanish and Thai. Content is built for V8 only."

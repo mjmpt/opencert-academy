@@ -641,6 +641,7 @@
         }
         if (srcText != null) {
           var ls = srcText.split("\n");
+          if (ls[ls.length - 1] === "") ls.pop();
           out = (cmd === "head" ? ls.slice(0, nLines) : ls.slice(-nLines)).join("\n");
         }
       } else if (cmd === "wc") {
