@@ -1,129 +1,101 @@
 ---
 id: saa-l-1.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: pt-br
-title: "Proteger o acesso aos recursos da AWS: identidades, políticas e lógica de avaliação do IAM"
-summary: "Defina quem e o que pode acessar os recursos da AWS: usuário root, usuários do IAM, grupos, políticas, MFA e como a AWS decide permitir ou negar."
+title: "Acesso seguro aos recursos da AWS: identidades IAM, políticas e lógica de avaliação"
+summary: "Projete uma função da AWS com privilégio mínimo, valide sua política de identidade e verifique tanto as operações permitidas quanto as negadas."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM"
+    checked: 2026-12-23
+    expect: ["temporary credentials", "least-privilege"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "permissions boundary"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
+    title: "IAM policy testing with the IAM policy simulator"
+    checked: 2026-12-23
+    expect: ["policy simulator", "live aws environment"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html
+    title: "IAM Access Analyzer examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["validate-policy", "policy-document"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief A auditoria pergunta quem pode baixar os relatórios financeiros
+Uma empresa de mídia encontra credenciais permanentes da AWS em laptops de desenvolvedores e nenhum responsável claro para acessos legados. A equipe financeira pede para conceder a um executor de conciliação acesso de leitura aos relatórios aprovados e manter os demais dados restritos. Também é preciso demonstrar que os funcionários usam sessões temporárias e que novas cargas de trabalho recebem apenas as permissões descritas em seus tickets de suporte.
+:::
 
-Uma empresa de mídia usa 14 contas da AWS. Os desenvolvedores mantêm chaves de acesso de longo prazo nos seus notebooks. Um engenheiro de suporte tem a senha do usuário root da conta principal em uma planilha compartilhada. Uma nova regra de conformidade diz que ninguém pode ter mais acesso do que o trabalho exige, que todo usuário humano precisa usar MFA e que um desenvolvedor que pode criar funções do IAM não pode conceder a si mesmo direitos de administrador. Você foi chamado para redesenhar o modelo de autorização antes da próxima auditoria.
+## Escolha a identidade antes de escrever as permissões
 
-## O que você precisa saber
+Use o usuário raiz da conta da AWS para tarefas em nível de conta que o exijam. Proteja seu login, exija MFA e remova quaisquer chaves de acesso raiz. Mantenha um procedimento autorizado de recuperação para a conta. Em uma organização que gerencia centralmente o acesso raiz das contas membro, examine a abordagem da organização para credenciais raiz de membros e tarefas privilegiadas. A administração de rotina pertence a uma função administrativa atribuída separadamente, com sessões identificáveis e registro em log.
 
-### As identidades em uma conta
+Use federação, como o IAM Identity Center, para funcionários que acessam a AWS. Eles fazem login pelo provedor de identidade configurado e obtêm sessões temporárias com o acesso aprovado. Associe a MFA ao fluxo de login configurado e faça testes com uma identidade de teste dedicada. Um usuário do IAM é uma identidade persistente e pode ser necessário para uma ferramenta legada documentada, mas aplique privilégio mínimo e um plano revisado pelo responsável para quaisquer credenciais necessárias. Um grupo do IAM reúne usuários do IAM para atribuição de permissões. Ele não pode, por si só, ser um principal em uma política de recursos.
 
-Toda conta da AWS começa com um **usuário root**, a identidade vinculada ao endereço de e-mail usado para criar a conta. Ele tem acesso total e irrestrito, e algumas tarefas só ele pode fazer, como encerrar a conta ou mudar o plano de suporte. Trate-o como uma identidade de emergência. Ative o MFA nele, remova as chaves de acesso que ele tiver, guarde as credenciais em um cofre e não o use para o trabalho do dia a dia.
+As cargas de trabalho recebem permissões por meio de uma função do IAM compatível com seu serviço de computação. A função tem uma política de confiança que determina quem ou o que pode assumi-la e uma política de permissões que determina quais ações a sessão resultante pode executar. Mantenha a função da aplicação separada da pessoa que faz a implantação, para que cada um tenha apenas as permissões necessárias. No ticket financeiro, o trabalho de conciliação precisa ler os relatórios armazenados. Quem implanta pode precisar de permissões distintas de compilação e implantação sem reter também permissão para ler os relatórios.
 
-Um **usuário do IAM** é uma identidade de longo prazo com um nome e credenciais (uma senha de console, chaves de acesso ou as duas). A prática recomendada pela AWS é evitar usuários do IAM para pessoas e usar federação com credenciais temporárias. Os usuários do IAM continuam existindo para ferramentas legadas que não conseguem assumir uma função. Um **grupo do IAM** é um conjunto de usuários do IAM. Você anexa políticas ao grupo, e cada membro herda essas políticas. Um grupo não pode ser um principal em uma política baseada em recurso, e grupos não podem conter outros grupos.
+## Aplique a avaliação de políticas a uma solicitação concreta
 
-Uma **função do IAM** é uma identidade com permissões, mas sem credenciais permanentes. Quem for autorizado a assumi-la recebe credenciais temporárias. As funções são tratadas na próxima lição. Por enquanto, lembre que as pessoas devem acessar a AWS por meio de uma função ou do IAM Identity Center, e que as cargas de trabalho devem usar funções.
-
-### Políticas: a linguagem das permissões
-
-Uma política é um documento JSON formado por instruções (statements). Cada instrução tem um `Effect` (Allow ou Deny), `Action`, `Resource` e, opcionalmente, `Principal` e `Condition`. A AWS define vários tipos de política, e o exame espera que você saiba qual deles resolve cada problema de projeto.
-
-| Tipo de política | Anexada a | O que faz |
+| Política | Finalidade | Pergunta a verificar |
 |---|---|---|
-| Política baseada em identidade | Usuário, grupo ou função | Concede permissões a essa identidade. Existem variantes gerenciadas pela AWS, gerenciadas pelo cliente e embutidas (inline). |
-| Política baseada em recurso | Um recurso, como um bucket do S3, uma fila do SQS ou uma chave do KMS | Concede permissões aos principais listados, inclusive principais de outras contas. |
-| Limite de permissões (permissions boundary) | Usuário ou função | Define o número máximo de permissões que uma política baseada em identidade pode conceder a essa identidade. Sozinho, não concede nada. |
-| Política de controle de serviço (SCP) | Raiz da organização, UO ou conta | Define o número máximo de permissões para as contas de uma organização do AWS Organizations. Sozinha, não concede nada. |
-| Política de sessão | Uma sessão de função ou uma sessão federada | Limita ainda mais as permissões de uma sessão temporária específica. |
+| Política baseada em identidade | Concede permissões selecionadas a um usuário, grupo ou função | A ação solicitada é permitida para o recurso exato? |
+| Política baseada em recursos | Controla quais principais podem acessar um recurso compatível | O recurso confia na identidade ou na conta pretendida? |
+| Permissions boundary | Limita as permissões baseadas em identidade que um usuário ou função pode receber | A identidade delegada está restrita ao conjunto aprovado de permissões? |
+| Service control policy | Define um limite máximo de permissões para as contas abrangidas em uma organização | O controle permite a atividade nessa conta membro? |
+| Resource control policy | Define as permissões disponíveis nos recursos abrangidos em uma organização | O controle do lado do recurso permite a operação solicitada? |
+| Política de sessão | Limita as permissões de uma sessão temporária | A ação cabe no escopo da sessão atual? |
 
-As políticas gerenciadas pela AWS são um bom ponto de partida. As políticas gerenciadas pelo cliente são melhores para produção, porque você controla o conteúdo e as versões delas e pode anexá-las a muitas identidades. As políticas embutidas pertencem a uma única identidade e desaparecem junto com ela. Use-as apenas quando a ligação estrita um a um for o objetivo.
+Comece pela solicitação exata. Registre o principal, a ação, o recurso e quaisquer valores de condição usados pela política. As solicitações não têm permissão por padrão. Uma negação explícita aplicável se sobrepõe a uma permissão. Para uma identidade permitida por uma política de identidade, avalie também seu permissions boundary e os controles organizacionais aplicáveis, além dessa política. Em uma configuração real, uma política de recursos ou confiança entre contas e um requisito de autorização específico do serviço também podem afetar o resultado. Use a documentação de avaliação para saber quais políticas se aplicam a esse principal e recurso em vez de tratar um pequeno exercício como um simulador completo de políticas da AWS.
 
-### Como a AWS avalia uma requisição
+Ao delegar a criação de funções, exija um permissions boundary aprovado quando aplicável e limite quem pode alterar o limite ou a relação de confiança. Um permissions boundary sozinho não concede permissão. Se a função precisar de um novo caminho de dados, revise a solicitação de permissão em relação à carga de trabalho esperada e preserve a versão funcional anterior da política. Avalie a reutilização e o escopo de uma política gerenciada pelo cliente antes de anexar uma política gerenciada ampla a todo um grupo.
 
-Quando um principal faz uma requisição, a AWS monta um contexto da requisição (quem, qual ação, qual recurso, quais condições) e avalia todas as políticas aplicáveis. A lógica é curta e vale a pena memorizar:
+## Adapte o exemplo de política do S3 do fornecedor
 
-1. Por padrão, toda requisição é negada. Isso é o **negação implícita** (implicit deny).
-2. Uma **negação explícita** (explicit deny) em qualquer política aplicável encerra a avaliação. A negação sempre prevalece.
-3. Caso contrário, a requisição precisa de uma permissão de Allow. Dentro de uma conta, um Allow em uma política baseada em identidade ou em uma política baseada em recurso basta, desde que nenhum limite, SCP ou política de sessão a bloqueie.
-4. Se a identidade tiver um limite de permissões, ou se a conta estiver sob uma SCP, a ação também precisa ser permitida por essas políticas. A permissão efetiva é a interseção.
-
-As condições refinam as instruções. Chaves de condição comuns são `aws:SourceIp`, `aws:MultiFactorAuthPresent`, `aws:PrincipalOrgID`, `aws:RequestedRegion` e `aws:SecureTransport`. Uma condição permite dizer "permita isto somente a partir da faixa corporativa, somente com MFA, somente dentro da nossa organização".
-
-### Autenticação multifator
-
-O MFA adiciona uma segunda prova de identidade. A AWS aceita passkeys e chaves de segurança FIDO, aplicativos autenticadores virtuais e tokens TOTP de hardware. Para o usuário root e para qualquer pessoa com acesso ao console, o MFA é a base mínima. Você pode forçar o MFA com uma política que nega todas as ações, exceto as necessárias para configurar um dispositivo, quando `aws:MultiFactorAuthPresent` for falso.
-
-### Privilégio mínimo na prática
-
-Privilégio mínimo significa conceder apenas as permissões necessárias para a tarefa. No primeiro dia, você raramente sabe quais são exatamente. O caminho usual é começar com uma política gerenciada pela AWS para a função do trabalho, observar o que é realmente usado e ir apertando. O IAM Access Analyzer pode gerar uma política a partir da atividade do CloudTrail, informar acessos não utilizados e sinalizar recursos compartilhados fora da sua conta ou da sua organização. Revise as informações de último uso de usuários, funções e chaves de acesso, e remova o que estiver obsoleto.
-
-### Limites de permissões para administração delegada
-
-Suponha que você queira que os desenvolvedores criem suas próprias funções para funções do Lambda sem conseguir escalar para administrador. Dê aos desenvolvedores uma política que permita `iam:CreateRole` e `iam:AttachRolePolicy` somente quando a requisição definir um limite de permissões específico, usando a chave de condição `iam:PermissionsBoundary`. Qualquer função que eles criarem fica então limitada por esse limite, independentemente das políticas que anexarem.
-
-## Como funciona na prática
-
-Esta é uma política que nega tudo, exceto a autoconfiguração do MFA, quando o usuário não tem MFA. Ela é anexada a um grupo chamado `Developers`, além da política de permissão normal do grupo.
+Os [exemplos de políticas baseadas em identidade do Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html) mostram permissões de objetos restritas a um prefixo. Esta adaptação é para o executor de tarefas que recupera objetos com chaves conhecidas no prefixo de treinamento aprovado. Salve-a como `reports-read.json` em um diretório de prática. O nome do bucket é ilustrativo. A listagem de um bucket do S3 usa um ARN de bucket e a ação `s3:ListBucket`. Já a leitura de um objeto conhecido usa `s3:GetObject` e um ARN de objeto. O ticket do executor exige leituras de objetos sem uma operação separada de listagem.
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "DenyAllExceptMfaSetupWithoutMfa",
-      "Effect": "Deny",
-      "NotAction": [
-        "iam:CreateVirtualMFADevice",
-        "iam:EnableMFADevice",
-        "iam:ListMFADevices",
-        "iam:ResyncMFADevice",
-        "sts:GetSessionToken"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" }
-      }
+      "Sid": "ReadApprovedReports",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::finance-training/approved/*"
     }
   ]
 }
 ```
 
-Passos para aplicar o redesenho do cenário:
-
-1. Crie o MFA para o usuário root em todas as contas, exclua as chaves de acesso do root e guarde as credenciais em um cofre com dois responsáveis nomeados.
-2. Substitua os usuários do IAM por acesso federado (nas próximas lições). Quando uma ferramenta legada ainda precisar de um usuário do IAM, dê a ela uma política restrita e faça a rotação das chaves.
-3. Coloque as pessoas em grupos por função de trabalho e anexe políticas gerenciadas pelo cliente aos grupos.
-4. Adicione a política que impõe o MFA, mostrada acima, a todos os grupos de pessoas.
-5. Crie uma política de limite de permissões que liste os serviços que os desenvolvedores podem usar. Permita que o grupo `Developers` crie funções somente com esse limite anexado.
-6. Ative o IAM Access Analyzer. Revise os achados sobre acesso externo e permissões não utilizadas todo mês.
-
-Você pode testar uma política antes de depender dela com o simulador de políticas do IAM ou com a CLI:
+O [exemplo de validação de políticas da AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html) usa o comando `validate-policy` do IAM Access Analyzer. Esta variante seleciona explicitamente `IDENTITY_POLICY` porque o exemplo se destina às permissões de uma função. Execute com uma identidade autorizada da AWS CLI v2 em um ambiente isolado. O comando analisa o documento local e não o anexa nem concede permissão.
 
 ```bash
-aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::111122223333:user/dev1 \
-  --action-names s3:GetObject \
-  --resource-arns arn:aws:s3:::reports-bucket/q3.csv
+aws accessanalyzer validate-policy --region eu-west-1 \
+  --policy-type IDENTITY_POLICY --policy-document file://reports-read.json
 ```
 
-## Armadilhas comuns
+Examine os resultados da validação e compare a ação permitida e o ARN com o ticket da tarefa. A validação verifica o documento em relação à gramática e às práticas recomendadas das políticas do IAM. Verifique o acesso real separadamente porque o resultado não representa todas as políticas e condições de acesso de uma conta implantada. Em um ambiente isolado com relatórios sintéticos, assuma a função de treinamento e leia um objeto conhecido em `approved/`. Tente um objeto conhecido em outro prefixo de teste e verifique se o acesso é negado. Confirme também que uma operação de gravação permanece fora das ações permitidas. Se a leitura aprovada falhar, examine o principal exato e o contexto da solicitação, as permissões da função e os controles do bucket. Registre os resultados observados sem expor o conteúdo dos relatórios.
 
-- **Usar o usuário root para tarefas de rotina.** Crie uma função de administrador ou um conjunto de permissões no Identity Center e reserve o usuário root para as poucas tarefas que precisam dele.
-- **Acreditar que um limite ou uma SCP concede acesso.** Eles apenas limitam. Uma identidade ainda precisa de um Allow nas próprias políticas.
-- **Esquecer que a negação explícita vence o Allow.** Uma negação ampla em uma SCP ou em um limite não pode ser anulada por um Allow restrito em outro lugar.
-- **Incluir chaves de acesso em código ou em AMIs.** Use funções para as cargas de trabalho. As chaves vazam por meio de repositórios, logs e imagens.
-- **Ações e recursos com curingas.** `"Action": "*", "Resource": "*"` é o oposto do privilégio mínimo. Use ações, ARNs e condições específicos.
-- **Nunca revisar os dados de último uso.** Usuários e chaves sem uso são acesso gratuito para um atacante. Remova-os.
+Mantenha atualizadas as evidências de permissões da tarefa. O responsável pela função revisa a lista de ações aprovadas e remove privilégios quando a tarefa muda. Descobertas do IAM Access Analyzer, atividades do CloudTrail e dados de último acesso podem apoiar a revisão. Algumas operações são pouco frequentes, como a recuperação periódica. Verifique esses casos de uso com a equipe responsável antes de decidir se uma permissão aparentemente sem uso pode ser removida com segurança. Uma revisão distingue o acesso necessário nas operações de rotina do acesso de emergência regido por um fluxo separado.
 
-## Foco do exame
+:::exam-lens Associe o tipo de política à decisão de acesso
+Identifique o ator e a solicitação exata. Uma política de confiança controla quem pode assumir uma função. Políticas de identidade ou de recursos fornecem permissões, e limites e controles da organização restringem o escopo quando aplicável. Um projeto verificado de privilégio mínimo inclui o acesso esperado bem-sucedido e a evidência de que ações fora do escopo são recusadas.
+:::
 
-- Escolha a identidade certa para uma pessoa, para uma carga de trabalho e para uma ferramenta legada, e justifique por que evitar chaves de longo prazo.
-- Aplique o endurecimento do usuário root e do MFA como primeira resposta nas perguntas sobre proteção de conta.
-- Decida entre políticas baseadas em identidade e baseadas em recurso, e use limites para delegar a criação de funções com segurança.
-- Percorra a lógica de avaliação: negação implícita, negação explícita, interseção com limites e SCPs.
-- Escolha as ferramentas de privilégio mínimo: IAM Access Analyzer, informações de último uso e o simulador de políticas.
+## Faça novos testes quando a carga de trabalho ou o caminho mudar
 
-## Resumo
+Execute a verificação de política com a mesma função que a carga de trabalho usará. Um desenvolvedor executando um comando com um perfil administrativo exercita um conjunto diferente de permissões e não pode verificar a implantação. Configure dois objetos no mesmo bucket de treinamento. Coloque um dentro do prefixo aprovado e outro ao lado dele. A leitura permitida deve retornar o objeto aprovado. A leitura adjacente deve retornar um erro de autorização. Registre o ARN da função, o bucket e a chave do objeto para cada teste. Mantenha o conteúdo dos objetos fora do ticket.
 
-- O usuário root serve apenas para tarefas de emergência, protegido por MFA e sem chaves de acesso.
-- As pessoas usam federação e funções. As cargas de trabalho usam funções. Usuários do IAM com chaves são a exceção.
-- Políticas baseadas em identidade concedem, políticas baseadas em recurso concedem entre contas, e limites e SCPs apenas limitam.
-- A negação explícita sempre vence. O padrão é a negação implícita.
-- Condições como MFA, IP de origem e ID da organização tornam as permissões precisas.
-- Use o Access Analyzer e os dados de último uso para manter as permissões no mínimo.
+O responsável pela mudança pode então revisar um acompanhamento comum. A carga de trabalho precisa encontrar relatórios usando um prefixo de data. Adicionar `s3:ListBucket` ao bucket aprovado é uma mudança distinta de adicionar `s3:GetObject` a um ARN de objeto. Avalie o filtro de prefixo pretendido e inclua uma tentativa de listagem contra um prefixo vizinho no próximo teste. Mantenha as permissões do caminho de leitura implantado anteriormente durante todo o teste.

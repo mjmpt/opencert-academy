@@ -1,115 +1,112 @@
 ---
 id: saa-l-3.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: ko
-title: "고성능 블록 및 파일 스토리지: EBS, 인스턴스 스토어, EFS 및 FSx"
-summary: "EBS 볼륨 유형, 인스턴스 스토어, EFS 처리량 모드 및 FSx 제품군을 성능 요구 사항에 맞게 선택합니다."
+title: "고성능 블록 및 파일 스토리지: EBS, instance store, EFS 및 FSx"
+summary: "블록이나 파일 스토리지를 선택하기 전에 IOPS, 처리량, 지연 시간, 공유 및 장애 요구 사항을 분리하십시오."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["80,000", "256,000", "st1", "sc1"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes"
+    checked: 2026-12-23
+    expect: ["125 mib/s", "500 iops per gib"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes"
+    checked: 2026-12-23
+    expect: ["block express", "april 30, 2025"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html
+    title: "AWS CLI reference: ec2 describe-volumes"
+    checked: 2026-12-23
+    expect: ["volume-id", "throughput"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
+    title: "Amazon EC2 instance store"
+    checked: 2026-12-23
+    expect: ["instance store", "temporary"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/performance.html
+    title: "Amazon EFS performance"
+    checked: 2026-12-23
+    expect: ["elastic", "provisioned", "bursting"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server?"
+    checked: 2026-12-23
+    expect: ["smb", "active directory"]
+  - url: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html
+    title: "What is Amazon FSx for Lustre?"
+    checked: 2026-12-23
+    expect: ["lustre", "amazon s3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 팀에 서로 다른 네 가지 스토리지 요청이 있습니다
+한 분석 회사가 EC2에서 PostgreSQL 데이터베이스를 운영합니다. 작은 무작위 쓰기는 피크 수요에서 안정적인 지연 시간이 필요합니다. 배치 워커는 대용량 순차 파일용 처리량이 필요합니다. 여러 AZ의 Linux 앱 서버는 보고서 디렉터리 하나를 동시에 마운트해야 합니다. Windows 팀은 Active Directory로 제어되는 SMB 액세스가 필요합니다. 구매 요청서는 네 가지 모두 빠른 스토리지로 부르지만 변경 티켓에는 각각 별도의 성능 및 액세스 목표가 필요합니다.
+:::
 
-한 트레이딩 분석 회사는 안정적이고 매우 낮은 지연 시간의 디스크 I/O가 필요한 PostgreSQL 데이터베이스를 EC2에서 실행하고 있습니다. 배치 작업은 대용량 로그 파일을 순차적으로 기록합니다. 3개 AZ에 있는 20대의 애플리케이션 서버에는 보고서용 공유 디렉터리가 필요하며, Windows 팀에는 Active Directory 권한이 적용된 SMB 파일 공유가 필요합니다. 단일 "빠른 디스크" 정답으로는 이 네 가지 요구 사항을 모두 충족할 수 없으므로 각 요구 사항에 맞는 스토리지 유형을 선택해야 합니다.
+## 성능 단위와 공유 모델을 정의하십시오
 
-## 알아야 할 핵심 내용
+IOPS는 초당 작업 수를, 처리량은 초당 바이트 수를, 지연 시간은 작업 소요 시간을 측정합니다. 애플리케이션이 평균 16 KiB 작업을 초당 18,000회 발생시키면 단순 계산상 대역폭은 약 281 MiB/s입니다. 한쪽 제한에 걸리면 완료 작업 수가 기대에 못 미칠 수 있으므로 두 수치를 모두 확인하십시오. 요청 크기가 다르면 같은 작업 수도 이동하는 데이터양이 달라집니다. 읽기·쓰기 비율, 대기열 깊이 및 백분위수 지연 시간을 측정하십시오.
 
-### 선택을 좌우하는 특성
+블록 장치는 OS에 볼륨을 제공합니다. 파일 서비스는 NFS나 SMB 같은 프로토콜로 공유 경로 집합을 노출합니다. 서로 다른 머신의 프로세스가 한 디렉터리에 동시 읽기·쓰기를 해야 하는지 결정하십시오. 블록 볼륨을 연결하는 것만으로 공유 파일 의미 체계가 생기지는 않습니다. 공유 블록 장치를 지원하는 클러스터 시스템에도 적절한 조정이 필요합니다.
 
-스토리지 성능에는 **IOPS**(초당 입출력 작업 수, 데이터베이스와 같은 소규모 임의 읽기 및 쓰기에 중요), **처리량(throughput)**(MB/s, 로그 및 분석과 같은 대용량 순차 전송에 중요), **지연 시간(latency)**(작업당 소요 시간) 및 **확장성(scalability)**(용량 크기와 클라이언트 수) 등 여러 차원이 있습니다. 액세스 유형도 중요합니다. 블록(단일 호스트, 원시 볼륨), 파일(공유, POSIX 또는 SMB 시맨틱) 및 객체(HTTP, 다음 레슨에서 다룸)로 구분됩니다.
-
-### Amazon EBS
-
-단일 AZ EBS 볼륨은 같은 AZ 안에서 데이터를 복제합니다. 지원되는 gp3 및 io2 Multi-AZ 볼륨은 대기 AZ에 동기식으로 복제합니다. 대기 복제본은 장애 조치 후 읽기 및 쓰기에 사용할 수 있습니다.
-
-| 유형 | 매체 | 강점 | 용도 |
-|---|---|---|---|
-| gp3 | SSD | 기본 3,000 IOPS 및 125 MiB/s, 크기와 무관하게 IOPS 및 처리량 개별 구성 가능. 최대 80,000 IOPS 및 2,000 MiB/s. AWS 리전의 크기와 프로비저닝 요구 사항을 충족해야 합니다. Outposts의 한도는 별도입니다. | 대부분 워크로드의 기본값, 부팅 볼륨 |
-| gp2 | SSD | 크기에 따라 결정되는 IOPS(버스트 크레딧), 구형 | 레거시, gp3로 마이그레이션 권장 |
-| io2 Block Express | SSD | 지원되는 Nitro 인스턴스에서 구성에 따라 최대 256,000 IOPS 및 4,000 MiB/s | 지속적인 IOPS가 필요한 핵심 데이터베이스 |
-| io1 | SSD | 프로비저닝된 IOPS, 구형 | 레거시 |
-| st1 | HDD | 저비용 처리량 최적화 | 빅데이터, 로그 처리, 순차 작업 |
-| sc1 | HDD | 최저 비용 콜드 HDD | 드문 액세스, 대용량 순차 작업 |
-
-일반적인 기준은 다음과 같습니다. gp3 최대 IOPS 이상이 필요하거나 Multi-Attach가 필요한 경우가 아니라면 gp3를 선택하고, 해당 필요가 입증되면 io2를 선택하십시오. 스트리밍 순차 워크로드에는 st1을, 콜드 데이터에만 sc1을 선택하십시오. HDD 볼륨은 부팅 볼륨으로 사용할 수 없습니다. 성능은 **인스턴스**에 의해서도 제한됩니다. EC2 인스턴스 자체에 EBS 대역폭 및 IOPS 한도가 있으므로 작은 인스턴스에 빠른 볼륨을 붙여도 제 성능을 내지 못합니다. **EBS 최적화(EBS-optimized)** 인스턴스는 전용 대역폭을 제공합니다. 실행 중인 볼륨에서도 볼륨 유형, 크기 및 IOPS를 수정할 수 있습니다(Elastic Volumes). io1 및 io2의 **Multi-Attach**를 사용하면 클러스터형 애플리케이션을 위해 같은 AZ 내 여러 Nitro 인스턴스가 하나의 볼륨을 연결할 수 있습니다. 스냅샷은 증분 방식이며, **빠른 스냅샷 복원(Fast Snapshot Restore)**은 스냅샷에서 볼륨을 생성할 때 발생하는 첫 액세스 지연 시간을 없애 줍니다.
-
-### EC2 인스턴스 스토어
-
-인스턴스 스토어(Instance store)는 호스트에 물리적으로 연결된 디스크입니다. 추가 비용 없이 매우 높은 IOPS와 처리량을 제공하지만(스토리지 최적화 인스턴스의 NVMe SSD), 데이터는 **임시(ephemeral)**입니다. 인스턴스가 중지되거나 최대 절전 모드로 전환되거나 하드웨어 장애가 발생하면 데이터가 손실됩니다. 캐시, 버퍼, 스크래치 공간, 그리고 노드 손실을 견딜 수 있는 Cassandra 또는 Kafka 같은 복제형 데이터 스토어에 사용하십시오. 중요한 데이터의 유일한 사본을 저장하는 용도로는 절대 사용하지 마십시오.
-
-### Amazon EFS
-
-Amazon EFS는 여러 AZ에 걸쳐 수천 개의 클라이언트가 공유할 수 있는 Linux용 관리형 탄력적 NFS 파일 시스템입니다. 자동으로 확장되고 축소됩니다. 주요 선택 사항은 다음과 같습니다.
-
-- **처리량 모드**: **Elastic**(워크로드에 따라 처리량을 자동으로 확장하며, 스파이크가 있거나 예측하기 어려운 패턴의 권장 기본값), **Provisioned**(크기와 무관하게 처리량을 직접 설정) 및 **Bursting**(저장된 데이터 크기에 비례하여 처리량 확장).
-- **성능 모드**: 범용(General Purpose, 가장 낮은 지연 시간, 권장) 및 구형 구성에서 고도로 병렬화된 워크로드를 위한 최대 I/O(Max I/O).
-- **스토리지 클래스**: Standard, Standard-IA, Archive 및 One Zone 변형이 있으며, 콜드 파일을 이동하기 위한 수명 주기 관리를 제공합니다.
-- 각 AZ의 탑재 대상(mount target)과 보안 그룹을 구성하고 `efs` 탑재 도우미를 사용하여 TLS로 마운트합니다.
-
-EFS는 EC2, ECS 및 EKS의 컨테이너, Lambda와 함께 작동합니다. EBS보다 작업당 지연 시간이 높으므로 EFS 위에 데이터베이스 엔진을 두는 것은 대개 잘못된 선택입니다.
-
-### Amazon FSx
-
-FSx는 검증된 상용 및 오픈소스 기술을 기반으로 구축된 완전 관리형 파일 시스템을 제공합니다.
-
-| 서비스 | 프로토콜 및 기능 | 선택 시점 |
+| 워크로드 | 후보 | 테스트할 사항 |
 |---|---|---|
-| FSx for Windows File Server | SMB, Active Directory, DFS, Windows ACL, Multi-AZ | Windows 애플리케이션, 사용자 공유, SQL Server 공유 스토리지 |
-| FSx for Lustre | 병렬 파일 시스템, 밀리초 미만 지연 시간, 초당 수백 GB 처리량, S3 연동 | HPC, 기계 학습, 미디어 렌더링 |
-| FSx for NetApp ONTAP | NFS, SMB, iSCSI, 스냅샷, 복제(cloning), 계층화 | NetApp 워크로드 마이그레이션, 다중 프로토콜 |
-| FSx for OpenZFS | NFS, 스냅샷, 복제(cloning), 낮은 지연 시간 | ZFS 또는 Linux 파일 서버 마이그레이션 |
+| EC2 부팅 디스크 또는 일반 블록 | EBS gp3 | 볼륨과 인스턴스의 IOPS 및 처리량 한도 |
+| 엄격한 지연 목표의 지속 트랜잭션 I/O | 호환 인스턴스 기반 EBS io2 Block Express | 테스트 대기열 깊이에서의 쓰기 지연 및 처리량 |
+| EBS의 대용량 순차 파일 | 적합 시 EBS st1 | 버스트 잔량을 포함한 전체 실행 성능 |
+| 재생성 가능한 임시 스크래치 데이터 | EC2 instance store | 재구축 시간 및 워커 소실 시 동작 |
+| AZ 전반의 Linux 보고서 디렉터리 동시 접근 | Regional Amazon EFS | NFS 마운트, 작업 지연 및 처리량 모드 |
+| 디렉터리 자격 증명을 쓰는 Windows 공유 | Amazon FSx for Windows File Server | SMB 경로, Active Directory 권한 및 필요 가용성 |
+| Lustre 인터페이스와 S3 연동 분산 컴퓨팅 | Amazon FSx for Lustre | 병렬 처리 처리량 및 출력 지속 방식 |
 
-### 선택 기준
+## 실제 인스턴스 한도와 EBS 구성을 비교하십시오
 
-| 요구 사항 | 선택 |
-|---|---|
-| 부팅 볼륨, 일반 데이터베이스 | EBS gp3 |
-| 최고 수준의 지속적인 IOPS, 미션 크리티컬 데이터베이스 | EBS io2 |
-| 저렴한 비용의 대용량 순차 처리량 | EBS st1 |
-| 매우 빠른 임시 스크래치 공간 | 인스턴스 스토어 |
-| AZ 간 공유 Linux 파일 시스템 | EFS |
-| AD와 연동되는 Windows SMB | FSx for Windows File Server |
-| S3와 연동되는 HPC 스크래치 | FSx for Lustre |
-| NetApp 기반 혼합 NFS, SMB 및 iSCSI | FSx for ONTAP |
+[EBS gp3 참조](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)는 기본 3,000 IOPS와 125 MiB/s 처리량을 명시합니다. 충분한 볼륨 크기와 필요한 프로비저닝 비율을 갖추면 현재 AWS 리전 최대치는 80,000 IOPS 및 2,000 MiB/s에 달합니다. AWS Outposts는 별도 한도를 가집니다. 프로비저닝 성능 상향은 논리 디스크 확장과 별개입니다. 예를 들어 GiB당 500 IOPS 비율에서 80,000 IOPS 상한에는 최소 160 GiB가 필요합니다.
 
-## 실무 작동 방식
+AWS는 이전 볼륨을 포함한 모든 io2 볼륨이 Block Express 아키텍처를 사용한다고 문서화합니다. 호환 Nitro 기반 인스턴스에서 io2는 문서 조건하에 최대 256,000 IOPS 및 4,000 MiB/s를 지원할 수 있습니다. [EBS 볼륨 유형 표](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)는 기존 gp2와 io1 한도도 구분합니다. 설계 시 인스턴스 대역폭 및 IOPS 상한을 사용하십시오. 볼륨 성능만 높여서는 작은 인스턴스가 EBS 한도를 넘을 수 없습니다.
 
-트레이딩 분석 회사를 위한 구성 절차는 다음과 같습니다.
+단일 AZ 볼륨은 해당 AZ 안에 중복 저장합니다. 지원되는 경우 gp3 및 io2 Multi-AZ 볼륨은 별도 대기 AZ로 동기 복제합니다. 대기 복제본은 장애 조치 전까지 읽기·쓰기에 사용할 수 없습니다. 대기 AZ의 앱 및 인스턴스 복구 경로를 사전에 리허설하고 교차 AZ 복사에 따른 쓰기 지연을 측정하십시오.
 
-1. PostgreSQL 데이터는 작업 집합(working set)에 맞춘 크기와 20,000 프로비저닝된 IOPS를 갖춘 io2 볼륨에 두고, 해당 수치보다 높은 EBS 한도를 가진 EBS 최적화 인스턴스에 연결합니다. WAL은 별도의 gp3 볼륨에 둡니다.
-2. 배치 로그는 크고 순차적인 쓰기 작업이므로 배치 인스턴스에 연결된 st1 볼륨에 저장합니다.
-3. 3개 AZ에 탑재 대상을 두고 Elastic 처리량을 사용하는 EFS 파일 시스템을 생성합니다. 공유 보고서를 위해 20대 서버 모두에 마운트합니다.
-4. SMB 공유를 위해 회사 Active Directory에 조인된 FSx for Windows File Server Multi-AZ 파일 시스템을 생성합니다.
-5. 캐시 노드에는 임시 쿼리 결과를 위해 인스턴스 스토어를 사용하고, 장애 시 데이터베이스에서 다시 빌드합니다.
+## 테스트에 사용한 EBS 구성을 점검하십시오
+
+[AWS CLI describe-volumes 예제](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html#examples)에 따라 볼륨 ID로 프로비저닝된 IOPS, 처리량 및 연결 영역을 읽기 전용으로 조회합니다. 예시 ID와 리전을 샌드박스 리소스로 교체하십시오.
 
 ```bash
-aws ec2 create-volume --availability-zone eu-west-1a --volume-type io2 --size 500 --iops 20000 --encrypted
-aws ec2 modify-volume --volume-id vol-0abc1234 --volume-type gp3 --iops 6000 --throughput 250
-sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
+aws ec2 describe-volumes --region eu-west-1 \
+  --volume-ids vol-0123456789abcdef0 \
+  --query 'Volumes[0].{Type:VolumeType,SizeGiB:Size,IOPS:Iops,ThroughputMiBs:Throughput,AZ:AvailabilityZone}' \
+  --output json
 ```
 
-애플리케이션의 블록 크기와 큐 깊이에 맞는 `fio` 같은 도구로 벤치마킹하고, 포화 상태를 확인하기 위해 CloudWatch 지표 `VolumeQueueLength`와 `BurstBalance`(gp2 및 HDD)를 모니터링하십시오.
+아래 시뮬레이션 gp3 구성은 의도적으로 부족하게 프로비저닝한 예시입니다. 앱이 18,000 IOPS와 약 281 MiB/s를 요구하면 두 프로비저닝 값을 모두 초과합니다.
 
-## 흔한 실수
+```json
+{"Type": "gp3", "SizeGiB": 256, "IOPS": 12000, "ThroughputMiBs": 250, "AZ": "eu-west-1a"}
+```
 
-- **인스턴스가 처리할 수 없는 수준의 IOPS를 구매하는 것.** 인스턴스의 EBS 한도를 확인하십시오.
-- **트랜잭션 데이터베이스에 EFS를 사용하는 것.** 작업당 지연 시간이 너무 높습니다.
-- **중요한 데이터를 인스턴스 스토어에 두는 것.** 인스턴스가 사라지면 함께 소실됩니다.
-- **임의 I/O에 HDD를 사용하는 것.** st1과 sc1은 순차 처리량용으로 제작되었습니다.
-- **습관적으로 gp2를 계속 사용하는 것.** gp3가 일반적으로 더 저렴하고 성능 예측이 쉽습니다.
-- **단일 AZ 사고방식.** 단일 AZ EBS 볼륨은 같은 AZ 안에서 데이터를 복제합니다. 지원되는 gp3 및 io2 Multi-AZ 볼륨은 대기 AZ에 동기식으로 복제합니다. 대기 복제본은 장애 조치 후 읽기 및 쓰기에 사용할 수 있습니다. 여러 AZ에서 파일을 동시에 공유하려면 EFS 또는 FSx를 검토합니다.
+io2 비용을 지불하기 전에 적절히 산정한 gp3와 io2를 동일한 대표 테스트로 비교하십시오. 임시 볼륨에 실제 읽기·쓰기 비율을 적용해 백분위수 지연, 작업 수, 대역폭 및 EC2 인스턴스 유형을 기록하고, 다른 연결 볼륨도 동시에 활성화해 인스턴스 수준 경합을 확인하십시오.
 
-## 시험 핵심 포인트
+큰 블록을 스트리밍하는 배치 작업에서는 가장 빠른 1분이 아니라 입력 전체 처리량을 기록하십시오. 1,024 GiB를 1시간에 읽는 데만 평균 약 291 MiB/s가 필요합니다. 읽기와 쓰기가 같은 경로를 공유하면 쓰기량을 더하고 앱 작업 시간을 남기십시오. 캐시 워밍 후 결과와 느린 스토리지 특성을 드러내는 대용량 데이터를 모두 비교하십시오.
 
-- IOPS, 처리량, 지연 시간 및 비용 요구 사항에 따라 EBS 볼륨 유형을 선택하십시오.
-- 인스턴스 스토어, EFS, FSx for Windows 또는 FSx for Lustre가 적합한 시점을 구분하십시오.
-- 단일 AZ에 연결되는 EBS의 한계와 인스턴스 성능 상한을 파악하십시오.
-- 스파이크가 있는 워크로드에 적합한 EFS 처리량 모드(Elastic)를 선택하십시오.
-- 향후 요구 사항에 맞춰 확장할 수 있는 스토리지를 파악하십시오.
+## 파일 경로와 장애 동작을 검증하십시오
 
-## 요약
+Linux 보고서 디렉터리는 클라이언트가 있는 각 AZ에 Regional Amazon EFS 마운트 대상을 배치하십시오. 활동이 변동적이고 수요를 따라가야 하면 Elastic 처리량을 선택하고, 운영 모델에 맞으면 Provisioned나 Bursting을 평가하십시오. 서로 다른 두 서브넷에서 마운트해 앱 자격 증명으로 읽기·쓰기를 확인하십시오. Windows와 Active Directory 인증에는 FSx for Windows File Server로 SMB 액세스를 테스트하십시오.
 
-- gp3는 기본 SSD이며, io2는 지속적인 고성능 IOPS를, st1과 sc1은 순차 및 콜드 데이터를 처리합니다.
-- 인스턴스 스토어는 빠르지만 임시 스토리지입니다.
-- EFS는 공유 탄력적 NFS 시스템입니다. FSx는 Windows, Lustre, ONTAP 및 OpenZFS 요구 사항을 충족합니다.
-- 인스턴스 한도가 EBS 성능을 제한합니다.
-- 여러 AZ에서 파일을 동시에 공유하려면 EFS 또는 FSx를 검토합니다.
-- 액세스 패턴에 맞는 스토리지를 선택한 다음 측정하십시오.
+보고서를 여는 시간과 내용을 읽는 시간을 기록하십시오. 큰 파일 전송은 처리량을 측정하지만 수많은 작은 보고서 나열 및 열기는 메타데이터 작업도 함께 검증합니다.
+
+instance store는 호스트에 연결된 임시 블록 장치입니다. 영구 입력으로 재구성할 수 있는 스크래치 공간에 적합하지만, 중간 상태가 필요하면 작업 종료 시점 예약 복사만으로는 부족합니다. 영구 스토리지의 앱 체크포인트로 재시작을 리허설하십시오. S3 연동 고처리량 병렬 파일 시스템이 필요하면 예상 클라이언트 수로 FSx for Lustre를 평가하십시오.
+
+:::exam-lens I/O 및 액세스 요구 사항을 스토리지 유형에 맞추십시오
+볼륨과 인스턴스에서 IOPS, 처리량 및 지연 시간을 각각 확인하십시오. 블록 장치에는 블록 스토리지를, 공유 파일 동시 접근에는 EFS나 적합한 FSx 서비스를 선택하십시오. AZ 복원력은 동시 접근 및 특정 시점 복구와 별도로 검증하십시오.
+:::

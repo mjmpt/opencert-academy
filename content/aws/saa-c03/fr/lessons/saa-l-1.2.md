@@ -1,111 +1,104 @@
 ---
 id: saa-l-1.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: fr
-title: "Conception VPC sécurisée: sous-réseaux, groupes de sécurité, ACL réseau, NAT et points de terminaison"
-summary: "Concevez des architectures VPC avec des sous-réseaux publics et privés, des groupes de sécurité, des ACL réseau, des passerelles NAT et des points de terminaison VPC."
+title: "Conception VPC sécurisée : sous-réseaux, security groups, network ACL, NAT et endpoints"
+summary: "Concevez un VPC à trois niveaux et vérifiez les chemins de communication approuvés séparément des chemins réseau qui doivent rester bloqués."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
+    title: "Example VPC routing options"
+    checked: 2026-12-23
+    expect: ["internet gateway", "private subnet"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control AWS resource traffic using security groups"
+    checked: 2026-12-23
+    expect: ["stateful", "security group"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network ACLs"
+    checked: 2026-12-23
+    expect: ["stateless", "lowest numbered"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "availability zone"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["gateway endpoint", "dynamodb"]
+  - url: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+    title: "What is Reachability Analyzer?"
+    checked: 2026-12-23
+    expect: ["reachability analyzer", "configuration analysis tool"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html
+    title: "AWS CLI reference: describe-network-insights-analyses"
+    checked: 2026-12-23
+    expect: ["networkpathfound", "eni_sg_rules_mismatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Une application de reporting migre vers des sous-réseaux privés
+Un détaillant remplace un serveur unique par un Application Load Balancer public, des cibles applicatives privées et un niveau PostgreSQL isolé. Le ticket de changement autorise les clients à atteindre uniquement l'équilibreur de charge. Les cibles applicatives doivent joindre la base de données et S3. Un opérateur doit prouver que le flux approuvé fonctionne et que l'accès direct aux ressources privées d'application et de base de données reste restreint.
+:::
 
-Une jeune pousse du secteur de la santé exécute une application Web à trois niveaux: un site Web public, une couche applicative et une base de données PostgreSQL. Un test d'intrusion a révélé que le sous-réseau de la base de données dispose d'une route vers la passerelle Internet, que les serveurs applicatifs possèdent des adresses IP publiques et que les instances atteignent S3 via l'Internet public. Vous devez repenser le réseau afin que seul l'équilibreur de charge soit joignable depuis Internet et que le trafic vers les services AWS reste sur le réseau AWS.
+## Définissez les chemins réseau attendus avant d'écrire les règles
 
-## Ce qu'il faut savoir
+Créez des sous-réseaux distincts pour l'équilibreur de charge, l'application et la base de données dans les AZ nécessaires à l'objectif de disponibilité. Un sous-réseau public possède une route vers un internet gateway pour le trafic internet. L'accès internet dépend aussi de l'adressage et des règles réseau. Placez-y uniquement les ressources exigeant ce chemin public. Les cibles applicatives peuvent utiliser des adresses IP privées derrière l'ALB. Un sous-réseau de base de données peut utiliser une table de routage isolée lorsqu'il nécessite une connectivité interne au VPC sans chemin internet général.
 
-### Composants de base d'un VPC
-
-Un **VPC** est un réseau privé dans une Région doté d'une plage CIDR. Un **sous-réseau** réside dans une seule zone de disponibilité (AZ). Un sous-réseau est **public** lorsque sa table de routage possède une route vers une **passerelle Internet** et que les instances ont des adresses publiques. Un sous-réseau est **privé** lorsqu'il ne possède pas une telle route. Une **table de routage** décide où va le trafic pour chaque destination: `local` pour la plage du VPC, `0.0.0.0/0` vers la passerelle Internet ou vers une passerelle NAT, ainsi que des routes vers un appairage (peering), Transit Gateway ou un VPN. La route la plus spécifique l'emporte.
-
-Un modèle courant comporte trois niveaux dans au moins deux AZ: des sous-réseaux publics pour les équilibreurs de charge et les passerelles NAT, des sous-réseaux applicatifs privés et des sous-réseaux de données privés sans aucune route vers Internet.
-
-### Groupes de sécurité
-
-Un groupe de sécurité est un pare-feu virtuel attaché à une interface réseau (donc à une instance, un équilibreur de charge, une base de données RDS ou une fonction Lambda dans un VPC). Propriétés à connaître:
-
-- Il est **avec état (stateful)**: si la requête est autorisée en entrée, la réponse est autorisée en sortie quelles que soient les règles sortantes.
-- Il ne comporte que des règles d'**autorisation**. Il n'existe aucune règle de refus.
-- Configuration par défaut d'un nouveau groupe: aucune règle entrante, tout le trafic sortant autorisé.
-- Les règles peuvent référencer un autre groupe de sécurité comme source. C'est la méthode privilégiée pour enchaîner les niveaux: le groupe de la base de données autorise le port 5432 depuis le groupe applicatif, et non depuis une plage IP.
-- Toutes les règles sont évaluées ensemble, et les modifications s'appliquent immédiatement.
-
-### ACL réseau
-
-Une ACL réseau (NACL) est un filtre sans état (stateless) à la frontière du sous-réseau. Elle comporte des règles numérotées d'**autorisation et de refus** évaluées dans l'ordre, du plus petit numéro au plus grand, et la première correspondance l'emporte. Comme elle est sans état, le trafic de retour doit être explicitement autorisé, y compris les ports éphémères (1024 à 65535 pour de nombreux clients). L'ACL réseau par défaut autorise tout le trafic. Utilisez les NACL comme couche supplémentaire grossière, par exemple pour refuser une plage CIDR malveillante connue, et appuyez-vous sur les groupes de sécurité pour un contrôle fin.
-
-| Caractéristique | Groupe de sécurité | ACL réseau |
+| Source | Destination | Ce que la conception autorise |
 |---|---|---|
-| Niveau | Interface réseau (instance) | Sous-réseau |
-| État | Avec état (stateful) | Sans état (stateless) |
-| Règles | Autorisation uniquement | Autorisation et refus |
-| Évaluation | Toutes les règles ensemble | Dans l'ordre numérique, première correspondance |
-| S'applique à | Uniquement aux ressources auxquelles il est attaché | Toutes les ressources du sous-réseau |
+| Clients | Listener public de l'ALB | Le point d'entrée HTTPS de l'application |
+| ALB | Cibles applicatives | Le trafic attendu de l'application et des contrôles de santé |
+| Cibles applicatives | Endpoint PostgreSQL | Le listener de base de données depuis le niveau applicatif approuvé |
+| Cibles applicatives | S3 | Les opérations d'objets requises via l'endpoint prévu et avec un rôle limité |
+| Opérateur de reporting | Interface d'administration | Une méthode d'accès approuvée utilisant des permissions courtes et auditées |
 
-### Passerelles NAT
+Utilisez les security groups pour décrire le trafic attendu entre les niveaux. Un security group de base de données peut autoriser le listener PostgreSQL requis depuis le security group attribué à l'application. Cela évite de mettre à jour la règle de base de données à chaque changement d'instance dans les sous-réseaux privés. Vérifiez le protocole et le port du service dans le ticket avant d'ajouter la règle. Examinez aussi les règles sortantes côté source. Lorsque le trafic est autorisé, le suivi de connexion du security group autorise le trafic de réponse correspondant. Pour une network ACL de sous-réseau, le trafic de retour exige toujours des règles dans la direction appropriée car l'ACL est sans état.
 
-Les instances dans des sous-réseaux privés ont parfois besoin d'un accès sortant vers Internet pour des correctifs ou des API. Une **passerelle NAT** dans un sous-réseau public leur permet d'initier des connexions sortantes tout en bloquant les connexions entrantes depuis Internet. C'est une ressource gérée, zonale, qui évolue automatiquement. Pour la résilience, créez-en une par AZ et routez chaque sous-réseau privé vers la passerelle NAT de sa propre AZ. Une passerelle NAT peut être publique (avec une adresse Elastic IP) ou privée (pour traduire entre réseaux privés). Pour IPv6, une **passerelle Internet de sortie uniquement** (egress-only internet gateway) fournit un accès sortant uniquement.
+## Gardez les rôles de sous-réseau et de ressource distincts
 
-### Points de terminaison VPC
+Une network ACL évalue des règles ordonnées à la limite du sous-réseau. Utilisez des numéros de règle plus petits pour les cas à évaluer en premier et vérifiez la première règle correspondante dans les deux directions. La réponse à une connexion client utilise des ports différents du port d'écoute du service. Si vous utilisez des ACL personnalisées, tenez compte du chemin de réponse attendu par les clients. Un security group combine les règles d'autorisation applicables à la ressource et suit le trafic correspondant. La conception peut combiner les deux, avec une politique de sous-réseau cohérente et des permissions de ressource précises entre groupes.
 
-Un point de terminaison (endpoint) permet aux ressources d'un VPC d'atteindre un service AWS sans traverser Internet, une passerelle NAT ou un VPN.
+Supposons que l'application puisse ouvrir une connexion base de données depuis une AZ mais pas depuis une autre. Comparez les security groups sources, les ACL de sous-réseau et les associations de routage dans les deux AZ. Vérifiez qui possède l'endpoint de base de données et quel sous-réseau héberge le nœud d'écriture actuel. Si le refus provient d'une liste blanche documentée de la base de données, mettez uniquement à jour le groupe applicatif ou la politique de sous-réseau prévus. Élargir toutes les règles entrantes peut faire fonctionner la requête tout en exposant des services sans rapport. Conservez une trace claire du chemin précis ayant nécessité une correction.
 
-- Les **points de terminaison de passerelle** (Gateway endpoints) prennent en charge Amazon S3 et DynamoDB. Ce sont des cibles dans les tables de routage, ils sont gratuits et vous pouvez les restreindre avec une politique de point de terminaison.
-- Les **points de terminaison d'interface** (AWS PrivateLink) créent des interfaces réseau élastiques avec des adresses IP privées dans vos sous-réseaux pour de nombreux services ainsi que pour des services publiés par d'autres comptes ou fournisseurs. Ils engendrent des frais horaires et de transfert de données, et sont protégés par des groupes de sécurité.
+## Choisissez un chemin de service privé ou une sortie contrôlée
 
-Une politique de compartiment peut exiger que les requêtes arrivent via un point de terminaison précis grâce à la condition `aws:SourceVpce`, ce qui ferme l'accès depuis toute autre origine.
+Un gateway endpoint peut acheminer le trafic depuis un VPC vers des services pris en charge tels que S3 et DynamoDB sans nécessiter de NAT gateway pour ce trafic. Associez-le aux tables de routage de sous-réseau pertinentes et confirmez que le processus utilise la Région et l'endpoint de service applicables. La charge de travail a toujours besoin de permissions IAM et de ressource. Utilisez un interface endpoint lorsqu'il s'agit de la méthode d'accès privée prise en charge pour un autre service. Confirmez les interfaces réseau de l'endpoint, le comportement DNS, les appelants autorisés et toute politique d'endpoint applicable. Un réseau connecté ne prouve pas le droit de lire un objet.
 
-### Stratégie de segmentation
+Pour les connexions IPv4 sortantes vers internet, évaluez une conception NAT gateway zonale ou un Regional NAT gateway éligible. Veillez à ce que les AZ survivantes conservent un chemin de sortie approuvé en cas de panne. Une instance privée peut alors initier du trafic vers un service externe approuvé sans nécessiter d'adresse publique entrante. Pour une charge de travail nécessitant uniquement un accès IPv6 sortant, examinez le routage egress-only internet gateway pour son sous-réseau IPv6 et ses règles réseau. Une base de données sans dépendance internet peut rester isolée. Donnez à chaque niveau applicatif la sortie précise dont il a besoin et vérifiez les services dépendants plutôt que d'ajouter automatiquement une route par défaut large.
 
-Placez uniquement ce qui doit être public dans les sous-réseaux publics, ce qui correspond normalement aux équilibreurs de charge, aux passerelles NAT et aux alternatives aux bastions. Privilégiez AWS Systems Manager Session Manager au SSH entrant, car il ne nécessite aucun port ouvert et journalise les sessions. Placez les bases de données dans des sous-réseaux sans aucune route vers Internet. Utilisez des VPC ou des comptes distincts pour la production et la hors-production.
+## Inspectez un résultat Reachability Analyzer approuvé
 
-## Comment cela fonctionne en pratique
-
-Conception pour l'application de santé, deux AZ, VPC `10.0.0.0/16`:
-
-| Niveau de sous-réseau | Plages CIDR | Route vers Internet |
-|---|---|---|
-| Public (ALB, NAT) | 10.0.0.0/24, 10.0.1.0/24 | Passerelle Internet |
-| App (privé) | 10.0.10.0/24, 10.0.11.0/24 | Passerelle NAT dans la même AZ |
-| Données (privé) | 10.0.20.0/24, 10.0.21.0/24 | Aucune |
-
-Chaîne de groupes de sécurité:
-
-1. `sg-alb`: entrant 443 depuis `0.0.0.0/0`.
-2. `sg-app`: entrant 8080 depuis `sg-alb` uniquement.
-3. `sg-db`: entrant 5432 depuis `sg-app` uniquement.
-
-Créez un point de terminaison de passerelle pour S3 afin que les instances cessent d'utiliser la passerelle NAT pour S3:
+L'[exemple Reachability Analyzer d'AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html#examples) distingue une analyse terminée avec succès d'un chemin joignable. Son résultat d'exemple utilise `ENI_SG_RULES_MISMATCH` lorsque les règles du security group sélectionné n'autorisent pas le port spécifié. L'adaptation suivante en lecture seule interroge une analyse pour un chemin sandbox, tel qu'une interface applicative de test vers une interface de base de données de formation. Remplacez l'ID d'analyse illustratif. Utilisez la Région dans laquelle l'analyse a été exécutée.
 
 ```bash
-aws ec2 create-vpc-endpoint \
-  --vpc-id vpc-0abc1234 \
-  --service-name com.amazonaws.eu-west-1.s3 \
-  --route-table-ids rtb-0app1 rtb-0app2
+aws ec2 describe-network-insights-analyses --region eu-west-1 \
+  --network-insights-analysis-ids nia-02207aa13eb480c7a \
+  --query 'NetworkInsightsAnalyses[0].{Status:Status,PathFound:NetworkPathFound,Explanations:Explanations[].ExplanationCode}' \
+  --output json
 ```
 
-Vérifiez ensuite dans la table de routage qu'une route par liste de préfixes vers `vpce-...` existe. Supprimez les adresses IP publiques de la couche applicative, supprimez la route Internet des sous-réseaux de données et testez l'application à nouveau. VPC Reachability Analyzer peut confirmer qu'aucun chemin depuis Internet vers la base de données n'existe.
+Cette projection illustrative montre que l'analyse est terminée et que son chemin modélisé est bloqué. Elle n'indique pas l'état du listener de base de données ni le résultat d'une requête SQL authentifiée.
 
-## Pièges courants
+```json
+{"Status":"succeeded","PathFound":false,"Explanations":["ENI_SG_RULES_MISMATCH"]}
+```
 
-- **Ouvrir la base de données à un CIDR plutôt qu'à un groupe de sécurité.** Les adresses IP changent, les références de groupe non.
-- **Placer une passerelle NAT dans un sous-réseau privé.** Elle doit se trouver dans un sous-réseau public disposant d'une route vers la passerelle Internet.
-- **Une seule passerelle NAT pour toutes les AZ.** Une panne d'AZ coupe alors l'accès sortant pour les autres. C'est moins cher mais plus fragile.
-- **Oublier les ports éphémères dans une NACL.** Les règles sans état nécessitent des règles pour le trafic de retour.
-- **Utiliser des points de terminaison d'interface pour S3 alors qu'un point de terminaison de passerelle suffit.** Le point de terminaison de passerelle est gratuit.
-- **Adresses IP publiques sur les instances de couche privée.** Elles sont exposées dès qu'une route ou une règle change.
+Poursuivez en inspectant le security group concerné et comparez-le au ticket. Reachability Analyzer modélise le chemin configuré. Effectuez une vérification applicative distincte depuis la cible de test approuvée après le changement de politique. Une connexion réussie exige à la fois un chemin réseau et un service fonctionnel et autorisé. Consignez la source et la destination analysées, le protocole choisi et le résultat d'une connexion applicative normale. Utilisez un second test négatif approuvé pour confirmer que le sous-réseau public ne peut pas ouvrir de session directe vers la base de données. Testez les deux tout en préservant la limite d'échec attendue.
 
-## Points clés de l'examen
+:::exam-lens Distinguez routage, filtrage du trafic et accès applicatif
+Les tables de routage choisissent un saut suivant. Les security groups et network ACL contrôlent le trafic dans des périmètres distincts et traitent le trafic de retour différemment. Les chemins d'endpoint et les politiques IAM répondent à des décisions séparées concernant l'accès à un service et les actions qu'un principal peut effectuer une fois atteint.
+:::
 
-- Choisissez entre sous-réseaux publics et privés, et déterminez où appartient chaque composant.
-- Choisissez entre groupe de sécurité et NACL selon l'exigence (refuser une plage IP spécifique oriente vers une NACL).
-- Choisissez une passerelle NAT pour l'accès sortant uniquement et des points de terminaison pour garder privé le trafic des services AWS.
-- Choisissez des points de terminaison de passerelle pour S3 et DynamoDB, des points de terminaison d'interface pour les autres services et PrivateLink.
-- Enchaînez les groupes de sécurité par référence entre les niveaux.
+## Testez le chemin de retour pendant la répétition
 
-## Résumé
+Consignez une source, une destination, un protocole et un port de destination pour chaque test positif. Incluez le chemin de réponse client dans la revue des contrôles de sous-réseau sans état. Un flux aller sain avec une réponse abandonnée ressemble à un service injoignable côté client. Un endpoint privé et une application active peuvent coexister alors qu'un contrôle de sous-réseau empêche encore la requête attendue d'aboutir.
 
-- Les sous-réseaux ne sont publics que lorsqu'ils sont routés vers une passerelle Internet. Les couches de données ne doivent avoir aucune route Internet.
-- Les groupes de sécurité sont des listes d'autorisation avec état attachées aux interfaces. Les NACL sont des listes d'autorisation et de refus sans état sur les sous-réseaux.
-- Les passerelles NAT offrent un accès sortant aux sous-réseaux privés, une par AZ pour la résilience.
-- Les points de terminaison de passerelle (S3, DynamoDB) sont gratuits. Les points de terminaison d'interface utilisent PrivateLink.
-- Référencez les groupes de sécurité les uns depuis les autres pour modéliser les niveaux.
-- Utilisez Session Manager plutôt que des ports d'administration ouverts.
+Testez la connexion depuis l'instance applicative choisie après l'analyse de configuration. Vérifiez que la négociation TLS réussit avec le nom d'hôte de service prévu et que l'application reçoit la réponse attendue pour une requête de formation autorisée. Si l'application rencontre une erreur d'autorisation, vérifiez l'identité et les politiques d'endpoint. Si elle subit un délai d'attente expiré, examinez la résolution DNS et le chemin réseau consigné pour cette source. Conservez un test de la route bloquée entre la périphérie et la base de données dans le journal de changement.
+
+Pour le déploiement, modifiez un niveau à la fois et conservez les règles précédentes revues disponibles. Vérifiez les requêtes et l'état de santé des cibles de l'équilibreur après chaque changement. Une configuration fonctionnant dans une AZ peut encore échouer lorsqu'une requête est traitée dans une autre AZ avec une association de sous-réseau différente.

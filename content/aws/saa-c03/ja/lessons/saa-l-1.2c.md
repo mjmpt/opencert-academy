@@ -1,112 +1,99 @@
 ---
 id: saa-l-1.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: ja
-title: "脅威検出とガバナンスサービス：GuardDuty、Macie、Inspector、Security Hub、Config、CloudTrail"
-summary: "脅威を検出し、機密データを発見し、脆弱性をスキャンし、アクティビティを記録する AWS セキュリティサービスを選択します。"
+title: "脅威検出とガバナンス: GuardDuty、Macie、Inspector、Security Hub CSPM、Config、CloudTrail"
+summary: "各 AWS セキュリティサービスを生成する証跡と対応付け、トレーニング用の検出結果で検出からレビューまでのワークフローを検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty?"
+    checked: 2026-12-23
+    expect: ["foundational data sources", "findings"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html
+    title: "GuardDuty examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-findings", "detector-id"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector?"
+    checked: 2026-12-23
+    expect: ["amazon ec2", "amazon ecr", "lambda"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-23
+    expect: ["sensitive data", "amazon s3"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "Introduction to AWS Security Hub CSPM"
+    checked: 2026-12-23
+    expect: ["security hub cspm", "aggregation"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What is AWS Config?"
+    checked: 2026-12-23
+    expect: ["configuration", "compliance"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What is AWS CloudTrail?"
+    checked: 2026-12-23
+    expect: ["cloudtrail", "events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief セキュリティキューに同じアカウントの検出結果が複数届いている
+ある小売企業に、脅威検出の検出結果、イメージ脆弱性の検出結果、および S3 バケットに機密データが含まれるというレポートが届いています。監査チームはさらに、誰が security group を変更したか尋ねています。対応チケットでは、各シグナルをどのサービスが生成したか、対象リソースの所有者は誰か、そして問題解決をどう検証するかを特定する必要があります。
+:::
 
-ある物流企業に顧客からアラートが届きました。同社アカウント内の EC2 インスタンスが既知の暗号資産マイニングプールに通信しているとのことです。1 週間誰も気づきませんでした。さらにセキュリティ責任者は、S3 バケットにマイナンバー等の国民 ID 番号を含む顧客スプレッドシートが保存されていること、複数の AMI で脆弱性のあるパッケージが稼働していること、そして先月誰がセキュリティグループを削除したのか誰も特定できないことを発見しました。チームにはマネージドサービスを利用する予算はありますが、検出パイプラインを自作する予算はありません。
+## 質問から証跡ソースを選ぶ
 
-## 押さえておくべきこと
+| 質問 | サービス | 証跡 |
+|---|---|---|
+| 脅威調査が必要なアクティビティがあるか | Amazon GuardDuty | サービス、リソース、イベントのコンテキストを含む脅威検出結果 |
+| 対応ワークロードにソフトウェア脆弱性や意図しない露出があるか | Amazon Inspector | 対応する EC2 インスタンス、ECR イメージ、Lambda 関数の検出結果 |
+| S3 内のどこに機密データが含まれる可能性があるか | Amazon Macie | 検出結果（discovery results）または機密データの検出結果 |
+| 現在のリソース設定は承認済みルールを満たしているか | AWS Config | 対応記録リソースの構成履歴とコンプライアンス履歴 |
+| 記録された API またはアカウントリクエストを実行したのは誰か | AWS CloudTrail | アイデンティティ、時刻、記録済み API 詳細を含むイベント |
+| 設定済みの検出結果とセキュリティコントロールを一か所で確認するには | AWS Security Hub CSPM | 設定済みアカウントとリージョンの中央検出結果およびコントロール結果 |
 
-試験ではユースケースによって多くのセキュリティサービスが問われます。これらを確実に区別する方法は、それぞれが「どの質問に答えるか」を確認することです。
+GuardDuty は CloudTrail 管理イベント、EC2 に関連付けられた VPC フローログ、DNS ログなどの基盤データソースを使用します。保護プランで他の関連ソースのカバー範囲を追加できます。チームが担当するアカウントとリージョンの有効化状況と適用範囲を確認してください。検出結果は防御担当者がレビューするためのコンテキスト付きシグナルであり、それ単体でビジネス影響や正しい修復方法を証明するものではありません。対応を決める前に、検出結果のタイムスタンプと承認済み変更、対象アカウント、関連ロールセッションを比較します。
 
-| 質問 | サービス |
-|---|---|
-| 今、誰かがアカウントやワークロードを攻撃または悪用しているか？ | Amazon GuardDuty |
-| S3 のどこに機密データが保存されているか？ | Amazon Macie |
-| インスタンス、コンテナイメージ、Lambda 関数に脆弱性があるか？ | Amazon Inspector |
-| アカウントやサービス横断での統合的なセキュリティ態勢はどうなっているか？ | AWS Security Hub |
-| 誰が、いつ、どこからどの API を呼び出したか？ | AWS CloudTrail |
-| リソースの設定はどうなっており、ルールから逸脱していないか？ | AWS Config |
-| 検出結果の原因は何で、どこまで影響が広がったか？ | Amazon Detective |
+Inspector は対応ワークロードをスキャンし、対象範囲のソフトウェア問題や露出を報告します。脆弱なイメージへの対応では、実際にどの digest がデプロイされているか確認し、適切な更新済みベースから再ビルドして、新しいデプロイ済み digest と再スキャン状態を確認します。レジストリのイメージタグを修正しても、古いレイヤーを実行中のタスクは置き換わりません。文書化された問題に実用的な修正がない場合は、組織のレビュープロセスに回し、報告サービスとは別に対象ワークロードを記録してください。
 
-### Amazon GuardDuty
+Macie は自動検出または設定済み検出ジョブを使って S3 内の機密データを発見できます。検索範囲とサンプリング適用の有無を確認してください。トレーニングには合成データを使い、アクセス制御されたレビューキューに検出結果が届くことを確認します。調査メモに実在の個人データを含めないでください。検出結果はどのプリンシパルがアクセスできるか、バケット・分類・保持の各所有者が対象オブジェクトを安全に特定できるかを確認する起点になりますが、関係する各データセットをどの業務グループが閲覧すべきかまでは自動判定しません。
 
-GuardDuty はマネージドな脅威検出サービスです。CloudTrail の管理イベントとデータイベント、VPC フローログ、DNS クエリログを分析し、さらにオプションの保護プランを有効にすると S3 データイベント、EKS 監査ログとランタイムアクティビティ、RDS ログインアクティビティ、Lambda ネットワークアクティビティ、EBS ボリュームや S3 オブジェクト内のマルウェアも分析します。脅威インテリジェンスフィードと機械学習を使用し、重要度付きの検出結果（Finding）を生成します。基本的なデータソースに対してエージェントをインストールする必要はなく、自分でログを有効化する必要もありません。組織内では、1 つの委任管理者アカウントがすべてのメンバーアカウントに対して GuardDuty を有効化できます。検出結果をトリガーとして EventBridge ルールを起動し、Lambda や Systems Manager を呼び出してインスタンスを隔離できます。
+## 元のアカウントとリージョンからトレーニング検出結果を取得する
 
-### Amazon Macie
-
-Macie は Amazon S3 内の機密データを検出して保護します。バケットのインベントリを作成してパブリックまたは未暗号化のバケットにフラグを立て、マネージドデータ識別子（クレジットカード番号や国民 ID 番号など）およびカスタム識別子を使用した検出ジョブを実行します。結果は検出結果として Security Hub と EventBridge に送信されます。「S3 内の個人を特定できる情報（PII）を見つける」という要件がある場合は Macie を使用してください。
-
-### Amazon Inspector
-
-Inspector は Amazon EC2 インスタンス、Amazon ECR 内のコンテナイメージ、AWS Lambda 関数のソフトウェア脆弱性と意図しないネットワーク露出をスキャンします。継続的に実行され、新しい脆弱性が公開された際やワークロードが変更された際に再スキャンします。検出結果には悪用可能性と露出度に基づいたリスクスコアが含まれます。EC2 スキャンは Systems Manager エージェントを使用するか、エージェントがないインスタンスにはエージェントレス方式を使用します。
-
-### AWS Security Hub
-
-Security Hub は GuardDuty、Inspector、Macie、Firewall Manager、IAM Access Analyzer、およびパートナー製品からの検出結果を収集し、標準形式に正規化して、AWS 基礎セキュリティのベストプラクティスや CIS AWS Foundations Benchmark などの基準に対する自動チェックを実行します。アカウントやリージョンを横断したスコアと傾向を一元的に把握できる場所を提供します。
-
-### AWS CloudTrail
-
-CloudTrail は API コールとコンソールアクションをイベントとして記録します。**管理イベント**（コントロールプレーン、例：`CreateBucket`）はデフォルトで 90 日間のイベント履歴に記録されます。**データイベント**（例：S3 の `GetObject` や Lambda の `Invoke`）は追加料金がかかり、明示的に有効化する必要があります。**証跡（Trail）** はイベントを S3（およびオプションで CloudWatch Logs）へ配信し、全リージョンおよび組織全体をカバーできます。改ざんを検出するためにログファイル検証を有効化し、KMS で暗号化して、アクセスが制限された別のログアーカイブアカウントへログを送信してください。CloudTrail Lake ではイベントに対して SQL クエリを実行できます。
-
-### AWS Config
-
-Config はサポート対象リソースの設定変更を記録し、履歴を保持します。**Config ルール** は望ましい設定（例：「S3 バケットで暗号化が有効になっていること」や「セキュリティグループでポート 22 の 0.0.0.0/0 を許可していないこと」）に対してリソースを評価します。**修復アクション** は Systems Manager Automation ドキュメントを使用して非準拠状態を修正します。**適合パック（Conformance pack）** はルールを束ねます。アグリゲーターは複数アカウントからデータを収集します。
-
-### 同じファミリーのその他のサービス
-
-- **Amazon Detective**：CloudTrail、VPC フローログ、GuardDuty の検出結果からグラフを構築し、根本原因を調査します。
-- **IAM Access Analyzer**：信頼ゾーンの外部と共有されているリソースや未使用のアクセス権を検出します。
-- **AWS Systems Manager Patch Manager**：パッチを適用します。Inspector が脆弱性を発見し、Patch Manager が修正します。
-- **Amazon Security Lake**：アカウント内の標準形式（OCSF）でセキュリティデータを一元化します。
-
-## 実際の仕組み
-
-マネージドサービスで構築したマイニングインシデントへの対応計画：
-
-1. 組織の委任管理者を使用して、すべてのアカウントとリージョンで GuardDuty を有効化します。コンソールに `CryptoCurrency:EC2/BitcoinTool.B!DNS` などの検出結果が表示されます。
-2. 重要度の高い GuardDuty 検出結果に一致する EventBridge ルールを作成します。
-3. インスタンスのセキュリティグループを隔離用グループに差し替え、ボリュームのスナップショットを取得し、インスタンスにタグを付ける Lambda 関数（または SSM Automation）をターゲットに設定します。
-4. スプレッドシートを含むバケットに対して Macie を有効化し、検出ジョブを実行します。暗号化とより厳格なポリシーでバケットを修正します。
-5. EC2 と ECR に対して Inspector を有効化します。検出結果を使ってパッチ適用の優先順位を決め、新しいゴールデン AMI を構築します。
-6. CloudTrail のイベント履歴で `DeleteSecurityGroup` を検索し、`userIdentity` を読んで誰が実行したかを特定します。
-7. Config を使用して変更前のセキュリティグループの状態を確認し、開放された SSH をアラートするルールを追加します。
-
-重要度 7 以上の GuardDuty 検出結果を対象とする EventBridge イベントパターン：
-
-```json
-{
-  "source": ["aws.guardduty"],
-  "detail-type": ["GuardDuty Finding"],
-  "detail": { "severity": [{ "numeric": [">=", 7] }] }
-}
-```
-
-CLI からイベントを検索するコマンド：
+[AWS CLI の GuardDuty 例](https://docs.aws.amazon.com/cli/latest/userguide/cli_guardduty_code_examples.html)は既存の検出結果の詳細を取得します。この適応版では ID、カテゴリ、重大度、最終更新日時のみを表示します。サンドボックス内に既存のディテクターと承認済みトレーニング検出結果があることを前提とします。正しいリージョンでそのサンドボックスのディテクター ID と検出結果 ID を置き換えてください。このコマンドは検出結果を読むだけで状態は変更しません。
 
 ```bash
-aws cloudtrail lookup-events \
-  --lookup-attributes AttributeKey=EventName,AttributeValue=DeleteSecurityGroup \
-  --max-results 5
+detector_id='11111111111111111111111111111111'
+finding_id='22222222222222222222222222222222'
+aws guardduty get-findings --region eu-west-1 \
+  --detector-id "$detector_id" --finding-ids "$finding_id" \
+  --query 'Findings[].{Id:Id,Type:Type,Severity:Severity,UpdatedAt:UpdatedAt}' \
+  --output json
 ```
 
-## よくある落とし穴
+送信元サービス、検出結果 ID、所有アカウント、リージョン、タイムスタンプを記録します。統合が有効な場合は中央システム側のコピーと比較してください。レビューワークフローが期待される検出結果に対して 1 件のインシデントを作成し、再受信時に同じインシデントへ更新を記録することを確認します。繰り返しイベントは既存検出結果の後続状態である場合があります。送信元識別子で適切に重複排除しつつ、同じリソースに影響する別イベントを区別できる文脈を保持してください。
 
-- **機密データの検出に GuardDuty を使うこと。** それは Macie の役割です。GuardDuty は脅威を検出します。
-- **CloudTrail がアラートを出すと期待すること。** CloudTrail は記録のみを行います。CloudWatch メトリクスフィルター、EventBridge、または GuardDuty と組み合わせてください。
-- **データイベントをオフのままにすること。** 管理イベントには誰が S3 オブジェクトを読み取ったかは記録されません。
-- **攻撃者が到達できる同じアカウントに証跡を保管すること。** ログはロックされたログアーカイブアカウントに送信してください。
-- **Config と CloudTrail を混同すること。** CloudTrail は「誰が何をしたか」を記録し、Config は「リソースがどのような状態で準拠しているか」を記録します。
-- **1 つのリージョンだけでサービスを有効化すること。** 脅威は使用していないリージョンにも現れます。
+チケットに所有者が割り当てられる仕組みをテストします。たとえば ECR の検出結果はアプリのデプロイ所有者へ、データ分類の検出結果はデータ所有者とクラウドセキュリティチームへ流れます。共有された高重大度の検出結果は合意済みインシデントフローへ速やかに届く必要があります。解決時に所有者が記録すべき証跡、たとえば新しいデプロイ識別子と有効な再スキャン結果、または修正済みアクセスポリシーと意図したクライアントからの検証結果を書き留めておきます。チケット割り当てと復旧証明は別々のステップです。
 
-## 試験のポイント
+## 変更、現在状態、ポリシー要件を比較する
 
-- 要件を GuardDuty、Macie、Inspector、Security Hub、Detective、Config、または CloudTrail に正確に割り当てます。
-- EventBridge、Lambda、Systems Manager を組み合わせた自動修復を設計します。
-- 組織レベルの一元管理機能を使用して、複数アカウントのログと検出結果を集約します。
-- 検証機能、KMS 暗号化、別アカウントへの保管によって監査ログを保護します。
-- コンプライアンスの逸脱検出には Config ルール、API 監査には CloudTrail を選択します。
+security group を変更した記録済みアクティビティの特定とアイデンティティ・時刻の確認には CloudTrail を使用します。変更前後の対応リソース構成と期待ルールへの準拠確認には AWS Config を使用します。記録および配信設定を確認してください。一部オブジェクトレベルの操作にはデータイベント収集が必要なため、特定のデータアクセスが証跡に含まれると仮定する前にイベントカバレッジを確認します。イベントが存在しない場合は、記録設定と配信ステータスを使って利用可能な証跡を評価します。
 
-## まとめ
+Security Hub CSPM は設定済みセキュリティ標準を評価し、対応サービスおよび有効化されたアカウント・リージョンの検出結果を集約できます。中央レビューにより所有者割り当ては簡素化されますが、詳細確認では元の検出サービスが引き続き有用です。組織全体のカバレッジを報告する前に、メンバーアカウントとリージョンを想定インベントリと比較し、送信元サービスが無効または未設定のケースを確認します。各主要カバレッジセグメントで合成検出結果をサンプリングし、設定済み統合を通じた伝播を検証してください。通知やインシデントタイトルに機密個人データが含まれていないことも確認します。
 
-- GuardDuty はログやフィードから脅威を検出し、Macie は S3 内の機密データを発見し、Inspector は脆弱性を検出します。
-- Security Hub は検出結果を集約して基準をチェックします。Detective は調査を支援します。
-- CloudTrail は API アクティビティを記録します。イベント履歴では管理イベントがデフォルトで有効であり、データイベントはオプトインです。
-- Config はリソースの状態を追跡してルールを評価し、オプションで修復を行います。
-- EventBridge は検出結果と自動対応を連携させます。
-- 組織全体を通じてすべてのアカウントとリージョンでサービスを有効化します。
+:::exam-lens 必要な証跡でサービスを選ぶ
+脅威検出には GuardDuty、対応ワークロードの検出結果には Inspector、S3 の機密データには Macie、記録済み構成には Config、記録済みアクティビティには CloudTrail を使用します。設定済みコントロールと集約検出結果のレビューには Security Hub CSPM を使用します。どのアカウント、リージョン、保護プランが証跡を生成したか確認してください。
+:::
+
+## 証跡と所有権を添えて検出結果を引き継ぐ
+
+対応担当者は検出結果 ARN、ディテクターリージョン、ソースアカウント、タイプ、リソース、イベント期間を記録します。生のワークロード識別子は制限付きインシデント記録に保管してください。リハーサルには承認済みテスト検出結果を使用します。テレメトリ保全の担当者と、想定ワークロード動作を確認するアプリ所有者を割り当てます。両者で検出期間とデプロイ履歴を比較し、リソースアクティビティが想定内だったか判断できます。
+
+同じ時間帯に隣接ワークロードで予定済みの security group 変更があったとします。CloudTrail から関連 API イベントを取得し、そのリソース ID とタイムスタンプを GuardDuty のリソースと比較します。次に AWS Config 履歴で当時の security group の状態を参照します。これにより同じワークロードへの変更だったか判別できます。関連付けできない場合は低信頼の観察事項としてタイムラインに残し、その証跡だけでケースを閉じないでください。
+
+クローズ確認はセキュリティチームのキューと対象アカウントの両方で行います。完了チケットには修復ステータス、フォローアップ確認の証跡、残存アラート調査の明示的担当者を含める必要があります。

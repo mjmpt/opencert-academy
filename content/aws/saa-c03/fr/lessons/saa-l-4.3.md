@@ -1,119 +1,102 @@
 ---
 id: saa-l-4.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.3]
 lang: fr
-title: "Bases de données optimisées pour les coûts : modes de capacité, options sans serveur, capacité réservée et bon moteur"
-summary: "Comment réduire les coûts de bases de données sur AWS en choisissant le bon moteur, le mode de capacité DynamoDB, Aurora Serverless v2, les instances réservées, les réplicas en lecture et la mise en cache, ainsi qu'en dimensionnant stockage et sauvegardes."
+title: "Bases de données optimisées pour les coûts : modes de capacité, options sans serveur et engagements"
+summary: "Mesurez l'utilisation des bases et la latence applicative avant de comparer la capacité à la demande, la pause sans serveur, le cache et les engagements tarifaires."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+    title: "DynamoDB on-demand capacity mode"
+    checked: 2026-12-23
+    expect: ["previous peak", "read request units"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+    title: "Using Time To Live in DynamoDB"
+    checked: 2026-12-23
+    expect: ["few days", "unix epoch time"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+    title: "Scaling to zero ACUs with automatic pause and resume for Aurora serverless"
+    checked: 2026-12-23
+    expect: ["rds proxy", "zero acus"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html
+    title: "AWS CLI reference: describe-db-clusters"
+    checked: 2026-12-23
+    expect: ["serverlessv2scalingconfiguration", "secondsuntilautopause"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+    title: "Amazon Aurora storage"
+    checked: 2026-12-23
+    expect: ["i/o-optimized", "cluster volume"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["database savings plans", "dynamodb"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Trois bases sont facturées, mais une seule est constamment occupée
+Une entreprise logicielle exploite une base de production RDS PostgreSQL, une table de sessions DynamoDB et un cluster Aurora de développement. La moyenne mensuelle du CPU de production semble faible, alors que les rapports de la finance provoquent des pointes en fin de mois. La table de sessions connaît une pointe les jours ouvrés et une longue période calme. Les développeurs utilisent Aurora quelques heures par jour. Le ticket demande de réduire les coûts sans augmenter les délais d'attente des clients ni compromettre la clôture mensuelle.
+:::
 
-Une startup SaaS exploite trois bases de données. Une grande instance RDS for PostgreSQL sert l'application principale ; le CPU est en moyenne à 20 % mais connaît des pics lors des rapports de fin de mois. Une table DynamoDB pour les données de session est provisionnée en permanence pour le trafic de pointe, bien que le trafic ne soit élevé que pendant les heures ouvrées européennes. Et un cluster Aurora de développement tourne 24/7 alors que les développeurs l'utilisent quelques heures par jour. Les fondateurs souhaitent réduire la facture de bases de données sans ralentir le produit.
+## Comparer les facteurs de coût de chaque charge
 
-## Ce qu'il faut savoir
+Examinez le calcul, les requêtes, le stockage, les E/S, les transferts de données et les sauvegardes conservées. Ajoutez le coût prévu d'un réplica supplémentaire ou d'un cache avant de lui attribuer les économies d'une base primaire plus petite. Prévoyez la capacité nécessaire aux rapports et au basculement sous une charge active représentative. Par exemple, une base à 20 % de CPU en moyenne peut être correctement dimensionnée si elle frôle la saturation pendant la période critique des rapports ou si le vrai goulot d'étranglement est la mémoire. Utilisez CloudWatch Database Insights et les métriques applicatives pour repérer les opérations exécutées pendant la pointe. Comparez une requête indexée ou le déplacement du rapport avant d'augmenter la base primaire.
 
-### Choisir d'abord le bon moteur
-
-L'optimisation la moins coûteuse consiste à utiliser la base de données adaptée à la charge de travail :
-
-| Besoin | Bon choix | Pourquoi |
+| Comportement de la charge | Option à envisager | Éléments à comparer |
 |---|---|---|
-| Relationnel, transactions, jointures | Amazon RDS ou Aurora | Moteurs SQL gérés |
-| Clé-valeur ou document à toute échelle | Amazon DynamoDB | Sans serveur, paiement à la requête ou à la capacité |
-| Analytique sur de grands jeux de données | Amazon Redshift, ou Athena sur S3 | En colonnes ou requête sur place |
-| Mise en cache des lectures fréquentes | Amazon ElastiCache | En mémoire, réduit la charge sur la base |
-| Séries temporelles, graphes, registre | Services dédiés | Évite de les forcer dans un seul moteur |
+| Transactions prévisibles avec une utilisation durable des ressources | RDS ou Aurora provisionné et dimensionné, avec options tarifaires admissibles | CPU, attentes, E/S de stockage et utilisation après la pointe des rapports |
+| Lectures et écritures incertaines ou intermittentes sur une table DynamoDB | Capacité à la demande | Coût du mélange réel de requêtes, pointe précédente et limitations mesurées |
+| Base DynamoDB prévisible avec des pointes quotidiennes | Capacité provisionnée avec Auto Scaling ou planification adaptée | Unités provisionnées et utilisées, capacité pendant les premières minutes de la pointe |
+| Cluster de développement inactif pendant des heures | Pause et reprise prises en charge pour Aurora Serverless v2 | Capacité réelle, durée d'inactivité et latence de reconnexion |
+| Lectures répétées pouvant tolérer des données anciennes sur une base primaire occupée | Essai mesuré d'un cache | Coût supplémentaire, latence, taux de succès et effet des démarrages à froid |
 
-Exécuter l'analytique sur la base OLTP de production impose souvent une instance surdimensionnée. Déplacer le reporting vers un réplica en lecture ou vers des services d'analytique permet de réduire l'instance principale.
+Certains rapports peuvent s'exécuter sur un réplica si le rapport et son heure limite tolèrent les mises à jour asynchrones. D'autres peuvent passer par une voie analytique distincte, comme un entrepôt ou un export S3 organisé. Lors de la répétition de clôture mensuelle, vérifiez les totaux du rapport et le temps de réponse de l'application. Un lecteur ajoute du calcul et peut-être d'autres frais. Comparez donc le coût total à la configuration précédente. Pour un cluster Aurora, comparez les frais d'E/S Aurora Standard au coût total des instances et du stockage Aurora I/O-Optimized pour une charge identique.
 
-### Modes de capacité DynamoDB
+## Dimensionner la capacité des sessions à partir de l'historique des requêtes
 
-- **On-demand** : paiement par requête de lecture et d'écriture ; aucune planification de capacité. Idéal pour les charges inconnues, irrégulières ou nouvelles.
-- **Provisioned** : définissez des unités de capacité de lecture et d'écriture ; utilisez l'**auto scaling** pour suivre une utilisation cible. Moins cher pour un trafic prévisible et régulier. La **capacité réservée** accorde une remise supplémentaire pour un débit provisionné engagé.
-- Classes de tables : **Standard** et **Standard-Infrequent Access** (coût de stockage moindre pour les tables surtout stockées plutôt que lues).
-- **TTL** supprime automatiquement les éléments expirés sans coût d'écriture, ce qui convient aux sessions.
+DynamoDB à la demande facture les unités de requête de lecture et d'écriture. Vérifiez l'admissibilité actuelle et le tarif de la classe de table, la taille des éléments et l'empreinte régionale réels. À débit d'événements identique, la consommation d'unités peut changer si les éléments de session grossissent ou si un index ajoute des écritures. Le mode provisionné facture la capacité de débit configurée. Auto Scaling peut suivre une utilisation cible, mais il ne connaît pas instantanément une pointe qui commence à la même heure chaque jour ouvré. Utilisez l'historique du trafic pour choisir la fenêtre de capacité et comparez-la aux limitations et à la latence observées. Le mode à la demande s'adapte au trafic, tout en restant soumis à un comportement de montée en capacité et à des limites de service.
 
-### Options relationnelles
+Activez Time To Live (TTL) de DynamoDB pour les sessions qui peuvent expirer. Stockez l'expiration comme un nombre DynamoDB contenant des secondes Unix epoch. L'expiration logique et la suppression physique sont deux événements distincts. L'application doit appliquer la date d'expiration lors de la lecture, car la suppression TTL peut prendre quelques jours. Tenez compte du stockage conservé jusqu'au nettoyage. Si la table est répliquée dans d'autres régions, vérifiez la prise en charge TTL et les frais du mode global table choisi, y compris les suppressions répliquées.
 
-- **Dimensionnez correctement** les instances à l'aide de CloudWatch et Database Insights.
-- Les **Reserved Instances** pour RDS et Aurora offrent des remises pour 1 ou 3 ans d'utilisation régulière.
-- **Aurora Serverless v2** adapte la capacité par unités de capacité Aurora granulaires (ACU) entre un minimum et un maximum, afin de payer ce que vous consommez. Utile pour les charges variables et le développement.
-- Les **réplicas en lecture** déchargent le trafic de lecture afin que le primaire puisse être plus petit ; les réplicas ont un coût, ajoutez-les donc pour une réelle charge de lecture.
-- **Stockage** : stockage gp3 pour RDS lorsque c'est adapté ; supprimez les instantanés manuels devenus inutiles ; réglez la rétention des sauvegardes automatiques selon la politique requise.
-- **Arrêtez** les instances RDS hors production lorsqu'elles ne servent pas (elles redémarrent automatiquement après un certain délai, planifiez donc les arrêts).
+## Inspecter la configuration de pause du cluster de développement
 
-### Mise en cache
+AWS documente [Aurora à zéro ACU](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html) pour certaines configurations de moteur prises en charge. Sur les clusters admissibles, définissez la capacité minimale à zéro si la charge peut tolérer le délai de reprise. Une capacité minimale de 0,5 ACU conserve un plancher non nul. Certaines connexions ou configurations empêchent la pause automatique, notamment un RDS Proxy associé qui garde des connexions ouvertes. Inspectez les paramètres réels du cluster et l'activité observée, sans supposer que le calcul d'un environnement de développement s'arrête simplement parce qu'il est peu utilisé.
 
-**ElastiCache** (Redis OSS, Valkey ou Memcached) stocke les lectures fréquentes en mémoire. Un cache peut réduire la taille des instances de base de données et le nombre de réplicas en lecture, tout en améliorant la latence. **DynamoDB Accelerator (DAX)** met en cache les lectures DynamoDB. La mise en cache ajoute du coût et de la complexité ; utilisez-la lorsque les profils de lecture se répètent.
+La [référence AWS CLI describe-db-clusters](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-clusters.html) décrit ces valeurs dans `ServerlessV2ScalingConfiguration`. Cette commande en lecture seule suppose qu'un cluster d'entraînement existe déjà. Remplacez le nom illustratif du cluster et la région par ceux de votre environnement de test.
 
-## Comment cela fonctionne en pratique
-
-Le plan de la startup :
-
-```text
-RDS PostgreSQL principal (db.r6g.4xlarge, 20 % CPU) :
-  * Database Insights : les rapports de fin de mois provoquent les pics
-  * Ajouter un réplica en lecture pour le reporting ; y pointer l'outil BI
-  * Redimensionner le primaire vers db.r6g.2xlarge après tests ; acheter une RI 1 an pour le primaire
-Table de sessions dans DynamoDB (provisionnée pour le pic 24/7) :
-  * Passer en provisionné avec auto scaling (cible 70 %) ou en on-demand si le trafic est erratique
-  * Activer TTL sur expires_at afin que les anciennes sessions soient supprimées gratuitement
-Cluster Aurora de développement :
-  * Convertir vers Aurora Serverless v2 avec min 0.5 ACU, max 8 ACU
-  * Mise à l'échelle planifiée ou arrêt hors heures ouvrées lorsque pris en charge
-Lectures fréquentes du catalogue produits :
-  * ElastiCache devant RDS pour l'API catalogue ; taux de succès du cache de 85 % mesuré
+```bash
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier dev-training \
+  --query 'DBClusters[0].{Cluster:DBClusterIdentifier,Minimum:ServerlessV2ScalingConfiguration.MinCapacity,Maximum:ServerlessV2ScalingConfiguration.MaxCapacity,PauseAfterSeconds:ServerlessV2ScalingConfiguration.SecondsUntilAutoPause}' \
+  --output json
 ```
 
-Activation de DynamoDB TTL avec la CLI :
+Avec une valeur minimale zéro prise en charge et un intervalle d'inactivité configuré, testez le moment réel de la pause de l'instance. Consultez Database Insights et les métriques de capacité du cluster, puis mesurez le temps entre la première connexion et la première requête réussie après la reprise. Incluez le stockage, les sauvegardes et les autres frais persistants dans la comparaison. Une vérification qui se reconnecte chaque minute peut modifier le comportement d'une base de développement autrement inactive. Testez le modèle de connexion équivalent à celui de production avant de décider combien de calcul inactif le changement économise.
 
-```text
-aws dynamodb update-time-to-live --table-name Sessions \
-  --time-to-live-specification "Enabled=true, AttributeName=expires_at"
-```
+## Examiner les engagements une fois la charge stabilisée
 
-### Mesurer avant et après
+Les Reserved DB Instances accordent une remise de facturation pour l'utilisation RDS admissible et correspondante, selon leurs conditions. AWS propose aussi des Database Savings Plans pour l'utilisation admissible de services de base de données listés et de générations d'instances actuelles. Comparez la couverture tarifaire du plan et l'utilisation admissible aux changements prévus par l'organisation. Un engagement ne supprime pas les autres composantes de la facture. Validez l'admissibilité de l'utilisation actuelle et n'incluez pas le stockage objet, les snapshots ou les transferts dans la base engagée. Conservez la prévision et les hypothèses avec le dossier d'approbation.
 
-Enregistrez les métriques de référence (CPU, IOPS en lecture et écriture, capacité consommée, taux de succès du cache) ainsi que le coût mensuel de chaque base de données avant les modifications. Après chaque étape, comparez les deux. Une modification de base de données qui fait économiser de l'argent mais augmente la latence pour les clients n'est pas un gain ; surveillez donc les temps de réponse de l'application parallèlement à la facture.
+Après l'essai, examinez le temps de réponse des requêtes de fin de mois, la latence utilisateur, la consommation DynamoDB et la capacité de développement. Comparez les coûts pour une charge et une rétention comparables. Une ligne de facturation peut baisser tandis que le coût global augmente parce que le traitement est déplacé vers un autre service. Ajoutez le cache, les transferts, les analyses et les snapshots conservés avant de déclarer les économies. Vérifiez que le plan préserve la possibilité de restaurer les sauvegardes restantes.
 
-### Transfert de données et sauvegardes
+:::exam-lens Réduire les dépenses en repérant la ressource inutilisée
+Choisissez le mode de capacité DynamoDB à partir de la demande réelle en requêtes. Utilisez la mise à l'échelle et la pause Aurora Serverless v2 lorsque la charge et le cluster les prennent en charge. Adaptez les lectures économiques et les réplicas au profil réel des requêtes. Faites d'un engagement tarifaire la dernière étape, après vérification de la capacité nécessaire.
+:::
 
-Les coûts de base de données incluent plus que les instances. La réplication inter-AZ, les réplicas en lecture interrégionaux, les copies d'instantanés vers d'autres régions et le transfert de données vers les clients ajoutent tous des frais. Conservez les réplicas en lecture dans la même région sauf besoin de reprise après sinistre ou de latence, et fixez la rétention des sauvegardes selon les objectifs de récupération plutôt que « le plus longtemps possible ».
+## Inclure les fenêtres de maintenance et les coûts des exercices de reprise
 
-### Stockage, E/S et licences
+Avant de comparer la facture de base de données du mois suivant, attribuez une balise de charge à chaque cluster d'entraînement et consignez les périodes de facturation couvrant une relecture, une restauration de snapshot, une migration de schéma ou un test de réplica. Pendant une validation, un cluster peut effectuer bien plus de lectures qu'une nuit ordinaire. Intégrez cette activité au trafic normal pour projeter les coûts mensuels. Conservez une seconde projection fondée sur la croissance attendue des utilisateurs.
 
-Le coût d'une base de données provient aussi du stockage et des E/S. **Aurora** propose deux configurations de stockage : Aurora Standard, qui facture les requêtes d'E/S, et **Aurora I/O-Optimized**, qui supprime les frais d'E/S par requête en échange d'un prix d'instance et de stockage plus élevé ; les charges intensives en E/S économisent souvent avec I/O-Optimized. Pour RDS, choisissez le type de stockage d'après les IOPS mesurées et évitez de provisionner des IOPS inutilisées. Les moteurs commerciaux ajoutent des coûts de licence : la tarification **licence incluse** les regroupe, tandis que **BYOL (Bring Your Own License)** utilise des licences existantes. Migrer des charges adaptées de moteurs commerciaux vers des moteurs open source tels que PostgreSQL ou MySQL, ou vers Aurora, peut supprimer entièrement les coûts de licence, bien qu'il faille peser l'effort de migration.
-
-### Archiver les anciennes données
-
-Les anciennes lignes rarement interrogées peuvent être déplacées hors de la base chaude vers un stockage moins coûteux, comme des exports vers S3 interrogés avec Athena. Cela maintient la base principale plus petite, ce qui réduit les coûts d'instance, de stockage et de sauvegarde, et améliore souvent les performances sur les données récentes.
-
-### Responsabilité et revue
-
-Attribuez un propriétaire à chaque base de données et examinez son coût et son utilisation chaque trimestre avec lui. Vérifiez la couverture en instances réservées, les réplicas en lecture inutilisés, la rétention des sauvegardes, les instantanés manuels et la croissance du stockage. La plupart du gaspillage provient de ressources créées pour un court projet que personne n'a pensé à supprimer ; balisez donc les bases de données avec un projet et une date d'expiration lorsque c'est possible.
-
-Consignez les décisions de chaque revue dans le rapport de coûts du propriétaire.
-
-## Pièges courants
-
-- **Provisionner DynamoDB pour le pic 24/7** au lieu d'utiliser l'auto scaling ou le mode on-demand.
-- **Exécuter des rapports sur le primaire**, ce qui impose une instance surdimensionnée.
-- **Acheter des RI avant de dimensionner correctement.**
-- **Ajouter des réplicas en lecture à peine utilisés.**
-- **Laisser les bases de développement allumées en permanence.**
-- **Ignorer TTL** pour les données qui expirent naturellement.
-
-## Points clés de l'examen
-
-- Choisissez le moteur de base de données et le mode de capacité qui minimisent le coût pour une charge de travail.
-- Comparez DynamoDB on-demand, provisionné avec auto scaling et la capacité réservée.
-- Utilisez Aurora Serverless v2, les RI RDS, les réplicas en lecture et le juste dimensionnement.
-- Appliquez la mise en cache avec ElastiCache ou DAX lorsqu'elle réduit le coût de la base de données.
-
-## Résumé
-
-- Choisissez le bon moteur avant d'optimiser les instances.
-- DynamoDB on-demand convient au trafic irrégulier ; le mode provisionné avec auto scaling convient au trafic régulier.
-- Aurora Serverless v2 convient aux charges variables et au développement.
-- Les réplicas en lecture et les caches permettent de réduire la taille du primaire.
-- Utilisez TTL, la rétention des sauvegardes et la planification pour éliminer le gaspillage.
+Pour le cluster de développement, mesurez le délai entre la première tentative de connexion après une période calme et une requête réussie. Définissez séparément un critère d'acceptation pour le temps de réponse applicatif. La pause peut réduire la consommation de calcul alors qu'une nouvelle tentative retarde la première requête. Si le flux de travail des développeurs tolère ce délai, gardez la configuration dans cet environnement et vérifiez périodiquement que les périodes calmes se produisent encore.

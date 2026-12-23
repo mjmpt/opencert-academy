@@ -1,118 +1,100 @@
 ---
 id: saa-l-4.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
 lang: ja
-title: "コスト最適化されたコンピュート: 購入オプション、Spot、Savings Plans、適正化"
-summary: "On-Demand、Savings Plans、Reserved Instances、Spotの選択、Compute Optimizerによる適正化、Gravitonやサーバーレスの活用、非本番リソースのスケジュール停止によってEC2とコンテナのコンピュートコストを削減します。"
+title: "コスト最適化コンピュート: 購入方式、Spot、Savings Plans、適正化"
+summary: "実測需要に基づいてEC2購入方式を選び、料金commitmentと容量保証を区別します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 3つのコンピュートworkloadが1つの請求に載っている
+出版社はEC2 web fleetを週を通して稼働させ、書籍発売時にworkerを追加し、checkpointから再開できるrendering jobを実行します。staging fleetは利用者がいない夜間にも動いています。財務部は、どの支出をcommitでき、どの費用を需要に応じて減らせるか尋ねています。運用ticketでは、変更後も発売時のtrafficを支え、rendering期限を守れる証拠が必要です。
+:::
 
-あるオンライン小売企業が120台のEC2インスタンスをすべてOn-Demandで稼働させています。本番ウェブサーバーは大型インスタンスタイプで24時間稼働していますが、CPU使用率は約15%にとどまっています。夜間の画像処理は、1日のうち20時間はアイドル状態になるフリートで実行されています。開発・テスト環境は週末もずっと稼働しています。CFOはアーキテクチャチームに対し、顧客サイトのパフォーマンスを損なうことなく今四半期中にコンピュート支出を3分の1削減するよう求めました。
+## 購入方式を変える前に基準需要を測る
 
-## 押さえておくべきこと
+各workloadについて時間別、月別の利用量を一覧にします。安定して対象となるcomputeと変動利用を分けます。AWS Compute Optimizerの推奨とCloudWatch dataから過大なresourceを探します。metricと観測期間を必ず確認します。月平均が低くても、毎回1時間だけ発生するpeakに対応するinstanceなら適正サイズの場合があります。実際のrequest構成でpeak時のlatency、throughput、resource pressureを集めます。先にworkloadを適正化し、今後も使うresourceをcommit対象にします。
 
-### 購入オプション
+staging fleetが予定された勤務時間しか使われないなら、自動start/stop時刻を見直し、例外時の担当者を決めます。EC2 instanceをstopするとinstance compute料金を止められますが、EBS volumeなど他resourceの料金は残ります。stagingで夜間batchやtestを実行する場合もあります。予定に含め、timezoneを記録し、必要なtestが期限内に終わるか検証します。放置されたstorageなどは別途見直します。
 
-| オプション | コミットメント | 割引 | 適した用途 |
-|---|---|---|---|
-| On-Demand | なし | なし | 短期間、予測不能、または新規のワークロード |
-| Savings Plans (Compute) | 1年または3年の時間あたり利用額（$/時） | 大幅 | EC2、Fargate、Lambdaをまたぐファミリーやリージョン不問の定常利用 |
-| Savings Plans (EC2 Instance) | 1年または3年、特定リージョンの特定インスタンスファミリー | さらに高い | 特定ファミリーの安定した利用 |
-| Reserved Instances (Standard、Convertible) | 特定属性に対する1年または3年 | 大幅 | 定常的なEC2およびRDSなど一部のマネージドサービス |
-| Spot Instances | なし | 最大で大幅な割引 | 耐障害性があり柔軟で中断可能な処理 |
-| Dedicated Hosts / Instances | 契約による | なし（追加料金） | ライセンス要件またはコンプライアンス要件 |
+| 需要または制約 | 選択肢 | 確認事項 |
+|---|---|---|
+| 不確実または短期間のcompute | On-Demand | 実際の時間別利用と継続するbaselineの有無 |
+| instance familyやRegionの変更を含む予測可能な支出 | Compute Savings Plans | 対象支出と時間commitmentに対するutilization |
+| Region内の安定したEC2 family利用 | EC2 Instance Savings Plans | instance scopeとの一致と移行後のbaseline |
+| 既存EC2 commitmentと一致する構成 | 該当するEC2 Reserved Instance | 課金属性とRegionalかzonalか |
+| 中断に耐えられるworker | EC2 Spot Instances | checkpoint復旧とcapacity poolの分散 |
+| 1つのAZで特定EC2属性のcapacityを保証 | 対応するOn-Demand Capacity Reservation | 利用可能capacity、配置、復旧要件 |
 
-**Savings Plans**は、コミットした1時間あたりの金額まで一致する利用量に自動適用されます。**Compute Savings Plans**は最も柔軟性が高く、インスタンスファミリー、サイズ、OS、リージョンをまたいで適用され、FargateとLambdaにも対応します。**Reserved Instances**はインスタンス属性に紐づき、**Convertible** RIは交換が可能です。**キャパシティリザベーション**はAZ内のキャパシティを保証しますが単独では割引がなく、Savings PlansやRIと組み合わせて使用します。
+## 割引とcapacity予約を分ける
 
-### Spot Instances
+Compute Savings Plansは契約期間中、時間あたりの支出commitmentに基づいて対象のEC2、Fargate、Lambda利用をカバーします。EC2 Instance Savings Plansは選択したinstance familyとRegionにscopeされます。利用が条件と一致する範囲に割引rateが適用されます。対象利用が減っても未使用分のcommitmentは費用として残ります。低需要時間にも出版社が見込むbaselineでmodelを開始し、発売時にOn-Demand rateで残る利用を比較します。instance familyやRegionを変える計画も予測に含めます。
 
-Spotは余剰のEC2キャパシティを大幅な割引価格で利用します。AWSは**2分前の中断通知**によってインスタンスを回収する場合があります。Spotはバッチジョブ、CIビルド、レンダリング、ビッグデータ、ステートレスコンテナに適しています。中断を前提に設計するため、処理のチェックポイント保存、**混合インスタンスを使用するAuto Scalingグループ**（On-Demandベース＋Spot）、複数のインスタンスタイプとAZへの分散、および中断率を下げるcapacity-optimized割り当て戦略を使用します。
+Savings Plansは対象利用にrateを適用します。復旧時に特定EC2構成を起動する必要があるなら、実際のAZ capacityを別に予約します。On-Demand Capacity Reservationは特定instance属性に対するcapacity機能です。EC2 Zonal Reserved Instanceは一致するscopeのcapacity reservationを含むことがあります。一方Regional Reserved Instanceは特定AZのcapacityを確保せず、課金上のbenefitを提供します。一方の目的を他の方式で満たす前に、accountのcommitment、可用性要件、instance matching規則を確認します。
 
-### 適正化（ライトサイジング）
+演習で時間commitmentを通貨単位10とし、その1時間にSavings Plans rateで9.8使用したとします。utilizationは98%です。この値は、対象利用全体のうち何割に割引が適用されたかを示しません。後者を示すのはcoverageです。commitment utilizationが高くても、対象利用の相当部分がOn-Demand rateで課金される場合があります。両方のreportを追跡し、workloadごとの利用想定を見積もりに添えます。baselineを小さくし、急増分には割引が適用されないことを意図的に受け入れる方法もあります。
 
-**AWS Compute Optimizer**はCloudWatchメトリクスを分析し、EC2、Auto Scalingグループ、EBS、Lambda、Fargate上のECSに対してより適切なインスタンスタイプとサイズを推奨します。無駄にコミットしてしまわないよう、コミットメント購入前に適正化を行ってください。推奨精度を高めるには、メモリメトリクス用にCloudWatchエージェントをインストールします。
+## 実際のreport期間のutilizationを読む
 
-### コストを下げるアーキテクチャの選択
+[Savings Plans utilizationガイド](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html)でpercentageの測定方法を確認します。[AWS CLI utilization reference](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html)には期間指定と応答fieldが記載されています。次の読み取り専用queryはtraining期間の集計値を表示します。Cost Explorerを利用できるprofileを持つcost-reporting accountを使います。APIの参照可能期間内で完了済みの日付へ変更します。開始日は含み、終了日は含みません。
 
-- **Graviton**（Armベース）インスタンスは、互換性のあるワークロードでより優れた価格対性能比をもたらすことが多くあります。
-- **Auto Scaling**は、終日ピーク向けにサイジングするのではなく、需要に合わせてキャパシティを増減させます。
-- **サーバーレス**サービス（LambdaやFargateなど）は実際の使用量に対して課金されるため、スパイクがあるワークロードや低ボリュームのワークロードに適しています。
-- **コンテナ**は1インスタンスあたりにより多くのワークロードを集積できます。
-- **スケジューリング**: Instance SchedulerやEventBridgeルールを使い、業務時間外は開発・テストインスタンスを停止します。
-
-### 可視化
-
-**Cost Explorer**でサービス・アカウント・タグ別の利用状況を確認し、**Savings Plansの推奨事項**でコミットメント規模を決め、**AWS Budgets**でアラートを設定し、**コスト配分タグ**で各チームが自チームのコストを把握できるようにします。
-
-## 実際の仕組み
-
-小売企業の改善計画は次のとおりです。
-
-```text
-1. 可視化: コスト配分タグ（team、env）を有効化し、Cost Explorerでタグ別確認
-2. 適正化: Compute Optimizer -> CPU 15%のウェブ層 m5.2xlarge -> 負荷テスト後に m7g.large (Graviton) へ変更
-   Auto Scalingは最小4、最大16、ターゲット追跡CPU 50%に設定
-3. コミット: 適正化の後、定常ベースライン向けに1年Compute Savings Planを購入
-   （適正化後On-Demand支出の約70%）
-4. Spot: 画像処理フリートを混合インスタンスポリシーのAuto Scalingグループに変更、
-   OnDemandBaseCapacity 0、6種類のインスタンスタイプにSpot分散、capacity-optimized戦略、ジョブはS3にチェックポイント保存
-5. スケジュール: 開発・テストインスタンスは平日19:00停止・07:00起動、週末は停止
-6. 追跡: Cost Explorerで毎月節約額をレビュー、Budgetsで目標の80%到達時にアラート
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-バッチフリート向けの混合インスタンスポリシー例:
+選択したaccountのdataに他teamと対象AWS serviceがすべて含まれるか記録します。web workloadが縮小していても別serviceの支出が残額を消費すると、集計値だけは良好に見えることがあります。reviewではcommitmentの実際の対象と、その消費が今後も続くかを特定します。同じreport scopeの連続期間を比較します。このlab queryは数値を読むだけで、料金commitmentを作成、購入、変更しません。
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## Spot中断を再現し、結果あたりの費用を測る
 
-### 概算の削減効果
+停止と再開ができるrendering jobにSpotを使います。checkpointをdurable storageへ保存し、代替instanceが読み取れることを確認します。schedulerが許すなら互換性のあるinstance typeとcapacity poolを複数用意し、1つのpoolの中断でqueue全体が止まらないようにします。EC2はSpot instanceのstopまたはterminate前に通常2分のnoticeを送ります。その中断動作にhibernationを選ぶと、即時に開始します。noticeを受け取る余裕があることにcheckpoint policyを依存させません。
 
-ウェブ層にOn-Demandで月額40,000 USDかかっている場合、適正化で半額の20,000 USDになり、その70%（14,000 USD）をたとえば30%割引のSavings Planでカバーするとさらに約4,200 USD削減できます。バッチフリートへのSpot導入と開発・テスト環境のスケジュール停止でさらなる削減が加わります。順序が重要であり、まず適正化し、次にコミットし、残りを最適化します。
+演習ではencoding jobの途中でworkerを1台失う状況を再現します。次のworkerが最後のcheckpointを復元し、中断なしの場合と同じ完成outputを生成するか確認します。やり直した作業時間とworker待ち時間を測ります。unit rateが低くても、再起動で期限を守れないなら適切ではありません。中断を許容しないrequestや処理には安定したcapacityを残します。
 
-### コミットメントの監視
+AWS Gravitonへの移行では、削減額を見積もる前にapplication architectureとbuild dependencyを試験します。LambdaまたはFargateへの移行では、同一workloadで実時間またはduration、resource、request数、capacity要件を比較します。service targetとchange windowも比較対象に含めます。完了した代表workloadと実際の消費で検証できると、費用見積もりが役立ちます。
 
-コミットメントは利用されて初めてコスト削減になります。**Savings Plansの使用率（utilization）**と**カバレッジ（coverage）**レポートを監視してください。使用率が低い場合は過剰にコミットしており、カバレッジが低い場合はさらにコミットする余地があります。四半期ごとに見直し、移行予定のあるインスタンスファミリーへコミットしないよう計画的なマイグレーションと歩調を合わせます。
+:::exam-lens 予測可能な利用、中断耐性、capacity要件を合わせる
+安定利用の実測値を商用commitmentと比較します。処理を再開できる場合にSpotを使い、その動作を測定します。特定AZのAWS capacityが必要な場面では、該当するcapacity保証方式を明示して確認します。
+:::
 
-### コンテナとサーバーレスのコスト
+## 契約日程に照らして購入判断を確認する
 
-コンテナでは、**EC2上のECSおよびEKS**によりSavings Plans、Spotキャパシティプロバイダー、ビンパッキングでインスタンスを効率よく埋められます。**Fargate**はインスタンス管理を不要にし、中断可能なタスク向けに**Fargate Spot**をサポートし、Compute Savings PlansもFargateに適用されます。Lambdaのコストはリクエスト数、実行時間、メモリサイズに依存します。メモリを増やすと処理が早く終わり結果的に安くなることもあるため、実測値をもとに調整してください。高ボリュームで常時稼働するLambda関数はコンテナのほうが安価な場合があります。利用パターンでモデルを選び、定常的な高負荷にはコミットメント付きインスタンス、スパイクや低負荷にはサーバーレスが適しています。
-
-### 削減を維持するガバナンス
-
-誰も責任を持たなければ削減効果は薄れます。各チームにタグ別の月次コストレポートを提供し、アカウントごとに所有者宛てのアラート付きAWS Budgetsを設定し、AWS Organizationsのサービスコントロールポリシー（SCP）やタグポリシーで新規リソースにコスト配分タグを必須にします。上位10件のコスト変動を毎月短時間レビューすれば、消し忘れた負荷テスト用フリートやデモ用に起動した過大なインスタンスなどの新たな無駄を早期に発見できます。
-
-## よくある落とし穴
-
-- **適正化を行う前にReserved InstancesやSavings Plansを購入すること。**
-- **フォールバックなしでステートフルかつ中断に弱いワークロードをSpotで動かすこと。**
-- **単一のSpotインスタンスタイプだけを使うこと。** 中断リスクが高まります。
-- **非本番環境を24時間365日稼働させ続けること。**
-- **互換性のあるワークロードでGravitonを検討しないこと。**
-- **タグ付けを行わず、どのチームも自分のコストに責任を持たない状態にすること。**
-
-## 試験のポイント
-
-- ワークロードに応じてOn-Demand、Savings Plans、Reserved Instances、Spot、Dedicatedオプションを選択します。
-- 中断に耐えられるSpotベースのアーキテクチャを設計します。
-- Compute Optimizerで適正化し、Auto Scalingを活用します。
-- サーバーレス、コンテナ、Graviton、スケジューリングを使ってコンピュートコストを削減します。
-
-## まとめ
-
-- まず適正化を行い、その後定常利用分に対してSavings PlansやRIでコミットします。
-- Spotは中断可能で柔軟なワークロードに大幅な割引を提供します。
-- Compute Savings Plansはサービスやリージョンをまたいで最も高い柔軟性を提供します。
-- 非本番リソースをスケジュール停止し、変動負荷にはAuto Scalingを使用します。
-- コミットメントの使用率とカバレッジを追跡します。
+現行applicationの終了日、移行予定、財務部の承認予定日を記録します。移行期間の重複中に対象となる利用を予測します。旧環境の終了後にutilizationを再計算し、一時的な移行peakを根拠に複数年commitmentを結ばないようにします。料金commitmentを見直してもcapacity reservationが必要な需要は記録しておきます。
+:::

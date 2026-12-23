@@ -1,77 +1,81 @@
 ---
 id: saa-l-2.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: ja
 title: "サーバーレスアーキテクチャ: Lambda、Fargate、API Gateway、Step Functions"
-summary: "サーバーレスコンピューティングをいつ使うべきか判断し、Lambda、API Gateway、Step FunctionsでAPIやワークフローを設計します。"
+summary: "リクエスト処理と非同期メディア処理を分離し、Step Functions ワークフローでのリトライ動作を検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+    title: "Understanding Lambda function scaling"
+    checked: 2026-12-23
+    expect: ["reserved concurrency", "provisioned concurrency"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief アップロードがワーカーの処理速度を上回っている
+小規模なメディアチームが写真アップロードを受け付けています。キャンペーン後、サムネイル作成と画像スキャンの最中にバックエンドがタイムアウトしています。チームは、ユーザーに永続的なアップロードと保留ステータスを表示し、処理完了後に結果を見せる必要があります。Web サーバー群を維持することなく、重複を処理し失敗ジョブを調査できる構成が求められます。
+:::
 
-あるスタートアップが写真共有バックエンドを構築しています。トラフィックには急激なスパイクがあり、夜間はほとんどゼロですが、マーケティングメールの送信後に大きなバーストが発生します。4人のチームには専任の運用担当者がいません。アップロードされた写真はリサイズ、スキャン、インデックス作成が必要であり、新規ユーザーのサインアップフローには失敗する可能性があり再試行が必要な複数のステップが含まれています。チームは、パッチ適用が必要なサーバーをなくし、使用量に応じたコストを実現し、キャパシティプランニングなしでスケールする設計を望んでいます。
+## ブラウザをいつ離れてよいか決める
 
-## 押さえておくべきこと
+ユーザーはアップロード許可を求め、返された署名付き URL で S3 にオブジェクトを送信し、API に処理ステータスを問い合わせます。安定したアップロード ID でステータスを永続保存してください。処理が保留中であることを示しつつ保存完了を返せます。ワーカーはアップロード通知またはキュー内のジョブを消費し、ID を使って公開レコードが複数作られるのを防ぎます。タイムアウト後に別ジョブを開始する前に、どのステップが記録済みか確認できます。
 
-### サーバーレスの意味
+JWT オーソライザーと Lambda 統合を備えたシンプルなステータス API には Amazon API Gateway HTTP API を使用します。API キー付きの API Gateway 使用量プラン、マネージド API キャッシュ、または REST API 限定機能が必要な場合は REST API を選択してください。API キーは使用量プランでクライアントを識別し、オーソライザーがアクセスを制御します。進捗のライブ更新に双方向接続が必要なら WebSocket API を使用します。持続接続が不要ならステータスエンドポイントのポーリングも選択肢です。
 
-サーバーレスサービスでは、プロビジョニングやパッチ適用を行うサーバーがなく、需要に応じて自動的にスケールし、高可用性が組み込まれており、アイドルキャパシティではなく使用量に対して課金されます。AWSにおける主なサーバーレスの構成要素は、Lambda（コンピューティング）、Fargate（コンテナ）、API Gateway（API）、Step Functions（ワークフロー）、DynamoDB、S3、SQS、SNS、EventBridge、およびAurora Serverlessです。
+クライアントがバックプレッシャーをどこで知るか計画してください。API Gateway は受信リクエストをスロットリングできます。HTTP 429 を受け取った呼び出し元は待機して上限付きで再試行できます。キューはワーカーの準備が整うまで承認済み作業を保持する別の場所になります。キューの滞留時間と失敗メトリクスをチームに見える状態で保ってください。アップロード API の成功応答は、キュー済みスキャンが進んだことを証明するものではありません。
 
-### AWS Lambda
+## バースト処理と長時間処理の境界を設定する
 
-Lambdaはイベントに応答して関数内でコードを実行します。主な特徴は以下のとおりです。
-
-- **トリガー**: S3イベント、API Gateway、SQS、SNS、EventBridge、DynamoDB Streams、Kinesisなど多数あります。
-- **設定**: メモリは128 MBから10,240 MBまで設定できます。CPUはメモリに比例して割り当てられるため、CPUバウンドな関数はメモリを増やすと高速になり、結果的に安価になる場合もあります。オンデマンドのLambda Event Functionsのタイムアウトは1回の呼び出しで最大30分です。Lambda Managed Instancesでは、対象の非同期呼び出しとイベントソースマッピングによる呼び出しで最大90分です。`/tmp` のエフェメラルストレージは最大10,240 MBです。
-- **同時実行数（Concurrency）**: 同時に処理される各リクエストには1つの実行環境が必要です。アカウントにはデフォルトのリージョンごとの同時実行数クォータ（リージョンあたり1,000、引き上げ可能）があります。**予約済み同時実行数（Reserved concurrency）**は関数の取り分を保証し、上限を設定します。**プロビジョニング済み同時実行数（Provisioned concurrency）**は環境を初期化済みで維持し、コールドスタートの遅延を排除します。
-- **コールドスタート**: 新しい環境での最初のリクエストには初期化の遅延が発生します。パッケージの縮小、軽量なランタイム、プロビジョニング済み同時実行数、またはサポート対象ランタイムでのSnapStartによって遅延を削減できます。
-- **呼び出しタイプ**: 同期（API Gatewayが待機）、非同期（S3やSNS。再試行およびDLQまたは失敗時の送信先を設定可能）、イベントソースマッピング（LambdaがSQS、Kinesis、DynamoDB Streamsをポーリング）。
-- **VPCアクセス**: 関数をプライベートサブネットにアタッチしてRDSデータベースに到達できます。データベース接続の枯渇を防ぐためにRDS Proxyを使用してください。
-- **レイヤーとコンテナイメージ**は依存関係をパッケージ化します。Lambda関数はステートレスであるため、状態はDynamoDB、S3、またはElastiCacheに保存します。
-
-Lambdaは短時間のイベント駆動でスパイクのある処理に適しています。処理の実行時間が長い場合は、呼び出し方式の上限とFargateタスクでの実行を比較します。
-
-### AWS Fargate
-
-FargateはECSおよびEKS向けのコンテナ用サーバーレスコンピューティングエンジンです。タスクまたはポッドごとにCPUとメモリを定義すると、EC2インスタンスを管理することなくAWSが実行します。長時間実行サービス、Lambdaの制限を超えるタスク、およびすでにコンテナを使用しているチームに適しています。
-
-### Amazon API Gateway
-
-API Gatewayは、あらゆる規模でAPIを作成、公開、保護します。
-
-| タイプ | 用途 |
-|---|---|
-| REST API | フル機能セット: APIキー、使用量プラン、リクエスト検証、キャッシュ、WAF、リソースポリシー、プライベートAPI |
-| HTTP API | 低コストおよび低レイテンシー、JWTオーソライザー、よりシンプルな機能 |
-| WebSocket API | 双方向通信、チャット、ライブダッシュボード |
-
-Lambda、HTTPバックエンド、その他のAWSサービス、およびVPCリンクを介したVPCリソースと統合できます。知っておくべき機能として、スロットリング（ステージ別およびメソッド別のオーバーライドが可能なデフォルトのアカウントレベル制限）、REST API用のレスポンス**キャッシュ**、ステージとカナリアリリース、オーソライザー（IAM、Cognito、Lambda）、リクエストとレスポンスの変換があります。API Gatewayはスロットリング時にHTTP 429を返します。
-
-### AWS Step Functions
-
-Step Functionsは、Amazon States Languageで定義された**ステートマシン**としてワークフローをオーケストレーションします。ステートにはTask、Choice、Parallel、Map、Wait、Pass、Succeed、Failがあります。組み込みの再試行とキャッチ、エラー処理、視覚的な実行履歴により、カスタムの連携コードが不要になります。2種類のワークフロータイプが存在します。
-
-| タイプ | 実行期間 | 主な用途 |
+| 作業 | AWS オプション | 設計境界 |
 |---|---|---|
-| Standard | 最大1年間、1回限りのワークフロー実行（exactly-once） | 長時間実行されるビジネスプロセス、人による承認 |
-| Express | 最大5分間、少なくとも1回の実行（at-least-once）、非常に高いレート | ストリーミングデータ処理、IoT、大量イベント処理 |
+| 数秒でサムネイルをリサイズする | Lambda | 実測作業量からメモリ、タイムアウト、同時実行数を決める |
+| 100 分かかるバッチをトランスコードする | ECS 上の Fargate タスク | CPU とメモリをサイジングしタスク完了を監視する |
+| 複数ステップを待機し失敗を記録する | Step Functions | ワークフロータイプを選びタスクのリトライとキャッチを定義する |
+| 下流サービス飽和時にジョブを保持する | SQS | バックログを追跡しワーカーを繰り返し安全にする |
 
-Step Functionsは200以上のAWSサービスと直接統合するため、多くのステップでLambdaコードが不要になります。密結合を生み、障害を隠してしまうLambda関数同士の直接呼び出しのチェーンではなく、Step Functionsを使用してください。
+オンデマンドの Lambda Event Function 呼び出しは最大 30 分まで実行できます。Lambda Managed Instances も同期呼び出しで最大 30 分、対象の非同期およびイベントソースマッピング呼び出しで最大 90 分まで対応します。Amazon MQ と Amazon DocumentDB のイベントソースマッピングは 90 分制限の例外です。オンデマンド関数では設定メモリが CPU 割り当てにも影響します。トレーニング環境でより大きいメモリ設定を試し、同じ入力セットで処理時間と計算コストを比較してから選んでください。一時ストレージは処理中の中間ファイルを保持できます。実行環境が置き換えられてもアプリ状態を失わないよう、最終レコードと派生オブジェクトは永続的に書き込みます。
 
-### その他のマネージド構成要素
+予約済み同時実行数（reserved concurrency）はアカウントの同時実行枠の一部を関数へ確保すると同時に、その関数の同時実行上限も設定します。適切な同時実行水準を測定した後に、データベースなどの依存先を保護する用途で使います。プロビジョニング済み同時実行数（provisioned concurrency）は予測可能な起動要件向けに環境を事前初期化しますが、キャパシティコストが発生します。API が高速な写真ステータス応答を必要としつつサムネイル処理がバーストするなら、異なる同時実行設定を持つ別々の関数にできます。予約設定前にアカウントとリージョンのクォータを確認してください。
 
-AWS Transfer FamilyはS3またはEFSをバックエンドとしたマネージドなSFTP、FTPS、FTPエンドポイントを提供するため、レガシーなパートナー統合にサーバーが不要になります。Amazon Cognitoはサインインを処理します。AWS AppSyncはマネージドGraphQLを提供します。**目的に特化したマネージドサービス**を選択することで運用作業が削減されます。自己管理のキーバリューストアではなくDynamoDBを、自己運用のブローカーではなくSQSを使用してください。
+Fargate は Amazon ECS などのサービスでコンテナ用コンピュートを提供します。チームはイメージとタスク要件（CPU やメモリ）を提供し、基盤コンピュートは AWS が運用します。100 分間連続するトランスコードジョブは、上記の最長 Event Function 呼び出しを超えるため ECS タスクとして実行できます。アプリログとジョブ状態はコンテナの外に保管してください。呼び出し元が Fargate タスク停止をどう知るか、中間結果をどう書き込むか、どの失敗ジョブを再試行してよいかを定めます。
 
-## 実際の仕組み
+## ベンダーの制限付きリトライ例を適応させる
 
-写真パイプラインは次のとおりです。
-
-1. モバイルアプリが署名付きURLを使用してS3に写真をアップロードします。
-2. S3イベントがサムネイルを作成するLambda関数を呼び出します（テストの結果、メモリは1,024 MBに設定）。
-3. Step FunctionsのStandardワークフローが実行されます。Amazon Rekognitionで画像をスキャンし、Choiceステートで結果に応じて分岐し、メタデータをDynamoDBに書き込み、SNS経由でユーザーに通知します。各タスクには指数バックオフによる再試行と、失敗ハンドラーへルーティングするCatchがあります。
-4. API Gateway（CognitoのJWTオーソライザーを備えたHTTP API）が、DynamoDBを読み取るLambda関数を通じて写真リストを公開します。
-5. サムネイル関数に200の予約済み同時実行数を設定し、データベースや他の関数をトラフィックの急増から保護します。
-
-再試行を含むステートマシンの抜粋は次のとおりです。
+AWS Step Functions ガイドには [MaxDelaySeconds 付き Retry の例](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) と [最適化 Lambda 呼び出しの例](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html) があります。これらをサンプル JSONPath ワークフローに組み合わせます。関数名とアップロードワークフローは例示用です。実際のワークフローには特定の Lambda 関数を呼び出す権限を与え、デプロイ前にレスポンス契約を検証してください。
 
 ```json
 {
@@ -80,45 +84,56 @@ AWS Transfer FamilyはS3またはEFSをバックエンドとしたマネージ�
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-CLIからメモリとタイムアウトを設定します。
+Lambda が毎回スロットリングする場合、再試行前の待機時間は 2 秒、4 秒、5 秒です。リトライ予算は初回呼び出し後の追加 3 回です。再試行を使い切ると、Catch ブロックがオブジェクト型入力の `scanError` にエラー出力を格納し、`ProcessingFailed` へ遷移します。関数応答が成功するとこのサンプルは終了します。完全なシステムでは、成功結果をスキャン結果に応じた判断とステータス設定ステップへ接続してください。常に検証失敗する破損画像は、一時的なスロットリングとは別ケースです。恒久的失敗に追加リトライを重ねてもジョブは復旧せず時間だけを消費します。
+
+ステートマシンを作らずに定義を検査するには、JSON を `photo-scan.asl.json` として保存し、[ドキュメント化された検証コマンド](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html) を使います。サンドボックス内で設定済みの AWS CLI v2 認証情報と対象リージョンを使用してください。
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## よくある落とし穴
+結果と診断メッセージを確認します。`OK` 結果でも警告が含まれる場合があります。構文検証の成功は、実行ロール、実関数、その応答をテストするものではありません。分離演習では成功結果と制御された一時失敗の両方をテストしてください。同じアップロードの重複イベントが複数レコードを公開しないことを確認します。再試行時に完了済み操作を特定できるよう、各ステップで同じアップロード ID を通します。
 
-- **1時間実行されるジョブにLambdaを使用すること。** 長時間実行ジョブを割り当てる前に、呼び出し方式の上限を確認します。上限を超えるジョブには、FargateやBatchを検討します。
-- **Lambdaをデータベースに対して無制限にスケールさせること。** 数千もの同時接続がRDSを圧倒する可能性があります。RDS Proxyまたは予約済み同時実行数を使用してください。
-- **関数内に状態を保存すること。** 実行環境は任意に再利用または破棄されます。DynamoDBまたはS3を使用してください。
-- **関数同士を直接呼び出してチェーン化すること。** Step Functionsまたはキューを使用してください。
-- **APIキーを認証として扱うこと。** オーソライザーを使用してください。
-- **レイテンシーが重要なパスでコールドスタートを無視すること。** プロビジョニング済み同時実行数または別のコンピューティングモデルを使用してください。
+既知のトレーニングオブジェクトを使い、API がアップロードを受け付けた時刻、最初のワークフロータスクが開始した時刻、アプリが最終ステータスを表示した時刻を記録します。失敗演習では入力アップロード ID、エラー名、試行タイミングを保持します。これにより運用担当者はワークフロー開始後のリトライ遅延と遅いバックログを区別できます。ジョブをリプレイする場合は同じ ID を再利用し、完了済みサムネイルやメタデータレコードを認識できるようにしてください。たとえばサムネイルキーを入力オブジェクトバージョンと選択寸法に基づく形にします。ユーザーが差し替え画像をアップロードした後に、リトライが新しい出力を上書きしないことも確認してください。
 
-## 試験のポイント
+このサンプルはタスクレベルで処理可能なエラーを捕捉します。`States.ALL` を一般的なフォールバックとして使う前にドキュメント化されたエラー一致ルールを確認してください。最終アプリステータスを書き込まずに終了する実行にはアラームを設定します。
 
-- サーバーレスが適している場合と、コンテナやインスタンスの方が適している場合を判断できるようにします。
-- メモリ、タイムアウト、同時実行数でLambdaのサイジングを行い、その制限を把握します。
-- API Gatewayのタイプと認可方式を選択できるようにします。
-- オーケストレーションにはStep Functionsを選び、StandardとExpressの違いを理解します。
-- 自己運用サーバーの代わりにTransfer Familyなどのマネージドサービスを使用します。
+## 業務プロセスに合わせてワークフロータイプを選ぶ
 
-## まとめ
+Step Functions Standard は永続的な実行履歴を提供し、最大 1 年のワークフローに対応し、レビューなどのアクティビティを待機できます。Standard ワークフロー実行は exactly-once セマンティクスを持ちますが、設定したリトライによりタスクが意図的に再呼び出しされる場合があります。繰り返し作業を認識できる外部操作を設計してください。Express ワークフローは最大 5 分です。非同期 Express は at-least-once 実行、同期 Express は at-most-once 実行を提供します。タイプを切り替える前にリトライ、ログ、統合要件を個別に確認してください。最大実行時間、統合パターン、繰り返しの業務影響からワークフロータイプを選択します。
 
-- サーバーレスサービスは自動的にスケールし、パッチ適用が不要で、使用量に応じて課金されます。
-- Lambdaは短時間のイベント駆動コードを実行します。オンデマンド呼び出しで最大30分、最大10,240 MBで、同時実行数を制御できます。
-- Fargateはサーバーなしでコンテナを実行し、短い時間制限はありません。
-- API Gatewayは、スロットリング、キャッシュ、オーソライザーを備えたREST、HTTP、WebSocket APIを公開します。
-- Step Functionsは、再試行とエラー処理を伴うステップを調整します。
-- 運用負荷を減らすために、目的に特化したマネージドサービスを使用します。
+:::exam-lens 処理、オーケストレーション、受け付けを別要件に対応付ける
+下流作業が続いている間でもリクエストは応答できます。Lambda 関数はタスクを実行し、Step Functions はステップを調整し、キューは作業を緩衝します。Lambda の時間制限を満たせないジョブにはその実行時間を支える環境が必要です。信頼性の高いリトライが求められたら、再実行が既存データへ与える影響を確認してください。
+:::

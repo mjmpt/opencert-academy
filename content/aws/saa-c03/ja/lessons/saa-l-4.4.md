@@ -1,112 +1,156 @@
 ---
 id: saa-l-4.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.4]
 lang: ja
-title: "コスト最適化されたネットワーク: NATゲートウェイ、VPCエンドポイント、データ転送、CloudFront"
-summary: "データ転送とネットワークサービスがどのようにAWSコストを押し上げるか、そしてVPCゲートウェイ/インターフェイスエンドポイント、NATゲートウェイ設計、CloudFrontキャッシュ、同一AZ・リージョン内通信の維持、適切なハイブリッド接続によってコストを削減する方法を学びます。"
+title: "コスト最適化ネットワーク: NAT gateway、VPC endpoint、data transfer、CloudFront"
+summary: "課金対象のdata経路を追跡し、endpointとegress方式を選び、必要な可用性を保ったまま削減を検証します。"
+origin: ai-draft
+sources:
+  - url: https://aws.amazon.com/vpc/pricing/
+    title: "Amazon VPC pricing"
+    checked: 2026-12-23
+    expect: ["regional nat gateway pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["no additional charge", "dynamodb"]
+  - url: https://aws.amazon.com/privatelink/pricing/
+    title: "AWS PrivateLink pricing"
+    checked: 2026-12-23
+    expect: ["interface endpoint pricing", "data processing"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html
+    title: "AWS CLI reference: describe-vpc-endpoints"
+    checked: 2026-12-23
+    expect: ["vpcendpointtype", "routetableids"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["destinationprefixlistid", "natgatewayid", "state"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html
+    title: "Gateway endpoints for Amazon S3"
+    checked: 2026-12-23
+    expect: ["route tables", "prefix list", "gateway endpoint"]
+  - url: https://aws.amazon.com/cloudfront/pricing/
+    title: "Amazon CloudFront pricing"
+    checked: 2026-12-23
+    expect: ["pay-as-you-go", "flat-rate"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+    title: "Analyzing costs with AWS Cost Explorer"
+    checked: 2026-12-23
+    expect: ["cost explorer", "usage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 内部data移動がnetwork請求に現れる
+出版社は3つのAZでrender workerを稼働させています。workerは同じRegionのS3から多くのvideo inputを読み、結果をthird-party serviceへ送ります。network reportにはNAT処理とAZ間data transferが記録されています。変更ticketでは不要な中継を減らし、AZ障害時もegressを維持して、実際の課金usageが減ったことを確認する必要があります。
+:::
 
-あるデータ分析企業の請求書に「EC2-Other」という大きな項目が現れています。Cost Explorerで確認すると、その大半はNATゲートウェイのデータ処理とデータ転送でした。3つのAZにあるプライベートサブネットがNATゲートウェイ経由で毎日数テラバイトのデータをS3へ送信し、あるAZのサーバーが別AZのデータベースと頻繁に通信し、顧客は単一リージョンのS3バケットから直接レポートをダウンロードしています。アーキテクトは、プライベートインスタンスをインターネットに公開することなくネットワーク料金を削減しなければなりません。
+## topologyを変える前にbyteの流れを追う
 
-## 押さえておくべきこと
+通信元、宛先、次のhopを特定します。同じbyteでもnetwork serviceの処理料金と境界を越えるtransfer料金が両方かかることがあります。たとえばNAT gatewayを使うprivate workerからS3へuploadすると、通常の同一Region transferが無料でもNAT処理料金が発生する場合があります。zonal NATへAZをまたいでrouteすると別料金が加わることがあります。resourceにtagを付け、Cost Explorerのdataをservice、Region、usage type、時刻で分けます。請求情報をtraffic観測値とcopy jobのbyte数に照合します。input fileが大きくなったりbatchを再実行したりすると、topologyの回帰と似た増加になるためです。
 
-### ネットワークコストが発生する箇所
-
-- **インターネットへのデータ送信（アウトバウンド）**は段階料金制でGBあたり課金されます。
-- リージョン内の**AZ間データ転送**は、多くのサービスで双方向に課金されます。
-- **リージョン間転送**はデータがリージョンをまたぐときに課金されます。
-- **NATゲートウェイ**は、ゲートウェイごとの時間料金に加え、通過するすべてのトラフィックに対する**GBあたりのデータ処理料金**がかかります。
-- **インターフェイスVPCエンドポイント**（PrivateLink）は、AZごとの時間料金に加えてGBあたりの料金がかかります。
-- **VPN**および**Direct Connect**にはポート料金または接続料金に加えてデータ転送料金がかかります。
-- インターネットからAWSへのデータ転送（**インバウンド**）は原則無料です。
-
-### コストの削減方法
-
-**Amazon S3**および**DynamoDB**向けの**ゲートウェイVPCエンドポイント**は、プライベートサブネットからNATゲートウェイを通さずにこれらのサービスへ直接トラフィックをルーティングし、**追加料金がかかりません**。データ量の多いプライベートワークロードでは、これが最大の単独削減策になることが多くあります。
-
-**インターフェイスエンドポイント**は他の多くのAWSサービスへプライベートに接続します。料金はかかりますが、大容量通信ではNAT処理より安価になる場合があり、セキュリティも向上します。
-
-**NATゲートウェイの設計**: AZごとに1台のNATゲートウェイを配置するとAZ間料金を回避でき、AZ障害への耐性も得られます。全AZを単一のNATゲートウェイに集約すると時間料金は節約できますが、AZ間料金と単一障害点（SPOF）が発生します。トラフィック量と可用性要件に基づいて選択してください。
-
-**トラフィックをローカルに保つ**: 可用性設計が許容する範囲で頻繁に通信するコンポーネントを同じAZに配置し、AZ対応のロードバランシングを使用し、ホットパスでのリージョン間呼び出しを避けます。
-
-**Amazon CloudFront**はユーザーに近いエッジロケーションにコンテンツをキャッシュします。AWSオリジンからCloudFrontへのデータ転送は課金されず、CloudFrontのインターネット送信単価はS3やEC2から直接配信するより安いことが多く、同時にキャッシュによってオリジン負荷も軽減します。**CloudFront料金クラス**は使用するエッジロケーションを制限してコストを削減します。
-
-**圧縮**や効率的なデータ形式は転送バイト数を減らします。**S3 Transfer Acceleration**はアップロードを高速化しますが追加コストがかかるため、必要な場合のみ使用します。
-
-**ハイブリッド接続**: Site-to-Site VPNは初期導入が安価ですが、大きく安定した通信量では**Direct Connect**のほうがGBあたりの送信単価が低く、一貫したパフォーマンスを得られます。
-
-### 比較
-
-| 経路 | コストの傾向 | より安価な代替手段 |
+| 通信 | 評価する選択肢 | 費用または可用性の観点 |
 |---|---|---|
-| NATゲートウェイ経由でのプライベートEC2からS3への通信 | NAT時間料金＋GBあたり処理料金 | S3ゲートウェイエンドポイント（追加料金なし） |
-| NAT経由でのプライベートEC2から他AWS APIへの通信 | NAT GBあたり料金 | 大容量ならインターフェイスエンドポイント |
-| AZ-aのアプリからAZ-bのDBへの通信 | 双方向のAZ間GBあたり料金 | 可能なら読み取りトラフィックを同一AZ配置 |
-| ユーザーがS3から直接ダウンロード | インターネットデータ送信料金 | S3の前段にCloudFrontを配置 |
-| VPN経由での大規模かつ定常的なオンプレミス転送 | インターネット転送料率 | Direct Connect |
+| Region内の対応S3またはDynamoDB endpointへ向かうEC2 worker | VPC gateway endpoint | NAT処理を通さず対象serviceへrouteし、gateway endpointの追加料金は不要 |
+| 他の対応AWS serviceへprivate接続する | interface VPC endpoint | AZごとのendpoint時間、処理byte、data transferを確認 |
+| IPv4でpartnerのpublic serviceへegressする | 適切なNAT gatewayまたは既存の承認済みegress | NAT時間、処理、transfer、冗長性を確認 |
+| publicで再利用可能なassetを配信する | 適切なcache policyのCloudFront | requestとtransfer usage、cache動作、適用planを比較 |
+| オンプレミスとAWS間で大量通信する | Direct Connect、VPNまたは適切なtransfer方式 | 接続費用、transfer量、冗長capacity、到着期限を比較 |
 
-### 課金箇所の特定
+S3 gateway endpointへのrouteは、そのendpointに関連付けられたroute tableに適用されます。AWS管理prefix list routeは対応Regionのservice trafficを扱います。他の宛先は既存routeを引き続き使えます。render workerが必要とするactionについてendpoint permission policyとbucket permissionを確認します。gateway endpointは対応するVPC source向けです。オンプレミスnetworkからのaccessなど、gateway endpointが対応しない経路が要件に含まれる場合は別typeのendpointを評価します。
 
-使用タイプでグループ化した**Cost Explorer**（`NatGateway-Bytes`、`DataTransfer-Regional-Bytes`、`DataTransfer-Out-Bytes` を確認）、どの送信元・送信先がトラフィックを生んでいるかを把握する**VPCフローログ**、そして詳細分析のための**Cost and Usage Report（CUR）**を使用します。
+interface endpointは対応API trafficをNAT経由にせずprivate接続でき、費用とは別のprivate access要件にも応えます。[AWS PrivateLink料金ガイド](https://aws.amazon.com/privatelink/pricing/)にはAZごとのendpoint時間とdata processingが記載されています。多数のVPCに多数のservice endpointを配置すると予想以上の料金になる場合があります。baselineと比べ、endpoint数とAZ配置、処理byte、追加transfer料金を見積もります。公称data chargeだけでendpointを選ばず、dependencyの到達性とpolicy動作も含めます。
 
-## 実際の仕組み
+## render workerが実際に使うendpointを確認する
 
-```text
-1. Cost Explorer: 「EC2-Other」を使用タイプ別にグループ化
-   -> NatGateway-Bytes 62%、DataTransfer-Regional-Bytes 21%
-2. VPCフローログと分析: NATバイトの大半がS3プレフィックスリスト宛て
-3. S3ゲートウェイエンドポイントを作成し、プライベートルートテーブルにルートを追加
-   -> NAT処理量が急減し、S3トラフィックはNAT経由で課金されなくなる
-4. 残りのインターネット通信向けにAZごとに1台のNATゲートウェイを維持（耐障害性、AZ間通信なし）
-5. 読み取り負荷の高いレポートサーバー: 同じAZのAuroraリーダーへ読み取りトラフィックを移動
-6. 顧客ダウンロード: S3オリジン（オリジンアクセスコントロール）を備えたCloudFrontディストリビューションを構築し、
-   圧縮を有効化して顧客地域に合う料金クラスを選択
-7. 30日後にコストを再確認
+[AWS CLI endpoint例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples)ではVPC内endpointの確認に`describe-vpc-endpoints`を使います。[route table CLI reference](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html)には、`describe-route-tables`のroute宛先、target、state、association fieldが記載されています。[S3 gateway endpointガイド](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)では、endpoint route tableにservice prefix-list routeが追加され、gateway endpointをtargetにすることを説明しています。読み取り専用terminal演習では、既存sandbox endpointと2台のrender workerにこれらのdocumented commandを適用します。fixture ID、table association、出力は例示で、実resourceではありません。
+
+最初のmilestoneでは`VpcEndpointType`、state、`RouteTableIds`を確認します。次のmilestoneでは各worker subnetに実際に関連付けられたroute tableを調べます。routeの表示では`DestinationPrefixListId`と`DestinationCidrBlock`の両方に加え、`GatewayId`、`NatGatewayId`、`State`を出します。同じtable内でS3 service routeとdefault egress routeを見分けられます。
+
+```oca-lab
+{
+  "id": "saa-l-4-4-s3-route-path-audit",
+  "type": "terminal",
+  "title": "render workerからS3へのrouteを追跡する",
+  "prompt": "S3 gateway endpointと両方のrender subnetの実際のrouteを確認します。1台のworkerが今もNAT経由で通信する理由を特定してください。コマンドはすべて読み取り専用です。resourceと出力はシミュレーションです。",
+  "promptText": "aws-readonly$",
+  "hostTitle": "AWS CLI v2 | VPC route audit",
+  "envBadge": "Read-only simulation | eu-west-1",
+  "welcome": "AWS CLIのシミュレーションです。IDと応答は学習用fixtureで、実resourceではありません。一覧のcommandは読み取り専用です。",
+  "helpText": "現在のmilestoneで使う正確なcommandはHintを選ぶと表示されます。このlabはdescribe-vpc-endpointsとdescribe-route-tablesだけをシミュレートします。",
+  "trademark": "Amazon VPC, Amazon S3, and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "commands": {
+    "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json": "{\n  \"Endpoint\": \"vpce-0123456789abcdef0\",\n  \"Service\": \"com.amazonaws.eu-west-1.s3\",\n  \"Type\": \"Gateway\",\n  \"State\": \"available\",\n  \"RouteTables\": [\n    \"rtb-0123456789abcdef0\",\n    \"rtb-0fedcba9876543210\"\n  ]\n}",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  },\n  {\n    \"RouteTable\": \"rtb-0abc1234def567890\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0bbb2222ccc333ddd\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]"
+  },
+  "tasks": [
+    {
+      "id": "inspect-s3-gateway-endpoint",
+      "prompt": "Milestone 1: S3 endpointのtypeとstateを確認し、関連付けられたRouteTablesを記録します。これで両方のsubnetがendpointを使うと分かりますか。",
+      "hint": "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json",
+      "accept": [
+        "^aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints\\[0\\]\\.\\{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds\\}' --output json$"
+      ],
+      "success": "endpointはavailableで、typeはGatewayです。RouteTablesにはendpointに関連付けられたtableが並びます。各worker subnetに実際に関連付けられたroute tableも確認してください。",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables",
+          "why": "最初にdescribe-vpc-endpointsを使い、endpoint typeと関連付けられたRouteTablesを確認してください。その後、各subnetを調べます。"
+        }
+      ]
+    },
+    {
+      "id": "trace-worker-route-tables",
+      "prompt": "Milestone 2: render-aとrender-bに関連付けられたroute tableを比較します。有効なS3 prefix-list routeを見つけ、render-bがNAT経由でegressする理由を説明してください。",
+      "hint": "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json",
+      "accept": [
+        "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$"
+      ],
+      "success": "render-aにはGatewayId vpce-0123456789abcdef0を指す有効なS3 prefix-list routeがあります。render-bは別のroute tableに関連付けられています。そのtableには該当routeがなく、0.0.0.0/0はNAT gatewayを使います。承認済み変更でrender-bのroute tableをendpointへ関連付け、その後、読み取り専用確認を繰り返すことが次の候補です。このlabではresourceを変更しません。",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$",
+          "why": "有効な結果ですが、render-aのroute tableしか対象にしていません。render-bのsubnetについては分かりません。両方のroute table IDを含め、Associations.Subnetと各Routes destinationを比べてください。"
+        },
+        {
+          "match": "^aws ec2 describe-vpc-endpoints",
+          "why": "endpointは関連付けられたroute tableを示しますが、各workerが使うtableは示しません。次は2つのsubnet route tableを確認してください。"
+        }
+      ]
+    }
+  ]
+}
 ```
 
-CLIでS3ゲートウェイエンドポイントを作成するコマンド:
+シミュレーション結果では、`render-a`は有効なS3 prefix-list routeが`vpce-0123456789abcdef0`を指すtableを使います。`render-b`には別の明示的route tableが使われます。そのtableでlocal以外のrouteはNAT gatewayを指す`0.0.0.0/0`だけなので、S3 public endpointへのrequestはdefault routeを通ります。endpoint stateが`available`でも、VPC内のすべてのroute tableにrouteが追加されるわけではありません。workerがgateway endpointを使うには、endpoint commandの`RouteTables` listにそのworkerのroute tableが含まれている必要があります。
 
-```text
-aws ec2 create-vpc-endpoint --vpc-id vpc-0abc --service-name com.amazonaws.eu-west-1.s3 \
-  --vpc-endpoint-type Gateway --route-table-ids rtb-0a1 rtb-0b2 rtb-0c3
-```
+fixtureには明示的なsubnet associationがあります。明示的associationがないsubnetは暗黙的にVPCのmain route tableを使うため、`describe-route-tables`はそのsubnet IDをimplicit associationとして返しません。routeがないと判断する前に`Main` associationを確認し、main tableを調べます。実際の変更では、workerのroute tableをS3 gateway endpointへ関連付け、prefix-list routeの追加を確認してから承認済みobject readを試す方法が候補です。このlabは変更を行いません。同一RegionのS3 trafficにはendpoint routeが一致します。routeがなければ有効なdefault routeでNATへ送られます。public egressが引き続き必要な宛先について残存NAT usageを別に記録します。
 
-エンドポイントポリシーで到達可能なバケットを制限できるため、セキュリティも向上します。
+## AZ復旧要件を費用modelに含める
 
-### 最初からコストを意識して設計する
+各AZにzonal NAT gatewayを配置し、private subnetから同じAZのgatewayへrouteできます。これによりegressが別AZに依存することを避け、NATへのAZ間trafficも回避できます。Regional NAT gatewayは1つのgateway IDを持ち、automatic modeでworkload AZへ拡張できます。AWSはRegional NAT gatewayの時間料金を設定済みの各AZについて課金し、data processing料金と該当するtransfer料金も加算します。IDが1つでも、対応する3つのAZ全体で時間料金が1回だけとは限りません。
 
-ネットワークコストは後から削減するよりも最初から避けるほうが容易です。新規設計では、S3とDynamoDB用のゲートウェイエンドポイントをデフォルトで追加し、耐障害性のためにAZをまたぐ必要がある通信とローカルに保てる通信を早期に決定し、パブリックコンテンツの前段にCloudFrontを置き、AWS Pricing Calculatorでコンピュートやストレージと合わせてデータ転送量も見積もります。コストが可視化されるよう、NATゲートウェイとエンドポイントにはチーム別のタグを付けます。
+studioではS3 gateway endpointにより、現在NAT処理されている月8,000 GBを別経路へ移せると見積もります。そのbyteのNAT処理回避額と、残るAZ間またはinternet経路を分けて計算します。partner serviceにNATが必要なら、NAT gateway時間は設計に残ります。各AZを独立して利用可能にするmodelとも比較し、各AZのworkerからS3とpartnerの両方へ試験します。egressを単一gatewayに集約する前提の節約見積もりは、復旧目標を壊す可能性があります。
 
-### ロードバランサーとIPアドレス
+CloudFront distributionは、originへ届くpublic video preview request数を減らせます。request量、配信byte、cache hit、origin負荷、適用するCloudFront pricing planを分析します。Region間transferとprivate trafficのAZ越えには担当者を明確にします。まとめる前に、そのtransferが冗長性、latency、data移動のどの要件を支えるかを確認します。最新topologyを元の配信期限と新しいcost reportの両方で測定します。
 
-Elastic Load Balancingは時間料金に加えてトラフィック、接続数、ルール数に基づくキャパシティユニットで課金されます。ホストベースまたはパスベースのルールを使って1つのApplication Load Balancerの背後に多数の小規模アプリケーションを集約すると、アプリごとにロードバランサーを立てるより安価になる場合があります。パブリックIPv4アドレスも、アタッチ済みやアイドル状態のElastic IPを含めて時間単位の課金対象となるため、未使用のものは解放し、クライアントが対応している場合はIPv6を検討してください。
+:::exam-lens 課金されるhopと必要な障害境界を特定する
+VPCからの対象S3とDynamoDB trafficにはgateway endpointを使います。interface endpoint料金をNATやprivate connectivity要件と比較します。Regional NAT gatewayはroute設定を簡素化しますが、対応AZごとに時間が計上されます。全経路と可用性を確認してから総額の削減を報告します。
+:::
 
-### ネットワークコストの定期的な見直し
+## route変更後に請求を見直す
 
-ネットワーク料金はアプリケーションの変化とともに変動します。Cost Explorerで上位のデータ転送使用タイプを毎月確認する習慣をつけ、急激な増加を素早く検知できるようNATゲートウェイとデータ転送コストにAWS Budgetsのアラートを設定します。新しいサービスがAZ間、リージョン間、またはインターネットへ大量のデータを送り始めた際、そのアラートがコスト定着前の設計見直しを促します。
+deployment前にrender処理の比較可能な時間帯を2つ選びます。完了job、S3から取得したbyte、NAT byte、external APIへ送ったbyteを記録します。worker subnetの1つでrouteを変更し、同じworkloadを再実行します。roleが承認済みassetを読み、期待したoutputを書けることを確認します。job数が増えれば、jobあたりのroute費用が下がってもtransfer総額は上がる場合があります。
 
-## よくある落とし穴
-
-- **無料のゲートウェイエンドポイントではなく、NATゲートウェイ経由でS3やDynamoDBへ通信すること。**
-- **全AZで1台のNATゲートウェイを共有し**、AZ間課金と単一障害点を作ること。
-- **頻繁に通信するサービス間のAZ間転送を見落とすこと。**
-- **CloudFront経由ではなく、S3やEC2から直接大きなダウンロードを配信すること。**
-- **フローログを使わずに**トラフィックの発生源を特定しようとすること。
-
-## 試験のポイント
-
-- インターネット送信、AZ間、リージョン間、NAT処理といった主なネットワークコスト要因を把握します。
-- S3とDynamoDBにはゲートウェイエンドポイント、その他のサービスにはインターフェイスエンドポイントを使用します。
-- AZごとにNATゲートウェイを設計し、頻繁な通信はローカルに保ちます。
-- 適切な場面でCloudFrontとDirect Connectを使って転送料金を削減します。
-
-## まとめ
-
-- NATゲートウェイは処理GBごとに課金されるため、S3やDynamoDBのトラフィックを通さないようにします。
-- S3とDynamoDB向けのゲートウェイエンドポイントには追加料金がかかりません。
-- AZ間およびリージョン間転送は積み重なるため、ホットパスはローカルに保ちます。
-- CloudFrontは送信コストとオリジン負荷を削減します。
-- トラフィックの特定にはCost Explorerの使用タイプとフローログを活用します。
+2番目のAZからprivate endpointへ接続できるか確認します。障害訓練中は別subnetのworkerで同じread/writeを試します。失敗した場合は残りのworkloadを移す前にroute table associationとendpoint policyを調べます。変更後の時間料金とtrafficを確認し、実測需要で月額見込みを計算します。請求にNAT処理が残るなら、default routeを通るexternal APIまたはpackage repository向けflowを特定し、別に計上します。
+:::

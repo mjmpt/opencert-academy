@@ -1,123 +1,103 @@
 ---
 id: saa-l-1.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: pt-br
 title: "Funções, STS e acesso entre contas: controle de acesso baseado em funções"
-summary: "Use funções do IAM, o AWS STS, a troca de funções, IDs externos e políticas baseadas em recurso para dar acesso temporário e restrito dentro e entre contas."
+summary: "Configure a confiança de função entre contas, limite a sessão temporária resultante e verifique o acesso com uma função de teste autorizada."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html
+    title: "Delegate access across AWS accounts using IAM roles"
+    checked: 2026-12-23
+    expect: ["destination account", "originating account"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+    title: "Access to AWS accounts owned by third parties"
+    checked: 2026-12-23
+    expect: ["external id", "confused deputy"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+    title: "Grant a user permissions to pass a role to an AWS service"
+    checked: 2026-12-23
+    expect: ["iam:passrole", "iam:passedtoservice"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html
+    title: "AWS CLI reference: sts assume-role"
+    checked: 2026-12-23
+    expect: ["assumedroleuser", "role chaining", "durationseconds"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html
+    title: "AWS CLI reference: sts get-caller-identity"
+    checked: 2026-12-23
+    expect: ["account", "arn"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Um executor de relatórios precisa de acesso entre duas contas
+Uma empresa de mídia executa relatórios com uma função de carga de trabalho em uma conta de operações. Os relatórios mensais consolidados ficam em uma conta financeira separada. A equipe precisa que o executor leia os relatórios aprovados e mantenha dados brutos e uploads fora da concessão de acesso. A equipe de segurança também pergunta como distinguir a atividade do executor da atividade de um funcionário com uma função não relacionada na conta de operações.
+:::
 
-Um varejista mantém as cargas de trabalho de produção em uma conta da AWS e a equipe de análise de dados em outra. A equipe de análise precisa de acesso de leitura a um bucket S3 de produção e a uma tabela do DynamoDB, e um fornecedor terceirizado de monitoramento precisa de acesso somente leitura às métricas do CloudWatch. A configuração atual tem um usuário do IAM para cada analista em produção, com chaves compartilhadas em um canal de chat. A equipe de segurança quer que todo acesso seja temporário, auditável e removível em uma única etapa.
+## Defina separadamente a entrada na função e o acesso subsequente
 
-## O que você precisa saber
+Uma função do IAM tem uma política de confiança que define quem ou o que pode assumi-la. Suas políticas de permissões ajudam a determinar o que a sessão resultante pode fazer. As credenciais temporárias emitidas pelo AWS Security Token Service representam a sessão de função assumida. A aplicação subjacente deve usar um provedor de credenciais compatível para obter e renovar credenciais temporárias. Funcionários podem obter sessões temporárias de função por meio de federação de identidades. Cargas de trabalho recebem uma função apropriada do serviço que as executa, como um perfil de instância do EC2, uma função de tarefa do ECS ou uma função de execução do Lambda.
 
-### O que é uma função
+Para acesso entre contas por meio de uma função, a conta de origem autoriza o chamador a invocar `sts:AssumeRole` na função de destino pretendida. A política de confiança da função de destino permite que o principal de origem a assuma sujeito a quaisquer condições. Depois que a chamada é bem-sucedida, a AWS avalia as tentativas de acesso que usam a sessão da função de destino. A política de confiança não concede acesso a dados por si só. Revise as permissões da função, a política de recursos, os requisitos do serviço e os controles de conta aplicáveis.
 
-Uma função do IAM tem dois tipos de política. A **política de permissões** diz o que a função pode fazer. A **política de confiança** (uma política baseada em recurso na própria função) diz quem pode assumi-la. Uma função não tem senha nem chaves de acesso de longo prazo. Um principal que assume a função chama o AWS Security Token Service (STS), e o STS devolve credenciais temporárias: um ID de chave de acesso, uma chave de acesso secreta e um token de sessão, válidos por um tempo limitado. A duração padrão de uma sessão do `AssumeRole` é de uma hora, e a duração máxima da sessão da função pode ser configurada (até 12 horas).
+| Pergunta | Configuração a inspecionar | Observação do ensaio |
+|---|---|---|
+| O executor de operações pode iniciar uma sessão de função financeira? | Permissão de origem para assumir a função financeira específica e confiança de destino | A chamada retorna a identidade de sessão de função pretendida |
+| Essa sessão financeira pode ler o objeto do S3 aprovado? | Ação solicitada e escopo de recurso da função de destino, mais regras de recurso aplicáveis | O relatório de treinamento conhecido abre com sucesso |
+| A sessão pode ler um relatório de treinamento não aprovado ou fazer upload de um? | Restrições de privilégio mínimo e controles do lado do recurso | O serviço rejeita as solicitações fora do escopo |
+| Um funcionário fora do grupo de atores aprovado pode usar o mesmo caminho? | Configuração de origem e destino para a função real do funcionário | A tentativa de assumir a função é recusada |
 
-O principal que assume uma função pode ser um usuário ou uma função do IAM na mesma conta, um principal de outra conta, um serviço da AWS (por exemplo, o serviço Lambda ou o EC2) ou um provedor de identidade externo, por meio de federação.
+O STS retorna um token de sessão e uma expiração junto com as credenciais temporárias de acesso. As aplicações precisam de todos os itens exigidos e de um plano de renovação antes que expirem. Mantenha credenciais temporárias fora de logs de suporte e capturas de tela. Quando uma sessão de função já assume outra função, o encadeamento de funções na CLI e na API limita a próxima sessão a uma hora. Um trabalho que pode durar mais precisa de um mecanismo aprovado de renovação ou de outro caminho designado de credenciais.
 
-### Operações do STS que você deve reconhecer
+## Adapte o exemplo de função confiável do fornecedor
 
-| API | Usada para |
-|---|---|
-| `AssumeRole` | Um principal da sua conta ou de outra conta assume uma função. É a chamada comum para acesso entre contas. |
-| `AssumeRoleWithSAML` | Um usuário autenticado por um provedor de identidade SAML 2.0 assume uma função. |
-| `AssumeRoleWithWebIdentity` | Um usuário autenticado por um provedor de identidade web (por exemplo, OIDC) assume uma função. O Amazon Cognito encapsula isso para aplicativos móveis e web. |
-| `GetSessionToken` | Um usuário do IAM obtém credenciais temporárias, muitas vezes para comprovar o MFA. |
-| `GetFederationToken` | Um broker personalizado obtém credenciais para um usuário federado. |
-
-### Funções de serviço, perfis de instância e funções vinculadas a serviço
-
-Uma **função de serviço** é uma função que um serviço da AWS assume para agir na sua conta, por exemplo, uma função que o CloudFormation usa para criar recursos. Um **perfil de instância** é o contêiner que passa uma função para uma instância do EC2, de modo que a aplicação lê as credenciais no serviço de metadados da instância e nunca armazena chaves. As funções Lambda têm uma função de execução. As tarefas do ECS têm uma função de tarefa. Uma **função vinculada a serviço** é predefinida por um serviço, é criada para você, e você não pode alterar as permissões dela. Os pods do EKS podem obter funções para contas de serviço, então cada carga de trabalho tem as próprias permissões.
-
-### Acesso entre contas com funções
-
-Há duas maneiras de permitir que outra conta use um recurso.
-
-1. **Função na conta do recurso.** A conta de produção cria uma função cuja política de confiança indica a conta de análise (ou uma função específica dela). Os analistas assumem essa função, e a política de permissões limita o que eles podem ler. A política baseada em identidade deles na conta de análise também precisa permitir `sts:AssumeRole` sobre o ARN dessa função. Ao assumir a função, eles abrem mão das permissões originais durante a sessão e usam apenas as permissões da função.
-2. **Política baseada em recurso.** Alguns serviços permitem informar diretamente um principal de outra conta na política do recurso (política de bucket do S3, política de fila do SQS, política de chave do KMS, política de tópico do SNS, política de recurso do Lambda). O chamador mantém a própria identidade e as próprias permissões. Em uma requisição entre contas, os dois lados precisam permitir: a política do recurso na conta dona e uma política baseada em identidade na conta do chamador.
-
-As funções são adequadas quando uma pessoa ou uma ferramenta precisa de vários serviços na outra conta. As políticas baseadas em recurso são adequadas para um único recurso que muitas contas usam, ou para serviços em que o chamador deve manter a própria identidade, por exemplo, um bucket do S3 que recebe logs de várias contas.
-
-### Terceiros e o problema do delegado confuso
-
-Quando um fornecedor assume uma função na sua conta, existe um risco chamado **delegado confuso** (confused deputy): outro cliente do mesmo fornecedor poderia enganar o fornecedor para usar o ARN da função dele contra a sua conta. A defesa é o **ID externo** (external ID). Você gera um valor único, adiciona uma condição `sts:ExternalId` à política de confiança e entrega esse valor ao fornecedor. O fornecedor deve apresentá-lo ao assumir a função. No mesmo espírito, use as condições `aws:SourceArn` e `aws:SourceAccount` quando um serviço da AWS agir em seu nome.
-
-### Troca de funções no console
-
-Um usuário que entrou com uma conta pode trocar para uma função em outra conta. O console mostra a função ativa no banner, e o usuário pode voltar. O CloudTrail registra as chamadas `AssumeRole` com a identidade original, então você pode rastrear quem fez o quê. Definir um nome de sessão ou exigir `sts:SourceIdentity` ajuda a manter esse rastro claro.
-
-### Limitando quem pode assumir uma função
-
-As condições da política de confiança podem exigir MFA (`aws:MultiFactorAuthPresent`), limitar à sua organização (`aws:PrincipalOrgID`) e restringir a principais nomeados. Prefira nomear uma função ou uma organização, e evite confiar na raiz inteira de uma conta, a menos que você também controle o que os administradores dessa conta delegam.
-
-## Como funciona na prática
-
-Objetivo: os analistas da conta `222233334444` leem o bucket `orders-prod` da conta de produção `111122223333`.
-
-Política de confiança da função de produção `AnalyticsReadOnly`:
+O [tutorial de delegação entre contas da AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html) descreve um ator de origem que assume uma função em uma conta de destino para acessar o S3. Este exemplo confia em uma função de carga de trabalho nomeada da conta de origem. O ID da conta e o nome da função são marcadores de posição. A política de confiança pertence à função de destino. Uma política de permissões de destino separada deve permitir as leituras específicas de objetos aprovados.
 
 ```json
 {
   "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::222233334444:role/AnalystsFederated" },
-    "Action": "sts:AssumeRole",
-    "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
-  }]
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/ReportRunnerTraining"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
 }
 ```
 
-Política de permissões da mesma função:
+Peça à equipe proprietária da conta para conceder à função `ReportRunnerTraining` permissão de `sts:AssumeRole` para o ARN da função de destino pretendida. Vincule as permissões na conta de destino aos relatórios sintéticos e defina então a duração máxima de sessão da função de acordo com a tarefa. Evite confiança ampla para uma equipe quando a solicitação nomeia uma única função de automação. Para rastreabilidade, revise o evento de origem e a identidade de sessão de destino no CloudTrail. Use um nome de sessão consistente ou um esquema compatível de identidade de origem para ajudar os operadores a ligar a atividade à tarefa que a acionou.
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Action": ["s3:GetObject", "s3:ListBucket"],
-    "Resource": ["arn:aws:s3:::orders-prod", "arn:aws:s3:::orders-prod/*"]
-  }]
-}
-```
-
-Um analista então executa:
+Em um ambiente isolado autorizado com duas contas, use o [comando STS assume-role](https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html) com o perfil de origem. Este exemplo solicita uma sessão curta e exibe apenas seu identificador de função. É uma verificação de assunção, separada de um teste de ações em recursos. Se a função estiver configurada em um perfil de credenciais aprovado da AWS CLI, execute verificações de recursos com esse perfil em vez de exibir ou copiar manualmente credenciais temporárias.
 
 ```bash
-aws sts assume-role \
-  --role-arn arn:aws:iam::111122223333:role/AnalyticsReadOnly \
-  --role-session-name asmith-q3-report
+aws sts assume-role --profile operations-training \
+  --role-arn arn:aws:iam::444455556666:role/ApprovedReportReaderTraining \
+  --role-session-name reconciliation-test \
+  --duration-seconds 900 \
+  --query 'AssumedRoleUser.Arn' --output text
 ```
 
-A resposta contém credenciais temporárias que expiram. Para remover o acesso, exclua a relação de confiança ou a função. Não existe chave em lugar nenhum, então não há nada para procurar.
+Antes de testar recursos, execute `aws sts get-caller-identity` usando o perfil da função de destino e verifique a conta e o ARN da sessão de função. Em seguida, leia um objeto de treinamento aprovado e tente a leitura ou gravação fora do escopo usando o mesmo perfil. Uma assunção de função bem-sucedida por si só não comprova que a leitura do objeto está autorizada. Um problema de renovação de credenciais também pode interromper uma tarefa mesmo que as políticas estejam corretas. Inclua um teste após o fim da primeira sessão curta e confirme que a carga de trabalho segue o caminho de renovação esperado.
 
-Para o fornecedor de monitoramento, crie uma função com `CloudWatchReadOnlyAccess` e uma política de confiança que indique a conta do fornecedor, com uma condição `StringEquals` sobre `sts:ExternalId`. Envie o ID externo por um canal seguro e nunca o reutilize entre fornecedores.
+## Mantenha o acesso de terceiros e a passagem de função no escopo da tarefa
 
-## Armadilhas comuns
+Quando um serviço de terceiros assume funções de clientes em nome de vários clientes, use o design de external ID da AWS com um valor exclusivo para o relacionamento com o cliente. Configure a política de confiança para o principal esperado do provedor e o external ID. O valor identifica o relacionamento para a verificação de confiança. Trate a autenticação do IAM e as permissões limitadas da função como os controles que protegem os dados. Peça ao provedor um teste de treinamento bem-sucedido usando o ID atribuído e verifique a recusa quando o ID obrigatório estiver ausente no ambiente isolado. No desligamento, remova a entrada de confiança e revise quaisquer permissões independentes em recursos.
 
-- **Ter só metade da permissão entre contas.** Uma política de confiança da função sem um allow na conta do chamador (ou uma política de bucket sem um allow para o chamador) ainda falha. Verifique os dois lados.
-- **Chaves para terceiros.** Não crie usuários do IAM para fornecedores. Use uma função com ID externo.
-- **Sessões longas por padrão.** Mantenha as sessões curtas, a menos que um trabalho realmente precise de mais tempo, e lembre que sessões de funções encadeadas são limitadas a uma hora.
-- **Confiar com folga demais na conta root de outra conta.** Qualquer administrador dessa conta pode então delegar acesso. Nomeie uma função específica sempre que puder.
-- **Confundir confiança com permissões.** A política de confiança decide quem pode assumir. A política de permissões decide o que a sessão pode fazer.
-- **Copiar credenciais de instância à mão.** Use o perfil de instância. Nunca copie credenciais de uma função para um arquivo.
+Passar uma função para um serviço da AWS é uma operação diferente. Uma função de implantação pode precisar da permissão `iam:PassRole` para escolher a função de execução de uma função Lambda. Restrinja essa permissão aos ARNs de função aprovados e ao serviço da AWS de destino quando compatível. O serviço Lambda assume a função de execução conforme sua política de confiança. A pessoa que implanta a função não precisa das permissões de execução da função em sua própria sessão. Inclua o ARN da função de execução aprovada e o serviço receptor na revisão de implantação.
 
-## Foco do exame
+:::exam-lens Acompanhe o principal em cada transferência
+Verifique quem pode assumir a função, qual sessão a AWS cria e o que a sessão pode fazer. Para delegação a terceiros, verifique o external ID esperado do lado da confiança. Para implantações de serviços, identifique a função que quem implanta pode passar e o serviço que a usará.
+:::
 
-- Escolha funções com credenciais temporárias em vez de usuários do IAM para cargas de trabalho, acesso entre contas e terceiros.
-- Explique a política de confiança versus a política de permissões, e quando um ID externo é obrigatório.
-- Escolha entre uma função entre contas e uma política baseada em recurso.
-- Identifique a chamada do STS que corresponde a SAML, identidade web e acesso comum entre contas.
-- Projete um controle de acesso baseado em funções que possa ser auditado pelo CloudTrail.
+## Revise o chamador e o destino juntos
 
-## Resumo
+Durante o ensaio, o operador da conta de origem verifica a identidade ativa antes de tentar a troca de função. A equipe de destino possui a política de confiança e confirma o ARN do chamador. Registre o ARN retornado pela chamada de assunção de função e use em seguida um perfil de treinamento aprovado configurado para assumir a função em uma verificação de destino separada e somente leitura. Um ARN de função retornado prova que o caminho de confiança funcionou. A leitura do objeto prova a autorização subsequente da API da AWS para esse objeto. Revise os dois resultados de forma independente.
 
-- Uma função tem uma política de confiança (quem) e permissões (o quê). O STS emite credenciais temporárias.
-- O EC2 usa perfis de instância, o Lambda usa funções de execução, o ECS usa funções de tarefa.
-- O acesso entre contas funciona por meio de uma função que pode ser assumida ou de uma política baseada em recurso, e as duas contas precisam permitir.
-- Use um ID externo para terceiros, para evitar o problema do delegado confuso.
-- Condições na política de confiança (MFA, ID da organização, ARN de origem) restringem quem pode assumir uma função.
-- O acesso temporário pode ser removido em uma única etapa, e o CloudTrail registra cada assunção.
+Agende um segundo ensaio com uma função que o destino nunca aprovou. O resultado esperado é uma falha na assunção de função. Preserve a negação esperada junto com o teste bem-sucedido e a decisão de implantação. Se o fornecedor externo alternar para uma nova função da AWS, atualize as condições de confiança pelo processo de aprovação e repita ambos os testes. Quando o contrato terminar, remova a entrada de confiança e revise também quaisquer concessões permanentes de política de recursos ao fornecedor. Uma alteração apenas na confiança da função deixa outros caminhos de acesso aprovados para revisar.

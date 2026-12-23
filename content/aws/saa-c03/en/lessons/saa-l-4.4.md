@@ -28,6 +28,14 @@ sources:
     title: "AWS CLI reference: describe-vpc-endpoints"
     checked: 2026-12-23
     expect: ["vpcendpointtype", "routetableids"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["destinationprefixlistid", "natgatewayid", "state"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html
+    title: "Gateway endpoints for Amazon S3"
+    checked: 2026-12-23
+    expect: ["route tables", "prefix list", "gateway endpoint"]
   - url: https://aws.amazon.com/cloudfront/pricing/
     title: "Amazon CloudFront pricing"
     checked: 2026-12-23
@@ -64,28 +72,69 @@ Interface endpoints can avoid a NAT traversal for supported API traffic and can 
 
 ## Inspect the endpoint the render workers actually use
 
-The [AWS CLI endpoint example](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples) provides `describe-vpc-endpoints` to view endpoints in a VPC. This read-only form selects the existing sandbox endpoint by ID and projects its service, type, state and associated route tables. Substitute the endpoint ID and owning Region.
+The [AWS CLI endpoint example](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html#examples) provides `describe-vpc-endpoints` to view endpoints in a VPC. The [route table CLI reference](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html) documents `describe-route-tables` and the route destination, target, state and association fields. The [S3 gateway endpoint guide](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html) explains that endpoint route tables receive a service prefix-list route targeting the gateway endpoint. This read-only terminal exercise adapts those documented commands to the existing sandbox endpoint and two simulated render workers. The fixture IDs, table associations and output are illustrative, not live resources.
 
-```bash
-aws ec2 describe-vpc-endpoints --region eu-west-1 \
-  --vpc-endpoint-ids vpce-0123456789abcdef0 \
-  --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' \
-  --output json
-```
+The first milestone confirms `VpcEndpointType`, state and `RouteTableIds`. The second inspects the route tables actually associated with each worker subnet. The route projection keeps both `DestinationPrefixListId` and `DestinationCidrBlock`, along with `GatewayId`, `NatGatewayId` and `State`. That distinction shows the S3 service route and the default egress route in the same table.
 
-This simulated projection shows the regional S3 gateway endpoint associated with two route tables. Compare those IDs with the table actually used by every worker subnet, including any association to the VPC main route table.
-
-```json
+```oca-lab
 {
-  "Endpoint": "vpce-0123456789abcdef0",
-  "Service": "com.amazonaws.eu-west-1.s3",
-  "Type": "Gateway",
-  "State": "available",
-  "RouteTables": ["rtb-0123456789abcdef0", "rtb-0fedcba9876543210"]
+  "id": "saa-l-4-4-s3-route-path-audit",
+  "type": "terminal",
+  "title": "Trace a render worker route to S3",
+  "prompt": "Inspect the S3 gateway endpoint and the actual routes for both render subnets. Identify why one worker still sends traffic through NAT. All commands are read-only; resources and output are simulated.",
+  "promptText": "aws-readonly$",
+  "hostTitle": "AWS CLI v2 | VPC route audit",
+  "envBadge": "Read-only simulation | eu-west-1",
+  "welcome": "Simulated AWS CLI. IDs and responses are training fixtures, not live resources. Listed commands are read-only.",
+  "helpText": "Use Hint for the exact command in the current milestone. This lab simulates only describe-vpc-endpoints and describe-route-tables.",
+  "trademark": "Amazon VPC, Amazon S3, and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "commands": {
+    "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json": "{\n  \"Endpoint\": \"vpce-0123456789abcdef0\",\n  \"Service\": \"com.amazonaws.eu-west-1.s3\",\n  \"Type\": \"Gateway\",\n  \"State\": \"available\",\n  \"RouteTables\": [\n    \"rtb-0123456789abcdef0\",\n    \"rtb-0fedcba9876543210\"\n  ]\n}",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  },\n  {\n    \"RouteTable\": \"rtb-0abc1234def567890\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0bbb2222ccc333ddd\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]",
+    "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json": "[\n  {\n    \"RouteTable\": \"rtb-0123456789abcdef0\",\n    \"VPC\": \"vpc-0123456789abcdef0\",\n    \"Associations\": [\n      {\n        \"Subnet\": \"subnet-0aaa1111bbb222ccc\",\n        \"Main\": false\n      }\n    ],\n    \"Routes\": [\n      {\n        \"CIDR\": \"10.80.0.0/16\",\n        \"PrefixList\": null,\n        \"Gateway\": \"local\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": null,\n        \"PrefixList\": \"pl-63a5400a\",\n        \"Gateway\": \"vpce-0123456789abcdef0\",\n        \"NAT\": null,\n        \"State\": \"active\"\n      },\n      {\n        \"CIDR\": \"0.0.0.0/0\",\n        \"PrefixList\": null,\n        \"Gateway\": null,\n        \"NAT\": \"nat-0123456789abcdef0\",\n        \"State\": \"active\"\n      }\n    ]\n  }\n]"
+  },
+  "tasks": [
+    {
+      "id": "inspect-s3-gateway-endpoint",
+      "prompt": "Milestone 1: confirm the S3 endpoint type and state, and note its associated RouteTables. Does this prove both subnets use the endpoint?",
+      "hint": "aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints[0].{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds}' --output json",
+      "accept": [
+        "^aws ec2 describe-vpc-endpoints --region eu-west-1 --vpc-endpoint-ids vpce-0123456789abcdef0 --query 'VpcEndpoints\\[0\\]\\.\\{Endpoint:VpcEndpointId,Service:ServiceName,Type:VpcEndpointType,State:State,RouteTables:RouteTableIds\\}' --output json$"
+      ],
+      "success": "The endpoint is available and has type Gateway. RouteTables lists the tables associated with the endpoint; you still need to identify the route table actually associated with each worker subnet.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables",
+          "why": "First confirm the endpoint type and its associated RouteTables. Use describe-vpc-endpoints before inspecting each subnet."
+        }
+      ]
+    },
+    {
+      "id": "trace-worker-route-tables",
+      "prompt": "Milestone 2: compare the route tables associated with render-a and render-b. Find the active S3 prefix-list route and explain why render-b still egresses through NAT.",
+      "hint": "aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables[].{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations[].{Subnet:SubnetId,Main:Main},Routes:Routes[].{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State}}' --output json",
+      "accept": [
+        "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 rtb-0abc1234def567890 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$"
+      ],
+      "success": "render-a has an active S3 prefix-list route with GatewayId vpce-0123456789abcdef0. render-b is associated with a different route table: it has no such route, and its 0.0.0.0/0 destination uses the NAT gateway. Candidate next step: associate render-b's route table with the endpoint through an approved change, then repeat these read-only checks. Do not change resources in this lab.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-route-tables --region eu-west-1 --route-table-ids rtb-0123456789abcdef0 --query 'RouteTables\\[\\]\\.\\{RouteTable:RouteTableId,VPC:VpcId,Associations:Associations\\[\\]\\.\\{Subnet:SubnetId,Main:Main\\},Routes:Routes\\[\\]\\.\\{CIDR:DestinationCidrBlock,PrefixList:DestinationPrefixListId,Gateway:GatewayId,NAT:NatGatewayId,State:State\\}\\}' --output json$",
+          "why": "This is a valid result, but it covers only render-a's route table. It says nothing about render-b's subnet. Include both route table IDs and compare Associations.Subnet with each Routes destination."
+        },
+        {
+          "match": "^aws ec2 describe-vpc-endpoints",
+          "why": "The endpoint reports which route tables are associated with it, not which route table each worker uses. Now inspect both subnet route tables."
+        }
+      ]
+    }
+  ]
 }
 ```
 
-Endpoint availability does not prove that the correct bucket access works, or that every application uses the expected AWS Region and route. Run a read of a known object from a worker in every supported AZ. Confirm route table association, expected authorization and record the successful retrieval. Compare NAT processing bytes with the old design over an equivalent render workload. Look for unexplained residual NAT usage from other services or transfer destinations before reporting savings.
+In the simulated result, `render-a` is associated with a table that contains the active S3 prefix-list route to `vpce-0123456789abcdef0`. `render-b` uses a different explicit route table. Its only non-local route is `0.0.0.0/0` to a NAT gateway, so requests to the S3 public endpoint follow that default route. Endpoint state `available` does not install its route in every route table in the VPC. The endpoint command's `RouteTables` list must include the route table used by a worker for that worker to use the gateway endpoint.
+
+The fixture shows explicit subnet associations. If a subnet has no explicit association, it implicitly uses the VPC's main route table; `describe-route-tables` does not return that subnet ID for the implicit association. Check the `Main` association and inspect the main table before concluding that a route is missing. In a real change, the candidate correction is to associate the worker's route table with the S3 gateway endpoint, then verify the inserted prefix-list route and test an approved object read. This lab makes no changes. The endpoint route takes precedence for matching S3 traffic in the same Region; without it, the active default route sends that traffic to NAT. Record residual NAT usage separately for destinations that still require public egress.
 
 ## Keep the AZ recovery requirement in the cost model
 

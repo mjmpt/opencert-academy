@@ -1,103 +1,107 @@
 ---
 id: saa-l-1.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: pt-br
 title: "Criptografia de dados em repouso: AWS KMS, políticas de chave e criptografia de armazenamento"
-summary: "Escolha a criptografia e o gerenciamento de chaves certos para dados em repouso, incluindo tipos de chave do KMS, políticas de chave, concessões e criptografia no S3, EBS, RDS e DynamoDB."
+summary: "Escolha uma configuração de criptografia gerenciada pela AWS, verifique permissões de aplicação e chave e ensaie a recuperação de dados."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-23
+    expect: ["key policy", "iam policies", "grants"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["key material", "logical resource"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring S3 default encryption"
+    checked: 2026-12-23
+    expect: ["existing objects", "sse-kms"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    title: "Using server-side encryption with AWS KMS keys in Amazon S3"
+    checked: 2026-12-23
+    expect: ["kms:generatedatakey", "kms:decrypt", "same region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html
+    title: "AWS CLI reference: get-bucket-encryption"
+    checked: 2026-12-23
+    expect: ["bucketkeyenabled", "kmsmasterkeyid"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    title: "Amazon EBS encryption"
+    checked: 2026-12-23
+    expect: ["snapshot", "aws kms"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+    title: "Encrypting Amazon RDS resources"
+    checked: 2026-12-23
+    expect: ["snapshot", "kms key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief A equipe vê o bucket, mas não consegue abrir um relatório de treinamento
+Uma equipe financeira altera a criptografia padrão dos novos relatórios para uma chave KMS gerenciada pelo cliente aprovada. Sua tarefa de conciliação somente leitura ainda consegue listar nomes de objetos, mas recebe erro de acesso ao abrir os novos relatórios. Os objetos da semana anterior continuam abrindo. O ticket exige evidência da criptografia usada por objetos novos e antigos, permissões da tarefa e capacidade de restaurar uma cópia na conta de recuperação.
+:::
 
-Uma empresa de pagamentos armazena registros relacionados a cartões no S3, em volumes EBS, em bancos RDS e em tabelas do DynamoDB. Um auditor faz três perguntas: quem pode usar as chaves de criptografia, a empresa consegue provar que uma chave foi usada somente por uma aplicação aprovada, e a empresa consegue desabilitar, sob demanda, o acesso a todos os dados de um cliente? A configuração atual depende de chaves de criptografia padrão que ninguém gerencia.
+## Defina o que a equipe precisa controlar
 
-## O que você precisa saber
+Com criptografia do lado do servidor, o serviço de armazenamento da AWS criptografa e descriptografa dados como parte de suas operações normais. O Amazon S3 criptografa novos uploads por padrão usando criptografia do lado do servidor com chaves gerenciadas pelo S3, salvo se outra configuração compatível se aplicar. Se o requisito pedir controle sobre quem pode usar uma chave KMS específica e qual uso é registrado, considere SSE-KMS com uma chave gerenciada pelo cliente. Se a aplicação precisar criptografar antes do envio, trata-se de um projeto diferente do lado do cliente e a aplicação assume o gerenciamento e a recuperação das chaves. Escolha a configuração compatível conforme a política e o fluxo operacional.
 
-### Por que criptografar em repouso e onde ficam as chaves
+Uma política de chave KMS é um controle principal sobre quem pode administrar e usar uma chave KMS. Políticas do IAM podem fornecer acesso quando a política de chave habilita seu uso. Serviços da AWS podem usar grants do KMS para operações compatíveis. Defina responsabilidades distintas para administradores de chaves, administradores de armazenamento e a identidade da aplicação. Um leitor precisa apenas dos recursos e ações exigidos pelo seu fluxo, sem controle amplo sobre o ciclo de vida da chave. Registre o ARN de chave aprovado, a Região e qual conta ou função de recuperação deve conseguir usá-la.
 
-A criptografia em repouso protege os dados armazenados caso a mídia ou os backups sejam expostos. A questão de projeto é quem controla a chave. O AWS KMS é o serviço gerenciado para criar e controlar chaves. Chaves do KMS nunca saem do KMS sem criptografia. Os serviços chamam o KMS para criptografar pequenas chaves de dados, e os dados em si são criptografados com essas chaves de dados. Esse padrão é a **criptografia de envelope** (envelope encryption): uma chave de dados criptografa os dados, e uma chave do KMS criptografa a chave de dados. A chave de dados criptografada fica armazenada ao lado dos dados.
+| Operação de armazenamento | Configuração a verificar | Evidência |
+|---|---|---|
+| Receber novos relatórios no S3 com SSE-KMS | Padrão do bucket e eventuais ajustes de criptografia da solicitação | Metadados reais de criptografia de um novo upload sintético |
+| Ler um objeto SSE-KMS | Acesso ao objeto no S3 e permissão de descriptografia KMS para a chave usada | Um cliente autorizado abre o objeto com sucesso |
+| Criar snapshot EBS criptografado e recuperar volume | Ajustes de chave de volume e snapshot, permissões previstas de recuperação | Um volume de teste restaurado e montado no ambiente aprovado |
+| Recuperar backup RDS criptografado | Criptografia do snapshot e fluxo compatível de conta e Região de destino | Um banco de dados restaurado e validado com registro sintético |
 
-### Tipos de chave do KMS
+## Investigue separadamente a permissão de armazenamento e a de chave
 
-| Tipo | Quem gerencia | Rotação | Custo e controle |
-|---|---|---|---|
-| Chave de propriedade da AWS | A AWS, compartilhada entre contas, invisível para você | A AWS decide | Sem cobrança, sem controle nem auditoria |
-| Chave gerenciada pela AWS (`aws/s3`, `aws/ebs` e assim por diante) | A AWS a cria na sua conta | Rotacionada automaticamente todo ano | Visível, mas você não pode editar a política |
-| Chave gerenciada pelo cliente | Você | Rotação automática opcional (padrão de um ano, configurável) ou manual | Cobrança mensal e por requisição, controle total da política |
+Listar e recuperar objetos do S3 são ações distintas. Uma identidade pode listar nomes e ainda assim falhar ao ler o objeto. Para um objeto SSE-KMS, verifique o ARN exato do objeto e o ARN de sua chave. Um download precisa de permissão para recuperar o objeto e usar `kms:Decrypt` em sua chave. Uploads com SSE-KMS exigem `kms:GenerateDataKey`. Um upload multiparte SSE-KMS exige tanto os requisitos documentados de chave de dados quanto de descriptografia. Inspecione qual principal emite a solicitação e verifique suas políticas e a política de chave KMS. Comece com as permissões restritas exigidas pelo fluxo real.
 
-As chaves são **simétricas** (AES-256-GCM, o padrão e o que a maioria dos serviços usa) ou **assimétricas** (RSA ou ECC, para assinatura ou para criptografia fora da AWS). O material da chave pode ser gerado pelo KMS, importado (material próprio) ou mantido em um armazenamento de chaves personalizado apoiado pelo CloudHSM. As chaves multirregionais compartilham o mesmo ID de chave e o mesmo material em várias Regiões, para replicação entre Regiões e recuperação de desastres.
+O Amazon S3 usa a chave KMS na Região do bucket. Uma configuração que define uma chave padrão não altera a chave já usada para criptografar objetos antigos. Se a equipe copiou ou recriptografou apenas um subconjunto, dois documentos no mesmo bucket podem ter metadados de chave ou criptografia diferentes. Compare um objeto conhecido anterior à mudança com um novo upload sintético. Se a equipe de recuperação também precisar de objetos antigos, inclua suas configurações de criptografia e chaves na revisão de acesso.
 
-### Políticas de chave, concessões e IAM
+## Inspecione as configurações de criptografia com o exemplo do fornecedor
 
-Toda chave do KMS tem uma **política de chave**, que é o principal controle de acesso. Uma política de chave que permite o principal root da conta também habilita as políticas do IAM a conceder acesso à chave. Sem essa instrução, as políticas do IAM sozinhas não fazem nada para aquela chave. Portanto, o acesso é a combinação da política de chave, das políticas do IAM e das **concessões** (grants), que são permissões temporárias e programáticas que serviços como EBS e RDS criam quando usam uma chave em seu nome. Separe as funções na política de chave: os administradores da chave (criar, rotacionar, desabilitar) não são necessariamente os usuários da chave (criptografar, descriptografar, gerar chave de dados). Use condições como `kms:ViaService` para permitir que uma chave seja usada somente por meio do S3 ou do EBS, e `kms:EncryptionContext` para vincular o uso a um contexto. Para uso entre contas, a política de chave precisa permitir a outra conta, e a outra conta precisa conceder acesso aos seus principais no IAM.
-
-Desabilitar uma chave, ou agendar a exclusão dela (período de espera de 7 a 30 dias), torna ilegíveis todos os dados criptografados com ela. Essa é a resposta de "destruição criptográfica" (crypto-shredding) para a terceira pergunta do auditor, e também um risco se for feita por engano.
-
-### Criptografia nos principais serviços de armazenamento
-
-- **Amazon S3**: todos os objetos novos são criptografados em repouso por padrão com **SSE-S3** (chaves gerenciadas pelo S3, AES-256). Alternativas: **SSE-KMS** (chave do KMS, com auditoria no CloudTrail e controle por chave), **DSSE-KMS** (duas camadas), **SSE-C** (chave fornecida pelo cliente em cada requisição) e criptografia do lado do cliente. As Bucket Keys reduzem o custo de requisições ao KMS no SSE-KMS.
-- **Amazon EBS**: a criptografia usa o KMS e protege o volume, os snapshots dele, os dados que trafegam entre o volume e a instância e os volumes criados a partir de snapshots. Você pode ativar a criptografia padrão no nível da conta, por Região. A criptografia não tem efeito perceptível no desempenho dos tipos de instância atuais. Um snapshot sem criptografia pode ser copiado para um snapshot criptografado.
-- **Amazon RDS e Aurora**: a criptografia é escolhida na criação. Backups, snapshots, réplicas de leitura e logs de uma instância criptografada também são criptografados. Para criptografar um banco existente que não está criptografado, você copia um snapshot com criptografia ativada e o restaura.
-- **Amazon DynamoDB**: sempre criptografado em repouso. Você escolhe uma chave de propriedade da AWS (padrão), uma chave gerenciada pela AWS ou uma chave gerenciada pelo cliente.
-- **Amazon EFS e FSx**: criptografia em repouso definida na criação do sistema de arquivos, com chaves do KMS.
-- **CloudTrail, CloudWatch Logs, Secrets Manager, SQS, SNS e variáveis de ambiente do Lambda** são compatíveis com o KMS.
-
-### Outros serviços de chave
-
-O **AWS CloudHSM** oferece módulos de segurança de hardware dedicados e de locatário único dentro da sua VPC, que você controla. Escolha-o quando uma regulamentação exigir custódia exclusiva das chaves. O **AWS Encryption SDK** oferece criptografia de envelope do lado do cliente. As **cotas do KMS** importam em grande escala: taxas altas de requisições contra uma única chave podem sofrer limitação (throttling), mais um motivo para usar Bucket Keys do S3 ou cache de chaves de dados.
-
-## Como funciona na prática
-
-Corrigindo a empresa de pagamentos:
-
-1. Crie uma chave gerenciada pelo cliente `payments-data` por ambiente, com uma política que separe administradores e usuários, e ative a rotação automática.
-2. Use SSE-KMS no bucket do S3 e defina a criptografia padrão para essa chave. Adicione uma política de bucket que negue `PutObject` sem o cabeçalho de criptografia correto.
-3. Ative a criptografia padrão do EBS em cada Região e defina a chave padrão.
-4. Crie novos bancos RDS criptografados restaurando cópias criptografadas de snapshots.
-5. Crie as tabelas do DynamoDB com a chave gerenciada pelo cliente.
-6. Revise no CloudTrail os eventos `Decrypt` e `GenerateDataKey` por função de aplicação.
-
-Instruções de política de chave para separação de funções:
-
-```json
-{
-  "Sid": "AllowUseOfKeyViaS3AndEBS",
-  "Effect": "Allow",
-  "Principal": { "AWS": "arn:aws:iam::111122223333:role/payments-app" },
-  "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
-  "Resource": "*",
-  "Condition": { "StringEquals": { "kms:ViaService": ["s3.eu-west-1.amazonaws.com", "ec2.eu-west-1.amazonaws.com"] } }
-}
-```
-
-Criptografando um snapshot EBS existente pela CLI:
+O [exemplo get-bucket-encryption da AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html#examples) lê a configuração de criptografia do lado do servidor de um bucket. Esta adaptação restringe a saída às configurações de criptografia e ao sinalizador de chave do bucket. Substitua o bucket e a Região ilustrativos pelos valores do seu ambiente isolado. O chamador de teste precisa de permissão para ler a configuração de criptografia.
 
 ```bash
-aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id snap-0123456789abcdef0 \
-  --encrypted --kms-key-id alias/payments-data
+aws s3api get-bucket-encryption --region eu-west-1 \
+  --bucket finance-reports-training \
+  --query 'ServerSideEncryptionConfiguration.Rules[].{Algorithm:ApplyServerSideEncryptionByDefault.SSEAlgorithm,Key:ApplyServerSideEncryptionByDefault.KMSMasterKeyID,BucketKey:BucketKeyEnabled}' \
+  --output json
 ```
 
-## Armadilhas comuns
+A saída simulada abaixo projeta um padrão de bucket SSE-KMS. O ARN identifica uma chave KMS ilustrativa, sem material secreto de chave. Os metadados de objeto do S3 são uma verificação distinta. Para um objeto de teste, use a operação autorizada de metadados de objeto do S3 ou a visualização Propriedades para verificar a criptografia e a chave usadas por aquele objeto armazenado.
 
-- **Supor que um allow do IAM basta para o KMS.** A política de chave também precisa permitir o acesso, diretamente ou habilitando as políticas do IAM.
-- **Usar chaves gerenciadas pela AWS quando a auditoria exige controle.** Você não pode editar a política delas nem desabilitá-las.
-- **Tentar criptografar uma instância RDS existente no local.** Use uma cópia de snapshot.
-- **Excluir uma chave para economizar.** Todos os dados sob ela ficam irrecuperáveis depois do período de espera.
-- **Compartilhar um snapshot criptografado com uma chave gerenciada pela AWS.** Outras contas não podem usar essa chave. Use uma chave gerenciada pelo cliente.
-- **Ignorar os custos e limites de requisições do KMS.** Bucket Keys e cache reduzem os dois.
+```json
+[
+  {
+    "Algorithm": "aws:kms",
+    "Key": "arn:aws:kms:eu-west-1:111122223333:key/11111111-2222-4333-8444-555555555555",
+    "BucketKey": true
+  }
+]
+```
 
-## Foco do exame
+Quando um processo de transferência precisar recriptografar dados existentes, use um fluxo compatível de cópia ou recriptografia e avalie versões do objeto, tamanho, metadados e retenção antes da mudança. Verifique a nova versão e preserve qualquer versão exigida pela política de recuperação ou retenção. Repita o teste com objetos sintéticos e a função leitora pretendida. Separe a validação de quem pode ler os dados de teste da validação da configuração de criptografia.
 
-- Escolha o tipo de chave que corresponde aos requisitos de controle, auditoria e custo.
-- Escreva ou leia uma política de chave, e explique política de chave versus política do IAM versus concessões.
-- Selecione as opções de criptografia por serviço, incluindo as variantes SSE do S3, a criptografia padrão do EBS e a criptografia de snapshots do RDS.
-- Reconheça o CloudHSM para hardware dedicado e as chaves multirregionais para projetos entre Regiões.
-- Use a desabilitação ou a exclusão de chaves para cortar o acesso aos dados.
+## Comprove os caminhos de recuperação e rotação
 
-## Resumo
+A rotação de chaves altera o material de chave de uma chave KMS compatível mantendo a chave lógica. O AWS KMS mantém o material necessário para descriptografar dados criptografados com versões anteriores dessa chave. Alterar um alias para outra chave é uma operação diferente. Objetos antigos já associados à chave anterior continuam precisando dela. Registre quais IDs de chave ainda são exigidos por objetos ou snapshots retidos antes de qualquer remoção ou mudança de política. Se uma chave antiga deixar de poder ser usada, um backup pode existir sem que a função de recuperação aprovada consiga lê-lo.
 
-- O KMS usa criptografia de envelope. As chaves nunca saem do KMS em texto puro.
-- Chaves gerenciadas pelo cliente oferecem controle, configurações de rotação, políticas e auditoria pelo CloudTrail.
-- A política de chave é o principal controle. Políticas do IAM e concessões acrescentam a ela.
-- O S3 criptografa objetos novos por padrão. EBS, RDS, EFS e DynamoDB são compatíveis com chaves do KMS.
-- Bancos e volumes existentes sem criptografia são criptografados copiando snapshots.
-- O CloudHSM oferece módulos dedicados quando a regulamentação exige.
+Para restauração entre contas, verifique se o serviço de armazenamento exige que o snapshot ou objeto de origem seja compartilhado, copiado ou recriptografado com uma chave de destino e o que o receptor precisa em ambas as chaves. Siga o procedimento do fornecedor para o serviço e tipo de chave específicos. A equipe de recuperação deve provar o acesso restaurando uma amostra sintética isolada com sua própria sessão curta prevista. Confirme que ela consegue montar um volume de teste ou consultar a linha esperada enquanto outra função permanece fora da concessão. Registre tempo limite da aplicação e carimbos de data e hora da recuperação junto com o resultado.
+
+:::exam-lens Acompanhe os dados exigidos pelas políticas de armazenamento e de chave
+Verifique qual chave se aplica a cada objeto armazenado, quem pode usá-la e qual procedimento de recuperação compatível se aplica. Padrões do bucket regem novas operações conforme as regras documentadas. A rotação e a troca da chave selecionada têm efeitos distintos sobre texto cifrado existente.
+:::
+
+## Verifique a criptografia na cópia de destino
+
+No ensaio de recuperação, escolha um objeto de treinamento criptografado sob a chave principal e acompanhe-o até o bucket de destino. Registre a função de recuperação aprovada, o ARN de chave esperado e a versão do objeto. Um ajuste no nível do bucket prova como novos uploads aceitos serão criptografados por padrão. Inspecione os metadados do objeto selecionado separadamente para determinar como aquela versão foi criptografada. Depois leia-o com a função destinada à recuperação.
+
+Teste uma segunda função que não tenha acesso aos dados. Uma leitura bem-sucedida por um administrador de implantação não prova que a função de recuperação possui todas as permissões necessárias. Uma leitura negada a uma função não relacionada apoia a separação de funções. Salve esses resultados com o ambiente e o horário do teste para comparar a próxima mudança de política de chave ou bucket com a mesma evidência de recuperação.

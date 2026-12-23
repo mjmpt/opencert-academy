@@ -1,77 +1,81 @@
 ---
 id: saa-l-2.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hans
-title: "无服务器架构：Lambda、Fargate、API Gateway 与 Step Functions"
-summary: "判断何时使用无服务器计算，并使用 Lambda、API Gateway 和 Step Functions 设计 API 和工作流。"
+title: "无服务器架构: Lambda、Fargate、API Gateway 与 Step Functions"
+summary: "将请求处理与异步媒体处理分开，并在 Step Functions 工作流中验证重试行为。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+    title: "Understanding Lambda function scaling"
+    checked: 2026-12-23
+    expect: ["reserved concurrency", "provisioned concurrency"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 上传速度超过了工作进程的处理能力
+一个小型媒体团队接受照片上传。一次活动后，后端在生成缩略图和扫描图像时发生超时。团队希望用户能看到持久化的上传记录及待处理状态，并在处理完成后查看结果。系统必须能够处理重复请求并检查失败作业，而无需维护 Web 服务器集群。
+:::
 
-一家初创公司正在构建照片共享后端。流量起伏剧烈：夜间几乎没有流量，而在发送营销邮件后会出现大规模突发流量。四人团队没有专职运维人员。上传的照片必须经过调整大小、扫描和建立索引，而新用户注册流程包含多个可能失败且必须重试的步骤。他们希望无需给服务器打补丁、成本随使用量变化，并构建一个无需容量规划即可扩展的架构。
+## 决定浏览器何时可以离开
 
-## 核心知识
+用户请求上传权限，使用返回的预签名 URL 将对象发送到 S3，然后向 API 查询处理状态。使用稳定的上传 ID 持久存储状态。服务可以确认存储完成，同时显示处理仍在进行中。工作进程可以消费上传通知或队列中的作业，并使用该 ID 避免创建多条公开记录。在超时后启动另一个作业之前，工作进程可以先检查哪些步骤已被记录。
 
-### 无服务器的含义
+对于包含 JWT 授权方和 Lambda 集成的简单状态 API，请使用 Amazon API Gateway HTTP API。如果需求包括带 API 密钥的 API Gateway 使用计划、托管 API 缓存或仅 REST API 提供的功能，请选择 REST API。API 密钥用于在使用计划中识别客户端，而授权方控制访问权限。如果应用需要双向连接以推送实时进度更新，请使用 WebSocket API。如果不需要持久连接，轮询状态端点是另一种选择。
 
-无服务器服务意味着您无需预置或修补服务器，它能够随需求自动扩展，内置高可用性，并按实际使用量而非闲置容量收费。AWS 上的主要无服务器构建块包括 Lambda（计算）、Fargate（容器）、API Gateway（API）、Step Functions（工作流）、DynamoDB、S3、SQS、SNS、EventBridge 和 Aurora Serverless。
+规划客户端在何处感知背压。API Gateway 可以对传入请求限流。收到 HTTP 429 的调用方可以等待并有限重试。队列提供了一个单独位置来保存已接受的工作，直到工作进程就绪。让团队随时可见队列等待时长与失败指标。上传 API 的成功响应并不能证明队列中的扫描已经取得进展。
 
-### AWS Lambda
+## 为突发与长时运行工作设定边界
 
-Lambda 以函数形式响应事件并运行您的代码。核心特性如下：
-
-- **触发器**：S3 事件、API Gateway、SQS、SNS、EventBridge、DynamoDB Streams、Kinesis 等。
-- **配置**：内存从 128 MB 到 10,240 MB。CPU 按内存比例分配，因此对于受 CPU 限制的函数，分配更多内存通常运行更快，有时甚至更便宜。按需 Lambda Event Functions 每次调用最多运行 30 分钟。在 Lambda Managed Instances 上，符合条件的异步调用和事件源映射调用最多运行 90 分钟。`/tmp` 中的临时存储空间最大为 10,240 MB。
-- **并发**：每个同时处理的请求都需要一个执行环境。账户具有默认的区域级并发配额（每个区域 1,000，可申请提高）。**预留并发**可保证并限制某个函数的并发份额。**预置并发**可保持环境处于已初始化状态，从而消除冷启动延迟。
-- **冷启动**：新环境中的第一个请求会产生初始化延迟。可通过缩小代码包体积、使用更轻量的运行时、启用预置并发或在支持的运行时上使用 SnapStart 来减少延迟。
-- **调用类型**：同步调用（API Gateway 会等待响应）、异步调用（S3 和 SNS，带有重试机制以及 DLQ 或失败目标）以及事件源映射（Lambda 轮询 SQS、Kinesis、DynamoDB Streams）。
-- **VPC 访问**：函数可以附加到私有子网以访问 RDS 数据库。请使用 RDS Proxy 以避免耗尽数据库连接。
-- **层与容器镜像**用于打包依赖项。Lambda 函数是无状态的，因此状态应存储在 DynamoDB、S3 或 ElastiCache 中。
-
-Lambda 适合简短、事件驱动、具有突发性的工作负载。对于需要连续运行较长时间的作业，请比较调用模式的时限与 Fargate 任务所需的运行时间。
-
-### AWS Fargate
-
-Fargate 是面向 ECS 和 EKS 容器的无服务器计算引擎。您只需为每个任务或 Pod 定义 CPU 和内存，AWS 就会运行它，无需您管理 EC2 实例。它适合长时间运行的服务、超出 Lambda 限制的任务以及已经使用容器的团队。
-
-### Amazon API Gateway
-
-API Gateway 可以任意规模创建、发布和保护 API。
-
-| 类型 | 用途 |
-|---|---|
-| REST API | 完整功能集：API 密钥、使用计划、请求验证、缓存、WAF、资源策略、私有 API |
-| HTTP API | 成本和延迟更低、支持 JWT 授权方、功能较精简 |
-| WebSocket API | 双向通信、聊天和实时仪表板 |
-
-它可以通过 VPC 链路与 Lambda、HTTP 后端、其他 AWS 服务以及 VPC 资源集成。需要了解的功能包括：节流（默认账户级限制，支持按阶段和按方法覆盖）、REST API 的响应**缓存**、阶段与金丝雀发布、授权方（IAM、Cognito、Lambda）以及请求和响应转换。触发节流时，API Gateway 会返回 HTTP 429。
-
-### AWS Step Functions
-
-Step Functions 将工作流编排为使用 Amazon States Language 定义的**状态机**。状态类型包括 Task、Choice、Parallel、Map、Wait、Pass、Succeed 和 Fail。内置的重试与捕获、错误处理以及可视化执行历史记录，消除了编写自定义协调代码的需要。存在两种工作流类型：
-
-| 类型 | 持续时间 | 典型用途 |
+| 工作 | AWS 选项 | 设计边界 |
 |---|---|---|
-| Standard | 最长一年，精确一次工作流执行 | 长时间运行的业务流程、人工审批 |
-| Express | 最长五分钟，至少一次，极高并发速率 | 流式数据处理、IoT、高容量事件处理 |
+| 在数秒内调整缩略图大小 | Lambda | 根据实测工作量选择内存、超时和并发 |
+| 转码可能耗时 100 分钟的批次 | 搭配 ECS 的 Fargate 任务 | 规划 CPU 与内存并观察任务完成情况 |
+| 等待多个步骤并记录失败 | Step Functions | 选择工作流类型并定义任务重试与捕获行为 |
+| 下游服务饱和时暂存作业 | SQS | 跟踪积压情况并使工作进程可安全重复执行 |
 
-Step Functions 可直接与超过 200 种 AWS 服务集成，因此许多步骤完全不需要 Lambda 代码。请使用它来代替互相直接调用的 Lambda 函数链，后者会造成耦合且隐藏故障。
+按需 Lambda Event Function 调用最长可运行 30 分钟。Lambda Managed Instances 也支持同步调用最长 30 分钟，以及符合条件的异步与事件源映射调用最长 90 分钟。Amazon MQ 与 Amazon DocumentDB 事件源映射是 90 分钟限制的例外。对于按需函数，配置的内存同时决定 CPU 分配。请先在培训环境中测试更大内存设置，然后对比相同输入集合的执行时长和计算成本后再作决定。临时存储可在处理期间保存中间文件。将最终记录和派生对象持久写入存储，以免执行环境替换时丢失应用状态。
 
-### 其他托管构建块
+Lambda 预留并发（reserved concurrency）既为函数保留账户并发额度的一部分，也限制该函数的最大并发执行数。在测量出合适的并发水平后，可用它保护数据库或其他依赖。预置并发（provisioned concurrency）会提前初始化执行环境以满足可预测的启动需求，并产生容量费用。如果 API 需要快速返回照片状态而缩略图任务呈突发到达，可将其拆分为具有不同并发设置的独立函数。配置预留前请确认账户与区域配额。
 
-AWS Transfer Family 提供由 S3 或 EFS 支撑的托管 SFTP、FTPS 和 FTP 端点，使传统合作伙伴集成无需服务器。Amazon Cognito 处理用户登录。AWS AppSync 提供托管 GraphQL。选择**专用托管服务**可以减少运维工作：使用 DynamoDB 而不是自建键值存储，使用 SQS 而不是自行运行消息代理。
+Fargate 为 Amazon ECS 等服务中的容器提供算力。团队提供镜像和任务需求（如 CPU 与内存），AWS 负责运维底层算力。连续运行 100 分钟的转码作业可作为 ECS 任务运行，因为它超过了上述单个 Event Function 的最长调用时长。将应用日志与作业状态保存在容器之外。明确调用方如何获知 Fargate 任务已停止、中间结果如何写入，以及哪些失败作业允许重试。
 
-## 实践运作方式
+## 调整厂商的有界重试示例
 
-照片处理管道：
-
-1. 移动应用使用预签名 URL 将照片上传到 S3。
-2. S3 事件调用一个 Lambda 函数来创建缩略图（经测试后将内存设置为 1,024 MB）。
-3. 运行一个 Step Functions Standard 工作流：使用 Amazon Rekognition 扫描图像，使用 Choice 状态根据结果分支，将元数据写入 DynamoDB，并通过 SNS 通知用户。每个任务都配置了带指数退避的重试，以及路由到故障处理器的 Catch。
-4. API Gateway（带 Cognito JWT 授权方的 HTTP API）通过一个读取 DynamoDB 的 Lambda 函数公开照片列表。
-5. 为缩略图函数设置 200 的预留并发，以保护数据库和其他函数免受流量洪峰冲击。
-
-带重试机制的状态机片段如下：
+AWS Step Functions 指南包含一个 [带 MaxDelaySeconds 的 Retry 示例](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) 和一个 [优化的 Lambda 调用示例](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html)。将这些模式组合到一个 JSONPath 示例工作流中。示例函数名与上传工作流仅作演示。请在部署前为真实工作流授予调用其特定 Lambda 函数的权限，并核实函数的响应契约。
 
 ```json
 {
@@ -80,45 +84,56 @@ AWS Transfer Family 提供由 S3 或 EFS 支撑的托管 SFTP、FTPS 和 FTP 端
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-通过 CLI 设置内存和超时时间：
+如果 Lambda 每次都对调用限流，则重试前的等待时间依次为 2 秒、4 秒和 5 秒。重试预算为初次调用之后的额外 3 次尝试。重试耗尽后，Catch 块会将错误输出保存到对象形输入的 `scanError` 字段，并将控制转移到 `ProcessingFailed`。函数成功响应会结束此示例。在完整系统中，应将成功结果连接到决定如何处理扫描结果并设置相应状态的步骤。永远无法通过校验的损坏图像与临时限流不同。对永久性失败增加重试只会消耗时间而无法恢复作业。
+
+若要在不创建状态机的情况下检查定义，请将 JSON 保存为 `photo-scan.asl.json`，并使用 [文档化的验证命令](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html)。请在沙盒中使用已配置的 AWS CLI v2 凭证及其区域。
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## 常见误区
+检查结果和诊断消息。`OK` 结果仍可能包含警告。语法验证成功不会测试执行角色、真实函数或其响应。在隔离练习中测试成功结果和受控临时失败。确认同一上传的重复事件不会发布多条记录。在每个步骤中沿用同一上传 ID，以便重试能识别已完成的操作。
 
-- **将 Lambda 用于运行一小时的作业。** 分配长时作业之前，请检查所选调用模式的时限。如果作业需要超出该时限的运行时间，可以考虑 Fargate 或 Batch。
-- **放任 Lambda 扩展并直接冲击数据库。** 数千个并发连接会压垮 RDS。请使用 RDS Proxy 或预留并发。
-- **在函数中存储状态。** 执行环境会被随意重用或销毁。请使用 DynamoDB 或 S3。
-- **使用直接调用串联函数。** 请改用 Step Functions 或队列。
-- **将 API 密钥当作身份验证。** 请使用授权方。
-- **忽视关键延迟路径上的冷启动。** 请使用预置并发或更换计算模型。
+使用已知培训对象并记录 API 接受上传的时间、首个工作流任务启动的时间以及应用显示最终状态的时间。在故障练习中保留输入上传 ID、错误名称和尝试时间。这能让运维人员将队列积压缓慢与工作流启动后的重试延迟区分开来。如果运维人员重放作业，请复用其 ID 并确保能识别已完成的缩略图或元数据记录。例如，缩略图可以使用基于输入对象版本和所选尺寸的键。请核实当用户上传了替换图片时，重试不会覆盖较新的输出。
 
-## 考试重点
+该示例在任务级捕获可处理的错误。在将 `States.ALL` 用作通用回退之前，请查看文档化的错误匹配规则。为未写入最终应用状态即终止的执行设置告警。
 
-- 判断何时适合无服务器架构，何时更适合容器或实例。
-- 合理配置 Lambda 的内存、超时和并发，并熟知其限制。
-- 选择 API Gateway 类型和授权方式。
-- 选择 Step Functions 进行编排，并区分 Standard 与 Express。
-- 使用 Transfer Family 和其他托管服务替代自建服务器。
+## 围绕业务流程选择工作流类型
 
-## 总结
+Step Functions Standard 提供持久执行历史，支持最长一年的工作流，并可等待人工审查等活动。Standard 工作流执行具有 exactly-once 语义，而配置的重试可能会有意再次调用任务。请设计能识别重复工作的外部操作。Express 工作流最长运行 5 分钟。异步 Express 提供 at-least-once 执行，同步 Express 提供 at-most-once 执行。切换工作流类型前应单独检查它们的重试、日志与集成要求。请根据最大时长、集成模式及重复执行的业务影响来选择工作流类型。
 
-- 无服务器服务能够自动扩展、无需修补且按使用量收费。
-- Lambda 运行简短的事件驱动代码：按需调用最长 30 分钟、最高 10,240 MB 内存、具备并发控制。
-- Fargate 无需服务器即可运行容器，且没有短暂的时间限制。
-- API Gateway 发布具有节流、缓存和授权方功能的 REST、HTTP 和 WebSocket API。
-- Step Functions 协调带有重试和错误处理的工作步骤。
-- 使用专用的托管服务以减少运维工作。
+:::exam-lens 将处理、编排与准入对应到各自需求
+下游工作继续运行时，请求可以先返回。Lambda 函数执行任务，Step Functions 协调步骤，队列缓冲工作。无法满足 Lambda 时间限制的作业需要支持其运行时间的执行环境。当问题要求可靠重试时，请核实重复执行会对已写入数据造成什么影响。
+:::

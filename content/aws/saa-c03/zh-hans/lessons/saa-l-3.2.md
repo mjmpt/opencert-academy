@@ -1,111 +1,110 @@
 ---
 id: saa-l-3.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: zh-hans
-title: "高性能计算：EC2 实例类型、置放群组与弹性扩展"
-summary: "选择符合工作负载特征的 EC2 实例系列、大小与特性，并使用 Auto Scaling 设计弹性计算架构。"
+title: "高性能计算: EC2 实例类型、置放群组与弹性扩缩容"
+summary: "识别瓶颈资源，对比 EC2 实例类型，并依据实测性能验证置放策略和扩缩容。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
+    title: "Amazon EC2 instance types"
+    checked: 2026-12-23
+    expect: ["compute optimized", "memory optimized"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 三个团队报告了不同的 EC2 瓶颈
+一家研究实验室在三个作业中使用了同一通用实例系列：内存对比峰值达 600 GiB，64 节点仿真大量时间花在节点间数据交换，状态门户夜间安静但在办公时间突发高流量。容量工单要求为每个工作负载提供候选实例与可重复对比方案。
+:::
 
-一家基因组学实验室在 EC2 上运行三种类型的作业：对 600 GB 数据集进行内存消耗极大的内存分析、在 64 个节点之间持续交换消息的紧耦合模拟计算，以及仅在办公时间繁忙的 Web 门户。目前所有作业都运行在相同的通用型实例上，并且由于节点之间的网络延迟，模拟计算运行缓慢。您受命为每种作业选择合适的实例类型与特性。
+## 通过代表性运行分类瓶颈
 
-## 核心知识
+对于内存受限分析，跟踪峰值内存、交换（swap）和运行时长，并为操作系统、并行进程及增长留出余量。仅增加 vCPU 无法保证数据装得下。对于仿真，分别测量计算耗时与通信等待耗时。
 
-### EC2 实例系列
+对于门户，测量突发期 p95 响应延迟和请求率，对比间歇高 CPU 与可能耗尽 CPU 积分的持续负载。若缓慢源于重连数据库或等待下游 API，扩展 Web 机群只会增大依赖压力。
 
-实例类型名称编码了系列、代数、属性和大小，例如 `m7g.xlarge`：系列 `m`，第 7 代，属性 `g`（Graviton 处理器），大小 `xlarge`。实例系列按用途分组：
-
-| 类别 | 系列（示例） | 优势 | 适用场景 |
-|---|---|---|---|
-| 通用型 | M、T | CPU、内存与网络的均衡配置。T 系列可通过 CPU 积分突发 | Web 服务器、小型数据库、开发与测试 |
-| 计算优化型 | C | 单位内存对应的 CPU 算力高 | 批处理、媒体编码、科学建模、游戏服务器 |
-| 内存优化型 | R、X、z | 单位 vCPU 对应的内存容量大 | 内存数据库与缓存、大型分析 |
-| 存储优化型 | I、D、H | 高速本地 NVMe 或高密度 HDD、高 IOPS | NoSQL、数据仓库、分布式文件系统 |
-| 加速计算型 | P、G、Inf、Trn、F | GPU、AWS Inferentia 与 Trainium、FPGA | 机器学习训练与推理、图形处理 |
-| 高性能计算型 | Hpc | 针对紧耦合 HPC 进行调优 | 模拟计算、计算流体力学（CFD） |
-
-处理器选项包括 Intel、AMD 和 **AWS Graviton**（Arm），对于支持 Arm 的 Linux 工作负载，Graviton 通常能提供更优的性价比。字母后缀表示特定属性：`a` 代表 AMD，`g` 代表 Graviton，`i` 代表 Intel，`d` 代表本地磁盘，`n` 代表增强型联网，`e` 代表额外内存或存储。
-
-**Nitro System** 将虚拟化任务卸载到专用硬件，提供接近裸机的性能、增强型联网和 EBS 优化。**增强型联网**（ENA）与 **Elastic Fabric Adapter (EFA)** 提供高吞吐量与低延迟，其中 EFA 支持面向 MPI 和机器学习的操作系统旁路（OS-bypass）。
-
-### 可突发性能实例
-
-T 系列实例在空闲时赚取 CPU 积分，并在高负载时消耗积分。它们适合如门户网站这类具有突发特征、平均负载较低的工作负载。如果积分耗尽，性能会回落到基准水平（或者在无限制模式下为超出部分付费）。持续繁忙的工作负载则应改用 M 或 C 系列。
-
-### 置放群组
-
-置放群组决定了实例在底层硬件上的分布方式：
-
-| 策略 | 效果 | 适用场景 |
+| 实测瓶颈 | 待评估类别 | 决策前检查 |
 |---|---|---|
-| 集群（Cluster） | 将实例紧密聚合在单个 AZ 内，提供低延迟、高吞吐量网络 | 紧耦合 HPC、模拟计算 |
-| 分散（Spread） | 每个实例运行在独立硬件上，每个群组在每个 AZ 最多 7 个实例 | 绝不能同时发生故障的少量关键实例 |
-| 分区（Partition） | 将实例组分布在不同分区的独立硬件机架上 | 大型分布式存储，如 Hadoop、Cassandra、Kafka |
+| CPU 密集型编码或分析 | 计算优化型（C 系列） | 相同输入耗时与可用 vCPU |
+| 大型内存工作集 | 内存优化型（R 或 X 系列） | 常驻内存、swap 与系统余量 |
+| 临时高吞吐本地工作区 | 支持 instance store 的存储优化型 | 本地数据消失时的恢复方式 |
+| GPU 或加速器推理 | 加速计算型（如 Inf2） | 模型与运行时兼容性、吞吐与延迟 |
+| 平均低 CPU 伴随短突发 | 突发性能型（T 系列） | 积分余额、基线与超额费用 |
+| 紧耦合并行仿真 | 带合适网络支持的 HPC EC2 | 节点间通信耗时与置放可用性 |
 
-对于 64 节点的模拟计算，在单个 AZ 内使用支持 EFA 的实例并配置集群置放群组可获得最低延迟。其权衡在于：所有节点共享同一个 AZ 和相近硬件，因此适合可以重新运行的作业。
+EC2 实例类型反映系列、代数、属性与规格。不要假设 x86 二进制文件能原样运行在基于 Arm 的 AWS Graviton 上，请测试构建与基准性能。例如 [AWS Inf2 实例页面](https://aws.amazon.com/ec2/instance-types/inf2/) 介绍了面向文本摘要等推理负载的 AWS Inferentia2。
 
-### 根据需求匹配资源
+## 检查文档记录的实例容量
 
-依据实测数据而非猜测来调整规格。请利用 CloudWatch 指标（CPU、通过代理采集的内存、网络）、AWS Compute Optimizer 建议和负载测试。内存受限的作业不会因增加 vCPU 而提速。CPU 受限的作业也不会从内存优化型实例中受益。
-
-### 弹性扩展
-
-如前所述，Auto Scaling 组负责增减容量。为保障性能，请选择能在用户感受到之前反映饱和度的指标：平均 CPU、每个目标的请求数、网络 I/O，或诸如队列深度和延迟之类的自定义指标。**预测性扩展**会在周期性峰值到来之前提前准备容量。**暖池**可缩短启动时间。**混合实例组**通过跨实例类型和容量池进行多样化配置，提高获取容量的成功率。AWS Auto Scaling（扩展计划功能）可以协调多项资源的扩展，而 Application Auto Scaling 则负责 ECS、DynamoDB 等服务的扩展。
-
-### 其他性能特性
-
-- **休眠（Hibernate）** 将内存数据保存至 EBS 并快速恢复，适合启动缓慢的应用程序。
-- 对于文本摘要模型，可以测试 **EC2 Inf2** 实例的性能。这类实例使用 AWS Inferentia2 芯片加速推理。保持每秒请求数相同，再比较延迟。
-- **专用宿主机与专用实例** 旨在满足许可和合规需求，而非提升性能。
-- **Nitro Enclaves** 隔离敏感数据的处理过程。
-- **容量预留** 保证指定 AZ 中的计算容量。
-
-## 实践运作方式
-
-改进该基因组学实验室：
-
-1. 内存分析：从 `m6i.4xlarge` 迁移到 `r7i.24xlarge` 实例。使用 CloudWatch 代理进行测量：内存使用率达 95%，而 CPU 仅为 20%，这表明存在内存瓶颈。 验证 768 GiB 内存能否容纳 600 GB 数据集及所需的额外工作空间。
-2. 模拟计算：创建一个集群置放群组，并在单个 AZ 中启动 64 个启用 EFA 的 `hpc7a` 或 `c7gn` 实例。使用 FSx for Lustre 提供共享数据。
-3. 门户网站：在 Auto Scaling 组中使用 `t4g.medium` 实例（Graviton、可突发性能），配置定时操作在 07:30 提高最小容量，并针对 45% 的 CPU 利用率设置目标跟踪策略。
-4. 每月审查 Compute Optimizer 的分析结果。
+参照 [AWS CLI describe-instance-types 示例 1](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples)，此只读命令为实验室比较两个 R7i 规格。
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-启动前可使用以下命令检查实例详情：
+输出投影了文档容量。[R7i 规格](https://aws.amazon.com/ec2/instance-types/r7i/) 以 GiB 列出内存，乘以 1,024 即可与 CLI 的 MiB 对比。
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-每次更改实例类型或扩展策略后，使用与之前相同的负载测试测量结果，以确保性能提升真实有效。
+256 GiB 选项装不下实测 600 GiB。768 GiB 选项在峰值时留有 168 GiB 余量。请核实生产并发尖峰、单次运行成本、目标 AZ 供给和配额。
 
-## 常见误区
+## 根据通信与故障边界选择置放策略
 
-- **仅按 vCPU 数量选型。** 内存、网络和存储上限往往决定最终表现。
-- **在可突发性能实例上运行稳定高负载。** CPU 积分终会耗尽。
-- **使用集群置放群组却没有重试计划。** 单一 AZ 的容量不足会导致启动失败。请一次性同时启动所有实例并准备备用方案。
-- **将延迟敏感型节点分散跨多个 AZ 部署。** 跨 AZ 延迟与流量成本会拖垮紧耦合作业。
-- **忽略 Graviton。** 许多 Linux 工作负载经过重新编译或更换基础镜像后，在 Graviton 上运行更便宜且更快。
-- **未采集内存指标。** EC2 默认不向 CloudWatch 上报内存使用率。请安装代理。
+集群置放群组将紧耦合节点放在单个 AZ 内的高带宽网络段。Elastic Fabric Adapter（EFA）为受支持的 HPC 应用提供低延迟传输。请将检查点保存在该 AZ 之外。
 
-## 考试重点
+若仿真从 32 节点 80 分钟缩短到 64 节点 50 分钟，加速比为 1.6 倍，但消耗 3,200 节点分钟对比 2,560 节点分钟。将 EFA 带来的通信缩减单独记录。
 
-- 根据工作负载瓶颈（计算、内存、存储或加速器）选择实例系列。
-- 根据延迟、故障隔离或大型分布式系统需求选择置放群组类型。
-- 为 HPC 和机器学习使用 EFA 与增强型联网。
-- 判断可突发性能实例的适用时机。
-- 选择符合需求模式的扩展指标与策略。
+分布（spread）置放群组在区域内机架级分布下，每 AZ 每群组最多可将 7 台运行中实例放在不同机架。分区（partition）置放群组在分区间隔离机架，适合分布式数据系统。若需承受整个 AZ 丢失，请使用多 AZ。
 
-## 总结
+## 测试门户对峰值的响应
 
-- 实例系列分别针对计算、内存、存储、加速器和 HPC 需求优化。Graviton 提供出色的性价比。
-- 可突发性能 T 实例适用于突发、平均负载较低的场景。
-- 集群、分散和分区置放群组分别用于控制延迟与故障域。
-- 结合指标与 Compute Optimizer 进行合理规格调整。
-- 配合正确指标的 Auto Scaling 能在需求变化时保持性能稳定。
-- EFA 与 Nitro 为 HPC 和 ML 提供所需的高性能网络。
+突发实例在高于基线时消耗 CPU 积分。Standard 模式下积分耗尽后性能受限于基线；Unlimited 模式下持续超基线可能产生超额费用。请在完整需求周期内观察积分与延迟。
+
+对于可预测的办公时间峰值，可提前定时扩容并配合 target tracking。AWS Compute Optimizer 可作参考，但若观测期漏掉季节性峰值或缺少内存指标，请拒绝缩容建议。
+
+在发布记录中保留新旧类型、CPU 架构、软件版本、镜像、输入大小与峰值负载，并在两套配置上重跑相同查询。
+
+:::exam-lens 区分规格、置放与弹性
+根据实测瓶颈选择实例类别，针对通信或隔离约束选择置放与合适网络接口，针对波动需求使用弹性容量。变更后在目标区域使用相同测试数据验证性能。
+:::

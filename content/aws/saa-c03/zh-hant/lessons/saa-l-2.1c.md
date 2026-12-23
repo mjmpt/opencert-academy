@@ -1,110 +1,116 @@
 ---
 id: saa-l-2.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hant
-title: "AWS 上的容器：ECS、EKS、Fargate、ECR 與將應用程式遷移至容器"
-summary: "決定何時使用容器、使用 ECS 或 EKS 進行協調編排，以及規劃將現有應用程式遷移至容器。"
+title: "AWS 上的容器: ECS、EKS、Fargate、ECR 與應用程式容器化移轉"
+summary: "選擇合適的 AWS 容器平台，並診斷發行過程如何放置、啟動與驗證新的服務任務。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+    title: "What is Amazon Elastic Container Service?"
+    checked: 2026-12-23
+    expect: ["task definition", "cluster"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+    title: "What is Amazon EKS?"
+    checked: 2026-12-23
+    expect: ["kubernetes", "auto mode"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/fargate.html
+    title: "Simplify EKS compute management with AWS Fargate"
+    checked: 2026-12-23
+    expect: ["fargate profile", "daemonsets"]
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+    title: "What is Amazon Elastic Container Registry?"
+    checked: 2026-12-23
+    expect: ["container images", "repository"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html
+    title: "Amazon ECS task execution IAM role"
+    checked: 2026-12-23
+    expect: ["task execution role", "logs"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
+    title: "Amazon ECS task networking options for Fargate"
+    checked: 2026-12-23
+    expect: ["elastic network interface", "vpc endpoint"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+    title: "How the Amazon ECS deployment circuit breaker detects failures"
+    checked: 2026-12-23
+    expect: ["deployment circuit breaker", "rollback"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html
+    title: "Amazon ECS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["describe-services", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 付款發行必須安全替換節點
+一家銀行在兩台 EC2 執行個體上執行 Java 付款服務。手動修補後，測試環境與正式環境使用了不同的程式庫版本。下次發行會將相依項目封裝進容器映像。維運人員需要說明為何儘管 Amazon ECR 中已有新映像，舊版本仍在處理流量。
+:::
 
-一家銀行在兩部大型 EC2 執行個體上執行 Java 應用程式。每次發佈需要花上一個週末，執行個體有 70% 的時間處於閒置狀態，且曾有一次因測試與正式環境伺服器的相依套件版本不同而導致正式環境中斷。架構團隊希望將應用程式封裝為容器，並排執行多項服務、分別擴展每項服務，同時避免管理整群伺服器。部分開發人員已經熟悉 Kubernetes。
+## 選擇由誰負責排程與運算
 
-## 核心知識
+容器映像封裝了應用程式及其執行時期相依項目。容器運行在相容的核心與 CPU 架構上。請從可重複建置發佈新映像，並使用摘要（digest）或不可變發行標籤，讓上線與回復可參照可識別的成品。任務仍可能依賴外部組態、存取權限與可到達的資料服務。請將這些相依項目寫入發行記錄，因為執行相同映像的兩個任務在這些輸入不同時可能有不同行為。
 
-### 為何使用容器
+Amazon ECS 使用任務定義描述容器、資源、網路、權限與日誌記錄。任務是從定義建立的執行單元。ECS 服務管理預期任務數與其替換。ECS 服務可將任務登錄至負載平衡器目標群組，讓應用程式在替換期間維持可連線。ECS 叢集將任務與服務和其運算組態分組管理。
 
-容器將應用程式及其程式庫打包在一起，並在共用的作業系統核心上作為隔離的程序執行。容器能在數秒內啟動、比虛擬機器耗用更少額外資源、在任何環境的執行行為一致，並讓您在一台主機上密集部署多項服務。它們非常適合微服務架構：小型、可獨立部署的服務，各自擁有獨立的擴展與發佈週期。容器映像是不可變的（immutable）。部署意味著以新映像替換正在執行的容器，這正是**不可變基礎設施（immutable infrastructure）**的基礎。
+Amazon EKS 提供受管 Kubernetes 控制平面。當既有工作負載仰賴 Kubernetes API、資訊清單與工具，或團隊已在維運 Kubernetes 時選擇它。運算可包含 EKS 受管節點群組、EKS Auto Mode 或 Fargate 上符合條件的工作負載。EKS Fargate 上的 Pod 必須符合 Fargate 設定檔。若應用程式需要 DaemonSets、特殊權限容器或 EBS 支援的 Pod，請選擇除 EKS Fargate 外的相容運算選項。
 
-### Amazon ECR
+| 需求 | 選擇 | 團隊仍需負責的範圍 |
+|---|---|---|
+| 執行與 AWS 整合的服務且不管理主機 | Fargate 上的 ECS | 任務定義、資源、網路路徑與服務行為 |
+| 將既有 Kubernetes 資訊清單用於節點層級工作負載 | 搭配相容節點運算的 EKS | Kubernetes 工作負載資訊清單與服務組態 |
+| 控制 ECS 機群中的 EC2 執行個體選擇 | EC2 容量上的 ECS | 除任務定義外的 EC2 容量與生命週期 |
+| 儲存並發佈具版本的容器映像 | Amazon ECR | 映像建置、儲存庫行為與發行參照 |
 
-Amazon Elastic Container Registry 負責儲存、掃描並管理容器映像。它支援私有與公開儲存庫、映像掃描（搭配 Inspector）、用於讓舊映像過期的生命週期政策、不可變標籤，以及跨區域與跨帳戶複寫。ECS、EKS、Fargate 與 Lambda 容器映像皆可從中提取映像。
+## 為提取映像與應用程式本身規劃存取權限
 
-### Amazon ECS
+Amazon ECR 儲存映像。ECS 任務執行角色讓代理程式執行必要操作，例如從私有 ECR 儲存庫提取映像或寫入容器日誌。任務角色則授予容器內執行之應用程式權限。例如，付款任務可擁有用於提取發行映像的執行角色，以及用於讀取應用程式組態的獨立任務角色。修改原則前先確認是哪個身分發起了失敗操作。
 
-Amazon Elastic Container Service 是 AWS 原生的容器協調編排服務。核心概念如下：
+Fargate 任務使用具有彈性網路介面的任務層級網路。位於私有子網路的任務需要通往其呼叫服務的路徑。合適的 VPC 端點或 NAT 傳出組合可支援映像提取、日誌與其他相依項目。若映像提取失敗，先檢查任務能否解析並到達儲存庫及所需圖層儲存端點，再檢查執行角色的提取權限。若任務已啟動但無法讀取 DynamoDB 項目，請調查任務角色與執行中應用程式使用的網路路徑。
 
-- **任務定義（Task definition）**：應用程式藍圖（包含映像、CPU、記憶體、連接埠、環境變數、IAM 角色、記錄設定）。
-- **任務（Task）**：任務定義的執行個體。**服務（service）**會維持期望數量的任務持續執行、替換故障的任務，並與負載平衡器及 Application Auto Scaling 整合。
-- **叢集（Cluster）**：任務與服務的邏輯群組。
-- **啟動類型與容量**：**Fargate**（無伺服器，無需管理執行個體）、**EC2**（由您管理容器執行個體，可控制執行個體類型、GPU、Spot 與 Reserved 定價），以及用於地端伺服器的 ECS Anywhere。
-- **任務角色（Task role）**賦予容器存取 AWS 服務的權限。**任務執行角色（task execution role）**則讓 ECS 能夠提取映像並寫入日誌。
-- `awsvpc` 網路模式會為每個任務配置專屬的網路介面與安全群組。
+替換第一個正式環境任務前先將狀態外部化。對此銀行而言，一個任務可能發起付款，另一個任務處理下一個 HTTP 請求。交易 ID 與目前狀態屬於持久服務。若連續性需要，請集中儲存使用者工作階段，並將上傳檔案放入合適的共用儲存服務。移轉至容器初期可將 Java 應用程式保留為單一服務；待發行擁有權、擴縮容與資料邊界合理後再拆分。
 
-### Amazon EKS
+## 替換前先檢查 ECS 服務
 
-Amazon Elastic Kubernetes Service 執行受管的 Kubernetes 控制平面。您可以將工作負載作為 Pod 執行於受管節點群組（EC2）、Fargate 或會為您管理節點的 EKS Auto Mode 上。當您需要 Kubernetes API、現有的資訊清單（manifests）與 Helm Charts、跨雲或地端叢集的可攜性，或是 Kubernetes 生態系統時，請選擇 EKS。EKS Distro 與 EKS Anywhere 可在 AWS 以外的環境執行相同的發行版本。IAM roles for service accounts 或 EKS Pod Identity 可為個別 Pod 賦予獨立的 AWS 權限。
-
-### ECS 與 EKS、Fargate 與 EC2 的比較
-
-| 需求情境 | 建議選擇 |
-|---|---|
-| 最簡路徑、純 AWS 環境、小型團隊 | ECS |
-| 具備 Kubernetes 技能、多雲或混合雲可攜性 | EKS |
-| 無需管理伺服器、負載變動大 | Fargate（搭配 ECS 或 EKS） |
-| 穩定高使用率、需要 GPU、Spot 定價或特定執行個體類型 | EC2 容量 |
-| 設定極簡的單一小型容器 Web 應用程式 | AWS App Runner |
-
-### 將應用程式遷移至容器
-
-實務上的遷移路徑如下：
-
-1. **評估（Assess）**應用程式。它是否為無狀態？工作階段資料（session data）、檔案與組態存放在哪裡？有狀態的部分必須移出容器：工作階段移至 ElastiCache 或 DynamoDB，檔案移至 S3 或 EFS，組態則移至 Parameter Store 或 Secrets Manager。
-2. **容器化（Containerize）**：撰寫 Dockerfile、建置映像並推送至 ECR。AWS App2Container 可分析伺服器上的 Java 與 .NET 應用程式，並產生容器映像與部署成品（artifacts）。
-3. **部署（Deploy）**：在 Application Load Balancer 後方的 ECS 或 EKS 上部署，採用滾動式部署或藍綠部署（CodeDeploy 支援 ECS 的藍綠部署）。
-4. **擴展（Scale）**：依據 CPU、記憶體或每個目標的請求數設定服務自動擴展。
-5. **觀測（Observe）**：使用 CloudWatch Container Insights 與 X-Ray 進行監控與追蹤。
-
-有狀態的工作負載同樣可行：EFS 磁碟區可掛載至 ECS 與 EKS（包含 Fargate）以供共用檔案，而 EBS 磁碟區可掛載至 ECS 任務與 EKS Pod。資料庫通常仍保留在 RDS 等受管服務上。
-
-### 微服務設計原則
-
-每個服務都擁有自己的資料，並對外公開 API 或事件。服務應盡可能維持**無狀態（stateless）**，以便任何複本都能處理任何請求，且替換成本低廉。服務之間透過負載平衡器、佇列或事件進行通訊（如前幾課所述）。它們會獨立部署與擴展。需要服務探索時可使用服務網格（service mesh）或 AWS Cloud Map，而 ECS 內部的簡易探索可使用 ECS Service Connect。
-
-## 實務運作方式
-
-將該銀行的應用程式容器化：
-
-1. 撰寫 Dockerfile 將 JAR 建置至精簡的執行時期映像中。建置並推送：
+[AWS CLI ECS 指南](https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html) 展示了單一服務的 `describe-services`。此唯讀調整版本選取具名訓練叢集與付款服務。請替換為沙盒中的實際名稱。查詢會投影作用中的任務定義、部署以及最新服務事件。
 
 ```bash
-aws ecr create-repository --repository-name bank/payments
-aws ecr get-login-password | docker login --username AWS --password-stdin 111122223333.dkr.ecr.eu-west-1.amazonaws.com
-docker build -t bank/payments .
-docker tag bank/payments:latest 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
-docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
+aws ecs describe-services --region eu-west-1 \
+  --cluster payments-training --services payment-api \
+  --query 'services[0].{Desired:desiredCount,Running:runningCount,TaskDefinition:taskDefinition,Deployments:deployments[].{Status:status,Rollout:rolloutState,Definition:taskDefinition,Running:runningCount},Event:events[0].message}' \
+  --output json
 ```
 
-2. 註冊包含 1 vCPU 與 2 GB 記憶體的任務定義，配置允許讀取單一機密的任務角色，以及 CloudWatch Logs 的日誌驅動程式。
-3. 在 Fargate 上建立 ECS 服務，於三個可用區域的私有子網路中執行三個任務，並置於具備健康檢查的 ALB 目標群組後方。
-4. 依據 ALB 每個目標的請求數掛載目標追蹤擴展（target tracking scaling）。
-5. 將工作階段儲存移至 ElastiCache，並將上傳檔案移至 S3，使任務保持無狀態。
-6. 使用 CodeDeploy 藍綠部署，讓異常的版本能自動回復。
+在此模擬中，舊修訂版仍執行兩個任務，新的主要部署尚未啟動目標任務。回應中出現新修訂版只證明 ECS 接受了更新，不能證明新容器已能處理付款。
 
-偏好 Kubernetes 的團隊可以在 EKS 上搭配 Fargate 設定檔執行相同步驟，並以 Deployment 資訊清單取代任務定義。
+```json
+{
+  "Desired": 2,
+  "Running": 2,
+  "TaskDefinition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42",
+  "Deployments": [
+    {"Status": "PRIMARY", "Rollout": "IN_PROGRESS", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42", "Running": 0},
+    {"Status": "ACTIVE", "Rollout": "COMPLETED", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:41", "Running": 2}
+  ],
+  "Event": null
+}
+```
 
-## 常見誤區
+此範例省略事件欄位，以強調單靠投影狀態無法識別原因。請檢查服務事件、停止任務的原因與應用程式日誌。映像無法提取所需的修正不同於容器啟動後未通過目標群組健全狀態檢查。無法放置額外任務則可能表示可用位址或運算容量不足。比對同一時段新任務的目標群組結果與容器日誌，並將修訂版與任務 ID 保留在事件記錄中。
 
-- **將狀態儲存在容器內部。** 當任務被替換時，這些狀態就會消失。
-- **將多個程序塞入單一龐大容器。** 請依職責拆分，讓各部分能獨立擴展與隔離失敗。
-- **團隊沒有 Kubernetes 技能卻選擇 EKS。** 若不要求跨環境可攜性，ECS 會簡單許多。
-- **混淆或遺漏角色設定。** 任務角色是給應用程式使用的；執行角色則是給 ECS 本身使用的。
-- **將任務放在公有子網路並配置公有 IP。** 請改用私有子網路搭配 ALB。
-- **以 root 身分執行容器並使用可變的 `latest` 標籤。** 請固定版本並使用不可變標籤。
+使用兩個可捨棄的任務定義擴展練習。一個將映像參照指向訓練儲存庫中刻意省略的發行標籤；另一個提供正確發佈的映像，但接聽連接埠與設定的健全狀態檢查不同。比較觀察到的失敗階段。前者無法啟動預期的應用程式容器；後者可啟動容器但目標永遠無法變為健康。回復至正常任務定義並確認應用程式回到預期的健康任務數。此演練有助於辨識下次故障位於映像傳遞路徑還是請求路徑。
 
-## 考試重點
+## 從付款用戶端驗證上線
 
-- 判斷工作負載是否適合使用容器，並比較 ECS 與 EKS。
-- 若無需管理伺服器請選用 Fargate；若需特定控制或針對穩定負載最佳化成本，請選用 EC2。
-- 說明如何遷移應用程式：將狀態外部化、建置映像至 ECR，並部署於負載平衡器後方。
-- 套用任務角色與私有網路設定以確保安全性。
-- 透過佇列、事件與負載平衡器連接容器以實現鬆散耦合。
+對於 ECS 滾動更新，部署斷路器（deployment circuit breaker）可偵測無法穩定的部署。若啟用自動回復且存在先前已完成的部署，ECS 可將其還原。團隊仍需檢查用戶端可見結果。新任務可能通過輕量健全狀態檢查，卻使用不相容的資料庫結構描述。允許變更繼續前請在訓練環境執行一筆合成付款，保留其交易 ID 並確認請求切換至新修訂版後仍可讀取已儲存交易。在回復版本上重複該驗證。
 
-## 總結
+假設兩個任務正在執行舊映像，且群組在更新期間可額外容納一個任務。第三個任務通過相關檢查後即可接收請求，接著服務可移除一個舊任務並維持計畫容量。若新修訂版未通過健全狀態檢查，確認健康的舊目標仍可用，並使用服務事件找出失敗階段。確保擴縮容原則衡量有意義的需求指標，並為上線與回復皆保留容量。
 
-- 容器將應用程式封裝以實現一致、快速且高密度的部署，並適合微服務架構。
-- ECR 儲存映像。ECS 是 AWS 原生的協調編排工具。EKS 執行受管 Kubernetes。
-- Fargate 免除了節點管理作業。EC2 容量則提供控制權與成本選項。
-- 遷移意味著在容器化之前先將狀態與組態外部化。
-- 任務角色與私有子網路可保護容器安全。
-- 不可變映像支援安全的版本推出與回復。
+同時記錄映像摘要與任務定義修訂版。回復後檢查已登錄目標版本，以驗證用戶端實際到達的成品。
+
+:::exam-lens 區分儲存庫、編排器與運算容量
+ECR 保存映像，ECS 或 EKS 排程工作負載，Fargate 或節點容量負責執行。請選擇支援應用程式介面與維運需求的組合。依觀察到的邊界診斷發行：提取、放置、容器啟動、負載平衡器健全狀態或失敗的業務請求。
+:::

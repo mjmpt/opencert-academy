@@ -1,103 +1,107 @@
 ---
 id: saa-l-1.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: zh-hant
-title: "靜態資料加密：AWS KMS、金鑰原則與儲存加密"
-summary: "為靜態資料選擇正確的加密與金鑰管理方案，包括 KMS 金鑰類型、金鑰原則、授權，以及 S3、EBS、RDS 與 DynamoDB 中的加密。"
+title: "靜態資料加密: AWS KMS、金鑰原則與儲存加密"
+summary: "選擇 AWS 受管的加密組態，驗證應用程式與金鑰權限，並演練資料復原。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-23
+    expect: ["key policy", "iam policies", "grants"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["key material", "logical resource"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring S3 default encryption"
+    checked: 2026-12-23
+    expect: ["existing objects", "sse-kms"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    title: "Using server-side encryption with AWS KMS keys in Amazon S3"
+    checked: 2026-12-23
+    expect: ["kms:generatedatakey", "kms:decrypt", "same region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html
+    title: "AWS CLI reference: get-bucket-encryption"
+    checked: 2026-12-23
+    expect: ["bucketkeyenabled", "kmsmasterkeyid"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    title: "Amazon EBS encryption"
+    checked: 2026-12-23
+    expect: ["snapshot", "aws kms"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+    title: "Encrypting Amazon RDS resources"
+    checked: 2026-12-23
+    expect: ["snapshot", "kms key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 團隊看得到儲存貯體卻無法開啟訓練報告
+某財務團隊將傳入報告物件的預設加密變更為已核准的客戶受管 KMS 金鑰。其唯讀對帳作業仍能列出物件名稱，但開啟新報告時會收到存取錯誤。上週的物件仍可開啟。工單要求提供新舊物件所使用加密方式的證據、作業權限，以及在復原帳戶中還原複本的能力。
+:::
 
-一家支付公司將卡片相關記錄儲存在 S3、EBS 磁碟區、RDS 資料庫與 DynamoDB 資料表中。稽核員提出三個問題：誰可以使用加密金鑰、公司能否證明金鑰僅由核准的應用程式使用，以及公司能否依需求停用對單一客戶所有資料的存取。目前的設定依賴於沒有人管理的預設加密金鑰。
+## 定義團隊需要控制的內容
 
-## 核心知識
+使用伺服器端加密時，AWS 儲存服務會在正常服務作業中加密與解密資料。除非套用其他受支援組態，否則 Amazon S3 預設使用由 S3 受管的金鑰對新上傳項目進行伺服器端加密。若需求要求控制誰能使用特定 KMS 金鑰以及記錄哪些使用情形，請考慮使用客戶受管金鑰的 SSE-KMS 組態。若應用程式必須在上傳前自行加密，那屬於另一種用戶端設計，應用程式必須承擔金鑰管理與復原責任。請依原則需求與維運流程選擇受支援的儲存組態。
 
-### 為什麼需要靜態加密，以及金鑰存放在哪裡
+KMS 金鑰原則是決定誰可以管理與使用 KMS 金鑰的主要控制手段。當金鑰原則啟用其使用時，IAM 原則可提供存取權限。AWS 服務可針對受支援作業使用 KMS 授權（grants）。為金鑰管理員、儲存管理員與應用程式身分設計不同責任。讀取方只需要工作流程所需的資源與動作，不需要對金鑰生命週期擁有廣泛控制權。請記錄已核准的金鑰 ARN、區域以及必須能夠使用它的復原帳戶或角色。
 
-靜態加密可在儲存媒體或備份暴露時保護儲存的資料。設計問題在於誰控制金鑰。AWS KMS 是用於建立與控制金鑰的受管服務。KMS 金鑰絕不會以未加密狀態離開 KMS。服務會呼叫 KMS 來加密小型資料金鑰，而資料本身則使用這些資料金鑰加密。此模式稱為**信封加密（envelope encryption）**：資料金鑰加密資料，而 KMS 金鑰加密資料金鑰。加密後的資料金鑰會儲存在資料旁邊。
+| 儲存操作 | 需檢查的組態 | 證據 |
+|---|---|---|
+| 使用 SSE-KMS 接收新上傳的 S3 報告 | 儲存貯體預設值與任何請求層級加密設定 | 合成新上傳物件的實際加密中繼資料 |
+| 讀取 SSE-KMS 物件 | S3 物件存取權限與所用金鑰的 KMS 解密權限 | 已授權用戶端成功開啟物件 |
+| 建立加密 EBS 快照並復原磁碟區 | 磁碟區與快照的金鑰設定及預期復原權限 | 在已核准環境中還原並掛載測試磁碟區 |
+| 復原加密 RDS 備份 | 快照加密與受支援的目的帳戶及區域工作流程 | 使用合成記錄驗證已還原的資料庫 |
 
-### KMS 金鑰類型
+## 分開調查儲存權限與金鑰權限
 
-| 類型 | 由誰管理 | 輪換 | 成本與控制 |
-|---|---|---|---|
-| AWS 擁有的金鑰 | AWS，跨帳戶共用，對您不可見 | AWS 決定 | 不收費，無控制權或稽核能力 |
-| AWS 受管金鑰（`aws/s3`、`aws/ebs` 等） | AWS 在您的帳戶中建立 | 每年自動輪換 | 可見，但您無法編輯其原則 |
-| 客戶受管金鑰 | 您 | 可選自動輪換（預設一年，可設定）或手動輪換 | 每月與每次請求計費，完整原則控制權 |
+S3 物件列出與擷取是不同動作。某個身分可能擁有列出名稱的權限，但仍無法讀取物件。對於 SSE-KMS 物件，請檢查精確的物件 ARN 與其金鑰 ARN。下載需要擷取物件權限以及對應金鑰的 `kms:Decrypt` 權限。使用 SSE-KMS 上傳需要 `kms:GenerateDataKey`。分段 SSE-KMS 上傳同時涉及文件化的資料金鑰與解密需求。請檢查發出請求的主體，並核實其原則與 KMS 金鑰原則。從實際工作流程所需的最小權限開始。
 
-金鑰分為**對稱式**（AES-256-GCM，為預設值且大多數服務皆使用此類型）或**非對稱式**（RSA 或 ECC，用於簽章或在 AWS 外部進行加密）。金鑰材料可由 KMS 產生、匯入（您自己的金鑰材料），或保存在由 CloudHSM 支援的自訂金鑰存放區中。多區域金鑰（Multi-Region keys）在多個區域中共用相同的金鑰 ID 與材料，適用於跨區域複寫與災難復原。
+Amazon S3 使用與儲存貯體位於同一區域的 KMS 金鑰。設定預設金鑰不會變更已用於加密舊物件的金鑰。如果團隊只複製或重新加密部分物件，同一儲存貯體中的兩份文件可能具有不同的金鑰或加密中繼資料。請比較變更前的已知物件與新的合成上傳。若復原團隊也需要舊物件，請將其加密組態與金鑰納入存取審查。
 
-### 金鑰原則、授權與 IAM
+## 使用廠商範例檢查加密設定
 
-每把 KMS 金鑰都有一個**金鑰原則（key policy）**，這是主要的存取控制機制。允許帳戶根主體（root principal）的金鑰原則，也允許透過 IAM 原則授予對該金鑰的存取權限。若沒有該陳述式，單靠 IAM 原則對該金鑰無效。因此，存取權限是金鑰原則、IAM 原則與**授權（grants）**（EBS 與 RDS 等服務代表您使用金鑰時建立的暫時性、程式化權限）的組合。在金鑰原則中實施職責分離：金鑰管理員（建立、輪換、停用）不一定也是金鑰使用者（加密、解密、產生資料金鑰）。使用 `kms:ViaService` 等條件僅允許透過 S3 或 EBS 使用金鑰，並使用 `kms:EncryptionContext` 將使用綁定至特定內容。對於跨帳戶使用，金鑰原則必須允許另一個帳戶，且另一個帳戶必須在 IAM 中授予其主體存取權限。
-
-停用金鑰或排程刪除金鑰（等待期為 7 到 30 天）會使所有以該金鑰加密的資料變得無法讀取。這正是針對稽核員第三個問題的「加密銷毀（crypto-shredding）」解答，但若誤操作也是一項風險。
-
-### 主要儲存服務中的加密
-
-- **Amazon S3**：預設情況下，所有新物件都會使用 **SSE-S3**（S3 受管金鑰，AES-256）進行靜態加密。替代方案包括：**SSE-KMS**（KMS 金鑰，具備 CloudTrail 中的稽核與每金鑰控制）、**DSSE-KMS**（雙層加密）、**SSE-C**（每個請求由客戶提供金鑰）以及用戶端加密。儲存貯體金鑰（Bucket Keys）可降低 SSE-KMS 的 KMS 請求成本。
-- **Amazon EBS**：加密使用 KMS，並保護磁碟區、其快照、在磁碟區與執行個體之間傳輸的資料，以及從快照建立的磁碟區。您可以依區域開啟帳戶層級的預設加密。在目前的執行個體類型上，加密對效能沒有明顯影響。未加密的快照可以複製為加密快照。
-- **Amazon RDS 與 Aurora**：加密是在建立時選擇的。已加密執行個體的備份、快照、唯讀複本與日誌都會加密。若要加密現有的未加密資料庫，請在啟用加密的情況下複製快照並還原它。
-- **Amazon DynamoDB**：一律進行靜態加密。您可以選擇 AWS 擁有的金鑰（預設）、AWS 受管金鑰或客戶受管金鑰。
-- **Amazon EFS 與 FSx**：在建立檔案系統時設定靜態加密，使用 KMS 金鑰。
-- **CloudTrail、CloudWatch Logs、Secrets Manager、SQS、SNS、Lambda 環境變數**皆支援 KMS。
-
-### 其他金鑰服務
-
-**AWS CloudHSM** 在您的 VPC 中為您提供專屬、單一租戶的硬體安全模組，並由您控制。當法規要求獨家金鑰保管權時請選擇它。**AWS Encryption SDK** 支援用戶端信封加密。**KMS 配額**在大規模應用時相當重要：針對單一金鑰的高請求速率可能會遭到節流，這也是使用 S3 儲存貯體金鑰或資料金鑰快取的另一個原因。
-
-## 實務運作方式
-
-針對支付公司的修正方案：
-
-1. 為每個環境建立客戶受管金鑰 `payments-data`，其原則分離管理員與使用者，並啟用自動輪換。
-2. 為 S3 儲存貯體使用 SSE-KMS，並將預設加密設為該金鑰。新增一項儲存貯體原則，拒絕未包含正確加密標頭的 `PutObject`。
-3. 為每個區域開啟 EBS 預設加密，並設定預設金鑰。
-4. 透過還原已加密的快照複本來建立新的加密 RDS 資料庫。
-5. 使用客戶受管金鑰建立 DynamoDB 資料表。
-6. 檢視 CloudTrail 中應用程式角色的 `Decrypt` 與 `GenerateDataKey` 事件。
-
-用於職責分離的金鑰原則陳述式：
-
-```json
-{
-  "Sid": "AllowUseOfKeyViaS3AndEBS",
-  "Effect": "Allow",
-  "Principal": { "AWS": "arn:aws:iam::111122223333:role/payments-app" },
-  "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
-  "Resource": "*",
-  "Condition": { "StringEquals": { "kms:ViaService": ["s3.eu-west-1.amazonaws.com", "ec2.eu-west-1.amazonaws.com"] } }
-}
-```
-
-從 CLI 加密現有的 EBS 快照：
+[AWS CLI get-bucket-encryption 範例](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html#examples)可讀取儲存貯體的伺服器端加密組態。此調整版本只輸出加密設定與儲存貯體金鑰旗標。請將示範儲存貯體與區域替換為您的沙盒值。測試呼叫方必須擁有讀取加密組態的權限。
 
 ```bash
-aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id snap-0123456789abcdef0 \
-  --encrypted --kms-key-id alias/payments-data
+aws s3api get-bucket-encryption --region eu-west-1 \
+  --bucket finance-reports-training \
+  --query 'ServerSideEncryptionConfiguration.Rules[].{Algorithm:ApplyServerSideEncryptionByDefault.SSEAlgorithm,Key:ApplyServerSideEncryptionByDefault.KMSMasterKeyID,BucketKey:BucketKeyEnabled}' \
+  --output json
 ```
 
-## 常見誤區
+以下模擬輸出投影了 SSE-KMS 儲存貯體預設值。ARN 識別示範 KMS 金鑰，不含秘密金鑰材料。S3 物件中繼資料是另一項檢查。對於測試物件，請使用經授權的 S3 物件中繼資料操作或物件屬性檢視，以核實該已儲存物件使用的加密與金鑰。
 
-- **以為 IAM 允許就足以存取 KMS。** 金鑰原則也必須直接允許存取，或透過啟用 IAM 原則來允許。
-- **在稽核需要控制權時使用 AWS 受管金鑰。** 您無法編輯其原則或停用它們。
-- **試圖就地加密現有的 RDS 執行個體。** 請使用快照複製。
-- **為了省錢而刪除金鑰。** 在等待期結束後，所有以該金鑰加密的資料都會變得無法復原。
-- **共用以 AWS 受管金鑰加密的快照。** 其他帳戶無法使用該金鑰。請使用客戶受管金鑰。
-- **忽略 KMS 請求成本與限制。** 儲存貯體金鑰與快取可同時降低成本與請求量。
+```json
+[
+  {
+    "Algorithm": "aws:kms",
+    "Key": "arn:aws:kms:eu-west-1:111122223333:key/11111111-2222-4333-8444-555555555555",
+    "BucketKey": true
+  }
+]
+```
 
-## 考試重點
+當傳輸程序需要重新加密既有資料時，請使用受支援的複製或重新加密工作流程，並在變更前評估物件版本、大小、中繼資料與保留期間。核實新版本並保留復原或保留原則要求的任何版本。使用合成物件與預期讀取角色重複測試。將誰能讀取儲存測試資料的驗證與加密組態驗證分開進行。
 
-- 選擇符合控制、稽核與成本需求的金鑰類型。
-- 撰寫或閱讀金鑰原則，並說明金鑰原則、IAM 原則與授權之間的差異。
-- 為各項服務選擇加密選項，包括 S3 SSE 變體、EBS 預設加密與 RDS 快照加密。
-- 辨識用於專屬硬體的 CloudHSM 與用於跨區域設計的多區域金鑰。
-- 使用金鑰停用或刪除來切斷對資料的存取。
+## 證明復原與輪換路徑
 
-## 總結
+金鑰輪換會變更受支援 KMS 金鑰的金鑰材料，同時保留邏輯金鑰。AWS KMS 會保留解密先前版本所加密資料所需的金鑰材料。將別名改指向另一把金鑰是不同操作。已經與舊金鑰關聯的舊物件仍需要該金鑰。在任何刪除或原則變更前，請記錄保留物件或快照仍需哪些金鑰 ID。若舊金鑰無法再使用，即使備份存在，已核准的復原角色也無法讀取它。
 
-- KMS 使用信封加密。金鑰絕不會以純文字離開 KMS。
-- 客戶受管金鑰提供控制權、輪換設定、原則以及透過 CloudTrail 進行的稽核。
-- 金鑰原則是主要控制機制。IAM 原則與授權在此基礎上新增權限。
-- S3 預設加密新物件。EBS、RDS、EFS 與 DynamoDB 皆支援 KMS 金鑰。
-- 現有的未加密資料庫與磁碟區可透過複製快照來加密。
-- 當法規要求時，CloudHSM 提供專屬硬體模組。
+對於跨帳戶還原，請核實儲存服務是否需要共用、複製來源快照或物件或以目的金鑰重新加密，以及接收方在兩把金鑰上各自需要什麼權限。請依特定儲存服務與金鑰類型遵循廠商步驟。復原團隊應使用其預期的短效期工作階段還原隔離的合成樣本以證明存取能力。確認其能掛載測試磁碟區或查詢預期資料列，而另一個角色仍被排除在授權之外。將應用程式逾時與復原時間戳記隨結果一併保存。
+
+:::exam-lens 沿著儲存原則與金鑰原則追蹤所需資料
+檢查每個已儲存物件適用哪把金鑰、誰能使用它，以及適用哪種受支援復原程序。儲存貯體預設值依文件化規則約束新操作。輪換與變更選取的金鑰對既有密文具有不同影響。
+:::
+
+## 驗證目的複本上的加密
+
+在復原演練中，選擇一個以主金鑰加密的訓練物件並追蹤至目的儲存貯體。記錄已核准的復原角色、預期金鑰 ARN 與物件版本。儲存貯體層級設定證明新接受的上傳預設會如何加密。請另外檢查所選物件的中繼資料以確認該版本如何加密，再使用預期復原角色讀取它。
+
+測試第二個缺乏資料存取權限的角色。部署管理員成功讀取並不能證明復原角色擁有全部必要權限。無關角色讀取遭拒則有助於支持職責分離。將這些結果與測試環境及時間一併保存，讓下一次金鑰或儲存貯體原則變更可對照相同復原證據進行檢查。

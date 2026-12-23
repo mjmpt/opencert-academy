@@ -1,100 +1,108 @@
 ---
 id: saa-l-3.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: es
-title: "Diseño de la arquitectura de red: distribución de VPC, direccionamiento IP, enrutamiento, peering y Transit Gateway"
-summary: "Planifique los rangos CIDR de las VPC y las capas de subredes, y conecte muchas VPC con peering, Transit Gateway y servicios compartidos."
+title: "Diseño de arquitectura de red: distribución VPC, direccionamiento IP, enrutamiento, peering y Transit Gateway"
+summary: "Planifique el espacio de direcciones y siga el tráfico en ambos sentidos por una conexión de peering de VPC o Transit Gateway."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html
+    title: "VPC CIDR blocks"
+    checked: 2026-12-23
+    expect: ["cidr block", "overlap"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+    title: "Subnet CIDR blocks"
+    checked: 2026-12-23
+    expect: ["first four ip addresses", "last ip address"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html
+    title: "How VPC route priority works"
+    checked: 2026-12-23
+    expect: ["longest prefix match", "static routes"]
+  - url: https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html
+    title: "How VPC peering connections work"
+    checked: 2026-12-23
+    expect: ["transitive peering", "limitations"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html
+    title: "Transit gateways in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["route table", "route propagation"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html
+    title: "Amazon VPC attachments in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["availability zone", "attachment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["--filters", "destinationcidrblock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Un servicio compartido funciona desde una VPC, pero falla desde otra
+Un minorista añade VPC para una aplicación nueva y un entorno de pruebas. Ambos deben llegar a un servicio interno de facturación, pero los dos entornos deben permanecer aislados entre sí. Cuando la aplicación de pruebas se traslada a una subred nueva, DNS sigue resolviendo el endpoint de facturación, pero el cliente no completa la solicitud. El ticket de cambio pide un diseño de conectividad escalable y pruebas de que el tráfico de respuesta llega a la aplicación.
+:::
 
-## Escenario
+## Reservar el espacio de direcciones antes de crear adjuntos
 
-Un minorista pasa de una cuenta de AWS a doce, y cada equipo creó su propia VPC con el mismo rango 10.0.0.0/16. Ahora el equipo de servicios compartidos no puede conectar las VPC, porque las direcciones solapadas no pueden enrutarse. Mientras tanto, la red local debe llegar a todas las VPC, y una malla rápida de peering necesitaría decenas de conexiones. Le piden crear un plan de direccionamiento y una topología que escale hasta cincuenta VPC.
+Elija bloques CIDR que no se solapen entre las VPC conectadas ni con las redes locales a las que vaya a enrutar el tráfico. Use Amazon VPC IP Address Manager o un plan centralizado y actualizado para registrar las asignaciones y el crecimiento. Cada subred pertenece a una sola AZ. Distribuya cada capa entre AZ distintas si debe sobrevivir a la interrupción de una AZ y reserve espacio para escalar, interfaces de balanceadores de carga, endpoints de VPC y despliegues que ejecuten temporalmente dos versiones. Documente las subredes privadas necesarias para cada capa y especifique la tabla de rutas prevista.
 
-## Lo que necesita saber
-### Direccionamiento de VPC
+Una subred pública tiene una ruta a una puerta de enlace de Internet para el tráfico de Internet. Una instancia también necesita una dirección adecuada y controles de red apropiados para comunicarse con un par externo. Una subred privada puede llegar a destinos IPv4 externos permitidos mediante una puerta de enlace NAT si el diseño de rutas y salida lo requiere. Una subred de base de datos puede usar una tabla de rutas independiente, limitada a las redes necesarias. En la asignación IPv4 estándar de subredes de AWS, AWS reserva las cuatro primeras direcciones y la última de cada subred. Una subred IPv4 /26 contiene 64 direcciones, de las que se pueden asignar 59. La cantidad de direcciones de interfaz disponibles puede limitar un despliegue aunque haya cuota suficiente de instancias.
 
-Una VPC tiene un bloque CIDR IPv4 de entre /16 y /28 (y puede tener bloques CIDR secundarios), además de un bloque IPv6 opcional. Las subredes toman una parte del rango de la VPC y viven en una AZ. AWS reserva cinco direcciones IP en cada subred (las cuatro primeras y la última), así que una /24 tiene 251 direcciones utilizables. Reglas de planificación:
+Para el minorista, elija `10.40.0.0/16` para la VPC de la aplicación y `10.60.0.0/16` para facturación. Reserve otro bloque para pruebas. Divida las subredes de la aplicación de modo que quede espacio para futuras capas. Documente quién administra cada rango y cuáles pueden anunciarse en el concentrador de rutas compartido. Un rango solapado puede no causar problemas mientras dos VPC estén aisladas. Al conectarlas, una ruta no puede identificar de forma fiable cuál es propietaria del rango de destino. Planifique una renumeración o acceso a nivel de servicio antes de depender de CIDR solapados en un adjunto al concentrador.
 
-- **No solapar** los rangos entre VPC ni con las redes locales que vaya a conectar. Use los rangos privados de RFC 1918: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.
-- Planifique el crecimiento: asigne bloques mayores de los necesarios (una /16 por VPC, una /20 o /24 por subred) y reserve rangos por cuenta y Región en un plan central de gestión de direcciones IP. **Amazon VPC IP Address Manager (IPAM)** registra y asigna CIDR entre cuentas y Regiones.
-- Use **subredes separadas por capa y por AZ**: públicas, de aplicación, de datos y, a veces, subredes de endpoints y de administración. Dimensione las subredes según el número de ENI, porque servicios como Lambda dentro de una VPC, los pods de EKS y los endpoints de interfaz consumen direcciones.
-- Considere IPv6: las VPC de doble pila evitan NAT para el tráfico IPv6 saliente usando una puerta de enlace de internet solo de salida.
+Este ejercicio adapta la regla de direcciones reservadas de la [guía de dimensionamiento de subredes de AWS](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html). La subred privada y el plan de lanzamiento son ilustrativos. No se crean recursos de AWS.
 
-### Enrutamiento
-
-Cada subred está asociada a una tabla de rutas. La ruta `local` es automática. Añada rutas hacia una puerta de enlace de internet, una puerta de enlace NAT, una conexión de peering de VPC, un transit gateway, una puerta de enlace privada virtual, un endpoint de VPC o una interfaz de red. Gana la **coincidencia de prefijo más largo**. Las rutas no son transitivas en el peering: si A tiene peering con B y B con C, A no puede llegar a C a través de B. Las asociaciones de borde y las tablas de rutas de gateway permiten colocar dispositivos de inspección en la ruta.
-
-### Peering de VPC
-
-Una **conexión de peering de VPC** es un enlace privado uno a uno entre dos VPC, en la misma cuenta o en cuentas y Regiones distintas. El tráfico se mantiene en la red de AWS sin cuello de botella de puerta de enlace ni de ancho de banda, y el peering dentro de la misma Región no tiene cuota horaria (aplican cargos de transferencia de datos entre AZ y entre Regiones). Límites: no se admiten CIDR solapados, no hay enrutamiento transitivo, no hay enrutamiento de borde a borde a través de la VPN o la puerta de enlace de internet del par, y cada lado necesita rutas y reglas de grupos de seguridad. El peering encaja con un número pequeño de VPC. Con N VPC, una malla completa necesita N(N-1)/2 conexiones, lo que se vuelve inmanejable (50 VPC necesitarían 1.225).
-
-### AWS Transit Gateway
-
-Un **transit gateway** es un concentrador regional que conecta VPC, conexiones VPN y puertas de enlace de Direct Connect, en un modelo de concentrador y radios (*hub and spoke*). Cada VPC crea un **adjunto**. El enrutamiento se controla mediante **tablas de rutas del transit gateway**, que permiten la segmentación, por ejemplo separar producción de desarrollo u obligar al tráfico a pasar por una VPC de inspección. Propiedades:
-
-- Enrutamiento transitivo entre adjuntos, si las tablas de rutas lo permiten.
-- Admite **peering entre Regiones** entre transit gateways, y multidifusión.
-- Se comparte entre cuentas con AWS RAM.
-- Cobra por hora de adjunto y por GB procesado.
-- Escala a miles de VPC, con alto ancho de banda por adjunto de VPC (con un límite por adjunto).
-
-| Característica | Peering de VPC | Transit Gateway |
-|---|---|---|
-| Topología | Uno a uno | Concentrador y radios |
-| Transitivo | No | Sí, según la tabla de rutas |
-| Escala | Pocas VPC | Cientos o miles |
-| Coste | Solo transferencia de datos (misma Región) | Cargo horario por adjunto más procesamiento de datos |
-| Inspección centralizada | Difícil | Natural |
-| Ancho de banda | Sin límite de puerta de enlace | Límite por adjunto |
-
-### Otros patrones de conexión
-
-**AWS PrivateLink** expone un servicio de una VPC a otras como endpoint de interfaz sin exponer toda la red, sin preocuparse por solapamientos de CIDR. Encaja con SaaS y con servicios compartidos que consumen muchas cuentas. **AWS Cloud WAN** gestiona redes globales entre Regiones mediante una política. Una **VPC compartida** (compartir subredes con RAM) permite que muchas cuentas usen una sola VPC, evitando el enrutamiento entre ellas. **Network Firewall** y **Gateway Load Balancer** insertan inspección en una VPC central.
-
-### Ubicación de los recursos
-
-Coloque los recursos donde cumplan los objetivos de latencia, cumplimiento normativo y coste: cerca de los usuarios, en una Región que cumpla la residencia de datos, en subredes de la capa adecuada, y en la misma AZ que los socios con mucho tráfico para reducir la transferencia entre AZ cuando la resiliencia lo permita.
-
-## Cómo funciona en la práctica
-
-Reparar la red del minorista:
-
-1. Adopte un pool de IPAM de 10.0.0.0/8 con asignaciones de /16 por VPC. Plan: producción 10.16.0.0/12 y desarrollo 10.32.0.0/12, red local 10.0.0.0/16.
-2. Vuelva a direccionar las VPC que se solapan (una reconstrucción, ya que no se puede cambiar el CIDR principal). Use CIDR secundarios solo para crecer.
-3. Cree un transit gateway en la Región principal y compártalo con la organización mediante RAM.
-4. Adjunte cada VPC y la puerta de enlace de la VPN Site-to-Site o de Direct Connect. Cree dos tablas de rutas: `prod` y `dev`. Asocie los adjuntos y propague las rutas para que producción llegue a los servicios compartidos y a la red local, pero no a desarrollo.
-5. En cada VPC, añade una ruta para 10.0.0.0/8 hacia el transit gateway en la tabla de rutas de cada subred privada.
-
-```bash
-aws ec2 create-transit-gateway --description "org-hub" --options AmazonSideAsn=64512,DefaultRouteTableAssociation=disable,DefaultRouteTablePropagation=disable
-aws ec2 create-transit-gateway-vpc-attachment --transit-gateway-id tgw-0abc --vpc-id vpc-0111 --subnet-ids subnet-0a subnet-0b
-aws ec2 create-route --route-table-id rtb-0app1 --destination-cidr-block 10.0.0.0/8 --transit-gateway-id tgw-0abc
+```oca-lab
+{
+  "id": "saa-l-3-4-vpc-addresses",
+  "type": "subnet",
+  "title": "Comprobar la capacidad de direcciones de una subred de AWS",
+  "prompt": "El lanzamiento usa 10.40.10.0/26 como subred IPv4 estándar de AWS. Calcule cuántas direcciones se pueden asignar y cuál es el intervalo utilizable.",
+  "trademark": "Amazon VPC and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "cidr": "10.40.10.0/26",
+  "questions": [
+    {"field":"usable","label":"Direcciones IPv4 asignables","answer":"59","explain":"La /26 contiene 64 direcciones. AWS reserva las cuatro primeras y la última, por lo que quedan 59 asignables."},
+    {"field":"first","label":"Primera dirección IPv4 asignable","answer":"10.40.10.4","explain":"Las direcciones terminadas en .0, .1, .2 y .3 están reservadas en esta subred."},
+    {"field":"last","label":"Última dirección IPv4 asignable","answer":"10.40.10.62","explain":"La subred termina en 10.40.10.63. AWS reserva esa última dirección, así que .62 es la última asignable."}
+  ]
+}
 ```
 
-Cálculo de subredes: una /24 da 256 direcciones, menos 5 reservadas, así que 251 utilizables. Una /20 da 4.096, así que 4.091 utilizables.
+Si la subred de una AZ tiene 44 interfaces que usan direcciones, las 15 direcciones libres deben cubrir tanto la nueva flota como cualquier creación simultánea de interfaces. Un cambio que añade 18 interfaces antes de eliminar las antiguas necesita tres direcciones más de las disponibles. Ajuste la ubicación o el orden gradual del despliegue antes de la ventana de cambio. Incluya en el informe la disponibilidad real de la subred y la secuencia del despliegue.
 
-## Errores comunes
+## Elegir un modelo de conexión adecuado a la topología
 
-- **CIDR solapados.** Bloquean las conexiones de peering, VPN y Transit Gateway. Planifique de forma centralizada.
-- **Esperar que el peering sea transitivo.** Usa Transit Gateway o un peering directo.
-- **Olvidar las rutas en ambos lados.** Un peering o un adjunto por sí solo no hace nada sin rutas y reglas de grupos de seguridad.
-- **Subredes demasiado pequeñas.** Los pods, los endpoints y las ENI de Lambda consumen direcciones.
-- **Una única tabla de rutas plana para todo.** Usa tablas de rutas de transit gateway separadas para imponer la segmentación.
-- **Ignorar los cargos por procesamiento de datos del Transit Gateway.** El tráfico intenso este-oeste puede ser más barato por peering.
+| Necesidad | Diseño | Qué verificar |
+|---|---|---|
+| Dos VPC necesitan tráfico privado directo | VPC peering | Peering aceptado y entradas recíprocas en las tablas de rutas |
+| Muchas VPC necesitan un concentrador regional de rutas | AWS Transit Gateway | Rutas de subred al concentrador y tablas y adjuntos correctos en el concentrador |
+| Los equipos de aplicaciones necesitan un servicio compartido y redes separadas | Considere AWS PrivateLink | Configuración del endpoint y del servicio sin enrutar todos los rangos CIDR de las VPC de aplicaciones entre sí |
+| Una VPC debe llegar a dos pares | Dos conexiones de peering distintas o un diseño de tránsito | Qué rutas existen realmente, especialmente si una VPC intermediaria transportaría tráfico |
 
-## Enfoque del examen
+VPC peering es una conexión uno a uno. Si la VPC de aplicaciones tiene peering con la VPC de facturación y esta tiene peering con la VPC de pruebas, no se crea una ruta desde aplicaciones hasta pruebas a través de facturación. Con un concentrador, un adjunto se asocia a una tabla de rutas de Transit Gateway. La tabla asociada determina el reenvío del tráfico que llega por ese adjunto. La propagación controla a qué tablas de Transit Gateway se anuncian las rutas de ese adjunto. Estos controles pueden ser distintos. Use tablas separadas cuando producción y pruebas compartan algunos servicios, pero no deban tener rutas generales entre sí.
 
-- Construya un plan de CIDR que evite solapamientos y deje espacio para crecer.
-- Elija el peering de VPC para pocas VPC, y Transit Gateway para redes numerosas, híbridas y segmentadas.
-- Use PrivateLink para compartir un servicio sin conectividad completa de red.
-- Determine las capas de subredes y la ubicación de los recursos según la latencia y el cumplimiento.
-- Diseñe un enrutamiento que escale a medida que crece el número de VPC.
+Para un adjunto de VPC, seleccione subredes de adjunto en las AZ que necesiten conectividad con Transit Gateway. Compruebe las rutas de las subredes de origen, la tabla de rutas de Transit Gateway asociada al adjunto de origen y las rutas de respuesta necesarias en las subredes de la VPC receptora. Una ruta de destino coincidente en la subred de origen es solo un paso. Si el tráfico de vuelta usa otra tabla de rutas de Transit Gateway, esa tabla debe contener el destino inverso. Pruebe desde cada subred prevista, ya que la ruta de la tabla principal de una VPC puede no coincidir con la tabla asociada a una subred específica.
 
-## Resumen
+## Inspeccionar las rutas de la subred sin modificarlas
 
-- Planifique los CIDR sin solapamientos de forma centralizada. AWS reserva cinco direcciones por subred.
-- Las tablas de rutas deciden los caminos del tráfico. Gana el prefijo más largo.
-- El peering es sencillo, uno a uno y no transitivo.
-- Transit Gateway es el concentrador escalable y transitivo, con segmentación por tablas de rutas.
-- PrivateLink expone solo un servicio, no la red.
-- Las VPC compartidas y Cloud WAN simplifican las redes multicuenta y globales.
+El [ejemplo de tabla de rutas de AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html#examples) usa `describe-route-tables` para consultar metadatos de rutas. Esta adaptación de solo lectura selecciona una tabla existente del entorno de pruebas y muestra rutas y asociaciones de subredes. Sustituya el ID ilustrativo de la tabla y la Región.
+
+```bash
+aws ec2 describe-route-tables --region eu-west-1 \
+  --route-table-ids rtb-0123456789abcdef0 \
+  --query 'RouteTables[0].{VPC:VpcId,Subnets:Associations[].SubnetId,IPv4:Routes[?DestinationCidrBlock!=null].{Destination:DestinationCidrBlock,TransitGateway:TransitGatewayId,State:State}}' \
+  --output json
+```
+
+Para la simulación, suponga que la tabla de la subred de aplicaciones incluye una ruta a `10.60.0.0/16` mediante Transit Gateway y otra ruta `0.0.0.0/0` para la salida general. Un paquete destinado a `10.60.20.15` coincide con la ruta específica /16. AWS suele elegir la coincidencia del prefijo más largo. Una ruta más específica a `10.60.20.0/24` tendría prioridad y podría redirigir el tráfico del servicio. Revise el estado y el destino de la ruta. Si una subred no tiene asociación explícita, compruebe también la tabla principal de la VPC. Una tabla asociada a otra subred puede parecer correcta mientras el endpoint de pruebas usa una tabla distinta.
+
+Si la subred de origen puede enrutar a facturación, pero la subred de facturación no tiene una ruta de vuelta a `10.40.0.0/16`, una lista de rutas en un solo sentido puede parecer correcta aunque la conexión agote el tiempo de espera. Inspeccione la tabla de la VPC de facturación y la tabla de Transit Gateway asociada a su adjunto. Dibuje la ruta en ambas direcciones e identifique la asociación que se usa al entrar en el concentrador. Compruebe las reglas de seguridad solo después de confirmar el recorrido real del cliente. Mantenga una lista separada de comprobaciones de acceso al servicio si el nombre resuelve varias direcciones.
+
+Inicie la prueba de aceptación desde un cliente en cada subred de aplicaciones prevista. Resuelva el nombre del servicio, compare el destino con la ruta y verifique una solicitud de facturación esperada. Si solo falla la subred de pruebas, compare su asociación de rutas efectiva y la ruta de respuesta con las de la subred de aplicaciones que sí funciona. Después, revise las reglas del grupo de seguridad y las ACL de red de la subred para el tráfico previsto. Registre la subred de origen, la dirección de destino, la interfaz o el adjunto y la respuesta correcta de la aplicación. Antes de cerrar el cambio, compruebe que solo estén disponibles las comunicaciones aprobadas.
+
+:::exam-lens Seguir la selección de rutas en ambas direcciones
+El plan de direcciones determina qué redes pueden conectarse. El peering conecta un par de VPC, mientras que Transit Gateway puede proporcionar un concentrador de rutas segmentado. Siga la asociación de la subred de origen en cada búsqueda de destino y después de vuelta al cliente. Compruebe la capacidad de la subred por separado de la accesibilidad de una ruta de red.
+:::

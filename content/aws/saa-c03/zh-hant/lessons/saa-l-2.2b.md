@@ -1,9 +1,41 @@
 ---
 id: saa-l-2.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: zh-hant
 title: "災難復原策略：RPO、RTO 與四種 DR 模式"
 summary: "選擇復原策略，並在區域層級演練中驗證其復原點和服務復原時間。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    title: "Disaster recovery options in the cloud"
+    checked: 2026-12-23
+    expect: ["pilot light", "warm standby", "backup and restore"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+    title: "Business continuity plan (BCP)"
+    checked: 2026-12-23
+    expect: ["recovery time objective", "recovery point objective"]
+  - url: https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
+    title: "What is AWS Elastic Disaster Recovery?"
+    checked: 2026-12-23
+    expect: ["disaster recovery", "recovery instances"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+    title: "AWS Backup restore testing"
+    checked: 2026-12-23
+    expect: ["restore testing plan", "validation"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html
+    title: "AWS CLI reference: backup describe-restore-job"
+    checked: 2026-12-23
+    expect: ["--restore-job-id", "validationstatus"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+    title: "Configuring DNS failover"
+    checked: 2026-12-23
+    expect: ["health check", "failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 :::brief 預約服務必須在一小時內復原

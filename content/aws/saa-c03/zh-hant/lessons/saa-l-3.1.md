@@ -1,115 +1,112 @@
 ---
 id: saa-l-3.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.1]
 lang: zh-hant
-title: "高效能區塊與檔案儲存：EBS、執行個體儲存體、EFS 與 FSx"
-summary: "依據效能需求搭配區塊與檔案儲存：EBS 磁碟區類型、執行個體儲存體、EFS 吞吐量模式與 FSx 系列。"
+title: "高效能區塊與檔案儲存: EBS、instance store、EFS 與 FSx"
+summary: "在選擇區塊儲存或檔案儲存前，先拆分 IOPS、輸送量、延遲、共用與故障需求。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["80,000", "256,000", "st1", "sc1"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html
+    title: "Amazon EBS General Purpose SSD volumes"
+    checked: 2026-12-23
+    expect: ["125 mib/s", "500 iops per gib"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html
+    title: "Amazon EBS Provisioned IOPS SSD volumes"
+    checked: 2026-12-23
+    expect: ["block express", "april 30, 2025"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html
+    title: "AWS CLI reference: ec2 describe-volumes"
+    checked: 2026-12-23
+    expect: ["volume-id", "throughput"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html
+    title: "Amazon EC2 instance store"
+    checked: 2026-12-23
+    expect: ["instance store", "temporary"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/performance.html
+    title: "Amazon EFS performance"
+    checked: 2026-12-23
+    expect: ["elastic", "provisioned", "bursting"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server?"
+    checked: 2026-12-23
+    expect: ["smb", "active directory"]
+  - url: https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html
+    title: "What is Amazon FSx for Lustre?"
+    checked: 2026-12-23
+    expect: ["lustre", "amazon s3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 團隊提出了四項不同的儲存需求
+一家分析公司在 EC2 上執行 PostgreSQL 資料庫，其小隨機寫入要求在尖峰期保持穩定延遲。批次工作程序需要針對大型循序檔案的高輸送量。多個 AZ 中的 Linux 應用程式伺服器需要並行掛載一個報告目錄。Windows 團隊需要由 Active Directory 控制的 SMB 存取。採購單將四者統稱為高速儲存，但變更工單需要為每項工作負載定義獨立的效能與存取目標。
+:::
 
-某交易分析公司在 EC2 上執行 PostgreSQL 資料庫，需要穩定且極低延遲的磁碟 I/O。其批次作業會循序寫入大型日誌檔。位於三個 AZ 的 20 台應用程式伺服器需要一個共用目錄來存放報表，而 Windows 團隊則需要一個具備 Active Directory 權限的 SMB 檔案共用。單一的「快速磁碟」答案無法滿足這四項需求，您必須為每一項選擇合適的儲存類型。
+## 定義效能單位與共用模型
 
-## 核心知識
+IOPS 統計每秒操作數，輸送量衡量每秒位元組數，延遲衡量單次操作耗時。若應用程式以平均 16 KiB 大小發出每秒 18,000 次操作，在該簡化負載下頻寬約為 281 MiB/s。觸及任一上限都可能導致完成操作數低於預期，因此需同時核對兩者。請求大小不同時，相同操作數搬運的資料量也不同。請量測讀寫比例、佇列深度與百分位延遲。
 
-### 決定選擇的效能特徵
+區塊裝置向作業系統呈現一個磁碟區，檔案服務則透過 NFS 或 SMB 等通訊協定公開共用路徑。請判斷不同機器上的程序是否需要對同一目錄進行並行讀寫。掛載區塊磁碟區並不會產生共用檔案語意；即使支援共用區塊裝置的叢集系統也需要相應的協調機制。
 
-儲存效能包含幾個維度：**IOPS**（每秒操作次數，對資料庫等小型隨機讀寫至關重要）、**吞吐量**（MB/s，對日誌與分析等大型循序傳輸非常重要）、**延遲**（每次操作的時間）與**擴展性**（容量可達多大以及可支援多少用戶端）。存取類型也很關鍵：區塊（單一主機、原始磁碟區）、檔案（共用、POSIX 或 SMB 語意）與物件（HTTP，將在下一課說明）。
-
-### Amazon EBS
-
-單一 AZ EBS 磁碟區在該 AZ 內複寫資料。支援的 gp3 和 io2 Multi-AZ 磁碟區會將資料同步複寫到待命 AZ。待命複本在容錯移轉後才能讀寫。
-
-| 類型 | 介質 | 優勢 | 用途 |
-|---|---|---|---|
-| gp3 | SSD | 基準 3,000 IOPS 與 125 MiB/s，IOPS 與吞吐量可獨立於容量外進行設定。 在 AWS 區域，符合磁碟區容量和佈建條件時最高可達 80,000 IOPS 和 2,000 MiB/s。Outposts 有個別限制。 | 大多數工作負載的預設選擇、開機磁碟區 |
-| gp2 | SSD | IOPS 與容量掛鉤（高載點數），較舊世代 | 舊版磁碟區，建議遷移至 gp3 |
-| io2 Block Express | SSD | 相容的 Nitro 執行個體可依設定支援最高 256,000 IOPS 和 4,000 MiB/s | 需要持續高 IOPS 的關鍵資料庫 |
-| io1 | SSD | 佈建 IOPS，較舊世代 | 舊版磁碟區 |
-| st1 | HDD | 低成本、針對吞吐量最佳化 | 大數據、日誌處理、循序存取 |
-| sc1 | HDD | 最低成本的冷儲存 HDD | 不常存取、大型循序資料 |
-
-經驗法則：除非您能明確證明需要超過 gp3 的最大 IOPS 或需要 Multi-Attach，否則請選擇 gp3，有上述需求時再選擇 io2。串流循序工作負載請選擇 st1，而 sc1 僅用於冷資料。HDD 磁碟區無法作為開機磁碟區。效能同時也受限於**執行個體**：EC2 執行個體本身有其 EBS 頻寬與 IOPS 上限，因此在小型執行個體上配置高速磁碟區會造成浪費。**EBS 最佳化**執行個體提供專屬頻寬。您可以在執行中的磁碟區上直接修改類型、大小與 IOPS（Elastic Volumes）。io1 與 io2 上的**Multi-Attach** 可讓同一 AZ 內的多個 Nitro 執行個體連結同一個磁碟區，適用於叢集應用程式。快照為增量備份，而**快速快照還原**可消除從快照建立磁碟區時的首次存取延遲。
-
-### EC2 執行個體儲存體
-
-執行個體儲存體是實體連接至主機的磁碟。它免費提供極高的 IOPS 與吞吐量（在儲存最佳化執行個體上為 NVMe SSD），但資料屬於**暫時性**：若執行個體停止、休眠或硬體故障，資料將會遺失。請將其用於快取、緩衝區、暫存空間，以及像 Cassandra 或 Kafka 這類應用程式本身能容忍節點遺失的複寫資料存放區。切勿將其作為重要資料的唯一複本。
-
-### Amazon EFS
-
-Amazon EFS 是一種適用於 Linux 的全受管彈性 NFS 檔案系統，可由跨多個 AZ 的數千個用戶端共用。它會自動擴展與縮減容量。主要選項包括：
-
-- **吞吐量模式**：**Elastic**（隨工作負載自動擴展吞吐量，建議作為尖峰或不可預測模式的預設選項）、**Provisioned**（獨立於資料大小之外設定固定吞吐量）與 **Bursting**（吞吐量隨儲存的資料量擴展）。
-- **效能模式**：General Purpose（最低延遲，建議使用）與 Max I/O（適用於高度平行工作負載，見於較舊的組態）。
-- **儲存類別**：Standard、Standard-IA、Archive 與 One Zone 變體，並可搭配生命週期管理搬移冷檔案。
-- 在每個 AZ 建立掛載目標並設定安全群組後，透過 TLS 使用 `efs` 掛載協助程式進行掛載。
-
-EFS 可搭配 EC2、ECS 與 EKS 上的容器以及 Lambda 使用。由於其單次操作延遲高於 EBS，在 EFS 上執行資料庫引擎通常不是好選擇。
-
-### Amazon FSx
-
-FSx 提供基於熱門技術建構的全受管檔案系統：
-
-| 服務 | 通訊協定與功能 | 適用時機 |
+| 工作負載 | 候選方案 | 團隊應測試的內容 |
 |---|---|---|
-| FSx for Windows File Server | SMB、Active Directory、DFS、Windows ACL、Multi-AZ | Windows 應用程式、使用者檔案共用、SQL Server 共用儲存 |
-| FSx for Lustre | 平行檔案系統、亞毫秒級延遲、每秒數百 GB 吞吐量、連結至 S3 | HPC、機器學習、媒體算圖 |
-| FSx for NetApp ONTAP | NFS、SMB、iSCSI、快照、複製、分層 | 遷移 NetApp 工作負載、多通訊協定需求 |
-| FSx for OpenZFS | NFS、快照、複製、低延遲 | 遷移 ZFS 或 Linux 檔案伺服器 |
+| EC2 開機磁碟或通用區塊負載 | EBS gp3 | 磁碟區與執行個體的 IOPS 與輸送量上限 |
+| 對延遲要求嚴格的持續交易 I/O | 相容執行個體上的 EBS io2 Block Express | 測試佇列深度下的寫入延遲與輸送量 |
+| EBS 上的大型循序檔案 | 輸送特徵符合時的 EBS st1 | 包含突發餘額在內的全程效能 |
+| 可重新產生的暫時工作空間 | EC2 instance store | 重建時間及節點消失時的行為 |
+| 跨 AZ 並行存取 Linux 報告目錄 | Regional Amazon EFS | NFS 掛載、操作延遲與輸送模式 |
+| 使用目錄身分共用檔案的 Windows 使用者 | Amazon FSx for Windows File Server | SMB 路徑、Active Directory 權限與可用性 |
+| 帶 Lustre 介面與 S3 整合的分散式運算 | Amazon FSx for Lustre | 平行處理輸送量及輸出持久化方式 |
 
-### 選型指南
+## 將 EBS 組態與真實執行個體上限比較
 
-| 需求 | 選擇 |
-|---|---|
-| 開機磁碟區、一般資料庫 | EBS gp3 |
-| 最高持續 IOPS、關鍵任務資料庫 | EBS io2 |
-| 低成本的大型循序吞吐量 | EBS st1 |
-| 極快速的臨時暫存空間 | 執行個體儲存體 |
-| 跨 AZ 的共用 Linux 檔案系統 | EFS |
-| 搭配 AD 的 Windows SMB | FSx for Windows File Server |
-| 與 S3 連結的 HPC 暫存空間 | FSx for Lustre |
-| 來自 NetApp 的混合式 NFS、SMB 與 iSCSI | FSx for ONTAP |
+[EBS gp3 參考](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html) 列出 3,000 基準 IOPS 與 125 MiB/s 基準輸送量。在磁碟區大小充足且符合佈建比例時，目前 AWS 區域上限可達 80,000 IOPS 與 2,000 MiB/s。AWS Outposts 適用單獨上限。提高佈建效能獨立於擴大邏輯磁碟（受上述上限約束）。例如按每 GiB 500 IOPS 計算，要達到 80,000 IOPS 上限至少需要 160 GiB 容量。
 
-## 實務運作方式
+AWS 文件說明所有 io2 磁碟區（含較早建立的磁碟區）皆使用 Block Express 架構。在相容的 Nitro 執行個體上，io2 在文件條件下最高可支援 256,000 IOPS 與 4,000 MiB/s。[EBS 磁碟區類型表](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) 也區分了較舊的 gp2 與 io1 上限。設計時請納入執行個體頻寬與 IOPS 上限，只提高磁碟區佈建無法讓小執行個體突破其 EBS 上限。
 
-針對該分析公司的設計如下：
+單 AZ 磁碟區在其 AZ 內備援儲存。在受支援處，gp3 與 io2 Multi-AZ 磁碟區可同步複寫至獨立的待命 AZ。容錯移轉前待命複本不可讀寫。請在待命 AZ 佈建並演練應用程式與執行個體復原路徑，同時量測跨 AZ 複寫帶來的寫入延遲。
 
-1. 將 PostgreSQL 資料放在依工作集大小調整的 io2 磁碟區上，佈建 20,000 IOPS，並搭配 EBS 上限高於該數值的 EBS 最佳化執行個體。將 WAL 放在獨立的 gp3 磁碟區上。
-2. 由於批次日誌屬於大型循序寫入，將其放在附加至批次處理執行個體的 st1 磁碟區上。
-3. 建立具備 Elastic 吞吐量的 EFS 檔案系統，並在三個 AZ 中建立掛載目標。將其掛載至所有 20 台伺服器以共用報表。
-4. 建立已加入公司 Active Directory 的 FSx for Windows File Server Multi-AZ 檔案系統，以提供 SMB 共用。
-5. 在快取節點上使用執行個體儲存體存放臨時查詢結果，發生故障時再從資料庫重建即可。
+## 檢查測試所用的 EBS 組態
+
+參照 [AWS CLI describe-volumes 範例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-volumes.html#examples)，此唯讀命令直接使用磁碟區 ID 檢視佈建的 IOPS、輸送量與掛載可用區域。請替換為沙盒資源 ID 與區域。
 
 ```bash
-aws ec2 create-volume --availability-zone eu-west-1a --volume-type io2 --size 500 --iops 20000 --encrypted
-aws ec2 modify-volume --volume-id vol-0abc1234 --volume-type gp3 --iops 6000 --throughput 250
-sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
+aws ec2 describe-volumes --region eu-west-1 \
+  --volume-ids vol-0123456789abcdef0 \
+  --query 'Volumes[0].{Type:VolumeType,SizeGiB:Size,IOPS:Iops,ThroughputMiBs:Throughput,AZ:AvailabilityZone}' \
+  --output json
 ```
 
-使用符合應用程式區塊大小與佇列深度的工具（例如 `fio`）進行基準測試，並觀察 CloudWatch 指標 `VolumeQueueLength` 與 `BurstBalance`（適用於 gp2 與 HDD）以掌握飽和狀態。
+以下模擬 gp3 組態展示了一個刻意佈建不足的例子：若應用程式需要 18,000 IOPS 與約 281 MiB/s，實際負載已同時超出兩項佈建值。
 
-## 常見誤區
+```json
+{"Type": "gp3", "SizeGiB": 256, "IOPS": 12000, "ThroughputMiBs": 250, "AZ": "eu-west-1a"}
+```
 
-- **購買超出執行個體負荷能力的 IOPS。** 請務必檢查執行個體的 EBS 上限。
-- **將 EFS 用於交易型資料庫。** 每次操作的延遲過高。
-- **將重要資料存放在執行個體儲存體上。** 資料會隨執行個體消失。
-- **將 HDD 用於隨機 I/O。** st1 與 sc1 是專為循序吞吐量設計的。
-- **出於習慣繼續使用 gp2。** gp3 通常更便宜且效能更可預測。
-- **單一 AZ 的思維。** 單一 AZ EBS 磁碟區在該 AZ 內複寫資料。支援的 gp3 和 io2 Multi-AZ 磁碟區會將資料同步複寫到待命 AZ。待命複本在容錯移轉後才能讀寫。 若需要跨 AZ 同時共用檔案，請評估 EFS 或 FSx。
+為 io2 付費前，請用相同代表性測試比對合理規格的 gp3 與 io2。在暫時磁碟區上使用真實讀寫比例測試，記錄百分位延遲、操作數、頻寬與 EC2 執行個體類型，並同時啟用其他掛載磁碟區以觀察執行個體層級爭用。
 
-## 考試重點
+對於串流讀寫大區塊的批次處理，請記錄整個輸入的持續輸送而非尖峰那一分鐘。一小時讀取 1,024 GiB 光讀取就需平均約 291 MiB/s。若讀寫共用同一路徑，還需疊加寫入量並為應用程式處理留出時間。同時比對預熱檔案快取後以及資料規模足夠大時顯露的較慢儲存表現。
 
-- 根據 IOPS、吞吐量、延遲與成本需求選擇 EBS 磁碟區類型。
-- 判斷何時適合使用執行個體儲存體、EFS、FSx for Windows 或 FSx for Lustre。
-- 了解 EBS 只能附加至單一 AZ 的限制，以及執行個體的效能上限。
-- 為突發性工作負載選擇適當的 EFS 吞吐量模式（Elastic）。
-- 辨識能夠擴展以滿足未來需求的儲存服務。
+## 驗證檔案路徑與故障行為
 
-## 總結
+對於 Linux 報告目錄，請在每個有用戶端的 AZ 放置 Regional Amazon EFS 掛載目標。活動波動且希望輸送量隨需求變化時選擇 Elastic 輸送模式，或依維運模型評估 Provisioned 或 Bursting。從兩個不同子網路掛載目錄，使用應用程式身分驗證讀寫。若用戶端為 Windows 且使用 Active Directory，請透過 FSx for Windows File Server 測試預期 SMB 存取。
 
-- gp3 是預設的 SSD，io2 適用於持續的高 IOPS，st1 與 sc1 則適用於循序與冷資料。
-- 執行個體儲存體速度極快但屬於暫時性。
-- EFS 是共用的彈性 NFS 系統。FSx 則涵蓋 Windows、Lustre、ONTAP 與 OpenZFS 需求。
-- 執行個體上限會限制 EBS 的實際效能。
-- 若需要跨 AZ 同時共用檔案，請評估 EFS 或 FSx。
-- 根據存取模式選擇合適的儲存類型，然後進行量測。
+記錄開啟報告與讀取內容的時間。大檔案傳輸衡量輸送量，而列出並開啟大量小報告同樣考驗中繼資料操作。
+
+instance store 是掛接在主機上的暫時區塊裝置。當應用程式能從持久輸入重建輸出時適合作為暫存空間；若節點可能提前消失且業務需要中間狀態，只在任務結束時定時複製並不夠，請使用持久儲存上的應用程式層級檢查點。對於需要高輸送平行檔案系統並關聯 S3 資料的分散式作業，請依預期用戶端數量評估 FSx for Lustre。
+
+:::exam-lens 將 I/O 與存取需求對應至儲存類型
+分別核對磁碟區與執行個體上的 IOPS、輸送量與延遲。區塊裝置選區塊儲存，用戶端需並行存取共用檔案時選 EFS 或合適的 FSx 服務。將 AZ 韌性與並行存取及時間點復原分開驗證。
+:::

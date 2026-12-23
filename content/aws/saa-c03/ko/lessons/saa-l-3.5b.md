@@ -1,117 +1,110 @@
 ---
 id: saa-l-3.5b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.5]
 lang: ko
 title: "데이터 레이크, 변환 및 분석: S3, Glue, Lake Formation, Athena, EMR 및 AWS Quick Sight"
-summary: "데이터 레이크를 구축하고 보호하며, 형식 간 데이터를 변환하고, 쿼리 및 시각화 서비스를 선택합니다."
+summary: "Athena에서 테스트 데이터셋을 변환하고 쿼리 결과를 비교하며 분석 사용자가 읽을 수 있는 데이터를 확인합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+    title: "What is AWS Lake Formation?"
+    checked: 2026-12-23
+    expect: ["fine-grained access", "data catalog"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena?"
+    checked: 2026-12-23
+    expect: ["standard sql", "amazon s3"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html
+    title: "Examples of Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["parquet", "write_compression"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/ctas-considerations-limitations.html
+    title: "Considerations and limitations for Athena CTAS queries"
+    checked: 2026-12-23
+    expect: ["external_location", "workgroup"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+    title: "Data discovery and cataloging in AWS Glue"
+    checked: 2026-12-23
+    expect: ["data catalog", "metadata"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html
+    title: "What is Amazon EMR Serverless?"
+    checked: 2026-12-23
+    expect: ["spark", "hive"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick?"
+    checked: 2026-12-23
+    expect: ["aws quick sight", "business intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 마케팅 팀은 고객 이메일 없이 판매 합계가 필요합니다
+소매업체는 매장 및 웹 거래를 S3에 저장합니다. 분석가는 일일 dashboard를 만들기 위해 1년치 CSV 파일을 검색합니다. 마케팅 팀은 매장별 합계를 필요로 합니다. 재무 팀은 조정을 위해 거래 상세 정보가 필요합니다. 변경 티켓은 검색되는 데이터를 줄이고 원본 import를 보존하며, 공유 데이터 경로에서 마케팅이 불필요한 고객 상세 정보를 읽을 수 없음을 입증하도록 요구합니다.
+:::
 
-## 시나리오
+## 보존할 입력과 분석 출력을 정의합니다
 
-한 소매 체인이 매장, 웹사이트 및 CRM의 판매 데이터를 한 곳에 모으고자 합니다. 현재 분석가들은 CSV 내보내기 파일을 노트북으로 복사하고 있습니다. S3의 1년 치 CSV에 대한 쿼리는 수 분이 걸리고 비용이 많이 듭니다. 규정 준수 팀은 재무 데이터가 재무 그룹에만 표시되도록 하고, 마케팅 팀이 고객 이메일을 보지 못하도록 하려 합니다. 변환, 쿼리 및 시각화 계층을 갖춘 데이터 레이크를 설계해야 합니다.
+수신된 그대로의 파일은 raw S3 위치에 저장합니다. 표준화된 레코드를 위한 curated 위치와 집계 또는 제한된 view를 위한 별도 consumption 계층을 추가합니다. raw 사본은 schema 문제 또는 변환 실패 후 데이터를 재처리할 수 있게 합니다. 적절한 사람과 job만 사용하도록 접근을 제한합니다. 원본 schema, 위치 및 partition을 AWS Glue Data Catalog에 등록합니다. crawler가 정의를 추론할 수 있지만 팀은 예상 타입으로 schema 변경을 테스트해야 합니다. 예를 들어 앞자리 0이 포함된 식별자가 숫자로 잘못 추론될 수 있습니다. 대표값이 변환 후에도 유지되는지 확인합니다.
 
-## 알아야 할 핵심 내용
+Parquet 같은 columnar 형식은 값을 열별로 묶습니다. 형식과 저장 layout에 따라 일부 열만 사용하는 쿼리는 row-oriented CSV보다 적은 데이터를 읽을 수 있습니다. 날짜별 partition을 사용하면 쿼리에서 partition key를 필터링할 때 다른 날짜 데이터를 건너뛸 수 있습니다. 1년 전체를 요청하는 쿼리는 더 넓은 범위를 읽어야 합니다. 거래마다 파일 하나를 만들지 않습니다. 매우 작은 객체가 너무 많으면 계획과 파일 접근 overhead가 늘 수 있습니다. 현실적인 파일 크기와 일반적인 query predicate로 성능을 측정합니다.
 
-### 데이터 레이크 구성 요소
+| 분석 작업 | AWS 옵션 | 확인할 내용 |
+|---|---|---|
+| S3 파일을 catalog하고 반복 가능한 변환 생성 | AWS Glue Data Catalog와 AWS Glue jobs | schema, partition 등록, job 결과, 출력 검증 |
+| S3 데이터에 직접 가끔 SQL 실행 | Amazon Athena | 검색 바이트, partition filter, workgroup, 쿼리 결과 |
+| 반복되고 동시 실행되는 분석 보고서 | Amazon Redshift 또는 Redshift Serverless | 쿼리 성능, workload 동시성, 선택 구성의 비용 |
+| 맞춤형 Spark 또는 Hive 변환 | Amazon EMR 또는 EMR Serverless | 지원 runtime, 리소스 사용량, 출력 정확성 |
+| catalog된 lake 데이터 접근 제어 | 지원되는 경우 AWS Lake Formation | 각 identity, 열, 행 및 underlying S3 위치의 접근 |
+| 분석 dashboard 표시 | AWS Quick Sight | dataset 권한, viewer 접근, 새로 고침 시각 |
 
-**데이터 레이크**는 일반적으로 Amazon S3에 원시 데이터와 처리된 데이터를 모든 규모로 네이티브 형식 그대로 저장하며, 카탈로그 작성, 변환, 거버넌스, 쿼리 및 시각화를 위해 별도의 서비스를 사용합니다. 일반적인 영역은 원시(랜딩), 정제 또는 큐레이션(규격화된 형식), 소비(보고용 집계)입니다. S3는 내구성, 낮은 비용, 스토리지 클래스 및 이벤트 알림을 제공합니다. 쿼리가 필요한 데이터만 스캔하도록 날짜 등의 열로 데이터를 파티셔닝합니다(예: `s3://lake/sales/year=2026/month=11/`).
+## 공급업체 Athena CTAS 형식 예제를 적용합니다
 
-### 데이터 형식
-
-형식에 따라 비용과 속도가 달라집니다. **CSV**와 **JSON**은 행 지향적이며 읽기 쉽지만 스캔 속도가 느립니다. **Apache Parquet**와 **ORC**는 **열 지향(columnar)** 압축 형식으로, 쿼리가 필요한 열만 읽을 수 있어 스캔되는 바이트와 비용을 줄여 줍니다. 압축 및 파티셔닝을 적용해 CSV를 Parquet로 변환하는 것이 표준 최적화 방법입니다. Avro는 행 기반 스트리밍 및 스키마 발전에 적합합니다. Apache Iceberg와 같은 테이블 형식은 S3 위에 ACID 트랜잭션, 스키마 발전 및 시간 여행(time travel) 기능을 추가합니다.
-
-### AWS Glue
-
-Glue는 서버리스 데이터 통합 서비스입니다. 구성 요소는 다음과 같습니다.
-
-- **Glue Data Catalog**: Athena, Redshift Spectrum, EMR 및 Lake Formation에서 사용하는 중앙 메타데이터 리포지토리(데이터베이스, 테이블, 스키마, 파티션)입니다.
-- **크롤러(Crawlers)**: S3 또는 데이터베이스의 데이터를 스캔하고 스키마를 추론하며 카탈로그 테이블을 생성하거나 업데이트합니다.
-- **ETL 작업**: 추출, 변환 및 적재를 수행하는 Spark(Python 또는 Scala) 또는 Python 셸 작업입니다. Glue Studio와 Glue DataBrew는 시각적 및 코드 없는 준비 기능을 제공합니다. 작업 북마크(Job bookmarks)는 처리된 데이터를 추적하여 작업이 새 데이터만 읽도록 합니다.
-- **워크플로 및 트리거**, 그리고 **Glue Data Quality** 규칙.
-
-서버리스 ETL 및 카탈로그 작성에는 Glue를 사용합니다. Spark, Hive, Presto 프레임워크와 사용자 지정 클러스터를 더 세밀하게 제어하려면 EMR을 사용합니다.
-
-### Amazon Athena
-
-Athena는 Glue Data Catalog를 사용하여 서버 없이 S3의 데이터에 대해 표준 SQL을 직접 실행합니다. 스캔된 데이터당 요금을 지불하므로 Parquet, 압축 및 파티션을 사용하면 비용을 크게 줄일 수 있습니다. 다른 소스에 대한 페더레이션 쿼리, 비용 제어를 위한 작업 그룹, 형식 변환을 위한 CTAS(create table as select)를 지원합니다. 레이크에 대한 임시(ad hoc) 및 비정기 쿼리에는 Athena를 선택합니다.
-
-### Amazon Redshift
-
-Redshift는 빠르고 복잡한 SQL과 많은 동시 사용자를 위한 열 지향 대규모 병렬 데이터 웨어하우스이며, Redshift Serverless, S3 데이터를 쿼리하는 **Spectrum** 및 구체화된 뷰를 제공합니다. 반복적이고 성능이 중요한 분석 및 BI에 선택합니다. Athena는 임시 및 드문 쿼리에 적합하고, Redshift는 무겁고 빈번하며 동시성이 높은 보고에 적합합니다.
-
-### AWS Lake Formation
-
-Lake Formation은 데이터 레이크를 구축하고 보호합니다. S3 위치를 등록하고, 팀별로 S3 및 IAM 정책을 작성하는 대신 중앙 부여 모델을 통해 **세분화된 권한**(데이터베이스, 테이블, 열, 행 및 셀 수준)을 제공합니다. 태그 기반 액세스 제어와 교차 계정 공유를 지원하며 Athena, Redshift Spectrum, EMR 및 Glue에 대해 권한을 적용합니다. 데이터 필터는 마케팅 팀으로부터 고객 이메일과 같은 민감한 열을 숨깁니다.
-
-### Amazon EMR
-
-EMR은 클러스터 또는 서버리스에서 대규모로 Spark, Hive, Presto 등을 실행합니다. 대규모 사용자 지정 처리, 기계 학습 준비 및 프레임워크 튜닝이 필요할 때 선택합니다. 일시적(transient) 클러스터는 비용을 절감합니다.
-
-### 시각화: AWS Quick Sight
-
-AWS Quick Sight는 AWS Quick의 비즈니스 인텔리전스 기능으로, 이전 이름은 Amazon QuickSight입니다. 대시보드와 임베디드 분석을 제공합니다. SPICE는 인메모리 엔진입니다. 데이터세트 권한과 뷰어의 액세스를 확인합니다.
-
-### 서비스 선택
-
-| 요구 사항 | 서비스 |
-|---|---|
-| 카탈로그 및 서버리스 ETL | Glue |
-| S3에 대한 임시 SQL | Athena |
-| 무겁고 반복적인 BI 쿼리, 조인, 다수 사용자 | Redshift |
-| 대규모 사용자 지정 Spark, Hive, Presto | EMR |
-| 데이터 레이크에 대한 중앙 권한 관리 | Lake Formation |
-| 대시보드 및 보고서 | AWS Quick Sight |
-| 검색 및 로그 분석 | OpenSearch Service |
-
-## 실무 작동 방식
-
-소매 체인을 위한 설계입니다.
-
-1. SSE-KMS 암호화 및 퍼블릭 액세스 차단을 적용하여 Firehose, DMS 및 DataSync를 통해 `s3://retail-lake/raw/sales/`에 원시 CSV를 적재합니다.
-2. Glue 크롤러를 실행하여 원시 테이블을 등록한 다음, CSV를 `curated/sales/`에 파티셔닝된 Parquet로 변환하는 Glue ETL 작업을 실행합니다.
-3. Lake Formation에 S3 위치를 등록합니다. 재무 그룹에는 재무 테이블에 대한 액세스 권한을 부여하고, 마케팅 팀에는 `email` 열을 제외하는 데이터 필터를 제공합니다.
-4. 분석가들은 쿼리당 스캔 제한이 설정된 작업 그룹을 통해 Athena로 쿼리합니다. 임원용 대시보드는 Quick을 통해 Athena 또는 Redshift Spectrum에 연결합니다.
-5. S3 수명 주기 규칙을 사용하여 90일 후 원시 데이터를 더 저렴한 클래스로 이동합니다.
-
-Athena로 형식을 변환하는 CTAS 쿼리입니다.
+Athena 가이드의 [CTAS 형식 및 압축 예제](https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html)는 파생 테이블을 Snappy 압축의 Parquet으로 기록합니다. 이 예제는 가상의 raw 판매 테이블에서 하루를 선택하고 교육용 export를 위해 데이터 일부를 투영합니다. 원본 schema는 문자열 partition 열 `sale_day`와 decimal `gross_amount`를 사용합니다. training database `curated`와 raw 테이블 `raw.sales_csv`가 쿼리 실행 전에 있어야 합니다. 실제 sandbox에서 적절한 권한을 가진 Athena workgroup과 test identity를 사용합니다. 이 명령은 새 catalog 테이블을 만들고 파생 데이터를 S3에 기록합니다.
 
 ```sql
-CREATE TABLE curated.sales
-WITH (format = 'PARQUET', external_location = 's3://retail-lake/curated/sales/',
-      partitioned_by = ARRAY['year','month'], write_compression = 'SNAPPY') AS
-SELECT order_id, store_id, amount, email, year, month
-FROM raw.sales_csv;
+CREATE TABLE curated.sales_day_training
+WITH (
+  format = 'PARQUET',
+  write_compression = 'SNAPPY'
+) AS
+SELECT order_id, store_id, gross_amount, sale_day
+FROM raw.sales_csv
+WHERE sale_day = '2026-12-22';
 ```
 
-비용 확인: 1TB의 CSV에 대한 쿼리는 1TB를 스캔합니다. Parquet로 변환하고 12개월 중 1개월에 대해 20개 열 중 3개만 선택하면 스캔량이 그 1%보다 훨씬 줄어들 수 있습니다.
+예제는 query result 위치를 강제하는 workgroup을 전제로 `external_location`을 생략합니다. Athena는 설정된 query result 위치를 바탕으로 새 테이블 위치를 정합니다. workgroup에서 호출자가 CTAS 대상을 지정할 수 있다면 빈 prefix를 사용합니다. Athena는 기존 `external_location`에 데이터가 있으면 이를 덮어쓰지 않습니다. 작업 실패 시 파일이 남을 수 있으므로 대상을 검토하거나 전용 테이블과 정리된 경로로 다시 시도합니다. output을 raw 파일과 분리하고 query result 위치 자체가 팀의 접근 및 보존 규칙을 따르는지 확인합니다.
 
-```bash
-aws lakeformation grant-permissions --principal DataLakePrincipalIdentifier=arn:aws:iam::111122223333:role/finance \
-  --permissions SELECT --resource '{"Table":{"DatabaseName":"curated","Name":"sales"}}'
+같은 필터로 count와 gross total을 비교합니다. 값이 0인 주문과 수정된 거래가 포함된, 입력을 아는 fixture를 사용합니다. 비교에서 decimal 값이 정확한지 검증합니다. 다음 SELECT 문은 읽기 전용이며 CTAS 성공 후 적용할 수 있습니다.
+
+```sql
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM raw.sales_csv WHERE sale_day = '2026-12-22';
+
+SELECT COUNT(*) AS order_count, SUM(gross_amount) AS gross_total
+FROM curated.sales_day_training;
 ```
 
-## 흔한 실수
+형식 변환 전후에 동등한 쿼리에서 Athena가 검색한 바이트와 경과 시간을 기록합니다. 1년치 raw 검색과 하루치 curated 쿼리만을 비교해 형식 개선의 유일한 증거로 삼지 않습니다. 먼저 동일한 데이터 필터와 열 projection을 비교한 다음 partition 제거의 추가 효과를 측정합니다. dashboard가 사전 집계된 판매 합계를 읽으면 쿼리 작업량과 보고된 데이터의 최신성이 모두 달라집니다. aggregate가 갱신되는 시점과 처리 cutoff 이후 입력이 도착했을 때의 동작을 기록합니다.
 
-- **데이터를 CSV로 방치함.** 압축되고 파티셔닝된 Parquet로 변환합니다.
-- **과도한 파티셔닝.** 수백만 개의 작은 파티션은 쿼리를 느리게 만듭니다. 쿼리가 필터링하는 열을 기준으로 파티셔닝합니다.
-- **팀별 버킷 정책으로 액세스 관리.** 열 및 행 제어를 위해 Lake Formation을 사용합니다.
-- **매 쿼리마다 거대한 버킷에서 크롤러 실행.** 일정을 설정하고 적합한 경우 파티션 프로젝션을 사용합니다.
-- **드문 쿼리에 Redshift 사용.** Athena는 유휴 상태에서 비용이 들지 않습니다.
-- **레이크 보안 설정 누락.** 암호화하고, 퍼블릭 액세스를 차단하며, 액세스를 로깅하고 최소 권한을 적용합니다.
+훈련 fixture에 매장 S-05의 거래 두 건이 있으며 합계는 125.00, 세 번째 거래는 0.00으로 수정되었고, 매장 S-09 거래 한 건이 있다고 가정합니다. 두 매장을 합친 총계는 거래 하나가 잘못된 매장에 있어도 맞아 보일 수 있습니다. 매장별 count 및 decimal 합계를 비교하고 알려진 주문 ID 하나와 schema 변경 기록을 확인합니다. 원본 파일이 하나 빠졌다면 변환 오류와 별도로 그 차이를 기록합니다. 이렇게 하면 분석가가 보고서를 게시할지 누락된 데이터를 기다릴지 재현 가능한 방식으로 결정할 수 있습니다.
 
-## 시험 핵심 포인트
+## 데이터를 읽을 수 있는 위치에 접근 제어를 적용합니다
 
-- S3, Glue Data Catalog, Lake Formation 및 Athena로 데이터 레이크를 구축합니다.
-- Glue 또는 Athena CTAS를 사용하여 CSV에서 Parquet로 변환하는 등 데이터 형식을 변환합니다.
-- 작업에 맞게 Athena, Redshift, EMR 또는 Glue를 선택합니다.
-- 열 및 행 수준 권한으로 레이크를 보호합니다.
-- 시각화 방식을 선택하고 행 수준 보안으로 보호합니다.
+Lake Formation은 Glue Data Catalog 메타데이터를 사용해 지원되는 서비스 및 접근 경로에 세분화된 권한을 적용할 수 있습니다. 필요한 경우 원본을 등록하고 필요한 테이블, 열 또는 data filter 권한만 부여합니다. 기존 IAM 기반 구성을 전환하는 중이라면 hybrid access mode를 확인합니다. raw S3 위치와 Athena query result bucket 권한도 검토해야 합니다. 그렇지 않으면 사용자가 의도한 관리형 쿼리 경로 밖에서 파일을 읽을 수 있습니다.
 
-## 요약
+재무 및 마케팅 확인에는 각 팀의 실제 권한을 가진 별도 test identity를 사용합니다. 재무 identity는 필요한 거래 데이터를 쿼리할 수 있습니다. 마케팅 identity는 curated 합계를 쿼리할 수 있어야 하며 승인된 범위를 벗어난 작업을 시도하면 access denied 결과를 받아야 합니다. 거부된 raw 쿼리로 인해 test identity가 접근할 수 있는 새 output이 작성되지 않았는지 확인합니다. 합성 고객 레코드를 사용하고 보호 대상 열은 교육용 export에 포함하지 않습니다. test identity가 의미 계층에서 쿼리할 수 있는 데이터와 직접 접근 가능한 S3 prefix를 문서화합니다.
 
-- 데이터 레이크는 작업별 개별 서비스와 함께 원시 데이터 및 큐레이션된 데이터를 S3에 보관합니다.
-- 열 지향 압축 형식과 파티션은 쿼리 비용과 시간을 줄여 줍니다.
-- Glue는 카탈로그 작성 및 변환을 수행합니다. Athena는 서버리스로 S3를 쿼리합니다. Redshift는 무거운 BI를 처리합니다.
-- Lake Formation은 세분화된 권한을 중앙 집중화합니다.
-- EMR은 대규모 사용자 지정 처리를 수행합니다.
-- AWS Quick Sight은 뷰어에 대한 행 수준 보안과 함께 대시보드를 제공합니다.
+AWS Quick Sight는 AWS Quick의 business intelligence 기능입니다. 이전 자료에서는 Amazon QuickSight라는 이름을 사용합니다. dashboard에서는 선택한 공유 및 데이터 구성에 맞게 dataset과 viewer 권한을 설정하고 지원되는 접근 제어를 확인합니다. 권한이 있는 재무 viewer와 마케팅 viewer에게 표시되는 행을 비교하고 dashboard의 원본이 동일한 데이터 경계를 따르는지 확인합니다. import된 dataset을 사용한다면 원본 query 성능과 별도로 refresh 지연을 측정합니다.
+
+분석가가 의도한 읽기 작업을 승인 기록에 남깁니다. 예를 들어 재무는 주문 ID 하나를 확인하고 일일 총액을 비교하며 마케팅은 매장별 판매 수를 비교할 수 있습니다. dashboard 갱신 시각을 Athena 실행 시간과 함께 기록합니다. 그러면 소비자는 해당 수치를 승인된 특정 데이터 snapshot에 연결할 수 있습니다.
+
+:::exam-lens 각 서비스를 data lake 역할과 연결합니다
+Glue로 데이터를 catalog하고 변환하고, Athena로 지원되는 데이터 원본에 SQL을 실행하며, 분석 workload가 필요로 할 때 Redshift를 사용합니다. Lake Formation은 지원되는 catalog 기반 데이터 경로에 권한을 적용할 수 있습니다. data lake 변경을 완료로 판단하기 전에 쿼리 비용과 접근 결과를 모두 비교합니다.
+:::

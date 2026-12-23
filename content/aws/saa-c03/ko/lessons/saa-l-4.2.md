@@ -1,118 +1,98 @@
 ---
 id: saa-l-4.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
 lang: ko
-title: "비용 최적화된 컴퓨팅: 구매 옵션, Spot, Savings Plans 및 적정 크기 조정"
-summary: "On-Demand, Savings Plans, Reserved Instances 및 Spot 중에서 선택하고, Compute Optimizer로 적정 크기를 조정하며, Graviton 및 서버리스를 사용하고, 비프로덕션 리소스를 예약 중지하여 EC2 및 컨테이너 컴퓨팅 비용을 절감하는 방법을 알아봅니다."
+title: "비용 최적화 컴퓨팅: 구매 옵션, Spot, Savings Plans 및 right-sizing"
+summary: "측정된 수요 프로필로 EC2 구매 옵션을 선택하고 가격 약정과 용량 보장을 구분합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 세 가지 컴퓨팅 workload의 비용이 한 청구서에 보입니다
+출판사는 EC2 web 플릿을 일주일 내내 실행하고 책 출시 때 worker를 추가하며 checkpoint부터 다시 시작할 수 있는 render job을 실행합니다. staging 플릿은 사용자가 없는 밤에도 실행됩니다. 재무 팀은 어떤 지출에 약정할 수 있고 어떤 비용이 수요에 따라 줄 수 있는지 묻습니다. 운영 티켓은 변경 후에도 출시 트래픽과 렌더링 마감이 유지된다는 증거를 요구합니다.
+:::
 
-## 시나리오
+## 구매 방식을 바꾸기 전에 기준 수요를 측정합니다
 
-한 온라인 소매업체가 모두 On-Demand로 120대의 EC2 인스턴스를 실행하고 있습니다. 프로덕션 웹 서버는 큰 인스턴스 유형에서 약 15%의 CPU 사용률로 24시간 가동됩니다. 야간 이미지 처리는 하루 20시간 동안 유휴 상태인 플릿에서 실행됩니다. 개발 및 테스트 환경은 주말 내내 실행됩니다. CFO는 고객 사이트의 성능 저하 없이 이번 분기에 컴퓨팅 지출을 3분의 1로 줄일 것을 아키텍처 팀에 요청했습니다.
+각 workload의 시간별 및 월별 사용량을 나열합니다. 안정적이고 적격인 컴퓨팅을 변동 사용량과 분리합니다. AWS Compute Optimizer 권장 사항과 CloudWatch 데이터를 사용해 과대 할당된 리소스를 찾습니다. 항상 지표와 관측 기간을 검토합니다. 월 평균이 낮은 인스턴스라도 매일 한 시간만 발생하는 피크를 처리한다면 크기가 적절할 수 있습니다. 실제 요청 구성으로 피크의 latency, throughput, 리소스 압력을 수집합니다. 팀이 유지할 것으로 예상하는 리소스에 약정을 적용하도록 먼저 workload의 right-sizing을 합니다.
 
-## 알아야 할 핵심 내용
+staging 플릿이 정해진 근무 시간에만 서비스를 제공한다면 자동 시작 및 중지 일정을 검토하고 예외별 담당자를 지정합니다. EC2 인스턴스를 중지하면 인스턴스 컴퓨팅 비용은 멈출 수 있지만 EBS volume 같은 다른 리소스 비용은 계속될 수 있습니다. staging은 야간 batch 또는 테스트를 실행해야 할 수도 있습니다. 일정이 이런 작업을 허용하는지 확인하고 시간대를 문서화하며 중요한 테스트를 제때 실행할 수 있는지 검증합니다. 남은 storage와 기타 리소스는 별도로 검토합니다.
 
-### 구매 옵션
+| 수요 또는 제약 | 옵션 | 검증 항목 |
+|---|---|---|
+| 불확실하거나 짧게 실행되는 컴퓨팅 | On-Demand | 실제 시간별 사용과 반복 기준 수요 발생 여부 |
+| 인스턴스 family 또는 리전 변경이 예상되는 예측 가능한 비용 | Compute Savings Plans | 시간당 약정에서 적격 지출 및 사용률 |
+| 한 리전에서 안정적인 EC2 family 사용 | EC2 Instance Savings Plans | 인스턴스 범위 일치와 계획된 migration의 기준선 영향 |
+| 기존 EC2 약정과 구성이 맞음 | 해당 EC2 Reserved Instance | 청구 속성 및 Regional 또는 zonal 여부 |
+| 중단을 견딜 수 있는 worker | EC2 Spot Instances | checkpoint 복구와 용량 다양성 |
+| 한 AZ의 특정 EC2 속성에 대해 사용 가능한 용량 보장 | 일치하는 On-Demand Capacity Reservation | 가용 용량, 배치, 복구 요건 |
 
-| 옵션 | 약정 | 할인 | 최적 용도 |
-|---|---|---|---|
-| On-Demand | 없음 | 없음 | 단기, 예측 불가능하거나 새로운 워크로드 |
-| Savings Plans (Compute) | 시간당 달러($) 지출 1년 또는 3년 약정 | 상당함 | 패밀리 또는 리전과 무관하게 EC2, Fargate 및 Lambda 전반의 안정적 사용 |
-| Savings Plans (EC2 Instance) | 단일 리전 내 특정 인스턴스 패밀리 1년 또는 3년 약정 | 더 높음 | 특정 패밀리의 안정적 사용 |
-| Reserved Instances (Standard, Convertible) | 특정 속성에 대한 1년 또는 3년 약정 | 상당함 | 안정적 EC2 및 RDS 등 일부 관리형 서비스 |
-| Spot Instances | 없음 | 대폭 할인 가능 | 내결함성 있고 유연하며 중단 가능한 작업 |
-| 전용 호스트 / 전용 인스턴스 | 다양함 | 없음(프리미엄) | 라이선스 또는 규정 준수 요구 사항 |
+## 가격 할인을 용량 예약과 분리합니다
 
-**Savings Plans**는 약정된 시간당 금액까지 일치하는 사용량에 자동으로 적용됩니다. **Compute Savings Plans**는 인스턴스 패밀리, 크기, OS, 리전 전반과 Fargate 및 Lambda에도 적용되므로 가장 유연합니다. **Reserved Instances**는 인스턴스 속성에 연결되며 **Convertible** RI는 교환할 수 있습니다. **용량 예약(Capacity Reservations)**은 AZ 내 용량을 보장하지만 자체적으로 할인을 제공하지는 않으므로 Savings Plans 또는 RI와 결합하십시오.
+Compute Savings Plans는 기간 동안 시간당 지출 약정에 따라 적격 EC2, Fargate, Lambda 사용량에 적용됩니다. EC2 Instance Savings Plans는 선택한 인스턴스 family와 리전에 범위가 제한됩니다. 약정 조건과 사용량이 일치하면 플랜의 할인 요율이 적용될 수 있습니다. 적격 사용량이 줄어도 사용하지 않은 약정 부분은 비용으로 남습니다. 출판사가 저수요 시간에도 유지할 것으로 예상하는 기준 사용량부터 모델링한 다음 출시 중 On-Demand 요율로 남는 비용을 비교합니다. 인스턴스 family 또는 리전을 옮길 가능성도 예측에 포함합니다.
 
-### Spot Instances
+Savings Plans는 적격 사용량에 요율을 적용합니다. 복구 상황에서 특정 EC2 구성으로 시작할 수 있어야 한다면 실제 AZ 용량은 별도로 예약합니다. On-Demand Capacity Reservation은 특정 인스턴스 속성을 가진 용량 메커니즘입니다. EC2 Zonal Reserved Instance는 일치하는 범위의 용량 예약을 포함할 수 있지만 Regional Reserved Instance는 특정 AZ의 용량을 예약하지 않고 청구 혜택을 제공합니다. 한 메커니즘으로 다른 메커니즘의 목표를 충족하려 하기 전에 현재 계정 약정, 가용성 요구 사항, 인스턴스 일치 규칙을 확인합니다.
 
-Spot은 대폭 할인된 가격으로 예비 EC2 용량을 사용합니다. AWS는 **2분 전 중단 알림**과 함께 용량을 회수할 수 있습니다. Spot은 배치 작업, CI 빌드, 렌더링, 빅 데이터 및 상태 비저장 컨테이너에 적합합니다. 중단에 대비한 설계를 위해 작업을 체크포인트하고, **혼합 인스턴스가 포함된 Auto Scaling 그룹**(On-Demand 기본 용량 + Spot)을 사용하며, 여러 인스턴스 유형과 AZ에 분산하고, 용량 최적화(capacity-optimized) 할당 전략을 사용하여 중단률을 낮춥니다.
+교육용 계산에서 팀이 시간당 10 통화 단위의 약정을 고려하고 한 시간 동안 Savings Plans 요율로 9.8을 사용했다고 가정합니다. 사용률은 98%입니다. 이 수치는 전체 적격 사용량 중 할인된 비율을 나타내지는 않습니다. 후자에는 coverage가 답합니다. 높은 약정 사용률과 함께 상당한 적격 사용량이 On-Demand 요율로 청구될 수 있습니다. 두 보고서를 모두 추적하고 workload별 사용 가정을 추정치와 함께 보관합니다. 더 작은 기준선으로 약정하고 급증분의 일부가 보장되지 않는 것을 의도적으로 수용할 수도 있습니다.
 
-### 적정 크기 조정(Right-sizing)
+## 실제 보고 기간의 사용률을 읽습니다
 
-**AWS Compute Optimizer**는 CloudWatch 지표를 분석하여 EC2, Auto Scaling 그룹, EBS, Lambda 및 Fargate 기반 ECS에 더 나은 인스턴스 유형과 크기를 추천합니다. 약정을 구매하기 전에 먼저 적정 크기를 조정해야 하며, 그렇지 않으면 낭비되는 리소스에 약정하게 됩니다. 더 나은 추천을 받으려면 메모리 지표용 CloudWatch 에이전트를 설치하십시오.
+[Savings Plans 사용률 가이드](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html)는 백분율 계산 방법을 설명합니다. [AWS CLI 사용률 참조](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html)는 기간과 응답 필드를 정의합니다. 아래 읽기 전용 query는 교육용 보고 기간의 집계값을 표시합니다. Cost Explorer 권한이 있는 profile 및 비용 보고 계정을 사용합니다. API의 지원 lookback 기간 안에 있는 완료 기간으로 날짜 경계를 바꿉니다. 시작일은 포함되고 종료일은 제외됩니다.
 
-### 비용을 낮추는 아키텍처 선택
-
-- **Graviton**(Arm 기반) 인스턴스는 호환되는 워크로드에서 더 나은 가성비를 제공하는 경우가 많습니다.
-- **Auto Scaling**은 하루 종일 피크 기준으로 크기를 잡는 대신 수요에 맞춰 용량을 조정합니다.
-- Lambda 및 Fargate와 같은 **서버리스** 서비스는 실제 사용량에 대해서만 요금을 청구하므로 스파이크가 있거나 볼륨이 낮은 워크로드에 좋습니다.
-- **컨테이너**는 인스턴스당 더 많은 워크로드를 집적합니다.
-- **예약(Scheduling)**: Instance Scheduler 또는 EventBridge 규칙을 사용하여 업무 시간 외에 개발 및 테스트 인스턴스를 중지합니다.
-
-### 가시성
-
-서비스, 계정 및 태그별 사용량을 보려면 **Cost Explorer**를, 약정 규모를 파악하려면 **Savings Plans 추천**을, 알림에는 **AWS Budgets**를 사용하고, 각 팀이 자체 비용을 확인할 수 있도록 **비용 할당 태그**를 사용합니다.
-
-## 실무 작동 방식
-
-소매업체의 계획입니다.
-
-```text
-1. 가시성: 비용 할당 태그 활성화(team, env). 태그별 Cost Explorer 확인
-2. 적정 크기 조정: Compute Optimizer -> CPU 15%의 웹 계층 m5.2xlarge -> 부하 테스트 후 m7g.large (Graviton)
-   Auto Scaling 최소 4, 최대 16, 대상 추적 CPU 50%
-3. 약정: 적정 크기 조정 후 안정적 기준선(적정 크기 조정 후 On-Demand 지출의 약 70%)에 대해
-   1년 Compute Savings Plan 구매
-4. Spot: 혼합 인스턴스 정책을 적용한 Auto Scaling 그룹으로 이미지 처리 플릿 구성,
-   OnDemandBaseCapacity 0, 6개 인스턴스 유형에 걸친 Spot, capacity-optimized, S3에 작업 체크포인트 저장
-5. 예약: 개발/테스트 인스턴스는 평일 19:00 중지, 07:00 시작, 주말에는 중지 유지
-6. 추적: Cost Explorer에서 매월 절감액 검토, 목표의 80%에서 Budgets 알림 설정
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-배치 플릿을 위한 혼합 인스턴스 정책 조각입니다.
+선택한 계정의 데이터에 다른 팀과 적용 가능한 모든 AWS 서비스가 포함되는지 기록합니다. 다른 서비스의 지출이 남은 약정 부분을 소비하면서 web workload는 줄었는데 집계가 건강해 보일 수 있습니다. 검토에서 약정이 실제로 무엇을 포함하는지, 그 사용이 지속될지 확인합니다. 같은 보고 범위로 연속 기간을 비교합니다. 이 실습 query는 수치를 읽을 뿐 가격 약정을 만들거나 구매하거나 변경하지 않습니다.
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## Spot 중단을 연습하고 결과당 비용을 측정합니다
 
-### 대략적인 절감액 계산
+중지 후 재개할 수 있는 rendering job에 Spot을 사용합니다. durable storage에 checkpoint를 저장하고 교체 인스턴스가 이를 읽을 수 있는지 확인합니다. 일정이 허용하면 호환되는 인스턴스 유형과 용량 pool 범위를 사용해 한 pool의 중단이 전체 대기열을 멈추지 않도록 합니다. EC2는 Spot 인스턴스 중지 또는 종료 전에 보통 2분 전 알림을 보냅니다. 해당 중단 동작에서 hibernation을 선택하면 즉시 시작됩니다. checkpoint 정책이 알림을 제때 받는 것에 의존하지 않게 합니다.
 
-웹 계층 비용이 On-Demand로 월 40,000 USD이고 적정 크기 조정을 통해 절반인 20,000 USD로 줄어든다면, 그중 70%(14,000 USD)를 30% 할인율의 Savings Plan으로 커버할 경우 약 4,200 USD를 추가로 절감합니다. 배치 플릿용 Spot과 개발/테스트 일정 관리는 추가 절감을 가져옵니다. 순서가 중요합니다. 먼저 적정 크기를 조정하고, 그다음 약정하고, 나머지를 최적화하십시오.
+훈련 작업에서 encoding job이 절반 진행된 시점에 worker 하나를 잃는 상황을 시뮬레이션합니다. 다음 worker가 마지막 checkpoint를 복구해 중단 없이 실행한 job과 동일한 최종 output을 만드는지 확인합니다. 작업을 다시 처리하는 시간과 다른 worker를 기다리는 시간을 측정합니다. 재시작이 반복되어 마감이 불가능해지면 단위 요율이 낮아도 적합한 선택이 아닐 수 있습니다. 중단을 견딜 수 없는 요청이나 작업에는 적절한 안정 용량을 유지합니다.
 
-### 약정 모니터링
+AWS Graviton으로 이전할 때는 절감을 추정하기 전에 애플리케이션 아키텍처와 build dependency를 테스트합니다. Lambda 또는 Fargate로 이전한다면 동일 workload에서 실제 실행 시간, 리소스, 요청 수, 용량 요구 사항을 비교합니다. 서비스 목표와 변경 창을 비교에 포함합니다. 완료한 대표 workload와 그 소비량에 맞춰 확인할 수 있을 때 비용 추정이 유용합니다.
 
-약정은 실제로 사용될 때만 비용을 절감합니다. **Savings Plans 사용률(utilization)** 및 **적용 범위(coverage)** 보고서를 모니터링합니다. 사용률이 낮으면 너무 많이 약정한 것이고, 적용 범위가 낮으면 더 약정할 수 있다는 뜻입니다. 분기마다 검토하고, 곧 떠날 인스턴스 패밀리에 약정하지 않도록 계획된 마이그레이션과 새 약정을 조율하십시오.
+:::exam-lens 예측 가능한 사용, 중단 허용도, 용량 요구 사항을 맞춥니다
+실제 안정 사용량을 상용 약정과 비교합니다. 다시 시작할 수 있는 작업에 Spot을 쓰고 동작을 측정합니다. 시나리오에서 특정 AZ의 AWS 용량이 필요하면 해당 용량 보장 메커니즘을 명시적으로 확인합니다.
+:::
 
-### 컨테이너 및 서버리스 비용
+## 구매 결정을 계약 일정과 비교합니다
 
-컨테이너의 경우 **EC2 기반 ECS 및 EKS**를 사용하면 Savings Plans, Spot 용량 공급자 및 빈 패킹(bin packing)을 활용해 인스턴스를 채울 수 있습니다. **Fargate**는 인스턴스 관리를 제거하고 중단 가능한 태스크용 **Fargate Spot**을 지원하며 Compute Savings Plans도 Fargate에 적용됩니다. Lambda의 경우 비용은 요청 수, 기간 및 메모리 크기에 따라 달라지며, 메모리가 클수록 더 빨리 끝나 비용이 더 적게 드는 경우도 있으므로 실제 측정으로 튜닝하십시오. 높은 볼륨으로 상시 실행되는 Lambda 함수는 컨테이너가 더 저렴할 수 있습니다. 사용 패턴에 따라 모델을 선택하십시오. 안정적인 고부하는 약정이 적용된 인스턴스가 유리하고, 스파이크성 또는 저부하는 서버리스가 유리합니다.
-
-### 절감을 유지하는 거버넌스
-
-아무도 책임지지 않으면 절감 효과가 사라집니다. 각 팀에 태그별 월간 비용 보고서를 제공하고, 소유자에게 알림이 가는 계정별 AWS Budgets를 설정하며, AWS Organizations 서비스 제어 정책 또는 태그 정책을 사용해 새 리소스에 비용 할당 태그를 필수로 지정하십시오. 매달 상위 10개 비용 변동을 간단히 검토하면 잊혀진 부하 테스트 플릿이나 데모용으로 시작된 과도한 크기의 인스턴스 같은 새로운 낭비를 조기에 발견할 수 있습니다.
-
-## 흔한 실수
-
-- **적정 크기 조정 전에 Reserved Instances 또는 Savings Plans 구매.**
-- **폴백 없이 상태 저장형, 중단 민감 워크로드를 Spot에서 실행.**
-- **단일 Spot 인스턴스 유형만 사용하여** 중단 가능성 증가.
-- **비프로덕션 환경을 연중무휴 24시간 가동 상태로 방치.**
-- **호환되는 워크로드에 대한 Graviton 간과.**
-- **태그 지정 누락으로** 어느 팀도 비용을 책임지지 않음.
-
-## 시험 핵심 포인트
-
-- 워크로드에 맞게 On-Demand, Savings Plans, Reserved Instances, Spot 및 전용 옵션 중에서 선택합니다.
-- 중단을 허용하는 Spot 기반 아키텍처를 설계합니다.
-- Compute Optimizer로 적정 크기를 조정하고 Auto Scaling을 사용합니다.
-- 서버리스, 컨테이너, Graviton 및 예약 중지를 사용하여 컴퓨팅 비용을 절감합니다.
-
-## 요약
-
-- 먼저 적정 크기를 조정한 다음 안정적 사용량에 대해 Savings Plans 또는 RI로 약정합니다.
-- Spot은 중단 가능하고 유연한 워크로드에 대해 큰 할인을 제공합니다.
-- Compute Savings Plans는 여러 서비스와 리전에 걸쳐 가장 높은 유연성을 제공합니다.
-- 비프로덕션 리소스를 예약 중지하고 가변 부하에는 Auto Scaling을 사용합니다.
-- 약정의 사용률과 적용 범위를 추적합니다.
+현재 애플리케이션 종료일, 계획된 migration, 재무 팀의 승인 예정일을 기록합니다. 겹치는 기간의 보장 사용량을 예측합니다. 이전 환경이 종료된 후 예상 사용률을 다시 계산해 일시적인 migration 급증이 다년 약정을 결정하지 않게 합니다. 재무 약정을 수정하더라도 용량 예약이 필요한 수요가 있다면 메모를 남깁니다.

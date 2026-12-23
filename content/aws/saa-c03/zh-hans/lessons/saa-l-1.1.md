@@ -1,129 +1,101 @@
 ---
 id: saa-l-1.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: zh-hans
-title: "安全访问 AWS 资源：IAM 身份、策略与评估逻辑"
-summary: "设计谁以及什么可以访问 AWS 资源：根用户、IAM 用户、组、策略、MFA 以及 AWS 如何决定允许或拒绝。"
+title: "安全访问 AWS 资源: IAM 身份、策略与评估逻辑"
+summary: "设计最小权限的 AWS 角色，验证其身份策略，并核实允许和拒绝的操作。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM"
+    checked: 2026-12-23
+    expect: ["temporary credentials", "least-privilege"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "permissions boundary"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
+    title: "IAM policy testing with the IAM policy simulator"
+    checked: 2026-12-23
+    expect: ["policy simulator", "live aws environment"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html
+    title: "IAM Access Analyzer examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["validate-policy", "policy-document"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 审计询问谁可以下载财务报告
+一家媒体公司在开发人员笔记本电脑上发现了永久性 AWS 凭证，且遗留访问没有明确的所有者。财务部门要求团队为对账任务运行器授予已批准报告的读取权限，并将其他数据保持受限。它还需要证明员工使用临时会话，且新工作负载仅获得其支持工单中列出的权限。
+:::
 
-一家媒体公司运营着 14 个 AWS 账户。开发人员在笔记本电脑上保存长期访问密钥。一位支持工程师将主账户的根用户密码存放在共享电子表格中。一项新的合规规定要求：任何人都不能获得超出工作所需的权限，每位员工都必须使用 MFA，且能够创建 IAM 角色的开发人员绝不能为自己授予管理员权限。您需要在下一次审计前重新设计授权模型。
+## 在编写权限之前先选择身份
 
-## 核心知识
+仅在需要账户级任务时使用 AWS 账户根用户。保护其登录安全，强制要求 MFA，并删除所有根访问密钥。为账户保留经授权的恢复流程。在集中管理成员账户根访问的组织中，检查组织对成员根凭证和特权任务的处理方式。日常管理应使用单独分配、具有可识别会话和日志记录的管理角色。
 
-### 账户中的身份
+对于访问 AWS 的员工，请使用 IAM Identity Center 等联合身份认证。员工通过已配置的身份提供商登录，并获取具有已批准访问权限的临时会话。将 MFA 关联到已配置的登录流程，并使用专用测试身份进行验证。IAM 用户是一种持久身份，某些已记录的遗留工具可能需要它，但对其所需的任何凭证都应采用最小权限原则以及经所有者审查的计划。IAM 组用于汇总 IAM 用户以分配权限。组本身不能成为资源策略中的主体。
 
-每个 AWS 账户都始于一个**根用户（root user）**，即与创建账户时所用电子邮件地址绑定的身份。它拥有完全且不受限制的访问权限，某些任务只能由它执行，例如关闭账户或更改支持计划。请将其视为应急（break-glass）身份：为其启用 MFA，删除其所有访问密钥，将凭证存放在保险库中，并且不要将其用于日常工作。
+工作负载通过其计算服务支持的 IAM 角色获取权限。角色包含决定谁或什么可以承担该角色的信任策略，以及决定所生成会话可以执行哪些操作的权限策略。将应用程序角色与负责部署的人员分开，使各自仅拥有所需权限。在财务工单中，对账作业需要读取已存储的报告。其部署者可能需要独立的构建和部署权限，但无需同时保留读取报告的权限。
 
-**IAM 用户**是一种带有名称和凭证（控制台密码、访问密钥或两者兼有）的长期身份。AWS 最佳实践是避免为人员创建 IAM 用户，而应改用带有临时凭证的联合身份认证。IAM 用户仅保留给无法担任角色的遗留工具使用。**IAM 组**是 IAM 用户的集合。您将策略附加到组，每位成员都会继承这些策略。组不能作为资源策略中的主体，且组不能包含其他组。
+## 将策略评估应用于具体请求
 
-**IAM 角色**是一种拥有权限但没有永久凭证的身份。任何被允许担任该角色的人或服务都会收到临时凭证。角色将在下一课详细介绍。在本课中，请记住人员应通过角色或 IAM Identity Center 访问 AWS，而工作负载应使用角色。
-
-### 策略：权限的语言
-
-策略是由语句组成的 JSON 文档。每条语句包含 `Effect`（Allow 或 Deny）、`Action`、`Resource`，以及可选的 `Principal` 和 `Condition`。AWS 定义了多种策略类型，考试要求您了解哪种策略对应哪种设计问题。
-
-| 策略类型 | 附加对象 | 作用 |
+| 策略 | 目的 | 需要核实的问题 |
 |---|---|---|
-| 基于身份的策略 | 用户、组或角色 | 向该身份授予权限。包括 AWS 托管策略、客户托管策略和内联策略。 |
-| 基于资源的策略 | S3 存储桶、SQS 队列或 KMS 密钥等资源 | 向列出的主体授予权限，包括其他账户中的主体。 |
-| 权限边界 | 用户或角色 | 设置基于身份的策略可赋予该身份的最大权限。其本身不授予任何权限。 |
-| 服务控制策略（SCP） | 组织根、OU 或账户 | 为 AWS Organizations 中的账户设置最大权限。其本身不授予任何权限。 |
-| 会话策略 | 角色会话或联合会话 | 进一步限制单次临时会话的权限。 |
+| Identity-based policy | 向用户、组或角色授予选定权限 | 所请求的操作是否被允许用于精确的资源？ |
+| Resource-based policy | 控制哪些主体可以访问受支持的资源 | 资源是否信任预期的身份或账户？ |
+| Permissions boundary | 限制用户或角色可获得的基于身份的权限 | 被委派的身份是否受限于已批准的权限集合？ |
+| Service control policy | 为组织内受覆盖的账户设置最大权限边界 | 防护栏是否允许该成员账户中的活动？ |
+| Resource control policy | 为组织内受覆盖的资源设置可用权限 | 资源侧防护栏是否允许所请求的资源操作？ |
+| Session policy | 限制临时会话的权限 | 该操作是否符合当前会话范围？ |
 
-AWS 托管策略适合起步阶段。客户托管策略更适合生产环境，因为您可以控制其内容和版本，并可将其附加到多个身份。内联策略属于单一身份，并随该身份一起删除；仅在需要严格一对一绑定时使用。
+从精确的请求开始。记录主体、操作、资源以及策略使用的所有条件值。请求默认没有权限。适用的显式拒绝会覆盖允许。对于通过身份策略获得允许的身份，除该策略外，还需评估其 permissions boundary 和适用的组织控制。在实际配置中，资源策略、跨账户信任以及特定服务的授权要求也可能影响结果。请参考评估文档确认哪些策略适用于该主体和资源，而不要把小型练习当作完整的 AWS 策略模拟器。
 
-### AWS 如何评估请求
+在委派角色创建时，应在适用处要求使用已批准的 permissions boundary，并限制谁可以更改边界或信任关系。Permissions boundary 本身不授予任何权限。如果角色需要新的数据路径，请对照预期工作负载审查权限请求，并保留此前正常运行的策略版本。在为整个组附加宽泛的托管策略之前，先评估客户托管策略的复用性和范围。
 
-当主体发出请求时，AWS 会构建请求上下文（谁、什么操作、哪个资源、哪些条件），并评估所有适用的策略。评估逻辑简明扼要，值得牢记：
+## 调整厂商的 S3 策略示例
 
-1. 默认情况下，每个请求都会被拒绝。这就是**隐式拒绝**。
-2. 任何适用策略中的**显式拒绝**都会立即终止评估。拒绝始终优先。
-3. 否则，请求需要一条允许语句。在同一账户内，只要没有权限边界、SCP 或会话策略阻止，基于身份的策略或基于资源的策略中的允许语句即可生效。
-4. 如果身份带有权限边界，或账户位于 SCP 之下，则该操作也必须获得这些策略的允许。有效权限是它们的交集。
-
-条件用于细化语句。常见的条件键包括 `aws:SourceIp`、`aws:MultiFactorAuthPresent`、`aws:PrincipalOrgID`、`aws:RequestedRegion` 和 `aws:SecureTransport`。通过条件，您可以规定“仅允许来自公司 IP 范围的请求、仅限启用 MFA 时、仅限本组织内部”。
-
-### 多因素认证
-
-MFA 添加了第二重身份验证。AWS 支持通行密钥与 FIDO 安全密钥、虚拟身份验证器应用和硬件 TOTP 令牌。对于根用户以及任何拥有控制台访问权限的人员，MFA 都是基本要求。您可以通过策略强制启用 MFA，即当 `aws:MultiFactorAuthPresent` 为 false 时，拒绝除设置设备所需操作以外的所有操作。
-
-### 实践中的最小权限
-
-最小权限意味着仅授予完成任务所需的权限。您在第一天通常无法精确知晓全部所需权限。常规做法是先从 AWS 托管的职能策略开始，观察实际使用情况，然后再逐步收紧。IAM Access Analyzer 可以根据 CloudTrail 活动生成策略、报告未使用的访问权限，并标记与账户或组织外部共享的资源。定期审查用户、角色和访问密钥的最后使用信息，并移除过时条目。
-
-### 用于委派管理的权限边界
-
-假设您希望开发人员能够为 Lambda 函数创建自己的角色，但不能将权限提升至管理员级别。您可以向开发人员授予仅在请求设置特定权限边界时才允许 `iam:CreateRole` 和 `iam:AttachRolePolicy` 的策略，方法是使用 `iam:PermissionsBoundary` 条件键。这样，无论他们附加什么策略，其创建的任何角色都会受到该边界的上限约束。
-
-## 实践运作方式
-
-以下策略会在用户未启用 MFA 时拒绝除 MFA 自助服务之外的所有操作。它与正常允许策略一起附加到名为 `Developers` 的组。
+[Amazon S3 基于身份的策略示例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html)展示了限制在某个前缀内的对象权限。下面的调整版本适用于在已批准培训前缀中按已知键检索对象的作业运行器。请将其保存为练习目录中的 `reports-read.json`。存储桶名称仅为示例。S3 存储桶列出操作使用存储桶 ARN 和 `s3:ListBucket` 操作。而读取已知对象则使用 `s3:GetObject` 和对象 ARN。运行器的工单只要求读取对象，不需要单独的列出操作。
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "DenyAllExceptMfaSetupWithoutMfa",
-      "Effect": "Deny",
-      "NotAction": [
-        "iam:CreateVirtualMFADevice",
-        "iam:EnableMFADevice",
-        "iam:ListMFADevices",
-        "iam:ResyncMFADevice",
-        "sts:GetSessionToken"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" }
-      }
+      "Sid": "ReadApprovedReports",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::finance-training/approved/*"
     }
   ]
 }
 ```
 
-按以下步骤应用场景中的重新设计方案：
-
-1. 为每个账户中的根用户启用 MFA，删除根访问密钥，并将凭证存放在由两位指定保管人共管的保险库中。
-2. 用联合身份访问取代 IAM 用户（见后续课程）。对于仍需 IAM 用户的遗留工具，为其分配一条精细策略并轮换其密钥。
-3. 按工作职能将人员分组，并将客户托管策略附加到相应组。
-4. 将上述强制 MFA 的策略添加到每个人员组。
-5. 创建一个权限边界策略，列出开发人员可以使用的服务。仅允许 `Developers` 组在附加该边界的前提下创建角色。
-6. 启用 IAM Access Analyzer，每月审查其发现的外部访问和未使用权限报告。
-
-在正式依赖策略之前，您可以使用 IAM 策略模拟器或 CLI 测试策略：
+[AWS CLI 策略验证示例](https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html)使用 IAM Access Analyzer 的 `validate-policy` 命令。由于该示例面向角色权限，本变体显式选择 `IDENTITY_POLICY`。请在沙盒中使用经授权的 AWS CLI v2 身份运行该命令。它仅分析本地文档，不会附加策略或授予权限。
 
 ```bash
-aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::111122223333:user/dev1 \
-  --action-names s3:GetObject \
-  --resource-arns arn:aws:s3:::reports-bucket/q3.csv
+aws accessanalyzer validate-policy --region eu-west-1 \
+  --policy-type IDENTITY_POLICY --policy-document file://reports-read.json
 ```
 
-## 常见误区
+检查验证结果，并将允许的操作和 ARN 与作业工单进行比较。验证会根据 IAM 策略语法和最佳实践检查文档。由于该结果不代表已部署账户中的全部策略和访问条件，请单独核实实际访问情况。在包含合成报告的沙盒中，担任培训角色并读取 `approved/` 中的已知对象。尝试读取另一个测试前缀中的已知对象，并确认访问被拒绝。同时检查写入操作是否仍在允许的操作范围之外。如果已批准的读取失败，请检查精确的主体和请求上下文、角色权限以及存储桶控制。记录观察结果时不要暴露报告内容。
 
-- **将根用户用于日常任务。** 请创建管理员角色或 Identity Center 权限集，将根用户保留给少数必需任务。
-- **误以为权限边界或 SCP 能授予访问权限。** 它们只设定上限。身份仍需在自身策略中拥有允许语句。
-- **忘记显式拒绝优先于允许。** SCP 或边界中的宽泛拒绝无法被其他位置的精细允许覆盖。
-- **在代码或 AMI 中嵌入访问密钥。** 工作负载应使用角色。密钥会通过代码仓库、日志和镜像泄露。
-- **使用通配符操作和资源。** `"Action": "*", "Resource": "*"` 与最小权限背道而驰。请使用具体的操作、ARN 和条件。
-- **从不审查最后使用数据。** 未使用的用户和密钥对攻击者而言就是免费通道，务必及时清理。
+保持作业权限证据处于最新状态。角色所有者会审查已批准的操作列表，并在作业变更时移除多余权限。IAM Access Analyzer 发现、CloudTrail 活动和最后访问数据都可以为审查提供参考。某些操作并不频繁，例如定期恢复。在决定是否可以安全移除看似未使用的权限之前，请先与负责团队核实这些使用场景。审查应区分日常运营所需的访问权限与由单独工作流管理的应急访问权限。
 
-## 考试重点
+:::exam-lens 将策略类型与访问决策对应起来
+确定执行者和精确的请求。信任策略控制谁可以担任角色。身份策略或资源策略提供权限，边界和组织控制在适用处限制范围。经过验证的最小权限设计既包括预期的成功访问，也包括范围外操作被拒绝的证据。
+:::
 
-- 为人员、工作负载和遗留工具选择正确的身份，并说明为何应避免长期密钥。
-- 将 MFA 和根用户加固作为账户保护类题目的首选答案。
-- 在基于身份的策略与基于资源的策略之间做出选择，并使用权限边界安全地委派角色创建。
-- 推演策略评估逻辑：隐式拒绝、显式拒绝，以及与权限边界和 SCP 的交集。
-- 选择最小权限工具：IAM Access Analyzer、最后使用信息、策略模拟器。
+## 工作负载或路径变更时重新测试
 
-## 总结
+使用工作负载实际将使用的同一角色运行策略检查。使用管理配置文件运行命令的开发人员行使的是另一组权限，无法验证部署。在同一个培训存储桶中准备两个对象。一个放在已批准前缀内，另一个放在旁边。允许的读取应返回已批准的对象。相邻读取应返回授权错误。为每次测试记录角色 ARN、存储桶和对象键。不要把对象内容写入工单。
 
-- 根用户仅用于应急任务，必须受 MFA 保护且不保留访问密钥。
-- 人员使用联合身份和角色，工作负载使用角色，带密钥的 IAM 用户只是例外情况。
-- 基于身份的策略授予权限，基于资源的策略可跨账户授予权限，权限边界和 SCP 仅设定上限。
-- 显式拒绝始终生效，默认状态为隐式拒绝。
-- 使用 MFA、源 IP 和组织 ID 等条件可使权限更加精确。
-- 利用 Access Analyzer 和最后使用数据将权限保持在最低限度。
+变更所有者随后可以审查常见的后续需求。工作负载需要按日期前缀查找报告。向已批准存储桶添加 `s3:ListBucket` 与向对象 ARN 添加 `s3:GetObject` 是不同的变更。评估预期的前缀筛选条件，并在下次测试中加入对相邻前缀的列出尝试。在整个测试过程中保留之前已部署读取路径的权限。

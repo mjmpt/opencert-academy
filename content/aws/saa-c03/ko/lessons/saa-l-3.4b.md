@@ -1,100 +1,107 @@
 ---
 id: saa-l-3.4b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: ko
-title: "엣지 및 하이브리드 네트워킹: CloudFront, Global Accelerator, 로드 밸런서 선택, VPN 및 Direct Connect"
-summary: "지연 시간을 줄이고 네트워크 액세스를 확장하기 위해 엣지 서비스, 로드 밸런서 및 하이브리드 연결 옵션을 선택합니다."
+title: "엣지 및 하이브리드 네트워킹: CloudFront, Global Accelerator, load balancer 선택, VPN 및 Direct Connect"
+summary: "엣지 및 하이브리드 네트워크 경로를 각각 선택하고 트래픽, 준비 상태, 장애 조치를 검증합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-12-23
+    expect: ["edge location", "origin"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-12-23
+    expect: ["static ip", "anycast"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html
+    title: "Use traffic dials to adjust traffic flow to Regions"
+    checked: 2026-12-23
+    expect: ["traffic dial", "new connections"]
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
+    title: "Tunnel options for AWS Site-to-Site VPN"
+    checked: 2026-12-23
+    expect: ["1.25 gbps", "5 gbps", "transit gateway"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html
+    title: "AWS Direct Connect Resiliency Toolkit"
+    checked: 2026-12-23
+    expect: ["maximum resiliency", "failover test"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/monitoring-cloudwatch.html
+    title: "Monitor AWS Direct Connect with CloudWatch"
+    checked: 2026-12-23
+    expect: ["connectionstate", "connectionbpsingress"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html
+    title: "AWS CLI reference: directconnect describe-connections"
+    checked: 2026-12-23
+    expect: ["connectionstate", "bandwidth"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-23
+    expect: ["endpoint network interfaces", "endpoint policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 서로 다른 세 트래픽 경로에는 서로 다른 마감 시간이 있습니다
+부품 공급업체는 전 세계에 웹 카탈로그를 게시하고, 유통업체가 사용하는 TCP 통합 서비스를 제공하며, 매일 창고 기록 5십진 TB를 AWS로 보냅니다. 고객은 이미지를 빠르게 내려받아야 합니다. 유통업체는 고정 진입 주소를 allowlist에 등록하고 리전 장애 시 재연결하기를 원합니다. 창고 팀은 연결 사고가 있어도 아침 처리 창 전에 데이터를 받아야 합니다.
+:::
 
-## 시나리오
+## 프로토콜과 진입점에 맞춰 엣지 서비스를 선택합니다
 
-한 멀티플레이어 게임 스튜디오가 프랑크푸르트와 버지니아에서 서버를 호스팅하고 있습니다. 아시아 지역의 플레이어들은 공용 인터넷을 통해 250ms의 지연 시간과 간헐적인 패킷 손실을 겪고 있습니다. 스튜디오의 마케팅 사이트는 정적 콘텐츠와 동적 콘텐츠가 혼합되어 있으며 단일 리전에서 제공됩니다. 또한 스튜디오 사무실은 하루 수 테라바이트 규모의 빌드 아티팩트를 위해 AWS VPC로의 안정적이고 빠른 프라이빗 연결이 필요합니다. 적합한 엣지, 로드 밸런싱 및 하이브리드 연결 옵션을 선택해야 합니다.
-
-## 알아야 할 핵심 내용
-
-### Amazon CloudFront
-
-CloudFront는 수백 개의 엣지 로케이션을 갖춘 콘텐츠 전송 네트워크입니다. HTTP 및 HTTPS 콘텐츠를 캐시하며, 가까운 위치에서 뷰어 연결을 종료하고 오리진까지 AWS 네트워크를 사용하여 동적 요청도 가속합니다. 웹사이트, API, 비디오 스트리밍, 소프트웨어 다운로드 및 S3 정적 콘텐츠에 사용합니다. 주요 기능으로는 캐시 정책 및 오리진 요청 정책, TTL, 무효화, 서명된 URL 및 쿠키, 필드 수준 암호화, 장애 조치용 오리진 그룹, WebSocket 지원, Lambda@Edge 및 CloudFront Functions, WAF 및 Shield 통합, S3용 오리진 액세스 제어 등이 있습니다. HTTP 지연 시간 개선과 오리진 부하 감소에 적합한 선택입니다.
-
-### AWS Global Accelerator
-
-Global Accelerator는 애플리케이션 앞단에 두 개의 고정 **애니캐스트** IP 주소를 제공합니다. 트래픽은 가장 가까운 엣지 로케이션에서 AWS 글로벌 네트워크로 진입하여 백본을 거쳐 하나 이상의 리전에 있는 정상 엔드포인트(ALB, NLB, EC2 인스턴스 또는 탄력적 IP)로 이동합니다. TCP와 UDP를 지원하므로 게임, VoIP 및 IoT에 적합합니다. 상태 확인과 **트래픽 다이얼**은 DNS 캐싱 지연 없이 몇 초 만에 리전 간 트래픽을 전환합니다. 비 HTTP 워크로드와 고정 IP가 필요한 HTTP 워크로드에서 성능과 빠른 장애 조치를 개선합니다.
-
-| 요구 사항 | CloudFront | Global Accelerator |
+| 요구 사항 | 옵션 | 검증 항목 |
 |---|---|---|
-| 정적 및 동적 HTTP 콘텐츠 캐시 | 예 | 캐싱 없음 |
-| 프로토콜 | HTTP, HTTPS, WebSocket | TCP, UDP |
-| 고정 애니캐스트 IP | 아니요(DNS 이름) | 예, 두 개 |
-| DNS TTL 없는 빠른 리전 장애 조치 | 오리진 그룹 | 예, 기본 제공 |
-| 일반적 용도 | 웹사이트, 미디어, API | 게임, VoIP, 비 HTTP, 고정 IP 허용 목록 |
+| 재사용 가능한 HTTP 객체를 사용자 가까이 전달 | Amazon CloudFront | 캐시 동작, origin 요청 및 클라이언트 응답 시간 |
+| 지원되는 애플리케이션에 고정 글로벌 IP 주소 제공 | AWS Global Accelerator | 진입 주소, 엔드포인트 준비 상태 및 장애 조치 후 새 연결 성공 여부 |
+| 리전 내부에서 hostname 또는 경로에 따라 HTTP 요청 라우팅 | Application Load Balancer | 경로별 listener 규칙과 target 상태 |
+| 고정 주소 요건이 있는 리전 target으로 TCP 흐름 전달 | Network Load Balancer | listener 프로토콜, 주소 및 실제 클라이언트 연결 |
+| 다른 VPC에 하나의 프라이빗 서비스 노출 | 적절한 AWS PrivateLink endpoint | DNS 확인, 지원되는 경우 endpoint policy, 허용된 서비스 요청 |
 
-### 로드 밸런서 선택
+CloudFront는 캐시에 적합한 HTTP 응답을 사용자 가까이 저장합니다. URL에 버전이 포함된 제품 이미지는 더 긴 캐시 수명을 사용할 수 있습니다. 로그인한 사용자의 주문 상태 응답에는 적절한 동작과 인증이 필요합니다. 캐시 적중과 origin 부하를 따로 측정합니다. 한 캐시 객체의 낮은 지연이 캐시되지 않은 요청의 성능까지 알려주지는 않습니다. 애플리케이션에 여러 target group으로 HTTP 라우팅이 필요하면 엣지 뒤에 ALB를 사용합니다.
 
-마케팅 사이트의 백엔드에는 경로 기반 라우팅이 가능한 ALB가 적합합니다. 고정 IP가 필요한 게임 서버의 UDP 및 TCP 트래픽에는 NLB를 사용하며, 선택적으로 Global Accelerator 뒤에 배치합니다. Gateway Load Balancer는 검사 어플라이언스에 적합합니다. 인터넷 연결용 로드 밸런서는 퍼블릭 서브넷에, 내부용 로드 밸런서는 프라이빗 서브넷에 배치합니다. 여러 AZ, 적합한 경우 교차 영역 로드 밸런싱, ACM 인증서를 통한 TLS 오프로드를 활성화합니다. 블루/그린 및 카나리아 배포에는 가중치 기반 대상 그룹을 사용합니다.
+Global Accelerator 표준 accelerator는 고정 anycast 진입 주소를 제공합니다. AWS 네트워크는 endpoint 상태, 클라이언트 위치 및 accelerator 설정에 따라 관련 트래픽을 리전 endpoint로 전달합니다. 이는 고정 글로벌 주소를 요구하는 유통업체의 TCP 요건에 맞을 수 있습니다. HTTP 응답 캐시는 제공하지 않습니다. 대표적인 유통업체 네트워크에서 두 고정 주소와 새 클라이언트 연결을 테스트합니다. 장시간 유지되는 TCP 연결은 endpoint가 사용할 수 없게 된 후 재연결이 필요할 수 있습니다. 해당 클라이언트 동작을 시간 측정에 포함합니다.
 
-### Site-to-Site VPN
+traffic dial은 특정 리전 endpoint group에 이미 전달될 트래픽의 비율을 제어합니다. accelerator 전체가 받은 모든 요청 중의 비율은 아닙니다. 팀이 값을 변경하면 새 연결에 적용되며 기존 연결을 종료해 트래픽을 이동시키지는 않습니다. 샌드박스에서 새 연결의 목적지와 이미 성립되어 계속 실행 중인 연결의 목적지를 비교합니다. endpoint 상태와 애플리케이션 경로가 일치하는지 확인합니다. traffic dial 변경으로 필요한 애플리케이션 프로토콜을 구현하지 않은 endpoint를 고칠 수는 없습니다.
 
-AWS Site-to-Site VPN은 인터넷을 통해 온프레미스 네트워크와 가상 프라이빗 게이트웨이 또는 트랜짓 게이트웨이 간에 IPsec 터널을 생성합니다. 각 연결에는 이중화를 위해 서로 다른 AZ에 두 개의 터널이 포함됩니다. 설정이 빠르고 비용이 저렴합니다. 처리량은 터널당 제한되며(표준 터널 최대 약 1.25Gbps) 품질은 인터넷 상태에 따라 달라집니다. 트랜짓 게이트웨이를 사용하면 **동일 비용 다중 경로(ECMP)**로 여러 터널을 집계하여 더 많은 대역폭을 확보할 수 있습니다. 라우팅은 BGP(동적) 또는 정적 경로를 사용합니다. **가속화된 VPN**은 성능 향상을 위해 Global Accelerator 엣지 로케이션을 통해 터널을 전송합니다. **AWS Client VPN**은 개별 사용자용 관리형 VPN입니다. Transit Gateway 또는 AWS Cloud WAN에 연결되는 지원 Large Bandwidth Tunnel은 최대 5 Gbps입니다. 실제 처리량을 측정하십시오.
+## 사용 가능한 처리량을 기준으로 하이브리드 링크를 산정합니다
 
-### AWS Direct Connect
+하루 5십진 TB라면 payload만 고려한 평균 네트워크 트래픽은 24시간에 분산할 경우 약 463 Mbps입니다. 전송 가능 시간이 6시간뿐이면 overhead 전 평균은 약 1.85 Gbps입니다. 두 번째 수치가 창고 마감에 필요한 최소치입니다. 원본 디스크, 프로토콜 overhead, 재시도를 관찰합니다. 같은 시간대에 링크의 일부를 사용하는 다른 애플리케이션도 고려합니다. 장애 후 따라잡기 전송을 위한 여유를 두고 실제 데이터셋으로 백업 용량을 테스트합니다.
 
-Direct Connect는 온프레미스 사이트(또는 파트너 위치)에서 AWS로의 전용 프라이빗 네트워크 연결을 제공하여 일관된 지연 시간과 대역폭을 보장합니다. 전용 연결은 1, 10 또는 100Gbps(제공되는 경우 그 이상) 속도를 지원하며, 파트너의 호스팅 연결은 더 낮은 속도를 제공합니다. 다음과 같은 가상 인터페이스를 사용합니다.
+AWS Site-to-Site VPN은 지연 시간 및 용량 요구 사항에 따라 기본 경로나 백업 경로가 될 수 있습니다. 각 연결에는 터널 두 개가 있습니다. 각 터널을 개별적으로 테스트하고 온프레미스 장비 장애까지 견뎌야 한다면 장비와 연결이 독립적인지 확인합니다. [AWS VPN 터널 가이드](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html)는 표준 터널에 최대 1.25 Gbps, Transit Gateway 또는 Cloud WAN에 연결된 적격 Large Bandwidth Tunnel에 최대 5 Gbps를 문서화합니다. 공개 최대값과 실제 사용 가능한 전송 속도는 다를 수 있습니다. 선택한 attachment 토폴로지, 가용 대역폭 및 라우팅 정책으로 6시간 창을 충족할 백업 설계를 판단합니다.
 
-- **프라이빗 VIF**: 가상 프라이빗 게이트웨이 또는 Direct Connect 게이트웨이를 통해 VPC에 연결합니다.
-- **트랜짓 VIF**: Direct Connect 게이트웨이를 통해 트랜짓 게이트웨이에 연결합니다.
-- **퍼블릭 VIF**: 퍼블릭 IP를 사용하여 S3와 같은 AWS 퍼블릭 서비스에 연결합니다.
+AWS Direct Connect는 워크로드에 맞는 용량을 선택할 수 있는 전용 연결을 제공합니다. [Resiliency Toolkit](https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html)으로 연결 이중화 모델을 비교하고 장애 조치를 연습합니다. 위치, 장비 또는 공급자 경로를 공유하는 두 회선은 동시에 실패할 수 있습니다. 물리 경로, virtual interface, 라우팅 상태를 확인한 후 창고 클라이언트에서 중복 경로를 테스트합니다. 인터넷 기반 VPN을 정상 데이터 경로로서 Direct Connect로 교체할 때는 조직의 트래픽 보호 요건을 별도로 확인합니다.
 
-**Direct Connect 게이트웨이**는 여러 리전의 VPC에 연결합니다. Direct Connect는 **기본적으로 암호화되지 않습니다**. 암호화가 필요한 경우 그 위로 VPN을 실행하거나 지원되는 전용 연결에서 MACsec을 사용합니다. 복원력을 위해 AWS는 서로 다른 위치의 이중화된 연결과 백업용 VPN을 권장합니다. 새 연결의 리드 타임은 수 주가 걸릴 수 있습니다.
+## 변경 창에 연결 메타데이터를 확인합니다
 
-| 옵션 | 설정 시간 | 대역폭 | 일관성 | 암호화 |
-|---|---|---|---|---|
-| Site-to-Site VPN | 수 분에서 수 시간 | 표준 터널당 최대 1.25 Gbps, 지원되는 Large Bandwidth Tunnel당 최대 5 Gbps | 가변적(인터넷) | IPsec |
-| Direct Connect | 수 주 | 연결당 1~100Gbps | 일관적 | 선택 사항(MACsec 또는 VPN) |
-| Direct Connect 위 VPN | 수 주 | 터널당 제한 | 일관적 | IPsec |
-
-### AWS PrivateLink 및 엔드포인트
-
-PrivateLink는 인터페이스 엔드포인트를 통해 VPC에서 AWS 서비스, 자체 서비스 및 SaaS에 프라이빗하게 액세스할 수 있도록 하며, 트래픽은 인터넷을 거치지 않고 엔드포인트 외의 라우팅 테이블 변경도 필요하지 않습니다. 서비스 공급자 VPC에서는 NLB(또는 GWLB)를 서비스 프런트엔드로 결합합니다.
-
-## 실무 작동 방식
-
-게임 스튜디오를 위한 구성입니다.
-
-1. 두 개의 리스너(UDP 7777 및 TCP 443)를 갖춘 Global Accelerator를 생성하고, 프랑크푸르트와 버지니아의 NLB를 가리키는 엔드포인트 그룹을 만든 뒤 트래픽 다이얼을 각각 100%로 설정합니다. 플레이어는 두 개의 고정 IP를 사용합니다.
-2. 마케팅 사이트 앞단에 CloudFront를 배치하고 정적 자산용 S3 오리진과 동적 페이지용 ALB 오리진을 연결합니다. WAF 웹 ACL을 추가합니다.
-3. 사무실의 경우 인근 위치에서 10Gbps Direct Connect 전용 연결을 주문하고, 트랜짓 게이트웨이와 연결된 Direct Connect 게이트웨이로 향하는 트랜짓 VIF를 구성합니다.
-4. BGP를 사용하는 백업 경로로 동일한 트랜짓 게이트웨이에 Site-to-Site VPN을 생성하고, Direct Connect 경로에 더 높은 로컬 기본 설정(local preference)을 사용합니다.
-5. CloudWatch에서 `ConnectionState`와 터널 상태를 모니터링합니다.
+[AWS CLI describe-connections 참조](https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html)는 각 연결의 상태, 포트 대역폭 및 위치가 응답에 포함된다고 설명합니다. 아래 읽기 전용 명령은 샌드박스 연결 하나를 선택합니다. 예시 ID와 연결을 소유한 리전을 바꿉니다.
 
 ```bash
-aws globalaccelerator create-accelerator --name game-accel --ip-address-type IPV4 --enabled
-aws ec2 create-vpn-connection --type ipsec.1 --customer-gateway-id cgw-0abc --transit-gateway-id tgw-0abc
+aws directconnect describe-connections --region eu-west-1 \
+  --connection-id dxcon-01234567 \
+  --query 'connections[].{Id:connectionId,State:connectionState,PortBandwidth:bandwidth,Location:location}' \
+  --output json
 ```
 
-전송량 추정: 하루 5TB는 40 x 10^12비트이며 86,400초로 나누면 평균 약 460Mbps입니다. 단일 1Gbps Direct Connect 링크로 평균적으로는 충분하지만 여유가 거의 없으므로 10Gbps를 사용합니다.
+이 시뮬레이션 결과는 연결 상태와 명목 포트 대역폭을 표시합니다. location은 예시 코드입니다. 결과에는 창고 전송에 사용할 수 있는 대역폭이나 virtual interface 상태가 보고되지 않습니다.
 
-## 흔한 실수
+```json
+[
+  {"Id":"dxcon-01234567","State":"available","PortBandwidth":"10Gbps","Location":"example-dx-site"}
+]
+```
 
-- **UDP 게임 트래픽에 CloudFront 사용.** CloudFront는 HTTP와 HTTPS를 처리합니다. Global Accelerator와 NLB를 사용합니다.
-- **Direct Connect가 암호화된다고 가정함.** 필요한 경우 MACsec 또는 VPN을 추가합니다.
-- **단일 Direct Connect 링크 구성.** VPN 백업과 함께 서로 다른 위치에 이중화를 구축합니다.
-- **빠른 전환을 위해 DNS 장애 조치에 의존함.** 리졸버는 캐시합니다. Global Accelerator는 대기 없이 전환합니다.
-- **안정적인 멀티 기가비트 처리량에 VPN 사용.** Direct Connect를 사용하거나 최소한 여러 터널에 걸쳐 ECMP를 사용합니다.
-- **BGP 경로 기본 설정 누락.** 두 경로가 동일한 접두사를 광고하므로 트래픽이 잘못된 경로로 이동할 수 있습니다.
+승인된 failover 연습 전에 두 회선을 비교합니다. 물리 경로의 경우 CloudWatch `ConnectionState` 메트릭은 연결이 활성화되면 1, 비활성화되면 0입니다. virtual interface 상태와 온프레미스 라우터가 AWS 대상에 보내고 받는 BGP 경로를 확인합니다. 그런 다음 알려진 창고 기록 묶음을 전송하고 바이트 수, 경과 시간, 검증된 완료 여부를 측정합니다. 중복 경로에서 같은 전송을 다시 수행하거나 대표 샘플을 측정해 따라잡기 시간을 추정합니다. 선택된 경로와 애플리케이션이 다시 사용 가능해진 시점을 기록합니다.
 
-## 시험 핵심 포인트
+백업 경로가 2분 후 사용 가능해졌지만 700 Mbps만 유지한다고 가정합니다. 그 속도로는 하루치 payload 전체를 옮기는 데 15시간 이상 걸립니다. 빠르게 재연결하면 짧은 네트워크 가용성 목표는 충족하더라도 창고의 아침 마감은 놓칠 수 있습니다. 먼저 중요한 기록을 옮기고 여유 용량이 생길 때 나머지를 보내는 fallback을 테스트합니다. 연속성 계획에는 각 그룹의 검증된 완료 시간을 별도로 기록합니다.
 
-- 프로토콜, 캐싱 및 고정 IP 요구 사항에 따라 CloudFront와 Global Accelerator 중 선택합니다.
-- 계층 7 라우팅, 계층 4 및 고정 IP에 적합한 로드 밸런서를 선택합니다.
-- 속도, 비용, 설정 시간 및 암호화 요구에 따라 VPN, Direct Connect 또는 두 가지 조합을 선택합니다.
-- 프라이빗 서비스 액세스에는 PrivateLink를 사용합니다.
-- 사용자와 대역폭이 증가함에 따라 확장할 수 있도록 설계합니다.
+## 광범위한 라우팅이 필요하지 않을 때는 프라이빗 서비스 접근을 사용합니다
 
-## 요약
+다른 VPC의 워크로드가 유통업체 검증 서비스만 필요하다면 적절한 PrivateLink 구성이 제공하는 interface endpoint를 사용해 전체 VPC 간 연결을 열지 않고 접근할 수 있습니다. 필요한 서브넷에 endpoint network interface를 프로비저닝하고 각 네트워크에서 애플리케이션이 확인하는 DNS 이름을 검증합니다. endpoint를 사용할 수 있는 주체와 서비스가 허용된 caller를 식별하는 방식을 확인합니다. 프라이빗 endpoint의 성공 응답과 Transit Gateway attachment 같은 더 광범위한 연결을 거친 응답을 구별합니다.
 
-- CloudFront는 엣지 로케이션에서 HTTP 콘텐츠를 캐시하고 가속합니다.
-- Global Accelerator는 TCP 및 UDP에 대해 고정 애니캐스트 IP와 빠른 장애 조치를 제공합니다.
-- 계층 7에는 ALB, 계층 4 및 고정 IP에는 NLB, 어플라이언스에는 GWLB를 사용합니다.
-- Site-to-Site VPN은 빠르고 암호화됩니다. Direct Connect는 프라이빗하고 일관적이지만 기본적으로 암호화되지 않습니다.
-- 백업이나 암호화를 위해 Direct Connect와 VPN을 결합합니다.
-- PrivateLink는 전체 네트워크 연결 없이 서비스를 프라이빗하게 노출합니다.
+엣지 경로와 창고 경로는 서로 독립적으로 실패할 수 있습니다. endpoint를 사용할 수 없게 되는 상황을 시뮬레이션하고, 새 유통업체 연결이 복구 리전에 도달하는지 확인한 후 파트너 요건과 시간을 비교합니다. 하이브리드 연습에서는 예상 트래픽 양으로 백업 전송을 테스트합니다. 라우팅, 재연결, 전송 시간을 분리하여 관찰한 애플리케이션 동작과 함께 티켓을 닫습니다.
+
+:::exam-lens 병목을 해당 경로와 연결합니다
+CloudFront는 HTTP 콘텐츠를 캐시합니다. Global Accelerator는 고정 진입점을 제공하고 새 연결을 리전 endpoint로 라우팅합니다. Site-to-Site VPN과 Direct Connect는 네트워크를 연결하고 PrivateLink는 선택한 서비스에 접근하게 합니다. 마감 시간에 백업 링크를 의존하기 전에 실제 처리량과 경로 다양성을 확인합니다.
+:::

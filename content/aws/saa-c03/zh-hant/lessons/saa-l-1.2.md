@@ -1,111 +1,104 @@
 ---
 id: saa-l-1.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: zh-hant
-title: "安全的 VPC 設計：子網路、安全群組、網路 ACL、NAT 與端點"
-summary: "設計具備公有與私有子網路、安全群組、網路 ACL、NAT 閘道與 VPC 端點的 VPC 架構。"
+title: "安全 VPC 設計: 子網路、安全群組、網路 ACL、NAT 與端點"
+summary: "設計三層 VPC，並將已核准的通訊路徑與應保持阻擋的網路路徑分開驗證。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
+    title: "Example VPC routing options"
+    checked: 2026-12-23
+    expect: ["internet gateway", "private subnet"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control AWS resource traffic using security groups"
+    checked: 2026-12-23
+    expect: ["stateful", "security group"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network ACLs"
+    checked: 2026-12-23
+    expect: ["stateless", "lowest numbered"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "availability zone"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["gateway endpoint", "dynamodb"]
+  - url: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+    title: "What is Reachability Analyzer?"
+    checked: 2026-12-23
+    expect: ["reachability analyzer", "configuration analysis tool"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html
+    title: "AWS CLI reference: describe-network-insights-analyses"
+    checked: 2026-12-23
+    expect: ["networkpathfound", "eni_sg_rules_mismatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief 報告應用程式移入私有子網路
+一家零售商正在將單一伺服器替換為公有 Application Load Balancer、私有應用程式目標與隔離的 PostgreSQL 層。變更工單只允許客戶存取負載平衡器。應用程式目標必須能夠存取資料庫與 S3。維運人員必須證明已核准的工作流程運作正常，且對私有應用程式與資料庫資源的直接存取仍受到限制。
+:::
 
-一家醫療保健新創公司執行一個三層式 Web 應用程式：公有網站、應用程式層與 PostgreSQL 資料庫。滲透測試發現資料庫子網路設有通往網際網路閘道的路由、應用程式伺服器具有公有 IP，且執行個體透過公用網際網路存取 S3。您必須重新設計網路，使只有負載平衡器能從網際網路存取，並且前往 AWS 服務的流量保持在 AWS 網路內部。
+## 在撰寫規則前先定義預期網路路徑
 
-## 核心知識
+在符合可用性目標所需的 AZ 之間，分別為負載平衡器、應用程式與資料庫層建立獨立子網路。公有子網路具有指向 internet gateway 的路由以處理網際網路流量。網際網路存取也取決於定址與網路規則。只將需要該公有路徑的資源放在其中。應用程式目標可在 ALB 後方使用私有 IP 位址。當資料庫子網路只需要內部 VPC 連線且不需要一般網際網路路徑時，可使用隔離路由表。
 
-### VPC 建置區塊
-
-**VPC** 是單一區域中具有 CIDR 範圍的私有網路。**子網路（subnet）**位於單一可用區域（AZ）內。當子網路的路由表具有通往**網際網路閘道（internet gateway）**的路由，且執行個體具有公有位址時，該子網路為**公有子網路**。當子網路沒有此類路由時，為**私有子網路**。**路由表（route table）**決定每個目的地的流量去向：VPC 範圍使用 `local`，`0.0.0.0/0` 前往網際網路閘道或 NAT 閘道，以及前往對等連線（peering）、Transit Gateway 或 VPN 的路由。最精確的路由會優先套用。
-
-常見的模式是在至少兩個 AZ 中建立三層架構：用於負載平衡器與 NAT 閘道的公有子網路、私有應用程式子網路，以及完全沒有網際網路路由的私有資料子網路。
-
-### 安全群組
-
-安全群組是附加到網路介面（即執行個體、負載平衡器、RDS 資料庫或 VPC 中的 Lambda 函式）的虛擬防火牆。需了解的特性：
-
-- 它是**具狀態的（stateful）**：若允許請求進入，無論傳出規則為何，都會允許回應傳出。
-- 它只有**允許（allow）**規則，沒有拒絕（deny）規則。
-- 新建群組的預設值：沒有傳入規則，允許所有傳出流量。
-- 規則可以將另一個安全群組作為來源參考。這是串連各層的首選方式：資料庫群組允許來自應用程式群組的連接埠 5432，而非來自特定 IP 範圍。
-- 所有規則會一起評估，且變更會立即生效。
-
-### 網路 ACL
-
-網路 ACL（NACL）是子網路邊界處的無狀態（stateless）篩選器。它具有依編號順序（最小編號優先）評估的**允許與拒絕**規則，且最先相符的規則勝出。由於它是無狀態的，因此必須明確允許回傳流量，包括暫時連接埠（ephemeral ports，許多用戶端為 1024 到 65535）。預設的網路 ACL 允許所有流量。請將 NACL 用作粗略的額外防護層（例如拒絕已知惡意 CIDR 範圍），並依靠安全群組進行精細控制。
-
-| 特性 | 安全群組 | 網路 ACL |
+| 來源 | 目的地 | 設計允許的內容 |
 |---|---|---|
-| 層級 | 網路介面（執行個體） | 子網路 |
-| 狀態 | 具狀態 | 無狀態 |
-| 規則 | 僅允許 | 允許與拒絕 |
-| 評估 | 所有規則一起評估 | 依編號順序，最先相符者勝出 |
-| 套用對象 | 僅限其附加的資源 | 子網路中的所有資源 |
+| 客戶用戶端 | 公有 ALB 接聽程式 | HTTPS 應用程式進入點 |
+| ALB | 應用程式目標 | 預期的應用程式與健康檢查流量 |
+| 應用程式目標 | PostgreSQL 端點 | 來自已核准應用程式層的資料庫接聽程式存取 |
+| 應用程式目標 | S3 | 透過預期端點並使用受限角色執行的必要物件操作 |
+| 報告維運人員 | 管理介面 | 使用短效期且可稽核權限的已核准存取方式 |
 
-### NAT 閘道
+使用 security group 描述各層之間的預期流量。資料庫 security group 可以允許來自應用程式 security group 的必要 PostgreSQL 接聽程式。這樣一來，私有子網路中的執行個體變更時就不必每次更新資料庫規則。新增規則前，請先在工單中檢查服務通訊協定與連接埠。也請檢視來源端的傳出規則。當流量獲得允許時，security group 連線追蹤會允許對應的回應流量。對於子網路 network ACL，由於它是無狀態的，傳回流量仍需在適當方向設定規則。
 
-私有子網路中的執行個體有時需要傳出網際網路存取以進行修補或呼叫 API。位於公有子網路中的 **NAT 閘道**可讓它們發起傳出連線，同時封鎖來自網際網路的傳入連線。它是一種受管、區域層級（zonal）的資源，可自動擴展。為了提高復原能力，請在每個 AZ 中建立一個 NAT 閘道，並將每個私有子網路路由至其所在 AZ 的 NAT 閘道。NAT 閘道可以是公有的（搭配彈性 IP）或私有的（用於在私有網路之間轉譯）。對於 IPv6，**僅限傳出網際網路閘道（egress-only internet gateway）**提供僅限傳出的存取。
+## 保持子網路與資源執行角色各自獨立
 
-### VPC 端點
+network ACL 在子網路邊界依序評估規則。對需要較早評估的情況使用較小的規則編號，並在兩個方向檢查第一條相符規則。對用戶端連線的回應使用的連接埠與服務接聽連接埠不同。如果使用自訂 ACL，請考量用戶端預期的回應路徑。security group 會合併資源適用的允許規則並追蹤相符流量。設計可同時使用兩者，結合一致的子網路原則與群組間精確的資源權限。
 
-端點可讓 VPC 中的資源無需經過網際網路、NAT 閘道或 VPN 即可連線到 AWS 服務。
+假設應用程式可從某個 AZ 開啟資料庫連線，卻無法從另一個 AZ 開啟。請比較兩個 AZ 的來源 security group、子網路 ACL 與路由關聯。檢查誰擁有資料庫端點以及目前寫入器位於哪個子網路。如果拒絕源自有文件記錄的資料庫允許清單，請只更新預期的應用程式群組或子網路原則。放寬所有傳入規則可能會讓請求成功，同時暴露無關的服務。請清楚記錄需要修正的特定路徑。
 
-- **閘道端點（Gateway endpoints）**支援 Amazon S3 與 DynamoDB。它們是路由表中的目標、免費，且您可以使用端點原則來限制存取。
-- **介面端點（Interface endpoints，AWS PrivateLink）**會在您的子網路中建立具有私有 IP 的彈性網路介面，支援許多 AWS 服務以及其他帳戶或廠商發佈的服務。它們按小時與資料量計費，並受安全群組保護。
+## 選擇私有服務路徑或受控傳出
 
-儲存貯體原則可以使用 `aws:SourceVpce` 條件要求請求必須透過特定端點到達，從而關閉來自其他任何地方的存取。
+gateway endpoint 可將 VPC 流量路由至 S3 與 DynamoDB 等受支援服務，而無需為該流量使用 NAT gateway。請將其關聯至相關子網路路由表，並確認工作程序使用適用的區域與服務端點。工作負載仍需要 IAM 與資源權限。當其他服務的受支援私有存取方式是 interface endpoint 時，請使用它。確認端點的網路介面、DNS 行為、允許的呼叫方以及任何適用的端點原則。連線的網路並不能證明擁有讀取物件的權限。
 
-### 分段策略
+對於前往網際網路的傳出 IPv4 連線，請評估可用區域級 NAT gateway 設計或符合條件的 Regional NAT gateway。確保故障時存活的 AZ 仍保留已核准的傳出路徑。私有執行個體即可向已核准的外部服務發起流量，而不需要公有傳入位址。對於只需要傳出專用 IPv6 存取的工作負載，請檢視其 IPv6 子網路的 egress-only internet gateway 路由與網路規則。不依賴網際網路的資料庫可維持隔離。只為每個應用程式層提供必要的特定傳出路徑並驗證相依服務，而不要自動新增寬鬆的預設路由。
 
-僅將必須公開的元件放入公有子網路，通常就是負載平衡器、NAT 閘道與堡壘主機替代方案。請優先使用 AWS Systems Manager Session Manager 而非開放傳入 SSH，因為它不需要開啟連接埠且會記錄工作階段。將資料庫放在沒有通往網際網路路由的子網路中。為正式環境與非正式環境使用獨立的 VPC 或帳戶。
+## 檢查已核准的 Reachability Analyzer 結果
 
-## 實務運作方式
-
-醫療保健應用程式的設計，兩個 AZ，VPC `10.0.0.0/16`：
-
-| 子網路層級 | CIDR | 通往網際網路的路由 |
-|---|---|---|
-| 公有（ALB、NAT） | 10.0.0.0/24、10.0.1.0/24 | 網際網路閘道 |
-| 應用程式（私有） | 10.0.10.0/24、10.0.11.0/24 | 同 AZ 中的 NAT 閘道 |
-| 資料（私有） | 10.0.20.0/24、10.0.21.0/24 | 無 |
-
-安全群組鏈：
-
-1. `sg-alb`：允許來自 `0.0.0.0/0` 的傳入連接埠 443。
-2. `sg-app`：僅允許來自 `sg-alb` 的傳入連接埠 8080。
-3. `sg-db`：僅允許來自 `sg-app` 的傳入連接埠 5432。
-
-為 S3 建立閘道端點，讓執行個體停止透過 NAT 閘道存取 S3：
+[AWS CLI Reachability Analyzer 範例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html#examples)區分了已成功完成的分析與可到達的路徑。當所選 security group 規則不允許指定連接埠時，其範例結果使用 `ENI_SG_RULES_MISMATCH`。以下唯讀版本查詢一條沙盒路徑的分析，例如測試應用程式介面至訓練資料庫介面。請替換示範用分析 ID，並使用執行分析所在的區域。
 
 ```bash
-aws ec2 create-vpc-endpoint \
-  --vpc-id vpc-0abc1234 \
-  --service-name com.amazonaws.eu-west-1.s3 \
-  --route-table-ids rtb-0app1 rtb-0app2
+aws ec2 describe-network-insights-analyses --region eu-west-1 \
+  --network-insights-analysis-ids nia-02207aa13eb480c7a \
+  --query 'NetworkInsightsAnalyses[0].{Status:Status,PathFound:NetworkPathFound,Explanations:Explanations[].ExplanationCode}' \
+  --output json
 ```
 
-接著在路由表中確認存在指向 `vpce-...` 的字首清單（prefix list）路由。移除應用程式層上的公有 IP、從資料子網路刪除網際網路路由，並再次測試應用程式。VPC Reachability Analyzer 可確認不存在從網際網路通往資料庫的路徑。
+此示範輸出顯示分析已完成且其模型化路徑遭阻擋。它不顯示資料庫接聽程式的狀態或已驗證 SQL 查詢的結果。
 
-## 常見誤區
+```json
+{"Status":"succeeded","PathFound":false,"Explanations":["ENI_SG_RULES_MISMATCH"]}
+```
 
-- **對 CIDR 而非安全群組開放資料庫。** IP 會變動，安全群組參考不會。
-- **將 NAT 閘道放在私有子網路中。** 它必須位於具有通往網際網路閘道路由的公有子網路中。
-- **所有 AZ 共用單一 NAT 閘道。** 一旦該 AZ 發生故障，就會切斷其他 AZ 的傳出存取。雖然較便宜，但架構較脆弱。
-- **忘記 NACL 中的暫時連接埠。** 無狀態規則需要設定回傳流量規則。
-- **在閘道端點已足夠時為 S3 使用介面端點。** 閘道端點是免費的。
-- **私有層執行個體配置公有 IP。** 每當路由或規則變更時，它們就會暴露在風險中。
+接著檢查受影響的 security group 並與工單比較。Reachability Analyzer 模型化的是已設定的路徑。原則變更後，請從已核准的測試目標執行另一個應用程式驗證。成功連線同時需要網路路徑以及正常且已授權的服務。記錄分析的來源與目的地、選擇的通訊協定與一般應用程式連線的結果。使用第二次已核准的反向測試確認公有子網路無法直接開啟資料庫工作階段。測試兩者時請保留預期的故障邊界。
 
-## 考試重點
+:::exam-lens 區分路由、流量篩選與應用程式存取
+路由表選擇下一個躍點。security group 與 network ACL 在不同範圍控制流量，並以不同方式處理傳回流量。端點路徑與 IAM 原則則分別處理如何到達服務，以及主體到達後可執行什麼操作。
+:::
 
-- 判斷公有與私有子網路，以及每個元件應放置的位置。
-- 根據需求在安全群組與 NACL 之間做選擇（需要拒絕特定 IP 範圍時指向 NACL）。
-- 選擇 NAT 閘道以實現僅限傳出的存取，並選擇端點以將 AWS 服務流量保持在私有網路內。
-- 為 S3 與 DynamoDB 選擇閘道端點，為其他服務與 PrivateLink 選擇介面端點。
-- 透過安全群組互相參考來串連各層架構。
+## 在演練中測試傳回路徑
 
-## 總結
+為每次正向測試記錄來源、目的地、通訊協定與目的連接埠。審查無狀態子網路控制時請包含用戶端回應路徑。去程健康但回應被捨棄時，在用戶端看來就像服務無法連線。私有端點與執行中的應用程式可能同時存在，而子網路控制仍會阻止預期請求成功。
 
-- 只有路由至網際網路閘道的子網路才是公有子網路。資料層不應有任何網際網路路由。
-- 安全群組是附加於介面的具狀態允許清單。NACL 是子網路上的無狀態允許與拒絕清單。
-- NAT 閘道為私有子網路提供傳出存取，為了復原能力應每個 AZ 配置一個。
-- 閘道端點（S3、DynamoDB）免費。介面端點使用 PrivateLink。
-- 透過彼此參考安全群組來建立分層模型。
-- 使用 Session Manager，而非開放管理連接埠。
+組態分析後，從所選應用程式執行個體測試連線。核實與預期服務主機名稱的 TLS 交握成功，且應用程式收到來自受允許訓練請求的預期回應。如果應用程式看到授權錯誤，請檢查身分與端點原則。如果發生逾時，請檢視該來源的 DNS 解析與記錄的網路路徑。在變更記錄中保留邊緣到資料庫遭阻擋路由的測試。
+
+部署時一次只變更一層，並保留先前已審查的規則。每次變更後檢查請求與負載平衡器目標健全狀態。在某個 AZ 中可運作的組態，當請求由具有不同子網路關聯的另一個 AZ 處理時仍可能失敗。

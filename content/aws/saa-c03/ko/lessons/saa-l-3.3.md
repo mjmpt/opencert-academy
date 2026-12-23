@@ -1,105 +1,99 @@
 ---
 id: saa-l-3.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: ko
-title: "고성능 데이터베이스 선택: 엔진, 관계형 대 비관계형 및 목적별 옵션"
-summary: "데이터 모델과 액세스 패턴에 맞는 데이터베이스 유형, 서비스 및 엔진을 선택합니다."
+title: "고성능 데이터베이스 선택: engine, 관계형과 비관계형, 목적별 옵션"
+summary: "데이터 모델, 접근 패턴, 최신성 요구 사항을 데이터베이스에 맞추고 대표 조회의 비용을 검증합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB?"
+    checked: 2026-12-23
+    expect: ["key-value", "document"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+    title: "DynamoDB read and write operations"
+    checked: 2026-12-23
+    expect: ["4 kb", "strongly consistent", "one-half read unit"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html
+    title: "Amazon DynamoDB examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-item", "return-consumed-capacity"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    title: "Quotas and constraints for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["256 tib", "128 tib", "storage size limits"]
+  - url: https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html
+    title: "What is Amazon MemoryDB?"
+    checked: 2026-12-23
+    expect: ["valkey", "redis oss"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+    title: "Amazon Timestream for LiveAnalytics availability change"
+    checked: 2026-12-23
+    expect: ["close new customer access", "6/20/25"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 게임 출시에서 네 가지 데이터베이스 workload가 섞입니다
+모바일 게임은 player ID로 profile을 조회하고, 구매한 항목의 inventory ledger, 순위표, 야간 retention 보고서를 필요로 합니다. 초기 prototype은 이 작업을 모두 MySQL instance 하나에 넣습니다. 보고서가 충분히 많은 데이터를 scan해 저녁 peak 중 profile 요청이 지연됩니다. 아키텍처 티켓은 각 흐름에 별도 데이터 모델과 성능 확인을 요구합니다.
+:::
 
-## 시나리오
+## 읽기 및 쓰기 계약을 먼저 작성합니다
 
-한 모바일 게임 회사가 세 가지 새로운 기능을 구축하고 있습니다. 플레이어 ID로 수백만 건의 조회가 이루어지며 한 자릿수 밀리초 지연 시간이 필요한 플레이어 프로필 및 인벤토리, 지속적으로 업데이트되고 모든 사용자가 읽는 순위표(leaderboard), 그리고 유지율 추세를 파악하기 위해 수십억 건의 이벤트를 조인하는 야간 보고서 작업입니다. 팀은 이 모든 작업에 하나의 거대한 MySQL 데이터베이스를 사용하자고 제안했습니다. 각 요구 사항에 맞는 데이터 스토어와 엔진을 연결해야 합니다.
+데이터를 요청하기 전에 애플리케이션이 알고 있는 내용을 설명합니다. profile 조회는 player ID를 알고 item 하나를 읽습니다. leaderboard는 상위 100개 score를 조회하며 업데이트의 짧은 지연을 허용합니다. 구매는 order와 inventory 변경을 함께 기록해야 합니다. retention 보고서는 event history를 scan하고 레코드를 group하며 여러 데이터셋을 join합니다. 각 작업은 요청 형태와 일관성 요구 사항이 다릅니다. 한 작업의 schema를 다른 시스템에 복사하면 새 읽기 및 쓰기 경로의 비용이 커지거나 검증하기 어려워질 수 있습니다.
 
-## 알아야 할 핵심 내용
+| 작업 | 후보 | 확인할 이유 |
+|---|---|---|
+| 안정된 식별자로 player 한 명 조회 또는 업데이트 | DynamoDB | 직접 item 조회와 여러 player key로 트래픽 분산 가능성 |
+| 구매 기록 및 관련 inventory 대조 | Amazon RDS 또는 Amazon Aurora | 관계형 schema, join, constraint, transaction 의미 |
+| 빠른 메모리 읽기 및 업데이트로 점수 순위 계산 | 호환 engine의 ElastiCache 또는 MemoryDB | 다른 store를 source of truth로 쓸지, 내구성 있는 기본 in-memory database가 필요한지 판단 |
+| retention history scan 및 집계 | Redshift 또는 Athena 및 S3 분석 설계 | 분석 작업을 profile 및 구매 경로와 독립적으로 실행 가능 |
 
-### 액세스 패턴에서 시작하기
+Amazon RDS는 관리형 관계형 engine을 제공합니다. 애플리케이션 호환성, SQL 기능, migration 요구 사항에 따라 engine을 선택합니다. Aurora는 MySQL 및 PostgreSQL 호환 engine과 분산 cluster volume을 제공합니다. 지원되는 최대 cluster volume은 engine version에 따라 다릅니다. 현재 AWS 문서는 호환 버전에서 최대 256 TiB, 다른 버전에서는 128 TiB를 포함한 더 낮은 한도를 안내합니다. 계획에 포함한 정확한 engine version에서 extension 지원과 크기 제한을 확인합니다. 막 승인된 구매를 즉시 반영하는 읽기에는 cluster writer를 사용합니다.
 
-데이터베이스 선택은 애플리케이션이 던지는 질문을 따릅니다. 다음 항목을 확인하십시오.
+leaderboard는 sorted set에 점수를 저장하고 순위 작업을 제공할 수 있습니다. 같은 점수의 player가 있을 때와 업데이트가 두 번 도착할 때 동작을 확인합니다. 내구성 있는 경기 결과 집합에서 순위를 다시 만들 수 있는지 결정합니다. 재생성 가능한 순위는 cache 뒤에 둘 수 있습니다. 메모리 자료 구조를 primary database로 사용하는 stateful 서비스에는 내구성 설계가 필요합니다. Amazon MemoryDB는 Valkey 및 Redis OSS 호환성을 제공합니다. 선택한 engine과 command version이 애플리케이션 client와 맞는지 비교하고 대표 순위 query로 benchmark합니다.
 
-- **데이터 모델**: 관계와 조인이 있는 테이블, 문서, 키-값, 그래프, 시계열, 와이드 컬럼.
-- **액세스 패턴**: 읽기 집약적 또는 쓰기 집약적, 단일 항목 조회 또는 복잡한 쿼리, OLTP(소규모 트랜잭션 다수) 또는 OLAP(대규모 분석 스캔).
-- **일관성 및 트랜잭션**: 강력한 일관성, 여러 행이나 테이블에 걸친 ACID 트랜잭션.
-- **규모 및 지연 시간**: 데이터 크기, 초당 요청 수, 글로벌 분산 여부.
-- **운영 모델**: 관리형, 서버리스, 기존 엔진과의 호환성.
+특수 데이터 store는 다른 접근 패턴을 직접 표현할 수 있습니다. Amazon Neptune은 관계를 따라 탐색할 때 적합합니다. Amazon DocumentDB는 기능 호환성을 평가한 뒤 지원되는 MongoDB 호환 문서 workload에 사용할 수 있습니다. Amazon OpenSearch Service는 검색 및 log analytics에 적합합니다. timestamp가 있는 metric에는 time-series 옵션을 평가합니다. Amazon Timestream for LiveAnalytics는 2025년 6월 신규 고객 접근을 종료했습니다. 따라서 새 배포를 설계할 때 사용 가능한 time-series 옵션을 확인합니다.
 
-### 관계형: Amazon RDS 및 Aurora
+## 대표 DynamoDB key로 읽기 용량을 측정합니다
 
-**Amazon RDS**는 MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server 및 Db2의 프로비저닝, 패치 적용, 백업, Multi-AZ 및 읽기 전용 복제본을 관리합니다. 인스턴스 클래스와 스토리지(gp3, io2 등)를 선택할 수 있습니다. **Amazon Aurora**는 MySQL 및 PostgreSQL과 호환되는 AWS 클라우드 네이티브 관계형 엔진입니다. 세그먼트 단위로 자동 확장(지원되는 버전에서 최대 256 TiB, 엔진 버전에 따라 상한이 다름)되는 분산 클러스터 볼륨에 데이터를 저장하며, AWS에 따르면 표준 MySQL 및 PostgreSQL보다 최대 몇 배 더 높은 처리량을 제공합니다. Aurora는 빠른 복제본 승격, Aurora Replicas, Global Database, Serverless v2, 그리고 I/O 집약적 워크로드를 위한 Aurora I/O-Optimized를 추가로 제공합니다. 정형 데이터, 조인 및 트랜잭션에는 관계형 데이터베이스를 사용하십시오.
+서비스가 이미 알고 있는 key를 중심으로 profile table을 설계합니다. partition key가 `playerId`라면 요청 하나로 해당 player의 item을 가져올 수 있습니다. table에 sort key도 있으면 `GetItem`에 두 요소를 모두 전달합니다. 지원 팀이 다른 key로 여러 player를 나열해야 한다면 적절한 query 경로를 만들고 비용과 쓰기 영향을 설계에 포함합니다. 바쁜 하루의 모든 event를 key 하나에 넣지 않습니다. 서로 다른 key 값이 많아도 실제 트래픽이 분산되지 않으면 도움이 되지 않습니다.
 
-**엔진 선택**: MySQL과 PostgreSQL의 선택은 주로 기존 기술 역량과 기능의 문제입니다(PostgreSQL은 PostGIS 같은 더 풍부한 데이터 유형과 확장을 제공합니다). Oracle과 SQL Server는 애플리케이션 호환성이나 라이선스 때문에 선택합니다. **동종 마이그레이션(homogeneous migrations)**(예: Oracle에서 RDS for Oracle 같은 동일 엔진)에는 네이티브 도구나 AWS DMS를 사용합니다. **이종 마이그레이션(heterogeneous migrations)**(Oracle에서 Aurora PostgreSQL)에는 AWS Schema Conversion Tool 또는 DMS Schema Conversion과 데이터를 이동하기 위한 DMS를 함께 사용합니다.
-
-### 비관계형: DynamoDB
-
-DynamoDB는 자동 다중 AZ 복제를 통해 규모와 무관하게 한 자릿수 밀리초 지연 시간을 제공하는 서버리스 키-값 및 문서 데이터베이스입니다. 데이터는 **파티션 키**(및 선택적 정렬 키)로 구성됩니다. 쿼리는 키를 사용할 때 효율적입니다. 엔티티가 아니라 액세스 패턴을 중심으로 테이블을 설계하고, 카디널리티가 높은 키를 선택하여 핫 파티션(hot partitions)을 피하십시오. 주요 기능으로는 **용량 모드**(예측 불가능한 트래픽에 적합하며 요청당 과금되는 온디맨드 모드, 예측 가능한 트래픽에 적합한 Auto Scaling 포함 프로비저닝 모드), 글로벌 보조 인덱스, 로컬 보조 인덱스, **트랜잭션**, TTL, Streams, 글로벌 테이블, 마이크로초 단위 읽기를 위한 **DAX**, 특정 시점 복구가 있습니다. DynamoDB는 임시 조인과 복잡한 분석에는 적합하지 않습니다.
-
-### 기타 목적별 데이터베이스
-
-| 요구 사항 | 서비스 |
-|---|---|
-| 인메모리 캐싱, 순위표, 세션, 1밀리초 미만 지연 시간 | Amazon ElastiCache(Redis OSS 또는 Valkey, Memcached), Amazon MemoryDB(내구성 있는 Redis 호환 기본 데이터베이스) |
-| 정형 데이터에 대한 분석, 데이터 웨어하우스 | Amazon Redshift(컬럼형, 대규모 병렬 처리, Redshift Serverless, S3용 Spectrum) |
-| MongoDB 호환 문서 데이터베이스 | Amazon DocumentDB |
-| 와이드 컬럼, Cassandra 호환 | Amazon Keyspaces |
-| 그래프 관계 | Amazon Neptune |
-| 시계열(IoT, 지표) | Amazon Timestream for InfluxDB. Timestream for LiveAnalytics는 기존 고객만 이용할 수 있습니다. |
-| 검색 및 로그 분석 | Amazon OpenSearch Service |
-
-### 시나리오에 맞춘 선택
-
-- ID별 플레이어 프로필: **DynamoDB**(키-값, 확장성, 낮은 지연 시간), 필요 시 DAX 추가.
-- 순위표: 메모리에서 순위를 매기고 업데이트하는 ElastiCache 또는 MemoryDB의 Redis **정렬된 집합(sorted set)**.
-- 유지율 보고서: S3의 데이터를 조회하는 **Redshift** 또는 Athena. 무거운 분석 쿼리는 트랜잭션 데이터베이스에서 실행하지 않아야 합니다.
-- 트랜잭션과 관계형 무결성이 필요한 결제 및 구매: **Aurora** 또는 RDS.
-
-### 데이터베이스 용량 계획
-
-RDS와 Aurora의 경우 인스턴스 클래스(vCPU 및 메모리), 스토리지 유형 및 IOPS를 선택하십시오. 프로비저닝된 IOPS(io2 또는 io1)는 지속적인 고부하 I/O에 적합합니다. Aurora Serverless v2는 작은 단위로 확장되는 ACU(Aurora Capacity Units)로 용량을 측정합니다. DynamoDB의 경우 용량은 읽기 및 쓰기 **용량 단위(capacity units)**(프로비저닝 모드) 또는 요청당(온디맨드 모드)으로 측정됩니다. 1 RCU는 최대 4 KB 항목에 대해 초당 1회의 강력한 일관성 읽기를 제공하며, 1 WCU는 최대 1 KB 항목에 대해 초당 1회의 쓰기를 제공합니다. 최종 일관성 읽기는 절반의 비용이 듭니다. 피크 부하와 성장을 함께 계획하고 Auto Scaling을 사용하십시오.
-
-## 실무 작동 방식
-
-게임 회사를 위한 설계 절차는 다음과 같습니다.
-
-1. 파티션 키 `playerId`를 사용하고, 출시 시점에는 온디맨드 모드를 적용하며, 특정 시점 복구와 임시 항목용 TTL을 활성화한 DynamoDB 테이블 `Players`를 생성합니다.
-2. 프로필 읽기가 압도적으로 많고 마이크로초 단위 지연 시간이 중요하다면 앞단에 DAX를 배치합니다.
-3. 순위표를 위해 MemoryDB 또는 ElastiCache for Redis 클러스터를 생성합니다. `ZADD`와 `ZREVRANGE`를 사용합니다.
-4. 유지율 분석을 위해 Amazon Data Firehose를 통해 게임 이벤트를 S3로 스트리밍하고 Redshift 또는 Athena로 쿼리합니다.
-5. 결제는 Multi-AZ가 적용된 Aurora PostgreSQL에 유지하고, 트랜잭션과 일관성이 있어야 하는 보고서에는 리더 엔드포인트를 사용합니다.
+[AWS CLI DynamoDB GetItem 예제](https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html)는 item 하나를 가져오고 사용한 read capacity를 표시합니다. 아래 읽기 전용 적용은 string partition key `playerId`가 있고 sort key가 없는 기존 training table을 가정합니다. table 이름, test player ID, 리전을 바꿉니다. 예제 계산에는 4 KB에서 8 KB 사이로 측정한 item을 가진 폐기용 profile을 사용합니다.
 
 ```bash
-aws dynamodb create-table --table-name Players \
-  --attribute-definitions AttributeName=playerId,AttributeType=S \
-  --key-schema AttributeName=playerId,KeyType=HASH --billing-mode PAY_PER_REQUEST
+aws dynamodb get-item --region eu-west-1 --table-name PlayersTraining \
+  --key '{"playerId":{"S":"player-991"}}' \
+  --consistent-read --return-consumed-capacity TOTAL \
+  --query 'ConsumedCapacity.{Table:TableName,Units:CapacityUnits}' \
+  --output json
 ```
 
-```text
-ZADD leaderboard 4200 player:991
-ZREVRANGE leaderboard 0 9 WITHSCORES
-```
+[DynamoDB 읽기 및 쓰기 가이드](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html)는 4 KB 단위로 item을 읽는다고 설명합니다. 6 KB item은 올림하여 2 unit입니다. 이 예시에서 strongly consistent read는 2 unit을 소비합니다. 같은 item의 eventually consistent read는 1 unit, 같은 크기의 transactional read는 4 unit을 소비합니다. provisioned 모드에서 이런 item을 초당 500회 strongly consistent read하려면 해당 요청에 1,000 read capacity unit이 필요합니다. table 다른 부분과 index의 트래픽에도 capacity가 필요합니다. 읽기 전용 명령은 profile 정보를 출력하지 않고 실제 소비량을 보여 줍니다.
 
-용량 계산 예시입니다. 강력한 일관성으로 읽는 6 KB 항목은 읽기당 2 RCU가 필요합니다(6을 4로 나눈 뒤 올림). 초당 500회 읽기라면 1,000 RCU가 필요하며, 최종 일관성 읽기를 사용하면 500 RCU가 됩니다.
+요청 패턴을 예측하기 어려울 때는 on-demand capacity가 유용합니다. 그래도 quota 및 scaling 동작이 있으므로 예상 burst를 실행하고 throttled request와 latency를 모니터링합니다. provisioned 모드에서는 안정적인 수요에 맞춰 capacity를 정의하고 Auto Scaling을 사용할 수 있습니다. 어느 모드에서든 item 크기 분포, peak throughput, index의 write amplification을 모델링합니다. 작은 profile만 사용하는 load test는 큰 inventory attribute를 가진 production table을 대표하지 못합니다.
 
-## 흔한 실수
+inventory 설계에서는 과거 item 전체를 포함한 profile 하나를 가져오는 비용과 active loadout만 조회하는 key의 비용을 비교합니다. 제한 확인과 대부분의 게임 화면이 loadout만 필요하다면 보관된 cosmetic과 별도 item일 수 있습니다. 측정에는 실제 직렬화된 attribute 크기를 사용합니다. player data가 첫 read-unit 경계 아래로 충분히 작게 유지되는지와 player가 item을 추가할 때의 변화를 확인합니다. 여러 item에 걸친 변경의 transaction 또는 validation 규칙을 유지합니다.
 
-- **모든 워크로드에 하나의 데이터베이스를 사용하는 것.** 트랜잭션, 분석 및 캐싱 요구 사항은 서로 다릅니다.
-- **관계형 스키마처럼 DynamoDB를 모델링하는 것.** 액세스 패턴에서 출발하십시오.
-- **핫 파티션 키.** 날짜 같은 키는 쓰기를 집중시킵니다. 접미사를 추가하거나 분산되는 키를 선택하십시오.
-- **OLTP 데이터베이스에서 분석을 실행하는 것.** 애플리케이션 속도가 느려집니다. Redshift, Athena 또는 복제본을 사용하십시오.
-- **엔진 변경 여부를 확인하지 않고 마이그레이션 도구를 선택하는 것.** 서로 다른 엔진 간에는 스키마 변환이 필요합니다.
-- **용량 계산에서 항목 크기를 무시하는 것.** 항목이 크면 필요한 용량 단위가 배로 늘어납니다.
+## transaction과 분석으로 서비스 경계를 확인합니다
 
-## 시험 핵심 포인트
+훈련 중 synthetic payment와 inventory 변경을 만들어 애플리케이션이 합의된 transaction 계약에 따라 둘 다 기록하는지 확인합니다. 적절한 consistency 설정으로 profile 읽기를 검증합니다. 같은 경기 결과를 두 번 실행하고 순위가 의도한 업데이트 정책을 반영하는지 확인합니다. retention query에 소량의 알려진 event를 넣어 결과를 확인한 뒤 production 크기의 입력을 테스트합니다. 처리 및 거부된 레코드 수와 보고서 cutoff 시간을 포함합니다. 이 증거는 database와 분석 동작을 각각 확인하는 데 도움이 됩니다.
 
-- RDS, Aurora, DynamoDB, ElastiCache, Redshift 및 기타 목적별 데이터베이스 중에서 선택하십시오.
-- MySQL 대 PostgreSQL 비교, 동종 마이그레이션 대 이종 마이그레이션을 포함해 데이터베이스 엔진을 결정하십시오.
-- 인스턴스 클래스, 프로비저닝된 IOPS, DynamoDB 용량 모드 및 용량 단위로 용량을 계획하십시오.
-- 읽기 중심, 쓰기 중심, 키-값, 분석 등 데이터 액세스 패턴을 파악하십시오.
-- 변동이 심한 부하에 적합한 서버리스 데이터베이스 옵션을 선택하십시오.
+재설계된 애플리케이션과 이전 prototype을 비교하려면 원래 benchmark에서 사용한 동일한 제어 player 트래픽으로 retention 보고서를 실행합니다. 보고서 완료 시간과 profile 요청 latency를 따로 측정합니다. profile database 크기를 바꾸기 전에 공유 ingestion dependency가 포화됐는지 검사합니다. 일부 입력이 늦게 도착해도 독립 야간 보고서가 예상한 구매 및 player history를 사용하는지 확인합니다.
 
-## 요약
+단건 조회 latency 목표가 microsecond 규모라면 accelerator를 선택하기 전에 반복되는 read의 비율과 eventual consistency 허용 여부를 측정합니다. cache miss 또는 strongly consistent read는 underlying DynamoDB table 접근이 필요할 수 있습니다. cache된 요청뿐 아니라 전체 혼합 workload도 비교합니다. 시간이 지나면서 한 item이 훨씬 커지면 접근 모델에서 가능할 경우 profile 경로에서 거의 쓰지 않는 데이터를 분리해 반복 읽기의 크기를 작게 유지합니다.
 
-- 습관이 아니라 데이터 모델과 액세스 패턴을 기준으로 데이터베이스를 선택하십시오.
-- RDS와 Aurora는 관계형 워크로드를 처리합니다. Aurora는 클라우드 네이티브 확장성과 가용성을 더합니다.
-- DynamoDB는 대규모 환경에서 한 자릿수 밀리초 지연 시간을 제공하는 서버리스 키-값 및 문서 스토어입니다.
-- ElastiCache와 MemoryDB는 인메모리 요구 사항을, Redshift는 분석을 처리합니다.
-- 동종 마이그레이션은 네이티브 도구나 DMS를 사용하고, 이종 마이그레이션은 스키마 변환을 추가합니다.
-- 인스턴스 클래스, IOPS 및 용량 단위로 용량을 계획하십시오.
+:::exam-lens 접근 패턴과 정확성 요구 사항을 기준으로 결정합니다
+관계형 저장소는 애플리케이션에 필요한 transaction과 join, DynamoDB는 설계된 key 접근, 분석 engine은 큰 scan에 사용합니다. 같은 event history도 서로 다른 표현을 사용해 다른 workload를 지원할 수 있습니다. 요청률을 capacity 추정치로 바꾸기 전에 consistency와 item 크기를 확인합니다.
+:::

@@ -1,97 +1,108 @@
 ---
 id: saa-l-2.2d
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: ja
-title: "イミュータブルインフラストラクチャ、自動化、クォータ、信頼性のためのモニタリング"
-summary: "コードと自動化でインフラストラクチャの一貫性を保ち、サービスクォータを管理し、レガシーアプリケーションを含めてモニタリングとトレーシングで障害を早期に検出します。"
+title: "信頼性のためのイミュータブルインフラ、自動化、クォータ、監視"
+summary: "再現可能なフリートをリリースし、置換、スタンバイリージョンのキャパシティ、アプリの健全性を検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+    title: "Update CloudFormation stacks using change sets"
+    checked: 2026-12-23
+    expect: ["change set", "update"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+    title: "Detect unmanaged configuration changes with drift detection"
+    checked: 2026-12-23
+    expect: ["not_checked", "drift detection"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html
+    title: "Start an instance refresh"
+    checked: 2026-12-23
+    expect: ["instance warmup", "cloudwatch alarms"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html
+    title: "Service Quotas examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-service-quota", "l-1216c47a"]
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+    title: "What is Amazon CloudWatch?"
+    checked: 2026-12-23
+    expect: ["alarm", "metrics"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline"
+    checked: 2026-12-23
+    expect: ["maintenance mode", "opentelemetry"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health?"
+    checked: 2026-12-23
+    expect: ["health dashboard", "events"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+    title: "Automatic instance recovery"
+    checked: 2026-12-23
+    expect: ["simplified automatic recovery", "cloudwatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 本番チェックアウトフリートを誰も再現できない
+エンジニアが 3 台のチェックアウトサーバーを個別にパッチ適用し、ライブラリバージョンがバラバラになりました。旧パッケージの再構築が必要なためロールバックに 2 時間かかっています。別演習ではスタンバイリージョンで予定した置換フリートを起動できませんでした。次の変更では再現可能なデプロイ、実現可能なスタンバイ容量、顧客影響を検知するチェックアウトアラームを証明する必要があります。
+:::
 
-あるソフトウェア企業の本番フリートで設定ドリフトが発生しています。エンジニアが手動でパッチを当てたため、3台のサーバーでわずかに異なるライブラリバージョンが稼働しています。先週のデプロイ失敗でアプリケーションがダウンした際、ロールバックに2時間かかり、モニタリングアラームは顧客からの問い合わせ後にようやく発報しました。また、演習ではスタンバイリージョンで該当インスタンスファミリーのアカウントクォータが5しかなかったため、インスタンスを起動できませんでした。あなたは、プラットフォームを再現可能で可観測性の高いものにし、緊急時にスケールできる状態にすることを求められています。
+## インスタンスを置換可能にして変更を記録する
 
-## 押さえておくべきこと
+バージョン管理されたレシピから Amazon Machine Image（AMI）をビルド・テストし、イメージ ID とビルドマニフェストを記録します。EC2 Image Builder でイメージ構築を管理できます。Auto Scaling グループでは番号付き起動テンプレートバージョンをその AMI に向けます。アプリ設定と永続データはインスタンスイメージから分離してください。置換時に忘れたローカル編集を引き継がず正しい環境設定を取得すべきです。以前の健全な起動テンプレートと AMI があればそのリリースを再構築できます。DB スキーマ変更はアプリ置換では戻らないため別のロールバック計画が必要です。
 
-### イミュータブルインフラストラクチャ
+ネットワーク、ロードバランサー、グループ、アラームを CloudFormation に記述し、宣言スタックと変更要求を比較できるようにします。更新実行前に change set でリソースの追加・変更・削除・置換を確認してください。DB やネットワークの置換にはダウンタイムとデータ取扱いの別確認が必要です。change set は変更予定のプレビューであり、リソース作成失敗やサービス拒否の可能性は残るため実行中はスタックイベントとアプリ健全性を確認します。
 
-**ミュータブル（可変）** インフラストラクチャでは、稼働中のサーバーをその場で変更（パッチ適用、編集、再起動）します。時間が経つにつれて設定がドリフトし、それぞれが独自の「スノーフレーク」になってしまいます。**イミュータブル（不変）** インフラストラクチャでは、稼働中のサーバーを変更することは決してありません。新しいイメージを作成し、そこから新しいインスタンスを起動して古いインスタンスを削除します。利点として、環境の統一、容易なロールバック（以前のイメージを保持）、設定ドリフトの排除、テスト済みアーティファクトの利用が挙げられます。AWSでは、EC2 Image Builderで構築したゴールデンAMI、ECR内のコンテナイメージ、Auto Scalingグループが参照する起動テンプレートがこれに該当します。新バージョンはASGの **インスタンス更新（instance refresh）**、ブルー/グリーンデプロイ（CodeDeploy、Elastic Beanstalk、ECS）、または加重DNSとカナリアリリースで展開します。ロールバックとは、以前のイメージに戻すことを意味します。
+ドリフト検出（drift detection）で期待値と異なる対応リソースプロパティを特定します。重要プロパティは明示的に設定し、対象リソースのカバレッジを確認してください。`NOT_CHECKED` はそのリソースの現在設定を確立できなかった意味です。OS パッケージは別層であり、実際のバージョンやマニフェストを承認済みイメージと比較します。緊急手動修正後はソース定義を更新して再ビルドし、次リリースへ正規に取り込みます。
 
-### Infrastructure as Codeと自動化
+## 置換の停止条件を設定する
 
-**AWS CloudFormation** は、JSONまたはYAMLのテンプレートから **スタック** を作成、更新、削除します。依存関係を処理し、更新を事前確認する変更セット、失敗時のロールバック、手動変更を検出する **ドリフト検出** をサポートします。**StackSets** は複数のアカウントとリージョンにスタックをデプロイします。AWS CDKはプログラミング言語からテンプレートを生成します。その他の自動化ツールとして、AWS Systems Manager（Automationランブック、Patch Manager、State Manager、Session Manager）、AWS Config修復、Auto Scalingの自己修復があります。インフラストラクチャの構築と復旧を自動化することで整合性が確保され、プライマリリージョンとDRリージョンの環境が同じテンプレートから作られるため一致します。
+EC2 Auto Scaling の instance refresh はインスタンスを順次置換します。望ましい構成で新しい起動テンプレートバージョンを指定でき、最小・最大正常率で維持・追加する容量を制御します。インスタンスウォームアップは次へ進む前に新ターゲットを安定させる時間を与えます。登録、起動、キャッシュロード時間の実測から決めてください。意味のある CloudWatch アラームを関連付け、最新データが入っているか確認します。自動ロールバックには互換性のある望ましい構成と対応起動テンプレートバージョンが必要です。[instance refresh 手順](https://docs.aws.amazon.com/autoscaling/ec2/userguide/start-instance-refresh.html) に設定と前提条件があります。
 
-### サービスクォータとスロットリング
+たとえば 10 台のうちウォームな 9 台でピークを賄えるなら、最小正常率 90% は 9 台を表します。その場合、変更中に別インスタンスが落ちるとピーク余力がなくなります。低リスク時間帯を選ぶか事前に余力を確保してください。最大正常率による追加起動数やサブネット空き IP も確認し、まず少数台で代表チェックアウトリクエストを比較してから進めます。
 
-すべてのAWSサービスにはアカウントおよびリージョンごとに **クォータ**（旧称: 制限）があり、調整可能なものと固定のものがあります。例として、インスタンスファミリーグループごとのEC2 vCPUクォータ、リージョンごとのVPC数、Elastic IP数、Lambda同時実行数があります。**Service Quotas** を使用すると、クォータの確認や引き上げリクエスト、使用状況に対するCloudWatchアラームの設定が可能です。また、サービスはAPIコールやリクエストを **スロットリング** し、HTTP 429や `ThrottlingException` などのエラーを返します。信頼性の高い設計では、特に災害時のみスケールが見込まれるスタンバイリージョンで事前にクォータ引き上げを申請し、エクスポネンシャルバックオフとジッター付きのリトライを行い、キューやキャッシングを使ってバーストを平準化します。AWS SDKはバックオフ付きで自動的にリトライします。
+ALB ターゲットヘルスとビジネスアラームは分離します。ターゲットヘルスは新規リクエスト送付可否を判定し、チェックアウトカナリアは外部クライアントがサインイン・商品追加・注文記録できるか判定します。ヘルスパスが正常でもチェックアウトが失敗するならスモークチェック外の依存問題を示します。専用テスト ID とサンドボックスデータを使ってください。
 
-### モニタリングとワークロードの可視化
+## スタンバイリージョンの適用クォータを読む
 
-信頼性には計測とアラートが必要です。
-
-- **Amazon CloudWatch** はメトリクス、ログ、イベントを収集し、**アラーム** を発報します。ノイズ削減には複合アラーム、運用ビューにはダッシュボード、クエリにはLogs Insights、ログパターンをメトリクス化するメトリクスフィルターを使用します。Synthetics **Canary** はエンドポイントに対してスクリプト化されたチェックを実行し、RUMやApplication Signalsはリアルユーザーやサービスレベルの視点を提供します。
-- **AWS X-Ray** はサービス間のリクエストをトレースし、サービスマップ、セグメントごとのレイテンシ、エラーを表示します。どのダウンストリーム呼び出しが遅いかを特定できます。OpenTelemetryベースのトレーシングもサポートされています。
-- **AWS CloudTrail** はAPIアクティビティを記録します。**AWS Config** は構成を追跡します。
-- **AWS Health** およびHealth Dashboardは、スケジュールされたメンテナンスなどリソースに影響するイベントを表示します。Trusted Advisorはサービスクォータやフォールトトレランスの推奨事項などのチェックを提供します。
-- **ビジネス目標に基づくメトリクス**: CPUだけでなく、注文成功率、p99レイテンシ、キューの滞留時間、エラーバジェットの消費など、ビジネスが重視する指標を選択します。
-
-### レガシーアプリケーションの信頼性向上
-
-アプリケーション自体を変更できない場合は、AWSサービスでラップします。
-
-| 課題 | 選択肢 |
-|---|---|
-| 単一サーバーでスケールできない | 自己修復用の起動テンプレートを持つサイズ1のAuto Scalingグループ + EBSスナップショット |
-| 固定IPが必要 | Elastic IP付きNetwork Load Balancer、またはフェイルオーバー時に再関連付けされるElastic IP |
-| 共有ファイルが必要 | EFSまたはFSx |
-| フェイルオーバー時のデータベース接続障害 | RDS Proxy |
-| 高可用性が組み込まれていない | Elastic Disaster Recovery、EC2自動復旧、またはAZをまたぐFSxやEC2上のWindows Serverフェイルオーバークラスタリング |
-| ハードコードされたオンプレミス依存関係 | VPNまたはDirect Connect、Storage Gateway、Route 53 Resolver |
-
-EC2の **自動復旧（auto recovery）** は、障害が発生したインスタンスを同じインスタンスID、IPアドレス、アタッチ済みEBSボリュームを保持したまま別のハードウェア上で再起動します。システムステータスチェックのCloudWatchアラームアクションとして設定します。
-
-## 実際の仕組み
-
-プラットフォームを再現可能で可観測性の高いものにする手順は次のとおりです。
-
-1. Gitに保存されたCloudFormationテンプレートにVPC、ASG、ALB、アラームを定義します。パイプライン内の変更セットを通じて変更をレビューします。
-2. EC2 Image Builderで毎週ゴールデンAMIを構築します。起動テンプレートのバージョンを更新し、最小正常率90%でASGインスタンス更新を開始します。
-3. アプリケーションにはCodeDeployブルー/グリーンを使用します。新しい環境がヘルスチェックに失敗した場合、トラフィックは一切移行しません。
-4. ドリフト検出と、ASG外で起動されたインスタンスをフラグ付けするConfigルールを有効にします。
-5. スタンバイリージョンで、必要になるvCPUファミリーのクォータ引き上げをリクエストし、使用率80%でService Quotasアラームを追加します。
-6. ビジネスメトリクス（チェックアウト成功率）とALB 5xxのCloudWatchアラーム、およびAPI層でのX-Rayトレーシングを追加します。
+[AWS CLI Service Quotas 例](https://docs.aws.amazon.com/cli/latest/userguide/cli_service-quotas_code_examples.html) は EC2 Standard On-Demand クォータコードに `get-service-quota` を使っています。この読み取り専用版は復旧アカウントと復旧リージョン（トレーニングはアイルランド）で実行します。別カテゴリや購入オプションなら事前に該当コードを探してください。
 
 ```bash
-aws autoscaling start-instance-refresh --auto-scaling-group-name web-asg \
-  --preferences '{"MinHealthyPercentage":90,"InstanceWarmup":120}'
-
-aws service-quotas request-service-quota-increase --service-code ec2 \
-  --quota-code L-1216C47A --desired-value 256
+aws service-quotas get-service-quota --region eu-west-1 \
+  --service-code ec2 --quota-code L-1216C47A \
+  --query 'Quota.{Name:QuotaName,AppliedLimit:Value,UsageResource:UsageMetric.MetricDimensions.Resource,Adjustable:Adjustable}' \
+  --output json
 ```
 
-最後のコマンドはRunning On-Demand Standard instancesのクォータを引き上げます（コードはコンソールまたは `list-service-quotas` で確認できます）。
+下はサンドボックスの射影出力例です。クォータは vCPU 単位で、`Value` が適用済みクォータ、現在使用量は別計測です。
 
-## よくある落とし穴
+```json
+{
+  "Name": "Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances",
+  "AppliedLimit": 64.0,
+  "UsageResource": "vCPU",
+  "Adjustable": true
+}
+```
 
-- **サーバーに手動でパッチを適用すること。** 設定がドリフトします。イメージを作成してサーバーを置き換えてください。
-- **DRリージョンのクォータを忘れること。** インスタンスを起動できない復旧は復旧になりません。
-- **インフラストラクチャのみのアラーム設定。** 顧客はエラーやレイテンシを体感します。それらにもアラームを設定してください。
-- **バックオフなしのリトライ。** 障害を増幅させます。エクスポネンシャルバックオフとジッターを使用してください。
-- **変更セットなしでテンプレートをデプロイすること。** 更新によってデータベースが置換される恐れがあります。変更をプレビューしてください。
-- **マイクロサービスでトレーシングを行わないこと。** トレーシングがなければ、遅延している依存関係の特定に何時間もかかります。
+既存インスタンスが 40 vCPU を使い、追加で 4 vCPU インスタンス 8 台（32 vCPU）が必要だとします。残クォータは 24 のため 8 vCPU 不足します。リフレッシュ時急増や別ワークロードの余力も含めて不足を記録してください。承認されたクォータ引き上げで許可量が増えます。特定 AZ の確実な EC2 容量が必要ならキャパシティ予約を評価し、サブネット空き IP、ロードバランサークォータ、依存先容量も確認します。
 
-## 試験のポイント
+演習直前に同じアカウントとリージョンでクォータ確認を繰り返してください。プライマリ環境には新しい復旧環境にない過去の引き上げが蓄積している場合があります。旧新ターゲットが同時稼働するなら両方をピーク計算に含めます。計画変更のリクエスト ID は適用値確認までオープンにします。
 
-- その場での変更よりも、イミュータブルなデプロイ（新しいAMIやイメージ、ブルー/グリーン）を選択します。
-- インフラストラクチャの一貫性を保つためにCloudFormation、Systems Manager、Configを使用します。
-- スタンバイ環境向けにクォータとスロットリング対策を計画します。
-- 可視化のためにCloudWatch、X-Ray、CloudTrail、Healthを選択し、ビジネスニーズからメトリクスを定義します。
-- サイズ1のAuto Scaling、自動復旧、EFS、NLB、RDS Proxyなどのサービスでレガシーアプリケーションをラップして信頼性を高めます。
+## アラームから依存先へ掘り下げる
 
-## まとめ
+* Amazon CloudWatch のメトリクスとアラームでチェックアウトエラー増加、レイテンシ悪化、成功トランザクション欠落を検知します。本番サービスとリージョンを区別するディメンションを含めてください。
+* CloudWatch Logs Insights と分散トレースで遅延要因の操作を特定します。新規計装は OpenTelemetry で AWS X-Ray へトレース送信できます。X-Ray SDK とデーモンは 2026 年 2 月にメンテナンスモードへ入ったため、新規計装は AWS の案内する移行パスを使用してください。
+* AWS CloudTrail API アクティビティと CloudFormation スタックイベントでアラーム前後の変更を特定し、AWS Health イベントでサービスイベントや計画変更を確認します。
+* 通常トラフィック時のクォータスロットリングにはジッター付きバックオフを使い、再試行時間を業務期限に制限します。非同期処理可能なワーカー要求はキュー経由で分散してください。
 
-- イミュータブルインフラストラクチャはサーバーを変更する代わりに置き換えることで、再現性と迅速なロールバックを実現します。
-- CloudFormationとSystems Managerは作成、パッチ適用、ドリフト検出を自動化します。
-- クォータとスロットリングは、特に復旧用リージョンにおいて事前の計画が不可欠です。
-- CloudWatchアラーム、X-Rayトレース、AWS Healthが早期警告を提供します。
-- 信頼性メトリクスはビジネス目標に基づいて定義します。
-- レガシーアプリケーションはコード変更なしでも、周囲のAWSサービスでラップすることで信頼性を向上できます。
+単一サーバーのみ許可するレガシーアプリでも、サイズ 1 の Auto Scaling グループで既知イメージから置換起動できます。対応 EC2 インスタンスでは基礎ハードウェア障害向けの自動復旧も使えます。AWS は簡素化された自動復旧と CloudWatch アクションとしての復旧を区別しています。いずれもインスタンスレベル障害向けであり、AZ 喪失時は別場所の容量とデータが必要です。訓練中はアラーム時刻、置換時間、初回成功チェックアウトを別々に測定します。
+
+リリース記録にイメージ ID、起動テンプレートバージョン、タイムスタンプ、合成注文 ID を保存し、その記録をもとにロールバックをテストしてください。
+
+:::exam-lens 各ツールを生成する証跡に結び付ける
+計画中の CloudFormation 変更確認には change set、対応デプロイプロパティの比較には drift detection、アプリノード置換には再現可能イメージを使います。復旧演習前にターゲットリージョンの適用クォータと実使用量を確認し、復旧証明には顧客ワークフロー指標、タイミング説明にはトレースやイベント証跡を使用してください。
+:::

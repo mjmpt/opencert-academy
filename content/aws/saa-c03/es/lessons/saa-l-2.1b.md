@@ -1,76 +1,81 @@
 ---
 id: saa-l-2.1b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: es
-title: "Arquitecturas sin servidor: Lambda, Fargate, API Gateway y Step Functions"
-summary: "Decida cuándo usar cómputo sin servidor y diseñe APIs y flujos de trabajo con Lambda, API Gateway y Step Functions."
+title: "Arquitecturas serverless: Lambda, Fargate, API Gateway y Step Functions"
+summary: "Separe el manejo de solicitudes del procesamiento asíncrono de medios y verifique el comportamiento de reintentos en un flujo de trabajo de Step Functions."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+    title: "Understanding Lambda function scaling"
+    checked: 2026-12-23
+    expect: ["reserved concurrency", "provisioned concurrency"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+    title: "Choose between REST APIs and HTTP APIs"
+    checked: 2026-12-23
+    expect: ["jwt", "api keys"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html
+    title: "Choosing workflow type in Step Functions"
+    checked: 2026-12-23
+    expect: ["at-most-once", "at-least-once"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+    title: "Handling errors in Step Functions workflows"
+    checked: 2026-12-23
+    expect: ["maxdelayseconds", "backoffrate"]
+  - url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html
+    title: "Invoke an AWS Lambda function with Step Functions"
+    checked: 2026-12-23
+    expect: ["lambda:invoke", "payload"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html
+    title: "AWS CLI reference: stepfunctions validate-state-machine-definition"
+    checked: 2026-12-23
+    expect: ["--definition", "diagnostics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Las cargas llegan más rápido de lo que los procesos pueden atenderlas
+Un pequeño equipo de medios acepta cargas de fotos. Tras una campaña, el backend agota el tiempo de espera mientras crea miniaturas y analiza imágenes. El equipo necesita que los usuarios vean una carga duradera en estado pendiente y luego el resultado cuando termine el procesamiento. Debe gestionar repeticiones e inspeccionar trabajos fallidos sin mantener una flota de servidores web.
+:::
 
-Una startup construye el backend de una aplicación para compartir fotos. El tráfico es muy irregular: casi nada por la noche y grandes picos después de los correos de marketing. El equipo de cuatro personas no tiene personal de operaciones. Las fotos subidas deben redimensionarse, analizarse e indexarse, y el flujo de registro de nuevos usuarios incluye varios pasos que pueden fallar y deben reintentarse. Quieren no tener servidores que parchear, costes que sigan al uso y un diseño que escale sin planificar capacidad.
+## Decida cuándo puede salir el navegador
 
-## Lo que necesita saber
-### Qué significa sin servidor
+El usuario pide permiso para subir, envía el objeto a S3 usando la URL prefirmada devuelta y luego consulta el estado de procesamiento a la API. Guarde el estado de forma duradera con un ID de carga estable. El servicio puede confirmar el almacenamiento mientras muestra que el procesamiento está pendiente. Un proceso puede consumir una notificación de carga o un trabajo en cola y usar el ID para evitar crear varios registros públicos. Antes de iniciar otro trabajo tras un tiempo de espera, el proceso puede revisar qué pasos ya están registrados.
 
-Un servicio sin servidor no tiene servidores que aprovisionar o parchear, escala automáticamente con la demanda, tiene alta disponibilidad integrada y cobra por el uso y no por la capacidad inactiva. Los principales bloques sin servidor en AWS son Lambda (cómputo), Fargate (contenedores), API Gateway (APIs), Step Functions (flujos de trabajo), DynamoDB, S3, SQS, SNS, EventBridge y Aurora Serverless.
+Use una HTTP API de Amazon API Gateway para una API de estado simple con autorizador JWT e integración Lambda. Si el requisito incluye planes de uso de API Gateway con claves API, caché administrada de API o funciones disponibles solo en REST API, elija una REST API. Las claves API identifican clientes para planes de uso y un autorizador controla el acceso. Use una WebSocket API si la aplicación necesita una conexión bidireccional para actualizaciones de progreso en vivo. Consultar periódicamente un endpoint de estado es una alternativa si el equipo no necesita una conexión persistente.
 
-### AWS Lambda
+Planifique dónde se entera el cliente de la contrapresión. API Gateway puede limitar las solicitudes entrantes. Un llamador que recibe HTTP 429 puede esperar y reintentar con un límite. Una cola ofrece un lugar separado para guardar el trabajo aceptado hasta que los procesos estén listos. Mantenga visibles para el equipo las métricas de antigüedad de la cola y de fallos. Una respuesta exitosa de la API de carga no demuestra que el análisis en cola haya avanzado.
 
-Lambda ejecuta su código en respuesta a eventos, en funciones. Propiedades clave:
+## Establezca límites para trabajos con picos y de larga duración
 
-- **Desencadenadores**: eventos de S3, API Gateway, SQS, SNS, EventBridge, DynamoDB Streams, Kinesis y más.
-- **Configuración**: memoria de 128 MB a 10.240 MB. La CPU se asigna en proporción a la memoria, así que una función limitada por CPU suele ser más rápida y a veces más barata con más memoria. Las Lambda Event Functions bajo demanda admiten hasta 30 minutos por invocación. Lambda Managed Instances admite hasta 90 minutos para invocaciones asíncronas y de asignaciones de orígenes de eventos compatibles. Almacenamiento efímero de hasta 10.240 MB en `/tmp`.
-- **Concurrencia**: cada solicitud simultánea necesita un entorno de ejecución. Una cuenta tiene una cuota regional de concurrencia por defecto (1.000 por Región, que puede aumentarse). La **concurrencia reservada** garantiza y limita la parte de una función. La **concurrencia aprovisionada** mantiene los entornos inicializados para eliminar la latencia del arranque en frío.
-- **Arranques en frío**: la primera solicitud en un entorno nuevo paga un retraso de inicialización. Reduzca el retraso con paquetes más pequeños, entornos de ejecución más ligeros, concurrencia aprovisionada o SnapStart en los entornos compatibles.
-- **Tipos de invocación**: síncrona (API Gateway espera), asíncrona (S3 y SNS, con reintentos y una DLQ o un destino en caso de fallo) y asignación de origen de eventos (Lambda consulta SQS, Kinesis y DynamoDB Streams).
-- **Acceso desde VPC**: una función puede conectarse a subredes privadas para llegar a una base de datos RDS. Use RDS Proxy para no agotar las conexiones a la base de datos.
-- **Capas e imágenes de contenedor** empaquetan las dependencias. Las funciones Lambda no tienen estado, así que el estado vive en DynamoDB, S3 o ElastiCache.
-
-Lambda encaja con trabajos cortos, dirigidos por eventos y con picos. Para procesos que necesitan una ejecución continua más larga, compare el tiempo permitido por el modo de invocación con el de una tarea de Fargate.
-
-### AWS Fargate
-
-Fargate es un motor de cómputo sin servidor para contenedores en ECS y EKS. Defina la CPU y la memoria por tarea o pod, y AWS lo ejecuta sin que gestione instancias EC2. Encaja con servicios de larga duración, con tareas que superan los límites de Lambda, y con equipos que ya usan contenedores.
-
-### Amazon API Gateway
-
-API Gateway crea, publica y protege APIs a cualquier escala.
-
-| Tipo | Uso |
-|---|---|
-| API REST | Conjunto completo de funciones: claves de API, planes de uso, validación de solicitudes, caché, WAF, políticas de recursos, APIs privadas |
-| API HTTP | Menor coste y latencia, autorizadores JWT, funciones más sencillas |
-| API WebSocket | Comunicación bidireccional, chat y paneles en vivo |
-
-Se integra con Lambda, backends HTTP, otros servicios de AWS y recursos de VPC mediante enlaces de VPC. Funciones que conviene conocer: limitación de tasa (límite por defecto a nivel de cuenta con excepciones por etapa y por método), una **caché** de respuestas para las APIs REST, etapas y despliegues canary, autorizadores (IAM, Cognito, Lambda), y transformación de solicitudes y respuestas. API Gateway devuelve HTTP 429 cuando se aplica la limitación.
-
-### AWS Step Functions
-
-Step Functions orquesta flujos de trabajo como **máquinas de estados** definidas en Amazon States Language. Los estados incluyen Task, Choice, Parallel, Map, Wait, Pass, Succeed y Fail. Los reintentos y capturas integrados, el manejo de errores y el historial visual de ejecuciones eliminan la necesidad de código de coordinación propio. Existen dos tipos de flujo:
-
-| Tipo | Duración | Uso habitual |
+| Trabajo | Opción de AWS | Límite de diseño |
 |---|---|---|
-| Standard | Hasta un año, ejecución del flujo exactamente una vez | Procesos de negocio de larga duración, aprobación humana |
-| Express | Hasta cinco minutos, al menos una vez, tasas muy altas | Procesamiento de datos en streaming, IoT, manejo de eventos de gran volumen |
+| Redimensionar una miniatura en segundos | Lambda | Elija memoria, tiempo de espera y concurrencia según el trabajo medido |
+| Transcodificar un lote que puede tardar 100 minutos | Tarea de Fargate con ECS | Dimensione CPU y memoria y observe la finalización de la tarea |
+| Esperar varios pasos y registrar fallos | Step Functions | Elija tipo de flujo de trabajo y defina el comportamiento de reintento y captura |
+| Retener trabajos cuando el servicio posterior está saturado | SQS | Siga el trabajo pendiente y haga seguro repetir el proceso |
 
-Step Functions se integra directamente con más de 200 servicios de AWS, así que muchos pasos no necesitan código Lambda. Úselo en lugar de encadenar funciones Lambda que se llaman entre sí, lo que crea acoplamiento y oculta los fallos.
+Una invocación bajo demanda de Lambda Event Function puede ejecutarse hasta 30 minutos. Lambda Managed Instances también admite hasta 30 minutos para invocaciones síncronas y hasta 90 minutos para invocaciones asíncronas y de mapeo de origen de eventos elegibles. Los mapeos de origen de eventos de Amazon MQ y Amazon DocumentDB son excepciones al límite de 90 minutos. Para funciones bajo demanda, la memoria configurada también determina la asignación de CPU. Pruebe un ajuste mayor de memoria en un entorno de formación y compare duración y costo de cómputo para el mismo conjunto de entradas antes de elegirlo. El almacenamiento temporal puede guardar archivos intermedios durante el procesamiento. Escriba los registros finales y objetos derivados de forma duradera para que un entorno de ejecución pueda reemplazarse sin perder estado de la aplicación.
 
-### Otros bloques gestionados
+La concurrencia reservada de Lambda reserva una parte de la concurrencia de la cuenta para una función y limita cuántas ejecuciones concurrentes puede tener esa función. Úsela para proteger una base de datos u otra dependencia cuando haya medido un nivel adecuado de concurrencia. La concurrencia aprovisionada inicializa entornos por adelantado para necesidades predecibles de inicio y conlleva un costo de capacidad. Si la API necesita respuestas rápidas de estado mientras las miniaturas llegan en ráfagas, pueden ser funciones diferentes con ajustes de concurrencia distintos. Confirme las cuotas de cuenta y Región antes de configurar reservas.
 
-AWS Transfer Family ofrece endpoints gestionados de SFTP, FTPS y FTP respaldados por S3 o EFS, de modo que una integración heredada con un socio no necesita ningún servidor. Amazon Cognito gestiona el inicio de sesión. AWS AppSync proporciona GraphQL gestionado. Elegir **servicios gestionados de propósito específico** elimina trabajo operativo: use DynamoDB en lugar de un almacén clave-valor autogestionado, y SQS en lugar de un broker propio.
+Fargate suministra cómputo para contenedores en servicios como Amazon ECS. El equipo aporta la imagen y los requisitos de tarea, como CPU y memoria, y AWS opera el cómputo subyacente. Una tarea de transcodificación ininterrumpida de 100 minutos puede ejecutarse como tarea de ECS porque supera la invocación única más larga de Event Function descrita arriba. Mantenga los registros de la aplicación y el estado del trabajo fuera del contenedor. Decida cómo sabrá el llamador que una tarea de Fargate se detuvo, cómo se escriben los resultados intermedios y qué trabajos fallidos pueden reintentarse.
 
-## Cómo funciona en la práctica
+## Adapte el ejemplo de reintento acotado del fabricante
 
-Canal de procesamiento de fotos:
-
-1. La aplicación móvil sube una foto a S3 con una URL prefirmada.
-2. El evento de S3 invoca una función Lambda que crea miniaturas (memoria fijada en 1.024 MB tras las pruebas).
-3. Se ejecuta un flujo Standard de Step Functions: analiza la imagen con Amazon Rekognition, bifurca según el resultado con un estado Choice, escribe los metadatos en DynamoDB y avisa al usuario mediante SNS. Cada tarea tiene un reintento con retroceso exponencial y un Catch que lleva a un manejador de fallos.
-4. API Gateway (API HTTP con un autorizador JWT de Cognito) expone la lista de fotos desde una función Lambda que lee DynamoDB.
-5. La concurrencia reservada de 200 en la función de miniaturas protege la base de datos y las demás funciones frente a una avalancha.
-
-Fragmento de una máquina de estados con reintentos:
+La guía de AWS Step Functions incluye un [ejemplo de Retry con MaxDelaySeconds](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html) y un [ejemplo optimizado de invocación de Lambda](https://docs.aws.amazon.com/step-functions/latest/dg/connect-lambda.html). Combine esos patrones en un flujo de trabajo JSONPath de muestra. El nombre de la función y el flujo de carga son ilustrativos. Dé a un flujo real permiso para llamar a su función Lambda específica y verifique el contrato de respuesta de la función antes de desplegarlo.
 
 ```json
 {
@@ -79,45 +84,56 @@ Fragmento de una máquina de estados con reintentos:
     "ScanImage": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
-      "Parameters": { "FunctionName": "scan-image", "Payload.$": "$" },
-      "Retry": [{ "ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2 }],
-      "Catch": [{ "ErrorEquals": ["States.ALL"], "Next": "NotifyFailure" }],
-      "Next": "SaveMetadata"
+      "Parameters": {
+        "FunctionName": "scan-image-training",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "MaxDelaySeconds": 5
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.scanError",
+          "Next": "ProcessingFailed"
+        }
+      ],
+      "End": true
     },
-    "SaveMetadata": { "Type": "Succeed" },
-    "NotifyFailure": { "Type": "Fail" }
+    "ProcessingFailed": {
+      "Type": "Fail",
+      "Error": "ScanFailed"
+    }
   }
 }
 ```
 
-Definir la memoria y el tiempo de espera desde la CLI:
+Si Lambda limita la llamada en cada intento, las esperas antes de reintentar son dos, cuatro y cinco segundos. El presupuesto de reintentos es de tres intentos adicionales tras la invocación inicial. Cuando se agotan los reintentos, el bloque Catch guarda la salida de error en `scanError` sobre una entrada con forma de objeto y transfiere el control a `ProcessingFailed`. Una respuesta exitosa de la función finaliza este ejemplo. En el sistema completo, conecte su resultado exitoso a un paso que decida qué hacer con el análisis y establezca el estado correspondiente. Una imagen mal formada que siempre fallará la validación es un caso distinto de una limitación temporal. Reintentos adicionales sobre un fallo permanente consumen tiempo sin recuperar el trabajo.
+
+Para comprobar la definición sin crear una máquina de estados, guarde el JSON como `photo-scan.asl.json` y use el [comando de validación documentado](https://docs.aws.amazon.com/cli/latest/reference/stepfunctions/validate-state-machine-definition.html). Use credenciales configuradas de AWS CLI v2 en su entorno aislado y su Región.
 
 ```bash
-aws lambda update-function-configuration --function-name thumbnailer --memory-size 1024 --timeout 60
+aws stepfunctions validate-state-machine-definition --region eu-west-1 \
+  --type STANDARD --definition file://photo-scan.asl.json \
+  --severity WARNING
 ```
 
-## Errores comunes
+Inspeccione el resultado y los mensajes de diagnóstico. Un resultado `OK` aún puede contener advertencias. Una validación sintáctica exitosa no prueba el rol de ejecución, la función real ni su respuesta. En un ejercicio aislado, pruebe el resultado exitoso y un fallo temporal controlado. Confirme que los eventos duplicados de una misma carga no publiquen varios registros. Use el mismo ID de carga en cada paso para que un reintento pueda identificar cualquier operación completada.
 
-- **Usar Lambda para un trabajo que tarda una hora.** Compruebe el límite de tiempo de la modalidad de invocación antes de asignar un trabajo de larga duración. Fargate y Batch son opciones para trabajos que superan ese límite.
-- **Dejar que Lambda escale hasta saturar una base de datos.** Miles de conexiones simultáneas pueden desbordar RDS. Use RDS Proxy o concurrencia reservada.
-- **Guardar estado en la función.** Los entornos se reutilizan o se descartan cuando quieren. Use DynamoDB o S3.
-- **Encadenar funciones con llamadas directas.** Usa Step Functions o colas.
-- **Tratar las claves de API como autenticación.** Usa autorizadores.
-- **Ignorar los arranques en frío en rutas sensibles a la latencia.** Usa concurrencia aprovisionada o un modelo de cómputo distinto.
+Use un objeto de formación conocido y registre la hora en que la API acepta su carga, la hora en que inicia la primera tarea del flujo y la hora en que la aplicación muestra un estado final. Durante el ejercicio de fallo, conserve el ID de carga de entrada, el nombre del error y el tiempo de los intentos. Así un operador puede distinguir una cola lenta de retrasos por reintentos una vez iniciado el flujo. Si el operador repite un trabajo, reutilice su ID y asegúrese de que pueda reconocerse una miniatura o registro de metadatos ya completado. Por ejemplo, una miniatura puede usar una clave basada en la versión del objeto de entrada y las dimensiones elegidas. Compruebe que el reintento no sobrescriba una salida más reciente cuando un usuario subió una imagen de reemplazo.
 
-## Enfoque del examen
+El ejemplo captura errores que puede manejar a nivel de tarea. Revise las reglas documentadas de coincidencia de errores antes de usar `States.ALL` como respaldo general. Mantenga una alarma para ejecuciones que terminen sin escribir un estado final de aplicación.
 
-- Decida cuándo encaja lo sin servidor, y cuándo encajan mejor los contenedores o las instancias.
-- Dimensione Lambda con memoria, tiempo de espera y concurrencia, y conozca sus límites.
-- Elija el tipo de API Gateway y un método de autorización.
-- Elija Step Functions para la orquestación, y entre Standard y Express.
-- Use Transfer Family y otros servicios gestionados en lugar de servidores propios.
+## Elija un tipo de flujo de trabajo según el proceso de negocio
 
-## Resumen
+Step Functions Standard ofrece historial duradero de ejecución, admite flujos de hasta un año y puede esperar actividades como una revisión. La ejecución del flujo Standard tiene semántica exactly-once, mientras que los reintentos configurados pueden invocar una tarea de nuevo de forma intencionada. Diseñe operaciones externas capaces de reconocer trabajo repetido. Los flujos Express duran hasta cinco minutos. Express asíncrono ofrece ejecución at-least-once. Express síncrono ofrece ejecución at-most-once. Sus requisitos de reintento, registro e integración merecen una comprobación separada antes de cambiar de tipo de flujo. Seleccione el tipo de flujo según la duración máxima, el patrón de integración y el efecto de negocio de una repetición.
 
-- Los servicios sin servidor escalan automáticamente, no necesitan parches y cobran por uso.
-- Lambda ejecuta código corto dirigido por eventos: hasta 30 minutos por invocación bajo demanda, hasta 10.240 MB, controles de concurrencia.
-- Fargate ejecuta contenedores sin servidores y no tiene un límite de tiempo corto.
-- API Gateway publica APIs REST, HTTP y WebSocket con limitación de tasa, caché y autorizadores.
-- Step Functions coordina pasos con reintentos y manejo de errores.
-- Use servicios gestionados de propósito específico para reducir la operación.
+:::exam-lens Relacione procesamiento, orquestación y admisión con requisitos separados
+Una solicitud puede volver mientras el trabajo posterior continúa. Una función Lambda ejecuta una tarea, Step Functions coordina pasos y una cola amortigua el trabajo. Un trabajo que no cabe en el límite de tiempo de Lambda necesita un entorno de ejecución compatible con su duración. Cuando una pregunta pida reintentos confiables, verifique qué haría una repetición sobre los datos ya escritos.
+:::

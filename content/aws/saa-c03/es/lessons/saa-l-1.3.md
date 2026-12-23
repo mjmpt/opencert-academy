@@ -1,102 +1,107 @@
 ---
 id: saa-l-1.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: es
-title: "Cifrado de datos en reposo: AWS KMS, políticas de clave y cifrado del almacenamiento"
-summary: "Elija el cifrado y la gestión de claves adecuados para los datos en reposo, incluidos los tipos de clave de KMS, las políticas de clave, las concesiones y el cifrado en S3, EBS, RDS y DynamoDB."
+title: "Cifrar datos en reposo: AWS KMS, políticas de clave y cifrado de almacenamiento"
+summary: "Elija una configuración de cifrado administrada por AWS, verifique los permisos de aplicación y clave y ensaye la recuperación de datos."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-23
+    expect: ["key policy", "iam policies", "grants"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["key material", "logical resource"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring S3 default encryption"
+    checked: 2026-12-23
+    expect: ["existing objects", "sse-kms"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    title: "Using server-side encryption with AWS KMS keys in Amazon S3"
+    checked: 2026-12-23
+    expect: ["kms:generatedatakey", "kms:decrypt", "same region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html
+    title: "AWS CLI reference: get-bucket-encryption"
+    checked: 2026-12-23
+    expect: ["bucketkeyenabled", "kmsmasterkeyid"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    title: "Amazon EBS encryption"
+    checked: 2026-12-23
+    expect: ["snapshot", "aws kms"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+    title: "Encrypting Amazon RDS resources"
+    checked: 2026-12-23
+    expect: ["snapshot", "kms key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief El equipo ve el bucket pero no puede abrir un informe de formación
+Un equipo de finanzas cambia el cifrado predeterminado para los informes entrantes a una clave KMS administrada por el cliente aprobada. Su trabajo de conciliación de solo lectura aún puede listar los nombres de los objetos, pero recibe un error de acceso al abrir los nuevos informes. Los objetos de la semana anterior aún se pueden abrir. El ticket exige pruebas del cifrado usado por los objetos nuevos y antiguos, los permisos del trabajo y la capacidad de restaurar una copia en la cuenta de recuperación.
+:::
 
-Una empresa de pagos guarda registros relacionados con tarjetas en buckets de S3, volúmenes EBS, bases de datos RDS y tablas de DynamoDB. Un auditor hace tres preguntas: quién puede usar las claves de cifrado, si la empresa puede demostrar que una clave solo la usó una aplicación aprobada, y si la empresa puede desactivar bajo demanda el acceso a todos los datos de un cliente. La configuración actual depende de claves de cifrado por defecto que nadie gestiona.
+## Defina qué necesita controlar el equipo
 
-## Lo que necesita saber
-### Por qué cifrar en reposo y dónde están las claves
+Con el cifrado del lado del servidor, el servicio de almacenamiento de AWS cifra y descifra los datos como parte de sus operaciones normales. Amazon S3 cifra las nuevas cargas de forma predeterminada mediante cifrado del lado del servidor con claves administradas por S3, salvo que aplique otra configuración compatible. Si el requisito exige controlar quién puede usar una clave KMS concreta y qué uso se registra, considere una configuración SSE-KMS con una clave administrada por el cliente. Si la aplicación debe cifrar antes de subir, se trata de un diseño distinto del lado del cliente y la aplicación debe asumir sus responsabilidades de gestión de claves y recuperación. Elija la configuración de almacenamiento compatible según el requisito de política y el flujo operativo.
 
-El cifrado en reposo protege los datos almacenados si los soportes o las copias de seguridad quedan expuestos. La pregunta de diseño es quién controla la clave. AWS KMS es el servicio gestionado para crear y controlar claves. Las claves de KMS nunca salen de KMS sin cifrar. Los servicios llaman a KMS para cifrar claves de datos pequeñas, y los datos en sí se cifran con esas claves de datos. Este patrón se llama **cifrado de sobre** (*envelope encryption*): una clave de datos cifra los datos, y una clave de KMS cifra la clave de datos. La clave de datos cifrada se guarda junto a los datos.
+Una política de clave KMS es un control principal sobre quién puede administrar y usar una clave KMS. Las políticas de IAM pueden otorgar acceso cuando la política de clave habilita su uso. Los servicios de AWS pueden usar concesiones (grants) de KMS para operaciones compatibles. Diseñe responsabilidades distintas para los administradores de claves, los administradores de almacenamiento y la identidad de la aplicación. Un lector necesita los recursos y acciones requeridos para su flujo. No necesita un control amplio sobre el ciclo de vida de la clave. Registre el ARN de clave aprobado, la Región y qué cuenta o rol de recuperación debe poder usarla.
 
-### Tipos de claves de KMS
+| Operación de almacenamiento | Configuración a comprobar | Evidencia |
+|---|---|---|
+| Recibir nuevos informes de S3 con SSE-KMS | Valor predeterminado del bucket y cualquier ajuste de cifrado en la solicitud | Metadatos reales de cifrado para una nueva carga sintética |
+| Leer un objeto SSE-KMS | Acceso al objeto de S3 y permiso de descifrado KMS para la clave usada | Un cliente autorizado abre el objeto correctamente |
+| Crear un snapshot EBS cifrado y recuperar un volumen | Ajustes de clave de volumen y snapshot, permisos previstos de recuperación | Un volumen de prueba restaurado y montado en el entorno aprobado |
+| Recuperar una copia de seguridad RDS cifrada | Cifrado de snapshot y flujo compatible de cuenta y Región de destino | Una base de datos restaurada y validada con un registro sintético |
 
-| Tipo | Quién la gestiona | Rotación | Coste y control |
-|---|---|---|---|
-| Clave propiedad de AWS | AWS, compartida entre cuentas, invisible para usted | AWS decide | Sin cargo, sin control ni auditoría |
-| Clave administrada por AWS (`aws/s3`, `aws/ebs` y similares) | AWS la crea en su cuenta | Rotación automática cada año | Visible, no puede editar su política |
-| Clave administrada por el cliente | Usted | Rotación automática opcional (por defecto un año, configurable), o manual | Cargos mensuales y por solicitud, control total de la política |
+## Investigue por separado el permiso de almacenamiento y el permiso de clave
 
-Las claves son **simétricas** (AES-256-GCM, la opción por defecto y la que usan la mayoría de servicios) o **asimétricas** (RSA o ECC, para firmar o para cifrar fuera de AWS). El material de la clave puede generarlo KMS, importarse (material propio) o guardarse en un almacén de claves personalizado respaldado por CloudHSM. Las claves multirregión comparten el mismo ID de clave y el mismo material en varias Regiones, para la replicación entre Regiones y la recuperación ante desastres.
+Listar y recuperar objetos de S3 son acciones distintas. Una identidad puede tener permiso para listar un nombre y aun así fallar al leer el objeto. Para un objeto SSE-KMS, compruebe el ARN exacto del objeto y su ARN de clave. Una descarga necesita permiso para recuperar el objeto y permiso para usar `kms:Decrypt` sobre su clave. Subir con SSE-KMS requiere `kms:GenerateDataKey`. Una carga multiparte con SSE-KMS tiene tanto el requisito documentado de clave de datos como el de descifrado. Inspeccione qué principal emite la solicitud y verifique sus políticas y la política de clave KMS para la operación. Empiece con los permisos estrechos que exige el flujo real.
 
-### Políticas de clave, concesiones e IAM
+Amazon S3 usa la clave KMS en la Región del bucket. Una configuración que define una clave predeterminada no cambia la clave ya usada para cifrar objetos antiguos. Si el equipo ha copiado o vuelto a cifrar solo un subconjunto, dos documentos del mismo bucket pueden tener distintos metadatos de cifrado o clave. Compare un objeto conocido anterior al cambio con una nueva carga sintética. Si el equipo de recuperación también necesita objetos antiguos, incluya su configuración de cifrado y sus claves en la revisión de acceso.
 
-Cada clave de KMS tiene una **política de clave**, que es el control de acceso principal. Una política de clave que permite el principal raíz de la cuenta habilita también que las políticas de IAM concedan acceso a la clave. Sin esa instrucción, las políticas de IAM por sí solas no hacen nada con esa clave. El acceso es, por tanto, la combinación de la política de clave, las políticas de IAM y las **concesiones** (permisos temporales y programáticos que servicios como EBS y RDS crean cuando usan una clave en su nombre). Separe las funciones en la política de clave: los administradores de claves (crear, rotar, desactivar) no son necesariamente los usuarios de la clave (cifrar, descifrar, generar una clave de datos). Use condiciones como `kms:ViaService` para permitir una clave solo a través de S3 o EBS, y `kms:EncryptionContext` para vincular el uso a un contexto. Para el uso entre cuentas, la política de clave debe permitir la otra cuenta, y esa otra cuenta debe conceder acceso a sus principales en IAM.
+## Inspeccione los ajustes de cifrado con el ejemplo del fabricante
 
-Desactivar una clave o programar su eliminación (periodo de espera de 7 a 30 días) hace ilegibles todos los datos cifrados con ella. Esa es la respuesta de "destrucción criptográfica" (*crypto-shredding*) para la tercera pregunta del auditor, y también un riesgo si se hace por error.
-
-### Cifrado en los principales servicios de almacenamiento
-
-- **Amazon S3**: todos los objetos nuevos se cifran en reposo por defecto con **SSE-S3** (claves administradas por S3, AES-256). Alternativas: **SSE-KMS** (clave de KMS, con auditoría en CloudTrail y control por clave), **DSSE-KMS** (dos capas), **SSE-C** (clave proporcionada por el cliente en cada solicitud) y cifrado en el cliente. Las Bucket Keys reducen el coste de las solicitudes a KMS en SSE-KMS.
-- **Amazon EBS**: el cifrado usa KMS y protege el volumen, sus instantáneas, los datos que circulan entre el volumen y la instancia, y los volúmenes creados a partir de instantáneas. Puede activar el cifrado por defecto a nivel de cuenta por Región. El cifrado no tiene un efecto notable en el rendimiento de los tipos de instancia actuales. Una instantánea sin cifrar se puede copiar en una cifrada.
-- **Amazon RDS y Aurora**: el cifrado se elige en el momento de la creación. Las copias de seguridad, instantáneas, réplicas de lectura y registros de una instancia cifrada también se cifran. Para cifrar una base de datos existente sin cifrar, copia una instantánea con el cifrado activado y la restaura.
-- **Amazon DynamoDB**: siempre se cifra en reposo. Puede elegir una clave propiedad de AWS (por defecto), una clave administrada por AWS o una clave administrada por el cliente.
-- **Amazon EFS y FSx**: cifrado en reposo definido al crear el sistema de archivos, con claves de KMS.
-- **CloudTrail, CloudWatch Logs, Secrets Manager, SQS, SNS y las variables de entorno de Lambda** admiten todos KMS.
-
-### Otros servicios de claves
-
-**AWS CloudHSM** le da módulos de seguridad de hardware dedicados y de un solo inquilino dentro de su VPC, que usted controla. Elíjalo cuando una normativa exija la custodia exclusiva de las claves. **AWS Encryption SDK** admite el cifrado de sobre en el cliente. Las cuotas de KMS importan a gran escala: tasas de solicitud altas contra una sola clave pueden sufrir limitaciones, otra razón para usar Bucket Keys de S3 o la caché de claves de datos.
-
-## Cómo funciona en la práctica
-
-Cómo corregir la empresa de pagos:
-
-1. Cree una clave administrada por el cliente `payments-data` por entorno, con una política que separe administradores y usuarios, y active la rotación automática.
-2. Use SSE-KMS para el bucket de S3 y configure el cifrado por defecto con esa clave. Añada una política de bucket que deniegue `PutObject` sin la cabecera de cifrado correcta.
-3. Active el cifrado por defecto de EBS en cada Región y defina la clave por defecto.
-4. Cree las nuevas bases de datos RDS cifradas restaurando copias cifradas de instantáneas.
-5. Cree las tablas de DynamoDB con la clave administrada por el cliente.
-6. Revise en CloudTrail los eventos `Decrypt` y `GenerateDataKey` por rol de aplicación.
-
-Instrucciones de la política de clave para la separación de funciones:
-
-```json
-{
-  "Sid": "AllowUseOfKeyViaS3AndEBS",
-  "Effect": "Allow",
-  "Principal": { "AWS": "arn:aws:iam::111122223333:role/payments-app" },
-  "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
-  "Resource": "*",
-  "Condition": { "StringEquals": { "kms:ViaService": ["s3.eu-west-1.amazonaws.com", "ec2.eu-west-1.amazonaws.com"] } }
-}
-```
-
-Cifrar una instantánea de EBS existente desde la CLI:
+El [ejemplo get-bucket-encryption de AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html#examples) lee la configuración de cifrado del lado del servidor de un bucket. Esta adaptación restringe la salida a los ajustes de cifrado y al indicador de clave de bucket. Sustituya el bucket y la Región ilustrativos por los valores de su entorno aislado. El llamador de prueba debe tener permiso para leer la configuración de cifrado.
 
 ```bash
-aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id snap-0123456789abcdef0 \
-  --encrypted --kms-key-id alias/payments-data
+aws s3api get-bucket-encryption --region eu-west-1 \
+  --bucket finance-reports-training \
+  --query 'ServerSideEncryptionConfiguration.Rules[].{Algorithm:ApplyServerSideEncryptionByDefault.SSEAlgorithm,Key:ApplyServerSideEncryptionByDefault.KMSMasterKeyID,BucketKey:BucketKeyEnabled}' \
+  --output json
 ```
 
-## Errores comunes
+La siguiente salida simulada proyecta un valor predeterminado de bucket SSE-KMS. El ARN identifica una clave KMS ilustrativa, sin material secreto de clave. Los metadatos de objeto de S3 son una comprobación distinta. Para un objeto de prueba, use la operación autorizada de metadatos de objeto de S3 o la vista de propiedades del objeto para verificar el cifrado y la clave usados por ese objeto almacenado.
 
-- **Suponer que un permiso de IAM basta para KMS.** La política de clave también debe permitir el acceso, directamente o habilitando las políticas de IAM.
-- **Usar claves administradas por AWS cuando la auditoría exige control.** No puede editar su política ni desactivarlas.
-- **Intentar cifrar una instancia RDS existente en su sitio.** Usa una copia de instantánea.
-- **Eliminar una clave para ahorrar dinero.** Todos los datos bajo ella quedan irrecuperables tras el periodo de espera.
-- **Compartir una instantánea cifrada con una clave administrada por AWS.** Otras cuentas no pueden usar esa clave. Use una clave administrada por el cliente.
-- **Ignorar los costes y los límites de las solicitudes a KMS.** Las Bucket Keys y la caché los reducen.
+```json
+[
+  {
+    "Algorithm": "aws:kms",
+    "Key": "arn:aws:kms:eu-west-1:111122223333:key/11111111-2222-4333-8444-555555555555",
+    "BucketKey": true
+  }
+]
+```
 
-## Enfoque del examen
+Cuando un proceso de transferencia deba volver a cifrar datos existentes, use un flujo compatible de copia o recifrado y evalúe versiones de objeto, tamaño, metadatos y retención antes de cambiar. Verifique la nueva versión y conserve cualquier versión exigida por la política de recuperación o retención. Repita la prueba con objetos sintéticos y el rol lector previsto. Separe la validación de quién puede leer los datos de prueba almacenados de la validación de la configuración de cifrado.
 
-- Elija el tipo de clave que encaje con los requisitos de control, auditoría y coste.
-- Escriba o lea una política de clave, y explique la diferencia entre política de clave, política de IAM y concesiones.
-- Seleccione las opciones de cifrado por servicio, incluidas las variantes SSE de S3, el cifrado por defecto de EBS y el cifrado de instantáneas de RDS.
-- Reconoce CloudHSM para hardware dedicado y las claves multirregión para diseños entre Regiones.
-- Use la desactivación o la eliminación de claves para cortar el acceso a los datos.
+## Demuestre las rutas de recuperación y rotación
 
-## Resumen
+La rotación de claves cambia el material de una clave KMS compatible mientras conserva la clave lógica. AWS KMS retiene el material de clave necesario para descifrar datos cifrados con versiones anteriores de esa clave. Cambiar un alias para que apunte a otra clave es una operación distinta. Los objetos antiguos ya asociados con la clave previa siguen necesitando esa clave. Registre qué ID de clave siguen requiriendo los objetos o snapshots retenidos antes de cualquier eliminación o cambio de política. Si una clave antigua deja de poder usarse, una copia de seguridad puede existir sin que el rol de recuperación aprobado pueda leerla.
 
-- KMS usa cifrado de sobre. Las claves nunca salen de KMS en texto plano.
-- Las claves administradas por el cliente dan control, ajustes de rotación, políticas y auditoría mediante CloudTrail.
-- La política de clave es el control principal. Las políticas de IAM y las concesiones se suman a ella.
-- S3 cifra los objetos nuevos por defecto. EBS, RDS, EFS y DynamoDB admiten claves de KMS.
-- Las bases de datos y los volúmenes existentes sin cifrar se cifran copiando instantáneas.
-- CloudHSM ofrece módulos dedicados cuando la normativa lo exige.
+Para una restauración entre cuentas, verifique si el servicio de almacenamiento necesita que el snapshot u objeto de origen se comparta, copie o vuelva a cifrar con una clave de destino y qué necesita el receptor en ambas claves. Use el procedimiento del fabricante para el servicio de almacenamiento y tipo de clave concretos. El equipo de recuperación debe demostrar el acceso restaurando una muestra sintética aislada con su propia sesión prevista de corta duración. Confirme que puede montar un volumen de prueba o consultar la fila esperada mientras un rol distinto queda fuera de la concesión. Conserve el tiempo de espera de la aplicación y las marcas de tiempo de recuperación junto con el resultado.
+
+:::exam-lens Siga los datos requeridos por sus políticas de almacenamiento y clave
+Compruebe qué clave se aplica a cada objeto almacenado, quién puede usarla y qué procedimiento de recuperación compatible corresponde. Los valores predeterminados del bucket rigen las operaciones nuevas según sus reglas documentadas. La rotación y el cambio de la clave seleccionada tienen efectos distintos sobre el texto cifrado existente.
+:::
+
+## Verifique el cifrado en la copia de destino
+
+En el ensayo de recuperación, elija un objeto de formación cifrado bajo la clave principal y sígalo hasta el bucket de destino. Registre el rol de recuperación aprobado, el ARN de clave esperado y la versión del objeto. Un ajuste a nivel de bucket demuestra cómo se cifrarán de forma predeterminada las nuevas cargas aceptadas. Inspeccione los metadatos del objeto seleccionado por separado para determinar cómo se cifró esa versión. Luego léalo con el rol destinado a la recuperación.
+
+Pruebe un segundo rol que carezca de acceso a los datos. Una lectura exitosa realizada por un administrador de despliegue no demuestra que el rol de recuperación tenga todos los permisos requeridos. Una lectura denegada a un rol no relacionado respalda la separación de funciones. Guarde estos resultados con el entorno y la hora de la prueba. El siguiente cambio de política de clave o bucket podrá comprobarse frente a la misma evidencia de recuperación.

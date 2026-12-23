@@ -1,110 +1,116 @@
 ---
 id: saa-l-2.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: ko
-title: "AWS에서의 컨테이너: ECS, EKS, Fargate, ECR 및 애플리케이션의 컨테이너 마이그레이션"
-summary: "컨테이너를 언제 사용할지 결정하고, ECS 또는 EKS로 오케스트레이션하며, 기존 애플리케이션의 컨테이너 마이그레이션을 계획합니다."
+title: "AWS 컨테이너: ECS, EKS, Fargate, ECR 및 컨테이너로 애플리케이션 전환"
+summary: "AWS 컨테이너 플랫폼을 선택하고 릴리스가 새 서비스 작업을 배치, 시작 및 검증하는 방식을 진단합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+    title: "What is Amazon Elastic Container Service?"
+    checked: 2026-12-23
+    expect: ["task definition", "cluster"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+    title: "What is Amazon EKS?"
+    checked: 2026-12-23
+    expect: ["kubernetes", "auto mode"]
+  - url: https://docs.aws.amazon.com/eks/latest/userguide/fargate.html
+    title: "Simplify EKS compute management with AWS Fargate"
+    checked: 2026-12-23
+    expect: ["fargate profile", "daemonsets"]
+  - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+    title: "What is Amazon Elastic Container Registry?"
+    checked: 2026-12-23
+    expect: ["container images", "repository"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html
+    title: "Amazon ECS task execution IAM role"
+    checked: 2026-12-23
+    expect: ["task execution role", "logs"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html
+    title: "Amazon ECS task networking options for Fargate"
+    checked: 2026-12-23
+    expect: ["elastic network interface", "vpc endpoint"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+    title: "How the Amazon ECS deployment circuit breaker detects failures"
+    checked: 2026-12-23
+    expect: ["deployment circuit breaker", "rollback"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html
+    title: "Amazon ECS examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["describe-services", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 결제 릴리스에서 노드를 안전하게 교체해야 합니다
+한 은행이 두 대의 EC2 인스턴스에서 Java 결제 서비스를 운영합니다. 수동 패치 이후 테스트와 운영 환경이 서로 다른 라이브러리 버전을 사용합니다. 다음 릴리스는 종속성을 컨테이너 이미지로 패키징합니다. 운영자는 Amazon ECR에 새 이미지가 있는데도 이전 버전이 여전히 트래픽을 받는 이유를 설명해야 합니다.
+:::
 
-한 은행이 두 대의 대형 EC2 인스턴스에서 Java 애플리케이션을 실행하고 있습니다. 릴리스에 주말 내내 시간이 걸리고, 인스턴스는 70%의 시간 동안 유휴 상태이며, 한 번은 테스트 서버와 프로덕션 서버가 달라 종속성 업그레이드가 프로덕션 장애를 일으켰습니다. 아키텍처 팀은 애플리케이션을 컨테이너로 패키징하여 여러 서비스를 나란히 실행하고, 각 서비스를 별도로 확장하며, 서버 플릿 관리를 피하고자 합니다. 일부 개발자는 이미 Kubernetes를 알고 있습니다.
+## 스케줄링과 컴퓨팅 소유자를 선택하십시오
 
-## 알아야 할 핵심 내용
+컨테이너 이미지는 애플리케이션과 런타임 종속성을 패키징합니다. 컨테이너는 호환되는 커널과 CPU 아키텍처에서 실행됩니다. 반복 가능한 빌드로 새 이미지를 게시하십시오. 롤아웃과 롤백이 식별 가능한 아티팩트를 참조하도록 digest 또는 변경 불가능한 릴리스 태그를 사용하십시오. 작업은 여전히 외부 구성, 액세스 권한 및 도달 가능한 데이터 서비스에 의존할 수 있습니다. 같은 이미지를 실행하는 두 작업도 입력이 다르면 다르게 동작할 수 있으므로 릴리스 기록에 이러한 종속성을 포함하십시오.
 
-### 컨테이너를 사용하는 이유
+Amazon ECS는 작업 정의로 컨테이너, 리소스, 네트워크, 권한 및 로깅을 설명합니다. 작업은 정의에서 생성되는 실행 단위입니다. ECS 서비스는 원하는 작업 수와 교체를 관리합니다. ECS 서비스는 로드 밸런서 대상 그룹에 작업을 등록해 교체 중에도 애플리케이션 도달 가능성을 유지할 수 있습니다. ECS 클러스터는 작업과 서비스를 컴퓨팅 구성과 함께 묶습니다.
 
-컨테이너는 애플리케이션과 라이브러리를 패키징하여 공유 운영 체제 커널 위에서 격리된 프로세스로 실행합니다. 컨테이너는 몇 초 만에 시작되고, 가상 머신보다 오버헤드가 적으며, 어디서나 동일하게 실행되고, 하나의 호스트에 많은 서비스를 밀집 배치할 수 있습니다. 각자 자체적인 확장 및 릴리스 주기를 가진 작고 독립적으로 배포 가능한 서비스인 마이크로서비스에 자연스럽게 적합합니다. 컨테이너 이미지는 불변입니다. 배포는 실행 중인 컨테이너를 새 이미지로 교체하는 것을 의미하며, 이는 **불변 인프라(immutable infrastructure)**를 지원합니다.
+Amazon EKS는 관리형 Kubernetes 제어 플레인을 제공합니다. 기존 워크로드가 Kubernetes API, 매니페스트 및 도구에 의존하거나 팀이 이미 Kubernetes를 운영할 때 선택하십시오. 컴퓨팅에는 EKS 관리형 노드 그룹, EKS Auto Mode 또는 Fargate 적격 워크로드가 포함될 수 있습니다. EKS Fargate의 파드는 Fargate 프로필과 일치해야 합니다. 애플리케이션이 DaemonSets, 권한 있는 컨테이너 또는 EBS 지원 파드를 요구한다면 EKS Fargate 외의 지원 컴퓨팅 옵션을 선택하십시오.
 
-### Amazon ECR
+| 워크숍 요구 사항 | 선택 | 팀이 계속 소유하는 부분 |
+|---|---|---|
+| 호스트 관리 없이 AWS 통합 서비스 실행 | Fargate 기반 ECS | 작업 정의, 리소스, 네트워크 경로 및 서비스 동작 |
+| 노드 수준 워크로드에 기존 Kubernetes 매니페스트 사용 | 호환 노드 컴퓨팅 기반 EKS | Kubernetes 워크로드 매니페스트 및 서비스 구성 |
+| ECS 플릿에서 EC2 인스턴스 선택 제어 | EC2 용량 기반 ECS | 작업 정의 외에 EC2 용량과 수명 주기 |
+| 버전이 지정된 컨테이너 이미지 저장 및 배포 | Amazon ECR | 이미지 빌드, 리포지토리 동작 및 릴리스 참조 |
 
-Amazon Elastic Container Registry는 컨테이너 이미지를 저장, 스캔 및 관리합니다. 프라이빗 및 퍼블릭 리포지토리, (Inspector를 사용한) 이미지 스캔, 오래된 이미지를 만료시키는 수명 주기 정책, 불변 태그, 그리고 리전 및 계정 간 복제를 지원합니다. ECS, EKS, Fargate 및 Lambda 컨테이너 이미지가 여기에서 이미지를 가져옵니다.
+## 풀(pull)과 애플리케이션용 액세스를 계획하십시오
 
-### Amazon ECS
+Amazon ECR은 이미지를 저장합니다. ECS 작업 실행 역할은 에이전트가 프라이빗 ECR 리포지토리에서 이미지를 가져오거나 컨테이너 로그를 기록하는 작업을 수행할 수 있게 합니다. 작업 역할은 컨테이너 내부에서 실행되는 애플리케이션에 권한을 부여합니다. 예를 들어 결제 작업은 릴리스 이미지를 가져올 실행 역할과 애플리케이션 구성을 읽을 별도 작업 역할을 가질 수 있습니다. 정책을 수정하기 전에 실패한 작업을 어떤 자격 증명이 수행하는지 확인하십시오.
 
-Amazon Elastic Container Service는 AWS 네이티브 오케스트레이터입니다. 주요 개념은 다음과 같습니다.
+Fargate 작업은 탄력적 네트워크 인터페이스를 사용하는 작업 수준 네트워킹을 씁니다. 프라이빗 서브넷의 작업에는 호출하는 서비스로 가는 경로가 필요합니다. 적절한 VPC 엔드포인트나 NAT 이그레스 조합이 이미지 풀, 로그 및 기타 종속성을 지원할 수 있습니다. 이미지 풀에 실패하면 작업이 레지스트리와 필요한 레이어 스토리지 엔드포인트를 확인 및 도달할 수 있는지 점검한 뒤 실행 역할의 풀 권한을 확인하십시오. 작업은 시작하지만 DynamoDB 항목을 읽지 못한다면 실행 중인 애플리케이션이 쓰는 작업 역할과 네트워크 경로를 조사하십시오.
 
-- **태스크 정의(Task definition)**: 청사진(이미지, CPU, 메모리, 포트, 환경, IAM 역할, 로깅)입니다.
-- **태스크(Task)**: 태스크 정의의 실행 인스턴스입니다. **서비스(Service)**는 원하는 수의 태스크가 계속 실행되도록 유지하고, 실패한 태스크를 교체하며, 로드 밸런서 및 Application Auto Scaling과 통합됩니다.
-- **클러스터(Cluster)**: 태스크와 서비스의 논리적 그룹입니다.
-- **시작 유형 및 용량**: **Fargate**(서버리스, 관리할 인스턴스 없음), **EC2**(컨테이너 인스턴스를 직접 관리하여 인스턴스 유형, GPU, Spot 및 Reserved 요금 제어 가능), 그리고 온프레미스 서버용 ECS Anywhere가 있습니다.
-- **태스크 역할(Task role)**은 컨테이너에 AWS 권한을 부여합니다. **태스크 실행 역할(Task execution role)**은 ECS가 이미지를 가져오고 로그를 쓸 수 있도록 합니다.
-- 네트워킹 모드 `awsvpc`는 각 태스크에 고유한 네트워크 인터페이스와 보안 그룹을 제공합니다.
+첫 운영 작업을 교체하기 전에 상태를 외부화하십시오. 은행 사례에서 한 작업이 결제를 시작하고 다른 작업이 다음 HTTP 요청을 처리할 수 있습니다. 트랜잭션 ID와 현재 상태는 내구성 있는 서비스에 두어야 합니다. 연속성이 필요하면 사용자 세션을 중앙에 저장하고 업로드 파일은 공유 스토리지 서비스에 두십시오. 컨테이너 전환 초기에는 Java 애플리케이션을 단일 서비스로 둘 수 있습니다. 릴리스 소유권, 확장 및 데이터 경계가 타당해질 때 분리하십시오.
 
-### Amazon EKS
+## 교체하기 전에 ECS 서비스를 점검하십시오
 
-Amazon Elastic Kubernetes Service는 관리형 Kubernetes 컨트롤 플레인을 실행합니다. 워크로드는 관리형 노드 그룹(EC2), Fargate 또는 노드를 대신 관리해 주는 EKS Auto Mode에서 파드로 실행합니다. Kubernetes API, 기존 매니페스트 및 Helm 차트, 다른 클라우드 또는 온프레미스 클러스터와의 이식성, 또는 Kubernetes 에코시스템이 필요할 때 EKS를 선택합니다. EKS Distro와 EKS Anywhere는 AWS 외부에서도 동일한 배포판을 실행합니다. 서비스 계정용 IAM 역할(IRSA) 또는 EKS Pod Identity는 파드에 개별 AWS 권한을 부여합니다.
-
-### ECS와 EKS 비교 및 Fargate와 EC2 비교
-
-| 질문 | 선택 |
-|---|---|
-| 가장 단순한 경로, AWS 전용, 소규모 팀 | ECS |
-| Kubernetes 역량, 멀티 클라우드 또는 하이브리드 이식성 | EKS |
-| 서버 관리 없음, 변동하는 부하 | Fargate(ECS 또는 EKS와 함께) |
-| 지속적인 높은 사용률, GPU, Spot 요금, 특정 인스턴스 유형 | EC2 용량 |
-| 최소한의 구성으로 실행하는 짧은 단일 컨테이너 웹 앱 | AWS App Runner |
-
-### 애플리케이션을 컨테이너로 마이그레이션하기
-
-실용적인 마이그레이션 경로는 다음과 같습니다.
-
-1. 애플리케이션을 **평가**합니다. 무상태입니까? 세션 데이터, 파일 및 구성은 어디에 저장합니까? 상태가 있는 부분은 컨테이너 밖으로 옮겨야 합니다. 세션은 ElastiCache 또는 DynamoDB로, 파일은 S3 또는 EFS로, 구성은 Parameter Store 또는 Secrets Manager로 이동합니다.
-2. **컨테이너화**: Dockerfile을 작성하고, 이미지를 빌드하며, ECR에 푸시합니다. AWS App2Container는 서버의 Java 및 .NET 애플리케이션을 분석하고 컨테이너 이미지와 배포 아티팩트를 생성할 수 있습니다.
-3. Application Load Balancer 뒤의 ECS 또는 EKS에 롤링 또는 블루/그린 배포(CodeDeploy가 ECS에서 블루/그린 지원)를 사용하여 **배포**합니다.
-4. CPU, 메모리 또는 대상당 요청 수를 기준으로 서비스 Auto Scaling을 사용하여 **확장**합니다.
-5. CloudWatch Container Insights와 X-Ray로 **관찰**합니다.
-
-상태 저장 워크로드도 가능합니다. 공유 파일을 위해 EFS 볼륨을 ECS 및 EKS(Fargate 포함)에 연결할 수 있으며, EBS 볼륨도 ECS 태스크와 EKS 파드에 연결할 수 있습니다. 데이터베이스는 일반적으로 RDS와 같은 관리형 서비스에 유지합니다.
-
-### 마이크로서비스 설계 원칙
-
-각 서비스는 자체 데이터를 소유하고 API 또는 이벤트를 노출합니다. 가능한 한 서비스를 **무상태**로 유지하여 어떤 사본이든 모든 요청을 처리할 수 있고 교체가 저렴하도록 합니다. 이전 레슨에서 다룬 로드 밸런서, 큐 또는 이벤트를 통해 통신합니다. 독립적으로 배포되고 확장됩니다. 필요할 때 서비스 검색을 위해 서비스 메시 또는 AWS Cloud Map을 사용하고, ECS 내부의 간단한 검색에는 ECS Service Connect를 사용합니다.
-
-## 실무 작동 방식
-
-은행 애플리케이션을 컨테이너화하는 단계는 다음과 같습니다.
-
-1. JAR을 슬림 런타임 이미지로 빌드하는 Dockerfile을 작성합니다. 빌드하고 푸시합니다.
+[AWS CLI ECS 가이드](https://docs.aws.amazon.com/cli/latest/userguide/cli_ecs_code_examples.html)는 단일 서비스에 대한 `describe-services`를 보여 줍니다. 이 읽기 전용 조정 예제는 지정된 학습 클러스터와 결제 서비스를 선택합니다. 실제 샌드박스 이름으로 교체하십시오. 쿼리는 활성 작업 정의, 배포 및 최신 서비스 이벤트를 출력합니다.
 
 ```bash
-aws ecr create-repository --repository-name bank/payments
-aws ecr get-login-password | docker login --username AWS --password-stdin 111122223333.dkr.ecr.eu-west-1.amazonaws.com
-docker build -t bank/payments .
-docker tag bank/payments:latest 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
-docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/bank/payments:1.0.0
+aws ecs describe-services --region eu-west-1 \
+  --cluster payments-training --services payment-api \
+  --query 'services[0].{Desired:desiredCount,Running:runningCount,TaskDefinition:taskDefinition,Deployments:deployments[].{Status:status,Rollout:rolloutState,Definition:taskDefinition,Running:runningCount},Event:events[0].message}' \
+  --output json
 ```
 
-2. 1 vCPU와 2 GB 메모리, 하나의 보안 암호 읽기를 허용하는 태스크 역할, CloudWatch Logs용 로그 드라이버로 태스크 정의를 등록합니다.
-3. Fargate에서 3개의 AZ에 있는 프라이빗 서브넷에 걸쳐 상태 검사가 있는 ALB 대상 그룹 뒤에 3개의 태스크로 ECS 서비스를 생성합니다.
-4. 대상당 ALB 요청 수에 대한 대상 추적 크기 조정을 연결합니다.
-5. 태스크가 무상태로 유지되도록 세션 저장소를 ElastiCache로, 업로드된 파일을 S3로 이동합니다.
-6. 잘못된 릴리스가 자동으로 롤백되도록 CodeDeploy 블루/그린을 사용합니다.
+이 시뮬레이션에서 이전 리비전은 여전히 두 작업을 실행합니다. 새 기본 배포는 아직 대상 작업을 시작하지 못했습니다. 응답에 새 리비전이 보인다는 것은 ECS가 업데이트를 수락했다는 뜻이지, 새 컨테이너가 결제를 처리할 수 있다는 뜻은 아닙니다.
 
-Kubernetes를 원하는 팀은 Fargate 프로필이 있는 EKS에서 동일한 단계를 따를 수 있으며, Deployment 매니페스트가 태스크 정의를 대체합니다.
+```json
+{
+  "Desired": 2,
+  "Running": 2,
+  "TaskDefinition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42",
+  "Deployments": [
+    {"Status": "PRIMARY", "Rollout": "IN_PROGRESS", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:42", "Running": 0},
+    {"Status": "ACTIVE", "Rollout": "COMPLETED", "Definition": "arn:aws:ecs:eu-west-1:111122223333:task-definition/payment-api:41", "Running": 2}
+  ],
+  "Event": null
+}
+```
 
-## 흔한 실수
+이 예제는 투영된 상태 자체만으로는 원인을 알 수 없음을 강조하기 위해 이벤트를 생략했습니다. 서비스 이벤트, 중지된 작업 사유 및 애플리케이션 로그를 순서대로 확인하십시오. 이미지를 가져올 수 없는 경우와 컨테이너가 시작된 뒤 대상 그룹 상태 검사에 실패하는 경우는 다른 수정이 필요합니다. 추가 작업을 배치하지 못하는 경우 사용 가능한 주소나 컴퓨팅 용량 부족을 뜻할 수 있습니다. 같은 시간대의 새 작업 대상 그룹 결과와 컨테이너 로그를 비교하고 리비전 및 작업 ID를 인시던트 기록에 남기십시오.
 
-- **컨테이너 내부에 상태를 저장하는 실수.** 태스크가 교체되면 상태가 사라집니다.
-- **여러 프로세스가 들어간 거대한 단일 컨테이너.** 각 부분이 독립적으로 확장되고 실패하도록 책임별로 분할하십시오.
-- **Kubernetes 역량 없이 EKS를 선택하는 실수.** 이식성이 필요하지 않다면 ECS가 더 단순합니다.
-- **역할을 잊어버리는 실수.** 태스크 역할은 애플리케이션을 위한 것입니다. 실행 역할은 ECS 자체를 위한 것입니다.
-- **태스크에 퍼블릭 IP가 있는 퍼블릭 서브넷을 사용하는 실수.** 프라이빗 서브넷과 ALB를 사용하십시오.
-- **변경 가능한 `latest` 태그를 사용하여 루트로 컨테이너를 실행하는 실수.** 버전을 고정하고 불변 태그를 사용하십시오.
+임시 작업 정의 두 개로 연습을 확장해 보십시오. 하나는 학습 리포지토리에서 의도적으로 제외한 릴리스 태그를 이미지 참조로 지정합니다. 다른 하나는 올바르게 게시됐지만 구성된 상태 검사와 다른 포트에서 수신 대기하는 이미지를 사용합니다. 관찰된 실패 단계를 비교하십시오. 첫 번째는 예상 앱 컨테이너를 시작하지 못합니다. 두 번째는 컨테이너는 시작되지만 대상이 정상 상태가 되지 않습니다. 정상 작업 정의로 되돌리고 의도한 정상 작업 수에 도달하는지 확인하십시오. 이 리허설은 다음 실패가 이미지 전달 경로인지 요청 경로인지 구분하는 데 도움이 됩니다.
 
-## 시험 핵심 포인트
+## 결제 클라이언트에서 롤아웃을 검증하십시오
 
-- 워크로드에 컨테이너를 사용해야 하는지, 그리고 ECS와 EKS 중 무엇을 선택할지 결정합니다.
-- 서버 관리가 필요 없으면 Fargate를, 지속적인 부하에서의 제어나 비용 절감이 필요하면 EC2를 선택합니다.
-- 애플리케이션 마이그레이션 방법을 설명합니다. 상태 외부화, ECR로 빌드, 로드 밸런서 뒤에 배포입니다.
-- 보안을 위해 태스크 역할과 프라이빗 네트워킹을 적용합니다.
-- 느슨한 결합을 위해 컨테이너를 큐, 이벤트 및 로드 밸런서와 연결합니다.
+ECS 롤링 업데이트에서 배포 회로 차단기(deployment circuit breaker)는 안정화되지 못하는 배포를 감지할 수 있습니다. 자동 롤백이 활성화되어 있고 이전에 완료된 배포가 있으면 ECS가 이를 복원할 수 있습니다. 팀은 여전히 클라이언트 측 결과를 확인해야 합니다. 새 작업이 가벼운 상태 검사는 통과해도 호환되지 않는 데이터베이스 스키마를 쓸 수 있습니다. 변경을 진행하기 전에 학습 환경에서 합성 결제를 실행하십시오. 트랜잭션 ID를 보존하고 요청이 새 리비전으로 전환된 뒤 저장된 트랜잭션을 읽을 수 있는지 확인하십시오. 롤백 버전에서도 반복하십시오.
 
-## 요약
+이전 이미지를 실행하는 작업이 두 개이고 업데이트 중 작업 하나를 더 수용할 수 있다고 가정하십시오. 세 번째 작업은 관련 검사를 통과하면 요청을 받을 수 있습니다. 그러면 서비스가 계획 용량을 유지하면서 이전 작업 하나를 제거할 수 있습니다. 새 리비전이 상태 검사에 실패하면 정상인 이전 대상이 계속 가용한지 확인하고 서비스 이벤트로 실패 단계를 식별하십시오. 크기 조정 정책이 의미 있는 요청 지표로 수요를 측정하고 롤아웃과 롤백 모두에 충분한 용량을 남기도록 하십시오.
 
-- 컨테이너는 일관되고 빠르며 밀집된 배포를 위해 애플리케이션을 패키징하며 마이크로서비스에 적합합니다.
-- ECR은 이미지를 저장합니다. ECS는 AWS 네이티브 오케스트레이터입니다. EKS는 관리형 Kubernetes를 실행합니다.
-- Fargate는 노드 관리를 제거합니다. EC2 용량은 제어 및 비용 옵션을 제공합니다.
-- 마이그레이션은 컨테이너화 전에 상태와 구성을 외부화하는 것을 의미합니다.
-- 태스크 역할과 프라이빗 서브넷이 컨테이너를 보호합니다.
-- 불변 이미지는 안전한 롤아웃과 롤백을 지원합니다.
+이미지 digest와 작업 정의 리비전을 함께 기록하고, 롤백 후 등록된 대상 버전을 확인해 클라이언트가 실제로 도달한 아티팩트를 검증하십시오.
+
+:::exam-lens 레지스트리, 오케스트레이터 및 용량을 구분하십시오
+ECR은 이미지를 보관하고, ECS 또는 EKS는 워크로드를 스케줄링하며, Fargate 또는 노드 용량이 실행합니다. 애플리케이션 인터페이스와 운영 요구를 지원하는 조합을 선택하십시오. 풀, 배치, 컨테이너 시작, 로드 밸런서 상태 또는 실패한 비즈니스 요청이라는 관찰 경계로 릴리스를 진단하십시오.
+:::

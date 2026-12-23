@@ -1,100 +1,108 @@
 ---
 id: saa-l-3.4b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: zh-hans
-title: "边缘与混合网络：CloudFront、Global Accelerator、负载均衡器选型、VPN 与 Direct Connect"
-summary: "选择合适的边缘服务、负载均衡器和混合连接方案，以降低延迟并扩展网络访问能力。"
+title: "边缘与混合网络：CloudFront、Global Accelerator、负载均衡器选择、VPN 与 Direct Connect"
+summary: "选择独立的边缘和混合网络路径，并分别验证流量、就绪状态和故障转移。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront?"
+    checked: 2026-12-23
+    expect: ["edge location", "origin"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator?"
+    checked: 2026-12-23
+    expect: ["static ip", "anycast"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html
+    title: "Use traffic dials to adjust traffic flow to Regions"
+    checked: 2026-12-23
+    expect: ["traffic dial", "new connections"]
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html
+    title: "Tunnel options for AWS Site-to-Site VPN"
+    checked: 2026-12-23
+    expect: ["1.25 gbps", "5 gbps", "transit gateway"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html
+    title: "AWS Direct Connect Resiliency Toolkit"
+    checked: 2026-12-23
+    expect: ["maximum resiliency", "failover test"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/monitoring-cloudwatch.html
+    title: "Monitor AWS Direct Connect with CloudWatch"
+    checked: 2026-12-23
+    expect: ["connectionstate", "connectionbpsingress"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html
+    title: "AWS CLI reference: directconnect describe-connections"
+    checked: 2026-12-23
+    expect: ["connectionstate", "bandwidth"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+    title: "AWS PrivateLink concepts"
+    checked: 2026-12-23
+    expect: ["endpoint network interfaces", "endpoint policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 三种流量路径有三种不同的时限
+一家零部件供应商面向全球发布网页目录，为经销商提供 TCP 集成服务，并每天向 AWS 发送 5 TB（十进制）的仓库记录。客户需要快速下载图片。经销商将固定入口地址加入允许列表，并希望在某个 Region 故障时能够重新连接。仓库团队要求数据即使遇到连接故障，也能在早间处理窗口前到达。
+:::
 
-一家多人游戏工作室在法兰克福和弗吉尼亚托管了服务器。亚洲玩家通过公网连接时遇到 250 毫秒延迟和偶发丢包。该工作室的营销网站混合了静态和动态内容，目前从单个区域提供服务。此外，工作室办公室还需要一条稳定、高速的私有连接通往其 AWS VPC，以应对每天数 TB 的构建产物传输。您必须选择正确的边缘服务、负载均衡和混合连接方案。
+## 根据协议和入口选择边缘服务
 
-## 核心知识
-
-### Amazon CloudFront
-
-CloudFront 是一个拥有数百个边缘站点的分发网络。它缓存 HTTP 和 HTTPS 内容，并通过在就近位置终止查看器连接以及使用 AWS 网络回源来加速动态请求。它适用于网站、API、视频流、软件下载和 S3 静态内容。其功能包括：缓存策略和源站请求策略、TTL、缓存失效（invalidation）、签名 URL 和签名 Cookie、字段级加密、用于故障转移的源站组、WebSocket 支持、Lambda@Edge 和 CloudFront Functions、WAF 和 Shield 集成，以及针对 S3 的源站访问控制（OAC）。对于优化 HTTP 延迟和减轻源站负载，它是理想选择。
-
-### AWS Global Accelerator
-
-Global Accelerator 提供两个静态 **anycast** IP 地址作为应用程序前端。流量从最近的边缘站点进入 AWS 全球网络，并经由骨干网传输到健康的终端节点：位于一个或多个区域中的 ALB、NLB、EC2 实例或弹性 IP。它支持 TCP 和 UDP，因此非常适合游戏、VoIP 和 IoT 场景。健康检查和**流量拨号（traffic dial）**可在数秒内跨区域切换流量，不受 DNS 缓存延迟影响。它能够提升非 HTTP 流量以及需要静态 IP 的 HTTP 流量的性能并实现快速故障转移。
-
-| 需求 | CloudFront | Global Accelerator |
+| 需求 | 选项 | 验证内容 |
 |---|---|---|
-| 缓存静态和动态 HTTP 内容 | 支持 | 不缓存 |
-| 协议 | HTTP、HTTPS、WebSocket | TCP、UDP |
-| 静态 anycast IP | 无（使用 DNS 名称） | 有，两个 |
-| 无需等待 DNS TTL 的快速区域故障转移 | 源站组 | 支持，内置功能 |
-| 典型用例 | 网站、媒体、API | 游戏、VoIP、非 HTTP、静态 IP 白名单 |
+| 在靠近访问者的位置交付可复用 HTTP 对象 | Amazon CloudFront | 缓存行为、源站请求和客户端响应时间 |
+| 为支持的应用提供固定全球 IP 地址 | AWS Global Accelerator | 入口地址、端点就绪状态以及故障转移后的新连接 |
+| 在一个 Region 内按主机名或路径路由 HTTP 请求 | Application Load Balancer | 每条路径的监听器规则和目标健康状态 |
+| 将 TCP 流量转发到有固定地址要求的区域目标 | Network Load Balancer | 监听器协议、地址和真实客户端连接 |
+| 向另一个 VPC 暴露单个私有服务 | 适当的 AWS PrivateLink endpoint | DNS 解析、支持时的 endpoint policy 和获准服务请求 |
 
-### 选择负载均衡器
+CloudFront 会在访问者附近缓存符合条件的 HTTP 响应。URL 中带有版本号的产品图片可以使用较长缓存时间。已登录用户的订单状态响应需要适当的行为和授权。应分别测量缓存命中和源站负载，因为某个缓存对象的低延迟不能说明未缓存请求的表现。如果应用需要将 HTTP 请求路由到多个目标组，可在边缘后方使用 ALB。
 
-对于营销网站的后端，采用基于路径路由的 ALB 是正确选择。对于需要静态 IP 的游戏服务器 UDP 和 TCP 流量，请使用 NLB，也可选择置于 Global Accelerator 之后。Gateway Load Balancer 适合流量检测设备。面向互联网的负载均衡器应置于公有子网，内部负载均衡器置于私有子网。请启用多 AZ、在合适时开启跨区域负载均衡，并使用 ACM 证书进行 TLS 卸载。利用加权目标组实现蓝绿部署和金丝雀发布。
+Global Accelerator 标准加速器提供静态 Anycast 入口地址。AWS 网络会根据端点健康状态、客户端位置和加速器配置，将相关流量路由到区域端点。这适合经销商对 TCP 固定全球地址的要求，但它不提供 HTTP 响应缓存。应从有代表性的经销商网络测试静态地址和新的客户端连接。端点不可用后，长期运行的 TCP 连接仍可能需要客户端重新连接。应将客户端行为纳入计时。
 
-### Site-to-Site VPN
+流量拨盘控制原本已会路由到某个区域 endpoint group 的流量比例，并非整个加速器收到的所有请求的比例。团队修改拨盘时，设置只应用于新连接，不会终止现有连接来迁移流量。在 sandbox 中，对比新连接的目标和既有连接继续运行的位置。确认端点健康状态与应用路径一致。调整流量拨盘无法修复未实现所需应用协议的端点。
 
-AWS Site-to-Site VPN 通过互联网在您的网络与虚拟私有网关或传输网关之间建立 IPsec 隧道。每条连接包含位于不同 AZ 中的两条隧道以实现冗余。它部署快速且成本较低。单条隧道的吞吐量有限（标准隧道最高约 1.25 Gbps），且网络质量受限于互联网状况。配合传输网关使用时，**等价多路径（ECMP）**可以聚合多条隧道以获得更高带宽。路由支持 BGP（动态）或静态路由。**加速 VPN（Accelerated VPN）**通过 Global Accelerator 边缘站点传输隧道流量，以提供更佳性能。**AWS Client VPN** 则是面向个人用户的托管 VPN。 连接到 Transit Gateway 或 AWS Cloud WAN 的受支持 Large Bandwidth Tunnel 最高可达 5 Gbps。请测量链路的实际吞吐量。
+## 根据可用吞吐量规划混合网络链路
 
-### AWS Direct Connect
+每天传输 5 PB 十进制数据，若平均分布在 24 小时内，单是有效载荷平均就约需 463 Mbps。若只能在 6 小时窗口内传输，平均需要约 1.85 Gbps，尚未计入开销。对于仓库截止时间，应以第二个数字作为最低估算。观察源磁盘、协议开销和重试情况。窗口内可能还有其他应用共享带宽。应为中断后的补传留出余量，并用实际数据集测试备份容量。
 
-Direct Connect 提供从您的站点（或合作伙伴位置）到 AWS 的专用私有网络连接，具有稳定的延迟和带宽：专用连接速率为 1、10 或 100 Gbps（在支持地区提供更高速率），以及由合作伙伴提供的较低速率托管连接。它使用虚拟接口（VIF）：
+AWS Site-to-Site VPN 可依据延迟和容量需求作为主路径或备份路径。每个连接包含两个隧道。应分别测试两个隧道；若要求承受本地设备故障，还要检查设备或连接是否独立。[AWS VPN 隧道指南](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html) 记录标准隧道最高 1.25 Gbps，以及连接到 Transit Gateway 或 Cloud WAN 的符合条件 Large Bandwidth Tunnel 最高 5 Gbps。公布的最大值与可用传输速率可能不同。附件拓扑、可用带宽和路由策略共同决定备份设计能否满足 6 小时窗口。
 
-- **Private VIF**：通过虚拟私有网关或 Direct Connect 网关连接到 VPC。
-- **Transit VIF**：通过 Direct Connect 网关连接到传输网关。
-- **Public VIF**：访问使用公有 IP 的 AWS 公有服务（如 S3）。
+AWS Direct Connect 可按工作负载选择专用连接容量。使用 [Resiliency Toolkit](https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html) 比较连接冗余模型并演练故障转移。两条线路若共用地点、设备或运营商路径，仍可能同时故障。检查物理路径、虚拟接口和路由状态，再从仓库客户端测试冗余路由。如果用 Direct Connect 取代基于互联网的 VPN 作为常规数据路径，应单独确认组织的流量保护要求是否仍得到满足。
 
-**Direct Connect 网关**可连接多个区域中的 VPC。Direct Connect **默认不加密**。如需加密，可在其上运行 VPN，或在受支持的专用连接上使用 MACsec。为保证韧性，AWS 建议在不同地点建立冗余连接，并使用 VPN 作为备份。新建连接的交付周期可能需要数周。
+## 在变更窗口检查连接元数据
 
-| 选项 | 部署时间 | 带宽 | 稳定性 | 加密 |
-|---|---|---|---|---|
-| Site-to-Site VPN | 数分钟至数小时 | 标准隧道最高 1.25 Gbps，受支持的 Large Bandwidth Tunnel 最高 5 Gbps | 不稳定（受互联网影响） | IPsec |
-| Direct Connect | 数周 | 每条连接 1 至 100 Gbps | 稳定 | 可选（MACsec 或 VPN） |
-| Direct Connect 上的 VPN | 数周 | 受限于单隧道上限 | 稳定 | IPsec |
-
-### AWS PrivateLink 与终端节点
-
-PrivateLink 通过接口终端节点提供从 VPC 到 AWS 服务、您自己的服务以及 SaaS 的私有访问，流量全程不经过公网，且除了终端节点本身外无需修改路由表。在服务提供方 VPC 中可配合 NLB（或 GWLB）作为服务前端。
-
-## 实践运作方式
-
-针对该游戏工作室的方案：
-
-1. 创建一个 Global Accelerator，配置两个监听器（UDP 7777 和 TCP 443），在法兰克福和弗吉尼亚配置指向 NLB 的终端节点组，并将流量拨号各设为 100%。玩家使用这两个静态 IP 连接。
-2. 在营销网站前端部署 CloudFront，配置 S3 源站用于静态资源，配置 ALB 源站用于动态页面，并添加 WAF Web ACL。
-3. 为办公室在附近位置订购一条 10 Gbps 的 Direct Connect 专用连接，并配置 Transit VIF 连接到关联了传输网关的 Direct Connect 网关。
-4. 创建一条通往同一传输网关的 Site-to-Site VPN 作为备份路径，使用 BGP 路由，并在 Direct Connect 路径上配置更高的本地优先级（local preference）。
-5. 在 CloudWatch 中监控 `ConnectionState` 和隧道状态。
+[AWS CLI describe-connections 参考](https://docs.aws.amazon.com/cli/latest/reference/directconnect/describe-connections.html) 说明每条连接返回的连接状态、端口带宽和位置。下面的只读命令选择一条 sandbox 连接。请替换示例 ID，并使用所属 Region。
 
 ```bash
-aws globalaccelerator create-accelerator --name game-accel --ip-address-type IPV4 --enabled
-aws ec2 create-vpn-connection --type ipsec.1 --customer-gateway-id cgw-0abc --transit-gateway-id tgw-0abc
+aws directconnect describe-connections --region eu-west-1 \
+  --connection-id dxcon-01234567 \
+  --query 'connections[].{Id:connectionId,State:connectionState,PortBandwidth:bandwidth,Location:location}' \
+  --output json
 ```
 
-估算传输量：每天 5 TB 相当于 40 x 10^12 比特，除以 86,400 秒，持续速率约为 460 Mbps。单条 1 Gbps 的 Direct Connect 链路虽然在平均值上足够，但余量很小，因此应选择 10 Gbps。
+这个模拟投影显示了连接状态和标称端口带宽。位置是示例代码。该结果不报告仓库传输的可用带宽，也不显示虚拟接口状态。
 
-## 常见误区
+```json
+[
+  {"Id":"dxcon-01234567","State":"available","PortBandwidth":"10Gbps","Location":"example-dx-site"}
+]
+```
 
-- **将 CloudFront 用于 UDP 游戏流量**：CloudFront 仅处理 HTTP 和 HTTPS，请使用 Global Accelerator 和 NLB。
-- **误以为 Direct Connect 默认加密**：如需加密，请叠加 MACsec 或 VPN。
-- **仅部署单条 Direct Connect 链路**：应在不同位置构建冗余连接，并搭配 VPN 备份。
-- **依赖 DNS 故障转移进行快速切换**：解析器会缓存记录，而 Global Accelerator 无需等待即可切换流量。
-- **使用 VPN 承载数 Gbps 的持续吞吐量**：请使用 Direct Connect，或至少通过 ECMP 聚合多条隧道。
-- **忽略 BGP 路由优先级**：两条路径通告相同网段时，流量可能会走向错误的路径。
+在批准的故障转移演练前对比两条线路。对于物理链路，CloudWatch `ConnectionState` 指标在连接正常时为 1，断开时为 0。检查虚拟接口健康状态，以及本地路由器向 AWS 通告和接收的 BGP 路由。然后传输一批已知仓库记录，测量字节数、耗时和校验完成情况。在冗余链路上重跑相同传输，或测量有代表性的样本来估算补传时间。记录所选路由和应用恢复可用的时刻。
 
-## 考试重点
+假设备份路由在 2 分钟后可用，但吞吐量仅能稳定达到 700 Mbps。以该速率传输整日有效载荷需要 15 小时以上。快速重新连接虽然符合较短的网络可用性目标，却仍会错过仓库的早间截止时间。测试一种回退方案：先传输关键记录，容量允许时再发送剩余部分。连续性计划应分别记录每组数据经验证的完成时间。
 
-- 根据协议、缓存需求和静态 IP 要求在 CloudFront 与 Global Accelerator 之间做出选择。
-- 根据第 7 层路由、第 4 层转发和静态 IP 需求选择合适的负载均衡器。
-- 根据速度、成本、部署时间和加密需求在 VPN、Direct Connect 及两者结合方案之间做出选择。
-- 使用 PrivateLink 实现私有服务访问。
-- 为用户规模和带宽增长设计可扩展方案。
+## 不需要广泛路由时使用私有服务访问
 
-## 总结
+如果另一个 VPC 中的工作负载只需要经销商验证服务，可通过适当 PrivateLink 配置支持的接口 endpoint 访问该服务，而不必开放完整的 VPC 到 VPC 连通性。在所需子网中配置 endpoint 网络接口，并检查各网络中应用解析到的 DNS 名称。确认谁可以使用 endpoint，以及服务如何识别获准调用者。应能区分来自私有 endpoint 的成功响应和经 Transit Gateway attachment 等更广泛连接转发的响应。
 
-- CloudFront 从边缘站点缓存并加速 HTTP 内容。
-- Global Accelerator 为 TCP 和 UDP 提供静态 anycast IP 和快速故障转移。
-- ALB 适用于第 7 层，NLB 适用于第 4 层和静态 IP，GWLB 适用于安全设备。
-- Site-to-Site VPN 部署快且已加密；Direct Connect 私有且稳定，但默认不加密。
-- 将 Direct Connect 与 VPN 结合可实现备份或加密。
-- PrivateLink 可私有暴露服务，而无需打通整个网络。
+边缘路径和仓库路径可以各自独立故障。模拟一个端点不可用，验证新的经销商连接能否到达恢复 Region，并将耗时与合作方要求比较。在混合网络演练中，用预期流量测试备份传输。结束工单时记录观察到的应用行为，并分别记录路由、重连和传输时间。
+
+:::exam-lens 让瓶颈决定网络路径
+CloudFront 缓存 HTTP 内容。Global Accelerator 提供静态入口，并将新连接路由到区域端点。Site-to-Site VPN 和 Direct Connect 连接网络，PrivateLink 则提供对指定服务的访问。依赖备份链路满足截止时间前，先核实实际吞吐量和路径多样性。
+:::

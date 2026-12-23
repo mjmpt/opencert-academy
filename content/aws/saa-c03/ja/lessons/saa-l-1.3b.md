@@ -1,100 +1,141 @@
 ---
 id: saa-l-1.3b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: ja
-title: "転送中データの暗号化：TLS、ACM、キーローテーション、シークレット"
-summary: "TLS と AWS Certificate Manager で転送中のデータを保護し、HTTPS を強制し、証明書の更新とシークレットのローテーションを管理します。"
+title: "転送中データの暗号化: TLS、ACM、キーローテーション、シークレット"
+summary: "TLS と AWS Certificate Manager で転送中データを保護し、HTTPS を強制して、証明書の更新とシークレットのローテーションを管理します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+    title: "What is AWS Certificate Manager?"
+    checked: 2026-12-23
+    expect: ["certificate"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["rotat"]
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager?"
+    checked: 2026-12-23
+    expect: ["secrets manager", "rotation"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    title: "Blocking public access to your Amazon S3 storage"
+    checked: 2026-12-23
+    expect: ["block public access"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/acm/describe-certificate.html
+    title: "Describe an ACM certificate with AWS CLI"
+    checked: 2026-12-23
+    expect: ["describe-certificate", "renewaleligibility"]
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html
+    title: "Managed certificate renewal in AWS Certificate Manager"
+    checked: 2026-12-23
+    expect: ["managed renewal", "imported"]
+  - url: https://docs.aws.amazon.com/acm/latest/userguide/export-public-certificate.html
+    title: "Export an AWS Certificate Manager public certificate"
+    checked: 2026-12-23
+    expect: ["public certificate", "export"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html
+    title: "TLS certificate requirements for CloudFront"
+    checked: 2026-12-23
+    expect: ["us-east-1", "certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## シナリオ
 
-ある SaaS ベンダーは Application Load Balancer と CloudFront を通じて HTTPS で顧客にサービスを提供しています。前四半期、開発者が手動でアップロードしていた証明書の有効期限が切れたため、ログインページが 3 時間停止しました。また、アプリケーションは暗号化されていない接続で RDS データベースと通信しており、データベースのパスワードはシステム稼働開始以来一度も変更されていません。チームは自動更新される証明書、すべてのホップでの暗号化、そしてローテーションされるシークレットを求めています。
+ある SaaS ベンダーは Application Load Balancer と CloudFront を通じて HTTPS で顧客にサービスを提供しています。前四半期、開発者が手動でアップロードしていた証明書の有効期限が切れ、ログインページが 3 時間停止しました。またアプリケーションは非暗号化接続で RDS データベースと通信しており、データベースパスワードはリリース以来変更されていません。チームは自動更新される証明書、すべてのホップでの暗号化、ローテーションされるシークレットを求めています。
 
-## 押さえておくべきこと
+## 知っておくべきこと
 
-### 転送中の暗号化
+### 転送中データの暗号化
 
-転送中のデータは、ユーザーとエッジの間、各階層の間、および自社サイトと AWS の間のネットワークを通過します。TLS（Transport Layer Security）は機密性、完全性、サーバー認証を提供します。次の 4 つの経路で暗号化を計画してください。
+転送中データは、ユーザーとエッジの間、各層の間、そしてオンプレミス拠点と AWS の間でネットワークを通過します。TLS（Transport Layer Security）は機密性、完全性、サーバー認証を提供します。次の 4 つの経路で暗号化を計画してください。
 
-1. **クライアントからエッジまで**：CloudFront、ALB、NLB（TLS リスナー）、または API Gateway 上の HTTPS。
-2. **エッジからオリジンまで**：CloudFront から ALB または S3 への HTTPS 通信。オリジンプロトコルポリシーを HTTPS のみに設定します。
-3. **階層間**：TLS を使用したアプリケーションからデータベースへの通信、HTTPS エンドポイント経由でのアプリケーションから SQS または S3 への通信。
-4. **ハイブリッドリンク**：Site-to-Site VPN（IPsec）はトラフィックを暗号化します。Direct Connect はプライベート接続ですがデフォルトでは暗号化されないため、その上に VPN を張るか、対応する専用接続で MACsec を使用します。
+1. **クライアントからエッジ**: CloudFront、ALB、NLB（TLS リスナー）、API Gateway で HTTPS を使用する。
+2. **エッジからオリジン**: CloudFront から ALB や S3 へ HTTPS で接続する。オリジンプロトコルポリシーを HTTPS のみに設定する。
+3. **層間通信**: アプリからデータベースへ TLS で接続し、SQS や S3 へは HTTPS エンドポイント経由で通信する。
+4. **ハイブリッドリンク**: Site-to-Site VPN（IPsec）はトラフィックを暗号化します。Direct Connect はプライベートですがデフォルトでは暗号化されないため、その上に VPN を重ねるか、対応する専用接続で MACsec を使用します。
 
-### AWS Certificate Manager（ACM）
+### AWS Certificate Manager
 
-ACM は AWS サービスで使用する X.509 証明書の発行、保存、更新を行います。次の種類があります。
+ACM は AWS サービスで使用する X.509 証明書をプロビジョニング、保存、更新します。証明書の選択肢には以下があります。
 
-| 種類 | 発行元 | 更新 | 使用可能な場所 |
+| 種類 | 発行元 | 更新 | 利用可能な場所 |
 |---|---|---|---|
-| ACM が発行するパブリック証明書 | Amazon が信頼する CA | DNS またはメール検証が有効である限り自動更新 | CloudFront、ALB、NLB、API Gateway、App Runner などの統合サービス |
-| インポートされた証明書 | 独自の CA またはベンダー | ユーザーが更新して再インポート | 同じサービスだが、更新は手動 |
-| プライベート証明書（AWS Private CA） | ユーザーのプライベート CA 階層 | ACM 発行のプライベート証明書はマネージド更新 | 内部ワークロード、デバイス、サービスメッシュ |
+| ACM 発行パブリック証明書 | Amazon 信頼の CA | 対象の DNS 検証済み証明書は自動更新 | CloudFront、ALB、NLB、API Gateway、App Runner などの統合サービス |
+| インポート証明書 | 独自の CA またはベンダー | 手動で更新して再インポート | 同じサービスだが更新は手動 |
+| プライベート証明書（AWS Private CA） | 独自のプライベート CA 階層 | ACM 発行のプライベート証明書はマネージド更新 | 内部ワークロード、デバイス、サービスメッシュ |
 
-統合サービス向けの ACM パブリック証明書は無料です。ただし EC2 インスタンスにインストールするためにエクスポートすることはできません。この制限は試験で重要です。インスタンス内の Web サーバーに証明書が必要な場合は、エクスポート可能なオプション（提供されている場合は有料のエクスポート可能なパブリック証明書、プライベート証明書、またはインポート証明書）を使用するか、代わりにロードバランサーで TLS を終端してください。Route 53 の CNAME レコードを使った **DNS 検証** は、人の手を介さず ACM が自動更新できるため推奨されます。CloudFront 用の証明書は米国東部（バージニア北部）でリクエストする必要があります。リージョナルな ALB 用の場合は、ロードバランサーと同じリージョンでリクエストする必要があります。
+ACM のパブリック証明書は統合サービス向けには無料です。顧客管理インフラに証明書をインストールする必要がある場合は、リクエスト時に有料のエクスポート可能パブリック証明書オプションを選択します。ACM は対象の DNS 検証済みエクスポート可能証明書を更新できます。更新された証明書のサーバーへのインストールはデプロイパイプラインで行う必要があります。インポート証明書には別途更新・再インポート手順が必要です。人手なしで更新できるため、Route 53 の CNAME レコードを使った **DNS 検証** が推奨されます。CloudFront 用証明書は US East (N. Virginia) でリクエストする必要があります。リージョナル ALB 用証明書はロードバランサーと同じリージョンに必要です。
 
 ### 暗号化の強制
 
-- **S3**：`"Condition": {"Bool": {"aws:SecureTransport": "false"}}` と明示的な Deny を設定したバケットポリシーにより、平文の HTTP をブロックします。
-- **CloudFront**：ビューワープロトコルポリシーを「Redirect HTTP to HTTPS」または「HTTPS only」に設定します。
-- **ALB**：ポート 80 の HTTP リスナーで 443 へリダイレクトし、古い TLS バージョンを無効化するセキュリティポリシーを設定します。
-- **RDS**：SSL を必須とするパラメーター（PostgreSQL の場合は `rds.force_ssl`、MySQL の場合は `require_secure_transport`）を設定し、クライアントがサーバーを検証できるようリージョンの CA バンドルをダウンロードします。
-- **API Gateway** および Lambda 関数 URL は HTTPS のみを受け付けます。
+- **S3**: `"Condition": {"Bool": {"aws:SecureTransport": "false"}}` と明示的 Deny を含むバケットポリシーで平文 HTTP をブロックする。
+- **CloudFront**: ビューアープロトコルポリシーを「Redirect HTTP to HTTPS」または「HTTPS only」に設定する。
+- **ALB**: ポート 80 の HTTP リスナーから 443 へリダイレクトし、古い TLS バージョンを無効化するセキュリティポリシーを設定する。
+- **RDS**: SSL を必須とするパラメーター（PostgreSQL は `rds.force_ssl`、MySQL は `require_secure_transport`）を設定し、クライアントがサーバーを検証できるようリージョンの CA バンドルをダウンロードする。
+- **API Gateway** と Lambda 関数 URL は HTTPS のみを受け付けます。
 
 ### キーと証明書のローテーション
 
-KMS カスタマーマネージドキーでは、自動ローテーションによりスケジュールに従って新しいキーマテリアルが作成されます（デフォルトは毎年で、90 日から 2,560 日の期間を選択可能）。キー ID と ARN は変わらず、古いマテリアルも過去のデータを復号するために保持されます。自動ローテーションは KMS 生成マテリアルを持つ対称キーに適用されます。インポートされたキーマテリアルと非対称キーのローテーションは手動で行います。新しいキーを作成し、エイリアスを新しいキーに向けます。AWS マネージドキーは毎年自動でローテーションされ、AWS 所有キーは AWS のスケジュールでローテーションされます。
+KMS カスタマーマネージドキーでは、自動ローテーションによりスケジュールに従って新しいキーマテリアルが作成されます（デフォルトは毎年、90 日から 2,560 日の範囲で設定可能）。キー ID と ARN は変わらず、古いマテリアルも以前のデータ復号のために保持されます。自動ローテーションは KMS 生成マテリアルを持つ対称キーに適用されます。非対称キーは新しいキーを作成し呼び出し元やエイリアスを更新する手動ローテーションを行います。インポートマテリアルを持つ対象の対称キーは、新しいマテリアルのインポート後にオンデマンドローテーションをサポートします。AWS マネージドキーは毎年自動ローテーションされ、AWS 所有キーは AWS のスケジュールでローテーションされます。
 
-### シークレット：Secrets Manager と Parameter Store
+### シークレット: Secrets Manager と Parameter Store
 
-パスワードや API キーをコード、AMI、環境ファイルに含めてはいけません。**AWS Secrets Manager** は KMS で暗号化してシークレットを保存し、IAM およびリソースポリシーでアクセスを制御し、リージョン間でシークレットをレプリケートし、Lambda 関数を使ってスケジュールどおりにローテーションします。Amazon RDS、Aurora、Redshift、DocumentDB 向けの組み込みローテーションテンプレートを備えています。**Systems Manager Parameter Store** は設定値やシークレットを String、StringList、または SecureString（KMS）として保存でき、標準枠は無料ですが、ネイティブなローテーション機能はありません。ローテーションとクロスリージョンレプリケーションが重要な場合は Secrets Manager を、低コストでシンプルな設定管理を行う場合は Parameter Store を選択してください。
+パスワードや API キーはコード、AMI、環境ファイルに置かないでください。**AWS Secrets Manager** は KMS で暗号化してシークレットを保存し、IAM およびリソースポリシーでアクセスを制御し、リージョン間でレプリケートして、対応マネージドローテーションまたは Lambda 関数でスケジュールローテーションを行います。Amazon RDS、Aurora、Redshift、DocumentDB 向けの組み込みローテーションテンプレートがあります。**Systems Manager Parameter Store** は設定とシークレットを String、StringList、SecureString（KMS）として保存でき、標準枠は無料ですがネイティブローテーションはありません。ローテーションとクロスリージョンレプリケーションが重要なら Secrets Manager、低コストでシンプルな設定なら Parameter Store を選んでください。
 
-## 実際の仕組み
+## 実践での構成方法
 
-SaaS ベンダーの課題を解決する手順：
+SaaS ベンダー向けの修正手順です。
 
-1. DNS 検証を使用して、ACM で `app.example.com` のパブリック証明書をリクエストします。Route 53 で「Route 53 でレコードを作成」を選択し、検証レコードが永続的に残るようにします。
-2. ALB の HTTPS リスナーに証明書をアタッチします（また `us-east-1` で取得した 2 つ目の証明書を CloudFront にアタッチします）。
-3. CloudFront のビューワーポリシーを HTTPS へのリダイレクトに設定し、オリジンポリシーを HTTPS のみに設定します。
-4. RDS パラメーターグループで SSL 強制を有効化し、サーバー証明書を検証するようにアプリケーションの接続文字列を更新します。
-5. データベースのパスワードを Secrets Manager に移行します。RDS テンプレートを使用して 30 日ごとのローテーションを有効にし、アプリケーションが起動時にシークレットを取得するようにします。
-6. インポートされた証明書向けに、ACM の `DaysToExpiry` メトリクスに対する Amazon EventBridge または CloudWatch アラームを追加します。
+1. DNS 検証を使って `app.example.com` 用のパブリック証明書を ACM にリクエストします。検証レコードを永続的に残すため、Route 53 で「Create records in Route 53」を選びます。
+2. 証明書を ALB の HTTPS リスナーにアタッチします（CloudFront 用には `us-east-1` で 2 つ目の証明書を作成してアタッチします）。
+3. CloudFront のビューアーポリシーを HTTPS リダイレクトに、オリジンポリシーを HTTPS のみに設定します。
+4. RDS パラメーターグループで SSL 強制を有効にし、サーバー証明書を検証するようアプリの接続文字列を更新します。
+5. データベースパスワードを Secrets Manager へ移行します。RDS テンプレートで 30 日ごとのローテーションを有効化し、認証情報変更時にアプリがシークレットを再取得するようにします。
+6. インポート証明書向けに ACM の `DaysToExpiry` メトリクスを使う CloudWatch アラームを追加します。変更ウィンドウを閉じる前にフォローアップ担当者を割り当てます。
+
+AWS CLI `describe-certificate` 例から適応しています。トレーニングアカウントの証明書 ARN に置き換え、その ARN に対する `acm:DescribeCertificate` 権限を持つ読み取り専用ロールを使用してください。クエリは証明書メタデータのみを返します。
 
 ```bash
-aws acm request-certificate --domain-name app.example.com --validation-method DNS
-aws secretsmanager rotate-secret --secret-id prod/app/db --rotation-lambda-arn arn:aws:lambda:eu-west-1:111122223333:function:SecretsManagerRDSRotation --rotation-rules AutomaticallyAfterDays=30
+aws acm describe-certificate \
+  --region us-east-1 \
+  --certificate-arn arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-4333-8444-555555555555 \
+  --query 'Certificate.{Domain:DomainName,Type:Type,Status:Status,Expires:NotAfter,Renewal:RenewalEligibility}' \
+  --output json
 ```
 
-アプリケーションコードは最新の値を取得するため、各ローテーション後も正常に動作し続けます。
+有効期限を記録し、実際に CloudFront ディストリビューションへアタッチされた証明書 ARN と比較します。オリジンリスナーは対象リージョンで別途確認してください。別発行元のパブリック証明書は ACM 上で `ISSUED` と表示されていても、ACM マネージド更新の対象外である場合があります。どちらの場合も証明書インベントリと有効期限アラートが有用です。
 
-```python
-import boto3, json
-secret = boto3.client("secretsmanager").get_secret_value(SecretId="prod/app/db")
-creds = json.loads(secret["SecretString"])
-```
+トレーニングのリハーサルで、公開ビューアー確認は通ってもサービスからデータベースへのプローブがサーバー名検証不可と報告することがあります。既存リスナーを維持したまま、データベースクライアントに正しい RDS エンドポイントと信頼バンドルを設定してください。アプリフリート全体で TLS 必須を有効化する前に、アプリサブネットからプローブを再実行します。
 
 ## よくある落とし穴
 
-- **証明書を手動でアップロードすること。** 有効期限が切れてしまいます。DNS 検証を用いた ACM パブリック証明書を使用してください。
-- **CloudFront 用の証明書を誤ったリージョンでリクエストすること。** 米国東部（バージニア北部）で作成する必要があります。
-- **EC2 サーバー用に ACM パブリック証明書をエクスポートしようとすること。** ロードバランサーで TLS を終端するか、インストール可能な証明書を使用してください。
-- **Direct Connect が暗号化されていると思い込むこと。** プライベート接続ではありますが、暗号化はされていません。
-- **データベースパスワードをハードコードすること。** 再デプロイなしではローテーションできません。Secrets Manager を使用してください。
-- **ローテーション後にクライアントの更新を忘れること。** アプリケーションはシークレットを永久にキャッシュせず、再取得する必要があります。
+- **証明書を手動でアップロードする。** 有効期限切れを起こします。DNS 検証付きの ACM パブリック証明書を使ってください。
+- **CloudFront 証明書を誤ったリージョンでリクエストする。** US East (N. Virginia) である必要があります。
+- **発行時のエクスポートオプションを見落とす。** 自己管理サーバーには事前にエクスポート可能証明書を選ぶか、ACM 統合リスナーを使います。
+- **Direct Connect が暗号化されていると思い込む。** プライベートではありますが暗号化されていません。
+- **データベースパスワードをハードコードする。** 再デプロイなしではローテーションできません。Secrets Manager を使ってください。
+- **ローテーション後のクライアント更新を忘れる。** アプリはシークレットを永久にキャッシュせず再取得する必要があります。
 
-## 試験のポイント
+## 試験の焦点
 
-- マネージド証明書には ACM を選択し、CloudFront 向けのリージョンルールを把握しておきます。
-- エッジ、S3 ポリシー、データベース接続で HTTPS を強制します。
-- ハイブリッドリンクに暗号化を追加します（Direct Connect 上での VPN）。
-- 自動ローテーションには Secrets Manager、単なる設定値には Parameter Store を選択します。
-- KMS の自動ローテーションと手動ローテーションを区別します。
+- マネージド証明書に ACM を選び、CloudFront のリージョンルールを押さえる。
+- エッジ、S3 ポリシー、データベース接続で HTTPS を強制する。
+- ハイブリッドリンクに暗号化を追加する（Direct Connect 上の VPN）。
+- 自動ローテーションなら Secrets Manager、単純な設定なら Parameter Store を選ぶ。
+- KMS の自動ローテーションと手動ローテーションを区別する。
 
 ## まとめ
 
-- クライアントからエッジ、エッジからオリジン、階層間、ハイブリッドリンクのすべてのホップを暗号化します。
-- ACM は統合サービス向けに証明書を発行して更新します。DNS 検証により更新が自動化されます。
-- リスナールール、ビューワーポリシー、`aws:SecureTransport`、データベースパラメーターで TLS を強制します。
-- KMS カスタマーマネージドキーは自動ローテーションできます。インポートキーや非対称キーは手動でローテーションします。
-- Secrets Manager はシークレットのローテーションとレプリケーションを行います。Parameter Store はより軽量ですが、ネイティブのローテーション機能はありません。
-- 暗号化が必要な場合、Direct Connect には追加のレイヤーが必要です。
+- クライアントからエッジ、エッジからオリジン、層間、ハイブリッドリンクのすべてのホップを暗号化する。
+- ACM は統合サービス向けの証明書を発行・更新し、DNS 検証で更新を自動化する。
+- リスナールール、ビューアーポリシー、`aws:SecureTransport`、データベースパラメーターで TLS を強制する。
+- KMS カスタマーマネージドキーは自動ローテーション可能。非対称キーは手動置換が必要。対象のインポート対称キーはオンデマンドローテーション対応。
+- Secrets Manager はシークレットをローテーション・レプリケートし、Parameter Store は軽量でネイティブローテーションなし。
+- 暗号化が必要な場合、Direct Connect には追加レイヤーが必要。

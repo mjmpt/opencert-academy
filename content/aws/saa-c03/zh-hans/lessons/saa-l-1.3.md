@@ -1,103 +1,107 @@
 ---
 id: saa-l-1.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.3]
 lang: zh-hans
-title: "静态数据加密：AWS KMS、密钥策略与存储加密"
-summary: "为静态数据选择合适的加密和密钥管理方案，包括 KMS 密钥类型、密钥策略、授权以及 S3、EBS、RDS 和 DynamoDB 中的加密。"
+title: "静态数据加密: AWS KMS、密钥策略与存储加密"
+summary: "选择 AWS 托管的加密配置，验证应用与密钥权限，并演练数据恢复。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+    title: "Key policies in AWS KMS"
+    checked: 2026-12-23
+    expect: ["key policy", "iam policies", "grants"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+    title: "Rotate AWS KMS keys"
+    checked: 2026-12-23
+    expect: ["key material", "logical resource"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring S3 default encryption"
+    checked: 2026-12-23
+    expect: ["existing objects", "sse-kms"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    title: "Using server-side encryption with AWS KMS keys in Amazon S3"
+    checked: 2026-12-23
+    expect: ["kms:generatedatakey", "kms:decrypt", "same region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html
+    title: "AWS CLI reference: get-bucket-encryption"
+    checked: 2026-12-23
+    expect: ["bucketkeyenabled", "kmsmasterkeyid"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    title: "Amazon EBS encryption"
+    checked: 2026-12-23
+    expect: ["snapshot", "aws kms"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+    title: "Encrypting Amazon RDS resources"
+    checked: 2026-12-23
+    expect: ["snapshot", "kms key"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 团队能看到存储桶但无法打开培训报告
+某财务团队将传入报告对象的默认加密更改为已批准的客户托管 KMS 密钥。其只读对账作业仍能列出对象名称，但在打开新报告时收到访问错误。上一周的对象仍可打开。工单要求证明新旧对象所用的加密方式、作业权限，以及在恢复账户中还原副本的能力。
+:::
 
-一家支付公司在 S3、EBS 卷、RDS 数据库和 DynamoDB 表中存储银行卡相关记录。审计员提出了三个问题：谁可以使用这些加密密钥；公司能否证明密钥仅被经批准的应用程序使用；公司能否按需禁用对单个客户所有数据的访问。当前方案依赖无人管理的默认加密密钥。
+## 定义团队需要控制的内容
 
-## 核心知识
+使用服务器端加密时，AWS 存储服务会在正常服务操作中自动加密和解密数据。除非适用其他受支持配置，否则 Amazon S3 默认使用由 S3 托管的密钥对新上传对象进行服务器端加密。如果要求控制谁可使用特定 KMS 密钥以及记录哪些使用情况，请考虑使用客户托管密钥的 SSE-KMS 配置。如果应用需要在上传前自行加密，那属于另一种客户端设计，应用必须承担密钥管理与恢复责任。请根据策略要求和运维流程选择受支持的存储配置。
 
-### 为什么需要静态加密以及密钥存放在哪里
+KMS 密钥策略是决定谁可以管理和使用 KMS 密钥的主要控制手段。当密钥策略允许时，IAM 策略可以提供访问权限。AWS 服务可对受支持操作使用 KMS 授权（grants）。为密钥管理员、存储管理员和应用身份划分不同职责。读取方仅需其工作流所需的资源与操作，不需要对密钥生命周期拥有宽泛控制权。记录已批准的密钥 ARN、区域以及必须能够使用它的恢复账户或角色。
 
-静态加密在存储介质或备份暴露时保护已存储的数据。设计的核心问题在于由谁控制密钥。AWS KMS 是用于创建和控制密钥的托管服务。KMS 密钥绝不会以未加密形式离开 KMS。各服务会调用 KMS 加密小型数据密钥，而数据本身则使用这些数据密钥加密。这种模式称为**信封加密（envelope encryption）**：数据密钥加密数据，KMS 密钥加密数据密钥，加密后的数据密钥与数据存放在一起。
+| 存储操作 | 需要检查的配置 | 证据 |
+|---|---|---|
+| 使用 SSE-KMS 接收新上传的 S3 报告 | 存储桶默认设置与任何请求级加密设置 | 合成新上传对象的实际加密元数据 |
+| 读取 SSE-KMS 对象 | S3 对象访问权限及所用密钥的 KMS 解密权限 | 经授权客户端成功打开对象 |
+| 创建加密 EBS 快照并恢复卷 | 卷与快照的密钥设置以及预期恢复权限 | 在已批准环境中还原并挂载测试卷 |
+| 恢复加密 RDS 备份 | 快照加密与受支持的目标账户及区域工作流 | 使用合成记录验证已还原的数据库 |
 
-### KMS 密钥类型
+## 分开调查存储权限与密钥权限
 
-| 类型 | 管理者 | 轮换 | 费用与控制权 |
-|---|---|---|---|
-| AWS 拥有的密钥 | AWS，跨账户共享，对您不可见 | 由 AWS 决定 | 无费用，无控制权或审计能力 |
-| AWS 托管密钥（`aws/s3`、`aws/ebs` 等） | AWS 在您的账户中创建 | 每年自动轮换 | 可见，但您无法编辑其策略 |
-| 客户托管密钥 | 您 | 可选自动轮换（默认一年，可配置），或手动轮换 | 按月及按请求计费，拥有完整策略控制权 |
+S3 对象列出和读取是不同操作。某个身份可能拥有列出名称的权限，但仍无法读取对象。对于 SSE-KMS 对象，请检查精确的对象 ARN 和其密钥 ARN。下载需要读取对象权限以及对应密钥的 `kms:Decrypt` 权限。使用 SSE-KMS 上传需要 `kms:GenerateDataKey`。分段 SSE-KMS 上传同时涉及文档化的数据密钥与解密要求。检查发出请求的主体，并核实其策略及 KMS 密钥策略。从实际工作流所需的最小权限开始。
 
-密钥分为**对称密钥**（AES-256-GCM，默认类型，也是大多数服务使用的类型）或**非对称密钥**（RSA 或 ECC，用于签名或在 AWS 外部加密）。密钥材料可以由 KMS 生成、自行导入（您自己的密钥材料），或保存在由 CloudHSM 支持的自定义密钥存储中。多区域密钥在多个区域共享相同的密钥 ID 和密钥材料，适用于跨区域复制和灾难恢复。
+Amazon S3 使用与存储桶位于同一区域的 KMS 密钥。配置默认密钥不会改变已用于加密旧对象的密钥。如果团队仅复制或重新加密了部分对象，同一存储桶中的两份文档可能具有不同的密钥或加密元数据。请将变更前的已知对象与新的合成上传进行对比。如果恢复团队也需要旧对象，请将其加密配置和密钥纳入访问审查。
 
-### 密钥策略、授权与 IAM
+## 使用厂商示例检查加密设置
 
-每个 KMS 密钥都拥有一个**密钥策略（key policy）**，这是主要的访问控制机制。允许账户根主体的密钥策略也会使 IAM 策略能够授予对该密钥的访问权限。如果没有该语句，仅靠 IAM 策略无法对该密钥生效。因此，访问权限由密钥策略、IAM 策略和**授权（grants）**（例如 EBS 和 RDS 在代表您使用密钥时创建的临时、编程式权限）共同决定。请在密钥策略中实行职责分离：密钥管理员（创建、轮换、禁用）不一定就是密钥使用者（加密、解密、生成数据密钥）。可以使用诸如 `kms:ViaService` 的条件仅允许通过 S3 或 EBS 使用密钥，并使用 `kms:EncryptionContext` 将使用绑定到特定上下文。对于跨账户使用，密钥策略必须允许另一个账户，且另一个账户必须在 IAM 中向其主体授予访问权限。
-
-禁用密钥或安排删除密钥（等待期为 7 到 30 天）会使所有使用该密钥加密的数据变得无法读取。这正是应对审计员第三个问题的“加密粉碎（crypto-shredding）”方案，但若误操作也会带来风险。
-
-### 主要存储服务中的加密
-
-- **Amazon S3**：所有新对象默认使用 **SSE-S3**（S3 托管密钥，AES-256）进行静态加密。其他选项包括：**SSE-KMS**（KMS 密钥，可在 CloudTrail 中审计并按密钥控制）、**DSSE-KMS**（双层加密）、**SSE-C**（每次请求由客户提供密钥）以及客户端加密。存储桶密钥（Bucket Keys）可降低 SSE-KMS 的 KMS 请求费用。
-- **Amazon EBS**：加密使用 KMS，可保护卷本身、其快照、卷与实例之间传输的数据以及从快照创建的卷。您可以按区域开启账户级默认加密。在当前实例类型上，加密对性能没有明显影响。未加密的快照可以通过复制转换为加密快照。
-- **Amazon RDS 与 Aurora**：加密在创建时选择。已加密实例的备份、快照、只读副本和日志均会加密。要加密现有的未加密数据库，需开启加密复制其快照并从中恢复。
-- **Amazon DynamoDB**：始终进行静态加密。您可以选择 AWS 拥有的密钥（默认）、AWS 托管密钥或客户托管密钥。
-- **Amazon EFS 与 FSx**：在创建文件系统时配置基于 KMS 密钥的静态加密。
-- **CloudTrail、CloudWatch Logs、Secrets Manager、SQS、SNS、Lambda 环境变量**均支持 KMS。
-
-### 其他密钥服务
-
-**AWS CloudHSM** 在您的 VPC 中提供由您控制的专用单租户硬件安全模块。当法规要求独家掌控密钥保管权时，请选择它。**AWS Encryption SDK** 支持客户端信封加密。大规模使用时需要关注 **KMS 配额**：对同一密钥的高并发请求可能会触发限流，这也是使用 S3 存储桶密钥或数据密钥缓存的另一个原因。
-
-## 实践运作方式
-
-针对支付公司的整改步骤：
-
-1. 为每个环境创建名为 `payments-data` 的客户托管密钥，编写将管理员与使用者分离的策略，并启用自动轮换。
-2. 对 S3 存储桶使用 SSE-KMS，并将默认加密设为该密钥。添加一条存储桶策略，拒绝未携带正确加密标头的 `PutObject` 请求。
-3. 为每个区域开启 EBS 默认加密并设置默认密钥。
-4. 通过恢复加密的快照副本来创建新的加密 RDS 数据库。
-5. 使用该客户托管密钥创建 DynamoDB 表。
-6. 在 CloudTrail 中审查应用角色发起的 `Decrypt` 和 `GenerateDataKey` 事件。
-
-用于实现职责分离的密钥策略语句示例：
-
-```json
-{
-  "Sid": "AllowUseOfKeyViaS3AndEBS",
-  "Effect": "Allow",
-  "Principal": { "AWS": "arn:aws:iam::111122223333:role/payments-app" },
-  "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
-  "Resource": "*",
-  "Condition": { "StringEquals": { "kms:ViaService": ["s3.eu-west-1.amazonaws.com", "ec2.eu-west-1.amazonaws.com"] } }
-}
-```
-
-从 CLI 加密现有的 EBS 快照：
+[AWS CLI get-bucket-encryption 示例](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-encryption.html#examples)可读取存储桶的服务器端加密配置。此调整版本仅输出加密设置与存储桶密钥标志。请将示例存储桶和区域替换为您的沙盒值。测试调用方必须拥有读取加密配置的权限。
 
 ```bash
-aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id snap-0123456789abcdef0 \
-  --encrypted --kms-key-id alias/payments-data
+aws s3api get-bucket-encryption --region eu-west-1 \
+  --bucket finance-reports-training \
+  --query 'ServerSideEncryptionConfiguration.Rules[].{Algorithm:ApplyServerSideEncryptionByDefault.SSEAlgorithm,Key:ApplyServerSideEncryptionByDefault.KMSMasterKeyID,BucketKey:BucketKeyEnabled}' \
+  --output json
 ```
 
-## 常见误区
+下面的模拟输出投影了一个 SSE-KMS 存储桶默认配置。ARN 标识示例 KMS 密钥，不含秘密密钥材料。S3 对象元数据是另一项检查。对于测试对象，请使用经授权的 S3 对象元数据操作或对象属性视图来核实该已存储对象使用的加密与密钥。
 
-- **以为只有 IAM 允许就足够访问 KMS。** 密钥策略也必须允许访问（直接允许或通过启用 IAM 策略）。
-- **在审计需要控制权时使用 AWS 托管密钥。** 您无法编辑它们的策略或禁用它们。
-- **试图原地加密现有的 RDS 实例。** 必须通过复制快照并恢复来实现。
-- **为了省钱而删除密钥。** 等待期结束后，使用该密钥加密的所有数据都将无法恢复。
-- **共享使用 AWS 托管密钥加密的快照。** 其他账户无法使用该密钥，请改用客户托管密钥。
-- **忽视 KMS 请求费用和配额限制。** 存储桶密钥和缓存可以同时降低这两方面的影响。
+```json
+[
+  {
+    "Algorithm": "aws:kms",
+    "Key": "arn:aws:kms:eu-west-1:111122223333:key/11111111-2222-4333-8444-555555555555",
+    "BucketKey": true
+  }
+]
+```
 
-## 考试重点
+当传输流程需要重新加密现有数据时，请使用受支持的复制或重新加密工作流，并在变更前评估对象版本、大小、元数据和保留期。核实新版本并保留恢复或保留策略所需的任何版本。使用合成对象和预期读取角色重复测试。将谁能读取存储测试数据的验证与加密配置的验证分开进行。
 
-- 根据控制权、审计和成本要求选择正确的密钥类型。
-- 编写或读懂密钥策略，并解释密钥策略、IAM 策略与授权之间的区别。
-- 为不同服务选择加密选项，包括 S3 SSE 各种变体、EBS 默认加密和 RDS 快照加密。
-- 识别何时因专用硬件需求选择 CloudHSM，以及何时因跨区域设计选择多区域密钥。
-- 利用密钥禁用或删除来切断对数据的访问。
+## 证明恢复与轮换路径
 
-## 总结
+密钥轮换会更换受支持 KMS 密钥的密钥材料，同时保留逻辑密钥。AWS KMS 会保留解密此前版本所加密数据所需的密钥材料。将别名切换到另一个密钥是不同操作。已经与旧密钥关联的旧对象仍需要该密钥。在任何删除或策略变更之前，记录已保留对象或快照仍需哪些密钥 ID。如果旧密钥不再可用，即使备份存在，已批准的恢复角色也无法读取它。
 
-- KMS 采用信封加密机制，密钥绝不会以明文形式离开 KMS。
-- 客户托管密钥提供完整的控制权、轮换设置、策略配置以及基于 CloudTrail 的审计能力。
-- 密钥策略是主要控制手段，IAM 策略和授权在其基础上生效。
-- S3 默认加密新对象；EBS、RDS、EFS 和 DynamoDB 均支持 KMS 密钥。
-- 现有的未加密数据库和卷通过复制快照进行加密。
-- 当法规要求专用硬件时，选择 CloudHSM。
+对于跨账户还原，请核实存储服务是否需要共享、复制源快照或对象或用目标密钥重新加密，以及接收方在两把密钥上各自需要哪些权限。针对特定存储服务和密钥类型遵循厂商步骤。恢复团队应使用其预期的短期会话还原隔离的合成样本以证明访问能力。确认它能挂载测试卷或查询预期行，而另一角色仍被排除在授权之外。将应用超时和恢复时间戳随结果一并保留。
+
+:::exam-lens 沿存储策略与密钥策略追踪所需数据
+检查每个已存储对象适用哪把密钥、谁可使用它以及适用哪种受支持恢复流程。存储桶默认设置依文档化规则约束新操作。轮换与更改所选密钥对现有密文的影响不同。
+:::
+
+## 验证目标副本上的加密
+
+在恢复演练中，选择一个使用主密钥加密的培训对象并追踪到目标存储桶。记录已批准的恢复角色、预期密钥 ARN 和对象版本。存储桶级设置证明新接受的上传默认将如何加密。单独检查所选对象的元数据以确定该版本如何加密，随后使用预期恢复角色读取它。
+
+测试第二个无权访问数据的角色。部署管理员成功读取并不能证明恢复角色拥有全部所需权限。无关角色读取被拒绝则有助于证明职责分离。将这些结果与测试环境及时间一起保存，以便下次密钥或存储桶策略变更可对照同一恢复证据进行核查。

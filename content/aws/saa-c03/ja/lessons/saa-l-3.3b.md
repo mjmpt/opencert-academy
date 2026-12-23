@@ -1,102 +1,171 @@
 ---
 id: saa-l-3.3b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: ja
-title: "データベースパフォーマンス: リードレプリカ、キャッシング、接続管理、移行"
-summary: "リードレプリカ、ElastiCacheとDAX、RDS Proxy、チューニングされたストレージ、およびDMSによる適切な移行パスでデータベースパフォーマンスを向上させます。"
+title: "Database performance: read replica、cache、connection管理、移行"
+summary: "queryとconnectionの証拠からdatabase負荷を診断し、read pathと移行cutoverを検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with Amazon RDS DB instance read replicas"
+    checked: 2026-12-23
+    expect: ["read replica", "asynchronous"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    title: "Caching strategies for Memcached"
+    checked: 2026-12-23
+    expect: ["lazy loading", "write-through"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html
+    title: "DAX and DynamoDB consistency models"
+    checked: 2026-12-23
+    expect: ["strongly consistent", "negative caching"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["connection", "pinning"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.troubleshooting.html
+    title: "Troubleshooting for Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["describe-db-proxy-targets", "targethealth", "available"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.Creating.html
+    title: "Creating an AWS DMS task"
+    checked: 2026-12-23
+    expect: ["ongoing replication", "schema conversion"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html
+    title: "AWS DMS data validation"
+    checked: 2026-12-23
+    expect: ["validation", "source", "target"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 休暇セール開始時に航空券検索が止まる
+travel siteではsale開始時に通常の10倍のtrafficがあります。search requestは同じrouteを繰り返し取得し、applicationはdatabase connectionを大量に新規作成しています。payment teamは購入成功後でもbooking summaryに直前の状態が一時表示されると報告しました。別のreporting databaseをOracleからAurora PostgreSQLへ移行する予定です。変更ticketではperformance対策と移行の証拠が必要です。
+:::
 
-ある旅行予約サイトでは、休暇セールの開始時にリレーショナルデータベースが低速になります。モニタリングによると、クエリの85%は数分ごとにしか変わらない運賃テーブルの読み取りであり、アプリケーションはリクエストごとに新しい接続を開いています。また、別のチームがオンプレミスのOracleレポート用データベースを最小限のダウンタイムでAWSへ移行したいと考えています。読み取り負荷を取り除き、接続数を制御し、移行を計画する必要があります。
+## query、read path、connection poolを分けて診断する
 
-## 押さえておくべきこと
+対応databaseではCloudWatch Database Insightsで負荷増加時刻と寄与したoperationを調べます。database loadとwaitをapplication latency、error rateと比較します。1つのSQL statementがdatabase workの大部分を占めるならquery planとdata accessを調べます。同じfare searchが繰り返されて負荷になる場合は、許容できる古さに制限したroute cacheを試します。多種類のrowを読みreplication lagを許容できるqueryはreaderへ送ります。databaseが有効な処理をほとんどしていないのにconnection数が増えるなら、computeを増やす前にconnection取得と再利用を測ります。
 
-### 症状を読み取る
+| 症状 | 試す変更 | 証拠 |
+|---|---|---|
+| 同じreadの繰り返し | ElastiCacheなどのapplication cache | 許容可能な古い結果を保ったままread負荷が低下 |
+| lagを許容する多様なread | read replicaまたはAurora reader endpoint | 要件内のreport throughputとreplica lag |
+| requestごとに新database sessionを作る | RDS Proxyまたはapplication connection pool | 同じapplication throughputでdatabase sessionが減る |
+| commit後にsummaryを読むと遅い | writerからauthoritative resultを読む | 保存済みbookingと一致する確認表示 |
+| engine移行中に変更を複製 | 対応schema conversionとCDCを使うDMS | cutover前のtarget照合と実測lag |
 
-ツールを選ぶ前にボトルネックを特定します。CloudWatchとDatabase Insightsは、CPU、メモリ、IOPS、レイテンシ、接続数、待機イベント、上位SQLを表示します。同一の読み取りが繰り返されることでCPUが高くなっている場合は、キャッシングが有効です。読み取りが多いものの内容が異なる場合は、レプリカが有効です。接続数が問題である場合は、プロキシが有効です。単一の遅いクエリが支配的である場合は、まずインデックスやクエリの書き換えが役立ちます。インスタンスのスケールアップ（より大きなクラス）は単純な垂直スケーリングの答えですが、上限があります。
+RDS DB instance read replicaは更新を非同期で受け取ります。read処理を分担できますが、忙しい時はlagも発生します。Aurora reader endpointは対応reader間へconnectionを分散します。client poolの動作を確認し、少数の長寿命connectionにqueryが集中しないようにします。reader endpointはbooking confirmationのread-your-writesを保証しません。commit済みbookingをwriterから読むか、元transactionのauthoritative valueを返します。実測lagを許容できるsearchとreportにreaderを使います。
 
-### リードレプリカ
+## 古いcache結果の影響範囲を制限する
 
-リードレプリカは、非同期にレプリケーションされたプライマリのコピーから読み取り専用クエリを処理します。RDSでは、MySQL、MariaDB、PostgreSQL、Oracle、SQL Server向けに同じリージョンまたは別リージョン（クロスリージョンレプリカ）にレプリカを作成できます。各レプリカは独自のエンドポイントを持ち、アプリケーションはクエリの送信先を選択するか、リーダープロキシエンドポイントを使用します。レプリカはスタンドアロンデータベースに昇格できます。Auroraではレプリカがクラスターボリュームを共有するため遅延は通常ミリ秒単位であり、**リーダーエンドポイント** がそれらに負荷分散します。Aurora Auto ScalingはCPUや接続数に基づいてレプリカを追加または削除します。
+事業側が120秒前までのfareを許容するなら、結果を決めるrequest inputと一緒にresponseをcacheします。route cache entryではcabin、currency、travel dateを区別する必要があります。古いfareがcacheに残る間に運賃が変われば、searchで以前の金額が返る可能性があります。購入時に最新fareを確認し、支払いを受け付ける前に変更を旅行者へ説明します。hit rateとcold start後のsource read数を測ります。人気entryが同時にexpireするとsourceへのreadが急増します。
 
-リードレプリカは、読み取り負荷の高いワークロード、プライマリを遅くするようなレポートや分析クエリ、別リージョンのユーザーへのサービス提供、および災害復旧計画の一部として使用します。書き込みのスケーリングには使えないため、**レプリケーション遅延** を考慮してアプリケーションを設計してください。予約を保存した直後のユーザーが古いコピーを読み取ってはなりません。数秒間はプライマリから自身の書き込みを読み取るか、そのセッションをライターにルーティングします。
+DynamoDB Accelerator (DAX)は繰り返されるDynamoDB accessをin-memory cacheします。eventually consistent requestのcache hitはlatencyを下げられます。DAXはstrongly consistent readをDynamoDBへ転送し、そのresponseをcacheしません。空のresponseもcacheできます。write前にreaderがitemなしと問い合わせた場合、その後のrequestで新itemが見える時点を試験します。required consistencyとwarm/cold access patternに合うcacheを選び、end-to-end responseを測ります。
 
-### ElastiCacheとDAXによるキャッシング
+booking siteが毎分1,000件のcache可能なroute searchを処理し、そのうち800件が定常時間帯にfare responseを再利用するとします。reloadやcache外operationを含める前にunderlying data storeへ向かうlookupは約200件です。sale開始時にcacheがcoldなら、entry作成までsearchの多くがdata storeへ向かう場合があります。代表的routeをtestでwarmし、expire中の負荷を比較します。booking confirmation checkはfare search結果と分け、見かけの改善がどちらに由来するか確認します。
 
-キャッシュは頻繁な読み取りをメモリから返します。**ElastiCache**（Redis OSSまたはValkey、Memcached）はRDSまたはAuroraの横に配置され、アプリケーションは最初にキャッシュを確認し（遅延読み込み）、更新時にライトスルーを行い、TTLを設定します。Redisはレプリケーション、Multi-AZフェイルオーバー、永続化、およびソート済みセットやストリームなどの豊富なデータ型をサポートします。Memcachedはマルチスレッドでシンプルです。サーバーレスオプションは自動的にスケールします。
+## document化されたCLI例でRDS Proxy targetを確認する
 
-**DynamoDB Accelerator（DAX）** はDynamoDB向けに構築されたライトスルー型のインメモリキャッシュです。読み取りレイテンシをミリ秒からマイクロ秒へ短縮し、API互換があるためアプリケーションはDynamoDBクライアントをDAXクライアントに置き換えるだけで利用できます。同じ項目を繰り返し読み取る読み取り負荷の高いワークロードに適しています。キャッシュをバイパスする強い整合性のある読み取りや、書き込み負荷の高いワークロードには効果がありません。
-
-| 要件 | 使用するサービス |
-|---|---|
-| ほとんど変化しないリレーショナルデータの繰り返し読み取り | RDSまたはAuroraの前面にElastiCache |
-| DynamoDB項目の繰り返し読み取り | DAX |
-| 多数の異なる読み取り（数秒の遅延を許容） | リードレプリカ |
-| セッションストア、リーダーボード | ElastiCache for RedisまたはMemoryDB |
-| HTTPレスポンス、静的アセット | CloudFront |
-
-### RDS Proxyによる接続管理
-
-データベースが処理できる同時接続数には限りがあります。Lambda関数や大規模なコンテナフリートは数千の接続を開くことがあります。**RDS Proxy** は接続をプールして共有し、ウォーム状態に保ち、接続の開閉に使われるCPUを削減し、IAM認証とSecrets Managerをサポートします。また、より高速で円滑なフェイルオーバーも提供します。RDSおよびAurora上のMySQL、PostgreSQL、MariaDB、SQL Serverをサポートしています。VPC内のデータベースに接続するLambdaと組み合わせて使用します。
-
-### ストレージとインスタンスのチューニング
-
-I/Oに合わせてストレージを選択します。調整可能なIOPSを持つ汎用用途にはgp3、持続的な高IOPSにはio2を使用します。Auroraストレージは自動的にスケールし、I/O-Optimized構成は負荷の高いワークロードにおけるI/Oごとの課金をなくします。ワーキングセットがバッファプールに収まるよう十分なメモリを持つインスタンスクラスを使用します。可視性向上のために **Database Insights** と拡張モニタリングを有効にします。パラメータグループはエンジン設定を保持します。DynamoDBでのパフォーマンスは、適切なキー設計、十分なキャパシティ（またはオンデマンド）、ホットパーティションの回避、インデックスの活用を意味します。
-
-### AWS DMSとSCTによる移行
-
-**AWS Database Migration Service（DMS）** は、レプリケーションインスタンス（またはDMS Serverless）を使用してソースからターゲットへデータを移動します。**フルロード** の後に継続的な **変更データキャプチャ（CDC）** を実行するため、最小限のダウンタイムで切り替えまでソースをオンラインのまま維持できます。**同種** 移行ではDMSで直接データを移動でき、`pg_dump` やOracle Data Pumpなどのネイティブツールも活用できます。**異種** 移行では、**AWS Schema Conversion Tool（SCT）** またはDMS Schema Conversionがスキーマ、コード、ストアドプロシージャを変換し、手動での修正が必要な箇所を報告します。DMSはS3、Redshift、DynamoDB、ストリームへのデータロードも行います。
-
-## 実際の仕組み
-
-予約サイトの課題を修正する手順は次のとおりです。
-
-1. Database Insightsを有効にし、運賃検索クエリが負荷の70%を占めていることを確認します。
-2. Multi-AZ構成のElastiCache for Redisクラスターを追加します。遅延読み込みを使用して運賃結果を120秒間キャッシュします。
-3. 2つのAuroraレプリカを作成し、検索およびレポートトラフィックをリーダーエンドポイントへ送ります。予約確認の読み取りはライターに維持します。
-4. クラスターの前面にRDS Proxyを配置します。アプリケーションと価格アラート用Lambda関数はプロキシエンドポイントに接続します。
-5. Oracleレポート用データベースについては、SCTを実行してAurora PostgreSQLへの変換を評価し、スキーマを変換したうえで、CDC付きのDMSフルロードを実行し、短いメンテナンスウィンドウで切り替えます。
+[RDS Proxy troubleshooting guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.troubleshooting.html)ではproxyからdatabaseへの接続確認に`describe-db-proxy-targets`を使います。次の読み取り専用例はtarget identity、role、healthを選択表示します。sandboxにあるproxy名とRegionに置き換えます。
 
 ```bash
-aws rds create-db-instance --db-instance-identifier fares-r1 --db-cluster-identifier fares-cluster \
-  --db-instance-class db.r6g.xlarge --engine aurora-postgresql
-aws rds create-db-proxy --db-proxy-name fares-proxy --engine-family POSTGRESQL \
-  --auth '[{"AuthScheme":"SECRETS","SecretArn":"arn:aws:secretsmanager:eu-west-1:111122223333:secret:fares-db","IAMAuth":"DISABLED"}]' \
-  --role-arn arn:aws:iam::111122223333:role/proxy-secrets --vpc-subnet-ids subnet-0a subnet-0b
+aws rds describe-db-proxy-targets --region eu-west-1 \
+  --db-proxy-name fares-training \
+  --query 'Targets[].{Resource:RdsResourceId,Role:Role,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-フォールバック付きのアプリケーションコードでのキャッシュチェックは次のようになります。
+このシミュレーション表示では登録済みwriterがproxyから利用可能です。health statusだけではbooking clientがproxyへ接続できることやwriterがquery latency要件を満たすことは証明できません。
 
-```python
-fare = cache.get(key)
-if fare is None:
-    fare = reader_db.fetch_fare(route)
-    cache.setex(key, 120, fare)
+```json
+[
+  {"Resource":"fares-training-writer","Role":"READ_WRITE","State":"AVAILABLE","Reason":null}
+]
 ```
 
-## よくある落とし穴
+RDS Proxyはdatabase connectionを再利用します。applicationの一部動作はsessionを特定database connectionへpinします。poolingでspikeを吸収できると判断する前に、実driverとquery patternでdatabase connection数およびapplication connection waitを測ります。sandboxで同じburstを直接connectionと予定proxy endpointの両方へ送り比べます。次に代表的booking checkoutを実行し、承認済みfailover後のdatabase endpoint変更時にも完了できることを確認します。
 
-- **書き込みの問題に対してレプリカを追加すること。** レプリカは読み取りしか吸収しません。
-- **書き込んだばかりのデータをレプリカから読み取ること。** 遅延により古いデータが表示されます。必要な場合はライターから読み取ってください。
-- **TTLや無効化なしでキャッシングすること。** 運賃や在庫データが古くなります。
-- **Lambda呼び出しごとに接続を開くこと。** RDS Proxyを使用してください。
-- **エンジン間でスキーマを変換せずにDMSを使用すること。** DMSはデータを移動し、SCTが構造を変換します。
-- **クエリより先にインフラストラクチャを最適化すること。** 欠落しているインデックスの追加は、どんな大型インスタンスよりも効果的です。
+databaseに300 sessionがあり、同じ件数のbookingをsiteが完了したままproxyによって100まで減った場合、rehearsal全体でconnection waitとerrorを確認します。上流waitが長くなるとclientがtimeoutする一方、databaseは静かに見えることがあります。connection切断後のbooking完了時は、安定したidentifierを使ってreplay前にtransactionがcommit済みかを調べます。このreadでclientへの応答とretry要否が決まります。
 
-## 試験のポイント
+```oca-walkthrough
+{
+  "id": "saa-l-3-3b-proxy-check",
+  "mode": "flow",
+  "platform": "Amazon RDS Proxy",
+  "title": "RDS Proxy経由の予約requestを追う",
+  "caption": "AWS RDS Proxy troubleshooting guideに基づく模擬調査。",
+  "trademark": "Amazon RDS and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "application",
+      "sub": "proxy endpointへ接続"
+    },
+    {
+      "id": "pool",
+      "label": "connection pool",
+      "sub": "waitとpinningを確認"
+    },
+    {
+      "id": "writer",
+      "label": "database writer",
+      "sub": "TargetHealthを調べる"
+    },
+    {
+      "id": "booking",
+      "label": "予約結果",
+      "sub": "commit済みorderを確認"
+    }
+  ],
+  "steps": [
+    {
+      "label": "client endpointを確認",
+      "note": "接続設定では意図したproxy endpointを使います。有効なtargetでも、このclient pathから到達できるとは限りません。",
+      "activeNodes": [
+        "app"
+      ]
+    },
+    {
+      "label": "負荷時のpoolを測定",
+      "note": "database connection数とapplication connection waitを比較します。pinされたsessionが増えると再利用できるconnectionは減ります。",
+      "activeNodes": [
+        "pool"
+      ]
+    },
+    {
+      "label": "target状態を読む",
+      "note": "writerのTargetHealthを確認します。AVAILABLEならproxyからtargetへ接続できます。",
+      "activeNodes": [
+        "writer"
+      ]
+    },
+    {
+      "label": "transactionを検証",
+      "note": "予約固有IDを使い、想定どおりの購入が1回だけcommitされたことを確認します。",
+      "activeNodes": [
+        "booking"
+      ]
+    }
+  ]
+}
+```
 
-- 症状（読み取り、繰り返し読み取り、接続数）からリードレプリカ、キャッシング、またはプロキシを選択します。
-- DynamoDBにはDAX、リレーショナルキャッシュにはElastiCacheを選択します。
-- Auroraリーダーとリーダーエンドポイントを設定し、レプリケーション遅延を理解します。
-- 最小ダウンタイムのためのCDC付きで、DMSとSCTを用いた同種および異種移行を計画します。
-- I/Oパターンに合わせてストレージとインスタンス設定を調整します。
+## sourceを止める前に移行を検証する
 
-## まとめ
+OracleからAurora PostgreSQLへの移行では、data load前にschemaとstored procedureの互換性を評価します。AWS DMS Schema Conversionは対応objectの変換を助け、手作業が必要な項目を報告できます。full loadとchange data capture (CDC)を組み合わせると、対応engineと設定の範囲で初期転送後もsource変更を適用できます。sourceとtargetのlatencyを測ります。destinationのschemaとdataがcutover checkに合格するまでは、既存application trafficをsourceへ残します。
 
-- まず診断を行います。Database InsightsとCloudWatchが時間の消費先を示します。
-- リードレプリカは非同期に読み取りをスケールさせます。Auroraレプリカはストレージを共有し、低遅延を提供します。
-- ElastiCacheとDAXは繰り返される読み取りをメモリから返します。
-- RDS ProxyはLambdaや大規模フリートの接続をプールします。
-- CDC付きDMSは少ないダウンタイムで移行します。SCTはエンジン間のスキーマを変換します。
-- ハードウェアをスケールする前にクエリとインデックスをチューニングしてください。
+該当する場合は[AWS DMS data validation](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html)を使い、業務合計値と代表recordも独立して確認します。cutover時は合意済み手順でwriteを止め、変更がtargetへ到達したことを確認し、既知結果でreportを試験します。lag、不一致record、続行判断を記録します。失敗時にsourceへ戻すrecovery planと、cutover中にdestinationへwriteされた場合の扱いをrehearseします。replication taskはdowntime短縮に役立ちますが、cutover時間はvalidationとapplication再接続に必要な作業で決まります。
+
+reporting databaseではdateとcurrency別の販売ticket数、およびconfirmed purchase合計を比較します。source test setには到着が遅れたbookingとcancel済みbookingを含めます。変換後queryの同等predicateを確認し、同じsource cutoff時刻で結果を比べます。replica追いつき後も件数が違うなら、schema conversion時にfilter条件やtimezone動作が変わった可能性があります。
+
+:::exam-lens 観察したbottleneckに対処する変更を選ぶ
+database調整にはquery evidence、繰り返しreadにはcache、適切なread負荷にはreader、connection圧迫にはproxyを使います。移行ではschema変換、record移動、変更適用、新read/write pathのvalidationを分けて確認します。
+:::

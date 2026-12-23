@@ -1,111 +1,104 @@
 ---
 id: saa-l-1.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: zh-hans
-title: "安全的 VPC 设计：子网、安全组、网络 ACL、NAT 与终端节点"
-summary: "设计包含公有子网和私有子网、安全组、网络 ACL、NAT 网关和 VPC 终端节点的 VPC 架构。"
+title: "安全 VPC 设计: 子网、安全组、网络 ACL、NAT 与终端节点"
+summary: "设计三层 VPC，并将已批准的通信路径与应保持阻止的网络路径分开验证。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html
+    title: "Example VPC routing options"
+    checked: 2026-12-23
+    expect: ["internet gateway", "private subnet"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control AWS resource traffic using security groups"
+    checked: 2026-12-23
+    expect: ["stateful", "security group"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network ACLs"
+    checked: 2026-12-23
+    expect: ["stateless", "lowest numbered"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "availability zone"]
+  - url: https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html
+    title: "Gateway endpoints"
+    checked: 2026-12-23
+    expect: ["gateway endpoint", "dynamodb"]
+  - url: https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html
+    title: "What is Reachability Analyzer?"
+    checked: 2026-12-23
+    expect: ["reachability analyzer", "configuration analysis tool"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html
+    title: "AWS CLI reference: describe-network-insights-analyses"
+    checked: 2026-12-23
+    expect: ["networkpathfound", "eni_sg_rules_mismatch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 报告应用迁入私有子网
+一家零售商正在将单台服务器替换为公有 Application Load Balancer、私有应用目标和隔离的 PostgreSQL 层。变更工单只允许客户访问负载均衡器。应用目标必须能够访问数据库和 S3。运维人员必须证明已批准的工作流正常运行，并且对私有应用和数据库资源的直接访问仍然受限。
+:::
 
-一家医疗初创公司运行着一个三层 Web 应用程序：面向公众的网站、应用层和 PostgreSQL 数据库。一次渗透测试发现，数据库子网拥有通往互联网网关的路由，应用服务器拥有公网 IP，且实例通过公共互联网访问 S3。您需要重新设计网络，使仅负载均衡器可从互联网访问，并且发往 AWS 服务的流量始终保留在 AWS 网络内部。
+## 在编写规则之前先定义预期的网络路径
 
-## 核心知识
+在满足可用性目标所需的多个 AZ 中，分别为负载均衡器、应用和数据库层创建独立子网。公有子网拥有指向 internet gateway 的路由以供互联网流量使用。互联网访问还取决于地址分配和网络规则。只将需要该公有路径的资源放在其中。应用目标可以在 ALB 后使用私有 IP 地址。当数据库子网仅需内部 VPC 连接而不需要常规互联网路径时，可以使用隔离路由表。
 
-### VPC 构建模块
-
-**VPC** 是单个区域内带有 CIDR 范围的私有网络。**子网**位于单个可用区内。当子网的路由表包含通往**互联网网关**的路由且实例具有公网地址时，该子网为**公有子网**；当没有此类路由时，该子网为**私有子网**。**路由表**决定发往各个目的地的流量去向：VPC 网段使用 `local`，默认流量 `0.0.0.0/0` 指向互联网网关或 NAT 网关，以及指向对等连接、Transit Gateway 或 VPN 的路由。遵循最长前缀匹配原则，最具体的路由生效。
-
-常见模式是在至少两个可用区中部署三层架构：用于放置负载均衡器和 NAT 网关的公有子网、私有应用子网，以及完全没有互联网路由的私有数据子网。
-
-### 安全组
-
-安全组是附加到网络接口（即附加到实例、负载均衡器、RDS 数据库或 VPC 中的 Lambda 函数）的虚拟防火墙。需要掌握的特性如下：
-
-- 它是**有状态的**：如果允许请求进入，则无论出站规则如何，响应流量都会被允许流出。
-- 它只有**允许**规则，没有拒绝规则。
-- 新建安全组的默认配置：无入站规则，允许所有出站流量。
-- 规则可以引用另一个安全组作为源。这是跨层级联的首选方式：数据库安全组允许来自应用安全组的 5432 端口流量，而不是来自某个 IP 范围。
-- 所有规则会被一并评估，且更改立即生效。
-
-### 网络 ACL
-
-网络 ACL 是位于子网边界的无状态过滤器。它包含按编号从小到大顺序评估的**允许和拒绝**规则，第一条匹配的规则即生效。由于它是无状态的，返回流量必须显式允许，包括临时端口（许多客户端使用 1024 到 65535）。默认网络 ACL 允许所有流量。可将 NACL 用作粗粒度的额外防护层（例如拒绝已知恶意 CIDR 范围），而将精细控制交给安全组。
-
-| 特性 | 安全组 | 网络 ACL |
+| 源 | 目标 | 设计允许的内容 |
 |---|---|---|
-| 作用层级 | 网络接口（实例） | 子网 |
-| 状态特性 | 有状态 | 无状态 |
-| 规则类型 | 仅允许 | 允许和拒绝 |
-| 评估方式 | 所有规则一并评估 | 按编号顺序，首次匹配生效 |
-| 适用对象 | 仅附加了该安全组的资源 | 子网中的所有资源 |
+| 客户客户端 | 公有 ALB 监听器 | HTTPS 应用入口 |
+| ALB | 应用目标 | 预期的应用与健康检查流量 |
+| 应用目标 | PostgreSQL 终端节点 | 来自已批准应用层的数据库监听访问 |
+| 应用目标 | S3 | 通过预期终端节点并使用受限角色执行的必需对象操作 |
+| 报告运维人员 | 管理接口 | 使用短期、可审计权限的已批准访问方法 |
 
-### NAT 网关
+使用 security group 描述层与层之间的预期流量。数据库 security group 可以允许来自应用 security group 的必需 PostgreSQL 监听器流量。这样在私有子网中的实例发生变化时无需反复更新数据库规则。添加规则前，请在工单中核实服务协议和端口。同时检查源端的出站规则。流量获允许后，security group 连接跟踪会自动允许对应的响应流量。对于子网 network ACL，由于它是无状态的，返回流量仍需在相应方向配置规则。
 
-私有子网中的实例有时需要出站互联网访问权限以获取补丁或调用外部 API。位于公有子网中的 **NAT 网关**允许它们发起出站连接，同时阻止来自互联网的入站连接。它是一种托管的区域内单可用区级别资源，可自动扩展。为了提高弹性，您可以在每个可用区创建一个 NAT 网关，并将每个私有子网路由到其所在同一可用区的 NAT 网关。NAT 网关可以是公有的（带弹性 IP），也可以是私有的（用于在私有网络之间进行地址转换）。对于 IPv6，**仅出站互联网网关（egress-only internet gateway）**提供仅出站访问能力。
+## 保持子网与资源执行角色相互独立
 
-### VPC 终端节点
+network ACL 在子网边界按顺序评估规则。对需要更早评估的情况使用较小的规则编号，并在两个方向上检查第一条匹配规则。对客户端连接的响应使用的端口与服务监听端口不同。如果使用自定义 ACL，请考虑客户端预期的响应路径。security group 会合并资源的适用允许规则并跟踪匹配流量。设计可以同时使用两者，结合一致的子网策略和组间精确的资源权限。
 
-终端节点允许 VPC 中的资源访问 AWS 服务，而无需经过互联网、NAT 网关或 VPN。
+假设应用可以从一个 AZ 打开数据库连接，却无法从另一个 AZ 打开。请对比两个 AZ 的源 security group、子网 ACL 和路由关联。检查谁拥有数据库终端节点以及当前写入器位于哪个子网。如果拒绝源自已记录的数据库允许列表，请仅更新预期的应用组或子网策略。放宽所有入站规则可能会让请求通过，同时暴露无关服务。请清晰记录需要修正的具体路径。
 
-- **网关终端节点**支持 Amazon S3 和 DynamoDB。它们作为路由表中的目标存在，完全免费，且您可以通过终端节点策略对其进行限制。
-- **接口终端节点**（AWS PrivateLink）会在您的子网中创建带有私有 IP 的弹性网络接口，支持众多 AWS 服务以及由其他账户或供应商发布的服务。它们按小时和数据处理量计费，并受安全组保护。
+## 选择私有服务路径或受控出站
 
-存储桶策略可以使用 `aws:SourceVpce` 条件要求请求必须通过特定终端节点到达，从而阻断来自其他任何路径的访问。
+gateway endpoint 可以将 VPC 流量路由至 S3 和 DynamoDB 等受支持服务，而无需为该流量使用 NAT gateway。请将其关联到相关子网路由表，并确认工作进程使用适用的区域和服务终端节点。工作负载仍需 IAM 和资源权限。对于其他服务，如果 interface endpoint 是受支持的私有访问方式，请使用它。确认终端节点的网络接口、DNS 行为、允许的调用方以及任何适用的终端节点策略。网络连通并不能证明拥有读取对象的权限。
 
-### 分段策略
+对于前往互联网的出站 IPv4 连接，请评估可用区级 NAT gateway 设计或符合条件的 Regional NAT gateway。确保在发生故障时存活的 AZ 仍保留已批准的出站路径。这样私有实例即可向已批准的外部服务发起流量，而无需公有入站地址。对于仅需只出站 IPv6 访问的工作负载，请检查其 IPv6 子网的 egress-only internet gateway 路由和网络规则。不依赖互联网的数据库可保持隔离。只为每个应用层提供所需的具体出站路径并验证依赖服务，而不要自动添加宽泛的默认路由。
 
-仅将必须公开的组件放入公有子网，通常包括负载均衡器、NAT 网关和堡垒机替代方案。优先使用 AWS Systems Manager Session Manager 而非开放入站 SSH，因为它无需开放端口并能记录会话。将数据库放入没有任何互联网路由的子网。为生产环境和非生产环境使用独立的 VPC 或账户。
+## 检查已批准的 Reachability Analyzer 结果
 
-## 实践运作方式
-
-针对该医疗应用程序的架构设计（两个可用区，VPC `10.0.0.0/16`）：
-
-| 子网层级 | CIDR | 通往互联网的路由 |
-|---|---|---|
-| 公有（ALB、NAT） | 10.0.0.0/24、10.0.1.0/24 | 互联网网关 |
-| 应用（私有） | 10.0.10.0/24、10.0.11.0/24 | 同一可用区内的 NAT 网关 |
-| 数据（私有） | 10.0.20.0/24、10.0.21.0/24 | 无 |
-
-安全组链路：
-
-1. `sg-alb`：允许来自 `0.0.0.0/0` 的入站 443 端口。
-2. `sg-app`：仅允许来自 `sg-alb` 的入站 8080 端口。
-3. `sg-db`：仅允许来自 `sg-app` 的入站 5432 端口。
-
-为 S3 创建网关终端节点，使实例不再通过 NAT 网关访问 S3：
+[AWS CLI Reachability Analyzer 示例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-network-insights-analyses.html#examples)区分了已成功完成的分析与可达路径。当所选 security group 规则不允许指定端口时，其示例结果使用 `ENI_SG_RULES_MISMATCH`。下面的只读版本查询一条沙盒路径的分析结果，例如从测试应用接口到培训数据库接口。请替换示例分析 ID，并使用运行分析所在的区域。
 
 ```bash
-aws ec2 create-vpc-endpoint \
-  --vpc-id vpc-0abc1234 \
-  --service-name com.amazonaws.eu-west-1.s3 \
-  --route-table-ids rtb-0app1 rtb-0app2
+aws ec2 describe-network-insights-analyses --region eu-west-1 \
+  --network-insights-analysis-ids nia-02207aa13eb480c7a \
+  --query 'NetworkInsightsAnalyses[0].{Status:Status,PathFound:NetworkPathFound,Explanations:Explanations[].ExplanationCode}' \
+  --output json
 ```
 
-随后检查路由表，确认存在指向 `vpce-...` 的前缀列表路由。移除应用层的公网 IP，删除数据子网的互联网路由，并再次测试应用程序。VPC Reachability Analyzer 可以确认不存在从互联网到数据库的连通路径。
+此示例输出表明分析已完成且其建模路径被阻止。它不显示数据库监听器的状态或经过身份验证的 SQL 查询结果。
 
-## 常见误区
+```json
+{"Status":"succeeded","PathFound":false,"Explanations":["ENI_SG_RULES_MISMATCH"]}
+```
 
-- **向某个 CIDR 而非安全组开放数据库端口。** IP 地址会变化，而安全组引用不会。
-- **将 NAT 网关放在私有子网中。** 它必须位于具有通往互联网网关路由的公有子网中。
-- **所有可用区共用单个 NAT 网关。** 一旦该可用区发生故障，其他可用区的出站访问也会中断。这样虽更省钱，但可靠性较弱。
-- **忘记在 NACL 中开放临时端口。** 无状态规则必须同时配置返回流量规则。
-- **在网关终端节点已足够时为 S3 使用接口终端节点。** 网关终端节点是免费的。
-- **在私有层实例上保留公网 IP。** 只要路由或规则发生变化，它们就会暴露在外。
+接下来检查受影响的 security group 并与工单进行对比。Reachability Analyzer 建模的是已配置路径。策略变更后，请从已批准的测试目标执行单独的应用验证。成功连接同时需要网络路径和正常且已授权的服务。记录分析的源和目标、所选协议以及正常应用连接的结果。使用第二次已批准的反向测试确认公有子网无法直接打开数据库会话。测试两者时请保留预期的故障边界。
 
-## 考试重点
+:::exam-lens 区分路由、流量过滤与应用访问
+路由表选择下一跳。security group 和 network ACL 在不同范围内控制流量，并以不同方式处理返回流量。终端节点路径与 IAM 策略则分别处理如何到达服务，以及主体到达后可执行什么操作。
+:::
 
-- 判断公有子网与私有子网的划分，以及各组件应部署的位置。
-- 根据需求在安全组与 NACL 之间做选择（要求拒绝特定 IP 范围时通常指向 NACL）。
-- 选择 NAT 网关实现仅出站访问，选择终端节点使 AWS 服务流量保持私有。
-- 为 S3 和 DynamoDB 选择网关终端节点，为其他服务和 PrivateLink 选择接口终端节点。
-- 通过互相引用安全组来实现多层架构的隔离。
+## 在演练中测试返回路径
 
-## 总结
+为每次正向测试记录源、目标、协议和目标端口。审查无状态子网控制时应包含客户端响应路径。去程正常但响应被丢弃在客户端看来就像服务不可达。即使私有终端节点和应用都在运行，子网控制仍可能阻止预期请求成功。
 
-- 只有路由到互联网网关的子网才是公有子网。数据层不应有任何互联网路由。
-- 安全组是附加在接口上的有状态允许列表。NACL 是附加在子网上的无状态允许和拒绝列表。
-- NAT 网关为私有子网提供出站访问，为确保弹性应每个可用区部署一个。
-- 网关终端节点（S3、DynamoDB）免费。接口终端节点使用 PrivateLink。
-- 通过相互引用安全组来构建层级边界。
-- 使用 Session Manager 替代开放管理端口。
+配置分析后，从所选应用实例测试连接。核实与预期服务主机名的 TLS 协商成功，并且应用收到来自受允许培训请求的预期响应。如果应用收到授权错误，请检查身份和终端节点策略。如果出现超时，请审查该源的 DNS 解析和记录的网络路径。在变更记录中保留对受阻边缘至数据库路由的测试。
+
+部署时一次只变更一个层级，并保留此前已审查的规则。每次变更后检查请求和负载均衡器目标健康状态。在某个 AZ 中有效的配置，当请求由具有不同子网关联的另一个 AZ 处理时仍可能失败。

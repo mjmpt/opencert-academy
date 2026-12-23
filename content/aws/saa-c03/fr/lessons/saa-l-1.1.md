@@ -1,129 +1,101 @@
 ---
 id: saa-l-1.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: fr
-title: "Sécurisation de l'accès aux ressources AWS: identités IAM, politiques et logique d'évaluation"
-summary: "Définissez qui et quoi peut accéder aux ressources AWS: utilisateur root, utilisateurs IAM, groupes, politiques, MFA et comment AWS décide d'autoriser ou de refuser."
+title: "Sécuriser l'accès aux ressources AWS : identités IAM, politiques et logique d'évaluation"
+summary: "Concevez un rôle AWS à moindre privilège, validez sa politique d'identité et vérifiez à la fois les opérations autorisées et refusées."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM"
+    checked: 2026-12-23
+    expect: ["temporary credentials", "least-privilege"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "permissions boundary"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
+    title: "IAM policy testing with the IAM policy simulator"
+    checked: 2026-12-23
+    expect: ["policy simulator", "live aws environment"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html
+    title: "IAM Access Analyzer examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["validate-policy", "policy-document"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief L'audit demande qui peut télécharger les rapports financiers
+Une entreprise de médias trouve des identifiants AWS permanents sur des ordinateurs portables de développeurs et aucun responsable clair pour les accès hérités. Le service financier demande à l'équipe d'accorder à un exécuteur de rapprochement un accès en lecture aux rapports approuvés et de laisser les autres données restreintes. Il doit aussi démontrer que les employés utilisent des sessions temporaires et que les nouvelles charges de travail ne reçoivent que les permissions inscrites dans leurs tickets de support.
+:::
 
-Une entreprise de médias gère 14 comptes AWS. Des développeurs conservent des clés d'accès à longue durée de vie sur leurs ordinateurs portables. Un ingénieur de support détient le mot de passe de l'utilisateur root du compte principal dans un tableur partagé. Une nouvelle règle de conformité stipule que personne ne doit disposer de plus d'accès que nécessaire pour son travail, que chaque utilisateur humain utilise la MFA et qu'un développeur capable de créer des rôles IAM ne doit pas pouvoir s'octroyer des droits d'administrateur. On vous demande de repenser le modèle d'autorisation avant le prochain audit.
+## Choisissez l'identité avant d'écrire les permissions
 
-## Ce qu'il faut savoir
+Utilisez l'utilisateur root du compte AWS pour les tâches au niveau du compte qui l'exigent. Protégez sa connexion, imposez la MFA et supprimez toute clé d'accès root. Conservez une procédure de récupération autorisée pour le compte. Dans une organisation qui gère de façon centralisée l'accès root des comptes membres, examinez l'approche de l'organisation concernant les identifiants root des membres et les tâches privilégiées. L'administration courante relève d'un rôle administratif attribué séparément avec des sessions identifiables et journalisées.
 
-### Les identités dans un compte
+Utilisez la fédération, comme IAM Identity Center, pour les employés qui accèdent à AWS. Ils se connectent via le fournisseur d'identité configuré et obtiennent des sessions temporaires avec l'accès approuvé. Associez la MFA au flux de connexion configuré et testez-la avec une identité de test dédiée. Un utilisateur IAM est une identité persistante et peut être nécessaire pour un outil hérité documenté, mais appliquez le moindre privilège et un plan revu par un responsable pour tous les identifiants qu'il nécessite. Un groupe IAM regroupe des utilisateurs IAM pour attribuer des permissions. Il ne peut pas être lui-même un principal dans une politique de ressource.
 
-Chaque compte AWS démarre avec un **utilisateur root**, l'identité liée à l'adresse e-mail utilisée pour créer le compte. Il dispose d'un accès complet et sans restriction, et certaines tâches ne peuvent être effectuées que par lui, comme la clôture du compte ou la modification du plan de support. Traitez-le comme une identité de secours d'urgence. Activez la MFA, supprimez toutes ses clés d'accès, stockez les informations d'identification dans un coffre-fort et ne l'utilisez pas pour le travail quotidien.
+Les charges de travail reçoivent leurs permissions via un rôle IAM pris en charge par leur service de calcul. Le rôle comporte une politique de confiance qui détermine qui ou quoi peut l'assumer et une politique de permissions qui détermine les actions que la session résultante peut effectuer. Séparez le rôle de l'application de la personne qui la déploie afin que chacun dispose uniquement des permissions requises. Dans le ticket financier, la tâche de rapprochement doit lire les rapports stockés. La personne qui la déploie peut avoir besoin de permissions de compilation et de déploiement distinctes sans conserver non plus l'autorisation de lire les rapports.
 
-Un **utilisateur IAM** est une identité à long terme dotée d'un nom et d'informations d'identification (mot de passe de console, clés d'accès ou les deux). La bonne pratique AWS consiste à éviter les utilisateurs IAM pour les personnes et à privilégier la fédération avec des informations d'identification temporaires. Les utilisateurs IAM existent toujours pour les outils hérités qui ne peuvent pas assumer un rôle. Un **groupe IAM** est un ensemble d'utilisateurs IAM. Vous y attachez des politiques et chaque membre en hérite. Un groupe ne peut pas être un mandant (principal) dans une politique de ressource, et les groupes ne peuvent pas contenir d'autres groupes.
+## Appliquez l'évaluation de politique à une requête concrète
 
-Un **rôle IAM** est une identité dotée de permissions mais sans informations d'identification permanentes. Quiconque ou quoi que ce soit autorisé à l'assumer reçoit des informations d'identification temporaires. Les rôles sont abordés dans la leçon suivante. Pour cette leçon, rappelez-vous que les utilisateurs doivent accéder à AWS par le biais d'un rôle ou d'IAM Identity Center, et que les charges de travail doivent utiliser des rôles.
-
-### Politiques: le langage des permissions
-
-Une politique est un document JSON composé de déclarations (statements). Chaque déclaration possède un `Effect` (Allow ou Deny), une `Action`, une `Resource` et éventuellement un `Principal` et une `Condition`. AWS définit plusieurs types de politiques, et l'examen s'attend à ce que vous sachiez lequel répond à quel problème de conception.
-
-| Type de politique | Attaché à | Ce qu'il fait |
+| Politique | Objectif | Question à vérifier |
 |---|---|---|
-| Politique basée sur l'identité | Utilisateur, groupe ou rôle | Accorde des permissions à cette identité. Des variantes gérées par AWS, gérées par le client et en ligne existent. |
-| Politique basée sur les ressources | Une ressource telle qu'un compartiment S3, une file d'attente SQS ou une clé KMS | Accorde des permissions aux mandants répertoriés, y compris ceux d'autres comptes. |
-| Limite de permissions | Utilisateur ou rôle | Définit les permissions maximales qu'une politique basée sur l'identité peut accorder à cette identité. Elle n'accorde rien par elle-même. |
-| Politique de contrôle de service (SCP) | Racine d'organisation, OU ou compte | Définit les permissions maximales pour les comptes dans AWS Organizations. Elle n'accorde rien par elle-même. |
-| Politique de session | Une session de rôle ou session fédérée | Limite davantage les permissions d'une session temporaire unique. |
+| Politique basée sur l'identité | Accorde des permissions sélectionnées à un utilisateur, un groupe ou un rôle | L'action demandée est-elle autorisée pour la ressource exacte ? |
+| Politique basée sur les ressources | Contrôle quels principaux peuvent atteindre une ressource compatible | La ressource fait-elle confiance à l'identité ou au compte prévu ? |
+| Permissions boundary | Limite les permissions basées sur l'identité qu'un utilisateur ou un rôle peut recevoir | L'identité déléguée est-elle restreinte à l'ensemble de permissions approuvé ? |
+| Service control policy | Fixe une limite maximale de permissions pour les comptes couverts dans une organisation | Le garde-fou autorise-t-il l'activité dans ce compte membre ? |
+| Resource control policy | Fixe les permissions disponibles sur les ressources couvertes dans une organisation | Le garde-fou côté ressource autorise-t-il l'opération demandée ? |
+| Politique de session | Limite les permissions pour une session temporaire | L'action correspond-elle au périmètre de la session actuelle ? |
 
-Les politiques gérées par AWS constituent un bon point de départ. Les politiques gérées par le client sont préférables pour la production car vous contrôlez leur contenu et leur version, et vous pouvez les attacher à de nombreuses identités. Les politiques en ligne appartiennent à une seule identité et disparaissent avec elle. Utilisez-les uniquement lorsqu'un lien strict de un à un est recherché.
+Commencez par la requête exacte. Consignez le principal, l'action, la ressource et toutes les valeurs de condition utilisées par la politique. Par défaut, les requêtes sont refusées. Un refus explicite applicable l'emporte sur une autorisation. Pour une identité autorisée par une politique d'identité, évaluez également son permissions boundary et les contrôles organisationnels applicables en plus de cette politique. Dans une configuration réelle, une politique de ressource ou une relation de confiance inter-comptes et une exigence d'autorisation propre au service peuvent également influencer le résultat. Consultez la documentation d'évaluation pour savoir quelles politiques s'appliquent à ce principal et à cette ressource plutôt que de considérer un petit exercice comme un simulateur complet de politiques AWS.
 
-### Comment AWS évalue une requête
+Lorsque vous déléguez la création de rôles, exigez un permissions boundary approuvé le cas échéant et limitez qui peut modifier la limite ou la relation de confiance. Un permissions boundary seul n'accorde aucune permission. Si le rôle a besoin d'un nouveau chemin de données, examinez la demande de permission au regard de la charge de travail attendue et conservez la version précédente fonctionnelle de la politique. Évaluez la réutilisation et le périmètre d'une politique gérée par le client avant d'attacher une politique gérée large à tout un groupe.
 
-Lorsqu'un mandant effectue une requête, AWS construit un contexte de requête (qui, quelle action, quelle ressource, quelles conditions) et évalue toutes les politiques applicables. La logique est courte et mérite d'être mémorisée:
+## Adaptez l'exemple de politique S3 du fournisseur
 
-1. Par défaut, chaque requête est refusée. C'est le **refus implicite**.
-2. Un **refus explicite** dans n'importe quelle politique applicable met fin à l'évaluation. Le refus l'emporte toujours.
-3. Sinon, la requête nécessite une autorisation. Au sein d'un même compte, une autorisation dans une politique basée sur l'identité ou une politique basée sur les ressources suffit, tant qu'aucune limite, SCP ou politique de session ne la bloque.
-4. Si l'identité possède une limite de permissions ou si le compte se trouve sous une SCP, l'action doit également être autorisée par ces politiques. La permission effective est l'intersection.
-
-Les conditions affinent les déclarations. Les clés de condition courantes sont `aws:SourceIp`, `aws:MultiFactorAuthPresent`, `aws:PrincipalOrgID`, `aws:RequestedRegion` et `aws:SecureTransport`. Une condition permet d'indiquer "autoriser cela uniquement depuis la plage d'entreprise, uniquement avec la MFA, uniquement au sein de notre organisation".
-
-### Authentification multifacteur (MFA)
-
-La MFA ajoute une seconde preuve d'identité. AWS prend en charge les passkeys et les clés de sécurité FIDO, les applications d'authentification virtuelles et les jetons TOTP matériels. Pour l'utilisateur root et pour tout humain disposant d'un accès à la console, la MFA constitue la base minimale. Vous pouvez imposer la MFA avec une politique qui refuse toutes les actions, à l'exception de celles nécessaires pour configurer un appareil lorsque `aws:MultiFactorAuthPresent` est faux.
-
-### Moindre privilège en pratique
-
-Le moindre privilège consiste à accorder uniquement les permissions nécessaires à la tâche. Vous les connaissez rarement exactement dès le premier jour. La démarche habituelle consiste à démarrer avec une politique de fonction gérée par AWS, à observer ce qui est réellement utilisé, puis à restreindre. IAM Access Analyzer peut générer une politique à partir de l'activité CloudTrail, signaler les accès inutilisés et identifier les ressources partagées en dehors de votre compte ou de votre organisation. Examinez les informations de dernière utilisation pour les utilisateurs, les rôles et les clés d'accès, et supprimez ce qui est obsolète.
-
-### Limites de permissions pour l'administration déléguée
-
-Supposons que vous souhaitiez permettre aux développeurs de créer leurs propres rôles pour des fonctions Lambda sans pouvoir s'élever au rang d'administrateur. Donnez aux développeurs une politique qui autorise `iam:CreateRole` et `iam:AttachRolePolicy` uniquement lorsque la requête définit une limite de permissions spécifique, en utilisant la clé de condition `iam:PermissionsBoundary`. Tout rôle qu'ils créent est alors plafonné par cette limite, quelles que soient les politiques qu'ils y attachent.
-
-## Comment cela fonctionne en pratique
-
-Voici une politique qui refuse tout, sauf la configuration autonome de la MFA lorsque l'utilisateur n'a pas activé la MFA. Elle est attachée à un groupe nommé `Developers` en plus de la politique d'autorisation normale du groupe.
+Les [exemples de politiques basées sur l'identité Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html) montrent des permissions d'objets limitées à un préfixe. Cette adaptation vise l'exécuteur de tâche qui récupère des objets avec des clés connues dans le préfixe de formation approuvé. Enregistrez-la sous `reports-read.json` dans un répertoire de pratique. Le nom du compartiment est illustratif. Le listage d'un compartiment S3 utilise un ARN de compartiment et l'action `s3:ListBucket`. La lecture d'un objet connu utilise plutôt `s3:GetObject` et un ARN d'objet. Le ticket de l'exécuteur demande la lecture d'objets sans opération de listage distincte.
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "DenyAllExceptMfaSetupWithoutMfa",
-      "Effect": "Deny",
-      "NotAction": [
-        "iam:CreateVirtualMFADevice",
-        "iam:EnableMFADevice",
-        "iam:ListMFADevices",
-        "iam:ResyncMFADevice",
-        "sts:GetSessionToken"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" }
-      }
+      "Sid": "ReadApprovedReports",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::finance-training/approved/*"
     }
   ]
 }
 ```
 
-Étapes pour appliquer la refonte du scénario:
-
-1. Créez la MFA pour l'utilisateur root dans chaque compte, supprimez les clés d'accès root et stockez les identifiants dans un coffre-fort avec deux dépositaires nommés.
-2. Remplacez les utilisateurs IAM par un accès fédéré (leçons suivantes). Lorsqu'un outil hérité nécessite toujours un utilisateur IAM, attribuez-lui une politique étroite et faites pivoter ses clés.
-3. Placez les utilisateurs dans des groupes par fonction et attachez des politiques gérées par le client à ces groupes.
-4. Ajoutez la politique d'application de la MFA ci-dessus à chaque groupe d'utilisateurs humains.
-5. Créez une politique de limite de permissions répertoriant les services que les développeurs peuvent utiliser. Permettez au groupe `Developers` de créer des rôles uniquement avec cette limite attachée.
-6. Activez IAM Access Analyzer. Examinez chaque mois ses résultats concernant l'accès externe et les permissions inutilisées.
-
-Vous pouvez tester une politique avant de l'appliquer à l'aide du simulateur de politiques IAM ou via la CLI:
+L'[exemple de validation de politique AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli_accessanalyzer_code_examples.html) utilise la commande `validate-policy` d'IAM Access Analyzer. Cette variante sélectionne explicitement `IDENTITY_POLICY` car l'exemple vise les permissions d'un rôle. Exécutez-la avec une identité AWS CLI v2 autorisée dans un environnement sandbox. La commande analyse le document local sans l'attacher ni accorder de permission.
 
 ```bash
-aws iam simulate-principal-policy \
-  --policy-source-arn arn:aws:iam::111122223333:user/dev1 \
-  --action-names s3:GetObject \
-  --resource-arns arn:aws:s3:::reports-bucket/q3.csv
+aws accessanalyzer validate-policy --region eu-west-1 \
+  --policy-type IDENTITY_POLICY --policy-document file://reports-read.json
 ```
 
-## Pièges courants
+Examinez les résultats de validation et comparez l'action autorisée et l'ARN au ticket de la tâche. La validation vérifie le document par rapport à la grammaire et aux bonnes pratiques des politiques IAM. Vérifiez l'accès réel séparément car le résultat ne représente pas toutes les politiques et conditions d'accès dans un compte déployé. Dans un sandbox contenant des rapports synthétiques, assumez le rôle de formation et lisez un objet connu dans `approved/`. Essayez un objet connu dans un autre préfixe de test et vérifiez que l'accès est refusé. Vérifiez également qu'une opération d'écriture reste hors des actions autorisées. Si la lecture approuvée échoue, examinez le principal exact et le contexte de la requête, les permissions du rôle et les contrôles sur le compartiment. Consignez les résultats observés sans exposer le contenu des rapports.
 
-- **Utiliser l'utilisateur root pour les tâches de routine.** Créez un rôle administrateur ou un ensemble de permissions Identity Center et conservez l'utilisateur root pour les rares tâches qui l'exigent.
-- **Croire qu'une limite ou une SCP accorde des accès.** Elles servent uniquement de plafond. Une identité a toujours besoin d'une autorisation dans ses propres politiques.
-- **Oublier qu'un refus explicite l'emporte sur l'autorisation.** Un refus large dans une SCP ou une limite ne peut pas être supplanté par une autorisation étroite ailleurs.
-- **Intégrer des clés d'accès dans le code ou les AMI.** Utilisez des rôles pour les charges de travail. Les clés fuient par le biais des dépôts, des journaux et des images.
-- **Actions et ressources génériques (wildcards).** `"Action": "*", "Resource": "*"` est l'exact opposé du moindre privilège. Utilisez des actions, des ARN et des conditions spécifiques.
-- **Ne jamais examiner les données de dernière utilisation.** Les utilisateurs et les clés inutilisés constituent un accès libre pour un attaquant. Supprimez-les.
+Gardez les preuves de permissions de la tâche à jour. Le responsable du rôle révise la liste des actions approuvées et retire les privilèges lorsque la tâche évolue. Les constats d'IAM Access Analyzer, l'activité CloudTrail et les données de dernier accès peuvent guider la revue. Certaines opérations sont peu fréquentes, comme la récupération périodique. Vérifiez ces cas d'usage avec l'équipe responsable avant de décider si une permission apparemment inutilisée peut être retirée sans risque. Une revue distingue l'accès requis pour les opérations courantes de l'accès d'urgence régi par un flux distinct.
 
-## Points clés de l'examen
+:::exam-lens Associez le type de politique à la décision d'accès
+Identifiez l'acteur et la requête exacte. Une politique de confiance contrôle qui peut assumer un rôle. Les politiques d'identité ou de ressource fournissent les permissions, et les limites et contrôles d'organisation restreignent le périmètre le cas échéant. Une conception vérifiée à moindre privilège comprend un accès attendu réussi et la preuve que les actions hors périmètre sont refusées.
+:::
 
-- Choisissez l'identité adaptée à un utilisateur humain, à une charge de travail et à un outil hérité, et justifiez l'évitement des clés à long terme.
-- Appliquez la MFA et le durcissement de l'utilisateur root comme première réponse aux questions de protection des comptes.
-- Décidez entre politiques basées sur l'identité et politiques basées sur les ressources, et utilisez des limites pour déléguer la création de rôles en toute sécurité.
-- Parcourez la logique d'évaluation: refus implicite, refus explicite, intersection avec les limites et les SCP.
-- Choisissez les outils de moindre privilège: IAM Access Analyzer, informations de dernière utilisation, simulateur de politiques.
+## Retestez lorsque la charge de travail ou le chemin change
 
-## Résumé
+Exécutez la vérification de politique avec le même rôle que celui qu'utilisera la charge de travail. Un développeur lançant une commande avec un profil administratif exerce un ensemble différent de permissions et ne peut pas vérifier le déploiement. Placez deux objets dans le même compartiment de formation. Mettez-en un dans le préfixe approuvé et l'autre à côté. La lecture autorisée doit renvoyer l'objet approuvé. La lecture adjacente doit renvoyer une erreur d'autorisation. Consignez l'ARN du rôle, le compartiment et la clé d'objet pour chaque test. Gardez le contenu des objets hors du ticket.
 
-- L'utilisateur root est réservé aux tâches d'urgence, protégé par la MFA et sans aucune clé d'accès.
-- Les utilisateurs humains utilisent la fédération et les rôles. Les charges de travail utilisent des rôles. Les utilisateurs IAM avec clés constituent l'exception.
-- Les politiques basées sur l'identité accordent des droits, les politiques basées sur les ressources accordent des droits inter-comptes, les limites et les SCP ne font que plafonner.
-- Un refus explicite l'emporte toujours. Le comportement par défaut est un refus implicite.
-- Des conditions telles que la MFA, l'IP source et l'ID d'organisation rendent les permissions précises.
-- Utilisez Access Analyzer et les données de dernière utilisation pour maintenir les permissions au minimum.
+Le responsable du changement peut ensuite examiner un suivi courant. La charge de travail doit trouver des rapports à l'aide d'un préfixe de date. Ajouter `s3:ListBucket` sur le compartiment approuvé est un changement distinct de l'ajout de `s3:GetObject` sur un ARN d'objet. Évaluez le filtre de préfixe prévu et incluez une tentative de listage sur un préfixe voisin lors du test suivant. Conservez les permissions du chemin de lecture précédemment déployé pendant tout le test.

@@ -1,95 +1,98 @@
 ---
 id: saa-l-2.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: es
 title: "Capa de datos resiliente: RDS Multi-AZ, Aurora, DynamoDB, durabilidad de S3 y RDS Proxy"
-summary: "Elija las opciones de base de datos y almacenamiento que mantienen los datos disponibles y duraderos ante fallos, y use proxies para proteger la base de datos durante la conmutación."
+summary: "Elija opciones de protección de datos y conmutación por error, y verifique que la aplicación pueda reconectarse y proteger los pedidos confirmados."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    title: "Configuring and managing a Multi-AZ deployment for Amazon RDS"
+    checked: 2026-12-23
+    expect: ["multi-az", "standby"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
+    title: "High availability for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["six storage nodes", "replica"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html
+    title: "Amazon Aurora endpoint connections"
+    checked: 2026-12-23
+    expect: ["reader endpoint", "describe-db-clusters"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
+    title: "Using Amazon Aurora Global Database"
+    checked: 2026-12-23
+    expect: ["global database", "switchover"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
+    title: "DynamoDB global tables"
+    checked: 2026-12-23
+    expect: ["multi-region eventual consistency", "multi-region strong consistency"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
+    title: "Enable point-in-time recovery in DynamoDB"
+    checked: 2026-12-23
+    expect: ["recoveryperiodindays", "35 days"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["rds proxy", "pinning"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
+    title: "Data protection in Amazon S3"
+    checked: 2026-12-23
+    expect: ["99.999999999%", "availability"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Los pedidos quedaron fuera de línea tras el reinicio de la base de datos
+Un minorista tiene una capa web sin estado y una única base de datos RDS for MySQL. Durante el mantenimiento, la base de datos se reinicia. Los servidores web abren conexiones a la vez y el pago permanece no disponible durante 20 minutos. El equipo debe acortar la recuperación ante un fallo de la instancia de base de datos preservando los pedidos confirmados. También debe demostrar que una restauración posterior puede recuperarse de una actualización masiva errónea.
+:::
 
-Una plataforma de comercio electrónico tiene una capa de aplicación sin estado que escala bien, pero la base de datos de pedidos es una única instancia de RDS MySQL. Durante un mantenimiento, la base de datos se reinició y la aplicación abrió miles de conexiones nuevas, lo que la mantuvo caída durante 20 minutos. El historial de pedidos está en S3 y una tabla de sesiones en DynamoDB. El equipo quiere una conmutación por error en un minuto aproximadamente, sin acción manual, y sin perder pedidos confirmados.
+## Asigne un requisito de recuperación a cada almacén de datos
 
-## Lo que necesita saber
-### Durabilidad frente a disponibilidad
+Una fila de pedido representa una transacción que debe sobrevivir a un host de base de datos fallido. Una sesión puede tener un requisito de recuperación distinto si el cliente puede volver a iniciar sesión. Un objeto de factura necesita retención duradera y una forma de recuperar una versión anterior si un operador lo sobrescribe. Comience con una expectativa separada de pérdida y recuperación para cada elemento. Esto permite comparar una política de almacenamiento con el comportamiento real esperado por el negocio.
 
-La **durabilidad** es la probabilidad de que los datos almacenados sobrevivan. La **disponibilidad** indica si puede acceder a ellos en este momento. Amazon S3 está diseñado para una durabilidad de 99,999999999 por ciento (11 nueves), almacenando los datos de forma redundante en varios dispositivos y en al menos tres AZ para la mayoría de las clases de almacenamiento (S3 One Zone-IA usa una sola AZ). Los diseños de disponibilidad son distintos según la clase. Los volúmenes EBS se replican dentro de su AZ, así que un fallo de la AZ puede dejar un volumen inaccesible. Use instantáneas (almacenadas en S3) y diseños multi-AZ para la resiliencia.
+La durabilidad se refiere a si los bytes almacenados sobreviven. La disponibilidad se refiere a si una solicitud de esos bytes tiene éxito cuando se realiza. Amazon S3 Standard está diseñado para un 99.999999999 por ciento de durabilidad y un 99.99 por ciento de disponibilidad al año. S3 Standard puede soportar la pérdida de toda una AZ. S3 One Zone-IA almacena datos de forma redundante en una sola AZ y encaja en datos que el equipo puede recrear si esa AZ se pierde. Para el historial de facturas del minorista, elija una clase que cumpla el requisito de AZ y habilite S3 Versioning si el equipo necesita versiones anteriores tras una sobrescritura. Pruebe cómo un operador localiza y restaura una versión previa. Los controles de retención y eliminación son decisiones separadas según lo que deba conservar el archivo de facturas.
 
-### RDS Multi-AZ
+Una instancia EC2 con un volumen EBS de una sola AZ sigue sujeta al límite de AZ de ese volumen. Un snapshot aporta un punto de recuperación para crear otro volumen. Montar un volumen desde un snapshot no reproduce pedidos creados después de ese punto. Los volúmenes Multi-AZ compatibles de tipo gp3 e io2 pueden replicar de forma síncrona hacia una AZ en espera. La [guía de volúmenes EBS Multi-AZ](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html) explica cómo conmutar el volumen, montarlo en una instancia en espera y reiniciar la aplicación. La réplica en espera no puede usarse para lecturas ni escrituras hasta la conmutación por error. Si varias instancias necesitan archivos compartidos activos entre AZ, evalúe un sistema de archivos Regional Amazon EFS o una implementación Multi-AZ adecuada de Amazon FSx para el protocolo que admite la aplicación.
 
-En un **despliegue de instancia Multi-AZ** de RDS, una instancia principal tiene un nodo en espera **síncrono** en otra AZ. Las escrituras se confirman en ambos, no hay retraso de replicación, y la conmutación por error ocurre automáticamente ante un fallo de la instancia, de la AZ, un parcheo del sistema operativo o un problema de almacenamiento. El endpoint DNS cambia al nodo en espera, normalmente en un par de minutos. En este modo, el nodo en espera no atiende lecturas, existe para la disponibilidad. Existe también un despliegue de **clúster Multi-AZ** (para MySQL y PostgreSQL) con un escritor y dos nodos en espera legibles en distintas AZ, que ofrece una conmutación más rápida y escalado de lecturas. Las copias de seguridad y la restauración a un punto en el tiempo protegen frente a errores lógicos, algo que Multi-AZ no hace.
+## Seleccione la disposición de la base de datos y el endpoint
 
-### Amazon Aurora
+Una implementación de instancia de base de datos RDS Multi-AZ tiene una copia en espera síncrona en una AZ distinta. RDS puede conmutar por error a esa copia. Las lecturas de aplicación usan la base de datos principal porque la copia en espera existe para conmutación. Si el requisito incluye atender lecturas desde instancias en espera, un clúster de base de datos RDS Multi-AZ para motores compatibles ofrece un escritor y dos réplicas en espera legibles en tres AZ. Compruebe el motor, la versión y la Región antes de elegir esa opción. Una réplica de lectura asíncrona es otra forma de descargar lecturas, con su propio retraso de replicación y comportamiento de promoción.
 
-Aurora almacena los datos en un volumen compartido del clúster, replicado seis veces en tres AZ y con autorreparación. Las instancias (un escritor y hasta muchas réplicas de Aurora) se conectan al volumen. Si falla el escritor, se promueve una réplica de Aurora, normalmente en menos de un minuto, y si no hay réplicas, Aurora crea una instancia nueva, lo que tarda más. Las aplicaciones usan el **endpoint del clúster** para las escrituras y el **endpoint de lectura** para las lecturas repartidas. **Aurora Global Database** replica a hasta varias Regiones secundarias con un retraso habitual de menos de un segundo, admite conmutación entre Regiones y lecturas locales en cada Región. **Aurora Serverless v2** escala la capacidad en pasos finos para cargas variables. **Backtrack** (para Aurora MySQL) rebobina una base de datos en su sitio sin restaurar desde una copia de seguridad.
+Aurora replica el volumen del clúster entre nodos de almacenamiento en múltiples AZ aunque el clúster tenga una sola instancia de base de datos. Para la conmutación de cómputo, coloque una Aurora Replica en una AZ distinta de la del escritor. Aurora puede promover una réplica existente. Sin ella puede tener que crear una instancia de reemplazo, lo que tarda más. Use el endpoint de clúster para escrituras de pedidos. Se conecta al escritor actual y permite a las aplicaciones reconectarse con el mismo endpoint tras una promoción. Use el endpoint de lector para informes que toleren retraso de replicación. Balancea conexiones hacia réplicas, de modo que un cliente con una conexión persistente no debe esperar que cada consulta salte a una réplica diferente.
 
-### Amazon DynamoDB
+Aurora Global Database añade Regiones secundarias para lecturas y recuperación ante desastres. La replicación desde la Región principal es asíncrona. Un cambio planificado (switchover) y una conmutación por error no planificada son operaciones distintas. En un ejercicio de interrupción, determine la última transacción recuperada y el tiempo para reanudar escrituras en la Región seleccionada. Un diseño de almacenamiento que aporta alta disponibilidad dentro de la Región principal tiene un límite de fallo distinto al de este diseño entre Regiones.
 
-DynamoDB replica los datos automáticamente en tres AZ dentro de una Región y ofrece un SLA de alta disponibilidad. **La recuperación a un punto en el tiempo** restaura una tabla a cualquier segundo de los últimos 35 días. Las **copias de seguridad bajo demanda** conservan copias completas. Las **tablas globales** replican entre Regiones con escrituras multiactivas (gana la última escritura), lo que da acceso local de baja latencia y resiliencia regional con un RPO de alrededor de un segundo. Los **Streams** capturan los cambios de los elementos. Para la caché, DAX se coloca delante.
+## Inspeccione la configuración de conexión antes de probar la conmutación
 
-### RDS Proxy y gestión de conexiones
-
-Una base de datos tiene un número finito de conexiones, y cada conexión usa memoria. Cuando muchas instancias de aplicación o funciones Lambda abren conexiones a la vez, la base de datos puede quedarse sin ellas. **RDS Proxy** es un agrupador de conexiones gestionado entre la aplicación y RDS o Aurora. Mantiene un grupo de conexiones establecidas y multiplexa las sesiones de la aplicación sobre ellas. Durante una conmutación, el proxy mantiene abiertas las conexiones de la aplicación y se reconecta al nuevo principal, lo que reduce el tiempo de conmutación y evita la avalancha de conexiones. Se integra con Secrets Manager y con la autenticación de IAM, y puede exigir TLS. Se coloca en la misma VPC y las aplicaciones se conectan al endpoint del proxy. Úselo para Lambda y para aplicaciones con muchas conexiones de corta duración.
-
-### Resiliencia del almacenamiento y de los archivos
-
-- **EFS** almacena los datos en varias AZ de una Región (o en una sola AZ con las clases One Zone), y puede replicarse a otra Región.
-- **FSx** ofrece sistemas de archivos Multi-AZ para Windows File Server, ONTAP y OpenZFS.
-- Las **instantáneas de EBS** pueden copiarse entre Regiones. Multi-Attach (volúmenes io1 e io2) permite que unas pocas instancias Nitro de la misma AZ compartan un volumen para aplicaciones en clúster.
-- **S3**: el versionado, la replicación (CRR y SRR) y Object Lock añaden protección frente al borrado, y las clases de almacenamiento multi-AZ dan resiliencia ante la pérdida de una AZ.
-
-### Cómo elegir
-
-| Requisito | Opción |
-|---|---|
-| Relacional, conmutación automática entre AZ, mismo motor | RDS Multi-AZ |
-| Conmutación más rápida, mayor escalado de lecturas, nativo de la nube | Aurora con réplicas |
-| DR relacional entre Regiones con RPO bajo | Aurora Global Database o réplica de lectura entre Regiones |
-| Clave-valor, activo-activo multirregión | Tablas globales de DynamoDB |
-| Muchas conexiones de corta duración o Lambda | RDS Proxy |
-| Sistema de archivos compartido entre AZ | EFS o FSx Multi-AZ |
-
-## Cómo funciona en la práctica
-
-Corrección de la base de datos del comercio electrónico:
-
-1. Convierte la instancia MySQL en Aurora MySQL con un escritor en la AZ a y un lector en la AZ b (usa una restauración de instantánea o una réplica de lectura de Aurora de la instancia de RDS y promociónela).
-2. Cree un RDS Proxy para el clúster con las credenciales en Secrets Manager. La aplicación se conecta al endpoint del proxy con TLS.
-3. Dirige los informes de solo lectura al endpoint de lectura.
-4. Active una retención de copias puntuales de 14 días y copie las instantáneas a otra Región con AWS Backup.
-5. Active la recuperación a un punto en el tiempo de DynamoDB en la tabla de sesiones, y conviértala en tabla global si las sesiones deben sobrevivir a la pérdida de una Región.
-6. Pruebe la conmutación desde la consola o la CLI en una ventana de poca actividad, y mida el tiempo de recuperación:
+La [guía de endpoints de Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html#Aurora.Endpoints.Viewing) muestra cómo recuperar atributos de endpoint usando `describe-db-clusters`. Esta versión de solo lectura limita la inspección a un clúster de entorno aislado y selecciona sus endpoints y miembros. Sustituya `orders-training` y la Región por los valores de su entorno aislado.
 
 ```bash
-aws rds failover-db-cluster --db-cluster-identifier orders-cluster
-aws dynamodb update-continuous-backups --table-name sessions \
-  --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier orders-training \
+  --query 'DBClusters[0].{Endpoint:Endpoint,ReaderEndpoint:ReaderEndpoint,Members:DBClusterMembers[].{Instance:DBInstanceIdentifier,Writer:IsClusterWriter}}' \
+  --output json
 ```
 
-La aplicación debe reconectarse con reintentos y retroceso exponencial, de modo que una conmutación sea una breve pausa en lugar de una caída.
+Registre el miembro marcado como escritor y los endpoints antes del ejercicio. Tras una conmutación por error aprobada en el entorno aislado, inspeccione la salida de nuevo. Compruebe que el miembro seleccionado tenga ahora el rol de escritor y que la configuración de conexión de la aplicación siga usando el endpoint de clúster o su proxy previsto. Registre qué instancia y AZ alojaron cada miembro. La lista de miembros por sí sola no demuestra que las instancias estuvieran en AZ separadas ni que el pago de cara al cliente se haya recuperado.
 
-## Errores comunes
+RDS Proxy agrupa y reutiliza conexiones de base de datos. Esto puede evitar que una ráfaga de conexiones efímeras agote la base de datos y reducir la interrupción cuando las conexiones deban moverse a un nuevo escritor. Algunos comportamientos de aplicación fijan (pinning) una sesión de cliente a una conexión. Mida el recuento de conexiones y el pinning con el controlador y patrón de consultas reales antes de suponer que toda solicitud puede compartir un pool pequeño. Una transacción interrumpida aún puede devolver un error. Cuando su resultado sea incierto, consulte el ID estable de envío del cliente antes de reintentar. Mantenga una restricción en la base de datos para impedir dos pedidos con el mismo ID de envío.
 
-- **Tratar el nodo en espera de Multi-AZ como una réplica de lectura.** En el modo de instancia no atiende lecturas.
-- **Esperar que Multi-AZ cubra los borrados accidentales.** Use copias de seguridad, recuperación a un punto en el tiempo e instantáneas.
-- **Escribir los endpoints de instancia en el código.** Usa los endpoints del clúster, de lectura y del proxy para que la conmutación sea transparente.
-- **Dejar que Lambda se conecte directamente a una base de datos pequeña.** Usa RDS Proxy.
-- **Confundir durabilidad con disponibilidad.** Once nueves de durabilidad no significan que los datos sean accesibles durante una caída.
-- **Ignorar el retraso de replicación en diseños entre Regiones.** Determina el RPO real.
+Considere un pago que registra el pedido y luego pierde la conexión antes de recibir la confirmación del commit. Si el reintento usa el mismo ID de envío, el servicio puede comprobar si el pedido existe y devolver ese resultado al comprador. Si la réplica de informes va atrasada, una consulta allí puede omitir el pedido recién confirmado. Use el endpoint de escritor para comprobar el resultado. Instrumente por separado los errores de adquisición de conexión y ejecución de transacción para ver si el retraso se debe al pool, a una promoción o a una consulta pesada.
 
-## Enfoque del examen
+## Separe conmutación por error, replicación y recuperación a un punto en el tiempo
 
-- Elija RDS Multi-AZ, Aurora y las tablas globales de DynamoDB según los requisitos de disponibilidad y RPO.
-- Distingue Multi-AZ (disponibilidad) de las réplicas de lectura (rendimiento).
-- Use RDS Proxy para gestionar avalanchas de conexiones y reducir el impacto de la conmutación.
-- Conoce el diseño de durabilidad de S3 y cuándo hacen falta la replicación o el versionado.
-- Reconoce las ventanas de recuperación a un punto en el tiempo y las funciones de copia de seguridad.
+Para sesiones de DynamoDB que requieran acceso en varias Regiones, decida el modo de coherencia de las tablas globales al crearlas. La coherencia eventual multirregión (MREC) replica de forma asíncrona y resuelve cambios simultáneos con comportamiento de última escritura gana. La coherencia fuerte multirregión (MRSC) es una opción distinta con requisitos sobre la disposición de réplicas y Regiones. Verifique las Regiones compatibles y asegúrese de que las operaciones y el presupuesto de latencia se ajusten al modo elegido. Una tabla de sesiones de una sola Región aún puede usar la recuperación a un punto en el tiempo (PITR) de DynamoDB. Configure una ventana de recuperación de 1 a 35 días. Al restaurar a una nueva tabla, pruebe cómo llegará la aplicación a la nueva tabla y confirme sus ajustes antes de atender solicitudes.
 
-## Resumen
+Una actualización SQL errónea puede reflejarse en las copias redundantes casi al instante. Ensaye restaurar a un punto conocido previo a una actualización de formación intencionalmente errónea en una base aislada. Compare una muestra de ID de pedido y totales con los valores esperados. En el ejercicio separado de conmutación por error, capture la hora del último pedido confirmado, la primera reconexión, la primera escritura exitosa posterior al fallo y el número de envíos duplicados. Esto produce evidencia separada para la recuperación de infraestructura, de datos y de la experiencia del cliente.
 
-- RDS Multi-AZ ofrece un nodo en espera síncrono y conmutación automática. En modo instancia no atiende lecturas.
-- Aurora usa un volumen compartido de seis copias, promoción rápida de réplicas y Global Database para la DR regional.
-- DynamoDB es multi-AZ por defecto, con recuperación a un punto en el tiempo de 35 días y tablas globales multiactivas.
-- RDS Proxy agrupa conexiones y suaviza las conmutaciones.
-- La durabilidad de S3 es de once nueves. El versionado y la replicación protegen frente a la pérdida lógica.
-- Use endpoints que sigan a la conmutación, y reintente con retroceso.
+:::exam-lens Elija el mecanismo para el fallo descrito
+Use una implementación en espera para conmutación automática, una réplica legible o endpoint de lector para tráfico de lectura y un punto de recuperación para pérdida lógica de datos. Añada RDS Proxy cuando la presión de conexiones sea parte del fallo. Pregunte si la resiliencia deseada debe abarcar AZ o Regiones enteras antes de elegir el modo de base de datos.
+:::

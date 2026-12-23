@@ -1,115 +1,101 @@
 ---
 id: saa-l-2.1e
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: pt-br
-title: "Arquitetura em várias camadas, cache, aceleração na borda e réplicas de leitura"
-summary: "Projete arquiteturas em várias camadas e aplique cache, entrega de conteúdo, réplicas de leitura e o tipo de armazenamento certo para cada camada."
+title: "Projeto multicamadas, cache, aceleração na borda e réplicas de leitura"
+summary: "Escolha um caminho de leitura na borda, na aplicação ou no banco de dados com base em latência, atualidade e risco de compartilhar a resposta errada."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+    title: "Understand the CloudFront cache key"
+    checked: 2026-12-23
+    expect: ["cache key", "query strings"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html
+    title: "Use managed CloudFront cache policies"
+    checked: 2026-12-23
+    expect: ["cachingdisabled", "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html
+    title: "How CloudFront origin request policies and cache policies work together"
+    checked: 2026-12-23
+    expect: ["origin request policy", "cache key"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-cache-policy.html
+    title: "AWS CLI reference: cloudfront get-cache-policy"
+    checked: 2026-12-23
+    expect: ["cachepolicyconfig", "minTTL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    title: "Caching strategies for Memcached"
+    checked: 2026-12-23
+    expect: ["lazy loading", "write-through"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with Amazon RDS DB instance read replicas"
+    checked: 2026-12-23
+    expect: ["asynchronous", "read replica"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Um lançamento de produto sobrecarrega o caminho de leitura da loja
+Um varejista serve fotos de produtos, estimativas de estoque e uma página de pedidos autenticada por meio de uma única camada de aplicação. Um lançamento internacional aumenta a latência e esgota o pool de conexões do banco de dados. O ticket de mudança pede leituras mais rápidas do catálogo público preservando o estoque mais recente no checkout e mantendo cada página de pedido restrita ao seu cliente.
+:::
 
-Um site de notícias atende milhões de leitores. A página inicial é montada a cada requisição a partir de um banco relacional que roda com 90% de CPU. As imagens ficam no disco local dos servidores web, então um servidor novo precisa copiá-las antes de poder atender. Leitores na Ásia reclamam de páginas lentas, enquanto os servidores estão na Irlanda. Você deve aplicar cache em várias camadas, levar o conteúdo estático para o armazenamento certo e tirar a carga de leitura do banco de dados.
+## Escolha onde solicitações repetidas podem compartilhar trabalho
 
-## O que você precisa saber
+Um cache na borda pode retornar um objeto perto do usuário sem ir à origem. Coloque imagens públicas versionadas do catálogo em um comportamento do CloudFront com política de cache e origem adequadas. Um cache de aplicação, como o Amazon ElastiCache, pode reutilizar um resultado de banco de dados ou cálculo caro em solicitações repetidas do backend. Uma réplica de leitura de instância de banco RDS pode executar consultas sobre uma cópia do banco. Esses mecanismos retiram trabalhos diferentes da origem. Pergunte se você precisa reutilizar a resposta HTTP pública, o objeto calculado ou a consulta completa.
 
-### Arquitetura em várias camadas
-
-Um projeto em várias camadas separa as responsabilidades em níveis: apresentação (web), aplicação (regras de negócio) e dados. Cada camada pode escalar, ser protegida e ser alterada separadamente. Um mapeamento típico na AWS: CloudFront e ALB na borda e na entrada, EC2, contêineres ou Lambda na camada de aplicação, e RDS, Aurora ou DynamoDB na camada de dados, com caches entre elas. Coloque cada camada nas próprias sub-redes e permita que só a camada acima se conecte a ela, usando referências a grupos de segurança.
-
-### Estratégias de cache
-
-O cache armazena uma cópia dos dados mais perto do consumidor ou em um meio mais rápido. O cache pode ficar em várias camadas:
-
-| Camada | Serviço | O que armazena em cache |
+| Solicitação | Caminho de leitura | Decisão de atualidade ou compartilhamento |
 |---|---|---|
-| Navegador e borda | CloudFront | Conteúdo web estático e dinâmico em pontos de presença do mundo todo |
-| API | Cache do API Gateway | Respostas de métodos de API REST, com um TTL |
-| Aplicação | ElastiCache for Redis OSS ou Valkey, ElastiCache for Memcached | Resultados de consultas, dados de sessão, fragmentos calculados |
-| DynamoDB | DynamoDB Accelerator (DAX) | Leituras em microssegundos para o DynamoDB, sem mudar o modelo de dados |
-| Banco de dados | Réplicas de leitura, réplicas do Aurora | Não é um cache, mas tira carga de leitura do banco |
+| Imagem de catálogo com versão no caminho | CloudFront com origem S3 | Clientes podem compartilhar exatamente os mesmos bytes até nova versão |
+| Detalhes públicos de produto tolerantes a leve atraso | Cache de aplicação no ElastiCache | Invalide ou deixe o TTL configurado expirar após mudança no catálogo |
+| Relatório interno que varre muitos pedidos | Réplica de leitura do RDS | Registre o horário do relatório e confirme que o atraso da réplica é aceitável |
+| Confirmar estoque e criar um pedido | Armazenamento transacional principal | Use o estoque atual e registre a reserva de forma atômica |
+| Ver o pedido do cliente conectado | Solicitação autenticada à aplicação | Mantenha autorização na aplicação e use comportamento com cache desativado |
 
-Estratégias que você precisa conhecer:
+Camadas independentes podem escalar separadamente. Uma pequena frota de processos atende menos solicitações após o CloudFront armazenar imagens em cache. Um relatório interno roda em uma réplica sem disputar capacidade de consulta com o gravador. A reserva de estoque continua indo pelo caminho transacional. Uma leitura em cache é uma base ruim para vender um item se o valor puder seguir disponível após a última unidade ser reservada.
 
-- **Carregamento tardio (lazy loading, cache-aside)**: a aplicação consulta o cache e, em caso de falta (miss), lê o banco e preenche o cache. Só os dados solicitados entram no cache, mas uma falta custa três viagens e os dados podem ficar desatualizados.
-- **Escrita direta (write-through)**: toda escrita vai para o cache e para o banco, então o cache fica atualizado, mas guarda dados que talvez nunca sejam lidos.
-- **TTL (time to live)**: expira as entradas para limitar o tempo de desatualização.
+## Projete juntas a chave de cache do CloudFront e a solicitação à origem
 
-O ElastiCache oferece Redis OSS/Valkey (tipos de dados ricos, persistência, replicação, failover Multi-AZ, pub/sub) e Memcached (simples, multithread, sem replicação). Escolha mecanismos compatíveis com Redis para a maioria dos projetos e Memcached para caches simples com particionamento horizontal.
+Uma política de cache do CloudFront define quais valores da solicitação entram na chave de cache e o tempo de vida permitido do objeto. Uma política de solicitação à origem pode encaminhar valores adicionais à origem sem usá-los para distinguir respostas em cache. Se um parâmetro de país altera a resposta do catálogo, inclua-o na chave de cache ou use caminhos separados. Se um parâmetro de campanha de marketing não altera a página, excluí-lo evita armazenar várias cópias idênticas. Verifique strings de consulta, cabeçalhos e cookies frente à resposta real da origem.
 
-### Aceleração na borda com CloudFront
+Para o status do pedido autenticado, use um comportamento com cache desativado e configure o encaminhamento de autenticação necessário para a origem. Desativar o cache não configura o encaminhamento sozinho. Verifique a política de solicitação à origem e confirme que a aplicação recebe as informações necessárias. Confira também a correspondência de caminhos para que a rota protegida use o comportamento previsto. Se a origem servir uma resposta privada, nenhum outro cache compartilhado pode reutilizá-la entre usuários. Um TTL mínimo positivo pode fazer o CloudFront armazenar objetos mesmo quando a origem pede para não armazenar em cache.
 
-O Amazon CloudFront é uma rede de entrega de conteúdo. As requisições são roteadas para o ponto de presença mais próximo. Ele armazena o conteúdo em cache pela chave de cache, controlada por políticas de cache, TTLs e invalidações. Suporta HTTPS, WAF, URLs assinadas, Lambda@Edge e CloudFront Functions para lógica leve de requisição, e failover de origem entre duas origens. Ele também acelera conteúdo dinâmico, porque as conexões com a origem trafegam pela rede da AWS. O AWS Global Accelerator (tratado nas lições de rede) é a alternativa para necessidades que não são HTTP ou que exigem IP estático.
-
-### Réplicas de leitura
-
-Uma **réplica de leitura** é uma cópia de um banco de dados que atende o tráfego de leitura. O RDS suporta réplicas de leitura para MySQL, MariaDB, PostgreSQL, Oracle e SQL Server, incluindo réplicas entre Regiões. A replicação é assíncrona, então as réplicas podem ficar atrasadas, e a aplicação precisa tolerar leituras um pouco desatualizadas. Réplicas de leitura escalam leituras, não escritas, e podem ser promovidas a bancos independentes (um possível passo de recuperação de desastres). O Aurora tem as Aurora Replicas, que compartilham o mesmo volume de armazenamento, o que dá menor atraso de replicação, e funcionam como alvos de failover. A aplicação precisa de endpoints separados: o endpoint de escrita para as escritas e um endpoint de leitura que distribui as leituras. Um **standby Multi-AZ** é diferente: ele serve à disponibilidade e não atende leituras em uma implantação padrão de instância RDS Multi-AZ.
-
-### Tipos de armazenamento e características
-
-| Tipo | Serviço | Acesso | Uso típico |
-|---|---|---|---|
-| Objeto | Amazon S3 | API HTTP, escala ilimitada, por objeto | Imagens, mídia, backups, data lakes, sites estáticos |
-| Bloco | Amazon EBS, instance store | Conectado a uma instância (EBS Multi-Attach em casos limitados) | Volumes de inicialização, bancos de dados, E/S aleatória de baixa latência |
-| Arquivo | Amazon EFS, Amazon FSx | Compartilhado por muitos clientes via NFS ou SMB | Conteúdo compartilhado, diretórios pessoais, aplicações migradas sem refatoração |
-
-Mover as imagens dos usuários dos discos das instâncias para o S3 (e entregá-las pelo CloudFront) tira o estado da camada web e permite escalar sem custo de gestão.
-
-### Serviços específicos para a finalidade
-
-Escolha o serviço de dados que corresponde ao padrão de acesso: DynamoDB para chave-valor em escala, ElastiCache para memória, OpenSearch Service para busca, Redshift para análise, Neptune para grafos, Timestream para séries temporais. Evite forçar tudo para dentro de um único banco relacional.
-
-## Como funciona na prática
-
-Melhorando o site de notícias:
-
-1. Coloque o CloudFront na frente do ALB com uma política de cache que armazene a página inicial por 60 segundos e as imagens por um dia. Origens: S3 para as imagens (com OAC) e ALB para as páginas.
-2. Mova as imagens para o S3 e atualize a aplicação para gravar lá. Remova a dependência do disco local.
-3. Adicione um cluster ElastiCache for Redis. A aplicação armazena em cache o resultado da consulta da página inicial com TTL de 30 segundos, usando carregamento tardio.
-4. Adicione duas réplicas de leitura do RDS em AZs diferentes. Envie as consultas de relatório e de busca para os endpoints das réplicas.
-5. Guarde as sessões no ElastiCache, para que qualquer servidor web atenda qualquer leitor.
-6. Monitore o `CacheHitRate` no CloudFront, `CacheHits` e `Evictions` no ElastiCache, e `ReplicaLag` no RDS.
-
-Um trecho de carregamento tardio:
-
-```python
-def get_article(article_id):
-    key = f"article:{article_id}"
-    cached = redis.get(key)
-    if cached:
-        return json.loads(cached)
-    row = db.query_one("SELECT * FROM articles WHERE id = %s", article_id)
-    redis.setex(key, 300, json.dumps(row))
-    return row
-```
-
-Crie uma réplica de leitura pela CLI:
+A AWS documenta o ID da política gerenciada [CachingDisabled](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html#managed-cache-policy-caching-disabled). Inspecione essa política real usando o comando somente leitura [get-cache-policy](https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-cache-policy.html). Use credenciais da AWS CLI v2 com permissão de leitura. Isso recupera a definição independentemente de qual comportamento a usa.
 
 ```bash
-aws rds create-db-instance-read-replica --db-instance-identifier news-db-r1 --source-db-instance-identifier news-db
+aws cloudfront get-cache-policy --id 4135ea2d-6df8-44a3-9df3-4b5a84be39ad \
+  --query 'CachePolicy.CachePolicyConfig.{Name:Name,MinimumTTL:MinTTL,DefaultTTL:DefaultTTL,MaximumTTL:MaxTTL}' \
+  --output json
 ```
 
-## Armadilhas comuns
+Todos os três valores de TTL desta política são zero. Examine separadamente a configuração de comportamento da distribuição para confirmar o ID real da política e a origem de destino. Em um ambiente isolado, solicite um recurso versionado do catálogo várias vezes pela mesma distribuição do CloudFront e compare o status de cache na borda com a contagem de solicitações à origem. Logs ou métricas da origem oferecem uma segunda observação quando o tráfego passa por vários locais. Use dois usuários sintéticos para checar a página de pedidos: cada um deve ver apenas seus próprios registros e receber recusa ao tentar ver o pedido de outra pessoa. Não salve cabeçalhos de autenticação nem cookies em logs compartilhados.
 
-- **Usar cache sem um plano de invalidação.** Os usuários veem conteúdo desatualizado. Use TTLs e invalidações direcionadas.
-- **Usar réplicas de leitura para alta disponibilidade.** Multi-AZ serve ao failover. Réplicas servem à escala de leitura (embora possam ser promovidas).
-- **Supor que as réplicas estão sempre atualizadas.** A replicação assíncrona pode ficar atrasada.
-- **Armazenar em cache páginas personalizadas na borda por engano.** Inclua os cabeçalhos ou cookies certos na chave de cache, ou ignore o cache.
-- **Manter sessões na memória local.** Uma instância removida na redução de escala perde essas sessões.
-- **Escolher o EFS para o que o S3 faz melhor.** O armazenamento de objetos é mais barato e escala mais para conteúdo estático.
+## Limite o custo de um cache de aplicação frio
 
-## Foco do exame
+O [guia de cache do ElastiCache Memcached](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) traz um pseudocódigo de carregamento preguiçoso (lazy loading). Esta adaptação busca texto público de produto por mercado e ID. A vida útil do cache é um valor de treinamento ajustável à exigência de atualidade do catálogo público. Ela pressupõe que a aplicação já decidiu o que pode ser compartilhado publicamente.
 
-- Escolha a camada de cache: CloudFront, cache do API Gateway, ElastiCache ou DAX.
-- Diferencie carregamento tardio e escrita direta, e Redis versus Memcached.
-- Decida quando as réplicas de leitura ajudam e quando a resposta é Multi-AZ ou cache.
-- Associe os tipos de armazenamento (objeto, bloco, arquivo) às necessidades da carga de trabalho.
-- Projete arquiteturas em várias camadas em que as camadas sejam sem estado e escaláveis separadamente.
+```text
+key = "catalog:" + market + ":" + product_id
+record = cache.get(key)
+if record is missing:
+    record = catalog_database.read_public_product(market, product_id)
+    if record exists:
+        cache.set(key, record, ttl_seconds=120)
+return record
+```
 
-## Resumo
+Uma falha de cache custa tanto uma consulta ao cache quanto uma consulta ao banco de dados, podendo somar uma gravação em cache. Se produtos raramente são pedidos duas vezes dentro do TTL, há pouca reutilização. Um cache frio causa muitas falhas ao substituir um nó ou lançar nova versão de chaves. Limite leituras simultâneas ao banco e evite que todo um catálogo ativo expire exatamente ao mesmo tempo. Quando uma descrição mudar, atualize ou invalide o registro e defina o efeito de uma breve falha nessa atualização. Inclua temporizadores e taxas de falha observáveis em vez de supor que uma invalidação nunca falha.
 
-- Projetos em várias camadas separam as camadas web, de aplicação e de dados, para escalar e proteger cada uma de forma independente.
-- Armazene em cache na borda (CloudFront), na aplicação (ElastiCache), para o DynamoDB (DAX) e na API.
-- O carregamento tardio preenche o cache sob demanda. A escrita direta mantém o cache atualizado. O TTL limita a desatualização.
-- Réplicas de leitura escalam leituras de forma assíncrona. Multi-AZ oferece failover.
-- Armazenamento de objeto, de bloco e de arquivo atendem a padrões de acesso diferentes.
-- Prefira serviços de dados específicos para cada padrão de acesso.
+Teste um produto comum e outro raramente pedido. Leia ambos primeiro com o cache vazio, repita e compare as consultas ao banco. Depois altere a descrição do produto comum na origem, cheque sua vida restante no cache e inspecione a resposta após a atualização ou invalidação. Se o negócio aceita dois minutos de atraso, avalie se o TTL e o restante do caminho atendem essa janela. Verifique os dois mercados ao invalidar porque cada um pode ter chave própria.
+
+## Mantenha a atualidade visível ao descarregar consultas do banco
+
+Uma réplica de leitura RDS recebe alterações de forma assíncrona. Use-a para relatórios e outras leituras tolerantes a atraso. Um cliente que acabou de enviar um pedido pode precisar ler do gravador para ver a confirmação imediatamente, mesmo quando outras leituras vão para uma réplica. Acompanhe o atraso da réplica e a idade do registro visível ao usuário. Em um painel, exiba um carimbo de atualização e defina o atraso máximo aceito. Escolha a resposta se o atraso exceder esse limite, como adiar o relatório ou mostrar o último resultado concluído com horário.
+
+Uma mudança bem-sucedida de desempenho deve relatar latência e correção. Registre solicitações à origem, taxa de acerto do cache da aplicação, latência de gravação no banco e atraso da réplica antes e depois da implantação isolada. Depois atualize um produto e faça um pedido sintético observando catálogo público, página de pedidos e relatório. A evidência explica qual camada atendeu cada solicitação e quando a mudança ficou visível.
+
+:::exam-lens Ajuste o requisito de atualidade à camada que responde
+O CloudFront evita idas à origem para respostas HTTP reutilizáveis. O ElastiCache evita cálculos ou consultas repetidas na aplicação. Uma réplica de leitura do RDS atende leituras a partir de uma cópia replicada de forma assíncrona. Use o caminho de gravação para a decisão atual de estoque e verifique o comportamento personalizado separadamente do cache público.
+:::

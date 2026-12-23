@@ -1,120 +1,89 @@
 ---
 id: saa-l-1.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: es
 title: "Seguridad multicuenta: Organizations, SCP, Control Tower, Identity Center y federación"
-summary: "Diseñe una estrategia de seguridad para muchas cuentas de AWS con Organizations, políticas de control de servicios, Control Tower, IAM Identity Center y federación de directorios."
+summary: "Separe los controles de cuenta del acceso de los usuarios y verifique los controles heredados a lo largo de una jerarquía de AWS Organizations."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "AWS Organizations service control policies"
+    checked: 2026-12-23
+    expect: ["management account", "service control policies"]
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+    title: "AWS Organizations resource control policies"
+    checked: 2026-12-23
+    expect: ["maximum available permissions", "never grants permissions"]
+  - url: https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html
+    title: "How AWS Control Tower controls work"
+    checked: 2026-12-23
+    expect: ["detective", "proactive", "cloudformation hooks"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html
+    title: "Manage AWS accounts with IAM Identity Center permission sets"
+    checked: 2026-12-23
+    expect: ["permission set", "collection"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html
+    title: "AWS CLI reference: list-policies-for-target"
+    checked: 2026-12-23
+    expect: ["attached directly", "service_control_policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Dos cuentas de AWS adquiridas deben seguir los controles de producción
+Una empresa adquiere un servicio que usa dos cuentas de AWS. Los recursos de producción deben incorporarse al diseño existente de registro y acceso. Los desarrolladores necesitan permisos de experimentación más amplios en un entorno aislado dedicado. El auditor pregunta cómo saber si una restricción se hereda de una unidad organizativa, si los ingenieros adecuados tienen acceso a la cuenta y si un despliegue fue bloqueado o simplemente marcado.
+:::
 
-Una empresa fintech pasó de 3 a 40 cuentas de AWS en dos años. Cada cuenta tiene sus propios usuarios de IAM. Algunos equipos desactivaron CloudTrail para ahorrar, una cuenta funciona en una Región no aprobada, y el equipo de auditoría no puede obtener una lista de quién puede acceder a qué. El CISO pide una estructura en la que las cuentas nuevas lleguen con las salvaguardas ya configuradas, el personal inicie sesión una sola vez y ciertas acciones queden bloqueadas para todos, incluidos los administradores de cuenta.
+## Defina los límites y responsabilidades de las cuentas
 
-## Lo que necesita saber
-### Por qué varias cuentas
+AWS Organizations agrupa las cuentas en unidades organizativas (OU). Comience con grupos basados en requisitos compartidos, como producción y entorno aislado. Una cuenta separa la propiedad de los recursos y crea un límite para muchas cuotas de servicio y permisos. Una OU agrupa cuentas para la gestión común de políticas. Mantenga cuentas separadas para responsabilidades como el archivo de registros y la auditoría cuando la organización necesite operadores distintos y una separación más estricta. Determine dónde tienen lugar la creación de cuentas, los cambios de políticas y la administración delegada.
 
-Una cuenta de AWS es la frontera de aislamiento más fuerte para permisos, cuotas, facturación y radio de impacto. Las empresas separan las cuentas por entorno (producción, pruebas), por carga de trabajo, por equipo y por función (seguridad, registros, servicios compartidos). Un compromiso o un error en una cuenta no se extiende a otra. El coste es la sobrecarga de gestión, que AWS Organizations, Control Tower e IAM Identity Center están diseñados para reducir.
+Use AWS Control Tower cuando el equipo necesite una configuración administrada de landing zone y una inscripción repetible de cuentas. Account Factory admite el aprovisionamiento estandarizado de cuentas. Defina qué recursos base, roles autorizados y ajustes de registro deben existir antes de que un equipo reciba su cuenta. Al inscribir una cuenta existente, compare sus recursos y configuración actuales con los requisitos de la landing zone y verifique su compatibilidad. Registre la OU exacta y los controles antes de moverla. Algunas aplicaciones dependen de un permiso permitido en una OU y restringido en otra, así que pruebe primero sus rutas documentadas.
 
-### AWS Organizations
+| Pregunta | Mecanismo | Evidencia |
+|---|---|---|
+| ¿Qué puede intentar como máximo un principal cubierto en esta cuenta miembro? | Service control policy | SCP directas y heredadas y una solicitud verificada con el principal previsto |
+| ¿Qué permisos siguen siendo posibles sobre un recurso cubierto de la organización? | Resource control policy | Alcance de servicios compatibles y controles del lado del recurso |
+| ¿Qué empleados pueden iniciar una sesión de cuenta con un rol asignado? | Permission set y asignación de IAM Identity Center | Pertenencia al grupo, asignación de cuenta e inicio de sesión esperado exitoso |
+| ¿Puede un recurso compatible aprovisionado por plantilla superar una línea base antes de crearse? | Control proactivo de Control Tower | Resultado del aprovisionamiento de CloudFormation para la plantilla probada |
+| ¿Cumplen una regla los recursos ya desplegados? | Control detectivo | Un hallazgo o resultado de cumplimiento con un responsable de respuesta registrado |
 
-AWS Organizations permite crear o invitar cuentas a una **organización** con una **cuenta de administración** en la cima. Las cuentas se agrupan en **unidades organizativas (UO)**, que pueden anidarse. Asocia políticas a la raíz, a una UO o a una cuenta, y las políticas se heredan hacia abajo. Organizations también ofrece facturación consolidada: una cuenta pagadora recibe la factura combinada y los descuentos por volumen se aplican entre cuentas. Organizations admite varios tipos de política, entre ellos las políticas de control de servicios, las políticas de etiquetas, las políticas de copias de seguridad y las políticas de exclusión de servicios de IA.
+## Separe el control de la concesión real
 
-Una disposición habitual tiene UO como Security, Infrastructure, Workloads (con Prod y NonProd debajo), Sandbox y Suspended. La cuenta de administración no debe alojar cargas de trabajo. Consérvela para la facturación y la administración de la organización.
+Una SCP limita los permisos máximos posibles de los principales afectados en las cuentas miembro. No concede esos permisos. Por ejemplo, un permission set de Identity Center puede otorgar permiso para describir instancias EC2 mientras una política de OU restringe acciones fuera del diseño de despliegue aprobado. Las SCP no afectan a los usuarios ni roles de la cuenta de administración de Organizations. Use identidades de práctica cuidadosamente acotadas en una cuenta miembro para probar el control y reserve la cuenta de administración para el trabajo organizativo necesario.
 
-### Políticas de control de servicios
+Una RCP establece los permisos máximos disponibles sobre los recursos compatibles en la organización. Las RCP son un tipo de política distinto para el lado del recurso del acceso. Compruebe la lista actual de servicios compatibles antes de depender de una. Una RCP por sí sola no concede acceso a un ingeniero. Revise los cambios de autorización de recursos junto con las políticas de IAM que conceden permisos y los controles a nivel de cuenta aplicables. Una política copiada con un alcance amplio de recursos puede afectar a aplicaciones que el ticket de cambio original no enumeró. Comience en una OU de entorno aislado y pruebe la ruta aprobada de la aplicación y una solicitud rechazada.
 
-Una SCP es una salvaguarda sobre el máximo de permisos disponibles para los usuarios y roles de IAM de las cuentas miembro. Propiedades importantes:
+Los permission sets de IAM Identity Center son conjuntos reutilizables de políticas para el acceso a cuentas de AWS asignadas. Asigne un grupo de negocio específico a las cuentas previstas con el permission set correspondiente. Para la adquisición, otorgue al equipo operativo su acceso esperado de lectura en producción por separado del despliegue en el entorno aislado. Un inicio de sesión único exitoso solo demuestra que el proveedor de identidad admite al usuario. Confirme que la sesión asignada está disponible para la cuenta prevista y que otra cuenta queda fuera de la asignación. Compruebe la sincronización de grupos del proveedor de identidad y el estado de MFA según el procedimiento de inicio de sesión aprobado.
 
-- Las SCP nunca conceden permisos. Una identidad necesita tanto un Allow en sus propias políticas como que la SCP no la bloquee.
-- Las SCP se aplican a todos los principales de la cuenta miembro, incluido el usuario raíz de la cuenta. No se aplican a la cuenta de administración.
-- No afectan a los roles vinculados a servicios.
-- Los permisos efectivos son la intersección de las SCP de cada nivel, desde la raíz hasta la cuenta.
-- Existen dos estrategias habituales. La **lista de denegación** mantiene la política por defecto `FullAWSAccess` y añade denegaciones explícitas. La **lista de permitidos** elimina `FullAWSAccess` y enumera solo los servicios permitidos. Las listas de denegación son más sencillas de mantener.
+## Inspeccione las políticas directas y heredadas durante el traslado
 
-Usos típicos de una SCP: impedir salir de la organización, impedir desactivar CloudTrail, GuardDuty o Config, restringir Regiones con `aws:RequestedRegion`, exigir cifrado y impedir crear usuarios de IAM con claves de acceso.
+La [referencia de AWS CLI de Organizations](https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html#examples) incluye un ejemplo que recupera las SCP adjuntas directamente a una cuenta. Esta versión de solo lectura usa un ID de cuenta miembro ilustrativo y selecciona identificadores y nombres. Ejecútela desde una sesión autorizada de administración de la organización en un entorno aislado.
 
-### AWS Control Tower
-
-Control Tower configura y gobierna un entorno multicuenta, llamado **zona de aterrizaje** (*landing zone*), usando plantillas de buenas prácticas. Crea la estructura de UO, una cuenta de archivo de registros y una cuenta de auditoría, activa CloudTrail y Config en todas las cuentas, y configura IAM Identity Center. Los **controles** (antes llamados salvaguardas o *guardrails*) son preventivos (implementados como SCP o como políticas de control de recursos), detectivos (implementados con reglas de AWS Config) o proactivos (hooks de CloudFormation). **Account Factory** aprovisiona cuentas nuevas que siguen la línea base. Elija Control Tower cuando quiera una línea base gobernada sin construirla usted, y Organizations por sí solo cuando necesite una estructura personalizada y vaya a gestionar la línea base como código.
-
-### IAM Identity Center
-
-IAM Identity Center es la forma recomendada de dar a la plantilla acceso de inicio de sesión único a las cuentas y aplicaciones de AWS. Se sitúa sobre Organizations. Conecte una fuente de identidad: el directorio integrado de Identity Center, Active Directory (mediante AWS Managed Microsoft AD o un AD Connector), o un proveedor de identidad externo que hable SAML 2.0 con aprovisionamiento SCIM. Después crea **conjuntos de permisos**, que son plantillas de políticas, y asigna usuarios o grupos a cuentas con un conjunto de permisos. Identity Center crea un rol en cada cuenta de destino y los usuarios obtienen credenciales de corta duración a través del portal de acceso o de la CLI (`aws sso login`).
-
-### Federación y servicios de directorio
-
-Use la federación cuando las identidades ya viven en un directorio corporativo. Dos caminos:
-
-| Necesidad | Opción |
-|---|---|
-| Acceso de la plantilla a muchas cuentas y aplicaciones | IAM Identity Center con el IdP o AD corporativo |
-| Una cuenta, un proveedor SAML existente, sin Identity Center | Proveedor de identidad SAML de IAM y un rol por grupo |
-| Cargas de trabajo Windows que necesitan Active Directory en AWS | AWS Managed Microsoft AD, con una relación de confianza con el AD local si hace falta |
-| Redirigir inicios de sesión a un AD local existente sin copiar datos | AD Connector |
-| Los clientes de su aplicación inician sesión | Amazon Cognito (un problema distinto del acceso de la plantilla) |
-
-### Compartir recursos entre cuentas
-
-AWS Resource Access Manager (RAM) comparte recursos como subredes de VPC, adjuntos de Transit Gateway, reglas de Route 53 Resolver y configuraciones de License Manager con otras cuentas o UO, sin copiarlos. Compartir dentro de la organización se puede habilitar una sola vez y no necesita invitaciones. Una cuenta de servicios compartidos es propietaria de una VPC y comparte sus subredes con las cuentas de carga de trabajo, de modo que cada equipo lanza recursos en subredes que no le pertenecen.
-
-## Cómo funciona en la práctica
-
-Ejemplo de SCP que bloquea acciones fuera de dos Regiones aprobadas, con excepciones para los servicios globales, y protege los servicios de seguridad para que no se desactiven. Está asociada a la UO Workloads.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DenyOutsideApprovedRegions",
-      "Effect": "Deny",
-      "NotAction": ["iam:*", "organizations:*", "route53:*", "cloudfront:*", "support:*", "sts:*"],
-      "Resource": "*",
-      "Condition": {
-        "StringNotEquals": { "aws:RequestedRegion": ["eu-west-1", "eu-central-1"] }
-      }
-    },
-    {
-      "Sid": "ProtectSecurityServices",
-      "Effect": "Deny",
-      "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "guardduty:DeleteDetector", "config:StopConfigurationRecorder"],
-      "Resource": "*"
-    }
-  ]
-}
+```bash
+aws organizations list-policies-for-target \
+  --target-id 111122223333 --filter SERVICE_CONTROL_POLICY \
+  --query 'Policies[].{PolicyId:Id,Name:Name}' --output json
 ```
 
-Pasos de implantación:
+Una lista directa puede estar vacía o contener solo una política base mientras se heredan más restricciones. Inspeccione la OU padre de la cuenta y cada ancestro hasta la raíz de la organización. Use el mismo comando con el ID de la OU o de la raíz para inspeccionar las asociaciones directas en esos niveles. Lea las reglas y condiciones aplicables en cada política. El nombre de una política adjunta por sí solo no demuestra qué operaciones permite. Conserve la jerarquía, los ID de política directos y las operaciones exactas verificadas en el registro de cambios.
 
-1. Active Control Tower en la cuenta de administración y elija la Región de origen y las Regiones gobernadas.
-2. Mueva las cuentas existentes a las nuevas UO (inscríbalas) para que reciban la línea base.
-3. Conecte el proveedor de identidad corporativo a IAM Identity Center y active SCIM para que los grupos se sincronicen.
-4. Cree conjuntos de permisos (ReadOnly, Developer, Admin) y asigne grupos a cuentas.
-5. Asocie la SCP a la UO Workloads después de probarla en una UO Sandbox. Una SCP mal diseñada puede bloquear una cuenta entera.
-6. Elimine los usuarios de IAM antiguos después de confirmar el acceso con SSO.
+Por ejemplo, la OU de producción permite un flujo de trabajo de auditoría de solo lectura en una Región aprobada, y la OU de entorno aislado tiene una línea base distinta. Al mover la cuenta adquirida, inspeccione qué políticas padre cambiarán y use luego un despliegue o lectura sintéticos aprobados para verificar el resultado en esa cuenta. Compare el permission set usado por el usuario con la identidad de sesión de rol en el registro de la solicitud. Si la operación se deniega, conserve tanto la sentencia de permiso de IAM como la referencia de la política de organización aplicable en la revisión. No se base en una reproducción desde la cuenta de administración para determinar si se aplica una SCP de cuenta miembro.
 
-## Errores comunes
+## Elija un comportamiento de Control Tower para el requisito de garantía
 
-- **Esperar que una SCP conceda acceso.** Solo limita. Sin un Allow en IAM, nada funciona.
-- **Asociar primero una SCP estricta en la raíz.** Pruebe en una UO de pruebas. Una denegación incorrecta bloquea todo lo que hay debajo.
-- **Olvidar que las SCP no afectan a la cuenta de administración.** Mantenga las cargas de trabajo fuera de ella.
-- **Usar usuarios de IAM en cada cuenta en lugar de Identity Center.** Eso multiplica las credenciales y el trabajo de auditoría.
-- **Confundir Cognito con Identity Center.** Cognito es para los clientes de su aplicación, Identity Center es para su plantilla.
-- **Una SCP de lista de permitidos con pocos servicios.** Rompe en silencio los servicios nuevos. Prefiera listas de denegación salvo que el régimen de cumplimiento exija una lista de permitidos.
+Los controles preventivos restringen operaciones seleccionadas. Los controles detectivos pueden identificar recursos desplegados cuya configuración incumple una regla y proporcionar al equipo evidencia para investigar. Los controles proactivos pueden comprobar declaraciones de recursos compatibles antes del aprovisionamiento mediante CloudFormation. Verifique cómo se implementa el control específico elegido y qué cuentas y Regiones cubre. Si un ingeniero crea un recurso por una ruta diferente, un control proactivo para CloudFormation no valida por sí solo esa ruta de despliegue.
 
-## Enfoque del examen
+Registre el primer despliegue de producción de la cuenta y verifique que el destino central de registros esperado reciba su registro. Asigne un responsable para actuar ante un resultado detectivo y un responsable para aprobar una excepción temporal. Ensaye cómo devolverá el equipo la cuenta al estado aprobado anterior si la inscripción o un traslado de OU cambian inesperadamente los permisos necesarios. Una cuenta con una etiqueta correcta aún puede tener desviaciones o una asignación de grupo ausente. Cierre el ticket con el comportamiento observado de la aplicación y los controles de cuenta.
 
-- Recomienda Organizations con UO y SCP para salvaguardas en toda la organización.
-- Elija Control Tower para una zona de aterrizaje gobernada y Account Factory para cuentas nuevas.
-- Elija IAM Identity Center para el SSO de la plantilla, y la opción de directorio adecuada (Managed AD, AD Connector, IdP externo).
-- Predice los permisos efectivos como la intersección de las políticas de IAM y las SCP.
-- Seleccione RAM para compartir recursos como subredes sin copiarlos.
+:::exam-lens Localice las concesiones de permisos y los límites organizativos
+Organizations aporta la jerarquía. Las SCP y RCP fijan límites en su alcance compatible, Identity Center asigna usuarios y grupos a permission sets y Control Tower aporta controles de landing zone. Compruebe la ruta de políticas heredadas y la sesión real de la cuenta antes de juzgar el acceso resultante.
+:::
 
-## Resumen
+## Registre el traslado como un cambio
 
-- Muchas cuentas dan aislamiento. Organizations añade estructura, facturación consolidada y políticas.
-- Las SCP limitan los permisos de todos los principales de las cuentas miembro, incluida la raíz, pero nunca conceden.
-- Control Tower construye y gobierna una zona de aterrizaje con controles preventivos, detectivos y proactivos.
-- IAM Identity Center ofrece SSO para la plantilla con conjuntos de permisos entre cuentas.
-- Elija la opción de directorio que coincida con el sistema de identidad existente.
-- RAM comparte recursos entre cuentas sin duplicarlos.
+Tome el inventario de la cuenta antes del traslado y registre las asociaciones de políticas en ambas rutas de OU. Pida al responsable de la carga de trabajo que ejecute una comprobación de producción de solo lectura y su despliegue de prueba habitual en la cuenta de pruebas adecuada. El responsable de la aplicación puede identificar un fallo causado por el nuevo control antes de que otras cuentas sigan la misma ruta.

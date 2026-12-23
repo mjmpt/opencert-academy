@@ -1,121 +1,89 @@
 ---
 id: saa-l-1.1c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.1]
 lang: zh-hans
-title: "多账户安全：Organizations、SCP、Control Tower、Identity Center 与联合身份认证"
-summary: "使用 Organizations、服务控制策略、Control Tower、IAM Identity Center 和目录联合身份认证，为多个 AWS 账户设计安全策略。"
+title: "多账户安全: Organizations、SCP、Control Tower、Identity Center 与联合身份"
+summary: "将账户防护栏与用户访问分开，并沿 AWS Organizations 层级验证继承的控制。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+    title: "AWS Organizations service control policies"
+    checked: 2026-12-23
+    expect: ["management account", "service control policies"]
+  - url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+    title: "AWS Organizations resource control policies"
+    checked: 2026-12-23
+    expect: ["maximum available permissions", "never grants permissions"]
+  - url: https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html
+    title: "How AWS Control Tower controls work"
+    checked: 2026-12-23
+    expect: ["detective", "proactive", "cloudformation hooks"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html
+    title: "Manage AWS accounts with IAM Identity Center permission sets"
+    checked: 2026-12-23
+    expect: ["permission set", "collection"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html
+    title: "AWS CLI reference: list-policies-for-target"
+    checked: 2026-12-23
+    expect: ["attached directly", "service_control_policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 两个收购来的 AWS 账户必须遵循生产防护栏
+一家公司收购了一项使用两个 AWS 账户的服务。生产资源必须纳入现有的日志记录和访问设计。开发人员需要在专用沙盒中获得更广泛的实验权限。审计人员询问如何判断某项限制是否继承自组织单位、正确的工程师是否拥有账户访问权限，以及某次部署是被阻止还是仅被标记。
+:::
 
-一家金融科技公司在两年内从 3 个 AWS 账户增长到 40 个账户。每个账户都有各自独立的 IAM 用户。部分团队为了省钱关闭了 CloudTrail，一个账户在未经批准的区域运行，审计团队也无法获取一份完整的访问权限清单。CISO 要求建立一套架构：新账户在创建时就自带安全护栏，员工只需单点登录，且特定操作对所有人（包括账户管理员）都予以阻止。
+## 定义账户边界与职责
 
-## 核心知识
+AWS Organizations 将账户分组到组织单位（OU）中。先根据共享需求进行分组，例如生产和沙盒。账户用于分隔资源所有权，并为许多服务配额和权限创建边界。OU 将账户分组以便进行统一策略管理。当组织需要不同运维人员和更强隔离时，请为日志归档和审计等职责保留单独账户。确定账户创建、策略变更和委派管理在何处执行。
 
-### 为什么要使用多账户
+当团队需要托管式 landing zone 设置和可重复的账户纳管时，请使用 AWS Control Tower。Account Factory 支持标准化账户置备。在团队接收账户之前，定义必须存在哪些基线资源、授权角色和日志设置。纳管现有账户时，将其现有资源和配置与 landing zone 要求进行对比并核实兼容性。在移动前记录精确的 OU 和防护栏。某些应用依赖在某个 OU 中允许但在另一个 OU 中受限的权限，因此请先测试其已记录的路径。
 
-AWS 账户是权限、配额、计费和影响范围（blast radius）方面最强的隔离边界。企业通常按环境（生产、测试）、工作负载、团队以及职能（安全、日志、共享服务）拆分账户。单一账户中的安全事件或操作失误不会蔓延到其他账户。多账户的代价在于管理开销，而 AWS Organizations、Control Tower 和 IAM Identity Center 正是为了消除这类开销而设计的。
+| 问题 | 机制 | 证据 |
+|---|---|---|
+| 该成员账户中受覆盖的主体最多可以尝试什么操作？ | Service control policy | 直接和继承的 SCP 以及使用预期主体验证的请求 |
+| 受覆盖的组织资源上仍可能拥有哪些权限？ | Resource control policy | 支持的服务范围和资源侧防护栏 |
+| 哪些员工可以使用分配的角色启动账户会话？ | IAM Identity Center permission set 与分配 | 组成员资格、账户分配以及预期的成功登录 |
+| 通过模板置备的受支持资源能否在创建前通过基线检查？ | Control Tower 主动控制 | 所测试模板的 CloudFormation 置备结果 |
+| 已部署的资源是否符合规则？ | 检测控制 | 带有已记录响应所有者的发现或合规结果 |
 
-### AWS Organizations
+## 将防护栏与实际授权分开
 
-AWS Organizations 允许您在一个**组织（organization）**中创建或邀请账户，并在顶层设置一个**管理账户（management account）**。账户位于**组织单位（OU）**中，OU 可以嵌套。您将策略附加到根、OU 或账户，策略会向下继承。Organizations 还提供合并账单功能，由单一付款账户接收合并账单，并在整个组织内享受批量折扣。Organizations 支持多种策略类型，包括服务控制策略、标签策略、备份策略和 AI 服务退出策略。
+SCP 限制成员账户中受影响主体的最大可能权限。它本身不授予这些权限。例如，Identity Center permission set 可以授予描述 EC2 实例的权限，而 OU 策略可以约束超出已批准部署设计的操作。Organizations 管理账户中的用户和角色不受 SCP 影响。请使用成员账户中严格限定范围的练习身份来测试防护栏，并将管理账户保留给必需的组织工作。
 
-常见的组织结构包含 Security、Infrastructure、Workloads（其下再分 Prod 和 NonProd）、Sandbox 和 Suspended 等 OU。管理账户中不应运行任何工作负载，仅用于计费和组织管理。
+RCP 为组织内受支持的资源设置最大可用权限。RCP 是用于访问资源侧的另一类策略。依赖 RCP 之前，请检查当前支持的服务列表。RCP 本身不会向工程师授予访问权限。请将资源授权变更与授予权限的 IAM 策略及适用的账户级控制一起审查。从宽泛资源范围复制的策略可能会影响原变更工单未列出的应用。先从沙盒 OU 开始，测试已批准的应用路径和被拒绝的请求。
 
-### 服务控制策略
+IAM Identity Center permission set 是用于访问已分配 AWS 账户的可复用策略集合。使用相关的 permission set 将特定业务组分配到目标账户。对于此次收购，应将运维团队预期的生产读取权限与沙盒部署权限分开分配。成功的单点登录仅证明身份提供商允许该用户通过。请确认分配的会话适用于目标账户，且另一账户在分配范围之外。对照已批准的登录流程检查身份提供商的组同步和 MFA 状态。
 
-SCP 是针对成员账户中 IAM 用户和角色可用最大权限的护栏。重要特性如下：
+## 移动期间检查直接和继承的策略
 
-- SCP 从不授予权限。身份必须同时在自身策略中拥有允许语句，且不受 SCP 阻止。
-- SCP 适用于成员账户中的每个主体，包括该账户的根用户，但不适用于管理账户。
-- SCP 不影响服务相关角色。
-- 有效权限是从根一路向下到账户各级 SCP 的交集。
-- 存在两种常见策略模式。**拒绝列表**保留默认的 `FullAWSAccess` 策略并添加显式拒绝；**允许列表**移除 `FullAWSAccess` 并仅列出允许的服务。拒绝列表更易于维护。
+[Organizations AWS CLI 参考](https://docs.aws.amazon.com/cli/latest/reference/organizations/list-policies-for-target.html#examples)包含一个检索直接附加到账户的 SCP 的示例。以下只读版本使用示例成员账户 ID，并选择标识符和名称。请在沙盒中通过经授权的组织管理会话运行。
 
-典型 SCP 用途包括：阻止离开组织，防止禁用 CloudTrail、GuardDuty 或 Config，使用 `aws:RequestedRegion` 限制区域，强制要求加密，以及禁止创建带访问密钥的 IAM 用户。
-
-### AWS Control Tower
-
-Control Tower 使用最佳实践蓝图搭建并治理多账户环境，称为**着陆区（landing zone）**。它会创建 OU 结构、日志归档账户和审计账户，跨账户启用 CloudTrail 和 Config，并配置 IAM Identity Center。**控制措施（Controls）**（以前称为护栏）分为预防性（通过 SCP 或资源控制策略实现）、检测性（通过 AWS Config 规则实现）或主动性（CloudFormation hooks）。**Account Factory** 负责配置符合基线规范的新账户。如果您希望无需自行搭建即可获得受治理的基线环境，请选择 Control Tower；如果您需要高度自定义的结构并计划以代码方式管理基线，则单独使用 Organizations。
-
-### IAM Identity Center
-
-IAM Identity Center 是为员工提供跨 AWS 账户和应用程序单点登录访问的推荐方式。它构建在 Organizations 之上。您可以连接身份源：内置的 Identity Center 目录、Active Directory（通过 AWS Managed Microsoft AD 或 AD Connector），或支持 SAML 2.0 及 SCIM 预配的外部身份提供商。随后，您创建作为策略模板的**权限集（permission sets）**，并将用户或组连同权限集分配到相应账户。Identity Center 会在每个目标账户中创建角色，用户可通过访问门户或 CLI（`aws sso login`）获取短期凭证。
-
-### 联合身份认证与目录服务
-
-当身份信息已存在于企业目录中时，请使用联合身份认证。主要有以下几种方案：
-
-| 需求 | 选择 |
-|---|---|
-| 员工访问多个账户和应用 | IAM Identity Center 搭配企业 IdP 或 AD |
-| 单一账户、已有 SAML IdP、不使用 Identity Center | IAM SAML 身份提供商及按组配置的角色 |
-| Windows 工作负载需要在 AWS 中使用 Active Directory | AWS Managed Microsoft AD，需要时与本地 AD 建立信任关系 |
-| 代理登录到现有本地 AD 且不复制数据 | AD Connector |
-| 您的应用程序客户登录 | Amazon Cognito（与员工访问属于不同场景） |
-
-### 跨账户共享资源
-
-AWS Resource Access Manager (RAM) 可在不复制资源的情况下，与其他账户或 OU 共享 VPC 子网、Transit Gateway 附件、Route 53 Resolver 规则和 License Manager 配置等资源。组织内部的共享只需启用一次，之后无需逐一发送邀请。例如，共享服务账户拥有一个 VPC，并将子网共享给工作负载账户，各团队即可在并非由其所有的子网中启动资源。
-
-## 实践运作方式
-
-以下 SCP 示例用于阻止在两个已批准区域之外执行操作（全局服务除外），并保护安全服务不被关闭。该策略附加到 Workloads OU。
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DenyOutsideApprovedRegions",
-      "Effect": "Deny",
-      "NotAction": ["iam:*", "organizations:*", "route53:*", "cloudfront:*", "support:*", "sts:*"],
-      "Resource": "*",
-      "Condition": {
-        "StringNotEquals": { "aws:RequestedRegion": ["eu-west-1", "eu-central-1"] }
-      }
-    },
-    {
-      "Sid": "ProtectSecurityServices",
-      "Effect": "Deny",
-      "Action": ["cloudtrail:StopLogging", "cloudtrail:DeleteTrail", "guardduty:DeleteDetector", "config:StopConfigurationRecorder"],
-      "Resource": "*"
-    }
-  ]
-}
+```bash
+aws organizations list-policies-for-target \
+  --target-id 111122223333 --filter SERVICE_CONTROL_POLICY \
+  --query 'Policies[].{PolicyId:Id,Name:Name}' --output json
 ```
 
-推行步骤：
+直接列表可能为空或仅包含基线策略，而更多限制是通过继承生效的。请检查账户的父 OU 以及直至组织根的每个上级层级。使用 OU 或根 ID 运行相同命令以检查这些层级上的直接附加。阅读每条策略中适用的规则和条件。仅凭附加的策略名称无法证明它允许哪些操作。在变更记录中保留层级结构、直接策略 ID 以及经验证的精确操作。
 
-1. 在管理账户中启用 Control Tower，并选择主区域和受治理区域。
-2. 将现有账户移入新的 OU（注册纳入管理），使其接收基线配置。
-3. 将企业身份提供商连接到 IAM Identity Center，并启用 SCIM 以同步组信息。
-4. 创建权限集（ReadOnly、Developer、Admin），并将组分配到各个账户。
-5. 先在 Sandbox OU 上测试该 SCP，然后再将其附加到 Workloads OU。错误的 SCP 可能会锁死整个账户。
-6. 确认 SSO 访问正常后，删除旧的 IAM 用户。
+例如，生产 OU 允许在已批准区域执行只读审计工作流，而沙盒 OU 使用不同的基线。移动收购账户时，请检查哪些父策略会发生变化，然后在该账户内使用经批准的合成部署或读取验证结果。将用户使用的 permission set 与请求记录中的角色会话身份进行比较。如果操作被拒绝，请在审查中同时保留 IAM 权限语句和适用的组织策略引用。不要依赖从管理账户复现来判断成员账户 SCP 是否生效。
 
-## 常见误区
+## 根据保证要求选择 Control Tower 行为
 
-- **指望 SCP 授予访问权限。** 它只做限制。如果 IAM 中没有允许语句，任何操作都无法成功。
-- **一开始就在根层级附加严格的 SCP。** 请先在沙盒 OU 中测试。错误的拒绝语句会阻断其下的所有账户。
-- **忘记 SCP 会跳过管理账户。** 不要在管理账户中运行工作负载。
-- **在每个账户中分别使用 IAM 用户，而不是 Identity Center。** 这会成倍增加凭证数量和审计工作量。
-- **混淆 Cognito 与 Identity Center。** Cognito 面向应用程序客户，Identity Center 面向企业员工。
-- **允许列表 SCP 包含的服务不足。** 这会导致新服务悄然失效。除非合规体系明确要求允许列表，否则应优先使用拒绝列表。
+预防性控制限制选定操作。检测控制可以识别配置违反规则的已部署资源，并为团队提供调查证据。主动控制可以在通过 CloudFormation 置备前检查受支持的资源声明。请确认所选特定控制的实现方式及其覆盖的账户和区域。如果工程师通过其他路径创建资源，面向 CloudFormation 的主动控制本身不会验证该部署路径。
 
-## 考试重点
+记录账户的首次生产部署，并核实预期的集中日志目标收到其记录。指派一名负责人处理检测结果，以及一名负责人审批临时例外。演练当纳管或 OU 移动意外改变所需权限时，团队如何将账户恢复到先前已批准的状态。标签正确的账户仍可能存在漂移或缺失组分配。以观察到的应用行为和账户控制关闭工单。
 
-- 推荐使用带 OU 和 SCP 的 Organizations 实施全组织范围的护栏。
-- 选择 Control Tower 构建受治理的着陆区，并使用 Account Factory 预配新账户。
-- 为员工 SSO 选择 IAM Identity Center，并选择正确的目录方案（Managed AD、AD Connector、外部 IdP）。
-- 将有效权限推演为 IAM 策略与 SCP 的交集。
-- 选择 RAM 跨账户共享子网等资源，而无需复制资源。
+:::exam-lens 定位权限授予与组织限制
+Organizations 提供层级结构。SCP 和 RCP 在各自支持范围内设置限制，Identity Center 将用户和组分配到 permission set，Control Tower 提供 landing zone 控制。在判断最终访问结果之前，先检查继承的策略路径和实际的账户会话。
+:::
 
-## 总结
+## 将移动记录为一次变更
 
-- 多账户提供强隔离；Organizations 增加层级结构、合并账单和策略管理。
-- SCP 对成员账户中的所有主体（包括根用户）设定权限上限，但从不授予权限。
-- Control Tower 使用预防性、检测性和主动性控制搭建并治理着陆区。
-- IAM Identity Center 通过权限集为员工提供跨账户 SSO。
-- 选择与现有身份系统相匹配的目录方案。
-- RAM 可跨账户共享资源而无需复制。
+移动前采集账户清单，并记录两条 OU 路径上的策略附加情况。让工作负载所有者执行一次只读生产检查，并在合适的测试账户中运行常规测试部署。应用所有者可以在其他账户走相同路径之前发现新防护栏导致的故障。

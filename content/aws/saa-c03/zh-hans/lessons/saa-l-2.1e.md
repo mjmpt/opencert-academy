@@ -1,115 +1,101 @@
 ---
 id: saa-l-2.1e
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.1]
 lang: zh-hans
 title: "多层设计、缓存、边缘加速与只读副本"
-summary: "设计多层架构，并在每一层应用缓存、内容分发、只读副本以及合适的存储类型。"
+summary: "根据延迟、新鲜度以及共享错误响应的风险，选择合适的边缘、应用或数据库读取路径。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+    title: "Understand the CloudFront cache key"
+    checked: 2026-12-23
+    expect: ["cache key", "query strings"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html
+    title: "Use managed CloudFront cache policies"
+    checked: 2026-12-23
+    expect: ["cachingdisabled", "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html
+    title: "How CloudFront origin request policies and cache policies work together"
+    checked: 2026-12-23
+    expect: ["origin request policy", "cache key"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-cache-policy.html
+    title: "AWS CLI reference: cloudfront get-cache-policy"
+    checked: 2026-12-23
+    expect: ["cachepolicyconfig", "minTTL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    title: "Caching strategies for Memcached"
+    checked: 2026-12-23
+    expect: ["lazy loading", "write-through"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with Amazon RDS DB instance read replicas"
+    checked: 2026-12-23
+    expect: ["asynchronous", "read replica"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 新产品发布使商店读取路径过载
+一家零售商通过单个应用层提供商品图片、库存估算和已登录订单页面。国际发布增加了延迟并占满了数据库连接池。变更工单要求加速公开目录读取，同时在结账时保留最新库存并确保每个订单页面仅限对应客户访问。
+:::
 
-一家新闻网站为数百万读者提供服务。每次请求都会从运行在 90% CPU 利用率下的关系数据库组装首页。图片存储在 Web 服务器的本地磁盘上，因此每台新服务器都必须先复制图片才能提供服务。亚洲的读者抱怨页面加载缓慢，而服务器位于爱尔兰。您受邀在多个层级应用缓存、将静态内容移至合适的存储，并分担数据库的读取负载。
+## 选择重复请求可共享工作的位置
 
-## 核心知识
+边缘缓存可在靠近用户处返回对象而无需回源。将公开且带版本的目录图片放在配置合适缓存策略与源站的 CloudFront 行为中。应用缓存（如 Amazon ElastiCache）可在重复后端请求间复用数据库结果或昂贵计算。RDS 数据库实例只读副本可在数据库副本上运行查询。这些机制从源站卸下不同类型的工作。请问清是要复用公开 HTTP 响应、计算对象还是完整查询。
 
-### 多层架构
-
-多层设计将职责划分为不同层级：表示层 (Web)、应用层（业务逻辑）和数据层。每一层都可以单独扩展、加固和修改。典型的 AWS 映射架构如下：边缘和入口使用 CloudFront 和 ALB，应用层使用 EC2、容器或 Lambda，数据层使用 RDS、Aurora 或 DynamoDB，并在层间部署缓存。将每一层置于其各自的子网中，并通过安全组引用仅允许上一层建立连接。
-
-### 缓存策略
-
-缓存将数据副本存储在更靠近使用方或速度更快的介质中。缓存可以位于多个层级：
-
-| 层级 | 服务 | 缓存内容 |
+| 请求 | 读取路径 | 新鲜度或共享决策 |
 |---|---|---|
-| 浏览器与边缘 | CloudFront | 全球边缘节点上的静态和动态 Web 内容 |
-| API | API Gateway 缓存 | 带 TTL 的 REST API 方法响应 |
-| 应用层 | ElastiCache for Redis OSS 或 Valkey、ElastiCache for Memcached | 查询结果、会话数据、计算片段 |
-| DynamoDB | DynamoDB Accelerator (DAX) | 无需更改数据模型即可实现 DynamoDB 微秒级读取 |
-| 数据库 | 只读副本、Aurora 副本 | 并非缓存，但可分担读取负载 |
+| 路径中包含版本的目录图片 | 使用 S3 源站的 CloudFront | 在新版本发布前，客户端可共享完全相同的字节 |
+| 可容忍短暂陈旧的公开商品详情 | ElastiCache 应用缓存 | 目录变更后失效或等待配置 TTL 过期 |
+| 扫描大量订单的内部报表 | RDS 只读副本 | 为报表标注时间戳并确认副本延迟可接受 |
+| 确认库存并创建订单 | 主事务数据存储 | 使用当前库存并原子记录预留 |
+| 查看已登录客户的订单 | 经认证的应用请求 | 在应用层保留授权并使用禁用缓存的行为 |
 
-需要掌握的策略：
+独立层级可各自扩缩容。CloudFront 缓存图片后，小型应用工作进程机群即可处理更少请求。内部报表可在只读副本上运行而不占用写入节点的查询算力。库存预留请求仍走事务路径。如果最后一件商品被预留后旧值仍可能显示可用，那么缓存读取不适合作为销售依据。
 
-- **延迟加载（旁路缓存）**：应用程序先检查缓存，未命中时读取数据库并回填缓存。仅缓存被请求的数据，但每次未命中需要三次往返，且数据可能会过时。
-- **直写**：每次写入都同时写入缓存和数据库，因此缓存始终保持最新，但可能会保存从未被读取的数据。
-- **TTL（生存时间）**：使条目过期，以限制数据的过时程度。
+## 协同设计 CloudFront 缓存键与源站请求
 
-ElastiCache 提供 Redis OSS/Valkey（丰富的数据类型、持久化、复制、多可用区故障转移、发布/订阅）和 Memcached（简单、多线程、无复制）。大多数设计请选择兼容 Redis 的引擎，对于简单的水平分区缓存则选择 Memcached。
+CloudFront 缓存策略定义哪些请求值参与缓存键以及允许的对象生命周期。源站请求策略可将额外值转发至源站而不用于区分缓存响应。如果国家查询参数会改变目录响应，请将其纳入缓存键或改用分国家路径。如果营销活动参数不改变页面，将其排除可避免存储大量相同副本。核对查询字符串、请求头和 Cookie 选择与源站实际响应是否一致。
 
-### 使用 CloudFront 进行边缘加速
+对于已登录订单状态，请使用禁用缓存的行为并配置认证所需的源站请求转发。仅禁用缓存并不会自动配置转发。检查源站请求策略并确认应用确实收到所需认证信息。同时核实路径匹配，使受保护路由使用预期行为。如果源站返回私有响应，确保路径上其他共享缓存不得跨用户复用。正的最小 TTL 可能会使 CloudFront 在源站要求不缓存时仍进行缓存。
 
-Amazon CloudFront 是一种内容分发网络。请求会被路由到最近的边缘站点。它根据缓存键缓存内容，并由缓存策略、TTL 和失效操作控制。它支持 HTTPS、WAF、签名 URL、用于轻量级请求逻辑的 Lambda@Edge 和 CloudFront Functions，以及两个源站之间的源站故障转移。由于连接源站的流量走 AWS 骨干网络，它同样能加速动态内容。对于非 HTTP 或需要静态 IP 的需求，AWS Global Accelerator（将在网络课程中介绍）是替代方案。
-
-### 只读副本
-
-**只读副本**是承担读取流量的数据库副本。RDS 支持 MySQL、MariaDB、PostgreSQL、Oracle 和 SQL Server 的只读副本，包括跨区域副本。复制是异步的，因此副本可能存在延迟，应用程序必须能容忍轻微的陈旧读取。只读副本扩展的是读取能力而非写入能力，且可以提升为独立数据库（一种可能的灾难恢复步骤）。Aurora 拥有共享同一存储卷的 Aurora 副本，这带来了更低的复制延迟，并且它们可作为故障转移目标。应用程序需要使用独立的端点：用于写入的写入器端点和用于均衡读取的读取器端点。**多可用区备用实例**则不同：它用于高可用性，在标准的 RDS 多可用区实例部署中不提供读取服务。
-
-### 存储类型与特性
-
-| 类型 | 服务 | 访问方式 | 典型用途 |
-|---|---|---|---|
-| 对象存储 | Amazon S3 | HTTP API、无限扩展、按对象访问 | 图片、媒体、备份、数据湖、静态网站 |
-| 块存储 | Amazon EBS、实例存储 | 附加到单个实例（有限场景支持 EBS Multi-Attach） | 启动卷、数据库、低延迟随机 I/O |
-| 文件存储 | Amazon EFS、Amazon FSx | 通过 NFS 或 SMB 由多个客户端共享 | 共享内容、主目录、直接迁移 (lift-and-shift) 应用 |
-
-将用户图片从实例磁盘移至 S3（并通过 CloudFront 提供服务），可以消除 Web 层的状态并实现自由扩展。
-
-### 专用服务
-
-选择与访问模式相匹配的数据服务：大规模键值访问使用 DynamoDB，内存访问使用 ElastiCache，搜索使用 OpenSearch Service，分析使用 Redshift，图数据使用 Neptune，时间序列使用 Timestream。避免将所有数据都硬塞进同一个关系数据库中。
-
-## 实践运作方式
-
-改进该新闻网站：
-
-1. 在 ALB 前端部署 CloudFront，配置缓存策略将首页缓存 60 秒，图片缓存一天。源站配置：图片使用 S3（配合 OAC），页面使用 ALB。
-2. 将图片移至 S3 并更新应用程序使其直接写入 S3。消除对本地磁盘的依赖。
-3. 添加 ElastiCache for Redis 集群。应用程序使用延迟加载以 30 秒的 TTL 缓存首页查询结果。
-4. 在不同可用区添加两个 RDS 只读副本。将报表和搜索查询发送到副本端点。
-5. 将会话存储在 ElastiCache 中，使任何 Web 服务器都能为任何读者提供服务。
-6. 监控 CloudFront 中的 `CacheHitRate`、ElastiCache 中的 `CacheHits` 和 `Evictions`，以及 RDS 中的 `ReplicaLag`。
-
-延迟加载代码示例：
-
-```python
-def get_article(article_id):
-    key = f"article:{article_id}"
-    cached = redis.get(key)
-    if cached:
-        return json.loads(cached)
-    row = db.query_one("SELECT * FROM articles WHERE id = %s", article_id)
-    redis.setex(key, 300, json.dumps(row))
-    return row
-```
-
-通过 CLI 创建只读副本：
+AWS 文档记录了托管 [CachingDisabled 策略](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html#managed-cache-policy-caching-disabled) 的 ID。使用只读 [get-cache-policy 命令](https://docs.aws.amazon.com/cli/latest/reference/cloudfront/get-cache-policy.html) 检查该真实厂商策略。请使用具有策略读取权限的 AWS CLI v2 凭证。
 
 ```bash
-aws rds create-db-instance-read-replica --db-instance-identifier news-db-r1 --source-db-instance-identifier news-db
+aws cloudfront get-cache-policy --id 4135ea2d-6df8-44a3-9df3-4b5a84be39ad \
+  --query 'CachePolicy.CachePolicyConfig.{Name:Name,MinimumTTL:MinTTL,DefaultTTL:DefaultTTL,MaximumTTL:MaxTTL}' \
+  --output json
 ```
 
-## 常见误区
+此策略的三个 TTL 值均为零。请单独检查分配的行为配置以确认实际策略 ID 与目标源站。在沙盒中通过同一 CloudFront 分配重复请求带版本的目录资源，对比边缘缓存状态与源站请求数。请求经过不同节点时，源站日志或指标可提供第二项观测。用两个合成用户检查订单页面：确认各自仅收到自己的记录，请求他人订单时被拒绝。不要在共享练习日志中保留认证头或 Cookie 值。
 
-- **使用缓存却没有失效计划。** 用户会看到过时内容。请使用 TTL 和有针对性的失效操作。
-- **使用只读副本实现高可用性。** 多可用区用于故障转移，只读副本用于读取扩展（尽管副本可以提升）。
-- **假设副本始终是最新的。** 异步复制可能存在延迟。
-- **误将个性化页面缓存在边缘。** 请在缓存键中包含正确的标头或 Cookie，或者绕过缓存。
-- **将会话保存在本地内存中。** 实例缩容时会丢失会话。
-- **用 EFS 来做 S3 更擅长的事情。** 对于静态内容，对象存储更便宜且扩展性更强。
+## 限制冷应用缓存的成本
 
-## 考试重点
+[ElastiCache Memcached 缓存指南](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) 提供了延迟加载（lazy loading）伪代码示例。此调整版本按市场和 ID 查找公开商品文本。缓存生命周期是可按公开目录新鲜度要求调整的培训值，假设应用已判定哪些条目可公开共享。
 
-- 选择合适的缓存层：CloudFront、API Gateway 缓存、ElastiCache 或 DAX。
-- 区分延迟加载与直写，以及 Redis 与 Memcached。
-- 判断何时由只读副本解决问题，何时需要多可用区或缓存。
-- 将存储类型（对象、块、文件）与工作负载需求匹配。
-- 设计各层无状态且可独立扩展的多层架构。
+```text
+key = "catalog:" + market + ":" + product_id
+record = cache.get(key)
+if record is missing:
+    record = catalog_database.read_public_product(market, product_id)
+    if record exists:
+        cache.set(key, record, ttl_seconds=120)
+return record
+```
 
-## 总结
+缓存未命中会同时产生缓存查找和数据库查询开销，并可能增加缓存写入。若商品在 TTL 内很少被请求两次，复用效果有限。替换节点或发布新键版本时冷缓存会导致大量未命中。请限制并发数据库读取，并避免整个热门目录在同一时刻过期。商品描述变化时更新或失效缓存记录，并明确短暂更新失败的影响。加入计时器与可观测未命中率，不要假设失效永远不会失败。
 
-- 多层设计将 Web、应用和数据层分离，以实现独立扩展与安全控制。
-- 在边缘 (CloudFront)、应用层 (ElastiCache)、DynamoDB (DAX) 和 API 层进行缓存。
-- 延迟加载按需填充缓存。直写使缓存保持最新。TTL 限制过时时间。
-- 只读副本异步扩展读取能力。多可用区提供故障转移。
-- 对象、块和文件存储服务于不同的访问模式。
-- 优先为每种访问模式选择专用的数据服务。
+测试一个常见商品和一个冷门商品。先用空培训缓存各读一次，再重复读取并对比数据库查询次数。随后在源端修改常见商品描述，检查缓存剩余寿命及更新或失效后的响应。若业务接受两分钟目录延迟，可评估配置 TTL 与其余响应路径是否满足该窗口。失效时需检查两个市场，因为各市场可能有独立键。
+
+## 卸载数据库查询时保持新鲜度可见
+
+RDS 数据库实例只读副本异步接收变更。请将其用于报表及其他可容忍延迟的读取。刚提交订单的客户可能需要从写入节点读取以立即看到确认，即便其他读取发往副本。请跟踪副本延迟及用户可见记录的年龄。对于仪表盘，显示刷新时间戳并定义最大允许延迟，超出时选择延迟报表或展示带时间戳的上次完成结果。
+
+成功的性能变更应同时报告延迟与正确性。记录沙盒发布前后的源站请求数、应用缓存命中率、数据库写入延迟和只读副本延迟。随后更新一个商品并下达合成订单，同时观察公开目录、已登录订单页与报表，从而解释每层处理了哪类请求以及变更何时可见。
+
+:::exam-lens 将新鲜度需求匹配到应答层
+CloudFront 为可复用 HTTP 响应减少回源次数。ElastiCache 避免应用内重复计算或查询。RDS 只读副本从异步复制副本提供查询。当前库存决策请走写入路径，并将个性化行为与公开缓存分开验证。
+:::

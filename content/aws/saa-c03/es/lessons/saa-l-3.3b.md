@@ -1,101 +1,131 @@
 ---
 id: saa-l-3.3b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: es
 title: "Rendimiento de bases de datos: réplicas de lectura, caché, gestión de conexiones y migración"
-summary: "Mejore el rendimiento de la base de datos con réplicas de lectura, ElastiCache y DAX, RDS Proxy, almacenamiento bien ajustado y la ruta de migración adecuada con DMS."
+summary: "Diagnostique la presión en la base de datos con evidencia de consultas y conexiones, y verifique la ruta de lectura y el corte de migración."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
+    title: "CloudWatch Database Insights"
+    checked: 2026-12-23
+    expect: ["database insights", "performance"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+    title: "Working with Amazon RDS DB instance read replicas"
+    checked: 2026-12-23
+    expect: ["read replica", "asynchronous"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+    title: "Caching strategies for Memcached"
+    checked: 2026-12-23
+    expect: ["lazy loading", "write-through"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html
+    title: "DAX and DynamoDB consistency models"
+    checked: 2026-12-23
+    expect: ["strongly consistent", "negative caching"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["connection", "pinning"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.troubleshooting.html
+    title: "Troubleshooting for Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["describe-db-proxy-targets", "targethealth", "available"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.Creating.html
+    title: "Creating an AWS DMS task"
+    checked: 2026-12-23
+    expect: ["ongoing replication", "schema conversion"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html
+    title: "AWS DMS data validation"
+    checked: 2026-12-23
+    expect: ["validation", "source", "target"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Las búsquedas de tarifas se atascan al comenzar la promoción
+Un sitio de viajes recibe diez veces su tráfico normal al inicio de una oferta. Las solicitudes de búsqueda vuelven a consultar las mismas rutas. La aplicación abre muchas conexiones nuevas a la base de datos. El equipo de pagos también observa que el resumen de una reserva puede mostrar brevemente un estado anterior después de una compra correcta. Además, está previsto migrar una base de informes de Oracle a Aurora PostgreSQL. El ticket del cambio requiere evidencia para las mejoras de rendimiento y la migración.
+:::
 
-Un sitio de reservas de viajes ve cómo su base de datos relacional se ralentiza al inicio de cada oferta de vacaciones. La monitorización muestra que el 85 por ciento de las consultas son lecturas de tablas de tarifas que cambian cada pocos minutos, que la aplicación abre una conexión nueva en cada solicitud, y que otro equipo quiere migrar a AWS una base de datos de informes Oracle que está en local, con un tiempo de inactividad mínimo. Debe quitar la presión de lectura, controlar las conexiones y planificar la migración.
+## Diagnostique por separado la consulta, la ruta de lectura y el pool de conexiones
 
-## Lo que necesita saber
-### Leer los síntomas
+Use CloudWatch Database Insights para bases de datos compatibles. Revise cuándo aumentó la carga y qué operaciones contribuyeron. Compare la carga y las esperas de la base con la latencia y los errores de la aplicación. Si una sentencia SQL representa una parte desproporcionada del trabajo, examine su plan y acceso a los datos. Si las búsquedas repetidas de tarifas generan carga, pruebe una caché acotada para rutas cuya obsolescencia sea aceptable. Si se leen muchas filas distintas y la aplicación puede tolerar el retraso de replicación, envíe el trabajo apropiado a una réplica de lectura. Si aumenta el número de conexiones mientras la base ejecuta poco trabajo útil, mida el tiempo para obtener y reutilizar conexiones antes de ampliar el cómputo.
 
-Encuentre el cuello de botella antes de elegir una herramienta. CloudWatch y Database Insights muestran la CPU, la memoria, las IOPS, la latencia, el número de conexiones, los eventos de espera y el SQL más costoso. Si la CPU está alta por lecturas repetidas idénticas, la caché ayuda. Si hay muchas lecturas pero distintas, ayudan las réplicas. Si el problema son las conexiones, ayuda un proxy. Si una sola consulta lenta domina, primero ayuda un índice o reescribir la consulta. Escalar la instancia hacia arriba (una clase mayor) es la respuesta vertical sencilla y tiene un límite superior.
+| Síntoma | Cambio que se debe probar | Evidencia |
+|---|---|---|
+| Muchas lecturas idénticas | Caché de aplicación, como ElastiCache | Menor carga de lectura y resultados antiguos dentro del límite aceptado |
+| Muchas lecturas distintas que toleran retraso | Réplica de lectura o endpoint lector de Aurora | Rendimiento de informes y retraso de réplica dentro de los requisitos |
+| Se abre una sesión nueva por cada solicitud | RDS Proxy o pool de conexiones en la aplicación | Menos sesiones en la base con el mismo rendimiento de la aplicación |
+| La respuesta se retrasa tras confirmar una compra al leer su resumen | Leer el resultado autorizado desde el escritor | La confirmación refleja la reserva almacenada |
+| Hay que copiar cambios durante una migración de motor | DMS con conversión de esquema compatible y CDC | Conciliación del destino y retraso medido antes del corte |
 
-### Réplicas de lectura
+Una réplica de lectura de RDS recibe actualizaciones de forma asíncrona. Puede descargar lecturas de la instancia principal, pero también acumular retraso cuando tiene carga. Los endpoints de lectores de Aurora distribuyen conexiones entre lectores aptos. Revise cómo funciona el pool del cliente para que unas pocas conexiones de larga duración no concentren demasiadas consultas en un único lector. Un endpoint lector no garantiza que la confirmación de una reserva vea la escritura recién confirmada. Lea la reserva confirmada desde el escritor o devuelva los valores autorizados de la transacción original. Mantenga las búsquedas y los informes en una réplica cuando sus requisitos de frescura toleren el retraso observado.
 
-Una réplica de lectura atiende consultas de solo lectura desde una copia del principal, replicada de forma asíncrona. En RDS, crea réplicas para MySQL, MariaDB, PostgreSQL, Oracle y SQL Server, en la misma Región o en otra (réplicas entre Regiones). Cada réplica tiene su propio endpoint, y la aplicación elige adónde enviar las consultas, o usa un endpoint de proxy de lectura. Las réplicas pueden promoverse a bases de datos independientes. En Aurora, las réplicas comparten el volumen del clúster, así que el retraso suele ser de milisegundos, y el **endpoint de lectura** reparte la carga entre ellas. El autoescalado de Aurora añade o quita réplicas según la CPU o las conexiones.
+## Limite el efecto de los resultados obsoletos en caché
 
-Use las réplicas de lectura para cargas con muchas lecturas, para informes y consultas analíticas que ralentizarían el principal, para atender usuarios de otra Región, y como parte de un plan de recuperación ante desastres. No espere que escalen las escrituras, y diseñe la aplicación para el **retraso de replicación**: un usuario que acaba de guardar una reserva no debe leer una copia antigua. Lea sus propias escrituras desde el principal durante unos segundos, o dirija esa sesión al escritor.
+Para tarifas que el negocio permite mostrar con hasta 120 segundos de antigüedad, guarde la respuesta con las entradas que determinan el resultado. Una entrada de caché por ruta puede tener que distinguir cabina, moneda y fecha de viaje. Si cambia una tarifa mientras sigue almacenada la respuesta anterior, la búsqueda aún puede mostrar el importe antiguo. Confirme la tarifa actual al comprar y explique al viajero cualquier cambio antes de aceptar el pago. Mida la tasa de aciertos y las lecturas al origen después de un arranque en frío. Si todas las entradas populares vencen a la vez, el origen puede recibir una ráfaga de lecturas.
 
-### Caché con ElastiCache y DAX
+DynamoDB Accelerator (DAX) usa una caché en memoria para accesos repetidos a DynamoDB. Un acierto de caché en una solicitud eventualmente coherente puede reducir la latencia. DAX reenvía a DynamoDB las lecturas fuertemente coherentes y no almacena su respuesta. También puede guardar en caché respuestas vacías. Si un lector consulta un elemento inexistente antes de que se escriba, compruebe cuándo puede verlo una solicitud posterior. Adapte la caché a la coherencia requerida y a los patrones de acceso en frío y en caliente, y mida la respuesta de extremo a extremo.
 
-Una caché sirve las lecturas frecuentes desde memoria. **ElastiCache** (Redis OSS o Valkey, Memcached) se coloca junto a RDS o Aurora: la aplicación consulta primero la caché (carga diferida), escribe a través de ella en las actualizaciones y define un TTL. Redis admite replicación, conmutación por error Multi-AZ, persistencia y tipos ricos como conjuntos ordenados y flujos. Memcached es multihilo y sencillo. Las opciones sin servidor escalan automáticamente.
+Suponga que el sitio procesa 1.000 búsquedas de rutas cacheables por minuto. En un intervalo estable, ochocientas reutilizan una tarifa almacenada. Eso deja unas 200 consultas en el almacén de datos subyacente, antes de contar recargas u operaciones sin caché. Al comenzar la oferta, una caché fría puede enviar la mayoría de las búsquedas al almacén hasta que se llenen las entradas. Precargue rutas representativas durante una prueba y compare la carga cuando vencen. Mantenga separada la comprobación de la confirmación de reserva respecto a la búsqueda de tarifas. Así el equipo puede distinguir las mejoras aparentes en búsquedas cacheadas de las que afectan a las compras.
 
-**DynamoDB Accelerator (DAX)** es una caché en memoria de escritura directa diseñada para DynamoDB. Reduce la latencia de lectura de milisegundos a microsegundos y es compatible con la API: la aplicación cambia el cliente de DynamoDB por el cliente de DAX. Encaja con lecturas repetidas de los mismos elementos y muchas lecturas. No ayuda a las lecturas fuertemente consistentes que saltan la caché, ni a las cargas intensivas en escritura.
+## Verifique el destino de RDS Proxy con el ejemplo documentado de CLI
 
-| Pregunta | Uso |
-|---|---|
-| Lecturas repetidas de datos relacionales que cambian poco | ElastiCache delante de RDS o Aurora |
-| Lecturas repetidas de elementos de DynamoDB | DAX |
-| Muchas lecturas distintas, tolerantes a unos segundos de desactualización | Réplicas de lectura |
-| Almacén de sesiones, clasificaciones | ElastiCache para Redis o MemoryDB |
-| Respuestas HTTP, recursos estáticos | CloudFront |
-
-### Gestión de conexiones con RDS Proxy
-
-Las bases de datos admiten un número limitado de conexiones simultáneas. Las funciones Lambda y las grandes flotas de contenedores pueden abrir miles. **RDS Proxy** agrupa y comparte las conexiones, las mantiene activas, reduce la CPU usada para abrir y cerrar conexiones, y admite la autenticación de IAM y Secrets Manager. También da una conmutación más rápida y suave. Admite MySQL, PostgreSQL, MariaDB y SQL Server en RDS y Aurora. Combínelo con Lambda que se conecta a una base de datos dentro de una VPC.
-
-### Ajuste del almacenamiento y de la instancia
-
-Adapte el almacenamiento a la E/S: gp3 para uso general con IOPS ajustables, io2 para IOPS altas sostenidas. El almacenamiento de Aurora escala automáticamente, y su configuración I/O-Optimized elimina los cargos por operación de E/S en cargas intensivas. Use clases de instancia con memoria suficiente para que el conjunto de trabajo quepa en el búfer. Active **Database Insights** y la monitorización mejorada para tener visibilidad. Los grupos de parámetros guardan la configuración del motor. En DynamoDB, el rendimiento depende de un buen diseño de claves, de capacidad suficiente (o modo bajo demanda), de evitar las particiones calientes y de usar índices.
-
-### Migración con AWS DMS y SCT
-
-**AWS Database Migration Service (DMS)** mueve datos de un origen a un destino con una instancia de replicación (o DMS Serverless). Hace una **carga completa** y después una **captura de cambios de datos (CDC)** continua, de modo que el origen sigue en línea hasta el corte con un tiempo de inactividad mínimo. Para las migraciones **homogéneas**, DMS puede mover los datos directamente, y las herramientas nativas (como `pg_dump` u Oracle Data Pump) pueden ayudar. Para las migraciones **heterogéneas**, el **AWS Schema Conversion Tool (SCT)** o la conversión de esquema de DMS convierte esquemas, código y procedimientos almacenados, e informa de lo que necesita revisión manual. DMS también carga datos en S3, Redshift, DynamoDB y flujos.
-
-## Cómo funciona en la práctica
-
-Corrección del sitio de reservas:
-
-1. Active Database Insights y confirme que la consulta de búsqueda de tarifas supone el 70 por ciento de la carga.
-2. Añada un clúster de ElastiCache para Redis con Multi-AZ. Almacene en caché los resultados de tarifas durante 120 segundos con carga diferida.
-3. Cree dos réplicas de Aurora y envíe el tráfico de búsqueda e informes al endpoint de lectura. Mantenga las lecturas de confirmación de reservas en el escritor.
-4. Ponga un RDS Proxy delante del clúster. La aplicación y la función Lambda de alertas de precio se conectan al endpoint del proxy.
-5. Para la base de datos de informes Oracle: ejecute SCT para evaluar la conversión a Aurora PostgreSQL, convierta el esquema, ejecute una carga completa de DMS con CDC y haga el corte en una ventana corta.
+La [guía de solución de problemas de RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.troubleshooting.html) usa `describe-db-proxy-targets` para revisar la conexión del proxy con una base de datos. La adaptación de solo lectura siguiente selecciona la identidad del destino, el rol y su estado de salud. Sustituya el nombre de un proxy existente en su sandbox y su Región.
 
 ```bash
-aws rds create-db-instance --db-instance-identifier fares-r1 --db-cluster-identifier fares-cluster \
-  --db-instance-class db.r6g.xlarge --engine aurora-postgresql
-aws rds create-db-proxy --db-proxy-name fares-proxy --engine-family POSTGRESQL \
-  --auth '[{"AuthScheme":"SECRETS","SecretArn":"arn:aws:secretsmanager:eu-west-1:111122223333:secret:fares-db","IAMAuth":"DISABLED"}]' \
-  --role-arn arn:aws:iam::111122223333:role/proxy-secrets --vpc-subnet-ids subnet-0a subnet-0b
+aws rds describe-db-proxy-targets --region eu-west-1 \
+  --db-proxy-name fares-training \
+  --query 'Targets[].{Resource:RdsResourceId,Role:Role,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-Comprobación de caché en el código de la aplicación, con alternativa:
+Esta proyección simulada muestra que el escritor registrado está disponible para el proxy. El estado de salud por sí solo no demuestra que el cliente de reservas pueda conectarse al proxy ni que el escritor cumpla su objetivo de latencia de consulta.
 
-```python
-fare = cache.get(key)
-if fare is None:
-    fare = reader_db.fetch_fare(route)
-    cache.setex(key, 120, fare)
+```json
+[
+  {"Resource":"fares-training-writer","Role":"READ_WRITE","State":"AVAILABLE","Reason":null}
+]
 ```
 
-## Errores comunes
+RDS Proxy mantiene conexiones reutilizables con la base. Algunos comportamientos de la aplicación fijan una sesión a una conexión de base de datos. Antes de confiar en el pool para absorber picos, mida las conexiones en la base y la espera de conexión en la aplicación con el controlador y el patrón de consultas reales. En un sandbox, compare una conexión directa con el endpoint proxy previsto durante la misma ráfaga. Después, ejecute un checkout representativo y compruebe que termina cuando el endpoint de la base cambia tras una conmutación por error aprobada.
 
-- **Añadir réplicas para un problema de escritura.** Las réplicas solo absorben lecturas.
-- **Leer desde una réplica datos recién escritos.** El retraso muestra datos antiguos. Lea del escritor cuando haga falta.
-- **Usar caché sin TTL ni invalidación.** Las tarifas y el stock quedan desactualizados.
-- **Abrir una conexión por cada invocación de Lambda.** Usa RDS Proxy.
-- **Usar DMS sin convertir el esquema entre motores.** DMS mueve datos, SCT convierte la estructura.
-- **Optimizar la infraestructura antes que la consulta.** Un índice que falta vale más que una instancia mayor.
+Si la base tiene 300 sesiones y la comparación con el proxy las reduce a 100 mientras el sitio completa el mismo número de reservas, revise el tiempo de espera de conexión y los errores para confirmar que la mejora se mantiene durante todo el ensayo. Una espera más larga en una capa anterior puede hacer que la base parezca menos ocupada mientras los clientes agotan su tiempo de espera. Si se pierde la conexión al completar una reserva, use su identificador estable para comprobar si la transacción se confirmó antes de repetir el checkout. Esa lectura determina qué respuesta da la aplicación al cliente y si hace falta un reintento.
 
-## Enfoque del examen
+```oca-walkthrough
+{
+  "id": "saa-l-3-3b-proxy-check",
+  "mode": "flow",
+  "platform": "Amazon RDS Proxy",
+  "title": "Siga una solicitud de reserva a través del proxy",
+  "caption": "Investigación simulada basada en la guía de solución de problemas de AWS RDS Proxy.",
+  "trademark": "Amazon RDS y AWS son marcas comerciales de Amazon.com, Inc. o de sus filiales. OpenCert Academy no está afiliada a AWS.",
+  "nodes": [
+    {"id": "app", "label": "Aplicación", "sub": "Conectarse al endpoint del proxy"},
+    {"id": "pool", "label": "Pool de conexiones", "sub": "Revisar espera y fijación"},
+    {"id": "writer", "label": "Escritor de la base", "sub": "Inspeccionar TargetHealth"},
+    {"id": "booking", "label": "Resultado de reserva", "sub": "Confirmar el pedido guardado"}
+  ],
+  "steps": [
+    {"label": "Compruebe el endpoint del cliente", "note": "La configuración de conexión debe usar el endpoint proxy previsto. Un destino válido aún puede ser inaccesible desde esta ruta del cliente.", "activeNodes": ["app"]},
+    {"label": "Mida el pool bajo carga", "note": "Compare el número de conexiones en la base con la espera de conexión en la aplicación. Más sesiones fijadas dejan menos conexiones disponibles para reutilizar.", "activeNodes": ["pool"]},
+    {"label": "Lea el estado del destino", "note": "Revise TargetHealth del escritor. AVAILABLE significa que el proxy puede conectarse al destino.", "activeNodes": ["writer"]},
+    {"label": "Verifique la transacción", "note": "Use el identificador único de la reserva para verificar que la aplicación confirmó exactamente la compra esperada.", "activeNodes": ["booking"]}
+  ]
+}
+```
 
-- Elija réplicas de lectura, caché o proxy a partir del síntoma (lecturas, lecturas repetidas, conexiones).
-- Elija DAX para DynamoDB y ElastiCache para cachés relacionales.
-- Configure los lectores de Aurora y el endpoint de lectura, y entienda el retraso de replicación.
-- Planifique migraciones homogéneas y heterogéneas con DMS y SCT, con CDC para un tiempo de inactividad mínimo.
-- Ajuste el almacenamiento y la instancia al patrón de E/S.
+## Valide una migración antes de detener el origen
 
-## Resumen
+Para migrar de Oracle a Aurora PostgreSQL, evalúe la compatibilidad del esquema y los procedimientos almacenados antes de cargar los datos. AWS DMS Schema Conversion puede ayudar a convertir objetos compatibles e informar de los elementos que requieren cambios manuales. Una carga completa con captura de datos de cambios (CDC) puede seguir aplicando cambios del origen después de la transferencia inicial, para los motores y configuraciones compatibles. Mida la latencia del origen y del destino. Mantenga el tráfico de la aplicación en el origen hasta que el esquema y los datos de destino superen las comprobaciones de corte.
 
-- Diagnostique primero: Database Insights y CloudWatch muestran dónde se va el tiempo.
-- Las réplicas de lectura escalan las lecturas de forma asíncrona. Las réplicas de Aurora comparten almacenamiento y tienen poco retraso.
-- ElastiCache y DAX sirven las lecturas repetidas desde memoria.
-- RDS Proxy agrupa conexiones para Lambda y para grandes flotas.
-- DMS con CDC migra con poco tiempo de inactividad. SCT convierte esquemas entre motores.
-- Ajuste las consultas y los índices antes de escalar el hardware.
+Use la [validación de datos de AWS DMS](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html) cuando corresponda y compruebe de forma independiente los totales del negocio y los registros representativos. En el corte, pause las escrituras mediante el procedimiento acordado, confirme que los cambios llegaron al destino y pruebe un informe con resultados conocidos. Registre el retraso, los registros discrepantes y la decisión de continuar o detenerse. Si la prueba falla, siga el plan de recuperación ensayado para el origen y verifique cómo se gestionarán las escrituras hechas en el destino durante la ventana de corte. La tarea de replicación configurada ayuda a reducir la interrupción. La duración del corte también depende del trabajo necesario para validar y reconectar la aplicación.
+
+Para esta base de informes, compare el número de entradas vendidas por fecha y moneda, además de la suma de compras confirmadas. Incluya en el conjunto de prueba del origen una reserva tardía y otra cancelada. Compruebe los predicados equivalentes en la consulta convertida y compare los resultados con la misma hora de corte del origen. Una diferencia en el recuento puede revelar cambios en los filtros del origen o en el tratamiento de zonas horarias durante la conversión, incluso después de que la réplica se haya puesto al día.
+
+:::exam-lens Elija un cambio que resuelva el cuello de botella observado
+Use evidencia de consultas para ajustar la base de datos, una caché para lecturas repetidas, una réplica para lecturas que toleren retraso y un proxy ante la presión de conexiones. En una migración, distinga la conversión del esquema, el traslado de registros, la aplicación de cambios y la validación de la nueva ruta de lectura o escritura.
+:::

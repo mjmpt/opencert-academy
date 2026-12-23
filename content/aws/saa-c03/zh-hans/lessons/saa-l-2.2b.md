@@ -1,10 +1,44 @@
 ---
 id: saa-l-2.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: zh-hans
 title: "灾难恢复策略：RPO、RTO 与四种 DR 模式"
 summary: "选择恢复策略，并在区域级演练中验证其恢复点和服务恢复时间。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+    title: "Disaster recovery options in the cloud"
+    checked: 2026-12-23
+    expect: ["pilot light", "warm standby", "backup and restore"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html
+    title: "Business continuity plan (BCP)"
+    checked: 2026-12-23
+    expect: ["recovery time objective", "recovery point objective"]
+  - url: https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html
+    title: "What is AWS Elastic Disaster Recovery?"
+    checked: 2026-12-23
+    expect: ["disaster recovery", "recovery instances"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+    title: "AWS Backup restore testing"
+    checked: 2026-12-23
+    expect: ["restore testing plan", "validation"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/backup/describe-restore-job.html
+    title: "AWS CLI reference: backup describe-restore-job"
+    checked: 2026-12-23
+    expect: ["--restore-job-id", "validationstatus"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+    title: "Configuring DNS failover"
+    checked: 2026-12-23
+    expect: ["health check", "failover"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+
+
 
 :::brief 预约服务必须在一小时内恢复
 一家医院集团在法兰克福区域运行患者预约系统。对于区域级中断，业务部门将恢复点目标设为五分钟，将恢复时间目标设为一小时。目前，系统每晚运行备份，并将备份保存在法兰克福。恢复负责人需要选择一个策略，端到端验证一次恢复的预约，并通知接待人员何时可以接受新预约。

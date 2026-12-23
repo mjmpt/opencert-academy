@@ -1,96 +1,98 @@
 ---
 id: saa-l-2.2c
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: ja
-title: "回復性の高いデータ層: RDS Multi-AZ、Aurora、DynamoDB、S3の耐久性、RDS Proxy"
-summary: "障害発生時にもデータの可用性と耐久性を維持するデータベースとストレージの選択肢を選び、フェイルオーバー時にプロキシを使用してデータベースを保護します。"
+title: "堅牢なデータ層: RDS Multi-AZ、Aurora、DynamoDB、S3 耐久性、RDS Proxy"
+summary: "データ保護とフェイルオーバーの選択肢を選び、アプリケーションの再接続と確定済み注文の保護を検証します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+    title: "Configuring and managing a Multi-AZ deployment for Amazon RDS"
+    checked: 2026-12-23
+    expect: ["multi-az", "standby"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
+    title: "High availability for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["six storage nodes", "replica"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html
+    title: "Amazon Aurora endpoint connections"
+    checked: 2026-12-23
+    expect: ["reader endpoint", "describe-db-clusters"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
+    title: "Using Amazon Aurora Global Database"
+    checked: 2026-12-23
+    expect: ["global database", "switchover"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html
+    title: "DynamoDB global tables"
+    checked: 2026-12-23
+    expect: ["multi-region eventual consistency", "multi-region strong consistency"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
+    title: "Enable point-in-time recovery in DynamoDB"
+    checked: 2026-12-23
+    expect: ["recoveryperiodindays", "35 days"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+    title: "Amazon RDS Proxy"
+    checked: 2026-12-23
+    expect: ["rds proxy", "pinning"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
+    title: "Data protection in Amazon S3"
+    checked: 2026-12-23
+    expect: ["99.999999999%", "availability"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief データベース再起動後に注文がオフラインのままになった
+ある小売企業はステートレス Web 層と単一 RDS for MySQL データベースを使用しています。メンテナンス中に DB が再起動し、Web サーバーが一斉に接続を開いた結果チェックアウトが 20 分間停止しました。確定済み注文を保護しながら DB インスタンス障害からの復旧を短縮し、誤った一括更新からも復元できることを証明する必要があります。
+:::
 
-あるEコマースプラットフォームでは、ステートレスなアプリケーション層は問題なくスケールしていますが、注文データベースが単一のRDS MySQLインスタンスになっています。メンテナンスイベント中にデータベースが再起動した際、アプリケーションが数千もの新しい接続を開いたため、20分間ダウン状態が続きました。注文履歴はS3にあり、セッションテーブルはDynamoDBにあります。チームは手動操作なしで約1分以内のフェイルオーバーを実現し、コミット済みの注文が失われないようにしたいと考えています。
+## 各データストアに復旧要件を割り当てる
 
-## 押さえておくべきこと
+注文行は DB ホスト障害後も存続すべきトランザクションを表します。顧客が再サインインできるならセッションは別の復旧要件を持ち得ます。請求書オブジェクトには永続保持と上書き時に旧バージョンを取得する手段が必要です。項目ごとに損失と復旧の期待値を分けて定義すると、ストレージポリシーと事業要件を比較しやすくなります。
 
-### 耐久性（Durability）と可用性（Availability）の違い
+耐久性は保存バイトが生き残るか、可用性は要求時に成功するかを指します。Amazon S3 Standard は年間耐久性 99.999999999%、可用性 99.99% で設計され、1 AZ 全体の喪失に耐えます。S3 One Zone-IA は 1 AZ 内で冗長保存するため、その AZ 喪失時に再作成できるデータに適します。請求書履歴には AZ 要件を満たすクラスを選び、上書き後に旧版が必要なら S3 Versioning を有効化してください。運用者が旧版を見つけて復元する手順もテストします。
 
-**耐久性（Durability）** とは、保存されたデータが失われずに生き残る確率です。**可用性（Availability）** とは、今すぐそのデータにアクセスできるかどうかを指します。Amazon S3は、ほとんどのストレージクラスで複数のデバイスおよび少なくとも3つのAZにまたがってデータを冗長保存することで、99.999999999%（イレブンナイン）の耐久性を実現するよう設計されています（S3 One Zone-IAは単一AZを使用します）。可用性の設計はクラスごとに異なります。EBSボリュームはそのAZ内でレプリケーションされるため、AZ障害が発生するとボリュームにアクセスできなくなる可能性があります。回復性を高めるには、スナップショット（S3に保存）とマルチAZ設計を使用します。
+単一 AZ の EBS ボリュームを持つ EC2 インスタンスはそのボリュームの AZ 境界に従います。スナップショットは別ボリュームを作る復旧点になりますが、その時点以降の注文は再生しません。対応する gp3 および io2 の Multi-AZ ボリュームはスタンバイ AZ へ同期レプリケーションできます。[EBS Multi-AZ ボリュームガイド](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html) がボリュームフェイルオーバー、スタンバイインスタンスへのマウント、アプリ再起動手順を説明しています。スタンバイレプリカはフェイルオーバーまで読み書き不可です。複数インスタンスで AZ 横断の共有ファイルが必要なら Regional Amazon EFS や対応プロトコルの Multi-AZ Amazon FSx を評価してください。
 
-### RDS Multi-AZ
+## データベース構成とエンドポイントを選ぶ
 
-RDSの **Multi-AZ DBインスタンス配置** では、プライマリインスタンスが別のAZに **同期** スタンバイインスタンスを持ちます。書き込みは両方にコミットされるためレプリケーション遅延はなく、インスタンス障害、AZ障害、OSパッチ適用、またはストレージの問題が発生すると自動的にフェイルオーバーが行われます。DNSエンドポイントは通常数分以内にスタンバイへ切り替わります。このモードではスタンバイは読み取りリクエストを処理せず、可用性のために存在します。また、1つのライターと異なるAZにある2つの読み取り可能なスタンバイを持つ **Multi-AZ DBクラスター** 配置（MySQLおよびPostgreSQL向け）もあり、より高速なフェイルオーバーと読み取りスケーリングを提供します。バックアップとポイントインタイムリカバリは論理エラーから保護しますが、Multi-AZでは論理エラーを防げません。
+RDS Multi-AZ DB インスタンスは別 AZ に同期スタンバイを 1 台持ち、RDS がそこへフェイルオーバーできます。スタンバイはフェイルオーバー用のため読み取りはプライマリを使います。スタンバイからも読み取りたい場合、対応エンジンの RDS Multi-AZ DB クラスターは 3 AZ にライター 1 台と読み取り可能スタンバイ 2 台を提供します。エンジン、バージョン、リージョンを確認してください。非同期リードレプリカは別方式の読み取りオフロードであり、独自のレプリカ遅延と昇格動作を持ちます。
 
-### Amazon Aurora
+Aurora は DB インスタンスが 1 台でも複数 AZ のストレージノードへクラスターボリュームを複製します。コンピュートフェイルオーバー向けにはライターと別 AZ に Aurora Replica を配置してください。既存レプリカがあれば昇格でき、なければ新規作成となるため時間がかかります。注文書き込みにはクラスターエンドポイントを使い、昇格後も同じエンドポイントで再接続させます。遅延許容レポートにはリーダーエンドポイントを使います。接続をレプリカへ分散するため、持続接続を 1 本保つクライアントはクエリごとに別レプリカへ移るとは期待しないでください。
 
-Auroraは、3つのAZにまたがって6重にレプリケーションされ自己修復する共有クラスターボリュームにデータを保存します。インスタンス（1つのライターと多数のAuroraレプリカ）がこのボリュームにアタッチされます。ライターに障害が発生した場合、通常1分未満でAuroraレプリカが昇格します。レプリカがない場合はAuroraが新しいインスタンスを作成するため、より長い時間がかかります。アプリケーションは書き込みに **クラスターエンドポイント** を、負荷分散された読み取りに **リーダーエンドポイント** を使用します。**Aurora Global Database** は最大で複数のセカンダリリージョンへ通常1秒未満の遅延でレプリケーションし、クロスリージョンフェイルオーバーと各リージョンでのローカル読み取りをサポートします。**Aurora Serverless v2** は変動するワークロードに合わせてキャパシティを細かくスケーリングします。**バックトラック**（Aurora MySQL向け）は、バックアップから復元することなくデータベースをその場で巻き戻します。
+Aurora Global Database は読み取りと災害復旧向けにセカンダリリージョンを追加します。プライマリリージョンからのレプリケーションは非同期です。計画的スイッチオーバーと非計画フェイルオーバーは異なる操作です。障害演習では最新復旧トランザクションと選択リージョンでの書き込み再開時間を測定してください。
 
-### Amazon DynamoDB
+## フェイルオーバーテスト前に接続設定を調べる
 
-DynamoDBはリージョン内の3つのAZに自動的にデータをレプリケーションし、高い可用性SLAを提供します。**ポイントインタイムリカバリ** は、過去35日間の任意の秒にテーブルを復元します。**オンデマンドバックアップ** は完全なコピーを保持します。**グローバルテーブル** はマルチアクティブ書き込み（最後の書き込みが優先）でリージョン間にレプリケーションし、約1秒のRPOで低レイテンシのローカルアクセスとリージョンレベルの回復性を実現します。**ストリーム** は項目の変更をキャプチャします。キャッシングにはDAXを前面に配置します。
-
-### RDS Proxyと接続管理
-
-データベースには接続数の上限があり、各接続はメモリを消費します。多くのアプリケーションインスタンスやLambda関数が同時に接続を開くと、データベースの接続が枯渇することがあります。**RDS Proxy** は、アプリケーションとRDSまたはAuroraの間に入るマネージド型の接続プーラーです。確立された接続のプールを保持し、アプリケーションセッションをその上で多重化します。フェイルオーバー中もプロキシはアプリケーションの接続を開いたまま維持し、新しいプライマリへ再接続することで、フェイルオーバー時間を短縮しコネクションストームを回避します。Secrets ManagerやIAM認証と統合され、TLSを必須にできます。同じVPC内に配置され、アプリケーションはプロキシエンドポイントに接続します。Lambdaや短命な接続を多数張るアプリケーションで使用します。
-
-### ストレージとファイルの回復性
-
-- **EFS** はリージョン内の複数AZにまたがってデータを保存し（One Zoneクラスでは単一AZ）、別リージョンへレプリケーションできます。
-- **FSx** はWindows File Server、ONTAP、OpenZFSオプション向けのMulti-AZファイルシステムを提供します。
-- **EBS** スナップショットはリージョン間でコピーできます。マルチアタッチ（io1およびio2ボリューム）を使用すると、同じAZ内の少数のNitroインスタンスでクラスター化アプリケーション向けに1つのボリュームを共有できます。
-- **S3** では、バージョニング、レプリケーション（CRRおよびSRR）、Object Lockによって削除に対する保護が追加され、マルチAZストレージクラスによってAZ障害への回復性が得られます。
-
-### 選択基準
-
-| 要件 | 選択肢 |
-|---|---|
-| リレーショナル、自動AZフェイルオーバー、同一エンジン | RDS Multi-AZ |
-| より高速なフェイルオーバー、高い読み取りスケール、クラウドネイティブ | レプリカ付きAurora |
-| 低RPOでのクロスリージョンリレーショナルDR | Aurora Global Databaseまたはクロスリージョンリードレプリカ |
-| キーバリュー、マルチリージョンアクティブアクティブ | DynamoDBグローバルテーブル |
-| 多数の短命な接続またはLambda | RDS Proxy |
-| AZをまたぐ共有ファイルシステム | EFSまたはFSx Multi-AZ |
-
-## 実際の仕組み
-
-Eコマースデータベースを修正する手順は次のとおりです。
-
-1. MySQLインスタンスを、AZ aにライター、AZ bに1つのリーダーを持つAurora MySQLに変換します（スナップショットの復元、またはRDSインスタンスのAuroraリードレプリカを作成して昇格させます）。
-2. Secrets Managerの認証情報を使用して、クラスター用のRDS Proxyを作成します。アプリケーションはTLSを使用してプロキシエンドポイントに接続します。
-3. 読み取り専用レポートの接続先をリーダーエンドポイントに向けます。
-4. 14日間のポイントインタイムバックアップ保持を有効にし、AWS Backupでスナップショットを別リージョンにコピーします。
-5. セッションテーブルでDynamoDBのポイントインタイムリカバリを有効にし、リージョン障害に耐える必要がある場合はグローバルテーブルに変換します。
-6. トラフィックの少ない時間帯にコンソールまたはCLIからフェイルオーバーをテストし、復旧時間を測定します。
+[Aurora エンドポイントガイド](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html#Aurora.Endpoints.Viewing) は `describe-db-clusters` でエンドポイント属性を取得する方法を示しています。この読み取り専用版はサンドボックスクラスター 1 つを対象にエンドポイントとメンバーを表示します。`orders-training` とリージョンを置き換えてください。
 
 ```bash
-aws rds failover-db-cluster --db-cluster-identifier orders-cluster
-aws dynamodb update-continuous-backups --table-name sessions \
-  --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true
+aws rds describe-db-clusters --region eu-west-1 \
+  --db-cluster-identifier orders-training \
+  --query 'DBClusters[0].{Endpoint:Endpoint,ReaderEndpoint:ReaderEndpoint,Members:DBClusterMembers[].{Instance:DBInstanceIdentifier,Writer:IsClusterWriter}}' \
+  --output json
 ```
 
-アプリケーションはエクスポネンシャルバックオフ付きのリトライで再接続するようにし、フェイルオーバーが障害ではなく短い一時停止で済むようにします。
+演習前にライターとマークされたメンバーとエンドポイントを記録し、承認済みフェイルオーバー後に再度確認します。選択メンバーがライター役割を持ち、アプリが引き続きクラスターエンドポイントまたは想定プロキシを使っていることを確かめてください。各メンバーのインスタンスと AZ も記録します。メンバー一覧だけでは別 AZ 配置や顧客向けチェックアウト復旧までは証明できません。
 
-## よくある落とし穴
+RDS Proxy は DB 接続をプール・再利用します。短命なアプリ接続の急増による枯渇を防ぎ、新ライターへの切り替え時の影響を軽減できます。一部のアプリ動作はクライアントセッションを接続へ固定（pinning）します。小さなプールで共有できると仮定せず、実際のドライバーとクエリパターンで接続数と pinning を測定してください。中断トランザクションはエラーを返し得るため、結果不明時は安定したクライアント送信 ID で注文存在を確認し、DB 制約で重複を防ぎます。
 
-- **Multi-AZスタンバイをリードレプリカとして扱うこと。** インスタンス配置モードでは読み取りを処理しません。
-- **Multi-AZで誤削除を防げると期待すること。** バックアップ、ポイントインタイムリカバリ、スナップショットを使用してください。
-- **インスタンスエンドポイントをハードコードすること。** フェイルオーバーを透過的にするため、クラスターエンドポイント、リーダーエンドポイント、プロキシエンドポイントを使用してください。
-- **Lambdaを小規模データベースに直接接続させること。** RDS Proxyを使用してください。
-- **耐久性と可用性を混同すること。** イレブンナインの耐久性があっても、障害時にデータへ到達できるとは限りません。
-- **クロスリージョン設計でのレプリケーション遅延を無視すること。** 遅延が実際のRPOを決定します。
+コミット確認応答を受け取る前に接続が切れた場合、同じ送信 ID での再試行で確認できます。遅延レプリカでの見落としを避けるため結果確認にはライターエンドポイントを使ってください。プール待機、昇格、重いクエリのどれが遅延原因か分かるよう、接続取得エラーとトランザクション実行エラーを別々に計測します。
 
-## 試験のポイント
+## フェイルオーバー、レプリケーション、ポイントインタイムリカバリを分ける
 
-- 提示された可用性とRPOの要件に基づき、RDS Multi-AZ、Aurora、DynamoDBグローバルテーブルを選択します。
-- Multi-AZ（可用性）とリードレプリカ（パフォーマンス）を区別します。
-- コネクションストームを処理しフェイルオーバーの影響を短縮するためにRDS Proxyを使用します。
-- S3の耐久性設計と、レプリケーションやバージョニングが必要になる場面を理解します。
-- ポイントインタイムリカバリの期間とバックアップ機能を把握します。
+複数リージョンからアクセスする DynamoDB セッションでは、グローバルテーブル作成時に整合性モードを選びます。Multi-Region eventual consistency（MREC）は非同期複製し last-writer-wins で競合解決します。Multi-Region strong consistency（MRSC）はレプリカ配置とリージョン要件を伴う別オプションです。対応リージョンとレイテンシ予算に合うか確認してください。単一リージョンテーブルでも 1〜35 日の DynamoDB ポイントインタイムリカバリ（PITR）を使えます。新テーブル復元時はリクエスト受付前に接続先と設定を確認してください。
 
-## まとめ
+誤った SQL 更新は冗長コピーへほぼ即座に反映されます。分離 DB で意図的な誤更新前の既知時点へ復元するリハーサルを行い、注文 ID と合計のサンプルを照合してください。別個のフェイルオーバー演習では、最終確認済み注文時刻、最初の再接続、障害後最初の成功書き込み、重複送信数を記録します。
 
-- RDS Multi-AZは同期スタンバイと自動フェイルオーバーを提供します。インスタンスモードでは読み取りを処理しません。
-- Auroraは6重コピーの共有ボリューム、高速なレプリカ昇格、リージョンDR向けのGlobal Databaseを使用します。
-- DynamoDBはデフォルトでマルチAZであり、35日間のポイントインタイムリカバリとマルチアクティブなグローバルテーブルを備えています。
-- RDS Proxyは接続をプールし、フェイルオーバーを円滑にします。
-- S3の耐久性はイレブンナインです。バージョニングとレプリケーションが論理的損失から保護します。
-- フェイルオーバーに追従するエンドポイントを使用し、バックオフ付きでリトライを行います。
+:::exam-lens 説明された障害に対応する機構を選ぶ
+自動フェイルオーバーにはスタンバイ配置、読み取りトラフィックには読み取り可能レプリカまたはリーダーエンドポイント、論理データ損失には復旧ポイントを使います。接続圧迫が原因なら RDS Proxy を追加します。DB モード選択前に、必要なレジリエンスが AZ 範囲かリージョン全体かを確認してください。
+:::

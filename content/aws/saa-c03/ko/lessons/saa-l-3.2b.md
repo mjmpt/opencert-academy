@@ -1,101 +1,104 @@
 ---
 id: saa-l-3.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.2]
 lang: ko
-title: "배치, 빅데이터 및 이벤트 기반 컴퓨팅: Lambda 크기 조정, AWS Batch, EMR 및 Fargate"
-summary: "배치, 분석 및 이벤트 워크로드에 맞는 관리형 컴퓨팅을 선택하고, 성능 목표를 달성하도록 Lambda와 컨테이너 크기를 조정합니다."
+title: "batch, big data, 이벤트 기반 컴퓨팅: Lambda 크기 조정, AWS Batch, EMR 및 Fargate"
+summary: "이벤트 처리, batch scheduling 또는 분산 분석에 AWS 컴퓨팅 모델을 선택하고 처리량과 마감 시간을 측정합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+    title: "Lambda quotas"
+    checked: 2026-12-23
+    expect: ["30 minutes", "90 minutes", "10,240 mb"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-best-practices.html
+    title: "Best practices for Lambda Managed Instances"
+    checked: 2026-12-23
+    expect: ["90 minutes", "synchronous invocations"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+    title: "Configuring Lambda function memory"
+    checked: 2026-12-23
+    expect: ["10,240", "128 mb"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_lambda_code_examples.html
+    title: "Lambda examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-function-configuration", "get-function-concurrency"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html
+    title: "What is AWS Batch?"
+    checked: 2026-12-23
+    expect: ["batch", "fully managed"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/compute_environments.html
+    title: "Compute environments for AWS Batch"
+    checked: 2026-12-23
+    expect: ["job queues", "compute environments"]
+  - url: https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html
+    title: "AWS Batch job timeouts"
+    checked: 2026-12-23
+    expect: ["timeout", "fargate"]
+  - url: https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html
+    title: "What is Amazon EMR Serverless?"
+    checked: 2026-12-23
+    expect: ["spark", "hive"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS"
+    checked: 2026-12-23
+    expect: ["fargate", "task definition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 세 가지 미디어 workload가 하나의 마감 시간을 공유합니다
+미디어 회사는 하루 종일 clip을 받고 매일 아침 품질 보고서를 게시합니다. 새 clip마다 가벼운 metadata 검사가 필요합니다. 전체 transcoding은 입력당 한 시간 넘게 걸릴 수 있고 게시 전에 끝나야 합니다. 보고 팀은 며칠치 event record를 Spark로 집계합니다. 팀은 인프라 작업을 줄이고 실패한 파일을 알려 주며 전달 약속의 용량 가정을 재현하려 합니다.
+:::
 
-## 시나리오
+## 컴퓨팅을 선택하기 전에 작업 형태를 측정합니다
 
-한 마케팅 분석 회사에는 네 가지 워크로드가 있습니다. 사용자 지정 컨테이너로 매일 밤 40,000개의 이미지 파일을 처리하는 작업, 수 테라바이트의 클릭스트림 데이터를 처리하는 Spark 작업, 업로드 시 1초 이내에 이미지 크기를 조정하는 함수, 그리고 장시간 실행되는 API 서비스입니다. 팀은 현재 이 모든 작업을 위해 큰 EC2 클러스터 하나를 하루 24시간 실행하며 유휴 시간 비용까지 지불하고 있습니다. 각 워크로드에 맞는 관리형 컴퓨팅 서비스를 연결하고 크기를 산정해야 합니다.
-
-## 알아야 할 핵심 내용
-
-### 컴퓨팅 모델 선택
-
-| 워크로드 형태 | 서비스 | 이유 |
+| 요구 사항 | 컴퓨팅 옵션 | 주요 크기 산정 항목 |
 |---|---|---|
-| 짧고, 이벤트로 트리거되며, 트래픽이 불규칙하고, 온디맨드 Event Functions에서 최대 30분 | AWS Lambda | 서버 관리 불필요, 요청별 확장 |
-| 장시간 실행되는 컨테이너 서비스 | ECS 또는 EKS on Fargate | 노드 관리 불필요, 실행 시간 제한 없음 |
-| 수많은 독립 작업 큐, 컨테이너 또는 스크립트, 배치 스케줄러 | AWS Batch | 작업 큐, 스케줄링 및 용량 관리 |
-| 빅데이터 프레임워크(Spark, Hive, Presto, Hadoop) | Amazon EMR | 관리형 클러스터, EMR Serverless, EMR on EKS |
-| 꾸준한 부하, 완전한 제어, 특수 하드웨어 | EC2 | 최대의 유연성 |
-| 여러 서비스에 걸친 단계 오케스트레이션 | Step Functions | 재시도를 지원하는 상태 머신 |
+| 이벤트 도착 시 개별 upload metadata 검증 | AWS Lambda Event Functions | invocation 시간, 메모리, concurrency, event source 동작 |
+| retry 및 queue policy를 사용해 관련 container job 여러 개 예약 | AWS Batch | queue 순서, compute environment 용량, job별 vCPU 및 메모리, 마감 시간 |
+| 독립적으로 오래 실행하는 container task | AWS Fargate의 Amazon ECS | task CPU 및 메모리, 시작 시간, 애플리케이션 상태, 외부 scheduler 필요성 |
+| 기존 분산 Spark aggregation 실행 | Amazon EMR Serverless | worker, 병렬 task, 데이터 배치, 시작과 spill 비용 |
 
-### AWS Lambda 크기 조정
+metadata 검사에는 workload에 맞는 event source가 있는 소형 Lambda function을 사용합니다. 입력 object key와 version을 식별자로 기록해 consumer가 이전 결과인지 알아보게 합니다. 파일 하나가 잘못된 형식이면 job 상태에서 파일을 식별해야 합니다. upload가 갑자기 몰리면 event backlog가 생길 수 있습니다. 비동기 흐름에서는 upload 확인 건수 대신 queue 또는 event path의 데이터 나이와 오류를 모니터링합니다.
 
-Lambda에는 하나의 주요 성능 조절 레버인 **메모리**(128 MB ~ 10,240 MB)가 있습니다. CPU 성능, 네트워크 대역폭, 그리고 임계값 이상에서는 vCPU 수가 메모리에 비례하여 확장됩니다. CPU 바운드 함수는 더 높은 메모리에서 더 빠르게 실행되는 경우가 많으며, 요금은 메모리 곱하기 실행 시간으로 산정되므로 총비용은 비슷하거나 오히려 줄어들 수 있습니다. 여러 설정을 테스트하거나 AWS Lambda Power Tuning 또는 Compute Optimizer for Lambda를 사용해 최적점을 찾으십시오. 기타 조절 레버는 다음과 같습니다.
+On-Demand Lambda Event Function은 invocation당 최대 30분을 허용합니다. Lambda Managed Instances는 동기 호출에 최대 30분, 적격 비동기 및 event source mapping 호출에 최대 90분을 허용합니다. Lambda Managed Instances 가이드는 Amazon MQ와 Amazon DocumentDB event source mapping의 예외를 문서화합니다. 동기 caller의 대기 제한은 더 짧을 수 있으므로 function timeout이 전체 요청 timeout을 결정하지 않습니다. 연속 100분 걸리는 transcoding task에는 container 기반 경로를 선택합니다. 90분 미만의 적격 작업에는 Managed Instances 비용과 운영 모델을 task 시간, runtime, event 처리 요건과 비교합니다.
 
-- **프로비저닝된 동시성(Provisioned concurrency)**: 초기화된 환경을 미리 준비해 두어 지연 시간에 민감한 경로에서 콜드 스타트를 제거합니다.
-- **예약된 동시성(Reserved concurrency)**: 함수에 용량을 예약하고 최대치를 제한하여 하위 시스템을 보호합니다.
-- **SnapStart**: 스냅샷에서 재개하여 지원되는 런타임의 콜드 스타트 속도를 높입니다.
-- **아키텍처**: arm64(Graviton)가 더 저렴하고 빠른 경우가 많습니다.
-- **핸들러 외부에서 초기화**: SDK 클라이언트와 데이터베이스 연결을 환경당 한 번만 생성합니다.
-- **제한 시간 및 재시도**: 예상 실행 시간보다 약간 길게 제한 시간을 설정하십시오. 비동기 호출에는 재시도 횟수와 DLQ 또는 실패 시 대상을 구성하십시오.
-- **이벤트 소스 매핑 배치 크기**: SQS 및 Kinesis의 경우 배치 크기가 클수록 처리량이 향상됩니다.
+## 메모리를 조정하기 전에 배포된 버전을 확인합니다
 
-### 성능을 위한 Fargate와 컨테이너
-
-Fargate 태스크 크기는 vCPU와 메모리를 조합하여 지정합니다(예: 1 vCPU에 2 ~ 8 GB). 측정된 필요량을 충족하는 가장 작은 크기를 선택하십시오. CPU, 메모리 또는 ALB 요청 수를 기준으로 서비스 Auto Scaling을 사용하십시오. Fargate Spot은 중단 가능한 태스크에 대해 더 낮은 가격을 제공합니다. GPU나 특정 인스턴스 유형이 필요한 경우 EC2 용량 기반 ECS를 사용하십시오.
-
-### AWS Batch
-
-Batch는 관리형 EC2, Spot 또는 Fargate 용량에서 배치 컴퓨팅 작업을 컨테이너로 실행합니다. **작업 정의(job definition)**(컨테이너 이미지, vCPU, 메모리, 명령), 우선순위가 있는 **작업 큐(job queues)** 및 **컴퓨팅 환경(compute environments)**을 정의합니다. Batch는 큐를 처리하기 위해 적절한 수의 인스턴스를 시작하고 완료되면 0으로 축소합니다. **배열 작업(Array jobs)**은 인덱스를 사용해 작업 사본 수천 개를 실행합니다. 작업 종속성과 Step Functions 통합으로 파이프라인을 구축할 수 있습니다. 이는 야간 이미지 처리에 적합합니다. 40,000개 항목을 배열 작업으로 제출하고 비용 절감을 위해 Spot을 사용하십시오.
-
-### Amazon EMR
-
-EMR은 Apache Spark, Hive, Presto/Trino, Flink 및 HBase 같은 관리형 빅데이터 프레임워크를 제공합니다. 배포 옵션에는 EC2 클러스터의 EMR(장기 실행 또는 일시적), **EMR Serverless**(클러스터 관리 없이 작업 제출), 그리고 EMR on EKS가 있습니다. 데이터는 대개 S3(EMR File System, EMRFS)에 있으므로 클러스터를 일시적으로 운영할 수 있습니다. 즉 시작하고, 처리하고, 결과를 기록한 뒤 종료합니다. 태스크 노드에는 Spot 인스턴스를 사용하십시오. AWS Glue와 비교하면 Glue는 데이터 카탈로그를 갖춘 서버리스 ETL인 반면 EMR은 프레임워크와 클러스터에 대한 더 많은 제어권을 제공합니다.
-
-### 엣지에서의 분산 컴퓨팅
-
-CloudFront Functions와 Lambda@Edge는 엣지 로케이션에서 코드를 실행하여 최소한의 지연 시간으로 헤더 재작성, 리디렉션 및 권한 부여를 수행합니다. **AWS Local Zones**, **Wavelength** 및 **Outposts**는 컴퓨팅을 사용자나 온프레미스 데이터에 더 가깝게 배치합니다. AWS IoT Greengrass는 디바이스에서 함수를 실행합니다. 사용자까지의 지연 시간이나 데이터 지역성이 핵심 요구 사항일 때 선택하십시오.
-
-### 독립적 확장을 위한 디커플링
-
-생산자와 이러한 컴퓨팅 서비스 사이에 큐를 배치하여 각 측이 독립적으로 확장되도록 하십시오. Lambda를 소비자로 두는 SQS 큐는 백로그에 맞춰 함수를 확장합니다. Auto Scaling 그룹과 연결된 SQS 큐는 인스턴스당 백로그를 기준으로 EC2를 확장합니다.
-
-## 실무 작동 방식
-
-분석 회사를 위한 구성 절차는 다음과 같습니다.
-
-1. 이미지 배치: 이미지 프로세서를 컨테이너로 빌드하고, Batch 작업 정의(2 vCPU, 4 GB)를 등록하고, Spot 기반 컴퓨팅 환경을 생성한 뒤 40,000개 하위 작업으로 구성된 배열 작업을 제출합니다.
-2. 클릭스트림: S3에서 읽어 Spark를 실행하고 결과를 Parquet 형식으로 S3에 쓰는 일시적 EMR 클러스터(또는 EMR Serverless)를 실행합니다.
-3. 업로드 시 이미지 크기 조정: arm64 기반 1,024 MB의 Lambda로 S3 이벤트를 연결하고, 하위 API를 보호하기 위해 예약된 동시성을 설정합니다.
-4. API 서비스: ALB와 요청 수 기준 대상 추적 정책을 적용한 Fargate 기반 ECS 서비스를 사용합니다.
+[get-function-configuration의 AWS CLI 예제](https://docs.aws.amazon.com/cli/latest/userguide/cli_lambda_code_examples.html)는 function 이름에 버전 번호를 붙여 게시된 버전을 검사합니다. 읽기 전용 예제는 미디어 metadata function에 맞추고 runtime, 메모리, timeout 설정만 선택합니다. 구성된 sandbox profile을 사용하고 게시된 training function version과 Region을 대체합니다. 이 projection은 함수의 환경 설정을 출력에 표시하지 않습니다.
 
 ```bash
-aws batch submit-job --job-name resize-nightly --job-queue spot-queue \
-  --job-definition resize:3 --array-properties size=40000
-aws lambda update-function-configuration --function-name resizer --memory-size 1024 --architectures arm64
-aws emr-serverless start-job-run --application-id 00abc123 --execution-role-arn arn:aws:iam::111122223333:role/emr-job \
-  --job-driver '{"sparkSubmit":{"entryPoint":"s3://jobs/clicks.py"}}'
+aws lambda get-function-configuration --region eu-west-1 \
+  --function-name 'clip-metadata-training:2' \
+  --query '{Version:Version,Runtime:Runtime,MemoryMB:MemorySize,TimeoutSeconds:Timeout}' \
+  --output json
 ```
 
-512, 1,024, 2,048 및 3,008 MB에서 Lambda 함수를 측정해 보십시오. 2,048 MB에서의 실행 시간이 1,024 MB에서의 실행 시간의 절반 미만이라면, 더 높은 설정이 더 빠를 뿐만 아니라 비용도 더 저렴합니다.
+후보 구성은 새 게시 버전에 있지만 production event source는 이전 버전을 호출하거나 alias를 대상으로 할 수 있으므로 버전이 중요합니다. 연습에서 event source target과 실제 실행된 버전을 기록합니다. 설정된 timeout은 상한입니다. 관측한 실행 시간으로 메모리 크기 조정 효과를 평가합니다.
 
-## 흔한 실수
+On-Demand Lambda의 CPU는 메모리에 비례해 할당됩니다. 같은 입력 집합을 처리할 때 512 MB에서 1.2초, 1,024 MB에서 0.5초 걸리는 training run을 가정합니다. 단순화한 memory-duration 단위로 보면 첫 설정은 약 0.6 GB-second, 두 번째는 약 0.5 GB-second를 사용합니다. 실제 청구에는 추가 요소가 포함될 수 있습니다. 대표 파일로 구성 메모리와 청구 duration을 비교합니다. 가장 큰 입력과 느린 dependency 오류도 테스트합니다. downstream API를 기다리는 workload는 CPU 제한 변환보다 메모리 조정 효과가 작을 수 있습니다.
 
-- **Lambda에서 장시간 작업을 실행하는 것.** 온디맨드 Lambda Event Functions는 호출당 최대 30분 실행할 수 있습니다. Lambda Managed Instances의 적격 비동기 호출과 이벤트 소스 매핑 호출은 최대 90분 실행할 수 있습니다. 연속 실행 시간이 더 긴 작업은 Batch, Fargate, EMR을 비교하십시오.
-- **기본값 128 MB 메모리를 그대로 두는 것.** CPU 성능도 함께 제한됩니다. 더 큰 크기를 테스트하십시오.
-- **야간 작업에 영구 EMR 클러스터를 유지하는 것.** 일시적 클러스터 또는 EMR Serverless를 사용하십시오.
-- **동시성 한도를 잊는 것.** 이벤트가 폭주하면 계정 동시성을 고갈시켜 다른 함수까지 스로틀링될 수 있습니다.
-- **Spot 중단 처리를 무시하는 것.** Batch가 재시도하지만 작업 자체는 멱등성(idempotent)을 갖추어야 합니다.
-- **호출마다 데이터베이스 연결을 여는 것.** 연결을 재사용하거나 RDS Proxy를 사용하십시오.
+동시성으로 시작 추정치를 계산합니다. function이 초당 200개 요청을 받고 평균 0.5초 실행된다면 이러한 조건에서 안정된 workload는 약 100개의 동시 실행이 필요합니다. 변동을 위한 여유를 더하고 downstream metadata store가 트래픽을 감당하는지 확인합니다. reserved concurrency가 function을 80으로 제한하면 invocation 및 queue 설정에 따라 일부 작업이 throttling되거나 buffer될 수 있습니다. concurrency뿐 아니라 queue age와 완료율도 측정합니다.
 
-## 시험 핵심 포인트
+## batch queue와 완료 증거를 정의합니다
 
-- 설명된 워크로드에 따라 Lambda, Fargate, Batch, EMR 및 EC2 중에서 선택하십시오.
-- 성능 목표를 충족하도록 Lambda 메모리 크기를 조정하고 CPU와의 관계를 설명할 수 있어야 합니다.
-- 프로비저닝된 동시성과 예약된 동시성을 올바르게 구분하여 사용하십시오.
-- Spark 및 Hadoop에는 EMR을, 서버리스 ETL에는 Glue를 선택하십시오.
-- 각 측이 독립적으로 확장되도록 큐를 사용해 생산자와 소비자를 디커플링하십시오.
+AWS Batch는 job을 예약합니다. job definition에는 container image와 리소스 같은 요구 사항이 있습니다. job queue는 제출된 job을 연결된 compute environment로 전달합니다. job 유형, 운영 예산, instance 옵션 제어 필요성에 따라 EC2 또는 Fargate 같은 호환 용량을 선택합니다. 게시 작업과 낮은 우선순위 재처리의 scheduling 우선순위가 다르면 queue를 분리합니다. 최대 capacity를 확인하고 작은 단위로 산정한 job이 사용할 수 있는 컴퓨팅 리소스에 맞는지 확인합니다.
 
-## 요약
+capacity를 기다리는 시간과 처리 시간은 따로 측정합니다. compute function이 정상이어도 startup 또는 queue 대기가 대부분의 window를 소비하면 job은 마감을 놓칠 수 있습니다. 마지막 upload가 03:00에 도착하고 게시가 06:00이라고 가정합니다. 15분 대기, 100분 처리, 20분 검증이면 135분이 걸려 복구에 45분만 남습니다. 전체 재실행은 마감을 놓칠 수 있습니다. encoder가 지원한다면 복구 가능한 checkpoint를 저장하거나 작업을 partition합니다. 성공한 retry가 부분 또는 중복 asset을 게시하지 않아야 합니다.
 
-- Lambda는 짧은 이벤트 기반 작업용입니다. 메모리가 CPU를 결정하며, 더 많은 메모리가 작업당 비용 면에서 더 저렴할 수 있습니다.
-- Fargate는 서버 없이 장수명 컨테이너를 실행합니다.
-- Batch는 관리형 또는 Spot 용량에서 컨테이너화된 작업을 대기열에 넣고 실행합니다.
-- EMR은 빅데이터 프레임워크를 실행하며 일시적 클러스터나 서버리스로 운영하는 것이 이상적입니다.
-- 엣지 컴퓨팅은 사용자와 로컬 데이터에 대한 지연 시간을 낮춥니다.
-- 큐는 생산자와 컴퓨팅이 독립적으로 확장될 수 있게 합니다.
+각 encoder에 vCPU 네 개가 필요하고 queue가 12개를 동시에 실행해야 한다면 해당 job에 사용 가능한 vCPU가 최소 48개인 compute 계획이 필요합니다. 선택한 worker가 job별 메모리 요건을 만족하고 output storage가 동시 쓰기를 수용한다고도 가정합니다. queue 및 실행 중인 encoder 수와 가장 오래된 job 대기 시간을 모니터링합니다. 이를 통해 capacity 한계와 단일 대형 입력으로 인한 지연을 구분합니다.
+
+문서화된 동작에 따라 job timeout과 retry를 설정합니다. [AWS Batch timeout 가이드](https://docs.aws.amazon.com/batch/latest/userguide/job_timeouts.html)는 policy에 따라 다시 시도할 수 있는 실패 attempt와 timeout을 초과해 AWS Batch가 종료하여 retry하지 않는 job을 구분합니다. Fargate job은 14일을 넘겨 실행된다고 기대하면 안 됩니다. 미디어 job은 더 짧지만 취소, retry, 중간 output 정리는 명시적으로 측정해야 합니다.
+
+## 컴퓨팅 준비와 별도로 Spark 결과를 입증합니다
+
+EMR Serverless는 팀이 운영할 cluster 없이 Spark 및 Hive 같은 지원 framework의 runtime을 제공합니다. 품질 보고서에서는 Spark application을 S3 입력, 실행 권한, output 형식에 연결합니다. 최근 며칠만 읽을 때 날짜별 입력 partition은 작업량을 줄일 수 있습니다. 데이터 layout과 skew에 따라 성능은 달라질 수 있습니다. 성공한 job 상태는 query가 성공적으로 끝났음을 나타냅니다. 결과를 검증하려면 행 수와 작고 제어된 데이터셋의 참조 집계를 확인합니다.
+
+그런 다음 metadata 검사 duration 분포, 가장 오래되거나 오래 실행되는 Batch job, Spark job output과 종료 시간을 기록합니다. 늦은 입력과 capacity 압력을 포함한 훈련을 실행합니다. 게시 마감을 계속 충족할 수 있는지, 합의한 cutoff를 적용해야 하는지 확인합니다. 각 workload에서 측정한 제한 요소와 컴퓨팅 옵션을 비교합니다.
+
+:::exam-lens 실행 시간, 패키징, 예약 방식을 맞춥니다
+invocation 및 caller 제한에 맞는 event-driven 처리에는 Lambda가 적합합니다. Fargate는 container 컴퓨팅을 제공하고 Batch는 job scheduling과 queue를 추가합니다. EMR Serverless는 지원되는 분산 분석 framework에 적합합니다. queue 대기, startup, 처리, validation 시간을 포함해 마감을 검증합니다.
+:::

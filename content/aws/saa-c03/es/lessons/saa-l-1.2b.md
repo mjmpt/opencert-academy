@@ -1,118 +1,94 @@
 ---
 id: saa-l-1.2b
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-1.2]
 lang: es
-title: "Proteger las aplicaciones en el borde: WAF, Shield, CloudFront, Cognito y seguridad de APIs"
-summary: "Defiende las aplicaciones públicas frente a DDoS y ataques web, y controla el acceso de los usuarios con AWS WAF, AWS Shield, CloudFront, Amazon Cognito y los autorizadores de API Gateway."
+title: "Proteger aplicaciones en el borde: AWS WAF, Shield, CloudFront y autorización de API"
+summary: "Elija un control de borde, verifique un despliegue escalonado de AWS WAF y mantenga la autorización de la aplicación vinculada a los permisos del llamador."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+    title: "Testing and tuning AWS WAF protections"
+    checked: 2026-12-23
+    expect: ["count mode", "web acl"]
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html
+    title: "Using rate-based rule statements in AWS WAF"
+    checked: 2026-12-23
+    expect: ["evaluation window", "aggregate"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wafv2/get-web-acl.html
+    title: "AWS CLI reference: wafv2 get-web-acl"
+    checked: 2026-12-23
+    expect: ["cloudfront", "us-east-1", "webacl"]
+  - url: https://aws.amazon.com/shield/faqs/
+    title: "AWS Shield frequently asked questions"
+    checked: 2026-12-23
+    expect: ["shield standard", "shield advanced"]
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html
+    title: "Control access to HTTP APIs with JWT authorizers"
+    checked: 2026-12-23
+    expect: ["issuer", "audience", "scope"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html
+    title: "Restrict access to an Application Load Balancer"
+    checked: 2026-12-23
+    expect: ["cloudfront", "origin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Un cambio de protección de pago bloquea a clientes legítimos
+Una empresa de entradas añade un grupo de reglas de AWS WAF antes de su próxima venta. Una prueba en preproducción marca una solicitud de compra legítima. El punto de entrada público de CloudFront debe seguir enrutando las solicitudes válidas, y los detalles privados de los pedidos deben seguir accesibles solo para el cliente autenticado correcto. El ticket de cambio necesita evidencia independiente para el filtro, la ruta de origen y la autorización del cliente.
+:::
 
-Una empresa que vende entradas en línea abre la venta de un concierto muy popular. Durante la última venta, unos bots golpearon la página de inicio de sesión, un intento de inyección SQL llegó al endpoint de búsqueda y un ataque volumétrico ralentizó el sitio durante un rato. Además, la app móvil guarda las contraseñas de los usuarios en su propia base de datos, algo que el equipo de seguridad quiere dejar de hacer. Le piden proteger el borde de la aplicación y trasladar el inicio de sesión de los usuarios a un servicio gestionado.
+## Decida qué control gestiona cada solicitud
 
-## Lo que necesita saber
-### Vectores de amenaza fuera de AWS
-
-La guía del examen menciona amenazas como DDoS e inyección SQL. Se asignan a capas del modelo OSI, y AWS ofrece un servicio para cada capa.
-
-| Amenaza | Capa | Defensa habitual |
+| Requisito | Servicio o control | Verificación |
 |---|---|---|
-| SYN flood, reflexión UDP, DDoS volumétrico | 3 y 4 | AWS Shield, CloudFront, Route 53, Global Accelerator |
-| HTTP flood, tráfico de bots | 7 | Reglas basadas en tasa de AWS WAF, Bot Control, CloudFront |
-| Inyección SQL, cross-site scripting | 7 | Grupos de reglas administradas de AWS WAF |
-| Credential stuffing, toma de control de cuentas | 7 | Prevención de toma de control de cuentas de WAF, Cognito, MFA |
-| Origen expuesto | Red | Restringir el origen a CloudFront, grupos de seguridad, subredes privadas |
+| Inspeccionar y aplicar políticas a solicitudes HTTP | Paquete de protección de AWS WAF, también llamado web ACL | Reglas observadas, ámbito, prioridad, acción y recurso asociado previsto |
+| Mitigar clases de eventos de denegación de servicio distribuida | AWS Shield | Cobertura del endpoint protegido y cualquier ámbito de protección Advanced seleccionado |
+| Almacenar contenido reutilizable en caché y enrutar solicitudes al origen | CloudFront | Comportamiento, restricción de acceso al origen y respuesta al cliente |
+| Autenticar usuarios y emitir tokens de aplicación | Amazon Cognito user pool u otro proveedor de identidad compatible | Inicio de sesión, emisor, audiencia y alcance de token previsto |
+| Aplicar el permiso del llamador para el pedido específico | Autorizador de API Gateway y autorización de la aplicación | Pruebas positivas y negativas de la operación protegida |
 
-### AWS Shield
+AWS WAF evalúa las solicitudes web enviadas a un recurso compatible asociado. Un paquete de protección puede contener AWS Managed Rules, reglas personalizadas y reglas basadas en frecuencia. La prioridad y la acción de cada regla afectan al resultado. Si el equipo tiene una distribución de CloudFront y un endpoint Regional separado, confirme qué recurso está asociado a su paquete de protección previsto. Pruebe la ruta real de la solicitud. La restricción de acceso al origen de CloudFront y las reglas de WAF en el borde abordan controles distintos. Configure el origen para aceptar la ruta de conexión prevista y verifíquelo como parte del despliegue. Para un origen ALB, use una restricción de origen documentada por AWS adecuada para la arquitectura en lugar de suponer que los clientes usarán siempre la dirección de CloudFront.
 
-**Shield Standard** se activa automáticamente para todos los clientes de AWS sin coste adicional y protege frente a los ataques habituales de la capa de red y de transporte (capas 3 y 4). **Shield Advanced** es una suscripción de pago que añade protección para recursos concretos (distribuciones de CloudFront, zonas alojadas de Route 53, aceleradores de Global Accelerator, Elastic Load Balancers, direcciones IP elásticas), detección y mitigación de ataques más grandes, acceso al Shield Response Team, protección de costes por los cargos de escalado causados por ataques, y visibilidad de ataques casi en tiempo real. En el examen, Shield Standard es la respuesta por defecto para "protección básica incluida", y Shield Advanced es la respuesta cuando la pregunta menciona el equipo de respuesta, la protección de costes o el diagnóstico avanzado de ataques.
+AWS Shield Standard ofrece protecciones básicas automáticas para los servicios de AWS compatibles. AWS Shield Advanced atiende requisitos adicionales de protección DDoS para recursos cubiertos cuando se configura adecuadamente. Compruebe las condiciones del servicio y los activos protegidos reales antes de depender de una protección o capacidad de respuesta concreta. Un evento volumétrico distribuido y una regla de autorización de API mal configurada requieren evidencia y responsables distintos.
 
-### AWS WAF
+## Introduzca el filtrado por etapas
 
-AWS WAF es un cortafuegos de aplicaciones web que inspecciona las solicitudes HTTP y HTTPS. Asocie una **ACL web** a un recurso compatible: una distribución de CloudFront, un Application Load Balancer, una API REST de API Gateway, una API de AppSync, un user pool de Cognito o un servicio de App Runner. Una ACL web contiene reglas y grupos de reglas, cada una con una acción: Allow, Block, Count o CAPTCHA/Challenge. Tipos de reglas:
+Comience con tráfico válido habitual de preproducción que represente compras, inicios de sesión, búsqueda en catálogo y solicitudes esperadas de socios. Revise la [guía de pruebas de AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html) e inspeccione las nuevas reglas en modo de conteo antes de aplicarlas. Incluya la revisión de despliegue en producción recomendada por AWS una vez comprendido el comportamiento en preproducción. El modo de conteo muestra coincidencias sin la acción de bloqueo de esa regla. Otra regla de terminación aún puede decidir la solicitud. Revise coincidencias, códigos de estado, latencia y el efecto exacto del cambio antes de habilitar una acción de bloqueo.
 
-- **Grupos de reglas administradas** de AWS (conjunto de reglas base, base de datos SQL, entradas maliciosas conocidas, reputación de IP) o de vendedores del marketplace. Son la forma rápida de cubrir la inyección SQL y el cross-site scripting.
-- **Reglas basadas en tasa** cuentan las solicitudes de una IP (u otra clave de agregación) dentro de una ventana de tiempo y bloquean cuando se supera el límite. Detienen los HTTP floods sencillos y la fuerza bruta.
-- **Reglas personalizadas** comparan conjuntos de IP, geografía, cabeceras, cuerpo, cadenas de consulta y expresiones regulares.
+Las reglas basadas en frecuencia agregan solicitudes según criterios configurados, ventana de evaluación, límite de solicitudes y acción. Decida qué representa la agregación para el sitio. Por ejemplo, muchos clientes reales pueden compartir una dirección corporativa de internet, de modo que un umbral basado solo en la dirección que parece aceptable en una prueba individual puede sorprender a un cliente empresarial. Cuente las solicitudes típicas en ventanas de compra a partir de muestras aprobadas y revise si superan el umbral propuesto. Elija la combinación de protecciones que cumpla los requisitos de despliegue y registre el motivo.
 
-WAF es regional para ALB, API Gateway y otros recursos, y global cuando protege CloudFront. Empiece las reglas nuevas en modo Count, revise los registros y después cambie a Block.
+Mantenga una reversión controlada al último conjunto de reglas aprobado y verifique qué reglas existentes deben seguir aplicándose tras revertir. Una prueba que solo comprueba el código de estado esperado puede pasar por alto una redirección o un fallo devuelto por el origen. Registre si la respuesta provino del control de borde, del autorizador de API o del servicio de negocio. Compare el resultado visible para el cliente con sus señales de observabilidad correspondientes.
 
-### CloudFront como capa de seguridad
+## Inspeccione la configuración en etapas con la AWS CLI documentada
 
-Servir el tráfico a través de Amazon CloudFront oculta el origen y absorbe los ataques volumétricos en el borde. Use HTTPS entre los visitantes y CloudFront, y entre CloudFront y el origen. Para un origen de S3, use **control de acceso de origen (OAC)** para que el bucket acepte solicitudes solo de la distribución y el propio bucket siga privado. Para un origen personalizado como un ALB, añada una cabecera secreta que el origen compruebe, o restrinja el grupo de seguridad del ALB a la lista de prefijos administrada de CloudFront. Las URL firmadas y las cookies firmadas restringen el acceso a contenido de pago o privado. Las restricciones geográficas bloquean o permiten países.
+La [referencia get-web-acl de AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/wafv2/get-web-acl.html) usa el nombre, el ID, el ámbito y la Región para localizar un paquete de protección de WAF. Para un paquete con ámbito CloudFront, use `CLOUDFRONT` y `us-east-1` en la llamada de la CLI. Para una asociación Regional, use su Región y `REGIONAL`. Esta versión de solo lectura supone que ya dispone de un paquete de formación. Sustituya el nombre y el ID de ejemplo.
 
-### Amazon Cognito
-
-Cognito gestiona el inicio de sesión de los clientes de su aplicación. Tiene dos partes:
-
-- Los **user pools** son directorios de usuarios. Gestionan el registro, el inicio de sesión, las políticas de contraseña, MFA, la recuperación de cuenta, la federación social y SAML u OIDC, y emiten JSON Web Tokens (tokens de ID, de acceso y de actualización).
-- Los **identity pools** cambian un token de un user pool, de un proveedor social o de otro proveedor de identidad por credenciales temporales de AWS, de modo que una app móvil puede llamar directamente a S3 o DynamoDB con permisos limitados. Los identity pools también admiten invitados no autenticados con roles restringidos.
-
-Una API REST de API Gateway puede usar un **autorizador de Cognito** que valida los tokens del user pool sin escribir código. Un **autorizador de Lambda** ejecuta lógica personalizada para tokens de otros sistemas. La autorización de IAM (SigV4) encaja en las llamadas de servicio a servicio. Las claves de API y los planes de uso sirven para medir y limitar el uso, y no son un mecanismo de autenticación.
-
-### Otras protecciones para aplicaciones
-
-Use **AWS Firewall Manager** para desplegar en todas las cuentas de una organización las políticas de WAF, Shield Advanced y grupos de seguridad. **AWS Network Firewall** añade inspección con estado y filtrado por dominio dentro de una VPC. **ACM** proporciona los certificados TLS. **Amazon Route 53** resiste los ataques a nivel de DNS y admite registros de alias para los endpoints protegidos.
-
-## Cómo funciona en la práctica
-
-Pasos para endurecer el sitio de venta de entradas:
-
-1. Ponga una distribución de CloudFront delante del ALB. Apunte el DNS (un registro de alias) a la distribución.
-2. Haga que el ALB sea accesible solo desde CloudFront: permita la lista de prefijos administrada de CloudFront en su grupo de seguridad y añada una comprobación de cabecera personalizada.
-3. Cree una ACL web global asociada a la distribución con el conjunto de reglas base administrado de AWS, el grupo de reglas de base de datos SQL y la lista de reputación de IP.
-4. Añada una regla basada en tasa que limite cada IP a 500 solicitudes en cinco minutos en la ruta `/login`. Use Count primero y revise las solicitudes de muestra.
-5. Active el registro de WAF en Amazon Data Firehose o en S3 y revise las solicitudes bloqueadas.
-6. Traslade el inicio de sesión a un user pool de Cognito con MFA activado. Añada un autorizador de Cognito a las rutas de API Gateway.
-7. Suscribe los recursos críticos a Shield Advanced si el negocio necesita el equipo de respuesta y la protección de costes.
-
-Fragmento de una regla basada en tasa en JSON de WAFv2:
-
-```json
-{
-  "Name": "LoginRateLimit",
-  "Priority": 1,
-  "Action": { "Block": {} },
-  "Statement": {
-    "RateBasedStatement": {
-      "Limit": 500,
-      "AggregateKeyType": "IP",
-      "ScopeDownStatement": {
-        "ByteMatchStatement": {
-          "SearchString": "/login",
-          "FieldToMatch": { "UriPath": {} },
-          "TextTransformations": [{ "Priority": 0, "Type": "NONE" }],
-          "PositionalConstraint": "STARTS_WITH"
-        }
-      }
-    }
-  },
-  "VisibilityConfig": { "SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "LoginRateLimit" }
-}
+```bash
+aws wafv2 get-web-acl --scope CLOUDFRONT --region us-east-1 \
+  --name checkout-training --id 11111111-2222-4333-8444-555555555555 \
+  --query 'WebACL.{Name:Name,DefaultAction:DefaultAction,Rules:Rules[].{Name:Name,Priority:Priority,Action:Action,Override:OverrideAction}}' \
+  --output json
 ```
 
-## Errores comunes
+Registre si la regla prevista usa una acción de conteo o de aplicación. Al inspeccionar un grupo de reglas administrado, compruebe tanto la anulación del grupo como cualquier anulación de acción de regla individual en la configuración completa. La proyección anterior muestra el ajuste a nivel de grupo. Confirme qué distribución o recurso Regional usa el paquete inspeccionado. Si el paquete es correcto pero la asociación de destino apunta a otro, la etapa prevista del despliegue no está activa en la ruta probada. Use marcas de tiempo coincidentes entre las métricas de WAF y el servicio protegido para comparar cambios.
 
-- **Esperar que un grupo de seguridad detenga la inyección SQL.** Los grupos de seguridad trabajan en las capas 3 y 4. Use WAF para los contenidos de la aplicación.
-- **Dejar el origen público.** Si los atacantes encuentran la dirección del ALB o del bucket, se saltan CloudFront y WAF. Bloquee el origen.
-- **Bloquear antes de probar.** Una regla nueva en modo Block puede cortar el acceso a usuarios legítimos. Ejecútela primero en Count.
-- **Confundir user pools con identity pools.** Los user pools autentican. Los identity pools autorizan con credenciales de AWS.
-- **Tratar las claves de API como seguridad.** Sirven para identificar clientes y limitar el uso. Para el control de acceso, use autorizadores.
-- **Olvidar la regla de región de las ACL web.** Una ACL web para CloudFront se crea en el ámbito global, y una ACL para un ALB en la misma Región que el ALB.
+## Autorice al cliente por separado del filtrado de solicitudes
 
-## Enfoque del examen
+Para una HTTP API de API Gateway, un autorizador JWT puede comprobar el emisor, la audiencia y los claims de token relevantes de un proveedor de identidad. Configure los alcances de autorización requeridos en la ruta protegida cuando corresponda. Para la API de detalles de pedidos, un cliente autenticado correctamente solo tiene permiso para recuperar su propio pedido. La aplicación debe hacer cumplir esa decisión de propiedad específica del recurso. Pruebe un cliente válido que recupera su pedido sintético, un cliente autenticado de prueba que solicita un pedido que no le pertenece y una solicitud sin la autenticación requerida. Guarde los resultados de las pruebas sin registrar tokens ni datos sensibles de pedidos.
 
-- Relacione la amenaza (DDoS, inyección, bots) con Shield, WAF, CloudFront o la limitación por tasa.
-- Distingue Shield Standard de Shield Advanced.
-- Elija los user pools de Cognito para el inicio de sesión y los identity pools para credenciales temporales de AWS.
-- Escoja el método de autorización de API adecuado para usuarios, tokens personalizados y servicios.
-- Proteja los orígenes con OAC o listas de prefijos para que no se pueda eludir el borde.
+Mantenga explícitos los comportamientos de pago, catálogo y cuenta protegida. Almacene en caché recursos públicos versionados cuando corresponda y configure respuestas privadas para evitar compartir datos específicos de clientes. Pruebe que el estado de autorización esperado llegue a la aplicación cuando intervienen comportamientos de caché y opciones de solicitud al origen. Una prueba positiva es una compra sintética real y una vista de cuenta bajo los controles actualizados. Una prueba negativa confirma que una identidad de prueba fuera de alcance no puede ver los datos. Ejecute ambas en el ejercicio controlado de publicación antes de habilitar reglas de bloqueo y tras el siguiente ajuste de configuración.
 
-## Resumen
+:::exam-lens Elija el control que toma la decisión solicitada
+WAF filtra solicitudes web, Shield aborda la protección DDoS y CloudFront atiende el borde y la ruta de origen. Un autorizador de tokens comprueba el acceso a la ruta de API, mientras que la aplicación sigue decidiendo a qué registros puede acceder el cliente autenticado.
+:::
 
-- Shield Standard es automático. Shield Advanced añade el equipo de respuesta, la protección de costes y una detección más completa.
-- WAF filtra la capa 7 con reglas administradas, reglas basadas en tasa y reglas personalizadas en una ACL web.
-- CloudFront absorbe el tráfico y oculta los orígenes, y OAC mantiene S3 privado.
-- Los user pools de Cognito gestionan el inicio de sesión de los clientes. Los identity pools dan credenciales temporales de AWS.
-- API Gateway ofrece autorizadores de Cognito, Lambda e IAM.
-- Firewall Manager aplica las protecciones en toda la organización.
+## Elija un umbral de promoción y un disparador de reversión
+
+Antes de introducir una nueva regla de WAF, capture las solicitudes permitidas por ruta, el estado de respuesta y el número de coincidencias de WAF. Mantenga el mismo ámbito Regional o CloudFront para observación y aplicación. Revise las coincidencias durante un intervalo activo y otro tranquilo. Incluya una solicitud de compra desde navegador y una solicitud entre servicios que use un cliente aprobado. Un falso positivo en la ruta de confirmación de pedido puede considerarse un incidente comercial grave incluso si la tasa general de errores permanece estable.
+
+Entregue al responsable del cambio una lista de comprobación breve. Confirme el nombre y la prioridad de la regla, revise solicitudes muestreadas aplicando el manejo adecuado de datos sensibles, registre la hora de publicación e identifique quién puede restaurar el comportamiento revisado de conteo. Tras la promoción, compare el conteo de WAF con las respuestas en el borde y los registros de la aplicación. Si una solicitud válida empieza a fallar, identifique primero qué capa la rechazó. Ajuste el ámbito estrecho de la regla tras reproducir el caso en un entorno de formación y repita luego las pruebas de solicitudes permitidas antes de volver a promover.

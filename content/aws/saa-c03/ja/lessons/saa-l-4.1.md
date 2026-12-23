@@ -1,131 +1,119 @@
 ---
 id: saa-l-4.1
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.1]
 lang: ja
-title: "コスト最適化されたストレージ: S3ストレージクラス、ライフサイクルポリシー、適切なサイズのEBS"
-summary: "S3ストレージクラスをアクセスパターンに合わせ、ライフサイクルルールで移行を自動化し、EBSボリュームタイプを選択し、バックアップとスナップショットの増加を制御することでAWS上のストレージコストを削減します。"
+title: "コスト最適化ストレージ: S3クラス、Lifecycle、適正サイズのEBS"
+summary: "アクセス頻度、保持要件、復元時間を使ってストレージ削減額を見積もり、復元を試験します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes"
+    checked: 2026-12-23
+    expect: ["intelligent-tiering", "glacier", "minimum storage duration"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html
+    title: "Transitioning objects using Amazon S3 Lifecycle"
+    checked: 2026-12-23
+    expect: ["128 kb", "transition request"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html
+    title: "Examples of S3 Lifecycle configurations"
+    checked: 2026-12-23
+    expect: ["abortincompletemultipartupload", "noncurrent"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "AWS CLI reference: get-bucket-lifecycle-configuration"
+    checked: 2026-12-23
+    expect: ["lifecycle configuration", "rules"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    title: "Amazon EBS volume types"
+    checked: 2026-12-23
+    expect: ["gp3", "io2"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html
+    title: "Modify a volume with Elastic Volumes"
+    checked: 2026-12-23
+    expect: ["can't decrease", "volume size"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html
+    title: "Archive Amazon EBS snapshots"
+    checked: 2026-12-23
+    expect: ["full snapshot", "archive tier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 古い映像の費用は高いが、編集者は今も必要としている
+映像制作会社は、最近の編集素材と長期保存用の原本を1つのS3 bucketに置いています。6か月を過ぎたobjectの多くはほとんど使われませんが、ストレージ費用は増えています。編集者は直近2か月の素材をすぐ使いたい一方、古い案件は復元にかかる時間を明記できればarchiveから戻すまで待てます。同じaccountには、用途が変わったdatabase向けEBS volumeもあります。チームはarchiveを移す前に総費用を比較し、復元試験を行う必要があります。
+:::
 
-あるメディア企業のAWS請求書を見ると、ストレージコストがコンピュートコストを上回っています。分析では80%のオブジェクトが6か月以上読み取られていないにもかかわらず、900 TBの動画をS3 Standardに保存しています。また、すべてのEC2インスタンスが「高速だから」という理由でio1ボリュームを使用しており、そのほとんどがプロビジョニング済みIOPSの10%未満しか使っていません。さらに、毎晩のEBSスナップショットが永久に保持されています。財務責任者はアーキテクトに対し、データを失ったり編集ワークフローを壊したりせずにストレージ支出を削減する計画を求めました。
+## 想定する読み取り頻度と復元期限でobjectを分ける
 
-## 押さえておくべきこと
-
-### S3ストレージクラス
-
-Amazon S3は、保存、取得、最短保存期間に応じて価格が異なるストレージクラスを提供しています。各アクセスパターンに合ったクラスを選ぶことが、最大のストレージコスト削減につながります。
-
-| クラス | 主なアクセス頻度 | 備考 |
+| 利用パターン | 評価するS3 storage class | 料金または時間の考慮点 |
 |---|---|---|
-| S3 Standard | 高頻度 | 低レイテンシ、取得料金なし |
-| S3 Intelligent-Tiering | 不明または変化する | 少額のモニタリング料金でアクセス層間を自動移動、取得料金なし |
-| S3 Standard-IA | 低頻度だが取得時は高速が必要 | 保存料金が低く、取得料金、最短保存期間、最小オブジェクトサイズ課金あり |
-| S3 One Zone-IA | 低頻度で再作成可能なデータ | 単一AZに保存、低コストだが耐障害性は低い |
-| S3 Glacier Instant Retrieval | まれだがミリ秒単位のアクセスが必要 | アーカイブ価格で即時読み取り可能 |
-| S3 Glacier Flexible Retrieval | アーカイブ（数分から数時間） | 保存料金がさらに低く、速度の異なる取得オプションあり |
-| S3 Glacier Deep Archive | 長期アーカイブ（数時間） | 最も低い保存コスト |
-| S3 Express One Zone | 超低レイテンシ、単一AZ | コスト削減用ではなくパフォーマンス重視のクラス |
+| 新しい案件を頻繁に編集し、利用状況が予測しにくい | S3 Standard | GB単位のretrieval chargeなしで即時アクセス |
+| 公開後にアクセス頻度が変わる | S3 Intelligent-Tiering | 対象objectにはmonitoringとautomation料金。任意のarchive tierには復元待ち時間がある |
+| 古い案件をたまに読むが、すぐ使いたい | S3 Standard-IA | GB単位のretrieval charge、最短保存期間またはobject sizeの課金 |
+| 再作成できるデータをほとんど使わない | S3 One Zone-IA | 単一AZに保存するため低コスト |
+| archive objectを時々すぐ取得する | S3 Glacier Instant Retrieval | 最短期間、最小課金object size、retrieval charge |
+| 原本の復元を待てる | S3 Glacier Flexible RetrievalまたはS3 Glacier Deep Archive | 復元時間、retrieval option、最短保存期間を考慮 |
 
-低頻度アクセスおよびアーカイブクラスでは取得料金が発生し、**最短保存期間**が設定されています。小さなオブジェクトや短命なオブジェクトをこれらに移行すると、Standardに残すより高くつくことがあります。アクセスパターンを予測できないデータにはIntelligent-Tieringが適しています。
+法務または記録管理の担当者に、保持対象と期間を確認します。編集者には、古い映像の復元をどこまで待てるか尋ねます。回答に基づいて移行、期限切れ、復元の対象を決めます。bucket全体を単一のstorage priceで見ず、object groupごとに費用を見積もります。保存byte数、object数、取り込みと移行のrequest、retrieval量、最短期間、保持されるnoncurrent versionを分けて計算します。GBあたりの保存価格が低くても、小さなobjectを頻繁に読む場合や最短期間前に削除する場合は総額が増えることがあります。
 
-### ライフサイクルポリシー
+たとえば古い映像の月額保存費用を似た額だけ減らせるpolicyが2つあるとします。S3 Glacier Flexible Retrievalに保存する方は、編集者が原本を読む前にrestoreが必要です。古いfileを週に何度もすぐ開きたいなら、即時アクセスtierの方が運用上適する場合があります。直近のアクセス記録を使い、復元依頼が特に多い月も比較に含めます。隔離した演習で取り込み、検索、復元、映像を開くまでの時間を測定します。
 
-**S3ライフサイクル**ルールは、経過日数、プレフィックス、タグに基づいてオブジェクトに自動的にアクションを適用します。
+## 対象prefixにLifecycle ruleを設定する
 
-- **移行（Transition）アクション**: 指定日数の経過後にオブジェクトを安価なクラスへ移動します。
-- **有効期限（Expiration）アクション**: オブジェクト、古いバージョン、未完了のマルチパートアップロードを削除します。
+AWSの[Lifecycle設定例](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)には、object移行と未完了multipart uploadの中止例があります。次のJSONはtraining prefix向けに2つのactionを組み合わせた例です。review用資料として使います。日数は演習用であり、変更前に既存bucketの全設定を確認してください。
 
-**バージョニング**が有効な場合、古いバージョンがコストを蓄積し続けます。設定期間後に**非現行バージョン**を期限切れにするルールを追加してください。また、通常のリスト表示には現れないものの課金対象となる**未完了のマルチパートアップロード**も削除します。**S3 Storage Lens**と**Storage Class Analysis**はアクセスパターンを可視化し、移行タイミングの判断に役立ちます。
-
-### ブロックストレージ: EBSボリュームタイプ
-
-| タイプ | 用途 | コストに関する注意 |
-|---|---|---|
-| gp3 (汎用 SSD) | ほとんどのワークロード | ベースライン性能込み、IOPSとスループットをサイズと独立して引き上げ可能 |
-| gp2 | 従来の汎用 | 性能がサイズに連動、通常はgp3のほうが安価 |
-| io2 / io1 (プロビジョンド IOPS SSD) | 高く安定したIOPSを必要とするデータベース | 使用有無にかかわらずプロビジョニングしたIOPSに対して課金 |
-| st1 (スループット最適化 HDD) | ログなどの大規模なシーケンシャルワークロード | GB単価が低い |
-| sc1 (Cold HDD) | ほとんどアクセスされないデータ | EBSの中で最も低コスト |
-
-適正化（ライトサイジング）とは、測定されたニーズを満たすタイプとサイズを選ぶことです。`VolumeReadOps`、`VolumeWriteOps`、スループットなどのCloudWatchメトリクスで実際の使用状況を確認します。IOPS要件が中程度であればio1からgp3へ移行することで大幅にコストを削減できます。**Elastic Volumes**を使えば、デタッチせずにタイプとサイズを変更できます。
-
-### ファイルストレージ
-
-**Amazon EFS**は、一定期間アクセスされなかったファイルを移動するライフサイクル管理機能を備えたStandard、Infrequent Access（およびArchive）ストレージクラスを提供します。**Amazon FSx**は、データ重複排除やキャパシティプールといった独自のコストオプションを備えたマネージドファイルシステム（Windows File Server、Lustre、NetApp ONTAP、OpenZFS）を提供します。
-
-### バックアップとスナップショットのコスト
-
-EBSスナップショットは増分方式ですが、毎日のスナップショットをすべて永久に保持するとコストがかさみます。**Amazon Data Lifecycle Manager**または**AWS Backup**プランを使用して保持期間を設定し、復元時間が許容される場合は長期スナップショットを**EBS Snapshots Archive**階層へ移行します。削除済みボリュームのスナップショットや不要になったAMIは削除してください。
-
-## 実際の仕組み
-
-メディア企業の改善計画は次のとおりです。
-
-```text
-1. 分析: 動画バケットでS3 Storage Class AnalysisとStorage Lensを有効化
-   -> オブジェクトの80%は180日間読み取られておらず、編集作業は直近60日分が対象
-2. プレフィックス raw/ に対するライフサイクルルール:
-   - 60日目: S3 Standard-IAへ移行
-   - 180日目: S3 Glacier Flexible Retrievalへ移行
-   - 非現行バージョン: 30日後に期限切れ削除
-   - 未完了のマルチパートアップロード: 7日後に中止
-3. パターン不明のバケット（マーケティング資産）: S3 Intelligent-Tiering
-4. EBS: CloudWatch IOPSを確認し、3,000 IOPS未満のio1ボリュームをgp3に変換
-5. スナップショット: AWS Backupプランで日次35日保持、月次コピーをアーカイブ
-6. 効果測定: 1か月後と3か月後にCost Explorerでストレージ支出を比較
-```
-
-ライフサイクル設定の例:
-
-```text
+```json
 {
-  "Rules": [{
-    "ID": "raw-video-tiering",
-    "Filter": { "Prefix": "raw/" },
-    "Status": "Enabled",
-    "Transitions": [
-      { "Days": 60,  "StorageClass": "STANDARD_IA" },
-      { "Days": 180, "StorageClass": "GLACIER" }
-    ],
-    "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
-    "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
-  }]
+  "Rules": [
+    {
+      "ID": "training-footage-transition",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "Transitions": [
+        {"Days": 60, "StorageClass": "STANDARD_IA"},
+        {"Days": 180, "StorageClass": "GLACIER"}
+      ]
+    },
+    {
+      "ID": "training-abort-incomplete-upload",
+      "Filter": {"Prefix": "training/footage/"},
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}
+    }
+  ]
 }
 ```
 
-AWS CLIでのボリュームタイプ変更:
+移行日数はobject作成日から数えます。180日目には、60日目にStandard-IAへ移った対象objectは約120日間そこに保存されています。選んだclassで許可される移行と早期削除料金を確認します。保持目標より前にcurrent objectを削除するruleも対象です。abort actionは指定日数後に未完了uploadのpartを削除し、完了済み映像は残します。7日を選ぶ前に稼働中uploadの長さを調べます。AWS documentationによるとabort actionにはtag-based filterを使えません。
 
-```text
-aws ec2 modify-volume --volume-id vol-0abc123 --volume-type gp3 --iops 3000 --throughput 125
+新規または変更されたLifecycle transition設定には、S3の既定最小object sizeが適用されます。128 KB未満のobjectは既定では移行しません。古い設定の一部は異なる既定値を持つ場合があり、明示的なsize filterを使うと文書化された規則の範囲で動作を変えられます。小さなobjectを別に数えます。tiny sidecar fileが100万個あっても、大きな映像fileが同数ある場合より削減額が小さいことがあります。versioningが有効ならcurrentとnoncurrent dataを分けて確認します。業務policyに沿ってnoncurrent retentionを定め、変更後に復旧可能なversionが残ることを確かめます。
+
+[AWS CLI get-bucket-lifecycle-configurationリファレンス](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html)にある読み取り操作で現在の設定を確認します。設定済みのsandbox profileと既存training bucketを使います。
+
+```bash
+aws s3api get-bucket-lifecycle-configuration --bucket studio-archive-training \
+  --query 'Rules[].{ID:ID,Status:Status,Prefix:Filter.Prefix,Transitions:Transitions,Abort:AbortIncompleteMultipartUpload}' \
+  --output json
 ```
 
-アーカイブする前に、編集担当者が過去の映像をどのくらい早く取り出す必要があるか確認します。Glacier Flexible Retrievalの復元には数分から数時間かかります。編集者が時折即時アクセスを必要とする場合は、保存単価が高くてもGlacier Instant Retrievalのほうが適しています。
+対象prefixに作業中の映像が含まれず、保持するデータにretention ruleが適用されることを確認します。移行可能時期を過ぎたらtraining bucketのsample objectでstorage classを確認します。有効な設定があればruleの存在は分かりますが、想定objectに処理が済んだとは限りません。後日請求を比べられるよう、予定日と観測結果をticketに残します。
 
-### トータルコストで考える
+## 実測値からblockとfile storageを適正化する
 
-保存単価が最も安いストレージクラスが、常に最も安い選択とは限りません。保存料金、取得料金、リクエストコスト、最短保存期間、早期削除料金を合計し、想定されるアクセスパターンと比較します。めったに使わないクラスでも年次監査で大量に読み取られると、Standard-IAより高くなる場合があります。大規模なデータセットを変更する前に、AWS Pricing Calculatorでいくつかシナリオを試算してください。
+EBS候補volumeでは、peakと通常時のIOPS、throughput、latency、接続先instanceの上限を集めます。io2のprovisioned performanceを下げる前に、gp3で実測要件を満たすか確認します。volume type変更でlatencyが変わることがあるため、test workloadで確認します。Elastic Volumesは対応条件の下で、instanceを置き換えずにvolume type、容量、performanceを変更できますが、EBS volumeをその場で縮小することはできません。未使用のprovisioned spaceには、小さなvolumeへ移行する計画を立てるか、現行仕様に適合する可変型volumeを検討します。
 
-## よくある落とし穴
+backupは稼働中storageと分けて数えます。通常のEBS snapshotはincrementalです。archive snapshotはarchive tierでfull snapshotへ変換され、通常利用の前にstandard tierへ戻す必要があります。長期間保持し復元がまれなsnapshotと、保持を続けるincremental snapshotを、適用されるarchive最短期間も含めて比較します。代表的なrestoreを試し、待ち時間を測って復元snapshotから使い捨てvolumeを作ります。担当者が適切なsnapshotを見つけ、データを検証できるまで復旧policyを確定しません。
 
-- **小さなオブジェクトをIAやGlacierクラスへ移行すること。** 最小オブジェクトサイズとオブジェクト単位の課金が節約分を上回ることがあります。
-- **バージョニング有効バケットで非現行バージョンを忘れること。** 気付かないうちに請求額が膨らみます。
-- **未完了のマルチパートアップロードを放置すること。**
-- **使われていないプロビジョンドIOPSに課金し続けること。** 計測したうえでgp3へ適正化してください。
-- **保持ポリシーなしでスナップショットを永久に保存すること。**
-- **すぐ必要になるデータをアーカイブし**、結果として迅速取得の料金を支払うこと。
+:::exam-lens access要件を満たす最小費用を選ぶ
+requestとretrievalの料金、最短期間、復旧期限を含めて比較します。Lifecycle ruleは対象data setを絞り、移行と保持versionの両方を確認します。稼働中EBSのperformanceを適正化し、backup復旧経路は別に試験します。
+:::
 
-## 試験のポイント
+## access patternに照らして実際の削減額を測る
 
-- アクセスパターンと耐久性の要件に合わせてS3ストレージクラスを選択します。
-- 移行、有効期限、非現行バージョン、マルチパートアップロード向けのライフサイクルルールを設計します。
-- メトリクスをもとにEBSボリュームタイプを選択し適正化します。
-- 保持ポリシーとアーカイブ階層でバックアップとスナップショットのコストを制御します。
+最初のreview月は代表cohortを選び、移行前のobject数とbyte数、移行済みobject、retrieval request、retrieval byte数を記録します。保持byte数と処理request数で正規化し、比較可能な期間同士を比べます。保存単価が下がっただけで結論を出さず、移行とretrievalの料金も請求で確認します。
 
-## まとめ
-
-- S3クラスをアクセスパターンに合わせ、不明な場合はIntelligent-Tieringを使用します。
-- ライフサイクルルールは古いバージョンを含めて移行と削除を自動化します。
-- gp3はコスト効率の良い標準EBSタイプであり、プロビジョンドIOPSは本当に必要な場合のみ課金します。
-- スナップショットとバックアップに保持期間を設定し、長期コピーをアーカイブします。
-- 取得料金や最短保存期間を含めたトータルコストを比較します。
+versioningを使う場合は古いversionとcurrent versionを別々にsampleします。current keyに一致するfilterだけでは、noncurrent actionがないと過去versionが蓄積する場合があります。review担当が適用時期を判断できるよう、versionがnoncurrentになった日を保持します。expiration変更前にdata ownerと許容保持期間を合意します。retrieval試験が期限を満たさない場合は、時間制約のあるcohortを適切なtierに残し、残りのobjectでモデルを再計算します。
+:::

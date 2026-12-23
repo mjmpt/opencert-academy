@@ -1,105 +1,100 @@
 ---
 id: saa-l-3.3
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.3]
 lang: fr
-title: "Choisir des bases de données haute performance : moteurs, relationnel contre non relationnel et options spécialisées"
-summary: "Sélectionnez le type de base de données, le service et le moteur adaptés au modèle de données et au schéma d'accès."
+title: "Choisir des bases performantes : moteurs, relationnel ou non relationnel et options spécialisées"
+summary: "Associez modèle de données, schéma d'accès et fraîcheur requise à une base, puis vérifiez le coût d'une lecture représentative."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB?"
+    checked: 2026-12-23
+    expect: ["key-value", "document"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+    title: "DynamoDB read/write capacity modes"
+    checked: 2026-12-23
+    expect: ["on-demand", "provisioned"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+    title: "DynamoDB read and write operations"
+    checked: 2026-12-23
+    expect: ["4 kb", "strongly consistent", "one-half read unit"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html
+    title: "Amazon DynamoDB examples using AWS CLI"
+    checked: 2026-12-23
+    expect: ["get-item", "return-consumed-capacity"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    title: "Quotas and constraints for Amazon Aurora"
+    checked: 2026-12-23
+    expect: ["256 tib", "128 tib", "storage size limits"]
+  - url: https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html
+    title: "What is Amazon MemoryDB?"
+    checked: 2026-12-23
+    expect: ["valkey", "redis oss"]
+  - url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+    title: "What is Amazon Redshift?"
+    checked: 2026-12-23
+    expect: ["data warehouse", "serverless"]
+  - url: https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html
+    title: "Amazon Timestream for LiveAnalytics availability change"
+    checked: 2026-12-23
+    expect: ["close new customer access", "6/20/25"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Le lancement d'un jeu réunit quatre charges de base de données
+Un jeu mobile a besoin de lire les profils par identifiant de joueur, de gérer un registre d'inventaire pour les achats, de produire un classement et d'exécuter un rapport nocturne de rétention. Le prototype initial place tout dans une instance MySQL. Le rapport lit assez de données pour retarder les demandes de profil pendant la pointe du soir. Le ticket d'architecture demande un modèle de données distinct et une vérification des performances pour chaque flux.
+:::
 
-Une société de jeux mobiles développe trois nouvelles fonctionnalités : les profils et l'inventaire des joueurs (des millions de recherches par identifiant de joueur avec une latence de quelques millisecondes), un classement mis à jour en permanence et consulté par tout le monde, et une tâche de reporting nocturne qui joint des milliards d'événements pour identifier les tendances de rétention. L'équipe propose une seule grande base de données MySQL pour tout cela. Vous devez associer chaque exigence au magasin de données et au moteur appropriés.
+## Définir d'abord le contrat de lecture et d'écriture
 
-## Ce qu'il faut savoir
+Décrivez les informations que l'application connaît avant sa requête. Une lecture de profil connaît l'identifiant du joueur et récupère un seul élément. Le classement demande les cent meilleurs scores et tolère un court délai de mise à jour. Un achat doit enregistrer ensemble une commande et une modification d'inventaire. Le rapport de rétention parcourt l'historique des événements, regroupe les enregistrements et joint plusieurs jeux de données. Chaque opération a une forme de requête et une exigence de cohérence différentes. Reprendre le schéma d'une opération pour les autres systèmes peut rendre les nouveaux chemins de lecture et d'écriture coûteux ou difficiles à vérifier.
 
-### Partir du schéma d'accès
+| Opération | Option à évaluer | Raison de l'examiner |
+|---|---|---|
+| Lire ou modifier un joueur par identifiant stable | DynamoDB | Lecture directe d'un élément et répartition du trafic sur les clés de nombreux joueurs |
+| Enregistrer un achat et rapprocher l'inventaire correspondant | Amazon RDS ou Amazon Aurora | Schéma relationnel, jointures, contraintes et sémantique transactionnelle |
+| Classer des scores avec des mises à jour rapides et une lecture en mémoire | ElastiCache avec un moteur compatible ou MemoryDB | Déterminer si un autre stockage est la source de vérité ou si une base primaire en mémoire durable est nécessaire |
+| Parcourir et agréger l'historique de rétention | Redshift ou conception analytique avec Athena et S3 | Exécuter le traitement analytique séparément du chemin des profils et des achats |
 
-Le choix de la base de données découle des questions que pose l'application. Posez-vous les questions suivantes :
+Amazon RDS fournit des moteurs relationnels gérés. Choisissez le moteur selon la compatibilité applicative, les fonctions SQL et les exigences de migration. Aurora propose des moteurs compatibles avec MySQL et PostgreSQL, ainsi qu'un volume de cluster distribué. La taille maximale de volume prise en charge varie selon la version du moteur. La documentation AWS actuelle indique jusqu'à 256 Tio pour certaines versions compatibles et des limites inférieures, notamment 128 Tio, pour d'autres. Vérifiez la prise en charge des extensions et des limites de taille avec la version exacte du moteur. Utilisez l'instance d'écriture du cluster pour une lecture qui doit refléter l'achat tout juste validé.
 
-- **Modèle de données** : tables avec relations et jointures, documents, clé-valeur, graphe, séries temporelles, colonnes larges.
-- **Schéma d'accès** : orienté lecture ou orienté écriture, recherches ponctuelles ou requêtes complexes, OLTP (nombreuses petites transactions) ou OLAP (grands balayages analytiques).
-- **Cohérence et transactions** : cohérence forte, transactions ACID sur plusieurs lignes ou tables.
-- **Échelle et latence** : taille, requêtes par seconde, distribution mondiale.
-- **Modèle opérationnel** : géré, sans serveur, compatibilité avec un moteur existant.
+Pour le classement, un ensemble trié peut conserver un score et fournir des opérations de rang. Vérifiez le comportement lorsque deux joueurs ont le même score ou lorsqu'une mise à jour arrive deux fois. Déterminez si le classement peut être reconstruit à partir d'un ensemble durable de résultats de partie. Un classement reconstructible peut se trouver derrière un cache. Un service dont les structures en mémoire sont la base primaire exige une conception de durabilité. Amazon MemoryDB est compatible avec Valkey et Redis OSS. Comparez les versions du moteur et des commandes au client de l'application, puis incluez une requête de classement représentative dans le test de performance.
 
-### Relationnel : Amazon RDS et Aurora
+Des bases spécialisées représentent directement d'autres modèles d'accès. Amazon Neptune convient au parcours de relations. Amazon DocumentDB convient aux charges documentaires compatibles avec les fonctions MongoDB prises en charge, après vérification de compatibilité. Amazon OpenSearch Service convient à la recherche et à l'analytique des journaux. Évaluez une offre de séries temporelles pour les métriques horodatées. Amazon Timestream for LiveAnalytics a fermé l'accès aux nouveaux clients en juin 2025. Vérifiez donc quelle option de séries temporelles est disponible pour un nouveau déploiement.
 
-**Amazon RDS** gère MySQL, MariaDB, PostgreSQL, Oracle Database, SQL Server et Db2 : provisionnement, application de correctifs, sauvegardes, Multi-AZ et réplicas en lecture. Vous choisissez une classe d'instance et un stockage (gp3, io2, etc.). **Amazon Aurora** est le moteur relationnel natif cloud d'AWS compatible avec MySQL et PostgreSQL. Il stocke les données dans un volume de cluster distribué qui croît automatiquement par segments (jusqu'à 256 Tio selon la version, avec un plafond inférieur pour certaines versions) et offre un débit plusieurs fois supérieur à celui de MySQL et PostgreSQL standard selon AWS. Aurora ajoute une promotion rapide des réplicas, les réplicas Aurora, Global Database, Serverless v2 et Aurora I/O-Optimized pour les charges intensives en E/S. Utilisez des bases relationnelles pour les données structurées, les jointures et les transactions.
+## Mesurer la capacité de lecture sur une clé DynamoDB représentative
 
-**Choix du moteur** : le choix entre MySQL et PostgreSQL dépend principalement des compétences existantes et des fonctionnalités (PostgreSQL propose des types de données et extensions plus riches, comme PostGIS). Oracle et SQL Server sont choisis pour la compatibilité applicative ou les licences. Pour les **migrations homogènes** (même moteur, par exemple Oracle vers RDS for Oracle), utilisez les outils natifs ou AWS DMS. Pour les **migrations hétérogènes** (Oracle vers Aurora PostgreSQL), utilisez AWS Schema Conversion Tool ou DMS Schema Conversion avec DMS pour transférer les données.
+Modélisez la table des profils autour de la clé déjà connue du service. Avec une clé de partition `playerId`, une requête peut récupérer l'élément du joueur concerné. Si la table utilise aussi une clé de tri, fournissez les deux éléments à `GetItem`. Si l'équipe d'assistance doit lister de nombreux joueurs selon une autre clé, créez un chemin de requête adapté et incluez son coût et son effet sur les écritures. Évitez de concentrer tous les événements d'une journée chargée sur une seule clé. Un grand nombre de valeurs distinctes n'aide que si le trafic est effectivement réparti entre elles.
 
-### Non relationnel : DynamoDB
-
-DynamoDB est une base de données clé-valeur et document sans serveur offrant une latence de quelques millisecondes à toute échelle, avec réplication multi-AZ automatique. Les données sont organisées par une **clé de partition** (et une clé de tri facultative). Les requêtes sont efficaces lorsqu'elles utilisent la clé. Concevez la table autour des schémas d'accès plutôt qu'autour des entités, et évitez les partitions chaudes en choisissant des clés à forte cardinalité. Fonctionnalités : **modes de capacité** (à la demande, facturé par requête et adapté au trafic imprévisible, et provisionné avec mise à l'échelle automatique pour le trafic prévisible), index secondaires globaux, index secondaires locaux, **transactions**, TTL, Streams, tables globales, **DAX** pour des lectures de l'ordre de la microseconde et restauration à un instant donné. DynamoDB est mal adapté aux jointures ad hoc et à l'analytique complexe.
-
-### Autres bases de données spécialisées
-
-| Besoin | Service |
-|---|---|
-| Mise en cache en mémoire, classements, sessions, latence inférieure à la milliseconde | Amazon ElastiCache (Redis OSS ou Valkey, Memcached), Amazon MemoryDB (base de données principale durable compatible Redis) |
-| Analytique, entrepôt de données sur des données structurées | Amazon Redshift (en colonnes, traitement massivement parallèle, Redshift Serverless, Spectrum pour S3) |
-| Documents compatibles MongoDB | Amazon DocumentDB |
-| Colonnes larges, compatible Cassandra | Amazon Keyspaces |
-| Relations de graphe | Amazon Neptune |
-| Séries temporelles (IoT, métriques) | Amazon Timestream for InfluxDB. Timestream for LiveAnalytics est réservé aux clients existants. |
-| Recherche et analytique de journaux | Amazon OpenSearch Service |
-
-### Adéquation au scénario
-
-- Profils des joueurs par identifiant : **DynamoDB** (clé-valeur, évolutif, faible latence), éventuellement avec DAX.
-- Classement : un **ensemble trié (sorted set)** Redis dans ElastiCache ou MemoryDB, qui classe et met à jour en mémoire.
-- Rapports de rétention : **Redshift** ou Athena sur des données dans S3. Les requêtes analytiques lourdes n'ont pas leur place sur la base transactionnelle.
-- Facturation et achats nécessitant des transactions et une intégrité relationnelle : **Aurora** ou RDS.
-
-### Planification de la capacité de base de données
-
-Pour RDS et Aurora, choisissez la classe d'instance (vCPU et mémoire), le type de stockage et les IOPS. Les IOPS provisionnées (io2 ou io1) conviennent aux E/S soutenues et intensives. Aurora Serverless v2 mesure la capacité en unités de capacité Aurora (ACU) qui évoluent par petits paliers. Pour DynamoDB, la capacité se mesure en **unités de capacité** de lecture et d'écriture (provisionnée) ou par requête (à la demande). Une RCU offre une lecture à cohérence forte par seconde pour des éléments jusqu'à 4 Ko, et une WCU offre une écriture par seconde pour des éléments jusqu'à 1 Ko. Les lectures à cohérence éventuelle coûtent moitié moins. Planifiez pour le pic plus la croissance, et utilisez la mise à l'échelle automatique.
-
-## Comment cela fonctionne en pratique
-
-Conception pour la société de jeux :
-
-1. Créez une table DynamoDB `Players` avec la clé de partition `playerId`, le mode à la demande pour le lancement, la restauration à un instant donné activée et le TTL pour les éléments temporaires.
-2. Placez DAX en frontal si les lectures de profil dominent et qu'une latence de l'ordre de la microseconde importe.
-3. Créez un cluster MemoryDB ou ElastiCache for Redis pour le classement. Utilisez `ZADD` et `ZREVRANGE`.
-4. Envoyez les événements de jeu en continu vers S3 via Amazon Data Firehose et interrogez-les avec Redshift ou Athena pour l'analytique de rétention.
-5. Conservez les paiements dans Aurora PostgreSQL avec Multi-AZ et un point de terminaison de lecteur pour les rapports devant être cohérents avec les transactions.
+L'[exemple AWS CLI DynamoDB GetItem](https://docs.aws.amazon.com/cli/latest/userguide/cli_dynamodb_code_examples.html) récupère un élément et indique la capacité de lecture consommée. L'adaptation en lecture seule ci-dessous suppose qu'une table d'entraînement existe déjà, avec une clé de partition chaîne `playerId` et sans clé de tri. Remplacez le nom de table, l'identifiant du joueur de test et la région. Pour le calcul d'exemple, utilisez un profil jetable dont la taille d'élément mesurée est comprise entre 4 et 8 Ko.
 
 ```bash
-aws dynamodb create-table --table-name Players \
-  --attribute-definitions AttributeName=playerId,AttributeType=S \
-  --key-schema AttributeName=playerId,KeyType=HASH --billing-mode PAY_PER_REQUEST
+aws dynamodb get-item --region eu-west-1 --table-name PlayersTraining \
+  --key '{"playerId":{"S":"player-991"}}' \
+  --consistent-read --return-consumed-capacity TOTAL \
+  --query 'ConsumedCapacity.{Table:TableName,Units:CapacityUnits}' \
+  --output json
 ```
 
-```text
-ZADD leaderboard 4200 player:991
-ZREVRANGE leaderboard 0 9 WITHSCORES
-```
+Le [guide DynamoDB de lecture et d'écriture](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html) décrit les lectures par unités de 4 Ko. Pour un élément de 6 Ko, arrondissez à deux unités. Dans cet exemple, une lecture fortement cohérente consomme deux unités. Une lecture éventuellement cohérente du même élément en consomme une, et une lecture transactionnelle de taille équivalente en consomme quatre. En mode provisionné, environ 500 lectures fortement cohérentes de ces éléments par seconde requièrent 1 000 unités de capacité de lecture pour ces requêtes. Le trafic d'autres parties de la table et de ses index nécessite aussi de la capacité. La commande en lecture seule projette la consommation réelle sans afficher le profil.
 
-Exemple de capacité : un élément de 6 Ko lu avec cohérence forte nécessite 2 RCU par lecture (6 divisé par 4, arrondi au supérieur). À 500 lectures par seconde, cela représente 1 000 RCU, ou 500 RCU avec des lectures à cohérence éventuelle.
+La capacité à la demande est utile lorsque les arrivées sont difficiles à prévoir. Elle reste soumise à des quotas et à un comportement de montée en capacité. Exercez la pointe attendue et surveillez les requêtes limitées ainsi que leur latence. Le mode provisionné permet de définir une capacité pour une demande stable et d'utiliser Auto Scaling. Dans les deux modes, modélisez la taille des éléments, le débit maximal et l'amplification des écritures liées aux index. Un test de charge avec uniquement de petits profils ne représente pas une table de production comportant de grands attributs d'inventaire.
 
-## Pièges courants
+Pour l'inventaire, comparez le coût d'une lecture de profil contenant tous les éléments historiques au coût d'une clé qui récupère uniquement l'équipement actif. Si les contrôles de limite et la plupart des écrans de jeu n'ont besoin que de cet équipement, il peut mériter un élément distinct des objets cosmétiques archivés. Utilisez les tailles réelles des attributs sérialisés lors de la mesure. Vérifiez si les données du joueur restent sous le premier seuil d'unité de lecture et ce qui se produit quand les joueurs ajoutent des objets. Préservez les règles transactionnelles ou de validation des modifications couvrant plusieurs éléments.
 
-- **Une seule base de données pour chaque charge de travail.** Les besoins transactionnels, analytiques et de cache diffèrent.
-- **Modéliser DynamoDB comme un schéma relationnel.** Partez des schémas d'accès.
-- **Clés de partition chaudes.** Une clé telle que la date concentre les écritures. Ajoutez des suffixes ou choisissez une clé bien répartie.
-- **Exécuter de l'analytique sur la base OLTP.** Cela ralentit l'application. Utilisez Redshift, Athena ou un réplica.
-- **Choisir un outil de migration sans vérifier le changement de moteur.** Des moteurs différents nécessitent une conversion de schéma.
-- **Ignorer la taille des éléments dans le calcul de capacité.** Les éléments volumineux multiplient les unités de capacité.
+## Vérifier les frontières entre services avec transactions et analytique
 
-## Points clés de l'examen
+Lors de l'exercice, créez un paiement synthétique et une modification d'inventaire, puis vérifiez que l'application enregistre les deux selon le contrat transactionnel convenu. Contrôlez une lecture de profil avec le niveau de cohérence approprié. Envoyez deux fois le même résultat de partie et confirmez que le classement suit la politique de mise à jour voulue. Avant de tester un volume de production, exécutez la requête de rétention sur un petit ensemble connu d'événements. Consignez le nombre d'enregistrements analysés et rejetés ainsi que l'heure limite du rapport. Ces éléments permettent de vérifier séparément la base et l'analytique.
 
-- Choisir entre RDS, Aurora, DynamoDB, ElastiCache, Redshift et les autres bases de données spécialisées.
-- Décider d'un moteur de base de données, notamment MySQL contre PostgreSQL et migrations homogènes contre hétérogènes.
-- Planifier la capacité : classes d'instances, IOPS provisionnées, modes et unités de capacité DynamoDB.
-- Reconnaître les schémas d'accès aux données : orienté lecture, orienté écriture, clé-valeur, analytique.
-- Sélectionner des options de base de données sans serveur pour une charge variable.
+Pour comparer l'application repensée au prototype, exécutez le rapport de rétention pendant le même trafic contrôlé de joueurs que dans le test d'origine. Mesurez séparément le délai de fin du rapport et la latence des lectures de profil. Avant de modifier la taille de la base des profils, examinez si une dépendance d'ingestion commune est saturée. Vérifiez que le rapport nocturne isolé utilise toujours l'historique des achats et des joueurs attendu lorsque certains événements arrivent en retard.
 
-## Résumé
+Si la lecture directe d'un élément doit avoir une latence de l'ordre de la microseconde, mesurez la part des lectures répétées qui peut tolérer une cohérence éventuelle avant de choisir un accélérateur. Un cache manquant ou une lecture fortement cohérente peut nécessiter un accès à la table DynamoDB sous-jacente. Comparez la charge mixte complète, pas seulement les requêtes en cache. Si un élément grossit beaucoup au fil du temps, séparez les données rarement utilisées par le chemin du profil afin que les lectures répétées restent légères, si le modèle d'accès le permet.
 
-- Choisissez la base de données selon le modèle de données et le schéma d'accès, et non par habitude.
-- RDS et Aurora servent les charges relationnelles. Aurora ajoute l'évolutivité et la disponibilité natives du cloud.
-- DynamoDB est le magasin clé-valeur et document sans serveur pour une latence de quelques millisecondes à grande échelle.
-- ElastiCache et MemoryDB répondent aux besoins en mémoire. Redshift gère l'analytique.
-- Les migrations homogènes utilisent des outils natifs ou DMS. Les migrations hétérogènes ajoutent la conversion de schéma.
-- Planifiez la capacité avec les classes d'instances, les IOPS et les unités de capacité.
+:::exam-lens Décider selon le schéma d'accès et l'exigence d'exactitude
+Utilisez un stockage relationnel pour les transactions et jointures de l'application, DynamoDB pour un accès conçu autour des clés et un moteur analytique pour les grands scans. Plusieurs formes de charge peuvent exploiter le même historique d'événements avec des représentations différentes. Vérifiez la cohérence et la taille des éléments avant de convertir un taux de requêtes en estimation de capacité.
+:::

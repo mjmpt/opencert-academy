@@ -1,118 +1,99 @@
 ---
 id: saa-l-4.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-4.2]
 lang: zh-hans
-title: "成本优化的计算：购买选项、Spot、Savings Plans 与合理配置"
-summary: "通过在 On-Demand、Savings Plans、Reserved Instances 和 Spot 之间选择、使用 Compute Optimizer 合理配置、采用 Graviton 和无服务器架构以及调度非生产资源，降低 EC2 和容器计算成本。"
+title: "成本优化的计算：Savings Plans、Spot 与按使用量付费"
+summary: "先测量工作负载基线，再比较计算承诺、Spot 中断恢复和容量保障。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
+    title: "AWS Savings Plans types"
+    checked: 2026-12-23
+    expect: ["compute savings plans", "ec2 instance savings plans", "fargate"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html
+    title: "Using the Savings Plans utilization report"
+    checked: 2026-12-23
+    expect: ["utilization", "commitment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html
+    title: "AWS CLI reference: get-savings-plans-utilization"
+    checked: 2026-12-23
+    expect: ["--time-period", "usedcommitment"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "Spot Instance interruption notices"
+    checked: 2026-12-23
+    expect: ["two minutes", "hibernation"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+    title: "Reserved Instances for Amazon EC2 overview"
+    checked: 2026-12-23
+    expect: ["billing discount", "reserved instances"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+    title: "Amazon EC2 On-Demand Capacity Reservations"
+    checked: 2026-12-23
+    expect: ["availability zone", "capacity reservation"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html
+    title: "What is AWS Compute Optimizer?"
+    checked: 2026-12-23
+    expect: ["recommendations", "utilization metrics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 三种计算工作负载出现在同一张账单上
+一家出版商每周持续运行 EC2 Web fleet，在图书发布时增加工作进程，并运行可从检查点恢复的渲染任务。其 staging fleet 在夜间也会运行，尽管没有人使用。财务部门询问哪些支出可以承诺，哪些成本可以随需求下降。运维工单要求证明，任何变更后发布流量和渲染截止时间仍能满足要求。
+:::
 
-一家在线零售商运行着 120 台 EC2 实例，全部采用按需（On-Demand）计费。生产环境 Web 服务器全天候运行在大型实例上，但 CPU 利用率仅约 15%。夜间图像处理任务运行在一组每天闲置 20 小时的集群上。开发和测试环境在整个周末都保持开机。CFO 要求架构团队在本季度将计算支出削减三分之一，同时不能影响面向客户的网站性能。
+## 改变购买方式前先测量基线需求
 
-## 核心知识
+按小时和月份列出每种工作负载的用量，并将稳定且符合资格的计算与可变用量分开。使用 AWS Compute Optimizer 建议和 CloudWatch 数据发现规格过大的资源，同时检查指标和观察周期。实例月平均值较低，但如果每周都要处理一小时高峰，它仍可能规格合适。应使用真实请求组合收集峰值期间的延迟、吞吐量和资源压力。先调整工作负载规格，再让承诺覆盖团队预计会持续使用的资源。
 
-### 购买选项
+如果 staging fleet 只在排定工作时间运行，应检查自动启动和停止时间，并指定例外情况的负责人。停止 EC2 实例可以暂停实例计算费用，但 EBS 卷等其他资源仍可能收费。Staging 可能仍需运行夜间批处理或测试。确认计划允许这些工作负载，记录时区，并验证关键测试能按时运行。孤立存储和其他资源应单独审查。
 
-| 选项 | 承诺期限 | 折扣 | 最适用场景 |
-|---|---|---|---|
-| On-Demand | 无 | 无 | 短期、不可预测或全新的工作负载 |
-| Savings Plans (Compute) | 1 年或 3 年的每小时美元消费承诺 | 显著 | 跨 EC2、Fargate 和 Lambda，任意实例系列或区域的稳定使用量 |
-| Savings Plans (EC2 Instance) | 1 年或 3 年，单个区域内的特定实例系列 | 更高 | 特定实例系列的稳定使用量 |
-| Reserved Instances (Standard, Convertible) | 1 年或 3 年，针对特定属性 | 显著 | 稳定的 EC2 以及 RDS 等部分托管服务 |
-| Spot Instances | 无 | 最高可享大幅折扣 | 容错性高、灵活、可中断的工作 |
-| Dedicated Hosts / Instances | 视情况而定 | 无（存在溢价） | 软件许可或合规性要求 |
+| 需求或限制 | 选项 | 验证内容 |
+|---|---|---|
+| 不确定或短期计算 | On-Demand | 实际小时用量，以及是否形成重复基线 |
+| 实例系列或 Region 可能变化的可预测支出 | Compute Savings Plans | 符合条件的支出及小时承诺利用率 |
+| 某个 Region 内稳定使用 EC2 实例系列 | EC2 Instance Savings Plans | 匹配的实例范围，以及计划迁移是否改变基线 |
+| 与现有 EC2 承诺匹配的配置 | 适用的 EC2 Reserved Instance | 账单属性，以及 Regional 或 Zonal 范围 |
+| 可容忍中断的工作进程 | EC2 Spot Instances | 检查点恢复和容量多样性 |
+| 需要在一个 AZ 保证特定 EC2 属性的可用容量 | 匹配的 On-Demand Capacity Reservation | 可用容量、资源放置和恢复要求 |
 
-**Savings Plans** 会自动抵扣承诺每小时消费额度内的匹配使用量。**Compute Savings Plans** 最具灵活性：它们可跨实例系列、大小、操作系统、区域生效，并同时适用于 Fargate 和 Lambda。**Reserved Instances** 与实例属性绑定；**Convertible** RI 支持交换变更。**容量预留（Capacity Reservations）**保证在特定 AZ 内的容量，但本身不提供折扣；可将其与 Savings Plans 或 RI 结合使用。
+## 区分折扣与容量预留
 
-### Spot 实例
+Compute Savings Plans 在合约期内，根据每小时支出承诺，为符合条件的 EC2、Fargate 和 Lambda 用量提供折扣。EC2 Instance Savings Plans 限定在选定实例系列和 Region。满足计划条款和用量范围时，可应用折扣费率。如果符合条件的用量下降，未使用的承诺仍然是成本。应从出版商预计在低需求时段持续存在的基线开始建模，再比较图书发布期间按 On-Demand 费率计费的部分。预测中还应包括可能的实例系列或 Region 变更。
 
-Spot 以大幅折扣利用空闲的 EC2 容量。AWS 可能会发出**两分钟中断通知**并回收实例。Spot 适合批处理作业、CI 构建、渲染、大数据和无状态容器。设计时应考虑中断容错：保存检查点、使用**包含混合实例策略的 Auto Scaling 组**（按需基准容量加 Spot）、跨多个实例类型和 AZ 分散部署，并采用容量优化（capacity-optimized）分配策略以降低中断率。
+Savings Plans 为符合条件的用量应用费率。如果出版商在恢复场景中必须能够启动特定 EC2 配置，应另外预留实际 AZ 容量。On-Demand Capacity Reservation 是针对特定实例属性的容量机制。EC2 Zonal Reserved Instance 可以为匹配范围包含容量预留，Regional Reserved Instance 则提供账单优惠，但不会在特定 AZ 预留容量。使用其中一种机制满足另一种目标前，应确认当前账户承诺、可用性需求和实例匹配规则。
 
-### 合理配置
+训练计算中，假设团队考虑每小时 10 个货币单位的承诺，并在某小时按 Savings Plans 费率使用了 9.8 个单位，则利用率为 98%。这并不能说明有多少比例的全部符合条件用量获得了折扣。覆盖率回答的是后一个问题。即使承诺利用率很高，也可能有大量符合条件用量按 On-Demand 费率计费。应同时跟踪两类报告，并将各工作负载的用量假设与估算一起保存。团队可以选择较小的基线，并明确接受未覆盖的突发用量。
 
-**AWS Compute Optimizer** 分析 CloudWatch 指标，并为 EC2、Auto Scaling 组、EBS、Lambda 以及基于 Fargate 的 ECS 推荐更合适的实例类型和大小。请在购买承诺之前先进行合理配置，否则您将把承诺绑定在浪费的资源上。安装 CloudWatch 代理以收集内存指标，从而获得更精准的建议。
+## 查看实际报告期的利用率
 
-### 降低成本的架构选择
+[ Savings Plans 利用率指南](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html) 解释了百分比的计算方式。[AWS CLI 利用率参考](https://docs.aws.amazon.com/cli/latest/reference/ce/get-savings-plans-utilization.html) 定义了时间范围和响应字段。下面的只读查询投影训练报告期的汇总值。使用有 Cost Explorer 权限的成本报告账户和 profile。将时间边界更新为 API 支持回溯范围内已完成的周期。开始日期包含在范围内，结束日期不包含在范围内。
 
-- **Graviton**（基于 Arm 架构）实例通常能为兼容的工作负载提供更高的性价比。
-- **Auto Scaling** 使容量随需求自动伸缩，而非全天按峰值配置。
-- **无服务器（Serverless）**服务（如 Lambda 和 Fargate）按实际使用量计费，适合突发或低体量工作负载。
-- **容器**可在每台实例上更紧凑地打包更多工作负载。
-- **定时启停**：使用 Instance Scheduler 或 EventBridge 规则在非工作时间停止开发和测试实例。
-
-### 成本可见性
-
-使用 **Cost Explorer** 按服务、账户和标签查看使用情况，使用 **Savings Plans 建议**确定承诺规模，使用 **AWS Budgets** 设置预算告警，并启用**成本分配标签**让每个团队都能看清自身成本。
-
-## 实践运作方式
-
-该零售商的优化方案：
-
-```text
-1. 可见性：激活成本分配标签（team、env）；按标签查看 Cost Explorer
-2. 合理配置：Compute Optimizer -> Web 层 m5.2xlarge（CPU 15%）-> 经负载测试后改为 m7g.large (Graviton)；
-   Auto Scaling 设为 min 4、max 16，目标跟踪 CPU 50%
-3. 购买承诺：合理配置后，为稳定基线购买 1 年期 Compute Savings Plan
-   （约为合理配置后 On-Demand 支出的 70%）
-4. Spot：图像处理集群采用配置了混合实例策略的 Auto Scaling 组，
-   OnDemandBaseCapacity 设为 0，Spot 跨 6 种实例类型并采用 capacity-optimized；作业向 S3 保存检查点
-5. 定时调度：开发/测试实例在工作日 19:00 停止、07:00 启动；周末保持关闭
-6. 持续跟踪：每月在 Cost Explorer 中审查节省情况；Budgets 在达到目标的 80% 时发出告警
+```bash
+aws ce get-savings-plans-utilization \
+  --time-period Start=2026-12-01,End=2026-12-08 \
+  --query 'Total.Utilization.{Used:UsedCommitment,Unused:UnusedCommitment,Percent:UtilizationPercentage}' \
+  --output json
 ```
 
-面向批处理集群的混合实例策略片段：
+记录所选账户的数据是否包括其他团队和所有适用 AWS 服务。汇总结果可能看起来正常，但 Web 工作负载已缩小，其他服务支出却消耗了剩余承诺。审查时应明确承诺实际覆盖内容，以及这类消耗是否预计持续。使用一致的报告范围比较连续周期。实验查询只读取数值，不会创建、购买或修改任何定价承诺。
 
-```text
-"MixedInstancesPolicy": {
-  "InstancesDistribution": {
-    "OnDemandBaseCapacity": 0,
-    "OnDemandPercentageAboveBaseCapacity": 0,
-    "SpotAllocationStrategy": "capacity-optimized"
-  },
-  "LaunchTemplate": {
-    "Overrides": [ {"InstanceType":"c6i.xlarge"}, {"InstanceType":"c6a.xlarge"},
-                   {"InstanceType":"c7g.xlarge"}, {"InstanceType":"m6i.xlarge"} ]
-  }
-}
-```
+## 演练 Spot 中断并测量每个结果的成本
 
-### 粗略节省估算
+对能够停止并恢复的渲染任务使用 Spot。将检查点存储在耐久存储中，并验证替换实例能够读取。调度允许时，优先使用多种兼容实例类型和容量池，避免某一个池发生中断就让整个队列停摆。EC2 通常会在停止或终止 Spot 实例前两分钟发出通知；选择休眠行为时，休眠会立即开始。检查点策略不能依赖是否及时收到通知。
 
-如果 Web 层按需费用为每月 40,000 USD，合理配置将其减半至 20,000 USD，再通过 Savings Plan 覆盖其中 70%（14,000 USD）并按例如 30% 折扣计算，每月可额外节省约 4,200 USD。批处理集群使用 Spot 以及定时开关开发测试环境还会带来更多节省。执行顺序至关重要：先合理配置，再购买承诺，然后优化其余部分。
+训练时，模拟一个工作进程在编码任务中途丢失。确认下一个工作进程能恢复上一个检查点，并生成与不中断作业相同的最终输出。测量重做工作的时间，以及任务等待替代工作进程的时间。单位费率较低，如果反复重启导致错过截止时间，仍可能不是合适选择。对无法容忍中断的请求或任务保留适当的稳定容量。
 
-### 持续监控承诺使用情况
+迁移到 AWS Graviton 前，先测试应用架构和构建依赖，再估算节省。迁移到 Lambda 或 Fargate 时，对相同工作负载比较真实运行时间或执行时长、资源、请求数和容量要求。将服务目标和变更窗口纳入比较。只有可通过已完成的代表性工作负载及其用量加以核实的成本估算，才便于评估。
 
-承诺只有被充分利用才能省钱。请监控 **Savings Plans 利用率**和**覆盖率**报告。利用率低意味着购买的承诺过多；覆盖率低则说明还可以增加承诺。请每季度审查一次，并将新承诺与计划中的迁移保持一致，避免为即将淘汰的实例系列购买承诺。
+:::exam-lens 匹配可预测用量、中断容忍度和容量需求
+将实际稳定用量与商业承诺比较。仅在可重启的工作中使用 Spot，并测量其恢复行为。如果场景要求某个 AZ 具备 AWS 容量，应明确检查适用的容量保障机制。
+:::
 
-### 容器与无服务器成本
+## 根据合同日期检查购买决策
 
-对于容器，**基于 EC2 的 ECS 和 EKS** 允许您使用 Savings Plans、Spot 容量提供商以及装箱优化（bin packing）来充分填满实例；**Fargate** 免除了实例管理，并支持针对可中断任务的 **Fargate Spot**，且 Compute Savings Plans 也涵盖 Fargate。对于 Lambda，成本取决于请求数、持续时间和内存大小；分配更多内存有时能更快完成执行反而更省钱，因此请结合实测数据调优。长期以高并发持续运行的 Lambda 函数改用容器可能会更便宜。请根据使用模式选择模型：稳定高负载适合带承诺的实例，突发或低负载适合无服务器。
-
-### 保持节省成果的治理机制
-
-如果无人对成本负责，节省成果很快就会流失。请按标签为每个团队提供月度成本报告，为每个账户设置向负责人发送告警的 AWS Budgets，并使用 AWS Organizations 服务控制策略或标签策略要求新建资源必须带有成本分配标签。每月简短审查前十项成本变化，有助于及早发现新的浪费，例如遗忘的负载测试集群或为演示而启动的大型实例。
-
-## 常见误区
-
-- **在合理配置之前购买 Reserved Instances 或 Savings Plans**。
-- **在没有回退方案的情况下将有状态、对中断敏感的工作负载运行在 Spot 上**。
-- **仅使用单一 Spot 实例类型**，这会增加中断概率。
-- **让非生产环境全天候 24/7 运行**。
-- **忽略为兼容的工作负载采用 Graviton**。
-- **没有标签管理**，导致没有团队对各自成本负责。
-
-## 考试重点
-
-- 为特定工作负载在 On-Demand、Savings Plans、Reserved Instances、Spot 和 Dedicated 选项之间做出选择。
-- 设计能够容忍中断的 Spot 架构。
-- 使用 Compute Optimizer 进行合理配置并使用 Auto Scaling。
-- 利用无服务器、容器、Graviton 和定时调度降低计算成本。
-
-## 总结
-
-- 先合理配置，再为稳定使用量购买 Savings Plans 或 RI 承诺。
-- Spot 为可中断、灵活的工作负载提供大幅折扣。
-- Compute Savings Plans 在跨服务和跨区域方面提供最大的灵活性。
-- 定时启停非生产资源，并为可变负载使用 Auto Scaling。
-- 持续跟踪承诺的利用率和覆盖率。
+记录当前应用退出日期、计划迁移时间以及财务团队预计批准的日期。预测重叠期间的承诺用量。旧环境退出后，应重新计算预计利用率，避免临时迁移峰值推动多年期承诺。即使财务承诺调整，也要记录仍需要容量预留的需求。

@@ -1,105 +1,113 @@
 ---
 id: saa-l-2.2
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-2.2]
 lang: zh-hans
-title: "高可用性基础：区域、可用区、Route 53 与消除单点故障"
-summary: "使用多可用区、负载均衡、健康检查和 Route 53 路由，设计能够经受组件与可用区故障的架构。"
+title: "高可用性基础: 区域、可用区、Route 53 与消除单点故障"
+summary: "利用多 AZ、负载均衡、健康检查和 Route 53 路由设计能够承受组件和可用区故障的架构。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_fault_isolation_multiaz_region_system.html
+    title: "REL10-BP01 Deploy the workload to multiple locations"
+    checked: 2026-12-23
+    expect: ["availability zones", "multiple locations"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups"
+    checked: 2026-12-23
+    expect: ["fails open", "target.responsecodemismatch"]
+  - url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html
+    title: "Route 53 AliasTarget API reference"
+    checked: 2026-12-23
+    expect: ["evaluatetargethealth", "target groups"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+    title: "Choosing a routing policy"
+    checked: 2026-12-23
+    expect: ["latency", "weighted", "geolocation"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
+    title: "How Amazon Route 53 chooses records when health checking is configured"
+    checked: 2026-12-23
+    expect: ["evaluate target health", "secondary record"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "AWS CLI reference: elbv2 describe-target-health"
+    checked: 2026-12-23
+    expect: ["--target-group-arn", "targethealthdescriptions"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+    title: "Regional NAT gateways for automatic multi-AZ expansion"
+    checked: 2026-12-23
+    expect: ["regional nat gateway", "automatic mode"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes"
+    checked: 2026-12-23
+    expect: ["standby replica", "synchronously replicates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 理赔门户失去了唯一的可用区
+一家保险公司在单台 EC2 实例上运行其门户和 MySQL 数据库。一次电力故障使门户离线五小时。变更工单要求在单个可用区故障时客户仍能继续提交理赔。业务目标是 99.95% 的年度可用性。理赔员还需要明确判断故障前后提交的理赔是否已成功记录。
+:::
 
-一家区域性保险公司将其理赔门户运行在单个可用区内的单台 EC2 实例及本地 MySQL 数据库上。上个月该可用区发生电力事件，导致门户宕机五小时。业务部门现提出 99.95% 的门户可用性目标，并要求您列出所有单点故障并在架构设计中消除它们，同时不迁移到第二个云平台。
+## 从浏览器到持久存储追踪理赔请求
 
-## 核心知识
+一个区域包含多个可用区（AZ）。EC2 实例和单 AZ EBS 卷各自位于一个 AZ。子网只属于一个 AZ，因此选择同一 AZ 的两个子网只是在同一故障边界内获得两个网段。Application Load Balancer（ALB）和 EC2 Auto Scaling 组可以横跨不同 AZ 的子网。在数据路径上，RDS Multi-AZ 数据库实例部署可在另一 AZ 提供备用实例。请使用数据库端点而不是硬编码当前实例地址。将上传文件保存在跨 AZ 冗余存储的合适 S3 存储类中。对于依赖块存储的自管服务，EBS 在受支持配置下也提供 Multi-AZ 卷。请将计算和应用恢复与卷故障转移分开规划。
 
-### 可用性与容错
+门户必须在理赔事务级别保持存活，包括文档上传与对应的数据库记录。数据库提交后丢失 HTTP 响应的客户可能会重试。客户端生成的提交 ID 可让应用查询首次尝试而非创建重复理赔。会话状态也必须承受目标变更。如果浏览器可能重连到任意实例，该实例必须能从共享存储找到现有会话或基于客户端请求验证会话。
 
-**可用性**是指系统正常运行的时间比例。它通常用百分比表示：99.9% 每年允许约 8.8 小时停机，99.95% 允许约 4.4 小时，99.99% 允许约 53 分钟。**高可用性 (HA)** 意味着当组件发生故障时，系统仍能继续工作，可能会有短暂中断。**容错**则更进一步：系统在无中断且无数据丢失的情况下继续运行，通常成本更高。**弹性恢复能力**包括从故障和灾难中恢复。由串联组件组成的系统其预期可用性是各组件可用性的乘积，因此请求路径中每增加一个依赖项都会降低可用性；并联冗余组件则会提高可用性。
+排查浏览器到数据库明显路径之外的依赖。例如门户可能需要调用外部地址校验服务。若使用可用区级公有 NAT gateway，请为每个 AZ 配置独立网关和本地路由。或者在适合设计时使用 Regional NAT gateway，通过单个区域级网关 ID 提供跨 AZ 出站。自动模式下网关会扩展到存在工作负载的 AZ。[VPC 用户指南](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) 说明了两种模式及路由布局。从每个存活子网测试出站调用，并考虑下游的任何源地址允许列表。
 
-### AWS 全球基础设施
+## 在故障发生前预留容量
 
-**区域**是一个地理区域，包含多个相互隔离的**可用区 (AZ)**。一个可用区是一个或多个具有独立供电、冷却和网络的数据中心，通过低延迟链路连接到同一区域的其他可用区。大多数设计将工作负载分布在单个区域内的至少两个可用区中，仅当业务需要区域级灾难恢复或全球低延迟时才跨区域部署。**Local Zones** 和 **Wavelength Zones** 将基础设施延伸至城市和电信网络。有些服务是可用区级的（EC2 实例、EBS 卷、子网、NAT 网关），有些按设计就是区域级的并自动跨可用区（S3、DynamoDB、SQS、Lambda、ELB），还有些是全球性的（IAM、Route 53、CloudFront）。
+假设负载测试显示理赔提交峰值为每秒 180 请求，三个 AZ 中每个 AZ 的目标可安全承载每秒 90 请求。机群平时每个 AZ 承载每秒 60 请求。单个 AZ 停止服务时，健康的两 AZ 各承载 90，在假设条件下刚好覆盖峰值。请为流量不均、同时部署和数据库连接争用增加余量。目标是在受损 AZ 退出时由现有健康容量继续服务，因为启动新实例可能超过应用容忍时间。
 
-### 需要排查的单点故障
+99.95% 的年度可用性在 365 天中的示例预算约为 4 小时 23 分钟。五小时故障已超出该预算。对 Web 层 99.99% 与数据库层 99.95% 的独立串联依赖粗略估算，整体约为 99.94%。这说明如果恢复最慢的是数据库，改善很少失败的层级效果有限。产品 SLA 依自身条款衡量。追踪门户目标时，请通过外部探针和生产遥测统计成功的理赔交易。
 
-| 组件 | 薄弱设计 | 弹性设计 |
-|---|---|---|
-| 计算 | 单台实例 | 位于负载均衡器后端、跨 2 个或更多可用区的 ASG |
-| 数据库 | 单可用区实例 | 多可用区 RDS、带副本的 Aurora、DynamoDB |
-| 负载均衡器 | 自建单个代理 | ELB（托管、多可用区） |
-| 出站路径 | 单个 NAT 网关 | 每个可用区一个 NAT 网关 |
-| DNS | 单台 DNS 服务器 | Route 53 |
-| 存储 | 实例存储或单个 EBS 卷 | S3、EFS（多可用区）或复制的块数据 |
-| 网络连接 | 单条 VPN 或 Direct Connect 链路 | 两条链路，最好位于不同物理位置 |
-| 人员与流程 | 手动恢复步骤 | 自动化且经过测试的运行手册 |
+:::predict 三 AZ 机群峰值需要 180 请求/秒，每个 AZ 可承载 75。它能在峰值承受单 AZ 故障吗？
+存活的两个 AZ 合计只能承载每秒 150 请求。请增加每个 AZ 的预置容量、降低峰值负载，或允许将需求压到容量内的降级模式。
+:::
 
-### Elastic Load Balancing 与健康检查
+## 变更期间检查目标组
 
-负载均衡器仅将流量发送到已启用可用区中的健康目标。如果某个可用区发生故障，负载均衡器会停止使用该可用区的目标，而 Auto Scaling 组会在其余可用区中启动替代实例。请确保其余可用区拥有足够容量吸收全部负载：使用两个可用区时，每个可用区应能承载 100% 的峰值负载；或者使用三个可用区，每个可用区按约 67% 的负载运行。健康检查应当浅层测试依赖项：如果检查调用了数据库，当数据库变慢时可能会引发级联故障；而如果仅确认进程在运行，又可能继续向损坏的实例发送流量。请谨慎权衡选择。
-
-### Amazon Route 53
-
-Route 53 是一项带有健康检查的高可用 DNS 服务。路由策略如下：
-
-| 策略 | 行为 | 用途 |
-|---|---|---|
-| 简单路由 | 一条记录，一个或多个值 | 单个资源 |
-| 加权路由 | 按比例拆分流量 | 渐进式迁移、蓝绿发布、A/B 测试 |
-| 延迟路由 | 路由到延迟最低的区域 | 拥有区域堆栈的全球应用程序 |
-| 故障转移路由 | 主备模式。主资源健康时走主资源，否则走备用资源 | 灾难恢复、静态备用站点 |
-| 地理位置路由 | 按用户地理位置路由 | 内容本地化、合规性 |
-| 地理邻近度路由 | 按距离路由，可设置偏移量 | 在区域之间转移负载 |
-| 多值应答路由 | 最多八条健康记录 | 简单的客户端流量分发 |
-| 基于 IP 的路由 | 按客户端 CIDR 路由 | 按 ISP 或企业网络路由 |
-
-**健康检查**可监控端点、其他健康检查或 CloudWatch 告警。**别名记录**指向 AWS 资源（ELB、CloudFront、S3 网站、API Gateway），免收查询费，且可用于区域顶点。较低的 TTL 可加快故障转移，因为解析器会按 TTL 缓存应答。Route 53 Application Recovery Controller 为复杂的故障转移提供路由控制和就绪检查。
-
-### 面向故障的设计
-
-假设组件一定会发生故障。请使用超时、带指数退避和抖动的重试、断路器以及优雅降级（提供缓存或精简内容）。采用**静态稳定性**：系统在故障期间无需调用控制平面 API 即可保持运行，例如预先在每个可用区中运行好容量，而不是依赖在紧急情况下启动新实例。通过演练日以及在适用时使用 AWS Fault Injection Service 进行实战练习。
-
-## 实践运作方式
-
-重新设计理赔门户：
-
-1. 在另外两个可用区中再创建两个私有子网，并为应用程序创建启动模板。
-2. 跨三个可用区放置 ASG（最小 3、最大 9），并注册到 ALB 目标组。将负载均衡器健康检查设置为轻量级的 `/health` 路径。
-3. 用 RDS 多可用区替代本地 MySQL（下一课介绍）。将上传的文档存储在 S3 中。
-4. 在每个可用区中创建一个 NAT 网关，并为每个可用区配置一个指向各自 NAT 网关的路由表。
-5. 在 Route 53 中创建指向 ALB 的别名记录。为 S3 上的静态维护站点创建第二条记录集作为故障转移备用记录，并将其绑定到针对 ALB 的 Route 53 健康检查。
-6. 开展演练日：停止一个可用区中的所有实例，确认门户保持在线且 ASG 完成重新平衡。
-
-通过 CLI 创建 Route 53 故障转移健康检查：
+为沙盒中的理赔监听器调整第一个 [AWS CLI target-health 示例](https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html#examples)。该命令为只读操作。请替换为沙盒目标组 ARN 并使用其区域。示例账号和标识符仅供演示。
 
 ```bash
-aws route53 create-health-check --caller-reference portal-2026-11 \
-  --health-check-config Type=HTTPS,FullyQualifiedDomainName=portal.example.com,ResourcePath=/health,RequestInterval=30,FailureThreshold=3
+target_group_arn='arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/claims-training/73e2d6bc24d8a067'
+aws elbv2 describe-target-health --region eu-west-1 \
+  --target-group-arn "$target_group_arn" \
+  --query 'TargetHealthDescriptions[].{Target:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-可用性估算：如果 Web 层（三个可用区）为 99.99%，数据库层（多可用区）为 99.95%，且两者串联，则组合可用性约为 99.94%。这就是为什么在这里是由数据库层决定最终可用性的原因。
+下面的模拟输出从响应模式中投影出目标 ID、状态和原因。健康目标没有原因代码。第二个目标返回了超出所配成功匹配器范围的响应码。
 
-## 常见误区
+```json
+[
+  {"Target": "i-0123456789abcdef0", "State": "healthy", "Reason": null},
+  {"Target": "i-0fedcba9876543210", "State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}
+]
+```
 
-- **两个可用区各自按 60% 容量配置。** 一旦一个可用区发生故障，另一个就必须承受 120% 的负载。请按容忍单个可用区丧失来规划容量。
-- **请求路径中隐藏了共享依赖。** 单个 NAT 网关、单个许可证服务器或单个 DNS 转发器都会抵消冗余设计。
-- **健康检查过深或过浅。** 请合理调整，以便在不引发级联故障的前提下检测真实故障。
-- **在故障转移记录上设置过高的 DNS TTL。** 客户端会在数分钟甚至数小时内继续保留旧的解析结果。
-- **默认采用多区域部署。** 这会增加成本和复杂度。仅在需求明确要求时才使用。
-- **从不测试故障转移。** 未经测试的恢复计划往往会失败。
+如果新部署目标在健康检查路径上全部返回重定向，请核实探针端口、路径以及匹配器接受的状态码。确认该路径确实测试了处理请求的能力。请单独探测完整理赔交易，以便运维人员仍能看到数据库故障。如果启用 AZ 内的目标组所有目标均不健康，ALB 可能执行 fail open 并继续向它们路由流量。因此全机群故障期间看到请求到达不健康目标是可能的。请诊断响应码本身，不要为了面板变绿而盲目放宽匹配器。
 
-## 考试重点
+## 为每个端点选择 DNS 决策
 
-- 识别单点故障并提出托管的、多可用区替代方案。
-- 根据故障转移、延迟、加权或地理位置需求选择 Route 53 路由策略。
-- 判断何时选择多可用区（高可用性），何时选择多区域（灾难恢复或低延迟）。
-- 将可用性目标与具体架构关联起来。
-- 按能够承受单个可用区故障的标准规划容量。
+目标检查回答 ALB 是否应将请求发往特定后端；Route 53 选择 DNS 答案。当 Route 53 别名指向 ALB 并启用 `EvaluateTargetHealth` 时，每个包含已注册目标的关联目标组都必须有健康目标，而没有注册目标的关联目标组会被视为不健康。发布期间关联目标组前，请评估空组对别名的影响。对于故障转移对，请保持健康备用端点，并独立于 ALB 单个目标测试其健康配置。
 
-## 总结
+Route 53 更改选择后，递归解析器仍可能返回先前缓存的答案。应用还需处理重试与现有连接。演练期间请同时从常规解析器客户端和全新 DNS 查询进行测量。维护端点应告知客户是否可以接受理赔。健康的维护页可减少区域中断时的困惑，而达成提交目标则需要可用的恢复栈。
 
-- 可用性是系统正常运行的时间比例。串联依赖会降低可用性，冗余会提高可用性。
-- 区域包含相互隔离的可用区。将各层分布在至少两个、最好三个可用区中。
-- 配合健康检查的 ELB 与 Auto Scaling 组会自动替换故障目标。
-- Route 53 提供带健康检查的故障转移、加权、延迟和地理位置路由。
-- 在每个可用区创建独立的 NAT 网关，并消除其他隐藏的单点故障。
-- 定期测试故障场景。
+| DNS 需求 | Route 53 策略 | 运维决策 |
+|---|---|---|
+| 主端点不健康时使用备用端点 | Failover | 验证主端点故障行为，包括备用端点同时故障的情况 |
+| 变更期间转移部分 DNS 响应 | Weighted | 确认实际请求率，因为 DNS 缓存会使权重与流量分离 |
+| 优先选择对用户延迟更低的区域 | Latency | 在候选区域部署就绪的应用栈 |
+| 按地理位置将用户映射到端点 | Geolocation | 为无更精确匹配的位置提供默认记录 |
+
+## 运行单 AZ 验收测试
+
+在隔离环境中执行经批准的演练，将单个 AZ 的应用目标下线。记录各 AZ 健康目标数、理赔成功率、恢复时间和测试理赔 ID。比对每笔已接受理赔的上传与数据库结果。纳入一次出站验证调用，以发现架构审查中遗漏的路由依赖。随后恢复该 AZ 并确认健康容量回归后再测试下一个故障。区域级灾难恢复需要带有独立验收标准的专门演练。
+
+:::exam-lens 将部署边界匹配到故障范围
+单个 AZ 内的多台实例可提高实例冗余。承受 AZ 丢失需要在另一 AZ 拥有就绪容量与存活数据路径。ALB 健康控制目标选择，Route 53 健康控制 DNS 选择。针对题目描述的故障选择相应的路由策略和恢复机制。
+:::

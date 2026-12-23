@@ -1,101 +1,124 @@
 ---
 id: saa-l-3.4
 exam: saa-c03
+exam_version: "exam guide revision 1.1 (2026-10-29)"
+objective_ids: [saa-3.4]
 lang: zh-hans
-title: "网络架构设计：VPC 规划、IP 编址、路由、对等连接与 Transit Gateway"
-summary: "规划 VPC CIDR 网段和子网层级，并通过对等连接、Transit Gateway 与共享服务连接多个 VPC。"
+title: "网络架构设计：VPC 布局、IP 编址、路由、对等连接与 Transit Gateway"
+summary: "规划地址空间，并双向追踪 VPC peering 或 Transit Gateway 连接中的流量。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html
+    title: "VPC CIDR blocks"
+    checked: 2026-12-23
+    expect: ["cidr block", "overlap"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+    title: "Subnet CIDR blocks"
+    checked: 2026-12-23
+    expect: ["first four ip addresses", "last ip address"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html
+    title: "How VPC route priority works"
+    checked: 2026-12-23
+    expect: ["longest prefix match", "static routes"]
+  - url: https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html
+    title: "How VPC peering connections work"
+    checked: 2026-12-23
+    expect: ["transitive peering", "limitations"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html
+    title: "Transit gateways in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["route table", "route propagation"]
+  - url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html
+    title: "Amazon VPC attachments in AWS Transit Gateway"
+    checked: 2026-12-23
+    expect: ["availability zone", "attachment"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html
+    title: "AWS CLI reference: ec2 describe-route-tables"
+    checked: 2026-12-23
+    expect: ["--filters", "destinationcidrblock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 共享服务在一个 VPC 中可用，在另一个 VPC 中却失败
+一家零售商为新应用和测试环境新增了 VPC。两个环境都需要访问现有的内部计费服务，但彼此仍须隔离。测试应用迁移到新子网后，DNS 仍能解析计费端点，客户端却无法完成请求。变更工单要求设计可扩展的连接方案，并证明返回流量能够到达应用。
+:::
 
-一家零售商从单个 AWS 账户扩展到十二个账户，每个团队都创建了自己的 VPC，且使用了相同的 10.0.0.0/16 网段。现在共享服务团队无法连接这些 VPC，因为重叠的地址无法路由。同时，本地网络必须能够访问所有 VPC，而快速搭建对等连接网格需要几十条连接。您受命设计一套能够扩展到五十个 VPC 的编址方案和拓扑结构。
+## 创建附件前先预留地址空间
 
-## 核心知识
+为需要互联的 VPC 以及计划路由到的本地网络选择互不重叠的 CIDR 网段。使用 Amazon VPC IP Address Manager，或由中央团队维护的计划，跟踪分配和增长空间。一个子网属于一个 AZ。若某层需要承受 AZ 故障，应将其划分到不同 AZ，并为扩容、负载均衡器接口、VPC endpoint 以及短期并行运行的两个版本预留地址。记录每层所需的私有子网，并明确其路由表。
 
-### VPC 编址
+公有子网具有用于互联网流量的 Internet Gateway 路由。实例还需要适当的地址和网络控制，才能与外部对端通信。若路由和出口设计允许，私有子网可通过 NAT Gateway 访问获准的外部 IPv4 目标。数据库子网可使用仅允许访问所需网络的独立路由表。对于标准 AWS IPv4 子网，AWS 保留每个子网的前四个地址和最后一个地址。IPv4 `/26` 包含 64 个地址，其中 59 个可分配。即使实例配额充足，可用接口地址数量仍可能决定发布能否进行。
 
-每个 VPC 拥有一个介于 /16 和 /28 之间的 IPv4 CIDR 块（且可添加辅助 CIDR 块），以及一个可选的 IPv6 块。子网从 VPC 网段中划分一部分，并位于单个 AZ 中。AWS 在每个子网中保留五个 IP 地址（前四个和最后一个），因此一个 /24 子网有 251 个可用地址。规划规则如下：
+这家零售商可为应用 VPC 选择 `10.40.0.0/16`，为计费 VPC 选择 `10.60.0.0/16`，并为测试环境预留不同网段。划分应用子网时要给未来层级留下空间。记录每个地址范围的负责人，以及哪些网段可以出现在共享路由枢纽中。两个 VPC 隔离时，重叠网段可能暂时没有影响；连接后，路由无法可靠判断目标地址属于哪一个 VPC。若枢纽附件涉及重叠 CIDR，应先规划重新编号或服务级访问。
 
-- **避免重叠**：不要在需要互联的 VPC 之间或与本地网络之间使用重叠网段。请使用 RFC 1918 私有地址范围：10.0.0.0/8、172.16.0.0/12 和 192.168.0.0/16。
-- **为增长预留空间**：分配比当前所需更大的网段（每个 VPC 使用 /16，每个子网使用 /20 或 /24），并在集中的 IP 地址管理计划中按账户和区域预留网段。**Amazon VPC IP Address Manager (IPAM)** 可跨账户和区域跟踪与分配 CIDR。
-- **按层级和 AZ 划分独立子网**：包括公有子网、应用子网、数据子网，有时还需要终端节点子网和管理子网。请根据 ENI 数量确定子网大小，因为 VPC 中的 Lambda、EKS Pod 和接口终端节点等服务都会消耗 IP 地址。
-- **考虑 IPv6**：双栈 VPC 可使用仅出站互联网网关（egress-only internet gateway）处理出站 IPv6 流量，从而避免使用 NAT。
+本练习改编自 [AWS 子网大小指南](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html) 中的地址保留规则。私有子网和发布计划均为示例，不会创建 AWS 资源。
 
-### 路由
-
-每个子网都关联一个路由表。`local` 路由是自动创建的。您可以添加指向互联网网关、NAT 网关、VPC 对等连接、传输网关、虚拟私有网关、VPC 终端节点或网络接口的路由。路由匹配遵循**最长前缀匹配**原则。对于对等连接，路由不可传递：如果 A 与 B 对等连接，且 B 与 C 对等连接，A 无法通过 B 访问 C。边缘关联和网关路由表允许将检测设备置于流量路径中。
-
-### VPC 对等连接
-
-**VPC 对等连接**是两个 VPC 之间一对一的私有链路，可以位于同一账户或不同账户及区域。流量保留在 AWS 网络内部，没有网关或带宽瓶颈，且同区域对等连接不收取小时费（跨 AZ 和跨区域会产生数据传输费用）。限制包括：不能有重叠的 CIDR、不支持传递路由、不支持通过对方 VPC 的 VPN 或互联网网关进行边缘到边缘路由，且双方都需要配置路由和安全组规则。对等连接适合少量 VPC。若有 N 个 VPC，全网状连接需要 N(N-1)/2 条连接，当数量增大时将难以管理（50 个 VPC 需要 1,225 条连接）。
-
-### AWS Transit Gateway
-
-**传输网关（Transit Gateway）**是一个区域级枢纽，以星型（hub-and-spoke）模型连接 VPC、VPN 连接和 Direct Connect 网关。每个 VPC 创建一个**附件（attachment）**。路由通过**传输网关路由表**进行控制，支持网络分段，例如将生产环境与开发环境隔离，或强制流量经过检测 VPC。其特性包括：
-
-- 在路由表允许的情况下，各附件之间支持传递路由。
-- 支持传输网关之间的**跨区域对等连接**以及组播。
-- 可通过 AWS RAM 跨账户共享。
-- 按每附件小时数和处理的每 GB 数据量计费。
-- 可扩展到数千个 VPC，每个 VPC 附件具有高带宽（存在单附件上限）。
-
-| 特性 | VPC 对等连接 | Transit Gateway |
-|---|---|---|
-| 拓扑结构 | 一对一 | 星型（Hub and spoke） |
-| 传递性 | 否 | 是，通过路由表控制 |
-| 规模 | 少量 VPC | 数百或数千个 VPC |
-| 成本 | 仅数据传输费（同区域） | 按小时附件费加数据处理费 |
-| 集中检测 | 难以实现 | 天然支持 |
-| 带宽 | 无网关上限 | 存在单附件上限 |
-
-### 其他连接模式
-
-**AWS PrivateLink** 将一个 VPC 中的服务作为接口终端节点暴露给其他 VPC，无需暴露整个网络，也无需担心 CIDR 重叠。它非常适合供多个账户使用的 SaaS 和共享服务。**AWS Cloud WAN** 通过策略跨区域管理全球网络。**共享 VPC**（通过 RAM 共享子网）允许多个账户共同使用同一个 VPC，从而避免在账户间进行路由。**Network Firewall** 和 **Gateway Load Balancer** 可在集中式 VPC 中插入流量检测能力。
-
-### 资源放置
-
-将资源放置在满足延迟、合规性和成本目标的位置：靠近用户、位于符合数据驻留要求的区域、置于正确层级的子网中，并且在容灾能力允许的前提下，与高频交互的对端资源位于同一 AZ 以减少跨 AZ 传输。
-
-## 实践运作方式
-
-修复该零售商的网络：
-
-1. 采用 10.0.0.0/8 的 IPAM 地址池，按每个 VPC 分配 /16。规划网段：生产环境 10.16.0.0/12，开发环境 10.32.0.0/12，本地网络 10.0.0.0/16。
-2. 对网段重叠的 VPC 重新编址（需要重建，因为主 CIDR 无法更改）。仅将辅助 CIDR 用于扩展。
-3. 在主区域创建一个传输网关，并通过 RAM 与组织共享。
-4. 挂载所有 VPC 以及 Site-to-Site VPN 或 Direct Connect 网关。创建两张路由表：`prod` 和 `dev`。关联附件并传播路由，使生产环境可以访问共享服务和本地网络，但不能访问开发环境。
-5. 在每个 VPC 中，为每个私有子网路由表添加指向该传输网关的 10.0.0.0/8 路由。
-
-```bash
-aws ec2 create-transit-gateway --description "org-hub" --options AmazonSideAsn=64512,DefaultRouteTableAssociation=disable,DefaultRouteTablePropagation=disable
-aws ec2 create-transit-gateway-vpc-attachment --transit-gateway-id tgw-0abc --vpc-id vpc-0111 --subnet-ids subnet-0a subnet-0b
-aws ec2 create-route --route-table-id rtb-0app1 --destination-cidr-block 10.0.0.0/8 --transit-gateway-id tgw-0abc
+```oca-lab
+{
+  "id": "saa-l-3-4-vpc-addresses",
+  "type": "subnet",
+  "title": "检查 AWS 子网的地址容量",
+  "prompt": "发布计划使用标准 AWS IPv4 子网 10.40.10.0/26。计算可分配的地址数量和可用范围。",
+  "trademark": "Amazon VPC 和 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无关联。",
+  "cidr": "10.40.10.0/26",
+  "questions": [
+    {
+      "field": "usable",
+      "label": "可分配的 IPv4 地址数",
+      "answer": "59",
+      "explain": "/26 包含 64 个地址。AWS 保留前四个和最后一个地址，因此剩余 59 个。"
+    },
+    {
+      "field": "first",
+      "label": "第一个可分配的 IPv4 地址",
+      "answer": "10.40.10.4",
+      "explain": "此子网中以 .0、.1、.2 和 .3 结尾的地址均为保留地址。"
+    },
+    {
+      "field": "last",
+      "label": "最后一个可分配的 IPv4 地址",
+      "answer": "10.40.10.62",
+      "explain": "子网到 10.40.10.63 结束。AWS 保留最后一个地址，因此最后一个可分配地址是 .62。"
+    }
+  ]
+}
 ```
 
-子网计算：一个 /24 网段提供 256 个地址，减去 5 个保留地址，即 251 个可用地址。一个 /20 网段提供 4,096 个地址，即 4,091 个可用地址。
+如果某个 AZ 的子网目前有 44 个接口占用地址，剩余 15 个可用地址必须同时满足新实例组和并发创建接口的需要。如果在删除旧接口之前先添加 18 个接口，子网会短缺 3 个地址。应在变更窗口前调整资源放置或分阶段发布。验证报告应使用实际子网可用地址和发布顺序。
 
-## 常见误区
+## 选择符合拓扑的连接模型
 
-- **CIDR 重叠**：这会阻塞对等连接、VPN 和 Transit Gateway 连接。请进行集中规划。
-- **误以为对等连接具有传递性**：如需传递路由，请使用 Transit Gateway 或建立直接对等连接。
-- **忘记在两端配置路由**：仅创建对等连接或附件而不配置路由和安全组规则，流量无法互通。
-- **子网规模过小**：Pod、终端节点和 Lambda ENI 都会消耗 IP 地址。
-- **所有流量共用一张扁平路由表**：请使用独立的传输网关路由表来强制实施网络分段。
-- **忽视 Transit Gateway 的数据处理费用**：对于大流量的东西向通信，使用对等连接可能成本更低。
+| 需求 | 设计 | 验证内容 |
+|---|---|---|
+| 两个 VPC 需要直接私有通信 | VPC peering | 对等连接已接受，双方路由表都有相应路由 |
+| 多个 VPC 需要区域级路由枢纽 | AWS Transit Gateway | 子网到枢纽的路由，以及枢纽上正确的路由表和附件 |
+| 应用团队需要共享一个服务，同时保持网络隔离 | 评估 AWS PrivateLink | 配置 endpoint 和服务，无需路由整个应用 VPC CIDR |
+| 一个 VPC 需要访问两个对等方 | 建立两个独立对等连接，或采用支持中转的路由设计 | 确认实际存在的路径，尤其是对端充当中间节点时 |
 
-## 考试重点
+VPC peering 是一对一连接。若应用 VPC 与计费 VPC 对等，计费 VPC 又与测试 VPC 对等，这并不会建立应用 VPC 经计费 VPC 到测试 VPC 的路由。使用枢纽时，附件会关联到一张 Transit Gateway 路由表。关联的路由表决定从该附件进入的流量如何转发。路由传播则控制该附件的路由向哪些 Transit Gateway 路由表发布。这两种控制可以不同。若生产和测试需要共享部分服务、但不能拥有彼此的通用路由，应使用独立路由表。
 
-- 制定避免重叠且留有增长空间的 CIDR 规划。
-- 少量 VPC 选择 VPC 对等连接，多 VPC、混合网络和需要分段的网络选择 Transit Gateway。
-- 使用 PrivateLink 共享特定服务，而无需打通整个网络。
-- 根据延迟和合规性要求确定子网层级与资源放置位置。
-- 设计能够随着 VPC 数量增长而平滑扩展的路由方案。
+为 VPC attachment 选择需要 Transit Gateway 连通性的 AZ 中的附件子网。检查源 VPC 子网路由、源附件关联的 Transit Gateway 路由表，以及接收端 VPC 子网中供返回流量使用的路由。源子网上有匹配目标的路由只是第一步。如果返回流量进入的 Transit Gateway 路由表不同，该表也必须包含返回目标路由。应从每个预期子网进行测试，因为 VPC 主路由表中的路由未必适用于某个子网实际关联的路由表。
 
-## 总结
+## 只读检查子网路由
 
-- 集中规划不重叠的 CIDR。AWS 在每个子网保留五个地址。
-- 路由表决定流量路径，遵循最长前缀匹配原则。
-- 对等连接简单、一对一且不可传递。
-- Transit Gateway 是可扩展的传递型枢纽，支持路由表分段。
-- PrivateLink 仅暴露服务，不暴露整个网络。
-- 共享 VPC 和 Cloud WAN 可简化多账户与全球网络管理。
+[AWS CLI 路由表示例](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-route-tables.html#examples) 使用 `describe-route-tables` 查看路由元数据。下面的只读命令适配一个现有 sandbox 路由表，并投影路由和子网关联。请替换示例路由表 ID 和 Region。
+
+```bash
+aws ec2 describe-route-tables --region eu-west-1 \
+  --route-table-ids rtb-0123456789abcdef0 \
+  --query 'RouteTables[0].{VPC:VpcId,Subnets:Associations[].SubnetId,IPv4:Routes[?DestinationCidrBlock!=null].{Destination:DestinationCidrBlock,TransitGateway:TransitGatewayId,State:State}}' \
+  --output json
+```
+
+在模拟中，假定应用子网的路由表包含一条经 Transit Gateway 到 `10.60.0.0/16` 的路由，以及一条用于普通出口的 `0.0.0.0/0` 路由。发往 `10.60.20.15` 的数据包匹配更具体的 `/16`。AWS 通常选择最长前缀匹配。若另有一条指向 `10.60.20.0/24` 的更具体路由，它优先级更高，可能会改道该服务流量。检查路由状态和目标。如果子网没有显式关联，还要检查 VPC 主路由表。另一个子网使用的路由表看起来正确，并不代表测试端点也在使用它。
+
+如果源子网能够路由到计费 VPC，而计费子网没有返回 `10.40.0.0/16` 的路由，单向检查路由表可能看似正确，连接仍会超时。检查计费 VPC 路由表和其附件关联的 Transit Gateway 路由表。绘制两个方向的路径，并标出流量进入枢纽时使用的关联路由表。确认客户端实际经过的路径后，再检查安全规则。若服务名称会解析到多个地址，还应单独核对服务可达性。
+
+从每个预期应用子网中的客户端开始验收。解析服务名称，将目标地址与路由进行对照，并验证一条预期的计费请求。若仅测试子网失败，应将其实际路由表关联和返回路由与正常工作的应用子网进行比较。随后检查目标应用流量所需的安全组规则和子网网络 ACL。记录源子网、目标地址、接口或附件以及成功的应用响应。关闭变更前，确认只有获准的通信路径可用。
+
+:::exam-lens 双向追踪路由选择
+地址规划决定哪些网络可以连接。Peering 连接一对 VPC，而 Transit Gateway 可作为带隔离能力的路由枢纽。沿实际源子网关联逐跳检查目标查找，再追踪返回客户端的路径。网络路由可达性与子网容量应分别验证。
+:::
