@@ -22,87 +22,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Ticket: Hardened Server Access & Boot Target Repair
+After a security hardening pass, `server1.example.com` stopped accepting password logins from admin workstations. You need to authenticate from the jump host using an Ed25519 SSH key pair, verify the remote host key fingerprint, pull `/var/tmp/diag.tar.gz` securely back to the jump host, run a health check under the `appuser` service account, and repair a broken boot target on the console so the host boots cleanly into `multi-user.target`.
+:::
 
-A storage server stops accepting interactive logins after a hardening change. The administrator must reach it from a jump host, authenticate without a password prompt loop, copy a diagnostic bundle back, and later work at the console across runlevels while a service misbehaves. SSH client configuration, key handling, and user switching are daily tools, and each has a failure mode that looks like a server outage until the client side is examined.
+## Authenticating with OpenSSH and verifying host keys
 
-## What you need to know
+The `ssh` client opens an encrypted session to `sshd`, authenticates the **server** first against `~/.ssh/known_hosts`, and then authenticates the **user** (via public-key cryptography or password, governed by `/etc/ssh/sshd_config` and `/etc/ssh/sshd_config.d/*.conf` directives such as `PermitRootLogin`, `PasswordAuthentication`, and `PubkeyAuthentication`).
 
-### SSH authenticates the client and identifies the server
+### Diagnosing common SSH client failures
 
-The ssh client connects to the Secure Shell server, verifies the server host key against known_hosts, and authenticates the user, commonly by key pair or password. Host key warnings mean the server identity presented differs from the stored expectation: a rebuilt host, a changed address, or an impostor. Blindly accepting new keys defeats the protection. Key authentication uses a private key on the client and permission restricted files on the server. Password authentication remains for first access and break-glass paths, governed by server configuration such as PermitRootLogin and PasswordAuthentication.
-
-Treat host key changes as identity questions, not prompts to click through.
-
-### Copying files uses the same secure channel
-
-scp copies files over SSH, and sftp provides an interactive or batch file transfer session over the same encrypted connection. Recursive options, preserved attributes, and explicit remote paths avoid surprises. Transferring diagnostics from many servers uses the same discipline: verify the host, authenticate correctly, confirm destination paths, then verify sizes or checksums after transfer. Exam tasks check file presence and content on the target system, so a transfer that silently wrote to the wrong directory scores zero regardless of a clean exit code.
-
-Verify transferred files at the destination by name, size, and content. Exit codes alone prove transmission, not placement.
-
-### Switching users is an audited privilege boundary
-
-su changes identity to another account, with root usually required to switch without a password. sudo executes one command or a shell with root privileges under policy in sudoers, leaving an audit trail. Prefer sudo for single operations and su for deliberate administrative shells, each time-boxed. Switching users changes environment, home directory resolution, and file ownership of anything created afterwards. Files created while root in a user directory cause later permission failures that look mysterious until ownership is inspected.
-
-Know which user you are before creating files. Check id and whoami at privilege boundaries.
-
-### Boot targets group services by purpose
-
-Systemd targets replace runlevels: graphical and multi-user are the persistent login targets, rescue and emergency are recovery states, and poweroff, reboot, and halt end operation. Isolating a target at runtime starts its unit set and stops conflicting units, a powerful diagnostic act that can log out sessions. Setting the default target changes what boots next time. Multi-user means console and network services without the graphical display manager. Administrators isolate to rescue to repair a system that cannot reach normal login, then reset the default before rebooting into production.
-
-Isolating targets acts now. Setting the default acts at next boot. Confusing them strands systems.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the hardened server recovery access and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Reach a hardened server by SSH, transfer diagnostics, and operate across targets.
-
-1. Confirm host key fingerprints through a trusted channel before first connection.
-2. Connect with key authentication and verify the remote identity with hostname and id.
-3. Copy the diagnostic bundle back with scp and verify its checksum on the jump host.
-4. Switch to a service account with su for the repair task, then return to your own user.
-5. Isolate the rescue target to repair the login fault, then set the default target back to multi-user.
+- **`REMOTE HOST IDENTIFICATION HAS CHANGED`**: the server's host key no longer matches `~/.ssh/known_hosts`. Confirm out-of-band whether the server was legitimately rebuilt before clearing the old entry with `ssh-keygen -R server1.example.com`.
+- **Key ignored / password prompt loop**: `sshd` enforces strict permissions on key files (`~/.ssh` must be `700`, private keys `600`, and remote `~/.ssh/authorized_keys` `600` owned by the target user). Run `ssh -vvv user@host` to see the exact authentication rejection reason.
+- **Generating and installing keys cleanly**:
 
 ```bash
+ssh-keygen -t ed25519 -C "admin@jump01"
+ssh-copy-id -i ~/.ssh/id_ed25519.pub admin@server1.example.com
 ssh -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname; id'
-scp server1.example.com:/var/tmp/diag.tar.gz ~/diag.tar.gz
-sha256sum ~/diag.tar.gz
-su - appuser -c '/opt/app/healthcheck.sh'
-systemctl get-default
-systemctl isolate rescue.target
 ```
 
-Each step verifies identity rather than assuming it: host key, remote hostname, checksum, current user, and current default target. The isolate command demonstrates the power and the risk: it transitions the running system immediately, which is exactly the recovery tool needed and exactly why it is deliberate.
+## Transferring files securely with `scp` and `sftp`
 
-| Tool | Purpose | Watch out for |
+Both `scp` and `sftp` operate over the exact same SSH port (TCP 22) and key authentication:
+
+- **`scp`** copies files or whole trees (`-r`) and preserves timestamps/modes (`-p`) in one command: `scp -i ~/.ssh/id_ed25519 admin@server1.example.com:/var/tmp/diag.tar.gz ~/diag.tar.gz`.
+- **`sftp`** opens an interactive or batch (`-b`) file-transfer session supporting `ls`, `cd`, `get`, `put`, and `mkdir` on remote hosts where interactive shell access may be restricted.
+- Always verify placement and integrity at the destination (`ls -lh` and `sha256sum`): an exit code of `0` only proves data arrived at whatever path you typed, not that you typed the graded destination directory.
+
+## Crossing privilege boundaries with `su` and `sudo`
+
+| Command | Password required | Environment & `$HOME` | Audit trail |
+|---|---|---|---|
+| `su -l appuser` | Target user's password (none if run as root) | Loads full **login shell** (`$HOME`, `$PATH`, `/etc/profile`) | Minimal (`su` PAM log) |
+| `su appuser` | Target user's password | Keeps caller's current directory and many env vars | Minimal |
+| `sudo <cmd>` | Caller's own password (or `NOPASSWD` rule) | Controlled by `/etc/sudoers` & `/etc/sudoers.d/*` | Full command logged in `journald` / `/var/log/secure` |
+| `sudo -i` / `sudo -s` | Caller's password | Root login shell (`-i`) vs non-login shell (`-s`) | Logged session start |
+| `sudo -u appuser <cmd>` | Caller's password (if permitted) | Executes single command as `appuser` | Full command logged |
+
+Always run `id` and `whoami` after crossing a privilege boundary. Creating files inside `/home/appuser` while operating as `root` leaves `root:root` ownership behind, causing mysterious `Permission denied` errors when `appuser` later runs its service. Never edit `/etc/sudoers` directly with a raw editor: use `visudo` or `visudo -f /etc/sudoers.d/ops` so syntax validation runs before saving.
+
+## Switching runtime vs default systemd targets
+
+Systemd **targets** group service units into operational states (replacing legacy SysV runlevels):
+
+| Systemd target | Operational state | Typical administrative use |
 |---|---|---|
-| ssh | Remote shell with host verification | Host key changes mean identity questions |
-| scp / sftp | File transfer over SSH | Wrong destination paths |
-| su | Switch user shell | Environment and ownership changes |
-| sudo | Single privileged command under policy | Policy decides what is permitted |
-| systemctl isolate | Enter target state now | Sessions and services change immediately |
+| `multi-user.target` | Full networking + multi-user console login, no GUI | Standard RHEL server default |
+| `graphical.target` | `multi-user.target` + display manager (Wayland/GNOME) | Desktop or workstation default |
+| `rescue.target` | Single-user root shell with basic local mounts | Repairing services, fstab, or authentication locally |
+| `emergency.target` | Minimal root shell, root filesystem read-only | Severe boot failure where even basic init fails |
 
-## Common pitfalls
+Two commands look similar and behave completely differently:
 
-- **Accepting changed host keys blindly.** The warning is the protection working. Verify out of band.
-- **Creating files as the wrong user.** Root-owned files in user directories break later logins. Check id first.
-- **Confusing isolate with set-default.** One acts now, the other at boot. Both mistakes strand systems.
-- **Password prompts looping.** Key permissions or agent issues mimic server failure. Fix client side and test verbosely.
-- **Transferring without verifying placement.** Exit zero with files in the wrong directory scores nothing. Confirm destination state.
+- **`systemctl isolate <target>`** transitions the **currently running** system immediately (stopping units not wanted by the new target, which can disconnect SSH sessions!).
+- **`systemctl set-default <target>`** updates `/etc/systemd/system/default.target` symlink so the change takes effect on **next boot** and persists across reboots without altering the live session.
 
-## Exam focus
+## End-to-end recovery workflow
 
-- Connect with SSH and verify server identity before trusting it.
-- Transfer files with scp or sftp and verify destination content.
-- Switch users with su or sudo deliberately and track identity.
-- Distinguish isolating targets from setting the default target.
+```bash
+# 1. Verify remote identity and pull diagnostic archive over SSH
+ssh -i ~/.ssh/id_ed25519 admin@server1.example.com 'hostname && id'
+scp -i ~/.ssh/id_ed25519 admin@server1.example.com:/var/tmp/diag.tar.gz ~/diag.tar.gz
+sha256sum ~/diag.tar.gz
 
-## Summary
+# 2. Run the app health check as appuser (full login environment via -)
+sudo -u appuser /opt/app/healthcheck.sh
+# Or as root:
+su -l appuser -c '/opt/app/healthcheck.sh'
 
-- The hardened server recovery access comes first: read the current state before changing anything.
-- **SSH authenticates the client and identifies the server**: The ssh client connects to the Secure Shell server, verifies the server host key against known_hosts, and authenticates the user, commonly by key pair or password.
-- **Copying files uses the same secure channel**: scp copies files over SSH, and sftp provides an interactive or batch file transfer session over the same encrypted connection.
-- **Switching users is an audited privilege boundary**: su changes identity to another account, with root usually required to switch without a password.
-- **Boot targets group services by purpose**: Systemd targets replace runlevels: graphical and multi-user are the persistent login targets, rescue and emergency are recovery states, and poweroff, reboot, and halt end operation.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+# 3. Inspect and set persistent default boot target on RHEL 10 server
+systemctl get-default
+sudo systemctl set-default multi-user.target
+ls -l /etc/systemd/system/default.target
+
+# 4. Only at local console during outage repair: switch running host to rescue
+sudo systemctl isolate rescue.target
+```
+
+| Tool | Primary job | Common exam trap |
+|---|---|---|
+| `ssh -vvv` | Diagnose key/auth/host-key failures | Overly open `~/.ssh` permissions (`755` instead of `700`) |
+| `scp` / `sftp` | Encrypted file transfer | Omitting destination path or forgetting `-r` for directories |
+| `su -l` vs `su` | Switch identity | Dropping `-l` leaves caller's `$PATH` and `$HOME` |
+| `sudo` / `visudo` | Delegated root execution | Editing `/etc/sudoers` without `visudo` syntax checks |
+| `isolate` vs `set-default` | Runtime vs persistent boot target | Isolating `multi-user.target` without setting default fails after reboot |
+
+:::predict Predict before checking: an EX200 task instructs you to configure the system to boot into `multi-user.target` by default. You run `systemctl isolate multi-user.target` and confirm the GUI disappears. After the grader reboots the VM, does the task pass?
+No. `systemctl isolate` changes only the **current runtime state**. Because you did not run `systemctl set-default multi-user.target`, the system boots straight back into `graphical.target` after reboot and fails the persistence check.
+:::
+
+:::warning Common SSH, privilege-switching, and target pitfalls
+- **Clicking yes on a changed host key without checking**: defeats MITM protection; verify host rebuilds out of band before running `ssh-keygen -R`.
+- **Creating files in a user's home directory while `root`**: breaks application writes and SSH keys until ownership is fixed with `chown`.
+- **Running `systemctl isolate rescue.target` over SSH**: stops networking (`sshd`), locking you out of a remote VM without console access.
+- **Forgetting `-l` (`--login`) in `su -l username`**: preserves root's `PATH` and working directory instead of loading the target user's login environment.
+:::
+
+:::exam-lens EX200 objective rhc-1.2 remote access & targets checklist
+- Authenticate with OpenSSH keys (`ssh-keygen`, `ssh-copy-id`, strict `700`/`600` permissions, `known_hosts` verification) and transfer/verify files with `scp` and `sftp`.
+- Switch users cleanly (`su -l`, `sudo`, `sudo -u`, `visudo`) and confirm identity with `id`.
+- Distinguish `systemctl isolate` (immediate runtime switch) from `systemctl set-default` + `systemctl get-default` (persistent across reboot).
+:::

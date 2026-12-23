@@ -22,87 +22,89 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Post-Patching Incident: Vanishing Services After Reboot
+After a kernel patching reboot, `httpd.service` and `chronyd.service` failed to come back online automatically, while a decommissioned `oldtest.service` unexpectedly started and grabbed a port. The previous change ticket ran `systemctl restart` without ever checking enablement symlinks or the default boot target. You will audit both runtime and boot-persistence axes across services, understand systemd dependency ordering, and prove the landing target survives a clean reboot.
+:::
 
-A patched service runs perfectly until the next reboot, when it is absent. The change ticket said restart the service, and everyone assumed boot behaviour followed. The administrator must now distinguish runtime state from boot persistence for a fleet of services, enable the right ones, disable the obsolete, and confirm the default target brings the system to full multi-user operation. Half of service administration is this distinction.
+## Runtime state vs boot enablement: four independent quadrants
 
-## What you need to know
+Every systemd service unit tracks **now** separately from **next boot**:
 
-### Runtime state and boot state are independent
+| Command | Axis controlled | Inspect with |
+|---|---|---|
+| `systemctl start` / `stop` / `restart` | Current runtime state (`active` / `inactive` / `failed`) | `systemctl is-active <unit>` |
+| `systemctl enable` / `disable` | Boot persistence (`.wants/` symlinks under `/etc/systemd/system/`) | `systemctl is-enabled <unit>` |
+| `systemctl enable --now` / `disable --now` | **Both** boot persistence and immediate runtime state | Check both `is-active` and `is-enabled` |
+| `systemctl mask` / `unmask` | Hard lock symlinking unit to `/dev/null` (blocks manual and dependency starts) | `systemctl is-enabled` prints `masked` |
 
-A unit has a runtime state, active or inactive or failed, and a boot state, enabled, disabled, masked, or static. systemctl start and stop affect now. systemctl enable and disable affect boot through symlinks in .wants directories. A service started manually but left disabled vanishes at reboot, the scenario fault. A disabled service started by dependency still runs sometimes, confusing audits. Exam tasks grade both states, typically by rebooting and checking status. The enable verb answers the persistence question, and verification uses is-enabled output read literally rather than assumed from running state.
+Notice a subtle state in `is-enabled`: **`static`** means the unit has no `[Install]` section of its own and is started automatically only when another enabled unit depends on it; you cannot `enable` a static unit directly.
 
-State both quadrants in every service answer. Running now and starting at boot are different claims.
+## Reading unit dependencies and override paths
 
-### Dependencies order the boot transaction
+Systemd builds the boot transaction graph from four directives inside `.service` and `.target` files:
 
-Units declare Requires, Wants, After, and Before relationships that systemd resolves into a boot transaction. Wants pulls units in without failing the boot if they fail. Requires pulls them in and propagates failure. After orders execution without pulling anything in. Target units such as multi-user pull the wanted-by set. Enabling a service usually means adding its WantedBy target symlink, which is what enable creates. Masking overrides everything with a null symlink for emergency disablement. Understanding wants versus requires prevents both surprise absences and surprise dependencies at boot.
+- **`Wants=`** (soft dependency): starts the listed unit alongside this one, continuing normally even if the wanted unit fails.
+- **`Requires=`** (hard dependency): starts the listed unit and fails or stops this unit if the required unit fails.
+- **`After=` / `Before=`** (ordering only): controls **startup sequence** (for example `After=network-online.target`) without pulling the other unit into the transaction unless paired with `Wants=` or `Requires=`.
+- **`WantedBy=multi-user.target`** (inside `[Install]`): tells `systemctl enable` which target's `.wants/` directory should receive the symlink.
 
-After orders, Wants pulls softly, Requires pulls hard. Choose pull strength deliberately.
+Inspect a unit's full dependency tree with `systemctl list-dependencies httpd.service` (or `--reverse` to see which target pulls it in). Never edit vendor unit files directly under `/usr/lib/systemd/system/`; create clean drop-in overrides under `/etc/systemd/system/<unit>.d/override.conf` using **`sudo systemctl edit <unit>`**, which runs `daemon-reload` automatically on save. When reviewing changes across a fleet, `systemd-delta` lists every local override and extended drop-in file that differs from shipped RPM defaults so auditors see immediately why a host behaves differently from stock RHEL 10. If a service unit enters `failed` state after an upgrade, inspect `journalctl -u <unit> -b --no-pager` alongside `systemctl status` before running `systemctl reset-failed <unit>` and `systemctl restart <unit>`, so you fix the underlying configuration or permission fault rather than hiding the failure counter.
 
-### The default target decides the landing state
+## Inspecting unit health and locking the default boot target
 
-systemctl set-default writes the default.target symlink, commonly to multi-user.target on servers or graphical.target on workstations. get-default reads it back. Booting without an explicit target lands there. Exam recovery tasks fail students who repair services correctly but leave the default at rescue, because the graded reboot lands in the wrong place. Setting the default to multi-user after rescue work and verifying with get-default closes the loop. The target choice interacts with enablement: services wanted by graphical may not start under multi-user default and vice versa.
+Always read every line of `systemctl status <unit>` rather than glancing at green text:
 
-Prove the landing target with get-default and a reboot. Defaults are graded state.
+- **Loaded line**: confirms the exact unit file path (`/usr/lib/systemd/system/...` vs local override in `/etc/systemd/system/...`) and vendor preset / enabled / masked status.
+- **Active line**: shows `active (running)`, `active (exited)` (normal for `Type=oneshot` units with `RemainAfterExit=yes`), `inactive (dead)`, or `failed` with exact exit status.
+- **Main PID, Memory, CPU, CGroup**: confirms the live process tree.
+- **Journal tail**: surfaces the last several log lines directly from `systemd-journald`.
 
-### Status output integrates all service answers
-
-systemctl status combines loaded file location, active state with description, documentation links, main PID, memory and CPU accounting, and recent journal excerpts. That density makes status the single best triage view, provided the reader parses each field rather than skimming for green. Failed state with exit code details points to the journal lines below. FragmentPath distinguishes vendor units from local overrides in /etc/systemd/system. Exam evidence gathers naturally from status output pasted into tickets, because graders and reviewers read the same fields.
-
-Parse status field by field. Green text without load and enablement details is not a diagnosis.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the service that vanished at reboot and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Make patched services survive reboot and land the system at multi-user.
-
-1. Audit runtime and boot state for the patched service set with is-active and is-enabled.
-2. Enable the services that must persist and disable the obsolete test service.
-3. Confirm mask state is absent for services meant to run.
-4. Set the default target to multi-user and verify with get-default.
-5. Reboot and prove every service is active with correct enablement afterwards.
+Confirm and persist the system's landing target across reboots:
 
 ```bash
-systemctl status httpd --no-pager | head -15
-systemctl is-enabled httpd
-systemctl enable httpd
-systemctl disable oldtest.service
-systemctl set-default multi-user.target
+# 1. Audit failed units and list all service states
+systemctl --failed
+systemctl list-unit-files --type=service
+
+# 2. Enforce exact desired runtime + boot states
+sudo systemctl enable --now httpd chronyd
+sudo systemctl disable --now oldtest.service
+# Optional hard block if another unit still pulls oldtest.service:
+sudo systemctl mask oldtest.service
+
+# 3. Verify and persist multi-user.target for headless servers
 systemctl get-default
-systemctl reboot
+sudo systemctl set-default multi-user.target
+ls -l /etc/systemd/system/default.target
+
+# 4. Reboot cleanly and prove persistence after boot
+sudo systemctl reboot
 ```
 
-The audit separates runtime from boot state before changes. Enable creates the boot symlink without implying anything about now, disable does the reverse, and get-default proves the landing target before the reboot that verifies the whole arrangement. Status after reboot is the graded evidence.
+After reboot, verify `systemctl is-active httpd chronyd`, `systemctl is-enabled httpd chronyd oldtest.service`, and `systemctl get-default`.
 
-| Verb | Affects | Verify with |
-|---|---|---|
-| start / stop | Runtime state now | is-active |
-| enable / disable | Boot persistence | is-enabled |
-| mask / unmask | Hard block or release | is-enabled reports masked |
-| set-default | Next boot landing target | get-default |
+| Systemd troubleshooting goal | Fastest command |
+|---|---|
+| List all failed units system-wide | `systemctl --failed` |
+| See all currently running services | `systemctl list-units --type=service --state=running` |
+| See all installed services & enabled state | `systemctl list-unit-files --type=service` |
+| Read effective merged unit file + drop-ins | `systemctl cat <unit>` |
+| Add a safe local override | `sudo systemctl edit <unit>` |
+| Verify persistent boot target | `systemctl get-default` |
 
-## Common pitfalls
+:::predict Predict before checking: you run `sudo systemctl disable oldtest.service`, confirm `is-enabled` reports `disabled`, and reboot. After reboot, `oldtest.service` is running again. Why, and how do you stop it permanently?
+A **disabled** unit is removed from its own target's `.wants/` directory, yet **another enabled unit can still pull it in** via `Wants=` or `Requires=` (or socket activation). Inspect callers with `systemctl list-dependencies --reverse oldtest.service`, and use **`sudo systemctl mask --now oldtest.service`** (linking it to `/dev/null`) when a unit must be prevented from starting by any trigger.
+:::
 
-- **Assuming running means enabled.** Reboots expose the gap. Check is-enabled explicitly.
-- **Enabling without starting.** Boot persistence set, service still down now. Do both when both are needed.
-- **Masking by accident during cleanup.** Masked units refuse starts mysteriously. Check load state in status.
-- **Forgetting the default target.** Reboots land in rescue despite perfect services. Verify get-default.
-- **Skipping the proof reboot.** Persistence claims without reboot evidence are guesses. Reboot and recheck.
+:::warning Common service enablement and target pitfalls
+- **Running `systemctl start` without `enable`**: works during your session and vanishes immediately when the EX200 grader reboots the VM.
+- **Editing `/usr/lib/systemd/system/*.service` directly**: DNF package updates overwrite vendor unit files silently; always use `systemctl edit <unit>` drop-ins under `/etc/systemd/system/`.
+- **Assuming `After=network-online.target` automatically starts `network-online.target`**: `After=` sets ordering only; add `Wants=network-online.target` to pull it in.
+- **Forgetting to verify `systemctl get-default` after troubleshooting in `rescue.target`**: leaving the default target on rescue breaks subsequent boots.
+:::
 
-## Exam focus
-
-- Enable and disable services for boot persistence correctly.
-- Read runtime, load, and enablement state from status output.
-- Set and verify the default boot target.
-- Prove service arrangements with a reboot.
-
-## Summary
-
-- The service that vanished at reboot comes first: read the current state before changing anything.
-- **Runtime state and boot state are independent**: A unit has a runtime state, active or inactive or failed, and a boot state, enabled, disabled, masked, or static.
-- **Dependencies order the boot transaction**: Units declare Requires, Wants, After, and Before relationships that systemd resolves into a boot transaction.
-- **The default target decides the landing state**: systemctl set-default writes the default.
-- **Status output integrates all service answers**: systemctl status combines loaded file location, active state with description, documentation links, main PID, memory and CPU accounting, and recent journal excerpts.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-5.2 service enablement & target checklist
+- Control both runtime and boot states cleanly (`start`/`stop`/`restart`, `enable --now`, `disable --now`, `mask`/`unmask`, `is-active`, `is-enabled`, `--failed`).
+- Interpret `systemctl status`, `systemctl cat`, `systemctl edit`, and dependency directives (`Wants`, `Requires`, `After`, `Before`, `WantedBy`).
+- Set and prove the persistent default boot target (`systemctl set-default`, `systemctl get-default`, verified after reboot).
+:::

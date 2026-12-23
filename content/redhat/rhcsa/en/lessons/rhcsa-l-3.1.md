@@ -22,86 +22,126 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Emergency Console Ticket: Locked Root & Broken Boot Target
+A RHEL 10 server rebooted into a broken login state and the root password is unknown after an incident handover. You must interrupt the GRUB boot sequence from the console to gain root access, reset the root password without breaking SELinux labeling, verify the system boots persistently into `multi-user.target` instead of `rescue.target`, and coordinate future planned reboots cleanly.
+:::
 
-A server reboots into a login prompt it cannot pass because a configuration error loops the login service. The on call administrator must interrupt boot, reach rescue mode, repair the cause, return the system to its multi-user default, and reboot cleanly. The same skill set covers planned reboots with queued jobs drained first. Boot fluency separates recovery from reinstall panic.
+## Coordinated shutdown, reboot, and systemd targets
 
-## What you need to know
+Always transition power states through systemd so services stop in dependency order and filesystems flush cleanly (never hard-power-off a running RHEL VM):
 
-### Normal shutdown and reboot are coordinated operations
+- `systemctl reboot` / `systemctl poweroff`: immediate clean reboot or halt.
+- `shutdown -r +5 "Planned kernel patching reboot"`: schedules a reboot in 5 minutes and broadcasts a wall warning to logged-in admins; `shutdown -c` cancels a pending shutdown.
 
-systemctl reboot and systemctl poweroff ask systemd to stop services in dependency order, synchronise filesystems, and perform the transition. When users are logged in, shutdown warns and can message them, and shutdown -c cancels a scheduled action. Timed shutdown with shutdown -h +30 announces the deadline and allows preparation. Killing power instead skips filesystem synchronisation and service stop hooks, inviting corruption. Exam tasks involving restart persistence grade the state after a clean reboot, so reboot competence includes warning users and draining queued work before issuing the command.
+### Runtime isolation vs persistent default target
 
-Coordinate before rebooting. Clean transitions protect data and graded state alike.
+| Systemd target | Services & login state | Typical usage |
+|---|---|---|
+| `multi-user.target` | Full networking + multi-user CLI login, no GUI | Production RHEL server default |
+| `graphical.target` | `multi-user.target` + graphical display manager | Desktop / workstation default |
+| `rescue.target` | Root shell with local filesystems mounted, basic init | First-choice local console repair |
+| `emergency.target` | Minimal root shell, root filesystem mounted **read-only** | Last resort when `rescue.target` or `/etc/fstab` fails |
 
-### Targets are entered by isolating them
+- **`systemctl isolate <target>`** switches the running host **right now** (stopping services outside that target).
+- **`systemctl set-default <target>`** updates `/etc/systemd/system/default.target` so every **future reboot** lands in that target (verify with `systemctl get-default`).
 
-Booting into a target happens two ways: set the default so the next boot lands there, or isolate at runtime to switch now. rescue.target provides a root shell with basic services for repair. emergency.target provides a minimal shell without most services, reached when rescue itself fails. graphical and multi-user are the normal login targets. Isolating emergency logs out graphical sessions immediately, which is why rescue is preferred when it works. The administrator repairs in rescue, exits the shell, and the system continues booting into the remaining default target sequence.
+## Interrupting GRUB to recover root access or boot a specific target
 
-Prefer rescue over emergency. Emergency is the last resort with the least tooling.
+When you cannot sign in normally, press **`e`** at the GRUB 2 boot menu to edit the selected kernel entry temporarily (GRUB edits apply to that single boot only). Move to the line beginning with **`linux`** and append one of two kernel parameters at the end (press **`Ctrl+X`** to boot):
 
-### Interrupting boot reaches the repair environment
+1. **Boot directly into a target**: append `systemd.unit=rescue.target` (or `systemd.unit=emergency.target` if an `/etc/fstab` syntax error blocks normal mounts).
+2. **Reset a lost root password**: append **`rd.break`** (or `init=/bin/sh` on newer initrd flows where `rd.break` requires a root password in certain configs; know the `rd.break` sequence thoroughly and check `rw init=/bin/sh` as fallback).
 
-At the GRUB menu, editing the kernel line to add rd.break drops to an emergency shell before the real root is mounted writable, or systemd.unit=rescue.target on the kernel command line selects rescue at boot. From rd.break, the system is not yet switched to the real root: mount -o remount,rw /sysroot prepares repair work, and chroot /sysroot enters the installed environment. Password resets follow this path: mount writable, chroot, run passwd, create the autorelabel marker, exit, and reboot. Skipping the remount or the relabel produces a repaired password the system then relabels incorrectly or rejects.
+The animated sequence below walks through every mandatory command in the `rd.break` root recovery flow so you never skip remounting `/sysroot` or triggering SELinux autorelabel:
 
-rd.break lands before the real root mounts. Remount and chroot are the bridge to repair.
-
-### The default target persists across reboots
-
-systemctl set-default changes the boot target symlink so subsequent boots land where intended. Returning a repaired system to multi-user or graphical default is part of the repair, not an afterthought. Exam tasks regularly include the trap of a correct repair left booting into rescue, graded wrong at the next boot check. Verifying with systemctl get-default and then rebooting to prove the landing target closes the loop. Interrupt skills complete the boot picture: knowing where GRUB editing, kernel parameters, and target selection each intervene prevents reinstalling a system one parameter would have saved.
-
-Always verify the default target after recovery work and prove it with a reboot.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the stuck login server recovery and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Recover a server stuck at login into rescue mode and return it to normal boot.
-
-1. Reboot the system and interrupt boot at the GRUB menu to reach rescue mode.
-2. Repair the faulty configuration from the rescue shell.
-3. Exit rescue and confirm the system continues to the normal login target.
-4. Set the default target explicitly to multi-user and verify with get-default.
-5. Reboot cleanly and prove the system lands at the intended target.
-
-```bash
-systemctl get-default
-shutdown -h +5 "Planned reboot for patching, please finish work"
-shutdown -c
-systemctl set-default multi-user.target
-systemctl get-default
-systemctl reboot
+```oca-walkthrough
+{
+  "id": "rhcsa-l-3-1-rdbreak-flow",
+  "mode": "flow",
+  "title": "RHEL Boot Interruption & Root Password Recovery Sequence",
+  "subtitle": "From GRUB kernel parameter edit through SELinux-safe reboot",
+  "trademark": "Illustrative Red Hat Enterprise Linux boot recovery sequence. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "nodes": [
+    { "id": "grub", "label": "1. GRUB Menu", "sub": "Press e -> append rd.break -> Ctrl+X" },
+    { "id": "remount", "label": "2. Remount RW", "sub": "mount -o remount,rw /sysroot" },
+    { "id": "chroot", "label": "3. chroot & passwd", "sub": "chroot /sysroot && passwd root" },
+    { "id": "relabel", "label": "4. SELinux Marker", "sub": "touch /.autorelabel" },
+    { "id": "boot", "label": "5. Exit & Reboot", "sub": "exit; exit (relabels /etc/shadow)" }
+  ],
+  "edges": [
+    { "from": "grub", "to": "remount", "label": "switch_root:/#" },
+    { "from": "remount", "to": "chroot", "label": "Writable root" },
+    { "from": "chroot", "to": "relabel", "label": "New shadow file" },
+    { "from": "relabel", "to": "boot", "label": "Auto-relabel boot" }
+  ],
+  "steps": [
+    {
+      "label": "1. Interrupt GRUB and append rd.break",
+      "note": "At the GRUB boot screen press 'e', locate the 'linux' kernel line, append rd.break at the end (removing rhgb quiet if you want verbose output), and press Ctrl+X to boot into the initramfs switch_root shell.",
+      "activeNodes": ["grub"],
+      "activeEdges": []
+    },
+    {
+      "label": "2. Remount /sysroot read-write",
+      "note": "At the switch_root:/# prompt, the real OS root filesystem is mounted read-only under /sysroot. Run 'mount -o remount,rw /sysroot' before making any disk edits.",
+      "activeNodes": ["grub", "remount"],
+      "activeEdges": [0]
+    },
+    {
+      "label": "3. Enter the installed OS with chroot and set password",
+      "note": "Run 'chroot /sysroot' so commands act on the real system, then run 'passwd root' to write the new password hash into /etc/shadow.",
+      "activeNodes": ["remount", "chroot"],
+      "activeEdges": [1]
+    },
+    {
+      "label": "4. Create /.autorelabel for SELinux",
+      "note": "Because SELinux is not running inside initramfs, passwd creates /etc/shadow with an unlabeled context! Run 'touch /.autorelabel' so systemd relabels the filesystem on next boot (otherwise root login fails even with the right password).",
+      "activeNodes": ["chroot", "relabel"],
+      "activeEdges": [2]
+    },
+    {
+      "label": "5. Exit chroot and initramfs to finish booting",
+      "note": "Run 'exit' twice (leaving chroot, then leaving initramfs). RHEL relabels, reboots cleanly, and accepts the new root password.",
+      "activeNodes": ["relabel", "boot"],
+      "activeEdges": [3]
+    }
+  ]
+}
 ```
 
-The timed shutdown announces and schedules, cancellation demonstrates control, and set-default plus get-default proves persistence before the reboot that verifies everything. GRUB interruption is described in prose because the boot menu is interactive, while the systemd commands around it are scriptable and graded by state.
+## Verifying default boot target and reboot persistence
 
-| Target | Purpose | Notes |
-|---|---|---|
-| graphical.target | Graphical login session | Default on workstations |
-| multi-user.target | Console login with network services | Default on servers |
-| rescue.target | Root shell with basic services | First repair choice |
-| emergency.target | Minimal shell, few services | Last resort repair |
+After recovering access and repairing any broken unit or `/etc/fstab` line, explicitly verify the persistent default boot target and test a clean reboot:
 
-## Common pitfalls
+```bash
+# Confirm current default target
+systemctl get-default
 
-- **Pulling power instead of rebooting.** Unsynchronised filesystems corrupt. Use systemctl transitions.
-- **Leaving the default target at rescue.** Repairs pass once and fail every later boot. Reset and verify.
-- **Forgetting the remount in rd.break.** The sysroot is read only until remounted writable. Repairs silently vanish.
-- **Skipping the relabel after password reset.** SELinux contexts rot remains. Touch the autorelabel marker.
-- **Isolating emergency casually.** It logs everyone out with minimal tooling. Prefer rescue when reachable.
+# Ensure server boots into multi-user.target persistently
+sudo systemctl set-default multi-user.target
+ls -l /etc/systemd/system/default.target
 
-## Exam focus
+# Practice scheduled reboot warning and cancellation
+sudo shutdown -r +5 "Planned maintenance reboot"
+sudo shutdown -c
 
-- Reboot and shut down systems cleanly with warnings.
-- Boot manually into targets and interrupt boot for repair.
-- Set and verify the default boot target.
-- Prove recovered systems land correctly after reboot.
+# Perform clean reboot to prove recovery and default target persist
+sudo systemctl reboot
+```
 
-## Summary
+:::predict Predict before checking: you boot with `rd.break`, run `mount -o remount,rw /sysroot`, `chroot /sysroot`, `passwd root`, and then immediately type `exit` twice without creating `/.autorelabel`. When RHEL finishes booting in Enforcing SELinux mode, why does your brand-new root password get rejected at the login prompt?
+Because SELinux was not loaded in the initramfs shell, `passwd` replaced `/etc/shadow` with an unlabeled (`unlabeled_t`) security context. In SELinux **Enforcing** mode, `login` and `sshd` are blocked from reading an unlabeled `/etc/shadow`. Running `touch /.autorelabel` (or `load_policy -i && chcon -t shadow_t /etc/shadow`) restores the proper `shadow_t` context so login succeeds.
+:::
 
-- The stuck login server recovery comes first: read the current state before changing anything.
-- **Normal shutdown and reboot are coordinated operations**: systemctl reboot and systemctl poweroff ask systemd to stop services in dependency order, synchronise filesystems, and perform the transition.
-- **Targets are entered by isolating them**: Booting into a target happens two ways: set the default so the next boot lands there, or isolate at runtime to switch now.
-- **Interrupting boot reaches the repair environment**: At the GRUB menu, editing the kernel line to add rd.
-- **The default target persists across reboots**: systemctl set-default changes the boot target symlink so subsequent boots land where intended.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::warning Common boot recovery and target mistakes
+- **Forgetting `touch /.autorelabel` after resetting root password**: leaves `/etc/shadow` with a broken SELinux context, locking out all local logins in Enforcing mode.
+- **Forgetting `mount -o remount,rw /sysroot`**: `/sysroot` starts read-only in `rd.break`, causing `passwd` or `vi /etc/fstab` writes to fail.
+- **Leaving `default.target` set to `rescue.target`**: the host drops back to single-user maintenance on every reboot; verify `systemctl get-default` returns `multi-user.target` or `graphical.target`.
+- **Typing `reboot` directly inside `chroot /sysroot`**: inside `rd.break`, systemd is not PID 1 yet; exit both shells cleanly (`exit; exit`) so initramfs finishes the transition cleanly.
+:::
+
+:::exam-lens EX200 objective rhc-3.1 boot & target checklist
+- Reboot and shut down cleanly with `systemctl reboot`, `systemctl poweroff`, and timed `shutdown` / `shutdown -c`.
+- Interrupt GRUB (`e`, edit `linux` line, `Ctrl+X`) to boot `systemd.unit=rescue.target` / `emergency.target` or recover root access (`rd.break` -> `mount -o remount,rw /sysroot` -> `chroot /sysroot` -> `passwd` -> `touch /.autorelabel` -> `exit; exit`).
+- Switch targets at runtime (`systemctl isolate`) vs persistently (`systemctl set-default` / `systemctl get-default`).
+:::

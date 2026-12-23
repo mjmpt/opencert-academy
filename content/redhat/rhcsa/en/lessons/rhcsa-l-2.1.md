@@ -22,88 +22,146 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Provisioning Ticket: Corporate Repo Setup & Agent Deployment
+A freshly provisioned RHEL 10 server must pull `corp-agent` from an internal HTTP RPM repository (`https://repos.example.com/internal/BaseOS`), remove an unauthorized `trial-tool` package cleanly, and confirm which RPM owns `/usr/sbin/semanage`. Right now `dnf install corp-agent` returns `No match for argument`, because the internal repository has not been configured yet.
+:::
 
-A freshly installed RHEL server needs a monitoring agent from the corporate repository, a patch set from the Red Hat CDN, and removal of a trial package that should never have shipped. The administrator discovers the needed repository is disabled, the agent package exists under a slightly different name, and a naive install would pull a conflicting dependency. Repository configuration before package operations is the difference between a controlled change and a dependency surprise at midnight.
+## Configuring RPM repositories under `/etc/yum.repos.d/`
 
-## What you need to know
+DNF resolves every package and dependency exclusively from enabled repositories defined in `/etc/dnf/dnf.conf` and `/etc/yum.repos.d/*.repo`. On EX200, configuring the two exam repositories (`BaseOS` and `AppStream`, or a custom internal repo) is normally your very first task because every subsequent software install depends on it.
 
-### Repositories define what DNF can see
+Anatomy of a clean `.repo` stanza (`/etc/yum.repos.d/internal.repo`):
 
-DNF resolves packages from configured repositories. Red Hat subscription systems register the CDN repositories automatically. Corporate environments add local or proxied repositories, often with GPG signing enforced so unsigned packages are rejected. Repository definitions live in /etc/dnf/dnf.conf and in .repo files under /etc/yum.repos.d, each section with a unique repository ID, base URL or metalink, enabled state, and GPG key settings. Viewing enabled repositories with dnf repolist separates what is configured from what is actually available. A package that DNF cannot find is usually a repository problem, not a package problem.
-
-When DNF reports no match, inspect repositories before questioning package names. Visibility precedes installation.
-
-### Install, remove, and inspect with transaction awareness
-
-Installing with dnf install resolves dependencies and presents the transaction for confirmation. Removing with dnf remove cleans orphaned dependencies when told to. Inspecting with dnf info, dnf list, dnf repoquery, and rpm -qi or -ql answers what a package provides and which files it owns. File ownership questions reverse the direction: dnf provides or rpm -qf identifies the package owning a path. Transactions are recorded in the DNF history, which lets administrators revisit what changed and undo mistaken transactions with dnf history undo. Exam tasks grade final package state, so confirming with rpm -q after the operation is mandatory evidence.
-
-Verify every package operation with an independent query. The command output is a claim, the query is proof.
-
-### Custom repositories need signing discipline
-
-Adding a corporate repository with dnf config-manager --add-repo or a hand written .repo file must include the repository GPG key and gpgcheck enabled. Unsigned or unverified repositories undermine the package trust chain that subscription content provides. Test repositories should stay disabled until needed. Repository priorities and module streams add further RHEL specifics: a package may exist in several streams with different versions, and stream selection decides which version DNF sees. The administrator who adds a repository without signing or stream awareness can install the wrong build confidently.
-
-Signing on, test repositories off by default, streams understood. Repository hygiene is package security.
-
-### Updates are transactions, not file copies
-
-Updating with dnf update applies security and bugfix errata through the same dependency resolution as installs. Partial updates and excluded packages create mixed states that complicate later transactions. Checking available updates with dnf check-update and reviewing the transaction summary before confirming prevents surprise removals. On RHEL systems, kernel updates stage the new kernel for next boot while the running kernel persists, a pattern the confirm step makes explicit. Exam tasks that ask to install or update specific packages grade the resulting rpm state and repository configuration together.
-
-Read the transaction summary before confirming. Removals and replacements hide in long dependency lists.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the monitoring agent installation and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Enable the corporate repository and install the monitoring agent correctly.
-
-1. List enabled repositories and confirm the corporate repository state.
-2. Add the repository definition with its GPG key if absent, keeping gpgcheck enabled.
-3. Search for the agent package and inspect candidate versions with dnf info.
-4. Install the package and review the transaction summary before confirming.
-5. Remove the trial package and clean orphaned dependencies.
-6. Verify final state with rpm -q queries for both packages.
-
-```bash
-dnf repolist
-dnf config-manager --add-repo https://repos.example.com/internal/agent.repo
-dnf info corp-agent | head -20
-dnf install -y corp-agent
-rpm -q corp-agent
-dnf remove -y trial-tool
-rpm -q trial-tool; echo exit=$?
+```ini
+[corp-internal]
+name=Corporate Internal Packages
+baseurl=https://repos.example.com/internal/
+enabled=1
+gpgcheck=1
+gpgkey=https://repos.example.com/internal/RPM-GPG-KEY-corp
 ```
 
-The repository step comes first because package visibility depends on it. dnf info exposes version and repository before any change. The install summary is reviewed before confirmation, and rpm queries afterwards prove the end state independently of the installer output. The removed trial package query returns a nonzero status, which the echo makes visible instead of silent.
+You can also add or toggle repositories via `dnf config-manager` (from `dnf-plugins-core`):
 
-| Question | Command | Answers |
+```bash
+sudo dnf config-manager --add-repo https://repos.example.com/internal/agent.repo
+sudo dnf config-manager --set-enabled corp-internal
+sudo dnf config-manager --set-disabled corp-testing
+dnf repolist --all
+```
+
+Keep `gpgcheck=1` enabled with the vendor or corporate `gpgkey` URL whenever signing keys are provided; disable `gpgcheck=0` only if an explicit lab/exam instruction states the internal mirror is unsigned.
+
+## Installing, removing, querying, and rolling back transactions
+
+DNF handles dependency-resolved transactions across repositories, while `rpm` queries the local RPM database directly and instantaneously:
+
+| Goal | Command | Notes |
 |---|---|---|
-| What repos can DNF see? | dnf repolist | Enabled repository IDs and names |
-| What provides this file? | dnf provides */path | Owning package name |
-| What changed earlier? | dnf history list | Past transactions for undo |
-| Is this installed? | rpm -q package | Installed version or absence |
+| List active repositories | `dnf repolist` | Add `--all` to see disabled repos too |
+| Search package names/descriptions | `dnf search <term>` | Fast keyword search across enabled metadata |
+| Inspect package version & repo | `dnf info <pkg>` | Works for installed and available packages |
+| Find which package provides a file/binary | `dnf provides '*/semanage'` | Works **even if the package is not installed yet** |
+| Find which installed package owns a file | `rpm -qf /etc/hosts` | Instant local RPM DB lookup |
+| List all files installed by an RPM | `rpm -ql <pkg>` (or `-qc` for config files) | Great for locating configs and systemd units |
+| Install / remove packages | `dnf install -y <pkg>` / `dnf remove -y <pkg>` | Review dependency removals before confirming |
+| Audit or undo a past transaction | `dnf history list` / `dnf history undo <ID>` | Reverts mistakes cleanly |
+| Inspect/install package groups | `dnf group list` / `dnf group install "Development Tools"` | Installs curated sets of RPMs |
 
-## Common pitfalls
+Note on kernel updates (`dnf update`): DNF installs a new kernel **alongside** the existing kernel and sets it as the default boot entry without replacing the running kernel in memory until the next reboot.
 
-- **Installing before enabling repositories.** DNF cannot find what it cannot see. Configure visibility first.
-- **Disabling GPG checks for convenience.** Unsigned packages break the trust chain. Import the correct key instead.
-- **Confirming transactions unread.** Dependency removals hide in summaries. Read before yes.
-- **Trusting installer output as proof.** Query rpm state afterwards. End state is graded.
-- **Leaving test repositories enabled.** Stale test content pollutes resolution. Keep them disabled by default.
+## Hands-on RHEL 10 SSH lab: DNF repository & package operations
 
-## Exam focus
+Work through the repository check, file-provider lookup, package installation, and independent `rpm -q` verification right at the RHEL 10 prompt:
 
-- Configure repository access with signing enforced.
-- Install and remove packages with transaction awareness.
-- Inspect packages, files, and history to verify state.
-- Enable stream and repository choices deliberately.
+```oca-lab
+{
+  "id": "rhcsa-l-2-1-dnf-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: DNF Repositories, Provides & Package Verification",
+  "prompt": "Complete the three DNF/RPM package tasks below (try 'cat /etc/yum.repos.d/internal.repo' to inspect the repo file).",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/yum.repos.d/internal.repo": "[corp-internal]\nname=Corporate Internal Packages\nbaseurl=https://repos.example.com/internal/\nenabled=1\ngpgcheck=1\n"
+  },
+  "commands": {
+    "dnf repolist": "repo id                 repo name\nrhel-10-baseos          Red Hat Enterprise Linux 10 - BaseOS\nrhel-10-appstream       Red Hat Enterprise Linux 10 - AppStream\ncorp-internal           Corporate Internal Packages",
+    "dnf provides": "policycoreutils-python-utils-3.7-2.el10.noarch : SELinux policy core python utilities\nRepo        : rhel-10-appstream\nFilename    : /usr/sbin/semanage",
+    "dnf install": "Installing:\n corp-agent   x86_64   2.4.1-1.el10   corp-internal   4.2 M\nComplete!",
+    "dnf remove": "Removing:\n trial-tool   x86_64   0.9.0-1.el10   @corp-internal  1.1 M\nComplete!",
+    "rpm -q": "corp-agent-2.4.1-1.el10.x86_64"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "List enabled DNF repositories to confirm corp-internal is active.",
+      "hint": "Try: dnf repolist",
+      "accept": [
+        "^(sudo\\s+)?dnf\\s+repolist(\\s+--all)?$"
+      ],
+      "success": "Confirmed rhel-10-baseos, rhel-10-appstream, and corp-internal are enabled.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?dnf\\s+list", "why": "dnf list shows packages; use dnf repolist to verify configured repositories." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Find which RPM package provides the semanage binary (use dnf provides).",
+      "hint": "Try: dnf provides '*/semanage' (or dnf provides /usr/sbin/semanage)",
+      "accept": [
+        "^(sudo\\s+)?dnf\\s+provides\\s+['\"]?(\\*?/)?(usr/sbin/)?semanage['\"]?$"
+      ],
+      "success": "Identified policycoreutils-python-utils as the package providing /usr/sbin/semanage.",
+      "diagnostics": [
+        { "match": "^rpm\\s+-qf", "why": "rpm -qf only checks already-installed files; use dnf provides '*/semanage' to search repositories before installing." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Install corp-agent with DNF and verify installation using rpm -q corp-agent (you can chain with && or run rpm -q after install).",
+      "hint": "Try: sudo dnf install -y corp-agent && rpm -q corp-agent",
+      "accept": [
+        "^(sudo\\s+)?dnf\\s+install\\s+(-y\\s+)?corp-agent(\\s+-y)?\\s*&&\\s*rpm\\s+-q\\s+corp-agent$",
+        "^rpm\\s+-q\\s+corp-agent$"
+      ],
+      "success": "Installed corp-agent and confirmed corp-agent-2.4.1-1.el10.x86_64 in the local RPM database.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?dnf\\s+install\\s+(-y\\s+)?corp-agent(\\s+-y)?$", "why": "Good install! Now verify the local RPM database directly with: rpm -q corp-agent" }
+      ]
+    }
+  ]
+}
+```
 
-## Summary
+## Confirming clean removal and checking DNF history
 
-- The monitoring agent installation comes first: read the current state before changing anything.
-- **Repositories define what DNF can see**: DNF resolves packages from configured repositories.
-- **Install, remove, and inspect with transaction awareness**: Installing with dnf install resolves dependencies and presents the transaction for confirmation.
-- **Custom repositories need signing discipline**: Adding a corporate repository with dnf config-manager --add-repo or a hand written.
-- **Updates are transactions, not file copies**: Updating with dnf update applies security and bugfix errata through the same dependency resolution as installs.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+After installing `corp-agent`, remove the unauthorized `trial-tool` package and confirm the RPM database no longer lists it:
+
+```bash
+sudo dnf remove -y trial-tool
+rpm -q trial-tool; echo "exit=$?"
+# Expected: package trial-tool is not installed / exit=1
+
+dnf history list | head -n 10
+```
+
+:::predict Predict before checking: you run `dnf install corp-agent` and DNF prints `Error: Unable to find a match: corp-agent`, even though the file `/etc/yum.repos.d/internal.repo` exists on disk. What are the first two fields to inspect inside `internal.repo`?
+Check `enabled=1` (a disabled repo returns zero packages) and `baseurl=` (a typo or missing trailing path prevents DNF from loading `repodata/repomd.xml`), then confirm visibility with `dnf repolist` and `dnf clean all && dnf makecache`.
+:::
+
+:::warning Common DNF and RPM repository mistakes
+- **Skipping `dnf repolist` after writing a `.repo` file**: typos in `[repo-id]`, `baseurl=`, or `enabled=0` silently hide packages until tested.
+- **Disabling `gpgcheck` unnecessarily**: undermines package integrity; import or point `gpgkey=` to the official GPG key instead.
+- **Running `dnf remove -y` without checking dependencies**: removing a shared library package can unexpectedly remove dozens of core packages; inspect the transaction summary first.
+- **Confusing `rpm -qf` with `dnf provides`**: `rpm -qf` queries only installed files; `dnf provides '*/command'` searches all enabled repositories for packages you have not installed yet.
+:::
+
+:::exam-lens EX200 objective rhc-2.1 DNF & RPM checklist
+- Write valid `/etc/yum.repos.d/*.repo` files (`[id]`, `name`, `baseurl`, `enabled`, `gpgcheck`, `gpgkey`) or configure them via `dnf config-manager` and confirm with `dnf repolist`.
+- Install, update, and remove packages and groups (`dnf install`, `dnf remove`, `dnf update`, `dnf group install`) and undo mistakes with `dnf history undo`.
+- Query repositories and installed packages accurately (`dnf provides`, `dnf info`, `rpm -q`, `rpm -ql`, `rpm -qc`, `rpm -qf`).
+:::

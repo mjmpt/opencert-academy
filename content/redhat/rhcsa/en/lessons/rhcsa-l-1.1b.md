@@ -22,86 +22,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Ticket: Runaway Find & Tangled Admin Shells
+You inherit an alert on a sluggish RHEL 10 application host with multiple open operator sessions from the previous shift. One background `find /` loop is saturating disk IO, another shell is stuck at a `>` secondary prompt with a half-typed `rm` command, and you need to re-run yesterday's verified patching report against a different target path. Under EX200 time pressure, accurate shell syntax, per-shell job control, and disciplined history inspection prevent self-inflicted outages.
+:::
 
-An administrator inherits a misbehaving server with a dozen admin shells open from previous shifts. One shell runs a forgotten find across the filesystem that is eating IO. Another holds a half typed command with a destructive path. The exam style pressure is the same in production: work fast without pressing enter on the wrong line. Job control, careful editing, and history reuse separate fast from reckless.
+## Escaping syntax traps and quoting cleanly in Bash
 
-## What you need to know
+Bash parses a command line from left to right before executing anything. Most costly keyboard errors happen in four specific places:
 
-### Syntax slips are the commonest self-inflicted outage
+- **Unclosed quotes or brackets (`>` prompt)**: when a single quote `'`, double quote `"`, or `$(` is left unclosed, Bash prints the `PS2` continuation prompt (`>`) waiting for more input. Pressing Enter repeatedly appends more commands into the broken string. Press **`Ctrl+C`** immediately to abort the line cleanly and retype it deliberately.
+- **Single quotes vs double quotes**: single quotes (`'...'`) treat every character literally (disabling `$VAR` expansion, backticks, and globbing). Double quotes (`"..."`) preserve whitespace while still allowing `$VAR` and `$(...)` expansion.
+- **The `--` end-of-options marker**: if a filename begins with a hyphen (for example `-badfile.log`), commands interpret it as an option flag unless you pass `--` first (`rm -- -badfile.log` or `grep -- -ERROR /var/log/app.log`).
+- **Absolute paths vs relative paths**: saved `tmux` panes and switched user shells rarely share the same working directory. Always specify absolute paths (`/etc/fstab`, `/usr/local/bin/patch-report.sh`) when modifying system state, especially behind `sudo`.
 
-Shell commands fail in predictable places: spaces around redirection operators are fine, but missing spaces around pipe symbols in some contexts, stray semicolons, and unclosed quotes leave the shell waiting for more input at a continuation prompt. The > secondary prompt means the current command is incomplete, usually an unclosed quote or bracket. Pressing enter repeatedly compounds the error. The calm recovery is Ctrl-C to abandon the partial line, then retype the whole command deliberately. Exam tasks are graded on end state, and a half executed mistake costs far longer to undo than a retyped command.
+### Fast shell line editing shortcuts
 
-At a continuation prompt, stop and retype. Feeding more lines into a broken command rarely repairs it.
+| Keystroke | Action in Bash (Emacs mode, default) | Practical situation |
+|---|---|---|
+| `Ctrl+C` | Send `SIGINT` / abort incomplete line | Escape `>` continuation prompt or cancel runaway command |
+| `Ctrl+Z` | Send `SIGTSTP` (suspend foreground job) | Pause an active job to inspect files or free the prompt |
+| `Ctrl+A` / `Ctrl+E` | Jump cursor to start / end of line | Prefix a forgotten `sudo ` or append `> out.log` |
+| `Ctrl+U` / `Ctrl+K` | Cut from cursor to start / end of line | Clear a risky half-typed path before retyping |
+| `Ctrl+R` | Reverse incremental history search | Recall an earlier command **into the edit buffer** before running |
+| `Alt+.` (or `Esc .`) | Insert the last argument of the previous command | Reuse a long path like `/etc/systemd/system/app.service` |
 
-### Job control manages foreground and background work
+## Managing foreground, suspended, and background jobs
 
-Ctrl-Z suspends a running foreground job, fg brings it back, and bg resumes it in the background. The jobs command lists stopped and background jobs per shell. Each shell owns its job table, so a job started in one terminal is invisible in another except through ps. Backgrounding long commands with output redirected to a file keeps them useful after the terminal closes only when nohup or an equivalent detachment is intended. Understanding which shell owns what prevents administrators from killing the wrong process or assuming a suspended job is still progressing.
+Every interactive Bash shell maintains its own **job table**. A job suspended in terminal 1 does **not** appear in `jobs` inside terminal 2, even though the kernel tracks the underlying process globally in `ps`.
 
-Verify job state with jobs in the owning shell and ps system-wide before killing anything.
+| Command | Scope | Behavior |
+|---|---|---|
+| `command &` | Current shell | Starts the job in the background and prints `[job_id] PID` |
+| `jobs -l` | Current shell | Lists job numbers (`%1`, `%2`), status (`Running`, `Stopped`), and PIDs |
+| `fg %1` | Current shell | Brings job 1 back to the foreground |
+| `bg %1` | Current shell | Resumes stopped job 1 in the background |
+| `kill %1` / `kill -TERM <pid>` | Job or system PID | Sends graceful termination (`SIGTERM`, signal 15); use `-KILL` (9) only if process ignores `SIGTERM` |
+| `nohup cmd > out.log 2>&1 &` | Detached | Ignores `SIGHUP` so a long batch command keeps running after SSH closes |
 
-### History reuse needs verification before execution
-
-Shell history recalls previous commands with arrow keys and expansion syntax. It is a powerful accelerator and a common trap: the recalled line may reference yesterday's host, file, or device name. Expanding history into view and editing every argument before pressing enter keeps speed without inheriting stale targets. Bang expansions that execute immediately are dangerous under pressure. The professional habit is recall, inspect, edit, execute, because exam graders check end state rather than keystroke elegance.
-
-Treat every recalled command as untrusted input. Read it fully before it runs.
-
-### Correct syntax includes paths, quoting, and option order
-
-Relative paths resolve against the current directory, which differs per shell and per saved session. Absolute paths remove that variance for system files. Options usually precede operands, yet some tools accept mixed order, so habits must match the specific tool. The -- separator ends option parsing for operands starting with a dash. sudo commands need the same precision: sudo with a truncated path or wrong option still executes something, possibly the wrong thing. On a graded performance exam, precision is not style points. It is the pass mark.
-
-Prefer absolute paths for system targets and read the full command line before confirming privileged operations.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the inherited admin shells triage and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Triage shells, suspended jobs, and a stray find process without breaking state.
-
-1. List processes consuming IO and identify the stray find and its parent shell.
-2. Stop the runaway job cleanly with kill, then confirm it is gone with ps.
-3. Inspect suspended jobs in each admin shell and resume or terminate deliberately.
-4. Recall the last patch command from history, edit the host-specific arguments, and execute.
-5. Verify filesystem load settled and no unintended process remains.
+Because `jobs` is shell-local, always pair it with a system-wide `ps` check before sending signals:
 
 ```bash
-ps aux --sort=-%io | head
-jobs
-kill %1
-fg
- history | tail -5
-ls -l /usr/local/bin/patch-report.sh
+# 1. Identify IO/CPU hogs system-wide with owning user, PID, and full command line
+ps -eo user,pid,ppid,stat,%cpu,%mem,cmd --sort=-%cpu | head -n 15
+
+# 2. Inspect jobs belonging to your current shell
+jobs -l
+
+# 3. Terminate a confirmed runaway find job cleanly, then prove it exited
+kill -TERM 4821
+ps -p 4821 || echo "Process 4821 terminated"
 ```
 
-The triage order matters: identify the harmful process before touching shells, because killing a shell can orphan or kill legitimate work. jobs shows only that shell's table, which is why ps gives the system view. History recall is shown inspected, the safe pattern under pressure.
+Note the `STAT` column in `ps`: `R` is runnable, `S` is sleeping, `D` is uninterruptible IO wait (common during heavy disk scans), `T` is stopped (suspended via `Ctrl+Z`), and `Z` is a zombie waiting on its parent process.
 
-| Key | Effect | When to use |
-|---|---|---|
-| Ctrl-C | Abort the current foreground line or process | Broken command at continuation prompt |
-| Ctrl-Z | Suspend foreground job | Pausing to inspect state |
-| fg / bg | Resume job in foreground or background | Continuing suspended work |
-| Up arrow | Recall previous command for editing | Repeated similar commands |
+## Reusing shell history without inheriting stale targets
 
-## Common pitfalls
+Bash stores session history in memory and appends it to `~/.bash_history` on clean exit (controlled by `HISTSIZE`, `HISTFILESIZE`, and `HISTCONTROL`). Under exam pressure, history accelerates repeated `systemctl`, `semanage`, or `dnf` invocations, yet blind execution is dangerous: yesterday's command may point to a different logical volume, port, or hostname.
 
-- **Pressing enter at a continuation prompt.** Unclosed quotes swallow following lines. Abort and retype.
-- **Recalling history blind.** Yesterday's targets execute at full speed. Inspect every recalled line.
-- **Killing by guesswork.** Identify the process owner and purpose before kill or job control.
-- **Assuming jobs are global.** Each shell owns its table. Confirm with ps.
-- **Relative paths in saved sessions.** Current directory surprises multiply. Use absolute paths for system work.
+- **Safe pattern (recall, inspect, edit, execute)**: press **`Ctrl+R`**, type a distinctive fragment (such as `patch-report`), press `Right Arrow` or `Esc` to drop the recalled line into the editable buffer, verify every argument, then press Enter.
+- **Inspecting history safely**: run `history | tail -n 10` or `history | grep -i findmnt`.
+- **Avoid blind bang execution (`!42`, `!!`)** on destructive commands unless you append `:p` first (`!42:p` prints the expanded command without running it so you can inspect it).
+- **Space-prefixed lines**: when `HISTCONTROL` includes `ignorespace` or `ignoreboth`, leading spaces prevent a command from being written to history.
 
-## Exam focus
+## Executing the runaway-shell triage cleanly
 
-- Recover cleanly from incomplete command lines.
-- Use job control with per-shell awareness.
-- Reuse history only after inspection and editing.
-- Keep paths absolute and quoting deliberate under time pressure.
+Follow an explicit read-before-write sequence so you never kill a legitimate maintenance shell:
 
-## Summary
+```bash
+# Inspect system-wide processes and locate the runaway find PID and parent shell
+ps -ef | grep '[f]ind /'
 
-- The inherited admin shells triage comes first: read the current state before changing anything.
-- **Syntax slips are the commonest self-inflicted outage**: Shell commands fail in predictable places: spaces around redirection operators are fine, but missing spaces around pipe symbols in some contexts, stray semicolons, and unclosed quotes leave the shell waiting for more input at a continuation prompt.
-- **Job control manages foreground and background work**: Ctrl-Z suspends a running foreground job, fg brings it back, and bg resumes it in the background.
-- **History reuse needs verification before execution**: Shell history recalls previous commands with arrow keys and expansion syntax.
-- **Correct syntax includes paths, quoting, and option order**: Relative paths resolve against the current directory, which differs per shell and per saved session.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+# Check your own shell's suspended or background jobs
+jobs -l
+
+# Terminate the stray job cleanly and verify it disappeared
+kill %1
+ps -ef | grep '[f]ind /' || echo "No stray find remaining"
+
+# Inspect recent history, verify the target script exists, then execute with explicit path
+history | tail -n 5
+ls -l /usr/local/bin/patch-report.sh
+/usr/local/bin/patch-report.sh --host app02.internal
+```
+
+Using `grep '[f]ind /'` is a classic Linux sysadmin idiom: the character class matches the literal string `find /` while preventing the `grep` process itself from matching its own command line.
+
+:::predict Predict before checking: an admin presses `Ctrl+Z` on a long-running `rsync` job in SSH session A, then opens SSH session B as the same user and runs `jobs`. Why does `jobs` print nothing in session B?
+Job tables belong strictly to the individual interactive Bash process that spawned them. Session B has its own empty job table, even though the suspended `rsync` process (in `T` state) is visible globally via `ps -ef | grep rsync`.
+:::
+
+:::warning Shell syntax and job-control mistakes under time pressure
+- **Hitting Enter repeatedly at a `>` prompt**: feeds subsequent commands into an unclosed quote string; press `Ctrl+C` and retype cleanly.
+- **Running `!!` or `!number` blindly**: executes stale hostnames, paths, or flags before you can read them; use `Ctrl+R` + edit or `:p` preview.
+- **Confusing suspended (`Ctrl+Z`) with terminated**: a stopped job still holds open file descriptors and locks until resumed with `fg`/`bg` or killed.
+- **Killing a parent shell to stop one child job**: closing or killing a shift shell can terminate unrelated background tasks; target the specific PID confirmed via `ps`.
+- **Using relative paths after `cd` or `sudo`**: always write absolute paths for system configuration files.
+:::
+
+:::exam-lens EX200 objective rhc-1.1 shell fluency checklist
+- Recover cleanly from incomplete lines (`Ctrl+C`), quote special characters accurately (`'...'` vs `"..."`), and terminate option parsing with `--`.
+- Manage foreground, stopped, and background jobs (`&`, `Ctrl+Z`, `jobs -l`, `fg`, `bg`, `kill`) while distinguishing shell-local jobs from system-wide `ps` state.
+- Recall and edit history safely (`Ctrl+R`, `history`, `Alt+.`, `:p`) before executing privileged commands.
+:::

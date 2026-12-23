@@ -22,90 +22,143 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Capacity Change Ticket: Online DB Growth & Offline Archive Shrink
+A year after go-live, `/dbdata` (XFS on `/dev/vgdata/lvdb`) has climbed to 92% full while `vgdata` holds unallocated free extents. Meanwhile, an over-provisioned ext4 archive volume (`/dev/vgdata/lvarchive`) must be shrunk to reclaim space, and a decommissioned test volume group `vgtest` needs complete teardown. LVM makes resizing straightforward only if you respect one strict rule: **grow device-first online, shrink filesystem-first offline (and never attempt to shrink XFS)**.
+:::
 
-After a year, the database logical volume fills at 92 percent while its volume group holds free extents from a retired application volume. The administrator must grow the database volume online, shrink an over-provisioned archive volume, and retire a test volume group entirely. LVM resizing is where layering pays off, provided filesystem resize order is respected: filesystems grow and shrink by different rules, and reversing them corrupts.
+## Comparing safe LVM growth vs reduction order
 
-## What you need to know
+The animated workflow below puts the two opposite resize sequences side by side so you never reverse the order and corrupt a filesystem:
 
-### Extending an LV grows the device first
-
-lvextend adds extents to a logical volume from free pool space, shown by vgs before the operation. The filesystem then grows to fill the larger device: resize2fs for ext filesystems as a separate step, xfs_growfs needing a mountpoint for XFS. Order is fixed: enlarge the logical volume, then grow the filesystem online where supported. Satisfying the request in reverse order fails because the filesystem cannot exceed its device. Percentage-based extension with -l +100%FREE consumes remaining pool extents deliberately, a common exam phrasing. Verification reads lvs size and df capacity on the mount together.
-
-Device first, filesystem second. df proving new capacity is the completion evidence.
-
-### Reducing demands filesystem shrink first
-
-Shrinking reverses the safety order: unmount or check the filesystem, shrink the filesystem to the target size, then reduce the logical volume. XFS volumes cannot shrink at all, which forces migration planning instead. Freeing extents from a logical volume holding data loses that data, so backups precede reductions. Exam tasks respect these constraints, asking for ext filesystem reductions with offline handling. The archive volume reduction follows the unmount, fsck, resize, lvreduce sequence, verifying with df and lvs after remount.
-
-Shrink the filesystem before the device. XFS refusal is physics, not a setting to override.
-
-### Renaming keeps pool membership intact
-
-lvrename changes a logical volume name within its volume group, and vgrename moves a whole group. Path-based references such as fstab device paths break after renames, which is why UUID based mounts are the professional standard developed in later lessons. Renaming during maintenance windows with mounts updated together avoids boot surprises. The old path may persist as a symlink briefly, but graded state checks the new canonical path under /dev/VG and /dev/mapper. Rename operations are cheap and safe when references are updated in the same change.
-
-Rename plus reference updates belong in one change. Orphaned paths fail at next mount.
-
-### Retiring groups removes layers in order
-
-Full retirement unmounts and deletes logical volumes, removes the volume group, then removes physical volume labels for reuse or disposal. vgremove refuses while logical volumes remain, enforcing the order. Physical volumes returned to non-LVM use need pvremove to clear headers before repartiotioning. The retired test group cleanup frees pool devices for the next project build. Exam teardown tasks grade each layer's absence, so partial teardown scores partial credit at best. Order is the entire skill.
-
-Retire bottom-up in reverse. Each refusal teaches the layer that still holds state.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the database growth and test group retirement and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Grow the database volume online and retire a test volume group.
-
-1. Confirm pool free extents and current LV and filesystem sizes.
-2. Extend the database logical volume into free space.
-3. Grow the mounted filesystem to fill the device and verify df capacity.
-4. Shrink the archive volume offline in safe order and verify after remount.
-5. Unmount test volumes, delete them, remove the group, and pvremove its devices.
-
-```bash
-vgs vgdata
-lvs /dev/vgdata/lvdb
-df -h /dbdata
-lvextend -L +20G /dev/vgdata/lvdb
-xfs_growfs /dbdata
-df -h /dbdata
-umount /archive
-e2fsck -f /dev/vgdata/lvarchive
-resize2fs /dev/vgdata/lvarchive 10G
-lvreduce -L 10G /dev/vgdata/lvarchive
+```oca-walkthrough
+{
+  "id": "rhcsa-l-4-2b-lvm-resize-flow",
+  "mode": "flow",
+  "title": "LVM Resize Ordering: Grow Online (Device First) vs Shrink Offline (Filesystem First)",
+  "subtitle": "Why growing and shrinking run in strict opposite order on RHEL 10",
+  "trademark": "Illustrative Red Hat Enterprise Linux LVM resize workflow. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "nodes": [
+    { "id": "check", "label": "1. Check VFree", "sub": "vgs & df -h" },
+    { "id": "grow_lv", "label": "Grow LV First", "sub": "lvextend -L +20G (or -r)" },
+    { "id": "grow_fs", "label": "Grow FS Online", "sub": "xfs_growfs /dbdata or resize2fs" },
+    { "id": "shrink_fs", "label": "Shrink ext4 First", "sub": "umount -> e2fsck -f -> resize2fs" },
+    { "id": "shrink_lv", "label": "Reduce LV Second", "sub": "lvreduce -L 10G -> mount" }
+  ],
+  "edges": [
+    { "from": "check", "to": "grow_lv", "label": "Extend path (XFS / ext4)" },
+    { "from": "grow_lv", "to": "grow_fs", "label": "Device larger" },
+    { "from": "check", "to": "shrink_fs", "label": "Shrink path (ext4 ONLY)" },
+    { "from": "shrink_fs", "to": "shrink_lv", "label": "FS safely smaller" }
+  ],
+  "steps": [
+    {
+      "label": "1. Verify free pool extents and filesystem type first",
+      "note": "Run vgs, lvs, and df -Th. Confirm free VG space for growth, or confirm the target is ext4 (XFS cannot shrink at all).",
+      "activeNodes": ["check"],
+      "activeEdges": []
+    },
+    {
+      "label": "2. Extending: grow the logical volume first",
+      "note": "Run lvextend -L +20G /dev/vgdata/lvdb (or -l +100%FREE). Adding -r automates the filesystem resize step safely for both XFS and ext4.",
+      "activeNodes": ["check", "grow_lv"],
+      "activeEdges": [0]
+    },
+    {
+      "label": "3. Extending: grow the mounted filesystem online",
+      "note": "If -r was not passed, run xfs_growfs /dbdata (takes the mountpoint) or resize2fs /dev/vgdata/lvdb (takes the device), then prove the larger size with df -h.",
+      "activeNodes": ["grow_lv", "grow_fs"],
+      "activeEdges": [1]
+    },
+    {
+      "label": "4. Reducing (ext4 only): unmount, fsck, and shrink filesystem FIRST",
+      "note": "Shrinking requires unmounting /archive, running e2fsck -f, and shrinking the ext4 filesystem with resize2fs BEFORE reducing the LV (or run lvreduce -r).",
+      "activeNodes": ["check", "shrink_fs"],
+      "activeEdges": [2]
+    },
+    {
+      "label": "5. Reducing: shrink LV to match and remount",
+      "note": "Run lvreduce -L 10G /dev/vgdata/lvarchive only after the filesystem fits inside 10G, then remount and confirm with df -h and lvs.",
+      "activeNodes": ["shrink_fs", "shrink_lv"],
+      "activeEdges": [3]
+    }
+  ]
+}
 ```
 
-Extension enlarges the device then grows the mounted XFS filesystem, with df proving capacity at both ends. Reduction follows the safe offline order for ext4: unmount, check, shrink filesystem, then reduce the device. The contrasting sequences are the lesson: grow device-first online, shrink filesystem-first offline.
+## Extending logical volumes online without downtime
 
-| Operation | Order | Filesystem rule |
+Check free extents in `vgdata` first. If `VFree` is smaller than requested, attach a new disk (`pvcreate /dev/sdc1 && vgextend vgdata /dev/sdc1`) before extending the LV.
+
+```bash
+# Inspect current VG free space, LV size, and mounted filesystem usage
+sudo vgs vgdata
+sudo lvs /dev/vgdata/lvdb
+df -Th /dbdata
+
+# Option A: single-command resize (lvextend -r invokes xfs_growfs or resize2fs automatically)
+sudo lvextend -r -L +20G /dev/vgdata/lvdb
+
+# Option B: explicit two-step XFS growth (note xfs_growfs takes the MOUNTPOINT)
+sudo lvextend -L +20G /dev/vgdata/lvdb
+sudo xfs_growfs /dbdata
+
+# Prove both device layer and filesystem layer grew
+sudo lvs /dev/vgdata/lvdb && df -h /dbdata
+```
+
+Pay close attention to the `+` sign on `-L`: `-L +20G` **adds** 20 GiB to the current size, whereas `-L 20G` sets the **final total size** to 20 GiB.
+
+## Reducing ext4 logical volumes offline (and handling XFS)
+
+**XFS cannot be shrunk.** To reclaim space from an oversized XFS volume, back up the files, unmount and recreate a smaller LV + `mkfs.xfs`, and restore the data.
+
+For **ext4**, follow the exact offline sequence (always back up critical data first):
+
+```bash
+sudo umount /archive
+sudo e2fsck -f /dev/vgdata/lvarchive
+sudo resize2fs /dev/vgdata/lvarchive 10G
+sudo lvreduce -L 10G /dev/vgdata/lvarchive
+sudo mount /archive
+df -h /archive && sudo lvs /dev/vgdata/lvarchive
+```
+
+Alternatively, `sudo lvreduce -r -L 10G /dev/vgdata/lvarchive` (after unmounting) coordinates `fsck`, `resize2fs`, and `lvreduce` automatically, dramatically reducing human calculation error.
+
+## Renaming volumes and retiring obsolete volume groups
+
+- **Renaming (`lvrename` / `vgrename`)**: `sudo lvrename vgdata lvarchive lvold` or `sudo vgrename vgdata vgprod` updates LVM metadata cleanly without touching data. If `/etc/fstab` mounts by **`UUID=`**, renames survive reboots automatically; if `/etc/fstab` references `/dev/mapper/vgdata-lvarchive`, update `/etc/fstab` in the same change and test with `findmnt --verify`.
+- **Full volume group retirement (`vgtest`)**: tear down strictly bottom-up after removing any `/etc/fstab` entries:
+
+```bash
+sudo umount /mnt/testvol
+sudo lvremove -y /dev/vgtest/lvtest
+sudo vgremove vgtest
+sudo pvremove /dev/sdd1
+sudo pvs && sudo vgs && sudo lvs
+```
+
+| LVM maintenance task | Safe command pattern | Critical constraint |
 |---|---|---|
-| Extend LV | lvextend then growfs or resize2fs | XFS grows mounted only |
-| Reduce LV | unmount, shrink fs, lvreduce | XFS cannot shrink |
-| Rename LV | lvrename plus reference updates | UUID mounts survive renames |
-| Retire VG | lvremove, vgremove, pvremove | Refusals enforce order |
+| Add 20 GiB online (XFS/ext4) | `lvextend -r -L +20G /dev/vg/lv` | Needs >= 20 GiB `VFree` in VG |
+| Consume all remaining free space | `lvextend -r -l +100%FREE /dev/vg/lv` | Verify with `df -h` afterward |
+| Shrink ext4 to 10 GiB offline | `umount` -> `e2fsck -f` -> `resize2fs 10G` -> `lvreduce -L 10G` | **Never** supported on XFS |
+| Rename LV / VG | `lvrename vg old new` / `vgrename old new` | Update path-based `/etc/fstab` references |
+| Retire VG completely | `umount` -> `lvremove` -> `vgremove` -> `pvremove` | Respect layer refusals |
 
-## Common pitfalls
+:::predict Predict before checking: you run `sudo lvextend -L +10G /dev/vgdata/lvdb` (without `-r`) on a mounted XFS volume `/dbdata`, confirm `lvs` shows 60 GiB, and run `df -h /dbdata`. Why does `df -h` still show 50 GiB?
+`lvextend` without `-r` enlarged only the underlying LVM block device. Until you grow the XFS filesystem (`sudo xfs_growfs /dbdata`), the mounted filesystem does not claim the new 10 GiB of extents.
+:::
 
-- **Growing the filesystem before the device.** The device caps the filesystem. Enlarge LV first.
-- **Shrinking XFS.** Unsupported outright. Plan migration instead of commands.
-- **Reducing without backup.** Freed extents are lost data. Backups precede reductions.
-- **Renaming without reference updates.** Path based mounts break. Update fstab in the same change.
-- **Forcing group removal.** vgremove refusals name remaining LVs. Delete in order.
+:::warning Common LVM resize and teardown mistakes
+- **Running `lvreduce` before `resize2fs`**: truncates live ext4 metadata blocks and destroys the filesystem; always shrink the filesystem first or use `lvreduce -r`.
+- **Passing a device path to `xfs_growfs` instead of the mountpoint**: on RHEL, `xfs_growfs` expects the mounted directory (`/dbdata`), not `/dev/vgdata/lvdb`.
+- **Omitting `+` in `lvextend -L +20G`**: `lvextend -L 20G` on a 50 GiB volume refuses (or shrinks if using `lvresize`), rather than adding 20 GiB.
+- **Renaming a VG/LV while `/etc/fstab` uses `/dev/mapper/...` paths**: breaks the next boot unless `/etc/fstab` uses `UUID=` or is updated immediately.
+:::
 
-## Exam focus
-
-- Extend logical volumes and grow filesystems in the correct order.
-- Reduce ext filesystems and volumes offline in the safe sequence.
-- Rename volumes with reference updates in one change.
-- Retire volume groups layer by layer with refusals respected.
-
-## Summary
-
-- The database growth and test group retirement comes first: read the current state before changing anything.
-- **Extending an LV grows the device first**: lvextend adds extents to a logical volume from free pool space, shown by vgs before the operation.
-- **Reducing demands filesystem shrink first**: Shrinking reverses the safety order: unmount or check the filesystem, shrink the filesystem to the target size, then reduce the logical volume.
-- **Renaming keeps pool membership intact**: lvrename changes a logical volume name within its volume group, and vgrename moves a whole group.
-- **Retiring groups removes layers in order**: Full retirement unmounts and deletes logical volumes, removes the volume group, then removes physical volume labels for reuse or disposal.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-4.2 LVM operations checklist
+- Extend LVs and filesystems online (`lvextend -r -L +size` / `-l +100%FREE`, `xfs_growfs <mount>`, `resize2fs <dev>`) and verify both `lvs` and `df -h`.
+- Reduce ext4 LVs offline in exact safe order (`umount`, `e2fsck -f`, `resize2fs`, `lvreduce`, or `lvreduce -r`) and remember XFS cannot shrink.
+- Rename volumes (`lvrename`, `vgrename`) and retire groups cleanly (`umount`, `lvremove`, `vgremove`, `pvremove`).
+:::

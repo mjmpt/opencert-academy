@@ -22,86 +22,113 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Authentication Outage Ticket: 11-Minute Clock Drift Breaking Kerberos
+At 09:00, Kerberos logins and TLS mutual-auth calls start failing across a RHEL 10 application host. Checking `timedatectl` reveals the system clock drifted 11 minutes behind network time, far outside Kerberos's standard 5-minute clock-skew tolerance, while outbound internet NTP is blocked by corporate firewalls. You must set the required timezone, point **`chronyd`** at approved internal NTP servers, enable persistent synchronization, and prove live tracking convergence.
+:::
 
-Authentication failures spike at 09:00 because a server clock drifted eleven minutes over the weekend, outside the Kerberos tolerance window. Certificate validation warnings multiply for the same reason. The administrator must inspect clock state, configure chronyd with internal time sources when external NTP is blocked, and prove synchronisation with tracking output. Time is infrastructure that fails silently until security mechanisms notice.
+## Diagnosing time and timezone state with `timedatectl`
 
-## What you need to know
-
-### timedatectl reports the four clock questions
-
-timedatectl shows local time, universal time, RTC time, time zone, and whether the system clock is synchronised. NTP active or inactive tells whether a time daemon is managing the clock. The timezone setting affects displayed local time while UTC stays fixed underneath. Setting the zone with timedatectl set-timezone writes /etc/localtime consistently. Exam tasks check timedatectl output fields literally, so knowing which line answers which question matters. A synchronised: no answer with NTP active points at daemon or source trouble rather than missing configuration.
-
-Read all four lines before changing anything. Synchronised no has causes in both daemon and sources.
-
-### chronyd disciplines the clock against sources
-
-chronyd compares the system clock against configured NTP servers and steers it smoothly, slewing small errors and stepping large ones at startup within limits. Server directives in /etc/chrony.conf name sources, with iburst for fast initial acquisition at boot. chronyc tracking shows stratum, skew, offset, and synchronisation state. chronyc sources shows per-source offset and reachability. Internal networks point at domain controllers or stratum appliances when internet NTP is blocked by policy. Logging through syslog or file options aids diagnosis when sources flap.
-
-Tracking output is the proof. Configured is not synchronised until tracking says so.
-
-### Drift breaks security mechanisms first
-
-Kerberos tickets tolerate minutes of skew, commonly five. TLS certificates validate against clock time at both ends. Log correlation across hosts becomes impossible when timestamps disagree, sabotaging incident investigation. Scheduled jobs fire at wrong wall times. These failures present as authentication, certificate, and scheduling bugs while the root cause is one summary line in timedatectl. Restoring sync fixes families of symptoms at once, which is why time checks belong near the top of any multi-symptom triage.
-
-Multi-symptom security weirdness invites a clock check early. Cheap to test, expensive to miss.
-
-### Persistence across reboot is daemon enablement
-
-Chronyd must run now and be enabled at boot, the service quadrant lesson applied to time. RTC synchronisation with hwclock or timedatectl set-local-rtc choices affect dual-boot and hardware clock expectations on servers, fed by the synchronized clock at shutdown. Exam verification reboots or at minimum checks is-enabled plus tracking after a restart. Internal source environments also need firewall rules for UDP 123 to the chosen servers. Time configuration is complete when tracking shows a selected source with low offset after restart, not when the config file merely looks right.
-
-Enable the daemon and prove tracking after restart. Config files do not steer clocks.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the eleven-minute Kerberos drift and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Fix the drifted server clock and prove synchronisation.
-
-1. Read timedatectl output to confirm drift and synchronisation state.
-2. Configure chronyd sources for the internal environment with iburst.
-3. Restart chronyd and inspect chronyc tracking and sources.
-4. Enable chronyd at boot and verify with is-enabled.
-5. Confirm Kerberos-acceptable skew and correct timezone display.
+`timedatectl` inspects and configures system time, hardware RTC mode, timezone (`/etc/localtime` symlink into `/usr/share/zoneinfo/`), and NTP service status in one readout:
 
 ```bash
 timedatectl
-timedatectl set-timezone Europe/Lisbon
-systemctl enable --now chronyd
-chronyc tracking
-chronyc sources
-timedatectl status | grep synchronised
+# Key fields to verify:
+#   Local time / Universal time / RTC time
+#   Time zone: Europe/Lisbon (WET, +0000)
+#   System clock synchronized: yes
+#   NTP service: active
 ```
 
-The diagnosis reads clock state before touching configuration. Internal sources suit the blocked network, iburst converges fast at boot, and tracking plus sources prove selection and offset numerically. Enablement completes persistence, and the synchronised line closes the loop that Kerberos cares about.
+Essential `timedatectl` actions:
+- **List valid IANA timezone names**: `timedatectl list-timezones | grep -i lisbon`
+- **Set timezone persistently**: `sudo timedatectl set-timezone Europe/Lisbon` (never copy files over `/etc/localtime` manually when `timedatectl` manages the symlink cleanly).
+- **Enable NTP synchronization**: `sudo timedatectl set-ntp true` (activates `chronyd.service` on RHEL 10).
+- **Keep hardware RTC in UTC**: standard Linux servers store UTC in the motherboard RTC (`RTC in local TZ: no`), letting `TZ` / `/etc/localtime` handle display offsets cleanly across daylight-saving transitions.
 
-| Command | Answers | Healthy sign |
+## Configuring `chronyd` for internal NTP servers
+
+RHEL 10 uses **`chrony`** (`chronyd.service`, configured in `/etc/chrony.conf` and `/etc/chrony.d/*.conf`) as its exclusive NTP implementation.
+
+In an air-gapped or firewalled enterprise network where public `pool.ntp.org` fails, comment out unreachable public pools and configure internal stratum servers (or domain controllers) with **`iburst`** (sends a quick burst of initial polls at startup for rapid convergence):
+
+```ini
+# /etc/chrony.conf
+server ntp1.corp.example iburst
+server ntp2.corp.example iburst
+# Or for a round-robin DNS pool:
+# pool ntp.corp.example iburst
+
+driftfile /var/lib/chrony/drift
+makestep 1.0 3
+rtcsync
+```
+
+Key directives explained:
+- **`makestep 1.0 3`**: normally `chronyd` **slews** (gradually speeds up or slows down) the clock so timestamps never jump backward and break databases; `makestep` permits stepping the clock cleanly during the first 3 updates if offset exceeds 1.0 second.
+- **`rtcsync`**: periodically copies synchronized system time into the hardware RTC.
+- **Firewall**: NTP uses **UDP port 123**; verify outbound UDP 123 reaches `ntp1.corp.example` (and open `--add-service=ntp` only if this host acts as an NTP server for other clients).
+
+## Verifying true synchronization with `chronyc`
+
+Editing `/etc/chrony.conf` alone proves nothing until `chronyd` restarts and locks onto a reachable peer:
+
+```bash
+sudo systemctl enable --now chronyd
+sudo systemctl restart chronyd
+
+# 1. Check active selected reference server, stratum, and exact offset
+chronyc tracking
+
+# 2. Check per-source reachability and selection flags (-v prints column legend)
+chronyc sources -v
+
+# 3. Force immediate step during an emergency recovery if offset is huge
+sudo chronyc makestep
+
+# 4. Confirm systemd reports synchronized clock and boot persistence
+timedatectl status
+systemctl is-enabled chronyd
+```
+
+### Decoding `chronyc sources` status symbols
+
+| Column / symbol | Healthy meaning | Failure clue |
 |---|---|---|
-| timedatectl | Clock, zone, sync state | Synchronised: yes |
-| chronyc tracking | Stratum, offset, skew | Selected source, small offset |
-| chronyc sources | Per-server reachability | Reach 377 on selected |
-| systemctl is-enabled chronyd | Boot persistence | enabled |
+| `^*` | **Currently selected best NTP source** | Healthy primary lock |
+| `^+` | Acceptable backup source combined into clock math | Healthy redundancy |
+| `^?` | Unreachable, unsynchronized, or blocked source | Check DNS, routing, or UDP 123 firewall |
+| `Reach` = `377` | Octal bitmask `11111111` (all 8 recent polls succeeded) | `0` means zero replies received |
+| `Stratum` | Hops from atomic/GPS reference clock (Stratum 1..15) | `0` / `16` means unsynchronized |
 
-## Common pitfalls
+## End-to-end Kerberos clock recovery sequence
 
-- **Trusting configured sources as sync.** Tracking output proves selection. Files only intend it.
-- **Debugging Kerberos before clocks.** Skew mimics credential failure. Check timedatectl early.
-- **External NTP in blocked networks.** Internal sources exist for this. Configure what the network permits.
-- **Forgetting boot enablement.** Sync today, drift next month. Enable and verify.
-- **Ignoring timezone as cosmetic.** Logs and schedules read local time. Set the zone deliberately.
+```bash
+timedatectl
+timedatectl list-timezones | grep -i Europe/Lisbon
+sudo timedatectl set-timezone Europe/Lisbon
+# Update /etc/chrony.conf with internal server ntp1.corp.example iburst
+sudo systemctl enable --now chronyd
+sudo systemctl restart chronyd
+sudo chronyc makestep
+chronyc sources -v
+chronyc tracking
+timedatectl | grep -E "Time zone|synchronized|NTP service"
+```
 
-## Exam focus
+Once `chronyc sources` displays `^*` with growing `Reach` (toward `377`) and `timedatectl` prints `System clock synchronized: yes`, Kerberos tickets and TLS certificate checks recover immediately. On multi-host clusters where one RHEL 10 node acts as an internal NTP server for isolated subnets, add `allow 10.20.0.0/24` in `/etc/chrony.conf`, open `firewall-cmd --permanent --add-service=ntp && firewall-cmd --reload`, and verify peer queries with `chronyc clients`. Remember also why accurate clocks matter beyond Kerberos: distributed log correlation across `journalctl` and centralized SIEMs breaks whenever hosts disagree by minutes, and systemd timers or cron jobs fire at unexpected wall-clock intervals if the system timezone was left at UTC on a host expecting local business hours. Verifying both `timedatectl` and `chronyc tracking` after a reboot proves the clock remains locked permanently.
 
-- Inspect clock state with timedatectl fields.
-- Configure and verify chronyd against reachable sources.
-- Enable time synchronisation persistently at boot.
-- Recognise drift symptoms across security mechanisms.
+:::predict Predict before checking: `timedatectl` shows `NTP service: active`, yet `System clock synchronized: no`, and `chronyc sources` displays `^?` with `Reach: 0` on every line. Is `chronyd.service` stopped?
+No. `chronyd` is running (`NTP service: active`), but it has received **zero replies** (`Reach: 0`) from its configured servers. Check `/etc/chrony.conf` for unreachable public pools in a firewalled network, DNS resolution of the NTP hostnames, and UDP port 123 connectivity.
+:::
 
-## Summary
+:::warning Common time synchronization pitfalls
+- **Assuming `NTP service: active` guarantees an accurate clock**: always inspect `chronyc sources` (`^*` and non-zero `Reach`) and `chronyc tracking` to prove actual synchronization.
+- **Manually setting the clock with `timedatectl set-time` while NTP is active**: `timedatectl` refuses manual time edits while NTP is enabled; configure `chronyd` sources (and `chronyc makestep` if needed) instead.
+- **Forgetting `systemctl enable --now chronyd`**: clock stays accurate during the session and drifts again after reboot.
+- **Debugging Kerberos or TLS failures before checking `timedatectl`**: multi-minute skew masquerades as invalid passwords or expired certificates.
+:::
 
-- The eleven-minute kerberos drift comes first: read the current state before changing anything.
-- **timedatectl reports the four clock questions**: timedatectl shows local time, universal time, RTC time, time zone, and whether the system clock is synchronised.
-- **chronyd disciplines the clock against sources**: chronyd compares the system clock against configured NTP servers and steers it smoothly, slewing small errors and stepping large ones at startup within limits.
-- **Drift breaks security mechanisms first**: Kerberos tickets tolerate minutes of skew, commonly five.
-- **Persistence across reboot is daemon enablement**: Chronyd must run now and be enabled at boot, the service quadrant lesson applied to time.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-5.3 time clients checklist
+- Inspect clock, RTC, timezone, and sync state with `timedatectl` and set persistent timezones via `timedatectl set-timezone` (discovered with `list-timezones`).
+- Configure `/etc/chrony.conf` (`server <host> iburst` / `pool <host> iburst`), enable/restart `chronyd.service`, and verify synchronization via `chronyc sources -v` (`^*`, `Reach 377`), `chronyc tracking`, and `timedatectl`.
+:::

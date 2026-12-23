@@ -22,86 +22,136 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Incident Ticket: Broken Ops Scripts & Exposed Secrets File
+After an overnight release on a RHEL 10 server, members of the `appops` group can no longer run `/opt/scripts/run.sh` (`Permission denied`), while a routine audit discovered `/etc/myapp/secrets.conf` is world-readable (`-rw-r--r--`). You must restore least-privilege group execution without resorting to `777`, lock down the secrets file, and use RHEL's local offline documentation (`man`, `info`, `/usr/share/doc`) to confirm exact option syntax.
+:::
 
-A shared scripts directory stops working for the operations group after a deploy. The files are readable by everyone, yet only the owner can execute them, and a configuration file is world readable with secrets inside. The administrator must read permission strings fluently, fix modes without opening everything to everyone, and check the local manual pages because the exact option spelling for the tool version matters more than memory.
+## Decoding `ugo/rwx` permissions on files vs directories
 
-## What you need to know
+`ls -l` prints a 10-character mode string: one file-type character (`-` regular file, `d` directory, `l` symlink) followed by three triplets for **user/owner (`u`)**, **group (`g`)**, and **others (`o`)**. The kernel checks the **first matching class** in order (`u` -> `g` -> `o`) and stops.
 
-### Permission strings encode owner, group, and other rights
+| Bit | Octal | Meaning on a regular file | Meaning on a directory |
+|---|---|---|---|
+| `r` | `4` | Read file contents | List filenames inside the directory (`ls`) |
+| `w` | `2` | Modify or truncate file contents | Create, rename, or **delete** files inside the directory (even files owned by others unless sticky bit is set) |
+| `x` | `1` | Execute binary or script directly | **Traverse (`cd`)** into the directory and access known paths inside it |
 
-ls -l shows type plus nine permission positions: read, write, and execute for owner, then group, then others. Directories use the same letters with different meaning: execute on a directory grants traversal, without which files inside are unreachable regardless of their own permissions. Files need read to view and write to modify, while scripts additionally need execute to run directly. Numeric modes compress the nine bits into three octal digits: 4 for read, 2 for write, 1 for execute. A mode such as 750 grants the owner everything, the group read and execute, and others nothing. Reading strings fluently lets the administrator predict access before attempting commands.
+Notice two classic exam surprises:
+1. A user with `r--` (`4`) on `/opt/scripts/run.sh` still gets `Permission denied` if any parent directory along the path lacks `x` (traversal) for that user's effective class.
+2. If you own a file whose mode is `070` (`---rwx---`), **you are denied access** even if you belong to the file's group, because the kernel matched the owner (`u`) triplet first (`---`).
 
-Decode mode strings into the three classes before changing anything. Access failures usually name the missing class.
+## Changing modes and ownership surgically
 
-### chmod changes apply to the named classes only
+- **Symbolic `chmod`**: adds (`+`), removes (`-`), or sets (`=`) specific bits without disturbing unrelated bits (`chmod g+x /opt/scripts/run.sh`, `chmod o-rwx /etc/myapp/secrets.conf`). Use **`X`** (capital X) with `-R` (`chmod -R g+rX /opt/scripts`) to add execute only to directories and files that already have an execute bit, avoiding turning plain text configs executable.
+- **Octal `chmod`**: sets all nine bits explicitly (`750` = `rwxr-x---`, `640` = `rw-r-----`).
+- **Ownership (`chown` / `chgrp`)**: `chown root:appops /opt/scripts/run.sh` updates both owner and group together; `chown :appops file` or `chgrp appops file` updates group only.
+- **Default creation mask (`umask`)**: subtracts bits from base defaults (`666` for files, `777` for directories). A standard umask of `0022` produces `644` files and `755` directories; a tighter `0027` produces `640` files and `750` directories.
 
-chmod accepts numeric modes or symbolic clauses such as u+x, g-w, or o-rwx. Symbolic edits adjust selected bits without disturbing the rest, which suits targeted fixes. Recursive application with -R walks directory trees, powerful and dangerous in equal measure: one mistyped path re-modes a subtree. Ownership interacts with permission: only the owner or root changes modes, and group class rights apply only to group members. The deploy failure needed group execute added, not a blanket 777 that would also expose secrets to every local account.
+## Hands-on RHEL 10 SSH lab: fix permissions and search man pages
 
-Prefer surgical symbolic changes over blanket numeric resets. Verify with ls -l afterwards.
+Repair the broken script and exposed secrets file directly in the RHEL 10 console below, then test local man-page keyword lookup:
 
-### Documentation lives in three local places
+```oca-lab
+{
+  "id": "rhcsa-l-1-4-chmod-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Least-Privilege chmod & Local Man Lookup",
+  "prompt": "Fix /opt/scripts/run.sh and /etc/myapp/secrets.conf at the RHEL 10 prompt, then search local man pages by keyword.",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/opt/scripts/run.sh": "#!/bin/bash\necho 'Health check complete'\n",
+    "/etc/myapp/secrets.conf": "DB_PASS=redacted-prod-token\n"
+  },
+  "commands": {
+    "ls -l": "-rwxr-----. 1 root appops 44 Dec 22 04:00 /opt/scripts/run.sh\n-rw-r--r--. 1 root appops 29 Dec 22 04:00 /etc/myapp/secrets.conf",
+    "ls -ld": "drwxr-x---. 2 root appops 20 Dec 22 04:00 /opt/scripts",
+    "chmod": "Updated mode bits successfully.",
+    "chown": "Updated ownership successfully.",
+    "id": "uid=1001(appops) gid=1001(appops) groups=1001(appops)",
+    "man -k": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership",
+    "apropos": "chmod (1) - change file mode bits\nchown (1) - change file owner and group\nchgrp (1) - change group ownership"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "Grant group execute permission on /opt/scripts/run.sh without opening access to others (symbolic g+x or octal 750).",
+      "hint": "Try: chmod g+x /opt/scripts/run.sh (or chmod 750 /opt/scripts/run.sh)",
+      "accept": [
+        "^(sudo\\s+)?chmod\\s+(g\\+x|0?750)\\s+/opt/scripts/run\\.sh$"
+      ],
+      "success": "Mode is now -rwxr-x--- (750): appops members can execute run.sh while others have no access.",
+      "diagnostics": [
+        { "match": "chmod\\s+0?777", "why": "Never use chmod 777! It grants world-write access and fails security/exam grading. Use chmod g+x or chmod 750." },
+        { "match": "chmod\\s+\\+x", "why": "Plain +x adds execute for others (o+x) too! Restrict it to group with chmod g+x or chmod 750." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Remove all permissions for others on /etc/myapp/secrets.conf (mode 640 / o-rwx or o-r).",
+      "hint": "Try: chmod o-rwx /etc/myapp/secrets.conf (or chmod 640 /etc/myapp/secrets.conf)",
+      "accept": [
+        "^(sudo\\s+)?chmod\\s+(o-rwx|o-rw|o-r|o=0?|0?640)\\s+/etc/myapp/secrets\\.conf$"
+      ],
+      "success": "Mode is now -rw-r----- (640): secrets.conf is protected from non-appops users.",
+      "diagnostics": [
+        { "match": "chmod\\s+0?600", "why": "600 also removes group read, breaking the appops service account! Keep group read with chmod 640 or chmod o-rwx." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Search local man page descriptions for the keyword 'owner' using man -k or apropos.",
+      "hint": "Try: man -k owner (or apropos owner)",
+      "accept": [
+        "^(man\\s+-k|apropos)\\s+owner$"
+      ],
+      "success": "Located chown(1) and chgrp(1) instantly from the local man database.",
+      "diagnostics": [
+        { "match": "^man\\s+owner$", "why": "There is no man page literally named 'owner'; search descriptions by keyword with man -k owner or apropos owner." }
+      ]
+    }
+  ]
+}
+```
 
-Manual pages provide the canonical reference for commands and files, browsed with man and searched with man -k or apropos by keyword. Info pages provide hypertext manuals for larger GNU tools, navigated from the info prompt. The /usr/share/doc tree holds package documentation, changelogs, and examples shipped on disk. Exam conditions traditionally allow local documentation while forbidding internet access, so fluency in finding the right page quickly is a graded skill. Knowing whether a fact lives in a man page section, an info node, or a package README is faster than reading all three.
+## Navigating local documentation fast during EX200
 
-Search for the page by keyword first, then read the specific section. Random man browsing burns exam time.
+Because the EX200 exam environment has **no internet access**, knowing RHEL's three built-in offline documentation sources saves critical minutes:
 
-### Ownership and permissions decide most access tickets
+| Source | Command / path | Best use under exam time pressure |
+|---|---|---|
+| **Manual pages (`man`)** | `man 5 fstab`, `man -k <keyword>` / `apropos <keyword>` | Exact flags, config file formats (Section 5), admin commands (Section 8) |
+| **GNU Info pages (`info`)** | `info tar`, `info coreutils` | Deep examples for GNU utilities (`tar`, `find`, `grep`, `chmod`) |
+| **Package docs** | `/usr/share/doc/<package>/` | Sample configs, READMEs, systemd unit examples, SELinux notes |
 
-Access depends on the conjunction of ownership class, group membership, and mode bits, plus directory traversal along the path. A file with mode 640 owned by root and group ops is readable by ops members and nobody else, whatever the directory above allows. Changing groups with chgrp or ownership with chown alters which class applies. Most permission incidents resolve by identifying the effective class for the complaining user, then adjusting that class deliberately rather than opening access to others. The secrets file fix was removing other-read and adding group-read, preserving confidentiality while restoring the workflow.
+Memorize the three most useful **man sections**: Section **1** (user commands like `chmod`, `tar`), Section **5** (configuration file formats like `fstab`, `crontab`, `sshd_config`), and Section **8** (system admin commands like `dnf`, `semanage`, `mount`). If `man -k` returns nothing on a fresh machine, rebuild the index with `sudo mandb`.
 
-Compute effective access for the affected user first. Fix the specific class that blocks them.
+### Verifying effective access as the actual user
 
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the shared scripts directory repair and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Repair a shared scripts directory and protect a secrets file without over-opening access.
-
-1. Inspect modes and ownership of the scripts directory and the secrets file with ls -l.
-2. Identify the effective class for the operations group and the missing execute right.
-3. Apply a surgical chmod for group execute on scripts only.
-4. Remove other-read from the secrets file and confirm group read works for the app account.
-5. Verify by listing modes and testing access as the group user.
+Never stop at `ls -l` or testing as `root` (since `root` bypasses normal DAC permission bits):
 
 ```bash
 ls -ld /opt/scripts /opt/scripts/run.sh /etc/myapp/secrets.conf
-id appops
-chmod g+x /opt/scripts/run.sh
-chmod o-rw /etc/myapp/secrets.conf
-sudo -u appops test -x /opt/scripts/run.sh && echo execute-ok
-man chown | col -b | head -20
+sudo -u appops test -x /opt/scripts/run.sh && echo "appops execute OK"
+sudo -u nobody test -r /etc/myapp/secrets.conf || echo "nobody blocked OK"
 ```
 
-The fix targets the exact class that failed: group execute for scripts, no other access for secrets. Testing as the affected user proves effective access rather than assumed access. The man command demonstrates the documentation habit under time pressure: find, read the relevant option, apply, verify.
+:::predict Predict before checking: `/opt/scripts/run.sh` has mode `0750` (`root:appops`), and `alice` belongs to `appops`, yet running `/opt/scripts/run.sh` as `alice` still returns `Permission denied`. What should you check next?
+Check the **parent directory permissions** (`ls -ld /opt /opt/scripts`): if `/opt/scripts` has mode `0700` (`root:root`) or lacks the `x` (traverse) bit for `appops`, `alice` cannot traverse into `/opt/scripts` to reach `run.sh`.
+:::
 
-| Class | Applies to | Typical exam trap |
-|---|---|---|
-| Owner (u) | File owner | Fixing group rights when owner is the blocker |
-| Group (g) | Group members | Mode 640 still blocks non-members |
-| Others (o) | Everyone else | Blanket o+r exposure of secrets |
-| Directory x | Traversal to reach files inside | Readable files unreachable without path x |
+:::warning Common permission and documentation pitfalls
+- **Reaching for `chmod 777` when troubleshooting**: breaks security requirements and fails EX200 grading; always fix the exact missing `u`, `g`, or `o` class.
+- **Using `chmod -R +x` on a mixed folder**: marks plain text files executable; use capital `X` (`chmod -R g+rX`) to target directories and existing executables only.
+- **Verifying permissions as `root`**: `root` ignores normal `rwx` denials; test via `sudo -u <target_user>` or `su -l <target_user>`.
+- **Reading `man 1 passwd` when you wanted the `/etc/passwd` file format**: pass the explicit section number (`man 5 passwd`).
+:::
 
-## Common pitfalls
-
-- **Blanket chmod 777 fixes.** It works and fails the security intent. Adjust the specific class.
-- **Forgetting directory traversal.** Correct file modes still fail without x on every path directory.
-- **Recursive chmod by muscle memory.** -R with the wrong path re-modes trees. List first.
-- **Guessing option spellings.** Local man pages settle syntax. Search before improvising.
-- **Testing as root only.** Root bypasses most permission checks. Verify as the affected user.
-
-## Exam focus
-
-- Read and set ugo/rwx permissions in symbolic and numeric forms.
-- Account for directory traversal in access diagnosis.
-- Locate documentation via man, info, and /usr/share/doc quickly.
-- Verify effective access as the affected user.
-
-## Summary
-
-- The shared scripts directory repair comes first: read the current state before changing anything.
-- **Permission strings encode owner, group, and other rights**: ls -l shows type plus nine permission positions: read, write, and execute for owner, then group, then others.
-- **chmod changes apply to the named classes only**: chmod accepts numeric modes or symbolic clauses such as u+x, g-w, or o-rwx.
-- **Documentation lives in three local places**: Manual pages provide the canonical reference for commands and files, browsed with man and searched with man -k or apropos by keyword.
-- **Ownership and permissions decide most access tickets**: Access depends on the conjunction of ownership class, group membership, and mode bits, plus directory traversal along the path.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-1.4 permissions & docs checklist
+- Interpret and modify `ugo/rwx` permissions in both symbolic (`g+x`, `o-rwx`, `g+rX`) and octal (`750`, `640`) forms plus `chown` / `chgrp` / `umask`.
+- Account for directory traversal (`x`) and first-match (`u -> g -> o`) evaluation, and prove effective access as the affected user.
+- Locate exact syntax offline using `man <section> <topic>`, `man -k` / `apropos`, `info`, and `/usr/share/doc/`.
+:::

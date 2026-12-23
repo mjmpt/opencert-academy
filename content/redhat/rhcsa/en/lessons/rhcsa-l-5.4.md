@@ -22,88 +22,105 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change Ticket: Air-Gapped RPM Patch & Persistent GRUB2 Kernel Tuning
+You have two maintenance tasks across RHEL 10 hosts: install a vendor patch delivered as a local `.rpm` file on an air-gapped server while verifying its GPG signature and resolving dependencies cleanly, and modify the system bootloader on a second server to change the GRUB timeout, select a persistent default kernel, and add a persistent kernel boot parameter (`systemd.log_level=info` or `net.ifnames=0`) that survives kernel updates and reboots.
+:::
 
-A server in a datacentre without internet needs a patch package delivered on media, while a second server needs the bootloader default changed so a newer kernel boots first. The administrator installs from a local file with full signature verification, updates from the remote repository, then adjusts GRUB defaults through the persistent configuration rather than editing generated files that the next grub2-mkconfig will overwrite. Source selection and generated file discipline are the paired skills.
+## Installing and verifying packages across all three RPM sources
 
-## What you need to know
+DNF unifies installations across Red Hat CDN subscriptions, remote corporate HTTP/HTTPS repositories, and standalone local `.rpm` files:
 
-### DNF installs from streams, remotes, and local files
+| Package source | Command pattern | Dependency & trust handling |
+|---|---|---|
+| **Red Hat CDN / subscribed repo** | `sudo dnf install -y <pkg>` | Resolves deps & checks Red Hat GPG key automatically |
+| **Standalone local RPM file** | `sudo dnf install -y ./patch.rpm` | Checks GPG signature (`rpm -K` first) and pulls missing deps from enabled repos |
+| **Temporary remote repo URL** | `sudo dnf --repofrompath=tmp,https://repo.example/el10 install <pkg>` | Installs without permanently adding a `.repo` file |
+| **Stage RPMs without installing** | `dnf download --resolve <pkg>` | Downloads package + dependencies for offline sneakernet transfer |
 
-The dnf install command accepts package names resolved through repositories, explicit RPM file paths, or groups and module streams. Local file installs with dnf install ./package.rpm still resolve dependencies from repositories and verify signatures when configured. Downloading without installing uses dnf download for staging media. Updates select from enabled repositories with the same transaction review as installs. Source provenance matters for audit: CDN subscription content, corporate mirrors, and vendor local files carry different trust and support implications. Exam tasks specify the source precisely because the command shape differs by source type.
+### Pre-verifying local media before installation
 
-Match command shape to source: names for repositories, paths for local files, verification always.
-
-### Local media installs need pre-verification
-
-RPM files delivered on media should be checked with rpm -K or dnf check signature behaviour before installation, confirming the signature matches a trusted key. File names lie and media corrupts, so checksum comparison against publisher values precedes trust. Installing unsigned local packages requires deliberate override flags that policy may forbid. The offline server workflow is verify media, install locally with dependency resolution from a local repository directory if needed, then query rpm state as proof. Skipping verification converts a supply chain control point into a hole.
-
-Verify signatures and checksums before local installs. Media is untrusted until checked.
-
-### GRUB defaults live in /etc/default/grub
-
-The generated /boot/grub2/grub.cfg is rebuilt from /etc/default/grub plus scripts in /etc/grub.d. Editing grub.cfg directly works until the next grub2-mkconfig overwrites it, the classic persistence trap. Setting GRUB_TIMEOUT, GRUB_DEFAULT (index or title), and kernel parameters such as crashkernel in /etc/default/grub, then regenerating with grub2-mkconfig -o /boot/grub2/grub.cfg, is the durable path. menuentry titles in the generated file show what indexes mean. Default kernel selection for one boot differs from persistent default changes through grub2-set-default, another distinction exam tasks probe.
-
-Edit the source, regenerate the output. Direct grub.cfg edits are temporary by design.
-
-### Kernel command line changes need regeneration too
-
-Parameters such as net.ifnames=0 for predictable naming exceptions or resume= for hibernation live on linux entries in grub.cfg, sourced from GRUB_CMDLINE_LINUX in /etc/default/grub. Adding parameters there and regenerating propagates them to all entries. Runtime inspection reads /proc/cmdline to prove what the running kernel received. Bootloader modification tasks grade both the persistent source file and the regenerated output, because either alone is half the job. The administrator verifies with grub2-mkconfig output inspection and a reboot when the task allows, proving the new default or parameter actually took effect.
-
-Prove with /proc/cmdline after reboot. Intentions in config files are not running parameters.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the offline patch and bootloader default and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Install a patch from local media and change the persistent bootloader default.
-
-1. Verify the local RPM signature and checksum before installation.
-2. Install the local package with dependency resolution and confirm with rpm -q.
-3. Set the persistent GRUB default and timeout in /etc/default/grub.
-4. Regenerate grub.cfg and inspect the resulting default entry.
-5. Reboot and prove the intended kernel or parameter took effect.
+Never trust a standalone RPM file blindly. Check both cryptographic digest and GPG signature before installing:
 
 ```bash
-sha256sum patch.rpm
-rpm -K patch.rpm
-dnf install -y ./patch.rpm
+sha256sum ./patch.rpm
+rpm -K ./patch.rpm
+# Import vendor key if not yet trusted in RPM DB:
+# sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-vendor
+sudo dnf install -y ./patch.rpm
 rpm -q patchpkg
-grep -E "GRUB_DEFAULT|GRUB_TIMEOUT" /etc/default/grub
-grub2-mkconfig -o /boot/grub2/grub.cfg
-grub2-editenv list
-cat /proc/cmdline
 ```
 
-Signature and checksum checks precede the local install, dependency resolution still comes from repositories, and rpm queries prove state. Bootloader changes edit the persistent /etc/default/grub source, regenerate the output, and verify through the environment list. The running kernel line finally proves effect after reboot rather than intent before it.
+Prefer `dnf install ./patch.rpm` over raw `rpm -ivh ./patch.rpm` because DNF records the transaction in `dnf history` and resolves dependencies automatically.
 
-| Source | Command shape | Trust check |
-|---|---|---|
-| CDN repository | dnf install name | Subscription trust, signed content |
-| Remote repo file | dnf install ./file.rpm | Signature plus checksum first |
-| Local directory repo | dnf --repofrompath install | Media verification, key import |
-| Bootloader default | /etc/default/grub plus mkconfig | grub2-editenv list |
+## Maintaining GRUB 2 and BLS boot entries persistently on RHEL 10
 
-## Common pitfalls
+RHEL 10 uses **Boot Loader Specification (BLS)** entries stored under `/boot/loader/entries/*.conf` alongside `/etc/default/grub` and `/boot/grub2/grub.cfg` (on both BIOS and UEFI systems, modern RHEL uses a unified `/boot/grub2/grub.cfg` pointed to by `/boot/efi/EFI/redhat/grub.cfg` stub).
 
-- **Editing grub.cfg directly.** Regeneration overwrites it. Edit /etc/default/grub instead.
-- **Installing unverified local media.** Signatures and checksums exist for this decision. Verify first.
-- **One-boot changes confused with persistent defaults.** grub2-set-default persists, menu edits do not. Name which you need.
-- **Skipping the runtime proof.** /proc/cmdline shows reality. Config files show intent.
-- **Ignoring dependency resolution for local files.** A lone RPM without deps fails mid-transaction. Let DNF resolve.
+**Never hand-edit `/boot/grub2/grub.cfg`**: the next kernel install or `grub2-mkconfig` run overwrites manual edits silently. Instead, use the two official RHEL tools:
 
-## Exam focus
+### 1. Managing default kernels and kernel arguments with `grubby` (preferred on RHEL)
 
-- Install packages from CDN, remote, and local sources correctly.
-- Verify signatures and checksums for local media installs.
-- Modify bootloader defaults through /etc/default/grub and regeneration.
-- Prove bootloader changes in the running kernel line.
+`grubby` modifies BLS entries and `grubenv` directly, cleanly, and persistently across BIOS and UEFI:
 
-## Summary
+```bash
+# List every installed kernel with its index, path, title, and args
+sudo grubby --info=ALL
 
-- The offline patch and bootloader default comes first: read the current state before changing anything.
-- **DNF installs from streams, remotes, and local files**: The dnf install command accepts package names resolved through repositories, explicit RPM file paths, or groups and module streams.
-- **Local media installs need pre-verification**: RPM files delivered on media should be checked with rpm -K or dnf check signature behaviour before installation, confirming the signature matches a trusted key.
-- **GRUB defaults live in /etc/default/grub**: The generated /boot/grub2/grub.
-- **Kernel command line changes need regeneration too**: Parameters such as net.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+# Show the current default kernel
+sudo grubby --default-kernel
+sudo grubby --default-index
+
+# Set a specific kernel permanently as the default
+sudo grubby --set-default=/boot/vmlinuz-6.12.0-55.el10.x86_64
+
+# Add a persistent kernel command-line argument to ALL kernels (and future installs)
+sudo grubby --update-kernel=ALL --args="net.ifnames=0"
+
+# Remove an unwanted kernel argument
+sudo grubby --update-kernel=ALL --remove-args="quiet"
+```
+
+### 2. Editing `/etc/default/grub` and regenerating `grub.cfg`
+
+When modifying GRUB menu settings such as `GRUB_TIMEOUT=5`, `GRUB_DEFAULT=saved`, or `GRUB_CMDLINE_LINUX`, edit `/etc/default/grub` and regenerate `/boot/grub2/grub.cfg`:
+
+```bash
+grep -E '^(GRUB_TIMEOUT|GRUB_DEFAULT|GRUB_CMDLINE_LINUX)' /etc/default/grub
+# After editing /etc/default/grub:
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+
+# Inspect saved default environment variables
+sudo grub2-editenv list
+
+# After reboot, prove what the running kernel actually received
+cat /proc/cmdline
+uname -r
+```
+
+Note that `grub2-mkconfig` regenerates `/boot/grub2/grub.cfg` (add `--update-bls-cmdline` if you changed `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and want existing BLS entries under `/boot/loader/entries/` refreshed as well). On hosts with multiple installed kernels after `dnf update`, keep `installonly_limit=3` in `/etc/dnf/dnf.conf` so older known-good kernels remain selectable at the GRUB menu if a newly installed kernel regresses on hardware drivers. When staging patches for disconnected datacenters, you can build a local directory repository with `createrepo_c /var/localrepo` and point a `.repo` file to `baseurl=file:///var/localrepo`, letting `dnf install` resolve local dependencies cleanly while retaining full `rpm -K` GPG signature checks and complete `dnf history` transaction auditability across every offline maintenance window.
+
+## Complete bootloader verification checklist
+
+| Bootloader question | Authoritative proof command |
+|---|---|
+| Which kernels and args are configured in BLS? | `sudo grubby --info=ALL` |
+| Which kernel boots by default? | `sudo grubby --default-kernel` / `grub2-editenv list` |
+| What GRUB timeout and template defaults are saved? | `cat /etc/default/grub` |
+| What arguments did the **running** kernel actually boot with? | `cat /proc/cmdline` |
+
+:::predict Predict before checking: on RHEL 10, you edit `GRUB_CMDLINE_LINUX` in `/etc/default/grub` to append `audit=1`, run `grub2-mkconfig -o /boot/grub2/grub.cfg` (without `--update-bls-cmdline`), and reboot. Why might `cat /proc/cmdline` still lack `audit=1`?
+RHEL uses BLS drop-in files under `/boot/loader/entries/*.conf` whose `options` lines are NOT overwritten by a plain `grub2-mkconfig` unless you pass **`--update-bls-cmdline`** (or apply kernel args directly via **`grubby --update-kernel=ALL --args="audit=1"`**). Always prove kernel parameters with `cat /proc/cmdline` after reboot.
+:::
+
+:::warning Common local install and bootloader pitfalls
+- **Editing `/boot/grub2/grub.cfg` directly**: overwritten on the next `grub2-mkconfig` or kernel update; edit `/etc/default/grub` or use `grubby`.
+- **Running `rpm -ivh` instead of `dnf install ./file.rpm`**: skips dependency resolution and omits the install from `dnf history`.
+- **Confusing one-time GRUB menu edits (`e` at boot) with persistent config**: GRUB screen edits vanish after one boot; persist changes via `grubby` or `/etc/default/grub`.
+- **Forgetting to verify `/proc/cmdline` after reboot**: config files express intent; `/proc/cmdline` and `uname -r` prove running kernel reality.
+:::
+
+:::exam-lens EX200 objective rhc-5.4 package sources & bootloader checklist
+- Install and verify packages from CDN, remote repositories, and local `.rpm` files (`rpm -K`, `sha256sum`, `dnf install ./file.rpm`, `rpm -q`).
+- Inspect and modify persistent bootloader defaults, timeouts, and kernel arguments using `grubby` (`--info=ALL`, `--set-default`, `--update-kernel=ALL --args=...`) and `/etc/default/grub` + `grub2-mkconfig -o /boot/grub2/grub.cfg --update-bls-cmdline`.
+- Prove running kernel version (`uname -r`) and parameters (`cat /proc/cmdline`) after reboot.
+:::

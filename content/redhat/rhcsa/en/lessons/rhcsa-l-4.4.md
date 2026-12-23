@@ -22,87 +22,96 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Storage Provisioning Ticket: Multi-Filesystem Formatting & Mounting
+Three storage volumes arrive in one maintenance window on a RHEL 10 host: a removable FAT32 firmware transfer drive (`/dev/sdc1`), an application volume requiring future offline shrinkability (`/dev/sdb1`), and a high-throughput database logical volume (`/dev/vgdata/lvdb`). Selecting the wrong filesystem or applying the wrong labeling, inspection, or resize tool causes unmountable media or failed maintenance tasks.
+:::
 
-Three volumes arrive together: a FAT32 USB stick for vendor firmware transfer, a new ext4 data partition, and an XFS volume for the application database. Each filesystem type has its own creation tool, feature set, and administrative verbs. Treating them as interchangeable produces unmountable media and filesystems that cannot grow. Type fluency is the lesson.
+## Comparing VFAT, ext4, and XFS on RHEL 10
 
-## What you need to know
+RHEL 10 defaults to **XFS** for standard OS and data volumes while fully supporting **ext4** and **VFAT (FAT32)** where workloads require them:
 
-### VFAT serves interchange, with sharp edges
+| Feature / Tool | **VFAT (FAT32)** | **ext4** | **XFS** (RHEL default) |
+|---|---|---|---|
+| **Create (`mkfs`)** | `mkfs.vfat -n FIRMWARE /dev/sdc1` | `mkfs.ext4 -L data01 /dev/sdb1` | `mkfs.xfs -L db01 /dev/vgdata/lvdb` |
+| **Change label later** | `fatlabel /dev/sdc1 NEWLBL` | `tune2fs -L newlbl /dev/sdb1` (or `e2label`) | `xfs_admin -L newlbl /dev/vgdata/lvdb` (unmounted) |
+| **Inspect metadata** | `blkid` | `dumpe2fs -h /dev/sdb1` | `xfs_info /dbdata` |
+| **Grow capacity** | Rarely resized (recreate) | `resize2fs /dev/sdb1` (online/offline) | `xfs_growfs /dbdata` (**online mountpoint only**) |
+| **Shrink capacity?** | Limited | **Yes (offline after `e2fsck -f`)** | **Never supported** |
+| **Check / repair** | `fsck.vfat` | `e2fsck -f /dev/sdb1` (unmounted) | `xfs_repair /dev/vgdata/lvdb` (unmounted) |
+| **POSIX owner/modes & journal** | **None** (simulated via mount `uid`/`gid`/`umask`) | Full POSIX + journal + ACLs + SELinux | Full POSIX + journal + ACLs + SELinux |
 
-VFAT, in its FAT32 form, is the lingua franca for firmware sticks and EFI system partitions. mkfs.vfat creates it, commonly with a volume label and FAT-size selections for large media. VFAT has no Unix ownership, permissions, links, or journaling, so everything looks owned by the mounting user with mask determined options. Filenames historically limited by case handling. Mounting needs explicit type or filesystem detection, and unmounting before removing media protects buffered writes. The firmware stick workflow is build, verify contents, sync, unmount, remove: order matters because VFAT has no journal to replay.
+### Matching each filesystem to its workload
 
-VFAT is for interchange. Never expect Unix semantics from it.
+- **VFAT (`vfat` / FAT32)**: universal cross-OS interchange format used for UEFI System Partitions (`/boot/efi`) and firmware USB sticks. Because VFAT stores no Unix ownership, permissions, symlinks, or journal, always run `sync` and `umount` before unplugging media, and set ownership/masks at mount time (`mount -o uid=1000,gid=1000,umask=027 /dev/sdc1 /mnt/firmware`). Note VFAT volume labels are limited to 11 uppercase ASCII characters (`-n FIRMWARE`).
+- **ext4**: mature journaling Linux filesystem supporting online growth **and** offline shrinking via `resize2fs`, plus `tune2fs` controls (reserved blocks `-m`, label `-L`, UUID `-U`). Choose ext4 whenever an EX200 or operations spec requires shrinking later.
+- **XFS**: 64-bit high-performance journaling filesystem built for large files, massive inode counts, and parallel multi-core IO. XFS grows rapidly online with `xfs_growfs <mountpoint>`, and **cannot shrink**.
 
-### ext4 brings journaling and shrinkability
+## Formatting, mounting, verifying, and handling busy unmounts
 
-mkfs.ext4 creates the ext4 filesystem with journaling, delayed allocation, and extents. tune2fs reads and adjusts parameters such as the volume label and reserved block percentage on mounted or unmounted filesystems. resize2fs grows and, offline, shrinks ext4, the flexibility the LVM lesson exploited. Features such as orphan file protection and metadata checksums distinguish ext4 administration. The data partition in the scenario uses ext4 precisely because later operations need shrink and e2fsck style repair paths. Verification uses blkid for type and UUID plus dumpe2fs for feature inspection when tasks demand it.
-
-Choose ext4 when shrink and classic tooling matter. Verify features with dumpe2fs.
-
-### XFS scales by design and grows only
-
-mkfs.xfs creates XFS filesystems optimised for large files and parallel IO, the default choice for many RHEL data volumes including the database case. xfs_admin reads and sets the label and UUID without reformatting. XFS grows online with xfs_growfs against the mountpoint and cannot shrink, ever. Online repair tooling differs from ext4 conventions. Exam scenarios pair XFS with databases and media workloads where growth-only is acceptable. Knowing the grow-only rule before promising a resize is the difference between a plan and an incident.
-
-XFS grows, never shrinks. Check type before promising capacity operations.
-
-### Mount and unmount discipline completes the type lesson
-
-mount attaches a filesystem at a mountpoint directory, which must exist first. Options such as ro protect media like install images. umount detaches cleanly after open files close, with lsof or fuser identifying blockers when busy errors appear. Lazy unmount detaches the namespace while processes finish, a tool of last resort that confuses later verification. findmnt shows the mounted tree with sources and options, the proof command after every mount operation. Type, tool, mount, verify, unmount: the full cycle per filesystem is what exam tasks sequence.
-
-Prove mounts with findmnt. Busy unmounts name their blockers with lsof.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the three-filesystem provisioning and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Create and mount one filesystem of each type and prove the cycle cleanly.
-
-1. Identify the three target devices and their intended types.
-2. Format the USB stick VFAT with a label, the data partition ext4, and the database volume XFS.
-3. Create mountpoints and mount each filesystem with findmnt verification.
-4. Write test files, sync, and unmount each filesystem in order.
-5. Remount by UUID from fstab style references and confirm contents survived.
+Follow the full lifecycle across all three volumes:
 
 ```bash
-mkfs.vfat -n FIRMWARE /dev/sdc1
-mkfs.ext4 -L data01 /dev/sdb1
-mkfs.xfs -L db01 /dev/vgdata/lvdb
-mkdir -p /mnt/firmware /dbdata
-mount /dev/sdc1 /mnt/firmware
-mount /dev/sdb1 /dbdata
-findmnt /dbdata
-sync && umount /mnt/firmware /dbdata
+# 1. Create each filesystem with explicit volume labels
+sudo mkfs.vfat -n FIRMWARE /dev/sdc1
+sudo mkfs.ext4 -L data01 /dev/sdb1
+sudo mkfs.xfs -L db01 /dev/vgdata/lvdb
+
+# 2. Verify filesystem types and UUIDs before mounting
+sudo blkid /dev/sdc1 /dev/sdb1 /dev/vgdata/lvdb
+
+# 3. Create mountpoint directories and attach each filesystem
+sudo mkdir -p /mnt/firmware /srv/data /dbdata
+sudo mount /dev/sdc1 /mnt/firmware
+sudo mount /dev/sdb1 /srv/data
+sudo mount /dev/vgdata/lvdb /dbdata
+
+# 4. Prove kernel-visible mount source, type, and options
+findmnt /mnt/firmware /srv/data /dbdata
+df -Th /mnt/firmware /srv/data /dbdata
 ```
 
-Each type gets its native creation tool with a label suited to its conventions. Mountpoints are created before mounting, findmnt proves attachment with source and type, and sync before unmount flushes VFAT buffers that no journal protects. Remounting by UUID afterwards proves the persistent reference style from the previous lesson.
+### Resolving `target is busy` cleanly on `umount`
 
-| Type | Strength | Limitation to respect |
+If `umount /srv/data` fails with `umount: /srv/data: target is busy`, a shell's current working directory (`pwd`) or an open process file descriptor sits inside `/srv/data`. Identify the exact blocker instead of forcing a lazy unmount (`umount -l`):
+
+```bash
+# Inspect open files and processes inside the mountpoint
+sudo lsof +f -- /srv/data
+# Or using fuser:
+sudo fuser -vm /srv/data
+
+# Flush buffers and cleanly unmount once blockers exit or cd out
+sync
+sudo umount /mnt/firmware /srv/data /dbdata
+findmnt /srv/data || echo "Unmounted cleanly"
+```
+
+Remember that mounting a filesystem over a **non-empty** directory temporarily **hides (shadows)** any existing files inside that directory until the filesystem is unmounted; always verify mountpoints are empty before mounting production volumes. Once a temporary mount works as expected, capture its UUID with `blkid`, add the matching entry to `/etc/fstab`, run `systemctl daemon-reload` and `findmnt --verify`, and verify the mount survives a reboot when persistence is required. Inspecting `df -Th` alongside `findmnt` confirms both capacity and exact mount flags (`rw`, `relatime`, `seclabel`) match the ticket specification across every volume.
+
+## Quick reference: filesystem lifecycle commands
+
+| Action | Command | Verification output |
 |---|---|---|
-| VFAT (FAT32) | Universal interchange, EFI compatible | No permissions, journal, or links |
-| ext4 | Shrinkable, mature tooling | Slower on very large files than XFS |
-| XFS | Large file and parallel IO performance | Grow only, never shrink |
+| Format VFAT / ext4 / XFS | `mkfs.vfat -n` / `mkfs.ext4 -L` / `mkfs.xfs -L` | `blkid` prints `TYPE=` & `LABEL=` |
+| Mount read-only | `mount -o ro /dev/sdb1 /srv/data` | `findmnt /srv/data` shows `ro` |
+| Remount read-write | `mount -o remount,rw /srv/data` | `findmnt /srv/data` shows `rw` |
+| Find busy unmount holders | `lsof +f -- /srv/data` or `fuser -vm /srv/data` | Lists PID, user, command |
+| Verify active mount tree | `findmnt -t xfs,ext4,vfat` | Kernel ground truth |
 
-## Common pitfalls
+:::predict Predict before checking: you format `/dev/sdc1` with `mkfs.vfat -n FIRMWARE /dev/sdc1`, mount it at `/mnt/firmware`, and run `chmod 600 /mnt/firmware/bios.bin` followed by `chown appuser /mnt/firmware/bios.bin`. Why does `chown` fail with `Operation not permitted`?
+VFAT (FAT32) has **no on-disk Unix ownership or permission metadata**. Ownership and permissions on a VFAT mount are virtual defaults controlled solely by mount options (`uid=`, `gid=`, `umask=`, `fmask=`, `dmask=`) passed to `mount` or `/etc/fstab`.
+:::
 
-- **Expecting Unix permissions on VFAT.** Mask options approximate them. Nothing more exists.
-- **Promising XFS shrink.** Physically unsupported. Grow or migrate instead.
-- **Unmounting busy filesystems by force.** lsof names blockers. Close or migrate holders first.
-- **Removing USB media without unmount.** Buffered VFAT writes vanish. Sync and unmount always.
-- **Forgetting mountpoints.** mount needs an existing directory. Create paths before attaching.
+:::warning Common filesystem formatting and mounting pitfalls
+- **Re-formatting an already-populated device without `-f` check**: `mkfs` overwrites superblocks immediately; verify the empty target with `lsblk -f` before formatting.
+- **Using `-L` instead of `-n` on `mkfs.vfat`**: `mkfs.vfat` uses `-n <LABEL>` (max 11 chars), whereas `mkfs.ext4` and `mkfs.xfs` use `-L <LABEL>`.
+- **Running `xfs_admin -L` on a mounted XFS filesystem**: XFS offline metadata edits require unmounting first.
+- **Pulling USB VFAT media without `sync && umount`**: VFAT lacks a journal; unwritten dirty buffers vanish and corrupt the FAT table.
+- **Mounting over an existing non-empty directory**: silently hides existing data underneath the mountpoint.
+:::
 
-## Exam focus
-
-- Create VFAT, ext4, and XFS filesystems with their native tools.
-- Mount and unmount each type with verification by findmnt.
-- Respect type constraints such as XFS grow-only behaviour.
-- Label filesystems for stable references.
-
-## Summary
-
-- The three-filesystem provisioning comes first: read the current state before changing anything.
-- **VFAT serves interchange, with sharp edges**: VFAT, in its FAT32 form, is the lingua franca for firmware sticks and EFI system partitions.
-- **ext4 brings journaling and shrinkability**: mkfs.
-- **XFS scales by design and grows only**: mkfs.
-- **Mount and unmount discipline completes the type lesson**: mount attaches a filesystem at a mountpoint directory, which must exist first.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-4.4 filesystems checklist
+- Create, label, and inspect **VFAT** (`mkfs.vfat -n`), **ext4** (`mkfs.ext4 -L`, `tune2fs`, `dumpe2fs`), and **XFS** (`mkfs.xfs -L`, `xfs_admin`, `xfs_info`) filesystems.
+- Mount and unmount filesystems cleanly (`mount`, `umount`, `findmnt`, `df -Th`), diagnose busy targets (`lsof`, `fuser`), and apply VFAT mount-time `uid`/`gid`/`umask` options.
+- Match workload needs (interchange vs shrinkable vs RHEL default grow-only high-throughput) to the right filesystem type.
+:::

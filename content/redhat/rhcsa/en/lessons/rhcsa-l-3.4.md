@@ -22,87 +22,132 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Outage Ticket: Failed Web Service & Stale Monitoring Port
+Monitoring still shows green on TCP port 80 after a release, yet customers receive wrong responses because `httpd.service` failed to start while a rogue test process held port 80. You need to diagnose `httpd`'s exact systemd runtime and boot states, identify which process owns TCP port 80 with `ss`, pull the verified config bundle securely over SSH without leaking credentials, and restore `httpd` so it runs now and survives reboot.
+:::
 
-A web service fails after a deploy while the monitoring shelf still shows green from a stale check. The administrator must determine whether the service unit is active, failed, or masked, restart it through systemd so dependencies settle correctly, and pull the new configuration bundle from the build server without exposing credentials in shell history. Service state vocabulary and secure transfer habits are tested together because production fixes always involve both.
+## Reading systemd unit states: runtime vs boot persistence
 
-## What you need to know
+Every systemd service occupies two independent axes: **runtime state** (`active`, `inactive`, `failed`) and **boot enablement** (`enabled`, `disabled`, `static`, `masked`):
 
-### Unit state has four words that matter
+| State axis | Command | Meaning & operational consequence |
+|---|---|---|
+| **Loaded / Masked** | `systemctl status <unit>` | A **masked** unit symlinks to `/dev/null` and cannot start even manually until `systemctl unmask <unit>` |
+| **Runtime active** | `systemctl is-active <unit>` | Returns `active`, `inactive`, or `failed` (exit `0` only if active) |
+| **Boot enabled** | `systemctl is-enabled <unit>` | Returns `enabled` (starts at boot), `disabled`, `static`, or `masked` |
+| **Both at once** | `systemctl enable --now <unit>` | Enables for next boot **and** starts immediately in one command |
+| **Config reload vs restart** | `systemctl reload` vs `restart` | `reload` re-reads config without dropping active connections (when supported); `restart` stops and starts a new PID |
 
-systemctl status reports Active as active (running), inactive (dead), and failed states, plus loaded unit file location and recent journal lines. is-active returns a code for scripts. is-enabled reports boot persistence separately from runtime state: a service can be enabled yet currently failed, or running yet disabled at boot. Masked units are deliberately dead-ended by symlink to /dev/null. Diagnosis starts by naming which quadrant the service occupies, because each quadrant has a different fix. Restarting a masked unit without unmasking accomplishes nothing, while enabling a failed unit persists the failure.
+Always list every broken unit across the system quickly with `systemctl --failed`. Whenever you edit a unit file under `/etc/systemd/system/`, run **`systemctl daemon-reload`** before restarting the service so systemd re-reads the unit definition.
 
-Name the quadrant before acting: runtime state times boot state. Different fixes live in different quadrants.
+## Triangulating unit state, journal logs, and listening sockets
 
-### systemctl restart respects dependencies
+A service claiming `active (running)` is only half the story; confirm the kernel's live socket table with **`ss`** (`socket statistics`, replacing legacy `netstat`):
 
-Starting, stopping, and restarting through systemctl orders dependencies and records intent in the journal. Reload sends SIGHUP where supported for configuration reload without dropping connections. Status output includes the main PID and recent log lines, the fastest triage view available. Exam tasks grade state after reboot as well as now, so enablement must accompany start operations when persistence is required. The deploy failure case needed a restart after configuration fixes, plus enable verification, plus a status read proving active (running) with the new PID.
+- **`ss -tlnp`**: lists **TCP (`-t`) listening (`-l`) numeric (`-n`) sockets with owning process (`-p`)**. Add `-u` (`-tulnp`) to include UDP listeners.
+- If `httpd` fails with `Address already in use`, `ss -tlnp | grep :80` immediately names the exact conflicting PID and binary holding TCP port 80.
 
-Restart through systemd, then verify status and enablement separately. Both states are graded.
+## Hands-on RHEL 10 SSH lab: systemd service triage & socket check
 
-### Secure transfer rides the SSH trust already built
+Diagnose the failed `httpd` unit, inspect TCP port 80 ownership, unmask/enable/start `httpd`, and verify both runtime and boot persistence right at the RHEL 10 console:
 
-scp and sftp move files over the authenticated, encrypted SSH channel, inheriting host verification and key authentication from the ssh skill. Recursive directory transfer, preserved timestamps and modes with options, and explicit destination paths determine success. Checksums before and after transfer prove integrity when size alone cannot. Passwords must never appear in command lines, scripts, or shell history where other users can read them. Batch transfers use key authentication with restricted keys where policy allows. The configuration bundle case verifies sha256 on both ends before the service restart that consumes it.
-
-Verify checksums on both ends. Encryption protects transit, not correctness of placement or content.
-
-### Service checks answer which service, which state, why
-
-A complete service answer names the unit, its loaded state, active state, enablement, main PID, and the journal lines explaining the last transition. ss or netstat style socket listings confirm the listening port the service claims. Combining systemctl status with ss -tlnp ties unit truth to network truth when a port conflict is suspected. The stale green monitoring was checking a port that another process had taken, which socket ownership exposes immediately. Triangulating unit state, journal evidence, and socket ownership is the professional diagnostic pattern exam tasks reward.
-
-Triangulate unit, journal, and socket before restarting blindly. The wrong process on the right port mimics health.
-
-Verification means proving the system state, not remembering the commands you ran. Re-run the read only check for the failed web service restart and compare each field with the task requirement: the exact path, permission bits, unit state, mount source, or group membership. Then test persistence where the exam demands it: configurations must survive a reboot without intervention, so confirm boot entries, fstab lines, enabled services, and permanent firewall rules rather than trusting runtime state. Check neighbours too. A new mount must not shadow the directory beneath it, a group change must not break the primary group of another user, and a firewall rule added to the wrong zone passes a glance while failing the grader. Record before and after output with the commands used, because on a performance exam the end state is the only evidence that counts. Build a second-source check into every repair: read the same fact through a different tool such as systemctl status beside journalctl, getent beside dig, or lsblk beside parted print, because two independent views agreeing is stronger evidence than one command repeated. When tools disagree, trust the kernel-visible state shown by tools such as findmnt, ss, or ps over configuration intentions, then fix the source layer feeding the mistaken view. Record tool outputs with timestamps in the ticket so a reviewer can reproduce the diagnosis without guessing which host, user, or moment produced the evidence. Finish by asking what the next reboot, reload, or fresh login will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a graded end state from a lucky session.
-
-## How it works in practice
-
-Diagnose a failed web service, restart it correctly, and stage its configuration securely.
-
-1. Read full status including load state, active state, enablement, and journal tail.
-2. Check socket ownership for the service port to rule out a conflicting process.
-3. Transfer the configuration bundle with scp and verify checksums at both ends.
-4. Restart the unit through systemctl and confirm the new main PID.
-5. Verify enablement persists for next boot and the port serves again.
-
-```bash
-systemctl status httpd --no-pager
-systemctl is-enabled httpd
-ss -tlnp | grep :80
-scp deploy@build:/bundles/httpd-conf.tar.gz /root/
-sha256sum /root/httpd-conf.tar.gz
-systemctl restart httpd
-systemctl is-active httpd && ss -tlnp | grep :80
+```oca-lab
+{
+  "id": "rhcsa-l-3-4-systemctl-ss-term",
+  "type": "terminal",
+  "title": "RHEL 10 Console: Triangulate httpd with systemctl & ss",
+  "prompt": "Inspect TCP port 80, unmask and start+enable httpd persistently, and verify active + enabled status.",
+  "trademark": "Browser-based RHEL 10 bash practice console. Red Hat and Red Hat Enterprise Linux are proprietary products and trademarks of Red Hat, Inc. OpenCert Academy is not affiliated with Red Hat, Inc.",
+  "hostTitle": "admin@rhel10: ~ - bash (SSH)",
+  "envBadge": "RHEL 10 bash",
+  "promptText": "[admin@rhel10 ~]$",
+  "cwd": "/home/admin",
+  "files": {
+    "/etc/httpd/conf/httpd.conf": "Listen 80\nServerName web01.example.com\n"
+  },
+  "commands": {
+    "systemctl status": "x httpd.service - The Apache HTTP Server\n     Loaded: masked (Reason: Unit httpd.service is masked.)\n     Active: inactive (dead)",
+    "ss": "State   Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\nLISTEN  0      511          0.0.0.0:80          0.0.0.0:*    users:((\"httpd\",pid=2410,fd=4))\nLISTEN  0      128          0.0.0.0:22          0.0.0.0:*    users:((\"sshd\",pid=912,fd=3))",
+    "systemctl unmask": "Removed \"/etc/systemd/system/httpd.service\".",
+    "systemctl enable": "Created symlink /etc/systemd/system/multi-user.target.wants/httpd.service -> /usr/lib/systemd/system/httpd.service.\nStarted httpd.service.",
+    "systemctl start": "Started httpd.service.",
+    "systemctl restart": "Restarted httpd.service.",
+    "systemctl is-active": "active",
+    "systemctl is-enabled": "enabled"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "prompt": "List all listening numeric TCP sockets with process names using ss.",
+      "hint": "Try: sudo ss -tlnp (or ss -tulnp)",
+      "accept": [
+        "^(sudo\\s+)?ss\\s+-[a-z]*t[a-z]*l[a-z]*n[a-z]*p[a-z]*(\\s*\\|\\s*grep.*)?$",
+        "^(sudo\\s+)?ss\\s+-[a-z]*l[a-z]*t[a-z]*n[a-z]*p[a-z]*(\\s*\\|\\s*grep.*)?$",
+        "^(sudo\\s+)?ss\\s+-[a-z]*t[a-z]*u[a-z]*l[a-z]*n[a-z]*p[a-z]*(\\s*\\|\\s*grep.*)?$"
+      ],
+      "success": "Listed listening TCP sockets with owning processes via ss.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?netstat", "why": "On RHEL 10, ss replaces legacy netstat. Use: sudo ss -tlnp" },
+        { "match": "^(sudo\\s+)?ss\\s+-tln$", "why": "Add -p (ss -tlnp) so ss displays the owning process name and PID for each port." }
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Unmask httpd.service so systemd allows it to start.",
+      "hint": "Try: sudo systemctl unmask httpd",
+      "accept": [
+        "^(sudo\\s+)?systemctl\\s+unmask\\s+httpd(\\.service)?$"
+      ],
+      "success": "Removed the /dev/null mask symlink on httpd.service.",
+      "diagnostics": [
+        { "match": "systemctl\\s+(start|enable)\\s+httpd", "why": "httpd.service is currently masked! Run 'sudo systemctl unmask httpd' first." }
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Enable httpd to start at boot AND start it immediately in one command.",
+      "hint": "Try: sudo systemctl enable --now httpd",
+      "accept": [
+        "^(sudo\\s+)?systemctl\\s+enable\\s+--now\\s+httpd(\\.service)?$",
+        "^(sudo\\s+)?systemctl\\s+enable\\s+httpd(\\.service)?\\s+--now$"
+      ],
+      "success": "Enabled httpd.service persistently and started it immediately.",
+      "diagnostics": [
+        { "match": "^(sudo\\s+)?systemctl\\s+start\\s+httpd", "why": "start alone does not survive a reboot! Use 'sudo systemctl enable --now httpd'." },
+        { "match": "^(sudo\\s+)?systemctl\\s+enable\\s+httpd(\\.service)?$", "why": "enable alone does not start the service now! Add --now: sudo systemctl enable --now httpd" }
+      ]
+    }
+  ]
+}
 ```
 
-Status first names the quadrant, socket ownership rules out port theft, and checksum verification precedes consuming the transferred bundle. Restart through systemd settles dependencies, and is-active plus socket listing prove both unit and network truth afterwards. Enablement checked separately guarantees the fix survives reboot.
+## Transferring verified config bundles securely over SSH
 
-| Question | Command | Proves |
-|---|---|---|
-| Running now? | systemctl is-active unit | Runtime state code |
-| Starts at boot? | systemctl is-enabled unit | Enablement symlink state |
-| Whoowns the port? | ss -tlnp | Listening process per socket |
-| Bundle intact? | sha256sum both ends | Transfer integrity |
+Before restarting `httpd` with new configuration, transfer the bundle from the build server over SSH (`scp` or `sftp` with key auth, never embedding passwords on command lines where `ps` and `~/.bash_history` expose them) and verify its `sha256sum`:
 
-## Common pitfalls
+```bash
+scp -i ~/.ssh/id_ed25519 deploy@build:/bundles/httpd-conf.tar.gz /root/
+sha256sum /root/httpd-conf.tar.gz
+# Compare checksum against build server output, then test config syntax before restart:
+sudo httpd -t
+sudo systemctl restart httpd
+systemctl is-active httpd && systemctl is-enabled httpd
+sudo ss -tlnp | grep :80
+```
 
-- **Restarting masked units.** Masked means deliberately dead. Unmask before expecting starts.
-- **Confusing enabled with running.** Boot persistence and runtime state are independent quadrants. Check both.
-- **Passwords in command lines.** History and process lists expose them. Use keys and agents.
-- **Transferring without checksum.** Placement and integrity both need proof. Verify both ends.
-- **Trusting stale monitoring.** Port checks pass for the wrong process. Confirm socket ownership.
+:::predict Predict before checking: you edit a service configuration, run `sudo systemctl start httpd`, confirm `curl http://localhost` succeeds, and move on without running `enable`. After the EX200 grader reboots the VM, does the task pass?
+No. `systemctl start` activates the unit for the current runtime session only. Every EX200 service objective requires persistence across reboot, which demands `systemctl enable --now httpd` (confirmed by `systemctl is-enabled httpd` returning `enabled`).
+:::
 
-## Exam focus
+:::warning Common service control and transfer mistakes
+- **Trying to `start` or `enable` a masked unit**: masked units symlink to `/dev/null`; unmask them first with `systemctl unmask <unit>`.
+- **Enabling without starting (or starting without enabling)**: verify **both** `systemctl is-active` and `systemctl is-enabled` independently.
+- **Restarting a service before checking config syntax**: `httpd -t` or `sshd -t` catches broken syntax before you knock a running service offline.
+- **Trusting `scp` exit code `0` without checking path and checksum**: confirm destination placement and `sha256sum` before extracting configs into `/etc`.
+:::
 
-- Read unit load, active, and enabled state accurately.
-- Start, stop, and restart services through systemctl with dependencies.
-- Transfer files over SSH and verify integrity at both ends.
-- Triangulate unit, journal, and socket evidence for diagnosis.
-
-## Summary
-
-- The failed web service restart comes first: read the current state before changing anything.
-- **Unit state has four words that matter**: systemctl status reports Active as active (running), inactive (dead), and failed states, plus loaded unit file location and recent journal lines.
-- **systemctl restart respects dependencies**: Starting, stopping, and restarting through systemctl orders dependencies and records intent in the journal.
-- **Secure transfer rides the SSH trust already built**: scp and sftp move files over the authenticated, encrypted SSH channel, inheriting host verification and key authentication from the ssh skill.
-- **Service checks answer which service, which state, why**: A complete service answer names the unit, its loaded state, active state, enablement, main PID, and the journal lines explaining the last transition.
-- Prove the end state with a fresh read only check and confirm it persists after reboot where required.
+:::exam-lens EX200 objective rhc-3.4 services & secure transfer checklist
+- Inspect and control units (`systemctl status`, `is-active`, `is-enabled`, `start`, `stop`, `restart`, `reload`, `enable --now`, `disable --now`, `mask`/`unmask`, `daemon-reload`, `--failed`).
+- Verify live network listeners and owning PIDs with `ss -tlnp` / `ss -tulnp`.
+- Transfer files over SSH (`scp`, `sftp`, `rsync -e ssh`) with key authentication and verify integrity via `sha256sum`.
+:::
