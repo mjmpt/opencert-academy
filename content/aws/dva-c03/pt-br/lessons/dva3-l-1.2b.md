@@ -1,16 +1,47 @@
 ---
 id: dva3-l-1.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: pt-br
-title: "Tipos de invocação do Lambda, novas tentativas, destinos e filas de mensagens mortas"
-summary: "Invocação síncrona, assíncrona e por polling, como cada uma trata erros, e como destinos e filas de mensagens mortas guardam os eventos que falharam."
+title: Tipos de invocação do Lambda, novas tentativas, destinos e filas de mensagens mortas
+summary: Invocação síncrona, assíncrona e por polling, como cada uma trata erros, e como destinos e filas de mensagens mortas guardam os eventos que falharam.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
+  title: Handling errors for an asynchronous Lambda invocation
+  checked: 2026-12-13
+  expect:
+  - 6 hours
+  - retries
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html
+  title: Capturing records of Lambda asynchronous invocations
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html
+  title: Configuring asynchronous invocation
+  checked: 2026-12-13
+  expect:
+  - destination
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - reportbatchitemfailures
 ---
 
-## Cenário
-
+:::brief Tarefa assíncrona da Lambda descarta eventos após esgotar retentativas
 Um portal de suporte envia anexos para o S3. Um evento do S3 invoca uma função Lambda que analisa cada arquivo e grava o veredito no DynamoDB. Na última terça-feira, o serviço de análise ficou fora do ar por duas horas. Alguns arquivos nunca foram analisados, e ninguém percebeu até um cliente reclamar. Você precisa decidir como a função é invocada, como o Lambda faz novas tentativas e para onde vão os eventos que falharam, para que nada desapareça em silêncio.
+:::
 
-## O que você precisa saber
+## Comparar invocações síncronas, assíncronas e event source mappings
 
 ### Três formas de o Lambda executar o seu código
 
@@ -64,7 +95,64 @@ A chamada `Invoke` do SDK recebe um `InvocationType`: `RequestResponse` (padrão
 
 **Falta de permissão para o destino.** As falhas então desaparecem, e você vê apenas uma métrica de erro.
 
-## Como funciona na prática
+```oca-walkthrough
+{
+  "id": "dva3-l-1-2b-lambda-async-flow",
+  "mode": "flow",
+  "platform": "AWS Lambda",
+  "title": "Invocação assíncrona da Lambda, retentativas e Destinations",
+  "caption": "O AWS Lambda enfileira eventos assíncronos internamente e tenta novamente duas vezes antes de encaminhar falhas.",
+  "trademark": "Diagrama ilustrativo baseado na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "nodes": [
+    {
+      "id": "caller",
+      "label": "Invoker",
+      "sub": "Chamada Event assíncrona"
+    },
+    {
+      "id": "queue",
+      "label": "Internal Queue",
+      "sub": "Gerenciada pela Lambda"
+    },
+    {
+      "id": "fn",
+      "label": "Lambda Function",
+      "sub": "Até 2 retentativas"
+    },
+    {
+      "id": "dest",
+      "label": "Destination / DLQ",
+      "sub": "OnFailure ou OnSuccess"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. O chamador envia o evento",
+      "note": "A Lambda retorna 202 Accepted após colocar o evento na fila interna.",
+      "activeNodes": [
+        "caller",
+        "queue"
+      ]
+    },
+    {
+      "label": "2. A função executa e tenta novamente",
+      "note": "Em caso de erro, a Lambda realiza até duas novas tentativas com espera.",
+      "activeNodes": [
+        "fn"
+      ]
+    },
+    {
+      "label": "3. Rotear o resultado final",
+      "note": "Falhas esgotadas vão para um Destination OnFailure ou DLQ para análise e reprocessamento.",
+      "activeNodes": [
+        "dest"
+      ]
+    }
+  ]
+}
+```
+
+## Direcionar falhas assíncronas para Destinations ou filas DLQ
 
 Configure a função de análise para que as falhas sejam guardadas. Com a AWS CLI v2:
 
@@ -114,27 +202,31 @@ result = json.loads(resp["Payload"].read())
 
 Observe que uma exceção não tratada na função faz a própria API `Invoke` retornar o status HTTP `200`, com `FunctionError` preenchido. Um chamador que verifica apenas o código de status não percebe isso.
 
-## Armadilhas comuns
+:::predict Qual vantagem os Lambda Destinations oferecem sobre uma DLQ simples em invocações assíncronas?
+Destinations encaminham sucessos e falhas com metadados mais ricos para alvos como SQS, SNS, Lambda ou EventBridge.
+:::
 
+:::warning Evitar ignorar falhas após o esgotamento das retentativas assíncronas
 - **Presumir que o Lambda repete erros síncronos.** Ele não repete. O API Gateway simplesmente devolve um `502` ou um `500`.
 - **Nenhum destino de falha em uma função assíncrona.** Depois das tentativas, o evento se perde. Adicione um destino ou uma DLQ e crie um alarme sobre ele.
 - **Colocar uma DLQ na função Lambda para uma origem SQS.** Essa configuração se aplica à invocação assíncrona. Para o SQS, configure a **política de redirecionamento** da fila.
 - **Lançar exceção por causa de uma mensagem ruim em um lote do SQS.** Todas as mensagens são repetidas e os efeitos colaterais se repetem. Use a resposta parcial de lote.
 - **Não ser idempotente.** Novas tentativas, duplicatas e reprocessamentos vão cobrar ou enviar e-mail em dobro.
 - **Tempo de visibilidade menor que o timeout da função.** Uma mensagem pode ser entregue a uma segunda invocação enquanto a primeira ainda roda.
+:::
 
-## Foco do exame
-
+:::exam-lens Verificar retentativas, backoff e diferenças entre Destination e DLQ
 - Classifique uma origem de evento como síncrona, assíncrona ou baseada em polling, e diga quem faz as novas tentativas e quantas vezes.
 - Escolha destinos (com o registro da invocação) ou uma DLQ para capturar eventos assíncronos que falharam, e saiba a permissão do IAM necessária.
 - Corrija o sintoma de "lote inteiro reprocessado" com resposta parcial de lote, e o sintoma de "mensagem ruim bloqueia o shard" com os controles de stream.
 - Escolha um projeto idempotente para sobreviver a duplicatas.
 - Conheça os tipos de `Invoke`: `RequestResponse`, `Event`, `DryRun`.
 
-## Resumo
+Pontos principais:
 
 - Chamadores síncronos tratam os próprios erros e novas tentativas. O Lambda repete eventos assíncronos (duas vezes por padrão, por até 6 horas) e guarda as falhas somente se você configurar um destino ou uma DLQ.
 - Destinos carregam o registro completo da invocação e cobrem sucesso e falha.
 - SQS, Kinesis e DynamoDB Streams são consultados pelo Lambda. Use a resposta parcial de lote para que um registro ruim não repita o lote inteiro.
 - Cada fila tem a sua própria DLQ. Crie um alarme sobre ela.
 - Escreva handlers idempotentes.
+:::

@@ -1,16 +1,43 @@
 ---
 id: dva3-l-1.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: pt-br
-title: "Padrões de aplicação na AWS: acoplamento, estado e síncrono versus assíncrono"
-summary: "Como escolher entre monólito, microsserviços, orientado a eventos, coreografia e orquestração, e por que projetos stateless, pouco acoplados e assíncronos resistem melhor a falhas."
+title: 'Padrões de aplicação na AWS: acoplamento, estado e síncrono versus assíncrono'
+summary: Como escolher entre monólito, microsserviços, orientado a eventos, coreografia e orquestração, e por que projetos stateless, pouco acoplados e assíncronos resistem melhor a falhas.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html
+  title: DVA-C03 exam guide, Domain 1 (AWS)
+  checked: 2026-12-13
+  expect:
+  - tightly coupled
+  - loosely coupled
+  - AI-assisted development tools
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions (AWS Lambda)
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge?
+  checked: 2026-12-13
+  expect:
+  - event bus
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is Step Functions?
+  checked: 2026-12-13
+  expect:
+  - state machine
 ---
 
-## Cenário
-
+:::brief O checkout de pedidos trava por acoplamento síncrono
 Uma pequena loja vende pela web e roda toda a aplicação como um único grande programa em um único servidor. O código dos pedidos, o gerador de PDF da nota fiscal e o envio de e-mails ficam no mesmo processo. Na Black Friday o gerador de PDF fica lento, as threads da web ficam esperando por ele e os clientes veem timeouts no checkout, mesmo com o pagamento já aprovado. Seu gestor pede um projeto em que uma etapa lenta da nota fiscal não consiga travar um pedido. Para isso você precisa do vocabulário do primeiro domínio da prova para desenvolvedores: padrões de arquitetura, estado, acoplamento e chamadas síncronas versus assíncronas.
+:::
 
-## O que você precisa saber
+## Escolher acoplamento, estado e limites síncronos versus assíncronos
 
 ### Monolito e microsserviços
 
@@ -58,7 +85,7 @@ Quando vários serviços participam de um mesmo processo de negócio, existem do
 | Coreografia | Poucos serviços, reações simples | Fluxo escondido, difícil de acompanhar |
 | Orquestração | Processo de várias etapas com erros e compensação | Definição central para manter |
 
-## Como funciona na prática
+## Desacoplar tarefas lentas sem perder visibilidade das requisições
 
 Voltando à loja. O objetivo: o pedido precisa ser salvo e confirmado rapidamente, e a nota fiscal precisa seguir sem bloquear nada.
 
@@ -102,24 +129,27 @@ Agora o pico da Black Friday não causa dano: a fila cresce, os consumidores da 
 
 Se o processo ganhar mais etapas (reservar estoque, cobrar o cartão, enviar a nota fiscal e desfazer as etapas anteriores quando uma falhar), um orquestrador como o Step Functions combina melhor do que uma cadeia de eventos, porque o caminho de falha ("estornar e liberar o estoque") fica escrito em uma única máquina de estados.
 
-## Armadilhas comuns
+:::predict Uma API de checkout aguarda a geração do PDF da fatura antes de responder ao navegador. O que melhora a resposta sem perder tarefas?
+Enfileire a solicitação da fatura de forma assíncrona (por exemplo com SQS) e retorne imediatamente uma referência de pedido aceito.
+:::
 
+:::warning Evitar encadear chamadas síncronas entre serviços instáveis
 - **Guardar o estado da sessão na instância.** O usuário faz login em um servidor, a próxima requisição cai em outro e a sessão se perde. Guarde as sessões no ElastiCache ou no DynamoDB, ou use tokens assinados que o cliente carrega.
 - **Chamar todas as dependências de forma síncrona.** Um serviço downstream lento prende todas as suas threads ou toda a concorrência do Lambda. Use uma fila ou um evento para tudo o que o usuário não precisa receber imediatamente.
 - **Presumir entrega exatamente uma vez.** Filas e barramentos de eventos podem entregar a mesma mensagem mais de uma vez. Os consumidores precisam ser idempotentes, ou seja, processar a mesma mensagem duas vezes precisa ter o mesmo efeito que processá-la uma vez.
 - **Coreografia sem observabilidade.** Com muitos serviços reagindo aos eventos uns dos outros, ninguém enxerga o fluxo completo. Adicione rastreamento e IDs de correlação, ou mova o processo para um orquestrador.
 - **Tratar o `/tmp` ou as variáveis globais do Lambda como duráveis.** Eles podem sobreviver entre invocações em um ambiente já aquecido, mas isso não é garantido. Nunca dependa deles para a correção do sistema.
 - **Misturar os dois termos.** Baixo acoplamento trata das dependências entre componentes. Assíncrono trata de esperar ou não pela resposta. Uma chamada síncrona por API ainda pode ser fracamente acoplada, e uma chamada assíncrona para um endpoint fixo no código ainda pode ser fortemente acoplada.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher integração síncrona ou assíncrona conforme os requisitos
 - Escolha o padrão que elimina o problema de falha ou de escala em um cenário curto: fila entre produtor e consumidor, orquestração para fluxos de várias etapas com compensação.
 - Reconheça o projeto sem estado e diga onde o estado compartilhado deve ficar quando você escalar horizontalmente.
 - Diferencie fanout (SNS, regras do EventBridge) de filas ponto a ponto (SQS).
 - Decida entre invocação síncrona e assíncrona com base em precisar ou não do resultado.
 - Saiba que o Step Functions orquestra, que o EventBridge roteia eventos e que projetos assíncronos exigem consumidores idempotentes.
 
-## Resumo
+Pontos principais:
 
 - Monolitos são simples; microsserviços escalam e são implantados de forma independente, mas adicionam modos de falha de rede.
 - Componentes sem estado não guardam nada entre requisições, então qualquer cópia pode atender qualquer requisição.
@@ -127,3 +157,4 @@ Se o processo ganhar mais etapas (reservar estoque, cobrar o cartão, enviar a n
 - Chamadas síncronas esperam pela resposta; chamadas assíncronas entregam o trabalho e seguem em frente.
 - A coreografia reage a eventos; a orquestração (Step Functions) controla um fluxo de trabalho visível.
 - Presuma entrega pelo menos uma vez e escreva consumidores idempotentes.
+:::

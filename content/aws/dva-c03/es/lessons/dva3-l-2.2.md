@@ -1,16 +1,94 @@
 ---
 id: dva3-l-2.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: es
-title: "AWS KMS: claves, cifrado de sobre y políticas de clave"
-summary: "Tipos de clave de KMS, políticas de clave y concesiones (grants), las llamadas Encrypt y GenerateDataKey, el cifrado de sobre, el contexto de cifrado y la rotación."
+title: 'AWS KMS: claves, cifrado de sobre y políticas de clave'
+summary: Tipos de clave de KMS, políticas de clave y concesiones (grants), las llamadas Encrypt y GenerateDataKey, el cifrado de sobre, el contexto de cifrado y la rotación.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS Key Management Service concepts
+  checked: 2026-12-13
+  expect:
+  - kms key
+  - data key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: Cryptographic details of AWS KMS
+  checked: 2026-12-13
+  expect:
+  - envelope encryption
+- url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+  title: Encrypt (AWS KMS API reference)
+  checked: 2026-12-13
+  expect:
+  - 4,096 bytes
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: 2026-12-13
+  expect:
+  - key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+  title: Encryption context (AWS KMS)
+  checked: 2026-12-13
+  expect:
+  - encryption context
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotating AWS KMS keys
+  checked: 2026-12-13
+  expect:
+  - rotation period
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-13
+  expect:
+  - creating, storing, and renewing
+  - regional resources
+- url: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html
+  title: What is AWS Private CA?
+  checked: 2026-12-13
+  expect:
+  - private certificate authority
+  - private CAs
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  title: Amazon EC2 key pairs and Amazon EC2 instances
+  checked: 2026-12-13
+  expect:
+  - private key
+  - no way to recover a private key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/infrastructure-security.html
+  title: Infrastructure security in AWS Key Management Service
+  checked: 2026-12-13
+  expect:
+  - requires TLS 1.2
+  - recommends TLS 1.3
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html
+  title: Protecting data by using client-side encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - encrypting your data locally
+  - Amazon S3 receives your objects already encrypted
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+  title: Protecting data with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - Server-side encryption
+  - encrypts your objects before saving them
 ---
 
-## Escenario
-
+:::brief El descifrado falla porque la política de clave omite el rol de la aplicación
 Una aplicación de tecnología sanitaria guarda documentos de pacientes en S3 y algunos tokens pequeños en DynamoDB. El auditor hace tres preguntas: quién puede descifrar estos datos, si puede demostrar que cada descifrado lo hizo un servicio autorizado y qué ocurre cuando se rota una clave. Un desarrollador intentó cifrar un archivo de 2 MB llamando directamente a la API `Encrypt` de KMS y recibió un error. Aprenderá cómo funcionan las claves de KMS, por qué los datos grandes necesitan cifrado de sobre y cómo las políticas de clave deciden quién tiene acceso.
+:::
 
-## Lo que necesita saber
+## Usar claves AWS KMS, cifrado de sobre y políticas de clave
+
 ### Claves de KMS
 
 AWS Key Management Service (KMS) crea y controla claves criptográficas. El recurso principal es la **clave de KMS** (antes llamada customer master key, CMK). El material de la clave nunca sale de KMS sin cifrar: envía los datos a KMS para cifrarlos o descifrarlos, y KMS comprueba los permisos y registra la llamada en CloudTrail.
@@ -85,7 +163,69 @@ Con el cifrado del lado del servidor, Amazon S3 recibe el objeto y lo cifra en e
 
 El cifrado en reposo no protege una solicitud enviada por una conexión sin cifrar. AWS KMS requiere TLS 1.2 y recomienda TLS 1.3. Para S3, envíe los datos mediante HTTPS, que protege la conexión con TLS. Una política del bucket puede denegar solicitudes cuando la condición `aws:SecureTransport` es false. Use HTTPS/TLS tanto para cargar como para descargar, y trate esta protección por separado de SSE-KMS y del cifrado del lado del cliente.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "Control de acceso a claves KMS y cifrado de sobre",
+  "prompt": "Configure las reglas mínimas para que app_role genere claves de datos y descifre, denegando la programación de borrado de la clave.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role llama a kms:GenerateDataKey",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Generar claves de datos habilita el cifrado de sobre local."
+    },
+    {
+      "label": "app_role llama a kms:Decrypt",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Active allow-app-decrypt para que la app descifre claves de datos."
+    },
+    {
+      "label": "app_role intenta kms:ScheduleKeyDeletion",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "Los roles de aplicación nunca deben programar el borrado de su clave."
+    }
+  ]
+}
+```
+
+## Separar la generación de claves de datos de la administración de claves
 
 Cree una clave administrada por el cliente y un alias, y después úsela con la CLI v2:
 
@@ -139,27 +279,31 @@ Si la segunda llamada a `decrypt` usa un `EncryptionContext` distinto, KMS la re
 
 Las respuestas para el auditor son estas: quién puede descifrar se ve en la política de clave junto con IAM, cada llamada queda registrada en CloudTrail con el principal y el contexto de cifrado, y la rotación solo cambia el material de la clave, así que no hay nada que volver a cifrar.
 
-## Errores comunes
+:::predict ¿Cómo cifra AWS KMS un archivo de 50 MB mediante cifrado de sobre (envelope encryption)?
+KMS genera una clave de datos, la aplicación cifra el archivo localmente con ella, almacena la clave cifrada junto al texto cifrado y descarta la clave en texto claro.
+:::
 
+:::warning Evitar pasar cargas mayores de 4 KB directamente a KMS Encrypt
 - **Tratar el límite de 4.096 bytes como universal.** Se aplica a claves simétricas de KMS. Compruebe el límite documentado para cada clave y algoritmo asimétrico. Para objetos grandes, elija cifrado del servicio o una biblioteca de cifrado de aplicaciones. El cifrado de sobre con `GenerateDataKey` es una opción.
 - **Conservar la clave de datos en texto plano.** Úsela y descártela. Guarde solo la clave cifrada.
 - **IAM lo permite, pero la política de clave no.** KMS evalúa primero la política de clave. Añada el principal o la instrucción de la cuenta raíz.
 - **Eliminar una clave que todavía protege datos.** Los datos quedan irrecuperables. Deshabilite primero, espere y después elimine.
 - **Usar un contexto de cifrado distinto al descifrar.** Falla por diseño. Guarde o reconstruya el mismo contexto.
 - **Esperar que la rotación vuelva a cifrar los datos.** No lo hace. El material antiguo sigue disponible para descifrar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Evaluar políticas de clave KMS junto con políticas IAM
 - Elija entre claves propiedad de AWS, administradas por AWS y administradas por el cliente según las necesidades de control y auditoría.
 - Explique el cifrado de sobre y cuándo `GenerateDataKey` es una opción adecuada para claves de datos administradas por la aplicación.
 - Diagnostique un `AccessDeniedException` entre la política de IAM y la política de clave.
 - Use el contexto de cifrado para vincular el texto cifrado a una finalidad, y aplique correctamente la rotación, la deshabilitación y la eliminación programada.
 - Use `kms:ViaService` y las concesiones para limitar el uso de la clave.
 
-## Resumen
+Puntos clave:
 
 - KMS mantiene el material de las claves dentro del servicio. Las claves administradas por el cliente ofrecen el máximo control.
 - Para claves simétricas de KMS, `Encrypt` admite hasta 4.096 bytes. Para objetos más grandes, elija un diseño adecuado, como cifrado del lado del servicio o cifrado de sobre administrado por la aplicación.
 - La política de clave es el control de acceso principal y debe permitir el acceso basado en IAM cuando se use.
 - El contexto de cifrado añade metadatos autenticados y registrados que deben coincidir al descifrar.
 - La rotación conserva el id de la clave y el material antiguo. La eliminación tiene un periodo de espera de 7 a 30 días.
+:::

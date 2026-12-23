@@ -1,16 +1,62 @@
 ---
 id: dva3-l-2.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: pt-br
-title: "Gerenciando dados sensíveis no código: Secrets Manager, Parameter Store e AppConfig"
-summary: "Mantenha senhas, chaves de API e configurações fora do código-fonte: AWS Secrets Manager com rotação, Systems Manager Parameter Store SecureString, AWS AppConfig e cache de segredos no Lambda."
+title: 'Gerenciando dados sensíveis no código: Secrets Manager, Parameter Store e AppConfig'
+summary: 'Mantenha senhas, chaves de API e configurações fora do código-fonte: AWS Secrets Manager com rotação, Systems Manager Parameter Store SecureString, AWS AppConfig e cache de segredos no Lambda.'
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager?
+  checked: 2026-12-13
+  expect:
+  - secret
+  - rotation
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: 2026-12-13
+  expect:
+  - rotation
+  - lambda
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+  title: AWS Systems Manager Parameter Store
+  checked: 2026-12-13
+  expect:
+  - securestring
+  - parameter
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html
+  title: Managing parameter tiers (Parameter Store)
+  checked: 2026-12-13
+  expect:
+  - advanced
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html
+  title: Use AWS Secrets Manager secrets in AWS Lambda functions
+  checked: 2026-12-13
+  expect:
+  - extension
+  - cache
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-13
+  expect:
+  - feature flag
+  - rollback
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  title: Help protect sensitive log data with masking (CloudWatch Logs)
+  checked: 2026-12-13
+  expect:
+  - audit and mask sensitive data
+  - logs:Unmask
+  - not masked
 ---
 
-## Cenário
-
+:::brief A rotação da senha do banco quebra workers com segredos em cache
 Uma revisão de segurança de um serviço de pagamentos encontrou três problemas. A senha do banco de dados está em um arquivo `config.py` no repositório. Uma chave de API de um fornecedor externo fica em uma variável de ambiente do Lambda, em texto puro, e não é trocada há dois anos. Uma chave de funcionalidade que ativa um novo fluxo de checkout é um `if` fixo no código, então desligá-la durante um incidente exige uma implantação completa. O chamado pede para tirar os segredos do código, rotacionar a senha do banco de dados automaticamente e permitir alterar a chave de funcionalidade sem uma nova versão. Esta lição trata dos três serviços da AWS que resolvem esses problemas e de como um desenvolvedor lê deles com segurança.
+:::
 
-## O que você precisa saber
+## Comparar Secrets Manager, Parameter Store e AppConfig
 
 ### O que conta como dado sensível
 
@@ -27,7 +73,7 @@ O Secrets Manager armazena segredos (texto ou pares chave-valor em JSON), cripto
 
 ### Systems Manager Parameter Store
 
-O Parameter Store guarda valores de configuração em uma hierarquia, como `/payments/prod/db/host`. Os tipos de parâmetro são `String`, `StringList` e `SecureString`. Um valor **SecureString** é criptografado com uma chave do KMS, e você o lê já descriptografado com `GetParameter --with-decryption`, o que exige as permissões `ssm:GetParameter` e `kms:Decrypt`. Os parâmetros vêm em dois níveis: **Standard** (sem custo extra, valores menores) e **Advanced** (valores maiores, políticas de parâmetro como expiração, e cobrança por parâmetro). O Parameter Store não tem rotação integrada. Equipes costumam guardar configurações que não são segredos no Parameter Store, e segredos que precisam de rotação no Secrets Manager. Modelos do CloudFormation podem referenciar os dois com referências dinâmicas (`{{resolve:ssm:...}}` e `{{resolve:secretsmanager:...}}`), o que mantém os valores fora do texto do modelo.
+O Parameter Store guarda valores de configuração em uma hierarquia, como `/payments/prod/db/host`. Os tipos de parâmetro são `String`, `StringList` e `SecureString`. Um valor **SecureString** é criptografado com uma chave do KMS, e você o lê já descriptografado com `GetParameter --with-decryption`, o que exige as permissões `ssm:GetParameter` e `kms:Decrypt`. Os parâmetros vêm em dois níveis: **Standard** (sem custo extra, valores menores) e **Advanced** (valores maiores, políticas de parâmetro como expiração, e cobrança por parâmetro). O Parameter Store não tem rotação integrada. Equipes costumam guardar configurações que não são segredos no Parameter Store, e segredos que precisam de rotação no Secrets Manager. Modelos do CloudFormation podem referenciar os dois com referências dinâmicas (`{{resolve:ssm:<parameter-name>}}` e `{{resolve:secretsmanager:<secret-name>}}`), o que mantém os valores fora do texto do modelo.
 
 ### AWS AppConfig
 
@@ -60,7 +106,7 @@ Trate logs como outro armazenamento de dados. Remova dados pessoais e de saúde 
 - CloudWatch Logs: auditar e mascarar identificadores selecionados na ingestão
 - IAM: limitar logs:Unmask a responsáveis aprovados
 
-## Como funciona na prática
+## Fazer cache de segredos com cuidado e renovar em falha de autenticação
 
 A equipe corrige cada problema encontrado.
 
@@ -110,24 +156,27 @@ Sem a extensão, a mesma ideia funciona com o SDK: chame `get_secret_value` uma 
 
 **5. Configurações que não são segredos.** Os nomes de tabela e a URL base da API do fornecedor vão para o Parameter Store em `/payments/prod/`, lidos uma vez no cold start com `get_parameters_by_path`.
 
-## Armadilhas comuns
+:::predict Qual serviço AWS adiciona rotação automática integrada e gestão entre contas para segredos?
+O AWS Secrets Manager fornece fluxos de rotação integrados (via Lambda) junto com criptografia KMS e políticas de recursos.
+:::
 
+:::warning Evitar segredos em texto claro em variáveis de ambiente sem revisão
 - **Apagar do código um segredo vazado sem rotacioná-lo.** Ele continua no histórico do repositório e nos artefatos de build antigos. Rotacione primeiro e depois faça a limpeza.
 - **Buscar o segredo a cada requisição.** Isso aumenta a latência, o custo e o risco de throttling. Guarde-o em cache com o cache do SDK ou a extensão do Lambda, e busque de novo em caso de falha.
 - **Conceder `secretsmanager:*` em `*`.** Restrinja o perfil ao ARN do segredo e apenas a `GetSecretValue`. Adicione `kms:Decrypt` somente para a chave que protege o segredo.
 - **Compartilhar um segredo entre contas com a chave gerenciada pela AWS.** O acesso entre contas exige uma chave do KMS gerenciada pelo cliente.
 - **Ler um SecureString sem descriptografar.** A chamada devolve o texto cifrado, a menos que você passe `WithDecryption`, e o perfil também precisa de `kms:Decrypt`.
 - **Registrar eventos inteiros.** Tokens e dados pessoais acabam no CloudWatch Logs. Mascare os campos e use políticas de proteção de dados.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher Secrets Manager versus Parameter Store versus AppConfig
 - Escolha o Secrets Manager quando o cenário mencionar rotação, credenciais do RDS ou segredos entre contas; escolha o Parameter Store para configuração hierárquica e valores SecureString de baixo custo.
 - Escolha o AppConfig para chaves de funcionalidade e mudanças de configuração sem nova implantação, com liberação gradual e reversão.
 - Saiba como uma função Lambda lê segredos de forma eficiente (cache, extensão) e quais permissões de IAM e KMS ela precisa.
 - Reconheça que variáveis de ambiente servem para configurações que não são segredos, e que segredos no código ou em variáveis devem ser movidos e rotacionados.
 - Saiba como manter dados sensíveis fora dos logs e das respostas.
 
-## Resumo
+Pontos principais:
 
 - Segredos ficam no Secrets Manager ou no Parameter Store SecureString, nunca no código, em modelos ou em variáveis de ambiente simples.
 - O Secrets Manager adiciona rotação por meio de uma função Lambda, rótulos de estágio e compartilhamento entre contas com uma chave gerenciada pelo cliente.
@@ -135,3 +184,4 @@ Sem a extensão, a mesma ideia funciona com o SDK: chame `get_secret_value` uma 
 - O AppConfig implanta chaves de funcionalidade e configurações de forma gradual, com validação e reversão baseada em alarme.
 - Guarde segredos em cache em tempo de execução e conceda apenas `GetSecretValue` e `kms:Decrypt` nos recursos específicos.
 - Mascare valores sensíveis nos logs e rotacione qualquer segredo que tenha vazado.
+:::

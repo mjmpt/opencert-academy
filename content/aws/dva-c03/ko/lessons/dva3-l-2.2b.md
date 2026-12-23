@@ -1,16 +1,62 @@
 ---
 id: dva3-l-2.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: ko
-title: "코드에서 민감한 데이터 관리하기: Secrets Manager, Parameter Store, AppConfig"
-summary: "비밀번호, API 키, 설정을 소스 코드 밖에 두는 방법을 설명합니다. 교체 기능이 있는 AWS Secrets Manager, Systems Manager Parameter Store SecureString, AWS AppConfig, Lambda에서 비밀 값을 캐시하는 방법을 다룹니다."
+title: '코드에서 민감한 데이터 관리하기: Secrets Manager, Parameter Store, AppConfig'
+summary: 비밀번호, API 키, 설정을 소스 코드 밖에 두는 방법을 설명합니다. 교체 기능이 있는 AWS Secrets Manager, Systems Manager Parameter Store SecureString, AWS AppConfig, Lambda에서 비밀 값을 캐시하는 방법을 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager?
+  checked: 2026-12-13
+  expect:
+  - secret
+  - rotation
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: 2026-12-13
+  expect:
+  - rotation
+  - lambda
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+  title: AWS Systems Manager Parameter Store
+  checked: 2026-12-13
+  expect:
+  - securestring
+  - parameter
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html
+  title: Managing parameter tiers (Parameter Store)
+  checked: 2026-12-13
+  expect:
+  - advanced
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html
+  title: Use AWS Secrets Manager secrets in AWS Lambda functions
+  checked: 2026-12-13
+  expect:
+  - extension
+  - cache
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-13
+  expect:
+  - feature flag
+  - rollback
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  title: Help protect sensitive log data with masking (CloudWatch Logs)
+  checked: 2026-12-13
+  expect:
+  - audit and mask sensitive data
+  - logs:Unmask
+  - not masked
 ---
 
-## 시나리오
-
+:::brief DB 비밀번호 교체 후 이전 시크릿을 캐싱한 워커가 중단되었습니다
 결제 서비스에 대한 보안 검토에서 세 가지 문제가 발견되었습니다. 데이터베이스 비밀번호가 리포지토리의 `config.py` 파일에 들어 있습니다. 서드파티 API 키가 Lambda 환경 변수에 평문으로 들어 있고, 2년 동안 바뀌지 않았습니다. 새 결제 흐름을 켜고 끄는 기능 스위치는 하드코딩된 `if` 문이어서, 장애 중에 끄려면 전체 배포가 필요합니다. 티켓은 팀에 비밀을 코드 밖으로 옮기고, 데이터베이스 비밀번호를 자동으로 교체하며, 릴리스 없이 기능 스위치를 바꿀 수 있게 해 달라고 요청합니다. 이 레슨에서는 이 문제들을 해결하는 세 가지 AWS 서비스와, 개발자가 이들로부터 안전하게 읽는 방법을 다룹니다.
+:::
 
-## 알아야 할 핵심 내용
+## Secrets Manager, Parameter Store, AppConfig 비교하기
 
 ### 민감한 데이터의 범위
 
@@ -27,7 +73,7 @@ Secrets Manager는 비밀(텍스트 또는 JSON 키-값 쌍)을 저장하고, AW
 
 ### Systems Manager Parameter Store
 
-Parameter Store는 `/payments/prod/db/host`와 같은 계층 구조로 설정 값을 보관합니다. 매개변수 유형은 `String`, `StringList`, `SecureString`입니다. **SecureString** 값은 KMS 키로 암호화되며, `GetParameter --with-decryption`으로 복호화해 읽습니다. 이때 `ssm:GetParameter`와 `kms:Decrypt` 권한이 모두 필요합니다. 매개변수에는 두 가지 티어가 있습니다. **Standard**(추가 요금 없음, 값 크기 제한이 작음)와 **Advanced**(더 큰 값, 만료 같은 매개변수 정책, 매개변수당 요금)입니다. Parameter Store에는 내장 교체 기능이 없습니다. 팀은 흔히 비밀이 아닌 설정은 Parameter Store에, 교체가 필요한 비밀은 Secrets Manager에 둡니다. CloudFormation 템플릿은 동적 참조(`{{resolve:ssm:...}}`와 `{{resolve:secretsmanager:...}}`)로 둘 다 참조할 수 있으며, 이렇게 하면 값이 템플릿 텍스트에 들어가지 않습니다.
+Parameter Store는 `/payments/prod/db/host`와 같은 계층 구조로 설정 값을 보관합니다. 매개변수 유형은 `String`, `StringList`, `SecureString`입니다. **SecureString** 값은 KMS 키로 암호화되며, `GetParameter --with-decryption`으로 복호화해 읽습니다. 이때 `ssm:GetParameter`와 `kms:Decrypt` 권한이 모두 필요합니다. 매개변수에는 두 가지 티어가 있습니다. **Standard**(추가 요금 없음, 값 크기 제한이 작음)와 **Advanced**(더 큰 값, 만료 같은 매개변수 정책, 매개변수당 요금)입니다. Parameter Store에는 내장 교체 기능이 없습니다. 팀은 흔히 비밀이 아닌 설정은 Parameter Store에, 교체가 필요한 비밀은 Secrets Manager에 둡니다. CloudFormation 템플릿은 동적 참조(`{{resolve:ssm:<parameter-name>}}`와 `{{resolve:secretsmanager:<secret-name>}}`)로 둘 다 참조할 수 있으며, 이렇게 하면 값이 템플릿 텍스트에 들어가지 않습니다.
 
 ### AWS AppConfig
 
@@ -60,7 +106,7 @@ Lambda 환경 변수는 KMS 키로 저장 시 암호화되지만, 함수 구성�
 - CloudWatch Logs: 수집 시 선택한 식별자를 감사하고 마스킹
 - IAM: logs:Unmask를 승인된 대응 담당자에게만 허용
 
-## 실무 작동 방식
+## 시크릿을 신중히 캐싱하고 인증 실패 시 갱신하기
 
 팀은 각 문제를 하나씩 해결합니다.
 
@@ -110,24 +156,27 @@ def get_db_secret():
 
 **5. 비밀이 아닌 설정.** 테이블 이름과 파트너 API 기본 URL은 `/payments/prod/` 아래의 Parameter Store에 두고, 콜드 스타트 시 `get_parameters_by_path`로 한 번 읽습니다.
 
-## 흔한 실수
+:::predict 기본 자동 시크릿 교체와 교차 계정 시크릿 관리를 제공하는 AWS 서비스는 무엇입니까?
+AWS Secrets Manager가 Lambda 기반 자동 교체, KMS 암호화, 리소스 정책을 제공합니다.
+:::
 
+:::warning 검토 없이 평문 시크릿을 Lambda 환경 변수에 저장하지 않기
 - **유출된 비밀을 교체하지 않고 코드에서만 지우는 경우.** 그 비밀은 리포지토리 기록과 이전 빌드 산출물에 계속 남습니다. 먼저 교체하고, 그다음 정리하십시오.
 - **요청마다 비밀을 가져오는 경우.** 지연 시간, 비용, 스로틀링 위험이 늘어납니다. SDK 캐시나 Lambda 확장으로 캐시하고, 실패할 때 다시 가져오십시오.
 - **`*` 리소스에 `secretsmanager:*`를 부여하는 경우.** 역할의 범위를 비밀 ARN과 `GetSecretValue`로 제한하십시오. `kms:Decrypt`는 그 비밀을 보호하는 키에만 추가하십시오.
 - **AWS 관리형 키로 여러 계정이 비밀을 공유하는 경우.** 교차 계정 접근에는 고객 관리형 KMS 키가 필요합니다.
 - **복호화 없이 SecureString을 읽는 경우.** `WithDecryption`을 전달하지 않으면 호출이 암호문을 반환하며, 역할에는 `kms:Decrypt`도 필요합니다.
 - **이벤트 전체를 로깅하는 경우.** 토큰과 개인 데이터가 CloudWatch Logs에 남습니다. 필드를 마스킹하고 데이터 보호 정책을 사용하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens Secrets Manager 대 Parameter Store 대 AppConfig 선택하기
 - 시나리오에 교체, RDS 자격 증명, 교차 계정 비밀이 나오면 Secrets Manager를 고르십시오. 계층형 설정과 저비용 SecureString 값에는 Parameter Store를 고르십시오.
 - 재배포 없이 기능 플래그와 설정을 바꾸고, 점진적 롤아웃과 롤백이 필요하면 AppConfig를 고르십시오.
 - Lambda 함수가 비밀을 효율적으로 읽는 방법(캐싱, 확장)과 필요한 IAM 및 KMS 권한을 알아 두십시오.
 - 환경 변수는 비밀이 아닌 설정에 적합하며, 코드나 변수에 있는 비밀은 옮기고 교체해야 한다는 점을 인식하십시오.
 - 민감한 데이터를 로그와 응답에서 제외하는 방법을 알아 두십시오.
 
-## 요약
+핵심 요약:
 
 - 비밀은 Secrets Manager 또는 Parameter Store SecureString에 두어야 하며, 코드, 템플릿, 평문 환경 변수에 두어서는 안 됩니다.
 - Secrets Manager는 Lambda 함수를 통한 교체, 스테이징 레이블, 고객 관리형 키를 이용한 교차 계정 공유를 제공합니다.
@@ -135,3 +184,4 @@ def get_db_secret():
 - AppConfig는 검증과 경보 기반 롤백을 갖추고 기능 플래그와 설정을 점진적으로 배포합니다.
 - 실행 시점에 비밀을 캐시하고, 특정 리소스에 대해서만 `GetSecretValue`와 `kms:Decrypt`를 부여하십시오.
 - 로그의 민감한 값은 마스킹하고, 유출된 것은 모두 교체하십시오.
+:::

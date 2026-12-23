@@ -1,16 +1,83 @@
 ---
 id: dva3-l-4.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.1
 lang: ko
-title: "근본 원인 분석: CloudWatch Logs Insights, 지표, AWS X-Ray 트레이스"
-summary: "애플리케이션이 실패하는 이유를 찾습니다. Lambda와 API Gateway 오류를 읽고, CloudWatch Logs Insights로 로그를 조회하고, AWS X-Ray 서비스 맵과 트레이스로 요청을 따라가며, 일반적인 HTTP 및 서비스 오류 코드를 해석합니다."
+title: '근본 원인 분석: CloudWatch Logs Insights, 지표, AWS X-Ray 트레이스'
+summary: 애플리케이션이 실패하는 이유를 찾습니다. Lambda와 API Gateway 오류를 읽고, CloudWatch Logs Insights로 로그를 조회하고, AWS X-Ray 서비스 맵과 트레이스로 요청을 따라가며, 일반적인 HTTP 및 서비스 오류 코드를 해석합니다.
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enabling-xray.html
+  title: "Set up AWS X-Ray with API Gateway REST APIs"
+  checked: 2026-12-23
+  expect: ["REST APIs", "active tracing"]
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: 2026-12-13
+  expect:
+  - logs insights
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html
+  title: CloudWatch Logs Insights query syntax
+  checked: 2026-12-13
+  expect:
+  - filter
+  - stats
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray?
+  checked: 2026-12-13
+  expect:
+  - trace
+  - segment
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html
+  title: AWS X-Ray concepts
+  checked: 2026-12-13
+  expect:
+  - annotations
+  - subsegment
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda function logs to CloudWatch Logs
+  checked: 2026-12-13
+  expect:
+  - log group
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+  title: Throttle requests to your REST APIs (API Gateway)
+  checked: 2026-12-13
+  expect:
+  - throttl
+  - '429'
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to analyze errors and to generate troubleshooting suggestions
+  - Interpret application metrics, logs, and traces
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html
+  title: Troubleshooting CloudFormation
+  checked: 2026-12-13
+  expect:
+  - stack events
+  - failure event
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
+
 ---
 
-## 시나리오
-
+:::brief 간헐적 504 타임아웃이 API Gateway, Lambda, DynamoDB를 가로지릅니다
 09시 40분, 지원 큐에 "checkout failed" 티켓이 쌓이기 시작합니다. API Gateway 대시보드에서 5xx 오류가 거의 0에서 8퍼센트까지 올라가고, p99 지연 시간이 300ms에서 6초로 뛰었습니다. 오늘은 아무것도 배포하지 않았습니다. 당직 개발자는 10시 30분 장애 회의 전에 원인을 찾아야 합니다. 코드 문제인지, 의존 서비스 문제인지, 할당량 문제인지, 잘못된 데이터 문제인지 가려내야 합니다. 이 레슨에서는 AWS가 제공하는 증거를 살펴보고, 이를 빠르게 읽는 방법을 설명합니다.
+:::
 
-## 알아야 할 핵심 내용
+## CloudWatch Logs Insights, 지표, AWS X-Ray 추적 상호 연관하기
 
 ### 증상에서 시작해 범위 좁히기
 
@@ -48,7 +115,7 @@ Logs Insights는 지정한 시간 범위에서 하나 이상의 로그 그룹을
 
 X-Ray는 **트레이스**를 수집합니다. 트레이스는 하나의 요청을 따라가며(`X-Amzn-Trace-Id` 헤더로 전달되는 트레이스 ID로 식별), **세그먼트**(요청을 처리한 서비스마다 하나)와 **서브세그먼트**(DynamoDB `PutItem`이나 파트너 API에 대한 HTTP 호출 같은 하위 호출)로 구성됩니다. **주석(annotation)**은 필터링할 수 있도록 인덱싱된 키-값 쌍입니다(예: `customer_tier = "gold"`). **메타데이터**는 인덱싱되지 않는 추가 데이터입니다. **서비스 맵(trace map)**은 모든 서비스와 서비스 사이의 오류 및 지연 비율을 그리므로, 빨간 노드가 실패한 의존 서비스를 가리킵니다. **샘플링 규칙**은 얼마나 많은 요청을 추적할지 정합니다(기본값은 초당 첫 요청과 추가 요청의 일정 비율).
 
-Lambda를 추적하려면 함수에서 **활성 추적(active tracing)**을 켜십시오. API Gateway는 스테이지에서 X-Ray 추적을 활성화합니다. AWS SDK 호출은 SDK가 계측되어 있으면(X-Ray SDK 또는 AWS Distro for OpenTelemetry) 서브세그먼트로 나타납니다.
+Lambda를 추적하려면 함수에서 **활성 추적(active tracing)**을 켜십시오. API Gateway REST API에서는 스테이지에서 X-Ray 추적을 활성화합니다. AWS SDK 호출은 SDK가 계측되어 있으면(X-Ray SDK 또는 AWS Distro for OpenTelemetry) 서브세그먼트로 나타납니다.
 
 ### 그 밖의 빠른 점검
 
@@ -64,7 +131,70 @@ DVA-C03에는 오류를 분석하고 문제 해결 단계를 제안하는 AWS AI
 
 AWS Quick은 코드 분석이나 디버깅 작업을 Kiro에 위임할 수 있습니다. 민감 정보를 제거한 오류 일부와 관련 함수를 제공한 뒤 모든 제안을 AWS 로그, 지표, 트레이스, 서비스 문서로 검증합니다.
 
-## 실무 작동 방식
+```oca-walkthrough
+{
+  "id": "dva3-l-4-1-observability-flow",
+  "mode": "flow",
+  "platform": "CloudWatch and AWS X-Ray",
+  "title": "AWS 서비스를 가로지르는 느린 요청 추적",
+  "caption": "추적 ID가 분산 홉 전반에서 로그, 지표, 세그먼트를 연결합니다.",
+  "trademark": "AWS 공식 문서를 기반으로 한 설명 다이어그램입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "nodes": [
+    {
+      "id": "apigw",
+      "label": "API Gateway",
+      "sub": "추적 헤더 추가"
+    },
+    {
+      "id": "lambda",
+      "label": "Lambda",
+      "sub": "핸들러 세그먼트"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB",
+      "sub": "하위 세그먼트 지연"
+    },
+    {
+      "id": "xray",
+      "label": "X-Ray & Logs",
+      "sub": "근본 원인 보기"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 엣지에서 추적 시작",
+      "note": "API Gateway가 들어오는 요청에 추적 ID 헤더를 부착합니다.",
+      "activeNodes": [
+        "apigw"
+      ]
+    },
+    {
+      "label": "2. Lambda 세그먼트 기록",
+      "note": "활성 추적이 초기화 시간과 핸들러 실행 시간을 수집합니다.",
+      "activeNodes": [
+        "lambda"
+      ]
+    },
+    {
+      "label": "3. 하위 세그먼트 수집",
+      "note": "계측된 SDK가 DynamoDB 호출 지연과 재시도를 기록합니다.",
+      "activeNodes": [
+        "ddb"
+      ]
+    },
+    {
+      "label": "4. X-Ray 및 로그 상관 분석",
+      "note": "느린 추적을 필터링하고 동일 request ID로 구조화 로그를 확인합니다.",
+      "activeNodes": [
+        "xray"
+      ]
+    }
+  ]
+}
+```
+
+## 함수 실행 시간과 느린 하위 세그먼트 분리하기
 
 당직 개발자가 증거를 하나씩 확인합니다.
 
@@ -94,27 +224,31 @@ filter @type = "REPORT"
 
 다른 장애인 429 급증이라면 분석은 API Gateway의 제한 설정과 사용량 계획부터 시작합니다. 로그에 `ProvisionedThroughputExceededException`이 보이면 DynamoDB 용량이나 집중된 파티션 키(hot partition key)를 의심해야 합니다.
 
-## 흔한 실수
+:::predict p50은 정상인데 p99 지연만 높은 API에서 어느 하위 호출이 지연됐는지 보여 주는 도구는 무엇입니까?
+AWS X-Ray 분산 추적이 API Gateway, Lambda, 하위 AWS 서비스별 세그먼트 지연을 보여 줍니다.
+:::
 
+:::warning 단일 평균 지표만으로 근본 원인을 추측하지 않기
 - **코드의 오류 메시지만 읽기.** "Timed out"은 증상일 뿐입니다. 트레이스를 보면 어느 호출이 기다리고 있었는지 드러납니다.
 - **해결책으로 Lambda 제한 시간 늘리기.** 느린 의존 서비스를 가리고 사용자를 더 오래 기다리게 합니다. 클라이언트 시간 제한은 함수 제한 시간보다 짧게 설정하십시오.
 - **자유 형식 로그.** 쿼리하기 어렵습니다. 요청 ID와 핵심 필드를 포함해 JSON으로 기록하십시오.
 - **운영 환경에서 추적을 끈 상태.** 샘플링을 설정해 X-Ray를 켜 두면 장애가 시작될 때 트레이스가 남아 있습니다.
 - **403과 429 혼동.** 403은 권한 또는 authorizer 문제이고, 429는 제한(throttling)입니다.
 - **최근 구성 변경 무시.** "아무것도 배포하지 않았다"고 해도 CloudTrail을 확인하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 증상에 따라 Logs Insights, 지표, X-Ray 선택하기
 - CloudWatch 지표와 로그를 읽어 실패한 구성 요소를 찾습니다. Lambda `REPORT` 줄도 포함합니다.
 - `filter`, `stats`, `bin`으로 간단한 Logs Insights 쿼리를 작성할 수 있어야 합니다.
 - X-Ray 서비스 맵, 트레이스, 세그먼트, 서브세그먼트, 주석을 사용해 느리거나 실패하는 호출을 찾습니다.
 - API Gateway의 HTTP 상태 코드와 일반적인 SDK 예외를 해석합니다.
 - 제한(throttling), 권한, 시간 초과, 잘못된 응답 형식 문제를 구별합니다.
 
-## 요약
+핵심 요약:
 
 - 증상에서 구성 요소, 원인으로 좁혀 가며 지표, 로그, 트레이스, CloudTrail을 사용하십시오.
 - API Gateway `Latency`와 `IntegrationLatency`를 비교하면 백엔드가 느린지 알 수 있습니다.
 - Logs Insights는 구조화된 로그를 빠르게 쿼리합니다. Lambda `REPORT` 필드는 소요 시간과 메모리를 보여 줍니다.
 - X-Ray 트레이스와 서비스 맵은 어느 하위 호출이 실패하거나 기다리는지 보여 줍니다.
 - 시간 제한, 재시도, 용량, 권한 등 증상이 아니라 원인을 고치십시오.
+:::

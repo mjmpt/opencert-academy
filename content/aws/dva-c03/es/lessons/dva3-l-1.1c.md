@@ -1,16 +1,47 @@
 ---
 id: dva3-l-1.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: es
-title: "Mensajería con Amazon SQS y Amazon SNS"
-summary: "Colas, temas y fanout: colas estándar frente a FIFO, tiempo de visibilidad, sondeo largo, colas de mensajes fallidos y filtrado de mensajes en SNS."
+title: Mensajería con Amazon SQS y Amazon SNS
+summary: 'Colas, temas y fanout: colas estándar frente a FIFO, tiempo de visibilidad, sondeo largo, colas de mensajes fallidos y filtrado de mensajes en SNS.'
+sources:
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+  title: Amazon SQS visibility timeout
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+  title: Amazon SQS dead-letter queues
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html
+  title: Amazon SQS short and long polling
+  checked: 2026-12-13
+  expect:
+  - long polling
+- url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html
+  title: Amazon SNS message filtering
+  checked: 2026-12-13
+  expect:
+  - filter policy
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+  title: Amazon SQS message quotas
+  checked: 2026-12-13
+  expect:
+  - message retention
+  - visibility timeout
 ---
 
-## Escenario
-
+:::brief Un evento de pedido debe alimentar envío, facturación y analítica
 Un sitio de venta de entradas envía un correo de confirmación, actualiza el saldo de puntos de fidelidad y escribe un registro de auditoría cada vez que alguien compra una entrada. Hacer las tres cosas dentro de la solicitud de compra la vuelve lenta y frágil. El mes pasado, el proveedor de correo estuvo caído durante diez minutos y todas las compras fallaron. Va a desacoplar los tres trabajos con Amazon SNS y Amazon SQS para que cada uno pueda fallar, ralentizarse o reintentarse sin afectar a los demás.
+:::
 
-## Lo que necesita saber
+## Combinar colas Amazon SQS y temas Amazon SNS de forma deliberada
+
 ### Amazon SQS: la cola
 
 Amazon Simple Queue Service (SQS) almacena los mensajes hasta que un consumidor los procesa. Un productor llama a `SendMessage`. Un consumidor llama a `ReceiveMessage`, procesa el mensaje y después llama a `DeleteMessage`. Leer un mensaje no lo elimina: el consumidor debe borrarlo cuando termina el trabajo.
@@ -69,7 +100,76 @@ Por defecto, cada suscriptor recibe todos los mensajes. Una suscripción puede t
 
 **Sondeo corto en un bucle.** Devuelve respuestas vacías constantemente y cuesta dinero. Use sondeo largo.
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1c-sns-sqs-fanout",
+  "mode": "flow",
+  "platform": "Amazon SNS and Amazon SQS",
+  "title": "Fan-out de tema SNS hacia colas SQS independientes",
+  "caption": "Un evento publicado se distribuye a colas aisladas para que un consumidor lento no bloquee a los demás.",
+  "trademark": "Diagrama ilustrativo basado en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Order API",
+      "sub": "Publica una vez"
+    },
+    {
+      "id": "sns",
+      "label": "SNS Topic",
+      "sub": "Enrutador fan-out"
+    },
+    {
+      "id": "q1",
+      "label": "SQS Billing",
+      "sub": "Reintentos aislados"
+    },
+    {
+      "id": "q2",
+      "label": "SQS Shipping",
+      "sub": "Ritmo propio"
+    },
+    {
+      "id": "dlq",
+      "label": "SQS DLQ",
+      "sub": "Mensajes problemáticos"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Publicar evento de pedido",
+      "note": "El productor envía un solo evento sin conocer cada consumidor posterior.",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. Fan-out mediante SNS",
+      "note": "El tema SNS copia el mensaje a cada cola SQS suscrita.",
+      "activeNodes": [
+        "sns"
+      ]
+    },
+    {
+      "label": "3. Aislar el trabajo de consumidores",
+      "note": "Billing y Shipping consumen sus propias colas a ritmos independientes.",
+      "activeNodes": [
+        "q1",
+        "q2"
+      ]
+    },
+    {
+      "label": "4. Capturar fallos en DLQ",
+      "note": "Los mensajes que superan maxReceiveCount pasan a la cola de mensajes fallidos.",
+      "activeNodes": [
+        "dlq"
+      ]
+    }
+  ]
+}
+```
+
+## Ajustar visibility timeout, long polling y colas de mensajes fallidos
 
 Cree el tema, las tres colas y suscríbalas. Los comandos de AWS CLI v2 tienen este aspecto:
 
@@ -115,27 +215,31 @@ while True:
 
 Ahora el manejador de la compra publica una vez en el tema y responde. Si el proveedor de correo está caído, solo se acumula `email-jobs`. Las colas de puntos de fidelidad y de auditoría siguen funcionando, y los mensajes de correo se reintentan gracias al tiempo de visibilidad hasta que el proveedor vuelve, o acaban en la DLQ tras cinco intentos.
 
-## Errores comunes
+:::predict Tres servicios independientes deben recibir cada pedido nuevo y procesarlo a su propio ritmo. ¿Qué patrón encaja mejor?
+Publicar los pedidos en un tema Amazon SNS y suscribir una cola Amazon SQS dedicada por cada consumidor (fan-out con SNS).
+:::
 
+:::warning Evitar que consumidores independientes compitan por la misma cola
 - **Tiempo de visibilidad menor que el tiempo de procesamiento.** El mensaje reaparece mientras el primer consumidor sigue trabajando, y el trabajo se hace dos veces. Mida el tiempo y configure el tiempo de visibilidad por encima de él.
 - **Olvidar `DeleteMessage`.** El mensaje reaparece y entra en un bucle hasta llegar a la DLQ. Bórrelo solo después de que el trabajo haya tenido éxito.
 - **Suponer que las colas estándar mantienen el orden.** No lo hacen. Use FIFO con un `MessageGroupId`, o haga que el consumidor no dependa del orden.
 - **Fanout sin política de cola.** SNS no puede escribir en la cola hasta que la política de la cola permita el tema.
 - **Una cola compartida para trabajos distintos.** Entonces cada consumidor compite por mensajes destinados a otro trabajo. Use una cola por consumidor detrás del tema.
 - **Mezclar tipos de colas en la DLQ.** Una cola FIFO necesita una DLQ FIFO. Una discrepancia se rechaza.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir SQS estándar, FIFO, fan-out con SNS y configuración de DLQ
 - Elija SQS (extracción, búfer, reintentos) frente a SNS (envío, fanout) y combínelos para hacer fanout.
 - Elija FIFO para orden y deduplicación, y estándar para rendimiento, y conozca el papel de `MessageGroupId`.
 - Ajuste el tiempo de visibilidad, el sondeo largo, la retención y el retraso según un síntoma descrito (procesamiento duplicado, recepciones vacías, mensajes perdidos).
 - Configure una DLQ con `maxReceiveCount` y sepa que necesita monitoreo y redireccionamiento.
 - Use las políticas de filtrado de SNS para reducir entregas innecesarias.
 
-## Resumen
+Puntos clave:
 
 - SQS guarda los mensajes hasta que un consumidor los borra. El tiempo de visibilidad oculta un mensaje recibido, y cuando expira se produce un reintento.
 - Las colas estándar son de al menos una vez y sin orden; las colas FIFO conservan el orden por grupo de mensajes y deduplican.
 - El sondeo largo (hasta 20 segundos) es la forma eficiente de recibir.
 - Una DLQ recoge los mensajes que superan `maxReceiveCount`. Monitoréela y redireccione después de corregir la causa.
 - SNS publica a muchos suscriptores. El fanout de SNS a SQS da a cada consumidor su propio búfer. Las políticas de filtrado limitan lo que recibe cada uno.
+:::

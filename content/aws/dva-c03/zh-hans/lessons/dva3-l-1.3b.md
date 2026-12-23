@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: zh-hans
-title: "DynamoDB 索引、Query 与 Scan 对比以及读取一致性"
-summary: "全局二级索引与本地二级索引、投影、Query 与 Scan 行为、分页与筛选，以及强一致性读取与最终一致性读取。"
+title: DynamoDB 索引、Query 与 Scan 对比以及读取一致性
+summary: 全局二级索引与本地二级索引、投影、Query 与 Scan 行为、分页与筛选，以及强一致性读取与最终一致性读取。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
+  title: Global secondary indexes
+  checked: 2026-12-13
+  expect:
+  - global secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
+  title: Local secondary indexes
+  checked: 2026-12-13
+  expect:
+  - local secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html
+  title: Querying tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - query
+  - key condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+  title: Scanning tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - scan
+  - filter
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+  title: DynamoDB read consistency
+  checked: 2026-12-13
+  expect:
+  - strongly consistent
+  - eventually consistent
 ---
 
-## 场景
-
+:::brief 慢管理查询依赖了昂贵的 DynamoDB Scan
 上一课中的订单表以 `customerId` 和 `orderKey` 作为键。现在仓库需要“所有状态为 `OPEN` 的订单，按最早优先排列”，而客服需要“该客户按总额排序的订单”。一名开发人员提议每晚运行一次带筛选条件的 `Scan`。该表有 8000 万个项目，因此这种扫描会读取全部数据，费用高昂且速度缓慢。您将使用二级索引和 `Query`，并解释为什么筛选条件无法降低扫描成本。您还将解决一个错误报告：用户更新地址后，在短时间内仍看到旧地址。
+:::
 
-## 核心知识
+## 对比 LSI、GSI、Query 与 Scan 以及读一致性
 
 ### Query 与 Scan
 
@@ -68,7 +100,7 @@ DynamoDB 将数据存储在多个可用区中。写入之后，读取可以是�
 
 **在请求路径中使用 `Scan`。** 这种方式无法扩展。请添加索引。
 
-## 实践运作方式
+## 按需选择强一致性读取与最终一致性读取
 
 为未完成订单添加一个稀疏 GSI。只有未完成订单带有 `openSince` 属性：
 
@@ -130,27 +162,31 @@ t.scan(FilterExpression="#s = :o",
 
 这会读取整张表（每页最多 1 MB，包含许多页），并对读取的每一个项目收取容量费用，尽管最终只返回未完成订单。
 
-## 常见误区
+:::predict 查询 Amazon DynamoDB 全局二级索引（GSI）时能否请求强一致性读取？
+不能。由于基表更新异步复制到索引，GSI 仅支持最终一致性读取。
+:::
 
+:::warning 避免在延迟敏感请求路径中执行 Scan
 - **用筛选替代键设计。** 筛选表达式不会减少消耗的容量。
 - **忽略 `LastEvaluatedKey`。** 您只拿到了前 1 MB 数据，却以为那就是全部。
 - **期望从 GSI 获得强一致性。** GSI 不支持强一致性。请读取基表，或接受短暂的数据延迟。
 - **GSI 预置容量不足。** 其限流会拖慢基表的写入。请使用按需模式或合理预置容量。
 - **计划以后再添加 LSI。** LSI 必须在创建表时就存在。
 - **到处都投影 `ALL`。** 这会成倍增加存储和写入成本。请仅投影查询所需的属性。
+:::
 
-## 考试重点
-
+:::exam-lens 识别 GSI 仅支持最终一致性的场景
 - 根据需求（新分区键、相同分区键、强一致性、稍后创建）选择 GSI 或 LSI。
 - 区分 `Query` 和 `Scan`，解释筛选真正节省了什么，并使用 `LastEvaluatedKey` 进行分页。
 - 选择能以最低成本满足查询需求的投影类型。
 - 选择最终一致性读取或强一致性读取，并说明其对容量的影响。
 - 识别稀疏索引以及 GSI 对写入造成的背压（限流影响）。
 
-## 总结
+核心要点：
 
 - `Query` 使用分区键。`Scan` 读取全部数据。筛选在读取之后应用。
 - 每次调用最多返回 1 MB 的一页数据。使用 `LastEvaluatedKey` 继续读取。
 - GSI：不同的键、可随时创建、最多 20 个、仅支持最终一致性、拥有独立容量。
 - LSI：相同分区键、不同排序键、仅创建表时创建、最多 5 个、支持强一致性读取。
 - 最终一致性读取的成本是强一致性读取的一半。
+:::

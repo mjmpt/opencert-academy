@@ -1,16 +1,60 @@
 ---
 id: dva3-l-3.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
 lang: ja
-title: "デプロイのテストを自動化する: テストステージ、CodeBuild のレポート、トラフィック前のチェック"
-summary: "デリバリーパイプラインの中で自動テストを実行します。CodeBuild のテストレポート、デプロイ済みのステージに対する統合テスト、トラフィックを受ける前に新しい Lambda バージョンを検証する CodeDeploy のライフサイクルフック、API Gateway のカナリアチェックを扱います。"
+title: 'デプロイのテストを自動化する: テストステージ、CodeBuild のレポート、トラフィック前のチェック'
+summary: デリバリーパイプラインの中で自動テストを実行します。CodeBuild のテストレポート、デプロイ済みのステージに対する統合テスト、トラフィックを受ける前に新しい Lambda バージョンを検証する CodeDeploy のライフサイクルフック、API Gateway のカナリアチェックを扱います。
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: 2026-12-13
+  expect:
+  - test report
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  title: AppSpec hooks section (CodeDeploy)
+  checked: 2026-12-13
+  expect:
+  - beforeallowtraffic
+  - afterallowtraffic
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+  title: Set up an API Gateway canary release deployment
+  checked: 2026-12-13
+  expect:
+  - canary
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to generate tests and automate repetitive testing workflows
+  - Create application test events
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## シナリオ
-
+:::brief テストのゲートがないため壊れたビルドがデプロイ段階へ進んだ
 注文サービスには、すでにパイプラインがありますが、そのテストは「ビルドがコンパイルできたか」だけです。先週の金曜日、あるリリースはパイプラインを通過したものの、チェックアウトを壊しました。新しいフィールド名が、DynamoDB テーブルの属性名と一致していなかったためです。このバグは、デプロイされた API への 1 回の呼び出しで見つけられたはずでした。事後レビューでは 3 つのことが求められました。パイプラインで見えるユニットテストの結果、昇格の前にデプロイ済みの開発ステージを呼び出す統合テスト、そして顧客のトラフィックが届く前に、本番の新しい Lambda バージョンに対して実行されるチェックです。このレッスンでは、AWS のサービスを使ってこれらのチェックを自動化する方法を扱います。
+:::
 
-## 押さえておくべきこと
+## テスト段階、CodeBuild レポート、トラフィック前フックを自動化する
 
 ### テストがパイプラインのどこで実行されるか
 
@@ -61,7 +105,7 @@ DVA-C03 のテストタスクには、テストの生成と反復作業の自動
 
 Kiro はプロンプトやレビュー済みの仕様をコードとテストに変換できます。開発者はハンドラーや受け入れ基準から単体テストの案を作らせ、内容を確認して実行できます。
 
-## 実際の仕組み
+## ユニット、統合、スモークテストで早期にパイプラインを止める
 
 ビルドステージでのレポート付き **ユニットテスト**:
 
@@ -148,27 +192,31 @@ def handler(event, context):
 
 SAM は、テンプレートを通じて、フックに新しいバージョンの ARN を設定します（一般的なパターンは、`CreateOrderFunction.Version` を参照する環境変数です）。フックのロールには、関数に対する `lambda:InvokeFunction` と、`codedeploy:PutLifecycleEventHookExecutionStatus` が必要です。
 
-## よくある落とし穴
+:::predict 本番トラフィックを流す前に新しい Lambda バージョンを検証する CodeDeploy フックはどれですか。
+BeforeAllowTraffic フックがトラフィック前検証を実行し、失敗時にデプロイを停止します。
+:::
 
+:::warning buildspec のテストコマンドで非ゼロ終了コードを無視しない
 - **ステータスを決して報告しないフック関数。** デプロイはフックがタイムアウトするまで待ち、その後失敗します。エラーの経路でも、必ず `PutLifecycleEventHookExecutionStatus` を呼び出してください。
 - **本番のデータに対する統合テスト。** 独自のリソースを持つテストステージを使うか、テストであることを示すマーカーを付けたドライランのリクエストを使ってください。
 - **テストレポートは設定したが、ファイルが間違ったフォルダーにある。** `base-directory` と `files` のパターンは、テストランナーが書き込むパスと一致している必要があります。
 - **デプロイにアラームがない。** アラームのないカナリアは、悪いリリースを遅らせるだけです。エラーとレイテンシーのアラームを付けてください。
 - **互いのデータに依存するテスト。** 並列に実行すると、ランダムに失敗します。各テストは、自分のレコードを作成して削除してください。
 - **時間を節約するためにテストを飛ばすこと。** 代わりに、CodeBuild の並列バッチで高速化してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens CodeBuild レポートと CodeDeploy ライフサイクルフックを結ぶ
 - ユニットテスト、統合テスト、スモークテストを、適切なパイプラインのステージに配置できるようにしてください。
 - テスト結果とカバレッジのために、CodeBuild の buildspec のフェーズと `reports` セクションを設定できるようにしてください。
 - Lambda に対して CodeDeploy の `BeforeAllowTraffic` と `AfterAllowTraffic` のフックを使い、フックがステータスを報告しなければならないことを知っておいてください。
 - デプロイが自動的にロールバックされるように、CloudWatch アラームを付けてください。
 - API Gateway のカナリアリリースを使い、ステージのトラフィックの一部で新しいデプロイをテストしてください。
 
-## まとめ
+重要なポイント:
 
 - 各ステージで自動テストを行います。ビルドではユニットテスト、デプロイ後では統合テスト、本番のトラフィックの前ではスモークテストです。
 - CodeBuild は buildspec からテストを実行し、JUnit とカバレッジのレポートを公開します。
 - CodeDeploy の Lambda フックは、トラフィックの前後で新しいバージョンを検証し、`Succeeded` または `Failed` を報告します。
 - トラフィックの切り替え中のアラームは、ロールバックを伴う自動の本番テストです。
 - API Gateway のカナリアは、昇格の前に、ステージのトラフィックの一部を新しいデプロイに送ります。
+:::

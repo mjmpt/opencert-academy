@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Slow admin lookup relies on a costly DynamoDB Scan
 The order table from the last lesson is keyed by `customerId` and `orderKey`. Now the warehouse wants "all orders with status `OPEN`, oldest first" and customer service wants "this customer's orders sorted by total". A developer proposes a nightly `Scan` with a filter. The table has 80 million items, so that scan reads everything, costs a fortune and is slow. You will use secondary indexes and `Query`, and explain why a filter does not make a scan cheap. You will also settle a bug report where a user updates an address and sees the old one for a moment.
+:::
 
-## What you need to know
+## Compare LSIs, GSIs, Query versus Scan, and read consistency
 
 ### Query and Scan
 
@@ -96,7 +96,7 @@ For the bug report: the user updated the address, the next read was eventually c
 
 **Using a `Scan` in the request path.** It does not scale. Add an index.
 
-## How it works in practice
+## Choose strongly consistent versus eventually consistent reads
 
 Add a sparse GSI for open orders. Only open orders carry `openSince`:
 
@@ -158,27 +158,31 @@ t.scan(FilterExpression="#s = :o",
 
 This reads the entire table (up to 1 MB per page, many pages) and charges capacity for every item read, even though only open orders come back.
 
-## Common pitfalls
+:::predict Can you request strongly consistent reads when querying an Amazon DynamoDB Global Secondary Index (GSI)?
+No. GSIs support only eventually consistent reads because updates replicate asynchronously from the base table.
+:::
 
+:::warning Avoid adding a Scan inside latency-sensitive request paths
 - **Filtering instead of keying.** A filter expression does not reduce consumed capacity.
 - **Ignoring `LastEvaluatedKey`.** You get the first 1 MB and think it is everything.
 - **Expecting strong consistency from a GSI.** It is not available. Read the base table, or accept staleness.
 - **Under-provisioning a GSI.** Its throttling slows base table writes. Use on-demand mode or provision it properly.
 - **Planning to add an LSI later.** It must exist at table creation.
 - **Projecting `ALL` everywhere.** It multiplies storage and write cost. Project what the query needs.
+:::
 
-## Exam focus
-
+:::exam-lens Spot when a GSI requires eventual consistency
 - Choose a GSI or an LSI from the requirement (new partition key, same partition key, strong consistency, created later).
 - Distinguish `Query` and `Scan`, explain what a filter really saves, and paginate with `LastEvaluatedKey`.
 - Pick the projection type that satisfies a query at minimum cost.
 - Choose eventually or strongly consistent reads and give the capacity consequence.
 - Recognize sparse indexes and GSI back-pressure on writes.
 
-## Summary
+Key takeaways:
 
 - `Query` uses the partition key. `Scan` reads everything. Filters apply after reading.
 - Calls return at most 1 MB per page. Use `LastEvaluatedKey` to continue.
 - GSIs: different keys, any time, up to 20, eventually consistent only, own capacity.
 - LSIs: same partition key, different sort key, creation time only, up to 5, allow strong reads.
 - Eventually consistent reads cost half of strongly consistent ones.
+:::

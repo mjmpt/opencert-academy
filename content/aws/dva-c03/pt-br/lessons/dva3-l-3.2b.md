@@ -1,16 +1,60 @@
 ---
 id: dva3-l-3.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
 lang: pt-br
-title: "Automatizando testes de implantação: estágios de teste, relatórios do CodeBuild e verificações antes do tráfego"
-summary: "Execute testes automatizados dentro do pipeline de entrega: relatórios de teste do CodeBuild, testes de integração contra um estágio implantado, hooks de ciclo de vida do CodeDeploy que validam uma nova versão do Lambda antes do tráfego, e verificações de canário do API Gateway."
+title: 'Automatizando testes de implantação: estágios de teste, relatórios do CodeBuild e verificações antes do tráfego'
+summary: 'Execute testes automatizados dentro do pipeline de entrega: relatórios de teste do CodeBuild, testes de integração contra um estágio implantado, hooks de ciclo de vida do CodeDeploy que validam uma nova versão do Lambda antes do tráfego, e verificações de canário do API Gateway.'
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: 2026-12-13
+  expect:
+  - test report
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  title: AppSpec hooks section (CodeDeploy)
+  checked: 2026-12-13
+  expect:
+  - beforeallowtraffic
+  - afterallowtraffic
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+  title: Set up an API Gateway canary release deployment
+  checked: 2026-12-13
+  expect:
+  - canary
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to generate tests and automate repetitive testing workflows
+  - Create application test events
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## Cenário
-
+:::brief Build quebrado avança para deploy porque os testes não bloqueiam
 O serviço de pedidos agora tem um pipeline, mas o único teste dele é "o build compilou". Na sexta-feira passada, uma versão passou pelo pipeline e quebrou o checkout, porque um novo nome de campo não batia com o atributo da tabela do DynamoDB. Um único chamado à API implantada teria pego o erro. A revisão pós-incidente pede três coisas: resultados dos testes unitários visíveis no pipeline, um teste de integração que chame o estágio de dev implantado antes da promoção, e uma verificação que rode na nova versão do Lambda em produção antes de qualquer tráfego de cliente chegar a ela. Esta lição trata de como automatizar essas verificações com serviços da AWS.
+:::
 
-## O que você precisa saber
+## Automatizar estágios de teste, relatórios do CodeBuild e hooks pré-tráfego
 
 ### Onde os testes rodam em um pipeline
 
@@ -61,7 +105,7 @@ Use a automação para reduzir a repetição manual: execute testes unitários e
 
 O Kiro pode transformar prompts ou especificações revisadas em código e testes funcionais. O desenvolvedor pode pedir um rascunho de testes unitários com base no handler ou nos critérios de aceitação e depois revisar e executar os testes.
 
-## Como funciona na prática
+## Falhar o pipeline cedo em testes unitários, integração e smoke
 
 **Testes unitários com relatório** na etapa de build:
 
@@ -148,27 +192,31 @@ def handler(event, context):
 
 O SAM define a ARN da nova versão para o hook pelo modelo (um padrão comum é uma variável de ambiente que referencia `CreateOrderFunction.Version`). O perfil do hook precisa de `lambda:InvokeFunction` na função e de `codedeploy:PutLifecycleEventHookExecutionStatus`.
 
-## Armadilhas comuns
+:::predict Qual hook do CodeDeploy valida a nova versão Lambda antes de desviar qualquer tráfego real?
+O hook BeforeAllowTraffic executa verificações pré-tráfego e interrompe o deploy em caso de falha.
+:::
 
+:::warning Evitar ignorar códigos de saída diferentes de zero no buildspec
 - **Funções de hook que nunca informam um status.** A implantação espera até o hook expirar e então falha. Sempre chame `PutLifecycleEventHookExecutionStatus`, inclusive nos caminhos de erro.
 - **Testes de integração contra dados de produção.** Use um estágio de teste com recursos próprios, ou requisições de simulação (dry-run) com marcadores de teste.
 - **Relatórios de teste configurados, mas com arquivos na pasta errada.** Os padrões de `base-directory` e `files` precisam bater com os caminhos que o seu executor de testes grava.
 - **Nenhum alarme na implantação.** Um canário sem alarmes só adia uma release ruim. Associe alarmes de erro e de latência.
 - **Testes que dependem dos dados uns dos outros.** Execuções em paralelo então falham de forma aleatória. Crie e apague os próprios registros de cada teste.
 - **Pular testes para economizar tempo.** Acelere com lotes paralelos do CodeBuild.
+:::
 
-## Foco do exame
-
+:::exam-lens Conectar relatórios do CodeBuild aos hooks do CodeDeploy
 - Coloque testes unitários, de integração e de fumaça no estágio certo do pipeline.
 - Configure as fases do buildspec do CodeBuild e a seção `reports` para resultados de teste e cobertura.
 - Use os hooks `BeforeAllowTraffic` e `AfterAllowTraffic` do CodeDeploy para Lambda, e saiba que o hook precisa informar seu status.
 - Associe alarmes do CloudWatch para que uma implantação faça rollback automaticamente.
 - Use canários do API Gateway para testar uma nova implantação com uma parte do tráfego do estágio.
 
-## Resumo
+Pontos principais:
 
 - Automatize testes em cada estágio: unitários no build, de integração após o deploy, de fumaça antes do tráfego de produção.
 - O CodeBuild roda os testes definidos no buildspec e publica relatórios JUnit e de cobertura.
 - Os hooks do CodeDeploy para Lambda validam uma nova versão antes e depois do tráfego, e informam `Succeeded` ou `Failed`.
 - Alarmes durante a troca de tráfego são um teste automatizado de produção, com rollback.
 - Canários do API Gateway enviam parte do tráfego de um estágio para uma nova implantação antes da promoção.
+:::

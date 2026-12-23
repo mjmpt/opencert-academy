@@ -1,16 +1,54 @@
 ---
 id: dva3-l-2.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: ko
-title: "프로그래밍 방식 접근, Signature Version 4, API 인가 패턴"
-summary: "CLI와 SDK가 인증하는 방법(프로필, SSO, 역할 자격 증명, Signature Version 4)과 API Gateway authorizer 및 서비스 간 호출을 보호하는 방법을 설명합니다."
+title: 프로그래밍 방식 접근, Signature Version 4, API 인가 패턴
+summary: CLI와 SDK가 인증하는 방법(프로필, SSO, 역할 자격 증명, Signature Version 4)과 API Gateway authorizer 및 서비스 간 호출을 보호하는 방법을 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  title: AWS Signature Version 4 for API requests
+  checked: 2026-12-13
+  expect:
+  - signature version 4
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html
+  title: Using an IAM role in the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - role_arn
+  - source_profile
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
+  title: Configuring IAM Identity Center authentication with the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - sso
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  title: Use API Gateway Lambda authorizers
+  checked: 2026-12-13
+  expect:
+  - lambda authorizer
+  - token
+  - request
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - time-limited permission
+  - presigned URL
 ---
 
-## 시나리오
-
+:::brief 내부 서비스 호출이 SignatureDoesNotMatch 오류로 실패합니다
 개발자 노트북, CI 러너, Lambda 함수, 온프레미스 배치 서버가 모두 AWS API를 호출하며, 각각 다른 자격 증명을 사용합니다. 보안팀은 지난 분기에 공개 리포지토리에 올라간 액세스 키를 발견했고, 모든 워크로드를 수명이 짧은 자격 증명으로 옮기기를 원합니다. 동시에 파트너는 자체 토큰 형식으로 내부 API를 호출해야 하고, 두 마이크로서비스는 비밀번호를 공유하지 않고 서로를 호출해야 합니다. 각 경우를 알맞은 인증 방법에 연결해 보겠습니다.
+:::
 
-## 알아야 할 핵심 내용
+## SigV4 서명 및 API 인가 패턴 적용하기
 
 ### 자격 증명은 어디에서 오는가
 
@@ -101,7 +139,7 @@ aws s3 presign s3://reports-prod/monthly/report.csv --expires-in 900
 
 - **Lambda에 `~/.aws/credentials`가 있다고 기대하는 경우.** 그런 파일은 없습니다. 역할이 곧 자격 증명입니다.
 
-## 실무 작동 방식
+## 시간 오차, 정규 헤더, IAM 권한 오류 디버깅하기
 
 저장된 키 문제를 단계별로 해결합니다.
 
@@ -155,27 +193,31 @@ r = requests.get("https://abc123.execute-api.eu-west-1.amazonaws.com/prod/intern
 
 호출받는 쪽의 리소스 정책이나 호출자 역할의 정책이 해당 API에 대한 `execute-api:Invoke`를 허용해야 합니다.
 
-## 흔한 실수
+:::predict AWS SDK를 쓰면 수동 요청 형식으로 인한 SignatureDoesNotMatch 오류를 방지할 수 있는 이유는 무엇입니까?
+SDK가 Signature Version 4에 따라 정규 요청, 서명 헤더, 리전, 서비스 이름, 타임스탬프를 자동 계산합니다.
+:::
 
+:::warning 공식 AWS SDK를 쓸 수 있을 때 SigV4를 직접 구현하지 않기
 - **리포지토리, 이미지, CI 변수에 키를 넣는 경우.** 역할, SSO, OIDC로 옮기십시오. 비밀 스캐닝을 사용하고, 노출된 키는 즉시 교체하십시오.
 - **API 키를 보안 수단으로 신뢰하는 경우.** API 키는 조절을 위해 클라이언트를 식별할 뿐입니다.
 - **캐시된 너무 좁은 정책을 가진 Lambda authorizer.** 이후 다른 경로로 가는 호출이 캐시 TTL 동안 거부됩니다. API 전체를 포함하는 정책을 반환하거나, 캐시 키를 올바르게 설정하십시오.
 - **잘못된 서명 리전이나 서비스 이름.** `SignatureDoesNotMatch` 또는 `InvalidSignatureException`으로 서명이 실패합니다. 시계, 리전, 서비스를 확인하십시오.
 - **백엔드에서 사용자에 대해 아무것도 검증하지 않는 경우.** 유효한 토큰 하나만으로 사용자가 이 레코드를 건드려도 된다는 뜻은 아닙니다.
 - **모든 서비스가 하나의 공유 역할을 쓰는 경우.** 서비스 하나가 침해되면 전부 노출됩니다. 서비스마다 최소 권한 역할을 따로 주십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens IAM, JWT, Lambda 권한 부여자, 리소스 정책 선택하기
 - 워크로드마다 자격 증명 출처를 고르고, credential provider chain을 설명할 수 있어야 합니다.
 - 역할과 SSO용 CLI 프로필을 설정하고, 문제를 찾을 때 `get-caller-identity`를 사용하십시오.
 - SigV4를 "서명된 요청, 비밀은 전송되지 않음, 짧은 유효 기간, 임시 토큰 헤더" 수준에서 설명할 수 있어야 합니다.
 - API Gateway 인가 방식을 고르십시오. IAM, Cognito 또는 JWT, Lambda authorizer, 리소스 정책 중에서 선택합니다. API 키는 인증이 아니라는 점을 알아야 합니다.
 - 공유 비밀 없이 서비스 간 인증을 설계하고, 데이터에 대한 애플리케이션 수준 인가를 강제하십시오.
 
-## 요약
+핵심 요약:
 
 - 워크로드는 역할을 사용합니다. 사람은 SSO를 사용합니다. CI는 OIDC 연합을 사용합니다. 수명이 긴 키는 피하십시오.
 - SDK와 CLI는 credential provider chain을 따르며, 모든 요청에 SigV4로 서명합니다.
 - API Gateway는 IAM, Cognito, JWT authorizer, Lambda authorizer, 리소스 정책, 사용량 계획을 제공합니다.
 - Lambda authorizer는 IAM 정책과 context를 반환하며, 결과를 캐시할 수 있습니다.
 - 세분화된 레코드별 인가는 여전히 애플리케이션 코드가 강제해야 합니다.
+:::

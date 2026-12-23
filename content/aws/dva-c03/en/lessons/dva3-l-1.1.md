@@ -30,11 +30,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Order checkout stalls under synchronous downstream coupling
 A small shop runs its web store as one large application on a single server. The order code, the invoice PDF generator and the email sender all live in the same process. On Black Friday the PDF generator slows down, the web threads wait for it, and customers see timeouts at checkout even though the payment already went through. Your lead asks you to propose a design where a slow invoice step cannot block an order. To do that you need the vocabulary of the first task in the developer exam: architectural patterns, state, coupling, and synchronous versus asynchronous calls.
+:::
 
-## What you need to know
+## Choose coupling, state, and sync versus async boundaries
 
 ### Monolith and microservices
 
@@ -82,7 +82,7 @@ When several services take part in one business process there are two coordinati
 | Choreography | Few services, simple reactions | Hidden flow, hard to follow |
 | Orchestration | Multi-step process with errors and compensation | Central definition to maintain |
 
-## How it works in practice
+## Decouple slow work without losing request visibility
 
 Back to the shop. The goal: the order must be saved and confirmed fast, and the invoice must follow without blocking.
 
@@ -126,24 +126,27 @@ Now the Black Friday peak is harmless: the queue grows, the invoice consumers sc
 
 If the process grows more steps (reserve stock, charge card, send invoice, and undo the earlier steps when one fails), an orchestrator such as Step Functions fits better than a chain of events, because the failure path ("refund and release stock") is written down in one state machine.
 
-## Common pitfalls
+:::predict A checkout API waits for invoice PDF generation before replying to the browser. What improves responsiveness without discarding invoice jobs?
+Enqueue the invoice request asynchronously (for example with SQS) and return an accepted order reference immediately.
+:::
 
+:::warning Avoid chaining synchronous calls across flaky services
 - **Storing session state in the instance.** A user logs in on one server, the next request lands on another, and the session is lost. Keep sessions in ElastiCache or DynamoDB, or use signed tokens that the client carries.
 - **Calling every dependency synchronously.** One slow downstream service ties up all your threads or Lambda concurrency. Use a queue or event for anything the user does not need immediately.
 - **Assuming exactly-once delivery.** Queues and event buses can deliver a message more than once. Consumers must be idempotent, which means processing the same message twice has the same effect as once.
 - **Choreography without observability.** With many services reacting to each other's events nobody can see the full flow. Add tracing and correlation ids, or move the process to an orchestrator.
 - **Treating Lambda `/tmp` or global variables as durable.** They may survive between invocations on a warm environment but are not guaranteed. Never rely on them for correctness.
 - **Mixing the two terms.** Loose coupling is about dependencies between components. Asynchronous is about waiting. A synchronous call through an API can still be loosely coupled, and an asynchronous call to a hard-coded endpoint can still be tightly coupled.
+:::
 
-## Exam focus
-
+:::exam-lens Pick synchronous or asynchronous integration from requirements
 - Pick the pattern that removes the failure or scaling problem in a short scenario: queue between producer and consumer, orchestration for multi-step flows with compensation.
 - Recognize stateless design and say where shared state must live when you scale out.
 - Tell fanout (SNS, EventBridge rules) apart from point-to-point queues (SQS).
 - Decide between synchronous and asynchronous invocation from whether the caller needs the result.
 - Know that Step Functions orchestrates and EventBridge routes events, and that asynchronous designs need idempotent consumers.
 
-## Summary
+Key takeaways:
 
 - Monoliths are simple, microservices scale and deploy independently but add network failure modes.
 - Stateless components keep nothing between requests, so any copy can serve any request.
@@ -151,3 +154,4 @@ If the process grows more steps (reserve stock, charge card, send invoice, and u
 - Synchronous calls wait for the answer, asynchronous calls hand work off and continue.
 - Choreography reacts to events, orchestration (Step Functions) controls a visible workflow.
 - Assume at-least-once delivery and write idempotent consumers.
+:::

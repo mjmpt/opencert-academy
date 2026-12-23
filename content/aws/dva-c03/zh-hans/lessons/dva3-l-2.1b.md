@@ -1,16 +1,52 @@
 ---
 id: dva3-l-2.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: zh-hans
-title: "Amazon Cognito：用户池、身份池与令牌"
-summary: "使用用户池实现注册和登录、JWT ID/访问/刷新令牌、与外部身份提供商联合，以及将身份交换为 AWS 凭证。"
+title: Amazon Cognito：用户池、身份池与令牌
+summary: 使用用户池实现注册和登录、JWT ID/访问/刷新令牌、与外部身份提供商联合，以及将身份交换为 AWS 凭证。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+  title: What is Amazon Cognito?
+  checked: 2026-12-13
+  expect:
+  - user pools
+  - identity pools
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html
+  title: Understanding user pool JSON web tokens (JWTs)
+  checked: 2026-12-13
+  expect:
+  - id token
+  - access token
+  - refresh token
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html
+  title: Amazon Cognito identity pools
+  checked: 2026-12-13
+  expect:
+  - identity pools
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html
+  title: Role-based access control (Amazon Cognito)
+  checked: 2026-12-13
+  expect:
+  - role
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html
+  title: Controlling access to HTTP APIs with JWT authorizers
+  checked: 2026-12-13
+  expect:
+  - jwt
 ---
 
-## 场景
-
+:::brief 移动应用需要用户登录与临时 AWS 凭证
 一家初创公司构建了一个移动应用和一个 Web 控制台。用户必须使用电子邮件注册，也可选择通过 Google 登录，然后调用 API Gateway 后方的 API。部分用户还会将照片直接上传到 S3 中自己的文件夹。团队不希望自行维护密码数据库、手动发送重置邮件或在应用中硬编码 AWS 密钥。Amazon Cognito 可以满足这三项需求，但它的两个组成部分（**用户池**和**身份池**）经常被混淆。
+:::
 
-## 核心知识
+## 区分 Amazon Cognito 用户池与身份池
 
 ### 同一个名称下的两项不同服务
 
@@ -43,6 +79,7 @@ JWT 包含三个 base64url 部分：标头、载荷（例如 `iss`、`sub`、`au
 
 - **REST API**：向方法添加 **Cognito 用户池授权方**。API Gateway 会验证令牌，并在请求上下文（`event.requestContext.authorizer.claims`）中将声明传递给后端。
 - **HTTP API**：添加指向签发者 URL 和受众的 **JWT 授权方**。适用于 Cognito 及任何 OIDC 提供商。
+- REST API 也可使用 JWT 授权方校验已配置的 OIDC 提供方签发的令牌。设置签发者和允许的受众，然后在方法上要求 OAuth 作用域。过期令牌会收到 401，有效令牌如果缺少必需的作用域则会收到 403。
 - **细粒度作用域**：方法可以要求特定的 OAuth 作用域。
 - 当您必须实现自定义逻辑时，**Lambda 授权方**是另一种选择（参见下一课）。
 
@@ -66,7 +103,7 @@ JWT 包含三个 base64url 部分：标头、载荷（例如 `iss`、`sub`、`au
 
 - **不安全地存储刷新令牌。** 它的价值等同于密码。请使用平台的安全存储。
 
-## 实践运作方式
+## 在后端 API 校验 JWT 声明与作用域
 
 使用 AWS CLI v2 创建用户池和应用程序客户端：
 
@@ -113,27 +150,31 @@ def handler(event, context):
 
 当访问令牌过期时，客户端使用刷新令牌配合 `AuthFlow="REFRESH_TOKEN_AUTH"` 来获取新令牌。对于直接上传到 S3 的场景，应用将 ID 令牌发送给身份池（`GetId`，然后 `GetCredentialsForIdentity`），从而获得受上述按用户角色作用域限制的短期 AWS 凭证。
 
-## 常见误区
+:::predict Web 应用需要用户登录后调用 API Gateway 并用临时 IAM 凭证直传 S3，需要哪些 Cognito 组件？
+使用 Cognito 用户池完成登录并颁发 JWT，再用身份池将其换取临时 AWS IAM 凭证。
+:::
 
+:::warning 避免将认证令牌与临时 AWS IAM 凭证混淆
 - **混淆两个池。** 如果您需要用于自身 API 的 JWT，请使用用户池。如果需要在客户端中使用 AWS 凭证，请使用身份池。
 - **将 ID 令牌发送给期望访问令牌的资源服务器**（或相反）。请检查 `token_use`。
 - **不经验证直接信任令牌。** 务必验证签名、过期时间、签发者和受众，或交由 API Gateway 处理。
 - **在移动或浏览器应用中放入客户端密钥。** 任何人都可以提取它。请使用带 PKCE 的公共客户端。
 - **已验证角色权限过大。** 使用单个策略向所有用户数据授予 `s3:*`。请使用身份变量来限定范围。
 - **默认启用访客访问。** 仅在需要时允许未验证身份，并且几乎不赋予该角色任何权限。
+:::
 
-## 考试重点
-
+:::exam-lens 根据客户端流程选择用户池、身份池或两者组合
 - 在用户池（身份验证、JWT）和身份池（AWS 凭证）之间做出选择，并掌握它们如何组合使用。
 - 说出三种令牌的名称及其各自用途，并知道 API 应验证哪种令牌。
 - 使用 API Gateway Cognito 授权方（REST）或 JWT 授权方（HTTP）来保护 API。
 - 将社交以及 SAML 或 OIDC 提供商联合到用户池中。
 - 使用策略变量按用户限定身份池角色的范围。
 
-## 总结
+核心要点：
 
 - 用户池负责验证用户身份并签发 ID、访问和刷新 JWT。
 - 身份池将身份交换为受 IAM 角色控制的临时 AWS 凭证。
 - API Gateway 可以验证 Cognito 及其他 JWT，使您的代码直接收到经过验证的声明。
 - 公共客户端使用 PKCE 且无客户端密钥。刷新令牌保留在客户端。
 - 为应用程序客户使用 Cognito，为员工使用 IAM Identity Center。
+:::

@@ -1,15 +1,62 @@
 ---
 id: dva3-l-2.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.3
 lang: ja
-title: "AWS AI サービスを使うアプリケーションフローを保護する"
-summary: "モデルアクセス、入出力、エージェントの操作、監視ログ内の機密データを管理します。"
+title: AWS AI サービスを使うアプリケーションフローを保護する
+summary: モデルアクセス、入出力、エージェントの操作、監視ログ内の機密データを管理します。
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html
+  title: 'Content Domain 2: Security in the AWS DVA-C03 exam guide'
+  checked: 2026-12-13
+  expect:
+  - Identify and mitigate security risks associated with using and integrating AI services into application development
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-prereq.html
+  title: Prerequisites for running model inference (Amazon Bedrock)
+  checked: 2026-12-13
+  expect:
+  - allow it to perform the model invocation API actions
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+  title: Use interface VPC endpoints with AWS PrivateLink (Amazon Bedrock)
+  checked: 2026-12-13
+  expect:
+  - without the use of an internet gateway, NAT device, VPN connection, or Direct Connect connection
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+  title: Remove PII from conversations by using sensitive information filters (Amazon Bedrock)
+  checked: 2026-12-13
+  expect:
+  - block or mask PII data
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html
+  title: Get user confirmation before invoking action group functions (Amazon Bedrock)
+  checked: 2026-12-13
+  expect:
+  - requesting confirmation from your application users before invoking the action group function
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3 (Amazon Bedrock)
+  checked: 2026-12-13
+  expect:
+  - Model invocation logging is disabled by default
+  - model input data, and model output data
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+  title: Data retention (Amazon Bedrock)
+  checked: 2026-12-17
+  expect:
+  - retains your inputs and outputs within the AWS boundary for up to 30 days
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html
+  title: Resource-based policies for Amazon Bedrock AgentCore
+  checked: 2026-12-13
+  expect:
+  - Runtime, Gateway and Memory
+  - identity-based and resource-based policies
 ---
-## シナリオ
 
+:::brief 生成 AI アシスタントが PII 漏えいや無承認ツール実行のリスクを抱える
 地域の保険金請求チームが、文書を要約しフォローアップチケットを作成できるアシスタントを導入します。アプリケーションロールはすべてのモデルを呼び出せ、通信はパブリック経路を使い、デバッグログには請求内容が記録されています。悪意ある文書は、許可されていないチケットを作成するようアシスタントに指示しようとします。レビューでは、ID、ネットワーク、データ、操作、可観測性に別々の制御を設けます。
+:::
 
-## 知っておくべきこと
+## AWS AI サービス統合フローのセキュリティリスクを特定する
 
 ### AI サービスへのアクセス
 アプリケーションは、実行用 IAM ロールなどのワークロード ID を使ってサービスを呼び出します。ロールを承認済みモデルの必要な推論操作とリソースに限定します。 選択したモデルリソースに対する Converse API 呼び出しには、Bedrock の `bedrock:InvokeModel` 権限が必要です。権限や guardrail を設定するデプロイ用ロールと分けます。アプリケーション自身が権限を広げたり、アカウント設定を管理したりできないようにします。
@@ -35,7 +82,69 @@ Bedrock のモデル呼び出しログはデフォルトで無効です。有効
 
 通常のアプリケーションログには、リクエスト ID、モデル、状態、レイテンシ、エラー分類を使います。生のプロンプト、認証情報、個人情報、モデル出力は通常記録しません。限定的な調査でペイロード記録が必要なら、有効化前に閲覧者と保持期間を決めます。入力と出力が学習に使われない、または一定期間保持されると説明する前に、対象サービスとモデルの規約と設定を確認します。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-2-3-ai-bedrock-policy",
+  "type": "policy",
+  "title": "Amazon Bedrock を呼ぶ AI アシスタントの最小権限ポリシー",
+  "prompt": "assistant_role に承認済みモデルの InvokeModel だけ許可し、機密 PII バケットの読み取りは拒否してください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "rules": [
+    {
+      "id": "allow-bedrock-invoke",
+      "effect": "ALLOW",
+      "subject": "assistant_role",
+      "action": "bedrock:InvokeModel",
+      "resource": "arn:aws:bedrock:us-east-1::foundation-model/approved-model",
+      "enabled": true
+    },
+    {
+      "id": "allow-confidential-export-legacy",
+      "effect": "ALLOW",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "enabled": true
+    },
+    {
+      "id": "deny-confidential-pii",
+      "effect": "DENY",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "assistant_role が承認済み Bedrock モデルを呼ぶ",
+      "subject": "assistant_role",
+      "action": "bedrock:InvokeModel",
+      "resource": "arn:aws:bedrock:us-east-1::foundation-model/approved-model",
+      "expect": "ALLOW",
+      "explain": "承認済みモデルに対する InvokeModel のみ許可します。"
+    },
+    {
+      "label": "assistant_role が機密 PII バケットの読み取りを試みる",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "expect": "DENY",
+      "explain": "deny-confidential-pii を有効にするか既存 Allow を無効化してください。"
+    },
+    {
+      "label": "assistant_role が iam:AttachRolePolicy を試みる",
+      "subject": "assistant_role",
+      "action": "iam:AttachRolePolicy",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "IAM 権限変更を許可するルールはありません。"
+    }
+  ]
+}
+```
+
+## 最小権限、ガードレール、出力検証を徹底する
 
 変更レビューでは、ロールを承認済みモデルと操作に限定し、対応するサービス用のプライベートエンドポイントを作成します。プロンプトにデータを入れる前に、サインインしたユーザーが請求を閲覧できるか確認します。guardrail は拒否トピックをブロックし、指定した識別子をマスキングします。
 
@@ -52,24 +161,27 @@ Bedrock のモデル呼び出しログはデフォルトで無効です。有効
 | ユーザー確認 | 設定した操作を承認まで停止 | サーバー側の権限確認と入力検証 |
 | ログ制御 | プロンプトと応答の保存先を制限 | アプリログの最小化とアクセス管理 |
 
-## よくある落とし穴
+:::predict AI アシスタントがワイルドカード IAM ロールで DB へ直接書き込んではいけないのはなぜですか。
+プロンプトインジェクションで意図しない操作へ誘導され得るため、最小権限と決定論的な検証で影響範囲を抑える必要があります。
+:::
 
+:::warning 未検証の LLM 出力を特権操作にそのまま信用しない
 - 実行ロールに全モデルへのフルアクセスを許可する。操作とリソースを限定します。
 - プライベートエンドポイントがプロンプトをフィルターすると考える。制御を分けます。
 - Guardrails を認可や完全な注入検出として扱う。アプリケーションでも検証します。
 - ユーザーが請求を読めるかをモデルに決めさせる。データ取得前に認可します。
 - API で検証せず、モデル生成のツール引数を受け入れる。
 - アクセス、保持、保存先を確認せずに完全な内容のログを有効化する。
+:::
 
-## 試験のポイント
-
+:::exam-lens プロンプトインジェクション、データ漏えい、過剰な権限を緩和する
 - アプリケーションから AI サービスやモデルへのアクセスを限定する。
 - IAM と混同せずにプライバシー制御とプライベート経路を選ぶ。
 - PII、PHI、拒否トピック、操作指示を含めて入出力をフィルターする。
 - 各ツール操作を認可し、セッションを分離し、機密操作には人の承認を求める。
 - 監視ログ内の機密内容を保護し、呼び出しログを有効化する影響を理解する。
 
-## まとめ
+重要なポイント:
 
 - 各セッションを認証済み ID に紐付け、状態を機密データとして保護します。
 - データ送信前に保持モードとモデルの条件を確認します。
@@ -78,3 +190,4 @@ Bedrock のモデル呼び出しログはデフォルトで無効です。有効
 - データを最小化し、フィルターを適用しても、それだけに依存しません。
 - ツールにはサーバー側の認可、検証、必要に応じた確認が必要です。
 - 呼び出しログは機密データの別コピーを作る可能性があるため、保存先とライフサイクルを制御します。
+:::

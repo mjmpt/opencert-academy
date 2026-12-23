@@ -42,11 +42,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Rotated database password breaks workers caching old secrets
 A security review of a payments service finds three problems. The database password is in a `config.py` file in the repository. A third-party API key sits in a Lambda environment variable in plain text, and it has not changed in two years. A feature switch that turns on a new checkout flow is a hard-coded `if` statement, so turning it off during an incident needs a full deployment. The ticket asks the team to move secrets out of code, rotate the database password automatically, and make the feature switch changeable without a release. This lesson covers the three AWS services that solve those findings and how a developer reads from them safely.
+:::
 
-## What you need to know
+## Compare Secrets Manager, Parameter Store, and AppConfig
 
 ### What counts as sensitive data
 
@@ -63,7 +63,7 @@ Secrets Manager stores secrets (text or JSON key-value pairs), encrypts them wit
 
 ### Systems Manager Parameter Store
 
-Parameter Store holds configuration values in a hierarchy such as `/payments/prod/db/host`. Parameter types are `String`, `StringList` and `SecureString`. A **SecureString** value is encrypted with a KMS key, and you read it decrypted with `GetParameter --with-decryption`, which needs both `ssm:GetParameter` and `kms:Decrypt` permissions. Parameters come in two tiers: **Standard** (no extra charge, smaller values) and **Advanced** (larger values, parameter policies such as expiration, and a charge per parameter). Parameter Store has no built-in rotation. Teams often store non-secret configuration in Parameter Store and secrets that need rotation in Secrets Manager. CloudFormation templates can reference both with dynamic references (`{{resolve:ssm:...}}` and `{{resolve:secretsmanager:...}}`), which keeps values out of the template text.
+Parameter Store holds configuration values in a hierarchy such as `/payments/prod/db/host`. Parameter types are `String`, `StringList` and `SecureString`. A **SecureString** value is encrypted with a KMS key, and you read it decrypted with `GetParameter --with-decryption`, which needs both `ssm:GetParameter` and `kms:Decrypt` permissions. Parameters come in two tiers: **Standard** (no extra charge, smaller values) and **Advanced** (larger values, parameter policies such as expiration, and a charge per parameter). Parameter Store has no built-in rotation. Teams often store non-secret configuration in Parameter Store and secrets that need rotation in Secrets Manager. CloudFormation templates can reference both with dynamic references (`{{resolve:ssm:<parameter-name>}}` and `{{resolve:secretsmanager:<secret-name>}}`), which keeps values out of the template text.
 
 ### AWS AppConfig
 
@@ -96,7 +96,7 @@ Treat logs as another data store. Remove unnecessary PII and PHI before logging.
 - CloudWatch Logs: audit and mask selected identifiers at ingestion
 - IAM: restrict logs:Unmask to approved responders
 
-## How it works in practice
+## Cache secrets carefully and refresh on authentication failure
 
 The team fixes each finding.
 
@@ -146,24 +146,27 @@ Without the extension, the same idea works with the SDK: call `get_secret_value`
 
 **5. Non-secret settings.** Table names and the partner API base URL go to Parameter Store under `/payments/prod/`, read once at cold start with `get_parameters_by_path`.
 
-## Common pitfalls
+:::predict Which AWS service adds built-in automated secret rotation and cross-account secret management?
+AWS Secrets Manager provides built-in rotation workflows (via Lambda) alongside KMS encryption and resource policies.
+:::
 
+:::warning Avoid placing plain secrets in Lambda environment variables without review
 - **Deleting a leaked secret from the code without rotating it.** It stays in the repository history and in old build artifacts. Rotate first, then clean up.
 - **Fetching the secret on every request.** It adds latency, cost and the risk of throttling. Cache it with the SDK cache or the Lambda extension and refresh on failure.
 - **Granting `secretsmanager:*` on `*`.** Scope the role to the secret ARN and to `GetSecretValue`. Add `kms:Decrypt` only for the key that protects it.
 - **Sharing a secret across accounts with the AWS managed key.** Cross-account access needs a customer managed KMS key.
 - **Reading a SecureString without decryption.** The call returns the ciphertext unless you pass `WithDecryption`, and the role also needs `kms:Decrypt`.
 - **Logging whole events.** Tokens and personal data land in CloudWatch Logs. Mask fields and use data protection policies.
+:::
 
-## Exam focus
-
+:::exam-lens Pick Secrets Manager versus Parameter Store versus AppConfig
 - Choose Secrets Manager when the scenario says rotation, RDS credentials or cross-account secrets; choose Parameter Store for hierarchical configuration and low-cost SecureString values.
 - Choose AppConfig for feature flags and configuration changes without redeployment, with gradual rollout and rollback.
 - Know how a Lambda function reads secrets efficiently (caching, the extension) and which IAM and KMS permissions it needs.
 - Recognize that environment variables suit non-secret settings, and that secrets in code or variables must be moved and rotated.
 - Know how to keep sensitive data out of logs and responses.
 
-## Summary
+Key takeaways:
 
 - Secrets belong in Secrets Manager or Parameter Store SecureString, never in code, templates or plain environment variables.
 - Secrets Manager adds rotation through a Lambda function, staging labels and cross-account sharing with a customer managed key.
@@ -171,3 +174,4 @@ Without the extension, the same idea works with the SDK: call `get_secret_value`
 - AppConfig deploys feature flags and configuration gradually, with validation and alarm-based rollback.
 - Cache secrets at run time and grant only `GetSecretValue` and `kms:Decrypt` on the specific resources.
 - Mask sensitive values in logs, and rotate anything that leaked.
+:::

@@ -1,16 +1,44 @@
 ---
 id: dva3-l-1.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: es
-title: "Patrones de aplicación en AWS: acoplamiento, estado y sincrónico frente a asíncrono"
-summary: "Cómo elegir entre monolito, microservicios, dirigido por eventos, coreografía y orquestación, y por qué los diseños sin estado, poco acoplados y asíncronos resisten mejor los fallos."
+title: 'Patrones de aplicación en AWS: acoplamiento, estado y sincrónico frente a asíncrono'
+summary: Cómo elegir entre monolito, microservicios, dirigido por eventos, coreografía y orquestación, y por qué los diseños sin estado, poco acoplados y asíncronos resisten mejor los fallos.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html
+  title: DVA-C03 exam guide, Domain 1 (AWS)
+  checked: 2026-12-13
+  expect:
+  - tightly coupled
+  - loosely coupled
+  - AI-assisted development tools
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions (AWS Lambda)
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge?
+  checked: 2026-12-13
+  expect:
+  - event bus
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is Step Functions?
+  checked: 2026-12-13
+  expect:
+  - state machine
 ---
 
-## Escenario
-
+:::brief El proceso de compra se bloquea por acoplamiento síncrono
 Una pequeña tienda en línea ejecuta su tienda como una sola aplicación grande en un único servidor. El código de los pedidos, el generador de facturas en PDF y el envío de correos viven en el mismo proceso. En el Black Friday, el generador de PDF se vuelve lento, los hilos de la web esperan por él y los clientes ven errores de tiempo de espera al pagar, aunque el pago ya se había procesado. Su responsable le pide proponer un diseño en el que un paso lento de factura no pueda bloquear un pedido. Para eso necesita el vocabulario del primer dominio del examen para desarrolladores: patrones de arquitectura, estado, acoplamiento y llamadas sincrónicas frente a asíncronas.
+:::
 
-## Lo que necesita saber
+## Elegir acoplamiento, estado y límites síncronos frente a asíncronos
+
 ### Monolito y microservicios
 
 Una aplicación **monolítica** se entrega como una sola unidad. Un solo despliegue contiene todo. Al principio es simple de construir y probar, pero un cambio en una función obliga a volver a desplegar todo, y un componente lento puede dejar sin recursos al resto.
@@ -57,7 +85,7 @@ Cuando varios servicios participan en un mismo proceso de negocio, existen dos e
 | Coreografía | Pocos servicios, reacciones simples | Flujo oculto, difícil de seguir |
 | Orquestación | Proceso de varios pasos con errores y compensación | Definición central que mantener |
 
-## Cómo funciona en la práctica
+## Desacoplar tareas lentas sin perder visibilidad de las solicitudes
 
 Volvamos a la tienda. El objetivo: el pedido debe guardarse y confirmarse rápido, y la factura debe generarse después sin bloquear nada.
 
@@ -101,24 +129,27 @@ Ahora el pico del Black Friday no es un problema: la cola crece, los consumidore
 
 Si el proceso crece con más pasos (reservar stock, cobrar la tarjeta, enviar la factura, y deshacer los pasos anteriores cuando uno falla), un orquestador como Step Functions encaja mejor que una cadena de eventos, porque la ruta de fallo ("reembolsar y liberar el stock") queda escrita en una sola máquina de estados.
 
-## Errores comunes
+:::predict Una API de pagos espera a generar el PDF de la factura antes de responder al navegador. ¿Qué mejora la respuesta sin perder trabajos?
+Encole la solicitud de factura de forma asíncrona (por ejemplo con SQS) y devuelva de inmediato una referencia de pedido aceptado.
+:::
 
+:::warning Evitar encadenar llamadas síncronas entre servicios inestables
 - **Guardar el estado de sesión en la instancia.** Un usuario inicia sesión en un servidor, la siguiente solicitud llega a otro y la sesión se pierde. Guarde las sesiones en ElastiCache o DynamoDB, o use tokens firmados que lleve el cliente.
 - **Llamar a todas las dependencias de forma sincrónica.** Un servicio aguas abajo lento ocupa todos sus hilos o toda la concurrencia de Lambda. Use una cola o un evento para todo lo que el usuario no necesita de inmediato.
 - **Suponer entrega exactamente una vez.** Las colas y los buses de eventos pueden entregar un mensaje más de una vez. Los consumidores deben ser idempotentes, es decir, procesar el mismo mensaje dos veces debe tener el mismo efecto que procesarlo una sola vez.
 - **Coreografía sin observabilidad.** Con muchos servicios reaccionando a los eventos de los demás, nadie ve el flujo completo. Añada trazado e identificadores de correlación, o pase el proceso a un orquestador.
 - **Tratar `/tmp` o las variables globales de Lambda como duraderas.** Pueden sobrevivir entre invocaciones en un entorno ya activo, pero no hay garantía. Nunca dependa de ellas para la corrección.
 - **Mezclar los dos términos.** El acoplamiento débil trata de las dependencias entre componentes. Lo asíncrono trata de la espera. Una llamada sincrónica a través de una API puede seguir estando débilmente acoplada, y una llamada asíncrona a un punto de conexión fijo en el código puede seguir estando fuertemente acoplada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir integración síncrona o asíncrona según los requisitos
 - Elija el patrón que elimina el problema de fallo o de escalado en un escenario corto: una cola entre productor y consumidor, o una orquestación para flujos de varios pasos con compensación.
 - Reconoce el diseño sin estado e indica dónde debe vivir el estado compartido al escalar horizontalmente.
 - Distinga el fanout (SNS, reglas de EventBridge) de las colas punto a punto (SQS).
 - Decida entre invocación sincrónica y asíncrona según si quien llama necesita el resultado.
 - Sabe que Step Functions orquesta y EventBridge enruta eventos, y que los diseños asíncronos necesitan consumidores idempotentes.
 
-## Resumen
+Puntos clave:
 
 - Los monolitos son simples; los microservicios escalan y se despliegan de forma independiente, pero añaden modos de fallo de red.
 - Los componentes sin estado no guardan nada entre solicitudes, así que cualquier copia puede atender cualquier solicitud.
@@ -126,3 +157,4 @@ Si el proceso crece con más pasos (reservar stock, cobrar la tarjeta, enviar la
 - Las llamadas sincrónicas esperan la respuesta; las asíncronas entregan el trabajo y continúan.
 - La coreografía reacciona a eventos; la orquestación (Step Functions) controla un flujo de trabajo visible.
 - Asume entrega al menos una vez y escribe consumidores idempotentes.
+:::

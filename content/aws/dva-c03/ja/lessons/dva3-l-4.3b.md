@@ -1,16 +1,49 @@
 ---
 id: dva3-l-4.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
+- dva3-1.2
 lang: ja
-title: "Lambdaのパフォーマンス: コールドスタート、同時実行数、VPCアクセス"
-summary: "実行環境のライフサイクル、コールドスタートとその低減方法、予約済み同時実行数とプロビジョニング済み同時実行数、メモリのチューニング、プライベートなVPCリソースへの接続について説明します。"
+title: 'Lambdaのパフォーマンス: コールドスタート、同時実行数、VPCアクセス'
+summary: 実行環境のライフサイクル、コールドスタートとその低減方法、予約済み同時実行数とプロビジョニング済み同時実行数、メモリのチューニング、プライベートなVPCリソースへの接続について説明します。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: Understanding the Lambda execution environment lifecycle
+  checked: 2026-12-13
+  expect:
+  - init
+  - cold start
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: 2026-12-13
+  expect:
+  - reserved concurrency
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency and provisioned concurrency
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
+  title: Giving Lambda functions access to resources in an Amazon VPC
+  checked: 2026-12-13
+  expect:
+  - subnets
+  - security groups
+- url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  title: Best practices for working with Lambda functions
+  checked: 2026-12-13
+  expect:
+  - handler
 ---
 
-## シナリオ
-
+:::brief VPC 接続 Lambda がコールドスタートと下流接続枯渇に直面
 チェックアウトAPIはLambdaで動いています。09:00に最初の顧客が4秒の応答時間を経験しますが、その後はすべて高速になります。フラッシュセールの最中には関数が同時実行数の上限に達し、同じアカウント内の他の関数がスロットリングされ始めます。さらに、プライベートなRDSデータベースを読み取る関数は、誰かがVPCに接続した後で公開の決済APIに到達できなくなります。これらは3つの異なるLambdaの動作であり、それぞれに文書化された設定項目があります。
+:::
 
-## 押さえておくべきこと
+## コールドスタート、プロビジョンド同時実行、VPC 接続を扱う
 
 ### 実行環境のライフサイクル
 
@@ -60,7 +93,55 @@ VPCに接続された関数はデフォルトのインターネットアクセ�
 
 **ウォーム再利用を前提にすること。** 速度のためにキャッシュし、正しさのためには決してキャッシュに頼らないでください。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "Lambda のコールドスタートと VPC タイムアウトを診断する",
+  "prompt": "VPC 内の Lambda が Secrets Manager 呼び出しでタイムアウトし、朝のピークに Init Duration が急増します。修正策を選んでください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "関数は NAT ゲートウェイも VPC エンドポイントもないプライベートサブネットにあります。タイムアウトの原因は何ですか。",
+      "choices": [
+        {
+          "label": "Secrets Manager への経路がないため、インターフェース VPC エンドポイントまたは NAT を追加する",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "VPC 内から Secrets Manager への接続性が回復しました",
+          "explain": "プライベートサブネットは NAT か VPC エンドポイントなしでは公開 AWS エンドポイントへ到達できません。"
+        },
+        {
+          "label": "Lambda の予約済み同時実行数を 500 に増やす",
+          "verdict": "avoid",
+          "outcome": "500 件すべてが経路不足でタイムアウトし続けます",
+          "explain": "同時実行上限を変えても VPC ルーティング不足は解消しません。"
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "接続は回復しましたが、朝の急増時に数秒の Init Duration が出ています。コールドスタートへの直接対策はどれですか。",
+      "choices": [
+        {
+          "label": "ピーク時間帯にプロビジョンド同時実行を有効化し、SDK 初期化をハンドラー外へ移す",
+          "verdict": "best",
+          "outcome": "事前初期化された環境が急増トラフィックを処理しました",
+          "explain": "プロビジョンド同時実行が環境を事前起動しコールド初期化を省きます。"
+        },
+        {
+          "label": "起動コスト節約のためメモリを 128 MB に下げる",
+          "verdict": "avoid",
+          "outcome": "CPU 低下で初期化がさらに遅くなりました",
+          "explain": "メモリ削減は初期化時の CPU 割り当ても減らします。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 接続を再利用し NAT または VPC エンドポイントの到達性を確認する
 
 09:00の遅延を調べます。CloudWatch Logsでは、コールドスタートはREPORT行の`Init Duration`に表れます。
 
@@ -112,27 +193,31 @@ aws lambda update-function-configuration --function-name orders-db \
 
 フラッシュセールへの対策は次のとおりです。Service Quotasでリクエストしてアカウントのクォータを引き上げ、チェックアウトのエイリアスにプロビジョニング済み同時実行数を設定し、バッチ関数に予約済み同時実行数を設定してチェックアウトの枠が奪われないようにします。
 
-## よくある落とし穴
+:::predict 予約済み同時実行（reserved concurrency）は AWS Lambda のコールドスタートを解消しますか。
+いいえ。予約済み同時実行は最大同時実行数を確保・制限するだけで、事前初期化を行うのはプロビジョンド同時実行です。
+:::
 
+:::warning プライベートリソースが不要なのに Lambda を VPC へ接続しない
 - **ハンドラーの中でクライアントを作成すること。** 呼び出しのたびに初期化の時間がかかり、接続を使い尽くすおそれがあります。
 - **`$LATEST`にプロビジョニング済み同時実行数を設定すること。** サポートされていません。バージョンまたはエイリアスを使ってください。
 - **予約済み同時実行数を保証だけだと考えること。** これは厳しい上限でもあります。低すぎる値を設定すると、自分の関数がスロットリングされます。
 - **関数をVPCに接続してインターネットへのアクセスを失うこと。** NATゲートウェイかVPCエンドポイントを追加してください。関数のインターフェイスにはパブリックIPがないため、パブリックサブネットがあっても解決しません。
 - **タイムアウトだけを調整すること。** メモリはCPUを制御します。複数のメモリサイズで測定してください。
 - **プロキシなしで、呼び出しごとに新しいデータベース接続を開くこと。** 同時実行数によって接続数が掛け算で増えます。RDS Proxyを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 予約済み同時実行とプロビジョンド同時実行を区別する
 - InitとInvoke、コールドスタートを説明し、初期化コードをどこに置くかを判断できるようにします。
 - 症状から、予約済み同時実行数とプロビジョニング済み同時実行数のどちらを選ぶかを決められるようにします。枠の不足や保護が問題なのか、コールドスタートのレイテンシが問題なのかを見分けます。
 - スロットリング(`429`)を、クォータ、予約済み同時実行数、または前段のキューによって解決できるようにします。
 - Lambda関数にプライベートネットワークへのアクセスを与え、NATまたはVPCエンドポイントで送信アクセスを復旧させます。
 - 測定によってメモリをチューニングし、接続数の圧迫にはRDS Proxyを使います。
 
-## まとめ
+重要なポイント:
 
 - 初期化コードは実行環境ごとに1回だけ実行されます。クライアントの作成と設定の読み込みはハンドラーの外側で行ってください。
 - 同時実行数は、並列に動いている実行環境の数です。アカウントの枠は共有され、既定のクォータは1,000です。
 - 予約済み同時実行数は保証と上限を兼ねます。プロビジョニング済み同時実行数はコールドスタートをなくしますが、費用がかかります。
 - VPCへの接続はプライベートリソースが必要な場合に限り、送信呼び出しのためのNATまたはエンドポイントを計画してください。
 - メモリを増やすとCPUも増えます。測定してチューニングしてください。
+:::

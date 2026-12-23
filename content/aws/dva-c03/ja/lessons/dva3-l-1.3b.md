@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: ja
-title: "DynamoDBのインデックス、QueryとScanの違い、読み取りの整合性"
-summary: "グローバルセカンダリインデックスとローカルセカンダリインデックス、プロジェクション、QueryとScanの動作、ページネーションとフィルター、強い整合性と結果整合性の読み取りについて説明します。"
+title: DynamoDBのインデックス、QueryとScanの違い、読み取りの整合性
+summary: グローバルセカンダリインデックスとローカルセカンダリインデックス、プロジェクション、QueryとScanの動作、ページネーションとフィルター、強い整合性と結果整合性の読み取りについて説明します。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
+  title: Global secondary indexes
+  checked: 2026-12-13
+  expect:
+  - global secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
+  title: Local secondary indexes
+  checked: 2026-12-13
+  expect:
+  - local secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html
+  title: Querying tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - query
+  - key condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+  title: Scanning tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - scan
+  - filter
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+  title: DynamoDB read consistency
+  checked: 2026-12-13
+  expect:
+  - strongly consistent
+  - eventually consistent
 ---
 
-## シナリオ
-
+:::brief 管理画面の遅い検索が高コストな DynamoDB Scan に依存している
 前の章の注文テーブルは、`customerId`と`orderKey`をキーにしています。ここで倉庫チームは「`OPEN`ステータスのすべての注文を古い順に」を求めており、カスタマーサービスは「その顧客の注文を合計金額順に」を求めています。ある開発者は、フィルター付きの夜間`Scan`を提案しました。テーブルには8,000万件のアイテムがあるため、そのスキャンはすべてを読み、非常に高くつき、遅くなります。この章では、セカンダリインデックスと`Query`を使い、フィルターではスキャンが安くならない理由を説明します。また、ユーザーが住所を更新した直後にしばらく古い住所が表示されるというバグ報告も扱います。
+:::
 
-## 押さえておくべきこと
+## LSI、GSI、Query と Scan、読み込み整合性を比較する
 
 ### QueryとScan
 
@@ -68,7 +100,7 @@ DynamoDBは、データを複数のアベイラビリティゾーンに格納し
 
 **リクエストの処理経路で`Scan`を使うこと。** スケールしません。インデックスを追加してください。
 
-## 実際の仕組み
+## 強い整合性と結果整合性の読み込みを適切に使い分ける
 
 未処理の注文のためにスパースなGSIを追加します。`openSince`を持つのは未処理の注文だけです。
 
@@ -130,27 +162,31 @@ t.scan(FilterExpression="#s = :o",
 
 これはテーブル全体を読みます(1ページ最大1MBで、多くのページに分かれます)。返されるのは未処理の注文だけでも、読んだすべてのアイテムに対して容量が課金されます。
 
-## よくある落とし穴
+:::predict DynamoDB の Global Secondary Index (GSI) へのクエリで強い整合性の読み込みを指定できますか。
+いいえ。ベーステーブルからの更新が非同期に複製されるため、GSI は結果整合性の読み込みのみサポートします。
+:::
 
+:::warning レイテンシに厳しい経路へ Scan を入れない
 - **キーで絞る代わりにフィルターを使うこと。** フィルター式は消費される容量を減らしません。
 - **`LastEvaluatedKey`を無視すること。** 最初の1MBを受け取って、それが全部だと思い込みます。
 - **GSIに強い整合性を期待すること。** GSIでは利用できません。ベーステーブルを読むか、古いデータを許容してください。
 - **GSIの容量が不足していること。** GSIのスロットリングは、ベーステーブルへの書き込みを遅くします。オンデマンドモードを使うか、適切にプロビジョニングしてください。
 - **後からLSIを追加する計画を立てること。** LSIはテーブル作成時に存在していなければなりません。
 - **どこでも`ALL`をプロジェクションすること。** ストレージと書き込みのコストが何倍にもなります。クエリが必要とする属性だけをプロジェクションしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens GSI が結果整合性のみとなる条件を見抜く
 - 要件(新しいパーティションキー、同じパーティションキー、強い整合性、後から作成するか)から、GSIかLSIかを選べるようにします。
 - `Query`と`Scan`を区別し、フィルターが実際に節約するものを説明し、`LastEvaluatedKey`でページ送りできるようにします。
 - 最小のコストでクエリを満たすプロジェクションの種類を選べるようにします。
 - 結果整合性と強い整合性の読み取りを選び、容量への影響を答えられるようにします。
 - スパースインデックスと、GSIが書き込みに与える逆方向の圧力(バックプレッシャー)を見分けられるようにします。
 
-## まとめ
+重要なポイント:
 
 - `Query`はパーティションキーを使います。`Scan`はすべてを読みます。フィルターは読んだ後に適用されます。
 - 1回の呼び出しで返されるのは1ページあたり最大1MBです。`LastEvaluatedKey`を使って続きを取得します。
 - GSIは、異なるキーを持ち、いつでも作成でき、最大20個で、結果整合性のみ、独自の容量を持ちます。
 - LSIは、同じパーティションキーと異なるソートキーを持ち、作成時にのみ作れ、最大5個で、強い読み取りを使えます。
 - 結果整合性の読み取りのコストは、強い整合性の読み取りの半分です。
+:::

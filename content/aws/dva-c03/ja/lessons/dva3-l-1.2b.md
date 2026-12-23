@@ -1,16 +1,47 @@
 ---
 id: dva3-l-1.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: ja
-title: "Lambda の呼び出しタイプ、再試行、送信先、デッドレターキュー"
-summary: "同期、非同期、ポーリングによる呼び出しと、それぞれのエラー処理、そして送信先とデッドレターキューが失敗したイベントを保持する仕組みを説明します。"
+title: Lambda の呼び出しタイプ、再試行、送信先、デッドレターキュー
+summary: 同期、非同期、ポーリングによる呼び出しと、それぞれのエラー処理、そして送信先とデッドレターキューが失敗したイベントを保持する仕組みを説明します。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
+  title: Handling errors for an asynchronous Lambda invocation
+  checked: 2026-12-13
+  expect:
+  - 6 hours
+  - retries
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html
+  title: Capturing records of Lambda asynchronous invocations
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html
+  title: Configuring asynchronous invocation
+  checked: 2026-12-13
+  expect:
+  - destination
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - reportbatchitemfailures
 ---
 
-## シナリオ
-
+:::brief 非同期 Lambda ジョブが再試行上限後にイベントを落とした
 サポートポータルは、添付ファイルを S3 にアップロードします。S3 のイベントが Lambda 関数を呼び出し、関数は各ファイルをスキャンして、判定結果を DynamoDB に書き込みます。先週の火曜日、スキャンサービスが 2 時間停止しました。一部のファイルはスキャンされないままになり、顧客から苦情が来るまで誰も気づきませんでした。何も黙って消えないように、関数をどのように呼び出すか、Lambda がどのように再試行するか、失敗したイベントがどこに行き着くかを決める必要があります。
+:::
 
-## 押さえておくべきこと
+## 同期、非同期、イベントソースマッピングの呼び出しを比較する
 
 ### Lambda がコードを実行する 3 つの方法
 
@@ -64,7 +95,64 @@ SDK の `Invoke` 呼び出しは `InvocationType` を取ります。`RequestResp
 
 **送信先への権限が欠けていること。** そうすると、失敗は消え、エラーのメトリクスしか見えなくなります。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "dva3-l-1-2b-lambda-async-flow",
+  "mode": "flow",
+  "platform": "AWS Lambda",
+  "title": "非同期 Lambda 呼び出し、再試行、Destinations",
+  "caption": "AWS Lambda は非同期イベントを内部キューに保持し、失敗転送前に最大 2 回再試行します。",
+  "trademark": "AWS 公式ドキュメントに基づく説明図です。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "nodes": [
+    {
+      "id": "caller",
+      "label": "Invoker",
+      "sub": "非同期 Event 呼び出し"
+    },
+    {
+      "id": "queue",
+      "label": "Internal Queue",
+      "sub": "Lambda 管理"
+    },
+    {
+      "id": "fn",
+      "label": "Lambda Function",
+      "sub": "最大2回再試行"
+    },
+    {
+      "id": "dest",
+      "label": "Destination / DLQ",
+      "sub": "OnFailure / OnSuccess"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 呼び出し元がイベント送信",
+      "note": "内部キュー格納後に Lambda が 202 Accepted を返します。",
+      "activeNodes": [
+        "caller",
+        "queue"
+      ]
+    },
+    {
+      "label": "2. 関数実行と再試行",
+      "note": "エラー時は待機を挟んで最大 2 回追加で再試行します。",
+      "activeNodes": [
+        "fn"
+      ]
+    },
+    {
+      "label": "3. 最終結果を転送",
+      "note": "上限超過の失敗は調査・再処理のため OnFailure Destination または DLQ へ送られます。",
+      "activeNodes": [
+        "dest"
+      ]
+    }
+  ]
+}
+```
+
+## 非同期失敗を Destinations または DLQ へルーティングする
 
 スキャナー関数を、失敗を保持するように構成します。AWS CLI v2 を使います。
 
@@ -114,27 +202,31 @@ result = json.loads(resp["Payload"].read())
 
 関数内で処理されない例外が起きても、`Invoke` API 自体は HTTP ステータス `200` を返し、`FunctionError` が設定されることに注意してください。ステータスコードだけを確認する呼び出し側は、これを見逃します。
 
-## よくある落とし穴
+:::predict 非同期呼び出しで単純な DLQ に対する Lambda Destinations の利点は何ですか。
+成功・失敗の両方をより詳細なメタデータ付きで SQS、SNS、Lambda、EventBridge などへ転送できます。
+:::
 
+:::warning 非同期の fire-and-forget 呼び出しで失敗を放置しない
 - **Lambda が同期のエラーを再試行すると思い込むこと。** 再試行しません。API Gateway は単に `502` または `500` を返します。
 - **非同期の関数に失敗時の送信先がないこと。** 再試行の後、イベントは失われます。送信先か DLQ を追加し、それにアラームを設定してください。
 - **SQS ソースの Lambda 関数に DLQ を設定すること。** その設定は非同期呼び出しに適用されます。SQS では、**キュー**の再配信ポリシーを設定してください。
 - **SQS のバッチで 1 つの不正なメッセージのために例外を投げること。** すべてのメッセージが再試行され、副作用が繰り返されます。部分的なバッチ応答を使ってください。
 - **冪等でないこと。** 再試行、重複、再生によって、二重に請求されたり、二重にメールが送られたりします。
 - **可視性タイムアウトが関数のタイムアウトより短いこと。** 1 回目の呼び出しがまだ実行中に、メッセージが 2 回目の呼び出しに渡されることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 再試行回数、backoff、Destination と DLQ の違いを確認する
 - イベントソースを同期、非同期、ポーリング型に分類し、誰が何回再試行するかを説明できるようにしてください。
 - 失敗した非同期イベントを捕捉するために、（呼び出しレコード付きの）送信先か DLQ を選び、必要な IAM 権限を理解してください。
 - 「バッチ全体が再処理される」という症状は部分的なバッチ応答で、「毒メッセージがシャードをブロックする」という症状はストリームの制御で修正できるようにしてください。
 - 重複に耐えるために、冪等な設計を選べるようにしてください。
 - `Invoke` の種類を理解してください。`RequestResponse`、`Event`、`DryRun` です。
 
-## まとめ
+重要なポイント:
 
 - 同期の呼び出し側はエラーと再試行を処理します。Lambda は非同期イベントを再試行し（既定では 2 回、最大 6 時間）、送信先か DLQ を構成した場合にだけ失敗を保持します。
 - 送信先は完全な呼び出しレコードを運び、成功と失敗の両方に対応します。
 - SQS、Kinesis、DynamoDB Streams は Lambda がポーリングします。1 つの不正なレコードでバッチ全体を繰り返さないように、部分的なバッチ応答を使ってください。
 - 各キューは自分の DLQ を持ちます。それにアラームを設定してください。
 - 冪等なハンドラーを書いてください。
+:::

@@ -1,16 +1,54 @@
 ---
 id: dva3-l-1.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: ko
-title: "AWS Lambda 함수 구성하기"
-summary: "핸들러, 런타임, 메모리, 시간 제한, 환경 변수, 레이어, 버전과 별칭, 확장, 실행 역할을 문서화된 한도와 함께 설명합니다."
+title: AWS Lambda 함수 구성하기
+summary: 핸들러, 런타임, 메모리, 시간 제한, 환경 변수, 레이어, 버전과 별칭, 확장, 실행 역할을 문서화된 한도와 함께 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html
+  title: Configuring Lambda function options
+  checked: 2026-12-13
+  expect:
+  - memory
+  - timeout
+- url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  title: Lambda quotas
+  checked: 2026-12-13
+  expect:
+  - 10,240
+  - environment variables
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  title: Using Lambda environment variables
+  checked: 2026-12-13
+  expect:
+  - environment variables
+  - encryption
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+  title: Managing Lambda dependencies with layers
+  checked: 2026-12-13
+  expect:
+  - layers
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+  title: Lambda function aliases
+  checked: 2026-12-13
+  expect:
+  - alias
+  - weighted
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html
+  title: Defining Lambda function permissions with an execution role
+  checked: 2026-12-13
+  expect:
+  - execution role
 ---
 
-## 시나리오
-
+:::brief 핸들러 및 타임아웃 불일치로 Lambda 배포가 실패했습니다
 개발자가 새 이미지 크기 조정 함수를 배포합니다. 3 MB 테스트 사진에서는 잘 동작하지만, 40 MB 사진에서는 시간 초과가 나고, 연결 문자열이 하드코딩되어 스테이징에서 잘못된 데이터베이스를 읽으며, 결과를 S3에 쓸 때는 "access denied"로 실패합니다. 코드 리뷰에서 Lambda 함수가 가진 설정을 하나씩 살펴보고, 각 증상을 어느 설정이 해결하는지 확인합니다.
+:::
 
-## 알아야 할 핵심 내용
+## 핸들러, 런타임, 메모리, 타임아웃, 환경 변수 구성하기
 
 ### 함수의 구성 요소
 
@@ -51,7 +89,47 @@ AWS Lambda 함수는 여러분의 코드와 그 구성으로 이루어집니다.
 
 **잘못된 런타임이나 아키텍처용으로 만든 레이어.** x86_64용으로 컴파일된 네이티브 라이브러리는 arm64에서 실패합니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-1-2-lambda-sam-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "template.yaml",
+  "title": "AWS SAM에서 AWS Lambda 함수 구성",
+  "prompt": "OrderFunction에 Handler: app.lambda_handler, MemorySize: 512, Timeout: 30을 설정하도록 template.yaml을 수정하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\nResources:\n  OrderFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      CodeUri: src/\n      Runtime: python3.12\n      Handler: TODO\n      MemorySize: TODO\n      Timeout: TODO\n",
+  "hint": "세 TODO를 Handler: app.lambda_handler, MemorySize: 512, Timeout: 30으로 교체하십시오.",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "모든 TODO 자리 표시자를 필요한 SAM 속성 값으로 교체하십시오."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Handler를 app.lambda_handler로 설정",
+      "mustMatch": "^ {6}Handler: +(?:app\\.lambda_handler|\"app\\.lambda_handler\"|\\x27app\\.lambda_handler\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "핸들러가 Python 모듈 및 진입 함수와 일치합니다.",
+      "failMsg": "Handler: app.lambda_handler를 설정하십시오."
+    },
+    {
+      "name": "메모리 512 MB 할당",
+      "mustMatch": "^ {6}MemorySize: +512(?: +#.*)? *\\r?$",
+      "okMsg": "CPU와 비용 균형을 맞춘 512 MB로 설정되었습니다.",
+      "failMsg": "MemorySize: 512를 설정하십시오."
+    },
+    {
+      "name": "Timeout을 30초로 설정",
+      "mustMatch": "^ {6}Timeout: +30(?: +#.*)? *\\r?$",
+      "okMsg": "Timeout이 30초로 구성되었습니다.",
+      "failMsg": "Timeout: 30을 설정하십시오."
+    }
+  ]
+}
+```
+
+## 재사용 가능한 SDK 클라이언트를 핸들러 외부에서 초기화하기
 
 시나리오의 세 가지 증상을 고칩니다.
 
@@ -123,27 +201,31 @@ def handler(event, context):
 | zip 패키지 | 압축 50 MB, 압축 해제 250 MB | 그 이상은 이미지나 S3를 사용함 |
 | 컨테이너 이미지 | 최대 10 GB | ECR에 푸시됨 |
 
-## 흔한 실수
+:::predict AWS Lambda에서 메모리를 늘릴 때 비례하여 함께 확장되는 리소스는 무엇입니까?
+할당되는 CPU 성능이 메모리에 비례해 증가하며, 연산 집약적 함수의 실행 시간을 단축할 수 있습니다.
+:::
 
+:::warning 임시 /tmp 파일 시스템에 영구 상태 저장하지 않기
 - **실행 역할과 리소스 정책을 혼동하는 것.** 함수가 S3를 호출할 때 "Access denied"가 나면 실행 역할 문제입니다. S3나 API Gateway가 함수를 호출할 때 "Access denied"가 나면 리소스 정책 문제입니다.
 - **비밀을 평문 환경 변수에 넣는 것.** 구성에 접근할 수 있는 누구나 읽을 수 있습니다. 비밀 저장소를 사용해야 합니다.
 - **시간 제한만 설정하는 것.** CPU에 묶인 함수는 메모리가 낮으면 계속 느립니다. 메모리를 올리면 속도가 빨라지고, 더 짧게 실행되므로 비용이 줄어들 수도 있습니다.
 - **트리거를 `$LATEST`에 연결하는 것.** 그 값은 여러분 모르게 바뀝니다. 게시된 버전이나 별칭을 사용해야 합니다.
 - **핸들러 안에서 SDK 클라이언트를 만드는 것.** 호출할 때마다 설정 비용을 지불하게 됩니다. 전역 범위에서 만들어야 합니다.
 - **`/tmp`를 저장소로 취급하는 것.** 실행 환경과 함께 사라집니다. 영구 데이터에는 S3, EFS 또는 DynamoDB를 사용해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 메모리 크기 조정과 CPU 할당 및 한계 연결하기
 - 증상에 맞는 설정을 고릅니다. CPU에 묶인 느림에는 메모리, 긴 작업에는 시간 제한, 가져오기 오류에는 핸들러, 외부 호출 권한에는 실행 역할입니다.
 - 구성에는 환경 변수를 쓰고, 크기 한도와 KMS 옵션을 알아 두며, 자격 증명에는 비밀 저장소를 사용합니다.
 - 릴리스와 롤백에는 가중치 라우팅이 있는 버전과 별칭을 사용합니다.
 - 패키지 선택지인 zip, 레이어, 컨테이너 이미지와 그 사이를 가르는 한도를 알고 있어야 합니다.
 - 각 Lambda 설정의 한도는 할당량 페이지에서 온다는 점과, CPU는 메모리에 비례해 확장된다는 점을 이해해야 합니다.
 
-## 요약
+핵심 요약:
 
 - 함수는 코드에 런타임, 핸들러, 아키텍처, 메모리, 시간 제한, 역할, 스토리지, 환경 변수를 더한 것입니다.
 - 메모리가 CPU를 결정합니다. 시간 제한에는 상한이 있습니다. 환경 변수는 합계 4 KB이며, 고객 관리형 KMS 키를 쓸 수 있습니다.
 - 레이어는 의존성을 공유하며, 함수당 최대 5개까지 `/opt`에 마운트됩니다.
 - 버전은 변경할 수 없습니다. 별칭은 버전을 가리키며, 가중치로 트래픽을 나눌 수 있습니다.
 - 실행 역할은 함수가 할 수 있는 일을 정의하고, 리소스 기반 정책은 누가 함수를 호출할 수 있는지를 정의합니다.
+:::

@@ -1,16 +1,52 @@
 ---
 id: dva3-l-2.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: ja
-title: "Amazon Cognito: ユーザープール、アイデンティティプール、トークン"
-summary: "ユーザープールによるサインアップとサインイン、JWT の ID トークン、アクセストークン、リフレッシュトークン、外部 ID プロバイダーとのフェデレーション、そして ID を AWS の認証情報に交換する方法を説明します。"
+title: 'Amazon Cognito: ユーザープール、アイデンティティプール、トークン'
+summary: ユーザープールによるサインアップとサインイン、JWT の ID トークン、アクセストークン、リフレッシュトークン、外部 ID プロバイダーとのフェデレーション、そして ID を AWS の認証情報に交換する方法を説明します。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
+  title: What is Amazon Cognito?
+  checked: 2026-12-13
+  expect:
+  - user pools
+  - identity pools
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html
+  title: Understanding user pool JSON web tokens (JWTs)
+  checked: 2026-12-13
+  expect:
+  - id token
+  - access token
+  - refresh token
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html
+  title: Amazon Cognito identity pools
+  checked: 2026-12-13
+  expect:
+  - identity pools
+- url: https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html
+  title: Role-based access control (Amazon Cognito)
+  checked: 2026-12-13
+  expect:
+  - role
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html
+  title: Controlling access to HTTP APIs with JWT authorizers
+  checked: 2026-12-13
+  expect:
+  - jwt
 ---
 
-## シナリオ
-
+:::brief モバイルアプリがサインインと一時的な AWS 認証情報を必要としている
 スタートアップがモバイルアプリと Web ダッシュボードを開発しています。ユーザーはメールアドレスでサインアップし、必要に応じて Google でサインインします。そのあと、API Gateway の背後にある API を呼び出します。一部のユーザーは、自分専用のフォルダーに写真を直接 S3 へアップロードします。チームは、パスワードのデータベースを運用したくなく、パスワードのリセットメールを手作業で送りたくなく、AWS のキーをアプリに含めたくもありません。Amazon Cognito はこの 3 つすべてを解決しますが、その 2 つの要素である **ユーザープール** と **アイデンティティプール** は混同されがちです。
+:::
 
-## 押さえておくべきこと
+## Amazon Cognito のユーザープールと ID プールを区別する
 
 ### 1 つの名前の下にある 2 つの異なるサービス
 
@@ -43,6 +79,7 @@ JWT は 3 つの base64url の部分で構成されます。ヘッダー、ペ�
 
 - **REST API**: メソッドに **Cognito ユーザープールオーソライザー** を追加します。API Gateway がトークンを検証し、リクエストコンテキストでクレームをバックエンドに渡します（`event.requestContext.authorizer.claims`）。
 - **HTTP API**: 発行者 URL と対象者を指す **JWT オーソライザー** を追加します。Cognito と、任意の OIDC プロバイダーで動作します。
+- REST API でも JWT オーソライザーで、設定した OIDC プロバイダーのトークンを検証できます。発行者と許可する対象者を設定し、メソッドに OAuth スコープを必須とします。有効期限切れのトークンには 401、有効なトークンに必須スコープがなければ 403 が返ります。
 - **きめ細かなスコープ**: メソッドが特定の OAuth スコープを要求できます。
 - **Lambda オーソライザー** は、独自のロジックを実装しなければならないときの代替手段です（次のレッスンで扱います）。
 
@@ -66,7 +103,7 @@ JWT は 3 つの base64url の部分で構成されます。ヘッダー、ペ�
 
 - **リフレッシュトークンを安全でない方法で保存すること。** パスワードと同じくらい価値があります。プラットフォームの安全なストレージを使ってください。
 
-## 実際の仕組み
+## バックエンド API で JWT クレームとスコープを検証する
 
 AWS CLI v2 を使って、プールとアプリクライアントを作成します。
 
@@ -113,27 +150,31 @@ def handler(event, context):
 
 アクセストークンの期限が切れたら、クライアントは `AuthFlow="REFRESH_TOKEN_AUTH"` を指定してリフレッシュトークンを使い、新しいトークンを取得します。S3 への直接アップロードでは、アプリが ID トークンをアイデンティティプールに送り（`GetId` のあとに `GetCredentialsForIdentity`）、上で説明したユーザーごとのロールによってスコープされた、短期間有効な AWS 認証情報を取得します。
 
-## よくある落とし穴
+:::predict ユーザー認証して API Gateway を呼び、さらに一時 IAM 認証情報で S3 へ直接アップロードするには Cognito の何が必要ですか。
+認証と JWT 発行にユーザープール、JWT を一時 AWS IAM 認証情報へ交換するために ID プールを使います。
+:::
 
+:::warning 認証トークンと一時 AWS IAM 認証情報を混同しない
 - **2 つのプールを混同すること。** API 用の JWT が必要なら、ユーザープールが必要です。クライアントで AWS 認証情報が必要なら、アイデンティティプールが必要です。
 - **アクセストークンを期待するリソースサーバーに ID トークンを送ること**（またはその逆）。`token_use` を確認してください。
 - **トークンを検証せずに信頼すること。** 必ず署名、有効期限、発行者、対象者を検証するか、API Gateway に検証させてください。
 - **モバイルアプリやブラウザアプリにクライアントシークレットを入れること。** 誰でも取り出せます。PKCE を使うパブリッククライアントにしてください。
 - **広すぎる認証済みロール。** すべてのユーザーのデータに対して `s3:*` を許可する 1 つのポリシー。アイデンティティ変数を使って範囲を絞ってください。
 - **ゲストアクセスを既定で有効にすること。** 必要な場合にだけ未認証の ID を許可し、そのロールには、ほとんど何も許可しないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens フローごとにユーザープール、ID プール、または両方を選ぶ
 - ユーザープール（認証、JWT）とアイデンティティプール（AWS 認証情報）を区別し、両者がどう組み合わさるかを説明できるようにしてください。
 - 3 つのトークンの名前と、それぞれの用途を答えられるようにしてください。API がどのトークンを検証するかも知っておいてください。
 - API Gateway の Cognito オーソライザー（REST）または JWT オーソライザー（HTTP）を使って API を保護してください。
 - ソーシャルプロバイダー、SAML、OIDC のプロバイダーをユーザープールにフェデレーションしてください。
 - ポリシー変数を使って、アイデンティティプールのロールをユーザーごとに範囲を絞ってください。
 
-## まとめ
+重要なポイント:
 
 - ユーザープールはユーザーを認証し、ID、アクセス、リフレッシュの JWT を発行します。
 - アイデンティティプールは、ID を IAM ロールで管理される一時的な AWS 認証情報に交換します。
 - API Gateway は Cognito やその他の JWT を検証できるため、コードは検証済みのクレームを受け取れます。
 - パブリッククライアントは PKCE を使い、シークレットを持ちません。リフレッシュトークンはクライアント側に残します。
 - アプリケーションの顧客には Cognito を、自社の従業員には IAM Identity Center を使ってください。
+:::

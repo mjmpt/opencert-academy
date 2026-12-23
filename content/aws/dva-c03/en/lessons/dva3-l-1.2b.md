@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Async Lambda job silently drops failed events after retries
 A support portal uploads attachments to S3. An S3 event invokes a Lambda function that scans each file and writes the verdict to DynamoDB. Last Tuesday the scanning service was down for two hours. Some files were never scanned and nobody noticed until a customer complained. You must decide how the function is invoked, how Lambda retries, and where failed events end up so that nothing disappears silently.
+:::
 
-## What you need to know
+## Compare sync, async, and event source mapping invocations
 
 ### Three ways Lambda runs your code
 
@@ -92,7 +92,64 @@ The SDK `Invoke` call takes an `InvocationType`: `RequestResponse` (default, syn
 
 **Missing permission to the destination.** Failures then vanish, and you see only an error metric.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "dva3-l-1-2b-lambda-async-flow",
+  "mode": "flow",
+  "platform": "AWS Lambda",
+  "title": "Asynchronous Lambda invocation, retries, and Destinations",
+  "caption": "AWS Lambda queues async events internally and retries twice before routing failures.",
+  "trademark": "Illustrative diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "caller",
+      "label": "Invoker",
+      "sub": "Async Event call"
+    },
+    {
+      "id": "queue",
+      "label": "Internal Queue",
+      "sub": "Lambda-managed"
+    },
+    {
+      "id": "fn",
+      "label": "Lambda Function",
+      "sub": "Up to 2 retries"
+    },
+    {
+      "id": "dest",
+      "label": "Destination / DLQ",
+      "sub": "OnFailure or OnSuccess"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Caller submits event",
+      "note": "Lambda returns 202 Accepted after placing the event in its internal queue.",
+      "activeNodes": [
+        "caller",
+        "queue"
+      ]
+    },
+    {
+      "label": "2. Function runs and retries",
+      "note": "On error, Lambda retries the invocation up to two additional times with delay.",
+      "activeNodes": [
+        "fn"
+      ]
+    },
+    {
+      "label": "3. Route final outcome",
+      "note": "Exhausted failures go to an OnFailure Destination or DLQ for triage and replay.",
+      "activeNodes": [
+        "dest"
+      ]
+    }
+  ]
+}
+```
+
+## Route async failures to Destinations or dead-letter queues
 
 Configure the scanner function so failures are kept. With the AWS CLI v2:
 
@@ -142,27 +199,31 @@ result = json.loads(resp["Payload"].read())
 
 Note that an unhandled exception in the function returns HTTP status `200` for the `Invoke` API itself, with `FunctionError` set. A caller that checks only the status code misses it.
 
-## Common pitfalls
+:::predict What advantage do Lambda Destinations offer over a simple DLQ for asynchronous invocations?
+Destinations can route both success and failure outcomes with richer invocation metadata to targets such as SQS, SNS, Lambda, or EventBridge.
+:::
 
+:::warning Avoid ignoring failed retries on fire-and-forget async calls
 - **Assuming Lambda retries synchronous errors.** It does not. API Gateway just returns a `502` or `500`.
 - **No failure destination on an asynchronous function.** After retries the event is gone. Add a destination or DLQ and alarm on it.
 - **Putting a DLQ on the Lambda function for an SQS source.** That setting applies to asynchronous invocation. For SQS configure the **queue's** redrive policy.
 - **Throwing for one bad message in an SQS batch.** All messages are retried and side effects repeat. Use partial batch response.
 - **Not being idempotent.** Retries, duplicates and replays will double-charge or double-email.
 - **Visibility timeout shorter than the function timeout.** A message can be delivered to a second invocation while the first still runs.
+:::
 
-## Exam focus
-
+:::exam-lens Verify retry counts, backoff, and Destination versus DLQ behavior
 - Classify an event source as synchronous, asynchronous or poll-based, and say who retries and how many times.
 - Choose destinations (with the invocation record) or a DLQ to capture failed asynchronous events, and know the IAM permission needed.
 - Fix a "whole batch reprocessed" symptom with partial batch response, and a "poison message blocks the shard" symptom with stream controls.
 - Choose idempotent design to survive duplicates.
 - Know the `Invoke` types: `RequestResponse`, `Event`, `DryRun`.
 
-## Summary
+Key takeaways:
 
 - Synchronous callers handle errors and retries. Lambda retries asynchronous events (twice by default, up to 6 hours) and keeps failures only if you configure a destination or DLQ.
 - Destinations carry the full invocation record and cover both success and failure.
 - SQS, Kinesis and DynamoDB Streams are polled by Lambda. Use partial batch response so one bad record does not repeat the whole batch.
 - Each queue owns its DLQ. Alarm on it.
 - Write idempotent handlers.
+:::

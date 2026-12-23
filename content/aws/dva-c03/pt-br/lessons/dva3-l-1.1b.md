@@ -1,16 +1,67 @@
 ---
 id: dva3-l-1.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: pt-br
-title: "Chamar a AWS pelo código: SDKs, CLI, novas tentativas e resiliência"
-summary: "Como os SDKs e a CLI assinam e enviam requisições, como funcionam as novas tentativas com backoff exponencial e jitter, e como criar chamadas resilientes à AWS e a serviços de terceiros."
+title: 'Chamar a AWS pelo código: SDKs, CLI, novas tentativas e resiliência'
+summary: Como os SDKs e a CLI assinam e enviam requisições, como funcionam as novas tentativas com backoff exponencial e jitter, e como criar chamadas resilientes à AWS e a serviços de terceiros.
+sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - retry
+  - backoff
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html
+  title: Error handling with DynamoDB
+  checked: 2026-12-13
+  expect:
+  - provisionedthroughputexceededexception
+  - exponential backoff
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+  title: Configuration and credential file settings (AWS CLI)
+  checked: 2026-12-13
+  expect:
+  - credentials
+  - profile
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro documentation overview
+  checked: 2026-12-13
+  expect:
+  - Spec-driven coding
+  - generating code, tests
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Carry out a conversation with the Converse API
+  checked: 2026-12-13
+  expect:
+  - Converse API
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html
+  title: DVA-C03 in-scope AWS services
+  checked: 2026-12-13
+  expect:
+  - Amazon Bedrock AgentCore
+  - Amazon Quick
+  - Kiro
+- url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+  title: Converse (Amazon Bedrock Runtime API Reference)
+  checked: 2026-12-13
+  expect:
+  - modelId
+  - stopReason
 ---
 
-## Cenário
-
+:::brief Retentativas do SDK amplificam throttling transitório em cobranças duplicadas
 O job de importação da sua equipe copia 40.000 registros para o Amazon DynamoDB todas as noites. Duas vezes por semana ele para no meio do caminho com `ProvisionedThroughputExceededException`, e uma vez travou por uma hora porque a API de preços de um parceiro parou de responder. O job chama a AWS pelo SDK e o parceiro por HTTP simples. Você precisa fazer as duas chamadas sobreviverem a falhas curtas sem sobrecarregar um serviço que já está com dificuldades.
+:::
 
-## O que você precisa saber
+## Configurar clientes do SDK, retentativas, timeouts e backoff com segurança
 
 ### Todo serviço da AWS é uma API HTTPS
 
@@ -98,7 +149,55 @@ Por exemplo, um serviço de suporte pode enviar um resumo redigido do chamado pa
 
 Erros comuns incluem integrar código gerado sem testes, enviar dados confidenciais sem aprovação da política, conceder permissões IAM amplas à aplicação do modelo e executar diretamente a saída gerada.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "Diagnosticar retentativas do SDK e cobranças duplicadas",
+  "prompt": "Um worker de pagamentos observa picos de ThrottlingException e duas cobranças duplicadas após uma lentidão breve. Escolha o próximo passo.",
+  "trademark": "Simulação no navegador baseada na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "O worker tenta novamente imediatamente em loop sem espera. O que corrige a tempestade de retentativas com segurança?",
+      "choices": [
+        {
+          "label": "Usar backoff exponencial limitado com jitter e token de idempotência",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "O tráfego de retentativas se estabiliza e as cobranças duplicadas param",
+          "explain": "Backoff com jitter reduz a contenção e chaves de idempotência evitam efeitos duplicados."
+        },
+        {
+          "label": "Dobrar o número máximo de retentativas sem atraso",
+          "verdict": "avoid",
+          "outcome": "O throttling piora e as escritas duplicadas aumentam",
+          "explain": "Retentativas imediatas sobrecarregam ainda mais o endpoint já limitado."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Uma requisição ainda sofre timeout no cliente após o servidor confirmar a escrita. Como confirmar o estado?",
+      "choices": [
+        {
+          "label": "Repetir com a mesma chave de idempotência para o servidor deduplicar",
+          "verdict": "best",
+          "outcome": "O servidor retorna o resultado existente sem cobrar duas vezes",
+          "explain": "A idempotência garante retentativas seguras quando o retorno de rede é incerto."
+        },
+        {
+          "label": "Gerar um novo ID de pedido a cada tentativa",
+          "verdict": "avoid",
+          "outcome": "Cada retentativa cria uma cobrança separada",
+          "explain": "Trocar a chave anula a deduplicação no servidor."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Combinar retentativas com jitter e chaves de idempotência
 
 Um manipulador de suporte recebe um ID de modelo aprovado e um resumo do chamado que a etapa de redação já sanitizou. A chamada retorna um rascunho na mesma solicitação. Verifique `stopReason` e encaminhe o texto para revisão humana antes de usá-lo. A saída do modelo continua sendo conteúdo não confiável.
 
@@ -178,27 +277,31 @@ Com o circuito aberto, o job grava o registro em uma fila de "tentar depois" em 
 
 Para verificar quais credenciais a CLI vai usar quando você investiga um "access denied" em um script, execute `aws sts get-caller-identity`. Ele mostra a conta e o ARN do principal que a cadeia do SDK resolveu, que é a forma mais rápida de ver se o job roda com o papel que você imagina.
 
-## Armadilhas comuns
+:::predict Por que adicionar jitter ao backoff exponencial ajuda durante um breve evento de throttling?
+O jitter espalha as retentativas no tempo para evitar que todos os clientes retornem ao mesmo tempo e agravem a sobrecarga.
+:::
 
+:::warning Evitar retentativas ilimitadas em escritas não idempotentes
 - **Tentar de novo tudo.** `AccessDeniedException` e `ValidationException` vão falhar de novo. Tente novamente apenas limitações, erros 5xx e erros de rede.
 - **Novas tentativas sem backoff.** Um loop de repetição apertado transforma uma lentidão curta em uma indisponibilidade, porque todos os clientes atacam o serviço ao mesmo tempo.
 - **Ausência de timeouts.** Uma dependência travada deixa seu Lambda parado até o tempo limite total, e você paga pela espera.
 - **Ignorar `UnprocessedItems` ou tokens de paginação.** O job informa sucesso enquanto faltam dados.
 - **Colocar chaves de acesso no código** ou em uma imagem de contêiner. Use papéis e a cadeia de credenciais, e guarde as chaves locais em perfis de `~/.aws/credentials`.
 - **Repetir cegamente chamadas não idempotentes.** Um "cobrar cartão" repetido pode cobrar duas vezes. Use chaves de idempotência.
+:::
 
-## Foco do exame
-
+:::exam-lens Diagnosticar throttling, timeouts e tempestades de retentativas
 - Escolha backoff exponencial com jitter para limitações, e saiba que os SDKs já fazem novas tentativas por padrão.
 - Diferencie erros que devem ser repetidos (limitação, 5xx) de erros que devem ser corrigidos (4xx de autorização e de validação).
 - Reconheça o circuit breaker como o padrão para uma dependência de terceiros que falha, e a fila de mensagens mortas para trabalho que continua falhando.
 - Explique a cadeia de provedores de credenciais e por que papéis são melhores do que chaves embutidas.
 - Trate paginação e falhas parciais de lote corretamente no código.
 
-## Resumo
+Pontos principais:
 
 - Os SDKs e a CLI assinam as chamadas à API e encontram credenciais por meio de uma cadeia de provedores.
 - Tente de novo limitações e erros transitórios com backoff exponencial e jitter. Não tente de novo erros de autorização ou de validação.
 - Defina timeouts e um número máximo de tentativas em todo cliente.
 - Use circuit breakers, fallbacks e chaves de idempotência nas chamadas a terceiros.
 - Faça loop pelos tokens de paginação e pelo `UnprocessedItems` das chamadas em lote.
+:::

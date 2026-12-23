@@ -1,16 +1,50 @@
 ---
 id: dva3-l-1.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-1.1
 lang: ja
-title: "Amazon DynamoDBのデータモデリング: キー、パーティション、アイテム操作"
-summary: "テーブル、アイテムと属性、パーティションキーとソートキー、高カーディナリティのキー設計、基本的なアイテム操作、条件付き書き込み、バッチの上限について説明します。"
+title: 'Amazon DynamoDBのデータモデリング: キー、パーティション、アイテム操作'
+summary: テーブル、アイテムと属性、パーティションキーとソートキー、高カーディナリティのキー設計、基本的なアイテム操作、条件付き書き込み、バッチの上限について説明します。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+  title: DynamoDB core components
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - sort key
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html
+  title: Best practices for designing and using partition keys effectively
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - uniform
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html
+  title: Working with items and attributes
+  checked: 2026-12-13
+  expect:
+  - getitem
+  - putitem
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+  title: Condition expressions
+  checked: 2026-12-13
+  expect:
+  - condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - batchgetitem
+  - batchwriteitem
 ---
 
-## シナリオ
-
+:::brief 不適切なパーティションキーが単一項目群へ読み取りを集中させた
 ECサイトのチームは、注文データをリレーショナルデータベースからAmazon DynamoDBに移行しています。最初の設計では、「未処理の注文は常に一覧表示するから」という理由で`status`をパーティションキーにしていました。負荷テストでは、テーブルの容量には十分余裕があるにもかかわらず、想定トラフィックのごく一部でスロットリングが発生しました。原因は容量ではなく設計です。未処理の注文がすべて1つのキー値の下に集まっていたのです。この章では、DynamoDBがデータをどのように格納するかと、トラフィックが分散するようにキーを選ぶ方法を学びます。
+:::
 
-## 押さえておくべきこと
+## DynamoDB のパーティションキー、ソートキー、項目操作を設計する
 
 ### テーブル、アイテム、属性
 
@@ -71,7 +105,7 @@ DynamoDBは、パーティションキーのハッシュ値によって、デー
 
 **アイテムのサイズを無視すること。** 400KBを超えるアイテムは拒否されます。大きなBLOBはS3に保存し、DynamoDBにはそのポインターを残してください。
 
-## 実際の仕組み
+## アクセスパターン主導のキーで均等分散を実現する
 
 注文テーブルを修正します。パターンは「注文を取得する」「顧客の注文を新しい順に一覧表示する」「倉庫向けの未処理注文を一覧表示する」です。
 
@@ -121,27 +155,31 @@ t.update_item(
 
 これで`customerId`がパーティションキーになりました。すべての顧客の注文は、複数のパーティションに分散されます。「倉庫向けの未処理注文を一覧表示する」には別のキーが必要です。次の章では、ベーステーブルのパーティションキーに`status`を入れるのではなく、**グローバルセカンダリインデックス**を使ってこれを解決します。
 
-## よくある落とし穴
+:::predict テーブル作成前に実際のクエリパターンから DynamoDB キーを設計すべきなのはなぜですか。
+DynamoDB は主キーとセカンダリインデックスのみ索引化するため、アクセスパターンに合わせることで高コストな Scan を避けられます。
+:::
 
+:::warning status のような低カーディナリティ値をパーティションキーにしない
 - **低カーディナリティのパーティションキー**(`status`、`type`、日付)。ホットなパーティションが生まれ、全体の負荷が低くてもスロットリングされます。
 - **SQLの感覚で設計してスキャンを使うこと。** アクセスパターンに`Scan`が必要なら、キーを変えるかインデックスを追加してください。
 - **式で予約語を使うこと。** `ExpressionAttributeNames`を使ってください。
 - **`BatchWriteItem`がアトミックではないことを忘れること。** `UnprocessedItems`は、バックオフを使って再試行してください。
 - **更新するつもりで`PutItem`を使うこと。** アイテム全体を置き換えるため、他の属性が消えます。
 - **浮動小数点数と`Decimal`。** DynamoDBの数値は10進数です。JSONに変換する際は変換が必要です。お金を扱う場合は、2進の浮動小数点数を避け、セント単位の整数で格納してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens GetItem、PutItem、UpdateItem、ConditionExpression を区別する
 - アクセスパターンの一覧からパーティションキーとソートキーを選び、ホットキーになる設計を見分けられるようにします。
 - プライマリキーの種類とアイテムサイズの上限を知っておきます。
 - 冪等性と楽観的ロックのために条件付き書き込みを使い、`ConditionalCheckFailedException`を見分けられるようにします。
 - 適切な操作を選べるようにします。完全なキーには`GetItem`、1つのパーティションには`Query`、バッチには`BatchGetItem`と`BatchWriteItem`です。
 - SDKのドキュメントインターフェイスによるシリアライズと、予約語を理解します。
 
-## まとめ
+重要なポイント:
 
 - DynamoDBのテーブルにはプライマリキーが必要です。パーティションキーだけの場合と、パーティションキーとソートキーの組み合わせの場合があります。
 - スループットが均衡するのは、リクエストが多くのパーティションキーの値に分散されたときだけです。高カーディナリティのキーを選んでください。
 - アクセスパターンから設計してください。パーティションに対して`Query`を使い、`Scan`は使わないようにします。
 - 条件式を使うと、冪等な挿入と楽観的ロックが実現できます。
 - バッチ呼び出しはアトミックではなく、未処理のアイテムを返すことがあります。
+:::

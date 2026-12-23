@@ -1,16 +1,51 @@
 ---
 id: dva3-l-1.1e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: pt-br
-title: "Criar APIs com o Amazon API Gateway"
-summary: "APIs REST versus HTTP, integração proxy com Lambda, validação de requisições, mapeamento e substituição de códigos de status, limitação de taxa, planos de uso e CORS."
+title: Criar APIs com o Amazon API Gateway
+summary: APIs REST versus HTTP, integração proxy com Lambda, validação de requisições, mapeamento e substituição de códigos de status, limitação de taxa, planos de uso e CORS.
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+  title: Choose between REST APIs and HTTP APIs (Amazon API Gateway)
+  checked: 2026-12-13
+  expect:
+  - http api
+  - rest api
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+  title: Lambda proxy integrations in API Gateway
+  checked: 2026-12-13
+  expect:
+  - statuscode
+  - body
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html
+  title: Request validation for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - validat
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html
+  title: Usage plans and API keys for REST APIs
+  checked: 2026-12-13
+  expect:
+  - usage plan
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html
+  title: CORS for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cors
 ---
 
-## Cenário
-
+:::brief Uma API REST pública precisa limitar abusos e autorizar tokens
 A equipe do aplicativo móvel precisa de uma API pública para produtos e pedidos. A versão um devolve tudo o que o back-end devolve, e a primeira semana trouxe três problemas: corpos JSON malformados derrubavam a função Lambda, um parceiro inundou a API de requisições e deixou todo mundo lento, e o front-end web não conseguia chamar a API pelo navegador por causa de um erro de CORS. Você é responsável pela camada da API e precisa corrigir os três problemas sem reescrever o back-end.
+:::
 
-## O que você precisa saber
+## Configurar integrações, estágios, throttling e autenticação no API Gateway
 
 ### O que o API Gateway faz
 
@@ -56,7 +91,70 @@ Os navegadores bloqueiam uma página web que chama uma API de outra origem, a me
 
 **Esquecer de reimplantar.** Mudanças em uma API REST só valem depois que você cria uma **implantação** em um estágio.
 
-## Como funciona na prática
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1e-apigw-lifecycle",
+  "mode": "flow",
+  "platform": "Amazon API Gateway",
+  "title": "Acompanhar uma solicitação POST /orders em uma API REST do API Gateway",
+  "caption": "Esta API REST usa um autorizador JWT, validação de solicitações e integração com o Lambda.",
+  "trademark": "Diagrama ilustrativo baseado na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "Requisição HTTPS"
+    },
+    {
+      "id": "auth",
+      "label": "Authorizer",
+      "sub": "JWT / orders.write"
+    },
+    {
+      "id": "throttle",
+      "label": "Stage & Throttle",
+      "sub": "Limites de taxa e rajada"
+    },
+    {
+      "id": "backend",
+      "label": "Integration",
+      "sub": "Lambda ou HTTP"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Receber requisição HTTPS",
+      "note": "O API Gateway encerra TLS e encontra a rota e método configurados.",
+      "activeNodes": [
+        "client"
+      ]
+    },
+    {
+      "label": "2. Avaliar autorização",
+      "note": "Para POST /orders, o autorizador JWT valida o token. Um token expirado retorna 401. Um token válido sem o escopo obrigatório orders.write retorna 403.",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "3. Aplicar throttling e validação",
+      "note": "Com a validação ativada, um corpo inválido pode retornar 400. Solicitações acima do limite podem receber 429. Essas falhas acontecem antes da integração com o Lambda.",
+      "activeNodes": [
+        "throttle"
+      ]
+    },
+    {
+      "label": "4. Invocar integração backend",
+      "note": "Requisições autorizadas invocam a Lambda ou endpoint HTTP e mapeiam a resposta.",
+      "activeNodes": [
+        "backend"
+      ]
+    }
+  ]
+}
+```
+
+## Tratar erros de backend, cabeçalhos CORS e validação de requisições
 
 Um manipulador proxy Lambda que devolve códigos de status e cabeçalhos CORS corretos:
 
@@ -117,24 +215,27 @@ O método precisa ter "chave de API obrigatória" ativada, e o cliente envia a c
 
 Quando o back-end é apenas uma gravação em tabela, uma **integração com serviço da AWS** pode eliminar a função Lambda: a requisição de integração mapeia o corpo JSON para uma chamada `PutItem` do DynamoDB, e o API Gateway assume um papel que permite `dynamodb:PutItem`. Menos partes significam menos latência e menos custo, ao preço de modelos VTL mais difíceis de testar.
 
-## Armadilhas comuns
+:::predict Se o API Gateway retorna 403 ou 401 antes de invocar a Lambda, onde verificar primeiro?
+Verifique o autorizador do API Gateway, política de recurso, chave do plano de uso ou permissões IAM antes de investigar o código da função.
+:::
 
-- **Devolver o formato de proxy errado.** Um `statusCode` ausente ou um `body` que não é string causa `502`. Devolva `json.dumps(...)`.
+:::warning Evitar expor funções Lambda sem verificações explícitas de autorização
+- **Devolver o formato de proxy errado.** Um `statusCode` ausente ou um `body` que não é string causa `502`. Devolva `json.dumps(payload)`.
 - **CORS apenas no `OPTIONS`.** O navegador ainda bloqueia a resposta real se a função não enviar `Access-Control-Allow-Origin`.
 - **Usar chaves de API como autenticação.** Qualquer pessoa pode copiar uma chave. Combine com IAM, Cognito ou um autorizador Lambda.
 - **Validar somente dentro do Lambda.** Você paga por cada chamada inválida. Valide no gateway.
 - **Ignorar o timeout do gateway.** A integração tem um tempo máximo. Jobs longos devem responder `202 Accepted` e terminar de forma assíncrona (fila, Step Functions).
 - **Escolher API REST quando uma API HTTP basta**, ou o contrário: não é possível adicionar planos de uso ou validação de requisições a uma API HTTP.
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir APIs REST de HTTP e comportamentos de autorizadores
 - Escolha API REST, HTTP ou WebSocket pelos recursos exigidos.
 - Conheça o formato de resposta do proxy Lambda e o sintoma `502` de uma resposta malformada.
 - Use validação de requisições com modelos para rejeitar entradas inválidas no gateway, e modelos de mapeamento ou respostas de integração para transformar dados e substituir códigos de status.
 - Aplique planos de uso, chaves de API e limitação de taxa para proteger um back-end, e saiba que chaves não são autenticação.
 - Corrija erros de CORS com os cabeçalhos certos tanto na verificação prévia quanto na resposta real.
 
-## Resumo
+Pontos principais:
 
 - O API Gateway protege os back-ends com autenticação, limitação de taxa, validação e transformação.
 - APIs REST têm mais recursos; APIs HTTP são mais baratas e mais simples.
@@ -142,3 +243,4 @@ Quando o back-end é apenas uma gravação em tabela, uma **integração com ser
 - Modelos e validadores devolvem `400` antes de o back-end rodar.
 - Planos de uso medem e limitam clientes por meio de chaves de API, que não autenticam.
 - O CORS precisa de cabeçalhos corretos na verificação prévia e na resposta real.
+:::

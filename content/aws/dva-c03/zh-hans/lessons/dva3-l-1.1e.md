@@ -1,16 +1,51 @@
 ---
 id: dva3-l-1.1e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "使用 Amazon API Gateway 构建 API"
-summary: "REST API 与 HTTP API 对比、Lambda 代理集成、请求验证、映射与状态码覆盖、限流、使用计划以及 CORS。"
+title: 使用 Amazon API Gateway 构建 API
+summary: REST API 与 HTTP API 对比、Lambda 代理集成、请求验证、映射与状态码覆盖、限流、使用计划以及 CORS。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+  title: Choose between REST APIs and HTTP APIs (Amazon API Gateway)
+  checked: 2026-12-13
+  expect:
+  - http api
+  - rest api
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+  title: Lambda proxy integrations in API Gateway
+  checked: 2026-12-13
+  expect:
+  - statuscode
+  - body
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html
+  title: Request validation for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - validat
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html
+  title: Usage plans and API keys for REST APIs
+  checked: 2026-12-13
+  expect:
+  - usage plan
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html
+  title: CORS for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cors
 ---
 
-## 场景
-
+:::brief 公网 REST API 需要限制滥用调用并验证令牌
 一个移动应用团队需要一个用于商品和订单的公开 API。第一版直接返回后端返回的任何内容，结果第一周就暴露了三个问题：格式错误的 JSON 请求体导致 Lambda 函数崩溃；某个合作伙伴的请求淹没了 API 并拖慢了所有用户；Web 前端由于 CORS 错误无法从浏览器调用该 API。您负责 API 层，必须在不大改后端的情况下解决这三个问题。
+:::
 
-## 核心知识
+## 配置 API Gateway 集成、阶段、限流与认证
 
 ### API Gateway 的作用
 
@@ -56,7 +91,70 @@ API Gateway 在多个层级执行限流：按区域的账号级别（配额页�
 
 **忘记重新部署。** 对 REST API 的更改只有在创建指向某个阶段的**部署（Deployment）**后才会生效。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1e-apigw-lifecycle",
+  "mode": "flow",
+  "platform": "Amazon API Gateway",
+  "title": "在 API Gateway REST API 中跟踪 POST /orders 请求",
+  "caption": "此 REST API 使用 JWT 授权方、请求验证和 Lambda 集成。",
+  "trademark": "基于 AWS 官方文档的示意图。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "HTTPS 请求"
+    },
+    {
+      "id": "auth",
+      "label": "Authorizer",
+      "sub": "JWT / orders.write"
+    },
+    {
+      "id": "throttle",
+      "label": "Stage & Throttle",
+      "sub": "速率与突发上限"
+    },
+    {
+      "id": "backend",
+      "label": "Integration",
+      "sub": "Lambda 或 HTTP"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 接收 HTTPS 请求",
+      "note": "API Gateway 终止 TLS 并匹配配置的路由与方法。",
+      "activeNodes": [
+        "client"
+      ]
+    },
+    {
+      "label": "2. 评估授权",
+      "note": "对于 POST /orders，JWT 授权方会校验令牌。过期令牌会收到 401，有效令牌如果缺少必需的 orders.write 作用域则会收到 403。",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "3. 执行限流与校验",
+      "note": "启用请求校验后，无效的请求正文可能收到 400。超过限流目标的请求可能收到 429。这两类失败都发生在调用 Lambda 集成之前。",
+      "activeNodes": [
+        "throttle"
+      ]
+    },
+    {
+      "label": "4. 调用后端集成",
+      "note": "获准请求调用目标 Lambda 或 HTTP 端点并返回映射响应。",
+      "activeNodes": [
+        "backend"
+      ]
+    }
+  ]
+}
+```
+
+## 规范映射后端错误、CORS 头与请求校验
 
 一个返回正确状态码和 CORS 响应头的 Lambda 代理处理程序：
 
@@ -117,24 +215,27 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 
 当后端只是写入一张表时，**AWS 服务集成**可以省去 Lambda 函数：集成请求将 JSON 请求体映射到 DynamoDB `PutItem` 调用，API Gateway 代入允许执行 `dynamodb:PutItem` 的角色。组件更少意味着更低的延迟与成本，代价是 VTL 模板测试起来相对困难。
 
-## 常见误区
+:::predict 如果 API Gateway 在调用 Lambda 之前就返回 403 或 401，应先排查哪里？
+在排查 Lambda 函数代码前，先检查 API Gateway 授权器、资源策略、使用计划密钥或 IAM 权限。
+:::
 
-- **返回错误的代理响应格式。** 缺少 `statusCode` 或 `body` 不是字符串都会导致 `502`。务必返回 `json.dumps(...)`。
+:::warning 避免在缺乏显式鉴权的情况下暴露后端 Lambda
+- **返回错误的代理响应格式。** 缺少 `statusCode` 或 `body` 不是字符串都会导致 `502`。务必返回 `json.dumps(payload)`。
 - **只在 `OPTIONS` 上配置 CORS。** 如果您的函数不返回 `Access-Control-Allow-Origin`，浏览器仍会拦截真实请求的响应。
 - **把 API 密钥当作身份验证。** 任何人都可以复制密钥。请结合 IAM、Cognito 或 Lambda 授权方使用。
 - **只在 Lambda 内部做验证。** 您仍需为每次无效调用付费。请在网关层完成验证。
 - **忽略网关超时时间。** 集成存在最大超时限制。耗时较长的任务应返回 `202 Accepted` 并转为异步处理（队列、Step Functions）。
 - **当 HTTP API 已足够时却选了 REST API**，或者反过来选错：您无法向 HTTP API 添加使用计划或请求验证。
+:::
 
-## 考试重点
-
+:::exam-lens 区分 REST API 与 HTTP API 及授权器行为
 - 根据所需特性在 REST、HTTP 或 WebSocket API 之间做出选择。
 - 掌握 Lambda 代理响应格式，以及格式错误时返回 `502` 的症状。
 - 使用带模型的请求验证在网关层拦截无效输入，并使用映射模板或集成响应转换数据及覆盖状态码。
 - 使用使用计划、API 密钥和限流保护后端，并明确 API 密钥不用于身份验证。
 - 通过在预检和实际响应上都返回正确的响应头来修复 CORS 错误。
 
-## 总结
+核心要点：
 
 - API Gateway 为后端提供统一的身份验证、限流、验证和转换入口。
 - REST API 功能最丰富，HTTP API 更便宜且更简单。
@@ -142,3 +243,4 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 - 模型和验证器可在后端运行前返回 `400`。
 - 使用计划通过 API 密钥计量并限流客户端，但 API 密钥不承担身份验证作用。
 - CORS 需要在预检响应和实际响应中都包含正确的响应头。
+:::

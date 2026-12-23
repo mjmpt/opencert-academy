@@ -1,16 +1,83 @@
 ---
 id: dva3-l-3.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.1
+- dva3-3.3
 lang: ja
-title: "デプロイ成果物の準備: パッケージング、AWS SAM、CloudFormation テンプレート"
-summary: "Lambda の zip パッケージとコンテナイメージを作成し、AWS SAM と CloudFormation でインフラストラクチャを記述し、パラメーター、出力、組み込み関数を使い、依存関係と環境ごとの設定を管理する方法を説明します。"
+title: 'デプロイ成果物の準備: パッケージング、AWS SAM、CloudFormation テンプレート'
+summary: Lambda の zip パッケージとコンテナイメージを作成し、AWS SAM と CloudFormation でインフラストラクチャを記述し、パラメーター、出力、組み込み関数を使い、依存関係と環境ごとの設定を管理する方法を説明します。
+sources:
+- url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html
+  title: "AWS CLI describe-stacks command reference"
+  checked: 2026-12-23
+  expect: ["describe-stacks", "OutputValue"]
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+  title: Deploying Lambda functions as .zip file archives
+  checked: 2026-12-13
+  expect:
+  - deployment package
+  - zip
+- url: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+  title: Create a Lambda function using a container image
+  checked: 2026-12-13
+  expect:
+  - container image
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
+  title: What is the AWS Serverless Application Model (AWS SAM)?
+  checked: 2026-12-13
+  expect:
+  - serverless application model
+  - transform
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html
+  title: sam build
+  checked: 2026-12-13
+  expect:
+  - sam build
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html
+  title: CloudFormation template sections
+  checked: 2026-12-13
+  expect:
+  - parameters
+  - outputs
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
+  title: Intrinsic function reference (CloudFormation)
+  checked: 2026-12-13
+  expect:
+  - fn::getatt
+  - ref
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+  title: What is Amazon Elastic Container Registry?
+  checked: 2026-12-13
+  expect:
+  - repository
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Build and manage container images for deployment
+  - Use API Gateway features and resources
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+  title: Comparison of DVA-C02 and DVA-C03
+  checked: 2026-12-13
+  expect:
+  - Amazon API Gateway stages and custom domains
+  - Amazon API Gateway stages and custom domains
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Image tag mutability (Amazon ECR)
+  checked: 2026-12-13
+  expect:
+  - tag mutability
+  - Image tag mutability
+
 ---
 
-## シナリオ
-
+:::brief テンプレートが未パッケージのコードを参照しデプロイが失敗した
 あるチームは、注文サービスを 3 つの Lambda 関数、1 つの API Gateway API、1 つの DynamoDB テーブルとしてリリースしています。現在、開発者はノートパソコン上でコードを zip に圧縮し、コンソールからアップロードしています。先週は、ノートパソコンにあるライブラリの新しいバージョンが、テストされたものと異なっていたため、本番のデプロイが失敗しました。誰も、どのコードが実行されているかを説明できませんでした。変更チケットは、再現可能な成果物を求めています。同じパッケージを 1 回だけビルドして、バージョン付きで保存し、テンプレートを使って開発、テスト、本番へデプロイします。異なるのは設定だけです。このレッスンでは、その成果物を準備する方法と、それをデプロイするテンプレートについて扱います。
+:::
 
-## 押さえておくべきこと
+## AWS SAM と CloudFormation テンプレートでアーティファクトを準備する
 
 ### 成果物とは何か
 
@@ -67,7 +134,52 @@ DVA-C03 では、デプロイ用コンテナイメージの管理が明示的に
 
 環境ごとの値はアーティファクトの外で管理します。AWS AppConfig はアプリケーション設定を配信できます。Systems Manager Parameter Store または Secrets Manager は、保護されたアクセスが必要な値を保存できます。API Gateway のステージは、REST API のステージごとの呼び出し URL を提供します。ステージ変数を使って、対応する Lambda エイリアスや統合設定を選択できます。カスタムドメインは公開パスを API ステージにマッピングできます。これらの設定により、1 つの API 定義で dev と prod を扱いながら、エンドポイントと設定を分けられます。リリース前に、各ステージが意図したエイリアス、ドメインマッピング、アカウント内リソースを参照していることを確認します。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-3-1-cfn-output-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "artifact.yaml",
+  "title": "CloudFormation スタックの出力にバケット名を表示する",
+  "prompt": "ArtifactsBucket に Type: AWS::S3::Bucket を設定し、Outputs の BucketName に !Ref ArtifactsBucket を指定して artifact.yaml を更新してください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: Build artifact bucket\nResources:\n  ArtifactsBucket:\n    Type: TODO\nOutputs:\n  BucketName:\n    Value: TODO\n",
+  "hint": "Type: AWS::S3::Bucket と Value: !Ref ArtifactsBucket を設定してください。",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "すべての TODO を有効な CloudFormation リソース型または組み込み参照に置き換えてください。"
+    }
+  ],
+  "tests": [
+    {
+      "name": "AWS::S3::Bucket リソースを宣言",
+      "mustMatch": "^ {4}Type: +(?:AWS::S3::Bucket|\"AWS::S3::Bucket\"|\\x27AWS::S3::Bucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "S3 バケットリソースが正しく宣言されました。",
+      "failMsg": "ArtifactsBucket に Type: AWS::S3::Bucket を設定してください。"
+    },
+    {
+      "name": "!Ref ArtifactsBucket で BucketName を出力",
+      "mustMatch": "^ {4}Value: +!Ref +(?:ArtifactsBucket|\"ArtifactsBucket\"|\\x27ArtifactsBucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "作成されたバケット名を動的に解決します。",
+      "failMsg": "Outputs.BucketName に Value: !Ref ArtifactsBucket を設定してください。"
+    }
+  ]
+}
+```
+
+スタックのデプロイが完了したら、CloudFormation コンソールで **Outputs** タブを開くか、以下の読み取り専用 AWS CLI コマンドを実行します。`artifact-store-dev` とリージョンは対象スタックに合わせて変更します。
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name artifact-store-dev --region us-east-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue | [0]' \
+  --output text
+```
+
+出力例は `artifact-store-dev-artifactsbucket-ht4tvjc7w9` です。既存のスタックを指定してもバケット名が返らない場合は、`Outputs` の一覧を調べ、デプロイ済みテンプレートのキーが `BucketName` と完全に一致するか確認します。
+
+## パラメーター、出力、再現可能なアーティファクトパスを管理する
 
 チームは、SAM テンプレートをリポジトリに追加します。
 
@@ -133,24 +245,27 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 
 SAM テンプレートでは、その関数は `PackageType: Image` を使い、不変のタグを指す `ImageUri` を設定します。
 
-## よくある落とし穴
+:::predict CloudFormation スタックをデプロイする前に `sam package`（S3 へのアップロード）を行う目的は何ですか。
+ローカルコードを S3 へアップロードし、再現可能なデプロイのためにテンプレート内の参照を S3 URI へ書き換えるためです。
+:::
 
+:::warning アカウント ID やローカルパスをテンプレートに固定しない
 - **環境ごとに成果物を再ビルドすること。** テストするビルドと、出荷するビルドが別になります。1 回だけビルドし、同じ成果物を昇格させてください。
 - **間違ったプラットフォーム向けにビルドされたネイティブ依存関係。** `sam build --use-container` を使うか、関数と同じアーキテクチャ（`arm64` または `x86_64`）でビルドしてください。
 - **コード内にハードコードされた環境の値。** パラメーター、テンプレートからの環境変数、または Parameter Store を使ってください。
 - **`latest` のイメージをデプロイすること。** 何が実行されているかを把握できなくなり、ロールバックは推測になります。不変のタグまたはダイジェストを使ってください。
 - **`CAPABILITY_IAM` または `CAPABILITY_NAMED_IAM` を忘れること。** IAM ロールを作成するテンプレートは、この承認がなければデプロイに失敗します。
 - **コンテナイメージの関数でレイヤーを使うこと。** これはサポートされていません。ファイルはイメージの中に入れてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens sam build、package、deploy の順序を正しく押さえる
 - Lambda 関数について、zip パッケージ、レイヤー、コンテナイメージを選べるようにしてください。
 - SAM と CloudFormation のテンプレートを読み書きできるようにしてください。パラメーター、出力、`Ref`、`Fn::GetAtt`、`Fn::Sub`、エクスポートを含みます。
 - `sam build`、`sam package`、`sam deploy` が何をするのか、また成果物がどこに保存されるのかを知っておいてください。
 - 環境固有の設定は、成果物の外に置いてください。
 - コンテナ成果物を管理するために、ECR の設定（不変のタグ、スキャン、ライフサイクル）を使えるようにしてください。
 
-## まとめ
+重要なポイント:
 
 - 成果物は 1 回だけビルドされ、バージョン管理され、不変であり、環境をまたいで昇格されます。
 - Lambda は、zip パッケージ（任意でレイヤーを含む）か、ECR のコンテナイメージを受け付けます。
@@ -158,3 +273,4 @@ SAM テンプレートでは、その関数は `PackageType: Image` を使い、
 - SAM はサーバーレスのテンプレートを簡潔にし、SAM CLI がそれらのビルド、パッケージング、デプロイを行います。
 - 環境の設定は、コードからではなく、パラメーター、変数、Parameter Store、エイリアス、ステージから与えます。
 - ECR の不変のタグとスキャンによって、コンテナ成果物は追跡可能になり、より安全になります。
+:::

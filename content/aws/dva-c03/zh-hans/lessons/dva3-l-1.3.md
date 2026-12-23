@@ -1,16 +1,50 @@
 ---
 id: dva3-l-1.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-1.1
 lang: zh-hans
-title: "Amazon DynamoDB 数据建模：键、分区与项目操作"
-summary: "表、项目与属性、分区键与排序键、高基数键设计、核心项目操作、条件写入以及批处理限制。"
+title: Amazon DynamoDB 数据建模：键、分区与项目操作
+summary: 表、项目与属性、分区键与排序键、高基数键设计、核心项目操作、条件写入以及批处理限制。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+  title: DynamoDB core components
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - sort key
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html
+  title: Best practices for designing and using partition keys effectively
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - uniform
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html
+  title: Working with items and attributes
+  checked: 2026-12-13
+  expect:
+  - getitem
+  - putitem
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+  title: Condition expressions
+  checked: 2026-12-13
+  expect:
+  - condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - batchgetitem
+  - batchwriteitem
 ---
 
-## 场景
-
+:::brief 不良分区键设计将读取集中在单个数据组
 一个电商团队将订单从关系型数据库迁移到 Amazon DynamoDB。最初的设计使用 `status` 作为分区键，理由是“我们总是需要列出未完成订单”。负载测试显示，即使表拥有充足的容量，在预期流量的一小部分下仍会出现限流。原因在于设计问题而非容量问题：所有未完成订单都集中在同一个键值下。您将学习 DynamoDB 如何存储数据，以及如何选择键以分散流量。
+:::
 
-## 核心知识
+## 建模 DynamoDB 分区键、排序键与项目操作
 
 ### 表、项目与属性
 
@@ -71,7 +105,7 @@ DynamoDB 根据分区键的哈希值将数据与流量分布到各个分区。�
 
 **忽略项目大小限制。** 超过 400 KB 的项目会被拒绝。请将大型 Blob 存储在 S3 中，并在 DynamoDB 中保留指针。
 
-## 实践运作方式
+## 围绕访问模式设计键以实现均匀分布
 
 修复订单表。访问模式为“获取订单”、“按最新优先列出客户的订单”以及“列出仓库的未完成订单”。
 
@@ -121,27 +155,31 @@ t.update_item(
 
 现在 `customerId` 是分区键。所有客户的订单都会分散到各个分区。“列出仓库的未完成订单”需要不同的键，下一课将通过**全局二级索引**来解决该问题，而不是将 `status` 放在基表的分区键中。
 
-## 常见误区
+:::predict 为什么应在建表前先根据真实查询模式推导出 DynamoDB 键？
+DynamoDB 仅对主键与二级索引建索引，贴合访问模式才能避免昂贵的全表 Scan。
+:::
 
+:::warning 避免选择 status 等低基数值作为分区键
 - **低基数分区键**（`status`、`type`、日期）。会导致热点分区，在整体负载较低时即发生限流。
 - **像 SQL 一样设计并依赖扫描。** 如果某个访问模式需要 `Scan`，请更改键或添加索引。
 - **在表达式中使用保留字。** 请使用 `ExpressionAttributeNames`。
 - **忘记 `BatchWriteItem` 不是原子操作。** 请采用退避策略重试 `UnprocessedItems`。
 - **在需要更新时误用 `PutItem`。** 它会替换整个项目并擦除其他属性。
 - **浮点数与 `Decimal`。** DynamoDB 数字是十进制数。输出 JSON 前需进行转换，并避免使用二进制浮点数表示金额（应以整数形式存储分）。
+:::
 
-## 考试重点
-
+:::exam-lens 区分 GetItem、PutItem、UpdateItem 与 ConditionExpression
 - 根据访问模式列表选择分区键和排序键，并识别热点键设计。
 - 了解主键类型以及项目大小限制。
 - 使用条件写入实现幂等性和乐观锁，并能识别 `ConditionalCheckFailedException`。
 - 选择合适的操作：完整键用 `GetItem`，单个分区用 `Query`，批量操作用 `BatchGetItem` 和 `BatchWriteItem`。
 - 理解通过 SDK 文档接口进行的序列化以及保留字的处理。
 
-## 总结
+核心要点：
 
 - DynamoDB 表需要一个主键：仅分区键，或分区键加排序键。
 - 只有当请求分散到大量分区键值上时，吞吐量才能均衡。请选择高基数键。
 - 从访问模式出发进行设计。在分区上使用 `Query`，避免使用 `Scan`。
 - 条件表达式可提供幂等插入和乐观锁。
 - 批处理调用不是原子操作，可能会返回未处理的项目。
+:::

@@ -66,11 +66,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Decryption fails after key policy omits the application role
 A health-tech application stores patient documents in S3 and a few small tokens in DynamoDB. The auditor asks three questions: who can decrypt this data, can you prove each decryption was by an authorized service, and what happens when a key is rotated? A developer tried to encrypt a 2 MB file by calling the KMS `Encrypt` API directly and got an error. You will learn how KMS keys work, why large data needs envelope encryption, and how key policies decide access.
+:::
 
-## What you need to know
+## Use AWS KMS keys, envelope encryption, and key policies
 
 ### KMS keys
 
@@ -146,7 +146,69 @@ With server-side encryption, Amazon S3 receives the object and encrypts it at th
 
 Encryption at rest does not protect a request sent over an unencrypted connection. AWS KMS requires TLS 1.2 and recommends TLS 1.3. For S3, send data using HTTPS, which protects the connection with TLS. A bucket policy can deny requests when the `aws:SecureTransport` condition is false. Use HTTPS/TLS for both upload and download paths, and treat this separately from SSE-KMS or client-side encryption.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "AWS KMS key access and envelope encryption check",
+  "prompt": "Configure the minimum rules so app_role can generate data keys and decrypt, while denying unauthorized key deletion by app_role.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role calls kms:GenerateDataKey",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Generating data keys enables local envelope encryption."
+    },
+    {
+      "label": "app_role calls kms:Decrypt",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Enable allow-app-decrypt so the app can unwrap encrypted data keys."
+    },
+    {
+      "label": "app_role attempts kms:ScheduleKeyDeletion",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "Application roles must never schedule deletion of their encryption key."
+    }
+  ]
+}
+```
+
+## Separate data key generation from master key permissions
 
 Create a customer managed key and an alias, then use it with the CLI v2:
 
@@ -200,27 +262,31 @@ If the second `decrypt` call uses a different `EncryptionContext`, KMS refuses i
 
 The auditor's answers: who can decrypt is visible in the key policy plus IAM, each call is logged in CloudTrail with the principal and the encryption context, and rotation changes only the key material, so nothing is re-encrypted.
 
-## Common pitfalls
+:::predict How does envelope encryption handle a 50 MB file using AWS KMS?
+KMS generates a data key, the application encrypts the file locally with the plaintext data key, stores the encrypted data key with the ciphertext, and discards the plaintext key.
+:::
 
+:::warning Avoid passing payloads larger than 4 KB directly to KMS Encrypt
 - **Treating the 4,096-byte limit as universal.** It applies to symmetric KMS keys. Check the documented limit for an asymmetric key and algorithm. For large objects, choose service-side encryption or an application encryption library. Envelope encryption with `GenerateDataKey` is one option.
 - **Keeping the plaintext data key.** Use it, then discard it. Store only the encrypted key.
 - **IAM allows, but the key policy does not.** KMS evaluates the key policy first. Add the principal or the root statement.
 - **Deleting a key that still protects data.** Data becomes unrecoverable. Disable first, wait, then delete.
 - **Different encryption context at decrypt time.** It fails by design. Store or reconstruct the same context.
 - **Expecting rotation to re-encrypt data.** It does not. Old material stays available for decryption.
+:::
 
-## Exam focus
-
+:::exam-lens Evaluate KMS key policies together with IAM policies
 - Choose between AWS owned, AWS managed and customer managed keys from control and audit needs.
 - Explain envelope encryption and when `GenerateDataKey` is a suitable choice for application-managed data keys.
 - Diagnose `AccessDeniedException` between IAM policy and key policy.
 - Use encryption context to bind ciphertext to a purpose, and rotation, disable and scheduled deletion correctly.
 - Use `kms:ViaService` and grants to limit key use.
 
-## Summary
+Key takeaways:
 
 - KMS keeps key material inside the service. Customer managed keys give the most control.
 - For symmetric KMS keys, `Encrypt` accepts up to 4,096 bytes. Larger objects need an appropriate design, such as service-side encryption or application-managed envelope encryption.
 - The key policy is the primary access control and must allow IAM-based access where used.
 - Encryption context adds authenticated, logged metadata that must match on decrypt.
 - Rotation keeps the key id and old material. Deletion has a waiting period of 7 to 30 days.
+:::

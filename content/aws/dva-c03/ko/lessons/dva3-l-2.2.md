@@ -1,16 +1,93 @@
 ---
 id: dva3-l-2.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: ko
-title: "AWS KMS: 키, 봉투 암호화, 키 정책"
-summary: "KMS 키 유형, 키 정책과 grant, Encrypt 및 GenerateDataKey 호출, 봉투 암호화, 암호화 컨텍스트, 교체를 설명합니다."
+title: 'AWS KMS: 키, 봉투 암호화, 키 정책'
+summary: KMS 키 유형, 키 정책과 grant, Encrypt 및 GenerateDataKey 호출, 봉투 암호화, 암호화 컨텍스트, 교체를 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS Key Management Service concepts
+  checked: 2026-12-13
+  expect:
+  - kms key
+  - data key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: Cryptographic details of AWS KMS
+  checked: 2026-12-13
+  expect:
+  - envelope encryption
+- url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+  title: Encrypt (AWS KMS API reference)
+  checked: 2026-12-13
+  expect:
+  - 4,096 bytes
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: 2026-12-13
+  expect:
+  - key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+  title: Encryption context (AWS KMS)
+  checked: 2026-12-13
+  expect:
+  - encryption context
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotating AWS KMS keys
+  checked: 2026-12-13
+  expect:
+  - rotation period
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-13
+  expect:
+  - creating, storing, and renewing
+  - regional resources
+- url: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html
+  title: What is AWS Private CA?
+  checked: 2026-12-13
+  expect:
+  - private certificate authority
+  - private CAs
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  title: Amazon EC2 key pairs and Amazon EC2 instances
+  checked: 2026-12-13
+  expect:
+  - private key
+  - no way to recover a private key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/infrastructure-security.html
+  title: Infrastructure security in AWS Key Management Service
+  checked: 2026-12-13
+  expect:
+  - requires TLS 1.2
+  - recommends TLS 1.3
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html
+  title: Protecting data by using client-side encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - encrypting your data locally
+  - Amazon S3 receives your objects already encrypted
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+  title: Protecting data with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - Server-side encryption
+  - encrypts your objects before saving them
 ---
 
-## 시나리오
-
+:::brief 키 정책에서 애플리케이션 역할이 빠져 복호화에 실패했습니다
 의료 기술 애플리케이션이 환자 문서를 S3에 저장하고, 작은 토큰 몇 개를 DynamoDB에 저장합니다. 감사관은 세 가지를 묻습니다. 누가 이 데이터를 복호화할 수 있는가, 각 복호화가 승인된 서비스에 의해 이루어졌다는 것을 증명할 수 있는가, 키를 교체하면 무슨 일이 생기는가입니다. 한 개발자는 KMS `Encrypt` API를 직접 호출해 2MB 파일을 암호화하려다 오류를 받았습니다. 이 레슨에서는 KMS 키가 어떻게 동작하는지, 큰 데이터에 봉투 암호화가 필요한 이유, 키 정책이 접근을 어떻게 결정하는지 배웁니다.
+:::
 
-## 알아야 할 핵심 내용
+## AWS KMS 키, 봉투 암호화, 키 정책 활용하기
 
 ### KMS 키
 
@@ -86,7 +163,69 @@ ssh-keygen -t ed25519 -f ./dev-test-key
 
 저장 데이터 암호화만으로는 암호화되지 않은 연결로 전송되는 요청을 보호할 수 없습니다. AWS KMS는 TLS 1.2를 요구하며 TLS 1.3을 권장합니다. S3에는 TLS로 연결을 보호하는 HTTPS를 통해 데이터를 전송합니다. 버킷 정책은 `aws:SecureTransport` 조건이 false인 요청을 거부할 수 있습니다. 업로드와 다운로드 모두 HTTPS/TLS를 사용하고 이를 SSE-KMS 또는 클라이언트 측 암호화와 별개의 제어로 다룹니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "AWS KMS 키 액세스 및 봉투 암호화 점검",
+  "prompt": "app_role이 데이터 키 생성과 복호화만 수행하고 키 삭제 예약은 거부되도록 규칙을 설정하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role이 kms:GenerateDataKey 호출",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "데이터 키 생성으로 로컬 봉투 암호화를 수행합니다."
+    },
+    {
+      "label": "app_role이 kms:Decrypt 호출",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "암호화된 데이터 키 해제를 위해 allow-app-decrypt를 켜십시오."
+    },
+    {
+      "label": "app_role이 kms:ScheduleKeyDeletion 시도",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "애플리케이션 역할은 암호화 키 삭제를 예약해서는 안 됩니다."
+    }
+  ]
+}
+```
+
+## 데이터 키 생성 권한과 마스터 키 관리 권한 분리하기
 
 고객 관리형 키와 별칭을 만든 뒤, CLI v2로 사용해 보겠습니다.
 
@@ -140,27 +279,31 @@ plain = AESGCM(key).decrypt(blob["nonce"], blob["data"], None)
 
 감사관에 대한 답은 다음과 같습니다. 누가 복호화할 수 있는지는 키 정책과 IAM에서 볼 수 있고, 각 호출은 주체와 암호화 컨텍스트와 함께 CloudTrail에 기록되며, 교체는 키 자료만 바꾸므로 아무것도 다시 암호화되지 않습니다.
 
-## 흔한 실수
+:::predict AWS KMS의 봉투 암호화는 50 MB 파일을 어떻게 암호화합니까?
+KMS가 데이터 키를 생성하고 앱이 평문 데이터 키로 로컬 암호화한 뒤 암호화된 데이터 키를 저장하고 평문 키를 폐기합니다.
+:::
 
+:::warning 4 KB 초과 페이로드를 KMS Encrypt에 직접 전달하지 않기
 - **4,096바이트 한도를 모든 키에 적용하는 경우.** 이 한도는 대칭 KMS 키에 적용됩니다. 비대칭 키와 알고리즘의 문서화된 한도를 확인하십시오. 큰 객체에는 서비스 측 암호화 또는 애플리케이션 암호화 라이브러리를 선택할 수 있습니다. `GenerateDataKey`를 사용하는 봉투 암호화도 한 가지 방법입니다.
 - **평문 데이터 키를 보관하는 경우.** 사용한 뒤 버리십시오. 암호화된 키만 저장합니다.
 - **IAM은 허용하지만 키 정책은 허용하지 않는 경우.** KMS는 키 정책을 먼저 평가합니다. 주체나 루트 문장을 추가하십시오.
 - **아직 데이터를 보호하고 있는 키를 삭제하는 경우.** 데이터를 복구할 수 없게 됩니다. 먼저 비활성화하고, 기다린 뒤 삭제하십시오.
 - **복호화 시 다른 암호화 컨텍스트를 사용하는 경우.** 설계상 실패합니다. 같은 컨텍스트를 저장하거나 다시 만드십시오.
 - **교체가 데이터를 다시 암호화한다고 기대하는 경우.** 그렇지 않습니다. 이전 자료는 복호화에 계속 사용할 수 있습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens KMS 키 정책과 IAM 정책을 함께 평가하기
 - 제어와 감사 요구에 따라 AWS owned, AWS managed, customer managed 키 중에서 고르십시오.
 - 봉투 암호화를 설명하고 애플리케이션이 관리하는 데이터 키에 `GenerateDataKey`가 적합한 경우를 찾아내십시오.
 - IAM 정책과 키 정책 사이의 `AccessDeniedException`을 진단하십시오.
 - 암호화 컨텍스트로 암호문을 목적에 묶고, 교체, 비활성화, 예약 삭제를 올바르게 사용하십시오.
 - `kms:ViaService`와 grant를 사용해 키 사용을 제한하십시오.
 
-## 요약
+핵심 요약:
 
 - KMS는 키 자료를 서비스 내부에 보관합니다. 고객 관리형 키가 가장 많은 제어를 제공합니다.
 - 대칭 KMS 키의 `Encrypt`는 최대 4,096바이트를 받습니다. 큰 객체에는 서비스 측 암호화나 애플리케이션 관리 봉투 암호화 등 적절한 설계를 선택합니다.
 - 키 정책이 기본 접근 제어이며, IAM 기반 접근을 쓰는 경우 이를 허용해야 합니다.
 - 암호화 컨텍스트는 인증되고 기록되는 메타데이터를 추가하며, 복호화할 때 반드시 일치해야 합니다.
 - 교체는 키 ID와 이전 자료를 유지합니다. 삭제에는 7일에서 30일 사이의 대기 기간이 있습니다.
+:::

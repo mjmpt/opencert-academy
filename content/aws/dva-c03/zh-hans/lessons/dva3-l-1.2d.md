@@ -1,16 +1,49 @@
 ---
 id: dva3-l-1.2d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: zh-hans
-title: "使用 Lambda 事件源实现近实时数据处理"
-summary: "面向 SQS、Kinesis 与 DynamoDB Streams 的事件源映射、批处理大小与窗口、事件过滤、错误控制，以及用于 S3 与 API 事件的 Lambda。"
+title: 使用 Lambda 事件源实现近实时数据处理
+summary: 面向 SQS、Kinesis 与 DynamoDB Streams 的事件源映射、批处理大小与窗口、事件过滤、错误控制，以及用于 S3 与 API 事件的 Lambda。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html
+  title: How Lambda processes records from stream and queue-based event sources
+  checked: 2026-12-13
+  expect:
+  - event source mapping
+  - batch
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html
+  title: Using Lambda with Amazon SQS
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+  - batch size
+  - maximum concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+  title: Using Lambda with Amazon Kinesis Data Streams
+  checked: 2026-12-13
+  expect:
+  - shard
+  - parallelization factor
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+  title: Using Lambda with Amazon DynamoDB
+  checked: 2026-12-13
+  expect:
+  - trim_horizon
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html
+  title: Control which events Lambda sends to your function
+  checked: 2026-12-13
+  expect:
+  - filter
 ---
 
-## 场景
-
+:::brief 一条损坏的 SQS 记录导致整个 Lambda 批次重复重试
 一个支付团队将每笔银行卡交易保存在 DynamoDB 表中，希望在每次写入后的几秒内完成欺诈检查，同时不在支付服务中增加额外代码。第二个来自 Kinesis 流的数据源传输网页点击流事件，需要每分钟汇总一次。第三个队列存放图像处理任务，必须防止其压垮下游 API。这三种需求都可以用 Lambda **事件源映射（Event source mappings）**来解决，但每种事件源都有不同的批处理、排序与错误处理规则。
+:::
 
-## 核心知识
+## 配置 SQS、Kinesis 与 DynamoDB Streams 的事件源映射
 
 ### 什么是事件源映射
 
@@ -61,7 +94,7 @@ DynamoDB Streams 记录表的变更（流视图类型可选 `KEYS_ONLY`、`NEW_I
 
 **期望标准队列提供顺序保证。**
 
-## 实践运作方式
+## 启用部分批次响应以隔离坏消息
 
 为欺诈检查创建映射，仅保留插入操作和大额交易：
 
@@ -106,27 +139,31 @@ aws lambda create-event-source-mapping --function-name image-job \
 
 对于每分钟一次的点击流汇总，请使用带有 60 秒滚动窗口的 Kinesis 映射。每次调用都会接收来自上一批次的运行中 `state`，向其中累加数据，并在窗口的最后一次调用时返回汇总结果。请保持状态体积小巧，因为它存在大小限制。
 
-## 常见误区
+:::predict 如何避免一条格式错误的 SQS 消息导致同批次其余九条正常消息被重复处理？
+启用 ReportBatchItemFailures 并在 batchItemFailures 中仅返回失败消息的标识符。
+:::
 
+:::warning 避免因单条无效消息抛出未捕获异常拖垮整批
 - **SQS 的可见性超时低于函数超时**：会导致消息被重复处理。
 - **不使用部分批处理响应**，导致一条坏记录使整个批次被重复执行。
 - **放任毒丸记录因无限重试而阻塞流分片**。请设置最大重试次数、最大记录存活时间以及失败目标。
 - **为慢速函数配置过大的批处理大小**：一次超时会让整个批次失败并触发重试。请使批处理大小与处理耗时相匹配。
 - **忽略流的数据保留期。** 如果函数停机时间超过保留期（Kinesis 默认为 24 小时），记录会在函数读取前过期丢失。
 - **把 DynamoDB JSON 当作普通 JSON 读取。** 流记录使用带类型的格式，例如 `{"N": "5"}`。请使用 SDK 提供的反序列化器。
+:::
 
-## 考试重点
-
+:::exam-lens 为不同事件源匹配批大小、窗口与错误处理选项
 - 解释事件源映射的工作机制：Lambda 负责轮询、分批、同步调用函数，并处理消息删除或检查点推进。
 - 调优批处理大小和批处理窗口，并使用筛选条件避免不必要的函数调用。
 - 为队列（可见性超时、DLQ、部分批处理响应）和流（重试上限、记录存活时间、拆分批次、失败目标）选择正确的错误控制机制。
 - 使用最大并发数或预留并发限制对下游系统的压力。
 - 为 S3、API、流与队列场景选择正确的触发器类型。
 
-## 总结
+核心要点：
 
 - 事件源映射让 Lambda 能够从 SQS、Kinesis、DynamoDB Streams 等源读取数据，并以批次调用您的函数。
 - 批处理大小、批处理窗口和筛选条件用于在延迟、成本与调用次数之间取得平衡。
 - 队列通过可见性超时和 DLQ 实现重试；流按顺序重试且可能阻塞分片，因此需要配置重试上限、拆分批次与失败目标。
 - 部分批处理响应可避免重复执行已成功的记录。
 - 最大并发数和预留并发能够保护下游系统。
+:::

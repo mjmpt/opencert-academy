@@ -1,16 +1,38 @@
 ---
 id: dva3-l-1.3d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: pt-br
-title: "Estratégias de cache com Amazon ElastiCache e DynamoDB Accelerator"
-summary: "Estratégias de carregamento sob demanda, write-through e TTL, mecanismos do ElastiCache, DAX para DynamoDB, e onde mais o cache se encaixa na AWS."
+title: Estratégias de cache com Amazon ElastiCache e DynamoDB Accelerator
+summary: Estratégias de carregamento sob demanda, write-through e TTL, mecanismos do ElastiCache, DAX para DynamoDB, e onde mais o cache se encaixa na AWS.
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  title: Caching strategies (Amazon ElastiCache)
+  checked: 2026-12-13
+  expect:
+  - lazy loading
+  - write-through
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+  title: In-memory acceleration with DynamoDB Accelerator (DAX)
+  checked: 2026-12-13
+  expect:
+  - dax
+  - microsecond
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
 ---
 
-## Cenário
-
+:::brief Consultas intensas ao catálogo elevam a CPU do banco durante promoções
 Um site de notícias lê os mesmos 2.000 artigos populares de um banco de dados milhares de vezes por minuto. A CPU do banco está em 80 por cento e os tempos de página dobraram. Os editores também reclamam que, depois que corrigem um erro de digitação, o texto antigo continua aparecendo por uma hora. Um cache vai resolver a carga, mas a estratégia errada traz dados desatualizados, um cold start depois de uma reinicialização ou um cache cheio de artigos que ninguém lê. Você vai escolher uma estratégia de cache e um serviço.
+:::
 
-## O que você precisa saber
+## Comparar Amazon ElastiCache e DynamoDB Accelerator (DAX)
 
 ### Por que usar cache
 
@@ -52,7 +74,7 @@ O **DAX** é um cache em memória totalmente gerenciado, **feito para o DynamoDB
 
 **Cachear dados por usuário sob uma chave compartilhada.** Um usuário vê os dados de outro. Inclua o usuário ou o tenant na chave.
 
-## Como funciona na prática
+## Aplicar cache-aside, write-through e invalidação por TTL
 
 Implemente o carregamento sob demanda com TTL e invalidação. O exemplo usa o cliente `redis` do Python com um endpoint do ElastiCache:
 
@@ -104,27 +126,31 @@ item = table.get_item(Key={"sku": "A-100"})["Item"]   # served from the item cac
 
 Meça depois: acompanhe a taxa de acertos do cache, as remoções (evictions) e a carga de leitura do banco. Uma taxa de acertos baixa significa que o TTL é curto demais, que as chaves são específicas demais, ou que o conjunto de trabalho não cabe na memória.
 
-## Armadilhas comuns
+:::predict Um catálogo no DynamoDB precisa de latência em microssegundos com mínima mudança de código. Qual cache se encaixa melhor?
+DynamoDB Accelerator (DAX) fornece um cache em memória compatível com a API projetado especificamente para DynamoDB.
+:::
 
+:::warning Evitar armazenar em cache dados altamente mutáveis sem estratégia
 - **Nenhum plano de invalidação.** Os usuários veem dados desatualizados até o TTL acabar. Apague ou atualize as chaves nas gravações, e escolha um TTL que combine com a tolerância do negócio.
 - **Cache sem TTL.** O cache enche de dados desatualizados e não usados, e remove chaves úteis.
 - **TTLs idênticos para muitas chaves.** Uma expiração em massa envia um pico ao banco. Adicione jitter.
 - **Usar DAX para leituras fortemente consistentes.** Essas leituras ignoram o cache e não ganham nada.
 - **Usar o cache como única cópia.** Caches são descartáveis. O banco continua sendo a fonte da verdade.
 - **Colocar o ElastiCache fora do caminho de rede da aplicação.** Ele é exclusivo da VPC. Uma função Lambda precisa estar na VPC (com uma rota até ele) para alcançá-lo.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher DAX para leituras em microssegundos no DynamoDB versus ElastiCache
 - Escolha carregamento sob demanda, write-through ou TTL a partir das necessidades declaradas (frescor, custo de gravação, resiliência a falhas do cache).
 - Escolha DAX para acesso ao DynamoDB com muitas leituras e consistência eventual, e o ElastiCache para outros bancos ou estruturas mais ricas.
 - Escolha entre compatível com Redis e Memcached pela necessidade de replicação, persistência e tipos de dados.
 - Reconheça onde o cache do API Gateway ou do CloudFront tira carga do back-end.
 - Identifique problemas de desatualização, de cache frio e de avalanche.
 
-## Resumo
+Pontos principais:
 
 - Caches trocam frescor por velocidade e alívio do banco.
 - O carregamento sob demanda preenche o cache conforme a necessidade. O write-through mantém o cache atual ao custo de uma gravação extra. Um TTL limita a desatualização.
 - O ElastiCache oferece mecanismos compatíveis com Valkey e Redis OSS, e com Memcached. O DAX é o cache específico do DynamoDB, compatível com a API.
 - Leituras fortemente consistentes ignoram o DAX.
 - Invalide na gravação, coloque jitter nos TTLs e use chaves corretas para o cache.
+:::

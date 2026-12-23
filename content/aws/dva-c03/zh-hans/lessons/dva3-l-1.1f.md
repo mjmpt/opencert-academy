@@ -1,16 +1,39 @@
 ---
 id: dva3-l-1.1f
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "使用 Amazon Kinesis Data Streams 处理流式数据"
-summary: "分片、分区键、生产者与消费者、限流与热分片，以及数据流与队列的差异。"
+title: 使用 Amazon Kinesis Data Streams 处理流式数据
+summary: 分片、分区键、生产者与消费者、限流与热分片，以及数据流与队列的差异。
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html
+  title: Amazon Kinesis Data Streams terminology and concepts
+  checked: 2026-12-13
+  expect:
+  - shard
+  - partition key
+  - sequence number
+- url: https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+  title: Quotas and limits (Amazon Kinesis Data Streams)
+  checked: 2026-12-13
+  expect:
+  - 1 mb
+  - 2 mb
+  - 1,000 records
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams?
+  checked: 2026-12-13
+  expect:
+  - kinesis data streams
 ---
 
-## 场景
-
+:::brief 点击流峰值压垮了单个 Kinesis 分片
 一家车队追踪公司每隔几秒就会从 20,000 辆卡车接收一次 GPS 位置。仪表板必须以几秒内的延迟展示实时位置，计费作业在一小时后需要同一份数据，而异常检测器希望在修复缺陷后重放昨天的数据。队列只会把每条消息交给一个消费者然后将其删除。团队需要一个数据流：有序的记录集合，且允许多个消费者独立读取并支持重放。您将使用 Amazon Kinesis Data Streams。
+:::
 
-## 核心知识
+## 建模 Kinesis 分片、分区键、保留期与顺序保证
 
 ### 流、分片与记录
 
@@ -66,7 +89,7 @@ Amazon Kinesis Data Streams 是一项托管服务，用于按顺序摄取和处�
 
 **假设严格一次处理。** 生产者重试可能写入重复记录，消费者故障后也可能重新读取记录。请确保处理逻辑具备幂等性。
 
-## 实践运作方式
+## 扩展分片吞吐并防止热点分区键
 
 使用 AWS CLI v2 创建一个包含两个分片的流并写入一条记录：
 
@@ -112,27 +135,31 @@ def send(positions):
 
 当某个批次中包含导致消费者失败的毒丸记录时，流消费者可能会**阻塞在该分片上**，因为它会按顺序不断重试同一批次，直到成功或记录过期。Lambda 允许您通过最大记录存活时间、重试次数、出错时拆分批次以及失败目标配置来限制这种影响（详见 Lambda 相关课程）。
 
-## 常见误区
+:::predict 多个分析应用需要回放过去 24 小时的有序点击事件。SQS 与 Kinesis Data Streams 哪个更合适？
+Amazon Kinesis Data Streams 更合适，它按分区键保持顺序并支持多消费者回放保留记录。
+:::
 
+:::warning 避免使用将写入集中到单分片的静态分区键
 - **低基数分区键。** 会导致单个热分片、触发限流并造成其他分片容量闲置。请选择拥有大量且分布均匀取值的键。
 - **期望跨分片全局有序。** 顺序仅在分片内保证。如果多个实体间需要保证顺序，请为每个排序域使用同一个键。
 - **忽略 `FailedRecordCount`。** `PutRecords` 调用本身返回成功时，其中部分记录可能已失败。请仅重试失败的记录。
 - **在适合 SQS 的场景使用 Kinesis。** 如果您只需要将每条消息交给一个工作进程并在处理后删除，队列会更简单且成本更低。
 - **放任消费者滞后超过保留期。** 记录默认在 24 小时后过期。请延长保留期或修复消费者处理瓶颈。
 - **多个消费者共享读取吞吐量。** 它们会平分每个分片每秒 2 MB 的额度。当消费者超过一两个时，请启用增强型扇出。
+:::
 
-## 考试重点
-
+:::exam-lens 在可回放流场景下对比 Kinesis Data Streams 与 SQS
 - 当需要有序记录、多个独立消费者或数据重放时，选择流而不是队列。
 - 将 `ProvisionedThroughputExceededException` 诊断为热分片或分片不足，并通过优化分区键、增加分片或切换为按需模式来解决。
 - 使用分片迭代器类型从正确位置开始读取，并为独立吞吐需求启用增强型扇出。
 - 正确处理 `PutRecords` 中的部分失败。
 - 匹配对应服务：Data Firehose 用于投递到存储，Flink 用于流分析，Lambda 用于轻量级处理。
 
-## 总结
+核心要点：
 
 - 流由一组分片组成。具有相同分区键的记录会按顺序进入同一个分片。
 - 在预置模式下，每个分片支持每秒 1 MB 和 1,000 条记录的写入，以及每秒 2 MB 的读取。保留期默认 24 小时，最长 365 天。
 - 预置模式需要分片规划，按需模式会自动为您扩缩容。
 - 消费者各自维护读取位置并支持重放。增强型扇出为每个消费者提供专属吞吐量。
 - 使用高基数分区键，并仅重试 `PutRecords` 中失败的记录。
+:::

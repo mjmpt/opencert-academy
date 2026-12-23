@@ -1,16 +1,67 @@
 ---
 id: dva3-l-1.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "从代码调用 AWS：SDK、CLI、重试与弹性"
-summary: "SDK 和 CLI 如何签名并发送请求，采用指数退避与抖动的重试如何运作，以及如何为调用 AWS 和第三方服务构建弹性机制。"
+title: 从代码调用 AWS：SDK、CLI、重试与弹性
+summary: SDK 和 CLI 如何签名并发送请求，采用指数退避与抖动的重试如何运作，以及如何为调用 AWS 和第三方服务构建弹性机制。
+sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - retry
+  - backoff
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html
+  title: Error handling with DynamoDB
+  checked: 2026-12-13
+  expect:
+  - provisionedthroughputexceededexception
+  - exponential backoff
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+  title: Configuration and credential file settings (AWS CLI)
+  checked: 2026-12-13
+  expect:
+  - credentials
+  - profile
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro documentation overview
+  checked: 2026-12-13
+  expect:
+  - Spec-driven coding
+  - generating code, tests
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Carry out a conversation with the Converse API
+  checked: 2026-12-13
+  expect:
+  - Converse API
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html
+  title: DVA-C03 in-scope AWS services
+  checked: 2026-12-13
+  expect:
+  - Amazon Bedrock AgentCore
+  - Amazon Quick
+  - Kiro
+- url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+  title: Converse (Amazon Bedrock Runtime API Reference)
+  checked: 2026-12-13
+  expect:
+  - modelId
+  - stopReason
 ---
 
-## 场景
-
+:::brief SDK 重试将瞬时限流放大为重复扣款
 您团队的导入作业每晚向 Amazon DynamoDB 复制 40,000 条记录。它每周两次会在中途因 `ProvisionedThroughputExceededException` 而失败，还有一次因为合作伙伴定价 API 停止响应而挂起了一个小时。该作业通过 SDK 调用 AWS，并通过普通 HTTP 调用合作伙伴接口。您必须让这两种调用都能在短暂故障中存活下来，同时避免对已经不堪重负的服务雪上加霜。
+:::
 
-## 核心知识
+## 安全配置 SDK 客户端、重试、超时与退避
 
 ### 每个 AWS 服务都是一个 HTTPS API
 
@@ -98,7 +149,55 @@ Kiro 支持规范驱动开发。应使需求、设计和实现任务保持可审
 
 常见错误包括不经测试就合并生成代码、未经政策批准发送敏感数据、向应用程序授予过宽的 IAM 权限，以及直接执行生成的输出。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "排查 SDK 重试与重复扣款故障",
+  "prompt": "下游短暂变慢后，支付工作进程出现 ThrottlingException 激增并产生两笔重复扣款。请选择下一步。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "工作进程无延迟地在紧循环中立即重试。哪种做法能安全化解重试风暴？",
+      "choices": [
+        {
+          "label": "使用带抖动的有界指数退避与幂等令牌",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "重试流量趋于平稳，重复扣款停止",
+          "explain": "带抖动退避减少争用，幂等键防止重复副作用。"
+        },
+        {
+          "label": "在零延迟下将最大重试次数翻倍",
+          "verdict": "avoid",
+          "outcome": "限流更严重，重复写入进一步增加",
+          "explain": "立即重试只会进一步压垮已限流的下游端点。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "服务器已提交写入后客户端仍超时。如何安全确认状态？",
+      "choices": [
+        {
+          "label": "使用相同的幂等键重试，让服务器完成去重",
+          "verdict": "best",
+          "outcome": "服务器返回既有结果而不会重复扣款",
+          "explain": "网络结果不确定时，幂等性确保重试安全。"
+        },
+        {
+          "label": "每次重试都生成新的订单 ID",
+          "verdict": "avoid",
+          "outcome": "每次重试都会创建一笔新扣款",
+          "explain": "更换键值会使服务端去重失效。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 将重试与抖动（jitter）及幂等键结合
 
 支持处理程序接收获准的模型 ID 和已由脱敏步骤处理的工单摘要。该调用会在同一请求中返回草稿。检查 `stopReason`，并在使用文本前交由人工审查。模型输出仍应视为不可信数据。
 
@@ -178,27 +277,31 @@ class Breaker:
 
 当您在脚本中调试“访问被拒绝”错误时，若想确认 CLI 将使用哪组凭证，请运行 `aws sts get-caller-identity`。它会打印账号 ID 以及 SDK 凭证链最终解析出的主体 ARN，这是检查作业是否按预期角色运行的最快方式。
 
-## 常见误区
+:::predict 为什么在短暂限流期间给指数退避加上抖动（jitter）会有帮助？
+抖动会把重试时间分散开，避免所有客户端同时涌回而加剧下游限流。
+:::
 
+:::warning 避免在非幂等写操作上无限制重试
 - **重试所有错误。** `AccessDeniedException` 和 `ValidationException` 重试后仍会失败。仅重试限流、5xx 和网络错误。
 - **不带退避的重试。** 紧密的重试循环会把短暂的性能下降演变成全面故障，因为所有客户端都在同时冲击服务端。
 - **不设置超时。** 挂起的依赖项会拖垮您的 Lambda 直至达到函数最大超时时间，您还得为等待时间付费。
 - **忽略 `UnprocessedItems` 或分页令牌。** 作业表面上报告成功，实际上数据却遗漏了。
 - **在代码或容器镜像中硬编码访问密钥。** 请改用角色和凭证提供程序链，并将本地密钥保存在 `~/.aws/credentials` 配置文件中。
 - **盲目重试非幂等调用。** 重试“银行卡扣款”可能会造成重复扣款。请使用幂等性密钥。
+:::
 
-## 考试重点
-
+:::exam-lens 诊断限流、超时与重试风暴
 - 为限流场景选择带抖动的指数退避，并了解 SDK 默认已经启用了重试机制。
 - 区分应当重试的错误（限流、5xx）与应当修复的错误（4xx 授权与验证错误）。
 - 识别断路器模式用于应对故障第三方依赖，死信队列用于承接持续失败的任务。
 - 解释凭证提供程序链的工作方式，以及为什么角色优于嵌入式密钥。
 - 在代码中正确处理分页与部分批处理失败。
 
-## 总结
+核心要点：
 
 - SDK 和 CLI 负责对 API 调用进行签名，并通过凭证提供程序链查找凭证。
 - 使用带抖动的指数退避重试限流和临时性错误；不要重试授权或验证错误。
 - 为每个客户端设置超时时间和最大尝试次数。
 - 对第三方调用使用断路器、降级回退和幂等性密钥。
 - 对分页令牌以及批处理调用返回的 `UnprocessedItems` 进行循环处理。
+:::

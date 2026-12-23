@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Multi-step fulfillment needs branching, waits, and compensation
 A logistics company wants to react to three things: a parcel scan event from its own application, a file landing in an S3 bucket, and a nightly job at 02:00. Each should start different code, and a new team wants to add a fourth consumer without touching the producers. Later the same company needs a multi-step "return parcel" process: create a label, wait for a customer to scan it, refund the payment, and compensate if the refund fails. You will use Amazon EventBridge for the first need and AWS Step Functions for the second.
+:::
 
-## What you need to know
+## Compare Amazon EventBridge routing and AWS Step Functions workflows
 
 ### Amazon EventBridge: bus, event, rule, target
 
@@ -105,7 +105,7 @@ Use EventBridge to **route** events to independent consumers (choreography). Use
 
 **Choreographing a process that needs rollback.** Many rules reacting to each other cannot easily undo steps. Use Step Functions with a `Catch` path.
 
-## How it works in practice
+## Model event rules, retries, and catch paths explicitly
 
 Create a custom bus and two rules with the AWS CLI v2:
 
@@ -159,27 +159,31 @@ For the "return parcel" process, the ASL below retries the refund twice with bac
 }
 ```
 
-## Common pitfalls
+:::predict When should a team choose AWS Step Functions over direct EventBridge rules alone?
+Choose Step Functions when the workflow needs explicit state transitions, parallel branches, waits, retries, or rollback steps tracked in one execution.
+:::
 
+:::warning Avoid hiding complex workflow state inside chained Lambda calls
 - **Rule matches but target never runs.** Check the target's permission (Lambda resource policy, SQS queue policy, IAM role). EventBridge reports the failure in the `FailedInvocations` metric.
 - **Believing `PutEvents` is all or nothing.** Inspect `FailedEntryCount` and retry the failed entries.
 - **No DLQ on a rule target.** Undeliverable events are lost after the retry window.
 - **Pattern too broad or mistyped.** A pattern that never matches produces silence. Test with `test-event-pattern` and a real sample event.
 - **Using Standard workflows for very high volume short jobs.** Per-transition pricing adds up. Express workflows fit that case.
 - **Writing retries inside every Lambda in a workflow.** Declare `Retry` and `Catch` in the state machine, so behavior is visible in one place.
+:::
 
-## Exam focus
-
+:::exam-lens Pick EventBridge choreography versus Step Functions orchestration
 - Pick EventBridge for routing and filtering events to multiple targets, and Step Functions for coordinated, multi-step workflows.
 - Write or read an event pattern and decide whether an event matches.
 - Know schedule rules (rate and cron), archives and replay, and DLQs for failed target delivery.
 - Choose Standard versus Express workflows from duration, volume and exactly-once needs.
 - Apply `Retry` and `Catch` in a state machine for error handling and compensation.
 
-## Summary
+Key takeaways:
 
 - EventBridge routes events from a bus to targets with rules, using event patterns or schedules.
 - Add retry policy and a DLQ to targets. Check `FailedEntryCount` after `PutEvents`.
 - Archive and replay help new consumers and recovery.
 - Step Functions state machines (ASL) orchestrate steps with declared Retry, Catch, Choice, Parallel and Map.
 - Standard workflows are long running and exactly-once, Express workflows are short and high volume.
+:::

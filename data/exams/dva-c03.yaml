@@ -4,6 +4,7 @@ exams:
     vendor: AWS
     name: "AWS Certified Developer Associate"
     code: DVA-C03
+    archetype: dev-code
     version: "DVA-C03, in use beginning 2026-12-01"
     target_for_content: true
     version_notes: "AWS states DVA-C03 began general availability on 2026-12-01. It replaced DVA-C02, whose last exam date was 2026-11-30."

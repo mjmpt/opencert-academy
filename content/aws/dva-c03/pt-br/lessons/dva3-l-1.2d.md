@@ -1,16 +1,49 @@
 ---
 id: dva3-l-1.2d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: pt-br
-title: "Processar dados quase em tempo real com origens de eventos do Lambda"
-summary: "Mapeamentos de origem de evento para SQS, Kinesis e DynamoDB Streams, tamanho e janela de lote, filtragem de eventos, controles de erro, e o Lambda para eventos do S3 e de APIs."
+title: Processar dados quase em tempo real com origens de eventos do Lambda
+summary: Mapeamentos de origem de evento para SQS, Kinesis e DynamoDB Streams, tamanho e janela de lote, filtragem de eventos, controles de erro, e o Lambda para eventos do S3 e de APIs.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html
+  title: How Lambda processes records from stream and queue-based event sources
+  checked: 2026-12-13
+  expect:
+  - event source mapping
+  - batch
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html
+  title: Using Lambda with Amazon SQS
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+  - batch size
+  - maximum concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+  title: Using Lambda with Amazon Kinesis Data Streams
+  checked: 2026-12-13
+  expect:
+  - shard
+  - parallelization factor
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+  title: Using Lambda with Amazon DynamoDB
+  checked: 2026-12-13
+  expect:
+  - trim_horizon
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html
+  title: Control which events Lambda sends to your function
+  checked: 2026-12-13
+  expect:
+  - filter
 ---
 
-## Cenário
-
+:::brief Uma mensagem SQS inválida força retentativa de todo o lote na Lambda
 Uma equipe de pagamentos guarda cada transação de cartão em uma tabela do DynamoDB e quer uma verificação de fraude em poucos segundos após cada gravação, sem adicionar código ao serviço de pagamentos. Um segundo fluxo, vindo de um stream do Kinesis, traz eventos de cliques no site que precisam ser resumidos uma vez por minuto. Uma terceira fila guarda jobs de imagem que não podem sobrecarregar uma API downstream. Os três casos podem ser resolvidos com **mapeamentos de origem de evento** (event source mappings) do Lambda, mas cada origem tem regras diferentes de lotes, ordem e erros.
+:::
 
-## O que você precisa saber
+## Configurar event source mappings para SQS, Kinesis e DynamoDB Streams
 
 ### O que é um mapeamento de origem de evento
 
@@ -61,7 +94,7 @@ O DynamoDB Streams registra as mudanças de uma tabela (o tipo de visão do stre
 
 **Esperar ordem de uma fila padrão.**
 
-## Como funciona na prática
+## Habilitar resposta parcial de lotes para isolar registros problemáticos
 
 Crie o mapeamento para a verificação de fraude, mantendo apenas inserções e valores altos:
 
@@ -106,27 +139,31 @@ aws lambda create-event-source-mapping --function-name image-job \
 
 Para o resumo de cliques minuto a minuto, use um mapeamento do Kinesis com uma janela tumbling de 60 segundos. A invocação recebe o `state` acumulado do lote anterior, soma a ele e, na última invocação da janela, devolve os totais. Mantenha o estado pequeno, porque ele tem limite de tamanho.
 
-## Armadilhas comuns
+:::predict Como evitar que uma mensagem SQS malformada faça nove mensagens saudáveis do mesmo lote serem reprocessadas?
+Habilite ReportBatchItemFailures no event source mapping e retorne apenas os IDs com falha em batchItemFailures.
+:::
 
+:::warning Evitar lançar erro não tratado por causa de uma única mensagem inválida
 - **Visibility timeout menor que o timeout da função** em SQS: as mensagens são processadas duas vezes.
 - **Não usar resposta parcial de lote**, então um registro ruim repete o lote inteiro.
 - **Deixar um registro envenenado bloquear um shard de stream** com novas tentativas infinitas. Defina um número máximo de novas tentativas, idade máxima do registro e um destino em caso de falha.
 - **Tamanho de lote enorme com uma função lenta**: um timeout perde o lote inteiro e o repete. Ajuste o tamanho do lote ao tempo de processamento.
 - **Esquecer a retenção do stream.** Se a função ficar parada por mais tempo do que a retenção (24 horas por padrão no Kinesis), os registros se perdem antes que ela possa lê-los.
 - **Ler JSON do DynamoDB como JSON comum.** Os registros de stream usam valores tipados, como `{"N": "5"}`. Use o desserializador do SDK.
+:::
 
-## Foco do exame
-
+:::exam-lens Ajustar tamanho de lote, janela e tratamento de erros por fonte
 - Explique um mapeamento de origem de evento: o Lambda consulta, agrupa, invoca de forma síncrona e cuida da exclusão ou do checkpoint.
 - Ajuste o tamanho do lote e a janela de lote, e use critérios de filtro para evitar invocações desnecessárias.
 - Escolha os controles de erro certos para filas (tempo de visibilidade, DLQ, lote parcial) e para streams (limite de tentativas, idade do registro, divisão do lote, destino em caso de falha).
 - Limite a pressão sobre sistemas downstream com concorrência máxima ou concorrência reservada.
 - Escolha o tipo de gatilho para cenários de S3, API, stream e fila.
 
-## Resumo
+Pontos principais:
 
 - Um mapeamento de origem de evento permite que o Lambda leia do SQS, do Kinesis, do DynamoDB Streams e de outras origens, e chame sua função com lotes.
 - Tamanho do lote, janela de lote e filtros trocam latência por custo e número de invocações.
 - Filas repetem por meio do tempo de visibilidade e de uma DLQ. Streams repetem em ordem e podem bloquear um shard, então defina limites de tentativas, divisão do lote e um destino em caso de falha.
 - Respostas parciais de lote evitam repetir registros que já deram certo.
 - Concorrência máxima e concorrência reservada protegem sistemas downstream.
+:::

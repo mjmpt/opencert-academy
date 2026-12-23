@@ -1,16 +1,40 @@
 ---
 id: dva3-l-1.1f
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: es
-title: "Datos en streaming con Amazon Kinesis Data Streams"
-summary: "Fragmentos, claves de partición, productores y consumidores, limitación de tráfico y fragmentos calientes, y en qué se diferencian los flujos de las colas."
+title: Datos en streaming con Amazon Kinesis Data Streams
+summary: Fragmentos, claves de partición, productores y consumidores, limitación de tráfico y fragmentos calientes, y en qué se diferencian los flujos de las colas.
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html
+  title: Amazon Kinesis Data Streams terminology and concepts
+  checked: 2026-12-13
+  expect:
+  - shard
+  - partition key
+  - sequence number
+- url: https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+  title: Quotas and limits (Amazon Kinesis Data Streams)
+  checked: 2026-12-13
+  expect:
+  - 1 mb
+  - 2 mb
+  - 1,000 records
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams?
+  checked: 2026-12-13
+  expect:
+  - kinesis data streams
 ---
 
-## Escenario
-
+:::brief Un pico de clics satura una sola shard de Kinesis
 Una empresa de seguimiento de flotas recibe una posición GPS cada pocos segundos de 20,000 camiones. El panel debe mostrar las posiciones con un retraso de unos segundos, el trabajo de facturación necesita los mismos datos una hora después, y el detector de anomalías quiere volver a procesar los datos de ayer después de corregir un error. Una cola entregaría cada mensaje a un solo consumidor y lo borraría. El equipo necesita un flujo: registros ordenados que varios consumidores puedan leer de forma independiente y reproducir. Usará Amazon Kinesis Data Streams.
+:::
 
-## Lo que necesita saber
+## Modelar shards, claves de partición, retención y orden en Kinesis
+
 ### Flujo, fragmento y registro
 
 Amazon Kinesis Data Streams es un servicio administrado para ingerir y procesar registros de datos en tiempo real en orden. Los términos básicos:
@@ -65,7 +89,7 @@ Servicios relacionados: **Amazon Data Firehose** entrega datos en streaming a S3
 
 **Suponer exactamente una vez.** Los reintentos del productor pueden escribir duplicados, y los consumidores pueden releer después de un fallo. Haga el procesamiento idempotente.
 
-## Cómo funciona en la práctica
+## Escalar el rendimiento de shards y evitar claves calientes
 
 Cree un flujo con dos fragmentos y escriba un registro con AWS CLI v2:
 
@@ -111,27 +135,31 @@ El consumidor del panel es una función Lambda con un mapeo de origen de eventos
 
 Cuando un lote contiene un registro envenenado que hace fallar a un consumidor, este puede quedar **bloqueado en ese fragmento**, porque reintenta el mismo lote, en orden, hasta que tiene éxito o el registro caduca. Lambda permite limitar este comportamiento con una edad máxima del registro, un número de reintentos, la división del lote en caso de error y un destino de fallo (se explica en las lecciones de Lambda).
 
-## Errores comunes
+:::predict Varias aplicaciones de analítica deben reproducir las últimas 24 horas de eventos ordenados. ¿Encaja mejor SQS o Kinesis Data Streams?
+Amazon Kinesis Data Streams encaja mejor porque conserva el orden por clave de partición y permite a múltiples consumidores reproducir registros retenidos.
+:::
 
+:::warning Evitar claves estáticas que concentren escrituras en una sola shard
 - **Clave de partición de baja cardinalidad.** Un fragmento caliente, limitación de tráfico y capacidad inactiva en los demás. Elija una clave con muchos valores usados de manera uniforme.
 - **Esperar orden global.** El orden solo existe por fragmento. Si el orden importa entre entidades, usa una clave por cada dominio de orden.
 - **Ignorar `FailedRecordCount`.** `PutRecords` devuelve éxito en la llamada mientras algunos registros fallaron. Reintente solo esos.
 - **Usar Kinesis donde encaja SQS.** Si solo necesita entregar cada mensaje a un trabajador y borrarlo, una cola es más simple y barata.
 - **Dejar que los consumidores se retrasen más allá de la retención.** Los registros caducan a las 24 horas por defecto. Aumente la retención o corrija el consumidor.
 - **Varios consumidores sobre el rendimiento compartido.** Se reparten 2 MB por segundo por fragmento. Use fan-out mejorado cuando tenga más de un par.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Comparar Kinesis Data Streams frente a SQS para flujos reproducibles
 - Elija un flujo en lugar de una cola cuando necesite registros ordenados, varios consumidores independientes o repetición.
 - Diagnostique `ProvisionedThroughputExceededException` como un fragmento caliente o un número insuficiente de fragmentos, y corríjalo con una mejor clave de partición, más fragmentos o el modo bajo demanda.
 - Use los tipos de iterador de fragmento para empezar desde el punto correcto, y el fan-out mejorado para obtener rendimiento dedicado.
 - Gestione los fallos parciales de `PutRecords`.
 - Relacione los servicios: Firehose para la entrega a almacenes, Flink para la analítica de flujos, Lambda para el procesamiento sencillo.
 
-## Resumen
+Puntos clave:
 
 - Un flujo es un conjunto de fragmentos. Los registros con la misma clave de partición van al mismo fragmento, en orden.
 - En el modo aprovisionado, un fragmento recibe 1 MB y 1,000 registros por segundo, y entrega 2 MB por segundo. La retención es de 24 horas por defecto y puede llegar a 365 días.
 - El modo aprovisionado requiere planificar fragmentos; el modo bajo demanda escala por usted.
 - Los consumidores conservan su propia posición y pueden repetir. El fan-out mejorado da a cada uno su propio rendimiento.
 - Use claves de partición de alta cardinalidad y reintente solo los registros fallidos de `PutRecords`.
+:::

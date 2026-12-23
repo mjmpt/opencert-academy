@@ -1,16 +1,83 @@
 ---
 id: dva3-l-3.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.1
+- dva3-3.3
 lang: zh-hans
-title: "准备部署构件：打包、AWS SAM 与 CloudFormation 模板"
-summary: "构建 Lambda zip 与容器镜像包、使用 AWS SAM 和 CloudFormation 描述基础设施、使用参数、输出和内部函数，以及按环境管理依赖项与配置。"
+title: 准备部署构件：打包、AWS SAM 与 CloudFormation 模板
+summary: 构建 Lambda zip 与容器镜像包、使用 AWS SAM 和 CloudFormation 描述基础设施、使用参数、输出和内部函数，以及按环境管理依赖项与配置。
+sources:
+- url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html
+  title: "AWS CLI describe-stacks command reference"
+  checked: 2026-12-23
+  expect: ["describe-stacks", "OutputValue"]
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+  title: Deploying Lambda functions as .zip file archives
+  checked: 2026-12-13
+  expect:
+  - deployment package
+  - zip
+- url: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+  title: Create a Lambda function using a container image
+  checked: 2026-12-13
+  expect:
+  - container image
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
+  title: What is the AWS Serverless Application Model (AWS SAM)?
+  checked: 2026-12-13
+  expect:
+  - serverless application model
+  - transform
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html
+  title: sam build
+  checked: 2026-12-13
+  expect:
+  - sam build
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html
+  title: CloudFormation template sections
+  checked: 2026-12-13
+  expect:
+  - parameters
+  - outputs
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
+  title: Intrinsic function reference (CloudFormation)
+  checked: 2026-12-13
+  expect:
+  - fn::getatt
+  - ref
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+  title: What is Amazon Elastic Container Registry?
+  checked: 2026-12-13
+  expect:
+  - repository
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Build and manage container images for deployment
+  - Use API Gateway features and resources
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+  title: Comparison of DVA-C02 and DVA-C03
+  checked: 2026-12-13
+  expect:
+  - Amazon API Gateway stages and custom domains
+  - Amazon API Gateway stages and custom domains
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Image tag mutability (Amazon ECR)
+  checked: 2026-12-13
+  expect:
+  - tag mutability
+  - Image tag mutability
+
 ---
 
-## 场景
-
+:::brief 模板引用了未打包代码导致部署失败
 一个团队以三个 Lambda 函数、一个 API Gateway API 和一张 DynamoDB 表的形式发布订单服务。目前开发人员在笔记本电脑上打包代码并在控制台中上传。上周一次生产环境部署失败，原因是笔记本电脑上的某个库版本比测试版本更新，而且没人能说清正在运行的是哪份代码。变更工单要求提供可重复的构件：构建一次相同的包，附带版本进行存储，并通过模板部署到 dev、test 和 prod，仅变更其中的设置。本课介绍如何准备该构件以及部署它的模板。
+:::
 
-## 核心知识
+## 使用 AWS SAM 与 CloudFormation 模板打包工件
 
 ### 什么是构件
 
@@ -67,7 +134,52 @@ DVA-C03 明确纳入了部署用容器映像的管理。根据经过审核的 Do
 
 将环境值保存在构件之外。AWS AppConfig 可以分发应用程序配置。Systems Manager Parameter Store 或 Secrets Manager 可以保存需要受保护访问的值。API Gateway 阶段为 REST API 提供按阶段区分的调用 URL。阶段变量可以选择相应的 Lambda 别名或集成设置。自定义域可以将公共路径映射到 API 阶段。这些设置允许一个 API 定义服务于 dev 和 prod，同时保持端点和配置分离。发布前，请确认每个阶段都指向预期的别名、域映射和账户资源。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-3-1-cfn-output-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "artifact.yaml",
+  "title": "在 CloudFormation 堆栈输出中显示存储桶名称",
+  "prompt": "更新 artifact.yaml，使 ArtifactsBucket 使用 Type: AWS::S3::Bucket 且 Outputs.BucketName 使用 !Ref ArtifactsBucket。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: Build artifact bucket\nResources:\n  ArtifactsBucket:\n    Type: TODO\nOutputs:\n  BucketName:\n    Value: TODO\n",
+  "hint": "请设置 Type: AWS::S3::Bucket 和 Value: !Ref ArtifactsBucket",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "请将每个 TODO 替换为有效的 CloudFormation 资源类型或内置引用。"
+    }
+  ],
+  "tests": [
+    {
+      "name": "声明 AWS::S3::Bucket 资源",
+      "mustMatch": "^ {4}Type: +(?:AWS::S3::Bucket|\"AWS::S3::Bucket\"|\\x27AWS::S3::Bucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "S3 存储桶资源已正确声明。",
+      "failMsg": "请在 ArtifactsBucket 下设置 Type: AWS::S3::Bucket。"
+    },
+    {
+      "name": "使用 !Ref ArtifactsBucket 返回 BucketName",
+      "mustMatch": "^ {4}Value: +!Ref +(?:ArtifactsBucket|\"ArtifactsBucket\"|\\x27ArtifactsBucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "输出会动态解析创建的存储桶名称。",
+      "failMsg": "请在 Outputs.BucketName 下设置 Value: !Ref ArtifactsBucket。"
+    }
+  ]
+}
+```
+
+堆栈部署完成后，在 CloudFormation 控制台中打开 **Outputs** 选项卡，或运行下方只读 AWS CLI 命令。将 `artifact-store-dev` 和区域替换为实际堆栈的名称及区域。
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name artifact-store-dev --region us-east-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue | [0]' \
+  --output text
+```
+
+示例结果为 `artifact-store-dev-artifactsbucket-ht4tvjc7w9`。如果查询现有堆栈却没有返回存储桶名称，请查看完整的 `Outputs` 列表，确认已部署模板使用准确的键 `BucketName`。
+
+## 管理参数、输出与可复现的工件路径
 
 团队向代码库中添加了一个 SAM 模板：
 
@@ -133,24 +245,27 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 
 在 SAM 模板中，该函数使用 `PackageType: Image`，并将 `ImageUri` 指向该不可变标签。
 
-## 常见误区
+:::predict 在部署 CloudFormation 堆栈之前执行 `sam package`（上传到 S3）的目的是什么？
+将本地代码上传至 S3 并把模板引用改写为 S3 URI，使 CloudFormation 能够可复现地部署。
+:::
 
+:::warning 避免在模板中硬编码账号 ID 或本地路径
 - **为每个环境重新构建构件。** 您测试的是一个构建，发布的却是另一个。请构建一次，提升同一个构件。
 - **原生依赖项构建在错误的平台上。** 请使用 `sam build --use-container` 或在与函数相同的架构（`arm64` 或 `x86_64`）上构建。
 - **在代码中硬编码环境值。** 请使用参数、来自模板的环境变量或 Parameter Store。
 - **部署 `latest` 镜像。** 您会失去对运行内容的追踪，回滚也会变成猜测。请使用不可变标签或摘要。
 - **忘记 `CAPABILITY_IAM` 或 `CAPABILITY_NAMED_IAM`。** 未确认该能力时，创建 IAM 角色的模板将部署失败。
 - **在容器镜像函数上使用层。** 不受支持。请将文件放入镜像中。
+:::
 
-## 考试重点
-
+:::exam-lens 理清 sam build、package 与 deploy 顺序
 - 为 Lambda 函数在 zip 包、层和容器镜像之间做出选择。
 - 阅读和编写 SAM 与 CloudFormation 模板：参数、输出、`Ref`、`Fn::GetAtt`、`Fn::Sub`、导出。
 - 了解 `sam build`、`sam package` 和 `sam deploy` 的作用以及构件存储的位置。
 - 将特定于环境的配置保留在构件之外。
 - 使用 ECR 设置（不可变标签、扫描、生命周期）管理容器构件。
 
-## 总结
+核心要点：
 
 - 构件只需构建一次，应具有版本且不可变，并在各环境间提升。
 - Lambda 接受 zip 包（可选配层）或来自 ECR 的容器镜像。
@@ -158,3 +273,4 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 - SAM 简化了无服务器模板，SAM CLI 负责构建、打包和部署。
 - 环境设置来自参数、变量、Parameter Store、别名和阶段，而不是代码本身。
 - ECR 不可变标签和扫描使容器构件可追溯且更安全。
+:::

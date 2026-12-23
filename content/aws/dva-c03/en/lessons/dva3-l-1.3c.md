@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Flash sale triggers ProvisionedThroughputExceededException in DynamoDB
 The finance team will launch a flash-sale site. The DynamoDB table will see almost no traffic for days and then 20,000 writes per second for ten minutes. Sessions must expire automatically after 30 minutes, an audit service needs every change to the table in near real time, and a money transfer must either debit one account and credit another, or do nothing. You need to pick a capacity mode and use TTL, streams and transactions correctly.
+:::
 
-## What you need to know
+## Manage DynamoDB capacity modes, TTL, streams, and transactions
 
 ### Capacity modes
 
@@ -87,7 +87,55 @@ A **stream** is an ordered log of item-level changes (insert, modify, remove) ke
 
 **Reading expired items and trusting them.** Check the expiry in code.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-1-3c-dynamodb-throttle",
+  "type": "branch",
+  "title": "Diagnose DynamoDB throttling during a flash sale",
+  "prompt": "Checkout writes hit ProvisionedThroughputExceededException even though aggregate table metrics look moderate. Pick the right diagnostic path.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "start": "check",
+  "nodes": {
+    "check": {
+      "prompt": "All flash-sale writes share one partition key value (productId=PROMO). What explains the throttling?",
+      "choices": [
+        {
+          "label": "A hot partition key concentrates traffic beyond a single partition's limit",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "You isolate the key skew causing throttling despite spare table capacity",
+          "explain": "Uneven key distribution creates hot partitions even when total capacity is high."
+        },
+        {
+          "label": "Disable TTL to free write capacity immediately",
+          "verdict": "avoid",
+          "outcome": "TTL deletions are background operations and do not fix key skew",
+          "explain": "TTL does not consume provisioned write capacity units."
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "How can the team spread writes evenly across partitions?",
+      "choices": [
+        {
+          "label": "Add a higher-cardinality key or write-sharding suffix and query across shards",
+          "verdict": "best",
+          "outcome": "Write load distributes across partitions and throttling drops",
+          "explain": "Distributing keys removes the single-partition bottleneck."
+        },
+        {
+          "label": "Replace Query calls with parallel Scans during the sale",
+          "verdict": "avoid",
+          "outcome": "Scans consume far more read capacity and worsen contention",
+          "explain": "Scans read the entire table instead of targeting specific items."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Diagnose hot partitions, burst consumption, and atomic updates
 
 Choose **on-demand** for the flash-sale table and enable TTL on `expiresAt`:
 
@@ -141,27 +189,31 @@ If account A-1 has less than 250, the condition fails, nothing changes in either
 
 To size a provisioned table instead: 400 strongly consistent reads per second of 6 KB items need 400 x 2 = 800 RCU. 100 writes per second of 1.5 KB items need 100 x 2 = 200 WCU. Add Application Auto Scaling with a target utilization of about 70 percent so capacity follows the load.
 
-## Common pitfalls
+:::predict When should you choose DynamoDB Transactions over separate PutItem and UpdateItem calls?
+Use transactions when multiple items must succeed or fail together atomically with ACID guarantees.
+:::
 
+:::warning Avoid relying on DynamoDB TTL for exact second-level deletion
 - **Forgetting to round item sizes up.** A 1.1 KB write is 2 WCU, a 4.1 KB read is 2 RCU.
 - **Using TTL as an exact timer.** Expiry can lag. Filter on the timestamp when correctness matters.
 - **TTL in milliseconds.** The attribute must be epoch **seconds**, or items are never or wrongly expired.
 - **Assuming the stream keeps data forever.** Records are available for 24 hours. A consumer that is down longer loses them.
 - **Transactions everywhere.** They cost double and have limits. Use a conditional write for single-item atomicity.
 - **Provisioned capacity for a spiky workload.** Throttling during the spike, waste afterward. Use on-demand or scheduled scaling.
+:::
 
-## Exam focus
-
+:::exam-lens Pick on-demand, provisioned, transactions, or streams by need
 - Compute RCU and WCU for item size, consistency and transactions.
 - Pick on-demand or provisioned from the traffic pattern and cost goal.
 - Use TTL correctly (epoch seconds, deletion not immediate) and DynamoDB Streams (24 hours, view types) for change processing.
 - Choose `TransactWriteItems` for all-or-nothing across items, and `ClientRequestToken` for idempotency.
 - Diagnose `ProvisionedThroughputExceededException` and respond with backoff, capacity or key redesign.
 
-## Summary
+Key takeaways:
 
 - 1 RCU is one strongly consistent 4 KB read per second, 1 WCU is one 1 KB write per second. Eventually consistent reads cost half, transactions cost double.
 - On-demand fits unknown or spiky traffic, provisioned fits steady load and uses auto scaling.
 - TTL deletes expired items for free, but not instantly.
 - Streams record item changes for 24 hours and feed Lambda and other consumers.
 - Transactions are all-or-nothing across up to 100 actions.
+:::

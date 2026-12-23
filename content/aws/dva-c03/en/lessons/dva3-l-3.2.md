@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bug reaches staging because local tests skipped alias routing
 A developer changes the discount logic in an order function. The only way to test today is to deploy to the shared dev account and click through the app, which takes ten minutes per try, and twice this month an untested change reached the function that production traffic uses because everyone deploys to `$LATEST`. The team lead opens a ticket: developers must test locally with realistic events, each environment must call its own version of the code, and the API must route dev, test and prod traffic to the matching function without separate code. This lesson shows the tools for that.
+:::
 
-## What you need to know
+## Test locally with SAM CLI, Lambda versions/aliases, and API stages
 
 ### Levels of testing for serverless code
 
@@ -60,11 +60,11 @@ Local runs use the credentials of your profile when the code calls AWS, so the f
 
 ### Lambda versions
 
-When you **publish a version**, Lambda takes a snapshot of the function's code and configuration and gives it a number (1, 2, 3...). A published version is immutable. `$LATEST` is the editable, unpublished copy. A version has its own ARN (`...:function:orders:7`), so a client that calls version 7 always gets the same code.
+When you **publish a version**, Lambda takes a snapshot of the function's code and configuration and gives it a sequential number (1, 2, 3). A published version is immutable. `$LATEST` is the editable, unpublished copy. A version has its own ARN (`arn:aws:lambda:region:account:function:orders:7`), so a client that calls version 7 always gets the same code.
 
 ### Lambda aliases
 
-An **alias** is a named pointer to a version, for example `dev`, `test` and `prod`, with its own ARN (`...:function:orders:prod`). Event sources, API Gateway integrations and other services should call an alias, never `$LATEST`. Promoting a release means updating the alias to a new version; rolling back means pointing it back. An alias can also have a **weighted routing configuration**: send, for example, 90 percent of invocations to version 7 and 10 percent to version 8. That is the basis of canary deployments (covered in the CI/CD lessons). Permissions for an alias are separate: a resource policy that allows API Gateway to call `orders:prod` does not allow it to call `orders:dev`.
+An **alias** is a named pointer to a version, for example `dev`, `test` and `prod`, with its own ARN (`arn:aws:lambda:region:account:function:orders:prod`). Event sources, API Gateway integrations and other services should call an alias, never `$LATEST`. Promoting a release means updating the alias to a new version; rolling back means pointing it back. An alias can also have a **weighted routing configuration**: send, for example, 90 percent of invocations to version 7 and 10 percent to version 8. That is the basis of canary deployments (covered in the CI/CD lessons). Permissions for an alias are separate: a resource policy that allows API Gateway to call `orders:prod` does not allow it to call `orders:dev`.
 
 ### API Gateway stages and stage variables
 
@@ -84,7 +84,7 @@ A REST API **deployment** is a snapshot of the API configuration, and a **stage*
 
 API Gateway can return **mock integrations** (a response without any backend), useful for front-end teams before the backend exists. For data, use separate tables or buckets per environment (named by the template's `Stage` parameter), seeded with synthetic records, never copies of production personal data.
 
-## How it works in practice
+## Promote immutable versions instead of pointing aliases at $LATEST
 
 The developer tests the discount change locally:
 
@@ -129,27 +129,31 @@ aws lambda add-permission --function-name "orders:prod" \
 
 If version 8 misbehaves in prod, `update-alias --function-version 7` rolls back in seconds without a new build.
 
-## Common pitfalls
+:::predict Why should an API Gateway production stage point to a Lambda alias backed by a published version rather than `$LATEST`?
+Published versions are immutable, so an alias gives predictable routing and instant rollback without risking accidental edits to `$LATEST`.
+:::
 
+:::warning Avoid editing $LATEST in place while validating a release
 - **Pointing integrations at `$LATEST`.** Any deploy changes production behavior. Use aliases.
 - **Expecting local tests to catch IAM problems.** Local runs use your own credentials. Test permissions in a deployed dev stage.
 - **Forgetting the permission for each alias.** API Gateway gets a 500 error ("invalid permissions") when the stage variable points to an alias it may not invoke.
 - **Editing a published version.** Versions are immutable. Change `$LATEST` and publish a new version.
 - **Using production data in dev.** Use synthetic data and separate resources per stage.
 - **Redeploying the API but not the stage.** REST API changes take effect only after you create a deployment for the stage.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish immutable Lambda versions from mutable aliases
 - Pick the SAM CLI command for local testing of a function (`sam local invoke`) or an API (`sam local start-api`), and know how to generate events.
 - Explain Lambda versions versus aliases, and use aliases for environments and rollback.
 - Use API Gateway stages and stage variables to route each stage to a Lambda alias.
 - Know when to use mocks (unit tests, API mock integrations) and when a deployed test environment is needed.
 - Recognize weighted aliases as the way to test a new version with a share of traffic.
 
-## Summary
+Key takeaways:
 
 - Test in layers: unit tests with mocks, local runs with the SAM CLI, then deployed dev and test stages.
 - `sam local invoke`, `generate-event`, `start-api` and `start-lambda` cover local testing.
 - A Lambda version is an immutable snapshot; an alias is a movable, permission-scoped pointer to one or two versions.
 - API Gateway stages point at deployments, and stage variables let one API call a different alias per stage.
 - Promotion and rollback are alias and stage updates, not rebuilds.
+:::

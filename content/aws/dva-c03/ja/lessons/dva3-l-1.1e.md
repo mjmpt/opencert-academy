@@ -1,16 +1,51 @@
 ---
 id: dva3-l-1.1e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ja
-title: "Amazon API Gateway で API を構築する"
-summary: "REST API と HTTP API、Lambda プロキシ統合、リクエストの検証、マッピングとステータスコードの上書き、スロットリング、使用量プラン、CORS を説明します。"
+title: Amazon API Gateway で API を構築する
+summary: REST API と HTTP API、Lambda プロキシ統合、リクエストの検証、マッピングとステータスコードの上書き、スロットリング、使用量プラン、CORS を説明します。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+  title: Choose between REST APIs and HTTP APIs (Amazon API Gateway)
+  checked: 2026-12-13
+  expect:
+  - http api
+  - rest api
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+  title: Lambda proxy integrations in API Gateway
+  checked: 2026-12-13
+  expect:
+  - statuscode
+  - body
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html
+  title: Request validation for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - validat
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html
+  title: Usage plans and API keys for REST APIs
+  checked: 2026-12-13
+  expect:
+  - usage plan
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html
+  title: CORS for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cors
 ---
 
-## シナリオ
-
+:::brief 公開 REST API で過剰呼び出しの制限とトークン認可が必要
 モバイルアプリのチームは、商品と注文のための公開 API を必要としています。バージョン 1 では、バックエンドが返すものをそのまま返していました。最初の 1 週間で 3 つの問題が起きました。形式の不正な JSON の本文で Lambda 関数がクラッシュしたこと、1 つのパートナーが API に大量のリクエストを送り、全員の速度が落ちたこと、そして Web のフロントエンドがブラウザから API を呼び出せず CORS エラーになったことです。あなたは API の層を担当しており、バックエンドを書き直さずに 3 つすべてを修正しなければなりません。
+:::
 
-## 押さえておくべきこと
+## API Gateway の統合、ステージ、throttling、認証を設定する
 
 ### API Gateway の役割
 
@@ -56,7 +91,70 @@ API Gateway は、いくつかのレベルでスロットリングします。�
 
 **再デプロイを忘れること。** REST API の変更は、ステージへの**デプロイメント**を作成して初めて有効になります。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1e-apigw-lifecycle",
+  "mode": "flow",
+  "platform": "Amazon API Gateway",
+  "title": "API Gateway の REST API で POST /orders リクエストを追う",
+  "caption": "この REST API は JWT オーソライザー、リクエスト検証、Lambda 統合を使用します。",
+  "trademark": "AWS 公式ドキュメントに基づく説明図です。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "HTTPS リクエスト"
+    },
+    {
+      "id": "auth",
+      "label": "Authorizer",
+      "sub": "JWT / orders.write"
+    },
+    {
+      "id": "throttle",
+      "label": "Stage & Throttle",
+      "sub": "レートとバースト上限"
+    },
+    {
+      "id": "backend",
+      "label": "Integration",
+      "sub": "Lambda または HTTP"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. HTTPS リクエスト受信",
+      "note": "API Gateway が TLS を終端しルートとメソッドを照合します。",
+      "activeNodes": [
+        "client"
+      ]
+    },
+    {
+      "label": "2. 認可を評価",
+      "note": "JWT オーソライザーは POST /orders のトークンを検証します。有効期限切れなら 401、有効なトークンに必須の orders.write スコープがなければ 403 が返ります。",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "3. throttling と検証を適用",
+      "note": "検証を有効にすると、不正なリクエスト本文に 400 が返ることがあります。上限を超えたリクエストには 429 が返ることがあります。どちらも Lambda 統合の呼び出し前に発生します。",
+      "activeNodes": [
+        "throttle"
+      ]
+    },
+    {
+      "label": "4. バックエンド統合を呼び出し",
+      "note": "認可済みリクエストが Lambda または HTTP エンドポイントを呼び出します。",
+      "activeNodes": [
+        "backend"
+      ]
+    }
+  ]
+}
+```
+
+## バックエンドエラー、CORS、リクエスト検証を適切に処理する
 
 正しいステータスコードと CORS ヘッダーを返す Lambda プロキシのハンドラーは次のとおりです。
 
@@ -117,24 +215,27 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 
 バックエンドが単にテーブルへ書き込むだけの場合は、**AWS サービス統合**を使って Lambda 関数を取り除けます。統合リクエストは JSON の本文を DynamoDB の `PutItem` 呼び出しに対応付け、API Gateway は `dynamodb:PutItem` を許可するロールを引き受けます。部品が減るため、遅延とコストが下がります。その代わり、VTL のテンプレートはテストしにくくなります。
 
-## よくある落とし穴
+:::predict Lambda が呼ばれる前に API Gateway が 403 や 401 を返す場合、最初にどこを調べますか。
+Lambda ハンドラーの前に、API Gateway のオーソライザー、リソースポリシー、使用量プランキー、IAM 権限を確認します。
+:::
 
-- **誤ったプロキシの形で返すこと。** `statusCode` がない、または `body` が文字列ではないと `502` になります。`json.dumps(...)` を返してください。
+:::warning 認可確認なしでバックエンド Lambda を公開しない
+- **誤ったプロキシの形で返すこと。** `statusCode` がない、または `body` が文字列ではないと `502` になります。`json.dumps(payload)` を返してください。
 - **CORS を `OPTIONS` だけに設定すること。** 関数が `Access-Control-Allow-Origin` を送らないと、ブラウザは実際のレスポンスを依然として遮断します。
 - **API キーを認証として使うこと。** 誰でもキーをコピーできます。IAM、Cognito、または Lambda オーソライザーと組み合わせてください。
 - **Lambda の中だけで検証すること。** 不正な呼び出しのたびに料金が発生します。ゲートウェイで検証してください。
 - **ゲートウェイのタイムアウトを無視すること。** 統合には最大時間があります。長いジョブは `202 Accepted` で応答し、非同期で（キューや Step Functions を使って）完了させてください。
 - **HTTP API で足りる場合に REST API を選ぶ、またはその逆をすること。** HTTP API には、使用量プランやリクエストの検証を追加できません。
+:::
 
-## 試験のポイント
-
+:::exam-lens REST API と HTTP API、各オーソライザーの挙動を区別する
 - 必要な機能から、REST、HTTP、WebSocket API を選べるようにしてください。
 - Lambda プロキシのレスポンス形式と、その形式が不正なときの `502` の症状を理解してください。
 - モデルを使ったリクエストの検証で、ゲートウェイで不正な入力を拒否し、マッピングテンプレートや統合レスポンスでデータを変換し、ステータスコードを上書きできるようにしてください。
 - 使用量プラン、API キー、スロットリングを適用してバックエンドを守り、キーは認証ではないことを理解してください。
 - プリフライトと実際のレスポンスの両方に正しいヘッダーを付けて、CORS エラーを修正できるようにしてください。
 
-## まとめ
+重要なポイント:
 
 - API Gateway は、認証、スロットリング、検証、変換によってバックエンドの前に立ちます。
 - REST API は最も多くの機能を持ち、HTTP API は安くシンプルです。
@@ -142,3 +243,4 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 - モデルとバリデーターは、バックエンドが実行される前に `400` を返します。
 - 使用量プランは API キーを通じてクライアントを計測し、スロットリングします。API キーは認証にはなりません。
 - CORS には、プリフライトと実際のレスポンスの両方に正しいヘッダーが必要です。
+:::

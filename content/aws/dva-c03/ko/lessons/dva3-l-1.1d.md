@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.1d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ko
-title: "Amazon EventBridge와 AWS Step Functions를 이용한 이벤트 기반 패턴"
-summary: "이벤트 버스, 규칙과 이벤트 패턴, 스케줄, 데드레터 큐, 그리고 Step Functions 상태 머신이 더 나은 조정자가 되는 경우를 설명합니다."
+title: Amazon EventBridge와 AWS Step Functions를 이용한 이벤트 기반 패턴
+summary: 이벤트 버스, 규칙과 이벤트 패턴, 스케줄, 데드레터 큐, 그리고 Step Functions 상태 머신이 더 나은 조정자가 되는 경우를 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html
+  title: Amazon EventBridge rules
+  checked: 2026-12-13
+  expect:
+  - rule
+  - event bus
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html
+  title: Amazon EventBridge event patterns
+  checked: 2026-12-13
+  expect:
+  - event pattern
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html
+  title: Using dead-letter queues in EventBridge
+  checked: 2026-12-13
+  expect:
+  - dead-letter
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  title: Handling errors in Step Functions workflows
+  checked: 2026-12-13
+  expect:
+  - retry
+  - catch
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html
+  title: Choosing workflow type in Step Functions
+  checked: 2026-12-13
+  expect:
+  - express
+  - standard
 ---
 
-## 시나리오
-
+:::brief 다단계 주문 처리가 분기, 대기, 보상을 필요로 합니다
 물류 회사는 세 가지 일에 반응하려고 합니다. 자체 애플리케이션에서 발생하는 택배 스캔 이벤트, S3 버킷에 올라오는 파일, 매일 밤 02:00에 실행되는 작업입니다. 각 이벤트는 서로 다른 코드를 시작해야 하며, 새로 들어온 팀이 생산자를 건드리지 않고 네 번째 소비자를 추가하고 싶어 합니다. 나중에 같은 회사는 여러 단계로 이루어진 "반품 택배" 프로세스도 필요로 합니다. 운송장을 만들고, 고객이 스캔할 때까지 기다리고, 결제를 환불하며, 환불이 실패하면 보상 작업을 수행해야 합니다. 첫 번째 요구에는 Amazon EventBridge를, 두 번째 요구에는 AWS Step Functions를 사용합니다.
+:::
 
-## 알아야 할 핵심 내용
+## Amazon EventBridge 라우팅과 AWS Step Functions 워크플로 비교하기
 
 ### Amazon EventBridge: 버스, 이벤트, 규칙, 대상
 
@@ -77,7 +109,7 @@ EventBridge는 이벤트를 독립된 소비자에게 **라우팅**할 때(코�
 
 **롤백이 필요한 프로세스를 코레오그래피로 구현하는 경우.** 서로 반응하는 규칙이 많으면 단계를 되돌리기 어렵습니다. `Catch` 경로가 있는 Step Functions를 사용해야 합니다.
 
-## 실무 작동 방식
+## 이벤트 규칙, 재시도, Catch 경로를 명시적으로 모델링하기
 
 AWS CLI v2로 사용자 지정 버스와 규칙 두 개를 만듭니다.
 
@@ -131,27 +163,31 @@ assert resp["FailedEntryCount"] == 0   # PutEvents can partially fail
 }
 ```
 
-## 흔한 실수
+:::predict 단독 EventBridge 규칙 대신 AWS Step Functions를 선택해야 하는 경우는 언제입니까?
+명시적 상태 전이, 병렬 분기, 대기, 재시도, 롤백을 하나의 실행으로 추적해야 할 때입니다.
+:::
 
+:::warning 복잡한 워크플로 상태를 연쇄 Lambda 호출 속에 숨기지 않기
 - **규칙은 일치하는데 대상이 실행되지 않는 경우.** 대상의 권한(Lambda 리소스 정책, SQS 큐 정책, IAM 역할)을 확인하십시오. EventBridge는 실패를 `FailedInvocations` 지표로 보고합니다.
 - **`PutEvents`가 전부 성공하거나 전부 실패한다고 믿는 경우.** `FailedEntryCount`를 확인하고 실패한 항목을 재시도해야 합니다.
 - **규칙 대상에 DLQ가 없는 경우.** 전달할 수 없는 이벤트는 재시도 기간이 지나면 사라집니다.
 - **패턴이 너무 넓거나 오타가 있는 경우.** 전혀 일치하지 않는 패턴은 아무 반응도 만들지 않습니다. `test-event-pattern`과 실제 샘플 이벤트로 테스트하십시오.
 - **매우 많은 짧은 작업에 Standard 워크플로를 쓰는 경우.** 전환마다 요금이 붙어 금액이 빠르게 쌓입니다. 그런 경우에는 Express 워크플로가 맞습니다.
 - **워크플로의 모든 Lambda 안에 재시도를 작성하는 경우.** 상태 머신에 `Retry`와 `Catch`를 선언하면 동작이 한 곳에 보입니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens EventBridge 코레오그래피와 Step Functions 오케스트레이션 구분하기
 - 여러 대상으로 이벤트를 라우팅하고 필터링할 때는 EventBridge를, 조정된 다단계 워크플로에는 Step Functions를 선택합니다.
 - 이벤트 패턴을 작성하거나 읽고, 이벤트가 일치하는지 판단할 수 있어야 합니다.
 - 스케줄 규칙(rate와 cron), 아카이브와 리플레이, 대상 전달 실패를 위한 DLQ를 알고 있어야 합니다.
 - 실행 시간, 규모, 정확히 한 번 실행의 필요성에 따라 Standard와 Express 워크플로를 고릅니다.
 - 오류 처리와 보상을 위해 상태 머신에 `Retry`와 `Catch`를 적용합니다.
 
-## 요약
+핵심 요약:
 
 - EventBridge는 규칙으로 버스의 이벤트를 대상에 라우팅합니다. 이벤트 패턴이나 스케줄을 사용합니다.
 - 대상에는 재시도 정책과 DLQ를 추가합니다. `PutEvents` 뒤에는 `FailedEntryCount`를 확인합니다.
 - 아카이브와 리플레이는 새 소비자와 복구에 도움이 됩니다.
 - Step Functions 상태 머신(ASL)은 선언된 Retry, Catch, Choice, Parallel, Map으로 단계를 조정합니다.
 - Standard 워크플로는 장시간 실행되며 정확히 한 번 실행되고, Express 워크플로는 짧고 대량으로 실행됩니다.
+:::

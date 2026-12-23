@@ -1,16 +1,50 @@
 ---
 id: dva3-l-1.2d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: es
-title: "Procesar datos casi en tiempo real con orígenes de eventos de Lambda"
-summary: "Mapeos de origen de eventos para SQS, Kinesis y DynamoDB Streams, tamaño de lote y ventana, filtrado de eventos, controles de error, y Lambda para eventos de S3 y API."
+title: Procesar datos casi en tiempo real con orígenes de eventos de Lambda
+summary: Mapeos de origen de eventos para SQS, Kinesis y DynamoDB Streams, tamaño de lote y ventana, filtrado de eventos, controles de error, y Lambda para eventos de S3 y API.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html
+  title: How Lambda processes records from stream and queue-based event sources
+  checked: 2026-12-13
+  expect:
+  - event source mapping
+  - batch
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html
+  title: Using Lambda with Amazon SQS
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+  - batch size
+  - maximum concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+  title: Using Lambda with Amazon Kinesis Data Streams
+  checked: 2026-12-13
+  expect:
+  - shard
+  - parallelization factor
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+  title: Using Lambda with Amazon DynamoDB
+  checked: 2026-12-13
+  expect:
+  - trim_horizon
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html
+  title: Control which events Lambda sends to your function
+  checked: 2026-12-13
+  expect:
+  - filter
 ---
 
-## Escenario
-
+:::brief Un mensaje SQS defectuoso obliga a reintentar todo el lote de Lambda
 El equipo de pagos guarda cada transacción con tarjeta en una tabla de DynamoDB y quiere una comprobación antifraude a los pocos segundos de cada escritura, sin añadir código al servicio de pagos. Un segundo flujo, de un stream de Kinesis, transporta eventos de navegación web que deben resumirse una vez por minuto. Una tercera cola contiene trabajos de imágenes que no deben sobrecargar una API aguas abajo. Los tres casos se pueden resolver con **mapeos de origen de eventos** de Lambda, pero cada origen tiene reglas distintas de lotes, orden y errores.
+:::
 
-## Lo que necesita saber
+## Configurar event source mappings para SQS, Kinesis y DynamoDB Streams
+
 ### Qué es un mapeo de origen de eventos
 
 Un **mapeo de origen de eventos (ESM, event source mapping)** es un recurso de Lambda que **lee de un origen por usted** e invoca su función con lotes. No escribe un bucle de sondeo. Lambda consulta el origen (SQS, Kinesis, DynamoDB Streams, Amazon MQ, Kafka y otros), construye un lote, invoca la función de forma sincrónica con ese lote y, si tiene éxito, borra los mensajes o avanza la posición. El rol de ejecución debe tener permiso para leer del origen (por ejemplo `sqs:ReceiveMessage`, `sqs:DeleteMessage`, `sqs:GetQueueAttributes` o las acciones de lectura de Kinesis).
@@ -60,7 +94,7 @@ DynamoDB Streams registra los cambios de una tabla (el tipo de vista del flujo e
 
 **Esperar orden de una cola estándar.**
 
-## Cómo funciona en la práctica
+## Habilitar respuesta parcial de lotes para aislar mensajes fallidos
 
 Cree el mapeo para la comprobación antifraude, conservando solo las inserciones y los importes grandes:
 
@@ -105,27 +139,31 @@ aws lambda create-event-source-mapping --function-name image-job \
 
 Para el resumen de clics por minuto, use un mapeo de Kinesis con una ventana de tumbado de 60 segundos. La invocación recibe el `state` acumulado del lote anterior, lo suma y, en la última invocación de la ventana, devuelve los totales. Mantenga el estado pequeño, porque tiene un límite de tamaño.
 
-## Errores comunes
+:::predict ¿Cómo evitar que un mensaje SQS mal formado obligue a reprocesar otros nueve mensajes sanos del mismo lote?
+Active ReportBatchItemFailures en el event source mapping y devuelva solo los identificadores fallidos en batchItemFailures.
+:::
 
+:::warning Evitar lanzar un error no controlado por un solo mensaje inválido
 - **Tiempo de visibilidad menor que el tiempo límite de la función** en SQS: los mensajes se procesan dos veces.
 - **No usar la respuesta de lote parcial**, de modo que un registro malo repite todo el lote.
 - **Dejar que un registro envenenado bloquee un fragmento de flujo** con reintentos infinitos. Configure el número máximo de reintentos, la edad máxima del registro y un destino en caso de fallo.
 - **Un tamaño de lote enorme con una función lenta**: un tiempo límite pierde todo el lote y lo reintenta. Ajuste el tamaño del lote al tiempo de procesamiento.
 - **Olvidar la retención del flujo.** Si la función está caída más tiempo que la retención (24 horas por defecto en Kinesis), los registros se pierden antes de que pueda leerlos.
 - **Leer el JSON de DynamoDB como JSON normal.** Los registros de stream usan valores tipados como `{"N": "5"}`. Use el deserializador del SDK.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Ajustar tamaño de lote, ventana y manejo de errores por fuente
 - Explique un mapeo de origen de eventos: Lambda consulta, agrupa, invoca de forma sincrónica y gestiona el borrado o el punto de control.
 - Ajuste el tamaño del lote y la ventana de lotes, y use los criterios de filtrado para evitar invocaciones innecesarias.
 - Elija los controles de error adecuados para colas (tiempo de visibilidad, DLQ, lote parcial) y para flujos (límite de reintentos, edad del registro, división en dos, destino en caso de fallo).
 - Limite la presión aguas abajo con la concurrencia máxima o la concurrencia reservada.
 - Elija el tipo de disparador para escenarios de S3, API, flujos y colas.
 
-## Resumen
+Puntos clave:
 
 - Un mapeo de origen de eventos permite que Lambda lea de SQS, Kinesis, DynamoDB Streams y otros, y llame a su función con lotes.
 - El tamaño del lote, la ventana de lotes y los filtros equilibran latencia frente a costo y número de invocaciones.
 - Las colas reintentan mediante el tiempo de visibilidad y una DLQ. Los flujos reintentan en orden y pueden bloquear un fragmento, así que define límites de reintentos, división en dos y un destino en caso de fallo.
 - Las respuestas de lote parcial evitan repetir los registros que tuvieron éxito.
 - La concurrencia máxima y la concurrencia reservada protegen los sistemas aguas abajo.
+:::

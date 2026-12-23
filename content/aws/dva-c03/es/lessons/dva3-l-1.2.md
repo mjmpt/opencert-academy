@@ -1,16 +1,55 @@
 ---
 id: dva3-l-1.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: es
-title: "Configurar funciones de AWS Lambda"
-summary: "Manejador, runtime, memoria, tiempo límite, variables de entorno, capas, versiones y alias, extensiones y roles de ejecución, con los límites documentados."
+title: Configurar funciones de AWS Lambda
+summary: Manejador, runtime, memoria, tiempo límite, variables de entorno, capas, versiones y alias, extensiones y roles de ejecución, con los límites documentados.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html
+  title: Configuring Lambda function options
+  checked: 2026-12-13
+  expect:
+  - memory
+  - timeout
+- url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  title: Lambda quotas
+  checked: 2026-12-13
+  expect:
+  - 10,240
+  - environment variables
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  title: Using Lambda environment variables
+  checked: 2026-12-13
+  expect:
+  - environment variables
+  - encryption
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+  title: Managing Lambda dependencies with layers
+  checked: 2026-12-13
+  expect:
+  - layers
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+  title: Lambda function aliases
+  checked: 2026-12-13
+  expect:
+  - alias
+  - weighted
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html
+  title: Defining Lambda function permissions with an execution role
+  checked: 2026-12-13
+  expect:
+  - execution role
 ---
 
-## Escenario
-
+:::brief El despliegue de Lambda falla por handler y timeout incorrectos
 Un desarrollador despliega una nueva función de redimensionado de imágenes. Funciona con una imagen de prueba de 3 MB, luego agota el tiempo con una foto de 40 MB, lee la base de datos equivocada en el entorno de pruebas porque la cadena de conexión está escrita en el código, y falla con "acceso denegado" al escribir el resultado en S3. En una revisión de código recorre cada ajuste que tiene una función Lambda, y cuál de ellos resuelve cada síntoma.
+:::
 
-## Lo que necesita saber
+## Configurar handler, runtime, memoria, timeout y variables de entorno
+
 ### Las piezas de una función
 
 Una función de AWS Lambda es su código más su configuración. Los ajustes principales:
@@ -50,7 +89,47 @@ Un **disparador** es lo que invoca la función: API Gateway, S3, SQS, EventBridg
 
 **Una capa compilada para el runtime o la arquitectura equivocados.** Una biblioteca nativa compilada para x86_64 falla en arm64.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-1-2-lambda-sam-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "template.yaml",
+  "title": "Configurar una función AWS Lambda en AWS SAM",
+  "prompt": "Actualice template.yaml para que OrderFunction configure Handler: app.lambda_handler, MemorySize: 512 y Timeout: 30.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\nResources:\n  OrderFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      CodeUri: src/\n      Runtime: python3.12\n      Handler: TODO\n      MemorySize: TODO\n      Timeout: TODO\n",
+  "hint": "Reemplace los tres TODO por: Handler: app.lambda_handler, MemorySize: 512, Timeout: 30",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "Reemplace cada marcador TODO por el valor de propiedad SAM requerido."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Configura Handler en app.lambda_handler",
+      "mustMatch": "^ {6}Handler: +(?:app\\.lambda_handler|\"app\\.lambda_handler\"|\\x27app\\.lambda_handler\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "El handler coincide con el módulo Python y la función de entrada.",
+      "failMsg": "Configure Handler: app.lambda_handler."
+    },
+    {
+      "name": "Asigna 512 MB de memoria",
+      "mustMatch": "^ {6}MemorySize: +512(?: +#.*)? *\\r?$",
+      "okMsg": "MemorySize configurado en 512 MB para equilibrar CPU y coste.",
+      "failMsg": "Configure MemorySize: 512."
+    },
+    {
+      "name": "Establece Timeout en 30 segundos",
+      "mustMatch": "^ {6}Timeout: +30(?: +#.*)? *\\r?$",
+      "okMsg": "Timeout configurado en 30 segundos.",
+      "failMsg": "Configure Timeout: 30."
+    }
+  ]
+}
+```
+
+## Inicializar clientes reutilizables del SDK fuera de la función handler
 
 Corrija los tres síntomas del escenario.
 
@@ -122,27 +201,31 @@ El objeto `context` expone el nombre de la función, la versión, el id de la so
 | Paquete zip | 50 MB comprimido, 250 MB descomprimido | Usa una imagen o S3 por encima de eso |
 | Imagen de contenedor | Hasta 10 GB | Se envía a ECR |
 
-## Errores comunes
+:::predict En AWS Lambda, ¿qué otro recurso escala proporcionalmente cuando aumenta la memoria configurada?
+La potencia de CPU asignada escala en proporción a la memoria, lo que puede acortar la duración de funciones intensivas en cómputo.
+:::
 
+:::warning Evitar guardar estado duradero en el sistema temporal /tmp
 - **Confundir el rol de ejecución con la política de recursos.** Un "acceso denegado" al llamar a S3 desde la función es un problema del rol de ejecución. Un "acceso denegado" cuando S3 o API Gateway invocan la función es un problema de la política de recursos.
 - **Poner secretos en variables de entorno sin protección.** Cualquiera con acceso a la configuración puede leerlos. Use un almacén de secretos.
 - **Ajustar solo el tiempo límite.** Una función limitada por CPU sigue lenta con poca memoria. Suba la memoria para acelerarla, y el costo puede incluso bajar porque se ejecuta menos tiempo.
 - **Apuntar los disparadores a `$LATEST`.** Cambia sin que lo note. Use una versión publicada o un alias.
 - **Crear clientes del SDK dentro del manejador.** Paga la configuración en cada llamada. Créelos en el ámbito global.
 - **Tratar `/tmp` como almacenamiento.** Desaparece con el entorno. Use S3, EFS o DynamoDB para datos duraderos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Relacionar el ajuste de memoria con la asignación de CPU y límites
 - Elija qué ajuste resuelve un síntoma: memoria para la lentitud por CPU, tiempo límite para trabajos largos, manejador para errores de importación, rol de ejecución para el permiso de salida.
 - Use variables de entorno para la configuración y conozca su límite de tamaño y la opción de KMS, y use un almacén de secretos para las credenciales.
 - Use versiones y alias (con enrutamiento ponderado) para los despliegues y las reversiones.
 - Elija entre paquete zip, capas e imagen de contenedor según los límites que decide cada opción.
 - Entienda que los límites de cada ajuste de Lambda vienen de la página de cuotas, y que la CPU escala con la memoria.
 
-## Resumen
+Puntos clave:
 
 - Una función es código más runtime, manejador, arquitectura, memoria, tiempo límite, rol, almacenamiento y variables de entorno.
 - La memoria determina la CPU. El tiempo límite está acotado. Las variables de entorno suman 4 KB y pueden usar una clave KMS administrada por el cliente.
 - Las capas comparten dependencias, hasta cinco por función, montadas en `/opt`.
 - Las versiones son inmutables. Los alias apuntan a versiones y pueden repartir el tráfico por peso.
 - El rol de ejecución define lo que puede hacer la función; la política basada en recursos define quién puede invocarla.
+:::

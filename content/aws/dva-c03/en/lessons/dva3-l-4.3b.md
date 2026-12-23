@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief VPC-attached Lambda hits cold starts and exhausts downstream connections
 A checkout API runs on Lambda. At 09:00 the first customers see a four-second response, then everything is fast. During a flash sale the function reaches its concurrency ceiling, other functions in the account start getting throttled, and the function that reads a private RDS database cannot reach the public payment API anymore after somebody attached it to a VPC. These are three different Lambda behaviors, and each has a documented knob.
+:::
 
-## What you need to know
+## Address cold starts, provisioned concurrency, and VPC networking
 
 ### The execution environment lifecycle
 
@@ -88,7 +88,55 @@ Each environment holds its own connection. With hundreds of concurrent environme
 
 **Assuming warm reuse.** Cache for speed, never for correctness.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "Diagnose Lambda cold starts and VPC timeouts",
+  "prompt": "A VPC-attached Lambda times out calling Secrets Manager on cold starts and spikes in init duration during morning peaks. Pick the right fixes.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "The function is in a private subnet with no NAT gateway or VPC endpoint for Secrets Manager. Why does it time out?",
+      "choices": [
+        {
+          "label": "There is no network route to the Secrets Manager service endpoint; add an interface VPC endpoint or NAT",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "Network connectivity to Secrets Manager is restored inside the VPC",
+          "explain": "Private subnets cannot reach public AWS endpoints without NAT or a VPC endpoint."
+        },
+        {
+          "label": "Increase Lambda reserved concurrency to 500",
+          "verdict": "avoid",
+          "outcome": "All 500 concurrent invocations still time out waiting for a route",
+          "explain": "Concurrency limits do not fix missing VPC routing."
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "Connectivity works, but morning bursts still show multi-second Init Duration. What addresses cold starts directly?",
+      "choices": [
+        {
+          "label": "Enable provisioned concurrency for the peak window and move SDK init outside the handler",
+          "verdict": "best",
+          "outcome": "Pre-warmed environments serve burst traffic without cold-start spikes",
+          "explain": "Provisioned concurrency pre-initializes environments so requests skip cold init."
+        },
+        {
+          "label": "Lower Lambda memory to 128 MB to save startup cost",
+          "verdict": "avoid",
+          "outcome": "Less CPU slows initialization further and worsens latency",
+          "explain": "Lowering memory reduces CPU allocation during init."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Reuse connections and verify NAT/endpoint reachability
 
 Diagnose the 09:00 slowness. In CloudWatch Logs, cold starts show an `Init Duration` in the REPORT line:
 
@@ -140,27 +188,31 @@ Then confirm the route table of those subnets sends `0.0.0.0/0` to a NAT gateway
 
 The flash sale: raise the account quota with a Service Quotas request, put provisioned concurrency on the checkout alias, and reserve concurrency for the batch functions so they cannot starve checkout.
 
-## Common pitfalls
+:::predict Does reserved concurrency eliminate AWS Lambda cold starts?
+No. Reserved concurrency caps and guarantees max concurrent executions; provisioned concurrency keeps execution environments pre-initialized.
+:::
 
+:::warning Avoid attaching Lambda to a VPC unless it needs private resources
 - **Creating clients inside the handler.** Every invocation pays the setup and may exhaust connections.
 - **Provisioned concurrency on `$LATEST`.** It is not supported. Use a version or alias.
 - **Reserved concurrency as a guarantee only.** It is also a hard cap. Setting it too low throttles your own function.
 - **Attaching a function to a VPC and losing the internet.** Add a NAT gateway or VPC endpoints. A public subnet does not help, because the function interfaces have no public IPs.
 - **Tuning only the timeout.** Memory controls CPU. Measure at several memory sizes.
 - **Opening a new database connection per invocation without a proxy.** Concurrency multiplies connections. Use RDS Proxy.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish reserved concurrency from provisioned concurrency
 - Explain init, invoke and the cold start, and decide where to put initialization code.
 - Choose reserved versus provisioned concurrency from the symptom: starvation or protection versus cold-start latency.
 - Resolve throttling (`429`) by quota, reserved concurrency or a queue in front.
 - Give a Lambda function private network access and restore outbound access with NAT or VPC endpoints.
 - Tune memory by measuring, and use RDS Proxy for connection pressure.
 
-## Summary
+Key takeaways:
 
 - Init code runs once per environment. Create clients and load config outside the handler.
 - Concurrency is environments in parallel. The account pool is shared, with a default quota of 1,000.
 - Reserved concurrency guarantees and caps. Provisioned concurrency removes cold starts and costs money.
 - Attach to a VPC only for private resources, and plan for NAT or endpoints for outbound calls.
 - More memory means more CPU. Tune by measurement.
+:::

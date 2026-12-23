@@ -1,16 +1,49 @@
 ---
 id: dva3-l-4.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
+- dva3-1.2
 lang: ko
-title: "Lambda 성능: 콜드 스타트, 동시성, VPC 접근"
-summary: "실행 환경 수명 주기, 콜드 스타트와 이를 줄이는 방법, 예약된 동시성과 프로비저닝된 동시성, 메모리 조정, 비공개 VPC 리소스에 접근하는 방법을 다룹니다."
+title: 'Lambda 성능: 콜드 스타트, 동시성, VPC 접근'
+summary: 실행 환경 수명 주기, 콜드 스타트와 이를 줄이는 방법, 예약된 동시성과 프로비저닝된 동시성, 메모리 조정, 비공개 VPC 리소스에 접근하는 방법을 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: Understanding the Lambda execution environment lifecycle
+  checked: 2026-12-13
+  expect:
+  - init
+  - cold start
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: 2026-12-13
+  expect:
+  - reserved concurrency
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency and provisioned concurrency
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
+  title: Giving Lambda functions access to resources in an Amazon VPC
+  checked: 2026-12-13
+  expect:
+  - subnets
+  - security groups
+- url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  title: Best practices for working with Lambda functions
+  checked: 2026-12-13
+  expect:
+  - handler
 ---
 
-## 시나리오
-
+:::brief VPC 연결 Lambda에서 콜드 스타트와 하위 연결 고갈이 발생했습니다
 체크아웃 API가 Lambda에서 실행됩니다. 09:00에 처음 들어온 고객들은 응답에 4초가 걸리지만, 그 뒤로는 모든 요청이 빠르게 처리됩니다. 플래시 세일 중에는 함수가 동시성 상한에 도달하고, 같은 계정의 다른 함수들이 스로틀링되기 시작합니다. 또한 비공개 RDS 데이터베이스를 읽는 함수는 누군가 VPC에 연결한 뒤로 공개 결제 API에 접근하지 못합니다. 이들은 서로 다른 세 가지 Lambda 동작이며, 각각 문서화된 설정 항목이 있습니다.
+:::
 
-## 알아야 할 핵심 내용
+## 콜드 스타트, 프로비저닝된 동시성, VPC 네트워킹 다루기
 
 ### 실행 환경 수명 주기
 
@@ -60,7 +93,55 @@ VPC에 연결된 함수는 기본 인터넷 접근을 잃습니다. 이 함수�
 
 **웜 재사용을 당연하게 여기기.** 캐시는 속도를 위한 것이지 정확성을 위한 것이 아닙니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "Lambda 콜드 스타트 및 VPC 타임아웃 진단",
+  "prompt": "VPC 내 Lambda가 Secrets Manager 호출 중 타임아웃되고 아침 피크에 Init Duration이 급증합니다. 올바른 수정안을 선택하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "함수가 NAT 게이트웨이나 VPC 엔드포인트가 없는 프라이빗 서브넷에 있습니다. 타임아웃 원인은 무엇입니까?",
+      "choices": [
+        {
+          "label": "Secrets Manager 경로가 없으므로 인터페이스 VPC 엔드포인트 또는 NAT를 추가",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "VPC 내부에서 Secrets Manager 연결이 복구됩니다",
+          "explain": "프라이빗 서브넷은 NAT 또는 VPC 엔드포인트 없이 공개 AWS 엔드포인트에 접근할 수 없습니다."
+        },
+        {
+          "label": "Lambda 예약된 동시성을 500으로 증가",
+          "verdict": "avoid",
+          "outcome": "500건 모두 경로 부재로 계속 타임아웃됩니다",
+          "explain": "동시성 제한은 VPC 라우팅 누락을 해결하지 못합니다."
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "연결은 정상이나 아침 급증 시 수 초의 Init Duration이 발생합니다. 콜드 스타트의 직접 해결책은 무엇입니까?",
+      "choices": [
+        {
+          "label": "피크 시간에 프로비저닝된 동시성을 켜고 SDK 초기화를 핸들러 외부로 이동",
+          "verdict": "best",
+          "outcome": "사전 초기화된 환경이 급증 트래픽을 지연 없이 처리합니다",
+          "explain": "프로비저닝된 동시성이 환경을 미리 초기화해 콜드 지연을 건너뜁니다."
+        },
+        {
+          "label": "시작 비용 절감을 위해 메모리를 128 MB로 축소",
+          "verdict": "avoid",
+          "outcome": "CPU 감소로 초기화가 더 느려집니다",
+          "explain": "메모리 축소는 초기화 중 CPU 할당량도 줄입니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+## 연결을 재사용하고 NAT 또는 VPC 엔드포인트 경로 확인하기
 
 09:00의 느린 응답을 진단해 보겠습니다. CloudWatch Logs에서 콜드 스타트는 REPORT 줄의 `Init Duration`으로 나타납니다.
 
@@ -112,27 +193,31 @@ aws lambda update-function-configuration --function-name orders-db \
 
 플래시 세일의 경우, Service Quotas 요청으로 계정 할당량을 올리고, 체크아웃 별칭에 프로비저닝된 동시성을 설정하고, 배치 함수에 예약된 동시성을 설정해 체크아웃의 자원을 빼앗지 못하게 하십시오.
 
-## 흔한 실수
+:::predict 예약된 동시성(reserved concurrency)이 AWS Lambda 콜드 스타트를 없애 줍니까?
+아니요. 예약된 동시성은 최대 동시 실행 수를 제한·보장하며, 사전 초기화는 프로비저닝된 동시성이 담당합니다.
+:::
 
+:::warning 프라이빗 리소스가 필요 없으면 Lambda를 VPC에 연결하지 않기
 - **핸들러 안에서 클라이언트 만들기.** 호출마다 설정 비용을 치르고 연결을 모두 소진할 수 있습니다.
 - **`$LATEST`에 프로비저닝된 동시성 설정하기.** 지원되지 않습니다. 버전이나 별칭을 사용하십시오.
 - **예약된 동시성을 보장으로만 생각하기.** 이는 엄격한 상한이기도 합니다. 너무 낮게 설정하면 함수 자신이 스로틀링됩니다.
 - **함수를 VPC에 연결하면서 인터넷 접근을 잃기.** NAT 게이트웨이나 VPC 엔드포인트를 추가하십시오. 함수의 네트워크 인터페이스에는 공인 IP가 없으므로 공용 서브넷만으로는 도움이 되지 않습니다.
 - **타임아웃만 조정하기.** 메모리가 CPU를 결정합니다. 여러 메모리 크기에서 측정하십시오.
 - **프록시 없이 호출마다 새 데이터베이스 연결 열기.** 동시성이 연결 수를 곱합니다. RDS Proxy를 사용하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 예약된 동시성과 프로비저닝된 동시성 구분하기
 - init, invoke, 콜드 스타트를 설명하고, 초기화 코드를 어디에 둘지 결정할 수 있어야 합니다.
 - 증상에 따라 예약된 동시성과 프로비저닝된 동시성 중 무엇을 쓸지 고를 수 있어야 합니다. 자원 부족이나 보호가 필요하면 예약된 동시성을, 콜드 스타트 지연이 문제라면 프로비저닝된 동시성을 고릅니다.
 - 스로틀링(`429`)은 할당량, 예약된 동시성, 앞단의 큐로 해결할 수 있어야 합니다.
 - Lambda 함수에 비공개 네트워크 접근을 주고, NAT나 VPC 엔드포인트로 아웃바운드 접근을 복구할 수 있어야 합니다.
 - 측정으로 메모리를 조정하고, 연결 부하가 문제라면 RDS Proxy를 사용할 수 있어야 합니다.
 
-## 요약
+핵심 요약:
 
 - 초기화 코드는 환경마다 한 번 실행됩니다. 클라이언트를 만들고 설정을 로드하는 작업은 핸들러 밖에서 하십시오.
 - 동시성은 병렬로 실행되는 환경의 수입니다. 계정 풀은 공유되며, 기본 할당량은 1,000입니다.
 - 예약된 동시성은 보장하고 상한을 둡니다. 프로비저닝된 동시성은 콜드 스타트를 없애지만 비용이 듭니다.
 - VPC 연결은 비공개 리소스가 필요할 때만 하고, 아웃바운드 호출에는 NAT나 엔드포인트를 준비하십시오.
 - 메모리가 늘어나면 CPU도 늘어납니다. 측정으로 조정하십시오.
+:::

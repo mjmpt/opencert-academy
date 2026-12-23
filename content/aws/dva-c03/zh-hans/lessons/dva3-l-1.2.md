@@ -1,16 +1,54 @@
 ---
 id: dva3-l-1.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: zh-hans
-title: "配置 AWS Lambda 函数"
-summary: "处理程序、运行时、内存、超时、环境变量、层、版本和别名、扩展和执行角色，以及文档中记录的限制。"
+title: 配置 AWS Lambda 函数
+summary: 处理程序、运行时、内存、超时、环境变量、层、版本和别名、扩展和执行角色，以及文档中记录的限制。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html
+  title: Configuring Lambda function options
+  checked: 2026-12-13
+  expect:
+  - memory
+  - timeout
+- url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  title: Lambda quotas
+  checked: 2026-12-13
+  expect:
+  - 10,240
+  - environment variables
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  title: Using Lambda environment variables
+  checked: 2026-12-13
+  expect:
+  - environment variables
+  - encryption
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+  title: Managing Lambda dependencies with layers
+  checked: 2026-12-13
+  expect:
+  - layers
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+  title: Lambda function aliases
+  checked: 2026-12-13
+  expect:
+  - alias
+  - weighted
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html
+  title: Defining Lambda function permissions with an execution role
+  checked: 2026-12-13
+  expect:
+  - execution role
 ---
 
-## 场景
-
+:::brief 处理程序与超时配置不匹配导致 Lambda 部署失败
 某开发人员部署了一个新的图像调整大小函数。它在使用 3 MB 的测试图片时运行正常，但在处理 40 MB 的照片时超时，由于连接字符串被硬编码而读取了 staging 环境中的错误数据库，并且在将结果写入 S3 时因“访问被拒绝”而失败。在代码评审中，您将逐一检查 Lambda 函数具有的各项设置，以及哪项设置可以解决对应的症状。
+:::
 
-## 核心知识
+## 配置处理程序、运行时、内存、超时与环境变量
 
 ### 函数的组成部分
 
@@ -51,7 +89,47 @@ summary: "处理程序、运行时、内存、超时、环境变量、层、版�
 
 **构建了适用于错误运行时或架构的层。** 为 x86_64 编译的原生库在 arm64 上会失败。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-1-2-lambda-sam-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "template.yaml",
+  "title": "在 AWS SAM 中配置 AWS Lambda 函数",
+  "prompt": "更新 template.yaml，使 OrderFunction 设置 Handler: app.lambda_handler、MemorySize: 512 和 Timeout: 30。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\nResources:\n  OrderFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      CodeUri: src/\n      Runtime: python3.12\n      Handler: TODO\n      MemorySize: TODO\n      Timeout: TODO\n",
+  "hint": "将三个 TODO 替换为：Handler: app.lambda_handler, MemorySize: 512, Timeout: 30",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "请将每个 TODO 占位符替换为所需的 SAM 属性值。"
+    }
+  ],
+  "tests": [
+    {
+      "name": "将 Handler 设为 app.lambda_handler",
+      "mustMatch": "^ {6}Handler: +(?:app\\.lambda_handler|\"app\\.lambda_handler\"|\\x27app\\.lambda_handler\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "Handler 与 Python 模块及入口函数匹配。",
+      "failMsg": "请设置 Handler: app.lambda_handler。"
+    },
+    {
+      "name": "分配 512 MB 内存",
+      "mustMatch": "^ {6}MemorySize: +512(?: +#.*)? *\\r?$",
+      "okMsg": "MemorySize 已设为 512 MB，兼顾 CPU 与成本。",
+      "failMsg": "请设置 MemorySize: 512。"
+    },
+    {
+      "name": "将 Timeout 设为 30 秒",
+      "mustMatch": "^ {6}Timeout: +30(?: +#.*)? *\\r?$",
+      "okMsg": "Timeout 已配置为 30 秒。",
+      "failMsg": "请设置 Timeout: 30。"
+    }
+  ]
+}
+```
+
+## 在 handler 函数之外初始化可复用 SDK 客户端
 
 修复场景中的三个症状。
 
@@ -123,27 +201,31 @@ def handler(event, context):
 | Zip 包 | 压缩后 50 MB，解压后 250 MB | 超出此大小请使用镜像或 S3 |
 | 容器镜像 | 最大 10 GB | 推送到 ECR |
 
-## 常见误区
+:::predict 在 AWS Lambda 中，调高内存配置时还有哪项资源会按比例提升？
+分配的 CPU 性能会随内存按比例增加，从而缩短计算密集型函数的执行时间。
+:::
 
+:::warning 避免将持久化状态写入临时 /tmp 文件系统
 - **混淆执行角色和资源策略。** 从函数调用 S3 时出现“访问被拒绝”是执行角色问题。当 S3 或 API Gateway 调用函数时出现“访问被拒绝”是资源策略问题。
 - **将机密放在纯环境变量中。** 任何具有配置访问权限的人都可以读取它们。应使用机密存储。
 - **仅设置超时。** CPU 密集型函数在低内存下仍然很慢。提高内存以加快其运行速度，由于运行时间缩短，成本甚至可能会下降。
 - **将触发器指向 `$LATEST`。** 它会在您不知情时改变。请使用已发布的版本或别名。
 - **在处理程序内部创建 SDK 客户端。** 您每次调用都要支付设置开销。应在全局作用域中创建它们。
 - **将 `/tmp` 视为持久存储。** 它会随着环境的消失而消失。对于持久数据，请使用 S3、EFS 或 DynamoDB。
+:::
 
-## 考试重点
-
+:::exam-lens 理解内存大小与 CPU 分配及运行限制的关系
 - 选择哪项设置可以修复症状：内存用于 CPU 密集型的变慢，超时用于长时间任务，处理程序用于导入错误，执行角色用于出站权限。
 - 使用环境变量进行配置，了解其大小限制和 KMS 选项，并使用机密存储保存凭据。
 - 使用版本和别名（带加权路由）进行发布和回滚。
 - 包的选择：zip、层、容器镜像，以及决定它们取舍的限制。
 - 理解每个 Lambda 设置的限制来自配额页面，并且 CPU 随内存线性扩展。
 
-## 总结
+核心要点：
 
 - 函数由代码加上运行时、处理程序、架构、内存、超时、角色、存储和环境变量组成。
 - 内存驱动 CPU。超时是有界的。环境变量总计 4 KB，并可使用客户管理的 KMS 密钥。
 - 层共享依赖项，每个函数最多五个，挂载在 `/opt`。
 - 版本是不可变的。别名指向版本并可按权重拆分流量。
 - 执行角色定义函数可以做什么，基于资源的策略定义谁可以调用它。
+:::

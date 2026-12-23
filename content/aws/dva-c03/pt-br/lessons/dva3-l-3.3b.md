@@ -1,16 +1,49 @@
 ---
 id: dva3-l-3.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: pt-br
-title: "Estratégias de implantação: canário, linear, blue/green, contínua e imutável"
-summary: "Escolha e configure uma estratégia de implantação para Lambda, ECS, EC2 e Elastic Beanstalk: configurações predefinidas do CodeDeploy, DeploymentPreference do SAM, políticas de implantação do Elastic Beanstalk e comportamento de rollback."
+title: 'Estratégias de implantação: canário, linear, blue/green, contínua e imutável'
+summary: 'Escolha e configure uma estratégia de implantação para Lambda, ECS, EC2 e Elastic Beanstalk: configurações predefinidas do CodeDeploy, DeploymentPreference do SAM, políticas de implantação do Elastic Beanstalk e comportamento de rollback.'
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - canary
+  - linear
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+  title: Deploying applications to Elastic Beanstalk environments
+  checked: 2026-12-13
+  expect:
+  - rolling
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
+  title: Deploy an existing application version (Elastic Beanstalk)
+  checked: 2026-12-13
+  expect:
+  - immutable
+  - rolling
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
 ---
 
-## Cenário
-
+:::brief Versão com defeito atinge 100 por cento dos usuários sem margem de rollback
 Três equipes compartilham um único calendário de liberações. A equipe serverless de pedidos quer que o novo código do Lambda chegue primeiro a uma pequena parcela dos usuários. A equipe de catálogo roda um serviço em contêiner no Amazon ECS atrás de um Application Load Balancer e precisa voltar atrás em segundos se uma liberação falhar. O aplicativo de relatórios legado roda no Elastic Beanstalk com quatro instâncias, e a última implantação de uma vez só causou uma parada de cinco minutos. O líder de plataforma pede que cada equipe escolha uma estratégia de implantação com um rollback claro. Esta lição compara as estratégias e mostra como configurar cada uma na AWS.
+:::
 
-## O que você precisa saber
+## Comparar deploys canary, linear, blue/green, rolling e immutable
 
 ### As estratégias em termos simples
 
@@ -68,7 +101,7 @@ A política de implantação controla como o software avança. Os sinais de inte
 
 Defina o período de observação para cobrir tráfego representativo, mas mantenha a versão anterior disponível durante esse intervalo. Os alarmes devem medir falhas percebidas pelo usuário e latência, não apenas se um processo está em execução. Teste a reversão em um ambiente que não seja de produção, incluindo a compatibilidade do banco de dados e efeitos externos. A reversão restaura o código ou o roteamento do tráfego; ela não desfaz automaticamente os dados já gravados pela nova versão. Registre o identificador da implantação, o estado do alarme e a versão de destino para explicar por que o tráfego avançou ou voltou.
 
-## Como funciona na prática
+## Associar mudança de tráfego a alarmes de rollback no CloudWatch
 
 **Equipe de pedidos (Lambda)**, no modelo do SAM:
 
@@ -122,27 +155,31 @@ option_settings:
 
 Quatro instâncias continuam em serviço. Uma instância extra é lançada primeiro, depois as substituições acontecem em lotes de uma.
 
-## Armadilhas comuns
+:::predict Em um deploy canary de 10 por cento por 5 minutos, o que ocorre se um alarme vinculado entrar em ALARM?
+O CodeDeploy interrompe o rollout e redireciona automaticamente o tráfego para a versão saudável anterior.
+:::
 
+:::warning Evitar trocas all-at-once em endpoints críticos
 - **Canário sem alarmes.** O tráfego avança depois da espera mesmo que os erros subam. Sempre associe alarmes.
 - **Confundir canário e linear.** O canário tem duas etapas (uma parcela pequena, depois tudo); o linear tem muitas etapas iguais.
 - **Implantações contínuas em uma frota que já está no limite de capacidade.** Os usuários veem respostas lentas. Use um lote adicional ou imutável.
 - **Encerrar o ambiente blue cedo demais.** Você perde o rollback rápido. Mantenha-o durante um período de espera.
 - **Mudanças no banco de dados que só a nova versão entende.** Blue/green e canário rodam as duas versões ao mesmo tempo. Torne as mudanças de esquema compatíveis com a versão anterior primeiro.
 - **Achar que o tudo de uma vez não tem risco em dev para testes parecidos com produção.** Ele esconde problemas que uma liberação gradual mostraria; teste a estratégia real em um ambiente de homologação.
+:::
 
-## Foco do exame
-
+:::exam-lens Escolher a estratégia que equilibra risco, velocidade e custo
 - Associe um requisito (sem indisponibilidade, rollback rápido, capacidade total, menor custo, raio de impacto pequeno) a uma estratégia.
 - Conheça as configurações predefinidas do CodeDeploy para Lambda, ECS e EC2, e o padrão `OneAtATime` para EC2.
 - Configure o `DeploymentPreference` do SAM com tipo, alarmes e hooks.
 - Compare as políticas do Elastic Beanstalk, incluindo imutável, divisão de tráfego e a troca de URL para blue/green.
 - Planeje mudanças de dados compatíveis com a versão anterior quando duas versões rodam juntas.
 
-## Resumo
+Pontos principais:
 
 - As estratégias trocam velocidade por risco: tudo de uma vez, contínua, contínua com lote, imutável, blue/green, canário e linear.
 - A troca de tráfego do Lambda roda em aliases, com as configurações canário, linear ou de tudo de uma vez do CodeDeploy.
 - O blue/green do ECS usa dois target groups, um listener de teste opcional e uma espera antes do fim das tarefas antigas.
 - O Elastic Beanstalk oferece cinco políticas de implantação, além da troca de URL de ambiente para blue/green.
 - Alarmes e hooks transformam qualquer estratégia gradual em um rollback automático.
+:::

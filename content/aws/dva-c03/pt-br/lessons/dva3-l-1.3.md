@@ -1,16 +1,50 @@
 ---
 id: dva3-l-1.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-1.1
 lang: pt-br
-title: "Modelagem de dados no Amazon DynamoDB: chaves, partições e operações sobre itens"
-summary: "Tabelas, itens e atributos, chaves de partição e de classificação, modelagem de chaves de alta cardinalidade, as principais operações sobre itens, gravações condicionais e limites de lote."
+title: 'Modelagem de dados no Amazon DynamoDB: chaves, partições e operações sobre itens'
+summary: Tabelas, itens e atributos, chaves de partição e de classificação, modelagem de chaves de alta cardinalidade, as principais operações sobre itens, gravações condicionais e limites de lote.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+  title: DynamoDB core components
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - sort key
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html
+  title: Best practices for designing and using partition keys effectively
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - uniform
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html
+  title: Working with items and attributes
+  checked: 2026-12-13
+  expect:
+  - getitem
+  - putitem
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+  title: Condition expressions
+  checked: 2026-12-13
+  expect:
+  - condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - batchgetitem
+  - batchwriteitem
 ---
 
-## Cenário
-
+:::brief Uma chave de partição ruim concentra leituras em um único grupo
 Uma equipe de e-commerce migra os seus pedidos de um banco relacional para o Amazon DynamoDB. O primeiro projeto usava `status` como chave de partição, porque "a gente sempre lista os pedidos em aberto". Os testes de carga mostram limitação de tráfego com uma fração do volume esperado, mesmo a tabela tendo muita capacidade. A causa é um problema de modelagem, não de capacidade: todos os pedidos em aberto ficam sob um mesmo valor de chave. Você vai aprender como o DynamoDB guarda os dados e como escolher chaves para que o tráfego se espalhe.
+:::
 
-## O que você precisa saber
+## Modelar chaves de partição, chaves de ordenação e operações de itens
 
 ### Tabelas, itens e atributos
 
@@ -71,7 +105,7 @@ Na API de baixo nível, os valores carregam descritores de tipo (`{"N": "5"}`, `
 
 **Ignorar o tamanho do item.** Itens acima de 400 KB são rejeitados. Guarde blobs grandes no S3 e mantenha o ponteiro no DynamoDB.
 
-## Como funciona na prática
+## Projetar chaves guiadas pelos padrões de acesso para boa distribuição
 
 Corrija a tabela de pedidos. Os padrões são "buscar um pedido", "listar os pedidos de um cliente do mais novo para o mais antigo" e "listar os pedidos em aberto do armazém".
 
@@ -121,27 +155,31 @@ Observe o `ExpressionAttributeNames`: o DynamoDB tem palavras reservadas (`statu
 
 Agora `customerId` é a chave de partição. Os pedidos de todos os clientes se espalham pelas partições. "Listar os pedidos em aberto do armazém" precisa de outra chave, que a próxima lição resolve com um **índice secundário global** em vez de colocar `status` na chave de partição da tabela base.
 
-## Armadilhas comuns
+:::predict Por que derivar as chaves do DynamoDB dos padrões reais de consulta antes de criar a tabela?
+O DynamoDB indexa apenas a chave primária e índices secundários, evitando Scans caros em toda a tabela.
+:::
 
+:::warning Evitar valores de baixa cardinalidade como status como chave de partição
 - **Chave de partição de baixa cardinalidade** (`status`, `type`, uma data). Partição quente, limitação mesmo com pouca carga total.
 - **Modelar como em SQL e depois varrer.** Se um padrão de acesso exige um `Scan`, mude as chaves ou adicione um índice.
 - **Palavras reservadas em expressões.** Use `ExpressionAttributeNames`.
 - **Esquecer que o `BatchWriteItem` não é atômico.** Tente de novo os `UnprocessedItems` com backoff.
 - **Usar `PutItem` quando você queria atualizar.** Ele substitui o item inteiro e apaga os outros atributos.
 - **Floats e `Decimal`.** Os números do DynamoDB são decimais. Converta para JSON, e evite floats binários para valores monetários (guarde centavos como inteiros).
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir GetItem, PutItem, UpdateItem e ConditionExpression
 - Escolha chaves de partição e de classificação a partir de uma lista de padrões de acesso, e identifique um projeto de chave quente.
 - Conheça os tipos de chave primária e o limite de tamanho do item.
 - Use gravações condicionais para idempotência e bloqueio otimista, e reconheça `ConditionalCheckFailedException`.
 - Escolha a operação certa: `GetItem` para chave completa, `Query` para uma partição, `BatchGetItem` e `BatchWriteItem` para lotes.
 - Entenda a serialização com a interface de documento do SDK e as palavras reservadas.
 
-## Resumo
+Pontos principais:
 
 - Uma tabela do DynamoDB precisa de uma chave primária: somente chave de partição, ou chave de partição mais chave de classificação.
 - A vazão só fica equilibrada quando as requisições se espalham por muitos valores de chave de partição. Escolha chaves de alta cardinalidade.
 - Projete a partir dos padrões de acesso. Use `Query` em uma partição, não `Scan`.
 - Expressões condicionais dão inserções idempotentes e bloqueio otimista.
 - Chamadas em lote não são atômicas e podem devolver itens não processados.
+:::

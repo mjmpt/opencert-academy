@@ -38,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Internal service call fails with SignatureDoesNotMatch
 A developer laptop, a CI runner, a Lambda function and an on-premises batch server all call AWS APIs, each with different credentials. The security team found an access key committed to a public repository last quarter and wants every workload moved to short-lived credentials. At the same time, a partner needs to call your internal API with its own token format, and two microservices must call each other without sharing a password. You will map each case to the right authentication method.
+:::
 
-## What you need to know
+## Apply SigV4 signing and API authorization patterns
 
 ### Where credentials come from
 
@@ -133,7 +133,7 @@ aws s3 presign s3://reports-prod/monthly/report.csv --expires-in 900
 
 - **Expecting `~/.aws/credentials` on Lambda.** There is none. The role is the credential.
 
-## How it works in practice
+## Debug clock skew, canonical headers, and IAM auth failures
 
 Fix the stored-key problem step by step.
 
@@ -187,27 +187,31 @@ r = requests.get("https://abc123.execute-api.eu-west-1.amazonaws.com/prod/intern
 
 The callee's resource policy or the caller role's policy must allow `execute-api:Invoke` on that API.
 
-## Common pitfalls
+:::predict Why does an AWS SDK normally prevent SignatureDoesNotMatch errors caused by manual request formatting?
+The SDK automatically computes the canonical request, signed headers, region, service name, and timestamp according to Signature Version 4.
+:::
 
+:::warning Avoid hand-rolling SigV4 when an official AWS SDK handles it
 - **Keys in repositories, images and CI variables.** Move to roles, SSO and OIDC. Use secret scanning, and rotate any exposed key at once.
 - **Trusting API keys as security.** They identify clients for throttling only.
 - **Lambda authorizer with a cached over-narrow policy.** Later calls to other routes get denied for the cache TTL. Return a policy that covers the API, or key the cache correctly.
 - **Wrong signing region or service name.** Signatures fail with `SignatureDoesNotMatch` or `InvalidSignatureException`. Check clock, region and service.
 - **Validating nothing about the user in the backend.** A valid token alone does not mean the user may touch this record.
 - **Using one shared role for every service.** A breach of one service exposes all. Give each service its own least-privilege role.
+:::
 
-## Exam focus
-
+:::exam-lens Select IAM, JWT, Lambda authorizer, or resource policy controls
 - Pick the credential source for each workload and name the credential provider chain.
 - Configure CLI profiles for roles and SSO, and use `get-caller-identity` to debug.
 - Explain SigV4 at the level of "signed request, secret never sent, short validity, temporary token header".
 - Choose the right API Gateway authorization: IAM, Cognito or JWT, Lambda authorizer, resource policy. Know that API keys are not authentication.
 - Design service-to-service auth without shared secrets, and enforce application-level authorization on the data.
 
-## Summary
+Key takeaways:
 
 - Workloads use roles. People use SSO. CI uses OIDC federation. Avoid long-lived keys.
 - The SDK and CLI follow a credential provider chain, and sign every request with SigV4.
 - API Gateway offers IAM, Cognito and JWT authorizers, Lambda authorizers, resource policies and usage plans.
 - Lambda authorizers return an IAM policy and context, and can cache.
 - Application code still enforces fine-grained, per-record authorization.
+:::

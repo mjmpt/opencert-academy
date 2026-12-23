@@ -1,16 +1,72 @@
 ---
 id: dva3-l-4.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
 lang: es
-title: "Optimizar aplicaciones: caché, memoria y concurrencia de Lambda, y patrones de mensajería"
-summary: "Haga las aplicaciones más rápidas y baratas: caché de API Gateway y de CloudFront, ajuste de memoria de Lambda y concurrencia aprovisionada, rutas de lectura de DynamoDB y ElastiCache, y procesamiento por lotes y asíncrono con SQS."
+title: 'Optimizar aplicaciones: caché, memoria y concurrencia de Lambda, y patrones de mensajería'
+summary: 'Haga las aplicaciones más rápidas y baratas: caché de API Gateway y de CloudFront, ajuste de memoria de Lambda y concurrencia aprovisionada, rutas de lectura de DynamoDB y ElastiCache, y procesamiento por lotes y asíncrono con SQS.'
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+  title: Understand the cache key (CloudFront)
+  checked: 2026-12-13
+  expect:
+  - cache key
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+  title: Configure Lambda function memory
+  checked: 2026-12-13
+  expect:
+  - memory
+  - cpu
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency for a function
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html
+  title: Viewing Lambda function recommendations (Compute Optimizer)
+  checked: 2026-12-13
+  expect:
+  - lambda
+  - memory
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - partial batch
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to identify optimization opportunities
+  - Detect performance bottlenecks by using AWS services
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## Escenario
-
+:::brief El aumento de tráfico dispara costes de cómputo y latencia de cola
 La API del catálogo de productos atiende 2.000 solicitudes por segundo en los picos. La mayoría lee los mismos 500 productos más populares. La factura mensual muestra que el coste de lectura de Lambda y de DynamoDB crece más deprisa que el tráfico, la latencia p99 es de 900 ms tras cada despliegue y una función de importación nocturna agota el tiempo con archivos grandes. El ticket del responsable de ingeniería dice: "Reducir un tercio el coste del catálogo y mantener la p99 por debajo de 300 ms, sin reescribir nada." Esta lección cubre las herramientas de optimización que se espera que conozca un desarrollador y cómo medir su efecto.
+:::
 
-## Lo que necesita saber
+## Optimizar con caché, ajuste de memoria Lambda, concurrencia y mensajería
+
 ### Medir primero
 
 La optimización parte de datos: métricas de CloudWatch (`Duration`, `ConcurrentExecutions` y `Throttles` de Lambda; `Latency`, `CacheHitCount` y `CacheMissCount` de API Gateway; capacidad consumida de DynamoDB), trazas de X-Ray para ver dónde se va el tiempo y las líneas `REPORT` de Lambda para la memoria usada y la duración de inicialización. AWS Compute Optimizer analiza las funciones de Lambda y recomienda tamaños de memoria a partir de su historial.
@@ -66,7 +122,7 @@ En Lambda, compare la duración y la duración facturable con los ajustes de mem
 
 AWS Quick puede pedir a Kiro que refactorice un módulo. Revise el cambio propuesto, ejecute la misma carga y compare las mediciones con la línea base antes de aceptarlo.
 
-## Cómo funciona en la práctica
+## Medir latencia p95/p99 y coste antes y después de cada cambio
 
 El equipo mide y, después, cambia una cosa cada vez.
 
@@ -114,27 +170,31 @@ def handler(event, context):
 
 Resultado tras dos semanas: p99 de 210 ms, y coste de lectura de Lambda y DynamoDB un 38 por ciento menor.
 
-## Errores comunes
+:::predict ¿Por qué aumentar la memoria de Lambda puede reducir el coste total facturado por invocación?
+Más memoria otorga más CPU proporcional, lo que puede acortar la duración lo suficiente como para reducir los GB-segundo facturados.
+:::
 
+:::warning Evitar modificar varias variables a la vez sin línea base
 - **Optimizar sin medir.** Use métricas, trazas y Compute Optimizer antes y después de cada cambio.
 - **Suponer que menos memoria es más barato.** Más memoria puede terminar antes y costar menos. Pruébelo.
 - **Una clave de caché con todos los encabezados y parámetros de consulta.** La tasa de aciertos cae casi a cero. Incluya solo lo que cambia la respuesta.
 - **Confundir concurrencia reservada y aprovisionada.** La reservada limita y garantiza capacidad; la aprovisionada inicializa entornos por adelantado para eliminar los arranques en frío.
 - **Reintentos de lote completo.** Sin respuestas de lote parcial, un mensaje defectuoso hace reprocesar todo el lote.
 - **Almacenar en caché datos que deben estar actualizados o que son personales sin el usuario en la clave.** Un usuario puede ver los datos de otro. No almacenes en caché respuestas personalizadas sin la clave adecuada, ni las almacenes en absoluto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Asociar cada cuello de botella con caché, lotes o dimensionamiento
 - Elija la capa de caché (CloudFront, caché de API Gateway, ElastiCache, DAX, dentro de la función) para un escenario, y defina los TTL y las claves de caché.
 - Ajuste la memoria, la arquitectura y el código de inicialización de Lambda para reducir duración y coste.
 - Distingue concurrencia reservada, concurrencia aprovisionada y SnapStart.
 - Traslade el trabajo lento a procesamiento asíncrono con SQS y use lotes y respuestas de lote parcial.
 - Optimice el acceso a datos en DynamoDB y S3.
 
-## Resumen
+Puntos clave:
 
 - Mida con métricas, trazas y Compute Optimizer antes de cambiar nada.
 - Almacene en caché en el borde, en la API, en almacenes en memoria o en la propia función, con claves de caché cuidadosas.
 - La memoria de Lambda determina la CPU; el ajuste más barato no siempre es el más pequeño.
 - La concurrencia aprovisionada y SnapStart reducen los arranques en frío; la concurrencia reservada limita y protege.
 - Las colas asíncronas, el procesamiento por lotes y las respuestas de lote parcial hacen más rápido y barato el trabajo en segundo plano.
+:::

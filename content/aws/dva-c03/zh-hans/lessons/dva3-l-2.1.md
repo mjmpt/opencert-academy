@@ -1,16 +1,48 @@
 ---
 id: dva3-l-2.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: zh-hans
-title: "面向开发人员的 IAM：角色、策略、STS 与跨账户访问"
-summary: "身份策略与资源策略、请求评估方式、角色与信任策略、AssumeRole、PassRole 以及跨账户模式。"
+title: 面向开发人员的 IAM：角色、策略、STS 与跨账户访问
+summary: 身份策略与资源策略、请求评估方式、角色与信任策略、AssumeRole、PassRole 以及跨账户模式。
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  title: IAM roles
+  checked: 2026-12-13
+  expect:
+  - iam role
+  - temporary
+- url: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+  title: AssumeRole (AWS STS API reference)
+  checked: 2026-12-13
+  expect:
+  - assumerole
+  - durationseconds
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+  title: Grant a user permissions to pass a role to an AWS service
+  checked: 2026-12-13
+  expect:
+  - passrole
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM
+  checked: 2026-12-13
+  expect:
+  - least privilege
+  - temporary credentials
 ---
 
-## 场景
-
+:::brief 生产 Lambda 执行角色持有过宽的 S3 通配符权限
 账户 A 中的报告 Lambda 函数需要读取账户 B 拥有的一个 S3 存储桶，并且开发人员的 CI 作业必须能够部署到生产账户，而无需任何人创建长期访问密钥。队友将 `"Action": "*", "Resource": "*"` 粘贴到策略中“只是为了让它工作”。您被要求将其替换为最小权限，并解释为什么即使在更改了存储桶策略后，跨账户读取仍会失败并显示 `AccessDenied`。
+:::
 
-## 核心知识
+## 应用 IAM 角色、策略、STS AssumeRole 与跨账号访问
 
 ### 主体、身份与凭证
 
@@ -97,7 +129,85 @@ IAM 角色有两种策略：
 
 - **会话时间长于角色允许的时间。** `DurationSeconds` 不能超过角色的最大会话持续时间。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-2-1-iam-least-privilege",
+  "type": "policy",
+  "title": "Lambda 执行角色最小权限检查",
+  "prompt": "调整规则使 order_fn 仅能读取 orders/in.json 与写入 results/out.json，同时禁止删除订单或执行无关 IAM 操作。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "rules": [
+    {
+      "id": "allow-s3-get-orders",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "allow-s3-put-results",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "enabled": false
+    },
+    {
+      "id": "allow-s3-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "deny-s3-delete-orders",
+      "effect": "DENY",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "order_fn 读取 orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "ALLOW",
+      "explain": "函数需要读取输入对象。"
+    },
+    {
+      "label": "order_fn 写入 results/out.json",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "expect": "ALLOW",
+      "explain": "启用 allow-s3-put-results 以保存输出。"
+    },
+    {
+      "label": "order_fn 尝试删除 orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "DENY",
+      "explain": "启用 deny-s3-delete-orders 或禁用 allow-s3-delete-legacy。"
+    },
+    {
+      "label": "order_fn 尝试 iam:CreateUser",
+      "subject": "order_fn_role",
+      "action": "iam:CreateUser",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "无 Allow 规则的无关 IAM 操作会被隐式拒绝。"
+    }
+  ]
+}
+```
+
+## 将执行角色与信任策略收紧至最小权限
 
 替换报告函数的通配符策略。首先找出它需要什么（例如，从 CloudTrail 或 IAM Access Analyzer 策略生成中获取），然后在账户 A 中编写狭窄的语句：
 
@@ -163,27 +273,31 @@ CLI 配置文件可以通过声明方式执行此操作，在 `~/.aws/config` �
 {"Effect":"Deny","Action":"s3:DeleteBucket","Resource":"*"}
 ```
 
-## 常见误区
+:::predict 身份策略允许 s3:DeleteObject，但存储桶策略显式拒绝该操作，最终效果是什么？
+拒绝（Deny）。在 AWS IAM 中，显式拒绝始终覆盖所有允许。
+:::
 
+:::warning 避免在应用代码中硬编码长期 IAM 访问密钥
 - **生产策略中的通配符。** 使用特定的操作和资源 ARN。从代码调用的内容开始。
 - **仅修复跨账户调用的单侧。** 身份策略和资源策略都必须允许。
 - **代码或 CI 变量中的长期访问密钥。** 使用角色、Web 身份联合或 IAM Identity Center。
 - **忘记 `iam:PassRole`。** 使用角色创建函数或任务会失败，并显示“无权执行 iam:PassRole”。
 - **混淆信任策略和权限策略。** “无权执行 sts:AssumeRole”是信任问题。“无权执行 s3:GetObject”是权限问题。
 - **假设允许可以战胜拒绝。** 显式拒绝永远获胜。
+:::
 
-## 考试重点
-
+:::exam-lens 综合评估身份策略、资源策略与显式拒绝
 - 确定缺失的权限位于何处：身份策略、资源策略、信任策略、权限边界、SCP 或 KMS 密钥策略。
 - 应用评估规则：隐式拒绝、显式拒绝获胜、跨账户需要双方允许。
 - 使用角色和通过 STS 的临时凭证代替访问密钥，并为 OIDC 联合选择 `AssumeRoleWithWebIdentity`。
 - 正确使用 `iam:PassRole`，并使用条件或 ABAC 来实现扩展的最小权限。
 - 阅读策略并说明其允许的内容。
 
-## 总结
+核心要点：
 
 - 优先使用角色和临时凭证。避免使用长期密钥。
 - 请求默认被拒绝。显式拒绝获胜。跨账户需要双方允许。
 - 角色具有信任策略（谁可以担任）和权限策略（它可以做什么）。
 - STS 发行临时凭证，默认会话时间为一小时。
 - `iam:PassRole` 保护角色交接。条件和 ABAC 扩展最小权限。
+:::

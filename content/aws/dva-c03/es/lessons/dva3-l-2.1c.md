@@ -1,16 +1,54 @@
 ---
 id: dva3-l-2.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: es
-title: "Acceso programático, Signature Version 4 y patrones de autorización de API"
-summary: "Cómo la CLI y los SDK se autentican (perfiles, SSO, credenciales de rol y Signature Version 4), y cómo se protegen los autorizadores de API Gateway y las llamadas entre servicios."
+title: Acceso programático, Signature Version 4 y patrones de autorización de API
+summary: Cómo la CLI y los SDK se autentican (perfiles, SSO, credenciales de rol y Signature Version 4), y cómo se protegen los autorizadores de API Gateway y las llamadas entre servicios.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  title: AWS Signature Version 4 for API requests
+  checked: 2026-12-13
+  expect:
+  - signature version 4
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html
+  title: Using an IAM role in the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - role_arn
+  - source_profile
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
+  title: Configuring IAM Identity Center authentication with the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - sso
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  title: Use API Gateway Lambda authorizers
+  checked: 2026-12-13
+  expect:
+  - lambda authorizer
+  - token
+  - request
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - time-limited permission
+  - presigned URL
 ---
 
-## Escenario
-
+:::brief Una llamada interna falla con SignatureDoesNotMatch
 Un portátil de desarrollador, un runner de CI, una función Lambda y un servidor de lotes local llaman a las API de AWS, cada uno con credenciales distintas. El trimestre pasado, el equipo de seguridad encontró una clave de acceso subida a un repositorio público y quiere que todas las cargas de trabajo pasen a credenciales de corta duración. Al mismo tiempo, un socio necesita llamar a la API interna con su propio formato de token, y dos microservicios deben llamarse entre sí sin compartir una contraseña. Cada caso debe asignarse al método de autenticación adecuado.
+:::
 
-## Lo que necesita saber
+## Aplicar firma SigV4 y patrones de autorización de APIs
 
 ### De dónde vienen las credenciales
 
@@ -101,7 +139,7 @@ aws s3 presign s3://reports-prod/monthly/report.csv --expires-in 900
 
 - **Esperar un `~/.aws/credentials` en Lambda.** No existe. El rol es la credencial.
 
-## Cómo funciona en la práctica
+## Depurar desfase horario, encabezados canónicos y errores IAM
 
 Corrija el problema de las claves almacenadas paso a paso.
 
@@ -155,27 +193,31 @@ r = requests.get("https://abc123.execute-api.eu-west-1.amazonaws.com/prod/intern
 
 La política de recursos del destinatario o la política del rol del llamador debe permitir `execute-api:Invoke` sobre esa API.
 
-## Errores comunes
+:::predict ¿Por qué el SDK de AWS evita normalmente errores SignatureDoesNotMatch provocados por formato manual?
+El SDK calcula automáticamente la solicitud canónica, los encabezados firmados, la región, el servicio y la marca de tiempo según Signature Version 4.
+:::
 
+:::warning Evitar implementar SigV4 manualmente cuando el SDK oficial lo resuelve
 - **Claves en repositorios, imágenes y variables de CI.** Pase a roles, SSO y OIDC. Use escaneo de secretos y rote de inmediato cualquier clave expuesta.
 - **Confiar en las claves de API como seguridad.** Solo identifican clientes para la limitación de tráfico.
 - **Autorizador Lambda con una política demasiado estrecha en caché.** Las llamadas posteriores a otras rutas se deniegan durante el TTL de la caché. Devuelva una política que cubra la API, o indexe la caché correctamente.
 - **Región o nombre de servicio incorrectos en la firma.** Las firmas fallan con `SignatureDoesNotMatch` o `InvalidSignatureException`. Revise el reloj, la región y el servicio.
 - **No validar nada sobre el usuario en el backend.** Un token válido por sí solo no significa que el usuario pueda tocar este registro.
 - **Usar un único rol compartido para todos los servicios.** Una brecha en un servicio expone todos. Conviene dar a cada servicio su propio rol con mínimo privilegio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir IAM, JWT, autorizador Lambda o política de recursos
 - Elegir el origen de credenciales para cada carga de trabajo y nombrar la cadena de proveedores de credenciales.
 - Configurar perfiles de la CLI para roles y SSO, y usar `get-caller-identity` para depurar.
 - Explicar SigV4 en el nivel de "solicitud firmada, secreto nunca enviado, validez corta, cabecera de token temporal".
 - Elegir la autorización correcta de API Gateway: IAM, Cognito o JWT, autorizador Lambda o política de recursos. Saber que las claves de API no son autenticación.
 - Diseñar la autenticación entre servicios sin secretos compartidos, y aplicar la autorización a nivel de aplicación sobre los datos.
 
-## Resumen
+Puntos clave:
 
 - Las cargas de trabajo usan roles. Las personas usan SSO. CI usa federación OIDC. Conviene evitar las claves de larga duración.
 - El SDK y la CLI siguen una cadena de proveedores de credenciales y firman cada solicitud con SigV4.
 - API Gateway ofrece autorizadores IAM, Cognito y JWT, autorizadores Lambda, políticas de recursos y planes de uso.
 - Los autorizadores Lambda devuelven una política IAM y un contexto, y pueden usar caché.
 - El código de la aplicación sigue aplicando autorización detallada por registro.
+:::

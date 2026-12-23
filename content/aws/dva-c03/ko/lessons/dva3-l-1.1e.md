@@ -1,16 +1,51 @@
 ---
 id: dva3-l-1.1e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ko
-title: "Amazon API Gateway로 API 만들기"
-summary: "REST API와 HTTP API의 차이, Lambda 프록시 통합, 요청 검증, 매핑과 상태 코드 재정의, 스로틀링, 사용 계획, CORS를 설명합니다."
+title: Amazon API Gateway로 API 만들기
+summary: REST API와 HTTP API의 차이, Lambda 프록시 통합, 요청 검증, 매핑과 상태 코드 재정의, 스로틀링, 사용 계획, CORS를 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+  title: "Control access to REST APIs using JWT authorizers"
+  checked: 2026-12-23
+  expect: ["JWT authorizer", "403 Forbidden"]
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
+  title: Choose between REST APIs and HTTP APIs (Amazon API Gateway)
+  checked: 2026-12-13
+  expect:
+  - http api
+  - rest api
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html
+  title: Lambda proxy integrations in API Gateway
+  checked: 2026-12-13
+  expect:
+  - statuscode
+  - body
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html
+  title: Request validation for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - validat
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html
+  title: Usage plans and API keys for REST APIs
+  checked: 2026-12-13
+  expect:
+  - usage plan
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html
+  title: CORS for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cors
 ---
 
-## 시나리오
-
+:::brief 공개 REST API가 과도한 호출을 제한하고 토큰을 인가해야 합니다
 모바일 앱 팀에는 제품과 주문을 위한 공개 API가 필요합니다. 1차 버전은 백엔드가 돌려주는 것을 그대로 반환했고, 첫 주에 세 가지 문제가 생겼습니다. 형식이 잘못된 JSON 본문이 Lambda 함수를 죽였고, 한 파트너가 API에 요청을 쏟아부어 모두의 응답이 느려졌으며, 웹 프런트엔드는 CORS 오류 때문에 브라우저에서 API를 호출할 수 없었습니다. 여러분이 API 계층을 맡고 있으며, 백엔드를 다시 작성하지 않고 세 문제를 모두 고쳐야 합니다.
+:::
 
-## 알아야 할 핵심 내용
+## API Gateway 통합, 스테이지, 스로틀링, 인증 구성하기
 
 ### API Gateway가 하는 일
 
@@ -56,7 +91,70 @@ API Gateway는 여러 수준에서 스로틀링합니다. 리전별 계정 수�
 
 **다시 배포하는 것을 잊는 것.** REST API의 변경 사항은 스테이지에 **배포**를 만들어야 적용됩니다.
 
-## 실무 작동 방식
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1e-apigw-lifecycle",
+  "mode": "flow",
+  "platform": "Amazon API Gateway",
+  "title": "API Gateway REST API에서 POST /orders 요청 추적",
+  "caption": "이 REST API는 JWT authorizer, 요청 검증, Lambda 통합을 사용합니다.",
+  "trademark": "AWS 공식 문서를 기반으로 한 설명 다이어그램입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "HTTPS 요청"
+    },
+    {
+      "id": "auth",
+      "label": "Authorizer",
+      "sub": "JWT / orders.write"
+    },
+    {
+      "id": "throttle",
+      "label": "Stage & Throttle",
+      "sub": "속도 및 버스트 제한"
+    },
+    {
+      "id": "backend",
+      "label": "Integration",
+      "sub": "Lambda 또는 HTTP"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. HTTPS 요청 수신",
+      "note": "API Gateway가 TLS를 종료하고 경로와 메서드를 일치시킵니다.",
+      "activeNodes": [
+        "client"
+      ]
+    },
+    {
+      "label": "2. 인가 평가",
+      "note": "JWT authorizer가 POST /orders의 토큰을 검증합니다. 만료된 토큰은 401을 반환합니다. 유효한 토큰에 필수 orders.write 스코프가 없으면 403을 반환합니다.",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "3. 스로틀링 및 검증 적용",
+      "note": "요청 검증을 켜면 잘못된 본문에 400이 반환될 수 있습니다. 제한을 넘는 요청은 429를 받을 수 있습니다. 두 오류 모두 Lambda 통합을 호출하기 전에 발생합니다.",
+      "activeNodes": [
+        "throttle"
+      ]
+    },
+    {
+      "label": "4. 백엔드 통합 호출",
+      "note": "인가된 요청만 대상 Lambda 또는 HTTP 엔드포인트를 호출합니다.",
+      "activeNodes": [
+        "backend"
+      ]
+    }
+  ]
+}
+```
+
+## 백엔드 오류, CORS 헤더, 요청 검증을 깔끔하게 매핑하기
 
 올바른 상태 코드와 CORS 헤더를 반환하는 Lambda 프록시 핸들러는 다음과 같습니다.
 
@@ -117,24 +215,27 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 
 백엔드가 단순한 테이블 쓰기뿐이라면, **AWS 서비스 통합**으로 Lambda 함수를 없앨 수 있습니다. 통합 요청이 JSON 본문을 DynamoDB `PutItem` 호출로 매핑하고, API Gateway는 `dynamodb:PutItem`을 허용하는 역할을 맡습니다. 구성 요소가 줄어들면 지연 시간과 비용이 줄지만, 테스트하기 어려운 VTL 템플릿을 감수해야 합니다.
 
-## 흔한 실수
+:::predict Lambda를 호출하기 전에 API Gateway가 403 또는 401을 반환한다면 어디를 먼저 확인해야 합니까?
+Lambda 핸들러를 확인하기 전에 API Gateway 권한 부여자, 리소스 정책, 사용량 계획 키, IAM 권한을 점검합니다.
+:::
 
-- **잘못된 프록시 응답 형식을 반환하는 것.** `statusCode`가 없거나 `body`가 문자열이 아니면 `502`가 발생합니다. `json.dumps(...)`로 반환해야 합니다.
+:::warning 명시적 인가 검증 없이 백엔드 Lambda 노출하지 않기
+- **잘못된 프록시 응답 형식을 반환하는 것.** `statusCode`가 없거나 `body`가 문자열이 아니면 `502`가 발생합니다. `json.dumps(payload)`로 반환해야 합니다.
 - **CORS를 `OPTIONS`에만 설정하는 것.** 함수가 `Access-Control-Allow-Origin`을 보내지 않으면, 브라우저는 실제 응답도 계속 차단합니다.
 - **API 키를 인증 수단으로 쓰는 것.** 누구든 키를 복사할 수 있습니다. IAM, Cognito 또는 Lambda 권한 부여자와 함께 사용해야 합니다.
 - **Lambda 안에서만 검증하는 것.** 잘못된 호출 하나하나에 비용을 지불하게 됩니다. 검증은 게이트웨이에서 해야 합니다.
 - **게이트웨이 시간 초과를 무시하는 것.** 통합에는 최대 실행 시간이 있습니다. 오래 걸리는 작업은 `202 Accepted`로 응답하고 비동기로(큐, Step Functions) 완료해야 합니다.
 - **HTTP API로 충분한데 REST API를 고르거나, 그 반대로 하는 것.** HTTP API에는 사용 계획이나 요청 검증을 추가할 수 없습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens REST 대 HTTP API 및 권한 부여자 동작 구분하기
 - 필요한 기능에 따라 REST, HTTP, WebSocket API 중 하나를 고릅니다.
 - Lambda 프록시 응답 형식과, 잘못된 응답이 만드는 `502` 증상을 알고 있어야 합니다.
 - 모델을 사용하는 요청 검증으로 게이트웨이에서 잘못된 입력을 거부하고, 매핑 템플릿이나 통합 응답으로 데이터를 변환하고 상태 코드를 재정의합니다.
 - 사용 계획, API 키, 스로틀링을 적용해 백엔드를 보호하며, 키가 인증이 아니라는 점을 알고 있어야 합니다.
 - 프리플라이트 요청과 실제 응답 모두에 올바른 헤더를 넣어 CORS 오류를 해결합니다.
 
-## 요약
+핵심 요약:
 
 - API Gateway는 인증, 스로틀링, 검증, 변환을 갖추고 백엔드 앞에 놓입니다.
 - REST API는 기능이 가장 많고, HTTP API는 더 저렴하고 단순합니다.
@@ -142,3 +243,4 @@ aws apigateway create-usage-plan-key --usage-plan-id "$PLAN_ID" \
 - 모델과 검증기는 백엔드가 실행되기 전에 `400`을 반환합니다.
 - 사용 계획은 API 키를 통해 클라이언트의 사용량을 측정하고 제한하지만, 키는 인증을 하지 않습니다.
 - CORS는 프리플라이트 응답과 실제 응답 모두에 올바른 헤더가 필요합니다.
+:::

@@ -1,16 +1,49 @@
 ---
 id: dva3-l-1.2d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: ja
-title: "Lambdaのイベントソースで準リアルタイムにデータを処理する"
-summary: "SQS、Kinesis、DynamoDB Streamsのイベントソースマッピング、バッチサイズとバッチウィンドウ、イベントフィルタリング、エラー制御、S3とAPIイベントでのLambdaについて説明します。"
+title: Lambdaのイベントソースで準リアルタイムにデータを処理する
+summary: SQS、Kinesis、DynamoDB Streamsのイベントソースマッピング、バッチサイズとバッチウィンドウ、イベントフィルタリング、エラー制御、S3とAPIイベントでのLambdaについて説明します。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html
+  title: How Lambda processes records from stream and queue-based event sources
+  checked: 2026-12-13
+  expect:
+  - event source mapping
+  - batch
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html
+  title: Using Lambda with Amazon SQS
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+  - batch size
+  - maximum concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html
+  title: Using Lambda with Amazon Kinesis Data Streams
+  checked: 2026-12-13
+  expect:
+  - shard
+  - parallelization factor
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+  title: Using Lambda with Amazon DynamoDB
+  checked: 2026-12-13
+  expect:
+  - trim_horizon
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html
+  title: Control which events Lambda sends to your function
+  checked: 2026-12-13
+  expect:
+  - filter
 ---
 
-## シナリオ
-
+:::brief 1 件の不正な SQS レコードがバッチ全体の再試行を引き起こした
 決済チームは、すべてのカード取引をDynamoDBテーブルに保存しています。決済サービスにコードを追加せずに、書き込みのたびに数秒以内の不正検知を行いたいと考えています。Kinesisストリームからの2つ目のフィードは、Webのクリックストリームイベントを運び、1分ごとに集計しなければなりません。3つ目のキューには画像処理ジョブが入っており、下流のAPIに過負荷をかけてはいけません。これら3つはすべてLambdaの**イベントソースマッピング**で解決できますが、ソースごとにバッチ処理、順序、エラーのルールが異なります。
+:::
 
-## 押さえておくべきこと
+## SQS、Kinesis、DynamoDB Streams のイベントソースマッピングを設定する
 
 ### イベントソースマッピングとは
 
@@ -61,7 +94,7 @@ DynamoDB Streamsは、テーブルへの変更を記録します(ストリーム
 
 **標準キューに順序を期待すること。**
 
-## 実際の仕組み
+## 部分バッチ応答を有効にして異常レコードだけ分離する
 
 不正検知のマッピングを作成します。挿入と高額な取引だけを対象にします。
 
@@ -106,27 +139,31 @@ aws lambda create-event-source-mapping --function-name image-job \
 
 1分ごとのクリックストリームの集計には、60秒のタンブリングウィンドウを使うKinesisのマッピングを使います。呼び出しは前のバッチからの実行中の`state`を受け取って加算し、ウィンドウの最後の呼び出しで合計を返します。状態にはサイズの上限があるため、小さく保ってください。
 
-## よくある落とし穴
+:::predict 1 件の不正な SQS メッセージで同バッチの正常な 9 件まで再処理されるのをどう防ぎますか。
+ReportBatchItemFailures を有効にし、batchItemFailures に失敗したメッセージ ID だけ返します。
+:::
 
+:::warning 1 件の不正メッセージのために未処理例外でバッチ全体を落とさない
 - **SQSで可視性タイムアウトが関数のタイムアウトより短いこと。** メッセージが2回処理されます。
 - **部分的なバッチレスポンスを使わないこと。** 1件の不正なレコードでバッチ全体が繰り返されます。
 - **有害なレコードが、無限の再試行でストリームのシャードをブロックさせること。** 最大再試行回数、レコードの経過時間、失敗時の送信先を設定してください。
 - **遅い関数で大きすぎるバッチサイズを使うこと。** タイムアウトするとバッチ全体が失われ、再試行されます。バッチサイズは処理時間に合わせてください。
 - **ストリームの保持期間を忘れること。** 関数の停止が保持期間(Kinesisでは既定で24時間)より長いと、読み取られる前にレコードが失われます。
 - **DynamoDB JSONを通常のJSONとして読むこと。** ストリームのレコードは`{"N": "5"}`のように型付きの値を使います。SDKのデシリアライザを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens ソースごとのバッチサイズ、ウィンドウ、エラー処理を選ぶ
 - イベントソースマッピングを説明できるようにします。Lambdaがポーリングし、バッチにまとめ、同期的に呼び出し、削除またはチェックポイントを処理します。
 - バッチサイズとバッチウィンドウを調整し、フィルター条件を使って不要な呼び出しを避けます。
 - キュー(可視性タイムアウト、DLQ、部分的なバッチ)とストリーム(再試行の上限、レコードの経過時間、二分割、失敗時の送信先)に適したエラー制御を選べるようにします。
 - 最大同時実行数または予約済み同時実行数で、下流への負荷を制限します。
 - S3、API、ストリーム、キューのシナリオに合ったトリガーの種類を選べるようにします。
 
-## まとめ
+重要なポイント:
 
 - イベントソースマッピングを使うと、LambdaはSQS、Kinesis、DynamoDB Streamsなどからレコードを読み取り、バッチを使って関数を呼び出せます。
 - バッチサイズ、バッチウィンドウ、フィルターは、レイテンシとコストおよび呼び出し回数のトレードオフを決めます。
 - キューは可視性タイムアウトとDLQで再試行します。ストリームは順序を守って再試行し、シャードをブロックすることがあるため、再試行の上限、二分割、失敗時の送信先を設定してください。
 - 部分的なバッチレスポンスを使うと、成功したレコードを繰り返さずに済みます。
 - 最大同時実行数と予約済み同時実行数は、下流のシステムを守ります。
+:::

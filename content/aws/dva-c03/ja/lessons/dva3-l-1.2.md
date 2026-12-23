@@ -1,16 +1,54 @@
 ---
 id: dva3-l-1.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: ja
-title: "AWS Lambda 関数の構成"
-summary: "ハンドラー、ランタイム、メモリ、タイムアウト、環境変数、レイヤー、バージョンとエイリアス、拡張機能、実行ロールを、ドキュメントに記載された上限とともに説明します。"
+title: AWS Lambda 関数の構成
+summary: ハンドラー、ランタイム、メモリ、タイムアウト、環境変数、レイヤー、バージョンとエイリアス、拡張機能、実行ロールを、ドキュメントに記載された上限とともに説明します。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html
+  title: Configuring Lambda function options
+  checked: 2026-12-13
+  expect:
+  - memory
+  - timeout
+- url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  title: Lambda quotas
+  checked: 2026-12-13
+  expect:
+  - 10,240
+  - environment variables
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
+  title: Using Lambda environment variables
+  checked: 2026-12-13
+  expect:
+  - environment variables
+  - encryption
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+  title: Managing Lambda dependencies with layers
+  checked: 2026-12-13
+  expect:
+  - layers
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+  title: Lambda function aliases
+  checked: 2026-12-13
+  expect:
+  - alias
+  - weighted
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html
+  title: Defining Lambda function permissions with an execution role
+  checked: 2026-12-13
+  expect:
+  - execution role
 ---
 
-## シナリオ
-
+:::brief ハンドラーとタイムアウト不一致で Lambda デプロイが失敗した
 開発者が、新しい画像のリサイズ関数をデプロイします。3 MB のテスト画像では動きますが、40 MB の写真ではタイムアウトします。接続文字列がハードコードされているため、ステージング環境で誤ったデータベースを読みます。さらに、結果を S3 に書き込むときに「access denied」で失敗します。コードレビューでは、Lambda 関数が持つ各設定を順に確認し、それぞれがどの症状を解決するかを見ていきます。
+:::
 
-## 押さえておくべきこと
+## ハンドラー、ランタイム、メモリ、タイムアウト、環境変数を設定する
 
 ### 関数の構成要素
 
@@ -51,7 +89,47 @@ AWS Lambda 関数は、あなたのコードとその構成から成ります。
 
 **間違ったランタイムやアーキテクチャ向けに作成されたレイヤー。** x86_64 向けにコンパイルされたネイティブライブラリは、arm64 では失敗します。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-1-2-lambda-sam-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "template.yaml",
+  "title": "AWS SAM で AWS Lambda 関数を設定する",
+  "prompt": "OrderFunction に Handler: app.lambda_handler、MemorySize: 512、Timeout: 30 を設定して template.yaml を更新してください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\nResources:\n  OrderFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      CodeUri: src/\n      Runtime: python3.12\n      Handler: TODO\n      MemorySize: TODO\n      Timeout: TODO\n",
+  "hint": "3 つの TODO を Handler: app.lambda_handler、MemorySize: 512、Timeout: 30 に置き換えてください。",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "すべての TODO を必要な SAM プロパティ値に置き換えてください。"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Handler を app.lambda_handler に設定",
+      "mustMatch": "^ {6}Handler: +(?:app\\.lambda_handler|\"app\\.lambda_handler\"|\\x27app\\.lambda_handler\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "Python モジュールとエントリー関数に一致しました。",
+      "failMsg": "Handler: app.lambda_handler を設定してください。"
+    },
+    {
+      "name": "メモリ 512 MB を割り当て",
+      "mustMatch": "^ {6}MemorySize: +512(?: +#.*)? *\\r?$",
+      "okMsg": "CPU とコストのバランスを取った 512 MB に設定されました。",
+      "failMsg": "MemorySize: 512 を設定してください。"
+    },
+    {
+      "name": "Timeout を 30 秒に設定",
+      "mustMatch": "^ {6}Timeout: +30(?: +#.*)? *\\r?$",
+      "okMsg": "Timeout が 30 秒に設定されました。",
+      "failMsg": "Timeout: 30 を設定してください。"
+    }
+  ]
+}
+```
+
+## 再利用可能な SDK クライアントをハンドラー外で初期化する
 
 シナリオの 3 つの症状を修正します。
 
@@ -123,27 +201,31 @@ def handler(event, context):
 | zip パッケージ | 圧縮後 50 MB、解凍後 250 MB | それ以上は、イメージか S3 を使う |
 | コンテナイメージ | 最大 10 GB | ECR にプッシュする |
 
-## よくある落とし穴
+:::predict AWS Lambda で設定メモリを増やすと比例してスケールする別のリソースは何ですか。
+割り当て CPU 性能がメモリに比例して増え、計算負荷の高い処理の実行時間が短くなる場合があります。
+:::
 
+:::warning 一時ファイル領域 /tmp に永続データを保存しない
 - **実行ロールとリソースベースのポリシーを混同すること。** 関数から S3 を呼び出すときの「Access denied」は、実行ロールの問題です。S3 や API Gateway が関数を呼び出すときの「Access denied」は、リソースベースのポリシーの問題です。
 - **シークレットを平文の環境変数に入れること。** 構成にアクセスできる人は誰でも読めます。シークレットストアを使ってください。
 - **タイムアウトだけを設定すること。** CPU に依存する関数は、メモリが少ないと遅いままです。メモリを増やすと速くなり、実行時間が短くなるため、コストも下がることがあります。
 - **トリガーを `$LATEST` に向けること。** それは、あなたの知らないうちに変わります。発行済みのバージョンかエイリアスを使ってください。
 - **ハンドラーの中で SDK クライアントを作成すること。** 呼び出しのたびに、その設定コストを払うことになります。グローバルスコープで作成してください。
 - **`/tmp` を保存領域として扱うこと。** 環境とともに消えます。永続データには S3、EFS、DynamoDB を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens メモリ割り当てと CPU 割り当て・実行上限の関係を押さえる
 - どの設定が、どの症状を解決するかを選べるようにしてください。CPU に依存する遅さにはメモリ、長いジョブにはタイムアウト、インポートのエラーにはハンドラー、外部への権限には実行ロールです。
 - 構成には環境変数を使い、そのサイズ上限と KMS のオプションを理解してください。認証情報にはシークレットストアを使ってください。
 - リリースとロールバックには、（重み付きルーティングを使った）バージョンとエイリアスを使ってください。
 - パッケージの選択肢を理解してください。zip、レイヤー、コンテナイメージと、それらの選択を決める上限です。
 - Lambda の各設定の上限はクォータのページに由来すること、そして CPU はメモリに比例してスケールすることを理解してください。
 
-## まとめ
+重要なポイント:
 
 - 関数は、コード、ランタイム、ハンドラー、アーキテクチャ、メモリ、タイムアウト、ロール、ストレージ、環境変数から成ります。
 - メモリが CPU を決めます。タイムアウトには上限があります。環境変数は合計 4 KB で、カスタマー管理の KMS キーを使えます。
 - レイヤーは依存関係を共有し、関数あたり最大 5 つまで、`/opt` にマウントされます。
 - バージョンは変更できません。エイリアスはバージョンを指し、重みによってトラフィックを分割できます。
 - 実行ロールは関数ができることを定義し、リソースベースのポリシーは誰が関数を呼び出せるかを定義します。
+:::

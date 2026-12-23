@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Read-heavy catalog queries spike database CPU during promotions
 A news site reads the same 2,000 popular articles from a database thousands of times a minute. The database CPU is at 80 percent and page times have doubled. Editors also complain that after they fix a typo the old text still shows for an hour. A cache will fix the load, but the wrong strategy brings stale data, a cold start after a restart, or a cache that fills with articles nobody reads. You will choose a caching strategy and a service.
+:::
 
-## What you need to know
+## Compare Amazon ElastiCache and DynamoDB Accelerator (DAX)
 
 ### Why cache
 
@@ -72,7 +72,7 @@ A common mix is lazy loading plus TTL, with explicit **invalidation** (delete th
 
 **Caching per-user data under a shared key.** One user sees another's data. Include the user or tenant in the key.
 
-## How it works in practice
+## Apply cache-aside, write-through, and TTL invalidation patterns
 
 Implement lazy loading with a TTL and invalidation. The example uses the `redis` client for Python against an ElastiCache endpoint:
 
@@ -124,27 +124,31 @@ item = table.get_item(Key={"sku": "A-100"})["Item"]   # served from the item cac
 
 Measure afterward: watch the cache hit ratio, evictions and database read load. A low hit ratio means the TTL is too short, the keys are too specific, or the working set does not fit in memory.
 
-## Common pitfalls
+:::predict A DynamoDB-backed product catalog needs microsecond read latency with minimal code changes. Which cache fits best?
+DynamoDB Accelerator (DAX) provides an in-memory, API-compatible cache designed specifically for DynamoDB.
+:::
 
+:::warning Avoid caching rapidly changing strongly consistent data blindly
 - **No invalidation plan.** Users see stale data until the TTL ends. Delete or update keys on writes, and choose a TTL that matches the business tolerance.
 - **Caching with no TTL.** The cache fills with stale, unused data and evicts useful keys.
 - **Identical TTLs for many keys.** A mass expiry sends a spike to the database. Add jitter.
 - **Using DAX for strongly consistent reads.** Those bypass the cache and gain nothing.
 - **Using a cache as the only copy.** Caches are disposable. The database stays the source of truth.
 - **Putting ElastiCache outside the app's network path.** It is VPC-only. A Lambda function needs to be in the VPC (with a route to it) to reach it.
+:::
 
-## Exam focus
-
+:::exam-lens Pick DAX for DynamoDB microsecond reads versus ElastiCache
 - Choose lazy loading, write-through, or a TTL from stated needs (freshness, write cost, resilience to cache failure).
 - Pick DAX for read-heavy, eventually consistent DynamoDB access, and ElastiCache for other databases or richer structures.
 - Choose Redis-compatible versus Memcached from the need for replication, persistence and data types.
 - Recognize where API Gateway or CloudFront caching removes backend load.
 - Spot staleness, cold-cache and thundering-herd problems.
 
-## Summary
+Key takeaways:
 
 - Caches trade freshness for speed and database relief.
 - Lazy loading fills the cache on demand. Write-through updates the cache with the database write when both succeed. Failures between the writes can still leave stale or missing data. A TTL bounds staleness.
 - ElastiCache offers Valkey and Redis OSS compatible engines and Memcached. DAX is the DynamoDB-specific, API-compatible cache.
 - Strongly consistent reads bypass DAX.
 - Invalidate on write, add jitter to TTLs and key the cache correctly.
+:::

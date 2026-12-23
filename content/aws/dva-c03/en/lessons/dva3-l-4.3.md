@@ -50,11 +50,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Rising traffic drives up compute cost and tail latency
 The product catalog API serves 2,000 requests per second at peak. Most of them read the same 500 popular products. The monthly bill shows Lambda and DynamoDB read costs growing faster than traffic, p99 latency is 900 ms after each deploy, and a nightly import function times out on large files. The engineering manager's ticket: "Cut catalog cost by a third and keep p99 under 300 ms, without a rewrite." This lesson covers the optimization tools a developer is expected to know and how to measure their effect.
+:::
 
-## What you need to know
+## Optimize using caching, Lambda tuning, concurrency, and messaging
 
 ### Measure first
 
@@ -111,7 +111,7 @@ For Lambda, compare duration and billed duration with memory and architecture se
 
 AWS Quick can ask Kiro to refactor a module. Review the proposed change, run the same workload, and compare the measurements with the baseline before accepting it.
 
-## How it works in practice
+## Measure p95/p99 latency and cost before and after each change
 
 The team measures, then changes one thing at a time.
 
@@ -159,27 +159,31 @@ def handler(event, context):
 
 Result after two weeks: p99 210 ms, Lambda and DynamoDB read cost down 38 percent.
 
-## Common pitfalls
+:::predict Why can raising Lambda memory sometimes lower total billed cost per invocation?
+More memory adds proportional CPU power, which can cut execution duration enough that GB-seconds billed actually decrease.
+:::
 
+:::warning Avoid tuning multiple variables at once without a baseline
 - **Optimizing without measurements.** Use metrics, traces and Compute Optimizer before and after each change.
 - **Assuming lower memory is cheaper.** More memory can finish faster and cost less. Test.
 - **A cache key with every header and query string.** Hit rate drops to near zero. Include only what changes the response.
 - **Confusing reserved and provisioned concurrency.** Reserved caps and guarantees capacity; provisioned pre-initializes environments to remove cold starts.
 - **Whole-batch retries.** Without partial batch responses, one bad message makes the whole batch reprocess.
 - **Caching data that must be fresh or per user without the user in the key.** One user can see another's data. Do not cache personalized responses without the right key, or at all.
+:::
 
-## Exam focus
-
+:::exam-lens Match bottlenecks to caching, batching, or right-sizing fixes
 - Choose the caching layer (CloudFront, API Gateway cache, ElastiCache, DAX, in-function) for a scenario, and set TTLs and cache keys.
 - Tune Lambda memory, architecture and initialization code to cut duration and cost.
 - Distinguish reserved concurrency, provisioned concurrency and SnapStart.
 - Move slow work to asynchronous processing with SQS and use batching and partial batch responses.
 - Optimize data access in DynamoDB and S3.
 
-## Summary
+Key takeaways:
 
 - Measure with metrics, traces and Compute Optimizer before changing anything.
 - Cache at the edge, at the API, in memory stores or in the function, with careful cache keys.
 - Lambda memory sets CPU; the cheapest setting is often not the smallest.
 - Provisioned concurrency and SnapStart reduce cold starts; reserved concurrency caps and protects.
 - Asynchronous queues, batching and partial batch responses make background work faster and cheaper.
+:::

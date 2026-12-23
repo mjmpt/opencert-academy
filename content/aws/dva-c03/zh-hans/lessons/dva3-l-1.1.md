@@ -1,16 +1,43 @@
 ---
 id: dva3-l-1.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "AWS 上的应用程序模式：耦合、状态以及同步与异步"
-summary: "如何在单体架构、微服务、事件驱动、编舞与编排之间做出选择，以及为什么无状态、松耦合与异步设计在面对故障时更具韧性。"
+title: AWS 上的应用程序模式：耦合、状态以及同步与异步
+summary: 如何在单体架构、微服务、事件驱动、编舞与编排之间做出选择，以及为什么无状态、松耦合与异步设计在面对故障时更具韧性。
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html
+  title: DVA-C03 exam guide, Domain 1 (AWS)
+  checked: 2026-12-13
+  expect:
+  - tightly coupled
+  - loosely coupled
+  - AI-assisted development tools
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions (AWS Lambda)
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge?
+  checked: 2026-12-13
+  expect:
+  - event bus
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is Step Functions?
+  checked: 2026-12-13
+  expect:
+  - state machine
 ---
 
-## 场景
-
+:::brief 同步下游耦合导致订单结账阻塞
 一家小型商店在一台服务器上以单个大型应用程序的形式运行其网上商店。订单代码、发票 PDF 生成器和电子邮件发送器都位于同一个进程中。在黑色星期五期间，PDF 生成器变慢，Web 线程因此等待它处理，即使付款已经完成，客户在结账时仍会遇到超时。您的主管要求您提出一种设计方案，使缓慢的发票步骤不会阻塞订单处理。为此，您需要掌握开发者认证考试第一项任务的核心词汇：架构模式、状态、耦合，以及同步调用与异步调用。
+:::
 
-## 核心知识
+## 选择耦合度、状态与同步/异步边界
 
 ### 单体架构与微服务
 
@@ -58,7 +85,7 @@ summary: "如何在单体架构、微服务、事件驱动、编舞与编排之�
 | 编舞（Choreography） | 服务较少、反应简单 | 流程隐蔽、难以追踪 |
 | 编排（Orchestration） | 带有错误处理和补偿的多步骤流程 | 需要维护集中的状态机定义 |
 
-## 实践运作方式
+## 在不丢失请求可见性的前提下解耦慢任务
 
 回到商店的场景。目标是：订单必须快速保存并确认，发票生成紧随其后且不阻塞结账。
 
@@ -102,24 +129,27 @@ def publish_order_created(order_id: str, total: str) -> None:
 
 如果流程增加了更多步骤（预留库存、扣款、发送发票，并在某一步失败时撤销前面的步骤），像 Step Functions 这样的编排器会比一连串事件更合适，因为失败路径（“退款并释放库存”）可以明确写进同一个状态机中。
 
-## 常见误区
+:::predict 结账 API 在回复浏览器前等待生成发票 PDF。如何在不丢失任务的情况下提升响应速度？
+使用 SQS 等方式将发票请求异步入队，并立即向浏览器返回已受理的订单引用。
+:::
 
+:::warning 避免在不稳定服务之间串联同步调用
 - **将会话状态存储在实例中。** 用户在一台服务器上登录，下一个请求落到另一台服务器上，会话就会丢失。请将会话保存在 ElastiCache 或 DynamoDB 中，或使用客户端携带的签名令牌。
 - **同步调用所有依赖项。** 一个缓慢的下游服务会占满您的所有线程或 Lambda 并发配额。对于用户不需要立即获得结果的操作，请使用队列或事件。
 - **假设严格一次交付（Exactly-once delivery）。** 队列和事件总线可能会多次投递同一条消息。消费者必须具备幂等性，即处理同一条消息两次与处理一次具有相同的效果。
 - **缺乏可观测性的编舞。** 当许多服务相互响应彼此的事件时，没有人能看清完整流程。请添加链路追踪和关联 ID，或将流程迁移到编排器。
 - **将 Lambda `/tmp` 或全局变量视为持久存储。** 它们在预热的执行环境中可能会在调用之间保留，但并不保证如此。切勿依赖它们来保证业务正确性。
 - **混淆这两个概念。** 松耦合关注的是组件之间的依赖关系，异步关注的是是否等待结果。通过 API 进行的同步调用仍然可以是松耦合的，而对硬编码终端节点的异步调用仍然可能是紧耦合的。
+:::
 
-## 考试重点
-
+:::exam-lens 根据需求选择同步或异步集成方式
 - 在简短的场景题中选择能消除故障或扩展瓶颈的模式：在生产者与消费者之间放置队列，对需要补偿的多步骤流程使用编排。
 - 识别无状态设计，并能够指出在水平扩展时共享状态应存放在何处。
 - 区分扇出（SNS、EventBridge 规则）与点对点队列（SQS）。
 - 根据调用方是否需要立即获得结果来决定使用同步还是异步调用。
 - 明确 Step Functions 负责编排、EventBridge 负责路由事件，且异步设计需要幂等消费者。
 
-## 总结
+核心要点：
 
 - 单体架构简单，微服务可独立扩展和部署，但会引入网络故障模式。
 - 无状态组件在请求之间不保留任何状态，因此任何副本都可以服务任何请求。
@@ -127,3 +157,4 @@ def publish_order_created(order_id: str, total: str) -> None:
 - 同步调用会等待响应，异步调用则将工作交出后继续执行。
 - 编舞对事件做出反应，编排（Step Functions）则控制一个清晰可见的工作流。
 - 默认假设至少一次交付（At-least-once delivery），并编写幂等的消费者。
+:::

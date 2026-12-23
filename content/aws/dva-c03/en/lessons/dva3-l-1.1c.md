@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief One order event must feed fulfillment, billing, and analytics
 A ticketing site sends a confirmation email, updates a loyalty balance and writes an audit record every time someone buys a ticket. Doing all three inside the purchase request makes it slow and brittle. Last month the email provider was down for ten minutes and every purchase failed. You will decouple the three jobs with Amazon SNS and Amazon SQS so each one can fail, slow down or retry without affecting the others.
+:::
 
-## What you need to know
+## Combine Amazon SQS queues and Amazon SNS topics deliberately
 
 ### Amazon SQS: the queue
 
@@ -98,7 +98,76 @@ By default every subscriber gets every message. A subscription can have a **filt
 
 **Short polling in a loop.** It returns empty responses constantly and costs money. Use long polling.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1c-sns-sqs-fanout",
+  "mode": "flow",
+  "platform": "Amazon SNS and Amazon SQS",
+  "title": "SNS topic fan-out to independent SQS queues",
+  "caption": "One published event fans out to isolated queues so slow consumers do not block healthy ones.",
+  "trademark": "Illustrative diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Order API",
+      "sub": "Publish once"
+    },
+    {
+      "id": "sns",
+      "label": "SNS Topic",
+      "sub": "Fan-out router"
+    },
+    {
+      "id": "q1",
+      "label": "SQS Billing",
+      "sub": "Independent retries"
+    },
+    {
+      "id": "q2",
+      "label": "SQS Shipping",
+      "sub": "Separate pace"
+    },
+    {
+      "id": "dlq",
+      "label": "SQS DLQ",
+      "sub": "Inspect poison messages"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Publish order event",
+      "note": "The producer sends one event without knowing every downstream consumer.",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. Fan out via SNS",
+      "note": "The SNS topic copies the message to each subscribed SQS queue.",
+      "activeNodes": [
+        "sns"
+      ]
+    },
+    {
+      "label": "3. Isolate consumer work",
+      "note": "Billing and Shipping drain their own queues at independent rates.",
+      "activeNodes": [
+        "q1",
+        "q2"
+      ]
+    },
+    {
+      "label": "4. Capture failures in DLQ",
+      "note": "Messages exceeding maxReceiveCount move to the dead-letter queue for inspection.",
+      "activeNodes": [
+        "dlq"
+      ]
+    }
+  ]
+}
+```
+
+## Tune visibility timeout, long polling, and dead-letter queues
 
 Create the topic, the three queues and subscribe them. The AWS CLI v2 commands look like this:
 
@@ -144,27 +213,31 @@ while True:
 
 Now the purchase handler publishes once to the topic and returns. If the email provider is down, only `email-jobs` backs up. Loyalty and audit queues carry on, and the email messages are retried by the visibility timeout until the provider returns, or end up in the DLQ after five attempts.
 
-## Common pitfalls
+:::predict Three independent services must each receive every new order event and process it at their own pace. Which pattern fits best?
+Publish orders to an Amazon SNS topic and subscribe a dedicated Amazon SQS queue for each consumer service (SNS fan-out).
+:::
 
+:::warning Avoid polling a single queue from competing independent consumers
 - **Visibility timeout shorter than processing time.** The message reappears while the first consumer is still working, so work is done twice. Measure the time and set the timeout above it.
 - **Forgetting `DeleteMessage`.** The message reappears and loops until it reaches the DLQ. Delete only after the work succeeded.
 - **Assuming standard queues keep order.** They do not. Use FIFO with a `MessageGroupId`, or make the consumer order-insensitive.
 - **Fanout with no queue policy.** SNS cannot write to the queue until the queue policy allows the topic.
 - **One shared queue for different jobs.** Each consumer then competes for messages meant for another job. Use one queue per consumer behind the topic.
 - **Mixing queue types for the DLQ.** A FIFO queue needs a FIFO DLQ. A mismatch is rejected.
+:::
 
-## Exam focus
-
+:::exam-lens Select SQS standard, FIFO, SNS fan-out, and DLQ settings
 - Choose SQS (pull, buffer, retry) versus SNS (push, fanout) and combine them for fanout.
 - Choose FIFO for ordering and deduplication, standard for throughput, and know the role of `MessageGroupId`.
 - Tune visibility timeout, long polling, retention and delay to a described symptom (duplicate processing, empty receives, lost messages).
 - Configure a DLQ with `maxReceiveCount` and know that it needs monitoring and redrive.
 - Use SNS filter policies to reduce unneeded deliveries.
 
-## Summary
+Key takeaways:
 
 - SQS holds messages until a consumer deletes them. The visibility timeout hides a received message, and its expiry causes a retry.
 - Standard queues are at-least-once and unordered, FIFO queues preserve order per message group and deduplicate.
 - Long polling (up to 20 seconds) is the efficient way to receive.
 - A DLQ catches messages that exceed `maxReceiveCount`. Monitor it and redrive after fixing the cause.
 - SNS publishes to many subscribers. SNS to SQS fanout gives each consumer its own buffer. Filter policies limit what each gets.
+:::

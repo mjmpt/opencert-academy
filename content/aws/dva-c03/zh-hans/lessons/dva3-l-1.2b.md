@@ -1,16 +1,47 @@
 ---
 id: dva3-l-1.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.2
 lang: zh-hans
-title: "Lambda 调用类型、重试、目标和死信队列"
-summary: "同步、异步和轮询调用，各自如何处理错误，以及目标和死信队列如何保留失败事件。"
+title: Lambda 调用类型、重试、目标和死信队列
+summary: 同步、异步和轮询调用，各自如何处理错误，以及目标和死信队列如何保留失败事件。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html
+  title: Invoking Lambda functions
+  checked: 2026-12-13
+  expect:
+  - synchronous
+  - asynchronous
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
+  title: Handling errors for an asynchronous Lambda invocation
+  checked: 2026-12-13
+  expect:
+  - 6 hours
+  - retries
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html
+  title: Capturing records of Lambda asynchronous invocations
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html
+  title: Configuring asynchronous invocation
+  checked: 2026-12-13
+  expect:
+  - destination
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - reportbatchitemfailures
 ---
 
-## 场景
-
+:::brief 异步 Lambda 任务在重试耗尽后悄悄丢弃失败事件
 某支持门户将附件上传到 S3。S3 事件会调用一个 Lambda 函数来扫描每个文件并将结果写入 DynamoDB。上周二，扫描服务宕机了两小时。有些文件从未被扫描，直到客户投诉才被人发现。您必须决定如何调用该函数、Lambda 如何重试，以及失败的事件最终流向何处，以免任何内容静默丢失。
+:::
 
-## 核心知识
+## 对比同步、异步及事件源映射调用方式
 
 ### Lambda 运行代码的三种方式
 
@@ -64,7 +95,64 @@ SDK 的 `Invoke` 调用接受一个 `InvocationType`：`RequestResponse`（默�
 
 **缺少指向目标的权限。** 然后失败项将消失，并且您只会看到错误指标。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "dva3-l-1-2b-lambda-async-flow",
+  "mode": "flow",
+  "platform": "AWS Lambda",
+  "title": "Lambda 异步调用、重试与 Destinations",
+  "caption": "AWS Lambda 在内部排队异步事件，并在转发失败前最多重试两次。",
+  "trademark": "基于 AWS 官方文档的示意图。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "nodes": [
+    {
+      "id": "caller",
+      "label": "Invoker",
+      "sub": "异步 Event 调用"
+    },
+    {
+      "id": "queue",
+      "label": "Internal Queue",
+      "sub": "Lambda 托管"
+    },
+    {
+      "id": "fn",
+      "label": "Lambda Function",
+      "sub": "最多重试2次"
+    },
+    {
+      "id": "dest",
+      "label": "Destination / DLQ",
+      "sub": "OnFailure 或 OnSuccess"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 调用方提交事件",
+      "note": "放入内部队列后 Lambda 返回 202 Accepted。",
+      "activeNodes": [
+        "caller",
+        "queue"
+      ]
+    },
+    {
+      "label": "2. 函数执行并重试",
+      "note": "出错时 Lambda 会延迟并最多额外重试两次。",
+      "activeNodes": [
+        "fn"
+      ]
+    },
+    {
+      "label": "3. 路由最终结果",
+      "note": "耗尽重试的失败会进入 OnFailure Destination 或 DLQ 以便排查与重放。",
+      "activeNodes": [
+        "dest"
+      ]
+    }
+  ]
+}
+```
+
+## 将异步失败路由到 Destinations 或 DLQ
 
 配置扫描器函数以便保留失败项。使用 AWS CLI v2：
 
@@ -114,27 +202,31 @@ result = json.loads(resp["Payload"].read())
 
 请注意，函数中未处理的异常会为 `Invoke` API 本身返回 HTTP 状态 `200`，并设置了 `FunctionError`。仅检查状态码的调用者会错过它。
 
-## 常见误区
+:::predict 在异步调用中，Lambda Destinations 相比简单 DLQ 有什么优势？
+Destinations 可将成功和失败结果连同更丰富的元数据路由至 SQS、SNS、Lambda 或 EventBridge。
+:::
 
+:::warning 避免忽视异步调用耗尽重试后的失败
 - **假设 Lambda 会重试同步错误。** 它不会。API Gateway 只返回 `502` 或 `500`。
 - **异步函数上没有失败目标。** 重试后事件将消失。添加目标或 DLQ 并对其设置警报。
 - **为 SQS 源在 Lambda 函数上放置 DLQ。** 该设置适用于异步调用。对于 SQS，请配置**队列的**红驱策略 (redrive policy)。
 - **为 SQS 批次中的一个坏消息抛出异常。** 所有消息都会被重试，并且副作用会重复。请使用部分批次响应。
 - **没有做到幂等。** 重试、重复和重放会产生双重收费或双重发送电子邮件。
 - **可见性超时短于函数超时。** 消息可以在第一项调用仍在运行时传递给第二项调用。
+:::
 
-## 考试重点
-
+:::exam-lens 掌握重试次数、退避以及 Destination 与 DLQ 的差异
 - 将事件源分类为同步、异步或轮询驱动，并说明谁重试以及重试多少次。
 - 选择目标（带有调用记录）或 DLQ 来捕获失败的异步事件，并了解所需的 IAM 权限。
 - 通过部分批次响应修复“整个批次被重新处理”的症状，并通过流控制修复“毒丸消息阻塞分片”的症状。
 - 选择幂等设计以抵御重复。
 - 了解 `Invoke` 类型：`RequestResponse`、`Event`、`DryRun`。
 
-## 总结
+核心要点：
 
 - 同步调用者处理错误和重试。Lambda 重试异步事件（默认两次，最多 6 小时），并且仅在您配置了目标或 DLQ 时才保留失败项。
 - 目标带有完整的调用记录，并涵盖成功和失败。
 - SQS、Kinesis 和 DynamoDB Streams 由 Lambda 轮询。请使用部分批次响应，以免一个坏记录重复整个批次。
 - 每个队列拥有自己的 DLQ。请对其设置警报。
 - 编写幂等处理程序。
+:::

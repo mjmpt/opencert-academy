@@ -1,16 +1,62 @@
 ---
 id: dva3-l-1.3e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-2.1
 lang: pt-br
-title: "Outros armazenamentos de dados: objetos no S3, bancos relacionais e busca"
-summary: "Como usar o Amazon S3 pelo código (URLs pré-assinadas, upload em partes, versionamento, ciclo de vida), conexões com RDS e Aurora, o OpenSearch para busca, e como escolher um armazenamento pelo padrão de acesso."
+title: 'Outros armazenamentos de dados: objetos no S3, bancos relacionais e busca'
+summary: Como usar o Amazon S3 pelo código (URLs pré-assinadas, upload em partes, versionamento, ciclo de vida), conexões com RDS e Aurora, o OpenSearch para busca, e como escolher um armazenamento pelo padrão de acesso.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - presigned
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+  title: Amazon S3 multipart upload limits (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - 48.8 TiB
+  - maximum object size
+- url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  title: GetObject byte ranges (Amazon S3 API Reference)
+  checked: 2026-12-23
+  expect:
+  - specified byte range
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  title: Querying data in place with Amazon S3 Select (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
+  title: Versioning workflows (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - versioning
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+  title: Amazon RDS Proxy
+  checked: 2026-12-13
+  expect:
+  - connection pool
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service?
+  checked: 2026-12-13
+  expect:
+  - opensearch
 ---
 
-## Cenário
-
+:::brief Uploads binários inflam a janela de backup do banco relacional
 Um portal de documentos permite que os usuários enviem contratos de até 2 GB, compartilhem um link de download válido por uma hora, mantenham versões antigas, movam arquivos com mais de um ano para um armazenamento mais barato e pesquisem dentro do texto dos documentos. Os metadados são relacionais, com junções entre clientes, contratos e faturas. Cada necessidade aponta para um armazenamento de dados diferente. A prova de desenvolvedor espera que você escolha o armazenamento pelo **padrão de acesso** e escreva o código que o usa.
+:::
 
-## O que você precisa saber
+## Escolher entre S3, bancos relacionais e mecanismos de busca
 
 ### Escolher um armazenamento pelo padrão de acesso
 
@@ -54,7 +100,7 @@ Planeje o ciclo de vida dos dados em cada armazenamento: **TTL** do DynamoDB par
 
 **Ler de uma réplica logo depois de uma gravação.** O atraso de replicação pode mostrar dados antigos. Leia do escritor quando precisar da sua própria gravação.
 
-## Como funciona na prática
+## Guardar objetos grandes no S3 e metadados no banco de dados
 
 O fluxo do portal:
 
@@ -114,27 +160,31 @@ Conecte-se ao Aurora a partir do Lambda pelo RDS Proxy, usando um segredo em vez
 
 Por fim, mantenha o índice de busca sincronizado: uma função no stream da tabela ou no evento do S3 chama a API `_bulk` ou a API de indexação do OpenSearch com uma requisição assinada com SigV4. Se o índice for perdido, reconstrua-o a partir do sistema de registro.
 
-## Armadilhas comuns
+:::predict Por que usar URL pré-assinada do S3 para uploads em vez de enviar arquivos grandes por API Gateway e Lambda?
+URLs pré-assinadas permitem upload direto para o S3 com permissões temporárias restritas, evitando limites de tamanho e custo extra.
+:::
 
+:::warning Evitar armazenar blobs grandes diretamente em tabelas transacionais
 - **Enviar uploads grandes pelo API Gateway ou pelo Lambda.** Os limites de payload e o custo fazem isso falhar. Use URLs pré-assinadas ou upload em partes a partir do cliente.
 - **URL pré-assinada assinada com credenciais de curta duração.** O link morre quando a sessão do papel termina, antes do `ExpiresIn`.
 - **Bucket público para compartilhamento.** Use URLs pré-assinadas ou URLs assinadas do CloudFront. Mantenha o Block Public Access ativado.
 - **Nunca abortar uploads em partes.** Partes órfãs custam dinheiro. Adicione a regra de ciclo de vida.
 - **Uma frota de Lambda conectando direto no RDS.** Esgotamento de conexões em escala. Use o RDS Proxy.
 - **Usar o OpenSearch como armazenamento primário.** Ele guarda dados derivados. Mantenha a fonte da verdade em outro lugar.
+:::
 
-## Foco do exame
-
+:::exam-lens Selecionar o armazenamento AWS certo para cada padrão de acesso
 - Associe o padrão de acesso ao armazenamento, incluindo o OpenSearch para busca e o Aurora ou RDS para necessidades relacionais.
 - Use URLs pré-assinadas, upload em partes, versionamento e regras de ciclo de vida corretamente em cenários de S3.
 - Reconheça o RDS Proxy como a resposta para o esgotamento de conexões do Lambda.
 - Saiba que réplicas de leitura servem para escalar leituras e que o Multi-AZ serve para disponibilidade.
 - Planeje o ciclo de vida dos dados: TTL, regras de ciclo de vida, retenção de backups.
 
-## Resumo
+Pontos principais:
 
 - Escolha o armazenamento pelo padrão de acesso: DynamoDB, S3, RDS ou Aurora, OpenSearch, caches em memória.
 - Recursos do S3 para desenvolvedores: URLs pré-assinadas, upload em partes, versionamento, ciclo de vida, eventos.
 - O RDS Proxy agrupa conexões para clientes serverless. Réplicas escalam leituras, e o Multi-AZ dá failover.
 - O OpenSearch é um mecanismo de busca alimentado a partir da fonte da verdade.
 - Todo armazenamento precisa de um plano de retenção e de ciclo de vida.
+:::

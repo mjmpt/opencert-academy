@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Poor partition key design concentrates reads on a single item group
 An e-commerce team moves its orders from a relational database to Amazon DynamoDB. The first design used `status` as the partition key because "we always list open orders". Load tests show throttling at a fraction of the expected traffic, even though the table has plenty of capacity. The cause is a design problem, not a capacity problem: every open order sits under one key value. You will learn how DynamoDB stores data and how to choose keys so traffic spreads.
+:::
 
-## What you need to know
+## Model DynamoDB partition keys, sort keys, and item operations
 
 ### Tables, items and attributes
 
@@ -99,7 +99,7 @@ With the low-level API, values carry type descriptors (`{"N": "5"}`, `{"S": "abc
 
 **Ignoring item size.** Items above 400 KB are rejected. Store large blobs in S3 and keep the pointer in DynamoDB.
 
-## How it works in practice
+## Design access-pattern-driven keys for even distribution
 
 Fix the order table. The patterns are "get an order", "list a customer's orders newest first" and "list open orders for the warehouse".
 
@@ -149,27 +149,31 @@ Notice `ExpressionAttributeNames`: DynamoDB has reserved words (`status`, `name`
 
 Now `customerId` is the partition key. Orders of all customers spread across partitions. "List open orders for the warehouse" needs a different key, which the next lesson solves with a **global secondary index** instead of putting `status` in the base table's partition key.
 
-## Common pitfalls
+:::predict Why should you derive DynamoDB keys from real query access patterns before creating the table?
+DynamoDB indexes only the primary key and secondary indexes, so matching access patterns avoids expensive full-table Scans.
+:::
 
+:::warning Avoid choosing low-cardinality values like status as a partition key
 - **Low-cardinality partition key** (`status`, `type`, a date). Hot partition, throttling at low overall load.
 - **Designing like SQL and scanning.** If an access pattern needs a `Scan`, change the keys or add an index.
 - **Reserved words in expressions.** Use `ExpressionAttributeNames`.
 - **Forgetting that `BatchWriteItem` is not atomic.** Retry `UnprocessedItems` with backoff.
 - **Using `PutItem` where you meant update.** It replaces the whole item and erases other attributes.
 - **Floats and `Decimal`.** DynamoDB numbers are decimals. Convert for JSON, and avoid binary floats for money (store cents as integers).
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish GetItem, PutItem, UpdateItem, and ConditionExpression
 - Choose partition and sort keys from a list of access patterns, and identify a hot-key design.
 - Know the primary key types and the item size limit.
 - Use conditional writes for idempotency and optimistic locking, and recognize `ConditionalCheckFailedException`.
 - Choose the right operation: `GetItem` for a full key, `Query` for one partition, `BatchGetItem` and `BatchWriteItem` for batches.
 - Understand serialization with the SDK document interface and reserved words.
 
-## Summary
+Key takeaways:
 
 - A DynamoDB table needs a primary key: partition key alone, or partition key plus sort key.
 - Throughput is balanced only when requests spread across many partition key values. Pick high-cardinality keys.
 - Design from access patterns. Use `Query` on a partition, not `Scan`.
 - Conditional expressions give idempotent inserts and optimistic locking.
 - Batch calls are not atomic and can return unprocessed items.
+:::

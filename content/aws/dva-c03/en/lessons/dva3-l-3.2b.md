@@ -42,11 +42,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Broken build passes deploy stage because tests lacked gating
 The order service now has a pipeline, but its only test is "the build compiled". Last Friday a release passed the pipeline and broke the checkout because a new field name did not match the DynamoDB table attribute. The bug would have been caught by a single call to the deployed API. The post-incident review asks for three things: unit test results visible in the pipeline, an integration test that calls the deployed dev stage before promotion, and a check that runs against the new Lambda version in production before any customer traffic reaches it. This lesson covers how to automate those checks with AWS services.
+:::
 
-## What you need to know
+## Automate test stages, CodeBuild reports, and pre-traffic hooks
 
 ### Where tests run in a pipeline
 
@@ -95,7 +95,7 @@ The DVA-C03 testing task adds AWS AI tools for generating tests and automating r
 
 Use automation to reduce manual repetition: execute unit and regression suites after each code change, deploy to a test environment, run integration checks with representative events, and retain reports with the build identifier. Keep a person responsible for approving the test scope and release decision. Never let an assistant's generated code or approval text bypass the pipeline's existing permissions and review controls.
 
-## How it works in practice
+## Fail pipelines early on unit, integration, and smoke checks
 
 **Unit tests with a report** in the build stage:
 
@@ -182,27 +182,31 @@ def handler(event, context):
 
 SAM sets the new version ARN for the hook through the template (a common pattern is an environment variable that references `CreateOrderFunction.Version`). The hook role needs `lambda:InvokeFunction` on the function and `codedeploy:PutLifecycleEventHookExecutionStatus`.
 
-## Common pitfalls
+:::predict Which CodeDeploy hook runs validation against a newly deployed Lambda version before shifting any live traffic?
+The BeforeAllowTraffic hook runs pre-traffic checks and stops the deployment if validation fails.
+:::
 
+:::warning Avoid ignoring non-zero exit codes in buildspec test commands
 - **Hook functions that never report a status.** The deployment waits until the hook times out and then fails. Always call `PutLifecycleEventHookExecutionStatus`, also in error paths.
 - **Integration tests against production data.** Use a test stage with its own resources, or dry-run requests with test markers.
 - **Test reports configured but files in the wrong folder.** The `base-directory` and `files` patterns must match the paths your test runner writes.
 - **No alarms on the deployment.** A canary without alarms only delays a bad release. Attach error and latency alarms.
 - **Tests that depend on each other's data.** Parallel runs then fail randomly. Create and delete each test's own records.
 - **Skipping tests to save time.** Speed up with parallel CodeBuild batches instead.
+:::
 
-## Exam focus
-
+:::exam-lens Connect CodeBuild test reports and CodeDeploy lifecycle hooks
 - Place unit, integration and smoke tests at the right pipeline stage.
 - Configure CodeBuild buildspec phases and the `reports` section for test results and coverage.
 - Use CodeDeploy `BeforeAllowTraffic` and `AfterAllowTraffic` hooks for Lambda, and know the hook must report its status.
 - Attach CloudWatch alarms so a deployment rolls back automatically.
 - Use API Gateway canary releases to test a new deployment with a share of stage traffic.
 
-## Summary
+Key takeaways:
 
 - Automate tests at each stage: unit in build, integration after deploy, smoke tests before production traffic.
 - CodeBuild runs tests from the buildspec and publishes JUnit and coverage reports.
 - CodeDeploy Lambda hooks validate a new version before and after traffic, and report `Succeeded` or `Failed`.
 - Alarms during traffic shifting are an automated production test with rollback.
 - API Gateway canaries send part of a stage's traffic to a new deployment before promotion.
+:::

@@ -1,16 +1,67 @@
 ---
 id: dva3-l-1.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ja
-title: "コードから AWS を呼び出す: SDK、CLI、再試行と回復力"
-summary: "SDK と CLI がリクエストに署名して送信する仕組み、指数バックオフとジッターによる再試行、そして AWS やサードパーティーのサービスへの回復力のある呼び出し方を説明します。"
+title: 'コードから AWS を呼び出す: SDK、CLI、再試行と回復力'
+summary: SDK と CLI がリクエストに署名して送信する仕組み、指数バックオフとジッターによる再試行、そして AWS やサードパーティーのサービスへの回復力のある呼び出し方を説明します。
+sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - retry
+  - backoff
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html
+  title: Error handling with DynamoDB
+  checked: 2026-12-13
+  expect:
+  - provisionedthroughputexceededexception
+  - exponential backoff
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+  title: Configuration and credential file settings (AWS CLI)
+  checked: 2026-12-13
+  expect:
+  - credentials
+  - profile
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro documentation overview
+  checked: 2026-12-13
+  expect:
+  - Spec-driven coding
+  - generating code, tests
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Carry out a conversation with the Converse API
+  checked: 2026-12-13
+  expect:
+  - Converse API
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html
+  title: DVA-C03 in-scope AWS services
+  checked: 2026-12-13
+  expect:
+  - Amazon Bedrock AgentCore
+  - Amazon Quick
+  - Kiro
+- url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+  title: Converse (Amazon Bedrock Runtime API Reference)
+  checked: 2026-12-13
+  expect:
+  - modelId
+  - stopReason
 ---
 
-## シナリオ
-
+:::brief SDK の再試行が一時的な throttling を二重課金へ拡大した
 あなたのチームのインポートジョブは、毎晩 40,000 件のレコードを Amazon DynamoDB にコピーしています。週に 2 回は途中で `ProvisionedThroughputExceededException` により停止し、あるときは、パートナーの価格 API が応答しなくなったため 1 時間止まったままになりました。このジョブは AWS へは SDK を使って呼び出し、パートナーへは通常の HTTP で呼び出しています。すでに障害が起きているサービスに過剰な負荷をかけずに、両方の呼び出しが短時間の障害を乗り越えられるようにする必要があります。
+:::
 
-## 押さえておくべきこと
+## SDK クライアント、再試行、タイムアウト、backoff を安全に設定する
 
 ### すべての AWS サービスは HTTPS API である
 
@@ -98,7 +149,55 @@ Kiro は仕様駆動開発をサポートします。要件、設計、実装タ
 
 よくある誤りは、テストなしで生成コードをマージすること、ポリシー承認なしに機密データを送ること、アプリケーションに広すぎる IAM 権限を与えること、生成された出力をそのまま実行することです。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "SDK の再試行と二重課金インシデントを診断する",
+  "prompt": "決済ワーカーで ThrottlingException が急増し、一時的な遅延後に二重課金が発生しました。次の手順を選んでください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "ワーカーは待機なしで即座に再試行を繰り返しています。再試行ストームを安全に解消するのはどれですか。",
+      "choices": [
+        {
+          "label": "上限付き指数バックオフと jitter、および冪等トークンを使う",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "再試行トラフィックが平滑化され二重課金が止まりました",
+          "explain": "jitter 付き backoff が競合を抑え、冪等キーが重複の副作用を防ぎます。"
+        },
+        {
+          "label": "待機時間ゼロのまま最大再試行回数を倍にする",
+          "verdict": "avoid",
+          "outcome": "throttling が悪化し重複書き込みが増えました",
+          "explain": "即時再試行はすでに逼迫している下流エンドポイントをさらに圧迫します。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "サーバーが書き込みを確定した後にクライアントタイムアウトが起きました。状態確認の安全な方法はどれですか。",
+      "choices": [
+        {
+          "label": "同じ冪等キーで再試行し、サーバー側で重複排除させる",
+          "verdict": "best",
+          "outcome": "二重課金せず既存の結果が返されました",
+          "explain": "ネットワーク結果が不確実なときでも冪等性が安全な再試行を保証します。"
+        },
+        {
+          "label": "再試行のたびに新しい注文 ID を生成する",
+          "verdict": "avoid",
+          "outcome": "再試行ごとに別の課金が作られました",
+          "explain": "キーを変えるとサーバー側の重複排除が効きません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 再試行に jitter と冪等キーを組み合わせる
 
 サポートのハンドラーは、承認済みモデル ID と、マスキング手順で既にサニタイズされたチケット概要を受け取ります。この呼び出しは同じリクエスト内で下書きを返します。`stopReason` を確認し、使用する前に人のレビュー担当者へテキストを回します。モデルの出力は信頼できないデータとして扱います。
 
@@ -178,27 +277,31 @@ class Breaker:
 
 スクリプトで「アクセス拒否」を調査するときに、CLI がどの認証情報を使うかを確認するには、`aws sts get-caller-identity` を実行します。SDK のチェーンが解決したアカウントとプリンシパルの ARN が表示されます。ジョブが意図したロールで動いているかを確認する、最も速い方法です。
 
-## よくある落とし穴
+:::predict 一時的なスロットリング中に指数バックオフへ jitter を加えると役立つのはなぜですか。
+jitter が再試行タイミングを分散させるため、全クライアントが同時に再集中して負荷を悪化させるのを防ぎます。
+:::
 
+:::warning 非冪等な書き込み操作で無制限の再試行を避ける
 - **すべてを再試行すること。** `AccessDeniedException` や `ValidationException` は、何度試しても失敗します。再試行するのは、スロットリング、5xx、ネットワークエラーだけにしてください。
 - **バックオフなしで再試行すること。** 間隔を置かない再試行ループは、すべてのクライアントが一斉にサービスを叩くため、短い速度低下を停止に変えてしまいます。
 - **タイムアウトを設定しないこと。** ハングした依存先は、Lambda をそのタイムアウトまで止めてしまい、待ち時間分の料金を払うことになります。
 - **`UnprocessedItems` やページネーショントークンを無視すること。** ジョブは成功と報告しますが、データが欠けています。
 - **アクセスキーをコードやコンテナイメージに直接書くこと。** ロールと認証情報チェーンを使い、ローカルのキーは `~/.aws/credentials` のプロファイルに保管してください。
 - **冪等でない呼び出しを盲目的に再試行すること。** 再試行された「カードに請求する」は、二重に請求することがあります。冪等性キーを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens throttling、タイムアウト、再試行ストームを診断する
 - スロットリングには、ジッター付きの指数バックオフを選べるようにしてください。SDK は既定で再試行を行うことも知っておいてください。
 - 再試行すべきエラー（スロットリング、5xx）と、修正すべきエラー（4xx の認可と検証のエラー）を区別してください。
 - 障害中のサードパーティー依存先に対するパターンとしてサーキットブレーカーを、繰り返し失敗する作業にはデッドレターキューを認識してください。
 - 認証情報プロバイダーチェーンを説明し、埋め込んだ鍵よりロールが優れている理由を説明できるようにしてください。
 - コードでページネーションとバッチの部分的な失敗を正しく扱えるようにしてください。
 
-## まとめ
+重要なポイント:
 
 - SDK と CLI は API 呼び出しに署名し、認証情報プロバイダーチェーンを通じて認証情報を見つけます。
 - スロットリングと一時的なエラーは、指数バックオフとジッターで再試行します。認可や検証のエラーは再試行しません。
 - すべてのクライアントに、タイムアウトと最大試行回数を設定してください。
 - サードパーティーの呼び出しには、サーキットブレーカー、フォールバック、冪等性キーを使ってください。
 - バッチ呼び出しでは、ページネーショントークンと `UnprocessedItems` をループして処理してください。
+:::

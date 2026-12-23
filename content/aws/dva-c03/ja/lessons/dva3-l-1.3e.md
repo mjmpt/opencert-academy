@@ -1,16 +1,62 @@
 ---
 id: dva3-l-1.3e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-2.1
 lang: ja
-title: "その他のデータストア: S3オブジェクト、リレーショナルデータベース、検索"
-summary: "コードからのAmazon S3の利用(事前署名URL、マルチパートアップロード、バージョニング、ライフサイクル)、RDSとAuroraへの接続、検索のためのOpenSearch、アクセスパターンによるストアの選び方について説明します。"
+title: 'その他のデータストア: S3オブジェクト、リレーショナルデータベース、検索'
+summary: コードからのAmazon S3の利用(事前署名URL、マルチパートアップロード、バージョニング、ライフサイクル)、RDSとAuroraへの接続、検索のためのOpenSearch、アクセスパターンによるストアの選び方について説明します。
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - presigned
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+  title: Amazon S3 multipart upload limits (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - 48.8 TiB
+  - maximum object size
+- url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  title: GetObject byte ranges (Amazon S3 API Reference)
+  checked: 2026-12-23
+  expect:
+  - specified byte range
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  title: Querying data in place with Amazon S3 Select (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
+  title: Versioning workflows (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - versioning
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+  title: Amazon RDS Proxy
+  checked: 2026-12-13
+  expect:
+  - connection pool
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service?
+  checked: 2026-12-13
+  expect:
+  - opensearch
 ---
 
-## シナリオ
-
+:::brief バイナリファイルの保存がリレーショナル DB のバックアップ時間を膨らませた
 ドキュメントポータルでは、利用者が最大2GBの契約書をアップロードでき、1時間だけ有効なダウンロードリンクを共有でき、古いバージョンを保持でき、1年より古いファイルを安いストレージに移し、文書の本文を検索できる必要があります。メタデータはリレーショナル形式で、顧客、契約、請求書の間で結合が必要です。それぞれの要件は、異なるデータストアを指し示します。開発者向け試験では、**アクセスパターン**からストアを選び、それを使うコードを書けることが求められます。
+:::
 
-## 押さえておくべきこと
+## S3、リレーショナル DB、検索ストアをデータ形状で選ぶ
 
 ### アクセスパターンからストアを選ぶ
 
@@ -54,7 +100,7 @@ Amazon OpenSearch Serviceは、マネージドの検索および分析エンジ�
 
 **書き込みの直後にレプリカから読むこと。** レプリケーションの遅延により、古いデータが表示されることがあります。自分の書き込みを確認する必要がある場合は、書き込み側から読んでください。
 
-## 実際の仕組み
+## 大きなオブジェクトは S3 に、メタデータは DB に置く
 
 ポータルの流れは次のとおりです。
 
@@ -114,27 +160,31 @@ LambdaからRDS Proxy経由でAuroraに接続します。パスワードをコ�
 
 最後に、検索インデックスを同期させます。テーブルのストリームまたはS3のイベントで動く関数が、SigV4で署名されたリクエストを使って、OpenSearchの`_bulk`またはインデックスAPIを呼び出します。インデックスが失われた場合は、正となるシステムから再構築してください。
 
-## よくある落とし穴
+:::predict 大きなファイルを API Gateway と Lambda に通す代わりに S3 署名付き URL を使う理由はなぜですか。
+限定された一時権限でクライアントから S3 へ直接アップロードでき、ペイロード制限や余計な計算コストを回避できるためです。
+:::
 
+:::warning 大容量メディア BLOB をトランザクション表に直接保存しない
 - **大きなアップロードをAPI GatewayやLambdaを通して流すこと。** ペイロードの上限とコストのために失敗します。クライアントから事前署名URLやマルチパートアップロードを使ってください。
 - **短期間の認証情報で署名された事前署名URL。** ロールのセッションが終わると、`ExpiresIn`より早くリンクが機能しなくなります。
 - **共有のためにパブリックなバケットを使うこと。** 事前署名URLかCloudFrontの署名付きURLを使ってください。Block Public Accessは有効のままにします。
 - **マルチパートアップロードを中止しないこと。** 残されたパートに料金がかかります。ライフサイクルルールを追加してください。
 - **Lambdaの多数のインスタンスが直接RDSに接続すること。** 規模が大きくなると接続が枯渇します。RDS Proxyを使ってください。
 - **OpenSearchを主要なストアとして使うこと。** 派生データです。正となるデータは別の場所に保持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens アクセスパターンに合った AWS データストアを選ぶ
 - アクセスパターンとストアを対応させられるようにします。検索にはOpenSearch、リレーショナルの要件にはAuroraやRDSを選びます。
 - S3のシナリオで、事前署名URL、マルチパートアップロード、バージョニング、ライフサイクルルールを正しく使えるようにします。
 - LambdaによるRDSの接続枯渇の解決策として、RDS Proxyを見分けられるようにします。
 - 読み取りレプリカは読み取りのスケーリングのため、Multi-AZは可用性のためであることを知っておきます。
 - TTL、ライフサイクルルール、バックアップの保持期間を使って、データのライフサイクルを計画します。
 
-## まとめ
+重要なポイント:
 
 - アクセスパターンからストアを選びます。DynamoDB、S3、RDSまたはAurora、OpenSearch、インメモリキャッシュがあります。
 - 開発者にとってのS3の機能は、事前署名URL、マルチパートアップロード、バージョニング、ライフサイクル、イベントです。
 - RDS Proxyは、サーバーレスのクライアントのために接続をプールします。レプリカは読み取りをスケールさせ、Multi-AZはフェイルオーバーを提供します。
 - OpenSearchは、正となるデータから供給される検索エンジンです。
 - すべてのストアに、保持とライフサイクルの計画が必要です。
+:::

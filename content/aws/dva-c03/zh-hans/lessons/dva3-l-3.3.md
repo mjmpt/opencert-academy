@@ -1,16 +1,72 @@
 ---
 id: dva3-l-3.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: zh-hans
-title: "使用 AWS CodePipeline、CodeBuild 和 CodeDeploy 实现 CI/CD"
-summary: "使用经过批准的发布流水线：检查 CodePipeline 阶段和操作，跟进源触发器，构建并测试构件，使用审批，并通过 CloudFormation 或 CodeDeploy 在环境间部署。"
+title: 使用 AWS CodePipeline、CodeBuild 和 CodeDeploy 实现 CI/CD
+summary: 使用经过批准的发布流水线：检查 CodePipeline 阶段和操作，跟进源触发器，构建并测试构件，使用审批，并通过 CloudFormation 或 CodeDeploy 在环境间部署。
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline?
+  checked: 2026-12-13
+  expect:
+  - pipeline
+  - stage
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
+  title: Add a manual approval action to a stage (CodePipeline)
+  checked: 2026-12-13
+  expect:
+  - manual approval
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets
+  checked: 2026-12-13
+  expect:
+  - change set
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Deploy containerized applications by using AWS container orchestration services
+  - Use AWS AI tools to support CI/CD workflows
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
+  title: Amazon ECS task definitions
+  checked: 2026-12-13
+  expect:
+  - task definition
+  - The Docker image
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## 场景
-
+:::brief 控制台手工部署导致测试与生产配置漂移
 变更窗口开始时，开发人员收到订单服务的发布工单。组织已经在 CodePipeline 中运行经过批准的流水线。开发人员需要确认构件已通过测试，遵循现有审批操作，部署获批版本并验证发布。另一个服务现在以容器运行，因此同一发布审查还要在扩大流量前检查其任务定义和运行状况。
+:::
 
-## 核心知识
+## 在 CodePipeline 中衔接 Source、Build、Test 与 Deploy
 
 ### CodePipeline 概念
 
@@ -56,7 +112,70 @@ DVA-C03 还包括可用于支持 CI/CD 工作的 AWS AI 工具。它们可以帮
 
 AWS Quick 桌面应用可以将编码任务委派给 Kiro。开发人员可以用此工作流起草发布验证脚本，然后在现有流水线中运行经过审查的脚本。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "dva3-l-3-3-cicd-pipeline",
+  "mode": "flow",
+  "platform": "AWS CI/CD Services",
+  "title": "使用 CodePipeline、CodeBuild 与 CodeDeploy 的自动化 CI/CD 交付",
+  "caption": "每个阶段生成不可变工件，并以自动化检查作为晋级门禁。",
+  "trademark": "基于 AWS 官方文档的示意图。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Source",
+      "sub": "提交触发运行"
+    },
+    {
+      "id": "build",
+      "label": "CodeBuild",
+      "sub": "buildspec.yml 测试"
+    },
+    {
+      "id": "deploy",
+      "label": "CodeDeploy",
+      "sub": "appspec.yml 发布"
+    },
+    {
+      "id": "verify",
+      "label": "Verify & Monitor",
+      "sub": "告警与回滚"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 源码变更触发流水线",
+      "note": "CodePipeline 检测到提交并打包源工件。",
+      "activeNodes": [
+        "src"
+      ]
+    },
+    {
+      "label": "2. 构建并运行自动测试",
+      "note": "CodeBuild 编译代码、运行测试并输出带版本工件。",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. 带生命周期钩子部署",
+      "note": "CodeDeploy 执行切流前校验与受控流量切换。",
+      "activeNodes": [
+        "deploy"
+      ]
+    },
+    {
+      "label": "4. 监控与自动回滚",
+      "note": "错误率超过阈值时 CloudWatch 告警触发自动回滚。",
+      "activeNodes": [
+        "verify"
+      ]
+    }
+  ]
+}
+```
+
+## 跨阶段规范使用 buildspec.yml 与 appspec.yml
 
 该团队的流水线如下：
 
@@ -105,27 +224,31 @@ aws codepipeline put-approval-result --pipeline-name orders-pipeline \
   --token "$APPROVAL_TOKEN"
 ```
 
-## 常见误区
+:::predict 哪个文件定义了 AWS CodeBuild 的阶段、命令与输出工件？
+`buildspec.yml` 文件定义了 CodeBuild 的阶段、命令、报告与输出工件。
+:::
 
+:::warning 避免偏离版本控制的手工控制台热修复
 - **在每个阶段重新构建。** 应只构建一次并传递构件。在生产阶段重新构建的结果可能与测试过的内容不一致。
 - **跨账户部署因访问构件被拒而失败。** 构件密钥必须是客户管理型密钥，且其密钥策略必须允许目标账户角色访问；存储桶策略也同样需要允许。
 - **没有审批记录。** 应使用受限审批人的手动审批操作，而不要依赖聊天消息口头确认。
 - **在生产环境不使用变更集直接运行 CloudFormation。** 被替换的资源（例如重命名的 DynamoDB 表）可能会删除数据。请为生产环境审核变更集。
 - **CodeBuild 无法访问私有数据库。** 请配置项目使其在 VPC 中运行，并指定子网和安全组。
 - **在流水线中使用长期有效的访问密钥。** 请使用服务角色和连接（connections），切勿在构建变量中存放 IAM 用户密钥。
+:::
 
-## 考试重点
-
+:::exam-lens 明确 CodePipeline、CodeBuild 与 CodeDeploy 的职责
 - 使用现有流水线检查和执行 CodePipeline、CodeBuild 和 CodeDeploy 中的源、构建、测试、审批和部署操作。
 - 为需要审核的生产变更选择 CloudFormation 变更集。
 - 了解各平台的 CodeDeploy 部署类型及其 AppSpec 钩子。
 - 使用结合了 SNS 通知和 IAM 控制的手动审批操作。
 - 明确跨账户部署所需条件：代入角色以及用于构件的客户管理型 KMS 密钥。
 
-## 总结
+核心要点：
 
 - CodePipeline 编排阶段和操作，并通过加密的 S3 存储桶传递构件。
 - CodeBuild 根据 buildspec 运行构建和测试；CodeDeploy 部署到 EC2、Lambda 和 ECS。
 - CloudFormation 操作创建并执行变更集；SAM 将 Lambda 流量切换交给 CodeDeploy 处理。
 - 手动审批提供有记录且受权限控制的生产发布门禁。
 - 跨账户流水线在目标账户中代入角色，并使用客户管理型密钥加密构件。
+:::

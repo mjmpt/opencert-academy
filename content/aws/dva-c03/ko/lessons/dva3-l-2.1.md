@@ -1,16 +1,48 @@
 ---
 id: dva3-l-2.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: ko
-title: "개발자를 위한 IAM: 역할, 정책, STS, 교차 계정 접근"
-summary: "ID 정책과 리소스 정책, 요청 평가 방식, 역할과 신뢰 정책, AssumeRole, PassRole, 교차 계정 패턴을 다룹니다."
+title: '개발자를 위한 IAM: 역할, 정책, STS, 교차 계정 접근'
+summary: ID 정책과 리소스 정책, 요청 평가 방식, 역할과 신뢰 정책, AssumeRole, PassRole, 교차 계정 패턴을 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  title: IAM roles
+  checked: 2026-12-13
+  expect:
+  - iam role
+  - temporary
+- url: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+  title: AssumeRole (AWS STS API reference)
+  checked: 2026-12-13
+  expect:
+  - assumerole
+  - durationseconds
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+  title: Grant a user permissions to pass a role to an AWS service
+  checked: 2026-12-13
+  expect:
+  - passrole
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM
+  checked: 2026-12-13
+  expect:
+  - least privilege
+  - temporary credentials
 ---
 
-## 시나리오
-
+:::brief 프로덕션 Lambda 실행 역할에 와일드카드 S3 권한이 부여되었습니다
 계정 A의 보고서 Lambda 함수는 계정 B가 소유한 S3 버킷을 읽어야 합니다. 개발자의 CI 작업은 누구도 장기 액세스 키를 만들지 않은 채 프로덕션 계정에 배포해야 합니다. 한 동료는 "일단 작동하게 하려고" 정책에 `"Action": "*", "Resource": "*"`를 붙여 넣었습니다. 여러분은 이를 최소 권한으로 바꾸고, 버킷 정책을 바꾼 뒤에도 교차 계정 읽기가 `AccessDenied`로 실패하는 이유를 설명해야 합니다.
+:::
 
-## 알아야 할 핵심 내용
+## IAM 역할, 정책, STS AssumeRole, 교차 계정 액세스 적용하기
 
 ### 주체, ID, 자격 증명
 
@@ -97,7 +129,85 @@ IAM 역할에는 두 종류의 정책이 있습니다.
 
 - **역할이 허용하는 것보다 긴 세션 요청하기.** `DurationSeconds`는 역할의 최대 세션 기간을 넘을 수 없습니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-2-1-iam-least-privilege",
+  "type": "policy",
+  "title": "Lambda 실행 역할 최소 권한 점검",
+  "prompt": "order_fn이 orders/in.json 읽기와 results/out.json 쓰기만 가능하고 삭제 및 무관한 IAM 작업은 거부되도록 규칙을 조정하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "rules": [
+    {
+      "id": "allow-s3-get-orders",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "allow-s3-put-results",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "enabled": false
+    },
+    {
+      "id": "allow-s3-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "deny-s3-delete-orders",
+      "effect": "DENY",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "order_fn이 orders/in.json 읽기",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "ALLOW",
+      "explain": "입력 객체에 대한 읽기 권한이 필요합니다."
+    },
+    {
+      "label": "order_fn이 results/out.json 쓰기",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "expect": "ALLOW",
+      "explain": "결과 저장을 위해 allow-s3-put-results를 활성화하십시오."
+    },
+    {
+      "label": "order_fn이 orders/in.json 삭제 시도",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "DENY",
+      "explain": "deny-s3-delete-orders를 켜거나 allow-s3-delete-legacy를 끄십시오."
+    },
+    {
+      "label": "order_fn이 iam:CreateUser 시도",
+      "subject": "order_fn_role",
+      "action": "iam:CreateUser",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "Allow가 없는 무관한 IAM 작업은 암시적 거부됩니다."
+    }
+  ]
+}
+```
+
+## 실행 역할과 신뢰 정책을 최소 권한으로 축소하기
 
 보고서 함수의 와일드카드 정책을 바꿔 보겠습니다. 먼저 필요한 것을 찾고(예: CloudTrail이나 IAM Access Analyzer의 정책 생성 기능), 계정 A에 좁은 문장을 작성합니다.
 
@@ -163,27 +273,31 @@ CLI 프로파일은 `~/.aws/config`에 `role_arn`과 `source_profile`을 적어 
 {"Effect":"Deny","Action":"s3:DeleteBucket","Resource":"*"}
 ```
 
-## 흔한 실수
+:::predict 자격 증명 정책이 s3:DeleteObject를 허용하지만 버킷 정책이 명시적으로 거부한다면 결과는 무엇입니까?
+거부(Deny)입니다. AWS IAM에서는 명시적 거부가 항상 모든 허용을 우선합니다.
+:::
 
+:::warning 장기 IAM 액세스 키를 코드에 포함하지 않기
 - **프로덕션 정책에 와일드카드 쓰기.** 구체적인 작업과 리소스 ARN을 쓰십시오. 코드가 호출하는 것에서 출발하십시오.
 - **교차 계정 호출의 한쪽만 고치기.** ID 정책과 리소스 정책이 모두 허용해야 합니다.
 - **코드나 CI 변수에 장기 액세스 키 두기.** 역할, 웹 ID 페더레이션, IAM Identity Center를 쓰십시오.
 - **`iam:PassRole`을 잊기.** 역할을 붙여 함수나 작업을 만들 때 "not authorized to perform iam:PassRole"로 실패합니다.
 - **신뢰 정책과 권한 정책을 혼동하기.** "not authorized to perform sts:AssumeRole"은 신뢰 문제입니다. "not authorized to perform s3:GetObject"는 권한 문제입니다.
 - **Allow가 Deny를 이긴다고 가정하기.** 명시적 Deny는 언제나 이깁니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 자격 증명 정책, 리소스 정책, 명시적 거부 평가하기
 - 권한이 빠졌을 때 그 원인이 어디에 있는지 판단할 수 있어야 합니다. ID 정책, 리소스 정책, 신뢰 정책, 권한 경계, SCP, KMS 키 정책 중 어디인지 고릅니다.
 - 평가 규칙을 적용할 수 있어야 합니다. 암시적 거부, 명시적 Deny 우선, 교차 계정은 양쪽 허용이 필요합니다.
 - 액세스 키 대신 STS를 통한 역할과 임시 자격 증명을 쓰고, OIDC 페더레이션에는 `AssumeRoleWithWebIdentity`를 고를 수 있어야 합니다.
 - `iam:PassRole`을 올바르게 쓰고, 조건이나 ABAC로 최소 권한을 규모에 맞게 적용할 수 있어야 합니다.
 - 정책을 읽고 그것이 무엇을 허용하는지 말할 수 있어야 합니다.
 
-## 요약
+핵심 요약:
 
 - 역할과 임시 자격 증명을 우선하십시오. 장기 키는 피하십시오.
 - 요청은 기본적으로 거부됩니다. 명시적 Deny가 이기며, 교차 계정은 양쪽의 Allow가 필요합니다.
 - 역할에는 신뢰 정책(누가 맡을 수 있는지)과 권한 정책(무엇을 할 수 있는지)이 있습니다.
 - STS가 임시 자격 증명을 발급하며, 기본 세션은 1시간입니다.
 - `iam:PassRole`은 역할 전달을 보호합니다. 조건과 ABAC는 최소 권한을 규모에 맞게 만듭니다.
+:::

@@ -1,16 +1,81 @@
 ---
 id: dva3-l-4.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.2
 lang: ja
-title: "アプリケーションコードの計装: 構造化ログ、カスタムメトリクス、トレース、アラーム"
-summary: "アプリケーションコードにオブザーバビリティを追加します。JSON ログ、PutMetricData と Embedded Metric Format を使う CloudWatch カスタムメトリクス、メトリクスフィルター、X-Ray のアノテーションとサブセグメント、ユーザーにとって重要な事柄へのアラームを扱います。"
+title: 'アプリケーションコードの計装: 構造化ログ、カスタムメトリクス、トレース、アラーム'
+summary: アプリケーションコードにオブザーバビリティを追加します。JSON ログ、PutMetricData と Embedded Metric Format を使う CloudWatch カスタムメトリクス、メトリクスフィルター、X-Ray のアノテーションとサブセグメント、ユーザーにとって重要な事柄へのアラームを扱います。
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+  title: Embedding metrics within logs (CloudWatch Embedded Metric Format)
+  checked: 2026-12-13
+  expect:
+  - embedded metric format
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+  title: Publish custom metrics (CloudWatch)
+  checked: 2026-12-13
+  expect:
+  - putmetricdata
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html
+  title: Amazon CloudWatch concepts
+  checked: 2026-12-13
+  expect:
+  - namespace
+  - dimension
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: Creating metrics from log events using filters
+  checked: 2026-12-13
+  expect:
+  - metric filter
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-api-segmentdocuments.html
+  title: AWS X-Ray segment documents
+  checked: 2026-12-13
+  expect:
+  - annotations
+  - metadata
+- url: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html
+  title: Log and monitor Python Lambda functions
+  checked: 2026-12-13
+  expect:
+  - json
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms
+  checked: 2026-12-13
+  expect:
+  - alarm
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Monitor workload health
+  - liveness and readiness probes
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html
+  title: Migrating from X-Ray instrumentation to OpenTelemetry instrumentation
+  checked: 2026-12-13
+  expect:
+  - maintenance mode
+  - OpenTelemetry
+- url: https://docs.aws.amazon.com/wellarchitected/latest/container-build-lens/operate.html
+  title: Operate container workloads (AWS Well-Architected)
+  checked: 2026-12-13
+  expect:
+  - liveness probes
+  - readiness probes
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+  title: X-Ray SDK and Daemon Support timeline
+  checked: 2026-12-13
+  expect:
+  - Maintenance mode
+  - February 25th, 2026
 ---
 
-## シナリオ
-
+:::brief 非構造化テキストログが障害時の調査クエリを遅らせた
 先月のチェックアウトのインシデントの後、レビューで、チームは Lambda のエラーは見えても、ビジネスへの影響が見えていないことがわかりました。注文が何件失敗したのか、どの決済プロバイダーが遅いのか、ゴールド会員が影響を受けたかどうかを、誰も把握できていませんでした。対応項目は次のとおりです。「チェックアウトサービスを計装すること。プロバイダーごとに orders-placed と orders-failed のメトリクスを出力し、リクエスト ID を含む JSON ログを書き、プロバイダーと顧客ティアのトレースアノテーションを追加し、失敗率にアラームを設定すること。」このレッスンでは、そのコードの書き方と、使うべき AWS の機能を説明します。
+:::
 
-## 押さえておくべきこと
+## 構造化ログ、カスタムメトリクス、トレース、アラームを計装する
 
 ### ログ、メトリクス、トレース
 
@@ -58,7 +123,7 @@ CloudWatch の **アラーム** は、1つのメトリクス、または **メ�
 
 AWS は、X-Ray SDK とデーモンが 2026 年 2 月 25 日にメンテナンスモードに入り、セキュリティ修正のみを受けると発表しました。AWS は新旧のアプリケーションに OpenTelemetry による計装を推奨しています。AWS Distro for OpenTelemetry はトレースを X-Ray にエクスポートできます。既存コードを保守するときは、SDK とデーモンがトレースコンテキストをどう収集するかを理解します。新しい計装や計画的な更新では、現在の OpenTelemetry ガイダンスを使い、ワークロードが使用するコレクターとエンドポイントを確認します。
 
-## 実際の仕組み
+## request ID 付き JSON ログと CloudWatch EMF メトリクスを出力する
 
 チームは、Python でチェックアウトのハンドラーを計装します:
 
@@ -121,27 +186,31 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-failure-rate \
 
 変更できないレガシーアプリには、メトリクスフィルターを使います。そのロググループ内の `"level":"ERROR"` の行を数え、アラームでその件数を監視します。同じアラームを CodeDeploy のデプロイグループにも関連付けるため、失敗率を上げるリリースはロールバックされます。
 
-## よくある落とし穴
+:::predict 毎リクエスト同期的に PutMetricData を呼ぶ代わりに CloudWatch EMF JSON をログ出力する理由はなぜですか。
+リクエスト経路へ余計な遅延やスロットリングを加えず、構造化ログから非同期にカスタムメトリクスを抽出できるためです。
+:::
 
+:::warning シークレット、トークン、生 PII をログへ出さない
 - **高カーディナリティのディメンション。** ユーザー ID のひとつひとつが別々のメトリクスになり、請求額が増えます。ID はログとトレースのアノテーションに入れ、ディメンションには入れないでください。
 - **Lambda でリクエストごとに `PutMetricData` を呼ぶこと。** レイテンシと API 呼び出しが増えます。EMF を使ってください。
 - **アノテーションとメタデータの違い。** フィルター式で使えるのはインデックスされたアノテーションだけです。検索したいキーはアノテーションに入れてください。
 - **インフラのメトリクスだけにアラームを設定すること。** ユーザーが感じるのはエラーとレイテンシです。レートとパーセンタイルにアラームを設定してください。
 - **ノイズの多い、単一データポイントのアラーム。** N 個中 M 個のデータポイントと複合アラームを使ってください。
 - **シークレットやカード番号の全体をログに出力すること。** 書き込む前にマスクし、ログのデータ保護を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 同期 PutMetricData ループより構造化ログと EMF を優先する
 - `PutMetricData`、Embedded Metric Format、メトリクスフィルターの中から選べるようにします。
 - 名前空間、ディメンション、解像度、統計値を理解し、高カーディナリティのディメンションを避けます。
 - X-Ray のアノテーション、メタデータ、サブセグメントを追加し、どれが検索可能かを把握します。
 - リクエスト ID を含む構造化 JSON ログを書き、ログレベルを設定します。
 - メトリクス数式、アラームになるデータポイント、データ欠落時の処理、アクションを使ってアラームを設定します。
 
-## まとめ
+重要なポイント:
 
 - 共有 ID で関連付けられたログ、メトリクス、トレースで計装します。
 - リクエスト ID を含む JSON ログは、クエリと相関を簡単にします。
 - EMF は、API 呼び出しなしでログ行をカスタムメトリクスに変えます。メトリクスフィルターは既存のログに使えます。
 - X-Ray のアノテーションは検索用にインデックスされます。メタデータには詳細な追加情報を入れます。
 - ユーザーに見えるレートに対するアラームは、適切な評価設定と組み合わせることで、問題を検知し、デプロイをロールバックできます。
+:::

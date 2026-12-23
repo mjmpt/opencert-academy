@@ -1,16 +1,49 @@
 ---
 id: dva3-l-4.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
+- dva3-1.2
 lang: es
-title: "Rendimiento de Lambda: arranques en frío, concurrencia y acceso a VPC"
-summary: "El ciclo de vida del entorno de ejecución, los arranques en frío y cómo reducirlos, la concurrencia reservada y aprovisionada, el ajuste de memoria y el acceso a recursos privados de una VPC."
+title: 'Rendimiento de Lambda: arranques en frío, concurrencia y acceso a VPC'
+summary: El ciclo de vida del entorno de ejecución, los arranques en frío y cómo reducirlos, la concurrencia reservada y aprovisionada, el ajuste de memoria y el acceso a recursos privados de una VPC.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: Understanding the Lambda execution environment lifecycle
+  checked: 2026-12-13
+  expect:
+  - init
+  - cold start
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: 2026-12-13
+  expect:
+  - reserved concurrency
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency and provisioned concurrency
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
+  title: Giving Lambda functions access to resources in an Amazon VPC
+  checked: 2026-12-13
+  expect:
+  - subnets
+  - security groups
+- url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  title: Best practices for working with Lambda functions
+  checked: 2026-12-13
+  expect:
+  - handler
 ---
 
-## Escenario
-
+:::brief Una Lambda en VPC sufre arranques en frío y agota conexiones
 Una API de checkout funciona en Lambda. A las 09:00, los primeros clientes ven una respuesta de cuatro segundos y después todo va rápido. Durante una venta relámpago, la función alcanza su techo de concurrencia, otras funciones de la cuenta empiezan a sufrir limitación de tráfico (throttling) y la función que lee una base de datos RDS privada ya no puede llegar a la API pública de pagos después de que alguien la conectara a una VPC. Son tres comportamientos distintos de Lambda, y cada uno tiene un parámetro documentado.
+:::
 
-## Lo que necesita saber
+## Resolver arranques en frío, concurrencia aprovisionada y red VPC
 
 ### El ciclo de vida del entorno de ejecución
 
@@ -60,7 +93,55 @@ Cada entorno mantiene su propia conexión. Con cientos de entornos concurrentes,
 
 **Suponer que el entorno en caliente se reutiliza.** Use la caché para la velocidad, nunca para la corrección.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "Diagnosticar arranques en frío y timeouts VPC en Lambda",
+  "prompt": "Una Lambda dentro de una VPC agota el tiempo al llamar a Secrets Manager y muestra picos de Init Duration por la mañana. Elija las correcciones.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "La función está en una subred privada sin NAT gateway ni endpoint VPC para Secrets Manager. ¿Por qué expira?",
+      "choices": [
+        {
+          "label": "No hay ruta de red al endpoint de Secrets Manager; añada un interface VPC endpoint o NAT",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "Se restablece la conectividad con Secrets Manager dentro de la VPC",
+          "explain": "Las subredes privadas no alcanzan endpoints públicos de AWS sin NAT o VPC endpoint."
+        },
+        {
+          "label": "Subir la concurrencia reservada de Lambda a 500",
+          "verdict": "avoid",
+          "outcome": "Las 500 ejecuciones siguen agotando el tiempo sin ruta de red",
+          "explain": "Los límites de concurrencia no resuelven la falta de enrutamiento VPC."
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "La conectividad funciona, pero los picos matutinos muestran Init Duration de varios segundos. ¿Qué resuelve los arranques en frío?",
+      "choices": [
+        {
+          "label": "Habilitar concurrencia aprovisionada en la ventana pico y mover la inicialización del SDK fuera del handler",
+          "verdict": "best",
+          "outcome": "Los entornos precalentados atienden las ráfagas sin picos de arranque en frío",
+          "explain": "La concurrencia aprovisionada preinicializa entornos para evitar la latencia inicial."
+        },
+        {
+          "label": "Reducir la memoria Lambda a 128 MB para ahorrar en arranque",
+          "verdict": "avoid",
+          "outcome": "Menos CPU ralentiza aún más la inicialización",
+          "explain": "Bajar la memoria reduce la CPU disponible durante el arranque."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Reutilizar conexiones y verificar rutas NAT o endpoints VPC
 
 Diagnostique la lentitud de las 09:00. En CloudWatch Logs, los arranques en frío muestran un `Init Duration` en la línea REPORT:
 
@@ -112,27 +193,31 @@ Después, confirme que la tabla de rutas de esas subredes envía `0.0.0.0/0` a u
 
 La venta relámpago: aumente la cuota de la cuenta con una solicitud en Service Quotas, aplique concurrencia aprovisionada al alias de checkout y reserve concurrencia para las funciones por lotes, de modo que no dejen sin capacidad a checkout.
 
-## Errores comunes
+:::predict ¿La concurrencia reservada elimina los arranques en frío en AWS Lambda?
+No. La concurrencia reservada limita y garantiza ejecuciones simultáneas máximas; la concurrencia aprovisionada mantiene entornos preinicializados.
+:::
 
+:::warning Evitar conectar Lambda a una VPC salvo que necesite recursos privados
 - **Crear clientes dentro del handler.** Cada invocación paga la configuración y puede agotar las conexiones.
 - **Concurrencia aprovisionada en `$LATEST`.** No es compatible. Use una versión o un alias.
 - **Tomar la concurrencia reservada solo como garantía.** También es un límite estricto. Si se configura demasiado bajo, limita la propia función.
 - **Conectar una función a una VPC y perder internet.** Agregue una puerta de enlace NAT o endpoints de VPC. Una subred pública no ayuda, porque las interfaces de la función no tienen IP pública.
 - **Ajustar solo el timeout.** La memoria controla la CPU. Mida con varios tamaños de memoria.
 - **Abrir una conexión nueva a la base de datos en cada invocación sin proxy.** La concurrencia multiplica las conexiones. Use RDS Proxy.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Distinguir concurrencia reservada de concurrencia aprovisionada
 - Explicar la inicialización, la invocación y el arranque en frío, y decidir dónde va el código de inicialización.
 - Elegir entre concurrencia reservada y aprovisionada según el síntoma: falta de capacidad o protección frente a latencia de arranque en frío.
 - Resolver la limitación (`429`) con la cuota, la concurrencia reservada o una cola delante.
 - Dar a una función de Lambda acceso a la red privada y restaurar el acceso saliente con NAT o endpoints de VPC.
 - Ajustar la memoria midiendo, y usar RDS Proxy ante la presión de conexiones.
 
-## Resumen
+Puntos clave:
 
 - El código de inicialización se ejecuta una vez por entorno. Conviene crear los clientes y cargar la configuración fuera del handler.
 - La concurrencia son entornos en paralelo. El pool de la cuenta se comparte, con una cuota predeterminada de 1.000.
 - La concurrencia reservada garantiza y limita. La aprovisionada elimina los arranques en frío y tiene costo.
 - Conectar a una VPC solo para recursos privados, y planificar NAT o endpoints para las llamadas salientes.
 - Más memoria significa más CPU. El ajuste se hace midiendo.
+:::

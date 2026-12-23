@@ -1,16 +1,51 @@
 ---
 id: dva3-l-1.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-1.1
 lang: es
-title: "Modelado de datos en Amazon DynamoDB: claves, particiones y operaciones sobre elementos"
-summary: "Tablas, elementos y atributos, claves de partición y de ordenación, diseño de claves de alta cardinalidad, las operaciones básicas sobre elementos, escrituras condicionales y límites de los lotes."
+title: 'Modelado de datos en Amazon DynamoDB: claves, particiones y operaciones sobre elementos'
+summary: Tablas, elementos y atributos, claves de partición y de ordenación, diseño de claves de alta cardinalidad, las operaciones básicas sobre elementos, escrituras condicionales y límites de los lotes.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+  title: DynamoDB core components
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - sort key
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html
+  title: Best practices for designing and using partition keys effectively
+  checked: 2026-12-13
+  expect:
+  - partition key
+  - uniform
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html
+  title: Working with items and attributes
+  checked: 2026-12-13
+  expect:
+  - getitem
+  - putitem
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+  title: Condition expressions
+  checked: 2026-12-13
+  expect:
+  - condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - batchgetitem
+  - batchwriteitem
 ---
 
-## Escenario
-
+:::brief Una clave de partición deficiente concentra lecturas en un solo grupo
 El equipo de comercio electrónico pasa sus pedidos de una base de datos relacional a Amazon DynamoDB. El primer diseño usó `status` como clave de partición porque "siempre listamos los pedidos abiertos". Las pruebas de carga muestran limitación de tráfico con una fracción del tráfico esperado, aunque la tabla tiene capacidad de sobra. La causa es un problema de diseño, no de capacidad: todos los pedidos abiertos están bajo un mismo valor de clave. Aprenderás cómo DynamoDB guarda los datos y cómo elegir las claves para que el tráfico se reparta.
+:::
 
-## Lo que necesita saber
+## Modelar claves de partición, claves de ordenación y operaciones de ítems
+
 ### Tablas, elementos y atributos
 
 DynamoDB es una base de datos NoSQL de clave-valor y de documentos totalmente administrada. Una **tabla** contiene **elementos** (filas), y un elemento es un conjunto de **atributos** (campos). Aparte de la clave, el esquema es flexible: cada elemento puede tener atributos distintos. Los valores de los atributos son escalares (cadena, número, binario, booleano, nulo), documentos (mapa, lista) o conjuntos. Un elemento, incluidos los nombres y los valores de sus atributos, puede tener hasta 400 KB.
@@ -70,7 +105,7 @@ Con la API de bajo nivel, los valores llevan descriptores de tipo (`{"N": "5"}`,
 
 **Ignorar el tamaño del elemento.** Los elementos de más de 400 KB se rechazan. Guarde los blobs grandes en S3 y deje el puntero en DynamoDB.
 
-## Cómo funciona en la práctica
+## Diseñar claves guiadas por patrones de acceso para distribuir carga
 
 Corrija la tabla de pedidos. Los patrones son "obtener un pedido", "listar los pedidos de un cliente, del más reciente al más antiguo" y "listar los pedidos abiertos del almacén".
 
@@ -120,27 +155,31 @@ Fíjese en `ExpressionAttributeNames`: DynamoDB tiene palabras reservadas (`stat
 
 Ahora `customerId` es la clave de partición. Los pedidos de todos los clientes se reparten entre particiones. "Listar los pedidos abiertos del almacén" necesita otra clave, que resuelve la siguiente lección con un **índice secundario global** en lugar de poner `status` en la clave de partición de la tabla base.
 
-## Errores comunes
+:::predict ¿Por qué conviene derivar las claves de DynamoDB de los patrones reales de consulta antes de crear la tabla?
+DynamoDB solo indexa la clave primaria e índices secundarios, por lo que alinear los patrones evita costosos Scans de toda la tabla.
+:::
 
+:::warning Evitar valores de baja cardinalidad como status como clave de partición
 - **Clave de partición de baja cardinalidad** (`status`, `type`, una fecha). Partición caliente, limitación de tráfico con poca carga total.
 - **Diseñar como en SQL y escanear.** Si un patrón de acceso necesita un `Scan`, cambia las claves o añade un índice.
 - **Palabras reservadas en las expresiones.** Usa `ExpressionAttributeNames`.
 - **Olvidar que `BatchWriteItem` no es atómica.** Reintenta los `UnprocessedItems` con retroceso.
 - **Usar `PutItem` cuando quería actualizar.** Reemplaza el elemento completo y borra los demás atributos.
 - **Números de punto flotante y `Decimal`.** Los números de DynamoDB son decimales. Conviértalos para JSON, y evite los flotantes binarios para el dinero (guarde los céntimos como enteros).
+:::
 
-## Enfoque del examen
-
+:::exam-lens Distinguir GetItem, PutItem, UpdateItem y ConditionExpression
 - Elija las claves de partición y de ordenación a partir de una lista de patrones de acceso, e identifique un diseño con claves calientes.
 - Conozca los tipos de clave primaria y el límite de tamaño de los elementos.
 - Use escrituras condicionales para la idempotencia y el bloqueo optimista, y reconozca `ConditionalCheckFailedException`.
 - Elija la operación adecuada: `GetItem` para una clave completa, `Query` para una partición, `BatchGetItem` y `BatchWriteItem` para lotes.
 - Entienda la serialización con la interfaz de documento del SDK y las palabras reservadas.
 
-## Resumen
+Puntos clave:
 
 - Una tabla de DynamoDB necesita una clave primaria: solo la clave de partición, o clave de partición más clave de ordenación.
 - El rendimiento solo se equilibra cuando las solicitudes se reparten entre muchos valores de clave de partición. Elija claves de alta cardinalidad.
 - Diseñe a partir de los patrones de acceso. Use `Query` sobre una partición, no `Scan`.
 - Las expresiones condicionales dan inserciones idempotentes y bloqueo optimista.
 - Las llamadas por lotes no son atómicas y pueden devolver elementos no procesados.
+:::
