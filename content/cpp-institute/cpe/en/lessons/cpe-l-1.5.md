@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.5
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.5]
 lang: en
 title: "Operator precedence, associativity, and expression evaluation"
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity
     title: "C++ built-in operators, precedence, and associativity (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["precedence", "associativity"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report change rearranges its calculation
 
 A developer writes `int mask = 1 << 2 + 1;` expecting `(1 << 2) + 1 = 5`, but the program stores `8` instead. Elsewhere, she writes `if (flags & MASK == 0)` expecting to test a bit, and the condition behaves backwards. Both expressions are valid C++ syntax, yet neither means what she intended because C++ groups operators strictly by **precedence** and **associativity**, not by whitespace or programmer intuition.
 
-## What you need to know
+## Binding strength, grouping, and evaluation order
 
 ### Precedence vs. associativity
 
@@ -80,7 +80,7 @@ Three specific precedence relationships catch even experienced programmers off g
 | Logical `&&`, `||` | `&&` then `||` | Left-to-right | `a \|\| (b && c)` |
 | Assignment | `=`, `+=`, `-=`, etc. | Right-to-left | `x = (y = 7)` |
 
-## How it works in practice
+## Trace the parsed operations and compare results
 
 The program below evaluates several expressions whose results depend directly on precedence and associativity rules.
 
@@ -120,7 +120,99 @@ d=8 e=1
 x=7 y=7
 ```
 
-## Common pitfalls
+## Compare a grouped average with a partial division
+
+The [Microsoft Learn precedence and associativity table](https://learn.microsoft.com/en-us/cpp/cpp/cpp-built-in-operators-precedence-and-associativity) places multiplication and division above addition, with left association within the multiplicative group. The [expressions reference](https://learn.microsoft.com/en-us/cpp/cpp/expressions-cpp) provides language context for value computation and side effects. Adapt the grouping rules to an average of two sample report counts.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    const int west{12};
+    const int east{8};
+    const int wrong = west + east / 2;
+    const int whole = (west + east) / 2;
+    const double fractional = (west + 9) / 2.0;
+    assert(wrong == 16);
+    assert(whole == 10);
+    assert(fractional == 10.5);
+    std::cout << wrong << ' ' << whole << ' ' << fractional << '\n';
+}
+```
+
+The unparenthesized expression divides east first and then adds west. It computes a valid integer with the wrong meaning for the ticket. The parentheses make the sum the left operand of division in the revised case. Because those operands are both integers, an odd sum is truncated. The final demonstration uses a double divisor to keep the fractional part. Each of these statements explains what the compiler groups. It does not assert which operand subexpression starts evaluating first for operators that do not specify sequencing.
+
+| Expression | Parsed operation | Displayed result |
+|---|---|---|
+| `west + east / 2` | Add west after dividing east | 16 |
+| `(west + east) / 2` | Divide the combined count as integers | 10 |
+| `(west + 9) / 2.0` | Divide the combined count with floating-point arithmetic | 10.5 |
+
+A test with west equal to zero could let either form appear correct because there is no nonzero amount to include in the numerator. Use distinct nonzero counts and add an odd total when the output should preserve fractions. A reviewer can also assign the numerator to a named intermediate before passing it to a reusable average helper. That gives the compiler the same grouping and makes the intended unit of the calculation clear.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-1-5-flow",
+  "platform": "C++ language fundamentals",
+  "mode": "flow",
+  "title": "Compare two expressions with the same operators",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Apply division before addition"
+    },
+    {
+      "id": "step1",
+      "label": "Honor explicit parentheses"
+    },
+    {
+      "id": "step2",
+      "label": "Check the divisor type"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Apply division before addition",
+      "note": "The ungrouped expression divides east by two and then adds west to obtain 16.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Honor explicit parentheses",
+      "note": "The grouped expression adds west and east first, then divides the sum to obtain 10.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Check the divisor type",
+      "note": "Using 2.0 makes the division floating-point and preserves the sample half value.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Make intended grouping explicit in mixed expressions
 
 - **Assuming `*` always runs before `/` or `/` before `*`**: `*`, `/`, and `%` have **equal** precedence and group left-to-right. Thus `12 / 3 * 2` is `(12 / 3) * 2 = 8`, not `12 / 6 = 2`.
 - **Omitting parentheses around `&` with `==` or `!=`**: `x & 1 == 0` parses as `x & (1 == 0)`, which is `x & 0 = 0`, always false.
@@ -128,14 +220,14 @@ x=7 y=7
 - **Assuming `&&` and `||` have equal precedence**: `true || false && false` evaluates as `true || (false && false)` which is `true`, not `(true || false) && false`.
 - **Relying on whitespace to show grouping**: Writing `2+3 * 4` or `1 << 2+1` does not change precedence; the compiler ignores spaces around operators.
 
-## Exam focus
+## Apply precedence and associativity for the exam
 
 - Expect expressions mixing `/`, `*`, `%`, `+`, `-` where left-to-right associativity determines the exact integer result.
 - Know the precedence order: unary > multiplicative > additive > shift > relational > equality > bitwise (`&` > `^` > `|`) > logical (`&&` > `||`) > assignment.
 - Watch for `std::cout << a < b;` (compile error without parentheses because `<<` has higher precedence than `<`) and `flags & mask == 0`.
 - Remember that assignment (`=`, `+=`) associates **right-to-left**, enabling chained assignments like `a = b = 5;`.
 
-## Summary
+## Check expression grouping against the requirement
 
 - Operator **precedence** decides which operator binds tighter when operators differ; **associativity** breaks ties among operators of equal precedence.
 - Most binary operators associate left-to-right; unary prefix operators and assignment operators associate right-to-left.

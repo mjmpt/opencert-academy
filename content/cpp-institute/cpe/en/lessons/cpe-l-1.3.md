@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.3
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.3]
 lang: en
 title: "Structure and declaration of the main() function"
@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args
     title: "main function and command-line arguments (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["main", "argc", "argv"]
   - url: https://isocpp.org/wiki/faq/newbie
     title: "Newbie Questions (Standard C++ FAQ)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["C++", "FAQ"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A pipeline cannot read its filename argument
 
 A build engineer is automating a C++ command-line utility inside a CI/CD pipeline. The pipeline script launches the program with a filename argument and checks the process exit code to decide whether to continue the deployment or fail the build. In the current codebase, the author wrote `void main()` and ignored command-line arguments completely. When the team moves from an old compiler to GCC with strict standard flags, the build breaks immediately. Understanding the standard `main()` signatures, `argc`/`argv`, and exit codes resolves both the compiler error and the pipeline integration.
 
-## What you need to know
+## Hosted entry points, argument vectors, and exit status
 
 ### The role and standard signatures of `main()`
 
@@ -89,7 +89,7 @@ Some legacy tutorials and non-standard compilers allow `void main()`, but **the 
 | `return EXIT_SUCCESS;` | Yes (`<cstdlib>`) | Portable success exit status |
 | `return EXIT_FAILURE;` | Yes (`<cstdlib>`) | Portable failure exit status |
 
-## How it works in practice
+## Pass a value and observe the program result
 
 The following program checks whether the caller supplied an input filename on the command line and returns `EXIT_FAILURE` or `EXIT_SUCCESS` accordingly.
 
@@ -132,7 +132,88 @@ Input file: report.csv
 Exit code: 0
 ```
 
-## Common pitfalls
+## Test a report program with and without its required argument
+
+The [Microsoft Learn main and command-line argument reference](https://learn.microsoft.com/en-us/cpp/cpp/main-function-command-line-args) shows the standard two-parameter entry point and explains its argument vector in the Microsoft environment. Use the same portable signature in a scratch hosted program. The expected count is one user-supplied argument on a normal shell invocation.
+
+```cpp
+#include <cstdlib>
+#include <iostream>
+
+int main(int argc, char* argv[])
+{
+    if (argc != 2) {
+        std::cerr << "Provide one report label.\n";
+        return EXIT_FAILURE;
+    }
+    std::cout << "Report " << argv[1] << '\n';
+    return EXIT_SUCCESS;
+}
+```
+
+Running the compiled program with `run-14` prints `Report run-14`. Running without the label writes to standard error and reports failure to its parent process. The guard checks the expected number of arguments before reading `argv[1]`. A regular shell run usually supplies a name in position zero, but portable code should check the count rather than relying on a program-name string for critical behavior. A separate shell test can supply two user arguments and verify the same failure path. Do not equate output with success: a command can display a meaningful error and still correctly return failure.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-1-3-flow",
+  "platform": "C++ language fundamentals",
+  "mode": "flow",
+  "title": "Trace a command-line argument guard",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Check argument count"
+    },
+    {
+      "id": "step1",
+      "label": "Reject the wrong count"
+    },
+    {
+      "id": "step2",
+      "label": "Use the argument"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Check argument count",
+      "note": "The report expects the normal shell program name and one supplied label.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Reject the wrong count",
+      "note": "The error path writes to standard error and returns EXIT_FAILURE before indexing the label.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Use the argument",
+      "note": "With the expected count the program reads argv[1], writes the report label, and returns success.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Check the argument count before indexing
 
 - **Writing `void main()`**: Fails compilation on standard C++ compilers because ISO C++ requires `int` as the return type of `main()`.
 - **Accessing `argv[1]` without checking `argc`**: If the user runs the program with no arguments, `argc` is `1` and `argv[1]` is `nullptr`. Reading `argv[1]` without checking `if (argc >= 2)` causes undefined behavior or a crash.
@@ -140,14 +221,14 @@ Exit code: 0
 - **Treating `argv[1]` as an `int`**: Command-line arguments arrive as C-style strings (`char*`), even if the user types `42`. You must convert them (for example, with `std::stoi`) before doing arithmetic.
 - **Assuming implicit `return 0;` applies to all functions**: Only `main()` has an implicit `return 0;` at its closing brace. Forgetting `return` in any other non-`void` function causes undefined behavior if control reaches the end.
 
-## Exam focus
+## Read a main signature for the exam
 
 - Know both standard `main()` signatures (`int main()` and `int main(int argc, char* argv[])` / `char** argv`) and recognize that `void main()` is invalid in standard C++.
 - Expect questions asking for the value of `argc` or `argv[0]` when a program is invoked from the command line (remember to count the program name itself).
 - Remember that reaching the end of `main()` without a `return` statement implicitly returns `0`.
 - Know that `EXIT_SUCCESS` and `EXIT_FAILURE` are defined in `<cstdlib>` (not `<iostream>`).
 
-## Summary
+## Confirm process status separately from printed text
 
 - `main()` is the mandatory entry point of a hosted C++ program and must have return type `int`.
 - The two standard signatures are `int main()` and `int main(int argc, char* argv[])` (or `char** argv`).

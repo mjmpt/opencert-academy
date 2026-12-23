@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.3
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.3]
 lang: en
 title: The goto Statement and Labeled Statements
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp
     title: "goto Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["goto", "label"]
   - url: https://cppinstitute.org/cpe
     title: "C++ Institute CPE-20-01 Certification"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Flow Control and Functions"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A legacy label skips an ordinary report action
 
 You are reviewing legacy C++ code in a matrix-processing library that searches a three-dimensional grid for a matching checksum. When a match is found inside the innermost loop, the original author used `goto found;` to jump straight out of all three nested loops at once. Before you decide whether to keep that jump or refactor it into a helper function, you need to understand exactly how `goto` and labels work in C++, what scope rules the compiler enforces, and why unstructured jumps are usually avoided.
 
-## What you need to know
+## Local labels and restrictions on jumps
 
 ### Syntax of goto and labeled statements
 
@@ -75,7 +75,7 @@ The single widely accepted use case for `goto` in C++ is breaking out of two or 
 
 Overusing `goto` (especially backward jumps that simulate loops, or jumping into the middle of conditional blocks) creates tangled control flow often called "spaghetti code." When execution can arrive at a line from multiple distant `goto` statements, reading the program top to bottom becomes difficult, and reasoning about loop invariants or variable state breaks down. In almost every situation, `if`, `while`, `for`, `break`, `continue`, and `return` express the programmer's intent more clearly.
 
-## How it works in practice
+## Trace an early jump inside one initialized scope
 
 The following program compares both approaches on the same 2D search problem: first using `goto done;` to exit two nested `for` loops, and then using a structured helper function `findTargetStructured` that exits immediately with `return`.
 
@@ -134,7 +134,36 @@ Trace the execution step by step:
 4. Both loop counters `i` and `j` go out of scope cleanly as control leaves the loops.
 5. Next, `findTargetStructured(4)` performs the exact same nested search and uses `return i * 10 + j;` (`23`) to exit both loops and return to `main` without needing `goto` or extra flag variables.
 
-## Common pitfalls
+## Compare a local jump with normal fall-through
+
+The [Microsoft Learn goto reference](https://learn.microsoft.com/en-us/cpp/cpp/goto-statement-cpp) shows a jump to a label in the same function and describes limits on bypassing declarations. The sample is a small trace of a legacy reporting branch.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int report_steps(bool skip_review)
+{
+    int steps{1};
+    if (skip_review) {
+        goto finish;
+    }
+    ++steps;
+finish:
+    return steps;
+}
+
+int main()
+{
+    assert(report_steps(true) == 1);
+    assert(report_steps(false) == 2);
+    std::cout << report_steps(false) << '\n';
+}
+```
+
+The counter is initialized before the possible jump, so both execution paths arrive with a valid value. In the true case the goto transfers directly to the return under the label. With the false flag, control reaches the increment, then continues normally to the labeled statement. The label does not introduce a conditional of its own. A temporary declaration with an initializer placed after the jump and before the label could make the forward jump ill-formed. A separate source check can verify that the compiler rejects such scope entry. This exercise is about reading an existing local jump, and an equivalent small function could express the return with ordinary conditional control flow.
+
+## Keep jumps away from bypassed initialization
 
 * **Jumping across a variable initialization:** Writing `goto end;` before `int count = 0;` when `end:` is in the same block causes a compile-time error because `count` would be in scope without being initialized.
 * **Jumping into another function:** Labels belong strictly to their enclosing function. A `goto` cannot target a label in `main` from a helper function or vice versa.
@@ -142,14 +171,14 @@ Trace the execution step by step:
 * **Using `goto` to build loops:** Emulating `while` or `for` with backward `goto` jumps makes code harder to read and bypasses structured loop constructs that compilers optimize well.
 * **Confusing `case` labels with `goto` labels:** Inside a `switch`, `case 1:` and `default:` are switch labels, not `goto` targets (unless you define an explicit identifier label).
 
-## Exam focus
+## Predict the next statement after goto
 
 * Expect questions asking whether a snippet with `goto` compiles: check whether the `goto` jumps forward past an initialized variable in the same scope (compile error) or jumps into a different function (compile error).
 * Know that `goto` is the only single-statement jump (other than `return` or throwing an exception) that can exit multiple nested loops at once.
 * Recognize that labels have function scope, meaning their names must be unique within a function, and a `goto` can jump either forward or backward within that function.
 * Identify structured alternatives (`return` from a helper function, or boolean loop flags) when asked how to replace `goto` cleanly.
 
-## Summary
+## Distinguish a label from a conditional boundary
 
 * `goto label;` transfers control unconditionally to `label:` within the same function.
 * Labels have function scope and must precede a statement in C++17.

@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.1
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.1]
 lang: en
 title: "Valid C++ syntax elements, keywords, and code structures"
@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp
     title: "Basic concepts (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["C++", "program"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/keywords-cpp
     title: "Keywords (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Keywords", "identifier"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A diagnostic counter breaks the build
 
 A junior developer joins a team maintaining a C++ telemetry service. On her first morning, she tries to add a small diagnostic counter to an existing source file, and the build fails immediately with three compiler errors. One error complains about an unknown identifier `cout`, another points to a line missing a semicolon, and a third rejects a variable she named `class`. Before she can write new features or debug build failures efficiently, she needs a clear mental model of how the C++ compiler reads source text: what counts as a token, how comments and preprocessor directives behave, why braces and semicolons matter, and which names are reserved by the language.
 
-## What you need to know
+## Token categories, declarations, and qualified names
 
 ### Tokens and whitespace
 
@@ -94,7 +94,7 @@ An **identifier** is a name you choose for a variable, function, parameter, or u
 | Compound statement (block) | Groups statements and defines local scope | No | `{ int x = 1; }` |
 | Scope resolution | Accesses a name inside a namespace or class | Part of expression | `std::cout` |
 
-## How it works in practice
+## Read and repair the source file
 
 Consider a small program that tracks active users against a capacity limit. Every structural rule from this lesson appears in these 15 lines.
 
@@ -133,7 +133,47 @@ Active: 12
 Remaining: 38
 ```
 
-## Common pitfalls
+## Build a complete counter program from valid tokens
+
+The [Microsoft Learn basic concepts example](https://learn.microsoft.com/en-us/cpp/cpp/basic-concepts-cpp) uses a small program with a standard library header and a qualified stream name. Its [keyword reference](https://learn.microsoft.com/en-us/cpp/cpp/keywords-cpp) distinguishes reserved words from usable identifiers. The diagnostics count and output text are course data. Save the program in a scratch source file and compile with a standard C++ toolchain.
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    const int diagnostics{3};
+    std::cout << diagnostics << '\n';
+}
+```
+
+The header supplies the declaration of the standard output stream. The token sequence `std::cout` names it in namespace std. The declaration uses the type keyword `int` and the identifier `diagnostics`. The braces in its initializer provide the initial value and the final semicolon completes the declaration. Different braces surround the body of main. The program writes 3. Compile a separate scratch version missing the semicolon and inspect where the compiler first reports the problem. A diagnostic may point at the following statement when that is where the token sequence can no longer be parsed. The browser exercise checks selected source patterns in the editor. Verify actual compilation with the native compiler.
+
+```oca-lab
+{
+  "id": "cpe-l-1-1-counter-code",
+  "type": "code",
+  "lang": "cpp",
+  "file": "diagnostics.cpp",
+  "title": "Repair the diagnostic counter",
+  "prompt": "Add the semicolon after the diagnostics declaration and qualify cout with std::. This exercise checks the source text; a native C++ compiler verifies the full program.",
+  "trademark": "Source validation exercise. Microsoft is a registered trademark of Microsoft Corporation.",
+  "starter": "#include <iostream>\n\nint main()\n{\n    const int diagnostics{3}\n    cout << diagnostics;\n}",
+  "hint": "Use const int diagnostics{3}; and std::cout << diagnostics;",
+  "tests": [
+    {
+      "name": "Completes the declaration",
+      "mustMatch": "^\\s*const\\s+int\\s+diagnostics\\s*\\{\\s*3\\s*\\}\\s*;"
+    },
+    {
+      "name": "Qualifies the standard output stream",
+      "mustMatch": "^\\s*std\\s*::\\s*cout\\s*<<\\s*diagnostics\\s*;"
+    }
+  ]
+}
+```
+
+## Recognize syntax errors and reserved spellings
 
 - **Forgetting `std::` when `using namespace std;` is omitted**: Writing `cout << 5;` without `using namespace std;` or `using std::cout;` fails to compile with an undeclared identifier error.
 - **Nesting block comments**: Writing `/* outer /* inner */ still inside */` fails because the first `*/` closes the entire comment, leaving `still inside */` as a syntax error.
@@ -141,14 +181,14 @@ Remaining: 38
 - **Putting a semicolon after `#include` or `if (...)`**: Adding `;` after `#include <iostream>;` or accidentally writing `if (x > 0); { ... }` changes program structure or breaks compilation.
 - **Using reserved keywords as variable names**: Naming a variable `class`, `new`, `delete`, `switch`, or `return` causes immediate syntax errors because keywords have fixed roles.
 
-## Exam focus
+## Trace source structure for the exam
 
 - Expect questions that ask you to spot which identifier in a list of four is valid or invalid (watch for leading digits, hyphens, spaces, and C++ keywords).
 - Be ready to identify why a short snippet fails to compile when a semicolon is missing, braces are unbalanced, or `std::` is omitted.
 - Know the difference between `#include <header>` (system headers) and `#include "header"` (local headers), and remember that preprocessor directives do not use semicolons.
 - Remember that C++ is case-sensitive: `Return` is a legal (though confusing) identifier, whereas `return` is a reserved keyword.
 
-## Summary
+## Check what the compiler can identify
 
 - C++ source code is tokenized into keywords, identifiers, literals, operators, and punctuators; whitespace separates adjacent tokens.
 - Comments (`//` and `/* ... */`) are removed before compilation, and block comments cannot be nested.

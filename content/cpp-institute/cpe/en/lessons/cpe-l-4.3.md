@@ -1,7 +1,7 @@
 ---
 id: cpe-l-4.3
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-4.3
 lang: en
@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer Certification (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Structures and Strings
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: "vector class | Microsoft Learn"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - vector
       - data
@@ -31,13 +31,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A vector update accidentally changes a copy of the record
 
 Suppose you are building an operations dashboard that tracks maintenance tasks. Each `Task` has an integer ID, a title, a priority level, and a boolean completion flag. Unlike a fixed-size classroom roster, the number of tasks grows and shrinks throughout the day as engineers log new issues and resolve existing ones. Using a fixed-size C-style array forces you to guess a maximum capacity in advance and track the active count manually.
 
 Combining `struct` with `std::vector` solves both problems cleanly. A `std::vector<Task>` grows dynamically as you append records, stores all `Task` objects contiguously in memory, and lets you inspect, filter, or update individual task fields using familiar indexing and range-based `for` loops.
 
-## What you need to know
+## Vectors of structures and loop bindings
 
 ### Declaring and initializing `std::vector<Record>`
 
@@ -153,7 +153,7 @@ for (std::size_t i = 0; i < tasks.size(); ++i) {
 
 Using `std::size_t` (the unsigned type returned by `tasks.size()`) avoids signed/unsigned comparison warnings under `-Wall -Wextra`.
 
-## How it works in practice
+## Modify selected fields through a reference
 
 Let us trace a complete program that manages a `std::vector<Task>`, adds elements using both `push_back` and `emplace_back`, updates an element by index, and filters pending high-priority tasks with a range-based `for` loop.
 
@@ -208,7 +208,98 @@ Pending high-priority tasks:
 
 Task `1` was excluded because `tasks[0].completed` was set to `true`, and task `2` was excluded because its priority is `3` rather than `1`. Only task `3` matches both conditions.
 
-## Common pitfalls
+## Confirm that a range loop updates the stored structures
+
+The [Microsoft Learn range-based for examples](https://learn.microsoft.com/en-us/cpp/cpp/range-based-for-statement-cpp) show binding an element by reference to modify it. The [vector class reference](https://learn.microsoft.com/en-us/cpp/standard-library/vector-class#at) describes checked positional access. The adapted report checks both selection and mutation.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Asset {
+    std::string name;
+    bool checked{};
+};
+
+int main()
+{
+    std::vector<Asset> inventory{{"edge", false}, {"core", false}};
+    for (auto& item : inventory) {
+        if (item.name == "edge") {
+            item.checked = true;
+        }
+    }
+    assert(inventory.at(0).checked);
+    assert(!inventory.at(1).checked);
+    std::cout << inventory.at(0).name << '\n';
+}
+```
+
+The reference binds directly to each stored asset. Changing it only for edge updates the first vector element. As a control, changing the loop to `auto item` would modify a copy, and the first assertion would fail. If the iteration only reads fields, a const reference records that contract and avoids a copy. Do not retain ticked references across operations that may move the underlying vector storage. A saved index can be rechecked against the current size if the application has stable index semantics.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-4-3-flow",
+  "platform": "C++ structures and strings",
+  "mode": "flow",
+  "title": "Trace a reference binding to a stored record",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Visit the first vector element"
+    },
+    {
+      "id": "step1",
+      "label": "Update the selected field"
+    },
+    {
+      "id": "step2",
+      "label": "Verify both elements"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Visit the first vector element",
+      "note": "The loop binds item as a reference to the stored edge record.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Update the selected field",
+      "note": "Changing checked through the reference updates the stored element.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Verify both elements",
+      "note": "The edge record is checked, and the core record is unchanged.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Reacquire elements after changing vector storage
 
 - **Iterating by value when intending to update**: Writing `for (auto t : tasks) { t.completed = true; }` modifies only a local copy of each element; the vector's elements remain unchanged. Always use `auto&` when modifying elements.
 - **Calling `emplace_back(args...)` on a C++17 aggregate without a constructor**: In C++17, `emplace_back` forwards arguments using parentheses, which requires a matching constructor. Without a constructor, use `push_back({args...})` instead.
@@ -216,7 +307,7 @@ Task `1` was excluded because `tasks[0].completed` was set to `true`, and task `
 - **Holding references or pointers across `push_back`**: Appending elements can reallocate the vector's internal memory buffer, invalidating any existing pointers, references, or iterators to elements inside the vector.
 - **Using `int` for loop indices against `size()`**: Comparing a signed `int i` with `tasks.size()` (which is unsigned `std::size_t`) triggers compiler warnings under `-Wall -Wextra`. Use `std::size_t` for index loops.
 
-## Exam focus
+## Trace vector element access for the exam
 
 - Know how to declare `std::vector<StructName>` and include `<vector>`.
 - Understand the syntax `vec[i].member` and `vec.at(i).member` for reading and writing fields of a structure stored in a vector.
@@ -224,7 +315,7 @@ Task `1` was excluded because `tasks[0].completed` was set to `true`, and task `
 - Recognize how `push_back` and `emplace_back` append elements and how `size()` and `empty()` report the current element count.
 - Be alert to off-by-one indexing bugs (`vec[vec.size()]` is out of bounds; valid indices are `0` through `vec.size()-1`).
 
-## Summary
+## Verify the stored records after an update
 
 - `std::vector<Record>` stores a dynamically sized, contiguous sequence of `Record` structures.
 - Use `push_back` to append an existing or braced-initialized structure, and `emplace_back` to construct an element in place from constructor arguments.

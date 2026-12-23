@@ -1,7 +1,7 @@
 ---
 id: cpe-l-4.2
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-4.2
 lang: en
@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer Certification (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Structures and Strings
   - url: https://learn.microsoft.com/en-us/cpp/cpp/struct-cpp
     title: "struct (C++) | Microsoft Learn"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - struct
 review:
@@ -30,13 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report tries to update a pointed-to structure with dot
 
 Once you have defined a structure and created variables of that type, you need a way to inspect and update individual fields. Suppose your human resources application tracks employees using an `Employee` structure that stores an ID, a name, an office `Address` (itself a structure containing a city and postal code), and a salary. When an employee relocates to a new office or earns a raise, your code must update only the relevant fields without rebuilding the entire record from scratch.
 
 At the same time, you want helper functions to print employee details without copying large strings unnecessarily, and other functions to apply a salary increase directly to the original structure. Mastering the dot (`.`) member access operator, nested member access, reference parameters, and the distinction between `.` and `->` gives you complete control over structure data.
 
-## What you need to know
+## Object and pointer member access
 
 ### Reading and modifying members with the dot (`.`) operator
 
@@ -133,7 +133,7 @@ ptr->office.city   // ptr->office is an Address object, so use . for city!
 
 Pay close attention to `ptr->office.city`: `ptr` is a pointer, so you use `->` to reach `office`. However, `office` is a structure value (not a pointer), so you switch back to `.` to reach `city`.
 
-## How it works in practice
+## Update a field through a direct object and its pointer
 
 Let us trace a complete program that demonstrates nested structures, `const` reference parameters, mutable reference parameters, chained dot access, and pointer access with `->`.
 
@@ -194,7 +194,33 @@ Updated via pointer: Alice in Portland, new salary=77000
 
 Notice how `applyRaise` permanently changed `alice.salary` from `70000` to `77000` because `emp` was passed by non-const reference (`Employee&`). Meanwhile, `ptr->office.city` cleanly combines `->` (for the pointer `ptr`) with `.` (for the nested value member `office`).
 
-## Common pitfalls
+## Trace the same live record through dot and arrow
+
+The [Microsoft Learn member access reference](https://learn.microsoft.com/en-us/cpp/cpp/member-access-operators-dot-and) distinguishes dot on an object from arrow on a pointer to an object. The scratch report fixture shows both forms and the parenthesized dereference alternative.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Reading {
+    int available{};
+};
+
+int main()
+{
+    Reading source{8};
+    Reading* position = &source;
+    source.available = 9;
+    assert(position->available == 9);
+    position->available = 11;
+    assert((*position).available == source.available);
+    std::cout << source.available << '\n';
+}
+```
+
+Both expressions select the same member of the same live record. The original object changes to eleven, so the shell output confirms there was no detached copy. With a pointer, `(*position).available` groups dereference before dot. Without the parentheses, the parser would attempt member access on the pointer expression before the unary indirection. The arrow spells the ordinary pointer case directly. If a function takes an optional pointer argument, check that it refers to a live record before selecting the member. The local fixture ensures that lifetime and presence.
+
+## Choose access syntax based on the expression type
 
 - **Using `.` on a pointer or `->` on a value**: Writing `ptr.name` when `ptr` is `Employee*`, or `alice->name` when `alice` is `Employee`, causes a compilation error. Use `.` for objects and references, and `->` for pointers.
 - **Forgetting parentheses in `(*ptr).member`**: Writing `*ptr.member` fails to compile because `.` binds tighter than `*`. Prefer `ptr->member` to avoid precedence mistakes.
@@ -202,7 +228,7 @@ Notice how `applyRaise` permanently changed `alice.salary` from `70000` to `7700
 - **Attempting to modify a `const T&` parameter**: Trying to assign to `emp.salary` inside `void printEmployee(const Employee& emp)` fails to compile because `const` protects every member of `emp` from modification.
 - **Using `->` for nested value members**: Writing `ptr->office->city` when `office` is a value member (not a pointer) fails to compile; the correct expression is `ptr->office.city`.
 
-## Exam focus
+## Recognize dot and arrow expressions for the exam
 
 - Know that the dot operator (`.`) accesses members of a structure object or structure reference, while `->` accesses members through a pointer to a structure.
 - Understand chained member access for nested structures (`a.b.c`) and mixed pointer-and-value access (`ptr->b.c`).
@@ -210,7 +236,7 @@ Notice how `applyRaise` permanently changed `alice.salary` from `70000` to `7700
 - Remember that `(*ptr).member` and `ptr->member` are identical in meaning, and that parentheses around `*ptr` are required.
 - Expect questions where a function accidentally takes a struct by value instead of by reference and you must predict the unchanged output in `main()`.
 
-## Summary
+## Check that both access forms affect the intended object
 
 - The dot operator (`.`) reads and modifies members of a structure variable or reference.
 - Structure assignment (`a = b`) copies all members from `b` into `a`, creating an independent copy.

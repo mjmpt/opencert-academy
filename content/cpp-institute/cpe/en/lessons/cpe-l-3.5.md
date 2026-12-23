@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.5
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.5
 lang: en
@@ -11,18 +11,18 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/cpp/static-cast-operator
     title: Microsoft Learn static_cast Operator reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - static_cast
   - url: https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator
     title: Microsoft Learn dynamic_cast Operator reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - dynamic_cast
 review:
@@ -35,13 +35,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report sees different derived objects at run time
 
 Imagine you are building a hardware abstraction layer where all connected components inherit from a common `Device` base class, with specialized subclasses such as `Sensor` and `Actuator`. Most of your registry stores `Device*` pointers, yet occasionally a diagnostic routine needs to check whether a `Device*` actually points to a `Sensor` so it can call `read_celsius()`. Meanwhile, a low-level callback API passes user state through an untyped `void*` pointer, and a telemetry formatter must convert an integer sum to `double` before dividing.
 
 C-style casts like `(Sensor*)dev` hide dangerous mistakes because they silently perform unrelated pointer reinterpretation if the hierarchy changes. Modern C++ provides named cast operators, and the CPE-20-01 exam specifically tests when to use `static_cast` versus `dynamic_cast`, what each checks at compile time or runtime, and what happens when a `dynamic_cast` fails.
 
-## What you need to know
+## Static and checked runtime pointer conversions
 
 ### `static_cast`: compile-time checked conversions
 
@@ -78,7 +78,7 @@ Because `dynamic_cast` returns `nullptr` on an invalid pointer cast, you can tes
 | `void*` to `T*` conversion | Yes | No (compile error) |
 | Invalid `Base*` to `Derived*` result | Compiles, but undefined behavior if used | Returns `nullptr` safely |
 
-## How it works in practice
+## Try a checked downcast on two known object types
 
 Let us trace a program that uses `static_cast` for floating-point division and a `void*` round-trip, then uses `dynamic_cast` on a polymorphic `Device` hierarchy to distinguish a `Sensor` from an `Actuator`.
 
@@ -147,7 +147,100 @@ d2 is not a Sensor (dynamic_cast returned nullptr)
 
 Notice how `d2` points to an `Actuator`, which is also a `Device` but not a `Sensor`. Instead of corrupting memory, `dynamic_cast<Sensor*>(d2)` inspected the runtime type information through `Device`'s virtual table and returned `nullptr`, allowing the `else` branch to handle the mismatch cleanly.
 
-## Common pitfalls
+## Verify both outcomes of a checked downcast
+
+The [Microsoft Learn dynamic_cast example](https://learn.microsoft.com/en-us/cpp/cpp/dynamic-cast-operator) distinguishes valid downcasts from casts that yield a null pointer. The [static_cast reference](https://learn.microsoft.com/en-us/cpp/cpp/static-cast-operator) covers the related explicit conversions. The fixture creates both kinds of live object directly.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+struct Report {
+    virtual ~Report() = default;
+};
+
+struct Detailed : Report {
+    int lines{4};
+};
+
+struct Summary : Report {};
+
+int main()
+{
+    Detailed detailed;
+    Summary summary;
+    Report* report = static_cast<Report*>(&detailed);
+    Report* other = &summary;
+    const auto* detail = dynamic_cast<const Detailed*>(report);
+    assert(detail != nullptr && detail->lines == 4);
+    assert(dynamic_cast<const Detailed*>(other) == nullptr);
+    std::cout << detail->lines << '\n';
+}
+```
+
+The conversion from Detailed to its accessible Report base is safe here and can also be implicit. Report has a virtual destructor, so it is polymorphic. A dynamic cast back to Detailed succeeds for the first object and produces null for the unrelated Summary instance. The assertion checks the result before accessing the derived field. The failure fixture matters because a test using only Detailed cannot prove that the caller handles alternative subclasses. When a base class already exposes the needed operation through a virtual member, use that member so clients need fewer assumptions about the actual derived type.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-3-5-flow",
+  "platform": "C++ collections and object lifetimes",
+  "mode": "flow",
+  "title": "Check a polymorphic pointer before accessing a derived field",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Establish the base pointer"
+    },
+    {
+      "id": "step1",
+      "label": "Check the Detailed fixture"
+    },
+    {
+      "id": "step2",
+      "label": "Check the Summary fixture"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Establish the base pointer",
+      "note": "Both concrete fixtures can be viewed through their Report base.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Check the Detailed fixture",
+      "note": "The runtime cast succeeds and the validated pointer exposes four lines.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Check the Summary fixture",
+      "note": "The pointer conversion to Detailed returns null. Do not access a derived field on this result.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep cast assumptions aligned with the object relationship
 
 - **Using `dynamic_cast` on a non-polymorphic base class:** If `Base` has no `virtual` functions, `dynamic_cast<Derived*>(base_ptr)` fails to compile. Always give polymorphic base classes a `virtual` destructor.
 - **Using `static_cast` for an unverified downcast:** `static_cast<Sensor*>(d2)` compiles without warning even when `d2` actually points to an `Actuator`, resulting in undefined behavior when `sp->read_celsius()` is called.
@@ -155,14 +248,14 @@ Notice how `d2` points to an `Actuator`, which is also a `Device` but not a `Sen
 - **Trying to cast unrelated pointers with `static_cast`:** `static_cast<double*>(int_ptr)` is a compile error; `static_cast` only converts between related types or to and from `void*`.
 - **Trying to remove `const` with `static_cast` or `dynamic_cast`:** Neither operator can strip `const` qualifiers from a pointer; that requires `const_cast`.
 
-## Exam focus
+## Predict cast success and failure for the exam
 
 - Know that `static_cast` performs compile-time conversions (numeric types, `void*` round-trips, and unchecked hierarchy casts) with zero runtime overhead.
 - Remember that `dynamic_cast` requires a polymorphic source type (at least one `virtual` function) when downcasting.
 - Expect questions asking what `dynamic_cast<Derived*>(base_ptr)` returns when `base_ptr` points to a different derived class: it returns `nullptr`.
 - Be able to spot compile errors where `static_cast` is applied to unrelated pointer types like `int*` to `char*`.
 
-## Summary
+## Use the checked result before accessing derived behavior
 
 - `static_cast<T>(expr)` handles numeric conversions, `void*` round-trips, and compile-time hierarchy casts without runtime type checking.
 - `dynamic_cast<T*>(base_ptr)` checks the dynamic type at runtime and requires at least one `virtual` function in the base class.

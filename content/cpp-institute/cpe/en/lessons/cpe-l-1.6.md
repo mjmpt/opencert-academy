@@ -1,7 +1,7 @@
 ---
 id: cpe-l-1.6
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-1.6]
 lang: en
 title: "Short-circuit evaluation in logical expressions"
@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: "CPE: C++ Certified Entry-Level Programmer (C++ Institute)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Syntax, Literals, and Operators"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/logical-and-operator-amp-amp
     title: "Logical AND operator: && (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Logical AND", "short-circuit"]
   - url: https://learn.microsoft.com/en-us/cpp/cpp/logical-or-operator-pipe-pipe
     title: "Logical OR operator: || (Microsoft Learn C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["Logical OR"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A zero count needs to bypass an average calculation
 
 A reporting module computes the average score per student using `if (count != 0 && (total / count) > 5)`. A reviewer asks whether `(total / count)` could still divide by zero when `count` is `0`. Meanwhile, in another function, a developer writes `if (isCached || ++hits > 0)` expecting `hits` to increment on every request, only to discover that `hits` never increases when `isCached` is `true`. Both behaviors come from a single C++ guarantee: **short-circuit evaluation**.
 
-## What you need to know
+## Built-in logical operators and skipped operands
 
 ### How short-circuit evaluation works
 
@@ -90,7 +90,7 @@ Do not confuse logical `&&` / `||` with bitwise `&` / `|`. Bitwise `&` and `|` *
 | `false || right` | `false` | Yes | Result of `bool(right)` |
 | `false & right` | `false` | **Yes** (bitwise `&` never short-circuits) | `0` |
 
-## How it works in practice
+## Observe when a predicate is evaluated
 
 The program below demonstrates both a division-by-zero guard and how `||` and `&&` skip calling a helper function `checkLimit(20)` when the left operand already determines the result.
 
@@ -137,21 +137,110 @@ fastPass=1 fastFail=0
 
 Notice that `checkLimit called with 20` never appears in the output at all.
 
-## Common pitfalls
+## Verify that the guard skips the right operand
+
+The [Microsoft Learn logical AND reference](https://learn.microsoft.com/en-us/cpp/cpp/logical-and-operator-amp-amp) describes left-to-right short-circuit evaluation for the built-in operator. The [logical OR reference](https://learn.microsoft.com/en-us/cpp/cpp/logical-or-operator-pipe-pipe) gives the complementary case. Use a call counter in a safe fixture so the test observes evaluation directly.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    int calls{0};
+    const auto threshold = [&calls](int count) {
+        ++calls;
+        return 12 / count > 3;
+    };
+    int count{0};
+    bool result = count != 0 && threshold(count);
+    assert(!result && calls == 0);
+    count = 2;
+    result = count != 0 && threshold(count);
+    assert(result && calls == 1);
+    std::cout << calls << '\n';
+}
+```
+
+In this native fixture the threshold lambda increments a counter and then performs integer division. With count zero, the left comparison is false and the function call is skipped. The counter stays at zero. With count two, the left comparison is true. The call increments the counter and computes twelve divided by two, giving a result above three. The printed count is one. The guard relies on a built-in logical operator with ordinary operands. An overloaded logical operator uses a function-call model that does not provide the common built-in short-circuit guarantee. Keep required logging and increments outside the condition when they must run on every check.
+
+Try reasoning through a count of four under the same test. The right operand would be evaluated, but the result would be false because three is not greater than three. The call count therefore helps distinguish a false result due to the guard from a false calculation after the guard. Use one valid false case, one valid true case, and the zero case to test the branch behavior. This evidence matters in reports with expensive reads because result equality alone does not establish that the read was skipped.
+
+```oca-walkthrough
+{
+  "id": "cpe-l-1-6-flow",
+  "platform": "C++ language fundamentals",
+  "mode": "flow",
+  "title": "Observe the guarded function call",
+  "caption": "Illustrative trace of the native C++ example.",
+  "trademark": "Microsoft is a registered trademark of Microsoft Corporation. The illustration applies behavior documented in Microsoft Learn.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Count is zero"
+    },
+    {
+      "id": "step1",
+      "label": "Count is two"
+    },
+    {
+      "id": "step2",
+      "label": "Confirm both observations"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Count is zero",
+      "note": "The left comparison returns false, so the right operand is skipped.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Count is two",
+      "note": "The left comparison succeeds, so the threshold function runs and increments the trace counter.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Confirm both observations",
+      "note": "Check the Boolean outcome and exact call count separately.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep required side effects outside guards
 
 - **Putting the guard on the wrong side**: Writing `(total / count) > 5 && count != 0` or `*ptr > 0 && ptr != nullptr` evaluates the unsafe expression first and crashes before the guard runs.
 - **Expecting right-hand `++` or `--` to always execute**: In `(a > 0) || (b++ > 0)`, if `a > 0` is `true`, `b` is **not** incremented. Exam questions frequently test whether you notice that `b` keeps its original value.
 - **Using `&` or `|` instead of `&&` or `||` in guards**: `ptr != nullptr & *ptr > 0` evaluates `*ptr` even when `ptr` is `nullptr`, causing a crash.
 - **Overloading `&&` or `||` for custom types**: While C++ allows overloading `&&` and `||`, user-defined overloads behave like normal function calls and **lose short-circuit evaluation** (both arguments are always evaluated). Stick to built-in `bool` logic for short-circuiting.
 
-## Exam focus
+## Trace short-circuit evaluation for the exam
 
 - Expect trace questions with `++x` or `--x` on the right side of `&&` or `||` where short-circuiting skips the increment or decrement.
 - Remember the exact rules: `&&` stops on `false`; `||` stops on `true`.
 - Be able to identify the correct operand order for safe pointer (`ptr != nullptr && ...`), division (`denom != 0 && ...`), and array bounds (`i < n && ...`) guards.
 - Know that bitwise `&` and `|` do **not** short-circuit.
 
-## Summary
+## Verify true and false paths with counters
 
 - Built-in `&&` and `||` always evaluate their left operand first and short-circuit if the result is already determined.
 - `&&` skips the right operand when the left operand is `false`; `||` skips the right operand when the left operand is `true`.

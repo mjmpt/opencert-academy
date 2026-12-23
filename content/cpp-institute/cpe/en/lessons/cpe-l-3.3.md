@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.3
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.3
 lang: en
@@ -11,13 +11,13 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
     title: Microsoft Learn Pointers (C++) reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - Pointers
       - pointer
@@ -31,13 +31,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A reading may be absent from an update
 
 In a device driver or configuration manager, a function often needs an optional reference to an object: either a valid target exists, or no target is currently attached. A plain C++ reference (`int&`) cannot represent "no object" because a reference must always bind to a valid variable at initialization. A pointer, by contrast, is a variable that stores a memory address and can also hold a special null value indicating that it points to nothing.
 
 If you declare a pointer without initializing it, or if you misread C++ declaration syntax when declaring two variables on one line, your program can silently corrupt memory or fail to compile. The CPE-20-01 exam tests pointer declaration syntax, the difference between `nullptr`, `NULL`, and `0`, and how to guard against null pointers before dereferencing.
 
-## What you need to know
+## Pointer declarations, addresses, and nullptr
 
 ### Pointer declaration syntax
 
@@ -85,7 +85,7 @@ Before dereferencing a pointer that might be null, always test it explicitly wit
 | `0` | `int` | Yes (it is `int`) | Calls `f(int)` | No (legacy style) |
 | `NULL` | Implementation macro (`0` or `0L`) | Yes | Calls `f(int)` or ambiguous | No (legacy C macro) |
 
-## How it works in practice
+## Link a non-owning pointer to a live value
 
 Let us trace a program that demonstrates proper pointer initialization, proves the `int* a, b;` declaration trap using `std::is_pointer_v`, compares `inspect(0)` against `inspect(nullptr)`, and guards dereferencing with `if (ptr != nullptr)`.
 
@@ -141,7 +141,31 @@ inspect(int*): null pointer
 
 Look closely at the output: `a` is a pointer (`true`), while `b` on the same line is a plain `int` (`false`). Furthermore, `inspect(0)` resolved to `inspect(int)`, whereas `inspect(nullptr)` resolved to `inspect(int*)` and safely hit the `else` branch because `ptr != nullptr` was `false`.
 
-## Common pitfalls
+## Distinguish an absent reading from a zero reading
+
+The [Microsoft Learn nullptr reference](https://learn.microsoft.com/en-us/cpp/cpp/nullptr) describes a null pointer constant and how it converts to a pointer type. Apply that distinction to an optional reading sent to a report.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    int inspected{0};
+    const int* reading = nullptr;
+    assert(reading == nullptr);
+    reading = &inspected;
+    assert(reading != nullptr);
+    assert(*reading == 0);
+    inspected = 4;
+    assert(*reading == 4);
+    std::cout << *reading << '\n';
+}
+```
+
+The pointer starts with a known null value. Assigning the address of the live variable changes presence without copying its integer. The integer itself can be zero, and this zero reading is distinct from a missing pointer. The const in the pointer declaration prevents writing through that pointer. The original variable can still be updated by its owner, so the final read displays four. Observe the pointer and the numeric field separately when testing an absent fixture. Checking only the dereferenced result has no meaning in the absent case.
+
+## Initialize pointer variables before testing them
 
 - **Assuming `int* p1, p2;` declares two pointers:** Only `p1` is `int*`; `p2` is a plain `int`. Always put one declaration per line or repeat `*` on each variable (`int *p1, *p2;`).
 - **Leaving local pointers uninitialized:** `int* p;` does not initialize `p` to `nullptr`. It holds garbage, passes `if (p != nullptr)`, and causes undefined behavior if dereferenced.
@@ -149,14 +173,14 @@ Look closely at the output: `a` is a pointer (`true`), while `b` on the same lin
 - **Assigning an incompatible pointer type without a cast:** An `int*` cannot point directly to a `double` variable (`int* p = &my_double;` is a compile error) because C++ pointers are strongly typed.
 - **Treating `if (p != nullptr)` as a guarantee that `p` is valid:** A pointer can be non-null and still invalid if it is uninitialized or points to memory that has already been freed or gone out of scope.
 
-## Exam focus
+## Recognize pointer declarations for the exam
 
 - Expect questions testing `int* a, b;` where `b` is an `int`, not an `int*`.
 - Know why `nullptr` (type `std::nullptr_t`) is superior to `0` and `NULL` in function overload resolution and template code.
 - Remember that an uninitialized local pointer has an indeterminate value, not `nullptr`.
 - Be able to trace `if (p != nullptr)` and `if (p)` conditionals and recognize when `p` is safely guarded versus when dereferencing occurs unconditionally.
 
-## Summary
+## Check that presence and value are separate states
 
 - A pointer stores a memory address (or `nullptr`) and is declared with `*` bound to each variable name.
 - In `int* p1, p2;`, `p1` is `int*` and `p2` is `int`; declare one pointer per line to avoid mistakes.

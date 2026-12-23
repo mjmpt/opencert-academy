@@ -1,7 +1,7 @@
 ---
 id: cpe-l-3.4
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids:
   - cpe-3.4
 lang: en
@@ -11,19 +11,19 @@ origin: ai-draft
 sources:
   - url: https://cppinstitute.org/cpe
     title: C++ Institute CPE-20-01 Exam Syllabus
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - CPE-20-01
       - Vectors and Pointers
   - url: https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star
     title: Microsoft Learn Indirection Operator (*) reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - Indirection
       - pointer
   - url: https://learn.microsoft.com/en-us/cpp/cpp/address-of-operator-amp
     title: Microsoft Learn Address-of Operator (&) reference
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect:
       - Address-of
 review:
@@ -36,13 +36,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report helper should update only a selected field
 
 Suppose you are writing a helper function that needs to update a caller's counter variable in place, or scan through a fixed buffer of sensor samples using a moving cursor. To inspect where a variable lives in memory, you need the address-of operator (`&`). To read or modify the value stored at that address, you need the indirection (dereference) operator (`*`).
 
 Because C++ uses the symbols `&` and `*` in both declarations and expressions, beginners frequently confuse what each symbol means in context. On the CPE-20-01 exam, you will be asked to trace expressions involving `&x`, `*p`, pointer updates like `*p = 10`, pointer arithmetic on arrays, and the consequences of dereferencing `nullptr`.
 
-## What you need to know
+## Address-of, indirection, and valid object lifetimes
 
 ### The address-of operator (`&`)
 
@@ -87,7 +87,7 @@ Dereferencing `nullptr` (for example, `int* p = nullptr; int x = *p;`) is **unde
 | `*p` | Expression | Dereference operator | Accesses the `int` object at address `p` |
 | `*(p + i)` | Expression | Offset and dereference | Accesses element `i` elements after `p` |
 
-## How it works in practice
+## Observe two pointers referring to the same live value
 
 Let us trace a program that uses `&` to take a variable's address, reads and mutates that variable via `*ptr`, navigates an array with pointer arithmetic (`*(elem + 2)`, `elem += 3`, and `elem-samples`), and guards against dereferencing `nullptr`.
 
@@ -142,7 +142,31 @@ Skipped dereference of nullptr
 
 Assigning `*ptr = 75` modified `threshold` directly because `ptr` held `&threshold`. In the array section, `elem + 2` stepped forward by two `int` elements (`8` bytes on a typical 32-bit `int` platform) to `30`, `elem += 3` moved to `samples[3]` (`40`), and `elem-samples` returned `3` elements rather than `12` bytes.
 
-## Common pitfalls
+## Follow a value update through two non-owning pointers
+
+The [Microsoft Learn indirection operator reference](https://learn.microsoft.com/en-us/cpp/cpp/indirection-operator-star) explains that dereferencing a pointer expression gives access to the object it designates. The sample uses only two live integer objects whose lifetime covers every pointer access.
+
+```cpp
+#include <cassert>
+#include <iostream>
+
+int main()
+{
+    int source{5};
+    int replacement{9};
+    int* selected = &source;
+    int* alias = selected;
+    *selected = 7;
+    assert(source == 7 && *alias == 7);
+    selected = &replacement;
+    assert(*selected == 9 && *alias == 7);
+    std::cout << *selected << ' ' << *alias << '\n';
+}
+```
+
+Assigning through selected changes source because selected holds its address. Copying that pointer into alias had saved another address to the same object. Assigning selected a different address later changes only the pointer variable, so alias still refers to source. The program prints `9 7`. Keep dereferences within the lifetime of the designated object. A nonnull pointer by itself does not prove that the earlier object is still live. In the fixture both objects remain in the enclosing block for the full check.
+
+## Check nullness and lifetime before using indirection
 
 - **Confusing `*p++` with `(*p)++`:** Postfix `++` has higher precedence than unary `*`. `*p++` returns `*p` and advances the pointer `p` to the next element, whereas `(*p)++` increments the pointed-to value itself.
 - **Reassigning `p` instead of `*p`:** Writing `p = 75;` tries to assign an integer to a pointer (a compile error), whereas `*p = 75;` writes `75` into the target object.
@@ -150,14 +174,14 @@ Assigning `*ptr = 75` modified `threshold` directly because `ptr` held `&thresho
 - **Dereferencing `nullptr` or one-past-the-end pointers:** Both `*nullptr` and `*(arr + N)` cause undefined behavior even if no crash occurs immediately.
 - **Returning `&local_var` from a function:** A local variable is destroyed when its function returns, leaving the caller with a dangling pointer whose dereference is undefined behavior.
 
-## Exam focus
+## Trace pointer and pointed-to values for the exam
 
 - Be ready to trace code where `*p` modifies an original variable through a pointer, or where two pointers alias the same variable.
 - Know the precedence difference between `*p++` (dereference old address, increment pointer) and `(*p)++` (increment target value).
 - Remember that pointer addition `p + k` and subtraction `p2-p1` operate in units of `sizeof(T)` elements, not raw bytes.
 - Recognize that dereferencing `nullptr` is undefined behavior (not a caught exception).
 
-## Summary
+## Distinguish a pointer assignment from a value update
 
 - The address-of operator `&x` returns a pointer (`T*`) to the memory location of `x`.
 - The dereference operator `*p` accesses the object at the address stored in `p`, allowing both reads and writes.

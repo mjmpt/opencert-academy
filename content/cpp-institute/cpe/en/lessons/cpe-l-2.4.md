@@ -1,7 +1,7 @@
 ---
 id: cpe-l-2.4
 exam: cpe
-exam_version: "exam version CPE-20-01 (Active). Syllabus date not stated."
+exam_version: "CPE-20-01 (active), syllabus last updated 2025-07-22"
 objective_ids: [cpe-2.4]
 lang: en
 title: Multiple Selection with switch, case, and default
@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp
     title: "switch Statement (C++)"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["switch", "case", "default"]
   - url: https://cppinstitute.org/cpe
     title: "C++ Institute CPE-20-01 Certification"
-    checked: 2026-12-08
+    checked: 2026-12-23
     expect: ["CPE-20-01", "Flow Control and Functions"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A dispatch code produces two messages
 
 You are building a command-line diagnostic utility that reads single-character commands from a technician (`'y'`, `'Y'`, `'n'`, `'N'`, and unknown keys) and also dispatches behavior based on a device's `Mode` enumeration (`Idle`, `Active`, `Fault`). Writing a long chain of `if / else if` statements works, but a `switch` statement expresses multi-way selection over discrete values much more clearly, provided you handle `break`, intentional fall-through, and variable scoping properly.
 
-## What you need to know
+## Switch cases, break, default, and fall-through
 
 ### Eligible expressions and constant case labels
 
@@ -78,7 +78,7 @@ All `case` labels inside a `switch` share the same enclosing block scope. If you
 
 To declare local variables safely inside a `case`, wrap that `case` body in curly braces `{ ... }`. The braces create a dedicated inner scope, so `x` is destroyed before the next `case` label.
 
-## How it works in practice
+## Trace dispatch for known and unknown codes
 
 The following program demonstrates character command dispatch with intentional fall-through (`'y'` and `'Y'`), a braced `{ ... }` block for a local `retries` variable, a `default:` fallback, and a second `switch` over an `enum class Mode`.
 
@@ -137,7 +137,66 @@ Step through the execution:
 3. If `cmd` had been `'y'`, execution would enter `case 'y':` and immediately fall through into `case 'Y':`, running the exact same code.
 4. In the second `switch`, `current` is `Mode::Active`. Execution jumps to `case Mode::Active:`, prints `Mode: Active`, and exits via `break;`.
 
-## Common pitfalls
+## Verify that dispatch does not fall through
+
+The [Microsoft Learn switch example](https://learn.microsoft.com/en-us/cpp/cpp/switch-statement-cpp) shows integral case labels, grouped labels, and a default. In the training dispatcher, status A and status B produce different report messages, and any other value produces a fallback.
+
+```cpp
+#include <cassert>
+#include <iostream>
+#include <string>
+
+std::string disposition(char code)
+{
+    std::string result;
+    switch (code) {
+        case 'A':
+            result = "assign";
+            break;
+        case 'B':
+            result = "hold";
+            break;
+        default:
+            result = "review";
+            break;
+    }
+    return result;
+}
+
+int main()
+{
+    assert(disposition('A') == "assign");
+    assert(disposition('B') == "hold");
+    assert(disposition('X') == "review");
+    std::cout << disposition('A') << '\n';
+}
+```
+
+The first matched case starts executing at its label. Each break leaves the switch and preserves the assignment for that code. Deleting the first break makes the A path reach the assignment for B and overwrite its label. The code still reaches the final return, so checking only that a value was returned cannot catch the error. Test every distinct case and an unknown code. The placement of default at the end is a readability choice. It remains a fallback chosen only when no case value matches, though control can fall through to its statements from an earlier case if there is no break.
+
+The browser exercise checks textual placement of the break between two exact case labels. It does not execute or compile C++. Compile the complete program above to test branch behavior and output.
+
+```oca-lab
+{
+  "id": "cpe-l-2-4-switch-code",
+  "type": "code",
+  "lang": "cpp",
+  "file": "dispatch.cpp",
+  "title": "Stop the first case from falling through",
+  "prompt": "Add break; after the A assignment. This browser exercise validates statement placement with a source pattern.",
+  "trademark": "Source validation exercise. Microsoft is a registered trademark of Microsoft Corporation.",
+  "starter": "switch (code) {\n    case 'A':\n        result = \"assign\";\n    case 'B':\n        result = \"hold\";\n        break;\n    default:\n        result = \"review\";\n        break;\n}",
+  "hint": "Insert break; between the first assignment and case 'B':.",
+  "tests": [
+    {
+      "name": "First case exits before the next label",
+      "mustMatch": "case\\s+'A'\\s*:\\s*result\\s*=\\s*\\\"assign\\\"\\s*;\\s*break\\s*;\\s*case\\s+'B'\\s*:"
+    }
+  ]
+}
+```
+
+## Make deliberate and accidental fall-through distinguishable
 
 * **Forgetting `break` at the end of a `case`:** Without `break` (or `return`), execution falls through into the next `case` and executes unintended statements.
 * **Using `switch` on `std::string` or `double`:** Only integral and enum types are permitted in `switch`. Using a string or floating-point value causes a compilation error.
@@ -145,14 +204,14 @@ Step through the execution:
 * **Using non-constant expressions in `case`:** Writing `case limit:` where `limit` is a mutable `int` variable fails to compile; `case` values must be compile-time constants.
 * **Placing `break` inside a `switch` expecting to exit an outer loop:** `break` inside a `switch` exits only the `switch`, not an enclosing `for` or `while` loop.
 
-## Exam focus
+## Choose the executed cases for the exam
 
 * Expect trace-the-output questions where one or more `break;` statements are intentionally omitted, testing whether you trace fall-through execution accurately.
 * Know which types are valid in `switch` (`int`, `char`, `enum`, `bool`) and which are invalid (`float`, `double`, `std::string`).
 * Remember that `default:` can appear anywhere inside the `switch` (not just at the bottom) and falls through if it lacks `break;`.
 * Spot compile errors caused by duplicate `case` values, non-constant `case` labels, or unbraced initialized variables inside a `case`.
 
-## Summary
+## Check case isolation and the fallback
 
 * `switch` performs multi-way selection on integral and enumeration expressions using compile-time constant `case` labels.
 * Execution falls through from one `case` to the next unless stopped by `break`, `return`, or the end of the `switch`.
