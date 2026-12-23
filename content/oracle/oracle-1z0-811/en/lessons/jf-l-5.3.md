@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
     title: "Equality, Relational, and Conditional Operators (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["equality and relational operators", "second operand is evaluated only", "ternary operator"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
     title: "Operators (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["higher precedence are evaluated before", "right to left"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
     title: "Expressions, Statements, and Blocks (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["evaluates to a single value", "balanced parenthesis"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A guarded comparison decides whether to inspect a count
 
 During a code review on an order checkout service, a junior developer submits a pull request with two bugs in the discount rule. The ticket asks for free shipping when a buyer either holds a VIP badge or carries a promo pass, provided the account is not blocked. The junior developer writes `isVip || hasPass && !isBlocked` without parentheses. On a blocked VIP account, the condition still evaluates to `true`, so blocked buyers receive free shipping. On the next line, a coupon check writes `if (couponCount = 0)` instead of `==`, which fails to compile because an assignment to an `int` does not produce a `boolean`. Lesson 5.1 covered arithmetic, increment, and compound assignment operators. This lesson explains how relational operators compare values, how `&&` and `||` short-circuit, how the `?:` operator picks between two expressions, and how Java's precedence table governs compound expressions.
 
-## What you need to know
+## Relational tests, short-circuit logic, and ternary selection
 
 ### Equality and relational operators compare primitive values
 
@@ -110,7 +110,7 @@ boolean freeShipping = (isVip || hasPass) && !isBlocked;
 
 Balanced parentheses `(` and `)` force Java to evaluate `isVip || hasPass` first (`true`), then combine it with `!isBlocked` (`false`), yielding `false`. Use parentheses whenever an expression mixes `&&` with `||`, or mixes arithmetic with comparisons, even when the default precedence already matches your intent. Explicit grouping makes compound expressions unambiguous for readers and safer during future edits.
 
-## How it works in practice
+## Observe branch decisions and whether the right operand ran
 
 The team fixes the checkout discount logic and builds a small verification driver in `Main.java`. The program tests relational comparisons, confirms with a helper method that `&&` and `||` skip their right-hand operand when short-circuiting, guards against division by zero, picks a shipping tier with `?:`, and compares grouped versus ungrouped expressions.
 
@@ -185,7 +185,90 @@ With parentheses ((||) before &&): false
 
 Notice that `"  evaluated right-hand side"` never prints in either short-circuit check because the left operand alone decides the result. The `withoutParens` line prints `true` while `withParens` prints `false`, proving why explicit parentheses resolved the ticket.
 
-## Common pitfalls
+## Verify safe short-circuit evaluation on a zero count
+
+Oracle's [Equality, Relational, and Conditional Operators tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html) demonstrates conditional AND and the ternary operator. The sample reports a guarded number and then selects a text result.
+
+```java
+final class ConditionProbe {
+    private static String label(int count) {
+        return count != 0 && 12 / count > 3 ? "review" : "hold";
+    }
+
+    public static void main(String[] args) {
+        if (!"hold".equals(label(0))
+                || !"review".equals(label(2))
+                || !"hold".equals(label(4))) {
+            throw new AssertionError("condition");
+        }
+        System.out.println(label(0) + " " + label(2) + " " + label(4));
+    }
+}
+```
+
+With a zero count, the false left operand skips the division. With two, the right operand is true and chooses review. With four, the right operand is evaluated and is false because three does not exceed three. The two hold results have different control-flow traces, so keep both tests. Replacing the short-circuit AND with the non-short-circuit Boolean operator would attempt the division even for zero. Native testing verifies the behavior that a source comparison alone cannot establish.
+
+```oca-walkthrough
+{
+  "id": "jf-l-5-3-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Trace a guarded conditional expression",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Validate the count"
+    },
+    {
+      "id": "step1",
+      "label": "Evaluate a valid count"
+    },
+    {
+      "id": "step2",
+      "label": "Choose the text result"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Validate the count",
+      "note": "The count of zero makes the left operand false, so division is skipped.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Evaluate a valid count",
+      "note": "A positive fixture evaluates the quotient and the comparison.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Choose the text result",
+      "note": "The ternary chooses review only when the full conditional expression is true.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Group mixed conditions by their intended policy
 
 - **Writing `=` instead of `==` in a condition.** For numeric variables, `if (x = 5)` causes a compile error; for `boolean` variables, `if (flag = true)` compiles, mutates `flag`, and always evaluates to `true`.
 - **Mixing `&&` and `||` without parentheses.** Because `&&` has higher precedence than `||`, `a || b && c` binds as `a || (b && c)` rather than `(a || b) && c`.
@@ -193,14 +276,14 @@ Notice that `"  evaluated right-hand side"` never prints in either short-circuit
 - **Chaining relational operators like math notation.** Expressions such as `1 <= x <= 10` do not compile in Java because `1 <= x` yields a `boolean`, which cannot be compared to `10`; write `(1 <= x) && (x <= 10)`.
 - **Nesting or mis-typing ternary expressions.** Writing `?:` with incompatible branch types or without a colon causes compile errors, and nested `?:` expressions quickly become hard to read.
 
-## Exam focus
+## Trace conditional operators for the exam
 
 - Predict the exact boolean result of expressions using `==`, `!=`, `>`, `>=`, `<`, and `<=`, including spotting `=` used by mistake in a `boolean` condition.
 - Trace side effects (such as `i++` or helper calls) on the right side of `&&` and `||` when the left operand already determines the result.
 - Evaluate `?:` expressions, including nested ternary expressions and cases where only one branch is executed.
 - Determine the evaluation order of mixed arithmetic, unary, relational, logical, and assignment operators using Java's precedence rules and parentheses.
 
-## Summary
+## Check the result and skipped work independently
 
 - Relational operators (`==`, `!=`, `>`, `>=`, `<`, `<=`) compare primitive operands and return a `boolean`.
 - `&&` and `||` short-circuit: the right operand is evaluated only when the left operand does not settle the result.

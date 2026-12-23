@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html
     title: "Providing Constructors for Your Classes (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["invoked to create objects", "have no return type", "any class without constructors", "number and type of arguments"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html
     title: "Creating Objects (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["new operator instantiates a class", "must have different signatures"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html
     title: "Using the this Keyword (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["reference to the current object", "field is shadowed by", "first line in the constructor"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## Adding a constructor breaks a no-argument call
 
 Maya is working on a warehouse shipping ticket. The team has a `Parcel` class that originally declared fields and no constructors, so the test suite created empty objects with `new Parcel()` and set fields afterward. Maya adds a constructor `public Parcel(String label, int weightGrams)` so callers can set the label and weight in one step. Two problems appear right away. First, every old test that still calls `new Parcel()` fails to compile. Second, a teammate adds a three-parameter constructor where `label = label;` leaves the object's `label` field as `null`. Neither problem is a mystery once you understand how Java constructors work. When you declare any constructor, the compiler stops generating a default constructor for you. And when a parameter shares a name with a field, the parameter shadows the field unless you qualify the field with `this`.
 
-## What you need to know
+## Default constructors, overloads, and constructor delegation
 
 ### What a constructor does when new runs
 
@@ -171,7 +171,7 @@ There is one strict placement rule: if a constructor uses `this(...)`, that call
 | Parameterized constructor | Written by the programmer | One or more typed parameters | Accepts caller values and assigns fields, often using `this.field` | Requiring or accepting initial state at creation |
 | Chaining constructor using `this(...)` | Written inside a multi-constructor class | Any parameter list | Delegates to another constructor in the same class as its first line | Sharing setup logic across overloaded constructors |
 
-## How it works in practice
+## Construct both default and explicit records
 
 Maya fixes the `Parcel` class and verifies how both default constructors and overloaded constructors behave in one complete program. `DefaultBox` declares no constructors so the compiler supplies its default constructor, and `Parcel` provides three overloaded constructors that chain with `this(...)` and resolve shadowed parameters with `this.field`.
 
@@ -240,7 +240,101 @@ Updated express: EXP-104 | 1400g | fragile=false
 
 Notice how `DefaultBox` starts with `0` and `null` from the compiler-generated default constructor, and then its fields are modified with the dot operator. Meanwhile, `Parcel` keeps a no-argument constructor alongside two parameterized constructors by writing all three explicitly and delegating the shorter constructors to the three-parameter constructor.
 
-## Common pitfalls
+## Delegate the no-argument constructor to a single initializer
+
+Oracle's [Providing Constructors for Your Classes tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html) explains when a compiler-supplied default constructor exists. The [this keyword tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html) demonstrates invoking a different constructor from one constructor. The sample uses a known default area and an explicit alternative.
+
+```java
+final class ReportArea {
+    private final String label;
+
+    ReportArea() {
+        this("general");
+    }
+
+    ReportArea(String label) {
+        this.label = label;
+    }
+
+    String label() {
+        return label;
+    }
+}
+
+final class ConstructorProbe {
+    public static void main(String[] args) {
+        if (!"general".equals(new ReportArea().label())
+                || !"west".equals(new ReportArea("west").label())) {
+            throw new AssertionError("constructors");
+        }
+        System.out.println(new ReportArea().label());
+    }
+}
+```
+
+The explicit no-argument constructor chooses a label and delegates to the second constructor. The constructor call appears first in its body under the Java 8 rule. Both paths initialize the same final field before the object is used. Because ReportArea declares constructors, the compiler does not supply an additional default constructor. An explicit no-argument constructor and the automatically provided one are distinct concepts, even if a caller uses the same invocation shape.
+
+```oca-walkthrough
+{
+  "id": "jf-l-12-5-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Follow constructor delegation",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Choose the no-argument overload"
+    },
+    {
+      "id": "step1",
+      "label": "Delegate with a default label"
+    },
+    {
+      "id": "step2",
+      "label": "Initialize the field once"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Choose the no-argument overload",
+      "note": "The no-argument caller begins in ReportArea().",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Delegate with a default label",
+      "note": "The first statement invokes the String overload with general.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Initialize the field once",
+      "note": "The shared initializer sets the final label for both entry paths.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Keep each constructor path valid
 
 - **Assuming the default constructor still exists after adding one.** Once you write any constructor, the compiler does not generate a no-argument constructor. Add an explicit `ClassName() { ... }` constructor if callers still invoke `new ClassName()`.
 - **Adding a return type to a constructor.** Writing `public void Parcel()` compiles without warning as a regular method, not a constructor, so `new Parcel()` will not call it and may fail if another constructor exists.
@@ -248,7 +342,7 @@ Notice how `DefaultBox` starts with `0` and `null` from the compiler-generated d
 - **Placing code before `this(...)`.** An explicit constructor invocation with `this(...)` must be the very first statement inside the constructor body. Even a `println` or local variable before it causes a compile-time error.
 - **Overloading with identical parameter types.** Giving two constructors `(int a, int b)` and `(int x, int y)` fails to compile because parameter names are not part of the signature.
 
-## Exam focus
+## Recognize constructor forms for the exam
 
 - Know that the compiler provides a default no-argument constructor only when a class declares zero constructors.
 - Recognize that constructors share the class name, have no return type, and are invoked by `new` to initialize objects.
@@ -256,7 +350,7 @@ Notice how `DefaultBox` starts with `0` and `null` from the compiler-generated d
 - Identify field shadowing in a constructor and predict that `x = x;` fails to update the instance field while `this.x = x;` updates it.
 - Verify that `this(...)` calls another constructor in the same class and must appear on the first line of the constructor body.
 
-## Summary
+## Test shared initialization through both overloads
 
 - A constructor has the same name as its class, has no return type, and runs when `new` creates an object.
 - If a class declares no constructors, the compiler automatically supplies a no-argument default constructor.

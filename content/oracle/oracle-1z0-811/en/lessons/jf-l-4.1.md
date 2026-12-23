@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
     title: "Primitive Data Types (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["seven other primitive data types", "all variables must first be declared", "declared but not initialized", "never assigns a default value"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
     title: "Variables (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["exactly one copy of this variable", "only visible to the methods", "Variable names are case-sensitive", "capitalize the first letter"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
     title: "Understanding Class Members (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["associated with the class", "value of this field cannot change", "spelled in uppercase letters"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A retry counter has the wrong type or initial value
 
 A ticket lands on the team board. Rui, a junior developer, wrote a class that keeps one reading per machine and reports the totals. When he runs it, every field he never set prints as `0`, `0.0` or `false`, and one line that reads a counter into a local variable fails to compile with a message about a variable that might not have been initialized. He is confused, because he thought Java gives every variable a starting value. He also wants to know whether the number `8900000000` fits in an `int`.
 
 The reviewer opens the primitive data types page and the variables page. The answer has three parts: which variables get a default and which do not, how big each primitive type is, and how to write a literal so that it has the type you mean.
 
-## What you need to know
+## Primitive declarations and final variables
 
 ### Four kinds of variables
 
@@ -73,7 +73,7 @@ A field declared with `static` is associated with the class rather than with any
 | `char` | 16 bits, Unicode | `'\u0000'` | 0 to 65,535 |
 | `boolean` | one bit of information, size not precisely defined | `false` | true and false |
 
-## How it works in practice
+## Trace initial values and intentional updates
 
 The program below declares every field and prints it, then declares a group of local variables written with the literal forms that matter. It is the class Rui should have written first, and it answers both of his questions in one run.
 
@@ -142,7 +142,32 @@ gears 6
 
 The first block shows the defaults: `0` for the integral types, `0.0` for `float` and `double`, `false` for `boolean`, and `null` for the `String` field. The `char` field prints as `0` because the program casts it to `int` first; a `char` holds a number, not a letter, until you assign one. The second block shows the literal forms. `8_900_000_000L` needs the `L` suffix because the value is wider than `int`, the underscores only group digits for the reader, `0.75f` needs the `f` suffix because a floating-point literal with no suffix is a `double`, and `1.234e2` prints as 123.4 because scientific notation is another way of writing the same value.
 
-## Common pitfalls
+## Verify a final variable alongside a mutable counter
+
+Oracle's [primitive types tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html) defines default values for fields and notes that local variables need definite assignment before use. The [variable tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html) describes local variables, fields, variables passed as parameters, and class variables. The example uses fields and local variables in a small counter.
+
+```java
+final class VariableProbe {
+    private static int observed;
+
+    public static void main(String[] args) {
+        final int planned = 3;
+        int remaining = planned;
+        if (observed != 0) {
+            throw new AssertionError("initial field");
+        }
+        remaining--;
+        if (remaining != 2 || planned != 3) {
+            throw new AssertionError("local state");
+        }
+        System.out.println(planned + ":" + remaining);
+    }
+}
+```
+
+The static field initially reads zero. Both local variables are assigned before their first read. The final declaration prevents a second assignment to planned, but the distinct remaining counter can change. Try making remaining uninitialized in a scratch copy to test the compiler's requirement. The output is `3:2`. When the final variable instead holds an object reference, field or collection mutations can still occur if that object permits them. Use a separate abstraction if the task requires immutable contents.
+
+## Separate final references from immutable objects
 
 - **Assuming a local variable has a default.** Fields do, local variables do not, and using an uninitialized local variable is a compile-time error.
 - **Writing a large number with no suffix.** `8900000000` is wider than `int`, so without the `L` suffix the compiler rejects the literal.
@@ -151,7 +176,7 @@ The first block shows the defaults: `0` for the integral types, `0.0` for `float
 - **Putting an underscore in the wrong place.** `999_99_9999_L` is invalid, because an underscore cannot sit before the `L` suffix or next to a decimal point.
 - **Mixing up the quotes.** `'C'` is a `char` and `"C"` is a `String`, and the two are not interchangeable.
 
-## Exam focus
+## Recognize declared and initialized variables for the exam
 
 - Know the eight primitive types and the size of each one.
 - Know the default value of each type for a field, and know that local variables get no default at all.
@@ -159,7 +184,7 @@ The first block shows the defaults: `0` for the integral types, `0.0` for `float
 - Know where underscores may and may not appear in a numeric literal.
 - Know that a `static final` field is a constant and that constant names are conventionally spelled in uppercase letters.
 
-## Summary
+## Check the original and updated values
 
 - Java is statically typed, so every variable is declared with a type before it can be used.
 - Four kinds of variables: instance fields, class fields, local variables and parameters.

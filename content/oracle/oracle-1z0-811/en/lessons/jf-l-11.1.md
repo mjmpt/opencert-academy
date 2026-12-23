@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
     title: "Arrays (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["fixed number of values", "numbering begins with 0", "built-in length property", "copy data from one array"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
     title: "Primitive Data Types (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["set to a reasonable default", "zero or null"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A fixed set of readings needs positional access
 
 You are reviewing a sensor-logging utility written by a teammate. The code collects five daily temperature readings in an `int[]`, prints the last reading using `temps[temps.length]`, and copies the first three readings into a backup array by assigning `int[] backup = temps;`. During testing, the last-element line crashes with `ArrayIndexOutOfBoundsException`, and editing `backup[0]` unexpectedly overwrites `temps[0]`. Both mistakes come from misunderstanding how Java allocates, indexes, and copies one-dimensional arrays.
 
-## What you need to know
+## Array creation, element defaults, and length
 
 ### Declaring and creating an array
 
@@ -104,7 +104,7 @@ To create an independent copy of some or all elements, Java provides two standar
 
 The `java.util.Arrays` class also includes `sort` (ascending order), `binarySearch`, `equals`, and `fill` for common one-dimensional array tasks.
 
-## How it works in practice
+## Trace a positional update on a fixed-size array
 
 This program demonstrates array declaration, default element values, index assignment, `length`, `System.arraycopy`, `Arrays.copyOfRange`, and enhanced `for` traversal.
 
@@ -163,7 +163,27 @@ copyOfRange(1, 3): [91, 76]
 
 Notice the difference between `arraycopy(scores, 1, copyManual, 0, 3)` and `Arrays.copyOfRange(scores, 1, 3)`: the `arraycopy` call takes a count of `3` elements (indices `1`, `2`, `3`), whereas `copyOfRange` takes an exclusive ending index `3` (so it copies only indices `1` and `2`).
 
-## Common pitfalls
+## Check array size and the last valid position
+
+Oracle's [Arrays tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html) shows an int array, zero-based indexing, and the length field. The report fixture uses three values and replaces one while preserving the number of array positions.
+
+```java
+final class ArrayProbe {
+    public static void main(String[] args) {
+        int[] readings = {5, 6, 9};
+        readings[1] = 8;
+        if (readings.length != 3 || readings[0] != 5
+                || readings[readings.length - 1] != 9) {
+            throw new AssertionError("array");
+        }
+        System.out.println(readings[1]);
+    }
+}
+```
+
+Saving a value into position one changes the second element and leaves the other positions and length alone. The fixture prints eight. A loop reading positions while index is below length visits the last valid index and stops. A test of only a middle position would miss an accidental upper-bound comparison that also attempts the length index. For a method that receives an array from elsewhere, handle empty input before deriving a last-element position.
+
+## Guard bounds and distinguish the length field
 
 - **Using `arr.length()` with parentheses.** For arrays, `length` is a field, not a method (`String` uses `length()`, `ArrayList` uses `size()`). Writing `arr.length()` fails to compile.
 - **Off-by-one access at `arr[arr.length]`.** Indices start at `0`, so the final element is at `arr.length-1`. Accessing `arr[arr.length]` throws `ArrayIndexOutOfBoundsException`.
@@ -171,7 +191,7 @@ Notice the difference between `arraycopy(scores, 1, copyManual, 0, 3)` and `Arra
 - **Confusing reference assignment with copying.** `int[] b = a;` creates two references to one array, not two separate arrays.
 - **Mixing up `arraycopy` count with `copyOfRange` end index.** `arraycopy` takes how many elements to copy; `copyOfRange` takes an exclusive upper index.
 
-## Exam focus
+## Read array declarations and indices for the exam
 
 - Recognize valid and invalid array declarations, creations (`new type[n]`), and brace initializers (`{...}`).
 - State the default element values for arrays of primitives and object references.
@@ -179,7 +199,7 @@ Notice the difference between `arraycopy(scores, 1, copyManual, 0, 3)` and `Arra
 - Distinguish `arr.length` (array field) from `String.length()` and `ArrayList.size()`.
 - Predict the result of `System.arraycopy` and `Arrays.copyOfRange` calls, plus reference aliasing when two variables point to the same array.
 
-## Summary
+## Test first, last, and unavailable positions
 
 - An array holds a fixed number of elements of a single type, with its length established at creation.
 - Valid array indices run from `0` through `arr.length-1`; out-of-range indices throw `ArrayIndexOutOfBoundsException`.

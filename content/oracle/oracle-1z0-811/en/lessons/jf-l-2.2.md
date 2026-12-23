@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/object.html
     title: "What Is an Object? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["state and behavior", "stores its state in fields", "known as data encapsulation"]
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/class.html
     title: "What Is a Class? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["A class is the blueprint", "does not contain a main method"]
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/inheritance.html
     title: "What Is Inheritance? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["inherit commonly used state and behavior", "one direct superclass", "use the extends keyword"]
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/interface.html
     title: "What Is an Interface? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["a group of related methods", "use the implements keyword", "enforced at build time"]
   - url: https://docs.oracle.com/javase/tutorial/java/concepts/package.html
     title: "What Is a Package? (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["A package is a namespace", "provides an enormous class library"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A teammate confuses objects with their shared type
 
 Priya takes over a small reporting tool from a developer who has left. The tool has one class with forty fields and no structure at all: bike data, invoice data and user data live side by side. Her reviewer asks her to split it, and she replies that she does not know where to start because everything is one object. That is the symptom of a design that never used the object-oriented ideas the language is built on. The fix is not a bigger refactor. It is naming the state, grouping it into a class, letting related classes share code through inheritance, writing the contract an outside user depends on as an interface, and putting the result into packages. This lesson defines those five words precisely, because the rest of the course is built on them.
 
-## What you need to know
+## Classes, inheritance, and declared interfaces
 
 ### An object has state and behavior
 
@@ -109,7 +109,7 @@ The Java platform provides an enormous class library, that is, a set of packages
 | Interface | A group of related methods, a contract enforced at build time by the compiler | `class RoadBike implements Rideable` |
 | Package | A namespace that organizes a set of related classes and interfaces | The packages of the API, such as the ones holding `String` and `File` |
 
-## How it works in practice
+## Create related objects and inspect shared behavior
 
 Priya splits her reporting tool. The bike part becomes a `Bicycle` class with state and methods, a `Rideable` interface that promises a description, and a `MountainBike` subclass that inherits the state and adds one field of its own. The `Main` class holds the entry point and creates the objects, exactly as the tutorial says a blueprint should not.
 
@@ -186,7 +186,42 @@ Every idea in the lesson shows up in that output. The two objects `city` and `tr
 
 Priya's reviewer approves the split and asks one more thing: put the classes into packages so that the invoice part of the tool cannot collide with the bike part. That is the next step, and the package lesson in this course covers the syntax.
 
-## Common pitfalls
+## Compare one interface with two independent objects
+
+Oracle's [class tutorial](https://docs.oracle.com/javase/tutorial/java/concepts/class.html) builds two bicycle objects from one class and calls the same methods on both. Its [interface tutorial](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html) describes an interface as a contract. This fixture uses two counters with independent state.
+
+```java
+interface Counted {
+    int count();
+}
+
+final class Inventory implements Counted {
+    private final int units;
+
+    Inventory(int units) {
+        this.units = units;
+    }
+
+    public int count() {
+        return units;
+    }
+}
+
+final class ObjectProbe {
+    public static void main(String[] args) {
+        Counted east = new Inventory(3);
+        Counted west = new Inventory(7);
+        if (east == west || east.count() != 3 || west.count() != 7) {
+            throw new AssertionError("independent state");
+        }
+        System.out.println(east.count() + west.count());
+    }
+}
+```
+
+The variables have an interface type. Each new expression constructs its own object with a different value. The caller accesses only the declared interface operation and prints the combined count of ten. A reviewer can now check both the common behavior and the separate object state. Sharing one type is distinct from sharing one instance. A future Inventory implementation can change the internal storage while keeping the count contract for these callers.
+
+## Preserve the distinction between state and behavior
 
 - **Putting everything in one class.** If a class holds state that never travels together, you have no objects, only a bag of fields. Split by state and behavior, not by file size.
 - **Letting outside code touch the fields directly.** Interaction should go through methods. That is what data encapsulation means, and it is what lets a method reject an invalid value.
@@ -195,7 +230,7 @@ Priya's reviewer approves the split and asks one more thing: put the classes int
 - **Copying superclass code into a subclass.** Inheritance gives you the fields and methods already. Duplicating them hides the design and creates two things to maintain.
 - **Claiming an interface without implementing it.** The contract is enforced at build time by the compiler, so a missing method stops the build, and the implemented methods must be public.
 
-## Exam focus
+## Identify object relationships for the exam
 
 - Describe an object in terms of state and behavior, and say where each is stored.
 - Name data encapsulation and explain what hiding internal state buys you.
@@ -204,7 +239,7 @@ Priya's reviewer approves the split and asks one more thing: put the classes int
 - Explain what the compiler enforces when a class implements an interface.
 - Define a package and say why the API is organized into packages.
 
-## Summary
+## Check the contract through the caller's type
 
 - Real-world and software objects alike have state and behavior; an object stores state in fields and exposes behavior through methods.
 - Data encapsulation means hiding internal state and requiring all interaction to go through methods.

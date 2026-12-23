@@ -1,13 +1,14 @@
 # Oracle University, exam 1Z0-811. Facts read on 2026-12-05 from the Oracle MyLearn exam page (exam topics expanded) and dev.java/learn/java-cert-overview.
 exams:
   - id: oracle-1z0-811
+    archetype: dev-code
     vendor: Oracle
     name: "Java Foundations"
     code: 1Z0-811
     version: "not stated on the page (dev.java notes it uses Java 8)"
     target_for_content: true
     exam_languages: [en]
-    language_notes: "to confirm: the MyLearn exam page does not list exam languages."
+    language_notes: "English is the current course language. Oracle's Foundations subscription sheet lists Chinese versions, and its certification catalog lists a CHS option for Taiwan. Confirm availability for your location in MyLearn."
     question_count: "60"
     question_types: [multiple choice]
     duration_minutes: 120
@@ -21,6 +22,8 @@ exams:
     sources:
       - https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389
       - https://dev.java/learn/java-cert-overview/
+      - https://www.oracle.com/a/ocom/docs/ou-examsubscription-foundations-datasheet-121824.pdf
+      - https://www.oracle.com/a/ocom/docs/ou-certification-catalog.pdf
     notes: "Proctored online. Credential: Oracle Certified Foundations Associate, Java. Topic weights not stated by the vendor."
     domains:
       - id: j8f-1

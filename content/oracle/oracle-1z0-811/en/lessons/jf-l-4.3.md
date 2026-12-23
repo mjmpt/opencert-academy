@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/data/strings.html
     title: "Strings (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["strings are objects", "series of characters in your code", "The String class is immutable", "create and return a new string", "Strings are more commonly concatenated", "literal strings to span lines"]
   - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
     title: "Class String (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["class represents character strings", "Strings are constant", "String objects are immutable", "String concatenation is implemented", "to the end of this string"]
   - url: https://docs.oracle.com/javase/tutorial/java/data/converting.html
     title: "Converting Between Numbers and Strings (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["converts a string to an object", "The valueOf class method", "primitive type to a string"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A label variable is confused with its object identity
 
 Ken, a junior developer, writes a small label builder for a report. He has `String label = "total";` and on the next line he calls `label.toUpperCase();`, then prints `label`. The output is `total`, not `TOTAL`, and he files a question asking whether the method is broken or whether his build is stale.
 
 The reviewer replies with one sentence: the method never changed the string, it returned a new one. That sentence is the whole lesson, because it decides how you write every line that touches text, and the same idea shows up again when you build a report line from numbers.
 
-## What you need to know
+## String references, literals, and immutability
 
 ### Strings are objects
 
@@ -67,7 +67,7 @@ To go from a number to a string, concatenate it with an empty string, as in `Str
 | A number as text | `String.valueOf(4)` | the `String` `"4"` |
 | Text as a number | `Float.parseFloat("2.5")` | the primitive `float` 2.5 |
 
-## How it works in practice
+## Create and merge text while preserving the original
 
 Ken fixes his label builder, and the program below shows the four moves he needed: create a string, build a new one with `+`, print a number through `+`, and turn text back into a number.
 
@@ -119,7 +119,27 @@ tickets 4
 
 The third and fourth lines are the point of the lesson. `first` still prints `ab` after `joined` was built from it, because `+` created a new string instead of changing the old one. The line `tickets 4` shows the `+` operator calling `toString()` on the `int` for you. The last three lines show both directions of conversion: `String.valueOf(tickets)` and `Double.toString(3.5)` produce text, and `Float.parseFloat("2.5")` produces a `float` that the program prints as 2.5.
 
-## Common pitfalls
+## Keep an original String when constructing a labeled copy
+
+Oracle's [Strings tutorial](https://docs.oracle.com/javase/tutorial/java/data/strings.html) describes creating strings from literals and discusses concatenation and immutability. In the adapted report only the constructed display label includes a prefix.
+
+```java
+final class StringProbe {
+    public static void main(String[] args) {
+        String location = "east";
+        String original = location;
+        location = "rack:" + location;
+        if (!"east".equals(original) || !"rack:east".equals(location)) {
+            throw new AssertionError("string values");
+        }
+        System.out.println(original + " " + location);
+    }
+}
+```
+
+The assignment to original initially shares a reference, but concatenation constructs the value assigned back to location. Nothing mutates the original String. The output confirms both values: `east rack:east`. If a variable may contain null, invoking a method through it would fail. Compare against a nonnull expected value in this simple type-specific case, or establish a null policy for more general comparisons. Interning can make two literal references point to one String, so don't use identity as the report's value comparison.
+
+## Handle null and compare values deliberately
 
 - **Calling a method and ignoring the result.** `label.toUpperCase()` returns a new string; if you do not keep it, the old string is unchanged and your code looks broken.
 - **Writing `new String("Hello")` when a literal will do.** The literal form is shorter, and the class documentation says all string literals are instances of the class.
@@ -128,7 +148,7 @@ The third and fourth lines are the point of the lesson. `first` still prints `ab
 - **Mixing up the two directions.** `String.valueOf` and the wrapper `toString` methods go from a number to text, while the `parse` methods and the wrapper `valueOf` methods go from text to a number.
 - **Forgetting that the result must be stored.** Every method that looks like a change returns a new string, so the useful line is always `label = label.toUpperCase();`.
 
-## Exam focus
+## Trace String initialization for the exam
 
 - Know that strings are objects and the two ways to create one, a literal and `new String(char[])`.
 - Know that the `String` class is immutable and that its methods return new strings.
@@ -136,7 +156,7 @@ The third and fourth lines are the point of the lesson. `first` still prints `ab
 - Know `String.valueOf` and `toString()` for number to string, and the `parse` methods for string to number.
 - Know that a literal string cannot span lines in a source file.
 
-## Summary
+## Check assigned values and reference identity separately
 
 - A string is a series of characters enclosed in double quotes, and strings are objects of the `String` class.
 - Two common ways to create one: a literal and `new String(char[])`.

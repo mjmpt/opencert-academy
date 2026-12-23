@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html
     title: "The if-then and if-then-else Statements (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["most basic of all", "secondary path of execution"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html
     title: "The switch Statement (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["possible execution paths", "statements in switch blocks fall through", "default section handles all values"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A dispatch code triggers the next case by accident
 
 A logistics dispatcher routes packages based on score tiers, quarter numbers, letter grades, zone names, and priority levels. A ticket comes back from QA with two bugs. First, when a package receives grade `'B'`, the `switch` block prints `"Pass"` and then unexpectedly prints `"Eligible"` and `"Retake"` because the developer forgot `break` statements. Second, when an order arrives with `zone = null`, `switch (zone.toLowerCase())` throws a `NullPointerException`. The lead asks for a cleanup showing when to choose `if-else` chains versus `switch`, how fall-through works, and how to handle `String` and `enum` switches safely.
 
-## What you need to know
+## Case labels, fall-through, and if-else branches
 
 ### The if-then, if-then-else, and else if chain
 
@@ -83,7 +83,7 @@ Always check whether a `String` or `enum` reference passed to `switch` could be 
 | Null behavior | Can test `x == null` safely inside the condition | Switching on `null` `String`, `enum`, or wrapper throws `NullPointerException` |
 | Fallback branch | Trailing `else` | `default:` label |
 
-## How it works in practice
+## Return one result for each defined state
 
 The developer fixes the dispatcher in `Main.java`. An `else if` chain maps a numeric score to a grade, an `int` switch maps a quarter number with `break` and `default`, a `char` switch demonstrates intentional fall-through from `'B'` to `'C'`, a `String` switch guards against `null` and normalizes case, and an `enum` switch routes the priority queue.
 
@@ -189,7 +189,62 @@ Queue: immediate
 
 When `grade` is `'B'`, execution matches `case 'B':`, prints `"Pass "`, falls through into `case 'C':`, prints `"Eligible"`, and stops at `break;`, leaving `default:` untouched. Checking `if (zone == null)` before `switch (zone.toLowerCase())` returns `"Missing zone"` instead of crashing.
 
-## Common pitfalls
+## Use break to preserve the chosen switch result
+
+Oracle's [switch tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html) demonstrates selecting a case, ending it with break, and providing a default. The adaptation classifies a sample queue status.
+
+```java
+final class SwitchProbe {
+    private static String route(int code) {
+        String result;
+        switch (code) {
+            case 1:
+                result = "assign";
+                break;
+            case 2:
+                result = "hold";
+                break;
+            default:
+                result = "review";
+                break;
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        if (!"assign".equals(route(1))
+                || !"hold".equals(route(2))
+                || !"review".equals(route(9))) {
+            throw new AssertionError("routing");
+        }
+        System.out.println(route(1));
+    }
+}
+```
+
+Removing the first break allows the result for one to be overwritten by the case-two assignment. A test with code two alone would still pass and therefore miss the defect. Keep one fixture for each declared case and one for the unknown value. The position of default in the lesson example improves readability. Its selection depends on the absence of a matching case rather than on its line position. The optional browser exercise tests source placement only, while this native example verifies what each branch returns.
+
+```oca-lab
+{
+  "id": "jf-l-8-1-switch-code",
+  "type": "code",
+  "lang": "java",
+  "file": "SwitchProbe.java",
+  "title": "Prevent an accidental fall-through",
+  "prompt": "Put break; after the first assignment so execution does not enter case 2 from case 1. This exercise checks the source pattern.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "starter": "switch (code) {\n    case 1:\n        result = \"assign\";\n    case 2:\n        result = \"hold\";\n        break;\n    default:\n        result = \"review\";\n        break;\n}",
+  "hint": "Insert break; between result = \"assign\"; and case 2:.",
+  "tests": [
+    {
+      "name": "Case 1 exits before case 2",
+      "mustMatch": "case\\s+1\\s*:\\s*result\\s*=\\s*\\\"assign\\\"\\s*;\\s*break\\s*;\\s*case\\s+2\\s*:"
+    }
+  ]
+}
+```
+
+## Ensure a case exits or deliberately shares code
 
 - **Forgetting `break` in a `switch` case.** Without `break` (or `return`), control falls right into the next `case` or `default` block and executes its statements too.
 - **Omitting braces on multi-line `if` or `else` branches.** Only the first statement after an unbraced `if` belongs to the branch; any second statement always executes regardless of the condition.
@@ -197,14 +252,14 @@ When `grade` is `'B'`, execution matches `case 'B':`, prints `"Pass "`, falls th
 - **Switching on a `null` `String`, wrapper, or `enum`.** Passing `null` into `switch (value)` compiles cleanly and throws `NullPointerException` at runtime.
 - **Ordering `else if` branches from smallest to largest when using `>=`.** Checking `if (score >= 60)` before `else if (score >= 90)` traps `95` in the `60` branch and never reaches `90`.
 
-## Exam focus
+## Predict switch and if outcomes for the exam
 
 - Trace `switch` statements with missing `break` statements, stacked `case` labels, and `default` positioned in the middle or at the end.
 - Identify which variable types compile in a `switch` (`byte`, `short`, `char`, `int`, their wrappers, `String`, and `enum`) versus which fail (`long`, `float`, `double`, `boolean`).
 - Predict output when an `if` or `else` omits curly braces `{}` and indents a second line underneath.
 - Verify that `else if` chains stop at the first `true` branch and spot `NullPointerException` when a `switch` selector is `null`.
 
-## Summary
+## Test each case and its default branch
 
 - `if-then` runs code only when a `boolean` condition is `true`, `if-then-else` adds an alternate path for `false`, and `else if` chains select the first matching condition from top to bottom.
 - Use `if-else` for ranges and boolean conditions, and `switch` when branching on a single discrete `int`, `char`, `byte`, `short`, `String`, `enum`, or supported wrapper value.

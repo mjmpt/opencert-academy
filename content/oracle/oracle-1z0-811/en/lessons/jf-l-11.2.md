@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
     title: "ArrayList (Java Platform SE 8) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["implementation of the List interface", "capacity grows automatically"]
   - url: https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html
     title: "The List Interface (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["may contain duplicate elements", "numerical position in the list"]
   - url: https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html
     title: "The Collection Interface (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["three ways to traverse collections", "only safe way to modify"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A growing report needs to distinguish indices from values
 
 You are migrating a fixed-size `String[10]` checklist in a deployment tool because teams now add and remove steps dynamically at runtime. A junior developer tries `ArrayList<int>` and gets a compile error, then switches to `ArrayList<Integer>` and removes items inside an enhanced `for` loop, which throws `ConcurrentModificationException`. Choosing `ArrayList` with the right wrapper type, methods, and traversal pattern solves both errors cleanly.
 
-## What you need to know
+## ArrayList size, methods, and element operations
 
 ### Creating an ArrayList with generics and wrapper types
 
@@ -102,7 +102,7 @@ Both store ordered elements by zero-based index, yet their rules differ in ways 
 
 Choose a plain array when the count is fixed and memory or primitive performance matters. Choose `ArrayList` when items are added or removed dynamically or when `List` methods make the code clearer.
 
-## How it works in practice
+## Add, remove, and traverse a known record list
 
 This program builds a deployment task list, exercises `add`, `get`, `set`, `contains`, `size`, and both forms of `remove`, filters safely with an `Iterator`, and demonstrates `remove(int)` versus `remove(Integer)` on a list of integers.
 
@@ -167,7 +167,94 @@ Remaining codes: [10]
 
 On `codes`, `codes.remove(1)` removes element `20` (at index `1`), and `codes.remove(Integer.valueOf(30))` removes the `Integer` object `30`, leaving `[10]`.
 
-## Common pitfalls
+## Compare removing an element by index and by value
+
+The Java 8 [ArrayList API](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html) documents two remove methods, one taking an index and another taking an object. The fixture uses integers so the two calls are easy to confuse but visibly different.
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+
+final class ListProbe {
+    public static void main(String[] args) {
+        ArrayList<Integer> ids = new ArrayList<>(Arrays.asList(7, 1, 8));
+        Integer removed = ids.remove(0);
+        boolean removedByValue = ids.remove(Integer.valueOf(8));
+        int sum = 0;
+        for (int id : ids) {
+            sum += id;
+        }
+        if (removed != 7 || !removedByValue || ids.size() != 1 || sum != 1) {
+            throw new AssertionError("list removal");
+        }
+        System.out.println(sum);
+    }
+}
+```
+
+The first call interprets zero as a position and returns seven. The second explicitly supplies an Integer object, so it removes the matching value and reports success. The result contains just one. Removing changes the list size and subsequent positions. A long-running iteration should not modify the list through an unrelated structural call. Use a documented iteration-safe operation or collect the changes for a separate phase. Test both overloads with a position that differs from the stored value.
+
+```oca-walkthrough
+{
+  "id": "jf-l-11-2-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Distinguish two ArrayList removal overloads",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Call the index overload"
+    },
+    {
+      "id": "step1",
+      "label": "Call the object overload"
+    },
+    {
+      "id": "step2",
+      "label": "Verify the resulting collection"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Call the index overload",
+      "note": "The primitive int zero selects the first position and returns seven.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Call the object overload",
+      "note": "Integer.valueOf(8) selects removal of the matching stored object.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Verify the resulting collection",
+      "note": "The list retains only one and the enhanced loop observes that value.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Choose the intended removal overload
 
 - **Using primitive types in generics.** `ArrayList<int>` fails to compile; always use a wrapper class such as `ArrayList<Integer>`.
 - **Confusing `remove(int)` with `remove(Object)` on `ArrayList<Integer>`.** Passing a plain `int` like `remove(2)` deletes the element at index `2`, not the value `2`.
@@ -175,7 +262,7 @@ On `codes`, `codes.remove(1)` removes element `20` (at index `1`), and `codes.re
 - **Writing `list.length` or `list.size` without parentheses.** `ArrayList` uses the `size()` method, while arrays use the `length` field.
 - **Using `add(index, element)` beyond `size()`.** Inserting at index `size()` appends to the end and is valid, while any index greater than `size()` throws `IndexOutOfBoundsException`.
 
-## Exam focus
+## Trace ArrayList methods and iteration for the exam
 
 - Write imports and declarations for `ArrayList<E>` using wrapper types and the diamond operator `<>`.
 - Trace list contents and return values after `add`, `add(index, element)`, `get`, `set`, `remove(index)`, `remove(Object)`, `size`, and `contains`.
@@ -183,7 +270,7 @@ On `codes`, `codes.remove(1)` removes element `20` (at index `1`), and `codes.re
 - Identify safe vs unsafe removal during traversal with `for`, enhanced `for`, and `Iterator`.
 - Compare arrays and `ArrayList` across sizing, primitive support, syntax, and `length` vs `size()`.
 
-## Summary
+## Verify list shape after each modification
 
 - `ArrayList<E>` is a resizable, ordered `List` implementation in `java.util` that stores object references and allows duplicates and `null`.
 - Primitives must be stored using wrapper types such as `Integer`, `Double`, or `Boolean`.

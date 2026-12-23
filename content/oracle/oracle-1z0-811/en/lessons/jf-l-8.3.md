@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html
     title: "Equality, Relational, and Conditional Operators (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["equality and relational operators", "two primitive values are equal"]
   - url: https://docs.oracle.com/javase/tutorial/java/data/comparestrings.html
     title: "Comparing Strings and Portions of Strings (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Compares two strings lexicographically", "ignoring differences in case"]
   - url: https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
     title: "String (Java Platform SE 8) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["same sequence of characters", "string from the pool"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A label comparison changes when data comes from a new object
 
 You are reviewing a pull request for an authentication helper written by a junior developer. Two bugs show up in the ticket queue within an hour of deployment. First, users who type `"admin"` into the sign-in form are rejected even though the expected role string is `"admin"`, because the input came from a newly built `String` object and the code checked `role == "admin"`. Second, a sorting helper that orders customer codes alphabetically prints wrong results whenever codes differ in capitalization. The developer assumed `==` checks text equality everywhere and expected `compareTo` to return only `-1`, `0`, or `1`. Knowing how Java compares primitive values, object references, and `String` characters solves both defects cleanly.
 
-## What you need to know
+## Primitive equality, reference identity, and String ordering
 
 ### How == compares primitives versus object references
 
@@ -97,7 +97,7 @@ If there is no index where the characters differ (one string is a prefix of the 
 | `equalsIgnoreCase(String)` | Characters ignoring case | `boolean` | No | Yes |
 | `compareTo(String)` | Unicode lexicographic order | `int` (`< 0`, `0`, `> 0`) | Yes | Yes |
 
-## How it works in practice
+## Compare equal Strings with distinct identities
 
 The team updates the authentication and sorting utilities into a small verification program. Notice how primitives, pooled literals, `new String` instances, case-insensitive role names, and `compareTo` signs all behave in one run.
 
@@ -155,7 +155,28 @@ equalsIgnoreCase "admin": true
 
 The output confirms the root cause of both tickets. Both `lit1` and `lit2` refer to the same interned literal, so `lit1 == lit2` is `true`, whereas `obj1` and `obj2` are distinct heap objects so `==` returns `false` while `equals` returns `true`. The `compareTo` calls return exact character or length differences (`-32` for `'A'` versus `'a'`, and `-4` for `"cat"` versus `"catalog"`), proving why callers must test the sign of the returned `int` rather than comparing to `-1` or `1`.
 
-## Common pitfalls
+## Test String content independently of object identity
+
+The [Java 8 String API](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#equals-java.lang.Object-) defines equality by character sequence. Its [compareTo reference](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#compareTo-java.lang.String-) defines lexicographic order, and the [Java 8 equality operators specification](https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.21.3) describes reference equality. The fixture constructs a separate object on purpose to make the distinction observable.
+
+```java
+final class CompareProbe {
+    public static void main(String[] args) {
+        String stored = "east";
+        String parsed = new String("east");
+        String later = "west";
+        if (stored == parsed || !stored.equals(parsed)
+                || stored.compareTo(parsed) != 0 || stored.compareTo(later) >= 0) {
+            throw new AssertionError("comparison");
+        }
+        System.out.println(stored.equals(parsed));
+    }
+}
+```
+
+The printed value is true. The two references denote distinct objects with the same text. Comparing content with equals answers the lookup question. Checking the sign of compareTo answers the sorting question. Test negative, zero, and positive comparison outcomes if a report relies on ordering. A client normally has no need to construct a new String merely to compare text. The separate object in this fixture is a control for reference identity.
+
+## Choose equals or compareTo according to the test
 
 - **Using == to compare String content.** Comparing two `String` objects with `==` tests reference identity, not text. It can appear to work on string literals during quick tests and then fail in production on strings built with `new String` or read from input.
 - **Confusing = with == in conditions.** A single `=` is assignment. Writing `if (flag = true)` assigns `true` to a `boolean` variable instead of comparing, and on `int` variables it fails to compile.
@@ -163,7 +184,7 @@ The output confirms the root cause of both tickets. Both `lit1` and `lit2` refer
 - **Testing compareTo for exact -1 or 1.** `compareTo` returns any negative or positive `int`, such as `-32` or `-4`. Always compare the result against `0` (`< 0`, `== 0`, `> 0`).
 - **Forgetting that uppercase precedes lowercase in Unicode.** Because `'Z'` (90) is less than `'a'` (97), `"Zebra".compareTo("apple")` returns a negative value. Use `compareToIgnoreCase` when uppercase and lowercase letters should sort together.
 
-## Exam focus
+## Read comparison outcomes for the exam
 
 - Predict the `boolean` result when comparing primitive variables (including `char` and numeric types) with `==`.
 - Distinguish between two string literals (`==` is `true` due to interning) and `new String(...)` objects (`==` is `false`, `equals` is `true`).
@@ -171,7 +192,7 @@ The output confirms the root cause of both tickets. Both `lit1` and `lit2` refer
 - Identify the sign and meaning of `compareTo` return values: negative when the receiver comes first, `0` when equal, positive when the receiver comes second.
 - Compute small `compareTo` examples such as `"A".compareTo("a")` or prefix strings of different lengths.
 
-## Summary
+## Verify equality and order with separate fixtures
 
 - On primitive types, `==` and `!=` compare values directly.
 - On reference types such as `String`, `==` compares object references (whether both variables point to the same object).

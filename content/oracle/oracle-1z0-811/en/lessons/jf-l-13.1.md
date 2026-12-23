@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
     title: "Defining Methods (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["six components", "comprise the method signature"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html
     title: "Passing Information to a Method or a Constructor (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["passed into methods by value", "Reference data type parameters"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html
     title: "Returning a Value from a Method (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["method declared void", "must contain a return statement", "declared return type"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A helper should update one object without replacing the caller reference
 
 Liam opens a bug ticket on a building automation project. Two things went wrong in a `Thermostat` controller class. First, a junior developer wrote a helper method `raiseTemp(int temp)` to add 5 degrees to a local reading, passed an `int` variable to it, and wondered why the caller's variable never changed. Second, another method allowed external code to set `targetTemp` to `99` degrees because the field was modified without checks. Lesson 12.1 introduced `private` fields and the dot operator. This lesson shows how to write clean Java methods, how arguments actually enter a method by value, how `return` sends values back, and how accessor and mutator methods protect object state with validation.
 
-## What you need to know
+## Method declarations, calls, and pass-by-value
 
 ### The six parts of a method declaration
 
@@ -93,7 +93,7 @@ In object-oriented Java classes, fields are normally marked `private` so externa
 
 Constructors often call the class's own setters as well so validation lives in one place rather than being duplicated in both the constructor and the mutator.
 
-## How it works in practice
+## Trace a mutator and a reassigned parameter
 
 Liam rewrites `Thermostat` with `private` fields, accessor methods (`getRoom`, `getTargetTemp`, `isEcoMode`), and a validating mutator (`setTargetTemp`) that rejects temperatures outside `10` to `30`. The `Main` class also runs both a primitive pass-by-value test and a reference pass-by-value test so the junior developer can see the difference in real output.
 
@@ -181,7 +181,48 @@ After nudgeAndReassign: Lobby: target=25C, eco=true
 
 Three behaviors stand out in the output. First, `lobby.setTargetTemp(45)` prints the rejection notice and hits `return;`, leaving `Lobby` safely at `22C`. Second, `tryRaisePrimitive` changes `temp` to `23` locally, yet `localReading` in `main` remains `18`. Third, `nudgeAndReassign` raises `Lobby` from `22C` to `25C` through the copied reference before reassigning its local `unit` parameter to `"Spare"`, and `main`'s `lobby` variable still points to the `"Lobby"` object at `25C`.
 
-## Common pitfalls
+## Distinguish reassigning a parameter from mutating its object
+
+Oracle's [Passing Information to a Method tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html) shows Java's pass-by-value behavior for primitives and object references. The example verifies reference reassignment and a supported object mutation independently.
+
+```java
+final class WorkLabel {
+    private String label;
+
+    WorkLabel(String label) {
+        this.label = label;
+    }
+
+    String getLabel() {
+        return label;
+    }
+
+    void setLabel(String next) {
+        label = next;
+    }
+}
+
+final class ArgumentProbe {
+    private static WorkLabel replacement(WorkLabel value) {
+        value = new WorkLabel("other");
+        return value;
+    }
+
+    public static void main(String[] args) {
+        WorkLabel original = new WorkLabel("ready");
+        WorkLabel other = replacement(original);
+        original.setLabel("done");
+        if (!"done".equals(original.getLabel()) || !"other".equals(other.getLabel())) {
+            throw new AssertionError("references");
+        }
+        System.out.println(original.getLabel() + " " + other.getLabel());
+    }
+}
+```
+
+The method receives a copy of the object reference. Reassigning its parameter binds that local name to a new object and does not replace the original caller variable. Returning the new reference makes it available under other. Mutating the original object through its setter changes what a getter sees on that object. The program prints `done other`. A test of just the returned reference would miss changes to the caller's original object, so verify both values.
+
+## Distinguish object mutation from reference reassignment
 
 - **Expecting a method to modify a caller's primitive variable.** Passing `int x` copies the number; reassigning the parameter inside the method has no effect after the method returns. Return the new value and assign it in the caller if you need to update a primitive.
 - **Expecting reassigning an object parameter to replace the caller's object.** Writing `unit = new Thermostat(...);` inside a method changes only the local parameter reference, not the caller's variable.
@@ -189,7 +230,7 @@ Three behaviors stand out in the output. First, `lobby.setTargetTemp(45)` prints
 - **Missing a `return` on one branch of a non-void method.** Every execution path in a method with a return type other than `void` must end in a `return` statement (or throw an exception), otherwise the compiler rejects it.
 - **Forgetting validation in setters or constructors.** Writing `public void setTargetTemp(int t)` without range checks lets callers store invalid data, defeating the purpose of making fields `private`.
 
-## Exam focus
+## Read parameter and return types for the exam
 
 - List the components of a method declaration in order and recognize that only the name and parameter types form the method signature.
 - Distinguish parameters (variables in the declaration) from arguments (values passed at the call site).
@@ -197,7 +238,7 @@ Three behaviors stand out in the output. First, `lobby.setTargetTemp(45)` prints
 - Verify that non-void methods always return a compatible type and that `void` methods may use a bare `return;` to exit early.
 - Write and recognize standard accessor (`getX`, `isFlag`) and mutator (`setX`) methods on `private` fields, including validation checks.
 
-## Summary
+## Check caller state after a method returns
 
 - A method declaration has modifiers, a return type, a name, a parameter list in `()`, an optional `throws` list, and a `{}` body.
 - Method signatures consist of the method name and parameter types, not the return type or modifiers.

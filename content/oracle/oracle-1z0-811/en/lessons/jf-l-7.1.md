@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/8/docs/api/java/util/Random.html
     title: "Random (Java Platform SE 8) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["generate a stream of", "identical sequences of numbers", "if bound is not positive"]
   - url: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html
     title: "Math (Java Platform SE 8) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["correctly rounded positive square root", "closest long to the argument"]
   - url: https://docs.oracle.com/javase/tutorial/java/data/beyondmath.html
     title: "Beyond Basic Arithmetic (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["methods in the Math class", "returns a pseudo-randomly selected number"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A sampling fixture needs repeatable values and a bounded range
 
 A QA engineer is testing a warehouse simulator that picks random storage bins and computes diagonal rack distances. The tests keep failing intermittently because each run uses `Math.random()`, making bug reproduction impossible. Meanwhile, a ceiling-height calculation calls `Math.floor(-4.2)` expecting `-4.0` and gets `-5.0`, and a roll generator calls `nextInt(6)` expecting values from `1` to `6` but occasionally sees `0`. To stabilize the test suite, the team switches the simulator to a seeded `java.util.Random` instance and reviews the exact contracts of `Math.abs`, `pow`, `sqrt`, `max`, `min`, `round`, `ceil`, and `floor`.
 
-## What you need to know
+## Random seeds, exclusive bounds, and Math rounding
 
 ### Generating numbers with java.util.Random and seeds
 
@@ -83,7 +83,7 @@ Pay special attention to how `ceil`, `floor`, and `round` behave on negative num
 
 `Math` also defines two `public static final double` constants: `Math.PI` and `Math.E`.
 
-## How it works in practice
+## Verify deterministic test generators and rounding directions
 
 The QA engineer updates the simulator test harness in `Main.java`. Two `Random` instances with the same `42L` seed verify deterministic rolls, a range check validates `Math.random()`, and the `Math` helpers compute magnitudes, powers, roots, bounds, and rounding.
 
@@ -147,7 +147,31 @@ Math.round(-2.5): -2
 
 Notice how `rngA` and `rngB` both roll `3` then `4` from seed `42L`, making tests completely repeatable. On `-4.2`, `Math.ceil` moves up toward zero to `-4.0`, while `Math.floor` moves down to `-5.0`.
 
-## Common pitfalls
+## Reproduce a seeded QA sequence without assuming its values
+
+The Java 8 [Random API](https://docs.oracle.com/javase/8/docs/api/java/util/Random.html#nextInt-int-) defines a zero-inclusive, upper-exclusive result for a positive bound. The class reference specifies the same sequence for two generators with the same seed and call sequence. The [Math floor and ceil API](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html) defines opposite rounding directions. The fixture checks both.
+
+```java
+import java.util.Random;
+
+final class RandomMathProbe {
+    public static void main(String[] args) {
+        Random first = new Random(14L);
+        Random repeat = new Random(14L);
+        for (int attempt = 0; attempt < 8; attempt++) {
+            int value = first.nextInt(6);
+            if (value < 0 || value >= 6 || value != repeat.nextInt(6)) {
+                throw new AssertionError("sample");
+            }
+        }
+        System.out.println((int) Math.floor(-2.2) + " " + (int) Math.ceil(-2.2));
+    }
+}
+```
+
+The fixture expects only values from zero through five. Matching seeds make the run reproducible, while the range assertion checks the bound rule separately. To display the faces one through six, add one to each result after generation. The printed rounding values are `-3 -2`. For negative numbers, floor moves toward smaller values, while ceil moves toward larger ones. This random fixture models repeatable QA data. It does not choose credentials or security-sensitive values.
+
+## Separate a test seed from application randomness
 
 - **Assuming `nextInt(bound)` can return `bound`.** `nextInt(10)` produces `0` through `9`, never `10`; passing `0` or a negative bound throws `IllegalArgumentException`.
 - **Casting `Math.random()` before multiplying.** Writing `(int) Math.random() * 6` casts `0.0..0.999` to `0` first and always evaluates to `0`; write `(int)(Math.random() * 6)`.
@@ -155,14 +179,14 @@ Notice how `rngA` and `rngB` both roll `3` then `4` from seed `42L`, making test
 - **Confusing `Math.ceil` and `Math.floor` on negative inputs.** `floor` moves toward negative infinity (`Math.floor(-4.2)` is `-5.0`), whereas `ceil` moves toward positive infinity (`Math.ceil(-4.2)` is `-4.0`).
 - **Forgetting to import `java.util.Random`.** Unlike `Math` in `java.lang`, `Random` is in `java.util` and does not compile without an `import` or fully qualified name.
 
-## Exam focus
+## Predict Random ranges and Math results for the exam
 
 - Determine the exact inclusive/exclusive range of `Random.nextInt(bound)`, `Random.nextDouble()`, and `Math.random()`, including shifted ranges like `nextInt(6) + 1`.
 - Know that two `Random` objects constructed with the same `long` seed generate identical sequences of values when called in the same order.
 - Identify the return types (`double` vs `long` vs `int`) and exact outputs of `Math.abs`, `pow`, `sqrt`, `max`, `min`, `round`, `ceil`, and `floor`, especially for negative numbers and `.5` ties.
 - Spot missing parentheses in `(int)(Math.random() * n)` and missing `import java.util.Random;`.
 
-## Summary
+## Check endpoints before trusting generated values
 
 - `java.util.Random` generates pseudorandom streams; passing a `long` seed to `new Random(seed)` makes the sequence reproducible.
 - `nextInt(bound)` returns an `int` in `[0, bound-1]` and throws `IllegalArgumentException` if `bound <= 0`; `nextDouble()` and `Math.random()` return a `double` in `[0.0, 1.0)`.

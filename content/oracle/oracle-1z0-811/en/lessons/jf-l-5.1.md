@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
     title: "Operators (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["special symbols that perform specific operations", "have equal precedence", "evaluated from left to right"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html
     title: "Assignment, Arithmetic, and Unary Operators (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["returns the remainder as its result", "create compound assignments", "evaluates to the incremented value", "evaluates to the original value", "require only one operand"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
     title: "Expressions, Statements, and Blocks (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["evaluates to a single value", "has a higher precedence than", "indicate with parentheses"]
 review:
   expert: { by: "", date: "" }
@@ -26,13 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
+## A batch report confuses truncation with the leftover count
 
 A code review of a billing class. Lena writes the total in a loop and uses `total = total + 1` in one place and `total++` in another. A colleague asks which form to keep, and her answer is that both do the same job as a statement but not the same job as an expression. The reviewer then finds two real bugs in the same file: an average computed with `/` on two `int` values, and a line that reads `x = x * 2;` where the team style asks for the compound form.
 
 The fixes are small. The reasons are precedence and promotion, and both of those come back in the lessons that follow.
 
-## What you need to know
+## Arithmetic, increment, and assignment forms
 
 ### The arithmetic operators
 
@@ -67,7 +67,7 @@ An expression is a construct that evaluates to a single value. When an expressio
 | `++x` | prefix increment | `x = 3; ++x` | 4, and x is 4 |
 | `x++` | postfix increment | `x = 3; x++` | 3, and x is 4 |
 
-## How it works in practice
+## Trace counting and remainder under a known capacity
 
 Lena rewrites the billing loop, and the program below walks through every operator in one run, so the team can compare the forms side by side.
 
@@ -137,7 +137,31 @@ grouped 20
 
 The first block is the plain form: `1 + 2` is 3, times 2 is 6, divided by 4 is 1 because both operands are ints and the fraction is dropped, plus 9 is 10, and `10 % 7` is 3. The second block repeats the same five operations with compound assignment and reaches the same values with one operator each. The third block is the one that matters: `i++` printed 3 and left `i` at 4, while `++i` evaluated to 5 and left `i` at 5. The last two lines show precedence: `2 + 3 * 4` is 14 because multiplication runs first, and `(2 + 3) * 4` is 20 because the parentheses change the order.
 
-## Common pitfalls
+## Verify the whole-row count and the remaining units
+
+Oracle's [Arithmetic and Unary Operators tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html) shows a chain of arithmetic assignments and illustrates the difference between preincrement and postincrement. Adapt those operations to a sample report that fits six records per block.
+
+```java
+final class ArithmeticProbe {
+    public static void main(String[] args) {
+        int records = 17;
+        int perBlock = 6;
+        int fullBlocks = records / perBlock;
+        int remaining = records % perBlock;
+        int nextId = 3;
+        int first = nextId++;
+        int second = ++nextId;
+        if (fullBlocks != 2 || remaining != 5 || first != 3 || second != 5) {
+            throw new AssertionError("arithmetic");
+        }
+        System.out.println(fullBlocks + " " + remaining + " " + nextId);
+    }
+}
+```
+
+The division yields two full blocks, and the remainder is five. The postincrement produces the old value three for first and stores four into nextId. The preincrement raises nextId to five before producing the value assigned to second. The output is `2 5 5`. Test an exact multiple such as 18 to check that the remainder reaches zero while the quotient increases. For a real allocator whose size is input, reject a zero block size before division. Invalid integers can still fit the storage type, so the caller's validation and Java's arithmetic rules belong in different tests.
+
+## Check operand types and compound assignment effects
 
 - **Assuming `i++` and `++i` are interchangeable.** As a statement both add one, but as an expression they produce different values, and that is where the bug hides.
 - **Dividing two ints.** `7 / 2` is 3; make one operand a floating point value if you need the fraction.
@@ -146,7 +170,7 @@ The first block is the plain form: `1 + 2` is 3, times 2 is 6, divided by 4 is 1
 - **Chaining assignments without thinking.** `a = b = 0;` works because assignment is evaluated right to left, but it hides two steps in one line.
 - **Using `+` for two different jobs.** `"total " + 1` prints `total 1` while `1 + 2` prints 3, so read the operand types before you read the symbol.
 
-## Exam focus
+## Solve arithmetic and increment traces for the exam
 
 - Know the five arithmetic operators and what `%` returns.
 - Know the difference between prefix and postfix increment and decrement.
@@ -154,7 +178,7 @@ The first block is the plain form: `1 + 2` is 3, times 2 is 6, divided by 4 is 1
 - Know that the multiplicative operators have a higher precedence than the additive operators.
 - Know that binary operators are evaluated from left to right and assignment operators from right to left.
 
-## Summary
+## Test neighboring capacities and the returned value
 
 - Operators are symbols that perform specific operations on operands, and the arithmetic ones are `+`, `-`, `*`, `/` and `%`.
 - `%` returns the remainder of a division as its result.

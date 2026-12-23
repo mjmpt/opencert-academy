@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html
     title: "The for Statement (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["iterate over a range", "enhanced for statement"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html
     title: "Arrays (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["length of an array", "accessed by its numerical index"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A report misses the last array item
 
 During a code review of a grading script, you notice two recurring issues. First, a junior developer wrote a `for` loop to inspect every element in an `int[]` array of quiz scores using `i <= scores.length`, which crashes on the last iteration with an `ArrayIndexOutOfBoundsException`. Second, another method uses an enhanced `for` loop to add five bonus points to every score, yet when the array prints afterward, none of the scores changed. Both mistakes come down to how Java loops track indices, bounds, and loop variables. Understanding the three expressions in a standard `for` header and the exact behavior of the enhanced `for` statement prevents both bugs.
 
-## What you need to know
+## Counted and enhanced for loop forms
 
 ### Parts of the standard for statement
 
@@ -102,7 +102,7 @@ When the termination expression is omitted, Java treats it as `true`. Infinite l
 | Direction and step size | Forward, backward, or custom step | Forward one element at a time only |
 | Off-by-one index risk | Possible if bounds use `<=` | None, handles bounds automatically |
 
-## How it works in practice
+## Trace index-based and value-based visits
 
 The program below shows a standard `for` loop stepping by 2, another standard `for` loop updating array elements by index, an enhanced `for` loop summing values (showing that assigning to the loop variable does not change the array), and a countdown loop.
 
@@ -160,7 +160,33 @@ T=1
 
 Notice how the output confirms every rule. The `i += 2` loop visits only indices `0` and `2`. The standard `for` loop updates `scores[i]` in place, raising every score by `5`. Inside the next enhanced `for` loop, `score = 0;` resets only the local `score` variable; printing the array afterward shows `75`, `87`, `96`, and `69` intact. Finally, the countdown loop uses `n--` in the increment position to count down cleanly from `3` to `1`.
 
-## Common pitfalls
+## Produce the same sum through both documented for forms
+
+Oracle's [for statement tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html) uses both a standard counted loop and an enhanced loop over an array. This adaptation verifies that both visit the same readings.
+
+```java
+final class ForProbe {
+    public static void main(String[] args) {
+        int[] readings = {2, 4, 8};
+        int indexed = 0;
+        for (int index = 0; index < readings.length; index++) {
+            indexed += readings[index];
+        }
+        int enhanced = 0;
+        for (int value : readings) {
+            enhanced += value;
+        }
+        if (indexed != 14 || enhanced != indexed) {
+            throw new AssertionError("loop total");
+        }
+        System.out.println(enhanced);
+    }
+}
+```
+
+The counted condition excludes the array length because the last valid index is one less than length. The enhanced loop receives successive values directly. Both produce fourteen. If the task needs the original slot number in a log message, the indexed form already supplies it. When only values are required, the enhanced form can avoid maintaining a separate counter. Test an empty array and a single-element array to catch a mistaken first or last visit.
+
+## Check loop bounds before reading positions
 
 - **Using <= instead of < with array.length.** Because array indices run from `0` to `array.length-1`, writing `i <= arr.length` accesses one slot past the end and throws an exception at runtime.
 - **Trying to modify array elements in an enhanced for loop.** Reassigning the enhanced `for` variable (`score = 0;`) changes only the temporary loop variable, not the element stored in the array.
@@ -168,7 +194,7 @@ Notice how the output confirms every rule. The `i += 2` loop visits only indices
 - **Writing a semicolon right after the for header.** Writing `for (int i = 0; i < 5; i++);` makes the loop body an empty statement, so the block below it executes only once after the loop finishes.
 - **Accidentally creating an infinite loop.** Updating the counter in the wrong direction (such as `i++` with `i >= 0`) or omitting the update causes the termination condition to remain `true`.
 
-## Exam focus
+## Predict for-loop traces for the exam
 
 - Trace the exact execution order of a `for` loop: initialization once, then termination check, then body, then increment, then termination check again.
 - Determine the scope of variables declared inside the `for` initialization versus before the loop.
@@ -176,7 +202,7 @@ Notice how the output confirms every rule. The `i += 2` loop visits only indices
 - Identify infinite `for` loops, including `for ( ; ; )` and mismatched termination/increment expressions.
 - Catch off-by-one errors when iterating over arrays with `length`.
 
-## Summary
+## Decide whether the caller needs indices or values
 
 - A standard `for` loop has three optional header parts: initialization (runs once), termination (`boolean` checked before each pass), and increment (runs after each pass).
 - Declaring the loop counter inside the `for` header scopes it strictly to the loop statement.

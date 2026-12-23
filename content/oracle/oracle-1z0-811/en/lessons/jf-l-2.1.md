@@ -10,23 +10,23 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html
     title: "About the Java Technology (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["runs your application with an instance"]
   - url: https://docs.oracle.com/javase/tutorial/getStarted/cupojava/win32.html
     title: "Hello World tutorial for Microsoft Windows (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Make sure you download the JDK", "translates its text into instructions", "you must capitalize consistently"]
   - url: https://docs.oracle.com/javase/tutorial/getStarted/problems/index.html
     title: "Common Problems (and Their Solutions) (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Windows cannot find the compiler", "java cannot find your bytecode file", "have a main method"]
   - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html
     title: "javac (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Reads Java class and interface definitions", "must have .java suffixes"]
   - url: https://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html
     title: "java (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Launches a Java application", "loading the specified class", "must be declared public and static"]
 review:
   expert: { by: "", date: "" }
@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## The source file was saved but the class could not launch
 
 A ticket lands on the team board from Tomas, who joined last week. Tomas wrote a small program, saved it, opened a command window and typed `java Main`. The window answers that it could not find or load main class Main. Tomas is sure the file was saved, because the editor showed it being written. Two things are missing. The compiler never ran, so no .class file exists. And when Tomas does run the compiler, the command has to name the file name with its .java suffix, while the launcher takes the class name without any suffix. That mix-up causes most of the first-week failures on any Java team. This lesson walks the two commands from end to end and names the errors that each one produces, so that you can read a message and know which step failed.
 
-## What you need to know
+## JDK tools, JRE, and JVM responsibilities
 
 ### Three names that are not the same thing
 
@@ -89,7 +89,7 @@ Read the message, then ask which of the two commands produced it. A message from
 
 Between `javac Main.java` and `java Main` the text of your program becomes a .class file holding bytecodes. That file is not native code for your processor. It is the portable middle step, and it is the reason the same build runs on more than one operating system. If the compile step fails, there is nothing for the launcher to run, which is why every compiler error ends with the same advice: fix the errors and try again.
 
-## How it works in practice
+## Compile the source and launch the named class
 
 Tomas fixes the ticket in three steps. First, check that the file name matches the public class name. Then compile. Then run the class, with no suffix. The program below is the one Tomas wrote; it holds two classes in one file so that you can see that the compiler writes a class file for each of them.
 
@@ -130,7 +130,81 @@ The two commands behind that output are typed in this order: first `javac Main.j
 
 `javac Main.java` reads the file and writes `Main.class` and `Greeter.class` into the same directory. `java Main` starts the JRE, loads `Main`, and calls its main method. The first line printed comes from the `Greeter` object, which proves that both classes were compiled and linked. Tomas closes the ticket with one note for the wiki: compile with the suffix, run without it.
 
-## Common pitfalls
+## Verify compilation and launch as separate steps
+
+Oracle's [Hello World tutorial](https://docs.oracle.com/javase/tutorial/getStarted/cupojava/unix.html#unix-2) compiles a named source file and then launches the class without a filename suffix. This report has one public class and writes a single fixture message. Save it as `BuildProbe.java`.
+
+```java
+public final class BuildProbe {
+    public static void main(String[] args) {
+        System.out.println("build probe ready");
+    }
+}
+```
+
+Use a clean scratch directory first, so an older class file cannot mask a failed compile. On a Java 8 compiler use `javac BuildProbe.java`; on a current JDK that supports Java 8 targeting you can run `javac --release 8 BuildProbe.java`. Then run `java -cp . BuildProbe` to print the message. The class path points the launcher to the directory containing the artifact. A native check should assert that the compiler returned success and that the class actually produced the expected output. Attempting to launch before compiling in the empty directory checks the separate class-load failure. A source text validator in a browser cannot produce that artifact.
+
+```oca-walkthrough
+{
+  "id": "jf-l-2-1-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Compile the Java source before launching the class",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Select the source file"
+    },
+    {
+      "id": "step1",
+      "label": "Write the class artifact"
+    },
+    {
+      "id": "step2",
+      "label": "Launch the class"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Select the source file",
+      "note": "javac reads BuildProbe.java and checks Java source rules.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Write the class artifact",
+      "note": "A successful compile creates BuildProbe.class in the selected output directory.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Launch the class",
+      "note": "java uses the class name on the class path and invokes its main method.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Diagnose compile and launch failures at their own steps
 
 - **Running java before javac.** Without a .class file there is nothing to launch, and the launcher reports that it cannot find or load the main class.
 - **Typing the suffix to the launcher.** `java Main.class` is wrong. The argument is the name of the class, not the filename.
@@ -139,7 +213,7 @@ The two commands behind that output are typed in this order: first `javac Main.j
 - **Running the program from the wrong directory.** The JRE looks in the user's class path, which is usually the current directory. Change to the directory that holds the .class file.
 - **Ignoring a compile error.** An error such as an uninitialized variable means no .class file was created, so the run step will fail next.
 
-## Exam focus
+## Recognize tool commands for the exam
 
 - Name the three components JDK, JRE and JVM, and say which one the java command starts.
 - State the required signature of the main method and explain why the launcher needs it.
@@ -147,7 +221,7 @@ The two commands behind that output are typed in this order: first `javac Main.j
 - Explain what NoClassDefFoundError tells you about the current directory or the class path.
 - Describe where the compiler puts the .class file by default and which option changes that.
 
-## Summary
+## Verify the class artifact and launch directory
 
 - The JDK is the development kit you install to write code; the tutorial says to download the JDK, not the JRE.
 - The JRE is the runtime environment that the java command starts; the JVM is the engine inside it that reads bytecode.

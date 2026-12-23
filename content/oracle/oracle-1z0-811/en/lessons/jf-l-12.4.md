@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
     title: "Understanding Class Members (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["distinct copies of instance variables", "associated with the class"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
     title: "Variables (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["unique to each instance", "only visible to the methods"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/variables.html
     title: "Declaring Member Variables (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["Member variables in a class", "called local variables"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## One object's update unexpectedly affects a shared count
 
 A developer on your support-portal team adds a counter field `int totalCreated = 0;` to the `SupportTicket` class so every new ticket gets a sequential ID. When QA runs the app, every single ticket prints ID `101` instead of `101`, `102`, `103`. In the same pull request, a method declares `String status;` inside an `if` block without initializing it on the `else` branch, and the build fails to compile. Both bugs stem from mixing up instance variables, `static` class variables, and local variables.
 
-## What you need to know
+## Static fields, instance state, and method-local variables
 
 ### Instance variables store per-object state
 
@@ -67,7 +67,7 @@ Variables listed in a method or constructor declaration (such as `int priority` 
 
 One extra access rule matters on the exam: instance methods can read both instance variables and class variables directly, whereas `static` class methods can access class variables directly but **cannot** access instance variables directly without an object reference (and cannot use `this`).
 
-## How it works in practice
+## Trace one class counter and two independent record fields
 
 The `SupportTicket` class uses a `static final` constant `PREFIX`, a `static` counter `totalCreated` (which starts at its default `0`), three instance fields (`title`, `ticketId`, and `resolved`, which starts at its default `false`), a parameter `priority`, and a local variable `status`.
 
@@ -127,7 +127,104 @@ After objects, totalCreated: 2
 
 Notice three behaviors in the output. First, `SupportTicket.getTotalCreated()` returns `0` before any `SupportTicket` object exists because `totalCreated` is a class variable with default value `0`. Second, `second` prints `OPEN` even though `resolved` was never explicitly assigned `false`, because instance fields default to `false`. Third, incrementing `totalCreated` inside the constructor gives `first` ID `101` and `second` ID `102`, whereas making `totalCreated` non-static would have left both tickets at `101`.
 
-## Common pitfalls
+## Verify shared class state and independent instance state
+
+Oracle's [Understanding Class Members tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html) distinguishes static fields from instance fields using an assigned identifier counter. The report fixture adapts that pattern to two tickets.
+
+```java
+final class TicketCounter {
+    private static int created;
+    private final int id;
+
+    TicketCounter() {
+        id = ++created;
+    }
+
+    int label() {
+        int current = id;
+        return current;
+    }
+
+    static int created() {
+        return created;
+    }
+}
+
+final class ClassStateProbe {
+    public static void main(String[] args) {
+        TicketCounter first = new TicketCounter();
+        TicketCounter second = new TicketCounter();
+        if (first.label() != 1 || second.label() != 2 || TicketCounter.created() != 2) {
+            throw new AssertionError("state");
+        }
+        System.out.println(first.label() + " " + second.label());
+    }
+}
+```
+
+Class initialization supplies one static counter for this class. Each constructed object receives its own final ID. The local current variable exists for its method invocation and carries the current object's ID back to the caller. A test that creates only one object cannot distinguish an improperly shared ID from an independent one. Two constructions and a later read of the first label check the intended lifecycle.
+
+```oca-walkthrough
+{
+  "id": "jf-l-12-4-flow",
+  "platform": "Java SE 8 foundations",
+  "mode": "flow",
+  "title": "Track one static count and two instance IDs",
+  "caption": "Illustrative trace of the Java example verified with a native JDK.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "nodes": [
+    {
+      "id": "step0",
+      "label": "Construct the first record"
+    },
+    {
+      "id": "step1",
+      "label": "Construct the second record"
+    },
+    {
+      "id": "step2",
+      "label": "Read instance and class state"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step0",
+      "to": "step1",
+      "label": "next"
+    },
+    {
+      "from": "step1",
+      "to": "step2",
+      "label": "next"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Construct the first record",
+      "note": "The shared created count becomes one and the first object's final ID is one.",
+      "activeNodes": [
+        "step0"
+      ]
+    },
+    {
+      "label": "Construct the second record",
+      "note": "The shared count becomes two and the second object's final ID is two.",
+      "activeNodes": [
+        "step1"
+      ]
+    },
+    {
+      "label": "Read instance and class state",
+      "note": "The first object still reports one, while the class reports that two objects were created.",
+      "activeNodes": [
+        "step2"
+      ]
+    }
+  ]
+}
+```
+
+## Record which declarations have one value per instance
 
 - **Forgetting `static` on shared counters.** An instance variable resets to `0` for each new object; shared state across all objects requires `static`.
 - **Reading an uninitialized local variable.** Fields get default values, but local variables do not; reading a local variable before guaranteed assignment fails to compile.
@@ -135,7 +232,7 @@ Notice three behaviors in the output. First, `SupportTicket.getTotalCreated()` r
 - **Referencing an instance variable from a `static` method.** Inside `main` or any `static` method, you cannot read a non-static field directly without an object reference.
 - **Shadowing a field with a local variable or parameter.** Declaring a local variable with the same name as a field hides the field inside that method unless qualified (such as `this.field` for instance fields or `ClassName.field` for static fields).
 
-## Exam focus
+## Identify each scope and lifetime for the exam
 
 - Classify variables in a code listing as class variables, instance variables, local variables, or parameters.
 - Predict which variables receive default values (`0`, `false`, `null`) and which cause a compile error if read before initialization.
@@ -143,7 +240,7 @@ Notice three behaviors in the output. First, `SupportTicket.getTotalCreated()` r
 - Spot compile errors caused by accessing instance variables directly from `static` methods or placing `static` on local variables.
 - Know the naming convention for `static final` constants (uppercase with underscores) and preferred access via the class name.
 
-## Summary
+## Check updates across two objects
 
 - Instance variables (non-static fields) live inside each object, giving every instance its own copy and default values.
 - Class variables (`static` fields) belong to the class itself, with one shared copy created regardless of how many objects exist.

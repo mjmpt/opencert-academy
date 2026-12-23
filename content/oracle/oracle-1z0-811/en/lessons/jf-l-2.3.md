@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/getStarted/application/index.html
     title: "A Closer Look at the Hello World Application (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["three primary components", "Comments are ignored by the compiler", "the entry point for your application", "must contain a main method"]
   - url: https://www.oracle.com/java/technologies/javase/codeconventions-comments.html
     title: "Code Conventions for the Java Programming Language: 5. Comments (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["two kinds of comments", "four styles of implementation comments", "Doc comments describe Java classes"]
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
     title: "Expressions, Statements, and Blocks (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["that evaluates to a single value", "A statement forms a complete unit", "between balanced braces", "a higher precedence get evaluated first"]
 review:
   expert: { by: "", date: "" }
@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A class is present but its entry method is missing
 
 The team is onboarding a contractor who writes code in two other languages. His first pull request has three problems that have nothing to do with logic. He put his explanation inside the code as a long block of asterisks, which the conventions page warns against. He wrote a helper method but no entry point, so nobody can run it. And he grouped four statements without braces, so adding a fifth later will change what runs. None of these are hard bugs, but each one costs a review cycle. This lesson takes one small program apart and names every part of it, because knowing the parts is what lets you read a compiler message that points at a line and a position.
 
-## What you need to know
+## Class structure and the Java 8 entry signature
 
 ### Three primary components
 
@@ -85,7 +85,7 @@ A block is a group of zero or more statements between balanced braces, and it ca
 | Statement | `aValue = 8933.234;` | An expression plus a semicolon, or a declaration, or control flow |
 | Block | `{ ... }` | Zero or more statements between balanced braces |
 
-## How it works in practice
+## Trace a main method and its helper call
 
 The contractor's file is rewritten as one small program that shows every part named above: a doc comment before the class, a block comment inside the class, a trailing comment on the main method line, a single-line comment at the end, declaration statements, an if statement with two blocks, and two compound expressions that differ only in parentheses.
 
@@ -129,7 +129,46 @@ Walk through it part by part. The doc comment describes the class and is ignored
 
 The last two lines are the point of the exercise. With `first` at 10 and `second` at 5, the expression `first + second / 2` divides first, because division has a higher precedence than addition, so it prints 10 + 2, which is 12. The expression `(first + second) / 2` forces the addition first, so it prints 15 / 2, and integer division truncates, giving 7. Same numbers, same operators, different answer. The reviewer merges the file and adds one line to the team notes: when the order matters, write the parentheses.
 
-## Common pitfalls
+## Pass one argument through the documented main signature
+
+Oracle's [Hello World application tour](https://docs.oracle.com/javase/tutorial/getStarted/application/) shows the class declaration, main method, and `System.out.println` call. The [Java 8 launcher reference](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html) specifies the public static void entry point and argument array. Save the adaptation as `QueueEntry.java`.
+
+```java
+public final class QueueEntry {
+    private static String label(String value) {
+        return "queue:" + value;
+    }
+
+    public static void main(String[] args) {
+        String name = args.length == 0 ? "default" : args[0];
+        System.out.println(label(name));
+    }
+}
+```
+
+The command `java QueueEntry east` prints `queue:east`; running without the argument prints `queue:default`. The private helper does not act as an entry point. The launcher passes command-line values into main, and main invokes the helper within the same class. The check of argument length occurs before reading the first element. Run both argument cases in a scratch directory to verify that the same class satisfies startup requirements and handles the caller's input.
+
+```oca-lab
+{
+  "id": "jf-l-2-3-main-code",
+  "type": "code",
+  "lang": "java",
+  "file": "QueueEntry.java",
+  "title": "Provide the Java 8 entry signature",
+  "prompt": "Replace the incorrect entry method header with public static void main(String[] args). This exercise checks the source pattern; native javac verifies complete code.",
+  "trademark": "Java and Oracle are registered trademarks of Oracle and its affiliates.",
+  "starter": "public final class QueueEntry {\n    public void main(String[] args) {\n        System.out.println(\"queue ready\");\n    }\n}",
+  "hint": "Add static between public and void in the method header.",
+  "tests": [
+    {
+      "name": "Declares the Java 8 entry point",
+      "mustMatch": "^\\s*public\\s+static\\s+void\\s+main\\s*\\(\\s*String\\s*\\[\\s*\\]\\s+args\\s*\\)\\s*\\{"
+    }
+  ]
+}
+```
+
+## Keep class, file, and launcher names aligned
 
 - **Writing a program with no main method.** Every application must contain one, and the launcher cannot start without it.
 - **Changing the signature.** The modifiers public and static may swap places, but the return type void, the name main and the String array parameter are not optional.
@@ -138,7 +177,7 @@ The last two lines are the point of the exercise. With `first` at 10 and `second
 - **Omitting braces around a multi-statement block.** A block can be used anywhere a single statement is allowed, so dropping the braces changes how many statements the control flow covers.
 - **Trusting precedence in a compound expression.** Write the parentheses. They make the order explicit and the code easier to read and to maintain.
 
-## Exam focus
+## Recognize program components for the exam
 
 - Name the three primary components of a first program: comments, the class definition and the main method.
 - Recall the exact main method signature and the meaning of its String array argument.
@@ -146,7 +185,7 @@ The last two lines are the point of the exercise. With `first` at 10 and `second
 - Define an expression, a statement and a block, and give one example of each.
 - Predict the value of a compound expression with and without parentheses.
 
-## Summary
+## Check the class and callable entry point
 
 - A program begins with a class definition, and the code for the class sits between balanced braces.
 - Every application must contain a main method with the signature `public static void main(String[] args)`.

@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html
     title: "Defining Methods (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["different parameter lists", "Overloaded methods are differentiated", "does not consider return type"]
   - url: https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html
     title: "Understanding Class Members (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["invoked with the class name", "access static fields", "cannot use the this keyword"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A method name has both numeric and text overloads
 
 Nadia reviews a pull request for a ticket office utility. The author wrote three separate methods named `calculateSingle`, `calculateGroup`, and `calculateDiscounted` that all compute ticket totals, and made `getTotalIssued()` an instance method that callers must create a dummy `new TicketOffice("tmp")` just to invoke. Worse, another helper marked `static` tries to read `this.deskName` directly and fails to compile. The team lead leaves two comments: collapse the calculation methods into overloaded `calculateTotal` methods, and make the network-wide counter method `static` while obeying Java's class-member access rules.
 
-## What you need to know
+## Static helpers and overload resolution
 
 ### Method overloading and parameter lists
 
@@ -109,7 +109,7 @@ Think of `TicketOffice.getTotalIssued()` vs. `deskName`. Every `TicketOffice` in
 | Direct access to static members | Yes | Yes |
 | Can use `this` | Yes | No, causes a compile-time error |
 
-## How it works in practice
+## Call two signatures and compare their results
 
 Nadia refactors `TicketOffice` so that `totalIssued` is a `static` field read by the static method `getTotalIssued()`, `inspectOffice(TicketOffice office)` shows how a static method reads instance data through a passed object reference, and `calculateTotal` and `formatLabel` demonstrate valid method overloading by parameter count and parameter type.
 
@@ -204,7 +204,33 @@ STR#VIP
 
 Before any `TicketOffice` object is created, `TicketOffice.getTotalIssued()` already runs and returns `0`. After `north` issues two tickets and `south` issues one, both instance methods (`getDeskSummary()`) and the static method (`getTotalIssued()`) report the shared total `3`, while `inspectOffice(north)` reads `north`'s instance fields safely through the `office` reference. Meanwhile, the three `calculateTotal` overloads and the two `formatLabel` overloads resolve cleanly based on the argument counts and types at each call site.
 
-## Common pitfalls
+## Exercise separate overloads through the class
+
+Oracle's [Defining Methods tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html) shows methods with one name and different parameter lists. Its [class members tutorial](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html) describes calling static methods without an object. The adaptation prints sample references supplied as text or as a number.
+
+```java
+final class OverloadProbe {
+    private static String label(int id) {
+        return "number:" + id;
+    }
+
+    private static String label(String id) {
+        return "text:" + id;
+    }
+
+    public static void main(String[] args) {
+        String result = OverloadProbe.label(7) + " " + OverloadProbe.label("07");
+        if (!"number:7 text:07".equals(result)) {
+            throw new AssertionError("overload");
+        }
+        System.out.println(result);
+    }
+}
+```
+
+The calls select different declared parameter types. The numeric value is an int. The quoted value is a String that preserves the leading zero. The format of the result makes the overload choice observable, even though both methods return the same type. Writing a second declaration with identical parameter types and only a changed return type is not an overload. A level-appropriate test supplies known argument types and verifies the returned value rather than inferring the selected method from its name alone.
+
+## Use parameter types rather than return type to distinguish overloads
 
 - **Trying to overload methods by changing only the return type.** Writing `int calc(int x)` and `double calc(int x)` in the same class fails to compile because Java ignores return types when distinguishing overloads.
 - **Trying to overload by changing only parameter names or modifiers.** `void log(int code)` and `private void log(int id)` have the same signature `log(int)` and cause a compile-time error.
@@ -212,7 +238,7 @@ Before any `TicketOffice` object is created, `TicketOffice.getTotalIssued()` alr
 - **Using `this` inside a `static` method.** Because a static method is called on the class rather than an object, `this` does not exist there and fails to compile.
 - **Calling static methods through an object variable.** While `north.getTotalIssued()` compiles, it hides the fact that the method is `static`; prefer `TicketOffice.getTotalIssued()`.
 
-## Exam focus
+## Resolve simple method calls for the exam
 
 - Determine whether two method declarations in the same class are valid overloads by comparing parameter count, parameter types, and parameter order, ignoring return types and parameter names.
 - Match a method call to the correct overloaded method based on its argument list.
@@ -220,7 +246,7 @@ Before any `TicketOffice` object is created, `TicketOffice.getTotalIssued()` alr
 - Spot compile-time errors when a `static` method tries to use `this` or access an instance field or instance method without an object reference.
 - Recognize that instance methods can directly access both instance members and `static` members of the same class.
 
-## Summary
+## Verify the overload chosen for each argument type
 
 - Overloaded methods share the same name within a class and have different parameter lists (different number, types, or order of parameters).
 - The compiler ignores return type, modifiers, and parameter names when checking overloaded method signatures.

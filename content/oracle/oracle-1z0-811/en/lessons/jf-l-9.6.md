@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html
     title: "Branching Statements (Oracle)"
-    checked: 2026-12-06
+    checked: 2026-12-23
     expect: ["terminates the innermost", "terminates an outer statement", "skips the current iteration", "exits from the current method"]
   - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html
     title: "Java SE 8 Language Specification, Chapter 14 (Oracle)"
-    checked: 2026-12-12
+    checked: 2026-12-23
     expect: ["The break Statement"]
 review:
   expert: { by: "", date: "" }
@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
+## A nested scan stops one level earlier than intended
 
 You are debugging a data-import tool that scans a two-dimensional grid of batch codes. One helper method is supposed to stop scanning the entire grid as soon as it finds a sentinel value `-1`, yet it uses an unlabeled `break` inside the inner loop and keeps scanning the remaining rows. A second helper counts valid items while skipping negative numbers, and a developer asks whether `continue` exits the loop or skips only the current pass. Java provides three branching statements (`break`, `continue`, and `return`), along with optional labels for nested loops, to control exactly how far execution jumps.
 
-## What you need to know
+## Control transfers through break, continue, and return
 
 ### The break statement (unlabeled and labeled)
 
@@ -84,7 +84,7 @@ The `return` statement has two forms:
 | `continue label;` | Current pass of loop marked by `label` | Increment (in `for`) then condition test of outer labeled loop | Nested `for`, `while`, `do-while` |
 | `return;` / `return val;` | Entire enclosing method | Back to the caller of the method | Any method (or constructor with `return;`) |
 
-## How it works in practice
+## Count visits around nested-loop control statements
 
 The complete program below demonstrates all five forms: an unlabeled `break` on a 1D array, a `return` inside a search helper, a labeled `break searchGrid;` exiting nested loops on a 2D array, both unlabeled `continue` and labeled `continue rowLoop;` summing valid even numbers, and `return;` exiting a `void` helper early.
 
@@ -173,7 +173,37 @@ Warning: negative value -5
 
 Trace how each branch shapes the output. The first loop stops as soon as `115` exceeds `110`, never inspecting `122`. In `searchGrid`, `break searchGrid;` terminates both loops at row `1`, column `1`. In `rowLoop`, row `0` contributes `12 + 78 = 90`, row `1` adds `90` and then hits `-1` which triggers `continue rowLoop;` (skipping `33`), and row `2` adds `50 + 60 + 70 = 180`, giving `360`. Notice that `printWarningIfNegative(10)` prints nothing because `return;` exits the `void` method immediately.
 
-## Common pitfalls
+## Observe a skipped item and an inner-loop exit
+
+Oracle's [Branching Statements tutorial](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html) illustrates unlabeled break and continue and gives examples of nested loops. The fixture uses zero as a skipped label and a negative value to end the current row.
+
+```java
+final class BranchProbe {
+    public static void main(String[] args) {
+        int[][] rows = {{0, 3, -1, 8}, {2, 0, 4}};
+        int total = 0;
+        for (int[] row : rows) {
+            for (int value : row) {
+                if (value == 0) {
+                    continue;
+                }
+                if (value < 0) {
+                    break;
+                }
+                total += value;
+            }
+        }
+        if (total != 9) {
+            throw new AssertionError("row visits");
+        }
+        System.out.println(total);
+    }
+}
+```
+
+The first row contributes three. The negative item stops that inner loop and prevents eight from being counted. The outer loop then visits the second row, which contributes two plus four. The output is nine. A return inside the inner loop would end the method rather than moving to the next outer iteration. Add a fixture with a row containing only zeroes to verify that several continues leave the overall loop running.
+
+## Identify the target before moving a control statement
 
 - **Using unlabeled break when you mean to exit nested loops.** An unlabeled `break` stops only the innermost loop. Use a labeled `break label;` when you need to exit an outer loop too.
 - **Thinking labeled break jumps back to the label.** `break search;` does not restart the loop at `search:`; it terminates the `search` loop and resumes at the statement after it.
@@ -181,7 +211,7 @@ Trace how each branch shapes the output. The first loop stops as soon as `115` e
 - **Using continue inside a standalone switch.** Unlike `break`, `continue` applies only to loops (`for`, `while`, `do-while`). Using `continue` inside a `switch` that is not inside a loop fails to compile; inside a loop, `continue` skips to the next iteration of the enclosing loop.
 - **Returning a value from a void method.** A `void` method accepts only `return;`. Writing `return 0;` in a `void` method causes a compilation error.
 
-## Exam focus
+## Trace loop transfers for the exam
 
 - Trace nested `for` loops containing unlabeled `break`, labeled `break`, unlabeled `continue`, and labeled `continue` to find final counter and sum values.
 - Know that in a `for` loop, `continue` still executes the increment expression before testing the termination condition.
@@ -189,7 +219,7 @@ Trace how each branch shapes the output. The first loop stops as soon as `115` e
 - Spot invalid label targets: a labeled `continue` must target an enclosing loop, and a labeled `break` must target an enclosing labeled statement.
 - Identify both forms of `return` (`return value;` versus `return;` in `void` methods).
 
-## Summary
+## Verify skipped items and later outer iterations
 
 - Unlabeled `break` terminates the innermost `switch`, `for`, `while`, or `do-while` statement.
 - Labeled `break` terminates the specified outer labeled statement and moves execution to the line immediately following it.
