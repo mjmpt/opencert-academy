@@ -33,11 +33,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Backlogs evolve continuously as teams learn more
 A regional transit agency is replacing a paper-based refund process. Mid-Sprint, a new policy changes which cases need review. The Product Owner and Developers must inspect backlog information, preserve a meaningful Sprint objective, and make the next plan visible without pretending the original task list is fixed.
+:::
 
-## What you need to know
+## Contrast emergent Product and Sprint Backlogs
 
 ### The Product Backlog is emergent and ordered
 The Product Backlog changes as the team learns what could improve the product, while its ordering shows the current priorities. The Scrum Team uses it as the shared view of product work. New evidence from users, stakeholders, and delivery can change what the team understands. It is not a signed contract that freezes every future requirement. The Product Owner makes relative priority clear so the team and stakeholders can see what matters most now.
@@ -60,7 +60,7 @@ Delegating backlog tasks does not transfer ownership from the Product Owner. The
 
 A status system can reduce transparency if it encourages people to report only completed tickets. Instead, inspect whether the team's current work supports the Sprint Goal and whether the Product Backlog reflects the best current understanding of what will improve the product. Forecasts can help conversations, but the Guide cautions that in complex environments only what has happened can support forward-looking decision-making. Past performance is evidence, not certainty.
 
-## How it works in practice
+## Keep both plans visible without over-specifying early
 
 The transit team has a Product Goal: let eligible riders request a refund online and see a clear decision. During refinement, the team clarifies a backlog item for cases requiring manual review and adds examples for the new policy. Developers size it. The Product Owner orders it relative to other work because the policy takes effect soon.
 
@@ -75,25 +75,29 @@ If evidence instead showed that online submissions would be legally invalid duri
 | Sprint Goal and Sprint Backlog plan | Developers create and update the plan | Plan adapts; scope can be renegotiated while goal remains safe |
 | Sprint cancellation | Product Owner has authority | Only when the Sprint Goal becomes obsolete |
 
-## Common pitfalls
+:::predict Who is responsible for updating the Sprint Backlog as new technical work is discovered mid-Sprint?
+The Developers own the Sprint Backlog and update it throughout the Sprint as more is learned about the work needed to achieve the Sprint Goal.
+:::
 
+:::warning Avoid freezing the Sprint Backlog after Sprint Planning
 - **Freezing the Product Backlog as a contract.** Keep it ordered and adapt it as understanding changes.
 - **Treating refinement as a formal event.** It is an ongoing activity, not one of Scrum's events.
 - **Having the Product Owner estimate for Developers.** Developers doing the work are responsible for sizing.
 - **Letting stakeholders assign tasks mid-Sprint.** Developers own the Sprint Backlog plan and collaborate on scope changes.
 - **Cancelling because one item slipped.** Assess whether the Sprint Goal is obsolete, not whether the original task sequence survived.
+:::
 
-## Exam focus
-
+:::exam-lens Identify who owns each backlog and how it changes
 - Explain how the Product Goal guides an emergent Product Backlog.
 - Distinguish backlog refinement from a formal Scrum event.
 - Identify who orders, sizes, and updates backlog information.
 - Apply the Sprint Goal rule when considering a scope change or cancellation.
 
-## Summary
+Key takeaways:
 
 - The Product Backlog is an emergent, ordered source of product work.
 - Refinement increases understanding and continues as needed.
 - Developers create and update the Sprint Backlog as their actionable plan.
 - Scope can be renegotiated when learning changes the work, provided the Sprint Goal is not endangered.
 - The Product Owner alone can cancel a Sprint when its goal becomes obsolete.
+:::

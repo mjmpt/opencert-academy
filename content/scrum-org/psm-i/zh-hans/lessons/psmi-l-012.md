@@ -1,16 +1,34 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-012
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-6
+lang: zh-hans
 title: 工作尚未完成时如何维护质量
 summary: 当某个事项或增量未达到约定的完成定义时，应透明地作出回应。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: 2026-12-13
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - an emergent, ordered list
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: 2026-12-13
+  expect:
+  - Understanding and Applying the Scrum Framework
+  - Artifacts, Done
 ---
 
-## 场景
-
+:::brief 未完成的 Sprint 工作来到评审边界
 某市政数据团队在最终集成检查中发现了一项隐私回归问题。冲刺目标仍然有价值，但一个已选的待办事项无法在冲刺结束前达到团队的完成定义。开发人员需要调整计划并准确报告增量，同时不降低质量标准或隐瞒风险。
+:::
 
-## 需要了解的内容
+## 透明处理未完成工作且不扭曲指标
 
 ### 以证据落实承诺
 完成定义不是以后再达到的愿望，而是对增量状态的正式质量描述。开发人员必须遵守它。如果工作不符合完成定义，就不能计入增量。该工作将回到产品待办列表，供以后考虑。这使团队的透明度与实际可用且经过验证的内容保持一致。
@@ -35,7 +53,7 @@ Scrum Master 可以帮助大家理解团队为何必须坚守这项承诺，也�
 
 完成定义是与增量相关的承诺。它帮助团队和利益相关者依据共同的质量边界作出决定。当证据表明存在失败时，应调整工作并沟通当前状态。不要篡改增量的历史记录、悄悄省略未通过的检查，或为了保住某项指标而把未完成的事项计入其中。
 
-## 实际运作方式
+## 规范地将未完成条目退回 Product Backlog
 
 市政数据团队的冲刺目标是让居民能够更正许可证申请中的地址。在集成过程中，隐私检查发现导出的审计记录中出现了内部标识符。团队调查后确认，该缺陷违反了完成定义。计划中的发布日期不会改变这一结果。
 
@@ -50,25 +68,29 @@ Scrum Master 可以帮助大家理解团队为何必须坚守这项承诺，也�
 | 多个团队共同构建一个产品 | 使用共同定义的单一完成定义 | 按不兼容的本地标准计算工作 |
 | 缺陷暴露出流程漏洞 | 检视并改进做法 | 事后将未通过检查的事项标记为已完成 |
 
-## 常见误区
+:::predict 若某个条目在 Sprint 结束时有一项 Definition of Done 检查未通过，能否先计为 Done 下次再补？
+否。未完成工作不能作为 Done 发布或在 Sprint Review 展示，必须退回 Product Backlog 由 Product Owner 决定后续安排。
+:::
 
+:::warning 避免隐瞒未完成工作或计入部分完成信用
 - **为了维护指标牺牲透明度。** 如实报告增量状态，包括未完成的工作。
 - **认为冲刺结束时所有已选事项都必须完成。** 承诺关注的是增量工作的质量，待办范围可以调整。
 - **把冲刺评审当作展示未完成增量工作的许可。** 可以透明地讨论，但不要声称它属于增量。
 - **让截止日期凌驾于完成定义之上。** 维护质量边界并调整计划。
 - **混淆消除障碍与豁免质量要求。** 消除阻碍，同时保留必需的质量措施。
+:::
 
-## 考试重点
-
+:::exam-lens 确认未满足 Definition of Done 条目的处理规则
 - 当证据不完整或未通过某项检查时，应用完成定义。
 - 区分未完成的待办工作与增量。
 - 说明开发人员如何在维护冲刺目标的同时调整冲刺待办列表。
 - 识别产品负责人可以取消冲刺的情形，以及多团队协作对一致性的要求。
 
-## 总结
+核心要点：
 
 - 未通过完成定义中的某项检查，意味着该工作不属于增量。
 - 明确说明哪些内容可用、已验证、未完成以及已纳入增量。
 - 开发人员可以调整计划并协商范围，同时维护冲刺目标。
 - 只有当冲刺目标失去意义时，产品负责人才能取消冲刺。
 - 检视反复出现的质量问题并改进做法，同时如实说明当前结果。
+:::

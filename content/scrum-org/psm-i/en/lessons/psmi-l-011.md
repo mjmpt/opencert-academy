@@ -33,14 +33,14 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Two teams disagree on what Done means before release
 A health technology team is preparing a patient scheduling change for a Sprint Review. The feature works in a developer environment, but the audit trail test has not run and keyboard navigation has not been checked. The Product Owner wants a release date, while Developers need a transparent decision about what is complete.
+:::
 
-## What you need to know
+## Establish the Definition of Done as a quality boundary
 
 ### What the Definition of Done means
-The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product. It is the commitment associated with the Increment. When a Product Backlog item meets the Definition of Done, an Increment is born. Work cannot be considered part of an Increment unless it meets the Definition of Done.
+The Definition of Done states the quality requirements that determine whether an Increment is complete. It is the commitment for the Increment. A Product Backlog item contributes to an Increment once it meets those requirements. Work cannot be considered part of an Increment unless it meets the Definition of Done.
 
 This definition protects transparency. Everyone inspecting the Increment has a shared understanding of what was completed. Without a common quality boundary, one person may mean “code written,” another may mean “tested,” and a stakeholder may infer “ready for use.” The Definition of Done makes the team's claim inspectable. It does not guarantee that the product has no defects. It says which quality measures the team has agreed are required for an Increment.
 
@@ -62,7 +62,70 @@ A useful Definition of Done is clear enough that different team members can reac
 
 The definition should not be confused with acceptance details for one backlog item. A Product Backlog item may have examples or conditions describing its behavior. Those details explain what that item should do. The Definition of Done describes the quality state required across work counted in the Increment. Both can matter. Passing an item-specific acceptance example does not excuse a failure against the Definition of Done.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "psmi-l-011-dod-gate",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "From Product Backlog item to Done Increment",
+  "caption": "Work that fails to meet the Definition of Done cannot be released or presented as Done.",
+  "trademark": "Illustrative diagram adapted from The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "nodes": [
+    {
+      "id": "pbi",
+      "label": "Backlog Item",
+      "sub": "Selected in Sprint"
+    },
+    {
+      "id": "build",
+      "label": "Integrated Work",
+      "sub": "Built by Developers"
+    },
+    {
+      "id": "dod",
+      "label": "Definition of Done",
+      "sub": "Shared quality check"
+    },
+    {
+      "id": "inc",
+      "label": "Increment",
+      "sub": "Usable stepping stone"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Select item for Sprint",
+      "note": "Developers select Product Backlog items that support the Sprint Goal.",
+      "activeNodes": [
+        "pbi"
+      ]
+    },
+    {
+      "label": "2. Build and integrate",
+      "note": "Work is developed, integrated, and tested continuously during the Sprint.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. Verify against Definition of Done",
+      "note": "Confirm the work meets every organizational and team quality measure.",
+      "activeNodes": [
+        "dod"
+      ]
+    },
+    {
+      "label": "4. Born as Increment",
+      "note": "The moment an item meets the Definition of Done, an Increment is born and can be inspected at Sprint Review.",
+      "activeNodes": [
+        "inc"
+      ]
+    }
+  ]
+}
+```
+
+## Align multiple Scrum Teams on a shared minimum standard
 
 The health technology team has a shared Definition of Done requiring integrated changes to pass the team's stated audit-trail and accessibility checks. The scheduling flow works in a developer environment, but its audit trail test has not run and keyboard access is unknown. Developers inspect the evidence and conclude the item does not meet the Definition of Done. The item is not included in the Increment and returns to the Product Backlog for future consideration.
 
@@ -83,25 +146,29 @@ A practical review sequence is:
 | Usable Increment | Can the integrated result provide value? | Required for an Increment to provide value |
 | Release decision | When is value delivered to users? | May occur before the Sprint Review |
 
-## Common pitfalls
+:::predict When multiple Scrum Teams work together on the same product, must they share the same Definition of Done?
+They must mutually define and comply with the same Definition of Done. Individual teams may add stricter standards if needed, without weakening the shared minimum.
+:::
 
+:::warning Avoid lowering the Definition of Done to hit a Sprint date
 - **Treating “code complete” as Done.** Inspect the agreed quality measures.
 - **Waiving an organizational minimum.** The team's Definition of Done can be more stringent, not less than the applicable organizational standard.
 - **Using different Definitions of Done across teams on one product.** Teams must mutually define and comply with the same one.
 - **Equating Done with released.** A usable Increment may be delivered before the Sprint Review, but release timing is distinct.
 - **Changing the checklist to rescue a failed item.** Make improvements transparently and do not relabel past evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish Done, usable, released, and organization standards
 - State what the Definition of Done describes and why it is a commitment.
 - Decide whether work that misses a required quality measure belongs to an Increment.
 - Explain the organization-standard minimum and multi-team shared-definition rules.
 - Distinguish item acceptance details, Definition of Done, usability, and release timing.
 
-## Summary
+Key takeaways:
 
 - The Definition of Done formally describes the Increment's required quality state.
 - Work that does not meet it is not part of the Increment.
 - Organizational standards set a minimum, and teams on one product share a Definition of Done.
 - Done, usable, presented, and released are related but distinct.
 - Evidence and consistent conformance make quality transparent.
+:::

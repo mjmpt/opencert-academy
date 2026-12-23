@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief A bloated Product Backlog slows planning and hides value
 A regional transit agency receives a dozen requests after riders report confusing fare adjustments. The operations director asks for a dashboard, customer support wants clearer receipts, and a regulator needs an auditable correction path. The Product Owner must make the backlog understandable and ordered without turning it into a queue of promises.
+:::
 
-## What you need to know
+## Maintain one ordered, emergent Product Backlog
 
 ### One ordered source of product work
 
@@ -51,7 +51,7 @@ The Product Owner continues to own effective Product Backlog management. This in
 
 Product Backlog refinement is ongoing work to break down and further define items. A refined item can gain a description, order, and size. Attributes vary by domain. A fare correction item might describe the rider problem, the evidence needed to investigate it, affected transaction types, and operational constraints. It need not use a fixed user-story template. The goal is shared understanding sufficient for a useful conversation and eventual selection.
 
-Items that can be Done by the Scrum Team within one Sprint are deemed ready for selection during Sprint Planning. Scrum does not prescribe a separate “ready” gate or a mandatory refinement meeting. Refinement is a continuous activity, and the Developers doing the work are responsible for sizing. The Product Owner can help the Developers understand trade-offs, but should not impose a size. During Sprint Planning, Developers select items in discussion with the Product Owner and may refine them further.
+The team can consider selecting an item during Sprint Planning when it can meet the Definition of Done in that Sprint. Scrum does not prescribe a separate “ready” gate or a mandatory refinement meeting. Refinement is a continuous activity, and the Developers doing the work are responsible for sizing. The Product Owner can help the Developers understand trade-offs, but should not impose a size. During Sprint Planning, Developers select items in discussion with the Product Owner and may refine them further.
 
 Ordering is not the same as sorting by one numeric score. The Product Owner considers value, risk, dependencies, learning, urgency, and the Product Goal. An item with lower immediate revenue impact might uncover whether a regulatory correction is needed. A support-volume spike might make receipt clarity more valuable than a dashboard. Make the reasons inspectable so stakeholders can question assumptions and bring better evidence.
 
@@ -69,7 +69,7 @@ The Product Owner is one person, not a committee, even when representing many st
 | Sprint Planning selection | A forecast and plan for one Sprint | Developers select items with the Product Owner |
 | Stakeholder input | New evidence and alternatives | Product Owner decides backlog changes |
 
-## How it works in practice
+## Refine items just enough for shared understanding
 
 The agency begins with the Product Goal above and records each request with a short problem statement, affected users, available evidence, and unknowns. The Product Owner asks support for call categories, operations for failed correction cases, and compliance for the applicable audit requirement. These are discovery inputs, not commitments to build each requested solution.
 
@@ -97,25 +97,29 @@ The Product Owner and Developers refine the leading items together. The Develope
 
 After an Increment is inspected at Sprint Review, stakeholders may reveal that receipt details reduced calls but did not solve correction disputes. The Product Owner can adapt the backlog and ordering. The team should not preserve an obsolete sequence just because it appeared in an earlier plan. The Product Goal provides continuity while the path toward it remains emergent.
 
-## Common pitfalls
+:::predict Is Product Backlog refinement a formal timeboxed Scrum event in The 2020 Scrum Guide?
+Refinement is ongoing. The team splits larger Product Backlog items and adds details so that the work is easier to understand and select.
+:::
 
+:::warning Avoid treating refinement as a mandatory formal event
 - **Treating a stakeholder request as an order.** Capture the need and evidence, then let the Product Owner make the ordering decision.
 - **Turning the backlog into a fixed contract.** Keep it emergent and update it when inspection changes what is understood.
 - **Letting a committee own priority.** Invite advice, while keeping one Product Owner accountable for management and ordering.
 - **Having managers size the work.** Developers doing the work are responsible for sizing; the Product Owner can clarify trade-offs.
 - **Creating a mandatory readiness gate.** Refine continuously and select items in Sprint Planning when they can be Done within a Sprint.
+:::
 
-## Exam focus
-
+:::exam-lens Verify Product Backlog ordering and refinement rules
 - Identify the Product Owner’s accountability for Product Goal, clear items, ordering, and transparency.
 - Distinguish ongoing refinement from a formal event or required gate.
 - Recognize that Developers size the work and select items with the Product Owner during Sprint Planning.
 - Apply the Product Goal when comparing new requests and evidence.
 
-## Summary
+Key takeaways:
 
 - The Product Backlog is the emergent, ordered, single source of Scrum Team work.
 - The Product Goal is its commitment and guides what the backlog evolves to describe.
 - The Product Owner retains ownership even when backlog tasks are delegated.
 - Refinement adds detail continuously, and Developers are responsible for sizing.
 - Stakeholders influence decisions with evidence; the Product Owner makes ordering visible.
+:::

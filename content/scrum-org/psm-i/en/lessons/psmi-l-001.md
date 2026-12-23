@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Patient portal review exposes hidden verification work
 A regional health services team maintains a patient appointment portal. At the Sprint Review, leaders see a polished search screen and hear that the team is nearly finished, but the live service still fails for users who need accessible navigation. The work board marks the feature complete because coding ended, while testing and accessibility review remain undocumented. The Scrum Master helps the team make the actual state and its quality evidence visible so everyone can inspect the same situation.
+:::
 
-## What you need to know
+## Build shared transparency around artifacts and evidence
 
 ### Transparency is a condition for useful decisions
 
@@ -66,7 +66,7 @@ Teams often create local practices that support transparency, such as a work-in-
 | Product outcome | Stakeholders inspect usable results and limitations | Slides describing features that cannot be used |
 | Product direction | Product Goal and ordered Product Backlog are understood | A private roadmap known only to managers |
 
-## How it works in practice
+## Apply the Definition of Done during the portal review
 
 The appointment team agrees that a portal improvement is Done only when the change is integrated, automated checks pass, and the accessibility review is complete. These are local quality measures chosen for the product, not a universal Scrum checklist. During work, the team updates its Sprint Backlog to show one item awaiting accessibility review. It does not mark the item Done merely because the interface code has merged.
 
@@ -85,25 +85,29 @@ This note does not prove why users stopped. It makes the observation and its lim
 
 The Scrum Master can support transparency by asking neutral questions: “What evidence supports this status?” “What does Done mean for this item?” “Who has not seen this constraint?” These questions invite the team to improve visibility without taking over its plan. The Developers remain accountable for the Sprint Backlog and for instilling quality by adhering to the Definition of Done. The Product Owner owns keeping the Product Backlog transparent, visible, and understood.
 
-## Common pitfalls
+:::predict A board shows an appointment feature as 90 percent complete because coding finished, but accessibility review has not started. Is that item part of the Increment?
+No. Until work meets the agreed Definition of Done, it is not part of the Increment and should not be reported as finished.
+:::
 
+:::warning Avoid status theater that hides incomplete work
 - **Reporting activity as value.** Count completed outcomes and their usable state, not meetings held or code lines written.
 - **Treating a board as transparency by itself.** Agree on what columns and labels mean, then keep them current.
 - **Hiding unfinished verification.** Show the remaining work and explain whether the item meets the Definition of Done.
 - **Presenting a metric without its limits.** State the sample, time period, and uncertainty before drawing a conclusion.
 - **Confusing local practices with Scrum requirements.** Use tools that help, while preserving the purposes of the artifacts and events.
+:::
 
-## Exam focus
-
+:::exam-lens Test whether an artifact truly reflects reality
 - Explain why transparency must precede meaningful inspection.
 - Recognize how artifact commitments support shared understanding.
 - Distinguish evidence about an outcome from an unsupported interpretation.
 - Identify when a status representation hides unfinished work or quality concerns.
 
-## Summary
+Key takeaways:
 
 - Empiricism bases decisions on observation and experience.
 - Transparency makes work, outcomes, and relevant uncertainty understandable.
 - Inspection can mislead when artifacts do not reflect the real state.
 - A Product Backlog, Sprint Backlog, and Increment each have a commitment.
 - Work that does not meet the Definition of Done is not part of the Increment.
+:::

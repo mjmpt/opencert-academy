@@ -33,11 +33,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Unfinished Sprint work arrives at the review boundary
 A municipal data team finds a privacy regression during final integration checks. The Sprint Goal remains useful, but one selected backlog item cannot meet the team’s Definition of Done before the Sprint ends. The Developers need to adapt the plan and report the Increment accurately without weakening quality or hiding risk.
+:::
 
-## What you need to know
+## Handle incomplete work transparently without distorting metrics
 
 ### Apply the commitment to evidence
 The Definition of Done is not an aspiration to reach later. It is the formal quality description for the state of the Increment. Developers are required to conform to it. If work does not meet the Definition of Done, it cannot be counted as part of the Increment. The work returns to the Product Backlog for future consideration. This keeps the team's transparency aligned with what is actually usable and verified.
@@ -62,7 +62,7 @@ Improvement does not mean adding every possible control. The Scrum Guide leaves 
 
 The Definition of Done is a commitment associated with the Increment. It helps the team and stakeholders make decisions against a common quality boundary. When evidence reveals a failure, adapt work and communicate the current state. Do not rewrite the history of the Increment, quietly omit a failed measure, or count an incomplete item to preserve a metric.
 
-## How it works in practice
+## Return unfinished items to the Product Backlog cleanly
 
 The municipal data team has a Sprint Goal to let residents correct an address in a permit application. During integration, the privacy check finds that an internal identifier appears in an exported audit record. The team investigates and confirms that the defect violates its Definition of Done. The planned release date does not change that result.
 
@@ -77,25 +77,29 @@ At the Sprint Review, the team presents the usable Increment and reports the pri
 | Multiple teams build one product | Use one mutually defined Definition of Done | Count work under incompatible local meanings |
 | A defect reveals a process gap | Inspect and improve practices | Retroactively label the failed item complete |
 
-## Common pitfalls
+:::predict A Product Backlog item fails one Definition of Done check when the Sprint ends. Can the team count it as Done and finish the check next Sprint?
+No. Unfinished work cannot be released or presented at the Sprint Review as Done; it returns to the Product Backlog for future consideration by the Product Owner.
+:::
 
+:::warning Avoid hiding undone work or claiming partial credit
 - **Protecting a metric instead of transparency.** Report the real Increment state, including unfinished work.
 - **Assuming the Sprint must end with every selected item done.** The commitment concerns quality of Increment work; backlog scope can adapt.
 - **Treating the Sprint Review as permission to show incomplete Increment work.** Discuss it transparently, but do not claim it as part of the Increment.
 - **Letting a deadline overrule the Definition of Done.** Preserve the quality boundary and adapt the plan.
 - **Confusing impediment removal with quality waiver.** Remove barriers while retaining required quality measures.
+:::
 
-## Exam focus
-
+:::exam-lens Verify what happens to items that miss the Definition of Done
 - Apply the Definition of Done when evidence is incomplete or fails a measure.
 - Distinguish unfinished backlog work from the Increment.
 - Explain how Developers adapt the Sprint Backlog while maintaining the Sprint Goal.
 - Identify when a Product Owner may cancel a Sprint and what multi-team consistency requires.
 
-## Summary
+Key takeaways:
 
 - A failed Definition of Done measure means the work is not part of the Increment.
 - Be explicit about what is usable, verified, unfinished, and included.
 - Developers may adapt plans and negotiate scope while protecting the Sprint Goal.
 - The Product Owner alone can cancel a Sprint when its goal becomes obsolete.
 - Inspect recurring quality failures and improve practices without concealing the current result.
+:::

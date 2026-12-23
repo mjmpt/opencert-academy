@@ -33,11 +33,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Picking the right Scrum event for an emerging decision
 A municipal payments team is finishing a Sprint with an incomplete fraud alert feature and a new regulatory notice from the payment processor. Managers propose replacing the Sprint Review with a slide deck, using the Daily Scrum as a status meeting for them, and skipping the Retrospective because the release is late. The Scrum Master needs to help the team use each event for its intended inspection and adaptation.
+:::
 
-## What you need to know
+## Match each formal event to its empirical purpose
 
 A Sprint is the containing event. It is fixed length and lasts one month or less. The Sprint contains Sprint Planning, Daily Scrums, development work, the Sprint Review, and the Sprint Retrospective. A new Sprint starts immediately after the previous one concludes. Scrum events create regularity and formal opportunities to inspect and adapt artifacts. If an event is removed or repurposed, the team loses a designed opportunity for transparency and learning. This does not mean every useful conversation must happen in a formal event. Developers may adapt their plan at other times too.
 
@@ -51,7 +51,91 @@ The Sprint Retrospective plans ways to increase quality and effectiveness. The S
 
 These events are related but not interchangeable. Planning establishes a goal and forecast. The Daily Scrum adjusts near-term work toward that goal. The Review inspects the product outcome with stakeholders and may alter the Product Backlog. The Retrospective inspects how the team worked and seeks effectiveness and quality improvements. A team can use additional meetings, but those meetings do not replace the formal purpose of an event. The Guide does not mandate a particular Daily Scrum question list, status board, or presentation format. It specifies purpose and constraints while allowing teams to choose useful tactics.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "psmi-l-006-events-cadence",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "The five formal Scrum events inside a Sprint",
+  "caption": "The Sprint is a container event of one month or less that holds the other four events.",
+  "trademark": "Illustrative diagram adapted from The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "nodes": [
+    {
+      "id": "sprint",
+      "label": "Sprint",
+      "sub": "Container, 1 month or less"
+    },
+    {
+      "id": "planning",
+      "label": "Sprint Planning",
+      "sub": "Max 8h for 1 month"
+    },
+    {
+      "id": "daily",
+      "label": "Daily Scrum",
+      "sub": "15 min daily"
+    },
+    {
+      "id": "review",
+      "label": "Sprint Review",
+      "sub": "Max 4h for 1 month"
+    },
+    {
+      "id": "retro",
+      "label": "Retrospective",
+      "sub": "Max 3h for 1 month"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Sprint container",
+      "note": "All work necessary to achieve the Product Goal happens inside consistent-length Sprints.",
+      "activeNodes": [
+        "sprint"
+      ]
+    },
+    {
+      "label": "2. Sprint Planning",
+      "note": "The Scrum Team aligns on why the Sprint is valuable, what can be Done, and how the work will get done.",
+      "activeNodes": [
+        "planning"
+      ]
+    },
+    {
+      "label": "3. Daily Scrum",
+      "note": "Developers inspect progress toward the Sprint Goal and adapt the Sprint Backlog for the next working day.",
+      "activeNodes": [
+        "daily"
+      ]
+    },
+    {
+      "label": "4. Sprint Review",
+      "note": "The Scrum Team and stakeholders inspect the outcome of the Sprint and determine future adaptations.",
+      "activeNodes": [
+        "review"
+      ]
+    },
+    {
+      "label": "5. Sprint Retrospective",
+      "note": "The Scrum Team plans ways to increase quality and effectiveness for future Sprints.",
+      "activeNodes": [
+        "retro"
+      ]
+    }
+  ]
+}
+```
+
+## Compare the purpose and timebox of all five Scrum events
+
+| Situation | Scrum interpretation | Practical next step |
+|---|---|---|
+| A new Sprint needs a goal and delivery plan | Sprint Planning | Sprint Goal, selected work, and plan |
+| Developers need to adapt work for tomorrow | Daily Scrum | Actionable plan toward the Sprint Goal |
+| Stakeholders need to inspect product outcome | Sprint Review | Product discussion and possible backlog adaptation |
+| Team wants to improve how it works | Sprint Retrospective | Quality and effectiveness improvement |
+
+## Route issues to the event designed for that adaptation
 
 For the payments Sprint, begin Planning with a discussion of why reducing duplicate charges matters now. Agree a Sprint Goal such as “Customers can identify and report a duplicate charge before payment settlement.” Developers select items they believe can be Done and create their delivery plan. They do not promise every request from the processor if the work would endanger the goal or lower quality. Scope can be clarified and renegotiated with the Product Owner as more is learned, provided the Sprint Goal is not endangered and quality does not decrease.
 
@@ -70,36 +154,31 @@ An event-purpose matrix helps decide where to take a topic:
 
 When urgency is high, keep the purpose and adapt the tactic. A concise Review can still support inspection and adaptation. A focused Retrospective can identify one meaningful change. Event timeboxes are maximums for a one-month Sprint, not target durations that every shorter Sprint must fill.
 
-## Comparison
+:::predict During a Daily Scrum, two Developers start debating an architectural redesign for 20 minutes. Where does that detailed discussion belong?
+The Daily Scrum is a 15-minute event to inspect progress toward the Sprint Goal and adapt the Sprint Backlog. Detailed problem-solving should happen immediately afterward with the relevant people.
+:::
 
-| Situation | Scrum interpretation | Practical next step |
-|---|---|---|
-| A new Sprint needs a goal and delivery plan | Sprint Planning | Sprint Goal, selected work, and plan |
-| Developers need to adapt work for tomorrow | Daily Scrum | Actionable plan toward the Sprint Goal |
-| Stakeholders need to inspect product outcome | Sprint Review | Product discussion and possible backlog adaptation |
-| Team wants to improve how it works | Sprint Retrospective | Quality and effectiveness improvement |
-
-## Common pitfalls
-
+:::warning Avoid replacing formal events with ad-hoc status meetings
 - **Using the Daily Scrum as a manager report.** Its purpose is for Developers to inspect progress and adapt their Sprint Backlog.
 - **Treating the Review as a demo only.** The team and stakeholders inspect outcomes and consider how to adapt.
 - **Treating the Review as a release gate.** A usable Increment may be delivered before the Review.
 - **Skipping the Retrospective during pressure.** That removes a formal opportunity to improve quality and effectiveness.
 - **Confusing event timeboxes.** For a one-month Sprint, Planning is at most eight hours, Review four, Retrospective three, and Daily Scrum 15 minutes.
 - **Believing Developers can change the plan only during Daily Scrum.** They can adapt and re-plan throughout the day.
+:::
 
-## Exam focus
-
+:::exam-lens Verify event participants, focus, and maximum timeboxes
 - Select the event by its purpose, not by who requests a meeting.
 - Distinguish product inspection at Review from process inspection at Retrospective.
 - Explain the three Planning topics and resulting Sprint Backlog.
 - Identify the Daily Scrum as a 15-minute event for Developers.
 - Apply the maximum timeboxes for a one-month Sprint and recognize shorter events.
 
-## Summary
+Key takeaways:
 
 - Sprint Planning establishes why, what, and how for the Sprint.
 - The Daily Scrum helps Developers adapt toward the Sprint Goal.
 - The Sprint Review inspects product outcomes with stakeholders.
 - The Retrospective plans improvements to quality and effectiveness.
 - Events are formal opportunities for inspection and adaptation.
+:::

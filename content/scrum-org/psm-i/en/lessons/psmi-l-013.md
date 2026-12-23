@@ -29,11 +29,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Delivery pressure tempts leaders to take back decisions
 A regional hospital software team has two days left in a Sprint when its identity provider changes an API response. A department director asks the Scrum Master to assign the remaining work and promise a delivery date. The team must respond to the new evidence while preserving its Sprint Goal and taking responsibility for its own plan.
+:::
 
-## What you need to know
+## Support self-management inside clear boundaries
 
 ### What self-management means
 
@@ -67,7 +67,7 @@ When scope pressure appears, make the trade-off explicit. A Product Owner may cl
 
 Transparency matters because a status label can conceal risk. “In progress” does not tell stakeholders whether the identity provider test passed, whether the Increment meets the Definition of Done, or whether the goal remains feasible. A useful update names the observed fact, its effect, and the next decision needed. This makes inspection possible and gives the team room to adapt instead of defending a stale promise.
 
-## How it works in practice
+## Protect team autonomy while keeping risks visible
 
 At the Daily Scrum, the Developers inspect the Sprint Goal and discover the new response field. They update the Sprint Backlog to show a spike for reproducing the change, a paired adapter task, and a test of the existing authentication flow. They ask the Product Owner whether the optional department dashboard can move out of the Sprint while keeping the pilot objective. The Product Owner confirms the dashboard is lower priority. The team decides who pairs, when to run the test, and how to keep the Increment releasable. The Scrum Master contacts the platform group to get a safe test tenant and helps the director understand the revised forecast. The team reports the risk and evidence, not an unsupported guarantee. If the pilot goal cannot be achieved without lowering quality, they make that fact visible and discuss options with the Product Owner.
 
@@ -77,24 +77,28 @@ At the Daily Scrum, the Developers inspect the Sprint Goal and discover the new 
 | Lower-value scope competes with the goal | Developers and Product Owner negotiate Sprint scope | Make the goal and trade-off visible |
 | Security rule constrains deployment | Team follows the constraint and finds a compliant route | Work with the organization on the blocking review |
 
-## Common pitfalls
+:::predict Who decides internally who does what, when, and how inside a Scrum Team?
+Scrum Teams are self-managing, meaning they internally decide who does what, when, and how.
+:::
 
+:::warning Avoid rescuing the team with directive task assignment
 - Assigning tasks to individuals because a deadline is close. Let Developers organize the work and make capacity visible.
 - Treating the Sprint Backlog as fixed after Planning. Update it when inspection changes the best plan.
 - Confusing self-management with absence of accountability. Keep the Sprint Goal, Definition of Done, and Product Goal visible.
 - Letting a stakeholder insert urgent work directly into a developer’s queue. Bring the request to the Product Owner and discuss its effect.
 - Using individual utilization as the main success measure. Inspect outcomes, quality, and progress toward the goal.
+:::
 
-## Exam focus
-
+:::exam-lens Recognize what self-managing Scrum Teams decide internally
 - Distinguish team-owned decisions about who, when, and how from Product Owner accountability for value and ordering.
 - Choose an enabling Scrum Master response that develops team self-management.
 - Use the Sprint Goal and Definition of Done to reason about adaptation under pressure.
 - Recognize that Developers update their Sprint Backlog plan during the Sprint.
 
-## Summary
+Key takeaways:
 
 - Self-management gives the team authority over how it organizes work within Scrum goals and constraints.
 - The Product Owner orders work and collaborates on scope; Developers own the Sprint plan.
 - The Scrum Master enables effectiveness and removes impediments without assigning the team’s tasks.
 - Visible evidence lets the team adapt while maintaining quality.
+:::

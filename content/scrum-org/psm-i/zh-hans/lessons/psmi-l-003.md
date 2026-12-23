@@ -1,16 +1,32 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-003
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+lang: zh-hans
 title: 在压力增大时践行 Scrum 价值观
 summary: 在艰难的团队决策中践行承诺、专注、开放、尊重和勇气。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+  - decisions that are made, the steps taken, and the way Scrum is used
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Scrum is based on empiricism, self-management, and continual improvement
+  - apply to the Scrum Team
 ---
 
-## 情景
-
+:::brief 发布压力考验承诺、勇气与开放
 某市政档案团队正在为一次公开演示准备新的许可工作流。一位高级经理要求开发人员在 Sprint 评审中隐瞒一项尚未解决的数据保留缺陷，因为发布日期已经公布。团队担心升级问题会损害关系，但在缺乏明确结论的情况下发布，可能会暴露居民记录。Scrum Master 帮助团队公开讨论此事，并决定如何保护 Sprint 目标和产品用户。
+:::
 
-## 你需要了解的内容
+## 将五项 Scrum 价值观应用于真实权衡
 
 ### 价值观指导行为，而不是口号
 
@@ -44,7 +60,55 @@ Scrum 价值观并未把每项决策都交给 Scrum Master。产品负责人负�
 | 尊重 | 人们可以质疑观点，而不进行人身攻击 | 因职位资历而让某个角色噤声 |
 | 勇气 | 团队提出棘手风险并着手处理 | 为了显得果断而采取不安全行动 |
 
-## 实践中的运用方式
+```oca-lab
+{
+  "id": "psmi-l-003-values-pressure",
+  "type": "branch",
+  "title": "在截止压力下辅导团队",
+  "prompt": "高级经理要求团队在周五评审前将未经测试的支付修复标为 Done。请选择 Scrum Master 的回应。",
+  "trademark": "基于 The 2020 Scrum Guide (CC BY-SA 4.0) 的浏览器模拟。Scrum.org 与 Professional Scrum Master 是 Scrum.org 的商标。OpenCert Academy 与 Scrum.org 无隶属关系。",
+  "start": "pressure",
+  "nodes": {
+    "pressure": {
+      "prompt": "经理称拒绝标为 Done 是缺乏承诺。Scrum Master 首先应促成什么？",
+      "choices": [
+        {
+          "label": "向所有人透明展示 Definition of Done 与缺陷风险",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "经理与团队共同检验了真实的发布风险",
+          "explain": "开放与勇气保护信任，并确保决策基于真实质量证据。"
+        },
+        {
+          "label": "私下先标为 Done，下个 Sprint 再补测试",
+          "verdict": "avoid",
+          "outcome": "隐藏风险进入 Increment 并破坏利益相关者信任",
+          "explain": "未完成工作不属于 Increment，且破坏经验透明性。"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "现在所有人都能看到未测试风险。团队应如何尊重地推进？",
+      "choices": [
+        {
+          "label": "聚焦 Sprint Goal，并与 Product Owner 讨论可行选项",
+          "verdict": "best",
+          "outcome": "团队对如实进展与安全适应计划达成共识",
+          "explain": "尊重、专注与承诺引导团队在不掩盖质量缺口的前提下做出务实权衡。"
+        },
+        {
+          "label": "不经 Scrum Team 直接向上级投诉该经理",
+          "verdict": "avoid",
+          "outcome": "冲突升级，团队自我管理能力被削弱",
+          "explain": "促成透明对话更能支持相互尊重与共同学习。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 在截止压力下体现开放与尊重
 
 档案团队在非生产环境中复现了保留缺陷。团队记录受影响的工作流、触发条件和缺失的删除行为，但不包含居民标识信息。开发人员评估该缺陷是否会导致工作流无法符合完成的定义。他们向产品负责人说明，在解决质量问题或安全地调整相关范围之前，该功能还不能算作可用的增量。
 
@@ -54,25 +118,29 @@ Scrum 团队审查各种选项。如果解决缺陷仍有助于 Sprint 目标，
 
 Scrum Master 可以向组织说明透明信息为何重要，并帮助消除建立安全测试环境的障碍。Scrum Master 不应充当团队处理每次艰难对话的发言人，因为这可能妨碍开发人员和利益相关者建立直接协作。如有请求或确有需要，Scrum Master 可以主持交流，同时让决策仍由 Scrum 定义的职责承担者作出。
 
-## 常见误区
+:::predict 利益相关者要求 Developers 在高管演示结束后再公开已知缺陷。哪些 Scrum 价值观受到直接挑战？
+开放（Openness）和勇气（Courage）受到挑战，因为隐瞒缺陷会侵蚀透明性并破坏利益相关者信任。
+:::
 
+:::warning 避免将价值观变成空洞口号
 - **把截止日期承诺当成承诺。** 承诺是面向目标和相互支持的，并在条件变化时诚实地进行调整。
 - **把开放当成可以暴露敏感记录的许可。** 在保护个人数据的同时，分享风险和证据。
 - **以尊重为由回避分歧。** 尊重地提出质疑可以改善决策；沉默可能掩盖重要信息。
 - **把勇气等同于单方面行动。** 提出问题、检查证据，并协作制定安全的应对措施。
 - **把所有冲突都交给 Scrum Master 处理。** Scrum Master 支持团队效能，而团队和产品负责人仍承担各自职责。
+:::
 
-## 考试重点
-
+:::exam-lens 在团队冲突中识别符合价值观的行为
 - 识别在面对令人不安的问题时作出坦诚回应所体现的 Scrum 价值观。
 - 区分对目标的承诺与对固定范围的保证。
 - 选择能让分歧得到安全且有益处理的行为。
 - 在不改变 Scrum 职责分工的前提下践行价值观。
 
-## 总结
+核心要点：
 
 - Scrum 价值观指导决策、行动和行为。
 - 承诺支持目标和彼此，而不是隐瞒不确定性。
 - 专注使精力围绕有意义的 Sprint 进展展开。
 - 开放和尊重让人们能够揭示风险并质疑观点。
 - 勇气意味着负责任且透明地解决棘手问题。
+:::

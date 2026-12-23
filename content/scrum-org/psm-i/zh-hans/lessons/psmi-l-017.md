@@ -1,16 +1,31 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-017
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-1
+lang: zh-hans
 title: 预测结果并规划发布
 summary: 根据当前证据制定发布预测，明确假设，并随着情况变化更新预测。
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+  - Developing People and Teams
 ---
 
-## 场景
-
+:::brief 高管要求依据有限数据给出固定发布日期
 一家公共交通机构正在为季节性服务调整准备一项乘客提醒功能。团队尚未与乘客测试消息送达情况，产品负责人就被要求承诺一个确切的上线日期。领导者需要一份有用的预测和一项能够随着证据出现而调整的发布决策。
+:::
 
-## 你需要了解的内容
+## 将预测定义为经验预期而非保证
 
 ### 预测是基于信息作出的预期
 预测利用当前已知信息来估计未来可能出现的结果。这并不意味着不确定性已经消失。Scrum.org 将预测与发布计划列为 PSM I 的一个关注领域。预测可以支持关于时间、范围或投资的决策，但应明确呈现其假设和不确定性。没有依据的日期会造成虚假的信心，并鼓励损害质量的范围变更。
@@ -32,7 +47,70 @@ summary: 根据当前证据制定发布预测，明确假设，并随着情况�
 
 不要混淆 Sprint 计划和发布计划。Sprint 计划会确定 Sprint 目标、选定的产品待办事项以及交付增量的计划。发布计划考虑的是更广泛的产品成果和时间安排。无论哪种会议，都无法脱离证据保证未来日期。Scrum 活动提供检查和调整的机会，而产品负责人仍对最大化产品价值负责。
 
-## 实际运作方式
+```oca-walkthrough
+{
+  "id": "psmi-l-017-forecast-flow",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "跨 Sprint 的经验预测流程",
+  "caption": "随着真实 Done 的 Increment 取代早期假设，发布预测会不断改进。",
+  "trademark": "基于 The 2020 Scrum Guide (CC BY-SA 4.0) 改编的示意图。Scrum.org 与 Professional Scrum Master 是 Scrum.org 的商标。OpenCert Academy 与 Scrum.org 无隶属关系。",
+  "nodes": [
+    {
+      "id": "goal",
+      "label": "Product Goal",
+      "sub": "目标成果"
+    },
+    {
+      "id": "backlog",
+      "label": "有序 Backlog",
+      "sub": "范围选项"
+    },
+    {
+      "id": "delivery",
+      "label": "Done 的 Increment",
+      "sub": "经验节奏"
+    },
+    {
+      "id": "forecast",
+      "label": "更新后的预测",
+      "sub": "区间与权衡"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 定义目标成果",
+      "note": "将预测锚定于 Product Goal，而不是任意的功能数量。",
+      "activeNodes": [
+        "goal"
+      ]
+    },
+    {
+      "label": "2. 排列范围选项",
+      "note": "Product Owner 按价值、风险与学习优先级排序条目。",
+      "activeNodes": [
+        "backlog"
+      ]
+    },
+    {
+      "label": "3. 衡量 Done 交付",
+      "note": "将满足 Definition of Done 的已完成 Increment 作为经验依据。",
+      "activeNodes": [
+        "delivery"
+      ]
+    },
+    {
+      "label": "4. 刷新预测",
+      "note": "更新预期区间，并与利益相关者讨论范围或日期的权衡。",
+      "activeNodes": [
+        "forecast"
+      ]
+    }
+  ]
+}
+```
+
+## 沟通区间并随证据更新计划
 
 公共交通团队有三个已完成 Sprint 的交付数据，但新的提醒服务依赖外部消息网关和乘客测试。产品负责人明确发布问题：“在季节性时刻表开始之前，试点线路上的乘客能否收到清晰的服务中断提醒？”团队将网关集成、无障碍审查和运营支持列为不确定因素。
 
@@ -47,26 +125,30 @@ summary: 根据当前证据制定发布预测，明确假设，并随着情况�
 | 发布决策 | 现在交付这个已完成的增量是否合适？ | 每位利益相关者都会认同这个选择 |
 | 产品目标 | 什么未来状态为 Scrum 团队提供指引？ | 每项待办事项的详细进度安排 |
 
-## 常见误区
+:::predict 为什么团队应该用区间而非单一保证日期来沟通预测？
+产品工作充满不确定性与涌现需求；用真实 Sprint 结果持续更新的区间能支持诚实权衡，而非制造虚假确定性。
+:::
 
+:::warning 避免将速率（velocity）当作生产力承诺
 - **把估算称为承诺。** 说明假设，并在证据变化时重新审视预测。
 - **把以往吞吐量当作有保证的速度。** 检查产能、工作类型和条件是否具有可比性。
 - **把 Sprint 评审当作发布审批会议。** 该活动用于检查成果并进行调整，不是强制性的发布关卡。
 - **只规划日期，不规划成果。** 说明发布应实现的用户或产品结果。
 - **为守住对外公布的目标而降低质量。** 坚持完成的定义，并调整范围或时间安排。
 - **发布计划完成后就冻结范围。** 根据证据和利益相关者反馈灵活调整排列顺序。
+:::
 
-## 考试重点
-
+:::exam-lens 识别诚实的经验预测与发布规划
 - 区分预测与保证或固定范围承诺。
 - 明确产品负责人在产品和发布决策中的职责，以及开发人员在 Sprint 预测中的职责。
 - 使用经验性证据，同时承认不确定性和假设。
 - 认识到在适当情况下，已完成的增量可以在 Sprint 评审前发布。
 
-## 总结
+核心要点：
 
 - 预测为决策提供支持，同时使不确定性清晰可见。
 - 发布计划需要持续更新，并可根据证据进行调整。
 - 产品负责人负责管理产品价值和待办事项的排列顺序。
 - 开发人员预测为实现 Sprint 目标而开展的工作。
 - 即使面临日期压力，质量和完成的定义仍然适用。
+:::

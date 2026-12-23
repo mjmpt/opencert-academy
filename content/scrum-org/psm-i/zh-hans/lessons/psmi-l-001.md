@@ -1,16 +1,32 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-001
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+lang: zh-hans
 title: 让工作和证据清晰可见
 summary: 运用透明性，形成一幅关于工作和成果的共享、可检查的图景。
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The emergent process and work must be visible
+  - Transparency enables inspection
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - based on empiricism, self-management, and continual improvement
+  - Understanding and Applying the Scrum Framework
 ---
 
-## 情景
-
+:::brief 患者门户评审暴露了隐藏的验证工作
 某地区医疗服务团队负责维护一个患者预约门户。在 Sprint 评审会上，领导看到一个经过精心打磨的搜索界面，并听说团队即将完成工作，但线上服务仍无法满足需要无障碍导航的用户。工作看板把该功能标记为已完成，因为编码已经结束，但测试和无障碍审查仍未记录。Scrum Master 帮助团队展示实际状态及其质量证据，让所有人都能检查同一情况。
+:::
 
-## 需要了解的内容
+## 围绕工件与证据建立共享透明性
 
 ### 透明性是做出有效决策的前提
 
@@ -41,7 +57,7 @@ Sprint 待办列表是由开发人员制定并供其使用的计划。随着新�
 | 产品成果 | 利益相关者检视可用的成果及其局限 | 用幻灯片介绍无法使用的功能 |
 | 产品方向 | 大家理解产品目标和已排序的产品待办列表 | 只有管理人员知道的私有路线图 |
 
-## 实践中的运作方式
+## 在门户评审中应用 Definition of Done
 
 预约团队商定，只有在门户改进已集成、自动化检查通过且无障碍审查完成后，该项更改才算完成。这些是针对该产品选定的本地质量衡量标准，并非适用于所有 Scrum 团队的检查清单。工作期间，团队更新 Sprint 待办列表，显示有一项工作正在等待无障碍审查。界面代码合并后，团队不会仅因此就把该项工作标记为完成。
 
@@ -60,25 +76,29 @@ Next inspection: Compare completion with the prior flow and observe users.
 
 Scrum Master 可以通过提出中立的问题来支持透明性：“有什么证据支持这个状态？”“这项工作的完成意味着什么？”“还有谁不知道这个约束？”这些问题能促使团队提高可见性，同时不接管团队的计划。开发人员仍需对 Sprint 待办列表负责，并通过遵循完成的定义来贯彻质量。产品负责人仍需负责确保产品待办列表透明、可见且易于理解。
 
-## 常见误区
+:::predict 由于编码已完成，看板将预约功能标为完成 90%，但无障碍评审尚未开始。该项是否属于 Increment？
+否。在工作满足约定的 Definition of Done 之前，它不属于 Increment，也不应报告为已完成。
+:::
 
+:::warning 避免用形式化状态报告掩盖未完成工作
 - **把活动报告成价值。** 统计已完成的成果及其可用状态，而不是举行了多少次会议或编写了多少行代码。
 - **认为有看板就有了透明性。** 明确各列和标签的含义，并及时更新。
 - **隐藏尚未完成的验证。** 展示剩余工作，并说明该项工作是否满足完成的定义。
 - **展示指标时不说明其局限。** 得出结论前，说明样本、时间段和不确定性。
 - **混淆本地做法与 Scrum 要求。** 使用有帮助的工具，同时保留工件和事件的目的。
+:::
 
-## 考试重点
-
+:::exam-lens 检验工件是否真实反映现状
 - 说明为什么透明性必须先于有意义的检视。
 - 识别工件承诺如何支持共同理解。
 - 区分关于成果的证据与缺乏依据的解释。
 - 判断何时状态表示方式掩盖了未完成的工作或质量问题。
 
-## 总结
+核心要点：
 
 - 经验主义以观察和经验为决策依据。
 - 透明性让工作、成果和相关的不确定性清晰易懂。
 - 如果工件没有反映真实状态，检视就可能产生误导。
 - 产品待办列表、Sprint 待办列表和增量各自都有一项承诺。
 - 不满足完成的定义的工作不属于增量。
+:::

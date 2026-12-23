@@ -1,16 +1,30 @@
 ---
-exam: psm-i
-lang: zh-hans
 id: psmi-l-016
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-people-3
+lang: zh-hans
 title: 引导团队朝着自身改进
 summary: 帮助团队审视自身证据、选择一项改进，并了解这项改变是否带来了帮助。
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+- url: https://www.scrum.org/resources/scrum-guide
+  title: The Scrum Guide (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Scrum is defined completely in the Scrum Guide
 ---
 
-## 情境
-
+:::brief 反复出现的障碍需要辅导而非代劳
 一家地区性住房非营利组织有一个 Scrum 团队，每当数据库专家不在时，他们就无法实现 Sprint 目标。在一次回顾中，开发人员请求 Scrum Master 指派备份职责并批准轮换安排。Scrum Master 需要帮助他们看清这一模式并选择一项实验，同时不接管他们的决策。
+:::
 
-## 需要了解的内容
+## 采取基于观察的辅导立场
 
 ### 作为一种立场的教练
 教练帮助人们审视情境、明确想要改进的方面，并找到自己的下一步。这不同于指导，指导是由一个人规定答案；也不同于教学，教学是由某人讲解学习者欠缺的知识。Scrum Master 可以根据情况需要采用不同立场，但应有意识地作出选择。在本例中，开发人员比外部引导者更了解自己的工作。现成的人员安排方案可能掩盖依赖关系的成因，并使团队下次遇到问题时仍等待批准。
@@ -32,7 +46,55 @@ Scrum.org 将 Coaching 列为“Developing People and Teams”中的一个重点
 
 没有哪种立场必然更好。安全事故可能需要依据既定事故流程给出明确指示。学习型对话可能更需要提问和反思。Scrum Master 应明确说明立场的转换：“我有一项相关的安全要求需要解释，之后我们可以决定如何将它纳入工作。”这样可以保护信任，因为参与者能够区分约束和建议。
 
-## 实践中的运用
+```oca-lab
+{
+  "id": "psmi-l-016-coaching-stance",
+  "type": "branch",
+  "title": "为反复出现的阻塞选择辅导立场",
+  "prompt": "连续三个 Sprint 外部评审都拖慢了收尾工作。一位 Developer 请 Scrum Master 负责去催促评审人。请选择回应方式。",
+  "trademark": "基于 The 2020 Scrum Guide (CC BY-SA 4.0) 的浏览器模拟。Scrum.org 与 Professional Scrum Master 是 Scrum.org 的商标。OpenCert Academy 与 Scrum.org 无隶属关系。",
+  "start": "blocker",
+  "nodes": {
+    "blocker": {
+      "prompt": "团队希望 Scrum Master 立刻介入解决。哪种回应更能建立长期能力？",
+      "choices": [
+        {
+          "label": "分享观察到的模式，询问团队有哪些缩短等待的选项",
+          "next": "system",
+          "verdict": "best",
+          "outcome": "团队想出了提前邀请评审人与可视化等待时间的办法",
+          "explain": "辅导帮助人们识别系统模式并培养自身解题能力。"
+        },
+        {
+          "label": "每个 Sprint 都亲自替团队催促评审人作为固定服务",
+          "verdict": "avoid",
+          "outcome": "团队形成依赖，底层等待问题始终未改善",
+          "explain": "包办代替只是掩盖了组织障碍，而非解决问题。"
+        }
+      ]
+    },
+    "system": {
+      "prompt": "团队意识到评审政策强制要求外部团队签字。Scrum Master 下一步该做什么？",
+      "choices": [
+        {
+          "label": "让延迟透明化，并与管理者合作消除组织级约束",
+          "verdict": "best",
+          "outcome": "团队获得成长，同时系统性障碍也得到公开处理",
+          "explain": "Scrum Master 通过协助移除超出团队直接控制范围的障碍来服务组织。"
+        },
+        {
+          "label": "告诉团队悄悄忽略该评审政策",
+          "verdict": "avoid",
+          "outcome": "暗中违规带来严重的治理与质量风险",
+          "explain": "公开面对系统约束才能保护信任与组织安全。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 区分辅导、指导、教学与引导
 
 在回顾会上，Scrum Master 说：“过去两个 Sprint 中，有一项工作在某个人不在时受阻。探讨一下这个模式有帮助吗？”团队表示同意。引导者询问哪些工作停了下来，Developers 指出，只有一人能够评审数据库变更。他们检查工作流看板，发现评审在 Sprint 后期才开始。
 
@@ -48,26 +110,30 @@ Scrum Master 询问什么小改变可以用来测试不同做法。团队提议�
 | 引导 | 支持小组流程 | 参与者需要公平的讨论结构 |
 | 指示 | 给出明确指令或约束 | 眼前的安全、政策或事故需要对此作出要求 |
 
-## 常见误区
+:::predict 当团队反复未达成 Sprint Goal 时，辅导（coaching）与教学（teaching）有何不同？
+教学直接传授新知识或实践，而辅导通过基于观察的开放式提问帮助团队自己发现并拥有改进方案。
+:::
 
+:::warning 避免替团队解决反复出现的问题
 - **在了解问题之前就给出答案。** 先询问团队观察到了什么，以及什么结果最重要。
 - **把引导式问题变成伪装的建议。** 需要建议时就直说，然后让团队决定。
 - **把教练当作沉默不语。** 如果相关事实、约束和专业知识能帮助团队采取行动，就应当分享。
 - **责怪专家。** 应检查工作流、访问权限和知识分布等系统状况。
 - **把实验变成 Scrum Master 的任务。** 让 Developers 自行选择并检查工作方法。
 - **期待一次对话就能消除结构性障碍。** 跟进问题，并帮助组织处理团队无法控制的障碍。
+:::
 
-## 考试重点
-
+:::exam-lens 选择能建立持久能力的 Scrum Master 立场
 - 选择能够支持学习并保留团队自主权的教练式回应。
 - 根据情境中的需求区分教练、教学、指导、引导和指示。
 - 使用可观察的证据和开放式问题，而不是对动机作出假设。
 - 认识到 Scrum Master 应帮助消除障碍，同时由团队决定如何开展工作。
 
-## 总结
+核心要点：
 
 - 教练支持反思和自主选择的行动。
 - 具体观察为对话提供中立的起点。
 - 需要知识、引导或指示时，Scrum Master 可以转换立场。
 - Developers 决定如何管理工作并检查实验。
 - 组织层面的障碍可能需要团队之外的行动。
+:::

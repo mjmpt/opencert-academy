@@ -29,11 +29,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief A tense retrospective stalls on blame and silence
 A public transit agency’s Scrum Team is reviewing a proposed service alert. At the Sprint Review, operations staff dominate the discussion, while a screen-reader user representative and two Developers have not spoken. The group is debating implementation details before agreeing what rider problem matters. The Scrum Master must help the participants make progress without deciding the product solution for them.
+:::
 
-## What you need to know
+## Facilitate collaboration toward a usable decision
 
 ### Facilitation serves an agreed purpose
 
@@ -67,7 +67,55 @@ Facilitation can also be shared. Developers can lead a Daily Scrum. A stakeholde
 
 After an event, inspect its effectiveness. Did participants understand the purpose? Did the right people contribute? Did the discussion reach a useful outcome? Did the group leave with a clear next step? The Sprint Retrospective is an opportunity for the Scrum Team to inspect its interactions and improve. A facilitator can ask the team to change the format, but the team should participate in designing the improvement.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "psmi-l-015-facilitate-retro",
+  "type": "branch",
+  "title": "Facilitate a stalled Sprint Retrospective",
+  "prompt": "A retrospective turns tense after a missed Sprint Goal. Two members argue about blame while others stay silent. Choose the Scrum Master's facilitation move.",
+  "trademark": "Browser simulation based on The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "start": "tension",
+  "nodes": {
+    "tension": {
+      "prompt": "The conversation is stuck on who caused the defect. How do you refocus the room?",
+      "choices": [
+        {
+          "label": "Pause the debate, restate the event purpose, and invite written observations from everyone",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "All members surface system factors such as unclear acceptance criteria",
+          "explain": "Structured participation creates psychological safety and shifts focus from blame to evidence."
+        },
+        {
+          "label": "Take over the discussion and tell the team which process change to adopt",
+          "verdict": "avoid",
+          "outcome": "The team complies passively without owning the improvement",
+          "explain": "Facilitation serves the team's decision-making rather than replacing it."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The team lists five possible improvements. What turns discussion into progress?",
+      "choices": [
+        {
+          "label": "Help the team select one or two concrete improvements to address soonest",
+          "verdict": "best",
+          "outcome": "The team commits to a small, inspectable improvement for the next Sprint",
+          "explain": "Focused improvements are more likely to be completed and inspected in the next Retrospective."
+        },
+        {
+          "label": "Log all five ideas in a document with no owner or next review date",
+          "verdict": "avoid",
+          "outcome": "Good insights fade without changing how the team works",
+          "explain": "The Retrospective should conclude with actionable ways to increase quality and effectiveness."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Design inclusive participation for different voices
 
 The Scrum Master opens by stating the review objective: learn whether the alert concept helps riders identify a service disruption and what should be explored next. The facilitator asks participants to silently write one observation about the current alert and one question about the proposed design. The transit operators explain dispatch timing. The rider representative describes how the icon is announced by a screen reader. Developers show a small working increment and name an unresolved risk. The group compares options against rider comprehension, accessibility, and operational feasibility. When implementation debate begins again, the facilitator asks which evidence would distinguish the options. The Product Owner summarizes the value trade-off and records a backlog question for further refinement. The Review ends with the changed understanding and owners for follow-up, not a forced vote. Developers retain control of the Sprint plan and the Product Owner retains backlog ordering accountability.
 
@@ -78,24 +126,28 @@ The Scrum Master opens by stating the review objective: learn whether the alert 
 | Group cannot reach agreement | Record uncertainty and identify accountable next decision | Keep disagreement respectful and visible |
 | A useful outcome needs more discovery | Define a focused follow-up question | Help the Product Owner and team inspect the result |
 
-## Common pitfalls
+:::predict During a Sprint Retrospective, two vocal members dominate while three others stay silent. What should the Scrum Master do?
+Adjust the facilitation format, such as silent writing or small pairs, so everyone can contribute safely and the team focuses on actionable improvements.
+:::
 
+:::warning Avoid letting the loudest voice dominate or forcing consensus
 - Confusing facilitation with making the decision. Support the group’s process and leave accountable choices with the right role.
 - Using round-robin speaking without a purpose. Choose participation methods that address the actual barrier.
 - Treating consensus as mandatory. Make evidence and decision ownership clear.
 - Allowing a loud stakeholder to define the product need alone. Invite relevant perspectives and inspect the evidence.
 - Ending without a record or next step. Summarize learning, uncertainty, and ownership.
+:::
 
-## Exam focus
-
+:::exam-lens Choose facilitation moves that serve the event's purpose
 - Recognize facilitation as helping participants toward an agreed objective.
 - Select a Scrum Master action that supports participation and ownership.
 - Keep the purpose of Scrum events clear while choosing suitable techniques.
 - Distinguish facilitating a product discussion from owning product decisions.
 
-## Summary
+Key takeaways:
 
 - Good facilitation makes purpose and decision boundaries clear.
 - Inclusive participation helps the group inspect more relevant evidence.
 - The Scrum Master can use structure without prescribing the answer.
 - A useful event closes with learning, uncertainty, and next actions made visible.
+:::

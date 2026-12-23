@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Release pressure tests commitment, courage, and openness
 A municipal records team is preparing a new permit workflow for a public demonstration. A senior manager asks the Developers to hide an unresolved data-retention defect from the Sprint Review because the launch date has already been announced. The team is concerned that escalation will damage relationships, but releasing without clarity could expose residents' records. The Scrum Master helps the team discuss the issue openly and decide how to protect the Sprint Goal and product users.
+:::
 
-## What you need to know
+## Apply the five Scrum values to real trade-offs
 
 ### Values guide behavior, not slogans
 
@@ -69,7 +69,55 @@ When a stakeholder asks for concealment, the team can explain the observed defec
 | Respect | People can challenge ideas without personal attack | Silencing a role because of seniority |
 | Courage | The team raises a difficult risk and works on it | Taking unsafe action to appear decisive |
 
-## How it works in practice
+```oca-lab
+{
+  "id": "psmi-l-003-values-pressure",
+  "type": "branch",
+  "title": "Coach the team through deadline pressure",
+  "prompt": "A senior manager asks the team to mark an untested payment fix as Done before a Friday review. Choose how the Scrum Master responds.",
+  "trademark": "Browser simulation based on The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "start": "pressure",
+  "nodes": {
+    "pressure": {
+      "prompt": "The manager says the team is not showing commitment if it refuses to mark the fix Done. What should the Scrum Master facilitate first?",
+      "choices": [
+        {
+          "label": "Make the Definition of Done and defect risk transparent to everyone",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The manager and team inspect the real release risk together",
+          "explain": "Openness and courage protect trust and ensure decisions rest on real quality evidence."
+        },
+        {
+          "label": "Agree to mark it Done privately and fix tests next Sprint",
+          "verdict": "avoid",
+          "outcome": "Hidden risk enters the Increment and damages stakeholder trust",
+          "explain": "Undone work is not part of the Increment and breaks empirical transparency."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "Now everyone sees the untested risk. How should the team move forward respectfully?",
+      "choices": [
+        {
+          "label": "Discuss options with the Product Owner while keeping the Sprint Goal in focus",
+          "verdict": "best",
+          "outcome": "The team commits to honest progress and a safe adaptation plan",
+          "explain": "Respect, focus, and commitment guide realistic trade-offs without concealing quality gaps."
+        },
+        {
+          "label": "Escalate the manager directly without involving the Scrum Team",
+          "verdict": "avoid",
+          "outcome": "Conflict deepens and team self-management weakens",
+          "explain": "Facilitating a transparent conversation supports mutual respect and shared learning."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Model openness and respect under deadline pressure
 
 The records team reproduces the retention defect in a non-production environment. It documents the affected workflow, the conditions, and the missing deletion behavior without including resident identifiers. Developers assess whether the defect prevents the workflow from meeting the Definition of Done. They explain to the Product Owner that the feature is not a usable Increment until the quality issue is resolved or the relevant scope is changed safely.
 
@@ -79,25 +127,29 @@ The Scrum Team reviews options. If resolving the defect still supports the Sprin
 
 The Scrum Master can coach the organization on why transparent information matters and help remove barriers to a safe test environment. The Scrum Master should not act as the team's spokesperson for every difficult conversation, because that can prevent Developers and stakeholders from building direct collaboration. The Scrum Master may facilitate if requested or needed, while leaving decisions with the accountabilities defined by Scrum.
 
-## Common pitfalls
+:::predict A stakeholder asks Developers to hide a known defect until after an executive demo. Which Scrum values are directly challenged?
+Openness and courage are challenged because hiding defects erodes transparency and undermines trust with stakeholders.
+:::
 
+:::warning Avoid turning values into compliance slogans
 - **Calling a deadline promise commitment.** Commitment is to goals and mutual support, with honest adaptation as conditions change.
 - **Treating openness as permission to expose sensitive records.** Share the risk and evidence while protecting personal data.
 - **Using respect to avoid disagreement.** Respectful challenge improves decisions; silence can hide important information.
 - **Equating courage with unilateral action.** Raise the issue, inspect evidence, and collaborate on a safe response.
 - **Assigning all conflict to the Scrum Master.** The Scrum Master supports effectiveness, while the team and Product Owner retain their accountabilities.
+:::
 
-## Exam focus
-
+:::exam-lens Recognize value-driven behavior in team conflicts
 - Identify the Scrum value reflected in an honest response to an uncomfortable problem.
 - Distinguish commitment to a goal from a guarantee of fixed scope.
 - Select behavior that makes disagreement safe and useful.
 - Apply values without changing Scrum accountabilities.
 
-## Summary
+Key takeaways:
 
 - Scrum values guide decisions, actions, and behavior.
 - Commitment supports goals and one another, not concealment of uncertainty.
 - Focus keeps effort oriented toward meaningful Sprint progress.
 - Openness and respect allow people to surface risks and challenge ideas.
 - Courage means addressing difficult problems responsibly and transparently.
+:::

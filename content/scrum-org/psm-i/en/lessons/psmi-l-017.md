@@ -30,11 +30,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Executives ask for a fixed release date from partial data
 A public transit agency is preparing a rider alert feature for a seasonal service change. The Product Owner is asked to promise an exact launch date before the team has tested message delivery with riders. Leaders need a useful forecast and a release decision that can adapt as evidence arrives.
+:::
 
-## What you need to know
+## Frame forecasts as empirical expectations, not guarantees
 
 ### Forecasts are informed expectations
 Forecasting uses what is currently known to estimate a possible future outcome. It is not a commitment that uncertainty has disappeared. Scrum.org lists Forecasting and Release Planning as a focus area for PSM I. A forecast can support a decision about timing, scope, or investment, but its assumptions and uncertainty should remain visible. A date without a basis can create false confidence and encourage scope changes that undermine quality.
@@ -56,7 +56,70 @@ A useful forecast identifies what is known, what remains uncertain, and what dec
 
 Do not confuse Sprint planning with release planning. Sprint Planning creates the Sprint Goal, selected Product Backlog items, and a plan for delivering the Increment. Release planning considers a broader product outcome and timing. Neither meeting can guarantee a future date independent of evidence. Scrum events create opportunities to inspect and adapt, while the Product Owner owns decisions intended to maximize product value.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "psmi-l-017-forecast-flow",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "Empirical forecasting across Sprints",
+  "caption": "Release forecasts improve as real Done Increments replace early assumptions.",
+  "trademark": "Illustrative diagram adapted from The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "nodes": [
+    {
+      "id": "goal",
+      "label": "Product Goal",
+      "sub": "Target outcome"
+    },
+    {
+      "id": "backlog",
+      "label": "Ordered Backlog",
+      "sub": "Scope options"
+    },
+    {
+      "id": "delivery",
+      "label": "Done Increments",
+      "sub": "Empirical pace"
+    },
+    {
+      "id": "forecast",
+      "label": "Updated Forecast",
+      "sub": "Range and trade-offs"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Define the target outcome",
+      "note": "Anchor forecasting to the Product Goal rather than an arbitrary feature count.",
+      "activeNodes": [
+        "goal"
+      ]
+    },
+    {
+      "label": "2. Order scope options",
+      "note": "The Product Owner orders items by value, risk, and learning priority.",
+      "activeNodes": [
+        "backlog"
+      ]
+    },
+    {
+      "label": "3. Measure Done delivery",
+      "note": "Use completed Increments meeting the Definition of Done as empirical evidence.",
+      "activeNodes": [
+        "delivery"
+      ]
+    },
+    {
+      "label": "4. Refresh the forecast",
+      "note": "Update the expected range and discuss scope or date trade-offs with stakeholders.",
+      "activeNodes": [
+        "forecast"
+      ]
+    }
+  ]
+}
+```
+
+## Communicate ranges and update plans as evidence arrives
 
 The transit team has three completed Sprints of delivery data, but the new alert service depends on an external message gateway and rider testing. The Product Owner frames the release question: “Can riders on the pilot route receive a clear disruption alert before the seasonal timetable begins?” The team identifies the gateway integration, accessibility review, and operational support as uncertainties.
 
@@ -71,26 +134,30 @@ After an Increment is Done, the Product Owner can decide whether to release it, 
 | Release decision | Is this Done Increment appropriate to deliver now? | That every stakeholder will prefer the choice |
 | Product Goal | What future state guides the Scrum Team? | A detailed schedule for every backlog item |
 
-## Common pitfalls
+:::predict Why should a team communicate a forecast as a range rather than a single guaranteed date?
+Product work involves uncertainty and emerging requirements; a range updated with real Sprint outcomes supports honest trade-offs instead of false certainty.
+:::
 
+:::warning Avoid presenting velocity as a productivity promise
 - **Calling an estimate a commitment.** Explain assumptions and revisit the forecast when evidence changes.
 - **Using past throughput as a guaranteed rate.** Check whether capacity, work type, and conditions are comparable.
 - **Treating the Sprint Review as a release approval meeting.** The event inspects outcomes and adapts; it is not a mandatory release gate.
 - **Planning only a date and not the outcome.** State the user or product result the release should achieve.
 - **Reducing quality to protect a public target.** Keep the Definition of Done intact and adapt scope or timing.
 - **Freezing scope after release planning.** Keep ordering responsive to evidence and stakeholder feedback.
+:::
 
-## Exam focus
-
+:::exam-lens Recognize honest empirical forecasting and release planning
 - Distinguish a forecast from a guarantee or fixed scope commitment.
 - Identify the Product Owner’s role in product and release decisions and the Developers’ role in their Sprint forecast.
 - Use empirical evidence while acknowledging uncertainty and assumptions.
 - Recognize that a Done Increment can be released before the Sprint Review when appropriate.
 
-## Summary
+Key takeaways:
 
 - Forecasts support decisions while making uncertainty visible.
 - Release planning is ongoing and can adapt to evidence.
 - The Product Owner manages product value and backlog ordering.
 - Developers forecast work toward a Sprint Goal.
 - Quality and the Definition of Done remain in force when dates are pressured.
+:::

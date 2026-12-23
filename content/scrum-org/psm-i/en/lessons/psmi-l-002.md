@@ -31,11 +31,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Billing team adapts after a failed checkout assumption
 A utilities provider is replacing a paper-based field inspection process with a mobile application. After the first Sprint, the team reports that the core form works, but technicians in a low-connectivity region cannot submit it reliably. The release plan assumed continuous connectivity, and a manager asks the team to keep the original schedule while gathering more data later. The Scrum Team needs to inspect what it has learned and adapt its next steps while the evidence is fresh.
+:::
 
-## What you need to know
+## Run short empirical loops anchored by evidence
 
 ### The empirical loop
 
@@ -53,7 +53,7 @@ The adaptation can be a change to the product, a revised plan, or a change to a 
 
 ### Data informs judgment but does not remove it
 
-Forecasts and charts can help teams understand what has happened. They cannot make complex work certain. The Scrum Guide cautions that in complex environments, only what has already happened may be used for forward-looking decision making. A trend is evidence for a forecast, not a promise. Teams should state the assumptions behind estimates and revisit them as results arrive.
+Forecasts and charts can help teams understand what has happened. They cannot make complex work certain. For complex work, the Scrum Guide grounds forecasts in observed results. Use the evidence from completed work to make the next decision. A trend is evidence for a forecast, not a promise. Teams should state the assumptions behind estimates and revisit them as results arrive.
 
 For example, “the last three deployments passed the connectivity test” is an observation. “All technicians will be able to submit reliably” is a broader claim that may not follow from the observed sample. The team can inspect the geographic and device coverage of its tests, then choose a useful experiment. The decision should match the uncertainty and risk. When the evidence is weak, a small safe test may be better than a broad redesign or a rigid release commitment.
 
@@ -66,7 +66,70 @@ A Sprint provides a fixed horizon for inspection, but it does not freeze all lea
 | A process problem recurs | Inspect the working process in Retrospective | Select an improvement and evaluate its effect |
 | Product direction loses relevance | Inspect outcomes and stakeholder needs | Product Owner reconsiders Product Goal or backlog order |
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "psmi-l-002-empiricism-loop",
+  "mode": "flow",
+  "platform": "Scrum Framework",
+  "title": "Empirical process control cycle in Scrum",
+  "caption": "Three empirical pillars turn visible observations into timely team adaptation.",
+  "trademark": "Illustrative diagram adapted from The 2020 Scrum Guide (CC BY-SA 4.0). Scrum.org and Professional Scrum Master are trademarks of Scrum.org. OpenCert Academy is not affiliated with Scrum.org.",
+  "nodes": [
+    {
+      "id": "transparency",
+      "label": "Transparency",
+      "sub": "Shared visible state"
+    },
+    {
+      "id": "inspection",
+      "label": "Inspection",
+      "sub": "Detect variance early"
+    },
+    {
+      "id": "adaptation",
+      "label": "Adaptation",
+      "sub": "Adjust plan or process"
+    },
+    {
+      "id": "learning",
+      "label": "Updated Artifact",
+      "sub": "Next observable increment"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Make state transparent",
+      "note": "The team exposes actual work, quality evidence, and remaining uncertainty in its artifacts.",
+      "activeNodes": [
+        "transparency"
+      ]
+    },
+    {
+      "label": "2. Inspect frequently",
+      "note": "Scrum events create regular opportunities to inspect progress toward goals and product outcomes.",
+      "activeNodes": [
+        "inspection"
+      ]
+    },
+    {
+      "label": "3. Adapt promptly",
+      "note": "When an aspect deviates outside acceptable limits, adjust the process or material as soon as possible.",
+      "activeNodes": [
+        "adaptation"
+      ]
+    },
+    {
+      "label": "4. Capture learning",
+      "note": "Reflect the updated understanding in the Product Backlog, Sprint Backlog, or working agreements.",
+      "activeNodes": [
+        "learning"
+      ]
+    }
+  ]
+}
+```
+
+## Close the inspection and adaptation loop promptly
 
 The field application team receives reports from three technicians who worked in areas with intermittent service. The developers first reproduce the failure with a device in airplane mode, then inspect logs and confirm that the form data disappears after submission fails. This establishes a more precise observation than “mobile sync is broken.” The team notes which app version, workflow, and network condition produced the issue.
 
@@ -85,25 +148,29 @@ Follow-up: inspect duplicate handling with dispatch users at Review.
 
 This record does not replace the Scrum artifacts. It helps the team communicate what it learned and why it changed its plan. The Sprint Backlog remains the Developers' plan and evolves as understanding improves. The Product Owner owns Product Backlog ordering and can use the new evidence to revisit priority. The team then compares actual results with the expectation rather than assuming the chosen adaptation worked.
 
-## Common pitfalls
+:::predict A team discovers mid-Sprint that users misunderstand a required billing field. Should it wait until next quarter's roadmap meeting to respond?
+No. Scrum promotes prompt adaptation based on observed evidence, while keeping the current Sprint Goal in view.
+:::
 
+:::warning Avoid delayed inspection and unexamined assumptions
 - **Waiting for a scheduled event to respond.** Events provide cadence, but Developers can adapt their plan whenever they learn something material.
 - **Treating a chart as certainty.** Use observed results to forecast, state uncertainty, and revise the forecast as evidence changes.
 - **Using the Daily Scrum as a manager status round.** Focus it on progress toward the Sprint Goal and an actionable plan.
 - **Confusing event purposes.** Inspect product outcomes with stakeholders at Review and team effectiveness at Retrospective.
 - **Changing scope without protecting the goal.** Collaborate with the Product Owner and ensure the Sprint Goal is not endangered.
+:::
 
-## Exam focus
-
+:::exam-lens Connect each Scrum event to inspection and adaptation
 - Match each Scrum event to the kind of inspection it supports.
 - Identify when new evidence calls for adapting the Sprint Backlog or Product Backlog.
 - Explain why forecasts remain uncertain in complex work.
 - Recognize who may cancel a Sprint and under what condition.
 
-## Summary
+Key takeaways:
 
 - Empiricism links visible evidence, inspection, and adaptation.
 - Events create a regular opportunity to inspect and respond.
 - The Daily Scrum focuses on the Sprint Goal and an actionable plan.
 - Sprint Review inspects outcomes with stakeholders; Retrospective examines effectiveness.
 - Developers adapt their plan as new information appears, while the Product Owner may cancel an obsolete Sprint Goal.
+:::

@@ -29,11 +29,11 @@ status: draft
 exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
 ---
 
-## Scenario
-
+:::brief Skill bottlenecks slow flow across a shared team
 A small payments company has a Scrum Team with backend, accessibility, and test expertise. Only one person understands the settlement simulator, and that person is away during a critical Sprint. Work is accumulating in review, while a product manager asks the Scrum Master to create a specialist queue. The team needs to organize around the Sprint Goal and reduce its dependence on one person.
+:::
 
-## What you need to know
+## Build shared ownership across skills and dependencies
 
 ### Self-management is a team capability
 
@@ -67,7 +67,7 @@ The Definition of Done still applies during an experiment. A partially understoo
 
 Improvement is shared. The Scrum Master has a specific accountability for team effectiveness, but team development is not solely that person’s job. Developers can offer help, ask for review, and improve practices. The Product Owner can clarify value and trade-offs. Managers can make time for learning and remove policies that punish collaboration. Self-management is strengthened when the entire environment supports ownership.
 
-## How it works in practice
+## Optimize for completed outcomes over individual utilization
 
 The team reviews its Sprint Goal and current flow. It sees four settlement items waiting for simulator validation and one accessibility defect that blocks acceptance. Developers agree to stop starting new settlement items for the morning. The available test specialist pairs with a backend developer on the oldest item, narrating the test setup and failure signals. Another developer takes the accessibility defect because completing it unblocks a usable Increment. The team records simulator access as an organizational dependency and asks the platform group for a stable test account. The Product Owner helps decide whether a lower-value report can move out if the dependency persists. At the end of the day, the team checks whether the second developer can run one scenario independently. It updates the Sprint Backlog and forecast based on observed progress, not the original optimistic assumption.
 
@@ -78,24 +78,28 @@ The team reviews its Sprint Goal and current flow. It sees four settlement items
 | External simulator is unreliable | Team records the dependency and adapts its plan | Coordinate an organizational fix |
 | A learning task risks displacing delivery | Team selects a small work-linked experiment | Support improvement while preserving focus |
 
-## Common pitfalls
+:::predict What does it mean for a Scrum Team to be cross-functional?
+Members have all the skills necessary to create value each Sprint, without implying that every individual holds every single skill.
+:::
 
+:::warning Avoid creating permanent sub-teams or single points of failure
 - Creating a specialist queue as a permanent fix. Inspect the cause and improve shared capability where practical.
 - Assuming cross-functional means every person has every skill. Focus on the team’s collective ability to create value.
 - Starting more work to keep each specialist busy. Consider finishing and validating work already in progress.
 - Treating an external dependency as an excuse to stop communicating. State the needed decision and its impact.
 - Marking work done before it meets the Definition of Done. Keep quality criteria transparent.
+:::
 
-## Exam focus
-
+:::exam-lens Explain why cross-functionality supports self-management
 - Explain how the team decides how work is organized and how it can improve capability.
 - Distinguish a local technique such as pairing from a rule required by Scrum.
 - Recognize how organizational impediments affect a team’s ability to self-manage.
 - Apply transparency and the Definition of Done when work is blocked or incomplete.
 
-## Summary
+Key takeaways:
 
 - Self-management is shared responsibility for the plan and the Increment.
 - Cross-functionality is a collective skill set, not interchangeable specialists.
 - Teams can inspect WIP and experiment with collaboration techniques.
 - The Scrum Master enables improvement and addresses impediments without owning every coordination task.
+:::
