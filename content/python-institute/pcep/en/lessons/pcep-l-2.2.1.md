@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["while"]
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["while"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Assignment expressions"]
 review:
   expert: { by: "", date: "" }
@@ -134,6 +134,37 @@ print("final:", n)
 ```
 It prints only **`final: 10`**. Because `while` checks `10 < 5` **before** the first iteration and finds `False`, the body executes zero times and `n` remains `10`.
 :::
+
+## Observe bounded retries with a fixed set of readings
+
+The [Python tutorial's Fibonacci example](https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming) starts with two values, tests the current value in a `while` header, and updates state inside the body. The bound is rechecked before each iteration. Use the same control pattern with simulated probe results, so the retry lesson can be tested without making a network request. The [while statement reference](https://docs.python.org/3/reference/compound_stmts.html#the-while-statement) defines the test and body evaluation.
+
+```python
+readings = ["WAIT", "WAIT", "READY"]
+attempts = 0
+last = "UNKNOWN"
+while attempts < len(readings) and last != "READY":
+    last = readings[attempts]
+    attempts += 1
+print(last, attempts)
+```
+
+The counter starts at zero while the latest result starts at `UNKNOWN`. The first test succeeds because the counter is below the available length and the latest result is still different from `READY`. The body reads position zero and then increments the counter. Each completed body reads exactly one result, so the counter is also the number of attempted reads. The third read yields `READY` and raises the counter to three. On the next check `attempts < len(readings)` is false, and execution leaves the loop.
+
+| Readings | Attempts | Latest result |
+|---|---|---|
+| Empty list | 0 | UNKNOWN |
+| READY, WAIT | 1 | READY |
+| WAIT, WAIT | 2 | WAIT |
+| WAIT, WAIT, READY | 3 | READY |
+
+Use a case where `READY` appears before the last element. With `["READY", "WAIT"]`, the result is `READY 1`. Here the first part of the condition would allow another read, but the latest result prevents it. Also test a list with no `READY`. The bound should still end the loop and the final status should indicate that readiness was never observed. The empty list confirms the condition can prevent the body from running at all.
+
+If a developer replaces the conjunction with `or`, a false bound may still let the loop body run, attempting to read beyond the list. If the increment goes missing, an initial `WAIT` at position zero is read repeatedly. The useful debugging question is which part of the condition can change from true to false and whether the body always makes the relevant change. A guard may also impose a time limit in production, but this fixed-data test verifies the loop without time or network dependencies.
+
+The browser's retry exercise simulates execution with a limit. That browser limit can protect the study page from a starter loop. A normal Python process relies on your program and environment to stop it. Run the corrected bounded example in CPython before trying a real service probe.
+
+When a retry script labels its first attempt as one, it may still index its first simulated result at zero. In this example the increment happens immediately after dereferencing the result, so the final report counts completed attempts. Placing the increment before the read would skip the first result and could access an out-of-range index on the final allowed pass. Keep the trace of the counter separate from the human-facing attempt label.
 
 :::warning Common `while` loop pitfalls on PCEP-30-03
 - **Assuming `while` always runs at least once**: Python has no `do-while` loop; an initially false condition executes zero passes.

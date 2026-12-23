@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/lexical_analysis.html
     title: "Lexical analysis (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Indentation", "Identifiers and keywords", "Comments"]
   - url: https://docs.python.org/3/library/keyword.html
     title: "keyword module (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["keyword", "kwlist"]
   - url: https://peps.python.org/pep-0008/
     title: "PEP 8, Style Guide for Python Code"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Indentation", "Comments"]
 review:
   expert: { by: "", date: "" }
@@ -125,7 +125,7 @@ Notice how the indentation level of each `return` encodes the entire branching l
 | Keyword | Reserved, case sensitive | Naming a variable `class`, `from`, `in`, or `lambda` |
 | Built-in name | Predefined, shadowable (do not shadow) | Writing `list = [1, 2]` or `print = 5` |
 | Expression vs statement | Produces a value vs performs action | Writing an assignment inside a plain `if` condition |
-| Indented block | 4 spaces after `:`, non-empty (`pass`) | Mixing tabs and spaces or dedenting a line too far |
+| Indented block | Consistent indentation, typically four spaces per level, with a statement such as `pass` | Mixing tabs and spaces or dedenting a line too far |
 | Comment | `#` to end of line | Wrapping disabled code in bare `"""..."""` |
 
 :::predict Predict before running: what happens when Python executes the following snippet?
@@ -135,8 +135,26 @@ if flag:
     # TODO: alert team
 print("done")
 ```
-It stops at **compile time** with **`IndentationError`** (expected an indented block after `if flag:`), **not** `NameError` for `true`. Because comments are stripped by the lexer, the `if` body is empty (needs `pass`), and syntax/indentation checks always finish across the entire file before line 1 runs `flag = true`.
+It stops at **compile time** with **`IndentationError`** (expected an indented block after `if flag:`), **not** `NameError` for `true`. Because comments do not count as statements, the `if` body is empty (needs `pass`), and syntax/indentation checks always finish across the entire file before line 1 runs `flag = true`.
 :::
+
+## Inspect a comment inside a failing branch
+
+The [Python lexical reference](https://docs.python.org/3/reference/lexical_analysis.html#comments) distinguishes comments from hash characters inside a string literal. The [PEP 8 indentation examples](https://peps.python.org/pep-0008/#indentation) show how to lay out blocks and continued expressions. The following code review combines those examples with an adapted ticket label.
+
+```python
+def route(ticket):
+    if ticket == "#hold":
+        return "wait"  # No owner has approved the ticket.
+    return "review"
+
+print(route("#hold"))
+print(route("ready"))
+```
+
+The first hash is part of the text compared with the ticket. The second hash starts a comment, which has no effect on either return. Count the indentation from the left margin. The function body starts at four spaces, and the conditional return starts at eight. The final return lines up with the conditional header, so it remains in the function while staying outside the conditional block. The two calls print `wait` and `review`.
+
+During review, try moving the final return four spaces deeper. The modified file still compiles, yet the false branch has no return statement and therefore gives the caller `None`. A compile check catches a broken block boundary only when the changed layout violates the grammar. Testing both inputs catches a valid but incorrect boundary. This is also why a comment should describe the policy behind the branch rather than repeat a line of Python. The policy may explain why approval is required even if a future version stores the same state under a different label.
 
 :::warning Common PCEP structure and indentation pitfalls
 - **Assuming `true`, `false`, or `none` are keywords**: only capitalized `True`, `False`, and `None` are Python keywords.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/math.html
     title: "math module (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["ceil", "floor", "trunc", "sqrt", "pi"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["round", "int"]
   - url: https://docs.python.org/3/tutorial/floatingpoint.html
     title: "Floating-Point Arithmetic (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Floating-Point Arithmetic"]
 review:
   expert: { by: "", date: "" }
@@ -108,6 +108,38 @@ print(math.ceil(-3.1), math.floor(-3.1), math.trunc(-3.1), round(4.5))
 ```
 It prints **`-3 -4 -3 4`**. On the number line, `-4 < -3.1 < -3`: `ceil` moves right to `-3`, `floor` moves left to `-4`, `trunc` drops `.1` to `-3`, and `round(4.5)` rounds half to the even integer `4`.
 :::
+
+## Size a square panel without displaying a fractional slot
+
+The [math library reference](https://docs.python.org/3/library/math.html#math.isqrt) gives the relationship for finding the ceiling of an exact square root with integer arithmetic. It also documents `sqrt()`, `ceil()`, and `floor()` in the same module. Compare the functions with a small rack panel whose side length is counted in whole slots. The example uses simulated equipment quantities.
+
+```python
+import math
+
+def required_side(units):
+    return math.ceil(math.sqrt(units))
+
+assert required_side(16) == 4
+assert required_side(17) == 5
+assert required_side(0) == 0
+assert math.floor(math.sqrt(17)) == 4
+assert 1 + math.isqrt(16) == required_side(17)
+print(required_side(17))
+```
+
+The input is the required number of individual slots. A 4 by 4 panel holds 16. The exact square root of 16 is 4, so a call to `ceil()` leaves the resulting whole number alone. For 17, the square root is greater than 4 and less than 5. Rounding toward positive infinity yields the side length 5 and allows enough slots. Rounding down would choose a side length of 4 and leave a slot uncovered. The line prints 5.
+
+| Requirement | Operation | Example result |
+|---|---|---|
+| Maximum complete square that fits 17 slots | `math.floor(math.sqrt(17))` | 4 on each side |
+| Smallest square with capacity for 17 items | `math.ceil(math.sqrt(17))` | 5 on each side |
+| Integer-only check on that positive count | `1 + math.isqrt(16)` | 5 on each side |
+
+The integer-only identity uses `1 + math.isqrt(n-1)` for positive integer `n`. Its zero case requires separate handling. This is worth recognizing as a reference check when quantities can exceed what a floating-point root can distinguish exactly. For the small training values both methods agree and the distinction between floor and ceiling is easy to see.
+
+If the source supplies a negative count, it is invalid before the helper calls `math.sqrt()`. The function raises `ValueError` on a negative real argument. It does not choose a panel size for the caller. Check how a zero count should be represented in the production report. A calculated zero might mean no panel is required, while the actual system could have a minimum size. These checks belong to the call site or its documented input contract. A test just below, on, and just above an exact square confirms the rounding direction and catches both assumptions.
+
+A measurement policy may call for flooring an actual available length and taking the ceiling of a required length. Write the quantity and direction in the ticket before assigning a function.
 
 :::warning Common `math` module traps on PCEP-30-03
 - **Assuming `math.floor(-2.5)` equals `-2`**: floor moves toward $-\infty$, giving **`-3`**; `trunc(-2.5)` gives `-2`.

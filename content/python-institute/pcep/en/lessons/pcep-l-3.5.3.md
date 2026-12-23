@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/inputoutput.html
     title: "Input and Output (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Formatted String Literals", "str.format"]
   - url: https://docs.python.org/3/library/string.html
     title: "string module (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Format Specification Mini-Language", "Format String Syntax"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["str.format"]
 review:
   expert: { by: "", date: "" }
@@ -129,6 +129,32 @@ print(f"#{x:03d} {rate:.0%} {{ok}}")
 ```
 It prints **`#007 25% {ok}`**. `03d` zero-pads `7` to width 3 (`007`), `.0%` multiplies `0.25` by 100 with zero decimal places (`25%`), and doubled braces `{{ok}}` render literal `{ok}`.
 :::
+
+## Render a charge line and preserve the stored value
+
+The [Python tutorial's formatted string examples](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals) show `f'{math.pi:.3f}'` producing `3.142` and an integer field with a minimum width for aligning a table. Adapt both patterns to a maintenance charge report. The label and charge are course data.
+
+```python
+ticket = "R14"
+hours = 3
+charge = 12.375
+line = f"{ticket:<6}{hours:>3d}{charge:>9.2f}"
+assert line == "R14     3    12.38"
+assert charge == 12.375
+print(line)
+```
+
+The label field is left-aligned to a minimum width of six characters, adding three spaces after `R14`. The hours field is right-aligned in three characters, adding two more spaces before the 3. The last field is nine characters wide and displays two decimal places. Its value renders as `12.38`, preceded by four spaces. The numeric object under `charge` still has its original value because formatting constructs a string. Testing the exact line allows a reviewer to catch incorrect spacing separately from wrong charge arithmetic.
+
+The [format specification reference](https://docs.python.org/3/library/string.html#format-specification-mini-language) defines width as a minimum. A ticket identifier longer than six characters is kept in full and extends the total line length. If the file needs fixed-width columns for another program, check input lengths before formatting or use a delimiter format that supports variable width. A human-readable report can tolerate a wide label, even if the next field shifts.
+
+| Requirement | Format | Effect |
+|---|---|---|
+| Left-aligned ticket label | `{ticket:<6}` | Pads on the right when short |
+| Right-aligned integer count | `{hours:>3d}` | Pads on the left when short |
+| Charge with two decimals | `{charge:>9.2f}` | Decimal presentation with minimum width |
+
+Test a zero count, a long identifier, and a negative amount if the ticket can represent refunds. The minus sign occupies one position in the field. Try passing the text `"3"` to the integer formatting expression. Python expects an integer-compatible value for the `d` format and will complain when it is given this string. The report boundary is also where you choose how much precision to show. The formatting rule can round the display without changing stored data, and it should follow the reporting policy for that field.
 
 :::warning Common string formatting traps on PCEP-30-03
 - **Forgetting the leading `f`**: `"{price:.2f}"` prints literal braces instead of formatting `price`.

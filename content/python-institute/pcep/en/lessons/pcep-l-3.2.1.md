@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Tuples and Sequences"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sequence Types", "immutable"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["immutable", "sequence"]
 review:
   expert: { by: "", date: "" }
@@ -133,6 +133,37 @@ print(t, type((99)), type((99,)))
 ```
 It prints **`(10, [20, 30, 40]) <class 'int'> <class 'tuple'>`**. Mutating the inner list inside `t` is valid because `t[1]` still references the same list object, and `(99)` without a trailing comma is plain `int`.
 :::
+
+## Carry a device identity as a tuple through a report
+
+The [Python tutorial's tuple example](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences) demonstrates tuple packing, unpacking into the same number of targets, and a tuple containing mutable lists. Adapt that pattern to a rack inventory with a device name, a rack position, and a port count. The labels and numbers are course data.
+
+```python
+device = ("switch-01", "rack-C", 24)
+name, rack, port_count = device
+assert (name, rack, port_count) == device
+inventory = {(name, rack): port_count}
+assert inventory[(name, rack)] == 24
+annotations = (device, ["needs label"])
+annotations[1].append("schedule inspection")
+assert len(annotations[1]) == 2
+print(device)
+```
+
+The first statement packs three values in a definite order. The unpacking assignment gives each position a local name. It needs three targets because the tuple has three positions. A shorter or longer target list raises `ValueError` without starred unpacking. The two-string tuple `(name, rack)` is suitable as a dictionary key, so two devices with the same name can be distinguished if their rack values differ. Looking up the components in reverse order produces a different key.
+
+An annotation record can contain a list while the tuple continues to keep its original reference at position one. The append mutates that list. An instruction to assign a different list to `annotations[1]` raises `TypeError`, and the annotation tuple cannot serve as a dictionary key because it contains an unhashable list. Immutability of a tuple describes its slots. The [Python glossary entry for hashable](https://docs.python.org/3/glossary.html#term-hashable) explains the separate requirement for dictionary keys.
+
+| Record | Tuple length | Effect of an update |
+|---|---|---|
+| `("switch-01",)` | 1 | Comma packs one item |
+| `("switch-01")` | String | Parentheses group the expression |
+| Device and note list | 2 | Notes can be appended to the existing list |
+| Name and rack key | 2 | Use the same order during lookup |
+
+If the inventory source can supply a two-part or four-part device record, test that shape before unpacking. A failing unpack is useful in review because it makes a schema mismatch visible before labels are silently mapped to the wrong field. Records of the right length can still carry fields in the wrong order. An assertion with known values protects the meaning of each position. Keep the updates for mutable notes separate from the lookup key so that changing an annotation does not accidentally change how devices are identified.
+
+In the identity key, using two strings means the relevant components are hashable and their values are stable. If the rack location is represented by a list of positions, construct a suitable stable key from its individual values before inserting the entry. A tuple that simply wraps an existing list does not make that list hashable.
 
 :::warning Common tuple pitfalls on PCEP-30-03
 - **Forgetting the trailing comma on a 1-element tuple**: `(5)` is `int`; write `(5,)`.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/executionmodel.html
     title: "Execution model (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["scope", "Naming and binding"]
   - url: https://docs.python.org/3/tutorial/classes.html
     title: "Classes (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Python Scopes and Namespaces", "global"]
   - url: https://docs.python.org/3/reference/simple_stmts.html
     title: "Simple statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["global"]
 review:
   expert: { by: "", date: "" }
@@ -171,6 +171,43 @@ f()
 ```
 It raises **`UnboundLocalError`** on `print(x)`. Even though `x = 20` appears **after** `print(x)`, Python compiles the whole function first, sees the assignment to `x`, marks `x` as local for the entire body, and fails when `print(x)` tries to read local `x` before assignment.
 :::
+
+## Compare recalculating a count with mutating a shared log
+
+The [Python tutorial's scope example](https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces) demonstrates normal assignment, `nonlocal` assignment, and `global` assignment using different bindings of one name. The [execution model](https://docs.python.org/3/reference/executionmodel.html#resolution-of-names) explains how any binding in a function block can make the name local throughout that block. The following ticket sample uses distinct names and passes current state explicitly, which makes the effect at the caller visible.
+
+```python
+def count_reviewed(reviewed):
+    reviewed += 1
+    return reviewed
+
+def record_note(notes, note):
+    notes.append(note)
+
+reviewed = 0
+notes = []
+assert count_reviewed(reviewed) == 1
+assert reviewed == 0
+reviewed = count_reviewed(reviewed)
+assert reviewed == 1
+record_note(notes, "checked")
+assert notes == ["checked"]
+print(reviewed, len(notes))
+```
+
+The first call passes the integer currently bound to `reviewed`. Adding one in the function rebinds its local parameter to a new integer result, and the return gives that value back to the caller. The outer name continues to refer to zero until the caller assigns the return. In the note case, the local parameter refers to the same list object as the caller's name. Appending changes the object's contents without assigning a new object to either name. The script prints `1 1`.
+
+| Statement | Goes through a local binding? | Observable effect outside |
+|---|---|---|
+| `reviewed += 1` on the integer parameter | Yes | Caller sees a new count only if it uses the return |
+| `notes.append(note)` on the list parameter | Uses the local reference | Caller sees the list change |
+| `notes = []` inside the function | Creates or rebinds a local reference | Caller still has its original list |
+
+When a count breaks before any assignment, inspect the entire function body for an assignment to that name. A function without a parameter named `reviewed` can still make `reviewed` local by assigning to it later. If it reads that local name before initialization, Python raises `UnboundLocalError` even if a module-level name has the same spelling. This is different from a bad count caused by ignoring a valid return. Verify the exception class and line before changing scope declarations.
+
+An enclosing function can supply another binding when there is no local assignment and the name is free in the inner function. The vendor scope example shows how `nonlocal` explicitly allows the inner function to rebind an existing enclosing function variable. It is not a request to create a global. For the ticket above, passing state and receiving a return lets tests provide their own initial count. Passing a list establishes a separate contract: the caller accepts an in-place mutation. Test both contracts without relying on what a previous test left in the module.
+
+An integration test may inspect whether a change really reached the caller's data rather than only testing local variables inside the function. For example, a different implementation could build a new list with concatenation and bind it locally. That implementation would need to return the new list for the caller to use it. A caller that expects an in-place append would see an unchanged list.
 
 :::warning Common scope and namespace traps on PCEP-30-03
 - **Thinking `print(x)` before `x = 20` reads the global `x` first**: any assignment to `x` inside `def` makes `x` local for the **entire** function, raising `UnboundLocalError` on the earlier read.

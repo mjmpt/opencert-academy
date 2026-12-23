@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["for Statements", "range"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["for", "while"]
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Looping Techniques"]
 review:
   expert: { by: "", date: "" }
@@ -132,6 +132,38 @@ for i in range(4):
 ```
 It prints **`6`** `#` characters (`######`). Because `j` depends on `i`, sum the inner counts for `i = 0, 1, 2, 3`: `0 + 1 + 2 + 3 = 6`.
 :::
+
+## Reconcile a grouped inventory with an empty rack
+
+The [Python tutorial's nested comprehension example](https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions) includes an equivalent pair of explicit `for` loops. The inner loop visits the rows for one column, and the outer loop repeats for each column. The example below uses the same nesting structure, with one outer iteration per rack and each rack's devices as the inner iterable. Rack labels and counts are course examples.
+
+```python
+racks = [("A", [2, 0, 3]), ("B", []), ("C", [1])]
+grand_total = 0
+for rack, readings in racks:
+    rack_total = 0
+    for devices in readings:
+        if devices > 0:
+            rack_total += devices
+    print(rack, rack_total)
+    grand_total += rack_total
+print("Total", grand_total)
+```
+
+At the start of rack A the subtotal is zero. Its three inner iterations visit the numbers 2, 0, and 3. The second iteration leaves the subtotal unchanged because the body of the `if` only runs for positive counts. The line that prints rack A is inside the outer body and outside the inner body, so it runs after all three visits. Rack A prints 5.
+
+Rack B still enters the outer body and initializes `rack_total`. Its empty list yields no values and the inner body runs zero times. The per-rack print still executes, so B prints 0. Rack C prints 1 after one inner iteration. The aligned print after the outer loop runs once and gives the grand total, 6. This is a useful shape for audit reports because the rack with zero devices is visible. Omitting that rack entirely could leave a reviewer wondering whether the inventory source skipped it.
+
+| Location of statement | Runs if the current rack is empty? | Correct role here |
+|---|---|---|
+| Before inner loop in outer body | Yes | Reset the per-rack subtotal |
+| Inside the positive-value check | No | Add one eligible count |
+| After inner loop in outer body | Yes | Print a subtotal and add it once |
+| After outer loop | Once for the report | Print the grand total |
+
+Try moving the subtotal initialization before both loops. Rack B would inherit the subtotal from rack A, and the grand total would reflect that same count more than once. If the report instead adds the subtotal inside the inner loop, each intermediate value is recorded before the next device count is read. Trace A first to distinguish these defects. Then use B to test zero inner iterations and a completely empty collection to verify that the report contains only the grand-total line. Both tests demonstrate how indentation defines where each accumulator is created, changed, and observed.
+
+When a rack has a header even if it is empty, the header belongs to the outer body. When each device has its own output, that line belongs to the inner body. A rack summary can have both kinds of lines. Count them separately during review so that duplicated headers do not look like additional devices.
 
 :::warning Common nested-loop pitfalls on PCEP-30-03
 - **Reusing the same loop variable name (`for i in ...: for i in ...:`)**: the inner loop overwrites the outer variable on every pass, corrupting subsequent outer logic. Use descriptive pairs (`row`/`col`, `server`/`port`).

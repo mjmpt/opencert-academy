@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Defining Functions"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["def", "Function definitions"]
   - url: https://docs.python.org/3/reference/simple_stmts.html
     title: "Simple statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["return"]
 review:
   expert: { by: "", date: "" }
@@ -27,7 +27,7 @@ status: draft
 ---
 
 :::brief Code Review Ticket: Duplicated Disk Conversions and an Unexpected `None`
-A 300-line storage script copies the same gigabyte-to-megabyte arithmetic into four places, and one copy uses `1000` instead of `1024`. During refactoring into a single reusable function, a junior engineer writes `print(gb * 1024)` instead of `return gb * 1024`, causing the caller's addition `gb_to_mb(1) + gb_to_mb(3)` to crash with `TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'`. Understanding `def`, call timing, and `return` vs `print` prevents this entire class of bugs.
+A storage script repeats a gibibyte-to-mebibyte conversion in four places. One copy uses 1000 where the binary conversion requires 1024. The exercise keeps the legacy function name `gb_to_mb` and uses GiB and MiB values. See [NIST binary prefixes](https://physics.nist.gov/cuu/Units/binary.html). During refactoring into a single reusable function, a junior engineer writes `print(gb * 1024)` instead of `return gb * 1024`, causing the caller's addition `gb_to_mb(1) + gb_to_mb(3)` to crash with `TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'`. Understanding `def`, call timing, and `return` vs `print` prevents this entire class of bugs.
 :::
 
 ## Why functions matter: decomposition, reuse, and maintainability
@@ -148,6 +148,42 @@ print(check(5), res)
 ```
 It prints **`pos None`**. For `check(5)`, `return "pos"` exits immediately, so `print("unreachable")` never executes. For `check(-2)`, the `if` condition is `False` and the function reaches the end without hitting a `return`, implicitly returning `None`.
 :::
+
+## Return an adjusted capacity for a second calculation
+
+The [Python tutorial's function example](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) first defines a function that prints Fibonacci values. It then uses a second function to return the same kind of result as a list, which the caller assigns to a name. The capacity report below adapts that print-and-return distinction. The device capacities and reserve are course data, and the behavior can be checked in CPython.
+
+```python
+def usable_capacity(raw_gb, reserved_gb):
+    if reserved_gb > raw_gb:
+        return None
+    return raw_gb - reserved_gb
+
+drive_a = usable_capacity(120, 20)
+drive_b = usable_capacity(80, 10)
+assert drive_a == 100
+assert drive_b == 70
+assert usable_capacity(8, 10) is None
+assert usable_capacity(10, 10) == 0
+print(drive_a + drive_b)
+```
+
+Defining the function introduces the name `usable_capacity` without executing either return. The first call binds the two parameters to 120 and 20, and the second call uses 80 and 10. The condition in either call is false. When the expression in the final return is evaluated, that integer becomes the call result, so the caller can reuse it in a sum. The output is 170. The separate request with a reserve larger than capacity returns `None` on its first branch and never reaches the subtraction. A reserve equal to capacity produces zero, which is an integer and a valid response under this sample policy.
+
+| Inputs | Branch reached | Value received by caller |
+|---|---|---|
+| 120 and 20 | Final return | 100 |
+| 80 and 10 | Final return | 70 |
+| 8 and 10 | Early return | None |
+| 10 and 10 | Final return | 0 |
+
+A caller should distinguish the unsupported estimate from zero usable capacity. An `if not result:` guard would treat zero and `None` alike because both are falsy. A check for `result is None` can report that the reserve exceeds capacity, and it lets a valid zero estimate proceed. Confirm that the caller uses this distinction before changing the helper's interface.
+
+If the final return changes to `print(raw_gb-reserved_gb)`, the helper would display two correct individual numbers and then fall through, returning `None` both times. Adding those results would raise `TypeError`. A console-only test looking for the words or numbers from the helper would miss its broken return contract. A return-value test also keeps the helper useful in a command-line report or an internal worksheet that formats the results differently.
+
+The [return statement reference](https://docs.python.org/3/reference/simple_stmts.html#the-return-statement) defines a return without an expression as returning `None`. A function that merely reaches the end has the same result. When debugging a branch-dependent failure, trace every path to either an explicit return or the end of the function, and test the result in the next calculation rather than only inspecting text on the console.
+
+If the application later needs to return both the calculated amount and a reason, keep the caller and helper aligned on the form of that result. Returning two comma-separated values produces a tuple and requires a different caller than an integer result. A boundary case that returns only a number would then be a contract error even if the arithmetic is correct.
 
 :::warning Common function definition and return traps on PCEP-30-03
 - **Calling `fn` without `()`**: evaluates to the function object itself and never runs the body.

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/csv.html
     title: "csv module (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["reader", "writer", "newline", "delimiter"]
   - url: https://docs.python.org/3/tutorial/inputoutput.html
     title: "Input and Output (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Reading and Writing Files", "with"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["open"]
 review:
   expert: { by: "", date: "" }
@@ -122,6 +122,44 @@ with open("summary.csv", "w", newline="", encoding="utf-8") as out:
 :::predict Predict before running: what does `row` equal when `csv.reader` parses the line `db1,, "hot, check"` vs `db1,,"hot, check"`?
 For `db1,,"hot, check"`, `csv.reader` produces the 3-element list **`['db1', '', 'hot, check']`** (the empty middle field becomes `''` and the comma inside quotes stays inside element 2). Comparing `row[1] > 80` without converting raises **`TypeError`**, while `int(row[1])` on `''` raises **`ValueError`**.
 :::
+
+## Verify a CSV round trip with punctuation in a field
+
+The [official csv.writer usage example](https://docs.python.org/3/library/csv.html#csv.writer) opens a file with `newline=""`, declares a delimiter, and writes multiple list values as rows. The [csv.reader example](https://docs.python.org/3/library/csv.html#csv.reader) opens the input with the same newline handling and reads fields according to the dialect. Combine those examples in a small maintenance report. These two rows and the delimiter are course data.
+
+```python
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as temporary:
+    path = Path(temporary) / "handoff.csv"
+    with open(path, "w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output, delimiter=";")
+        writer.writerow(["ticket", "note", "minutes"])
+        writer.writerow(["R14", "restarted; checked", 15])
+        writer.writerow(["R15", 'label "reviewed"', 0])
+    with open(path, newline="", encoding="utf-8") as source:
+        rows = list(csv.reader(source, delimiter=";"))
+
+assert rows[0] == ["ticket", "note", "minutes"]
+assert rows[1] == ["R14", "restarted; checked", "15"]
+assert rows[2] == ["R15", 'label "reviewed"', "0"]
+print(sum(int(row[2]) for row in rows[1:]))
+```
+
+The writer quotes fields when needed under its default quoting rule. The semicolon inside the first note remains part of one field. The quotes in the next note remain part of the parsed field as well. Unlike a manual split, the reader interprets the quoting and reconstructs the original field boundaries. It returns textual fields with the default reader settings, so the two minute counts are `"15"` and `"0"`. Converting the minute fields and ignoring the header yields a printed sum of 15.
+
+| Input feature | Verify after reading |
+|---|---|
+| Semicolon inside a note | Three fields remain in the row |
+| Double quotes inside a note | The parsed note retains the quote characters |
+| Numeric value written | Default reader returns its text form |
+| First line used as a header | Conversion starts at the next row |
+
+A reader set to the wrong delimiter can return a row of the wrong length without raising an exception on that line. Checking the expected header and number of fields makes the mismatch visible before indexing or arithmetic. Test a malformed quantity with the intended delimiter to distinguish a dialect error from a numeric data error. Also test a quoted field that contains a newline if the exporting system allows that value. The module handles CSV newline semantics when the file is opened as documented, and one CSV record can span more than one physical text line. A successful parse does not certify that a report value fits its business rule. Validate nonnegative minutes if the report relies on that assumption.
+
+When a downstream program supplies a header contract, compare the actual field names and order to that contract rather than assuming any three-column row is correct. If the note and minutes columns switch places but still meet the expected row length, only a header check or a typed field assertion will identify the mismatch. Verify both before trusting the sum.
 
 :::warning Common CSV module traps on PCEP-30-03
 - **Parsing CSV with `line.split(",")`**: fails on quoted fields containing commas (`"hot, check"`).

@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/library/random.html
     title: "random module (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["random()", "randint", "choice", "sample", "shuffle", "seed"]
   - url: https://docs.python.org/3/tutorial/modules.html
     title: "Modules (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["import"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["sequence"]
 review:
   expert: { by: "", date: "" }
@@ -110,6 +110,39 @@ print(res, len(items))
 ```
 It prints **`None 3`**. `random.shuffle(items)` reorders `items` in place and returns `None`, keeping all 3 original elements intact.
 :::
+
+## Draw distinct test cases without modifying the population
+
+The [Python random library examples](https://docs.python.org/3/library/random.html#examples) contrast selecting from a population with replacement and sampling without replacement. The [sample function reference](https://docs.python.org/3/library/random.html#random.sample) specifies that the original population stays unchanged. The following exercise uses synthetic ticket IDs and a dedicated `Random` instance for a QA fixture. It does not use randomness for account or security decisions.
+
+```python
+import random
+
+population = ["R14", "R15", "R16", "R17"]
+generator = random.Random(12)
+selected = generator.sample(population, 3)
+assert len(selected) == 3
+assert len(set(selected)) == 3
+assert set(selected).issubset(population)
+assert population == ["R14", "R15", "R16", "R17"]
+assert random.Random(12).sample(population, 3) == selected
+print(len(selected), len(population))
+```
+
+This fixture seeds a separate generator so that unrelated uses of the module-level generator do not consume its state. It asserts the selection size, the fact that a population with distinct members yields distinct selections, and the condition that each selected item belongs to the source. It also checks that the original list has the same order and length. The two identical generator configurations make their first sample the same within the running Python environment. The expected printed counts are 3 and 4. No specific list order is required for the QA report.
+
+| Request | Documented operation | What to check |
+|---|---|---|
+| Select a fixed number of distinct positions | `sample(population, 3)` | Output length, source membership, source unchanged |
+| Select one item on each independent call | `choice(population)` | Repeated calls may return the same item |
+| Rearrange a mutable list | `shuffle(population)` | The list changes in place and retains its members |
+| Request more sampled positions than exist | `sample(population, 5)` | Raises `ValueError` when only four positions exist |
+
+Distinct positions may still contain equal values when the original list contains duplicated IDs. The uniqueness assertion above relies on the explicit four distinct labels. A report that must select distinct ticket IDs should first validate or deduplicate the population under a stated policy. Include a size-zero case and an oversize request so the behavior at both ends is visible.
+
+An exact seeded sample is useful as a fixture when the runtime version, population order, and sequence of calls are controlled. In general tests, prefer the documented properties of the API and keep the seed as reproduction evidence. The [reproducibility notes](https://docs.python.org/3/library/random.html#notes-on-reproducibility) explain which guarantees apply across Python versions. The sample algorithm and a fixed human-facing order do not need to be part of this fixture's contract.
+
+Keep the original ordered population near a test failure report. Sampling a list sorted in a different order with the same seed can produce different labels, because the sequence of selected positions is applied to different values. That is a data change even when no code in the sampling call changed.
 
 :::warning Common `random` module traps on PCEP-30-03
 - **Assuming `randint(1, 6)` excludes `6`**: `randint(a, b)` **includes both `a` and `b`**; `randrange(1, 6)` excludes `6`.

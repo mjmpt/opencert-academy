@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Nested List Comprehensions", "More on Lists"]
   - url: https://docs.python.org/3/tutorial/introduction.html
     title: "An Informal Introduction to Python (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Lists"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Sequence Types"]
 review:
   expert: { by: "", date: "" }
@@ -150,6 +150,38 @@ print(a[0][1], b[0][1])
 ```
 It prints **`88 88`**. `a[:]` creates a **shallow copy** of only the outer list; `a[0]` and `b[0]` still point to the exact same inner list object `[1, 2]`, so mutating `b[0][1]` mutates `a[0][1]` too.
 :::
+
+## Transpose a rectangular rack report and preserve row independence
+
+The [Python tutorial's matrix example](https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions) transposes a rectangular list of lists. It shows the same operation as nested `for` loops. The [common sequence reference](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations) presents a different vendor example in which sequence repetition creates several references to one list. The code below combines those ideas with two rows of rack readings and independent output columns. The readings are course data.
+
+```python
+rows = [[11, 12, 13], [21, 22, 23]]
+columns = [[] for _ in range(3)]
+for index in range(3):
+    for row in rows:
+        columns[index].append(row[index])
+assert columns == [[11, 21], [12, 22], [13, 23]]
+columns[0].append(99)
+assert columns[1] == [12, 22]
+assert rows[0] == [11, 12, 13]
+print(columns)
+```
+
+Track which object receives each append. For index zero, the inner loop visits the first row and then the second row, appending 11 and 21 to the first output column. At index one it appends 12 and 22 to the second column. The third pair goes to column two. The comprehension creates three empty lists with separate identities, so appending 99 to column zero leaves column one unchanged. Repeating a list with `[[]] * 3` would create references to the same inner list and each append would be visible at all three output positions.
+
+This calculation expects every source row to have at least three readings. A row with two values would cause the access at index two to raise `IndexError`, and the earlier output columns may already contain data. Before doing the transpose in an operator tool, validate the row lengths if the source cannot guarantee a rectangle. An alternative is to design a policy for missing cells. The decision changes the meaning of any later total or average, so do not silently substitute zero for a missing reading unless the reporting contract calls for it.
+
+| Input or edit | Expected observation |
+|---|---|
+| Two rows of three readings | Three columns, each with two readings before the edit |
+| Append to column zero | Column one and the original rows retain their values |
+| Row contains only two readings | Indexing its third reading raises `IndexError` |
+| Repeated reference used for output | All three output columns see each append |
+
+Preserve the distinction between the outer collection and its members when making copies. A shallow slice of the source rows creates a new outer list whose members are the original inner rows. The transpose above instead creates new inner lists and fills them with the existing immutable integers. The browser workbench checks a narrower indexing and total task. Confirm this separate list construction in CPython before applying it to reports with missing or irregular rows.
+
+A per-column aggregate also needs a rule for a report with no rows. The loop can still produce three empty output columns because it starts by creating those columns before visiting any rows. A sum of an empty column is zero, while a mean computed by dividing by its length would raise `ZeroDivisionError`. Test the zero-row input before reporting that the absence of readings is a measured zero.
 
 :::warning Common multidimensional list pitfalls
 - **Reversing row and column indexes**: `grid[1][2]` is row `1`, column `2`, never column `1`, row `2`.

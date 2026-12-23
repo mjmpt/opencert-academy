@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["if Statements"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["if", "else"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Comparisons", "Boolean Operations"]
 review:
   expert: { by: "", date: "" }
@@ -134,6 +134,33 @@ print(status)
 ```
 Python raises **`NameError: name 'status' is not defined`**. Because `80 < 50` is `False`, the entire `if` block is skipped, so `status` is never bound before `print(status)` runs. Initialize `status = "OK"` before the `if` or assign `status` in an `else:` block.
 :::
+
+## Confirm which backup state reaches the console
+
+The [Python tutorial's conditional example](https://docs.python.org/3/tutorial/controlflow.html#if-statements) reads a number and chooses a branch based on a comparison. The [language reference for the if statement](https://docs.python.org/3/reference/compound_stmts.html#the-if-statement) explains that the selected suite executes after its condition is true, or that the else suite executes if all conditions are false. Adapt that pattern to the support incident. The messages and the capacity threshold below are sample values for the ticket.
+
+```python
+for free_gb in (49, 50, 51):
+    if free_gb >= 50:
+        decision = "Backup can start"
+    else:
+        decision = "Warning"
+    print(free_gb, decision)
+```
+
+Look at the indentation of the three statements after the loop header. The `if` and `else` belong to one decision. Each has a body further to the right. The print statement aligns with the `if`, so it runs once after the chosen body assigns a decision. For 49, execution skips the first body and assigns `Warning`. For 50 and 51, it takes the first body. The condition uses `>=`, so 50 is sufficient. With a strict greater-than test, exactly 50 would follow the other path.
+
+| Free space, in GB | Result of `free_gb >= 50` | Printed decision |
+|---|---|---|
+| 49 | False | Warning |
+| 50 | True | Backup can start |
+| 51 | True | Backup can start |
+
+A variation uses a simple `if` to print a warning and follows it with an unindented statement that prints authorization. Dedenting the second print takes it outside the decision. It then executes for any input that reaches it. An alternative is to initialize `decision` to a default at the start of each iteration and change it when the condition is true. That works if the default is appropriate and initialization happens on every record. Initializing once before the loop can allow a stale success from the previous record to leak into a later failure. The two explicit branches above make the assignments easy to audit.
+
+Test with a sequence that places a failed reading after a successful reading. That order is useful because an unset decision may be obvious in the first iteration, while a carried-over decision can look plausible later. With a valid outcome chosen on every branch, one output line always corresponds to the current reading. The report can still contain a wrong threshold, so check the threshold against the ticket. Also confirm the input type. A measurement returned as text such as `"50"` cannot be ordered against integer 50 with `>=` in Python 3. Convert the field if it is valid numeric input at the boundary, then evaluate the backup rule.
+
+If both branches carry out a backup action as well as print a line, keep the action in the same suite as its required capacity decision. A test can then verify the message and whether the action was reached. Checking the message alone would miss a backup call placed after the branch.
 
 :::warning Common `if` and `if-else` pitfalls on PCEP-30-03
 - **Attaching a condition to `else:`**: `else free_gb >= 50:` is a `SyntaxError`; `else:` never accepts a condition (use `elif` for extra conditions).

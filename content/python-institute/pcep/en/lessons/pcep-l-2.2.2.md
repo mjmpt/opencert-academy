@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["for Statements", "The range() Function"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["for"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["range", "enumerate"]
 review:
   expert: { by: "", date: "" }
@@ -122,6 +122,34 @@ When you actually want to update elements inside a list in place, iterate over i
 :::predict Predict before running: how many times does `for i in range(5, 1): print(i)` print anything?
 **Zero times.** Because the default `step` is `+1` and `start` (`5`) is already greater than `stop` (`1`), `range(5, 1)` is completely empty and raises no error. Counting down requires an explicit negative step: `range(5, 1, -1)` (producing `5, 4, 3, 2`).
 :::
+
+## Generate the scheduled steps and compare their endpoints
+
+The [Python tutorial's range example](https://docs.python.org/3/tutorial/controlflow.html#the-range-function) shows how a start, an exclusive stop, and a negative step select items in a numeric progression. It also distinguishes a range object from a materialized list. The maintenance schedule below adapts that same example for a change report. Its step numbers and labels are course data. The `enumerate()` call follows the [built-in function reference](https://docs.python.org/3/library/functions.html#enumerate).
+
+```python
+forward = list(range(2, 11, 2))
+reverse = list(range(10, 1, -2))
+assert forward == [2, 4, 6, 8, 10]
+assert reverse == [10, 8, 6, 4, 2]
+for position, step in enumerate(forward, start=1):
+    print(position, step)
+```
+
+The first range begins at 2 and adds 2 each time. The condition for the ascending progression excludes values at or above 11, so 10 is the last value yielded. The reverse range begins at 10 and subtracts 2 each time. In the descending case the progression only yields values above the stop, so the stop of 1 allows the final 2. Passing a negative step to a range whose start is below the stop yields no values. A step of zero raises `ValueError` when the range is created.
+
+The `list()` calls expose all the small example's values for verification. A plain `for step in range(2, 11, 2)` would visit the same steps without building that list. Use `enumerate()` when an ordinal is required alongside each item. Its `start=1` makes human-facing positions start at one while leaving the underlying step values unchanged. Here position 1 refers to step 2. The position and the value are separate, even when both are integers.
+
+| Request | Expression | Produced values |
+|---|---|---|
+| Steps 2 through 10, by two | `range(2, 11, 2)` | 2, 4, 6, 8, 10 |
+| Stop at 10, exclusive | `range(2, 10, 2)` | 2, 4, 6, 8 |
+| Reverse through step 2 | `range(10, 1, -2)` | 10, 8, 6, 4, 2 |
+| Same start and stop | `range(2, 2)` | No items |
+
+Ask the change owner whether a stated ending step is included before writing the range. If a sequence must end exactly at a requested value, verify that the value lies on the progression. For example, starting at two and adding two will never reach nine. An exclusive stop of ten still yields only 2, 4, 6, and 8. The review should compare both endpoints and the spacing. The browser workbench checks output for its particular start, stop, and step inputs. The examples here broaden the same check to descending, empty, and invalid ranges in CPython.
+
+If a report should list selected names rather than their positions, iterate directly over the selected strings. A range is a sequence of integers, so looping over the range and indexing a list introduces a second input with its own length. An index is useful when your test must modify a position or record its location.
 
 :::warning Common `for` and `range()` pitfalls on PCEP-30-03
 - **Assuming `range(1, 5)` includes `5`**: stop is always exclusive (`1, 2, 3, 4`).

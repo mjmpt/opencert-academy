@@ -10,16 +10,20 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/introduction.html
     title: "Introduction (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["CPython", "interpreter"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["bytecode", "interpreted"]
   - url: https://docs.python.org/3/tutorial/interpreter.html
     title: "Using the Python Interpreter (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["interactive mode", "script"]
+  - url: https://docs.python.org/3/library/dis.html
+    title: "CPython bytecode disassembler"
+    checked: 2026-12-23
+    expect: ["implementation detail", "disassembler"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -47,16 +51,16 @@ Every programming language rests on three layers of rules:
 
 ## Compilation, interpretation, and how CPython executes code
 
-Processors run machine code, not source text. A **compiler** (such as C or Go) translates the full program ahead of time into a binary executable before you run it. An **interpreter** reads and executes source instructions directly without a separate manual build step.
+Processors run machine code, not source text. A **compiler** translates code into another representation, such as a native executable or bytecode. An **interpreter** runs instructions from source or an intermediate representation. A runtime can use both approaches.
 
 | Aspect | Compiled model | Interpreted model |
 |---|---|---|
-| Translation moment | Whole program once before execution | During execution |
+| Translation moment | Ahead of time for a native executable | May compile the source internally before executing it |
 | Separate build step | Required | Not required |
 | Distribution | Ship compiled executable | Ship source; target machine needs interpreter |
-| Error discovery | Grammar and type errors found before run | Runtime errors appear when that line executes |
+| Error discovery | Build catches grammar and some type errors | May catch grammar errors before executing the code and raise runtime exceptions during execution |
 
-Python is classified as an interpreted language, and **CPython** (the reference implementation) uses a two-stage pipeline automatically under the hood: first it compiles your entire source file to **bytecode** (cached as `.pyc` files under `__pycache__` for imported modules), and then the Python Virtual Machine interprets that bytecode line by line.
+Python is commonly described as interpreted. **CPython**, the reference implementation, typically compiles the source code into **bytecode**, then executes bytecode instructions. It may cache bytecode for imported modules as `.pyc` files under `__pycache__`.
 
 ```oca-walkthrough
 {
@@ -69,7 +73,7 @@ Python is classified as an interpreted language, and **CPython** (the reference 
   "nodes": [
     { "id": "src", "role": "Input", "label": "disk_report.py" },
     { "id": "parse", "role": "Stage 1", "label": "Lexer & Parser" },
-    { "id": "bc", "role": "Intermediate", "label": "Bytecode (.pyc)" },
+    { "id": "bc", "role": "Intermediate", "label": "Bytecode" },
     { "id": "pvm", "role": "Stage 2", "label": "Python Virtual Machine" }
   ],
   "edges": [
@@ -92,7 +96,7 @@ Python is classified as an interpreted language, and **CPython** (the reference 
       "activeNodes": ["parse", "bc"],
       "activeEdge": "parse->bc",
       "states": { "bc": "bytecode ready" },
-      "badge": "Imported modules cache bytecode in __pycache__/*.pyc"
+      "badge": "CPython can cache imported bytecode under __pycache__"
     },
     {
       "label": "3. Execute bytecode instruction by instruction",
@@ -159,13 +163,36 @@ Edit the code below directly in your browser (zero local setup required) and cli
   "tests": [
     {
       "name": "No lexical or syntax errors and prints 600",
+      "mustMatch": "^\\s*total\\s*=.*\\bsda\\b.*\\bsdb\\b|^\\s*total\\s*=.*\\bsdb\\b.*\\bsda\\b",
       "expectOutput": "600",
       "okMsg": "Clean compilation and runtime execution: printed 600.",
-      "failMsg": "Script must run cleanly with zero errors and print exactly 600."
+      "failMsg": "Calculate total from sda and sdb, then print exactly 600 without runtime errors."
     }
   ]
 }
 ```
+
+## Verify three separate stages before accepting a disk report
+
+The Python reference explains the language and distinguishes it from a particular implementation. The [CPython disassembler reference](https://docs.python.org/3/library/dis.html#module-dis) gives a vendor example that defines a small function and calls `dis.dis()` to inspect it. The example below applies that same documented pattern to the disk total. The function, numbers, and check are course examples. Run the script with CPython outside the browser workbench.
+
+```python
+import dis
+
+def disk_total(first, second):
+    return first + second
+
+dis.dis(disk_total)
+assert disk_total(120, 480) == 600
+```
+
+Defining the function creates a function object. Calling `dis.dis(disk_total)` shows instructions for its body without adding the disks. Calling `disk_total(120, 480)` runs the body and returns `600`. The output from the disassembler includes an instruction listing. Its exact instructions and formatting can change with the CPython release, so a report test should assert the numeric result. A bytecode cache is also separate from the compilation step. CPython can execute code after compiling it in memory. Running the report as the main script does not require the report to appear as a `.pyc` file.
+
+Suppose the first run in the incident has an open parenthesis in a print statement. Running the first, valid line by itself in an interactive session can print a status message. That observation says nothing about whether the original file can compile. In script mode CPython works with the whole submitted file as one unit. Compare the behavior by submitting a simple expression such as `120 + 480` at the interactive prompt and placing the same expression alone in a script. The prompt displays `600`. The script needs a print statement to display it.
+
+Once the file compiles, compare an ordinary run with a run whose first capacity is the text `"120"`. Expect the string case to raise `TypeError` on addition. The script still reaches any output statements before the failing addition. This test answers whether the program reached the arithmetic. It does not answer whether the capacities use the same units. For the third check, choose a pair whose result is established independently. Confirm the units, the total, and the number of records. A successful process can still give a total of 60 when the ticket calls for 600. An independent expectation can catch that discrepancy.
+
+The browser workbench exercises a subset of Python and simulates particular errors. Use the vendor interpreter for version-specific diagnostics and for imports such as `dis`.
 
 :::warning Subtle traps on PCEP-30-03
 - **Calling every crash a syntax error**: `TypeError`, `NameError`, and `ZeroDivisionError` are runtime exceptions arising from syntactically valid code.

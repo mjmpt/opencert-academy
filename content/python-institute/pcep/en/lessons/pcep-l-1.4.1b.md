@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Comparisons", "Boolean operations"]
   - url: https://docs.python.org/3/library/stdtypes.html
     title: "Built-in Types (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Boolean Operations", "Comparisons"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["bool"]
 review:
   expert: { by: "", date: "" }
@@ -97,7 +97,7 @@ count = 0
 total = 100
 print(count != 0 and total / count > 10)   # False (right side never runs)
 
-# Chained comparison for valid TCP unprivileged port range
+# Chained comparison for the example's allowed TCP port range
 port = 8080
 print(1024 <= port <= 65535)               # True
 print(port < 1024 or port > 65535)         # False
@@ -109,6 +109,36 @@ Another useful truth-table habit is applying De Morgan's laws when simplifying n
 It prints **`2`** (truthy!), **not** `False`. Because `==` binds tighter than `or`, Python evaluates `(x == 1) or 2` -> `False or 2` -> `2`. Always write `x == 1 or x == 2` (or `x in (1, 2)`).
 :::
 
+## Verify both alert signals at their boundaries
+
+The [Python expression reference](https://docs.python.org/3/reference/expressions.html#comparisons) defines chained comparisons and illustrates their equivalent pair of comparisons joined with `and`. It also specifies that the middle expression is evaluated once. The same reference describes the left operand check for Boolean operations. Apply those rules to a maintenance ticket with two independent alert thresholds.
+
+```python
+def should_page(cpu, memory, maintenance):
+    return (cpu >= 90 or memory > 80) and not maintenance
+
+assert should_page(90, 80, False) is True
+assert should_page(89, 80, False) is False
+assert should_page(89, 81, False) is True
+assert should_page(90, 80, True) is False
+assert should_page(89, 81, True) is False
+print(should_page(89, 80, False))
+```
+
+Read each comparison with its boundary. At precisely 90, the CPU expression is true because its operator includes equality. At precisely 80, the memory expression is false because its operator excludes equality. If neither condition is met, Python can skip evaluating `not maintenance`. If CPU already meets the threshold, the `or` expression has its result before checking memory, but the outer `and` must still check maintenance. That arrangement lets maintenance suppress both alert paths.
+
+Test each threshold with maintenance enabled and disabled. A single high-memory case would allow the incorrect version `cpu >= 90 or memory > 80 and not maintenance` to pass maintenance suppression for memory. Testing high CPU under maintenance isolates which predicate escaped the maintenance check. Include one value at each threshold and one next to it. A correct test suite distinguishes `>` from `>=`, as well as a grouping error from an inverted flag.
+
+| Inputs | CPU signal | Memory signal | Page during maintenance? |
+|---|---|---|---|
+| CPU 90, memory 80 | True | False | No |
+| CPU 89, memory 81 | False | True | No |
+| CPU 89, memory 80 | False | False | No |
+
+Read a chained range check such as `0 <= cpu <= 100` separately from the alert rule. The range is a data validation assumption for this ticket. It admits the endpoints zero and one hundred. The alert threshold is a decision applied only after validation. If a developer moves an expensive sensor read into the chain, the middle operand is evaluated once per check. Two explicit comparisons can repeat the read if they each call a function. Store the measured value once when you need the exact same observation for logging and decision making.
+
+Validate the data type used for each flag. An input field containing the text `"False"` is a nonempty string, and `not "False"` evaluates to `False`. That would suppress alerts even when the operator intends maintenance to be off. Convert the field to a Boolean under an agreed input contract, with invalid text reported as an error. If a metric is unavailable, state whether the source uses `None`, a missing field, or another sentinel. A comparison such as `None >= 90` raises `TypeError`. A guard such as `cpu is not None and cpu >= 90` can skip that comparison, after the alert policy has decided how to handle missing telemetry.
+
 :::warning Common relational and Boolean traps
 - **Writing `if x == 1 or 2:`**: evaluates `False or 2` -> `2` (always truthy); write `if x == 1 or x == 2:`.
 - **Forgetting that `and` binds tighter than `or`**: `a or b and c` always parses as `a or (b and c)`; add parentheses whenever mixing `and` and `or`.
@@ -117,6 +147,6 @@ It prints **`2`** (truthy!), **not** `False`. Because `==` binds tighter than `o
 :::
 
 :::exam-lens PCEP objective 1.4.1 relational & Boolean checklist
-- Evaluate `==`, `!=`, `<`, `<=`, `>`, `>=` across numbers, strings (ASCII code point order), and chained range checks (`a < x < b`).
+- Evaluate `==`, `!=`, `<`, `<=`, `>`, `>=` across numbers, strings (Unicode code point order), and chained range checks (`a < x < b`).
 - Apply exact Boolean precedence (**comparisons -> `not` -> `and` -> `or`**), truthiness rules (`0`, `""`, `None`, empty collections are falsy), and short-circuit return values.
 :::

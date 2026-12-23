@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["if Statements", "elif"]
   - url: https://docs.python.org/3/reference/compound_stmts.html
     title: "Compound statements (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["if", "elif", "else"]
   - url: https://docs.python.org/3/reference/expressions.html
     title: "Expressions (Python Language Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Boolean operations"]
 review:
   expert: { by: "", date: "" }
@@ -78,12 +78,12 @@ Run the starter `grade_band.py` below to observe `score = 95` printing `"pass"`,
   "starter": "score = 95\nif score >= 50:\n    grade = \"pass\"\nelif score >= 90:\n    grade = \"distinction\"\nelse:\n    grade = \"fail\"\nprint(grade)",
   "hint": "Check the narrower threshold first: put 'if score >= 90:' before 'elif score >= 50:'.",
   "diagnostics": [
-    { "match": "if\\s+score\\s*>=\\s*50", "why": "Testing score >= 50 first catches 95 immediately, making score >= 90 unreachable. Put score >= 90 first." }
+    { "match": "^\\s*if\\s+score\\s*>=\\s*50", "why": "Testing score >= 50 first catches 95 immediately, making score >= 90 unreachable. Put score >= 90 first." }
   ],
   "tests": [
     {
       "name": "Tests >= 90 before >= 50 and prints 'distinction'",
-      "mustMatch": "if\\s+score\\s*>=\\s*90",
+      "mustMatch": "^\\s*if\\s+score\\s*>=\\s*90",
       "expectOutput": "distinction",
       "okMsg": "Narrow-before-broad ordering fixed: 95 now reaches 'distinction'.",
       "failMsg": "Put 'if score >= 90:' before 'elif score >= 50:' so score = 95 prints distinction."
@@ -136,6 +136,45 @@ elif x > 12:
 ```
 It prints **`A`** and then **`B`**. The first `if` is independent (`15 > 10` prints `A`). The second `if` starts a **new** `if-elif` chain where `15 > 5` matches immediately, prints `B`, and skips `elif x > 12:`.
 :::
+
+## Put a failed maintenance check ahead of the normal queue
+
+The [Python tutorial's `if` chain](https://docs.python.org/3/tutorial/controlflow.html#if-statements) checks for a negative number, then zero, then one, and has a fallback for larger values. The [compound statements reference](https://docs.python.org/3/reference/compound_stmts.html#the-if-statement) explains why only one of those suites executes. Adapt the vendor's branch pattern to an operations queue with overlapping conditions. The counts and priority names are specific to this exercise.
+
+```python
+def route(affected, maintenance_finished):
+    if not maintenance_finished:
+        return "hold"
+    elif affected >= 20:
+        return "incident"
+    elif affected > 0:
+        return "review"
+    else:
+        return "done"
+
+assert route(20, False) == "hold"
+assert route(20, True) == "incident"
+assert route(19, True) == "review"
+assert route(0, True) == "done"
+print(route(20, True))
+```
+
+A closed change window is a prerequisite for this routing policy. While the change is still in progress, the first check selects `hold` even if the affected count would meet the incident threshold. When maintenance is finished, twenty records meets both numeric tests. Python enters the first matching branch, so the incident result wins. A count of nineteen reaches `review`, and zero falls through to `done`.
+
+Trace a change that puts the positive-count test before the incident threshold. All incident-sized counts would already satisfy the broader check. The program would still compile, and routine tickets would still be routed correctly. A regression test at 20 or above would reveal the unreachable branch. Now place the maintenance check after both numeric thresholds. The hold case with twenty records would fail for a different reason. Testing overlap makes each priority decision observable.
+
+| Finished? | Affected records | First satisfied test | Result |
+|---|---|---|---|
+| No | 20 | The maintenance gate | hold |
+| Yes | 20 | At least twenty records | incident |
+| Yes | 19 | Positive count | review |
+| Yes | 0 | Fall through | done |
+
+A nested version could put all count checks inside a block reached only after maintenance is finished. That layout can make sense if the finished branch also has extra actions shared by all three outcomes. Flattening the conditions with repeated `maintenance_finished and ...` would leave a fallback whose meaning is easy to lose. In this example the gate applies before prioritization, so put it first and describe its policy in the ticket.
+
+An independent `if` is appropriate when a second action should happen even after a classification. For example, save a route and separately write an audit entry when a flag requests one. If both independent statements instead assign the same route, a later true condition can overwrite the earlier assignment. A one-route policy needs tests that assert exactly one outcome per input. The browser exercise uses a constrained Python subset. Run the independent boundary cases above in CPython to confirm the documented control flow.
+
+When the system receives a negative count, the current example falls through to the done state. That follows the written comparisons but violates the meaning of an affected-record count. Keeping validation before classification makes it possible to give a separate error for invalid input. When tracing a snippet, first follow what its branches actually do. When reviewing the code for a real ticket, compare that behavior with the policy and add an invalid-count test if the source cannot guarantee nonnegative numbers. Also verify the documented count boundary with two neighboring values so that an accidental strict inequality cannot pass unnoticed.
 
 :::warning Common multi-branch and nesting pitfalls
 - **Putting a general threshold before a specific threshold**: renders later `elif` branches permanently unreachable.

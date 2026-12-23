@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html
     title: "More Control Flow Tools (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Default Argument Values", "Keyword Arguments", "Arbitrary Argument Lists"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["print", "sep", "end"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["parameter", "argument"]
 review:
   expert: { by: "", date: "" }
@@ -121,6 +121,46 @@ print(collect(1), collect(2))
 ```
 It prints **`[1, 2] [1, 2]`** (actually first call returns `[1]`, second call appends `2` to the **exact same list**, so by the time `print()` runs both expressions evaluate to the shared mutated list `[1, 2]`). Always default mutable parameters to `None`.
 :::
+
+## Check whether two calls share their note list
+
+The [Python tutorial's default-argument example](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values) calls the same function several times to demonstrate a list that unexpectedly accumulates values. It then uses a `None` sentinel to allocate a new list when the caller omits one. Adapt both versions to a change note collector.
+
+```python
+def add_note_bad(note, notes=[]):
+    notes.append(note)
+    return notes
+
+first_bad = add_note_bad("prep")
+second_bad = add_note_bad("patch")
+assert first_bad is second_bad
+
+def add_note(note, notes=None):
+    if notes is None:
+        notes = []
+    notes.append(note)
+    return notes
+
+first = add_note("prep")
+second = add_note(note="patch")
+assert first == ["prep"]
+assert second == ["patch"]
+shared = []
+assert add_note("review", notes=shared) is shared
+print(shared)
+```
+
+The definition of the first function evaluates its empty-list default once. Both calls without the second argument use that same list, so adding `"patch"` changes what the variable `first_bad` refers to as well. In the revised version, the default is `None` and the function body makes a new list on each call that uses the default. Passing the second argument explicitly preserves an intentional shared list. The console prints `['review']`. The two independent note tests check for leakage across calls while the explicit-list test checks that caller ownership is respected.
+
+| Call | How arguments bind | Effect on list |
+|---|---|---|
+| `add_note("prep")` | Positional note, default notes | Creates a list for this call |
+| `add_note(note="patch")` | Keyword note, default notes | Creates a distinct list |
+| `add_note("review", notes=shared)` | Positional note, explicit keyword notes | Appends to the supplied list |
+
+A guard such as `if not notes:` would also replace an empty list that the caller intentionally provided. Testing only calls that omit the argument would pass. Pass an explicit empty list as well as a nonempty one when comparing those two guards. The [tutorial's keyword argument section](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments) also shows why the same parameter cannot be supplied by position and keyword simultaneously. For example, `add_note("review", note="approve")` raises `TypeError` without entering the function body.
+
+A default can still be useful for immutable settings, such as a status string used when the caller provides no separate label. Compare a default value's stability with whether the function mutates it.
 
 :::warning Common parameter and argument traps on PCEP-30-03
 - **Confusing `SyntaxError` with `TypeError`**: bad ordering in `def` (`def f(a=1, b):`) or in a call (`f(a=1, 2)`) is a **`SyntaxError`**; missing, extra, unknown, or duplicate arguments raise **`TypeError`**.

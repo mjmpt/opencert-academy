@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/errors.html
     title: "Errors and Exceptions (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Exceptions", "Syntax Errors"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["ZeroDivisionError", "ValueError", "TypeError", "IndexError", "KeyError", "NameError"]
   - url: https://docs.python.org/3/glossary.html
     title: "Glossary (Python documentation)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["exception"]
 review:
   expert: { by: "", date: "" }
@@ -141,6 +141,42 @@ print("step2")
 ```
 It prints **`step1`** and then terminates with **`KeyError: 'mem'`**. The line `print("step2")` never runs because the unhandled exception aborts execution immediately at `data["mem"]`.
 :::
+
+## Reproduce the distinct failures of a capacity parser
+
+The [Python tutorial's errors chapter](https://docs.python.org/3/tutorial/errors.html#exceptions) demonstrates a division by zero, an unknown name, and an incompatible addition. Read the final traceback line to identify the exception class and then follow the listed call locations to the operation that failed. The sample below adapts that diagnostic technique to parsing an exported reading. The keys and values are course data.
+
+```python
+def capacity(record):
+    return int(record["gb"])
+
+fixtures = [
+    {"gb": "120"},
+    {"gb": "full"},
+    {"gb": None},
+    {},
+]
+for record in fixtures:
+    try:
+        print(capacity(record))
+    except (ValueError, TypeError, KeyError) as error:
+        print(type(error).__name__)
+```
+
+The output is `120`, `ValueError`, `TypeError`, then `KeyError`, on separate lines. The example is set up to show each error and proceed to the next independent fixture. On each call, Python first evaluates the dictionary access needed as the argument to `int()`. If the key is absent, that lookup raises `KeyError`, so conversion never runs. If the key exists, Python gives its value to `int()`. The unsupported value `None` triggers `TypeError`. The string `"full"` has a type the converter accepts, yet its contents do not form an integer and trigger `ValueError`.
+
+| Scenario | Operation reached | Outcome |
+|---|---|---|
+| Text contains an integer | Lookup and conversion | 120 |
+| Text contains an invalid number | Conversion | ValueError |
+| Value is None | Conversion | TypeError |
+| Key is absent | Lookup | KeyError |
+
+Compare the script with a direct call such as `capacity({"gb": "full"})` outside the loop's handler. An uncaught exception reports a traceback in CPython. It identifies the caller and the line inside `capacity()` where conversion failed. Although the source is written on one line, you can reproduce the dictionary lookup and the conversion separately with the fixture to see which operation raises. The [built-in exceptions reference](https://docs.python.org/3/library/exceptions.html) defines the error classes without committing you to a particular message string.
+
+Changing the script to a catch-all handler with one message would blur the distinction between incomplete source records and unsupported input types. Keep enough diagnostic context to correct the upstream field. A valid integer like `-1` might still be disallowed by an inventory policy, and that would call for a business-rule check independent of the converter. This example catches the three failures only to compare their behavior in a test. Decide in the real report whether an invalid row can be skipped or must stop the run, and verify that the report exposes that decision.
+
+If the syntax of the sample file is itself invalid, the for loop cannot begin and its handler never sees any record. Check that the source loads before debugging the fixtures. When no rows are reported, that distinction saves time during triage.
 
 :::warning Common exception diagnosis mistakes on PCEP-30-03
 - **Labeling `ZeroDivisionError` or `NameError` a syntax error**: syntax errors happen before execution begins; exceptions occur at runtime.

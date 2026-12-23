@@ -10,15 +10,15 @@ origin: ai-draft
 sources:
   - url: https://docs.python.org/3/tutorial/inputoutput.html
     title: "Input and Output (Python Tutorial)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["Reading and Writing Files", "with"]
   - url: https://docs.python.org/3/library/functions.html
     title: "Built-in Functions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["open", "encoding"]
   - url: https://docs.python.org/3/library/exceptions.html
     title: "Built-in Exceptions (Python Library Reference)"
-    checked: 2026-12-05
+    checked: 2026-12-23
     expect: ["FileNotFoundError"]
 review:
   expert: { by: "", date: "" }
@@ -149,6 +149,45 @@ with open("events.log", "w", encoding="utf-8") as f:
 ```
 All 50 previous lines are **erased**, and `events.log` now contains only the 5 characters `reset` (with no trailing newline). Opening with `"a"` instead of `"w"` would have preserved the 50 lines and appended `reset` to the end.
 :::
+
+## Verify append behavior on a scratch file
+
+The [Python tutorial example for reading and writing files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files) uses `with open(...)` and then checks `f.closed` after the block. The [built-in open reference](https://docs.python.org/3/library/functions.html#open) explains the file modes and encoding parameter. The following report example applies the documented structure to a fresh directory that is removed when the program exits the temporary directory block. Run this in CPython; the browser diagram models file operations.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as temporary:
+    path = Path(temporary) / "shift.log"
+    with open(path, "w", encoding="utf-8") as log:
+        log.write("1 opened\n")
+    with open(path, "a", encoding="utf-8") as log:
+        log.write("2 checked\n")
+    with open(path, encoding="utf-8") as log:
+        first = log.readline()
+        remainder = log.read()
+        assert log.readline() == ""
+    assert log.closed
+    assert first == "1 opened\n"
+    assert remainder == "2 checked\n"
+    print(first.strip(), remainder.strip(), sep=" | ")
+```
+
+The first open creates a new file for the exercise and the first write adds a newline explicitly. The second open appends and keeps the existing line. The final open omits the mode, so it uses text reading by default. After `readline()`, the file position is after the first line. Reading without a size then returns all remaining text, including the second newline. The following read occurs at the end of the file and returns an empty string. A blank line in the middle is represented by a newline string instead. The last line prints `1 opened | 2 checked`.
+
+| Step | Mode | Result for this file |
+|---|---|---|
+| First write | `"w"` | Opens an empty file for the initial record |
+| Second write | `"a"` | Preserves the first line and appends the second |
+| Verify the saved records | Default `"r"` | Reads the existing text |
+| After context exit | Closed | The handle has closed automatically |
+
+Run the exercise again with the second open changed to write mode in the same disposable directory. The old first line would be truncated at open, and the first-record assertion would catch it. A different test can omit the newline from the first record and check how adjacent write calls then produce a single line. This distinguishes opening-mode problems from formatting problems. Use a temporary or test file for both experiments because mode `"w"` can clear an existing report before any new text is written.
+
+Keep the chosen encoding visible at the point where you open the file. The default encoding can depend on configuration or platform. If the file owner specifies UTF-8, setting it in both the writer and reader makes this example's format explicit. Confirm that a record with multibyte text still reads back as the same Python string.
+
+Also test whether the file exists before the intended run. Opening an absent path in read mode raises `FileNotFoundError`, while opening it for writing or appending can create it if the directory exists and permits writes. The example creates the directory first and uses a known file name. If the file owner needs to keep the last approved report until a replacement is ready, write the candidate to a different file during tests and check it before replacing the approved copy.
 
 :::warning Common text file I/O traps on PCEP-30-03
 - **Opening an existing log in `"w"` mode**: wipes the file immediately on `open()`, even before `.write()` runs; use `"a"` to append.
