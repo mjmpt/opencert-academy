@@ -1,95 +1,89 @@
 ---
 id: cka-l-3.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.3]
 lang: zh-hans
 title: "Service：ClusterIP、NodePort 和 LoadBalancer"
-summary: "使用 ClusterIP、NodePort 和 LoadBalancer 暴露工作负载，并理解各自可达范围。"
+summary: "使用 ClusterIP、NodePort 和 LoadBalancer Service 暴露工作负载，并理解各自的可达范围。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["networking"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/
+    title: "Use a Service to Access an Application in a Cluster (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kubectl expose deployment hello-world", "NodePort"]
 ---
 
-## 场景
+:::brief 临时集成伙伴需要访问某项服务
+receipts 团队在 Kubernetes 上运行了一个 API，其他应用已在集群内部访问它。迁移团队申请从受控网络进行短期测试访问，平台负责人同时询问如果将来需要负载均衡器会有什么变化。在选择暴露方式之前，先厘清应用端口、Service 端口和外部入口。
+:::
 
-内部客户端需要访问 API 的稳定地址，合作方迁移期间需要通过 node port 访问，公网流量则需要云负载均衡器。三种 Service 类型对应三种可达范围。类型选择不当可能导致服务不可见，或未经审查就暴露。Service 类型是 CKA 网络任务的核心内容，各类型具有可检查的字段差异。
+## 先确定谁需要访问应用
 
-## 需要了解的内容
+Pod IP 地址在发布和恢复过程中可能变化。Service 为调用方提供生命周期不依赖某个具体 Pod 的地址和端口。对于带选择器的 Service，Kubernetes 通过 EndpointSlices 将同一命名空间内的匹配 Pod 与之关联。发布期间即使后端替换，Service 名称仍保持不变。Service 读取标签查找候选对象，并通过端点发现地址。看起来正确的选择器仍可能选中未就绪的 Pod 或未在预期端口监听的容器。
 
-### ClusterIP 是默认的内部地址
+当常规集群内访问即可满足需求时，使用 `ClusterIP`。它提供虚拟 ClusterIP，也是默认的 `type`。NodePort Service 同样拥有 ClusterIP，并在符合条件的节点地址上通过指定端口暴露同一 Service。控制平面可在配置范围内分配空闲端口；上游默认范围为 30000 到 32767，但集群运维人员可自行指定其他范围。可达性仍取决于网络路径、防火墙规则以及集群用于 NodePort 的地址。
 
-ClusterIP Service 会分配集群内可达的虚拟 IP，以及格式为 service.namespace.svc.cluster.local 的 DNS 名称。访问 ClusterIP 的流量会由 kube-proxy 规则转发到 endpoint Pod。短 DNS 名称可在同一命名空间中解析。场景将 API 暴露为 ClusterIP，因为只有集群内客户端会访问。未指定类型时默认使用 ClusterIP。Headless Service 不分配 ClusterIP，而是直接发现 endpoint，后续课程会讲到。内部范围是安全特性，不是功能缺陷。
+`LoadBalancer` 会请求底层实现为 Service 置备负载均衡并发布状态，通常涉及云厂商或已安装的控制器。在合适配置下，LoadBalancer Service 也可能获得私有地址；在将其描述为公网暴露前请先核实提供商和配置。部分实现会在负载均衡器后方使用已分配的节点端口，支持直连 Pod 的兼容实现也可禁用该分配。如果集群没有正常工作的实现，仅靠 Service 对象本身无法置备外部地址。
 
-ClusterIP 默认只在集群内部可达。集群中的生产流量可通过 DNS 名称访问。
+| 类型 | 典型客户端入口 | 需要记录的证据 |
+|---|---|---|
+| `ClusterIP` | 集群内的 Service DNS 名称与 Service 端口 | ClusterIP、选择器、EndpointSlices 以及来自获准客户端 Pod 的请求 |
+| `NodePort` | 允许的节点地址与已分配的节点端口 | `spec.ports[*].nodePort`、节点地址、允许的网络路径以及一次代表性请求 |
+| `LoadBalancer` | 提供商分配的地址或主机名与暴露端口 | `status.loadBalancer.ingress`、控制器或提供商证据以及适用的下游目标健康状态 |
 
-### NodePort 会在每个节点上开放端口
+:::predict Service 监听端口 80，应用容器监听端口 8080，分配的节点端口为 30007。集群内调用方使用哪个端口？获准的外部 NodePort 调用方使用哪个端口？
+:::
 
-NodePort 会为 Service 分配 30000 到 32767 范围内的端口，并在每个节点上开放该端口，再转发到 ClusterIP 路径。外部客户端可使用任一节点 IP 和 nodePort 访问。NodePort 适用于早期服务暴露、调试，以及没有负载均衡器的非云环境。场景中，团队暂时用它测试合作方迁移。NodePort 会绕过 Ingress 控制，因此 production 使用时必须审查防火墙。一个 Service 可以同时拥有 NodePort 和内部 ClusterIP。
+## 在官方 NodePort 示例中对应三个端口
 
-NodePort 只提供网络入口，不含边缘控制功能。应像公网端口一样审计。
-
-### LoadBalancer 会创建云平台集成
-
-LoadBalancer Service 会请求云服务提供商为该 Service 配置负载均衡器，并暴露外部主机名或 IP。在云集群中，由 cloud controller manager 创建负载均衡器。在裸机集群中，MetalLB 等实现可以提供相同类型。LoadBalancer 通常也会在下层分配 NodePort。场景出于成本和攻击面考虑，不为内部 API 使用 LoadBalancer。集群刚启动时，等待云平台配置的 LoadBalancer 可能会显示 External IP Pending。
-
-LoadBalancer 是云平台集成，不只是更大的 NodePort。
-
-### Selector 和端口定义转发约定
-
-Service selector 会匹配 Pod 标签并建立 endpoint。端口字段将 Service port 映射到 Pod targetPort，可指定 TCP 或 UDP，还可设置表达 HTTP 语义的 appProtocol。命名 targetPort 会按名称解析容器端口。Selector 不匹配时，Service 对象看起来健康，但 endpoint 为空，这是常见故障。考试可能要求创建各类 Service，再验证从集群内部使用 DNS、从外部使用 nodePort 或负载均衡器 IP 的访问路径。
-
-Selector 不匹配就没有 endpoint。先检查 selector 故障。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。检查三种暴露范围后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把三种暴露范围部署视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-使用三种可达范围发布同一工作负载，并测试各访问路径。
-
-1. 创建内部 ClusterIP Service，并解析其 DNS 名称。
-2. 为合作方迁移测试添加 NodePort。
-3. 创建 LoadBalancer Service，并检查配置状态。
-4. 验证三种类型都按 selector 建立 endpoint。
-5. 迁移测试结束后移除临时 NodePort 暴露。
+下方示例改写自 [Kubernetes Service 参考中的 NodePort 清单](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)，沿用上游示例节点端口，将名称与 Service 端口改为工单值，并使用命名应用端口。`receipts` 命名空间中的工作负载必须给 Pod 打上 `app.kubernetes.io/name: receipts-api` 标签，声明对应 TCP 8080 的 `http` 容器端口，并运行监听该端口的进程。请在你自己管理的练习集群中使用此示例，并确保静态节点端口在集群配置范围内可用。
 
 ```yaml
 apiVersion: v1
 kind: Service
-metadata: {name: api, namespace: production}
+metadata:
+  name: receipts
+  namespace: receipts
 spec:
-  type: ClusterIP
-  selector: {app: api}
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: receipts-api
   ports:
-  - {name: http, port: 80, targetPort: 8080, protocol: TCP}
+    - name: web
+      port: 80
+      targetPort: http
+      nodePort: 30007
 ```
 
-ClusterIP Service 将 api.production DNS 名称映射到虚拟端口 80，再转发到 selector 选中的 Pod 端口 8080。省略 type 时默认使用 ClusterIP，适合只供集群客户端访问。命名端口也便于上层 Ingress 使用 appProtocol 感知的路由。通过 endpoints controller 检查 endpoint 是否生成，可以独立验证 selector 是否正确，而不只是确认 Service 创建成功。
+内部应用访问 80 端口上的 Service 端点；获准的节点地址通过 30007 端口走 NodePort 路径。端点端口会解析为每个匹配 Pod 上 `http` 对应的端口号。如果 Service 省略 `targetPort`，Kubernetes 会使用 `port` 的值。当工作负载在不同修订版间保留端口名称但改变监听端口号时，命名 `targetPort` 非常有用。声明或命名容器端口本身并不会让应用自动监听该端口；若端点存在但连接被拒，应检查进程或成功请求。
 
-| 类型 | 可达范围 | 常见用途 |
-|---|---|---|
-| ClusterIP | 仅集群内部 | Service 之间通信 |
-| NodePort | 从每个节点端口外部访问 | 迁移测试、裸机集群 |
-| LoadBalancer | 分配外部地址 | 云环境公网入口 |
-| ExternalName | DNS 别名指向外部名称 | 混合环境的内部引用 |
+对于新的仅内部部署，使用 `type: ClusterIP` 并省略 `nodePort`。迁移测试应走该临时访问获准的网络路径。对于 LoadBalancer，选择受支持的提供商配置，同时核查报告的地址和提供商状态。实验中的 [Service 访问任务](https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/)也演示了用 `kubectl expose` 暴露现有 Deployment。对新 Service 使用该命令前，先确认希望它使用的标签和端口。上方清单让这些映射保持清晰可读。
 
-## 常见错误
+## 分别验证后端路径和客户端网络路径
 
-- **内部 API 使用 LoadBalancer。** 会增加成本和暴露面。内部访问使用 ClusterIP 即可。
-- **遗留 NodePort。** 临时入口可能长期无人审查。迁移结束后删除。
-- **Selector 标签拼写错误。** Service 看似正常但 endpoint 为空。检查 endpoint 列表。
-- **认为 nodePort 范围没有限制。** 可用范围固定。使用分配的 nodePort 值。
-- **不验证 DNS。** Service 存在不代表名称解析正常。访问完整域名验证。
+在已配置的 `kubectl` context 下运行以下只读诊断命令，名称和选择器与示例一致。集群内客户端探测应访问 80 端口的 Service 名称。集群域名可能因环境而异；短 Service 名称在客户端 Pod 所在命名空间内解析，带命名空间限定的 `receipts.receipts` 则可在常规解析器配置下从其他命名空间访问。
 
-## 考试重点
+```bash
+kubectl -n receipts describe service receipts
+kubectl -n receipts get pods -l app.kubernetes.io/name=receipts-api -o wide
+kubectl -n receipts get endpointslice -l kubernetes.io/service-name=receipts -o yaml
+kubectl -n receipts get service receipts -o jsonpath='{.spec.ports[0].nodePort}{"\n"}'
+```
 
-- 创建 ClusterIP、NodePort 和 LoadBalancer Service。
-- 说明各类型的可达范围。
-- 正确映射 port 和 targetPort。
-- 验证 selector 建立了 endpoint。
+首先确认 Service 类型、选择器和端口映射。Pod 选择器查询为空通常说明存在标签或命名空间问题。Pod 匹配但 EndpointSlice 中没有可用目标，则需检查就绪状态、终止状态和命名 `targetPort`。目标看似健康但获准节点网络请求失败时，将其与集群内请求对比。内部成功而外部失败时，先检查防火墙规则、符合条件的节点地址和上游路由，再考虑修改标签或容器镜像。
 
-## 小结
+记录具体是哪条连接失败。集群内客户端的 DNS 失败可能发生在请求到达 Service 之前。解析名称后超时则可能有其他原因，如路由或包过滤。收到另一应用的响应可能说明标签过于宽泛，尽管 Service 在网络层工作正常。将每个端点地址与目标 Pod 标签和应用响应进行对比。对于本工单，receipt API 应在 Service 端口返回自身的健康或测试响应，从而把连通性与预期后端关联起来。
 
-- 设置三种暴露范围前，先读取当前集群状态，再做变更。
-- **ClusterIP 是默认的内部地址：** ClusterIP 会分配仅在集群内可达的虚拟 IP 和 DNS 名称。
-- **NodePort 会在每个节点上开放端口：** NodePort 会在每个节点开放 30000 到 32767 范围内的端口，再转发到 ClusterIP 路径。
-- **LoadBalancer 会创建云平台集成：** LoadBalancer 会请求云服务提供商配置关联负载均衡器，提供外部主机名或 IP。
-- **Selector 和端口定义转发约定：** Service selector 标签会匹配 Pod 标签并建立 endpoint。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+[官方示例](https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/#creating-a-service)从客户端使用节点地址测试所选 NodePort。请在获准的练习节点上重复此检查，并与实际迁移客户端能到达的地址对比。如果 externalTrafficPolicy 为 Local，没有本地端点的节点可能不会处理流量。记录实际使用的节点与端口，不要假定某一次响应代表所有节点。如果集成只需一条私有路径，记录应接受的路由并从预期客户端网络验证范围。
+
+:::exam-lens 区分暴露方式、选择器和端口
+根据客户端入口选择 Service 类型。确认哪些 Pod 匹配选择器以及哪个端点端口可用。将集群保存的状态与来自相应内部和外部网络的请求进行对比。
+:::

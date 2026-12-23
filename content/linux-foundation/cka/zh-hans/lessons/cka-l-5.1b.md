@@ -1,9 +1,29 @@
 ---
 id: cka-l-5.1b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
 lang: zh-hans
 title: "节点故障实战：资源压力、驱逐与恢复"
 summary: "处理内存和磁盘压力导致的驱逐，恢复节点，并验证工作负载正确重新调度。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+    title: "Node-pressure Eviction (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["node-pressure eviction", "Pod Priority"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/logging/
+    title: "Logging Architecture (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Log rotation"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+    title: "Safely Drain a Node (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["--ignore-daemonsets", "kubectl uncordon"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+    title: "Debugging Kubernetes nodes with crictl (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["crictl ps -a"]
 ---
 
 :::brief 工作节点的本地存储出现压力

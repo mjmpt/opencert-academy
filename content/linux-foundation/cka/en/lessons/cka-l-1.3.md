@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
     title: "High-availability kubeadm (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Highly Available topology"]
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     title: "Installing kubeadm (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["the command to bootstrap the cluster"]
 review:
   expert: { by: "", date: "" }
@@ -22,86 +22,81 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Architecture and change review: HA topology and v1.36 to v1.37 upgrade
+A growing production cluster runs on a single control plane host. Any planned kernel patch or unexpected power loss on that host freezes scheduling and blocks API requests across the cluster. Management approved expanding to a three-node highly available control plane behind a load balancer and stepping the cluster version up one minor release from `v1.36` to `v1.37`. Your task is to choose the right HA topology, spread failure domains, and execute the upgrade in the supported order.
+:::
 
-Growth pushes the single control plane beyond comfort: one API server host is a single point of failure for every workload decision. The platform team moves to a stacked highly available topology with three control plane nodes, upgrades the cluster by one minor version in sequence, and rehearses node upgrades without drama. HA topology choices and upgrade ordering are senior CKA knowledge the curriculum names explicitly.
+## Stacked HA vs external etcd topologies
 
-## What you need to know
+`kubeadm` supports two highly available (HA) control plane topologies: stacked etcd and external etcd. Both require a stable load-balanced endpoint in front of the `kube-apiserver` instances so `kubelet`, `kubectl`, and controllers never depend on a single host IP address.
 
-### Stacked HA runs three control plane nodes
+In a **stacked etcd** topology, each control plane node runs the full control plane stack (`kube-apiserver`, `kube-scheduler`, `kube-controller-manager`) alongside a local `etcd` member. It requires fewer total machines (minimum three control plane nodes) and is simpler to deploy and monitor. The trade-off is failure coupling: if one control plane host dies, both an API server instance and an etcd member go offline together.
 
-In a stacked topology each control plane node runs its own etcd member with the API servers, schedulers, and controller managers. Three nodes tolerate one failure while keeping quorum. Clients reach any API server through a load balanced endpoint or by listing multiple endpoints in kubeconfig. Certificates and keys are shared across control plane nodes during init joins. The topology trades hardware cost for failure tolerance. Exam knowledge includes topology names, quorum arithmetic, and why two control plane nodes are worse than one, since losing one of two breaks quorum entirely.
+In an **external etcd** topology, the etcd cluster runs on its own dedicated set of odd-numbered hosts separate from the API server hosts. Losing a control plane node does not remove an etcd quorum member, and you can scale or patch control plane nodes independently of storage nodes. However, it requires at least six hosts (three control plane plus three etcd) and adds separate certificate and network management.
 
-Odd counts tolerate floor failures. Two-node control planes fail on any single loss.
+| Topology | Minimum HA hosts | Failure isolation | Operational complexity |
+|---|---|---|---|
+| Single control plane | 1 host | None (single point of failure) | Lowest, suitable only for labs |
+| Stacked etcd HA | 3 control plane hosts | Coupled API server and etcd per host | Moderate, default kubeadm HA path |
+| External etcd HA | 3 control plane + 3 etcd hosts | Decoupled API server and etcd failure domains | Higher, separate etcd lifecycle |
 
-### Upgrades proceed one minor version at a time
+## Quorum arithmetic and fault domains
 
-Kubernetes supports upgrade by one minor version per step. kubeadm upgrade plan shows available paths from the current version. Control plane nodes upgrade first with kubeadm upgrade apply, then kubelet and kubectl on all nodes follow, with kubeadm upgrade node on workers applying kubelet configuration changes. Skew policy keeps kubelets within defined distance behind the API server. CNI and CSI components carry their own upgrade compatibility. The scenario upgrades 1.31 to 1.32 as one rehearsed step rather than leaping versions, because skipped minors are unsupported paths that break APIs between versions.
+etcd uses the Raft consensus protocol, which requires a strict majority of members to agree before accepting writes. A cluster of size N needs at least floor(N / 2) + 1 healthy members for quorum. That arithmetic explains why odd numbers are mandatory for HA designs:
 
-One minor at a time, control plane first. Skipped minors are unsupported, not shortcuts.
+- **1 node**: quorum is 1; tolerates 0 failures.
+- **2 nodes**: quorum is 2; tolerates 0 failures (worse than 1 node because losing either host breaks quorum).
+- **3 nodes**: quorum is 2; tolerates 1 failure.
+- **5 nodes**: quorum is 3; tolerates 2 failures.
 
-### Lifecycle includes addon and component care
+Always pair quorum counts with real physical fault domains. Running three stacked control plane nodes as VMs on the same hypervisor or inside the same rack gives quorum on paper only. A single rack switch or power failure takes out all three members simultaneously. Place each control plane node in a separate availability zone, rack, or physical host. Configure the front-end load balancer with active TCP or HTTPS readiness checks against the API servers (`/readyz` on port `6443`) so dead endpoints drop out of rotation automatically.
 
-Cluster lifecycle covers more than versions: CNI upgrades, CSI driver updates, kube-proxy changes, and certificate rotation on long lived clusters. kubeadm upgrade node refreshes kubelet configuration during worker upgrades. Component health is watched through kubectl get componentstatuses alternatives and etcd health endpoints in modern setups. The curriculum added lifecycle management explicitly in recent revisions, signalling examiners test upgrade sequencing and HA topology selection rather than only installation. Platform runbooks therefore version the whole stack, not just kubeadm binaries.
+:::predict A team runs a two-node control plane cluster to "save one server" while staying redundant. During maintenance they reboot one control plane node. What happens to cluster writes?
+Cluster writes halt completely. With two etcd members, Raft quorum requires both members to be online. Losing either host removes majority, making a two-node control plane less resilient than a single-node control plane.
+:::
 
-Lifecycle means versions plus addons plus certificates. Runbooks version all of it.
+## Joining additional control plane nodes
 
-### Failure domains decide HA value
+When initializing a stacked HA cluster with `kubeadm init`, specify `--control-plane-endpoint` pointing to the DNS name or VIP of your load balancer and `--upload-certs` so `kubeadm` temporarily encrypts and uploads shared control plane certificates into a Secret for two hours. Secondary control plane nodes then join with `kubeadm join --control-plane`, the bootstrap token, the CA cert hash, and the `--certificate-key`.
 
-Three control plane nodes in one rack share fate despite quorum arithmetic. Real HA spreads nodes across fault domains so single infrastructure failures cannot take quorum. Load balancer health checks must target API server readiness, or clients hammer dead endpoints. Backup thinking belongs to etcd operations generally, while the CKA curriculum no longer lists etcd backup procedures as a tested competency, a revision candidates must respect instead of drilling retired topics. Topology design names failure domains explicitly before counting nodes.
+Because certificate keys expire after two hours, generate a new key on an existing control plane node when adding capacity later with `sudo kubeadm init phase upload-certs --upload-certs`. Always verify that `kubeadm join --control-plane` completes cleanly and that the new host shows the `control-plane` role in `kubectl get nodes`.
 
-Quorum without fault-domain spread is arithmetic theatre. Place nodes across failure domains.
+## Minor version upgrades follow strict ordering
 
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the single control plane growth step, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the single control plane growth step as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
+Kubernetes supports upgrading **one minor version at a time** (for example, `v1.36` to `v1.37`, never skipping directly from `v1.35` to `v1.37`). Skipping minor versions bypasses API deprecation warnings and storage migration steps and is not supported. Before starting, verify add-on compatibility for your CNI plugin, CSI driver, and Ingress or Gateway controller against the target Kubernetes release.
 
-## How it works in practice
+Execute a `kubeadm` upgrade in this exact sequence on each node:
 
-Move a single control plane to stacked HA and upgrade one minor version safely.
-
-1. Plan three control plane nodes across fault domains behind a load balanced endpoint.
-2. Add control plane nodes with certificate keys and verify etcd member health.
-3. Run kubeadm upgrade plan and upgrade the control plane by one minor.
-4. Upgrade kubelet and kubectl on workers and verify node versions align within skew.
-5. Prove API availability by killing one control plane node connection and querying another endpoint.
+1. **Upgrade the first control plane node.** Unhold and upgrade `kubeadm` to the target patch version (`v1.37.0`), run `sudo kubeadm upgrade plan` to verify available paths and manual actions, then run `sudo kubeadm upgrade apply v1.37.0`.
+2. **Drain the first control plane node** with `kubectl drain <node> --ignore-daemonsets`, unhold and upgrade `kubelet` and `kubectl`, reload systemd and restart `kubelet` (`sudo systemctl daemon-reload && sudo systemctl restart kubelet`), and uncordon the node.
+3. **Upgrade remaining control plane nodes one by one.** On secondary control plane nodes, upgrade `kubeadm` and run `sudo kubeadm upgrade node` (not `upgrade apply`), then drain, upgrade `kubelet` and `kubectl`, restart `kubelet`, and uncordon.
+4. **Upgrade worker nodes one by one (or in small batches).** On each worker, upgrade `kubeadm`, run `sudo kubeadm upgrade node`, drain the worker from an admin workstation, upgrade `kubelet` and `kubectl`, restart `kubelet`, and uncordon.
 
 ```bash
-kubectl get nodes -o wide
-kubeadm upgrade plan
-sudo kubeadm upgrade apply v1.32.0
-kubectl get nodes
-kubeadm upgrade node
-kubectl version
-curl -sk https://lb.example.com:6443/healthz
+# On the first control plane node (example stepping from v1.36.x to v1.37.0).
+sudo kubeadm upgrade plan
+sudo kubeadm upgrade apply v1.37.0
+
+# After draining the node from your admin workstation:
+sudo systemctl daemon-reload
+sudo systemctl restart kubelet
+
+# On secondary control plane nodes and worker nodes:
+sudo kubeadm upgrade node
 ```
 
-The topology decision precedes mechanics: three stacked nodes across fault domains behind a healthy load balancer. Upgrade planning shows the supported path before applying, control plane moves first within skew rules, and workers follow with kubeadm upgrade node refreshing kubelet configuration. The healthz probe through the load balancer proves client paths, not just node lists.
+Keep version-skew rules in mind throughout the process. `kubelet` may lag behind `kube-apiserver` by up to three minor versions, but `kubelet` must never be newer than `kube-apiserver`. Upgrading the control plane before workers guarantees you never violate that boundary.
 
-| Topology | Failure tolerance | Cost shape |
-|---|---|---|
-| Single control plane | Zero API failures tolerated | Cheapest, fragile |
-| Stacked 3-node HA | One control plane loss tolerated | Three hosts plus load balancer |
-| External etcd HA | Tolerates loss with separate etcd cluster | More moving parts |
+:::warning Notice the CKA v1.37 curriculum scope
+As recorded in the CKA Curriculum v1.37 notes, etcd backup and restore is no longer listed as a standalone exam competency after the v1.32 revision. In real production clusters, of course, take and verify an etcd snapshot before every control plane upgrade as part of your change ticket rollback plan.
+:::
 
-## Common pitfalls
+## Lifecycle covers certificates and API readiness
 
-- **Jumping minor versions.** Unsupported paths break APIs. Upgrade one minor at a time.
-- **Two node control planes.** Quorum dies with either loss. Odd counts or none.
-- **Workers before control plane.** Skew violations risk incompatibility. Control plane leads.
-- **HA in one rack.** Shared fate defeats quorum arithmetic. Spread fault domains.
-- **Load balancer without health checks.** Clients hammer dead API servers. Probe readiness properly.
+Cluster lifecycle does not end after a minor version upgrade. `kubeadm`-managed client and serving certificates default to one-year validity. Check expiration dates regularly with `sudo kubeadm certs check-expiration`, and note that `kubeadm upgrade apply` renews control plane certificates automatically as part of the upgrade flow. If a cluster remains on the same minor version past its certificate renewal window, rotate certificates explicitly with `sudo kubeadm certs renew all` and restart the control plane static Pods.
 
-## Exam focus
+After completing all node upgrades, confirm three independent signals: `kubectl get nodes` lists every node as `Ready` on the target `kubelet` version; `kubectl get pods -n kube-system` shows healthy control plane, CoreDNS, and CNI Pods; and an HTTPS request to the load balancer endpoint (`https://<lb-endpoint>:6443/readyz`) succeeds cleanly even when one control plane node is temporarily cordoned or unreachable.
 
-- Select HA topologies by quorum and fault-domain reasoning.
-- Upgrade clusters one minor version at a time in order.
-- Manage addon and certificate lifecycle alongside versions.
-- Prove API availability through load balanced endpoints.
-
-## Summary
-
-- The single control plane growth step comes first: read current cluster state before changing anything.
-- **Stacked HA runs three control plane nodes**: In a stacked topology each control plane node runs its own etcd member with the API servers, schedulers, and controller managers.
-- **Upgrades proceed one minor version at a time**: Kubernetes supports upgrade by one minor version per step.
-- **Lifecycle includes addon and component care**: Cluster lifecycle covers more than versions: CNI upgrades, CSI driver updates, kube-proxy changes, and certificate rotation on long lived clusters.
-- **Failure domains decide HA value**: Three control plane nodes in one rack share fate despite quorum arithmetic.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+:::exam-lens Separate upgrade apply from upgrade node
+The classic exam distinction is simple: run `kubeadm upgrade apply vX.Y.Z` on the **first** control plane node only. Run `kubeadm upgrade node` on every **additional** control plane node and every **worker** node. Always drain before restarting `kubelet`, uncordon afterward, and re-hold packages so automatic OS updates do not skew your cluster version.
+:::

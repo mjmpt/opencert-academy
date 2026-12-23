@@ -1,91 +1,187 @@
 ---
 id: cka-l-3.6
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.6]
 lang: zh-hans
-title: "CoreDNS：集群名称解析服务"
-summary: "运行 CoreDNS、检查配置并排查 Service DNS 解析故障。"
+title: "CoreDNS: 集群域名解析服务"
+summary: "运维 CoreDNS、检查其配置并排查 Service DNS 解析故障。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+    title: "Service (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Service abstraction enables this decoupling"]
+  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+    title: "Cluster Networking (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["networking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 故障工单: 编辑 Corefile 后全集群 Service DNS 解析失败
+在一次添加自定义内部转发域名的维护变更后，多个命名空间的应用 Pod 突然无法解析 `api.payments.svc.cluster.local` 等 Service 名称。监控显示 `kube-system` 中的 `coredns` Pod 不断重启并处于 `CrashLoopBackOff`。你需要从客户端查询一直排查到 `coredns` ConfigMap，修复 Corefile 中的语法错误，并验证集群内 Service 解析与外部域名转发均已恢复。
+:::
 
-Pod 突然无法解析任何 Service 名称，但外部域名仍能解析。CoreDNS Pod 在一次配置修改后进入 CrashLoop。管理员检查 CoreDNS ConfigMap，修复错误的 server block，并观察整个集群的名称解析恢复。CoreDNS 是 CKA 的指定能力目标，因为 DNS 故障会表现为应用中断。
+## CoreDNS 如何提供集群服务发现
 
-## 需要了解的内容
+Kubernetes 在 `kube-system` 命名空间以 Deployment 形式运行 **CoreDNS**(通常至少 2 个副本保证冗余)，前置一个名为 `kube-dns` 的 ClusterIP Service。只要 Pod 未显式覆盖 `dnsPolicy`，各节点上的 `kubelet` 都会将该 ClusterIP、搜索域和选项注入每个 Pod 的 `/etc/resolv.conf`。
 
-### CoreDNS 提供集群发现记录
+默认情况下，`payments` 命名空间中 Pod 的配置如下:
 
-CoreDNS 在 kube-system 中以 Deployment 运行，并通过 kube-dns Service 暴露。它会监视 Kubernetes API 对象，并在 cluster.local 下提供 Service、endpoint、headless per-pod 名称和命名空间记录。外部名称会按配置转发到上游。Pod 的 resolv.conf 模板会指向集群 DNS IP，ndots 和 search domain 影响短名称解析。场景中的错误 Corefile 修改就是此次中断的起因。DNS 是集群关键基础设施，平时看似后台配套，故障时影响面却很大。
-
-CoreDNS 是服务发现基础设施。应按 production 配置管理它的文件。
-
-### 记录会根据 Service 和 endpoint 状态更新
-
-Service DNS 答案会根据 Service 和 endpoint 对象持续更新，因此 selector 或 readiness 变化通常不需要重启 DNS。NXDOMAIN 表示名称或命名空间不存在。NODATA 或空答案表示该名称存在，但没有匹配记录，例如缺少端口记录或 headless 记录。SERVFAIL 表示上游解析失败或内部解析器故障。管理员排查时区分 NXDOMAIN 和超时，因为原因完全不同：一个可能是 Service 不存在，另一个可能是解析器不可用。
-
-NXDOMAIN、空答案和 SERVFAIL 是不同故障，应准确说明。
-
-### 配置保存在 Corefile ConfigMap 中
-
-coredns ConfigMap 保存 Corefile server block，其中可配置 kubernetes zone、forward upstream、cache、health、reload 和 metrics 等插件。更新 ConfigMap 后，可由 reload 插件载入新配置，或按版本行为滚动重启 Pod。语法错误会导致 Pod CrashLoop，日志会指出解析失败。场景中的错误修改破坏了 server block 大括号，一分钟内即可从 Pod 日志看到问题。CoreDNS 配置变更也应遵循 production 变更流程。
-
-Corefile 语法错误会导致 DNS Pod CrashLoop。日志会指出解析失败。
-
-### 从客户端开始逐层排查
-
-先在受影响 Pod 中使用 nslookup 或 dig 查询 FQDN，再直接对 CoreDNS Service IP 执行 dig，接着检查 CoreDNS Pod、日志和 Corefile。主机 resolv.conf 问题与集群 DNS 故障的范围不同。管理员对比节点上的正常解析和 Pod 内解析，缩小故障范围。考试可能会模拟 DNS 中断，要求按此顺序排查。CoreDNS metrics 和 health endpoint 也可用于判断恢复情况。
-
-按 Pod、Service IP、Pod 状态、日志、Corefile 顺序逐层检查。每一层都能缩小范围。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。修复集群 DNS 故障后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把集群范围 DNS 故障修复视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-修复 CoreDNS 配置，并从 Pod 验证名称解析。
-
-1. 从应用 Pod 用 nslookup 重现故障。
-2. 检查 CoreDNS Pod、日志和 coredns ConfigMap 中的 Corefile。
-3. 经审查后修复语法错误。
-4. 重新加载或滚动更新 CoreDNS，并等待 Pod Ready。
-5. 从 Pod 验证 Service FQDN 和外部域名转发。
-
-```bash
-kubectl exec deploy/api -n production -- nslookup api.production.svc.cluster.local
-kubectl get pods -n kube-system | grep coredns
-kubectl logs -n kube-system -l k8s-app=kube-dns --tail=30
-kubectl get configmap coredns -n kube-system -o yaml | head -60
+```text
+nameserver 10.96.0.10
+search payments.svc.cluster.local svc.cluster.local cluster.local
+options ndots:5
 ```
 
-客户端 nslookup 会在应用层重现用户可见故障。检查 CoreDNS Pod 状态和日志，可将 CrashLoop 定位到配置解析错误。修改前查看 ConfigMap 中错误的 Corefile server block。恢复后用相同客户端查询再测一次，验证实际结果，而不是只期待重启生效。
+由于默认设置了 `ndots:5`，任何点数少于 5 的查询域名在作为绝对外部域名查询前，都会先依次拼接搜索域。因此同一命名空间内可用短名 `api` 解析 `api.payments.svc.cluster.local`，跨命名空间可使用 `api.payments` 或完整 FQDN `api.payments.svc.cluster.local`。
 
-| 症状 | 故障层 | 操作 |
+CoreDNS 持续监听 Kubernetes API 服务器并实时生成 DNS 记录:
+
+- **ClusterIP 与 NodePort Service**: `<service>.<namespace>.svc.cluster.local` 解析到 Service 的 ClusterIP(`A`/`AAAA` 记录)，命名端口生成 `SRV` 记录。
+- **Headless Service**(`clusterIP: None`): `A`/`AAAA` 记录直接返回就绪后端 Pod 的 IP，并为 StatefulSet 提供单 Pod 记录(`<pod-name>.<service>.<namespace>.svc.cluster.local`)。
+- **Pod**: 可选的 `A`/`AAAA` 记录，格式为 `<pod-ip-dashed>.<namespace>.pod.cluster.local`(例如 `10-244-1-15.payments.pod.cluster.local`)。
+
+## 解读 coredns ConfigMap 中的 Corefile
+
+CoreDNS 从 `kube-system` 的 `coredns` ConfigMap 下 `Corefile` 键读取配置。每个 server 块按管道顺序列出处理 DNS 请求的插件:
+
+```text
+.:53 {
+    errors
+    health {
+       lameduck 5s
+    }
+    ready
+    kubernetes cluster.local in-addr.arpa ip6.arpa {
+       pods insecure
+       fallthrough in-addr.arpa ip6.arpa
+       ttl 30
+    }
+    prometheus :9153
+    forward . /etc/resolv.conf {
+       max_concurrent 1000
+    }
+    cache 30
+    loop
+    reload
+    loadbalance
+}
+```
+
+管理员需熟悉的核心插件包括:
+
+- `kubernetes`: 基于 Kubernetes API 响应 `cluster.local` 区域查询。
+- `forward`: 将非集群域名(公网域名或企业内网域)转发至 `/etc/resolv.conf` 或指定 IP 的上游解析器。
+- `reload`: 检测 ConfigMap 变更后自动延迟重载 Corefile(排障时也可主动滚动重启 Deployment)。
+- `loop`: 检测无限转发环路(如上游 DNS 又转发回 CoreDNS)，安全退出以防止拖垮集群。
+- `health` 与 `ready`: 在 `8080` 与 `8181` 端口提供 HTTP 健康探针供 kubelet 检查。
+
+:::warning 编辑前先备份可用的 Corefile
+`coredns` ConfigMap 中少一个大括号或拼错一个插件指令，就可能让所有 CoreDNS 副本同时进入 CrashLoopBackOff，导致全集群服务发现中断。修改前务必本地备份(`kubectl -n kube-system get cm coredns -o yaml > coredns-backup.yaml`)。
+:::
+
+## 准确解读 DNS 响应码
+
+区分不同的 DNS 响应码可以立即缩小排查范围:
+
+| DNS 症状 | 含义 | 最可能出问题的层级 |
 |---|---|---|
-| Service FQDN 返回 NXDOMAIN | 对象不存在 | 检查 Service 和命名空间名称 |
-| 所有查询超时 | Resolver 故障 | 检查 CoreDNS Pod 和日志 |
-| 仅外部名称失败 | Forward 插件或上游 | 检查 Corefile forward block |
-| 仅短名称失败 | Search domain | 检查 Pod resolv.conf 模板 |
+| `NXDOMAIN`(域名不存在) | 解析器权威答复名称不存在 | Service 名或命名空间拼错，或 Service 已被删除 |
+| 空/`NODATA` 响应 | 名称存在但无匹配记录类型 | 无就绪端点的 Headless Service，或端口/记录类型错误 |
+| `SERVFAIL` | CoreDNS 或上游解析器发生内部或上游错误 | `forward` 上游不可达、环路检测或 Corefile 错误 |
+| 超时/连接拒绝 | 客户端无法访问 UDP/TCP `53` 端口 | CoreDNS Pod 宕机、`kube-dns` EndpointSlice 缺失或 NetworkPolicy 阻断出口 53 |
 
-## 常见错误
+## 从客户端 Pod 逐层排查到 Corefile
 
-- **不备份就修改 CoreDNS。** 错误 server block 会使 DNS 中断。保存可用 Corefile。
-- **盲目重启 CoreDNS。** 语法错误不会因重启消失。先读日志。
-- **NXDOMAIN 时责怪 Service。** 权威返回通常表示对象不存在。先检查名称。
-- **忽视 ndots 搜索行为。** 短名称可能被意外扩展。诊断时测试 FQDN。
-- **单副本 CoreDNS 修改。** 更新期间没有冗余。保持多个副本健康。
+始终遵循自上而下的顺序: 在 Pod 内复现故障、核查 `kube-dns` Service 与 EndpointSlice、查看 CoreDNS Pod 状态与日志、检查 `Corefile` ConfigMap。
 
-## 考试重点
+```oca-lab
+{
+  "id": "cka-l-3-6-coredns-debug",
+  "type": "terminal",
+  "title": "诊断 CrashLoopBackOff 的 CoreDNS 故障",
+  "prompt": "查看 CoreDNS Pod 状态，读取日志定位 Corefile 解析错误，检查 coredns ConfigMap 并在修复后验证 Deployment 滚动发布。",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "promptText": "admin$",
+  "hostTitle": "Kubernetes CoreDNS debugging lab",
+  "envBadge": "kubectl v1.37 simulation",
+  "welcome": "近期编辑 Corefile 后，全集群 Service 解析超时。请检查 kube-system 中的 CoreDNS 以定位故障并验证恢复。",
+  "helpText": "请查看 Hint 获取此控制台支持的精确 kubectl 命令。",
+  "commands": {
+    "kubectl get pods -n kube-system -l k8s-app=kube-dns": "NAME                      READY   STATUS             RESTARTS      AGE\ncoredns-66bc5c9577-4b2xk  0/1     CrashLoopBackOff   5 (32s ago)   6m\ncoredns-66bc5c9577-9m7pq  0/1     CrashLoopBackOff   5 (28s ago)   6m",
+    "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20": "plugin/forward: too many arguments for 'forward' or unknown directive\n.:53\nCorefile:14 - Error during parsing: Unknown directive 'forwrd'",
+    "kubectl get configmap coredns -n kube-system -o yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: coredns\n  namespace: kube-system\ndata:\n  Corefile: |\n    .:53 {\n        errors\n        health\n        ready\n        kubernetes cluster.local in-addr.arpa ip6.arpa\n        forwrd . /etc/resolv.conf\n        cache 30\n        reload\n    }",
+    "kubectl rollout status deployment/coredns -n kube-system": "deployment \"coredns\" successfully rolled out"
+  },
+  "tasks": [
+    {
+      "id": "pods",
+      "prompt": "使用 k8s-app=kube-dns 标签选择器列出 kube-system 中的 CoreDNS Pod。",
+      "hint": "kubectl get pods -n kube-system -l k8s-app=kube-dns",
+      "accept": ["^kubectl get pods -n kube-system -l k8s-app=kube-dns$"],
+      "success": "两个 CoreDNS 副本都处于 CrashLoopBackOff，这解释了全集群 DNS 超时。"
+    },
+    {
+      "id": "logs",
+      "prompt": "查看 kube-system 中 CoreDNS 日志的最后 20 行。",
+      "hint": "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20",
+      "accept": ["^kubectl logs -n kube-system -l k8s-app=kube-dns --tail=20$"],
+      "success": "日志定位到 Corefile 第 14 行解析错误: Unknown directive 'forwrd'。"
+    },
+    {
+      "id": "configmap",
+      "prompt": "查看 kube-system 中 coredns ConfigMap 的 YAML。",
+      "hint": "kubectl get configmap coredns -n kube-system -o yaml",
+      "accept": ["^kubectl get configmap coredns -n kube-system -o yaml$"],
+      "success": "确认了 Corefile 中的拼写错误 'forwrd'。用 kubectl edit cm 将其改为 'forward'。"
+    },
+    {
+      "id": "rollout",
+      "prompt": "修复拼写后，检查 kube-system 中 deployment/coredns 的滚动发布状态。",
+      "hint": "kubectl rollout status deployment/coredns -n kube-system",
+      "accept": ["^kubectl rollout status deployment/coredns -n kube-system$"],
+      "success": "验证完成。CoreDNS 已成功滚动发布。请在应用 Pod 中再次执行 nslookup 确认解析。"
+    }
+  ]
+}
+```
 
-- 管理 kube-system 中的 CoreDNS Deployment 和 Service。
-- 安全读取和修复 Corefile 配置。
-- 区分 NXDOMAIN、空答案和 SERVFAIL。
-- 从 Pod 开始逐层排查解析问题。
+:::predict `payments` 命名空间中的 Pod 无法解析 `api.payments.svc.cluster.local` 并报超时。你检查 `kubectl get pods -n kube-system -l k8s-app=kube-dns` 发现两个 CoreDNS Pod 都是 `1/1 Running` 且零重启。在编辑 Corefile 前应先检查什么？
+检查 `payments` 中是否存在 `NetworkPolicy` 限制了访问 `kube-system` 的 UDP/TCP `53` 端口出口流量，并核对 `kubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns` 是否包含健康的 CoreDNS Pod IP。
+:::
 
-## 小结
+## 从真实 Pod 验证恢复
 
-- 修复集群 DNS 故障前，先读取当前集群状态，再做变更。
-- **CoreDNS 提供集群发现记录：** CoreDNS 在 kube-system 中以 Deployment 运行，并通过 kube-dns Service 暴露。
-- **记录会根据 Service 和 endpoint 状态更新：** Service DNS 答案会随 Service 和 endpoint 对象变化，不需手动重启 DNS。
-- **配置保存在 Corefile ConfigMap 中：** coredns ConfigMap 保存包含 kubernetes zone、forward、cache、health、reload 和 metrics 等插件的 Corefile。
-- **从客户端开始逐层排查：** 先从 Pod 查询 FQDN，再查询 CoreDNS Service IP，最后检查 Pod、日志和 Corefile。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+不要仅凭 Pod 状态就关闭 CoreDNS 工单。修正 Corefile 并确认 `kubectl rollout status deployment/coredns -n kube-system` 成功后，启动临时诊断 Pod(或进入受影响应用 Pod)验证内部 Service 与外部转发解析均已恢复:
+
+```bash
+kubectl run dns-check --rm -it --restart=Never --image=busybox:1.36 -- \
+  nslookup kubernetes.default.svc.cluster.local
+kubectl get endpointslices -n kube-system -l kubernetes.io/service-name=kube-dns
+```
+
+记录解析出的 ClusterIP(默认 kubeadm 集群为 `10.96.0.1`)，确认 EndpointSlice 包含全部健康 CoreDNS Pod IP；若仅某个命名空间仍失败，检查 `ndots` 与 NetworkPolicy。
+
+## 自定义 DNS 策略与扩展 CoreDNS
+
+并非所有 Pod 都使用默认的 `ClusterFirst`。Kubernetes 支持四种 `spec.dnsPolicy`:
+
+- `ClusterFirst`: 普通 Pod 默认值，集群域名发往 CoreDNS，外部域名转发上游。
+- `ClusterFirstWithHostNet`: 使用 `hostNetwork: true` 且仍需通过 CoreDNS 解析集群 Service 的 Pod 必须显式指定。
+- `Default`: 绕过 CoreDNS，直接继承宿主机 Linux 节点的 `/etc/resolv.conf`。
+- `None`: 允许通过 `spec.dnsConfig` 自定义 `nameservers`、`searches` 与 `options`。
+
+若大规模集群因短域名查询出现高 DNS 延迟，可检查 CoreDNS CPU 节流情况，确保至少 2 个副本通过反亲和分散在不同节点上，并评估为外部 FQDN 加上末尾点号(如 `api.vendor.example.`)以跳过不必要的 `ndots:5` 搜索域展开。
+
+排查跨命名空间慢查询或间歇性失败时，同时测试短名与完整 FQDN，再直接向单个 CoreDNS Pod IP 发起查询，以区分问题位于 CoreDNS 本身、`kube-proxy` 的 `kube-dns` 转发还是上游延迟。同时确认 `kubectl get svc kube-dns -n kube-system` 的 IP 与受影响节点 kubelet 中的 `clusterDNS` 配置一致。
+
+对于需要绕过公网解析的自定义内网域名，建议在 `Corefile` 中新增独立 server 块(如将 `corp.internal:53` 转发至私有企业 DNS IP)，而不是修改默认的 `.:53` 块，这样既隔离了 `cluster.local` 解析也便于变更评审。滚动发布后请在至少两个不同命名空间中同时测试 `cluster.local` Service 与自定义域名解析成功后再清理旧备份。
+
+:::exam-lens 熟悉 DNS 命名、Corefile 编辑与 NetworkPolicy 陷阱
+CKA 常考 Service 与 Pod FQDN 格式(`<svc>.<ns>.svc.cluster.local` 和 `<pod-ip-dashed>.<ns>.pod.cluster.local`)、编辑 `kube-system` 下的 `coredns` ConfigMap 修复语法或转发规则、检查 `kube-dns` EndpointSlice，以及在启用严格 NetworkPolicy 时记得放行 UDP/TCP `53` 端口出口流量。
+:::

@@ -1,54 +1,47 @@
 ---
 id: cka-l-1.6
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
 lang: zh-hans
-title: "CustomResourceDefinition：扩展 API"
-summary: "通过 CustomResourceDefinition 声明自定义资源，并理解 schema 验证和版本。"
+title: "CustomResourceDefinition: 扩展 Kubernetes API"
+summary: "使用 CustomResourceDefinition 声明自定义资源，理解模式校验与版本管理。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["CustomResourceDefinition"]
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 平台工单: 定义带校验规则的 Application 资源类型
+平台工程团队希望业务团队通过单个名为 `Application` 的自定义对象声明服务的镜像、副本数和环境层级，而不是维护大量样板清单。在编写控制器逻辑前，需要先向 Kubernetes API 服务器注册一个命名空间作用域的 `CustomResourceDefinition`(CRD)，用于校验必填字段、约束最小副本数，并直接复用标准的 RBAC 与 ResourceQuota。
+:::
 
-平台团队需要一个 Application 对象，用一份声明描述完整技术栈，包括 deployment、service、configmap 和扩缩容规则。Kubernetes 核心没有 Application 这种 kind，因此团队定义 CustomResourceDefinition，创建其实例，再由 controller 负责处理。CRD 以声明方式扩展 API，也是 CKA 明确列出的能力目标。
+## CRD 向 API 服务器注册新资源类型
 
-## 需要了解的内容
+**CustomResourceDefinition**(`apiextensions.k8s.io/v1`)无需重新编译或重启 `kube-apiserver`，即可动态扩展 Kubernetes API。应用 CRD 清单后，API 服务器会暴露新的 REST 端点，校验提交的实例并持久化到 `etcd`，执行 RBAC 权限检查，并使其立即可被 `kubectl` 发现和操作。
 
-### CRD 向 API server 注册新 kind
+CRD 定义了四个核心身份属性:
 
-CustomResourceDefinition 声明 API group、kind、复数名称、范围（Namespaced 或 Cluster）和版本。应用 CRD 后，API server 就会接受该 kind 的对象，可以列出、watch，并像内置资源一样存入 etcd。kubectl 也能直接使用，例如 kubectl get applications。CRD 定义 schema 契约，实例承载数据。单独安装 CRD 不会产生行为，必须有组件处理实例，通常是 operator controller。这就是 CRD 会与 operator 一起出现在平台组件中的原因。
+- `spec.group`: API 组名称(例如 `platform.example.com`)。CRD 的 `metadata.name` **必须**严格符合 `<plural>.<group>` 格式，如 `applications.platform.example.com`。
+- `spec.scope`: 分为 `Namespaced`(对象位于命名空间内，遵循命名空间 RBAC 与配额)或 `Cluster`(集群级对象，适合存储类或集群策略等平台定义)。
+- `spec.names`: 包含 `kind`(大驼峰单数，如 `Application`)、`plural`(用于 API URL 的小写复数，如 `applications`)、可选 `singular` 以及便于 CLI 快捷查询的 `shortNames`(如 `["myapp"]`)。
+- `spec.versions`: 该资源支持的 API 版本列表(如 `v1alpha1`、`v1beta1`、`v1`)。
 
-CRD 负责注册 API。实际行为来自读取实例的 controller。
+务必记住一个核心区分: **注册 CRD 只创建存储和 API 端点，不会自动产生运行时行为**。如果在部署监听它的控制器或 Operator 之前创建 `Application` 自定义资源，Kubernetes 只会把 YAML 存入 etcd，不会做任何其他事。将自定义资源调谐为真实 Pod、Service、ConfigMap 的工作由控制器承担。
 
-### 使用版本和 schema 保证实例有效
+## 结构化模式在应用时校验自定义资源
 
-每个 CRD 会列出已提供服务的版本、一个存储版本，并可为每个版本配置 OpenAPIV3 schema 验证，规定必填字段、类型、枚举值和数值范围。结构化 schema 会在 apply 阶段拒绝格式错误的实例。升级期间可同时提供多个版本；对于结构化 schema，API server 会处理版本转换。场景团队先在 staging 用 v1alpha1 测试 Application，待验证规则稳定后，再将 v1beta1 设为存储版本。严格的 schema 可防止 controller 收到无法安全协调的无效实例。
-
-在 API 边界验证 schema，可以保护下游 controller。
-
-### Scope 决定实例所在范围
-
-Namespaced CRD 会在命名空间中创建对象，并遵循团队预期的 RBAC 和配额行为。Cluster 范围的 CRD 则创建集群级对象，适用于平台资源。选择 scope 是带有安全影响的 API 设计决定。大多数应用级 CRD 都是 Namespaced。描述集群或 storage class 的平台 CRD 通常是 Cluster 范围。考试可能要求根据给定的 group、version、kind 和 scope 创建 CRD，再创建实例并用 kubectl get 验证。YAML 字段必须准确。
-
-应用对象通常使用 Namespaced，平台对象可使用 Cluster 范围。
-
-### 生命周期包含应用、验证、版本管理和退役
-
-CRD 和其他清单一样使用 kubectl apply 安装。删除 CRD 会同时删除它的全部实例，因此在生产环境中必须谨慎。Operator 项目可使用 controller-gen 和 kubebuilder 从 Go 类型生成 CRD，但 CKA 考生应能正确手写小型 CRD。场景中的团队谨慎管理 Application 版本，并先在 staging 演练删除。理解 CRD 也有助于理解 operator 安装流程，因为 operator 通常将 CRD、RBAC 和 controller deployment 一并打包。
-
-删除 CRD 会删除所有实例。应先在 staging 演练退役。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。创建 Application 平台对象后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把 Application 平台对象视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-定义 Application CRD，创建实例并验证 schema 行为。
-
-1. 编写 group 为指定值、Namespaced scope、版本为 v1beta1 的 CRD。
-2. 添加 OpenAPIV3 schema，要求必须提供 image 和 replicas 字段。
-3. 应用 CRD，并确认 kubectl api-resources 已列出该 kind。
-4. 创建有效和无效实例，观察 schema 如何拒绝无效内容。
-5. 使用 kubectl get 和 describe 验证实例字段。
+在 `apiextensions.k8s.io/v1` 中，每个对外提供的版本(`served: true`)都**必须**定义结构化的 **OpenAPIV3 模式**(`schema.openAPIV3Schema`)。结构化模式可以在控制器读取对象之前，于 API 边界直接拦截非法或类型错误的字段。
 
 ```yaml
 apiVersion: apiextensions.k8s.io/v1
@@ -61,52 +54,95 @@ spec:
   names:
     kind: Application
     plural: applications
+    singular: application
+    shortNames:
+      - myapp
   versions:
-  - name: v1beta1
-    served: true
-    storage: true
-    schema:
-      openAPIV3Schema:
-        type: object
-        required: [spec]
-        properties:
-          spec:
-            type: object
-            required: [image, replicas]
-            properties:
-              image: {type: string}
-              replicas: {type: integer, minimum: 1}
+    - name: v1beta1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: ["spec"]
+          properties:
+            spec:
+              type: object
+              required: ["image", "replicas"]
+              properties:
+                image:
+                  type: string
+                replicas:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+                tier:
+                  type: string
+                  enum: ["dev", "staging", "prod"]
+      additionalPrinterColumns:
+        - name: Image
+          type: string
+          jsonPath: .spec.image
+        - name: Replicas
+          type: integer
+          jsonPath: .spec.replicas
 ```
 
-这个 CRD 注册了 group platform.example.com、Namespaced scope 和一个服务版本，该版本同时用于存储。Schema 要求 spec.image 和 spec.replicas 在 apply 时提供。应用定义后，Application 会成为 kubectl 可直接操作的资源。无效实例会立即验证失败，从而保护之后负责协调它们的 controller。
+添加 `additionalPrinterColumns` 可以优化日常运维体验，使 `kubectl get applications` 直接显示镜像和副本数，而不止显示 `NAME` 和 `AGE`。
 
-| 字段 | 含义 | 考试易错点 |
+| CRD 字段 | 用途 | 常见错误 |
 |---|---|---|
-| group | API group 前缀 | 必须符合复数名称后缀约定 |
-| scope | Namespaced 或 Cluster | 错误范围会导致实例位置不符 |
-| versions[].storage | 实际存储数据的版本 | 每个 CRD 只能有一个存储版本 |
-| schema | 实例验证规则 | apply 时会拒绝缺失字段 |
+| `metadata.name` | CRD 唯一标识 | 必须严格等于 `<spec.names.plural>.<spec.group>` |
+| `spec.scope` | `Namespaced` 或 `Cluster` | 将团队资源设为 `Cluster` 会破坏命名空间隔离 |
+| `versions[].served` | 开关该版本的 HTTP 访问 | 设为 `false` 会阻止客户端读取该版本 |
+| `versions[].storage` | 标记写入 `etcd` 的版本 | 列表中**必须且只能有 1 个**版本设为 `storage: true` |
+| `openAPIV3Schema` | API 服务器输入校验 | 遗漏 `required` 或 `minimum` 会放行非法实例 |
 
-## 常见错误
+## 安全管理多版本演进
 
-- **以为 CRD 本身会产生行为。** 行为由 controller 实现。CRD 只注册类型。
-- **随意删除 CRD。** 删除定义会删除全部实例。先备份实例。
-- **配置多个存储版本。** 只能有一个版本存储数据。其他版本负责转换。
-- **跳过 schema 验证。** 无效实例会使 controller 无法处理。在 API 边界验证。
-- **选错 scope。** 将应用资源设为集群范围会使 RBAC 设计混乱。慎重选择。
+随着平台 API 演进，CRD 可以同时提供 `v1beta1` 与新的 `v1` 版本，让现有团队无中断迁移。在 `spec.versions` 中允许多个条目设为 `served: true`，但任何时刻**只能有 1 个**条目设为 `storage: true`。
 
-## 考试重点
+Kubernetes 使用标有 `storage: true` 的版本将对象持久化到 etcd。客户端请求其他 `served` 版本时，API 服务器会实时转换(模式兼容时采用默认 `None` 转换，字段结构变化时调用转换 webhook)。从 CRD 中移除旧版本前，务必先将所有已存对象迁移到新存储版本并安全更新 `status.storedVersions`。
 
-- 声明 CRD 的 group、kind、scope 和版本。
-- 使用 OpenAPIV3 结构化 schema 验证实例。
-- 创建并检查自定义资源实例。
-- 安全规划 CRD 版本管理和退役。
+## 创建与检查自定义资源实例
 
-## 小结
+应用 CRD 并看到条件显示 `Established=True` 后，验证新类型已注册并创建实例:
 
-- 创建 Application 平台对象前，先读取当前集群状态，再做变更。
-- **CRD 向 API server 注册新 kind：** CustomResourceDefinition 声明 group、kind、复数名称、Namespaced 或 Cluster 范围及版本。
-- **使用版本和 schema 保证实例有效：** CRD 可声明服务版本、唯一存储版本，以及字段类型、枚举和数值范围等 OpenAPIV3 验证规则。
-- **Scope 决定实例所在范围：** Namespaced CRD 会在命名空间中创建对象，并遵循 RBAC 和配额规则。
-- **生命周期包含应用、验证、版本管理和退役：** CRD 和其他清单一样使用 kubectl apply 安装。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+```bash
+kubectl apply -f application-crd.yaml
+kubectl get crd applications.platform.example.com
+kubectl api-resources | grep -i platform.example.com
+kubectl apply -f sample-app.yaml
+kubectl get myapp -n payments
+```
+
+如果提交的清单中 `replicas: 0` 或 `tier: "sandbox"`，API 服务器会立即返回明确报错，指出违反的模式规则。
+
+:::warning 删除 CRD 会连带删除全部自定义资源实例
+运行 `kubectl delete crd applications.platform.example.com` 不仅移除 API 定义，还会**自动回收所有命名空间下的全部 `Application` 对象**。生产环境操作前请先导出现有实例清单，并确认没有活跃的 Operator 或应用依赖该 CRD。
+:::
+
+:::predict 若某 CRD 定义了两个版本: `v1beta1`(`served: true`, `storage: true`)和 `v1`(`served: true`, `storage: true`)，执行 `kubectl apply` 会发生什么？
+API 服务器会拒绝该 CRD。每个 `CustomResourceDefinition` 必须**有且仅有一个**版本标记 `storage: true`，确保 etcd 拥有唯一的存储格式。
+:::
+
+## 作用域、RBAC 与考试发现命令
+
+RBAC 不会自动为普通用户授予新建 CRD 的访问权限。管理员需要针对新的 `apiGroups`(例如 `platform.example.com`)和 `resources`(复数名 `applications`)创建 Role 或 ClusterRole，或利用聚合标签将读取权限并入 `view`。
+
+自定义资源同样支持标准的标签、注解、`ownerReferences`、`finalizers` 以及 `-l` 选择器和 `-o jsonpath`。实例清单中的 `apiVersion` 由 `spec.group` 与版本名拼成(`platform.example.com/v1beta1`)，`kind` 匹配 `spec.names.kind`(`Application`)。许多生产 CRD 还会开启 `subresources.status: {}`，避免控制器更新 `.status` 时覆盖用户编写的 `.spec`。
+
+面对陌生集群时，使用发现命令而非猜测资源名或版本:
+
+- `kubectl get crds` 列出集群中所有已注册的 CustomResourceDefinition。
+- `kubectl api-resources --api-group=<group>` 显示精确的复数名、shortNames、API 版本以及是否为命名空间级资源。
+- `kubectl explain <resource>.spec --recursive` 直接从实时 API 服务器打印 OpenAPIV3 模式。
+- `kubectl get <plural> -A` 在不确定所属命名空间时跨命名空间查找实例。
+
+应用新 CRD 后，先用 `kubectl describe crd <name>` 确认 `Established=True` 再创建实例，因为 API 服务器需要片刻来暴露新端点。若出现 `NamesAccepted=False`，查看消息中是否与同一 API 组或 `shortNames` 里的已有资源重名。
+
+审计时还要关注 `kubectl get crd <name> -o yaml` 中的 `status.storedVersions`。若切换 `storage: true` 到新版本后旧版本仍残留在列表中，说明 etcd 中的历史对象尚未按新版本重写。
+
+:::exam-lens 善用 kubectl explain 并核对 CRD 作用域
+CKA 考试可能要求检查现有 CRD、提取版本或模式字段、跨命名空间列出自定义资源，或编写简单的 `CustomResourceDefinition` 清单。借助 `kubectl get crds`、`kubectl api-resources` 和 `kubectl explain` 核实精确字段名、复数规则以及 `Namespaced`/`Cluster` 作用域。
+:::

@@ -1,100 +1,112 @@
 ---
 id: cka-l-2.5
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.5]
 lang: ja
-title: "Admissionとschedulingのresource制限: request、limit、quota"
-summary: "resource requestとlimitを設定し、LimitRangeとResourceQuotaを適用してAdmissionの影響を理解します。"
+title: "Admissionとschedulingの上限: request、limit、quota"
+summary: "リソースrequestとlimitを設定し、LimitRangeとResourceQuotaを適用し、admissionへの影響を理解します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    title: "Resource management for Pods and containers (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["cpu throttling", "requests and limits"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/policy/limit-range/
+    title: "Limit Ranges (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Default", "403 Forbidden"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/policy/resource-quotas/
+    title: "Resource Quotas (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["aggregate resource consumption per namespace", "403 FORBIDDEN"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+    title: "Pod Quality of Service Classes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["BestEffort", "Burstable", "Guaranteed"]
 ---
 
-## シナリオ
+:::brief キャパシティチケット: 新しい ReplicaSet が全 Pod を作成できない
+チームが `stage` に画像ワーカー用 Deployment を適用しました。Deployment は存在しますが、ReplicaSet が 4 つ目の Pod を作成できません。同じサービスの過去の障害では、Pod は作成成功したものの Pending のまま残りました。運用者はクォータ拒否、スケジューリング制約、実行中コンテナの limit 超過を切り分ける必要があります。
+:::
 
-あるteamのpodがnodeのCPUを使い切り、他teamの処理を圧迫します。requestを小さく見積もったため、schedulerは問題なくpodを詰め込んでいました。管理者はworkloadごとに実態を反映したrequestとlimitを設定し、LimitRangeで未指定値を補い、ResourceQuotaでnamespace全体を制限します。Admissionとschedulingに関するresource fieldはCKAの明示的なcompetencyです。監査でkubectl topの実使用量と宣言値を比較したところ、production podはrequestの3倍を使い、staging podは10分の1しか使っていませんでした。
+## ワークロードライフサイクルのどの段階の制御か特定する
 
-## 押さえておく知識
+API server は Pod を永続化する前に admission を処理します。LimitRange は不足している request や limit に既定値を補い、制約外の値を拒否できます。ResourceQuota は namespace 予算を超える操作を拒否できます。admission 後、scheduler が Pod の request や他制約を使って適格ノードを探します。コンテナ実行後は kubelet とランタイムが limit を強制します。各判断は異なる証拠を残します。
 
-### Requestで配置を予約し、limitで上限を設ける
+| 段階 | 制御の例 | 失敗の証拠 |
+|---|---|---|
+| Admission | `LimitRange` の最小・最大、`ResourceQuota` のハード上限 | API 拒否または ReplicaSet の `FailedCreate` イベント |
+| Scheduling | Pod request とノードの割り当て可能量および割当済み request の比較 | 受理済み Pod がスケジューリングイベント付きで Pending に残る |
+| Runtime | CPU およびメモリの limit | CPU スロットリングや `OOMKilled` などのコンテナ終了 |
 
-CPUとmemoryのrequestはscheduling用の予約値です。schedulerとkubeletはrequestを満たすallocatable capacityのあるnodeへpodを配置します。limitはruntimeが強制する上限です。CPU limit超過ではthrottlingされ、memory limit超過ではcontainerがout of memoryで終了します。requestは通常の使用量、limitは許容できる最大値に合わせます。小さすぎるrequestは、limitを設定してもnode上の競合を防げません。事例では実使用量より著しく低いrequestのためnodeを過剰に詰め、throttlingが増えていました。妥当な値はtemplateを複製して決めず、過去のmetricから測定します。調査にはまずmetric pipelineを使います。metrics-serverがあればkubectl top podとkubectl top nodeでworkloadごとの現在使用量を確認でき、kubectl describe podでruntimeが受け取ったrequestとlimitを見られます。通常load時にcontainerが使う量にrequestを合わせ、burst用に少し余裕を持たせます。throttlingやkillのほうがnode全体の枯渇より望ましい水準をlimitとします。CPUはcoreまたはmillicoreで、500mは半core、100mは10分の1 coreです。memoryはMiやGiなどbinary suffixを使い、大文字小文字を区別します。mだけではmillibyteの意味になります。schedulerはnodeのraw capacityからsystem予約分を引いたallocatableに対し、そのnode上のpod request合計を比較します。合計がallocatableを超えるとnodeがidleに見えても新podはPendingになり、FailedScheduling eventが出ます。余剰capacityがあるとcontainerはrequest以上を使える場合があります。これはburstingと呼ばれますがschedulerは余剰を保証しません。小さなrequestではresourceを節約できず、Admission時の拒否をruntime競合へ先送りするだけです。症状は明確なscheduling拒否ではなくthrottling、latency、killとして現れます。
+request はコンテナが必要とする容量の見積もりで、scheduler の配置計算に使われます。CPU とメモリの request は別のリソース量です。CPU の `250m` は 1 CPU の 4 分の 1、`256Mi` は 2 進数のメモリ量です。CPU limit を超えようとしたコンテナはノードに空きがあってもスロットリングされ得ます。過剰なメモリを使うプロセスは代わりに終了させられる場合があります。メモリ limit は予約量ではありません。namespace クォータに空きがあっても request を満たすノードがなければスケジューリング問題です。
 
-requestは配置を予約し、limitは上限を強制します。どちらも測定値を使います。
+## ロールアウト中の新旧 Pod 分を見込んで予算を組む
 
-### LimitRangeで未指定値に既定値を適用する
-
-namespaceのLimitRangeはdefault requestとlimit、Admission時に強制するminとmaxを指定できます。resource fieldを省略したpodにも既定値が設定され、無制限の見積もりで稼働することを防げます。minまたはmaxに違反するpodはAdmissionで拒否されます。管理者はplatform標準に合わせたproduction defaultを追加します。LimitRangeはtypeによりcontainer単位、pod単位などで適用されます。試験taskではLimitRangeを作成し、defaultはmanifestではなくAdmission後のobjectに設定されるため、podをdescribeして確認します。defaultはLimitRange objectがあるnamespaceだけに適用されます。Admission pluginがnamespace単位で動作するためです。LimitRangeにはContainer entryのdefault、defaultRequest、min、max、pod全体を制限するPod entry、storage request用のPersistentVolumeClaim entryなどがあります。maxLimitRequestRatioはlimitとrequestの比率を指定し、その係数を超えたcontainerを拒否します。teamが妥当なrequestを設定した後、throttling対策としてlimitを削除したい場合には、この比率制約を使います。既定値はAPI serverがAdmission時に適用するため、manifestに未記載でも保存後のpod objectに実際の値が表示されます。kubectl get pod -o yamlでresources blockを読み、kubectl describe limitrangeの値と比較します。Gitのmanifestとlive objectの差は、default適用時には正常なAdmission動作です。しかしfileだけを比較するreview担当者にはdriftと誤解されることがあります。GitOps pipelineを使うteamは、namespaceのdefaultをmanifest近くに記録し、追加値の出所を分かるようにします。
-
-Admission後のpod objectにdefaultが現れます。manifestだけでなく実体を確認します。
-
-### ResourceQuotaでnamespace全体の消費量を制限する
-
-ResourceQuotaはnamespace内のCPU request、memory、pod数、PVC数などの集計値を制限します。quotaを超える作成要求は分かりやすいerrorとともにAdmissionで拒否されます。node capacityとは独立してteamごとの上限を設けられます。事例ではstaging namespaceのpod数とCPUを制限し、production用node poolを実験に使い切らないようにします。quota statusにはusedとhardの値が表示されます。LimitRangeで各podの最低値と上下限を整え、ResourceQuotaでnamespace全体を制限すると妥当なresource envelopeになります。quota keyは集計対象を正確に示します。たとえばrequests.cpu、requests.memory、limits.cpu、limits.memory、count/pods、PVC向けrequests.storageなどです。quotaがCPUまたはmemoryを制限するときは、新しいpodにそのresourceのrequestまたはlimitが必須となる場合があります。省略したpodはAdmissionで拒否され、403 errorには超過したquotaとresource名が表示されます。これは強制機能が正しく働いている状態で、cluster障害ではありません。変更前にkubectl describe quotaで全resourceのUsedとHardを確認します。quotaは既存podをevictしたりresizeしたりせず、新規作成を拒否します。そのためworkloadをrestartまたは削除するまではnamespace内の消費量が上限を超えている場合があります。Quotaはnode capacityとも独立します。nodeを増やしてもnamespace quotaは自動で増えず、nodeの処理能力より大きくも小さくも設定できます。scope selectorでquotaを特定PriorityClassのpodだけに適用し、共有namespace内でcritical system workloadの別枠を確保できます。
-
-Quotaはnamespace全体を制限し、LimitRangeはpodごとの値を整えます。両方を使います。
-
-### Quality of Serviceはrequestとlimitから決まる
-
-podはrequestとlimitの設定に応じてGuaranteed、Burstable、BestEffortのquality classに分類されます。これはnode pressure時のeviction判断に影響します。GuaranteedはCPUとmemoryのrequestがlimitと一致します。BestEffortはどちらも指定しません。QoS classだけでeviction順序が決まるわけではありません。troubleshootingではこれらのfieldからschedulingとeviction挙動を調べます。事例ではproductionの重要podに実際の使用量に合うresource値を設定します。classを理解するとeviction riskを説明できます。判定はinit containerを含むpod内すべてのcontainerから行います。Guaranteedには全containerでCPUとmemory両方のlimitを設定し、それぞれrequestと一致させる必要があります。Burstableは少なくともひとつのrequestまたはlimitを設定しているものの、Guaranteed条件を満たさないpodです。BestEffortはrequestもlimitもありません。nodeのmemory pressure時、kubeletはまずrequestを超えて使うpodを考慮します。同じgroupでは低いPod priorityを先にし、その後requestに対する使用量で比較します。QoS classは傾向を示す指標であり、単独で固定の優先順を決めるものではありません。CPU pressureは異なります。kernelがthrottlingを行い、containerをkillしないため、eviction stormはmemoryの問題です。ticketではOOMKillとevictionを区別します。OOMKillはmemory limitを超えたcontainerを終了させ、podはそのcontainerを同じnode上で再起動します。Evictionはpod全体をnodeから削除し、controllerがあれば別nodeで作り直します。describe出力のreason fieldで区別できます。重要serviceをGuaranteedにしても、requestが実態より著しく小さければ有効ではありません。大きなreservationを持つ隣接podの配置を優先してしまいます。
-
-QoS classはeviction riskの目安です。実際の判断ではrequest超過、priority、requestに対する使用量を確認します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。noisy neighbourによる飽和ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-noisy neighbourの飽和への対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-request、limit、LimitRange、ResourceQuotaを使いnamespaceを制限します。
-
-1. metricから現在のpod requestと実使用量を比較します。
-2. 測定値に沿ってcontainerのrequestとlimitを決めます。
-3. production defaultと上限を持つLimitRangeを適用します。
-4. CPU、memory、pod数を制限するResourceQuotaを適用します。
-5. 新podへのdefault適用と上限超過時の拒否を確認します。
+公式の [ResourceQuota ドキュメント](https://v1-37.docs.kubernetes.io/docs/concepts/policy/resource-quotas/#requests-vs-limits)は request 合計と limit 合計を区別しています。[LimitRange ガイド](https://v1-37.docs.kubernetes.io/docs/concepts/policy/limit-range/)は既定値付与と検証を説明しています。下の例は namespace 全体の request 予算とコンテナの既定 request・limit を設定します。サンドボックス namespace `stage` を想定しています。共有 namespace では既存クォータを確認し、適用前に所有者と協議します。
 
 ```yaml
-resources:
-  requests: {cpu: "250m", memory: "256Mi"}
-  limits: {cpu: "500m", memory: "512Mi"}
----
 apiVersion: v1
 kind: LimitRange
-metadata: {name: defaults, namespace: production}
+metadata:
+  name: worker-defaults
+  namespace: stage
 spec:
   limits:
-  - type: Container
-    default: {cpu: "500m", memory: "512Mi"}
-    defaultRequest: {cpu: "250m", memory: "256Mi"}
-    max: {cpu: "2", memory: "2Gi"}
+    - type: Container
+      defaultRequest:
+        cpu: "250m"
+        memory: "256Mi"
+      default:
+        cpu: "500m"
+        memory: "512Mi"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: worker-budget
+  namespace: stage
+spec:
+  hard:
+    requests.cpu: "1"
+    requests.memory: "1Gi"
+    pods: "4"
 ```
 
-container resourceは予約量と上限を分けて、試験で使うmillicoreとMiB単位で設定します。LimitRangeは省略されたpodにdefaultを適用し、大きすぎる値をAdmissionで拒否します。この例にnamespace ResourceQuotaを加えれば、個別podと集計消費量の両方を制限できます。
+他にクォータを使うワークロードがなければ、既定 request を持つ単一コンテナ Pod 4 つで予算を満杯にします。合計は 1 CPU と 1,024 MiB です。5 つ目は request 予算とオブジェクト数上限の両方を超えます。実際の namespace では既存使用量とサイドカーの request も確認します。`requests.cpu` の予算は `limits.cpu` の予算とは別です。このマニフェストは LimitRange で個別コンテナの既定値を与えていますが、limit の namespace 合計は宣言していません。
 
-| 仕組み | 適用範囲 | 強制するcomponent |
-|---|---|---|
-| request | containerごとの配置予約 | scheduler |
-| limit | containerごとの上限 | runtimeのthrottlingまたはkill |
-| LimitRange | namespace内のdefaultと上下限 | Admission controller |
-| ResourceQuota | namespaceの集計値 | Admission controller |
+ローリングアップデート中は新旧 ReplicaSet の Pod が同時に存在し得ます。空の namespace の例では旧 3 Pod に対して追加 1 Pod の余地がありますが、旧 4 Pod でクォータが満杯の状態で可用性を落とさずサージしようとすると追加 Pod が拒否され得ます。ロールアウト設定とクォータ使用量の両方を確認します。`maxSurge: 1` が admission を回避したりノード容量を増やしたりできるとは約束しないでください。サービスの可用性要件を保つ承認済みクォータ変更かロールアウト戦略を選びます。
 
-## よくある落とし穴
+## 適用済み Pod とテンプレートを比較する
 
-- **resource値を根拠なく複製する。** 過剰配置やkillが起きます。実使用量を測ります。
-- **requestなしでlimitだけ設定する。** schedulingが実態を考慮しません。両方を意図して設定します。
-- **nodeへ詰めるためrequestを小さくする。** schedulerに誤った見積もりを渡します。妥当な値を設定します。
-- **QoSのeviction順を無視する。** pressure時は低い優先順位からevictされます。重要podを適切に分類します。
-- **LimitRangeなしでquotaを使う。** quotaの範囲内でpod値が無制限です。両方を組み合わせます。
+Deployment の Pod テンプレートだけを見て適用済み Pod と同じと思い込みがちですが、提出テンプレートに書かれていない既定値が admission で追加されている場合があります。調査時は実際の Pod の request と limit を読みます。既定値を変えたときは承認済み namespace で新規 Pod を作成して確認します。既存コンテナには変更後の LimitRange が遡って適用されません。init コンテナやサイドカーが計算に影響するワークロードではそれらの設定も比較します。
 
-## 試験のポイント
+```bash
+kubectl -n stage describe resourcequota worker-budget
+kubectl -n stage describe limitrange worker-defaults
+kubectl -n stage get replicasets
+kubectl -n stage get pods -o wide
+kubectl -n stage get events --sort-by=.metadata.creationTimestamp
+```
 
-- 実測値に基づきrequestとlimitを設定する。
-- defaultと上下限のためLimitRangeを適用する。
-- namespaceを制限するResourceQuotaを適用する。
-- QoS classとevictionへの影響を説明する。
+ReplicaSet が `FailedCreate` を繰り返している場合は、イベント内の実際の admission 応答を探します。クォータエラーには通常、制限されたリソースと要求値が表示されます。ノード容量を増やしてもその API ポリシーは満たせません。Pod が存在して `FailedScheduling` を報告しているなら、ノードの割り当て可能量とスケジュール済み request を調べます。配置を阻んでいるのが request のとき、limit を減らしても効果はありません。コンテナが起動後に `OOMKilled` で終了したなら、limit、実測メモリ、ワークロード変更有無を確認します。これはランタイム段階の証拠です。
 
-## まとめ
+## 適切な問いに QoS クラスを当てはめる
 
-- noisy neighbourの飽和へ対応する前に、現在のcluster状態を読み取ります。
-- **Requestで配置を予約し、limitで上限を設ける。** CPUとmemory requestはallocatable capacityに基づくscheduling予約です。
-- **LimitRangeで未指定値に既定値を適用する。** namespaceごとにdefaultとAdmission時のmin、maxを指定できます。
-- **ResourceQuotaでnamespace全体の消費量を制限する。** CPU request、memory、pod数、PVC数などを集計します。
-- **Quality of Serviceはrequestとlimitから決まる。** Guaranteed、Burstable、BestEffortはeviction順位の参考ですが、順位の規則そのものではありません。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+一般的なコンテナ単位のモデルでは、全コンテナで CPU とメモリの request・limit が設定され等しい場合が Guaranteed、どちらもない場合が BestEffort、その他の組み合わせは通常 Burstable です。割り当てられたクラスは `status.qosClass` で確認できます。QoS はリソース逼迫時の検討順序に影響しますが、スケジュール不能ノードにリソースを生んだり namespace クォータを上書きしたりはしません。期待と異なる場合は適用済みリソース設定を見直します。
+
+:::predict ReplicaSet がサージ Pod の作成で `requests.cpu` 超過になると報告していますが、クラスタにはアイドル状態のノードがあります。ノード追加でロールアウトは直りますか。
+アイドルノードは namespace クォータを変えません。クラスタ容量を変える前に、クォータ、同時稼働する全 Pod の request、許可されたロールアウト戦略を確認します。
+:::
+
+## キャパシティ変更をサービス要件に合わせる
+
+クォータ引き上げは namespace 所有者と合意した上限の変更です。まず定常状態の予算と、選択したロールアウトが生み出す一時的な最大数の両方を計算します。たとえば `250m` CPU の 3 レプリカは定常状態で `750m` を使い、同サイズの 4 つ目で例の CPU request クォータに達します。追加サイドカーや既存ワーカーも同じ予算を消費します。アイドルノードがあるのにサージが拒否される場合は、namespace 全体の request 合計と admission イベントの値を変更依頼に含めます。
+
+クォータに余裕があって Pod が Pending なら、各適用済み Pod の request と単一の適格ノードのリソースを比較します。別ノードプールに空き容量を足しても専用プールに固定された Pod には役立ちません。イベントの配置理由、Pod セレクター、ノード taint を併せて確認します。実行中コンテナがスロットリングを示す場合は、負荷下の処理進行度を測り CPU limit を個別に確認します。スループット低下という同じ症状でも対処と検証証拠はまったく異なります。
+
+変更を適用したら、要求数の Pod が受理・スケジュール・Ready になるまで ReplicaSet を追跡します。次回のロールアウトで同じ余力を見込めるよう、namespace 予算と実稼働 request 値をセットで記録します。
+
+:::exam-lens タスクが指定する層を検証する
+namespace 予算とコンテナごとの値を別々に読みます。実際の Pod とコントローラーイベントを使って、拒否、Pending 配置、ランタイム強制を区別します。
+:::

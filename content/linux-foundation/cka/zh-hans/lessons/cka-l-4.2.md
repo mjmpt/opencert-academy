@@ -1,9 +1,29 @@
 ---
 id: cka-l-4.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.2]
 lang: zh-hans
 title: "Volume 类型、访问模式与回收策略"
 summary: "结合访问模式、回收策略和数据安全影响，正确配置 Volume 类型。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["ReadWriteOncePod", "single node"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/volumes/
+    title: "Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["ephemeral volumes", "secret"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/
+    title: "Change the Reclaim Policy of a PersistentVolume (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kubectl patch pv", "Released phase"]
 ---
 
 :::brief 维护窗口需要处理三种存储

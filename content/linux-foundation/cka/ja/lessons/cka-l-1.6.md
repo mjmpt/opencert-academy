@@ -1,54 +1,47 @@
 ---
 id: cka-l-1.6
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.6]
 lang: ja
-title: "CustomResourceDefinitionでAPIを拡張する"
-summary: "CustomResourceDefinitionでcustom resourceを宣言し、schema validationとversionの役割を理解します。"
+title: "CustomResourceDefinition: API を拡張する"
+summary: "CustomResourceDefinition でカスタムリソースを宣言し、スキーマ検証とバージョン管理を理解します。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+    title: "CustomResourceDefinitions (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["CustomResourceDefinition"]
+  - url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+    title: "Operator pattern (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["operator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief プラットフォームチケット: 検証付き Application リソースタイプの定義
+プラットフォームチームは、アプリチームが定型マニフェストを大量に管理する代わりに、`Application` という単一のカスタムオブジェクトでイメージ、レプリカ数、環境ティアを宣言できるようにしたいと考えています。コントローラーのロジックを書く前に、必須フィールドを検証し最小レプリカ数を強制し、標準の RBAC と ResourceQuota がきれいに適用される Namespace スコープの `CustomResourceDefinition` (CRD) を API サーバーへ登録する必要があります。
+:::
 
-プラットフォームチームはDeployment、Service、ConfigMap、scaling ruleをひとつの宣言にまとめるApplication objectを必要としています。Kubernetes coreにはApplication kindがないため、CustomResourceDefinitionを定義してinstanceを作り、controllerに処理させます。CRDは宣言的にAPIを拡張する機能で、CKAの明示的なcompetencyです。
+## CRD は API サーバーに新しいリソースタイプを登録する
 
-## 押さえておく知識
+**CustomResourceDefinition** (`apiextensions.k8s.io/v1`) を使うと、`kube-apiserver` を再コンパイルまたは再起動せずに Kubernetes API を動的に拡張できます。CRD マニフェストを適用すると、API サーバーが新しい REST エンドポイントを公開し、提出されたインスタンスを検証して `etcd` に保存し、RBAC を適用し、`kubectl` から即座に操作できるようにします。
 
-### CRDはAPI serverに新しいkindを登録する
+CRD が定義する 4 つの基本要素は次の通りです。
 
-CustomResourceDefinitionはgroup、kind、plural name、scope（NamespacedまたはCluster）、versionを宣言します。適用するとAPI serverはそのkindのobjectを受け付け、一覧とwatchを可能にし、組み込みtypeと同様にetcdへ保存します。kubectl get applicationsのように通常のresourceとして扱えます。CRDはschema契約であり、instanceはそのdataです。CRDをinstallしただけでは挙動は生まれません。instanceを読み取り、reconcileするoperator controllerなどが必要です。この役割分担が、platform stackでCRDとoperatorが一緒に使われる理由です。
+- `spec.group`: API グループ名(例: `platform.example.com`)。CRD の `metadata.name` は `<plural>.<group>` の正確な形式(例: `applications.platform.example.com`)にする**必要があります**。
+- `spec.scope`: `Namespaced`(Namespace 内に作成され、Namespace RBAC とクォータが適用)または `Cluster`(StorageClass やクラスタポリシーのようにクラスタ全体で管理)のいずれかです。
+- `spec.names`: `kind`(CamelCase 単数形、例: `Application`)、`plural`(API URL で使う小文字複数形、例: `applications`)、任意の `singular`、および CLI 短縮用の `shortNames`(例: `["myapp"]`)を含みます。
+- `spec.versions`: このリソースがサポートする API バージョン一覧(`v1alpha1`、`v1beta1`、`v1` など)です。
 
-CRDはAPIへの登録です。挙動はinstanceを読むcontrollerが実装します。
+最も重要な区別を覚えておいてください。**CRD を登録すると作られるのはストレージと API エンドポイントであり、実行時の振る舞いではありません。** 監視するコントローラーや Operator を導入する前に `Application` カスタムリソースを作成しても、Kubernetes は YAML を etcd に保存するだけで何も起きません。カスタムリソースを実際の Pod、Service、ConfigMap に変換するのはコントローラーの役割です。
 
-### Versionとschemaでinstanceの妥当性を守る
+## 構造化スキーマが適用時にカスタムリソースを検証する
 
-CRDでは複数のserved versionとひとつのstorage versionを指定できます。versionごとのOpenAPIV3 schema validationは、必須field、type、enum、数値の範囲などを定義します。構造schemaがあれば、形式の誤ったinstanceはapply時に拒否されます。upgrade中に複数versionを併存させることができ、構造schemaではAPI serverがconversionを扱います。事例の管理者はstagingでApplication CRDのv1alpha1を試し、validation ruleが安定してからv1beta1をstorage versionにします。schemaを適切に定めると、controllerが安全にreconcileできない不正dataを防げます。
-
-API境界でschema validationを行うと、後段のcontrollerを保護できます。
-
-### Scopeでinstanceの配置場所を決める
-
-Namespaced CRDのobjectはnamespace内に作られ、teamが通常使うRBACやquotaの対象になります。Cluster scoped CRDはplatform全体に関係するobjectを作ります。scopeの選択はsecurityに関わるAPI設計判断です。application用CRDの多くはNamespacedです。clusterやstorage classなどplatform資源を記述するCRDはCluster scopeにします。試験taskではgroup、version、kind、scopeを指定してCRDを作り、instanceを作成してkubectl getで確認する場合があります。YAML fieldを正確に書く力が評価されます。
-
-application objectにはNamespaced、platform objectにはCluster scopeを使います。
-
-### Lifecycleでは適用、検証、version管理、退役を行う
-
-CRDは他のmanifestと同様にkubectl applyでinstallします。CRDを削除するとすべてのinstanceも消えるため、本番では慎重に扱う破壊的操作です。operator projectではcontroller-genやkubebuilderがGo typeからCRDを生成しますが、CKA受験者は小さなCRDを正しく手書きできる必要があります。事例のチームはApplication CRDのversionを管理し、stagingで削除手順も先に試します。operatorの導入手順を理解する上でもCRDが重要です。operator packageにはCRD、RBAC、controller Deploymentが一緒に含まれるためです。
-
-CRDを削除すると全instanceが削除されます。退役手順はstagingで練習します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。Application platform objectでは、kubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-Application platform objectの作業は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-Application CRDを定義し、instanceを作成してschemaの挙動を確認します。
-
-1. group、Namespaced scope、v1beta1 versionを持つCRDを記述します。
-2. imageとreplicasを必須にするOpenAPIV3 schemaを追加します。
-3. CRDを適用し、kubectl api-resourcesにkindが表示されることを確認します。
-4. 正しいinstanceと不正なinstanceを作り、schemaによる拒否を確かめます。
-5. kubectl getとdescribeでinstance fieldを確認します。
+`apiextensions.k8s.io/v1` では、すべての `served` バージョンで構造化された **OpenAPIV3 スキーマ**(`schema.openAPIV3Schema`)を定義する**必要があります**。構造化スキーマにより、コントローラーが読み込む前の API 境界で不正な型や欠損フィールドを拒否できます。
 
 ```yaml
 apiVersion: apiextensions.k8s.io/v1
@@ -61,52 +54,95 @@ spec:
   names:
     kind: Application
     plural: applications
+    singular: application
+    shortNames:
+      - myapp
   versions:
-  - name: v1beta1
-    served: true
-    storage: true
-    schema:
-      openAPIV3Schema:
-        type: object
-        required: [spec]
-        properties:
-          spec:
-            type: object
-            required: [image, replicas]
-            properties:
-              image: {type: string}
-              replicas: {type: integer, minimum: 1}
+    - name: v1beta1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: ["spec"]
+          properties:
+            spec:
+              type: object
+              required: ["image", "replicas"]
+              properties:
+                image:
+                  type: string
+                replicas:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+                tier:
+                  type: string
+                  enum: ["dev", "staging", "prod"]
+      additionalPrinterColumns:
+        - name: Image
+          type: string
+          jsonPath: .spec.image
+        - name: Replicas
+          type: integer
+          jsonPath: .spec.replicas
 ```
 
-このCRDはNamespaced scopeでplatform.example.com groupを登録し、servedかつstorageとなるversionをひとつ定義します。schemaはapply時にspec.imageとspec.replicasを必須にします。定義を適用するとApplicationをkubectlのresourceとして扱えます。不正instanceはその場でvalidation errorとなり、後からreconcileするcontrollerへ誤ったdataを渡しません。
+`additionalPrinterColumns` を追加しておくと、`kubectl get applications` の概要テーブルに `NAME` と `AGE` だけでなくイメージやレプリカ数も直接表示され、日常運用が快適になります。
 
-| Field | 意味 | 試験での注意点 |
+| CRD フィールド | 用途 | よくある誤り |
 |---|---|---|
-| group | API groupのprefix | plural suffixと整合させる |
-| scope | NamespacedまたはCluster | 誤るとinstanceの配置が変わる |
-| versions[].storage | dataの保存先version | CRDごとにstorage versionはひとつ |
-| schema | instanceのvalidation | 必須fieldがなければapply時に拒否 |
+| `metadata.name` | CRD の一意識別子 | `<spec.names.plural>.<spec.group>` と完全一致が必須 |
+| `spec.scope` | `Namespaced` または `Cluster` | チーム所有リソースに `Cluster` を選ぶと分離が崩れる |
+| `versions[].served` | HTTP 経由での有効/無効 | `served: false` にするとそのバージョンを読めない |
+| `versions[].storage` | `etcd` に保存するバージョン | リスト内で `storage: true` は**ちょうど 1 つ**のみ |
+| `openAPIV3Schema` | API サーバー入力検証 | `required` や `minimum` 漏れで不正データが入る |
 
-## よくある落とし穴
+## 複数バージョンの安全な管理
 
-- **CRD単独で挙動が生じると考える。** 挙動を作るのはcontrollerです。CRDはtypeを登録します。
-- **CRDを気軽に削除する。** 定義とともに全instanceが消えます。先にinstanceをbackupします。
-- **storage versionを複数指定する。** dataを保存するversionはひとつです。他versionは変換します。
-- **schema validationを省略する。** 不正instanceでcontrollerが処理できなくなります。API境界で検証します。
-- **scopeを誤って選ぶ。** namespaced applicationをcluster scopeにするとRBAC設計が複雑になります。意図して選びます。
+プラットフォーム API は時間とともに進化します。既存チームが停止なしで移行できるよう、CRD で `v1beta1` と新しい `v1` を同時に提供できます。`spec.versions` 内では複数のエントリに `served: true` を設定できますが、`storage: true` にできるのは**常に 1 つだけ**です。
 
-## 試験のポイント
+Kubernetes は `storage: true` が付いたバージョンでカスタムリソースを etcd に保存します。クライアントが別の `served` バージョンを要求すると、API サーバーが動的に変換します(スキーマ互換時は既定の `None` 変換、構造が変わる場合は変換 webhook)。古いバージョンを CRD から削除する前には、保存済みオブジェクトを新バージョンへ移行し `status.storedVersions` を安全に更新してください。
 
-- group、kind、scope、versionを指定してCRDを宣言する。
-- OpenAPIV3構造schemaでinstanceを検証する。
-- custom resource instanceを作成し、内容を確認する。
-- CRDのversion管理と退役を安全に計画する。
+## カスタムリソースインスタンスの作成と確認
 
-## まとめ
+CRD を適用して条件に `Established=True` が表示されたら、Kubernetes が新しい kind を公開していることを確認し、インスタンスを作成します。
 
-- Application platform objectを変更する前に、現在のcluster状態を読み取ります。
-- **CRDはAPI serverに新しいkindを登録する。** CustomResourceDefinitionはgroup、kind、plural name、scope、versionを宣言します。
-- **Versionとschemaでinstanceの妥当性を守る。** CRDはserved version、storage version、必須fieldやtypeを定めるOpenAPIV3 schemaを指定できます。
-- **Scopeでinstanceの配置場所を決める。** Namespaced CRDはnamespace内にobjectを作り、通常のRBACとquotaの対象になります。
-- **Lifecycleでは適用、検証、version管理、退役を行う。** CRDは他manifestと同様にkubectl applyでinstallします。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+```bash
+kubectl apply -f application-crd.yaml
+kubectl get crd applications.platform.example.com
+kubectl api-resources | grep -i platform.example.com
+kubectl apply -f sample-app.yaml
+kubectl get myapp -n payments
+```
+
+`replicas: 0` や `tier: "sandbox"` のマニフェストを適用すると、API サーバーは違反したスキーマルールを示す明確なエラーで即座に拒否します。
+
+:::warning CRD を削除すると全カスタムリソースインスタンスも削除される
+`kubectl delete crd applications.platform.example.com` を実行すると、API 定義だけでなく**全 Namespace のすべての `Application` オブジェクトが自動的にガベージコレクションされます**。本番では削除前に既存マニフェストをエクスポートし、依存する Operator やアプリが存在しないことを確認してください。
+:::
+
+:::predict ある CRD に `v1beta1` (`served: true`, `storage: true`) と `v1` (`served: true`, `storage: true`) の 2 バージョンを定義して `kubectl apply` を実行するとどうなりますか。
+API サーバーに拒否されます。etcd の保存形式を一意に保つため、各 `CustomResourceDefinition` で `storage: true` を指定できるのは**ちょうど 1 つのバージョンだけ**です。
+:::
+
+## スコープ、RBAC、および試験での探索コマンド
+
+新しくインストールした CRD に対し、一般ユーザーへの RBAC 権限が自動付与されることはありません。管理者は新しい `apiGroups`(例: `platform.example.com`)と `resources`(複数形の `applications`)を指定した Role/ClusterRole を作成するか、集約ラベルを使って `view` に読み取り権限を組み込みます。
+
+カスタムリソースも標準のラベル、アノテーション、`ownerReferences`、`finalizers` を持ち、`-l` セレクターや `-o jsonpath` で扱えます。インスタンスマニフェストの `apiVersion` は `spec.group` とバージョン名(`platform.example.com/v1beta1`)の組み合わせで、`kind` は `spec.names.kind`(`Application`)に一致させます。また本番 CRD の多くは `subresources.status: {}` を有効にして、コントローラーの `.status` 更新がユーザーの `.spec` を上書きしないよう分離しています。
+
+不慣れなクラスタを調査する際は、名前やバージョンを推測せず次の探索コマンドを使ってください。
+
+- `kubectl get crds` でクラスタに登録済みの全 CustomResourceDefinition を一覧表示します。
+- `kubectl api-resources --api-group=<group>` で正確な複数形、shortNames、API バージョン、Namespaced かどうかを確認します。
+- `kubectl explain <resource>.spec --recursive` で稼働中の API サーバーから OpenAPIV3 スキーマを直接表示します。
+- `kubectl get <plural> -A` でどの Namespace に属するか不明なインスタンスを横断検索します。
+
+新規適用した CRD は API サーバーが新しい REST エンドポイントを公開し終えるまでわずかな時間がかかるため、`kubectl describe crd <name>` で `Established=True` を確認してからインスタンス作成を実行してください。`NamesAccepted=False` の場合は、同一 API グループや `shortNames` での名前衝突メッセージを確認します。
+
+監査時には `kubectl get crd <name> -o yaml` 内の `status.storedVersions` も確認してください。`storage: true` を新バージョンへ切り替えた後も古いバージョンが残っている場合、etcd 上の既存カスタムリソースがまだ新バージョンで書き直されていません。
+
+:::exam-lens kubectl explain を活用し CRD スコープを確認する
+CKA 試験では、既存 CRD の確認、バージョンやスキーマ項目の抽出、全 Namespace のカスタムリソース一覧、あるいは小さな `CustomResourceDefinition` マニフェストの作成が出題されます。`kubectl get crds`、`kubectl api-resources`、`kubectl explain` を活用し、正確なフィールド名、複数形規約、`Namespaced` と `Cluster` のスコープを確認してください。
+:::

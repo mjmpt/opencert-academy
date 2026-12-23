@@ -10,11 +10,11 @@ origin: ai-draft
 sources:
   - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     title: "Installing kubeadm (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["the command to bootstrap the cluster"]
   - url: https://www.cncf.io/certification/expert/cka
     title: "CKA (CNCF)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
 review:
   expert: { by: "", date: "" }
@@ -22,87 +22,78 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Maintenance ticket: retiring a failing worker without dropping service
+Hardware monitoring flags memory errors on `worker-3`, which currently hosts several stateless API replicas, one DaemonSet logging agent, and a single standalone maintenance Pod. A replacement node, `worker-4`, is racked and ready to join the cluster for a dedicated GPU workload pool. You need to remove `worker-3` safely while honoring PodDisruptionBudgets, clean up both the Kubernetes Node object and host state, join `worker-4`, and label and taint it so only approved GPU workloads schedule there.
+:::
 
-A worker node fails hardware checks and must leave the cluster without dropping its pods hard. The administrator cords the node to stop new placements, drains its pods to peers, removes it from membership, and labels a replacement node for the GPU workload pool. Node membership lifecycle operations are routine cluster work with sharp edges around voluntary disruption and DaemonSet handling.
+## Joining workers ties together host identity and API objects
 
-## What you need to know
+Adding a worker node to a `kubeadm` cluster creates a tight link between two sides: the `Node` object stored in etcd and the kubelet configuration and client certificates stored on the Linux host under `/etc/kubernetes/` and `/var/lib/kubelet/`. When a worker runs `kubeadm join`, its kubelet contacts the API server using the bootstrap token, verifies the CA hash, generates its own client certificate, and registers its Node object with capacity, allocatable resources, container runtime version, and topology labels.
 
-### Joining adds capacity with identity
+Because node membership exists on both sides, deleting the Node object alone does not reset the host. The kubelet on that machine still holds old certificates and may attempt to reconnect or conflict with a future join. Always pair `kubectl delete node <name>` from the control plane with `sudo kubeadm reset` on the retired host when you intend to repurpose or re-enrol that machine.
 
-Workers enrol with the kubeadm join command carrying endpoint, token, and CA hash from the control plane. Each node registers with its hostname, kubelet version, capacity, allocatable resources, and labels including topology facts. Node objects appear in kubectl get nodes before readiness completes. Rejoining a reset node reuses the same command shape with a fresh token. Node identity in Kubernetes is the Node object plus kubelet credentials on the host, so deleting the Node object alone does not clean a mis-joined machine. Reset with kubeadm reset on the host returns it to pre-join state for clean reuse.
+## Labels direct scheduling toward matching hardware pools
 
-Node object plus host kubelet state must agree. Deleting one without the other strands membership.
+Labels are key-value pairs attached to Node objects to advertise placement facts such as `topology.kubernetes.io/zone`, environment tier, storage speed, or GPU hardware. Workloads reference those labels through `nodeSelector` or `nodeAffinity` rules. Consistent labeling across every member of a node pool makes scheduling predictable and keeps specialized hardware available for the jobs that need it.
 
-### Labels describe placement-relevant facts
-
-Labels such as topology.kubernetes.io/zone, node pool roles, and GPU presence drive scheduling through nodeSelectors and affinity. Administrators label nodes for pool identity, environment, and hardware class. kubectl label node updates labels declaratively by key and value. Label consistency across a pool is what makes affinity rules predictable. Unlabelled nodes attract workloads their hardware cannot serve well. Exam tasks label nodes and verify scheduling effects, so label key precision matters more than label volume.
-
-Label pools consistently. Affinity rules are only as good as node labels.
-
-### Taints repel placement until tolerated
-
-A taint with effect NoSchedule prevents new pods from placing on the node unless they tolerate it. PreferNoSchedule is soft guidance. NoExecute evicts running pods not tolerating it. Cordoning a node with kubectl cordon applies the NoSchedule taint used for maintenance. Taints protect special hardware pools from general workloads and protect nodes under repair from new placements. The scenario cordons the failing worker before drain, stopping new arrivals while existing pods finish or move under control.
-
-Cordon is a NoSchedule taint. It stops arrivals, not current workloads.
-
-### Drain moves pods voluntarily and safely
-
-kubectl drain cordons the node, then evicts pods respecting PodDisruptionBudgets, with flags to ignore DaemonSet managed pods and force only where policy allows. Managed workloads recreate elsewhere through controllers, preserving availability within PDB limits. Bare pods not owned by controllers warn by design, because nothing recreates them. After drain, deleting the Node object and resetting the host completes removal. Replacement capacity joins, labels, and accepts placements. The sequence cordon, drain, verify, remove, replace is the graded lifecycle dance exam tasks simulate.
-
-Drain respects PDBs and warns on bare pods for good reasons. Read the warnings before forcing.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the failing worker retirement, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the failing worker retirement as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Retire a failing worker cleanly and bring a labelled replacement into service.
-
-1. Cordon the failing node and confirm schedulable state changes.
-2. Drain pods with disruption budget respect and handle DaemonSet pods explicitly.
-3. Verify the node empties, delete the Node object, and reset the host with kubeadm reset.
-4. Join the replacement node with a fresh token.
-5. Label the replacement for its pool and verify Ready state with capacity.
+Use `kubectl label nodes` to add, overwrite, or remove labels:
 
 ```bash
-kubectl get nodes
-kubectl cordon node3
-kubectl drain node3 --ignore-daemonsets --delete-emptydir-data
-kubectl get pods -A --field-selector spec.nodeName=node3
-kubectl delete node node3
-kubectl label node node4 pool=gpu disktype=ssd
-kubectl describe node node4 | head -30
+kubectl label nodes worker-4 pool=gpu accelerator=nvidia-a100
+kubectl label nodes worker-4 pool=gpu-prod --overwrite
+kubectl label nodes worker-4 accelerator-
 ```
 
-Cordon stops new placements before drain moves existing work, PDBs guard availability during eviction, and bare pod warnings surface instead of silent loss. Deleting the Node object after emptying completes membership removal, while labelling the replacement shapes placement from day one. Describe output proves taints, conditions, and capacity together.
+A trailing hyphen removes a label key cleanly. Notice that updating a node label does not evict Pods that are already running on that node. Labels guide future scheduling decisions made by `kube-scheduler`. Always double-check spelling against the exact key and value expected by your workload's `nodeSelector` before declaring the pool ready.
 
-| Operation | Effect on scheduling | Effect on running pods |
+## Taints and cordon control who can land on a node
+
+Where labels attract compatible workloads, taints repel incompatible ones. A taint has three parts: a key, an optional value, and an effect. Kubernetes supports three taint effects:
+
+| Taint effect | Effect on new Pods without matching toleration | Effect on already running Pods |
 |---|---|---|
-| cordon | NoSchedule taint applied | None, pods keep running |
-| drain | Evicts within PDB limits | Pods move to other nodes |
-| delete node | Membership removed | None if already drained |
-| label node | Placement targeting enabled | None immediate |
+| `NoSchedule` | Blocked from scheduling on the node | Kept running undisturbed |
+| `PreferNoSchedule` | Scheduler tries to avoid the node if possible | Kept running undisturbed |
+| `NoExecute` | Blocked from scheduling on the node | Evicted (immediately or after `tolerationSeconds`) |
 
-## Common pitfalls
+To dedicate `worker-4` strictly to GPU workloads, apply a taint such as `kubectl taint nodes worker-4 dedicated=gpu:NoSchedule`. Only Pods carrying a matching toleration can schedule there. Combining a taint with a label (`pool=gpu`) solves both sides of isolation: the taint keeps general Pods off the GPU node, and the label plus `nodeSelector` or `nodeAffinity` attracts GPU Pods onto it. Removing a taint uses the same trailing-hyphen syntax: `kubectl taint nodes worker-4 dedicated=gpu:NoSchedule-`.
 
-- **Deleting nodes before draining.** Pods die hard instead of rescheduling. Cordon and drain first.
-- **Forcing drains past PDBs.** Availability guarantees exist to be respected. Read eviction refusals.
-- **Ignoring bare pod warnings.** Nothing recreates them. Migrate or accept loss explicitly.
-- **Unlabelled replacement pools.** Workloads avoiding or hitting wrong nodes follow. Label at join time.
-- **Resetting without deleting the object.** Host and cluster disagree on membership. Complete both sides.
+Cordoning a node with `kubectl cordon worker-3` sets `spec.unschedulable: true` and causes the node controller to apply the `node.kubernetes.io/unschedulable:NoSchedule` taint. Existing Pods keep running, and new Pods stop arriving. Cordoning is the non-destructive first step for every maintenance window, hardware replacement, or OS patching cycle. When maintenance completes without retiring the node, `kubectl uncordon worker-3` clears `spec.unschedulable` and restores normal scheduling.
 
-## Exam focus
+## Drain safely honors PodDisruptionBudgets and warns on bare Pods
 
-- Join workers with tokens and certificate pinning.
-- Label nodes for placement pools consistently.
-- Cordon and drain nodes respecting disruption budgets.
-- Remove and replace nodes completing host and cluster sides.
+After cordoning `worker-3`, evict its workloads cleanly using `kubectl drain`. Behind the scenes, `drain` ensures the node is cordoned and then calls the Kubernetes Eviction API for each Pod so voluntary disruption rules in any matching `PodDisruptionBudget` (PDB) are honored. Managed Pods owned by a `Deployment`, `StatefulSet`, or `ReplicaSet` are recreated on healthy peer nodes automatically.
 
-## Summary
+Two flags appear in almost every real drain command:
 
-- The failing worker retirement comes first: read current cluster state before changing anything.
-- **Joining adds capacity with identity**: Workers enrol with the kubeadm join command carrying endpoint, token, and CA hash from the control plane.
-- **Labels describe placement-relevant facts**: Labels such as topology.
-- **Taints repel placement until tolerated**: A taint with effect NoSchedule prevents new pods from placing on the node unless they tolerate it.
-- **Drain moves pods voluntarily and safely**: kubectl drain cordons the node, then evicts pods respecting PodDisruptionBudgets, with flags to ignore DaemonSet managed pods and force only where policy allows.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+- `--ignore-daemonsets` skips Pods managed by a `DaemonSet` (such as CNI agents, `kube-proxy`, or log shippers), because those Pods are pinned to every node and cannot simply move to another worker.
+- `--delete-emptydir-data` allows draining Pods that mount local `emptyDir` volumes, warning you that ephemeral data inside those volumes will be discarded when the Pod terminates.
+
+:::warning Read bare Pod warnings before passing force
+If a node runs a standalone Pod not owned by any controller, `kubectl drain` refuses to evict it by default because nothing will recreate it once deleted. Passing `--force` deletes that Pod permanently. Check whether the standalone Pod is still needed or migrate it manually before proceeding.
+:::
+
+```bash
+kubectl cordon worker-3
+kubectl drain worker-3 --ignore-daemonsets --delete-emptydir-data
+kubectl get pods -A --field-selector spec.nodeName=worker-3
+kubectl delete node worker-3
+```
+
+Always check what remains on the drained node using `--field-selector spec.nodeName=worker-3`. Under normal conditions, only DaemonSet Pods (and static Pods if draining a control plane node) should still be listed there. Confirm that replacement Pods for drained Deployments and StatefulSets have reached `Ready` on healthy nodes before shutting down the retired host.
+
+:::predict An operator runs `kubectl drain worker-3 --ignore-daemonsets` and sees the error `Cannot evict pod as it would violate the pod's disruption budget`. Should they immediately delete the Pod with `kubectl delete pod --force --grace-period=0`?
+No. The PodDisruptionBudget is protecting minimum application availability while peer replicas are not yet ready. Wait for replacement replicas or investigate why available replicas are below the PDB threshold before overriding the budget.
+:::
+
+## Verify the replacement node end to end
+
+Once `worker-3` is emptied and deleted from the API, run `sudo kubeadm reset` on that host and clean up residual CNI or `iptables` state as required by your CNI documentation if the machine will be reused. On `worker-4`, run the fresh `kubeadm join` command generated from the control plane, wait for `kubectl get nodes` to report `Ready`, apply its pool label and dedicated taint, and inspect the node summary with `kubectl describe node worker-4`.
+
+Confirm four fields in the describe output: `Conditions` shows `Ready=True` with no memory, disk, or PID pressure; `Labels` contains your exact pool key and value; `Taints` shows your exact key, value, and effect; and `Allocatable` matches the expected CPU, memory, and GPU extended resources. A node that is `Ready` without its pool label or taint will still misplace workloads during the next scheduling wave.
+
+As a final check, schedule a lightweight test Pod that matches the GPU node's `nodeSelector` and toleration, confirm it lands on `worker-4`, and verify a general Pod without that toleration refuses to place there. Removing the test Pod afterward leaves the cluster clean while proving both attraction and repulsion work as documented in the maintenance ticket. Record the drained Pod list, `kubectl get nodes --show-labels`, and `kubectl describe node worker-4` timestamps before closing the change record.
+
+:::exam-lens Distinguish cordon, uncordon, drain, and taint effects
+Expect live tasks asking you to mark a node unschedulable, drain workloads without deleting DaemonSets, verify Pods reschedule onto healthy nodes, or apply and remove a specific taint or label. Remember that `NoSchedule` only affects future placements, `NoExecute` evicts non-tolerating running Pods, and `kubectl drain` respects PDBs and blocks on bare Pods unless you acknowledge `--force`.
+:::

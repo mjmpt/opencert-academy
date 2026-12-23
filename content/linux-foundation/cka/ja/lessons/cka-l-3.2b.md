@@ -1,91 +1,108 @@
 ---
 id: cka-l-3.2b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
 lang: ja
-title: "実通信でNetworkPolicyを適用し、debugする"
-summary: "実際のprobeでpolicy適用を検証し、通信遮断を調べ、複数policyの相互作用を考慮します。"
+title: "制御されたclient requestによるNetworkPolicy適用確認"
+summary: "ライブprobeでpolicy適用を確認し、blockされたflowをdebugし、policy間の相互作用を考慮します。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+    title: "Declare Network Policy (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Define access label and test again", "wget --spider"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["implicitly allowed", "Existing connections", "Pod lifecycle"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+    title: "Debugging DNS Resolution (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["nslookup kubernetes.default", "Check if the DNS pod is running"]
 ---
 
-## シナリオ
+:::brief ポリシー変更が受理されたのでトラフィックテストが必要
+ステージングの reports API は、ラベル付きワーカーからのリクエストを受け入れ、ラベルなしの診断 Pod からの同じリクエストを拒否する必要があります。API には Ready なバックエンドがあります。別のロールアウトで、ワーカーも egress ポリシーの対象になりました。クライアントの DNS 問題と宛先の ingress フィルタを分けて見極められる許可・拒否の比較テストを計画します。
+:::
 
-policyのapplyは成功しましたが、APIからdatabaseへ接続できず、同じ変更時間帯にDNSも壊れました。管理者は許可podと拒否podの両方からcurlを実行します。default deny egressがCoreDNSへのDNS通信まで遮断していたため、DNS許可を追加します。NetworkPolicy competencyの後半は実通信で適用を検証することです。
+## 変更前に期待する観測結果を定義する
 
-## 押さえておく知識
+ポリシーテストには、成功が期待されるクライアントと失敗が期待されるクライアントが必要です。既知の承認済みテスト Pod、管理下の宛先、安全なアプリケーションエンドポイントを使います。正確な namespace、Pod ラベル、アドレス、宛先ポート、プロトコル、アプリケーションパスを書き留めます。2 つのプローブで要求する Service とパスを同一に保ちます。拒否側クライアントで別ポートや別 Service を要求すると、ネットワークポリシー以外の入力まで変わってしまいます。
 
-### 実probeでenforcementを証明する
+フィクスチャが新しい場合は先に正常なベースラインを記録します。Ready なバックエンドと機能するアプリケーションエンドポイントがあることを確認します。プラグインの強制機能を初めて確認するときは、期待する差が公式ドキュメントにあるセレクターや承認済みラベルによって生じるようにします。ポリシー変更前にどちらの送信元も到達できないなら、ベースラインを戻すか別のテストフィクスチャを選びます。もともとタイムアウトしていたリクエストでは、分離ルール適用後のタイムアウトに十分な意味がありません。
 
-CNIがpolicyの意図どおり通信を制御することを証明できるのはtraffic試験です。許可sourceは接続でき、拒否sourceはpluginのdrop動作に応じてtimeoutまたは拒否になります。関連namespaceとlabelを持つdebug podから試します。管理者はAPIからdatabaseは成功、stagingからdatabaseは失敗、APIからinternetはegress設計に応じた結果となるprobe matrixを作ります。試験scenarioも同様のmatrixを扱います。apply errorがなかったことは、pluginがobjectを処理した証拠がなければenforcementの証明になりません。
-
-Probe matrixでpolicyを証明します。apply出力だけでは不十分です。
-
-### DNS egressの遮断はよくある副作用
-
-default deny egressはCoreDNSへのUDP、TCP通信も遮断し、application portが正しくてもすべての名前解決を壊すことがあります。kube-systemのDNS宛てport 53へのegressを許可します。事例ではpod IPへの接続はできましたが、applicationへ接続できず、DNS egress遮断の症状でした。CNIに応じ、cluster DNS CIDRへのIPBlock peerまたはkube-systemへのnamespace selectorを使います。default deny egressを導入する際は、初期段階からDNS allow ruleを追加します。
-
-DNS許可なしにegressをdenyすると、cluster全体の名前解決を壊します。
-
-### 加算型policyの相互作用を理解する
-
-複数policyが同じpodを選択すると、それぞれのallowが合成されます。明示denyはなく、許可範囲が広がります。上書きされると考える管理者には意外な動作です。sourceのegressとdestinationのingressは別々に制御され、通信には両方の許可が必要です。管理者はdatabaseへのflowを変更する前に、両方向を追跡します。policyの相互作用を理解すれば、incident時に場当たりの修正を繰り返さずに済みます。
-
-flowを成立させるにはegressとingressの両方が許可される必要があります。policyの合成は許可を広げます。
-
-### 接続層を下からdebugする
-
-policyが正しいのにtimeoutする場合、policyより下位のIP reachability、CNI、route、host firewallを調べます。即時拒否ならlistener portかreject actionを疑います。pod IPは通るがService nameが失敗する場合はDNS egressまたはendpointを確認します。管理者は症状に沿って試験順を決め、やみくもにpolicyを編集しません。Calico policy tierのようなCNI固有status toolもありますが、実probeはどのCNIでも使える検証方法です。domain 5のtroubleshootingをnetworkingへ適用する方法です。
-
-timeoutと即時拒否は異なる層を示します。症状に従って確認します。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。policy適用後のDNS障害ではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-policy適用後のDNS障害への対応は、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-default deny適用後に壊れたdatabase flowを診断します。
-
-1. APIからdatabaseへService nameとpod IPの両方でprobeします。
-2. 影響を受けたpodからnslookupでDNSを確認します。
-3. namespace policyでCoreDNSへのegressが許可されるか調べます。
-4. DNS egress allowを追加して名前解決を再試験します。
-5. 修正後もstagingからの禁止flowが失敗することを確認します。
+[公式のポリシー演習](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/#test-the-service-by-accessing-it-from-another-pod)は BusyBox の `wget` で `nginx` にアクセスします。ポリシー適用後、クライアントのラベルを変えて同じ宛先を再試行します。この例では両プローブ Pod が専用のステージング namespace にすでに存在し、BusyBox イメージに `wget` と `nslookup` が含まれています。実際のフィクスチャの Service 名、確認済みクラスタドメイン、ラベルに置き換えてください。以下のコマンドはリソース定義を変更しません。
 
 ```bash
-kubectl exec deploy/api -n production -- curl -sv --max-time 5 http://postgres.database.svc.cluster.local:5432
-kubectl exec deploy/api -n production -- nslookup postgres.database.svc.cluster.local
-kubectl get networkpolicy -n production
-kubectl exec deploy/debug -n staging -- curl -sv --max-time 5 http://postgres.database.svc.cluster.local:5432
+kubectl -n reports-test get pods --show-labels -o wide
+kubectl -n reports-test get networkpolicies -o yaml
+kubectl -n reports-test get endpointslices -l kubernetes.io/service-name=nginx
+kubectl -n reports-test exec probe-allowed -- wget --spider --timeout=2 http://nginx/
+kubectl -n reports-test exec probe-denied -- wget --spider --timeout=2 http://nginx/
 ```
 
-Service nameでのcurlとnslookupが失敗し、IPでの接続が成功するならDNS egressが原因です。policy一覧でDNS allowのないdefault deny egressを確認します。kube-systemのport 53へのegress allowを加えると名前解決が復旧します。staging podからのprobeが引き続き失敗すれば、必要な修正だけを加えてdefault denyを維持できたと分かります。
+短いタイムアウトはこのステージング対象に適した値です。想定されるサービス遅延に応じて増やしてください。各コマンドの終了ステータスとメッセージを記録します。通常の HTTP 応答があれば、トランスポート接続は HTTP アプリケーションまたはプロキシへ到達しています。403 ステータスはすでにアプリケーションからの応答であり認可チェック由来の可能性があるため、NetworkPolicy が接続を遮断した証拠にはなりません。拒否された接続の正確な症状は実装によって異なるため、プローブ結果を観測したポリシーおよびネットワークプラグインの許可された診断結果と照合します。
 
-| 症状 | 推定される層 | 最初の確認 |
-|---|---|---|
-| name失敗、IP成功 | DNS egress遮断 | nslookupとegress policy |
-| 両方timeout | ingress遮断またはCNI障害 | probe matrixとpod IP試験 |
-| 即時拒否 | listenerなしまたはreject action | portとendpoint |
-| 許可podも失敗 | egress側allow不足 | 両方向のpolicy |
+ロールアウト中にワークロードが移動している場合は、プローブ前後でクライアントの識別子とラベルを記録します。Kubernetes API 名だけでは両テストを同じ Pod が処理したとは言えず、実装によってノードローカルや hostNetwork トラフィックの扱いが異なる場合もあります。共有ステージングクラスタでラベルを検証変数にするなら、同じ namespace かつ同等の配置のテスト Pod を使います。意図するルールが namespace ピアを使う場合は、実際のパートナー namespace と、想定ピア選択だけが異なる同等構成の拒否側 namespace を使います。
 
-## よくある落とし穴
+プローブがアプリケーションに到達するには、名前解決、トランスポート、アプリケーションハンドラーが必要です。テスト中にエンドポイントの readiness が変化し得るため、コマンド記録と併せて選択バックエンド集合を保存します。1 回目のタイムアウトと次の成功の差は、バックエンド可用性やレプリカ間の違いが原因かもしれません。ラベルの差と結論づける前に安定した期間に両リクエストを繰り返し、バックエンドの証拠を残します。テストするのは実際の対象 TCP 接続です。Kubernetes NetworkPolicy における ICMP の挙動は実装依存であり、ping は別のテストです。
 
-- **probeせずにpolicyを編集する。** 他のflowも壊します。各変更でmatrixを試します。
-- **deny ruleにDNS egressを含めない。** 名前解決がcluster全体で止まります。最初にCoreDNSを許可します。
-- **deny overrideがあると思う。** policyはallowを合成します。不要な許可ruleを削除します。
-- **片方向だけ確認する。** flowには両側が必要です。egressとingressを追跡します。
-- **CNI障害をpolicyのせいにする。** policyより下位のtimeoutかを早期にpod IPで確認します。
+Service が複数のリスナーを束ねている場合は承認済みのアプリケーションパスを使います。別ポートのヘルスリスナーへの成功だけではアプリケーションポートの到達性を検証できません。
 
-## 試験のポイント
+## DNS 到達性とアプリケーションポートへのアクセスを切り分ける
 
-- 各peerから実probeを行いpolicy適用を確かめる。
-- default denyにDNS egress許可を加える。
-- 加算型policyの相互作用を説明する。
-- 症状から接続層を下りてdebugする。
+承認済みプローブが名前を解決できなくなったら、まずその Pod から既知の内部名を確認します。[DNS 診断タスク](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-the-local-dns-configuration-first)は呼び出し元のリゾルバー設定と `nslookup kubernetes.default` を別の証拠として使います。ホスト名テストの失敗には名前解決の依存関係と接続の依存関係の両方が含まれます。ホスト名ベースのルーティングを必要としない承認済みフィクスチャでは、Service IP を確認することで両者を分離できます。
 
-## まとめ
+```bash
+kubectl -n reports-test exec probe-allowed -- cat /etc/resolv.conf
+kubectl -n reports-test exec probe-allowed -- nslookup kubernetes.default
+kubectl -n reports-test get service nginx
+```
 
-- policy適用後のDNS障害を直す前に、現在のcluster状態を読み取ります。
-- **実probeでenforcementを証明する。** CNIがpolicyの意図どおりtrafficを制御することを実際の試験で確認します。
-- **DNS egressの遮断はよくある副作用。** default deny egressはCoreDNSへのresolver trafficを止め、name lookupを壊します。
-- **加算型policyの相互作用を理解する。** 同じpodを選ぶ複数policyのallowは合成されます。
-- **接続層を下からdebugする。** policyが正しくてもtimeoutする場合はCNI、route、host firewallを調べます。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+クライアントが実際の Service アドレスとポートに到達できるのに名前解決だけタイムアウトする場合は、対象 Pod の DNS 到達性を調べます。実効 egress ルールを設定済みリゾルバー宛てトラフィック、およびリゾルバー実際の宛先周りのプラグイン挙動と比較します。Service テストが意図したホスト名や TLS サーバー名でしか動かない場合は、テストにその要件を残します。生 IP へのリクエストはリスナーに届いても別の理由でアプリ側のルーティングチェックに失敗し得ます。承認済み DNS 接続を復旧させる必要がある場合は、導入済み DNS 経路と必要なトランスポートプロトコルだけにルールを絞ります。DNS 処置の後に両方のアプリケーションプローブを繰り返します。
+
+| 観測結果 | 次に確認する証拠 |
+|---|---|
+| 正常な DNS の下で期待呼び出し元が成功し制限側が失敗する | 全適用ポリシーのピアとポートを確認し、新規接続で再テスト |
+| 両呼び出し元が意図アドレスを解決できるのに両方失敗する | エンドポイント、ポート、アプリを確認し、続けて送信元 egress と宛先 ingress の組み合わせを確認 |
+| 期待呼び出し元が既知名を一切解決できない | 割り当てられたリゾルバーと選択中の egress ポリシーを確認 |
+| 制限側の呼び出し元がまだ成功する | 重複する許可ルールと強制の前提条件を確認 |
+
+## ポリシー変更と接続の寿命を考慮する
+
+選択された各方向は許可ルールの和集合を反映します。制限的に見える新ポリシーでも、すでに接続を許可している別ポリシーを上書きできません。namespace 全体への許可を含め、適用される全ルールを読みます。両端のライブなラベルを評価します。期待した名前のテスト Pod に必要なアクセスラベルが抜けている場合や、Service 名は同じでも新しい Deployment リビジョンがラベルや namespace を変えている場合があります。
+
+ポリシーコントローラーとプラグインは変更を非同期に適用します。実装が変更を処理した承認済み証拠を確認してから、安定した Pod でプローブを繰り返します。変更中の既存接続の扱いは Kubernetes 仕様上実装依存です。特に長時間接続のプールを持つアプリケーションでは、試行ごとに新しい接続を開いてテストします。2 人目のオペレーターが再現できるよう、対象クライアント識別子、ポリシーリビジョン、テスト時刻、アプリケーション結果を記録します。
+
+どちらかの端でバージョンやラベルが変わったときも同じテストを実行します。ポリシーオブジェクトが残っていてもライブセレクターが一致しなくなると、新しいポリシーリビジョンなしに Pod の実効制約が変化します。選択されたバックエンドのラベル、期待する全レプリカが対象に入っているか、意図しないクライアントが別のピア項目に一致していないか確認します。期待した拒否が失敗した場合は、対象ラボのレビュー済み構成を復元し再テストしてから改訂ポリシーの有効性を宣言します。
+
+```oca-lab
+{
+  "id":"cka-l-3-2b-policy-verification",
+  "type":"branch",
+  "title":"ポリシー変更の両側を検証する",
+  "prompt":"許可されたテストクライアントはステージングの Service IP に到達できます。同じクライアントが既知の内部名を照会するとタイムアウトします。",
+  "trademark":"Kubernetes 公式ドキュメントに基づくブラウザーシミュレーションです。Kubernetes は The Linux Foundation の商標です。OpenCert Academy は The Linux Foundation と提携していません。",
+  "start":"resolve",
+  "nodes":{
+    "resolve":{
+      "prompt":"次に限定チェックを導くべき観測結果はどれですか。",
+      "choices":[
+        {"label":"影響を受けた Pod の設定済みリゾルバーと egress ルールを確認する","verdict":"best","next":"verify","outcome":"シミュレーション上のワーカーの egress ポリシーに必要な DNS トラフィックが抜けています","explain":"Service IP の結果と DNS の結果によって 2 つの依存関係を切り分けられます。"},
+        {"label":"宛先 ingress ポリシーで全クライアントを許可としてラベル付けする","verdict":"avoid","outcome":"制限された DNS 経路は未確認のままです","explain":"アプリケーションの ingress を広げても Pod のリゾルバーはテストできません。"}
+      ]
+    },
+    "verify":{
+      "prompt":"限定的な DNS 修正によって既知の内部名前解決が復旧しました。元のアクセス要件をどう検証しますか。",
+      "choices":[
+        {"label":"両クライアントから新しい接続で同じアプリケーションリクエストを繰り返す","verdict":"best","outcome":"許可されたリクエストは成功し、制限されたリクエストは失敗したままです","explain":"宛先とリクエストを一定に保つことでポリシーによる違いが明確になります。"},
+        {"label":"最初の DNS 解決成功後にテストを完了する","verdict":"avoid","outcome":"アプリケーションアクセスと期待する拒否が未測定のままです","explain":"DNS 応答はアプリケーションへのトランスポートアクセスを検証しません。"}
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 両側から実際の制約をテストする
+許可されたテストクライアントと制限されたテストクライアントで同じ安定したリクエストを使います。タイムアウトを解釈する前に、DNS、エンドポイントの readiness、ポリシー選択を独立して検証します。
+:::

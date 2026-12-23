@@ -1,9 +1,21 @@
 ---
 id: cka-l-2.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-2.2]
 lang: ja
 title: "ConfigMapでworkloadの外部設定を管理する"
 summary: "literalやfileからConfigMapを作り、volumeや環境変数でmountし、利用側を安全に更新します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/configmap/
+    title: "ConfigMaps (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["subPath", "environment variables", "immutable"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+    title: "Configure a Pod to use a ConfigMap (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Add ConfigMap data to a specific path", "ConfigMapKeyRef"]
 ---
 
 :::brief 変更作業：イメージを変えずにレポート間隔を変更する

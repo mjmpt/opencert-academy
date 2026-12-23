@@ -1,98 +1,97 @@
 ---
 id: cka-l-3.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-3.2]
 lang: zh-hans
 title: "NetworkPolicy：选择 Pod 并允许流量"
-summary: "使用 Pod 和命名空间 selector、ingress 与 egress 规则及端口规范定义 NetworkPolicy。"
+summary: "使用 Pod 和命名空间选择器、ingress 与 egress 规则以及端口规范来定义 NetworkPolicy。"
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+    title: "Network Policies (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Network policies do not conflict", "Targeting a Namespace by its name", "implicitly allowed"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+    title: "Declare Network Policy (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["access-nginx", "Define access label and test again"]
 ---
 
-## 场景
+:::brief 允许账单 API 访问数据库
+账单数据库运行在 `billing-data`。其负责人希望 TCP 5432 仅对 `billing-api` 命名空间中的账单 API Pod 可达。API 命名空间中的维护 Pod 以及 `development` 命名空间中具有相同标签的 Pod 必须仍被排除在允许源之外。请设计该策略并验证生效规则与这些对端要求一致。
+:::
 
-当前每个 Pod 都能访问集群中的每个数据库，包括开发工具访问 production 数据。安全审查要求遵循最小连通原则：只有 API 命名空间能访问数据库端口，其他流量都不能访问。NetworkPolicy 用于声明该意图，管理员先设置默认拒绝，再明确允许需要的通信。定义 NetworkPolicy 是 CKA 的指定能力目标。
+## 确定被选中的 Pod 和隔离方向
 
-## 需要了解的内容
+NetworkPolicy 只选择其所在命名空间内的 Pod。顶层的 `spec.podSelector` 指定受该策略控制流量的目标 Pod；没有标签条件的选择器会选中该命名空间中的全部 Pod。如果要控制进入账单数据库的 ingress 流量，就在数据库命名空间创建策略并选中数据库 Pod，把源命名空间选择器写在 ingress 规则的对端定义内。
 
-### Policy 选择命名空间中的 Pod
+ingress 和 egress 隔离相互独立。只要有任何适用 NetworkPolicy 声明了某个方向，Pod 就在该方向上被隔离。不包含任何 ingress 规则的 ingress 策略不会添加任何允许项，但另一条适用策略仍可能允许该流量。生效的允许集合是该方向上所有适用策略规则的并集。后创建的策略不会覆盖已有允许项。在用新策略定义排他客户端集合之前，务必先检查现有策略。
 
-NetworkPolicy 根据 policy 所属命名空间中的 podSelector 选择目标 Pod。空 podSelector 表示选择该命名空间的所有 Pod。Policy 采用允许规则累加的方式：所有选中目标 Pod 的 policy 会共同生效，没有显式 deny 语法。实际执行依赖支持 NetworkPolicy 的 CNI 插件，例如 Calico、Cilium 或 kube-router。没有策略执行插件时，Policy 只是不会生效的 YAML。管理员先验证 CNI 会真正执行 NetworkPolicy，再编写规则，因为课程任务都假定集群会执行策略，未生效的规则会造成虚假的成功。
+对于新连接，需要分别评估源端的 egress 和目标端的 ingress。未被隔离的方向不受 NetworkPolicy 限制；在被隔离的方向上，至少要有一条适用规则允许该连接。已允许连接的回复数据包可以直接返回，无需专门再写允许规则。而由数据库主动发起的另一条连接属于相反方向的新判定。
 
-允许规则会累加。先确认 CNI 确实会执行策略。
+这种防护依赖强制执行 Kubernetes NetworkPolicy 的网络插件。对象被 API 接纳与规则实际下发发生在不同的时间点。策略控制的是网络层对端与传输层端口，流量到达后的数据库用户权限仍由应用认证来强制。[Network Policies 参考](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/)说明了两个方向的隔离、强制前提以及 Kubernetes 定义的传输行为。
 
-### Ingress 和 egress 规则控制流量方向
+## 同时要求命名空间标签和 Pod 标签匹配
 
-Ingress 规则列出允许的来源，包括按标签选择的 Pod、按标签选择的命名空间、同时指定 Pod 和命名空间的组合选择器、IP block 和端口。Egress 则以相同方式控制出站流量。若 peer 同时指定 Pod 和 namespace selector，则必须同时匹配 Pod 和命名空间。端口还可限制协议和端口号。场景中，数据库只允许来自 production 命名空间 API Pod、TCP 5432 端口的 ingress。包含空规则列表的默认拒绝策略可设为基线，后续再逐项开放。
-
-组合 peer 中的 selector 必须同时匹配，端口还会进一步限制流量。
-
-### Namespace selector 面向整个团队
-
-Namespace selector peer 会匹配所有位于标签满足条件命名空间中的 Pod。与 Pod selector 组合后，可以清楚表达跨命名空间应用流量。创建命名空间时就加标签，让策略引用稳定的分类，而非手工维护名称清单。管理员给 production 命名空间标记 app=production，数据库策略按该标签选择。上游标签保持一致，下游策略才能容易编写。考试会仔细检查 selector 组合，因为 peer 匹配语义容易混淆。
-
-按用途为命名空间添加标签。Policy 应引用标签，而不是依赖临时名称。
-
-### Default deny 是安全姿态，不是偶然结果
-
-在没有 NetworkPolicy 的集群中，Pod 默认允许所有流量，场景中便继承了这种宽松基线。先部署默认拒绝，再逐步添加应用允许规则，安全姿态才会改变。部署顺序很重要：如果允许规则尚未应用，默认拒绝就会中断现有流量。管理员按命名空间分阶段部署策略，并在每一步后执行连通性测试。不同 CNI 的策略模拟工具各异，但从 Pod 内执行实际访问测试仍是通用验证方法。CKA 任务会要求定义并执行策略，既看 YAML 正确性，也看流量结果。
-
-默认拒绝可能切断现有流量。逐个命名空间部署，并在每步测试连通性。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。限制数据库访问后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把开放的数据库访问收紧视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-仅允许 API 命名空间访问数据库端口。
-
-1. 验证 CNI 支持并实际执行 NetworkPolicy。
-2. 在数据库命名空间应用默认拒绝 ingress 和 egress 的策略。
-3. 添加只允许 production 中 API Pod 访问 5432 端口的规则。
-4. 分别从 API Pod 和 staging Pod 测试允许与拒绝的访问。
-5. 在变更工单中记录 selector 和测试结果。
+官方的 [NetworkPolicy 对端示例](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors)在同一个对端列表项内同时放置命名空间选择器和 Pod 选择器。下方示例沿用该结构以及文档化的命名空间名称标签。将两个选择器放在同一对端条目下，并确认源 Deployment 的 Pod 模板标签与打算使用的线上标签一致。
 
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
-metadata: {name: db-allow-api, namespace: database}
+metadata:
+  name: allow-billing-api-to-db
+  namespace: billing-data
 spec:
-  podSelector: {matchLabels: {app: postgres}}
-  policyTypes: [Ingress]
+  podSelector:
+    matchLabels:
+      app: billing-db
+  policyTypes:
+    - Ingress
   ingress:
-  - from:
-    - namespaceSelector: {matchLabels: {team: production}}
-      podSelector: {matchLabels: {app: api}}
-    ports: [{protocol: TCP, port: 5432}]
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: billing-api
+          podSelector:
+            matchLabels:
+              app: billing-api
+      ports:
+        - protocol: TCP
+          port: 5432
 ```
 
-该策略选择 postgres Pod，只允许来自具有 production 标签命名空间中 API Pod 的 TCP 5432 ingress。两个 selector 必须同时匹配，才能准确表达应用通信。先应用的默认拒绝规则会封锁其他来源。从允许和禁止的 Pod 分别执行 curl，才能证明策略实际执行，而不只是 YAML 看起来正确。
+Kubernetes 会自动为每个 Namespace 设置不可变的 `kubernetes.io/metadata.name` 标签，可用于按名称选择命名空间。同一对端内的两个条件必须同时满足。只含 Pod 选择器的对端会选中策略所在命名空间内的匹配 Pod；只含命名空间选择器的对端会包含匹配命名空间中的所有 Pod。如果把两个选择器拆成独立的列表项，它们就会变成备选关系，从而扩大预期允许范围。
 
-| Peer 形式 | 匹配范围 | 易错点 |
+本例中的单条 ingress 规则同时限定了源端与端口：连接必须来自所选对端并访问目标数据库 Pod 的 TCP 5432 端口。这里的端口指目标监听端口，而不是客户端的临时源端口。本例假设获准的数据库路径在 5432 端口到达 Pod，且网络实现按预期处理其 Service 路径上的策略。测试线上 Service 路径时请保留数据库正常的 TLS 和认证要求。
+
+| 隔离实验中的源端 | 目标 | 该规则增加的效果 |
 |---|---|---|
-| 仅 podSelector | 策略所属命名空间中的 Pod | 仅限同一命名空间 |
-| 仅 namespaceSelector | 匹配命名空间中的全部 Pod | 范围可能比预期更广 |
-| 两种 selector 都指定 | 两者匹配集合的交集 | 最容易被误读 |
-| ipBlock | 外部 CIDR | 谨慎处理节点和 Pod 网段 |
+| `billing-api` 中带 `app=billing-api` 标签的 Pod | 目标 DB Pod 的 TCP 5432 | 增加 ingress 允许 |
+| `development` 中带相同标签的 Pod | 目标 DB Pod 的 TCP 5432 | 不增加允许 |
+| `billing-api` 中带其他标签的维护 Pod | 目标 DB Pod 的 TCP 5432 | 不增加允许 |
+| 正确的 API Pod 使用其他 TCP 端口 | 目标 DB Pod 的其他端口 | 不增加允许 |
 
-## 常见错误
+上表仅反映示例规则本身的贡献；另一条 ingress 策略仍可能在没有本规则的情况下放行其中某一行。此外，在官方 ingress 模型下，选中的数据库 Pod 也可以接收来自其所在节点的流量。因此请从普通工作负载 Pod 发起应用对比检查，避免误用节点本地流量作对照。
 
-- **认为没有 CNI 支持也会执行策略。** YAML 不生效会造成虚假安全感。验证策略执行插件。
-- **一次性部署所有默认拒绝规则。** Allow 规则尚未生效就可能造成连锁中断。分命名空间逐步实施。
-- **误解组合 selector。** 两者都必须匹配。从每种 peer 分别测试。
-- **忘记 egress 方向。** 返回流量和 DNS 查询也需要出站规则。规划两个方向。
-- **命名空间没有标签。** Selector 策略会匹配不到对象。先建立标签分类。
+在引入第一条隔离目标的策略前，记录还有哪些其他应用依赖该目标。如果既有客户端此前依赖无限制的 ingress，即使狭窄的允许规则也会影响可用性。在预发设计中盘点定时备份任务、其他 Pod 的健康探针以及获准维护客户端。如果还需要其他客户端，把它们的准确源标签和目标端口纳入约定策略集。每新增一条规则都会扩大所选服务器的允许集合。一条不写对端也不写端口的 ingress 规则会在该方向放行所有对端和端口；而选中服务器却不写任何 ingress 规则的策略不增加任何允许项。这两种清单形态的效果截然不同。
 
-## 考试重点
+## 检查生效策略与相关对端
 
-- 正确选择应用 NetworkPolicy 的 Pod。
-- 编写包含 peer 和端口的 ingress、egress 规则。
-- 准确组合命名空间和 Pod selector。
-- 分阶段实施默认拒绝和显式允许规则。
+在启用强制执行的预发集群中使用代表各源端的测试对象。保存清单前先核对预期的源和目标标签。官方 [Declare Network Policy 任务](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/#define-access-label-and-test-again)分别从无标签客户端和有标签客户端进行测试。对比时保持获准端口和步骤完全一致。以下命令以只读方式查看标签和当前相关策略。
 
-## 小结
+```bash
+kubectl get namespaces billing-api billing-data development --show-labels
+kubectl -n billing-data get pods -l app=billing-db --show-labels
+kubectl -n billing-api get pods -l app=billing-api --show-labels
+kubectl -n development get pods -l app=billing-api --show-labels
+kubectl -n billing-data get networkpolicies -o yaml
+kubectl -n billing-api get networkpolicies -o yaml
+```
 
-- 收紧数据库访问前，先读取当前集群状态，再做变更。
-- **Policy 选择命名空间中的 Pod：** NetworkPolicy 根据其所属命名空间中的 podSelector 选择目标。
-- **Ingress 和 egress 规则控制流量方向：** Ingress peer 可按 Pod 标签、命名空间标签、二者组合或 IP block 选择来源，并限制端口。
-- **Namespace selector 面向整个团队：** 它会匹配标签符合条件命名空间中的 Pod。
-- **Default deny 是安全姿态，不是偶然结果：** 没有策略的集群默认允许所有 Pod 流量。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+经评审应用到预发环境后，读取已保存的策略，并从获准客户端测试预期数据库操作。对于应拒绝的场景，使用新连接进行测试。变更对变更前已建立连接的影响取决于具体实现，旧会话可能会掩盖强制效果。同时记录一次预期成功的请求和一次预期失败的传输测试，再通过数据库自身指标和应用行为确认其健康。如果获准客户端无法访问数据库，核查其命名空间是否已隔离 egress 以及是否有策略放行该目标。在保留 API 工作负载的 DNS 及其他既有要求前提下，仅修改证据支持的约束范围。
+
+下一次发布后，对比数据库 Pod 模板与已生效标签。如果服务器的顶层选择器不再匹配替代 Pod，该策略就会停止作用于它们。在常规变更验证中复查两个预期被拒绝的用例。留存的证据应表明获准调用方持续正常，且约定源集之外的对端无法建立被测连接。
+
+:::exam-lens 从被选中的 Pod 向外阅读策略
+先看对象的命名空间、顶层选择器和方向。ingress 对端可以在同一列表项内同时组合命名空间选择器和 Pod 选择器。评估连通性时检查两侧规则的生效并集。
+:::

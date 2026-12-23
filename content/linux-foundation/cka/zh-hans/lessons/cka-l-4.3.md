@@ -1,9 +1,25 @@
 ---
 id: cka-l-4.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.3]
 lang: zh-hans
 title: "管理 PersistentVolume 与 PersistentVolumeClaim"
 summary: "将 claim 绑定到 volume，排查绑定失败，并安全管理 PV 生命周期。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["PersistentVolume"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/volumes/
+    title: "Volumes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["where to mount those volumes"]
 ---
 
 :::brief 新报表 Pod 无法挂载预期的导出

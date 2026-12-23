@@ -1,9 +1,29 @@
 ---
 id: cka-l-5.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-5.1]
 lang: zh-hans
 title: "排查集群与节点：conditions 和事件"
 summary: "根据 describe 输出和事件诊断节点 NotReady、kubelet 故障及集群健康状况。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/debug/debug-cluster/
+    title: "Debugging Clusters (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["kubectl describe node kube-worker-1"]
+  - url: https://v1-37.docs.kubernetes.io/docs/reference/node/node-status/
+    title: "Node Status (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["SchedulingDisabled", "node.kubernetes.io/unreachable"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/architecture/leases/
+    title: "Leases (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kube-node-lease", "spec.renewTime"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/
+    title: "Field Selectors (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["spec.nodeName", "involvedObject.name"]
 ---
 
 :::brief 发布过程中一个工作节点停止上报

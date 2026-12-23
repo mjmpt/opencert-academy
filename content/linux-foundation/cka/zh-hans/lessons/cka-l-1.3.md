@@ -1,93 +1,102 @@
 ---
 id: cka-l-1.3
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.3]
 lang: zh-hans
 title: "集群生命周期与高可用控制平面"
-summary: "管理集群生命周期和版本升级，并实现高可用控制平面拓扑。"
+summary: "管理包含版本升级在内的集群生命周期，并实现高可用控制平面拓扑。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+    title: "High-availability kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Highly Available topology"]
+  - url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+    title: "Installing kubeadm (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["the command to bootstrap the cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 架构与变更评审: 高可用拓扑与 v1.36 到 v1.37 升级
+一套快速增长的生产集群目前仍运行在单控制平面主机上。只要该主机进行内核打补丁或发生意外断电，全集群的调度与 API 请求就会中断。管理层已批准将其扩展为负载均衡后端的三节点高可用控制平面，并将版本从 `v1.36` 顺升一个次版本到 `v1.37`。请选择合适的 HA 拓扑，分散故障域，并按受支持的顺序执行升级。
+:::
 
-集群不断增长，单个控制平面已成为风险：一个 API server 主机故障就会中断所有工作负载的控制决策。平台团队迁移到由三个控制平面节点组成的 stacked 高可用拓扑，按顺序逐个次版本升级，并演练节点升级流程。高可用拓扑选择和升级顺序是 CKA 课程明确要求掌握的内容。
+## 堆叠式 HA 与外部 etcd 拓扑
 
-## 需要了解的内容
+`kubeadm` 支持两种高可用(HA)控制平面拓扑: 堆叠式(stacked)etcd 与外部(external)etcd。两者都需要在 `kube-apiserver` 实例前方部署稳定的负载均衡端点，避免 `kubelet`、`kubectl` 和控制器依赖单一主机 IP。
 
-### Stacked HA 使用三个控制平面节点
+在**堆叠式 etcd** 拓扑中，每台控制平面节点在运行控制平面组件(`kube-apiserver`、`kube-scheduler`、`kube-controller-manager`)的同时运行本地 `etcd` 成员。所需主机更少(最少 3 台)，部署和监控更简洁。权衡在于故障耦合: 一台控制平面主机宕机时，一个 API 服务器实例和一个 etcd 成员会同时离线。
 
-在 stacked 拓扑中，每个控制平面节点都运行自己的 etcd 成员，同时运行 API server、scheduler 和 controller manager。三个节点可以容忍一个节点故障，同时维持 quorum。客户端通过负载均衡 endpoint 访问 API server，也可以在 kubeconfig 中列出多个 endpoint。初始化并加入其他控制平面节点时，需要在节点间共享证书和密钥。此拓扑以硬件成本换取故障容忍能力。考试要点包括拓扑名称、quorum 计算，以及为什么两个控制平面节点比一个更脆弱：两个节点中失去一个就会失去 quorum。
+在**外部 etcd** 拓扑中，etcd 集群独立运行在另一组奇数台专用主机上，与 API 服务器主机分离。失去一台控制平面节点不会损失 etcd 仲裁成员，也可以独立扩缩容或更新控制平面与存储节点。不过它至少需要 6 台主机(3 台控制平面加 3 台 etcd)，证书与网络管理也更复杂。
 
-奇数个节点能容忍向下取整后的故障数。双节点控制平面无法容忍任意一个节点故障。
+| 拓扑 | 最小 HA 主机数 | 故障隔离 | 运维复杂度 |
+|---|---|---|---|
+| 单控制平面 | 1 台 | 无(单点故障) | 最低，仅适合实验环境 |
+| 堆叠式 etcd HA | 3 台控制平面 | 每主机耦合 API 服务器与 etcd | 适中，kubeadm 默认 HA 路径 |
+| 外部 etcd HA | 3 台控制平面 + 3 台 etcd | API 服务器与 etcd 故障域解耦 | 较高，需单独管理 etcd 生命周期 |
 
-### 每次只升级一个次版本
+## 仲裁计算与故障域
 
-Kubernetes 支持每一步升级一个次版本。kubeadm upgrade plan 会显示从当前版本可用的升级路径。先用 kubeadm upgrade apply 升级控制平面，然后在所有节点升级 kubelet 和 kubectl。工作节点还要运行 kubeadm upgrade node，应用 kubelet 配置变更。版本偏差策略限制 kubelet 落后 API server 的版本范围。CNI 和 CSI 组件也各自有升级兼容性要求。场景中的团队把 1.31 升至 1.32，先演练这一个步骤，而不是跨版本跳跃。跳过中间次版本的路径不受支持，可能导致版本间 API 不兼容。
+etcd 使用 Raft 共识协议，在接受写入前需要严格多数成员达成一致。规模为 N 的集群至少需要 floor(N / 2) + 1 个健康成员才能维持仲裁(quorum)。这一计算解释了为什么 HA 设计必须采用奇数节点:
 
-每次升一个次版本，先控制平面，后工作节点。跨版本跳跃是不受支持的路径，不是捷径。
+- **1 个节点**: 仲裁数为 1，容忍 0 个故障。
+- **2 个节点**: 仲裁数为 2，容忍 0 个故障(比 1 个节点更差，因为任意一台宕机都会丢失仲裁)。
+- **3 个节点**: 仲裁数为 2，容忍 1 个故障。
+- **5 个节点**: 仲裁数为 3，容忍 2 个故障。
 
-### 生命周期还包括附加组件和组件维护
+务必将仲裁数量与真实的物理故障域分散结合起来。把三台堆叠式控制平面虚拟机放在同一宿主机或同一机柜内，只是纸面上的仲裁。一次机柜交换机或电源故障就会让全部三个成员同时离线。应将各控制平面节点分散到不同可用区、机柜或物理主机，并为前端负载均衡器配置针对 API 服务器 `/readyz`(端口 `6443`)的主动 TCP/HTTPS 就绪检查，自动摘除故障后端。
 
-集群生命周期不只有 Kubernetes 版本，还包括 CNI 升级、CSI driver 更新、kube-proxy 变更，以及长期运行集群的证书轮换。工作节点升级期间，kubeadm upgrade node 会刷新 kubelet 配置。现代集群会通过 kubectl 查询和 etcd 健康 endpoint 等方式监视组件状态。课程近期加入了明确的生命周期管理要求，说明考试会检查升级顺序和 HA 拓扑选择，而不仅是安装。因此，平台运行手册应为整个软件栈制定版本方案，不能只管理 kubeadm 二进制文件。
+:::predict 某团队为了“省一台服务器又保持冗余”运行着双节点控制平面。维护重启其中一台节点时，集群写入会发生什么？
+集群写入会完全停止。对于 2 个 etcd 成员，Raft 仲裁要求两个成员同时在线。任意一台离线都会丧失多数派，使双节点控制平面的容错能力反而低于单节点。
+:::
 
-生命周期包括版本、附加组件和证书。运行手册需要管理整个软件栈。
+## 加入额外的控制平面节点
 
-### 故障域决定 HA 的实际价值
+使用 `kubeadm init` 初始化堆叠式 HA 集群时，指定指向负载均衡域名或 VIP 的 `--control-plane-endpoint`，并加上 `--upload-certs`，让 `kubeadm` 将共享的控制平面证书加密上传至 Secret(有效期两小时)。后续控制平面节点使用 `kubeadm join --control-plane` 搭配引导令牌、CA 证书哈希及 `--certificate-key` 加入集群。
 
-三个控制平面节点即使满足 quorum，如果都在同一个机架，也可能同时受一次基础设施故障影响。真正的 HA 会把节点分布到不同故障域，避免单一基础设施故障摧毁 quorum。负载均衡器的健康检查必须针对 API server readiness，否则客户端会不断访问已失效的 endpoint。一般的 etcd 运维会考虑备份，但 CKA 课程已不再把 etcd 备份流程列为考试目标。考生应遵循当前课程要求，而不是反复练习已移除的内容。设计拓扑时，应先明确故障域，再计算节点数量。
+由于证书密钥两小时后过期，日后新增节点时可在现有控制平面节点运行 `sudo kubeadm init phase upload-certs --upload-certs` 生成新密钥。确认 `kubeadm join --control-plane` 完成后，`kubectl get nodes` 应显示新节点带有 `control-plane` 角色。
 
-没有故障域分散的 quorum 只是纸面计算。应把节点分布到不同故障域。
+## 次版本升级遵循严格顺序
 
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。扩展单控制平面时，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
+Kubernetes 仅支持**每次升级一个次版本**(例如 `v1.36` 升到 `v1.37`，禁止从 `v1.35` 直接跳到 `v1.37`)。跨版本跳升会绕过 API 弃用提示与存储迁移步骤，不受官方支持。开始前请核对 CNI 插件、CSI 驱动以及 Ingress/Gateway 控制器与目标版本的兼容性。
 
-把控制平面扩展视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
+在各节点上按以下顺序执行 `kubeadm` 升级:
 
-## 实际操作
-
-把单控制平面迁移到 stacked HA，并安全升级一个次版本。
-
-1. 规划三个跨故障域的控制平面节点，并放在负载均衡 endpoint 后。
-2. 使用证书密钥加入控制平面节点，并验证 etcd 成员健康状态。
-3. 运行 kubeadm upgrade plan，按一个次版本升级控制平面。
-4. 升级工作节点上的 kubelet 和 kubectl，并确认版本偏差符合要求。
-5. 断开一个控制平面节点的连接，再通过另一个 endpoint 查询，以证明 API 可用。
+1. **升级第一台控制平面节点。** 解除 `kubeadm` 锁定并升级到目标补丁版本(`v1.37.0`)，运行 `sudo kubeadm upgrade plan` 查看可用路径和手动操作，然后运行 `sudo kubeadm upgrade apply v1.37.0`。
+2. **驱逐第一台控制平面节点。** 运行 `kubectl drain <node> --ignore-daemonsets`，解除锁定并升级 `kubelet` 和 `kubectl`，执行 `sudo systemctl daemon-reload && sudo systemctl restart kubelet`，最后 uncordon 恢复调度。
+3. **逐台升级其余控制平面节点。** 在辅助控制平面节点上升级 `kubeadm` 后运行 `sudo kubeadm upgrade node`(而非 `upgrade apply`)，再依次 drain、升级 `kubelet`/`kubectl`、重启 `kubelet`、uncordon。
+4. **逐台(或小批)升级工作节点。** 在每个工作节点升级 `kubeadm`、运行 `sudo kubeadm upgrade node`、在管理机 drain、升级 `kubelet`/`kubectl`、重启 `kubelet` 并 uncordon。
 
 ```bash
-kubectl get nodes -o wide
-kubeadm upgrade plan
-sudo kubeadm upgrade apply v1.32.0
-kubectl get nodes
-kubeadm upgrade node
-kubectl version
-curl -sk https://lb.example.com:6443/healthz
+# On the first control plane node (example stepping from v1.36.x to v1.37.0).
+sudo kubeadm upgrade plan
+sudo kubeadm upgrade apply v1.37.0
+
+# After draining the node from your admin workstation:
+sudo systemctl daemon-reload
+sudo systemctl restart kubelet
+
+# On secondary control plane nodes and worker nodes:
+sudo kubeadm upgrade node
 ```
 
-先决定拓扑，再执行升级：三个 stacked 节点跨故障域部署，并放在健康的负载均衡器后。升级计划会先显示受支持路径。控制平面先升级，并遵守版本偏差规则；随后升级工作节点，使用 kubeadm upgrade node 刷新 kubelet 配置。经负载均衡器执行 healthz 探测能证明客户端访问路径正常，而不只是节点列表存在。
+整个过程要留意版本偏差策略。`kubelet` 可以落后 `kube-apiserver` 最多三个次版本，但绝不能比 `kube-apiserver` 更新。先升级控制平面再升级工作节点即可保证不违反这一边界。
 
-| 拓扑 | 故障容忍度 | 成本特点 |
-|---|---|---|
-| 单控制平面 | 无法容忍 API 故障 | 成本最低，较脆弱 |
-| 三节点 stacked HA | 可容忍一个控制平面节点故障 | 三台主机和负载均衡器 |
-| 外部 etcd HA | 通过独立 etcd 集群容忍节点故障 | 组件更多，管理更复杂 |
+:::warning 注意 CKA v1.37 考纲范围
+正如 CKA Curriculum v1.37 说明所记录，自 v1.32 修订起 etcd 备份与恢复不再作为独立考核能力列出。不过在真实生产环境中，每次控制平面升级前都应备份并校验 etcd 快照，作为变更工单的回滚保障。
+:::
 
-## 常见错误
+## 生命周期同样涵盖证书与 API 可用性
 
-- **跨次版本跳跃。** 不受支持的升级路径可能导致 API 问题。每次升一个次版本。
-- **部署双节点控制平面。** 任一节点故障都会使 quorum 丢失。使用奇数节点，或不做 HA。
-- **先升级工作节点。** 版本偏差可能造成不兼容。先升级控制平面。
-- **把 HA 节点放在同一机架。** 共享故障会抵消 quorum 的作用。分散到不同故障域。
-- **负载均衡器没有健康检查。** 客户端会访问失效 API server。正确探测 readiness。
+集群生命周期不止于次版本升级。`kubeadm` 管理的客户端和服务端证书默认有效期为一年。定期运行 `sudo kubeadm certs check-expiration` 检查到期时间；`kubeadm upgrade apply` 会在升级期间自动续签控制平面证书。若集群长期停留在同一版本接近过期，可运行 `sudo kubeadm certs renew all` 手动续签并重启控制平面静态 Pod。
 
-## 考试重点
+全部节点升级后核对三项独立信号: `kubectl get nodes` 显示所有节点处于目标 `kubelet` 版本且为 `Ready`；`kubectl get pods -n kube-system` 显示控制平面、CoreDNS 和 CNI Pod 全部健康；即使临时隔离或断开一台控制平面节点，访问负载均衡端点(`https://<lb-endpoint>:6443/readyz`)仍能成功响应。
 
-- 根据 quorum 和故障域选择 HA 拓扑。
-- 按正确顺序逐个次版本升级集群。
-- 随版本一起管理附加组件和证书生命周期。
-- 通过负载均衡 endpoint 验证 API 可用性。
-
-## 小结
-
-- 扩展单控制平面之前，先读取当前集群状态，再做变更。
-- **Stacked HA 使用三个控制平面节点：** 每个节点都运行自己的 etcd 成员，以及 API server、scheduler 和 controller manager。
-- **每次只升级一个次版本：** Kubernetes 支持逐步升级，每一步跨一个次版本。
-- **生命周期还包括附加组件和组件维护：** 除版本外，还要管理 CNI、CSI driver、kube-proxy 和证书轮换。
-- **故障域决定 HA 的实际价值：** 三个节点若都在同一机架，仍会受到共同故障影响。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+:::exam-lens 区分 upgrade apply 与 upgrade node
+经典考点非常清晰: 仅在**第一台**控制平面节点运行 `kubeadm upgrade apply vX.Y.Z`，在其余**辅助控制平面节点**和**所有工作节点**上运行 `kubeadm upgrade node`。重启 `kubelet` 前先 drain，结束后记得 uncordon 并重新锁定软件包版本。
+:::

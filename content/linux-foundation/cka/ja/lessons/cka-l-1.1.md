@@ -1,94 +1,179 @@
 ---
 id: cka-l-1.1
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.1]
 lang: ja
-title: "RBAC: Role、roleの付与設定、最小権限"
-summary: "Role、ClusterRole、RoleBinding、ClusterRoleBindingを使って、role based access controlを管理します。"
+title: "RBAC: Role、Binding、最小権限"
+summary: "Role、ClusterRole、RoleBinding、ClusterRoleBinding を用いたロールベースアクセス制御を管理します。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    title: "RBAC (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Role-based access control (RBAC) is a method of regulating access"]
+  - url: https://www.cncf.io/certification/expert/cka
+    title: "CKA (CNCF)"
+    checked: 2026-12-23
+    expect: ["Cluster Architecture, Installation & Configuration", "Troubleshooting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief インシデントチケット: 広範な cluster-admin 付与により Namespace 削除の実行者が特定できない
+プラットフォームチームは移行期間中の申請を減らすため、すべての開発者と CI ランナーに `cluster-admin` を付与しました。1 か月後、パイプラインスクリプトが共有レポートサービスを含む Namespace を削除しました。監査ログには認証済み ID が記録されていましたが、多数のユーザーとボットが同じ無制限権限を共有していました。セキュリティ責任者は最小権限への再設計を求めました。配信チームには Namespace スコープの Role、ワークロードごとに専用の ServiceAccount、真にクラスタスコープが必要な場合のみ ClusterRole を用い、チケット完了前に `kubectl auth can-i` の証拠を示す必要があります。
+:::
 
-プラットフォームチームは作業を止めないため、すべての開発者にcluster-adminを付与しています。1か月後、CI service accountが本番namespaceを削除しました。全員に同じ権限があったため、誰が実行したのか特定できません。管理者はroleを使ってアクセスを再構築します。delivery teamにはnamespace内の狭い範囲のRoleを使い、cluster全体の権限が本当に必要な場合だけClusterRoleを使い、付与設定には対象を明示します。以後のコンポーネントは、識別情報を場当たり的に追加するのではなく、設計することを前提とします。そのためRBACはカリキュラムの出発点です。
+## Role、ClusterRole、および加算型 RBAC ルール
 
-## 押さえておく知識
+Kubernetes の Role-Based Access Control (RBAC) は、`rbac.authorization.k8s.io/v1` API グループのオブジェクトで権限を評価します。RBAC ルールは厳密に加算型です。ネイティブ RBAC には明示的な拒否ルールがありません。あるリソースに対する動詞を許可するルールが存在しない場合、API サーバーはそのリクエストを拒否します。このため、ゼロ権限から出発し、作業に必要な最小限の権限だけを付与します。
 
-### Roleはスコープ内のリソースに操作を許可する
+`Role` は単一 Namespace 内のルールを保持します。`pods`、`deployments`、`configmaps`、`secrets` などの Namespace スコープリソースに対し、`get`、`list`、`watch`、`create`、`update`、`patch`、`delete` といった動詞を許可します。`ClusterRole` は Namespace に属しません。利用方法は 3 つあります。`nodes` や `persistentvolumes` のようなクラスタスコープリソースへの権限付与、`/healthz` のような非リソースエンドポイントへの権限付与、そして `RoleBinding` で各 Namespace に個別に割り当てる再利用可能なルールセットの定義です。
 
-Roleは、get、list、watch、create、update、deleteなどの操作を、pod、deployment、configmapなどのリソースに許可する規則の集合です。Roleは単一namespaceに属し、そのnamespace内だけで有効です。ClusterRoleはcluster全体の対応物です。全namespaceのnamespaced リソースや、node、persistent volumeなどのcluster全体のリソースを対象にできます。規則にはresourceNamesで対象objectを限定したり、apiGroupsでAPI groupを指定したり、nonResourceURLsでpathを対象にしたりできます。権限は操作単位です。listとwatchはread権限ですが、secretへのgetと同様に情報を外部へ漏らす可能性があります。最小権限の設計ではこの点を考慮します。
+各ルールでは `apiGroups`、`resources`、`verbs` を指定します。コア API グループは YAML で空文字列 `""` と記述し、`pods`、`services`、`configmaps`、`secrets`、`nodes` が含まれます。`deployments` や `statefulsets` は `apps` API グループです。`apiGroups` の指定誤りは、作成した Role が期待通りに機能しない典型的な原因です。`resourceNames` を使って特定の名前付きオブジェクト(例: 単一の ConfigMap)に制限できますが、`create` リクエストでは作成前のオブジェクト名が URL パスに保証されないため制限できません。
 
-規則の範囲はnamespaceの必要性に合わせます。ClusterRoleは意図的な権限拡大です。便利だからという理由で既定にしません。
+動詞はリソースと同様に重要です。読み取り動詞が常に安全とは限りません。`secrets` に対する `get`、`list`、`watch` は、認証情報やトークンを base64 エンコード形式で読み取れる権限です。特権 ServiceAccount が存在する Namespace で `pods` の `create` を許可すると、そのアカウントや Secret をマウントする Pod を起動できてしまいます。便宜上まとめて付与せず、動詞ごとに必要な権限かどうかを判断してください。
 
-### roleの付与設定は対象とroleを結び付ける
+| オブジェクト | スコープ | 有効なバインド対象 | 主な管理用途 |
+|---|---|---|---|
+| `Role` | 単一 Namespace | 同じ Namespace 内の `RoleBinding` | 配信チームによる Pod、Deployment、ConfigMap の操作 |
+| `ClusterRole` | クラスタ全体 | `RoleBinding` または `ClusterRoleBinding` | Node、PersistentVolume、CRD、または再利用可能なテンプレート |
+| `RoleBinding` | 単一 Namespace | `Role` または `ClusterRole` を付与 | `view` のような `ClusterRole` を 1 つの Namespace に限定 |
+| `ClusterRoleBinding` | クラスタ全体 | `ClusterRole` のみ付与 | クラスタ全体のコントローラーや緊急時管理 |
 
-RoleBindingは、user、group、service accountなどの対象に、RoleまたはClusterRoleを単一namespace内で付与します。ClusterRoleBindingはClusterRoleをcluster全体に付与します。対象には個人user、識別情報 providerが設定したgroup、ワークロード用service accountがあります。誰が何を実行できるかは付与設定を読めば確認できます。結果から推測する必要はありません。事例のCI事故は、広く共有された対象に強いClusterRoleを与える付与設定が原因でした。その付与設定を削除し、pipeline用のnamespace Roleを発行するのが修正パターンです。各権限付与の有効性は、kubectl auth can-iで対象を指定して検証します。
+## Binding、Subject、および再利用テンプレート
 
-権限付与の意図だけで判断せず、対象としてkubectl auth can-iを実行して確認します。YAMLに書いた内容がそのまま有効権限になるとは限りません。
+Binding は 1 つの `roleRef` と 1 つ以上の `subjects` を結び付けます。`roleRef` は作成後に変更できません。Role 名や kind を間違えた場合は、パッチで書き換えるのではなく、Binding を削除して再作成します。Subject には `User`、`Group`、`ServiceAccount` を指定できます。Kubernetes は通常の人間用 User オブジェクトを etcd に保存せず、外部認証プロバイダー、クライアント証明書、トークンからリクエスト時にユーザー名とグループを取得します。
 
-### Service accountはワークロードの識別情報である
+`ClusterRole` と `RoleBinding` の組み合わせは、複数チームが共用するクラスタの標準パターンです。たとえば 5 つのアプリチームに各自の Namespace の読み取り権限だけを与える場合、同じ Role を 5 つ複製するのではなく、組み込みの `view` ClusterRole を各 Namespace 内の `RoleBinding` でバインドします。これにより各チームは自分のリソースだけを参照でき、他 Namespace へのアクセスは拒否されます。
 
-Podは既定で、namespace内のdefaultというservice account 識別情報を使います。service accountへの付与設定により、ワークロードにはcontrollerが必要とするAPIアクセスだけを付与できます。権限過多のワークロード 識別情報はclusterのリスクになります。podが侵害されると、その権限も引き継がれるためです。deploymentごとに専用service accountを作り、狭いRoleを付与設定すれば、実行時にも最小権限を守れます。platformが明示的に付与する基本的な読み取り専用権限を除き、default service accountには付与設定をほとんど付けない設計にします。試験のtaskでは名前を指定したservice accountに対するcan-iの結果が問われるため、YAMLの量より対象の指定が重要です。
-
-ワークロードごとにservice accountを分け、必要な範囲だけ付与設定します。default accountは意図的にほぼ権限を持たせません。
-
-### Aggregationと既定roleは監査する
-
-cluster-admin、admin、edit、viewなどの組み込みClusterRoleには、既知の範囲があります。view roleはnamespaced リソースを読み取り専用で参照できますが、広いread権限はtopologyを漏らす場合があります。secretの読み取りが規則で制限されていても、情報の露出には注意が必要です。Aggregated ClusterRoleはlabelを手掛かりに他のroleから規則を集約します。platform運用担当者が慎重に扱う仕組みです。監査では付与設定を一覧し、verb: *やresource: *のようなワイルドカードを調べ、それぞれの必要性を確認します。事例では、すべての権限付与に業務上の理由を付けた付与設定一覧を作ります。
-
-ワイルドカード権限は、理由が確認できるまで監査所見として扱います。理由を添えて付与設定を一覧化します。
-
-検証では、実行したapplyを覚えておくのではなく、別のcommandでclusterの状態を読み返します。cluster-admin共有の再構築では、kubectl getとkubectl describeでobjectを確認し、採点対象のfieldを見ます。たとえばimage、replica数、ready数、endpoint、付与設定、conditionです。APIが受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで確認します。controllerは非同期にreconcileするためです。試験の採点もready stateを待ちます。関連objectも確認します。誤ったselectorのService、違うPVにboundされたPVC、意図しないpodを選ぶNetworkPolicyは、applyに成功しても動作しません。performance examではcontrollerから見えるstateと修正後の挙動が証拠になります。ticketにはtimestamp付きの正確なkubectl出力を記録します。
-
-cluster-admin共有の修正は、単一commandではなく収束の問題として扱います。API serverがmanifestを受け付けても、それは開始の合図です。controller、kubelet、cloud integrationがそれぞれreconciliationを行って初めて、望ましいstateが観測可能な挙動になります。objectの種類に応じて、別の情報源でも検証します。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはService YAMLだけでなく、DNS応答とEndpointSliceで確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。情報源が食い違う場合は、設定上の意図よりcontrollerが示す実行時stateを優先します。誤った情報を供給している層で修正します。ticketにはtimestamp付きのcommand出力を記録し、説明なしで同僚が検証を再現できることを確認してから完了にします。この手順なら、偶然成功したapplyを根拠のある作業に変えられます。時間制限のあるperformance examでも、収束していないtaskを残したまま次へ進む失点を防げます。時間が足りない場合は、まず短時間でできる読み取り専用の確認を行い、証拠を残します。その後、時間が許す範囲で収束状況を長めに監視します。
-
-## 実践手順
-
-最小権限のRoleと付与設定を使って、developerとCIのアクセスを再構築します。
-
-1. 既存の付与設定を一覧し、ワイルドカードや、共有対象に対するcluster-admin 権限付与を特定します。
-2. delivery team向けに、podとdeploymentの必要な操作だけを持つnamespace Roleを作成します。
-3. developer groupと専用CI service accountを明示してRoleを付与設定します。
-4. 広範なClusterRoleBindingを削除し、対象ごとにcan-iの結果を確認します。
-5. 通常のdelivery 操作は許可され、許可していないdeleteは拒否されることをcan-iで確認します。
-
-```bash
-kubectl get rolebindings,clusterrolebindings -A | head -30
-kubectl auth can-i delete pods --as=developer-alice -n team-a
-kubectl auth can-i delete namespace --as=developer-alice
-cat role-team.yaml
-kubectl apply -f role-team.yaml
-kubectl get role,rolebinding -n team-a
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: delivery-reader
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: payments-ci-reader
+  namespace: payments
+subjects:
+  - kind: ServiceAccount
+    name: ci-deployer
+    namespace: payments
+roleRef:
+  kind: Role
+  name: delivery-reader
+  apiGroup: rbac.authorization.k8s.io
 ```
 
+`pods/log`、`pods/exec`、`deployments/scale` などのサブリソースは `resources` に明示的な記載が必要です。`pods` の `get` を許可してもコンテナログの取得は許可されません。上記のマニフェストでは `pods/log` を追加することで、`pods/exec` を許可せずに失敗したロールアウトのログ閲覧だけを CI ServiceAccount に認めています。
 
-監査はYAML上の意図ではなく、can-iで有効権限を調べるところから始めます。aggregationや継承によって、想定外の権限付与が生じることがあるためです。置き換えるRoleはnamespace内のdelivery 操作に限定し、CI service accountを含む対象を明示します。許可される操作と拒否される権限拡大の両方を確認します。
+## ワークロード ID としての ServiceAccount
 
-| Object | 範囲 | 代表的な用途 |
-|---|---|---|
-| Role | 単一namespace | teamのdelivery 操作 |
-| ClusterRole | cluster全体のpattern | platform staffによるnodeとPVの管理 |
-| RoleBinding | 単一namespace | namespaceごとにRoleまたはClusterRoleを付与 |
-| ClusterRoleBinding | cluster全体 | 監査済みのcluster全体の 権限付与のみ |
+すべての Namespace には `default` ServiceAccount が作成されます。Pod マニフェストが `spec.serviceAccountName` を省略すると、`default` が割り当てられます。`default` に広い権限をバインドすると、トークンがマウントされた Namespace 内のすべてのコンテナがその API 権限を継承するため危険です。
 
-## よくある落とし穴
+本番ワークロードではアプリケーションやコントローラーごとに専用の ServiceAccount を作成し、必要な最小限の権限だけを付与します。Kubernetes API を呼び出さない Pod や ServiceAccount では、`automountServiceAccountToken: false` でトークンの自動マウントを無効化します。Binding で ServiceAccount を指定する際は、`name` と `namespace` の両方が作成したアカウントと一致する必要があります。`ci-system` Namespace の ServiceAccount を `payments` Namespace の `RoleBinding` にバインドすれば、中央ランナーを承認済み Namespace 内だけで動作させられます。
 
-- **全員にcluster-adminを付与する。** 当面は便利でも、後から事故を調査できません。namespaceの必要性に合わせて範囲を限定します。
-- **強いroleをdefault service accountに付与設定する。** その権限をすべてのpodが引き継ぎます。専用accountに必要な権限だけ付与します。
-- **理由なくワイルドカード権限を使う。** *は将来追加されるリソースを含め、すべてを許可します。操作を明示します。
-- **有効権限を調べずYAMLを信頼する。** aggregationや継承による差に注意します。対象ごとにauth can-iを実行します。
-- **read権限の機密性を見落とす。** secretへのgetやlistは情報漏えいにつながります。read 操作も最小権限の対象です。
+`kubectl auth can-i` で ServiceAccount の権限を確認するときは、完全な RBAC ID 形式 `system:serviceaccount:<namespace>:<name>` を指定します。プレフィックスを省略したり Namespace を誤記したりすると、別のユーザー ID が評価され誤った結果になります。
 
-## 試験のポイント
+## 組み込み Role、集約、および最小権限監査
 
-- 範囲、操作、リソースを指定してRoleとClusterRoleを作成する。
-- service accountを含む対象を明示し、追跡可能な付与設定を作る。
-- kubectl auth can-iで有効権限を確認する。
-- ワイルドカード 権限付与と組み込みroleの前提を監査する。
+Kubernetes には `cluster-admin`、`admin`、`edit`、`view` といった組み込み ClusterRole があります。基準として便利ですが、割り当て前に実際の許可内容を確認してください。`view` は Secret や RoleBinding を意図的に除外していますが、構成や ConfigMap 内の情報は参照可能です。`admin` は Namespace 内で RoleBinding を作成できるため、自身の権限の範囲内で権限委譲が可能です。
 
-## まとめ
+集約型 ClusterRole(Aggregated ClusterRole)は、`aggregationRule.clusterRoleSelectors` を用いて複数の小さな ClusterRole からルールを自動統合します。組み込みの `admin`、`edit`、`view` はこの仕組みを使用しています。Operator が CustomResourceDefinition をインストールする際、`rbac.authorization.k8s.io/aggregate-to-view: "true"` ラベルを付けた ClusterRole を同梱すると、`view` を持つユーザーは新しいカスタムリソースの読み取り権限を自動的に得ます。監査時にはカスタムマニフェストだけでなく、集約後の `rules` を確認してください。
 
-- cluster-adminを共有した事例の再構築では、変更前に現在のclusterの状態を読み取ります。
-- **Roleはスコープ内のリソースに操作を許可する。** Roleはpod、deployment、configmapなどにget、list、watch、create、update、deleteを許可する規則の集合です。
-- **roleの付与設定は対象とroleを結び付ける。** RoleBindingはuser、group、service accountなどに、単一namespace内でRoleまたはClusterRoleを付与します。
-- **Service accountはワークロードの識別情報である。** Podは既定でnamespace内のdefault service account 識別情報を使います。
-- **Aggregationと既定roleは監査する。** cluster-admin、admin、edit、viewなどの組み込みClusterRoleには既知の範囲があります。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見えるstateを証明します。
+:::warning ワイルドカードの動詞とリソースを避ける
+`verbs: ["*"]` や `resources: ["*"]` を含むルールは、クラスタアップグレードや新 CRD 導入後に追加されたリソースも含め、一致する API グループ内のすべての操作やオブジェクトへのアクセスを許可します。監査ではワイルドカードを含む Binding を一覧化し、保持する場合は業務上の理由を文書化してください。
+:::
+
+## kubectl auth can-i で実効権限を検証する
+
+YAML を読むだけでは設定意図しか分かりません。`kubectl auth can-i` を実行すると、API サーバーの認可レイヤーに対して現時点で何が許可されているかを直接問い合わせられます。許可されるべき操作と拒否されるべき昇格操作の両方を検証してください。冒頭のインシデントでは、`ci-deployer` が `payments` で Pod 一覧と Deployment 参照を実行でき、Namespace 削除や Secret 読み取りが拒否されることを確認します。
+
+```oca-lab
+{
+  "id": "cka-l-1-1-rbac-audit",
+  "type": "terminal",
+  "title": "payments Namespace の RBAC 権限を監査する",
+  "prompt": "CI ServiceAccount の許可/拒否操作を検証し、payments Namespace の RoleBinding を一覧表示してください。",
+  "trademark": "Browser simulation based on Kubernetes documentation. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with The Linux Foundation.",
+  "promptText": "admin$",
+  "hostTitle": "Kubernetes RBAC audit lab",
+  "envBadge": "kubectl v1.37 simulation",
+  "welcome": "共有アカウントから cluster-admin を削除した後のシミュレーション環境です。kubectl auth can-i を使って system:serviceaccount:payments:ci-deployer の実効権限を検証します。",
+  "helpText": "このコンソールでサポートされている kubectl コマンドは Hint を参照してください。",
+  "commands": {
+    "kubectl auth can-i list pods -n payments --as=system:serviceaccount:payments:ci-deployer": "yes",
+    "kubectl auth can-i get secrets -n payments --as=system:serviceaccount:payments:ci-deployer": "no",
+    "kubectl auth can-i delete namespaces --as=system:serviceaccount:payments:ci-deployer": "no",
+    "kubectl get rolebindings -n payments": "NAME                  ROLE                   AGE\npayments-ci-reader    Role/delivery-reader   14m"
+  },
+  "tasks": [
+    {
+      "id": "allow-pods",
+      "prompt": "payments の ci-deployer が payments 内で pods を list できることを確認します。",
+      "hint": "kubectl auth can-i list pods -n payments --as=system:serviceaccount:payments:ci-deployer",
+      "accept": ["^kubectl auth can-i list pods -n payments --as=system:serviceaccount:payments:ci-deployer$"],
+      "success": "許可されています。delivery-reader Role が payments 内の core pods に対する list を付与しています。"
+    },
+    {
+      "id": "deny-secrets",
+      "prompt": "payments の ci-deployer が payments 内で secrets を get できないことを確認します。",
+      "hint": "kubectl auth can-i get secrets -n payments --as=system:serviceaccount:payments:ci-deployer",
+      "accept": ["^kubectl auth can-i get secrets -n payments --as=system:serviceaccount:payments:ci-deployer$"],
+      "success": "拒否されています。delivery-reader から secrets の読み取りは除外されています。"
+    },
+    {
+      "id": "deny-ns-delete",
+      "prompt": "ci-deployer がクラスタ全体で namespaces を delete できないことを確認します。",
+      "hint": "kubectl auth can-i delete namespaces --as=system:serviceaccount:payments:ci-deployer",
+      "accept": ["^kubectl auth can-i delete namespaces --as=system:serviceaccount:payments:ci-deployer$"],
+      "success": "拒否されています。広範な ClusterRoleBinding の削除により Namespace 削除リスクが解消されました。"
+    },
+    {
+      "id": "list-bindings",
+      "prompt": "payments Namespace の RoleBinding を一覧表示してバインド済み Role を確認します。",
+      "hint": "kubectl get rolebindings -n payments",
+      "accept": ["^kubectl get rolebindings -n payments$"],
+      "success": "確認完了です。payments-ci-reader が payments 内で Role/delivery-reader をバインドしています。"
+    }
+  ]
+}
+```
+
+:::predict 開発者が `dev` Namespace で `pods` の `get` と `list` を許可する `Role` を作成し、`dev` の ServiceAccount `reporter` に `RoleBinding` でバインドしました。ところが `kubectl auth can-i get pods -n dev --as=reporter` は `no` を返します。なぜでしょうか。
+`--as` フラグに ServiceAccount プレフィックスが抜けているためです。RBAC では `--as=reporter` ではなく `--as=system:serviceaccount:dev:reporter` を指定します。プレフィックスがない場合、API サーバーは該当 Binding を持たない人間ユーザー `reporter` を評価します。
+:::
+
+## 命令的コマンドによる迅速な作成とクリーンアップ
+
+障害対応や試験時間中は、命令的コマンドを使うと `apiVersion` や `roleRef` のタイプミスなく RBAC マニフェストを作成できます。`resourceNames` や `pods/log` のようなサブリソースを追加する場合は、`--dry-run=client -o yaml` で出力した YAML を確認してください。
+
+```bash
+kubectl create serviceaccount ci-deployer -n payments
+kubectl create role delivery-reader -n payments \
+  --verb=get,list,watch \
+  --resource=pods,pods/log,services,deployments.apps
+kubectl create rolebinding payments-ci-reader -n payments \
+  --role=delivery-reader \
+  --serviceaccount=payments:ci-deployer
+kubectl get clusterrolebindings -o wide
+```
+
+`--resource` の `deployments.apps` 表記は API グループを直接指定するため、誤ったグループが既定値になるのを防ぎます。Binding 変更後は `kubectl auth can-i --list -n payments --as=system:serviceaccount:payments:ci-deployer` を実行して有効な全ルールを確認し、削除した Binding 名とあわせて変更チケットへ記録してください。
+
+:::exam-lens スコープ、API グループ、検証を正確に押さえる
+試験課題では、ServiceAccount の作成、Role または ClusterRole の定義、Binding の作成、および権限確認がよく組み合わされます。Namespace スコープの Role か ClusterRole かを確認し、`pods/log` がサブリソースであることや `roleRef` が変更不可であることを覚えておき、必ず許可された操作と隣接する拒否操作の両方を `kubectl auth can-i` で検証してください。
+:::

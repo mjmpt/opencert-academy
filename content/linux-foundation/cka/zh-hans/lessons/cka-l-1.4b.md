@@ -1,90 +1,136 @@
 ---
 id: cka-l-1.4b
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-1.4]
 lang: zh-hans
-title: "使用 Kustomize overlay 管理环境差异"
-summary: "使用 Kustomize base 和 overlay 渲染各环境的清单，无需 Helm chart。"
+title: "用 Kustomize overlay 管理环境差异"
+summary: "不使用 Helm Chart，通过 Kustomize 的 base 与 overlay 渲染环境专属清单。"
+origin: ai-draft
+sources:
+  - url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+    title: "Declarative Management of Kubernetes Objects Using Kustomize (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["Declarative Management of Kubernetes Objects Using Kustomize"]
+  - url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
+    title: "kubectl diff (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["kubectl diff", "kustomize"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 变更工单: 消除三套环境间的 YAML 复制漂移
+某应用团队为 `dev`、`staging` 和 `production` 分别维护独立的原始 Kubernetes YAML 目录。每次在 `staging` 修改容器端口、存活探针或安全上下文时，都要手动同步到另外两个目录。上季度已发生两次生产环境遗漏探针路径更新。请将公共清单整合到单个 Kustomize `base/` 目录，仅在小型 overlay 中保留环境差异(命名空间、副本数、镜像标签与资源限制)。
+:::
 
-三个环境需要使用相同的 deployment，但副本数、镜像和资源限制各不相同。复制 YAML 目录会在几周内产生配置偏差。管理员保留一个 base，为每个环境建立精简 overlay，再用 overlay patch 调整副本数、镜像和命名空间。Kustomize 是纯 YAML 工具，已集成在 kubectl 中。对于不以 Helm chart 作为打包标准的集群，课程会用它管理这些环境差异。
+## Base 保存与环境无关的公共定义
 
-## 需要了解的内容
+Kustomize 直接内置于 `kubectl` 中(通过 `-k` 与 `kubectl kustomize`)，因此在 CKA 考试环境或精简跳板机上无需安装额外二进制。与在 YAML 中插入 `{{ .Values.replicas }}` 占位符的模板工具不同，Kustomize 处理的是**合法的纯 Kubernetes 清单**。每个 base 文件都可以独立校验、阅读和应用。
 
-### Base 保存共享定义
+标准目录结构将公共资源与环境专属覆盖分离开:
 
-Base 是包含 kustomization.yaml 的目录，其中列出 Deployment、Service 和 ConfigMap 等资源清单。Base 应与环境无关，不写 production 副本数或 staging 主机名。`kubectl apply -k directory` 会将 base 和 overlay 渲染为最终对象。Kustomize 已包含在 kubectl 中，考试环境无需额外安装二进制文件。Base 像代码一样进行版本管理，在 pull request 中审查，并供所有 overlay 重用。不同环境引用同一组文件，而非各自维护可能悄悄分叉的副本，配置偏差因此减少。
-
-一个 base，多种 overlay。复制会产生偏差，引用共享文件则不会。
-
-### Overlay 只修改差异
-
-Overlay 目录会引用 ../base，并添加 patch，例如设置不同环境的副本数、镜像标签、资源请求、命名空间和 ConfigMap 值。Strategic merge patch 和 JSON6902 patch 可以调整字段，无需重写整个对象。每个 overlay 还可添加名称前缀和通用标签，但名称前缀可能使硬编码对象名的脚本失效。Staging overlay 可修改三个字段，production overlay 则使用不同值。由于只包含差异，审查 diff 更简单。应用前运行 `kubectl kustomize overlay` 可查看渲染结果，延续 Helm 中先渲染、再安装的做法。
-
-应用前先渲染 overlay。小型 patch diff 容易审查，完整副本则不容易。
-
-### Patch 根据 kind 和名称定位对象
-
-Patch 条目会选择 kind 和名称，再提供要合并的内容。较新的 Kustomize 版本也可以按标签 selector 选择目标。Image transformer 可以统一改写镜像仓库和标签，适用于 staging 使用 pull-through registry 的情况。Replicas transformer 可清晰调整副本数。场景中的管理员只需在 overlay 的一个配置段中，把 API Deployment 镜像改为 staging registry mirror，而不必编辑 base YAML。渲染阶段如果 patch 目标不匹配就会明确报错，比悄悄应用到错误对象更好。
-
-在渲染时发现 patch 错误，好过运行时才发现改错对象。
-
-### Kustomize 和 Helm 以不同方式打包
-
-Helm 使用 values 为模板化 chart 设置参数，并在集群中保存 release 历史。Kustomize 则在纯清单上叠加 YAML patch，不使用模板语言，也不记录 release 历史。复杂 chart 生态和回滚历史适合 Helm，纯清单工作流和 GitOps patching 则适合 Kustomize。CKA 课程同时列出两者，因为生产集群中经常都会使用。要能判断何时选哪个：自有清单的环境差异使用 overlay；需要升级历史的第三方组件使用 chart。
-
-按资源归属选择：打包组件用 chart，自有清单用 overlay。
-
-验证时要用第二条命令读取集群当前状态，而不是只记得刚刚执行了什么 apply。部署三个环境 overlay 后，用 kubectl get 和 kubectl describe 检查对象，再查看任务要求的字段，例如 image、replicas、ready 数量、endpoint、binding 或 condition。要观察 rollout 和 readiness 是否收敛，不要把 API 接受请求当作集群已完成变更。控制器会异步协调，考试环境也会等待资源达到就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC、或选择错 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见的状态才是有效证据，修复后的实际行为才是评分依据。
-
-把三个环境 overlay 部署视为收敛过程，而不是单条命令。API server 接受清单只是开始。控制器、kubelet 和云集成组件都要完成协调，期望状态才会成为可观察行为。按对象类型构建第二来源验证：Deployment 查看 ReplicaSet 数量和 rollout 状态；Service 检查 DNS 响应和 EndpointSlice，不要只看 Service YAML；存储声明检查 Bound 状态，并确认 Pod 能成功挂载；Node 检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果来源之间的结果不一致，应以控制器可见的运行时状态为准，并在产生错误状态的配置源处修复。把命令输出和时间写入工单，让同事不依赖你的口头说明也能复现检查，再宣布完成。这样可以避免误把偶然成功的 apply 当作可靠操作。在限时考试中，先做最快的只读验证，再观察较慢的收敛过程。即使时间不够，也能先保存已取得的证据。
-
-## 实际操作
-
-渲染 base、staging 和 production overlay，并安全应用 staging 结果。
-
-1. 创建包含 Deployment、Service、ConfigMap 和 kustomization.yaml 的 base 目录。
-2. 创建 staging 和 production overlay，分别 patch 副本数、镜像和资源配置。
-3. 使用 kubectl kustomize 渲染每个 overlay，并比较输出。
-4. 将 staging overlay 应用到 staging 命名空间，并验证 rollout。
-5. 确认 production overlay 只在指定字段上与 staging 不同。
-
-```bash
-kubectl kustomize overlays/staging/
-kubectl apply -k overlays/staging/
-kubectl rollout status deployment/api -n staging
-kubectl diff -k overlays/production/
+```text
+app/
+├── base/
+│   ├── kustomization.yaml
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── configmap.yaml
+└── overlays/
+    ├── staging/
+    │   ├── kustomization.yaml
+    │   └── patch-replicas.yaml
+    └── production/
+        ├── kustomization.yaml
+        └── patch-replicas.yaml
 ```
 
-渲染结果会显示 API server 收到的确切对象。Staging overlay 在不修改通用 base 的情况下，调整副本数、镜像仓库镜像源和资源限制。kubectl diff 会把 production 变更与实时状态比较，避免意外替换。还要观察 rollout status，因为 apply 成功不代表 Pod 已经收敛。
+`base/kustomization.yaml` 在 `resources:` 下声明公共清单。保持 base 严格环境中立，不要在 base 中硬编码生产副本数、预发域名或客户专属密钥。修改应用行为的 Pull Request 只需改一次 `base/`，所有 overlay 会自动继承变更。
 
-| 层级 | 内容 | 环境差异 |
+## Overlay 叠加命名空间、转换器与补丁
+
+overlay 目录包含自己的 `kustomization.yaml`，通过 `resources:` 引用 `../../base`，并仅声明该环境的差异项。无需编写完整补丁文件，以下内置转换器即可覆盖大多数日常调整:
+
+- `namespace`: 将从 base 渲染出的所有命名空间级对象放入目标命名空间(例如 `staging` 或 `production`)。
+- `namePrefix` 与 `nameSuffix`: 为资源名称添加前缀或后缀，适合在同一命名空间部署两套实例。
+- `labels`(旧称 `commonLabels`): 为资源统一添加环境标签。注意修改现有 Deployment 的选择器标签会触发不可变字段报错。
+- `images`: 集中替换容器镜像仓库地址、标签或摘要，无需直接编辑 Deployment YAML。
+- `replicas`: 覆盖指定 Deployment 或 StatefulSet 的 `spec.replicas`。
+
+需要精细修改资源请求、环境变量或探针参数时，使用 `patches:` 列表。Kustomize 同时支持 **strategic merge patch**(匹配目标 `apiVersion`、`kind`、`metadata.name` 的局部 YAML)与 **JSON 6902 patch**(基于 JSON Pointer 路径的显式 `op: replace`、`add`、`remove` 操作)。
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: staging
+resources:
+  - ../../base
+images:
+  - name: registry.example.com/payments/api
+    newTag: v2.4.1-rc2
+replicas:
+  - name: payments-api
+    count: 2
+patches:
+  - path: patch-resources.yaml
+```
+
+保持 `patch-resources.yaml` 精简，使评审者一眼就能看清与 base 的差异。差异越小，评审越快，也越容易在进入生产前发现误改。
+
+## Generator 生成带内容哈希的 ConfigMap 与 Secret
+
+普通 `ConfigMap` 的一个常见运维问题是，原地修改数据后，挂载该 ConfigMap 的 Pod 不会自动重启。Kustomize 通过 `configMapGenerator` 和 `secretGenerator` 解决这一问题。
+
+用 `configMapGenerator` 定义 ConfigMap 时，Kustomize 会根据内容计算短哈希并追加到资源名后(例如 `app-config-8k2m9f4t7b`)，同时自动更新 Deployment 和 Pod 中的引用。Git 中的值变化后，下次 `kubectl apply -k` 会创建新哈希命名的 ConfigMap 并更新 Deployment 的 Pod 模板，自动触发滚动更新。
+
+:::warning 注意 namePrefix 对硬编码 DNS 或脚本的影响
+启用 `namePrefix: staging-` 会将 Service 名从 `payments-api` 改为 `staging-payments-api`。Kustomize 会更新它能识别的清单内部引用，但外部 Ingress 注解、应用配置字符串和监控查询中写死的 `payments-api` 不会自动改写。在现有工作负载启用前缀前请仔细核查渲染输出。
+:::
+
+## 应用前先渲染并对比差异
+
+Kustomize 同样需要遵循“先渲染审查”的规范。在未查看渲染结果和线上差异前，不要直接对生产 overlay 执行 `kubectl apply -k`:
+
+```bash
+kubectl kustomize overlays/staging/ | head -60
+kubectl diff -k overlays/staging/
+kubectl apply -k overlays/staging/
+kubectl rollout status deployment/payments-api -n staging
+```
+
+`kubectl kustomize` 在本地输出完整清单而不访问 API 服务器；`kubectl diff -k` 向目标集群发起服务端 dry-run 并展示逐行 unified diff。若补丁引用了 base 中不存在的 Deployment 名称，Kustomize 会在渲染阶段直接报错，避免静默创建不完整对象。
+
+| 对比维度 | Helm | Kustomize |
 |---|---|---|
-| Base | 共享清单 | 不包含环境专属配置 |
-| Overlay | Patch 和命名空间 | 副本数、镜像、资源 |
-| 渲染结果 | 最终 YAML | apply 实际创建的对象 |
+| 编写模型 | Go 模板 + `values.yaml` | 纯 YAML base + overlay 补丁 |
+| 是否内置于 `kubectl` | 否(需独立 `helm` CLI) | 是(`kubectl apply -k`、`kubectl kustomize`) |
+| 集群内发布历史 | 有(支撑 `helm rollback` 的 Secret) | 无(回滚依赖 Git/CI 历史) |
+| 主要优势 | 打包复杂第三方应用与 Operator | 定制自有清单与 GitOps 多环境管理 |
 
-## 常见错误
+:::predict 你修改了由 `configMapGenerator` 管理的 ConfigMap 中的一个键，并运行 `kubectl apply -k overlays/staging/`。为何 `deployment.yaml` 未修改却立刻触发了滚动更新？
+Kustomize 对更新后的 ConfigMap 内容重新计算哈希并生成了新名称，同时重写了 Deployment Pod 模板里的引用。Pod 模板变化后，Deployment 控制器自动启动滚动更新。
+:::
 
-- **每个环境复制一份目录。** 配置立即开始分叉。引用同一个 base。
-- **在 base 中写入环境专属值。** 所有 overlay 都会继承错误值。Base 应保持通用。
-- **不审查渲染结果。** Patch 错误可能把字段改错后仍成功应用。先输出渲染的 YAML。
-- **名称前缀使脚本意外失效。** 生成的对象名会破坏硬编码引用。除非调用方有预期，否则不加前缀。
-- **Helm 和 Kustomize 同时修改同一对象。** 两种管理方式会争抢字段。每个对象只由一个工具管理。
+## 有意识地选择 Helm 或 Kustomize
 
-## 考试重点
+生产平台通常会同时使用两者，因此它们归属同一 CKA 考核目标。安装提供参数化 Chart 且需要集群内版本记录和 `helm rollback` 的第三方组件(如 Ingress 控制器、监控组件、Operator)时，优先选择 **Helm**。管理自有应用清单跨环境差异且不想引入模板语言时，选择 **Kustomize**。
 
-- 使用 kustomization.yaml 构建 base 和 overlay。
-- 按环境 patch 镜像、副本数和资源。
-- 应用 overlay 前先渲染并比较差异。
-- 区分 Kustomize overlay 和 Helm release。
+避免对同一个线上对象混用手动 `kubectl edit`、Helm 升级和 Kustomize 应用。为每个对象确定唯一真实来源，防止控制器与流水线互相覆盖字段。
 
-## 小结
+## 常见 overlay 与补丁错误排查
 
-- 部署三个环境 overlay 前，先读取当前集群状态，再做变更。
-- **Base 保存共享定义：** Base 是列出资源清单的 kustomization 目录。
-- **Overlay 只修改差异：** Overlay 引用 ../base，并增加环境所需 patch。
-- **Patch 根据 kind 和名称定位对象：** Patch 条目会选择 kind 和名称，再提供合并内容。
-- **Kustomize 和 Helm 以不同方式打包：** Helm 将模板化 chart、values 和 release 历史结合起来管理。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不要只凭 apply 成功判断完成。
+`kubectl kustomize` 渲染失败时会直接拒绝有歧义或缺失的目标，请逐行阅读报错:
+
+- **No resource matches patch target**: 检查 strategic merge patch 的 `apiVersion`、`kind`、`metadata.name` 是否与 base 对象完全一致(包括父级 kustomization 附加的 `namePrefix`)。
+- **应用时提示 selector 不可变**: 使用 `commonLabels` 或改动选择器标签会修改现有 Deployment 的 `spec.selector.matchLabels`，被 Kubernetes 拒绝。仅追加元数据标签时使用 `labels` 配合 `includeSelectors: false`。
+- **找不到 base 路径**: `resources:` 中的路径相对于当前 `kustomization.yaml` 所在目录。确认 `../../base` 指向含有合法 `kustomization.yaml` 的目录。
+- **修改源文件后 ConfigMap 未触发重启**: 若 ConfigMap 放在普通 `resources:` 而非 `configMapGenerator` 中，改动不会重启 Pod。需要内容哈希滚动更新时请迁移到 `configMapGenerator`。
+
+在 CI 中校验 overlay 时，可将 `kubectl kustomize <overlay>` 的输出通过管道传给 `kubectl apply --dry-run=server -f -`，或直接对目标集群执行 `kubectl diff -k <overlay>`，在 PR 评审阶段提前拦截模式错误。
+
+:::exam-lens 熟悉 -k 参数与 kustomization.yaml 字段
+考试时记住 `kubectl apply -k <dir>`、`kubectl delete -k <dir>`、`kubectl diff -k <dir>` 和 `kubectl kustomize <dir>`。能够手写包含 `resources`、`namespace`、`images`、`replicas`、`patches` 或 `configMapGenerator` 的小型 `kustomization.yaml`，应用前先渲染查看，最后确认 Pod 就绪状态与命名空间位置。
+:::

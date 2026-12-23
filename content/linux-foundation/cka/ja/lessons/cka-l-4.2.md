@@ -1,9 +1,29 @@
 ---
 id: cka-l-4.2
 exam: cka
+exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
+objective_ids: [cka-4.2]
 lang: ja
 title: "Volume type、access mode、reclaim policy"
 summary: "access mode、reclaim policy、data安全性への影響を考慮してvolume typeを正しく設定します。"
+origin: ai-draft
+sources:
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    title: "Persistent Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["ReadWriteOncePod", "single node"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/
+    title: "Storage Classes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["StorageClass provides a way for administrators to describe the classes of storage they offer"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/storage/volumes/
+    title: "Volumes (Kubernetes)"
+    checked: 2026-12-23
+    expect: ["ephemeral volumes", "secret"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/
+    title: "Change the Reclaim Policy of a PersistentVolume (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kubectl patch pv", "Released phase"]
 ---
 
 :::brief メンテナンスで3種類のストレージを扱う
