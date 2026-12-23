@@ -6,87 +6,60 @@ title: "Deploymentのrollbackとrollout履歴の確認"
 summary: "kubectl rollout undoで失敗したrolloutを戻し、履歴を確認してrolloutを安全にpauseします。"
 ---
 
-## シナリオ
+:::brief リリース障害、準備完了でもチェックアウトが失敗する
+`stage` の `checkout` Deployment は、リビジョン 12 への更新後に 3 レプリカが Available になりました。しかし、テスト用の注文を送るとアプリケーションエラーが返ります。リリース担当者は、正常動作を確認したリビジョン 11 のテンプレートを復元する判断を承認しました。障害時の証拠を保存し、パイプラインによる問題の再発を防ぎ、同じテスト注文が復旧後に成功することを確認します。
+:::
 
-canary imageはreadiness checkに通りましたが、実際のtrafficでは誤った応答を返します。release managerにはbuildし直す時間はなく、数分以内に前versionへ戻す必要があります。kubectl rollout historyでrevision 3が不良release、revision 2が正常と分かります。undoは同じrolling機構でrevision 2へ戻します。rollbackに慣れていれば、障害時も落ち着いて復旧できます。
+## 復元先を決める前に変更内容を特定する
 
-## 押さえておく知識
+最初に kubeconfig の現在のコンテキストを表示し、チケットで指定された Namespace の Deployment を読み取ります。現在のテンプレートの設定、イメージ、リリースの注釈を記録します。実際に使用中のイメージが分からなければ、Deployment が管理する ReplicaSet を確認します。障害の発生時刻をロールアウトやパイプラインの実行履歴と照合してください。ロールアウトの成功はコントローラーの完了条件を満たした証拠です。アプリケーションのすべてのリクエストが成功することまでは確認できません。
 
-### 履歴に各rollout revisionが残る
+`kubectl rollout history` で対象 Deployment の利用可能なリビジョンを確認します。次に `--revision` を指定して候補を調べます。出力には保存された Pod テンプレートの内容が表示されます。変更理由が表示されない場合も、イメージ名、環境変数、ボリュームの参照を照合できます。変更理由は注釈に由来するので、リリース手順で記録していない情報は表示されません。候補のテンプレートで同じ機能試験が成功したかをチケットやリポジトリで確認します。
 
-templateを変更するたびに、ReplicaSetの状態を記録したrevisionが作られます。kubectl rollout historyは、annotationやset commandで変更理由が記録されていれば併せて表示します。revision番号は増加し、rollback自体も古いtemplateを指す新しいrevisionを作ります。controllerは既定でrevisionHistoryLimitの範囲、通常10個のReplicaSetを保持し、etcdやobjectの増加を抑えます。履歴はreleaseと稼働中templateをつなぐ監査記録です。変更理由をannotationに残すと、数か月後のincidentでも履歴を読みやすくできます。
+Kubernetes は古い ReplicaSet にリビジョンの情報を保持します。残す古い ReplicaSet の数を `revisionHistoryLimit` が指定し、既定値は 10 です。整理は Deployment が完了してから実行されます。連続してロールアウトに失敗した場合は、一時的に上限より多く残ることがあります。0 を指定すると、整理が完了した後は古い履歴を使えません。必要な履歴がなければ、ソース管理上の承認済みマニフェストを用意し、参照先のイメージと設定が利用可能か確認します。番号が小さいという理由だけで復元先を選ぶと、別の障害を再発させるおそれがあります。
 
-履歴はreleaseの監査証跡です。変更理由は覚えているうちに記録します。
+| 証拠 | 確認できること | 次に調べること |
+|---|---|---|
+| `kubectl rollout history` | 対象の利用可能なリビジョン | 選んだリビジョンのテンプレート |
+| `kubectl rollout status` | 監視中のロールアウトの進行状況 | アプリケーションへのテストリクエスト |
+| `kubectl get replicasets` | テンプレート別のレプリカ数と準備状態 | イメージと使用中のエンドポイント |
+| パイプラインのログとマニフェストのリポジトリ | デリバリーツールが適用する望ましい状態 | 復旧後の設定を適用元にも反映 |
 
-### Undoで正常なtemplateを再適用する
+## 指定した Pod テンプレートを復元する
 
-kubectl rollout undo deployment/nameは直前のrevisionに戻します。直前のrevisionも正常とは限らない場合は--to-revision=Nを使います。undoは古いtemplateへ向かう通常のrolling updateを実行し、strategyとreadiness gateを守ります。podが瞬時に入れ替わるわけではなく、readinessを待って収束します。事例ではcontainer自体は正常でもbusiness probeが失敗したため、revision 3からrevision 2へ戻します。rollout statusを見て旧podが戻りendpointが安定することを確認します。undoはimageだけでなくresource、probeを含むtemplate全体を復元するため、imageを手作業で戻すより安全です。
-
-undoはimageだけでなくtemplate全体を復元します。手動でimageを編集するより優先します。
-
-### Pauseで進行中のrolloutを止める
-
-kubectl rollout pauseはcontrollerの進行を途中で止めます。半分だけ更新したfleetを調査したり、完了前にprobe failureを調べたりするときに使います。resumeすると目標templateに向かって処理を再開します。pauseはrollbackではなく、一時停止です。undoと併用すると、混在状態のfleetを安定させながら判断できます。Deployment status conditionにはpause中のProgressing状態が示されます。試験taskではpauseしてReplicaSetを調べ、resumeまたはundoする場合があります。command暗記ではなくcontroller状態の理解が問われます。
-
-pauseは止め、undoは戻します。混同するとincident対応に時間を使います。
-
-### 失敗rolloutはconditionで停止する
-
-Progress deadline exceeded conditionはReplicaSetが収束できないrolloutを示します。image pull error、probe failure、podを配置できない状態などが原因です。pipeline内のkubectl rollout statusはtimeoutまで待機し、停止を報告します。describeに理由が表示され、pod eventから原因を調べられます。probeやimageを修正すれば同じrolloutを続けられます。undoすればその変更を破棄できます。事例ではreadiness probe timeoutでrolloutが止まりました。applicationの変更そのものが誤っていたためundoします。conditionを読むと、修正して前進するかrollbackするか判断できます。
-
-deadline conditionは進捗停止を示します。理由はpod eventで調べます。
-
-検証では、操作した記憶に頼らず、別のcommandでclusterの状態を読み取ります。不良canaryのrollbackではkubectl getとkubectl describeを使い、採点対象のimage、replica数、ready数、endpoint、権限付与、conditionを確認します。controllerは非同期に状態を調整するため、APIが要求を受け付けた時点で完了とせず、rolloutとreadinessが落ち着くまで待ちます。周辺objectも確認します。selectorの誤ったService、誤ったPVにboundされたPVC、意図しないpodを選択するNetworkPolicyは、applyに成功しても機能しません。試験ではcontrollerから見える状態が採点の証拠であり、修正後の挙動が確認対象です。timestamp付きのkubectl出力をticketに記録します。
-
-不良canaryのrollbackは、単一commandではなくclusterが望ましい状態に収束するまでの作業です。API serverがmanifestを受け付けても完了ではありません。controller、kubelet、cloud integrationが各自の処理を終えて、望ましい状態が実際の挙動に表れる必要があります。objectに応じて複数の確認方法を使います。DeploymentはReplicaSet数とrollout statusで確認します。ServiceはYAMLだけでなくDNS応答とEndpointSliceを確認します。storage claimはBound statusと、その後のpod mount成功を確認します。NodeはconditionがReadyに戻り、kubelet logに元の障害がないことを確認します。確認結果が食い違う場合は設定の意図ではなくcontrollerが示す実行時状態を基準とし、誤った情報を供給している設定元を直します。timestamp付きの出力を残し、同僚が説明なしで確認手順を再現できてから完了とします。そうすれば偶然成功した操作を根拠ある運用にできます。時間制限のある試験でも、前のtaskが収束していないまま次へ進む失点を防げます。まず短時間でできる読み取り専用確認を実施し、時間が許せば収束を続けて監視します。
-
-## 実践手順
-
-問題のあるreleaseをrollbackし、前templateでtrafficを処理できることを確認します。
-
-1. 品質管理対象のreleaseではchange cause annotationを記録します。
-2. application応答が壊れるimageをdeployします。
-3. rollout historyを読み、最後の正常revisionを特定します。
-4. そのrevisionへundoし、rollout statusで収束を監視します。
-5. endpointが正しい応答を返し、履歴にrollback revisionが記録されたことを確認します。
+Kubernetes の[ロールバック例](https://v1-37.docs.kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)では `--to-revision` で復元先を指定します。ここでは `stage` にある `checkout` に合わせて、対象名とリビジョン番号を変更しています。許可された検証環境で、把握している対象と復元先に置き換えてください。履歴の参照は読み取りです。`--dry-run` を付けない `undo` は Deployment を変更し、Pod の入れ替えを招くことがあります。
 
 ```bash
-kubectl rollout history deployment/api
-kubectl rollout history deployment/api --revision=2
-kubectl rollout undo deployment/api --to-revision=2
-kubectl rollout status deployment/api
-kubectl get rs -n production
+kubectl config current-context
+kubectl -n stage rollout history deployment/checkout
+kubectl -n stage rollout history deployment/checkout --revision=11
+kubectl -n stage rollout undo deployment/checkout --to-revision=11 --dry-run=server
+kubectl -n stage rollout undo deployment/checkout --to-revision=11
+kubectl -n stage rollout status deployment/checkout --timeout=2m
 ```
 
-rollback commandを実行する前に履歴でrevision 2が正常templateと確認します。revision 3が不良なので、単に直前のrevisionではなく対象を明示します。rollout statusでreadiness gateを通じた収束を見守ります。ReplicaSet一覧で旧templateのpodが必要数まで戻ったことを確認し、serviceの復旧を確かめます。
+サーバー側のドライランは要求の妥当性を確認しますが、変更を保存しません。Pod の起動、イメージ取得、マイグレーションの互換性、readiness は検証できません。実行前に復元先の内容を確認します。デプロイツールが問題のある版を継続的に適用する場合は、運用担当者と手順を調整するか、ツール経由で修正を適用します。手動で復旧しても、次の同期で以前の設定に戻されることがあるためです。
 
-| command | 効果 | 使用場面 |
-|---|---|---|
-| rollout history | revisionと変更理由を表示 | rollback判断の前 |
-| rollout undo | 前templateへ戻す | productionでrelease不良 |
-| rollout undo --to-revision | 指定revisionへ戻す | 直前revisionも不良 |
-| rollout pause/resume | rolloutを停止または再開 | fleetの混在状態を調査 |
+`undo` は古い Pod テンプレートを使って新たなロールアウトを開始します。Deployment のすべての設定や、ほかのオブジェクトが元に戻るわけではありません。ロールバック前に 5 レプリカへ増やしていた場合、元の 3 レプリカを前提とせず、復旧計画と照合します。以前のテンプレートが同じ名前の ConfigMap を参照する場合、新しい Pod は現在の ConfigMap を使用します。データベースのスキーマ変更も別の作業です。古いアプリケーションにリクエストを流す前に互換性を確認し、必要なら承認済みのデータ復旧手順を実施します。
 
-## よくある落とし穴
+:::predict リビジョン 11 は `checkout-settings` を参照していました。リビジョン 12 の変更では名前を保ったまま ConfigMap の値を変えました。`undo` で以前の値も戻りますか。
+戻りません。復元するテンプレートに含まれるのは参照です。ConfigMap は別の API オブジェクトです。値を戻すには承認済みの設定を別途復元します。
+:::
 
-- **imageを手で戻す。** template全体が記録状態からずれます。undoを使います。
-- **履歴を読まずundoする。** 直前versionも不良かもしれません。正常revisionを先に確認します。
-- **podが即座に入れ替わると思う。** rollbackもprobeを通じて収束します。statusを監視します。
-- **change cause annotationを省く。** 後から履歴を解読することになります。release時に記録します。
-- **障害時にpauseだけする。** 不良templateのpodはtrafficを処理し続けます。変更が誤りなら戻します。
+## 一時停止は複数の変更をまとめて準備するときに使う
 
-## 試験のポイント
+Deployment を一時停止すると、複数の Pod テンプレート変更を準備してからロールアウトを開始できます。一時停止中にテンプレートを編集しても、再開まで新しいロールアウトは始まりません。GitOps コントローラーやパイプラインからの書き込みは別に調整します。この操作自体でトラフィックを停止したり、クライアントに影響している変更を取り消したりはできません。
 
-- rollout historyとchange causeを確認する。
-- Deploymentを直前または指定revisionへundoする。
-- 調査のためrolloutをpause、resumeする。
-- conditionとeventから停止rolloutの原因を調べる。
+一時停止中の Deployment は再開するまでロールバックできません。再開時には保留中の変更が適用される可能性があるため、一時停止中のテンプレート編集を先に調べます。リリース担当者と復旧対象と操作順を決めてください。障害時は、一時停止を現在の ReplicaSet やエンドポイントの確認の代わりにしません。`ProgressDeadlineExceeded` を記録した場合は、その原因を調査します。Kubernetes は進行期限を超えた状態を報告しますが、それだけでロールバックは開始しません。
 
-## まとめ
+## コントローラーの完了とアプリケーションの復旧を個別に確認する
 
-- 不良canaryをrollbackする前に、現在のcluster状態を読み取ります。
-- **履歴に各rollout revisionが残る。** templateを変更するたびにReplicaSet snapshotを記録するrevisionが作られます。
-- **Undoで正常なtemplateを再適用する。** kubectl rollout undo deployment/nameは前revisionへ戻します。
-- **Pauseで進行中のrolloutを止める。** kubectl rollout pauseはcontrollerの進行を一時停止し、途中の状態を調査できます。
-- **失敗rolloutはconditionで停止する。** Progress deadline exceededはimage pull error、probe failure、配置不能などによる収束停止を示します。
-- applyの成功だけではなく、describe出力やready数でcontrollerから見える状態を証明します。
+`undo` の後、同じコンテキストと Namespace で Deployment を監視します。望ましいレプリカ数、更新済み数、Available 数をチケットと比較します。リビジョン番号の一致だけで判断せず、実際のテンプレートのイメージを調べます。リビジョン 11 のテンプレートを復元した更新が、履歴上は新しい番号で記録されることがあります。可変タグを使う場合は、稼働中の Pod のイメージダイジェストも確認すると、どのイメージが実行されているかをより確実に判断できます。
+
+監視がタイムアウトしたら、Deployment の条件を確認し、復元された Pod が起動して Ready になれるかを調べます。承認済みの古いイメージがレジストリから削除されていた場合、元のリリースに記録されたダイジェストから不足するアーティファクトを特定できます。probe の条件を変えても、取得できないイメージは起動しません。レジストリの手順でアーティファクトを復旧するか、互換性が確認されたリリースを選び直します。
+
+必要な Pod が Available になったら、障害時と同じテスト注文を送信します。顧客情報を転記せずに、テストの経路、結果、時刻を記録します。デプロイの適用元に復旧済みのテンプレートが反映され、パイプラインが障害のある版を再適用しないことを確認します。望ましい状態、デプロイ結果、アプリケーションの動作は別々の証拠で確認します。
+
+:::exam-lens 求められた結果に合わせてコマンドを選ぶ
+`history --revision` は保存された内容の確認、`undo --to-revision` はテンプレートの再適用、`status` は収束の監視です。対象 Namespace で復元後のテンプレートとレプリカの状態を調べます。ConfigMap の値やデータベースの状態の復元は別の操作です。
+:::

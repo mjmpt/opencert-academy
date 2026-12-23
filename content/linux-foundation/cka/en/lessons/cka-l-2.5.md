@@ -8,121 +8,110 @@ title: "Admission and scheduling limits: requests, limits, and quotas"
 summary: "Set resource requests and limits, apply LimitRanges and ResourceQuotas, and understand admission effects."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-    title: "Resource Management for Pods and Containers (Kubernetes)"
-    checked: 2026-12-13
-    expect: ["Requests and limits", "cpu limits are enforced by CPU throttling"]
-  - url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
-    title: "Resource Quotas (Kubernetes)"
-    checked: 2026-12-13
-    expect: ["Resource quotas are a tool for administrators", "aggregate resource consumption per namespace"]
-  - url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
-    title: "Node-pressure Eviction (Kubernetes)"
-    checked: 2026-12-13
-    expect: ["usage relative to requests"]
-  - url: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
-    title: "Pod Quality of Service Classes (Kubernetes)"
-    checked: 2026-12-13
-    expect: ["Guaranteed", "Burstable", "BestEffort"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+    title: "Resource management for Pods and containers (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["cpu throttling", "requests and limits"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/policy/limit-range/
+    title: "Limit Ranges (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["Default", "403 Forbidden"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/policy/resource-quotas/
+    title: "Resource Quotas (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["aggregate resource consumption per namespace", "403 FORBIDDEN"]
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+    title: "Pod Quality of Service Classes (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["BestEffort", "Burstable", "Guaranteed"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Capacity ticket: a new ReplicaSet cannot create all its Pods
+A team applies a Deployment for an image worker in `stage`. The Deployment exists, but the ReplicaSet cannot create its fourth Pod. An earlier incident in the same service involved Pods that were created successfully and stayed Pending. The operator must tell a quota rejection from a scheduling restriction and from a running container exceeding a resource limit.
+:::
 
-One noisy team consumes every node CPU and starves neighbours. The scheduler happily packs pods because requests are tiny guesses. The administrator sets honest requests and limits per workload, adds a LimitRange defaulting missing values, and caps the namespace with a ResourceQuota. Admission and scheduling resource fields are explicit CKA competency territory. The audit compares kubectl top output against declared requests and finds production pods using three times their request while staging pods use a tenth of theirs.
+## Locate the resource decision in the workload lifecycle
 
-## What you need to know
+The API server handles admission before persisting a Pod. A LimitRange can supply defaults for missing requests and limits and reject values outside its constraints. A ResourceQuota can reject an operation when it would exceed a namespace budget. After admission, the scheduler uses the Pod's requests, along with other constraints, to find an eligible node. The kubelet and runtime enforce relevant limits once containers run. These decisions leave different evidence.
 
-### Requests schedule, limits constrain
+| Stage | Example control | Evidence of failure |
+|---|---|---|
+| Admission | `LimitRange` minimum or maximum, `ResourceQuota` hard limit | API rejection or ReplicaSet `FailedCreate` events |
+| Scheduling | Pod requests versus node allocatable capacity and already assigned requests | An admitted Pod remains Pending with scheduling events |
+| Runtime | CPU and memory limits | CPU throttling or a container termination such as `OOMKilled` |
 
-CPU and memory requests are scheduling reservations: the scheduler places pods where allocatable capacity covers requests. Limits are ceilings enforced by the runtime: CPU limits throttle, memory limits can lead to reactive OOM kills. Requests should reflect normal usage; limits should reflect tolerable maximums. Undersized requests cause contention that limits cannot fix. The scenario audits workloads whose requests sum far below real usage, causing node overcommit and throttling storms. Honest numbers come from metrics history, not template copy-paste. Measurement starts with the metrics pipeline. When metrics-server is installed, kubectl top pod and kubectl top node show current usage per workload, and kubectl describe pod repeats the requests and limits the runtime actually received. Set the request near the level the container holds during normal load, with modest headroom for bursts, and set the limit at the level where throttling or a kill is preferable to letting the workload consume the node. CPU is expressed in cores or millicores, so 500m means half a core and 100m means one tenth of a core. Memory uses binary suffixes such as Mi and Gi, and case matters because m alone means millibytes. The scheduler compares the sum of pod requests on a node against node allocatable capacity, which already subtracts system reservations from raw capacity. When that sum exceeds allocatable, new pods stay Pending with FailedScheduling events even though the node looks idle. A container may use more than its request when spare capacity exists, a behaviour called bursting, but the scheduler never promises that spare capacity. Undersized requests therefore do not save resources. They only move the shortage from admission time to runtime contention, where the symptoms arrive as throttling, latency, and kills instead of a clean scheduling refusal.
+A request estimates capacity the container needs and lets the scheduler account for placement. CPU and memory requests use separate resource quantities. `250m` CPU means a quarter of one CPU. `256Mi` is a binary memory quantity. The runtime can throttle a container that tries to exceed its CPU limit, even if the node has spare CPU capacity. A process using excessive memory can instead be killed. A memory limit is not a reservation. The scheduler accounts for the requests, and a request that leaves no eligible capacity is a scheduling problem even if the namespace has spare quota.
 
-Requests reserve placement. Limits enforce ceilings. Both need measured values.
+## Budget for the old and new Pods during a rollout
 
-### LimitRange defaults missing values
-
-A LimitRange in a namespace supplies default requests and limits, and min or max bounds enforced at admission. Pods omitting resources inherit defaults instead of running unbounded guesses. Admission rejects pods violating min or max constraints. The administrator adds production defaults matching platform standards so new services start sane. LimitRange applies per container or pod level depending on type. Exam tasks create LimitRanges and verify pod specs after admission by describing created pods, because defaults materialise on objects rather than manifest files. The defaults only exist where a LimitRange object exists, because the admission plugin that applies them works namespace by namespace. A LimitRange can carry a Container entry with default, defaultRequest, min, and max fields, a Pod entry that bounds the whole pod, and a PersistentVolumeClaim entry for storage requests. The maxLimitRequestRatio field adds a ratio rule, rejecting a container whose limit exceeds its request by more than the configured factor. That ratio rule is the usual answer when a team sets honest requests and then removes the ceiling to fix throttling. Because defaults are applied by the API server at admission, the stored pod object shows the effective values even when the manifest omitted them. Read the pod back with kubectl get pod -o yaml and compare the resources block against the LimitRange shown by kubectl describe limitrange. Expect a mismatch between the manifest in Git and the live object whenever defaults fired. That mismatch is normal admission behaviour, not drift, but it confuses reviewers who diff files instead of reading cluster state. Teams that use GitOps pipelines should document the namespace defaults next to the manifests so reviewers know where the extra numbers came from.
-
-Defaults appear on admitted pods. Verify specs, not just manifests.
-
-### ResourceQuota caps namespace consumption
-
-ResourceQuota limits aggregate namespace resources: total CPU requests, memory, pod counts, PVC counts, and object counts. Admission rejects creations exceeding quota with clear errors. Quotas give teams predictable ceilings independent of node capacity. The scenario caps staging namespace pods and CPU so experiments cannot consume the production node pool. Quota status tracks used versus hard values. Combining LimitRange floors with ResourceQuota ceilings creates sane workload envelopes per namespace. Quota keys name exactly what is counted, such as requests.cpu, requests.memory, limits.cpu, limits.memory, count/pods, or requests.storage for persistent volume claims. When a quota exists for cpu or memory, every new pod in that namespace must carry requests or limits for that resource, and admission rejects pods that omit them. The rejection arrives as a 403 error stating that the pod exceeded quota and naming the constrained resource. That error is the enforcement working, not a cluster fault. Read the current position with kubectl describe quota, which shows Used against Hard for every tracked resource, before changing any limit. Quota never evicts or resizes pods that already run. It only refuses new creations, so a namespace can sit over its intended level until workloads restart or are deleted. Quotas are also independent of node capacity. Adding nodes does not raise a namespace quota, and a quota can be far below or far above what the nodes could supply. Scope selectors can narrow a quota to pods of one PriorityClass, which lets a platform team reserve a separate envelope for critical system workloads inside a shared namespace.
-
-Quotas bound namespaces. LimitRanges shape individual pods. Use both.
-
-### Quality of service derives from requests and limits
-
-Pods receive Guaranteed, Burstable or BestEffort QoS classes. For the container-level configuration in this example, Guaranteed requires every container to have matching requests and limits for both CPU and memory. BestEffort means no container has CPU or memory requests or limits. Other pods are Burstable.
-
-Under memory pressure, kubelet first considers pods using more than their requests. Within each group it considers lower priority first, then usage relative to requests. QoS can help estimate the outcome. The kubelet does not sort pods by QoS class. Compare memory use and requests for each candidate before you explain a particular eviction.
-
-Distinguish a container termination from a pod eviction. A container that exceeds its memory limit may be killed by the kernel. Whether it restarts depends on its restart policy. A kubelet eviction ends the pod. A controller may create a replacement if the workload still needs one. Check container termination reasons and pod status separately.
-
-QoS class helps explain eviction risk. Check request overage and Priority before predicting a victim.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the noisy neighbour saturation, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the noisy neighbour saturation as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Bound a namespace with requests, limits, LimitRange, and ResourceQuota.
-
-1. Audit current pod requests against actual usage from metrics.
-2. Set requests and limits on containers per measured usage.
-3. Apply a LimitRange with production defaults and bounds.
-4. Apply a ResourceQuota capping namespace CPU, memory, and pod count.
-5. Verify admission defaults on new pods and quota rejections on excess.
-
-The first document is a container fragment. Place it inside a container specification. Apply only the second document as a standalone LimitRange.
+The upstream [ResourceQuota documentation](https://v1-37.docs.kubernetes.io/docs/concepts/policy/resource-quotas/#requests-vs-limits) distinguishes request totals from limit totals. The [LimitRange guide](https://v1-37.docs.kubernetes.io/docs/concepts/policy/limit-range/) explains defaulting and validation. This example applies a namespace-wide request budget and provides default container requests and limits. It uses a sandbox namespace named `stage`. In a real shared namespace, inspect existing quota and discuss any new policy with the owners before applying it.
 
 ```yaml
-resources:
-  requests: {cpu: "250m", memory: "256Mi"}
-  limits: {cpu: "500m", memory: "512Mi"}
----
 apiVersion: v1
 kind: LimitRange
-metadata: {name: defaults, namespace: production}
+metadata:
+  name: worker-defaults
+  namespace: stage
 spec:
   limits:
-  - type: Container
-    default: {cpu: "500m", memory: "512Mi"}
-    defaultRequest: {cpu: "250m", memory: "256Mi"}
-    max: {cpu: "2", memory: "2Gi"}
+    - type: Container
+      defaultRequest:
+        cpu: "250m"
+        memory: "256Mi"
+      default:
+        cpu: "500m"
+        memory: "512Mi"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: worker-budget
+  namespace: stage
+spec:
+  hard:
+    requests.cpu: "1"
+    requests.memory: "1Gi"
+    pods: "4"
 ```
 
-Container resources separate reservation from ceiling in milliCPU and MiB units exam tasks expect fluently. LimitRange defaults materialise on pods omitting resources, while max bounds reject greedy specs at admission. The LimitRange pairs with a namespace ResourceQuota in the full workflow, bounding individual pods and aggregate consumption together.
+If there are no other workloads charged against the quota, four single-container Pods with the default requests use the full budget. Their requests sum to one CPU and 1,024 MiB. A fifth such Pod would exceed both request budgets and the object-count limit. In the actual namespace, check existing resource usage and sidecar requests before doing this calculation. A budget expressed as `requests.cpu` is separate from a budget expressed as `limits.cpu`. This manifest does not declare a namespace total for limits, although the LimitRange supplies individual container defaults.
 
-| Mechanism | Scope | Enforced by |
-|---|---|---|
-| requests | Per container scheduling | Scheduler placement |
-| limits | Per container ceiling | Runtime throttling or kill |
-| LimitRange | Namespace defaults and bounds | Admission controller |
-| ResourceQuota | Namespace aggregates | Admission controller |
+During a rolling update, the old and new ReplicaSets can temporarily have live Pods at the same time. If three old Pods are already present and a rollout creates one more, there is room in this empty-namespace example. If four old Pods occupy the quota and the controller attempts a surge without reducing availability, the extra Pod can be rejected. Check both the rollout settings and quota usage. Do not promise that setting `maxSurge: 1` can overcome admission or add node capacity. Choose an approved quota change or rollout strategy that preserves the service's availability requirement.
 
-## Common pitfalls
+## Compare the admitted Pod with its template
 
-- **Copy-paste resource guesses.** Overcommit and kills follow. Measure usage first.
-- **Limits without requests.** Scheduling ignores reality. Set both deliberately.
-- **Tiny requests to fit nodes.** Scheduler packs lies. Honest requests place truthfully.
-- **Treating QoS as a fixed eviction order.** QoS class alone does not determine every victim. Review requests and Priority too.
-- **Quota without LimitRange.** Pods still start unbounded within cap. Pair mechanisms.
+People often inspect a Deployment's Pod template and assume it is identical to the admitted Pod. Default admission values can be present in the Pod even when they were absent from the submitted template. Read the actual Pod's requests and limits in an investigation. When changing defaults, test a newly created Pod in an authorized namespace. Existing containers do not retroactively get new resource settings from a changed LimitRange. Also compare init-container and sidecar settings in workloads where those components affect scheduling calculations.
 
-## Exam focus
+```bash
+kubectl -n stage describe resourcequota worker-budget
+kubectl -n stage describe limitrange worker-defaults
+kubectl -n stage get replicasets
+kubectl -n stage get pods -o wide
+kubectl -n stage get events --sort-by=.metadata.creationTimestamp
+```
 
-- Set requests and limits from measured usage.
-- Apply LimitRanges for defaults and bounds.
-- Apply ResourceQuotas bounding namespaces.
-- Explain QoS classes and eviction implications.
+If the ReplicaSet repeated `FailedCreate`, look for the actual admission response in its events. A quota error usually states the limited resource and the attempted request. Raising a node's capacity will not satisfy that API policy. If the Pod exists and reports `FailedScheduling`, inspect the node's allocatable resources and scheduled requests. Reducing a limit may have no effect when the request is the part that prevents placement. If the container ran and then terminated with `OOMKilled`, inspect the limit, observed memory, and whether the workload changed. This evidence belongs to the runtime stage.
 
-## Summary
+## Apply QoS labels to the right question
 
-- The noisy neighbour saturation comes first: read current cluster state before changing anything.
-- **Requests schedule, limits constrain**: CPU and memory requests are scheduling reservations: the scheduler places pods where allocatable capacity covers requests.
-- **LimitRange defaults missing values**: A LimitRange in a namespace supplies default requests and limits, and min or max bounds enforced at admission.
-- **ResourceQuota caps namespace consumption**: ResourceQuota limits aggregate namespace resources: total CPU requests, memory, pod counts, PVC counts, and object counts.
-- **Quality of service derives from requests and limits**: Pods receive Guaranteed, Burstable, or BestEffort QoS classes from their requests and limits. Under memory pressure, kubelet eviction ranking considers whether usage exceeds requests, pod priority, and usage relative to requests. QoS class is a useful guide to that ranking, not the complete ranking rule.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+In the common container-level model, a Guaranteed Pod has CPU and memory requests and limits set and equal for each container. A BestEffort Pod lacks CPU and memory requests and limits. Other combinations are generally Burstable. You can read the assigned class from `status.qosClass`. QoS influences how Kubernetes considers Pods during resource pressure. It does not put resources on a node where the Pod cannot be scheduled, and it does not override namespace quota. Review the admitted resource configuration if the observed class is different from what the team expected.
+
+:::predict A ReplicaSet reports that creating the surge Pod would exceed `requests.cpu`, but the cluster has idle nodes. Will adding a node fix the rollout?
+An idle node does not change namespace quota. Check the quota, the requests on all concurrent Pods, and the permitted rollout strategy before changing cluster capacity.
+:::
+
+## Reconcile a capacity change with the service requirement
+
+A quota increase is a change to the limits agreed with the namespace owners. First calculate both the steady-state budget and the largest temporary count the chosen rollout creates. For example, three replicas at `250m` CPU use `750m` in steady state. A fourth replica of equal size reaches the example's CPU request quota. An added sidecar or already running worker consumes part of that budget as well. If the surge is rejected despite idle nodes, gather the total requested CPU for the namespace and include the value from the admission event in the change request.
+
+If quota has room and Pods are Pending instead, compare each admitted Pod's request with the resources of a single eligible node. Adding unused capacity to a different node pool cannot help a Pod pinned to a dedicated pool. Use the event's placement reason together with the Pod's selector and node taints. When a running container instead shows throttling, measure progress under load and check its CPU limit separately. The same symptom of slow throughput can involve quite different fixes, and each requires different verification evidence.
+
+Once the change is applied, follow the ReplicaSet until the requested number of Pods has been admitted, scheduled and made Ready. Record the namespace budget and actual running request values together so the next rollout can account for the same headroom.
+
+:::exam-lens Verify the specific layer named by the task
+Read the namespace budget and per-container values separately. Use the actual Pod and controller events to distinguish rejection, Pending placement, and runtime enforcement.
+:::
