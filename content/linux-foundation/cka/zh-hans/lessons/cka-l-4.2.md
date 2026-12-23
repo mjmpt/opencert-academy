@@ -6,83 +6,57 @@ title: "Volume 类型、访问模式与回收策略"
 summary: "结合访问模式、回收策略和数据安全影响，正确配置 Volume 类型。"
 ---
 
-## 场景
+:::brief 维护窗口需要处理三种存储
+报表服务生成报表时会写入中间文件。另一组分布在不同节点的副本只读取最后得到的参考数据集。数据库管理员还要在迁移期间保留一个已有卷。分别判断哪些数据要跨 Pod 替换存活，哪些工作负载会同时访问存储，以及哪项存储资产必须在删除 PVC 后保留。
+:::
 
-数据库 claim 需要单节点读写挂载，共享缓存则需要多节点读写。管理员在部署任一工作负载前，会检查 CSI driver 能力、访问模式和回收策略。这三项必须相互匹配，否则存储会在绑定或挂载时失败。它们都是 CKA 存储考点，配置错误会导致明确的故障。
+## 根据数据生命周期选择存储
 
-## 需要了解的内容
+Pod 可以让多个容器共用 `emptyDir` 来存放中间文件。Kubernetes 在 Pod 分配到的节点上创建目录。同一个 Pod 里的容器重启后还能读到原有文件。Pod 离开该节点后，`emptyDir` 数据被删除。报表 Pod 可以重新生成中间结果，因此适合这种临时目录。参考数据集的唯一副本应当保存在别处，因为滚动更新或驱逐都可能替换 Pod。
 
-### Volume 来源类型有根本差异
+PVC 引用拥有独立生命周期的存储。数据集和数据库都可以使用 PVC，由符合各自要求的后端提供 PV。改用 PVC 解决的是 Pod 生命周期的问题。删除 PVC 后会发生什么，由回收策略另行决定。无论怎样选择，都要另行记录备份，并验证底层存储出现故障后应用能否恢复。
 
-PersistentVolume 可使用 CSI 存储或 NFS 共享目录。ConfigMap 和 Secret 等 Pod volume 会投射配置数据，无需持久化 claim。Block volume 适合采用单写入者附加语义的数据库。一些网络文件系统支持多节点访问，而其他 driver 的能力各不相同。依赖共享访问前，应检查 CSI driver 和存储后端文档。场景中的数据库需要 CSI block volume，共享缓存则需要文件存储。来源类型不匹配会贯穿后续各层：没有任何访问模式能让 block 存储变成共享文件系统。
+卷模式决定 Pod 看到的接口。`Filesystem` 是默认卷模式，提供可挂载到容器内相应路径的文件系统。`Block` 可将原始块设备交给需要直接使用设备的软件。在 Pod 中，前者通过 `volumeMounts` 使用，后者通过 `volumeDevices` 使用。检查应用的实际配置和驱动的能力。Filesystem 和 Block 的选择本身没有规定这个卷能否同时供其他节点使用。
 
-检查存储 driver 的能力。仅凭后端标签无法证明它支持某种访问模式。
+## 将访问模式与客户端、驱动能力对齐
 
-### 访问模式声明共享能力
+先统计需要同时使用卷的节点数，再确认每个客户端是否需要写入。仅数 Pod 可能得出错误结论。确认驱动和存储后端支持哪些访问模式。[Kubernetes PV 文档](https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)列出了这些模式，也说明了为什么模式名称不足以预测每次挂载结果。
 
-ReadWriteOnce 表示一次可从一个节点以读写方式挂载。根据 driver 和工作负载，同一节点上的多个 Pod 可能都能使用该 volume。ReadWriteOncePod 会将支持的 CSI volume 限制为整个集群中仅一个 Pod 使用。ReadOnlyMany 允许多个读取者。只有存储 driver 支持时，ReadWriteMany 才允许从多个节点进行读写挂载。不要仅凭 block 或 file 标签推断支持情况。PV 用访问模式声明能力，PVC 用它提出请求；绑定要求两者兼容。请求 ReadWriteMany 的 claim 无法绑定到没有声明兼容模式的 volume。准确声明模式可避免后续调度和挂载失败。
+| PVC 访问模式 | 面向的挂载方式 | 审查问题 |
+|---|---|---|
+| `ReadWriteOnce` | 一个节点读写 | 同一节点可能有两个 Pod 吗？ |
+| `ReadOnlyMany` | 多个节点只读 | 后端允许共享，并能落实只读权限吗？ |
+| `ReadWriteMany` | 多个节点读写 | 后端和应用都能处理并发写入吗？ |
+| `ReadWriteOncePod` | 整个集群只允许一个 Pod 挂载此卷 | 这套 CSI 部署支持此模式吗？ |
 
-访问模式必须符合 driver 能力和工作负载的共享需求。
+`ReadWriteOnce` 的边界是节点。位于同一节点的多个 Pod 仍可能使用该卷。要严格限制一个 Pod，应选择支持 `ReadWriteOncePod` 的 CSI 卷，并检查 CSI 组件是否满足官方文档列出的条件。更新应用时尤其要关注区别，因为待删除的旧 Pod 可能与替换 Pod 同时存在。访问模式也无法代替数据库自身的协调和一致性协议。
 
-### 回收策略决定数据去向
+访问模式有助于 Kubernetes 匹配 PVC 和 PV。只声明 `ReadOnlyMany` 不能保证挂载后无法写入。只读客户端可以在挂载时设置 `readOnly: true`。如果必须从存储层防止写入，还应配置后端权限或只读导出。用预期的客户端身份和所在节点验证访问。一次成功的附件操作只能确认该次附加，无法覆盖所有节点。
 
-删除 PVC 后，已绑定的 PV 会遵循 reclaimPolicy：Delete 会随 claim 一并删除云 volume 数据；Retain 会保留 volume 和数据，等待人工处理，并将其标记为 Released；Recycle 是旧式的 NFS 清理行为，现已基本淘汰。Delete 适合临时工作负载和成本管理。Retain 适合需要取证恢复窗口的数据库。场景中的数据库类别采用 Retain，因为一次意外删除 claim 差点毁掉唯一副本。回收策略是编码在存储类别中的数据安全策略。
+:::predict 数据库卷采用 ReadWriteOnce。更新期间两个 Pod 被调度到同一个节点。在兼容驱动上，应该选哪个访问模式才能限制为单个 Pod？
+:::
 
-Retain 保护数据库。Delete 保护预算。应审慎选择。
+## 迁移前检查和修改回收策略
 
-### 临时用途的 Volume 类型也各不相同
+动态配置的 PV 从 StorageClass 继承回收策略。StorageClass 未指定策略时，默认采用 `Delete`。如果后端支持这种回收方式，回收流程将移除使用 Delete 的 PV 以及对应存储。`Retain` 会把存储留给管理员处理。删除对应 PVC 后，PV 可以进入 Released，但仍保存之前的数据。Released 与可供新 PVC 绑定的 Available 含义不同。
 
-emptyDir 提供 Pod 生命周期内的临时空间，并可供 Pod 内多个容器共享。configMap 和 secret volume 用于投射少量数据。downwardAPI 可暴露 Pod 元数据。这些临时类型不需要 PV，并会随 Pod 消失。将临时存储用于持久数据，会在 Pod 重建时丢失数据，这是考试场景常见的架构错误。管理员审查使用 emptyDir 存放且必须在重启后保留的缓存，并将其迁移到 PVC。Volume 类型知识涵盖持久和临时两类。
+已经创建的卷以 PV 本身的策略为准。修改供未来创建卷使用的 StorageClass，不会把已有 PV 的回收策略改掉。[Kubernetes 回收策略任务文档](https://v1-37.docs.kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/)给出了直接修改 PV 的命令。下面先用工单中的命名空间和 PVC 名查出 PV，再执行官方例子中的 patch。只在你有管理权限、已经绑定且准备保留的练习卷上执行修改。
 
-临时 Volume 会随 Pod 消失。持久数据应放在 PVC 中。
-
-验证时，应通过第二条命令重新读取集群状态，而不是只凭记忆判断刚才执行的 apply。对于无法绑定的共享缓存，使用 kubectl get 和 kubectl describe 查看对象，再检查评分所需字段：image、replicas、就绪数量、endpoints、binding 或 condition。观察 rollout 和 readiness 直到状态收敛，不要假设 API 接受请求就代表集群已经收敛，因为控制器会异步协调，考试环境也会等待就绪状态。还要检查相邻对象：selector 错误的 Service、绑定到错误 PV 的 PVC，或选择了错误 Pod 的 NetworkPolicy，都可能成功 apply，却无法实现预期行为。将带时间戳的 kubectl 输出记录在工单中。性能考试中，控制器可见状态才是有效证据，评分器模拟的是修复后的实际行为。应把无法绑定的共享缓存当作收敛问题，而不是单条命令的问题：API server 接受清单只是起点，控制器、kubelet 和云集成组件都需要分别完成协调，期望状态才会表现为可观察行为。按对象类型设计第二来源验证。Deployment 通过 ReplicaSet 数量和 rollout 状态收敛。Service 要用 DNS 查询和 EndpointSlice 验证，不能只看 Service YAML。存储 claim 要检查 Bound 状态，并依次确认 Pod 挂载成功。Node 要检查 condition 是否恢复为 Ready，以及 kubelet 日志是否不再出现原故障。如果两个来源结果不一致，应以控制器可见的运行时状态为准，并在产生错误视图的配置源处修复。把命令输出和时间戳写入工单，让同事无需听你讲解也能复现检查，然后再宣布完成。这样可以将偶然成功的 apply 变成有依据的运维操作；在限时性能考试中，也能避免代价最高的失误：上一项任务始终没有收敛，你却已经转去做下一项。时间紧迫时，先运行最快的只读验证，再观察较慢的收敛过程，这样即使时钟迫使你重新分配精力，也能先保存已取得的证据。
-
-## 实际操作
-
-为数据库和共享缓存选择正确的 volume 类型与模式。
-
-1. 确认数据库和缓存工作负载使用 block 还是 file 后端。
-2. 单节点附加合适时，在数据库 PVC 中请求 ReadWriteOnce。
-3. 只有存储 driver 支持多节点读写挂载时，才声明 ReadWriteMany。
-4. 数据库类别设置 Retain 回收策略，临时类别设置 Delete。
-5. 验证 claim 以兼容模式完成绑定，并在预发布环境测试回收行为。
+三个需求要分别核对。报表服务能用原始输入重新运行，临时写入可以随 Pod 消失。存储团队提供的只读参考数据集可以跨应用 Pod 保留，即使应用团队没有修改导出的权限。数据库应沿着绑定关系找到已存在的存储记录，在处理 PVC 前和负责人确认保留策略。核对应用负责人能找到可恢复的副本，也能说明它对应的事务或恢复点。这两种持久数据都能跨 Pod 替换存活，但迁移窗口所需的验证记录不同。
 
 ```bash
-kubectl get pv,pvc -A
-kubectl describe pv pv-db-01 | grep -E "Access Modes|Reclaim|StorageClass"
-kubectl get sc fast-ssd bulk-nfs -o yaml | grep -E "name:|reclaimPolicy|provisioner"
+pv_name="$(kubectl get pvc database-data -n reporting -o jsonpath='{.spec.volumeName}')"
+if [ -n "$pv_name" ]; then
+  kubectl get pv "$pv_name"
+  kubectl patch pv "$pv_name" -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'
+  kubectl get pv "$pv_name" -o jsonpath='{.spec.persistentVolumeReclaimPolicy}{"\n"}'
+fi
 ```
 
-PV 的 describe 输出会显示控制绑定和数据去向的访问模式与回收策略。StorageClass 列表可确认动态配置的 volume 会从类别继承回收策略。完整列表中的 PVC 状态能证明模式在挂载前已兼容并完成绑定。
+在工作集群修改任何设置之前，先记下 PV 名称和 claim reference。如果 patch 成功，最后一条命令应输出 `Retain`。还要查看 PV 的 claim reference 是否仍然指向正确 PVC。这个例子只修改策略。验证策略时不需要删除 PVC，故意删除生产 PVC 可能中断写入，也可能按现有的回收策略丢失数据。真正的释放和恢复演习只在获授权的环境使用已知测试数据进行。
 
-| 模式 | 含义 | 适用后端 |
-|---|---|---|
-| ReadWriteOnce | 从一个节点进行读写挂载，该节点上可能有多个 Pod | 常见于单节点 block volume |
-| ReadOnlyMany | 多个读取者 | 共享只读数据集 |
-| ReadWriteMany | 从多个节点进行读写挂载 | 明确支持此模式的 driver |
-| ReadWriteOncePod | 整个集群中仅一个 Pod 使用，前提是受支持 | 严格单 Pod volume |
+如果保留的卷后来进入 Released，先确认后端存储资产和数据负责人，再分配给其他应用。单独验证恢复副本，并按后端流程复制、清理或退役资产。驱动可能创建附加的存储对象或产生费用，在迁移工单中为保留和最终清理指定负责人。底层存储仍可能故障，因此保留策略不能代替恢复验证。
 
-## 常见错误
-
-- **后端不支持却请求 ReadWriteMany。** Claim 可能无法绑定或挂载。先确认 driver 能力。
-- **不可替代的数据采用 Delete 回收。** 意外删除 claim 会销毁副本。数据库应采用 Retain。
-- **用 emptyDir 保存必须持久的数据。** Pod 终止会丢失数据。持久化应使用 PVC。
-- **忽略类别继承的回收策略。** 动态 PV 会从类别继承数据处理方式。审查各类别。
-- **凭愿望填写访问模式。** 绑定要求能力匹配。应准确声明。
-
-## 考试重点
-
-- 根据工作负载需求选择 volume 来源。
-- 为后端声明兼容的访问模式。
-- 将回收策略作为数据安全决策来设置。
-- 区分临时 volume 类型与 PVC 支持的存储。
-
-## 小结
-
-- 先处理无法绑定的共享缓存：变更前读取当前集群状态。
-- **Volume 来源类型有根本差异：** PersistentVolume 可使用 CSI 存储或 NFS 共享目录。ConfigMap 和 Secret 等 Pod volume 可在没有持久化 claim 时投射配置。
-- **访问模式声明共享能力：** ReadWriteOnce 表示一次可从一个节点以读写方式挂载。同一节点上的多个 Pod 可能都能使用该 volume，具体取决于 driver 和工作负载。受支持的 CSI volume 可通过 ReadWriteOncePod 限制为整个集群中仅一个 Pod 使用。
-- **回收策略决定数据去向：** 删除 PVC 后，已绑定的 PV 会遵循 reclaimPolicy：Delete 会一并删除云 volume 数据，Retain 会保留 volume 和数据以便人工处理，并标记为 Released；Recycle 是现已基本淘汰的旧式 NFS 清理行为。
-- **临时用途的 Volume 类型也各不相同：** emptyDir 提供 Pod 生命周期内可供多个容器共享的临时空间。
-- 使用 describe 输出和就绪数量证明控制器可见的状态，不能只凭 apply 成功判断。
+:::exam-lens 分别选择生命周期、设备接口、访问模式和回收策略
+临时数据按 Pod 生命周期考虑，访问模式依据驱动能力选择。删除 PVC 后的结果取决于绑定 PV 的回收策略。读取这项设置所在的 PV 来验证。
+:::
