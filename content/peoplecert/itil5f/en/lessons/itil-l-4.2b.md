@@ -22,92 +22,87 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Community Health Booking Channel Conflict
+A regional community health service needs to reduce clinic appointment booking errors across 14 neighbourhoods, including underserved districts with patchy broadband and older residents who depend on telephone booking. A software vendor urges full digital automation and immediate closure of the phone desk to maximize cost savings. Clinicians invoke **Start where you are** and **Keep it simple**, managers invoke **Focus on value**, and patient advocates demand **Collaborate and promote visibility**. Resolving real principle conflicts requires turning slogan debates into bounded, visible experiments with explicit trade-off records.
+:::
 
-A community health service must cut appointment booking errors without losing trust in deprived neighbourhoods where digital access is patchy. A supplier proposes full automation and closure of the phone channel. Clinicians cite starting where they are and keeping things simple, managers cite value and visibility, and patient groups demand collaboration before any channel closes. The service owner must resolve principle tension in public, with a pilot that proves progress instead of a debate that repeats slogans.
+## Why guiding principles pull against each other
 
-## What you need to know
+Principle tension is not a flaw in ITIL; it happens because each principle protects a different organizational good:
+- **Optimize and automate** protects scale efficiency.
+- **Think and work holistically** protects excluded user groups and downstream clinic impact.
+- **Keep it simple and practical** protects usability and low cognitive load.
+- **Progress iteratively with feedback** protects learning speed and low-risk reversibility.
 
-### Conflicts are normal and informative
+When stakeholders argue using principle names, translate each position into **the specific risk it fears** and **the evidence that can test it**. That shift immediately moves the room from opinion trading into measurable governance.
 
-Guiding principles conflict because each protects a different good. Focus on value protects outcomes. Start where you are protects proven capability. Iteration protects learning speed. Collaboration protects shared understanding. Holistic thinking protects the whole flow. Simplicity protects usability. Automation protects efficiency at scale. Naming the good each side protects turns a slogan fight into a trade off discussion with evidence needs.
+## Interactive decision lab: resolving the booking-channel conflict
 
-In a scenario, restate each position as the principle it serves and the risk it fears. That restatement usually reveals which evidence would settle the argument.
+Make two consecutive decisions for the community health service owner to balance efficiency, access equity, simplicity, and auditable governance.
 
-### Feedback settles what debate cannot
-
-Iteration with feedback converts principle tension into testable claims. A bounded pilot on one channel mix can show booking errors, access gaps, staff burden, and patient trust together. Visibility shares those results with every affected group, including patients who do not use digital channels. Decisions made after visible feedback carry legitimacy that forecasts alone cannot manufacture.
-
-Prefer a pilot with pre agreed success measures over further advocacy. The option that defines measures before rollout usually reflects several principles at once.
-
-### Record the trade-off when principles conflict
-
-Principles conflict in real decisions. Simplicity argues against a control that holistic thinking demands. Iteration speed argues against the feedback depth that value focus requires. Mature teams do not pretend one principle always wins. They record the conflict, the chosen balance, the owner, and the evidence that would reopen the decision. That record turns principle use from rhetoric into auditable judgement.
-
-Prefer answers with a named trade-off, an owner, and a reopening trigger. Silent principle invocation settles nothing.
-
-### Close conflicts with a recorded decision
-
-Principle conflicts rarely resolve by more debate. They resolve when a named decision maker records the balance chosen, the evidence considered, and the date or trigger for review. The record frees the team to execute without relitigating, and it gives continual improvement something concrete to test later. Undocumented settlements decay into folklore, where each side remembers a different agreement and the conflict returns at the next incident.
-
-A conflict is settled when the trade-off, owner, and review trigger are written down. Anything less is a pause, not a settlement.
-
-### Holistic thinking guards the excluded
-
-Holistic application asks who bears cost when a locally efficient choice wins. Closing phones may speed digital booking while excluding residents with patchy access, shifting cost into missed appointments and clinic queues. A holistic record names affected groups, alternative access, and mitigation before efficiency claims are accepted. Equity and access are value components here, not public relations decoration.
-
-Look for affected group analysis in correct answers. Options that count only average savings while ignoring excluded users fail the holistic test.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the health booking pilot and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Resolve the booking channel decision through a visible pilot with access safeguards.
-
-1. Map current booking reality by neighbourhood, channel, error type, and staff effort.
-2. Co-design the pilot with patient groups, clinicians, and the supplier under shared success measures.
-3. Pilot digital prompts while keeping phone access, and measure errors plus excluded group outcomes.
-4. Simplify the booking form before automating reminders, using staff and patient feedback.
-5. Publish weekly results to all groups and adjust the channel mix from evidence.
-6. Decide channel futures only after pilot outcomes prove value for every affected group.
-
-```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Resolving guiding principle conflicts in community health booking",
+  "prompt": "Make two consecutive governance calls balancing efficiency, access equity, iterative evidence, and decision closure.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Step 1: The vendor presents a spreadsheet forecasting 32% savings if the phone booking desk closes on launch day and all patients move to an automated web form. Patient advocates warn that low-connectivity neighbourhoods will miss medical appointments. What should the service owner decide?",
+      "choices": [
+        {
+          "label": "Run a bounded, visible pilot with patient groups and clinicians: simplify the web form first, keep phone access open, and publish booking errors, missed-appointment rates, and access gaps by neighbourhood",
+          "outcome": "Balances holistic access, iteration, visibility, and simplicity",
+          "verdict": "best",
+          "explain": "Thinking holistically exposes who bears the hidden cost of closing phones (missed appointments and walk-in clinic surges). Piloting iteratively with open neighbourhood data settles the conflict with evidence rather than forecast averages.",
+          "next": "c2"
+        },
+        {
+          "label": "Close the phone channel immediately based on the vendor's 32% average cost-saving forecast so automation reaches full scale faster",
+          "outcome": "Optimizes local cost while harming excluded patients",
+          "verdict": "avoid",
+          "explain": "Average savings hide severe harm to excluded groups and export higher downstream cost into missed clinics and emergency walk-ins, violating Focus on value and Think and work holistically."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Step 2: After six weeks of pilot data, simplified web prompts cut online errors by 60%, while two neighbourhoods still rely heavily on phone bookings. Clinicians and managers reach a compromise keeping targeted phone cover alongside simplified online reminders. How should the service owner close this principle conflict?",
+      "choices": [
+        {
+          "label": "Keep the compromise informal in meeting notes so teams stay flexible without extra documentation",
+          "outcome": "Unrecorded settlements decay into repeat arguments",
+          "verdict": "avoid",
+          "explain": "Informal agreements drift into conflicting memories and get relitigated during the next budget review or incident."
+        },
+        {
+          "label": "Record the chosen balance, the neighbourhood pilot evidence, the accountable decision owner, and the specific review trigger that would reopen the channel mix later",
+          "outcome": "Auditable governance settlement",
+          "verdict": "best",
+          "explain": "A principle conflict is truly settled when the trade-off, supporting evidence, named owner, and reopening trigger are recorded so execution proceeds cleanly and continual improvement can test it later."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The pilot honours competing principles without surrendering to any one of them. Simplicity and starting point concerns shape the design. Value and visibility shape the measures. Holistic analysis protects residents whom averages would hide. Automation earns its place only after the simplified path proves itself with real bookings.
+## Guarding excluded users and closing conflicts cleanly
 
-| Tension | Principle leads | Evidence that settles it |
+| Recurring tension | Leading guardrail principle | Evidence that resolves the trade-off |
 |---|---|---|
-| Automation versus access | Think holistically | Pilot results by neighbourhood |
-| Speed versus trust | Progress iteratively | Visible feedback and error rates |
-| Simplicity versus controls | Start where you are | Current process inventory |
+| **Automation vs Equity / Access** | **Think and work holistically** | Segmented neighbourhood/group outcomes, not blended averages |
+| **Speed vs Trust** | **Progress iteratively with feedback** + **Promote visibility** | Openly published pilot error rates and user feedback |
+| **Simplicity vs Compliance Controls** | **Start where you are** | Inventory of mandatory legal controls vs removable legacy steps |
+| **Debate Fatigue vs Execution** | **Governance + Decision Record** | Written trade-off, named owner, and explicit review trigger |
 
-## Common pitfalls
+:::predict Predict before checking: a digital booking rollout reduces average booking cost by 25% across a city, yet missed appointments double in two low-income districts that lack reliable smartphone access. Why do blended city-wide averages fail the ITIL guiding principles?
+**Blended averages hide excluded groups and downstream system costs.** Under **Think and work holistically** and **Focus on value**, leadership must examine affected segments separately so local cost savings do not shift far greater harm onto vulnerable consumers and overloaded walk-in clinics.
+:::
 
-- **Declaring one principle the winner.** Unbalanced wins create failures the other principles predicted.
-- **Closing channels on forecast savings.** Excluded users pay costs that averages conceal.
-- **Piloting without published measures.** Hidden pilots convince only their sponsors.
-- **Automating a confusing form.** Speed applied to confusion multiplies abandonment.
-- **Consulting after the decision.** Collaboration before commitment changes design quality.
-
-## Exam focus
-
-- Restate conflicts as competing goods with named risks.
-- Settle tension with bounded pilots and pre agreed visible measures.
-- Check excluded groups before accepting efficiency claims.
-- Sequence simplification and proven starting points before automation.
-
-## Summary
-
-- the health booking pilot Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Conflicts are normal and informative**: Guiding principles conflict because each protects a different good.
-- **Feedback settles what debate cannot**: Iteration with feedback converts principle tension into testable claims.
-- **Record the trade-off when principles conflict**: Principles conflict in real decisions.
-- **Close conflicts with a recorded decision**: Principle conflicts rarely resolve by more debate.
-- **Holistic thinking guards the excluded**: Holistic application asks who bears cost when a locally efficient choice wins.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.2 conflict checkpoints
+- Translate conflicting positions into the **specific guiding principles and risks** each side protects.
+- Settle forecast debates with **bounded pilots**, **pre-agreed visible measures**, and **segmented affected-group analysis**.
+- Close principle conflicts permanently by recording the **trade-off**, **evidence**, **named owner**, and **reopening trigger**.
+:::

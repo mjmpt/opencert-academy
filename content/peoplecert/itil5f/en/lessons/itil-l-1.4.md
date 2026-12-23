@@ -22,85 +22,57 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Monthly Reporting Review
+An analytics team delivered a financial reporting dashboard matching every line of the original specification. Three months later, department managers still export raw figures into private spreadsheets, hand-adjust totals, and email conflicting numbers to the finance director hours past the deadline. The build passed every technical test, yet the organization receives almost no value. Your job is to diagnose why specification compliance failed to produce value and how both provider and consumer co-create or erode value during live use.
+:::
 
-A reporting service owner presents a dashboard that the analytics team built to a precise specification. Managers still export the data into spreadsheets, correct totals by hand, and send their own versions to the finance director. The build met every written requirement, yet the monthly board pack arrives late and nobody trusts the same number twice. The owner must explain why a correct delivery produced little value, and how consumer practice during use protects or destroys the benefit the provider intended.
+## Value weighs perceived benefit against cost and risk
 
-## What you need to know
+In ITIL Foundation (Version 5), **value** is the perceived benefit, usefulness, and importance of something, judged continuously against **cost**, **risk**, **experience**, and **sustainability**. Value is never proven by a single technical output or license price:
 
-### Value joins benefit, cost, and risk
+| Value component | Provider contribution | Consumer contribution | What destroys value |
+|---|---|---|---|
+| **Benefit (Outcome)** | Reliable capabilities, accurate calculations, clear guidance | Applying the dashboard directly to timely board decisions | Correct software that still leaves the board pack late and distrusted |
+| **Cost** | Build, licensing, hosting, and ongoing support capacity | Staff time learning, entering inputs, and maintaining habits | Cheap licenses offset by 25 hours/month of hidden manual spreadsheet reconciliation |
+| **Risk** | Defect control, security, data availability, change notices | Timely source data submission, agreed sign-off checks, honest defect reports | Late or unverified inputs creating conflicting financial totals at board level |
 
-Value is the perceived benefit of an outcome weighed against its cost and risk. Benefit concerns what improves for the consumer, cost concerns what the consumer and provider give up, and risk concerns what could reduce benefit or cause harm. Experience and sustainability also shape the judgement, because a benefit that exhausts staff or creates compliance exposure carries hidden cost. A single price or usage count never settles the value question by itself.
+## Value is co-created during active use, not delivered one-way
 
-When a scenario lists a saving beside new manual checks, read both sides. The right answer compares net benefit under real use, not the brochure saving alone.
+Organizations once spoke of IT "delivering value" as if a provider shipped a finished box across a counter. Modern service management recognizes **value co-creation**: value emerges only when the **provider** and **consumer** both fulfill their roles during real service use.
 
-### Value is co-created during use
+- The **provider** supplies dependable platform capabilities, transparent calculation rules, and responsive support.
+- The **consumer** supplies clean, on-time input data, follows agreed operational procedures, and reports discrepancies instead of silently working around them.
 
-Value co-creation means provider and consumer contribute together while the service is used. The provider supplies capabilities, quality, and guidance. The consumer applies them correctly, supplies timely data, follows agreed steps, and reports problems honestly. If either side withholds its contribution, value falls even though the platform stays online. Co-creation is therefore a management duty, not a slogan: each side needs clear expectations and feedback loops.
+If the analytics team ships a flawless dashboard while regional managers submit late journal entries and refuse to reconcile definitions, value collapses. Equally, if managers submit pristine data on time while opaque dashboard formulas force manual double-checking, value collapses. Both sides participate in the outcome.
 
-Look for consumer actions inside the scenario, such as data entry quality or training use. Options that assign all responsibility to the supplier usually miss the co-creation point the question is testing.
+## Value expires over time and is not proven by login counts
 
-### Value is judged over time, not at launch
+Two measurement errors repeatedly distort value reviews:
 
-Value assessments expire. A service that created value at launch can destroy it later as user needs shift, workarounds spread, or reliability decays. Co-creation therefore needs periodic re-judgement against current outcomes, costs, and risks, not a one-off business case. Trade-offs also move: extra utility bought with fragile warranty may look good in a feature list and poor in a year of outages. Continual review of value, with fresh outcome evidence, is what keeps the original judgement honest.
-
-Ask when the value judgement was last tested against live outcomes. Old value claims are hypotheses, not facts.
-
-### Usage without outcome is weak evidence
-
-High usage can show dependence, obligation, or lack of choice. Value appears when outcomes improve reliably and the consumer keeps choosing the path under normal pressure. Manager behaviour is revealing here: private spreadsheets after a dashboard launch signal that trust, timing, or fit is missing. Treat workarounds as value evidence and investigate what consumer practice or provider guidance must change to remove them.
-
-Pair usage figures with outcome and experience evidence. A rise in logins beside a late board pack is a warning, and the correct response improves the joint practice rather than celebrating the login count.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the reporting value review and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Run a value review for the reporting service that separates build quality from realised benefit.
-
-1. Restate the consumer outcome in one sentence, including deadline and trust requirements.
-2. List provider contributions: data quality, guidance, support responsiveness, and change notices.
-3. List consumer contributions: timely inputs, agreed checks, and honest defect reports.
-4. Compare cost and risk on both sides, including manual correction time and wrong number exposure.
-5. Pick one workaround to retire through joint changes, with an owner from each side and a date.
-6. Re-measure after one monthly cycle using outcome timeliness and spreadsheet retirement as proof.
+1. **Treating launch-day business cases as permanent facts**: user needs evolve, regulatory rules change, and reliability drifts. Value must be re-tested periodically against current outcomes, costs, and risks rather than assumed from a two-year-old approval slide.
+2. **Equating high login volume with strong value**: mandatory corporate tools produce high traffic even when users distrust them. A rising login count paired with parallel private spreadsheets signals **captive usage**, not healthy value creation.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Reporting value diagnostic (shared provider + consumer record):
+- Target outcome:       One trusted monthly board pack delivered on schedule
+- Provider actions:     Publish formula lineage, fix export rounding, staff close-week support
+- Consumer actions:     Enforce T-2 input cutoff, retire private adjustment spreadsheets
+- Proof of value:       Zero conflicting totals and zero parallel spreadsheet packs for 2 cycles
 ```
 
-The review moves blame into a joint practice list. Build quality still matters, but it is only one contribution. Retiring the spreadsheet becomes the shared proof point, because it shows consumers trust the path during real pressure and the provider has removed the reason for the workaround.
+:::predict Predict before checking: a new expense tool shows 98% employee login adoption and reduced software license spend by 15%, yet finance clerks now spend 40 extra hours every month fixing misclassified receipts because employees find the category screens confusing. Has total value clearly increased?
+**No.** Lower license cost and mandatory login adoption are only partial metrics. Once you weigh the consumer's hidden manual rework cost, delayed approvals, and poor experience against the license saving, net value has likely fallen until both guidance and consumer practice improve.
+:::
 
-| Value element | Provider side | Consumer side |
-|---|---|---|
-| Benefit | Reliable capability and guidance | Correct application to decisions |
-| Cost | Build and support effort | Staff time and changed habits |
-| Risk | Defects and supplier delay | Late or poor quality inputs |
+:::warning Common value-assessment anti-patterns
+- **Confusing specification compliance with value**: delivering every requested feature on time creates zero value if consumers still cannot trust the outcome.
+- **Assigning 100% of responsibility to the provider**: ignoring consumer input quality, deadlines, and usage habits breaks co-creation.
+- **Hiding consumer labor costs**: manual spreadsheet fixes are real organizational costs even when they do not appear on the IT invoice.
+- **Celebrating mandatory usage metrics**: pair usage counts with outcome timeliness, error rates, and workaround elimination.
+:::
 
-## Common pitfalls
-
-- **Equating delivery with value.** Meeting a specification can still leave the outcome late and distrusted.
-- **Celebrating usage alone.** Logins may show obligation while private spreadsheets show lost trust.
-- **Blaming only the provider.** Late consumer inputs can destroy value from a sound platform.
-- **Ignoring consumer cost.** Manual correction time is a real price even when licences are cheap.
-- **Skipping the feedback loop.** Without joint review, each side repeats the behaviour that causes the workaround.
-
-## Exam focus
-
-- Weigh benefit against cost and risk on both sides of the relationship.
-- Identify provider and consumer contributions before assigning fault.
-- Treat workarounds as evidence about realised value, not as user stubbornness.
-- Require outcome evidence under normal pressure, not launch day enthusiasm.
-
-## Summary
-
-- the reporting value review Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Value joins benefit, cost, and risk**: Value is the perceived benefit of an outcome weighed against its cost and risk.
-- **Value is co-created during use**: Value co-creation means provider and consumer contribute together while the service is used.
-- **Value is judged over time, not at launch**: Value assessments expire.
-- **Usage without outcome is weak evidence**: High usage can show dependence, obligation, or lack of choice.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.4 checkpoints
+- Evaluate **value** by balancing perceived **benefit/outcome** against **cost**, **risk**, and **experience** on both provider and consumer sides.
+- Identify **value co-creation** explicitly: look for active contributions required from both provider and consumer during live use.
+- Reject answers that treat launch-day technical delivery or raw login counts as standalone proof of ongoing value.
+:::

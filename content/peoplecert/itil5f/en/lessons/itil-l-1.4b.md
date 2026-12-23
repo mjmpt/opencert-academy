@@ -22,85 +22,85 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Annual Benefits Enrolment Crisis
+Every year during the first week of benefits enrolment, payroll deduction defects spike. HR coordinators paste outdated employee lists from legacy spreadsheets, managers approve coverage changes after the cutoff, and employees receive three ambiguous email notices so they re-submit duplicate elections out of anxiety. The IT provider tuned database performance twice, yet error rates barely budged. Putting value co-creation into practice means establishing a joint operating rhythm with observable consumer commitments, unambiguous confirmations, and rapid shared feedback loops.
+:::
 
-A benefits administration service handles enrolment and payroll deductions for a large employer. Errors cluster in the first week of each campaign, when human resources staff paste old data, managers approve late, and employees cannot tell which confirmation is final. The provider tunes the application each month, yet error rates barely move. The service owner proposes a joint operating rhythm instead: agreed input deadlines, clearer confirmations, a weekly defect huddle, and one shared measure for first time correct enrolments.
+## Designing consumer practice into the service
 
-## What you need to know
+Value co-creation fails when consumer duties stay informal ("please submit clean data early"). Busy campaign weeks always fall back on written rhythms or old habits. Operationalizing co-creation requires making **consumer responsibilities** just as concrete and observable as provider service levels:
 
-### Co-creation needs agreed consumer practice
+| Co-creation lever | Concrete provider action | Concrete consumer action | Value leak prevented |
+|---|---|---|---|
+| **Agreed campaign rhythm** | Publish freeze windows and staff same-day defect triage | Enforce T-48h data cutoff and assign a named HR pre-check owner | Dirty pasted records and late approvals corrupting pay runs |
+| **Trustworthy confirmations** | Display one unambiguous final status, effective date, and correction path | Communicate official confirmation rule to employees before opening | Anxious employees submitting duplicate elections and flooding support |
+| **Fast shared feedback loop** | Share daily defect root-cause breakdown with HR | Adjust manager reminders and intake templates inside the same week | Separate quarterly slide decks that arrive months after payroll errors hit |
+| **Shared outcome measure** | Track **first-time-correct enrolments** together (not just IT ticket count) | Own data-accuracy portion of the same single metric | Local optimization where IT closes tickets fast while enrolment accuracy stays flat |
 
-Consumer practice is part of service design, not an afterthought. Input deadlines, data quality rules, approval behaviour, and training all determine whether provider capability converts into outcome. When those practices are vague, the provider receives blame for variance it cannot control, and the consumer repeats errors it cannot see. A healthy agreement states the consumer contributions with the same care as provider service levels.
+## Interactive decision lab: turning co-creation into an operating rhythm
 
-Write consumer responsibilities as observable actions with times and owners. Vague advice to take care fails in the first busy week, while a named cutoff and checker role survives pressure.
+Step through two consecutive governance calls during the enrolment review to eliminate recurring defects and rebuild employee trust.
 
-### Feedback loops turn use into learning
-
-Co-created value improves when feedback travels quickly from use to both parties. Confirmations, error reports, and support notes reveal where guidance confuses people or where data arrives too late to fix. A weekly review that reads defects together converts complaints into changes on both sides. Without that loop, each party tunes its own part and the joint outcome stays flat, which matches the enrolment pattern in the scenario.
-
-Prefer a short recurring loop with one shared outcome measure over separate monthly reports. The shared measure forces the conversation toward enrolment correctness rather than ticket counts on either side.
-
-### Value leaks are visible in workarounds
-
-When consumers build spreadsheets, duplicate records, or phone a favoured technician instead of using the official path, value is leaking. Workarounds signal that utility, experience, or trust has failed at a specific step, even while provider reports look healthy. Treating workarounds as misbehaviour misses the evidence. Reading them as design feedback shows exactly where co-creation breaks down and which step needs redesign, training, or a different promise.
-
-Count workarounds as value evidence. Each workaround marks a step where the official service failed to create value in use.
-
-### Trust is a value component
-
-Trust grows when confirmations are clear, errors are owned promptly, and promises match observed behaviour. During enrolment week, employees mainly judge the service by whether the final confirmation can be believed. A technically correct record behind a confusing confirmation still destroys value, because people chase duplicates and lose confidence. Provider clarity and consumer discipline protect trust together.
-
-When an option improves speed but muddies confirmation, weigh the trust cost. In high anxiety periods, an unambiguous final state often matters more than shaving minutes from a back office step.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the enrolment campaign operating rhythm and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Build the joint operating rhythm for one enrolment campaign and test it against the known error pattern.
-
-1. Agree the campaign calendar with input cutoffs, approval deadlines, and freeze rules before launch.
-2. Rewrite the employee confirmation so the final state, effective date, and correction path appear first.
-3. Assign a consumer checker role for pasted data and a provider contact for same day defects.
-4. Hold a short weekly defect review that reads first time correct rate and top causes together.
-5. Change one provider guidance item and one consumer practice item from the same evidence.
-6. Close the campaign by retiring the spreadsheet workaround that the new rhythm replaces.
-
-```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "Operationalizing value co-creation during benefits enrolment",
+  "prompt": "Make two consecutive service-management decisions to turn one-sided technical tuning into effective provider-consumer co-creation.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Step 1: After two months of IT server tuning, first-week enrolment errors remain at 14%. Defect logs show half stem from stale HR spreadsheet uploads and late manager approvals, while half stem from confusing confirmation screens. What should the service owner propose next?",
+      "choices": [
+        {
+          "label": "Establish a joint campaign operating rhythm: written HR input cutoffs with a named checker, rewritten final confirmations, and a weekly shared review tracking first-time-correct enrolments",
+          "outcome": "True joint co-creation rhythm",
+          "verdict": "best",
+          "explain": "Value co-creation requires observable contributions from both provider and consumer governed by one shared outcome metric and a fast feedback loop.",
+          "next": "s2"
+        },
+        {
+          "label": "Ask IT engineering to add more server capacity and tighten IT ticket-closure SLA targets from 8 hours to 4 hours",
+          "outcome": "One-sided local optimization",
+          "verdict": "avoid",
+          "explain": "Faster servers and faster ticket closure cannot prevent stale consumer uploads or confusing employee confirmations; enrolment accuracy will remain flat."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Step 2: During campaign week, a developer suggests removing the final confirmation summary step to shave 90 seconds off back-office batch processing, even though employees will no longer see clearly which submission is final. How should the service owner decide?",
+      "choices": [
+        {
+          "label": "Approve the removal to maximize back-office processing throughput",
+          "outcome": "Erodes consumer trust and triggers duplicate work",
+          "verdict": "avoid",
+          "explain": "Trust is a core component of perceived value. Ambiguous confirmations during high-anxiety payroll weeks cause employees to re-submit duplicates and contact support."
+        },
+        {
+          "label": "Keep the unambiguous final confirmation state visible to employees and measure whether duplicate submissions drop",
+          "outcome": "Protects trust at the point of use",
+          "verdict": "best",
+          "explain": "In high-stakes moments, a clear, trustworthy final state protects perceived value and prevents duplicate tickets far more than shaving 90 seconds off a background job."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The rhythm makes co-creation visible. Each side owns actions that the other side can observe, and the shared measure prevents a victory claim based on faster processing of wrong inputs. The confirmation rewrite protects trust at the moment employees judge the whole service.
+## Reading workarounds and trust signals
 
-| Contribution | Observable action | Value protected |
-|---|---|---|
-| Consumer | Cutoff discipline and data checking | Correct inputs reach the platform |
-| Provider | Clear final confirmation | Employees trust the result |
-| Joint | Weekly defect review | Both sides fix real causes |
+Every workaround is a diagnostic map of where co-creation leaked. When HR coordinators keep private backup lists or employees phone a favourite payroll clerk to ask "did my change really go through?", the official path has failed on utility, clarity, or trust.
 
-## Common pitfalls
+Run a short **weekly defect huddle** during high-volume cycles rather than waiting for a quarterly steering committee. Reading top defect causes together lets the provider clarify one UI screen while the consumer fixes one intake habit in the very same week, proving both sides learn from live use.
 
-- **Tuning only the application.** Provider fixes cannot overcome late or dirty consumer inputs.
-- **Blaming only the consumer.** Confusing confirmations create duplicate work even with careful users.
-- **Measuring tickets instead of outcomes.** Activity counts can improve while enrolment correctness stays flat.
-- **Waiting for a quarterly review.** Weekly loops catch campaign defects while correction is still cheap.
-- **Leaving practices unwritten.** Busy weeks follow written rhythms or old habits, rarely good intentions.
+:::predict Predict before checking: why does measuring IT ticket-resolution speed separately from HR data accuracy often keep enrolment error rates stuck year after year?
+Because separate activity metrics reward each group for optimizing its own silo (IT closes tickets faster; HR finishes uploads on time) without exposing how handoffs, late approvals, and unclear confirmations interact. One **shared outcome measure** (first-time-correct enrolments) forces both sides to fix root causes together.
+:::
 
-## Exam focus
-
-- Name observable contributions from provider and consumer in every co-creation scenario.
-- Use one shared outcome measure to force joint learning.
-- Protect trust at the confirmation moment employees actually judge.
-- Change both sides from the same defect evidence.
-
-## Summary
-
-- the enrolment campaign operating rhythm Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Co-creation needs agreed consumer practice**: Consumer practice is part of service design, not an afterthought.
-- **Feedback loops turn use into learning**: Co-created value improves when feedback travels quickly from use to both parties.
-- **Value leaks are visible in workarounds**: When consumers build spreadsheets, duplicate records, or phone a favoured technician instead of using the official path, value is leaking.
-- **Trust is a value component**: Trust grows when confirmations are clear, errors are owned promptly, and promises match observed behaviour.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-1.4 practical checkpoints
+- Translate value co-creation into **observable consumer actions** (cutoffs, checkers, approvals) paired with provider actions (clear confirmations, rapid defect triage).
+- Favor **short, shared feedback loops** governed by a single joint outcome measure over separate, slow departmental reports.
+- Treat **workarounds** and **trust erosion** (ambiguous final states) as actionable design feedback rather than user error.
+:::

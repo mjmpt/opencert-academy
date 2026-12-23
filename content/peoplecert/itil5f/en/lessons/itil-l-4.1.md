@@ -22,86 +22,102 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief National Retailer Operating-Model Alignment
+A national retailer ran store POS systems, ecommerce web services, and warehouse supply-chain IT under three separate leadership playbooks for years. Each silo optimized its own metrics, shared suppliers received contradictory change notices, and three improvement initiatives fought over the same database engineers. The Chief Operating Officer needs one coherent system picture showing how **opportunity and demand** convert into **value** without letting local silos pull against each other.
+:::
 
-A national retailer restructures support after years of separate strategies for stores, ecommerce, and supply chain systems. Each area optimises its own measures, suppliers receive conflicting change notices, and improvement projects compete for the same specialists. The chief operating officer asks for one system picture that shows how opportunity and demand become value, where governance steers, where daily value chain work happens, and where practices and improvement keep the whole arrangement coherent.
+## How the ITIL Value System turns Opportunity and Demand into Value
 
-## What you need to know
+The **ITIL Value System** (often abbreviated **SVS** / Value System) describes how every component and activity in an organization works together as one coordinated system to convert **Opportunity** (new market openings or efficiency gains) and **Demand** (consumer needs, incidents, regulatory obligations) into realized **Value**.
 
-### The value system connects demand to value
+Its core purpose is **organizational coherence**: replacing siloed local optimization with shared direction, clear limits, coordinated execution, and system-wide learning.
 
-The ITIL value system describes how an organisation turns opportunity and demand into value through coordinated components. Guiding principles steer decisions. Governance provides direction, oversight, and accountability. The value chain carries out the activities that create and deliver value. Management practices provide proven ways of working. Continual improvement keeps every component learning and adapting. The purpose is coherence: parts that otherwise optimise locally begin serving one outcome.
-
-When a scenario shows local optimisation and conflicting notices, name the missing system connection. The right answer usually strengthens governance, chain flow, practice use, or improvement linkage.
-
-### Components steer, govern, execute, and learn
-
-Each component answers a different management question. Principles ask what good decisions look like. Governance asks who decides, within what limits, and how performance is judged. The value chain asks what activities must happen to move demand toward value. Practices ask how recurring work should be done well. Continual improvement asks what evidence says to change next. Blurring those questions produces meetings where nobody can tell whether they are steering or executing.
-
-Classify scenario actions by component before judging them. A new approval limit is governance. A revised fulfilment step is value chain work. A better incident habit is a practice in use.
-
-### Opportunity and demand trigger the system
-
-The value system does not start with activity for its own sake. It starts when opportunity or demand arrives: a consumer need, a market opening, a regulatory obligation, or a performance gap. Entry discipline matters because unfiltered demand floods the chain with low value work while strategic opportunities wait. Governance and principles shape which triggers are accepted, sequenced, and funded, so the chain spends its capacity where value is highest.
-
-Ask what triggered the work and who accepted it. Untriggered busywork is a value system entry failure, however energetic.
-
-### Opportunity and demand enter as triggers
-
-Value creation starts when opportunity or demand appears: a market opening, a consumer need, a regulatory duty, or a performance gap. The system responds by engaging stakeholders, designing or obtaining capabilities, delivering value, and improving based on feedback. Triggers are not yet value; they are inputs that the system must convert through decisions and work. Clear trigger records prevent every loud request from becoming urgent work.
-
-Trace a scenario from trigger to outcome. Options that jump from demand directly to delivery usually skip governance, design, and improvement links that the exam expects.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the retailer value system map and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Draw the retailer value system on one page and place the conflicting notices inside it.
-
-1. Record the current triggers: ecommerce growth, store service demand, and supply disruption risk.
-2. Place governance decisions: who sets change limits, supplier direction, and improvement funding.
-3. Place value chain activities for each trigger from engagement through delivery and support.
-4. Name the practices already in use and the procedures that repeat across the three areas.
-5. Route performance evidence into continual improvement with owners for cross area fixes.
-6. Publish the one page system and retire conflicting notice routes that bypass governance.
-
-```text
-triggers: demand and opportunity recorded
-governance: direction, limits, accountability
-value chain: activities that create and deliver value
-practices: proven recurring ways of work
-improvement: evidence routed to owners
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "From Opportunity and Demand to Value through the five Value System components",
+  "caption": "Opportunity and Demand enter the Value System, where Guiding Principles, Governance, Value Chain, Practices, and Continual Improvement coordinate to create Value.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "in", "role": "Inputs", "label": "Opportunity & Demand" },
+    { "id": "gov", "role": "Steer", "label": "Principles & Governance" },
+    { "id": "vc", "role": "Execute", "label": "Value Chain & Practices" },
+    { "id": "ci", "role": "Learn", "label": "Continual Improvement" },
+    { "id": "val", "role": "Output", "label": "Value" }
+  ],
+  "edges": [
+    { "from": "in", "to": "gov", "label": "filter & prioritize" },
+    { "from": "gov", "to": "vc", "label": "direction & limits" },
+    { "from": "vc", "to": "ci", "label": "live evidence" },
+    { "from": "ci", "to": "val", "label": "sustained outcomes" }
+  ],
+  "steps": [
+    {
+      "label": "1. Opportunity and Demand trigger the system",
+      "note": "Work enters only when real consumer demand, regulatory duty, performance gaps, or strategic opportunities arrive. Filtering inputs stops low-value noise from flooding scarce specialists.",
+      "activeNodes": ["in"],
+      "states": { "in": "Triggers vetted" },
+      "badge": "Untriggered busywork wastes scarce capacity"
+    },
+    {
+      "label": "2. Guiding Principles and Governance steer choices",
+      "note": "Guiding principles shape consistent decisions across teams, while Governance sets authority limits, compliance boundaries, and accountability across stores, ecommerce, and supply chain.",
+      "activeNodes": ["in", "gov"],
+      "activeEdge": "in->gov",
+      "states": { "gov": "Limits & priorities set" },
+      "badge": "Ends contradictory supplier change notices"
+    },
+    {
+      "label": "3. Value Chain and Management Practices execute work",
+      "note": "Value chain activities coordinate end-to-end flow (engage, plan, design, build, deliver, support), drawing on proven Management Practices (Incident, Change, Supplier, Problem) for consistent execution.",
+      "activeNodes": ["gov", "vc"],
+      "activeEdge": "gov->vc",
+      "states": { "vc": "Coordinated delivery" },
+      "badge": "Practices supply proven capabilities inside value chain flow"
+    },
+    {
+      "label": "4. Continual Improvement turns feedback into lasting Value",
+      "note": "Performance evidence from stores, ecommerce, and warehouses routes into Continual Improvement across all components so realized Value improves continuously.",
+      "activeNodes": ["vc", "ci", "val"],
+      "activeEdge": "ci->val",
+      "states": { "ci": "Cross-silo learning", "val": "Coherent value" },
+      "badge": "Value System is an operating system, not an org chart"
+    }
+  ]
+}
 ```
 
-The one page system gives the retailer a shared map. Conflicting notices become visible as governance bypasses rather than personality clashes. Improvement evidence can now travel across stores, ecommerce, and supply systems because each component has a place in the picture and an owner attached.
+## What each of the five Value System components answers
 
-| Component | Management question | Retail example |
+Blurring steering, governance, execution, and learning creates meetings where nobody knows who decides what. Classify every management action by its exact component:
+
+| Value System component | Management question it answers | Concrete retailer example |
 |---|---|---|
-| Guiding principles | What makes a good decision? | Collaborate and keep feedback visible |
-| Governance | Who decides within limits? | Change and supplier authority |
-| Value chain | Which activities create value? | Engage, design, deliver, support |
-| Practices and improvement | How do we work and learn? | Shared procedures, routed evidence |
+| **Guiding Principles** | What makes a good decision in any situation? | Focus on value, collaborate and promote visibility across store and web teams |
+| **Governance** | Who directs, sets limits, monitors compliance, and holds accountability? | Unified change authority limits and supplier communication policy |
+| **Value Chain** | What connected activities convert demand into live products and services? | Engaging store ops, planning releases, obtaining/building features, delivering and supporting |
+| **Management Practices** | What proven sets of organizational resources perform recurring work consistently? | Incident Management, Change Enablement, Problem Management, Supplier Management |
+| **Continual Improvement** | What does performance evidence tell us to refine next across every component? | Routing cross-channel checkout defect patterns to named improvement owners |
 
-## Common pitfalls
+## Entry discipline: Opportunity and Demand are triggers, not automatic work
 
-- **Treating the value system as an org chart.** Components describe steering and flow, not reporting lines.
-- **Letting each area optimise alone.** Local wins that export cost break system purpose.
-- **Skipping governance placement.** Unowned limits invite conflicting notices and risky changes.
-- **Confusing practices with chain activities.** Practices guide recurring work inside chain flow.
-- **Starving improvement of evidence.** Cross area learning stops when measures stay in local reports.
+Not every loud demand deserves immediate engineering effort. **Opportunity and Demand** are inputs entering the Value System, where **Governance** and **Guiding Principles** prioritize, sequence, and fund what enters the Value Chain. Without entry discipline, urgent local requests starve strategic cross-company improvements of shared database and network capacity.
 
-## Exam focus
+:::predict Predict before checking: a director proposes fixing conflicting supplier notices by reorganizing the company into five rigid reporting departments named "Governance Dept", "Value Chain Dept", "Practices Dept", "Principles Dept", and "Improvement Dept". Why does that misread the ITIL Value System?
+**The Value System describes interacting capabilities and flow, not an organizational reporting chart.** Splitting components into five separate departments would create new silos; instead, guiding principles, practices, governance, and continual improvement operate across all teams together.
+:::
 
-- Name the five components and the question each one answers.
-- Trace triggers from opportunity or demand to realised value.
-- Place governance limits and accountability before judging local actions.
-- Route performance evidence into improvement across components.
+:::warning Value System anti-patterns
+- **Treating the Value System as an org chart**: components represent coordinated system functions, not reporting hierarchies.
+- **Letting unfiltered demand flood the Value Chain**: every accepted trigger consumes finite specialist capacity; prioritize through governance and principles first.
+- **Confusing Management Practices with Value Chain activities**: practices are sets of resources and capabilities invoked across multiple value chain activities.
+- **Keeping improvement evidence trapped inside local departments**: cross-area bottlenecks disappear only when evidence feeds system-wide continual improvement.
+:::
 
-## Summary
-
-- the retailer value system map Start from the stated outcome, name the owner, and check the record that proves the result.
-- **The value system connects demand to value**: The ITIL value system describes how an organisation turns opportunity and demand into value through coordinated components.
-- **Components steer, govern, execute, and learn**: Each component answers a different management question.
-- **Opportunity and demand trigger the system**: The value system does not start with activity for its own sake.
-- **Opportunity and demand enter as triggers**: Value creation starts when opportunity or demand appears: a market opening, a consumer need, a regulatory duty, or a performance gap.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.1 checkpoints
+- Name the exact inputs (**Opportunity and Demand**), output (**Value**), and **five components** (**Guiding Principles**, **Governance**, **Value Chain**, **Management Practices**, **Continual Improvement**).
+- Classify scenario actions accurately: approval thresholds = **Governance**; recurring capability guides = **Practices**; end-to-end delivery flow = **Value Chain**; decision heuristics = **Guiding Principles**; recurring evidence-driven refinement = **Continual Improvement**.
+- Recognize the system's core purpose: **eliminating organizational silos** and aligning all components toward coherent value creation.
+:::

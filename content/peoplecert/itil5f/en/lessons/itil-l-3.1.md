@@ -22,86 +22,102 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Transit Platform Lifecycle Review
+A public transport authority operates a passenger information platform that started five years ago as a small city pilot. Today, live bus timetables, disruption alerts, ticketing links, and accessibility notices come from four different suppliers, yet nobody can state which lifecycle stage governs each capability. Timetable updates require fast weekly releases, while accessibility and supplier procurement changes demand thorough assurance. Without a shared **product and service lifecycle** and clear iteration loops, every routine release feels like an ad-hoc crisis.
+:::
 
-A transport authority runs a passenger information service that started as a single city pilot. Five years later, timetables, alerts, ticketing links, and accessibility guidance arrive from different suppliers, and no team can say which stage of the service life comes next. A major timetable change forces weekly releases, yet major incidents still expect a quarterly planning cycle. The service owner must show the full lifecycle, explain where iteration happens inside it, and stop treating every release as either a restart or a crisis.
+## How the product and service lifecycle works iteratively
 
-## What you need to know
+In ITIL Foundation (Version 5), the **product and service lifecycle** spans every stage from discovering a consumer need through design, acquire/build, transition, operate/deliver/support, continual improvement, and eventual retirement. Crucially, the lifecycle is **not a rigid one-way conveyor belt**: live operational feedback loops back into discovery, design, and build iteratively.
 
-### Lifecycle stages follow value, not project dates
-
-The product and service lifecycle describes the span from discovering a need, through design, building or acquiring, transitioning, operating, delivering and supporting, to improvement and retirement. Stages overlap in practice because feedback from operation can trigger redesign while the service still runs. Procurement, staffing, and governance decisions differ by stage, so misreading the stage leads to wrong approvals and wrong measures. A stable service needs operating measures, while a new offering needs discovery and design evidence.
-
-Locate the scenario in the lifecycle before judging urgency. A request to retire a duplicative alert channel belongs to a different decision type than a request to discover demand for a new channel.
-
-### Iteration happens inside the lifecycle
-
-Iteration means repeating stage work in short cycles using feedback, rather than completing every stage once in a long sequence. Discovery can be revisited after operating data arrives. Design can be tuned after transition lessons. Build work can proceed in increments that customers test early. Iteration does not remove stages; it schedules them repeatedly at a scale matched to risk and feedback speed. Weekly timetable releases need fast internal cycles inside a stable operating frame.
-
-Choose iteration when feedback is frequent and reversibility is high. Choose fuller assurance when risk, regulation, or cost of reversal is high. Exam options test that matching judgement.
-
-### Lifecycle ownership survives project endings
-
-Projects end, products and services persist. The lifecycle needs an owner who carries accountability across project boundaries: outcome quality, consumer experience, supplier performance, and retirement timing. Without that continuity, each project optimises its own deliverable and nobody owns the ageing service, the accumulating workarounds, or the decision to retire. Lifecycle thinking assigns the long view to a named role even when delivery is organised as temporary projects.
-
-Ask who owns the offering after the project closes. Orphaned ownership is the gap the lifecycle concept exists to prevent.
-
-### The lifecycle prevents orphan ownership
-
-Orphan services appear when build teams disband at launch and operators inherit undocumented choices. Lifecycle management keeps ownership, measures, and retirement criteria attached to the offering across stages. Continual improvement feeds each stage, while governance watches stage transitions where cost and risk jump. Sustainability also belongs here: retiring duplicated channels reduces supplier cost and user confusion at the same time.
-
-Ask which stage owns the current decision and which record proves the offering belongs there. Missing stage evidence usually means ownership, not effort, is the real gap.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the passenger information lifecycle map and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Map the passenger information service across its lifecycle and set iteration rules for the weekly timetable change.
-
-1. Place each current capability into discover, design, acquire or build, transition, operate, deliver and support, or retire.
-2. Mark capabilities with missing owners or missing measures as lifecycle risks in the record.
-3. Define the weekly iteration loop: timetable data check, small release, user notice, incident watch.
-4. Define the slower loop for accessibility and procurement changes that need fuller assurance.
-5. Set retirement criteria for duplicate alert channels, with consumer notice periods.
-6. Publish the lifecycle map in the service record and review it at each quarterly planning meeting.
-
-```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Iterative stages across the product and service lifecycle",
+  "caption": "Stages overlap and iterate based on operational feedback and risk rather than running once in a rigid straight line.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "disc", "role": "Stage 1", "label": "Discover & Design" },
+    { "id": "build", "role": "Stage 2", "label": "Acquire & Build" },
+    { "id": "trans", "role": "Stage 3", "label": "Transition" },
+    { "id": "ops", "role": "Stage 4", "label": "Operate, Deliver & Support" },
+    { "id": "ret", "role": "Stage 5", "label": "Improve or Retire" }
+  ],
+  "edges": [
+    { "from": "disc", "to": "build", "label": "validated scope" },
+    { "from": "build", "to": "trans", "label": "operable release" },
+    { "from": "trans", "to": "ops", "label": "readiness gate" },
+    { "from": "ops", "to": "ret", "label": "live evidence" }
+  ],
+  "steps": [
+    {
+      "label": "1. Discover real demand and shape constraints",
+      "note": "Validate passenger demand, accessibility laws, and funding scope before committing engineering or procurement spend.",
+      "activeNodes": ["disc"],
+      "states": { "disc": "Demand & design set" },
+      "badge": "Wrong stage measures create wrong approvals"
+    },
+    {
+      "label": "2. Acquire or build operable increments",
+      "note": "Build timetable feed updates or procure partner modules with monitoring, runbooks, and rollback criteria included from day one.",
+      "activeNodes": ["disc", "build"],
+      "activeEdge": "disc->build",
+      "states": { "build": "Increment built" },
+      "badge": "Projects end; lifecycle accountability continues"
+    },
+    {
+      "label": "3. Transition safely into live use",
+      "note": "Match assurance speed to risk: fast automated checks for reversible weekly timetable updates; deeper readiness gates for major accessibility or contract changes.",
+      "activeNodes": ["build", "trans", "ops"],
+      "activeEdge": "trans->ops",
+      "states": { "trans": "Gate passed", "ops": "Live service" },
+      "badge": "Iteration speed matches reversibility and risk"
+    },
+    {
+      "label": "4. Use live feedback to iterate or retire duplicate channels",
+      "note": "Operating evidence routes back into Discover/Design for improvements, or triggers planned retirement of overlapping legacy alert channels.",
+      "activeNodes": ["ops", "ret"],
+      "activeEdge": "ops->ret",
+      "states": { "ret": "Iterate or retire" },
+      "badge": "Retiring redundant channels cuts cost and user confusion"
+    }
+  ]
+}
 ```
 
-The map ends the restart habit. Weekly change becomes a planned iteration inside operation instead of a quarterly crisis. Slow decisions keep their assurance path. Stage ownership survives supplier changes because the record, not personal memory, carries the offering history.
+## Matching iteration cadence to risk and reversibility
 
-| Lifecycle stage | Typical decision | Evidence needed |
-|---|---|---|
-| Discover and design | Problem and solution shape | Demand and feasibility evidence |
-| Acquire and build | Make, buy, or partner | Cost, risk, and fitness tests |
-| Transition | Release into live use | Readiness and rollback plan |
-| Operate and support | Run and improve | Outcome and experience measures |
+Iteration does not mean skipping governance or rushing high-risk changes without testing. It means selecting the right cycle length for each class of work inside one continuous service frame:
 
-## Common pitfalls
+| Lifecycle stage | Typical decision | Core evidence required | Iteration cadence example |
+|---|---|---|---|
+| **Discover & Design** | Is demand real? What outcome and boundaries fit? | Usage data, legal duties, feasibility, exclusions | Revisited continuously as live support themes arrive |
+| **Acquire & Build** | Make, buy, or partner? Is it operable? | Total lifecycle cost, tests, runbooks, rollback plan | Weekly small builds for reversible timetable feeds |
+| **Transition** | Are people, data, support, and partners ready? | Readiness gates, reconciled data, trained desk | Lightweight automated checks for low-risk updates; full gate for high-risk shifts |
+| **Operate, Deliver & Support** | Are passengers achieving the outcome daily? | Outcome timeliness, alert accuracy, incident trends | Daily monitoring with structured feedback back to design |
+| **Improve & Retire** | Should we refine, replace, or decommission? | Value vs cost/risk evidence, consumer notice plan | Scheduled retirement of duplicate legacy alert channels |
 
-- **Treating the lifecycle as a one way conveyor.** Feedback legitimately returns work to earlier stages.
-- **Iterating everything at the same speed.** High risk changes need fuller assurance than timetable data fixes.
-- **Disbanding ownership at launch.** Operators inherit cost and risk that builders must help prevent.
-- **Ignoring retirement.** Duplicate channels consume money and confuse users until somebody retires them.
-- **Confusing project dates with stages.** A calendar milestone does not prove lifecycle readiness.
+## Lifecycle ownership outlives temporary projects
 
-## Exam focus
+Projects have fixed end dates; products and services keep running for years. When a project team disbands right after go-live and hands an undocumented service to operations, **orphan services** emerge: nobody owns ageing dependencies, accumulating workarounds, or eventual decommissioning.
 
-- Locate the offering stage before judging which decision or measure fits.
-- Match iteration speed to feedback frequency and reversal cost.
-- Keep ownership and retirement criteria attached across all stages.
-- Reject one pass only lifecycle descriptions in scenario options.
+Assigning one accountable **service owner** across all lifecycle stages guarantees continuity from initial concept through years of iterative releases right up to orderly retirement.
 
-## Summary
+:::predict Predict before checking: a transport manager proposes forcing every weekly bus timetable data refresh through the exact same 8-week governance board required for a multi-million-dollar ticketing supplier replacement. What lifecycle principle is being violated?
+**Matching iteration speed to risk and reversibility.** Weekly timetable updates are frequent, low-risk, and easily reversible, so they belong in a fast, standardized iteration loop. Heavy multi-week assurance should be reserved for high-risk, hard-to-reverse changes such as major accessibility shifts or supplier contracts.
+:::
 
-- the passenger information lifecycle map Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Lifecycle stages follow value, not project dates**: The product and service lifecycle describes the span from discovering a need, through design, building or acquiring, transitioning, operating, delivering and supporting, to improvement and retirement.
-- **Iteration happens inside the lifecycle**: Iteration means repeating stage work in short cycles using feedback, rather than completing every stage once in a long sequence.
-- **Lifecycle ownership survives project endings**: Projects end, products and services persist.
-- **The lifecycle prevents orphan ownership**: Orphan services appear when build teams disband at launch and operators inherit undocumented choices.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::warning Common lifecycle misconceptions
+- **Treating the lifecycle as a one-pass waterfall**: live operating evidence routinely loops back into discovery, design, and build.
+- **Running every change at one fixed speed**: high-risk regulatory changes need fuller assurance than routine reversible updates.
+- **Disbanding ownership when the launch project closes**: orphaned services accumulate hidden support cost and never get cleanly retired.
+- **Ignoring retirement**: leaving duplicate legacy alert channels running wastes supplier budget and confuses passengers.
+:::
+
+:::exam-lens ITIL Foundation (Version 5) objective itil-3.1 checkpoints
+- Locate any scenario in the exact **product and service lifecycle stage** (Discover, Design, Acquire/Build, Transition, Operate/Deliver/Support, Improve/Retire) before choosing measures or approvals.
+- Understand **iterative progression**: stages repeat in feedback-driven cycles sized to **risk, feedback speed, and reversal cost**.
+- Keep **named lifecycle ownership** and explicit **retirement criteria** attached to the offering long after initial build projects close.
+:::

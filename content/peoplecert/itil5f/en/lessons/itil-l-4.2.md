@@ -22,90 +22,53 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Invoice-Matching Automation Review
+A finance shared-services center plans to automate supplier invoice matching. In the kickoff meeting, operations invokes "focus on value" to push for immediate speed, clerks invoke "keep it simple" to defend legacy manual sign-offs, and internal audit insists nothing moves without transparent evidence. When teams wield individual ITIL Guiding Principles as isolated slogans, decisions stall. Effective management applies all **seven guiding principles** together as an interacting set.
+:::
 
-A finance shared service introduces automated invoice matching. One team quotes the principle of focusing on value to justify a faster process, another cites keeping things simple to defend the old manual checks, and a third warns that progress must be visible before auditors accept savings. The service owner needs all seven principles stated plainly, with guidance on which principle leads in which situation and how conflicts get resolved without turning principles into slogans for pet projects.
+## The seven ITIL Guiding Principles in action
 
-## What you need to know
+Each guiding principle is a universal recommendation that steers decisions regardless of organization size, technology stack, or governance structure. Know all seven names accurately and tie each one to concrete observable behaviour:
 
-### Seven principles steer without scripting
-
-The seven guiding principles are: focus on value, start where you are, progress iteratively with feedback, collaborate and promote visibility, think and work holistically, keep it simple and practical, and optimise and automate. They guide decisions rather than prescribing steps for every task. A principle leads when the scenario stresses its concern, while the other principles remain as checks. Exam options often quote one principle correctly and the other six incorrectly, so each principle needs exact wording in memory.
-
-Memorise the seven names exactly and attach one observable behaviour to each. Recognition speed matters because scenario wording varies while principle names stay stable.
-
-### Principles interact as a set
-
-Real decisions rarely honour one principle in isolation. Automation without visibility worries auditors. Simplification without starting point analysis can break controls that exist for legal reasons. Iteration without holistic thinking can speed one step while burdening finance partners downstream. The skill is sequencing: lead with the principle that matches the dominant risk, then apply the remaining principles as constraints and measures.
-
-When two principles seem to conflict, look for the option that sequences them with feedback and visibility. Single principle absolutism is a reliable wrong answer pattern.
-
-### Principles become habits through routines
-
-Guiding principles change little as posters. They change behaviour when routines invoke them: planning reviews ask what value means for whom, architecture reviews ask what the current state supports, and improvement reviews ask what feedback arrived. Teams that embed principle checks into existing ceremonies get the benefit without extra bureaucracy. Teams that recite principles annually and decide by habit get neither.
-
-Look for principles inside recurring decisions and reviews. Wall charts without routines are decoration.
-
-### Principles connect to the value system
-
-Principles sit above governance and practices as decision guidance. Governance sets limits inside which principle led choices operate. Practices supply proven methods that principles help select and adapt. Continual improvement tests principle led choices against outcomes and revises habits. That placement explains why principles appear in strategy, governance, and improvement answers at the same time.
-
-Classify a principle action as steering, not execution. Choosing to pilot with feedback is principle led governance of the work, while running the pilot is value chain activity.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the invoice matching principle sequence and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Apply all seven principles to the invoice matching decision and write the sequencing rationale.
-
-1. Focus on value: define auditor accepted savings and cycle time gain in consumer terms.
-2. Start where you are: inventory current checks, exceptions, and staff expertise before redesigning.
-3. Progress iteratively: pilot on one invoice family with feedback before fleet rollout.
-4. Collaborate and promote visibility: publish pilot measures to finance, audit, and suppliers.
-5. Think and work holistically: include payment risk, supplier relations, and month end peaks.
-6. Keep it simple and practical, then optimise and automate only the proven stable steps.
-
-```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
-```
-
-The rationale shows sequencing instead of slogan trading. Value focus cannot erase control needs, so the pilot runs inside audit visibility. Automation waits until the simplified process proves stable. That order respects every principle while giving iteration the lead role during rollout uncertainty.
-
-| Principle | Observable behaviour | Paired check |
+| Guiding principle | Observable behaviour in practice | Invoice-matching application |
 |---|---|---|
-| Focus on value | Outcome measures first | Include consumer cost |
-| Start where you are | Inventory current reality | Reuse proven strengths |
-| Progress iteratively | Pilot with feedback | Widen visibility |
-| Collaborate and promote visibility | Shared measures and decisions | Holistic outcome view |
-| Think and work holistically | Whole flow considered | Simple practical steps |
-| Keep it simple and practical | Remove needless steps | Automate stable work |
-| Optimise and automate | Automate proven steps | Feedback after change |
+| **1. Focus on value** | Map every activity directly or indirectly to consumer outcomes, cost, risk, and experience | Define auditor-accepted cycle-time gain and error reduction, not raw automation count |
+| **2. Start where you are** | Measure and observe current reality directly before rebuilding from scratch; reuse what works | Inventory existing invoice checks, exception rates, and staff knowledge before redesigning |
+| **3. Progress iteratively with feedback** | Break large changes into small, testable increments and adapt from real feedback | Pilot automated matching on one low-risk supplier family before fleet-wide rollout |
+| **4. Collaborate and promote visibility** | Involve affected groups early and publish real work, bottlenecks, and metrics openly | Share weekly pilot accuracy and exception trends with finance, audit, and suppliers |
+| **5. Think and work holistically** | Consider how people, processes, technology, and partners interact across the entire flow | Account for month-end peaks, supplier payment delays, and audit trails together |
+| **6. Keep it simple and practical** | Use the minimum number of steps needed to achieve the outcome; drop steps that add no value | Eliminate redundant manual approval stamps while preserving mandatory legal controls |
+| **7. Optimize and automate** | Simplify and stabilize the workflow first, then automate repetitive, well-understood tasks | Automate proven, low-exception invoice rules only after manual clutter is removed |
 
-## Common pitfalls
+## Sequencing principles instead of quoting isolated slogans
 
-- **Memorising slogans without behaviour.** Exam scenarios test observable action, not recitation.
-- **Letting one principle veto all others.** Principles interact, so sequencing usually beats absolutism.
-- **Automating before simplifying.** Automation of a messy process preserves the mess at higher speed.
-- **Hiding pilot results.** Visibility is what lets auditors and partners trust iteration.
-- **Ignoring the starting point.** Current controls may exist for legal reasons that design must honour.
+Real-world decisions rarely rely on one principle alone. Applying a single principle without the others creates predictable failures:
+- **Automating without simplifying** (`Optimize and automate` without `Keep it simple and practical`) executes a broken process faster and multiplies bad exceptions.
+- **Simplifying without checking reality** (`Keep it simple` without `Start where you are`) accidentally deletes a manual check that existed for a binding tax or legal regulation.
+- **Iterating without visibility** (`Progress iteratively` without `Collaborate and promote visibility`) alarms auditors and partners who see rapid changes without shared evidence.
 
-## Exam focus
+Lead with the principle matching the primary risk in the scenario, then apply the remaining six as guardrails.
 
-- Recite the seven principles exactly and attach one behaviour to each name.
-- Lead with the principle matching the dominant risk, then apply the rest as checks.
-- Sequence simplification before automation in efficiency scenarios.
-- Use visibility and feedback to resolve principle conflicts.
+## Embedding principles into daily routines
 
-## Summary
+Principles printed on a wall poster change nothing. They shape real outcomes when embedded into existing governance and operational ceremonies:
+- **Planning reviews** ask: *Which consumer outcome does this serve (Focus on value), and what proven assets can we reuse (Start where you are)?*
+- **Design and architecture reviews** ask: *How does this affect upstream/downstream teams (Think and work holistically), and which redundant steps can we cut before automating (Keep it simple -> Optimize and automate)?*
+- **Sprint and release reviews** ask: *What real feedback arrived from the last increment, and who still needs visibility (Progress iteratively + Collaborate and promote visibility)?*
 
-- the invoice matching principle sequence Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Seven principles steer without scripting**: The seven guiding principles are: focus on value, start where you are, progress iteratively with feedback, collaborate and promote visibility, think and work holistically, keep it simple and practical, and optimise and automate.
-- **Principles interact as a set**: Real decisions rarely honour one principle in isolation.
-- **Principles become habits through routines**: Guiding principles change little as posters.
-- **Principles connect to the value system**: Principles sit above governance and practices as decision guidance.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::predict Predict before checking: an IT lead wants to deploy robotic process automation (RPA) immediately onto a 19-step manual invoice approval process that has a 35% rework rate and three redundant manager signatures. Which two guiding principles show why automating immediately is the wrong sequence?
+**Keep it simple and practical** and **Optimize and automate.** You must **optimize and simplify** the workflow first (removing redundant approvals and stabilizing the 35% rework causes) before automating; automating a broken process merely generates errors faster.
+:::
+
+:::warning Common guiding-principle mistakes
+- **Treating principles as competing slogans**: single-principle absolutism ignores the guardrails supplied by the other six principles.
+- **Automating messy workflows**: always simplify and stabilize before introducing automation.
+- **Throwing away working controls**: `Start where you are` demands direct observation of what already works (and why legal controls exist) before redesigning.
+- **Treating principles as execution scripts**: principles sit at the steering level of the Value System; Value Chain activities and Management Practices execute the work.
+:::
+
+:::exam-lens ITIL Foundation (Version 5) objective itil-4.2 checkpoints
+- Recognize all **seven guiding principles** by exact name and match each to concrete operational behaviour.
+- Sequence **Keep it simple and practical** and **Optimize** strictly ahead of **Automate**.
+- Look for answers that **combine multiple principles** (for example, iterating with visible feedback while starting from observed reality) rather than letting one principle override all others.
+:::

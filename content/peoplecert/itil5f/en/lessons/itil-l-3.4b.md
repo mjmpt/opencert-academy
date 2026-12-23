@@ -22,92 +22,56 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Storm-Week Utility Service Review
+A regional water utility runs leakage alerts, resident SMS notifications, and field repair crew dispatch on one digital platform. During a severe storm week, alert traffic triples: platform servers stay at 99.98% uptime, yet two uncoordinated dispatch queues send duplicate repair jobs to field crews and vague resident SMS templates trigger a flood of repeat phone calls. Explaining why a "100% green server dashboard" coincided with angry customers requires separating **Operate**, **Deliver**, and **Support** activities.
+:::
 
-A water utility operates leakage alerts, customer messaging, and field crew coordination through one platform. During a storm week, alert volume triples, message templates confuse residents, and crews receive duplicate jobs from two queues. The platform itself stayed available, yet customers judged the service by missed visits and vague messages. The duty manager must separate operating the platform from delivering the outcome and supporting the people who depend on both.
+## Drawing clear boundaries: Operate vs Deliver vs Support
 
-## What you need to know
+Once a service passes Transition into live use, three distinct operational activities protect value every day. Each activity owns a different object and a different set of performance measures:
 
-### Operation keeps capabilities running
+| Live activity | Object it owns | Core question | Storm-week evidence |
+|---|---|---|---|
+| **Operate** | Running technical capabilities and infrastructure | Are platform components available, secure, patched, and within capacity? | Platform uptime 99.98%, cloud capacity headroom held |
+| **Deliver** | Ongoing handover of the agreed outcome to consumers | Are accurate outcomes reaching residents and crews cleanly on time? | **Failed**: two overlapping queues dispatched duplicate crew jobs; missed visits rose |
+| **Support** | Restoring and guiding people when faults or confusion occur | Are affected residents and staff informed, assisted, and recovered quickly? | **Failed**: vague SMS templates triggered repeat calls and long hold queues |
 
-Operation covers the daily running of capabilities: monitoring, capacity, reliability, security, and routine administration. Availability metrics live here, along with patching, backup verification, and supplier performance checks. Operation is necessary and often invisible when it works. Its measures describe platform health, which is important evidence but never the whole service story.
+Notice why blending these three hides real harm: celebrating green **Operate** dashboards (uptime) masks broken **Deliver** workflows (duplicate jobs) and weak **Support** communications (confusing resident updates).
 
-When a scenario praises uptime during a poor outcome week, classify uptime as operation evidence and keep looking for delivery and support evidence beside it.
+## Turning Support into a lifecycle sensor instead of a defect sink
 
-### Delivery creates the consumer outcome
+Support teams hear the first honest truth about every product and service. If incident trends, repeat resident calls, and field-crew workarounds stay trapped inside help-desk KPIs, **Design** and **Build** teams ship the exact same defects into the next release.
 
-Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promised times. Delivery measures outcome timeliness, accuracy, and experience under normal and peak conditions. Duplicate jobs and vague templates are delivery failures even when servers hum contentedly in the background.
+Healthy service organizations wire a **structured hand-back path** from Support into **Problem Management** and product backlogs:
+- Quantify recurring support themes (for example, 420 repeat calls traced to ambiguous storm SMS wording).
+- Route verified root causes (the dual dispatch queues and unclear templates) directly to engineering and service design with real ticket evidence attached.
+- Track how many recurring support defects actually convert into permanent fixes so customers experience fewer failures instead of merely faster apologies.
 
-Judge delivery by consumer outcome records, not by internal activity counts. Crews receiving one correct job on time proves more than a dashboard full of green platform checks.
+## Coordinating peak-mode triggers across all three activities
 
-### Boundaries between operate, deliver, and support
-
-Operate keeps the capability running: capacity, availability, and platform health. Deliver puts value into consumers hands: provisioning, fulfilment, and outcome handover. Support helps people succeed and recovers them when things fail. Confusing these duties produces familiar errors, such as support teams tuned for tickets while delivery defects keep creating them. Clear boundaries let each activity measure what it owns: health, outcome receipt, and recovery quality respectively.
-
-Classify the work by its object: the running capability, the consumer outcome, or the person needing help. The three measures differ.
-
-### Support insight must reach design
-
-Support teams hear the first honest version of every service. When tickets, complaints, and workarounds stay inside support metrics, design and build repeat the same defects in the next release. Structured hand-back routes recurring themes into problem management and product backlog items with evidence attached. The support desk then becomes a sensor for the lifecycle rather than a sink for its defects, and consumers feel fixes instead of explanations.
-
-Track how many support themes become backlog items. A support organisation whose insights never reach design is a dead end for learning.
-
-### Support restores and guides people
-
-Support helps consumers recover value when something fails or confuses them. It includes incident handling, request fulfilment, guidance, workarounds, and honest communication until resolution. Support quality shapes trust as strongly as the original failure. A clear message during a storm can preserve confidence while repair crews work, which is why communication templates belong in support readiness.
-
-In scenarios, separate fixing the technical cause from supporting the affected people. The right answer often does both, in that order of visibility to the consumer.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the storm week service review and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Run the storm week review across operation, delivery, and support, then fix the duplicate job cause.
-
-1. Confirm operation facts: availability, capacity headroom, and supplier performance during the storm peak.
-2. Measure delivery facts: alert accuracy, duplicate job rate, message clarity complaints, and visit completion.
-3. Review support facts: contact wait, template clarity, resolution updates, and repeat contacts.
-4. Trace duplicate jobs to the two queues and assign one queue owner with a merge rule.
-5. Rewrite resident templates for storm conditions with plain next step and timing information.
-6. Set peak mode triggers so staffing, templates, and queue rules change together before the next storm.
+Severe storms, tax deadlines, and seasonal retail peaks stress **Operate**, **Deliver**, and **Support** simultaneously. Instead of improvising during a crisis, define pre-agreed **peak-mode triggers** that shift all three together:
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+Water utility storm-mode trigger (Alert rate > 2x baseline):
+- Operate:  Verify auto-scaling capacity and supplier SMS gateway throughput
+- Deliver:  Enforce single merged crew dispatch queue with deduplication rule
+- Support:  Activate plain-language storm SMS templates (next step + ETA) + surge call rota
+- Proof:    First-visit repair accuracy holds; repeat status-check calls drop by half
 ```
 
-The review honours operation without letting it claim the whole verdict. Delivery evidence names the consumer harm, and support evidence names the trust harm. Fixing queues and templates together shows why the three activities need one duty manager during peak events instead of three separate reports.
+:::predict Predict before checking: during a winter storm outage, engineers restore the backend database in 20 minutes, yet customer satisfaction plunges because residents received zero updates for two hours and kept phoning an overwhelmed call center. Which two live activities diverged?
+**Operate** succeeded quickly (technical restoration in 20 minutes), while **Support** (and consumer communication) failed to guide affected people during recovery. In ITIL, restoring technical components and supporting affected people are distinct duties that must run together.
+:::
 
-| Activity | Core question | Storm week evidence |
-|---|---|---|
-| Operate | Are capabilities running? | Platform stayed available |
-| Deliver | Is the outcome reaching people? | Duplicate jobs and missed visits |
-| Support | Are people guided to recovery? | Vague templates and repeat calls |
+:::warning Live-operations anti-patterns
+- **Reporting server uptime as total service success**: customers experience completed visits and clear updates, not green CPU charts.
+- **Measuring busyness as delivery**: dispatching duplicate field jobs inflates activity volume while degrading actual outcomes.
+- **Fixing technical root causes without updating support communication**: clear resident templates preserve trust while repair crews are still in transit.
+- **Treating Support as a dead-end ticket sink**: recurring incidents and workarounds must feed Problem Management and Design backlogs.
+:::
 
-## Common pitfalls
-
-- **Reporting uptime as service success.** Customers judge visits and messages, not server health alone.
-- **Counting internal activity as delivery.** Jobs created twice look busy while outcomes fail.
-- **Fixing technology without templates.** Residents need guidance while crews travel to repairs.
-- **Running peak mode by habit.** Storm triggers must change staffing, queues, and messages together.
-- **Overlooking duplicate queues.** Two correct looking queues can still break one outcome.
-
-## Exam focus
-
-- Separate operate, deliver, and support measures in incident reviews.
-- Judge delivery by consumer outcome timeliness, accuracy, and experience.
-- Treat communication quality as support work with readiness needs.
-- Use peak triggers that adjust operation, delivery, and support together.
-
-## Summary
-
-- the storm week service review Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Operation keeps capabilities running**: Operation covers the daily running of capabilities: monitoring, capacity, reliability, security, and routine administration.
-- **Delivery creates the consumer outcome**: Delivery is the ongoing provision of the service outcome to consumers: alerts sent correctly, jobs coordinated once, messages understood, and commitments met at the promised times.
-- **Boundaries between operate, deliver, and support**: Operate keeps the capability running: capacity, availability, and platform health.
-- **Support insight must reach design**: Support teams hear the first honest version of every service.
-- **Support restores and guides people**: Support helps consumers recover value when something fails or confuses them.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-3.4 live-service checkpoints
+- Separate **Operate** (running capability health/capacity), **Deliver** (accurate, timely consumer outcome handover), and **Support** (restoring and guiding people through incidents and requests).
+- Judge **Delivery** by consumer outcome accuracy and timeliness, never by internal activity volume or server uptime alone.
+- Route recurring **Support** themes and workarounds back into **Problem Management** and **Design/Build** backlogs as continuous lifecycle input.
+:::

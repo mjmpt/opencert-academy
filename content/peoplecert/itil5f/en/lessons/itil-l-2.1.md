@@ -22,86 +22,91 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Retail Store Checkout Failure Review
+A retail chain rolls out a new mobile app for reporting self-checkout hardware faults. The app passes every engineering test, yet two weeks later store managers are back to queueing paper forms, field technicians arrive without replacement scanners, and the external repair vendor rejects tickets because its help desk uses incompatible fault codes. Fixing only the mobile app will not repair store queues; the failure spans all **four dimensions** of product and service management simultaneously.
+:::
 
-A retail chain launches self checkout repairs through a new app, but stores still queue paper forms, technicians lack parts, and the supplier help desk uses different ticket codes. Sales improved for one week, then complaints returned. The operations director asks why a sound app failed in stores, and the improvement lead insists the answer involves people, workflow, technology, and partners together rather than another app patch. The review needs the four dimensions as a practical checklist for the next incident.
+## The four dimensions shaping every digital product and service
 
-## What you need to know
+ITIL Foundation (Version 5) evaluates every product, service, and improvement through **four interdependent dimensions** (while external political, economic, social, technological, legal, and environmental factors constrain all four from outside):
 
-### Four dimensions shape every service
+| Dimension | What it covers | Retail checkout failure signal | Joint remediation focus |
+|---|---|---|---|
+| **Organizations and People** | Roles, skills, culture, staffing cover, communication, and incentives | Peak-hour store shifts lack trained troubleshooters; managers revert to paper | Align shift coverage, concise hands-on training, and clear escalation roles |
+| **Information and Technology** | Applications, databases, telemetry, knowledge bases, and data quality | Field technicians cannot view prior fault history from the app in the field | Expose live asset and fault history cleanly on technician mobile devices |
+| **Partners and Suppliers** | External vendors, contracts, parts logistics, and shared service terms | External repair vendor uses different fault codes and delays spare parts | Synchronize fault code mappings and enforce spare-part staging commitments |
+| **Value Streams and Processes** | End-to-end workflows, handoffs, approvals, and coordination steps | Paper forms bypass the app; parts ordering triggers after technician arrival | Unify intake-to-parts dispatch into one single workflow measured by first-visit fix |
 
-The four dimensions of product and service management are organisations and people, value streams and processes, information and technology, and partners and suppliers. Each dimension influences cost, risk, experience, and outcome, and weakness in any one dimension can defeat strength in the others. The app in the scenario sits mainly in information and technology. Queues, parts shortages, and ticket code mismatch live in the other three dimensions.
+Weakness in any single dimension can cancel out excellence in the other three. A well-engineered app (**Information and Technology**) fails completely when parts logistics (**Partners and Suppliers**), dispatch workflows (**Value Streams and Processes**), and shift skills (**Organizations and People**) are left unaligned.
 
-When a fix touches only technology, test the other three dimensions before accepting it. Exam options reward balanced diagnosis over single dimension enthusiasm.
+## Interactive decision lab: diagnosing across all four dimensions
 
-### Holistic means jointly optimised
+Walk through two governance choices in the retail operations review to avoid single-dimension patching and avoid creating new departmental silos.
 
-A holistic approach considers the dimensions together and optimises the whole outcome rather than one part. Local optimisation is a recurring failure pattern: a faster app step that creates a slower store queue, or a cheaper supplier clause that raises internal handling cost. Holistic management watches interactions, balances trade offs, and accepts a small loss in one dimension for a larger gain in the total outcome.
-
-Judge options by total outcome across dimensions. An answer that improves one measure while exporting cost to users or partners usually fails the holistic test.
-
-### Dimension trade-offs must be decided explicitly
-
-Holistic management is tested when dimensions pull against each other. A cheaper partner weakens control. Stronger technology security slows the process for busy users. More automation cuts people costs and raises skill demands. None of these trade-offs resolves itself, and pretending otherwise lets the loudest dimension win by default. Mature service design records the trade-off, names who decided it, and states what will be measured to learn whether the choice was right.
-
-Prefer answers that surface the trade-off and assign the decision. Harmony language without a decision mechanism is a warning sign.
-
-### Dimensions guide diagnosis, not silos
-
-The dimensions are a thinking aid, not four new departmental empires. Assigning one dimension to one team permanently recreates the silo problem the model exists to prevent. Instead, use the dimensions in reviews, incident learning, and improvement planning so missing people, process, information, or partner factors surface early. Ownership of the whole outcome stays with the service owner.
-
-In a scenario, expect the correct action to convene the affected dimensions around one outcome review. Reject options that hand the problem to a single dimension owner and close it there.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the retail four dimension review and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Run the retail incident review through all four dimensions and produce one joint action list.
-
-1. Restate the outcome failure at the store counter, including queue time and repeat visits.
-2. Examine organisations and people: skills, staffing, incentives, and communication at peak hours.
-3. Examine value streams and processes: form handling, parts flow, and ticket code alignment.
-4. Examine information and technology: app behaviour, data quality, and technician access to records.
-5. Examine partners and suppliers: parts availability, help desk codes, and response commitments.
-6. Agree one joint fix per weak dimension with a shared outcome measure and a review date.
-
-```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "Balancing the four dimensions in the retail checkout recovery",
+  "prompt": "Make two consecutive management decisions to fix store self-checkout repairs as one connected system.",
+  "trademark": "Illustrative service management exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Step 1: After complaints surge, the app product team proposes releasing a faster mobile UI next week so store staff can submit tickets 30 seconds quicker. Meanwhile, technicians still lack spare parts and vendor fault codes still bounce. How should the operations director respond?",
+      "choices": [
+        {
+          "label": "Convene store ops, app engineering, dispatch workflow leads, and the parts supplier around one shared outcome (first-visit repair completion) and fix the weak link in all four dimensions together",
+          "outcome": "Balanced cross-dimensional recovery",
+          "verdict": "best",
+          "explain": "Optimizing one dimension (a faster UI) while ignoring staffing, dispatch workflow, and supplier code mismatch is local optimization. Joint optimization across all four dimensions repairs the actual store outcome.",
+          "next": "d2"
+        },
+        {
+          "label": "Fund the faster mobile UI release first and ask stores to stop using paper forms immediately",
+          "outcome": "Local technology optimization",
+          "verdict": "avoid",
+          "explain": "Shaving 30 seconds off ticket entry does nothing when parts arrive late and vendor codes bounce; stores will keep using workarounds until the other three dimensions are fixed."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Step 2: Someone suggests assigning permanent executive owners to four separate 'Dimension Departments' so each department optimizes its own dimension independently. Should the director adopt that structure?",
+      "choices": [
+        {
+          "label": "Yes, separate permanent Dimension Departments ensure every dimension gets its own KPI targets",
+          "outcome": "Recreates organizational silos",
+          "verdict": "avoid",
+          "explain": "The four dimensions are a diagnostic lens, not four new silos. Separate dimension empires optimize local metrics at the expense of the consumer outcome."
+        },
+        {
+          "label": "No, keep outcome ownership with the Service Owner and use the four dimensions as a shared review lens across teams, recording explicit trade-offs whenever dimensions pull against each other",
+          "outcome": "Whole-system governance preserved",
+          "verdict": "best",
+          "explain": "Keeping unified outcome ownership while checking all four dimensions together ensures trade-offs (such as stronger security vs speed, or vendor cost vs control) are decided explicitly for total value."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The review stops the app only narrative. Each dimension contributes one testable weakness and one fix, all tied to first visit completion. That shared outcome prevents a dimension owner from declaring victory while queues persist in stores.
+## Making cross-dimensional trade-offs explicit
 
-| Dimension | Store failure signal | Joint fix focus |
-|---|---|---|
-| Organisations and people | Uncovered peak hours | Staffing and skills cover |
-| Value streams and processes | Paper forms bypass app | One aligned ticket path |
-| Information and technology | Technicians lack records | Shared accurate data |
-| Partners and suppliers | Parts and codes mismatch | Aligned commitments |
+Balanced management does not mean every dimension gets everything it wants simultaneously. Dimensions routinely pull in opposite directions:
+- Tighter **technology** access controls can slow down store staff **processes**.
+- A cheaper **supplier** contract can increase internal **people** coordination overhead.
+- Higher **automation** cuts repetitive labor while raising specialist **skill** demands.
 
-## Common pitfalls
+Mature management surfaces those trade-offs openly, names the accountable decision owner, and judges the choice by **total consumer outcome** rather than letting one loud department optimize its own narrow metric while exporting cost to everyone else.
 
-- **Patching the app only.** Technology strength cannot fix staffing, process, or partner gaps.
-- **Creating four dimension silos.** Permanent dimension empires recreate the problem the model prevents.
-- **Optimising one measure.** A faster step that lengthens queues loses on total outcome.
-- **Blaming stores for resistance.** Resistance often reports a real dimensional weakness.
-- **Reviewing dimensions separately.** Interactions between dimensions cause most service failures.
+:::predict Predict before checking: tightening security authentication on the retail repair app improves security compliance scores by 100%, yet adds four extra manual login screens during rush hour, doubling store checkout queue lengths. Does this represent balanced four-dimensional management?
+**No.** That is **local optimization** of one dimension (Information and Technology security) while degrading People and Value Streams outcomes. A balanced design achieves the security control cleanly (for example, SSO badge tap) without exporting excessive delay to busy store staff.
+:::
 
-## Exam focus
-
-- Name all four dimensions and locate the failure in each before choosing a fix.
-- Judge options by total outcome, not by a single dimension measure.
-- Keep outcome ownership with the service owner across dimensions.
-- Treat dimension silos as a wrong answer pattern.
-
-## Summary
-
-- the retail four dimension review Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Four dimensions shape every service**: The four dimensions of product and service management are organisations and people, value streams and processes, information and technology, and partners and suppliers.
-- **Holistic means jointly optimised**: A holistic approach considers the dimensions together and optimises the whole outcome rather than one part.
-- **Dimension trade-offs must be decided explicitly**: Holistic management is tested when dimensions pull against each other.
-- **Dimensions guide diagnosis, not silos**: The dimensions are a thinking aid, not four new departmental empires.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-2.1 checkpoints
+- Memorize all **four dimensions**: **Organizations and People**, **Information and Technology**, **Partners and Suppliers**, and **Value Streams and Processes**.
+- Reject single-dimension fixes (especially technology-only patches) when symptoms show people, workflow, or supplier gaps.
+- Treat the four dimensions as a **joint review lens**, never as four permanent departmental silos.
+- Evaluate trade-offs by **total end-to-end outcome** and record explicit decisions when dimensions pull against each other.
+:::

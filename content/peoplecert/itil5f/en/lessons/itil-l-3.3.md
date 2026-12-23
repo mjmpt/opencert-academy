@@ -22,85 +22,86 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Logistics Fleet Replacement Decision
+A regional logistics company must replace aging route-planning software across twelve depots. Finance is staring at three very different proposals: a standard off-the-shelf SaaS tool with the lowest year-one license fee, a ground-up internal custom build, and a regional partner platform adapted for three specialized cold-chain depots. Choosing wisely in **Acquire and Build** means evaluating total lifecycle cost (including integration, training, support, and exit terms), guarding standard product upgrade paths through configuration discipline, and proving **operability** before Transition.
+:::
 
-A logistics group must replace route planning tools across depots. One vendor offers a standard product with weak local rules, an internal team proposes a custom build, and a regional partner suggests adapting its platform for three depots. Finance sees three prices, operations sees three risk profiles, and the sponsor wants a decision rule that weighs outcome fit, total cost, speed, skills, and exit cost before anyone signs. The lifecycle stage is acquire and build, and the record must prove the choice.
+## Comparing Make, Buy, and Partner on total lifecycle value
 
-## What you need to know
+Headline license price or initial development cost tells only a fraction of the financial and operational story. Every Acquire or Build choice must weigh six factors together over the offering's full useful life: **outcome fit**, **total lifecycle cost** (build/license + integration + training + ongoing support + exit cost), **time to value**, **risk**, **required internal skills**, and **upgrade/exit flexibility**.
 
-### Acquire or build is a value decision
+| Sourcing option | Primary strength | Hidden lifecycle cost to price upfront | Governance discipline required |
+|---|---|---|---|
+| **Acquire (Buy standard)** | Faster time to value, vendor roadmap and support | Integration effort, fit gaps, data migration, and contract exit lock-in | Prefer **configuration** over deep core customization so upgrades keep working |
+| **Build (Make internally)** | Exact fit for unique legal or competitive rules | Ongoing engineering payroll, security patching, on-call support, staff turnover risk | Build **operability** (monitoring, runbooks, rollback, access control) alongside features |
+| **Partner (Co-adapt)** | Domain expertise and shared regional delivery | Partner dependency, shared IP/change rights, contractual notice clauses | Define clear adaptation boundaries, joint governance, and clean exit terms |
 
-Acquire and build activities create or obtain the offering elements needed for the outcome: software, devices, supplier services, configuration, data, and documentation. The decision compares fit to outcome, total cost over the useful life, time to value, risk, skills required, and ability to exit or change later. Licence price alone misleads because support, integration, training, and replacement cost often dominate. Exam scenarios hide those costs in plain sight for the careful reader.
+## Interactive decision lab: choosing and gating the route-planning build
 
-Read every cost mention as part of the decision. Training, integration, and exit terms belong beside the headline price in the comparison table.
+Work through two consecutive Acquire and Build governance calls for the twelve-depot logistics rollout.
 
-### Configuration protects standard fit
-
-When buying a standard product, configuration adapts settings, workflows, and data to local needs without rewriting the core. Excessive customisation can destroy upgrade paths and supplier support value. The design record should state which local rules truly matter, which habits can change, and where the product must remain standard. That discipline keeps acquire decisions economical across the fleet.
-
-Prefer configuration for local variation unless a legal or outcome critical rule demands deeper change. Options that customise everything usually signal cost and support risk.
-
-### Build outputs must prove readiness for transition
-
-Build work produces more than a configured service. It produces test evidence, monitoring hooks, deployment and rollback procedures, and operational documentation that transition will rely on. When build teams treat those artefacts as paperwork, transition inherits an unproven offering and discovers gaps live. The acquire and build activities therefore carry explicit exit criteria shared with transition, so readiness is demonstrated by artefacts rather than asserted in a meeting.
-
-Judge build completeness by transition artefacts: tested rollback, dashboards, runbooks, and support readiness, not only feature checklists.
-
-### Build work needs operability from the start
-
-Building includes coding, configuration, testing, documentation, training material, and operational readiness. Operability means monitoring, support procedures, access control, backup, and known failure handling exist before transition. A build that cannot be supported becomes an incident generator with a launch date. Lifecycle thinking therefore judges build outputs by the operating burden they create, not only by feature completeness.
-
-Ask what the support team receives at handover. Run books, measures, and trained staff are build deliverables, not transition afterthoughts.
-
-Verification needs a fresh observation, not a memory of the change just made. Reopen the ticket record for the route planning acquire decision and compare the before value, the action taken, and the after value in the same fields. Check persistence as well as the immediate result: a setting saved in the wrong place, a role granted to the wrong group, or a document linked from the wrong service record will pass a quick glance and fail at the next audit or the next incident. Look sideways at neighbours too. If a supplier record changed, confirm the service consumer record still points at the live contract. If a value stream map changed, confirm the owner and the current step counts still match the team board. If a practice guide was updated, confirm the local procedure points at the new version and not at a downloaded copy that nobody owns any more. Record the exact source you consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to log in again. That habit turns a plausible answer into evidence, and evidence is what exam options reward when two choices sound helpful but only one matches the stated goal, scope, and constraint.
-
-## How it works in practice
-
-Compare the three route planning options using one decision record that finance and operations both trust.
-
-1. Score each option against the outcome rules, including depot differences and legal driving limits.
-2. Total the cost over the expected life: licence or build, integration, training, support, and exit.
-3. Test customisation depth against upgrade and support consequences for the standard product.
-4. Assess skills needed internally and from partners, with hiring or training actions priced.
-5. Pilot the leading option in one depot and measure outcome, experience, and support load.
-6. Sign only after transition readiness, operability, and exit terms sit in the same record.
-
-```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Governing the route-planning make, buy, or partner decision",
+  "prompt": "Make two consecutive Acquire and Build decisions that protect total lifecycle value and operational readiness.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Step 1: The off-the-shelf SaaS vendor has the lowest year-one license fee, but depot managers demand rewriting 14 core vendor modules so the software mimics every legacy spreadsheet quirk. What should the service owner recommend?",
+      "choices": [
+        {
+          "label": "Compare total lifecycle cost (integration, training, support, exit) across options, adapt the standard product via configuration only for true legal/outcome rules, and pilot in one depot before fleet rollout",
+          "outcome": "Protects standard fit and lifecycle value",
+          "verdict": "best",
+          "explain": "Configuration preserves vendor support and future upgrades while keeping total lifecycle cost honest. A single-depot pilot exposes operational fit gaps before signing multi-depot commitments.",
+          "next": "a2"
+        },
+        {
+          "label": "Sign the cheapest year-one SaaS license immediately and pay the vendor extra to deeply customize all 14 legacy depot workflows",
+          "outcome": "Destroys upgrade path and hides lifecycle cost",
+          "verdict": "avoid",
+          "explain": "Deeply customizing a standard product breaks future upgrades, inflates ongoing support fees, and erases the cost advantage of buying standard software."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Step 2: Development finishes all route-optimization features two weeks early, but monitoring alerts, depot support runbooks, and rollback procedures have not been built or tested yet. Engineering asks to move straight into Transition next Monday. How should you decide?",
+      "choices": [
+        {
+          "label": "Approve Transition immediately since all functional features passed unit tests and support can write runbooks after go-live",
+          "outcome": "Hands an inoperable service to Transition",
+          "verdict": "avoid",
+          "explain": "A feature-complete build without monitoring, runbooks, access controls, or tested rollback turns launch day into an incident generator."
+        },
+        {
+          "label": "Hold the exit gate until operability artefacts (monitoring dashboards, tested rollback, support runbooks, and trained desk handover) are verified alongside features",
+          "outcome": "Enforces built-in operability",
+          "verdict": "best",
+          "explain": "Acquire and Build deliverables include operability and transition-readiness artefacts from the start, not just working code or configured screens."
+        }
+      ]
+    }
+  }
+}
 ```
 
-The record replaces price shopping with lifecycle judgement. The cheapest licence can lose once integration and exit cost enter. The partner option gains a fair hearing because adaptation depth and support terms are explicit. Operations trusts the pilot evidence more than vendor demonstrations.
+## Operability as a non-negotiable Build deliverable
 
-| Choice | Strength | Hidden cost to price |
-|---|---|---|
-| Acquire standard | Speed and supplier support | Fit gaps and exit terms |
-| Build custom | Exact rules fit | Skills, support, long term care |
-| Partner adapt | Local expertise | Dependency and change rights |
+Whether you buy, build, or partner, **Build is never finished when code compiles**. Operability must be designed and tested inside Acquire and Build before Transition starts:
+- Telemetry, alerting thresholds, and health dashboards.
+- Tested deployment and rollback procedures.
+- Access controls, backup/restore proof, and known-error runbooks.
+- Trained support staff ready to handle real depot faults.
 
-## Common pitfalls
+:::predict Predict before checking: why does ITIL strongly warn against heavy customization of an acquired off-the-shelf product when standard configuration plus minor process adaptation would meet the same business outcome?
+Because **heavy customization breaks standard upgrade paths**, multiplies regression testing cost on every vendor patch, and weakens standard vendor support, turning an economical buy decision into high permanent maintenance debt.
+:::
 
-- **Comparing licence price only.** Total cost over life decides value, not the first invoice.
-- **Customising a standard product to death.** Upgrades and support collapse under deep changes.
-- **Treating build as code only.** Operability deliverables prevent transition surprises.
-- **Skipping the pilot.** Depot reality exposes fit problems that sales material hides.
-- **Ignoring exit cost.** Lock in terms shape every future negotiation and replacement.
-
-## Exam focus
-
-- Compare make, buy, and partner options on fit, total cost, risk, speed, and exit.
-- Price integration, training, support, and exit beside the headline cost.
-- Protect standard product value through configuration discipline.
-- Require operability evidence before transition approval.
-
-## Summary
-
-- the route planning acquire decision Start from the stated outcome, name the owner, and check the record that proves the result.
-- **Acquire or build is a value decision**: Acquire and build activities create or obtain the offering elements needed for the outcome: software, devices, supplier services, configuration, data, and documentation.
-- **Configuration protects standard fit**: When buying a standard product, configuration adapts settings, workflows, and data to local needs without rewriting the core.
-- **Build outputs must prove readiness for transition**: Build work produces more than a configured service.
-- **Build work needs operability from the start**: Building includes coding, configuration, testing, documentation, training material, and operational readiness.
-- Close the ticket only when a fresh check matches the goal and the evidence is written in the record.
+:::exam-lens ITIL Foundation (Version 5) objective itil-3.3 checkpoints
+- Evaluate **Make, Buy, and Partner** choices on **total lifecycle cost** (license/build, integration, training, support, and **exit terms**), fit, speed, skills, and risk, never year-one price alone.
+- Favor **configuration** over heavy customization to protect standard product upgrades and vendor support.
+- Treat **operability artefacts** (monitoring, tested rollback, runbooks, security, trained support) as mandatory **Acquire and Build exit criteria** before Transition begins.
+:::
