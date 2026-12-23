@@ -8,102 +8,87 @@ title: "Services: ClusterIP, NodePort, and LoadBalancer"
 summary: "Expose workloads with ClusterIP, NodePort, and LoadBalancer Services and understand their reachability scopes."
 origin: ai-draft
 sources:
-  - url: https://kubernetes.io/docs/concepts/services-networking/service/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/
     title: "Service (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["Service abstraction enables this decoupling"]
-  - url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+  - url: https://v1-37.docs.kubernetes.io/docs/concepts/cluster-administration/networking/
     title: "Cluster Networking (Kubernetes)"
-    checked: 2026-12-11
+    checked: 2026-12-23
     expect: ["networking"]
+  - url: https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/
+    title: "Use a Service to Access an Application in a Cluster (Kubernetes v1.37)"
+    checked: 2026-12-23
+    expect: ["kubectl expose deployment hello-world", "NodePort"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief A temporary integration partner needs access to a service
+The receipts team runs an API on Kubernetes. Other applications already reach it inside the cluster. A migration team requests access from a controlled network for a short test, and the platform owner asks what would change if the service later needed a load balancer. Trace the application port, Service port, and external entry point before choosing what to expose.
+:::
 
-Internal clients need a stable address for the API, partner systems need node port access during migration, and public traffic needs a cloud load balancer. Three Service types cover the three reachability scopes. Choosing the wrong type either hides services or exposes them unaudited. Service types are core CKA networking tasks with observable field differences.
+## Choose who needs to reach the application
 
-## What you need to know
+Pod IP addresses can change during rollouts and recovery. A Service gives callers an address and port whose lifetime does not depend on a particular Pod. For a Service with a selector, Kubernetes associates matching Pods in the same namespace with the Service through EndpointSlices. During a rollout the selected backends can change while the Service name remains the same. A Service reads labels to find candidates and uses endpoints to discover addresses. A correct-looking selector can still select Pods that are not ready or containers that are not listening on the expected port.
 
-### ClusterIP is the default internal address
+Use `ClusterIP` when ordinary in-cluster access meets the requirement. It supplies a virtual ClusterIP and is the default `type`. A NodePort Service also has a ClusterIP. It exposes the same Service through a designated port at eligible node addresses. The control plane can assign a free port within the configured range. The upstream default range is 30000 to 32767, though cluster operators can choose another range. Reachability still depends on the network path, firewall rules and the addresses the cluster uses for NodePort.
 
-A ClusterIP Service allocates a virtual IP reachable only inside the cluster and a DNS name in the form service.namespace.svc.cluster.local. Traffic to the ClusterIP is load balanced across endpoint pods by kube-proxy rules. Short DNS names resolve within the same namespace. The scenario publishes the API as ClusterIP because only cluster clients consume it. ClusterIP is the default type when none is specified. Headless variants omit the ClusterIP for direct endpoint discovery, covered with endpoints next lesson part. Internal scope is a security feature, not a limitation.
+`LoadBalancer` asks an implementation to provision load balancing for the Service and publish status. This normally involves a cloud provider or an installed controller. A LoadBalancer Service can receive a private address in an appropriately configured setup. Check the provider and configuration before describing the exposure as public. Some implementations use allocated node ports behind the load balancer. Kubernetes also supports disabling that allocation for a compatible implementation which routes directly to Pods. A Service object alone cannot provision an external address where the cluster has no working implementation.
 
-ClusterIP defaults internal-only. DNS names carry production traffic inside clusters.
+| Type | Typical client entry point | Evidence to record |
+|---|---|---|
+| `ClusterIP` | Service DNS name and Service port from inside the cluster | ClusterIP, selector, EndpointSlices, and a request from an approved client Pod |
+| `NodePort` | An allowed node address and the allocated node port | `spec.ports[*].nodePort`, node address, permitted network path, and one representative request |
+| `LoadBalancer` | Provider-assigned address or hostname and the exposed port | `status.loadBalancer.ingress`, controller or provider evidence, and downstream target health where applicable |
 
-### NodePort publishes on every node
+:::predict The service listens on port 80. The application container listens on port 8080. The assigned node port is 30007. Which port does the in-cluster caller use? Which port does the approved external NodePort caller use?
+:::
 
-NodePort extends a Service with a port in the 30000 to 32767 range opened on every node, forwarding to the ClusterIP path. External clients reach any node IP plus nodePort. NodePort suits early exposure, debugging, and non-cloud environments without load balancers. The scenario uses NodePort temporarily for partner migration testing. NodePort exposure bypasses ingress controls, so production use demands firewall review. Services can combine NodePort with ClusterIP allocation internally, one Service object presenting both addresses.
+## Map the three ports in the vendor NodePort example
 
-NodePort is exposure without edge features. Audit it like a public port.
-
-### LoadBalancer provisions cloud integration
-
-A LoadBalancer Service requests cloud provider load balancer provisioning associated to the Service, exposing an external hostname or IP. In cloud clusters the cloud controller manager creates the load balancer. On bare metal, implementations such as MetalLB provide the type. Type LoadBalancer includes NodePort allocation underneath. The scenario avoids LoadBalancer for internal APIs on cost and attack surface grounds. Pending LoadBalancer services awaiting cloud provisioning show external IP as pending, a common initial state during cluster bring-up.
-
-LoadBalancer is cloud integration, not just a bigger NodePort.
-
-### Selectors and ports define the forwarding contract
-
-Service selector labels match pod labels to build endpoints. Port fields map service port to targetPort on pods, protocol TCP or UDP, and optional appProtocol for HTTP semantics. Named target ports resolve container port names. Selector mismatches produce empty endpoints while Service objects look healthy, the signature fault taught with endpoints next. Exam tasks create Services of each type and verify reachability paths: DNS name internally, nodePort externally, external IP for load balancers.
-
-Selector or it never happened. Empty endpoints expose selector faults first.
-
-Verification means reading cluster state back through a second command rather than remembering the apply you issued. For the three exposure scopes, describe the object with kubectl get and kubectl describe, then check the fields that grade the task: image, replicas, ready count, endpoints, bindings, or conditions. Watch rollout and readiness settle instead of assuming the API accepted equals the cluster converged, because controllers reconcile asynchronously and exam snapshots wait for ready state. Check neighbours too: a Service with the wrong selector, a PVC bound to the wrong PV, or a NetworkPolicy selecting the wrong pods all pass apply while failing behaviour. Record the exact kubectl output with timestamps in the ticket, since on a performance exam the controller-visible state is the only evidence that counts, and behaviour after your fix is what the grader simulates. Treat the three exposure scopes as a convergence problem rather than a single command: the API server accepting your manifest is the starting pistol, not the finish line, because controllers, kubelets, and cloud integrations each need their own reconciliation passes before the desired state becomes observable behaviour. Build second-source checks matched to the object type. Deployments converge through ReplicaSet counts and rollout status. Services prove themselves through DNS answers and endpoint slices, never through Service YAML alone. Storage claims prove themselves through Bound status and successful pod mounts in sequence. Nodes prove themselves through conditions returning to Ready with kubelet logs free of the original fault. When two sources disagree, the controller-visible runtime state wins over configuration intentions, and the fix belongs at the source layer feeding the mistaken view. Record command output with timestamps in the ticket, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky applies into defensible operations, and on a timed performance exam it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly never converged. Under time pressure, run the fastest read-only proof first and the slowest convergence watch second, so partial progress is banked in evidence before the clock forces a decision about where attention earns the most marks.
-
-## How it works in practice
-
-Publish one workload at three reachability scopes and test each path.
-
-1. Create the internal ClusterIP Service and resolve its DNS name.
-2. Expose a NodePort for partner migration testing on nodes.
-3. Create a LoadBalancer Service and observe provisioning state.
-4. Verify selector matching produces endpoints for each type.
-5. Remove the temporary NodePort exposure after migration tests.
+The example adapts the [NodePort Service manifest from the Kubernetes Service reference](https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/#type-nodeport). It uses the upstream sample node port, changes names and Service ports for the ticket, and uses a named application port. The workload in the `receipts` namespace must label its Pods `app.kubernetes.io/name: receipts-api`, declare a container port named `http` corresponding to TCP port 8080, and run a process listening on that port. Use the example on a practice cluster you administer. The static node port needs to be available within the cluster's configured range.
 
 ```yaml
 apiVersion: v1
 kind: Service
-metadata: {name: api, namespace: production}
+metadata:
+  name: receipts
+  namespace: receipts
 spec:
-  type: ClusterIP
-  selector: {app: api}
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: receipts-api
   ports:
-  - {name: http, port: 80, targetPort: 8080, protocol: TCP}
+    - name: web
+      port: 80
+      targetPort: http
+      nodePort: 30007
 ```
 
-The ClusterIP Service maps DNS name api.production to virtual port 80 forwarding to pod port 8080 on selector matched pods. Type omitted defaults ClusterIP, the internal scope correct for cluster only clients. Name port semantics support appProtocol-aware routing in ingress layers above. Endpoint creation by the endpoints controller proves selector correctness separately from Service creation success.
+The internal application uses the Service endpoint on port 80. The approved node address uses port 30007 for the NodePort path. The endpoint port resolves to the number associated with `http` on each matching Pod. If the Service omits `targetPort`, Kubernetes uses the value of `port`. A named target port is useful when workload revisions maintain the port name but listen on different numbers. Declaring a container port or giving it a name does not make the application listen there. Check the process or a successful request if the endpoints exist and the connection is refused.
 
-| Type | Reachability | Typical use |
-|---|---|---|
-| ClusterIP | Cluster internal only | Service to service traffic |
-| NodePort | Every node port externally | Migration tests, bare metal |
-| LoadBalancer | Provisioned external address | Public cloud entry points |
-| ExternalName | DNS alias to external name | Hybrid internal references |
+For a new internal-only deployment, use `type: ClusterIP` and omit `nodePort`. Do the migration test with a network path approved for that temporary access. For LoadBalancer, choose a supported provider configuration and check both the reported address and provider status. The lab [Service access task](https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/) also demonstrates how to expose an existing Deployment with `kubectl expose`. Use that command for a new Service and first inspect which labels and port you want it to use. The manifest above keeps those connections visible for review.
 
-## Common pitfalls
+## Verify the backend and client network paths independently
 
-- **LoadBalancer for internal APIs.** Cost and exposure without need. ClusterIP suffices.
-- **NodePort leftovers.** Temporary exposures persist unaudited. Remove after migration.
-- **Selector label typos.** Endpoints empty while Service looks fine. Verify endpoints listing.
-- **Assuming nodePort range freedom.** Valid range is constrained. Use allocated nodePort values.
-- **Skipping DNS verification.** Service exists without resolution proof. Curl the FQDN.
+Use these diagnostic commands from a configured `kubectl` context. They are read-only and use the names and selector from the example. The in-cluster client probe should reach the Service name on port 80. The cluster domain can vary. A short Service name resolves within the namespace of the client Pod, while the namespace-qualified name `receipts.receipts` can be used from another namespace with ordinary Kubernetes resolver configuration.
 
-## Exam focus
+```bash
+kubectl -n receipts describe service receipts
+kubectl -n receipts get pods -l app.kubernetes.io/name=receipts-api -o wide
+kubectl -n receipts get endpointslice -l kubernetes.io/service-name=receipts -o yaml
+kubectl -n receipts get service receipts -o jsonpath='{.spec.ports[0].nodePort}{"\n"}'
+```
 
-- Create ClusterIP, NodePort, and LoadBalancer Services.
-- Explain reachability scope of each type.
-- Map ports and targetPorts correctly.
-- Verify endpoints from selectors exist.
+Start by confirming the Service type, selector and port mapping. Empty results from the Pod selector check suggest a label or namespace issue. A Pod match followed by an EndpointSlice without a usable destination calls for checking readiness, termination, and the named target port. When the destination appears healthy but requests from an authorized node network fail, compare that route with an in-cluster request. An internal success paired with an external failure makes firewall rules, eligible node addresses, and upstream routes useful checks before changing a label or container image.
 
-## Summary
+Record which connection failed. A DNS failure from an in-cluster client can occur before any request reaches the Service. A timeout after resolving the name can have a different cause, including routing or packet filtering. A response from a different application can point to overly broad labels even though the Service works at the network layer. Compare each endpoint's address with the intended Pod's labels and application response. For this ticket the receipt API should return its own health or test response on the Service port, which ties connectivity to the expected backend.
 
-- The three exposure scopes comes first: read current cluster state before changing anything.
-- **ClusterIP is the default internal address**: A ClusterIP Service allocates a virtual IP reachable only inside the cluster and a DNS name in the form service.
-- **NodePort publishes on every node**: NodePort extends a Service with a port in the 30000 to 32767 range opened on every node, forwarding to the ClusterIP path.
-- **LoadBalancer provisions cloud integration**: A LoadBalancer Service requests cloud provider load balancer provisioning associated to the Service, exposing an external hostname or IP.
-- **Selectors and ports define the forwarding contract**: Service selector labels match pod labels to build endpoints.
-- Prove controller-visible state with describe output and ready counts, not apply success alone.
+The [official example](https://v1-37.docs.kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/#creating-a-service) checks the selected NodePort from a client using the node address. Repeat that check against your authorized practice node and compare it with the address the actual migration client can reach. If the external traffic policy is Local, nodes without a local endpoint may not serve the traffic. Observe which node and port were used rather than assuming any one response covers every node. If the integration needs only one private route, record which routes should be accepted and test the scope from the expected client networks.
+
+:::exam-lens Distinguish exposure, selectors, and ports
+Pick the Service type for the client entry point. Confirm which Pods match the selector and which endpoint port is usable. Compare the saved cluster state with requests from both the appropriate internal and external network.
+:::
