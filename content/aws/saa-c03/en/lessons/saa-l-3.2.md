@@ -5,135 +5,106 @@ exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.2]
 lang: en
 title: "High-performing compute: EC2 instance types, placement groups and elastic scaling"
-summary: "Select EC2 instance families, sizes and features that fit the workload, and design elastic compute with Auto Scaling."
+summary: "Identify the limiting resource, compare EC2 instance types and validate placement and scaling against measured performance."
 origin: ai-draft
 sources:
-  - url: https://aws.amazon.com/ec2/instance-types/inf2/
-    title: "Amazon EC2 Inf2 instances (AWS)"
-    checked: 2026-12-13
-    expect: ["Inferentia2", "text summarization"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html
     title: "Amazon EC2 instance types"
-    checked: 2026-11-23
+    checked: 2026-12-23
     expect: ["compute optimized", "memory optimized"]
-  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html
-    title: "Placement groups"
-    checked: 2026-11-23
-    expect: ["cluster", "spread", "partition"]
-  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
-    title: "What is Amazon EC2 Auto Scaling?"
-    checked: 2026-11-23
-    expect: ["auto scaling group"]
-  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html
-    title: "Dynamic scaling"
-    checked: 2026-11-23
-    expect: ["target tracking"]
+  - url: https://aws.amazon.com/ec2/instance-types/r7i/
+    title: "Amazon EC2 R7i instances"
+    checked: 2026-12-23
+    expect: ["r7i.8xlarge", "r7i.24xlarge"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html
+    title: "AWS CLI reference: ec2 describe-instance-types"
+    checked: 2026-12-23
+    expect: ["--instance-types", "sizeinmib"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html
+    title: "Placement strategies for EC2 placement groups"
+    checked: 2026-12-23
+    expect: ["seven running instances", "high-bisection"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html
+    title: "Elastic Fabric Adapter for AI/ML and HPC workloads"
+    checked: 2026-12-23
+    expect: ["os-bypass", "availability zone"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html
+    title: "Key concepts for burstable performance instances"
+    checked: 2026-12-23
+    expect: ["cpucreditbalance", "baseline utilization"]
+  - url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html
+    title: "Viewing EC2 instance recommendations"
+    checked: 2026-12-23
+    expect: ["under-provisioned", "memory"]
+  - url: https://aws.amazon.com/ec2/instance-types/inf2/
+    title: "Amazon EC2 Inf2 instances"
+    checked: 2026-12-23
+    expect: ["inferentia2", "text summarization"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+:::brief Three teams report different EC2 bottlenecks
+A research computing lab uses the same general-purpose instance family for three jobs. An in-memory comparison peaks at a 600 GiB working set. A 64-node simulation spends much of its time exchanging data between ranks. A status portal stays quiet overnight and receives traffic bursts during office hours. The capacity ticket asks for a candidate instance and a repeatable comparison for each workload.
+:::
 
-A genomics lab runs three kinds of jobs on EC2: a memory-hungry in-memory analysis of 600 GB data sets, a tightly coupled simulation across 64 nodes that exchange messages constantly, and a web portal that gets busy only in office hours. Each job is currently running on the same general purpose instance type, and the simulation is slow because of network latency between nodes. You are asked to choose instance types and features for each.
+## Classify the bottleneck with a representative run
 
-## What you need to know
+For the memory-bound analysis, track peak memory usage, swap activity and runtime. A 600 GiB input could expand or shrink in memory, so measure the actual working set with the real process. After measuring the application, allow room for the operating system, parallel processes and growth. A higher vCPU count alone cannot ensure that the data fits. For the simulation, separately measure compute time and time spent waiting for communication. Faster per-node compute can leave the cluster waiting on the same communication pattern, so track scaling efficiency as you add ranks.
 
-### EC2 instance families
+The portal has a different constraint. Measure p95 response latency and request rate during bursts. Compare intermittently high CPU with sustained load that could exhaust CPU credits. If slow response time comes from reconnecting to a database or waiting on a downstream API, expanding the web fleet may increase pressure on that dependency. Record a completed request and the time it took, then break down the slow stages.
 
-An instance type name encodes family, generation, attributes and size, for example `m7g.xlarge`: family `m`, generation 7, attribute `g` (Graviton processor), size `xlarge`. Families are grouped by purpose:
-
-| Category | Families (examples) | Strength | Use |
-|---|---|---|---|
-| General purpose | M, T | Balance of CPU, memory and network. T family is burstable with CPU credits | Web servers, small databases, dev and test |
-| Compute optimized | C | High CPU per memory | Batch processing, media encoding, scientific modeling, gaming servers |
-| Memory optimized | R, X, z | High memory per vCPU | In-memory databases and caches, large analytics |
-| Storage optimized | I, D, H | Fast local NVMe or dense HDD, high IOPS | NoSQL, data warehousing, distributed file systems |
-| Accelerated computing | P, G, Inf, Trn, F | GPUs, AWS Inferentia and Trainium, FPGAs | Machine learning training and inference, graphics |
-| High performance computing | Hpc | Tuned for tightly coupled HPC | Simulations, CFD |
-
-Processor options: Intel, AMD and **AWS Graviton** (Arm), which often gives better price performance for Linux workloads that support Arm. Letter suffixes show features: `a` AMD, `g` Graviton, `i` Intel, `d` local disk, `n` enhanced networking, `e` extra memory or storage.
-
-The **Nitro System** offloads virtualization to dedicated hardware, giving near bare-metal performance, enhanced networking and EBS optimization. **Enhanced networking** (ENA) and **Elastic Fabric Adapter (EFA)** provide high throughput and low latency, and EFA supports OS-bypass for MPI and machine learning.
-
-### Burstable instances
-
-T family instances earn CPU credits when idle and spend them under load. They suit spiky, low-average workloads such as the portal. If credits run out, performance drops to the baseline (or, in unlimited mode, you pay for the surplus). A constantly busy workload should use M or C instead.
-
-### Placement groups
-
-Placement groups influence where instances run on the hardware:
-
-| Strategy | Effect | Use |
+| Measured bottleneck | Instance category to evaluate | Check before a commitment |
 |---|---|---|
-| Cluster | Packs instances close in one AZ, low-latency high-throughput networking | Tightly coupled HPC, simulations |
-| Spread | Each instance on distinct hardware, up to seven per AZ per group | A few critical instances that must not fail together |
-| Partition | Groups of instances in partitions with separate hardware racks | Large distributed stores such as Hadoop, Cassandra, Kafka |
+| CPU-heavy encoding or analytics | Compute optimized, such as a C family | Runtime at the same input size and usable vCPU count |
+| Large in-memory working set | Memory optimized, such as R or X | Resident memory, swap and space for the OS |
+| Temporary high-throughput local scratch | Storage optimized with supported instance store | Application recovery when the local data disappears |
+| GPU or accelerator-bound inference | Accelerated computing, such as Inf2 for suitable inference | Model and runtime compatibility, throughput and latency |
+| Small average CPU with brief bursts | Burstable performance, such as a compatible T family | Credit balance, baseline and surplus charges |
+| Tightly coupled parallel simulation | HPC-capable EC2 with suitable network support | Inter-node communication time and placement availability |
 
-For the 64-node simulation, a cluster placement group with EFA-capable instances in one AZ gives the lowest latency. The trade-off: all nodes share an AZ and the hardware, so use it for jobs that can be rerun.
+An EC2 instance type reflects a family, generation, attributes and size. Compare supported CPU architectures before moving an image. An x86 binary or dependency cannot be assumed to run unchanged on an Arm-based AWS Graviton instance. Test the build and runtime environment, then benchmark equivalent workloads. For example, the [AWS Inf2 instance page](https://aws.amazon.com/ec2/instance-types/inf2/) describes AWS Inferentia2 for inference workloads including text summarization. Measure request latency and throughput at the same input and output lengths before concluding that an accelerator improves the service's bottleneck.
 
-### Matching resources to demand
+## Inspect documented instance capacities
 
-Right-size from measurements, not from guesses. Use CloudWatch metrics (CPU, memory via the agent, network), AWS Compute Optimizer recommendations and load tests. A memory-bound job will not speed up with more vCPUs. A CPU-bound job will not benefit from memory optimized instances.
-
-### Elastic scaling
-
-Auto Scaling groups, covered earlier, add and remove capacity. For performance, choose metrics that show saturation before users feel it: average CPU, request count per target, network I/O, or custom metrics such as queue depth and latency. **Predictive scaling** prepares capacity before cyclical peaks. **Warm pools** shorten start-up. **Mixed instance groups** diversify across instance types and capacity pools to improve the chance of finding capacity. AWS Auto Scaling (the scaling plans feature) can coordinate scaling of several resources, and Application Auto Scaling handles ECS, DynamoDB and others.
-
-### Other performance features
-
-- **Hibernate** saves RAM to EBS and resumes quickly, useful for slow-starting applications.
-- For a model that summarizes text, benchmark **EC2 Inf2** instances. They use AWS Inferentia2 chips to accelerate inference. Compare latency at the same request rate.
-- **Dedicated Hosts and Instances** serve licensing and compliance needs, not performance.
-- **Nitro Enclaves** isolate sensitive processing.
-- **Capacity Reservations** guarantee capacity in an AZ.
-
-## How it works in practice
-
-Fix the genomics lab:
-
-1. In-memory analysis: move from `m6i.4xlarge` to an `r7i.8xlarge` or `x2idn` instance. Measure with the CloudWatch agent: memory use was 95 percent while CPU was 20 percent, which shows a memory bottleneck.
-2. Simulation: create a cluster placement group and launch 64 `hpc7a` or `c7gn` instances with EFA in a single AZ. Use FSx for Lustre for shared data.
-3. Portal: use `t4g.medium` instances (Graviton, burstable) in an Auto Scaling group with a scheduled action raising minimum capacity at 07:30 and target tracking on CPU of 45 percent.
-4. Review Compute Optimizer findings every month.
+The [AWS CLI describe-instance-types Example 1](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html#examples) looks up a specified instance type. This read-only adaptation compares two R7i sizes for the lab. Use an AWS CLI profile with permission to describe EC2 instance types and the prospective Region.
 
 ```bash
-aws ec2 create-placement-group --group-name sim-cluster --strategy cluster
-aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --count 64 \
-  --placement GroupName=sim-cluster --network-interfaces DeviceIndex=0,InterfaceType=efa,SubnetId=subnet-0abc1234
+aws ec2 describe-instance-types --region eu-west-1 \
+  --instance-types r7i.8xlarge r7i.24xlarge \
+  --query 'InstanceTypes[].{Type:InstanceType,VCPUs:VCpuInfo.DefaultVCpus,MemoryMiB:MemoryInfo.SizeInMiB}' \
+  --output json
 ```
 
-Check instance details before launching with:
+The example output projects AWS's documented capacities. Results may appear in a different order. The [R7i specification](https://aws.amazon.com/ec2/instance-types/r7i/) lists memory in GiB. Multiply by 1,024 to compare it with the AWS CLI value in MiB.
 
-```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+```json
+[
+  {"Type": "r7i.8xlarge", "VCPUs": 32, "MemoryMiB": 262144},
+  {"Type": "r7i.24xlarge", "VCPUs": 96, "MemoryMiB": 786432}
+]
 ```
 
-Measure the result after any change in instance type or scaling policy, using the same load test as before, so you know the gain is real.
+The 256 GiB option cannot hold the measured 600 GiB working set. The 768 GiB option leaves 168 GiB for other memory use at that measured peak. Check for memory spikes under production concurrency and compare the cost per completed run. The existence of an instance specification does not guarantee capacity in the intended AZ. Verify type offerings, quota and supply for the planned environment. Use the same input and expected output in both test cases to avoid comparing different amounts of work.
 
-## Common pitfalls
+## Choose placement for communication and failure boundaries
 
-- **Picking by vCPU count alone.** Memory, network and storage limits decide many outcomes.
-- **Running steady loads on burstable instances.** Credits run out.
-- **Cluster placement without a retry plan.** A capacity error in one AZ stops the launch. Launch all instances together and have a fallback.
-- **Spreading latency-sensitive nodes across AZs.** Cross-AZ latency and cost hurt tightly coupled jobs.
-- **Ignoring Graviton.** Many Linux workloads run cheaper and faster on it after a recompile or a base image change.
-- **Memory metrics not collected.** EC2 does not report memory to CloudWatch by default. Install the agent.
+A cluster placement group can help tightly coupled nodes that communicate frequently. It places instances in a high-bandwidth network segment within one AZ. Elastic Fabric Adapter (EFA) provides low-latency transport for supported HPC applications and libraries. Check instance, image and application compatibility before selecting it. Run the same 64-node simulation with the planned network configuration and compare message exchange time and overall completion. Be deliberate about the dependency on one AZ. Preserve checkpoints outside the job's failure boundary and prepare a capacity fallback for a new run.
 
-## Exam focus
+Compare speedup with the amount of capacity requested. If the simulation takes 80 minutes at 32 nodes and 50 minutes at 64 nodes, doubling the nodes improves elapsed time by a factor of 1.6. For a rough compute-capacity comparison, the first run uses 2,560 node-minutes and the second uses 3,200. The faster result can meet a tighter deadline but consumes more capacity under these assumptions. Add worker startup and data loading time to the operational comparison. If a third run with EFA reduces the time spent waiting for communication, record the reduction independently of changes in per-node processing.
 
-- Select the instance family from the workload's bottleneck: compute, memory, storage or accelerators.
-- Choose a placement group type for latency, fault isolation or large distributed systems.
-- Use EFA and enhanced networking for HPC and machine learning.
-- Decide when burstable instances fit.
-- Choose scaling metrics and policies that match demand patterns.
+A spread placement group is useful for a small set of instances that the application wants on distinct racks. For rack-level spread in a Region, the current limit is seven running instances per AZ per placement group. A partition placement group separates racks between partitions so a distributed data system can place copies in distinct failure domains. Placing two data replicas in the same partition would undermine that choice. Verify the application's placement and replication behavior, not just the group configuration. Use multiple AZs when the service specifically needs to survive the loss of an entire AZ.
 
-## Summary
+## Test the portal's response to a peak
 
-- Instance families target compute, memory, storage, accelerator and HPC needs. Graviton offers price performance.
-- Burstable T instances suit spiky low-average loads.
-- Cluster, spread and partition placement groups control latency and failure domains.
-- Right-size using metrics and Compute Optimizer.
-- Auto Scaling with the right metric keeps performance steady as demand changes.
-- EFA and Nitro provide the networking for HPC and ML.
+Burstable instances use CPU credits to run above a baseline. With Standard mode, an exhausted credit balance limits performance to baseline. With Unlimited mode, sustained use above the baseline can incur surplus charges under the applicable pricing model. Check the credit metrics alongside application latency and daily CPU load. A fleet with a sustained high load may fit a general-purpose or compute-optimized instance better than a burstable model. To choose, measure the hours of useful work per instance during a typical day and compare the metrics through the whole demand cycle.
+
+For a portal whose office-hour peak is predictable, consider scheduling an increase in available capacity ahead of opening. Use target tracking with a metric that reflects demand as the fleet grows. Verify that new instances become healthy and that latency drops before the office-hour spike. Review AWS Compute Optimizer recommendations as another data point. If an observation period misses a seasonal peak or lacks memory metrics, reject a size reduction that cannot meet the measured need at that peak.
+
+In the release record, capture the old and new instance type, CPU architecture, software version, image, test input size and peak load. Re-run the same portal queries on both configurations in the change window. Use application latency and a completed request as the acceptance condition. Roll back by returning to the earlier launch template if the architecture or runtime change breaks a dependency required by the portal.
+
+:::exam-lens Distinguish specification, placement and elasticity
+Use the measured bottleneck to select the instance category. Use placement and a suitable network interface for communication or isolation constraints. Use elastic capacity for changing demand. Compare candidate types in the intended Region and verify client or job performance with the same test data after making a change.
+:::

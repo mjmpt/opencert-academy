@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "EFS est un système de fichiers NFS géré que de nombreuses instances Linux réparties sur plusieurs zones de disponibilité peuvent monter simultanément."
   wrong:
-    b: "Les volumes EBS se rattachent à des instances d'une seule zone de disponibilité ; le rattachement multiple est limité."
+    b: "Un volume gp3 ne prend pas en charge EBS Multi-Attach. La réplique de secours d'un volume gp3 Multi-AZ ne peut accéder aux données en lecture ou en écriture qu'après le basculement. Elle ne fournit donc pas un partage de fichiers simultané."
     c: "Local et temporaire."
     d: "Il utilise SMB pour les clients Windows."

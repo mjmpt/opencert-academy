@@ -65,7 +65,7 @@ Tファミリーインスタンスはアイドル時にCPUクレジットを獲�
 
 ゲノミクス研究所の課題を解決する手順は次のとおりです。
 
-1. インメモリ分析: `m6i.4xlarge` から `r7i.8xlarge` または `x2idn` インスタンスへ移行します。CloudWatchエージェントで計測すると、CPUが20%であるのに対しメモリ使用率が95%であったことがわかり、メモリボトルネックであることが示されています。
+1. インメモリ分析: `m6i.4xlarge` から `r7i.24xlarge` インスタンスへ移行します。CloudWatchエージェントで計測すると、CPUが20%であるのに対しメモリ使用率が95%であったことがわかり、メモリボトルネックであることが示されています。 768 GiBで600 GBのデータセットと追加の作業領域を収容できるか確認します。
 2. シミュレーション: クラスタープレイスメントグループを作成し、単一AZ内でEFAを備えた64台の `hpc7a` または `c7gn` インスタンスを起動します。共有データにはFSx for Lustreを使用します。
 3. ポータル: Auto Scalingグループで `t4g.medium` インスタンス（Graviton、バースト可能）を使用し、07:30に最小キャパシティを引き上げるスケジュール済みアクションと、CPU 45%のターゲット追跡を設定します。
 4. Compute Optimizerの検出結果を毎月確認します。
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 起動前に次のコマンドでインスタンスの詳細を確認します。
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 インスタンスタイプやスケーリングポリシーを変更した後は、以前と同じ負荷テストを使って結果を計測し、実際の効果を確認します。

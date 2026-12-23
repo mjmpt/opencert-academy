@@ -65,7 +65,7 @@ Les groupes Auto Scaling, abordés précédemment, ajoutent et retirent de la ca
 
 Corrigez la configuration du laboratoire de génomique :
 
-1. Analyse en mémoire : passez de `m6i.4xlarge` à une instance `r7i.8xlarge` ou `x2idn`. Mesurez avec l'agent CloudWatch : l'utilisation mémoire était de 95 % tandis que le CPU était à 20 %, ce qui révèle un goulot d'étranglement mémoire.
+1. Analyse en mémoire : passez de `m6i.4xlarge` à une instance `r7i.24xlarge`. Mesurez avec l'agent CloudWatch : l'utilisation mémoire était de 95 % tandis que le CPU était à 20 %, ce qui révèle un goulot d'étranglement mémoire. Vérifiez que les 768 Gio offrent la marge requise pour l'ensemble de données de 600 Go en mémoire.
 2. Simulation : créez un groupe de placement cluster et lancez 64 instances `hpc7a` ou `c7gn` avec EFA dans une seule AZ. Utilisez FSx for Lustre pour les données partagées.
 3. Portail : utilisez des instances `t4g.medium` (Graviton, capacité extensible) dans un groupe Auto Scaling avec une action planifiée augmentant la capacité minimale à 07h30 et un suivi de cible à 45 % de CPU.
 4. Examinez les résultats de Compute Optimizer chaque mois.
@@ -79,7 +79,7 @@ aws ec2 run-instances --image-id ami-0abc1234 --instance-type hpc7a.96xlarge --c
 Vérifiez les détails de l'instance avant le lancement avec :
 
 ```bash
-aws ec2 describe-instance-types --instance-types r7i.8xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
+aws ec2 describe-instance-types --instance-types r7i.24xlarge --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"
 ```
 
 Mesurez le résultat après toute modification du type d'instance ou de la politique de mise à l'échelle, à l'aide du même test de charge qu'auparavant, afin de vérifier que le gain est réel.

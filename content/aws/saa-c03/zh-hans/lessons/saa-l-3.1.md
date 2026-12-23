@@ -18,13 +18,13 @@ summary: "根据性能需求匹配块存储与文件存储：EBS 卷类型、实
 
 ### Amazon EBS
 
-EBS 为单个 AZ 中的 EC2 提供网络附加块卷，在该 AZ 内提供持久性复制，并支持快照备份。卷系列如下：
+单 AZ EBS 卷在该 AZ 内复制数据。受支持的 gp3 和 io2 Multi-AZ 卷会将数据同步复制到备用 AZ。备用副本在故障转移后才能读写。
 
 | 类型 | 介质 | 优势 | 适用场景 |
 |---|---|---|---|
-| gp3 | SSD | 基准 3,000 IOPS 和 125 MiB/s，IOPS 与吞吐量可独立于容量进行配置，最高 16,000 IOPS | 大多数工作负载的默认选项、启动卷 |
+| gp3 | SSD | 基准 3,000 IOPS 和 125 MiB/s，IOPS 与吞吐量可独立于容量进行配置。 在 AWS 区域，满足卷容量和预置要求时最高为 80,000 IOPS 和 2,000 MiB/s。Outposts 另有限制。 | 大多数工作负载的默认选项、启动卷 |
 | gp2 | SSD | IOPS 与容量挂钩（突发积分），较旧类型 | 遗留系统，建议迁移至 gp3 |
-| io2 和 io2 Block Express | SSD | 预置 IOPS，最高持久性，亚毫秒级延迟，io2 最高 64,000 IOPS（Block Express 更高） | 需要持续高 IOPS 的关键数据库 |
+| io2 Block Express | SSD | 在兼容的 Nitro 实例上可根据配置达到 256,000 IOPS 和 4,000 MiB/s | 需要持续高 IOPS 的关键数据库 |
 | io1 | SSD | 预置 IOPS，较旧类型 | 遗留系统 |
 | st1 | HDD | 低成本吞吐量优化型 | 大数据、日志处理、顺序读写 |
 | sc1 | HDD | 成本最低的冷数据 HDD | 不常访问的数据、大型顺序读写 |
@@ -95,7 +95,7 @@ sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
 - **将重要数据存放在实例存储中。** 数据会随实例消失。
 - **使用 HDD 处理随机 I/O。** st1 和 sc1 专为顺序吞吐量而设计。
 - **出于习惯继续使用 gp2。** gp3 通常更便宜且性能更可预测。
-- **单 AZ 思维。** EBS 卷位于单个 AZ 中。如需跨 AZ 共享数据，请使用 EFS 或 FSx Multi-AZ，或在应用层进行复制。
+- **单 AZ 思维。** 单 AZ EBS 卷在该 AZ 内复制数据。受支持的 gp3 和 io2 Multi-AZ 卷会将数据同步复制到备用 AZ。备用副本在故障转移后才能读写。 需要跨 AZ 并发共享文件时，请评估 EFS 或 FSx。
 
 ## 考试重点
 
@@ -111,5 +111,5 @@ sudo mount -t efs -o tls fs-0123456789abcdef0:/ /mnt/reports
 - 实例存储速度极快但具有临时性。
 - EFS 是共享弹性 NFS 系统。FSx 覆盖 Windows、Lustre、ONTAP 和 OpenZFS 需求。
 - 实例限制会封顶 EBS 的实际性能。
-- EBS 属于单 AZ 资源。跨 AZ 共享访问请使用 EFS 或 FSx。
+- 需要跨 AZ 并发共享文件时，请评估 EFS 或 FSx。
 - 根据访问模式匹配存储类型，随后进行测量验证。

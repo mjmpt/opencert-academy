@@ -18,13 +18,13 @@ O desempenho do armazenamento tem várias dimensões: **IOPS** (operações por 
 
 ### Amazon EBS
 
-O EBS oferece volumes de bloco conectados à rede para instâncias EC2 em uma AZ, com replicação durável dentro dessa AZ e snapshots para backup. Famílias de volume:
+Um volume EBS de AZ única replica dentro dessa AZ. Os volumes gp3 e io2 Multi-AZ compatíveis replicam dados de forma síncrona em uma AZ de espera. A réplica em espera só fica disponível para leitura ou gravação após o failover.
 
 | Tipo | Mídia | Ponto forte | Uso |
 |---|---|---|---|
-| gp3 | SSD | Linha de base de 3.000 IOPS e 125 MiB/s, IOPS e throughput configuráveis independentemente do tamanho, até 16.000 IOPS | Padrão para a maioria das cargas, volumes de inicialização |
+| gp3 | SSD | Linha de base de 3.000 IOPS e 125 MiB/s, IOPS e throughput configuráveis independentemente do tamanho. Até 80.000 IOPS e 2.000 MiB/s em Regiões da AWS com tamanho e configuração adequados. O Outposts tem limites próprios. | Padrão para a maioria das cargas, volumes de inicialização |
 | gp2 | SSD | IOPS ligado ao tamanho (créditos de rajada), mais antigo | Legado, migre para o gp3 |
-| io2 e io2 Block Express | SSD | IOPS provisionado, durabilidade mais alta, latência de submilissegundos, io2 até 64.000 IOPS (o Block Express vai além) | Bancos de dados críticos com IOPS sustentado |
+| io2 Block Express | SSD | Até 256.000 IOPS e 4.000 MiB/s em instâncias Nitro compatíveis, conforme a configuração | Bancos de dados críticos com IOPS sustentado |
 | io1 | SSD | IOPS provisionado, mais antigo | Legado |
 | st1 | HDD | Baixo custo, otimizado para throughput | Big data, processamento de logs, sequencial |
 | sc1 | HDD | HDD frio de menor custo | Acesso pouco frequente, grandes sequências |
@@ -95,7 +95,7 @@ Faça um benchmark com uma ferramenta como o `fio` que corresponda ao tamanho de
 - **Guardar dados importantes no instance store.** Eles desaparecem com a instância.
 - **Usar HDD para E/S aleatória.** O st1 e o sc1 são feitos para throughput sequencial.
 - **Continuar no gp2 por hábito.** O gp3 costuma ser mais barato e mais previsível.
-- **Pensar em uma única AZ.** Um volume EBS vive em uma AZ. Compartilhe dados entre AZs com EFS ou FSx Multi-AZ, ou replique na camada da aplicação.
+- **Pensar em uma única AZ.** Um volume EBS de AZ única replica dentro dessa AZ. Os volumes gp3 e io2 Multi-AZ compatíveis replicam dados de forma síncrona em uma AZ de espera. A réplica em espera só fica disponível para leitura ou gravação após o failover. Para compartilhar arquivos simultaneamente entre AZs, avalie EFS ou FSx.
 
 ## Foco do exame
 
@@ -111,5 +111,5 @@ Faça um benchmark com uma ferramenta como o `fio` que corresponda ao tamanho de
 - O instance store é rápido, mas efêmero.
 - O EFS é um sistema NFS elástico e compartilhado. O FSx cobre as necessidades de Windows, Lustre, ONTAP e OpenZFS.
 - Os limites da instância restringem o desempenho do EBS.
-- O EBS é por AZ. Use EFS ou FSx para acesso compartilhado entre AZs.
+- Para compartilhar arquivos simultaneamente entre AZs, avalie EFS ou FSx.
 - Associe o armazenamento ao padrão de acesso e, depois, meça.

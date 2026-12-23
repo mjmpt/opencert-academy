@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "EFS 是一种托管的 NFS 文件系统，可供跨可用区的大量 Linux 实例同时挂载。"
   wrong:
-    b: "EBS 卷只能附加到同一可用区中的实例，且多挂载功能受限。"
+    b: "gp3 卷不支持 EBS Multi-Attach。gp3 Multi-AZ 的备用副本在故障转移前无法读写数据，因此不能提供并发的共享文件访问。"
     c: "属于本地临时存储。"
     d: "这是面向 Windows 客户端的 SMB 文件服务。"
