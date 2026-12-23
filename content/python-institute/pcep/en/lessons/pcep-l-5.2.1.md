@@ -26,159 +26,94 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Code Review Incident: The Local `random.py` File That Broke Every Script
+A developer starts implementing her own square-root and date logic until a reviewer points her to Python's standard library (`math`, `random`, `datetime`, `csv`). The same week, a teammate saves a quick scratch script named `random.py` inside the project folder, and suddenly every script in that directory crashes with `AttributeError: module 'random' has no attribute 'choice'`. Understanding how Python structures, searches, and imports modules eliminates reinvented wheels and mysterious shadowing bugs.
+:::
 
-A developer needs the square root of a number, a random pick from a list and the current date. Her first idea is to write the algorithms herself. A reviewer stops her: Python ships with a large standard library, and each piece of it sits in a module that you load with one line. In the same week another developer creates a file called `random.py` for his own helper code, and every script in the folder that imports the standard `random` module starts to fail. Both stories are about what a module is and how an import finds it.
+## What a module is and why reuse matters
 
-## What you need to know
+A **module** is simply any `.py` file containing Python functions, classes, and constants; its module name is the filename without `.py`. Organizing logic into modules delivers reuse, clean separation of namespaces, and single-point maintenance across files:
+- **Standard library modules** ship with every Python installation (`math`, `random`, `csv`, `datetime`, `os`, `sys`, `json`).
+- **Third-party packages** are installed separately (for example via `pip`).
+- **User-defined modules** are your own `.py` files (if `tools.py` defines `def size_mb(gb): return gb * 1024`, a sibling script can `import tools` and call `tools.size_mb(2)`).
 
-### What a module is
+## The five import forms compared
 
-A **module** is a file that contains Python code: functions, variables and more. The module name is the file name without `.py`. A module lets you **reuse** code written by someone else, or by you in another file, without copying it. This brings the same benefits as functions at a larger scale: less duplicated code, fewer mistakes, easier updates. Python's **standard library** is the collection of modules installed with Python, for example `math`, `random`, `csv`, `datetime` and `os`. Third-party modules are installed separately.
+| Import syntax | Names added to your namespace | How you call `sqrt` | Recommendation |
+|---|---|---|---|
+| `import math` | `math` only | `math.sqrt(25)` | **Best default**: origin stays explicit, zero name collisions |
+| `import math as m` | `m` only (`math` is NOT bound) | `m.sqrt(25)` | Helpful for long module names |
+| `from math import sqrt` | `sqrt` only (`math` is NOT bound) | `sqrt(25)` | Good for 1 to 3 heavily used items |
+| `from math import sqrt as root, pi` | `root` and `pi` | `root(25)` | Resolves local naming conflicts cleanly |
+| `from math import *` | Every public name in `math` | `sqrt(25)` | **Avoid**: silently overwrites local names and hides origins |
 
-### The import statement
-
-`import` loads a module and makes its name available. The module's contents are reached with **dot notation**: `module.name`.
+### Namespace isolation vs overwriting
 
 ```python
 import math
-print(math.sqrt(25))
+pi = 3
+print(math.pi, pi)    # 3.141592653589793 3  (separate namespaces, no collision)
 ```
 
-The line prints `5.0`. Without the prefix, `sqrt(25)` raises `NameError`, because only the name `math` was added to your namespace.
+With `from math import pi` followed by `pi = 3`, your local assignment replaces the imported `pi` inside your file.
 
-### Other import forms
+## Import mechanics, search order, and module introspection
 
-| Form | Effect | Use |
+1. **Top of file & single load**: PEP 8 places imports at the top of each file, one per line. Python caches loaded modules in `sys.modules`, so importing `math` in three files executes the module's code **once** per program run. Still, every file that references `math` needs its own `import math` statement.
+2. **Search path (`sys.path`) & local shadowing**: when you run `import random`, Python searches the **directory of the running script first**, before checking standard library directories. Naming your own file `random.py`, `math.py`, or `csv.py` hides the standard library module of the same name and breaks imports for every script in that folder.
+3. **Introspection helpers**: **`dir(math)`** returns a sorted list of attribute names defined inside `math`; **`help(math.sqrt)`** displays its documentation; **`math.__name__`** holds the module's name (`'math'`).
+
+## Distinguishing `ModuleNotFoundError` vs `ImportError`
+
+| Failing import | Exception raised | Why |
 |---|---|---|
-| `import math` | Adds `math` | Call `math.sqrt(x)` |
-| `import math as m` | Adds the short alias `m` | Call `m.sqrt(x)` |
-| `from math import sqrt` | Adds only `sqrt` | Call `sqrt(x)` directly |
-| `from math import sqrt, pi` | Adds several names | Call `sqrt(x)`, use `pi` |
-| `from math import *` | Adds every public name | Avoid it |
+| `import nosuchmod` | **`ModuleNotFoundError`** (subclass of `ImportError`) | Module file/package does not exist on `sys.path` or is misspelled/uninstalled |
+| `from math import sqroot` | **`ImportError`** | Module `math` was found, but it defines no attribute named `sqroot` |
+| `import math; sqrt(9)` | **`NameError`** | Only `math` was bound; forgot `math.` prefix |
+| `from math import sqrt; math.sqrt(9)` | **`NameError`** | Only `sqrt` was bound; `math` itself was never imported |
 
-The star form can overwrite your own names without warning and makes it hard to tell where a name comes from. The plain `import` form keeps the origin visible, which helps readers.
-
-### Where imports go
-
-By convention, imports are written at the **top** of the file, one per line, before the code that uses them. A module is **loaded only once**, even if several files import it. Importing does not make the contents visible in other places. Each file needs its own `import` lines.
-
-### Exploring a module
-
-`dir(module)` lists the names the module defines. `help(module.function)` shows its documentation in the console. The official library reference describes every standard module with all its functions. You can also print `module.__name__`, which is the module name.
-
-### Import errors
-
-A name that does not exist raises an error at import time.
-
-- `import nosuchmod` raises **`ModuleNotFoundError`** with the message `No module named 'nosuchmod'`. Causes are a typo, a module that is not installed, or a wrong file location.
-- `from math import sqroot` raises **`ImportError`**, because the module exists but has no such name.
-
-Python looks for the module in the folder of the running script first and then in the library folders. A file in your folder with the same name as a standard module, such as `random.py` or `math.py`, is found **first** and hides the real one. Name your own files differently.
-
-### Your own modules
-
-Any `.py` file is a module. If `tools.py` defines `def size_mb(x): ...`, another file in the same folder can write `import tools` and call `tools.size_mb(5)`.
-
-## How it works in practice
-
-The three imports from the scenario in one script:
+## Importing standard and custom modules in practice
 
 ```python
 import math
 import random
 from datetime import date
+from math import sqrt as root
 
-print(math.sqrt(144))
-print(random.choice(["a", "b", "c"]) in ["a", "b", "c"])
-print(type(date.today()).__name__)
-```
+print(math.sqrt(144), root(144))                   # 12.0 12.0
+print(random.choice(["a", "b", "c"]) in "abc")     # True
+print(type(date.today()).__name__)                 # date
 
-The first line prints `12.0`. The second prints `True`, because the pick always comes from the list. The third prints `date`. Each name is used through the module (`math.sqrt`) or imported directly (`date`).
-
-Alias and selective import:
-
-```python
-import math as m
-from math import sqrt as root, pi
-
-print(m.sqrt(9), root(9))
-print(round(pi, 2))
-```
-
-The first line prints `3.0 3.0`. The second prints `3.14`. Both forms call the same function. The alias is only a shorter label.
-
-A missing module, handled:
-
-```python
+# Graceful fallback for an optional module
 try:
-    import nosuchmod
-except ModuleNotFoundError as error:
-    print("Missing:", error)
+    import optional_fast_parser
+except ModuleNotFoundError as err:
+    print("Fallback active:", err)
 ```
 
-The output is `Missing: No module named 'nosuchmod'`. This pattern is used to offer an alternative when an optional library is absent.
+### Guarding reusable custom modules (`__name__ == "__main__"`)
 
-Namespace behavior:
+When Python executes a file directly (`python tools.py`), its built-in `__name__` variable is set to `"__main__"`. When another file executes `import tools`, Python runs top-level code in `tools.py` with `__name__ == "tools"`. Wrapping test prints inside `if __name__ == "__main__":` ensures importing your module does not trigger side-effect output inside callers.
 
+:::predict Predict before running: what happens when this snippet executes?
 ```python
-import math
-
-pi = 3
-print(math.pi)
-print(pi)
+from math import sqrt as root
+print(root(16))
+print(math.sqrt(16))
 ```
+Line 2 prints **`4.0`**, and line 3 raises **`NameError: name 'math' is not defined`**. Using `from math import sqrt as root` binds only the alias `root` in your namespace; neither `sqrt` nor `math` is bound.
+:::
 
-The output is `3.141592653589793` and `3`. The module keeps its own `pi`, and your variable lives in your namespace, so there is no conflict. With `from math import pi` followed by `pi = 3`, your assignment replaces the imported name.
+:::warning Common module import traps on PCEP-30-03
+- **Using `math.sqrt` after `from math import sqrt`**: raises `NameError` because `math` itself was never imported.
+- **Using bare `sqrt` after `import math`**: raises `NameError` because only `math` was bound; use `math.sqrt`.
+- **Naming a local script `random.py` or `math.py`**: shadows the standard library module because Python searches the script's directory first.
+- **Confusing `ModuleNotFoundError` with `ImportError`**: unknown module name raises `ModuleNotFoundError`; valid module with unknown symbol (`from math import nope`) raises `ImportError`.
+- **Using `from module import *` in production code**: pollutes the local namespace and silently overwrites variables.
+:::
 
-Your own module:
-
-```python
-# file: tools.py
-def size_mb(gb):
-    return gb * 1024
-```
-
-```python
-# file: main.py
-import tools
-print(tools.size_mb(2))
-```
-
-Running `main.py` prints `2048`. If `tools.py` were in another folder, Python would raise `ModuleNotFoundError`.
-
-### Choosing the import form
-
-| Situation | Choice |
-|---|---|
-| Several functions from one module | `import math` |
-| One or two names used often | `from math import sqrt, pi` |
-| Long module name | `import module as short` |
-| Wish to see where a name comes from | `import module` |
-| Quick experiment only | `from module import *` is still discouraged |
-
-## Common pitfalls
-
-- **Calling a function without the module prefix after `import math`.** Write `math.sqrt(x)`.
-- **Using the prefix after `from math import sqrt`.** Then `math.sqrt` raises `NameError`, because `math` was not imported.
-- **Naming your own file like a standard module.** A local `random.py` hides the real one.
-- **Using `import *`.** It hides where names come from and may overwrite yours.
-- **Placing imports in the middle of the code.** The convention is the top of the file.
-- **Importing a module that is not installed.** `ModuleNotFoundError` means the name or the installation is wrong.
-
-## Exam focus
-
-- Explain the purpose of modules and why importing existing code beats rewriting it.
-- Use `import`, `import as` and `from import`, and call the names correctly for each form.
-- Access objects in an imported module with dot notation.
-- Recognize `ModuleNotFoundError` and `ImportError` and their causes.
-- Explain how a local file can hide a standard module.
-
-## Summary
-
-- A module is a Python file, and the standard library is a set of ready-made modules.
-- `import module` makes `module.name` available through dot notation.
-- `from module import name` brings the name in directly, and `as` gives an alias.
-- A module loads only once, and imports belong at the top of the file.
-- A missing module raises `ModuleNotFoundError`, and a missing name raises `ImportError`.
-- A file named like a standard module hides it, so choose different names.
+:::exam-lens PCEP objective 5.2.1 module import checklist
+- Explain what a module is, how Python's standard library promotes reuse, and how local `.py` files act as modules.
+- Trace exact bound names for `import m`, `import m as a`, `from m import x`, `from m import x as y`, and why `from m import *` is discouraged.
+- Diagnose `ModuleNotFoundError`, `ImportError`, `NameError` (wrong prefix), and local filename shadowing (`random.py`).
+:::

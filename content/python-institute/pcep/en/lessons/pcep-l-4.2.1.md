@@ -26,154 +26,132 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief On-Call Alert: Two Nightly Metric Crashes With Different Tracebacks
+A nightly script averages CPU readings across servers. On Sunday morning the host list is empty and the job terminates with `ZeroDivisionError`. On Monday a sensor outputs `"n/a"` and the job halts with `ValueError`. Neither crash is a syntax mistake: both are **runtime exceptions** triggered by valid Python code encountering unexpected data. Reading a traceback from the bottom up and matching symptoms to Python's six core built-in exception classes lets you diagnose crashes in seconds.
+:::
 
-A nightly script reads a list of server names and CPU readings, divides the total by the number of servers and prints the average. On a quiet weekend the list is empty and the job dies with a long message that ends in `ZeroDivisionError`. On Monday a reading arrives as `"n/a"` and the job dies again, with a different last line. The on-call engineer must read both messages and say what caused each. This lesson explains what an exception is and which built-in exceptions you will meet most often.
+## Syntax errors vs runtime exceptions
 
-## What you need to know
+- A **`SyntaxError`** is detected **before execution starts** while Python parses the source file (missing `:`, unclosed `(`, invalid keyword placement). Line 1 never runs.
+- A **runtime exception** occurs **during execution** of grammatically valid code when an operation cannot succeed (`10 / 0`, `int("n/a")`, `items[99]`). The instant an exception is raised, normal execution stops, all remaining lines in the current block are skipped, and Python unwinds the call stack looking for a handler.
 
-### What an exception is
+## How exceptions propagate up the call stack
 
-An **exception** is an object that Python creates when something goes wrong while the program is **running**. It signals that the current operation cannot be completed. Exceptions are different from syntax errors: a syntax error is found before the program starts, while an exception appears during execution, in code that is grammatically correct.
-
-When an exception is raised, the normal flow stops **immediately**. The rest of the current block is skipped, Python looks for code that handles the exception, and if none exists, the program ends and prints a **traceback**. Any statement after the failing line, in the same block, never runs.
-
-```python
-print("before")
-print(10 / 0)
-print("after")
+```oca-walkthrough
+{
+  "id": "pcep-l-4-2-1-stack-flow",
+  "mode": "flow",
+  "title": "Exception Propagation and Traceback Unwinding",
+  "caption": "Watch how an unhandled exception inside average() skips remaining lines, unwinds through report() to top-level code, and prints a bottom-up traceback.",
+  "trademark": "Original OpenCert Academy instructional diagram based on Python 3 Errors and Exceptions documentation. Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    { "id": "main", "label": "Top-Level Caller", "sub": "report([])" },
+    { "id": "rep", "label": "report(values)", "sub": "calls average(values)" },
+    { "id": "avg", "label": "average(values)", "sub": "sum(values) / len(values)" },
+    { "id": "raise", "label": "ZeroDivisionError", "sub": "Raised on / 0" },
+    { "id": "tb", "label": "Traceback Printed", "sub": "Read bottom line first" }
+  ],
+  "edges": [
+    { "from": "main", "to": "rep" },
+    { "from": "rep", "to": "avg" },
+    { "from": "avg", "to": "raise" },
+    { "from": "raise", "to": "tb" }
+  ],
+  "steps": [
+    {
+      "active": ["main", "rep"],
+      "label": "Step 1: Call chain pushes stack frames",
+      "note": "Top-level code calls report([]), which calls average([]). Python tracks each active file name and line number on the call stack."
+    },
+    {
+      "active": ["avg", "raise"],
+      "label": "Step 2: Failing expression raises exception object",
+      "note": "len([]) evaluates to 0, so sum([]) / 0 immediately raises ZeroDivisionError. Any statements after that division inside average() never run."
+    },
+    {
+      "active": ["rep", "main"],
+      "label": "Step 3: Unhandled exception bubbles up callers",
+      "note": "Because average() has no matching try/except, Python exits average() and gives report() a chance, then top-level code."
+    },
+    {
+      "active": ["tb"],
+      "label": "Step 4: Program terminates with a traceback",
+      "note": "With no handler at top level, Python prints every stack frame oldest-first and places the exact exception class and message on the very last line."
+    }
+  ]
+}
 ```
 
-The first line prints `before`. The second raises `ZeroDivisionError`. The third never runs.
+Always read a Python traceback **from the bottom line upward**:
+1. **Last line**: exact exception class (`ZeroDivisionError`) and human-readable reason (`division by zero`).
+2. **Line directly above it**: the exact source line where the failure occurred.
+3. **Lines above that**: the call chain leading into that failing line.
 
-### Reading a traceback
+## The six core built-in exceptions on PCEP-30-03
 
-A traceback lists the chain of calls that led to the error, with the file name and line number of each step. Read it from the **bottom**. The last line has two parts: the **name of the exception** and a short **message**, for example `ZeroDivisionError: division by zero`. The line above it shows the statement that failed. The lines further up show which function called which.
-
-### The common built-in exceptions
-
-The exam focuses on six. Each one has a typical cause.
-
-| Exception | Typical cause | Example |
+| Exception | Root cause | Concrete triggers |
 |---|---|---|
-| `ValueError` | The type is right but the value is not acceptable | `int("abc")`, `float("n/a")` |
-| `TypeError` | An operation is applied to the wrong type | `"5" + 3`, `len(42)` |
-| `ZeroDivisionError` | Division or modulo by zero | `10 / 0`, `7 % 0`, `7 // 0` |
-| `IndexError` | A sequence index is out of range | `[1, 2, 3][5]`, `"abc"[10]` |
-| `KeyError` | A dictionary key does not exist | `{"a": 1}["b"]` |
-| `NameError` | A name was never defined (or is misspelled) | `print(totl)` |
+| **`ValueError`** | Right argument **type**, invalid **content/value** | `int("abc")`, `int("3.7")`, `float("n/a")`, `math.sqrt(-4)` |
+| **`TypeError`** | Operation applied to an incompatible **type** | `"5" + 3`, `len(42)`, `int([1, 2])`, `int(None)`, `"92" > 80` |
+| **`ZeroDivisionError`** | Right-hand divisor is zero | `10 / 0`, `7 // 0`, `7 % 0` |
+| **`IndexError`** | Sequence integer index out of bounds | `[1, 2, 3][3]`, `"abc"[10]`, `items[len(items)]` |
+| **`KeyError`** | Dictionary key (or set `.remove()` item) absent | `{"a": 1}["b"]`, `{"x"}.remove("y")` |
+| **`NameError`** | Identifier never defined or misspelled | `print(totl)` before assigning `totl`, reading a local outside `def` |
 
-A few more appear soon in the course: `FileNotFoundError` when a file does not exist, and `AttributeError` when an object has no such attribute. All of them are **classes** arranged in a hierarchy, with `Exception` near the top, so `except Exception` catches almost everything. `KeyError` and `IndexError` also belong to a common parent, `LookupError`.
+### Exception class hierarchy essentials
 
-### How to tell ValueError from TypeError
+All built-in exceptions are classes in a tree under `BaseException`. Regular application errors inherit from **`Exception`**:
+- `LookupError` is the shared parent of both **`IndexError`** and **`KeyError`**.
+- `ArithmeticError` is the parent of **`ZeroDivisionError`**.
+- `NameError` is the parent of **`UnboundLocalError`**.
+- `OSError` is the parent of **`FileNotFoundError`** and **`PermissionError`**.
+- `AttributeError` fires when accessing a missing method or attribute (`"hi".append("x")`).
 
-This pair is the most commonly confused. Ask what is wrong.
+## Separating `ValueError` from `TypeError` cleanly
 
-- If the **kind** of object is wrong for the operation, it is a `TypeError`. `int([1, 2])` fails because a list cannot be turned into an integer in any way. `"a" + 1` fails because text and numbers cannot be added.
-- If the kind is acceptable but the **content** is not, it is a `ValueError`. `int("abc")` accepts a string, which is the right kind of argument, but the characters do not form a number.
+This is the single most tested distinction on PCEP:
+- Ask: **"Could ANY value of this exact type ever work here?"**
+  - **`int("abc")`**: strings **can** be passed to `int()` (`int("42")` works), so the **type** (`str`) is right, only the **value** `"abc"` is bad -> **`ValueError`**.
+  - **`int([1, 2])`** or **`int(None)`** or **`"5" + 3`**: a list or `None` can **never** be passed to `int()`, and `str + int` is never legal -> **`TypeError`**.
 
-### Exceptions in the flow of the program
-
-An exception travels **up** the chain of calls. If a function raises it and does not handle it, the function that called it gets the chance, then the next one, up to the top of the program. At the top, Python prints the traceback and stops. This is why one failing line in a helper can end an entire script. The next lesson shows how to catch an exception and keep the program running.
-
-## How it works in practice
-
-Each of the six exceptions, produced on purpose in the interactive interpreter:
-
-```python
->>> int("abc")
-ValueError: invalid literal for int() with base 10: 'abc'
->>> "5" + 3
-TypeError: can only concatenate str (not "int") to str
->>> 10 / 0
-ZeroDivisionError: division by zero
->>> [1, 2, 3][5]
-IndexError: list index out of range
->>> {"a": 1}["b"]
-KeyError: 'b'
->>> print(totl)
-NameError: name 'totl' is not defined
-```
-
-Only the last line of each traceback is shown here. The message texts can vary a little between Python versions, but the exception names are stable.
-
-The scenario script:
+## Tracing crashes inside loops and multi-level functions
 
 ```python
-readings = []
-total = sum(readings)
-average = total / len(readings)
-print("Average:", average)
-```
-
-With an empty list, `len(readings)` is `0`, and `total / 0` raises `ZeroDivisionError`, so the last `print` never runs. The cause is not a coding typo. It is an input that the code did not expect.
-
-The second problem, the reading `"n/a"`:
-
-```python
-value = float("n/a")
-```
-
-raises `ValueError: could not convert string to float: 'n/a'`. The argument is a string, which `float()` accepts as a kind, but the content cannot be a number.
-
-An exception in the middle of a loop stops the loop:
-
-```python
+# Loop halts immediately on the first unhandled exception
 for text in ["4", "7", "x", "9"]:
     print(int(text) * 2)
+# Prints 8, then 14, then crashes with ValueError on "x". "9" is NEVER reached.
 ```
 
-The output is `8` and `14`. At the third item, `int("x")` raises `ValueError`, and the item `"9"` is never processed.
-
-A traceback with two levels:
-
-```python
-def average(values):
-    return sum(values) / len(values)
-
-def report(values):
-    return average(values)
-
-report([])
-```
-
-The traceback lists `report([])` at the top level, then the call to `average(values)` inside `report`, then the line in `average` where the division happened. The last line is `ZeroDivisionError: division by zero`. The fix is at the bottom of the chain, where the bad value appears, or in the function that decides what to do about an empty list.
-
-### Matching the cause to the exception
-
-| What the code did | Exception |
+| Failing snippet | Exact exception raised |
 |---|---|
-| Converted `"3.7"` with `int()` | `ValueError` |
-| Added a string and an integer | `TypeError` |
-| Divided by a variable that held `0` | `ZeroDivisionError` |
-| Used `items[len(items)]` | `IndexError` |
-| Read `config["host"]` when only `"hostname"` exists | `KeyError` |
-| Used a variable before assigning it | `NameError` |
-| Called `len(5)` | `TypeError` |
-| Called `int(None)` | `TypeError` |
+| `int("3.14")` | `ValueError` (string has decimal point, not base-10 int literal) |
+| `len(99)` | `TypeError` (`int` has no length) |
+| `[10, 20][2]` | `IndexError` (valid indexes are `0` and `1`) |
+| `{"host": "web1"}["port"]` | `KeyError` (`'port'`) |
+| `print(unknown_var)` | `NameError` |
+| `15 % 0` | `ZeroDivisionError` |
 
-## Common pitfalls
+:::predict Predict before running: what does this snippet output before terminating?
+```python
+print("step1")
+data = {"cpu": 80}
+print(data["mem"])
+print("step2")
+```
+It prints **`step1`** and then terminates with **`KeyError: 'mem'`**. The line `print("step2")` never runs because the unhandled exception aborts execution immediately at `data["mem"]`.
+:::
 
-- **Calling every runtime error a syntax error.** Syntax errors stop the program before it starts. Exceptions happen while it runs.
-- **Reading the traceback from the top.** The error name and message are at the bottom.
-- **Mixing up `ValueError` and `TypeError`.** Wrong kind of object means `TypeError`. Right kind with unacceptable content means `ValueError`.
-- **Using `items[len(items)]`.** The last valid index is one less than the length.
-- **Assuming a dictionary returns `None` for a missing key.** Brackets raise `KeyError`. Only `get()` returns `None`.
-- **Dividing by a count that can be zero.** Check for an empty list first, or handle the exception.
+:::warning Common exception diagnosis mistakes on PCEP-30-03
+- **Labeling `ZeroDivisionError` or `NameError` a syntax error**: syntax errors happen before execution begins; exceptions occur at runtime.
+- **Confusing `ValueError` and `TypeError`**: `int("3.7")` is `ValueError` (valid `str` type, bad content); `int(None)` and `"5" + 3` are `TypeError` (wrong type).
+- **Forgetting that `// 0` and `% 0` also raise `ZeroDivisionError`**: all three division operators fail on a zero divisor.
+- **Indexing `items[len(items)]`**: off by one; last valid index is `len(items)-1`, so `len(items)` always raises `IndexError`.
+- **Reading a traceback from the top**: always jump straight to the **bottom line** for the exception type and message.
+:::
 
-## Exam focus
-
-- Explain what an exception is and that it interrupts the normal flow of the program.
-- Recognize `ValueError`, `TypeError`, `ZeroDivisionError`, `IndexError`, `KeyError` and `NameError` from a short snippet.
-- Relate each exception to the operation that causes it.
-- Read the last line of a traceback to find the exception name.
-- Predict which lines run before an exception stops a block.
-
-## Summary
-
-- An exception is raised at run time when an operation cannot be completed, and it stops the normal flow.
-- An unhandled exception ends the program and prints a traceback. Read it from the bottom.
-- `ValueError` is a bad value of the right type, and `TypeError` is a wrong type.
-- `ZeroDivisionError`, `IndexError`, `KeyError` and `NameError` have clear causes: zero divisor, bad index, missing key, unknown name.
-- Exceptions travel up the call chain until something handles them.
-- Syntax errors are different, because they are found before the program runs.
+:::exam-lens PCEP objective 4.2.1 exception checklist
+- Distinguish compile-time `SyntaxError` from runtime exceptions and trace how an unhandled exception aborts the current block and propagates up the call stack.
+- Read tracebacks bottom-up to identify exception type, message, and failing line.
+- Classify triggers accurately across `ValueError`, `TypeError`, `ZeroDivisionError`, `IndexError`, `KeyError`, and `NameError` (plus `AttributeError` and `FileNotFoundError`).
+:::

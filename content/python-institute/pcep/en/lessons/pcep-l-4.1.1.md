@@ -26,184 +26,139 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Code Review Ticket: Duplicated Disk Conversions and an Unexpected `None`
+A 300-line storage script copies the same gigabyte-to-megabyte arithmetic into four places, and one copy uses `1000` instead of `1024`. During refactoring into a single reusable function, a junior engineer writes `print(gb * 1024)` instead of `return gb * 1024`, causing the caller's addition `gb_to_mb(1) + gb_to_mb(3)` to crash with `TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'`. Understanding `def`, call timing, and `return` vs `print` prevents this entire class of bugs.
+:::
 
-A junior developer inherits a 300-line script that converts disk sizes in four different places. Each place has its own copy of the same three lines of arithmetic, and one copy has a typo that rounds the wrong way. A senior colleague asks her to move the conversion into a function, so there is exactly one copy to fix and test. In the same review, a function that is supposed to give back a value only prints it, and the caller receives `None`. Functions are the basic unit of reuse in Python, and the `return` statement is how they hand a result back.
+## Why functions matter: decomposition, reuse, and maintainability
 
-## What you need to know
+A **user-defined function** packages a cohesive task under a single name using `def`:
 
-### Why use functions
-
-A **function** is a named block of code that you can run whenever you need it. Functions give you three things.
-
-- **Decomposition**: a large problem becomes several small, named steps, each easy to understand.
-- **Reuse**: write the logic once and call it from many places, instead of copying it.
-- **Maintainability**: a fix or a change happens in one place, and you can test the piece in isolation.
-
-You have already used built-in functions, such as `print()`, `len()` and `input()`. A **user-defined function** is one that you write.
-
-### Defining a function
-
-A definition starts with the keyword `def`, then the function name, parentheses and a colon. The body is an indented block:
-
-```python
-def greet():
-    print("Hello")
-```
-
-The name follows the same rules as a variable name: letters, digits and underscores, no digit first, not a keyword, and by convention lowercase with underscores (`convert_size`, not `ConvertSize`). A function name should be a verb or a short phrase that says what the function does. A function body cannot be empty. Use `pass` for a placeholder.
-
-### Calling a function
-
-To run the function, write its name followed by parentheses: `greet()`. Defining a function does **not** run it. Python only records that the name exists. The parentheses are what trigger the call. Writing `greet` without parentheses refers to the function object and does nothing visible.
-
-### The order of definitions and calls
-
-Python executes a file from top to bottom. The `def` statement must have been **executed before** the call that uses it, otherwise Python raises a `NameError`. The body of a function runs only when it is called. So a call that appears earlier in the file than the `def` fails, while a function that calls another function defined later in the file is fine, as long as both are defined before the first call runs.
-
-```python
-def second():
-    print("second")
-
-def first():
-    second()
-    print("first")
-
-first()
-```
-
-This prints `second` and then `first`, because `first()` calls `second()` before its own `print`.
-
-### Returning a value
-
-The `return` statement ends the function call and **sends a value back** to the caller:
-
-```python
-def double(n):
-    return n * 2
-```
-
-The caller can store the result (`x = double(5)`), use it in an expression (`double(5) + 1`), or pass it to another function (`print(double(5))`). Rules for `return`:
-
-- `return` **terminates** the function at once. Statements after it in the same call are never executed.
-- A function can have several `return` statements, for example one in each branch of an `if`. Only the first one reached runs.
-- You can return **several values** by separating them with commas. Python packs them into a **tuple**, which the caller can unpack: `low, high = limits()`.
-- A function without `return`, or with a bare `return`, gives back **`None`**. `None` is the value that stands for "no meaningful result". It is also what a function returns when execution reaches the end of the body without meeting a `return`.
-
-### Return versus print
-
-`print()` **displays** a value on the screen. `return` **gives** a value to the code that called the function. They are not the same, and mixing them up is a very common mistake.
-
-| | `print(x)` | `return x` |
-|---|---|---|
-| Purpose | Show text to a person | Hand a value to the caller |
-| Ends the function | No | Yes |
-| The caller receives | `None` from the function | The value `x` |
-| Can be reused in calculations | No | Yes |
-
-A function that only prints cannot be used in an expression: `double(5) + 1` would fail if `double` printed instead of returning, because `None + 1` is a `TypeError`.
-
-## How it works in practice
-
-The size conversion from the scenario:
+1. **Decomposition**: breaks a complex script into small, readable building blocks.
+2. **Reuse**: write and verify the formula once, then call it from anywhere instead of copy-pasting.
+3. **Maintainability**: a bug fix or unit test happens in one isolated place.
 
 ```python
 def gb_to_mb(gb):
     return gb * 1024
-
-print(gb_to_mb(2))
-total = gb_to_mb(1) + gb_to_mb(3)
-print(total)
 ```
 
-The first call prints `2048`. The second line adds two results, 1024 and 3072, so the output is `4096`. The function is called three times, and the arithmetic exists once.
+Function names follow the exact same identifier rules as variables (letters, digits, underscores; cannot start with a digit; cannot be a Python keyword) and use lowercase `snake_case` by PEP 8 convention. A function body cannot be empty; place `pass` as a stub when sketching an interface.
 
-The same function written wrongly:
+## Definition order vs execution timing
+
+Python executes top-level statements **from top to bottom**:
+
+- Running a `def` statement **creates the function object and binds its name**, but does **not** execute the body.
+- Writing `greet` without parentheses only references the function object; writing **`greet()`** actually invokes it.
+- The `def` statement must execute **before** the first runtime call, or Python raises **`NameError`**. However, function `first()` may call `second()` even if `def second():` appears lower in the file, **provided** both `def` statements have already executed before `first()` is called at runtime:
 
 ```python
-def gb_to_mb_bad(gb):
-    print(gb * 1024)
+def first():
+    second()          # Legal! Looked up when first() is CALLED, not when defined
+    print("first")
 
-result = gb_to_mb_bad(2)
-print(result)
+def second():
+    print("second")
+
+first()               # Prints: second, then first
 ```
 
-The call prints `2048`, because of the `print` inside the function. Then `result` holds `None`, so the second `print` shows `None`. Using `result + 1` would raise a `TypeError`.
+## `return` vs `print()` and the implicit `None`
 
-Several return values, and early return:
+| Aspect | `print(x)` | `return x` |
+|---|---|---|
+| Primary role | Displays text to stdout for a human | Hands value `x` back to the caller expression |
+| Stops function execution? | No, execution continues to next line | **Yes**, immediately exits the call (any lines after it are unreachable) |
+| Value received by caller | `None` (if no `return` runs) | `x` (can be assigned, added, tested, or passed onward) |
+| Multi-value syntax | Prints values space-separated | `return a, b` packs and returns a **`tuple`** `(a, b)` |
+
+### Every return form at a glance
+
+| Statement inside `def` | Exact value caller receives |
+|---|---|
+| `return 42` | `42` (`int`) |
+| `return low, high` | `(low, high)` (`tuple`, ready for `a, b = fn()`) |
+| `return` (bare) | `None` (exits early) |
+| No `return` reached (falls off end) | `None` (implicit) |
+| `return x > 0` | `True` or `False` (`bool`) |
+
+## Interactive Python 3 workbench: fix `print()` vs `return` in `convert_disk.py`
+
+Run `convert_disk.py` below first to observe the `TypeError` caused by `print()` returning `None`. Then replace `print(gb * 1024)` with `return gb * 1024` so the caller computes `gb_to_mb(1) + gb_to_mb(3)` and prints `4096`:
+
+```oca-lab
+{
+  "id": "pcep-l-4-1-1-return-code",
+  "type": "code",
+  "lang": "python",
+  "file": "convert_disk.py",
+  "title": "Return Values Instead of Printing Inside a Function",
+  "prompt": "Fix gb_to_mb(gb) in convert_disk.py so it returns gb * 1024 instead of printing it, allowing total = gb_to_mb(1) + gb_to_mb(3) to print 4096.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "def gb_to_mb(gb):\n    print(gb * 1024)\n\ntotal = gb_to_mb(1) + gb_to_mb(3)\nprint(total)",
+  "hint": "Replace print(gb * 1024) inside gb_to_mb with: return gb * 1024",
+  "diagnostics": [
+    { "match": "print\\(gb\\s*\\*\\s*1024\\)", "why": "print() writes to stdout and leaves gb_to_mb returning None, so None + None raises TypeError. Use return gb * 1024." }
+  ],
+  "tests": [
+    {
+      "name": "Returns gb * 1024 and prints 4096",
+      "mustMatch": "return\\s+gb\\s*\\*\\s*1024",
+      "expectOutput": "4096",
+      "okMsg": "gb_to_mb now returns an integer that callers can combine cleanly: 1024 + 3072 = 4096.",
+      "failMsg": "Return gb * 1024 from gb_to_mb so stdout prints exactly 4096."
+    }
+  ]
+}
+```
+
+## Early return, multi-value tuple returns, and execution traces
 
 ```python
 def min_max(values):
     if len(values) == 0:
-        return None, None
+        return None, None       # early exit: next return never runs
     return min(values), max(values)
 
 low, high = min_max([7, 3, 9])
-print(low, high)
-print(min_max([]))
-```
+print(low, high)                # 3 9
+print(min_max([]))              # (None, None)
 
-The first print shows `3 9`. The second shows `(None, None)`. When the list is empty, the first `return` runs and the function ends, so the second `return` is never reached.
-
-The implicit `None`:
-
-```python
-def log(message):
-    print("LOG:", message)
-
-value = log("started")
-print(value)
-```
-
-The output is `LOG: started` and then `None`.
-
-Order of execution with a trace:
-
-```python
-print("start")
-
+# Tracing top-down execution order
+print("A")
 def show():
-    print("inside")
-
-print("before call")
+    print("B")
+print("C")
 show()
-print("end")
+print("D")                      # Output order: A, C, B, D
 ```
 
-The output is `start`, `before call`, `inside`, `end`. The definition prints nothing. The body runs only when `show()` is called.
+Notice how `def show():` runs between `"A"` and `"C"` without printing `"B"`; `"B"` only executes when `show()` is invoked after `"C"`.
 
-### Return forms
+:::predict Predict before running: what does this snippet print?
+```python
+def check(n):
+    if n > 0:
+        return "pos"
+        print("unreachable")
 
-| Code | The caller gets |
-|---|---|
-| `return 5` | `5` |
-| `return a, b` | The tuple `(a, b)` |
-| `return` | `None` |
-| No `return` | `None` |
-| `return x > 3` | `True` or `False` |
+res = check(-2)
+print(check(5), res)
+```
+It prints **`pos None`**. For `check(5)`, `return "pos"` exits immediately, so `print("unreachable")` never executes. For `check(-2)`, the `if` condition is `False` and the function reaches the end without hitting a `return`, implicitly returning `None`.
+:::
 
-## Common pitfalls
+:::warning Common function definition and return traps on PCEP-30-03
+- **Calling `fn` without `()`**: evaluates to the function object itself and never runs the body.
+- **Calling a function before its `def` has executed**: raises `NameError`.
+- **Printing instead of returning**: caller receives `None`, causing `TypeError` when used in arithmetic (`None + 1`).
+- **Placing statements after an unconditional `return`**: code after `return` is dead code and never runs.
+- **Mismatched unpacking on multi-value return**: `a, b = fn()` raises `ValueError` if `fn()` returns a 3-tuple.
+:::
 
-- **Forgetting the parentheses on a call.** `greet` is the function object, and `greet()` runs it.
-- **Calling a function before its `def` has run.** A `NameError` appears. Define first, or call it from code that runs later.
-- **Printing instead of returning.** The caller receives `None`. Return the value and let the caller print it.
-- **Writing code after `return`.** It never runs. Put cleanup logic before the `return`.
-- **Expecting the function to change the caller's variable by itself.** A function returns a value, and the caller must assign it.
-- **Unpacking the wrong number of values.** `a, b = f()` fails if `f` returns three values.
-
-## Exam focus
-
-- Explain how functions support decomposition, reuse and maintainability.
-- Define a function with `def`, a valid name and a correctly indented body, and call it.
-- Trace the order in which definitions, calls and the statements inside a function run.
-- Use `return` to produce a value, store it, and use it in expressions.
-- Say what a function returns when it has no `return` statement, and explain the difference between returning and printing.
-
-## Summary
-
-- A function is a named block defined with `def` and run by a call with parentheses.
-- Defining a function does not run it, and the definition must run before the first call.
-- `return` ends the call and sends a value back. Several values come back as a tuple.
-- A function without `return` gives back `None`.
-- `print()` shows a value, and `return` hands it to the caller.
-- Functions let you write logic once, name it and test it separately.
+:::exam-lens PCEP objectives 4.1.1 & 4.1.2 function checklist
+- Explain decomposition, reuse, and maintainability, and define valid functions with `def` and indented bodies.
+- Trace exact execution order between top-level code, `def` statements, and nested function calls.
+- Contrast `return` (terminates call, yields value or tuple, defaults to `None`) with `print()` (writes to stdout, does not pass data back).
+:::

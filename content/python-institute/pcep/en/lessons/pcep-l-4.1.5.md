@@ -26,194 +26,162 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Debugging Ticket: The Counter Stuck at Zero and Sudden `UnboundLocalError`
+A file-processing script calls `process()` ten times to increment `count`, yet `print(count)` at the end still outputs `0`. In a second function, reading global `limit` worked fine yesterday, yet adding a single line `limit += 1` makes the function crash with `UnboundLocalError` before even reaching the increment. Both bugs stem directly from Python's **LEGB scope and compile-time local binding rules**.
+:::
 
-A script counts how many files it has processed. A function `process()` increments a variable called `count`, and at the end the main code prints `count`. The output is `0`, although the function ran ten times. A second function reads a global `limit` without any problem, but the moment someone adds `limit += 1` to it, the whole function fails with a strange message. Both mysteries come from the rules for **scope**: which part of the program can see which name.
+## Scopes, namespaces, and the LEGB resolution order
 
-## What you need to know
+A **scope** is the textual region of a program where a name is directly accessible; a **namespace** is the runtime dictionary mapping names to objects. Whenever Python evaluates a bare name inside a function, it searches four scopes in strict **LEGB** order and stops at the first hit:
 
-### Scope and namespaces
+```oca-walkthrough
+{
+  "id": "pcep-l-4-1-5-legb-flow",
+  "mode": "flow",
+  "title": "Python LEGB Name Lookup and Compile-Time Local Binding",
+  "caption": "How Python resolves bare names across Local, Enclosing, Global, and Built-in scopes, and why assigning anywhere in a function locks a name to Local scope.",
+  "trademark": "Original OpenCert Academy instructional diagram based on Python 3 Execution Model documentation. Python is a registered trademark of the Python Software Foundation.",
+  "nodes": [
+    { "id": "local", "label": "1. Local (L)", "sub": "Function params & assigned names" },
+    { "id": "encl", "label": "2. Enclosing (E)", "sub": "Outer nested def scopes" },
+    { "id": "glob", "label": "3. Global (G)", "sub": "Module top-level names" },
+    { "id": "built", "label": "4. Built-in (B)", "sub": "len, print, range, int" },
+    { "id": "err", "label": "NameError / UnboundLocal", "sub": "Lookup miss or unassigned local" }
+  ],
+  "edges": [
+    { "from": "local", "to": "encl" },
+    { "from": "encl", "to": "glob" },
+    { "from": "glob", "to": "built" },
+    { "from": "built", "to": "err" }
+  ],
+  "steps": [
+    {
+      "active": ["local"],
+      "label": "Step 1: Search Local scope first",
+      "note": "Python checks the current function frame (parameters and any name assigned anywhere inside this def). A local name shadows any global with the same spelling."
+    },
+    {
+      "active": ["local", "encl"],
+      "label": "Step 2: Check Enclosing functions",
+      "note": "If the function is nested inside another def, Python walks outward through enclosing function frames before checking module globals."
+    },
+    {
+      "active": ["glob"],
+      "label": "Step 3: Fall back to module Global scope",
+      "note": "Reading a module-level variable works automatically with no global declaration as long as the function never assigns to that name."
+    },
+    {
+      "active": ["built"],
+      "label": "Step 4: Check Built-in names last",
+      "note": "Built-ins like len, sum, and print live in the outermost scope, which is why naming a local variable len = 5 shadows the built-in len()."
+    },
+    {
+      "active": ["local", "err"],
+      "label": "Step 5: UnboundLocalError vs NameError",
+      "note": "If the function contains limit += 1 without global limit, Python marks limit as Local at compile time. Reading limit before binding raises UnboundLocalError; a total miss across LEGB raises NameError."
+    }
+  ]
+}
+```
 
-A **scope** is the region of a program in which a name is visible. A **namespace** is the mapping from names to values that belongs to a scope. For the exam, two scopes matter.
+## Shadowing, `global`, and the `UnboundLocalError` trap
 
-- The **global scope** holds names created at the top level of the file, outside any function. Every function in the file can **read** global names.
-- A **local scope** is created each time a function runs. It holds the function's parameters and any names assigned inside the function. These names exist only during the call and are invisible outside it.
+### Shadowing without modifying the global
 
-A name that is assigned in a function is **local** to that function, even if a global name with the same spelling exists. When the function ends, its local names disappear.
-
-### How Python looks up a name
-
-When the code uses a name, Python searches in this order and stops at the first match:
-
-1. The **local** scope of the current function.
-2. The scope of any **enclosing** function (when functions are nested).
-3. The **global** scope of the file.
-4. The **built-in** names such as `print`, `len` and `range`.
-
-If the name is not found anywhere, the result is a `NameError`. This lookup explains why a function can read a global variable, and why a local variable is not visible from outside.
-
-### Shadowing
-
-If a function assigns to a name that also exists globally, the function creates a **new local variable** with that name. The global one is untouched. This is called **shadowing**.
+Any assignment (`x = ...`) inside a function creates a **brand-new local variable** that exists only until the function returns, leaving any same-named global completely untouched:
 
 ```python
 level = "global"
 
 def show():
-    level = "local"
-    print(level)
+    level = "local"     # shadows global 'level'; does NOT modify it
+    print(level)        # local
 
 show()
-print(level)
+print(level)            # global
 ```
 
-This prints `local` and then `global`. Shadowing also happens with built-in names: assigning `len = 5` makes the function `len()` unreachable in that scope.
+### Why `limit += 1` raises `UnboundLocalError`
 
-### The global keyword
-
-To **assign** to a global variable from inside a function, declare the name with `global` at the top of the function:
-
-```python
-count = 0
-
-def process():
-    global count
-    count += 1
-```
-
-Now `count` inside `process` refers to the global variable, and each call changes it. Without the `global` line, `count += 1` is an assignment, so Python treats `count` as local to the function, finds no value for it, and raises an **`UnboundLocalError`** (a kind of `NameError`) on the first run. Reading a global needs no declaration. Only assigning does.
-
-Note that `global` is not needed to change the content of a mutable global object. `items.append(5)` on a global list works without it, because it does not assign to the name.
-
-### Parameters are local
-
-A function's parameters are local variables. Rebinding a parameter inside the function does not change the caller's variable: after `def f(x): x = 99`, calling `f(a)` leaves `a` as it was. The function receives a reference to the same object, so a mutating call such as `x.append(1)` on a list does affect the caller's list, but assignment to the name does not.
-
-### Why many globals are risky
-
-Functions that depend on and change globals are hard to understand and to test, because their behavior depends on what happened before the call. Two functions may change the same variable and break each other. The cleaner design is to **pass values in as arguments and return results**. Use globals sparingly, for constants (`MAX_RETRIES = 3`) and configuration that does not change.
-
-## How it works in practice
-
-The counter bug from the scenario:
-
-```python
-count = 0
-
-def process():
-    count = 1
-
-for _ in range(3):
-    process()
-print(count)
-```
-
-The output is `0`. Inside `process`, `count = 1` creates a local variable that disappears at the end of the call. The global `count` was never touched. The fix is a `global count` line, or better, returning a value:
-
-```python
-def process(count):
-    return count + 1
-
-count = 0
-for _ in range(3):
-    count = process(count)
-print(count)
-```
-
-The output is `3`, and no global declaration is needed.
-
-The `UnboundLocalError`:
+Python decides which names are **local** when it **compiles** the function body, before line 1 executes. If a name is assigned **anywhere** in the function body (`limit += 1` is shorthand for `limit = limit + 1`), Python treats `limit` as **local throughout the entire function**. When execution tries to read `limit` on the right-hand side before any local value has been stored, Python raises **`UnboundLocalError`** (a subclass of `NameError`):
 
 ```python
 limit = 10
 
 def read_only():
-    return limit + 1
+    return limit + 1          # OK: only reads global limit -> 11
 
 def broken():
-    limit += 1
+    limit += 1                # UnboundLocalError! Assignment makes 'limit' local
     return limit
 
-print(read_only())
-print(broken())
+def fixed():
+    global limit              # Tells Python to bind directly to module global
+    limit += 1
+    return limit              # 11 (and global limit is now 11)
 ```
 
-The first print shows `11`. The call to `broken()` raises `UnboundLocalError`, because the assignment `limit += 1` makes `limit` a local name, and the local `limit` has no value yet when the addition starts. Adding `global limit` as the first line of `broken` makes it work, and it returns `11`.
+## Parameters, rebinding vs mutating shared objects
 
-Where each name lives:
+Function parameters are ordinary **local variables** initialized with references to the caller's argument objects:
 
-```python
-total = 100
-
-def report(items):
-    subtotal = len(items) * 2
-    return total + subtotal
-
-print(report([1, 2, 3]))
-print(subtotal)
-```
-
-The first `print` shows `106`: `total` is found in the global scope, and `subtotal` is local. The last line raises a `NameError`, because `subtotal` exists only while `report` runs.
-
-Parameters are local:
+- **Rebinding a parameter** (`value = 0`) changes only the local name; the caller's variable is untouched.
+- **Mutating a shared mutable object** (`items.append("new")` on a global or passed-in `list` or `dict`) modifies the object in place **without** needing `global`, because `.append()` calls a method rather than rebinding the variable name:
 
 ```python
 def reset(value):
-    value = 0
+    value = 0                 # rebinds local name only
 
-number = 5
-reset(number)
-print(number)
+n = 5
+reset(n)
+print(n)                      # 5
+
+def enqueue(items):
+    items.append("new")       # mutates caller's list in place (no 'global' needed)
+
+q = ["a"]
+enqueue(q)
+print(q)                      # ['a', 'new']
 ```
 
-The output is `5`. Assigning `0` rebinds the local name `value` only.
+### Quick scope behavior reference
 
-A mutable argument behaves differently:
-
-```python
-def add_item(items):
-    items.append("new")
-
-queue = ["a"]
-add_item(queue)
-print(queue)
-```
-
-The output is `['a', 'new']`. The function changed the list object that both names refer to.
-
-### Name resolution examples
-
-| Situation | Result |
+| Action inside a function | Result / Exception |
 |---|---|
-| Read a global inside a function | Works, the global scope is searched |
-| Assign to a name inside a function | Creates a local variable |
-| Assign to a global name after reading it in the same function | `UnboundLocalError` |
-| Use a local name outside its function | `NameError` |
-| `global x` then assign | Changes the global variable |
-| Call `x.append()` on a global list | Works without `global` |
+| Read a global name (no assignment in function) | Succeeds via Global scope |
+| Assign `x = 1` where global `x` exists | Creates local `x` (shadows global; global unchanged) |
+| Read global `x` then assign `x = 2` (or `x += 1`) | **`UnboundLocalError`** |
+| Declare `global x` then assign `x += 1` | Updates module-level global `x` |
+| Mutate global list `items.append(5)` | Updates global list (**no `global` needed**) |
+| Reference a function's local variable outside `def` | **`NameError`** |
 
-## Common pitfalls
+### Why clean code avoids mutable globals
 
-- **Assigning to a global name in a function and expecting the global to change.** Python creates a local variable instead. Use `global`, or return the value.
-- **Reading and then assigning the same global name in a function.** This raises `UnboundLocalError`.
-- **Using a local variable outside the function.** It does not exist there and raises `NameError`.
-- **Reusing a name like `list` or `sum` for your own variable.** You shadow the built-in and break later calls.
-- **Declaring `global` for no reason.** It makes functions depend on hidden state. Pass arguments and return values.
-- **Assuming that rebinding a parameter changes the caller's variable.** It does not. Only mutation of a shared object is visible.
+Functions that mutate global variables create hidden coupling: calling the same function twice with the same arguments produces different results depending on global history, making unit testing fragile. Prefer passing values in as parameters and returning updated results (`count = process(count)`), reserving module globals for read-only constants (`MAX_RETRIES = 3`).
 
-## Exam focus
+:::predict Predict before running: what happens when this snippet runs?
+```python
+x = 10
 
-- Distinguish local and global scope, and say where a given name is visible.
-- Explain how Python resolves a name inside a function: local first, then enclosing, then global, then built-in.
-- Recognize shadowing and predict which variable is printed.
-- Use `global` to change a global variable from a function, and know when it is not needed.
-- Explain why excessive use of global variables is risky.
+def f():
+    print(x)
+    x = 20
 
-## Summary
+f()
+```
+It raises **`UnboundLocalError`** on `print(x)`. Even though `x = 20` appears **after** `print(x)`, Python compiles the whole function first, sees the assignment to `x`, marks `x` as local for the entire body, and fails when `print(x)` tries to read local `x` before assignment.
+:::
 
-- Names assigned in a function are local, and local names disappear when the function ends.
-- Functions can read global names, but assigning creates a local name unless `global` is declared.
-- Python looks up names in the order local, enclosing, global, built-in.
-- A local name with the same spelling as a global one shadows it.
-- Assigning to a global name after using it in the same function causes `UnboundLocalError`.
-- Passing arguments and returning results is safer than sharing global state.
+:::warning Common scope and namespace traps on PCEP-30-03
+- **Thinking `print(x)` before `x = 20` reads the global `x` first**: any assignment to `x` inside `def` makes `x` local for the **entire** function, raising `UnboundLocalError` on the earlier read.
+- **Forgetting `global` when intending to increment a module counter**: `count = 1` creates a short-lived local variable while the global stays `0`.
+- **Thinking `global` is needed to call `my_list.append(1)`**: mutation does not rebind the name, so `global` is unnecessary.
+- **Shadowing built-ins (`list = [1, 2]`, `sum = 0`, `len = 5`)**: breaks subsequent calls to `list()`, `sum()`, or `len()` in that scope.
+- **Reading a local variable after the function returns**: local frames are destroyed on return, raising `NameError`.
+:::
+
+:::exam-lens PCEP objective 4.1.5 scope checklist
+- Trace name resolution across **L**ocal, **E**nclosing, **G**lobal, and **B**uilt-in (LEGB) scopes accurately.
+- Predict shadowing, `UnboundLocalError` (including assignment after a read), `NameError`, and `global` rebinding behavior.
+- Contrast local parameter rebinding (`x = 0`) against in-place mutation of shared mutable arguments (`items.append(1)`), and explain why passing arguments and returning results beats mutable globals.
+:::

@@ -26,170 +26,118 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Data-Cleaning Ticket: Normalizing Messy HR CSV Exports
+An HR export arrives with inconsistent whitespace and casing such as `"  aNa  SILVA "` and `"  cpu , mem , disk  "`. Downstream scripts must trim outer spaces, normalize casing, split fields into lists, swap path separators, and reassemble clean delimiter-separated rows. Every transformation uses built-in `str` methods, and every single one obeys one non-negotiable rule: **strings are immutable, so methods never edit the original in place; they always return a new string**.
+:::
 
-A data-cleaning task: a CSV export from the HR system contains names typed by hand as `"  aNa  SILVA "`, `"BRUNO costa"` and `"carla  Dias"`. The script must trim the spaces, fix the capitalization and split the name into parts. Another script reads a line `"cpu,mem,disk"` and must turn it into a list, and a third has to replace a path separator in thousands of lines. All of it is done with string methods, and all of it depends on a single rule: strings never change, so every method returns a new one.
+## Case conversion and the immutable return-value rule
 
-## What you need to know
+Calling `word.upper()` on its own line calculates the uppercase string and immediately discards it unless you assign the return value (`word = word.upper()`) or pass it straight into another expression:
 
-### Strings are never changed in place
-
-A **method** is a function that belongs to a type and is called with a dot: `text.upper()`. Because strings are immutable, every string method returns a **new string** and leaves the original untouched. Calling `text.upper()` on its own line and ignoring the result does nothing useful. You must store the result: `text = text.upper()`, or use it directly in an expression.
-
-### Changing case
-
-| Method | Effect | `"hELLo wORLD"` becomes |
+| Method | Behavior | Result on `"hELLo wORLD"` |
 |---|---|---|
-| `lower()` | All letters to lowercase | `"hello world"` |
-| `upper()` | All letters to uppercase | `"HELLO WORLD"` |
-| `capitalize()` | First letter upper, the rest lower | `"Hello world"` |
-| `title()` | First letter of each word upper, the rest lower | `"Hello World"` |
-| `swapcase()` | Upper becomes lower and the reverse | `"HellO WorlD"` |
+| `.lower()` | All cased characters to lowercase | `"hello world"` |
+| `.upper()` | All cased characters to uppercase | `"HELLO WORLD"` |
+| `.capitalize()` | First character uppercase, all remaining lowercase | `"Hello world"` |
+| `.title()` | First letter of each word uppercase, rest lowercase | `"Hello World"` |
+| `.swapcase()` | Flips uppercase to lowercase and vice versa | `"HellO WorlD"` |
 
-`lower()` is the standard way to compare text without regard to case: `answer.lower() == "yes"`.
+For case-insensitive comparisons, normalize both sides (or the input) with `.lower()` (e.g., `answer.strip().lower() == "yes"`).
 
-### Searching with find()
+## Searching substrings: `find()` vs `index()`
 
-`text.find(sub)` returns the **index of the first occurrence** of `sub`, or **`-1`** if it is not found. It never raises an error for a missing value. A second argument gives a start index, so you can find later occurrences. A related method, `index()`, behaves the same but raises `ValueError` when the text is missing. Remember that `find` returns a position, so a result of `0` means "found at the start", and a test `if text.find("x"):` is a bug. The correct tests are `text.find("x") != -1` or simply `"x" in text`.
+- **`text.find(sub[, start[, end]])`** returns the **lowest index** where `sub` starts, or **`-1`** if absent. It never raises an exception on missing text.
+- **`text.index(sub[, start[, end]])`** behaves identically on hits, but raises **`ValueError`** when `sub` is absent.
 
-### Splitting and joining
+**Critical truthiness trap**: never write `if text.find("x"):` to check whether `"x"` was found. If `"x"` starts at index **`0`**, `0` is **falsy** (so the `if` skips a real match), while **`-1`** (not found) is **truthy** (so the `if` triggers on a miss). Always write **`if text.find("x") != -1:`** or, even clearer, **`if "x" in text:`**.
 
-- `text.split()` with no argument splits at any run of **white space** and removes empty parts. `"a  b c".split()` gives `["a", "b", "c"]`.
-- `text.split(sep)` splits at every occurrence of the separator: `"cpu,mem,disk".split(",")` gives `["cpu", "mem", "disk"]`. Consecutive separators produce empty strings: `"a,,b".split(",")` gives `["a", "", "b"]`.
-- `sep.join(items)` does the opposite. It glues a list of **strings** together with `sep` between them: `"-".join(["a", "b"])` gives `"a-b"`. The items must all be strings, otherwise a `TypeError` appears. The separator comes first, which beginners often find backwards.
+## Splitting, joining, trimming edges, and replacing
 
-### Removing characters at the edges
+### `split()` vs `split(sep)` and `sep.join(items)`
 
-| Method | Removes |
-|---|---|
-| `strip()` | White space from both ends |
-| `lstrip()` | White space from the left end |
-| `rstrip()` | White space from the right end |
-| `strip(chars)` | Any of the characters in `chars` from both ends |
+| Operation | Example | Output | Important detail |
+|---|---|---|---|
+| `text.split()` | `"a   b\tc".split()` | `['a', 'b', 'c']` | Collapses runs of any whitespace; strips leading/trailing whitespace |
+| `text.split(sep)` | `"a,,b".split(",")` | `['a', '', 'b']` | Splits at **every** exact `sep`; consecutive separators yield empty `""` items |
+| `sep.join(seq)` | `"-".join(["a", "b"])` | `"a-b"` | Called **on the separator**; every item in `seq` must be `str` (else `TypeError`) |
 
-White space means spaces, tabs and line breaks. The characters in the argument form a **set of characters**, not a word: `"xxhixx".strip("x")` is `"hi"`, and `"abcba".strip("ab")` is `"c"`. Only the edges are touched, never the middle.
+### Edge trimming: `strip()`, `lstrip()`, `rstrip()`
 
-### Replacing
+- Without an argument, `strip()` removes leading and trailing **whitespace** (spaces, `\t`, `\n`, `\r`). `lstrip()` trims only the left edge; `rstrip()` trims only the right edge. Interior whitespace is never touched.
+- With a `chars` argument, `strip(chars)` treats `chars` as a **set of individual characters**, **not** a whole prefix or suffix substring. For example, `"abcba".strip("ab")` strips `'a'` and `'b'` from both ends until hitting `'c'`, returning `"c"`. Likewise, `"status.csv".rstrip(".csv")` strips `.`, `c`, `s`, and `v` from the right (and even eats the trailing `s` of `"status"` if it reaches it!).
 
-`text.replace(old, new)` returns a copy in which every occurrence of `old` is replaced with `new`. A third argument limits the number of replacements. If `old` does not appear, the result is equal to the original.
+### Replacing substrings: `replace(old, new[, count])`
 
-### Chaining methods
+`text.replace(old, new)` returns a new string with every occurrence of `old` replaced by `new`. Passing a third integer argument limits replacements from left to right (`"var/log/err.log".replace("log", "txt", 1)` returns `"var/txt/err.log"`).
 
-Because each method returns a string, calls can be chained from left to right: `name.strip().title()` first removes the spaces and then fixes the capitalization.
+### Method chaining
 
-## How it works in practice
+Because every transformation returns a new `str`, you can chain calls left-to-right: `raw.strip().lower().replace("/", "-")`.
 
-The name clean-up from the scenario:
+## Interactive Python 3 workbench: normalize and join fields in `clean_names.py`
+
+Fix `clean_names.py` below so `clean` trims outer whitespace from `raw`, converts it to lowercase, splits on `","`, and prints `"cpu|mem|disk"`:
+
+```oca-lab
+{
+  "id": "pcep-l-3-5-2-str-methods",
+  "type": "code",
+  "lang": "python",
+  "file": "clean_names.py",
+  "title": "Chain String Methods to Clean and Rejoin CSV Fields",
+  "prompt": "Fix clean_names.py so it stores the stripped, lowercased string, splits on comma, and joins with '|' to print exactly: cpu|mem|disk",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "raw = \"  CPU,MEM,DISK  \"\nraw.strip().lower()\nparts = raw.split(\",\")\nprint(\"|\".join(parts))",
+  "hint": "String methods return a new string: assign clean = raw.strip().lower() and call clean.split(\",\") instead of ignoring the return value.",
+  "diagnostics": [
+    { "match": "^\\s*raw\\.strip\\(\\)\\.lower\\(\\)\\s*$", "why": "Calling raw.strip().lower() without assigning it discards the new string. Assign raw = raw.strip().lower() (or clean = ...)." }
+  ],
+  "tests": [
+    {
+      "name": "Stores cleaned string and outputs cpu|mem|disk",
+      "mustMatch": "=\\s*raw\\.strip\\(\\)\\.lower\\(\\)|=\\s*raw\\.lower\\(\\)\\.strip\\(\\)",
+      "expectOutput": "cpu|mem|disk",
+      "okMsg": "Captured the returned string cleanly and joined into cpu|mem|disk.",
+      "failMsg": "Assign the return value of strip().lower() so stdout prints exactly cpu|mem|disk."
+    }
+  ]
+}
+```
+
+## Chaining string methods in production cleanup scripts
 
 ```python
 raw = "  aNa  SILVA "
-
 clean = raw.strip().title()
-print(clean)
-print(clean.split())
-print(raw)
-```
+print(clean)             # Ana  Silva  (interior double space kept)
+print(clean.split())     # ['Ana', 'Silva'] (split() collapses runs of spaces)
+print(raw)               #   aNa  SILVA   (original untouched)
 
-The output is:
-
-```
-Ana  Silva
-['Ana', 'Silva']
-  aNa  SILVA
-```
-
-`strip()` removes the outer spaces, `title()` fixes the capitals, and the double space between the names is untouched, because `strip` works only at the edges. `split()` with no argument ignores the double space. The last line shows that `raw` was not changed.
-
-Parsing a comma separated list:
-
-```python
-line = "cpu,mem,disk"
-items = line.split(",")
-print(items)
-print(len(items))
-print(" | ".join(items))
-```
-
-The output is `['cpu', 'mem', 'disk']`, `3` and `cpu | mem | disk`.
-
-Searching and replacing in a path:
-
-```python
 path = "var/log/app/error.log"
-print(path.find("log"))
-print(path.find("tmp"))
-print(path.replace("/", "\\"))
-print(path.replace("log", "txt", 1))
+print(path.find("log"))                  # 4
+print(path.find("tmp"))                  # -1
+print(path.replace("log", "txt", 1))     # var/txt/app/error.log
 ```
 
-The output is:
-
-```
-4
--1
-var\log\app\error.log
-var/txt/app/error.log
-```
-
-The first `log` starts at index 4. A missing text gives `-1`. The last line replaces only the first occurrence, because of the third argument `1`, so `error.log` is untouched.
-
-A case-insensitive check, and the effect of forgetting to store the result:
-
+:::predict Predict before running: what does this snippet print?
 ```python
-answer = "  YES "
-print(answer.strip().lower() == "yes")
-
 word = "disk"
 word.upper()
-print(word)
-word = word.upper()
-print(word)
+print(word, "axbxa".strip("ax"), "a,,b".split(","))
 ```
+It prints **`disk b ['a', '', 'b']`**. `word.upper()` without assignment leaves `word` as `"disk"`. `"axbxa".strip("ax")` removes both `'a'` and `'x'` from either end until `'b'`. Splitting `"a,,b"` on explicit `","` preserves the empty string between consecutive commas.
+:::
 
-The first `print` shows `True`. The second shows `disk`, because the result of `word.upper()` was thrown away. After the assignment, the third shows `DISK`.
+:::warning Common string method traps on PCEP-30-03
+- **Discarding the returned string**: `s.strip()` alone does nothing; always assign `s = s.strip()`.
+- **Using `if s.find(sub):` as a boolean found test**: index `0` is falsy and `-1` (missing) is truthy; test `s.find(sub) != -1` or `sub in s`.
+- **Joining non-strings (`",".join([1, 2, 3])`)**: raises **`TypeError`**; convert elements to strings first.
+- **Calling `items.join(",")` backwards**: `join` is a method on the **separator string** (`",".join(items)`), not on the list.
+- **Treating `strip("abc")` as suffix/prefix removal**: it strips **any individual character** in the set `{'a', 'b', 'c'}` from both ends.
+:::
 
-Stripping characters:
-
-```python
-print("--report--".strip("-"))
-print("data.csv".rstrip(".csv"))
-```
-
-The first prints `report`. The second prints `data`, because `rstrip(".csv")` removes any of the characters `.`, `c`, `s` and `v` from the right end, one after another, and stops at `a`. That is why `strip` with an argument is not a way to remove a suffix.
-
-### Method summary
-
-| Task | Call |
-|---|---|
-| Compare ignoring case | `a.lower() == b.lower()` |
-| Remove outer spaces | `text.strip()` |
-| Text to list of words | `text.split()` |
-| List of strings to text | `", ".join(items)` |
-| Where is it? | `text.find("x")`, `-1` if absent |
-| Replace all | `text.replace("a", "b")` |
-
-## Common pitfalls
-
-- **Ignoring the return value.** `text.upper()` alone changes nothing. Assign the result.
-- **Testing `if text.find("x"):`.** An index of 0 is false, and `-1` is true. Compare with `-1`, or use `in`.
-- **Joining a list that contains numbers.** `"-".join([1, 2])` raises `TypeError`. Convert with `str()` first.
-- **Reversing the roles in `join`.** The separator is the object, and the list is the argument.
-- **Using `strip("abc")` as a prefix or suffix remover.** It removes any of those characters, not the word.
-- **Expecting `split()` to drop empty parts when a separator is given.** `"a,,b".split(",")` keeps an empty string.
-
-## Exam focus
-
-- Predict the result of `lower()`, `upper()`, `capitalize()`, `title()` and `swapcase()`.
-- Use `find()` and know that it returns `-1` for a missing text.
-- Split a string into a list with `split()` and rebuild it with `join()`.
-- Remove spaces or chosen characters from the edges with `strip()`, `lstrip()` and `rstrip()`.
-- Replace text with `replace()`, and explain why the original string stays unchanged.
-
-## Summary
-
-- String methods return new strings, and the original is never modified.
-- `lower()`, `upper()`, `capitalize()`, `title()` and `swapcase()` change the case.
-- `find()` gives the index of the first match or `-1`.
-- `split()` makes a list, and `join()` makes a string from a list of strings.
-- `strip()`, `lstrip()` and `rstrip()` clean the edges and treat their argument as a set of characters.
-- `replace()` substitutes text and can be limited by a count.
+:::exam-lens PCEP objective 3.5.2 string methods checklist
+- Predict exact outputs for `lower`, `upper`, `capitalize`, `title`, and `swapcase`, remembering that originals never mutate.
+- Contrast `find()` (returns `-1` on miss) with `index()` (raises `ValueError`) and avoid the `if s.find(...):` truthiness bug.
+- Use `split()` (whitespace collapsing) vs `split(sep)` (keeps empties), `sep.join(str_list)`, `strip`/`lstrip`/`rstrip` character sets, and `replace(old, new, count)`.
+:::

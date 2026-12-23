@@ -26,169 +26,102 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief QA Automation Ticket: Reproducing a Flaky Randomized Canary Test
+A QA engineer builds a canary script that picks three distinct hosts from a 20-server pool, simulates failure probabilities, and shuffles test execution order. When test run #412 uncovers a race condition, the team cannot reproduce it because every run selects different hosts. Python's standard **`random`** module powers simulations and sampling, while **`random.seed()`** turns any failing randomized run into an exact, replayable sequence.
+:::
 
-A QA engineer must pick three test servers at random from a pool of twenty, roll a six-sided die in a simulation, and shuffle a list of test cases. When a test fails, the team needs to run exactly the same random selection again to reproduce the problem, and the results keep changing. The `random` module generates the values, and `seed()` is the switch between "different every time" and "repeatable".
+## Pseudorandomness, seeding, and security boundaries
 
-## What you need to know
+Computers execute deterministic algorithms, so `random` produces **pseudorandom** numbers derived mathematically from an internal state initialized by a **seed**:
+- **Default behavior (no `seed()` call)**: Python initializes the generator from OS entropy / system time, producing a different sequence on every run.
+- **Deterministic replay (`random.seed(n)`)**: passing a fixed seed (such as `42`) guarantees the **exact same sequence** on every run and every call after resetting that seed. Logging the seed on test startup lets engineers replay flaky QA failures on demand.
+- **Not cryptographically secure**: never use `random` to generate passwords, API keys, or session tokens; Python provides the **`secrets`** module for security-sensitive randomness.
 
-### Pseudorandom numbers
+## Core `random` functions and exact bounds
 
-A computer follows exact rules, so it cannot produce truly random numbers by itself. The `random` module uses an algorithm that produces a sequence of numbers that **looks** random. This is called **pseudorandom**. The sequence depends on a starting value, the **seed**. By default Python seeds the generator from system data, such as the time or the operating system's randomness, so each run is different. The module is not suitable for passwords or security tokens, where the `secrets` module belongs.
+| Function call | Output type & exact bounds | Key exam detail |
+|---|---|---|
+| **`random.random()`** | `float` in **`[0.0, 1.0)`** (`0.0 <= x < 1.0`) | Can return `0.0`; **never** returns `1.0` |
+| **`random.randint(a, b)`** | `int` in **`[a, b]`** (**both ends INCLUDED**) | Only common Python function with an **inclusive** upper bound |
+| **`random.randrange(start, stop[, step])`** | `int` in **`[start, stop)`** (`stop` excluded) | Matches `range()` rules; `randrange(6)` returns `0..5` |
+| **`random.choice(seq)`** | One item from non-empty sequence (`list`, `tuple`, `str`) | Raises **`IndexError`** on empty sequence `[]` |
+| **`random.sample(pop, k)`** | New **`list`** of `k` **distinct** positions (no repeats) | Raises **`ValueError`** if `k > len(pop)`; original untouched |
+| **`random.shuffle(lst)`** | Reorders mutable `list` **in place**, returns **`None`** | Assigning `x = random.shuffle(lst)` sets `x` to `None` |
+| **`random.seed(val)`** | Returns `None`; resets PRNG state | Identical seed -> identical future outputs |
 
-### The main functions
+### Subtle differences tested heavily on PCEP-30-03
 
-| Call | Returns |
-|---|---|
-| `random.random()` | A float `x` with `0.0 <= x < 1.0` |
-| `random.randint(a, b)` | An integer from `a` to `b`, **both included** |
-| `random.randrange(stop)` | An integer from `0` up to, not including, `stop` |
-| `random.choice(seq)` | One element chosen from a non-empty sequence |
-| `random.sample(seq, k)` | A list of `k` **different** elements (no repeats) |
-| `random.shuffle(lst)` | Mixes a list **in place** and returns `None` |
-| `random.seed(n)` | Initializes the generator |
+1. **`randint(1, 6)` vs `randrange(1, 6)`**: `randint(1, 6)` can produce `1, 2, 3, 4, 5, 6`; `randrange(1, 6)` excludes `6` and only produces `1, 2, 3, 4, 5`.
+2. **`choice()` vs `sample()`**: calling `random.choice(servers)` three times **can pick the same server twice** (sampling *with* replacement). `random.sample(servers, 3)` draws 3 distinct positions (*without* replacement) and also works directly on `range(1, 50)` without building a giant list first.
+3. **`shuffle()` mutates in place like `list.sort()`**: to shuffle without modifying the original list (or to shuffle an immutable tuple), either copy first (`copy = items[:]; random.shuffle(copy)`) or call `random.sample(items, len(items))`.
 
-Details to remember:
-
-- `random()` never returns exactly 1.0, but it can return 0.0.
-- `randint(1, 6)` can return 1, 6 and everything in between. It is the only common function where the upper limit is included.
-- `choice([])` raises `IndexError`, because there is nothing to choose.
-- `sample(items, k)` raises `ValueError` if `k` is larger than the number of items. It does not change the original list, and each position is used at most once. Choosing with `choice` several times can repeat an element.
-- `shuffle` changes the list itself and returns `None`, as `list.sort` does. A line such as `mixed = random.shuffle(items)` leaves `mixed` as `None`. To keep the original, shuffle a copy, or use `sample(items, len(items))`.
-
-### Seeding
-
-`random.seed(value)` puts the generator in a known state. The same seed gives the **same sequence** of results every time:
-
-```python
-random.seed(42)
-print(random.random())
-```
-
-This prints `0.6394267984578837` on any run. Calling `random.seed(42)` again restarts the sequence, so the next `random()` gives the same value again. Seeds make tests reproducible and let you share a failing case. Without a call to `seed`, the sequence is different on each run.
-
-### Scaling the output
-
-Because `random()` gives a float from 0 to 1, you can scale it: `random.random() * 10` gives a float below 10. For integers use `randint` or `randrange`. To pick an element by index, `items[random.randrange(len(items))]` has the same effect as `choice`.
-
-### Using random with collections
-
-The functions that take a sequence work with lists, tuples and strings: `random.choice("abc")` returns one character, and `random.sample(range(1, 50), 6)` draws six different numbers from 1 to 49, which is the shape of a lottery draw. `sample` accepts a `range` directly, so you do not need to build a long list first. If you need to pick by weight, or draw with repeats, other functions exist in the module, but they are outside this exam.
-
-### Testing code that uses random values
-
-Random output makes a program hard to test, because the expected value changes every run. Two techniques help. First, call `random.seed(n)` at the start of the test so the sequence is fixed. Second, test properties instead of exact values: the result of `randint(1, 6)` is always between 1 and 6, a sample has no duplicates, and a shuffled list has the same elements as the original. Both techniques appear in the examples above. In real projects, a failing random test is far more useful when the seed is printed in the log, because anyone can then replay it.
-
-## How it works in practice
-
-Choosing test servers and rolling a die:
+## Reproducible QA sampling and property checks in practice
 
 ```python
 import random
 
 servers = ["web1", "web2", "web3", "db1", "db2", "cache1"]
 
-pick = random.choice(servers)
+# 1. Reproducible draw using a logged seed
+random.seed(7)
+first_rolls = [random.randint(1, 6) for _ in range(5)]
+random.seed(7)
+second_rolls = [random.randint(1, 6) for _ in range(5)]
+print(first_rolls == second_rolls)           # True
+
+# 2. Unique canary trio & in-place shuffle
 trio = random.sample(servers, 3)
-roll = random.randint(1, 6)
+print(len(trio), len(set(trio)))             # 3 3 (guaranteed unique)
 
-print(pick in servers)
-print(len(trio), len(set(trio)))
-print(1 <= roll <= 6)
-```
+cases = ["t1", "t2", "t3", "t4"]
+ret = random.shuffle(cases)
+print(ret, sorted(cases))                    # None ['t1', 't2', 't3', 't4']
 
-The output is `True`, then `3 3`, then `True`. The sample has three elements and no duplicates. The actual names differ from run to run, which is why the checks here test properties and not the names.
+# 3. Scaling random() for probability thresholds (5% simulated error rate)
+random.seed(1)
+faults = 0
+for _ in range(1000):
+    if random.random() < 0.05:
+        faults += 1
+print(faults > 0)                            # True
 
-Making a run repeatable:
-
-```python
-import random
-
-random.seed(7)
-first = [random.randint(1, 6) for _ in range(5)]
-
-random.seed(7)
-second = [random.randint(1, 6) for _ in range(5)]
-
-print(first == second)
-```
-
-The output is `True`. Resetting the seed restarts the sequence, so both lists hold the same five dice. Print the seed in the test log, and anyone can replay the run.
-
-Shuffling in place:
-
-```python
-cases = ["a", "b", "c", "d"]
-result = random.shuffle(cases)
-print(result)
-print(sorted(cases))
-```
-
-The first print shows `None`. The second shows `['a', 'b', 'c', 'd']`, because `sorted` puts the shuffled list back in order. The list `cases` itself is in a new random order after the call.
-
-The two error cases:
-
-```python
+# 4. Expected errors on empty / oversized calls
 try:
     random.choice([])
 except IndexError:
-    print("nothing to choose")
+    print("Empty sequence")
 
 try:
-    random.sample([1, 2, 3], 10)
+    random.sample([1, 2, 3], 5)
 except ValueError:
-    print("sample too large")
+    print("Sample size k exceeds population")
 ```
 
-The output is `nothing to choose` and `sample too large`.
+### Testing code that relies on `random`
 
-A probability simulation with a threshold:
+Two habits make randomized scripts testable: (1) fix the seed (`random.seed(42)`) inside unit tests for exact assertions, and (2) assert **invariants** (bounds `1 <= roll <= 6`, uniqueness `len(set(trio)) == 3`, and element preservation `sorted(cases) == original_sorted`) so tests remain meaningful across any seed.
 
+:::predict Predict before running: what does this snippet print?
 ```python
-random.seed(1)
-failures = 0
-for _ in range(1000):
-    if random.random() < 0.05:
-        failures += 1
-print(failures > 0)
+import random
+items = [10, 20, 30]
+res = random.shuffle(items)
+print(res, len(items))
 ```
+It prints **`None 3`**. `random.shuffle(items)` reorders `items` in place and returns `None`, keeping all 3 original elements intact.
+:::
 
-A threshold of 0.05 means each check "fails" with a probability of about 5 percent, so over 1,000 checks about 50 failures are expected. The line prints `True`.
+:::warning Common `random` module traps on PCEP-30-03
+- **Assuming `randint(1, 6)` excludes `6`**: `randint(a, b)` **includes both `a` and `b`**; `randrange(1, 6)` excludes `6`.
+- **Assigning `mixed = random.shuffle(items)`**: leaves `mixed` equal to `None`; `shuffle()` mutates `items` in place.
+- **Calling `random.seed(42)` inside a loop**: resets the generator on every iteration, emitting the exact same number every single time.
+- **Expecting `random.random()` to return `1.0`**: its range is half-open `[0.0, 1.0)`, strictly less than `1.0`.
+- **Confusing `choice([])` (`IndexError`) with `sample([1, 2], 5)` (`ValueError`)**: memorize both exact exception classes.
+- **Using `random` for passwords or auth tokens**: pseudorandom generators are predictable; use the `secrets` module instead.
+:::
 
-### Choosing the function
-
-| Task | Function |
-|---|---|
-| A float between 0 and 1 | `random()` |
-| A die roll, 1 to 6 | `randint(1, 6)` |
-| One random element | `choice(seq)` |
-| Several different elements | `sample(seq, k)` |
-| Mix a list | `shuffle(list)` |
-| Same results on every run | `seed(n)` |
-
-## Common pitfalls
-
-- **Expecting `randint(1, 6)` to stop at 5.** Both ends are included.
-- **Assigning the result of `shuffle`.** It returns `None`. The list is changed in place.
-- **Using `choice` repeatedly and expecting different elements.** Elements can repeat. Use `sample`.
-- **Asking `sample` for more elements than exist.** It raises `ValueError`.
-- **Calling `choice` on an empty list.** It raises `IndexError`.
-- **Using `random` for security.** The numbers are predictable. Use `secrets` for tokens.
-- **Seeding inside a loop.** The same value comes out every time.
-
-## Exam focus
-
-- Import `random` and generate floats with `random()` and integers with `randint()`.
-- Select one element with `choice()` and several unique elements with `sample()`.
-- Explain what pseudorandom means and how `seed()` makes results repeatable.
-- Know the range of each function, including the included upper limit of `randint()`.
-- Recognize the errors for empty sequences and samples that are too large.
-
-## Summary
-
-- The `random` module produces pseudorandom values from an algorithm and a seed.
-- `random()` gives a float in `[0.0, 1.0)`, and `randint(a, b)` includes both limits.
-- `choice()` picks one element, and `sample()` picks several different ones.
-- `shuffle()` reorders a list in place and returns `None`.
-- The same `seed()` gives the same sequence, which makes tests repeatable.
-- The module is for simulations and games, not for passwords.
+:::exam-lens PCEP objective 5.2.3 `random` module checklist
+- Explain pseudorandom generation, why `random.seed(n)` reproduces exact sequences, and why `secrets` (not `random`) is required for security tokens.
+- Predict exact bounds and return types for `random()` (`[0.0, 1.0)`), `randint(a, b)` (inclusive), `randrange(stop)` (exclusive), `choice(seq)`, `sample(seq, k)` (unique, new list), and `shuffle(lst)` (in-place, returns `None`).
+- Recognize `IndexError` from `choice([])` and `ValueError` from `sample(seq, k)` when `k > len(seq)`.
+:::

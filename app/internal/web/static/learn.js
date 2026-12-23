@@ -893,7 +893,8 @@
 
   var runMiniPython = function (code) {
     var rawLines = code.replace(/\r\n/g, "\n").split("\n");
-    var env = {};
+    var globalEnv = {};
+    var funcs = {};
     var out = [];
     var err = null;
     var steps = 0;
@@ -914,7 +915,7 @@
         if ((stripped.match(/\[/g) || []).length !== (stripped.match(/\]/g) || []).length) {
           throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "'[' was never closed" };
         }
-        if (/^(if|elif|else|for|while|def)\b/.test(stripped) && !/:(\s*#.*)?$/.test(stripped)) {
+        if (/^(if|elif|else|for|while|def|try|except|finally)\b/.test(stripped) && !/:(\s*#.*)?$/.test(stripped)) {
           throw { line: cln, src: rawLines[ci], kind: "SyntaxError", msg: "expected ':'" };
         }
       }
@@ -922,11 +923,12 @@
       return { output: "", error: e };
     }
 
-    var evalExpr = function (expr, lineNo) {
+    var evalExpr = function (expr, lineNo, env) {
+      env = env || globalEnv;
       var s = expr.trim();
       if (!s) return "";
       if ((s[0] === '"' && s[s.length - 1] === '"') || (s[0] === "'" && s[s.length - 1] === "'")) {
-        if (splitTopLevel(s, "+").length === 1) return s.slice(1, -1);
+        if (splitTopLevel(s, "+").length === 1 && !s.slice(1, -1).includes(s[0])) return s.slice(1, -1);
       }
       if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
       if (s === "True") return true;
@@ -935,7 +937,7 @@
       if (s[0] === "[" && s[s.length - 1] === "]") {
         var innerL = s.slice(1, -1).trim();
         if (!innerL) return [];
-        return splitTopLevel(innerL, ",").map(function (it) { return evalExpr(it, lineNo); });
+        return splitTopLevel(innerL, ",").map(function (it) { return evalExpr(it, lineNo, env); });
       }
       if (s[0] === "{" && s[s.length - 1] === "}") {
         var innerD = s.slice(1, -1).trim();
@@ -943,7 +945,7 @@
         if (!innerD) return obj;
         splitTopLevel(innerD, ",").forEach(function (pair) {
           var kv = splitTopLevel(pair, ":");
-          if (kv.length === 2) obj[String(evalExpr(kv[0], lineNo))] = evalExpr(kv[1], lineNo);
+          if (kv.length === 2) obj[String(evalExpr(kv[0], lineNo, env))] = evalExpr(kv[1], lineNo, env);
         });
         return obj;
       }
@@ -992,30 +994,30 @@
           if (pc === "(") pd++;
           else if (pc === ")") { pd--; if (pd === 0) { balanced = false; break; } }
         }
-        if (balanced && pd === 1) return evalExpr(s.slice(1, -1), lineNo);
+        if (balanced && pd === 1) return evalExpr(s.slice(1, -1), lineNo, env);
       }
 
       // Boolean or (lowest precedence, short-circuit)
       var orSplit = splitTopOp(s, ["or"], false);
       if (orSplit) {
-        var orL = evalExpr(orSplit[0], lineNo);
-        return orL ? orL : evalExpr(orSplit[2], lineNo);
+        var orL = evalExpr(orSplit[0], lineNo, env);
+        return orL ? orL : evalExpr(orSplit[2], lineNo, env);
       }
       // Boolean and (short-circuit)
       var andSplit = splitTopOp(s, ["and"], false);
       if (andSplit) {
-        var andL = evalExpr(andSplit[0], lineNo);
-        return andL ? evalExpr(andSplit[2], lineNo) : andL;
+        var andL = evalExpr(andSplit[0], lineNo, env);
+        return andL ? evalExpr(andSplit[2], lineNo, env) : andL;
       }
       // Unary not
       if (/^not\s+/.test(s)) {
-        return !Boolean(evalExpr(s.slice(4), lineNo));
+        return !Boolean(evalExpr(s.slice(4), lineNo, env));
       }
 
       // Comparisons (==, !=, >=, <=, >, <, in)
       var cmpSplit = splitTopOp(s, ["==", "!=", ">=", "<=", ">", "<", "in"], false);
       if (cmpSplit) {
-        var ca = evalExpr(cmpSplit[0], lineNo), cb = evalExpr(cmpSplit[2], lineNo);
+        var ca = evalExpr(cmpSplit[0], lineNo, env), cb = evalExpr(cmpSplit[2], lineNo, env);
         if (cmpSplit[1] === "==") return ca === cb;
         if (cmpSplit[1] === "!=") return ca !== cb;
         if (cmpSplit[1] === ">=") return ca >= cb;
@@ -1032,9 +1034,9 @@
       // Binary ops respecting Python precedence: +/- then * / // % then ** (right-assoc)
       var bm = splitTopOp(s, ["+", "-"], false) || splitTopOp(s, ["//", "*", "/", "%"], false) || splitTopOp(s, ["**"], true);
       if (bm) {
-        var a = evalExpr(bm[0], lineNo);
+        var a = evalExpr(bm[0], lineNo, env);
         var op = bm[1];
-        var b = evalExpr(bm[2], lineNo);
+        var b = evalExpr(bm[2], lineNo, env);
         if (op === "+") {
           if (typeof a === "string" && typeof b === "string") return a + b;
           if (typeof a === "number" && typeof b === "number") return a + b;
@@ -1056,13 +1058,65 @@
         if (op === "**") return Math.pow(a, b);
       }
       // Unary minus / plus
-      if (s[0] === "-" && s.length > 1) return -Number(evalExpr(s.slice(1), lineNo));
-      if (s[0] === "+" && s.length > 1) return +Number(evalExpr(s.slice(1), lineNo));
-      // Subscript lookup: obj[key]
+      if (s[0] === "-" && s.length > 1) return -Number(evalExpr(s.slice(1), lineNo, env));
+      if (s[0] === "+" && s.length > 1) return +Number(evalExpr(s.slice(1), lineNo, env));
+      // Method calls (supports chaining, e.g. raw.strip().lower(), ",".join(items), d.get("k", 0))
+      var dotIdx = -1;
+      (function () {
+        var dp = 0, dq = "";
+        for (var di = 0; di < s.length; di++) {
+          var dc = s[di];
+          if (dq) { if (dc === dq && s[di - 1] !== "\\") dq = ""; continue; }
+          if (dc === '"' || dc === "'") { dq = dc; continue; }
+          if (dc === "(" || dc === "[" || dc === "{") { dp++; continue; }
+          if (dc === ")" || dc === "]" || dc === "}") { dp--; continue; }
+          if (dp === 0 && dc === ".") dotIdx = di;
+        }
+      })();
+      if (dotIdx > 0) {
+        var methPart = s.slice(dotIdx + 1);
+        var mCall = methPart.match(/^([A-Za-z_][A-Za-z0-9_]*)\((.*)\)$/);
+        if (mCall) {
+          var recv = evalExpr(s.slice(0, dotIdx), lineNo, env);
+          var mName = mCall[1];
+          var mArgs = mCall[2].trim() ? splitTopLevel(mCall[2], ",").map(function (x) { return evalExpr(x, lineNo, env); }) : [];
+          if (typeof recv === "string") {
+            if (mName === "lower") return recv.toLowerCase();
+            if (mName === "upper") return recv.toUpperCase();
+            if (mName === "capitalize") return recv ? recv[0].toUpperCase() + recv.slice(1).toLowerCase() : "";
+            if (mName === "title") return recv.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+            if (mName === "strip") return mArgs.length ? recv.replace(new RegExp("^[" + String(mArgs[0]).replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&") + "]+|[" + String(mArgs[0]).replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&") + "]+$", "g"), "") : recv.trim();
+            if (mName === "lstrip") return recv.replace(/^\s+/, "");
+            if (mName === "rstrip") return recv.replace(/\s+$/, "");
+            if (mName === "find") return recv.indexOf(String(mArgs[0]));
+            if (mName === "replace") return recv.split(String(mArgs[0])).join(String(mArgs[1]));
+            if (mName === "split") return mArgs.length ? recv.split(String(mArgs[0])) : (recv.trim() ? recv.trim().split(/\s+/) : []);
+            if (mName === "join" && Array.isArray(mArgs[0])) return mArgs[0].map(function (x) { return String(x); }).join(recv);
+          }
+          if (recv && typeof recv === "object" && !Array.isArray(recv)) {
+            if (mName === "get") return Object.prototype.hasOwnProperty.call(recv, String(mArgs[0])) ? recv[String(mArgs[0])] : (mArgs.length > 1 ? mArgs[1] : null);
+            if (mName === "keys") return Object.keys(recv);
+            if (mName === "values") return Object.keys(recv).map(function (k) { return recv[k]; });
+          }
+          throw { line: lineNo, src: rawLines[lineNo - 1], kind: "AttributeError", msg: "object has no attribute '" + mName + "'" };
+        }
+      }
+      // Subscript or slice lookup: obj[key] or obj[start:stop]
       var idxM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\[(.+)\]$/);
       if (idxM) {
-        var target = evalExpr(idxM[1], lineNo);
-        var key = evalExpr(idxM[2], lineNo);
+        var target = evalExpr(idxM[1], lineNo, env);
+        var sliceParts = splitTopLevel(idxM[2], ":");
+        if (sliceParts.length >= 2 && (typeof target === "string" || Array.isArray(target))) {
+          var sStart = sliceParts[0].trim() ? evalExpr(sliceParts[0], lineNo, env) : 0;
+          var sStop = sliceParts[1].trim() ? evalExpr(sliceParts[1], lineNo, env) : target.length;
+          return target.slice(sStart, sStop);
+        }
+        var key = evalExpr(idxM[2], lineNo, env);
+        if (typeof target === "string") {
+          var si2 = key < 0 ? target.length + key : key;
+          if (si2 < 0 || si2 >= target.length) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "IndexError", msg: "string index out of range" };
+          return target[si2];
+        }
         if (Array.isArray(target)) {
           var ki = key < 0 ? target.length + key : key;
           if (ki < 0 || ki >= target.length) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "IndexError", msg: "list index out of range" };
@@ -1073,14 +1127,42 @@
           return target[String(key)];
         }
       }
-      // Built-in calls
+      // Built-in & user-defined function calls
       var callM = s.match(/^([A-Za-z_][A-Za-z0-9_]*)\((.*)\)$/);
       if (callM) {
         var fn = callM[1];
-        var fargs = callM[2].trim() ? splitTopLevel(callM[2], ",").map(function (x) { return evalExpr(x, lineNo); }) : [];
+        var rawArgs = callM[2].trim() ? splitTopLevel(callM[2], ",") : [];
+        if (Object.prototype.hasOwnProperty.call(funcs, fn)) {
+          var fdef = funcs[fn];
+          var localEnv = {};
+          var posIdx = 0;
+          rawArgs.forEach(function (ra) {
+            var kwM = ra.trim().match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*(.+)$/);
+            if (kwM) {
+              localEnv[kwM[1]] = evalExpr(kwM[2], lineNo, env);
+            } else if (posIdx < fdef.params.length) {
+              localEnv[fdef.params[posIdx].name] = evalExpr(ra, lineNo, env);
+              posIdx++;
+            }
+          });
+          fdef.params.forEach(function (p) {
+            if (!Object.prototype.hasOwnProperty.call(localEnv, p.name)) {
+              if (p.hasDefault) localEnv[p.name] = evalExpr(p.defExpr, fdef.defLine, globalEnv);
+              else throw { line: lineNo, src: rawLines[lineNo - 1], kind: "TypeError", msg: fn + "() missing required positional argument: '" + p.name + "'" };
+            }
+          });
+          try {
+            execBlock(fdef.bodyStart, fdef.bodyEnd, fdef.bodyIndent, localEnv);
+          } catch (retSig) {
+            if (retSig && retSig.__ret) return retSig.val;
+            throw retSig;
+          }
+          return null;
+        }
+        var fargs = rawArgs.map(function (x) { return evalExpr(x, lineNo, env); });
         if (fn === "int") {
           var iv = parseInt(String(fargs[0]), 10);
-          if (isNaN(iv)) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "invalid literal for int(): '" + fargs[0] + "'" };
+          if (isNaN(iv) || !/^\s*-?\d+\s*$/.test(String(fargs[0]))) throw { line: lineNo, src: rawLines[lineNo - 1], kind: "ValueError", msg: "invalid literal for int(): '" + fargs[0] + "'" };
           return iv;
         }
         if (fn === "float") return parseFloat(String(fargs[0]));
@@ -1111,11 +1193,13 @@
           if (typeof tv === "number") return Number.isInteger(tv) ? "<class 'int'>" : "<class 'float'>";
           if (typeof tv === "string") return "<class 'str'>";
           if (Array.isArray(tv)) return "<class 'list'>";
+          if (tv === null) return "<class 'NoneType'>";
           return "<class 'dict'>";
         }
       }
       if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) {
         if (Object.prototype.hasOwnProperty.call(env, s)) return env[s];
+        if (Object.prototype.hasOwnProperty.call(globalEnv, s)) return globalEnv[s];
         throw { line: lineNo, src: rawLines[lineNo - 1], kind: "NameError", msg: "name '" + s + "' is not defined" };
       }
       throw { line: lineNo, src: rawLines[lineNo - 1], kind: "SyntaxError", msg: "invalid syntax: " + s };
@@ -1123,7 +1207,8 @@
 
     var indentOf = function (s) { return s.length - s.replace(/^[ \t]+/, "").length; };
 
-    var execBlock = function (startIdx, endIdx, baseIndent) {
+    var execBlock = function (startIdx, endIdx, baseIndent, env) {
+      env = env || globalEnv;
       var i = startIdx;
       while (i < endIdx) {
         if (++steps > 2000) throw { line: i + 1, src: rawLines[i], kind: "RuntimeError", msg: "loop iteration limit exceeded" };
@@ -1134,15 +1219,75 @@
         var ind = indentOf(raw);
         if (ind < baseIndent) break;
 
+        var defM = line.match(/^def\s+([A-Za-z_][A-Za-z0-9_]*)\((.*)\):$/);
+        if (defM) {
+          var defEnd = i + 1;
+          while (defEnd < endIdx && (!rawLines[defEnd].trim() || rawLines[defEnd].trim()[0] === "#" || indentOf(rawLines[defEnd]) > ind)) defEnd++;
+          var pSpecs = defM[2].trim() ? splitTopLevel(defM[2], ",").map(function (ps) {
+            var pm2 = ps.trim().match(/^([A-Za-z_][A-Za-z0-9_]*)(?:\s*=\s*(.+))?$/);
+            return pm2 ? { name: pm2[1], hasDefault: Boolean(pm2[2]), defExpr: pm2[2] || "" } : { name: ps.trim(), hasDefault: false, defExpr: "" };
+          }) : [];
+          funcs[defM[1]] = { params: pSpecs, bodyStart: i + 1, bodyEnd: defEnd, bodyIndent: ind + 1, defLine: lineNo };
+          i = defEnd;
+          continue;
+        }
+        var retM = line.match(/^return(?:\s+(.*))?$/);
+        if (retM) {
+          throw { __ret: true, val: retM[1] && retM[1].trim() ? evalExpr(retM[1], lineNo, env) : null };
+        }
+        if (line === "try:") {
+          var tryEnd = i + 1;
+          while (tryEnd < endIdx && (!rawLines[tryEnd].trim() || rawLines[tryEnd].trim()[0] === "#" || indentOf(rawLines[tryEnd]) > ind)) tryEnd++;
+          var caught = null;
+          try {
+            execBlock(i + 1, tryEnd, ind + 1, env);
+          } catch (te) {
+            if (te && te.__ret) throw te;
+            caught = te;
+          }
+          i = tryEnd;
+          var handled = false;
+          while (i < endIdx && indentOf(rawLines[i]) === ind) {
+            var nt = rawLines[i].trim();
+            var exM = nt.match(/^except(?:\s+([A-Za-z_][A-Za-z0-9_]*))?:$/);
+            if (exM) {
+              var exEnd = i + 1;
+              while (exEnd < endIdx && (!rawLines[exEnd].trim() || rawLines[exEnd].trim()[0] === "#" || indentOf(rawLines[exEnd]) > ind)) exEnd++;
+              if (caught && !handled && (!exM[1] || exM[1] === "Exception" || exM[1] === caught.kind)) {
+                handled = true;
+                execBlock(i + 1, exEnd, ind + 1, env);
+              }
+              i = exEnd;
+              continue;
+            }
+            if (nt === "else:") {
+              var teEnd = i + 1;
+              while (teEnd < endIdx && (!rawLines[teEnd].trim() || rawLines[teEnd].trim()[0] === "#" || indentOf(rawLines[teEnd]) > ind)) teEnd++;
+              if (!caught) execBlock(i + 1, teEnd, ind + 1, env);
+              i = teEnd;
+              continue;
+            }
+            if (nt === "finally:") {
+              var finEnd = i + 1;
+              while (finEnd < endIdx && (!rawLines[finEnd].trim() || rawLines[finEnd].trim()[0] === "#" || indentOf(rawLines[finEnd]) > ind)) finEnd++;
+              execBlock(i + 1, finEnd, ind + 1, env);
+              i = finEnd;
+              continue;
+            }
+            break;
+          }
+          if (caught && !handled) throw caught;
+          continue;
+        }
         var forM = line.match(/^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\s+(.+):$/);
         if (forM) {
           var bodyEnd = i + 1;
           while (bodyEnd < endIdx && (!rawLines[bodyEnd].trim() || rawLines[bodyEnd].trim()[0] === "#" || indentOf(rawLines[bodyEnd]) > ind)) bodyEnd++;
-          var iterVal = evalExpr(forM[2], lineNo);
+          var iterVal = evalExpr(forM[2], lineNo, env);
           var seq = Array.isArray(iterVal) ? iterVal : (iterVal && typeof iterVal === "object" ? Object.keys(iterVal) : (typeof iterVal === "string" ? iterVal.split("") : []));
           for (var si = 0; si < seq.length; si++) {
             env[forM[1]] = seq[si];
-            execBlock(i + 1, bodyEnd, ind + 1);
+            execBlock(i + 1, bodyEnd, ind + 1, env);
           }
           i = bodyEnd;
           continue;
@@ -1152,9 +1297,9 @@
           var matched = false;
           var ifEnd = i + 1;
           while (ifEnd < endIdx && (!rawLines[ifEnd].trim() || rawLines[ifEnd].trim()[0] === "#" || indentOf(rawLines[ifEnd]) > ind)) ifEnd++;
-          if (Boolean(evalExpr(ifM[1], lineNo))) {
+          if (Boolean(evalExpr(ifM[1], lineNo, env))) {
             matched = true;
-            execBlock(i + 1, ifEnd, ind + 1);
+            execBlock(i + 1, ifEnd, ind + 1, env);
           }
           i = ifEnd;
           while (i < endIdx && indentOf(rawLines[i]) === ind) {
@@ -1163,9 +1308,9 @@
             if (elifM) {
               var elifEnd = i + 1;
               while (elifEnd < endIdx && (!rawLines[elifEnd].trim() || rawLines[elifEnd].trim()[0] === "#" || indentOf(rawLines[elifEnd]) > ind)) elifEnd++;
-              if (!matched && Boolean(evalExpr(elifM[1], i + 1))) {
+              if (!matched && Boolean(evalExpr(elifM[1], i + 1, env))) {
                 matched = true;
-                execBlock(i + 1, elifEnd, ind + 1);
+                execBlock(i + 1, elifEnd, ind + 1, env);
               }
               i = elifEnd;
               continue;
@@ -1173,7 +1318,7 @@
             if (nextTrim === "else:") {
               var elseEnd = i + 1;
               while (elseEnd < endIdx && (!rawLines[elseEnd].trim() || rawLines[elseEnd].trim()[0] === "#" || indentOf(rawLines[elseEnd]) > ind)) elseEnd++;
-              if (!matched) execBlock(i + 1, elseEnd, ind + 1);
+              if (!matched) execBlock(i + 1, elseEnd, ind + 1, env);
               i = elseEnd;
             }
             break;
@@ -1184,24 +1329,24 @@
         if (whM) {
           var whEnd = i + 1;
           while (whEnd < endIdx && (!rawLines[whEnd].trim() || rawLines[whEnd].trim()[0] === "#" || indentOf(rawLines[whEnd]) > ind)) whEnd++;
-          while (Boolean(evalExpr(whM[1], lineNo))) {
+          while (Boolean(evalExpr(whM[1], lineNo, env))) {
             if (++steps > 2000) throw { line: lineNo, src: rawLines[i], kind: "RuntimeError", msg: "loop iteration limit exceeded" };
-            execBlock(i + 1, whEnd, ind + 1);
+            execBlock(i + 1, whEnd, ind + 1, env);
           }
           i = whEnd;
           continue;
         }
         var pm = line.match(/^print\((.*)\)$/);
         if (pm) {
-          var pargs = pm[1].trim() ? splitTopLevel(pm[1], ",").map(function (x) { return formatPyVal(evalExpr(x, lineNo)); }) : [];
+          var pargs = pm[1].trim() ? splitTopLevel(pm[1], ",").map(function (x) { return formatPyVal(evalExpr(x, lineNo, env)); }) : [];
           out.push(pargs.join(" "));
           i++;
           continue;
         }
         var augM = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(\+=|-=|\*=)\s*(.+)$/);
         if (augM) {
-          var curV = evalExpr(augM[1], lineNo);
-          var rhsV = evalExpr(augM[3], lineNo);
+          var curV = evalExpr(augM[1], lineNo, env);
+          var rhsV = evalExpr(augM[3], lineNo, env);
           if (augM[2] === "+=") env[augM[1]] = curV + rhsV;
           else if (augM[2] === "-=") env[augM[1]] = curV - rhsV;
           else if (augM[2] === "*=") env[augM[1]] = curV * rhsV;
@@ -1210,7 +1355,7 @@
         }
         var am = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
         if (am) {
-          env[am[1]] = evalExpr(am[2], lineNo);
+          env[am[1]] = evalExpr(am[2], lineNo, env);
           i++;
           continue;
         }
@@ -1219,7 +1364,7 @@
     };
 
     try {
-      execBlock(0, rawLines.length, 0);
+      execBlock(0, rawLines.length, 0, globalEnv);
     } catch (e) {
       err = e;
     }

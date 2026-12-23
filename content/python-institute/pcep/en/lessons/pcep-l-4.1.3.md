@@ -26,210 +26,112 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief API Design Ticket: Fixing Swapped Backup Parameters and Variadic Loggers
+A platform engineer writes `backup(target, days, compress, region, verify)` and callers keep swapping `days` with `target`. Refactoring with keyword arguments and safe defaults eliminates positional mix-ups. In the same sprint, she builds a logging helper accepting any number of messages (`*args`) and a tagging helper accepting arbitrary named flags (`**kwargs`). Mastering Python's parameter-matching rules lets you predict both valid calls and exact `SyntaxError` vs `TypeError` failures.
+:::
 
-A platform engineer writes a function that creates a backup job. The first version has five parameters, and callers keep mixing up the order: the retention days end up in the place of the target path. A reviewer suggests keyword arguments and sensible defaults. A second function, a logging helper, must accept any number of values, and a third must accept named options that the team has not decided on yet. The ticket is a tour of how Python passes data into functions.
+## Parameters vs arguments, positional vs keyword matching
 
-## What you need to know
+- A **parameter** is a variable name listed in the **`def`** header (`def power(base, exp):`).
+- An **argument** is a concrete value supplied in the **call** (`power(2, 10)`).
 
-### Parameters and arguments
+Python supports two ways to pass arguments (and mixing both in a single call):
+- **Positional arguments** bind left-to-right by position: `power(2, 10)` sets `base=2, exp=10`.
+- **Keyword arguments** bind by parameter name regardless of order: `power(exp=10, base=2)` sets `base=2, exp=10`.
+- **Mixed calls** are valid only when **all positional arguments come before all keyword arguments**: `power(2, exp=10)` works, whereas `power(base=2, 10)` is a **`SyntaxError`**.
 
-The two words are easy to mix up. A **parameter** is a name in the function **definition**. An **argument** is a value in the function **call**. In `def power(base, exp):`, `base` and `exp` are parameters. In `power(2, 10)`, the values `2` and `10` are arguments. When the function runs, each parameter becomes a local variable that holds the matching argument.
+Built-in `print()` uses keyword-only parameters `sep` (default `" "`) and `end` (default `"\n"`): `print("a", "b", sep="-", end=".")` writes `a-b.` with no trailing newline.
 
-### Positional and keyword arguments
+## Default parameter values and the mutable-default trap
 
-- **Positional arguments** are matched to parameters by **position**: the first argument goes to the first parameter, and so on.
-- **Keyword arguments** are matched by **name**, written as `name=value`. Their order does not matter.
-
-```python
-def power(base, exp):
-    return base ** exp
-
-power(2, 10)
-power(exp=10, base=2)
-power(2, exp=10)
-```
-
-All three calls give `1024`. You can mix both styles, but **positional arguments must come first**. `power(base=2, 10)` is a `SyntaxError`. A parameter cannot receive a value twice, so `power(2, base=3)` raises a `TypeError`.
-
-### Default values
-
-A parameter can have a **default value**, written in the definition as `name=value`. If the caller leaves the argument out, the default is used. If the caller provides one, it replaces the default.
-
-```python
-def connect(host, port=22):
-    return f"{host}:{port}"
-```
-
-`connect("web1")` gives `web1:22`, and `connect("web1", 2222)` gives `web1:2222`. In the definition, parameters **with** defaults must come **after** parameters without defaults. `def connect(port=22, host):` is a `SyntaxError`. A good default is a safe, common choice. Avoid mutable defaults such as `[]`, because the same list is reused in every call.
-
-### Built-in functions with keyword arguments
-
-`print()` is a good example. Its `sep` and `end` parameters can only be given by keyword:
-
-```python
-print("a", "b", sep="-", end="!")
-```
-
-This prints `a-b!` without a line break.
-
-### Invalid calls
-
-| Call | Problem | Error |
-|---|---|---|
-| `power(2)` | Missing argument for `exp` | `TypeError` |
-| `power(2, 3, 4)` | Too many arguments | `TypeError` |
-| `power(2, base=3)` | `base` given twice | `TypeError` |
-| `power(2, size=3)` | Unknown keyword | `TypeError` |
-| `power(base=2, 10)` | Positional after keyword | `SyntaxError` |
-
-### Collecting extra positional arguments: *args
-
-A parameter written with one star, usually `*args`, collects **all additional positional arguments** into a **tuple**:
-
-```python
-def total(*args):
-    result = 0
-    for n in args:
-        result += n
-    return result
-```
-
-`total(1, 2, 3)` gives `6`, and `total()` gives `0`, because `args` is an empty tuple. Inside the function, `args` is an ordinary tuple, so you can loop over it, index it and use `len(args)`. The name `args` is a convention. The star is what matters.
-
-### Collecting extra keyword arguments: **kwargs
-
-A parameter with two stars, usually `**kwargs`, collects all additional **keyword** arguments into a **dictionary**. The keys are the names, and the values are the values:
-
-```python
-def describe(**kwargs):
-    for key, value in kwargs.items():
-        print(key, "=", value)
-```
-
-`describe(host="web1", port=22)` prints `host = web1` and `port = 22`.
-
-### Combining everything
-
-When a definition uses several kinds of parameters, the order is fixed: ordinary parameters, then parameters with defaults, then `*args`, then `**kwargs`.
-
-```python
-def job(name, retries=3, *args, **kwargs):
-    ...
-```
-
-A call such as `job("backup", 5, "a", "b", level="high")` gives `name="backup"`, `retries=5`, `args=("a", "b")` and `kwargs={"level": "high"}`.
-
-## How it works in practice
-
-The backup job with defaults and keywords:
+Adding `=value` in the `def` header makes a parameter optional:
 
 ```python
 def backup(target, days=7, compress=True):
-    return f"{target}: keep {days} days, compress={compress}"
+    return f"{target}: keep {days}d, compress={compress}"
 
-print(backup("/data"))
-print(backup("/data", 30))
-print(backup("/data", compress=False))
-print(backup(days=14, target="/logs"))
+print(backup("/data"))                        # /data: keep 7d, compress=True
+print(backup("/data", 30))                    # /data: keep 30d, compress=True
+print(backup("/data", compress=False))        # /data: keep 7d, compress=False
+print(backup(days=14, target="/logs"))        # /logs: keep 14d, compress=True
 ```
 
-The output is:
+### Ordering rule in `def`
 
-```
-/data: keep 7 days, compress=True
-/data: keep 30 days, compress=True
-/data: keep 7 days, compress=False
-/logs: keep 14 days, compress=True
-```
+Parameters **without** defaults (required) must appear **before** parameters **with** defaults. Writing `def connect(port=22, host):` is an immediate **`SyntaxError`**.
 
-The second call overrides `days` by position. The third skips `days` and sets `compress` by name, which keeps the default for `days`. The fourth gives both arguments by keyword in a different order.
+### The mutable default argument trap (`[]` or `{}`)
 
-A logging helper that accepts any number of values:
+Default expressions are evaluated **exactly once, at `def` time**, not fresh on every call. Never write `def add_item(x, bucket=[]):`: every call without an explicit `bucket` mutates and shares the exact same list object across calls. Use `None` as the sentinel default instead, and create a fresh empty list inside the function body whenever `bucket is None`:
 
 ```python
-def log(level, *messages):
-    for message in messages:
-        print(level + ":", message)
-
-log("INFO", "started", "ready")
-log("WARN")
+def add_item(x, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(x)
+    return bucket
 ```
 
-The first call prints `INFO: started` and `INFO: ready`. The second call has no extra arguments, so `messages` is `()`, and the loop prints nothing.
+With `bucket=None`, calling `add_item("web1")` followed by `add_item("db1")` returns two independent one-element lists (`['web1']` and `['db1']`), while callers who still want to append into an existing list can pass it explicitly via `add_item("db2", existing_list)`. This pattern also applies to mutable dictionaries (`config=None`) and sets (`seen=None`).
 
-Named options:
+## Exact call error matrix (`SyntaxError` vs `TypeError`)
 
-```python
-def options(**kwargs):
-    print(kwargs)
-    return len(kwargs)
+| Invalid code | Why it fails | Exception raised |
+|---|---|---|
+| `def f(a=1, b):` | Required parameter after defaulted parameter | **`SyntaxError`** (compile time) |
+| `power(base=2, 10)` | Positional argument after keyword argument | **`SyntaxError`** (compile time) |
+| `power(2)` | Missing required positional argument `exp` | **`TypeError`** (runtime) |
+| `power(2, 3, 4)` | Too many positional arguments | **`TypeError`** (runtime) |
+| `power(2, base=3)` | Parameter `base` received multiple values | **`TypeError`** (runtime) |
+| `power(2, size=3)` | Unexpected keyword argument `size` | **`TypeError`** (runtime) |
 
-count = options(color="red", size=3)
-print(count)
-```
+## Variable-length arguments: `*args` and `**kwargs`
 
-The first print shows `{'color': 'red', 'size': 3}`, and the second shows `2`.
+| Parameter syntax | Collects | Container type inside function | Empty call value |
+|---|---|---|---|
+| `a` | One required argument | Any | Raises `TypeError` |
+| `b=2` | One optional argument | Any | Default value `2` |
+| `*args` | Any extra **positional** arguments | **`tuple`** | `()` |
+| `**kwargs` | Any extra **keyword** arguments | **`dict`** | `{}` |
 
-Mixing all kinds and checking the types:
+The names `args` and `kwargs` are strong conventions, not keywords; the single `*` and double `**` carry the meaning. Inside the function, `*args` is an immutable `tuple` (supports indexing, `len()`, iteration, but not `.append()`), and `**kwargs` is a standard `dict` mapping string parameter names to argument values.
+
+### Required declaration order when combining all four kinds
+
+When a single function combines every parameter kind, Python enforces one strict order:
+**required positional -> defaulted -> `*args` -> `**kwargs`**
 
 ```python
 def show(a, b=2, *args, **kwargs):
     print(a, b, args, kwargs)
 
-show(1)
-show(1, 9, 8, 7, x=5)
+show(1)                       # 1 2 () {}
+show(1, 9, 8, 7, env="prod")  # 1 9 (8, 7) {'env': 'prod'}
 ```
 
-The output is:
+Notice that passing `show(1, 9, 8, 7)` overrides `b` with `9` first, and only the remaining positional values `(8, 7)` spill into `args`. Also remember **call-site unpacking** (the mirror image of `*args`/`**kwargs`): calling `power(*[2, 10])` unpacks a sequence into positional arguments, and `power(**{"base": 2, "exp": 10})` unpacks a dictionary into keyword arguments.
 
-```
-1 2 () {}
-1 9 (8, 7) {'x': 5}
-```
-
-An invalid call:
-
+:::predict Predict before running: what does this snippet print?
 ```python
-def need_two(a, b):
-    return a + b
+def collect(x, bucket=[]):
+    bucket.append(x)
+    return bucket
 
-need_two(1)
+print(collect(1), collect(2))
 ```
+It prints **`[1, 2] [1, 2]`** (actually first call returns `[1]`, second call appends `2` to the **exact same list**, so by the time `print()` runs both expressions evaluate to the shared mutated list `[1, 2]`). Always default mutable parameters to `None`.
+:::
 
-raises `TypeError`, because the argument for `b` is missing.
+:::warning Common parameter and argument traps on PCEP-30-03
+- **Confusing `SyntaxError` with `TypeError`**: bad ordering in `def` (`def f(a=1, b):`) or in a call (`f(a=1, 2)`) is a **`SyntaxError`**; missing, extra, unknown, or duplicate arguments raise **`TypeError`**.
+- **Using `bucket=[]` as a default**: shares one mutable list across every call; use `bucket=None`.
+- **Treating `*args` as a mutable list**: `*args` is a **`tuple`** (calling `args.append()` raises `AttributeError`).
+- **Passing a parameter both positionally and by keyword (`power(2, base=3)`)**: raises `TypeError: got multiple values for argument 'base'`.
+- **Mixing up parameter vs argument**: parameter = variable name in `def`; argument = value passed in the call.
+:::
 
-### Parameter kinds at a glance
-
-| Form | Collects | Type inside the function |
-|---|---|---|
-| `a` | One required argument | Any |
-| `b=2` | One optional argument | Any |
-| `*args` | Extra positional arguments | `tuple` |
-| `**kwargs` | Extra keyword arguments | `dict` |
-
-## Common pitfalls
-
-- **Mixing up parameter and argument.** Parameters are in the `def` line, and arguments are in the call.
-- **Putting a parameter without a default after one with a default.** It is a `SyntaxError`.
-- **Using a mutable default value.** `def add(item, bucket=[]):` shares one list between calls. Use `None` and create the list inside.
-- **Writing a positional argument after a keyword argument.** It is a `SyntaxError`.
-- **Forgetting that `*args` is a tuple and `**kwargs` is a dictionary.** You cannot append to `args`, and you read `kwargs` by key.
-- **Giving a value twice.** `f(1, a=2)` when `a` is the first parameter raises `TypeError`.
-
-## Exam focus
-
-- Distinguish parameters from arguments, and positional from keyword arguments.
-- Define functions with default values and call them with the defaults or with overrides.
-- Use `sep` and `end` with `print()`.
-- Recognize which calls are invalid because of missing, duplicated or misordered arguments.
-- Use `*args` and `**kwargs`, state what type they have, and write a valid combined parameter list.
-
-## Summary
-
-- Parameters are names in the definition, and arguments are values in the call.
-- Positional arguments match by order, and keyword arguments match by name. Positional ones come first.
-- Default values make parameters optional and must follow the required parameters.
-- `*args` gathers extra positional arguments in a tuple, and `**kwargs` gathers extra keyword arguments in a dictionary.
-- The order in a definition is ordinary parameters, defaults, `*args`, `**kwargs`.
-- A call with missing, extra or duplicated arguments raises `TypeError`.
+:::exam-lens PCEP objectives 4.1.3 & 4.1.4 parameter checklist
+- Distinguish parameters from arguments, positional from keyword calls, and `SyntaxError` vs `TypeError` call violations.
+- Write default values in valid parameter order, explain the mutable default `[]` pitfall, and use `print(..., sep=..., end=...)`.
+- Trace `*args` (`tuple`), `**kwargs` (`dict`), and combined signatures `(a, b=2, *args, **kwargs)` accurately.
+:::
