@@ -120,6 +120,31 @@ type linkTestTransport func(*http.Request) (*http.Response, error)
 
 func (f linkTestTransport) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
 
+func TestCheckLinksSalesforceHelpShell(t *testing.T) {
+	const shell = "<title>Salesforce Help</title><p>Loading</p><p>× Sorry to interrupt</p><p>CSS Error</p><p>Refresh</p>"
+	for _, tc := range []struct {
+		name string
+		url  string
+		body string
+		warn bool
+	}{
+		{"shell", "https://help.salesforce.com/s/articleView?id=topic", shell, true},
+		{"actual article with missing phrase", "https://help.salesforce.com/s/articleView?id=topic", "<p>Other article content</p>", false},
+		{"unrelated site with same text", "https://example.com/s/articleView?id=topic", shell, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			client := &http.Client{Transport: linkTestTransport(func(*http.Request) (*http.Response, error) {
+				return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(tc.body))}, nil
+			})}
+			lib := &Library{Lessons: []*Lesson{{Path: "lesson", Sources: []Source{{URL: tc.url, Expect: []string{"expected article phrase"}}}}}}
+			problems := lib.CheckLinks(context.Background(), client)
+			if len(problems) != 1 || problems[0].Warn != tc.warn {
+				t.Fatalf("unexpected findings: %+v", problems)
+			}
+		})
+	}
+}
+
 func TestCheckLinksServiceNow(t *testing.T) {
 	var maps, topics atomic.Int32
 	client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
