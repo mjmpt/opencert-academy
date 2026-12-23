@@ -145,57 +145,65 @@
       img.alt = st.alt || st.label || spec.title || "";
       wrap.appendChild(img);
 
-      // SVG spotlight & animated pointer overlay (0..1000 coordinate space, zero inline CSS styles)
+      // True-aspect-ratio SVG spotlight & animated pointer overlay (zero inline CSS styles)
       var svg = svgEl("svg", {
         "class": "oca-screen-svg",
-        viewBox: "0 0 1000 1000",
-        preserveAspectRatio: "none",
+        viewBox: "0 0 1200 600",
+        preserveAspectRatio: "xMidYMid meet",
         "aria-hidden": "true"
       });
-      var spots = Array.isArray(st.hotspots) ? st.hotspots : (st.focus ? [st.focus] : []);
-      if (spots.length) {
+      var drawOverlay = function () {
+        var W = img.naturalWidth || 1200;
+        var H = img.naturalHeight || 600;
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.textContent = "";
+        var spots = Array.isArray(st.hotspots) ? st.hotspots : (st.focus ? [st.focus] : []);
+        if (!spots.length) return;
         var maskId = "m-" + (spec.id || "w") + "-" + idx;
         var defs = svgEl("defs");
         var mask = svgEl("mask", { id: maskId });
-        mask.appendChild(svgEl("rect", { x: 0, y: 0, width: 1000, height: 1000, fill: "#ffffff" }));
+        mask.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }));
         spots.forEach(function (sp) {
           mask.appendChild(svgEl("rect", {
-            x: Math.round(sp.x * 10),
-            y: Math.round(sp.y * 10),
-            width: Math.round(sp.w * 10),
-            height: Math.round(sp.h * 10),
-            rx: 12,
+            x: Math.round((sp.x / 100) * W),
+            y: Math.round((sp.y / 100) * H),
+            width: Math.round((sp.w / 100) * W),
+            height: Math.round((sp.h / 100) * H),
+            rx: 8,
             fill: "#000000"
           }));
         });
         defs.appendChild(mask);
         svg.appendChild(defs);
         svg.appendChild(svgEl("rect", {
-          x: 0, y: 0, width: 1000, height: 1000,
+          x: 0, y: 0, width: W, height: H,
           "class": "oca-scrim",
           mask: "url(#" + maskId + ")"
         }));
 
         spots.forEach(function (sp, sIdx) {
-          var rx = Math.round(sp.x * 10);
-          var ry = Math.round(sp.y * 10);
-          var rw = Math.round(sp.w * 10);
-          var rh = Math.round(sp.h * 10);
+          var rx = Math.round((sp.x / 100) * W);
+          var ry = Math.round((sp.y / 100) * H);
+          var rw = Math.round((sp.w / 100) * W);
+          var rh = Math.round((sp.h / 100) * H);
           svg.appendChild(svgEl("rect", {
-            x: rx, y: ry, width: rw, height: rh, rx: 10,
+            x: rx, y: ry, width: rw, height: rh, rx: 8,
             "class": "oca-spot-ring"
           }));
           if (sIdx === 0) {
-            var cx = rx + Math.round(rw * 0.52);
-            var cy = ry + Math.round(rh * 0.55);
-            svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 16, "class": "oca-click-pulse" }));
+            // Anchor pointer cleanly near bottom-right corner so it never obscures button text
+            var cx = Math.min(W - 32, rx + rw - 10);
+            var cy = Math.min(H - 36, ry + rh - 6);
+            svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 12, "class": "oca-click-pulse" }));
             svg.appendChild(svgEl("polygon", {
-              points: cx + "," + cy + " " + (cx + 22) + "," + (cy + 36) + " " + (cx + 11) + "," + (cy + 36) + " " + (cx + 5) + "," + (cy + 48),
+              points: cx + "," + cy + " " + (cx + 16) + "," + (cy + 24) + " " + (cx + 7) + "," + (cy + 23) + " " + (cx + 2) + "," + (cy + 31),
               "class": "oca-cursor-arrow"
             }));
           }
         });
-      }
+      };
+      img.addEventListener("load", drawOverlay);
+      if (img.complete && img.naturalWidth) drawOverlay();
       wrap.appendChild(svg);
       frame.appendChild(wrap);
       if (st.callout) {
