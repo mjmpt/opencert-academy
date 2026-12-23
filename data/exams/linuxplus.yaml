@@ -1,13 +1,14 @@
-# CompTIA, exam Linux+ XK0-006 (V8). Facts read on 2026-12-05 from the CompTIA Linux+ certification page and the CompTIA exam objectives PDF.
+# CompTIA, exam Linux+ XK0-006 (V8). Facts verified on 2026-12-23 from the CompTIA Linux+ certification page and the CompTIA exam objectives PDF.
 exams:
   - id: linuxplus
+    archetype: systems-cli
     vendor: CompTIA
     name: "CompTIA Linux+ (V8)"
     code: XK0-006
     version: "exam objectives document version 5.0 (an earlier copy on the same file host is version 3.0); exam launched July 15, 2025"
     target_for_content: true
     exam_languages: [en]
-    language_notes: "Language as listed on the certification page on 2026-12-05."
+    language_notes: "English is listed on the certification page as of 2026-12-23."
     question_count: "maximum of 90"
     question_types: [multiple choice, performance-based]
     duration_minutes: 90
@@ -17,7 +18,7 @@ exams:
     price_usd: "to confirm (not shown on the pages read)"
     retirement: "no date stated on the pages read; to confirm"
     level: associate
-    checked: 2026-12-05
+    checked: 2026-12-23
     notes: "Objectives PDF is hosted on CompTIA's own file host (lecbyo.files.cmp.optimizely.com) and linked from comptia.org; it says the exam is equivalent to 12 months of hands-on Linux server work."
     sources:
       - https://www.comptia.org/en-us/certifications/linux/

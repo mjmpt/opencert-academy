@@ -20,20 +20,29 @@ sources:
     title: "bash manual page (man7.org)"
     checked: 2026-12-09
     expect: ["Bash", "shell"]
+  - url: https://docs.openssl.org/3.5/man1/openssl-x509/
+    title: "OpenSSL 3.5 x509 certificate inspection"
+    checked: 2026-12-23
+    expect:
+      - "expires within the next arg seconds"
+  - url: https://manpages.ubuntu.com/manpages/noble/man1/gpg.1.html
+    title: "Ubuntu 24.04 LTS GnuPG verification manual"
+    checked: 2026-12-23
+    expect:
+      - "detached signature"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Verify firmware and keep a transported backup private
 A compliance ticket asks three crypto questions at once: prove a downloaded firmware image matches the vendor value, encrypt a backup archive for transport on removable media, and explain why the web server certificate chain validates in browsers. The administrator must use sha256sum for integrity, GPG or OpenSSL for encryption and key handling, and inspect a certificate with openssl x509. The ticket notes must separate confidentiality from integrity and authentication, because using a hash where encryption is required, or encryption where a signature is required, would fail the review even though the commands look similar.
+:::
 
-## What you need to know
+## Checksums, certificates and encryption goals
 
-### Core ideas for this ticket
-
+### Integrity, identity and confidentiality
 
 **Hashing and integrity**: A cryptographic hash such as SHA-256 maps data to a fixed size digest, and comparing digests detects alteration or corruption. Hashing is one way, so it proves integrity against a trusted reference value but does not hide content or prove who created the file without a signature. Verify downloads with sha256sum -c against vendor values.
 
@@ -48,7 +57,7 @@ A compliance ticket asks three crypto questions at once: prove a downloaded firm
 | Prove origin | Digital signature | gpg --sign |
 | Validate server identity | Certificate chain | openssl x509 and s_client |
 
-### How the pieces fit together
+### Certificate chains and storage encryption
 
 **Certificates and chains**: X509 certificates bind a public key to an identity with a signature from a certificate authority, forming a chain to a trusted root. openssl x509 inspection shows subject, issuer, validity dates, and fingerprint, and expiry is a frequent cause of validation failures. Inspect issuer and dates with openssl x509.
 
@@ -56,15 +65,7 @@ A compliance ticket asks three crypto questions at once: prove a downloaded firm
 
 **GPG for files and archives**: GnuPG encrypts to recipients keys, signs data, and verifies signatures, with symmetric mode available for passphrase only archives. Key management, trust, and fingerprint checking determine whether a signature is meaningful in a review. Verify fingerprints out of band for important keys.
 
-Exam questions on this topic reward sequencing. First identify what is actually broken, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they restart a service to fix a permission error, edit a file that is regenerated at boot, or check a listening socket to prove a client connection works. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-
-### Reading output and choosing safely
-
-Read output literally. Fields such as SIZE, USE%, STATE, enabled, active, and LISTEN each answer a narrow question, and none of them answers the others. A healthy looking percentage can hide an inode problem, an active service can still return application errors, and a bound socket proves only that one address and port were claimed. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Validate the input and rehearse authorized recovery
 
 Hash the firmware and verify it against the vendor file, inspect the server certificate identity and validity, and encrypt the backup archive to the operations public key.
 
@@ -75,9 +76,27 @@ openssl x509 -in server.crt -noout -subject -issuer -dates -fingerprint -sha256
 gpg --encrypt --recipient ops@example.org backup.tar.gz
 ```
 
-sha256sum prints the digest of the downloaded image, and checking it with sha256sum -c against the vendor supplied file proves the bytes match what the vendor published, provided that reference file arrived through a trusted channel. The openssl x509 command extracts subject, issuer, validity window, and SHA-256 fingerprint without dumping the whole certificate, which is exactly the evidence needed when a browser reports a validation error. Encrypting the backup to the operations public key with GPG means only the holder of the matching private key can read it during transport, while the host disk encryption still protects the archive at rest. The ticket must keep the three goals named separately: integrity by hash, identity by certificate chain, and confidentiality by encryption. Swapping them is the classic exam trap, for example offering a hash as a confidentiality control or a password encrypted archive as proof of vendor origin. Key fingerprints should be exchanged through a trusted channel before first use, expired certificates checked before blaming clients, and private keys kept out of tickets and scripts. With those distinctions written down, the compliance reviewer can map each command to the property it actually provides.
+sha256sum prints the digest of the downloaded image, and checking it with sha256sum -c against the vendor supplied file proves the bytes match what the vendor published, provided that reference file arrived through a trusted channel. The openssl x509 command extracts subject, issuer, validity window, and SHA-256 fingerprint without dumping the whole certificate, which is exactly the evidence needed when a browser reports a validation error. Encrypting the backup to the approved operations public key with GPG protects it during transport for recovery by holders of authorized decryption credentials, while the configured host disk encryption addresses the separate storage policy. The ticket must keep the three goals named separately: integrity by hash, identity by certificate chain, and confidentiality by encryption. Swapping them is the classic exam trap, for example offering a hash as a confidentiality control or a password encrypted archive as proof of vendor origin. Key fingerprints should be exchanged through a trusted channel before first use, expired certificates checked before blaming clients, and private keys kept out of tickets and scripts. With those distinctions written down, the compliance reviewer can map each command to the property it actually provides.
 
-## Common pitfalls
+### Distinguish a checksum from a trusted signature
+
+A digest check can verify that the downloaded bytes match a known expected digest. Get that reference through the vendor's trusted distribution process and record the precise firmware model, version and published manifest reference. If the vendor publishes a detached signature, GnuPG documents verifying a detached signature against the separately named data file. Follow the vendor's trusted signing-key enrollment procedure before relying on the result.
+
+```console
+$ gpg --verify firmware.img.sig firmware.img
+```
+
+The filenames above describe a local teaching example. Do not assume a vendor calls its signature file by that name. Verify the GnuPG return status and compare the signing identity with the approved fingerprint or managed trust configuration. If only a checksum is available, retain the integrity result and make clear what channel supplied the expected checksum. A matching digest does not tell you whether the image is for the right hardware model.
+
+For the certificate part of the ticket, certificate fields are useful before deployment but do not perform path validation. OpenSSL 3.5's `x509 -checkend` can test whether the local certificate expires within a specified number of seconds. The command below uses seven days. Use a separate trust and hostname validation when the claim concerns browser authentication.
+
+```console
+$ openssl x509 -in server.crt -noout -checkend 604800
+```
+
+For the encrypted backup, obtain the approved recipient certificate or key through the documented process, then run one authorized restore to a protected scratch directory. Record the recipient identifier and the restore outcome without exposing private keys or decrypted contents. Check recovery ownership and retention before removing an older backup. The fact that a file is encrypted is separate from knowing that the team's recovery procedure can restore it later.
+
+## Wrong trust roots and missing recovery credentials
 
 - **Using a hash for secrecy.** Hashes detect changes but reveal nothing is hidden, content remains readable.
 - **Encrypting where a signature is needed.** Confidentiality does not prove who created the data.
@@ -85,18 +104,14 @@ sha256sum prints the digest of the downloaded image, and checking it with sha256
 - **Trusting a key fingerprint from the same untrusted channel.** Verify important fingerprints out of band.
 - **Putting private keys in tickets or scripts.** Private key material never leaves its owner boundary.
 
-## Exam focus
+:::exam-lens Associate each tool with an assurance claim
+Choose checksum verification, signing-key validation and encryption for their separate assurance claims. Test restoration and validate server certificates with the intended trust.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For cryptographic concepts and tools in linux, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Record integrity, identity and recovery checks
 
 - Hashing and integrity: Verify downloads with sha256sum -c against vendor values.
 - Symmetric encryption: Use symmetric encryption for volumes and archives.
 - Asymmetric encryption and signatures: Sign for authenticity, encrypt to a public key for secrecy.
 - Certificates and chains: Inspect issuer and dates with openssl x509.
 - OpenSSL operations: Match the openssl subcommand to the object.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.

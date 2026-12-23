@@ -16,20 +16,24 @@ sources:
     title: "firewall-cmd manual (firewalld)"
     checked: 2026-12-12
     expect: ["--permanent"]
+  - url: https://firewalld.org/documentation/man-pages/firewall-cmd.html#options-to-adapt-and-query-zones
+    title: "Firewalld runtime and permanent command reference"
+    checked: 2026-12-23
+    expect:
+      - "list-rich-rules"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Find permanent and runtime firewall drift before reload
 The quarterly firewall change window allows only thirty minutes, and the last window caused an outage when a runtime rule was applied but never saved, then lost at the following reload. This ticket is the rehearsed plan: identify the host zone bindings, add a source restricted permanent rule for the new monitoring port, reload, prove the rule in firewall-cmd and nft output, and test from both an allowed and a denied network. The plan also covers rollback by listing the exact delete commands and the runtime to permanent decision point, so a second administrator can execute or revert the change without guessing.
+:::
 
-## What you need to know
+## Active zones, reload impact and change rollback
 
-### Core ideas for this ticket
-
+### Zones and firewall ownership
 
 **Zone binding**: firewalld binds interfaces and source subnets to zones, and the most specific match wins for incoming traffic. The public zone in this ticket serves the production interface, while a trusted or internal zone must never be assigned to that interface by mistake. Print zone bindings with get-active-zones first.
 
@@ -44,7 +48,7 @@ The quarterly firewall change window allows only thirty minutes, and the last wi
 | Prove optimistically | Test from allowed source | Connection succeeds |
 | Prove negatively | Test from denied source | Refused or timeout per target |
 
-### How the pieces fit together
+### Runtime and permanent views
 
 **Rollback commands**: Removing a rich rule uses the same identifying text with --remove-rich-rule and --permanent, followed by reload and a repeat listing. Rehearsing rollback text in the ticket prevents a hurried operator inventing a broader delete during an incident. Write the remove command before applying.
 
@@ -52,15 +56,7 @@ The quarterly firewall change window allows only thirty minutes, and the last wi
 
 **Logging denied traffic**: Rich rules can log rejected packets at a chosen level, which helps prove denied tests in the journal without flooding logs. Logging decisions belong in the change plan because rate limited logging is a production consideration, not an afterthought. Log denies sparingly and review counts.
 
-Start from the management plane the exam expects you to name correctly. Kernel objects, user space tools, configuration files, and running services are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check the daemon state for a service symptom, check the mount table for a path symptom, and check the socket address for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated files directly when a command is provided to manage them.
-
-### Reading output and choosing safely
-
-When you verify, look for three agreements: the configuration file says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many Linux settings are read once at start time, so a correct file with a stale daemon looks broken until the service is reloaded, while a running setting that was never saved looks fixed until reboot. Naming which of those three agreements failed tells you whether to edit, reload, or restart, instead of repeating the same command and hoping the output changes.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Review both rule views before the scheduled reload
 
 Inspect active zones, apply the permanent source restricted rule, reload, list rich rules, and test the service port. The test runs from the allowed monitoring network in the real window.
 
@@ -69,12 +65,63 @@ firewall-cmd --get-active-zones
 sudo firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="198.51.100.0/24" port protocol="tcp" port="9100" accept'
 sudo firewall-cmd --reload
 firewall-cmd --zone=public --list-rich-rules
-curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://192.0.2.20:9100/metrics || true
+curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://192.0.2.20:9100/metrics
 ```
 
 get-active-zones proves the production interface sits in the intended zone before any rule is written, because a perfect rule in the wrong zone protects nothing. The permanent rich rule accepts TCP 9100 only from the monitoring source network, and reload moves permanent rules into the runtime set in one controlled step. Listing rich rules then confirms the source restriction survived translation, and nft output in the full procedure cross checks the kernel result. The curl test from the allowed network proves both the service listener and the path, while a parallel test from a denied network must fail according to the zone target, giving negative evidence that the restriction works. Rollback is the mirror image: remove the identical rich rule permanently, reload, list again, and retest from the allowed source to prove the opening is gone. Writing both directions into the ticket before the window starts is the habit this lesson teaches. Exam scenarios in this area reward source restricted permanent rules over broad runtime openings, and they punish selecting the trusted zone for a production interface or testing only from localhost, where loopback traffic never traverses the input rules being changed.
 
-## Common pitfalls
+### Identify existing drift before activating a rule
+
+The firewalld manual distinguishes the active configuration from the configuration read with `--permanent`. In a firewall change window, first list the exact zone bindings and the two rich-rule sets. Save both outputs along with the time and firewall manager version before editing either. The simulation shows a staged IPv4 allow rule that is absent from the current runtime view.
+
+```console
+$ firewall-cmd --zone=public --list-rich-rules
+$ firewall-cmd --permanent --zone=public --list-rich-rules
+```
+
+An unrelated runtime-only rich rule can also be present before reload. Identify its owner before deciding whether it belongs in the durable rules or should expire. A reload will reconstruct the runtime rules from permanent configuration. Saving the entire runtime configuration blindly could preserve an expired incident exception. Reconcile only the differences that are part of the approved change, and confirm the permanent configuration before triggering a reload.
+
+After the reload, initiate new test connections. A connection created before the rule change can be retained by stateful filtering and does not reliably demonstrate the new admission behavior. Use the same application request for the allowed and denied clients, and compare what the endpoint received with the expected policy. Record DNS and IP-family choices so the probes exercise the intended address and rule. Verify the actual response code from the metrics endpoint, and distinguish a refused or timed-out connection from an HTTP denial by the service itself.
+
+The rollback should name the existing rule precisely and remove only that authorized change. If the original configuration had an unrelated temporary exception, rehearse whether it must be restored separately. Finish by comparing both configured views to the approved pre-change baseline and by retesting the management connection through its alternate access path. In the evidence, distinguish an empty runtime rich-rule list from an inactive firewall. Other rules or default policy can still apply when the list is empty.
+
+```oca-lab
+{
+  "id": "linuxplus-3-2b-policy-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Compare the rich rules before reload",
+  "prompt": "Read-only terminal simulation. The permanent declaration is staged and has not been loaded.",
+  "promptText": "[learner@policy-check ~]$",
+  "hostTitle": "learner@policy-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation. The permanent declaration is staged and has not been loaded.",
+  "commands": {
+    "firewall-cmd --zone=public --list-rich-rules": "",
+    "firewall-cmd --permanent --zone=public --list-rich-rules": "rule family=\"ipv4\" source address=\"198.51.100.0/24\" port port=\"9100\" protocol=\"tcp\" accept"
+  },
+  "tasks": [
+    {
+      "id": "check-1",
+      "prompt": "Read the live public zone rich rules.",
+      "hint": "Run the first command above.",
+      "accept": [
+        "^firewall\\-cmd\\s+\\-\\-zone=public\\s+\\-\\-list\\-rich\\-rules$"
+      ]
+    },
+    {
+      "id": "check-2",
+      "prompt": "Read the saved public zone rich rules.",
+      "hint": "Use the same query with --permanent.",
+      "accept": [
+        "^firewall\\-cmd\\s+\\-\\-permanent\\s+\\-\\-zone=public\\s+\\-\\-list\\-rich\\-rules$"
+      ]
+    }
+  ]
+}
+```
+
+## Stale connections and incomplete rollback checks
 
 - **Applying rules to the wrong zone.** Check get-active-zones and the interface binding first.
 - **Testing only from allowed sources.** Denied source tests prove the restriction actually works.
@@ -82,18 +129,14 @@ get-active-zones proves the production interface sits in the intended zone befor
 - **No written rollback.** Mirror commands belong in the plan before execution.
 - **Testing from localhost.** Loopback does not prove input firewall behaviour for network clients.
 
-## Exam focus
+:::exam-lens Interpret zone bindings and rich rule differences
+Reconcile active and saved firewall state before a reload. Verify policy with new connections and a rollback scoped to the specific change.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For advanced firewalls: change windows, zones, and verification, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Record what reload will remove
 
 - Zone binding: Print zone bindings with get-active-zones first.
 - Default target: State the zone target in the change plan.
 - Change sequencing: Permanent first, reload second, test third.
 - Rollback commands: Write the remove command before applying.
 - Backend verification: Cross check firewalld with nft output.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.

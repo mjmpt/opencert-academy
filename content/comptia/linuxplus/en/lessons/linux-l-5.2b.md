@@ -20,20 +20,24 @@ sources:
     title: "lsblk manual page (man7.org)"
     checked: 2026-12-09
     expect: ["list block devices", "tree"]
+  - url: https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html
+    title: "systemd unit mount dependencies, version 257"
+    checked: 2026-12-23
+    expect:
+      - "RequiresMountsFor="
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Recover the application without writing beneath a missing mount
 A server stopped booting after a storage change and now reaches emergency mode, with users waiting and a change record that mentions both a new disk and a configuration edit. This exercise rehearses the full incident without shortcuts: choose rescue access, read the failed boot journal, compare lsblk and blkid with fstab, correct the mount entry, test with mount -a, leave emergency mode, and verify the application service and listening socket. The ticket closes only when boot persistence is proven by the configuration test and a fresh service check, not when the emergency shell merely appears fixed.
+:::
 
-## What you need to know
+## Mount dependencies, startup gating and service checks
 
-### Core ideas for this ticket
-
+### Required mounts and wrong-directory writes
 
 **Choosing rescue access**: Emergency mode mounts root read only with minimal services for configuration repair, while rescue mode and installation media provide more tools when the root filesystem itself is damaged. The choice depends on whether the root filesystem mounted, which the boot stage evidence already established. Match rescue access to the failed stage.
 
@@ -48,7 +52,7 @@ A server stopped booting after a storage change and now reaches emergency mode, 
 | Repair | Correct fstab line | mount -a succeeds |
 | Verify | Boot normally | Multi-user target reached |
 
-### How the pieces fit together
+### Recovery windows and unit state
 
 **Testing before reboot**: mount -a applies fstab in the running rescue context and surfaces remaining errors immediately, while systemctl daemon-reload refreshes mount handling. Rebooting untested turns a five minute check into another failed boot cycle. Test mounts before leaving rescue.
 
@@ -56,30 +60,40 @@ A server stopped booting after a storage change and now reaches emergency mode, 
 
 **Persistence proof**: A fixed boot is proven by the configuration passing mount -a, the journal showing no failed mount units in the repaired boot, and a subsequent normal boot reaching multi-user target. The ticket records all three rather than declaring victory in the emergency shell. Prove persistence, not just current state.
 
-Work in a fixed order: confirm the ticket symptom, capture the current state with a read only command, make one small change, then repeat the same read only check to prove the state moved. That order matters because Linux tools often report different layers at once. A service can be enabled yet inactive, a filesystem can be mounted yet full, and a route can exist while the neighbour is down. Separating those layers prevents the common error of fixing the loudest symptom while leaving the cause untouched. Record the before and after output in the ticket, including the exact command, so a reviewer can reproduce the result without logging in again.
-
-### Reading output and choosing safely
-
-Verification means more than seeing a zero exit code. Re-run the discovery command from the start of the ticket and compare fields, not just the headline. Check persistence where it matters: a mount that is not in the boot configuration, a service that is enabled but not started, or a rule added to the wrong runtime set will all pass a casual glance and fail later. Also check for side effects on the nearest neighbours, such as the parent directory of a new mount, the other users in a group you modified, or the other zones on the same firewall host.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Restore the data mount and verify the service contract
 
 Identify the failed boot, read its errors, list filesystems with identifiers, confirm UUIDs, test all mounts, and restart the dependent application service.
 
 ```bash
 journalctl --list-boots --no-pager
-sudo journalctl -b -1 -p err --no-pager | tail -n 40
+sudo journalctl -b -p err --no-pager | tail -n 40
 lsblk -f
 blkid
-sudo mount -a
-sudo systemctl restart app --no-pager
+sudo findmnt --verify --verbose
+sudo systemctl daemon-reload
+sudo mount /srv/data
+findmnt --mountpoint /srv/data
+sudo systemctl start app.service
 ```
 
-list-boots makes the failed boot selectable instead of a guess, and the error priority view from boot -1 names the mount unit that failed and the device it expected. lsblk -f and blkid then provide the authoritative UUID and filesystem type for the replacement disk, and the fstab correction uses that literal value rather than the enumeration name recorded during the rushed change. mount -a is the pivotal test: it applies every fstab entry including root related lines in a context where failure is safe and visible, so a remaining typo costs minutes instead of another emergency boot. daemon-reload in the full procedure refreshes systemd view of mount units after the edit. Restarting the application only after mounts verify prevents the service writing into the underlying root directory that a missing mount would expose, a subtle data placement fault worth naming in the ticket. The final proof is a normal boot into multi-user.target with the service active and its socket listening, recorded with systemctl get-default and ss output. Exam scenarios compress this whole incident into one question, rewarding boot journal selection, UUID based fstab correction with mount -a testing, rescue mode vocabulary, and persistence proof over reinstall or format impulses. The disciplined sequence is the answer pattern at every scale, from one mount to a fleet storage migration.
+list-boots makes the failed boot selectable instead of a guess, and the error priority view for the selected boot can name the mount unit that failed and its expected device. lsblk -f and blkid then provide the authoritative UUID and filesystem type for the replacement disk, and the fstab correction uses that literal value rather than the enumeration name recorded during the rushed change. Check the table and test only the affected mount to isolate its failure. daemon-reload in the full procedure refreshes systemd view of mount units after the edit. Restarting the application only after mounts verify prevents the service writing into the underlying root directory that a missing mount would expose, a subtle data placement fault worth naming in the ticket. The final proof is a normal boot into multi-user.target with the service active and its socket listening, recorded with running target status and ss output. Exam scenarios compress this whole incident into one question, rewarding boot journal selection, UUID based fstab correction with targeted mount testing, rescue mode vocabulary, and persistence proof over reinstall or format impulses. The disciplined sequence is the answer pattern at every scale, from one mount to a fleet storage migration.
 
-## Common pitfalls
+### Add a service-level dependency when data must be mounted
+
+The systemd 257 unit reference documents `RequiresMountsFor=`. Given an absolute path, it adds required dependencies and startup ordering for the mount units needed to access it. This is appropriate for a service that must never write to the ordinary directory beneath its data mount. Determine whether the application really must fail closed if the mount is missing before changing its packaged service definition.
+
+```ini
+[Unit]
+RequiresMountsFor=/srv/data
+```
+
+This fragment is illustrative. The mount dependency can wait for a configured mount for the path. It cannot infer your intended source if the mount entry has been deleted entirely. When the exact filesystem is a requirement, add a documented application preflight or a unit prerequisite appropriate to that service. Test the absent-mount case using a cloned host and controlled storage setup, since attempting it on production would create the same incident the dependency was intended to prevent.
+
+In the recovery window, compare the kernel's mounted source with the approved disk identifier before starting the application. Inspect `findmnt --mountpoint /srv/data` to test the exact attachment point. If the mount is absent, do not treat root filesystem data that happens to be visible there as the application's recovered storage. If recovery uncovered conflicting files, let the application owner reconcile them with its documented recovery process. A blind merge could mix old and new state.
+
+Verify the loaded unit properties after adding the drop-in and reloading the manager. Check the application from its usual client, including a safe operation that relies on the mounted storage. Repeat this after a controlled reboot of the representative host and verify both the new boot ID and the distinct mount source. The validation is complete only when the data-dependent operation succeeds with the planned source after startup. Record the test and time window for the mounted case and the safely controlled absent case.
+
+## Wrong path, reboot gaps and unsafe broad recovery
 
 - **Reading the emergency boot journal.** The failed boot is the previous index, not the rescue session.
 - **Guessing UUIDs by resemblance.** Copy the literal blkid value into fstab.
@@ -87,18 +101,14 @@ list-boots makes the failed boot selectable instead of a guess, and the error pr
 - **Starting the app before mounts verify.** Writes can land on the wrong filesystem.
 - **Declaring fixed in emergency mode.** Persistence requires a normal boot proof.
 
-## Exam focus
+:::exam-lens Check the expected mount before starting the unit
+Confirm the exact mount source and dependent service order before any writes. Verify both the expected boot target and a real operation on the restored volume.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For advanced troubleshooting: failed boot to working service, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Record a complete boot-to-service recovery
 
 - Choosing rescue access: Match rescue access to the failed stage.
 - Selecting the failed boot: Read boot index -1 for the failed boot.
 - Comparing identifiers: Compare UUIDs literally, not by resemblance.
 - Testing before reboot: Test mounts before leaving rescue.
 - Service restoration: Start dependent services after mounts.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.

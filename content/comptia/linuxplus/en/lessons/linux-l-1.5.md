@@ -20,20 +20,24 @@ sources:
     title: "grep manual page (man7.org)"
     checked: 2026-12-09
     expect: ["searches for patterns", "input"]
+  - url: https://man7.org/linux/man-pages/man1/bash.1.html#REDIRECTION
+    title: "GNU Bash descriptor redirection rules"
+    checked: 2026-12-23
+    expect:
+      - "The order of redirections is significant"
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief A report filename breaks a scheduled copy
 An administrator inherits a nightly job that copies logs with a hand written command containing unquoted variables and a relative path. The job worked for months, then silently copied nothing after a filename gained a space, and a second job overwrote a good backup when a download failed midway. The team lead asks for a lesson style explanation of shell operations that would prevent both failures: quoting, exit codes, redirection order, tests, and the difference between interactive convenience and script safety. The immediate ticket is to repair the copy command and prove it handles spaces and failures without manual retyping.
+:::
 
-## What you need to know
+## Quoting, shell expansion and redirection
 
-### Core ideas for this ticket
-
+### Shell expansion and quoting
 
 **Pipes and redirection**: A pipe sends standard output of one command into standard input of the next, while redirection operators write or read from files using >, >>, <, and 2>. Redirection order matters, and 2>&1 joins error output to the same destination as standard output. State which stream each part of a pipeline carries.
 
@@ -48,7 +52,7 @@ An administrator inherits a nightly job that copies logs with a hand written com
 | && chain | make && make install | Running after a failed step |
 | Command substitution | stamp=$(date +%F) | Hard coded dates in names |
 
-### How the pieces fit together
+### Pipelines and output streams
 
 **Variables and expansion**: Variables store values such as paths and options, and forms such as ${name} delimit the name clearly when text follows immediately. Command substitution runs a command and captures its output, which is powerful and equally capable of hiding a failure if the inner command fails. Brace variable names in scripts and update them deliberately.
 
@@ -56,29 +60,66 @@ An administrator inherits a nightly job that copies logs with a hand written com
 
 **Shell options and history**: Interactive shells offer history expansion, completion, and aliases, while scripts should avoid relying on aliases and should set explicit options such as set -euo pipefail where appropriate. The same command can therefore behave differently in an interactive shell and in a unit or cron environment. Write scripts for a clean non interactive shell.
 
-Work in a fixed order: confirm the ticket symptom, capture the current state with a read only command, make one small change, then repeat the same read only check to prove the state moved. That order matters because Linux tools often report different layers at once. A service can be enabled yet inactive, a filesystem can be mounted yet full, and a route can exist while the neighbour is down. Separating those layers prevents the common error of fixing the loudest symptom while leaving the cause untouched. Record the before and after output in the ticket, including the exact command, so a reviewer can reproduce the result without logging in again.
-
-### Reading output and choosing safely
-
-Verification means more than seeing a zero exit code. Re-run the discovery command from the start of the ticket and compare fields, not just the headline. Check persistence where it matters: a mount that is not in the boot configuration, a service that is enabled but not started, or a rule added to the wrong runtime set will all pass a casual glance and fail later. Also check for side effects on the nearest neighbours, such as the parent directory of a new mount, the other users in a group you modified, or the other zones on the same firewall host.
-
-A useful habit on a production host is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly idempotent when used with explicit targets, so a repeated read is cheap insurance. Where a command can modify data, state the target path or unit name in full rather than relying on the shell working directory, because cron jobs, service units, and rescue shells often start somewhere unexpected. Prefer absolute paths in scripts and service definitions, quote variables that may contain spaces, and check the exit code of the previous command before chaining the next one with &&. Those small habits prevent the classic accident where a relative path writes to the wrong directory or a failed download is fed into an installer.
-
-## How it works in practice
+## Copy and check each report run
 
 The repaired copy command quotes both expansions, uses an explicit end of options marker, and generates the destination name inside the script rather than by hand.
 
 ```bash
 set -euo pipefail
 src="$HOME/report final.log"
-dst="/srv/backups/report-$(date +%F).log"
+run_dir=$(mktemp -d "/srv/backups/report-$(date +%F)-XXXXXX")
+dst="$run_dir/report.log"
 cp -- "$src" "$dst"
 ls -l -- "$dst"
 ```
 
-set -euo pipefail makes the script stop on errors, on unset variables, and on failures hidden inside pipelines, which directly addresses the silent failure in the inherited job. Quoting "$src" keeps a filename containing a space as one argument to cp, and the double dash prevents a name beginning with a dash from being parsed as an option. The destination uses command substitution to stamp the current date, so a rerun creates an inspectable name instead of overwriting the same fixed file. The ls verification line proves the copy exists with the expected size and timestamp. In the ticket explanation, contrast this with the original unquoted version: the shell split the source into two words, cp tried to copy two missing files, and because errors were ignored the backup step appeared to succeed. That contrast is the teaching point for the exam, where options often test whether you notice quoting, exit status handling, and redirection order rather than whether you recognise the base command.
+set -euo pipefail enables several Bash error checks, including unset variable and earlier pipeline failure handling, which directly addresses the silent failure in the inherited job. Quoting "$src" keeps a filename containing a space as one argument to cp, and the double dash prevents a name beginning with a dash from being parsed as an option. The destination uses command substitution to stamp the current date, so a rerun creates an isolated directory even on the same date. The ls verification line confirms the destination exists and displays its size and timestamp. In the ticket explanation, contrast this with the original unquoted version: the shell split the source into two words, cp tried to copy two missing files, and because errors were ignored the backup step appeared to succeed. That contrast is the teaching point for the exam, where options often test whether you notice quoting, exit status handling, and redirection order rather than whether you recognise the base command.
 
-## Common pitfalls
+### Preserve both the status stream and the destination
+
+The Bash manual processes redirections from left to right. In the first command below, descriptor 1 is opened on the run log before descriptor 2 is duplicated from descriptor 1. In the second, descriptor 2 copies the original standard output first, so later sending descriptor 1 to the file leaves the error stream on the terminal. The test only uses one temporary run directory and short example messages.
+
+```bash
+printf 'readable report
+' >"$run_dir/check.log"
+ls -- "$src" "$run_dir/missing-report.log" >>"$run_dir/check.log" 2>&1
+```
+
+Here the second command has a deliberately invalid second path. The file receives both the valid listing and the error message, while the exit code still reflects the failed pathname. A log message alone may be easy to overlook on a successful-looking line, so the caller should check the command's status before publishing a result. Put the operation inside an explicit `if` when the error branch must send a different summary or preserve evidence.
+
+Do not depend on `set -e` to cover every exception. Bash exempts commands used in conditions and certain list or pipeline positions. Use `pipefail` when a pipeline's earlier failure must affect its status, but still choose the exit codes that mean success for each tool. For `grep`, no matching lines returns 1 and can mean an empty result rather than an execution failure. In a report job, distinguish that case from an unreadable input instead of treating both outcomes as a successful copy.
+
+The filename test for the repaired job includes spaces and a leading dash. Keep the names as data in quoted expansions and place `--` before path arguments. The dated temporary directory identifies the run and its isolated files without relying on a rerun happening on a different day.
+
+```oca-lab
+{
+  "id": "linuxplus-1-5-report-check",
+  "type": "terminal",
+  "cwd": "/home/learner",
+  "title": "Find the error while preserving the original log",
+  "prompt": "Read-only terminal simulation of a previously captured run log.",
+  "promptText": "[learner@report-check ~]$",
+  "hostTitle": "learner@report-check:~",
+  "envBadge": "Simulation",
+  "welcome": "Read-only terminal simulation of a previously captured run log.",
+  "files": {
+    "/home/learner/check.log": "readable report\nls: cannot access '/tmp/report-run/missing-report.log': No such file or directory\n"
+  },
+  "commands": {},
+  "tasks": [
+    {
+      "id": "check-1",
+      "prompt": "Show the line number of the missing-file message.",
+      "hint": "Use grep -n with missing and the log pathname.",
+      "accept": [
+        "^grep\\s+\\-n\\s+missing\\s+/home/learner/check\\.log$"
+      ]
+    }
+  ]
+}
+```
+
+## Word splitting and overwritten evidence
 
 - **Leaving variable expansions unquoted.** Word splitting breaks paths with spaces and can turn one argument into several.
 - **Ignoring exit codes in scripts.** A failed download or copy must stop the job instead of feeding bad input onward.
@@ -86,18 +127,14 @@ set -euo pipefail makes the script stop on errors, on unset variables, and on fa
 - **Relying on interactive aliases.** Units and cron jobs run a clean shell where personal aliases do not exist.
 - **Using relative paths in scheduled jobs.** The working directory of a unit or cron job is not your interactive directory.
 
-## Exam focus
+:::exam-lens Read shell redirections in order
+Apply quoting before passing shell expansions as path arguments. Explain how changing the order of descriptor 1 and descriptor 2 redirections changes which output lands in the log.
+:::
 
-- Name the tool that owns this layer and the exact field that proves success, rather than a neighbouring command that merely looks related.
-- For common shell operations for administrators, distinguish the running state from the saved configuration and state which restart or reload is required.
-- Reject options that change permissions, restart services, or edit files when the evidence points to a different layer such as name resolution, storage capacity, or socket state.
-- Choose the least invasive reversible action first, then verify with a fresh read only check and record the before and after values.
-
-## Summary
+## Prove what the report job wrote
 
 - Pipes and redirection: State which stream each part of a pipeline carries.
 - Quoting and word splitting: Quote every variable expansion in scripts.
 - Globbing: Prefer find with -print0 for scripted file handling.
 - Variables and expansion: Brace variable names in scripts and update them deliberately.
 - Exit codes and tests: Check $? immediately or chain with &&.
-- Together these ideas explain the ticket workflow: observe, change one layer, verify persistence, and document the evidence.
