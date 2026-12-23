@@ -77,8 +77,8 @@ func TestInteractiveLessonRenderingAndIsolation(t *testing.T) {
 		t.Fatalf("course asset status %d, want 200", aresp.StatusCode)
 	}
 
-	// Plain legacy lesson must not load learn.js.
-	_, plain := c.get("/en/exams/az-900/lessons/az900-l-1.1/")
+	// A lesson with no widgets must not load learn.js.
+	_, plain := c.get("/en/exams/az-900/lessons/az900-l-1.2/")
 	if strings.Contains(plain, "learn.js") {
 		t.Error("plain legacy lesson should not load learn.js")
 	}

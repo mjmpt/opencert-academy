@@ -6,101 +6,87 @@ title: "Baixo acoplamento: SQS, SNS, EventBridge e projeto orientado a eventos"
 summary: "Desacople os componentes da aplicação com filas, tópicos e barramentos de eventos, para que cada parte possa escalar, falhar e mudar por conta própria."
 ---
 
-## Cenário
+:::brief Incidente no checkout: o processo de faturamento parou
+Uma loja online aceita pedidos, mas também gera a fatura e envia uma confirmação antes de responder ao navegador. Durante uma promoção, todos os processos de faturamento ficam ocupados. Os clientes recebem um erro de tempo limite e tentam comprar novamente. A equipe de pagamentos observa duas tentativas para alguns pedidos. A solicitação de mudança pede que o checkout confirme o registro durável do pedido enquanto os processos em segundo plano esvaziam a fila. A confirmação deve indicar se o pedido está com pagamento pendente ou concluído.
+:::
 
-Uma loja online processa pedidos em uma única aplicação web monolítica. Quando o provedor de pagamento fica lento, o checkout trava. Quando a equipe de marketing faz uma promoção, os mesmos servidores que renderizam as páginas também geram faturas e enviam e-mails, e caem. Uma mudança no código de faturas exige a implantação completa de toda a aplicação. Você foi chamado para reestruturar o fluxo de pedidos, para que um componente lento ou com falha não pare os outros e para que cada parte escale sozinha.
+## Separe a aceitação do pedido do processamento em segundo plano
 
-## O que você precisa saber
+Valide os dados e decida se o pedido pode ser aceito enquanto atende à solicitação do cliente. Um pedido aceito precisa de um registro durável. Se a autorização ocorrer de forma assíncrona, informe que o pagamento está pendente. Quando o pagamento for confirmado, o faturamento e o envio de e-mail podem começar de forma independente. Confirmar o pagamento antes de receber o resultado da autorização é um erro do sistema, mesmo que a fila funcione como configurado.
 
-### Acoplamento forte e por que ele prejudica
+Publicar um evento e gravar um pedido são operações separadas. Se o pedido for gravado e a publicação falhar, os outros sistemas não recebem o evento sem uma nova tentativa do produtor. Uma opção é gravar o pedido e um registro de saída, chamado outbox, na mesma transação. Outro processo publica o evento no serviço de mensagens e registra o envio. Se houver uma nova tentativa entre a publicação e o registro de sucesso, a entrega pode se repetir. Use um ID estável do pedido ou do evento para que o consumidor reconheça repetições. Com o registro durável, a equipe de suporte também consegue conferir o estado do pedido sem consultar a fila.
 
-Dois componentes estão **fortemente acoplados** quando um chama o outro diretamente e espera pela resposta. Se o chamado está lento, quem chamou também fica lento. Se o chamado está fora do ar, quem chamou falha. Os dois precisam escalar juntos. O **baixo acoplamento** (loose coupling) coloca um intermediário entre eles. O remetente entrega uma mensagem e segue em frente. O receptor a processa quando pode. Cada lado pode falhar, escalar, ser implantado e ser substituído de forma independente. O baixo acoplamento é um princípio central de confiabilidade e desempenho do Well-Architected Framework.
+## Escolha o serviço conforme a necessidade do consumidor
 
-### Filas: Amazon SQS
-
-O Amazon SQS é uma fila de mensagens totalmente gerenciada. Um produtor envia mensagens, os consumidores fazem polling para buscá-las, processam-nas e as excluem. A fila armazena as mensagens de forma durável em várias Zonas de Disponibilidade. Ideias principais:
-
-- **Filas padrão** oferecem taxa de transferência quase ilimitada, entrega pelo menos uma vez (at-least-once) e ordenação por melhor esforço. Os consumidores precisam ser idempotentes, porque uma mensagem pode chegar duas vezes.
-- **Filas FIFO** preservam a ordem dentro de um grupo de mensagens e suportam processamento exatamente uma vez (com deduplicação), com taxa de transferência menor que as filas padrão. Os nomes terminam em `.fifo`.
-- **Tempo de visibilidade** (visibility timeout) oculta uma mensagem dos outros consumidores enquanto um deles a processa. Se o consumidor não a excluir a tempo, ela reaparece. Defina um valor maior que o tempo de processamento.
-- **Long polling** (`ReceiveMessageWaitTimeSeconds`, de até 20 segundos) reduz respostas vazias e custo.
-- **Fila de mensagens mortas** (dead-letter queue, DLQ) recebe as mensagens que falharam no processamento após um número definido de tentativas (`maxReceiveCount`). Use-a para isolar mensagens problemáticas e para disparar alarmes sobre falhas.
-- **Filas de atraso** (delay queues) e temporizadores de mensagem adiam a entrega. A retenção é configurável de um minuto a 14 dias.
-
-Uma fila também funciona como buffer. Quando o produtor é mais rápido que os consumidores, as mensagens se acumulam e a métrica de **profundidade da fila** (queue depth) sobe. Um grupo de Auto Scaling pode escalar os consumidores pelo número de mensagens por instância.
-
-### Tópicos: Amazon SNS
-
-O Amazon SNS é um serviço de publicação e assinatura (publish/subscribe). Um publicador envia uma mensagem para um **tópico**, e o SNS entrega uma cópia a cada assinante: filas SQS, funções Lambda, endpoints HTTP, e-mail, SMS e notificações push para celular. Isso é o **fan-out**. O padrão comum é o SNS para várias filas SQS, de modo que cada sistema a jusante tenha o próprio buffer durável e o próprio comportamento de nova tentativa. A **filtragem de mensagens** permite que um assinante receba somente as mensagens cujos atributos correspondam à política de filtro dele. Os tópicos FIFO do SNS mantêm a ordem e fazem deduplicação para filas FIFO.
-
-### Eventos: Amazon EventBridge
-
-O EventBridge é um barramento de eventos sem servidor. Os eventos vêm de serviços da AWS (por exemplo, uma mudança de estado de uma EC2 ou um achado do GuardDuty), das suas aplicações e de parceiros SaaS. **Regras** correspondem a eventos por padrões e os roteiam para alvos (Lambda, SQS, Step Functions, destinos de API e muitos outros). O EventBridge também oferece o **Scheduler** para tarefas com padrão cron ou únicas, e o **Pipes** para integrações ponto a ponto com filtragem e enriquecimento. Escolha o EventBridge quando precisar de roteamento rico pelo conteúdo do evento, de muitos eventos de serviços da AWS, de integração SaaS ou de esquemas, e o SNS quando precisar de fan-out de alto volume da mesma mensagem para muitos endpoints.
-
-### Comparando os serviços
-
-| Necessidade | Serviço | Por quê |
+| Requisito | Serviço | O que verificar |
 |---|---|---|
-| Armazenar trabalho em buffer para que os consumidores escalem e façam novas tentativas | SQS | Modelo de pull, durável, métrica de backlog |
-| Transmitir uma mensagem para muitos assinantes | SNS | Modelo de push, fan-out, filtragem |
-| Rotear eventos pelo conteúdo, reagir a eventos da AWS ou de SaaS | EventBridge | Regras, alvos, registro de esquemas |
-| Ordenação estrita e deduplicação | SQS FIFO ou SNS FIFO | IDs de grupo de mensagens |
-| Stream com repetição e vários leitores | Kinesis Data Streams | Tratado nas lições de ingestão de dados |
+| Guardar tarefas de faturamento até que haja capacidade | Amazon SQS | O consumidor processa o item e o exclui explicitamente após o sucesso |
+| Entregar o mesmo evento ao faturamento e às notificações de forma independente | Amazon SNS com filas SQS inscritas separadamente | Cada equipe recebe uma cópia em sua própria fila e controla suas novas tentativas |
+| Encaminhar eventos do armazém a destinos diferentes de acordo com os campos | Amazon EventBridge | O evento corresponde ao padrão da regra e chega ao destino previsto |
 
-### Arquitetura orientada a eventos
+Uma fila padrão do SQS é um bom ponto de partida quando as faturas podem ser geradas em qualquer ordem e o consumidor consegue processar o mesmo ID de pedido mais de uma vez sem duplicar o resultado. Dois processos que leem da mesma fila concorrem pelo trabalho. Se a expedição e o serviço de e-mail precisarem de uma cópia cada, inscreva uma fila para cada sistema no tópico SNS. Assim, um processo de e-mail lento acumula itens em sua própria fila sem atrasar a expedição. Use o EventBridge quando o encaminhamento depender de vários campos. Uma regra pode enviar eventos de pedidos de uma aplicação para um destino de auditoria, enquanto outra trata os eventos do armazém.
 
-Em um projeto orientado a eventos, os componentes emitem eventos que descrevem algo que aconteceu ("OrderPlaced", pedido realizado), e outros reagem. Os produtores não sabem quem consome o evento. Novos consumidores podem ser adicionados sem mudar o produtor. As contrapartidas são a consistência eventual, um rastreamento mais difícil (use o X-Ray e IDs de correlação) e a necessidade de manipuladores idempotentes.
+Um filtro de assinatura do SNS avalia os atributos da mensagem, a menos que a assinatura configure `FilterPolicyScope` como `MessageBody`. Se a aplicação gravar `total` no corpo JSON, defina o escopo do filtro como o corpo ou publique `total` como atributo e filtre por esse atributo. Enviar um evento diretamente ao SQS testa o consumidor da fila. Para testar a assinatura de ponta a ponta, publique também no SNS e confirme que a política da fila permite que o ARN do tópico específico chame `sqs:SendMessage`.
 
-## Como funciona na prática
+## Acompanhe uma mensagem pela fila de faturamento
 
-Reestruturação da loja:
+O guia da AWS CLI traz [exemplos de comandos para o Amazon SQS](https://docs.aws.amazon.com/cli/latest/userguide/cli_sqs_code_examples.html) para enviar, receber e excluir mensagens. Este passo a passo adapta as três operações ao processamento de uma fatura. Os nomes dos recursos e as saídas são ilustrativos. Você pode acompanhar a sequência sem uma conta na AWS e sem instalar a CLI.
 
-1. A camada web valida o pedido, grava-o no DynamoDB, publica um evento `OrderPlaced` em um tópico do SNS e então devolve a página de confirmação.
-2. O tópico faz fan-out para três filas SQS: `payments`, `invoices` e `emails`. Cada uma tem uma DLQ com `maxReceiveCount` igual a 5.
-3. Um grupo de consumidores de instâncias EC2 (ou de funções Lambda) lê cada fila. Os workers de faturas escalam pelo backlog por instância. Faturas lentas não atrasam mais o checkout.
-4. Um alarme do CloudWatch observa `ApproximateAgeOfOldestMessage` de cada fila e a profundidade da DLQ.
-5. O EventBridge roteia o evento `OrderShipped` do sistema do armazém para a fila de e-mails e para uma função Lambda de análise.
-
-Crie uma fila com DLQ pela CLI:
-
-```bash
-aws sqs create-queue --queue-name invoices-dlq
-aws sqs create-queue --queue-name invoices \
-  --attributes '{"VisibilityTimeout":"120","ReceiveMessageWaitTimeSeconds":"20","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:eu-west-1:111122223333:invoices-dlq\",\"maxReceiveCount\":\"5\"}"}'
+```oca-walkthrough
+{
+  "id": "saa-l-2-1-sqs-receipt",
+  "mode": "flow",
+  "platform": "Amazon SQS",
+  "title": "Envie, receba e confirme uma tarefa de faturamento",
+  "caption": "Sequência ilustrada de comandos adaptada dos exemplos do Amazon SQS para a AWS CLI v2.",
+  "trademark": "Amazon SQS e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "nodes": [
+    {"id": "send", "label": "Enviar", "sub": "send-message"},
+    {"id": "receive", "label": "Receber", "sub": "receive-message"},
+    {"id": "commit", "label": "Gravar a fatura", "sub": "Pedido ORD-1042"},
+    {"id": "delete", "label": "Confirmar", "sub": "delete-message"}
+  ],
+  "steps": [
+    {"label": "Envie a tarefa", "note": "O produtor envia um ID de pedido. O SQS atribui um MessageId.", "activeNodes": ["send"]},
+    {"label": "Leia a tarefa", "note": "A resposta contém o corpo, o MessageId e o identificador de recebimento desta entrega. O prazo de visibilidade começa.", "activeNodes": ["receive"]},
+    {"label": "Grave a fatura", "note": "O processo grava a fatura com o ID estável do pedido. Se o prazo de recebimento expirar, o processo da próxima entrega poderá localizar a fatura gravada.", "activeNodes": ["commit"]},
+    {"label": "Exclua a mensagem desta entrega", "note": "Depois de gravar a fatura de forma durável, informe o identificador de recebimento mais recente em delete-message. O MessageId identifica a mensagem, mas não confirma o recebimento.", "activeNodes": ["delete"]}
+  ]
+}
 ```
 
-Assinando uma fila a um tópico com filtro pelo valor do pedido:
+Em um ambiente de testes na AWS, comece com uma fila padrão já criada. Substitua `queue_url` pelo URL da fila e use a Região à qual ela pertence. A identidade usada no teste precisa de permissão para as três operações nessa fila. Use uma mensagem descartável, pois o último comando a exclui. O número do pedido representa o identificador usado pelo sistema de vendas.
 
 ```bash
-aws sns subscribe --topic-arn arn:aws:sns:eu-west-1:111122223333:orders \
-  --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-1:111122223333:invoices \
-  --attributes '{"FilterPolicy":"{\"total\":[{\"numeric\":[\">=\",100]}]}"}'
+queue_url='https://sqs.eu-west-1.amazonaws.com/111122223333/invoices-training'
+aws sqs send-message --queue-url "$queue_url" --message-body 'ORD-1042'
+aws sqs receive-message --queue-url "$queue_url" \
+  --max-number-of-messages 1 --wait-time-seconds 10 --visibility-timeout 60
 ```
 
-A fila também precisa de uma política de fila que permita ao tópico enviar mensagens para ela.
+O primeiro comando retorna um `MessageId`. O segundo retorna, no máximo, uma mensagem disponível com `Body` e `ReceiptHandle`. Outro processo pode recebê-la primeiro, então a resposta pode vir vazia mesmo que o envio tenha funcionado. Repita o teste em uma fila sem outro consumidor para acompanhar uma única entrega. A espera de dez segundos se aplica à solicitação de recebimento. O prazo de visibilidade de sessenta segundos se aplica à mensagem recebida. Configure o limite de tempo da resposta HTTP do cliente acima da espera de recebimento.
 
-## Armadilhas comuns
+Após gravar a fatura, confirme a entrega com o `ReceiptHandle` copiado da resposta de recebimento. Se a mensagem for entregue novamente, use o novo identificador gerado para a entrega mais recente. O comando não produz saída em caso de sucesso. Um identificador antigo pode retornar sucesso sem excluir a mensagem.
 
-- **Tempo de visibilidade menor que o tempo de processamento.** A mensagem reaparece e é processada duas vezes. Torne os manipuladores idempotentes de qualquer forma.
-- **Usar SQS padrão quando a ordem importa.** Use FIFO com um ID de grupo de mensagens e aceite a taxa de transferência menor.
-- **Não ter fila de mensagens mortas.** Uma única mensagem problemática entra em loop para sempre e esconde problemas reais.
-- **Usar short polling em todo lugar.** Ele devolve respostas vazias e custa mais. Use long polling.
-- **Chamar serviços a jusante de forma síncrona "só desta vez".** Uma única chamada síncrona traz o acoplamento de volta.
-- **Esquecer a política de fila para o SNS.** A assinatura existe, mas a entrega falha silenciosamente.
+```bash
+receipt_handle='<ReceiptHandle from the most recent receive response>'
+aws sqs delete-message --queue-url "$queue_url" --receipt-handle "$receipt_handle"
+```
 
-## Foco do exame
+## Prepare o sistema para novas entregas e investigue pela fila
 
-- Identifique o serviço de desacoplamento pelo requisito: buffer (SQS), fan-out (SNS), roteamento de eventos (EventBridge).
-- Escolha filas padrão ou FIFO, e configure corretamente o tempo de visibilidade, a DLQ e o long polling.
-- Combine SNS e SQS para fan-out com novas tentativas independentes.
-- Escale os consumidores pela profundidade da fila, e não só pela CPU.
-- Explique os benefícios de um projeto orientado a eventos e a necessidade de idempotência.
+Suponha que o processo leia o pedido às 10:00:00 e grave a fatura às 10:00:16. Ele falha antes de solicitar a exclusão. Por volta de 10:01:00, depois que o prazo de visibilidade vence, outro processo pode receber a mesma tarefa. Esse processo usa o ID do pedido para localizar a fatura já gravada e confirmar a sua própria entrega. Uma chave exclusiva no banco impede que a disputa entre dois processos crie duas linhas de fatura. Outros efeitos, como o envio da fatura por e-mail, também precisam tolerar repetições.
 
-## Resumo
+Filas FIFO preservam a ordem dentro de cada grupo de mensagens. Todas as mudanças de um pedido, por exemplo, podem compartilhar um ID de grupo, enquanto outros pedidos usam IDs diferentes. Uma fila FIFO deduplica envios repetidos dentro de uma janela de cinco minutos. Isso resolve as novas tentativas de envio nesse intervalo. Um consumidor que perde o identificador de recebimento ou falha depois de gravar os dados pode receber a mensagem novamente. O faturamento ainda precisa lidar com novas entregas.
 
-- O baixo acoplamento permite que os componentes falhem, escalem e sejam implantados de forma independente.
-- O SQS armazena trabalho em buffer (pull). O SNS faz fan-out de mensagens (push). O EventBridge roteia eventos pelo conteúdo.
-- Filas padrão são pelo menos uma vez e sem ordem. Filas FIFO são ordenadas e deduplicadas.
-- Filas de mensagens mortas e alarmes tornam as falhas visíveis.
-- A profundidade da fila orienta o escalonamento dos consumidores.
-- Sistemas orientados a eventos precisam de manipuladores idempotentes e de bom rastreamento.
+Configure uma fila de mensagens mortas quando a equipe precisar examinar tarefas recebidas várias vezes sem conclusão. Por exemplo, configure `maxReceiveCount` como cinco e investigue uma mensagem com identificador de cliente inválido antes de reenviá-la. Crie primeiro a fila de mensagens mortas. Escolha um limite de recebimentos que dê tempo para a recuperação de falhas transitórias. Para filas padrão, use um prazo de retenção maior na fila de mensagens mortas, pois o tempo de retenção usa a data de entrada original.
+
+Em um incidente, compare a idade da tarefa mais antiga com o prazo de faturamento e examine o tempo de processamento e os erros do consumidor. Se o volume de tarefas pendentes crescer durante uma promoção, pode ser necessário aumentar o número de processos. Uma única tarefa inválida pode exigir uma correção de dados. O long polling reduz solicitações de recebimento que retornam vazias, mas esperar mais não resolve a expiração do prazo de um processo que ainda não gravou a fatura.
+
+:::predict A fatura já existe, mas o processo falhou antes de `delete-message`. O que acontece depois que o prazo de visibilidade vence?
+A tarefa volta a ficar disponível para recebimento. O próximo processo consulta o ID estável do pedido, reconhece a fatura já gravada e exclui a mensagem usando o identificador da sua própria entrega.
+:::
+
+:::exam-lens Identifique o ponto de integração que precisa mudar
+Use uma fila para guardar trabalho, um tópico para entregar cópias a assinantes independentes e um barramento de eventos para escolher destinos com base em regras sobre o evento. Se uma opção disser que uma configuração de visibilidade elimina todos os efeitos duplicados, procure a estratégia de idempotência do consumidor. Se o requisito for manter a ordem, identifique quais mensagens devem ficar juntas antes de escolher o grupo.
+:::

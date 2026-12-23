@@ -772,7 +772,7 @@
         return;
       }
       if (rawCmd === "help") {
-        appendLine("Available real commands in this RHEL 10 lab: ls, cd, pwd, cat, head, tail, grep (-i -n -c -v -E), wc (-l), sort, uniq, echo, systemctl, journalctl, pipes (|), and redirections (>, >>, 2>, 2>&1, &>).", "is-sys");
+        appendLine(spec.helpText || "Use Hint to see the supported command for the current task. Use Up and Down for command history and clear to clear the console.", "is-sys");
         return;
       }
 
@@ -1559,6 +1559,7 @@
     stage.appendChild(reqList);
 
     var matchVal = function (pat, val) { return pat === "*" || pat === val; };
+    var firstMatch = spec.evaluation === "first-match";
 
     var evaluateAll = function () {
       reqList.textContent = "";
@@ -1566,7 +1567,6 @@
       (spec.requests || []).forEach(function (req) {
         var decision = "DENY (implicit)";
         var matchedRule = "none";
-        var allowHit = null;
         for (var i = 0; i < rules.length; i++) {
           var r = rules[i];
           if (!r.enabled) continue;
@@ -1574,13 +1574,15 @@
             if (r.effect === "DENY") {
               decision = "DENY (explicit)";
               matchedRule = r.id;
-              allowHit = null;
               break;
             }
-            if (!allowHit) allowHit = r;
+            if (decision !== "ALLOW") {
+              decision = "ALLOW";
+              matchedRule = r.id;
+            }
+            if (firstMatch) break;
           }
         }
-        if (allowHit) { decision = "ALLOW"; matchedRule = allowHit.id; }
         var eff = decision.indexOf("ALLOW") === 0 ? "ALLOW" : "DENY";
         var ok = !req.expect || eff === req.expect;
         if (!ok) allMatch = false;

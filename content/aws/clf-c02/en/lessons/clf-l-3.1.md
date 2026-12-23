@@ -28,6 +28,18 @@ sources:
     title: "What is AWS Site-to-Site VPN? (AWS documentation)"
     checked: 2026-11-24
     expect: ["Site-to-Site VPN"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html
+    title: "AWS::EC2::Subnet resource reference and IPv4 subnet sample"
+    checked: 2026-12-23
+    expect: ["subnet with an ipv4 cidr", "vpcid", "availabilityzone"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html
+    title: "AWS::EC2::VPC resource reference"
+    checked: 2026-12-23
+    expect: ["aws::ec2::vpc", "cidrblock"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html
+    title: "AWS CLI command reference: cloudformation deploy"
+    checked: 2026-12-23
+    expect: ["change set", "--no-execute-changeset"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -40,7 +52,7 @@ A logistics firm built its first AWS environment by hand in the console; six mon
 
 ## Ways to interact with AWS APIs
 
-Every AWS management tool sends authenticated calls to the exact same **AWS APIs** under the exact same IAM permissions:
+The console, CLI and SDKs send authenticated requests to AWS APIs. Authorization depends on the active principal and the API action. A console workflow can call several APIs on the operator’s behalf. CloudFormation can also use a configured service role when it operates on stack resources.
 
 | Access tool | Interface | Best-fit use |
 |---|---|---|
@@ -53,7 +65,9 @@ Favor the console for **one-time operations**, and use CLI scripts, **AWS System
 
 ## Interactive lab: complete a declarative CloudFormation YAML template
 
-Complete `network.yaml` below so **AWS CloudFormation** creates the `inventory` VPC (`10.20.0.0/16`) and a subnet `AppSubnetA` (`10.20.1.0/24`) in `eu-west-1a` referencing the VPC via `!Ref Vpc`.
+This exercise adapts the official [CloudFormation IPv4 subnet example](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html#aws-resource-ec2-subnet--examples). The vendor sample shows a subnet referencing a VPC defined elsewhere in the template. Here the network team controls both resources in one file and uses a different address range and Availability Zone.
+
+Complete `network.yaml` by linking `AppSubnetA` to the `Vpc` logical ID and choosing `10.20.1.0/24` within the VPC's `10.20.0.0/16` range. Keep the subnet properties indented beneath `AppSubnetA`. Selecting `eu-west-1a` places this subnet in one Availability Zone in `eu-west-1`. This page checks the example's values locally. The exercise requires no AWS account and sends no deployment requests.
 
 ```oca-lab
 {
@@ -95,11 +109,18 @@ Complete `network.yaml` below so **AWS CloudFormation** creates the `inventory` 
 }
 ```
 
-Deploy identical environments cleanly from the CLI:
+## Review a change set before applying it
+
+In an authorized AWS test account, adapt the [AWS CLI deploy example](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html) to preview the inventory stack. The `--no-execute-changeset` option creates a change set and stops before applying the resources. The reported change set can be examined on the stack's Change sets tab. Check the account, Region and stack name first. A change set on an existing stack might include replacements or deletions as well as additions.
 
 ```bash
-aws cloudformation deploy --template-file network.yaml --stack-name inventory-test
+aws cloudformation deploy --template-file network.yaml \
+  --stack-name inventory-test --region eu-west-1 --no-execute-changeset
 ```
+
+The stack groups related resources. `Vpc` and `AppSubnetA` are logical IDs within the template. `!Ref Vpc` resolves to the actual VPC ID in the target account. You can reuse the template for another account without copying a physical VPC ID from the first deployment. CloudFormation uses the reference to determine that the VPC must exist before creating the subnet. That dependency saves the operator from having to coordinate the creation order by hand.
+
+Check the change set for the intended VPC and subnet. If the preview identifies a replacement of an existing subnet, inspect what uses that subnet and arrange a migration window before applying it. Even when a change set looks correct, deployment can fail because of quotas or permissions. Follow the stack events to identify the resource that failed and the service response. Keep manual emergency changes recorded and reconcile the template afterward so the next deployment matches the intended state.
 
 ## Deployment models and hybrid connectivity options
 
@@ -110,11 +131,13 @@ Keep **deployment models** (**Cloud**, **Hybrid**, **On-premises / Private Cloud
 
 | Hybrid connectivity option | Path & encryption | Deployment speed | Best-fit scenario |
 |---|---|---|---|
-| **AWS Site-to-Site VPN** | Encrypted **IPsec** tunnel over the public internet | Fast (minutes to hours) | Quick site connection, lower cost, or **backup path** for Direct Connect |
-| **AWS Direct Connect** | **Dedicated private** physical network circuit (off the public internet; add IPsec/MACsec if encryption needed) | Weeks/months (physical circuit provisioning) | Steady, predictable bandwidth and latency for heavy warehouse/datacenter traffic |
+| **AWS Site-to-Site VPN** | Encrypted **IPsec** tunnel over the public internet (common setup) | Depends on readiness of the customer gateway | Quick site connection, lower cost, or **backup path** for Direct Connect |
+| **AWS Direct Connect** | Dedicated connectivity to an AWS Direct Connect location, with separate encryption options | Depends on circuit provisioning | Steady, predictable bandwidth and latency for heavy warehouse/datacenter traffic |
 | **AWS Client VPN** | Managed VPN for individual laptops | Fast | Remote employees connecting securely to private VPC resources |
 
-The logistics team deploys **Site-to-Site VPN** immediately to stabilize warehouses within days, orders **Direct Connect** for long-term consistent latency, and retains the VPN as a redundant backup link.
+The logistics team can test a **Site-to-Site VPN** first if the existing warehouse gateway supports it. A VPN still needs an underlying network path. If the warehouse's only ISP link goes down, the VPN using that link also goes down. To improve resilience, the network team needs to review the last mile and the equipment as well as the AWS side of the connection. For individual staff working remotely, the requirement is different. **AWS Client VPN** can connect users rather than joining a whole warehouse network.
+
+Before ordering **Direct Connect**, identify the handoff location, eligible circuit, account and networks that must be reachable. Examine the existing VPN as a backup path. Once both routes are in service, test failover under a scheduled change window and confirm that the inventory clients can still reach their application. Verify the return route as well as the path from the warehouse. Connectivity that passes a router test might still leave the application unusable if return traffic follows a different path or a firewall blocks the application port.
 
 :::predict Predict before checking: a warehouse needs private connectivity to AWS **within 48 hours**, and also needs guaranteed non-internet bandwidth six months from now. Which connectivity path should go live this week, and which should be ordered for six months out?
 Deploy **AWS Site-to-Site VPN** this week (encrypted IPsec over the internet sets up quickly), and order **AWS Direct Connect** for six months out (requires provisioning a dedicated private physical circuit), keeping the VPN as a backup path.
@@ -123,7 +146,7 @@ Deploy **AWS Site-to-Site VPN** this week (encrypted IPsec over the internet set
 :::warning Common deployment and connectivity traps
 - **Thinking AWS Direct Connect encrypts traffic by default**: Direct Connect is a dedicated private circuit off the public internet, not automatically encrypted; layer VPN or MACsec over it when encryption is required.
 - **Mixing deployment models with service models**: Cloud/Hybrid/On-premises are **deployment models**; IaaS/PaaS/SaaS are **service models**.
-- **Forgetting that deleting a CloudFormation stack removes its resources**: ideal for tearing down temporary test environments cleanly, dangerous if done casually on production.
+- **Overlooking resource retention when deleting a stack**. Check any `DeletionPolicy` and service-specific constraints before treating deletion as a cleanup plan.
 :::
 
 :::exam-lens CLF-C02 Domain 3 (clf-3.1) checkpoints
