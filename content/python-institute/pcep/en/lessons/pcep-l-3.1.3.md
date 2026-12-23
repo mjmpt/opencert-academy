@@ -26,82 +26,88 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Bug Report: Updating Rack A Overwrote Racks B and C Simultaneously
+A capacity planner stores CPU utilization for 3 racks x 4 servers in a 2D list. A colleague initialized an empty grid with `grid = [[0] * 4] * 3`, set `grid[0][0] = 5`, and watched every single rack's first server jump to `5` at once. Mastering multi-index access (`grid[row][col]`), row vs column traversal, shallow copies, and safe grid initialization eliminates Python's most notorious nested-list trap.
+:::
 
-A capacity planner tracks CPU load for three racks, each with four servers, in a grid. Row 0 is rack A, row 1 is rack B and row 2 is rack C. She needs to read one server, update another, and compute the average load per rack. A colleague built the grid with `[[0] * 4] * 3`, and when he set one value in rack A, the same value appeared in racks B and C. Both the grid operations and the trap come from one idea: a list can hold other lists.
+## Indexing 2D tables and 3D cubes from outside in
 
-## What you need to know
-
-### Lists of lists
-
-A list can contain lists as elements. A list whose elements are lists of equal length works as a **two-dimensional** structure, like a table or a matrix:
+A multidimensional list is simply a list whose elements are other lists (rows can even vary in length, called a **jagged list**):
 
 ```python
-grid = [
+load = [
     [10, 20, 30, 40],
     [50, 60, 70, 80],
     [90, 15, 25, 35],
 ]
 ```
 
-`grid` has three **rows**, each with four **columns**. The outer list holds the rows. `len(grid)` is `3` and `len(grid[0])` is `4`. The rows do not have to be the same length. A list of lists with different lengths is called a **jagged** list, and it works, but loops must not assume a fixed width.
+Always read indexes **from outermost to innermost** (`grid[row][column]` for 2D; `cube[block][row][column]` for 3D):
 
-### Reading and writing with two indexes
+| Expression on `load` | Value | Meaning |
+|---|---|---|
+| `len(load)` | `3` | Number of rows |
+| `len(load[0])` | `4` | Number of columns in row 0 |
+| `load[1]` | `[50, 60, 70, 80]` | Entire second row (a `list`) |
+| `load[1][2]` | `70` | Row 1, column 2 |
+| `load[-1][-1]` | `35` | Last row, last column |
+| `load[0][1:3]` | `[20, 30]` | Slice inside row 0 |
 
-To reach one cell, give the **row index first**, then the **column index**: `grid[row][column]`. Python first evaluates `grid[row]`, which is a list, and then indexes it again.
+For a 3D list `cube = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]`, `cube[1][0][1]` selects block 1 (`[[5, 6], [7, 8]]`), then row 0 (`[5, 6]`), then index 1 -> **`6`**.
 
-- `grid[0]` is the whole first row: `[10, 20, 30, 40]`.
-- `grid[1][2]` is `70`, row 1 and column 2.
-- `grid[-1][-1]` is `35`, the last cell.
-- `grid[2][1] = 99` replaces a single value.
+## Why `[[0] * 4] * 3` creates linked rows (and the safe alternative)
 
-An out-of-range row or column raises `IndexError`. Slices work on each level as well: `grid[0][1:3]` is `[20, 30]`, and `grid[1:]` is the last two rows.
-
-### Three dimensions and more
-
-Nest one more level and you get a three-dimensional structure, for example several data centers, each with racks, each with servers. The reading rule stays the same: one index per level, from the outside in. In `cube[1][0][2]`, `1` picks the second block, `0` its first row and `2` the third value in that row.
-
-```python
-cube = [
-    [[1, 2], [3, 4]],
-    [[5, 6], [7, 8]],
-]
-print(cube[1][0][1])
-```
-
-This prints `6`. The first index chooses the second block `[[5, 6], [7, 8]]`, the second index its first row `[5, 6]`, and the third index the second value.
-
-### Looping over a table
-
-Nested loops visit every cell: the outer loop goes through rows and the inner loop through the values of one row.
+Multiplying a list of **immutable numbers** (`[0] * 4`) is safe because integers cannot be mutated in place. Multiplying a list of **mutable lists** (`[[0] * 4] * 3`) repeats **three references to the exact same inner list object**:
 
 ```python
-for row in grid:
-    for value in row:
-        ...
-```
+bad = [[0] * 4] * 3
+bad[0][0] = 5
+print(bad)    # [[5, 0, 0, 0], [5, 0, 0, 0], [5, 0, 0, 0]]
 
-To use positions, loop over `range(len(grid))` and `range(len(grid[0]))`. Per-row results, such as the sum or the average of each row, are computed inside the outer loop after the inner loop, with an accumulator that is reset for each row.
-
-### Copies of nested lists
-
-A slice such as `grid[:]` copies only the outer list. The rows are the same list objects in both, so a change to a cell through one name shows in the other. To copy each row, make a slice of every row: `[row[:] for row in grid]`.
-
-### Building a grid correctly
-
-`[[0] * 4] * 3` repeats the **same inner list** three times. All three rows are one object, so setting `grid[0][0] = 5` changes every row. The safe way is to create a new inner list for each row:
-
-```python
-grid = []
+# Safe: build a brand-new inner list per row
+good = []
 for _ in range(3):
-    grid.append([0] * 4)
+    good.append([0] * 4)
+# Or list comprehension: good = [[0] * 4 for _ in range(3)]
+good[0][0] = 5
+print(good)   # [[5, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
 ```
 
-Here `[0] * 4` runs three times and creates three separate lists. Multiplying a list of immutable numbers is safe for the inner list, but never repeat a list that contains a list.
+The exact same reference rule applies to shallow copying: `b = a[:]` copies only the outer list, so `b[0][0] = 99` still modifies `a[0][0]`. Copy every inner row explicitly with `[row[:] for row in a]` (or `copy.deepcopy(a)`).
 
-## How it works in practice
+## Interactive Python 3 workbench: read cells and sum a column in `rack_grid.py`
 
-The rack grid:
+Update `rack_grid.py` below so it sums **column 0** across all three racks (`10 + 50 + 90 = 150`) and prints `150`:
+
+```oca-lab
+{
+  "id": "pcep-l-3-1-3-grid-code",
+  "type": "code",
+  "lang": "python",
+  "file": "rack_grid.py",
+  "title": "Sum Column 0 Across a 2D Rack Load Grid",
+  "prompt": "Fix the loop in rack_grid.py so col_total adds the first server (index 0) of every rack in load and prints 150.",
+  "trademark": "Browser-based Python 3 practice workbench. Python is a registered trademark of the Python Software Foundation. OpenCert Academy is not affiliated with the Python Software Foundation or Python Institute.",
+  "starter": "load = [[10, 20, 30, 40], [50, 60, 70, 80], [90, 15, 25, 35]]\ncol_total = 0\nfor row in load:\n    col_total += row[1]\nprint(col_total)",
+  "hint": "Column 0 is index 0: change row[1] to row[0] so it sums 10 + 50 + 90 = 150.",
+  "diagnostics": [
+    { "match": "row\\[1\\]", "why": "row[1] reads the second column (20 + 60 + 15 = 95). Column 0 is row[0]." }
+  ],
+  "tests": [
+    {
+      "name": "Sums column 0 (row[0]) and prints 150",
+      "mustMatch": "row\\[0\\]",
+      "expectOutput": "150",
+      "okMsg": "Exact column 0 total: 10 + 50 + 90 = 150.",
+      "failMsg": "Read index 0 from each row so output prints exactly 150."
+    }
+  ]
+}
+```
+
+## Computing per-row averages without leaking totals
+
+When summarizing each row inside a nested loop, remember to **reset the accumulator inside the outer loop** before entering the inner loop:
 
 ```python
 load = [
@@ -110,96 +116,51 @@ load = [
     [90, 15, 25, 35],
 ]
 
-print(load[1][2])
-load[2][1] = 99
-print(load[2])
-
-for number, rack in enumerate(load):
-    total = 0
+for idx, rack in enumerate(load):
+    total = 0                  # reset fresh for every rack
     for value in rack:
         total += value
-    print("Rack", number, "average", total / len(rack))
+    print("Rack", idx, "average", total / len(rack))
 ```
 
-The first `print` shows `70`. After the assignment, the second shows `[90, 99, 25, 35]`. The loop resets `total` at the start of each rack. The averages are `25.0`, `65.0` and `62.25`, so the three output lines are:
+Output: `Rack 0 average 25.0`, `Rack 1 average 65.0`, `Rack 2 average 62.25`.
 
-```
-Rack 0 average 25.0
-Rack 1 average 65.0
-Rack 2 average 62.25
-```
+### Tracing nested list comprehensions and flattening a matrix
 
-Now the trap from the scenario:
+Two-dimensional structures frequently appear in PCEP questions paired with nested comprehensions. Remember that the **outer comprehension** runs once per row while the **inner comprehension** builds each row independently:
 
 ```python
-bad = [[0] * 4] * 3
-bad[0][0] = 5
-print(bad)
+# Build a 3x4 zero matrix safely (3 independent inner lists)
+matrix = [[0 for col in range(4)] for row in range(3)]
+matrix[1][2] = 7
 
-good = [[0] * 4 for _ in range(3)]
-good[0][0] = 5
-print(good)
+# Flatten a 2D list into a 1D list (clauses read in the exact order of nested for loops)
+flat = [cell for row in matrix for cell in row if cell > 0]
+print(flat)   # [7]
 ```
 
-The first print shows `[[5, 0, 0, 0], [5, 0, 0, 0], [5, 0, 0, 0]]`, because there is only one row object with three names. The second shows `[[5, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]`, because the comprehension builds three rows.
+Reading nested loops inside a comprehension left-to-right (`for row in matrix` first, then `for cell in row`) guarantees you never invert row and column order during an exam trace.
 
-Summing a column needs the row loop with a fixed column index:
-
-```python
-column_total = 0
-for row in load:
-    column_total += row[0]
-print(column_total)
-```
-
-This adds 10, 50 and 90 and prints `150`.
-
-The shallow copy effect:
-
+:::predict Predict before running: what does this snippet print?
 ```python
 a = [[1, 2], [3, 4]]
 b = a[:]
-b[0][0] = 99
-print(a)
+b[0][1] = 88
+print(a[0][1], b[0][1])
 ```
+It prints **`88 88`**. `a[:]` creates a **shallow copy** of only the outer list; `a[0]` and `b[0]` still point to the exact same inner list object `[1, 2]`, so mutating `b[0][1]` mutates `a[0][1]` too.
+:::
 
-This prints `[[99, 2], [3, 4]]`, because `b[0]` and `a[0]` are the same inner list.
+:::warning Common multidimensional list pitfalls
+- **Reversing row and column indexes**: `grid[1][2]` is row `1`, column `2`, never column `1`, row `2`.
+- **Creating a 2D list via `[[0] * cols] * rows`**: all rows share one inner list object; always use `[[0] * cols for _ in range(rows)]` or an explicit loop.
+- **Expecting `grid[:]` to clone inner rows**: slice copies are shallow; clone inner rows via `[row[:] for row in grid]`.
+- **Forgetting to reset `total = 0` inside the outer row loop**: row 0's sum leaks into row 1 and row 2.
+- **Assuming every row has `len(grid[0])` columns**: jagged lists raise `IndexError` if a shorter row is indexed past its length.
+:::
 
-### Index reading guide
-
-For `load` above:
-
-| Expression | Result | Reads as |
-|---|---|---|
-| `len(load)` | `3` | Number of rows |
-| `len(load[0])` | `4` | Number of columns in row 0 |
-| `load[0]` | `[10, 20, 30, 40]` | Whole row |
-| `load[1][0]` | `50` | Row 1, column 0 |
-| `load[-1][-1]` | `35` | Last row, last column |
-| `load[0][1:3]` | `[20, 30]` | Part of a row |
-
-## Common pitfalls
-
-- **Swapping row and column.** The first index is the row (the outer list), the second is the column.
-- **Building a grid with `[[0] * n] * m`.** All rows are one object. Use a loop or a comprehension that creates a new row each time.
-- **Treating `grid[:]` as a deep copy.** The rows are still shared. Copy each row.
-- **Assuming all rows have the same length.** In a jagged list, `len(grid[0])` may not fit the other rows.
-- **Forgetting to reset a running total per row.** The total of one row leaks into the next.
-- **Using one index for a cell.** `grid[1]` is a whole row, not a value.
-
-## Exam focus
-
-- Read and write cells of two-dimensional and three-dimensional lists with multiple indexes.
-- Trace nested loops over a table and give the output.
-- Compute row totals and column totals.
-- Recognize why `[[0] * n] * m` gives rows that are linked, and how to avoid it.
-- Say what a shallow copy of a nested list shares.
-
-## Summary
-
-- A multidimensional list is a list that contains lists, one index per level, outermost first.
-- `grid[row][column]` reads or changes a single cell.
-- Nested loops visit every cell, and per-row work belongs in the outer loop.
-- Rows may have different lengths, so do not assume a fixed width.
-- Repeating a list of lists with `*` repeats the same inner list, not copies.
-- A slice copy of the outer list still shares the rows.
+:::exam-lens PCEP objective 3.1.3 multidimensional list checklist
+- Read, slice, and update 2D and 3D lists cleanly from outermost index inward (`grid[r][c]`, `cube[b][r][c]`).
+- Traverse rows and columns with nested loops to compute row totals, column totals, and averages.
+- Diagnose the `[[0] * n] * m` shared-row aliasing bug and shallow-copy (`grid[:]`) inner-list sharing.
+:::
