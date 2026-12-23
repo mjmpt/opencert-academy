@@ -38,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Lambda deployment fails due to mismatched handler and timeout
 A developer deploys a new image-resize function. It works with a 3 MB test picture, then times out on a 40 MB photo, reads the wrong database in staging because the connection string is hard-coded, and fails with "access denied" when it writes the result to S3. In a code review you walk through each setting that a Lambda function has, and which of them solves each symptom.
+:::
 
-## What you need to know
+## Configure handler, runtime, memory, timeout, and environment variables
 
 ### The pieces of a function
 
@@ -83,7 +83,47 @@ A **trigger** is what invokes the function: API Gateway, S3, SQS, EventBridge, a
 
 **A layer built for the wrong runtime or architecture.** A native library compiled for x86_64 fails on arm64.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-1-2-lambda-sam-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "template.yaml",
+  "title": "Configure an AWS Lambda function in AWS SAM",
+  "prompt": "Update template.yaml so OrderFunction sets Handler: app.lambda_handler, MemorySize: 512, and Timeout: 30.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nTransform: AWS::Serverless-2016-10-31\nResources:\n  OrderFunction:\n    Type: AWS::Serverless::Function\n    Properties:\n      CodeUri: src/\n      Runtime: python3.12\n      Handler: TODO\n      MemorySize: TODO\n      Timeout: TODO\n",
+  "hint": "Replace the three TODO placeholders with: Handler: app.lambda_handler, MemorySize: 512, Timeout: 30",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "Replace every TODO placeholder with the required SAM property value."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Sets Handler to app.lambda_handler",
+      "mustMatch": "^ {6}Handler: +(?:app\\.lambda_handler|\"app\\.lambda_handler\"|\\x27app\\.lambda_handler\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "Handler matches the Python module and entry function.",
+      "failMsg": "Set Handler: app.lambda_handler."
+    },
+    {
+      "name": "Allocates 512 MB memory",
+      "mustMatch": "^ {6}MemorySize: +512(?: +#.*)? *\\r?$",
+      "okMsg": "MemorySize set to 512 MB for balanced CPU and cost.",
+      "failMsg": "Set MemorySize: 512."
+    },
+    {
+      "name": "Sets Timeout to 30 seconds",
+      "mustMatch": "^ {6}Timeout: +30(?: +#.*)? *\\r?$",
+      "okMsg": "Timeout configured to 30 seconds.",
+      "failMsg": "Set Timeout: 30."
+    }
+  ]
+}
+```
+
+## Initialize reusable SDK clients outside the handler function
 
 Fix the three symptoms from the scenario.
 
@@ -155,27 +195,31 @@ The `context` object exposes the function name, version, request id and `get_rem
 | Zip package | 50 MB zipped, 250 MB unzipped | Use an image or S3 above that |
 | Container image | Up to 10 GB | Pushed to ECR |
 
-## Common pitfalls
+:::predict In AWS Lambda, what resource also scales proportionally when you increase configured memory?
+Allocated CPU power scales proportionally with configured memory, which can shorten execution duration for compute-heavy functions.
+:::
 
+:::warning Avoid storing durable state in the temporary /tmp filesystem
 - **Confusing the execution role and the resource policy.** "Access denied" calling S3 from the function is an execution role problem. "Access denied" when S3 or API Gateway invokes the function is a resource policy problem.
 - **Putting secrets in plain environment variables.** They are readable by anyone with configuration access. Use a secret store.
 - **Setting only the timeout.** A CPU-bound function stays slow at low memory. Raise memory to speed it up, and cost may even drop because it runs shorter.
 - **Pointing triggers at `$LATEST`.** It changes under you. Use a published version or an alias.
 - **Creating SDK clients inside the handler.** You pay the setup on every call. Create them in global scope.
 - **Treating `/tmp` as storage.** It disappears with the environment. Use S3, EFS or DynamoDB for durable data.
+:::
 
-## Exam focus
-
+:::exam-lens Connect memory sizing to CPU allocation and runtime limits
 - Choose which setting fixes a symptom: memory for CPU-bound slowness, timeout for long jobs, handler for import errors, execution role for outbound permission.
 - Use environment variables for configuration and know their size limit and KMS option, and use a secret store for credentials.
 - Use versions and aliases (with weighted routing) for releases and rollback.
 - Package choices: zip, layers, container image, and the limits that decide between them.
 - Understand that each Lambda setting's limits come from the quotas page, and that CPU scales with memory.
 
-## Summary
+Key takeaways:
 
 - A function is code plus runtime, handler, architecture, memory, timeout, role, storage and environment variables.
 - Memory drives CPU. Timeout is bounded. Environment variables total 4 KB and can use a customer managed KMS key.
 - Layers share dependencies, up to five per function, mounted at `/opt`.
 - Versions are immutable. Aliases point to versions and can split traffic by weight.
 - The execution role defines what the function can do, the resource-based policy defines who can invoke it.
+:::

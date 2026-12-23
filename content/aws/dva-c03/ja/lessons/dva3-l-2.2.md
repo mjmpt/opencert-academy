@@ -1,16 +1,93 @@
 ---
 id: dva3-l-2.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: ja
-title: "AWS KMS: キー、エンベロープ暗号化、キーポリシー"
-summary: "KMS キーの種類、キーポリシーとグラント、Encrypt と GenerateDataKey の呼び出し、エンベロープ暗号化、暗号化コンテキスト、ローテーションを説明します。"
+title: 'AWS KMS: キー、エンベロープ暗号化、キーポリシー'
+summary: KMS キーの種類、キーポリシーとグラント、Encrypt と GenerateDataKey の呼び出し、エンベロープ暗号化、暗号化コンテキスト、ローテーションを説明します。
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS Key Management Service concepts
+  checked: 2026-12-13
+  expect:
+  - kms key
+  - data key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: Cryptographic details of AWS KMS
+  checked: 2026-12-13
+  expect:
+  - envelope encryption
+- url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+  title: Encrypt (AWS KMS API reference)
+  checked: 2026-12-13
+  expect:
+  - 4,096 bytes
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: 2026-12-13
+  expect:
+  - key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+  title: Encryption context (AWS KMS)
+  checked: 2026-12-13
+  expect:
+  - encryption context
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotating AWS KMS keys
+  checked: 2026-12-13
+  expect:
+  - rotation period
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-13
+  expect:
+  - creating, storing, and renewing
+  - regional resources
+- url: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html
+  title: What is AWS Private CA?
+  checked: 2026-12-13
+  expect:
+  - private certificate authority
+  - private CAs
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  title: Amazon EC2 key pairs and Amazon EC2 instances
+  checked: 2026-12-13
+  expect:
+  - private key
+  - no way to recover a private key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/infrastructure-security.html
+  title: Infrastructure security in AWS Key Management Service
+  checked: 2026-12-13
+  expect:
+  - requires TLS 1.2
+  - recommends TLS 1.3
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html
+  title: Protecting data by using client-side encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - encrypting your data locally
+  - Amazon S3 receives your objects already encrypted
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+  title: Protecting data with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - Server-side encryption
+  - encrypts your objects before saving them
 ---
 
-## シナリオ
-
+:::brief キーポリシーからアプリロールが漏れて復号に失敗した
 ヘルステック系のアプリケーションが、患者の文書を S3 に、少量のトークンを DynamoDB に保存しています。監査人は 3 つの質問をしています。このデータを誰が復号できるのか。各復号が認可されたサービスによって行われたことを証明できるのか。キーがローテーションされたとき何が起きるのか。ある開発者は、KMS の `Encrypt` API を直接呼び出して 2 MB のファイルを暗号化しようとしましたが、エラーになりました。このレッスンでは、KMS キーの仕組み、大きなデータにエンベロープ暗号化が必要な理由、そしてキーポリシーがアクセスをどう決定するかを学びます。
+:::
 
-## 押さえておくべきこと
+## AWS KMS キー、エンベロープ暗号化、キーポリシーを使う
 
 ### KMS キー
 
@@ -86,7 +163,69 @@ ssh-keygen -t ed25519 -f ./dev-test-key
 
 保存時の暗号化だけでは、暗号化されていない接続で送信されるリクエストを保護できません。AWS KMS は TLS 1.2 を必須とし、TLS 1.3 を推奨します。S3 では TLS を使って接続を保護する HTTPS でデータを送信します。バケットポリシーは `aws:SecureTransport` 条件が false のリクエストを拒否できます。アップロードとダウンロードの両方に HTTPS/TLS を使用し、SSE-KMS やクライアント側暗号化とは別の制御として扱います。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "AWS KMS キーアクセスとエンベロープ暗号化チェック",
+  "prompt": "app_role がデータキー生成と復号だけでき、キー削除のスケジュールは拒否されるよう設定してください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role が kms:GenerateDataKey を呼ぶ",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "データキー生成によりローカルのエンベロープ暗号化が可能になります。"
+    },
+    {
+      "label": "app_role が kms:Decrypt を呼ぶ",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "暗号化済みデータキーを開くため allow-app-decrypt を有効にしてください。"
+    },
+    {
+      "label": "app_role が kms:ScheduleKeyDeletion を試みる",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "アプリロールに暗号化キーの削除予約を許可してはいけません。"
+    }
+  ]
+}
+```
+
+## データキー生成権限とマスターキー管理権限を分ける
 
 カスタマー管理キーとエイリアスを作成し、CLI v2 で使います。
 
@@ -140,27 +279,31 @@ plain = AESGCM(key).decrypt(blob["nonce"], blob["data"], None)
 
 監査人への回答は次のとおりです。誰が復号できるかは、キーポリシーと IAM を合わせて確認できます。各呼び出しは、プリンシパルと暗号化コンテキストとともに CloudTrail に記録されます。ローテーションが変えるのはキーマテリアルだけなので、何も再暗号化されません。
 
-## よくある落とし穴
+:::predict AWS KMS のエンベロープ暗号化で 50 MB のファイルをどう暗号化しますか。
+KMS がデータキーを生成し、アプリが平文データキーでローカル暗号化して暗号化済みデータキーを保存し、平文キーを破棄します。
+:::
 
+:::warning 4 KB 超のペイロードを KMS Encrypt へ直接渡さない
 - **4,096 バイトの上限をすべてのキーに当てはめること。** この上限は対称 KMS キーに適用されます。非対称キーとアルゴリズムの上限は個別に確認してください。大きなオブジェクトにはサービス側暗号化またはアプリケーションの暗号化ライブラリを選びます。`GenerateDataKey` によるエンベロープ暗号化も一つの方法です。
 - **平文のデータキーを保持すること。** 使ったら破棄してください。保存するのは暗号化されたキーだけです。
 - **IAM は許可しているが、キーポリシーが許可していないこと。** KMS はまずキーポリシーを評価します。プリンシパルまたはルートのステートメントを追加してください。
 - **まだデータを保護しているキーを削除すること。** データは回復できなくなります。まず無効化し、待ち、そのあとで削除してください。
 - **復号時に異なる暗号化コンテキストを使うこと。** 設計どおりに失敗します。同じコンテキストを保存するか、再構成してください。
 - **ローテーションがデータを再暗号化すると想定すること。** 再暗号化はしません。古いマテリアルは復号のために利用可能なままです。
+:::
 
-## 試験のポイント
-
+:::exam-lens KMS キーポリシーと IAM ポリシーを組み合わせて評価する
 - 制御と監査の必要性に応じて、AWS 所有キー、AWS 管理キー、カスタマー管理キーを選べるようにしてください。
 - エンベロープ暗号化を説明し、アプリケーション管理のデータキーに `GenerateDataKey` が適する場面を特定できるようにしてください。
 - IAM ポリシーとキーポリシーの間で起きる `AccessDeniedException` を診断できるようにしてください。
 - 暗号化コンテキストを使って暗号文を用途に結び付け、ローテーション、無効化、予定された削除を正しく使えるようにしてください。
 - `kms:ViaService` とグラントを使って、キーの使用を制限してください。
 
-## まとめ
+重要なポイント:
 
 - KMS はキーマテリアルをサービスの内部に保持します。カスタマー管理キーが最も高い制御を与えます。
 - 対称 KMS キーの `Encrypt` は最大 4,096 バイトを受け付けます。大きなオブジェクトには、サービス側暗号化やアプリケーション管理のエンベロープ暗号化など、適切な設計を選びます。
 - キーポリシーが主要なアクセス制御であり、IAM ベースのアクセスを使う場合はそれを許可しておく必要があります。
 - 暗号化コンテキストは、認証済みでログに記録されるメタデータを追加します。復号時に一致しなければなりません。
 - ローテーションはキー ID と古いマテリアルを保持します。削除には 7 日から 30 日の待機期間があります。
+:::

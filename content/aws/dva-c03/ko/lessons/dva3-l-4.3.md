@@ -1,16 +1,71 @@
 ---
 id: dva3-l-4.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
 lang: ko
-title: "애플리케이션 최적화: 캐싱, Lambda 메모리와 동시성, 메시징 패턴"
-summary: "애플리케이션을 더 빠르고 저렴하게 만듭니다. API Gateway와 CloudFront 캐싱, Lambda 메모리 튜닝과 프로비저닝된 동시성, DynamoDB와 ElastiCache 읽기 경로, SQS를 사용한 배치 처리와 비동기 처리를 다룹니다."
+title: '애플리케이션 최적화: 캐싱, Lambda 메모리와 동시성, 메시징 패턴'
+summary: 애플리케이션을 더 빠르고 저렴하게 만듭니다. API Gateway와 CloudFront 캐싱, Lambda 메모리 튜닝과 프로비저닝된 동시성, DynamoDB와 ElastiCache 읽기 경로, SQS를 사용한 배치 처리와 비동기 처리를 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+  title: Understand the cache key (CloudFront)
+  checked: 2026-12-13
+  expect:
+  - cache key
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+  title: Configure Lambda function memory
+  checked: 2026-12-13
+  expect:
+  - memory
+  - cpu
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency for a function
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html
+  title: Viewing Lambda function recommendations (Compute Optimizer)
+  checked: 2026-12-13
+  expect:
+  - lambda
+  - memory
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - partial batch
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to identify optimization opportunities
+  - Detect performance bottlenecks by using AWS services
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## 시나리오
-
+:::brief 트래픽 증가로 컴퓨팅 비용과 꼬리 지연이 상승했습니다
 제품 카탈로그 API는 피크 시간에 초당 2,000건의 요청을 처리합니다. 대부분의 요청은 같은 인기 제품 500개를 읽습니다. 월간 청구서를 보면 Lambda와 DynamoDB 읽기 비용이 트래픽보다 빠르게 늘고 있습니다. 배포할 때마다 p99 지연 시간이 900ms가 되며, 야간 가져오기 함수는 큰 파일에서 시간 초과됩니다. 엔지니어링 관리자의 티켓은 이렇습니다. "재작성 없이 카탈로그 비용을 3분의 1 줄이고, p99를 300ms 아래로 유지하십시오." 이 레슨에서는 개발자가 알아야 하는 최적화 도구와 그 효과를 측정하는 방법을 다룹니다.
+:::
 
-## 알아야 할 핵심 내용
+## 캐싱, Lambda 튜닝, 동시성, 메시징 패턴으로 최적화하기
 
 ### 먼저 측정하기
 
@@ -67,7 +122,7 @@ Lambda에서는 메모리와 아키텍처 설정에 따른 실행 시간과 청�
 
 AWS Quick은 Kiro에 모듈 리팩터링을 요청할 수 있습니다. 제안된 변경을 검토하고 동일한 부하를 실행한 뒤 수락하기 전에 기준선과 측정값을 비교합니다.
 
-## 실무 작동 방식
+## 각 변경 전후의 p95/p99 지연과 비용 측정하기
 
 팀은 먼저 측정하고, 한 번에 한 가지만 바꿉니다.
 
@@ -115,27 +170,31 @@ def handler(event, context):
 
 2주 후 결과는 p99 210ms였고, Lambda와 DynamoDB 읽기 비용은 38퍼센트 줄었습니다.
 
-## 흔한 실수
+:::predict Lambda 메모리를 높이면 호출당 총 청구 비용이 오히려 줄어들 수 있는 이유는 무엇입니까?
+메모리 증가로 CPU가 비례 증가해 실행 시간이 충분히 짧아지면 청구 GB-초가 감소할 수 있습니다.
+:::
 
+:::warning 기준선 없이 여러 변수를 동시에 변경하지 않기
 - **측정 없이 최적화.** 각 변경 전후로 지표, 트레이스, Compute Optimizer를 사용하십시오.
 - **메모리를 낮추면 비용이 줄어든다고 가정.** 메모리를 늘리면 더 빨리 끝나고 비용이 줄 수도 있습니다. 테스트하십시오.
 - **모든 헤더와 쿼리 문자열을 포함한 캐시 키.** 적중률이 거의 0으로 떨어집니다. 응답을 바꾸는 값만 포함하십시오.
 - **예약된 동시성과 프로비저닝된 동시성 혼동.** 예약된 동시성은 상한을 두고 용량을 보장합니다. 프로비저닝된 동시성은 환경을 미리 초기화해 콜드 스타트를 없앱니다.
 - **배치 전체 재시도.** 부분 배치 응답이 없으면 잘못된 메시지 하나 때문에 배치 전체가 다시 처리됩니다.
 - **최신 상태여야 하거나 사용자별인 데이터를 키에 사용자 정보 없이 캐시.** 한 사용자가 다른 사용자의 데이터를 볼 수 있습니다. 맞는 키 없이 개인화된 응답을 캐시하지 마십시오. 아예 캐시하지 않는 것이 나을 수도 있습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 병목을 캐싱, 배치화, 적정 크기 조정과 연결하기
 - 시나리오에 맞는 캐싱 계층(CloudFront, API Gateway 캐시, ElastiCache, DAX, 함수 내부)을 선택하고 TTL과 캐시 키를 설정합니다.
 - Lambda 메모리, 아키텍처, 초기화 코드를 튜닝해 실행 시간과 비용을 줄입니다.
 - 예약된 동시성, 프로비저닝된 동시성, SnapStart를 구별합니다.
 - SQS로 느린 작업을 비동기 처리로 옮기고, 배치와 부분 배치 응답을 사용합니다.
 - DynamoDB와 S3의 데이터 접근을 최적화합니다.
 
-## 요약
+핵심 요약:
 
 - 무엇인가를 바꾸기 전에 지표, 트레이스, Compute Optimizer로 측정하십시오.
 - 엣지, API, 메모리 저장소, 함수 내부 중 어디에서든 신중하게 설계한 캐시 키로 캐싱하십시오.
 - Lambda 메모리는 CPU를 정합니다. 가장 저렴한 설정이 가장 작은 설정인 경우는 드뭅니다.
 - 프로비저닝된 동시성과 SnapStart는 콜드 스타트를 줄이고, 예약된 동시성은 상한을 두고 보호합니다.
 - 비동기 큐, 배치, 부분 배치 응답은 백그라운드 작업을 더 빠르고 저렴하게 만듭니다.
+:::

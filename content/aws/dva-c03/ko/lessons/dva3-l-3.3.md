@@ -1,16 +1,72 @@
 ---
 id: dva3-l-3.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: ko
-title: "AWS CodePipeline, CodeBuild, CodeDeploy를 이용한 CI/CD"
-summary: "승인된 릴리스 파이프라인을 사용합니다. CodePipeline 단계와 작업, 소스 트리거, 아티팩트 빌드와 테스트, 승인, CloudFormation 또는 CodeDeploy를 이용한 환경 간 배포를 확인합니다."
+title: AWS CodePipeline, CodeBuild, CodeDeploy를 이용한 CI/CD
+summary: 승인된 릴리스 파이프라인을 사용합니다. CodePipeline 단계와 작업, 소스 트리거, 아티팩트 빌드와 테스트, 승인, CloudFormation 또는 CodeDeploy를 이용한 환경 간 배포를 확인합니다.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline?
+  checked: 2026-12-13
+  expect:
+  - pipeline
+  - stage
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
+  title: Add a manual approval action to a stage (CodePipeline)
+  checked: 2026-12-13
+  expect:
+  - manual approval
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets
+  checked: 2026-12-13
+  expect:
+  - change set
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Deploy containerized applications by using AWS container orchestration services
+  - Use AWS AI tools to support CI/CD workflows
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
+  title: Amazon ECS task definitions
+  checked: 2026-12-13
+  expect:
+  - task definition
+  - The Docker image
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## 시나리오
-
+:::brief 수동 콘솔 배포로 테스트와 프로덕션 간 구성 편차가 발생했습니다
 변경 작업 시간이 시작될 때 개발자는 주문 서비스 릴리스 티켓을 받습니다. 조직은 CodePipeline에서 승인된 파이프라인을 이미 실행 중입니다. 개발자는 아티팩트가 테스트를 통과했는지 확인하고 기존 승인 작업을 따르며 승인된 버전을 배포하고 롤아웃을 검증해야 합니다. 다른 서비스는 이제 컨테이너로 실행되므로 같은 릴리스 검토에서 트래픽을 늘리기 전에 태스크 정의와 상태도 확인합니다.
+:::
 
-## 알아야 할 핵심 내용
+## CodePipeline에서 Source, Build, Test, Deploy 조정하기
 
 ### CodePipeline 개념
 
@@ -56,7 +112,70 @@ DVA-C03에는 CI/CD 작업을 지원하는 AWS AI 도구도 포함됩니다. 실
 
 AWS Quick 데스크톱 앱은 코딩 작업을 Kiro에 위임할 수 있습니다. 이 워크플로로 릴리스 검증 스크립트 초안을 만든 뒤 검토한 스크립트를 기존 파이프라인에서 실행할 수 있습니다.
 
-## 실무 작동 방식
+```oca-walkthrough
+{
+  "id": "dva3-l-3-3-cicd-pipeline",
+  "mode": "flow",
+  "platform": "AWS CI/CD Services",
+  "title": "CodePipeline, CodeBuild, CodeDeploy를 통한 자동 CI/CD 배포",
+  "caption": "각 단계가 불변 아티팩트를 생성하고 자동화된 검증을 통과해야 다음으로 승격됩니다.",
+  "trademark": "AWS 공식 문서를 기반으로 한 설명 다이어그램입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Source",
+      "sub": "커밋 시 실행"
+    },
+    {
+      "id": "build",
+      "label": "CodeBuild",
+      "sub": "buildspec.yml 테스트"
+    },
+    {
+      "id": "deploy",
+      "label": "CodeDeploy",
+      "sub": "appspec.yml 롤아웃"
+    },
+    {
+      "id": "verify",
+      "label": "Verify & Monitor",
+      "sub": "경보 및 롤백"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 소스 변경이 파이프라인 시작",
+      "note": "CodePipeline이 커밋을 감지하고 소스 아티팩트를 패키징합니다.",
+      "activeNodes": [
+        "src"
+      ]
+    },
+    {
+      "label": "2. 빌드 및 자동 테스트",
+      "note": "CodeBuild가 코드를 빌드·테스트하고 버전 아티팩트를 출력합니다.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. 수명 주기 후크로 배포",
+      "note": "CodeDeploy가 사전 검증과 점진적 트래픽 전환을 수행합니다.",
+      "activeNodes": [
+        "deploy"
+      ]
+    },
+    {
+      "label": "4. 모니터링 및 자동 롤백",
+      "note": "오류율 임계치 초과 시 CloudWatch 경보가 자동 롤백을 실행합니다.",
+      "activeNodes": [
+        "verify"
+      ]
+    }
+  ]
+}
+```
+
+## buildspec.yml과 appspec.yml을 스테이지 전반에 연결하기
 
 팀의 파이프라인은 다음과 같습니다.
 
@@ -105,27 +224,31 @@ aws codepipeline put-approval-result --pipeline-name orders-pipeline \
   --token "$APPROVAL_TOKEN"
 ```
 
-## 흔한 실수
+:::predict AWS CodeBuild의 단계, 명령, 출력 아티팩트를 정의하는 파일은 무엇입니까?
+`buildspec.yml` 파일이 CodeBuild의 단계, 명령, 리포트, 출력 아티팩트를 정의합니다.
+:::
 
+:::warning 소스 제어와 어긋나는 수동 콘솔 핫픽스 피하기
 - **단계마다 다시 빌드하는 경우.** 한 번 빌드하고 아티팩트를 넘기십시오. 운영의 재빌드는 테스트된 것과 다를 수 있습니다.
 - **교차 계정 배포가 아티팩트 접근 거부로 실패하는 경우.** 아티팩트 키는 고객 관리형이어야 하며, 그 키 정책이 대상 계정의 역할을 허용해야 합니다. 버킷 정책도 마찬가지입니다.
 - **승인 기록이 없는 경우.** 채팅 메시지 대신, 승인자를 제한한 수동 승인 작업을 사용하십시오.
 - **변경 세트 없이 운영에서 CloudFormation을 직접 실행하는 경우.** 교체되는 리소스(예: 이름이 바뀐 DynamoDB 테이블)는 데이터를 삭제할 수 있습니다. 운영 배포에는 변경 세트를 검토하십시오.
 - **CodeBuild가 비공개 데이터베이스에 접근하지 못하는 경우.** 서브넷과 보안 그룹을 지정해 프로젝트가 VPC 안에서 실행되도록 설정하십시오.
 - **파이프라인에 수명이 긴 액세스 키를 쓰는 경우.** 서비스 역할과 연결을 사용하고, IAM 사용자 키를 빌드 변수에 넣지 마십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens CodePipeline, CodeBuild, CodeDeploy 역할 매핑하기
 - 기존 파이프라인에서 CodePipeline, CodeBuild, CodeDeploy의 소스, 빌드, 테스트, 승인, 배포 작업을 확인하고 사용합니다.
 - 검토를 거치는 운영 변경에는 CloudFormation 변경 세트를 고르십시오.
 - 플랫폼별 CodeDeploy 배포 유형과 그 AppSpec 훅을 알아 두십시오.
 - SNS 알림과 IAM 제어가 있는 수동 승인 작업을 사용하십시오.
 - 교차 계정 배포에 필요한 것을 아십시오. 맡을 수 있는 역할과 아티팩트용 고객 관리형 KMS 키가 필요합니다.
 
-## 요약
+핵심 요약:
 
 - CodePipeline은 단계와 작업을 조율하며, 암호화된 S3 버킷을 통해 아티팩트를 전달합니다.
 - CodeBuild는 buildspec에서 빌드와 테스트를 실행하고, CodeDeploy는 EC2, Lambda, ECS에 배포합니다.
 - CloudFormation 작업은 변경 세트를 만들고 실행하며, SAM은 Lambda 트래픽 전환을 CodeDeploy에 넘깁니다.
 - 수동 승인은 기록되고 권한으로 제어되는 운영 게이트를 제공합니다.
 - 교차 계정 파이프라인은 대상 계정의 역할을 맡고, 아티팩트에는 고객 관리형 키를 사용합니다.
+:::

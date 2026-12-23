@@ -1,16 +1,82 @@
 ---
 id: dva3-l-4.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.2
 lang: es
-title: "Instrumentar el código para la observabilidad: registros estructurados, métricas personalizadas, trazas y alarmas"
-summary: "Añada observabilidad al código de la aplicación: registros en JSON, métricas personalizadas de CloudWatch con PutMetricData y el Embedded Metric Format, filtros de métricas, anotaciones y subsegmentos de X-Ray, y alarmas sobre lo que importa a los usuarios."
+title: 'Instrumentar el código para la observabilidad: registros estructurados, métricas personalizadas, trazas y alarmas'
+summary: 'Añada observabilidad al código de la aplicación: registros en JSON, métricas personalizadas de CloudWatch con PutMetricData y el Embedded Metric Format, filtros de métricas, anotaciones y subsegmentos de X-Ray, y alarmas sobre lo que importa a los usuarios.'
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+  title: Embedding metrics within logs (CloudWatch Embedded Metric Format)
+  checked: 2026-12-13
+  expect:
+  - embedded metric format
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+  title: Publish custom metrics (CloudWatch)
+  checked: 2026-12-13
+  expect:
+  - putmetricdata
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html
+  title: Amazon CloudWatch concepts
+  checked: 2026-12-13
+  expect:
+  - namespace
+  - dimension
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: Creating metrics from log events using filters
+  checked: 2026-12-13
+  expect:
+  - metric filter
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-api-segmentdocuments.html
+  title: AWS X-Ray segment documents
+  checked: 2026-12-13
+  expect:
+  - annotations
+  - metadata
+- url: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html
+  title: Log and monitor Python Lambda functions
+  checked: 2026-12-13
+  expect:
+  - json
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms
+  checked: 2026-12-13
+  expect:
+  - alarm
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Monitor workload health
+  - liveness and readiness probes
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html
+  title: Migrating from X-Ray instrumentation to OpenTelemetry instrumentation
+  checked: 2026-12-13
+  expect:
+  - maintenance mode
+  - OpenTelemetry
+- url: https://docs.aws.amazon.com/wellarchitected/latest/container-build-lens/operate.html
+  title: Operate container workloads (AWS Well-Architected)
+  checked: 2026-12-13
+  expect:
+  - liveness probes
+  - readiness probes
+- url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+  title: X-Ray SDK and Daemon Support timeline
+  checked: 2026-12-13
+  expect:
+  - Maintenance mode
+  - February 25th, 2026
 ---
 
-## Escenario
-
+:::brief Los registros de texto sin estructura retrasan el diagnóstico en un incidente
 Tras el incidente de pagos del mes pasado, la revisión descubrió que el equipo veía los errores de Lambda pero no el impacto en el negocio: nadie sabía cuántos pedidos fallaban, qué proveedor de pago iba lento ni si los clientes gold se veían afectados. El punto de acción dice: "Instrumentar el servicio de pago. Emitir una métrica de pedidos realizados y otra de pedidos fallidos por proveedor, registrar JSON con un ID de solicitud, añadir anotaciones de traza para el proveedor y el nivel de cliente, y crear una alarma sobre la tasa de fallos." Esta lección muestra cómo escribir ese código y qué funciones de AWS usar.
+:::
 
-## Lo que necesita saber
+## Instrumentar registros estructurados, métricas personalizadas, trazas y alarmas
+
 ### Registros, métricas y trazas
 
 - Los **registros** guardan eventos con detalle: qué le pasó a una solicitud.
@@ -57,7 +123,7 @@ Un proceso activo y una aplicación lista son señales distintas. En Amazon EKS,
 
 AWS anunció que los SDK de X-Ray y el daemon entraron en modo de mantenimiento el 25 de febrero de 2026, con actualizaciones limitadas a correcciones de seguridad. AWS recomienda instrumentación de OpenTelemetry para aplicaciones nuevas y existentes. AWS Distro for OpenTelemetry puede exportar trazas a X-Ray. Al mantener código anterior, comprenda cómo el SDK y el daemon recopilan el contexto de la traza. Para instrumentación nueva o actualizaciones planificadas, use la guía actual de OpenTelemetry y compruebe qué colector y endpoint usa la carga de trabajo.
 
-## Cómo funciona en la práctica
+## Emitir logs JSON con request IDs y métricas CloudWatch EMF
 
 El equipo instrumenta el manejador de pagos en Python:
 
@@ -120,27 +186,31 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-failure-rate \
 
 Para la aplicación heredada, que no puede cambiarse, un filtro de métricas cuenta las líneas `"level":"ERROR"` de su grupo de registros y una alarma vigila ese recuento. Después, esa misma alarma se asocia al grupo de despliegue de CodeDeploy, de modo que una publicación que suba la tasa de fallos se revierte.
 
-## Errores comunes
+:::predict ¿Por qué emitir JSON en formato CloudWatch Embedded Metric Format (EMF) en vez de llamar PutMetricData síncronamente?
+EMF extrae métricas personalizadas de forma asíncrona desde los logs estructurados sin añadir latencia ni throttling a la solicitud.
+:::
 
+:::warning Evitar registrar secretos, tokens o PII sin filtrar
 - **Dimensiones de alta cardinalidad.** Cada ID de usuario se convierte en una métrica propia y la factura crece. Ponga los IDs en los registros y en las anotaciones de traza, no en las dimensiones.
 - **`PutMetricData` en cada solicitud de Lambda.** Añade latencia y llamadas a la API. Use EMF.
 - **Anotaciones frente a metadatos.** Solo las anotaciones se indexan para las expresiones de filtro. Ponga las claves que quiera buscar en las anotaciones.
 - **Alarmas solo sobre métricas de infraestructura.** Los usuarios sienten los errores y la latencia. Alarme sobre tasas y percentiles.
 - **Alarmas ruidosas basadas en un solo punto de datos.** Use M de N puntos de datos y alarmas compuestas.
 - **Registrar secretos o números de tarjeta completos.** Enmascara antes de escribir y usa la protección de datos de los registros.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Preferir logs estructurados y EMF sobre bucles manuales de PutMetricData
 - Elija entre `PutMetricData`, Embedded Metric Format y filtros de métricas.
 - Conoce los espacios de nombres, las dimensiones, la resolución y las estadísticas, y evita las dimensiones de alta cardinalidad.
 - Añada anotaciones, metadatos y subsegmentos de X-Ray, y sabe cuáles se pueden buscar.
 - Escriba registros JSON estructurados con IDs de solicitud y configure los niveles de registro.
 - Configure alarmas con matemáticas de métricas, puntos de datos para entrar en alarma, tratamiento de datos ausentes y acciones.
 
-## Resumen
+Puntos clave:
 
 - Instrumente con registros, métricas y trazas vinculados por identificadores compartidos.
 - Los registros JSON con un ID de solicitud facilitan las consultas y la correlación.
 - EMF convierte una línea de registro en una métrica personalizada sin llamada a la API; los filtros de métricas funcionan con registros existentes.
 - Las anotaciones de X-Ray se indexan para la búsqueda; los metadatos guardan detalles adicionales.
 - Las alarmas sobre tasas que ven los usuarios, con ajustes de evaluación sensatos, detectan problemas y pueden revertir despliegues.
+:::

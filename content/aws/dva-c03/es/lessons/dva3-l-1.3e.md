@@ -1,16 +1,63 @@
 ---
 id: dva3-l-1.3e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-2.1
 lang: es
-title: "Otros almacenes de datos: objetos en S3, bases de datos relacionales y búsqueda"
-summary: "Uso de Amazon S3 desde el código (URL prefirmadas, carga multiparte, versionado, ciclo de vida), conexiones a RDS y Aurora, OpenSearch para búsqueda y elección de almacén según el patrón de acceso."
+title: 'Otros almacenes de datos: objetos en S3, bases de datos relacionales y búsqueda'
+summary: Uso de Amazon S3 desde el código (URL prefirmadas, carga multiparte, versionado, ciclo de vida), conexiones a RDS y Aurora, OpenSearch para búsqueda y elección de almacén según el patrón de acceso.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - presigned
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+  title: Amazon S3 multipart upload limits (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - 48.8 TiB
+  - maximum object size
+- url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  title: GetObject byte ranges (Amazon S3 API Reference)
+  checked: 2026-12-23
+  expect:
+  - specified byte range
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  title: Querying data in place with Amazon S3 Select (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
+  title: Versioning workflows (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - versioning
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+  title: Amazon RDS Proxy
+  checked: 2026-12-13
+  expect:
+  - connection pool
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service?
+  checked: 2026-12-13
+  expect:
+  - opensearch
 ---
 
-## Escenario
-
+:::brief Las cargas binarias inflan las copias de seguridad de la base relacional
 Un portal de documentos permite a los usuarios subir contratos de hasta 2 GB, compartir un enlace de descarga que funciona durante una hora, conservar versiones antiguas, mover archivos de más de un año a almacenamiento más barato y buscar dentro del texto de los documentos. Los metadatos son relacionales, con uniones (joins) entre clientes, contratos y facturas. Cada necesidad apunta a un almacén de datos distinto. El examen de desarrollador espera que elija el almacén a partir del **patrón de acceso** y escriba el código que lo usa.
+:::
 
-## Lo que necesita saber
+## Elegir entre S3, bases relacionales y motores de búsqueda según los datos
+
 ### Elegir un almacén a partir del patrón de acceso
 
 | Patrón de acceso | Encaja | Por qué |
@@ -53,7 +100,7 @@ Planifique el ciclo de vida de los datos en cada almacén: **TTL** en DynamoDB p
 
 **Leer de una réplica justo después de escribir.** El retraso de replicación puede mostrar datos desactualizados. Lea del escritor cuando necesite su propia escritura.
 
-## Cómo funciona en la práctica
+## Guardar objetos grandes en S3 y metadatos en la base de datos
 
 El flujo del portal:
 
@@ -113,27 +160,31 @@ Conéctese a Aurora desde Lambda mediante RDS Proxy, usando un secreto en lugar 
 
 Por último, mantenga sincronizado el índice de búsqueda: una función conectada al stream de la tabla o al evento de S3 llama a la API `_bulk` o de indexación de OpenSearch con una solicitud firmada con SigV4. Si se pierde el índice, reconstrúyalo desde el sistema de registro.
 
-## Errores comunes
+:::predict ¿Por qué usar una URL prefirmada de S3 para subir archivos en lugar de pasar archivos grandes por API Gateway y Lambda?
+Las URL prefirmadas permiten subir directamente a S3 con permisos temporales acotados, evitando límites de tamaño y coste extra de cómputo.
+:::
 
+:::warning Evitar almacenar archivos multimedia grandes en tablas transaccionales
 - **Transmitir cargas grandes a través de API Gateway o Lambda.** Los límites de carga útil y el costo hacen que falle. Use URL prefirmadas o carga multiparte desde el cliente.
 - **URL prefirmada firmada por credenciales de corta duración.** El enlace muere cuando termina la sesión del rol, antes de `ExpiresIn`.
 - **Bucket público para compartir.** Use URL prefirmadas o URL firmadas de CloudFront. Mantenga activado Bloquear el acceso público.
 - **No abortar nunca cargas multiparte.** Las partes huérfanas cuestan dinero. Añada la regla de ciclo de vida.
 - **Una flota de Lambda conectándose directamente a RDS.** Agotamiento de conexiones al escalar. Use RDS Proxy.
 - **Usar OpenSearch como almacén primario.** Son datos derivados. Mantenga la fuente de verdad en otro lado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Seleccionar el almacén AWS adecuado para cada patrón de acceso
 - Empareje el patrón de acceso con el almacén, incluido OpenSearch para búsquedas y Aurora o RDS para necesidades relacionales.
 - Use correctamente URL prefirmadas, carga multiparte, versionado y reglas de ciclo de vida en escenarios de S3.
 - Reconoce a RDS Proxy como la respuesta al agotamiento de conexiones desde Lambda.
 - Tenga claro que las réplicas de lectura sirven para escalar lecturas y Multi-AZ para disponibilidad.
 - Planifique el ciclo de vida de datos: TTL, reglas de ciclo de vida, retención de copias de seguridad.
 
-## Resumen
+Puntos clave:
 
 - Elija el almacén según el patrón de acceso: DynamoDB, S3, RDS o Aurora, OpenSearch, cachés en memoria.
 - Funciones de S3 para desarrolladores: URL prefirmadas, carga multiparte, versionado, ciclo de vida, eventos.
 - RDS Proxy agrupa conexiones para clientes sin servidor. Las réplicas escalan lecturas y Multi-AZ da conmutación por error.
 - OpenSearch es un motor de búsqueda alimentado desde la fuente de verdad.
 - Todo almacén necesita un plan de retención y ciclo de vida.
+:::

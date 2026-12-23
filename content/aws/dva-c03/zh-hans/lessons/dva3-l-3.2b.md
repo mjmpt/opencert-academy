@@ -1,16 +1,60 @@
 ---
 id: dva3-l-3.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
 lang: zh-hans
-title: "自动化部署测试：测试阶段、CodeBuild 报告和流量前检查"
-summary: "在交付流水线中运行自动化测试：CodeBuild 测试报告、针对已部署阶段的集成测试、在流量切换前验证新 Lambda 版本的 CodeDeploy 生命周期钩子，以及 API Gateway 金丝雀检查。"
+title: 自动化部署测试：测试阶段、CodeBuild 报告和流量前检查
+summary: 在交付流水线中运行自动化测试：CodeBuild 测试报告、针对已部署阶段的集成测试、在流量切换前验证新 Lambda 版本的 CodeDeploy 生命周期钩子，以及 API Gateway 金丝雀检查。
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: 2026-12-13
+  expect:
+  - test report
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  title: AppSpec hooks section (CodeDeploy)
+  checked: 2026-12-13
+  expect:
+  - beforeallowtraffic
+  - afterallowtraffic
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+  title: Set up an API Gateway canary release deployment
+  checked: 2026-12-13
+  expect:
+  - canary
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to generate tests and automate repetitive testing workflows
+  - Create application test events
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## 场景
-
+:::brief 缺乏测试门禁导致损坏构建进入部署阶段
 订单服务现在有了流水线，但唯一的测试只是“构建编译通过”。上周五的一次发布通过了流水线却导致结账功能崩溃，因为一个新字段名与 DynamoDB 表属性不匹配。只要对已部署的 API 发起一次调用，就能捕获这个错误。事后复盘提出了三项要求：在流水线中显示单元测试结果、在提升到下一个环境前对已部署的 dev 阶段运行集成测试，以及在任何客户流量到达生产环境的新 Lambda 版本之前执行一次检查。本课介绍如何使用 AWS 服务自动化这些检查。
+:::
 
-## 核心知识
+## 自动化测试阶段、CodeBuild 报告与切流前钩子
 
 ### 测试在流水线中的运行位置
 
@@ -61,7 +105,7 @@ DVA-C03 的测试任务新增了使用 AWS AI 工具生成测试和自动化重�
 
 Kiro 可以将提示或经过审查的规范转换为代码和功能测试。开发人员可以让它根据处理函数或验收标准起草单元测试，然后审查并运行这些测试。
 
-## 实践运作方式
+## 让单元、集成与冒烟测试尽早拦截流水线
 
 构建阶段中的**带报告的单元测试**：
 
@@ -148,27 +192,31 @@ def handler(event, context):
 
 SAM 通过模板为钩子设置新版本 ARN（常见模式是引用 `CreateOrderFunction.Version` 的环境变量）。钩子角色需要对函数拥有 `lambda:InvokeFunction` 权限，并拥有 `codedeploy:PutLifecycleEventHookExecutionStatus` 权限。
 
-## 常见误区
+:::predict 哪个 CodeDeploy 钩子会在切入任何真实流量前验证新的 Lambda 版本？
+BeforeAllowTraffic 钩子负责切流前校验，失败时会中止部署。
+:::
 
+:::warning 避免忽略 buildspec 测试命令的非零退出码
 - **钩子函数从未报告状态。** 部署会一直等待直到钩子超时，然后失败。请务必调用 `PutLifecycleEventHookExecutionStatus`，在错误分支中也一样。
 - **针对生产数据运行集成测试。** 请使用具有独立资源的测试阶段，或使用带有测试标记的空跑（dry-run）请求。
 - **配置了测试报告但文件放在错误目录。** `base-directory` 和 `files` 模式必须与测试运行器写入的路径相匹配。
 - **部署未配置告警。** 没有告警的金丝雀只是推迟了不良版本的上线。请附加错误和延迟告警。
 - **测试之间相互依赖数据。** 并行运行会随即出现随机失败。每个测试应创建并清理自己的记录。
 - **为节省时间而跳过测试。** 可以通过并行的 CodeBuild 批次来提速。
+:::
 
-## 考试重点
-
+:::exam-lens 衔接 CodeBuild 测试报告与 CodeDeploy 生命周期钩子
 - 将单元测试、集成测试和冒烟测试安排在正确的流水线阶段。
 - 配置 CodeBuild buildspec 阶段和 `reports` 部分，以收集测试结果和覆盖率。
 - 为 Lambda 使用 CodeDeploy `BeforeAllowTraffic` 和 `AfterAllowTraffic` 钩子，并知道钩子必须上报其状态。
 - 附加 CloudWatch 告警，使部署能够自动回滚。
 - 使用 API Gateway 金丝雀发布，以部分阶段流量测试新部署。
 
-## 总结
+核心要点：
 
 - 在每个阶段自动化测试：构建时运行单元测试，部署后运行集成测试，生产流量前运行冒烟测试。
 - CodeBuild 根据 buildspec 运行测试并发布 JUnit 和覆盖率报告。
 - CodeDeploy Lambda 钩子在流量前后验证新版本，并报告 `Succeeded` 或 `Failed`。
 - 流量切换期间的告警是带有回滚能力的自动化生产测试。
 - API Gateway 金丝雀在正式提升前将阶段的部分流量发送给新部署。
+:::

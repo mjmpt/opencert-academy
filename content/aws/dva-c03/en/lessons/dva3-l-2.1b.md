@@ -8,6 +8,10 @@ title: "Amazon Cognito: user pools, identity pools and tokens"
 summary: Sign-up and sign-in with user pools, JWT ID, access and refresh tokens, federation with external identity providers, and exchanging identities for AWS credentials.
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+    title: "Control access to REST APIs using JWT authorizers"
+    checked: 2026-12-23
+    expect: ["JWT authorizer", "403 Forbidden"]
   - url: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html
     title: "What is Amazon Cognito?"
     checked: 2026-12-13
@@ -34,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Mobile app needs user sign-in and temporary AWS credentials
 A startup builds a mobile app and a web dashboard. Users must sign up with email, optionally sign in with Google, and then call an API behind API Gateway. Some users also upload photos straight to their own folder in S3. The team does not want to run a password database, send reset emails by hand or ship AWS keys in the app. Amazon Cognito covers all three, but its two halves, **user pools** and **identity pools**, are often confused.
+:::
 
-## What you need to know
+## Separate Amazon Cognito user pools from identity pools
 
 ### Two different services under one name
 
@@ -71,6 +75,7 @@ A JWT has three base64url parts: header, payload (claims such as `iss`, `sub`, `
 
 - **REST API**: add a **Cognito user pool authorizer** to the method. API Gateway validates the token and passes the claims to the backend in the request context (`event.requestContext.authorizer.claims`).
 - **HTTP API**: add a **JWT authorizer** that points at the issuer URL and the audience. Works with Cognito and any OIDC provider.
+- On a REST API, a JWT authorizer can also validate tokens from a configured OIDC provider. Set the issuer and allowed audiences, then require an OAuth scope on the method. An expired token returns 401. A valid token lacking the required scope returns 403.
 - **Fine-grained scopes**: the method can require specific OAuth scopes.
 - A **Lambda authorizer** is the alternative when you must implement custom logic (see the next lesson).
 
@@ -94,7 +99,7 @@ Use **Cognito** for customers of your application. Use **IAM Identity Center** (
 
 - **Storing the refresh token insecurely.** It is as valuable as a password. Use platform secure storage.
 
-## How it works in practice
+## Validate JWT claims and scopes on the backend API
 
 Create a pool and an app client with the AWS CLI v2:
 
@@ -141,27 +146,31 @@ def handler(event, context):
 
 When the access token expires, the client uses the refresh token with `AuthFlow="REFRESH_TOKEN_AUTH"` to get a new one. For direct S3 uploads, the app sends the ID token to the identity pool (`GetId`, then `GetCredentialsForIdentity`) and gets short-lived AWS credentials scoped by the per-user role above.
 
-## Common pitfalls
+:::predict A web app needs users to sign in and call API Gateway, plus upload directly to S3 with temporary IAM credentials. Which Cognito components are needed?
+Use a Cognito user pool for sign-in and JWTs, and a Cognito identity pool to exchange those tokens for temporary AWS IAM credentials.
+:::
 
+:::warning Avoid confusing authentication tokens with temporary AWS IAM credentials
 - **Mixing up the two pools.** If you need a JWT for your API, you need a user pool. If you need AWS credentials in a client, you need an identity pool.
 - **Sending the ID token to a resource server** that expects an access token (or the reverse). Check `token_use`.
 - **Trusting a token without validating it.** Always verify signature, expiry, issuer and audience, or let API Gateway do it.
 - **Putting a client secret in a mobile or browser app.** Anyone can extract it. Use a public client with PKCE.
 - **Overly broad authenticated role.** A single policy with `s3:*` on every user's data. Use identity variables to scope.
 - **Enabling guest access by default.** Allow unauthenticated identities only when needed and give that role almost nothing.
+:::
 
-## Exam focus
-
+:::exam-lens Pick user pools, identity pools, or both for client auth flows
 - Decide between a user pool (authenticate, JWTs) and an identity pool (AWS credentials), and how they combine.
 - Name the three tokens and what each is for. Know which token an API validates.
 - Use API Gateway Cognito authorizers (REST) or JWT authorizers (HTTP) to protect APIs.
 - Federate social and SAML or OIDC providers into a user pool.
 - Scope identity pool roles per user with policy variables.
 
-## Summary
+Key takeaways:
 
 - User pools authenticate users and issue ID, access and refresh JWTs.
 - Identity pools trade an identity for temporary AWS credentials governed by IAM roles.
 - API Gateway can validate Cognito and other JWTs, so your code receives verified claims.
 - Public clients use PKCE and no secret. Refresh tokens stay on the client.
 - Use Cognito for application customers and IAM Identity Center for your workforce.
+:::

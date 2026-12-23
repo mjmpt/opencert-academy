@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: zh-hans
-title: "DynamoDB 容量、TTL、流与事务"
-summary: "按需容量与预置容量、读写容量单位数学计算、限流、生存时间（TTL）、DynamoDB Streams 以及事务。"
+title: DynamoDB 容量、TTL、流与事务
+summary: 按需容量与预置容量、读写容量单位数学计算、限流、生存时间（TTL）、DynamoDB Streams 以及事务。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+  title: DynamoDB capacity modes
+  checked: 2026-12-13
+  expect:
+  - on-demand
+  - provisioned
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - strongly consistent read request of an item up to 4 kb
+  - transactional
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+  title: Using time to live (TTL) in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - time to live
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
+  title: Change data capture with DynamoDB Streams
+  checked: 2026-12-13
+  expect:
+  - stream
+  - 24 hours
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html
+  title: Working with transactions in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - transactwriteitems
 ---
 
-## 场景
-
+:::brief 闪购活动触发 DynamoDB ProvisionedThroughputExceededException
 财务团队即将推出一个限时抢购网站。DynamoDB 表在数天内几乎没有流量，随后会在十分钟内达到每秒 20,000 次写入。会话必须在 30 分钟后自动过期，审计服务需要近乎实时地获取对该表的所有更改，并且资金转账必须同时借记一个账户并贷记另一个账户，或者什么都不做。您需要选择容量模式并正确使用 TTL、流和事务。
+:::
 
-## 核心知识
+## 管理 DynamoDB 容量模式、TTL、流与事务
 
 ### 容量模式
 
@@ -59,7 +91,55 @@ summary: "按需容量与预置容量、读写容量单位数学计算、限流�
 
 **读取过期项目并信任它们。** 在代码中检查过期时间。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-1-3c-dynamodb-throttle",
+  "type": "branch",
+  "title": "诊断闪购期间的 DynamoDB 限流",
+  "prompt": "尽管表级总指标看起来不高，结账写入仍触发 ProvisionedThroughputExceededException。请选择排查路径。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "start": "check",
+  "nodes": {
+    "check": {
+      "prompt": "所有闪购写入共享同一个分区键 (productId=PROMO)。限流原因是什么？",
+      "choices": [
+        {
+          "label": "热点分区键将流量集中到了单个分区上限之上",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "成功定位了总容量充足情况下的键倾斜问题",
+          "explain": "键分布不均即使在总容量较高时也会造成热点分区。"
+        },
+        {
+          "label": "禁用 TTL 以立即释放写入容量",
+          "verdict": "avoid",
+          "outcome": "TTL 删除属于后台操作，无法解决键倾斜",
+          "explain": "TTL 不会消耗预置写入容量单元。"
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "如何将写入均匀分散到多个分区？",
+      "choices": [
+        {
+          "label": "增加更高基数的键或写分片后缀并跨分片查询",
+          "verdict": "best",
+          "outcome": "写入负载均匀分布，限流下降",
+          "explain": "分散键值消除了单分区瓶颈。"
+        },
+        {
+          "label": "活动期间将 Query 替换为并行 Scan",
+          "verdict": "avoid",
+          "outcome": "Scan 消耗更多读容量并加剧争用",
+          "explain": "Scan 会读取整张表而非定位特定项。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 诊断热点分区、突发消耗与原子更新
 
 为抢购表选择**按需模式**并在 `expiresAt` 上启用 TTL：
 
@@ -113,27 +193,31 @@ client.transact_write_items(
 
 如果改为调整预置表的大小：每秒 400 次 6 KB 项目的强一致性读取需要 400 x 2 = 800 RCU。每秒 100 次 1.5 KB 项目的写入需要 100 x 2 = 200 WCU。添加 Application Auto Scaling 并将目标利用率设置为约 70%，以便容量能够跟随负载变化。
 
-## 常见误区
+:::predict 什么时候应选择 DynamoDB Transactions 而非单独的 PutItem/UpdateItem？
+当多个项必须在 ACID 保证下原子性地同时成功或失败时使用事务。
+:::
 
+:::warning 避免依赖 DynamoDB TTL 实现精确到秒的删除
 - **忘记将项目大小向上取整。** 1.1 KB 的写入是 2 WCU，4.1 KB 的读取是 2 RCU。
 - **将 TTL 用作精确计时器。** 过期可能会有延迟。当准确性重要时，请在时间戳上进行过滤。
 - **TTL 使用毫秒。** 属性必须是纪元**秒**，否则项目永远不会过期或过期错误。
 - **假设流永久保留数据。** 记录仅保留 24 小时。宕机时间更长的消费者会丢失它们。
 - **到处使用事务。** 它们的成本翻倍并且有限制。对于单项目原子性，请使用条件写入。
 - **为突发工作负载使用预置容量。** 峰值期间限流，之后造成浪费。请使用按需模式或计划扩展。
+:::
 
-## 考试重点
-
+:::exam-lens 按需选择 on-demand、provisioned、事务或 Streams
 - 根据项目大小、一致性和事务计算 RCU 和 WCU。
 - 根据流量模式和成本目标选择按需模式或预置模式。
 - 正确使用 TTL（纪元秒、删除非即时）和 DynamoDB Streams（24 小时、视图类型）进行更改处理。
 - 选择 `TransactWriteItems` 实现跨项目的全有或全无，并选择 `ClientRequestToken` 实现幂等性。
 - 诊断 `ProvisionedThroughputExceededException` 并通过退避、增加容量或重新设计主键来响应。
 
-## 总结
+核心要点：
 
 - 1 RCU 是每秒一次强一致性 4 KB 读取，1 WCU 是每秒一次 1 KB 写入。最终一致性读取成本减半，事务成本翻倍。
 - 按需模式适合未知或突发流量，预置模式适合稳定负载并使用自动扩展。
 - TTL 免费删除过期项目，但并非即时删除。
 - Streams 记录 24 小时内的项目更改，并为 Lambda 和其他消费者提供数据。
 - 事务在最多 100 个操作中实现全有或全无。
+:::

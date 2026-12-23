@@ -1,16 +1,62 @@
 ---
 id: dva3-l-1.3e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-2.1
 lang: zh-hans
-title: "其他数据存储：S3 对象、关系数据库与搜索"
-summary: "从代码中使用 Amazon S3（预签名 URL、分段上传、版本控制、生命周期）、RDS 与 Aurora 连接、用于搜索的 OpenSearch，以及根据访问模式选择存储。"
+title: 其他数据存储：S3 对象、关系数据库与搜索
+summary: 从代码中使用 Amazon S3（预签名 URL、分段上传、版本控制、生命周期）、RDS 与 Aurora 连接、用于搜索的 OpenSearch，以及根据访问模式选择存储。
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - presigned
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+  title: Amazon S3 multipart upload limits (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - 48.8 TiB
+  - maximum object size
+- url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  title: GetObject byte ranges (Amazon S3 API Reference)
+  checked: 2026-12-23
+  expect:
+  - specified byte range
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  title: Querying data in place with Amazon S3 Select (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
+  title: Versioning workflows (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - versioning
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+  title: Amazon RDS Proxy
+  checked: 2026-12-13
+  expect:
+  - connection pool
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service?
+  checked: 2026-12-13
+  expect:
+  - opensearch
 ---
 
-## 场景
-
+:::brief 二进制上传导致关系型数据库备份窗口膨胀
 一个文档门户网站允许用户上传最大 2 GB 的合同，共享一个有效期为一小时的下载链接，保留旧版本，将一年前的文件移动到更便宜的存储中，并搜索文档中的文本。元数据是关系型的，在客户、合同和发票之间存在联接 (joins)。每个需求都指向不同的数据存储。开发人员考试要求您根据**访问模式**选择存储，并编写使用它的代码。
+:::
 
-## 核心知识
+## 根据数据形态选择 S3、关系型数据库与搜索存储
 
 ### 根据访问模式选择存储
 
@@ -54,7 +100,7 @@ Amazon OpenSearch Service 是一个托管的搜索和分析引擎（开源 OpenS
 
 **在写入后立即从副本读取。** 复制延迟可能会显示陈旧数据。当您需要自己的写入时，请从写入者处读取。
 
-## 实践运作方式
+## 将大对象存放在 S3 并在数据库仅保留元数据
 
 门户网站的流程：
 
@@ -114,27 +160,31 @@ aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod \
 
 最后，保持搜索索引同步：表流上或 S3 事件上的函数使用 SigV4 签名请求调用 OpenSearch 的 `_bulk` 或索引 API。如果索引丢失，请从记录系统重建它。
 
-## 常见误区
+:::predict 为何使用 S3 预签名 URL 直传文件，而不是让大文件穿过 API Gateway 和 Lambda？
+预签名 URL 允许客户端凭借受限临时权限直传 S3，避免载荷大小限制与额外计算成本。
+:::
 
+:::warning 避免把大型媒体 BLOB 直接写入事务表
 - **通过 API Gateway 或 Lambda 流式传输大型上传。** 有效负载限制和成本会导致失败。请从客户端使用预签名 URL 或分段上传。
 - **由短生命周期凭证签署的预签名 URL。** 当角色会话结束时，链接会失效，这比 `ExpiresIn` 更早。
 - **用于共享的公共存储桶。** 使用预签名 URL 或 CloudFront 签名 URL。保持阻止公共访问处于启用状态。
 - **永不中止分段上传。** 孤立的部件会产生费用。请添加生命周期规则。
 - **Lambda 实例群直接连接到 RDS。** 大规模连接耗尽。请使用 RDS Proxy。
 - **将 OpenSearch 用作主存储。** 它是派生数据。将真实数据源保留在别处。
+:::
 
-## 考试重点
-
+:::exam-lens 按访问模式选择恰当的 AWS 数据存储
 - 将访问模式匹配到存储，包括将 OpenSearch 用于搜索需求，以及将 Aurora 或 RDS 用于关系需求。
 - 在 S3 场景中正确使用预签名 URL、分段上传、版本控制和生命周期规则。
 - 识别 RDS Proxy 作为解决 Lambda 连接耗尽问题的方案。
 - 了解只读副本用于读取扩展，多可用区用于高可用性。
 - 规划数据生命周期：TTL、生命周期规则、备份保留。
 
-## 总结
+核心要点：
 
 - 根据访问模式选择存储：DynamoDB、S3、RDS 或 Aurora、OpenSearch、内存缓存。
 - 面向开发人员的 S3 特性：预签名 URL、分段上传、版本控制、生命周期、事件。
 - RDS Proxy 为无服务器客户端池化连接。副本扩展读取，多可用区提供故障转移。
 - OpenSearch 是一个由真实数据源提供支持的搜索引擎。
 - 每个存储都需要保留和生命周期计划。
+:::

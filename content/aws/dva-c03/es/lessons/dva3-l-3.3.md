@@ -1,16 +1,73 @@
 ---
 id: dva3-l-3.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: es
-title: "CI/CD con AWS CodePipeline, CodeBuild y CodeDeploy"
-summary: "Use un pipeline de publicación aprobado: revise etapas y acciones de CodePipeline, siga los disparadores de origen, genere y pruebe artefactos, use aprobaciones y despliegue con CloudFormation o CodeDeploy entre entornos."
+title: CI/CD con AWS CodePipeline, CodeBuild y CodeDeploy
+summary: 'Use un pipeline de publicación aprobado: revise etapas y acciones de CodePipeline, siga los disparadores de origen, genere y pruebe artefactos, use aprobaciones y despliegue con CloudFormation o CodeDeploy entre entornos.'
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline?
+  checked: 2026-12-13
+  expect:
+  - pipeline
+  - stage
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
+  title: Add a manual approval action to a stage (CodePipeline)
+  checked: 2026-12-13
+  expect:
+  - manual approval
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets
+  checked: 2026-12-13
+  expect:
+  - change set
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Deploy containerized applications by using AWS container orchestration services
+  - Use AWS AI tools to support CI/CD workflows
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
+  title: Amazon ECS task definitions
+  checked: 2026-12-13
+  expect:
+  - task definition
+  - The Docker image
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## Escenario
-
+:::brief Un despliegue manual desde consola genera deriva entre test y prod
 Al comienzo de una ventana de cambios, el desarrollador recibe un ticket de publicación para un servicio de pedidos. La organización ya ejecuta un pipeline aprobado en CodePipeline. El desarrollador debe confirmar que el artefacto superó las pruebas, seguir la acción de aprobación existente, desplegar la versión aprobada y verificar el cambio. Otro servicio se ejecuta ahora en contenedores, así que la misma revisión también comprueba su definición de tarea y su estado antes de ampliar el tráfico.
+:::
 
-## Lo que necesita saber
+## Coordinar Source, Build, Test y Deploy en CodePipeline
+
 ### Conceptos de CodePipeline
 
 AWS CodePipeline modela una publicación como un **pipeline** formado por **etapas** (Origen, Compilación, Pruebas, Despliegue-Dev, Aprobación, Despliegue-Prod). Cada etapa tiene una o más **acciones** que se ejecutan en secuencia o en paralelo. Las categorías de acción son **origen**, **compilación**, **pruebas**, **despliegue**, **aprobación** e **invocación** (por ejemplo, una función Lambda o una máquina de estados de Step Functions). Las acciones se pasan **artefactos** entre sí a través de un bucket de S3 para artefactos, cifrado con una clave de KMS. Una **ejecución del pipeline** es una sola pasada, disparada por un cambio en el origen, por una programación, por un inicio manual o por una regla de EventBridge. Cada etapa solo puede tener una ejecución a la vez, así que los cambios nuevos esperan o sustituyen a los anteriores según el modo de ejecución (sustituida, en cola o en paralelo).
@@ -55,7 +112,70 @@ DVA-C03 también incluye herramientas de IA de AWS que pueden ayudar en el traba
 
 AWS Quick para escritorio puede delegar tareas de programación en Kiro. Un desarrollador puede usar ese flujo para redactar un script de validación de publicación y ejecutar después el script revisado en el pipeline existente.
 
-## Cómo funciona en la práctica
+```oca-walkthrough
+{
+  "id": "dva3-l-3-3-cicd-pipeline",
+  "mode": "flow",
+  "platform": "AWS CI/CD Services",
+  "title": "Entrega CI/CD automatizada con CodePipeline, CodeBuild y CodeDeploy",
+  "caption": "Cada etapa produce artefactos inmutables y condiciona la promoción a pruebas automatizadas.",
+  "trademark": "Diagrama ilustrativo basado en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Source",
+      "sub": "El commit activa el flujo"
+    },
+    {
+      "id": "build",
+      "label": "CodeBuild",
+      "sub": "Pruebas buildspec.yml"
+    },
+    {
+      "id": "deploy",
+      "label": "CodeDeploy",
+      "sub": "Despliegue appspec.yml"
+    },
+    {
+      "id": "verify",
+      "label": "Verify & Monitor",
+      "sub": "Alarmas y reversión"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. El cambio dispara el pipeline",
+      "note": "CodePipeline detecta el commit y empaqueta el artefacto fuente.",
+      "activeNodes": [
+        "src"
+      ]
+    },
+    {
+      "label": "2. Compilar y probar",
+      "note": "CodeBuild compila el código, ejecuta pruebas y genera el artefacto versionado.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. Desplegar con hooks",
+      "note": "CodeDeploy aplica comprobaciones previas al tráfico y cambio gradual.",
+      "activeNodes": [
+        "deploy"
+      ]
+    },
+    {
+      "label": "4. Monitorizar y revertir",
+      "note": "Las alarmas de CloudWatch activan reversión automática si suben los errores.",
+      "activeNodes": [
+        "verify"
+      ]
+    }
+  ]
+}
+```
+
+## Conectar buildspec.yml y appspec.yml entre etapas de forma limpia
 
 El pipeline del equipo:
 
@@ -104,27 +224,31 @@ aws codepipeline put-approval-result --pipeline-name orders-pipeline \
   --token "$APPROVAL_TOKEN"
 ```
 
-## Errores comunes
+:::predict ¿Qué archivo define las fases, comandos y artefactos de salida en AWS CodeBuild?
+El archivo `buildspec.yml` define las fases, comandos, informes y artefactos para CodeBuild.
+:::
 
+:::warning Evitar correcciones manuales en consola que diverjan del control de versiones
 - **Recompilar en cada etapa.** Compila una vez y pasa el artefacto. Una recompilación en producción puede no coincidir con lo que se probó.
 - **Despliegues entre cuentas que fallan con acceso denegado a los artefactos.** La clave de los artefactos debe ser administrada por el cliente y su política de clave debe permitir los roles de la cuenta de destino; la política del bucket también.
 - **Sin registro de aprobación.** Usa una acción de aprobación manual con pocos aprobadores en lugar de un mensaje de chat.
 - **Ejecutar CloudFormation directamente en producción sin conjunto de cambios.** Un recurso reemplazado (por ejemplo, una tabla de DynamoDB renombrada) puede borrar datos. Revise los conjuntos de cambios en producción.
 - **CodeBuild no puede llegar a una base de datos privada.** Configura el proyecto para ejecutarse en la VPC con subredes y grupos de seguridad.
 - **Claves de acceso de larga duración para el pipeline.** Usa roles de servicio y conexiones, nunca claves de usuarios de IAM en variables de compilación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Asignar responsabilidades entre CodePipeline, CodeBuild y CodeDeploy
 - Use un pipeline existente para revisar las acciones de origen, compilación, pruebas, aprobación y despliegue en CodePipeline, CodeBuild y CodeDeploy.
 - Elija los conjuntos de cambios de CloudFormation para los cambios de producción revisados.
 - Conoce los tipos de despliegue de CodeDeploy por plataforma y sus hooks de AppSpec.
 - Use acciones de aprobación manual con notificaciones de SNS y control con IAM.
 - Sabe qué necesita un despliegue entre cuentas: roles asumidos y una clave de KMS administrada por el cliente para los artefactos.
 
-## Resumen
+Puntos clave:
 
 - CodePipeline orquesta etapas y acciones, y pasa los artefactos por un bucket de S3 cifrado.
 - CodeBuild ejecuta compilaciones y pruebas desde un buildspec; CodeDeploy despliega en EC2, Lambda y ECS.
 - Las acciones de CloudFormation crean y ejecutan conjuntos de cambios; SAM delega el desplazamiento del tráfico de Lambda en CodeDeploy.
 - Las aprobaciones manuales ofrecen una puerta de producción registrada y controlada por permisos.
 - Los pipelines entre cuentas asumen roles en las cuentas de destino y usan una clave administrada por el cliente para los artefactos.
+:::

@@ -1,16 +1,93 @@
 ---
 id: dva3-l-2.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: pt-br
-title: "AWS KMS: chaves, criptografia de envelope e políticas de chave"
-summary: "Tipos de chave do KMS, políticas de chave e concessões (grants), as chamadas Encrypt e GenerateDataKey, criptografia de envelope, contexto de criptografia e rotação."
+title: 'AWS KMS: chaves, criptografia de envelope e políticas de chave'
+summary: Tipos de chave do KMS, políticas de chave e concessões (grants), as chamadas Encrypt e GenerateDataKey, criptografia de envelope, contexto de criptografia e rotação.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS Key Management Service concepts
+  checked: 2026-12-13
+  expect:
+  - kms key
+  - data key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: Cryptographic details of AWS KMS
+  checked: 2026-12-13
+  expect:
+  - envelope encryption
+- url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+  title: Encrypt (AWS KMS API reference)
+  checked: 2026-12-13
+  expect:
+  - 4,096 bytes
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: 2026-12-13
+  expect:
+  - key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+  title: Encryption context (AWS KMS)
+  checked: 2026-12-13
+  expect:
+  - encryption context
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotating AWS KMS keys
+  checked: 2026-12-13
+  expect:
+  - rotation period
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-13
+  expect:
+  - creating, storing, and renewing
+  - regional resources
+- url: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html
+  title: What is AWS Private CA?
+  checked: 2026-12-13
+  expect:
+  - private certificate authority
+  - private CAs
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  title: Amazon EC2 key pairs and Amazon EC2 instances
+  checked: 2026-12-13
+  expect:
+  - private key
+  - no way to recover a private key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/infrastructure-security.html
+  title: Infrastructure security in AWS Key Management Service
+  checked: 2026-12-13
+  expect:
+  - requires TLS 1.2
+  - recommends TLS 1.3
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html
+  title: Protecting data by using client-side encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - encrypting your data locally
+  - Amazon S3 receives your objects already encrypted
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+  title: Protecting data with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - Server-side encryption
+  - encrypts your objects before saving them
 ---
 
-## Cenário
-
+:::brief A descriptografia falha porque a política da chave omite a role da aplicação
 Uma aplicação de saúde guarda documentos de pacientes no S3 e alguns tokens pequenos no DynamoDB. O auditor faz três perguntas: quem pode descriptografar estes dados, dá para provar que cada descriptografia foi feita por um serviço autorizado, e o que acontece quando uma chave é rotacionada? Um desenvolvedor tentou criptografar um arquivo de 2 MB chamando diretamente a API `Encrypt` do KMS e recebeu um erro. Você vai aprender como funcionam as chaves do KMS, por que dados grandes precisam de criptografia de envelope e como as políticas de chave decidem o acesso.
+:::
 
-## O que você precisa saber
+## Usar chaves AWS KMS, criptografia de envelope e políticas de chave
 
 ### Chaves do KMS
 
@@ -86,7 +163,69 @@ Na criptografia no servidor, o Amazon S3 recebe o objeto e o criptografa no dest
 
 A criptografia em repouso não protege uma solicitação enviada por uma conexão sem criptografia. O AWS KMS exige TLS 1.2 e recomenda TLS 1.3. Para o S3, envie dados por HTTPS, que protege a conexão com TLS. Uma política de bucket pode negar solicitações quando a condição `aws:SecureTransport` é false. Use HTTPS/TLS tanto no upload quanto no download e trate essa proteção separadamente de SSE-KMS ou da criptografia no cliente.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "Controle de acesso a chaves KMS e criptografia de envelope",
+  "prompt": "Configure as regras mínimas para app_role gerar chaves de dados e descriptografar, negando o agendamento de exclusão da chave.",
+  "trademark": "Simulação no navegador baseada na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role chama kms:GenerateDataKey",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Gerar chaves de dados viabiliza a criptografia de envelope local."
+    },
+    {
+      "label": "app_role chama kms:Decrypt",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "Ative allow-app-decrypt para a aplicação abrir chaves de dados."
+    },
+    {
+      "label": "app_role tenta kms:ScheduleKeyDeletion",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "Roles de aplicação nunca devem agendar exclusão da chave."
+    }
+  ]
+}
+```
+
+## Separar geração de chaves de dados de permissões administrativas da chave
 
 Crie uma chave gerenciada pelo cliente e um alias, depois use-os com a CLI v2:
 
@@ -140,27 +279,31 @@ Se a segunda chamada de `decrypt` usar um `EncryptionContext` diferente, o KMS a
 
 As respostas para o auditor: quem pode descriptografar fica visível na política de chave somada ao IAM, cada chamada é registrada no CloudTrail com o principal e o contexto de criptografia, e a rotação altera apenas o material da chave, então nada é recriptografado.
 
-## Armadilhas comuns
+:::predict Como a criptografia de envelope protege um arquivo de 50 MB usando AWS KMS?
+O KMS gera uma chave de dados, o app criptografa o arquivo localmente, salva a chave criptografada junto ao dado e descarta a chave em texto claro.
+:::
 
+:::warning Evitar enviar cargas maiores que 4 KB diretamente para KMS Encrypt
 - **Tratar o limite de 4.096 bytes como universal.** Ele se aplica a chaves simétricas do KMS. Confira o limite documentado para cada chave e algoritmo assimétrico. Para objetos grandes, escolha criptografia no serviço ou uma biblioteca de criptografia da aplicação. Criptografia de envelope com `GenerateDataKey` é uma opção.
 - **Manter a chave de dados em texto puro.** Use-a e depois descarte-a. Guarde apenas a chave criptografada.
 - **O IAM permite, mas a política de chave não.** O KMS avalia primeiro a política de chave. Adicione o principal ou a instrução do root.
 - **Excluir uma chave que ainda protege dados.** Os dados ficam irrecuperáveis. Desative primeiro, espere e só então exclua.
 - **Contexto de criptografia diferente na descriptografia.** Falha por design. Guarde ou reconstrua o mesmo contexto.
 - **Esperar que a rotação recriptografe os dados.** Não recriptografa. O material antigo continua disponível para descriptografia.
+:::
 
-## Foco do exame
-
+:::exam-lens Avaliar políticas de chave KMS junto com políticas IAM
 - Escolha entre chaves de propriedade da AWS, gerenciadas pela AWS e gerenciadas pelo cliente, a partir das necessidades de controle e de auditoria.
 - Explique a criptografia de envelope e identifique quando `GenerateDataKey` é uma opção adequada para chaves de dados gerenciadas pela aplicação.
 - Diagnostique `AccessDeniedException` entre a política do IAM e a política de chave.
 - Use o contexto de criptografia para amarrar o texto cifrado a uma finalidade, e aplique rotação, desativação e exclusão agendada corretamente.
 - Use `kms:ViaService` e concessões para limitar o uso de chaves.
 
-## Resumo
+Pontos principais:
 
 - O KMS mantém o material da chave dentro do serviço. Chaves gerenciadas pelo cliente dão o maior controle.
 - O `Encrypt` lida com até 4.096 bytes. Dados maiores usam criptografia de envelope com uma chave de dados.
 - A política de chave é o controle de acesso principal e precisa permitir o acesso baseado em IAM quando ele for usado.
 - O contexto de criptografia adiciona metadados autenticados e registrados, que precisam coincidir na descriptografia.
 - A rotação mantém o id da chave e o material antigo. A exclusão tem período de espera de 7 a 30 dias.
+:::

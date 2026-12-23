@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: pt-br
-title: "Índices do DynamoDB, Query versus Scan e consistência de leitura"
-summary: "Índices secundários globais e locais, projeções, comportamento de Query e Scan, paginação e filtros, e leituras fortemente versus eventualmente consistentes."
+title: Índices do DynamoDB, Query versus Scan e consistência de leitura
+summary: Índices secundários globais e locais, projeções, comportamento de Query e Scan, paginação e filtros, e leituras fortemente versus eventualmente consistentes.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
+  title: Global secondary indexes
+  checked: 2026-12-13
+  expect:
+  - global secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
+  title: Local secondary indexes
+  checked: 2026-12-13
+  expect:
+  - local secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html
+  title: Querying tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - query
+  - key condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+  title: Scanning tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - scan
+  - filter
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+  title: DynamoDB read consistency
+  checked: 2026-12-13
+  expect:
+  - strongly consistent
+  - eventually consistent
 ---
 
-## Cenário
-
+:::brief Uma consulta administrativa lenta depende de um Scan custoso
 A tabela de pedidos da lição anterior tem como chave `customerId` e `orderKey`. Agora o armazém quer "todos os pedidos com status `OPEN`, do mais antigo para o mais novo", e o atendimento ao cliente quer "os pedidos deste cliente ordenados pelo total". Um desenvolvedor propõe um `Scan` noturno com um filtro. A tabela tem 80 milhões de itens, então esse scan lê tudo, custa uma fortuna e é lento. Você vai usar índices secundários e `Query`, e explicar por que um filtro não torna um scan barato. Você também vai resolver um relatório de bug em que um usuário atualiza o endereço e, por um momento, vê o antigo.
+:::
 
-## O que você precisa saber
+## Comparar LSI, GSI, Query versus Scan e consistência de leitura
 
 ### Query e Scan
 
@@ -68,7 +100,7 @@ No relatório de bug: o usuário atualizou o endereço, a leitura seguinte foi e
 
 **Usar um `Scan` no caminho da requisição.** Ele não escala. Adicione um índice.
 
-## Como funciona na prática
+## Escolher leituras fortemente consistentes ou eventualmente consistentes
 
 Adicione um GSI esparso para os pedidos em aberto. Somente os pedidos em aberto têm `openSince`:
 
@@ -130,27 +162,31 @@ t.scan(FilterExpression="#s = :o",
 
 Isso lê a tabela inteira (até 1 MB por página, muitas páginas) e cobra capacidade por cada item lido, mesmo que só os pedidos abertos voltem.
 
-## Armadilhas comuns
+:::predict Você pode solicitar leituras fortemente consistentes ao consultar um Global Secondary Index (GSI) do DynamoDB?
+Não. GSIs suportam apenas leituras eventualmente consistentes porque as atualizações são replicadas de forma assíncrona.
+:::
 
+:::warning Evitar colocar Scan em caminhos sensíveis à latência
 - **Filtrar em vez de modelar a chave.** Uma expressão de filtro não reduz a capacidade consumida.
 - **Ignorar `LastEvaluatedKey`.** Você recebe o primeiro 1 MB e acha que é tudo.
 - **Esperar consistência forte de um GSI.** Ela não está disponível. Leia a tabela base, ou aceite dados desatualizados.
 - **GSI com capacidade insuficiente.** A limitação dele desacelera as gravações da tabela base. Use o modo sob demanda ou provisione corretamente.
 - **Planejar adicionar um LSI depois.** Ele precisa existir na criação da tabela.
 - **Projetar `ALL` em todos os lugares.** Isso multiplica o custo de armazenamento e de gravação. Projete apenas o que a consulta precisa.
+:::
 
-## Foco do exame
-
+:::exam-lens Identificar quando um GSI exige consistência eventual
 - Escolha um GSI ou um LSI a partir do requisito (nova chave de partição, mesma chave de partição, consistência forte, criação posterior).
 - Diferencie `Query` e `Scan`, explique o que um filtro realmente economiza e pagine com `LastEvaluatedKey`.
 - Escolha o tipo de projeção que atende a uma consulta com o menor custo.
 - Escolha leituras eventualmente ou fortemente consistentes e diga a consequência na capacidade.
 - Reconheça índices esparsos e a contrapressão que um GSI causa nas gravações.
 
-## Resumo
+Pontos principais:
 
 - `Query` usa a chave de partição. `Scan` lê tudo. Filtros são aplicados depois da leitura.
 - As chamadas devolvem no máximo 1 MB por página. Use `LastEvaluatedKey` para continuar.
 - GSIs: chaves diferentes, a qualquer momento, até 20, somente eventualmente consistentes, capacidade própria.
 - LSIs: mesma chave de partição, chave de classificação diferente, apenas na criação, até 5, permitem leituras fortes.
 - Leituras eventualmente consistentes custam metade das fortemente consistentes.
+:::

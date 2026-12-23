@@ -1,16 +1,38 @@
 ---
 id: dva3-l-1.3d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: ja
-title: "Amazon ElastiCacheとDynamoDB Acceleratorによるキャッシュ戦略"
-summary: "遅延読み込み、ライトスルー、TTLの戦略、ElastiCacheのエンジン、DynamoDB向けのDAX、AWSでほかにキャッシュが使われる場所について説明します。"
+title: Amazon ElastiCacheとDynamoDB Acceleratorによるキャッシュ戦略
+summary: 遅延読み込み、ライトスルー、TTLの戦略、ElastiCacheのエンジン、DynamoDB向けのDAX、AWSでほかにキャッシュが使われる場所について説明します。
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  title: Caching strategies (Amazon ElastiCache)
+  checked: 2026-12-13
+  expect:
+  - lazy loading
+  - write-through
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+  title: In-memory acceleration with DynamoDB Accelerator (DAX)
+  checked: 2026-12-13
+  expect:
+  - dax
+  - microsecond
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
 ---
 
-## シナリオ
-
+:::brief 読み込み集中のカタログ照会がセール時の DB CPU を押し上げた
 ニュースサイトは、同じ2,000件の人気記事を、毎分数千回データベースから読み取っています。データベースのCPU使用率は80パーセントに達し、ページの表示時間は2倍になりました。編集者からは、誤字を直した後も古い文章が1時間表示されたままになるという苦情も寄せられています。キャッシュは負荷を解決しますが、不適切な戦略を選ぶと、古いデータ、再起動後のコールドスタート、誰も読まない記事で埋まるキャッシュといった問題を招きます。この章では、キャッシュ戦略とサービスを選びます。
+:::
 
-## 押さえておくべきこと
+## Amazon ElastiCache と DynamoDB Accelerator (DAX) を比較する
 
 ### キャッシュを使う理由
 
@@ -52,7 +74,7 @@ ElastiCacheのドキュメントでは、次の戦略が説明されています
 
 **ユーザー単位のデータを共有キーでキャッシュすること。** あるユーザーが別のユーザーのデータを見てしまいます。キーにユーザーまたはテナントを含めてください。
 
-## 実際の仕組み
+## cache-aside、write-through、TTL 無効化パターンを適用する
 
 TTLと無効化を組み合わせた遅延読み込みを実装します。この例では、ElastiCacheのエンドポイントに対して、Python用の`redis`クライアントを使います。
 
@@ -104,27 +126,31 @@ item = table.get_item(Key={"sku": "A-100"})["Item"]   # served from the item cac
 
 導入後は測定します。キャッシュのヒット率、エビクション、データベースの読み取り負荷を監視してください。ヒット率が低い場合は、TTLが短すぎるか、キーが細かすぎるか、作業セットがメモリに収まっていないことを意味します。
 
-## よくある落とし穴
+:::predict DynamoDB ベースのカタログを最小限のコード変更でマイクロ秒レイテンシにしたい場合、最適なキャッシュは何ですか。
+DynamoDB 専用に設計された API 互換インメモリキャッシュの DynamoDB Accelerator (DAX) が適します。
+:::
 
+:::warning 強い整合性が必須で頻繁に変わるデータを無計画にキャッシュしない
 - **無効化の計画がないこと。** 利用者は、TTLが切れるまで古いデータを見続けます。書き込みのときにキーを削除または更新し、ビジネス上の許容範囲に合うTTLを選んでください。
 - **TTLなしでキャッシュすること。** キャッシュは古くて使われないデータで埋まり、役立つキーを追い出してしまいます。
 - **多くのキーに同じTTLを設定すること。** 大量の期限切れが、データベースへのスパイクを生みます。ジッターを加えてください。
 - **強い整合性の読み取りにDAXを使うこと。** それらはキャッシュを迂回するため、何の利点もありません。
 - **キャッシュを唯一のコピーとして使うこと。** キャッシュは使い捨てです。データベースが引き続き信頼できる唯一の情報源です。
 - **ElastiCacheをアプリのネットワーク経路の外に置くこと。** ElastiCacheはVPC内専用です。Lambda関数がそこに到達するには、VPCの中にいる必要があります(そこへのルートも必要です)。
+:::
 
-## 試験のポイント
-
+:::exam-lens マイクロ秒読み取りの DAX と ElastiCache を使い分ける
 - 示された要件(鮮度、書き込みのコスト、キャッシュ障害への耐性)から、遅延読み込み、ライトスルー、TTLのいずれかを選べるようにします。
 - 読み取りが多く、結果整合性で十分なDynamoDBへのアクセスにはDAXを、それ以外のデータベースや、より豊富なデータ構造にはElastiCacheを選びます。
 - レプリケーション、永続化、データ型の必要性から、Redis互換とMemcachedを選べるようにします。
 - API GatewayやCloudFrontのキャッシュが、バックエンドの負荷をどこで減らすかを見分けられるようにします。
 - 古いデータ、コールドキャッシュ、サンダリングハードの問題を見つけられるようにします。
 
-## まとめ
+重要なポイント:
 
 - キャッシュは、鮮度と引き換えに速度とデータベースの負荷軽減をもたらします。
 - 遅延読み込みは、必要に応じてキャッシュを埋めます。ライトスルーは両方の書き込みが成功した場合に、データベース書き込みと合わせてキャッシュを更新します。書き込み間の障害で古いデータや欠落データが残ることがあります。TTLは古くなる期間に上限を設けます。
 - ElastiCacheは、ValkeyとRedis OSS互換のエンジンとMemcachedを提供します。DAXは、DynamoDB専用でAPI互換のキャッシュです。
 - 強い整合性の読み取りは、DAXを迂回します。
 - 書き込み時に無効化し、TTLにジッターを加え、キャッシュのキーを正しく設計してください。
+:::

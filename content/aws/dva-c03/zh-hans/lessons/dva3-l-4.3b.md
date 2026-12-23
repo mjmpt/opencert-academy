@@ -1,16 +1,49 @@
 ---
 id: dva3-l-4.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
+- dva3-1.2
 lang: zh-hans
-title: "Lambda 性能：冷启动、并发与 VPC 访问"
-summary: "执行环境生命周期、冷启动及其优化方法、预留并发与预置并发、内存调优，以及访问私有 VPC 资源。"
+title: Lambda 性能：冷启动、并发与 VPC 访问
+summary: 执行环境生命周期、冷启动及其优化方法、预留并发与预置并发、内存调优，以及访问私有 VPC 资源。
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: Understanding the Lambda execution environment lifecycle
+  checked: 2026-12-13
+  expect:
+  - init
+  - cold start
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: 2026-12-13
+  expect:
+  - reserved concurrency
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency and provisioned concurrency
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
+  title: Giving Lambda functions access to resources in an Amazon VPC
+  checked: 2026-12-13
+  expect:
+  - subnets
+  - security groups
+- url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  title: Best practices for working with Lambda functions
+  checked: 2026-12-13
+  expect:
+  - handler
 ---
 
-## 场景
-
+:::brief VPC 中的 Lambda 遭遇冷启动与下游连接耗尽
 一个结账 API 运行在 Lambda 上。早上 09:00 第一批客户遇到长达 4 秒的响应，随后一切恢复流畅。在限时抢购期间，该函数触及了并发上限，导致账号中的其他函数也开始被限流；而另一个读取私有 RDS 数据库的函数在被接入 VPC 后，突然无法再访问外部的公共支付 API。这对应了三种不同的 Lambda 行为机制，每一种都有对应的配置参数可以调节。
+:::
 
-## 核心知识
+## 应对冷启动、预置并发与 VPC 网络访问
 
 ### 执行环境生命周期
 
@@ -60,7 +93,55 @@ Lambda 在**执行环境（Execution environment）**中运行您的代码，这
 
 **假定热环境必定复用。** 可以利用缓存提升速度，但绝不能用它来保证正确性。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "诊断 Lambda 冷启动与 VPC 超时",
+  "prompt": "位于 VPC 内的 Lambda 调用 Secrets Manager 超时，并在早高峰出现 Init Duration 飙升。请选择修复措施。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "该函数处于无 NAT 网关也无 VPC 端点的私有子网。超时原因是什么？",
+      "choices": [
+        {
+          "label": "缺少通往 Secrets Manager 的网络路由，应添加接口 VPC 端点或 NAT",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "VPC 内到 Secrets Manager 的连通性得以恢复",
+          "explain": "私有子网没有 NAT 或 VPC 端点就无法访问公网 AWS 端点。"
+        },
+        {
+          "label": "将 Lambda 预留并发提高到 500",
+          "verdict": "avoid",
+          "outcome": "全部 500 个并发调用依然因无路由而超时",
+          "explain": "并发上限无法修复缺失的 VPC 路由。"
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "连通性已恢复，但早高峰仍有数秒 Init Duration。什么措施直接解决冷启动？",
+      "choices": [
+        {
+          "label": "在高峰窗口启用预置并发，并将 SDK 初始化移出 handler",
+          "verdict": "best",
+          "outcome": "预热环境直接承接突发流量，消除冷启动尖峰",
+          "explain": "预置并发预先初始化执行环境以跳过冷启动。"
+        },
+        {
+          "label": "将 Lambda 内存降至 128 MB 以节省启动成本",
+          "verdict": "avoid",
+          "outcome": "CPU 变少使初始化更慢",
+          "explain": "降低内存会同时削减初始化阶段的 CPU。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 复用连接并核查 NAT 或 VPC 端点可达性
 
 诊断 09:00 的响应缓慢问题。在 CloudWatch Logs 中，冷启动会在 REPORT 行显示 `Init Duration`：
 
@@ -112,27 +193,31 @@ aws lambda update-function-configuration --function-name orders-db \
 
 应对限时抢购：通过 Service Quotas 请求提高账号并发配额，为结账别名配置预置并发，并为批处理函数设置预留并发，防止它们挤占结账流程的配额。
 
-## 常见误区
+:::predict 预留并发（reserved concurrency）能否消除 AWS Lambda 冷启动？
+不能。预留并发仅限制并保障最大并发数；预置并发（provisioned concurrency）才会预先初始化执行环境。
+:::
 
+:::warning 避免在不需要访问私有资源时将 Lambda 接入 VPC
 - **在处理程序内部创建客户端。** 每次调用都要重复付出建立连接与初始化的开销，且可能耗尽连接。
 - **在 `$LATEST` 上配置预置并发。** 该操作不受支持。请使用具体版本或别名。
 - **以为预留并发只是保底机制。** 它同时也是硬性上限。设置过低会导致您自己的函数被限流。
 - **将函数接入 VPC 后失去互联网访问能力。** 请添加 NAT 网关或 VPC 终端节点。放进公有子网没有用，因为函数的网络接口不会分配公有 IP。
 - **只调整超时时间。** 内存决定 CPU 性能。请在多个内存规格下进行实测。
 - **未使用代理而在每次调用中新建数据库连接。** 高并发会成倍放大连接数。请使用 RDS Proxy。
+:::
 
-## 考试重点
-
+:::exam-lens 区分预留并发与预置并发
 - 解释 Init、Invoke 与冷启动过程，并判断初始化代码应当放在何处。
 - 根据症状在预留并发与预置并发之间做出选择：防止配额被挤占或保护下游，还是消除冷启动延迟。
 - 通过提高配额、设置预留并发或在前端放置队列来解决限流（`429`）问题。
 - 为 Lambda 函数配置私有网络访问，并使用 NAT 或 VPC 终端节点恢复出站访问。
 - 通过实测调优内存，并使用 RDS Proxy 缓解数据库连接压力。
 
-## 总结
+核心要点：
 
 - Init 代码在每个执行环境中只运行一次。请在处理程序外部创建客户端并加载配置。
 - 并发是指同时运行的执行环境数量。账号配额池由所有函数共享，默认配额为 1,000。
 - 预留并发兼具配额保证与上限限制；预置并发可消除冷启动但需要付费。
 - 仅在需要访问私有资源时才接入 VPC，并为出站调用规划 NAT 网关或 VPC 终端节点。
 - 更多内存意味着更多 CPU 资源，应通过实测来调优。
+:::

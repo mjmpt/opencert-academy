@@ -1,16 +1,62 @@
 ---
 id: dva3-l-1.3e
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
+- dva3-2.1
 lang: ko
-title: "그 밖의 데이터 저장소: S3 객체, 관계형 데이터베이스, 검색"
-summary: "코드에서 Amazon S3 사용하기(사전 서명 URL, 멀티파트 업로드, 버전 관리, 수명 주기), RDS와 Aurora 연결, 검색용 OpenSearch, 접근 패턴에 따라 저장소 고르기를 다룹니다."
+title: '그 밖의 데이터 저장소: S3 객체, 관계형 데이터베이스, 검색'
+summary: 코드에서 Amazon S3 사용하기(사전 서명 URL, 멀티파트 업로드, 버전 관리, 수명 주기), RDS와 Aurora 연결, 검색용 OpenSearch, 접근 패턴에 따라 저장소 고르기를 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - presigned
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+  title: Amazon S3 multipart upload limits (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - 48.8 TiB
+  - maximum object size
+- url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+  title: GetObject byte ranges (Amazon S3 API Reference)
+  checked: 2026-12-23
+  expect:
+  - specified byte range
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/selecting-content-from-objects.html
+  title: Querying data in place with Amazon S3 Select (Amazon S3)
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html
+  title: Versioning workflows (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - versioning
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html
+  title: Amazon RDS Proxy
+  checked: 2026-12-13
+  expect:
+  - connection pool
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service?
+  checked: 2026-12-13
+  expect:
+  - opensearch
 ---
 
-## 시나리오
-
+:::brief 바이너리 업로드가 관계형 DB 백업 창을 부풀렸습니다
 문서 포털에서 사용자는 최대 2GB의 계약서를 업로드하고, 한 시간 동안 유효한 다운로드 링크를 공유하고, 이전 버전을 보관하고, 1년이 지난 파일은 더 저렴한 저장소로 옮기고, 문서 본문 안에서 검색할 수 있어야 합니다. 메타데이터는 관계형이어서 고객, 계약서, 청구서 사이의 조인이 필요합니다. 각 요구 사항은 서로 다른 데이터 저장소를 가리킵니다. 개발자 시험은 **접근 패턴**을 보고 저장소를 고르고, 그 저장소를 사용하는 코드를 작성할 수 있기를 기대합니다.
+:::
 
-## 알아야 할 핵심 내용
+## 데이터 형태에 맞춰 S3, 관계형 DB, 검색 저장소 선택하기
 
 ### 접근 패턴으로 저장소 고르기
 
@@ -54,7 +100,7 @@ Amazon OpenSearch Service는 관리형 검색 및 분석 엔진입니다(오픈 
 
 **쓰기 직후 복제본에서 읽기.** 복제 지연 때문에 오래된 데이터가 보일 수 있습니다. 자신이 쓴 값을 읽어야 한다면 쓰기 측 인스턴스에서 읽으십시오.
 
-## 실무 작동 방식
+## 대용량 객체는 S3에, 메타데이터는 DB에 저장하기
 
 포털의 흐름은 다음과 같습니다.
 
@@ -114,27 +160,31 @@ Lambda에서 Aurora에 연결할 때는 RDS Proxy를 거치고, 코드에 암호
 
 마지막으로 검색 인덱스를 동기화된 상태로 유지하십시오. 테이블의 스트림이나 S3 이벤트에 연결된 함수가 SigV4로 서명한 요청으로 OpenSearch의 `_bulk` 또는 인덱스 API를 호출합니다. 인덱스가 사라지면 원본 시스템에서 다시 만드십시오.
 
-## 흔한 실수
+:::predict API Gateway와 Lambda로 대용량 파일을 보내는 대신 S3 미리 서명된 URL을 사용하는 이유는 무엇입니까?
+임시 제한 권한으로 S3에 직접 업로드하여 페이로드 크기 한도와 불필요한 컴퓨팅 비용을 피할 수 있습니다.
+:::
 
+:::warning 대용량 미디어 BLOB을 트랜잭션 테이블에 직접 저장하지 않기
 - **큰 업로드를 API Gateway나 Lambda로 흘려보내기.** 페이로드 한도와 비용 때문에 실패합니다. 클라이언트에서 사전 서명 URL이나 멀티파트 업로드를 쓰십시오.
 - **단기 자격 증명으로 서명한 사전 서명 URL.** 역할 세션이 끝나면 링크가 `ExpiresIn`보다 일찍 작동을 멈춥니다.
 - **공유를 위해 공개 버킷 쓰기.** 사전 서명 URL이나 CloudFront 서명 URL을 쓰고, S3 퍼블릭 액세스 차단을 켜 두십시오.
 - **멀티파트 업로드를 절대 중단하지 않기.** 고아 파트가 비용을 발생시킵니다. 수명 주기 규칙을 추가하십시오.
 - **Lambda 함수 집합이 RDS에 직접 연결하기.** 규모가 커지면 연결이 바닥납니다. RDS Proxy를 쓰십시오.
 - **OpenSearch를 기본 저장소로 쓰기.** 파생 데이터입니다. 원본은 다른 곳에 두십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 액세스 패턴별 올바른 AWS 데이터 저장소 선택하기
 - 접근 패턴을 저장소에 맞출 수 있어야 합니다. 검색에는 OpenSearch, 관계형 요구에는 Aurora나 RDS를 포함합니다.
 - S3 시나리오에서 사전 서명 URL, 멀티파트 업로드, 버전 관리, 수명 주기 규칙을 올바르게 쓸 수 있어야 합니다.
 - Lambda의 연결 고갈 문제의 해답으로 RDS Proxy를 알아볼 수 있어야 합니다.
 - 읽기 복제본은 읽기 확장용이고, 다중 AZ는 가용성용이라는 것을 알아야 합니다.
 - TTL, 수명 주기 규칙, 백업 보존 기간으로 데이터 수명 주기를 계획할 수 있어야 합니다.
 
-## 요약
+핵심 요약:
 
 - 접근 패턴으로 저장소를 고르십시오. DynamoDB, S3, RDS 또는 Aurora, OpenSearch, 인메모리 캐시가 있습니다.
 - 개발자를 위한 S3 기능에는 사전 서명 URL, 멀티파트 업로드, 버전 관리, 수명 주기, 이벤트가 있습니다.
 - RDS Proxy는 서버리스 클라이언트를 위해 연결을 풀링합니다. 복제본은 읽기를 확장하고, 다중 AZ는 장애 조치를 제공합니다.
 - OpenSearch는 원본 시스템에서 데이터를 받아 검색하는 엔진입니다.
 - 모든 저장소에는 보존과 수명 주기 계획이 필요합니다.
+:::

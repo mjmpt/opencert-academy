@@ -1,16 +1,62 @@
 ---
 id: dva3-l-2.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: ja
-title: "コード内の機密データを管理する: Secrets Manager、Parameter Store、AppConfig"
-summary: "パスワード、API キー、設定をソースコードの外に置く方法を説明します。ローテーションを行う AWS Secrets Manager、Systems Manager Parameter Store の SecureString、AWS AppConfig、そして Lambda でのシークレットのキャッシュを扱います。"
+title: 'コード内の機密データを管理する: Secrets Manager、Parameter Store、AppConfig'
+summary: パスワード、API キー、設定をソースコードの外に置く方法を説明します。ローテーションを行う AWS Secrets Manager、Systems Manager Parameter Store の SecureString、AWS AppConfig、そして Lambda でのシークレットのキャッシュを扱います。
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager?
+  checked: 2026-12-13
+  expect:
+  - secret
+  - rotation
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: 2026-12-13
+  expect:
+  - rotation
+  - lambda
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+  title: AWS Systems Manager Parameter Store
+  checked: 2026-12-13
+  expect:
+  - securestring
+  - parameter
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html
+  title: Managing parameter tiers (Parameter Store)
+  checked: 2026-12-13
+  expect:
+  - advanced
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html
+  title: Use AWS Secrets Manager secrets in AWS Lambda functions
+  checked: 2026-12-13
+  expect:
+  - extension
+  - cache
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-13
+  expect:
+  - feature flag
+  - rollback
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  title: Help protect sensitive log data with masking (CloudWatch Logs)
+  checked: 2026-12-13
+  expect:
+  - audit and mask sensitive data
+  - logs:Unmask
+  - not masked
 ---
 
-## シナリオ
-
+:::brief DB パスワードのローテーションで古いシークレットを保持するワーカーが停止
 決済サービスのセキュリティレビューで、3 つの問題が見つかりました。データベースのパスワードがリポジトリ内の `config.py` ファイルに書かれています。あるサードパーティー API のキーが、Lambda の環境変数に平文で入っていて、2 年間変更されていません。新しいチェックアウトフローを有効にする機能のスイッチは、ハードコードされた `if` 文であるため、インシデントの最中に無効にするには完全なデプロイが必要です。チケットは、シークレットをコードから移すこと、データベースのパスワードを自動的にローテーションすること、そしてリリースなしで機能スイッチを変更できるようにすることを求めています。このレッスンでは、これら 3 つの指摘を解決する AWS の 3 つのサービスと、開発者がそれらから安全に読み取る方法を扱います。
+:::
 
-## 押さえておくべきこと
+## Secrets Manager、Parameter Store、AppConfig を比較する
 
 ### 機密データとみなされるもの
 
@@ -27,7 +73,7 @@ Secrets Manager は、シークレット（テキストまたは JSON のキー�
 
 ### Systems Manager Parameter Store
 
-Parameter Store は、`/payments/prod/db/host` のような階層で設定値を保持します。パラメーターのタイプは `String`、`StringList`、`SecureString` です。**SecureString** の値は KMS キーで暗号化されます。`GetParameter --with-decryption` で復号した値を読み取りますが、この操作には `ssm:GetParameter` と `kms:Decrypt` の両方の権限が必要です。パラメーターには 2 つの層があります。**Standard**（追加料金なし、値は小さい）と **Advanced**（値が大きく、有効期限などのパラメーターポリシーを使え、パラメーターごとに料金がかかる）です。Parameter Store には、組み込みのローテーションはありません。チームは、機密ではない設定を Parameter Store に、ローテーションが必要なシークレットを Secrets Manager に保存することがよくあります。CloudFormation のテンプレートは、動的参照（`{{resolve:ssm:...}}` と `{{resolve:secretsmanager:...}}`）によって両方を参照でき、値をテンプレートのテキストに含めずに済みます。
+Parameter Store は、`/payments/prod/db/host` のような階層で設定値を保持します。パラメーターのタイプは `String`、`StringList`、`SecureString` です。**SecureString** の値は KMS キーで暗号化されます。`GetParameter --with-decryption` で復号した値を読み取りますが、この操作には `ssm:GetParameter` と `kms:Decrypt` の両方の権限が必要です。パラメーターには 2 つの層があります。**Standard**（追加料金なし、値は小さい）と **Advanced**（値が大きく、有効期限などのパラメーターポリシーを使え、パラメーターごとに料金がかかる）です。Parameter Store には、組み込みのローテーションはありません。チームは、機密ではない設定を Parameter Store に、ローテーションが必要なシークレットを Secrets Manager に保存することがよくあります。CloudFormation のテンプレートは、動的参照（`{{resolve:ssm:<parameter-name>}}` と `{{resolve:secretsmanager:<secret-name>}}`）によって両方を参照でき、値をテンプレートのテキストに含めずに済みます。
 
 ### AWS AppConfig
 
@@ -60,7 +106,7 @@ Lambda の環境変数は、KMS キーによって保存時に暗号化されま
 - CloudWatch Logs: 取り込み時に選択した識別子を監査してマスキング
 - IAM: logs:Unmask を承認済みの対応者に限定
 
-## 実際の仕組み
+## シークレットを適切にキャッシュし認証失敗時に更新する
 
 チームは、指摘事項を 1 つずつ修正します。
 
@@ -110,24 +156,27 @@ def get_db_secret():
 
 **5. 機密ではない設定。** テーブル名とパートナー API のベース URL は、`/payments/prod/` の下で Parameter Store に保存します。コールドスタート時に `get_parameters_by_path` を使って 1 回だけ読み取ります。
 
-## よくある落とし穴
+:::predict 組み込みの自動シークレットローテーションとクロスアカウント管理を提供する AWS サービスはどれですか。
+AWS Secrets Manager が Lambda 経由の自動ローテーション、KMS 暗号化、リソースポリシーを提供します。
+:::
 
+:::warning レビューなしで平文シークレットを Lambda 環境変数に入れない
 - **漏えいしたシークレットを、ローテーションせずにコードから削除すること。** シークレットはリポジトリの履歴と古いビルド成果物に残ります。先にローテーションし、そのあとで後始末をしてください。
 - **リクエストごとにシークレットを取得すること。** 遅延、コスト、スロットリングのリスクが増えます。SDK のキャッシュや Lambda 拡張機能でキャッシュし、失敗時に再取得してください。
 - **`*` に対して `secretsmanager:*` を付与すること。** ロールの範囲は、シークレットの ARN と `GetSecretValue` に限定してください。`kms:Decrypt` は、そのシークレットを保護するキーに対してだけ追加してください。
 - **AWS 管理キーを使ったままアカウント間でシークレットを共有すること。** クロスアカウントアクセスには、カスタマー管理の KMS キーが必要です。
 - **復号せずに SecureString を読み取ること。** `WithDecryption` を指定しないと、呼び出しは暗号文を返します。また、ロールには `kms:Decrypt` も必要です。
 - **イベント全体をログに出力すること。** トークンや個人データが CloudWatch Logs に入ってしまいます。フィールドをマスクし、データ保護ポリシーを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens Secrets Manager、Parameter Store、AppConfig を使い分ける
 - シナリオにローテーション、RDS の認証情報、クロスアカウントのシークレットが出てきたら Secrets Manager を選んでください。階層化された設定と低コストの SecureString の値には Parameter Store を選んでください。
 - 機能フラグや、再デプロイなしの設定変更で、段階的なロールアウトとロールバックが必要なら AppConfig を選んでください。
 - Lambda 関数がシークレットを効率よく読み取る方法（キャッシュ、拡張機能）と、必要な IAM と KMS の権限を知っておいてください。
 - 環境変数は機密ではない設定に向いていること、また、コードや変数に入っているシークレットは移動してローテーションしなければならないことを認識してください。
 - 機密データをログやレスポンスに含めないようにする方法を知っておいてください。
 
-## まとめ
+重要なポイント:
 
 - シークレットは、Secrets Manager か Parameter Store の SecureString に置くべきで、コード、テンプレート、平文の環境変数には置いてはいけません。
 - Secrets Manager は、Lambda のローテーション関数、ステージングラベル、カスタマー管理キーによるクロスアカウント共有を提供します。
@@ -135,3 +184,4 @@ def get_db_secret():
 - AppConfig は、検証とアラームによるロールバックを伴って、機能フラグと設定を段階的に配信します。
 - 実行時にはシークレットをキャッシュし、特定のリソースに対して `GetSecretValue` と `kms:Decrypt` だけを付与してください。
 - ログの機密の値はマスクし、漏えいしたものはすべてローテーションしてください。
+:::

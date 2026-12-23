@@ -1,16 +1,46 @@
 ---
 id: dva3-l-1.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "使用 Amazon SQS 与 Amazon SNS 进行消息通信"
-summary: "队列、主题与扇出：标准队列与 FIFO 队列、可见性超时、长轮询、死信队列，以及 SNS 消息过滤。"
+title: 使用 Amazon SQS 与 Amazon SNS 进行消息通信
+summary: 队列、主题与扇出：标准队列与 FIFO 队列、可见性超时、长轮询、死信队列，以及 SNS 消息过滤。
+sources:
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+  title: Amazon SQS visibility timeout
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+  title: Amazon SQS dead-letter queues
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html
+  title: Amazon SQS short and long polling
+  checked: 2026-12-13
+  expect:
+  - long polling
+- url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html
+  title: Amazon SNS message filtering
+  checked: 2026-12-13
+  expect:
+  - filter policy
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+  title: Amazon SQS message quotas
+  checked: 2026-12-13
+  expect:
+  - message retention
+  - visibility timeout
 ---
 
-## 场景
-
+:::brief 一个订单事件需同时分发给履约、账单和分析服务
 一个票务网站每次有人购票时，都会发送确认邮件、更新积分余额并写入审计记录。在购买请求内部同步执行这三项操作会让请求变得缓慢且脆弱。上个月电子邮件提供商宕机了十分钟，导致每一次购票都失败。您将使用 Amazon SNS 和 Amazon SQS 解耦这三项任务，使每项任务都能独立失败、降速或重试，而不影响其他任务。
+:::
 
-## 核心知识
+## 合理组合 Amazon SQS 队列与 Amazon SNS 主题
 
 ### Amazon SQS：队列
 
@@ -70,7 +100,76 @@ Amazon Simple Notification Service (SNS) 采用发布/订阅模式。发布者�
 
 **在循环中使用短轮询。** 它会不断返回空响应并浪费费用。请使用长轮询。
 
-## 实践运作方式
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1c-sns-sqs-fanout",
+  "mode": "flow",
+  "platform": "Amazon SNS and Amazon SQS",
+  "title": "SNS 主题向独立 SQS 队列扇出",
+  "caption": "单次发布的事件会被复制到彼此隔离的队列，避免慢消费者阻塞其他服务。",
+  "trademark": "基于 AWS 官方文档的示意图。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Order API",
+      "sub": "发布一次"
+    },
+    {
+      "id": "sns",
+      "label": "SNS Topic",
+      "sub": "扇出路由"
+    },
+    {
+      "id": "q1",
+      "label": "SQS Billing",
+      "sub": "独立重试"
+    },
+    {
+      "id": "q2",
+      "label": "SQS Shipping",
+      "sub": "独立节奏"
+    },
+    {
+      "id": "dlq",
+      "label": "SQS DLQ",
+      "sub": "隔离异常消息"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 发布订单事件",
+      "note": "生产者只发送一次事件，无需了解每个下游消费者。",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. 通过 SNS 扇出",
+      "note": "SNS 主题将消息复制到每个订阅的 SQS 队列。",
+      "activeNodes": [
+        "sns"
+      ]
+    },
+    {
+      "label": "3. 隔离消费处理",
+      "note": "Billing 与 Shipping 按各自速度消费独立队列。",
+      "activeNodes": [
+        "q1",
+        "q2"
+      ]
+    },
+    {
+      "label": "4. 失败转入 DLQ",
+      "note": "超过 maxReceiveCount 的消息进入死信队列等待排查。",
+      "activeNodes": [
+        "dlq"
+      ]
+    }
+  ]
+}
+```
+
+## 调优可见性超时、长轮询与死信队列（DLQ）
 
 创建主题、三个队列并建立订阅。AWS CLI v2 命令如下所示：
 
@@ -116,27 +215,31 @@ while True:
 
 现在购买处理程序只需向主题发布一次消息即可返回。如果电子邮件提供商宕机，只有 `email-jobs` 会出现积压。积分和审计队列继续正常运行，电子邮件消息则通过可见性超时不断重试，直到提供商恢复，或在五次尝试后进入 DLQ。
 
-## 常见误区
+:::predict 三个独立服务都必须收到每个新订单事件并按各自节奏处理。哪种模式最合适？
+将订单发布到 Amazon SNS 主题，并为每个消费者订阅专属 Amazon SQS 队列（SNS 扇出）。
+:::
 
+:::warning 避免让多个独立消费者争抢同一队列
 - **可见性超时短于处理时间。** 当第一个消费者仍在处理时消息重新出现，导致工作被执行两次。请测量处理耗时，并将超时设在该值之上。
 - **忘记调用 `DeleteMessage`。** 消息会重新出现并不断循环，直到进入 DLQ。务必仅在工作成功后才删除消息。
 - **假设标准队列能保持顺序。** 它们不能。请使用带 `MessageGroupId` 的 FIFO 队列，或让消费者对顺序不敏感。
 - **扇出时未配置队列策略。** 在队列策略允许该主题之前，SNS 无法向队列写入消息。
 - **多个不同任务共用一个队列。** 每个消费者都会争抢本应由其他任务处理的消息。请在主题背后为每个消费者配置独立队列。
 - **DLQ 混用队列类型。** FIFO 队列必须搭配 FIFO DLQ，类型不匹配会被拒绝。
+:::
 
-## 考试重点
-
+:::exam-lens 选择 SQS 标准队列、FIFO、SNS 扇出与 DLQ 配置
 - 区分 SQS（拉取、缓冲、重试）与 SNS（推送、扇出），并将两者结合实现扇出。
 - 需要严格顺序与去重时选择 FIFO，追求高吞吐时选择标准队列，并理解 `MessageGroupId` 的作用。
 - 根据题目描述的症状（重复处理、空接收、消息丢失）调整可见性超时、长轮询、保留期和延迟时间。
 - 使用 `maxReceiveCount` 配置 DLQ，并知道它需要监控和重驱动。
 - 使用 SNS 过滤策略减少不必要的消息投递。
 
-## 总结
+核心要点：
 
 - SQS 持有消息直到消费者将其删除。可见性超时会隐藏已接收的消息，超时到期即触发重试。
 - 标准队列提供至少一次且无序的投递；FIFO 队列在每个消息组内保持顺序并去重。
 - 长轮询（最长 20 秒）是高效的接收方式。
 - DLQ 捕获超过 `maxReceiveCount` 的消息。应对其监控，并在修复原因后执行重驱动。
 - SNS 向多个订阅者发布消息。SNS 到 SQS 的扇出架构为每个消费者提供独立缓冲区，过滤策略则可限制每个订阅者接收的内容。
+:::

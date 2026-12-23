@@ -1,16 +1,50 @@
 ---
 id: dva3-l-3.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
+- dva3-3.1
 lang: es
-title: "Pruebas en entornos de desarrollo: SAM local, versiones y alias de Lambda, etapas de API Gateway"
-summary: "Pruebe el código antes de producción: ejecute funciones Lambda y APIs en local con la CLI de SAM, use eventos de prueba y mocks, y separe los entornos con versiones y alias de Lambda y con etapas y variables de etapa de API Gateway."
+title: 'Pruebas en entornos de desarrollo: SAM local, versiones y alias de Lambda, etapas de API Gateway'
+summary: 'Pruebe el código antes de producción: ejecute funciones Lambda y APIs en local con la CLI de SAM, use eventos de prueba y mocks, y separe los entornos con versiones y alias de Lambda y con etapas y variables de etapa de API Gateway.'
+sources:
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.html
+  title: Introduction to testing with sam local invoke
+  checked: 2026-12-13
+  expect:
+  - sam local invoke
+  - event
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.html
+  title: Introduction to testing with sam local start-api
+  checked: 2026-12-13
+  expect:
+  - sam local start-api
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html
+  title: Manage Lambda function versions
+  checked: 2026-12-13
+  expect:
+  - $latest
+  - version
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html
+  title: Create an alias for a Lambda function
+  checked: 2026-12-13
+  expect:
+  - alias
+  - weight
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html
+  title: Use stage variables for a REST API in API Gateway
+  checked: 2026-12-13
+  expect:
+  - stage variable
 ---
 
-## Escenario
-
+:::brief Un error llega a staging porque las pruebas omitieron el enrutamiento por alias
 Un desarrollador cambia la lógica de descuentos de una función de pedidos. Hoy la única forma de probarla es desplegar en la cuenta compartida de desarrollo y hacer clic por la aplicación, lo que tarda diez minutos por intento. Además, dos veces este mes un cambio sin probar llegó a la función que usa el tráfico de producción, porque todos despliegan en `$LATEST`. El responsable del equipo abre un ticket: los desarrolladores deben probar en local con eventos realistas, cada entorno debe llamar a su propia versión del código y la API debe enviar el tráfico de desarrollo, pruebas y producción a la función correspondiente sin código separado. Esta lección muestra las herramientas para ello.
+:::
 
-## Lo que necesita saber
+## Probar localmente con SAM CLI, versiones/alias de Lambda y etapas API
+
 ### Niveles de prueba para código sin servidor
 
 - **Pruebas unitarias** ejecutan la lógica del manejador con llamadas de AWS simuladas (por ejemplo `botocore.stub.Stubber` o `moto` en Python, `aws-sdk-client-mock` en JavaScript). Son rápidas y se ejecutan en cada commit.
@@ -31,11 +65,11 @@ Las ejecuciones locales usan las credenciales de su perfil cuando el código lla
 
 ### Versiones de Lambda
 
-Cuando **publica una versión**, Lambda toma una instantánea del código y de la configuración de la función y le asigna un número (1, 2, 3...). Una versión publicada es inmutable. `$LATEST` es la copia editable y no publicada. Una versión tiene su propio ARN (`...:function:orders:7`), así que un cliente que llama a la versión 7 siempre obtiene el mismo código.
+Cuando **publica una versión**, Lambda toma una instantánea del código y de la configuración de la función y le asigna un número (1, 2, 3). Una versión publicada es inmutable. `$LATEST` es la copia editable y no publicada. Una versión tiene su propio ARN (`arn:aws:lambda:region:account:function:orders:7`), así que un cliente que llama a la versión 7 siempre obtiene el mismo código.
 
 ### Alias de Lambda
 
-Un **alias** es un puntero con nombre a una versión, por ejemplo `dev`, `test` y `prod`, con su propio ARN (`...:function:orders:prod`). Los orígenes de eventos, las integraciones de API Gateway y otros servicios deben llamar a un alias, nunca a `$LATEST`. Promocionar una versión significa actualizar el alias a una nueva versión; revertir significa volver a apuntar a la anterior. Un alias también puede tener una **configuración de enrutamiento ponderado**: enviar, por ejemplo, el 90 por ciento de las invocaciones a la versión 7 y el 10 por ciento a la versión 8. Esa es la base de los despliegues canary (que se tratan en las lecciones de CI/CD). Los permisos de un alias son independientes: una política de recursos que permite a API Gateway llamar a `orders:prod` no le permite llamar a `orders:dev`.
+Un **alias** es un puntero con nombre a una versión, por ejemplo `dev`, `test` y `prod`, con su propio ARN (`arn:aws:lambda:region:account:function:orders:prod`). Los orígenes de eventos, las integraciones de API Gateway y otros servicios deben llamar a un alias, nunca a `$LATEST`. Promocionar una versión significa actualizar el alias a una nueva versión; revertir significa volver a apuntar a la anterior. Un alias también puede tener una **configuración de enrutamiento ponderado**: enviar, por ejemplo, el 90 por ciento de las invocaciones a la versión 7 y el 10 por ciento a la versión 8. Esa es la base de los despliegues canary (que se tratan en las lecciones de CI/CD). Los permisos de un alias son independientes: una política de recursos que permite a API Gateway llamar a `orders:prod` no le permite llamar a `orders:dev`.
 
 ### Etapas de API Gateway y variables de etapa
 
@@ -55,7 +89,7 @@ Un **despliegue** de una REST API es una instantánea de la configuración de la
 
 API Gateway puede devolver **integraciones simuladas** (mock integrations): una respuesta sin ningún backend, útil para que los equipos de frontend trabajen antes de que exista el backend. Para los datos, use tablas o buckets separados por entorno (con nombre según el parámetro `Stage` de la plantilla), cargados con registros sintéticos, nunca con copias de datos personales de producción.
 
-## Cómo funciona en la práctica
+## Promover versiones inmutables en lugar de apuntar alias a $LATEST
 
 El desarrollador prueba el cambio de descuentos en local:
 
@@ -100,27 +134,31 @@ aws lambda add-permission --function-name "orders:prod" \
 
 Si la versión 8 se comporta mal en producción, `update-alias --function-version 7` revierte en segundos sin necesidad de una nueva compilación.
 
-## Errores comunes
+:::predict ¿Por qué una etapa productiva de API Gateway debe apuntar a un alias respaldado por una versión publicada y no a `$LATEST`?
+Las versiones publicadas son inmutables, por lo que un alias aporta enrutamiento predecible y reversión instantánea.
+:::
 
+:::warning Evitar editar $LATEST directamente mientras valida una versión
 - **Apuntar las integraciones a `$LATEST`.** Cualquier despliegue cambia el comportamiento de producción. Use alias.
 - **Esperar que las pruebas locales detecten problemas de IAM.** Las ejecuciones locales usan sus propias credenciales. Pruebe los permisos en una etapa de desarrollo desplegada.
 - **Olvidar el permiso de cada alias.** API Gateway devuelve un error 500 ("invalid permissions") cuando la variable de etapa apunta a un alias que no puede invocar.
 - **Editar una versión publicada.** Las versiones son inmutables. Cambie `$LATEST` y publique una nueva versión.
 - **Usar datos de producción en desarrollo.** Usa datos sintéticos y recursos separados por etapa.
 - **Volver a desplegar la API sin desplegar la etapa.** Los cambios en una REST API solo surten efecto cuando crea un despliegue para la etapa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Distinguir versiones inmutables de alias mutables en Lambda
 - Elija el comando de la CLI de SAM para probar localmente una función (`sam local invoke`) o una API (`sam local start-api`), y sepa generar eventos.
 - Explique la diferencia entre versiones y alias de Lambda, y use alias para los entornos y la reversión.
 - Use etapas y variables de etapa de API Gateway para enrutar cada etapa a un alias de Lambda.
 - Sabe cuándo usar mocks (pruebas unitarias, integraciones simuladas de API) y cuándo hace falta un entorno de pruebas desplegado.
 - Reconoce los alias ponderados como la forma de probar una nueva versión con una parte del tráfico.
 
-## Resumen
+Puntos clave:
 
 - Pruebe por capas: pruebas unitarias con mocks, ejecuciones locales con la CLI de SAM y, después, etapas de desarrollo y de pruebas desplegadas.
 - `sam local invoke`, `generate-event`, `start-api` y `start-lambda` cubren las pruebas locales.
 - Una versión de Lambda es una instantánea inmutable; un alias es un puntero móvil, con permisos acotados, a una o dos versiones.
 - Las etapas de API Gateway apuntan a despliegues, y las variables de etapa permiten que una misma API llame a un alias distinto según la etapa.
 - La promoción y la reversión son actualizaciones de alias y de etapas, no recompilaciones.
+:::

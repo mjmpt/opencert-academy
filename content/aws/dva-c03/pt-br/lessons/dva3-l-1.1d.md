@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.1d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: pt-br
-title: "Padrões orientados a eventos com Amazon EventBridge e AWS Step Functions"
-summary: "Barramentos de eventos, regras e padrões de evento, agendamentos e filas de mensagens mortas, e quando uma máquina de estados do Step Functions é o coordenador melhor."
+title: Padrões orientados a eventos com Amazon EventBridge e AWS Step Functions
+summary: Barramentos de eventos, regras e padrões de evento, agendamentos e filas de mensagens mortas, e quando uma máquina de estados do Step Functions é o coordenador melhor.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html
+  title: Amazon EventBridge rules
+  checked: 2026-12-13
+  expect:
+  - rule
+  - event bus
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html
+  title: Amazon EventBridge event patterns
+  checked: 2026-12-13
+  expect:
+  - event pattern
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html
+  title: Using dead-letter queues in EventBridge
+  checked: 2026-12-13
+  expect:
+  - dead-letter
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  title: Handling errors in Step Functions workflows
+  checked: 2026-12-13
+  expect:
+  - retry
+  - catch
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html
+  title: Choosing workflow type in Step Functions
+  checked: 2026-12-13
+  expect:
+  - express
+  - standard
 ---
 
-## Cenário
-
+:::brief O atendimento de pedidos exige ramificações, esperas e compensação
 Uma empresa de logística quer reagir a três coisas: um evento de leitura de uma encomenda vindo da própria aplicação, um arquivo que chega a um bucket do S3 e um job noturno às 02:00. Cada uma deve iniciar um código diferente, e uma nova equipe quer adicionar um quarto consumidor sem mexer nos produtores. Mais tarde, a mesma empresa precisa de um processo de várias etapas de "devolução de encomenda": criar a etiqueta, esperar o cliente ler a etiqueta, estornar o pagamento e compensar se o estorno falhar. Você vai usar o Amazon EventBridge para a primeira necessidade e o AWS Step Functions para a segunda.
+:::
 
-## O que você precisa saber
+## Comparar roteamento com Amazon EventBridge e fluxos AWS Step Functions
 
 ### Amazon EventBridge: barramento, evento, regra, destino
 
@@ -77,7 +109,7 @@ Use o EventBridge para **rotear** eventos para consumidores independentes (coreo
 
 **Coreografar um processo que precisa de reversão.** Muitas regras reagindo umas às outras não conseguem desfazer etapas com facilidade. Use o Step Functions com um caminho `Catch`.
 
-## Como funciona na prática
+## Modelar regras de eventos, retentativas e caminhos Catch explicitamente
 
 Crie um barramento personalizado e duas regras com a AWS CLI v2:
 
@@ -131,27 +163,31 @@ Para o processo de "devolução de encomenda", a ASL abaixo tenta o estorno duas
 }
 ```
 
-## Armadilhas comuns
+:::predict Quando escolher AWS Step Functions em vez de regras diretas do EventBridge?
+Quando o fluxo precisa de transições de estado explícitas, ramos paralelos, esperas, retentativas ou compensação em uma única execução.
+:::
 
+:::warning Evitar esconder estado complexo em chamadas Lambda encadeadas
 - **A regra casa, mas o destino nunca roda.** Verifique a permissão do destino (política de recurso do Lambda, política de fila do SQS, papel IAM). O EventBridge informa a falha na métrica `FailedInvocations`.
 - **Achar que o `PutEvents` é tudo ou nada.** Inspecione o `FailedEntryCount` e tente de novo as entradas que falharam.
 - **Nenhuma DLQ em um destino de regra.** Eventos não entregues são perdidos depois da janela de novas tentativas.
 - **Padrão amplo demais ou com erro de digitação.** Um padrão que nunca casa produz silêncio. Teste com `test-event-pattern` e com um evento de exemplo real.
 - **Usar fluxos Standard para jobs curtos de volume muito alto.** O preço por transição se acumula. Fluxos Express servem melhor nesse caso.
 - **Escrever novas tentativas dentro de cada Lambda de um fluxo.** Declare `Retry` e `Catch` na máquina de estados, para que o comportamento fique visível em um só lugar.
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir coreografia com EventBridge de orquestração com Step Functions
 - Escolha o EventBridge para roteamento e filtragem de eventos para vários destinos, e o Step Functions para fluxos de várias etapas coordenados.
 - Escreva ou leia um padrão de evento e decida se um evento casa com ele.
 - Conheça regras de agendamento (taxa e cron), arquivos e replay, e DLQs para falhas de entrega ao destino.
 - Escolha entre fluxos Standard e Express pela duração, pelo volume e pela necessidade de exatamente uma vez.
 - Aplique `Retry` e `Catch` em uma máquina de estados para tratamento de erros e compensação.
 
-## Resumo
+Pontos principais:
 
 - O EventBridge roteia eventos de um barramento para destinos, com regras que usam padrões de evento ou agendamentos.
 - Adicione política de novas tentativas e uma DLQ aos destinos. Verifique o `FailedEntryCount` depois do `PutEvents`.
 - Arquivo e replay ajudam novos consumidores e a recuperação.
 - As máquinas de estados do Step Functions (ASL) orquestram etapas com Retry, Catch, Choice, Parallel e Map declarados.
 - Fluxos Standard são de longa duração e exatamente uma vez; fluxos Express são curtos e de alto volume.
+:::

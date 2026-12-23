@@ -1,16 +1,72 @@
 ---
 id: dva3-l-3.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: pt-br
-title: "CI/CD com AWS CodePipeline, CodeBuild e CodeDeploy"
-summary: "Crie um pipeline de liberação: estágios e ações do CodePipeline, gatilhos de origem, projetos do CodeBuild, aprovações manuais, ações de implantação do CloudFormation e do CodeDeploy, artefatos e implantação entre contas."
+title: CI/CD com AWS CodePipeline, CodeBuild e CodeDeploy
+summary: 'Crie um pipeline de liberação: estágios e ações do CodePipeline, gatilhos de origem, projetos do CodeBuild, aprovações manuais, ações de implantação do CloudFormation e do CodeDeploy, artefatos e implantação entre contas.'
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline?
+  checked: 2026-12-13
+  expect:
+  - pipeline
+  - stage
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html
+  title: Add a manual approval action to a stage (CodePipeline)
+  checked: 2026-12-13
+  expect:
+  - manual approval
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets
+  checked: 2026-12-13
+  expect:
+  - change set
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Deploy containerized applications by using AWS container orchestration services
+  - Use AWS AI tools to support CI/CD workflows
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html
+  title: Amazon ECS task definitions
+  checked: 2026-12-13
+  expect:
+  - task definition
+  - The Docker image
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## Cenário
-
+:::brief Deploy manual pelo console gera deriva entre teste e produção
 No início de uma janela de mudança, o desenvolvedor recebe um chamado de lançamento para um serviço de pedidos. A organização já executa um pipeline aprovado no CodePipeline. O desenvolvedor precisa confirmar que o artefato passou pelos testes, seguir a ação de aprovação existente, implantar a versão aprovada e verificar a atualização. Outro serviço agora é executado em contêineres, então a mesma revisão também confere a definição da tarefa e a integridade antes de ampliar o tráfego.
+:::
 
-## O que você precisa saber
+## Coordenar Source, Build, Test e Deploy no CodePipeline
 
 ### Conceitos do CodePipeline
 
@@ -56,7 +112,70 @@ A DVA-C03 também inclui ferramentas de IA da AWS que podem apoiar o trabalho de
 
 O AWS Quick para desktop pode delegar tarefas de programação ao Kiro. Um desenvolvedor pode usar esse fluxo para elaborar um script de validação de lançamento e depois executar o script revisado no pipeline existente.
 
-## Como funciona na prática
+```oca-walkthrough
+{
+  "id": "dva3-l-3-3-cicd-pipeline",
+  "mode": "flow",
+  "platform": "AWS CI/CD Services",
+  "title": "Entrega CI/CD automatizada com CodePipeline, CodeBuild e CodeDeploy",
+  "caption": "Cada estágio gera artefatos imutáveis e condiciona a promoção a verificações automatizadas.",
+  "trademark": "Diagrama ilustrativo baseado na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Source",
+      "sub": "Commit dispara execução"
+    },
+    {
+      "id": "build",
+      "label": "CodeBuild",
+      "sub": "Testes buildspec.yml"
+    },
+    {
+      "id": "deploy",
+      "label": "CodeDeploy",
+      "sub": "Rollout appspec.yml"
+    },
+    {
+      "id": "verify",
+      "label": "Verify & Monitor",
+      "sub": "Alarmes e rollback"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Mudança no código dispara pipeline",
+      "note": "O CodePipeline detecta o commit e empacota o artefato de origem.",
+      "activeNodes": [
+        "src"
+      ]
+    },
+    {
+      "label": "2. Compilar e rodar testes",
+      "note": "O CodeBuild compila, executa testes e gera o artefato versionado.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. Implantar com hooks de ciclo de vida",
+      "note": "O CodeDeploy valida pré-tráfego e desloca o tráfego de forma controlada.",
+      "activeNodes": [
+        "deploy"
+      ]
+    },
+    {
+      "label": "4. Monitorar e reverter",
+      "note": "Alarmes do CloudWatch acionam rollback automático se a taxa de erros subir.",
+      "activeNodes": [
+        "verify"
+      ]
+    }
+  ]
+}
+```
+
+## Conectar buildspec.yml e appspec.yml entre os estágios
 
 O pipeline da equipe:
 
@@ -105,27 +224,31 @@ aws codepipeline put-approval-result --pipeline-name orders-pipeline \
   --token "$APPROVAL_TOKEN"
 ```
 
-## Armadilhas comuns
+:::predict Qual arquivo define fases, comandos e artefatos de saída para o AWS CodeBuild?
+O arquivo `buildspec.yml` define fases, comandos, relatórios e artefatos para o CodeBuild.
+:::
 
+:::warning Evitar hotfixes manuais no console divergindo do repositório
 - **Refazer o build em cada estágio.** Faça o build uma vez e passe o artefato adiante. Um novo build em produção pode não corresponder ao que foi testado.
 - **Implantações entre contas falhando com acesso negado nos artefatos.** A chave dos artefatos precisa ser gerenciada pelo cliente, e a política dela precisa permitir os perfis da conta de destino; a política do bucket também.
 - **Nenhum registro de aprovação.** Use uma ação de aprovação manual com poucos aprovadores, em vez de uma mensagem de chat.
 - **Rodar o CloudFormation diretamente em produção sem change set.** Um recurso substituído (por exemplo uma tabela do DynamoDB renomeada) pode apagar dados. Revise os change sets de produção.
 - **O CodeBuild não consegue acessar um banco de dados privado.** Configure o projeto para rodar na VPC, com sub-redes e grupos de segurança.
 - **Chaves de acesso de longa duração para o pipeline.** Use perfis de serviço e conexões, nunca chaves de usuário do IAM em variáveis de build.
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir papéis de CodePipeline, CodeBuild e CodeDeploy
 - Use um pipeline existente para inspecionar ações de origem, build, teste, aprovação e implantação no CodePipeline, CodeBuild e CodeDeploy.
 - Escolha change sets do CloudFormation para mudanças de produção revisadas.
 - Conheça os tipos de implantação do CodeDeploy por plataforma e seus hooks do AppSpec.
 - Use ações de aprovação manual com notificações SNS e controle do IAM.
 - Saiba o que a implantação entre contas exige: perfis assumidos e uma chave do KMS gerenciada pelo cliente para os artefatos.
 
-## Resumo
+Pontos principais:
 
 - O CodePipeline orquestra estágios e ações, passando os artefatos por um bucket S3 criptografado.
 - O CodeBuild roda builds e testes a partir de um buildspec; o CodeDeploy implanta em EC2, Lambda e ECS.
 - As ações do CloudFormation criam e executam change sets; o SAM delega a troca de tráfego do Lambda ao CodeDeploy.
 - Aprovações manuais criam um portão de produção registrado e controlado por permissões.
 - Pipelines entre contas assumem perfis nas contas de destino e usam uma chave gerenciada pelo cliente para os artefatos.
+:::

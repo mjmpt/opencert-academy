@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief One bad SQS record forces retries across the entire Lambda batch
 A payments team keeps every card transaction in a DynamoDB table and wants a fraud check within seconds of each write, without adding code to the payment service. A second feed from a Kinesis stream carries web clickstream events that must be summarized once per minute. A third queue holds image jobs that must not overload a downstream API. All three can be solved with Lambda **event source mappings**, but each source has different batching, ordering and error rules.
+:::
 
-## What you need to know
+## Configure event source mappings for SQS, Kinesis, and DynamoDB Streams
 
 ### What an event source mapping is
 
@@ -89,7 +89,7 @@ DynamoDB Streams records changes to a table (the stream view type picks `KEYS_ON
 
 **Expecting ordering from a standard queue.**
 
-## How it works in practice
+## Enable partial batch response reporting to isolate poison records
 
 Create the mapping for the fraud check, keeping only inserts and large amounts:
 
@@ -134,27 +134,31 @@ aws lambda create-event-source-mapping --function-name image-job \
 
 For the minute-by-minute clickstream summary, use a Kinesis mapping with a tumbling window of 60 seconds. The invocation receives the running `state` from the previous batch, adds to it, and on the final invocation of the window returns the totals. Keep the state small, because it has a size limit.
 
-## Common pitfalls
+:::predict How do you prevent one malformed SQS message from causing nine healthy messages in the same Lambda batch to be reprocessed?
+Enable ReportBatchItemFailures on the event source mapping and return only the failed message identifiers in batchItemFailures.
+:::
 
+:::warning Avoid throwing an unhandled error for one invalid message in a batch
 - **Visibility timeout lower than function timeout** on SQS: messages are processed twice.
 - **Not using partial batch response**, so one bad record repeats the whole batch.
 - **Letting a poison record block a stream shard** with infinite retries. Set maximum retry attempts and record age, and an on-failure destination.
 - **Huge batch size with a slow function**: a timeout loses the whole batch and retries it. Match batch size to processing time.
 - **Forgetting stream retention.** If the function is down longer than retention (24 hours by default for Kinesis), records are lost before it can read them.
 - **Reading DynamoDB JSON as plain JSON.** Stream records use typed values such as `{"N": "5"}`. Use the SDK's deserializer.
+:::
 
-## Exam focus
-
+:::exam-lens Match batch size, window, and error-handling options to each source
 - Explain an event source mapping: Lambda polls, batches, invokes synchronously, and handles delete or checkpoint.
 - Tune batch size and batching window, and use filter criteria to avoid needless invocations.
 - Choose the right error controls for queues (visibility timeout, DLQ, partial batch) and streams (retry limit, record age, bisect, on-failure destination).
 - Limit downstream pressure with maximum concurrency or reserved concurrency.
 - Pick the trigger type for S3, API, stream and queue scenarios.
 
-## Summary
+Key takeaways:
 
 - An event source mapping lets Lambda read from SQS, Kinesis, DynamoDB Streams and more, and call your function with batches.
 - Batch size, batching window and filters trade latency against cost and invocation count.
 - Queues retry through visibility timeout and a DLQ. Streams retry in order and can block a shard, so set retry limits, bisect and an on-failure destination.
 - Partial batch responses avoid repeating successful records.
 - Maximum concurrency and reserved concurrency protect downstream systems.
+:::

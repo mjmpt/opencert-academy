@@ -1,16 +1,71 @@
 ---
 id: dva3-l-4.3
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
 lang: ja
-title: "アプリケーションの最適化: キャッシュ、Lambda のメモリと同時実行、メッセージングのパターン"
-summary: "アプリケーションを速く、安くします。API Gateway と CloudFront のキャッシュ、Lambda のメモリ調整とプロビジョニング済み同時実行、DynamoDB と ElastiCache の読み取り経路、SQS によるバッチ処理と非同期処理を扱います。"
+title: 'アプリケーションの最適化: キャッシュ、Lambda のメモリと同時実行、メッセージングのパターン'
+summary: アプリケーションを速く、安くします。API Gateway と CloudFront のキャッシュ、Lambda のメモリ調整とプロビジョニング済み同時実行、DynamoDB と ElastiCache の読み取り経路、SQS によるバッチ処理と非同期処理を扱います。
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+  title: Understand the cache key (CloudFront)
+  checked: 2026-12-13
+  expect:
+  - cache key
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+  title: Configure Lambda function memory
+  checked: 2026-12-13
+  expect:
+  - memory
+  - cpu
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency for a function
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html
+  title: Viewing Lambda function recommendations (Compute Optimizer)
+  checked: 2026-12-13
+  expect:
+  - lambda
+  - memory
+- url: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html
+  title: Handling errors for an SQS event source in Lambda
+  checked: 2026-12-13
+  expect:
+  - partial batch
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html
+  title: 'Content Domain 4: Troubleshooting and Optimization (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to identify optimization opportunities
+  - Detect performance bottlenecks by using AWS services
+- url: https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html
+  title: Coding agents (AWS Quick)
+  checked: 2026-12-13
+  expect:
+  - use Kiro to refactor a module
+  - delegate tasks
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## シナリオ
-
+:::brief トラフィック増加が計算コストとテールレイテンシを押し上げた
 製品カタログ API は、ピーク時に毎秒2,000件のリクエストを処理しています。その大半は、同じ500件の人気商品を読み取っています。月額の請求では、Lambda と DynamoDB の読み取りコストがトラフィックより速く増えています。p99 のレイテンシは、デプロイのたびに900 ms になります。夜間の取り込み関数は、大きなファイルでタイムアウトします。エンジニアリングマネージャーのチケットはこうです。「書き直しなしで、カタログのコストを3分の1削減し、p99 を300 ms 未満に保つこと。」このレッスンでは、開発者が知っておくべき最適化ツールと、その効果を測定する方法を扱います。
+:::
 
-## 押さえておくべきこと
+## キャッシュ、Lambda チューニング、同時実行、メッセージングで最適化する
 
 ### まず測定する
 
@@ -67,7 +122,7 @@ Lambda では、メモリとアーキテクチャ設定に対して実行時間�
 
 AWS Quick は Kiro にモジュールのリファクタリングを依頼できます。提案された変更をレビューし、同じ負荷を実行して、受け入れる前にベースラインと測定値を比較します。
 
-## 実際の仕組み
+## 変更前後で p95/p99 レイテンシとコストを計測する
 
 チームは測定してから、一度に1つずつ変更します。
 
@@ -115,27 +170,31 @@ def handler(event, context):
 
 2週間後の結果: p99 は210 ms になり、Lambda と DynamoDB の読み取りコストは38%下がりました。
 
-## よくある落とし穴
+:::predict Lambda のメモリを増やすと 1 回あたりの請求コストがかえって下がることがあるのはなぜですか。
+メモリ増量で CPU も比例して増え、実行時間が十分短くなることで請求 GB 秒が減る場合があるためです。
+:::
 
+:::warning ベースラインなしに複数変数を同時に調整しない
 - **計測せずに最適化すること。** 変更の前後で、メトリクス、トレース、Compute Optimizer を使ってください。
 - **メモリを減らせば安くなると考えること。** メモリを増やすと、速く終わり、安くなることがあります。テストしてください。
 - **すべてのヘッダーとクエリ文字列をキャッシュキーにすること。** ヒット率がほぼゼロに下がります。応答を変えるものだけを含めてください。
 - **予約済み同時実行とプロビジョニング済み同時実行の混同。** 予約済みは上限を設けてキャパシティを保証し、プロビジョニング済みは環境を事前に初期化してコールドスタートをなくします。
 - **バッチ全体の再試行。** 部分バッチレスポンスがないと、1つの不正なメッセージのせいでバッチ全体が再処理されます。
 - **最新であるべきデータや、ユーザーごとのデータを、キーにユーザーを含めずにキャッシュすること。** あるユーザーが別のユーザーのデータを見てしまう可能性があります。正しいキーを設定しないかぎり、個人化された応答はキャッシュしないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens ボトルネックをキャッシュ、バッチ化、適正サイズ化に結び付ける
 - シナリオに応じてキャッシュの階層（CloudFront、API Gateway キャッシュ、ElastiCache、DAX、関数内）を選び、TTL とキャッシュキーを設定します。
 - Lambda のメモリ、アーキテクチャ、初期化コードを調整して、実行時間とコストを減らします。
 - 予約済み同時実行、プロビジョニング済み同時実行、SnapStart を区別します。
 - 遅い処理を SQS による非同期処理に移し、バッチ処理と部分バッチレスポンスを使います。
 - DynamoDB と S3 のデータアクセスを最適化します。
 
-## まとめ
+重要なポイント:
 
 - 何かを変える前に、メトリクス、トレース、Compute Optimizer で測定します。
 - エッジ、API、インメモリストア、関数の中でキャッシュし、キャッシュキーは慎重に設計します。
 - Lambda のメモリは CPU の量を決めます。最も安い設定は、多くの場合、最も小さい設定ではありません。
 - プロビジョニング済み同時実行と SnapStart はコールドスタートを減らします。予約済み同時実行は上限を設け、保護します。
 - 非同期キュー、バッチ処理、部分バッチレスポンスは、バックグラウンドの処理を速く、安くします。
+:::

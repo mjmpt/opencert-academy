@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: ja
-title: "DynamoDBのキャパシティ、TTL、ストリーム、トランザクション"
-summary: "プロビジョニングとオンデマンドのキャパシティ、読み取りと書き込みのキャパシティユニットの計算、スロットリング、Time to Live、DynamoDB Streams、トランザクションについて説明します。"
+title: DynamoDBのキャパシティ、TTL、ストリーム、トランザクション
+summary: プロビジョニングとオンデマンドのキャパシティ、読み取りと書き込みのキャパシティユニットの計算、スロットリング、Time to Live、DynamoDB Streams、トランザクションについて説明します。
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+  title: DynamoDB capacity modes
+  checked: 2026-12-13
+  expect:
+  - on-demand
+  - provisioned
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - strongly consistent read request of an item up to 4 kb
+  - transactional
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+  title: Using time to live (TTL) in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - time to live
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
+  title: Change data capture with DynamoDB Streams
+  checked: 2026-12-13
+  expect:
+  - stream
+  - 24 hours
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html
+  title: Working with transactions in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - transactwriteitems
 ---
 
-## シナリオ
-
+:::brief タイムセールで DynamoDB の ProvisionedThroughputExceededException が発生
 財務チームはフラッシュセールのサイトを立ち上げようとしています。DynamoDBテーブルには、数日間ほとんどトラフィックがなく、その後10分間で毎秒20,000件の書き込みが発生すると予想されています。セッションは30分後に自動的に期限切れになる必要があります。監査サービスは、テーブルへのすべての変更をほぼリアルタイムで受け取る必要があります。送金処理では、一方の口座から引き落とし、もう一方の口座に入金するか、あるいは何もしないかのどちらかでなければなりません。キャパシティモードを選び、TTL、ストリーム、トランザクションを正しく使う必要があります。
+:::
 
-## 押さえておくべきこと
+## DynamoDB のキャパシティモード、TTL、Streams、トランザクションを管理する
 
 ### キャパシティモード
 
@@ -59,7 +91,55 @@ summary: "プロビジョニングとオンデマンドのキャパシティ、�
 
 **期限切れのアイテムを読んで、それを信用すること。** コードで有効期限を確認してください。
 
-## 実際の仕組み
+```oca-lab
+{
+  "id": "dva3-l-1-3c-dynamodb-throttle",
+  "type": "branch",
+  "title": "タイムセール中の DynamoDB スロットリングを診断する",
+  "prompt": "テーブル全体のメトリクスに余裕があるのに ProvisionedThroughputExceededException が発生しています。正しい手順を選んでください。",
+  "trademark": "AWS 公式ドキュメントに基づくブラウザーシミュレーションです。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "start": "check",
+  "nodes": {
+    "check": {
+      "prompt": "全書き込みが単一パーティションキー (productId=PROMO) に集中しています。原因は何ですか。",
+      "choices": [
+        {
+          "label": "ホットパーティションキーが単一パーティション上限を超えてトラフィックを集中させている",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "余裕のあるテーブル容量下で起きたキー偏りを特定できました",
+          "explain": "不均等なキー分布は合計容量が大きくてもホットパーティションを生みます。"
+        },
+        {
+          "label": "書き込み容量を即座に空けるため TTL を無効化する",
+          "verdict": "avoid",
+          "outcome": "TTL 削除はバックグラウンド処理でありキー偏りは直りません",
+          "explain": "TTL はプロビジョンド書き込みキャパシティを消費しません。"
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "書き込みを複数パーティションへ均等に分散する方法はどれですか。",
+      "choices": [
+        {
+          "label": "高カーディナリティキーまたは書き込みシャーディング接尾辞を追加し各シャードを照会する",
+          "verdict": "best",
+          "outcome": "書き込み負荷が分散しスロットリングが低下しました",
+          "explain": "キー分散によって単一パーティションのボトルネックを解消できます。"
+        },
+        {
+          "label": "セール中に Query を並列 Scan に置き換える",
+          "verdict": "avoid",
+          "outcome": "Scan は大量の読み込み容量を消費し競合を悪化させます",
+          "explain": "Scan は特定項目ではなくテーブル全体を読み取ります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## ホットパーティション、バースト消費、原子更新を診断する
 
 フラッシュセールのテーブルには**オンデマンド**を選び、`expiresAt`でTTLを有効にします。
 
@@ -113,27 +193,31 @@ client.transact_write_items(
 
 代わりにプロビジョニングのテーブルを設定する場合は次のとおりです。6KBのアイテムに対する毎秒400件の強い整合性の読み取りには、400 x 2 = 800 RCUが必要です。1.5KBのアイテムに対する毎秒100件の書き込みには、100 x 2 = 200 WCUが必要です。Application Auto Scalingを追加し、目標の使用率を約70パーセントに設定して、キャパシティが負荷に追随するようにします。
 
-## よくある落とし穴
+:::predict 個別の PutItem/UpdateItem ではなく DynamoDB Transactions を選ぶべきなのはいつですか。
+複数項目を ACID 保証のもとで原子的にまとめて成功または失敗させたい場合です。
+:::
 
+:::warning TTL を秒単位の厳密な削除機構として当てにしない
 - **アイテムサイズを切り上げるのを忘れること。** 1.1KBの書き込みは2 WCU、4.1KBの読み取りは2 RCUです。
 - **TTLを正確なタイマーとして使うこと。** 期限切れの削除は遅れることがあります。正確さが重要な場合は、タイムスタンプでフィルターしてください。
 - **TTLにミリ秒を使うこと。** 属性は秒単位のエポックである必要があります。さもないと、アイテムがまったく期限切れにならないか、誤って期限切れになります。
 - **ストリームがデータを永遠に保持すると想定すること。** レコードは24時間しか利用できません。長く停止したコンシューマーは、レコードを失います。
 - **どこでもトランザクションを使うこと。** コストは2倍で、制限もあります。単一アイテムの原子性には条件付き書き込みを使ってください。
 - **スパイク状の負荷にプロビジョニングのキャパシティを使うこと。** スパイクの間はスロットリングされ、その後は無駄が生じます。オンデマンドか、スケジュールによるスケーリングを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens on-demand、provisioned、トランザクション、Streams を使い分ける
 - アイテムのサイズ、整合性、トランザクションから、RCUとWCUを計算できるようにします。
 - トラフィックのパターンとコストの目標から、オンデマンドかプロビジョニングを選べるようにします。
 - TTL(エポック秒、削除は即時ではない)と、変更処理のためのDynamoDB Streams(24時間、ビューの種類)を正しく使えるようにします。
 - アイテムをまたぐすべてか無かの処理には`TransactWriteItems`を、冪等性には`ClientRequestToken`を選べるようにします。
 - `ProvisionedThroughputExceededException`を診断し、バックオフ、キャパシティ、またはキーの再設計で対応できるようにします。
 
-## まとめ
+重要なポイント:
 
 - 1 RCUは、毎秒1回の強い整合性の4KB読み取りです。1 WCUは、毎秒1回の1KB書き込みです。結果整合性の読み取りのコストは半分で、トランザクションのコストは2倍です。
 - オンデマンドは予測できない、またはスパイク状のトラフィックに向いています。プロビジョニングは安定した負荷に向いており、Auto Scalingを使います。
 - TTLは期限切れのアイテムを無料で削除しますが、即時ではありません。
 - ストリームは、アイテムの変更を24時間記録し、Lambdaやほかのコンシューマーにデータを渡します。
 - トランザクションは、最大100件のアクションをまたいで、すべてか無かで処理されます。
+:::

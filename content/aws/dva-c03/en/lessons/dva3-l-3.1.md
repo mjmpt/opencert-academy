@@ -8,6 +8,10 @@ title: "Preparing deployment artifacts: packaging, AWS SAM and CloudFormation te
 summary: "Build Lambda zip and container image packages, describe infrastructure with AWS SAM and CloudFormation, use parameters, outputs and intrinsic functions, and manage dependencies and configuration per environment."
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html
+    title: "AWS CLI describe-stacks command reference"
+    checked: 2026-12-23
+    expect: ["describe-stacks", "OutputValue"]
   - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
     title: "Deploying Lambda functions as .zip file archives"
     checked: 2026-12-13
@@ -52,13 +56,14 @@ review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
+
 ---
 
-## Scenario
-
+:::brief Deployment fails because template references unbundled code
 A team ships an order service as three Lambda functions, an API Gateway API and a DynamoDB table. Today a developer zips the code on a laptop and uploads it in the console. Last week a deployment failed in production because the laptop had a newer version of a library than the one tested, and nobody could say which code was running. The change ticket asks for a repeatable artifact: the same package built once, stored with a version, and deployed by a template to dev, test and prod with only the settings changing. This lesson covers how to prepare that artifact and the template that deploys it.
+:::
 
-## What you need to know
+## Package artifacts with AWS SAM and CloudFormation templates
 
 ### What an artifact is
 
@@ -115,7 +120,52 @@ DVA-C03 explicitly includes managing container images for deployment. Build from
 
 Keep environment values outside the artifact. AWS AppConfig can deliver application configuration, and Systems Manager Parameter Store or Secrets Manager can hold values that require protected access. API Gateway stages give a REST API stage-specific invocation URLs. Stage variables can select a matching Lambda alias or integration setting. A custom domain can map a public path to an API stage. These settings let one API definition serve dev and prod while preserving separate endpoints and configuration. Confirm each deployed stage points to the intended alias, domain mapping, and account resources before a release.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-3-1-cfn-output-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "artifact.yaml",
+  "title": "Show the bucket name in CloudFormation stack outputs",
+  "prompt": "Update artifact.yaml so ArtifactsBucket uses Type: AWS::S3::Bucket and Outputs exposes BucketName using !Ref ArtifactsBucket.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: Build artifact bucket\nResources:\n  ArtifactsBucket:\n    Type: TODO\nOutputs:\n  BucketName:\n    Value: TODO\n",
+  "hint": "Set Type: AWS::S3::Bucket and Value: !Ref ArtifactsBucket",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "Replace every TODO placeholder with the valid CloudFormation resource type or intrinsic reference."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Declares AWS::S3::Bucket resource",
+      "mustMatch": "^ {4}Type: +(?:AWS::S3::Bucket|\"AWS::S3::Bucket\"|\\x27AWS::S3::Bucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "S3 bucket resource declared cleanly.",
+      "failMsg": "Set Type: AWS::S3::Bucket under ArtifactsBucket."
+    },
+    {
+      "name": "Returns BucketName with !Ref ArtifactsBucket",
+      "mustMatch": "^ {4}Value: +!Ref +(?:ArtifactsBucket|\"ArtifactsBucket\"|\\x27ArtifactsBucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "Output resolves the created bucket name dynamically.",
+      "failMsg": "Set Value: !Ref ArtifactsBucket under Outputs.BucketName."
+    }
+  ]
+}
+```
+
+After the stack finishes deploying, open its **Outputs** tab in the CloudFormation console or run the read-only AWS CLI command below. Replace `artifact-store-dev` and the Region with your stack details.
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name artifact-store-dev --region us-east-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue | [0]' \
+  --output text
+```
+
+An example result is `artifact-store-dev-artifactsbucket-ht4tvjc7w9`. If this query returns no bucket name for an existing stack, inspect the full `Outputs` list and check that the deployed template uses the exact key `BucketName`.
+
+## Manage parameters, outputs, and repeatable artifact paths
 
 The team adds a SAM template to the repository:
 
@@ -181,24 +231,27 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 
 In the SAM template that function uses `PackageType: Image` with an `ImageUri` pointing at the immutable tag.
 
-## Common pitfalls
+:::predict What is the purpose of `sam package` (or uploading artifacts to S3) before deploying a CloudFormation stack?
+It uploads local code and nested artifacts to S3 and rewrites the template to reference those S3 URIs so CloudFormation can deploy repeatably.
+:::
 
+:::warning Avoid hardcoding account IDs or local paths inside templates
 - **Rebuilding the artifact for each environment.** You test one build and ship another. Build once, promote the same artifact.
 - **Native dependencies built on the wrong platform.** Use `sam build --use-container` or build on the same architecture as the function (`arm64` or `x86_64`).
 - **Hard-coded environment values in code.** Use parameters, environment variables from the template, or Parameter Store.
 - **Deploying `latest` images.** You lose track of what runs and rollbacks become guesswork. Use immutable tags or digests.
 - **Forgetting `CAPABILITY_IAM` or `CAPABILITY_NAMED_IAM`.** A template that creates IAM roles fails to deploy without the acknowledgment.
 - **Layers on container image functions.** Not supported. Put the files in the image.
+:::
 
-## Exam focus
-
+:::exam-lens Sequence sam build, package, and deploy artifacts properly
 - Choose between a zip package, a layer and a container image for a Lambda function.
 - Read and write SAM and CloudFormation templates: parameters, outputs, `Ref`, `Fn::GetAtt`, `Fn::Sub`, exports.
 - Know what `sam build`, `sam package` and `sam deploy` do and where artifacts are stored.
 - Keep environment-specific configuration outside the artifact.
 - Use ECR settings (immutable tags, scanning, lifecycle) to manage container artifacts.
 
-## Summary
+Key takeaways:
 
 - An artifact is built once, versioned, immutable and promoted through environments.
 - Lambda takes zip packages (with optional layers) or container images from ECR.
@@ -206,3 +259,4 @@ In the SAM template that function uses `PackageType: Image` with an `ImageUri` p
 - SAM shortens serverless templates, and the SAM CLI builds, packages and deploys them.
 - Environment settings come from parameters, variables, Parameter Store, aliases and stages, not from the code.
 - ECR immutable tags and scanning make container artifacts traceable and safer.
+:::

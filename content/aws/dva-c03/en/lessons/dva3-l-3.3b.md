@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Bad release hits 100 percent of users with no rollback buffer
 Three teams share one release calendar. The serverless order team wants new Lambda code to reach a small share of users first. The catalog team runs a containerized service on Amazon ECS behind an Application Load Balancer and needs to switch back in seconds if a release fails. The legacy reporting app runs on Elastic Beanstalk with four instances, and the last all-at-once deployment caused a five-minute outage. The platform lead asks each team to pick a deployment strategy with a clear rollback. This lesson compares the strategies and how to configure each on AWS.
+:::
 
-## What you need to know
+## Compare canary, linear, blue/green, rolling, and immutable deploys
 
 ### The strategies in plain terms
 
@@ -96,7 +96,7 @@ A deployment policy controls how software moves. Health signals decide whether i
 
 Set the bake or wait period long enough to observe representative traffic, but keep the prior version available during that interval. Alarms should measure user-visible failures and latency, not only whether a process is running. Confirm the rollback action in a nonproduction environment, including database compatibility and any external side effects. A rollback restores application code or traffic routing; it does not automatically undo data already written by the new version. Record the deployment identifier, alarm state and target version so the team can explain why traffic shifted or reverted.
 
-## How it works in practice
+## Pair traffic shifting with CloudWatch alarm rollback triggers
 
 **Order team (Lambda)**, in the SAM template:
 
@@ -150,27 +150,31 @@ option_settings:
 
 Four instances stay in service. One extra instance is launched first, then batches of one are replaced.
 
-## Common pitfalls
+:::predict In a canary deployment of 10 percent for 5 minutes, what happens if a linked CloudWatch alarm enters ALARM state?
+CodeDeploy stops the rollout and routes traffic back to the previous healthy version automatically.
+:::
 
+:::warning Avoid all-at-once shifts for high-impact customer endpoints
 - **Canary without alarms.** Traffic shifts after the wait even if errors rise. Always attach alarms.
 - **Confusing canary and linear.** Canary is two steps (small share, then all); linear is many equal steps.
 - **Rolling deployments on a fleet already at capacity.** Users see slow responses. Use an additional batch or immutable.
 - **Terminating the blue environment too soon.** You lose the fast rollback. Keep it for a wait period.
 - **Database changes that only the new version understands.** Blue/green and canary run both versions at once. Make schema changes backward compatible first.
 - **Assuming all at once is free of risk in dev for production-like tests.** It hides problems a gradual rollout would show; test the real strategy in a staging environment.
+:::
 
-## Exam focus
-
+:::exam-lens Pick the rollout strategy that balances risk, speed, and cost
 - Match a requirement (no downtime, fast rollback, full capacity, lowest cost, small blast radius) to a strategy.
 - Know CodeDeploy predefined configurations for Lambda, ECS and EC2, and the default `OneAtATime` for EC2.
 - Configure SAM `DeploymentPreference` with type, alarms and hooks.
 - Compare Elastic Beanstalk policies, including immutable, traffic splitting and URL swap for blue/green.
 - Plan backward-compatible data changes when two versions run together.
 
-## Summary
+Key takeaways:
 
 - Strategies trade speed against risk: all at once, rolling, rolling with batch, immutable, blue/green, canary, linear.
 - Lambda traffic shifting runs on aliases with CodeDeploy canary, linear or all-at-once configurations.
 - ECS blue/green uses two target groups, an optional test listener and a wait before old tasks end.
 - Elastic Beanstalk offers five deployment policies, plus environment URL swap for blue/green.
 - Alarms and hooks turn any gradual strategy into an automatic rollback.
+:::

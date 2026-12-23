@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: ko
-title: "DynamoDB 인덱스, Query와 Scan의 차이, 읽기 일관성"
-summary: "글로벌 및 로컬 보조 인덱스, 프로젝션, Query와 Scan의 동작, 페이지네이션과 필터, 강한 일관성과 최종 일관성 읽기를 다룹니다."
+title: DynamoDB 인덱스, Query와 Scan의 차이, 읽기 일관성
+summary: 글로벌 및 로컬 보조 인덱스, 프로젝션, Query와 Scan의 동작, 페이지네이션과 필터, 강한 일관성과 최종 일관성 읽기를 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
+  title: Global secondary indexes
+  checked: 2026-12-13
+  expect:
+  - global secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
+  title: Local secondary indexes
+  checked: 2026-12-13
+  expect:
+  - local secondary index
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html
+  title: Querying tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - query
+  - key condition
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+  title: Scanning tables in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - scan
+  - filter
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+  title: DynamoDB read consistency
+  checked: 2026-12-13
+  expect:
+  - strongly consistent
+  - eventually consistent
 ---
 
-## 시나리오
-
+:::brief 느린 관리자 조회가 비용이 큰 DynamoDB Scan에 의존합니다
 지난 레슨의 주문 테이블은 `customerId`와 `orderKey`를 키로 씁니다. 이제 창고 팀은 "상태가 `OPEN`인 모든 주문을 가장 오래된 순서로"를 원하고, 고객 서비스 팀은 "이 고객의 주문을 금액순으로 정렬"해 달라고 합니다. 한 개발자는 필터를 건 야간 `Scan`을 제안합니다. 이 테이블에는 항목이 8천만 개 있으므로, 그 스캔은 모든 항목을 읽고, 비용이 엄청나며, 느립니다. 이 레슨에서는 보조 인덱스와 `Query`를 사용하고, 필터가 스캔을 저렴하게 만들지 않는 이유를 설명합니다. 또한 사용자가 주소를 바꾼 뒤 잠시 이전 주소가 보인다는 버그 보고도 해결합니다.
+:::
 
-## 알아야 할 핵심 내용
+## LSI, GSI, Query 대 Scan, 읽기 일관성 비교하기
 
 ### Query와 Scan
 
@@ -68,7 +100,7 @@ DynamoDB는 여러 가용 영역에 데이터를 저장합니다. 쓰기 직후�
 
 **요청 경로에서 `Scan` 사용하기.** 규모가 커지지 않습니다. 인덱스를 추가하십시오.
 
-## 실무 작동 방식
+## 강력한 일관성 대 최종적 일관성 읽기 선택하기
 
 희소 GSI를 열린 주문용으로 추가합니다. `openSince`는 열린 주문에만 들어 있습니다.
 
@@ -130,27 +162,31 @@ t.scan(FilterExpression="#s = :o",
 
 이 호출은 전체 테이블을 읽습니다(페이지당 최대 1MB, 여러 페이지). 열린 주문만 반환되더라도, 읽은 모든 항목에 대해 용량이 청구됩니다.
 
-## 흔한 실수
+:::predict DynamoDB GSI(Global Secondary Index) 쿼리에서 강력한 일관성 읽기를 요청할 수 있습니까?
+아니요. 기본 테이블에서 비동기로 복제되므로 GSI는 최종적 일관성 읽기만 지원합니다.
+:::
 
+:::warning 지연에 민감한 요청 경로에 Scan 넣지 않기
 - **키로 해결하지 않고 필터로 해결하기.** 필터 식은 소비되는 용량을 줄이지 않습니다.
 - **`LastEvaluatedKey`를 무시하기.** 첫 1MB만 받고 그것이 전부라고 생각하게 됩니다.
 - **GSI에서 강한 일관성을 기대하기.** GSI에서는 사용할 수 없습니다. 기본 테이블을 읽거나, 오래된 데이터를 감수하십시오.
 - **GSI 용량을 부족하게 설정하기.** GSI의 스로틀링은 기본 테이블 쓰기를 느리게 합니다. 온디맨드 모드를 쓰거나 적절히 프로비저닝하십시오.
 - **나중에 LSI를 추가할 계획을 세우기.** LSI는 테이블 생성 시점에 있어야 합니다.
 - **어디에서나 `ALL`로 프로젝션하기.** 저장 공간과 쓰기 비용이 몇 배로 늘어납니다. 쿼리에 필요한 속성만 프로젝션하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens GSI가 최종적 일관성만 지원하는 이유 파악하기
 - 요구 사항(새 파티션 키, 같은 파티션 키, 강한 일관성, 나중에 생성)에 따라 GSI 또는 LSI를 고를 수 있어야 합니다.
 - `Query`와 `Scan`을 구분하고, 필터가 실제로 무엇을 절약하는지 설명하며, `LastEvaluatedKey`로 페이지를 넘길 수 있어야 합니다.
 - 쿼리를 최소 비용으로 만족시키는 프로젝션 타입을 고를 수 있어야 합니다.
 - 최종 일관성 또는 강한 일관성 읽기를 고르고, 그에 따른 용량 영향을 설명할 수 있어야 합니다.
 - 희소 인덱스와 쓰기에 대한 GSI 역압(back-pressure)을 알아볼 수 있어야 합니다.
 
-## 요약
+핵심 요약:
 
 - `Query`는 파티션 키를 사용합니다. `Scan`은 모든 것을 읽습니다. 필터는 읽은 뒤에 적용됩니다.
 - 호출 한 번에 페이지당 최대 1MB를 반환합니다. 이어 읽으려면 `LastEvaluatedKey`를 사용하십시오.
 - GSI: 다른 키, 언제든 생성 가능, 최대 20개, 최종 일관성만 제공, 자체 용량을 가집니다.
 - LSI: 같은 파티션 키, 다른 정렬 키, 테이블 생성 시에만 만들 수 있고, 최대 5개, 강한 읽기를 허용합니다.
 - 최종 일관성 읽기의 비용은 강한 일관성 읽기의 절반입니다.
+:::

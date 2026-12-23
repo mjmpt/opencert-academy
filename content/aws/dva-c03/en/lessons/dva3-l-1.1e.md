@@ -8,6 +8,10 @@ title: "Building APIs with Amazon API Gateway"
 summary: REST versus HTTP APIs, Lambda proxy integration, request validation, mapping and status code overrides, throttling, usage plans and CORS.
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.html
+    title: "Control access to REST APIs using JWT authorizers"
+    checked: 2026-12-23
+    expect: ["JWT authorizer", "403 Forbidden"]
   - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html
     title: "Choose between REST APIs and HTTP APIs (Amazon API Gateway)"
     checked: 2026-12-13
@@ -34,11 +38,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Public REST API must throttle abusive callers and authorize tokens
 A mobile app team needs a public API for products and orders. Version one returns whatever the backend returns, and the first week brought three problems: malformed JSON bodies crashed the Lambda function, one partner flooded the API with requests and slowed everyone, and the web front end could not call the API from the browser because of a CORS error. You own the API layer and must fix all three without rewriting the backend.
+:::
 
-## What you need to know
+## Configure API Gateway integrations, stages, throttling, and auth
 
 ### What API Gateway does
 
@@ -84,7 +88,70 @@ Browsers block a web page from calling an API on a different origin unless the A
 
 **Forgetting to redeploy.** Changes to a REST API take effect only when you create a **deployment** to a stage.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1e-apigw-lifecycle",
+  "mode": "flow",
+  "platform": "Amazon API Gateway",
+  "title": "Trace a POST /orders request through an API Gateway REST API",
+  "caption": "This REST API uses a JWT authorizer, request validation, and a Lambda integration.",
+  "trademark": "Illustrative diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "sub": "HTTPS request"
+    },
+    {
+      "id": "auth",
+      "label": "Authorizer",
+      "sub": "JWT / orders.write"
+    },
+    {
+      "id": "throttle",
+      "label": "Stage & Throttle",
+      "sub": "Rate and burst limits"
+    },
+    {
+      "id": "backend",
+      "label": "Integration",
+      "sub": "Lambda or HTTP"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Receive HTTPS request",
+      "note": "API Gateway terminates TLS and matches the configured route and method.",
+      "activeNodes": [
+        "client"
+      ]
+    },
+    {
+      "label": "2. Evaluate authorization",
+      "note": "For POST /orders, the JWT authorizer checks the token. An expired token returns 401. A valid token missing the required orders.write scope returns 403.",
+      "activeNodes": [
+        "auth"
+      ]
+    },
+    {
+      "label": "3. Apply throttling and validation",
+      "note": "A malformed body can return 400 when validation is enabled. Requests over the throttle target can receive 429. These failures stop before the Lambda integration.",
+      "activeNodes": [
+        "throttle"
+      ]
+    },
+    {
+      "label": "4. Invoke backend integration",
+      "note": "Authorized requests invoke the target Lambda or HTTP endpoint and map the response.",
+      "activeNodes": [
+        "backend"
+      ]
+    }
+  ]
+}
+```
+
+## Map backend errors, CORS headers, and request validation cleanly
 
 A Lambda proxy handler that returns correct status codes and CORS headers:
 
@@ -145,24 +212,27 @@ The method must have "API key required" turned on, and the client sends the key 
 
 When the backend is just a table write, an **AWS service integration** can remove the Lambda function: the integration request maps the JSON body to a DynamoDB `PutItem` call and API Gateway assumes a role that allows `dynamodb:PutItem`. Fewer parts means less latency and cost, at the price of VTL templates that are harder to test.
 
-## Common pitfalls
+:::predict An API Gateway endpoint returns 403 or 401 before invoking the Lambda backend. Where should you look first?
+Check the API Gateway authorizer, resource policy, usage plan key, or IAM permissions before investigating the Lambda handler.
+:::
 
-- **Returning the wrong proxy shape.** Missing `statusCode` or a non-string `body` causes `502`. Return `json.dumps(...)`.
+:::warning Avoid exposing backend Lambda functions without explicit auth checks
+- **Returning the wrong proxy shape.** Missing `statusCode` or a non-string `body` causes `502`. Return `json.dumps(payload)`.
 - **CORS only on `OPTIONS`.** The browser still blocks the real response if your function does not send `Access-Control-Allow-Origin`.
 - **Using API keys as authentication.** Anyone can copy a key. Combine with IAM, Cognito, or a Lambda authorizer.
 - **Validating inside Lambda only.** You pay for each bad call. Validate at the gateway.
 - **Ignoring the gateway timeout.** The integration has a maximum time. Long jobs should answer `202 Accepted` and finish asynchronously (queue, Step Functions).
 - **Choosing a REST API when an HTTP API is enough** or the reverse: you cannot add usage plans or request validation to an HTTP API.
+:::
 
-## Exam focus
-
+:::exam-lens Distinguish REST versus HTTP APIs and authorizer behaviors
 - Choose REST, HTTP or WebSocket API from the required features.
 - Know the Lambda proxy response format and the `502` symptom of a bad one.
 - Use request validation with models to reject bad input at the gateway, and mapping templates or integration responses to transform data and override status codes.
 - Apply usage plans, API keys and throttling to protect a backend, and know that keys are not authentication.
 - Fix CORS errors with the right headers on both the preflight and the real response.
 
-## Summary
+Key takeaways:
 
 - API Gateway fronts backends with authentication, throttling, validation and transformation.
 - REST APIs have the most features, HTTP APIs are cheaper and simpler.
@@ -170,3 +240,4 @@ When the backend is just a table write, an **AWS service integration** can remov
 - Models and validators return `400` before the backend runs.
 - Usage plans meter and throttle clients through API keys, which do not authenticate.
 - CORS needs correct headers on the preflight and on the actual response.
+:::

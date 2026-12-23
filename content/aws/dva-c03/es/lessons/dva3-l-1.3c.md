@@ -1,16 +1,49 @@
 ---
 id: dva3-l-1.3c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: es
-title: "Capacidad, TTL, flujos y transacciones de DynamoDB"
-summary: "Capacidad aprovisionada frente a bajo demanda, cálculo de unidades de capacidad de lectura y escritura, limitación de tráfico, tiempo de vida (TTL), DynamoDB Streams y transacciones."
+title: Capacidad, TTL, flujos y transacciones de DynamoDB
+summary: Capacidad aprovisionada frente a bajo demanda, cálculo de unidades de capacidad de lectura y escritura, limitación de tráfico, tiempo de vida (TTL), DynamoDB Streams y transacciones.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html
+  title: DynamoDB capacity modes
+  checked: 2026-12-13
+  expect:
+  - on-demand
+  - provisioned
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+  title: DynamoDB read and write operations
+  checked: 2026-12-13
+  expect:
+  - strongly consistent read request of an item up to 4 kb
+  - transactional
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+  title: Using time to live (TTL) in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - time to live
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
+  title: Change data capture with DynamoDB Streams
+  checked: 2026-12-13
+  expect:
+  - stream
+  - 24 hours
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html
+  title: Working with transactions in DynamoDB
+  checked: 2026-12-13
+  expect:
+  - transactwriteitems
 ---
 
-## Escenario
-
+:::brief Una venta relámpago dispara ProvisionedThroughputExceededException
 El equipo financiero va a lanzar un sitio de venta relámpago. La tabla de DynamoDB verá casi ningún tráfico durante días y luego 20,000 escrituras por segundo durante diez minutos. Las sesiones deben caducar automáticamente a los 30 minutos, un servicio de auditoría necesita cada cambio de la tabla casi en tiempo real, y una transferencia de dinero debe o bien debitar una cuenta y acreditar otra, o no hacer nada. Debe elegir un modo de capacidad y usar TTL, flujos y transacciones correctamente.
+:::
 
-## Lo que necesita saber
+## Gestionar capacidad, TTL, streams y transacciones en DynamoDB
+
 ### Modos de capacidad
 
 | | Bajo demanda | Aprovisionado |
@@ -58,7 +91,55 @@ Un **stream** es un registro ordenado de cambios a nivel de elemento (inserción
 
 **Leer elementos caducados y confiar en ellos.** Compruebe la caducidad en el código.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-1-3c-dynamodb-throttle",
+  "type": "branch",
+  "title": "Diagnosticar throttling en DynamoDB durante una venta relámpago",
+  "prompt": "Las escrituras de compra reciben ProvisionedThroughputExceededException aunque las métricas totales parecen moderadas. Elija la ruta adecuada.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "start": "check",
+  "nodes": {
+    "check": {
+      "prompt": "Todas las escrituras comparten una sola clave de partición (productId=PROMO). ¿Qué explica el throttling?",
+      "choices": [
+        {
+          "label": "Una clave de partición caliente concentra el tráfico más allá del límite de una partición",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "Aísla el sesgo de clave que causa throttling pese a la capacidad disponible",
+          "explain": "Una distribución desigual de claves crea particiones calientes incluso con alta capacidad total."
+        },
+        {
+          "label": "Desactivar TTL para liberar capacidad de escritura de inmediato",
+          "verdict": "avoid",
+          "outcome": "Las eliminaciones TTL son en segundo plano y no corrigen el sesgo de claves",
+          "explain": "TTL no consume unidades de capacidad de escritura aprovisionada."
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "¿Cómo puede el equipo distribuir las escrituras de manera uniforme?",
+      "choices": [
+        {
+          "label": "Añadir una clave de mayor cardinalidad o sufijo de sharding y consultar los fragmentos",
+          "verdict": "best",
+          "outcome": "La carga se reparte entre particiones y baja el throttling",
+          "explain": "Distribuir las claves elimina el cuello de botella de una sola partición."
+        },
+        {
+          "label": "Sustituir llamadas Query por Scans paralelos durante la venta",
+          "verdict": "avoid",
+          "outcome": "Los Scans consumen mucha más capacidad de lectura y agravan la contención",
+          "explain": "Los Scans leen toda la tabla en lugar de ir a ítems específicos."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Diagnosticar particiones calientes, consumo en ráfagas y actualizaciones atómicas
 
 Elija **bajo demanda** para la tabla de venta relámpago y active TTL sobre `expiresAt`:
 
@@ -112,27 +193,31 @@ Si la cuenta A-1 tiene menos de 250, la condición falla, no cambia nada en ning
 
 Para dimensionar una tabla aprovisionada: 400 lecturas fuertemente consistentes por segundo de elementos de 6 KB necesitan 400 x 2 = 800 RCU. 100 escrituras por segundo de elementos de 1.5 KB necesitan 100 x 2 = 200 WCU. Añada Application Auto Scaling con una utilización objetivo de alrededor del 70 por ciento para que la capacidad siga a la carga.
 
-## Errores comunes
+:::predict ¿Cuándo debe elegir transacciones de DynamoDB frente a llamadas PutItem y UpdateItem separadas?
+Use transacciones cuando varios ítems deban confirmarse o revertirse juntos de forma atómica con garantías ACID.
+:::
 
+:::warning Evitar depender de TTL para borrados exactos al segundo
 - **Olvidar redondear los tamaños de los elementos hacia arriba.** Una escritura de 1.1 KB son 2 WCU, una lectura de 4.1 KB son 2 RCU.
 - **Usar TTL como temporizador exacto.** La caducidad puede retrasarse. Filtre por la marca de tiempo cuando la exactitud importe.
 - **TTL en milisegundos.** El atributo debe estar en segundos de época, o los elementos nunca caducan o caducan mal.
 - **Suponer que el stream conserva los datos para siempre.** Los registros están disponibles durante 24 horas. Un consumidor que esté caído más tiempo los pierde.
 - **Transacciones en todas partes.** Cuestan el doble y tienen límites. Use una escritura condicional para la atomicidad de un solo elemento.
 - **Capacidad aprovisionada para una carga con picos.** Limitación durante el pico y desperdicio después. Use bajo demanda o escalado programado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir on-demand, provisioned, transacciones o streams según el caso
 - Calcule las RCU y las WCU según el tamaño del elemento, la consistencia y las transacciones.
 - Elija bajo demanda o aprovisionado según el patrón de tráfico y el objetivo de costo.
 - Use TTL correctamente (segundos de época, eliminación no inmediata) y DynamoDB Streams (24 horas, tipos de vista) para procesar cambios.
 - Elija `TransactWriteItems` para todo o nada entre elementos, y `ClientRequestToken` para la idempotencia.
 - Diagnostique `ProvisionedThroughputExceededException` y responda con retroceso, capacidad o rediseño de la clave.
 
-## Resumen
+Puntos clave:
 
 - 1 RCU es una lectura fuertemente consistente de 4 KB por segundo; 1 WCU es una escritura de 1 KB por segundo. Las lecturas eventualmente consistentes cuestan la mitad, las transacciones el doble.
 - Bajo demanda encaja con tráfico desconocido o con picos; aprovisionado encaja con carga estable y usa autoescalado.
 - TTL elimina los elementos caducados sin costo, pero no de forma instantánea.
 - Los streams registran los cambios de elementos durante 24 horas y alimentan a Lambda y otros consumidores.
 - Las transacciones son todo o nada entre hasta 100 acciones.
+:::

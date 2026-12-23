@@ -46,13 +46,14 @@ review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 ---
-## Scenario
 
+:::brief Generative AI assistant risks leaking PII or calling unapproved tools
 A regional claims team adds an assistant to summarize documents and open follow-up tickets. The application role can invoke every available model. Requests travel through a public egress path, and debug logs contain claim text. A prompt injection in a submitted document could also try to make the assistant open an unauthorized ticket.
 
 The developer needs several independent controls. No single guardrail makes the whole workflow safe. Limit who can call which model, control the network path, filter sensitive data, restrict agent actions, and treat logs as another copy of the input.
+:::
 
-## What you need to know
+## Identify security risks in AWS AI-integrated application flows
 
 ### Scope the application identity
 
@@ -82,7 +83,69 @@ Model invocation logging is disabled by default. When enabled, it can record mod
 
 Before enabling invocation logs, identify the data types the application sends, the destination account and Region, access roles, encryption settings, retention needs, and deletion process. Avoid recording raw prompt content in application debug messages. Use request identifiers, model identifiers, status, latency, and error categories for routine diagnostics. If payload capture is necessary for a limited investigation, use approved access and retention controls and remove the data when the investigation ends.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-2-3-ai-bedrock-policy",
+  "type": "policy",
+  "title": "Least-privilege policy for an AI assistant calling Amazon Bedrock",
+  "prompt": "Enable only InvokeModel for assistant_role and ensure exporting raw training data from the confidential bucket is denied.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "rules": [
+    {
+      "id": "allow-bedrock-invoke",
+      "effect": "ALLOW",
+      "subject": "assistant_role",
+      "action": "bedrock:InvokeModel",
+      "resource": "arn:aws:bedrock:us-east-1::foundation-model/approved-model",
+      "enabled": true
+    },
+    {
+      "id": "allow-confidential-export-legacy",
+      "effect": "ALLOW",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "enabled": true
+    },
+    {
+      "id": "deny-confidential-pii",
+      "effect": "DENY",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "assistant_role invokes approved Bedrock model",
+      "subject": "assistant_role",
+      "action": "bedrock:InvokeModel",
+      "resource": "arn:aws:bedrock:us-east-1::foundation-model/approved-model",
+      "expect": "ALLOW",
+      "explain": "The assistant needs InvokeModel only on the approved model."
+    },
+    {
+      "label": "assistant_role attempts to read confidential PII bucket",
+      "subject": "assistant_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-confidential-pii/*",
+      "expect": "DENY",
+      "explain": "Enable deny-confidential-pii (or disable the legacy Allow) to block unapproved data exposure."
+    },
+    {
+      "label": "assistant_role attempts iam:AttachRolePolicy",
+      "subject": "assistant_role",
+      "action": "iam:AttachRolePolicy",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "No Allow grants IAM privilege changes."
+    }
+  ]
+}
+```
+
+## Enforce least privilege, guardrails, and output validation
 
 During a change review, the team maps each control to a place where it can be enforced. The model role is restricted to the approved inference action and resource. Network engineers create a Bedrock interface endpoint in the workload VPC. The application validates that the signed in adjuster can view a claim before assembling a prompt. A sensitive information filter masks claim identifiers that do not need to reach the model.
 
@@ -98,24 +161,27 @@ The assistant can draft a follow-up ticket, but the ticket API checks the user's
 
 The review record should identify the exact model, API operation, role, endpoint, guardrail, action groups, and logging destination. Recheck the model's current data handling terms when the model or account configuration changes. A private endpoint is useful for traffic isolation, but it does not mean that the application can send any data without review.
 
-## Common pitfalls
+:::predict Why should an AI assistant never execute database writes directly using a wildcard IAM role?
+Prompt injection could steer the model into unintended actions; least-privilege scoping and deterministic validation limit blast radius.
+:::
 
+:::warning Avoid trusting unvalidated LLM outputs for privileged actions
 - Giving the runtime a broad administrator or full access policy. Grant only the inference actions and model resources the workload needs.
 - Assuming a private endpoint encrypts or filters prompts by itself. Use the network path together with IAM, application checks, and data controls.
 - Sending an entire customer record when the model needs only two fields. Minimize the prompt before invoking the model.
 - Treating a guardrail as a substitute for authorization. Check the caller and requested record in application code.
 - Allowing an agent to execute a write operation without an independent server side permission check. Validate the user and arguments at the tool implementation.
 - Enabling invocation logging for debugging without reviewing the payload contents, destination access, and retention. Start with metadata and add payload capture only for an approved need.
+:::
 
-## Exam focus
-
+:::exam-lens Mitigate prompt injection, data leakage, and excessive agency
 - Match a workload role to the inference API action and model resource it needs.
 - Recognize that a VPC interface endpoint provides private connectivity, while IAM still controls API access.
 - Select filtering or masking controls for prompts and responses that may contain sensitive information.
 - Protect agent tool use with scoped authorization, parameter checks, and confirmation for consequential actions.
 - Notice that invocation logs can contain model inputs and outputs, then choose logging and retention controls accordingly.
 
-## Summary
+Key takeaways:
 
 - An AI integration inherits the application's identity, data, network, and logging risks.
 - Limit model invocation permissions to the workload's required actions and resources.
@@ -124,3 +190,4 @@ The review record should identify the exact model, API operation, role, endpoint
 - Check the model's current data handling terms instead of assuming every model has identical retention.
 - Validate tool actions in application code and require confirmation where an action could have significant impact.
 - Treat model invocation and application logs as copies of sensitive data with deliberate access and retention controls.
+:::

@@ -58,11 +58,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Unstructured text logs slow down incident queries during an outage
 After last month's checkout incident, the review found that the team could see Lambda errors but not business impact: nobody knew how many orders failed, which payment provider was slow, or whether gold customers were affected. The action item reads: "Instrument the checkout service. Emit an orders-placed and orders-failed metric per provider, log JSON with a request ID, add trace annotations for provider and customer tier, and alarm on the failure rate." This lesson shows how to write that code and which AWS features to use.
+:::
 
-## What you need to know
+## Instrument structured logs, custom metrics, traces, and alarms
 
 ### Logs, metrics and traces
 
@@ -110,7 +110,7 @@ A healthy process and a ready application are different signals. In Amazon EKS, 
 
 AWS announced that X-Ray SDKs and the daemon entered maintenance mode on February 25, 2026, with releases limited to security fixes. AWS recommends OpenTelemetry instrumentation for new and existing applications. AWS Distro for OpenTelemetry can export traces to X-Ray. When maintaining older code, understand how its SDK and daemon collect trace context. For new instrumentation or planned upgrades, use the current OpenTelemetry guidance and check which collector and endpoint the workload uses.
 
-## How it works in practice
+## Emit JSON logs with request IDs and CloudWatch EMF metrics
 
 The team instruments the checkout handler in Python:
 
@@ -173,27 +173,31 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-failure-rate \
 
 For the legacy app that cannot change, a metric filter counts `"level":"ERROR"` lines in its log group and an alarm watches that count. The same alarm is then attached to the CodeDeploy deployment group, so a release that raises the failure rate rolls back.
 
-## Common pitfalls
+:::predict Why emit CloudWatch Embedded Metric Format (EMF) JSON in logs instead of calling PutMetricData synchronously on every request?
+EMF extracts custom metrics asynchronously from structured logs without adding extra API latency or throttling risk to the request path.
+:::
 
+:::warning Avoid logging secrets, tokens, or raw PII in application output
 - **High-cardinality dimensions.** Each user ID becomes its own metric and the bill grows. Put IDs in logs and trace annotations, not dimensions.
 - **`PutMetricData` on every request in Lambda.** It adds latency and API calls. Use EMF.
 - **Annotations versus metadata.** Only annotations are indexed for filter expressions. Put searchable keys in annotations.
 - **Alarms only on infrastructure metrics.** Users feel errors and latency. Alarm on rates and percentiles.
 - **Noisy single-datapoint alarms.** Use M out of N datapoints and composite alarms.
 - **Logging secrets or full card numbers.** Mask before writing, and use log data protection.
+:::
 
-## Exam focus
-
+:::exam-lens Pick structured logging and EMF over manual PutMetricData loops
 - Choose between `PutMetricData`, Embedded Metric Format and metric filters.
 - Know namespaces, dimensions, resolution and statistics, and avoid high-cardinality dimensions.
 - Add X-Ray annotations, metadata and subsegments, and know which ones are searchable.
 - Write structured JSON logs with request IDs and set log levels.
 - Configure alarms with metric math, datapoints to alarm, missing-data handling and actions.
 
-## Summary
+Key takeaways:
 
 - Instrument with logs, metrics and traces linked by shared IDs.
 - JSON logs with a request ID make queries and correlation easy.
 - EMF turns a log line into a custom metric without an API call; metric filters work on existing logs.
 - X-Ray annotations are indexed for search; metadata holds extra detail.
 - Alarms on user-facing rates, with sensible evaluation settings, catch problems and can roll back deployments.
+:::

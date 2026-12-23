@@ -1,16 +1,68 @@
 ---
 id: dva3-l-1.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: es
-title: "Llamar a AWS desde el código: SDK, CLI, reintentos y resiliencia"
-summary: "Cómo los SDK y la CLI firman y envían las solicitudes, cómo funcionan los reintentos con retroceso exponencial y variación aleatoria, y cómo crear llamadas resilientes a AWS y a servicios de terceros."
+title: 'Llamar a AWS desde el código: SDK, CLI, reintentos y resiliencia'
+summary: Cómo los SDK y la CLI firman y envían las solicitudes, cómo funcionan los reintentos con retroceso exponencial y variación aleatoria, y cómo crear llamadas resilientes a AWS y a servicios de terceros.
+sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - retry
+  - backoff
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html
+  title: Error handling with DynamoDB
+  checked: 2026-12-13
+  expect:
+  - provisionedthroughputexceededexception
+  - exponential backoff
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+  title: Configuration and credential file settings (AWS CLI)
+  checked: 2026-12-13
+  expect:
+  - credentials
+  - profile
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro documentation overview
+  checked: 2026-12-13
+  expect:
+  - Spec-driven coding
+  - generating code, tests
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Carry out a conversation with the Converse API
+  checked: 2026-12-13
+  expect:
+  - Converse API
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html
+  title: DVA-C03 in-scope AWS services
+  checked: 2026-12-13
+  expect:
+  - Amazon Bedrock AgentCore
+  - Amazon Quick
+  - Kiro
+- url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+  title: Converse (Amazon Bedrock Runtime API Reference)
+  checked: 2026-12-13
+  expect:
+  - modelId
+  - stopReason
 ---
 
-## Escenario
-
+:::brief Los reintentos del SDK convierten throttling transitorio en cobros duplicados
 El trabajo de importación de su equipo copia 40,000 registros en Amazon DynamoDB cada noche. Dos veces por semana se interrumpe a mitad de camino con `ProvisionedThroughputExceededException`, y una vez se quedó colgado durante una hora porque la API de precios de un socio dejó de responder. El trabajo llama a AWS mediante el SDK y al socio mediante HTTP simple. Debe lograr que ambas llamadas sobrevivan a fallos breves sin saturar un servicio que ya tiene problemas.
+:::
 
-## Lo que necesita saber
+## Configurar clientes del SDK, reintentos, timeouts y backoff de forma segura
+
 ### Cada servicio de AWS es una API HTTPS
 
 Cada servicio de AWS expone una API HTTPS. Una solicitud indica una acción (`PutItem`, `SendMessage`), lleva parámetros y se **firma** con credenciales mediante Signature Version 4, para que el servicio sepa qué entidad la envió. Rara vez se construye eso a mano:
@@ -97,7 +149,55 @@ Por ejemplo, un servicio de soporte puede enviar un resumen redactado del ticket
 
 Los errores comunes incluyen integrar código generado sin pruebas, enviar datos sensibles sin aprobación de la política, conceder permisos IAM amplios a la aplicación del modelo y ejecutar directamente la salida generada.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "Diagnosticar reintentos del SDK y cobros duplicados",
+  "prompt": "Un worker de pagos observa picos de ThrottlingException y dos cobros duplicados tras una lentitud temporal. Elija el siguiente paso.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "El worker reintenta de inmediato en un bucle sin espera. ¿Qué corrige la tormenta de reintentos de forma segura?",
+      "choices": [
+        {
+          "label": "Usar backoff exponencial acotado con jitter y un token de idempotencia",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "El tráfico de reintentos se suaviza y cesan los cobros duplicados",
+          "explain": "El backoff con jitter reduce la contención y las claves de idempotencia evitan efectos duplicados."
+        },
+        {
+          "label": "Duplicar los reintentos máximos sin espera",
+          "verdict": "avoid",
+          "outcome": "El throttling empeora y aumentan las escrituras duplicadas",
+          "explain": "Reintentar de inmediato satura aún más el servicio afectado."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Una solicitud sigue agotando el tiempo de espera del cliente tras confirmarse en el servidor. ¿Cómo confirmar el estado?",
+      "choices": [
+        {
+          "label": "Reintentar con la misma clave de idempotencia para que el servidor deduplique",
+          "verdict": "best",
+          "outcome": "El servidor devuelve el resultado existente sin cobrar dos veces",
+          "explain": "La idempotencia garantiza reintentos seguros cuando el resultado de red es incierto."
+        },
+        {
+          "label": "Generar un nuevo ID de pedido en cada intento",
+          "verdict": "avoid",
+          "outcome": "Cada reintento genera un cobro independiente",
+          "explain": "Cambiar la clave anula la deduplicación en el servidor."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Combinar reintentos con jitter y claves de idempotencia
 
 Un controlador de soporte recibe un ID de modelo aprobado y un resumen del ticket que el paso de redacción ya sanitizó. La llamada devuelve un borrador en la misma solicitud. Compruebe `stopReason` y envíe el texto a una persona para su revisión antes de usarlo. La salida del modelo sigue siendo contenido no confiable.
 
@@ -177,27 +277,31 @@ Cuando el circuito está abierto, el trabajo escribe el registro en una cola de 
 
 Para comprobar qué credenciales usará la CLI cuando depure un "acceso denegado" en un script, ejecute `aws sts get-caller-identity`. Muestra la cuenta y el ARN de la entidad que resolvió la cadena del SDK, que es la forma más rápida de ver si el trabajo se ejecuta con el rol que cree.
 
-## Errores comunes
+:::predict ¿Por qué añadir jitter al backoff exponencial ayuda durante un breve episodio de throttling?
+El jitter distribuye los reintentos en el tiempo para evitar que todos los clientes vuelvan a golpear el servicio simultáneamente.
+:::
 
+:::warning Evitar reintentos ilimitados en escrituras no idempotentes
 - **Reintentar todo.** `AccessDeniedException` y `ValidationException` volverán a fallar. Reintente solo las limitaciones, los errores 5xx y los errores de red.
 - **Reintentos sin retroceso.** Un bucle de reintentos ajustado convierte una lentitud breve en una caída, porque todos los clientes golpean el servicio a la vez.
 - **Sin tiempos de espera.** Una dependencia colgada deja su Lambda colgada hasta agotar todo su tiempo límite, y paga por la espera.
 - **Ignorar `UnprocessedItems` o los tokens de paginación.** El trabajo informa éxito mientras faltan datos.
 - **Codificar claves de acceso** en el código o en una imagen de contenedor. Use roles y la cadena de credenciales, y guarde las claves locales en perfiles de `~/.aws/credentials`.
 - **Reintentar a ciegas llamadas no idempotentes.** Un "cobrar tarjeta" reintentado puede cobrar dos veces. Use claves de idempotencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Diagnosticar throttling, timeouts y tormentas de reintentos
 - Elija el retroceso exponencial con variación aleatoria para las limitaciones, y sepa que los SDK ya reintentan por defecto.
 - Distingue los errores que deben reintentarse (limitaciones, 5xx) de los que deben corregirse (errores 4xx de autorización y validación).
 - Reconozca el cortacircuitos como el patrón para una dependencia externa que falla, y la cola de mensajes fallidos para el trabajo que sigue fallando.
 - Explique la cadena de proveedores de credenciales y por qué los roles son mejores que las claves incrustadas.
 - Gestione correctamente la paginación y los fallos parciales de los lotes en el código.
 
-## Resumen
+Puntos clave:
 
 - Los SDK y la CLI firman las llamadas a la API y encuentran las credenciales mediante una cadena de proveedores.
 - Reintente las limitaciones y los errores transitorios con retroceso exponencial y variación aleatoria. No reintente errores de autorización ni de validación.
 - Configure tiempos de espera y un número máximo de intentos en cada cliente.
 - Use cortacircuitos, alternativas y claves de idempotencia para las llamadas a terceros.
 - Recorre los tokens de paginación y los `UnprocessedItems` de las llamadas por lotes.
+:::

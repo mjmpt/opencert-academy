@@ -1,16 +1,38 @@
 ---
 id: dva3-l-1.3d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: zh-hans
-title: "使用 Amazon ElastiCache 和 DynamoDB Accelerator 的缓存策略"
-summary: "延迟加载、直写和 TTL 策略、ElastiCache 引擎、用于 DynamoDB 的 DAX，以及缓存适用 AWS 的其他场景。"
+title: 使用 Amazon ElastiCache 和 DynamoDB Accelerator 的缓存策略
+summary: 延迟加载、直写和 TTL 策略、ElastiCache 引擎、用于 DynamoDB 的 DAX，以及缓存适用 AWS 的其他场景。
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  title: Caching strategies (Amazon ElastiCache)
+  checked: 2026-12-13
+  expect:
+  - lazy loading
+  - write-through
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+  title: In-memory acceleration with DynamoDB Accelerator (DAX)
+  checked: 2026-12-13
+  expect:
+  - dax
+  - microsecond
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
 ---
 
-## 场景
-
+:::brief 读密集目录查询在促销期间推高数据库 CPU
 一个新闻网站每分钟从数据库中读取相同的 2,000 篇热门文章数千次。数据库 CPU 达到 80%，页面加载时间翻倍。编辑们还抱怨说，在他们修复错别字后，旧文本仍然显示一个小时。缓存将解决负载问题，但错误的策略会带来过时的数据、重启后的冷启动，或者一个被没人阅读的文章填满的缓存。您需要选择缓存策略和对应服务。
+:::
 
-## 核心知识
+## 对比 Amazon ElastiCache 与 DynamoDB Accelerator (DAX)
 
 ### 为什么需要缓存
 
@@ -52,7 +74,7 @@ ElastiCache 文档描述了以下策略：
 
 **在共享键下缓存每个用户的数据。** 一个用户会看到另一个用户的数据。将用户或租户包含在键中。
 
-## 实践运作方式
+## 应用 cache-aside、write-through 与 TTL 失效模式
 
 实现带有 TTL 和失效机制的延迟加载。以下示例使用 Python 的 `redis` 客户端连接 ElastiCache 终端节点：
 
@@ -104,27 +126,31 @@ item = table.get_item(Key={"sku": "A-100"})["Item"]   # served from the item cac
 
 事后测量：观察缓存命中率、逐出率和数据库读取负载。低命中率意味着 TTL 太短、键过于具体，或者工作集无法装入内存。
 
-## 常见误区
+:::predict DynamoDB 支撑的商品目录需要以最少代码改动实现微秒级读取延迟，哪种缓存最合适？
+DynamoDB Accelerator (DAX) 是专为 DynamoDB 打造的 API 兼容内存缓存。
+:::
 
+:::warning 避免盲目缓存频繁变化的强一致性数据
 - **没有失效计划。** 用户在 TTL 结束前会看到陈旧数据。在写入时删除或更新键，并选择符合业务容忍度的 TTL。
 - **没有 TTL 的缓存。** 缓存会充满陈旧、未使用的数据并逐出有用键。
 - **许多键具有相同的 TTL。** 大规模过期会向数据库发送流量峰值。请添加抖动。
 - **将 DAX 用于强一致性读取。** 那些读取会绕过缓存，没有任何收益。
 - **将缓存作为唯一的副本。** 缓存是可丢弃的。数据库仍然是真实数据源。
 - **将 ElastiCache 放在应用程序的网络路径之外。** 它是纯 VPC 的。Lambda 函数需要位于 VPC 内（具有路由到它的路由）才能访问它。
+:::
 
-## 考试重点
-
+:::exam-lens 在 DynamoDB 微秒读取场景中区分 DAX 与 ElastiCache
 - 根据既定需求（新鲜度、写入成本、对缓存故障的弹性）选择延迟加载、直写或 TTL。
 - 为读取繁重、最终一致的 DynamoDB 访问选择 DAX，为其他数据库或更丰富的数据结构选择 ElastiCache。
 - 根据对复制、持久性和数据类型的需求选择兼容 Redis 的引擎与 Memcached。
 - 识别 API Gateway 或 CloudFront 缓存消除后端负载的位置。
 - 发现陈旧、缓存冷启动和惊群效应问题。
 
-## 总结
+核心要点：
 
 - 缓存以新鲜度换取速度和数据库缓解。
 - 延迟加载按需填充缓存。直写以写入成本保持其最新状态。TTL 限制陈旧性。
 - ElastiCache 提供兼容 Valkey 和 Redis OSS 的引擎以及 Memcached。DAX 是特定于 DynamoDB 的、API 兼容的缓存。
 - 强一致性读取会绕过 DAX。
 - 在写入时失效，向 TTL 添加抖动并正确对缓存键进行命名。
+:::

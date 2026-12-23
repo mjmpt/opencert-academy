@@ -1,16 +1,61 @@
 ---
 id: dva3-l-3.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
 lang: es
-title: "Automatizar las pruebas del despliegue: etapas de prueba, informes de CodeBuild y comprobaciones previas al tráfico"
-summary: "Ejecute pruebas automatizadas dentro del pipeline de entrega: informes de pruebas de CodeBuild, pruebas de integración contra una etapa desplegada, hooks del ciclo de vida de CodeDeploy que validan una nueva versión de Lambda antes del tráfico y comprobaciones de canary de API Gateway."
+title: 'Automatizar las pruebas del despliegue: etapas de prueba, informes de CodeBuild y comprobaciones previas al tráfico'
+summary: 'Ejecute pruebas automatizadas dentro del pipeline de entrega: informes de pruebas de CodeBuild, pruebas de integración contra una etapa desplegada, hooks del ciclo de vida de CodeDeploy que validan una nueva versión de Lambda antes del tráfico y comprobaciones de canary de API Gateway.'
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: 2026-12-13
+  expect:
+  - test report
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  title: AppSpec hooks section (CodeDeploy)
+  checked: 2026-12-13
+  expect:
+  - beforeallowtraffic
+  - afterallowtraffic
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+  title: Set up an API Gateway canary release deployment
+  checked: 2026-12-13
+  expect:
+  - canary
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to generate tests and automate repetitive testing workflows
+  - Create application test events
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## Escenario
-
+:::brief Una compilación rota pasa al despliegue por falta de validación previa
 El servicio de pedidos ya tiene un pipeline, pero su única prueba es "la compilación funcionó". El viernes pasado, una versión superó el pipeline y rompió el proceso de pago porque un nuevo nombre de campo no coincidía con el atributo de la tabla de DynamoDB. El error se habría detectado con una sola llamada a la API desplegada. La revisión posterior al incidente pide tres cosas: que los resultados de las pruebas unitarias se vean en el pipeline, una prueba de integración que llame a la etapa de desarrollo desplegada antes de promocionar la versión y una comprobación que se ejecute contra la nueva versión de Lambda en producción antes de que llegue a ella cualquier tráfico de clientes. Esta lección cubre cómo automatizar esas comprobaciones con servicios de AWS.
+:::
 
-## Lo que necesita saber
+## Automatizar etapas de pruebas, informes de CodeBuild y hooks previos al tráfico
+
 ### Dónde se ejecutan las pruebas en un pipeline
 
 | Etapa | Qué se ejecuta | Herramienta de AWS | La versión falla cuando |
@@ -60,7 +105,7 @@ Use la automatización para reducir repeticiones manuales: ejecute pruebas unita
 
 Kiro puede convertir prompts o especificaciones revisadas en código y pruebas funcionales. El desarrollador puede pedirle un borrador de pruebas unitarias basado en el handler o los criterios de aceptación, y después revisar y ejecutar las pruebas.
 
-## Cómo funciona en la práctica
+## Detener el pipeline temprano ante fallos unitarios, de integración o humo
 
 **Pruebas unitarias con informe** en la etapa de compilación:
 
@@ -147,27 +192,31 @@ def handler(event, context):
 
 SAM envía a la función del hook el ARN de la nueva versión mediante la plantilla (un patrón habitual es una variable de entorno que referencia `CreateOrderFunction.Version`). El rol del hook necesita `lambda:InvokeFunction` sobre la función y `codedeploy:PutLifecycleEventHookExecutionStatus`.
 
-## Errores comunes
+:::predict ¿Qué hook de CodeDeploy valida una nueva versión Lambda antes de desviar tráfico real?
+El hook BeforeAllowTraffic ejecuta comprobaciones previas y detiene el despliegue si fallan.
+:::
 
+:::warning Evitar ignorar códigos de salida distintos de cero en buildspec
 - **Funciones de hook que nunca informan de un estado.** El despliegue espera hasta que el hook agota el tiempo y entonces falla. Llame siempre a `PutLifecycleEventHookExecutionStatus`, también en las rutas de error.
 - **Pruebas de integración contra datos de producción.** Use una etapa de pruebas con sus propios recursos, o solicitudes de simulación (dry-run) con marcas de prueba.
 - **Informes de pruebas configurados, pero archivos en la carpeta equivocada.** Los patrones `base-directory` y `files` deben coincidir con las rutas que escribe su ejecutor de pruebas.
 - **Despliegues sin alarmas.** Un canary sin alarmas solo retrasa una mala versión. Añada alarmas de errores y de latencia.
 - **Pruebas que dependen de los datos de otras.** Las ejecuciones en paralelo fallan de forma aleatoria. Cree y elimine los registros propios de cada prueba.
 - **Saltarse pruebas para ahorrar tiempo.** Acelera con lotes paralelos de CodeBuild en su lugar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Relacionar informes de CodeBuild y hooks de ciclo de vida en CodeDeploy
 - Sitúa las pruebas unitarias, de integración y de humo en la etapa adecuada del pipeline.
 - Configure las fases del buildspec de CodeBuild y la sección `reports` para resultados de pruebas y cobertura.
 - Use los hooks `BeforeAllowTraffic` y `AfterAllowTraffic` de CodeDeploy para Lambda, y recuerde que el hook debe informar de su estado.
 - Asocie alarmas de CloudWatch para que un despliegue revierta automáticamente.
 - Use los despliegues canary de API Gateway para probar un nuevo despliegue con una parte del tráfico de la etapa.
 
-## Resumen
+Puntos clave:
 
 - Automatice las pruebas en cada etapa: unitarias en la compilación, de integración tras el despliegue y de humo antes del tráfico de producción.
 - CodeBuild ejecuta las pruebas definidas en el buildspec y publica informes JUnit y de cobertura.
 - Los hooks de CodeDeploy para Lambda validan una nueva versión antes y después del tráfico, e informan `Succeeded` o `Failed`.
 - Las alarmas durante el desplazamiento del tráfico son una prueba automatizada de producción con reversión.
 - Los canaries de API Gateway envían parte del tráfico de una etapa a un nuevo despliegue antes de promocionarlo.
+:::

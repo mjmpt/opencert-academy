@@ -1,16 +1,54 @@
 ---
 id: dva3-l-2.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: zh-hans
-title: "编程访问、Signature Version 4 与 API 授权模式"
-summary: "CLI 与 SDK 如何进行身份验证（配置文件、SSO、角色凭证、Signature Version 4），以及如何保护 API Gateway 授权方和服务间调用。"
+title: 编程访问、Signature Version 4 与 API 授权模式
+summary: CLI 与 SDK 如何进行身份验证（配置文件、SSO、角色凭证、Signature Version 4），以及如何保护 API Gateway 授权方和服务间调用。
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  title: AWS Signature Version 4 for API requests
+  checked: 2026-12-13
+  expect:
+  - signature version 4
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html
+  title: Using an IAM role in the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - role_arn
+  - source_profile
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
+  title: Configuring IAM Identity Center authentication with the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - sso
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  title: Use API Gateway Lambda authorizers
+  checked: 2026-12-13
+  expect:
+  - lambda authorizer
+  - token
+  - request
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - time-limited permission
+  - presigned URL
 ---
 
-## 场景
-
+:::brief 内部服务调用返回 SignatureDoesNotMatch
 开发人员的笔记本电脑、CI 运行器、Lambda 函数以及本地批处理服务器都需要调用 AWS API，各自使用不同的凭证。安全团队发现上个季度有一个访问密钥被提交到了公共代码仓库，因此要求将所有工作负载迁移到短期凭证。与此同时，合作伙伴需要使用自己的令牌格式调用您的内部 API，并且两个微服务必须在彼此不共享密码的情况下互相调用。您将把每种场景映射到合适的身份验证方法。
+:::
 
-## 核心知识
+## 应用 SigV4 签名与 API 授权模式
 
 ### 凭证的来源
 
@@ -101,7 +139,7 @@ aws s3 presign s3://reports-prod/monthly/report.csv --expires-in 900
 
 - **指望 Lambda 上存在 `~/.aws/credentials`。** 并不存在该文件。角色本身就是凭证。
 
-## 实践运作方式
+## 排查时钟偏差、规范请求头与 IAM 鉴权错误
 
 逐步解决存储密钥的问题。
 
@@ -155,27 +193,31 @@ r = requests.get("https://abc123.execute-api.eu-west-1.amazonaws.com/prod/intern
 
 被调用方的资源策略或调用方角色的策略必须允许在该 API 上执行 `execute-api:Invoke`。
 
-## 常见误区
+:::predict 为什么使用 AWS SDK 通常能避免手动拼装导致的 SignatureDoesNotMatch 错误？
+SDK 会按 Signature Version 4 自动计算规范请求、签名请求头、区域、服务名与时间戳。
+:::
 
+:::warning 避免在官方 SDK 可用时手写 SigV4 签名
 - **将密钥放在代码库、镜像和 CI 变量中。** 请改用角色、SSO 和 OIDC。使用密钥扫描，并立即轮换任何已暴露的密钥。
 - **将 API 密钥当作安全认证。** 它们仅用于识别客户端以便进行限流。
 - **Lambda 授权方缓存了过窄的策略。** 后续对其他路由的调用会在缓存 TTL 期间被拒绝。请返回覆盖整个 API 的策略，或正确设置缓存键。
 - **签名区域或服务名称错误。** 签名会失败并报 `SignatureDoesNotMatch` 或 `InvalidSignatureException`。请检查时钟、区域和服务名称。
 - **在后端完全不验证用户权限。** 仅凭有效令牌并不代表该用户可以操作某条记录。
 - **所有服务共用同一个角色。** 一个服务被攻破就会波及所有服务。请为每个服务分配其自己的最小权限角色。
+:::
 
-## 考试重点
-
+:::exam-lens 选择 IAM、JWT、Lambda 授权器或资源策略控制
 - 为每种工作负载选择凭证来源，并掌握凭证提供程序链。
 - 为角色和 SSO 配置 CLI 配置文件，并使用 `get-caller-identity` 进行调试。
 - 能够概括 SigV4 的核心特点：“签名请求、绝不发送密钥、短暂有效期、临时令牌标头”。
 - 选择正确的 API Gateway 授权方式：IAM、Cognito 或 JWT、Lambda 授权方、资源策略。明确 API 密钥并非身份验证。
 - 设计无共享密钥的服务间身份验证，并在数据层强制执行应用程序级授权。
 
-## 总结
+核心要点：
 
 - 工作负载使用角色。人员使用 SSO。CI 使用 OIDC 联合。避免长期密钥。
 - SDK 和 CLI 遵循凭证提供程序链，并使用 SigV4 对每个请求进行签名。
 - API Gateway 提供 IAM、Cognito 和 JWT 授权方、Lambda 授权方、资源策略及使用计划。
 - Lambda 授权方返回 IAM 策略和上下文，并可进行缓存。
 - 应用程序代码仍需强制执行细粒度的逐条记录授权。
+:::

@@ -1,16 +1,62 @@
 ---
 id: dva3-l-2.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: zh-hans
-title: "在代码中管理敏感数据：Secrets Manager、Parameter Store 与 AppConfig"
-summary: "使密码、API 密钥和配置远离源代码：支持轮换的 AWS Secrets Manager、Systems Manager Parameter Store SecureString、AWS AppConfig 以及在 Lambda 中缓存机密。"
+title: 在代码中管理敏感数据：Secrets Manager、Parameter Store 与 AppConfig
+summary: 使密码、API 密钥和配置远离源代码：支持轮换的 AWS Secrets Manager、Systems Manager Parameter Store SecureString、AWS AppConfig 以及在 Lambda 中缓存机密。
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager?
+  checked: 2026-12-13
+  expect:
+  - secret
+  - rotation
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: 2026-12-13
+  expect:
+  - rotation
+  - lambda
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+  title: AWS Systems Manager Parameter Store
+  checked: 2026-12-13
+  expect:
+  - securestring
+  - parameter
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html
+  title: Managing parameter tiers (Parameter Store)
+  checked: 2026-12-13
+  expect:
+  - advanced
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html
+  title: Use AWS Secrets Manager secrets in AWS Lambda functions
+  checked: 2026-12-13
+  expect:
+  - extension
+  - cache
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-13
+  expect:
+  - feature flag
+  - rollback
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html
+  title: Help protect sensitive log data with masking (CloudWatch Logs)
+  checked: 2026-12-13
+  expect:
+  - audit and mask sensitive data
+  - logs:Unmask
+  - not masked
 ---
 
-## 场景
-
+:::brief 数据库密码轮换导致缓存旧密钥的工作进程中断
 对某支付服务的安全审查发现了三个问题。数据库密码保存在代码库的 `config.py` 文件中。第三方 API 密钥以纯文本形式存放在 Lambda 环境变量里，且两年未曾更换。用于开启新结账流程的功能开关是一条硬编码的 `if` 语句，因此在发生故障时关闭它需要完整重新部署。工单要求团队将机密移出代码、自动轮换数据库密码，并使功能开关无需发布即可更改。本课介绍解决这些问题的三项 AWS 服务，以及开发人员如何安全地从中读取数据。
+:::
 
-## 核心知识
+## 对比 Secrets Manager、Parameter Store 与 AppConfig
 
 ### 哪些数据属于敏感数据
 
@@ -27,7 +73,7 @@ Secrets Manager 存储机密（文本或 JSON 键值对），使用 AWS KMS 密�
 
 ### Systems Manager Parameter Store
 
-Parameter Store 以分层结构（例如 `/payments/prod/db/host`）保存配置值。参数类型有 `String`、`StringList` 和 `SecureString`。**SecureString** 值使用 KMS 密钥加密，您可使用 `GetParameter --with-decryption` 对其解密读取，这需要同时具备 `ssm:GetParameter` 和 `kms:Decrypt` 权限。参数分为两个层级：**标准层**（无额外费用，值较小）和**高级层**（值较大，支持过期等参数策略，按参数收费）。Parameter Store 没有内置轮换功能。团队通常将非机密配置存放在 Parameter Store 中，而将需要轮换的机密存放在 Secrets Manager 中。CloudFormation 模板可以使用动态引用（`{{resolve:ssm:...}}` 和 `{{resolve:secretsmanager:...}}`）来引用两者，从而避免将值留在模板文本中。
+Parameter Store 以分层结构（例如 `/payments/prod/db/host`）保存配置值。参数类型有 `String`、`StringList` 和 `SecureString`。**SecureString** 值使用 KMS 密钥加密，您可使用 `GetParameter --with-decryption` 对其解密读取，这需要同时具备 `ssm:GetParameter` 和 `kms:Decrypt` 权限。参数分为两个层级：**标准层**（无额外费用，值较小）和**高级层**（值较大，支持过期等参数策略，按参数收费）。Parameter Store 没有内置轮换功能。团队通常将非机密配置存放在 Parameter Store 中，而将需要轮换的机密存放在 Secrets Manager 中。CloudFormation 模板可以使用动态引用（`{{resolve:ssm:<parameter-name>}}` 和 `{{resolve:secretsmanager:<secret-name>}}`）来引用两者，从而避免将值留在模板文本中。
 
 ### AWS AppConfig
 
@@ -60,7 +106,7 @@ Lambda 环境变量在静态时使用 KMS 密钥加密，但任何有权查看�
 - CloudWatch Logs：摄取时审计并屏蔽所选标识符
 - IAM：仅向获批响应人员授予 logs:Unmask
 
-## 实践运作方式
+## 审慎缓存密钥并在认证失败时刷新
 
 团队逐一修复每个问题。
 
@@ -110,24 +156,27 @@ def get_db_secret():
 
 **5. 非机密设置。** 表名和合作伙伴 API 基础 URL 存入 `/payments/prod/` 下的 Parameter Store，并在冷启动时通过 `get_parameters_by_path` 一次性读取。
 
-## 常见误区
+:::predict 哪项 AWS 服务内置自动密钥轮换和跨账号密钥管理？
+AWS Secrets Manager 通过 Lambda 提供内置轮换流程，并支持 KMS 加密与资源策略。
+:::
 
+:::warning 避免未经评审将明文密钥放入 Lambda 环境变量
 - **仅从代码中删除已泄露的机密而不进行轮换。** 它仍留在代码库历史记录和旧构建构件中。请先轮换，再清理。
 - **每次请求都获取机密。** 这会增加延迟、成本以及限流风险。请使用 SDK 缓存或 Lambda 扩展进行缓存，并在失败时刷新。
 - **在 `*` 上授予 `secretsmanager:*`。** 请将角色限定到特定机密 ARN 和 `GetSecretValue`，并仅针对保护它的密钥添加 `kms:Decrypt`。
 - **使用 AWS 托管密钥跨账户共享机密。** 跨账户访问需要客户托管 KMS 密钥。
 - **不带解密读取 SecureString。** 除非传入 `WithDecryption`，否则调用将返回密文，且角色还需要 `kms:Decrypt`。
 - **记录完整事件。** 令牌和个人数据会进入 CloudWatch Logs。请对字段脱敏并使用数据保护策略。
+:::
 
-## 考试重点
-
+:::exam-lens 在 Secrets Manager、Parameter Store 与 AppConfig 间选型
 - 当场景提到轮换、RDS 凭证或跨账户机密时选择 Secrets Manager；需要分层配置和低成本 SecureString 值时选择 Parameter Store。
 - 需要无需重新部署的功能开关和配置更改，且带渐进式发布和回滚时选择 AppConfig。
 - 了解 Lambda 函数如何高效读取机密（缓存、扩展）以及需要哪些 IAM 和 KMS 权限。
 - 明确环境变量适合非机密设置，代码或变量中的机密必须移出并轮换。
 - 了解如何避免敏感数据出现在日志和响应中。
 
-## 总结
+核心要点：
 
 - 机密应保存在 Secrets Manager 或 Parameter Store SecureString 中，绝不能放在代码、模板或纯文本环境变量中。
 - Secrets Manager 通过 Lambda 函数提供轮换、暂存标签以及使用客户托管密钥的跨账户共享。
@@ -135,3 +184,4 @@ def get_db_secret():
 - AppConfig 渐进式地部署功能开关和配置，并支持验证和基于告警的回滚。
 - 在运行时缓存机密，并且仅在特定资源上授予 `GetSecretValue` 和 `kms:Decrypt`。
 - 在日志中脱敏敏感值，并轮换任何已泄露的内容。
+:::

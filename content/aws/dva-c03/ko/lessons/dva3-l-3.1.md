@@ -1,16 +1,83 @@
 ---
 id: dva3-l-3.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.1
+- dva3-3.3
 lang: ko
-title: "배포 아티팩트 준비하기: 패키징, AWS SAM, CloudFormation 템플릿"
-summary: "Lambda zip 패키지와 컨테이너 이미지를 만들고, AWS SAM과 CloudFormation으로 인프라를 기술하며, parameters, outputs, 내장 함수를 사용하고, 환경별로 의존성과 설정을 관리하는 방법을 설명합니다."
+title: '배포 아티팩트 준비하기: 패키징, AWS SAM, CloudFormation 템플릿'
+summary: Lambda zip 패키지와 컨테이너 이미지를 만들고, AWS SAM과 CloudFormation으로 인프라를 기술하며, parameters, outputs, 내장 함수를 사용하고, 환경별로 의존성과 설정을 관리하는 방법을 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html
+  title: "AWS CLI describe-stacks command reference"
+  checked: 2026-12-23
+  expect: ["describe-stacks", "OutputValue"]
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+  title: Deploying Lambda functions as .zip file archives
+  checked: 2026-12-13
+  expect:
+  - deployment package
+  - zip
+- url: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+  title: Create a Lambda function using a container image
+  checked: 2026-12-13
+  expect:
+  - container image
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
+  title: What is the AWS Serverless Application Model (AWS SAM)?
+  checked: 2026-12-13
+  expect:
+  - serverless application model
+  - transform
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html
+  title: sam build
+  checked: 2026-12-13
+  expect:
+  - sam build
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html
+  title: CloudFormation template sections
+  checked: 2026-12-13
+  expect:
+  - parameters
+  - outputs
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
+  title: Intrinsic function reference (CloudFormation)
+  checked: 2026-12-13
+  expect:
+  - fn::getatt
+  - ref
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+  title: What is Amazon Elastic Container Registry?
+  checked: 2026-12-13
+  expect:
+  - repository
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Build and manage container images for deployment
+  - Use API Gateway features and resources
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+  title: Comparison of DVA-C02 and DVA-C03
+  checked: 2026-12-13
+  expect:
+  - Amazon API Gateway stages and custom domains
+  - Amazon API Gateway stages and custom domains
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Image tag mutability (Amazon ECR)
+  checked: 2026-12-13
+  expect:
+  - tag mutability
+  - Image tag mutability
+
 ---
 
-## 시나리오
-
+:::brief 템플릿이 번들되지 않은 코드를 참조해 배포가 실패했습니다
 한 팀이 주문 서비스를 Lambda 함수 세 개, API Gateway API 하나, DynamoDB 테이블 하나로 배포합니다. 지금은 개발자가 노트북에서 코드를 zip으로 묶은 뒤 콘솔에 직접 업로드합니다. 지난주에는 노트북에 테스트된 것보다 새로운 버전의 라이브러리가 있었기 때문에 운영 배포가 실패했고, 누구도 어떤 코드가 실행되고 있었는지 설명하지 못했습니다. 변경 티켓은 반복 가능한 아티팩트를 요구합니다. 같은 패키지를 한 번만 빌드해 버전과 함께 보관하고, 템플릿으로 dev, test, prod에 배포하되 바뀌는 것은 설정뿐이어야 합니다. 이 레슨에서는 그러한 아티팩트를 준비하는 방법과, 그것을 배포하는 템플릿을 다룹니다.
+:::
 
-## 알아야 할 핵심 내용
+## AWS SAM과 CloudFormation 템플릿으로 아티팩트 패키징하기
 
 ### 아티팩트란 무엇인가
 
@@ -67,7 +134,52 @@ DVA-C03에는 배포를 위한 컨테이너 이미지 관리가 명시적으로 
 
 환경별 값은 아티팩트 외부에서 관리합니다. AWS AppConfig는 애플리케이션 구성을 배포할 수 있습니다. Systems Manager Parameter Store 또는 Secrets Manager는 보호된 접근이 필요한 값을 저장할 수 있습니다. API Gateway 스테이지는 REST API에 스테이지별 호출 URL을 제공합니다. 스테이지 변수는 해당 Lambda 별칭이나 통합 설정을 선택할 수 있습니다. 사용자 지정 도메인은 공개 경로를 API 스테이지에 매핑할 수 있습니다. 이 설정을 사용하면 하나의 API 정의가 dev와 prod를 처리하면서 엔드포인트와 구성을 분리할 수 있습니다. 릴리스 전에 각 스테이지가 의도한 별칭, 도메인 매핑, 계정 리소스를 가리키는지 확인합니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-3-1-cfn-output-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "artifact.yaml",
+  "title": "CloudFormation 스택 출력에 버킷 이름 표시",
+  "prompt": "ArtifactsBucket에 Type: AWS::S3::Bucket을 지정하고 Outputs.BucketName에 !Ref ArtifactsBucket을 설정하도록 artifact.yaml을 수정하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: Build artifact bucket\nResources:\n  ArtifactsBucket:\n    Type: TODO\nOutputs:\n  BucketName:\n    Value: TODO\n",
+  "hint": "Type: AWS::S3::Bucket 및 Value: !Ref ArtifactsBucket을 설정하십시오.",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "모든 TODO를 유효한 CloudFormation 리소스 유형이나 내장 참조로 교체하십시오."
+    }
+  ],
+  "tests": [
+    {
+      "name": "AWS::S3::Bucket 리소스 선언",
+      "mustMatch": "^ {4}Type: +(?:AWS::S3::Bucket|\"AWS::S3::Bucket\"|\\x27AWS::S3::Bucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "S3 버킷 리소스가 올바르게 선언되었습니다.",
+      "failMsg": "ArtifactsBucket에 Type: AWS::S3::Bucket을 설정하십시오."
+    },
+    {
+      "name": "!Ref ArtifactsBucket으로 BucketName 출력",
+      "mustMatch": "^ {4}Value: +!Ref +(?:ArtifactsBucket|\"ArtifactsBucket\"|\\x27ArtifactsBucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "생성된 버킷 이름을 동적으로 참조합니다.",
+      "failMsg": "Outputs.BucketName에 Value: !Ref ArtifactsBucket을 설정하십시오."
+    }
+  ]
+}
+```
+
+스택 배포가 끝나면 CloudFormation 콘솔에서 **Outputs** 탭을 열거나 아래의 읽기 전용 AWS CLI 명령을 실행하십시오. `artifact-store-dev`와 리전을 해당 스택에 맞게 바꾸십시오.
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name artifact-store-dev --region us-east-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue | [0]' \
+  --output text
+```
+
+예시 결과는 `artifact-store-dev-artifactsbucket-ht4tvjc7w9`입니다. 기존 스택에서 버킷 이름이 나오지 않으면 전체 `Outputs` 목록을 확인하고 배포한 템플릿에 정확한 키 `BucketName`이 있는지 확인하십시오.
+
+## 파라미터, 출력, 반복 가능한 아티팩트 경로 관리하기
 
 팀은 SAM 템플릿을 리포지토리에 추가합니다.
 
@@ -133,24 +245,27 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 
 SAM 템플릿에서 이 함수는 `PackageType: Image`와 불변 태그를 가리키는 `ImageUri`를 사용합니다.
 
-## 흔한 실수
+:::predict CloudFormation 스택을 배포하기 전 `sam package`(S3 업로드)를 실행하는 목적은 무엇입니까?
+로컬 코드를 S3에 업로드하고 반복 배포가 가능하도록 템플릿 참조를 S3 URI로 변환합니다.
+:::
 
+:::warning 템플릿 안에 계정 ID나 로컬 경로를 하드코딩하지 않기
 - **환경마다 아티팩트를 다시 빌드하는 경우.** 하나의 빌드를 테스트하고 다른 빌드를 배포하게 됩니다. 한 번만 빌드하고, 같은 아티팩트를 승격하십시오.
 - **잘못된 플랫폼에서 빌드한 네이티브 의존성.** `sam build --use-container`를 사용하거나, 함수와 같은 아키텍처(`arm64` 또는 `x86_64`)에서 빌드하십시오.
 - **코드에 하드코딩된 환경 값.** 매개변수, 템플릿의 환경 변수, Parameter Store를 사용하십시오.
 - **`latest` 이미지를 배포하는 경우.** 실행 중인 것을 추적할 수 없고 롤백이 추측이 됩니다. 불변 태그나 다이제스트를 사용하십시오.
 - **`CAPABILITY_IAM` 또는 `CAPABILITY_NAMED_IAM`을 잊는 경우.** IAM 역할을 만드는 템플릿은 이 확인 없이는 배포에 실패합니다.
 - **컨테이너 이미지 함수에 레이어를 쓰는 경우.** 지원되지 않습니다. 파일을 이미지에 넣으십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens sam build, package, deploy 순서를 정확히 구성하기
 - Lambda 함수에 대해 zip 패키지, 레이어, 컨테이너 이미지 중에서 고르십시오.
 - SAM과 CloudFormation 템플릿을 읽고 쓸 수 있어야 합니다. parameters, outputs, `Ref`, `Fn::GetAtt`, `Fn::Sub`, exports를 알아 두십시오.
 - `sam build`, `sam package`, `sam deploy`가 각각 무엇을 하고 아티팩트가 어디에 저장되는지 알아 두십시오.
 - 환경별 설정은 아티팩트 바깥에 두십시오.
 - 컨테이너 아티팩트를 관리하려면 ECR 설정(불변 태그, 스캐닝, 수명 주기)을 사용하십시오.
 
-## 요약
+핵심 요약:
 
 - 아티팩트는 한 번 빌드하고, 버전을 붙이고, 불변으로 유지하며, 환경을 거쳐 승격합니다.
 - Lambda는 zip 패키지(선택적으로 레이어 포함) 또는 ECR의 컨테이너 이미지를 받습니다.
@@ -158,3 +273,4 @@ SAM 템플릿에서 이 함수는 `PackageType: Image`와 불변 태그를 가�
 - SAM은 서버리스 템플릿을 짧게 쓸 수 있게 해 주며, SAM CLI는 이를 빌드하고 패키징하고 배포합니다.
 - 환경 설정은 코드가 아니라 매개변수, 변수, Parameter Store, 별칭, 스테이지에서 옵니다.
 - ECR의 불변 태그와 스캐닝은 컨테이너 아티팩트를 추적 가능하고 더 안전하게 만듭니다.
+:::

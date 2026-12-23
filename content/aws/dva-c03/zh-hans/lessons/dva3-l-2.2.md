@@ -1,16 +1,93 @@
 ---
 id: dva3-l-2.2
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.2
 lang: zh-hans
-title: "AWS KMS：密钥、信封加密与密钥策略"
-summary: "KMS 密钥类型、密钥策略与授权、Encrypt 与 GenerateDataKey 调用、信封加密、加密上下文以及轮换。"
+title: AWS KMS：密钥、信封加密与密钥策略
+summary: KMS 密钥类型、密钥策略与授权、Encrypt 与 GenerateDataKey 调用、信封加密、加密上下文以及轮换。
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS Key Management Service concepts
+  checked: 2026-12-13
+  expect:
+  - kms key
+  - data key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: Cryptographic details of AWS KMS
+  checked: 2026-12-13
+  expect:
+  - envelope encryption
+- url: https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html
+  title: Encrypt (AWS KMS API reference)
+  checked: 2026-12-13
+  expect:
+  - 4,096 bytes
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: 2026-12-13
+  expect:
+  - key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html
+  title: Encryption context (AWS KMS)
+  checked: 2026-12-13
+  expect:
+  - encryption context
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotating AWS KMS keys
+  checked: 2026-12-13
+  expect:
+  - rotation period
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-13
+  expect:
+  - creating, storing, and renewing
+  - regional resources
+- url: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html
+  title: What is AWS Private CA?
+  checked: 2026-12-13
+  expect:
+  - private certificate authority
+  - private CAs
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  title: Amazon EC2 key pairs and Amazon EC2 instances
+  checked: 2026-12-13
+  expect:
+  - private key
+  - no way to recover a private key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/infrastructure-security.html
+  title: Infrastructure security in AWS Key Management Service
+  checked: 2026-12-13
+  expect:
+  - requires TLS 1.2
+  - recommends TLS 1.3
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html
+  title: Protecting data by using client-side encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - encrypting your data locally
+  - Amazon S3 receives your objects already encrypted
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
+  title: Protecting data with encryption (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - Server-side encryption
+  - encrypts your objects before saving them
 ---
 
-## 场景
-
+:::brief 密钥策略漏掉应用角色导致解密失败
 一个医疗科技应用将患者文档存储在 S3 中，并在 DynamoDB 中存储少量小型令牌。审计人员提出了三个问题：谁可以解密这些数据、您能否证明每次解密都是由授权服务执行的，以及密钥轮换时会发生什么？一名开发人员尝试直接调用 KMS `Encrypt` API 来加密一个 2 MB 的文件，结果收到报错。您将学习 KMS 密钥的工作原理、为什么大型数据需要信封加密，以及密钥策略如何决定访问权限。
+:::
 
-## 核心知识
+## 使用 AWS KMS 密钥、信封加密与密钥策略
 
 ### KMS 密钥
 
@@ -86,7 +163,69 @@ ssh-keygen -t ed25519 -f ./dev-test-key
 
 静态数据加密无法保护通过未加密连接发送的请求。AWS KMS 要求使用 TLS 1.2，并建议使用 TLS 1.3。向 S3 发送数据时应使用 HTTPS，通过 TLS 保护连接。存储桶策略可以在 `aws:SecureTransport` 条件为 false 时拒绝请求。上传和下载都使用 HTTPS/TLS，并将其视为独立于 SSE-KMS 或客户端加密的控制措施。
 
-## 实践运作方式
+```oca-lab
+{
+  "id": "dva3-l-2-2-kms-policy",
+  "type": "policy",
+  "title": "AWS KMS 密钥访问与信封加密检查",
+  "prompt": "配置最小规则，使 app_role 能生成数据密钥和解密，但禁止其计划删除密钥。",
+  "trademark": "基于 AWS 官方文档的浏览器模拟。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 AWS 无隶属关系。",
+  "rules": [
+    {
+      "id": "allow-app-gen-datakey",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": true
+    },
+    {
+      "id": "allow-app-decrypt",
+      "effect": "ALLOW",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    },
+    {
+      "id": "deny-app-schedule-delete",
+      "effect": "DENY",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "app_role 调用 kms:GenerateDataKey",
+      "subject": "app_role",
+      "action": "kms:GenerateDataKey",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "生成数据密钥用于本地信封加密。"
+    },
+    {
+      "label": "app_role 调用 kms:Decrypt",
+      "subject": "app_role",
+      "action": "kms:Decrypt",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "ALLOW",
+      "explain": "启用 allow-app-decrypt 以便解开数据密钥。"
+    },
+    {
+      "label": "app_role 尝试 kms:ScheduleKeyDeletion",
+      "subject": "app_role",
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:us-east-1:111122223333:key/orders-cmk",
+      "expect": "DENY",
+      "explain": "应用角色绝不应有权计划删除加密密钥。"
+    }
+  ]
+}
+```
+
+## 将数据密钥生成权限与主密钥管理权限分离
 
 使用 AWS CLI v2 创建一个客户托管密钥和别名，然后使用它：
 
@@ -140,27 +279,31 @@ plain = AESGCM(key).decrypt(blob["nonce"], blob["data"], None)
 
 审计人员问题的答案：谁可以解密可在密钥策略加 IAM 中查看，每次调用都会连同主体和加密上下文一起记录在 CloudTrail 中，并且轮换仅更改密钥材料，因此无需重新加密任何数据。
 
-## 常见误区
+:::predict AWS KMS 如何通过信封加密处理 50 MB 的文件？
+KMS 生成数据密钥，应用在本地用明文数据密钥加密文件，将密文数据密钥与密文一同保存并丢弃明文密钥。
+:::
 
+:::warning 避免将大于 4 KB 的载荷直接传给 KMS Encrypt
 - **将 4,096 字节限制视为适用于所有密钥。** 该限制适用于对称 KMS 密钥。请查看非对称密钥和算法对应的文档限制。对于大型对象，可选择服务端加密或应用程序加密库。使用 `GenerateDataKey` 的信封加密是一种方案。
 - **保留明文数据密钥。** 使用后请立即丢弃。仅存储加密密钥。
 - **IAM 允许，但密钥策略未允许。** KMS 会先评估密钥策略。请添加该主体或根账户语句。
 - **删除仍在保护数据的密钥。** 数据将无法恢复。请先禁用、等待，然后再删除。
 - **解密时使用不同的加密上下文。** 这会按设计失败。请存储或重建完全相同的上下文。
 - **认为轮换会重新加密数据。** 不会。旧密钥材料会保留下来用于解密。
+:::
 
-## 考试重点
-
+:::exam-lens 结合评估 KMS 密钥策略与 IAM 策略
 - 根据控制和审计需求，在 AWS 自有密钥、AWS 托管密钥和客户托管密钥之间做出选择。
 - 解释信封加密，并识别 `GenerateDataKey` 适用于应用程序管理的数据密钥的情形。
 - 排查 IAM 策略与密钥策略之间的 `AccessDeniedException`。
 - 正确使用加密上下文将密文与用途绑定，以及正确使用轮换、禁用和计划删除。
 - 使用 `kms:ViaService` 和授权来限制密钥使用。
 
-## 总结
+核心要点：
 
 - KMS 将密钥材料保留在服务内部。客户托管密钥提供最大的控制权。
 - 对于对称 KMS 密钥，`Encrypt` 最多接受 4,096 字节。大型对象需要选择合适的设计，例如服务端加密或应用程序管理的信封加密。
 - 密钥策略是主要的访问控制手段，在使用 IAM 策略时必须允许基于 IAM 的访问。
 - 加密上下文会添加经过身份验证且被记录的元数据，解密时必须匹配。
 - 轮换会保留密钥 ID 和旧密钥材料。删除具有 7 至 30 天的等待期。
+:::

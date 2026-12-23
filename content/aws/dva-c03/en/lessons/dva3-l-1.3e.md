@@ -46,11 +46,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Binary uploads bloat the relational database backup window
 A document portal lets users upload contracts of up to 2 GB, share a download link that works for one hour, keep old versions, move files older than a year to cheaper storage, and search inside document text. The metadata is relational, with joins between customers, contracts and invoices. Each need points at a different data store. The developer exam expects you to pick the store from the **access pattern**, and to write the code that uses it.
+:::
 
-## What you need to know
+## Match S3, relational databases, and search stores to data shapes
 
 ### Choosing a store from the access pattern
 
@@ -94,7 +94,7 @@ Plan data lifecycle in every store: DynamoDB **TTL** to expire items, S3 **lifec
 
 **Reading from a replica right after a write.** Replication lag can show stale data. Read from the writer when you need your own write.
 
-## How it works in practice
+## Store large objects in S3 and keep metadata in the database
 
 The portal's flow:
 
@@ -154,27 +154,31 @@ Connect to Aurora from Lambda through RDS Proxy, using a secret rather than a ha
 
 Finally, keep the search index in sync: a function on the table's stream or on the S3 event calls the OpenSearch `_bulk` or index API with a SigV4-signed request. If the index is lost, rebuild it from the system of record.
 
-## Common pitfalls
+:::predict Why use an S3 presigned URL for user file uploads instead of routing large files through API Gateway and Lambda?
+Presigned URLs let clients upload directly to S3 with scoped temporary permissions, avoiding payload size limits and extra compute cost.
+:::
 
+:::warning Avoid storing large media blobs directly inside transactional tables
 - **Streaming large uploads through API Gateway or Lambda.** Payload limits and cost make that fail. Use presigned URLs or multipart upload from the client.
 - **Presigned URL signed by short-lived credentials.** The link dies when the role session ends, earlier than `ExpiresIn`.
 - **Public bucket for sharing.** Use presigned URLs or CloudFront signed URLs. Keep Block Public Access on.
 - **Never aborting multipart uploads.** Orphaned parts cost money. Add the lifecycle rule.
 - **A Lambda fleet connecting straight to RDS.** Connection exhaustion at scale. Use RDS Proxy.
 - **Using OpenSearch as the primary store.** It is derived data. Keep the source of truth elsewhere.
+:::
 
-## Exam focus
-
+:::exam-lens Select the right AWS data store for each access pattern
 - Match the access pattern to the store, including OpenSearch for search and Aurora or RDS for relational needs.
 - Use presigned URLs, multipart upload, versioning and lifecycle rules correctly in S3 scenarios.
 - Recognize RDS Proxy as the answer to Lambda connection exhaustion.
 - Know read replicas are for read scaling and Multi-AZ for availability.
 - Plan data lifecycle: TTL, lifecycle rules, backup retention.
 
-## Summary
+Key takeaways:
 
 - Choose the store from the access pattern: DynamoDB, S3, RDS or Aurora, OpenSearch, in-memory caches.
 - S3 features for developers: presigned URLs, multipart upload, versioning, lifecycle, events.
 - RDS Proxy pools connections for serverless clients. Replicas scale reads, Multi-AZ provides failover.
 - OpenSearch is a search engine fed from the source of truth.
 - Every store needs a retention and lifecycle plan.
+:::

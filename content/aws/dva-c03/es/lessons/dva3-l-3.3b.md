@@ -1,16 +1,50 @@
 ---
 id: dva3-l-3.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: es
-title: "Estrategias de despliegue: canary, lineal, blue/green, rolling e inmutable"
-summary: "Elija y configure una estrategia de despliegue para Lambda, ECS, EC2 y Elastic Beanstalk: configuraciones predefinidas de CodeDeploy, DeploymentPreference de SAM, políticas de despliegue de Elastic Beanstalk y comportamiento de reversión."
+title: 'Estrategias de despliegue: canary, lineal, blue/green, rolling e inmutable'
+summary: 'Elija y configure una estrategia de despliegue para Lambda, ECS, EC2 y Elastic Beanstalk: configuraciones predefinidas de CodeDeploy, DeploymentPreference de SAM, políticas de despliegue de Elastic Beanstalk y comportamiento de reversión.'
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - canary
+  - linear
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+  title: Deploying applications to Elastic Beanstalk environments
+  checked: 2026-12-13
+  expect:
+  - rolling
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
+  title: Deploy an existing application version (Elastic Beanstalk)
+  checked: 2026-12-13
+  expect:
+  - immutable
+  - rolling
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
 ---
 
-## Escenario
-
+:::brief Una versión defectuosa afecta al 100 por ciento de usuarios sin margen de reversión
 Tres equipos comparten un mismo calendario de publicaciones. El equipo de pedidos sin servidor quiere que el nuevo código de Lambda llegue primero a una pequeña parte de los usuarios. El equipo de catálogo ejecuta un servicio en contenedores en Amazon ECS detrás de un Application Load Balancer y necesita volver atrás en segundos si una publicación falla. La aplicación heredada de informes se ejecuta en Elastic Beanstalk con cuatro instancias, y el último despliegue de golpe causó una interrupción de cinco minutos. El responsable de plataforma pide que cada equipo elija una estrategia de despliegue con una reversión clara. Esta lección compara las estrategias y explica cómo configurar cada una en AWS.
+:::
 
-## Lo que necesita saber
+## Comparar despliegues canary, linear, blue/green, rolling e immutable
+
 ### Las estrategias en términos sencillos
 
 - **Todo a la vez (all at once)**: reemplace todo en un solo paso. Es lo más rápido, pero todos los usuarios ven el fallo y hay tiempo de inactividad en las plataformas basadas en instancias.
@@ -67,7 +101,7 @@ La política de despliegue controla cómo se mueve el software. Las señales de 
 
 Configure el período de observación con tiempo suficiente para ver tráfico representativo, pero mantenga disponible la versión anterior durante ese intervalo. Las alarmas deben medir fallos visibles para el usuario y latencia, no solo si un proceso está activo. Pruebe la reversión en un entorno que no sea de producción, incluida la compatibilidad de la base de datos y los efectos externos. La reversión restaura el código o el enrutamiento del tráfico; no deshace automáticamente los datos que ya escribió la versión nueva. Registre el identificador de despliegue, el estado de la alarma y la versión de destino para explicar por qué el tráfico avanzó o volvió atrás.
 
-## Cómo funciona en la práctica
+## Acompañar el cambio de tráfico con alarmas de reversión en CloudWatch
 
 **Equipo de pedidos (Lambda)**, en la plantilla de SAM:
 
@@ -121,27 +155,31 @@ option_settings:
 
 Las cuatro instancias siguen en servicio. Primero se lanza una instancia extra y, después, se reemplazan lotes de una instancia.
 
-## Errores comunes
+:::predict En un despliegue canary del 10 por ciento durante 5 minutos, ¿qué ocurre si una alarma CloudWatch vinculada entra en ALARM?
+CodeDeploy detiene el despliegue y devuelve automáticamente el tráfico a la versión sana anterior.
+:::
 
+:::warning Evitar cambios all-at-once en endpoints críticos para clientes
 - **Canary sin alarmas.** El tráfico se desplaza después de la espera aunque suban los errores. Asocie siempre alarmas.
 - **Confundir canary con lineal.** El canary tiene dos pasos (una parte pequeña y, después, todo); el lineal tiene muchos pasos iguales.
 - **Despliegues continuos en una flota que ya está al límite de capacidad.** Los usuarios ven respuestas lentas. Use un lote adicional o inmutable.
 - **Terminar el entorno azul demasiado pronto.** Pierde la reversión rápida. Consérvelo durante un periodo de espera.
 - **Cambios de base de datos que solo entiende la nueva versión.** Blue/green y canary ejecutan ambas versiones a la vez. Haga primero los cambios de esquema compatibles hacia atrás.
 - **Suponer que todo a la vez no tiene riesgo en desarrollo para pruebas parecidas a producción.** Oculta problemas que sí mostraría un despliegue gradual; pruebe la estrategia real en un entorno de preproducción.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Elegir la estrategia que equilibra riesgo, velocidad y coste
 - Relacione un requisito (sin interrupción, reversión rápida, capacidad completa, menor coste, radio de impacto reducido) con una estrategia.
 - Conoce las configuraciones predefinidas de CodeDeploy para Lambda, ECS y EC2, y la opción por defecto `OneAtATime` para EC2.
 - Configure `DeploymentPreference` de SAM con tipo, alarmas y hooks.
 - Compare las políticas de Elastic Beanstalk, incluidas inmutable, división de tráfico e intercambio de URL para blue/green.
 - Planifique cambios de datos compatibles cuando dos versiones se ejecutan juntas.
 
-## Resumen
+Puntos clave:
 
 - Las estrategias equilibran velocidad y riesgo: todo a la vez, continuo, continuo con lote, inmutable, blue/green, canary y lineal.
 - El desplazamiento de tráfico de Lambda funciona con alias y con configuraciones de CodeDeploy canary, lineales o de todo a la vez.
 - El blue/green de ECS usa dos grupos de destino, un listener de prueba opcional y una espera antes de terminar las tareas antiguas.
 - Elastic Beanstalk ofrece cinco políticas de despliegue, además del intercambio de URL de entorno para blue/green.
 - Las alarmas y los hooks convierten cualquier estrategia gradual en una reversión automática.
+:::

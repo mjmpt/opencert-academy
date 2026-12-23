@@ -1,16 +1,49 @@
 ---
 id: dva3-l-3.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: ja
-title: "デプロイ戦略: カナリア、線形、ブルー/グリーン、ローリング、イミュータブル"
-summary: "Lambda、ECS、EC2、Elastic Beanstalkのデプロイ戦略を選び、設定します。CodeDeployの事前定義済み設定、SAMのDeploymentPreference、Elastic Beanstalkのデプロイポリシー、ロールバックの動作を扱います。"
+title: 'デプロイ戦略: カナリア、線形、ブルー/グリーン、ローリング、イミュータブル'
+summary: Lambda、ECS、EC2、Elastic Beanstalkのデプロイ戦略を選び、設定します。CodeDeployの事前定義済み設定、SAMのDeploymentPreference、Elastic Beanstalkのデプロイポリシー、ロールバックの動作を扱います。
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - canary
+  - linear
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+  title: Deploying applications to Elastic Beanstalk environments
+  checked: 2026-12-13
+  expect:
+  - rolling
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
+  title: Deploy an existing application version (Elastic Beanstalk)
+  checked: 2026-12-13
+  expect:
+  - immutable
+  - rolling
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
 ---
 
-## シナリオ
-
+:::brief 不具合リリースがロールバック余地なしに全ユーザーへ届いた
 3つのチームが1つのリリースカレンダーを共有しています。サーバーレスの注文チームは、新しいLambdaのコードをまず一部のユーザーに届けたいと考えています。カタログチームは、Application Load Balancerの背後でAmazon ECS上のコンテナ化されたサービスを運用しており、リリースが失敗したときは数秒で切り戻せる必要があります。レガシーのレポーティングアプリは、4台のインスタンスを持つElastic Beanstalk上で動いています。前回の一括デプロイでは、5分間の停止が発生しました。プラットフォームのリーダーは、各チームにロールバックが明確なデプロイ戦略を選ぶよう求めています。このレッスンでは、各戦略を比較し、AWSでそれぞれを設定する方法を説明します。
+:::
 
-## 押さえておくべきこと
+## canary、linear、blue/green、rolling、immutable を比較する
 
 ### 戦略の概要
 
@@ -68,7 +101,7 @@ Elastic Beanstalkで完全なブルー/グリーンを行うには、2つ目の�
 
 代表的なトラフィックを観察できる長さの待機期間を設け、その間は以前のバージョンを利用可能にします。アラームではプロセスの稼働だけでなく、ユーザーに見えるエラーやレイテンシーを測定します。データベースの互換性や外部への副作用も含め、本番以外の環境でロールバックを試します。ロールバックでコードやトラフィック経路は戻せますが、新バージョンが書き込んだデータは自動的に元に戻りません。デプロイ ID、アラーム状態、対象バージョンを記録し、トラフィックを進めた理由や戻した理由を説明できるようにします。
 
-## 実際の仕組み
+## トラフィック移行と CloudWatch アラーム自動ロールバックを組み合わせる
 
 **注文チーム（Lambda）**、SAMテンプレートでは:
 
@@ -122,27 +155,31 @@ option_settings:
 
 4台のインスタンスは稼働を続けます。まず追加の1台が起動され、その後1台ずつのバッチが置き換えられます。
 
-## よくある落とし穴
+:::predict 10% を 5 分間流す canary デプロイで、紐付けられた CloudWatch アラームが ALARM 状態になると何が起きますか。
+CodeDeploy はロールアウトを停止し、トラフィックを前の健全なバージョンへ自動的に戻します。
+:::
 
+:::warning 影響度の高い顧客向けエンドポイントで all-at-once 移行を避ける
 - **アラームのないカナリア。** 待機時間が過ぎると、エラーが増えていてもトラフィックが切り替わります。必ずアラームを付けてください。
 - **カナリアと線形の混同。** カナリアは2段階（少数の割合、次に全体）です。線形は同じ幅の多数のステップです。
 - **すでにキャパシティいっぱいのフリートでのローリングデプロイ。** ユーザーが遅い応答を体験します。追加バッチかイミュータブルを使ってください。
 - **ブルー環境を早く終了しすぎる。** 高速なロールバックを失います。待機期間の間は残してください。
 - **新しいバージョンだけが理解するデータベースの変更。** ブルー/グリーンとカナリアは、両方のバージョンを同時に動かします。先にスキーマ変更を後方互換にしてください。
 - **開発環境の一括デプロイを、本番に近いテストとして安全だと考えること。** 段階的なロールアウトなら見えるはずの問題が隠れてしまいます。実際に使う戦略を、ステージング環境でテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens リスク、速度、コストの均衡でデプロイ戦略を選ぶ
 - 要件（ダウンタイムなし、高速なロールバック、フルキャパシティ、最低コスト、影響範囲の小ささ）を戦略に結び付けられるようにします。
 - Lambda、ECS、EC2向けのCodeDeployの事前定義済み設定と、EC2のデフォルトである`OneAtATime`を覚えてください。
 - SAMの`DeploymentPreference`を、タイプ、アラーム、フックとともに設定できるようにします。
 - Elastic Beanstalkのポリシーを比較します。イミュータブル、トラフィック分割、ブルー/グリーンのためのURL入れ替えを含みます。
 - 2つのバージョンが同時に動くときのために、後方互換なデータ変更を計画します。
 
-## まとめ
+重要なポイント:
 
 - 戦略は速度とリスクのトレードオフです。一括、ローリング、追加バッチ付きローリング、イミュータブル、ブルー/グリーン、カナリア、線形があります。
 - Lambdaのトラフィック移行はエイリアス上で動き、CodeDeployのカナリア、線形、一括の設定を使います。
 - ECSのブルー/グリーンは、2つのターゲットグループ、任意のテストリスナー、古いタスクを終了する前の待機を使います。
 - Elastic Beanstalkには5つのデプロイポリシーがあり、ブルー/グリーンのための環境URLの入れ替えも可能です。
 - アラームとフックにより、段階的な戦略は自動ロールバック付きになります。
+:::

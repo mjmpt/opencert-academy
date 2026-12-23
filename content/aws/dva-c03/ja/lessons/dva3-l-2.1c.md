@@ -1,16 +1,54 @@
 ---
 id: dva3-l-2.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: ja
-title: "プログラムからのアクセス、Signature Version 4、API の認可パターン"
-summary: "CLI と SDK が認証を行う仕組み（プロファイル、SSO、ロールの認証情報、Signature Version 4）と、API Gateway のオーソライザーやサービス間の呼び出しを保護する方法を説明します。"
+title: プログラムからのアクセス、Signature Version 4、API の認可パターン
+summary: CLI と SDK が認証を行う仕組み（プロファイル、SSO、ロールの認証情報、Signature Version 4）と、API Gateway のオーソライザーやサービス間の呼び出しを保護する方法を説明します。
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html
+  title: AWS Signature Version 4 for API requests
+  checked: 2026-12-13
+  expect:
+  - signature version 4
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html
+  title: Using an IAM role in the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - role_arn
+  - source_profile
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
+  title: Configuring IAM Identity Center authentication with the AWS CLI
+  checked: 2026-12-13
+  expect:
+  - sso
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html
+  title: Use API Gateway Lambda authorizers
+  checked: 2026-12-13
+  expect:
+  - lambda authorizer
+  - token
+  - request
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+  title: Sharing objects with presigned URLs (Amazon S3)
+  checked: 2026-12-13
+  expect:
+  - time-limited permission
+  - presigned URL
 ---
 
-## シナリオ
-
+:::brief 内部サービス呼び出しが SignatureDoesNotMatch で失敗した
 開発者のノートパソコン、CI ランナー、Lambda 関数、オンプレミスのバッチサーバーがすべて AWS API を呼び出していますが、それぞれ異なる認証情報を使っています。セキュリティチームは、先四半期に公開リポジトリへコミットされたアクセスキーを見つけ、すべてのワークロードを短期間有効な認証情報へ移行したいと考えています。同時に、あるパートナーは独自のトークン形式で社内 API を呼び出す必要があり、2 つのマイクロサービスはパスワードを共有せずに互いを呼び出す必要があります。この各ケースに適切な認証方法を対応させていきます。
+:::
 
-## 押さえておくべきこと
+## SigV4 署名と API 認可パターンを適用する
 
 ### 認証情報の取得元
 
@@ -101,7 +139,7 @@ aws s3 presign s3://reports-prod/monthly/report.csv --expires-in 900
 
 - **Lambda に `~/.aws/credentials` があると想定すること。** そのようなファイルはありません。認証情報はロールそのものです。
 
-## 実際の仕組み
+## 時刻ずれ、正規ヘッダー、IAM 認可エラーをデバッグする
 
 保存されたキーの問題を、段階的に直していきます。
 
@@ -155,27 +193,31 @@ r = requests.get("https://abc123.execute-api.eu-west-1.amazonaws.com/prod/intern
 
 呼び出される側のリソースポリシー、または呼び出し側のロールのポリシーで、その API に対する `execute-api:Invoke` を許可しておく必要があります。
 
-## よくある落とし穴
+:::predict AWS SDK を使うと手書き由来の SignatureDoesNotMatch を通常防げるのはなぜですか。
+SDK が Signature Version 4 に従い正規リクエスト、署名ヘッダー、リージョン、サービス名、タイムスタンプを自動計算するためです。
+:::
 
+:::warning 公式 AWS SDK が使える場面で SigV4 を手書きしない
 - **リポジトリ、イメージ、CI の変数にキーを入れること。** ロール、SSO、OIDC に移行してください。シークレットのスキャンを使い、露出したキーはすぐにローテーションしてください。
 - **API キーをセキュリティとして信頼すること。** API キーはスロットリングのためにクライアントを識別するだけです。
 - **狭すぎるポリシーをキャッシュした Lambda オーソライザー。** キャッシュの TTL の間、他のルートへの後続の呼び出しが拒否されます。API 全体を対象とするポリシーを返すか、キャッシュのキーを正しく設定してください。
 - **誤った署名のリージョンやサービス名。** 署名は `SignatureDoesNotMatch` や `InvalidSignatureException` で失敗します。時計、リージョン、サービスを確認してください。
 - **バックエンドでユーザーについて何も検証しないこと。** 有効なトークンがあっても、そのユーザーがこのレコードに触れてよいという意味にはなりません。
 - **すべてのサービスで 1 つの共有ロールを使うこと。** 1 つのサービスが侵害されると、すべてが露出します。各サービスに、最小権限の専用ロールを与えてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens IAM、JWT、Lambda オーソライザー、リソースポリシーを選ぶ
 - 各ワークロードの認証情報の取得元を選び、認証情報プロバイダーチェーンの名前を答えられるようにしてください。
 - ロールと SSO のために CLI のプロファイルを設定し、デバッグには `get-caller-identity` を使えるようにしてください。
 - SigV4 を「署名されたリクエスト、シークレットは送信されない、有効期間が短い、一時トークン用のヘッダー」というレベルで説明できるようにしてください。
 - 適切な API Gateway の認可を選べるようにしてください。IAM、Cognito または JWT、Lambda オーソライザー、リソースポリシーのいずれかです。API キーは認証ではないことを知っておいてください。
 - 共有シークレットなしでサービス間の認証を設計し、データに対するアプリケーションレベルの認可を強制できるようにしてください。
 
-## まとめ
+重要なポイント:
 
 - ワークロードはロールを使います。人は SSO を使います。CI は OIDC フェデレーションを使います。長期間有効なキーは避けてください。
 - SDK と CLI は認証情報プロバイダーチェーンに従い、すべてのリクエストを SigV4 で署名します。
 - API Gateway には、IAM、Cognito、JWT のオーソライザー、Lambda オーソライザー、リソースポリシー、使用量プランがあります。
 - Lambda オーソライザーは IAM ポリシーとコンテキストを返し、キャッシュできます。
 - アプリケーションのコードは、きめ細かなレコードごとの認可を引き続き強制する必要があります。
+:::

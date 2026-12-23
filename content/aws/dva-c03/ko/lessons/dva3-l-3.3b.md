@@ -1,16 +1,49 @@
 ---
 id: dva3-l-3.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.3
 lang: ko
-title: "배포 전략: 카나리, 선형, 블루/그린, 롤링, 불변"
-summary: "Lambda, ECS, EC2, Elastic Beanstalk에 맞는 배포 전략을 선택하고 구성합니다. CodeDeploy 사전 정의 구성, SAM DeploymentPreference, Elastic Beanstalk 배포 정책, 롤백 동작을 다룹니다."
+title: '배포 전략: 카나리, 선형, 블루/그린, 롤링, 불변'
+summary: Lambda, ECS, EC2, Elastic Beanstalk에 맞는 배포 전략을 선택하고 구성합니다. CodeDeploy 사전 정의 구성, SAM DeploymentPreference, Elastic Beanstalk 배포 정책, 롤백 동작을 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - canary
+  - linear
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+  title: Deploying applications to Elastic Beanstalk environments
+  checked: 2026-12-13
+  expect:
+  - rolling
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.html
+  title: Deploy an existing application version (Elastic Beanstalk)
+  checked: 2026-12-13
+  expect:
+  - immutable
+  - rolling
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments.html
+  title: Working with deployments in CodeDeploy
+  checked: 2026-12-13
+  expect:
+  - in-place
+  - blue/green
 ---
 
-## 시나리오
-
+:::brief 결함 릴리스가 롤백 여유 없이 100% 사용자에게 노출되었습니다
 세 팀이 하나의 릴리스 일정을 공유합니다. 서버리스 주문 팀은 새 Lambda 코드를 먼저 소수의 사용자에게 보내려고 합니다. 카탈로그 팀은 Application Load Balancer 뒤에서 컨테이너 서비스를 Amazon ECS로 실행하며, 릴리스가 실패하면 몇 초 안에 되돌릴 수 있어야 합니다. 레거시 리포팅 앱은 인스턴스 4개로 Elastic Beanstalk에서 실행되며, 지난번 한 번에 전체 교체 방식의 배포로 5분 동안 서비스가 중단되었습니다. 플랫폼 리더는 각 팀에 명확한 롤백 방법을 갖춘 배포 전략을 하나씩 고르라고 요청합니다. 이 레슨에서는 전략들을 비교하고, AWS에서 각 전략을 구성하는 방법을 살펴봅니다.
+:::
 
-## 알아야 할 핵심 내용
+## canary, linear, blue/green, rolling, immutable 배포 비교하기
 
 ### 전략을 쉽게 풀어 설명하면
 
@@ -68,7 +101,7 @@ Elastic Beanstalk에서 완전한 블루/그린을 하려면 두 번째 환경�
 
 대표 트래픽을 관찰할 만큼 충분한 대기 시간을 두되, 그동안 이전 버전을 계속 사용할 수 있게 하십시오. 알람은 프로세스 실행 여부만이 아니라 사용자가 겪는 오류와 지연 시간을 측정해야 합니다. 데이터베이스 호환성과 외부 부작용까지 포함하여 프로덕션이 아닌 환경에서 롤백을 시험하십시오. 롤백은 애플리케이션 코드나 트래픽 경로를 복원하지만 새 버전이 이미 기록한 데이터를 자동으로 되돌리지는 않습니다. 배포 식별자, 알람 상태, 대상 버전을 기록하면 트래픽을 전환하거나 되돌린 이유를 설명할 수 있습니다.
 
-## 실무 작동 방식
+## 트래픽 전환을 CloudWatch 경보 롤백 트리거와 결합하기
 
 **주문 팀(Lambda)**, SAM 템플릿에서:
 
@@ -122,27 +155,31 @@ option_settings:
 
 인스턴스 4개가 계속 서비스됩니다. 추가 인스턴스 1개가 먼저 시작된 뒤, 한 번에 1개씩 교체됩니다.
 
-## 흔한 실수
+:::predict 10%를 5분간 전환하는 canary 배포에서 연결된 CloudWatch 경보가 ALARM 상태가 되면 어떻게 됩니까?
+CodeDeploy가 배포를 중단하고 트래픽을 이전 정상 버전으로 자동 복귀시킵니다.
+:::
 
+:::warning 영향도가 큰 고객 엔드포인트에 all-at-once 전환 피하기
 - **경보 없는 카나리.** 대기 시간이 지나면 오류가 늘어도 트래픽이 전환됩니다. 항상 경보를 연결하십시오.
 - **카나리와 선형 혼동.** 카나리는 두 단계(소량, 그다음 전체)이고, 선형은 같은 크기의 여러 단계입니다.
 - **이미 용량이 꽉 찬 플릿의 롤링 배포.** 사용자가 느린 응답을 겪습니다. 추가 배치나 불변 배포를 사용하십시오.
 - **블루 환경을 너무 일찍 종료.** 빠른 롤백이 불가능해집니다. 대기 기간 동안 유지하십시오.
 - **새 버전만 이해하는 데이터베이스 변경.** 블루/그린과 카나리는 두 버전을 동시에 실행합니다. 먼저 스키마 변경을 하위 호환되도록 만드십시오.
 - **운영과 비슷한 테스트를 위해 개발 환경에서 한 번에 전체 교체를 쓰면 위험이 없다고 가정.** 점진적 롤아웃이라면 드러났을 문제를 숨깁니다. 실제 전략을 스테이징 환경에서 테스트하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 위험, 속도, 비용 균형에 맞는 배포 전략 선택하기
 - 요구사항(다운타임 없음, 빠른 롤백, 전체 용량, 최저 비용, 작은 영향 범위)을 전략과 연결할 수 있어야 합니다.
 - Lambda, ECS, EC2의 CodeDeploy 사전 정의 구성과 EC2의 기본값 `OneAtATime`을 알아 두십시오.
 - SAM `DeploymentPreference`에서 유형, 경보, 훅을 구성할 수 있어야 합니다.
 - Elastic Beanstalk 정책을 비교하십시오. 불변, 트래픽 분할, 블루/그린을 위한 URL 교체도 포함합니다.
 - 두 버전이 함께 실행될 때를 대비해 하위 호환 데이터 변경을 계획하십시오.
 
-## 요약
+핵심 요약:
 
 - 전략은 속도와 위험을 맞바꿉니다. 한 번에 전체 교체, 롤링, 추가 배치를 사용한 롤링, 불변, 블루/그린, 카나리, 선형이 있습니다.
 - Lambda 트래픽 전환은 별칭에서 CodeDeploy 카나리, 선형, 한 번에 전체 교체 구성으로 실행됩니다.
 - ECS 블루/그린은 대상 그룹 두 개, 선택 사항인 테스트 리스너, 이전 태스크를 종료하기 전 대기 시간을 사용합니다.
 - Elastic Beanstalk는 배포 정책 다섯 가지를 제공하며, 블루/그린을 위해 환경 URL 교체를 지원합니다.
 - 경보와 훅을 설정하면 어떤 점진적 전략이든 자동 롤백이 됩니다.
+:::

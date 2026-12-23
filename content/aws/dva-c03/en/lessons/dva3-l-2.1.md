@@ -34,11 +34,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Lambda execution role holds wildcard S3 permissions in production
 A reporting Lambda function in account A needs to read an S3 bucket owned by account B, and a developer's CI job must deploy to a production account without anyone creating long-lived access keys. A teammate pasted `"Action": "*", "Resource": "*"` into a policy "just to make it work". You are asked to replace it with least privilege and to explain why the cross-account read fails with `AccessDenied` even after the bucket policy was changed.
+:::
 
-## What you need to know
+## Apply IAM roles, policies, STS AssumeRole, and cross-account access
 
 ### Principals, identities and credentials
 
@@ -125,7 +125,85 @@ Conditions refine permissions by tag, IP, time, encryption, multi-factor authent
 
 - **A session longer than the role allows.** `DurationSeconds` cannot exceed the role's maximum session duration.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-2-1-iam-least-privilege",
+  "type": "policy",
+  "title": "Lambda execution role least-privilege check",
+  "prompt": "Adjust the rules so order_fn can read orders/in.json, write results/out.json, and cannot delete source orders or call unrelated IAM actions.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "rules": [
+    {
+      "id": "allow-s3-get-orders",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "allow-s3-put-results",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "enabled": false
+    },
+    {
+      "id": "allow-s3-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "deny-s3-delete-orders",
+      "effect": "DENY",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "order_fn reads orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "ALLOW",
+      "explain": "The function needs read access to the input object."
+    },
+    {
+      "label": "order_fn writes results/out.json",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "expect": "ALLOW",
+      "explain": "Enable allow-s3-put-results so the worker can store outputs."
+    },
+    {
+      "label": "order_fn attempts to delete orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "DENY",
+      "explain": "Enable deny-s3-delete-orders or disable allow-s3-delete-legacy."
+    },
+    {
+      "label": "order_fn attempts iam:CreateUser",
+      "subject": "order_fn_role",
+      "action": "iam:CreateUser",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "Implicit deny blocks unrelated IAM actions with no Allow rule."
+    }
+  ]
+}
+```
+
+## Scope execution roles and trust policies to least privilege
 
 Replace the wildcard policy for the reporting function. First find what it needs (for example, from CloudTrail or the IAM Access Analyzer policy generation), then write the narrow statement in account A:
 
@@ -191,27 +269,31 @@ A CLI profile can do it declaratively, with `role_arn` and `source_profile` in `
 {"Effect":"Deny","Action":"s3:DeleteBucket","Resource":"*"}
 ```
 
-## Common pitfalls
+:::predict An identity policy allows s3:DeleteObject, while a bucket policy explicitly denies s3:DeleteObject. What is the effective result?
+Deny. In AWS IAM policy evaluation, an explicit deny always overrides any allow.
+:::
 
+:::warning Avoid embedding long-lived IAM access keys inside application code
 - **Wildcards in production policies.** Use specific actions and resource ARNs. Start from what the code calls.
 - **Fixing only one side of a cross-account call.** Both the identity policy and the resource policy must allow.
 - **Long-lived access keys in code or CI variables.** Use roles, web identity federation or IAM Identity Center.
 - **Forgetting `iam:PassRole`.** Creating a function or task with a role fails with "not authorized to perform iam:PassRole".
 - **Confusing trust policy and permissions policy.** "Not authorized to perform sts:AssumeRole" is a trust problem. "Not authorized to perform s3:GetObject" is a permissions problem.
 - **Assuming Allow beats Deny.** An explicit Deny always wins.
+:::
 
-## Exam focus
-
+:::exam-lens Evaluate identity policies, resource policies, and explicit denies
 - Decide where a missing permission lives: identity policy, resource policy, trust policy, permissions boundary, SCP, or KMS key policy.
 - Apply the rule of evaluation: implicit deny, explicit deny wins, cross-account needs both sides.
 - Use roles and temporary credentials via STS instead of access keys, and choose `AssumeRoleWithWebIdentity` for OIDC federation.
 - Use `iam:PassRole` correctly, and conditions or ABAC for scaled least privilege.
 - Read a policy and say what it permits.
 
-## Summary
+Key takeaways:
 
 - Prefer roles and temporary credentials. Avoid long-lived keys.
 - Requests are denied by default. An explicit Deny wins. Cross-account needs Allow on both sides.
 - A role has a trust policy (who can assume) and permissions policies (what it can do).
 - STS issues the temporary credentials, with a one-hour default session.
 - `iam:PassRole` guards role hand-offs. Conditions and ABAC scale least privilege.
+:::

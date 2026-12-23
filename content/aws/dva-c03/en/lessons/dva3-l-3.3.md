@@ -50,11 +50,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Manual console deploy introduces drift between test and prod
 At the start of a change window, the developer receives a release ticket for an order service. The organization already runs an approved pipeline in CodePipeline. The developer must confirm the artifact passed tests, follow the existing approval action, deploy the approved version, and verify the rollout. A separate service now runs as containers, so the same release review also checks its task definition and health before traffic expands.
+:::
 
-## What you need to know
+## Coordinate Source, Build, Test, and Deploy in CodePipeline
 
 ### CodePipeline concepts
 
@@ -100,7 +100,70 @@ DVA-C03 also includes AWS AI tools that can support CI/CD work. They can help ex
 
 AWS Quick desktop can delegate coding tasks to Kiro. A developer can use that workflow to draft a release validation script, then run the reviewed script in the existing pipeline.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "dva3-l-3-3-cicd-pipeline",
+  "mode": "flow",
+  "platform": "AWS CI/CD Services",
+  "title": "Automated CI/CD delivery with CodePipeline, CodeBuild, and CodeDeploy",
+  "caption": "Each stage produces immutable artifacts and gates promotion on automated checks.",
+  "trademark": "Illustrative diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "src",
+      "label": "Source",
+      "sub": "Commit triggers run"
+    },
+    {
+      "id": "build",
+      "label": "CodeBuild",
+      "sub": "buildspec.yml tests"
+    },
+    {
+      "id": "deploy",
+      "label": "CodeDeploy",
+      "sub": "appspec.yml rollout"
+    },
+    {
+      "id": "verify",
+      "label": "Verify & Monitor",
+      "sub": "Alarms and rollback"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Source change triggers pipeline",
+      "note": "CodePipeline detects a repository commit and packages the source artifact.",
+      "activeNodes": [
+        "src"
+      ]
+    },
+    {
+      "label": "2. Build and run automated tests",
+      "note": "CodeBuild compiles code, runs tests, and outputs the versioned artifact.",
+      "activeNodes": [
+        "build"
+      ]
+    },
+    {
+      "label": "3. Deploy with lifecycle hooks",
+      "note": "CodeDeploy rolls out the artifact using pre-traffic checks and controlled traffic shifting.",
+      "activeNodes": [
+        "deploy"
+      ]
+    },
+    {
+      "label": "4. Monitor and auto-rollback",
+      "note": "CloudWatch alarms trigger automatic rollback if error rates breach thresholds.",
+      "activeNodes": [
+        "verify"
+      ]
+    }
+  ]
+}
+```
+
+## Connect buildspec.yml and appspec.yml cleanly across stages
 
 The team's pipeline:
 
@@ -149,27 +212,31 @@ aws codepipeline put-approval-result --pipeline-name orders-pipeline \
   --token "$APPROVAL_TOKEN"
 ```
 
-## Common pitfalls
+:::predict Which file defines install, build, and artifact output instructions for AWS CodeBuild?
+The `buildspec.yml` file defines phases, commands, reports, and output artifacts for CodeBuild.
+:::
 
+:::warning Avoid manual console hotfixes that diverge from source control
 - **Rebuilding in each stage.** Build once and pass the artifact. A rebuild in production may not match what was tested.
 - **Cross-account deploys failing with access denied on artifacts.** The artifact key must be customer managed and its key policy must allow the target account roles; the bucket policy too.
 - **No approval record.** Use a manual approval action with limited approvers instead of a chat message.
 - **Running CloudFormation directly in production without a change set.** A replaced resource (for example a renamed DynamoDB table) can delete data. Review change sets for production.
 - **CodeBuild cannot reach a private database.** Configure the project to run in the VPC with subnets and security groups.
 - **Long-lived access keys for the pipeline.** Use service roles and connections, never IAM user keys in build variables.
+:::
 
-## Exam focus
-
+:::exam-lens Map CodePipeline, CodeBuild, and CodeDeploy responsibilities
 - Use an existing pipeline to inspect source, build, test, approval, and deploy actions in CodePipeline, CodeBuild, and CodeDeploy.
 - Choose CloudFormation change sets for reviewed production changes.
 - Know CodeDeploy deployment types per platform and their AppSpec hooks.
 - Use manual approval actions with SNS notifications and IAM control.
 - Know what cross-account deployment needs: assumed roles and a customer managed KMS key for artifacts.
 
-## Summary
+Key takeaways:
 
 - CodePipeline orchestrates stages and actions, passing artifacts through an encrypted S3 bucket.
 - CodeBuild runs builds and tests from a buildspec; CodeDeploy deploys to EC2, Lambda and ECS.
 - CloudFormation actions create and execute change sets; SAM hands Lambda traffic shifting to CodeDeploy.
 - Manual approvals give a recorded, permission-controlled production gate.
 - Cross-account pipelines assume roles in target accounts and use a customer managed key for artifacts.
+:::

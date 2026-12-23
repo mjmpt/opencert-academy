@@ -46,11 +46,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief SDK retries amplify transient throttling into duplicate writes
 Your team's import job copies 40,000 records into Amazon DynamoDB every night. Twice a week it dies halfway with `ProvisionedThroughputExceededException`, and once it hung for an hour because a partner pricing API stopped answering. The job calls AWS through the SDK and the partner through plain HTTP. You must make both calls survive short failures without hammering a service that is already struggling.
+:::
 
-## What you need to know
+## Configure SDK clients, retries, timeouts, and backoff safely
 
 ### Every AWS service is an HTTPS API
 
@@ -138,7 +138,55 @@ For example, a support service can send a redacted ticket summary to a model for
 
 Common pitfalls include merging generated code without tests, sending sensitive data without policy approval, granting a model application broad IAM permissions, and executing generated output directly.
 
-## How it works in practice
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "Triage SDK retry and duplicate-charge incidents",
+  "prompt": "A payment worker sees ThrottlingException spikes and two duplicate charges after a brief downstream slowdown. Pick the next step.",
+  "trademark": "Browser simulation based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "The worker retries immediately in a tight loop with no delay. What fixes the retry storm safely?",
+      "choices": [
+        {
+          "label": "Use bounded exponential backoff with jitter and an idempotency token",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Retry traffic smooths out and duplicate charges stop",
+          "explain": "Backoff with jitter reduces contention while idempotency keys prevent duplicate side effects."
+        },
+        {
+          "label": "Double the maximum retry attempts with zero delay",
+          "verdict": "avoid",
+          "outcome": "Throttling worsens and duplicate writes increase",
+          "explain": "Immediate retries hammer the already throttled downstream endpoint."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A request still hits a client timeout after the server committed the write. How should the worker confirm state?",
+      "choices": [
+        {
+          "label": "Retry with the same idempotency key so the server deduplicates the request",
+          "verdict": "best",
+          "outcome": "The server returns the existing outcome without charging twice",
+          "explain": "Idempotency guarantees safe retries when network outcomes are uncertain."
+        },
+        {
+          "label": "Generate a brand new order ID on every retry attempt",
+          "verdict": "avoid",
+          "outcome": "Each retry creates a separate charge",
+          "explain": "Changing the key defeats server-side deduplication."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Pair retries with jitter and idempotency keys
 
 A support handler receives an approved model ID and a ticket summary that the redaction step has already sanitized. The call returns a draft in the same request. Check `stopReason` and route the text to a human reviewer before using it. The model output stays untrusted.
 
@@ -218,27 +266,31 @@ When the circuit is open, the job writes the record to a "retry later" queue ins
 
 To check which credentials the CLI will use when you debug "access denied" in a script, run `aws sts get-caller-identity`. It prints the account and the ARN of the principal the SDK chain resolved, which is the fastest way to see whether the job runs as the role you think.
 
-## Common pitfalls
+:::predict Why does adding jitter to exponential backoff help during a brief service throttling event?
+Jitter spreads retry attempts across time so clients do not surge back in lockstep and worsen throttling.
+:::
 
+:::warning Avoid unbounded retries on non-idempotent write operations
 - **Retrying everything.** `AccessDeniedException` and `ValidationException` will fail again. Retry only throttling, 5xx and network errors.
 - **Retries without backoff.** A tight retry loop turns a short slowdown into an outage because every client hammers the service at once.
 - **No timeouts.** A hung dependency then hangs your Lambda for its full timeout, and you pay for the wait.
 - **Ignoring `UnprocessedItems` or pagination tokens.** The job reports success while data is missing.
 - **Hard-coding access keys** in code or a container image. Use roles and the credential chain, and keep local keys in `~/.aws/credentials` profiles.
 - **Retrying non-idempotent calls blindly.** A retried "charge card" can charge twice. Use idempotency keys.
+:::
 
-## Exam focus
-
+:::exam-lens Diagnose throttling, timeouts, and retry storms
 - Choose exponential backoff with jitter for throttling, and know that the SDKs already retry by default.
 - Distinguish errors that should be retried (throttling, 5xx) from those that should be fixed (4xx authorization and validation).
 - Recognize a circuit breaker as the pattern for a failing third-party dependency, and a dead-letter queue for work that keeps failing.
 - Explain the credential provider chain and why roles beat embedded keys.
 - Handle pagination and partial batch failure correctly in code.
 
-## Summary
+Key takeaways:
 
 - The SDKs and CLI sign API calls and find credentials through a provider chain.
 - Retry throttling and transient errors with exponential backoff and jitter. Do not retry authorization or validation errors.
 - Set timeouts and a maximum number of attempts on every client.
 - Use circuit breakers, fallbacks and idempotency keys for third-party calls.
 - Loop on pagination tokens and on `UnprocessedItems` of batch calls.
+:::

@@ -1,16 +1,48 @@
 ---
 id: dva3-l-2.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-2.1
 lang: pt-br
-title: "IAM para desenvolvedores: papéis, políticas, STS e acesso entre contas"
-summary: "Políticas baseadas em identidade e em recurso, como uma requisição é avaliada, papéis e políticas de confiança, AssumeRole, PassRole e padrões entre contas."
+title: 'IAM para desenvolvedores: papéis, políticas, STS e acesso entre contas'
+summary: Políticas baseadas em identidade e em recurso, como uma requisição é avaliada, papéis e políticas de confiança, AssumeRole, PassRole e padrões entre contas.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  title: IAM roles
+  checked: 2026-12-13
+  expect:
+  - iam role
+  - temporary
+- url: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+  title: AssumeRole (AWS STS API reference)
+  checked: 2026-12-13
+  expect:
+  - assumerole
+  - durationseconds
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html
+  title: Grant a user permissions to pass a role to an AWS service
+  checked: 2026-12-13
+  expect:
+  - passrole
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM
+  checked: 2026-12-13
+  expect:
+  - least privilege
+  - temporary credentials
 ---
 
-## Cenário
-
+:::brief A role de execução da Lambda possui permissões amplas no S3 em produção
 Uma função Lambda de relatórios na conta A precisa ler um bucket do S3 que pertence à conta B, e o job de CI de um desenvolvedor precisa implantar em uma conta de produção sem que ninguém crie chaves de acesso de longa duração. Um colega colou `"Action": "*", "Resource": "*"` em uma política "só para fazer funcionar". Você deve substituir isso por privilégio mínimo e explicar por que a leitura entre contas falha com `AccessDenied`, mesmo depois que a política do bucket foi alterada.
+:::
 
-## O que você precisa saber
+## Aplicar roles IAM, políticas, STS AssumeRole e acesso entre contas
 
 ### Principais, identidades e credenciais
 
@@ -97,7 +129,85 @@ As condições refinam as permissões por tag, IP, horário, criptografia, auten
 
 - **Uma sessão mais longa do que o papel permite.** O `DurationSeconds` não pode ultrapassar a duração máxima de sessão do papel.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "dva3-l-2-1-iam-least-privilege",
+  "type": "policy",
+  "title": "Verificação de menor privilégio para role de execução da Lambda",
+  "prompt": "Ajuste as regras para que order_fn leia orders/in.json, grave results/out.json e não possa excluir pedidos nem chamar ações IAM.",
+  "trademark": "Simulação no navegador baseada na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "rules": [
+    {
+      "id": "allow-s3-get-orders",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "allow-s3-put-results",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "enabled": false
+    },
+    {
+      "id": "allow-s3-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": true
+    },
+    {
+      "id": "deny-s3-delete-orders",
+      "effect": "DENY",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "order_fn lê orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "ALLOW",
+      "explain": "A função precisa de leitura no objeto de entrada."
+    },
+    {
+      "label": "order_fn grava results/out.json",
+      "subject": "order_fn_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::acme-orders/results/out.json",
+      "expect": "ALLOW",
+      "explain": "Ative allow-s3-put-results para o worker salvar resultados."
+    },
+    {
+      "label": "order_fn tenta excluir orders/in.json",
+      "subject": "order_fn_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::acme-orders/orders/in.json",
+      "expect": "DENY",
+      "explain": "Ative deny-s3-delete-orders ou desative allow-s3-delete-legacy."
+    },
+    {
+      "label": "order_fn tenta iam:CreateUser",
+      "subject": "order_fn_role",
+      "action": "iam:CreateUser",
+      "resource": "*",
+      "expect": "DENY",
+      "explain": "A negação implícita bloqueia ações IAM sem regra Allow."
+    }
+  ]
+}
+```
+
+## Restringir roles de execução e políticas de confiança ao menor privilégio
 
 Substitua a política coringa da função de relatórios. Primeiro descubra o que ela precisa (por exemplo, pelo CloudTrail ou pela geração de políticas do IAM Access Analyzer) e depois escreva a instrução restrita na conta A:
 
@@ -163,27 +273,31 @@ Um perfil da CLI pode fazer isso de forma declarativa, com `role_arn` e `source_
 {"Effect":"Deny","Action":"s3:DeleteBucket","Resource":"*"}
 ```
 
-## Armadilhas comuns
+:::predict Uma política de identidade permite s3:DeleteObject enquanto a política do bucket nega explicitamente. Qual é o resultado?
+Deny. No AWS IAM uma negação explícita sempre prevalece sobre qualquer Allow.
+:::
 
+:::warning Evitar incorporar chaves de acesso IAM duradouras no código
 - **Coringas em políticas de produção.** Use ações específicas e ARNs de recursos específicos. Comece pelo que o código chama.
 - **Corrigir só um lado de uma chamada entre contas.** A política de identidade e a política de recurso precisam permitir.
 - **Chaves de acesso de longa duração no código ou nas variáveis do CI.** Use papéis, federação de identidade web ou o IAM Identity Center.
 - **Esquecer o `iam:PassRole`.** Criar uma função ou tarefa com um papel falha com "not authorized to perform iam:PassRole".
 - **Confundir política de confiança com política de permissões.** "Not authorized to perform sts:AssumeRole" é um problema de confiança. "Not authorized to perform s3:GetObject" é um problema de permissões.
 - **Presumir que Allow vence Deny.** Um Deny explícito sempre vence.
+:::
 
-## Foco do exame
-
+:::exam-lens Avaliar políticas de identidade, recursos e negações explícitas
 - Decida onde está uma permissão que falta: política de identidade, política de recurso, política de confiança, limite de permissão, SCP ou política de chave KMS.
 - Aplique a regra de avaliação: negação implícita, Deny explícito vence, acesso entre contas precisa dos dois lados.
 - Use papéis e credenciais temporárias pelo STS em vez de chaves de acesso, e escolha `AssumeRoleWithWebIdentity` para federação OIDC.
 - Use `iam:PassRole` corretamente, e condições ou ABAC para escalar o privilégio mínimo.
 - Leia uma política e diga o que ela permite.
 
-## Resumo
+Pontos principais:
 
 - Prefira papéis e credenciais temporárias. Evite chaves de longa duração.
 - Requisições são negadas por padrão. Um Deny explícito vence. Acesso entre contas precisa de Allow dos dois lados.
 - Um papel tem uma política de confiança (quem pode assumi-lo) e políticas de permissões (o que ele pode fazer).
 - O STS emite as credenciais temporárias, com sessão padrão de uma hora.
 - O `iam:PassRole` protege a entrega de papéis a serviços. Condições e ABAC escalam o privilégio mínimo.
+:::

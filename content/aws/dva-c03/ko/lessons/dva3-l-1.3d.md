@@ -1,16 +1,38 @@
 ---
 id: dva3-l-1.3d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.3
 lang: ko
-title: "Amazon ElastiCache와 DynamoDB Accelerator를 활용한 캐싱 전략"
-summary: "지연 로딩, 쓰기 시 캐시(write-through), TTL 전략, ElastiCache 엔진, DynamoDB용 DAX, AWS에서 캐싱이 쓰이는 그 밖의 위치를 다룹니다."
+title: Amazon ElastiCache와 DynamoDB Accelerator를 활용한 캐싱 전략
+summary: 지연 로딩, 쓰기 시 캐시(write-through), TTL 전략, ElastiCache 엔진, DynamoDB용 DAX, AWS에서 캐싱이 쓰이는 그 밖의 위치를 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  title: Caching strategies (Amazon ElastiCache)
+  checked: 2026-12-13
+  expect:
+  - lazy loading
+  - write-through
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html
+  title: In-memory acceleration with DynamoDB Accelerator (DAX)
+  checked: 2026-12-13
+  expect:
+  - dax
+  - microsecond
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
+  title: Cache settings for REST APIs in API Gateway
+  checked: 2026-12-13
+  expect:
+  - cache
+  - ttl
 ---
 
-## 시나리오
-
+:::brief 읽기 집약적 카탈로그 쿼리가 프로모션 중 DB CPU를 급증시켰습니다
 뉴스 사이트는 인기 기사 2,000개를 분당 수천 번 데이터베이스에서 읽습니다. 데이터베이스 CPU는 80%에 이르렀고 페이지 응답 시간은 두 배가 되었습니다. 편집자들은 오탈자를 고쳐도 이전 본문이 한 시간 동안 계속 보인다고 불만을 제기합니다. 캐시는 부하를 해결하겠지만, 잘못된 전략은 오래된 데이터, 재시작 후의 콜드 캐시, 아무도 읽지 않는 기사로 가득 찬 캐시를 가져옵니다. 이 레슨에서는 캐싱 전략과 서비스를 고릅니다.
+:::
 
-## 알아야 할 핵심 내용
+## Amazon ElastiCache와 DynamoDB Accelerator(DAX) 비교하기
 
 ### 캐시가 필요한 이유
 
@@ -52,7 +74,7 @@ ElastiCache 문서는 다음 전략을 설명합니다.
 
 **사용자별 데이터를 공유 키 아래에 캐싱하기.** 한 사용자가 다른 사용자의 데이터를 보게 됩니다. 키에 사용자나 테넌트를 포함하십시오.
 
-## 실무 작동 방식
+## cache-aside, write-through, TTL 무효화 패턴 적용하기
 
 TTL과 무효화를 갖춘 지연 로딩을 구현해 보겠습니다. 예시는 ElastiCache 엔드포인트에 Python용 `redis` 클라이언트를 사용합니다.
 
@@ -104,27 +126,31 @@ item = table.get_item(Key={"sku": "A-100"})["Item"]   # served from the item cac
 
 적용한 뒤에는 측정하십시오. 캐시 적중률, 퇴거 수, 데이터베이스 읽기 부하를 확인합니다. 적중률이 낮다면 TTL이 너무 짧거나, 키가 너무 세분화되어 있거나, 작업 집합이 메모리에 들어가지 않는다는 뜻입니다.
 
-## 흔한 실수
+:::predict 최소한의 코드 변경으로 DynamoDB 카탈로그의 마이크로초 읽기 지연을 원할 때 가장 적합한 캐시는 무엇입니까?
+DynamoDB 전용 API 호환 인메모리 캐시인 DynamoDB Accelerator(DAX)입니다.
+:::
 
+:::warning 자주 변하는 강력 일관성 데이터를 무작정 캐싱하지 않기
 - **무효화 계획이 없음.** TTL이 끝날 때까지 사용자가 오래된 데이터를 봅니다. 쓰기 시 키를 삭제하거나 갱신하고, 업무에서 허용하는 범위에 맞는 TTL을 고르십시오.
 - **TTL 없이 캐싱하기.** 캐시가 오래되고 쓰이지 않는 데이터로 가득 차, 유용한 키가 밀려납니다.
 - **많은 키에 같은 TTL 주기.** 대량 만료가 데이터베이스에 부하 급증을 일으킵니다. 지터를 추가하십시오.
 - **강한 일관성 읽기에 DAX 쓰기.** 그 읽기는 캐시를 우회하므로 얻는 것이 없습니다.
 - **캐시를 유일한 사본으로 쓰기.** 캐시는 언제든 버릴 수 있습니다. 데이터베이스가 계속 원본이어야 합니다.
 - **ElastiCache를 애플리케이션의 네트워크 경로 밖에 두기.** ElastiCache는 VPC 전용입니다. Lambda 함수가 이에 접근하려면 VPC 안에 있고 경로가 있어야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens DynamoDB 마이크로초 읽기에 DAX 대 ElastiCache 선택하기
 - 명시된 요구 사항(최신성, 쓰기 비용, 캐시 실패에 대한 복원력)에 따라 지연 로딩, 쓰기 시 캐시, TTL을 고를 수 있어야 합니다.
 - 읽기가 많고 최종 일관성으로 충분한 DynamoDB 접근에는 DAX를, 다른 데이터베이스나 더 풍부한 구조에는 ElastiCache를 고르십시오.
 - 복제, 영속성, 데이터 타입이 필요한지에 따라 Redis 호환 엔진과 Memcached 중 하나를 고를 수 있어야 합니다.
 - API Gateway나 CloudFront 캐싱이 백엔드 부하를 어디서 줄이는지 알아볼 수 있어야 합니다.
 - 오래된 데이터, 콜드 캐시, 썬더링 허드 문제를 알아챌 수 있어야 합니다.
 
-## 요약
+핵심 요약:
 
 - 캐시는 최신성을 대가로 속도와 데이터베이스 부하 완화를 얻습니다.
 - 지연 로딩은 요청이 있을 때 캐시를 채웁니다. 쓰기 시 캐시는 쓰기 비용을 치르며 캐시를 최신으로 유지합니다. TTL은 오래된 데이터의 기간을 제한합니다.
 - ElastiCache는 Valkey와 Redis OSS 호환 엔진, 그리고 Memcached를 제공합니다. DAX는 DynamoDB 전용이며 API 호환이 되는 캐시입니다.
 - 강한 일관성 읽기는 DAX를 우회합니다.
 - 쓰기 시 무효화하고, TTL에 지터를 넣고, 캐시 키를 올바르게 설계하십시오.
+:::

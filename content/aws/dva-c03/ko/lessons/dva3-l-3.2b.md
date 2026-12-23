@@ -1,16 +1,60 @@
 ---
 id: dva3-l-3.2b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.2
 lang: ko
-title: "배포 테스트 자동화: 테스트 스테이지, CodeBuild 보고서, 트래픽 전 검사"
-summary: "전달 파이프라인 안에서 자동 테스트를 실행합니다. CodeBuild 테스트 보고서, 배포된 스테이지에 대한 통합 테스트, 트래픽을 받기 전에 새 Lambda 버전을 검증하는 CodeDeploy 수명 주기 훅, API Gateway 카나리 검사를 다룹니다."
+title: '배포 테스트 자동화: 테스트 스테이지, CodeBuild 보고서, 트래픽 전 검사'
+summary: 전달 파이프라인 안에서 자동 테스트를 실행합니다. CodeBuild 테스트 보고서, 배포된 스테이지에 대한 통합 테스트, 트래픽을 받기 전에 새 Lambda 버전을 검증하는 CodeDeploy 수명 주기 훅, API Gateway 카나리 검사를 다룹니다.
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: 2026-12-13
+  expect:
+  - buildspec
+  - phases
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: 2026-12-13
+  expect:
+  - test report
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html
+  title: AppSpec hooks section (CodeDeploy)
+  checked: 2026-12-13
+  expect:
+  - beforeallowtraffic
+  - afterallowtraffic
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+  title: Deploying serverless applications gradually with AWS SAM
+  checked: 2026-12-13
+  expect:
+  - deploymentpreference
+  - canary
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html
+  title: Set up an API Gateway canary release deployment
+  checked: 2026-12-13
+  expect:
+  - canary
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Use AWS AI tools to generate tests and automate repetitive testing workflows
+  - Create application test events
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro Documentation (AWS)
+  checked: 2026-12-13
+  expect:
+  - generating code, tests
+  - Spec-driven coding
 ---
 
-## 시나리오
-
+:::brief 테스트 게이트가 없어 깨진 빌드가 배포 단계를 통과했습니다
 주문 서비스에는 이제 파이프라인이 있지만, 유일한 테스트는 "빌드가 컴파일되었다"는 것뿐입니다. 지난 금요일 릴리스는 파이프라인을 통과했지만, 새 필드 이름이 DynamoDB 테이블 속성과 맞지 않아 결제가 깨졌습니다. 이 버그는 배포된 API를 한 번 호출하는 것만으로도 잡을 수 있었습니다. 사고 후 검토는 세 가지를 요구합니다. 파이프라인에서 보이는 단위 테스트 결과, 승격 전에 배포된 개발 스테이지를 호출하는 통합 테스트, 고객 트래픽이 도달하기 전에 운영의 새 Lambda 버전에 대해 실행되는 검사입니다. 이 레슨은 AWS 서비스로 이런 검사를 자동화하는 방법을 다룹니다.
+:::
 
-## 알아야 할 핵심 내용
+## 테스트 스테이지, CodeBuild 리포트, 트래픽 전 후크 자동화하기
 
 ### 파이프라인에서 테스트가 실행되는 위치
 
@@ -61,7 +105,7 @@ DVA-C03 테스트 작업에는 테스트 생성과 반복 테스트 작업 자�
 
 Kiro는 프롬프트나 검토된 사양을 코드와 테스트로 만들 수 있습니다. 개발자는 핸들러나 승인 기준을 바탕으로 단위 테스트 초안을 작성하게 한 뒤 테스트를 검토하고 실행할 수 있습니다.
 
-## 실무 작동 방식
+## 단위, 통합, 스모크 검사 실패 시 파이프라인을 조기에 중단하기
 
 **보고서가 있는 단위 테스트**를 빌드 단계에서 실행합니다.
 
@@ -148,27 +192,31 @@ def handler(event, context):
 
 SAM은 템플릿을 통해 훅에 새 버전 ARN을 설정합니다. 흔한 방법은 `CreateOrderFunction.Version`을 참조하는 환경 변수입니다. 훅 역할에는 함수에 대한 `lambda:InvokeFunction`과 `codedeploy:PutLifecycleEventHookExecutionStatus`가 필요합니다.
 
-## 흔한 실수
+:::predict 실제 트래픽을 전환하기 전에 새 Lambda 버전을 검증하는 CodeDeploy 후크는 무엇입니까?
+BeforeAllowTraffic 후크가 사전 트래픽 검사를 실행하고 실패 시 배포를 중단합니다.
+:::
 
+:::warning buildspec 테스트 명령의 비정상 종료 코드 무시하지 않기
 - **상태를 절대 보고하지 않는 훅 함수.** 배포는 훅이 제한 시간을 넘길 때까지 기다렸다가 실패합니다. 오류 경로에서도 항상 `PutLifecycleEventHookExecutionStatus`를 호출하십시오.
 - **운영 데이터를 대상으로 하는 통합 테스트.** 자체 리소스를 가진 테스트 스테이지를 쓰거나, 테스트 표시가 있는 드라이런 요청을 사용하십시오.
 - **테스트 보고서는 설정했지만 파일이 잘못된 폴더에 있는 경우.** `base-directory`와 `files` 패턴은 테스트 러너가 쓰는 경로와 일치해야 합니다.
 - **배포에 경보가 없는 경우.** 경보가 없는 카나리는 나쁜 릴리스를 늦출 뿐입니다. 오류와 지연 시간 경보를 연결하십시오.
 - **서로의 데이터에 의존하는 테스트.** 병렬 실행이 무작위로 실패합니다. 테스트마다 자기 레코드를 만들고 지우십시오.
 - **시간을 아끼려고 테스트를 건너뛰는 경우.** 대신 CodeBuild의 병렬 배치로 속도를 높이십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens CodeBuild 리포트와 CodeDeploy 수명 주기 후크 연결하기
 - 단위, 통합, 스모크 테스트를 파이프라인의 알맞은 단계에 배치하십시오.
 - CodeBuild buildspec의 단계와 테스트 결과 및 커버리지용 `reports` 섹션을 설정하십시오.
 - Lambda에 대해 CodeDeploy `BeforeAllowTraffic`과 `AfterAllowTraffic` 훅을 사용하고, 훅이 상태를 보고해야 한다는 것을 아십시오.
 - 배포가 자동으로 롤백되도록 CloudWatch 경보를 연결하십시오.
 - API Gateway 카나리 릴리스로 스테이지 트래픽의 일부를 써서 새 배포를 테스트하십시오.
 
-## 요약
+핵심 요약:
 
 - 각 단계에서 테스트를 자동화하십시오. 빌드에서 단위 테스트, 배포 후 통합 테스트, 운영 트래픽 전 스모크 테스트를 실행합니다.
 - CodeBuild는 buildspec에서 테스트를 실행하고 JUnit 및 커버리지 보고서를 게시합니다.
 - CodeDeploy Lambda 훅은 트래픽 전후에 새 버전을 검증하고, `Succeeded` 또는 `Failed`를 보고합니다.
 - 트래픽 전환 중의 경보는 롤백이 포함된 자동화된 운영 테스트입니다.
 - API Gateway 카나리는 승격 전에 스테이지 트래픽의 일부를 새 배포로 보냅니다.
+:::

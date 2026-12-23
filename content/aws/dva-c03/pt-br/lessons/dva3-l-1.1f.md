@@ -1,16 +1,39 @@
 ---
 id: dva3-l-1.1f
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: pt-br
-title: "Transmissão de dados com o Amazon Kinesis Data Streams"
-summary: "Shards, chaves de partição, produtores e consumidores, limitação e shards quentes, e como os streams diferem das filas."
+title: Transmissão de dados com o Amazon Kinesis Data Streams
+summary: Shards, chaves de partição, produtores e consumidores, limitação e shards quentes, e como os streams diferem das filas.
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html
+  title: Amazon Kinesis Data Streams terminology and concepts
+  checked: 2026-12-13
+  expect:
+  - shard
+  - partition key
+  - sequence number
+- url: https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+  title: Quotas and limits (Amazon Kinesis Data Streams)
+  checked: 2026-12-13
+  expect:
+  - 1 mb
+  - 2 mb
+  - 1,000 records
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams?
+  checked: 2026-12-13
+  expect:
+  - kinesis data streams
 ---
 
-## Cenário
-
+:::brief Um pico de cliques sobrecarrega um único shard do Kinesis
 Uma empresa de rastreamento de frotas recebe uma posição de GPS a cada poucos segundos de 20.000 caminhões. O painel precisa mostrar as posições com um atraso de poucos segundos, o job de faturamento precisa dos mesmos dados uma hora depois, e o detector de anomalias quer reprocessar os dados de ontem depois de uma correção de bug. Uma fila entregaria cada mensagem a um único consumidor e a apagaria. A equipe precisa de um stream: registros ordenados que vários consumidores podem ler de forma independente e reprocessar. Você vai usar o Amazon Kinesis Data Streams.
+:::
 
-## O que você precisa saber
+## Modelar shards, chaves de partição, retenção e ordenação no Kinesis
 
 ### Stream, shard e registro
 
@@ -66,7 +89,7 @@ Serviços relacionados: o **Amazon Data Firehose** entrega dados de streaming pa
 
 **Presumir exatamente uma vez.** Novas tentativas do produtor podem gravar duplicatas, e consumidores podem reler após uma falha. Torne o processamento idempotente.
 
-## Como funciona na prática
+## Escalar a vazão dos shards e evitar chaves de partição quentes
 
 Crie um stream com dois shards e grave um registro com a AWS CLI v2:
 
@@ -112,27 +135,31 @@ O consumidor do painel é uma função Lambda com um mapeamento de origem de eve
 
 Quando um lote contém um registro envenenado (poison record) que faz um consumidor falhar, um consumidor de stream pode ficar **bloqueado naquele shard**, porque repete o mesmo lote, na ordem, até que dê certo ou que o registro expire. O Lambda permite limitar isso com idade máxima do registro, número de tentativas, divisão do lote em caso de erro e um destino para falhas (coberto nas lições sobre Lambda).
 
-## Armadilhas comuns
+:::predict Vários apps analíticos precisam reproduzir as últimas 24 horas de eventos ordenados. SQS ou Kinesis Data Streams?
+Amazon Kinesis Data Streams se encaixa melhor porque preserva a ordem por chave de partição e permite múltiplos consumidores e replay.
+:::
 
+:::warning Evitar chaves estáticas que concentrem escritas em um único shard
 - **Chave de partição de baixa cardinalidade.** Um shard quente, limitação e capacidade ociosa nos outros. Escolha uma chave com muitos valores usados de forma uniforme.
 - **Esperar ordem global.** A ordem vale somente por shard. Se a ordem importa entre entidades, use uma chave por domínio de ordenação.
 - **Ignorar o `FailedRecordCount`.** O `PutRecords` retorna sucesso para a chamada enquanto alguns registros falharam. Tente de novo apenas esses.
 - **Usar Kinesis onde o SQS serve.** Se você só precisa entregar cada mensagem a um worker e depois apagá-la, uma fila é mais simples e mais barata.
 - **Deixar os consumidores ficarem atrasados além da retenção.** Os registros expiram após 24 horas por padrão. Aumente a retenção ou corrija o consumidor.
 - **Vários consumidores na vazão compartilhada.** Eles dividem 2 MB por segundo por shard. Use fan-out aprimorado quando houver mais de dois.
+:::
 
-## Foco do exame
-
+:::exam-lens Comparar Kinesis Data Streams com SQS para fluxos com replay
 - Escolha um stream em vez de uma fila quando precisar de registros ordenados, de vários consumidores independentes ou de reprocessamento.
 - Diagnostique `ProvisionedThroughputExceededException` como shard quente ou shards insuficientes, e corrija com uma chave de partição melhor, mais shards ou o modo sob demanda.
 - Use os tipos de iterador de shard para começar do ponto certo, e o fan-out aprimorado para vazão dedicada.
 - Trate falhas parciais no `PutRecords`.
 - Associe serviços: Firehose para entrega a armazenamentos, Flink para análise de streams, Lambda para processamento simples.
 
-## Resumo
+Pontos principais:
 
 - Um stream é um conjunto de shards. Registros com a mesma chave de partição vão para o mesmo shard, em ordem.
 - No modo provisionado, um shard recebe 1 MB e 1.000 registros por segundo e entrega 2 MB por segundo. A retenção é de 24 horas por padrão e pode chegar a 365 dias.
 - O modo provisionado exige planejamento de shards; o modo sob demanda escala por você.
 - Os consumidores mantêm a própria posição e podem reprocessar. O fan-out aprimorado dá a cada um a sua vazão.
 - Use chaves de partição de alta cardinalidade e tente de novo apenas os registros com falha do `PutRecords`.
+:::

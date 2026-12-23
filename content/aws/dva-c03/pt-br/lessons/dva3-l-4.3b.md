@@ -1,16 +1,49 @@
 ---
 id: dva3-l-4.3b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-4.3
+- dva3-1.2
 lang: pt-br
-title: "Desempenho do Lambda: cold starts, concorrência e acesso à VPC"
-summary: "O ciclo de vida do ambiente de execução, cold starts e como reduzi-los, concorrência reservada e provisionada, ajuste de memória e acesso a recursos privados em uma VPC."
+title: 'Desempenho do Lambda: cold starts, concorrência e acesso à VPC'
+summary: O ciclo de vida do ambiente de execução, cold starts e como reduzi-los, concorrência reservada e provisionada, ajuste de memória e acesso a recursos privados em uma VPC.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  title: Understanding the Lambda execution environment lifecycle
+  checked: 2026-12-13
+  expect:
+  - init
+  - cold start
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: 2026-12-13
+  expect:
+  - reserved concurrency
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: Configuring reserved concurrency and provisioned concurrency
+  checked: 2026-12-13
+  expect:
+  - provisioned concurrency
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
+  title: Giving Lambda functions access to resources in an Amazon VPC
+  checked: 2026-12-13
+  expect:
+  - subnets
+  - security groups
+- url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+  title: Best practices for working with Lambda functions
+  checked: 2026-12-13
+  expect:
+  - handler
 ---
 
-## Cenário
-
+:::brief Lambda em VPC sofre cold starts e esgota conexões downstream
 Uma API de checkout roda no Lambda. Às 09:00, os primeiros clientes veem uma resposta de quatro segundos, e depois tudo fica rápido. Durante uma promoção relâmpago, a função atinge o teto de concorrência, outras funções da conta começam a sofrer limitação, e a função que lê um banco RDS privado deixa de alcançar a API pública de pagamento depois que alguém a conectou a uma VPC. São três comportamentos diferentes do Lambda, e cada um tem um controle documentado.
+:::
 
-## O que você precisa saber
+## Tratar cold starts, concorrência provisionada e rede VPC
 
 ### O ciclo de vida do ambiente de execução
 
@@ -60,7 +93,55 @@ Cada ambiente mantém a sua própria conexão. Com centenas de ambientes simult�
 
 **Presumir reuso aquecido.** Use cache para ganhar velocidade, nunca para a correção.
 
-## Como funciona na prática
+```oca-lab
+{
+  "id": "dva3-l-4-3b-lambda-perf-triage",
+  "type": "branch",
+  "title": "Diagnosticar cold starts e timeouts de VPC na Lambda",
+  "prompt": "Uma Lambda em VPC sofre timeout ao chamar o Secrets Manager e picos de Init Duration pela manhã. Escolha as correções.",
+  "trademark": "Simulação no navegador baseada na documentação oficial da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. A OpenCert Academy não tem vínculo com a AWS.",
+  "start": "vpc",
+  "nodes": {
+    "vpc": {
+      "prompt": "A função está em sub-rede privada sem NAT gateway nem endpoint VPC para Secrets Manager. Por que ocorre timeout?",
+      "choices": [
+        {
+          "label": "Não há rota de rede para o Secrets Manager; adicione um interface VPC endpoint ou NAT",
+          "next": "cold",
+          "verdict": "best",
+          "outcome": "A conectividade ao Secrets Manager é restaurada dentro da VPC",
+          "explain": "Sub-redes privadas não acessam endpoints públicos da AWS sem NAT ou endpoint VPC."
+        },
+        {
+          "label": "Aumentar a concorrência reservada da Lambda para 500",
+          "verdict": "avoid",
+          "outcome": "Todas as 500 execuções continuam expirando sem rota de rede",
+          "explain": "Limites de concorrência não corrigem falta de roteamento na VPC."
+        }
+      ]
+    },
+    "cold": {
+      "prompt": "A conectividade funciona, mas os picos mostram Init Duration de segundos. O que resolve os cold starts?",
+      "choices": [
+        {
+          "label": "Habilitar concorrência provisionada no pico e mover a inicialização do SDK para fora do handler",
+          "verdict": "best",
+          "outcome": "Ambientes pré-aquecidos atendem picos sem latência de cold start",
+          "explain": "A concorrência provisionada pré-inicializa ambientes para evitar o init frio."
+        },
+        {
+          "label": "Reduzir a memória da Lambda para 128 MB",
+          "verdict": "avoid",
+          "outcome": "Menos CPU deixa a inicialização ainda mais lenta",
+          "explain": "Menos memória reduz a CPU disponível durante o init."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Reutilizar conexões e validar rotas NAT ou endpoints VPC
 
 Diagnostique a lentidão das 09:00. No CloudWatch Logs, os cold starts mostram um `Init Duration` na linha REPORT:
 
@@ -112,27 +193,31 @@ Em seguida, confirme que a tabela de rotas dessas sub-redes envia `0.0.0.0/0` pa
 
 A promoção relâmpago: aumente a cota da conta com uma solicitação ao Service Quotas, coloque concorrência provisionada no alias do checkout e reserve concorrência para as funções em lote, para que elas não tirem recursos do checkout.
 
-## Armadilhas comuns
+:::predict A concorrência reservada elimina os cold starts no AWS Lambda?
+Não. A concorrência reservada limita e garante execuções simultâneas máximas; a concorrência provisionada mantém ambientes pré-inicializados.
+:::
 
+:::warning Evitar conectar a Lambda à VPC sem necessidade de recursos privados
 - **Criar clientes dentro do handler.** Cada invocação paga a configuração e pode esgotar as conexões.
 - **Concorrência provisionada em `$LATEST`.** Não é suportada. Use uma versão ou um alias.
 - **Tratar a concorrência reservada só como garantia.** Ela também é um limite rígido. Defini-la baixa demais limita a própria função.
 - **Conectar a função a uma VPC e perder a internet.** Adicione um gateway NAT ou endpoints de VPC. Uma sub-rede pública não ajuda, porque as interfaces da função não têm IPs públicos.
 - **Ajustar só o timeout.** A memória controla a CPU. Meça em vários tamanhos de memória.
 - **Abrir uma nova conexão com o banco a cada invocação sem um proxy.** A concorrência multiplica as conexões. Use o RDS Proxy.
+:::
 
-## Foco do exame
-
+:::exam-lens Distinguir concorrência reservada de concorrência provisionada
 - Explique init, invoke e o cold start, e decida onde colocar o código de inicialização.
 - Escolha concorrência reservada ou provisionada pelo sintoma: falta de recursos ou proteção versus latência de cold start.
 - Resolva a limitação de taxa (`429`) pela cota, pela concorrência reservada ou por uma fila na frente.
 - Dê a uma função Lambda acesso à rede privada e restaure o acesso de saída com NAT ou endpoints de VPC.
 - Ajuste a memória medindo, e use o RDS Proxy para pressão de conexões.
 
-## Resumo
+Pontos principais:
 
 - O código de init roda uma vez por ambiente. Crie clientes e carregue configurações fora do handler.
 - Concorrência são ambientes em paralelo. O pool da conta é compartilhado, com cota padrão de 1.000.
 - A concorrência reservada garante e limita. A concorrência provisionada elimina cold starts e custa dinheiro.
 - Conecte-se a uma VPC somente para recursos privados, e planeje NAT ou endpoints para chamadas de saída.
 - Mais memória significa mais CPU. Ajuste por medição.
+:::

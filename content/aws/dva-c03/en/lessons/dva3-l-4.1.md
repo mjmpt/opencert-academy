@@ -8,6 +8,10 @@ title: "Root cause analysis: CloudWatch Logs Insights, metrics and AWS X-Ray tra
 summary: "Find why an application fails: read Lambda and API Gateway errors, query logs with CloudWatch Logs Insights, follow requests with AWS X-Ray service maps and traces, and interpret common HTTP and service error codes."
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enabling-xray.html
+    title: "Set up AWS X-Ray with API Gateway REST APIs"
+    checked: 2026-12-23
+    expect: ["REST APIs", "active tracing"]
   - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
     title: "Analyzing log data with CloudWatch Logs Insights"
     checked: 2026-12-13
@@ -52,13 +56,14 @@ review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
+
 ---
 
-## Scenario
-
+:::brief Intermittent 504 timeouts cross API Gateway, Lambda, and DynamoDB
 At 09:40 the support queue fills with "checkout failed" tickets. The API Gateway dashboard shows 5xx errors rising from almost zero to 8 percent, and p99 latency jumping from 300 ms to 6 seconds. Nothing was deployed today. The on-call developer must find the cause before the 10:30 incident call: is it the code, a dependency, a quota or bad data? This lesson walks through the evidence AWS gives you and how to read it quickly.
+:::
 
-## What you need to know
+## Correlate CloudWatch Logs Insights, metrics, and AWS X-Ray traces
 
 ### Start from symptoms, then narrow
 
@@ -96,7 +101,7 @@ Logs Insights runs queries over one or more log groups for a time range. Command
 
 X-Ray collects **traces**. A trace follows one request (identified by a trace ID passed in the `X-Amzn-Trace-Id` header) and is made of **segments** (one per service that handled the request) and **subsegments** (downstream calls, such as a DynamoDB `PutItem` or an HTTP call to a partner API). **Annotations** are indexed key-value pairs you can filter on (for example `customer_tier = "gold"`); **metadata** is extra data that is not indexed. The **service map** (trace map) draws every service and the error and latency rate between them, so a red node points at the failing dependency. **Sampling rules** decide how many requests are traced (by default the first request each second and a percentage of additional requests).
 
-To trace Lambda, turn on **active tracing** for the function; for API Gateway, enable X-Ray tracing on the stage. Downstream AWS SDK calls appear as subsegments when the SDK is instrumented (X-Ray SDK or AWS Distro for OpenTelemetry).
+To trace Lambda, turn on **active tracing** for the function; for an API Gateway REST API, enable X-Ray tracing on the stage. Downstream AWS SDK calls appear as subsegments when the SDK is instrumented (X-Ray SDK or AWS Distro for OpenTelemetry).
 
 ### Other quick checks
 
@@ -112,7 +117,70 @@ DVA-C03 includes AWS AI tools that analyze errors and suggest troubleshooting st
 
 AWS Quick can delegate code analysis or debugging work to Kiro. Share a sanitized error excerpt and the relevant function, then verify every suggestion against AWS logs, metrics, traces, and service documentation.
 
-## How it works in practice
+```oca-walkthrough
+{
+  "id": "dva3-l-4-1-observability-flow",
+  "mode": "flow",
+  "platform": "CloudWatch and AWS X-Ray",
+  "title": "Tracing a slow request across AWS services",
+  "caption": "Trace IDs correlate logs, metrics, and segments across distributed hops.",
+  "trademark": "Illustrative diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with AWS.",
+  "nodes": [
+    {
+      "id": "apigw",
+      "label": "API Gateway",
+      "sub": "Trace header added"
+    },
+    {
+      "id": "lambda",
+      "label": "Lambda",
+      "sub": "Handler segment"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB",
+      "sub": "Subsegment latency"
+    },
+    {
+      "id": "xray",
+      "label": "X-Ray & Logs",
+      "sub": "Root cause view"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Trace starts at edge",
+      "note": "API Gateway attaches a trace ID header as the request enters.",
+      "activeNodes": [
+        "apigw"
+      ]
+    },
+    {
+      "label": "2. Lambda records segment",
+      "note": "Active tracing captures initialization time and handler duration.",
+      "activeNodes": [
+        "lambda"
+      ]
+    },
+    {
+      "label": "3. Capture downstream subsegment",
+      "note": "The instrumented SDK records latency and retries for DynamoDB calls.",
+      "activeNodes": [
+        "ddb"
+      ]
+    },
+    {
+      "label": "4. Correlate in X-Ray and Logs Insights",
+      "note": "Filter slow traces and inspect matching structured logs using the shared request ID.",
+      "activeNodes": [
+        "xray"
+      ]
+    }
+  ]
+}
+```
+
+## Isolate slow downstream segments from function execution time
 
 The on-call developer works through the evidence.
 
@@ -142,27 +210,31 @@ Durations rose sharply at 09:38.
 
 For a different incident, a 429 spike, the analysis would start at API Gateway throttling settings and usage plans; a `ProvisionedThroughputExceededException` in logs would point at DynamoDB capacity or a hot partition key.
 
-## Common pitfalls
+:::predict An API shows high p99 latency while p50 looks normal. Which tool reveals which downstream call stalled on slow requests?
+AWS X-Ray distributed tracing shows segment-by-segment latency across API Gateway, Lambda, and downstream AWS services.
+:::
 
+:::warning Avoid guessing root cause from a single aggregate average metric
 - **Reading only the code's error message.** "Timed out" is the symptom; traces show which call was waiting.
 - **Raising the Lambda timeout as the fix.** It hides the slow dependency and makes users wait longer. Set client timeouts below the function timeout.
 - **Free-text logs.** They are hard to query. Log JSON with a request ID and key fields.
 - **Tracing turned off in production.** Enable X-Ray with sampling, so traces exist when an incident starts.
 - **Confusing 403 and 429.** 403 is permissions or an authorizer; 429 is throttling.
 - **Ignoring recent configuration changes.** Check CloudTrail even when "nothing was deployed".
+:::
 
-## Exam focus
-
+:::exam-lens Choose Logs Insights queries, metrics, or X-Ray for each symptom
 - Read CloudWatch metrics and logs to locate a failing component, including Lambda `REPORT` lines.
 - Write simple Logs Insights queries with `filter`, `stats` and `bin`.
 - Use X-Ray service maps, traces, segments, subsegments and annotations to find slow or failing calls.
 - Interpret HTTP status codes from API Gateway and common SDK exceptions.
 - Distinguish throttling, permission, timeout and malformed-response problems.
 
-## Summary
+Key takeaways:
 
 - Work from symptom to component to cause, using metrics, logs, traces and CloudTrail.
 - API Gateway `Latency` versus `IntegrationLatency` tells you whether the backend is slow.
 - Logs Insights queries structured logs fast; Lambda `REPORT` fields show duration and memory.
 - X-Ray traces and the service map show which downstream call fails or waits.
 - Fix the cause (timeouts, retries, capacity, permissions), not just the symptom.
+:::

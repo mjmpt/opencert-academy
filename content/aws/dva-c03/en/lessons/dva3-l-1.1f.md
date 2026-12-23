@@ -26,11 +26,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Clickstream spike overwhelms a single Kinesis shard
 A fleet-tracking company receives a GPS position every few seconds from 20,000 trucks. The dashboard must show positions with a delay of a few seconds, the billing job needs the same data an hour later, and the anomaly detector wants to replay yesterday's data after a bug fix. A queue would hand each message to one consumer and delete it. The team needs a stream: ordered records that several consumers can read independently and replay. You will use Amazon Kinesis Data Streams.
+:::
 
-## What you need to know
+## Model Kinesis shards, partition keys, retention, and ordering
 
 ### Stream, shard and record
 
@@ -86,7 +86,7 @@ Related services: **Amazon Data Firehose** delivers streaming data to S3, Redshi
 
 **Assuming exactly-once.** Producer retries can write duplicates and consumers can re-read after a failure. Make processing idempotent.
 
-## How it works in practice
+## Scale shard throughput and prevent hot partition keys
 
 Create a stream with two shards and write a record with the AWS CLI v2:
 
@@ -132,27 +132,31 @@ The dashboard consumer is a Lambda function with an event source mapping. The bi
 
 When a batch contains a poison record that makes a consumer fail, a stream consumer may be **blocked on that shard** because it retries the same batch, in order, until it succeeds or the record expires. Lambda lets you bound this with maximum record age, retry attempts, bisecting the batch on error and an on-failure destination (covered in the Lambda lessons).
 
-## Common pitfalls
+:::predict Multiple independent analytics apps must replay the last 24 hours of ordered click events. Does SQS or Kinesis Data Streams fit better?
+Amazon Kinesis Data Streams fits better because it preserves ordering per partition key and lets multiple consumers read and replay retained records.
+:::
 
+:::warning Avoid static partition keys that concentrate writes on one shard
 - **Low-cardinality partition key.** One hot shard, throttling and idle capacity elsewhere. Pick a key with many evenly used values.
 - **Expecting global ordering.** Order is only per shard. If order matters across entities, use one key per ordering domain.
 - **Ignoring `FailedRecordCount`.** `PutRecords` returns success for the call while some records failed. Retry those only.
 - **Using Kinesis where SQS fits.** If you only need to hand each message to one worker and delete it, a queue is simpler and cheaper.
 - **Letting consumers lag beyond retention.** Records expire after 24 hours by default. Raise retention or fix the consumer.
 - **Several consumers on shared throughput.** They split 2 MB per second per shard. Use enhanced fan-out when you have more than a couple.
+:::
 
-## Exam focus
-
+:::exam-lens Compare Kinesis Data Streams with SQS for replayable streams
 - Choose a stream over a queue when you need ordered records, multiple independent consumers or replay.
 - Diagnose `ProvisionedThroughputExceededException` as a hot shard or too few shards, and fix with a better partition key, more shards or on-demand mode.
 - Use shard iterator types to start from the right place, and enhanced fan-out for dedicated throughput.
 - Handle partial failures in `PutRecords`.
 - Match services: Firehose for delivery to stores, Flink for stream analytics, Lambda for simple processing.
 
-## Summary
+Key takeaways:
 
 - A stream is a set of shards. Records with the same partition key go to the same shard, in order.
 - In provisioned mode, a shard takes 1 MB and 1,000 records per second in and gives 2 MB per second out. Retention is 24 hours by default and up to 365 days.
 - Provisioned mode needs shard planning, on-demand mode scales for you.
 - Consumers keep their own position and can replay. Enhanced fan-out gives each its own throughput.
 - Use high-cardinality partition keys and retry only the failed records of `PutRecords`.
+:::

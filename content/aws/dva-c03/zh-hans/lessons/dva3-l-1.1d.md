@@ -1,16 +1,48 @@
 ---
 id: dva3-l-1.1d
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: zh-hans
-title: "使用 Amazon EventBridge 与 AWS Step Functions 的事件驱动模式"
-summary: "事件总线、规则与事件模式、计划任务与死信队列，以及何时更适合用 Step Functions 状态机作为协调器。"
+title: 使用 Amazon EventBridge 与 AWS Step Functions 的事件驱动模式
+summary: 事件总线、规则与事件模式、计划任务与死信队列，以及何时更适合用 Step Functions 状态机作为协调器。
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html
+  title: Amazon EventBridge rules
+  checked: 2026-12-13
+  expect:
+  - rule
+  - event bus
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html
+  title: Amazon EventBridge event patterns
+  checked: 2026-12-13
+  expect:
+  - event pattern
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html
+  title: Using dead-letter queues in EventBridge
+  checked: 2026-12-13
+  expect:
+  - dead-letter
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  title: Handling errors in Step Functions workflows
+  checked: 2026-12-13
+  expect:
+  - retry
+  - catch
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html
+  title: Choosing workflow type in Step Functions
+  checked: 2026-12-13
+  expect:
+  - express
+  - standard
 ---
 
-## 场景
-
+:::brief 多步骤履约流程需要分支、等待与补偿
 一家物流公司需要对三件事做出响应：来自自有应用的包裹扫描事件、落入 S3 存储桶的文件，以及凌晨 02:00 的夜间作业。每件事都应启动不同的代码，而且一个新团队希望在不改动生产者的情况下添加第四个消费者。随后，该公司还需要一个多步骤的“退回包裹”流程：创建运单标签、等待客户扫描标签、退还付款，并在退款失败时执行补偿操作。您将使用 Amazon EventBridge 满足第一项需求，使用 AWS Step Functions 满足第二项需求。
+:::
 
-## 核心知识
+## 对比 Amazon EventBridge 路由与 AWS Step Functions 工作流
 
 ### Amazon EventBridge：总线、事件、规则、目标
 
@@ -77,7 +109,7 @@ Standard 工作流还可以等待任务令牌（Task token），使状态暂停�
 
 **用编舞实现需要回滚的流程。** 许多相互响应的规则很难轻松撤销先前步骤。请使用带 `Catch` 路径的 Step Functions。
 
-## 实践运作方式
+## 显式建模事件规则、重试与 Catch 路径
 
 使用 AWS CLI v2 创建自定义总线和两条规则：
 
@@ -131,27 +163,31 @@ assert resp["FailedEntryCount"] == 0   # PutEvents can partially fail
 }
 ```
 
-## 常见误区
+:::predict 什么时候应选择 AWS Step Functions 而不是单独使用 EventBridge 规则？
+当流程需要在单次执行中显式追踪状态转换、并行分支、等待、重试或回滚补偿时。
+:::
 
+:::warning 避免将复杂流程状态隐藏在链式 Lambda 调用中
 - **规则匹配但目标从未运行。** 检查目标的权限配置（Lambda 资源策略、SQS 队列策略、IAM 角色）。EventBridge 会在 `FailedInvocations` 指标中报告此类失败。
 - **以为 `PutEvents` 要么全部成功要么全部失败。** 请检查 `FailedEntryCount` 并重试失败的条目。
 - **规则目标未配置 DLQ。** 超过重试窗口后无法投递的事件将会丢失。
 - **模式过于宽泛或拼写错误。** 永远不匹配的模式会悄无声息地漏掉事件。请配合真实示例事件使用 `test-event-pattern` 进行测试。
 - **对极高并发的短任务使用 Standard 工作流。** 按状态转换计费的成本会迅速累积。Express 工作流更适合此类场景。
 - **在工作流中的每个 Lambda 内部编写重试逻辑。** 应在状态机中声明 `Retry` 和 `Catch`，让错误处理行为集中一处清晰可见。
+:::
 
-## 考试重点
-
+:::exam-lens 区分 EventBridge 编排与 Step Functions 协调
 - 需要向多个目标路由并过滤事件时选择 EventBridge，需要协调多步骤工作流时选择 Step Functions。
 - 能够编写或阅读事件模式，并判断某条事件是否匹配。
 - 掌握计划规则（rate 与 cron）、归档与重放，以及针对目标投递失败的 DLQ。
 - 根据持续时间、并发量和严格一次执行需求在 Standard 与 Express 工作流之间做出选择。
 - 在状态机中应用 `Retry` 和 `Catch` 实现错误处理与补偿。
 
-## 总结
+核心要点：
 
 - EventBridge 使用事件模式或计划任务的规则，将事件从总线路由到目标。
 - 为目标添加重试策略和 DLQ。调用 `PutEvents` 后检查 `FailedEntryCount`。
 - 归档和重放有助于满足新消费者需求和故障恢复。
 - Step Functions 状态机（ASL）通过声明式的 Retry、Catch、Choice、Parallel 和 Map 编排各个步骤。
 - Standard 工作流适合长时间运行且严格一次执行，Express 工作流适合短时间且高并发的场景。
+:::

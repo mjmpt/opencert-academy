@@ -1,16 +1,84 @@
 ---
 id: dva3-l-3.1
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-3.1
+- dva3-3.3
 lang: es
-title: "Preparar artefactos de despliegue: empaquetado, AWS SAM y plantillas de CloudFormation"
-summary: "Construya paquetes de Lambda en zip e imágenes de contenedor, describa la infraestructura con AWS SAM y CloudFormation, use parámetros, salidas y funciones intrínsecas, y gestione dependencias y configuración por entorno."
+title: 'Preparar artefactos de despliegue: empaquetado, AWS SAM y plantillas de CloudFormation'
+summary: Construya paquetes de Lambda en zip e imágenes de contenedor, describa la infraestructura con AWS SAM y CloudFormation, use parámetros, salidas y funciones intrínsecas, y gestione dependencias y configuración por entorno.
+sources:
+- url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stacks.html
+  title: "AWS CLI describe-stacks command reference"
+  checked: 2026-12-23
+  expect: ["describe-stacks", "OutputValue"]
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+  title: Deploying Lambda functions as .zip file archives
+  checked: 2026-12-13
+  expect:
+  - deployment package
+  - zip
+- url: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+  title: Create a Lambda function using a container image
+  checked: 2026-12-13
+  expect:
+  - container image
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
+  title: What is the AWS Serverless Application Model (AWS SAM)?
+  checked: 2026-12-13
+  expect:
+  - serverless application model
+  - transform
+- url: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html
+  title: sam build
+  checked: 2026-12-13
+  expect:
+  - sam build
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html
+  title: CloudFormation template sections
+  checked: 2026-12-13
+  expect:
+  - parameters
+  - outputs
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
+  title: Intrinsic function reference (CloudFormation)
+  checked: 2026-12-13
+  expect:
+  - fn::getatt
+  - ref
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html
+  title: What is Amazon Elastic Container Registry?
+  checked: 2026-12-13
+  expect:
+  - repository
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html
+  title: 'Content Domain 3: Testing and Deployment (DVA-C03)'
+  checked: 2026-12-13
+  expect:
+  - Build and manage container images for deployment
+  - Use API Gateway features and resources
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+  title: Comparison of DVA-C02 and DVA-C03
+  checked: 2026-12-13
+  expect:
+  - Amazon API Gateway stages and custom domains
+  - Amazon API Gateway stages and custom domains
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Image tag mutability (Amazon ECR)
+  checked: 2026-12-13
+  expect:
+  - tag mutability
+  - Image tag mutability
+
 ---
 
-## Escenario
-
+:::brief El despliegue falla porque la plantilla referencia código sin empaquetar
 Un equipo despliega un servicio de pedidos formado por tres funciones Lambda, una API de API Gateway y una tabla de DynamoDB. Hoy, un desarrollador comprime el código en su portátil y lo sube desde la consola. La semana pasada falló un despliegue en producción porque el portátil tenía una versión más reciente de una biblioteca que la probada, y nadie podía decir qué código se estaba ejecutando. El ticket de cambio pide un artefacto repetible: el mismo paquete compilado una sola vez, almacenado con una versión y desplegado mediante una plantilla en desarrollo, pruebas y producción, cambiando solo los ajustes. Esta lección cubre cómo preparar ese artefacto y la plantilla que lo despliega.
+:::
 
-## Lo que necesita saber
+## Empaquetar artefactos con plantillas AWS SAM y CloudFormation
+
 ### Qué es un artefacto
 
 Un **artefacto** es el resultado de una compilación que consume un despliegue: un archivo `.zip` de Lambda, una imagen de contenedor en Amazon ECR, un JAR para Elastic Beanstalk, un paquete de un sitio estático, junto con la plantilla que describe la infraestructura. Un buen artefacto es **inmutable** (nunca se recompile para el siguiente entorno), está **versionado** (un hash de commit o un número de compilación en su nombre o etiqueta) y es **autocontenido** (incluye sus dependencias, sin descargas en tiempo de ejecución).
@@ -66,7 +134,52 @@ DVA-C03 incluye de forma explícita la gestión de imágenes de contenedor para 
 
 Mantenga los valores de cada entorno fuera del artefacto. AWS AppConfig puede distribuir la configuración de la aplicación. Systems Manager Parameter Store o Secrets Manager pueden guardar valores cuyo acceso deba estar protegido. Las etapas de API Gateway proporcionan URL de invocación específicas para cada etapa de una REST API. Las variables de etapa pueden seleccionar el alias de Lambda o el ajuste de integración correspondiente. Un dominio personalizado puede asignar una ruta pública a una etapa de API. Estos ajustes permiten que una definición de API atienda dev y prod con puntos de acceso y configuración separados. Antes de publicar, confirme que cada etapa apunte al alias, la asignación de dominio y los recursos de cuenta esperados.
 
-## Cómo funciona en la práctica
+```oca-lab
+{
+  "id": "dva3-l-3-1-cfn-output-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "artifact.yaml",
+  "title": "Mostrar el nombre del bucket en las salidas de la pila de CloudFormation",
+  "prompt": "Actualice artifact.yaml para que ArtifactsBucket use Type: AWS::S3::Bucket y Outputs exponga BucketName con !Ref ArtifactsBucket.",
+  "trademark": "Simulación en navegador basada en la documentación oficial de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada a AWS.",
+  "starter": "AWSTemplateFormatVersion: '2010-09-09'\nDescription: Build artifact bucket\nResources:\n  ArtifactsBucket:\n    Type: TODO\nOutputs:\n  BucketName:\n    Value: TODO\n",
+  "hint": "Configure Type: AWS::S3::Bucket y Value: !Ref ArtifactsBucket",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "Reemplace cada marcador TODO por el tipo de recurso o referencia intrínseca válida de CloudFormation."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Declara el recurso AWS::S3::Bucket",
+      "mustMatch": "^ {4}Type: +(?:AWS::S3::Bucket|\"AWS::S3::Bucket\"|\\x27AWS::S3::Bucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "Recurso de bucket S3 declarado correctamente.",
+      "failMsg": "Configure Type: AWS::S3::Bucket en ArtifactsBucket."
+    },
+    {
+      "name": "Devuelve BucketName con !Ref ArtifactsBucket",
+      "mustMatch": "^ {4}Value: +!Ref +(?:ArtifactsBucket|\"ArtifactsBucket\"|\\x27ArtifactsBucket\\x27)(?: +#.*)? *\\r?$",
+      "okMsg": "La salida resuelve dinámicamente el nombre del bucket creado.",
+      "failMsg": "Configure Value: !Ref ArtifactsBucket en Outputs.BucketName."
+    }
+  ]
+}
+```
+
+Cuando termine el despliegue de la pila, abra la pestaña **Outputs** en la consola de CloudFormation o ejecute este comando de solo lectura de AWS CLI. Sustituya `artifact-store-dev` y la región por los datos de su pila.
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name artifact-store-dev --region us-east-1 \
+  --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue | [0]' \
+  --output text
+```
+
+Un resultado de ejemplo es `artifact-store-dev-artifactsbucket-ht4tvjc7w9`. Si la consulta no devuelve el nombre de un bucket para una pila existente, revise la lista completa de `Outputs` y compruebe que la plantilla desplegada use la clave exacta `BucketName`.
+
+## Gestionar parámetros, outputs y rutas repetibles de artefactos
 
 El equipo añade una plantilla de SAM al repositorio:
 
@@ -132,24 +245,27 @@ docker push 111122223333.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.4.2
 
 En la plantilla de SAM, esa función usa `PackageType: Image` con un `ImageUri` que apunta a la etiqueta inmutable.
 
-## Errores comunes
+:::predict ¿Para qué sirve `sam package` (o subir artefactos a S3) antes de desplegar un stack de CloudFormation?
+Sube el código local a S3 y reescribe la plantilla con esas URI para que CloudFormation despliegue de forma repetible.
+:::
 
+:::warning Evitar codificar IDs de cuenta o rutas locales en plantillas
 - **Recompilar el artefacto para cada entorno.** Prueba una compilación y despliega otra. Compile una vez y promueva el mismo artefacto.
 - **Dependencias nativas compiladas en la plataforma equivocada.** Usa `sam build --use-container` o compila en la misma arquitectura que la función (`arm64` o `x86_64`).
 - **Valores de entorno fijos en el código.** Usa parámetros, variables de entorno definidas en la plantilla o Parameter Store.
 - **Desplegar imágenes `latest`.** Pierde la trazabilidad de lo que se ejecuta y las reversiones se convierten en suposiciones. Use etiquetas inmutables o digests.
 - **Olvidar `CAPABILITY_IAM` o `CAPABILITY_NAMED_IAM`.** Una plantilla que crea roles de IAM no se despliega sin esa confirmación.
 - **Capas en funciones de imagen de contenedor.** No son compatibles. Ponga los archivos en la imagen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Secuenciar correctamente sam build, package y deploy
 - Elija entre un paquete zip, una capa y una imagen de contenedor para una función de Lambda.
 - Lea y escriba plantillas de SAM y de CloudFormation: parámetros, salidas, `Ref`, `Fn::GetAtt`, `Fn::Sub` y exportaciones.
 - Sabe qué hacen `sam build`, `sam package` y `sam deploy` y dónde se almacenan los artefactos.
 - Mantenga la configuración específica de cada entorno fuera del artefacto.
 - Use los ajustes de ECR (etiquetas inmutables, análisis, ciclo de vida) para gestionar artefactos de contenedor.
 
-## Resumen
+Puntos clave:
 
 - Un artefacto se compila una vez, se versiona, es inmutable y se promueve entre entornos.
 - Lambda acepta paquetes zip (con capas opcionales) o imágenes de contenedor desde ECR.
@@ -157,3 +273,4 @@ En la plantilla de SAM, esa función usa `PackageType: Image` con un `ImageUri` 
 - SAM simplifica las plantillas sin servidor, y la CLI de SAM las compila, empaqueta y despliega.
 - Los ajustes del entorno vienen de parámetros, variables, Parameter Store, alias y etapas, no del código.
 - Las etiquetas inmutables y el análisis de ECR hacen que los artefactos de contenedor sean trazables y más seguros.
+:::

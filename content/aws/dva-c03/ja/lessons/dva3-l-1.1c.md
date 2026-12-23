@@ -1,16 +1,46 @@
 ---
 id: dva3-l-1.1c
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ja
-title: "Amazon SQS と Amazon SNS によるメッセージング"
-summary: "キュー、トピック、ファンアウト: 標準キューと FIFO キューの違い、可視性タイムアウト、ロングポーリング、デッドレターキュー、SNS のメッセージフィルタリングを説明します。"
+title: Amazon SQS と Amazon SNS によるメッセージング
+summary: 'キュー、トピック、ファンアウト: 標準キューと FIFO キューの違い、可視性タイムアウト、ロングポーリング、デッドレターキュー、SNS のメッセージフィルタリングを説明します。'
+sources:
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+  title: Amazon SQS visibility timeout
+  checked: 2026-12-13
+  expect:
+  - visibility timeout
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+  title: Amazon SQS dead-letter queues
+  checked: 2026-12-13
+  expect:
+  - dead-letter queue
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html
+  title: Amazon SQS short and long polling
+  checked: 2026-12-13
+  expect:
+  - long polling
+- url: https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html
+  title: Amazon SNS message filtering
+  checked: 2026-12-13
+  expect:
+  - filter policy
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+  title: Amazon SQS message quotas
+  checked: 2026-12-13
+  expect:
+  - message retention
+  - visibility timeout
 ---
 
-## シナリオ
-
+:::brief 1 つの注文イベントを出荷、請求、分析へ配信する必要がある
 チケット販売サイトは、チケットが購入されるたびに、確認メールを送り、ロイヤルティのポイント残高を更新し、監査レコードを書き込みます。この 3 つをすべて購入リクエストの中で実行すると、遅くなり、壊れやすくなります。先月は、メールプロバイダーが 10 分間停止し、すべての購入が失敗しました。Amazon SNS と Amazon SQS を使って 3 つの処理を切り離し、それぞれが失敗したり、遅くなったり、再試行したりしても、他の処理に影響しないようにします。
+:::
 
-## 押さえておくべきこと
+## Amazon SQS キューと Amazon SNS トピックを意図的に組み合わせる
 
 ### Amazon SQS: キュー
 
@@ -70,7 +100,76 @@ Amazon Simple Notification Service (SNS) はパブリッシュ/サブスクラ�
 
 **ショートポーリングをループで使うこと。** 空の応答が絶えず返り、費用がかかります。ロングポーリングを使ってください。
 
-## 実際の仕組み
+```oca-walkthrough
+{
+  "id": "dva3-l-1-1c-sns-sqs-fanout",
+  "mode": "flow",
+  "platform": "Amazon SNS and Amazon SQS",
+  "title": "SNS トピックから独立 SQS キューへの fan-out",
+  "caption": "1 件の発行イベントを分離されたキューへ複製し、遅い消費者が正常な消費者を妨げないようにします。",
+  "trademark": "AWS 公式ドキュメントに基づく説明図です。Amazon Web Services および AWS は Amazon.com, Inc. またはその関連会社の商標です。OpenCert Academy は AWS と提携していません。",
+  "nodes": [
+    {
+      "id": "pub",
+      "label": "Order API",
+      "sub": "1回だけ発行"
+    },
+    {
+      "id": "sns",
+      "label": "SNS Topic",
+      "sub": "fan-out ルーター"
+    },
+    {
+      "id": "q1",
+      "label": "SQS Billing",
+      "sub": "独立した再試行"
+    },
+    {
+      "id": "q2",
+      "label": "SQS Shipping",
+      "sub": "別ペースで処理"
+    },
+    {
+      "id": "dlq",
+      "label": "SQS DLQ",
+      "sub": "異常メッセージ調査"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 注文イベントを発行",
+      "note": "プロデューサーは全消費者を知らずに 1 イベントを送信します。",
+      "activeNodes": [
+        "pub"
+      ]
+    },
+    {
+      "label": "2. SNS で fan-out",
+      "note": "SNS トピックが購読済みの各 SQS キューへメッセージをコピーします。",
+      "activeNodes": [
+        "sns"
+      ]
+    },
+    {
+      "label": "3. 消費者処理を分離",
+      "note": "Billing と Shipping がそれぞれ独立した速度で処理します。",
+      "activeNodes": [
+        "q1",
+        "q2"
+      ]
+    },
+    {
+      "label": "4. 失敗を DLQ へ隔離",
+      "note": "maxReceiveCount を超えたメッセージは調査のため DLQ へ移動します。",
+      "activeNodes": [
+        "dlq"
+      ]
+    }
+  ]
+}
+```
+
+## visibility timeout、long polling、DLQ を調整する
 
 トピックと 3 つのキューを作成し、購読させます。AWS CLI v2 のコマンドは次のようになります。
 
@@ -116,27 +215,31 @@ while True:
 
 これで、購入の処理はトピックに 1 回だけ発行して戻ります。メールプロバイダーが停止しても、影響を受けるのは `email-jobs` だけです。ロイヤルティと監査のキューは処理を続けます。メールのメッセージは、可視性タイムアウトによって、プロバイダーが復旧するまで再試行されるか、5 回の試行後に DLQ に入ります。
 
-## よくある落とし穴
+:::predict 独立した 3 サービスが全注文イベントを各自のペースで処理する必要があります。最適なパターンはどれですか。
+Amazon SNS トピックへ発行し、各消費者専用の Amazon SQS キューを購読させます（SNS fan-out）。
+:::
 
+:::warning 独立した複数の消費者で単一キューを取り合わない
 - **可視性タイムアウトが処理時間より短いこと。** 最初のコンシューマーがまだ作業中にメッセージが再び現れるため、作業が 2 回行われます。処理時間を測り、タイムアウトをそれより長く設定してください。
 - **`DeleteMessage` を忘れること。** メッセージは再び現れ、DLQ に入るまで繰り返されます。作業が成功してから、初めて削除してください。
 - **標準キューが順序を保つと思い込むこと。** 標準キューは順序を保ちません。`MessageGroupId` を付けた FIFO を使うか、コンシューマーが順序に依存しないようにしてください。
 - **キューのポリシーなしのファンアウト。** キューのポリシーがトピックからの送信を許可するまで、SNS はキューに書き込めません。
 - **異なる作業に 1 つの共有キューを使うこと。** そうすると、各コンシューマーが別の作業向けのメッセージを奪い合います。トピックの後ろには、コンシューマーごとに 1 つのキューを用意してください。
 - **FIFO と標準のキューを DLQ に混在させること。** FIFO キューには FIFO の DLQ が必要です。一致しない組み合わせは拒否されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens SQS 標準、FIFO、SNS fan-out、DLQ 設定を選ぶ
 - SQS（プル、バッファリング、再試行）と SNS（プッシュ、ファンアウト）を選び、ファンアウトのために組み合わせられるようにしてください。
 - 順序と重複排除には FIFO、スループットには標準キューを選び、`MessageGroupId` の役割を理解してください。
 - 説明された症状（重複処理、空の受信、メッセージの消失）に合わせて、可視性タイムアウト、ロングポーリング、保持期間、遅延を調整してください。
 - `maxReceiveCount` を使って DLQ を設定し、監視と再配信が必要であることを理解してください。
 - SNS のフィルターポリシーを使って、不要な配信を減らしてください。
 
-## まとめ
+重要なポイント:
 
 - SQS は、コンシューマーが削除するまでメッセージを保持します。可視性タイムアウトは受信したメッセージを隠し、その期限が切れると再試行が発生します。
 - 標準キューは少なくとも 1 回の配信で、順序を保証しません。FIFO キューはメッセージグループごとに順序を保ち、重複を排除します。
 - ロングポーリング（最大 20 秒）は、効率的にメッセージを受信する方法です。
 - DLQ は `maxReceiveCount` を超えたメッセージを受け取ります。監視し、原因を修正した後に再配信してください。
 - SNS は多くの購読者に発行します。SNS から SQS へのファンアウトにより、各コンシューマーは自分専用のバッファを持てます。フィルターポリシーは、各購読者が受け取る内容を制限します。
+:::

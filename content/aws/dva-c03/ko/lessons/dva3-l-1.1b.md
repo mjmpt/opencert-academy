@@ -1,16 +1,67 @@
 ---
 id: dva3-l-1.1b
 exam: dva-c03
+exam_version: DVA-C03, in use beginning 2026-12-01
+objective_ids:
+- dva3-1.1
 lang: ko
-title: "코드에서 AWS 호출하기: SDK, CLI, 재시도와 복원력"
-summary: "SDK와 CLI가 요청에 서명하고 전송하는 방식, 지수 백오프와 지터를 사용한 재시도 방식, 그리고 AWS와 외부 서비스를 호출할 때 복원력 있게 만드는 방법을 설명합니다."
+title: '코드에서 AWS 호출하기: SDK, CLI, 재시도와 복원력'
+summary: SDK와 CLI가 요청에 서명하고 전송하는 방식, 지수 백오프와 지터를 사용한 재시도 방식, 그리고 AWS와 외부 서비스를 호출할 때 복원력 있게 만드는 방법을 설명합니다.
+sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - retry
+  - backoff
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html
+  title: Credential providers (AWS SDKs and Tools reference guide)
+  checked: 2026-12-13
+  expect:
+  - credential provider chain
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html
+  title: Error handling with DynamoDB
+  checked: 2026-12-13
+  expect:
+  - provisionedthroughputexceededexception
+  - exponential backoff
+- url: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+  title: Configuration and credential file settings (AWS CLI)
+  checked: 2026-12-13
+  expect:
+  - credentials
+  - profile
+- url: https://aws.amazon.com/documentation-overview/kiro/
+  title: Kiro documentation overview
+  checked: 2026-12-13
+  expect:
+  - Spec-driven coding
+  - generating code, tests
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Carry out a conversation with the Converse API
+  checked: 2026-12-13
+  expect:
+  - Converse API
+- url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html
+  title: DVA-C03 in-scope AWS services
+  checked: 2026-12-13
+  expect:
+  - Amazon Bedrock AgentCore
+  - Amazon Quick
+  - Kiro
+- url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+  title: Converse (Amazon Bedrock Runtime API Reference)
+  checked: 2026-12-13
+  expect:
+  - modelId
+  - stopReason
 ---
 
-## 시나리오
-
+:::brief SDK 재시도가 일시적 스로틀링을 중복 결제로 키웠습니다
 팀의 가져오기 작업은 매일 밤 40,000개의 레코드를 Amazon DynamoDB에 복사합니다. 일주일에 두 번은 `ProvisionedThroughputExceededException` 오류와 함께 절반쯤에서 중단되고, 한 번은 파트너 가격 API가 응답을 멈춰서 한 시간 동안 멈춰 있었습니다. 이 작업은 AWS는 SDK로, 파트너는 일반 HTTP로 호출합니다. 이미 힘겨워하는 서비스를 더 몰아붙이지 않으면서, 두 호출 모두 짧은 실패를 견디도록 만들어야 합니다.
+:::
 
-## 알아야 할 핵심 내용
+## SDK 클라이언트, 재시도, 타임아웃, 백오프를 안전하게 구성하기
 
 ### 모든 AWS 서비스는 HTTPS API입니다
 
@@ -98,7 +149,55 @@ Kiro는 사양 기반 개발을 지원합니다. 요구 사항, 설계 및 구�
 
 흔한 실수는 테스트 없이 생성된 코드를 병합하고, 정책 승인 없이 민감한 데이터를 전송하고, 애플리케이션에 지나치게 넓은 IAM 권한을 부여하고, 생성된 출력을 바로 실행하는 것입니다.
 
-## 실무 작동 방식
+```oca-lab
+{
+  "id": "dva3-l-1-1b-sdk-retry-triage",
+  "type": "branch",
+  "title": "SDK 재시도 및 중복 결제 장애 진단",
+  "prompt": "일시적 지연 후 결제 워커에서 ThrottlingException 급증과 중복 결제가 발생했습니다. 다음 단계를 선택하십시오.",
+  "trademark": "AWS 공식 문서를 기반으로 한 브라우저 시뮬레이션입니다. Amazon Web Services 및 AWS는 Amazon.com, Inc. 또는 그 계열사의 상표입니다. OpenCert Academy는 AWS와 제휴 관계가 없습니다.",
+  "start": "retry",
+  "nodes": {
+    "retry": {
+      "prompt": "워커가 대기 없이 즉시 재시도 루프를 돌고 있습니다. 재시도 폭주를 안전하게 해결하는 방법은 무엇입니까?",
+      "choices": [
+        {
+          "label": "지터가 포함된 제한적 지수 백오프와 멱등 토큰 사용",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "재시도 트래픽이 완화되고 중복 결제가 중단됩니다",
+          "explain": "지터 백오프는 경합을 줄이고 멱등 키는 중복 부작용을 방지합니다."
+        },
+        {
+          "label": "대기 시간 없이 최대 재시도 횟수를 두 배로 늘리기",
+          "verdict": "avoid",
+          "outcome": "스로틀링이 악화되고 중복 쓰기가 증가합니다",
+          "explain": "즉시 재시도는 이미 과부하 상태인 엔드포인트를 더 압박합니다."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "서버가 쓰기를 커밋한 뒤 클라이언트 타임아웃이 발생했습니다. 상태를 안전하게 확인하는 방법은 무엇입니까?",
+      "choices": [
+        {
+          "label": "동일한 멱등 키로 재시도하여 서버가 중복 제거하도록 하기",
+          "verdict": "best",
+          "outcome": "중복 결제 없이 기존 결과가 반환됩니다",
+          "explain": "네트워크 결과가 불확실할 때도 멱등성이 안전한 재시도를 보장합니다."
+        },
+        {
+          "label": "재시도마다 새 주문 ID 생성",
+          "verdict": "avoid",
+          "outcome": "재시도마다 별도 결제가 생성됩니다",
+          "explain": "키를 바꾸면 서버 측 중복 제거가 무력화됩니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+## 재시도에 지터와 멱등 키 결합하기
 
 지원 핸들러는 승인된 모델 ID와 비식별화 단계에서 이미 정리된 티켓 요약을 받습니다. 이 호출은 같은 요청에서 초안을 반환합니다. `stopReason`을 확인하고 사용 전에 사람이 검토하도록 전달합니다. 모델 출력은 신뢰할 수 없는 데이터로 취급합니다.
 
@@ -178,28 +277,31 @@ class Breaker:
 
 스크립트에서 "access denied" 문제를 디버깅할 때 CLI가 어떤 자격 증명을 사용하는지 확인하려면 `aws sts get-caller-identity`를 실행합니다. 계정과, SDK 체인이 찾은 주체의 ARN을 출력하므로, 작업이 의도한 역할로 실행되는지 가장 빠르게 확인할 수 있습니다.
 
-## 흔한 실수
+:::predict 일시적 스로틀링 동안 지수 백오프에 지터를 추가하면 도움이 되는 이유는 무엇입니까?
+지터가 재시도 시점을 분산시켜 모든 클라이언트가 동시에 몰려 스로틀링이 악화되는 것을 막아 줍니다.
+:::
 
+:::warning 비멱등 쓰기 작업에 무제한 재시도 피하기
 - **모든 오류를 재시도하는 것.** `AccessDeniedException`과 `ValidationException`은 다시 시도해도 계속 실패합니다. 스로틀링, 5xx, 네트워크 오류에만 재시도해야 합니다.
 - **백오프 없이 재시도하는 것.** 촘촘한 재시도 반복문은 모든 클라이언트가 한꺼번에 서비스를 두드리게 만들어, 짧은 지연을 장애로 바꿉니다.
 - **시간 초과를 설정하지 않는 것.** 멈춘 의존성은 Lambda를 전체 제한 시간 동안 붙잡아 두고, 그 대기 시간에 대한 비용이 청구됩니다.
 - **`UnprocessedItems`나 페이지네이션 토큰을 무시하는 것.** 데이터가 빠진 채로 작업은 성공이라고 보고합니다.
 - **코드나 컨테이너 이미지에 액세스 키를 하드코딩하는 것.** 역할과 자격 증명 체인을 사용하고, 로컬 키는 `~/.aws/credentials` 프로필에 보관해야 합니다.
 - **멱등하지 않은 호출을 무턱대고 재시도하는 것.** 재시도된 "카드 결제"는 두 번 결제될 수 있습니다. 멱등성 키를 사용해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 스로틀링, 타임아웃, 재시도 폭주 진단하기
 - 스로틀링에는 지터를 포함한 지수 백오프를 선택하고, SDK가 기본적으로 이미 재시도한다는 점을 알고 있어야 합니다.
 - 재시도해야 하는 오류(스로틀링, 5xx)와 고쳐야 하는 오류(4xx 권한 및 검증 오류)를 구별합니다.
 - 실패하는 외부 의존성의 패턴으로 서킷 브레이커를, 계속 실패하는 작업의 패턴으로 데드레터 큐를 알아봅니다.
 - 자격 증명 공급자 체인을 설명하고, 역할이 내장된 키보다 나은 이유를 설명합니다.
 - 코드에서 페이지네이션과 배치의 부분 실패를 올바르게 처리합니다.
 
-
-## 요약
+핵심 요약:
 
 - SDK와 CLI는 API 호출에 서명하고, 공급자 체인을 통해 자격 증명을 찾습니다.
 - 스로틀링과 일시적 오류는 지수 백오프와 지터로 재시도합니다. 권한 및 검증 오류는 재시도하지 않습니다.
 - 모든 클라이언트에 시간 초과와 최대 시도 횟수를 설정합니다.
 - 외부 호출에는 서킷 브레이커, 대체 수단, 멱등성 키를 사용합니다.
 - 페이지네이션 토큰과 배치 호출의 `UnprocessedItems`를 반복해서 처리합니다.
+:::
