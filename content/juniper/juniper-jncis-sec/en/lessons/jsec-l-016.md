@@ -19,9 +19,9 @@ sources:
   - encrypted and decrypted packet counters
 - url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/task/troubleshoot-vpn-that-is-up-not-passing-traffic.html
   title: Troubleshoot a VPN That Is Up But Not Passing Traffic
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
-  - VPN is up, but there is no passing traffic
+  - Troubleshoot a VPN That Is Up But Not Passing Traffic
   - route to the remote network through the st0 interface
 review:
   expert:

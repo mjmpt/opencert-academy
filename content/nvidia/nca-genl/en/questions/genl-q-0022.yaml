@@ -21,10 +21,10 @@ explanation:
     b: "Normalisation addresses vector length, not completely different representation spaces."
     c: "Passage vectors are exactly the values that become incomparable under mixed models."
 sources:
-  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
-    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
-    checked: 2026-12-10
-    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/nim/nemo-retriever/embedding/2.4/overview.html
+    title: "NeMo Retriever Embedding NIM 2.4 overview (NVIDIA)"
+    checked: 2026-12-23
+    expect: ["embedding model", "dense vector"]
   - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
     title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
     checked: 2026-12-10

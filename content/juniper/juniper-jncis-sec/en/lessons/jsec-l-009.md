@@ -12,9 +12,9 @@ origin: ai-draft
 sources:
 - url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ike-basics.html
   title: Internet Key Exchange (Juniper Networks)
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
-  - Phase 1 of an AutoKey Internet Key Exchange (IKE) tunnel negotiation
+  - Phase 1 of IKE Tunnel Negotiation
 - url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ipsecvpn-overview.html
   title: IPsec VPN Overview (Juniper Networks)
   checked: '2026-12-13'

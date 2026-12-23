@@ -28,12 +28,12 @@ explanation:
     c: CLI syntax does not define a YANG resource path, and DNS is not the management protocol.
     d: Webex resources do not represent IOS XE interface state.
 sources:
-- url: https://developer.cisco.com/docs/ios-xe-voip/
-  title: Programmability Guide for Cisco IOS XE
-  checked: 2026-12-19
+- url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_restconf.html
+  title: RESTCONF Protocol, Cisco IOS XE 17.17.x
+  checked: 2026-12-23
   expect:
-  - NETCONF and RESTCONF
-  - YANG data models
+  - RESTCONF protocol
+  - YANG-defined data
 review:
   expert:
     by: ''

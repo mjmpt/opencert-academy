@@ -12,10 +12,10 @@ sources:
     title: "Cisco StadiumVision Mobile iOS framework"
     checked: 2026-12-19
     expect: ["Model View Controller (MVC) design pattern separates aspects", "Model, View and Controller"]
-  - url: https://developer.cisco.com/docs/catalyst-center/event-management/
-    title: "Event Management, Cisco Catalyst Center API"
-    checked: 2026-12-19
-    expect: ["subscribed by a notification listener", "asynchronous notification"]
+  - url: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-0111/t_work_with_event_notifications.html
+    title: "Configure event notifications, Cisco Catalyst Center Platform 3.3.x"
+    checked: 2026-12-23
+    expect: ["event notification", "webhook"]
 review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft

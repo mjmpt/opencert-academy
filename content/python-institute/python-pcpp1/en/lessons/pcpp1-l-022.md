@@ -19,9 +19,8 @@ sources:
   - Do not rely on the shelf being closed automatically
 - url: https://docs.python.org/3/library/pickle.html
   title: pickle, Python object serialization
-  checked: '2026-12-13'
+  checked: '2026-12-23'
   expect:
-  - The shelve module provides a simple interface
   - The pickle module is not secure
 review:
   expert:

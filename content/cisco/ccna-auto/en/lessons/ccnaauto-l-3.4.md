@@ -8,10 +8,10 @@ title: "Use IOS XE and NX-OS model-driven interfaces"
 summary: "An automation team must collect interface state and update a VLAN on IOS XE and NX-OS devices."
 scenario: "An automation team must collect interface state and update a VLAN on IOS XE and NX-OS devices. It needs to decide when to use a controller API, NETCONF, RESTCONF, or a platform-specific dynamic interface."
 sources:
-  - url: https://developer.cisco.com/docs/ios-xe-voip/
-    title: "Programmability Guide for Cisco IOS XE"
-    checked: 2026-12-19
-    expect: ["NETCONF and RESTCONF", "YANG data models"]
+  - url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_restconf.html
+    title: "RESTCONF Protocol, Cisco IOS XE 17.17.x"
+    checked: 2026-12-23
+    expect: ["restconf protocol", "yang-defined data"]
   - url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
     title: "Cisco NETCONF and REST Device Management API Documentation"
     checked: 2026-12-19

@@ -12,10 +12,10 @@ options:
   - { id: a, text: "Audit logs block prompt hacking before HTTPS transmission; local git hooks filter XSS" }
   - { id: b, text: "Local IDE eslint blocks prompt hacking; GitHub Actions blocks XSS on every keystroke" }
   - { id: c, text: "Client browser cache strips SQL injection; DNS firewall removes prompt manipulation" }
-  - { id: d, text: "Inbound proxy filter in a GitHub-owned Azure tenant blocks prompt manipulation; outbound post-processing checks code quality for XSS and SQL injection" }
+  - { id: d, text: "The inbound proxy checks prompt traffic, and outbound post-processing includes checks of generated responses" }
 answer: [d]
 explanation:
-  correct: "Inbound prompts pass through a proxy filter in a GitHub-owned Microsoft Azure tenant that blocks prompt hacking, while outbound post-processing checks responses for toxicity, XSS/SQLi quality issues, and matching public code."
+  correct: "The proxy filters incoming traffic and post-processing can screen generated responses for quality, safety and matching public code. The proxy host can vary by provider. Developers must still review and test generated code."
   wrong:
     a: "Audit logs record enterprise events passively, and git hooks run only at commit/push time."
     b: "ESLint and GitHub Actions run locally or in CI, not inside Copilot's real-time proxy/post-processing pipeline."
@@ -23,8 +23,8 @@ explanation:
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
     title: "GitHub Copilot user prompt process flow (Microsoft Learn)"
-    checked: 2026-12-18
-    expect: ["proxy server hosted in a github-owned microsoft azure tenant", "post-processing", "sql injection"]
+    checked: 2026-12-23
+    expect: ["proxy filter", "post-processing", "sql injection"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

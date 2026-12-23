@@ -16,10 +16,10 @@ summary: 個人向け、Business、Enterprise の各プランにおいて、GitH
 
 すべての Copilot のやり取りは、クライアント（IDE extension、Copilot CLI、Copilot app、GitHub.com、または GitHub Mobile）から GitHub が管理する Copilot サービスおよびホスト型 LLM エンドポイントへの、暗号化された **HTTPS** 通信で始まります。その後のプロンプト、コード断片、提案の取り扱いは、**利用している Copilot プラン**と**利用している環境**の2つの軸によって異なります。
 
-- **IDE のインラインコード候補**: Copilot Business と Copilot Enterprise では、（Individual の加入者がテレメトリやトレーニング目的の共有をオプトアウトしている場合も含め）インライン補完の生成に使われたプロンプトとコードコンテキストは、候補が返されると**直ちに破棄**されます。これらが**GitHub の基盤モデルのトレーニングに使われることはありません**。
-- **IDE Copilot Chat と Copilot CLI（Business と Enterprise）**: Copilot Business と Copilot Enterprise では、デフォルトで、補完が返された後に GitHub がプロンプトや応答をサーバー上に**保持することはありません**。
-- **GitHub.com と GitHub Mobile の Copilot**: Web とモバイルのチャット会話はデバイスやセッションをまたいで保持されるため、Copilot Business と Copilot Enterprise では、GitHub はデフォルトでプロンプトと提案を**最大28日間**保持します（Enterprise と trust center のポリシーが適用されます）。
-- **Individual プラン（Free、Student、Pro、Pro+、Max）**: Individual の加入者は、個人の GitHub Copilot 設定で、モデル改善のためにプロンプトやコード断片を GitHub と共有することをオプトアウトできます。Individual ユーザーが Copilot Business または Copilot Enterprise の組織に参加すると、個人向けサブスクリプションはキャンセルされ、そのユーザーのシートには組織のデータ取り扱い保護が自動的に適用されます。
+- **IDE のインライン候補（Business と Enterprise）**。GitHub は既定で IDE の入出力を保持しません。確認済みの規約違反の調査やサービス保護には、対象と期間を限定した例外があります。
+- **IDE Chat、Copilot app、Copilot CLI（Business と Enterprise）**。サービス上の入出力の既定の処理は、ローカルのセッション記録や利用状況データとは別です。それぞれの保存場所を確認します。
+- **GitHub.com と Mobile**。履歴と保持は利用環境、プラン、設定、データ種別によって異なります。利用を承認する前に最新の [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq) を確認します。
+- **個人向けプラン**。プランと現在のデータ設定を確認します。Free、Pro、Pro+、Max では、ユーザーがオプトアウトしない場合にやり取りが AI 学習に使われることがあります。標準ポリシーでは Business と Enterprise の顧客データをモデル学習に使用しません。
 
 ### ローカルセッションストレージとクラウドセッションストレージ
 
@@ -35,9 +35,9 @@ summary: 個人向け、Business、Enterprise の各プランにおいて、GitH
 
 | プラン / 環境 | プロンプトと提案の保持（デフォルト） | 基盤モデルのトレーニングに使用されるか | セッションの永続化モデル |
 | --- | --- | --- | --- |
-| Business / Enterprise: IDE のインライン候補 | 応答後、直ちに破棄 | いいえ | サーバー上にはなし。メモリ内の一時データのみ |
-| Business / Enterprise: IDE Chat とローカル CLI | デフォルトでは GitHub が保持しない | いいえ | ローカルストレージ（CLI/app は `~/.copilot/session-state/`） |
-| Business / Enterprise: GitHub.com と Mobile | デフォルトで最大 `28` 日間保持 | いいえ | クラウドセッション履歴またはサンドボックスのスナップショット |
+| Business / Enterprise: IDE のインライン候補 | 既定で入出力をサービスに保持しない。限定的な例外あり | 標準ポリシーでは使用しない | エディター側の保存は別途確認 |
+| Business / Enterprise: IDE Chat とローカル CLI | 既定で入出力をサービスに保持しない。限定的な例外あり | 標準ポリシーでは使用しない | ローカル保存やセッション機能は別 |
+| Business / Enterprise: GitHub.com と Mobile | 機能と現在のポリシーによる | 標準ポリシーでは使用しない | 対象の環境で履歴を確認 |
 | GitHub Actions 上のクラウドエージェント | リポジトリの PR / セッション画面にセッションログを保持 | いいえ | 実行後に一時 runner を破棄。リポジトリの閲覧権限を持つユーザーと共有 |
 | Individual（Free / Pro / Pro+ / Max） | 個人のプライバシー設定に準拠 | 個人のオプトアウト設定で変更可能 | ローカル IDE/CLI と個人アカウント設定 |
 
@@ -65,7 +65,7 @@ copilot config
 
 ## よくある落とし穴
 
-- **IDE のインライン補完が28日間保存されると思い込む**: インライン候補は返された後に破棄されます。デフォルトの28日間の保持期間が適用されるのは、Business / Enterprise における GitHub.com と GitHub Mobile のチャット履歴です。
+- **IDE の規則をほかの環境にも当てはめる**。プラン、機能、データ種別を確認してから保持要件を判断します。Web と Mobile の履歴は最新のポリシーを参照します。
 - **ローカルの `~/.copilot/session-state/` ファイルが Enterprise の監査ログで確認できると思い込む**: ローカルの CLI および IDE のセッションファイルは開発者のワークステーション（または個人の同期ストレージ）に保存され、Enterprise の監査ログには表示されません。
 - **開発者が会社のリポジトリで個人の Copilot Free/Pro アカウントを使うことを許可する**: 個人アカウントには、Business または Enterprise のシートに置き換えられない限り、企業のゼロトレーニング保証、コンテンツ除外、ポリシー制限は適用されません。
 - **クラウドサンドボックスのセッションと GitHub Actions のセッションを混同する**: Actions を利用するクラウドセッションはデフォルトでリポジトリの共同作業者と共有されますが、クラウドサンドボックスのセッションはデフォルトで共有されません。
@@ -73,7 +73,7 @@ copilot config
 
 ## 試験のポイント
 
-- **Copilot Business** と **Copilot Enterprise** で、環境ごとのデータ保持を比較します。IDE の候補は直ちに破棄、IDE Chat と CLI はデフォルトで保持されず、GitHub.com と Mobile はデフォルトで最大 **28日間**保持されます。
+- Business と Enterprise で、IDE の入出力、ほかの環境、ローカルのセッション状態、利用状況データの既定の扱いを区別します。
 - Business と Enterprise のプロンプトやコード断片は GitHub の基盤モデルのトレーニングに**使用されない**ことと、Individual の加入者は個人のオプトアウト設定で共有を管理することを把握します。
 - セッションデータの保存先を区別します（ローカルの `~/.copilot/session-state/`、一時的な Actions runner、再開可能なクラウドサンドボックス）。
 - 企業のガバナンスに、Business / Enterprise のシートとネットワーク / firewall による管理されていない個人向け Copilot プランのブロックが必要な理由を理解します。
@@ -81,6 +81,6 @@ copilot config
 ## まとめ
 
 - Copilot のトラフィックはすべて HTTPS で送信されます。保持とトレーニングの規則はプランと利用環境によって異なります。
-- Business と Enterprise では、IDE の補完候補は直ちに破棄され、IDE/CLI のチャットはデフォルトで GitHub に保持されません。Web / モバイルのチャットは、基盤モデルのトレーニングには使用されず、デフォルトで最大28日間保持されます。
+- GitHub の標準ポリシーでは Business と Enterprise の顧客データをモデル学習に使用しません。保持は機能、環境、データ種別ごとに確認します。
 - ローカルの CLI/app セッション記録は `~/.copilot/session-state/` に保存されます。クラウドセッションは、一時的な Actions 環境または再開可能な分離サンドボックスで実行されます。
 - 開発者を Individual から Business / Enterprise のシートに移行すると、企業のプライバシー保護とポリシーの適用を一貫させることができます。

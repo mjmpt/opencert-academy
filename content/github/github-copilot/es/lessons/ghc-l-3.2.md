@@ -26,7 +26,7 @@ Visualizar el ciclo de vida de una sugerencia de código muestra cómo interact�
    - Los **modelos de utilidad** también se ejecutan automáticamente en segundo plano para tareas auxiliares como resumir o enrutar, mientras que los **modelos base y LTS** ofrecen a los equipos de Business y Enterprise mayor estabilidad de modelos.
 6. **Posprocesamiento saliente**: Antes de devolver los tokens, la capa de seguridad elimina texto dañino, busca fallos de seguridad comunes (como XSS o inyección SQL) y ejecuta el filtro de coincidencia con código público de aproximadamente 150 caracteres cuando el bloqueo está habilitado.
 7. **Renderización en el cliente y acción del desarrollador**: El IDE muestra la completación resultante como **texto fantasma** atenuado (o un marcador de salto de Next Edit Suggestion). El desarrollador pulsa `Tab` para aceptar todo, acepta palabra por palabra o línea por línea, edita el fragmento aceptado o sigue escribiendo para descartarlo.
-8. **Bucle de retroalimentación y descarte de prompts**: El cliente envía telemetría ligera (aceptada, parcialmente aceptada o rechazada) para medir la calidad y las métricas de uso. En los planes Business y Enterprise, el prompt y el contexto del código se descartan en lugar de conservarse para entrenar modelos fundacionales.
+8. El cliente puede enviar telemetría de uso. La política estándar de GitHub excluye los datos de Business y Enterprise del entrenamiento. Consulte por separado las reglas de retención de cada interfaz.
 
 ### Cómo amplían el bucle los ciclos de vida de Chat y Agente
 
@@ -38,7 +38,7 @@ A diferencia de las completaciones en línea de un solo turno, **Copilot Chat** 
 | Objetivo de latencia | Modelo de baja latencia inferior al segundo | Transmisión interactiva de tokens | Ejecución iterativa en múltiples pasos |
 | Fuentes de contexto | Prefijo/sufijo (FIM), pestañas abiertas, tipo de archivo | Historial del hilo, referencias `@`/`#`, instrucciones | Búsqueda en repo, salidas de herramientas, MCP, instrucciones |
 | Bucle de iteración | Una sola pasada (se reactiva en la siguiente edición) | Seguimientos multiturno dirigidos por el usuario | Bucle autónomo de llamadas a herramientas y corrección de pruebas |
-| Descarte o retención | Descartado de inmediato (Business/Enterprise) | No retenido en IDE (máximo 28 días en web/móvil) | Estado de sesión guardado localmente o en sandbox en la nube |
+| Conservación de entradas y salidas | Business y Enterprise no conservan por defecto las entradas y salidas del IDE | Consulte la política de la interfaz elegida | El almacenamiento de la sesión es independiente del entrenamiento |
 
 ## Cómo funciona en la práctica
 

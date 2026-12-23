@@ -16,10 +16,10 @@ Durante uma revisão de proteção de dados em um prestador de serviços de saú
 
 Toda interação com o Copilot começa com transporte criptografado por **HTTPS**, do cliente (extensão do IDE, Copilot CLI, aplicativo Copilot, GitHub.com ou GitHub Mobile) para os serviços do Copilot gerenciados pelo GitHub e os endpoints hospedados de LLM. O que acontece com prompts, trechos de código e sugestões depois disso depende de dois fatores: **qual plano do Copilot** você tem e **qual interface** está usando.
 
-- **Sugestões de código inline no IDE**: No Copilot Business e no Copilot Enterprise (e para assinantes do Individual que desativam o compartilhamento de telemetria/treinamento), prompts e contexto de código usados para gerar conclusões inline são **descartados imediatamente** após o retorno da sugestão. Eles **nunca são usados para treinar os foundation models do GitHub**.
-- **Copilot Chat no IDE e Copilot CLI (Business e Enterprise)**: Por padrão, no Copilot Business e no Copilot Enterprise, o GitHub **não retém** prompts nem respostas em seus servidores após a entrega da conclusão.
-- **Copilot no GitHub.com e no GitHub Mobile**: Como as conversas de chat na Web e em dispositivos móveis persistem entre dispositivos e sessões, o GitHub retém prompts e sugestões por **até 28 dias**, por padrão, no Copilot Business e no Copilot Enterprise (sujeito às políticas da empresa e do Trust Center).
-- **Planos Individual (Free, Student, Pro, Pro+, Max)**: Assinantes do Individual podem desativar, nas configurações pessoais do GitHub Copilot, o compartilhamento de prompts e trechos com o GitHub para aprimoramento de modelos. Quando um usuário Individual ingressa em uma organização com Copilot Business ou Copilot Enterprise, sua assinatura individual é cancelada, e as proteções organizacionais de tratamento de dados passam a reger automaticamente a licença dele.
+- **Sugestões inline do IDE (Business e Enterprise)**. O GitHub não retém por padrão as entradas e saídas do IDE. A política prevê exceções de escopo e duração limitados para investigar violações confirmadas ou proteger o serviço.
+- **IDE Chat, Copilot app e Copilot CLI (Business e Enterprise)**. O tratamento das entradas e saídas do serviço é independente do histórico local e dos dados de uso. Verifique cada forma de armazenamento separadamente.
+- **GitHub.com e Mobile**. A retenção e o histórico dependem da interface, do plano, das configurações e do tipo de dado. Consulte o [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq) antes de autorizar o uso.
+- **Planos pessoais**. Verifique o plano e a configuração de dados. O GitHub pode usar interações do Free, Pro, Pro+ e Max no treinamento de IA, a menos que você desative essa opção. A política padrão exclui dados do Copilot Business e Enterprise do treinamento.
 
 ### Armazenamento de sessões local e na nuvem
 
@@ -35,9 +35,9 @@ Separadamente da retenção de prompts e código, o Copilot coleta telemetria op
 
 | Plano / interface | Retenção de prompts e sugestões (padrão) | Usados para treinar foundation models? | Modelo de persistência de sessão |
 | --- | --- | --- | --- |
-| Business / Enterprise: sugestões inline do IDE | Descartadas imediatamente após a resposta | Não | Nenhum no servidor; efêmero na memória |
-| Business / Enterprise: Chat no IDE e CLI local | Não retidos pelo GitHub por padrão | Não | Armazenamento local (`~/.copilot/session-state/` para CLI/aplicativo) |
-| Business / Enterprise: GitHub.com e Mobile | Retidos por até `28` dias por padrão | Não | Histórico de sessões na nuvem ou snapshot de sandbox |
+| Business / Enterprise: sugestões inline do IDE | Sem retenção padrão de entradas e saídas do serviço, com exceções limitadas | Não, segundo a política padrão | Verifique separadamente os dados locais do editor |
+| Business / Enterprise: IDE Chat e CLI local | Sem retenção padrão de entradas e saídas do serviço, com exceções limitadas | Não, segundo a política padrão | Armazenamento local e recursos de sessão são independentes |
+| Business / Enterprise: GitHub.com e Mobile | Depende do recurso e da política vigente | Não, segundo a política padrão | Confira o histórico na interface usada |
 | Agente na nuvem no GitHub Actions | Log da sessão mantido na visualização do PR/sessão do repositório | Não | Runner efêmero destruído após a execução; compartilhado com quem tem acesso ao repositório |
 | Individual (Free / Pro / Pro+ / Max) | Sujeita às configurações pessoais de privacidade | Configurável por meio da opção pessoal de desativação | IDE/CLI local e configurações da conta pessoal |
 
@@ -65,7 +65,7 @@ Terceiro, verifique a separação de endpoints nas redes corporativas. Como o Co
 
 ## Armadilhas comuns
 
-- **Supor que as conclusões inline do IDE são armazenadas por 28 dias**: Sugestões inline são descartadas após serem retornadas; o período padrão de retenção de 28 dias se aplica ao histórico de chat do Copilot no GitHub.com e no GitHub Mobile para Business/Enterprise.
+- **Aplicar a regra do IDE a todas as interfaces**. Confira o plano, o recurso e a categoria de dados antes de definir um prazo. Consulte a política vigente para histórico na Web e no celular.
 - **Supor que os arquivos locais em `~/.copilot/session-state/` aparecem no log de auditoria empresarial**: Os arquivos locais de sessão do CLI e do IDE permanecem na estação de trabalho do desenvolvedor (ou no armazenamento pessoal sincronizado) e não aparecem no log de auditoria empresarial.
 - **Permitir que desenvolvedores trabalhem com contas pessoais Copilot Free/Pro em repositórios da empresa**: Contas pessoais não herdam as garantias corporativas de não treinamento, as exclusões de conteúdo nem os bloqueios de políticas, a menos que sejam substituídas por licenças Business ou Enterprise.
 - **Confundir sessões em cloud sandboxes com sessões do GitHub Actions**: Sessões na nuvem executadas pelo Actions são compartilhadas por padrão com colaboradores do repositório, enquanto sessões em cloud sandboxes não são compartilhadas por padrão.
@@ -73,7 +73,7 @@ Terceiro, verifique a separação de endpoints nas redes corporativas. Como o Co
 
 ## Foco do exame
 
-- Compare a retenção de dados entre interfaces no **Copilot Business** e no **Copilot Enterprise**: sugestões do IDE descartadas imediatamente, Chat no IDE e CLI sem retenção por padrão, GitHub.com e Mobile retidos por até **28 dias** por padrão.
+- Distinga o tratamento padrão de entradas e saídas do IDE, das outras interfaces, do estado local da sessão e dos dados de uso em Business e Enterprise.
 - Saiba que prompts e trechos de código do Business e do Enterprise **não** são usados para treinar os foundation models do GitHub e que assinantes do Individual controlam o compartilhamento nas configurações pessoais de desativação.
 - Diferencie onde ficam os dados de sessão (`~/.copilot/session-state/` localmente, runners efêmeros do Actions ou cloud sandboxes retomáveis).
 - Entenda por que a governança corporativa combina licenças Business/Enterprise com controles de rede/firewall para bloquear planos pessoais do Copilot não gerenciados.
@@ -81,6 +81,6 @@ Terceiro, verifique a separação de endpoints nas redes corporativas. Como o Co
 ## Resumo
 
 - Todo o tráfego do Copilot passa por HTTPS, enquanto as regras de retenção e treinamento dependem do nível do plano e da interface.
-- No Business e no Enterprise, conclusões do IDE são descartadas imediatamente, o chat do IDE/CLI não é retido pelo GitHub por padrão, e o chat na Web/dispositivos móveis é retido por até 28 dias por padrão, sem treinamento de foundation models.
+- A política padrão do GitHub exclui do treinamento os dados de Business e Enterprise. Verifique a retenção por recurso, interface e categoria de dados.
 - Sessões locais do CLI/aplicativo armazenam registros em `~/.copilot/session-state/`, enquanto sessões na nuvem são executadas em ambientes efêmeros do Actions ou em sandboxes isolados retomáveis.
 - Migrar desenvolvedores de licenças Individual para licenças Business/Enterprise garante privacidade corporativa e aplicação consistente de políticas.

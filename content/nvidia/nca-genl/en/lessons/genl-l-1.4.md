@@ -8,10 +8,10 @@ title: "Curating and embedding content datasets for RAG"
 summary: "RAG quality starts with a curated corpus: current, permitted, deduplicated documents with owners and dates. Chunking balances relevance against context, keeping titles and section paths attached to each passage. One embedding model serves both corpus and queries, chosen by measured retrieval recall on real questions. Metadata and lifecycle rules govern filtering, expiry, deletion, and re-embedding. Dataset failures masquerade as model failures; measure retrieval before touching the prompt."
 origin: ai-draft
 sources:
-  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
-    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
-    checked: 2026-12-10
-    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/nim/nemo-retriever/embedding/2.4/overview.html
+    title: "NeMo Retriever Embedding NIM 2.4 overview (NVIDIA)"
+    checked: 2026-12-23
+    expect: ["embedding model", "dense vector"]
   - url: https://docs.nvidia.com/cuvs/getting-started/introduction/vector-database
     title: "What Is a Vector Database? NVIDIA cuVS (NVIDIA)"
     checked: 2026-12-10

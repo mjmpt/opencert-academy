@@ -9,22 +9,22 @@ lang: en
 scenario: "A compliance officer asks how long GitHub retains prompts and suggestions for developers using Copilot Business inside VS Code inline completions versus Copilot Chat on GitHub.com."
 question: "What are the default retention behaviors for Copilot Business?"
 options:
-  - { id: a, text: "IDE inline suggestions are discarded immediately after delivery; GitHub.com chat retains prompts and suggestions up to 28 days" }
+  - { id: a, text: "Business IDE inputs and outputs are not retained by default. Check the rules for GitHub.com chat separately" }
   - { id: b, text: "Both IDE inline suggestions and GitHub.com chat are retained permanently for foundation model training" }
   - { id: c, text: "IDE inline suggestions are kept for 180 days in the audit log; GitHub.com chat is discarded immediately" }
   - { id: d, text: "Neither surface transmits prompts over the network because models run offline inside the browser" }
 answer: [a]
 explanation:
-  correct: "Under Copilot Business and Enterprise, IDE code-suggestion prompts are discarded once the suggestion returns (and not used for model training), while Copilot in GitHub.com and Mobile retain prompts/suggestions up to 28 days by default."
+  correct: "GitHub documents limited exceptions to its Business IDE retention default. Retention and history depend on the surface; a rule for inline suggestions does not establish a GitHub.com chat retention period."
   wrong:
     b: "Business and Enterprise prompts are not used to train GitHub's foundation models."
-    c: "Audit logs do not store IDE prompts, and web chat retains history up to 28 days rather than discarding immediately."
+    c: "The enterprise audit log is not a transcript of IDE prompts, and different surfaces can have different retention rules."
     d: "Copilot transmits prompts over HTTPS to hosted Copilot endpoints."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data
     title: "GitHub Copilot data (Microsoft Learn)"
-    checked: 2026-12-18
-    expect: ["discards the prompts once a suggestion is returned", "28 days"]
+    checked: 2026-12-23
+    expect: ["data handling for github copilot code suggestions", "retention periods can change"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

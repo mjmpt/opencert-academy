@@ -8,10 +8,10 @@ title: "Python NLP packages: spaCy, NumPy, and vector databases"
 summary: "spaCy structures language with tokens, entities, and parses for extraction and routing. NumPy supplies fast array maths for similarities and evaluation statistics. Vector databases index embeddings for filtered, approximate nearest neighbour search at scale. One embedding model must encode both corpus and queries. Clear component boundaries make failures diagnosable stage by stage."
 origin: ai-draft
 sources:
-  - url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/embedders.html
-    title: "Embedders in NVIDIA NeMo Agent Toolkit (NVIDIA)"
-    checked: 2026-12-10
-    expect: ["embedding model", "vectors"]
+  - url: https://docs.nvidia.com/nim/nemo-retriever/embedding/2.4/overview.html
+    title: "NeMo Retriever Embedding NIM 2.4 overview (NVIDIA)"
+    checked: 2026-12-23
+    expect: ["embedding model", "dense vector"]
   - url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
     title: "NVIDIA Generative AI LLM Certification Exam (NCA-GENL) (NVIDIA)"
     checked: 2026-12-10

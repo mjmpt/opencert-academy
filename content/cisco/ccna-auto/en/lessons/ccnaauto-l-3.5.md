@@ -12,10 +12,14 @@ sources:
     title: "Quickstart, Cisco Catalyst Center SDK"
     checked: 2026-12-19
     expect: ["API operations using simple terms aligned with the API docs", "CatalystCenterAPI"]
-  - url: https://developer.cisco.com/meraki/api-v1/getting-started/
-    title: "Getting Started, Meraki Dashboard API"
-    checked: 2026-12-19
-    expect: ["GET /organizations/:organizationId/devices", "Authorization: Bearer"]
+  - url: https://raw.githubusercontent.com/meraki/openapi/fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6/openapi/spec3.json
+    title: "Meraki Dashboard API v1.77.0 OpenAPI specification"
+    checked: 2026-12-23
+    expect: ["/organizations/{organizationId}/devices", "getOrganizationDevices"]
+  - url: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/How_to_Use_the_Cisco_Meraki_Dashboard_API
+    title: "How to use the Cisco Meraki Dashboard API"
+    checked: 2026-12-23
+    expect: ["Authorization: Bearer"]
 review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft

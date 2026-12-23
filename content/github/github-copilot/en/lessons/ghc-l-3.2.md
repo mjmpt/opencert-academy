@@ -46,7 +46,7 @@ Visualizing the code suggestion lifecycle shows how client responsiveness, safet
    - **Utility models** also run automatically in the background for helper tasks such as summarization or routing, while **base and LTS models** give Business and Enterprise teams extended model stability.
 6. **Outbound post-processing**: Before returning tokens, the safety layer strips harmful text, checks for common security flaws (such as XSS or SQL injection), and runs the ~150-character public-code matching filter when blocking is enabled.
 7. **Client rendering and developer action**: The IDE renders the surviving completion as grayed-out **ghost text** (or a Next Edit Suggestion jump marker). The developer presses `Tab` to accept all, accepts word-by-word/line-by-line, edits the accepted snippet, or keeps typing to dismiss it.
-8. **Feedback loop and prompt disposal**: The client sends lightweight telemetry (accepted, partially accepted, or rejected) to measure quality and usage metrics. On Business and Enterprise plans, the prompt and code context are discarded rather than retained to train foundation models.
+8. The client can send engagement telemetry. GitHub does not train models on Business or Enterprise data under its standard policy. Check the surface-specific retention rules separately.
 
 ### How Chat and Agent lifecycles extend the loop
 
@@ -58,7 +58,7 @@ Unlike single-turn inline completions, **Copilot Chat** and **Agent mode** execu
 | Latency target | Sub-second low-latency model | Interactive streaming tokens | Multi-step iterative execution |
 | Context sources | Prefix/suffix (FIM), open tabs, file type | Thread history, `@`/`#` refs, instructions | Repo search, tool outputs, MCP, instructions |
 | Iteration loop | Single-pass (re-triggers on next edit) | Multi-turn user-driven follow-ups | Autonomous tool-call and test-fix loop |
-| Completion discard / retention | Discarded immediately (Business/Enterprise) | Not retained in IDE (28 days max on web/mobile) | Session state stored locally or in cloud sandbox |
+| Input and output retention | Business and Enterprise IDE inputs and outputs are not retained by default | Check current policy for the selected surface | Session storage and model training are separate |
 
 ## How it works in practice
 

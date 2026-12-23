@@ -8,14 +8,14 @@ title: "Construct a REST request from API documentation"
 summary: "An operations analyst needs a current device list for a change review."
 scenario: "An operations analyst needs a current device list for a change review. The team has API documentation for Cisco Meraki Dashboard but no approved script yet. The analyst must identify the exact operation, required path value, authentication header, and response format before writing a client."
 sources:
-  - url: https://developer.cisco.com/meraki/api-v1/getting-started/
-    title: "Getting Started, Meraki Dashboard API v1"
-    checked: 2026-12-19
-    expect: ["GET /organizations/:organizationId/devices", "Authorization: Bearer"]
-  - url: https://developer.cisco.com/meraki/api-v1/api-index/
-    title: "API Index, Meraki Dashboard API v1"
-    checked: 2026-12-19
-    expect: ["getOrganizationDevices", "organizationId"]
+  - url: https://raw.githubusercontent.com/meraki/openapi/fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6/openapi/spec3.json
+    title: "Meraki Dashboard API v1.77.0 OpenAPI specification"
+    checked: 2026-12-23
+    expect: ["/organizations/{organizationId}/devices", "getOrganizationDevices"]
+  - url: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/How_to_Use_the_Cisco_Meraki_Dashboard_API
+    title: "How to use the Cisco Meraki Dashboard API"
+    checked: 2026-12-23
+    expect: ["Authorization: Bearer"]
 review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
@@ -27,7 +27,7 @@ An operations analyst needs a current device list for a change review. The team 
 ### Treat the API reference as the request contract
 REST API documentation describes resources, operations, parameters, authentication, and response behavior. Begin with the operation that meets the task. Do not select an endpoint only because its name looks close. Confirm the HTTP method, path, required path parameters, supported query parameters, required headers, and request body rules.
 
-An operation such as `GET /organizations/:organizationId/devices` uses a path parameter to select an organization. The colon notation is a placeholder in the documentation, not literal URL text. Replace it with the identifier from an approved source. Do not substitute an organization display name unless the API explicitly documents that behavior. If a request supports filters or pagination, use only documented parameter names and values.
+An operation such as `GET /organizations/{organizationId}/devices` uses a path parameter to select an organization. The braces mark a placeholder in the documentation, not literal URL text. Replace it with the identifier from an approved source. Do not substitute an organization display name unless the API explicitly documents that behavior. If a request supports filters or pagination, use only documented parameter names and values.
 
 The method communicates the operation's intent. GET retrieves a representation. POST usually submits data or invokes an operation, depending on the API. PUT and PATCH update resources with different replacement or partial-update semantics, and DELETE removes a resource. Read the API's own description because endpoint behavior and idempotency details matter. A read-only inventory task should not use an update endpoint.
 
