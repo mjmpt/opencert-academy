@@ -1,0 +1,20 @@
+id: dp700-q-0048
+exam: dp-700
+lang: ja
+scenario: Dataflow Gen2 は ADLS Gen2 の cloud query を 5 つ高速に refresh していました。Analyst が data gateway 経由でオンプレミス SQL Server から小さな lookup query を 1 つ追加した後、local gateway を再起動するたびに refresh 全体が失敗します。
+question: なぜ cloud query もオンプレミス data gateway に依存するようになりましたか？
+options:
+- id: a
+  text: SQL Server query を 1 つ追加すると、tenant 内の全 workspace で Fast Copy が自動無効化される。
+- id: b
+  text: Dataflow Gen2 の cloud query はオンプレミス gateway を install しないと実行できない。
+- id: c
+  text: Dataflow Gen2 は OneLake destination table をすべて gateway server の disk に保存する。
+- id: d
+  text: Dataflow Gen2 内で gateway を使う query が 1 つでもあると、すべての query が gateway 経由になる。
+explanation:
+  correct: 1 つ以上の query が gateway を必要とすると、Dataflow Gen2 はその dataflow 内のすべての query を gateway 経由にします。オンプレミス extraction を別の dataflow に分ければ、cloud refresh を gateway outage から切り離せます。
+  wrong:
+    a: SQL lookup を追加しても tenant 全体の Fast Copy が無効になるわけではありません。
+    b: Cloud-only の Dataflow Gen2 item はオンプレミス gateway なしで cloud compute 上で実行されます。
+    c: OneLake destination table は cloud storage に残り、local gateway host には保存されません。

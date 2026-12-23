@@ -1,0 +1,20 @@
+id: dp700-q-0056
+exam: dp-700
+lang: ko
+scenario: bronze landing 테이블에는 Spark가 대량 데이터를 계속 추가하고 silver ETL 노트북은 하루에 한 번만 읽습니다. 다운스트림 gold serving 테이블은 Power BI Direct Lake 보고서 수십 개를 제공합니다.
+question: 두 계층에서 V-Order를 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 쓰기 부하가 큰 bronze 테이블에서는 V-Order를 끄고 읽기 부하가 큰 gold serving 테이블에서는 켭니다.
+- id: b
+  text: bronze 테이블에서만 V-Order를 켜고 gold 테이블에서는 끕니다.
+- id: c
+  text: 모든 bronze 추가 마이크로 배치에서 V-Order 대신 VACUUM을 실행합니다.
+- id: d
+  text: T-SQL SELECT 쿼리를 실행할 때만 전역으로 V-Order를 켭니다.
+explanation:
+  correct: V-Order는 쓰기 시 CPU 오버헤드(약 15%)를 추가하는 대신 Spark, SQL, Direct Lake 읽기를 빠르게 합니다. 읽기 개선이 작은 쓰기 중심 bronze에서는 끄고 gold serving 테이블에서는 켜서 수집과 BI 읽기를 모두 최적화합니다.
+  wrong:
+    b: bronze에서만 V-Order를 켜면 읽기 이득이 적은 곳에서 쓰기 오버헤드를 지불하고 Direct Lake gold 보고서의 속도를 낮춥니다.
+    c: VACUUM은 쓰기 시 Parquet 인코딩을 적용하지 않으며 V-Order를 대체하지 않습니다.
+    d: V-Order는 SELECT 실행 시가 아니라 Parquet 파일을 쓰거나 OPTIMIZE를 실행할 때 적용되는 쓰기 최적화입니다.

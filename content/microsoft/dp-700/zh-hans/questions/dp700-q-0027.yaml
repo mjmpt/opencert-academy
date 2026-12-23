@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0027",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "客户在 11 月从 West 销售区域转到 East。财务要求第一季度和第二季度的历史收入仍归属 West，而第四季度收入归属 East。",
+  "question": "哪种维度建模模式满足这一报表要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "在 Fabric Data Warehouse 的自然 CustomerId 列上声明 PRIMARY KEY ENFORCED"
+    },
+    {
+      "id": "b",
+      "text": "在 DimCustomer 中实施 SCD Type 1，原位覆盖 Region"
+    },
+    {
+      "id": "c",
+      "text": "在每条事实表行中仅将 Region 保存为自由文本说明，并删除 DimCustomer"
+    },
+    {
+      "id": "d",
+      "text": "在 DimCustomer 中实施 SCD Type 2，使用代理键、生效日期和 IsCurrent 标志"
+    }
+  ],
+  "explanation": {
+    "correct": "SCD Type 2 通过使以前的客户行失效，并插入使用新代理键和有效日期范围的新行，完整保留历史准确性。",
+    "wrong": {
+      "a": "Fabric Data Warehouse 仅支持 NOT ENFORCED 约束，主键也不会跟踪属性历史。",
+      "b": "SCD Type 1 会覆盖历史数据，导致第一和第二季度销售追溯转到 East。",
+      "c": "在事实表中重复描述文本会破坏星型架构设计，并无谓增加存储。"
+    }
+  }
+}

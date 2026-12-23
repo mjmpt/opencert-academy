@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0034",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma tabela silver Lakehouse recebe atualizações duplicadas do mesmo order_line_id com timestamps UpdatedAt diferentes; algumas linhas de fatos chegam antes da linha correspondente do cliente em DimCustomer.",
+  "question": "Que transformação combinada mantém os totais corretos dos pedidos sem eliminar receita?",
+  "options": [
+    {"id": "a", "text": "Chamar dropDuplicates(['order_line_id']) sem ordenar e usar INNER JOIN com DimCustomer."},
+    {"id": "b", "text": "Excluir todas as linhas sem CustomerId e somar os cabeçalhos de pedido unidos diretamente às linhas."},
+    {"id": "c", "text": "Deduplicar com ROW_NUMBER() particionado por order_line_id e ordenado por UpdatedAt DESC, mantendo rn = 1; depois usar LEFT JOIN com DimCustomer e a chave -1 como alternativa."},
+    {"id": "d", "text": "Substituir quantidades numéricas ausentes por 0 e agregar estritamente por ingestion_date."}
+  ],
+  "explanation": {
+    "correct": "A deduplicação determinística por janela mantém a versão mais recente de cada chave. LEFT JOIN com COALESCE(CustomerKey, -1) preserva valores de fatos quando dimensões chegam atrasadas.",
+    "wrong": {
+      "a": "dropDuplicates sem ordenação seleciona uma versão arbitrária, e INNER JOIN descarta silenciosamente linhas de receita sem dimensão correspondente.",
+      "b": "Remover linhas de receita válidas reduz os totais financeiros, e unir valores de cabeçalho a linhas causa contagem duplicada por fan-out.",
+      "d": "Substituir valores numéricos desconhecidos por 0 distorce médias, e agrupar por ingestion_date classifica incorretamente as datas dos eventos tardios."
+    }
+  }
+}

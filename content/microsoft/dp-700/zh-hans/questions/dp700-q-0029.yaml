@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0029",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "某公用事业公司每秒从 Azure Event Hubs 接收 40,000 个仪表事件。运营团队需要在 10 秒内发出实时中断警报，财务团队则需要将校准后的历史聚合保存为 Delta 表，供长期分析使用。",
+  "question": "哪种流式加载模式最能满足运营和历史分析两类需求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将原始的一秒 JSON 微批次直接写入 Fabric Data Warehouse 表"
+    },
+    {
+      "id": "b",
+      "text": "每晚使用计划 Dataflow Gen2 将 Event Hubs 消息导出为 CSV"
+    },
+    {
+      "id": "c",
+      "text": "使用双路径 Eventstream，同时路由到 Eventhouse KQL 数据库和 Lakehouse Delta 表"
+    },
+    {
+      "id": "d",
+      "text": "在 Warehouse 中创建指向 Event Hubs 连接字符串的 OneLake shortcut"
+    }
+  ],
+  "explanation": {
+    "correct": "Eventstream 双路径分发可将数据送入 Eventhouse，支持亚秒级 KQL 运营警报；同时将事件归档到 Lakehouse Delta 表，用于历史分析和计费。",
+    "wrong": {
+      "a": "持续逐行写入 Warehouse 会产生高开销，流式延迟也不如 Eventhouse。",
+      "b": "每晚导出 CSV 无法满足 10 秒内发出实时中断警报的要求。",
+      "d": "OneLake shortcut 指向文件或表存储，不指向实时 Event Hubs 消息流。"
+    }
+  }
+}

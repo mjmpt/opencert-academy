@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0017",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "安全团队在 Fabric Data Warehouse 的 Salary 列上配置动态数据掩码，使服务台用户看到 0 而不是真实金额。测试时，没有 UNMASK 权限的服务台用户运行 SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000，仍成功判断出哪些高管的薪资超过该阈值。",
+  "question": "为什么动态数据掩码没有阻止这种信息泄露？",
+  "options": [
+    {
+      "id": "a",
+      "text": "DDM 只掩码字符串列，数值列完全不受保护"
+    },
+    {
+      "id": "b",
+      "text": "DDM 只阻止意外的视觉暴露，无法阻止使用 WHERE 谓词推断数据"
+    },
+    {
+      "id": "c",
+      "text": "在 Warehouse 运行 ALTER TABLE 后，DDM 需要 24 小时才会生效"
+    },
+    {
+      "id": "d",
+      "text": "用户执行 COUNT(*) 聚合后会自动继承 UNMASK"
+    }
+  ],
+  "explanation": {
+    "correct": "动态数据掩码会混淆查询显示的输出，以减少意外暴露，但拥有 SELECT 权限的用户仍可用 WHERE 子句筛选或推断底层值。需要严格拒绝访问时应使用 CLS 或 RLS。",
+    "wrong": {
+      "a": "DDM 可使用 default() 和 random() 等函数掩码字符串、数字和日期。",
+      "c": "DDM 规则会立即应用于后续查询，不需要等待 24 小时传播。",
+      "d": "执行聚合不会授予 UNMASK 权限。"
+    }
+  }
+}

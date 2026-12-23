@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0048",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Antes, um Dataflow Gen2 atualizava rapidamente cinco consultas cloud do ADLS Gen2. Depois que um analista adicionou uma pequena consulta lookup de um SQL Server local por meio de um data gateway, a atualização completa falha sempre que o gateway local é reiniciado.",
+  "question": "Por que as consultas cloud agora dependem do data gateway local?",
+  "options": [
+    {"id": "a", "text": "Adicionar qualquer consulta SQL Server desabilita automaticamente Fast Copy em todos os workspaces do tenant."},
+    {"id": "b", "text": "Consultas cloud não podem ser executadas no Dataflow Gen2 sem instalar um gateway local."},
+    {"id": "c", "text": "Dataflow Gen2 armazena em disco no gateway todas as tabelas de destino OneLake."},
+    {"id": "d", "text": "Quando uma consulta Dataflow Gen2 usa gateway, todas as consultas desse dataflow são roteadas pelo mesmo gateway."}
+  ],
+  "explanation": {
+    "correct": "Dataflow Gen2 encaminha todas as consultas de um dataflow pelo gateway quando pelo menos uma consulta precisa dele. Separar a extração local em outro dataflow isola atualizações cloud de falhas do gateway.",
+    "wrong": {
+      "a": "Adicionar uma consulta SQL lookup não desabilita Fast Copy em todo o tenant.",
+      "b": "Itens Dataflow Gen2 que usam apenas a nuvem são executados na computação cloud e não precisam de gateway local.",
+      "c": "Tabelas de destino OneLake permanecem em armazenamento cloud, não no host do gateway local."
+    }
+  }
+}

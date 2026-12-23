@@ -1,0 +1,20 @@
+id: dp700-q-0038
+exam: dp-700
+lang: ko
+scenario: 원시 JSON 결제 페이로드가 Eventhouse staging 테이블에 도착합니다. 엔지니어는 각 batch를 수집 시점에 동기적으로 형식이 지정된 열로 파싱하여 잘못된 파싱이 조용히 누락되지 않게 해야 합니다. 별도로 5분 정산 합계의 dashboard 조회도 빠르게 해야 합니다.
+question: 두 요구 사항을 충족하는 KQL 기능 조합은 무엇입니까?
+options:
+- id: a
+  text: 정산 합계용 비트랜잭션 update policy와 JSON 파싱용 동적 데이터 마스킹 규칙
+- id: b
+  text: JSON 파싱용 Git 커밋 hook과 정산 합계용 일반 CSV OneLake 바로 가기
+- id: c
+  text: '수집 시 JSON을 파싱하는 transactional update policy(IsTransactional: true)와 5분 집계용 materialized view'
+- id: d
+  text: 동기식 원자 행 파싱용 materialized view와 dashboard용 pipeline Lookup 활동
+explanation:
+  correct: 'update policy에서 IsTransactional: true를 설정하면 행 수준 파싱을 동기적으로 실행하고 파싱 오류가 나면 원본 수집 전체를 원자적으로 실패시킵니다. materialized view는 집계된 요약을 비동기로 점진적으로 유지해 dashboard 쿼리를 빠르게 합니다.'
+  wrong:
+    a: 비트랜잭션 정책은 변환 실패 시 조용히 누락되는 일을 허용하며 DDM은 JSON을 파싱하지 않습니다.
+    b: Git hook은 실시간 수집 변환을 실행하지 않으며 CSV 바로 가기는 KQL 요약을 점진적으로 유지하지 않습니다.
+    d: materialized view는 백그라운드에서 비동기로 갱신되므로 동기식 트랜잭션 파싱을 강제하지 않습니다.

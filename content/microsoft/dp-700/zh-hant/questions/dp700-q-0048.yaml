@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0048",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "Dataflow Gen2 原先可快速刷新五個雲端 ADLS Gen2 查詢。分析師添加了一個透過資料閘道存取本地 SQL Server 的小型查找查詢後，只要本地閘道重新啟動，整個刷新就會失敗。",
+  "question": "為什麼雲查詢現在依賴本地資料閘道？",
+  "options": [
+    {
+      "id": "a",
+      "text": "添加任何 SQL Server 查詢都會自動禁用租戶所有工作區的 Fast Copy"
+    },
+    {
+      "id": "b",
+      "text": "Dataflow Gen2 中的雲查詢必須安裝本地閘道才能執行"
+    },
+    {
+      "id": "c",
+      "text": "Dataflow Gen2 會將所有 OneLake 目標表儲存在閘道伺服器磁盤上"
+    },
+    {
+      "id": "d",
+      "text": "只要 Dataflow Gen2 中有一個查詢需要閘道，該資料流中的所有查詢都會透過該閘道路由"
+    }
+  ],
+  "explanation": {
+    "correct": "只要資料流中至少有一個查詢需要閘道，Dataflow Gen2 就會將該資料流內的每個查詢都經由閘道路由。將本地資料提取拆分為單獨的資料流，可使雲刷新不受閘道中斷影響。",
+    "wrong": {
+      "a": "添加 SQL 查找查詢不會禁用整個租戶的 Fast Copy。",
+      "b": "純雲端 Dataflow Gen2 項目使用雲計算資源執行，無需本地閘道。",
+      "c": "OneLake 目標表仍保存在雲儲存中，不會保存到本地閘道主機。"
+    }
+  }
+}

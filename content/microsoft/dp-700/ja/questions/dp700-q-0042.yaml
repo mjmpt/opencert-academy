@@ -1,0 +1,20 @@
+id: dp700-q-0042
+exam: dp-700
+lang: ja
+scenario: Analytics team は、pipeline、notebook、Real-Time Intelligence item の構造化実行 log を保持したいと考えています。Engineer が KQL query で failure を関連付け、数週間分の custom P95 duration dashboard を作成できる必要があります。
+question: Workspace administrator が有効にするべき機能はどれですか？
+options:
+- id: a
+  text: Default semantic model の scheduled refresh failure email。
+- id: b
+  text: Workspace Lakehouse setting の automatic table compaction。
+- id: c
+  text: Telemetry を専用 Eventhouse に書き込む workspace monitoring。
+- id: d
+  text: Default Spark session の V-Order write optimization。
+explanation:
+  correct: Workspace monitoring は、対応する Fabric item の構造化 log と metric を monitoring Eventhouse に収集します。Team は KQL で trend を query し、event を関連付けられます。
+  wrong:
+    a: Refresh failure email は 1 つの semantic model refresh failure を通知します。長期の KQL log query には対応しません。
+    b: Table compaction は Delta file layout と read performance を改善しますが、運用 log を収集しません。
+    d: V-Order は read 向けに Parquet encoding を最適化します。Telemetry logging 機能ではありません。

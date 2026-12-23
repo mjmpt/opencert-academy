@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0039","exam":"dp-700","lang":"de",
+  "scenario":"Ein Zahlungsdienstleister möchte einen Echtzeit-Betrugsalarm strikt dann auslösen, wenn eine Karte innerhalb eines beliebigen rollierenden Zwei-Minuten-Zeitraums mehr als fünf abgelehnte Transaktionen hat. Eine Ausgabe soll nur erfolgen, wenn ein Ereignis in das Fenster eintritt oder es verlässt, damit in ruhigen Phasen keine doppelten Alarme entstehen.",
+  "question":"Welche Streaming-Fensterfunktion erfüllt genau diese Anforderung?",
+  "options":[
+    {"id":"a","text":"Sliding window (zwei Minuten)"},
+    {"id":"b","text":"Tumbling window (zwei Minuten)"},
+    {"id":"c","text":"Snapshot window"},
+    {"id":"d","text":"Session window mit einer Inaktivitätslücke von zwei Minuten"}
+  ],
+  "explanation":{
+    "correct":"Ein Sliding window wertet sich überschneidende, feste Intervalle fortlaufend aus und gibt nur dann ein Ergebnis aus, wenn ein Ereignis das Fenster betritt oder verlässt. Dadurch werden Häufungen über Bucket-Grenzen hinweg erfasst, ohne in Leerlaufphasen nach jedem Uhrentakt auszulösen.",
+    "wrong":{
+      "b":"Tumbling windows überschneiden sich nicht. Drei Ablehnungen um 00:01:55 und drei um 00:02:05 landen in getrennten Buckets und lösen den Alarm nicht aus.",
+      "c":"Snapshot windows gruppieren nur Ereignisse mit genau demselben Zeitstempel, nicht Ereignisse innerhalb von zwei Minuten.",
+      "d":"Session windows wachsen dynamisch bis zu einer Inaktivitätslücke. Sie erzwingen keine feste rollierende Grenze von zwei Minuten."
+    }
+  }
+}

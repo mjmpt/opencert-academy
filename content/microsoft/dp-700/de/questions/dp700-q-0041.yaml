@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0041","exam":"dp-700","lang":"de",
+  "scenario":"Eine geplante Fabric-Pipeline endet mit dem Gesamtstatus Succeeded. Die nachgelagerten Analytics-Tabellen enthalten jedoch nicht die heutigen Zeilen. Eine interne Aktivität scheint einen unerwarteten Pfad genommen zu haben.",
+  "question":"Was sollte geprüft werden, um nachzuvollziehen, was während dieses Laufs geschehen ist?",
+  "options":[
+    {"id":"a","text":"Die Einstellungen für die Domänenzuweisung des Workspaces."},
+    {"id":"b","text":"Die Storage-Seite der Fabric Capacity Metrics-App."},
+    {"id":"c","text":"Die Pipeline-Laufdetails mit Aktivitätsstatus und Ausführungsreihenfolge."},
+    {"id":"d","text":"Die Bibliotheksregisterkarte der Spark-Umgebung für den Workspace-Standardpool."}
+  ],
+  "explanation":{
+    "correct":"Eine Pipeline kann insgesamt Succeeded melden, wenn ein Zweig einen internen Fehler behandelt. In den Laufdetails sind Status und Dauer jeder Aktivität sowie deren Input- und Output-JSON zu sehen.",
+    "wrong":{
+      "a":"Domäneneinstellungen ordnen Workspaces nach geschäftlicher Zuständigkeit. Sie zeigen keine Ausführungsdetails eines Pipeline-Laufs.",
+      "b":"Die Storage-Seite misst den Speicherplatz in OneLake und nicht das Ergebnis einzelner Pipelineaktivitäten.",
+      "d":"Spark-Umgebungseinstellungen steuern Runtime und Bibliotheken, nicht den Verlauf von Pipelineverzweigungen."
+    }
+  }
+}

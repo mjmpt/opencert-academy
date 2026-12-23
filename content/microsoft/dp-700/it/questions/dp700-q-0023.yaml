@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0023",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team di analytics gestisce 35 pipeline Fabric identiche che copiano 35 tabelle SQL diverse in cartelle Parquet di OneLake. Per aggiungere una nuova convenzione di logging è necessario modificare ogni pipeline singolarmente.",
+  "question": "Quale progettazione consolida tutte le 35 copie in un'unica pipeline gestibile basata su metadati?",
+  "options": [
+    {"id": "a", "text": "Usare una sola attività If Condition che concatena in sequenza 35 attività Copy con impostazioni fisse."},
+    {"id": "b", "text": "Creare 35 regole di distribuzione separate che puntano tutte le tabelle allo stesso Lakehouse Development."},
+    {"id": "c", "text": "Usare un'attività Lookup che legge i metadati delle tabelle da una tabella di controllo, seguita da ForEach con espressioni dinamiche."},
+    {"id": "d", "text": "Sostituire le pipeline con un solo Dataflow Gen2 che non fa riferimento a parametri di origine."}
+  ],
+  "explanation": {
+    "correct": "Leggere un elenco di tabelle con Lookup e scorrerlo con ForEach usando espressioni @item() sostituisce decine di pipeline duplicate con un modello riutilizzabile guidato dai metadati.",
+    "wrong": {
+      "a": "Codificare 35 rami fissi duplica comunque la configurazione Copy e richiede modifiche manuali per ogni nuova tabella.",
+      "b": "Le regole di distribuzione sostituiscono riferimenti agli ambienti tra le fasi, ma non creano cicli dinamici sulle tabelle di origine.",
+      "d": "Senza parametri non è possibile riutilizzare l'acquisizione per schemi di origine e cartelle di destinazione diversi."
+    }
+  }
+}

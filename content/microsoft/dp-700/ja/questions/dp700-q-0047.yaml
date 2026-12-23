@@ -1,0 +1,20 @@
+id: dp700-q-0047
+exam: dp-700
+lang: ja
+scenario: Upstream source schema の変更後、target column 不足を示す `failureType UserError` で pipeline Copy activity が繰り返し失敗します。現在、activity は 30 秒間隔で 10 回 retry するよう policy が設定されています。
+question: Engineer はこの error にどう対処し、pipeline design をどう調整すべきですか？
+options:
+- id: a
+  text: Pipeline workspace を新しい Fabric domain に移す。
+- id: b
+  text: Retry count を 25 回に増やし、retry interval を 5 秒に短縮する。
+- id: c
+  text: Log を記録せず `Skip incompatible rows` を有効にし、pipeline を常に成功させる。
+- id: d
+  text: Schema mapping を修正し、自動 retry は一時的な `SystemError` または throttling failure に限る。
+explanation:
+  correct: Column 不足による `UserError` は deterministic で、retry のたびに失敗します。Mapping を直し、上限付き retry は一時的な error にだけ適用します。
+  wrong:
+    a: Domain は ownership と governance を整理しますが、schema mapping error は修正しません。
+    b: Deterministic な schema mismatch を何度も retry すると CU seconds を無駄にして alert を遅らせます。Error は解消しません。
+    c: Incompatible row の skip を log なしで行うと data loss が隠れます。Missing column mapping も修正しません。

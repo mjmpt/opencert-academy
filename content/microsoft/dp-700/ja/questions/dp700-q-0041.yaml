@@ -1,0 +1,20 @@
+id: dp700-q-0041
+exam: dp-700
+lang: ja
+scenario: Scheduled Fabric pipeline の全体 status は Succeeded ですが、downstream analytics table に今日の row が届いていません。内部 activity の 1 つが予期しない path を通ったようです。
+question: Run 内部で起きたことを確認するには、何を調べるべきですか？
+options:
+- id: a
+  text: Workspace domain assignment setting。
+- id: b
+  text: Fabric Capacity Metrics app の Storage page。
+- id: c
+  text: Activity ごとの status と実行順が表示される pipeline run details view。
+- id: d
+  text: Default workspace pool の Spark environment library tab。
+explanation:
+  correct: Branch が内部 failure を処理した場合、pipeline 全体は Succeeded になることがあります。Pipeline run details では全 activity の status、timing、Input JSON、Output JSON を確認できます。
+  wrong:
+    a: Domain setting は business ownership に沿って workspace を整理しますが、pipeline run の実行詳細は表示しません。
+    b: Storage page は OneLake 使用量を測定し、個々の pipeline activity の結果は示しません。
+    d: Spark environment setting は runtime と library を制御し、pipeline branch の履歴は表示しません。

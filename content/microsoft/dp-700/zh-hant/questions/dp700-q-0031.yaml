@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0031",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "零售商在 Amazon S3 bucket 中儲存 30 TB 原始 CSV 和 Parquet 事件存檔。出於合規要求，資料必須留在原處。工程師希望不複製檔案就能從 Fabric Lakehouse 查詢資料，並在之後安全移除鏈接。",
+  "question": "應在哪裡建立 OneLake shortcut？刪除 shortcut 時，S3 檔案會怎樣？",
+  "options": [
+    {
+      "id": "a",
+      "text": "在 Tables/ 下建立 shortcut，刪除後會永久清空 S3 bucket"
+    },
+    {
+      "id": "b",
+      "text": "在 Files/ 下建立 shortcut，刪除時只移除指針，S3 檔案保持不變"
+    },
+    {
+      "id": "c",
+      "text": "在 Warehouse schema 內建立 shortcut，刪除後會截斷遠程存檔"
+    },
+    {
+      "id": "d",
+      "text": "在 Files/ 下建立 shortcut，刪除時會自動將全部 30 TB 複製到 Fabric"
+    }
+  ],
+  "explanation": {
+    "correct": "原始 CSV 和非 Delta Parquet 資料夾應放在 Files/ 下。Tables/ 用於有效的 Delta 或受支援的表資料夾。刪除 OneLake shortcut 只會移除符號鏈接，不會更改源資料。",
+    "wrong": {
+      "a": "Tables/ 需要 Delta 或 Iceberg 表結構，刪除 shortcut 也不會刪除底層 S3 檔案。",
+      "c": "不能透過刪除 OneLake shortcut 截斷遠程 bucket，原始 CSV 應放在 Lakehouse Files/ 下。",
+      "d": "刪除 shortcut 不會觸發向 Fabric 進行物理複製。"
+    }
+  }
+}

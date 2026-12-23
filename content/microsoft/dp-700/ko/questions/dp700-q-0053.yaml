@@ -1,0 +1,20 @@
+id: dp700-q-0053
+exam: dp-700
+lang: ko
+scenario: 플랫폼 팀이 Fabric 작업 영역에서 원본 Lakehouse를 삭제한 뒤 표시 이름을 똑같이 사용해 다시 만들었습니다. 직후 해당 원본을 가리키는 다운스트림 Lakehouse OneLake 바로 가기에서 “대상이 유효하지 않습니다” 오류가 발생하고 Direct Lake 의미 체계 모델도 작동하지 않습니다.
+question: 바로 가기 실패의 원인은 무엇이며 어떻게 복구해야 합니까?
+options:
+- id: a
+  text: 항목을 다시 만들면서 작업 영역 region이 바뀌었습니다. 두 작업 영역을 새 용량으로 옮깁니다.
+- id: b
+  text: 바로 가기 캐시는 5분 후 만료됩니다. 변경하지 말고 기다립니다.
+- id: c
+  text: 원본 Lakehouse를 다시 만들어 내부 항목 ID가 바뀌었습니다. 바로 가기를 삭제하고 다시 만든 뒤 의미 체계 모델을 새로 고칩니다.
+- id: d
+  text: 대상 Lakehouse에서 V-Order를 사용하도록 설정해 바로 가기 메타데이터를 자동 재구성합니다.
+explanation:
+  correct: 내부 OneLake 바로 가기는 표시 이름이 아니라 대상 항목의 고유 ID를 참조합니다. 바로 가기를 삭제하고 다시 만들면 새 GUID에 연결되고 의미 체계 모델을 새로 고치면 Direct Lake 바인딩도 업데이트됩니다.
+  wrong:
+    a: 같은 작업 영역 안에서 항목을 다시 만들어도 작업 영역 용량 region은 바뀌지 않습니다.
+    b: 무효화된 항목 ID는 기다린다고 자동으로 복구되지 않습니다.
+    d: V-Order는 Delta 테이블의 Parquet 배치를 최적화하며 손상된 OneLake 바로 가기 대상을 복구하지 않습니다.

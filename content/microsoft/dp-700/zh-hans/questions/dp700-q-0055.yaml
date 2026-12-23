@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0055",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "数据工程团队希望回收每日 merge 和 OPTIMIZE 运行后遗留的过时 Delta Parquet 文件所占 OneLake 存储，同时保留 7 天 Delta time travel 回滚窗口。",
+  "question": "哪条命令能安全地达到此目标？",
+  "options": [
+    {
+      "id": "a",
+      "text": "VACUUM gold_orders RETAIN 168 HOURS，并先通过 DRY RUN 验证"
+    },
+    {
+      "id": "b",
+      "text": "OPTIMIZE gold_orders ZORDER BY (order_id)"
+    },
+    {
+      "id": "c",
+      "text": "ALTER TABLE gold_orders CLUSTER BY (order_date)"
+    },
+    {
+      "id": "d",
+      "text": "SET spark.sql.parquet.vorder.default = true"
+    }
+  ],
+  "explanation": {
+    "correct": "VACUUM 会永久删除超过保留阈值且未被引用的文件。168 小时等于 7 天，可保留该时间窗口的 time travel，同时回收存储；DRY RUN 可安全预览将删除的文件。",
+    "wrong": {
+      "b": "OPTIMIZE 会重写并添加压缩后的文件，不会删除较旧且未引用的文件。",
+      "c": "更改 liquid clustering 元数据不会删除旧的未引用 Parquet 文件。",
+      "d": "启用 V-Order 会影响之后写入的 Parquet，不会清理历史文件。"
+    }
+  }
+}

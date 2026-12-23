@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0014",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un auditor externo necesita ejecutar consultas T-SQL de solo lectura en tablas seleccionadas mediante un SQL analytics endpoint de Lakehouse donde se aplica seguridad SQL a nivel de fila. El auditor no debe leer directamente archivos Parquet sin procesar mediante notebooks de Spark.",
+  "question": "¿Qué permiso de uso compartido del elemento debe concederse en Lakehouse?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Solo ReadData, dejando ReadAll sin marcar."
+    },
+    {
+      "id": "b",
+      "text": "Reshare, sin Read ni ReadData."
+    },
+    {
+      "id": "c",
+      "text": "Solo ReadAll, dejando ReadData sin marcar."
+    },
+    {
+      "id": "d",
+      "text": "ReadAll junto con la pertenencia al rol Contributor del espacio de trabajo."
+    }
+  ],
+  "explanation": {
+    "correct": "ReadData autoriza la consulta de datos a través del SQL analytics endpoint, donde se aplican las directivas de seguridad SQL. Mantener ReadAll sin marcar impide que el auditor lea directamente archivos de Spark o OneLake y eluda las reglas exclusivas de SQL.",
+    "wrong": {
+      "b": "Reshare controla la delegación del uso compartido, pero no concede la ejecución de consultas a través del endpoint SQL.",
+      "c": "ReadAll expone a Spark los archivos subyacentes sin procesar de OneLake y no aplica las reglas del endpoint SQL.",
+      "d": "Contributor concede derechos de edición y elude restricciones de datos de Viewer; además, ReadAll expone archivos sin procesar."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0012",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "In un tenant Fabric commerciale, uno sviluppatore è Admin della pipeline e proprietario del modello semantico da distribuire. Ha il ruolo Member in Test e Viewer in Production. A entrambi gli stadi sono già assegnati dei workspace.",
+  "question": "Perché la distribuzione in Production non riesce oppure non è disponibile?",
+  "options": [
+    {"id": "a", "text": "Le regole di distribuzione impediscono di promuovere i modelli semantici oltre la fase Test."},
+    {"id": "b", "text": "La distribuzione richiede il ruolo Contributor o superiore in entrambi i workspace."},
+    {"id": "c", "text": "Una pipeline di distribuzione può contenere solo due fasi, a meno che non venga rimossa l'integrazione Git."},
+    {"id": "d", "text": "Gli utenti Viewer possono distribuire in Production solo durante le distribuzioni a ritroso."}
+  ],
+  "explanation": {
+    "correct": "Per distribuire tra workspace già esistenti in un tenant commerciale, un Admin della pipeline deve avere anche almeno il ruolo Contributor in entrambi i workspace. Il ruolo Member in Test soddisfa il requisito. Il ruolo Viewer in Production non consente di distribuire le modifiche.",
+    "wrong": {
+      "a": "Le regole di distribuzione supportano proprio la reindirizzazione delle origini dati dei modelli semantici durante la promozione in Test e Production.",
+      "c": "Le pipeline di distribuzione supportano da 2 a 10 fasi e possono coesistere con l'integrazione Git.",
+      "d": "Anche una distribuzione a ritroso richiede ruoli con autorizzazioni di scrittura nel workspace di destinazione, mai il ruolo Viewer."
+    }
+  }
+}

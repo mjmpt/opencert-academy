@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0022",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una pipeline Fabric deve ricevere all'avvio da una pipeline padre la stringa batchDate costante e, separatamente, accumulare un elenco di nomi di tabelle non riuscite, aggiornato dinamicamente durante l'esecuzione di un ciclo.",
+  "question": "Come dovrebbe archiviare l'ingegnere batchDate e l'elenco delle tabelle non riuscite nella pipeline?",
+  "options": [
+    {"id": "a", "text": "Archiviare entrambi come parametri della pipeline, perché Set variable può modificare i parametri."},
+    {"id": "b", "text": "Definire batchDate come parametro della pipeline e l'elenco delle tabelle non riuscite come variabile della pipeline aggiornata durante l'esecuzione."},
+    {"id": "c", "text": "Inserire batchDate direttamente in ogni attività Copy e scrivere le tabelle non riuscite in un'etichetta di riservatezza."},
+    {"id": "d", "text": "Archiviare entrambi come variabili della pipeline e configurare la pipeline padre per passare variabili."}
+  ],
+  "explanation": {
+    "correct": "I parametri della pipeline contengono input immutabili forniti all'avvio, come batchDate. Le variabili della pipeline contengono stato di runtime modificabile tramite Set variable o Append variable.",
+    "wrong": {
+      "a": "I parametri della pipeline non possono essere modificati durante l'esecuzione.",
+      "c": "Le etichette di riservatezza classificano le risorse e non possono tenere traccia di elenchi dinamici di errori durante l'esecuzione.",
+      "d": "Le pipeline padre passano valori ai parametri, non alle variabili interne della pipeline."
+    }
+  }
+}

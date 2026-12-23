@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0024",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un data engineer vuole che un notebook Fabric orchestratore esegua in parallelo quattro notebook silver indipendenti e avvii poi un notebook gold dipendente solo dopo il completamento corretto di tutti e quattro, sostituendo il valore predefinito batch_date di ogni notebook figlio.",
+  "question": "Quale implementazione realizza questo modello di orchestrazione?",
+  "options": [
+    {"id": "a", "text": "Contrassegnare una cella di parametri in ogni notebook figlio e invocare notebookutils.notebook.runMultiple() con un dizionario DAG che definisce dipendenze e args."},
+    {"id": "b", "text": "Chiamare notebookutils.notebook.run() in sequenza dopo aver rimosso le celle di parametri dai notebook figli."},
+    {"id": "c", "text": "Inserire tutti e cinque i notebook dentro un operatore Manage fields di Eventstream."},
+    {"id": "d", "text": "Usare notebookutils.fs.ls() per avviare l'esecuzione parallela dei percorsi dei notebook figli."}
+  ],
+  "explanation": {
+    "correct": "notebookutils.notebook.runMultiple() accetta un dizionario DAG con dipendenze e args per eseguire contemporaneamente notebook indipendenti prima di avviare i passaggi dipendenti. Le celle di parametri contrassegnate consentono sostituzioni semplici.",
+    "wrong": {
+      "b": "Le chiamate sequenziali a run() non eseguono in parallelo i notebook indipendenti e rimuovere le celle di parametri impedisce sostituzioni semplici.",
+      "c": "Eventstream trasforma righe di eventi in streaming e non può orchestrare DAG di notebook PySpark.",
+      "d": "notebookutils.fs.ls() elenca file nell'archiviazione e non esegue notebook."
+    }
+  }
+}

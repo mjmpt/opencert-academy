@@ -1,0 +1,31 @@
+id: dp700-q-0041
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A scheduled Fabric pipeline completes with an overall status of Succeeded, yet downstream analytics tables did not receive today's rows. One internal activity appears to have taken an unexpected path."
+question: "What should you inspect to verify what happened inside that run?"
+options:
+  - { id: a, text: "The workspace domain assignment settings." }
+  - { id: b, text: "The Storage page in the Fabric Capacity Metrics app." }
+  - { id: c, text: "The pipeline run details view showing activity-level statuses and execution order." }
+  - { id: d, text: "The Spark environment library tab for the default workspace pool." }
+answer: [c]
+explanation:
+  correct: "A pipeline can finish with an overall Succeeded status when a branch handles an inner failure. Pipeline run details expose every activity's status, timing, Input JSON, and Output JSON."
+  wrong:
+    a: "Domain settings organize workspaces around business ownership and do not expose pipeline run execution details."
+    b: "The Storage page measures OneLake space usage rather than individual pipeline activity outcomes."
+    d: "Spark environment settings control runtime and libraries, not pipeline branching history."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs
+    title: "Choose How to Monitor Pipeline Runs (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["pipeline", "monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

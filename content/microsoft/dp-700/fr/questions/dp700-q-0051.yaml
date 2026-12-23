@@ -1,0 +1,26 @@
+id: dp700-q-0051
+exam: dp-700
+lang: fr
+scenario: Une procédure stockée Fabric Data Warehouse échoue parfois par manque d’espace tempdb pendant les exécutions
+  matinales de pointe, lors de jointures entre deux grandes tables de faits. Un administrateur de base de données
+  doit examiner les exécutions récentes en échec et vérifier quelles requêtes ont débordé ou lu trop de stockage
+  distant.
+question: Quelle vue l’administrateur doit-il interroger en premier ?
+options:
+- id: a
+  text: sys.triggers
+- id: b
+  text: queryinsights.exec_requests_history
+- id: c
+  text: EventStreamNodeStatus
+- id: d
+  text: DataflowGen2Logs
+explanation:
+  correct: queryinsights.exec_requests_history enregistre les statuts, durées et mégaoctets de stockage distant
+    lus des requêtes T-SQL Warehouse récentes. Vous pouvez isoler les instructions en échec ou gourmandes en ressources.
+  wrong:
+    a: sys.triggers répertorie les métadonnées des déclencheurs, pas les métriques historiques d’exécution Fabric
+      Warehouse.
+    c: EventStreamNodeStatus surveille les nœuds Eventstream de Real-Time Intelligence, pas les requêtes T-SQL Warehouse.
+    d: DataflowGen2Logs enregistre la télémétrie d’actualisation Power Query pour les flux de données CI/CD, pas
+      les requêtes T-SQL.

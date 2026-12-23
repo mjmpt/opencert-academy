@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "發佈經理設定了一個包含 Development、Test 和 Production 工作區的三級 Fabric 部署pipeline。團隊擔心將 Warehouse 和 Lakehouse 更新從 Test 提升到 Production 時，會用 Development 測試資料覆蓋 Production 客戶資料。",
+  "question": "發佈經理從 Test 部署到 Production 時，現有 Production 表資料會怎樣？",
+  "options": [
+    {
+      "id": "a",
+      "text": "所有 Production Lakehouse 表都會清空並替換為 Test 表行"
+    },
+    {
+      "id": "b",
+      "text": "部署會根據時間戳匹配，將 Test 行合併到 Production 表"
+    },
+    {
+      "id": "c",
+      "text": "部署會暫停，直到手動將 CSV 備份上傳到 Git"
+    },
+    {
+      "id": "d",
+      "text": "只提升項目元資料、代碼和架構定義；現有 Production 資料仍保持獨立"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric 部署pipeline會跨階段提升項目定義、架構和代碼，不會複製底層 OneLake 表資料，因此 Production 資料與較低階段隔離。",
+    "wrong": {
+      "a": "部署pipeline不會清空 Production 行以複製 Test 記錄。",
+      "b": "部署過程中不會在 Test 和 Production 表之間自動合併行。",
+      "c": "Git 儲存項目定義而不是表資料的 CSV 備份，pipeline也不要求上傳此類備份。"
+    }
+  }
+}

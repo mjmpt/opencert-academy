@@ -1,0 +1,20 @@
+id: dp700-q-0055
+exam: dp-700
+lang: ko
+scenario: 데이터 엔지니어링 팀은 매일 merge와 OPTIMIZE 실행 후 남은 오래된 Delta Parquet 파일이 차지하는 OneLake 저장 공간을 회수하려고 합니다. 동시에 Delta time travel을 위한 7일 롤백 기간을 보존해야 합니다.
+question: 이 목표를 안전하게 달성하는 명령은 무엇입니까?
+options:
+- id: a
+  text: DRY RUN으로 삭제를 확인한 후 VACUUM gold_orders RETAIN 168 HOURS를 실행합니다.
+- id: b
+  text: OPTIMIZE gold_orders ZORDER BY (order_id)를 실행합니다.
+- id: c
+  text: ALTER TABLE gold_orders CLUSTER BY (order_date)를 실행합니다.
+- id: d
+  text: SET spark.sql.parquet.vorder.default = true를 실행합니다.
+explanation:
+  correct: VACUUM은 보존 한도보다 오래되고 참조되지 않는 파일을 영구 삭제합니다. 168시간은 7일이므로 그 기간 동안 time travel을 보존하면서 저장 공간을 회수할 수 있습니다. DRY RUN으로 삭제 대상을 미리 확인할 수 있습니다.
+  wrong:
+    b: OPTIMIZE는 파일을 다시 쓰고 압축된 파일을 추가하지만 참조되지 않는 이전 파일을 삭제하지 않습니다.
+    c: liquid clustering 메타데이터를 바꿔도 오래된 참조되지 않는 Parquet 파일은 삭제되지 않습니다.
+    d: V-Order를 사용하면 이후 Parquet 쓰기에 적용되며 과거 파일은 정리하지 않습니다.

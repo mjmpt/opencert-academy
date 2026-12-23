@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0013",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um novo executivo precisa abrir relatórios Power BI e explorar dashboards de todos os itens em um workspace Reporting dedicado, mas não pode criar, editar, excluir ou publicar itens.",
+  "question": "Qual função de workspace concede o privilégio mínimo necessário?",
+  "options": [
+    {"id": "a", "text": "Admin"},
+    {"id": "b", "text": "Contributor"},
+    {"id": "c", "text": "Viewer"},
+    {"id": "d", "text": "Member"}
+  ],
+  "explanation": {
+    "correct": "A função Viewer oferece acesso somente leitura aos itens do workspace. Ela permite consultar relatórios e dashboards sem alterar definições ou gerenciar conteúdo.",
+    "wrong": {
+      "a": "Admin concede controle total, inclusive excluir o workspace, alterar configurações e gerenciar funções.",
+      "b": "Contributor pode criar, editar, executar e excluir notebooks, pipelines e relatórios.",
+      "d": "Member pode gerenciar conteúdo, publicar aplicativos, compartilhar itens e atribuir funções inferiores do workspace."
+    }
+  }
+}

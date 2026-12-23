@@ -1,0 +1,20 @@
+id: dp700-q-0022
+exam: dp-700
+lang: ko
+scenario: Fabric pipeline이 시작될 때 상위 pipeline이 전달한 고정 batchDate 문자열을 받아야 합니다. 별도로 반복 실행 중 동적으로 갱신되는 실패 테이블 이름 목록도 누적해야 합니다.
+question: pipeline 내부에서 batchDate와 실패 테이블 이름 목록을 어떻게 저장해야 합니까?
+options:
+- id: a
+  text: 둘 다 pipeline 매개 변수로 저장합니다. 매개 변수는 Set variable로 수정할 수 있습니다.
+- id: b
+  text: batchDate는 pipeline 매개 변수로 정의하고 실패 테이블 목록은 실행 중 갱신하는 pipeline 변수로 정의합니다.
+- id: c
+  text: batchDate를 각 Copy 활동에 하드코딩하고 실패 테이블을 민감도 레이블에 기록합니다.
+- id: d
+  text: 둘 다 pipeline 변수로 저장하고 상위 pipeline에서 변수를 전달하도록 구성합니다.
+explanation:
+  correct: pipeline 매개 변수는 실행 시작 시 전달되는 변경 불가 입력값, 예를 들어 batchDate를 담습니다. pipeline 변수는 Set variable 또는 Append variable로 갱신하는 변경 가능 런타임 상태를 담습니다.
+  wrong:
+    a: pipeline 실행 중에는 매개 변수 값을 변경할 수 없습니다.
+    c: 민감도 레이블은 자산을 분류하며 동적으로 바뀌는 런타임 실패 목록을 추적하지 않습니다.
+    d: 상위 pipeline은 내부 pipeline 변수 대신 매개 변수로 값을 전달합니다.

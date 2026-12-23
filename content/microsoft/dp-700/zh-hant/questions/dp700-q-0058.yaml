@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0058",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "夜間 Fabric Data Factory pipeline在啟用了 Sequential 的 ForEach 迴圈中，將 80 個相互獨立的營運表複製到 Fabric Data Warehouse。儘管源端可處理中等併發，當前執行仍接近四小時。",
+  "question": "應先應用哪些pipeline和載入調整？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將每個 Copy 活動改成儲存過程中的單行 T-SQL INSERT VALUES 迴圈"
+    },
+    {
+      "id": "b",
+      "text": "在 ForEach 中禁用 Sequential 並設定受控 batchCount，將全量重載改為增量水位標記"
+    },
+    {
+      "id": "c",
+      "text": "強制所有表透過單個未分區 CSV 檔案以單線程方式複製"
+    },
+    {
+      "id": "d",
+      "text": "將每個順序 Copy 活動的重試次數從 1 提高到 10"
+    }
+  ],
+  "explanation": {
+    "correct": "透過限制 ForEach 批處理並行載入獨立表可縮短執行時間；從全量重載改為增量水位標記還能減少讀取資料量、網路傳輸和 CU 消耗。",
+    "wrong": {
+      "a": "逐行 INSERT VALUES 迴圈遠慢於批次 Copy 活動或 COPY INTO。",
+      "c": "強制使用單線程未分區 CSV 暫存會造成瓶頸並喪失並行能力。",
+      "d": "增加重試次數不會加快正常的順序執行。"
+    }
+  }
+}

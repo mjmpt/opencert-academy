@@ -1,0 +1,29 @@
+id: dp700-q-0015
+exam: dp-700
+lang: fr
+scenario: Une analyste Finance appartient à un groupe de sécurité Entra doté du rôle Viewer dans un espace de travail
+  qui contient un Payroll Warehouse et un Revenue Warehouse. L’administrateur veut que l’analyste voie uniquement
+  le Revenue Warehouse et aucun autre élément de l’espace.
+question: Comment l’administrateur doit-il ajuster les autorisations pour limiter la visibilité à un seul élément
+  ?
+options:
+- id: a
+  text: Retirer l’analyste du groupe de rôles de l’espace de travail et partager directement uniquement le Revenue
+    Warehouse.
+- id: b
+  text: Conserver le rôle Viewer dans l’espace et supprimer le partage au niveau de l’élément sur Payroll Warehouse.
+- id: c
+  text: Abaisser le rôle de l’analyste dans l’espace de travail de Viewer à Contributor.
+- id: d
+  text: Promouvoir Revenue Warehouse dans le catalogue OneLake pour qu’il prenne le pas sur Payroll Warehouse.
+explanation:
+  correct: Les rôles de l’espace de travail et les autorisations au niveau de l’élément s’additionnent. Pour limiter
+    un utilisateur à un seul élément dans un espace partagé, retirez-lui le rôle général de l’espace de travail
+    et accordez-lui un accès direct uniquement à l’élément requis.
+  wrong:
+    b: La suppression d’un partage sur un élément n’a aucun effet tant que le rôle Viewer de l’espace de travail
+      couvre toujours tous ses éléments.
+    c: Contributor est plus permissif que Viewer et accorde des droits de modification ainsi qu’un accès complet
+      aux données de tous les éléments.
+    d: La promotion met en évidence le statut de qualité lors de la découverte et ne bloque jamais l’accès aux autres
+      éléments de l’espace.

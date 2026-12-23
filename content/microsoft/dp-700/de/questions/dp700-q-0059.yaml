@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0059","exam":"dp-700","lang":"de",
+  "scenario":"Ein Fabric-Data-Warehouse-Team vermutet, dass eine mittelmäßig langsame Abfrage, die täglich 15.000-mal ausgeführt wird, insgesamt mehr Compute verbraucht als eine große monatliche Abfrage für die Geschäftsleitung, die alle 30 Tage einmal läuft.",
+  "question":"Welche Query-Insights-Ansicht hilft am besten, solche häufig wiederholten T-SQL-Anweisungen mit hoher Gesamtwirkung zu finden?",
+  "options":[
+    {"id":"a","text":"queryinsights.frequently_run_queries"},
+    {"id":"b","text":"sys.database_triggers"},
+    {"id":"c","text":"EventStreamErrorMetrics"},
+    {"id":"d","text":"SparkMonitoringLogs"}
+  ],
+  "explanation":{
+    "correct":"queryinsights.frequently_run_queries fasst Ausführungszahlen und Laufzeiten des 30-tägigen Verlaufs zusammen. So lassen sich wiederholte Abfragen finden, bei denen kleine Einsparungen den gesamten CU-Verbrauch deutlich senken.",
+    "wrong":{
+      "b":"sys.database_triggers erfasst weder historische Abfragezahlen noch Compute-Verbrauch.",
+      "c":"EventStreamErrorMetrics erfasst Betriebsfehler in Eventstream und keine T-SQL-Abfragen des Warehouse.",
+      "d":"SparkMonitoringLogs erfasst Apache-Spark-Arbeitslasten und keine T-SQL-Abfragen im Fabric Data Warehouse."
+    }
+  }
+}

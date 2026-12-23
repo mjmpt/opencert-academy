@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0051",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Fabric Data Warehouse 存储过程在早晨高峰运行时，因 tempdb 空间耗尽而间歇失败，故障发生在联接两个大型事实表期间。DBA 需要检查近期失败执行，并找出哪些查询产生了溢写或扫描了过多远程存储。",
+  "question": "DBA 应先查询哪个视图？",
+  "options": [
+    {
+      "id": "a",
+      "text": "sys.triggers"
+    },
+    {
+      "id": "b",
+      "text": "queryinsights.exec_requests_history"
+    },
+    {
+      "id": "c",
+      "text": "EventStreamNodeStatus"
+    },
+    {
+      "id": "d",
+      "text": "DataflowGen2Logs"
+    }
+  ],
+  "explanation": {
+    "correct": "queryinsights.exec_requests_history 会记录近期 Warehouse T-SQL 请求状态、经过时长和扫描的远程存储 MB 数，因此可用于定位失败或资源消耗过大的语句。",
+    "wrong": {
+      "a": "sys.triggers 列出触发器元数据，不提供 Fabric Warehouse 历史执行指标。",
+      "c": "EventStreamNodeStatus 监视 Real-Time Intelligence Eventstream 节点，不监视 Warehouse T-SQL 请求。",
+      "d": "DataflowGen2Logs 记录 CI/CD 数据流的 Power Query 刷新遥测，不记录 T-SQL 查询。"
+    }
+  }
+}

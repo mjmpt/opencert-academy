@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0018",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um engenheiro de governança prepara uma função de segurança OneLake que permite aos consumidores de relatórios ler uma tabela Lakehouse publicada. O engenheiro tem a função Contributor do workspace e quer verificar as permissões recebidas pelos consumidores.",
+  "question": "Que identidade o engenheiro deve usar para testar o acesso do consumidor?",
+  "options": [
+    {"id": "a", "text": "Um usuário representativo somente leitura com as permissões de item e a função OneLake planejadas."},
+    {"id": "b", "text": "A própria conta Contributor do engenheiro, depois de aplicar a função OneLake do consumidor."},
+    {"id": "c", "text": "A conta de quem certificou o Lakehouse, com as permissões atuais."},
+    {"id": "d", "text": "Uma conta Admin do workspace com acesso amplo, depois de habilitar filtros de relatório do consumidor."}
+  ],
+  "explanation": {
+    "correct": "Uma conta de teste com as permissões somente leitura e a participação real em grupos de um consumidor exercita a política pretendida de acesso a dados OneLake.",
+    "wrong": {
+      "b": "A conta Contributor tem acesso mais amplo ao workspace e, portanto, o resultado não representa um consumidor somente leitura.",
+      "c": "A certificação registra o endosso de um item. As permissões de quem certifica podem ser diferentes das do consumidor.",
+      "d": "Filtros de relatório controlam o que o relatório mostra. Uma conta Admin continua tendo um perfil de acesso diferente do consumidor."
+    }
+  }
+}

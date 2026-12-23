@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0026",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de Finanças carrega incrementalmente uma tabela Orders usando WHERE UpdatedAt > @LastWatermark. Após uma auditoria de conformidade, analistas descobrem que pedidos excluídos fisicamente do banco OLTP de origem continuam no Fabric Warehouse.",
+  "question": "Que alteração detecta de forma confiável exclusões físicas de linhas durante a carga incremental?",
+  "options": [
+    {"id": "a", "text": "Aumentar a precisão da coluna de marca d'água de DATETIME para DATETIME2."},
+    {"id": "b", "text": "Usar Change Data Capture (CDC), Change Tracking ou sinalizadores de exclusão lógica da origem, em vez de depender somente de UpdatedAt."},
+    {"id": "c", "text": "Habilitar dynamic data masking na coluna OrderId."},
+    {"id": "d", "text": "Alterar o destino de carga Warehouse de uma tabela para uma view com ORDER BY."}
+  ],
+  "explanation": {
+    "correct": "Uma consulta por marca d'água baseada em timestamp não pode retornar linhas que já não existem na tabela de origem. CDC, Change Tracking ou sinalizadores de exclusão lógica emitem marcadores de exclusão para que o Warehouse possa removê-las ou expirá-las.",
+    "wrong": {
+      "a": "Aumentar a precisão do timestamp também não detecta uma linha removida fisicamente da tabela de origem.",
+      "c": "Dynamic data masking ofusca valores exibidos e não sincroniza exclusões.",
+      "d": "Views consultam as linhas subjacentes e não capturam exclusões da origem."
+    }
+  }
+}

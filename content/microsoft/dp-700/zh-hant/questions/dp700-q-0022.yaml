@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0022",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "Fabric pipeline需要接收父pipeline在啟動時傳入的常量字元串 batchDate，並且還要動態累積一個失敗表名清單，該清單會在迴圈執行期間更新。",
+  "question": "工程師應如何在pipeline中儲存 batchDate 和失敗表名清單？",
+  "options": [
+    {
+      "id": "a",
+      "text": "兩者都儲存為pipeline參數，因為 Set variable 可以修改參數"
+    },
+    {
+      "id": "b",
+      "text": "將 batchDate 定義為pipeline參數，將失敗表清單定義為執行期間更新的pipeline變數"
+    },
+    {
+      "id": "c",
+      "text": "在每個 Copy 活動中硬編碼 batchDate，並將失敗表名寫入敏感度標籤"
+    },
+    {
+      "id": "d",
+      "text": "兩者都儲存為pipeline變數，並設定父pipeline傳遞變數值"
+    }
+  ],
+  "explanation": {
+    "correct": "pipeline參數保存執行開始時傳入的不可變輸入，例如 batchDate。pipeline變數保存可變的執行階段狀態，可透過 Set variable 或 Append variable 更新。",
+    "wrong": {
+      "a": "pipeline執行期間不能修改參數。",
+      "c": "敏感度標籤用於分類資產，不能跟蹤動態的執行階段失敗清單。",
+      "d": "父pipeline會將值傳入參數，而不是內部pipeline變數。"
+    }
+  }
+}

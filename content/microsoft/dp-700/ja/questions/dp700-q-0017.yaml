@@ -1,0 +1,20 @@
+id: dp700-q-0017
+exam: dp-700
+lang: ja
+scenario: セキュリティ チームは、Fabric Data Warehouse の Salary 列に dynamic data masking (DDM) を構成し、ヘルプデスク担当者には実際の金額ではなく 0 が表示されるようにしました。テスト中、UNMASK のないヘルプデスク担当者が SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000 を実行し、基準額を超える役員を特定できました。
+question: Dynamic data masking でこの情報漏えいを防げなかったのはなぜですか？
+options:
+- id: a
+  text: DDM は文字列列だけをマスクし、数値列はそのまま表示する。
+- id: b
+  text: DDM は画面への偶発的な露出だけを防ぎ、WHERE 条件を使った推測クエリは阻止できない。
+- id: c
+  text: Warehouse で ALTER TABLE を実行してから DDM が有効になるまで 24 時間かかる。
+- id: d
+  text: COUNT(*) 集計を実行すると、ユーザーは自動的に UNMASK を継承する。
+explanation:
+  correct: Dynamic data masking は表示されるクエリ結果を分かりにくくし、偶発的な露出を減らします。しかし SELECT 権限があるユーザーは WHERE 条件で値を絞り込んだり、元の値を推測したりできます。厳密な拒否には CLS または RLS を使います。
+  wrong:
+    a: DDM は default() や random() などの関数で文字列、数値、日付をマスクします。
+    c: DDM ルールは後続クエリにすぐ適用されます。24 時間の伝播待ちはありません。
+    d: 集計を実行しても UNMASK アクセス許可は付与されません。

@@ -1,0 +1,31 @@
+id: dp700-q-0013
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new executive needs to open Power BI reports and browse dashboards across all items in a dedicated Reporting workspace, but must not create, edit, delete, or publish any workspace items."
+question: "Which workspace role grants the least privilege required?"
+options:
+  - { id: a, text: "Admin" }
+  - { id: b, text: "Contributor" }
+  - { id: c, text: "Viewer" }
+  - { id: d, text: "Member" }
+answer: [c]
+explanation:
+  correct: "The Viewer role provides read-only access to workspace items so users can view reports and dashboards without modifying definitions or managing workspace content."
+  wrong:
+    a: "Admin grants full control including workspace deletion, settings changes, and role management."
+    b: "Contributor lets users create, edit, run, and delete notebooks, pipelines, and reports."
+    d: "Member lets users manage content, publish apps, share items, and assign lower workspace roles."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+    title: "Roles in workspaces in Microsoft Fabric (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["viewer", "contributor", "member"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

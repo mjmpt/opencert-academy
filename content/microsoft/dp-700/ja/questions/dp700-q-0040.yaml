@@ -1,0 +1,20 @@
+id: dp700-q-0040
+exam: dp-700
+lang: ja
+scenario: Data engineer は、3 つの Fabric workspace で scheduled pipeline、Dataflow Gen2 refresh、notebook を管理しています。朝に dashboard の値が古いと分かり、3 workspace を横断して失敗中および実行中の run を 1 か所で filter したいと考えています。
+question: 最初に開くべき Microsoft Fabric の画面はどれですか？
+options:
+- id: a
+  text: 1 つの notebook 内の Spark application details UI。
+- id: b
+  text: OneLake catalog の permission tab。
+- id: c
+  text: Fabric Capacity Metrics app の Storage page。
+- id: d
+  text: 左 navigation pane の Monitor hub。
+explanation:
+  correct: Monitor hub は、権限のある workspace を横断して実行中および過去の job run を集約し、item type、status、workspace、time range で filter できます。
+  wrong:
+    a: Spark application details UI で確認できるのは 1 回の Spark run の実行詳細です。複数 workspace の pipeline や Dataflow Gen2 job は表示しません。
+    b: OneLake catalog は discovery と governance を管理する機能で、workspace 横断の job run monitoring は行いません。
+    c: Capacity Metrics app の Storage page は OneLake の storage footprint を追跡します。Job run status や failure は表示しません。

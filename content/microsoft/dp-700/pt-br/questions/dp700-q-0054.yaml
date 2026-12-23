@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0054",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um pipeline de streaming acrescenta microbatches a uma tabela Delta Lakehouse a cada cinco minutos. Depois de vários meses, a tabela contém 35.000 arquivos Parquet minúsculos e a leitura Power BI Direct Lake ficou visivelmente mais lenta.",
+  "question": "Que comando compacta diretamente os pequenos arquivos Parquet em arquivos maiores, mais eficientes para leitura, para acelerar as consultas?",
+  "options": [
+    {"id": "a", "text": "VACUUM table_name RETAIN 0 HOURS"},
+    {"id": "b", "text": "DESCRIBE DETAIL table_name"},
+    {"id": "c", "text": "UPDATE STATISTICS table_name"},
+    {"id": "d", "text": "OPTIMIZE table_name VORDER"}
+  ],
+  "explanation": {
+    "correct": "OPTIMIZE compacta pequenos arquivos Parquet em arquivos maiores; VORDER aplica organização, codificação e compactação Parquet do Fabric, otimizadas para leitura rápida por SQL e Direct Lake.",
+    "wrong": {
+      "a": "VACUUM exclui arquivos obsoletos sem referências para recuperar armazenamento. Não compacta arquivos ativos nem acelera leituras diretamente.",
+      "b": "DESCRIBE DETAIL inspeciona metadados da tabela e quantidade de arquivos, mas não altera arquivos físicos.",
+      "c": "UPDATE STATISTICS atualiza estatísticas do otimizador SQL, mas não compacta arquivos Delta Parquet."
+    }
+  }
+}

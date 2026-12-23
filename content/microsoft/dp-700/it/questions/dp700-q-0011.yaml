@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0011",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Venti pipeline e notebook Fabric distribuiti nei workspace Development, Test e Production condividono lo stesso nome di Lakehouse, endpoint API e numero di tentativi specifici per ambiente. Gestire sostituzioni separate su ogni elemento è diventato soggetto a errori.",
+  "question": "Quale funzionalità ALM di Fabric centralizza questi valori di configurazione condivisi tra le fasi dei workspace?",
+  "options": [
+    {"id": "a", "text": "Un dominio Fabric assegnato solo al workspace Production."},
+    {"id": "b", "text": "Una Variable library con set di valori denominati e un set attivo per ogni workspace."},
+    {"id": "c", "text": "Un report di archiviazione OneLake pianificato prima di ogni distribuzione."},
+    {"id": "d", "text": "Una policy di mascheramento dinamico dei dati applicata a ogni parametro della pipeline."}
+  ],
+  "explanation": {
+    "correct": "Le Variable library archiviano variabili tipizzate e set di valori denominati come elemento del workspace. La selezione del set di valori attivo per ciascun workspace risolve automaticamente i valori dell'ambiente nelle pipeline e nei notebook che fanno riferimento alle variabili durante la promozione.",
+    "wrong": {
+      "a": "I domini organizzano responsabilità e governance, ma non forniscono valori di configurazione da usare durante l'esecuzione.",
+      "c": "I report di archiviazione misurano le dimensioni degli elementi e non risolvono variabili di pipeline o notebook.",
+      "d": "Il mascheramento dinamico dei dati offusca i risultati delle query SQL e non gestisce la configurazione ALM."
+    }
+  }
+}

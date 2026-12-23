@@ -1,0 +1,43 @@
+id: dp700-q-0019
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A marketing analyst without Python or T-SQL skills needs to blend a 10 MB monthly campaign spreadsheet with a SharePoint lookup list, apply visual column cleanup steps, and write the output into a Fabric Lakehouse table.
+question: Which Fabric tool best fits this requirement?
+options:
+- id: a
+  text: An Apache Airflow DAG written in Python.
+- id: b
+  text: A Spark Structured Streaming job definition running continuously.
+- id: c
+  text: A KQL update policy inside an Eventhouse.
+- id: d
+  text: Dataflow Gen2 using the low-code Power Query experience.
+answer:
+- d
+explanation:
+  correct: Dataflow Gen2 provides over 300 low-code Power Query transformations ideal for analysts preparing small-to-medium spreadsheets and lookup tables destined for a Lakehouse or Warehouse.
+  wrong:
+    a: Airflow DAGs require Python authoring and coordinate workflows rather than visual spreadsheet prep.
+    b: Continuous Spark streaming adds unnecessary code and always-on compute for a small monthly spreadsheet.
+    c: KQL update policies transform high-velocity streaming telemetry ingested into Eventhouse tables.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Fabric decision guide: copy activity, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - dataflow
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

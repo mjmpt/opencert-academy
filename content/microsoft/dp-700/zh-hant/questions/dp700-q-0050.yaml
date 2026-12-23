@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0050",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "一名資料工程師互動式執行 PySpark 筆記本。工程師可以讀取 Lakehouse 檔案，但使用 spark.read.synapsesql() 讀取 Fabric Data Warehouse 中的一張表時收到授權錯誤。工程師只獲准讀取這張表。",
+  "question": "最可能的修復方法是什麼？",
+  "options": [
+    {
+      "id": "a",
+      "text": "增加 Spark executor 記憶體以防止容器退出代碼 137"
+    },
+    {
+      "id": "b",
+      "text": "授予使用者 Warehouse 項目的 Read 權限和目標表的 SELECT 權限"
+    },
+    {
+      "id": "c",
+      "text": "在目標 Warehouse 表上執行保留時長為零小時的 VACUUM"
+    },
+    {
+      "id": "d",
+      "text": "在筆記本的 Spark 會話設定中啟用 V-Order"
+    }
+  ],
+  "explanation": {
+    "correct": "Spark 連線器將當前登入的 Microsoft Entra 使用者憑證傳給 Warehouse。使用者需要項目的 Read 權限才能連線，還需要目標表的 SQL SELECT 權限才能讀取。",
+    "wrong": {
+      "a": "退出代碼 137 與記憶體不足有關，不是 HTTP forbidden TDS 授權錯誤。",
+      "c": "VACUUM 會移除過時的 Delta 檔案，不影響 SQL endpoint 授權。",
+      "d": "V-Order 調整 Parquet 檔案佈局以優化讀取，不會授予 TDS 權限。"
+    }
+  }
+}

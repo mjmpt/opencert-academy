@@ -1,0 +1,28 @@
+id: dp700-q-0031
+exam: dp-700
+lang: fr
+scenario: Un commerçant stocke 30 To d’archives d’événements CSV brutes et Parquet dans un compartiment Amazon S3
+  qui doit rester en place pour des raisons de conformité. Les ingénieurs veulent interroger les données depuis
+  un Lakehouse Fabric sans copier les fichiers, puis supprimer le lien en toute sécurité.
+question: Où le raccourci OneLake doit-il être créé, et qu’advient-il des fichiers S3 si le raccourci est supprimé
+  ?
+options:
+- id: a
+  text: Créer le raccourci sous Tables/ ; sa suppression vide définitivement le compartiment S3.
+- id: b
+  text: Créer le raccourci sous Files/ ; sa suppression retire uniquement le pointeur et laisse les fichiers S3
+    intacts.
+- id: c
+  text: Créer le raccourci dans un schéma Warehouse ; sa suppression tronque l’archive distante.
+- id: d
+  text: Créer le raccourci sous Files/ ; sa suppression copie automatiquement les 30 To dans Fabric.
+explanation:
+  correct: Les dossiers CSV bruts et Parquet non-Delta doivent se trouver sous Files/. Tables/ est réservé aux tables
+    Delta valides ou aux dossiers de table pris en charge. La suppression d’un raccourci OneLake retire uniquement
+    le lien symbolique. Les données sources restent intactes.
+  wrong:
+    a: Tables/ attend une structure de table Delta ou Iceberg, et la suppression d’un raccourci n’efface jamais
+      les fichiers S3 sous-jacents.
+    c: Les raccourcis OneLake ne peuvent pas être supprimés pour tronquer des compartiments distants. Les fichiers
+      CSV bruts se placent dans Files/ du Lakehouse.
+    d: La suppression d’un raccourci ne déclenche jamais une copie physique vers Fabric.

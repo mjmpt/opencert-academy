@@ -1,0 +1,43 @@
+id: dp700-q-0045
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduled Power BI semantic model refresh failed four times in a row overnight because an upstream credential expired. The engineer rotated the credential the next morning, but wants to avoid missing future runs.
+question: What must the engineer check and do in semantic model settings after updating the credential?
+options:
+- id: a
+  text: Delete and recreate the semantic model so the old schedule resets.
+- id: b
+  text: Switch the semantic model to DirectQuery so credentials are never checked.
+- id: c
+  text: Verify whether scheduled refresh was automatically disabled and re-enable it explicitly.
+- id: d
+  text: Disable the Monitor hub retention filter for the workspace.
+answer:
+- c
+explanation:
+  correct: Power BI disables scheduled refresh automatically after consecutive failures. After repairing credentials, you must explicitly re-enable the refresh schedule and confirm failure notification contacts.
+  wrong:
+    a: Recreating the semantic model is unnecessary and can break report bindings and permissions.
+    b: DirectQuery still requires valid data source credentials and changes the model's query behavior and performance characteristics.
+    d: Monitor hub filters only control what you see in the UI and do not re-enable disabled schedules.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh
+  title: Configure scheduled refresh (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - scheduled refresh
+  - refresh history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

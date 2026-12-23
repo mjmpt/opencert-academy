@@ -1,0 +1,26 @@
+id: dp700-q-0041
+exam: dp-700
+lang: fr
+scenario: Un pipeline Fabric planifié se termine avec le statut global Succeeded, mais les tables analytiques en
+  aval n’ont pas reçu les lignes du jour. Une activité interne semble avoir suivi un chemin inattendu.
+question: Que faut-il examiner pour vérifier ce qui s’est passé pendant cette exécution ?
+options:
+- id: a
+  text: Les paramètres d’affectation du domaine de l’espace de travail.
+- id: b
+  text: La page Storage de l’application Fabric Capacity Metrics.
+- id: c
+  text: La vue des détails d’exécution du pipeline, qui affiche les statuts des activités et leur ordre d’exécution.
+- id: d
+  text: L’onglet des bibliothèques de l’Environment Spark du pool par défaut de l’espace de travail.
+explanation:
+  correct: Un pipeline peut se terminer avec un statut global Succeeded lorsqu’une branche gère un échec interne.
+    Les détails d’exécution du pipeline exposent le statut et le minutage de chaque activité, ainsi que son Input
+    JSON et son Output JSON.
+  wrong:
+    a: Les paramètres du domaine organisent les espaces de travail selon la propriété métier et n’exposent pas les
+      détails d’exécution d’un pipeline.
+    b: La page Storage mesure l’utilisation de l’espace OneLake, pas les résultats des activités individuelles d’un
+      pipeline.
+    d: Les paramètres d’Environment Spark contrôlent le runtime et les bibliothèques, pas l’historique des branches
+      du pipeline.

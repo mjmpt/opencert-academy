@@ -1,0 +1,20 @@
+id: dp700-q-0055
+exam: dp-700
+lang: ja
+scenario: Data engineering team は、毎日の merge と `OPTIMIZE` 後に残った不要な Delta Parquet file が使う OneLake storage を回収しつつ、Delta time travel による 7 日間の rollback window を保ちたいと考えています。
+question: この目的を安全に達成する command はどれですか？
+options:
+- id: a
+  text: '`DRY RUN` で確認後、`VACUUM gold_orders RETAIN 168 HOURS` を実行する。'
+- id: b
+  text: '`OPTIMIZE gold_orders ZORDER BY (order_id)` を実行する。'
+- id: c
+  text: '`ALTER TABLE gold_orders CLUSTER BY (order_date)` を実行する。'
+- id: d
+  text: '`SET spark.sql.parquet.vorder.default = true` を設定する。'
+explanation:
+  correct: '`VACUUM` は retention threshold より古い未参照 file を完全に削除します。168 時間は 7 日なので、その期間の time travel を保ちながら storage を回収できます。`DRY RUN` で削除対象を事前確認できます。'
+  wrong:
+    b: '`OPTIMIZE` は file を書き直して compact 済み file を追加しますが、古い未参照 file は削除しません。'
+    c: Liquid clustering metadata を変更しても、古い未参照 Parquet file は削除されません。
+    d: V-Order の有効化は今後の Parquet write に影響します。過去 file を cleanup しません。

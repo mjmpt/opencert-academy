@@ -1,0 +1,24 @@
+id: dp700-q-0001
+exam: dp-700
+lang: fr
+scenario: Un administrateur d’espace de travail sélectionne un nouvel Environment par défaut pour les éléments Spark.
+  Un analyste indique qu’un notebook déjà ouvert affiche toujours l’ancien runtime et l’ancien ensemble de bibliothèques.
+question: Que devrait demander l’administrateur à l’analyste de faire d’abord pour vérifier le nouveau paramètre
+  de l’espace de travail ?
+options:
+- id: a
+  text: Créer un deuxième Environment par défaut de l’espace de travail et les laisser tous deux sélectionnés.
+- id: b
+  text: Modifier la source de données du notebook pour forcer le rechargement de l’Environment.
+- id: c
+  text: Déplacer l’espace de travail vers un autre domaine Fabric.
+- id: d
+  text: Démarrer une nouvelle session de notebook qui utilise Workspace default.
+explanation:
+  correct: Une modification du paramètre de l’espace de travail ne met pas à jour une session Spark active. Une
+    nouvelle session utilisant Workspace default est la méthode directe de vérification.
+  wrong:
+    a: Un espace de travail utilise un seul Environment sélectionné par défaut. En créer un deuxième ne vérifie
+      pas la configuration enregistrée.
+    b: Modifier la source de données ne remplace pas la configuration de la session active.
+    c: Le domaine organise la propriété et la gouvernance. Il ne recharge pas les paramètres du runtime Spark.

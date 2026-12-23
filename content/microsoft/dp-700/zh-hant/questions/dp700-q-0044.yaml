@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0044",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "容量管理員在共享的 F64 容量中看到利用率超過 100% 的峰值，需要找出這 30 秒內造成後台 CU 秒數的具體語意模型和筆記本。",
+  "question": "管理員應打開 Microsoft Fabric Capacity Metrics 應用中的哪個視圖？",
+  "options": [
+    {
+      "id": "a",
+      "text": "單個 Lakehouse 項目中的 Refresh history 選項卡"
+    },
+    {
+      "id": "b",
+      "text": "工作區 Git 整合同步狀態窗格"
+    },
+    {
+      "id": "c",
+      "text": "Spark Environment 庫管理選項卡"
+    },
+    {
+      "id": "d",
+      "text": "從 Compute utilization 圖表進入的 Timepoint detail 頁面"
+    }
+  ],
+  "explanation": {
+    "correct": "在 Compute 頁面中深入查看峰值柱狀圖，可打開 Timepoint detail 視圖，列出這 30 秒內的交互和後台操作、工作區名稱、項目及平滑 CU 秒數。",
+    "wrong": {
+      "a": "刷新曆史顯示一個語意模型的狀態和時長，不顯示共享容量中跨工作區的 CU 消耗。",
+      "b": "Git 整合跟蹤原始程式碼管理變更，不跟蹤 CU 消耗。",
+      "c": "Spark Environment 選項卡管理庫和執行階段設定，不管理容量利用率。"
+    }
+  }
+}

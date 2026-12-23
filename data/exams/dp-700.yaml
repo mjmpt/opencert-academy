@@ -1,0 +1,123 @@
+# Microsoft DP-700. Certification and study guide checked on 2026-12-22.
+checked: 2026-12-22
+
+exams:
+  - id: dp-700
+    vendor: Microsoft
+    name: "Microsoft Certified: Fabric Data Engineer Associate"
+    code: DP-700
+    version: "skills measured as of October 19, 2026"
+    target_for_content: true
+    exam_languages: [en, ja, zh-Hans, zh-Hant, de, fr, it, ko, es, pt-BR]
+    language_notes: "Languages as listed on Microsoft's certification page on 2026-12-22. Localized versions generally follow English updates by about eight weeks, but schedules can vary."
+    question_count: not stated
+    question_types: ["interactive components may appear"]
+    duration_minutes: 100
+    passing_score: "700 (scaled)"
+    aliases: [DP700, "Fabric Data Engineer", "Fabric Data Engineer Associate", "Microsoft Fabric Data Engineer"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "The 100-minute timed practice draws 50 questions from the course bank. Microsoft does not publish a fixed question count. The exam uses a scaled score, with 700 required to pass." }
+    price_usd: "to confirm (depends on country or region)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    level: associate
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
+    domains:
+      - id: dp700-1
+        name: Implement and manage an analytics solution
+        weight: "30-35%"
+        objectives:
+          - id: dp700-1.1
+            name: Configure Microsoft Fabric workspace settings
+            skills:
+              - { id: dp700-1.1.1, name: Configure Spark workspace settings }
+              - { id: dp700-1.1.2, name: Configure domain workspace settings }
+              - { id: dp700-1.1.3, name: Configure OneLake workspace settings }
+              - { id: dp700-1.1.4, name: Configure Apache Airflow workspace settings }
+          - id: dp700-1.2
+            name: Implement lifecycle management in Fabric
+            skills:
+              - { id: dp700-1.2.1, name: Configure version control }
+              - { id: dp700-1.2.2, name: Implement database projects }
+              - { id: dp700-1.2.3, name: Create and configure deployment pipelines }
+          - id: dp700-1.3
+            name: Configure security and governance
+            skills:
+              - { id: dp700-1.3.1, name: Implement workspace-level access controls }
+              - { id: dp700-1.3.2, name: Implement item-level access controls }
+              - { id: dp700-1.3.3, name: Implement row-level, column-level, object-level, and folder/file-level access controls }
+              - { id: dp700-1.3.4, name: Implement dynamic data masking }
+              - { id: dp700-1.3.5, name: Apply sensitivity labels to items }
+              - { id: dp700-1.3.6, name: Endorse items }
+              - { id: dp700-1.3.7, name: Implement and use Microsoft Fabric audit logs }
+              - { id: dp700-1.3.8, name: Configure and implement OneLake security }
+          - id: dp700-1.4
+            name: Orchestrate processes
+            skills:
+              - { id: dp700-1.4.1, name: Choose between Dataflow Gen2, a pipeline, and a notebook }
+              - { id: dp700-1.4.2, name: Design and implement schedules and event-based triggers }
+              - { id: dp700-1.4.3, name: Implement orchestration patterns with notebooks and pipelines, including parameters and dynamic expressions }
+      - id: dp700-2
+        name: Ingest and transform data
+        weight: "30-35%"
+        objectives:
+          - id: dp700-2.1
+            name: Design and implement loading patterns
+            skills:
+              - { id: dp700-2.1.1, name: Design and implement full and incremental data loads }
+              - { id: dp700-2.1.2, name: Prepare data for loading into a dimensional model }
+              - { id: dp700-2.1.3, name: Design and implement a loading pattern for streaming data }
+          - id: dp700-2.2
+            name: Ingest and transform batch data
+            skills:
+              - { id: dp700-2.2.1, name: Choose an appropriate data store }
+              - { id: dp700-2.2.2, name: Choose between Dataflows Gen2, notebooks, KQL, and T-SQL for data transformation }
+              - { id: dp700-2.2.3, name: Create and manage OneLake shortcuts }
+              - { id: dp700-2.2.4, name: Implement mirroring }
+              - { id: dp700-2.2.5, name: Ingest data by using pipelines }
+              - { id: dp700-2.2.6, name: Transform data by using PySpark, SQL, and KQL }
+              - { id: dp700-2.2.7, name: Denormalize data }
+              - { id: dp700-2.2.8, name: Group and aggregate data }
+              - { id: dp700-2.2.9, name: Handle duplicate, missing, and late-arriving data }
+          - id: dp700-2.3
+            name: Ingest and transform streaming data
+            skills:
+              - { id: dp700-2.3.1, name: Choose an appropriate streaming engine }
+              - { id: dp700-2.3.2, name: Choose between native tables and OneLake shortcuts in Real-Time Intelligence }
+              - { id: dp700-2.3.3, name: Choose between Query acceleration for OneLake shortcuts and standard OneLake shortcuts in Real-Time Intelligence }
+              - { id: dp700-2.3.4, name: Process data by using Eventstream }
+              - { id: dp700-2.3.5, name: Process data by using Spark structured streaming }
+              - { id: dp700-2.3.6, name: Process data by using KQL }
+              - { id: dp700-2.3.7, name: Create windowing functions }
+      - id: dp700-3
+        name: Monitor and optimize an analytics solution
+        weight: "30-35%"
+        objectives:
+          - id: dp700-3.1
+            name: Monitor Fabric items
+            skills:
+              - { id: dp700-3.1.1, name: Monitor data ingestion }
+              - { id: dp700-3.1.2, name: Monitor data transformation }
+              - { id: dp700-3.1.3, name: Monitor semantic model refresh }
+              - { id: dp700-3.1.4, name: Configure alerts }
+          - id: dp700-3.2
+            name: Identify and resolve errors
+            skills:
+              - { id: dp700-3.2.1, name: Identify and resolve pipeline errors }
+              - { id: dp700-3.2.2, name: Identify and resolve Dataflow Gen2 errors }
+              - { id: dp700-3.2.3, name: Identify and resolve notebook errors }
+              - { id: dp700-3.2.4, name: Identify and resolve Eventhouse errors }
+              - { id: dp700-3.2.5, name: Identify and resolve Eventstream errors }
+              - { id: dp700-3.2.6, name: Identify and resolve T-SQL errors }
+              - { id: dp700-3.2.7, name: Identify and resolve OneLake shortcut errors }
+          - id: dp700-3.3
+            name: Optimize performance
+            skills:
+              - { id: dp700-3.3.1, name: Optimize a Lakehouse table }
+              - { id: dp700-3.3.2, name: Optimize a pipeline }
+              - { id: dp700-3.3.3, name: Optimize a data warehouse }
+              - { id: dp700-3.3.4, name: Optimize Eventstream and Eventhouse }
+              - { id: dp700-3.3.5, name: Optimize Spark performance }
+              - { id: dp700-3.3.6, name: Optimize query performance }

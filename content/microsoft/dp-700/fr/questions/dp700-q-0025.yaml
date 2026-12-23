@@ -1,0 +1,28 @@
+id: dp700-q-0025
+exam: dp-700
+lang: fr
+scenario: Un pipeline incrémentiel Warehouse extrait les lignes avec un watermark ModifiedDate stocké dans une table
+  de contrôle. Mardi dernier, le pipeline a défini LastWatermark sur l’horodatage actuel au début de la tâche, puis
+  a échoué à mi-parcours de l’insertion des lignes dans la table cible.
+question: Comment le pipeline doit-il gérer les mises à jour du watermark pour éviter d’ignorer silencieusement
+  des lignes en cas d’échec ?
+options:
+- id: a
+  text: Faire avancer le watermark dans l’activité Lookup avant de lire les lignes sources.
+- id: b
+  text: Supprimer le filtre de borne supérieure pour que chaque requête lise uniquement ModifiedDate > LastWatermark.
+- id: c
+  text: Réinitialiser LastWatermark à 1900-01-01 après chaque exécution réussie du pipeline.
+- id: d
+  text: Capturer une borne supérieure @NewWatermark avant l’extraction et la persister uniquement après la réussite
+    du chargement cible.
+explanation:
+  correct: Fixer les bornes inférieure et supérieure évite les conditions de concurrence pendant l’extraction. Mettre
+    à jour la table de contrôle seulement après la validation du chargement cible permet de relancer sans risque
+    la même fenêtre après un échec.
+  wrong:
+    a: Faire avancer le watermark avant le chargement entraîne la perte définitive de lignes si l’écriture en aval
+      échoue.
+    b: L’absence de borne supérieure risque de faire manquer les lignes validées pendant l’exécution de l’extraction.
+    c: Réinitialiser le watermark à 1900-01-01 transforme chaque exécution incrémentielle en un rechargement complet
+      coûteux.

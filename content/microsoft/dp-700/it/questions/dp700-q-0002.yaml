@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0002",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "A un workspace Finance è assegnato il dominio Finance. Un utente riesce a individuare un Lakehouse nel catalogo, ma riceve un errore di accesso negato quando prova a leggere i dati.",
+  "question": "Quale azione dovrebbe intraprendere l'amministratore per analizzare il problema di accesso?",
+  "options": [
+    {"id": "a", "text": "Cambiare il dominio aziendale del workspace per concedere l'accesso all'utente."},
+    {"id": "b", "text": "Aggiornare il report di archiviazione OneLake finché l'utente non riesce a leggere il Lakehouse."},
+    {"id": "c", "text": "Esaminare separatamente le autorizzazioni dell'utente sull'elemento e sui dati, indipendentemente dal dominio."},
+    {"id": "d", "text": "Promuovere il Lakehouse affinché la visibilità nel catalogo includa l'autorizzazione di lettura."}
+  ],
+  "explanation": {
+    "correct": "L'assegnazione a un dominio aiuta a organizzare responsabilità e individuazione. Le autorizzazioni sull'elemento e sui dati stabiliscono se l'utente può leggere il Lakehouse.",
+    "wrong": {
+      "a": "Cambiare il dominio non concede di per sé l'autorizzazione per leggere il Lakehouse.",
+      "b": "Il report di archiviazione mostra le dimensioni degli elementi. Aggiornarlo non concede accesso ai dati.",
+      "d": "La promozione comunica lo stato di qualità di un elemento, ma non concede autorizzazioni di accesso."
+    }
+  }
+}

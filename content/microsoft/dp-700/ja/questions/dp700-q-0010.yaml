@@ -1,0 +1,20 @@
+id: dp700-q-0010
+exam: dp-700
+lang: ja
+scenario: リリース管理者は Development、Test、Production の各ワークスペースを接続する 3 ステージの Fabric deployment pipeline を構成しています。Warehouse と Lakehouse の更新を昇格すると、Development のテスト行で Production の顧客行が上書きされるのではないかとチームは心配しています。
+question: リリース管理者が Test から Production へデプロイすると、Production の既存テーブル データはどうなりますか？
+options:
+- id: a
+  text: Production の Lakehouse テーブルをすべて切り詰め、Test のテーブル行で置き換える。
+- id: b
+  text: Deployment がタイムスタンプを照合し、Test の行を Production テーブルへマージする。
+- id: c
+  text: Git に手動の CSV バックアップがアップロードされるまで Deployment は一時停止する。
+- id: d
+  text: 項目メタデータ、コード、スキーマ定義だけが昇格し、既存の Production データは分離されたままになる。
+explanation:
+  correct: Fabric deployment pipeline は基盤の OneLake テーブル データをコピーせず、項目定義、スキーマ、コードをステージ間で昇格します。Production データは下位ステージから分離されたままです。
+  wrong:
+    a: Deployment pipeline は Test の行をコピーするために Production の行を切り詰めません。
+    b: Deployment 時に Test と Production のテーブル間で行単位の自動マージは行われません。
+    c: Git はテーブル データの CSV バックアップではなく項目定義を保存し、pipeline はそのバックアップを要求しません。

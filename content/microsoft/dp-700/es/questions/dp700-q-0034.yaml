@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0034",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Una tabla silver de Lakehouse recibe actualizaciones duplicadas para el mismo order_line_id con distintas marcas de tiempo UpdatedAt; algunos registros de hechos llegan antes de que exista su fila de cliente correspondiente en DimCustomer.",
+  "question": "¿Qué transformación combinada conserva los totales de pedidos correctos sin eliminar ingresos?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Llamar a dropDuplicates(['order_line_id']) sin ordenar y aplicar INNER JOIN a DimCustomer."
+    },
+    {
+      "id": "b",
+      "text": "Eliminar todas las filas sin CustomerId y sumar los encabezados de pedido unidos directamente con las líneas."
+    },
+    {
+      "id": "c",
+      "text": "Deduplicar con ROW_NUMBER() particionado por order_line_id y ordenado por UpdatedAt DESC (conservar rn = 1); luego aplicar LEFT JOIN a DimCustomer y usar la clave -1 como alternativa."
+    },
+    {
+      "id": "d",
+      "text": "Sustituir por 0 las cantidades numéricas ausentes y agregar estrictamente por ingestion_date."
+    }
+  ],
+  "explanation": {
+    "correct": "La deduplicación determinista con ventana garantiza conservar la última versión por clave. LEFT JOIN con COALESCE(CustomerKey, -1) mantiene los importes de hechos cuando las dimensiones llegan tarde.",
+    "wrong": {
+      "a": "dropDuplicates sin ordenar selecciona una versión arbitraria, e INNER JOIN descarta silenciosamente filas de ingresos sin correspondencia de dimensión.",
+      "b": "Eliminar filas de ingresos válidas reduce los totales financieros, y unir importes de encabezado con líneas produce doble recuento por fan-out.",
+      "d": "Sustituir valores numéricos desconocidos por 0 sesga los promedios, y agrupar por ingestion_date asigna mal las fechas de eventos tardíos."
+    }
+  }
+}

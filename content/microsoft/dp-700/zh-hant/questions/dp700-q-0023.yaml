@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0023",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "分析團隊維護 35 個相同的 Fabric pipeline，將 35 個不同 SQL 表複製到 OneLake Parquet 資料夾。新增日誌約定後，必須逐個編輯所有pipeline。",
+  "question": "哪種pipeline設計可以將 35 次複製整合到一個易維護的元資料驅動pipeline中？",
+  "options": [
+    {
+      "id": "a",
+      "text": "使用一個 If Condition 活動，按順序鏈接 35 個硬編碼 Copy 活動"
+    },
+    {
+      "id": "b",
+      "text": "建立 35 條獨立部署規則，將所有表指向同一個 Development Lakehouse"
+    },
+    {
+      "id": "c",
+      "text": "使用 Lookup 活動從控制表讀取表元資料，然後透過包含動態表達式的 ForEach 活動迴圈"
+    },
+    {
+      "id": "d",
+      "text": "將pipeline替換為不引用任何源參數的單個 Dataflow Gen2"
+    }
+  ],
+  "explanation": {
+    "correct": "使用 Lookup 讀取表清單，並使用帶有 @item() 表達式的 ForEach 迴圈，可以用一個可重用的元資料驅動模板取代大量重複pipeline。",
+    "wrong": {
+      "a": "硬編碼 35 個分支仍會重複 Copy 設定，每增加一張表都需要手動編輯。",
+      "b": "部署規則會在階段之間替換環境引用，不會動態迴圈處理源表。",
+      "d": "刪除參數會使引入過程無法復用於不同架構和目標資料夾。"
+    }
+  }
+}

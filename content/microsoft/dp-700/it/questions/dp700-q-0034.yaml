@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0034",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una tabella Lakehouse silver riceve aggiornamenti duplicati per lo stesso order_line_id con timestamp UpdatedAt diversi. Alcuni record dei fatti arrivano prima che esista la riga cliente corrispondente in DimCustomer.",
+  "question": "Quale trasformazione combinata preserva correttamente i totali degli ordini senza perdere ricavi?",
+  "options": [
+    {"id": "a", "text": "Chiamare dropDuplicates(['order_line_id']) senza ordinare e applicare INNER JOIN a DimCustomer."},
+    {"id": "b", "text": "Eliminare tutte le righe senza CustomerId e sommare le intestazioni degli ordini unite direttamente alle righe."},
+    {"id": "c", "text": "Deduplicare con ROW_NUMBER() partizionato per order_line_id e ordinato per UpdatedAt DESC (mantenere rn = 1), quindi applicare LEFT JOIN a DimCustomer con ripiego sulla chiave -1."},
+    {"id": "d", "text": "Sostituire gli importi numerici mancanti con 0 e aggregare solo per ingestion_date."}
+  ],
+  "explanation": {
+    "correct": "La deduplicazione deterministica con finestra garantisce che venga mantenuta la versione più recente per chiave. LEFT JOIN con COALESCE(CustomerKey, -1) conserva gli importi dei fatti in presenza di dimensioni arrivate in ritardo.",
+    "wrong": {
+      "a": "dropDuplicates senza ordinamento seleziona una versione arbitraria e INNER JOIN elimina silenziosamente le righe di ricavo senza corrispondenza nella dimensione.",
+      "b": "Eliminare righe di ricavo valide riduce i totali finanziari e unire gli importi dell'intestazione alle righe causa un conteggio duplicato per moltiplicazione.",
+      "d": "Sostituire valori numerici sconosciuti con 0 altera le medie e raggruppare per ingestion_date attribuisce date errate agli eventi arrivati in ritardo."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0022",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um pipeline Fabric precisa receber uma string batchDate imutável, fornecida por um pipeline pai ao iniciar a execução, e também acumular uma lista de nomes de tabelas com falha que é atualizada dinamicamente durante um loop.",
+  "question": "Como o engenheiro deve armazenar batchDate e a lista de nomes de tabelas com falha no pipeline?",
+  "options": [
+    {"id": "a", "text": "Armazenar ambos como parâmetros do pipeline, porque Set variable pode modificá-los."},
+    {"id": "b", "text": "Definir batchDate como parâmetro do pipeline e a lista de tabelas com falha como variável do pipeline, que pode ser atualizada durante a execução."},
+    {"id": "c", "text": "Codificar batchDate em cada atividade Copy e gravar as tabelas com falha em uma etiqueta de confidencialidade."},
+    {"id": "d", "text": "Armazenar ambos como variáveis do pipeline e configurar o pipeline pai para passar variáveis."}
+  ],
+  "explanation": {
+    "correct": "Parâmetros do pipeline são entradas imutáveis fornecidas no início da execução, como batchDate. Variáveis do pipeline armazenam estado mutável do runtime e são atualizadas com Set variable ou Append variable.",
+    "wrong": {
+      "a": "Parâmetros do pipeline não podem ser alterados durante a execução.",
+      "c": "Etiquetas de confidencialidade classificam ativos e não registram listas dinâmicas de falhas de runtime.",
+      "d": "Pipelines pai passam valores para parâmetros, não para variáveis internas do pipeline."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0041",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "已计划的 Fabric 管道总体状态为 Succeeded，但下游分析表没有收到今天的数据行。某个内部活动似乎走了意外路径。",
+  "question": "应检查什么来确认该次运行内部发生了什么？",
+  "options": [
+    {
+      "id": "a",
+      "text": "工作区域分配设置"
+    },
+    {
+      "id": "b",
+      "text": "Fabric Capacity Metrics 应用中的 Storage 页面"
+    },
+    {
+      "id": "c",
+      "text": "显示活动级状态和执行顺序的管道运行详细信息视图"
+    },
+    {
+      "id": "d",
+      "text": "默认工作区 pool 的 Spark Environment 库选项卡"
+    }
+  ],
+  "explanation": {
+    "correct": "如果某个分支处理了内部失败，管道仍可能以整体 Succeeded 状态结束。管道运行详细信息会显示每项活动的状态、用时、Input JSON 和 Output JSON。",
+    "wrong": {
+      "a": "域设置用于按业务所有权组织工作区，不提供管道运行执行详情。",
+      "b": "Storage 页面衡量 OneLake 空间使用量，不显示单个管道活动结果。",
+      "d": "Spark Environment 设置控制运行时和库，不控制管道分支历史。"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0014
+exam: dp-700
+lang: ja
+scenario: 外部監査担当者は、SQL の行レベル セキュリティが適用される Lakehouse SQL analytics endpoint を介して、整形済みテーブルに対する読み取り専用 T-SQL クエリを実行する必要があります。監査担当者には Spark ノートブックを使って生の Parquet ファイルを直接読む権限を与えません。
+question: Lakehouse に付与する項目レベルの共有アクセス許可はどれですか？
+options:
+- id: a
+  text: ReadData のみを付与し、ReadAll はオフにする。
+- id: b
+  text: Read と ReadData を付与せずに Reshare を付与する。
+- id: c
+  text: ReadAll のみを付与し、ReadData はオフにする。
+- id: d
+  text: ReadAll とワークスペース Contributor メンバーシップを付与する。
+explanation:
+  correct: ReadData は、SQL セキュリティ ポリシーが適用される SQL analytics endpoint を介したデータ クエリを許可します。ReadAll をオフにすれば、SQL だけのルールを迂回できる Spark または OneLake ファイルへの直接読み取りを防げます。
+  wrong:
+    b: Reshare は共有の委任を制御します。SQL endpoint でクエリを実行する権限は付与しません。
+    c: ReadAll は OneLake の生ファイルを Spark に公開しますが、SQL endpoint のルールは適用しません。
+    d: Contributor は編集権限を与え、Viewer 相当のデータ制限を迂回します。さらに ReadAll は生ファイルも公開します。

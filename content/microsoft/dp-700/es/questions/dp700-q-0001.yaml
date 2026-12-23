@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un administrador de un espacio de trabajo selecciona un nuevo Environment predeterminado para los elementos de Spark. Un analista dice que un notebook que ya estaba abierto sigue mostrando el runtime y el conjunto de bibliotecas anteriores.",
+  "question": "¿Qué debería pedir primero el administrador al analista para validar la nueva configuración del espacio de trabajo?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Crear un segundo Environment predeterminado del espacio de trabajo y dejar ambos seleccionados."
+    },
+    {
+      "id": "b",
+      "text": "Cambiar el origen de datos del notebook para forzar la recarga de Environment."
+    },
+    {
+      "id": "c",
+      "text": "Mover el espacio de trabajo a otro dominio de Fabric."
+    },
+    {
+      "id": "d",
+      "text": "Iniciar una nueva sesión de notebook que use Workspace default."
+    }
+  ],
+  "explanation": {
+    "correct": "Un cambio de configuración del espacio de trabajo no actualiza una sesión de Spark activa. Una nueva sesión con Workspace default es la forma directa de validarlo.",
+    "wrong": {
+      "a": "El espacio de trabajo usa un solo Environment predeterminado seleccionado. Crear un segundo no valida la configuración guardada.",
+      "b": "Cambiar el origen de datos no sustituye la configuración de la sesión activa.",
+      "c": "La ubicación en un dominio organiza la propiedad y la gobernanza. No vuelve a cargar la configuración del runtime de Spark."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "工作区管理员为 Spark 项目选择了新的默认 Environment。分析师说，已经打开的笔记本仍显示以前的运行时和库集。",
+  "question": "管理员应先请分析师做什么来验证新的工作区设置？",
+  "options": [
+    {
+      "id": "a",
+      "text": "创建第二个工作区默认 Environment，并让两个都处于选中状态"
+    },
+    {
+      "id": "b",
+      "text": "更改笔记本的数据源，强制 Environment 重新加载"
+    },
+    {
+      "id": "c",
+      "text": "将工作区移到另一个 Fabric 域"
+    },
+    {
+      "id": "d",
+      "text": "启动一个使用 Workspace default 的新笔记本会话"
+    }
+  ],
+  "explanation": {
+    "correct": "工作区设置的变更不会更新正在运行的 Spark 会话。使用 Workspace default 启动新会话是直接的验证方法。",
+    "wrong": {
+      "a": "工作区只能选择一个默认 Environment。再创建一个默认项不能验证已保存的配置。",
+      "b": "更改数据源不会替换当前会话配置。",
+      "c": "域用于组织所有权和治理，不会重新加载 Spark 运行时设置。"
+    }
+  }
+}

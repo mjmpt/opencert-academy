@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0009",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Team verwaltet ein Fabric Data Warehouse in einem Git-verbundenen Workspace. Automatisierte Pull-Request-Prüfungen sollen fehlerhafte SQL-View-Referenzen erkennen und Schemaänderungen vor der Aktualisierung des Test-Warehouse anzeigen.",
+  "question": "Welche Kombination aus Artefakt und Tool entspricht der Source Control für Fabric Warehouse?",
+  "options": [
+    {"id": "a", "text": "CSV-Datenexporte in Azure Repos speichern und vor jedem Merge manuell vergleichen."},
+    {"id": "b", "text": "Alle Tabellen in einer einzigen unstrukturierten README-Datei speichern und mit Power Query prüfen."},
+    {"id": "c", "text": "Das SQL-Datenbankprojekt des Warehouse in ein .dacpac-Artefakt erstellen und mit SqlPackage einen Deployment-Bericht prüfen."},
+    {"id": "d", "text": "Die OneLake-Shortcut-Caching-Richtlinie ausführen, um die Syntax gespeicherter SQL-Prozeduren zu validieren."}
+  ],
+  "explanation": {
+    "correct": "Fabric serialisiert Warehouse-Schemas als deklarative SQL-Datenbankprojekte mit einzelnen .sql-Dateien und einer .sqlproj-Datei. Das Kompilieren zu einem .dacpac und ein SqlPackage-Deployment-Bericht erkennen Referenzfehler und zeigen Schemaänderungen vor der Bereitstellung an.",
+    "wrong": {
+      "a": "CSV-Exporte enthalten Datenzeilen, aber keine deklarativen SQL-Schemadefinitionen oder Referenzprüfungen.",
+      "b": "Power Query kann keine relationalen Warehouse-Schemas kompilieren oder SQL-Referenzen zwischen Objekten prüfen.",
+      "d": "Shortcut-Caching verbessert die Leselatenz externer Dateien und validiert keine T-SQL-Schemas."
+    }
+  }
+}

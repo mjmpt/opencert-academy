@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0014",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un revisore esterno deve eseguire query T-SQL di sola lettura su tabelle selezionate tramite l'endpoint SQL analytics di un Lakehouse, dove si applica la sicurezza SQL a livello di riga. Non deve poter leggere direttamente file Parquet grezzi tramite notebook Spark.",
+  "question": "Quale autorizzazione di condivisione a livello di elemento dovrebbe essere concessa sul Lakehouse?",
+  "options": [
+    {"id": "a", "text": "Solo ReadData, lasciando disattivato ReadAll"},
+    {"id": "b", "text": "Reshare senza Read né ReadData"},
+    {"id": "c", "text": "Solo ReadAll, lasciando disattivato ReadData"},
+    {"id": "d", "text": "ReadAll e appartenenza al workspace con ruolo Contributor"}
+  ],
+  "explanation": {
+    "correct": "ReadData autorizza le query tramite l'endpoint SQL analytics, dove si applicano le policy di sicurezza SQL. Lasciare ReadAll disattivato impedisce la lettura diretta dei file Spark o OneLake, che potrebbe aggirare le regole applicate solo da SQL.",
+    "wrong": {
+      "b": "Reshare controlla la delega della condivisione, non concede l'esecuzione di query tramite l'endpoint SQL.",
+      "c": "ReadAll espone a Spark i file sottostanti in OneLake e non applica le regole dell'endpoint SQL.",
+      "d": "Contributor concede diritti di modifica e supera le restrizioni sui dati del ruolo Viewer; ReadAll espone anche i file grezzi."
+    }
+  }
+}

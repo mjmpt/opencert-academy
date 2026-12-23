@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0012",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "En un tenant comercial de Fabric, un desarrollador es Admin del pipeline y propietario del semantic model que se implementa. Tiene el rol Member en Test y Viewer en Production. Ambos espacios de trabajo ya están asignados.",
+  "question": "¿Por qué falla o no está disponible la implementación a Production?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Las reglas de implementación impiden promover semantic models más allá de la etapa Test."
+    },
+    {
+      "id": "b",
+      "text": "La implementación exige Contributor o un rol superior en ambos espacios de trabajo."
+    },
+    {
+      "id": "c",
+      "text": "Un deployment pipeline solo puede tener dos etapas si se mantiene la integración con Git."
+    },
+    {
+      "id": "d",
+      "text": "Los usuarios Viewer solo pueden implementar en Production durante implementaciones hacia atrás."
+    }
+  ],
+  "explanation": {
+    "correct": "Para implementar entre espacios de trabajo existentes en un tenant comercial, un pipeline Admin también necesita al menos Contributor en ambos espacios. El rol Member en Test cumple ese requisito. El rol Viewer en Production no permite implementar cambios.",
+    "wrong": {
+      "a": "Las reglas de implementación sí permiten redirigir los orígenes de datos de semantic models al promoverlos a Test y Production.",
+      "c": "Los deployment pipelines admiten de 2 a 10 etapas además de la integración con Git.",
+      "d": "Una implementación hacia atrás también requiere roles con permisos de escritura en el espacio de trabajo de destino, nunca Viewer."
+    }
+  }
+}

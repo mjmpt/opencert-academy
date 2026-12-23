@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0035","exam":"dp-700","lang":"de",
+  "scenario":"Ein Operations-Team benötigt KQL-Update-Richtlinien, materialisierte Sichten und schnelle native Eventhouse-Indizes für laufende Sensorereignisse. Zusätzlich gibt es seltene Ad-hoc-Joins mit einer 4-TB-Delta-Tabelle in einem Lakehouse.",
+  "question":"Wie sollten die beiden Datensätze in der KQL-Datenbank dargestellt werden?",
+  "options":[
+    {"id":"a","text":"KQL-Datenbankspeicher deaktivieren und beide Datensätze ausschließlich über Dataflow Gen2 abfragen."},
+    {"id":"b","text":"Live-Sensordaten über eine CSV-Verknüpfung bereitstellen und die 4-TB-Tabelle täglich in Eventhouse duplizieren."},
+    {"id":"c","text":"Beide Datensätze ausschließlich als externe, nicht beschleunigte CSV-Dateien außerhalb von OneLake speichern."},
+    {"id":"d","text":"Live-Sensordaten in eine native KQL-Tabelle aufnehmen und die historische Lakehouse-Delta-Tabelle über eine OneLake-Verknüpfung referenzieren."}
+  ],
+  "explanation":{
+    "correct":"Native KQL-Tabellen unterstützen Streamingaufnahme, Update-Richtlinien, materialisierte Sichten und vollständige Indizierung für Live-Telemetrie. Eine normale OneLake-Verknüpfung vermeidet das Kopieren der selten abgefragten 4-TB-Delta-Daten.",
+    "wrong":{
+      "a":"Dataflow Gen2 ist ein Low-Code-Werkzeug für Batchaufbereitung und keine Eventhouse-Abfrage-Engine in Echtzeit.",
+      "b":"CSV-Verknüpfungen unterstützen weder Streamingaufnahme noch Update-Richtlinien. Eine tägliche Kopie von 4 TB verschwendet Speicherplatz.",
+      "c":"Nicht beschleunigte externe CSV-Dateien bieten weder native KQL-Indizierung noch schnelle Live-Aufnahme."
+    }
+  }
+}

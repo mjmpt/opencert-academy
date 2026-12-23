@@ -1,0 +1,27 @@
+id: dp700-q-0017
+exam: dp-700
+lang: fr
+scenario: Une équipe de sécurité configure le masquage dynamique des données (DDM) sur une colonne Salary d’un Fabric
+  Data Warehouse pour que les agents du support voient 0 au lieu des montants réels. Lors d’un test, un agent sans
+  permission UNMASK exécute SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000 et détermine avec succès quels
+  dirigeants dépassent ce seuil.
+question: Pourquoi le masquage dynamique des données n’a-t-il pas empêché cette divulgation ?
+options:
+- id: a
+  text: DDM ne masque que les colonnes de texte et laisse entièrement accessibles les colonnes numériques.
+- id: b
+  text: DDM ne prévient que l’exposition visuelle accidentelle. Il ne peut pas bloquer les requêtes d’inférence
+    qui utilisent des prédicats WHERE.
+- id: c
+  text: DDM met 24 heures à s’activer après l’exécution d’ALTER TABLE sur un Warehouse.
+- id: d
+  text: Les utilisateurs héritent automatiquement de UNMASK lorsqu’ils exécutent des agrégats COUNT(*).
+explanation:
+  correct: Le masquage dynamique des données obscurcit les résultats affichés afin de réduire les expositions accidentelles.
+    Toutefois, les utilisateurs dotés de l’autorisation SELECT peuvent toujours filtrer les valeurs sous-jacentes
+    ou les déduire à l’aide de clauses WHERE. Utilisez la sécurité au niveau des colonnes ou des lignes lorsque
+    le refus d’accès strict est requis.
+  wrong:
+    a: DDM masque les chaînes, les nombres et les dates avec des fonctions comme default() et random().
+    c: Les règles DDM s’appliquent immédiatement aux requêtes suivantes, sans délai de propagation de 24 heures.
+    d: L’exécution d’agrégats n’accorde pas l’autorisation UNMASK.

@@ -1,0 +1,27 @@
+id: dp700-q-0034
+exam: dp-700
+lang: fr
+scenario: Une table Lakehouse silver reçoit des mises à jour en double pour le même order_line_id avec des horodatages
+  UpdatedAt différents. Certains enregistrements de faits arrivent avant la ligne client correspondante dans DimCustomer.
+question: Quelle transformation combinée préserve l’exactitude des totaux de commande sans perdre de revenus ?
+options:
+- id: a
+  text: Appeler dropDuplicates(['order_line_id']) sans tri et effectuer une jointure INNER JOIN avec DimCustomer.
+- id: b
+  text: Supprimer toutes les lignes dont CustomerId est manquant et additionner les en-têtes de commande joints
+    directement aux lignes de commande.
+- id: c
+  text: Dédupliquer avec ROW_NUMBER() partitionné par order_line_id et trié par UpdatedAt DESC, garder rn = 1, puis
+    effectuer une LEFT JOIN avec DimCustomer en utilisant la clé -1 par défaut.
+- id: d
+  text: Remplacer les montants numériques manquants par 0 et agréger uniquement par ingestion_date.
+explanation:
+  correct: Une déduplication déterministe par fenêtre conserve la dernière version de chaque clé. Une LEFT JOIN
+    avec COALESCE(CustomerKey, -1) garde les montants des faits lorsque la dimension arrive en retard.
+  wrong:
+    a: Sans tri, dropDuplicates sélectionne une version arbitraire. INNER JOIN supprime silencieusement les lignes
+      de revenus dont la dimension ne correspond pas encore.
+    b: La suppression de lignes valides perd des revenus, et joindre les montants d’en-tête aux lignes crée un double
+      comptage par multiplication des lignes.
+    d: Remplacer des valeurs numériques inconnues par 0 fausse les moyennes, et le regroupement par ingestion_date
+      déplace les dates d’événement arrivées en retard.

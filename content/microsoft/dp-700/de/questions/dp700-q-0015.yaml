@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0015","exam":"dp-700","lang":"de",
+  "scenario":"Eine Finance-Analystin gehört zu einer Entra-Sicherheitsgruppe mit der Workspace-Rolle Viewer in einem Workspace. Dieser enthält ein Payroll Warehouse und ein Revenue Warehouse. Die Administratorin möchte, dass die Analystin nur das Revenue Warehouse und keine anderen Inhalte des Workspaces sieht.",
+  "question":"Wie muss die Administratorin die Berechtigungen anpassen, um den Zugriff auf ein einzelnes Element zu beschränken?",
+  "options":[
+    {"id":"a","text":"Die Analystin aus der Workspace-Rollengruppe entfernen und nur das Revenue Warehouse direkt freigeben."},
+    {"id":"b","text":"Die Workspace-Rolle Viewer beibehalten und die Elementfreigabe für das Payroll Warehouse entfernen."},
+    {"id":"c","text":"Die Workspace-Rolle der Analystin von Viewer auf Contributor herabstufen."},
+    {"id":"d","text":"Das Revenue Warehouse im OneLake-Katalog promoten, damit es Vorrang vor dem Payroll Warehouse erhält."}
+  ],
+  "explanation":{
+    "correct":"Workspace-Rollen und Elementberechtigungen ergänzen sich. Um den Zugriff innerhalb eines gemeinsam genutzten Workspaces auf ein einzelnes Element zu begrenzen, muss die allgemeine Workspace-Rolle entfernt und nur das benötigte Element direkt freigegeben werden.",
+    "wrong":{
+      "b":"Das Entfernen einer Elementfreigabe ändert nichts daran, dass die Workspace-Rolle Viewer weiterhin alle Elemente im Workspace abdeckt.",
+      "c":"Contributor ist großzügiger als Viewer und erlaubt Bearbeitung sowie vollständigen Datenzugriff auf alle Elemente.",
+      "d":"Endorsement hebt den Qualitätsstatus bei der Suche hervor und verhindert keinen Zugriff auf andere Workspace-Elemente."
+    }
+  }
+}

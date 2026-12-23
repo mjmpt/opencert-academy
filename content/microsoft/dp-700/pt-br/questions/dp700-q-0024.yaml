@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0024",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um engenheiro de dados quer que um notebook orquestrador execute em paralelo quatro notebooks silver independentes e, somente após os quatro terminarem com sucesso, execute um notebook gold dependente. Também quer substituir o valor padrão batch_date de cada notebook filho.",
+  "question": "Que implementação atende a esse padrão de orquestração?",
+  "options": [
+    {"id": "a", "text": "Marcar uma parameter cell em cada notebook filho e chamar notebookutils.notebook.runMultiple() com um dicionário DAG que define dependências e args."},
+    {"id": "b", "text": "Chamar notebookutils.notebook.run() em sequência e remover as parameter cells dos notebooks filhos."},
+    {"id": "c", "text": "Colocar os cinco notebooks em um operador Manage fields do Eventstream."},
+    {"id": "d", "text": "Usar notebookutils.fs.ls() para iniciar a execução paralela dos caminhos dos notebooks filhos."}
+  ],
+  "explanation": {
+    "correct": "notebookutils.notebook.runMultiple() aceita um dicionário DAG com dependências e args. Ele executa notebooks independentes ao mesmo tempo antes de iniciar as etapas dependentes; parameter cells marcadas permitem substituir valores com clareza.",
+    "wrong": {
+      "b": "Chamadas sequenciais a run() não executam notebooks independentes em paralelo; remover parameter cells também impede substituir seus valores corretamente.",
+      "c": "Eventstream transforma linhas de eventos de streaming e não orquestra DAGs de notebooks PySpark.",
+      "d": "notebookutils.fs.ls() lista arquivos de armazenamento e não executa notebooks."
+    }
+  }
+}

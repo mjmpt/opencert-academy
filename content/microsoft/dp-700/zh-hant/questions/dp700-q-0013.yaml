@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0013",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "新任高管需要打開 Power BI 報表並瀏覽專用 Reporting 工作區中的所有項目儀表板，但不得建立、編輯、刪除或發佈任何工作區項目。",
+  "question": "哪種工作區角色提供所需的最低權限？",
+  "options": [
+    {
+      "id": "a",
+      "text": "Admin"
+    },
+    {
+      "id": "b",
+      "text": "Contributor"
+    },
+    {
+      "id": "c",
+      "text": "Viewer"
+    },
+    {
+      "id": "d",
+      "text": "Member"
+    }
+  ],
+  "explanation": {
+    "correct": "Viewer 角色提供工作區項目的只讀存取權限，使用者可以查看報表和儀表板，但不能修改定義或管理工作區內容。",
+    "wrong": {
+      "a": "Admin 擁有完整控制權，包括刪除工作區、更改設定和管理角色。",
+      "b": "Contributor 可以建立、編輯、執行和刪除筆記本、pipeline和報表。",
+      "d": "Member 可以管理內容、發佈應用、共享項目並分配較低級別的工作區角色。"
+    }
+  }
+}

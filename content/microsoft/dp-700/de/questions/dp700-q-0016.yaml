@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0016","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer setzt in einem Fabric Data Warehouse Column-Level Security mit DENY SELECT auf dbo.Employee(TaxId) für die Rolle SG-Analysts ein. Eine Analystin meldet, dass SELECT * FROM dbo.Employee jetzt mit einem Berechtigungsfehler scheitert, obwohl sie alle anderen Spalten lesen darf.",
+  "question":"Wie sollte die Analystin die Tabelle abfragen, damit der Fehler ausbleibt und TaxId geschützt bleibt?",
+  "options":[
+    {"id":"a","text":"SELECT * durch eine explizite Liste der Spalten ersetzen, für die die Analystin Leserechte hat."},
+    {"id":"b","text":"Die Analystin zur Workspace-Rolle Admin hinzufügen, damit SELECT * DENY-Anweisungen ignoriert."},
+    {"id":"c","text":"Die Spalteneinschränkung durch dynamische Datenmaskierung mit default() ersetzen."},
+    {"id":"d","text":"SG-Analysts UNMASK für dbo.Employee gewähren, damit TaxId als null angezeigt wird."}
+  ],
+  "explanation":{
+    "correct":"Bei Column-Level Security führt der Zugriff auf eine verweigerte Spalte zu einem Berechtigungsfehler. Das gilt auch für SELECT *, weil dabei alle Spalten angefordert werden. Berechtigte Benutzer müssen nur freigegebene Spalten im SELECT-Teil angeben.",
+    "wrong":{
+      "b":"Admin zu gewähren, würde TaxId offenlegen und die Sicherheitsrichtlinie mit den geringsten Berechtigungen verletzen.",
+      "c":"Dynamische Datenmaskierung gibt Abfragen verschleierte Werte zurück, statt den Spaltenzugriff strikt zu verweigern.",
+      "d":"UNMASK zeigt unmaskierte Klartextwerte an. Es hebt eine DENY-SELECT-Regel aus CLS nicht auf."
+    }
+  }
+}

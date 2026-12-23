@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0024",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero de datos quiere que un notebook orquestador ejecute en paralelo cuatro notebooks silver independientes y, solo cuando los cuatro terminen correctamente, ejecute un notebook gold dependiente. También quiere sustituir el valor predeterminado batch_date de cada notebook secundario.",
+  "question": "¿Qué implementación consigue este patrón de orquestación?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Marcar una celda de parámetros en cada notebook secundario e invocar notebookutils.notebook.runMultiple() con un diccionario DAG que defina dependencias y args."
+    },
+    {
+      "id": "b",
+      "text": "Llamar secuencialmente a notebookutils.notebook.run() y quitar las celdas de parámetros de los notebooks secundarios."
+    },
+    {
+      "id": "c",
+      "text": "Colocar los cinco notebooks dentro de un operador Manage fields de Eventstream."
+    },
+    {
+      "id": "d",
+      "text": "Usar notebookutils.fs.ls() para iniciar la ejecución paralela de las rutas de los notebooks secundarios."
+    }
+  ],
+  "explanation": {
+    "correct": "notebookutils.notebook.runMultiple() acepta un diccionario DAG con dependencias y args. Ejecuta simultáneamente notebooks independientes antes de iniciar los pasos dependientes; las celdas de parámetros marcadas permiten sobrescribir valores de forma clara.",
+    "wrong": {
+      "b": "Las llamadas secuenciales a run() no ejecutan en paralelo notebooks independientes; además, quitar las celdas de parámetros impide sobrescribir sus valores correctamente.",
+      "c": "Eventstream transforma filas de eventos de streaming y no puede orquestar DAG de notebooks PySpark.",
+      "d": "notebookutils.fs.ls() enumera archivos en el almacenamiento y no ejecuta notebooks."
+    }
+  }
+}

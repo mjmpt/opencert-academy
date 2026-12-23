@@ -1,0 +1,26 @@
+id: dp700-q-0048
+exam: dp-700
+lang: fr
+scenario: Un Dataflow Gen2 actualisait rapidement cinq requêtes ADLS Gen2 dans le cloud. Après qu’un analyste a
+  ajouté une petite requête de recherche sur un SQL Server local via une passerelle de données, l’actualisation
+  complète échoue à chaque redémarrage de la passerelle locale.
+question: Pourquoi les requêtes cloud dépendent-elles maintenant de la passerelle de données locale ?
+options:
+- id: a
+  text: L’ajout de n’importe quelle requête SQL Server désactive automatiquement Fast Copy dans tous les espaces
+    du tenant.
+- id: b
+  text: Les requêtes cloud ne peuvent pas s’exécuter dans Dataflow Gen2 sans l’installation d’une passerelle locale.
+- id: c
+  text: Dataflow Gen2 stocke toutes les tables de destination OneLake sur le disque du serveur de passerelle.
+- id: d
+  text: Dès qu’une requête d’un Dataflow Gen2 utilise une passerelle, toutes les requêtes de ce flux passent par
+    cette passerelle.
+explanation:
+  correct: Dataflow Gen2 fait passer toutes les requêtes d’un flux par la passerelle dès qu’au moins une requête
+    en a besoin. Isoler l’extraction locale dans un autre flux de données protège les actualisations cloud des pannes
+    de la passerelle.
+  wrong:
+    a: L’ajout d’une requête SQL de recherche ne désactive pas Fast Copy dans tout le tenant.
+    b: Les éléments Dataflow Gen2 purement cloud s’exécutent sur le calcul cloud sans passerelle locale.
+    c: Les tables de destination OneLake restent dans le stockage cloud, pas sur l’hôte de passerelle local.

@@ -1,0 +1,43 @@
+id: dp700-q-0004
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data engineering team creates a new Fabric workspace and wants to run interactive PySpark notebooks immediately without configuring node sizes first. Another team requests a custom Spark pool with deliberate autoscale limits for a predictable nightly pipeline.
+question: Which statement accurately describes Spark pools in Fabric workspace settings?
+options:
+- id: a
+  text: Custom pools are mandatory before any notebook can execute code.
+- id: b
+  text: Custom pools replace the workspace default Environment and its installed libraries.
+- id: c
+  text: Starter pools require manual node sizing and cannot run PySpark sessions.
+- id: d
+  text: New workspaces include a starter pool, and admins can add custom pools when sizing requires it.
+answer:
+- d
+explanation:
+  correct: New Fabric workspaces receive a starter pool for immediate Spark work, while administrators can create custom pools when measured workloads need specific node sizing or autoscale settings.
+  wrong:
+    a: A workspace does not need a custom pool first because the starter pool runs notebooks out of the box.
+    b: Compute pools supply nodes and scaling. An Environment governs runtime versions, Spark configuration, and libraries.
+    c: The starter pool is preconfigured specifically so engineers can start PySpark work without manual sizing.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings
+  title: Data Engineering workspace administration settings in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - starter pool
+  - workspace admin
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

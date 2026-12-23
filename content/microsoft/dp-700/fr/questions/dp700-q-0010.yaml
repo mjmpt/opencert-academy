@@ -1,0 +1,28 @@
+id: dp700-q-0010
+exam: dp-700
+lang: fr
+scenario: Un responsable des mises en production configure un pipeline de déploiement Fabric à trois étapes reliant
+  les espaces de travail Développement, Test et Production. L’équipe craint que la promotion d’une mise à jour de
+  Warehouse et de Lakehouse remplace les lignes clients de Production par les lignes de test de Développement.
+question: Que deviennent les données de table existantes en Production lorsque le responsable déploie de Test vers
+  Production ?
+options:
+- id: a
+  text: Toutes les tables Lakehouse de Production sont tronquées et remplacées par les lignes des tables Test.
+- id: b
+  text: Le déploiement fusionne les lignes Test dans les tables Production en faisant correspondre les horodatages.
+- id: c
+  text: Le déploiement est suspendu jusqu’au chargement manuel d’une sauvegarde CSV dans Git.
+- id: d
+  text: Seules les métadonnées des éléments, le code et les définitions de schéma sont promus. Les données Production
+    existantes restent séparées.
+explanation:
+  correct: Les pipelines de déploiement Fabric font progresser les définitions d’éléments, les schémas et le code
+    entre les étapes sans copier les données des tables sous-jacentes dans OneLake. Les données Production restent
+    isolées de celles des étapes inférieures.
+  wrong:
+    a: Les pipelines de déploiement ne tronquent jamais les lignes Production pour y copier des enregistrements
+      Test.
+    b: Aucune fusion automatique des lignes n’a lieu entre les tables Test et Production lors du déploiement.
+    c: Git stocke des définitions d’éléments plutôt que des sauvegardes CSV des données de table, et les pipelines
+      n’en exigent pas.

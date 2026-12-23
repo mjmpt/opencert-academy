@@ -1,0 +1,20 @@
+id: dp700-q-0057
+exam: dp-700
+lang: ja
+scenario: PySpark notebook が 5 億 row の sales DataFrame を 10 MB の store dimension table と join し、`order_date` から month を取り出す row-by-row Python UDF を適用しています。Spark UI には大量の shuffle traffic と遅い executor stage が表示されます。
+question: Spark performance を最も改善する変更の組み合わせはどれですか？
+options:
+- id: a
+  text: 両方の DataFrame に `.collect()` を呼び、Python dictionary 内で join する。
+- id: b
+  text: Join 前に sales DataFrame に `.repartition(1)` を呼ぶ。
+- id: c
+  text: 小さな store dimension table を broadcast し、Python UDF を native `pyspark.sql.functions` に置き換える。
+- id: d
+  text: Adaptive Query Execution を無効にし、Python worker logging を DEBUG に上げる。
+explanation:
+  correct: 10 MB の dimension を broadcast すると 5 億 row の fact table の shuffle を避けられます。Native Spark SQL function は Python row-by-row serialization overhead なしで JVM 内を実行します。
+  wrong:
+    a: 5 億 row を driver に collect すると、driver はすぐに out-of-memory crash を起こします。
+    b: 巨大 DataFrame を 1 partition にすると、すべての処理が 1 task に集まり cluster parallelism が失われます。
+    d: AQE を無効にすると runtime join と skew 最適化が失われ、DEBUG logging も実行を遅くします。

@@ -1,0 +1,20 @@
+id: dp700-q-0058
+exam: dp-700
+lang: ko
+scenario: 야간 Fabric Data Factory pipeline이 Sequential이 설정된 ForEach 루프 안에서 독립된 운영 테이블 80개를 Fabric Data Warehouse에 복사합니다. 원본이 보통 수준의 동시성을 지원하는데도 실행에 거의 4시간이 걸립니다.
+question: 먼저 적용해야 하는 pipeline 및 적재 조정은 무엇입니까?
+options:
+- id: a
+  text: 각 Copy 활동을 저장 프로시저 안의 단일 T-SQL INSERT VALUES 반복으로 바꿉니다.
+- id: b
+  text: ForEach 루프의 Sequential을 끄고 batchCount를 제한해 설정하며 전체 새로 고침을 증분 watermark로 바꿉니다.
+- id: c
+  text: 모든 테이블을 분할되지 않은 CSV 파일 하나로 한 스레드에서 복사합니다.
+- id: d
+  text: 각 순차 Copy 활동의 재시도 횟수를 1회에서 10회로 늘립니다.
+explanation:
+  correct: 제한된 ForEach batch로 독립 테이블 적재를 병렬화하면 전체 처리 시간이 줄어듭니다. 전체 다시 적재 대신 증분 watermark를 사용하면 읽기, 네트워크 전송, CU 사용량도 줄어듭니다.
+  wrong:
+    a: 행별 INSERT VALUES 반복은 대량 Copy 활동이나 COPY INTO보다 훨씬 느립니다.
+    c: 단일 스레드로 분할되지 않은 CSV를 준비하면 병목이 생기고 병렬성이 사라집니다.
+    d: 재시도 횟수를 늘려도 정상적인 순차 실행은 빨라지지 않습니다.

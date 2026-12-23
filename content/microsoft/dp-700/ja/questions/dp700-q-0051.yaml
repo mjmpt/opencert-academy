@@ -1,0 +1,20 @@
+id: dp700-q-0051
+exam: dp-700
+lang: ja
+scenario: Fabric Data Warehouse stored procedure が、朝の peak run 中に 2 つの大きな fact table を join する際、断続的に `tempdb` space 枯渇で失敗します。DBA は最近失敗した実行を調べ、どの query が spill したか、remote storage を過剰に scan したかを確認する必要があります。
+question: DBA が最初に query する view はどれですか？
+options:
+- id: a
+  text: '`sys.triggers`'
+- id: b
+  text: '`queryinsights.exec_requests_history`'
+- id: c
+  text: '`EventStreamNodeStatus`'
+- id: d
+  text: '`DataflowGen2Logs`'
+explanation:
+  correct: '`queryinsights.exec_requests_history` は最近の Warehouse T-SQL request の status、経過時間、scan した remote storage MB を記録します。失敗した、または resource を多く消費する statement の特定に使えます。'
+  wrong:
+    a: '`sys.triggers` は trigger metadata を列挙します。Fabric Warehouse の過去の実行 metric は記録しません。'
+    c: '`EventStreamNodeStatus` は Real-Time Intelligence Eventstream node を監視し、Warehouse T-SQL request は扱いません。'
+    d: '`DataflowGen2Logs` は CI/CD dataflow の Power Query refresh telemetry を記録し、T-SQL query は扱いません。'

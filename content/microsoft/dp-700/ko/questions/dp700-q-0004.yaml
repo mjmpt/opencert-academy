@@ -1,0 +1,20 @@
+id: dp700-q-0004
+exam: dp-700
+lang: ko
+scenario: 데이터 엔지니어링 팀이 새 Fabric 작업 영역을 만들고 노드 크기를 먼저 구성하지 않아도 대화형 PySpark 노트북을 즉시 실행하려고 합니다. 다른 팀은 예측 가능한 야간 파이프라인을 위해 자동 크기 조정 한도를 명확히 설정한 사용자 지정 Spark pool을 요청합니다.
+question: Fabric 작업 영역 설정의 Spark pool을 정확히 설명하는 문장은 무엇입니까?
+options:
+- id: a
+  text: 노트북에서 코드를 실행하려면 먼저 사용자 지정 pool을 반드시 만들어야 합니다.
+- id: b
+  text: 사용자 지정 pool은 작업 영역 기본 Environment와 설치된 라이브러리를 대체합니다.
+- id: c
+  text: starter pool은 노드 크기를 수동으로 지정해야 하며 PySpark 세션을 실행할 수 없습니다.
+- id: d
+  text: 새 작업 영역에는 starter pool이 포함되며, 관리자는 특정 크기 구성이 필요할 때 사용자 지정 pool을 추가할 수 있습니다.
+explanation:
+  correct: 새 Fabric 작업 영역에는 Spark 작업을 바로 시작할 수 있는 starter pool이 제공됩니다. 측정된 워크로드에 특정 노드 크기나 자동 크기 조정 설정이 필요하면 관리자가 사용자 지정 pool을 만들 수 있습니다.
+  wrong:
+    a: starter pool에서 노트북을 바로 실행할 수 있으므로 사용자 지정 pool이 먼저 필요하지 않습니다.
+    b: 컴퓨팅 pool은 노드와 크기 조정을 제공합니다. Environment는 런타임 버전, Spark 구성, 라이브러리를 관리합니다.
+    c: starter pool은 엔지니어가 노드 크기를 수동으로 지정하지 않고 PySpark 작업을 시작하도록 미리 구성되어 있습니다.

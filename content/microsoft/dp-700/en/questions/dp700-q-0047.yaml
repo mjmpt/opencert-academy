@@ -1,0 +1,43 @@
+id: dp700-q-0047
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pipeline Copy activity fails repeatedly with failureType UserError indicating a missing target column after an upstream source schema change. The pipeline policy currently retries the activity 10 times with a 30-second interval.
+question: How should the engineer handle this error and adjust the pipeline design?
+options:
+- id: a
+  text: Move the pipeline workspace into a new Fabric domain.
+- id: b
+  text: Increase retry count to 25 and shorten retry interval to 5 seconds.
+- id: c
+  text: Enable Skip incompatible rows without logging so the pipeline always succeeds.
+- id: d
+  text: Fix the schema mapping and reserve automatic retries for transient SystemError or throttling failures.
+answer:
+- d
+explanation:
+  correct: A UserError caused by a missing column is deterministic and will fail on every retry. Fix the mapping and apply bounded retries only to transient errors.
+  wrong:
+    a: Domains organize ownership and governance; they do not fix schema mapping errors.
+    b: More retries on a deterministic schema mismatch waste CU seconds and delay alerting without resolving the error.
+    c: Skipping incompatible rows silently hides data loss and does not fix a missing column mapping error.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs
+  title: Choose How to Monitor Pipeline Runs (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - pipeline
+  - monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

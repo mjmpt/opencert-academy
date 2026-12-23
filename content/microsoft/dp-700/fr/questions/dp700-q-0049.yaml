@@ -1,0 +1,25 @@
+id: dp700-q-0049
+exam: dp-700
+lang: fr
+scenario: L’actualisation d’un Dataflow Gen2 échoue avec une erreur d’évaluation Mashup opaque pendant une exécution
+  nocturne. Un ingénieur doit obtenir la trace diagnostique complète du moteur Power Query pour déterminer quelle
+  étape de requête a échoué avant l’expiration des journaux.
+question: Où l’ingénieur doit-il récupérer les journaux de diagnostic détaillés ?
+options:
+- id: a
+  text: L’onglet stdout du pilote dans Spark History Server.
+- id: b
+  text: Le volet Recent runs de Dataflow Gen2, avec Download detailed logs sur l’exécution en échec.
+- id: c
+  text: La page Storage de l’application Fabric Capacity Metrics.
+- id: d
+  text: La vue système Warehouse queryinsights.long_running_queries.
+explanation:
+  correct: Dans Recent runs de Dataflow Gen2, vous pouvez télécharger une archive ZIP des journaux détaillés du
+    moteur Power Query Mashup pour une actualisation en échec, pendant la période de rétention.
+  wrong:
+    a: Dataflow Gen2 s’exécute sur le calcul Power Query Mashup, pas dans des notebooks Apache Spark.
+    c: La page Storage de Capacity Metrics affiche l’utilisation de l’espace OneLake, pas les traces d’évaluation
+      Power Query.
+    d: Query Insights Warehouse suit les instructions T-SQL exécutées sur un Warehouse ou un point de terminaison
+      SQL, pas les étapes M de Dataflow Gen2.

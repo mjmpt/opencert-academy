@@ -1,0 +1,43 @@
+id: dp700-q-0040
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data engineer manages scheduled pipelines, Dataflow Gen2 refreshes, and notebooks across three Fabric workspaces. After a morning dashboard looks stale, the engineer wants a single place to filter failed and in-progress runs across all three workspaces.
+question: Which Microsoft Fabric surface should the engineer open first?
+options:
+- id: a
+  text: The Spark application details UI inside a single notebook.
+- id: b
+  text: The OneLake catalog permissions tab.
+- id: c
+  text: The Storage page of the Fabric Capacity Metrics app.
+- id: d
+  text: The Monitor hub in the left navigation pane.
+answer:
+- d
+explanation:
+  correct: The Monitor hub aggregates active and historical job runs across authorized workspaces and supports filtering by item type, status, workspace, and time range.
+  wrong:
+    a: The Spark application details UI shows execution internals for one Spark run, not pipelines or Dataflow Gen2 jobs across multiple workspaces.
+    b: The OneLake catalog manages discovery and governance, not cross-workspace job run monitoring.
+    c: The Capacity Metrics app Storage page tracks OneLake storage footprint rather than job run status and failures.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub
+  title: What Is Monitor Hub in Microsoft Fabric? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - monitor hub
+  - activities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

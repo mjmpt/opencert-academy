@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0041",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um pipeline Fabric agendado termina com status geral Succeeded, mas as tabelas analíticas subsequentes não recebem as linhas do dia. Parece que uma atividade interna seguiu um caminho inesperado.",
+  "question": "O que deve ser inspecionado para verificar o que ocorreu nessa execução?",
+  "options": [
+    {"id": "a", "text": "As configurações de associação do workspace ao domínio."},
+    {"id": "b", "text": "A página Storage do aplicativo Fabric Capacity Metrics."},
+    {"id": "c", "text": "A visualização de detalhes da execução do pipeline, com os status de cada atividade e a ordem de execução."},
+    {"id": "d", "text": "A guia de bibliotecas Spark Environment do pool padrão do workspace."}
+  ],
+  "explanation": {
+    "correct": "Um pipeline pode terminar com status geral Succeeded se uma ramificação tratar uma falha interna. Os detalhes de execução mostram o status e a duração de cada atividade, além do Input JSON e Output JSON.",
+    "wrong": {
+      "a": "Configurações de domínio organizam workspaces por propriedade de negócios, mas não mostram detalhes de execução do pipeline.",
+      "b": "A página Storage mede o uso do OneLake, não resultados de atividades do pipeline.",
+      "d": "Configurações Spark Environment controlam runtime e bibliotecas, não o histórico de ramificações do pipeline."
+    }
+  }
+}

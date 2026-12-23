@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0021",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um fornecedor externo deposita 400 pequenos arquivos CSV em 20 segundos toda tarde. Quando um evento de armazenamento Fabric inicia um pipeline com notebook PySpark para cada arquivo, dezenas de execuções ficam na fila ou falham porque os limites de concorrência das sessões Spark são atingidos.",
+  "question": "Que ajuste de orquestração lida melhor com esse padrão de chegada em rajada?",
+  "options": [
+    {"id": "a", "text": "Aterrar os arquivos primeiro e executar um único notebook agendado ou em microbatches para processar juntos todos os arquivos pendentes."},
+    {"id": "b", "text": "Mudar o notebook de Python para Scala sem alterar a granularidade do gatilho."},
+    {"id": "c", "text": "Configurar 10 novas tentativas com intervalo de 5 segundos na atividade de notebook para cada arquivo."},
+    {"id": "d", "text": "Mover o workspace para outro domínio Fabric para dobrar a concorrência Spark."}
+  ],
+  "explanation": {
+    "correct": "Agrupar arquivos pequenos antes de iniciar Spark evita centenas de sessões simultâneas, protege os limites de capacidade e reduz a sobrecarga de arquivos pequenos.",
+    "wrong": {
+      "b": "Trocar a linguagem não impede que sejam solicitadas 400 sessões Spark simultâneas.",
+      "c": "Novas tentativas agressivas aumentam a contenção de sessões durante a rajada, em vez de reduzir as inicializações concorrentes.",
+      "d": "Domínios Fabric organizam governança e propriedade; eles não aumentam os limites de concorrência Spark."
+    }
+  }
+}

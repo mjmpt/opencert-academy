@@ -1,0 +1,31 @@
+id: dp700-q-0048
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Dataflow Gen2 previously refreshed five cloud ADLS Gen2 queries rapidly. After an analyst added one small lookup query from an on-premises SQL Server via a data gateway, the entire refresh fails whenever the local gateway restarts."
+question: "Why do the cloud queries now depend on the on-premises data gateway?"
+options:
+  - { id: a, text: "Adding any SQL Server query automatically disables Fast Copy on all workspaces in the tenant." }
+  - { id: b, text: "Cloud queries cannot run in Dataflow Gen2 unless an on-premises gateway is installed." }
+  - { id: c, text: "Dataflow Gen2 stores all OneLake destination tables on the gateway server disk." }
+  - { id: d, text: "When even one query in a Dataflow Gen2 uses a gateway, all queries in that dataflow route through that gateway." }
+answer: [d]
+explanation:
+  correct: "Dataflow Gen2 routes every query inside a dataflow through the gateway once at least one query requires it. Splitting on-premises extraction into a separate dataflow isolates cloud refreshes from gateway outages."
+  wrong:
+    a: "Adding a SQL lookup does not disable Fast Copy across the entire tenant."
+    b: "Pure cloud Dataflow Gen2 items run on cloud compute without needing an on-premises gateway."
+    c: "OneLake destination tables remain in cloud storage, not on the local gateway host."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700
+    title: "Study Guide for Exam DP-700 (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["identify and resolve dataflow gen2 errors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

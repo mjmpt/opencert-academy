@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "工作區管理員為 Spark 項目選擇了新的預設 Environment。分析師說，已經打開的筆記本仍顯示以前的執行階段和庫集。",
+  "question": "管理員應先請分析師做什麼來驗證新的工作區設定？",
+  "options": [
+    {
+      "id": "a",
+      "text": "建立第二個工作區預設 Environment，並讓兩個都處於選中狀態"
+    },
+    {
+      "id": "b",
+      "text": "更改筆記本的資料源，強制 Environment 重新載入"
+    },
+    {
+      "id": "c",
+      "text": "將工作區移到另一個 Fabric 域"
+    },
+    {
+      "id": "d",
+      "text": "啟動一個使用 Workspace default 的新筆記本會話"
+    }
+  ],
+  "explanation": {
+    "correct": "工作區設定的變更不會更新正在執行的 Spark 會話。使用 Workspace default 啟動新會話是直接的驗證方法。",
+    "wrong": {
+      "a": "工作區只能選擇一個預設 Environment。再建立一個預設項不能驗證已保存的設定。",
+      "b": "更改資料源不會替換當前會話設定。",
+      "c": "域用於組織所有權和治理，不會重新載入 Spark 執行階段設定。"
+    }
+  }
+}

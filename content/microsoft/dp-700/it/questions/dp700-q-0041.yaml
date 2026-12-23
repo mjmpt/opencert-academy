@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0041",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una pipeline Fabric pianificata termina con stato generale Succeeded, ma le tabelle di analytics downstream non hanno ricevuto le righe odierne. Un'attività interna sembra aver seguito un percorso imprevisto.",
+  "question": "Che cosa dovrebbe controllare per verificare quanto è accaduto durante l'esecuzione?",
+  "options": [
+    {"id": "a", "text": "Le impostazioni di assegnazione del workspace a un dominio."},
+    {"id": "b", "text": "La pagina Storage dell'app Fabric Capacity Metrics."},
+    {"id": "c", "text": "La visualizzazione dei dettagli dell'esecuzione della pipeline, con stati delle attività e ordine di esecuzione."},
+    {"id": "d", "text": "La scheda delle librerie dell'Environment Spark per il pool predefinito del workspace."}
+  ],
+  "explanation": {
+    "correct": "Una pipeline può terminare con stato generale Succeeded anche quando un ramo gestisce un errore interno. I dettagli dell'esecuzione mostrano lo stato di ogni attività, la durata, Input JSON e Output JSON.",
+    "wrong": {
+      "a": "Le impostazioni del dominio organizzano i workspace secondo responsabilità aziendali e non mostrano i dettagli di esecuzione della pipeline.",
+      "b": "La pagina Storage misura l'utilizzo di OneLake, non l'esito delle singole attività della pipeline.",
+      "d": "Le impostazioni di Environment Spark controllano runtime e librerie, non la cronologia dei rami della pipeline."
+    }
+  }
+}

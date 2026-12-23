@@ -1,0 +1,27 @@
+id: dp700-q-0056
+exam: dp-700
+lang: fr
+scenario: Une table d’atterrissage bronze reçoit des ajouts Spark continus et volumineux. Un notebook ETL silver
+  ne la lit qu’une fois par jour. Les tables de service gold en aval alimentent des dizaines de rapports Power BI
+  Direct Lake.
+question: Comment l’équipe doit-elle configurer V-Order entre ces deux couches ?
+options:
+- id: a
+  text: Désactiver V-Order sur les tables bronze à forte activité d’écriture et l’activer sur les tables gold de
+    service très lues.
+- id: b
+  text: Activer V-Order uniquement sur les tables bronze et la désactiver sur les tables gold.
+- id: c
+  text: Remplacer V-Order par VACUUM sur chaque micro-lot d’ajout bronze.
+- id: d
+  text: Activer globalement V-Order uniquement lors de l’exécution de requêtes SELECT en T-SQL.
+explanation:
+  correct: V-Order ajoute un surcoût CPU à l’écriture, d’environ 15 %, en contrepartie de lectures plus rapides
+    avec Spark, SQL et Direct Lake. La désactiver sur les tables bronze à forte activité d’écriture et l’activer
+    sur les tables gold optimise à la fois l’ingestion et les lectures BI.
+  wrong:
+    b: Activer V-Order uniquement sur bronze impose un coût d’écriture là où le gain en lecture est faible et prive
+      les rapports Direct Lake gold de ce gain de vitesse.
+    c: VACUUM n’effectue pas l’encodage Parquet à l’écriture et ne remplace pas V-Order.
+    d: V-Order est une optimisation appliquée aux fichiers Parquet lors de l’écriture ou de l’exécution d’OPTIMIZE,
+      pas pendant une requête SELECT.

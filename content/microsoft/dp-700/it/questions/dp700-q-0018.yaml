@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0018",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un tecnico di governance prepara un ruolo di sicurezza OneLake per consentire ai consumatori di report di leggere una tabella Lakehouse pubblicata. Il tecnico ha il ruolo Contributor del workspace e vuole verificare le autorizzazioni che riceveranno i consumatori.",
+  "question": "Quale identità dovrebbe usare il tecnico per verificare l'accesso del consumatore?",
+  "options": [
+    {"id": "a", "text": "Un utente rappresentativo di sola lettura con le autorizzazioni previste sull'elemento e il ruolo OneLake."},
+    {"id": "b", "text": "Il proprio account Contributor dopo aver applicato il ruolo OneLake del consumatore."},
+    {"id": "c", "text": "L'account della persona che ha certificato il Lakehouse, con le autorizzazioni già assegnate."},
+    {"id": "d", "text": "Un account Admin del workspace con ampio accesso, dopo aver abilitato i filtri del report per il consumatore."}
+  ],
+  "explanation": {
+    "correct": "Un utente di test con le autorizzazioni di sola lettura e l'appartenenza ai gruppi effettive di un consumatore esercita la policy di accesso prevista ai dati OneLake.",
+    "wrong": {
+      "b": "L'account Contributor ha un accesso più ampio al workspace, quindi i risultati non rappresentano quelli di un consumatore di sola lettura.",
+      "c": "La certificazione registra la promozione di qualità dell'elemento. Le autorizzazioni del certificatore possono differire da quelle del consumatore.",
+      "d": "I filtri del report definiscono ciò che mostra il report. Un account Admin mantiene comunque un profilo di accesso diverso da quello di un consumatore."
+    }
+  }
+}

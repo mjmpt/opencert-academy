@@ -1,0 +1,43 @@
+id: dp700-q-0035
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations team needs KQL update policies, materialized views, and the fastest native Eventhouse indexing over live incoming sensor events, alongside infrequent ad-hoc joins against a 4 TB historical Delta table in a Lakehouse.
+question: How should the two datasets be represented inside the KQL database?
+options:
+- id: a
+  text: Disable KQL database storage and query both datasets solely through a Dataflow Gen2.
+- id: b
+  text: Expose live sensor events via a CSV shortcut and duplicate the 4 TB historical table into Eventhouse daily.
+- id: c
+  text: Store both datasets strictly as unaccelerated external CSV files outside OneLake.
+- id: d
+  text: Ingest live sensor events into a native KQL table and reference the historical Lakehouse Delta table via a OneLake shortcut.
+answer:
+- d
+explanation:
+  correct: Native KQL tables support streaming ingestion, update policies, materialized views, and full indexing for live telemetry. A standard OneLake shortcut avoids duplicating 4 TB of infrequently queried historical Delta data.
+  wrong:
+    a: Dataflow Gen2 is a low-code batch prep tool, not a real-time Eventhouse query engine.
+    b: CSV shortcuts lack streaming ingestion and update policies, and copying 4 TB daily wastes storage unnecessarily.
+    c: Unaccelerated external CSV files cannot provide native KQL indexing or fast live ingestion.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/onelake-shortcuts
+  title: Create a OneLake shortcut in a KQL database (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - shortcut
+  - kql database
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

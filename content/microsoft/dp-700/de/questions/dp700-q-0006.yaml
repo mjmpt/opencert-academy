@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0006",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Apache-Airflow-Job in Fabric startet planmäßig in einem benutzerdefinierten Pool. Ein Task schlägt jedoch mit Access denied fehl, wenn er eine Fabric-Pipeline im Workspace starten soll.",
+  "question": "Welche administrative Prüfung behebt den Autorisierungsfehler des Tasks direkt?",
+  "options": [
+    {"id": "a", "text": "Die Workspace Identity des Airflow-Jobs und die Fabric-Connection-Berechtigungen für das Zielelement überprüfen."},
+    {"id": "b", "text": "Den Airflow-Workspace-Standard wieder auf den Starterpool umstellen."},
+    {"id": "c", "text": "Eine größere Spark-Standardumgebung in den Data-Engineering-Einstellungen zuweisen."},
+    {"id": "d", "text": "Zusätzliche Knoten im benutzerdefinierten Airflow-Pool bereitstellen, um parallele Wiederholungen zu verarbeiten."}
+  ],
+  "explanation": {
+    "correct": "Die Poolauswahl steuert den Runtime-Lebenszyklus und die Compute-Kapazität, nicht die Autorisierung. Prüfen Sie, ob Workspace Identity für den Job aktiviert ist und eine Berechtigung für die Zielpipeline oder Ressource besitzt.",
+    "wrong": {
+      "b": "Der Wechsel zum Starterpool ändert das Compute-Startverhalten, nicht die Berechtigungen der Identität.",
+      "c": "Spark-Umgebungseinstellungen gelten für Notebooks und Spark job definitions, nicht für die Airflow-DAG-Autorisierung.",
+      "d": "Zusätzliche Worker-Knoten verbessern die Parallelität, beheben aber keinen verweigerten Berechtigungsfehler."
+    }
+  }
+}

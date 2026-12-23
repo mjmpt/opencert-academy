@@ -1,0 +1,20 @@
+id: dp700-q-0050
+exam: dp-700
+lang: ja
+scenario: データ エンジニアが PySpark ノートブックを対話型で実行します。Lakehouse のファイルは読み取れますが、Fabric Data Warehouse の特定のテーブルに対する `spark.read.synapsesql()` が認可エラーになります。このエンジニアに許可されているのはこのテーブルの読み取りだけです。
+question: この error に対する最も可能性の高い修正はどれですか？
+options:
+- id: a
+  text: Container exit code 137 を防ぐため Spark executor memory を増やす。
+- id: b
+  text: ユーザーに Warehouse アイテムの Read 権限と、対象テーブルの SELECT 権限を付与する。
+- id: c
+  text: Target Warehouse table に retention 0 時間で VACUUM を実行する。
+- id: d
+  text: Notebook の Spark session configuration で V-Order を有効にする。
+explanation:
+  correct: Spark コネクタは、サインインした Microsoft Entra ユーザーの資格情報を Warehouse に渡します。接続にはアイテムの Read 権限が必要で、対象テーブルの読み取りには SQL の SELECT 権限が必要です。
+  wrong:
+    a: Exit code 137 は out-of-memory failure に関係し、HTTP forbidden の TDS authorization error には関係しません。
+    c: VACUUM は不要な Delta file を削除する機能で、SQL endpoint authorization には影響しません。
+    d: V-Order は read 向けに Parquet file layout を調整します。TDS permission は付与しません。

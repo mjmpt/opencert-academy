@@ -1,0 +1,20 @@
+id: dp700-q-0020
+exam: dp-700
+lang: ko
+scenario: 공급업체가 매일 한 개의 배송 Parquet 파일을 Azure Blob Storage에 업로드합니다. 업로드 시각은 01:00 UTC에서 05:00 UTC 사이로 일정하지 않습니다. 현재 Fabric pipeline은 파일을 확인하려고 하루 종일 10분마다 실행되어 빈 실행에 용량 단위를 낭비합니다.
+question: 도착 즉시 파일을 수집하면서 빈 폴링 실행을 없애는 자동화 설계는 무엇입니까?
+options:
+- id: a
+  text: pipeline 일정을 10분마다에서 2분마다로 변경합니다.
+- id: b
+  text: BlobCreated에 반응하는 이벤트 기반 저장소 트리거를 구성하고 파일 경로와 이름을 매개 변수로 전달합니다.
+- id: c
+  text: pipeline 일정을 사용하지 않도록 설정하고 OneLake 저장소 보고서 새로 고침에 의존합니다.
+- id: d
+  text: 자동 일시 중지를 끈 사용자 지정 Spark starter pool에 작업 영역을 할당합니다.
+explanation:
+  correct: 이벤트 기반 저장소 트리거는 일치하는 파일 생성 이벤트가 있을 때만 실행됩니다. 유휴 폴링을 제거하고 정확한 파일 메타데이터를 pipeline 매개 변수로 전달합니다.
+  wrong:
+    a: 더 자주 폴링하면 빈 pipeline 실행과 용량 사용량이 늘어납니다.
+    c: OneLake 저장소 보고서는 항목 크기만 측정하며 수집 pipeline을 트리거하지 않습니다.
+    d: Spark pool을 계속 활성화하면 유휴 컴퓨팅 비용이 들며 새 파일을 감지하지도 않습니다.

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0059",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team Fabric Data Warehouse sospetta che una query moderatamente lenta, eseguita 15.000 volte al giorno, consumi più calcolo totale di una grande query mensile per dirigenti, eseguita una volta ogni 30 giorni.",
+  "question": "Quale vista Query Insights individua meglio queste istruzioni T-SQL ripetitive e ad alto impatto?",
+  "options": [
+    {"id": "a", "text": "queryinsights.frequently_run_queries"},
+    {"id": "b", "text": "sys.database_triggers"},
+    {"id": "c", "text": "EventStreamErrorMetrics"},
+    {"id": "d", "text": "SparkMonitoringLogs"}
+  ],
+  "explanation": {
+    "correct": "queryinsights.frequently_run_queries aggrega il numero di esecuzioni e le durate trascorse nella finestra storica di 30 giorni. I team possono individuare query ripetitive in cui piccoli risparmi producono grandi riduzioni complessive di CU.",
+    "wrong": {
+      "b": "sys.database_triggers non tiene traccia dei conteggi storici delle query né del consumo di calcolo.",
+      "c": "EventStreamErrorMetrics tiene traccia degli errori operativi Eventstream, non delle query T-SQL Warehouse.",
+      "d": "SparkMonitoringLogs tiene traccia dei carichi di lavoro Apache Spark, non delle query T-SQL Fabric Data Warehouse."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0054
+exam: dp-700
+lang: ja
+scenario: Streaming pipeline が 5 分ごとに micro-batch を Lakehouse Delta table に append しています。数か月後、table は 35,000 個の小さな Parquet file を保持し、Power BI Direct Lake read が目立って遅くなりました。
+question: 小さな Parquet file を scan に適した大きな file に直接 compact し、read を高速化する command はどれですか？
+options:
+- id: a
+  text: '`VACUUM table_name RETAIN 0 HOURS`'
+- id: b
+  text: '`DESCRIBE DETAIL table_name`'
+- id: c
+  text: '`UPDATE STATISTICS table_name`'
+- id: d
+  text: '`OPTIMIZE table_name VORDER`'
+explanation:
+  correct: '`OPTIMIZE` は小さな Parquet file を大きな file に compact し、`VORDER` を付けると Fabric の read 向け Parquet sort、encoding、compression が適用され、SQL と Direct Lake scan が速くなります。'
+  wrong:
+    a: '`VACUUM` は参照されない古い file を削除して storage を回収します。Active な小さな file を compact せず、read も直接高速化しません。'
+    b: '`DESCRIBE DETAIL` は table metadata と file 数を確認します。物理 file は変更しません。'
+    c: '`UPDATE STATISTICS` は SQL query optimizer statistics を更新し、Delta Parquet file を compact しません。'

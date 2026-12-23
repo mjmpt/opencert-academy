@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0015",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "一名财务分析师属于一个 Entra 安全组，该组被分配了某工作区的 Viewer 角色。该工作区同时包含 Payroll Warehouse 和 Revenue Warehouse。管理员希望分析师只能看到 Revenue Warehouse，不得看到工作区中的其他内容。",
+  "question": "管理员必须如何调整权限才能强制实现单项目可见性？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将分析师从工作区角色组移除，只直接共享 Revenue Warehouse"
+    },
+    {
+      "id": "b",
+      "text": "保留工作区 Viewer 角色，并从 Payroll Warehouse 中移除项目级共享"
+    },
+    {
+      "id": "c",
+      "text": "将分析师的工作区角色从 Viewer 降级为 Contributor"
+    },
+    {
+      "id": "d",
+      "text": "在 OneLake catalog 中提升 Revenue Warehouse，使其覆盖 Payroll Warehouse"
+    }
+  ],
+  "explanation": {
+    "correct": "工作区角色和项目级权限会叠加。若要将共享工作区中的用户限制到单个项目，应移除其宽泛的工作区角色，只为所需项目授予直接项目级访问权限。",
+    "wrong": {
+      "b": "只要保留工作区 Viewer 角色，用户仍可访问工作区中的所有项目。",
+      "c": "Contributor 比 Viewer 权限更广，会授予跨项目的编辑和完整数据访问权。",
+      "d": "认可标记用于在发现时突出质量状态，不会阻止用户访问其他工作区项目。"
+    }
+  }
+}

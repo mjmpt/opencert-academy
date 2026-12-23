@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0058","exam":"dp-700","lang":"de",
+  "scenario":"Eine nächtliche Fabric-Data-Factory-Pipeline kopiert 80 unabhängige operative Tabellen in ein Fabric Data Warehouse. Die Tabellen werden in einer ForEach-Schleife verarbeitet, für die Sequential aktiviert ist. Der Lauf dauert nun fast vier Stunden, obwohl die Quelle mittlere Parallelität bewältigt.",
+  "question":"Welche Anpassungen an Pipeline und Ladung sollten zuerst vorgenommen werden?",
+  "options":[
+    {"id":"a","text":"Jede Copy-Aktivität in eine einzelne T-SQL-INSERT-VALUES-Schleife innerhalb einer Stored Procedure umwandeln."},
+    {"id":"b","text":"Sequential für die ForEach-Schleife deaktivieren, einen kontrollierten batchCount festlegen und vollständige Neuladungen durch inkrementelle Wasserzeichen ersetzen."},
+    {"id":"c","text":"Alle Tabellen in einem einzelnen nicht partitionierten CSV-Datensatz und einem Thread kopieren."},
+    {"id":"d","text":"Die Zahl der Wiederholungen jeder sequenziellen Copy-Aktivität von eins auf zehn erhöhen."}
+  ],
+  "explanation":{
+    "correct":"Eine begrenzte parallele Verarbeitung der unabhängigen Tabellen mit ForEach-Batching verkürzt die Laufzeit. Inkrementelle Wasserzeichen reduzieren zusätzlich gelesene Daten, Netzwerkübertragung und CU-Verbrauch gegenüber vollständigen Neuladungen.",
+    "wrong":{
+      "a":"Zeilenweise INSERT-VALUES-Schleifen sind wesentlich langsamer als Copy-Aktivitäten für Massendaten oder COPY INTO.",
+      "c":"Ein einzelnes, nicht partitioniertes CSV-Ziel mit einem Thread erzeugt einen Engpass und entfernt Parallelität.",
+      "d":"Mehr Wiederholungen beschleunigen eine fehlerfreie sequenzielle Ausführung nicht."
+    }
+  }
+}

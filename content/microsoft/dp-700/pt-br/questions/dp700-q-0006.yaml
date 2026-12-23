@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0006",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um trabalho do Apache Airflow no Fabric é iniciado conforme o agendamento em um pool personalizado, mas uma tarefa falha com acesso negado ao tentar disparar um pipeline Fabric no workspace.",
+  "question": "Que verificação administrativa resolve diretamente a falha de autorização da tarefa?",
+  "options": [
+    {"id": "a", "text": "Verificar a identidade do workspace usada pelo trabalho Airflow e as permissões da conexão Fabric no item de destino."},
+    {"id": "b", "text": "Redefinir o starter pool como padrão do workspace Airflow."},
+    {"id": "c", "text": "Atribuir um Environment Spark padrão maior nas configurações de Data Engineering."},
+    {"id": "d", "text": "Adicionar nós ao pool personalizado do Airflow para processar novas tentativas em paralelo."}
+  ],
+  "explanation": {
+    "correct": "A seleção do pool controla o ciclo de vida do runtime e a capacidade de computação, não a autorização. Confirme se a identidade do workspace está habilitada para o trabalho e tem permissões no pipeline ou recurso de destino.",
+    "wrong": {
+      "b": "Voltar ao starter pool muda o comportamento de inicialização da computação, mas não altera as permissões da identidade.",
+      "c": "A configuração de Spark Environment se aplica a notebooks e Spark job definitions, não à autorização de DAGs Airflow.",
+      "d": "Adicionar nós de trabalho aumenta a concorrência, mas não corrige um erro de acesso negado."
+    }
+  }
+}

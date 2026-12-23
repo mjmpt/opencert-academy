@@ -1,0 +1,26 @@
+id: dp700-q-0057
+exam: dp-700
+lang: fr
+scenario: Un notebook PySpark joint un DataFrame de ventes de 500 millions de lignes à une table de dimension de
+  magasins de 10 Mo et utilise une UDF Python ligne par ligne pour extraire le mois de order_date. L’interface Spark
+  affiche un volume important de shuffle et des étapes d’exécuteur lentes.
+question: Quelle paire de modifications apporte le gain de performance Spark le plus important ?
+options:
+- id: a
+  text: Appeler .collect() sur les deux DataFrames et effectuer la jointure dans un dictionnaire Python.
+- id: b
+  text: Appeler .repartition(1) sur le DataFrame des ventes avant la jointure.
+- id: c
+  text: Diffuser la petite dimension des magasins et remplacer l’UDF Python par des fonctions natives pyspark.sql.functions.
+- id: d
+  text: Désactiver Adaptive Query Execution et augmenter la journalisation des processus Python à DEBUG.
+explanation:
+  correct: La diffusion de la dimension de 10 Mo évite le shuffle de la table de faits de 500 millions de lignes.
+    Les fonctions natives Spark SQL s’exécutent dans le JVM sans le surcoût de sérialisation Python ligne par ligne.
+  wrong:
+    a: Collecter 500 millions de lignes sur le pilote provoque immédiatement une panne par manque de mémoire du
+      pilote.
+    b: Répartir un énorme DataFrame sur une seule partition force tout le travail dans une seule tâche et détruit
+      le parallélisme du cluster.
+    d: Désactiver AQE supprime les optimisations de jointure et de déséquilibre à l’exécution. La journalisation
+      DEBUG ralentit encore davantage le traitement.

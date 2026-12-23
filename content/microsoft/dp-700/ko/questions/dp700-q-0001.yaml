@@ -1,0 +1,20 @@
+id: dp700-q-0001
+exam: dp-700
+lang: ko
+scenario: 작업 영역 관리자가 Spark 항목의 새 기본 Environment를 선택했습니다. 분석가는 이미 열려 있는 노트북에서 이전 런타임과 라이브러리 집합이 계속 표시된다고 말합니다.
+question: 새 작업 영역 설정을 확인하기 위해 관리자는 분석가에게 먼저 무엇을 하라고 안내해야 합니까?
+options:
+- id: a
+  text: 두 번째 작업 영역 기본 Environment를 만들고 둘 다 선택된 상태로 둡니다.
+- id: b
+  text: Environment를 다시 로드하도록 노트북의 데이터 원본을 변경합니다.
+- id: c
+  text: 작업 영역을 다른 Fabric 도메인으로 이동합니다.
+- id: d
+  text: Workspace default를 사용하는 새 노트북 세션을 시작합니다.
+explanation:
+  correct: 작업 영역 설정을 변경해도 활성 Spark 세션은 업데이트되지 않습니다. Workspace default를 사용하는 새 세션이 직접적인 확인 방법입니다.
+  wrong:
+    a: 작업 영역 기본값에는 선택된 Environment 하나만 사용됩니다. 두 번째 기본값을 만들면 저장된 구성이 확인되는 것은 아닙니다.
+    b: 데이터 원본을 변경해도 활성 세션 구성이 바뀌지는 않습니다.
+    c: 도메인 배치는 소유권과 거버넌스를 구성합니다. Spark 런타임 설정을 다시 로드하지 않습니다.

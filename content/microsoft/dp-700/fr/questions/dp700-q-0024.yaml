@@ -1,0 +1,27 @@
+id: dp700-q-0024
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données veut qu’un notebook Fabric orchestrateur exécute en parallèle quatre notebooks
+  silver indépendants, puis lance un notebook gold dépendant uniquement après la réussite des quatre. L’orchestrateur
+  doit également remplacer la valeur batch_date par défaut de chaque notebook enfant.
+question: Quelle mise en œuvre réalise ce modèle d’orchestration ?
+options:
+- id: a
+  text: Marquer une cellule de paramètres dans chaque notebook enfant et appeler notebookutils.notebook.runMultiple()
+    avec un dictionnaire DAG qui définit les dépendances et les arguments.
+- id: b
+  text: Appeler notebookutils.notebook.run() séquentiellement et supprimer les cellules de paramètres des notebooks
+    enfants.
+- id: c
+  text: Placer les cinq notebooks dans un opérateur Manage fields d’Eventstream.
+- id: d
+  text: Utiliser notebookutils.fs.ls() pour déclencher l’exécution parallèle des chemins de notebooks enfants.
+explanation:
+  correct: notebookutils.notebook.runMultiple() accepte un dictionnaire DAG contenant les dépendances et les arguments.
+    Il lance simultanément les notebooks indépendants avant les étapes dépendantes, tandis que des cellules de paramètres
+    marquées permettent des remplacements propres.
+  wrong:
+    b: Des appels run() séquentiels n’exécutent pas les notebooks indépendants en parallèle, et supprimer les cellules
+      de paramètres empêche les remplacements propres.
+    c: Eventstream transforme des lignes d’événements en flux et ne peut pas orchestrer des DAG de notebooks PySpark.
+    d: notebookutils.fs.ls() répertorie les fichiers du stockage et ne peut pas exécuter de notebooks.

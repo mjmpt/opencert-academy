@@ -1,0 +1,20 @@
+id: dp700-q-0021
+exam: dp-700
+lang: ja
+scenario: 外部ベンダーは、毎晩 20 秒以内に小さな CSV ファイルを 400 個配置します。Fabric storage event trigger で到着ファイルごとに専用 PySpark notebook pipeline を起動すると、Spark session の同時実行数が枯渇し、数十件の実行がキューに入るか失敗します。
+question: 集中するファイル アップロードを最も適切に処理するオーケストレーション変更はどれですか？
+options:
+- id: a
+  text: 最初にファイルを配置し、保留中のファイルをまとめて処理する 1 つのスケジュール済みまたはマイクロバッチ notebook を実行する。
+- id: b
+  text: trigger の単位を変えずに notebook を Python から Scala に切り替える。
+- id: c
+  text: ファイル単位の notebook activity に、5 秒間隔で再試行 10 回を設定する。
+- id: d
+  text: Spark の同時実行数を 2 倍にするため、ワークスペースを別の Fabric domain に移す。
+explanation:
+  correct: 小さなファイルの集中到着を Spark 実行前にバッチ処理すると、数百の同時 session を起動せずに済み、容量制限を守って小ファイル処理の負荷も減らせます。
+  wrong:
+    b: 言語を変えても 400 個の Spark session の同時要求は防げません。
+    c: 強い再試行は、すでに発生している集中時の session 競合を減らさず、増幅させます。
+    d: Fabric domain はガバナンスと所有関係を整理します。Spark の同時実行数制限は増えません。

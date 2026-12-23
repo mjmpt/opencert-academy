@@ -1,0 +1,26 @@
+id: dp700-q-0047
+exam: dp-700
+lang: fr
+scenario: Une activité Copy de pipeline échoue à répétition avec failureType UserError, indiquant une colonne cible
+  manquante après une modification du schéma de la source en amont. La stratégie du pipeline relance actuellement
+  l’activité 10 fois à intervalle de 30 secondes.
+question: Comment l’ingénieur doit-il traiter cette erreur et ajuster la conception du pipeline ?
+options:
+- id: a
+  text: Déplacer l’espace de travail du pipeline vers un nouveau domaine Fabric.
+- id: b
+  text: Augmenter à 25 le nombre de nouvelles tentatives et réduire l’intervalle à 5 secondes.
+- id: c
+  text: Activer Skip incompatible rows sans journalisation pour que le pipeline réussisse toujours.
+- id: d
+  text: Corriger le mappage de schéma et réserver les nouvelles tentatives automatiques aux échecs transitoires
+    SystemError ou de throttling.
+explanation:
+  correct: Un UserError causé par une colonne manquante est déterministe et échouera à chaque nouvelle tentative.
+    Corrigez le mappage et utilisez un nombre limité de tentatives uniquement pour les erreurs transitoires.
+  wrong:
+    a: Les domaines organisent la propriété et la gouvernance, mais ne corrigent pas les erreurs de mappage de schéma.
+    b: Ajouter des tentatives face à un désaccord de schéma déterministe gaspille des secondes CU et retarde les
+      alertes, sans résoudre l’erreur.
+    c: Ignorer les lignes incompatibles sans journalisation masque la perte de données et ne corrige pas l’erreur
+      de mappage de colonne manquante.

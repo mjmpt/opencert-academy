@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0003",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe usa trabalhos do Apache Airflow no Fabric para agendar DAGs de produção. Durante a revisão, descobre que o starter pool padrão é desprovisionado após um período de inatividade, atrasando a primeira execução. O atraso ocorre antes do início das tarefas.",
+  "question": "Qual alteração atende melhor ao requisito de runtime descrito?",
+  "options": [
+    {"id": "a", "text": "Atribuir o workspace a um novo domínio de negócios."},
+    {"id": "b", "text": "Aumentar a memória dos executors Spark do notebook em outro workspace."},
+    {"id": "c", "text": "Configurar um pool personalizado do Airflow e validar nele o DAG de produção."},
+    {"id": "d", "text": "Conceder a função Admin do workspace a todos os engenheiros para manter o starter pool ativo."}
+  ],
+  "explanation": {
+    "correct": "Um pool personalizado do Airflow pode fornecer um runtime configurado que permanece ativo até ser pausado. Isso atende ao requisito de inicialização descrito e deve ser validado com um DAG representativo.",
+    "wrong": {
+      "a": "A associação ao domínio organiza os workspaces, mas não altera o ciclo de vida do pool do Airflow.",
+      "b": "As configurações dos executors Spark se aplicam a cargas Spark, não à inicialização do runtime do Airflow.",
+      "d": "As permissões Admin do workspace não alteram o comportamento de inatividade do starter pool."
+    }
+  }
+}

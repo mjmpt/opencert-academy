@@ -1,0 +1,16 @@
+{
+  "id":"dp700-q-0013","exam":"dp-700","lang":"de",
+  "scenario":"Eine neue Führungskraft soll Power BI-Berichte öffnen und Dashboards in einem dedizierten Reporting-Workspace ansehen können. Sie darf jedoch keine Workspace-Elemente erstellen, bearbeiten, löschen oder veröffentlichen.",
+  "question":"Welche Workspace-Rolle gewährt die geringsten dafür erforderlichen Berechtigungen?",
+  "options":[
+    {"id":"a","text":"Admin"},{"id":"b","text":"Contributor"},{"id":"c","text":"Viewer"},{"id":"d","text":"Member"}
+  ],
+  "explanation":{
+    "correct":"Die Rolle Viewer gewährt Lesezugriff auf Workspace-Elemente. Benutzer können Berichte und Dashboards ansehen, ohne Definitionen zu ändern oder Workspace-Inhalte zu verwalten.",
+    "wrong":{
+      "a":"Admin gewährt volle Kontrolle, einschließlich Workspace-Löschung, Einstellungsänderungen und Rollenverwaltung.",
+      "b":"Contributor kann Notebooks, Pipelines und Berichte erstellen, bearbeiten, ausführen und löschen.",
+      "d":"Member kann Inhalte verwalten, Apps veröffentlichen, Elemente freigeben und niedrigere Workspace-Rollen zuweisen."
+    }
+  }
+}

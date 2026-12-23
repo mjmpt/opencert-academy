@@ -1,0 +1,31 @@
+id: dp700-q-0049
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Dataflow Gen2 refresh fails with an opaque Mashup evaluation error during an overnight run. An engineer needs the full Power Query engine diagnostic trace to pinpoint which query step failed before logs expire."
+question: "Where should the engineer retrieve the detailed diagnostic logs?"
+options:
+  - { id: a, text: "The Spark History Server driver stdout tab." }
+  - { id: b, text: "The Dataflow Gen2 Recent runs pane, using Download detailed logs on the failed run." }
+  - { id: c, text: "The Fabric Capacity Metrics app Storage page." }
+  - { id: d, text: "The Warehouse queryinsights.long_running_queries system view." }
+answer: [b]
+explanation:
+  correct: "Dataflow Gen2 Recent runs lets you download a ZIP archive of detailed Power Query Mashup engine logs for a failed refresh during its retention window."
+  wrong:
+    a: "Dataflow Gen2 runs on Power Query Mashup compute, not Apache Spark notebooks."
+    c: "The Capacity Metrics app Storage page shows OneLake space usage rather than Power Query evaluation traces."
+    d: "Warehouse Query Insights tracks T-SQL statements executed against a Warehouse or SQL endpoint, not Dataflow Gen2 M steps."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700
+    title: "Study Guide for Exam DP-700 (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["identify and resolve dataflow gen2 errors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

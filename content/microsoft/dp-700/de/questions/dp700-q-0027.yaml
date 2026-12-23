@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0027","exam":"dp-700","lang":"de",
+  "scenario":"Ein Kunde wechselt im November von der Vertriebsregion West in die Region East. Finance verlangt, dass der Umsatz aus Q1 und Q2 weiterhin West zugeordnet bleibt und der Umsatz aus Q4 East zugerechnet wird.",
+  "question":"Welches Muster der Dimensionsmodellierung erfüllt diese Berichtsanforderung?",
+  "options":[
+    {"id":"a","text":"PRIMARY KEY ENFORCED für die natürliche CustomerId-Spalte im Fabric Data Warehouse deklarieren."},
+    {"id":"b","text":"SCD Type 1 in DimCustomer implementieren und Region direkt überschreiben."},
+    {"id":"c","text":"Region nur als Freitext in jeder Faktzeile speichern und DimCustomer entfernen."},
+    {"id":"d","text":"SCD Type 2 in DimCustomer mit Ersatzschlüsseln, Gültigkeitsdaten und einem IsCurrent-Flag implementieren."}
+  ],
+  "explanation":{
+    "correct":"SCD Type 2 erhält die historische Genauigkeit. Dazu wird die vorherige Kundenzeile beendet und eine neue Zeile mit einem frischen Ersatzschlüssel und einem Gültigkeitszeitraum eingefügt.",
+    "wrong":{
+      "a":"Fabric Data Warehouse unterstützt nur NOT ENFORCED-Einschränkungen. Primärschlüssel erfassen außerdem keine Attributhistorie.",
+      "b":"SCD Type 1 überschreibt den Verlauf. Dadurch würde der Umsatz aus Q1 und Q2 rückwirkend der Region East zugeordnet.",
+      "c":"Beschreibenden Text in Faktzeilen zu duplizieren, widerspricht dem Sternschema und vergrößert den Speicherbedarf unnötig."
+    }
+  }
+}

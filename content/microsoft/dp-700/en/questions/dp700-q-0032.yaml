@@ -1,0 +1,31 @@
+id: dp700-q-0032
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs an operational Azure SQL Database and wants a continuously synchronized, query-ready Delta Parquet replica in OneLake with minimal load on the source database and zero custom ETL pipelines."
+question: "Which Fabric capability satisfies this requirement?"
+options:
+  - { id: a, text: "A OneLake shortcut under Tables/ pointing to the SQL connection string." }
+  - { id: b, text: "Database mirroring creating a mirrored database item with a read-only SQL analytics endpoint." }
+  - { id: c, text: "A weekly Dataflow Gen2 performing a full table overwrite." }
+  - { id: d, text: "A Fabric Git integration commit containing the database rows." }
+answer: [b]
+explanation:
+  correct: "Fabric database mirroring continuously replicates operational databases such as Azure SQL Database into OneLake as managed Delta tables without custom ETL pipelines, exposing a read-only SQL analytics endpoint."
+  wrong:
+    a: "Shortcuts virtualize object or Delta table storage, not live transactional Azure SQL databases."
+    c: "Weekly full overwrites create stale data and add heavy extraction load instead of continuous low-latency replication."
+    d: "Git integration tracks definitions and schemas only, never database rows."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/database/mirrored-database/overview
+    title: "What is mirroring in Microsoft Fabric (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["mirroring", "delta"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

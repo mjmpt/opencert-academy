@@ -1,0 +1,31 @@
+id: dp700-q-0029
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A utility streams 40,000 meter events per second from Azure Event Hubs. Operations needs live outage alerts in under 10 seconds, while Finance needs reconciled historical aggregates stored as Delta tables for long-term analytics."
+question: "Which streaming loading pattern best supports both operational and historical requirements?"
+options:
+  - { id: a, text: "Write raw 1-second JSON micro-batches directly into a Fabric Data Warehouse table." }
+  - { id: b, text: "Export Event Hubs messages to CSV nightly using a scheduled Dataflow Gen2." }
+  - { id: c, text: "Use a dual-path Eventstream routing simultaneously to an Eventhouse KQL database and a Lakehouse Delta table." }
+  - { id: d, text: "Create a OneLake shortcut inside a Warehouse pointing to the Event Hubs connection string." }
+answer: [c]
+explanation:
+  correct: "Dual-path fan-out in Eventstream feeds Eventhouse for sub-second KQL operational alerting while simultaneously archiving events into Lakehouse Delta tables for historical analytics and billing."
+  wrong:
+    a: "Continuous row-by-row streaming inserts into a Warehouse create high overhead and poor streaming latency compared to Eventhouse."
+    b: "Nightly CSV exports miss the 10-second live outage alert requirement."
+    d: "OneLake shortcuts point to file or table storage, not live Event Hubs message streams."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview
+    title: "Microsoft Fabric Eventstreams overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["eventstream", "destination"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

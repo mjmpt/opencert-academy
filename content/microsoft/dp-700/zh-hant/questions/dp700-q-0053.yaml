@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0053",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "平台團隊在 Fabric 工作區中刪除並重新建立了源 Lakehouse，顯示名稱完全相同。隨後，下游 Lakehouse OneLake shortcut 報錯“The target is not valid”，其 Direct Lake 語意模型也停止工作。",
+  "question": "shortcut 失敗的原因是什麼？應如何修復？",
+  "options": [
+    {
+      "id": "a",
+      "text": "重新建立項目更改了工作區區域，應將兩個工作區移轉到新容量"
+    },
+    {
+      "id": "b",
+      "text": "Shortcut 快取每五分鐘過期；無需更改，等待即可"
+    },
+    {
+      "id": "c",
+      "text": "重新建立源 Lakehouse 後底層項目 ID 已更改；刪除並重建 shortcut，然後刷新語意模型"
+    },
+    {
+      "id": "d",
+      "text": "在目標 Lakehouse 中啟用 V-Order，自動重建 shortcut 元資料"
+    }
+  ],
+  "explanation": {
+    "correct": "內部 OneLake shortcut 綁定的是目標項目唯一 ID，而不是顯示名稱。刪除並重建 shortcut 可讓它重新綁定到新 GUID；刷新語意模型可更新 Direct Lake 綁定。",
+    "wrong": {
+      "a": "在同一工作區內重新建立項目不會更改工作區的容量區域。",
+      "b": "項目 ID 失效後，單純等待不會自動修復。",
+      "d": "V-Order 優化 Delta 表中的 Parquet 佈局，不能修復損壞的 OneLake shortcut 目標。"
+    }
+  }
+}

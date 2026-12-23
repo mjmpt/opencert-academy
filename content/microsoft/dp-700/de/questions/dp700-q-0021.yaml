@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0021","exam":"dp-700","lang":"de",
+  "scenario":"Ein externer Anbieter legt jeden Abend innerhalb von 20 Sekunden 400 kleine CSV-Dateien ab. Ein Fabric-Storage-Event-Trigger startet für jede eintreffende Datei eine eigene PySpark-Notebook-Pipeline. Dutzende Läufe stauen sich oder schlagen fehl, weil die gleichzeitige Spark-Sitzungskapazität ausgeschöpft ist.",
+  "question":"Welche Orchestrierungsanpassung bewältigt das stoßweise Upload-Muster am besten?",
+  "options":[
+    {"id":"a","text":"Dateien zunächst ablegen und dann alle ausstehenden Dateien gemeinsam in einem geplanten oder Micro-Batch-Notebook verarbeiten."},
+    {"id":"b","text":"Das Notebook von Python auf Scala umstellen, ohne die Trigger-Aufteilung zu ändern."},
+    {"id":"c","text":"Für die Notebookaktivität je Datei zehn Wiederholungen mit fünf Sekunden Abstand konfigurieren."},
+    {"id":"d","text":"Den Workspace einer anderen Fabric-Domäne zuweisen, um die Spark-Parallelität zu verdoppeln."}
+  ],
+  "explanation":{
+    "correct":"Wenn kleine Dateien vor der Spark-Ausführung gesammelt werden, müssen nicht Hunderte gleichzeitige Sitzungen starten. Das schützt Kapazitätsgrenzen und verringert den Aufwand durch viele kleine Dateien.",
+    "wrong":{
+      "b":"Ein Sprachwechsel verhindert nicht, dass 400 Spark-Sitzungen gleichzeitig angefordert werden.",
+      "c":"Häufige Wiederholungen verstärken die Sitzungskonkurrenz während des Upload-Schubs, statt die Zahl paralleler Starts zu verringern.",
+      "d":"Fabric-Domänen ordnen Governance und Zuständigkeit. Sie erhöhen die Spark-Parallelitätsgrenzen nicht."
+    }
+  }
+}

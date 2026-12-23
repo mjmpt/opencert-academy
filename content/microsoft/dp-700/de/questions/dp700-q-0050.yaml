@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0050","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer führt ein interaktives PySpark-Notebook aus. Lakehouse-Dateien lassen sich lesen, aber spark.read.synapsesql() meldet für eine Tabelle in einem Fabric Data Warehouse einen Autorisierungsfehler. Der Engineer darf nur diese Tabelle lesen.",
+  "question":"Was ist die wahrscheinlichste Lösung für diesen Fehler?",
+  "options":[
+    {"id":"a","text":"Den Spark-Executor-Speicher erhöhen, damit der Container nicht mit Exitcode 137 beendet wird."},
+    {"id":"b","text":"Dem Benutzer Read für das Warehouse-Element und SELECT für die benötigte Tabelle gewähren."},
+    {"id":"c","text":"VACUUM für die Zieltabelle im Warehouse mit einer Aufbewahrungsdauer von null Stunden ausführen."},
+    {"id":"d","text":"V-Order in der Spark-Sitzungskonfiguration des Notebooks aktivieren."}
+  ],
+  "explanation":{
+    "correct":"Der Spark-Connector verwendet die Anmeldedaten des angemeldeten Microsoft-Entra-Benutzers für das Warehouse. Zum Verbinden benötigt der Benutzer Read für das Element und SQL SELECT für die jeweilige Tabelle.",
+    "wrong":{
+      "a":"Exitcode 137 deutet auf unzureichenden Arbeitsspeicher hin und nicht auf einen HTTP-Forbidden- oder TDS-Autorisierungsfehler.",
+      "c":"VACUUM entfernt veraltete Delta-Dateien und wirkt sich nicht auf die Autorisierung des SQL-Endpunkts aus.",
+      "d":"V-Order optimiert das Parquet-Dateilayout für Lesevorgänge und erteilt keine TDS-Berechtigungen."
+    }
+  }
+}

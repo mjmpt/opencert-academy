@@ -1,0 +1,20 @@
+id: dp700-q-0007
+exam: dp-700
+lang: ko
+scenario: 개발자가 Fabric Lakehouse 테이블에서 실수로 200만 행을 삭제했습니다. 관리자는 누락된 행을 복구하기 위해 작업 영역의 최신 Git 커밋을 되돌리라고 팀에 요청합니다.
+question: Git 커밋을 되돌려도 삭제된 Lakehouse 행이 복구되지 않는 이유는 무엇입니까?
+options:
+- id: a
+  text: Git 통합은 GitHub Enterprise에 연결된 작업 영역만 동기화합니다.
+- id: b
+  text: Git 통합은 항목 정의와 스키마를 추적하지만 Lakehouse 또는 Warehouse 테이블 데이터는 추적하지 않습니다.
+- id: c
+  text: 커밋을 되돌리려면 먼저 작업 영역 기본 Environment를 변경해야 합니다.
+- id: d
+  text: 배포 규칙을 사용하도록 설정한 경우에만 Fabric이 테이블 행을 Git에 저장합니다.
+explanation:
+  correct: Fabric Git 통합은 메타데이터, 코드, 스키마 정의를 저장소와 동기화합니다. 테이블 행과 원시 파일은 OneLake에 남아 있으므로 Delta time travel 또는 백업으로 복구해야 합니다.
+  wrong:
+    a: Azure DevOps와 GitHub를 모두 지원하며, 어느 쪽도 OneLake 테이블 행을 저장하지 않습니다.
+    c: Environment 기본 설정은 Spark 런타임 설정을 관리하며 Git 데이터 저장 위치를 제어하지 않습니다.
+    d: 배포 규칙은 pipeline의 환경 참조를 바꿉니다. 테이블 행을 Git에 커밋하지 않습니다.

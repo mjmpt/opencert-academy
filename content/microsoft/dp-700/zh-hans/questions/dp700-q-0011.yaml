@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0011",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Development、Test 和 Production 工作区中的 20 个 Fabric 管道和笔记本使用相同的环境专用 Lakehouse 名称、API 终结点和重试次数。在每个项目上分别维护覆盖值已变得容易出错。",
+  "question": "哪项 Fabric ALM 功能可以集中管理跨工作区阶段共享的这些配置值？",
+  "options": [
+    {
+      "id": "a",
+      "text": "只分配给 Production 工作区的 Fabric 域"
+    },
+    {
+      "id": "b",
+      "text": "具有命名值集和每工作区活动值集的 Variable library"
+    },
+    {
+      "id": "c",
+      "text": "每次部署前安排一次 OneLake 存储报告"
+    },
+    {
+      "id": "d",
+      "text": "应用于每个管道参数的动态数据掩码策略"
+    }
+  ],
+  "explanation": {
+    "correct": "Variable library 在工作区项目中存储有类型的变量和命名值集。为每个工作区选择活动值集后，引用它的管道和笔记本会在提升期间自动解析环境值。",
+    "wrong": {
+      "a": "域用于组织所有权和治理，不会注入运行时配置值。",
+      "c": "存储报告用于衡量项目大小，不能解析管道或笔记本变量。",
+      "d": "动态数据掩码会混淆 SQL 查询输出，与 ALM 配置无关。"
+    }
+  }
+}

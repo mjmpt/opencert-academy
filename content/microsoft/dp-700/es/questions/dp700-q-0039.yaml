@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0039",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Una pasarela de pago quiere que una alerta de fraude en tiempo real se active estrictamente cuando una tarjeta cualquiera acumule más de cinco transacciones rechazadas en cualquier intervalo móvil de dos minutos. Solo debe emitirse cuando un evento entre o salga de la ventana, para evitar avisos duplicados durante periodos sin actividad.",
+  "question": "¿Qué función de ventana de streaming satisface exactamente este requisito?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Sliding window de 2 minutos"
+    },
+    {
+      "id": "b",
+      "text": "Tumbling window de 2 minutos"
+    },
+    {
+      "id": "c",
+      "text": "Snapshot window"
+    },
+    {
+      "id": "d",
+      "text": "Session window con intervalo de inactividad de 2 minutos"
+    }
+  ],
+  "explanation": {
+    "correct": "Una sliding window evalúa continuamente intervalos fijos solapados y emite una salida solo cuando un evento entra o sale de la ventana. Detecta ráfagas que cruzan los límites de los buckets sin emitir avisos en cada intervalo de reloj inactivo.",
+    "wrong": {
+      "b": "Tumbling windows no se solapan: tres rechazos a las 00:01:55 y otros tres a las 00:02:05 quedan en buckets distintos y no generan la alerta.",
+      "c": "Snapshot windows agrupan solo eventos con la misma marca de tiempo exacta, no un intervalo de dos minutos.",
+      "d": "Session windows crecen dinámicamente hasta que hay un periodo de inactividad, en vez de imponer un límite móvil fijo de dos minutos."
+    }
+  }
+}

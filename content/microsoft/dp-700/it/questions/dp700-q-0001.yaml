@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0001",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un amministratore del workspace seleziona un nuovo Environment predefinito per gli elementi Spark. Un analista segnala che un notebook già aperto continua a mostrare il runtime e il set di librerie precedenti.",
+  "question": "Che cosa dovrebbe chiedere per prima cosa l'amministratore all'analista di fare per verificare la nuova impostazione del workspace?",
+  "options": [
+    {"id": "a", "text": "Creare un secondo Environment predefinito del workspace e lasciarli entrambi selezionati."},
+    {"id": "b", "text": "Cambiare l'origine dati del notebook per forzare il ricaricamento dell'Environment."},
+    {"id": "c", "text": "Spostare il workspace in un altro dominio Fabric."},
+    {"id": "d", "text": "Avviare una nuova sessione del notebook che usi Workspace default."}
+  ],
+  "explanation": {
+    "correct": "Una modifica alle impostazioni del workspace non aggiorna una sessione Spark attiva. Una nuova sessione che usa Workspace default è il modo diretto per verificare la modifica.",
+    "wrong": {
+      "a": "Il workspace usa un solo Environment predefinito selezionato. Crearne un secondo non verifica la configurazione salvata.",
+      "b": "Cambiare l'origine dati non sostituisce la configurazione della sessione attiva.",
+      "c": "L'assegnazione a un dominio organizza responsabilità e governance, ma non ricarica le impostazioni del runtime Spark."
+    }
+  }
+}

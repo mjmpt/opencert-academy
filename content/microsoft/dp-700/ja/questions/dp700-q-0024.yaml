@@ -1,0 +1,20 @@
+id: dp700-q-0024
+exam: dp-700
+lang: ja
+scenario: データ エンジニアは、オーケストレーター Fabric notebook から独立した silver notebook を 4 つ並列実行し、4 つすべてが成功した後で、依存する gold notebook を実行したいと考えています。各子 notebook の既定 batch_date 値も上書きする必要があります。
+question: このオーケストレーション パターンを実現する実装はどれですか？
+options:
+- id: a
+  text: 各子 notebook で parameter cell をマークし、依存関係と args を定義した DAG dictionary を使って notebookutils.notebook.runMultiple() を呼び出す。
+- id: b
+  text: 子 notebook から parameter cell を削除し、notebookutils.notebook.run() を順番に呼び出す。
+- id: c
+  text: 5 つすべての notebook を Eventstream Manage fields operator に入れる。
+- id: d
+  text: notebookutils.fs.ls() で子 notebook の path を列挙し、並列実行を起動する。
+explanation:
+  correct: notebookutils.notebook.runMultiple() は依存関係と args を含む DAG dictionary を受け取り、独立した notebook を同時に実行してから依存ステップを開始できます。マーク済み parameter cell により値を安全に上書きできます。
+  wrong:
+    b: 逐次的な run() 呼び出しでは独立 notebook を並列実行できません。Parameter cell を削除すると値を安全に上書きできません。
+    c: Eventstream は streaming event row を変換します。PySpark notebook DAG のオーケストレーションは行いません。
+    d: notebookutils.fs.ls() はストレージ内のファイルを列挙します。Notebook は実行しません。

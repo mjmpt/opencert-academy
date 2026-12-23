@@ -1,0 +1,27 @@
+id: dp700-q-0029
+exam: dp-700
+lang: fr
+scenario: Un service public reçoit 40 000 événements de compteurs par seconde depuis Azure Event Hubs. L’équipe
+  d’exploitation a besoin d’alertes de panne en direct en moins de 10 secondes, tandis que Finance a besoin d’agrégats
+  historiques rapprochés, stockés sous forme de tables Delta pour les analyses à long terme.
+question: Quel modèle de chargement en streaming répond le mieux aux besoins opérationnels et historiques ?
+options:
+- id: a
+  text: Écrire des micro-lots JSON bruts d’une seconde directement dans une table Fabric Data Warehouse.
+- id: b
+  text: Exporter chaque nuit les messages Event Hubs en CSV avec un Dataflow Gen2 planifié.
+- id: c
+  text: Utiliser un routage Eventstream à deux voies, simultanément vers une base de données KQL Eventhouse et une
+    table Delta Lakehouse.
+- id: d
+  text: Créer un raccourci OneLake dans un Warehouse qui pointe vers la chaîne de connexion Event Hubs.
+explanation:
+  correct: Le routage à deux voies d’Eventstream alimente Eventhouse pour les alertes opérationnelles KQL à latence
+    inférieure à la seconde, tout en archivant les événements dans des tables Delta Lakehouse pour l’analyse historique
+    et la facturation.
+  wrong:
+    a: L’insertion continue, ligne par ligne, dans un Warehouse génère un surcoût important et une latence de streaming
+      médiocre par rapport à Eventhouse.
+    b: Des exports CSV nocturnes ne répondent pas à l’exigence d’alerte de panne en direct en moins de 10 secondes.
+    d: Les raccourcis OneLake pointent vers des fichiers ou un stockage de tables, pas vers des flux de messages
+      Event Hubs actifs.

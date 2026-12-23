@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0015",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um analista de Finanças pertence a um grupo de segurança Entra com a função Viewer do workspace. Esse workspace contém um Payroll Warehouse e um Revenue Warehouse. O administrador quer que o analista veja apenas o Revenue Warehouse e nada mais do workspace.",
+  "question": "Como o administrador deve ajustar as permissões para limitar a visibilidade a um único item?",
+  "options": [
+    {"id": "a", "text": "Remover o analista do grupo com a função de workspace e compartilhar diretamente apenas o Revenue Warehouse."},
+    {"id": "b", "text": "Manter a função Viewer do workspace e remover o compartilhamento em nível de item do Payroll Warehouse."},
+    {"id": "c", "text": "Alterar a função de workspace do analista de Viewer para Contributor."},
+    {"id": "d", "text": "Promover o Revenue Warehouse no catálogo OneLake para que ele tenha precedência sobre Payroll Warehouse."}
+  ],
+  "explanation": {
+    "correct": "As funções de workspace e permissões em nível de item se somam. Para limitar alguém a um item em um workspace compartilhado, remova a função ampla do workspace e conceda acesso direto somente ao item necessário.",
+    "wrong": {
+      "b": "Remover o compartilhamento de um item não tem efeito enquanto a função Viewer do workspace ainda cobre todos os itens.",
+      "c": "Contributor concede mais permissões que Viewer, incluindo edição e acesso completo aos dados de todos os itens.",
+      "d": "A certificação destaca a qualidade durante a descoberta, mas não bloqueia o acesso a outros itens do workspace."
+    }
+  }
+}

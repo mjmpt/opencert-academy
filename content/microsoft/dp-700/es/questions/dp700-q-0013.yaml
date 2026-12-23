@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0013",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un nuevo directivo debe abrir informes de Power BI y explorar dashboards de todos los elementos de un espacio de trabajo Reporting dedicado, pero no puede crear, editar, eliminar ni publicar elementos.",
+  "question": "¿Qué rol del espacio de trabajo concede los mínimos privilegios necesarios?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Admin"
+    },
+    {
+      "id": "b",
+      "text": "Contributor"
+    },
+    {
+      "id": "c",
+      "text": "Viewer"
+    },
+    {
+      "id": "d",
+      "text": "Member"
+    }
+  ],
+  "explanation": {
+    "correct": "El rol Viewer proporciona acceso de solo lectura a los elementos del espacio de trabajo. Permite consultar informes y dashboards sin modificar definiciones ni administrar el contenido.",
+    "wrong": {
+      "a": "Admin concede control total, incluida la eliminación del espacio de trabajo, los cambios de configuración y la gestión de roles.",
+      "b": "Contributor permite crear, editar, ejecutar y eliminar notebooks, pipelines e informes.",
+      "d": "Member permite administrar contenido, publicar aplicaciones, compartir elementos y asignar roles inferiores del espacio de trabajo."
+    }
+  }
+}

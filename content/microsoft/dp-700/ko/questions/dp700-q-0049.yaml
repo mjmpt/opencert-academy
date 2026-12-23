@@ -1,0 +1,20 @@
+id: dp700-q-0049
+exam: dp-700
+lang: ko
+scenario: 야간 실행 중 불분명한 Mashup 평가 오류와 함께 Dataflow Gen2 새로 고침이 실패합니다. 로그가 만료되기 전에 어떤 쿼리 단계에서 실패했는지 확인할 Power Query 엔진의 전체 진단 추적이 필요합니다.
+question: 상세 진단 로그는 어디서 가져와야 합니까?
+options:
+- id: a
+  text: Spark History Server의 driver stdout 탭
+- id: b
+  text: Dataflow Gen2 Recent runs 창에서 실패 실행의 Download detailed logs 사용
+- id: c
+  text: Fabric Capacity Metrics 앱의 Storage 페이지
+- id: d
+  text: Warehouse queryinsights.long_running_queries 시스템 뷰
+explanation:
+  correct: Dataflow Gen2 Recent runs에서는 보존 기간 동안 실패한 새로 고침의 Power Query Mashup 엔진 상세 로그를 ZIP 파일로 다운로드할 수 있습니다.
+  wrong:
+    a: Dataflow Gen2는 Apache Spark 노트북이 아닌 Power Query Mashup 컴퓨팅에서 실행됩니다.
+    c: Capacity Metrics 앱의 Storage 페이지는 OneLake 저장 공간을 보여주며 Power Query 평가 추적을 보여주지 않습니다.
+    d: Warehouse Query Insights는 Warehouse나 SQL endpoint에서 실행된 T-SQL 문을 추적하며 Dataflow Gen2 M 단계를 추적하지 않습니다.

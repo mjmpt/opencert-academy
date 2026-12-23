@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0025",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una pipeline Warehouse incrementale estrae righe usando un watermark ModifiedDate archiviato in una tabella di controllo. Martedì scorso, la pipeline ha aggiornato LastWatermark al timestamp corrente all'inizio del processo, poi ha avuto un errore a metà dell'inserimento delle righe nella tabella di destinazione.",
+  "question": "Come dovrebbe gestire gli aggiornamenti del watermark la pipeline per evitare di ignorare righe senza segnalare l'errore?",
+  "options": [
+    {"id": "a", "text": "Avanzare il watermark nell'attività Lookup prima di leggere le righe di origine."},
+    {"id": "b", "text": "Rimuovere il filtro sul limite superiore affinché ogni query legga solo ModifiedDate > LastWatermark."},
+    {"id": "c", "text": "Reimpostare LastWatermark a 1900-01-01 dopo ogni esecuzione corretta della pipeline."},
+    {"id": "d", "text": "Acquisire un limite superiore @NewWatermark prima dell'estrazione e salvarlo solo dopo il completamento corretto del caricamento nella destinazione."}
+  ],
+  "explanation": {
+    "correct": "Fissare sia il limite inferiore sia quello superiore del watermark previene le condizioni di competizione durante l'estrazione. Aggiornare la tabella di controllo solo dopo il commit del caricamento nella destinazione consente di ripetere in sicurezza la stessa finestra dopo un errore.",
+    "wrong": {
+      "a": "Avanzare il watermark prima del caricamento fa saltare definitivamente le righe ogni volta che la scrittura successiva non riesce.",
+      "b": "Senza un limite superiore si rischia di perdere le righe confermate mentre l'estrazione è in corso.",
+      "c": "Reimpostare il valore a 1900-01-01 trasforma ogni esecuzione incrementale in un ricaricamento completo costoso."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+id: dp700-q-0002
+exam: dp-700
+lang: fr
+scenario: Un espace de travail Finance est affecté au domaine Finance. Un utilisateur peut découvrir un Lakehouse
+  dans le catalogue, mais reçoit un refus d’accès lorsqu’il lit ses données.
+question: Quelle mesure l’administrateur doit-il prendre pour examiner l’échec d’accès ?
+options:
+- id: a
+  text: Modifier le domaine métier de l’espace de travail pour accorder l’accès à l’utilisateur.
+- id: b
+  text: Actualiser le rapport de stockage OneLake jusqu’à ce que l’utilisateur puisse lire le Lakehouse.
+- id: c
+  text: Examiner séparément les autorisations de l’utilisateur sur l’élément et sur les données, indépendamment
+    du domaine.
+- id: d
+  text: Promouvoir le Lakehouse afin que la découverte dans le catalogue inclue l’autorisation de lecture.
+explanation:
+  correct: L’affectation au domaine aide à organiser la propriété et la découverte. Les autorisations sur l’élément
+    et les données déterminent si l’utilisateur peut lire le Lakehouse.
+  wrong:
+    a: Modifier le domaine n’accorde pas à lui seul l’autorisation de lire le Lakehouse.
+    b: Le rapport de stockage fournit des informations sur la taille des éléments. Son actualisation n’accorde pas
+      l’accès aux données.
+    d: La promotion indique le statut de qualité d’un élément. Ce n’est pas une attribution d’accès.

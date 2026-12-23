@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0026",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "財務團隊使用 WHERE UpdatedAt > @LastWatermark 增量載入 Orders 表。合規審計後，分析師發現源 OLTP 資料庫中已物理刪除的訂單仍留在 Fabric Warehouse 中。",
+  "question": "增量載入應進行哪項更改，才能可靠地捕獲物理行刪除？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將水位標記列精度從 DATETIME 提高到 DATETIME2"
+    },
+    {
+      "id": "b",
+      "text": "使用 Change Data Capture (CDC)、Change Tracking 或源軟刪除標記，而不是只依賴 UpdatedAt"
+    },
+    {
+      "id": "c",
+      "text": "在 OrderId 列上啟用動態資料掩碼"
+    },
+    {
+      "id": "d",
+      "text": "將 Warehouse 載入目標從表改為帶 ORDER BY 的視圖"
+    }
+  ],
+  "explanation": {
+    "correct": "時間戳水位標記查詢無法返回源表中已不存在的行。CDC、Change Tracking 或軟刪除標記會明確發出刪除資訊，供 Warehouse 刪除或使相應記錄失效。",
+    "wrong": {
+      "a": "更高的時間戳精度仍無法檢測源表中已被物理清除的行。",
+      "c": "動態資料掩碼會混淆顯示輸出，無法同步刪除操作。",
+      "d": "視圖查詢底層行，不會捕獲上游刪除。"
+    }
+  }
+}

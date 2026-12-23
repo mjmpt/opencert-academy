@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0007",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un desarrollador elimina por error dos millones de filas de una tabla de Fabric Lakehouse. Un gerente pide al equipo revertir el último commit de Git del espacio de trabajo para recuperar las filas perdidas.",
+  "question": "¿Por qué revertir el commit de Git no restaurará las filas eliminadas del Lakehouse?",
+  "options": [
+    {
+      "id": "a",
+      "text": "La integración con Git solo sincroniza espacios de trabajo conectados a GitHub Enterprise."
+    },
+    {
+      "id": "b",
+      "text": "La integración con Git registra definiciones y esquemas de elementos, no los datos de las tablas de Lakehouse o Warehouse."
+    },
+    {
+      "id": "c",
+      "text": "Para revertir commits primero hay que cambiar el Environment predeterminado del espacio de trabajo."
+    },
+    {
+      "id": "d",
+      "text": "Fabric solo guarda las filas de las tablas en Git cuando están habilitadas las reglas de implementación."
+    }
+  ],
+  "explanation": {
+    "correct": "La integración de Fabric con Git sincroniza metadata, código y definiciones de esquema con el repositorio. Las filas de las tablas y los archivos sin procesar permanecen en OneLake y deben recuperarse mediante Delta time travel o copias de seguridad.",
+    "wrong": {
+      "a": "Se admiten Azure DevOps y GitHub, pero ninguno almacena las filas de tablas de OneLake.",
+      "c": "Los valores predeterminados de Environment rigen la configuración del runtime de Spark y no controlan el almacenamiento de datos de Git.",
+      "d": "Las reglas de implementación cambian referencias de entorno en pipelines; nunca confirman filas de tablas en Git."
+    }
+  }
+}

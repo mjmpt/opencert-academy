@@ -1,0 +1,20 @@
+id: dp700-q-0034
+exam: dp-700
+lang: ja
+scenario: Silver Lakehouse table には、UpdatedAt timestamp が異なる同じ order_line_id の更新が重複して届きます。また、DimCustomer に対応する顧客行が作られる前に、一部の fact record が到着します。
+question: 収益を失わず注文合計を正確に保つ、組み合わせ変換はどれですか？
+options:
+- id: a
+  text: ソートせず dropDuplicates(['order_line_id']) を呼び出し、DimCustomer に INNER JOIN する。
+- id: b
+  text: CustomerId のない行をすべて削除し、order header を order line に直接合計する。
+- id: c
+  text: UpdatedAt DESC の順で order_line_id ごとに ROW_NUMBER() で重複を除き (rn = 1 を残す)、DimCustomer に LEFT JOIN して key がない場合は -1 にする。
+- id: d
+  text: 欠損した数値を 0 に置き換え、ingestion_date だけで集計する。
+explanation:
+  correct: 決定的な window 重複除去で key ごとの最新バージョンを残し、COALESCE(CustomerKey, -1) を使う LEFT JOIN で遅延到着 dimension による fact 金額の欠落を防ぎます。
+  wrong:
+    a: ソートなしの dropDuplicates は任意のバージョンを選びます。さらに INNER JOIN で dimension に対応しない売上行が黙って削除されます。
+    b: 有効な売上行を削除すると合計が失われます。Header 金額を line に結合すると fan-out の二重計上が発生します。
+    d: 未知の数値を 0 にすると平均がゆがみ、ingestion_date による集計で遅延到着 event の日付を誤ります。

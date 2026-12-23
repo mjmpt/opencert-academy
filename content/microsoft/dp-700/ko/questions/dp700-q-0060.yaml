@@ -1,0 +1,20 @@
+id: dp700-q-0060
+exam: dp-700
+lang: ko
+scenario: dispatcher Real-Time Dashboard가 왼쪽의 수십억 행 VehicleTelemetry 테이블을 오른쪽의 5,000행 FleetRegistry 테이블과 조인하는 KQL 쿼리를 실행합니다. EventTime 필터는 조인 후 적용되어 쿼리에서 E_LOW_MEMORY_CONDITION 오류가 자주 발생합니다.
+question: 메모리 병목을 가장 효과적으로 해결하는 쿼리 변경은 무엇입니까?
+options:
+- id: a
+  text: EventTime 필터를 전체 열에 대한 선행 와일드카드 문자열 검색으로 바꿉니다.
+- id: b
+  text: 먼저 EventTime으로 VehicleTelemetry를 필터링하고 필요한 열만 투영한 뒤 작은 FleetRegistry 테이블을 조인의 왼쪽에 둡니다.
+- id: c
+  text: 쿼리를 바꾸지 않고 Hot cache 보존을 14일에서 365일로 늘립니다.
+- id: d
+  text: T-SQL 쿼리에서 WHERE YEAR(EventTime) = 2026을 사용해 SELECT *를 실행합니다.
+explanation:
+  correct: KQL은 EventTime 필터가 앞에 있으면 extent를 제거할 수 있으며 조인의 왼쪽을 사용해 메모리 해시 테이블을 만듭니다. 먼저 필터링하고 필요한 열만 투영한 후 더 작은 차원을 왼쪽에 두면 메모리 사용량이 크게 줄어듭니다.
+  wrong:
+    a: 선행 와일드카드 검색은 인덱스 사용을 막고 비용이 큰 전체 텍스트 검색을 강제합니다.
+    c: Hot cache를 늘리면 SSD 공간과 비용은 증가하지만 비효율적인 KQL 조인 메모리 계획은 개선되지 않습니다.
+    d: SELECT *와 SARGable하지 않은 YEAR() 필터를 T-SQL에서 사용하면 I/O가 증가하고 row-group 제거가 제대로 이루어지지 않습니다.

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Release Manager konfiguriert eine dreistufige Fabric-Deployment-Pipeline mit Development-, Test- und Production-Workspaces. Das Team befürchtet, dass beim Bereitstellen einer Warehouse- und Lakehouse-Aktualisierung Kundenzeilen aus Test in Production überschrieben werden.",
+  "question": "Was geschieht mit vorhandenen Production-Tabellendaten, wenn der Release Manager von Test nach Production bereitstellt?",
+  "options": [
+    {"id": "a", "text": "Alle Production-Lakehouse-Tabellen werden geleert und durch Tabellenzeilen aus Test ersetzt."},
+    {"id": "b", "text": "Die Bereitstellung führt Test-Zeilen per Timestamp-Abgleich mit Production-Tabellen zusammen."},
+    {"id": "c", "text": "Die Bereitstellung wird angehalten, bis eine manuelle CSV-Sicherung in Git hochgeladen wurde."},
+    {"id": "d", "text": "Es werden nur Elementmetadaten, Code und Schemas bereitgestellt. Vorhandene Production-Daten bleiben getrennt."}
+  ],
+  "explanation": {
+    "correct": "Fabric-Deployment-Pipelines stellen Elementdefinitionen, Schemas und Code über Stufen hinweg bereit, ohne die zugrunde liegenden OneLake-Tabellendaten zu kopieren. Dadurch bleiben Production-Daten von niedrigeren Stufen getrennt.",
+    "wrong": {
+      "a": "Deployment-Pipelines leeren Production-Zeilen niemals, um Test-Datensätze zu kopieren.",
+      "b": "Bei einer Bereitstellung werden Test- und Production-Tabellen nicht automatisch zeilenweise zusammengeführt.",
+      "c": "Git speichert Elementdefinitionen statt CSV-Sicherungen von Tabellendaten. Deployment-Pipelines benötigen keine solche Sicherung."
+    }
+  }
+}

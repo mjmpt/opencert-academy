@@ -1,0 +1,43 @@
+id: dp700-q-0024
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data engineer wants one orchestrator Fabric notebook to execute four independent silver notebooks in parallel and then run a dependent gold notebook only after all four succeed, overriding each child notebook's default batch_date value.
+question: Which implementation achieves this orchestration pattern?
+options:
+- id: a
+  text: Mark a parameter cell in each child notebook and invoke notebookutils.notebook.runMultiple() with a DAG dictionary defining dependencies and args.
+- id: b
+  text: Call notebookutils.notebook.run() sequentially with parameter cells removed from child notebooks.
+- id: c
+  text: Place all five notebooks inside an Eventstream Manage fields operator.
+- id: d
+  text: Use notebookutils.fs.ls() to trigger parallel execution of the child notebook paths.
+answer:
+- a
+explanation:
+  correct: notebookutils.notebook.runMultiple() accepts a DAG dictionary with dependencies and args to run independent notebooks concurrently before launching dependent steps, while marked parameter cells allow clean overrides.
+  wrong:
+    b: Sequential run() calls do not execute independent notebooks in parallel, and removing parameter cells blocks clean overrides.
+    c: Eventstream transforms streaming event rows and cannot orchestrate PySpark notebook DAGs.
+    d: notebookutils.fs.ls() lists files in storage and cannot execute notebooks.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/notebook-utilities
+  title: Microsoft Fabric notebook utilities (notebookutils) (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - notebookutils
+  - dag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

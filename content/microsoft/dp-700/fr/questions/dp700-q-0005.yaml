@@ -1,0 +1,29 @@
+id: dp700-q-0005
+exam: dp-700
+lang: fr
+scenario: Un administrateur d’espace de travail ouvre Paramètres de l’espace de travail, OneLake, Rapport de stockage
+  pour examiner l’augmentation du stockage d’un espace Finance. Après avoir lancé une actualisation une heure plus
+  tôt, un deuxième administrateur clique plusieurs fois sur Actualiser, en espérant voir les tailles mises à jour
+  après la suppression d’un gros fichier de test. Les chiffres ne changent pas.
+question: Pourquoi le rapport de stockage affiche-t-il toujours les chiffres précédents ?
+options:
+- id: a
+  text: Le rapport affiche pendant un certain temps les résultats mis en cache. Des actualisations répétées ne relancent
+    donc pas immédiatement le scan.
+- id: b
+  text: Les rapports de stockage suivent uniquement les unités de capacité de calcul, pas les fichiers OneLake supprimés.
+- id: c
+  text: Le rapport de stockage ne s’actualise que lorsque l’espace de travail est déplacé vers un nouveau domaine.
+- id: d
+  text: Seuls les administrateurs de capacité peuvent supprimer des fichiers comptabilisés dans le rapport de stockage.
+explanation:
+  correct: Le rapport de stockage OneLake met en cache les résultats d’actualisation pendant une certaine période
+    et partage cette vue en cache entre les administrateurs de l’espace de travail. Une actualisation immédiate
+    renvoie donc l’instantané existant.
+  wrong:
+    b: Le rapport de stockage mesure la taille des éléments dans les données OneLake visibles, masquées et supprimées
+      de manière réversible, pas les unités de calcul.
+    c: L’affectation au domaine organise la propriété et la gouvernance. Elle ne déclenche pas le recalcul du rapport
+      de stockage.
+    d: Les rôles d’espace de travail avec accès en écriture peuvent gérer les éléments de l’espace. Le délai du
+      cache du rapport n’est pas lié à la propriété des rôles.

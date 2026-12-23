@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0037",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "資料工程師在 Eventstream 中使用 Edit 模式設定了 Filter 運算子和 Eventhouse 目標，還準備將筆記本中測試過的持續 PySpark 流式作業部署到生產環境。",
+  "question": "哪組操作能正確地將兩種流式工作負載投入生產？",
+  "options": [
+    {
+      "id": "a",
+      "text": "保留 Eventstream 草稿模式，並永久打開互動式筆記本標籤頁"
+    },
+    {
+      "id": "b",
+      "text": "每次重新啟動前刪除檢查點資料夾，並禁用 Enhanced capabilities"
+    },
+    {
+      "id": "c",
+      "text": "將 Eventstream 導出到 Git，並省略 awaitTermination() 以便驅動程序快速退出"
+    },
+    {
+      "id": "d",
+      "text": "在 Eventstream 中單擊 Publish，並將持續 PySpark 流部署為調用 awaitTermination() 的 Spark Job Definition"
+    }
+  ],
+  "explanation": {
+    "correct": "Eventstream 轉換只有在發佈後才會生效。生產持續 Spark 流式作業應部署在 Spark Job Definition 中，並使用 awaitTermination() 讓驅動程序可靠執行並從檢查點恢復。",
+    "wrong": {
+      "a": "草稿狀態的 Eventstream 編輯不會處理實時流量，互動式筆記本關閉後也會超時。",
+      "b": "刪除檢查點會丟失偏移量狀態，禁用 Enhanced capabilities 會移除高級多分支轉換。",
+      "c": "省略 awaitTermination() 會使 Spark 作業驅動程序在處理事件前立即退出。"
+    }
+  }
+}

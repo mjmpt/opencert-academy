@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0039",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un gateway di pagamento vuole generare un avviso antifrode in tempo reale solo quando una carta supera cinque transazioni rifiutate in qualsiasi intervallo mobile di due minuti. L'output deve essere emesso solo quando un evento entra o esce dalla finestra, per evitare aggiornamenti duplicati nei periodi senza attività.",
+  "question": "Quale funzione di finestra per lo streaming corrisponde a questo requisito preciso?",
+  "options": [
+    {"id": "a", "text": "Sliding window (2 minuti)"},
+    {"id": "b", "text": "Tumbling window (2 minuti)"},
+    {"id": "c", "text": "Snapshot window"},
+    {"id": "d", "text": "Session window (intervallo di inattività di 2 minuti)"}
+  ],
+  "explanation": {
+    "correct": "Una sliding window valuta continuamente intervalli fissi sovrapposti ed emette output solo quando un evento entra o esce dalla finestra. Rileva picchi distribuiti tra i confini dei bucket senza emettere aggiornamenti durante intervalli inattivi.",
+    "wrong": {
+      "b": "Le tumbling window non si sovrappongono: tre rifiuti alle 00:01:55 e tre alle 00:02:05 cadono in bucket diversi e l'avviso non scatta.",
+      "c": "Le snapshot window raggruppano solo gli eventi con lo stesso timestamp esatto, non un intervallo di due minuti.",
+      "d": "Le session window crescono dinamicamente finché non si verifica un intervallo di inattività, invece di imporre un confine mobile fisso di due minuti."
+    }
+  }
+}

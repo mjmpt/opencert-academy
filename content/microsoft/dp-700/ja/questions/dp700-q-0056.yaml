@@ -1,0 +1,20 @@
+id: dp700-q-0056
+exam: dp-700
+lang: ja
+scenario: Bronze landing table は Spark の継続的で大量な append を受け取り、Silver ETL notebook が 1 日 1 回だけ読みます。下流の gold serving table は何十もの Power BI Direct Lake report で使われています。
+question: 2 つの layer で V-Order をどう設定すべきですか？
+options:
+- id: a
+  text: Write-heavy bronze table では V-Order を無効にし、read-heavy gold serving table では有効にする。
+- id: b
+  text: Bronze table だけで V-Order を有効にし、gold table では無効にする。
+- id: c
+  text: すべての bronze append micro-batch で V-Order の代わりに `VACUUM` を実行する。
+- id: d
+  text: T-SQL で SELECT query を実行するときだけ、V-Order を global に有効にする。
+explanation:
+  correct: V-Order は write 時の CPU overhead (約 15 percent) と引き換えに、Spark、SQL、Direct Lake 全体の read を速くします。Write-heavy な bronze table では無効にし、gold serving table では有効にすると ingestion と BI read の両方を最適化できます。
+  wrong:
+    b: Bronze だけに V-Order を有効にすると、read gain が小さい場所で write overhead がかかり、Direct Lake gold report の高速化を逃します。
+    c: '`VACUUM` は write-time Parquet encoding を行わず、V-Order の代わりになりません。'
+    d: V-Order は write または `OPTIMIZE` 中に Parquet file へ適用される write-time 最適化です。`SELECT` の実行時ではありません。

@@ -1,0 +1,31 @@
+id: dp700-q-0010
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A release manager configures a three-stage Fabric deployment pipeline connecting Development, Test, and Production workspaces. The team worries that promoting a Warehouse and Lakehouse update will overwrite Production customer rows with Development test rows."
+question: "What happens to existing Production table data when the release manager deploys from Test to Production?"
+options:
+  - { id: a, text: "All Production Lakehouse tables are truncated and replaced by Test table rows." }
+  - { id: b, text: "Deployment merges Test rows into Production tables using timestamp matching." }
+  - { id: c, text: "Deployment pauses until a manual CSV backup is uploaded into Git." }
+  - { id: d, text: "Only item metadata, code, and schema definitions are promoted; existing Production data stays separate." }
+answer: [d]
+explanation:
+  correct: "Fabric deployment pipelines promote item definitions, schemas, and code across stages without copying underlying OneLake table data, keeping Production data isolated from lower stages."
+  wrong:
+    a: "Deployment pipelines never truncate Production rows to copy Test records."
+    b: "No automatic row-level merge occurs between Test and Production tables during deployment."
+    c: "Git stores item definitions rather than CSV backups of table data, and pipelines do not require one."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+    title: "Overview of Fabric deployment pipelines (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["deployment pipelines", "development", "production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

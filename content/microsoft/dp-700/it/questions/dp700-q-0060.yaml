@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0060",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "La Real-Time Dashboard di un dispatcher esegue una query KQL che unisce a sinistra la tabella VehicleTelemetry con miliardi di righe e a destra la piccola FleetRegistry con 5.000 righe, applicando il filtro EventTime dopo l'unione. La query raggiunge spesso E_LOW_MEMORY_CONDITION.",
+  "question": "Quale riscrittura risolve più efficacemente il collo di bottiglia della memoria?",
+  "options": [
+    {"id": "a", "text": "Sostituire il filtro EventTime con una ricerca di stringhe con wildcard iniziale su tutte le colonne."},
+    {"id": "b", "text": "Filtrare prima VehicleTelemetry per EventTime, proiettare solo le colonne necessarie e posizionare FleetRegistry, la tabella più piccola, sul lato sinistro dell'unione."},
+    {"id": "c", "text": "Aumentare la conservazione del hot cache da 14 a 365 giorni senza modificare la query."},
+    {"id": "d", "text": "Eseguire SELECT * tramite una query T-SQL usando WHERE YEAR(EventTime) = 2026."}
+  ],
+  "explanation": {
+    "correct": "KQL scarta gli extent quando i filtri EventTime compaiono per primi e crea la tabella hash in memoria dal lato sinistro dell'unione. Filtrare presto, proiettare le colonne necessarie e mettere a sinistra la dimensione più piccola riduce notevolmente l'uso della memoria.",
+    "wrong": {
+      "a": "Le ricerche con wildcard iniziale impediscono l'uso degli indici e forzano costose scansioni del testo completo.",
+      "c": "Ampliare il hot cache aumenta lo spazio occupato su SSD e i costi senza correggere il piano di join KQL inefficiente.",
+      "d": "Usare SELECT * e un filtro YEAR() non SARGable in T-SQL aumenta l'I/O e impedisce il pruning delle rowgroup."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0021",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Ogni sera un fornitore esterno deposita 400 piccoli file CSV in 20 secondi. Quando un trigger di archiviazione Fabric avvia una pipeline con notebook PySpark dedicato per ogni file in arrivo, decine di esecuzioni restano in coda o falliscono perché la concorrenza delle sessioni Spark è esaurita.",
+  "question": "Quale modifica all'orchestrazione gestisce meglio questo schema di caricamento intermittente?",
+  "options": [
+    {"id": "a", "text": "Archiviare prima i file e poi eseguire un solo notebook pianificato o in micro-batch per elaborare insieme tutti i file in attesa."},
+    {"id": "b", "text": "Cambiare il notebook da Python a Scala senza modificare la granularità del trigger."},
+    {"id": "c", "text": "Impostare 10 tentativi con intervallo di 5 secondi per l'attività notebook associata a ogni file."},
+    {"id": "d", "text": "Spostare il workspace in un altro dominio Fabric per raddoppiare la concorrenza Spark."}
+  ],
+  "explanation": {
+    "correct": "Raggruppare i file piccoli prima di avviare Spark evita centinaia di sessioni contemporanee, protegge dai limiti di capacità e riduce i costi dovuti ai file di piccole dimensioni.",
+    "wrong": {
+      "b": "Cambiare linguaggio non impedisce la richiesta di 400 sessioni Spark simultanee.",
+      "c": "Tentativi frequenti e ravvicinati aumentano la contesa per le sessioni durante un picco, invece di ridurre gli avvii simultanei.",
+      "d": "I domini Fabric organizzano governance e responsabilità, ma non aumentano i limiti di concorrenza Spark."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0025",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um pipeline incremental Warehouse extrai linhas usando uma marca d'água ModifiedDate armazenada em uma control table. Na terça-feira passada, o pipeline atualizou LastWatermark para o horário atual no início do trabalho e depois falhou durante a inserção de linhas na tabela de destino.",
+  "question": "Como o pipeline deve gerenciar as atualizações da marca d'água para evitar ignorar linhas silenciosamente após uma falha?",
+  "options": [
+    {"id": "a", "text": "Avançar a marca d'água na atividade Lookup antes de ler as linhas de origem."},
+    {"id": "b", "text": "Remover o limite superior para que cada consulta leia apenas ModifiedDate > LastWatermark."},
+    {"id": "c", "text": "Redefinir LastWatermark para 1900-01-01 após cada execução bem-sucedida do pipeline."},
+    {"id": "d", "text": "Capturar um limite superior @NewWatermark antes da extração e salvá-lo somente após a carga de destino terminar com sucesso."}
+  ],
+  "explanation": {
+    "correct": "Fixar os limites inferior e superior da marca d'água evita condições de corrida durante a extração. Atualizar a control table só depois do commit da carga de destino permite repetir com segurança a mesma janela após uma falha.",
+    "wrong": {
+      "a": "Avançar a marca d'água antes da carga de dados omite linhas permanentemente se a gravação posterior falhar.",
+      "b": "Sem limite superior, linhas confirmadas enquanto a extração está em execução podem ser perdidas.",
+      "c": "Redefinir para 1900-01-01 transforma cada execução incremental em uma recarga completa e cara."
+    }
+  }
+}

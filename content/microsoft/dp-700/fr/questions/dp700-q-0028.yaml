@@ -1,0 +1,27 @@
+id: dp700-q-0028
+exam: dp-700
+lang: fr
+scenario: Un ingénieur des données planifie l’exécution de Spark Structured Streaming afin de traiter toutes les
+  15 minutes les événements IoT incrémentiels dans une table Delta. L’équipe veut que chaque tâche reprenne à partir
+  de la progression de la source enregistrée, puis s’arrête après le traitement des entrées disponibles.
+question: Quelle configuration de déclencheur et de checkpoint répond aux deux exigences ?
+options:
+- id: a
+  text: Utiliser trigger(processingTime='1 second') et partager un dossier de checkpoint entre toutes les tâches.
+- id: b
+  text: Définir outputMode('complete') sans watermark et exécuter en continu dans un notebook ouvert.
+- id: c
+  text: Omettre checkpointLocation afin que Spark recalcule les offsets à partir de l’historique Git.
+- id: d
+  text: Utiliser trigger(availableNow=True) avec un checkpointLocation unique dédié à la requête de streaming.
+explanation:
+  correct: trigger(availableNow=True) traite les entrées disponibles puis arrête la requête. Un checkpointLocation
+    durable et réservé à cette requête permet aux exécutions planifiées compatibles de reprendre les offsets et
+    l’état de la source enregistrés.
+  wrong:
+    a: Un déclencheur toutes les secondes maintient le calcul en exécution continue, et le partage des dossiers
+      de checkpoint corrompt l’état du flux.
+    b: Le mode complete réécrit continuellement toutes les tables agrégées. Les notebooks interactifs ne conviennent
+      pas aux calendriers de production.
+    c: Git ne suit pas les offsets de streaming. Supprimer les checkpoints entraîne un retraitement complet ou la
+      perte de l’état.

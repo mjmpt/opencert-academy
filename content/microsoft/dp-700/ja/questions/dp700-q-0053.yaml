@@ -1,0 +1,20 @@
+id: dp700-q-0053
+exam: dp-700
+lang: ja
+scenario: Platform team は Fabric workspace で source Lakehouse を削除し、まったく同じ display name で作り直しました。直後から、その source を指す downstream Lakehouse OneLake shortcut が "The target is not valid" で失敗し、Direct Lake semantic model も壊れました。
+question: Shortcut failure の原因と修復方法はどれですか？
+options:
+- id: a
+  text: Item の再作成で workspace region が変わったため、両 workspace を新しい capacity に移行する。
+- id: b
+  text: Shortcut cache は 5 分で失効するため、何も変更せず待つ。
+- id: c
+  text: Source Lakehouse の再作成で内部 item ID が変わった。Shortcut を削除して作り直し、semantic model を refresh する。
+- id: d
+  text: Target Lakehouse で V-Order を有効にし、shortcut metadata を自動再構築する。
+explanation:
+  correct: Internal OneLake shortcut は display name ではなく、target item の一意な ID に bind します。Shortcut を作り直すと新しい GUID に再 bind され、semantic model を refresh すると Direct Lake binding が更新されます。
+  wrong:
+    a: 同じ workspace 内で item を作り直しても workspace の capacity region は変わりません。
+    b: Invalid になった item ID は待つだけでは復旧しません。
+    d: V-Order は Delta table 内の Parquet layout を最適化しますが、壊れた OneLake shortcut target は修復しません。

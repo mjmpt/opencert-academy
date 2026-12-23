@@ -1,0 +1,20 @@
+id: dp700-q-0034
+exam: dp-700
+lang: ko
+scenario: silver Lakehouse 테이블에 서로 다른 UpdatedAt 타임스탬프를 가진 동일 order_line_id의 중복 업데이트가 들어옵니다. 일부 fact 레코드는 해당 고객 행이 DimCustomer에 생성되기 전에 도착합니다.
+question: 수익을 누락하지 않으면서 정확한 주문 합계를 유지하는 변환 조합은 무엇입니까?
+options:
+- id: a
+  text: 정렬 없이 dropDuplicates(['order_line_id'])를 호출하고 DimCustomer와 INNER JOIN합니다.
+- id: b
+  text: CustomerId가 없는 모든 행을 제거한 뒤 주문 머리글을 주문 행과 직접 조인합니다.
+- id: c
+  text: UpdatedAt DESC로 order_line_id별 ROW_NUMBER()를 계산해 rn = 1인 최신 행만 남기고, DimCustomer에 LEFT JOIN한 뒤 키가 없으면 -1을 사용합니다.
+- id: d
+  text: 누락된 숫자 금액을 0으로 바꾸고 ingestion_date로만 집계합니다.
+explanation:
+  correct: 결정적 윈도우 중복 제거는 키별 최신 버전을 보존합니다. COALESCE(CustomerKey, -1)을 사용하는 LEFT JOIN은 늦게 도착한 차원에 대한 fact 금액도 유지합니다.
+  wrong:
+    a: 정렬하지 않은 dropDuplicates는 임의 버전을 선택하고 INNER JOIN은 차원에 대응되는 행이 없는 수익 데이터를 조용히 제거합니다.
+    b: 유효한 수익 행을 삭제하면 재무 합계가 줄고, 머리글 금액을 주문 행과 조인하면 다대일 fan-out으로 이중 계산됩니다.
+    d: 알 수 없는 숫자를 0으로 바꾸면 평균이 왜곡되고 ingestion_date로 그룹화하면 늦게 도착한 이벤트의 실제 날짜가 잘못 배정됩니다.

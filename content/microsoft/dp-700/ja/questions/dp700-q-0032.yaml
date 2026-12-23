@@ -1,0 +1,20 @@
+id: dp700-q-0032
+exam: dp-700
+lang: ja
+scenario: ある企業は運用中の Azure SQL Database を使っています。ソース database への負荷を最小限にし、独自 ETL pipeline を作成せずに、OneLake で常に同期されたクエリ可能な Delta Parquet replica を必要としています。
+question: この要件を満たす Fabric 機能はどれですか？
+options:
+- id: a
+  text: SQL connection string を指す `Tables/` 内の OneLake shortcut。
+- id: b
+  text: 読み取り専用 SQL analytics endpoint を持つ mirrored database item を作る database mirroring。
+- id: c
+  text: 週次で全 table overwrite を行う Dataflow Gen2。
+- id: d
+  text: Database row を含む Fabric Git integration commit。
+explanation:
+  correct: Fabric database mirroring は Azure SQL Database などの運用 database を、独自 ETL pipeline なしで管理された Delta table として OneLake に継続的に複製し、読み取り専用 SQL analytics endpoint を公開します。
+  wrong:
+    a: Shortcut は object または Delta table のストレージを仮想化します。ライブ transaction の Azure SQL database は対象にしません。
+    c: 週次の全件上書きはデータが古くなり、連続した低遅延複製ではなく重い抽出負荷を追加します。
+    d: Git integration が追跡するのは定義とスキーマだけです。Database row は保存しません。

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0058",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um pipeline noturno Fabric Data Factory copia 80 tabelas operacionais independentes para um Fabric Data Warehouse dentro de um loop ForEach configurado com Sequential habilitado. A execução agora leva quase quatro horas, embora a origem aceite concorrência moderada.",
+  "question": "Que ajustes de pipeline e carga devem ser aplicados primeiro?",
+  "options": [
+    {"id": "a", "text": "Converter cada Copy activity em um loop T-SQL INSERT VALUES de uma linha dentro de um stored procedure."},
+    {"id": "b", "text": "Desabilitar Sequential no ForEach com um batchCount controlado e substituir recargas completas por marcas d'água incrementais."},
+    {"id": "c", "text": "Forçar a cópia de todas as tabelas em um único arquivo CSV não particionado e uma thread."},
+    {"id": "d", "text": "Aumentar as novas tentativas de 1 para 10 em cada Copy activity sequencial."}
+  ],
+  "explanation": {
+    "correct": "Paralelizar cargas de tabelas independentes com uma quantidade limitada de lotes ForEach reduz o tempo total. Trocar recargas completas por marcas d'água incrementais diminui dados lidos, tráfego de rede e consumo de CU.",
+    "wrong": {
+      "a": "Loops INSERT VALUES linha a linha são muito mais lentos que Copy activity ou COPY INTO em massa.",
+      "c": "Forçar staging CSV não particionado em uma única thread cria gargalo e remove o paralelismo.",
+      "d": "Aumentar novas tentativas não acelera uma execução sequencial que já funciona corretamente."
+    }
+  }
+}

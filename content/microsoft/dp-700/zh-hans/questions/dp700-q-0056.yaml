@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0056",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Bronze 暂存表持续接收大量 Spark 追加写入，Silver ETL 笔记本每天只读取一次。下游 Gold 服务表则为数十份 Power BI Direct Lake 报表提供数据。",
+  "question": "团队应如何为这两个层配置 V-Order？",
+  "options": [
+    {
+      "id": "a",
+      "text": "对写入密集的 Bronze 表禁用 V-Order，对读取密集的 Gold 服务表启用 V-Order"
+    },
+    {
+      "id": "b",
+      "text": "只对 Bronze 表启用 V-Order，对 Gold 表禁用"
+    },
+    {
+      "id": "c",
+      "text": "在每次 Bronze 追加微批次上用 VACUUM 取代 V-Order"
+    },
+    {
+      "id": "d",
+      "text": "仅在使用 T-SQL 执行 SELECT 查询时全局启用 V-Order"
+    }
+  ],
+  "explanation": {
+    "correct": "V-Order 会增加写入时 CPU 开销（约 15%），以换取 Spark、SQL 和 Direct Lake 中更快的读取。对写入密集的 Bronze 表关闭它，并在 Gold 服务表启用它，可同时优化引入和 BI 读取。",
+    "wrong": {
+      "b": "只在 Bronze 上启用会把写入开销用在读取收益较小的地方，还会使 Direct Lake Gold 报表无法获得 V-Order 速度提升。",
+      "c": "VACUUM 不会执行写入时的 Parquet 编码，也不能替代 V-Order。",
+      "d": "V-Order 是在写入或运行 OPTIMIZE 时应用于 Parquet 文件的写入时优化，不会在执行 SELECT 时生效。"
+    }
+  }
+}

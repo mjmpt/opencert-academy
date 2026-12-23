@@ -1,0 +1,20 @@
+id: dp700-q-0009
+exam: dp-700
+lang: ja
+scenario: チームは Git 接続済みのワークスペースで Fabric Data Warehouse を管理しています。壊れた SQL view 参照を検出し、Test warehouse を更新する前にスキーマ変更のプレビューを行う、自動 pull request チェックが必要です。
+question: Fabric Warehouse のソース管理に適合する成果物とツールの組み合わせはどれですか？
+options:
+- id: a
+  text: CSV の行データを Azure Repos にエクスポートし、マージ前に手作業で差分を確認する。
+- id: b
+  text: すべてのテーブルを 1 つの非構造化 README ファイルに格納し、Power Query で検証する。
+- id: c
+  text: Warehouse の SQL database project を `.dacpac` 成果物にビルドし、SqlPackage で deployment report を確認する。
+- id: d
+  text: OneLake shortcut caching policy を実行して、SQL stored procedure の構文を検証する。
+explanation:
+  correct: Fabric は Warehouse スキーマを宣言型 SQL database project として、個別の `.sql` ファイルと `.sqlproj` ファイルに保存します。`.dacpac` にコンパイルして SqlPackage の deployment report を生成すると、参照エラーを検出し、デプロイ前にスキーマ差分を確認できます。
+  wrong:
+    a: CSV エクスポートはデータ行を保存するもので、宣言型 SQL スキーマ定義や参照検証は行いません。
+    b: Power Query はリレーショナル Warehouse スキーマをコンパイルしたり、オブジェクト間の SQL 参照を検査したりできません。
+    d: Shortcut caching は外部ファイルの読み取り遅延を減らす機能で、T-SQL スキーマを検証しません。

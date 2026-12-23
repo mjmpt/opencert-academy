@@ -1,0 +1,31 @@
+id: dp700-q-0033
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer must translate a SQL query into KQL for an Eventhouse table BronzeMeters: SELECT region, CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = 'OK' GROUP BY region, CAST(ts AS DATE) HAVING SUM(kwh) > 10000."
+question: "Which KQL query produces the equivalent result?"
+options:
+  - { id: a, text: "BronzeMeters | summarize total = sum(kwh) by region | having total > 10000" }
+  - { id: b, text: "BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)" }
+  - { id: c, text: "BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total > 10000" }
+  - { id: d, text: "BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc" }
+answer: [c]
+explanation:
+  correct: "KQL pipes operations sequentially: filter raw rows with where status == 'OK', group into daily buckets using summarize ... by region, d = bin(ts, 1d), and apply a second where clause after summarize to emulate SQL HAVING."
+  wrong:
+    a: "KQL does not have a having operator, and it omits both the status filter and daily binning."
+    b: "Filtering on total before summarize references an aggregated column that does not exist yet."
+    d: "filter and group by with single = are not valid KQL aggregation syntax."
+sources:
+  - url: https://learn.microsoft.com/en-us/kusto/query/bin-function
+    title: "bin() function in KQL (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["bin(", "summarize"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

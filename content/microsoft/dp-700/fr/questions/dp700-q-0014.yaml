@@ -1,0 +1,27 @@
+id: dp700-q-0014
+exam: dp-700
+lang: fr
+scenario: Un auditeur externe doit exécuter des requêtes T-SQL en lecture seule sur des tables sélectionnées via
+  un point de terminaison SQL analytics de Lakehouse où la sécurité au niveau des lignes SQL est appliquée. L’auditeur
+  ne doit pas lire directement les fichiers Parquet bruts avec des notebooks Spark.
+question: Quelle autorisation de partage au niveau de l’élément faut-il accorder sur le Lakehouse ?
+options:
+- id: a
+  text: ReadData uniquement, sans cocher ReadAll
+- id: b
+  text: Reshare sans Read ni ReadData
+- id: c
+  text: ReadAll uniquement, sans cocher ReadData
+- id: d
+  text: ReadAll avec le rôle Contributor dans l’espace de travail
+explanation:
+  correct: ReadData autorise les requêtes de données via le point de terminaison SQL analytics, où les stratégies
+    de sécurité SQL s’appliquent. En laissant ReadAll décoché, vous empêchez la lecture directe des fichiers Spark
+    ou OneLake qui pourrait contourner les règles réservées à SQL.
+  wrong:
+    b: Reshare contrôle la délégation du partage. Cette autorisation n’accorde pas l’exécution de requêtes via le
+      point de terminaison SQL.
+    c: ReadAll expose à Spark les fichiers bruts sous-jacents dans OneLake et n’applique pas les règles du point
+      de terminaison SQL.
+    d: Contributor accorde des droits de modification et contourne les restrictions de données du rôle Viewer. ReadAll
+      expose également les fichiers bruts.

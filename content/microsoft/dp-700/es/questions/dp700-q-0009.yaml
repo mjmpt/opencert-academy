@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0009",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un equipo administra un Fabric Data Warehouse en un espacio de trabajo conectado a Git y quiere comprobaciones automáticas de pull request que detecten referencias rotas de SQL view y muestren los cambios de esquema antes de actualizar el Warehouse de Test.",
+  "question": "¿Qué combinación de artefacto y herramienta se ajusta al control de código fuente de Fabric Warehouse?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Exportar volcados de filas CSV a Azure Repos y compararlos manualmente antes de cada integración."
+    },
+    {
+      "id": "b",
+      "text": "Guardar todas las tablas en un único archivo README sin estructura y validarlas con Power Query."
+    },
+    {
+      "id": "c",
+      "text": "Compilar el proyecto SQL database del Warehouse en un artefacto .dacpac y revisar un informe de implementación con SqlPackage."
+    },
+    {
+      "id": "d",
+      "text": "Ejecutar la directiva de caché de OneLake shortcut para validar la sintaxis de un stored procedure SQL."
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric serializa los esquemas de Warehouse como proyectos SQL database declarativos, con archivos .sql individuales y un archivo .sqlproj. Compilar en un .dacpac y generar un informe de implementación de SqlPackage detecta errores de referencia y permite revisar el schema drift antes de implementar.",
+    "wrong": {
+      "a": "Los volcados CSV exportan filas de datos, no definiciones declarativas de esquema SQL ni validación de referencias.",
+      "b": "Power Query no compila esquemas relacionales de Warehouse ni comprueba referencias SQL entre objetos.",
+      "d": "La caché de shortcut mejora la latencia de lectura de archivos externos y no valida esquemas T-SQL."
+    }
+  }
+}

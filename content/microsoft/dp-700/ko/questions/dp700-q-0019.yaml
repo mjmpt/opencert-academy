@@ -1,0 +1,20 @@
+id: dp700-q-0019
+exam: dp-700
+lang: ko
+scenario: Python이나 T-SQL 기술이 없는 마케팅 분석가가 월간 캠페인 스프레드시트(10MB)와 SharePoint 조회 목록을 결합하고, 시각적 열 정리 단계를 적용한 뒤 결과를 Fabric Lakehouse 테이블에 기록해야 합니다.
+question: 이 요구 사항에 가장 적합한 Fabric 도구는 무엇입니까?
+options:
+- id: a
+  text: Python으로 작성한 Apache Airflow DAG.
+- id: b
+  text: 계속 실행되는 Spark Structured Streaming 작업 정의.
+- id: c
+  text: Eventhouse 내 KQL update policy.
+- id: d
+  text: 로우 코드 Power Query 환경을 사용하는 Dataflow Gen2.
+explanation:
+  correct: Dataflow Gen2는 300개 이상의 로우 코드 Power Query 변환을 제공합니다. 소규모 또는 중간 규모 스프레드시트와 조회 테이블을 Lakehouse나 Warehouse로 준비하는 분석가에게 적합합니다.
+  wrong:
+    a: Airflow DAG는 Python 작성이 필요하며 시각적 스프레드시트 준비보다 워크플로를 조정하는 데 사용됩니다.
+    b: 연속 Spark streaming은 매월 처리하는 소규모 스프레드시트에 불필요한 코드와 상시 컴퓨팅을 추가합니다.
+    c: KQL update policy는 Eventhouse 테이블로 수집한 대용량 스트리밍 원격 분석을 변환합니다.

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0012",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "在 Fabric 商業租戶中，一名開發人員是部署pipeline的 Admin，也是待部署語意模型的所有者。開發人員在 Test 中是 Member，在 Production 中是 Viewer。兩個階段都已分配工作區。",
+  "question": "為什麼部署到 Production 會失敗或不可用？",
+  "options": [
+    {
+      "id": "a",
+      "text": "部署規則禁止將語意模型提升到 Test 階段之後"
+    },
+    {
+      "id": "b",
+      "text": "部署要求在源和目標工作區都擁有 Contributor 或更高角色"
+    },
+    {
+      "id": "c",
+      "text": "部署pipeline只能有兩個階段，除非移除 Git 整合"
+    },
+    {
+      "id": "d",
+      "text": "Viewer 只能在向後部署期間部署到 Production"
+    }
+  ],
+  "explanation": {
+    "correct": "在商業租戶的現有工作區之間部署內容時，pipeline Admin 還需要在兩個工作區中都擁有 Contributor 或更高角色。Test 中的 Member 滿足此要求。Production 中的 Viewer 無法部署變更。",
+    "wrong": {
+      "a": "部署規則專門支援在提升到 Test 和 Production 時重定向語意模型資料源。",
+      "c": "部署pipeline支援 2 到 10 個階段，也能與 Git 整合共存。",
+      "d": "向後部署同樣要求目標工作區具有寫入角色，Viewer 不夠。"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0058",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Una pipeline Fabric Data Factory notturna copia 80 tabelle operative indipendenti in un Fabric Data Warehouse, all'interno di un ciclo ForEach configurato con Sequential attivato. Ora l'esecuzione richiede quasi quattro ore, anche se l'origine gestisce una concorrenza moderata.",
+  "question": "Quali modifiche alla pipeline e al caricamento dovrebbe applicare per prime?",
+  "options": [
+    {"id": "a", "text": "Convertire ogni attività Copy in un ciclo di singoli INSERT VALUES T-SQL dentro una stored procedure."},
+    {"id": "b", "text": "Disattivare Sequential nel ciclo ForEach con un batchCount controllato e sostituire i ricaricamenti completi con watermark incrementali."},
+    {"id": "c", "text": "Forzare tutte le tabelle a passare da un singolo file CSV non partizionato con un solo thread."},
+    {"id": "d", "text": "Aumentare da 1 a 10 il numero di tentativi di ogni attività Copy sequenziale."}
+  ],
+  "explanation": {
+    "correct": "Parallelizzare i caricamenti di tabelle indipendenti con batch ForEach limitati riduce la durata complessiva. Passare dai ricaricamenti completi ai watermark incrementali riduce i dati letti, il trasferimento di rete e il consumo di CU.",
+    "wrong": {
+      "a": "I cicli di INSERT VALUES riga per riga sono molto più lenti delle attività Copy in blocco o di COPY INTO.",
+      "c": "Lo staging CSV non partizionato e a thread singolo crea un collo di bottiglia e perde parallelismo.",
+      "d": "Aumentare i tentativi non accelera un'esecuzione sequenziale che sta già funzionando correttamente."
+    }
+  }
+}

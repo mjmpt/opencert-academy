@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0038",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "原始 JSON 付款负载到达 Eventhouse 暂存表。工程师需要在引入时同步解析每一批并转换为类型化列，确保错误解析不会静默丢失；此外还需要对 5 分钟结算总额进行快速仪表板查找。",
+  "question": "哪组 KQL 功能能同时满足这两个要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "用于结算总额的非事务性 update policy，以及用于 JSON 解析的动态数据掩码规则"
+    },
+    {
+      "id": "b",
+      "text": "用于 JSON 解析的 Git 提交钩子，以及用于结算总额的标准 CSV OneLake shortcut"
+    },
+    {
+      "id": "c",
+      "text": "用于引入时 JSON 解析的事务性 update policy (IsTransactional: true)，以及用于 5 分钟聚合的 materialized view"
+    },
+    {
+      "id": "d",
+      "text": "用于同步原子行解析的 materialized view，以及用于仪表板的管道 Lookup 活动"
+    }
+  ],
+  "explanation": {
+    "correct": "将 IsTransactional: true 设在 update policy 上后，逐行解析会同步运行；如果发生解析错误，源数据引入会原子失败。Materialized view 会在后台异步增量维护预聚合摘要，以加快仪表板查询。",
+    "wrong": {
+      "a": "非事务性策略允许转换失败时静默丢弃数据，DDM 也不会解析 JSON。",
+      "b": "Git 钩子不会执行实时引入转换，CSV shortcut 也不会维护增量 KQL 摘要。",
+      "d": "Materialized view 在后台异步更新，不能执行同步事务解析。"
+    }
+  }
+}

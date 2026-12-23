@@ -1,0 +1,20 @@
+id: dp700-q-0042
+exam: dp-700
+lang: ko
+scenario: 분석 팀은 pipeline, 노트북, Real-Time Intelligence 항목의 구조화된 실행 로그를 보존하고 KQL 쿼리로 실패를 연관 분석하며 여러 주에 걸친 사용자 지정 P95 기간 dashboard를 만들려고 합니다.
+question: 작업 영역 관리자는 어떤 기능을 사용하도록 설정해야 합니까?
+options:
+- id: a
+  text: 기본 의미 체계 모델의 예약 새로 고침 실패 이메일
+- id: b
+  text: 작업 영역 Lakehouse 설정의 자동 테이블 압축
+- id: c
+  text: 전용 Eventhouse에 원격 분석을 쓰는 작업 영역 모니터링
+- id: d
+  text: 기본 Spark 세션의 V-Order 쓰기 최적화
+explanation:
+  correct: 작업 영역 모니터링은 지원되는 Fabric 항목의 구조화된 로그와 메트릭을 모니터링 Eventhouse에 수집합니다. 팀은 KQL로 추세를 쿼리하고 이벤트를 연관 분석할 수 있습니다.
+  wrong:
+    a: 새로 고침 실패 이메일은 단일 의미 체계 모델 새로 고침 실패를 알리며 장기 KQL 로그 쿼리를 제공하지 않습니다.
+    b: 테이블 압축은 Delta 파일 배치와 읽기 성능을 개선하며 운영 로그를 수집하지 않습니다.
+    d: V-Order는 읽기에 적합한 Parquet 인코딩을 최적화하며 원격 분석 로그 기능은 없습니다.

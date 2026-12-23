@@ -1,0 +1,43 @@
+id: dp700-q-0002
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance workspace is assigned to the Finance domain. A user can discover a Lakehouse in the catalog but receives access denied when reading its data.
+question: Which action should the administrator take to investigate the access failure?
+options:
+- id: a
+  text: Change the workspace's business domain to grant the user access.
+- id: b
+  text: Refresh the OneLake storage report until the user can read the Lakehouse.
+- id: c
+  text: Review the user's item and data permissions separately from domain placement.
+- id: d
+  text: Endorse the Lakehouse so catalog discovery includes read permission.
+answer:
+- c
+explanation:
+  correct: Domain placement helps organize ownership and discovery. Item and data permissions govern whether the user can read the Lakehouse.
+  wrong:
+    a: Changing the domain does not by itself grant permission to read the Lakehouse.
+    b: The storage report provides item size information. Refreshing it does not grant data access.
+    d: Endorsement communicates an item's quality status. It is not an access grant.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-manage-settings
+  title: Manage Microsoft Fabric settings in OneLake catalog (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - manage domains
+  - access policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

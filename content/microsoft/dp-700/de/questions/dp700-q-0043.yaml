@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0043","exam":"dp-700","lang":"de",
+  "scenario":"Ein umfangreiches Importmodell für semantische Daten wird um 06:00 UTC aktualisiert. Gegen 09:00 UTC bemerken interaktive Power BI-Berichtsnutzer auf derselben Fabric-F64-Kapazität Verzögerungen, obwohl die Aktualisierung bereits Stunden zuvor beendet wurde.",
+  "question":"Warum kann die abgeschlossene Aktualisierung am Morgen die interaktive Leistung um 09:00 UTC noch beeinflussen?",
+  "options":[
+    {"id":"a","text":"Interaktive Berichtsabfragen starten immer bei Bedarf eine Aktualisierung des semantischen Modells."},
+    {"id":"b","text":"Aktualisierungen semantischer Modelle löschen OneLake-Verknüpfungen zwölf Stunden lang aus dem Cache."},
+    {"id":"c","text":"Hintergrundvorgänge wie geplante Aktualisierungen werden über ein 24-Stunden-Fenster geglättet."},
+    {"id":"d","text":"Die Capacity Metrics-App hält interaktive Abfragen während der Morgenstunden an."}
+  ],
+  "explanation":{
+    "correct":"Fabric glättet den Verbrauch von CU durch Hintergrundvorgänge über 24 Stunden. Eine umfangreiche Aktualisierung um 06:00 UTC trägt deshalb auch um 09:00 UTC zur geglätteten Last bei und kann zusammen mit interaktiven Spitzen eine Drosselung auslösen.",
+    "wrong":{
+      "a":"Berichtsabfragen auf Importmodellen lesen komprimierte Daten im Arbeitsspeicher und starten keine vollständige Aktualisierung des semantischen Modells.",
+      "b":"Aktualisierungen semantischer Modelle löschen keine OneLake-Verknüpfungen.",
+      "d":"Die Capacity Metrics-App meldet Telemetriedaten. Sie hält Workspace-Arbeitslasten weder an noch drosselt sie diese."
+    }
+  }
+}

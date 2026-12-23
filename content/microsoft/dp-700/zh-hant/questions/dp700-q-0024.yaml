@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0024",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "資料工程師希望一個負責編排的 Fabric 筆記本並行執行四個相互獨立的 silver 筆記本，然後只在四個都成功後執行依賴它們的 gold 筆記本，同時覆蓋每個子筆記本的預設 batch_date 值。",
+  "question": "哪種實現能實現這種編排模式？",
+  "options": [
+    {
+      "id": "a",
+      "text": "在每個子筆記本中標記參數單元格，並使用包含依賴和 args 的 DAG 字典調用 notebookutils.notebook.runMultiple()"
+    },
+    {
+      "id": "b",
+      "text": "按順序調用 notebookutils.notebook.run()，並刪除子筆記本中的參數單元格"
+    },
+    {
+      "id": "c",
+      "text": "將五個筆記本全部放入 Eventstream Manage fields 運算子中"
+    },
+    {
+      "id": "d",
+      "text": "使用 notebookutils.fs.ls() 觸發子筆記本路徑的並行執行"
+    }
+  ],
+  "explanation": {
+    "correct": "notebookutils.notebook.runMultiple() 接受包含依賴和 args 的 DAG 字典，可先併發執行獨立筆記本，再啟動依賴步驟。標記參數單元格可安全覆蓋參數。",
+    "wrong": {
+      "b": "連續調用 run() 不會並行執行獨立筆記本，刪除參數單元格也會阻止安全覆蓋。",
+      "c": "Eventstream 用於轉換流式事件行，不能編排 PySpark 筆記本 DAG。",
+      "d": "notebookutils.fs.ls() 只列出儲存中的檔案，不能執行筆記本。"
+    }
+  }
+}

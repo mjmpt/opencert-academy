@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0003",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "团队使用 Fabric Apache Airflow 作业按计划运行生产 DAG。审查发现，默认 starter pool 在不活动一段时间后会取消预配，导致首次运行延迟。延迟发生在任务启动之前。",
+  "question": "哪项更改最能满足所述运行时要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将工作区分配到新的业务域"
+    },
+    {
+      "id": "b",
+      "text": "在另一个工作区中增加笔记本的 Spark executor 内存"
+    },
+    {
+      "id": "c",
+      "text": "配置自定义 Airflow pool，并在其中验证生产 DAG"
+    },
+    {
+      "id": "d",
+      "text": "向所有工程师授予工作区 Admin 权限，使 starter pool 保持活动"
+    }
+  ],
+  "explanation": {
+    "correct": "自定义 Airflow pool 可以配置为持续活动，直到手动暂停。它能满足所报告的 Airflow 启动要求，但仍应使用有代表性的 DAG 进行验证。",
+    "wrong": {
+      "a": "域分配用于组织工作区，不会改变 Airflow pool 的生命周期。",
+      "b": "Spark executor 设置适用于 Spark 工作负载，不影响 Airflow 运行时启动。",
+      "d": "工作区 Admin 权限不会改变 starter pool 的不活动行为。"
+    }
+  }
+}

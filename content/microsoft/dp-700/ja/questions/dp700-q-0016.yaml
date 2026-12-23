@@ -1,0 +1,20 @@
+id: dp700-q-0016
+exam: dp-700
+lang: ja
+scenario: データ エンジニアは、SG-Analysts ロールに対する dbo.Employee(TaxId) の DENY SELECT を使って、Fabric Data Warehouse に列レベル セキュリティを設定しました。アナリストによると、ほかの列はすべて許可されているにもかかわらず、SELECT * FROM dbo.Employee を実行するとアクセス許可エラーになります。
+question: TaxId を保護したままエラーを避けるには、アナリストはテーブルをどうクエリすべきですか？
+options:
+- id: a
+  text: SELECT * を、読み取り許可された列だけを明示する列一覧に置き換える。
+- id: b
+  text: SELECT * が DENY ステートメントを無視するよう、アナリストをワークスペース Admin ロールに追加する。
+- id: c
+  text: 列の制限を default() を使う dynamic data masking に切り替える。
+- id: d
+  text: TaxId が null で表示されるよう、SG-Analysts に dbo.Employee の UNMASK を付与する。
+explanation:
+  correct: 列レベル セキュリティでは、拒否された列を明示的に選択した場合も、SELECT * を介して間接的に選択した場合も、アクセス許可エラーになります。許可されたユーザーは SELECT リストに許可済みの列だけを指定する必要があります。
+  wrong:
+    b: Admin を付与すると TaxId が見えてしまい、最小特権のセキュリティ ポリシーに違反します。
+    c: Dynamic data masking は厳密に列アクセスを拒否せず、マスクした値をクエリ結果として返せます。
+    d: UNMASK はマスクされた平文を表示します。CLS の DENY SELECT ルールは解決しません。

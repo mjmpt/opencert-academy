@@ -1,0 +1,28 @@
+id: dp700-q-0023
+exam: dp-700
+lang: fr
+scenario: Une équipe d’analytique gère 35 pipelines Fabric identiques qui copient chacun une table SQL différente
+  vers des dossiers Parquet dans OneLake. L’ajout d’une nouvelle convention de journalisation oblige à modifier
+  chaque pipeline individuellement.
+question: Quelle conception de pipeline regroupe les 35 copies dans un seul pipeline maintenable, guidé par les
+  métadonnées ?
+options:
+- id: a
+  text: Utiliser une activité If Condition unique qui enchaîne 35 activités Copy codées en dur de manière séquentielle.
+- id: b
+  text: Créer 35 règles de déploiement distinctes qui pointent toutes les tables vers le même Lakehouse Development.
+- id: c
+  text: Utiliser une activité Lookup qui lit les métadonnées des tables depuis une table de contrôle, puis une activité
+    ForEach avec des expressions dynamiques.
+- id: d
+  text: Remplacer les pipelines par un Dataflow Gen2 qui ne référence aucun paramètre source.
+explanation:
+  correct: La lecture d’une liste de tables avec Lookup et son parcours avec ForEach et des expressions @item()
+    remplacent des dizaines de pipelines en double par un modèle réutilisable, guidé par les métadonnées.
+  wrong:
+    a: Coder 35 branches en dur duplique toujours les configurations Copy et impose une modification manuelle pour
+      chaque nouvelle table.
+    b: Les règles de déploiement remplacent les références d’environnement entre les étapes. Elles ne parcourent
+      pas dynamiquement les tables sources.
+    d: L’absence de paramètres empêche la réutilisation de l’ingestion pour des schémas sources et dossiers de destination
+      variables.

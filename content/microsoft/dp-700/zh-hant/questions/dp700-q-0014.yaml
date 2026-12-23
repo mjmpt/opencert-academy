@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0014",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "外部審計員需要透過 Lakehouse SQL analytics endpoint 對精選表執行只讀 T-SQL 查詢，並由 SQL 行級安全機制實施限制。審計員不得透過 Spark 筆記本直接讀取原始 Parquet 檔案。",
+  "question": "應向 Lakehouse 授予哪種項目級共享權限？",
+  "options": [
+    {
+      "id": "a",
+      "text": "只授予 ReadData，不勾選 ReadAll"
+    },
+    {
+      "id": "b",
+      "text": "授予 Reshare，但不授予 Read 或 ReadData"
+    },
+    {
+      "id": "c",
+      "text": "只授予 ReadAll，不勾選 ReadData"
+    },
+    {
+      "id": "d",
+      "text": "授予 ReadAll，並加入工作區 Contributor 角色"
+    }
+  ],
+  "explanation": {
+    "correct": "ReadData 授權使用者透過 SQL analytics endpoint 查詢資料，SQL 安全策略會在此處生效。取消勾選 ReadAll 可避免直接讀取 Spark 或 OneLake 檔案而繞過僅適用於 SQL 的規則。",
+    "wrong": {
+      "b": "Reshare 控制共享委派，不授予透過 SQL endpoint 執行查詢的權限。",
+      "c": "ReadAll 會向 Spark 公開 OneLake 中的底層原始檔案，且不執行 SQL endpoint 規則。",
+      "d": "Contributor 授予編輯權限並繞過 Viewer 級資料限制，ReadAll 還會公開原始檔案。"
+    }
+  }
+}

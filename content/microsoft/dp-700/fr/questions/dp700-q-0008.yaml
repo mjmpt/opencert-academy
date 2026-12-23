@@ -1,0 +1,30 @@
+id: dp700-q-0008
+exam: dp-700
+lang: fr
+scenario: Quatre ingénieurs développent des fonctionnalités analytiques distinctes dans un seul espace de développement
+  Fabric connecté à la branche principale. Ils écrasent régulièrement les modifications de notebook non validées
+  des autres avant l’examen des pull requests.
+question: Quelle modification du flux de travail isole le mieux les développements de fonctionnalités en parallèle
+  ?
+options:
+- id: a
+  text: Connecter directement l’espace de production à la branche de fonctionnalité de chaque ingénieur à tour de
+    rôle.
+- id: b
+  text: Demander à chaque ingénieur de créer une branche et un espace de développement isolé, puis de fusionner
+    via une pull request.
+- id: c
+  text: Désactiver l’intégration Git et utiliser des rapports de stockage OneLake planifiés pour suivre les modifications.
+- id: d
+  text: Accorder le rôle Viewer à chaque ingénieur pour figer les modifications non validées.
+explanation:
+  correct: Les flux de travail branch-out isolent chaque fonctionnalité dans sa propre branche Git et son propre
+    espace de développement. Cela permet de tester les modifications avant leur examen et leur fusion dans la branche
+    principale partagée.
+  wrong:
+    a: Connecter la production à des branches de fonctionnalité actives expose les rapports en service à des changements
+      de code non examinés.
+    c: Les rapports de stockage mesurent uniquement la taille des éléments. Ils ne fournissent ni historique de
+      versions ni contrôle de fusion.
+    d: Les utilisateurs Viewer ne peuvent pas modifier ou valider des notebooks. Cela bloque entièrement le développement
+      de fonctionnalités.

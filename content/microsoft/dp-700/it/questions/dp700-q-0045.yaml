@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0045",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un aggiornamento pianificato del modello semantico Power BI non è riuscito per quattro volte durante la notte perché le credenziali di origine sono scadute. La mattina seguente l'ingegnere aggiorna le credenziali, ma vuole evitare di perdere le esecuzioni future.",
+  "question": "Che cosa deve controllare e fare l'ingegnere nelle impostazioni del modello semantico dopo aver aggiornato le credenziali?",
+  "options": [
+    {"id": "a", "text": "Eliminare e ricreare il modello semantico per reimpostare la pianificazione precedente."},
+    {"id": "b", "text": "Passare il modello semantico a DirectQuery affinché le credenziali non vengano mai controllate."},
+    {"id": "c", "text": "Verificare se l'aggiornamento pianificato è stato disabilitato automaticamente e riabilitarlo esplicitamente."},
+    {"id": "d", "text": "Disabilitare il filtro di conservazione di Monitor hub per il workspace."}
+  ],
+  "explanation": {
+    "correct": "Power BI disabilita automaticamente l'aggiornamento pianificato dopo errori consecutivi. Dopo aver corretto le credenziali, è necessario riabilitare esplicitamente la pianificazione e confermare i contatti per le notifiche di errore.",
+    "wrong": {
+      "a": "Ricreare il modello semantico non è necessario e può compromettere i collegamenti ai report e le autorizzazioni.",
+      "b": "DirectQuery richiede comunque credenziali valide per l'origine dati e modifica il comportamento e le caratteristiche prestazionali delle query del modello.",
+      "d": "I filtri di Monitor hub controllano solo ciò che viene visualizzato nell'interfaccia e non riabilitano le pianificazioni disabilitate."
+    }
+  }
+}

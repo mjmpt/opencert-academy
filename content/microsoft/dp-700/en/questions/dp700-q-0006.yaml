@@ -1,0 +1,43 @@
+id: dp700-q-0006
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Apache Airflow job in Fabric starts on schedule inside a custom pool, but a task fails with an access denied error when trying to trigger a Fabric pipeline in the workspace.
+question: Which administrative check directly resolves the task authorization failure?
+options:
+- id: a
+  text: Verify the Airflow job's workspace identity and Fabric connection permissions on the target item.
+- id: b
+  text: Switch the Airflow workspace default back to the starter pool.
+- id: c
+  text: Assign a larger default Spark Environment inside Data Engineering settings.
+- id: d
+  text: Increase extra nodes on the custom Airflow pool to handle parallel retries.
+answer:
+- a
+explanation:
+  correct: Pool selection governs runtime lifecycle and compute capacity, not authorization. Confirm that workspace identity is enabled for the job and granted permission on the target pipeline or resource.
+  wrong:
+    b: Switching back to the starter pool changes compute startup behavior without altering identity permissions.
+    c: Spark Environment settings apply to notebooks and Spark job definitions, not Airflow DAG authorization.
+    d: Adding worker nodes improves concurrency but cannot fix a denied permission error.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-identity
+  title: Workspace Identity in Apache airflow jobs (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - fabric connections
+  - workspace identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

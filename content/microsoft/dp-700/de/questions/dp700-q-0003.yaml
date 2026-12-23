@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0003",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Team verwendet Apache-Airflow-Jobs in Fabric für geplante DAGs in der Produktion. Bei einer Prüfung stellt das Team fest, dass der Standard-Starterpool nach Inaktivität freigegeben wird und dadurch der erste Lauf verzögert wird. Die Verzögerung tritt vor dem Start der Tasks auf.",
+  "question": "Welche Änderung erfüllt die angegebene Runtime-Anforderung am besten?",
+  "options": [
+    {"id": "a", "text": "Den Workspace einer neuen Geschäftsdomäne zuweisen."},
+    {"id": "b", "text": "Den Spark-Executor-Speicher des Notebooks in einem anderen Workspace erhöhen."},
+    {"id": "c", "text": "Einen benutzerdefinierten Airflow-Pool konfigurieren und den Produktions-DAG darauf überprüfen."},
+    {"id": "d", "text": "Allen Ingenieuren Workspace Admin gewähren, damit der Starterpool aktiv bleibt."}
+  ],
+  "explanation": {
+    "correct": "Ein benutzerdefinierter Airflow-Pool kann eine konfigurierte Runtime bereitstellen, die bis zum manuellen Anhalten aktiv bleibt. Das erfüllt die gemeldete Airflow-Startanforderung und sollte mit einem repräsentativen DAG überprüft werden.",
+    "wrong": {
+      "a": "Die Domänenzuweisung organisiert Workspaces und ändert den Lebenszyklus eines Airflow-Pools nicht.",
+      "b": "Spark-Executor-Einstellungen gelten für Spark-Workloads, nicht für den Start der Airflow-Runtime.",
+      "d": "Workspace-Admin-Berechtigungen ändern nicht das Inaktivitätsverhalten des Starterpools."
+    }
+  }
+}

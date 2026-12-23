@@ -1,0 +1,25 @@
+id: dp700-q-0013
+exam: dp-700
+lang: fr
+scenario: Un nouveau dirigeant doit ouvrir des rapports Power BI et parcourir les tableaux de bord de tous les éléments
+  d’un espace de travail Reporting dédié, sans pouvoir créer, modifier, supprimer ou publier des éléments de l’espace
+  de travail.
+question: Quel rôle d’espace de travail accorde le moins de privilèges nécessaires ?
+options:
+- id: a
+  text: Admin
+- id: b
+  text: Contributor
+- id: c
+  text: Viewer
+- id: d
+  text: Member
+explanation:
+  correct: Le rôle Viewer donne un accès en lecture seule aux éléments de l’espace de travail. Les utilisateurs
+    peuvent afficher les rapports et les tableaux de bord sans modifier les définitions ni gérer le contenu de l’espace.
+  wrong:
+    a: Admin donne le contrôle complet, notamment la suppression de l’espace, la modification des paramètres et
+      la gestion des rôles.
+    b: Contributor permet de créer, modifier, exécuter et supprimer des notebooks, pipelines et rapports.
+    d: Member permet de gérer le contenu, de publier des applications, de partager des éléments et d’attribuer des
+      rôles d’espace de travail moins élevés.

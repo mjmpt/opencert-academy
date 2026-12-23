@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0034",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Silver Lakehouse 表收到同一 order_line_id 的重复更新，UpdatedAt 时间戳不同。一些事实记录到达时，对应客户行还不存在于 DimCustomer 中。",
+  "question": "哪种组合转换能在不丢失收入的前提下保持订单总额准确？",
+  "options": [
+    {
+      "id": "a",
+      "text": "不排序地调用 dropDuplicates(['order_line_id'])，并对 DimCustomer 执行 INNER JOIN"
+    },
+    {
+      "id": "b",
+      "text": "删除所有 CustomerId 缺失的行，再将订单头金额直接与订单行连接"
+    },
+    {
+      "id": "c",
+      "text": "使用按 order_line_id 分区、按 UpdatedAt DESC 排序的 ROW_NUMBER() 去重（保留 rn = 1），并对 DimCustomer 执行 LEFT JOIN，缺失时使用键 -1"
+    },
+    {
+      "id": "d",
+      "text": "将缺失数值替换为 0，并严格按 ingestion_date 聚合"
+    }
+  ],
+  "explanation": {
+    "correct": "基于窗口的确定性去重可以确保每个键只保留最新版本。使用 LEFT JOIN 和 COALESCE(CustomerKey, -1) 可在迟到维度尚未到达时保留事实金额。",
+    "wrong": {
+      "a": "不排序的 dropDuplicates 会任意选取版本，INNER JOIN 会静默丢弃尚无维度匹配的收入行。",
+      "b": "删除有效收入行会导致总额丢失，订单头金额直接连接到订单行还会造成扇出重复计数。",
+      "d": "将未知数值替换为 0 会使平均值失真，按 ingestion_date 分组也会放错迟到事件日期。"
+    }
+  }
+}

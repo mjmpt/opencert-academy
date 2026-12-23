@@ -1,0 +1,28 @@
+id: dp700-q-0045
+exam: dp-700
+lang: fr
+scenario: L’actualisation planifiée d’un modèle sémantique Power BI échoue quatre fois de suite pendant la nuit,
+  car les informations d’identification en amont ont expiré. L’ingénieur renouvelle les informations d’identification
+  le lendemain matin, mais veut éviter de manquer de futures exécutions.
+question: Que doit vérifier l’ingénieur et que doit-il faire dans les paramètres du modèle sémantique après la mise
+  à jour des informations d’identification ?
+options:
+- id: a
+  text: Supprimer et recréer le modèle sémantique pour réinitialiser l’ancien calendrier.
+- id: b
+  text: Passer le modèle sémantique en DirectQuery pour éviter toute vérification des informations d’identification.
+- id: c
+  text: Vérifier si l’actualisation planifiée a été désactivée automatiquement et la réactiver explicitement.
+- id: d
+  text: Désactiver le filtre de rétention Monitor hub pour l’espace de travail.
+explanation:
+  correct: Power BI désactive automatiquement l’actualisation planifiée après plusieurs échecs consécutifs. Une
+    fois les informations d’identification corrigées, vous devez réactiver explicitement le calendrier d’actualisation
+    et confirmer les contacts à notifier en cas d’échec.
+  wrong:
+    a: Il n’est pas nécessaire de recréer le modèle sémantique, ce qui pourrait rompre les liaisons de rapports
+      et les autorisations.
+    b: DirectQuery exige toujours des informations d’identification de source de données valides et modifie le comportement
+      et les caractéristiques de performance des requêtes du modèle.
+    d: Les filtres Monitor hub déterminent uniquement les éléments visibles dans l’interface et ne réactivent pas
+      les calendriers désactivés.

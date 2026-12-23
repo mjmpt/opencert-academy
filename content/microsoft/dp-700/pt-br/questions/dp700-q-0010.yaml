@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0010",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um gerente de release configura um deployment pipeline Fabric com três estágios ligados aos workspaces Development, Test e Production. A equipe teme que promover uma atualização de Warehouse e Lakehouse sobrescreva as linhas de clientes de Production com dados de teste de Development.",
+  "question": "O que acontece com os dados das tabelas existentes em Production quando o gerente implanta de Test para Production?",
+  "options": [
+    {"id": "a", "text": "Todas as tabelas do Lakehouse Production são truncadas e substituídas pelas linhas das tabelas de Test."},
+    {"id": "b", "text": "A implantação combina linhas de Test com Production usando correspondência de timestamps."},
+    {"id": "c", "text": "A implantação é interrompida até que um backup CSV seja carregado manualmente no Git."},
+    {"id": "d", "text": "Somente metadados, código e definições de esquema dos itens são promovidos; os dados existentes de Production permanecem separados."}
+  ],
+  "explanation": {
+    "correct": "Deployment pipelines do Fabric promovem definições, esquemas e código entre estágios, sem copiar os dados subjacentes das tabelas OneLake. Assim, os dados Production permanecem isolados dos estágios inferiores.",
+    "wrong": {
+      "a": "Deployment pipelines nunca truncam as linhas de Production para copiar registros de Test.",
+      "b": "A implantação não combina automaticamente linhas das tabelas Test e Production.",
+      "c": "O Git armazena definições de itens, não cópias CSV de dados de tabela, e os pipelines não exigem esse tipo de backup."
+    }
+  }
+}

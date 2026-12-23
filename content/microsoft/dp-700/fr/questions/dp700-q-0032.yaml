@@ -1,0 +1,27 @@
+id: dp700-q-0032
+exam: dp-700
+lang: fr
+scenario: Une entreprise exécute une base de données Azure SQL opérationnelle et souhaite disposer dans OneLake
+  d’une réplique Delta Parquet prête à interroger, synchronisée en continu avec une charge minimale sur la base
+  source et sans pipeline ETL personnalisé.
+question: Quelle fonctionnalité Fabric répond à ce besoin ?
+options:
+- id: a
+  text: Un raccourci OneLake sous Tables/ pointant vers la chaîne de connexion SQL.
+- id: b
+  text: La mise en miroir de base de données, qui crée un élément de base de données miroir avec un point de terminaison
+    SQL analytics en lecture seule.
+- id: c
+  text: Un Dataflow Gen2 hebdomadaire qui remplace complètement la table.
+- id: d
+  text: Un commit d’intégration Git Fabric contenant les lignes de la base de données.
+explanation:
+  correct: La mise en miroir de base de données Fabric réplique en continu les bases opérationnelles comme Azure
+    SQL Database dans OneLake sous forme de tables Delta gérées, sans pipeline ETL personnalisé, et expose un point
+    de terminaison SQL analytics en lecture seule.
+  wrong:
+    a: Les raccourcis virtualisent le stockage d’objets ou de tables Delta, pas les bases de données Azure SQL transactionnelles
+      actives.
+    c: Des remplacements complets hebdomadaires produisent des données obsolètes et une forte charge d’extraction,
+      au lieu d’une réplication continue à faible latence.
+    d: L’intégration Git suit uniquement les définitions et les schémas, jamais les lignes de la base de données.

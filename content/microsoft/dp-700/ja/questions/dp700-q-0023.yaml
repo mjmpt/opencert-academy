@@ -1,0 +1,20 @@
+id: dp700-q-0023
+exam: dp-700
+lang: ja
+scenario: 分析チームは、35 個の SQL テーブルを OneLake Parquet フォルダーへコピーする同一の Fabric pipeline を 35 本保守しています。新しいログ規約を追加するには、各 pipeline を個別に編集する必要があります。
+question: 35 回のコピーを保守しやすい 1 つのメタデータ駆動型 pipeline にまとめる設計はどれですか？
+options:
+- id: a
+  text: 35 個のハードコードした Copy activity を順番に連結する If Condition activity を 1 つ使う。
+- id: b
+  text: 全テーブルを同じ Development Lakehouse に向ける 35 個の別々の deployment rule を作る。
+- id: c
+  text: 制御テーブルからテーブル メタデータを読む Lookup activity の後に、動的な式を使う ForEach activity を配置する。
+- id: d
+  text: ソース parameter を参照しない 1 つの Dataflow Gen2 に pipeline を置き換える。
+explanation:
+  correct: Lookup でテーブル一覧を読み、@item() 式を使う ForEach で反復すると、重複した数十本の pipeline を再利用可能なメタデータ駆動型テンプレート 1 つに置き換えられます。
+  wrong:
+    a: 35 個の分岐をハードコードしても Copy 構成は重複し、新しいテーブルごとに手動編集が必要です。
+    b: Deployment rule はステージ間の環境参照を切り替えます。ソース テーブルを動的にループしません。
+    d: Parameter をなくすと、異なるスキーマや sink folder を使う再利用可能な取り込みができません。

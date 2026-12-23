@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0032","exam":"dp-700","lang":"de",
+  "scenario":"Ein Unternehmen betreibt eine operative Azure SQL Database und benötigt eine kontinuierlich synchronisierte, abfragebereite Delta-Parquet-Replik in OneLake. Die Quelldatenbank soll möglichst wenig belastet werden, und benutzerdefinierte ETL-Pipelines sind nicht erwünscht.",
+  "question":"Welche Fabric-Funktion erfüllt diese Anforderung?",
+  "options":[
+    {"id":"a","text":"Eine OneLake-Verknüpfung unter Tables/ erstellen, die auf die SQL-Verbindungszeichenfolge zeigt."},
+    {"id":"b","text":"Database mirroring verwenden, das ein gespiegeltes Datenbankelement mit schreibgeschütztem SQL-Analytics-Endpunkt erstellt."},
+    {"id":"c","text":"Wöchentlich einen Dataflow Gen2 ausführen, der die gesamte Tabelle überschreibt."},
+    {"id":"d","text":"Mit Git-Integration einen Commit mit den Datenbankzeilen erstellen."}
+  ],
+  "explanation":{
+    "correct":"Fabric Database Mirroring repliziert operative Datenbanken wie Azure SQL Database kontinuierlich als verwaltete Delta-Tabellen nach OneLake. Dafür sind keine eigenen ETL-Pipelines erforderlich. Der SQL-Analytics-Endpunkt ist schreibgeschützt.",
+    "wrong":{
+      "a":"Verknüpfungen virtualisieren Objekt- oder Delta-Tabellenspeicher, keine laufenden transaktionalen Azure-SQL-Datenbanken.",
+      "c":"Wöchentliche vollständige Überschreibungen liefern veraltete Daten und verursachen hohe Extraktionslast statt kontinuierlicher Replikation mit geringer Latenz.",
+      "d":"Die Git-Integration verfolgt Definitionen und Schemas, niemals Datenbankzeilen."
+    }
+  }
+}

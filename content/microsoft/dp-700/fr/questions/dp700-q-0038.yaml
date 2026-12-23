@@ -1,0 +1,32 @@
+id: dp700-q-0038
+exam: dp-700
+lang: fr
+scenario: Des données de paiement JSON brutes arrivent dans une table de préparation Eventhouse. L’ingénieur doit
+  analyser chaque lot en colonnes typées de manière synchrone lors de l’ingestion, sans perte silencieuse des échecs
+  d’analyse. Il a aussi besoin de recherches rapides dans les tableaux de bord pour les totaux de règlement sur
+  cinq minutes.
+question: Quelle paire de fonctionnalités KQL répond aux deux besoins ?
+options:
+- id: a
+  text: Une stratégie de mise à jour non transactionnelle pour les totaux de règlement et une règle de masquage
+    dynamique des données pour l’analyse JSON.
+- id: b
+  text: Un hook de commit Git pour analyser le JSON et un raccourci OneLake CSV standard pour les totaux de règlement.
+- id: c
+  text: 'Une stratégie de mise à jour transactionnelle (IsTransactional: true) pour analyser le JSON à l’ingestion
+    et une vue matérialisée pour les agrégations de cinq minutes.'
+- id: d
+  text: Une vue matérialisée pour analyser les lignes de façon atomique et synchrone, ainsi qu’une activité Lookup
+    de pipeline pour les tableaux de bord.
+explanation:
+  correct: 'Définir IsTransactional: true sur une stratégie de mise à jour lance l’analyse au niveau des lignes
+    de manière synchrone et annule l’ingestion source de façon atomique en cas d’erreur d’analyse. Les vues matérialisées
+    maintiennent de façon asynchrone des synthèses préagrégées et incrémentielles pour accélérer les requêtes des
+    tableaux de bord.'
+  wrong:
+    a: Les stratégies non transactionnelles permettent des pertes silencieuses en cas d’échec de transformation,
+      et DDM n’analyse pas le JSON.
+    b: Les hooks Git n’exécutent pas de transformations d’ingestion en direct, et les raccourcis CSV ne maintiennent
+      pas de synthèses KQL incrémentielles.
+    d: Les vues matérialisées sont mises à jour de façon asynchrone en arrière-plan, au lieu d’assurer une analyse
+      transactionnelle et synchrone.

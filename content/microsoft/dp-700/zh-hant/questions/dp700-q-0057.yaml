@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0057",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "PySpark 筆記本將 5 億行銷售 DataFrame 與 10 MB 的門店維度表聯接，並使用逐行 Python UDF 從 order_date 提取月份。Spark UI 顯示大量 shuffle 流量，執行器階段很慢。",
+  "question": "哪一組更改能帶來最大 Spark 效能提升？",
+  "options": [
+    {
+      "id": "a",
+      "text": "對兩個 DataFrame 調用 .collect()，並在 Python 字典中聯接"
+    },
+    {
+      "id": "b",
+      "text": "在聯接前對銷售 DataFrame 調用 .repartition(1)"
+    },
+    {
+      "id": "c",
+      "text": "廣播小型門店維度表，並使用原生 pyspark.sql.functions 替換 Python UDF"
+    },
+    {
+      "id": "d",
+      "text": "禁用 Adaptive Query Execution，並將 Python worker 日誌級別調為 DEBUG"
+    }
+  ],
+  "explanation": {
+    "correct": "廣播 10 MB 維度表可避免對 5 億行事實表進行 shuffle；原生 Spark SQL 函數在 JVM 內執行，不會產生逐行 Python 序列化開銷。",
+    "wrong": {
+      "a": "將 5 億行收集到驅動程序會立即造成驅動程序記憶體不足並崩潰。",
+      "b": "將大型 DataFrame 重新分區到 1 會把所有工作集中到單個任務，破壞集群並行能力。",
+      "d": "禁用 AQE 會移除執行階段聯接和資料傾斜優化，DEBUG 日誌還會進一步拖慢執行。"
+    }
+  }
+}

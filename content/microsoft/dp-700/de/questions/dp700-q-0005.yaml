@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0005",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Workspace-Administrator öffnet Workspace settings, OneLake, Storage report, um den steigenden Speicherverbrauch in einem Finance-Workspace zu untersuchen. Eine Stunde zuvor wurde eine Aktualisierung ausgelöst. Ein zweiter Administrator klickt wiederholt auf Refresh, weil er nach dem Löschen einer großen Testdatei sofort aktualisierte Elementgrößen erwartet. Die Zahlen ändern sich jedoch nicht.",
+  "question": "Warum zeigt der Speicherbericht weiterhin die vorherigen Zahlen an?",
+  "options": [
+    {"id": "a", "text": "Der Bericht zeigt Ergebnisse an, die eine Zeit lang im Cache liegen. Wiederholte Aktualisierungen lösen daher nicht sofort eine erneute Prüfung aus."},
+    {"id": "b", "text": "Speicherberichte erfassen nur Capacity Units für Compute, keine gelöschten OneLake-Dateien."},
+    {"id": "c", "text": "Der Speicherbericht wird nur aktualisiert, wenn der Workspace in eine neue Domäne verschoben wird."},
+    {"id": "d", "text": "Nur Kapazitätsadministratoren können Dateien löschen, die im Speicherbericht gezählt werden."}
+  ],
+  "explanation": {
+    "correct": "Der OneLake-Speicherbericht speichert Aktualisierungsergebnisse für eine gewisse Zeit im Cache und stellt Workspace-Administratoren dieselbe zwischengespeicherte Ansicht bereit. Sofortige Aktualisierungen liefern daher weiterhin den vorhandenen Snapshot.",
+    "wrong": {
+      "b": "Der Speicherbericht misst Elementgrößen über sichtbare, ausgeblendete und soft-deleted OneLake-Daten hinweg, nicht Compute-Einheiten.",
+      "c": "Die Domänenzuordnung organisiert Zuständigkeit und Governance. Sie löst keine Neuberechnung des Speicherberichts aus.",
+      "d": "Workspace-Rollen mit Schreibzugriff können Workspace-Elemente verwalten. Der Cache-Zeitpunkt des Berichts hängt nicht von der Zuständigkeit der Rolle ab."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+id: dp700-q-0025
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An incremental Warehouse pipeline extracts rows using a ModifiedDate watermark stored in a control table. Last Tuesday, the pipeline updated LastWatermark to the current timestamp at the start of the job, and then failed halfway through inserting rows into the target table.
+question: How should the pipeline manage watermark updates to avoid silently skipping rows on failure?
+options:
+- id: a
+  text: Advance the watermark inside the Lookup activity before reading source rows.
+- id: b
+  text: Remove the upper-bound filter so every query reads ModifiedDate > LastWatermark only.
+- id: c
+  text: Reset LastWatermark to 1900-01-01 after every successful pipeline run.
+- id: d
+  text: Capture an upper bound @NewWatermark before extraction and persist it only after the target load succeeds.
+answer:
+- d
+explanation:
+  correct: Pinning both lower and upper watermark bounds prevents mid-extract race conditions, and updating the control table only after the target load commits ensures failures rerun the same window safely.
+  wrong:
+    a: Advancing the watermark before loading skips rows permanently whenever the downstream write fails.
+    b: Omitting an upper bound risks missing rows committed while extraction executes.
+    c: Resetting to 1900-01-01 converts every incremental run into a costly full reload.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-copy
+  title: Ingest data into your Warehouse using the COPY statement (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - copy into
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: dp700-q-0059
+exam: dp-700
+lang: fr
+scenario: Une équipe Fabric Data Warehouse soupçonne qu’une requête modérément lente, exécutée 15 000 fois par jour,
+  consomme plus de calcul au total qu’une grande requête mensuelle de direction exécutée une fois tous les 30 jours.
+question: Quelle vue Query Insights repère le mieux ces instructions T-SQL répétées à fort impact ?
+options:
+- id: a
+  text: queryinsights.frequently_run_queries
+- id: b
+  text: sys.database_triggers
+- id: c
+  text: EventStreamErrorMetrics
+- id: d
+  text: SparkMonitoringLogs
+explanation:
+  correct: queryinsights.frequently_run_queries agrège le nombre d’exécutions et les durées sur l’historique de
+    30 jours. L’équipe peut ainsi repérer les requêtes répétées pour lesquelles une petite économie réduit fortement
+    la consommation totale de CU.
+  wrong:
+    b: sys.database_triggers ne suit pas le nombre historique d’exécutions des requêtes ni la consommation de calcul.
+    c: EventStreamErrorMetrics suit les erreurs opérationnelles d’Eventstream, pas les requêtes T-SQL Warehouse.
+    d: SparkMonitoringLogs suit les charges Apache Spark, pas les requêtes T-SQL Fabric Data Warehouse.

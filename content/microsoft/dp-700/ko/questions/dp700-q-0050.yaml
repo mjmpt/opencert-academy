@@ -1,0 +1,20 @@
+id: dp700-q-0050
+exam: dp-700
+lang: ko
+scenario: 데이터 엔지니어가 대화형 PySpark 노트북을 실행합니다. Lakehouse 파일은 읽을 수 있지만 spark.read.synapsesql()은 Fabric Data Warehouse의 특정 테이블에서 권한 부여 오류를 반환합니다. 엔지니어에게는 해당 테이블을 읽을 권한이 있어야 합니다.
+question: 이 오류의 가능성이 가장 높은 해결 방법은 무엇입니까?
+options:
+- id: a
+  text: 컨테이너 종료 코드 137을 방지하기 위해 Spark 실행기 메모리를 늘립니다.
+- id: b
+  text: 사용자에게 Warehouse 항목 Read를 부여하고 필요한 테이블에 SELECT를 허용합니다.
+- id: c
+  text: 대상 Warehouse 테이블에서 보존 시간을 0시간으로 설정해 VACUUM을 실행합니다.
+- id: d
+  text: 노트북 Spark 세션 구성에서 V-Order를 사용하도록 설정합니다.
+explanation:
+  correct: Spark connector는 로그인한 Microsoft Entra 사용자의 자격 증명을 Warehouse에 전달합니다. 연결하려면 항목 Read가 필요하고 테이블을 읽으려면 해당 테이블에 대한 SQL SELECT 권한이 필요합니다.
+  wrong:
+    a: 종료 코드 137은 메모리 부족 오류와 관련되며 HTTP forbidden TDS 권한 오류와는 다릅니다.
+    c: VACUUM은 오래된 Delta 파일을 제거하며 SQL endpoint 권한에는 영향을 주지 않습니다.
+    d: V-Order는 읽기에 적합한 Parquet 파일 구성을 조정하며 TDS 권한을 부여하지 않습니다.

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0039",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "支付閘道要求：任何銀行卡在任意滾動 2 分鐘區間內只要出現超過 5 筆拒付交易，就必須立即觸發實時欺詐警報。只有事件進入或離開窗口時才應輸出，以避免安靜時段重複觸發警報。",
+  "question": "哪種流窗口函數符合此確切要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "Sliding window（2 分鐘）"
+    },
+    {
+      "id": "b",
+      "text": "Tumbling window（2 分鐘）"
+    },
+    {
+      "id": "c",
+      "text": "Snapshot window"
+    },
+    {
+      "id": "d",
+      "text": "Session window（2 分鐘不活動間隔）"
+    }
+  ],
+  "explanation": {
+    "correct": "Sliding window 會持續評估重疊的固定區間，並只在事件進入或離開窗口時輸出結果。這樣可以捕獲跨分桶邊界的突發事件，不會因時鐘空轉而反復觸發。",
+    "wrong": {
+      "b": "Tumbling window 彼此不重疊，因此 00:01:55 的 3 筆和 00:02:05 的 3 筆拒付會分到不同窗口，漏掉警報。",
+      "c": "Snapshot window 只將具有完全相同時間戳的事件分組，不會覆蓋 2 分鐘區間。",
+      "d": "Session window 會持續增長，直到出現不活動間隔，不會強制採用固定的 2 分鐘滾動邊界。"
+    }
+  }
+}

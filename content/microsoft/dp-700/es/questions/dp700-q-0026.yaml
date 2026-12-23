@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0026",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un equipo de Finanzas carga de forma incremental una tabla Orders mediante WHERE UpdatedAt > @LastWatermark. Tras una auditoría de cumplimiento, los analistas descubren que los pedidos eliminados físicamente de la base de datos OLTP de origen siguen presentes en Fabric Warehouse.",
+  "question": "¿Qué cambio detecta de forma fiable las eliminaciones físicas de filas durante la carga incremental?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Aumentar la precisión de la columna de marca de agua de DATETIME a DATETIME2."
+    },
+    {
+      "id": "b",
+      "text": "Usar Change Data Capture (CDC), Change Tracking o indicadores de eliminación lógica del origen, en lugar de depender solo de UpdatedAt."
+    },
+    {
+      "id": "c",
+      "text": "Habilitar dynamic data masking en la columna OrderId."
+    },
+    {
+      "id": "d",
+      "text": "Cambiar el destino de carga de Warehouse de una tabla a una vista con ORDER BY."
+    }
+  ],
+  "explanation": {
+    "correct": "Una consulta de marca de agua basada en timestamp no puede devolver filas que ya no existen en la tabla de origen. CDC, Change Tracking o los indicadores de eliminación lógica emiten marcadores de eliminación para que el Warehouse las quite o las expire.",
+    "wrong": {
+      "a": "Una mayor precisión del timestamp tampoco detecta una fila purgada físicamente de la tabla de origen.",
+      "c": "Dynamic data masking ofusca los valores mostrados y no sincroniza eliminaciones.",
+      "d": "Las vistas consultan las filas subyacentes y no capturan las eliminaciones del origen."
+    }
+  }
+}

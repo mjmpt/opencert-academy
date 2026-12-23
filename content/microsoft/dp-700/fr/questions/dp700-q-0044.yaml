@@ -1,0 +1,26 @@
+id: dp700-q-0044
+exam: dp-700
+lang: fr
+scenario: Un administrateur de capacité constate un pic d’utilisation supérieur à 100 % sur une capacité F64 partagée.
+  Il doit identifier les modèles sémantiques et notebooks précis qui consomment des secondes CU en arrière-plan
+  pendant cette fenêtre de 30 secondes.
+question: Quelle vue de l’application Microsoft Fabric Capacity Metrics l’administrateur doit-il ouvrir ?
+options:
+- id: a
+  text: L’onglet Refresh history d’un seul élément Lakehouse.
+- id: b
+  text: Le volet d’état de synchronisation de l’intégration Git de l’espace de travail.
+- id: c
+  text: L’onglet de gestion des bibliothèques d’Environment Spark.
+- id: d
+  text: La page de détails Timepoint ouverte depuis le graphique Compute utilization.
+explanation:
+  correct: L’exploration d’une barre de pic dans la page Compute ouvre la vue de détails Timepoint. Elle répertorie
+    les opérations interactives et en arrière-plan, les noms d’espaces de travail, les éléments et les secondes
+    CU lissées pour cette fenêtre de 30 secondes.
+  wrong:
+    a: L’historique d’actualisation affiche le statut et la durée d’un modèle sémantique, pas la consommation CU
+      multi-espace sur une capacité partagée.
+    b: L’intégration Git suit les modifications du contrôle de code source, pas la consommation de CU.
+    c: Les onglets Environment Spark gèrent les bibliothèques et paramètres de runtime, pas l’utilisation de la
+      capacité.

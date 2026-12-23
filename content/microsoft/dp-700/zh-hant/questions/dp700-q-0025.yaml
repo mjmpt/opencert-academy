@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0025",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "增量 Warehouse pipeline使用儲存在控制表中的 ModifiedDate 水位標記提取行。上週二，pipeline在作業開始時將 LastWatermark 更新為當前時間，隨後在向目標表插入行的過程中途失敗。",
+  "question": "pipeline應如何管理水位標記更新，避免失敗時無提示地跳過行？",
+  "options": [
+    {
+      "id": "a",
+      "text": "在讀取源行之前，透過 Lookup 活動推進水位標記"
+    },
+    {
+      "id": "b",
+      "text": "移除上限篩選，使每個查詢只讀取 ModifiedDate > LastWatermark"
+    },
+    {
+      "id": "c",
+      "text": "每次成功執行後都將 LastWatermark 重置為 1900-01-01"
+    },
+    {
+      "id": "d",
+      "text": "提取前捕獲上限 @NewWatermark，並且只在目標載入成功後持久化"
+    }
+  ],
+  "explanation": {
+    "correct": "固定下界和上界可避免提取過程中的競爭條件；只有目標載入提交後才更新控制表，才能確保失敗時安全重跑相同時間窗口。",
+    "wrong": {
+      "a": "在載入前推進水位標記會使下游寫入失敗時的行永久跳過。",
+      "b": "缺少上限會帶來風險，提取過程中提交的行可能被漏掉。",
+      "c": "重置為 1900-01-01 會將每次增量執行變成成本高昂的全量重載。"
+    }
+  }
+}

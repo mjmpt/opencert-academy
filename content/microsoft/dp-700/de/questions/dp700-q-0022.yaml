@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0022","exam":"dp-700","lang":"de",
+  "scenario":"Eine Fabric-Pipeline soll beim Start von einer übergeordneten Pipeline den konstanten Zeichenfolgenwert batchDate erhalten. Zusätzlich soll sie während einer Schleife dynamisch eine Liste fehlgeschlagener Tabellennamen erweitern.",
+  "question":"Wie sollte der Engineer batchDate und die Liste fehlgeschlagener Tabellen in der Pipeline speichern?",
+  "options":[
+    {"id":"a","text":"Beide als Pipelineparameter speichern, da Set variable Parameter ändern kann."},
+    {"id":"b","text":"batchDate als Pipelineparameter definieren und die Fehlerliste als Pipelinevariable während der Ausführung aktualisieren."},
+    {"id":"c","text":"batchDate in jeder Copy-Aktivität fest codieren und die Fehlerliste in einem Sensitivity Label speichern."},
+    {"id":"d","text":"Beide als Pipelinevariablen speichern und die übergeordnete Pipeline so konfigurieren, dass sie Variablen übergibt."}
+  ],
+  "explanation":{
+    "correct":"Pipelineparameter enthalten unveränderliche Eingaben, die beim Start übergeben werden, zum Beispiel batchDate. Pipelinevariablen speichern änderbaren Laufzeitstatus, der mit Set variable oder Append variable aktualisiert wird.",
+    "wrong":{
+      "a":"Pipelineparameter lassen sich während eines laufenden Pipeline-Laufs nicht ändern.",
+      "c":"Sensitivity Labels klassifizieren Ressourcen. Sie können keine dynamische Fehlerliste während der Ausführung erfassen.",
+      "d":"Übergeordnete Pipelines übergeben Werte an Parameter und nicht an interne Pipelinevariablen."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0047",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un'attività Copy della pipeline fallisce ripetutamente con failureType UserError a causa di una colonna di destinazione mancante dopo una modifica allo schema di origine upstream. La policy attuale riprova l'attività 10 volte con intervallo di 30 secondi.",
+  "question": "Come dovrebbe gestire l'errore l'ingegnere e modificare la progettazione della pipeline?",
+  "options": [
+    {"id": "a", "text": "Spostare il workspace della pipeline in un nuovo dominio Fabric."},
+    {"id": "b", "text": "Aumentare i tentativi a 25 e ridurre l'intervallo a 5 secondi."},
+    {"id": "c", "text": "Abilitare Skip incompatible rows senza logging affinché la pipeline termini sempre correttamente."},
+    {"id": "d", "text": "Correggere il mapping dello schema e riservare i tentativi automatici a errori temporanei SystemError o di throttling."}
+  ],
+  "explanation": {
+    "correct": "Un UserError causato da una colonna mancante è deterministico e si ripresenterà a ogni tentativo. Correggere il mapping e applicare tentativi limitati solo agli errori temporanei.",
+    "wrong": {
+      "a": "I domini organizzano responsabilità e governance, ma non correggono gli errori di mapping dello schema.",
+      "b": "Aumentare i tentativi per una mancata corrispondenza deterministica dello schema spreca CU-secondi e ritarda gli avvisi senza risolvere l'errore.",
+      "c": "Saltare righe non compatibili senza registrarle nasconde la perdita di dati e non corregge la mappatura della colonna mancante."
+    }
+  }
+}

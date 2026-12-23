@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0012","exam":"dp-700","lang":"de",
+  "scenario":"In einem kommerziellen Fabric-Tenant ist ein Entwickler Pipeline Admin und Eigentümer des bereitzustellenden semantischen Modells. In Test hat die Person die Rolle Member, in Production Viewer. Beide Stufen sind bereits Workspaces zugewiesen.",
+  "question":"Warum schlägt die Bereitstellung nach Production fehl oder ist dort nicht verfügbar?",
+  "options":[
+    {"id":"a","text":"Deployment Rules verhindern, dass semantische Modelle über die Test-Stufe hinaus bereitgestellt werden."},
+    {"id":"b","text":"Für die Bereitstellung ist Contributor oder eine höhere Rolle in beiden Workspaces erforderlich."},
+    {"id":"c","text":"Eine Deployment-Pipeline kann nur zwei Stufen enthalten, solange Git-Integration aktiviert ist."},
+    {"id":"d","text":"Viewer können nur bei rückwärts gerichteten Bereitstellungen nach Production bereitstellen."}
+  ],
+  "explanation":{
+    "correct":"Bei der Bereitstellung zwischen bestehenden Workspaces in einem kommerziellen Tenant benötigt ein Pipeline Admin mindestens Contributor in beiden Workspaces. Member in Test erfüllt diese Voraussetzung. Viewer in Production kann keine Änderungen bereitstellen.",
+    "wrong":{
+      "a":"Deployment Rules unterstützen ausdrücklich das Umleiten von Datenquellen semantischer Modelle beim Übergang nach Test und Production.",
+      "c":"Deployment-Pipelines unterstützen zwei bis zehn Stufen und können neben Git-Integration verwendet werden.",
+      "d":"Auch eine rückwärts gerichtete Bereitstellung erfordert eine Schreibrolle im Zielworkspace. Viewer reicht nicht aus."
+    }
+  }
+}

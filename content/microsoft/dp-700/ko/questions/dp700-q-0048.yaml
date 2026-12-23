@@ -1,0 +1,20 @@
+id: dp700-q-0048
+exam: dp-700
+lang: ko
+scenario: Dataflow Gen2에서 클라우드 ADLS Gen2 쿼리 5개가 빠르게 새로 고쳐졌습니다. 분석가가 데이터 gateway를 통해 온-프레미스 SQL Server에서 작은 조회 쿼리 하나를 추가한 뒤 로컬 gateway가 다시 시작될 때마다 전체 새로 고침이 실패합니다.
+question: 이제 클라우드 쿼리까지 온-프레미스 데이터 gateway에 의존하는 이유는 무엇입니까?
+options:
+- id: a
+  text: SQL Server 쿼리를 하나 추가하면 테넌트의 모든 작업 영역에서 Fast Copy가 자동으로 사용하지 않도록 설정됩니다.
+- id: b
+  text: 온-프레미스 gateway를 설치하지 않으면 Dataflow Gen2에서 클라우드 쿼리를 실행할 수 없습니다.
+- id: c
+  text: Dataflow Gen2는 모든 OneLake 대상 테이블을 gateway 서버 디스크에 저장합니다.
+- id: d
+  text: Dataflow Gen2의 쿼리 하나라도 gateway를 사용하면 해당 dataflow의 모든 쿼리가 gateway를 통해 라우팅됩니다.
+explanation:
+  correct: 하나 이상의 쿼리에 gateway가 필요하면 Dataflow Gen2는 해당 dataflow의 모든 쿼리를 gateway로 라우팅합니다. 온-프레미스 추출을 별도의 dataflow로 분리하면 클라우드 새로 고침이 gateway 중단에 영향을 받지 않습니다.
+  wrong:
+    a: SQL 조회를 추가해도 테넌트 전체에서 Fast Copy가 사용하지 않도록 설정되지는 않습니다.
+    b: 순수 클라우드 Dataflow Gen2 항목은 온-프레미스 gateway 없이 클라우드 컴퓨팅에서 실행됩니다.
+    c: OneLake 대상 테이블은 클라우드 저장소에 있으며 로컬 gateway 호스트에 저장되지 않습니다.

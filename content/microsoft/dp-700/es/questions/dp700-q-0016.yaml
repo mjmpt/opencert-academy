@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0016",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero de datos aplica seguridad a nivel de columna en un Fabric Data Warehouse mediante DENY SELECT sobre dbo.Employee(TaxId) para el rol SG-Analysts. Un analista informa que SELECT * FROM dbo.Employee ahora falla con un error de permisos, aunque puede consultar las demás columnas.",
+  "question": "¿Cómo debería consultar la tabla el analista para evitar el error sin dejar de proteger TaxId?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Sustituir SELECT * por una lista explícita de las columnas que puede leer."
+    },
+    {
+      "id": "b",
+      "text": "Añadir al analista al rol Admin del espacio de trabajo para que SELECT * ignore las instrucciones DENY."
+    },
+    {
+      "id": "c",
+      "text": "Cambiar la restricción de columna por enmascaramiento dinámico de datos con default()."
+    },
+    {
+      "id": "d",
+      "text": "Conceder UNMASK sobre dbo.Employee a SG-Analysts para que TaxId aparezca como null."
+    }
+  ],
+  "explanation": {
+    "correct": "Con la seguridad a nivel de columna, seleccionar una columna denegada de forma explícita o indirecta mediante SELECT * produce un error de permisos. Los usuarios autorizados deben especificar en la lista SELECT solo las columnas permitidas.",
+    "wrong": {
+      "b": "Conceder Admin expone TaxId e infringe la política de mínimo privilegio.",
+      "c": "El enmascaramiento dinámico de datos permite que la consulta devuelva valores ofuscados, en lugar de denegar estrictamente el acceso a la columna.",
+      "d": "UNMASK revela los valores enmascarados en texto sin formato; no resuelve una regla DENY SELECT de CLS."
+    }
+  }
+}

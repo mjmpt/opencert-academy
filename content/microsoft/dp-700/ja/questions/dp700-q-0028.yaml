@@ -1,0 +1,20 @@
+id: dp700-q-0028
+exam: dp-700
+lang: ja
+scenario: データ エンジニアは、15 分ごとに Delta table へ増分 IoT event を処理するよう Spark Structured Streaming をスケジュールします。各ジョブは保存済みのソース進捗から再開し、利用可能な入力の処理後に終了する必要があります。
+question: 両方の要件を満たす trigger と checkpoint 構成はどれですか？
+options:
+- id: a
+  text: trigger(processingTime='1 second') を使い、すべてのジョブで 1 つの checkpoint folder を共有する。
+- id: b
+  text: watermark なしで outputMode('complete') を設定し、開いた notebook 内で連続実行する。
+- id: c
+  text: Spark が Git 履歴から offset を再計算するよう checkpointLocation を省略する。
+- id: d
+  text: trigger(availableNow=True) と、streaming query 専用の固有 checkpointLocation を使う。
+explanation:
+  correct: trigger(availableNow=True) は利用可能な入力を処理し、query を停止します。専用で永続的な checkpointLocation を使えば、互換性のあるスケジュール実行が保存済みのソース offset と状態から再開できます。
+  wrong:
+    a: 1 秒 continuous trigger はコンピューティングを継続的に実行し、checkpoint folder を共有すると stream の状態が壊れます。
+    b: Complete mode は各 trigger で集計テーブル全体を書き直します。対話型 notebook は本番スケジュールに適しません。
+    c: Git は streaming offset を追跡しません。Checkpoint を取り除くと、すべての再処理か状態喪失につながります。

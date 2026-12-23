@@ -1,0 +1,20 @@
+id: dp700-q-0014
+exam: dp-700
+lang: ko
+scenario: 외부 감사자는 Lakehouse SQL analytics endpoint를 통해 정제된 테이블에 읽기 전용 T-SQL 쿼리를 실행해야 합니다. SQL 행 수준 보안이 적용되어야 하며 Spark 노트북으로 원시 Parquet 파일을 직접 읽으면 안 됩니다.
+question: Lakehouse에 부여해야 하는 항목 수준 공유 권한은 무엇입니까?
+options:
+- id: a
+  text: ReadData만 부여하고 ReadAll은 선택하지 않습니다.
+- id: b
+  text: Read와 ReadData 없이 다시 공유 권한만 부여합니다.
+- id: c
+  text: ReadAll만 부여하고 ReadData는 선택하지 않습니다.
+- id: d
+  text: ReadAll과 작업 영역 Contributor 멤버 자격을 부여합니다.
+explanation:
+  correct: ReadData를 부여하면 SQL 보안 정책이 적용되는 SQL analytics endpoint에서 데이터를 쿼리할 수 있습니다. ReadAll을 선택하지 않으면 SQL 전용 규칙을 우회할 수 있는 Spark 또는 OneLake 파일 직접 읽기는 허용되지 않습니다.
+  wrong:
+    b: 다시 공유 권한은 공유 위임을 제어할 뿐 SQL endpoint를 통한 쿼리 실행 권한을 부여하지 않습니다.
+    c: ReadAll은 OneLake의 기본 파일을 Spark에서 직접 읽게 하며 SQL endpoint 규칙을 적용하지 않습니다.
+    d: Contributor는 편집 권한을 부여하여 Viewer 수준 데이터 제한을 우회할 수 있고, ReadAll은 원시 파일을 노출합니다.

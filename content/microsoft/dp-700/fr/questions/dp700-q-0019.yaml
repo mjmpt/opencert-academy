@@ -1,0 +1,27 @@
+id: dp700-q-0019
+exam: dp-700
+lang: fr
+scenario: Une analyste marketing sans compétences Python ou T-SQL doit associer une feuille de campagne mensuelle
+  de 10 Mo à une liste de recherche SharePoint, appliquer visuellement des étapes de nettoyage de colonnes et écrire
+  le résultat dans une table Lakehouse Fabric.
+question: Quel outil Fabric répond le mieux à ce besoin ?
+options:
+- id: a
+  text: Un DAG Apache Airflow écrit en Python.
+- id: b
+  text: Une définition de tâche Spark Structured Streaming qui s’exécute en continu.
+- id: c
+  text: Une stratégie de mise à jour KQL dans un Eventhouse.
+- id: d
+  text: Dataflow Gen2 avec l’expérience Power Query low-code.
+explanation:
+  correct: Dataflow Gen2 offre plus de 300 transformations Power Query low-code, adaptées à la préparation par des
+    analystes de feuilles de calcul et de tables de recherche de petite ou moyenne taille destinées à un Lakehouse
+    ou à un Warehouse.
+  wrong:
+    a: Les DAG Airflow nécessitent une rédaction en Python et orchestrent des workflows plutôt que la préparation
+      visuelle de feuilles de calcul.
+    b: Le streaming Spark continu ajoute du code et du calcul toujours actif inutiles pour une petite feuille de
+      calcul mensuelle.
+    c: Les stratégies de mise à jour KQL transforment la télémétrie de streaming à haut débit ingérée dans les tables
+      Eventhouse.

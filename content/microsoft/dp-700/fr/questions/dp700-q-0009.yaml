@@ -1,0 +1,30 @@
+id: dp700-q-0009
+exam: dp-700
+lang: fr
+scenario: Une équipe gère un Fabric Data Warehouse dans un espace de travail connecté à Git et veut automatiser
+  les vérifications de pull request. Ces vérifications doivent repérer les références SQL rompues dans les vues
+  et prévisualiser les changements de schéma avant la mise à jour du Warehouse Test.
+question: Quelle combinaison d’artefact et d’outil correspond au contrôle de code source de Fabric Warehouse ?
+options:
+- id: a
+  text: Exporter des lignes de tables en CSV dans Azure Repos et les comparer manuellement avant chaque fusion.
+- id: b
+  text: Stocker toutes les tables dans un fichier README non structuré et les valider avec Power Query.
+- id: c
+  text: Compiler le projet de base de données SQL du Warehouse en artefact .dacpac et examiner un rapport de déploiement
+    avec SqlPackage.
+- id: d
+  text: Exécuter la stratégie de mise en cache des raccourcis OneLake pour valider la syntaxe des procédures stockées
+    SQL.
+explanation:
+  correct: Fabric sérialise les schémas Warehouse comme des projets de base de données SQL déclaratifs, composés
+    de fichiers .sql individuels et d’un fichier .sqlproj. La compilation en .dacpac et la génération d’un rapport
+    de déploiement SqlPackage détectent les erreurs de référence et prévisualisent les différences de schéma avant
+    le déploiement.
+  wrong:
+    a: Les exports CSV contiennent des lignes de données, pas des définitions déclaratives de schéma SQL ni une
+      validation des références.
+    b: Power Query ne peut pas compiler les schémas relationnels d’un Warehouse ni vérifier les références SQL entre
+      objets.
+    d: La mise en cache des raccourcis améliore la latence de lecture des fichiers externes et ne valide pas les
+      schémas T-SQL.

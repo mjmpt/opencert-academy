@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0024",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "数据工程师希望一个负责编排的 Fabric 笔记本并行执行四个相互独立的 silver 笔记本，然后只在四个都成功后运行依赖它们的 gold 笔记本，同时覆盖每个子笔记本的默认 batch_date 值。",
+  "question": "哪种实现能实现这种编排模式？",
+  "options": [
+    {
+      "id": "a",
+      "text": "在每个子笔记本中标记参数单元格，并使用包含依赖和 args 的 DAG 字典调用 notebookutils.notebook.runMultiple()"
+    },
+    {
+      "id": "b",
+      "text": "按顺序调用 notebookutils.notebook.run()，并删除子笔记本中的参数单元格"
+    },
+    {
+      "id": "c",
+      "text": "将五个笔记本全部放入 Eventstream Manage fields 运算符中"
+    },
+    {
+      "id": "d",
+      "text": "使用 notebookutils.fs.ls() 触发子笔记本路径的并行执行"
+    }
+  ],
+  "explanation": {
+    "correct": "notebookutils.notebook.runMultiple() 接受包含依赖和 args 的 DAG 字典，可先并发运行独立笔记本，再启动依赖步骤。标记参数单元格可安全覆盖参数。",
+    "wrong": {
+      "b": "连续调用 run() 不会并行执行独立笔记本，删除参数单元格也会阻止安全覆盖。",
+      "c": "Eventstream 用于转换流式事件行，不能编排 PySpark 笔记本 DAG。",
+      "d": "notebookutils.fs.ls() 只列出存储中的文件，不能执行笔记本。"
+    }
+  }
+}

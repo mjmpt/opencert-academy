@@ -1,0 +1,43 @@
+id: dp700-q-0003
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses Fabric Apache Airflow jobs for scheduled production DAGs. Their review finds that the default starter pool is deprovisioned after inactivity, delaying the first run. The delay occurs before tasks start.
+question: Which change best addresses the stated runtime requirement?
+options:
+- id: a
+  text: Assign the workspace to a new business domain.
+- id: b
+  text: Increase the notebook's Spark executor memory in a separate workspace.
+- id: c
+  text: Configure a custom Airflow pool and validate the production DAG on it.
+- id: d
+  text: Grant all engineers workspace Admin so the starter pool remains active.
+answer:
+- c
+explanation:
+  correct: A custom Airflow pool can provide a configured runtime that stays active until paused. It addresses the reported Airflow startup requirement and should be validated with a representative DAG.
+  wrong:
+    a: Domain assignment organizes workspaces and does not change Airflow pool lifecycle.
+    b: Spark executor settings apply to Spark workloads, not Airflow runtime startup.
+    d: Workspace Admin permissions do not change the starter pool's inactivity behavior.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-settings
+  title: Apache Airflow Job workspace settings (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - custom pool
+  - always on until manually paused
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

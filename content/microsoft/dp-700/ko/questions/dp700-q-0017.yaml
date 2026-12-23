@@ -1,0 +1,20 @@
+id: dp700-q-0017
+exam: dp-700
+lang: ko
+scenario: 보안 팀이 Fabric Data Warehouse의 Salary 열에 동적 데이터 마스킹(DDM)을 구성해 헬프데스크 사용자가 실제 금액 대신 0을 보도록 했습니다. 테스트 중 UNMASK 권한이 없는 헬프데스크 사용자가 SELECT COUNT(*) FROM dbo.Employees WHERE Salary > 150000을 실행하고 해당 기준을 초과하는 임원을 알아냈습니다.
+question: 동적 데이터 마스킹이 이 정보 노출을 막지 못한 이유는 무엇입니까?
+options:
+- id: a
+  text: DDM은 문자열 열만 마스킹하고 숫자 열은 완전히 공개합니다.
+- id: b
+  text: DDM은 우발적인 화면 노출만 줄이며 WHERE 조건을 사용한 추론 쿼리를 차단하지 않습니다.
+- id: c
+  text: Warehouse에서 ALTER TABLE을 실행한 뒤 DDM이 활성화되려면 24시간이 걸립니다.
+- id: d
+  text: COUNT(*) 집계를 실행하면 사용자가 자동으로 UNMASK 권한을 상속합니다.
+explanation:
+  correct: 동적 데이터 마스킹은 우발적인 노출을 줄이도록 쿼리 결과의 표시값을 가리지만, SELECT 권한이 있는 사용자는 WHERE 조건을 이용해 기본 값을 필터링하거나 추론할 수 있습니다. 엄격한 거부가 필요하면 CLS 또는 RLS를 사용합니다.
+  wrong:
+    a: DDM은 default() 및 random()과 같은 함수를 사용해 문자열, 숫자, 날짜를 마스킹합니다.
+    c: DDM 규칙은 24시간 전파 대기 없이 이후 쿼리에 즉시 적용됩니다.
+    d: 집계를 실행해도 UNMASK 권한이 부여되지는 않습니다.

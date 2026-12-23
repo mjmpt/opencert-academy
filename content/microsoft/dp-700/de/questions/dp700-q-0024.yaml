@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0024","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer möchte mit einem Orchestrierungsnotebook vier unabhängige Silver-Notebooks parallel ausführen und danach ein davon abhängiges Gold-Notebook starten, sobald alle vier erfolgreich abgeschlossen sind. Dabei soll für jedes untergeordnete Notebook der Standardwert batch_date überschrieben werden.",
+  "question":"Welche Implementierung setzt dieses Orchestrierungsmuster um?",
+  "options":[
+    {"id":"a","text":"In jedem untergeordneten Notebook eine Parameterzelle markieren und notebookutils.notebook.runMultiple() mit einem DAG-Wörterbuch für Abhängigkeiten und args aufrufen."},
+    {"id":"b","text":"notebookutils.notebook.run() nacheinander aufrufen und die Parameterzellen aus den untergeordneten Notebooks entfernen."},
+    {"id":"c","text":"Alle fünf Notebooks in einem Eventstream Manage fields-Operator ablegen."},
+    {"id":"d","text":"Mit notebookutils.fs.ls() die parallele Ausführung der untergeordneten Notebookpfade auslösen."}
+  ],
+  "explanation":{
+    "correct":"notebookutils.notebook.runMultiple() akzeptiert ein DAG-Wörterbuch mit Abhängigkeiten und args. Dadurch können unabhängige Notebooks parallel laufen, bevor abhängige Schritte starten. Markierte Parameterzellen erlauben klare Wertüberschreibungen.",
+    "wrong":{
+      "b":"Aufeinanderfolgende run()-Aufrufe führen unabhängige Notebooks nicht parallel aus. Ohne Parameterzellen sind saubere Überschreibungen außerdem nicht möglich.",
+      "c":"Eventstream transformiert Zeilen aus Ereignisströmen. Es orchestriert keine PySpark-Notebook-DAGs.",
+      "d":"notebookutils.fs.ls() listet Dateien im Speicher auf und führt keine Notebooks aus."
+    }
+  }
+}

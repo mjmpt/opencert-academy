@@ -1,0 +1,20 @@
+id: dp700-q-0026
+exam: dp-700
+lang: ja
+scenario: 財務チームは WHERE UpdatedAt > @LastWatermark を使って Orders テーブルを増分読み込みしています。コンプライアンス監査の後、アナリストはソース OLTP database から物理削除された注文が Fabric Warehouse に残っていることを確認しました。
+question: 増分読み込みで物理的な行削除を確実に捕捉する変更はどれですか？
+options:
+- id: a
+  text: Watermark 列の精度を DATETIME から DATETIME2 に上げる。
+- id: b
+  text: UpdatedAt だけに依存せず、Change Data Capture (CDC)、Change Tracking、またはソースの soft-delete flag を使う。
+- id: c
+  text: OrderId 列に dynamic data masking を有効にする。
+- id: d
+  text: Warehouse の読み込み先を ORDER BY 付きの view に変更する。
+explanation:
+  correct: Timestamp watermark query は、ソース テーブルに存在しなくなった行を返せません。CDC、Change Tracking、または soft-delete flag は削除マーカーを明示的に出力するため、Warehouse から削除または期限切れにできます。
+  wrong:
+    a: タイムスタンプ精度を上げても、ソース テーブルから物理的に削除された行を検出できません。
+    c: Dynamic data masking は表示される結果をマスクします。削除を同期しません。
+    d: View は基盤の行をクエリするだけで、上流での削除を取り込みません。

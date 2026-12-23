@@ -1,0 +1,43 @@
+id: dp700-q-0056
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A bronze landing table receives heavy, continuous Spark appends and is read only once per day by a silver ETL notebook. The gold serving tables downstream power dozens of Power BI Direct Lake reports.
+question: How should the team configure V-Order across these two layers?
+options:
+- id: a
+  text: Disable V-Order on write-heavy bronze tables and enable V-Order on read-heavy gold serving tables.
+- id: b
+  text: Enable V-Order only on bronze tables and disable it on gold tables.
+- id: c
+  text: Replace V-Order with VACUUM on every bronze append micro-batch.
+- id: d
+  text: Enable V-Order globally only when running SELECT queries from T-SQL.
+answer:
+- a
+explanation:
+  correct: V-Order adds write-time CPU overhead (around 15 percent) in exchange for faster reads across Spark, SQL, and Direct Lake. Keeping it off on write-heavy bronze tables and enabling it on gold serving tables optimizes both ingestion and BI reads.
+  wrong:
+    b: Enabling V-Order only on bronze pays write overhead where read gains are small while depriving Direct Lake gold reports of V-Order speed.
+    c: VACUUM does not perform write-time Parquet encoding or replace V-Order.
+    d: V-Order is a write-time optimization applied to Parquet files when writing or running OPTIMIZE, not when executing a SELECT.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order
+  title: Optimize Delta Lake tables with V-Order in Fabric (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - v-order
+  - parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

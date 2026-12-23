@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0052",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Depois que uma atualização de firmware do dispositivo IoT de origem renomeou um campo JSON de readingKwh para energyKwh, Eventhouse continua ingerindo linhas sem erro, mas a coluna EnergyKwh agora fica toda como NULL.",
+  "question": "Por que a ingestão continuou com valores NULL e o que deve ser atualizado?",
+  "options": [
+    {"id": "a", "text": "A ingestão de streaming tolera schema drift e grava NULL quando um caminho não corresponde; é preciso atualizar o ingestion mapping KQL para apontar para $.energyKwh."},
+    {"id": "b", "text": "OneLake shortcuts não podem expor campos JSON dentro de bancos KQL."},
+    {"id": "c", "text": "A política de retenção Eventhouse fez a coluna expirar imediatamente após a ingestão."},
+    {"id": "d", "text": "Eventhouse remove automaticamente o esquema da tabela e o recria com valores NULL a cada 24 horas."}
+  ],
+  "explanation": {
+    "correct": "A ingestão de streaming Eventhouse tolera caminhos JSON ausentes no mapping e grava NULL nas colunas sem correspondência. Atualizar o JSON ingestion mapping restaura a extração do campo.",
+    "wrong": {
+      "b": "O caso trata de uma alteração de nome de campo JSON durante ingestão Eventhouse, não de limites de OneLake shortcut.",
+      "c": "Políticas de retenção controlam as linhas da tabela ao longo do tempo, não os nomes de colunas individuais quando os dados chegam.",
+      "d": "Eventhouse não remove nem recria automaticamente esquemas de tabela a cada 24 horas."
+    }
+  }
+}

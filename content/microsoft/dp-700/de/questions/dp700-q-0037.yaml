@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0037","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer hat im Edit-Modus einen Filter-Operator und ein Eventhouse-Ziel in Eventstream verbunden. Außerdem bereitet die Person einen kontinuierlichen PySpark-Streamingauftrag vor, der in einem Notebook getestet wurde und produktiv eingesetzt werden soll.",
+  "question":"Welche beiden Schritte bringen die Streamingarbeitslasten korrekt in den Produktivbetrieb?",
+  "options":[
+    {"id":"a","text":"Eventstream im Entwurfsmodus lassen und den interaktiven Notebook-Tab dauerhaft geöffnet halten."},
+    {"id":"b","text":"Vor jedem Neustart den Checkpoint-Ordner löschen und Enhanced capabilities deaktivieren."},
+    {"id":"c","text":"Eventstream nach Git exportieren und awaitTermination() weglassen, damit der Driver schnell beendet wird."},
+    {"id":"d","text":"In Eventstream auf Publish klicken und den kontinuierlichen PySpark-Stream als Spark Job Definition mit awaitTermination() bereitstellen."}
+  ],
+  "explanation":{
+    "correct":"Eventstream-Transformationen bleiben bis zur Veröffentlichung inaktiv. Kontinuierliche Spark-Streamingaufträge für die Produktion gehören in Spark Job Definitions und benötigen awaitTermination(), damit der Driver zuverlässig weiterläuft und Checkpoints wiederherstellen kann.",
+    "wrong":{
+      "a":"Nicht veröffentlichte Eventstream-Änderungen verarbeiten keinen Live-Verkehr. Geschlossene interaktive Notebooks laufen nicht dauerhaft weiter.",
+      "b":"Das Löschen von Checkpoints entfernt den Offset-Zustand. Das Deaktivieren von Enhanced capabilities entfernt erweiterte Transformationen mit mehreren Zweigen.",
+      "c":"Ohne awaitTermination() beendet sich der Spark-Job-Driver sofort, bevor Ereignisse verarbeitet werden."
+    }
+  }
+}

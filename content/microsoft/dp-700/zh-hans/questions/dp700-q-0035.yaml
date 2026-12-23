@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0035",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "运营团队需要对实时传入的传感器事件使用 KQL update policy、materialized view 和 Eventhouse 原生索引。同时，他们偶尔还要对 Lakehouse 中 4 TB 的历史 Delta 表执行临时联接。",
+  "question": "在 KQL 数据库中应如何表示这两个数据集？",
+  "options": [
+    {
+      "id": "a",
+      "text": "禁用 KQL 数据库存储，并仅通过 Dataflow Gen2 查询两个数据集"
+    },
+    {
+      "id": "b",
+      "text": "通过 CSV shortcut 暴露实时传感器事件，并每天将 4 TB 历史表复制到 Eventhouse"
+    },
+    {
+      "id": "c",
+      "text": "将两个数据集严格存储为 OneLake 外未加速的外部 CSV 文件"
+    },
+    {
+      "id": "d",
+      "text": "将实时传感器事件写入原生 KQL 表，并通过 OneLake shortcut 引用历史 Lakehouse Delta 表"
+    }
+  ],
+  "explanation": {
+    "correct": "原生 KQL 表支持流式引入、update policy、materialized view 和实时遥测完整索引。使用标准 OneLake shortcut 可避免重复存储很少查询的 4 TB 历史 Delta 数据。",
+    "wrong": {
+      "a": "Dataflow Gen2 是低代码批处理准备工具，不是实时 Eventhouse 查询引擎。",
+      "b": "CSV shortcut 不支持流式引入或 update policy，每天复制 4 TB 也会造成不必要的存储开销。",
+      "c": "未加速的外部 CSV 文件无法提供原生 KQL 索引或快速实时引入。"
+    }
+  }
+}

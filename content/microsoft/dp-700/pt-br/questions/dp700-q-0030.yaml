@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0030",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de engenharia financeira trabalha apenas com registros contábeis tabulares estruturados, desenvolve a lógica com stored procedures T-SQL e precisa de transações ACID completas entre várias tabelas para atualizar fatos e dimensões do livro-razão em conjunto.",
+  "question": "Qual armazenamento analítico Fabric atende melhor a essa carga?",
+  "options": [
+    {"id": "a", "text": "Eventhouse com KQL update policies"},
+    {"id": "b", "text": "Lakehouse consultado somente pelo SQL analytics endpoint"},
+    {"id": "c", "text": "Fabric Eventstream com um derived stream"},
+    {"id": "d", "text": "Fabric Data Warehouse"}
+  ],
+  "explanation": {
+    "correct": "Fabric Data Warehouse foi projetado para cargas tabulares estruturadas que exigem DDL/DML T-SQL completo, stored procedures e transações ACID entre tabelas.",
+    "wrong": {
+      "a": "Eventhouse foi projetado para telemetria de séries temporais de alta velocidade e análise KQL, não para transações contábeis entre tabelas.",
+      "b": "O SQL analytics endpoint Lakehouse é somente leitura e não executa transações T-SQL de gravação em várias tabelas.",
+      "c": "Eventstream roteia fluxos de eventos ao vivo e não é um Warehouse transacional persistente."
+    }
+  }
+}

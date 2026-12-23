@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0060",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "调度员的 Real-Time Dashboard 运行 KQL 查询，将左侧数十亿行的 VehicleTelemetry 表与右侧 5,000 行的 FleetRegistry 表联接，并在联接后应用 EventTime 筛选。查询经常出现 E_LOW_MEMORY_CONDITION。",
+  "question": "哪种查询改写最有效地解决内存瓶颈？",
+  "options": [
+    {
+      "id": "a",
+      "text": "将 EventTime 筛选替换为跨所有列的前导通配符字符串搜索"
+    },
+    {
+      "id": "b",
+      "text": "先按 EventTime 筛选 VehicleTelemetry，只投影所需列，并将较小的 FleetRegistry 表放在联接左侧"
+    },
+    {
+      "id": "c",
+      "text": "不改查询，只把 Hot cache 保留期从 14 天延长到 365 天"
+    },
+    {
+      "id": "d",
+      "text": "通过 T-SQL 运行 SELECT *，并使用 WHERE YEAR(EventTime) = 2026"
+    }
+  ],
+  "explanation": {
+    "correct": "KQL 查询前置 EventTime 筛选时可以剪除数据 extent，联接会从左侧构建内存哈希表。提前筛选、只投影所需列并把较小的维度表放在左侧，可大幅降低内存使用。",
+    "wrong": {
+      "a": "前导通配符搜索不能利用索引，并会强制进行昂贵的全文扫描。",
+      "c": "扩展 Hot cache 会增加 SSD 占用和成本，不能修复低效的 KQL 联接内存计划。",
+      "d": "使用 SELECT * 和不可 SARG 的 YEAR() 筛选会增加 I/O，并妨碍行组剪枝。"
+    }
+  }
+}

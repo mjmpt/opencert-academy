@@ -1,0 +1,31 @@
+id: dp700-q-0009
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team manages a Fabric Data Warehouse inside a Git-connected workspace and wants automated pull request checks that catch broken SQL view references and preview schema changes before updating the Test warehouse."
+question: "Which artifact and tool combination matches Fabric Warehouse source control?"
+options:
+  - { id: a, text: "Export CSV row dumps into Azure Repos and diff them manually before each merge." }
+  - { id: b, text: "Store all tables in a single unstructured README file and validate with Power Query." }
+  - { id: c, text: "Build the Warehouse SQL database project into a .dacpac artifact and inspect a deployment report with SqlPackage." }
+  - { id: d, text: "Run the OneLake shortcut caching policy to validate SQL stored procedure syntax." }
+answer: [c]
+explanation:
+  correct: "Fabric serializes Warehouse schemas as declarative SQL database projects with individual .sql files and a .sqlproj file. Compiling into a .dacpac and generating a SqlPackage deployment report detects reference errors and previews schema drift before deployment."
+  wrong:
+    a: "CSV dumps export data rows, not declarative SQL schema definitions or reference validation."
+    b: "Power Query cannot compile relational warehouse schemas or check cross-object SQL references."
+    d: "Shortcut caching improves read latency on external files and does not validate T-SQL schemas."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-warehouse/source-control
+    title: "Development and Deployment Overview for Fabric Data Warehouse (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["database project", "warehouse"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

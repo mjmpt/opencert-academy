@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0007",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um desenvolvedor remove acidentalmente dois milhões de linhas de uma tabela Fabric Lakehouse. Um gerente pede à equipe para reverter o último commit Git do workspace e recuperar as linhas perdidas.",
+  "question": "Por que reverter o commit Git não restaurará as linhas removidas do Lakehouse?",
+  "options": [
+    {"id": "a", "text": "A integração com Git sincroniza apenas workspaces conectados ao GitHub Enterprise."},
+    {"id": "b", "text": "A integração com Git registra definições e esquemas de itens, não os dados das tabelas Lakehouse ou Warehouse."},
+    {"id": "c", "text": "É necessário alterar o Environment padrão do workspace antes de reverter commits."},
+    {"id": "d", "text": "O Fabric só salva linhas de tabela no Git quando as regras de implantação estão habilitadas."}
+  ],
+  "explanation": {
+    "correct": "A integração Fabric com Git sincroniza metadados, código e definições de esquema com o repositório. As linhas de tabela e os arquivos brutos ficam no OneLake e devem ser recuperados com Delta time travel ou backups.",
+    "wrong": {
+      "a": "Azure DevOps e GitHub são compatíveis, mas nenhum deles armazena as linhas de tabelas do OneLake.",
+      "c": "Os valores padrão do Environment controlam configurações de runtime Spark, não o armazenamento de dados no Git.",
+      "d": "Regras de implantação alteram referências de ambiente em pipelines. Elas nunca fazem commit de linhas de tabela no Git."
+    }
+  }
+}

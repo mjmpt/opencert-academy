@@ -1,0 +1,43 @@
+id: dp700-q-0037
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineer finishes wiring a Filter operator and Eventhouse destination in an Eventstream using Edit mode, and also prepares a continuous PySpark streaming job tested in a notebook for production deployment.
+question: Which pair of actions properly puts both streaming workloads into live production?
+options:
+- id: a
+  text: Leave the Eventstream in draft mode and keep the interactive notebook tab open permanently.
+- id: b
+  text: Delete the checkpoint folder before each restart and disable Enhanced capabilities.
+- id: c
+  text: Export the Eventstream to Git and omit awaitTermination() so the driver exits quickly.
+- id: d
+  text: Click Publish in Eventstream, and deploy the continuous PySpark stream as a Spark Job Definition calling awaitTermination().
+answer:
+- d
+explanation:
+  correct: Eventstream transformations remain inactive until published. Production continuous Spark streaming jobs belong in Spark Job Definitions with awaitTermination() so the driver runs reliably and recovers from checkpoints.
+  wrong:
+    a: Draft Eventstream edits do not process live traffic, and interactive notebooks time out when closed.
+    b: Deleting checkpoints loses offset state, and disabling Enhanced capabilities removes advanced multi-branch transforms.
+    c: Omitting awaitTermination() causes the Spark job driver to exit immediately before processing events.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview
+  title: Microsoft Fabric Eventstreams overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - eventstream
+  - transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

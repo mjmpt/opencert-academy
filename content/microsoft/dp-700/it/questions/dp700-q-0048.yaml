@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0048",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "In precedenza un Dataflow Gen2 aggiornava rapidamente cinque query ADLS Gen2 cloud. Dopo che un analista ha aggiunto una piccola query di ricerca da SQL Server locale tramite un data gateway, l'intero aggiornamento non riesce ogni volta che il gateway locale si riavvia.",
+  "question": "Perché ora le query cloud dipendono dal data gateway locale?",
+  "options": [
+    {"id": "a", "text": "L'aggiunta di una query SQL Server disabilita automaticamente Fast Copy in tutti i workspace del tenant."},
+    {"id": "b", "text": "Le query cloud non possono essere eseguite in Dataflow Gen2 se non è installato un gateway locale."},
+    {"id": "c", "text": "Dataflow Gen2 archivia tutte le tabelle di destinazione OneLake sul disco del server gateway."},
+    {"id": "d", "text": "Se anche una sola query in Dataflow Gen2 usa un gateway, tutte le query di quel dataflow passano attraverso il gateway."}
+  ],
+  "explanation": {
+    "correct": "Dataflow Gen2 instrada tutte le query di un dataflow tramite il gateway quando almeno una query lo richiede. Separare l'estrazione locale in un altro dataflow isola gli aggiornamenti cloud dalle interruzioni del gateway.",
+    "wrong": {
+      "a": "Aggiungere una query SQL di ricerca non disabilita Fast Copy in tutto il tenant.",
+      "b": "Gli elementi Dataflow Gen2 solo cloud vengono eseguiti su calcolo cloud senza bisogno di un gateway locale.",
+      "c": "Le tabelle di destinazione OneLake restano nell'archiviazione cloud, non nel server gateway locale."
+    }
+  }
+}

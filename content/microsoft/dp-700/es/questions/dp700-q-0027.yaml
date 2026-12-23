@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0027",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un cliente pasa de la región de ventas West a East en noviembre. Finanzas exige que los ingresos históricos de Q1 y Q2 sigan atribuidos a West, mientras que los ingresos de Q4 se atribuyan a East.",
+  "question": "¿Qué patrón de modelado dimensional satisface este requisito de informes?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Declarar PRIMARY KEY ENFORCED en la columna CustomerId natural de Fabric Data Warehouse."
+    },
+    {
+      "id": "b",
+      "text": "Implementar SCD Type 1 en DimCustomer sobrescribiendo Region."
+    },
+    {
+      "id": "c",
+      "text": "Guardar Region únicamente como descripción de texto libre en cada fila de la tabla de hechos y eliminar DimCustomer."
+    },
+    {
+      "id": "d",
+      "text": "Implementar SCD Type 2 en DimCustomer con claves subrogadas, fechas de vigencia y un indicador IsCurrent."
+    }
+  ],
+  "explanation": {
+    "correct": "SCD Type 2 conserva la exactitud histórica completa: expira la fila anterior del cliente e inserta una nueva con una clave subrogada y un intervalo de fechas de vigencia propios.",
+    "wrong": {
+      "a": "Fabric Data Warehouse solo admite restricciones NOT ENFORCED, y las claves principales no registran el historial de atributos.",
+      "b": "SCD Type 1 sobrescribe el historial y traslada retroactivamente a East las ventas de Q1 y Q2.",
+      "c": "Duplicar texto descriptivo en las tablas de hechos rompe el diseño de esquema en estrella e incrementa innecesariamente el almacenamiento."
+    }
+  }
+}

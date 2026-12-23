@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0002",
+  "exam": "dp-700",
+  "lang": "de",
+  "scenario": "Ein Finance-Workspace ist der Domäne Finance zugewiesen. Ein Benutzer kann ein Lakehouse im Katalog entdecken, erhält beim Lesen seiner Daten jedoch die Meldung Access denied.",
+  "question": "Welche Maßnahme sollte der Administrator ergreifen, um den Zugriffsfehler zu untersuchen?",
+  "options": [
+    {"id": "a", "text": "Die Geschäftsdomäne des Workspaces ändern, um dem Benutzer Zugriff zu gewähren."},
+    {"id": "b", "text": "Den OneLake-Speicherbericht aktualisieren, bis der Benutzer das Lakehouse lesen kann."},
+    {"id": "c", "text": "Die Element- und Datenberechtigungen des Benutzers getrennt von der Domänenzuordnung überprüfen."},
+    {"id": "d", "text": "Das Lakehouse endorsen, damit die Katalogsuche auch Leseberechtigung umfasst."}
+  ],
+  "explanation": {
+    "correct": "Die Domänenzuordnung unterstützt die Organisation von Zuständigkeit und Auffindbarkeit. Element- und Datenberechtigungen bestimmen, ob der Benutzer das Lakehouse lesen kann.",
+    "wrong": {
+      "a": "Eine Änderung der Domäne gewährt für sich genommen keine Berechtigung zum Lesen des Lakehouse.",
+      "b": "Der Speicherbericht zeigt Größen von Elementen an. Seine Aktualisierung gewährt keinen Datenzugriff.",
+      "d": "Ein Endorsement zeigt den Qualitätsstatus eines Elements an. Es ist keine Zugriffsberechtigung."
+    }
+  }
+}

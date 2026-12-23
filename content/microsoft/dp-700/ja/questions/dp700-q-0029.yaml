@@ -1,0 +1,20 @@
+id: dp700-q-0029
+exam: dp-700
+lang: ja
+scenario: 電力会社は Azure Event Hubs から毎秒 40,000 件のメーター event を stream しています。運用チームは 10 秒未満で停電アラートを必要とし、財務チームは長期分析向けに Delta table として保存した過去の照合済み集計を必要としています。
+question: 運用と履歴の両方の要件を最も適切にサポートするストリーミング読み込みパターンはどれですか？
+options:
+- id: a
+  text: 1 秒の未加工 JSON micro-batch を Fabric Data Warehouse table へ直接書き込む。
+- id: b
+  text: スケジュール済み Dataflow Gen2 で Event Hubs message を夜間 CSV にエクスポートする。
+- id: c
+  text: Eventstream dual-path routing で Eventhouse KQL database と Lakehouse Delta table の両方へ同時に送る。
+- id: d
+  text: Warehouse 内に Event Hubs connection string を指す OneLake shortcut を作る。
+explanation:
+  correct: Eventstream の dual-path fan-out は Eventhouse にサブ秒 KQL の運用アラートを送り、同時に Lakehouse Delta table へ event を保存して過去分析や請求に使います。
+  wrong:
+    a: Warehouse へ行単位で連続挿入すると負荷が高く、Eventhouse に比べてストリーミング遅延も大きくなります。
+    b: 夜間 CSV export では 10 秒以内のライブ停電アラート要件を満たせません。
+    d: OneLake shortcut はファイルまたはテーブル ストレージを指します。ライブの Event Hubs message stream は指しません。

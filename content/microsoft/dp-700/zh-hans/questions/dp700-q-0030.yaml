@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0030",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "财务工程团队只处理结构化表格会计记录，使用 T-SQL 存储过程开发逻辑，并且要求更新总账事实和维度时支持完整的多表 ACID 事务。",
+  "question": "哪种 Fabric 分析数据存储最符合此工作负载？",
+  "options": [
+    {
+      "id": "a",
+      "text": "带有 KQL update policy 的 Eventhouse"
+    },
+    {
+      "id": "b",
+      "text": "仅通过 SQL analytics endpoint 查询的 Lakehouse"
+    },
+    {
+      "id": "c",
+      "text": "带有派生流的 Fabric Eventstream"
+    },
+    {
+      "id": "d",
+      "text": "Fabric Data Warehouse"
+    }
+  ],
+  "explanation": {
+    "correct": "Fabric Data Warehouse 面向结构化表格工作负载，可提供完整的 T-SQL DDL/DML、存储过程和多表 ACID 事务。",
+    "wrong": {
+      "a": "Eventhouse 面向高速时序遥测和 KQL 分析，不用于多表会计事务。",
+      "b": "Lakehouse SQL analytics endpoint 为只读接口，不会执行多表 T-SQL 写事务。",
+      "c": "Eventstream 用于路由实时事件流，不是持久化事务型数据仓库。"
+    }
+  }
+}

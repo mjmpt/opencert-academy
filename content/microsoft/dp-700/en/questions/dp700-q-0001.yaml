@@ -1,0 +1,43 @@
+id: dp700-q-0001
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workspace administrator selects a new default Environment for Spark items. An analyst says an already-open notebook still reports its previous runtime and library set.
+question: What should the administrator ask the analyst to do first to validate the new workspace setting?
+options:
+- id: a
+  text: Create a second workspace default Environment and leave both selected.
+- id: b
+  text: Change the notebook's data source to force the Environment to reload.
+- id: c
+  text: Move the workspace to a different Fabric domain.
+- id: d
+  text: Start a new notebook session that uses Workspace default.
+answer:
+- d
+explanation:
+  correct: A workspace setting change does not update an active Spark session. A new session using Workspace default is the direct validation path.
+  wrong:
+    a: A workspace default uses one selected Environment. Creating a second default does not validate the saved configuration.
+    b: Changing the data source does not replace the active session configuration.
+    c: Domain placement organizes ownership and governance. It does not reload Spark runtime settings.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings
+  title: Data Engineering workspace administration settings in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-19
+  expect:
+  - workspace admin
+  - default environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

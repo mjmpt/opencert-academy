@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0019","exam":"dp-700","lang":"de",
+  "scenario":"Eine Marketinganalystin ohne Python- oder T-SQL-Kenntnisse muss eine monatliche Kampagnentabelle mit 10 MB mit einer SharePoint-Nachschlageliste kombinieren, Spalten visuell bereinigen und das Ergebnis in eine Fabric-Lakehouse-Tabelle schreiben.",
+  "question":"Welches Fabric-Tool passt am besten zu dieser Anforderung?",
+  "options":[
+    {"id":"a","text":"Ein Apache-Airflow-DAG in Python."},
+    {"id":"b","text":"Eine kontinuierlich laufende Spark-Structured-Streaming-Jobdefinition."},
+    {"id":"c","text":"Eine KQL-Update-Richtlinie in einem Eventhouse."},
+    {"id":"d","text":"Dataflow Gen2 mit der Low-Code-Power-Query-Oberfläche."}
+  ],
+  "explanation":{
+    "correct":"Dataflow Gen2 bietet über 300 Low-Code-Transformationen in Power Query. Das eignet sich für Analysten, die kleine bis mittlere Tabellen und Nachschlagelisten für ein Lakehouse oder Warehouse vorbereiten.",
+    "wrong":{
+      "a":"Airflow-DAGs erfordern Python und koordinieren Workflows. Sie eignen sich nicht für die visuelle Aufbereitung einer Tabellenkalkulation.",
+      "b":"Kontinuierliches Spark-Streaming bringt für eine kleine monatliche Tabelle unnötigen Code und ständig laufende Compute-Ressourcen mit sich.",
+      "c":"KQL-Update-Richtlinien transformieren Telemetriedaten mit hoher Ereignisrate, die in Eventhouse-Tabellen aufgenommen werden."
+    }
+  }
+}

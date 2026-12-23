@@ -1,0 +1,20 @@
+id: dp700-q-0025
+exam: dp-700
+lang: ja
+scenario: 増分 Warehouse pipeline は control table に保存された ModifiedDate watermark を使って行を抽出します。先週火曜日、pipeline はジョブ開始時に LastWatermark を現在時刻へ更新し、その後ターゲット テーブルへの行挿入が途中まで進んだところで失敗しました。
+question: 失敗時に行を黙って取りこぼさないため、pipeline は watermark 更新をどう管理するべきですか？
+options:
+- id: a
+  text: ソース行を読む前に Lookup activity 内で watermark を進める。
+- id: b
+  text: 上限条件を取り除き、すべてのクエリで ModifiedDate > LastWatermark だけを読む。
+- id: c
+  text: Pipeline が成功するたびに LastWatermark を 1900-01-01 に戻す。
+- id: d
+  text: 抽出前に上限値 `@NewWatermark` を取得し、ターゲット読み込みの成功後だけ保存する。
+explanation:
+  correct: Watermark の下限と上限の両方を固定すると、抽出中の競合状態を防げます。ターゲットの読み込みが Commit された後だけ control table を更新すれば、失敗時に同じ期間を安全に再実行できます。
+  wrong:
+    a: 読み込み前に watermark を進めると、下流の書き込み失敗時に行が永久に飛ばされます。
+    b: 上限を省略すると、抽出の実行中に Commit された行が漏れる危険があります。
+    c: 1900-01-01 に戻すと、増分実行のたびに高コストの全件再読み込みになります。

@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0050",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero de datos ejecuta un notebook interactivo de PySpark. Puede leer archivos de Lakehouse, pero spark.read.synapsesql() devuelve un error de autorización para una tabla de Fabric Data Warehouse. El ingeniero solo está autorizado a leer esa tabla.",
+  "question": "¿Cuál es la solución más probable para este error?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Aumentar la memoria de Spark executor para evitar el código de salida 137 del contenedor."
+    },
+    {
+      "id": "b",
+      "text": "Conceder al usuario Read en el elemento Warehouse y SELECT en la tabla necesaria."
+    },
+    {
+      "id": "c",
+      "text": "Ejecutar VACUUM en la tabla Warehouse de destino con retención de cero horas."
+    },
+    {
+      "id": "d",
+      "text": "Habilitar V-Order en la configuración de sesión Spark del notebook."
+    }
+  ],
+  "explanation": {
+    "correct": "El conector Spark pasa al Warehouse las credenciales del usuario Microsoft Entra que inició sesión de forma interactiva. El usuario necesita Read en el elemento para conectarse y SQL SELECT en la tabla específica para leerla.",
+    "wrong": {
+      "a": "El código de salida 137 se relaciona con fallos por falta de memoria, no con errores de autorización TDS de HTTP forbidden.",
+      "c": "VACUUM elimina archivos Delta obsoletos y no afecta a la autorización del SQL endpoint.",
+      "d": "V-Order ajusta la disposición de los archivos Parquet para lectura, pero no concede permisos TDS."
+    }
+  }
+}

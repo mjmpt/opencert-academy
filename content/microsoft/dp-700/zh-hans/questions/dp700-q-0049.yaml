@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0049",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "Dataflow Gen2 刷新在夜间运行时出现含糊不清的 Mashup 评估错误。工程师需要完整的 Power Query 引擎诊断跟踪，以便在日志过期前找出失败的查询步骤。",
+  "question": "工程师应到哪里获取详细诊断日志？",
+  "options": [
+    {
+      "id": "a",
+      "text": "Spark History Server 驱动程序的 stdout 选项卡"
+    },
+    {
+      "id": "b",
+      "text": "Dataflow Gen2 Recent runs 窗格中失败运行的 Download detailed logs"
+    },
+    {
+      "id": "c",
+      "text": "Fabric Capacity Metrics 应用的 Storage 页面"
+    },
+    {
+      "id": "d",
+      "text": "Warehouse queryinsights.long_running_queries 系统视图"
+    }
+  ],
+  "explanation": {
+    "correct": "Dataflow Gen2 的 Recent runs 可在日志保留期内下载失败刷新的 Power Query Mashup 引擎详细日志 ZIP 存档。",
+    "wrong": {
+      "a": "Dataflow Gen2 使用 Power Query Mashup 计算资源运行，不使用 Apache Spark 笔记本。",
+      "c": "Capacity Metrics 应用的 Storage 页面显示 OneLake 空间使用量，不显示 Power Query 评估跟踪。",
+      "d": "Warehouse Query Insights 跟踪针对 Warehouse 或 SQL endpoint 执行的 T-SQL 语句，不跟踪 Dataflow Gen2 M 步骤。"
+    }
+  }
+}

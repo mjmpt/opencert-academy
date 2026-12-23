@@ -1,0 +1,31 @@
+id: dp700-q-0020
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A supplier uploads a single daily shipment Parquet file to Azure Blob Storage at an unpredictable time between 01:00 UTC and 05:00 UTC. Currently, a Fabric pipeline runs every 10 minutes all day just to check for the file, wasting capacity units on empty runs."
+question: "Which automation design eliminates empty polling runs while ingesting the file promptly on arrival?"
+options:
+  - { id: a, text: "Change the pipeline schedule from every 10 minutes to every 2 minutes." }
+  - { id: b, text: "Configure an event-based storage trigger reacting to BlobCreated and pass the file path and name as parameters." }
+  - { id: c, text: "Disable the pipeline schedule and rely on the OneLake storage report refresh." }
+  - { id: d, text: "Assign the workspace to a custom Spark starter pool with auto-pause turned off." }
+answer: [b]
+explanation:
+  correct: "An event-based storage trigger fires only when a matching file creation event occurs, eliminating idle polling and passing exact file metadata into the pipeline parameters."
+  wrong:
+    a: "Polling more frequently increases wasted empty pipeline runs and capacity consumption."
+    c: "The OneLake storage report measures item sizes only and cannot trigger ingestion pipelines."
+    d: "Keeping a Spark pool active raises idle compute cost and does not detect arriving files."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/data-factory/parameters
+    title: "Parameters in Microsoft Fabric Data Factory (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["parameter", "pipeline", "trigger"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

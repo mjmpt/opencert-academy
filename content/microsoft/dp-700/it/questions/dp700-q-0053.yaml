@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0053",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Un team della piattaforma ha eliminato e ricreato un Lakehouse di origine usando esattamente lo stesso nome visualizzato in un workspace Fabric. Subito dopo, una shortcut OneLake di un Lakehouse downstream che punta all'origine non è più valida e il relativo modello semantico Direct Lake non funziona.",
+  "question": "Che cosa ha causato l'errore della shortcut e come si dovrebbe correggere?",
+  "options": [
+    {"id": "a", "text": "La ricreazione dell'elemento ha cambiato l'area geografica del workspace; migrare entrambi i workspace a una nuova capacità."},
+    {"id": "b", "text": "Le cache delle shortcut scadono dopo cinque minuti; attendere senza modificare nulla."},
+    {"id": "c", "text": "La ricreazione del Lakehouse di origine ha cambiato l'ID sottostante dell'elemento; eliminare e ricreare la shortcut, quindi aggiornare il modello semantico."},
+    {"id": "d", "text": "Abilitare V-Order nel Lakehouse di destinazione per ricostruire automaticamente i metadati della shortcut."}
+  ],
+  "explanation": {
+    "correct": "Le shortcut OneLake interne si collegano all'ID univoco dell'elemento di destinazione, non al nome visualizzato. Eliminare e ricreare la shortcut la collega al nuovo GUID; aggiornare il modello semantico modifica i binding Direct Lake.",
+    "wrong": {
+      "a": "Ricreare un elemento nello stesso workspace non cambia l'area geografica della capacità del workspace.",
+      "b": "L'ID dell'elemento invalidato non torna valido automaticamente aspettando.",
+      "d": "V-Order ottimizza la disposizione Parquet nelle tabelle Delta, ma non ripristina le destinazioni non valide delle shortcut OneLake."
+    }
+  }
+}

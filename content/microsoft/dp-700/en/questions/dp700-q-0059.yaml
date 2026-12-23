@@ -1,0 +1,43 @@
+id: dp700-q-0059
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric Data Warehouse team suspects that a moderately slow query running 15,000 times per day consumes more total compute than a large monthly executive query run once every 30 days.
+question: Which Query Insights view best identifies those repetitive high-impact T-SQL statements?
+options:
+- id: a
+  text: queryinsights.frequently_run_queries
+- id: b
+  text: sys.database_triggers
+- id: c
+  text: EventStreamErrorMetrics
+- id: d
+  text: SparkMonitoringLogs
+answer:
+- a
+explanation:
+  correct: queryinsights.frequently_run_queries aggregates execution counts and elapsed durations over the 30-day history window so teams can spot repetitive queries where small savings yield large total CU reductions.
+  wrong:
+    b: sys.database_triggers does not track historical query execution counts or compute consumption.
+    c: EventStreamErrorMetrics tracks Eventstream operational errors rather than Warehouse T-SQL queries.
+    d: SparkMonitoringLogs tracks Apache Spark workloads rather than Fabric Data Warehouse T-SQL queries.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights
+  title: Query Insights (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - query insights
+  - long-running
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: dp700-q-0058
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly Fabric Data Factory pipeline copies 80 independent operational tables into a Fabric Data Warehouse inside a ForEach loop configured with Sequential enabled. The run now takes nearly four hours even though the source handles moderate concurrency.
+question: Which pipeline and loading adjustments should you apply first?
+options:
+- id: a
+  text: Convert every Copy activity into a singleton T-SQL INSERT VALUES loop inside a stored procedure.
+- id: b
+  text: Disable Sequential on the ForEach loop with a controlled batchCount and move full reloads to incremental watermarks.
+- id: c
+  text: Force all tables to copy through a single unpartitioned CSV file in one thread.
+- id: d
+  text: Increase retry count from 1 to 10 on each sequential Copy activity.
+answer:
+- b
+explanation:
+  correct: Parallelizing independent table loads using bounded ForEach batching cuts wall-clock duration, and switching from full reloads to incremental watermarks reduces data read, network transfer, and CU consumption.
+  wrong:
+    a: Row-by-row INSERT VALUES loops are dramatically slower than bulk Copy activity or COPY INTO.
+    c: Forcing single-threaded unpartitioned CSV staging creates a bottleneck and loses parallelism.
+    d: Raising retry counts does not speed up healthy sequential execution.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs
+  title: Choose How to Monitor Pipeline Runs (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - pipeline
+  - monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

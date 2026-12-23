@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0008",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Cuatro ingenieros desarrollan por separado distintas funciones analíticas en un único espacio de trabajo de desarrollo de Fabric conectado a la rama principal. Antes de revisar los pull request, sobrescriben los cambios no confirmados en los notebooks de los demás.",
+  "question": "¿Qué cambio de flujo de trabajo aísla mejor el desarrollo paralelo de funciones?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Conectar el espacio de trabajo de producción sucesivamente a la rama de funciones de cada ingeniero."
+    },
+    {
+      "id": "b",
+      "text": "Hacer que cada ingeniero cree una rama y use un espacio de trabajo de desarrollo aislado; luego integrar los cambios mediante pull request."
+    },
+    {
+      "id": "c",
+      "text": "Desactivar la integración con Git y usar informes programados de almacenamiento de OneLake para seguir los cambios."
+    },
+    {
+      "id": "d",
+      "text": "Conceder el rol Viewer a todos los ingenieros para congelar los cambios no confirmados."
+    }
+  ],
+  "explanation": {
+    "correct": "El flujo de trabajo de ramificación separa cada función en una rama de Git y un espacio de trabajo de desarrollo propios. Así permite probar antes de revisar el pull request e integrar los cambios en la rama main compartida.",
+    "wrong": {
+      "a": "Conectar producción a ramas de funciones activas expone los informes en directo a cambios de código no revisados.",
+      "c": "Los informes de almacenamiento solo miden el tamaño de los elementos y no ofrecen historial de versiones ni control de integración.",
+      "d": "Los usuarios Viewer no pueden editar ni confirmar notebooks, lo que bloquea por completo el desarrollo de funciones."
+    }
+  }
+}

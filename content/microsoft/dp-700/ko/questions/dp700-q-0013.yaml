@@ -1,0 +1,20 @@
+id: dp700-q-0013
+exam: dp-700
+lang: ko
+scenario: 새 임원이 전용 Reporting 작업 영역의 모든 항목에서 Power BI 보고서를 열고 대시보드를 탐색해야 합니다. 그러나 작업 영역 항목을 만들거나 편집, 삭제, 게시해서는 안 됩니다.
+question: 필요한 최소 권한을 부여하는 작업 영역 역할은 무엇입니까?
+options:
+- id: a
+  text: Admin
+- id: b
+  text: Contributor
+- id: c
+  text: Viewer
+- id: d
+  text: Member
+explanation:
+  correct: Viewer 역할은 작업 영역 항목에 읽기 전용으로 접근할 수 있게 합니다. 사용자는 정의나 작업 영역 콘텐츠를 변경하지 않고 보고서와 대시보드를 볼 수 있습니다.
+  wrong:
+    a: Admin은 작업 영역 삭제, 설정 변경, 역할 관리 등 전체 제어 권한을 부여합니다.
+    b: Contributor는 노트북, pipeline, 보고서를 만들고 편집, 실행, 삭제할 수 있습니다.
+    d: Member는 콘텐츠 관리, 앱 게시, 항목 공유, 하위 작업 영역 역할 할당을 할 수 있습니다.

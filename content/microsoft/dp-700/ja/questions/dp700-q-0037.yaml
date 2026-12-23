@@ -1,0 +1,20 @@
+id: dp700-q-0037
+exam: dp-700
+lang: ja
+scenario: データ エンジニアは、Eventstream の Edit mode で Filter operator と Eventhouse destination の設定を終えました。また、notebook で試した継続 PySpark streaming job を production に配置する準備をしています。
+question: 両方の streaming workload を live production に移す適切な action の組み合わせはどれですか？
+options:
+- id: a
+  text: Eventstream は draft のままにし、対話型 notebook tab を永久に開いておく。
+- id: b
+  text: 再起動のたびに checkpoint folder を削除し、Enhanced capabilities を無効にする。
+- id: c
+  text: Eventstream を Git に export し、driver が早く終了するよう `awaitTermination()` を省く。
+- id: d
+  text: Eventstream で Publish をクリックし、継続 PySpark stream を `awaitTermination()` を呼ぶ Spark Job Definition として配置する。
+explanation:
+  correct: Publish するまで Eventstream の変換は有効になりません。Production の継続 Spark streaming job は Spark Job Definition に配置し、`awaitTermination()` で driver を稼働させます。Checkpoint から復旧できます。
+  wrong:
+    a: Draft の Eventstream edit は live traffic を処理しません。また、対話型 notebook は閉じると timeout します。
+    b: Checkpoint を削除すると offset state が失われます。Enhanced capabilities を無効にすると、高度な複数 branch 変換も使えません。
+    c: '`awaitTermination()` を省くと、event を処理する前に Spark job driver が終了します。'

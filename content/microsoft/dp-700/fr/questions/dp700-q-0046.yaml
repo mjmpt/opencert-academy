@@ -1,0 +1,28 @@
+id: dp700-q-0046
+exam: dp-700
+lang: fr
+scenario: Une équipe logistique d’entrepôt transmet les températures de congélateurs via un Eventstream Fabric.
+  Les opérateurs veulent recevoir une notification Microsoft Teams et lancer automatiquement un pipeline Fabric
+  uniquement lorsqu’un congélateur reste au-dessus de -15 degrés Celsius pendant 10 minutes consécutives.
+question: Quelle fonctionnalité l’équipe doit-elle configurer sans écrire de service personnalisé d’interrogation
+  périodique ?
+options:
+- id: a
+  text: Une règle Fabric Activator connectée à Eventstream en mode Live avec une condition de durée continue.
+- id: b
+  text: Un courriel de notification d’échec d’actualisation planifiée de modèle sémantique.
+- id: c
+  text: Un seuil statique d’expiration d’activité Copy dans un pipeline nocturne par lots.
+- id: d
+  text: Une règle d’alerte de l’application Fabric Capacity Metrics dans l’onglet Throttling.
+explanation:
+  correct: Fabric Activator surveille les données en streaming d’un Eventstream en mode Live, évalue des règles
+    d’état de durée continue pour éviter le bruit, et peut envoyer des messages Teams ou déclencher automatiquement
+    des pipelines Fabric.
+  wrong:
+    b: Les notifications d’actualisation de modèle sémantique se déclenchent uniquement en cas d’échec d’une actualisation
+      BI planifiée, pas selon des conditions de capteurs en streaming.
+    c: Un délai d’expiration d’activité Copy limite la durée d’une copie par lots, pas les flux de capteurs en temps
+      réel.
+    d: L’application Capacity Metrics suit l’utilisation des CU et ne fournit pas d’alertes natives sur des seuils
+      de données ni de déclencheurs de pipeline.

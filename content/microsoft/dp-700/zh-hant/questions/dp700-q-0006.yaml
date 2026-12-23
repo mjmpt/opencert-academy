@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0006",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "Fabric 中的 Apache Airflow 作業在自定義 pool 內按計劃啟動，但任務在嘗試觸發工作區中的 Fabric pipeline時因存取被拒絕而失敗。",
+  "question": "哪項管理檢查能直接解決任務授權失敗？",
+  "options": [
+    {
+      "id": "a",
+      "text": "檢查 Airflow 作業的工作區標識以及目標項目上的 Fabric 連線權限"
+    },
+    {
+      "id": "b",
+      "text": "將 Airflow 工作區預設設定切回 starter pool"
+    },
+    {
+      "id": "c",
+      "text": "在 Data Engineering 設定中分配更大的預設 Spark Environment"
+    },
+    {
+      "id": "d",
+      "text": "增加自定義 Airflow pool 的額外節點以處理並行重試"
+    }
+  ],
+  "explanation": {
+    "correct": "Pool 選擇控制執行階段生命週期和計算容量，不負責授權。應確認作業已啟用工作區標識，並已獲准存取目標pipeline或資源。",
+    "wrong": {
+      "b": "切換回 starter pool 會改變計算啟動行為，不會更改標識權限。",
+      "c": "Spark Environment 設定適用於筆記本和 Spark 作業定義，不控制 Airflow DAG 授權。",
+      "d": "增加工作節點可提高並行能力，但不能修復權限拒絕錯誤。"
+    }
+  }
+}

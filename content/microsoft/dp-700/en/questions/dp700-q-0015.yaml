@@ -1,0 +1,31 @@
+id: dp700-q-0015
+exam: dp-700
+exam_version: "skills measured as of October 19, 2026"
+objective_ids: [dp700-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Finance analyst belongs to an Entra security group assigned the workspace Viewer role in a workspace holding both a Payroll Warehouse and a Revenue Warehouse. The administrator wants the analyst to see only the Revenue Warehouse and nothing else in the workspace."
+question: "How must the administrator adjust permissions to enforce single-item visibility?"
+options:
+  - { id: a, text: "Remove the analyst from the workspace role group and share only the Revenue Warehouse directly." }
+  - { id: b, text: "Keep the workspace Viewer role and remove item-level sharing from the Payroll Warehouse." }
+  - { id: c, text: "Downgrade the analyst's workspace role from Viewer to Contributor." }
+  - { id: d, text: "Promote the Revenue Warehouse in the OneLake catalog so it overrides the Payroll Warehouse." }
+answer: [a]
+explanation:
+  correct: "Workspace roles and item-level permissions combine additively. To restrict a user to a single item inside a shared workspace, remove their broad workspace role and grant direct item-level access only on the required item."
+  wrong:
+    b: "Removing an item share has no effect while a workspace Viewer role still covers every item inside the workspace."
+    c: "Contributor is more permissive than Viewer and grants edit and full data access across all items."
+    d: "Endorsement highlights quality status in discovery and never blocks access to other workspace items."
+sources:
+  - url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+    title: "Roles in workspaces in Microsoft Fabric (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["viewer", "workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

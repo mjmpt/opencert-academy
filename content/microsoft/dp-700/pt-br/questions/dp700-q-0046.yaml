@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0046",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Uma equipe de operações de armazém envia temperaturas de freezers por um Fabric Eventstream. Os operadores querem uma notificação Microsoft Teams e a execução automática de um pipeline Fabric somente se a temperatura de um freezer permanecer acima de -15 graus Celsius por 10 minutos contínuos.",
+  "question": "Que recurso a equipe deve configurar sem escrever um serviço personalizado de polling?",
+  "options": [
+    {"id": "a", "text": "Uma regra Fabric Activator conectada ao Eventstream em Live mode com uma condição de duração sustentada."},
+    {"id": "b", "text": "Um email de notificação por falha de atualização agendada do semantic model."},
+    {"id": "c", "text": "Um limite estático de timeout da Copy activity em um pipeline batch noturno."},
+    {"id": "d", "text": "Uma regra de alerta do aplicativo Fabric Capacity Metrics na guia Throttling."}
+  ],
+  "explanation": {
+    "correct": "Fabric Activator monitora dados de streaming de um Eventstream em Live mode, avalia regras com estado e duração sustentada para evitar ruído e pode enviar mensagens Teams ou iniciar pipelines Fabric automaticamente.",
+    "wrong": {
+      "b": "Notificações de atualização semântica disparam quando uma atualização BI agendada falha, não por condições de sensores de streaming.",
+      "c": "Timeout da Copy activity controla a duração máxima de cópias em lote, não streams de sensores em tempo real.",
+      "d": "Capacity Metrics acompanha utilização de CU e não oferece alertas nativos de limite de dados nem dispara pipelines."
+    }
+  }
+}

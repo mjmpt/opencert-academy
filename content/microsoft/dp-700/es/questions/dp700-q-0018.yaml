@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0018",
+  "exam": "dp-700",
+  "lang": "es",
+  "scenario": "Un ingeniero de gobernanza prepara un rol de seguridad de OneLake que permite a los consumidores de informes leer una tabla publicada de Lakehouse. El ingeniero tiene el rol Contributor del espacio de trabajo y quiere verificar los permisos que recibirán los consumidores.",
+  "question": "¿Qué identidad debe usar el ingeniero para probar el acceso del consumidor?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Un usuario representativo de solo lectura con los permisos de elemento y el rol de OneLake previstos."
+    },
+    {
+      "id": "b",
+      "text": "La propia cuenta Contributor del ingeniero, después de aplicar el rol de OneLake del consumidor."
+    },
+    {
+      "id": "c",
+      "text": "La cuenta de la persona que certificó Lakehouse, con sus permisos actuales."
+    },
+    {
+      "id": "d",
+      "text": "Una cuenta Admin del espacio de trabajo con acceso amplio, después de habilitar los filtros de informe del consumidor."
+    }
+  ],
+  "explanation": {
+    "correct": "Un usuario de prueba con los permisos de solo lectura y la pertenencia a grupos reales de un consumidor ejercita la directiva de acceso a datos de OneLake prevista.",
+    "wrong": {
+      "b": "La cuenta Contributor tiene un acceso más amplio al espacio de trabajo, por lo que el resultado no representa a un consumidor de solo lectura.",
+      "c": "La certificación registra el respaldo de un elemento. Los permisos del certificador pueden diferir de los del consumidor.",
+      "d": "Los filtros de informe determinan lo que se muestra en el informe. Una cuenta Admin sigue teniendo un perfil de acceso distinto al de un consumidor."
+    }
+  }
+}

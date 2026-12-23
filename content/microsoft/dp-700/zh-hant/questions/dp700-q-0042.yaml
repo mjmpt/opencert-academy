@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0042",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "分析團隊希望保留pipeline、筆記本和 Real-Time Intelligence 項目的結構化執行日誌，以便工程師透過 KQL 關聯失敗，並跨數周建置自定義 P95 時長儀表板。",
+  "question": "工作區管理員應啟用哪項功能？",
+  "options": [
+    {
+      "id": "a",
+      "text": "預設語意模型的排程刷新失敗電子郵件"
+    },
+    {
+      "id": "b",
+      "text": "工作區 Lakehouse 設定中的自動表壓縮"
+    },
+    {
+      "id": "c",
+      "text": "Workspace monitoring，將遙測資料寫入專用 Eventhouse"
+    },
+    {
+      "id": "d",
+      "text": "預設 Spark 會話中的 V-Order 寫入優化"
+    }
+  ],
+  "explanation": {
+    "correct": "Workspace monitoring 會收集受支援 Fabric 項目的結構化日誌和指標，並寫入監控用 Eventhouse，團隊可用 KQL 查詢趨勢並關聯事件。",
+    "wrong": {
+      "a": "刷新失敗郵件只會通知某個語意模型刷新失敗，不提供長期 KQL 日誌查詢。",
+      "b": "表壓縮改善 Delta 檔案佈局和讀取效能，不會收集營運日誌。",
+      "d": "V-Order 優化 Parquet 編碼以改善讀取，不具備遙測日誌功能。"
+    }
+  }
+}

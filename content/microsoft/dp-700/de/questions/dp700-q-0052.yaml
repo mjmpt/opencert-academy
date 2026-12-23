@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0052","exam":"dp-700","lang":"de",
+  "scenario":"Nach einem Firmware-Update eines IoT-Geräts wurde in JSON das Feld readingKwh in energyKwh umbenannt. Ein Fabric Eventhouse nimmt weiterhin Zeilen auf, ohne Fehler zu melden. Die Spalte EnergyKwh enthält nun jedoch ausschließlich NULL-Werte.",
+  "question":"Warum lief die Aufnahme mit NULL-Werten weiter, und was sollte aktualisiert werden?",
+  "options":[
+    {"id":"a","text":"Streamingaufnahme toleriert Schemaabweichungen und schreibt nicht passende JSON-Pfade als NULL. Die KQL-Aufnahmezuordnung muss auf $.energyKwh verweisen."},
+    {"id":"b","text":"OneLake-Verknüpfungen können keine JSON-Felder in KQL-Datenbanken bereitstellen."},
+    {"id":"c","text":"Die Eventhouse-Aufbewahrungsrichtlinie hat die Spalte direkt nach der Aufnahme ablaufen lassen."},
+    {"id":"d","text":"Eventhouse entfernt das Tabellenschema alle 24 Stunden automatisch und erstellt es mit NULL-Werten neu."}
+  ],
+  "explanation":{
+    "correct":"Die Streamingaufnahme in Eventhouse toleriert fehlende JSON-Zuordnungspfade und schreibt für nicht zugeordnete Spalten NULL. Eine Aktualisierung der JSON-Aufnahmezuordnung stellt das Extrahieren des Felds wieder her.",
+    "wrong":{
+      "b":"In diesem Fall geht es um die Umbenennung eines JSON-Felds während der Eventhouse-Aufnahme und nicht um Einschränkungen von OneLake-Verknüpfungen.",
+      "c":"Aufbewahrungsrichtlinien gelten für Tabellenzeilen im Zeitverlauf, nicht für einzelne Spaltennamen bei der Ankunft.",
+      "d":"Eventhouse entfernt Tabellen-Schemas nicht automatisch alle 24 Stunden und erstellt sie neu."
+    }
+  }
+}

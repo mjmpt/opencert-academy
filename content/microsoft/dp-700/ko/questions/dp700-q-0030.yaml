@@ -1,0 +1,20 @@
+id: dp700-q-0030
+exam: dp-700
+lang: ko
+scenario: Finance 엔지니어링 팀은 정형 표 형식의 회계 기록만 사용하고, T-SQL 저장 프로시저로 로직을 개발하며, 원장 fact와 dimension을 함께 갱신할 때 완전한 다중 테이블 ACID 트랜잭션을 요구합니다.
+question: 이 워크로드에 가장 적합한 Fabric 분석 데이터 저장소는 무엇입니까?
+options:
+- id: a
+  text: KQL update policy가 있는 Eventhouse
+- id: b
+  text: SQL analytics endpoint로만 쿼리하는 Lakehouse
+- id: c
+  text: derived stream이 있는 Fabric Eventstream
+- id: d
+  text: Fabric Data Warehouse
+explanation:
+  correct: Fabric Data Warehouse는 전체 T-SQL DDL/DML, 저장 프로시저, 다중 테이블 ACID 트랜잭션이 필요한 정형 표 형식 워크로드에 맞게 설계되었습니다.
+  wrong:
+    a: Eventhouse는 대용량 시계열 원격 분석과 KQL 분석용이며 다중 테이블 회계 트랜잭션용이 아닙니다.
+    b: Lakehouse SQL analytics endpoint는 읽기 전용이며 다중 테이블 T-SQL 쓰기 트랜잭션을 실행하지 않습니다.
+    c: Eventstream은 실시간 이벤트 스트림을 라우팅하며 영구 트랜잭션 데이터 Warehouse가 아닙니다.

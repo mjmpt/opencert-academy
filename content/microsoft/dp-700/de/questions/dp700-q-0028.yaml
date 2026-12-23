@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0028","exam":"dp-700","lang":"de",
+  "scenario":"Ein Data Engineer plant Spark Structured Streaming, um alle 15 Minuten inkrementelle IoT-Ereignisse in einer Delta-Tabelle zu verarbeiten. Jeder Auftrag soll den gespeicherten Quellfortschritt fortsetzen und nach Verarbeitung der verfügbaren Eingabe enden.",
+  "question":"Welche Trigger- und Checkpoint-Konfiguration erfüllt beide Anforderungen?",
+  "options":[
+    {"id":"a","text":"trigger(processingTime='1 second') verwenden und einen Checkpoint-Ordner mit allen Aufträgen teilen."},
+    {"id":"b","text":"outputMode('complete') ohne Watermark festlegen und das Notebook fortlaufend geöffnet lassen."},
+    {"id":"c","text":"checkpointLocation weglassen, damit Spark Offsets direkt aus dem Git-Verlauf neu berechnet."},
+    {"id":"d","text":"trigger(availableNow=True) und einen eindeutigen checkpointLocation für die Streamingabfrage verwenden."}
+  ],
+  "explanation":{
+    "correct":"trigger(availableNow=True) verarbeitet die verfügbare Eingabe und beendet die Abfrage. Ein eigener, dauerhafter checkpointLocation ermöglicht kompatiblen geplanten Läufen, gespeicherte Quell-Offsets und Status fortzusetzen.",
+    "wrong":{
+      "a":"Ein Trigger im Sekundentakt hält Compute dauerhaft in Betrieb. Gemeinsame Checkpoint-Ordner beschädigen außerdem den Zustand der Streams.",
+      "b":"Der Complete-Modus schreibt aggregierte Tabellen fortlaufend vollständig neu. Interaktive Notebooks eignen sich nicht für Produktionszeitpläne.",
+      "c":"Git erfasst keine Streaming-Offsets. Ohne Checkpoints gehen gespeicherter Zustand verloren oder Daten werden erneut verarbeitet."
+    }
+  }
+}

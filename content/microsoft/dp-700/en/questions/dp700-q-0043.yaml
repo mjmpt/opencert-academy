@@ -1,0 +1,43 @@
+id: dp700-q-0043
+exam: dp-700
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp700-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A heavy import semantic model finishes refreshing at 06:00 UTC. Around 09:00 UTC, interactive Power BI report users on the same Fabric F64 capacity notice visual delays even though the refresh ended hours earlier.
+question: Why can the completed morning refresh still affect interactive performance at 09:00 UTC?
+options:
+- id: a
+  text: Interactive report queries always rerun semantic model refreshes on demand.
+- id: b
+  text: Semantic model refreshes delete cached OneLake shortcuts for 12 hours.
+- id: c
+  text: Background operations such as scheduled refreshes are smoothed across a 24-hour window.
+- id: d
+  text: The Capacity Metrics app pauses all interactive queries during morning hours.
+answer:
+- c
+explanation:
+  correct: Fabric smooths background CU consumption across 24 hours. A heavy 06:00 UTC refresh still contributes smoothed load at 09:00 UTC and can combine with interactive peak traffic to trigger throttling.
+  wrong:
+    a: Import report queries read compressed in-memory data and do not trigger full semantic model refreshes.
+    b: Semantic model refreshes do not delete OneLake shortcuts.
+    d: The Capacity Metrics app only reports telemetry; it never pauses or throttles workspace workloads.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/throttling
+  title: Understand capacity throttling and smoothing (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - smoothing
+  - throttling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

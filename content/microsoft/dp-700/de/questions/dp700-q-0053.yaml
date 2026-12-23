@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0053","exam":"dp-700","lang":"de",
+  "scenario":"Ein Plattformteam hat ein Quell-Lakehouse gelöscht und mit exakt demselben Anzeigenamen im Fabric-Workspace neu erstellt. Direkt danach schlägt eine nachgelagerte Lakehouse-OneLake-Verknüpfung mit „The target is not valid“ fehl. Das Direct-Lake-Modell für semantische Daten funktioniert ebenfalls nicht mehr.",
+  "question":"Was hat den Fehler der Verknüpfung verursacht und wie lässt er sich beheben?",
+  "options":[
+    {"id":"a","text":"Beim Neuerstellen des Elements hat sich die Workspace-Region geändert. Beide Workspaces müssen in eine neue Kapazität migriert werden."},
+    {"id":"b","text":"Der Cache der Verknüpfung läuft nach fünf Minuten ab. Ohne Änderungen warten."},
+    {"id":"c","text":"Das neue Quell-Lakehouse hat eine andere zugrunde liegende Element-ID. Die Verknüpfung löschen und neu erstellen, danach das semantische Modell aktualisieren."},
+    {"id":"d","text":"V-Order im Ziellakehouse aktivieren, um die Metadaten der Verknüpfung automatisch neu zu erstellen."}
+  ],
+  "explanation":{
+    "correct":"Interne OneLake-Verknüpfungen binden sich an die eindeutige ID des Zielelements und nicht an dessen Anzeigenamen. Durch Löschen und erneutes Erstellen der Verknüpfung wird sie an die neue GUID gebunden. Eine Aktualisierung des semantischen Modells erneuert die Direct-Lake-Bindung.",
+    "wrong":{
+      "a":"Das Neuerstellen eines Elements im selben Workspace ändert nicht die Kapazitätsregion des Workspaces.",
+      "b":"Eine ungültige Element-ID wird durch bloßes Warten nicht wieder gültig.",
+      "d":"V-Order optimiert das Parquet-Layout in Delta-Tabellen und repariert keine fehlerhaften OneLake-Verknüpfungsziele."
+    }
+  }
+}

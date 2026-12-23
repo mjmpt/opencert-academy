@@ -1,0 +1,20 @@
+id: dp700-q-0033
+exam: dp-700
+lang: ko
+scenario: 엔지니어가 Eventhouse 테이블 BronzeMeters의 SQL 쿼리를 KQL로 옮겨야 합니다. SELECT region, CAST(ts AS DATE) AS d, SUM(kwh) AS total FROM BronzeMeters WHERE status = 'OK' GROUP BY region, CAST(ts AS DATE) HAVING SUM(kwh) > 10000.
+question: 동일한 결과를 만드는 KQL 쿼리는 무엇입니까?
+options:
+- id: a
+  text: BronzeMeters | summarize total = sum(kwh) by region | having total > 10000
+- id: b
+  text: BronzeMeters | where total > 10000 | summarize total = sum(kwh) by region, bin(ts, 1d)
+- id: c
+  text: BronzeMeters | where status == 'OK' | summarize total = sum(kwh) by region, d = bin(ts, 1d) | where total > 10000
+- id: d
+  text: BronzeMeters | filter status = 'OK' | group by region, ts | order by total desc
+explanation:
+  correct: KQL 파이프는 작업을 순서대로 적용합니다. 원시 행에 where status == 'OK' 필터를 적용하고 summarize ... by region, d = bin(ts, 1d)로 일 단위 구간을 만든 뒤 summarize 다음에 두 번째 where를 적용해 SQL HAVING과 같은 결과를 냅니다.
+  wrong:
+    a: KQL에는 having 연산자가 없으며 status 필터와 일 단위 구간 처리가 모두 빠졌습니다.
+    b: summarize 전에 total로 필터링하면 아직 만들어지지 않은 집계 열을 참조합니다.
+    d: filter와 단일 =를 사용하는 group by는 유효한 KQL 집계 구문이 아닙니다.

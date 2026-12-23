@@ -1,0 +1,19 @@
+{
+  "id":"dp700-q-0029","exam":"dp-700","lang":"de",
+  "scenario":"Ein Versorgungsunternehmen empfängt 40.000 Zählerereignisse pro Sekunde aus Azure Event Hubs. Der Betrieb benötigt Live-Ausfallmeldungen in weniger als zehn Sekunden. Finance benötigt abgestimmte historische Aggregate als Delta-Tabellen für langfristige Analysen.",
+  "question":"Welches Streaming-Aufnahmemuster unterstützt beide betrieblichen und historischen Anforderungen am besten?",
+  "options":[
+    {"id":"a","text":"Rohe JSON-Micro-Batches im Sekundentakt direkt in eine Fabric-Data-Warehouse-Tabelle schreiben."},
+    {"id":"b","text":"Event Hubs-Nachrichten jede Nacht mit einem geplanten Dataflow Gen2 als CSV exportieren."},
+    {"id":"c","text":"Eventstream mit dualer Weiterleitung gleichzeitig an eine Eventhouse-KQL-Datenbank und eine Lakehouse-Delta-Tabelle senden."},
+    {"id":"d","text":"Eine OneLake-Verknüpfung in einem Warehouse erstellen, die auf die Event Hubs-Verbindungszeichenfolge zeigt."}
+  ],
+  "explanation":{
+    "correct":"Die zweigleisige Weiterleitung in Eventstream speist Eventhouse für operative KQL-Alarme mit sehr geringer Latenz und archiviert Ereignisse gleichzeitig in Lakehouse-Delta-Tabellen für historische Analysen und Abrechnung.",
+    "wrong":{
+      "a":"Fortlaufendes zeilenweises Schreiben in ein Warehouse verursacht hohen Aufwand und liefert schlechtere Streaming-Latenz als Eventhouse.",
+      "b":"Nächtliche CSV-Exporte erfüllen die Anforderung für Live-Ausfallmeldungen innerhalb von zehn Sekunden nicht.",
+      "d":"OneLake-Verknüpfungen verweisen auf Dateien oder Tabellen, nicht auf laufende Ereignisströme aus Event Hubs."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0012
+exam: dp-700
+lang: ja
+scenario: Fabric の商用テナントで、開発者はパイプラインの Admin であり、デプロイ対象の semantic model を所有しています。Test では Member、Production では Viewer です。両方のステージにワークスペースが割り当てられています。
+question: Production へのデプロイが失敗するか、利用できないのはなぜですか？
+options:
+- id: a
+  text: Deployment rule により、semantic model を Test ステージより先へ昇格できない。
+- id: b
+  text: デプロイにはソースとターゲット両方のワークスペースで Contributor 以上が必要である。
+- id: c
+  text: Git integration を削除しない限り、deployment pipeline には 2 ステージしか設定できない。
+- id: d
+  text: Viewer は後方デプロイの場合に限り Production へデプロイできる。
+explanation:
+  correct: 商用テナントの既存ワークスペース間でデプロイするには、パイプラインの Admin に加え、両方のワークスペースで Contributor 以上が必要です。Test の Member はこの条件を満たします。Production の Viewer は変更をデプロイできません。
+  wrong:
+    a: Deployment rule は、Test や Production への昇格時に semantic model のデータ ソースを切り替えるために使えます。
+    c: Deployment pipeline は Git integration と併用でき、2 から 10 ステージをサポートします。
+    d: 後方デプロイでもターゲット ワークスペースに書き込みロールが必要です。Viewer では実行できません。

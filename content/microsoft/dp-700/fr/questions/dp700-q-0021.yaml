@@ -1,0 +1,26 @@
+id: dp700-q-0021
+exam: dp-700
+lang: fr
+scenario: Un fournisseur externe dépose 400 petits fichiers CSV en moins de 20 secondes chaque soir. Lorsqu’un déclencheur
+  d’événement de stockage Fabric lance un pipeline de notebook PySpark dédié pour chaque fichier reçu, des dizaines
+  d’exécutions sont mises en file d’attente ou échouent, car la concurrence des sessions Spark est saturée.
+question: Quel ajustement d’orchestration gère le mieux ce modèle de téléversement par rafales ?
+options:
+- id: a
+  text: Déposer d’abord les fichiers, puis exécuter un notebook planifié ou par micro-lots qui traite ensemble tous
+    les fichiers en attente.
+- id: b
+  text: Remplacer Python par Scala dans le notebook sans modifier la granularité du déclencheur.
+- id: c
+  text: Définir 10 nouvelles tentatives avec un intervalle de 5 secondes sur l’activité de notebook par fichier.
+- id: d
+  text: Déplacer l’espace de travail vers un autre domaine Fabric pour doubler la concurrence Spark.
+explanation:
+  correct: Regrouper les rafales de petits fichiers avant de lancer Spark évite de démarrer des centaines de sessions
+    simultanées, protège les limites de capacité et réduit le surcoût des petits fichiers.
+  wrong:
+    b: Changer de langage n’empêche pas la demande simultanée de 400 sessions Spark.
+    c: Des nouvelles tentatives rapprochées amplifient la contention des sessions pendant la rafale, au lieu de
+      réduire les lancements simultanés.
+    d: Les domaines Fabric organisent la gouvernance et la propriété. Ils n’augmentent pas les limites de concurrence
+      Spark.

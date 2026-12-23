@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0015",
+  "exam": "dp-700",
+  "lang": "zh-hant",
+  "scenario": "一名財務分析師屬於一個 Entra 安全組，該組被分配了某工作區的 Viewer 角色。該工作區同時包含 Payroll Warehouse 和 Revenue Warehouse。管理員希望分析師只能看到 Revenue Warehouse，不得看到工作區中的其他內容。",
+  "question": "管理員必須如何調整權限才能強制實現單項目可見性？",
+  "options": [
+    {
+      "id": "a",
+      "text": "將分析師從工作區角色組移除，只直接共享 Revenue Warehouse"
+    },
+    {
+      "id": "b",
+      "text": "保留工作區 Viewer 角色，並從 Payroll Warehouse 中移除項目級共享"
+    },
+    {
+      "id": "c",
+      "text": "將分析師的工作區角色從 Viewer 降級為 Contributor"
+    },
+    {
+      "id": "d",
+      "text": "在 OneLake catalog 中提升 Revenue Warehouse，使其覆蓋 Payroll Warehouse"
+    }
+  ],
+  "explanation": {
+    "correct": "工作區角色和項目級權限會疊加。若要將共享工作區中的使用者限制到單個項目，應移除其寬泛的工作區角色，只為所需項目授予直接項目級存取權限。",
+    "wrong": {
+      "b": "只要保留工作區 Viewer 角色，使用者仍可存取工作區中的所有項目。",
+      "c": "Contributor 比 Viewer 權限更廣，會授予跨項目的編輯和完整資料存取權。",
+      "d": "認可標記用於在發現時突出品質狀態，不會阻止使用者存取其他工作區項目。"
+    }
+  }
+}

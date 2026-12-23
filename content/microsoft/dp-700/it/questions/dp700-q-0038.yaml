@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0038",
+  "exam": "dp-700",
+  "lang": "it",
+  "scenario": "Payload JSON grezzi di pagamenti arrivano in una tabella Eventhouse di staging. L'ingegnere deve analizzare ogni batch in colonne tipizzate sincronicamente all'acquisizione, così nessun errore di parsing viene ignorato. Inoltre, servono ricerche rapide nella dashboard per i totali di regolamento a intervalli di cinque minuti.",
+  "question": "Quale coppia di funzionalità KQL soddisfa entrambi i requisiti?",
+  "options": [
+    {"id": "a", "text": "Una policy di aggiornamento non transazionale per i totali di regolamento e una regola di mascheramento dinamico dei dati per analizzare JSON."},
+    {"id": "b", "text": "Un hook Git per analizzare JSON e una shortcut OneLake CSV standard per i totali di regolamento."},
+    {"id": "c", "text": "Una policy di aggiornamento transazionale (IsTransactional: true) per analizzare JSON durante l'acquisizione e una materialized view per le aggregazioni a cinque minuti."},
+    {"id": "d", "text": "Una materialized view per l'analisi sincrona e atomica delle righe e un'attività Lookup della pipeline per le dashboard."}
+  ],
+  "explanation": {
+    "correct": "Impostare IsTransactional: true su una policy di aggiornamento esegue sincronicamente il parsing delle righe e interrompe atomicamente l'acquisizione di origine se si verificano errori di parsing. Le materialized view mantengono in modo asincrono riepiloghi aggregati incrementali per query veloci nelle dashboard.",
+    "wrong": {
+      "a": "Le policy non transazionali consentono eliminazioni silenziose quando le trasformazioni non riescono e DDM non analizza JSON.",
+      "b": "Gli hook Git non eseguono trasformazioni durante l'acquisizione in tempo reale e le shortcut CSV non mantengono riepiloghi KQL incrementali.",
+      "d": "Le materialized view si aggiornano in modo asincrono in background, invece di imporre parsing transazionale sincrono."
+    }
+  }
+}

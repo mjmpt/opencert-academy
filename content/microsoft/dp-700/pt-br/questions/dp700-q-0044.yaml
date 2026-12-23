@@ -1,0 +1,21 @@
+{
+  "id": "dp700-q-0044",
+  "exam": "dp-700",
+  "lang": "pt-br",
+  "scenario": "Um administrador de capacidade observa um pico de utilização acima de 100% em uma capacidade F64 compartilhada e precisa identificar os semantic models e notebooks específicos que consomem segundos de CU em segundo plano naquela janela de 30 segundos.",
+  "question": "Que visualização do aplicativo Microsoft Fabric Capacity Metrics o administrador deve abrir?",
+  "options": [
+    {"id": "a", "text": "A guia Refresh history dentro de um único item Lakehouse."},
+    {"id": "b", "text": "O painel de status de sincronização Git integration do workspace."},
+    {"id": "c", "text": "A guia de gerenciamento de bibliotecas do Spark Environment."},
+    {"id": "d", "text": "A página Timepoint detail, aberta pelo gráfico de utilização de Compute."}
+  ],
+  "explanation": {
+    "correct": "Explorar a barra de pico na página Compute abre Timepoint detail. Essa visualização lista operações interativas e em segundo plano, nomes de workspaces e itens e os segundos de CU distribuídos por smoothing naquela janela de 30 segundos.",
+    "wrong": {
+      "a": "Refresh history mostra status e duração de um semantic model, não consumo de CU entre workspaces em uma capacidade compartilhada.",
+      "b": "Git integration registra alterações de controle de código-fonte, não consumo de CU.",
+      "c": "As guias Spark Environment gerenciam bibliotecas e configurações de runtime, não utilização da capacidade."
+    }
+  }
+}

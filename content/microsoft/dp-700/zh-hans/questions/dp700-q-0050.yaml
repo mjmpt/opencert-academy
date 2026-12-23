@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0050",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "一名数据工程师交互式运行 PySpark 笔记本。工程师可以读取 Lakehouse 文件，但使用 spark.read.synapsesql() 读取 Fabric Data Warehouse 中的一张表时收到授权错误。工程师只获准读取这张表。",
+  "question": "最可能的修复方法是什么？",
+  "options": [
+    {
+      "id": "a",
+      "text": "增加 Spark executor 内存以防止容器退出代码 137"
+    },
+    {
+      "id": "b",
+      "text": "授予用户 Warehouse 项目的 Read 权限和目标表的 SELECT 权限"
+    },
+    {
+      "id": "c",
+      "text": "在目标 Warehouse 表上运行保留时长为零小时的 VACUUM"
+    },
+    {
+      "id": "d",
+      "text": "在笔记本的 Spark 会话配置中启用 V-Order"
+    }
+  ],
+  "explanation": {
+    "correct": "Spark 连接器将当前登录的 Microsoft Entra 用户凭据传给 Warehouse。用户需要项目的 Read 权限才能连接，还需要目标表的 SQL SELECT 权限才能读取。",
+    "wrong": {
+      "a": "退出代码 137 与内存不足有关，不是 HTTP forbidden TDS 授权错误。",
+      "c": "VACUUM 会移除过时的 Delta 文件，不影响 SQL endpoint 授权。",
+      "d": "V-Order 调整 Parquet 文件布局以优化读取，不会授予 TDS 权限。"
+    }
+  }
+}

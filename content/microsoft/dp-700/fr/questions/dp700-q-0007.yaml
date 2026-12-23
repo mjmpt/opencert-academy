@@ -1,0 +1,26 @@
+id: dp700-q-0007
+exam: dp-700
+lang: fr
+scenario: Un développeur supprime par accident deux millions de lignes d’une table Lakehouse Fabric. Un responsable
+  demande à l’équipe de rétablir le dernier commit Git de l’espace de travail pour récupérer les lignes manquantes.
+question: Pourquoi le rétablissement du commit Git ne restaurera-t-il pas les lignes Lakehouse supprimées ?
+options:
+- id: a
+  text: L’intégration Git ne synchronise que les espaces de travail connectés à GitHub Enterprise.
+- id: b
+  text: L’intégration Git suit les définitions et les schémas des éléments, pas les données des tables Lakehouse
+    ou Warehouse.
+- id: c
+  text: Le rétablissement des commits nécessite d’abord de modifier l’Environment par défaut de l’espace de travail.
+- id: d
+  text: Fabric stocke les lignes des tables dans Git uniquement lorsque des règles de déploiement sont activées.
+explanation:
+  correct: L’intégration Git Fabric synchronise les métadonnées, le code et les définitions de schéma vers le dépôt.
+    Les lignes des tables et les fichiers bruts restent dans OneLake et doivent être récupérés avec le time travel
+    Delta ou des sauvegardes.
+  wrong:
+    a: Azure DevOps et GitHub sont tous deux pris en charge, et aucun ne stocke les lignes des tables OneLake.
+    c: Les valeurs par défaut d’Environment régissent les paramètres du runtime Spark, pas le stockage des données
+      Git.
+    d: Les règles de déploiement remplacent les références d’environnement dans les pipelines. Elles ne valident
+      jamais les lignes de table dans Git.

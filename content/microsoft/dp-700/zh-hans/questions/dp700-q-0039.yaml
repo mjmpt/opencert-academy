@@ -1,0 +1,33 @@
+{
+  "id": "dp700-q-0039",
+  "exam": "dp-700",
+  "lang": "zh-hans",
+  "scenario": "支付网关要求：任何银行卡在任意滚动 2 分钟区间内只要出现超过 5 笔拒付交易，就必须立即触发实时欺诈警报。只有事件进入或离开窗口时才应输出，以避免安静时段重复触发警报。",
+  "question": "哪种流窗口函数符合此确切要求？",
+  "options": [
+    {
+      "id": "a",
+      "text": "Sliding window（2 分钟）"
+    },
+    {
+      "id": "b",
+      "text": "Tumbling window（2 分钟）"
+    },
+    {
+      "id": "c",
+      "text": "Snapshot window"
+    },
+    {
+      "id": "d",
+      "text": "Session window（2 分钟不活动间隔）"
+    }
+  ],
+  "explanation": {
+    "correct": "Sliding window 会持续评估重叠的固定区间，并只在事件进入或离开窗口时输出结果。这样可以捕获跨分桶边界的突发事件，不会因时钟空转而反复触发。",
+    "wrong": {
+      "b": "Tumbling window 彼此不重叠，因此 00:01:55 的 3 笔和 00:02:05 的 3 笔拒付会分到不同窗口，漏掉警报。",
+      "c": "Snapshot window 只将具有完全相同时间戳的事件分组，不会覆盖 2 分钟区间。",
+      "d": "Session window 会持续增长，直到出现不活动间隔，不会强制采用固定的 2 分钟滚动边界。"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+id: dp700-q-0037
+exam: dp-700
+lang: ko
+scenario: 데이터 엔지니어가 Edit 모드에서 Filter 연산자와 Eventhouse 대상이 포함된 Eventstream 구성을 마쳤습니다. 또 노트북에서 테스트한 연속 PySpark streaming 작업을 운영에 배포할 준비를 합니다.
+question: 두 streaming 워크로드를 실제 운영에 올바르게 적용하는 조합은 무엇입니까?
+options:
+- id: a
+  text: Eventstream을 초안 모드로 두고 대화형 노트북 탭을 계속 열어 둡니다.
+- id: b
+  text: 다시 시작하기 전에 checkpoint 폴더를 삭제하고 Enhanced capabilities를 사용하지 않도록 설정합니다.
+- id: c
+  text: Eventstream을 Git으로 내보내고 드라이버가 빨리 종료되도록 awaitTermination()을 생략합니다.
+- id: d
+  text: Eventstream에서 Publish를 누르고 연속 PySpark streaming을 awaitTermination()을 호출하는 Spark Job Definition으로 배포합니다.
+explanation:
+  correct: Eventstream 변환은 게시하기 전에는 활성화되지 않습니다. 운영 연속 Spark streaming 작업은 Spark Job Definition으로 실행해야 합니다. awaitTermination()을 사용하면 드라이버가 안정적으로 계속 실행되고 checkpoint에서 복구할 수 있습니다.
+  wrong:
+    a: 초안 Eventstream 변경 사항은 실시간 트래픽을 처리하지 않으며 대화형 노트북은 닫으면 시간 초과됩니다.
+    b: checkpoint를 삭제하면 offset 상태가 없어지고 Enhanced capabilities를 끄면 고급 다중 분기 변환을 사용할 수 없습니다.
+    c: awaitTermination()을 생략하면 이벤트를 처리하기 전에 Spark 작업 드라이버가 즉시 종료됩니다.
