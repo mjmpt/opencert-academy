@@ -22,85 +22,74 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Change review: a developer created a custom column named `u_status2` on the `incident` table because a state field already existed on the parent `task` table. Monthly SLA and backlog reports split across two fields for four weeks. Your job is to inspect the Data Dictionary (`sys_dictionary`), prove what columns already exist across the table hierarchy, and establish clean naming and typing discipline before anyone adds another column.
+:::
 
-A developer adds a field named status2 to the incident table because status already exists, and reports break for a month. The administrator reviews the dictionary, shows the existing fields and their types, and replaces the duplicate with a properly named field chosen from the extension table family. The ticket becomes a short schema lesson: tables, fields, types, and the dictionary that proves what exists.
+## Reading the Data Dictionary before creating columns
 
-## What you need to know
+Every record in ServiceNow lives in a relational table, and every column definition is stored in the **Data Dictionary (`sys_dictionary`)**. Because child tables such as `incident` inherit columns from parent tables such as `task`, looking only at a single form layout hides inherited fields and invites duplicate columns.
 
-### Tables are the schema units administrators design
-
-ServiceNow data lives in tables where each record holds values in named fields. Viewing all tables and the data dictionary shows label, name, type, and relationships for every field. Administrators read the dictionary before creating anything new, because duplicate fields with similar names are the commonest schema injury. The dictionary is also the audit source during incidents: field type, length, and mandatory flags explain import failures and form behaviour better than guessing from one record.
-
-Read the dictionary before creating fields. Duplicates are self inflicted schema debt.
-
-### Field types decide what values are legal
-
-Reference fields store a sys_id pointing at another record, display fields show readable values, string fields store text, integer and boolean fields store typed values, and date fields store timestamps. Type choice cascades into filters, reports, imports, and APIs. A reference field built as free text defeats dot walking and breaks assignment rules that expect keys. An integer built as text sorts alphabetically and fails numeric conditions. Schema review means approving types with the same care as approving the field name.
-
-Types are downstream contracts. Choose them for filters, reports, and rules, not for looks.
-
-### System fields are maintained by the platform
-
-Every record carries platform maintained fields such as sys_id, sys_created_on, sys_updated_on, and sys_mod_count, plus class fields on extended tables that record which child table a row belongs to. Scripts and integrations that fight these fields lose: overwriting sys_id values on import corrupts references everywhere the record is linked. The mod count supports optimistic handling of conflicting updates. Administrators treat system fields as read only evidence about record origin and change history.
-
-System fields are platform evidence. Read them, never forge them.
-
-### Labels serve humans while names serve machines
-
-Each field has a label shown in forms and lists and a name used in filters, scripts, and APIs. Renaming a label changes reading experience only, while renaming the underlying name breaks every condition and script that references it. That asymmetry explains many breakages after innocent looking renames. Change records therefore state label and name separately, and field renames are treated as API changes with consumer inventories, not as cosmetic edits.
-
-Labels are cosmetic. Names are contracts. Rename names like public APIs.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the duplicate status field and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Audit the duplicated incident field, replace it with the correct typed field, and prove dependent reports recover.
-
-1. Open the data dictionary for the incident table and list existing status related fields.
-2. Identify the type and consumers of the duplicate field, including reports and filters.
-3. Create or restore the correctly named field with the type downstream tools require.
-4. Backfill values in the test instance and rerun the broken report.
-5. Record label, name, and type decisions in the change ticket.
+Before approving any schema change, inspect the full column inventory in **System Definition > Tables** or query `sys_dictionary` for both the child table and its parent chain. The dictionary is the authoritative source during troubleshooting too: column internal type, max length, read-only flag, and mandatory flag explain form behaviour and import rejections far faster than guessing from one record.
 
 ```javascript
-var gr = new GlideRecord('sys_dictionary');
-gr.addQuery('name', 'incident');
-gr.addQuery('element', 'status');
-gr.query();
-if (gr.next()) { gs.info(gr.getValue('internal_type') + ' mandatory=' + gr.getValue('mandatory')); }
+// Inspect column metadata on incident (or its parent task table)
+var dict = new GlideRecord('sys_dictionary');
+dict.addQuery('name', 'IN', 'incident,task');
+dict.addQuery('element', 'state');
+dict.query();
+while (dict.next()) {
+  gs.info(dict.getValue('name') + '.' + dict.getValue('element') +
+    ' type=' + dict.getValue('internal_type') +
+    ' mandatory=' + dict.getValue('mandatory'));
+}
 ```
 
-The dictionary query proves the field definition the platform holds, independently of any form that displays it. Internal type and mandatory flags from sys_dictionary explain downstream behaviour that screenshots cannot.
+## Column labels versus column names
 
-| Field aspect | Governs | Breaks when confused |
+Every field carries two distinct identifiers with very different blast radii when edited:
+
+| Field attribute | Audience | Stored in | Impact when renamed |
+|---|---|---|---|
+| **Column label** | Humans viewing forms, lists, and report headers | `sys_documentation` / `sys_dictionary` | Display text changes; scripts, filters, and APIs continue running |
+| **Column name** (`element`) | Scripts, encoded queries, REST payloads, transform maps, reports | `sys_dictionary` | Breaks every script, condition, integration, and saved filter referencing the old name |
+| **Internal type** | Database storage, sorting, reference joins, dot-walking | `sys_dictionary` | Changing type risks truncating or invalidating existing stored values |
+| **Mandatory / Read-only** | Server-level dictionary constraints | `sys_dictionary` | Enforced across forms, list edits, imports, and API writes |
+
+Treat a column label as a user-facing word and a column name as a public API contract. Custom fields created in the global scope receive the `u_` prefix (or the application scope prefix in scoped apps) so platform upgrades never collide with customer columns.
+
+## Choosing field types for downstream consumers
+
+Field types govern what values are legal and which platform features work on that column:
+
+- **Reference**: stores the 32-character `sys_id` of a record in another table while displaying its Display value. Enables dot-walking (for example `caller_id.department.name`), related lists, and referential integrity. Storing a user's name in a plain **String** field instead breaks dot-walking and reporting by person.
+- **Integer / Decimal**: sorts numerically and supports math aggregates (`SUM`, `AVG`) in reports. Storing numbers as **String** causes `"10"` to sort before `"2"`.
+- **Choice**: constrains values to governed options stored in `sys_choice`, keeping reporting groupings clean.
+- **Date / Date/Time**: stores normalized timestamps for SLA calculations, schedules, and trend charts.
+- **True/False (Boolean)**: stores deterministic binary flags for conditions and workflow branches.
+
+## Platform-maintained system fields
+
+Every table automatically carries system fields maintained by the platform engine. Treat them as read-only audit evidence rather than writable business data:
+
+| System field | Purpose | Operational rule |
 |---|---|---|
-| Name | Filters, scripts, APIs | Stored references and integrations |
-| Label | Form and list wording | User confusion only |
-| Type | Legal values and joins | Reports, rules, and imports |
-| Mandatory flag | Server side requirement | Imports and API submissions |
+| `sys_id` | Globally unique 32-character primary key for every record | Never overwrite during imports; references across the entire instance depend on it |
+| `sys_created_on` / `sys_created_by` | Creation timestamp and creator username | Preserves audit provenance |
+| `sys_updated_on` / `sys_updated_by` | Last modification timestamp and editor username | Used for incremental syncs and incident timelines |
+| `sys_mod_count` | Count of updates applied to the record | Helps detect high-churn records and supports conflict tracking |
+| `sys_class_name` | Actual child table name on extended hierarchies (such as `task` or `cmdb_ci`) | Proves which concrete class owns a row returned from a parent table query |
 
-## Common pitfalls
+:::warning Dictionary overrides versus parent edits
+If you mark a `task` column mandatory directly on the `task` table dictionary entry, every child table (`incident`, `problem`, `change_request`, `sc_task`) inherits that requirement immediately. When only `incident` needs a different mandatory flag, default value, or reference qualifier for an inherited field, create a **Dictionary Override (`sys_dictionary_override`)** instead of editing the parent definition.
+:::
 
-- **Creating near duplicate fields by name guesswork.** Read the dictionary first.
-- **Text fields where references belong.** Dot walking and rules need keys, not strings.
-- **Renaming field names as cosmetic edits.** Names are API contracts. Inventory consumers.
-- **Overwriting sys_id values on imports.** Links break everywhere. Let the platform assign keys.
-- **Judging fields from one form.** The dictionary is the schema truth. Query it.
+:::predict Predict the blast radius: an administrator renames the `Column label` of `short_description` on `incident` from "Short description" to "Issue summary", without touching the `Column name`. Will existing GlideRecord scripts and REST integrations reading `short_description` break?
+**No.** Scripts, encoded queries, and REST APIs bind to the **Column name** (`short_description`), not the human-readable **Column label**. Changing the label updates forms and list headers only, whereas altering a column name breaks every downstream consumer.
+:::
 
-## Exam focus
-
-- Read tables and fields through the data dictionary.
-- Choose field types for downstream consumers.
-- Respect platform maintained system fields.
-- Treat field names as contracts and labels as cosmetics.
-
-## Summary
-
-- The duplicate status field comes first: read the current state before changing anything.
-- **Tables are the schema units administrators design**: ServiceNow data lives in tables where each record holds values in named fields.
-- **Field types decide what values are legal**: Reference fields store a sys_id pointing at another record, display fields show readable values, string fields store text, integer and boolean fields store typed values, and date fields store timestamps.
-- **System fields are maintained by the platform**: Every record carries platform maintained fields such as sys_id, sys_created_on, sys_updated_on, and sys_mod_count, plus class fields on extended tables that record which child table a row belongs to.
-- **Labels serve humans while names serve machines**: Each field has a label shown in forms and lists and a name used in filters, scripts, and APIs.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens CSA Domain 3 / Data Schema checkpoints
+- Inspect `sys_dictionary` (including parent tables) before adding columns to avoid duplicate schema debt.
+- Distinguish **Column label** (cosmetic UI text) from **Column name** (machine contract used by scripts, queries, and APIs).
+- Use **Dictionary Overrides** to tailor an inherited column's default value, mandatory flag, or reference qualifier for one child table without affecting sibling tables.
+- Preserve platform-managed system fields (`sys_id`, `sys_mod_count`, `sys_class_name`) as read-only evidence.
+:::

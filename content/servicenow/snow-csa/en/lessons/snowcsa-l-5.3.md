@@ -26,84 +26,94 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Data load request: HR delivered a 130-row CSV containing 90 new hires and spelling corrections for 40 existing employees. Loading rows directly into `sys_user` without matching existing records would create 40 duplicate accounts and break ticket ownership. Your task is to run the load safely through an Import Set staging table, map fields with a Transform Map coalescing on `user_name`, and reconcile every row in Transform History.
+:::
 
-A spreadsheet of new users arrives with corrected spellings for forty existing accounts and ninety new starters. Loading it directly as user records would duplicate the forty. The administrator loads the file into an import set staging table, builds a transform map with a coalesce field on the user name, runs the import in test, and reconciles inserted, updated, and error counts before anyone touches production user data.
+## The Import Set pipeline from source file to target table
 
-## What you need to know
+ServiceNow never recommends pushing raw external files directly into production tables. Instead, **Import Sets** split ingestion into two safe stages: **load into a staging table** first, then **transform into the target table** under governed field maps and coalesce rules.
 
-### Import sets stage data before it lands
-
-Import sets enable administrators to import data from various data sources, and then map that data into ServiceNow tables. A data source loads rows into a staging table whose columns match the source file, so bad data lands in staging for inspection instead of exploding live tables. To import data you define a data source and transform map, and run or schedule the import. That two stage design is the safety story: review staging, transform deliberately, reconcile counts.
-
-Staging first, transform second. Never load external files straight into live tables.
-
-### Transform maps link source fields to target fields
-
-A transform map establishes relationships between fields in an import set and fields in an existing table, such as Incident or User, and can be reused for mapping data from different import sets to the same target table. Field maps state source field, target field, and optional scripts for values that need cleaning. Mapping by position or by look alike names without reading headers is how phone numbers land in email fields. Administrators map from the staging dictionary view, not from memory of the spreadsheet.
-
-Map from the staging schema view. Headers you did not read will still be mapped.
-
-### Coalesce decides insert versus update
-
-A coalesce field on the transform map matches incoming rows against existing target records: a match updates the existing record, and no match inserts a new one. Coalescing the user import on user name turns forty corrections into updates and ninety new rows into inserts, exactly the airport spreadsheet outcome wanted. Coalescing on a mutable field such as a display name breaks when names change between files. Coalesce keys should be stable business keys the source system guarantees, chosen with the data owner.
-
-Coalesce is the insert update decision. Pick stable keys the source guarantees.
-
-### Transform history reconciles every run
-
-Each import run leaves transform history with outcome counts per row: inserted, updated, skipped, and error states with messages. Reconciliation compares staging row count against target outcomes and investigates every error row before the next load. Skipped rows from duplicate coalesce matches are the quiet data loss in imports, because the file looked fully loaded. Administrators keep the import set, map version, and history identifier in the ticket so the load that worked can be repeated or rolled forward safely.
-
-No reconciliation, no import. Counts in, counts out, errors explained.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the user spreadsheet import and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Load the user spreadsheet through staging with a coalesced transform map and reconcile all three outcome counts.
-
-1. Load the file into a new import set staging table in the test instance.
-2. Inspect staging rows and column types against the file headers.
-3. Build the transform map to the user table with user name as the coalesce field.
-4. Run the transform and read inserted, updated, and error counts from history.
-5. Spot check three updated and three inserted users in the target table.
-
-```text
-File rows staged: 130
-Transform map: User import v3, coalesce on user_name
-Outcomes: inserted 90, updated 40, errors 0
-Proof: spot checks match staging values in sys_user
+```oca-walkthrough
+{
+  "id": "snowcsa-l-5-3-import-flow",
+  "mode": "flow",
+  "title": "ServiceNow Import Set and Coalesce Pipeline",
+  "caption": "How external HR files stage into Import Set tables, transform through Coalesce matching into sys_user, and reconcile counts in Transform History.",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow Platform documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "src", "label": "1. Data Source", "sub": "CSV / Excel / JDBC / HTTP" },
+    { "id": "stg", "label": "2. Import Set Table", "sub": "Staging rows (sys_import_set_row)" },
+    { "id": "map", "label": "3. Transform Map", "sub": "Field Maps + Coalesce: user_name" },
+    { "id": "tgt", "label": "4. Target Table", "sub": "sys_user (Update 40 / Insert 90)" },
+    { "id": "hist", "label": "5. Transform History", "sub": "Inserted, Updated, Skipped, Errors" }
+  ],
+  "edges": [
+    { "from": "src", "to": "stg" },
+    { "from": "stg", "to": "map" },
+    { "from": "map", "to": "tgt" },
+    { "from": "map", "to": "hist" }
+  ],
+  "steps": [
+    {
+      "active": ["src", "stg"],
+      "label": "Stage external rows safely",
+      "note": "Load Data parses the 130 CSV rows into a temporary Import Set staging table so you can inspect headers, encoding, and blank cells before touching sys_user."
+    },
+    {
+      "active": ["stg", "map"],
+      "label": "Map staging columns to target fields",
+      "note": "A Transform Map links staging columns to sys_user fields using Auto Map Matching Fields, Mapping Assist, or field scripts for formatting cleanup."
+    },
+    {
+      "active": ["map", "tgt"],
+      "label": "Apply Coalesce to decide Update vs Insert",
+      "note": "With Coalesce=true on user_name, the 40 existing usernames update in place instead of duplicating, while the 90 unseen usernames insert as new sys_user records."
+    },
+    {
+      "active": ["map", "hist"],
+      "label": "Reconcile counts in Transform History",
+      "note": "Verify that Inserted (90) + Updated (40) + Ignored/Skipped (0) + Errors (0) equals the 130 staged rows, then spot-check target records in sys_user."
+    }
+  ]
+}
 ```
 
-The reconciliation block is the import result in auditable form. Staging count, map identity with its coalesce key, and outcome counts let a reviewer repeat the load or challenge any row without rerunning blind.
+## Transform Maps and Coalesce mechanics
 
-| Stage | Object | Question it answers |
+A **Transform Map** defines the mapping between one Import Set staging table and one target ServiceNow table (such as `sys_user`, `cmdb_ci`, or `incident`), and can be reused across repeated loads into that same target table.
+
+| Transform Map concept | Behaviour | Admin rule |
 |---|---|---|
-| Load | Import set staging table | What exactly arrived from the source? |
-| Map | Transform map field maps | Where does each column belong? |
-| Coalesce | Match field on target table | Update existing or insert new? |
-| Reconcile | Transform history | Do counts explain every row? |
+| **Auto Map Matching Fields** | Automatically maps staging columns whose names match target column names | Review every generated mapping; never assume spreadsheet headers match internal column names |
+| **Mapping Assist** | Visual side-by-side picker for pairing differently named source and target fields | Prefer inspecting the staging table dictionary so types match target constraints |
+| **Coalesce = true (single field)** | Turns a field into a unique match key: match updates target record, no match inserts new record | Pick a stable business key (`user_name`, `employee_number`, `serial_number`), never a mutable display name |
+| **Multiple Coalesce fields** | All coalesced fields must match together (logical AND) to count as an existing record | If any single coalesce value differs, ServiceNow inserts a new row |
+| **No Coalesce set** | Every staged row inserts as a brand-new record on every run | Dangerous for recurring imports; guarantees duplicates on re-runs |
 
-## Common pitfalls
+## Reconciling runs with Transform History
 
-- **Loading files straight into live tables.** Staging exists to inspect and reject safely.
-- **Coalescing on mutable display values.** Renames turn updates into duplicates. Use stable keys.
-- **Mapping from spreadsheet memory.** Read staging headers and types before mapping.
-- **Ignoring skipped rows.** Duplicate coalesce matches vanish quietly. Reconcile every outcome.
-- **Reusing maps across different targets carelessly.** A map is built for one target table. Rebuild per target.
+Never close an import ticket simply because the progress bar reached 100%. Open **System Import Sets > Administration > Transform History** and verify the math:
 
-## Exam focus
+```text
+Import Set:     ISET0010482 (130 staged rows)
+Transform Map:  HR User Sync v3 (Coalesce: user_name)
+Transform Run:  Inserted 90 | Updated 40 | Ignored 0 | Skipped 0 | Errors 0
+Spot Checks:    3 updated users + 3 newly inserted users verified in sys_user
+```
 
-- Stage imports in import set tables first.
-- Build transform maps from inspected staging schemas.
-- Choose coalesce fields as stable business keys.
-- Reconcile inserted, updated, skipped, and error counts per run.
+Investigate every **Error** and **Ignored/Skipped** row before scheduling recurring runs. Skipped rows often hide malformed reference lookups or duplicate coalesce keys inside the source spreadsheet itself.
 
-## Summary
+:::warning Avoid coalescing on mutable display fields
+If you coalesce a user import on `name` ("Jane Smith") instead of a stable key (`user_name` or `employee_number`), a legal name change turns an update into a brand-new duplicate user record, leaving the employee's old tickets stranded on the first account. Always confirm the immutable source key with the data owner before building the Transform Map.
+:::
 
-- The user spreadsheet import comes first: read the current state before changing anything.
-- **Import sets stage data before it lands**: Import sets enable administrators to import data from various data sources, and then map that data into ServiceNow tables.
-- **Transform maps link source fields to target fields**: A transform map establishes relationships between fields in an import set and fields in an existing table, such as Incident or User, and can be reused for mapping data from different import sets to the same target table.
-- **Coalesce decides insert versus update**: A coalesce field on the transform map matches incoming rows against existing target records: a match updates the existing record, and no match inserts a new one.
-- **Transform history reconciles every run**: Each import run leaves transform history with outcome counts per row: inserted, updated, skipped, and error states with messages.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::predict Predict the outcome: an administrator forgets to mark any field with `Coalesce = true` on a Transform Map targeting `sys_user`, and runs the 130-row HR spreadsheet twice in TEST. What happens on the second run?
+**ServiceNow inserts 130 additional duplicate rows (260 total inserts across both runs).** Without a Coalesce field (or a transform script rejecting matches), the transform engine treats every staged row as a new insert.
+:::
+
+:::exam-lens CSA Import Sets and Transform Maps checkpoints
+- Always load external data into an **Import Set staging table** before transforming into a target table.
+- A **Transform Map** links staging fields to one target table and is reusable across future import sets for that target.
+- **Coalesce** determines **Update vs Insert**: match updates existing record, no match inserts new record; multiple coalesce fields evaluate with **AND**.
+- Reconcile **Transform History** counts (Inserted, Updated, Ignored, Skipped, Errors) against total staged rows and spot-check target records in sub-production before production runs.
+:::

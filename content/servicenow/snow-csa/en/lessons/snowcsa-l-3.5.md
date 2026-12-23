@@ -22,85 +22,96 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Notification Outage Ticket: Missing "On Hold" Caller Emails and Duplicate Agent Alerts
+Callers report never receiving the expected "Incident On Hold" email, while agents complain of duplicate emails on every update. Auditing the notification definition exposes a broken `When to send` condition and a mistyped `${field}` template variable. Tracing ServiceNow's three-tab notification design alongside **`sys_email`** logs resolves missing-email and noise tickets deterministically.
+:::
 
-Callers never receive the on hold email that the process promises, while agents receive duplicates. The administrator opens the notification definition, finds the event condition matching the wrong state, and finds the template carrying a variable from a field the table does not have. The fix corrects the trigger condition, repairs the template variable, and tests with one controlled incident in the test instance.
+## The three-tab notification pipeline and `sys_email` audit trail
 
-## What you need to know
+Every ServiceNow Email Notification (`sysevent_email_action`) is configured across three tabs (**When to send**, **Who will receive**, **What it will contain**), and every outbound or inbound email is permanently logged in **`sys_email`**:
 
-### Notifications start from record events
+```oca-walkthrough
+{
+  "id": "snowcsa-l-3-5-notification-flow",
+  "mode": "flow",
+  "title": "ServiceNow Email Notification Pipeline: Trigger -> Recipients -> Template -> sys_email",
+  "caption": "Trace how a record update or Event triggers a Notification, resolves recipients + user preferences, substitutes table variables from an Email Template, and writes an auditable sys_email record.",
+  "trademark": "Original OpenCert Academy instructional diagram based on ServiceNow Email Notification and System Email Log documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "when", "label": "1. When to Send", "sub": "Inserted/Updated | Event | Triggered" },
+    { "id": "who", "label": "2. Who Will Receive", "sub": "Users/Groups/Fields + Preferences" },
+    { "id": "what", "label": "3. What It Contains", "sub": "Email Template + ${field} Vars" },
+    { "id": "log", "label": "4. sys_email Log", "sub": "Outbox -> Sent | Type & Recipients" }
+  ],
+  "edges": [
+    { "from": "when", "to": "who" },
+    { "from": "who", "to": "what" },
+    { "from": "what", "to": "log" }
+  ],
+  "steps": [
+    {
+      "active": ["when"],
+      "label": "Step 1: When to send evaluates trigger + conditions",
+      "note": "Fires on Record inserted or updated (e.g., State changes to On Hold), a named Event fired via gs.eventQueue(), or Flow Designer trigger. Use 'Changes to' instead of 'Is' to avoid duplicate spam on later edits."
+    },
+    {
+      "active": ["who"],
+      "label": "Step 2: Who will receive resolves audience & respects preferences",
+      "note": "Targets static Users/Groups or dynamic record fields (Caller, Assigned to, Watch list, Assignment group). Recipients must have active email addresses and notification preferences enabled; 'Send to event creator' controls whether the actor gets emailed."
+    },
+    {
+      "active": ["what"],
+      "label": "Step 3: What it will contain merges Email Template & schema variables",
+      "note": "Reuses an Email Template (or inline HTML) and resolves variables like ${number}, ${short_description}, and dot-walked ${caller_id.first_name}. Invalid variable names render blank silently."
+    },
+    {
+      "active": ["log"],
+      "label": "Step 4: Platform writes a permanent audit row to sys_email",
+      "note": "Always inspect System Logs > Emails (sys_email) first during missing-mail triage: if no row exists, the trigger or recipient check failed; if a row shows Sent, the fault lies outside ServiceNow (SMTP/spam filter)."
+    }
+  ]
+}
+```
 
-Email notifications send automated messages based on database operations, custom events, or manual triggers on a chosen table. The definition states when it fires, such as when an incident moves to on hold, and who receives it. Condition logic therefore decides volume more than wording does. A notification built on the wrong state sends the right text at the wrong moments, and users learn to ignore it. Administrators test triggers with controlled record changes in test and read the generated email before enabling the notification widely.
+## Diagnosing missing or duplicate notifications systematically
 
-Trigger conditions decide volume. Test the exact state change that must fire.
+| Symptom / Question | Exact Table / Setting to Inspect | Typical Root Cause & Fix |
+|---|---|---|
+| **Did the notification fire at all?** | **`sys_email.list`** (System Logs > Emails) | Missing row -> check `When to send` condition (`Changes to On Hold`), `Active = true`, and sub-prod outbound email settings |
+| **Duplicate emails on every save** | `When to send` condition | Used `State is On Hold` instead of **`State changes to On Hold`**, or two overlapping notifications fire on the same table |
+| **Blank fields inside email body** | `What it will contain` / Email Template | Typo in `${variable_name}` or field renamed/missing from table schema; validate with **Preview Notification** |
+| **Only one user misses emails** | User's `sys_user` email + Notification Preferences + `Send to event creator` | User opted out in Preferences, missing email address, or user triggered the update themselves with `Send to event creator` unchecked |
+| **Entire team spammed unexpectedly** | `Who will receive` | Selected **`Assignment group`** (emails every group member) instead of **`Assigned to`** (single assignee) |
 
-### Templates and variables build the message
-
-Message content can come from the notification itself or from an email template, with variables mapping to column names available from the notification table, its parent tables, and reference tables. A variable such as the incident short description lets one template serve many records. Variables must exist on the tables in the path, or the message ships with blanks or errors. Template owners review variables after table changes, because a renamed field breaks every message that still references the old name.
-
-Variables are contracts with the table schema. Rename a field and templates break.
-
-### Recipients are configuration, not an afterthought
-
-Your notification recipients must have the appropriate notification preferences enabled before messages reach them. Recipient fields can name the caller, the assigned person, watch list members, or groups, and each source has a different blast radius. Sending to the assignment group mails every member, while sending to assigned to mails one person. Subscribable notifications add a personal opt in layer on top. Administrators list recipients per notification in the ticket, because surprises in recipient choice become incidents of their own.
-
-Name recipients by source and count the humans before enabling.
-
-### Every message leaves a record in the email log
-
-Every notification email that the instance creates or receives is recorded in an Email sys_email record. That log is the support tool for missing mail disputes: it shows what was generated, to whom, and when, or proves nothing was generated at all. Checking the log separates trigger failures from delivery failures in one step. Administrators who skip the log argue from absence, while administrators who read it answer with the record identifier and move to the correct layer.
-
-Missing mail? Read the sys_email log before touching SMTP or preferences.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the missing on hold email and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Fix the on hold notification trigger and template, then prove one generated email in the log.
-
-1. Record the current condition, recipients, and template variables of the notification.
-2. Correct the trigger state and the broken variable against the incident table fields.
-3. Create one test incident and move it to the trigger state in the test instance.
-4. Open the email log and confirm exactly one generated message with correct recipient.
-5. Enable the fixed notification and note the test record in the ticket.
+### Verifying the latest generated email in `sys_email`
 
 ```javascript
 var gr = new GlideRecord('sys_email');
 gr.addQuery('subject', 'CONTAINS', 'On hold');
 gr.orderByDesc('sys_created_on');
 gr.query();
-if (gr.next()) { gs.info('Latest: ' + gr.getValue('sys_created_on') + ' type=' + gr.getValue('type')); }
+if (gr.next()) {
+  gs.info('Latest sys_email: ' + gr.getValue('sys_created_on') +
+          ' type=' + gr.getValue('type') +
+          ' recipients=' + gr.getValue('recipients'));
+}
 ```
 
-The script reads the newest matching sys_email record, which is the generated evidence that the trigger fired. Type distinguishes outbound notifications from inbound mail in the same table, a distinction the ticket should preserve when reporting results.
+Use **Preview Notification** directly on the Notification form against a real test Incident in DEV/TEST to verify exact rendered subject, resolved `${variables}`, and computed recipient list (including why any recipient was skipped!) before enabling the notification for production.
 
-| Question | Answer lives in | Fix layer |
-|---|---|---|
-| Did it fire? | sys_email log | Notification condition |
-| Was text correct? | Generated email record | Template and variables |
-| Did it reach the user? | Recipient preferences and mail path | User settings or mail delivery |
-| Too many recipients? | Recipient fields on the definition | Notification definition |
+:::predict Diagnose before editing SMTP settings: a caller says she never got an "On Hold" email for `INC0012345`, and checking `sys_email.list` shows ZERO records referencing `INC0012345`. Where is the fault?
+The fault is **inside ServiceNow before delivery**: either the `When to send` condition never matched, the Notification is inactive, or the recipient was filtered out (for example disabled notification preference or `Send to event creator` unchecked while testing as yourself). Because nothing entered `sys_email`, SMTP relays are not the cause.
+:::
 
-## Common pitfalls
+:::warning Common ServiceNow email notification pitfalls
+- **Using `State is On Hold` instead of `State changes to On Hold`**: re-fires the notification on every subsequent work note or field save while the incident stays On Hold.
+- **Debugging SMTP or Outlook spam rules before checking `sys_email`**: `sys_email` instantly separates "never generated" from "generated and delivered."
+- **Forgetting `Send to event creator` during self-testing**: when you test by updating an incident where you are also the Caller, ServiceNow suppresses the email by default unless `Send to event creator` is checked.
+- **Selecting `Assignment group` when only the assignee should be alerted**: emails every member of a 30-person group on every ticket update.
+- **Ignoring User Notification Preferences and Subscribable opt-ins**: recipients must have matching channel preferences enabled to receive notifications.
+:::
 
-- **Debugging wording when the trigger never fired.** Check the log for generation first.
-- **Mailing the whole assignment group by habit.** Recipient source decides audience size. Choose deliberately.
-- **Referencing variables from fields that do not exist.** Blanks ship silently. Validate against the table.
-- **Enabling wide notifications without a controlled test.** One test record proves trigger, text, and log together.
-- **Ignoring recipient preferences.** A perfect trigger still sends nothing to opted out users.
-
-## Exam focus
-
-- Define notifications by table, trigger condition, and recipients.
-- Build message text from templates with validated variables.
-- Respect recipient notification preferences.
-- Prove firing and content through the sys_email log.
-
-## Summary
-
-- The missing on hold email comes first: read the current state before changing anything.
-- **Notifications start from record events**: Email notifications send automated messages based on database operations, custom events, or manual triggers on a chosen table.
-- **Templates and variables build the message**: Message content can come from the notification itself or from an email template, with variables mapping to column names available from the notification table, its parent tables, and reference tables.
-- **Recipients are configuration, not an afterthought**: Your notification recipients must have the appropriate notification preferences enabled before messages reach them.
-- **Every message leaves a record in the email log**: Every notification email that the instance creates or receives is recorded in an Email sys_email record.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.5 notifications checklist
+- Configure all three Notification tabs: **When to send** (Inserted/Updated, Event, Triggered; `Changes to` vs `Is`), **Who will receive** (Users/Groups/Fields, `Send to event creator`, User Preferences, Subscribable), and **What it will contain** (reusable Email Templates + `${field}` / dot-walked variables).
+- Preview rendered notifications against test records and audit every inbound/outbound message via **`sys_email`** (`System Logs > Emails`) to isolate trigger vs delivery faults.
+:::

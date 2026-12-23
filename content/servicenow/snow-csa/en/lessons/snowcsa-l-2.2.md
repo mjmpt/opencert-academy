@@ -22,85 +22,67 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Post-Upgrade Support Ticket: Service Desk Agents Land on a Generic Page and Lost Their Header Tools
+Right after a family upgrade, service desk analysts log in to a blank default landing page instead of their live team queue, a header tools row disappeared, and one analyst also lost her personal sidebar shortcut. Resolving this cleanly without breaking other teams requires separating **system properties (`sys_properties`)**, **shared branding/landing configuration**, **personal user preferences**, and **Update Set promotion**.
+:::
 
-After an upgrade, service desk agents land on a generic page and lose the team queue shortcut they used daily. The administrator separates three layers in the ticket: the property that controls a behaviour, the branding and landing settings that affect everyone, and each agent personal favourites. Fixing only the shared landing page would still leave individual preferences untouched, so the change covers all three layers deliberately and proves each one with a fresh login.
+## Four configuration layers and their exact blast radius
 
-## What you need to know
+| Configuration Layer | Where It Lives | Blast Radius | Promotion Path |
+|---|---|---|---|
+| **System Properties** | `sys_properties` table (e.g., `glide.ui.next_experience.instance_tools_disabled`) | **Instance-wide** (every script/UI path reading that property) | Captured in Update Set (build in DEV -> promote) |
+| **Branding & Shared Landing Pages** | Basic Configuration UI16 / Next Experience themes, banners, shared landing pages | **All users** (or users in that experience/role) | Captured in Update Set |
+| **Personalization (User Preferences)** | `sys_user_preference` (Favorites, list columns, personal theme, personal landing preference) | **One individual user account only** | Stays with user account in that instance (never edit shared config for one user) |
+| **Access Control (Roles & ACLs)** | `sys_security_acl` / `sys_user_has_role` | **Security enforcement** (branding & menus NEVER substitute for ACLs) | Captured in Update Set |
 
-### System properties drive behaviour by name and value
+## Working safely with `sys_properties`
 
-Much instance behaviour is controlled by system properties: named settings with a value that code and configuration read at runtime. One verified example is the property that enables unified navigation instance tools, named glide.ui.next_experience.instance_tools_disabled, which must be set to false for the tools row to show. Properties are powerful because a single value change alters behaviour everywhere the code reads it. They are risky for the same reason. Administrators read the property description, current value, and scope before editing, and they record the old value so the change can be reversed precisely.
+ServiceNow stores hundreds of runtime feature flags and limits inside **`sys_properties`** (navigate to `sys_properties.list`). For example, setting `glide.ui.next_experience.instance_tools_disabled` to `false` restores the Unified Navigation instance tools row globally.
 
-Read the description and record the old value before touching any property.
+Because changing one property value alters behavior immediately across the whole instance:
+1. Open the property record and **read its description and type** (`true|false`, `integer`, `string`) before editing.
+2. **Record the exact previous value** in the change ticket so rollback is deterministic.
+3. Make the edit inside a named **Update Set in DEV**, test in TEST, and promote upward rather than hand-typing property values independently in DEV, TEST, and PROD (which guarantees silent environment drift).
 
-### Branding and landing pages shape the first minute
+## Branding, Next Experience landing pages, and verifying as a real user
 
-The Next Experience landing experience is a personalized surface that drives productivity and surfaces work. Landing settings decide where users arrive and which widgets or links they meet first. Branding elements such as the instance name and colours set recognition, but they do not change access. A common incident after upgrades is a landing page that points at retired dashboards. The fix is a configuration change to the shared page, proven with a fresh login as an ordinary user, not with an administrator session that hides the problem.
+- **Company branding** (logo, instance banner caption such as `DEVELOPMENT: DO NOT USE FOR LIVE TICKETS`, accent colors, browser tab title) gives instant visual recognition between DEV, TEST, and PROD so administrators never edit the wrong tab. Remember: branding is purely cosmetic and **never enforces security**.
+- **Landing pages**: Next Experience landing pages surface role-relevant queues, metrics, and workspaces in the first 10 seconds after login. After an upgrade, verify landing links do not point at retired classic homepages or deleted dashboards.
+- **Verification rule**: **never prove a landing-page fix solely while signed in as `admin`**. Administrators see extra menus and bypass role filters; always test via a **fresh login (or impersonation in TEST) as an ordinary agent** to verify the landing page, header tools row, and personal favorite independently.
 
-Prove landing changes with a fresh login as a normal user.
-
-### Personal settings follow the account, not the instance
-
-Favourites, recent items, list personalisation, and notification preferences belong to the user account. They explain why two agents on the same instance see different shortcuts and columns. Support work fails when an administrator changes shared configuration to fix one persons layout. The correct move is to identify the personal layer, adjust it for that account or show the user where it lives, and leave shared settings alone. Impersonation in test proves which layer owns the symptom fastest.
-
-One user only means personal layer. Do not edit shared configuration for it.
-
-### Customisation moves between instances as configuration
-
-Changes to properties, landing pages, menus, and branding are configuration records. They travel in update sets like other customisations, and they must be built in development and promoted, not retyped in each instance. Hand typed copies drift: one instance keeps the old property value while another moves on. The change record lists each property or page changed with before and after values, so promotion and any rollback are exact repeats of recorded steps.
-
-Promote customisation with update sets. Never retype it per instance.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the landing page repair and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Restore a team landing shortcut by fixing the shared page, the property, and personal favourites in the right layers.
-
-1. Record the current landing page and one affected property value in the test instance.
-2. Correct the shared landing configuration to point at the live team queue.
-3. Adjust the single property that controls the missing header tools row.
-4. Set the queue as a favourite for the affected test user account only.
-5. Sign in fresh as an ordinary agent and confirm landing, tools row, and favourite.
+### Layered remediation summary for the service desk ticket
 
 ```text
-sys_properties record (example)
-name: glide.ui.next_experience.instance_tools_disabled
-value: false
-Landing configuration: point the entry at the live team queue
-Personal favourite: set on the affected user account only
+1. System Property (instance-wide):
+   Table: sys_properties
+   Name:  glide.ui.next_experience.instance_tools_disabled
+   Old -> New: true -> false  (captured in Update Set)
+
+2. Shared Landing Configuration (team-wide):
+   Point the Service Desk Next Experience landing shortcut to the active team queue.
+
+3. Personalization (single agent):
+   Guide the individual analyst to re-pin her personal Favorite shortcut (do not change global menus).
+
+4. Validation:
+   Fresh login in TEST as a standard ITIL analyst confirms landing queue + header tools + personal favorite.
 ```
 
-Each line belongs to a different layer. The property changes behaviour for every reader of that setting. The landing entry changes the shared first screen. The favourite changes one account. Naming the layer in the ticket prevents a shared change where a personal one was needed.
+:::predict Predict the blast radius before editing:
+One analyst asks you to remove the `Category` column from the Incident list because she never uses it. Should you edit **Configure > List Layout** or instruct her to use **Personalize List (gear icon)**?
+Instruct her to use **Personalize List** (personal layer). Editing **Configure > List Layout** changes the shared default columns for **every user on the instance**, whereas Personalize List saves a `sys_user_preference` affecting only her account (and she can click *Reset to column defaults* anytime).
+:::
 
-| Layer | Examples | Blast radius |
-|---|---|---|
-| System property | Feature toggles read by code | Everyone served by that code path |
-| Shared landing and branding | First page, instance name, colours | All users of the instance |
-| Personal settings | Favourites, list columns, preferences | One user account |
-| Update set | The vehicle that moves the change | Instances it is promoted through |
+:::warning Common instance personalization & customization pitfalls
+- **Editing `Configure > List Layout` or shared menus to satisfy one user's preference**: alters the interface for every teammate instead of using user-level Personalization.
+- **Changing a `sys_properties` record without logging the prior value**: makes rollback guesswork if a downstream screen breaks.
+- **Retyping branding and property settings manually in DEV, TEST, and PROD**: causes environment drift; package all shared changes inside an Update Set.
+- **Treating distinct DEV/PROD banner colors or hidden menu items as access controls**: visual styling never restricts API, list URL, or table access; enforce security with roles and ACLs.
+- **Signing off on a landing page change as `admin`**: hides broken role-restricted widgets; always verify as an ordinary non-admin user.
+:::
 
-## Common pitfalls
-
-- **Editing a property without recording the old value.** Rollback becomes guesswork. Capture before and after.
-- **Fixing one user layout in shared configuration.** Personal symptoms need personal fixes.
-- **Retyping instance settings by hand everywhere.** Promote by update set so copies cannot drift.
-- **Proving landing pages as an administrator.** Admin sessions hide landing faults. Test as a normal user.
-- **Treating branding as access control.** Colours and names change recognition, never permissions.
-
-## Exam focus
-
-- Tell property, shared page, and personal setting layers apart before editing.
-- Record before and after values for every property change.
-- Promote instance customisation through update sets, not manual copies.
-- Prove landing and navigation fixes with a fresh ordinary login.
-
-## Summary
-
-- The landing page repair comes first: read the current state before changing anything.
-- **System properties drive behaviour by name and value**: Much instance behaviour is controlled by system properties: named settings with a value that code and configuration read at runtime.
-- **Branding and landing pages shape the first minute**: The Next Experience landing experience is a personalized surface that drives productivity and surfaces work.
-- **Personal settings follow the account, not the instance**: Favourites, recent items, list personalisation, and notification preferences belong to the user account.
-- **Customisation moves between instances as configuration**: Changes to properties, landing pages, menus, and branding are configuration records.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-2.2 customization checklist
+- Distinguish **Personalization** (single-user preferences: Favorites, Personalize List gear icon) from **Customization / Configuration** (instance-wide `sys_properties`, shared branding, landing pages, Configure List/Form Layout).
+- Locate and safely update system properties (`sys_properties.list`), documenting before/after values and promoting via Update Sets.
+- Verify shared branding and Next Experience landing-page updates using a fresh non-admin login or sub-production impersonation.
+:::

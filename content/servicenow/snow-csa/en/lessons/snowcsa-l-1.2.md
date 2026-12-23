@@ -22,84 +22,61 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Service Desk Escalation: "My Incident Menu Disappeared After the Upgrade"
+A service desk analyst reports that the Incident application menu vanished after an upgrade, even though a teammate sitting next to her on the exact same instance sees it normally. Before editing any shared application menu or role, you must separate the four Next Experience layers: **global Unified Navigation**, **Application Menu vs Global Search**, **personal account preferences**, and **Workspace views**.
+:::
 
-A service desk agent says the incident menu vanished after an upgrade, while a colleague on the same instance still sees it. The administrator checks the unified navigation at the top of the page, confirms the menu entries exist, and finds the difference in personal menu configuration and favorites rather than in the application. The ticket becomes a short lesson in navigation layers: what every user gets, what a workspace adds, and what stays personal to one account.
+## Anatomy of the Next Experience Unified Navigation header
 
-## What you need to know
+The **Next Experience Unified Navigation** header sits permanently at the top of every page and consolidates every primary navigation control into one banner:
 
-### Unified navigation sits at the top of every page
+| Header Control | Purpose & What It Accesses | Scope |
+|---|---|---|
+| **All menu (Application Navigator)** | Opens applications and modules permitted by the signed-in user's roles; filter box searches **module/menu names** (plus shortcuts like `incident.list` or `incident.do`) | Role-filtered navigation |
+| **Favorites** | User's bookmarked modules, lists, filtered views, and specific records (can be reordered, renamed, or pinned) | Signed-in user only |
+| **History** | Chronological list of recently visited lists, forms, and workspaces | Signed-in user only |
+| **Workspaces** | Switches into task-focused surfaces (such as Service Operations Workspace or Agent Workspace) | Role-filtered workspaces |
+| **Global Search** | Searches **actual records** across every table the user has read permission for (`INC0012345`, CIs, KB articles) | Data accessible to user |
+| **Notifications & User Menu** | System alerts, **Preferences** (landing page, date/time format, accessibility, theme), and admin **Impersonate User** | Signed-in user only |
 
-The Next Experience unified navigation provides controls for navigating your instance, accessing records and data, checking notifications, and setting preferences. It appears at the top of every page and includes the application menu, search, history, notifications, and the user menu. Because it is always present, missing menu entries are rarely a rendering fault. The usual causes are application access restricted by role, a personalised menu that hides entries, or the user looking in a workspace that does not expose that table. Diagnosis starts by confirming the user, the workspace, and the navigation view before anyone edits menus.
+### Application Menu filter vs Global Search (classic CSA distinction)
 
-The header is constant. Variation comes from roles, workspaces, and personal settings.
+- **All menu filter**: finds **applications and modules** (navigation paths, e.g., typing `Incidents` locates `Incident > Open`). Typing `INC0012345` into the All menu filter finds nothing.
+- **Global Search**: finds **data records** (e.g., typing `INC0012345` opens that incident record directly). Typing a module name into Global Search will not tell you why a menu is hidden.
 
-### Search finds records the menus do not list
+## Separating roles, personal preferences, and Workspaces during triage
 
-Global search in the header searches records across tables the user can access, which helps when the exact menu path is unknown. Application search inside the menu filters menu entries by text. The two searches answer different questions: one finds data, the other finds navigation. Agents who type a record number into application search waste time, and administrators who debug a missing table by searching records miss the role problem entirely. Naming which search a ticket used makes the next reproduction attempt precise.
+When one user claims a menu or field is "missing" while peers see it cleanly:
 
-Menu search finds modules. Global search finds records.
+1. **Check the user's roles & groups first**: an application module only renders in the All menu if the user holds the module's required role (for example `itil`).
+2. **Check personal settings**: favorites, pinned menus, default landing page, and notification channels belong strictly to the individual user account (`sys_user_preference`) and never affect colleagues.
+3. **Check which Workspace or View they opened**: **Agent Workspace / Configurable Workspaces** display the **exact same underlying tables** (`incident`, `problem`, `change_request`) using different layouts, tabs, and views. A field hidden in a Workspace view still holds its stored value in the database and may remain visible in the classic Core UI form.
+4. **Prove with Impersonation (in Test first)**: rather than trading cropped screenshots, use **User Menu > Impersonate User** (permitted for admins with a documented ticket reason; logged automatically in the system log) in a sub-production instance to see the exact header, menus, and workspace rendered for that user.
 
-### Personal settings stay with the user account
-
-Preferences such as landing page, notification channels, and menu favourites belong to the signed in user. They follow the account across instances only where each instance holds that account, and they never change other users. An administrator can impersonate a user, with permission and a ticket reason, to see exactly what that person sees. That is the fastest proof in a navigation dispute, because it replaces screenshots and guesses with the real header, menus, and lists for that account.
-
-Prove navigation problems by impersonation where policy allows, not by asking for screenshots.
-
-### Workspaces change the surface, not the underlying tables
-
-Agent Workspace and configurable workspaces present records from the same tables through different layouts, lists, and tabs. A field hidden in one workspace may be visible on the classic form because views differ, while the stored value is identical. Role based access still applies underneath. Administrators must therefore ask which interface the reporter used before concluding that data is missing. Most such tickets resolve as view differences once the workspace and view names are recorded in the ticket.
-
-Same tables, different views. Record the interface before judging the data.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the missing menu investigation and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Reproduce a missing menu report as the affected user and separate personal settings from role access.
-
-1. Sign in to the test instance and open the unified navigation application menu.
-2. Filter the menu for Incidents and open the incidents list.
-3. Open the user menu and note where preferences and notifications are set.
-4. Impersonate the reporting user in the test instance and repeat the menu check.
-5. Record whether the difference followed the user, the role, or the workspace view.
+### Reproducing the ticket cleanly
 
 ```text
-Header: All menu, global search, history, notifications, user menu
-Menu filter text: Incidents
-Open: Incidents > Open (list) in the application menu
-User menu: Preferences, Notifications, Impersonate is an admin action
+1. Confirm exact instance URL (test vs prod) and whether user is in Core UI or a Workspace.
+2. In Test, click User Menu > Impersonate User > select the reporting analyst.
+3. Open All menu -> filter for "Incident" -> inspect visible modules vs Favorites list.
+4. Test Global Search with a known Incident number (INC0012345) to separate table ACL read access from menu visibility.
+5. End Impersonation and fix ONLY the responsible layer (personal favorite/preference vs group role).
 ```
 
-The worked paths show the three places agents confuse: the menu filter finds the module, global search finds records, and the user menu holds personal preferences. Impersonation in a test instance proves which layer carries the difference without touching production accounts.
+:::predict Diagnose before editing menus: why does Global Search return `INC0012345` for an analyst who cannot find `Incident > Open` in Favorites?
+The analyst still holds **`itil`** read access on the `incident` table (proven because Global Search returned the record). The missing shortcut is simply a **personal Favorites or pinned-menu setting**, not a deleted application menu or broken table ACL. Re-adding the favorite under their account fixes it without touching shared configuration.
+:::
 
-| Control | Finds or sets | Scope |
-|---|---|---|
-| Application menu filter | Modules and applications | Navigation for the signed in user |
-| Global search | Records across accessible tables | Data the user may read |
-| User preferences | Landing page and personal options | One user account |
-| Workspace view | Layout of the same records | Users of that workspace |
+:::warning Common Next Experience navigation & support pitfalls
+- **Editing a shared application menu to solve one user's complaint**: breaks navigation for everyone when the true cause was a personal favorite or missing group membership.
+- **Confusing Application Navigator filter with Global Search**: menu filter locates **modules**; Global Search locates **records**.
+- **Concluding data was deleted because a field is missing in Agent Workspace**: Workspaces change the UI surface/view, not the underlying table schema or stored values.
+- **Impersonating directly in Production without a ticket justification**: every impersonation start/stop event is audited in system logs; reproduce in Test first whenever possible.
+- **Assuming personal preferences automatically sync between DEV, TEST, and PROD**: user preferences live inside each instance's own database.
+:::
 
-## Common pitfalls
-
-- **Blaming the upgrade for a personal menu change.** Compare accounts by impersonation before editing configuration.
-- **Searching records to debug a missing module.** Module access is a role and menu question, not a data question.
-- **Editing shared menus for one user complaint.** Personal settings belong to the account. Fix them there.
-- **Skipping the workspace name.** The same table looks different per workspace and view.
-- **Impersonating in production without a ticket reason.** Impersonation is visible in logs. Use test first.
-
-## Exam focus
-
-- Explain what the unified navigation contains and where preferences live.
-- Choose menu search for modules and global search for records.
-- Use impersonation to reproduce navigation differences for one user.
-- Record workspace and view before judging missing data.
-
-## Summary
-
-- The missing menu investigation comes first: read the current state before changing anything.
-- **Unified navigation sits at the top of every page**: The Next Experience unified navigation provides controls for navigating your instance, accessing records and data, checking notifications, and setting preferences.
-- **Search finds records the menus do not list**: Global search in the header searches records across tables the user can access, which helps when the exact menu path is unknown.
-- **Personal settings stay with the user account**: Preferences such as landing page, notification channels, and menu favourites belong to the signed in user.
-- **Workspaces change the surface, not the underlying tables**: Agent Workspace and configurable workspaces present records from the same tables through different layouts, lists, and tabs.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-1.2 navigation checklist
+- Identify every control in the Next Experience Unified Navigation header (`All`, `Favorites`, `History`, `Workspaces`, `Global Search`, `Notifications`, `User Menu`).
+- Distinguish Application Navigator search (modules) from Global Search (records) and explain how table shortcuts like `incident.list` work.
+- Separate role-based menu visibility, personal account preferences, and Workspace views, and use **Impersonate User** safely to reproduce user-specific issues.
+:::

@@ -52,91 +52,49 @@ Every record carries system-maintained fields including creation timestamps, upd
 Display numbers can be renumbered, prefixed differently across tables, or duplicated after an import, and direct platform URLs and reference fields resolve records by `sys_id`. Always pass `sys_id` in API calls, URLs, and reference fields, and keep the display number for human communication.
 :::
 
-## Platform walkthrough: checking your instance and reading `sys_id`
+## Three-instance promotion flow and cloning direction
 
-Watch how an administrator confirms the active environment, opens the incident list from the Filter Navigator, inspects a record's `sys_id` in the URL, and promotes verified work through an update set instead of retyping changes in production.
+Watch how configuration moves **upward** from Development to Test to Production via **Update Sets**, while **Cloning** copies realistic data **downward** from Production into sub-production instances (overwriting uncommitted work unless preserved):
 
 ```oca-walkthrough
 {
-  "id": "snowcsa-l-1-1-portal",
-  "mode": "portal",
-  "platform": "ServiceNow Platform UI",
-  "title": "Verify environment, inspect sys_id, and follow promotion order",
-  "caption": "Schematic walkthrough showing host verification, Filter Navigator lookup, sys_id inspection, and update set promotion.",
-  "trademark": "Illustrative workflow schematic. ServiceNow and the ServiceNow platform are proprietary products and trademarks of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
-  "env": "DEV: dev12345.service-now.com",
-  "nav": ["All", "Incident", "Change", "CMDB", "System Update Sets", "System Diagnostics"],
+  "id": "snowcsa-l-1-1-promotion-flow",
+  "mode": "flow",
+  "title": "ServiceNow Three-Instance Architecture: Update Set Promotion vs Sub-Prod Cloning",
+  "caption": "How separate databases isolate DEV, TEST, and PROD, how Update Sets promote configuration upward with preserved sys_id records, and how Cloning refreshes data downward.",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow Platform documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "dev", "label": "DEV Instance", "sub": "dev12345 | Build in Update Set" },
+    { "id": "test", "label": "TEST Instance", "sub": "test12345 | Preview & Role UAT" },
+    { "id": "prod", "label": "PROD Instance", "sub": "prod12345 | Live Change Window" },
+    { "id": "clone", "label": "Clone Downward", "sub": "PROD -> TEST/DEV (Overwrites!)" }
+  ],
+  "edges": [
+    { "from": "dev", "to": "test" },
+    { "from": "test", "to": "prod" },
+    { "from": "prod", "to": "clone" },
+    { "from": "clone", "to": "dev" }
+  ],
   "steps": [
     {
-      "label": "1. Verify host name in the address bar",
-      "note": "Check the host prefix (dev12345) before opening any list or configuration form.",
-      "url": "https://dev12345.service-now.com/now/nav/ui/home",
-      "filter": "",
-      "activeNav": "All",
-      "highlight": "url",
-      "view": {
-        "heading": "Active Instance Check",
-        "rows": [
-          ["Host name", "dev12345.service-now.com"],
-          ["Environment", "Development (build only)"],
-          ["Database", "Isolated from test and production"]
-        ]
-      }
+      "active": ["dev"],
+      "label": "Step 1: Verify URL host name and build in DEV inside an Update Set",
+      "note": "Each instance has its own isolated database. Confirm dev12345.service-now.com in the browser bar and capture all form, rule, and table changes inside a named Update Set."
     },
     {
-      "label": "2. Navigate directly to the incident table",
-      "note": "Typing incident.list in the Filter Navigator opens the full list view for the incident table.",
-      "url": "https://dev12345.service-now.com/incident_list.do",
-      "filter": "incident.list",
-      "activeNav": "Incident",
-      "highlight": "filter",
-      "breadcrumb": "All > Incident > Open",
-      "view": {
-        "heading": "Incidents (table: incident)",
-        "rows": [
-          ["INC0012345", "VPN gateway timeout | State: In Progress | Group: Network Ops"],
-          ["INC0012346", "Printer offline on Floor 3 | State: New | Group: Service Desk"]
-        ]
-      },
-      "highlightRow": 0
+      "active": ["dev", "test"],
+      "label": "Step 2: Retrieve, Preview, and Commit in TEST",
+      "note": "Mark the Update Set Complete, retrieve it into test12345, run Preview to resolve collisions, Commit, and validate behavior by impersonating non-admin roles."
     },
     {
-      "label": "3. Read sys_id from the record URL",
-      "note": "People reference INC0012345, while links, reference fields, and APIs target the 32-character sys_id.",
-      "url": "https://dev12345.service-now.com/incident.do?sys_id=9c573169c611228700193229fff72400",
-      "filter": "incident.list",
-      "activeNav": "Incident",
-      "highlight": "url",
-      "breadcrumb": "Incident > INC0012345",
-      "view": {
-        "heading": "Incident Record Form",
-        "rows": [
-          ["Number (human label)", "INC0012345"],
-          ["sys_id (system key)", "9c573169c611228700193229fff72400"],
-          ["State", "In Progress"]
-        ]
-      },
-      "highlightRow": 1,
-      "callout": "Use sys_id in URLs, scripts, and integrations; use Number in ticket updates."
+      "active": ["test", "prod"],
+      "label": "Step 3: Promote the exact tested Update Set to PROD",
+      "note": "Never hand-type changes across environments (which creates mismatched sys_id values and drift). Commit the verified Update Set into PROD inside an approved change window."
     },
     {
-      "label": "4. Capture and promote changes via Update Sets",
-      "note": "Build in development, prove in test, and move the packaged update set into production during a change window.",
-      "url": "https://test12345.service-now.com/sys_remote_update_set_list.do",
-      "env": "TEST: test12345.service-now.com",
-      "filter": "update sets",
-      "activeNav": "System Update Sets",
-      "highlight": "env",
-      "breadcrumb": "System Update Sets > Retrieved Update Sets",
-      "view": {
-        "heading": "Promotion Pipeline",
-        "rows": [
-          ["Development", "Build configuration in named update set"],
-          ["Test", "Preview, resolve conflicts, and validate with test users"],
-          ["Production", "Commit approved update set inside change window"]
-        ]
-      },
-      "highlightRow": 2
+      "active": ["prod", "clone", "dev"],
+      "label": "Step 4: Cloning refreshes PROD data downward (export active work first)",
+      "note": "Cloning copies production data and configuration down to TEST or DEV before upgrades, overwriting target records. Back up or export any in-progress DEV Update Sets beforehand."
     }
   ]
 }

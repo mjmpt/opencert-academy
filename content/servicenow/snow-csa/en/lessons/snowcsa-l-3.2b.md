@@ -22,84 +22,62 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Service Desk Standardization Request: Consistent Starting Fields Without Locking Urgent Overrides
+New network incidents arrive with mismatched categories and missing assignment groups because analysts populate fields from memory. The team lead wants a one-click starting template for routine site network incidents that still allows analysts to override Impact or Urgency during major outages. Knowing what **Form Templates**, **View Rules**, **Form Layout**, **UI Policies**, and **Business Rules** each control keeps every requirement in the exact right layer.
+:::
 
-New incidents arrive with inconsistent assignment groups because each agent fills the form from memory. The team lead asks for one standard starting point for network incidents, while genuinely urgent cases still need different values. The administrator creates a form template that prefills the safe defaults, documents which fields agents must still review, and proves that the template changes only new record starting values.
+## Comparing Form Templates against enforcement layers
 
-## What you need to know
+| Platform Tool | Sets Starting Values? | Enforces Rules on Submit? | Affects Existing Records? |
+|---|---|---|---|
+| **Form Template (`sys_template`)** | **Yes** (one-click prefill via Template Bar) | **No** (user can edit any prefilled field) | **No** |
+| **Form Layout / View** | No | No (display order & columns only) | Display only (never mutates data) |
+| **UI Policy** | Can clear values / set Mandatory, Read-only, Visible | **Client-side on the form** | Only when opened & saved in UI |
+| **Data Policy / Business Rule** | Business Rules can populate values server-side | **Server-side across UI, API, and imports** | When records are inserted/updated |
 
-### Templates prefill values on new records
+### What Form Templates do well (and what they never do)
 
-A form template sets default field values when a new record starts from that template, so common combinations arrive consistently instead of depending on memory. Templates suit repeatable categories such as network incidents for one site, where assignment group, category, and impact defaults repeat. A template never overwrites values on existing records and never enforces anything later in the lifecycle. Agents can still change prefilled values before submit, which is the point: the template removes typing, not judgement. Templates with stale defaults are worse than none, so the owning team reviews them when categories change.
+A **Form Template** (applied from the **Template Bar** toggled via the form header `More Options > Toggle Template Bar`) prefills repeatable field combinations (`Category = Network`, `Assignment group = Network Operations`, `Short description` prefix) on new records. Templates remove repetitive typing while preserving human judgment:
+- Users can still adjust `Impact`, `Urgency`, or `Caller` before submitting.
+- Editing a template **never retroactively modifies existing records**.
+- Templates can be scoped by **User**, **Group**, or **Global** visibility, and should be reviewed whenever categories or groups change so stale defaults do not route tickets into retired queues.
 
-Templates set starting values only. Enforcement belongs to policies and rules.
+## Advanced layout density, multiple views, and View Rules
 
-### Advanced layout chooses density and structure
+- **Single-column vs two-column sections**: Form Design lets administrators organize sections into 1-column (ideal for wide text fields like `Description`, `Work notes`, and guided beginner workflows) or 2-column layouts (reduces vertical scrolling for experienced agents working dense metadata fields). Review density choices with the process owner in TEST.
+- **Multiple views over one table**: a single `incident` table serves `Default view` (ITIL agents), `Self Service` (end users), `Major Incident` (incident commanders), and `Workspace` views simultaneously. Always name the exact view in every change ticket so edits for managers never strip fields away from Tier-1 agents.
+- **View Rules (`sysrule_view`)**: force a specific Form View automatically whenever defined record conditions match (for example opening every `Major Incident` record in the `Major Incident` view without relying on users to switch views manually).
 
-Beyond adding fields, layout configuration controls section structure, including single column and two column arrangements inside a section, and the order of related lists below the form. Dense two column layouts shorten scrolling for expert users and confuse new starters with longer guidance needs. The administrator matches layout density to the audience of the view and records the decision. Layout experiments belong on the test instance with the view owner present, because screenshots of the development form convince nobody who works the queue daily.
+## Separating form layout problems from submit rejections
 
-Layout density is an audience decision. Test it with the view owner.
-
-### Views rule different audiences from the same table
-
-One table serves several views: the agent form, the manager review form, and any workspace layout each arrange the same fields differently. Advanced configuration means choosing the right view for the change and leaving others untouched. Editing the default view to satisfy a manager report can remove fields agents need, while editing a manager view leaves agents unaffected. Ticket wording that names the view prevents the classic accident where a fix lands on a screen nobody uses.
-
-Name the view in every layout ticket. The same table has several faces.
-
-### Submit behaviour depends on more than layout
-
-Whether a submission succeeds depends on mandatory flags, UI policies, client scripts, and server rules acting together. Layout decides visibility and order, while those other layers decide permission, requirement, and validation. Administrators who only move fields cannot fix a submission that the server rejects, and administrators who only write rules cannot fix a form that hides the field entirely. The exam expects the candidate to assign each symptom to its layer before editing, which is the discipline this lesson practises on three simulated tickets.
-
-Assign the symptom to layout, policy, script, or server rule before editing anything.
-
-Verification means proving the instance state, not remembering the clicks you made. Re-open the record, list, dashboard, or rule you changed for the network incident template and compare each field with the ticket requirement: the exact table, field name, state value, role, or filter condition. Then check the second view that proves the same fact from a different side, for example the list beside the form, the email log beside the notification definition, or an impersonated user beside an administrator account. Check neighbours too. A new filter must not hide records for another team, a role added to a group reaches every member of that group, and a business rule that updates the same record can loop until the transaction fails. Record before and after values with the date and the user who made the change, because an auditor will ask who changed the configuration and why long after the ticket closes. When two views disagree, trust the stored record and the access rules evaluated on the server over what one browser happened to show, then fix the layer that feeds the mistaken view. Finish by asking what a fresh login, a new browser session, or the next import run will preserve of your change, and prove that persistence explicitly when the task depends on it. That reproducibility is what separates a sound configuration from a lucky session.
-
-## How it works in practice
-
-Create a network incident template, keep urgent override possible, and prove existing records are untouched.
-
-1. Record the current default values on a fresh incident in the test instance.
-2. Create a template named for network incidents with group and category defaults.
-3. Start a new incident from the template and confirm prefilled values appear.
-4. Change the impact to the urgent value and submit in test to prove override works.
-5. Open an older incident and confirm the template changed nothing on it.
+When a user says "I cannot submit this form," diagnose across layers before editing layouts:
+1. **Missing field on screen** -> check **Form View / Form Layout** or **Personalize Form** (user gear icon).
+2. **Field turns read-only, hidden, or mandatory dynamically** -> check **UI Policies** and **Client Scripts**.
+3. **Server rejects save with a red banner or API error** -> check **Data Policies**, **Business Rules (`current.setAbortAction(true)`)**, and **ACLs (`write`/`create`)**.
 
 ```text
-Template: Network incidents (site defaults)
-Prefills only: assignment group, category, site fields
-Agent still reviews: impact, urgency, caller
-Existing records: unchanged by template edits
+Template contract recorded in ticket:
+- Name: Network Incident (Branch Default)
+- Visibility: Group (Service Desk & Network Operations)
+- Prefills: Category=Network, Assignment group=Network Operations
+- Human-reviewed before submit: Caller, Impact, Urgency, Short description
+- Verified: Override Impact=1 succeeds; existing incidents untouched.
 ```
 
-The template entry lists what it prefills and what humans still own. That boundary is the configuration contract. Urgent override stays possible because a starting value is not a lock, and old records prove the template has no retroactive reach.
+:::predict Predict before configuring: a stakeholder asks for a template that prevents agents from submitting any P1 incident without an approved Business Service selected. Is a Form Template enough?
+**No.** A Form Template only **prefills starting values** and never blocks submission if a field is left blank or cleared. Pair the template with a **UI Policy** (client-side mandatory on the form) or a **Data Policy** (enforced across forms, lists, imports, and APIs) to guarantee `Business service` is populated before save.
+:::
 
-| Tool | Changes starting values | Enforces on submit | Touches old records |
-|---|---|---|---|
-| Form template | Yes, on new records | No | No |
-| UI policy | Can set mandatory or read only by condition | On the form | No |
-| Business rule | Can set values on the server | Yes, server side | Only when records save |
-| Form layout | No | No | No, display only |
+:::warning Common form template and advanced layout pitfalls
+- **Expecting a Form Template to enforce mandatory fields or read-only rules**: templates only prefill defaults; use UI Policies or Data Policies for enforcement.
+- **Hard-coding high-risk fields like `Impact = 1 (High)` inside a routine template**: causes accidental P1 escalations when busy analysts forget to adjust defaults.
+- **Forgetting to update Form Templates after renaming or retiring an Assignment Group**: silently routes new incidents into inactive groups.
+- **Editing `Default view` when a manager asks for a custom executive form**: create or edit a dedicated view (and optionally attach a View Rule) instead of removing fields agents rely on daily.
+- **Trying to fix a server-side save rejection in Form Design**: inspect Data Policies, Business Rules, and ACLs whenever the form blocks submission.
+:::
 
-## Common pitfalls
-
-- **Expecting templates to enforce standards.** Templates prefill. Policies and rules enforce.
-- **Letting templates go stale after category changes.** Review template defaults with the process owner.
-- **Editing the default view for a manager only need.** Use the manager view and leave agents alone.
-- **Debugging submit failures by moving fields.** Submission layers sit below layout. Check policies and rules.
-- **Prefilling impact and urgency as fixed values.** Safety values must stay reviewable by the agent.
-
-## Exam focus
-
-- Use templates for consistent starting values on new records.
-- Choose layout density and views by audience.
-- Separate layout symptoms from policy, script, and server symptoms.
-- Review templates when categories or groups change.
-
-## Summary
-
-- The network incident template comes first: read the current state before changing anything.
-- **Templates prefill values on new records**: A form template sets default field values when a new record starts from that template, so common combinations arrive consistently instead of depending on memory.
-- **Advanced layout chooses density and structure**: Beyond adding fields, layout configuration controls section structure, including single column and two column arrangements inside a section, and the order of related lists below the form.
-- **Views rule different audiences from the same table**: One table serves several views: the agent form, the manager review form, and any workspace layout each arrange the same fields differently.
-- **Submit behaviour depends on more than layout**: Whether a submission succeeds depends on mandatory flags, UI policies, client scripts, and server rules acting together.
-- Prove the end state with a fresh check as the affected user where access is involved.
+:::exam-lens ServiceNow CSA objective snc-3.2 templates & views checklist
+- Create and scope **Form Templates** (Template Bar, User/Group/Global visibility) and explain their boundary: prefill starting values only, zero retroactive edits, zero submit enforcement.
+- Configure 1-column vs 2-column sections, manage audience-specific **Views**, and use **View Rules** to apply views automatically by condition.
+- Separate visual layout issues from **UI Policies**, **Client Scripts**, **Data Policies**, **Business Rules**, and **ACLs** when troubleshooting submit behavior.
+:::
