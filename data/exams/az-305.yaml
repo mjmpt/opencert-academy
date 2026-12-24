@@ -10,6 +10,7 @@ exams:
     name: "Microsoft Certified: Azure Solutions Architect Expert"
     exam_name: "Designing Microsoft Azure Infrastructure Solutions"
     code: AZ-305
+    archetype: gov-mgmt
     version: "skills measured as of 2026-04-17"
     target_for_content: true
     exam_languages: [en, ja, zh-Hans, ko, de, fr, es, pt-BR, zh-Hant, it]
