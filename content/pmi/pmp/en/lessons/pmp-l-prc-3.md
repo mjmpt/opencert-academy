@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A charity rebuilds its donations platform after a fraud incident eroded trust. The fraud fixes are urgent, the checkout is slow, monthly giving pages are missing, and the marketing team wants a storytelling redesign before the autumn appeal. Donations cover salaries, so every week of weak conversion hurts real services. The board asks why the roadmap leads with redesign work. The product lead must identify value components with stakeholders in plain terms, prioritise the backlog by value and evidence, and show the board a sequence where trust repair and income protection come before presentation polish.
+:::
 
-## What you need to know
+## Identifying and prioritizing business value
 
 ### Value components are named with the people who own them
 
@@ -52,9 +52,8 @@ Judge feedback by whether it arrives as measured behaviour with sources, not as 
 
 Judge incrementality by whether the first release already delivers a measurable value component.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the value components and prioritised backlog and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Sequencing increments for early outcomes
 
 Identify the donation platform value components and produce the evidence based priority order for the board.
 
@@ -82,7 +81,7 @@ The board ranking now rests on owned outcomes instead of presentation preference
 | Conversion recovered | Checkout completion | Speed slice |
 | Recurring giving | Monthly donors | Giving pages phase 2 |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Feature lists as value.** Longest list wins while owned outcomes starve.
 - **Priority by seniority.** Loud internal preference overrides measured donor behaviour.
@@ -90,18 +89,92 @@ The board ranking now rests on owned outcomes instead of presentation preference
 - **Big bang value.** Promises deferred to final launch leave trust and income exposed for months.
 - **Frozen priorities.** Rankings defended after evidence changes become sunk cost with a roadmap.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-3-value-delivery",
+  "mode": "flow",
+  "platform": "PMI Value-Based Delivery",
+  "title": "From business need to verified benefits realization",
+  "caption": "Ensuring project outputs translate into measurable strategic value after launch.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "need",
+      "label": "Strategic Need",
+      "sub": "Business case & goals"
+    },
+    {
+      "id": "prio",
+      "label": "Prioritize Backlog",
+      "sub": "Highest value first"
+    },
+    {
+      "id": "inc",
+      "label": "Deliver Increments",
+      "sub": "MVP & feedback"
+    },
+    {
+      "id": "ben",
+      "label": "Verify Benefits",
+      "sub": "Measure outcomes"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Anchor to Strategy",
+      "note": "Link project objectives directly to measurable business outcomes and sustainability goals.",
+      "activeNodes": [
+        "need"
+      ]
+    },
+    {
+      "label": "2. Sequence by Value",
+      "note": "Prioritize work delivering highest business value and fastest risk reduction first.",
+      "activeNodes": [
+        "prio"
+      ]
+    },
+    {
+      "label": "3. Release Early",
+      "note": "Deliver usable increments to validate assumptions with real stakeholders before investing further.",
+      "activeNodes": [
+        "inc"
+      ]
+    },
+    {
+      "label": "4. Track Benefits",
+      "note": "Measure actual adoption, cost savings, or revenue impact against the benefits realization plan.",
+      "activeNodes": [
+        "ben"
+      ]
+    }
+  ]
+}
+```
 
+:::predict Two backlog items offer equal revenue potential, yet Item A enables critical regulatory compliance and validates the riskiest AI integration early. Which should ship first?
+Item A. Value-based prioritization balances **business return, risk reduction, compliance urgency, and learning value** together rather than ranking strictly on short-term feature excitement.
+:::
+
+:::warning Define Minimum Viable Product around learning, not incomplete quality
+An MVP delivers the smallest usable increment that validates a core value hypothesis safely. Never strip essential security, accessibility, or data-privacy controls in the name of shipping faster.
+:::
+
+### Validating value hypotheses continuously
+
+Treat every prioritized release increment as a testable hypothesis tied to a measurable business metric. If early customer feedback or adoption telemetry shows a feature is underperforming, re-prioritize the remaining backlog toward higher-value outcomes rather than blindly finishing every originally imagined feature.
+
+### Approve a value sequence with explicit acceptance evidence
+
+At the next board review, the product lead should recommend the sequence already supported by the value measures: release the fraud fixes first, then deliver the checkout-speed slice, and fund the monthly-giving pages only after the conversion test is reviewed. The autumn storytelling redesign remains in the backlog, but it does not precede the work that protects donor trust and lets the charity receive donations reliably. The board may challenge the assumptions, so the lead presents the value-component owners and the evidence source beside each ranking rather than defending the order as a personal preference.
+
+The finance lead owns the fraud baseline and reviews loss rate and chargebacks after the fix is released. The product lead owns checkout completion and its funnel definition. The fundraising lead owns new monthly donors and confirms that the measure counts new recurring donors rather than relabelled one-time donors. Engineering owns the release evidence and rollback readiness; support owns weekly ticket themes about duplicate receipts and payment errors. The next acceptance review is in three weeks, when the checkout slice must show completion against the unchanged baseline and the fraud fix must show no regression in payment reliability. If conversion does not improve or complaints rise, the team records the result and changes the backlog order at the monthly review. It does not declare value from a completed feature alone.
+
+The board’s funding decision is conditional on the evidence remaining visible: each component has a stakeholder owner, a baseline, a measure, and a review date. The product lead records why the presentation redesign waits, what event would move it earlier, and who can approve that reprioritization. This turns the roadmap into a value hypothesis that can be tested, rather than a fixed feature list that must be completed regardless of results.
+
+:::exam-lens What the July 2026 ECO tests
 - Identify value components jointly, each with a stakeholder owner and proving measure.
 - Prioritise by value against cost, risk, deadline, and dependency, with visible rationale.
 - Structure feedback as measured behaviour and review it on a fixed cadence.
 - Slice work so early increments deliver measurable value and evidence.
-
-## Summary
-
-- Value components are named with the people who own them: keep the named owner, the current evidence, and the next review point together in one record.
-- Prioritisation weighs value against cost, risk, and timing: keep the named owner, the current evidence, and the next review point together in one record.
-- Stakeholder feedback is evidence when it is structured: keep the named owner, the current evidence, and the next review point together in one record.
-- Incremental value beats big bang value claims: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the value components and prioritised backlog in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

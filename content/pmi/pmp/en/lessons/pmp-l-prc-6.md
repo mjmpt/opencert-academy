@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A university builds a research laboratory extension with a fixed grant envelope. The grant covers construction and equipment, excludes operating costs after opening, and expires if unspent within thirty months. The finance lead warns that the estimate carries no visible contingency, equipment prices fluctuate with exchange rates, and three funding streams report spend on three different cycles. The project manager must analyse financial needs across the life cycle, quantify contingency and management reserves transparently, and plan spend tracking and reporting that the grant body, the university, and the project team can all rely on.
+:::
 
-## What you need to know
+## Funding needs, reserves and cost baselines
 
 ### Financial needs analysis covers the whole life cycle
 
@@ -52,9 +52,8 @@ Judge tracking by whether cadence, baseline, reconciliation mapping, and expiry 
 
 Judge reporting by whether each governance level receives a named product on a fixed date reconciled to the ledger.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the financial plan with reserves and tracking design and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Separating contingency from management reserve
 
 Build the laboratory extension financial plan: needs, reserves, tracking cadence, and reporting products.
 
@@ -82,7 +81,7 @@ The plan makes protection visible. Contingency quantified from priced risks can 
 | Management 250k | Unknown unknowns | Finance committee |
 | Operating budget | Post opening costs | University cycle |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Funding construction only.** Excluded operating costs become an opening day crisis.
 - **Hidden contingency.** Smeared allowances cannot be defended, tracked, or released rationally.
@@ -90,18 +89,33 @@ The plan makes protection visible. Contingency quantified from priced risks can 
 - **Tracking designed later.** Unreconciled project and ledger codes waste every month end.
 - **Ignoring grant expiry.** Late orders against expiring tranches strand money while needs remain.
 
-## Exam focus
+:::predict A project manager needs to cover costs for an **unknown-unknown** regulatory surprise that was never identified in the risk register. Which reserve covers it?
+**Management reserve**. Remember: **contingency reserve** sits *inside* the cost baseline for identified risks (`known-unknowns`); **management reserve** sits *outside* the cost baseline (part of the total project budget) and requires sponsor or formal governance approval to use.
+:::
 
+:::warning Separate funding limits from total earned value
+Even if a project stays under its total annual budget, exceeding a quarterly **funding limit** can halt vendor payments. Reconcile time-phased spending plans with finance cash-flow calendars early.
+:::
+
+### Reviewing cost baselines with finance early
+
+Validate accounting treatments (CapEx versus OpEx), currency assumptions, inflation escalators, and vendor payment schedules with finance before locking the cost baseline. Catching tax, licensing, or cloud-consumption variability during planning keeps reserve draws focused on genuine delivery risks rather than basic budgeting oversights.
+
+### Reconcile the 30-month grant to the month-18 operating decision
+
+The finance lead should keep three amounts distinct in the approval pack: the $6.2 million construction and equipment baseline, the $420,000 contingency within that baseline, and the separately held $250,000 management reserve. The contingency is not extra authority on top of the $6.2 million. Its line-level basis should link to the risk register, including ground conditions and equipment exchange movement, with probability, impact, response owner, and remaining exposure. If a risk occurs, record the actual draw and update the estimate and remaining reserve. Do not relabel an unapproved scope increase as contingency. The management reserve remains under finance committee control and is released only through its stated decision process.
+
+A funding map should reconcile the baseline to the three streams without implying they share one set of rules. For each stream, show committed and forecast spend, eligible categories, reporting cycle, expiry condition, and the person who certifies the claim. Weekly commitments let the construction team see purchase orders before invoices arrive. Monthly earned value and ledger reconciliation show whether recorded progress supports the cost forecast. Quarterly grant checks confirm eligible spend and evidence while there is still time to correct a coding or documentation issue. A variance report should distinguish a real cost forecast change from a timing shift between funding periods.
+
+The grant expires if eligible funds remain unspent after month 30, but avoiding expiry is not a reason to place premature or unnecessary orders. The project manager should overlay the procurement lead times, delivery dates, acceptance gates, and invoice cycles on the grant calendar. An equipment order that arrives after the eligible period may be a material risk even if its purchase order is issued earlier. Assign each at-risk package an owner and an action date, then escalate when the forecast shows insufficient time for delivery and acceptance. The board can then choose a compliant resequencing or seek a formal funding decision rather than incur an unsupported commitment.
+
+The separate operating-cost paper is due in month 18, twelve months before the grant period ends. It should identify the post-opening technicians, consumables, service support, and university funding route, with an accountable budget owner and approval date. That paper is not a reserve request and should not be hidden in the construction contingency. The decision gate must occur early enough for the university cycle to approve recurring costs before the facility opens. A useful monthly report therefore shows current construction forecast, contingency used and remaining, management-reserve requests awaiting committee action, grant conditions, expiry-sensitive commitments, and status of the month-18 paper. The finance committee can act on a named issue instead of discovering at opening that equipment is funded but operations are not.
+
+
+
+:::exam-lens What the July 2026 ECO tests
 - Analyse life cycle needs with funding conditions and excluded costs stated.
 - Quantify contingency from risks and hold management reserve separately with named release authority.
 - Plan tracking cadence, baseline, and ledger reconciliation before first spend.
 - Anticipate expiry and future finance challenges in the spend plan overlay.
-
-## Summary
-
-- Financial needs analysis covers the whole life cycle: keep the named owner, the current evidence, and the next review point together in one record.
-- Reserves quantify uncertainty instead of hiding it: keep the named owner, the current evidence, and the next review point together in one record.
-- Spend tracking is planned before money moves: keep the named owner, the current evidence, and the next review point together in one record.
-- Financial reporting serves decisions at each governance level: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the financial plan with reserves and tracking design in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A medical device supplier launches a reporting dashboard fed by laboratory instruments. Hospitals care most about result accuracy flags and audit trails. Regulators care about calibration records and change history. Clinicians care about turnaround time from sample to readable report. The first release passes functional tests yet two hospitals reject it: flags display in the wrong colour convention, and the audit trail cannot reconstruct who amended a result. The quality lead must gather quality requirements per stakeholder, plan processes and tools that catch these failures before hospital acceptance, and execute the plan as a working system rather than a test phase at the end.
+:::
 
-## What you need to know
+## Quality requirements and fit-for-purpose processes
 
 ### Quality requirements come from each stakeholder separately
 
@@ -52,9 +52,8 @@ Judge tool selection by whether each tool names a failure mode and the decision 
 
 Judge execution by whether gate evidence exists per requirement, dated and linked to the release it approved.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the quality plan and gate evidence pack and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Building quality in rather than inspecting late
 
 Plan quality for the dashboard by stakeholder requirements, process selection, tools, and gate evidence.
 
@@ -82,7 +81,7 @@ The gate evidence shows quality executed during build rather than asserted after
 | Audit trail | Reconstruction test | 40 of 40 traced |
 | Calibration | Release gate | Sign off per instrument |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Quality as final testing.** Defects detectable at design become hospital rejections at maximum cost.
 - **Blended quality goals.** One satisfaction wish hides the per stakeholder criteria that actually fail acceptance.
@@ -90,18 +89,33 @@ The gate evidence shows quality executed during build rather than asserted after
 - **Evidence promised later.** Gate claims without dated records linking build versions collapse under first query.
 - **Reviews without closure.** Findings recorded and ignored teach teams that quality gates are theatre.
 
-## Exam focus
+:::predict A team catches dozens of critical defects during final user acceptance testing right before go-live, pushing launch back three weeks. What quality shift prevents repeating this?
+Shift from **late inspection** to **built-in prevention**: clear acceptance criteria, automated unit/integration tests, peer reviews, continuous integration gates, and ongoing quality audits confirming processes are followed.
+:::
 
+:::warning Grade is not quality
+Low **grade** (a basic feature set targeting budget users) is completely acceptable when agreed upfront; low **quality** (bugs, crashes, missed requirements) is never acceptable at any grade level.
+:::
+
+### Embedding quality in iterative releases
+
+In agile and hybrid projects, keep the **Definition of Done** explicit and non-negotiable across every sprint. Automated regression checks, peer reviews, security scans, and accessibility tests catch defects while fixes remain inexpensive, protecting both release cadence and customer trust.
+
+### Turn the two hospital rejection findings into release gates
+
+The quality lead should first convert the rejection statements into requirements that can be tested independently. The hospital flag requirement must name the approved colour convention, define the meaning of each state, and identify any accessibility or printed-report representation that must remain unambiguous. Clinicians and hospital representatives should approve a sample screen and report before implementation proceeds. The audit requirement should define which result amendments are recorded, which user identity is captured, the timestamp and prior value retained, and who can retrieve the history. Regulators’ calibration and change-history obligations remain separate requirements with traceable sources. Do not infer that a visually correct flag proves the underlying result or its auditability.
+
+Build a trace from each requirement to its process, test, owner, and release evidence. A design review checks the colour mapping before the interface is built. A test account then makes a controlled amendment and verifies that the audit record can reconstruct the actor, time, old value, new value, and reason required by the approved specification. Calibration checks should use each instrument’s current record and block the release when a required record is absent or out of date. Turnaround time should be measured from the agreed sample event to a readable report, with the time source and exclusions fixed in advance. If two hospitals use different conventions, the quality lead must resolve the requirement with stakeholders instead of making a local guess.
+
+The existing extract gives a useful gate: 40 of 40 amendments were traced for release 2.1, and the calibration record exists per instrument. Those facts support acceptance only if the test population covers the required amendment paths and the records are linked to that exact release. A passing count without test cases, environment, exclusions, and defect disposition is weak evidence. Similarly, “two colour faults fixed” needs a closed review record and a retest of each affected state. The quality lead should retain the failed and passing results, reviewer, date, build identifier, and any approved deviation so another reviewer can reproduce the decision.
+
+Before reissue, run the agreed acceptance suite with hospital representatives or their authorized delegates. The release gate should fail if any mandatory flag state is mapped incorrectly, any required amendment cannot be reconstructed, or calibration evidence is missing. A turnaround chart may reveal night-shift variation, but it does not waive an individual contractual limit. If the night shift is the cause, assign a staffing or process action and repeat the measure after the change. Hospital acceptance follows a complete evidence pack tied to the build, not a promise to supply records later. After release, trend defects and turnaround results by instrument, site, and shift; use the trend to revise the process only through approved change control.
+
+
+
+:::exam-lens What the July 2026 ECO tests
 - Gather quality requirements per stakeholder with standards and measurable criteria.
 - Plan prevention and detection processes matched to defect cost by stage.
 - Select tools per failure mode, each tied to a decision its output informs.
 - Execute with dated gate evidence linked to the release version approved.
-
-## Summary
-
-- Quality requirements come from each stakeholder separately: keep the named owner, the current evidence, and the next review point together in one record.
-- Quality is planned into processes, not tested in at the end: keep the named owner, the current evidence, and the next review point together in one record.
-- Tools and techniques match the failure mode: keep the named owner, the current evidence, and the next review point together in one record.
-- Executing the plan produces evidence at gates: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the quality plan and gate evidence pack in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

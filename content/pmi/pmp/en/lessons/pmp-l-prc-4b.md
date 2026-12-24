@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Four months into the broadcaster migration, an operational transmission fault pulls the lead studio engineer into incident cover for three weeks. Archive conversion runs slower than planned because the legacy metadata is messier than surveyed. A contracted archivist resigns with four weeks notice. The project manager must optimise what remains: reallocate people without burning out the flexible few, resequence work to match real capacity, and keep the migration milestone credible to the regulator by managing resources actively rather than defending the original plan.
+:::
 
-## What you need to know
+## Optimizing resource availability and loading
 
 ### Optimisation works on real availability, updated weekly
 
@@ -52,9 +52,8 @@ Judge leverage by whether scarce experts are paired, deputised, and interruption
 
 Judge escalation by whether shortfalls reach governance with costed options before milestones fail.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the reoptimisation record and options escalation and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Resolving bottlenecks across shared teams
 
 Reoptimise broadcaster resources for the incident absence and archivist resignation, and escalate the residual shortfall.
 
@@ -82,7 +81,7 @@ The record shows optimisation as evidence based replanning rather than exhortati
 | Pairing | Lead and deputy | Future incident cover |
 | Escalate options | Archivist shortfall | Milestone honesty |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Defending the original plan.** Paper allocations diverging from reality produce crisis moves instead of weekly adjustments.
 - **Raiding the flexible repeatedly.** Permanent overload on the willing ends in resignations and quality faults.
@@ -90,18 +89,29 @@ The record shows optimisation as evidence based replanning rather than exhortati
 - **Silent absorption.** Unsustainable hours hide shortfalls until failure is attributed to execution.
 - **Rebaselining nothing.** Targets detached from surveyed reality make every weekly report a fiction.
 
-## Exam focus
+:::predict A key specialist is overallocated at 140% across two overlapping tasks: one on the critical path and one with 12 days of total float. What optimization technique resolves this without adding headcount?
+**Resource leveling** (or **resource smoothing** within available float). Delay the non-critical task within its 12-day float first so the critical-path task finishes on time while keeping team utilization sustainable.
+:::
 
+:::warning Cross-train early to eliminate single points of failure
+Relying on one specialist for critical deployment or AI validation tasks turns routine sick leave into a project crisis. Build pair work and backup skills deliberately into sprint capacity.
+:::
+
+### Monitoring team workload and burnout signals
+
+Sustained overtime hides capacity gaps temporarily while driving up defect rates and turnover. Watch consecutive sprint carryover, defect leakage, and team pulse indicators alongside resource histograms so overallocation gets resolved through re-sequencing, cross-training, or approved capacity additions before quality collapses.
+
+### Decide the archive shortfall before week eighteen closes
+
+At week 17, the resource manager has three hard facts: the lead engineer is on incident cover through week 19, commissioning is protected for week 20, and the archive survey reduced expected throughput from 800 to 520 items per week. That is a shortfall of 280 items per week, or 35 percent below the previous assumption. The archivist’s four-week notice means waiting until the departure to decide would remove the cheapest response window. The programme manager should keep the week-18 governance decision due date and submit the three costed options already named in the record: premium contract, retiree consultancy, or resequencing with early regulator notice.
+
+The archive manager owns the evidence behind the 520-item rate, including the sample batches and metadata defects. The procurement lead owns the replacement-contract lead time and cost; the operations director owns whether a retiree consultancy is available and what knowledge-transfer limits apply. The programme manager owns the integrated schedule options and makes the recommendation to governance. The regulator liaison prepares the impact notice but sends it only if the approved option changes a committed milestone. This keeps the stakeholder informed without presenting an unapproved date as fact.
+
+Acceptance of the week-18 decision requires a recorded option, cost and quality impact, named resource owner, mitigation start date, and milestone consequence. The week-20 commissioning slot remains protected; studio snagging stays in weeks 20 through 22 only while it remains inside its recorded float. Pairing between the lead engineer and deputy continues during the protected slot, and review requests remain scheduled so incident work does not fragment commissioning. The archive forecast is updated from 520 items per week until new sample evidence supports a change. If no option closes the gap, the sponsor and governance body decide whether to move the milestone or reduce scope; the team does not absorb the gap through indefinite overtime or quietly keep the old 800-item assumption.
+
+:::exam-lens What the July 2026 ECO tests
 - Refresh availability weekly from reality and replan affected weeks from facts.
 - Give critical and regulatory work first claim, and rotate sacrifices fairly.
 - Multiply scarce skill through pairing, deputies, and protected expert time.
 - Escalate residual shortfalls with costed options before milestones absorb them silently.
-
-## Summary
-
-- Optimisation works on real availability, updated weekly: keep the named owner, the current evidence, and the next review point together in one record.
-- Reallocation protects critical work and distributes pain fairly: keep the named owner, the current evidence, and the next review point together in one record.
-- Scarce skills are leveraged through pairing and deputies: keep the named owner, the current evidence, and the next review point together in one record.
-- Shortfalls are escalated with options, not absorbed silently: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the reoptimisation record and options escalation in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

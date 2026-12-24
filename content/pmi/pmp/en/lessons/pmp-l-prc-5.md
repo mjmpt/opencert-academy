@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A regional health board buys a patient transport service covering nine hospitals for five years. Vehicles are easy to specify. Response times, infection control cleaning, and weekend cover depend on supplier behaviour that a contract must shape rather than merely describe. Two bids arrive: a cheap fixed price offer from a new entrant and a higher priced offer from an established operator with audited cleaning records. The procurement lead must plan the procurement strategy, select contract types per element, and develop a delivery solution the board can defend under audit.
+:::
 
-## What you need to know
+## Procurement strategy and contract types
 
 ### Procurement planning starts from need and market reality
 
@@ -52,9 +52,8 @@ Judge selection by whether criteria were published before bids and scoring is pr
 
 Judge the solution by whether mobilisation, management roles, measures, and exit are designed before award.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the procurement strategy and evaluation record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Allocating delivery risk between buyer and seller
 
 Plan the patient transport procurement strategy, contract mix, and supplier evaluation for the health board.
 
@@ -82,7 +81,7 @@ The strategy refuses a single contract shape for unlike risks. Vehicle supply ca
 | Core trips | Fixed per trip plus credits | Response performance |
 | Surge cover | Reimbursable audited costs | Demand volume shared |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Specifying without market reality.** Impossible requirements harvest fantasy bids priced to fail.
 - **One contract type for everything.** Familiar shapes misallocate risk in both directions at once.
@@ -90,18 +89,79 @@ The strategy refuses a single contract shape for unlike risks. Vehicle supply ca
 - **Criteria invented after bids.** Post hoc weighting to favour a bidder destroys audit defensibility.
 - **Award without operating design.** Unmanaged contracts drift until breach is the first conversation.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-prc-5-contract-choice",
+  "type": "branch",
+  "title": "Choose the right procurement contract type",
+  "prompt": "Allocate scope uncertainty and financial risk appropriately between buyer and seller.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "p1",
+  "nodes": {
+    "p1": {
+      "prompt": "Requirements are completely defined and stable, and your organization wants maximum cost predictability. Which contract type fits?",
+      "choices": [
+        {
+          "label": "Firm Fixed Price (FFP)",
+          "next": "p2",
+          "verdict": "best",
+          "outcome": "Buyer cost risk minimized",
+          "explain": "FFP shifts most cost-overrun risk to the seller when scope is clearly specified."
+        },
+        {
+          "label": "Cost Plus Fixed Fee (CPFF)",
+          "verdict": "avoid",
+          "outcome": "Exposes buyer to open-ended cost",
+          "explain": "Cost-reimbursable contracts leave the buyer carrying cost-overrun risk when scope is already clear."
+        }
+      ]
+    },
+    "p2": {
+      "prompt": "An R&D team needs two specialist AI engineers quickly for exploratory work whose exact scope will evolve weekly. Which contract type fits best?",
+      "choices": [
+        {
+          "label": "Time and Materials (T&M) with a not-to-exceed cap",
+          "verdict": "best",
+          "outcome": "Flexible with budget guardrails",
+          "explain": "T&M supports evolving scope while a cap protects the buyer from runaway spend."
+        },
+        {
+          "label": "Firm Fixed Price with no discovery phase",
+          "verdict": "avoid",
+          "outcome": "Triggers constant change orders",
+          "explain": "Fixed-price contracts on undefined exploratory work cause disputes and heavy padding."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Before sending out a Request for Proposal (RFP), a team realizes half the team wants to build the analytics module internally while the other half wants to buy a SaaS tool. What analysis belongs first?
+A structured **make-or-buy analysis** comparing total lifecycle cost, strategic differentiation, security/data-residency compliance, sustainability footprint, vendor lock-in, and internal maintenance capacity.
+:::
+
+:::warning Match contract incentives to desired outcomes
+A poorly written fixed-price contract invites defensive change orders whenever requirements evolve, while an uncapped time-and-materials contract shifts all inefficiency risk onto the buyer. Align payment milestones with verified deliverable acceptance.
+:::
+
+### Evaluating supplier sustainability and AI risk
+
+Modern procurement evaluations weigh more than lowest bid price. Score candidate vendors on technical capability, delivery references, security certifications, data-protection terms, AI transparency practices, and environmental sustainability commitments so contract awards protect long-term organizational reputation alongside unit cost.
+
+### Award evidence and service controls for the nine-hospital contract
+
+The procurement lead should turn the strategy into a decision record that connects each scored promise to an operating check. Before release, the board confirms that the trip definition specifies the dispatch timestamp, the response clock, the approved pause conditions, and the source system used to measure a breach. A phrase such as “prompt response” cannot support a credit decision. The same applies to cleaning: define the required process, the evidence to retain, who samples the work, and how a failed audit is repeated. These details let both bidders price the same requirement and let the contract manager apply the clause consistently after award.
+
+The bid comparison should preserve the published weights, each evaluator’s score, the evidence behind the score, and the resolution of material differences. The established operator’s higher price is defensible only if the evaluation record shows how its verified cleaning history and weekend staffing plan offset the price difference against the board’s stated priorities. A reference call should test comparable service volume, weekend coverage, incident handling, and the reliability of records. It should not become an informal extra criterion introduced after bids close. If evidence is missing, record that gap and score it under the published method rather than filling it with assumptions.
+
+For transition, the contract manager should set a readiness gate before the first live trip: named dispatch contacts at all nine hospitals, approved rosters, vehicle and cleaning records, an escalation path, and a dry run of the reporting feed. The weekly review for the first quarter can then compare actual response and cleaning results with the defined measures. A repeated breach follows the contract’s agreed improvement and credit steps. Step-in rights are reserved for the documented threshold and authority, not used as a substitute for routine management. At the end of each review, the board receives the decision, owner, due date, and evidence needed to close it. This makes the delivery solution testable from mobilisation through exit.
+
+
+
+:::exam-lens What the July 2026 ECO tests
 - Plan procurement from need and market capacity, element by element.
 - Choose contract types by deliberate risk allocation, stated per element.
 - Publish evaluation criteria before tender and preserve scoring for audit.
 - Design mobilisation, contract management, measures, and exit before award.
-
-## Summary
-
-- Procurement planning starts from need and market reality: keep the named owner, the current evidence, and the next review point together in one record.
-- Contract type allocates risk deliberately: keep the named owner, the current evidence, and the next review point together in one record.
-- Supplier selection weighs value, not price alone: keep the named owner, the current evidence, and the next review point together in one record.
-- The delivery solution joins procurement to operations: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the procurement strategy and evaluation record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

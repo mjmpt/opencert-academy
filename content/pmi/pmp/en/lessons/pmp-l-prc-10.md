@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A city archives service digitises forty years of council records across two phases. Phase one ends with scanning complete and the public portal live. Phase two, metadata enrichment, depends on phase one outputs but has separate funding. The sponsor asks whether phase one is closed. The supplier claims completion. The archive operations team has not yet hired the two staff to run the portal. The catalogue metadata handover format was never agreed. The project manager must determine closure criteria, obtain stakeholder approval of completion, validate readiness for transition to operations and phase two, and conclude procurement, financial, and learning activities properly.
+:::
 
-## What you need to know
+## Formal acceptance, transition and closure
 
 ### Closure criteria are agreed before completion is claimed
 
@@ -52,9 +52,8 @@ Judge readiness by whether receivers performed the work in rehearsal, not by whe
 
 Judge closure by whether contracts, accounts, resources, records, and lessons all show concluded status with owners.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the phase closure checklist and approval record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Completing contracts, archives and lessons learned
 
 Close digitisation phase one against written criteria, with transition validation for operations and phase two.
 
@@ -82,7 +81,7 @@ The checklist shows closure as verification rather than ceremony. Conditions are
 | Transition | Rehearsal with receivers | 2 conditions dated |
 | Closeout | Supplier and accounts settled | Concluded, lessons filed |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Completion by announcement.** Supplier claims and sponsor optimism substitute for criteria verification.
 - **Approval without evidence.** Signatures detached from criteria protect nobody in later disputes.
@@ -90,18 +89,90 @@ The checklist shows closure as verification rather than ceremony. Conditions are
 - **Loose ends at dispersal.** Open contracts and accounts invoice themselves long after the team leaves.
 - **Lessons skipped.** Retrospective value decays within weeks while the next phase repeats the errors.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Structured project closure and transition sequence",
+  "caption": "Ensuring formal acceptance, clean contract closeout, operations handover, and lessons archived.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Formal Acceptance",
+      "sub": "Verify criteria met"
+    },
+    {
+      "id": "ops",
+      "label": "Handover",
+      "sub": "Transition to ops"
+    },
+    {
+      "id": "proc",
+      "label": "Close Contracts",
+      "sub": "Final payments & release"
+    },
+    {
+      "id": "ll",
+      "label": "Archive & Lessons",
+      "sub": "Update org assets"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Confirm Acceptance",
+      "note": "Obtain signed deliverable acceptance from the sponsor or customer against agreed criteria.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Transition Ownership",
+      "note": "Hand documentation, runbooks, and support responsibilities cleanly to operations.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Close Procurement & Team",
+      "note": "Settle vendor invoices, archive records, and release team members formally.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Capture Lessons",
+      "note": "Record successes, pitfalls, and AI/process metrics in the lessons learned repository.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
+:::predict A project finishes its final technical milestone and the team celebrates, yet two vendor contracts remain open and the operations team has never received runbooks. Is the project closed?
+No. Formal closure requires **signed customer acceptance**, completed **operations handover**, **closed procurements** and final payments, **released team resources**, archived project records, and documented **lessons learned**.
+:::
+
+:::warning Run closure even on canceled projects
+If a sponsor terminates a project early because external market conditions shifted, still execute formal closure to archive work products, settle supplier obligations cleanly, capture why the stop decision happened, and release staff properly.
+:::
+
+### Auditing closure readiness systematically
+
+Use a short closure checklist covering deliverable acceptance, open defect disposition, operations training, vendor invoice settlement, contract closure, archive indexing, access revocation, team recognition, and lessons-learned capture. Walking every item explicitly prevents lingering open charges or unowned support work from resurfacing months after launch.
+
+### Close phase one with dated transition conditions
+
+The project manager owns the phase closure checklist and evidence pack. The sponsor owns the business acceptance decision, archive operations owns operational readiness, and the phase two lead owns acceptance of the metadata handoff. The supplier’s claim that scanning is complete is not enough: the sponsor verifies accepted scan volumes against contract evidence, users confirm the portal outcome, and operations rehearses the support playbook. The metadata format must be agreed and a sample batch consumed by phase two before the handoff is called ready. Any exception is written as a condition with an owner and date, not hidden inside a general approval.
+
+The approval packet records that the sponsor signed, users accepted, and operations signed with the staffing condition. The two operator posts remain due by month two, and the metadata format remains due by day 30. Operations reports staffing and rehearsal evidence; the phase two lead records whether the sample imports in the agreed format; procurement and finance record accepted batches, final invoice reconciliation, and supplier settlement. The project manager closes phase one only when the written criteria are met or the authorized approver has accepted each dated condition. The transition owner confirms the support route, access, records location, and escalation contact. A final audit checks that project records are indexed, accounts reconciled, resources released, and retrospective actions assigned before the team disperses. If a condition misses its date, the sponsor reviews the impact and ownership rather than letting an incomplete transition silently become business as usual.
+
+:::exam-lens What the July 2026 ECO tests
 - Define closure criteria per deliverable before completion is claimed.
 - Record acceptance approval from each right holder against criteria evidence.
 - Validate transition by rehearsal with receivers, with gaps as dated conditions.
 - Conclude procurement, finance, resources, records, and lessons on one checklist.
-
-## Summary
-
-- Closure criteria are agreed before completion is claimed: keep the named owner, the current evidence, and the next review point together in one record.
-- Stakeholder approval is recorded against the criteria: keep the named owner, the current evidence, and the next review point together in one record.
-- Transition readiness is validated, not assumed: keep the named owner, the current evidence, and the next review point together in one record.
-- Closure concludes procurement, finance, resources, and learning: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the phase closure checklist and approval record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
