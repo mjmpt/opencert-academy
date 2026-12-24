@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-5b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: de
-title: "Risiko planen und verwalten: überwachen, steuern und kommunizieren"
-summary: "Überwachen und steuern Sie Risiken, führen Sie Reaktionen aus und kommunizieren Sie den Status der Risikowirkung an Stakeholder."
+title: "Risiken planen und steuern: Überwachen, Steuern und Kommunizieren"
+summary: "Überwachen und steuern Sie Risiken, setzen Sie Maßnahmen um und kommunizieren Sie Risikoauswirkungen an Stakeholder."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Sechs Monate nach dem Neuaufbau des Registers wirken die Minderungsmaßnahmen im Hochwasserschutzprogramm teilweise. Die Qualifizierung der zweiten Stahlquelle liegt zwei Monate zurück, sodass die Stahlexposition bestehen bleibt. Die neuen Sturmflutwerte wurden mit moderaten Mehrkosten in den Entwurf aufgenommen. Ein neues Risiko taucht auf: Die Fertigungswerft meldet regionale Fachkräftemängel. Der Gemeinderat fragt, ob die Fertigstellung vor dem Winter realistisch bleibt. Die Programmleitung muss Risiken mit aktuellen Daten überwachen und steuern, Maßnahmen umsetzen und anpassen sowie den Risikostatus so kommunizieren, dass Gemeinderat und Vorstand entscheiden können.
+:::
 
-Sechs Monate nach dem Neuaufbau des Registers arbeiten die Minderungen des Hochwasserprogramms teilweise. Die Qualifizierung der Doppelbeschaffung liegt zwei Monate zurück, sodass die Stahlexposition bleibt. Überarbeitete Flutstände sind mit einem bescheidenen Kostenanstieg in den Entwurf aufgenommen. Ein neues Risiko taucht auf: Der Fertigungshof meldet Arbeitskräftemangel in der ganzen Region. Der Gemeinderat fragt, ob der Abschluss der Mauer vor dem Winter glaubwürdig bleibt. Die Programmleitung muss Risiken mit aktuellen Daten überwachen und steuern, Reaktionen ausführen und anpassen und den Status der Risikowirkung in Begriffen kommunizieren, auf die Rat und Vorstand entscheiden können.
-
-## Was Sie wissen müssen
+## Risiken überwachen und Maßnahmen umsetzen
 
 ### Überwachung ersetzt Registeralter durch aktuelle Exposition
 
-**Überwachung ersetzt Registeralter durch aktuelle Exposition**: Risiken zu überwachen und zu steuern läuft auf frischen Eingaben: Reaktionsfortschritt, Auslöser Nähe, neue Information und bei jeder Prüfung neu berechnete Restexposition. Doppelbeschaffung im Rückstand bedeutet, die Exposition durch Stahlversagen bleibt nahe dem ursprünglichen monetären Erwartungswert trotz ausgegebenen Geldes, eine Tatsache, die die Projektleitung klar berichtet. Die Exposition des Flutrisikos fällt nach der Entwurfsaufnahme und gibt Aufmerksamkeit und etwas Begründungslogik für Reserven frei. Arbeitskräftemangel tritt als neues Risiko mit Ursachenformulierung aus Hof Informationen ein. Überwachungsausgabe ist ein Delta Bericht: aufgegebene Expositionen, gewachsene Expositionen, rutschende Reaktionen und sich nähernde Auslöser. Ohne Neuberechnung feiern Programme Minderungstätigkeit, während Exposition unverändert steht, das gefährlichste Berichts Muster im Risikomanagement.
+**Überwachung ersetzt Registeralter durch aktuelle Exposition**: Risiken überwachen und steuern arbeitet mit frischen Eingaben: Fortschritt der Maßnahmen, Nähe zu Auslösern, neuen Informationen und bei jeder Prüfung neu berechneter Restexposition. Weil die Zweitquelle im Verzug ist, bleibt das Stahlausfallrisiko trotz ausgegebener Mittel nahe am ursprünglichen EMV. Die Programmleitung berichtet diese Tatsache offen. Die Sturmflutexposition sinkt nach der Aufnahme in den Entwurf und gibt Aufmerksamkeit sowie einen Teil der Reservebegründung frei. Der Arbeitskräftemangel tritt als neues Risiko mit klarer Ursachenformulierung aus Werftinformationen hinzu. Das Ergebnis der Überwachung ist ein Deltabericht: geschlossene Expositionen, gewachsene Expositionen, verzögerte Maßnahmen und nahende Auslöser. Ohne Neuberechnung feiern Programme Aktivität, während das Risiko unverändert hoch bleibt.
 
-Beurteilen Sie die Überwachung danach, ob die Restexposition in jedem Zyklus aus dem Reaktionsfortschritt neu berechnet wird.
+Beurteilen Sie die Überwachung danach, ob die Restexposition in jedem Zyklus aus dem tatsächlichen Maßnahmenfortschritt neu berechnet wird.
 
-### Reaktionen auszuführen umfasst Reserve und Ausweichaktivierung
+### Die Umsetzung umfasst Notfall- und Rückfallaktivierung
 
-**Reaktionen auszuführen umfasst Reserve und Ausweichaktivierung**: Den Risikomanagementplan auszuführen bedeutet, Reaktionen durchzuführen: die zweite Stahlquelle qualifizieren, frühe Fertigungsslots halten und den Gemeinderat zu Schließungsfenstern einbeziehen. Wenn Auslöser feuern, aktivieren sich Ausweichlösungen durch Vorabvereinbarung statt durch Noterfindung. Der Auslöser für Arbeitskräftemangel, Hofauslastung über der Schwelle für zwei aufeinanderfolgende Monate, aktiviert den Ausweichplan, die Fertigung zu Premiumkosten auf zwei Höfe aufzuteilen, genehmigt im ursprünglichen Reaktionsplan innerhalb festgelegter Grenzen. Reaktionsausführung verfolgt Ausgaben gegen das Reaktionsbudget, sodass Minderungsausgaben verhältnismäßig zur gesenkten Exposition bleiben. Reaktionen, die mehr kosten als die Exposition, die sie aufgeben, werden bei der Prüfung angefochten, wie fleißig sich die Tätigkeit auch anfühlt.
+**Die Umsetzung umfasst Notfall- und Rückfallaktivierung**: Den Risikomanagementplan umzusetzen bedeutet, Maßnahmen konsequent durchzuführen: die zweite Stahlquelle qualifizieren, frühe Fertigungsslots halten und Sperrfenster mit dem Gemeinderat vereinbaren. Wenn Auslöser greifen, aktivieren sich Rückfallpläne nach vorheriger Vereinbarung statt durch Improvisation im Ernstfall. Überschreitet die Werftauslastung zwei Monate in Folge den Schwellenwert, startet der vorab genehmigte Rückfallplan: Aufteilung der Fertigung auf zwei Werften zu höheren Kosten innerhalb definierter Grenzen. Die Umsetzung verfolgt zudem die Kosten gegen das Reaktionsbudget, damit Minderungsausgaben im Verhältnis zur gesenkten Exposition bleiben. Maßnahmen, die mehr kosten als das Risiko, das sie abbauen, werden hinterfragt.
 
-Beurteilen Sie die Ausführung danach, ob Auslöser, Ausweichlösungen und Reaktionsausgaben gegen Exposition pro Risiko verfolgt werden.
+Beurteilen Sie die Umsetzung danach, ob Auslöser, Rückfallpläne und Reaktionskosten gegen die Exposition je Risiko verfolgt werden.
 
-### Risikostatus wird als Wirkung auf Ziele kommuniziert
+### Der Risikostatus wird als Auswirkung auf Ziele kommuniziert
 
-**Risikostatus wird als Wirkung auf Ziele kommuniziert**: Den Status der Risikowirkung zu kommunizieren übersetzt Registerbewegung in Zielsprache: Glaubwürdigkeit des Winterabschlusses, Budgetprognose, Compliance mit Sicherheitspflichten. Der Gemeinderat erhält drei Zahlen, die zählen: Stahlexposition nach Minderungsfortschritt, Flutentwurf innerhalb der Eventualreserve beigelegt und Kosten der Arbeitskraft Ausweichlösung, falls ausgelöst. Vorstandsberichterstattung spiegelt die Hindernisdisziplin der Reihung nach Zielwirkung. Kommunikation deckt auch Gelegenheiten ab: frühe Sperrung des Stahlpreises genutzt, Ersparnis gegen Indexbewegung, als realisierter Nutzen mit Belegen berichtet. Ehrliche Wirkungskommunikation lässt die Governance Daten, Budgets oder Akzeptanzniveaus anpassen, während Anpassung möglich bleibt, statt die Risikowirklichkeit an der Winterfrist zu entdecken.
+**Der Risikostatus wird als Auswirkung auf Ziele kommuniziert**: Den Status der Risikoauswirkungen zu kommunizieren übersetzt Registerbewegungen in Zielsprache: Glaubwürdigkeit der Winterfertigstellung, Budgetprognose und Sicherheitspflichten. Der Gemeinderat erhält drei entscheidende Zahlen: Stahlexposition nach aktuellem Minderungsstand, Sturmflutentwurf innerhalb der Reserve geklärt und Kosten des Arbeitskräfte-Rückfallplans bei Aktivierung. Auch Chancen gehören dazu: Die frühe Preisbindung für Stahl wurde genutzt und spart gegenüber dem Marktindex, belegt als realisierter Nutzen. Ehrliche Wirkungskommunikation erlaubt es der Governance, Termine, Budgets oder Akzeptanzgrenzen anzupassen, solange noch Spielraum besteht, statt die Realität erst zur Winterfrist zu entdecken.
 
-Beurteilen Sie die Kommunikation danach, ob Stakeholder Zielwirkung und Entscheidungen erhalten und nicht Registerzählungen.
+Beurteilen Sie die Kommunikation danach, ob Stakeholder Zielauswirkungen und nötige Entscheidungen statt bloßer Risikozahlen erhalten.
 
-### Sekundäre Risiken und Restexposition bleiben sichtbar
+### Sekundärrisiken und Restexposition bleiben sichtbar
 
-**Sekundäre Risiken und Restexposition bleiben sichtbar**: Reaktionen erzeugen ihre eigenen Risiken. Doppelbeschaffung führt Qualitätsabweichung zwischen Lieferanten ein und braucht Inspektionskapazität, die der ursprüngliche Plan nicht budgetierte. Frühe Fertigungsslots verbrauchen Geldfluss früher, als das Finanzierungsprofil annahm. Überwachung achtet auf reaktionsgeborene Risiken und fügt sie mit verantwortlichen Personen zum Register hinzu. Restexposition nach allen Reaktionen wird als akzeptierte Risikoposition berichtet, die der Vorstand durch Eventualreserve finanziert. Nachhaltigkeitsrisiken folgen demselben Muster: Stahl aus einer zweiten Quelle kann höhere verkörperte Kohlenstoffwerte tragen, eine Abwägung, die das Programm explizit festhält, statt sie in seinem Nachhaltigkeitsbericht zu entdecken. Sichtbare Reste verwandeln Risikoakzeptanz in eine governierte Entscheidung.
+**Sekundärrisiken und Restexposition bleiben sichtbar**: Maßnahmen erzeugen eigene Risiken. Die Zweitquelle bringt Qualitätsunterschiede zwischen Lieferanten mit sich und erfordert Prüfkapazität, die der ursprüngliche Plan nicht budgetierte. Frühe Fertigungsslots binden früher Liquidität als im Finanzprofil vorgesehen. Die Überwachung erkennt solche reaktionsbedingten Risiken und trägt sie mit Verantwortlichen ins Register ein. Die Restexposition nach allen Maßnahmen wird als akzeptierte Risikoposition berichtet, die der Vorstand über die Reserve absichert. Nachhaltigkeitsrisiken folgen demselben Muster: Stahl aus einer Zweitquelle kann höhere gebundene CO2-Emissionen tragen, ein Zielkonflikt, den das Programm offen dokumentiert. Sichtbare Restrisiken machen Risikoakzeptanz zu einer gesteuerten Entscheidung.
 
-Beurteilen Sie die Sichtbarkeit danach, ob reaktionsgeborene Risiken und Restexposition im selben Bericht wie Minderungen erscheinen.
+Beurteilen Sie die Sichtbarkeit danach, ob Sekundärrisiken und Restexposition im selben Bericht wie die Minderungsmaßnahmen erscheinen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Risikostatusbericht mit Restexposition erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Restrisiken und Reserven verfolgen
 
-Überwachen Sie die Risiken des Hochwasserprogramms durch den Minderungsfortschritt hindurch und kommunizieren Sie überarbeitete Exposition an Rat und Vorstand.
+Überwachen Sie die Risiken des Hochwasserschutzprogramms über den Maßnahmenfortschritt und berichten Sie die geänderte Exposition an Gemeinderat und Vorstand.
 
-1. Berechnen Sie die Restexposition pro Risiko aus tatsächlichem Minderungsfortschritt und Auslöser Nähe neu.
-2. Verfolgen Sie Reaktionsausführung, Ausgaben gegen aufgegebene Exposition und Bereitschaft zur Ausweichaktivierung.
-3. Berichten Sie Zielwirkung: Winterabschluss, Budgetprognose, Sicherheitspflichten, mit benötigten Entscheidungen.
-4. Fügen Sie reaktionsgeborene Risiken wie Lieferantenqualitätsabweichung und Geldflusszeitierung zum Register hinzu.
-5. Legen Sie akzeptierte Restexposition und Reservebasis für Vorstandsfinanzierungsentscheidungen fest.
-6. Halten Sie realisierte Gelegenheiten mit Belegen neben Bedrohungen im selben Statusprodukt fest.
+1. Berechnen Sie die Restexposition je Risiko aus tatsächlichem Fortschritt und Auslösernähe neu.
+2. Verfolgen Sie Maßnahmenumsetzung, Ausgaben gegen abgebaute Exposition und Bereitschaft der Rückfallpläne.
+3. Berichten Sie Zielauswirkungen: Winterfertigstellung, Budgetprognose, Sicherheitspflichten und nötige Entscheidungen.
+4. Ergänzen Sie Sekundärrisiken wie Qualitätsunterschiede beim Lieferanten und Liquiditätszeitpunkt im Register.
+5. Benennen Sie die akzeptierte Restexposition und die Reservebasis für Vorstandsentscheidungen.
+6. Dokumentieren Sie realisierte Chancen mit Nachweisen im selben Statusbericht neben Bedrohungen.
 
 ```text
 risk status report (extract, month 15)
@@ -58,34 +73,87 @@ secondary: supplier quality variance, inspection resource added
 board decision: approve fallback envelope, winter date credibility restated
 ```
 
-Der Bericht verweigert tätigkeitsbasierten Trost. Ohne Qualifizierungsfortschritt ausgegebenes Minderungsgeld lässt die Exposition unverändert, und der Status sagt das. Die Aufhebung der Flutexposition gibt die Reservenbegründung frei, die der Vorstand wissend umverteilen kann. Der sich der Aktivierung nähernde Auslöser für Arbeitskräfte wird mit seinen Ausweichkosten berichtet, bevor der Auslöser feuert, sodass der Rat die Frage zur Glaubwürdigkeit des Winters hört, solange Optionen bleiben. Sekundärrisiko aus Doppelbeschaffung tritt sofort in das Register ein und hält Reaktionsnebenwirkungen verwaltet.
+Der Bericht lehnt aktivitätsbasierte Beruhigung ab. Ausgegebenes Budget ohne Qualifizierungsfortschritt lässt die Exposition unverändert, und genau das steht im Status. Der Abbau des Sturmflutrisikos gibt Reservebegründung frei, die der Vorstand bewusst neu einsetzen kann. Der nahende Arbeitskräfteauslöser wird samt Rückfallkosten gemeldet, bevor er greift, sodass der Gemeinderat die Winterfrage klären kann, solange Optionen bestehen. Das Sekundärrisiko aus der Zweitquelle wandert sofort ins Register.
 
-| Risiko | Restposition | Benötigte Entscheidung |
+| Risiko | Restposition | Nötige Entscheidung |
 |---|---|---|
-| Stahlversagen | Monetärer Erwartungswert etwa 60000 bleibt | Ausweichslots halten |
-| Flutüberarbeitung | Innerhalb der Eventualreserve aufgegeben | Umverteilungsbegründung vermerkt |
-| Arbeitskräftemangel | Auslöser nahe, Ausweichlösung 55000 | Hülle genehmigen |
+| Stahlausfall | EMV rund 60000 verbleibt | Rückfallslots halten |
+| Sturmflutanpassung | Innerhalb Reserve abgebaut | Umwidmungsbegründung vermerkt |
+| Arbeitskräftemangel | Auslöser nahe, Rückfall 55000 | Kostenrahmen genehmigen |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Tätigkeit als Fortschritt.** Gemeldeter Minderungsaufwand, während Exposition stillsteht, erzeugt falsche Versicherung.
-- **Auslöser ohne Ausweichlösungen.** Vorwarnsignale ohne vorab vereinbarte Aktivierung verschwenden die Warnung.
-- **Registerzählungen als Kommunikation.** Stakeholder brauchen Zielwirkung und nicht Eintragssummen.
-- **Unsichtbare sekundäre Risiken.** Reaktionen, die neue Expositionen erzeugen, verdichten sich unüberwacht still.
-- **Verborgene Reste.** Vorstände können akzeptiertes Risiko, das sie nicht sehen können, nicht finanzieren.
+- **Aktivität als Fortschritt.** Berichteter Minderungsaufwand bei unveränderter Exposition erzeugt falsche Sicherheit.
+- **Auslöser ohne Rückfallplan.** Frühwarnsignale ohne vorab vereinbarte Aktivierung verschenken die Warnung.
+- **Registerzähler als Kommunikation.** Stakeholder brauchen Zielauswirkungen, keine Summen von Einträgen.
+- **Unsichtbare Sekundärrisiken.** Maßnahmen, die unbemerkt neue Risiken erzeugen, summieren sich still.
+- **Verborgene Restrisiken.** Vorstände können kein akzeptiertes Risiko finanzieren, das sie nicht sehen.
 
-## Prüfungsschwerpunkt
+```oca-lab
+{
+  "id": "pmp-l-bus-5b-risk-response",
+  "type": "branch",
+  "title": "Die passende Risikoreaktionsstrategie wählen",
+  "prompt": "Wählen Sie die Strategie, die zur jeweiligen Bedrohung oder Chance passt.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "r1",
+  "nodes": {
+    "r1": {
+      "prompt": "Ein kritischer Cloud-Drittanbieter birgt ein hohes Risiko, eine regulatorische Zertifizierung zu verfehlen. Sie wechseln vor Vertragsvergabe zu einem bereits zertifizierten Anbieter. Welche Strategie ist das?",
+      "choices": [
+        {
+          "label": "Vermeiden (Avoid)",
+          "next": "r2",
+          "verdict": "best",
+          "outcome": "Bedrohung beseitigt",
+          "explain": "Den Plan so zu ändern, dass die Bedrohung vollständig entfällt, ist Risikovermeidung."
+        },
+        {
+          "label": "Akzeptieren (Accept)",
+          "verdict": "avoid",
+          "outcome": "Passt nicht zur aktiven Beseitigung",
+          "explain": "Akzeptanz ergreift keine proaktive Maßnahme zur Beseitigung der Bedrohung."
+        }
+      ]
+    },
+    "r2": {
+      "prompt": "Sie erkennen eine Chance, 20 % Energiekosten durch eine nachhaltigere Hosting-Region zu sparen, sofern sich Ihr Team rasch zertifiziert. Welche Strategie sichert den Vorteil?",
+      "choices": [
+        {
+          "label": "Ausnutzen (Exploit) bzw. Verstärken (Enhance)",
+          "verdict": "best",
+          "outcome": "Nutzt die Chance aktiv",
+          "explain": "Ausnutzen ergreift entschlossene Maßnahmen, damit die positive Chance sicher eintritt."
+        },
+        {
+          "label": "Mindern (Mitigate)",
+          "verdict": "avoid",
+          "outcome": "Gilt für Bedrohungen, nicht für Chancen",
+          "explain": "Mindern senkt Wahrscheinlichkeit oder Auswirkung negativer Bedrohungen."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Berechnen Sie die Restexposition in jedem Zyklus aus dem Minderungsfortschritt neu.
-- Führen Sie Reaktionen mit Auslösern, Ausweichlösungen und verhältnismäßigen Ausgaben zur Exposition aus.
-- Kommunizieren Sie Risiko als Wirkung auf Ziele mit angehängten Entscheidungen.
-- Verfolgen Sie sekundäre Risiken und Restexposition im selben Statusprodukt.
+:::predict Nach der Minderung eines Lieferantenausfallrisikos durch eine zweite Bezugsquelle entdeckt das Team, dass die Doppelintegration neue Schemafehler auslöst. Um welche Art Risiko handelt es sich?
+Ein **Sekundärrisiko**: ein neues Risiko, das direkt durch die Umsetzung einer Risikoreaktion entsteht. Erfassen Sie Sekundärrisiken sowie jedes verbleibende **Restrisiko** sofort im Risikoregister, weisen Sie Verantwortliche zu und aktualisieren Sie bei Bedarf die Risikovorsorge.
+:::
 
-## Zusammenfassung
+:::warning Auslöser proaktiv prüfen, bevor Reserven aufgebraucht sind
+Ein Reaktionsplan wirkt nur, wenn jemand die Auslösebedingung beobachtet. Prüfen Sie vorrangige Auslöser und den Reserveverbrauch in jeder Statussitzung und schließen Sie überholte Risiken sauber, sobald ihr Zeitfenster abgelaufen ist.
+:::
 
-- Überwachung ersetzt Registeralter durch aktuelle Exposition: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Reaktionen auszuführen umfasst Reserve und Ausweichaktivierung: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Risikostatus wird als Wirkung auf Ziele kommuniziert: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Sekundäre Risiken und Restexposition bleiben sichtbar: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Risikostatusbericht mit Restexposition in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Rest- und Sekundärrisiken überprüfen
+
+Jede Risikoreaktion verändert die Projektlandschaft. Prüfen Sie nach jeder Minderung oder Notfallmaßnahme, wie viel **Restrisiko** bleibt und ob ein **Sekundärrisiko** entstanden ist (etwa höhere Latenz oder zusätzliche Anforderungen an die Datenresidenz beim Wechsel der Cloud-Region). Verfolgen Sie Entnahmen aus der Reserve im Verhältnis zur verbleibenden Projektlaufzeit, damit Sponsoren spät in der Umsetzung keine leere Reserve vorfinden.
+
+Trennen Sie bei der nächsten Gemeinderatsprüfung Nachweise von Prognosen. Die Stahlmaßnahme hat den EMV von rund $60,000 noch nicht abgebaut, weil die Zweitquelle zwei Monate zurückliegt; ausgegebenes Geld für die Qualifizierung ist kein Beweis für gesunkene Exposition. Die Sturmflutanpassung kostet $38,000, bleibt aber innerhalb der genehmigten Reserve; führen Sie Kosten und abgebaute Exposition als getrennte Fakten. Der Arbeitskräfteauslöser steht einen Monat vor der Aktivierung. Vergleichen Sie den Rückfallplan über $55,000 mit geteilter Fertigung schon jetzt mit dem Ziel der Winterfertigstellung, benennen Sie die Genehmigungsinstanz und halten Sie das nächste Prüfdatum fest. Wird die Schwelle überschritten, aktivieren Sie den vorab vereinbarten Rückfallplan innerhalb seiner Befugnis, ohne auf die nächste Routinesitzung zu warten.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Restexposition in jedem Zyklus aus dem tatsächlichen Minderungsfortschritt neu berechnen.
+- Maßnahmen mit Auslösern, Rückfallplänen und verhältnismäßigen Ausgaben umsetzen.
+- Risiken als Auswirkung auf Ziele mit angebundenen Entscheidungen kommunizieren.
+- Sekundärrisiken und Restexposition im selben Statusbericht verfolgen.
+:::

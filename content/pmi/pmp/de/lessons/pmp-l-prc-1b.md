@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: de
 title: "Einen integrierten Plan entwickeln: Aufbau und Abhängigkeiten"
-summary: "Schaffen Sie den integrierten Plan, schätzen Sie Aufwand und Ressourcen und prüfen Sie zusammengefasste Pläne auf Lücken und Wert."
+summary: "Erstellen Sie den integrierten Plan, schätzen Sie Aufwand und Ressourcen und prüfen Sie konsolidierte Pläne auf Lücken und Wert."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Der Sponsor des Museumsprogramms genehmigt den hybriden Ansatz. Sechs Wochen später liegen die Teilprojektpläne nebeneinander vor und widersprechen sich. Das Bauteam plant die Galerieübergabe in Monat vierzehn. Das Ausstellungsteam braucht montierte Halterungen in Monat dreizehn. Die Förderstelle erwartet in Monat zwölf einen Nachhaltigkeitsbericht, der Energiedaten aus einem Gebäudemodell benötigt, das niemand beauftragt hat. Die Programmleitung muss nun aus den Einzelteilen einen einzigen integrierten Plan erstellen, den konsolidierten Aufwand und Ressourcenbedarf schätzen und Abhängigkeitslücken offenlegen, solange sie noch günstig zu schließen sind.
+:::
 
-Der Sponsor des Museumsprogramms genehmigt den hybriden Ansatz. Sechs Wochen später existieren die Teilprojektpläne nebeneinander und widersprechen einander. Das Bauteam plant die Galerieübergabe in Monat vierzehn. Das Exponatteam braucht Montagestellen in Monat dreizehn installiert. Die Förderstelle erwartet in Monat zwölf einen Nachhaltigkeitsbericht, der Energiedaten aus einem Gebäudemodell braucht, das niemand beauftragt hat. Die Programmleitung muss nun aus den Teilen einen integrierten Plan schaffen, den zusammengefassten Aufwand und Ressourcenbedarf schätzen und Abhängigkeitslücken aufdecken, solange sie noch billig zu schließen sind.
+## Integrierte Pläne und Abhängigkeiten aufbauen
 
-## Was Sie wissen müssen
+### Der integrierte Plan ist ein einziges Artefakt, kein Ordner voller Pläne
 
-### Der integrierte Plan ist ein Artefakt, kein Ordner mit Plänen
+**Der integrierte Plan ist ein einziges Artefakt, kein Ordner voller Pläne**: Ein integrierter Projektmanagementplan führt Umfang, Terminplan, Budget, Ressourcen, Qualität, Kommunikation und Governance zu einem stimmigen Ganzen mit Querverweisen und einer einzigen Version zusammen. Teilprojektpläne speisen ihn, ersetzen ihn aber nicht. Der Museumsordner scheiterte, weil jeder Plan lokal optimierte: Der Bau erreichte sein Übergabedatum, die Ausstellungen erreichten ihren Montagebedarf, und beide Wahrheiten prallten in Monat dreizehn aufeinander. Integration bedeutet, alle Pläne nach gemeinsamen Meilensteinen, Personen, Geldern und Risiken durchzulesen und widersprüchliche Stellen in eine einzige Reihenfolge mit einer verantwortlichen Person je Nahtstelle umzuschreiben. Der Sponsor liest den integrierten Plan; niemand liest sechs Teilpläne in der Hoffnung, einen Widerspruch zufällig zu entdecken.
 
-**Der integrierte Plan ist ein Artefakt, kein Ordner mit Plänen**: Ein integrierter Projektmanagementplan fasst Umfang, Terminplan, Budget, Ressourcen, Qualität, Kommunikation und Governance zu einem stimmigen Ganzen mit Querverweisen und einer Version zusammen. Teilprojektpläne speisen ihn, ersetzen ihn aber nicht. Der Museumsordner versagte, weil jeder Plan lokal optimierte: Der Bau erfüllte sein Übergabedatum, die Exponate erfüllten ihre Montagebedürfnisse, und beide Wahrheiten stießen in Monat dreizehn zusammen. Integration bedeutet, quer durch die Pläne nach gemeinsamen Meilensteinen, gemeinsamen Personen, gemeinsamem Geld und gemeinsamen Risiken zu lesen und die widerstreitenden Stücke dann in eine einzige Reihenfolge mit einer verantwortlichen Person pro Naht umzuschreiben. Der Sponsor liest den integrierten Plan. Niemand liest sechs Teilpläne in der Hoffnung, den Widerspruch zu entdecken.
+Beurteilen Sie die Integration danach, ob genau eine konsolidierte Version vorliegt, die ein Sponsor ohne danebenliegende Teilpläne genehmigen kann.
 
-Beurteilen Sie die Integration danach, ob eine zusammengefasste Version existiert, die ein Sponsor ohne die Teilpläne daneben genehmigen kann.
+### Schätzungen müssen Aufwand und Ressourcenbedarf konsolidieren
 
-### Schätzungen müssen Aufwand und Ressourcenbedarf zusammenfassen
+**Schätzungen müssen Aufwand und Ressourcenbedarf konsolidieren**: Konsolidierte Schätzungen summieren Arbeitsaufwand und Ressourcenbedarf über alle Komponenten hinweg und prüfen sie gegen die reale Verfügbarkeit. Das Kuratorenteam erscheint in drei Teilplänen mit jeweils vierzig Prozent, also hundertzwanzig Prozent von zwei Personen. Diese Lücke war bis zur Konsolidierung unsichtbar. Monatliche Ressourcenhistogramme zeigen, dass die Spitze der Ausstellungsmontage mit der Nacharbeitsspitze des Baus auf dieselben Elektrofachkräfte trifft. Seriöse Schätzungen nutzen zudem Bandbreiten bei echter Unsicherheit, etwa Dreipunktschätzungen mit sichtbar ausgewiesener Reserve. Konsolidierung verwandelt lokalen Optimismus in eine realistische Programmprüfung, solange Personalentscheidungen noch möglich sind.
 
-**Schätzungen müssen Aufwand und Ressourcenbedarf zusammenfassen**: Zusammengefasste Schätzung summiert Arbeitsaufwand und Ressourcenbedarf über Komponenten hinweg und prüft sie dann gegen die Verfügbarkeit. Das Kuratorenteam erscheint in drei Teilplänen mit je vierzig Prozent, was hundertzwanzig Prozent von zwei Personen sind, eine Lücke, die erst durch Zusammenfassung sichtbar wird. Ressourcenhistogramme pro Monat zeigen, wie die Spitze der Exponatinstallation mit der Spitze der Bau Nacharbeiten für dieselben Elektrikerinnen und Elektriker zusammenstößt. Schätzen nutzt auch Bereiche, wo Unsicherheit ehrlich ist, etwa Dreipunktschätzungen, die mit sichtbar gehaltener Reserve in den Plan gerollt werden. Zusammenfassung verwandelt lokalen Optimismus in eine Realitätsprüfung auf Programmebene, solange Personalanpassungen noch möglich sind.
+Beurteilen Sie die Konsolidierung danach, ob gemeinsame Personen, Spitzen und Budgets summiert und gegen die reale Verfügbarkeit geprüft wurden.
 
-Beurteilen Sie die Zusammenfassung danach, ob gemeinsame Personen, Spitzen und Gelder summiert und gegen die Verfügbarkeit geprüft werden.
+### Abhängigkeitsprüfung findet Lücken, Kollisionen und fehlenden Wert
 
-### Abhängigkeitsprüfung findet Lücken, Zusammenstöße und fehlenden Wert
+**Abhängigkeitsprüfung findet Lücken, Kollisionen und fehlenden Wert**: Konsolidierte Pläne zu prüfen bedeutet, jede Abhängigkeit zwischen Komponenten nachzuverfolgen und den fortdauernden Geschäftswert zu bestätigen. Der Nachhaltigkeitsbericht in Monat zwölf hat kein beauftragtes Energiemodell. Diese Lücke fiel erst auf, als die Abhängigkeit rückwärts verfolgt wurde. Die Abhängigkeit der Halterungsmontage fügt der Hüllenübergabe einen weiteren Monat hinzu. Die Wertprüfung fragt zudem, ob jede Komponente noch dem Programmziel dient: Ein Ausstellungsteilprojekt hat sich zu einer eigenständigen Attraktion entwickelt, die der Sponsor nicht mehr finanziert. Abhängigkeits- und Wertprüfung ist geplante Arbeit mit Checkliste, keine Hoffnung auf aufmerksames Überfliegen.
 
-**Abhängigkeitsprüfung findet Lücken, Zusammenstöße und fehlenden Wert**: Zusammengefasste Pläne zu bewerten bedeutet, jede Abhängigkeit zwischen Komponenten nachzuverfolgen und den fortbestehenden Geschäftswert zu prüfen. Der Nachhaltigkeitsbericht in Monat zwölf hat kein beauftragtes Energiemodell, eine Lücke, die erst gefunden wird, indem man die Berichtsabhängigkeit rückwärts verfolgt. Die Abhängigkeit zur Montageinstallation fügt der Reihenfolge zur Hüllenübergabe einen Monat hinzu. Die Wertprüfung fragt, ob jede Komponente weiterhin dem Programmergebnis dient: Ein Exponat Teilprojekt ist zu einer eigenständigen Attraktion abgedriftet, die der Sponsor nicht mehr finanziert. Abhängigkeits und Wertprüfung ist geplante Arbeit mit einer Checkliste und keine Hoffnung, dass Prüfende Zusammenstöße beim Überfliegen bemerken.
-
-Beurteilen Sie die Prüfung danach, ob jede Abhängigkeit bis zu einer verantwortlichen Person, einem Datum und einem gelieferten Vorgänger verfolgt wird.
+Beurteilen Sie die Prüfung danach, ob jede Abhängigkeit auf eine verantwortliche Person, ein Datum und einen gelieferten Vorgänger zurückführt.
 
 ### Pflege hält den integrierten Plan lebendig
 
-**Pflege hält den integrierten Plan lebendig**: Ein einmal genehmigter und nie gepflegter integrierter Plan wird innerhalb eines Quartals historische Fiktion. Pflege bedeutet, genehmigte Änderungen über alle betroffenen Komponenten anzuwenden, Basispläne durch Governance zu aktualisieren und die zusammengefasste Version mit Änderungsprotokoll neu auszugeben. Wenn die Gemeinde die Genehmigungsanhörung um drei Wochen verschiebt, verschieben sich Baudaten, Exponatpassung und Förderbericht gemeinsam durch eine verwaltete Aktualisierung. Die Projektleitung sammelt und analysiert auch monatlich Lieferdaten und vergleicht den tatsächlichen Fortschritt mit dem integrierten Plan, sodass Entscheidungen auf aktuellen Fakten ruhen. Ein gepflegter Plan ist die einzige Wahrheitsquelle des Programms, und seine Versionsdisziplin macht diese Behauptung glaubwürdig.
+**Pflege hält den integrierten Plan lebendig**: Ein einmal genehmigter und nie gepflegter Plan wird binnen eines Quartals zu historischer Fiktion. Pflege bedeutet, genehmigte Änderungen über alle betroffenen Komponenten hinweg einzupflegen, Basislinien über die Governance zu aktualisieren und die konsolidierte Version mit Änderungsprotokoll neu herauszugeben. Verschiebt die Gemeinde die Genehmigungsanhörung um drei Wochen, bewegen sich Bautermine, Ausstellungseinpassung und Förderbericht gemeinsam in einem gesteuerten Update. Zudem vergleicht die Programmleitung monatlich Ist-Daten mit dem integrierten Plan, damit Entscheidungen auf aktuellen Fakten ruhen. Ein gepflegter Plan ist die einzige verlässliche Datenquelle des Programms.
 
-Beurteilen Sie die Pflege danach, ob die neueste genehmigte Änderung in jedem betroffenen Komponentendatum konsistent abgebildet ist.
+Beurteilen Sie die Pflege danach, ob die letzte genehmigte Änderung konsistent in jedem betroffenen Komponentendatum erscheint.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den zusammengefassten integrierten Plan und die Lückenmaßnahmen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Umfang, Terminplan, Kosten und Risiko verbinden
 
-Fassen Sie die sechs Teilprojektpläne des Museums zu einem integrierten Plan zusammen und schließen Sie die gefundenen Abhängigkeitslücken.
+Führen Sie die sechs Museumsteilpläne zu einem integrierten Plan zusammen und schließen Sie die entdeckten Abhängigkeitslücken.
 
-1. Führen Sie Elemente zu Umfang, Terminplan, Budget, Ressourcen, Qualität und Governance in einem versionierten integrierten Plan zusammen.
-2. Summieren Sie Aufwand und Ressourcenbedarf über Komponenten hinweg pro Monat und prüfen Sie gemeinsame Personen gegen die Verfügbarkeit.
-3. Verfolgen Sie jede komponentenübergreifende Abhängigkeit bis zu Vorgänger, verantwortlicher Person und Datum und listen Sie gefundene Lücken auf.
-4. Prüfen Sie jede Komponente gegen fortbestehenden Geschäftswert und markieren Sie Drift zur Entscheidung des Sponsors.
-5. Wenden Sie die Verschiebung der Genehmigungsanhörung durch eine verwaltete Aktualisierung über Bau, Exponate und Förderbericht an.
-6. Setzen Sie die monatliche Datenprüfung, die Ist Werte mit dem integrierten Plan vergleicht, mit zugewiesenen Abweichungsmaßnahmen.
+1. Führen Sie Umfang, Terminplan, Budget, Ressourcen, Qualität und Governance in einer versionierten integrierten Planung zusammen.
+2. Summieren Sie Aufwand und Ressourcenbedarf je Monat über alle Komponenten und prüfen Sie mehrfach verplante Personen gegen die Verfügbarkeit.
+3. Verfolgen Sie jede komponentenübergreifende Abhängigkeit auf Vorgänger, Verantwortung und Datum zurück und listen Sie gefundene Lücken auf.
+4. Prüfen Sie jede Komponente auf fortdauernden Geschäftswert und markieren Sie Drift für eine Sponsorentscheidung.
+5. Übertragen Sie die Verschiebung der Genehmigungsanhörung in einem gesteuerten Update auf Bau, Ausstellungen und Förderbericht.
+6. Setzen Sie eine monatliche Datenprüfung fest, die Ist-Werte mit dem integrierten Plan vergleicht und Maßnahmen bei Abweichungen zuweist.
 
 ```text
 integrated plan v3 (extract)
@@ -58,34 +73,43 @@ monthly review: actuals vs plan, variances over 5 percent escalated
 version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
 ```
 
-Der Auszug zeigt Integration bei echter Arbeit. Der Zusammenstoß bei dem Montagedatum wird in der zusammengefassten Reihenfolge gelöst, statt in Monat dreizehn aufzutauchen. Die Überlastung der Kuratorinnen und Kuratoren wird zu einer Einstellungsmaßnahme mit Datum, und nicht zu einer Überraschung durch Erschöpfung. Die Nachhaltigkeitslücke schließt sich, indem das Energiemodell zwei Monate vor dem Zeitpunkt beauftragt wird, zu dem der Bericht es braucht. Das ist der Unterschied zwischen einer entdeckten Abhängigkeit und einer erlittenen Abhängigkeit.
+Der Auszug zeigt, wie Integration echte Arbeit leistet. Die Terminkollision bei den Halterungen wird in der konsolidierten Reihenfolge gelöst statt erst in Monat dreizehn aufzuplatzen. Die Überlastung der Kuratoren wird zu einer datierten Einstellungsmaßnahme statt zu einer Burnout-Überraschung. Die Nachhaltigkeitslücke schließt sich durch Beauftragung des Energiemodells zwei Monate vor dem Berichtstermin. Genau das unterscheidet eine erkannte von einer erlittenen Abhängigkeit.
 
-| Lückenart | Gefunden durch | Festgehaltene Korrektur |
+| Lückentyp | Gefunden durch | Protokollierte Lösung |
 |---|---|---|
-| Datumszusammenstoß | Abhängigkeitsverfolgung | Montagestellen zu Monat 13.5 |
-| Überbelegung | Ressourcenzusammenfassung | Einstellungsmaßnahme Tag 20 |
+| Terminkollision | Abhängigkeitsverfolgung | Halterungen auf Monat 13.5 |
+| Überlastung | Ressourcenkonsolidierung | Einstellungsmaßnahme Tag 20 |
 | Fehlender Vorgänger | Rückwärtsverfolgung | Energiemodell Monat 10 |
 
-## Häufige Fehler
+## Praktische Stolpersteine in der Umsetzung
 
-- **Ein Ordner, Plan genannt.** Lokal optimierte Teilpläne stoßen genau an den Nähten zusammen, die niemand verantwortet.
-- **Nur pro Komponente schätzen.** Dreimal gebuchte gemeinsame Personen bleiben unsichtbar bis zum Spitzenmonat.
-- **Nach Abhängigkeiten überfliegen.** Nicht verfolgte Vorgänger wie das Energiemodell treffen als Überraschungen zur Frist ein.
-- **Wertprüfung auslassen.** Abgedriftete Komponenten verbrauchen Zusammenfassungsaufwand lange, nachdem ihre Finanzierungslogik starb.
-- **Einmal genehmigen, nie pflegen.** Die erste Änderung macht den zusammengefassten Plan fiktiv.
+- **Einen Ordner als Plan bezeichnen.** Lokal optimierte Teilpläne prallen genau an den Nahtstellen aufeinander, die niemand verantwortet.
+- **Nur je Komponente schätzen.** Dreifach gebuchte Personen bleiben bis zum Spitzenmonat unsichtbar.
+- **Abhängigkeiten nur überfliegen.** Nicht verfolgte Vorgänger wie das Energiemodell schlagen erst zur Frist ein.
+- **Wertprüfung auslassen.** Abgedriftete Komponenten verbrauchen Planungsaufwand, längst nachdem ihre Finanzierungslogik endete.
+- **Einmal genehmigen, nie pflegen.** Die erste Änderung macht den konsolidierten Plan fiktiv.
 
-## Prüfungsschwerpunkt
+:::predict Zwei Teams in einem integrierten Plan entdecken wiederholt zwei Tage vor Sprintende verpasste API-Übergaben. Welches Planungsartefakt schließt diese Lücke?
+Führen Sie eine ausdrückliche **Abhängigkeitskarte** (im integrierten Plan oder einem teamübergreifenden Board) mit vorgelagertem Liefergegenstand, nachgelagertem Team, Übergabedatum, Akzeptanzkriterium und verantwortlicher Person, geprüft in wöchentlichen Abstimmungen.
+:::
 
-- Fassen Sie alle Managementelemente in einem versionierten Plan zusammen, den der Sponsor genehmigen kann.
-- Summieren Sie Aufwand und Ressourcen über Komponenten hinweg und prüfen Sie sie gegen echte Verfügbarkeit.
-- Verfolgen Sie jede Abhängigkeit bis zu verantwortlicher Person und Datum und prüfen Sie Komponenten auf fortbestehenden Wert.
-- Pflegen Sie den Plan durch verwaltete Aktualisierungen und monatlichen Ist Vergleich.
+:::warning Pläne nicht in isolierten Silos zusammenbauen
+Ein getrennt von Budget, Risikoregister und Ressourcenplan erstellter Terminplan verbirgt Konflikte sofort. Prüfen Sie die Konsistenz über alle Teilpläne hinweg, sobald sich eine Basislinie oder zentrale Annahme ändert.
+:::
 
-## Zusammenfassung
+### Annahmen des integrierten Plans einem Stresstest unterziehen
 
-- Der integrierte Plan ist ein Artefakt, kein Ordner mit Plänen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Schätzungen müssen Aufwand und Ressourcenbedarf zusammenfassen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Abhängigkeitsprüfung findet Lücken, Zusammenstöße und fehlenden Wert: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Pflege hält den integrierten Plan lebendig: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den zusammengefassten integrierten Plan und die Lückenmaßnahmen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Gehen Sie Ihren integrierten Plan vor der Basislinienfreigabe mit den Fachleitungen durchgängig durch, um zirkuläre Abhängigkeiten, vergessene Feiertage, Vorlaufzeiten bei Lieferantenumgebungen und fehlende Compliance-Prüffenster aufzudecken. Frühe teamübergreifende Prüfung vermeidet kaskadierende Überraschungen mitten in der Umsetzung, die teure Terminerholungen erzwingen.
+
+### Den Museumsplan an seinen Abhängigkeitsnahtstellen schließen
+
+Die Programmleitung verantwortet den integrierten Plan und führt das Abhängigkeitsregister dazu. Jede Teilprojektleitung verantwortet die Termine und Nachweise ihrer Liefergegenstände; die Programmleitung löst teamübergreifende Nahtstellen, während der Sponsor ungelöste Umfangs-, Finanzierungs- oder Wertabwägungen entscheidet. Vor der nächsten Monatsprüfung müssen Bauleitung und Ausstellungsleitung den scheinbaren Konflikt zwischen der Hüllenübergabe in Monat 14 und dem Halterungsmeilenstein in Monat 13.5 klären. Sie prüfen den realen Vorgänger und schlagen eine machbare Reihenfolge vor; der Sponsor genehmigt jede Basislinienänderung. Solange diese Abhängigkeit nicht ausdrücklich geklärt ist, weist der Plan die Nahtstelle als offen aus statt beide Termine nebeneinander als gültig zu behaupten.
+
+Abnahmenachweis ist ein konsolidierter Planauszug, in dem jede komponentenübergreifende Abhängigkeit Vorgänger, verantwortliche Person und Zieldatum zeigt, ergänzt um monatliche Ressourcensummen ohne unbesetzte Spitzen über der Kapazität sowie ein Änderungsprotokoll je genehmigtem Update. In jeder Monatsprüfung vergleicht die Leitung Ist-Werte mit dem Plan und eskaliert Abweichungen über der bestehenden Schwelle von 5 Prozent mit Ursache und Erholungsentscheidung. Der Sponsor nimmt die integrierte Version erst an, wenn alle sechs Teilpläne stimmig zusammenlaufen und Förderbericht, Bau sowie Ausstellungen dieselbe Reihenfolge erzählen.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Alle Steuerungselemente in einem einzigen versionierten Plan für die Sponsorenfreigabe konsolidieren.
+- Aufwand und Ressourcen über Komponenten summieren und gegen reale Verfügbarkeit prüfen.
+- Jede Abhängigkeit auf Verantwortung und Datum zurückverfolgen und Komponenten auf fortdauernden Wert prüfen.
+- Den Plan durch gesteuerte Updates und monatlichen Soll-Ist-Vergleich aktuell halten.
+:::

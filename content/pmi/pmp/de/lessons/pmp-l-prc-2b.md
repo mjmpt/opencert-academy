@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: de
-title: "Umfang entwickeln und verwalten: Zerlegung und Steuerung"
-summary: "Zerlegen Sie den Umfang in handhabbare Arbeitspakete und steuern Sie den Umfang bis zur Abnahme."
+title: "Umfang entwickeln und steuern: Zerlegung und Kontrolle"
+summary: "Zerlegen Sie den Umfang in steuerbare Arbeitspakete und kontrollieren Sie den Umfang bis zur Abnahme."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Die Umfangsbasislinie der Patientenakte ist unterzeichnet, doch die Lieferplanung stockt. Allein das Modul Kliniknotizen umfasst Triage-Erfassung, Verordnungsunterstützung und Brieferstellung und wurde von drei Teams mit drei verschiedenen Summen geschätzt. Klinikleitungen erkennen nicht, was beim ersten Start wirklich nutzbar ist, weil der Umfang in Absätzen statt in Liefergegenständen vorliegt. Die Projektleitung muss den vereinbarten Umfang in einen Projektstrukturplan (PSP) mit Verzeichnis zerlegen, Arbeitspakete mit Teamverantwortung und Schätzungen abgleichen und eine Kontrolle einrichten, die gelieferte Ergebnisse bei der Abnahme gegen die Basislinie prüft.
+:::
 
-Die Umfangsbasislinie der Patientenakte ist unterschrieben, dennoch stockt die Lieferplanung. Das Notizenmodul allein enthält Triage Aufzeichnung, Verschreibungsunterstützung und Briefgenerierung, von drei Teams mit drei verschiedenen Summen geschätzt. Klinikleitungen können nicht sagen, was bei der ersten Inbetriebnahme nutzbar sein wird, weil der Umfang als Absätze lebt und nicht als lieferbare Stücke. Die Projektleitung muss den vereinbarten Umfang in einen Arbeitsstrukturplan mit einem Wörterbuch zerlegen, Arbeitspakete mit Teameigentümerschaft und Schätzungen ausrichten und eine Steuerung einrichten, die gelieferten Umfang bei der Abnahme gegen die Basislinie verifiziert.
+## Umfangszerlegung und Änderungssteuerung
 
-## Was Sie wissen müssen
+### Zerlegung verwandelt Umfangstext in Liefergegenstände
 
-### Zerlegung verwandelt Umfangsprosa in lieferbare Stücke
+**Zerlegung verwandelt Umfangstext in Liefergegenstände**: Ein Projektstrukturplan zerlegt den vereinbarten Umfang in steuerbare, ergebnisorientierte Bestandteile, bis jedes Paket schätzbar, zuweisbar und prüfbar ist. Die Anmeldung zerfällt in Patientenabgleich, Einwilligungserfassung und Check-in. Kliniknotizen zerfallen in die drei Unterfunktionen, die die Teams unterschiedlich schätzten; dabei wird sofort sichtbar, dass die Brieferstellung von ausgeschlossenen Überweisungsvorlagen abhängt. Die Zerlegung respektiert die Basislinie: Punkte außerhalb bleiben draußen. Ergebnisorientierung zählt, weil bloße Tätigkeiten fehlende Ergebnisse verdecken. Ein Zweig, der in einem abnahmefähigen Substantiv endet, ist prüfbar; ein Verb wie „konzipieren“ ist nur Scheinsicherheit.
 
-**Zerlegung verwandelt Umfangsprosa in lieferbare Stücke**: Ein Arbeitsstrukturplan zerlegt den vereinbarten Umfang in handhabbare, lieferorientierte Komponenten, bis jedes Stück geschätzt, zugewiesen und verifiziert werden kann. Registrierung zerlegt sich in Patientenabgleich, Einwilligungserfassung und Besuchs Check In. Notizen zerlegen sich in die drei Teilfunktionen, die die Teams unterschiedlich schätzten, was sofort aufdeckt, dass die Briefgenerierung von ausgeschlossenen Überweisungsvorlagen abhängt. Die Zerlegung respektiert die Basislinie: Stücke außerhalb des vereinbarten Umfangs bleiben draußen, wie bequem sie auch sind. Lieferorientierung zählt, weil Tätigkeiten allein fehlende Ergebnisse verbergen. Ein Zweig, der in einem Nomen endet, das der Sponsor akzeptieren kann, ist verifizierbar. Ein Zweig, der in einem Verb wie Entwerfen endet, ist Fortschrittstheater, bis sein Ergebnis erscheint.
+Beurteilen Sie eine Zerlegung danach, ob jedes unterste Paket einen messbaren, abnahmefähigen Liefergegenstand benennt.
 
-Beurteilen Sie eine Zerlegung danach, ob jedes unterste Stück ein Lieferergebnis benennt, das akzeptiert oder als vollständig gemessen werden kann.
+### Das PSP-Verzeichnis macht jedes Paket eindeutig
 
-### Das Wörterbuch macht jedes Paket eindeutig
+**Das PSP-Verzeichnis macht jedes Paket eindeutig**: Jedes Element trägt einen Verzeichniseintrag: Beschreibung, Liefergegenstände, Verantwortung, Schätzungen, Annahmen und Akzeptanzkriterien. Der Eintrag für Kliniknotizen benennt exakt, welche Notiztypen, welche Warnhinweise bei Verordnungen und welche Vorlagen gelten, und löst den Streit der drei Schätzsummen, indem alle von derselben Grenze ausgehen. Zudem weist das Verzeichnis klare Verantwortung zu und beendet das Muster, bei dem alle beitragen und niemand liefert. Bei Rückfragen mitten in der Umsetzung antwortet zuerst das Verzeichnis und erst dann ein Meeting.
 
-**Das Wörterbuch macht jedes Paket eindeutig**: Jedes Zerlegungselement trägt einen Wörterbucheintrag: Beschreibung, Lieferergebnisse, verantwortliche Person, Schätzungen, Annahmen und Abnahmekriterien. Der Wörterbucheintrag für klinische Notizen sagt aus, welche Notizarten, welche Verschreibungswarnungen und welche Vorlagen, und löst den Streit über drei Summen, indem er den Schätzenden dieselbe Grenze gibt. Wörterbuchdisziplin weist auch Eigentümerschaft zu und beendet das Muster, wo alle beitragen und niemand liefert. Wenn Umfangs fragen mitten im Bau auftauchen, antwortet das Wörterbuch zuerst und Besprechungen danach. Wörterbucheinträge prägnant, aber vollständig zu halten ist eine Fähigkeit: Zu dünn, und Mehrdeutigkeit überlebt; zu dick, und die Pflege bricht bei der ersten Änderung unter ihrem eigenen Gewicht zusammen.
+Beurteilen Sie das Verzeichnis danach, ob zwei Schätzende beim Lesen desselben Eintrags zu kompatiblen Ergebnissen gelangen.
 
-Beurteilen Sie das Wörterbuch danach, ob zwei Schätzende, die einen Eintrag lesen, verträgliche Schätzungen erzeugen.
+### Verdichtung verknüpft Pakete mit Kosten, Terminplan und Abnahme
 
-### Zusammenführung verbindet Pakete mit Kosten, Terminplan und Abnahme
+**Verdichtung verknüpft Pakete mit Kosten, Terminplan und Abnahme**: Arbeitspakete werden in Kontrollkonten verdichtet, die Budget, Meilensteine und Qualitätsprüfungen tragen und so den Umfang mit dem integrierten Plan verbinden. Das Budget des Moduls Notizen fließt in das Kontrollkonto Klinikablauf, dessen Meilenstein den ersten Produktivstart steuert. Verdichtung deckt Fehler früh auf: Ein Paket mit Kosten ohne Meilenstein oder ein Meilenstein ohne Paket zeigt eine Zerlegungslücke. Auch Akzeptanzkriterien wandern nach oben, sodass die Sponsorenabnahme auf bereits geprüften Paketkriterien ruht.
 
-**Zusammenführung verbindet Pakete mit Kosten, Terminplan und Abnahme**: Arbeitspakete führen sich in Steuerkonten zusammen, die Budget, Meilensteine im Terminplan und Qualitätsprüfungen tragen. Sie verbinden Umfang mit dem integrierten Plan aus der früheren Lektion. Das Budget des Notizenpakets führt sich in das Steuerkonto für den klinischen Arbeitsablauf zusammen, dessen Meilenstein die erste Inbetriebnahme begrenzt. Zusammenführung deckt Lücken auf: Ein Paket mit Kosten, aber ohne Meilenstein, oder ein Meilenstein ohne verantwortendes Paket signalisiert einen Zerlegungsfehler, solange Korrektur billig ist. Abnahmekriterien wandern auch aufwärts, sodass die Akzeptanz des Sponsors auf Steuerkontoebene auf Paktekriterien ruht, die die Teams bereits prüften. Umfang, Ausgaben und Nachweis sind dann eine Struktur statt drei Dokumente, die durch Hoffnung abgestimmt werden.
+Beurteilen Sie die Verdichtung danach, ob jedes Paket nach oben mit Budget, Meilenstein und Abnahmekriterium verknüpft ist.
 
-Beurteilen Sie die Zusammenführung danach, ob jedes Paket aufwärts an Budget, Meilenstein und Abnahmekriterien gebunden ist.
+### Umfangskontrolle prüft Lieferung gegen die Basislinie
 
-### Umfangssteuerung verifiziert Lieferung gegen die Basislinie
+**Umfangskontrolle prüft Lieferung gegen die Basislinie**: Kontrolle vergleicht gelieferte Arbeit an festgelegten Punkten mit dem vereinbarten Umfang, nicht erst bei der Endabnahme. Paketprüfungen an Klinik-Gates bestätigen, dass jedes Ergebnis existiert, funktioniert und den Verzeichniskriterien entspricht. Lücken werden entweder zu Nacharbeit innerhalb des Umfangs oder zu bepreisten Änderungsanträgen außerhalb. Die Abhängigkeit der Brieferstellung tritt genau hier zutage: Vorlagen stehen auf der Ausschlussliste, also startet das Modul mit getippten Klinikbriefen, während die Überweisungsfunktion als bepreiste Option für Phase zwei angeboten wird.
 
-**Umfangssteuerung verifiziert Lieferung gegen die Basislinie**: Steuerung bedeutet, gelieferte Arbeit zu definierten Zeitpunkten mit dem vereinbarten Umfang zu vergleichen und nicht nur in der finalen Abnahmebesprechung. Paketprüfungen an Toren zum klinischen Arbeitsablauf bestätigen, dass jedes Lieferergebnis existiert, funktioniert und seinen Wörterbuchkriterien entspricht. Lücken werden zu korrigierender Arbeit innerhalb des Umfangs oder zu Änderungsanträgen außerhalb, bepreist und entschieden. Die Abhängigkeit zur Briefgenerierung taucht hier auf: Vorlagen sitzen auf der Ausschlussliste, also gehen Notizen mit klinikgetippten Briefen live und die Überweisungsfunktion tritt als bepreiste Option für Phase zwei ein. Steuerung verhindert die stille Ersetzung durch Fast Genug Lieferergebnisse, die Sponsoren bei der Inbetriebnahme entdecken, wenn Ersetzung am teuersten ist.
+Beurteilen Sie die Kontrolle danach, ob Paketabnahmen an Gates gegen Verzeichniskriterien stattfinden, bevor der Produktivstart darauf aufbaut.
 
-Beurteilen Sie die Steuerung danach, ob die Paketabnahme an Toren gegen Wörterbuchkriterien geschieht, bevor die Inbetriebnahme von ihr abhängt.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Arbeitsstrukturplan mit Wörterbuch und Steuerkonten erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Stilles Scope Creep verhindern
 
-## So funktioniert es in der Praxis
+Zerlegen Sie den Umfang der Patientenakte in Arbeitspakete, schreiben Sie das Verzeichnis und führen Sie die erste Gate-Kontrolle durch.
 
-Zerlegen Sie den Umfang der Patientenakte in Pakete, schreiben Sie das Wörterbuch und führen Sie die erste Tor Steuerungsprüfung aus.
-
-1. Zerlegen Sie den vereinbarten Umfang in lieferorientierte Komponenten hinab zu schätzbaren, zuweisbaren, verifizierbaren Paketen.
-2. Schreiben Sie einen Wörterbucheintrag pro Paket: Lieferergebnisse, verantwortliche Person, Schätzung, Annahmen, Abnahmekriterien.
-3. Führen Sie Pakete in Steuerkonten mit Budget, Meilensteinen und Qualitätstoren zusammen und prüfen Sie verwaiste Summen.
-4. Lösen Sie den Streit über die Notizenschätzung, indem Sie aus der einzigen Wörterbuchgrenze neu schätzen.
-5. Führen Sie Torprüfungen aus, die gelieferte Pakete gegen Wörterbuchkriterien vergleichen, und protokollieren Sie Lücken als korrigierende Arbeit oder Änderungen.
-6. Bepreisen Sie die ausgeschlossene Überweisungsbrieffunktion als Option für Phase zwei, mit Auswirkung auf Kosten und Terminplan.
+1. Zerlegen Sie den vereinbarten Umfang ergebnisorientiert bis zu schätzbaren, zuweisbaren und prüfbaren Paketen.
+2. Erstellen Sie je Paket einen Verzeichniseintrag: Liefergegenstände, Verantwortung, Schätzung, Annahmen und Akzeptanzkriterien.
+3. Verdichten Sie Pakete in Kontrollkonten mit Budget, Meilensteinen und Qualitäts-Gates und prüfen Sie auf verwaiste Summen.
+4. Lösen Sie den Schätzstreit der Notizen durch eine Neuschätzung auf Grundlage der gemeinsamen Verzeichnisgrenze.
+5. Führen Sie Gate-Prüfungen gegen Verzeichniskriterien durch und verbuchen Sie Lücken als Nacharbeit oder Änderungsantrag.
+6. Bepreisen Sie die ausgeschlossenen Überweisungsbriefe als Option für Phase zwei mit Kosten- und Terminfolge.
 
 ```text
 work breakdown roll up (extract)
@@ -58,34 +73,89 @@ control account 1: budget 1.4m, gate at notes acceptance week 26
 excluded dependency: referral templates out of scope, phase 2 priced option 180k
 ```
 
-Die Zerlegung deckt die verborgene Abhängigkeit zwischen Notizen und ausgeschlossenen Überweisungsvorlagen auf, bevor der Bau sich darauf festlegt. Eine Wörterbuchgrenze ersetzt drei unverträgliche Schätzungen, was der praktische Ertrag der Zerlegung ist. Die Zeile zum Steuerkonto bindet Umfang an Geld und an ein datiertes Tor, sodass der Sponsor sehen kann, wozu die Akzeptanz des Notizenpakets das Budget verpflichtet. Die bepreiste Option für Phase zwei hält die ausgeschlossene Funktion ehrlich am Leben, statt sie einzuschmuggeln.
+Die Zerlegung macht die verborgene Abhängigkeit zwischen Notizen und ausgeschlossenen Überweisungsvorlagen sichtbar, bevor die Entwicklung feststeht. Eine gemeinsame Verzeichnisgrenze ersetzt drei unvereinbare Schätzungen. Das Kontrollkonto verbindet Umfang mit Budget und datiertem Gate, damit der Sponsor sieht, was die Abnahme bindet. Die bepreiste Option für Phase zwei hält die ausgeschlossene Funktion ehrlich offen.
 
-| Paket | Lieferergebnis | Abnahmeprüfung |
+| Paket | Liefergegenstand | Abnahmetest |
 |---|---|---|
-| Registrierungs Check In | Funktionierender Check In Ablauf | In der Klinik gemessene Wartezeit |
-| Verschreibungsunterstützung | Live Warnungsmenge | Von Klinikpersonal geprüftes Warnungsprotokoll |
-| Getippte Briefe | Brief aus Notizen | Beispielbriefe genehmigt |
+| Anmeldung Check-in | Funktionierender Check-in-Ablauf | Wartezeit in der Klinik gemessen |
+| Verordnungsunterstützung | Warnregelset aktiv | Warnprotokoll von Ärzten geprüft |
+| Getippte Briefe | Brief aus Notizen | Musterbriefe freigegeben |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Nach Tätigkeit zerlegen.** Verbzweige berichten Aufwand, während Lieferergebnisse still nie erscheinen.
-- **Zerlegung ohne Wörterbuch.** Mehrdeutige Pakete reproduzieren den Schätzstreit auf jeder Ebene.
-- **Aufwärts entkoppelte Pakete.** Vom Umfang verwaiste Budgets oder Meilensteine signalisieren Zerlegungsfehler.
-- **Abnahme nur am Ende.** Bei der Inbetriebnahme entdeckte Ersetzungen kosten ein Mehrfaches von Tor Entdeckungen.
-- **Ausgeschlossene Punkte einschmuggeln.** Abhängigkeiten von außerhalb des Umfangs liegenden Stücken müssen als Änderungen oder Optionen auftauchen.
+- **Nach Tätigkeiten zerlegen.** Verb-Zweige melden Aufwand, während Liefergegenstände unbemerkt fehlen.
+- **Zerlegung ohne Verzeichnis.** Unklare Pakete wiederholen den Schätzstreit auf jeder Ebene.
+- **Pakete ohne Verknüpfung nach oben.** Von Umfang getrennte Budgets oder Meilensteine zeigen Zerlegungsfehler.
+- **Abnahme erst ganz am Ende.** Erst beim Produktivstart entdeckte Abweichungen kosten ein Vielfaches.
+- **Ausgeschlossene Punkte einschleusen.** Abhängigkeiten zu ausgeschlossenen Teilen müssen als Änderung oder Option erscheinen.
 
-## Prüfungsschwerpunkt
+```oca-lab
+{
+  "id": "pmp-l-prc-2b-scope-creep",
+  "type": "branch",
+  "title": "Auf einen ungenehmigten Umfangswunsch reagieren",
+  "prompt": "Wählen Sie die disziplinierte Maßnahme, um die Umfangsbasislinie zu schützen.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "sc1",
+  "nodes": {
+    "sc1": {
+      "prompt": "Während der Tests bittet eine Abteilungsleitung eine entwickelnde Person direkt um ein neues Exportformat außerhalb des genehmigten PSP. Was sollte die Projektleitung tun?",
+      "choices": [
+        {
+          "label": "Einen formellen Änderungsantrag erfassen und Termin-, Kosten-, Qualitäts- und Risikoauswirkungen bewerten",
+          "next": "sc2",
+          "verdict": "best",
+          "outcome": "Umfangsbasislinie geschützt",
+          "explain": "Bewerten Sie jede Änderung nach der Basislinienfreigabe über die integrierte Änderungssteuerung, bevor Arbeit angepasst wird."
+        },
+        {
+          "label": "Mündlich zustimmen, weil die Entwicklung sagt, es dauere nur einen Tag",
+          "verdict": "avoid",
+          "outcome": "Fördert stilles Scope Creep",
+          "explain": "Ungeprüfte Nebenwünsche summieren sich zu verpassten Meilensteinen und unbudgetierten Tests."
+        }
+      ]
+    },
+    "sc2": {
+      "prompt": "Der Änderungsausschuss genehmigt das neue Exportformat. Was muss geschehen, bevor programmiert wird?",
+      "choices": [
+        {
+          "label": "Umfangsbasislinie, PSP, Terminplan und Kosten aktualisieren und betroffene Stakeholder informieren",
+          "verdict": "best",
+          "outcome": "Synchronisierte Umsetzung",
+          "explain": "Aktualisierte Basislinien und Aufzeichnungen stellen sicher, dass alle den Fortschritt gegen die neue Wahrheit messen."
+        },
+        {
+          "label": "Dem Team sagen, es soll sofort beginnen und Dokumente beim Abschluss anpassen",
+          "verdict": "avoid",
+          "outcome": "Erzeugt Basislinien-Drift",
+          "explain": "Veraltete Basislinien entwerten Earned-Value-Kennzahlen und Stakeholder-Berichte."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Zerlegen Sie den vereinbarten Umfang in lieferorientierte, schätzbare, zuweisbare Pakete.
-- Schreiben Sie Wörterbucheinträge, die Schätzungen und Abnahme eindeutig machen.
-- Führen Sie Pakete in Steuerkonten zusammen, die Budget, Meilensteine und Qualitätstore tragen.
-- Verifizieren Sie gelieferten Umfang an Toren gegen die Basislinie und leiten Sie Lücken korrekt weiter.
+:::predict In einem Sprint Review zeigt eine entwickelnde Person stolz einen ungefragten zusätzlichen Berichtsfilter, der über Nacht gebaut wurde, „um den Kunden zu begeistern“. Wie sollte die Projektleitung reagieren?
+Würdigen Sie die Eigeninitiative vertraulich und erklären Sie dann, warum ungenehmigtes **Gold Plating** Budget verbraucht, Test- und Wartungslast erhöht und die Produktpriorisierung umgeht. Leiten Sie künftige Ideen über den Product Owner oder die Änderungssteuerung.
+:::
 
-## Zusammenfassung
+:::warning Das PSP-Verzeichnis vor Arbeitsannahme prüfen
+Ein kurzes PSP-Label kann enorme Aufwandsunterschiede verbergen. Führen Sie knappe Verzeichniseinträge mit enthaltener und ausgeschlossener Arbeit, Akzeptanzkriterien und verantwortlicher Person für jeden wichtigen Liefergegenstand.
+:::
 
-- Zerlegung verwandelt Umfangsprosa in lieferbare Stücke: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Das Wörterbuch macht jedes Paket eindeutig: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Zusammenführung verbindet Pakete mit Kosten, Terminplan und Abnahme: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Umfangssteuerung verifiziert Lieferung gegen die Basislinie: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Arbeitsstrukturplan mit Wörterbuch und Steuerkonten in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Stakeholder für Umfangsschutz gewinnen
+
+Änderungssteuerung als Wertschutz statt Bürokratie zu erklären erhöht die Akzeptanz bei vielbeschäftigten Stakeholdern. Zeigen Sie klar, wie die Bewertung jedes Zusatzwunsches gegen Terminplan, Kosten, Qualität und Nachhaltigkeit es dem Geschäft erlaubt, bewusst Arbeit mit geringerem Wert zu tauschen statt das Team still zu überlasten.
+
+### Das erste Paket-Gate gegen die Basislinie schließen
+
+Die Projektleitung verantwortet PSP, Verzeichnis und Umfangskontrollprotokoll. Der Klinikbetrieb nimmt Anmeldung und Check-in ab; die klinische Leitung nimmt Notizen und Verordnungsunterstützung ab; der Sponsor genehmigt die Finanzierung des Kontrollkontos und jede Umfangsänderung. Die Paketverantwortlichen liefern vor jedem Gate Prüfnachweise. Beim Anmeldemeilenstein in Woche 20 protokolliert der Klinikbetrieb den Check-in-Test samt gemessener Wartezeit. Beim Abnahme-Gate der Notizen in Woche 26 prüft die klinische Leitung Warnprotokoll und Musterbriefe gegen die Verzeichniskriterien. Das Kontrollkonto bleibt im Rahmen von 1.4m; Überweisungsvorlagen verbleiben als Option für Phase zwei mit 180k Kosten- und Terminbewertung.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Vereinbarten Umfang in ergebnisorientierte, schätzbare und zuweisbare Pakete zerlegen.
+- Verzeichniseinträge schreiben, die Schätzungen und Abnahmen eindeutig machen.
+- Pakete in Kontrollkonten mit Budget, Meilensteinen und Qualitäts-Gates verdichten.
+- Gelieferten Umfang an Gates gegen die Basislinie prüfen und Lücken korrekt weiterleiten.
+:::

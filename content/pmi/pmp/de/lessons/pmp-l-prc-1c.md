@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-1c
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: de
 title: "Einen integrierten Plan entwickeln: Lieferentscheidungen und Daten"
-summary: "Planen Sie den Lieferrhythmus, nutzen Sie Daten für informierte Entscheidungen und halten Sie den Plan ausgerichtet, während die Arbeit fortschreitet."
+summary: "Planen Sie den Lieferrhythmus, nutzen Sie Daten für fundierte Entscheidungen und halten Sie den Plan im Verlauf ausgerichtet."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Drei Monate nach Start der Museumsumsetzung existiert der integrierte Plan, doch Entscheidungen fallen weiter nach Bauchgefühl und Anekdoten. Die Bauleitung meldet, die Hülle sei in Ordnung. Die Ausstellungsleitung sagt, Besuchende würden die Prototypen lieben. Die Finanzleitung berichtet, die Ausgaben lägen grob im Rahmen. Jeder Bericht nutzt andere Zahlen, andere Stichtage und andere Definitionen von „fertig“. Der Sponsor stellt eine einfache Frage, die das Programm nicht beantworten kann: Was sollten wir auf Basis des Plans diesen Monat anders entscheiden? Die Programmleitung muss einen Lieferrhythmus und ein zweckmäßiges Datenset einführen, damit planbasierte Entscheidungen an jedem Governance-Punkt Anekdoten ersetzen.
+:::
 
-Drei Monate nach Beginn der Museumslieferung existiert der integrierte Plan, aber Entscheidungen treffen weiterhin per Anekdote ein. Die Bauleitung meldet, die Hülle sei in Ordnung. Die Exponatleitung meldet, Besucherinnen und Besucher würden die Prototypen lieben. Die Finanzleitung meldet, die Ausgaben seien grob auf Kurs. Jeder Bericht nutzt andere Zahlen, andere Daten und andere Definitionen von fertig. Der Sponsor stellt eine einfache Frage, die das Programm nicht beantworten kann: Auf der Grundlage des Plans, was sollten wir diesen Monat anders entscheiden. Die Programmleitung muss einen Lieferrhythmus und einen zwecktauglichen Datensatz installieren, sodass Entscheidungen auf Planbasis an jedem Governancepunkt die Anekdote ersetzen.
-
-## Was Sie wissen müssen
+## Lieferentscheidungen und Leistungsdaten
 
 ### Lieferplanung verwandelt den integrierten Plan in einen Rhythmus
 
-**Lieferplanung verwandelt den integrierten Plan in einen Rhythmus**: Lieferung zu planen bedeutet, den zusammengefassten Plan in einen Arbeitsrhythmus zu übersetzen: Iterationsgrenzen für adaptive Komponenten, Phasentore für vorausschauende Komponenten, Integrationsprüfpunkte an Nähten und Entscheidungspunkte, an denen der Sponsor handelt. Der Museumsrhythmus führt Exponatvorführungen alle drei Wochen, monatliche Baumeilenstein Prüfungen und gemeinsame Integrationsprüfungen an jedem Nahtdatum aus. Rhythmus zählt, weil zu Krisen getroffene Entscheidungen teure Entscheidungen sind. Ein fester Rhythmus bringt Abweichungen ans Licht, solange Korrektur billig ist, und gibt jedem Team ein vorhersehbares Datum, bis zu dem seine Belege bereit sein müssen. Der Plan hört auf, ein Dokument zu sein, und wird zum Zeitplan, nach dem das Programm tatsächlich lebt.
+**Lieferplanung verwandelt den integrierten Plan in einen Rhythmus**: Lieferung zu planen heißt, den konsolidierten Plan in einen funktionierenden Takt zu übersetzen: Iterationsgrenzen für adaptive Komponenten, Phasen-Gates für prädiktive Komponenten, Integrationsprüfungen an Nahtstellen und Entscheidungspunkte für den Sponsor. Der Museumstakt führt Ausstellungsdemos alle drei Wochen, Baumeilensteinprüfungen monatlich und gemeinsame Integrationsprüfungen an jedem Nahtstellendatum durch. Rhythmus zählt, weil Entscheidungen in Krisen immer teurer sind. Ein fester Takt legt Abweichungen offen, solange Korrekturen noch günstig sind, und gibt jedem Team einen berechenbaren Termin für seine Nachweise. Der Plan wird damit vom Dokument zum realen Arbeitskalender des Programms.
 
-Beurteilen Sie die Lieferplanung danach, ob feste Entscheidungspunkte mit Belegfristen für jede Komponente existieren.
+Beurteilen Sie die Lieferplanung danach, ob für jede Komponente feste Entscheidungspunkte mit Nachweisfristen bestehen.
 
-### Datensammlung muss zu den Entscheidungen passen, die sie speist
+### Datenerfassung muss zu den Entscheidungen passen, die sie speist
 
-**Datensammlung muss zu den Entscheidungen passen, die sie speist**: Informierte Entscheidungen brauchen Daten, die für die Frage entworfen sind, und nicht das, was die Werkzeuge zufällig exportieren. Die monatliche Entscheidung des Sponsors ist, ob weitere Mittel für Exponate freigegeben werden. Also verfolgt der Datensatz Ergebnisse von Prototypvorführungen, Abweichungen bei Baumeilensteinen, Ausgaben gegen das integrierte Budget und Nahtbereitschaft. Jedes Maß besitzt eine Definition, Quelle, verantwortliche Person und ein Aktualisierungsdatum, festgehalten in einem kleinen Datenwörterbuch. Als sich Bauleitung und Finanzleitung über Ausgaben stritten, legte das Wörterbuch es bei: Verpflichtungsbasis gegen Zahlungsbasis, einmal festgelegt, von beiden genutzt. Maße zu definieren, bevor sie zu Argumenten werden, beseitigt eine ganze Kategorie von Besprechungsverschwendung.
+**Datenerfassung muss zu den Entscheidungen passen, die sie speist**: Fundierte Entscheidungen brauchen Daten, die auf die konkrete Frage zugeschnitten sind, nicht bloß beliebige Tool-Exporte. Die monatliche Sponsorentscheidung lautet, ob weitere Ausstellungsmittel freigegeben werden; also erfasst das Datenset Prototypen-Demoergebnisse, Baumeilensteinabweichungen, Ausgaben gegen das integrierte Budget und Nahtstellenbereitschaft. Jede Kennzahl besitzt eine Definition, eine Quelle, eine verantwortliche Person und ein Aktualisierungsdatum in einem knappen Datenwörterbuch. Als Bau und Finanzen über Ausgaben stritten, klärte das Wörterbuch den Punkt dauerhaft: Bindungsbasis gegenüber Zahlungsbasis, einmal festgelegt und von beiden genutzt.
 
-Beurteilen Sie Daten danach, ob jedes Maß eine Definition, Quelle, verantwortliche Person und ein Aktualisierungsdatum trägt.
+Beurteilen Sie Daten danach, ob jede Kennzahl Definition, Quelle, Verantwortung und Aktualisierungsdatum trägt.
 
 ### Analyse verwandelt Daten in Optionen und Empfehlungen
 
-**Analyse verwandelt Daten in Optionen und Empfehlungen**: Daten zu sammeln befriedigt niemanden. Analyse vergleicht Ist Werte mit dem integrierten Plan, erklärt Abweichung mit Ursachen und stellt Optionen mit Folgen vor. Prototypvorführungen zeigen eine Verweilzeit der Besucherinnen und Besucher vierzig Prozent unter dem Ziel, also bietet die Analyse drei Optionen an: Interaktion neu gestalten, Galerieraum neu verteilen oder geringere Verweilzeit mit ausgleichenden Programmveranstaltungen akzeptieren, jede mit Kosten und Datum. Der Sponsor entscheidet über Optionen und nicht über rohe Diagramme. Analysedisziplin schützt auch vor Datentheater, wo beeindruckende Dashboards Aufwand verbrauchen und nichts ändern. Jedes Diagramm im Monatspaket muss in einer Entscheidung, einer Handlung oder einer expliziten Akzeptanz von Abweichung enden.
+**Analyse verwandelt Daten in Optionen und Empfehlungen**: Daten zu sammeln allein hilft niemandem. Analyse vergleicht Ist-Werte mit dem integrierten Plan, erklärt Abweichungen mit Ursachen und zeigt Optionen samt Folgen. Prototypendemos zeigen eine Verweildauer vierzig Prozent unter dem Zielwert; die Analyse legt daher drei Optionen vor: Interaktion neu gestalten, Galeriefläche umverteilen oder geringere Verweildauer mit Begleitprogramm akzeptieren, jeweils bepreist und terminiert. Der Sponsor entscheidet über Optionen, nicht über rohe Diagramme. Jedes Diagramm im Monatspaket muss in einer Entscheidung, einer Maßnahme oder einer ausdrücklichen Akzeptanz der Abweichung enden.
 
-Beurteilen Sie die Analyse danach, ob jede Abweichung eine Ursache, Optionen und eine Empfehlung für den Entscheidungsträger trägt.
+Beurteilen Sie die Analyse danach, ob jede Abweichung Ursache, Optionen und eine Empfehlung für die Entscheidungsstelle nennt.
 
-### Planausrichtung wird nach jeder bedeutsamen Entscheidung erneut geprüft
+### Planausrichtung wird nach jeder wesentlichen Entscheidung neu geprüft
 
-**Planausrichtung wird nach jeder bedeutsamen Entscheidung erneut geprüft**: Entscheidungen ändern den Plan, und der Plan muss sie sichtbar aufnehmen. Die Genehmigung der Neugestaltung der Interaktion fügt Kosten hinzu, verschiebt zwei Exponatmeilensteine und verbraucht Reserve, die der Förderbericht als unberührt annahm. Die Projektleitung aktualisiert den integrierten Plan, die betroffenen Komponentenpläne und das Sponsorpaket aus demselben Änderungsdatensatz und gibt dann zusammengefasste Daten neu aus. Die Prüfung der Ausrichtung fängt auch verwaiste Entscheidungen: in einer Vorführungsbesprechung genehmigte Optionen, die nie die Budgetbasislinie erreichten. Innerhalb eines Zyklus sollte jede bedeutsame Entscheidung vom Besprechungsdatensatz bis zur aktualisierten Planzeile rückverfolgbar sein. Diese Rückverfolgbarkeit ist es, die eine neue Programmleitung den Plan erben und ihm vertrauen lässt.
+**Planausrichtung wird nach jeder wesentlichen Entscheidung neu geprüft**: Entscheidungen verändern den Plan, und der Plan muss sie sichtbar aufnehmen. Die Genehmigung der Interaktionsneugestaltung erhöht Kosten, verschiebt zwei Ausstellungsmeilensteine und beansprucht Reserve, die der Förderbericht noch als frei ansah. Die Programmleitung aktualisiert den integrierten Plan, die betroffenen Komponentenpläne und das Sponsorenpaket aus demselben Änderungsprotokoll und gibt die konsolidierten Termine neu heraus. Diese Nachprüfung fängt zudem verwaiste Entscheidungen ab, die in einem Demotreffen genehmigt wurden, aber nie die Budgetbasislinie erreichten.
 
-Beurteilen Sie die Ausrichtung danach, ob jüngste Entscheidungen innerhalb eines Zyklus in aktualisierte Planzeilen zurückzuverfolgen sind.
+Beurteilen Sie die Ausrichtung danach, ob aktuelle Entscheidungen innerhalb eines Zyklus in aktualisierten Planzeilen erscheinen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Lieferrhythmus, das Datenwörterbuch und das Entscheidungspaket erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Governance mit echten Kennzahlen zuschneiden
 
-Installieren Sie den Lieferrhythmus und den Entscheidungsdatensatz für das Museumsprogramm und führen Sie dann den ersten Sponsor Entscheidungszyklus aus.
+Führen Sie Lieferrhythmus und Entscheidungsdatenset für das Museumsprogramm ein und durchlaufen Sie den ersten Entscheidungszyklus des Sponsors.
 
-1. Veröffentlichen Sie den Rhythmus: Vorführungsdaten, Bauprüfungen, Integrationsprüfpunkte und Sponsor Entscheidungspunkte mit Belegfristen.
-2. Schaffen Sie ein einseitiges Datenwörterbuch: Maß, Definition, Quellsystem, verantwortliche Person, Aktualisierungsdatum.
-3. Bauen Sie das Monatspaket um Sponsorentscheidungen herum neu auf, mit Abweichung, Ursache, Optionen und Empfehlung pro Punkt.
-4. Führen Sie die Abweichung bei der Verweilzeit durch die Optionsanalyse und halten Sie die Sponsorentscheidung im Änderungsprotokoll fest.
-5. Breiten Sie die genehmigte Entscheidung in einer Aktualisierung in integrierten Plan, Budgetbasislinie und Komponentenpläne aus.
-6. Prüfen Sie die Rückverfolgbarkeit: Nehmen Sie fünf jüngste Entscheidungen stichprobenartig und bestätigen Sie, dass jede in einer aktualisierten Planzeile erscheint.
+1. Veröffentlichen Sie den Takt: Demotermine, Bauprüfungen, Integrationspunkte und Sponsorentscheidungen mit Nachweisfristen.
+2. Erstellen Sie ein einseitiges Datenwörterbuch: Kennzahl, Definition, Quellsystem, Verantwortung, Aktualisierungsdatum.
+3. Bauen Sie das Monatspaket rund um Sponsorentscheidungen auf, mit Abweichung, Ursache, Optionen und Empfehlung je Punkt.
+4. Bearbeiten Sie die Abweichung bei der Verweildauer über eine Optionsanalyse und protokollieren Sie die Entscheidung im Änderungslog.
+5. Übertragen Sie die genehmigte Entscheidung in einem Update in den integrierten Plan, die Budgetbasislinie und die Komponentenpläne.
+6. Prüfen Sie die Rückverfolgbarkeit: Ziehen Sie fünf aktuelle Entscheidungen als Stichprobe und bestätigen Sie jede in einer aktualisierten Planzeile.
 
 ```text
 decision pack (extract, month 4)
@@ -58,34 +73,43 @@ definition check: spend on commitment basis, finance and build aligned
 action: integrated plan v4 issued, budget baseline updated
 ```
 
-Das Paket verwandelt drei widerstreitende Anekdoten in eine rückverfolgbare Entscheidung. Die Abweichung bei der Verweilzeit trifft mit Ursachen und bepreisten Optionen ein, sodass der Sponsor wählt statt zu reagieren. Die Definitionsprüfung beendet den Ausgabenstreit dauerhaft, indem sie die Messbasis im Wörterbuch festlegt. Die Neuausgabe v4 beweist, dass die Entscheidung in den Plan eintrat, was das Management vom Protokollieren trennt.
+Das Paket verwandelt drei widersprüchliche Anekdoten in eine einzige nachvollziehbare Entscheidung. Die Abweichung der Verweildauer trifft mit Ursachen und bepreisten Optionen ein, sodass der Sponsor auswählt statt bloß reagiert. Die Definitionsprüfung beendet den Ausgabenstreit dauerhaft über das Datenwörterbuch. Die Neuausgabe als Version v4 beweist, dass die Entscheidung tatsächlich im Plan angekommen ist.
 
-| Entscheidungseingabe | Quelle | Bediente Entscheidung |
+| Entscheidungsgrundlage | Quelle | Unterstützte Entscheidung |
 |---|---|---|
-| Verweilzeit bei Vorführung | Prototyp Tests | Freigabe von Exponatmitteln |
-| Meilensteinabweichung | Integrierter Terminplan | Nutzung der Baureserve |
-| Verpflichtungsausgaben | Finanzsystem | Budget Umverteilung |
+| Demo-Verweildauer | Prototypentests | Freigabe Ausstellungsmittel |
+| Meilensteinabweichung | Integrierter Terminplan | Nutzung Baureserve |
+| Mittelbindung | Finanzsystem | Budgetumschichtung |
 
-## Häufige Fehler
+## Wo Projektpläne scheitern
 
-- **Anekdoten Governance.** Widerstreitende Eindrücke ersetzen Planbelege bei jeder Sponsorbesprechung.
-- **Daten während Argumenten definieren.** Jede Seite exportiert eine andere Basis und die Besprechung wird zur Definitionsdebatte.
-- **Diagramme ohne Entscheidungen.** Dashboards, die in keiner Handlung oder Akzeptanz enden, sind Dekoration mit Lizenzen.
-- **Entscheidungen, die nie den Plan erreichen.** In Protokollen verwaiste genehmigte Änderungen verderben jedes nachgelagerte Datum.
-- **Rhythmus durch Krise.** Nur unter Druck zusammengestellte Belege treffen zu spät ein, um billig zu korrigieren.
+- **Governance nach Anekdoten.** Widersprüchliche Eindrücke ersetzen Planbelege in jeder Lenkungssitzung.
+- **Daten erst im Streit definieren.** Jede Seite exportiert eine andere Basis, und das Meeting wird zur Begriffsschlacht.
+- **Diagramme ohne Entscheidungen.** Dashboards ohne Maßnahme oder Akzeptanz sind teure Dekoration.
+- **Entscheidungen, die den Plan nie erreichen.** In Protokollen verwaiste Änderungen verfälschen jedes nachgelagerte Datum.
+- **Rhythmus erst in der Krise.** Unter Druck zusammengestellte Nachweise kommen zu spät für günstige Korrekturen.
 
-## Prüfungsschwerpunkt
+:::predict Ein Stakeholder fragt, warum zwei getrennte Teams unterschiedliche Werte für den „Fertigstellungsgrad“ desselben hybriden Programms melden. Was ist die Grundursache?
+Uneinheitliche Messdefinitionen. Vereinheitlichen Sie objektive Leistungskennzahlen (abgenommene Liefergegenstände, Burnup-Diagramme, Earned-Value-Meilensteine), damit die Leitung vergleichbare Nachweise statt subjektiver Schätzungen prüft.
+:::
 
-- Übersetzen Sie den integrierten Plan in einen Lieferrhythmus mit festen Entscheidungspunkten.
-- Definieren Sie jedes Maß einmal: Definition, Quelle, verantwortliche Person, Aktualisierungsdatum.
-- Analysieren Sie Abweichungen in Ursachen, Optionen und eine Empfehlung für den benannten Entscheidungsträger.
-- Breiten Sie jede bedeutsame Entscheidung innerhalb eines Zyklus in den integrierten Plan aus.
+:::warning Rohdaten von handlungsleitenden Informationen trennen
+Unkommentierte Tabellenkalkulationen verlangsamen Entscheidungen in Lenkungsausschüssen. Präsentieren Sie knappe Trendindikatoren, Abweichungserklärungen, prognostizierte Auswirkungen und klare Entscheidungsoptionen passend zur Zielgruppe.
+:::
 
-## Zusammenfassung
+### Kennzahlen in rechtzeitige Entscheidungen übersetzen
 
-- Lieferplanung verwandelt den integrierten Plan in einen Rhythmus: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Datensammlung muss zu den Entscheidungen passen, die sie speist: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Analyse verwandelt Daten in Optionen und Empfehlungen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Planausrichtung wird nach jeder bedeutsamen Entscheidung erneut geprüft: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Lieferrhythmus, das Datenwörterbuch und das Entscheidungspaket in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Wählen Sie eine kompakte Scorecard, die Frühindikatoren (blockierte Punkte, Fehlerentdeckungsrate, geänderte Annahmen) mit Spätindikatoren (CPI, SPI, abgenommene Liefergegenstände) verbindet. Beides gemeinsam zu betrachten erlaubt frühes Gegensteuern, statt erst nach ausgegebenem Budget vergangene Verfehlungen zu beschreiben.
+
+### Den ersten Entscheidungszyklus des Sponsors nachvollziehbar schließen
+
+Die Programmleitung verantwortet den Entscheidungskalender und das integrierte Datenwörterbuch. Die Komponentenleitungen verantworten ihre Quellkennzahlen: Die Ausstellungsleitung berichtet Verweildauer und Demoergebnisse, die Bauleitung meldet Meilensteinabweichung und Nahtstellenbereitschaft, und Finanzen berichtet Ausgaben auf vereinbarter Bindungsbasis. Die Programmleitung prüft die Definitionen vor Versand des Monatspakets, sodass niemand während der Sitzung den Nenner oder Statusmaßstab ändert.
+
+Für diesen Zyklus zeigt das Paket die beobachtete Verweildauer von 40 Prozent unter Ziel, die durch Prototypen belegte Ursache und die drei Optionen mit Kosten- und Terminfolgen. Empfohlen wird die sechswöchige Interaktionsneugestaltung zu 85k aus der einbehaltenen Reserve. Der Sponsor entscheidet über die Finanzierung; die Ausstellungsleitung verantwortet Ergebnis und Testplan der Neugestaltung; die Programmleitung verantwortet die Einarbeitung in Plan v4 und die Budgetbasislinie. Anschließend werden fünf aktuelle Entscheidungen geprüft: Jede muss von einem datierten Protokoll auf die geänderte Planzeile oder eine akzeptierte Abweichung verweisen.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Den integrierten Plan in einen Lieferrhythmus mit festen Entscheidungspunkten übersetzen.
+- Jede Kennzahl einmal definieren: Definition, Quelle, Verantwortung, Aktualisierungsdatum.
+- Abweichungen in Ursachen, Optionen und eine Empfehlung für die benannte Entscheidungsstelle analysieren.
+- Jede wesentliche Entscheidung binnen eines Zyklus in den integrierten Plan übertragen.
+:::

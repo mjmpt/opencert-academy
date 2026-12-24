@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: it
 title: "Gestire i conflitti: fonti e contesto"
-summary: "Identifichi da dove proviene il conflitto e ne legga il contesto prima di scegliere una risposta."
+summary: "Identificare da dove nasce il conflitto e leggerne il contesto prima di scegliere una risposta."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Scenario di progetto
+Un progetto comunale di digitalizzazione si blocca alla sesta settimana. Il responsabile protezione dati ferma un passaggio di migrazione citando le regole di conservazione. Il responsabile della delivery sostiene che il blocco minaccia una milestone di finanziamento. I commenti di corridoio si irrigidiscono in fazioni, ciascuna pronta a citare una diversa clausola del charter di progetto. Il project manager non dispone di un approccio scritto alla gestione dei conflitti, né di una registrazione di quando il disaccordo sia iniziato, e ha tra tre giorni una riunione direttiva in cui entrambi i responsabili chiederanno una decisione opposta. Il manager deve mappare le fonti, leggere il contesto e preparare un percorso di risoluzione realmente adottabile dal comitato direttivo.
+:::
 
-Un progetto di digitalizzazione di un consiglio comunale si blocca alla settimana sei. Il responsabile della protezione dei dati blocca un passo di migrazione, citando le regole di conservazione. Il responsabile della consegna dice che il blocco minaccia una milestone di sovvenzione. Osservazioni in corridoio si induriscono in campi, ciascun campo cita una clausola diversa della charter di progetto. Il responsabile del progetto non ha un approccio concordato alla gestione dei conflitti per scritto, nessun record di quando il disaccordo è iniziato e una riunione direttiva tra tre giorni in cui entrambi i responsabili presenteranno richieste opposte di pronunciamento. Il responsabile deve mappare le fonti, leggere il contesto e preparare una via di risoluzione che il gruppo direttivo possa davvero adottare.
+## Fonti e contesto del conflitto di progetto
 
-## Cosa è necessario sapere
+### Le fonti del conflitto stanno nella struttura, non nella personalità
 
-### Le fonti del conflitto risiedono nella struttura, non nella personalità
+**Le fonti del conflitto stanno nella struttura, non nella personalità**: la maggior parte dei conflitti di progetto risale a fonti strutturali identificabili: risorse scarse, autorità poco chiara, obiettivi contrastanti, pressione sui tempi e valori o standard professionali divergenti. Il blocco sulla protezione dati è una fonte legata agli standard, la milestone di finanziamento è una fonte di schedulazione e budget, e le citazioni del charter mostrano una fonte di autorità perché nessuno sa stabilire quale clausola prevalga. Nominare la fonte conta perché ciascuna accetta un rimedio diverso. Uno scontro sulle risorse risponde a riallocazione o sequenziamento, mentre uno scontro sugli standard risponde a un'interpretazione concordata dell'autorità responsabile. Definire un problema di standard come un problema caratteriale fa perdere settimane e danneggia la fiducia dello specialista che ha sollevato un vincolo legittimo.
 
-**Le fonti del conflitto risiedono nella struttura, non nella personalità**: La maggior parte del conflitto di progetto risale a fonti strutturali identificabili: risorse scarse, autorità incerta, obiettivi confliggenti, pressione sulla programmazione e valori o standard professionali che tirano in direzioni diverse. Il blocco della protezione dei dati è una fonte di standard, la milestone di sovvenzione è una fonte di programmazione e finanziamento e le citazioni della charter mostrano una fonte di autorità, perché nessuno sa quale clausola governa. Nominare la fonte conta perché ciascuna fonte accetta un rimedio diverso. Uno scontro di risorse risponde a riallocazione o sequenziamento, mentre uno scontro di standard risponde a una interpretazione concordata dall'autorità accountable. Chiamare problema di personalità un problema di standard spreca settimane e danneggia la fiducia nello specialista che ha sollevato un vincolo legittimo.
+Valuti l'analisi verificando se ogni segnalazione è classificata sotto una fonte strutturale con un proprietario, non sotto un'etichetta personale.
 
-Valuti l'analisi in base al fatto che ogni lamentela sia archiviata sotto una fonte strutturale con un responsabile, non sotto un'etichetta di personalità.
+### Il contesto decide quale risposta sia equa e praticabile
 
-### Il contesto decide quale risposta è giusta e praticabile
+**Il contesto decide quale risposta sia equa e praticabile**: lo stesso disaccordo richiede gestioni diverse in base a tempistica, posta in gioco, relazioni e reversibilità. Un conflitto alla sesta settimana di un progetto finanziato a scadenza fissa, con un passaggio di migrazione irreversibile, richiede un'escalation rapida verso l'autorità responsabile anziché una discussione prolungata del team. In un contesto agile flessibile con passaggi reversibili, il team può testare un piccolo esperimento e lasciare che le evidenze risolvano il dubbio. I fattori di contesto includono chi detiene i diritti decisionali, quanto presto incide la decisione, se i fatti sono condivisi e se le parti debbano continuare a collaborare ogni giorno dopo la pronuncia. Registrare questi fattori impedisce al manager di applicare una tecnica preferita a prescindere dalla situazione reale.
 
-**Il contesto decide quale risposta è giusta e praticabile**: Lo stesso disaccordo richiede gestione diversa a seconda di tempistica, posta in gioco, relazioni e reversibilità. Un conflitto alla settimana sei di un progetto a sovvenzione fissa, con un passo di migrazione irreversibile, richiede escalation anticipata all'autorità accountable invece di discussione prolungata del team. In un contesto agile flessibile con passi reversibili, il team può provare una piccola sperimentazione e lasciare che le prove risolvano l'argomento. I fattori di contesto includono chi detiene i diritti decisionali, quanto presto la decisione morde, se i fatti sono concordati e se le parti devono continuare a lavorare insieme quotidianamente dopo il pronunciamento. Registrare tali fattori impedisce al responsabile di applicare una tecnica preferita indipendentemente dalla situazione di fronte.
-
-Valuti il Suo piano elencando diritti decisionali, pressione sulla scadenza, reversibilità e relazioni di lavoro prima di nominare una tecnica.
+Valuti il piano elencando diritti decisionali, pressione sulle scadenze, reversibilità e relazioni di lavoro prima di nominare una tecnica.
 
 ### Le regole di base trasformano la frustrazione privata in comportamento discutibile
 
-**Le regole di base trasformano la frustrazione privata in comportamento discutibile**: Un team che concorda presto regole di base può nominare comportamenti senza nominare persone. Regole utili coprono come i disaccordi sono sollevati, cosa conta come prova, chi può chiedere una pausa e come le decisioni sono registrate. Il team di digitalizzazione non aveva tali regole, così le preoccupazioni viaggiavano in corridoio e diventavano campi. Introdurre regole a conflitto in corso funziona se il responsabile le inquadra come processo per tutti, leadership inclusa, e le applica alla prima questione viva invece di fare lezioni sul comportamento passato. Le regole proteggono anche gli specialisti: il responsabile della protezione dei dati può sollevare una preoccupazione sulla conservazione tramite il canale concordato invece di essere dipinto come ostruttivo per averla sollevata.
+**Le regole di base trasformano la frustrazione privata in comportamento discutibile**: un team che concorda presto le regole di base può nominare i comportamenti senza attaccare le persone. Regole utili coprono come si sollevano i disaccordi, quali evidenze contano, chi può chiedere una pausa e come si registrano le decisioni. Il team di digitalizzazione ne era privo, quindi le preoccupazioni hanno viaggiato nei corridoi trasformandosi in fazioni. Introdurre regole a conflitto avviato funziona se il manager le inquadra come processo valido per tutti, leadership inclusa, e le applica alla prima criticità viva anziché tenere lezioni sul passato. Le regole proteggono anche gli specialisti: il responsabile protezione dati può sollevare un tema di conservazione tramite il canale concordato anziché essere etichettato come ostruzionista.
 
-Valuti le regole di base in base al fatto che una preoccupazione possa essere sollevata tramite esse senza che chi la solleva sia etichettato difficile.
+Valuti le regole di base verificando se una preoccupazione può essere sollevata tramite esse senza che chi parla sia etichettato come difficile.
 
-### L'emersione anticipata batte l'esplosione tardiva
+### L'emersione precoce batte l'esplosione tardiva
 
-**L'emersione anticipata batte l'esplosione tardiva**: I conflitti diventano più costosi man mano che le posizioni si induriscono e i pubblici si moltiplicano. Una preoccupazione sollevata privatamente dopo un workshop costa una conversazione. La stessa preoccupazione sollevata in una riunione direttiva con finanziamento di sovvenzione in gioco costa credibilità e può forzare un pronunciamento pubblico che nessuna delle parti controlla. Il responsabile del progetto costruisce quindi punti di emersione di routine nel piano: un breve slot rischi e disaccordi negli standup, un registro dei conflitti riesaminato settimanalmente e una norma per cui sollevare presto una preoccupazione guadagna ringraziamenti invece di colpa. L'emersione anticipata produce anche prove migliori, perché le memorie sono fresche e il passo contestato di solito non è ancora accaduto.
+**L'emersione precoce batte l'esplosione tardiva**: i conflitti diventano più costosi man mano che le posizioni si irrigidiscono e il pubblico si amplia. Una preoccupazione sollevata in privato dopo un workshop costa una conversazione. La stessa preoccupazione portata a una riunione direttiva con un finanziamento in gioco costa credibilità e può forzare una decisione pubblica che nessuna parte controlla. Il project manager inserisce quindi punti ordinari di emersione nel piano: un breve spazio per rischi e disaccordi negli standup, un registro dei conflitti rivisto settimanalmente e la norma che segnalare presto merita ringraziamento e non colpa. L'emersione precoce produce inoltre evidenze migliori, perché la memoria è fresca e il passaggio contestato di solito non è ancora avvenuto.
 
-Valuti le abitudini di emersione da quanto presto le preoccupazioni raggiungano il registro, misurato rispetto alla data in cui accade il passo sottostante.
+Valuti l'abitudine di emersione da quanto presto le preoccupazioni entrano nel registro rispetto alla data in cui il passaggio si verifica.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il registro dei conflitti, le sue fonti e le note di contesto e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
 
-## Come funziona nella pratica
+## Diagnosticare le dispute prima che si irrigidiscano
 
-Mappi il conflitto di digitalizzazione prima della riunione direttiva e prepari il record del responsabile sulle fonti e il contesto.
+Mappare il conflitto della digitalizzazione prima della riunione direttiva e preparare il registro del manager su fonti e contesto.
 
-1. Elenchi ciascuna lamentela attiva in una riga, poi la contrassegni con la sua fonte strutturale: risorsa, autorità, obiettivo, programmazione o standard.
-2. Per la disputa sulla charter, marchi le due clausole confliggenti e nomini il ruolo autorizzato a interpretarle.
-3. Scriva i fattori di contesto accanto a ciascuna lamentela: scadenza decisionale, reversibilità, fatti concordati e relazione di lavoro continua.
-4. Bozzi cinque regole di base che coprono sollevamento preoccupazioni, prove, pause, registrazione decisioni ed escalation, e le diffonda per commento.
-5. Apra un registro dei conflitti con data di sollevamento, fonte, contesto, responsabile e prossimo passo per la disputa sulla migrazione dati.
-6. Informi entrambi i responsabili separatamente sulla via di escalation, così la riunione direttiva sente opzioni invece di ultimatum.
+1. Elencare ogni lamentela attiva in una riga, quindi assegnarne la fonte strutturale: risorsa, autorità, obiettivo, schedulazione o standard.
+2. Per la disputa sul charter, evidenziare le due clausole in conflitto e nominare il ruolo autorizzato a interpretarle.
+3. Scrivere i fattori di contesto accanto a ogni lamentela: scadenza decisionale, reversibilità, fatti concordati e relazione continuativa.
+4. Redigere cinque regole di base su segnalazione, evidenze, pause, registrazione decisionale ed escalation e condividerle per commenti.
+5. Aprire un registro dei conflitti con data, fonte, contesto, proprietario e passo successivo per la disputa sulla migrazione dati.
+6. Informare separatamente entrambi i responsabili sul percorso di escalation, così che la riunione direttiva ascolti opzioni e non ultimatum.
 
 ```text
 conflict log entry 14
@@ -57,34 +72,33 @@ decision right: data protection lead interprets retention, sponsor decides sched
 ground rule test: concern raised in log within 1 working day
 ```
 
-La voce del registro separa cosa può essere deciso da chi, cosa la versione in corridoio aveva sfumato in una singola lite. Lo standard resta con il suo specialista accountable, mentre il compromesso sulla programmazione va allo sponsor che possiede la conseguenza sul finanziamento. Il test delle regole di base rende misurabile l'emersione anticipata, così il responsabile può mostrare al gruppo direttivo che è il processo, non le personalità, a essere riparato.
+Prima della riunione direttiva tra tre giorni, chieda al responsabile protezione dati di indicare la clausola di conservazione applicabile e fornire l'interpretazione per iscritto. Mantenga sospeso il passaggio di migrazione finché l'interpretazione resta aperta, poiché lo scenario lo definisce irreversibile. In parallelo, chieda al responsabile della delivery di valorizzare la conseguenza di schedulazione rispetto alla scadenza del finanziamento a nove giorni e preparare un'opzione di riprogrammazione per lo sponsor. Chi interpreta lo standard non deve essere spinto a barattarlo, né lo specialista deve decidere il compromesso di finanziamento. La decisione direttiva può quindi registrare due fatti distinti: il percorso conforme alla conservazione e la scelta di schedulazione dello sponsor. Aggiunga data, proprietario e prossimo controllo al registro affinché i team vedano che la disputa è passata dalle voci di corridoio a una decisione responsabile.
 
-| Fonte | Rimedio tipico | Rimedio sbagliato |
+| Fonte | Rimedio tipico | Rimedio errato |
 |---|---|---|
-| Risorsa scarsa | Riallocare o sequenziare il lavoro | Esortare il team a provarci più duramente |
-| Autorità incerta | Nominare il diritto decisionale ed eseguire escalation | Votare tra voci pari |
-| Standard confliggenti | Interpretazione accountable | Pressione sulla programmazione come argomento |
+| Risorsa scarsa | Riallocare o sequenziare il lavoro | Esortare il team a impegnarsi di più |
+| Autorità poco chiara | Nominare il diritto decisionale ed escalare | Votare tra voci paritarie |
+| Standard in conflitto | Interpretazione responsabile | Usare la pressione sui tempi come argomento |
 
-## Errori comuni
+## Insidie pratiche nella delivery
 
-- **Etichettare una preoccupazione di standard come ostruzione.** Lo specialista che protegge un dovere legale è incolpato per aver fatto il lavoro.
-- **Applicare ovunque una tecnica preferita unica.** Il contesto decide la risposta, e un workshop non può risolvere una interpretazione legale.
-- **Lasciare che le preoccupazioni viaggino in corridoio.** I campi si formano in privato molto prima che il responsabile senta una versione trattabile.
-- **Scrivere regole di base solo per il team.** Le regole che esentano la leadership insegnano a tutti che le regole sono decorative.
-- **Attendere che la riunione direttiva faccia emergere i fatti.** Prove fresche presto battono posizioni provate tardi.
+- **Etichettare un problema di standard come ostruzione.** Lo specialista che tutela un dovere legale viene colpevolizzato per il proprio lavoro.
+- **Applicare sempre la stessa tecnica preferita.** Il contesto decide la risposta e un workshop non risolve un'interpretazione legale.
+- **Lasciare viaggiare i disaccordi nei corridoi.** Le fazioni si formano in privato molto prima che il manager riceva una versione gestibile.
+- **Scrivere regole valide solo per il team.** Regole che esentano la leadership insegnano a tutti che sono decorative.
+- **Attendere il comitato direttivo per far emergere i fatti.** Evidenze fresche raccolte presto battono posizioni provate tardi.
 
-## Focus sull'esame
+:::predict Due specialisti sono in disaccordo sull'uso di un componente AI di terze parti o sulla creazione di un motore di regole interno. Entrambi portano valide evidenze di rischio. Questo conflitto è dannoso?
+Non necessariamente. Il conflitto focalizzato sul compito e basato su evidenze migliora le decisioni architetturali quando viene gestito apertamente. Lo affronti presto tramite criteri strutturati di compromesso (costo, bias, manutenibilità, conformità) prima che degeneri in disputa personale.
+:::
 
-- Archivii ogni lamentela sotto una fonte strutturale prima di scegliere una risposta.
-- Registri diritti decisionali, scadenza, reversibilità e relazioni come contesto per ciascun conflitto.
-- Usi regole di base concordate così che le preoccupazioni si attacchino a comportamento e processo, non a persone.
-- Faccia emergere presto i disaccordi tramite un registro e uno slot di routine, mentre le prove sono fresche.
+:::warning Distinguere le cause radice dall'attrito superficiale
+Un tono teso allo standup riflette spesso un'ambiguità a monte come proprietà poco chiara, metriche conflittuali o scadenze irrealistiche. Diagnostichi le fonti strutturali prima di fare coaching sulle abitudini interpersonali e registri oggettivamente i fatti condivisi nel registro criticità o conflitti.
+:::
 
-## Riepilogo
-
-- Le fonti del conflitto risiedono nella struttura, non nella personalità: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il contesto decide quale risposta è giusta e praticabile: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le regole di base trasformano la frustrazione privata in comportamento discutibile: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'emersione anticipata batte l'esplosione tardiva: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul registro dei conflitti, sulle sue fonti e sulle note di contesto in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
+- Classificare ogni segnalazione sotto una fonte strutturale prima di scegliere la risposta.
+- Registrare diritti decisionali, scadenza, reversibilità e relazioni come contesto di ciascun conflitto.
+- Usare regole di base condivise affinché i rilievi riguardino comportamento e processo, non persone.
+- Far emergere presto i disaccordi con un registro e uno spazio fisso, finché le evidenze sono fresche.
+:::

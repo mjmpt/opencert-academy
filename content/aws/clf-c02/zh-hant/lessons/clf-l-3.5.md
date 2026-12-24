@@ -1,128 +1,171 @@
 ---
 id: clf-l-3.5
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
 lang: zh-hant
-title: "AWS 上的網路：VPC、子網路、安全群組、網路 ACL 與 Route 53"
-summary: "VPC 的組成方式、流量如何抵達公有與私有子網路、具狀態的安全群組與無狀態的網路 ACL 之間的差異，以及 DNS 與邊緣服務如何為使用者路由。"
+title: "AWS 上的網路服務：VPC、子網路、安全群組、網路 ACL 與 Route 53"
+summary: "了解 VPC 的配置架構、流量如何到達公用與私有子網路、具狀態安全群組與無狀態網路 ACL 的差異，以及 DNS 與邊緣服務如何路由使用者。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["subnet", "internet gateway"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control traffic to your AWS resources using security groups (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateful"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateless"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+    title: "What is Amazon Route 53? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DNS", "health checking"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["static IP addresses"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpcs.html
+    title: "describe-vpcs (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes your VPCs", "VpcId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief SaaS 入口網站 VPC 架構設計
+一家 SaaS 公司正在 `eu-west-1` 建置正式環境 VPC，並制定了四項明確規則：客戶必須能透過自動 DNS 容錯移轉連線到 `portal.example.com`、必須在子網路邊界明確封鎖惡意 IP 網段（`203.0.113.0/24`）、網頁伺服器須位於私有子網路並能向外下載作業系統修補程式，且 PostgreSQL 資料庫不可有任何網際網路暴露。分層配置 **Route 53**、**公用／私有子網路**、**NAT Gateway**、**Network ACLs** 與 **Security Groups**，即可乾淨俐落地滿足每一項要求。
+:::
 
-一家 SaaS 公司正在把客戶入口網站遷移到 AWS。網頁伺服器必須能透過負載平衡器從網際網路存取。資料庫則絕對不能從網際網路連到。資料庫伺服器仍需下載作業系統修補程式。安全團隊也想在上個月遭受攻擊後，封鎖整個網頁子網路對某個惡意 IP 範圍的存取。產品團隊則希望客戶使用 `portal.example.com` 連上入口網站，並在主站故障時自動容錯移轉。網路工程師在建置工單開始前，先畫出了設計圖。
+## 追蹤 Amazon VPC 架構中的流量路徑
 
-## 核心知識
+一個 **Amazon VPC** 涵蓋單一 **AWS Region** 並擁有選定的 CIDR 區塊（例如 `10.0.0.0/16`），內部可劃分為多個**子網路（subnets）**，且**每個子網路只會存在於恰好一個 Availability Zone 內**。
 
-### Amazon VPC
-
-**虛擬私有雲（VPC）**是位於單一區域中、邏輯上彼此隔離的虛擬網路，您可以自行選擇 IP 位址範圍，例如 `10.0.0.0/16`。在 VPC 中，您可以建立**子網路**，每個子網路各自取得範圍的一部分。**每個子網路只位於一個可用區**內，因此高可用性的設計至少要在兩個可用區中各建立子網路。
-
-| 元件 | 角色 |
-|---|---|
-| **子網路** | 位於單一可用區中的一段 IP 位址，用來放置資源 |
-| **路由表** | 決定子網路流量要前往何處的規則 |
-| **網際網路閘道** | 讓 VPC 與網際網路雙向連通 |
-| **NAT 閘道** | 讓私有子網路中的執行個體可以主動連出網際網路，同時阻擋從外部發起的連線 |
-| **VPC 端點** | 從 VPC 私有連線到 S3 等 AWS 服務，不需經過網際網路 |
-
-### 公有與私有子網路
-
-- **公有子網路**有通往網際網路閘道的路由。負載平衡器與堡壘主機會放在這裡。
-- **私有子網路**沒有通往網際網路閘道的路由。應用程式伺服器與資料庫會放在這裡。如果它們需要對外連線，例如下載修補程式，路由表會把網際網路流量導向公有子網路中的 NAT 閘道。
-
-### 安全群組與網路 ACL
-
-| | 安全群組 | 網路 ACL |
-|---|---|---|
-| 套用對象 | 執行個體或網路介面 | 子網路 |
-| 狀態 | **具狀態**：回應流量會自動允許 | **無狀態**：回應流量需要自己的規則 |
-| 規則 | 僅有允許規則 | 同時有允許與拒絕規則 |
-| 評估方式 | 所有規則一起評估 | 依編號順序評估，第一個符合的規則生效 |
-| 預設值 | 新群組：不允許任何入站流量，允許所有出站流量 | 預設 ACL 允許所有進出流量 |
-| 典型用途 | 「資料庫只接受來自網頁安全群組的 5432 連線」 | 「在整個子網路拒絕 203.0.113.0/24」 |
-
-安全群組是主要的控制機制。網路 ACL 則增加子網路層級的防護，例如拒絕某個位址範圍。安全群組做不到這一點，因為它沒有拒絕規則。
-
-### 連接網路
-
-- **VPC 對等互連**可以私下連接兩個 VPC。對等互連不具傳遞性：如果 A 與 B 互連、B 與 C 互連，A 無法透過 B 連到 C。
-- **AWS Transit Gateway** 扮演中樞，可連接多個 VPC 與地端網路。
-- **AWS Site-to-Site VPN** 與 **AWS Direct Connect** 用來把資料中心或辦公室連到 AWS，已在部署課程中說明。
-- **AWS PrivateLink** 可以把服務私下提供給其他 VPC 使用。
-
-### DNS 與邊緣網路
-
-- **Amazon Route 53** 是高可用性的 DNS 服務。它可以註冊網域名稱、回應 DNS 查詢，並執行**健康檢查**。路由政策包括簡單、加權、延遲、容錯移轉與地理位置。
-- **Amazon CloudFront** 是內容傳遞網路，會在邊緣據點快取內容。
-- **AWS Global Accelerator** 會為您的應用程式提供兩個**靜態 IP 位址**，並透過 AWS 全球網路把使用者流量導向最近的健康端點。它適合非 HTTP 應用程式，以及需要固定 IP 位址的使用者。
-
-| 服務 | 運作層級 | 最適合 |
-|---|---|---|
-| Route 53 | DNS | 網域名稱、以健康狀態為基礎的容錯移轉、延遲路由 |
-| CloudFront | 邊緣的 HTTP 快取 | 靠近使用者的靜態與動態網頁內容 |
-| Global Accelerator | 網路層，靜態任播 IP | 跨區域快速容錯移轉、TCP 或 UDP 應用程式 |
-
-## 實務運作方式
-
-網路工程師記錄網路配置。
-
-```text
-VPC portal-prod  10.0.0.0/16  eu-west-1
-
-Subnet            AZ          CIDR          Route 0.0.0.0/0 to   Holds
-public-a          eu-west-1a  10.0.0.0/24   internet gateway     ALB, NAT gateway
-public-b          eu-west-1b  10.0.1.0/24   internet gateway     ALB
-app-a             eu-west-1a  10.0.10.0/24  NAT gateway          web servers
-app-b             eu-west-1b  10.0.11.0/24  NAT gateway          web servers
-db-a              eu-west-1a  10.0.20.0/24  none                 database primary
-db-b              eu-west-1b  10.0.21.0/24  none                 database standby
-
-Security groups
-  sg-alb   inbound 443 from 0.0.0.0/0
-  sg-web   inbound 8080 from sg-alb only
-  sg-db    inbound 5432 from sg-web only
-Network ACL on public subnets
-  rule 90  deny all from 203.0.113.0/24
-  rule 100 allow all (default behavior kept)
+```oca-walkthrough
+{
+  "id": "clf-l-3-5-vpc-traffic-flow",
+  "mode": "flow",
+  "platform": "Amazon VPC Multi-Tier Networking",
+  "title": "Route 53、IGW、Network ACLs、Security Groups 與 NAT Gateway 如何保護三層式應用程式",
+  "caption": "Route 53 將主機名稱解析至已設定的公用 ALB。Internet Gateway 承載公用流量，Network ACLs 在子網路邊界進行過濾，具狀態的 Security Groups 則限制 ALB 至應用程式再至資料庫的存取。私有伺服器可透過 NAT Gateway 發起對外連線。",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    { "id": "r53", "role": "全球 DNS", "label": "Route 53 + IGW" },
+    { "id": "pub", "role": "公用子網路", "label": "NACL + ALB + NAT GW" },
+    { "id": "app", "role": "私有子網路", "label": "應用程式層 (SG 僅允許 ALB)" },
+    { "id": "db", "role": "隔離島子網路", "label": "資料庫層 (僅開放 Port 5432)" }
+  ],
+  "edges": [
+    { "from": "r53", "to": "pub", "label": "HTTPS 443" },
+    { "from": "pub", "to": "app", "label": "SG-to-SG 8080" },
+    { "from": "app", "to": "db", "label": "SG-to-SG 5432" }
+  ],
+  "steps": [
+    {
+      "label": "1. 透過健康檢查容錯移轉解析 portal.example.com（Route 53 + IGW）",
+      "note": "Route 53 會回傳已設定的 ALB DNS 記錄。當主要目標未通過已設定的健康評估時，容錯移轉路由可改為回傳備援記錄。用戶端會透過 Internet Gateway (IGW) 連線至公用 ALB。",
+      "activeNodes": ["r53"],
+      "states": { "r53": "健康檢查 = Healthy" },
+      "badge": "公用子網路的路由表具有指向 IGW 的 0.0.0.0/0 項目"
+    },
+    {
+      "label": "2. 在子網路邊界明確拒絕惡意 CIDR（Network ACL）",
+      "note": "由於 Security Groups 僅支援允許規則，請在承載 ALB 與 NAT Gateway 的公用子網路上，於規則 100（允許全部）之前新增無狀態 Network ACL 規則 90（拒絕 203.0.113.0/24）。",
+      "activeNodes": ["r53", "pub"],
+      "activeEdge": "r53->pub",
+      "states": { "pub": "規則 90 封鎖攻擊者" },
+      "badge": "NACL 為無狀態、子網路層級、具編號，且支援明確拒絕"
+    },
+    {
+      "label": "3. 串聯具狀態 Security Groups 並透過 NAT Gateway 路由修補流量",
+      "note": "私有應用程式子網路沒有直接通往 IGW 的路由。其 0.0.0.0/0 路由指向 NAT Gateway，讓主機能主動發起對外連線（例如抓取作業系統修補程式）。NAT Gateway 不會依用途過濾流量。sg-web 僅允許來自 sg-alb 的 8080 傳入流量。",
+      "activeNodes": ["pub", "app"],
+      "activeEdge": "pub->app",
+      "states": { "app": "經由 NAT GW 僅限對外發起" },
+      "badge": "Security Groups 具狀態（回應流量自動獲得允許）"
+    },
+    {
+      "label": "4. 將資料庫封裝在隔離的私有子網路內",
+      "note": "資料庫子網路沒有任何網際網路路由；sg-db 僅接受來自 sg-web 的連接埠 5432 流量。當私有子網路需要存取 S3 或 DynamoDB 而不經過網際網路時，請使用 VPC Endpoints。",
+      "activeNodes": ["app", "db"],
+      "activeEdge": "app->db",
+      "states": { "db": "無網際網路路由" },
+      "badge": "縱深防禦：私有路由搭配串聯式 Security Groups"
+    }
+  ]
+}
 ```
 
-### 為什麼資料庫是安全的
+## Security Groups 與 Network ACLs 的比較（CLF-C02 必考表）
 
-資料庫子網路沒有通往網際網路的路由，因此網際網路上的任何東西都無法連到它們。即使在 VPC 內部，資料庫的安全群組也只接受來自網頁安全群組中執行個體的 5432 連接埠連線。有兩層彼此獨立的防護保護著資料庫。位於應用程式子網路中的網頁伺服器會透過 NAT 閘道下載修補程式，但外部沒有人能主動連到它們。
+| 特性 | Security Group（安全群組） | Network ACL（網路存取控制清單） |
+|---|---|---|
+| **附加對象** | **執行個體／ENI** | **子網路（Subnet）** |
+| **狀態追蹤** | **具狀態（Stateful）**（自動允許回應流量） | **無狀態（Stateless）**（必須明確允許回應的臨時連接埠） |
+| **規則類型** | **僅允許（Allow）規則**（無法明確拒絕特定 IP） | **允許（Allow）與拒絕（Deny）規則皆可** |
+| **評估順序** | 一併評估**所有規則** | 依**規則編號遞增順序**評估（第一條相符即決定） |
+| **預設行為** | 新建 SG 拒絕所有傳入、允許所有傳出 | 預設 NACL 允許所有傳入與傳出 |
 
-### 封鎖惡意範圍
+## 跨 VPC、DNS 與邊緣網路服務
 
-安全群組無法拒絕流量，因此工程師在公有子網路的網路 ACL 中加入規則 90。由於 ACL 規則是依序評估的，規則 90 的拒絕會先於規則 100 的允許生效。
+| 服務 | 範圍／層級 | 主要職責 |
+|---|---|---|
+| **VPC Peering** | 兩個 VPC 之間的私有 1 對 1 連結 | 低延遲私有路由（**非遞移**：A 連 B 且 B 連 C，並不會連通 A 與 C） |
+| **AWS Transit Gateway** | 區域集中式網路樞紐 | 連接數十至數百個 VPC 以及地端 VPN／Direct Connect 連線，避免網狀拓撲失控 |
+| **VPC Endpoints / AWS PrivateLink** | 私有 AWS 骨幹網路連線 | 無須 IGW 或 NAT Gateway 即可私有存取 S3、DynamoDB 或合作夥伴服務 |
+| **Amazon Route 53** | 全球 DNS 與網域註冊商 | 網域註冊、DNS 路由（簡單、加權、延遲、容錯移轉、地理位置）與**健康檢查** |
+| **Amazon CloudFront** | HTTP/HTTPS CDN 邊緣快取 | 在接近全球使用者的邊緣據點快取網頁與媒體內容 |
+| **AWS Global Accelerator** | 網路層（TCP/UDP）搭配**兩個靜態 Anycast IP 位址** | 透過 AWS 骨幹網路為非 HTTP 或固定 IP 工作負載提供快速、確定的全球路由與即時容錯移轉 |
 
-### 含容錯移轉的 DNS
+透過一次限縮範圍的讀取來確認 VPC 身分與主要 CIDR：
 
-工程師在 Route 53 中為 `portal.example.com` 建立容錯移轉記錄。主要記錄指向 eu-west-1 中的負載平衡器，並搭配健康檢查；次要記錄則指向另一個區域中的靜態維護頁面。如果健康檢查失敗，Route 53 就會回應次要記錄。
-
-```text
-aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc123 --query "RouteTables[].Routes[]"
+```bash
+aws ec2 describe-vpcs \
+  --vpc-ids vpc-0123456789abcdef0 \
+  --query 'Vpcs[0].{Id:VpcId,Cidr:CidrBlock,State:State}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-工程師在建置完成後執行此指令，確認只有公有子網路會路由到網際網路閘道。
+```json
+{
+  "Id": "vpc-0123456789abcdef0",
+  "Cidr": "10.30.0.0/16",
+  "State": "available"
+}
+```
 
-## 常見誤區
+## 修改規則前先診斷整條路徑
 
-- **為了方便，把資料庫放在公有子網路。** 應使用私有子網路與安全群組參照。
-- **期待安全群組拒絕某個 IP 範圍。** 安全群組只能允許；要拒絕時請使用網路 ACL。
-- **忘記網路 ACL 的回應流量。** ACL 是無狀態的；必須允許回應用的暫時連接埠範圍。
-- **以為 NAT 閘道能讓網際網路連到私有執行個體。** 它只允許向外的連線。
-- **假設 VPC 對等互連具有傳遞性。** 若要讓多個 VPC 以中樞方式互連，請使用 Transit Gateway。
+上方的 CLI 範例是刻意縮限範圍的清冊讀取，僅能確認單一 VPC ID、其主要 CIDR 區塊以及在 `eu-west-1` 的狀態。它不會顯示有哪些子網路、哪一張路由表與子網路關聯、安全群組是否允許來源，也不會顯示 DNS 是否解析到預期的端點。標示為 `available` 的 VPC 裡面仍可能存在無法連線的資料庫，因此切勿將這筆查詢結果解讀為入口網站已可正常連線。
 
-## 考試重點
+遇到入口網站逾時，請從呼叫端一路追蹤到資料庫，並在每個邊界收集證據。首先確認 `portal.example.com` 是否解析至預期的公用端點，且所有 Route 53 健康檢查或容錯移轉記錄都指向正確目標。接著找出負載平衡器所在的子網路，檢查該子網路關聯的路由表。公用子網路需要指向 Internet Gateway 的路由，以及適當的公用位址路徑以承載網際網路來源流量。私有應用程式子網路通常會透過 NAT Gateway 執行對外套件更新，但該路由不會允許網際網路主動發起連向應用程式的連線。資料庫子網路更不應該僅因應用程式需要存取資料庫，就配置公用路由。
 
-- 說明 VPC、子網路、路由表、網際網路閘道與 NAT 閘道。
-- 區分安全群組（具狀態、執行個體層級、僅允許）與網路 ACL（無狀態、子網路層級、允許與拒絕）。
-- 正確地把資源放在公有或私有子網路中。
-- 知道 Route 53 負責 DNS、網域註冊與以健康狀態為基礎的路由。
-- 為邊緣傳遞與快速全球路由選擇 CloudFront 或 Global Accelerator。
+接著針對確切的五元組（five-tuple）測試安全控制：來源位址、來源連接埠、目的位址、目的連接埠與通訊協定。當架構採用串聯設計時，資料庫 ENI 上的安全群組應允許來自應用程式安全群組的 TCP 5432 流量。安全群組具狀態，因此已允許連線的回應流量會自動獲得追蹤。Network ACL 則為無狀態且關聯於子網路，因此其依序排列的傳入與傳出規則必須同時放行去程與回程封包。即使自訂 ACL 允許傳入 5432，只要阻擋了回應路徑，依然會造成逾時。NACL 也不能用來取代限縮資料庫安全群組的動作。
 
-## 總結
+請善用觀察結果區分可能原因。如果 DNS 回傳了錯誤位址，修改路由規則並不會修好用戶端。如果解析正確但封包從未抵達負載平衡器，請檢查公用路由、位址指派與子網路傳入 ACL。如果負載平衡器健康但應用程式無法開啟 TCP 5432，請驗證應用程式至資料庫的路由、兩端的安全群組、NACL 回程連接埠以及資料庫接聽程式狀態。記錄時間戳記與來源／目的資訊，以便比對日誌條目。一次成功的 TCP 交握僅證明從該測試位置具備傳輸層可達性，並不能證明應用程式持有有效的資料庫憑證或查詢本身正確。
 
-- VPC 是您在區域中的隔離網路；每個子網路都位於一個可用區中。
-- 公有子網路會路由到網際網路閘道；私有子網路只透過 NAT 閘道進行對外連線。
-- 安全群組是位於執行個體上、具狀態且只能允許的防火牆；網路 ACL 則是無狀態、位於子網路層級、可以拒絕的規則。
-- VPC 對等互連連接兩個 VPC；Transit Gateway 則透過中樞連接多個網路。
-- Route 53 負責 DNS 與容錯移轉；CloudFront 在邊緣快取內容；Global Accelerator 透過 AWS 網路提供靜態 IP。
+進行變更前，請先擷取現有的路由表關聯與規則順序。每次僅執行一項核准的變更，再從同一個來源重複相同測試。如果結果變得更糟，請回復該項特定變更，切勿一口氣開放所有傳入流量。請避免為了診斷方便而對資料庫管理開放 `0.0.0.0/0`；過於寬鬆的允許規則會掩蓋真正的路徑錯誤，同時讓服務暴露給非預期來源。復原之後，請記錄實際阻擋路徑的控制項目，並在部署審查中加入迴歸檢查。
+
+針對變更視窗紀錄，請一併包含用戶端子網路與 AZ、解析出的目的位址、測試時間、路由表 ID、相關安全群組 ID 以及 NACL 規則編號。使用同一組用戶端與目標比對一次變更前後的請求。簡短的封包擷取或連線日誌能顯示 SYN 是否抵達目標、回應是否返回，但無法取代檢查應用程式驗證或資料庫健康狀態。請設定客觀的停止條件（例如五分鐘測試視窗內未完成成功交握），並註明誰有權核准回復。第一條路徑打通後，請再次檢查第二個子網路，避免誤把單一 AZ 路由修復當作完整修正。編輯前先保存舊有關聯與規則的主控台或 CLI 快照，能讓維運人員擁有一份精準且可逆的變更計畫，也方便下一位值班工程師追蹤。
+
+:::predict 檢查前先預測：某位安全工程師需要在整個公用子網路層級**明確封鎖**來自單一惡意 CIDR（`203.0.113.0/24`）的所有傳入封包。他應該將拒絕（Deny）規則加到 **Security Group** 還是 **Network ACL**？
+**加到 Network ACL。** **Security Groups 僅支援允許（Allow）規則**，無法建立明確拒絕規則。**Network ACLs** 運作在子網路邊界，會依編號遞增順序評估允許與拒絕規則。
+:::
+
+:::warning VPC 與邊緣網路考試陷阱
+- **誤以為 NAT Gateway 能讓網際網路主動連線到私有執行個體**：NAT Gateway 僅允許由私有端**主動對外發起**的連線。
+- **在自訂 Network ACL 上忘記設定回程流量規則**：NACL 是**無狀態**的，因此傳入與傳出的回應規則都必須成對設定。
+- **混淆 CloudFront 與 Global Accelerator**：**CloudFront** 在邊緣據點快取 HTTP 內容；**Global Accelerator** 則提供**兩個靜態 IP 位址**並透過 AWS 全球網路路由 TCP/UDP 流量。
+:::
+
+:::exam-lens CLF-C02 Domain 3 (clf-3.5) 檢查重點
+- 掌握 VPC 基本元件：**VPC**（1 個 Region）、**Subnet**（1 個 AZ）、**Internet Gateway**（公用子網路雙向網際網路）、**NAT Gateway**（私有子網路僅限對外網際網路）、**VPC Endpoint**（私有存取 AWS 服務）。
+- 精通 **Security Groups**（執行個體層級、**具狀態**、**僅允許**）與 **Network ACLs**（子網路層級、**無狀態**、具編號之**允許與拒絕**）。
+- 區分 **VPC Peering**（非遞移 1 對 1）與 **Transit Gateway**（集中樞紐），以及 **Route 53**（DNS + 健康檢查）、**CloudFront**（CDN 快取）與 **Global Accelerator**（透過 AWS 網路的靜態 IP）。
+:::

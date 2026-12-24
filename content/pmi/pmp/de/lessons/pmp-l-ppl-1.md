@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
 lang: de
 title: "Eine gemeinsame Vision entwickeln"
-summary: "Schaffen und pflegen Sie eine gemeinsame Projektvision, die wichtige Stakeholder wiederholen und für Entscheidungen nutzen können."
+summary: "Schaffen und pflegen Sie eine geteilte Projektvision, die zentrale Stakeholder wiedergeben und für Entscheidungen nutzen können."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Eine regionale Krankenhausgruppe startet ein Projekt zum Ersatz der Terminplanung über neun Kliniken. Der Sponsor beschreibt Erfolg als weniger leere Zeitfenster. Klinikleitungen beschreiben Erfolg als kürzere Telefonwarteschlangen. Die Chirurgie beschreibt Erfolg als geschützte OP-Zeiten. Die Projektleitung entdeckt drei verschiedene Präsentationen im Umlauf, die jeweils behaupten, die Projektvision zu nennen, und der Lenkungsausschuss ist sich uneins, ob eine vorgeschlagene Self-Service-Buchung die Vision stützt oder von ihr ablenkt. Die Leitung muss einen gemeinsamen Visionssatz entwickeln, ihn an echten Entscheidungen testen und aktuell halten, wenn sich die Prioritäten während der Einführung verschieben.
+:::
 
-Eine regionale Krankenhausgruppe startet ein Projekt zur Ersetzung der Terminplanung in neun Kliniken. Der Sponsor beschreibt Erfolg als weniger freie Termine. Klinikleitungen beschreiben Erfolg als kürzere Telefonwarteschlangen. Chirurginnen und Chirurgen beschreiben Erfolg als geschützte Operationszeit. Die Projektleitung findet drei verschiedene Foliensätze im Umlauf, von denen jeder behauptet, die Projektvision zu formulieren, und die Lenkungsgruppe kann sich nicht darauf einigen, ob eine vorgeschlagene Funktion zur Selbstbuchung die Vision unterstützt oder von ihr ablenkt. Die Projektleitung muss einen gemeinsamen Visionssatz bilden, ihn an aktuellen Entscheidungen prüfen und ihn aktuell halten, während sich die Prioritäten der Kliniken während der Einführung verschieben.
-
-## Was Sie wissen müssen
+## Grundlagen einer gemeinsamen Vision
 
 ### Eine gemeinsame Vision benennt das Ergebnis in klaren Worten
 
-**Eine gemeinsame Vision benennt das Ergebnis in klaren Worten**: Eine gemeinsame Vision ist eine kurze Aussage über den zukünftigen Zustand, den das Projekt schaffen soll, geschrieben so, dass ein vielbeschäftigter Stakeholder sie genau wiederholen kann, ohne die Charta zu öffnen. Sie benennt die Nutznießer, das Ergebnis, das sich verbessert, und das Maß, das die Verbesserung beweist, und sie vermeidet Produktmerkmale und interne Methodensprache. Im Krankenhausfall könnte eine brauchbare Vision lauten: Patienten in jeder Klinik erhalten schneller einen passenden Termin, mit halbierten Leerterminen innerhalb von sechs Monaten. Jedes Wort darin lässt sich an Klinikdaten prüfen. Eine Vision, die nur die neue Software benennt, kann Streit über Merkmale nicht beilegen, weil jede Gruppe hinter denselben Worten ein anderes System vorstellt.
+**Eine gemeinsame Vision benennt das Ergebnis in klaren Worten**: Eine gemeinsame Vision ist eine kurze Beschreibung des künftigen Zustands, den das Projekt schaffen soll, so formuliert, dass vielbeschäftigte Stakeholder sie korrekt wiedergeben können, ohne den Projektauftrag zu öffnen. Sie nennt die begünstigte Gruppe, das verbesserte Ergebnis und die Kennzahl, die den Fortschritt belegt, ohne Produktfunktionen oder interne Methodensprache. Im Krankenhausfall könnte eine tragfähige Vision lauten: Patientinnen und Patienten in jeder Klinik erhalten schneller einen passenden Termin, und leere Zeitfenster sinken binnen sechs Monaten um die Hälfte. Jedes Wort lässt sich anhand von Klinikdaten prüfen. Eine Vision, die nur die neue Software nennt, kann Funktionsstreits nicht lösen, weil jede Gruppe ein anderes System dahinter sieht.
 
-Beurteilen Sie eine Vision, indem Sie zwei Stakeholder bitten, sie getrennt zu wiederholen, und vergleichen Sie die Wiederholung dann mit dem Maß auf der Seite.
+Beurteilen Sie eine Vision, indem Sie zwei Stakeholder getrennt bitten, sie wiederzugeben, und die Aussagen mit der Kennzahl vergleichen.
 
 ### Die Vision zu fördern bedeutet, sie in Entscheidungen zu nutzen
 
-**Die Vision zu fördern bedeutet, sie in Entscheidungen zu nutzen**: Förderung ist kein Einführungsplakat und keine einmalige Auftaktansprache. Die Projektleitung wiederholt die Vision in Lenkungsbesprechungen, eröffnet Entscheidungspapiere mit dem Ergebnis, dem sie dienen, und bittet jeden Vorschlag anzugeben, welchen Teil der Vision er voranbringt. Wenn eine Funktion zur Selbstbuchung vorgeschlagen wird, lautet die Prüfung, ob sie den Weg zu einem passenden Termin für Patienten verkürzt, die mit der telefonischen Buchung Schwierigkeiten haben, und nicht, ob die Funktion modern oder billig zu erstellen ist. Wiederholte Nutzung lehrt die Stakeholder, dass die Vision ein arbeitender Filter ist. Innerhalb von zwei Besprechungszyklen beginnen die Beteiligten, Vorschläge bereits auf die Vision bezogen einzubringen. Das verringert späte Überraschungen und schützt knappe Analysezeit für echte Abwägungen.
+**Die Vision zu fördern bedeutet, sie in Entscheidungen zu nutzen**: Förderung ist kein Startplakat und keine einzelne Auftaktrede. Die Projektleitung wiederholt die Vision in Lenkungssitzungen, eröffnet Entscheidungsvorlagen mit dem angestrebten Ergebnis und verlangt von jedem Vorschlag die Angabe, welchen Teil der Vision er voranbringt. Bei der Self-Service-Funktion lautet der Test, ob sie den Weg zu einem passenden Termin für Personen verkürzt, die am Telefon Schwierigkeiten haben, und nicht, ob die Funktion modern oder günstig ist. Wiederholte Nutzung lehrt Stakeholder, dass die Vision ein Arbeitsfilter ist. Nach zwei Sitzungszyklen bringen Beteiligte Vorschläge bereits auf die Vision bezogen mit.
 
-Beurteilen Sie die Förderung danach, ob Vorschläge bereits auf die Vision bezogen eintreffen, und nicht danach, wie viele Plakate gedruckt wurden.
+Beurteilen Sie die Förderung danach, ob Vorschläge bereits an der Vision ausgerichtet eintreffen, statt an der Zahl gedruckter Plakate.
 
-### Die Vision aktuell zu halten ist eine verwaltete Tätigkeit
+### Die Vision aktuell zu halten ist eine gesteuerte Aufgabe
 
-**Die Vision aktuell zu halten ist eine verwaltete Tätigkeit**: Eine bei der Initiierung geschriebene Vision veraltet, wenn Vorschriften, Finanzierung, Nachfragemuster oder organisatorische Prioritäten sich ändern. Sie aktuell zu halten bedeutet, sie an Phasentoren und nach bedeutsamen externen Ereignissen zu prüfen und dann festzuhalten, was gleich blieb und welche Formulierung sich änderte. Wenn die Verringerung von Leerterminen aufhört, wichtig zu sein, weil Wartelisten zur bindenden Einschränkung werden, sollte die Vision sich zur Wartezeit hin verschieben und das offen sagen. Das stille Abdriften ist die Gefahr: Teams bauen weiter auf den alten Satz hin, während die Führung stillschweigend den neuen erwartet. Eine datierte Visionzeile in der Projektakte, die jedes Quartal geprüft wird, verhindert dieses Abdriften und gibt neuen Teammitgliedern den aktuellen Grund für die Arbeit.
+**Die Vision aktuell zu halten ist eine gesteuerte Aufgabe**: Eine zum Projektstart geschriebene Vision veraltet, sobald sich Vorschriften, Finanzierung, Nachfrage oder Unternehmensprioritäten ändern. Sie aktuell zu halten heißt, sie an Phasen-Gates und nach wesentlichen externen Ereignissen zu prüfen und festzuhalten, was gleich blieb und was umformuliert wurde. Wenn leere Zeitfenster unwichtiger werden, weil Wartelisten zum Engpass werden, sollte sich die Vision offen auf Wartezeit verschieben. Stille Drift ist die Gefahr: Teams bauen weiter auf den alten Satz hin, während die Führung still einen neuen erwartet. Eine datierte Visionszeile mit vierteljährlicher Prüfung verhindert diese Drift.
 
-Beurteilen Sie die Aktualität nach dem Prüfungsdatum auf der Visionsaussage, und nicht nach dem Vertrauen in das ursprüngliche Workshop Erlebnis.
+Beurteilen Sie die Aktualität anhand des Prüfdatums auf der Visionserklärung, nicht anhand des Vertrauens in den Startworkshop.
 
-### Missverständnisse gehen meist auf eine verborgene Grundursache zurück
+### Missverständnisse haben meist eine verborgene Grundursache
 
-**Missverständnisse gehen meist auf eine verborgene Grundursache zurück**: Wenn Stakeholder die Vision unterschiedlich wiederholen, kommt die Lücke selten aus Nachlässigkeit. Die üblichen Ursachen sind ein Ergebniswort mit unterschiedlicher Bedeutung für verschiedene Gruppen, ein unausgesprochener Nutznießer oder ein Maß, das niemand verantwortet. Die Lage aufzuschlüsseln bedeutet, die uneinigen Parteien zu befragen, ihre Wiederholungen Wort für Wort zu vergleichen und den genauen abweichenden Begriff zu benennen. In einer Klinik bedeutete früher am Telefon schneller, in einer anderen klinisch schneller. Sobald die Abweichung benannt ist, schreibt die Projektleitung diesen Begriff mit einer gemeinsamen Definition und einem klinikvereinbarten Maß neu. Die Behandlung des Symptoms mit mehr Kommunikation wiederholt die Verwirrung; die Behebung des Grundbegriffs beseitigt sie.
+**Missverständnisse haben meist eine verborgene Grundursache**: Wenn Stakeholder die Vision unterschiedlich wiedergeben, liegt das selten an Nachlässigkeit. Häufige Ursachen sind ein Ergebnisbegriff mit verschiedener Bedeutung je Gruppe, eine unausgesprochene Zielgruppe oder eine Kennzahl ohne Verantwortung. Die Analyse befragt die uneinigen Seiten, vergleicht ihre Formulierungen Wort für Wort und benennt genau den Begriff, der auseinanderlief. In einer Klinik hieß „schneller“ schneller am Telefon, in einer anderen klinisch schneller. Sobald die Abweichung benannt ist, wird der Begriff mit gemeinsamer Definition und abgestimmter Kennzahl neu gefasst. Mehr Kommunikation über denselben unklaren Begriff vertieft die Verwirrung.
 
-Beurteilen Sie die Diagnose danach, ob Sie auf den einzelnen Begriff oder das einzelne Maß zeigen können, an dem die Wiederholungen auseinanderliefen.
+Beurteilen Sie die Diagnose danach, ob Sie den einzelnen Begriff oder die Kennzahl benennen können, an dem die Aussagen abwichen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Datensatz zur gemeinsamen Vision und seine Lenkungsentscheidungen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Das Team auf ein Ergebnis ausrichten
 
-Bilden Sie den Datensatz zur gemeinsamen Vision für das Projekt zur Krankenhaus Terminplanung und prüfen Sie ihn an dem umstrittenen Vorschlag zur Selbstbuchung.
+Erstellen Sie die gemeinsame Visionsaufzeichnung für die Klinik-Terminplanung und testen Sie sie am umstrittenen Self-Service-Vorschlag.
 
-1. Sammeln Sie die drei vorhandenen Formulierungen der Vision und listen Sie jedes Ergebnis, jeden Nutznießer und jedes Maß auf, das jede einzelne behauptet.
-2. Entwerfen Sie einen Visionssatz mit Nutznießer, Ergebnis, Maß und Zeithorizont und lesen Sie ihn einer Person aus jeder Klinikgruppe laut vor.
-3. Schreiben Sie jeden Begriff neu, den die Lesenden unterschiedlich auslegen, und fügen Sie die gemeinsame Definition neben dem Satz in der Projektakte hinzu.
-4. Beziehen Sie den Vorschlag zur Selbstbuchung in zwei Zeilen auf die Vision: das Ergebnis, das er voranbringt, und das Maß, das sich bewegen würde.
-5. Setzen Sie die Visionzeile, ihr Prüfungsdatum und ihre verantwortliche Person an den Anfang der Vorlage für das Lenkungspaket.
-6. Halten Sie die Lenkungsentscheidung zum Vorschlag gegen die Vision fest, damit der Filter öffentlich arbeiten sichtbar wird.
+1. Sammeln Sie die drei bisherigen Visionsformulierungen und listen Sie alle genannten Ergebnisse, Zielgruppen und Kennzahlen auf.
+2. Entwerfen Sie einen Visionssatz mit Zielgruppe, Ergebnis, Kennzahl und Zeithorizont und lesen Sie ihn je einer Person aus jeder Klinikgruppe vor.
+3. Überarbeiten Sie jeden unterschiedlich verstandenen Begriff und ergänzen Sie die gemeinsame Definition daneben im Projektprotokoll.
+4. Ordnen Sie den Self-Service-Vorschlag in zwei Zeilen der Vision zu: dem geförderten Ergebnis und der bewegten Kennzahl.
+5. Platzieren Sie die Visionszeile, ihr Prüfdatum und die Verantwortung oben auf der Vorlage für den Lenkungsausschuss.
+6. Protokollieren Sie die Entscheidung zum Vorschlag gegen die Vision, damit der Filter öffentlich sichtbar wirkt.
 
 ```text
 vision: patients in every clinic get a suitable appointment sooner
@@ -57,34 +72,33 @@ proposal test: self service booking for patients who struggle by phone
 decision rule: approve only if the appointment measure improves
 ```
 
-Das Artefakt verwandelt die Vision von einem Slogan in einen Entscheidungsfilter. Die Maßzeile hindert jede Klinikgruppe daran, früher in einer eigenen Bedeutung zu übersetzen. Verantwortliche Person und Prüfrhythmus halten den Satz aktuell, wenn Wartelisten die Leertermine als hauptsächliche Einschränkung ersetzen. Die Entscheidungsregel gibt der Lenkungsgruppe eine Prüfung an die Hand, die sie in unter einer Minute auf jeden Vorschlag anwenden kann.
+Vergleichen Sie bei jeder Lenkungssitzung die Kennzahl für leere Zeitfenster mit derselben Basislinie und berichten Sie sie über alle neun Kliniken hinweg, nicht nur als Gesamtwert. Eine regionale Verbesserung kann eine Klinik verdecken, in der sich der Zugang verschlechterte; die Verantwortung sollte daher sowohl Gesamtwert als auch Klinikebene zeigen, bevor Self-Service skaliert wird. Der Vorschlag ist nicht schon erfolgreich, weil die Funktion ausgeliefert wurde oder Buchungen online liefen. Das Entscheidungsprotokoll hält fest, ob sich die vereinbarte Kennzahl bewegte, welche Patientengruppen profitierten und welche Barrierefreiheits- oder Telefonnachweise noch offen sind.
 
-| Element der Vision | Gute Form | Fehlerhafte Form |
+| Visionselement | Gute Form | Fehlerform |
 |---|---|---|
-| Ergebnis | Weniger Leertermine, kürzere Wartezeiten | Neue Terminplanungssoftware geliefert |
-| Nutznießer | Patienten in allen neun Kliniken | Nutzer, unbenannt |
-| Maß | Leertermine in 6 Monaten um 50 Prozent gesenkt | Erfolg nur bei der Einführung definiert |
+| Ergebnis | Weniger leere Zeitfenster, kürzere Wartezeiten | Neue Terminsoftware geliefert |
+| Begünstigte | Patientinnen und Patienten in allen neun Kliniken | Unbenannte Nutzende |
+| Kennzahl | Leere Zeitfenster minus 50 Prozent in 6 Monaten | Erfolg erst beim Start definiert |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Die Vision als Produktliste schreiben.** Merkmale können Prioritätsstreit nicht beilegen, weil jede Gruppe sich ein anderes Produkt dahinter vorstellt.
-- **Die Förderung als Einführungsevent behandeln.** Eine Vision, die einmal beim Auftakt genutzt wurde, hat keine Kraft, wenn die erste umstrittene Entscheidung eintrifft.
-- **Die Vision still abdriften lassen.** Teams bauen auf alte Formulierung hin, während Führungskräfte neue Ergebnisse erwarten, und beide Seiten fühlen sich betrogen.
-- **Kommunikation wiederholen, wenn Begriffe auseinanderlaufen.** Mehr Nachrichten mit demselben mehrdeutigen Wort vertiefen das Missverständnis.
-- **Das Maß ohne Verantwortliche lassen.** Niemand beobachtet die Zahl, also bemerkt niemand, wann die Vision nicht mehr der Wirklichkeit entspricht.
+- **Die Vision als Produktliste schreiben.** Funktionen lösen keine Prioritätsstreits, weil jede Gruppe ein anderes Produkt imaginiert.
+- **Förderung als Startevent behandeln.** Eine nur beim Kickoff genutzte Vision hat bei der ersten umstrittenen Entscheidung keine Kraft.
+- **Stille Drift zulassen.** Teams bauen für alten Wortlaut, während Leitungen neue Ergebnisse erwarten.
+- **Bei abweichenden Begriffen lauter kommunizieren.** Mehr Nachrichten mit demselben unklaren Wort vertiefen das Missverständnis.
+- **Die Kennzahl ohne Verantwortung lassen.** Niemand verfolgt die Zahl, und niemand bemerkt den Verlust der Passung.
 
-## Prüfungsschwerpunkt
+:::predict Mitten in einer hybriden Einführung optimiert ein Teilteam seine Sprint-Velocity, indem es Barrierefreiheitsprüfungen überspringt, die zur gemeinsamen Produktvision gehören. Was sollte die Projektleitung zuerst überprüfen?
+Überprüfen Sie die gemeinsame Vision und die Definition of Done mit dem gesamten Team, damit lokale Effizienzziele an dem gemeinsam vereinbarten Kundenergebnis verankert bleiben.
+:::
 
-- Formulieren Sie Nutznießer, Ergebnis, Maß und Horizont in einem Satz, den ein Stakeholder wiederholen kann.
-- Nutzen Sie die Vision als Eröffnungsprüfung für jeden umstrittenen Vorschlag, und zwar öffentlich.
-- Prüfen Sie die Vision an Phasentoren und nach größeren externen Änderungen und datieren Sie die Änderung.
-- Wenn Wiederholungen auseinanderlaufen, finden Sie den genauen Begriff oder das genaue Maß, das es verursachte, und korrigieren Sie diesen Begriff.
+:::warning Visionserklärungen prüfbar halten
+Ein Slogan, der keinen realen Zielkonflikt zwischen Umfang, Tempo und Qualität lösen kann, versagt unter Lieferdruck. Verankern Sie die Vision in messbaren Erfolgskriterien und prüfen Sie sie neu, sobald sich Sponsoren, Vorschriften oder zentrale KI-Annahmen ändern.
+:::
 
-## Zusammenfassung
-
-- Eine gemeinsame Vision benennt das Ergebnis in klaren Worten: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Die Vision zu fördern bedeutet, sie in Entscheidungen zu nutzen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Die Vision aktuell zu halten ist eine verwaltete Tätigkeit: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Missverständnisse gehen meist auf eine verborgene Grundursache zurück: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Datensatz zur gemeinsamen Vision und seine Lenkungsentscheidungen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Begünstigte, Ergebnis, Kennzahl und Zeithorizont in einem wiederholbaren Satz nennen.
+- Die Vision öffentlich als Eingangstest für jeden umstrittenen Vorschlag einsetzen.
+- Die Vision an Gates und nach wesentlichen externen Änderungen prüfen und datieren.
+- Bei abweichenden Wiedergaben genau den Begriff oder die Kennzahl finden und korrigieren.
+:::

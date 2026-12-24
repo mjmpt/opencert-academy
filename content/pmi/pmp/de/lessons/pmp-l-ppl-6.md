@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
 lang: de
-title: "Erwartungen der Stakeholder verwalten"
-summary: "Verfolgen Sie Erwartungen interner und externer Kunden, überwachen Sie die Zufriedenheit und reagieren Sie, wenn Bedürfnisse sich verschieben."
+title: "Stakeholder-Erwartungen steuern"
+summary: "Verfolgen Sie interne und externe Kundenerwartungen, überwachen Sie Zufriedenheit und reagieren Sie bei sich wandelnden Bedürfnissen."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Die Neugestaltung eines kommunalen Baugenehmigungsverfahrens dient Bürgerinnen und Bürgern, die Anträge stellen, sowie internen Sachbearbeitenden, die sie bearbeiten. Antragstellende erwarten eine Entscheidung binnen fünfzehn Tagen; die Gemeindecharta verspricht zwanzig. Das Personal erwartet, dass der neue Ablauf doppelte Datenerfassung beseitigt, was das erste Release noch nicht leistet. Umfragen zeigen zufriedene Antragstellende dank klarerer Formulare, während der Frust im Team wächst und ein Bauverband das Verfahren öffentlich als langsam kritisiert. Die Projektleitung muss beide Kundengruppen getrennt verfolgen, Zufriedenheit mit Belegen überwachen und sichtbar nachsteuern.
+:::
 
-Eine kommunale Neugestaltung des Genehmigungsdienstes bedient Einwohnerinnen und Einwohner, die Baugenehmigungen beantragen, und interne Mitarbeitende, die sie bearbeiten. Einwohnerinnen und Einwohner erwarten eine Entscheidung in fünfzehn Tagen. Die Gemeindesatzung verspricht zwanzig. Bearbeitende Mitarbeitende erwarten, dass der neue Arbeitsablauf doppelte Dateneingabe beseitigt, was die erste Freigabe nicht tut. Zufriedenheitsumfragen zeigen zufriedene Einwohnerinnen und Einwohner mit klareren Formularen, während der Ärger der Mitarbeitenden wächst, und ein externer Entwicklerverband veröffentlicht Kritik, das Projekt sei langsam. Die Dienstleitung muss die Erwartungen beider Kundengruppen getrennt verfolgen, die Zufriedenheit mit Belegen überwachen und mit sichtbaren Anpassungen reagieren statt mit einem einzigen beruhigenden Rundbrief.
+## Sich wandelnde Stakeholder-Erwartungen steuern
 
-## Was Sie wissen müssen
+### Interne und externe Kundschaft erwarten Unterschiedliches
 
-### Interne und externe Kunden erwarten Unterschiedliches
+**Interne und externe Kundschaft erwarten Unterschiedliches**: Projekte bedienen externe Kundschaft, die das Ergebnis nutzt, und interne Kundschaft, die es betreibt oder darauf angewiesen ist, und ihre Erwartungen weichen planbar voneinander ab. Antragstellende bewerten Genehmigungen nach Tempo und Klarheit. Sachbearbeitende bewerten den Ablauf nach Aufwand, Fehlerquote und der Frage, ob die Schulung zu den echten Bildschirmmasken passt. Erwartungsmanagement beginnt damit, beide Gruppen getrennt in ihren eigenen Begriffen aufzulisten, statt sie zu einem Mischwert zu mitteln, der eine scheiternde Gruppe verdeckt. Der Mischwert im Genehmigungsprojekt stand auf Gelb, während die Einsatzbereitschaft des Personals still auf Rot kippte und das erste Release beinahe in eine unvorbereitete Fachabteilung gestartet wäre, nur weil der Durchschnitt akzeptabel aussah.
 
-**Interne und externe Kunden erwarten Unterschiedliches**: Projekte bedienen externe Kunden, die das Produkt erhalten, und interne Kunden, die es betreiben oder davon abhängen, und ihre Erwartungen divergieren vorhersehbar. Einwohnerinnen und Einwohner beurteilen Genehmigungen nach Geschwindigkeit und Klarheit. Bearbeitende Mitarbeitende beurteilen den Arbeitsablauf nach Aufwand, Fehlerraten und ob die Schulung zu den Bildschirmen passt. Erwartungen zu verwalten beginnt damit, beide Gruppen getrennt aufzulisten, mit ihren Erwartungen in ihren eigenen Worten, statt sie zu einem gemischten Zufriedenheitswert zu mitteln, der eine scheiternde Gruppe verbirgt. Der gemischte Wert im Genehmigungsprojekt las sich als amber, während die Bereitschaft der Mitarbeitenden still auf rot drehte, und die erste Freigabe wäre beinahe in einem unvorbereiteten Backoffice gestartet, weil der Durchschnitt akzeptabel aussah.
+Beurteilen Sie die Verfolgung danach, ob interne und externe Erwartungen getrennt geführt und gemessen werden.
 
-Beurteilen Sie die Verfolgung danach, ob interne und externe Erwartungen getrennt aufgelistet und gemessen werden.
+### Ausrichtung an Erwartungen muss Lieferdruck standhalten
 
-### Ausrichtung an Erwartungen muss Lieferdruck überleben
+**Ausrichtung an Erwartungen muss Lieferdruck standhalten**: Erwartungsmanagement wird genau dann geprüft, wenn Lieferdruck das Team verlockt, genannte Ergebnisse stillschweigend abzubauen. Die verlockende Abkürzung im Genehmigungsprojekt war es, mit doppelter Datenerfassung zu starten und dies als schrittweise Verbesserung zu bezeichnen. Genau das hätte die zentrale Erwartung des Personals gebrochen, für die die Neugestaltung überhaupt angestoßen wurde. Wer Ergebnisse ausgerichtet hält, prüft jede Release-Entscheidung gegen beide Erwartungslisten und dokumentiert jede bewusste Lücke mit Ausgleichsmaßnahme und festem Datum. Antragstellende können auf den vollständigen Wegfall der Doppelerfassung warten, wenn man es ihnen offen sagt, während interne Teams eine spürbare Übergangshilfe erhalten, etwa ein Makro, das wiederholte Felder vorab ausfüllt. Stille Abstriche tauchen später fast immer im ungünstigsten Moment als Vertrauensbruch wieder auf.
 
-**Ausrichtung an Erwartungen muss Lieferdruck überleben**: Die Verwaltung von Erwartungen wird geprüft, wenn Lieferdruck das Team versucht, erklärte Ergebnisse still einzutauschen. Die verlockende Abkürzung bei der Genehmigung war, mit intakter doppelter Eingabe zu starten und es eine phasenweise Verbesserung zu nennen. Das hätte die Erwartung der Mitarbeitenden gebrochen, die die Neugestaltung lohnenswert machte. Ergebnisse ausgerichtet zu halten bedeutet, jede Freigabeentscheidung gegen beide Erwartungslisten zu prüfen und jede bewusste Lücke mit einer ausgleichenden Maßnahme und einem Datum festzuhalten. Einwohnerinnen und Einwohner können auf die Beseitigung der doppelten Eingabe warten, wenn man es ihnen klar sagt und interne Mitarbeitende vorübergehende Entlastung erhalten, etwa ein Makro, das wiederholte Felder vorfüllt. Stille Abwägungen tauchen immer später als Verrat auf, meist im schlimmsten Moment.
+Beurteilen Sie die Ausrichtung danach, ob jeder Lieferkompromiss die betroffene Erwartung und die Ausgleichsmaßnahme nennt.
 
-Beurteilen Sie die Ausrichtung danach, ob jede Lieferabwägung die betroffene Erwartung und die ausgleichende Handlung benennt.
+### Zufriedenheitsüberwachung braucht Verhaltensnachweise
 
-### Zufriedenheitsüberwachung braucht verhaltensbezogene Belege
+**Zufriedenheitsüberwachung braucht Verhaltensnachweise**: Umfragen allein täuschen, weil höfliche Antworten und steigender Frust nebeneinander bestehen können. Stärkere Belege liefert das Verhalten: Abbruchquoten beim Antragsformular, Nacharbeitsschleifen zwischen Teams, Support-Tickets je Antragstyp und gemessene Bearbeitungszeiten. Deshalb ergänzt das Projekt neben dem Umfragewert zwei Verhaltenskennzahlen je Gruppe auf dem Monatsdashboard. Steigt die Nacharbeit bei gleichbleibender Umfrage, wird der Ablauf untersucht statt gefeiert.
 
-**Zufriedenheitsüberwachung braucht verhaltensbezogene Belege**: Umfragen allein irreführen, weil höflich zufriedene Befragte und still wütende Mitarbeitende ähnliche Werte erzeugen können. Verhaltensbezogene Belege sind stärker: Abbruchraten im Antragsformular, Nacharbeitsschleifen zwischen Bearbeitungsteams, Helpdesk Tickets pro Genehmigungstyp und die veröffentlichten Antwortzeiten des Entwicklerverbandes. Das Genehmigungsprojekt fügt zwei verhaltensbezogene Maße pro Kundengruppe zu seinem monatlichen Dashboard neben dem Umfragewert hinzu. Wenn die Nacharbeit der Mitarbeitenden steigt, während Umfragewerte halten, untersucht die Leitung den Arbeitsablauf, statt die Umfrage zu feiern. Wie nötig zu reagieren bedeutet, innerhalb eines Zyklus auf das verhaltensbezogene Signal zu handeln, sodass Stakeholder sehen, wie Überwachung in Anpassung übergeht.
+Beurteilen Sie die Überwachung danach, ob jede Erwartung eine Umfrage- und eine Verhaltenskennzahl mit monatlicher Prüfung besitzt.
 
-Beurteilen Sie die Überwachung danach, ob jede Erwartung ein Umfragenmaß plus ein verhaltensbezogenes, monatlich geprüftes Maß besitzt.
+### Sichtbare Reaktion schließt den Erwartungskreislauf
 
-### Sichtbar zu reagieren schließt die Erwartungsschleife
+**Sichtbare Reaktion schließt den Erwartungskreislauf**: Stakeholder bewerten Erwartungsmanagement nach Handlungen, nicht nach Zuhörrunden. Liefert das Projekt das Übergangsmakro, schult zwei Teams nach und veröffentlicht den realistischen Bearbeitungsmedian für Antragstellende, wird jede Reaktion gegen die ursprüngliche Erwartung protokolliert. Die Kritik des Bauverbands erhält eine sachliche Antwort mit aktuellen Medianwerten ohne Rechtfertigung. Sichtbare Reaktionen halten den Informationsfluss für den nächsten Anpassungszyklus offen.
 
-**Sichtbar zu reagieren schließt die Erwartungsschleife**: Stakeholder beurteilen die Erwartungsverwaltung nach der Reaktion und nicht nach den Anhörungssitzungen. Wenn Mitarbeitendendaten zeigen, dass doppelte Eingabe fortbesteht, liefert das Projekt das vorübergehende Makro, schult zwei Teams neu und veröffentlicht überarbeitete Bearbeitungszeit Erwartungen für Einwohnerinnen und Einwohner mit angehängtem Grund. Jede Reaktion wird gegen die ursprüngliche Erwartung festgehalten, sodass die Spur prüffähig ist. Externe Kritik erhält eine sachliche Antwort mit aktuellen mittleren Bearbeitungstagen, die die veralteten Zahlen des Verbandes ohne Abwehrhaltung korrigiert. Sichtbare Reaktion lehrt beide Kundengruppen, dass frühes Vorbringen von Erwartungen Handlung erzeugt, was den Informationsfluss erhält, den die Leitung für den nächsten Anpassungszyklus braucht.
+Beurteilen Sie Reaktionen danach, ob Stakeholder ihre gemeldete Erwartung bis zu einer datierten Maßnahme zurückverfolgen können.
 
-Beurteilen Sie die Reaktion danach, ob Stakeholder ihre vorgebrachte Erwartung bis zu einer datierten Handlung zurückverfolgen können.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den doppelten Erwartungsverfolger und das Antwortprotokoll erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Wahrnehmungslücken früh schließen
 
-## So funktioniert es in der Praxis
+Bauen Sie die getrennte Kundenverfolgung und den monatlichen Reaktionszyklus für die Baugenehmigungen auf.
 
-Bauen Sie die doppelte Verfolgung der Kundenerwartungen und den monatlichen Antwortzyklus für die Neugestaltung der Genehmigung auf.
-
-1. Listen Sie Erwartungen externer Einwohnerinnen und Einwohner und Erwartungen interner Mitarbeitenden in getrennten Abschnitten auf, jede in den eigenen Worten der Gruppe.
-2. Fügen Sie zwei Maße pro Erwartung hinzu: eines umfragenbasiert und eines verhaltensbezogen, mit aktuellen Werten und verantwortlichen Personen.
-3. Prüfen Sie den nächsten Freigabeplan gegen beide Listen und protokollieren Sie jede bewusste Lücke mit ausgleichender Maßnahme und Datum.
-4. Liefern Sie eine vorübergehende Entlastungsmaßnahme für den größten Ärger der Mitarbeitenden und veröffentlichen Sie den überarbeiteten Zeitrahmen der Einwohnerinnen und Einwohner mit seinem Grund.
-5. Antworten Sie auf die Kritik des Entwicklerverbandes innerhalb einer Woche mit aktuellen mittleren Bearbeitungsdaten.
-6. Prüfen Sie beide Dashboards monatlich und halten Sie jede Erwartung als erfüllt, gefährdet oder mit Belegen angepasst fest.
+1. Listen Sie externe und interne Erwartungen getrennt in den jeweiligen Begriffen der Gruppen auf.
+2. Verknüpfen Sie jede Erwartung mit einer Umfrage- und einer Verhaltenskennzahl samt aktuellem Wert und Verantwortung.
+3. Prüfen Sie den nächsten Releaseplan gegen beide Listen und dokumentieren Sie jede Lücke mit Ausgleichsmaßnahme und Datum.
+4. Liefern Sie eine Übergangshilfe für den größten internen Engpass und veröffentlichen Sie die angepasste Zeitplanung mit Begründung.
+5. Beantworten Sie die Kritik des Bauverbands binnen einer Woche mit aktuellen Medianwerten zur Bearbeitungszeit.
+6. Prüfen Sie beide Dashboards monatlich und markieren Sie jede Erwartung belegt als erfüllt, gefährdet oder angepasst.
 
 ```text
 expectation tracker (extract, month 4)
@@ -58,34 +73,89 @@ measure: rework loops down from 31 to 19 per week
 next response: full fix in release 2, date published
 ```
 
-Der Verfolger hält die beiden Kundengruppen sichtbar nebeneinander, was der gemischte Wert verborgen hatte. Einwohnerinnen und Einwohner sehen einen ehrlichen Median gegen eine ehrliche Satzungszahl statt eines Versprechens, das das System noch nicht halten kann. Mitarbeitende sehen ihren größten Ärger mit einer datierten vorübergehenden Handlung und einer Freigabezusage beantwortet. Verhaltensbezogene Maße, Abbruch und Nacharbeitsschleifen, fangen, was Höflichkeit in Umfragen verbirgt.
+Der Tracker zeigt beide Gruppen nebeneinander statt hinter einem Mischwert versteckt. Antragstellende sehen einen ehrlichen Median neben dem Chartawert. Das Personal sieht seinen größten Engpass mit einer datierten Übergangshilfe beantwortet. Verhaltenswerte wie Abbruchquote und Nacharbeitsschleifen decken auf, was höfliche Umfragen verbergen.
 
-| Kundengruppe | Kernerwartung | Aktueller Beleg |
+| Kundengruppe | Kernerwartung | Aktueller Nachweis |
 |---|---|---|
-| Einwohnerinnen und Einwohner | Entscheidung innerhalb von 20 Tagen | Median 17 Tage |
-| Bearbeitende Mitarbeitende | Keine doppelte Eingabe | Makro geliefert, Korrektur in Freigabe 2 |
-| Entwicklerinnen und Entwickler | Vorhersehbarer Zeitpunkt | Mediandaten veröffentlicht |
+| Antragstellende | Entscheidung in 15 Tagen; Charta 20 Tage | Median 17 Tage |
+| Sachbearbeitung | Keine doppelte Erfassung | Makro geliefert, Vollfix in Release 2 |
+| Bauverband | Planbare Zeiten | Medianwerte veröffentlicht |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Zufriedenheit über Gruppen mitteln.** Ein gemischtes Amber verbirgt die rote Gruppe, die den Start brechen wird.
-- **Erwartungen unter Druck still eintauschen.** Die Lücke taucht später als Verrat auf, zu maximalen Kosten.
-- **Nur Umfragen.** Höfliche Werte bestehen neben steigender Nacharbeit und Abbruch, bis das Scheitern öffentlich ist.
-- **Zuhören ohne zu reagieren.** Sitzungen, die nichts ändern, lehren Stakeholder, keine Bedenken mehr vorzubringen.
-- **Eine Botschaft für alle Kunden.** Einwohnerinnen und Einwohner, Mitarbeitende und Entwicklerinnen und Entwickler brauchen unterschiedliche Fakten, Kanäle und Daten.
+- **Zufriedenheit über Gruppen mitteln.** Ein gemischtes Gelb versteckt die rote Gruppe, die den Start gefährdet.
+- **Erwartungen still unter Druck opfern.** Die Lücke taucht später zum Höchstpreis als Vertrauensbruch auf.
+- **Nur Umfragen messen.** Höfliche Werte existieren neben steigender Nacharbeit und Abbrüchen.
+- **Zuhören ohne zu reagieren.** Runden ohne Veränderung bringen Stakeholder zum Schweigen.
+- **Eine Nachricht für alle.** Antragstellende, Personal und Verband brauchen verschiedene Fakten und Kanäle.
 
-## Prüfungsschwerpunkt
+```oca-lab
+{
+  "id": "pmp-l-ppl-6-stakeholder-expectation",
+  "type": "branch",
+  "title": "Sich wandelnde Stakeholder-Erwartungen steuern",
+  "prompt": "Wählen Sie die Reaktion, die das Vertrauen der Stakeholder auf geprüften Nachweisen gründet.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Eine zentrale Führungskraft erwartet nächsten Monat eine vollständige Produktiv-KI-Funktion, obwohl die genehmigte Basislinie nur einen Lese-Piloten liefert. Was sollten Sie tun?",
+      "choices": [
+        {
+          "label": "Rasch mit der Führungskraft sprechen, den genehmigten Umfang zeigen und formelle Änderungsoptionen prüfen",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Fehlausrichtung früh gelöst",
+          "explain": "Ein transparenter Vergleich mit der genehmigten Basislinie korrigiert Erwartungen, ohne die Lieferrealität zu verbergen."
+        },
+        {
+          "label": "Informell versprechen, die volle KI-Funktion noch in den Sprint zu quetschen",
+          "verdict": "avoid",
+          "outcome": "Löst Scope Creep und Überlastung aus",
+          "explain": "Informelle Zusagen brechen die Governance und zerstören Vertrauen, sobald Fristen rutschen."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Wie halten Sie diese Führungskraft nach der Korrektur in den nächsten drei Iterationen ausgerichtet?",
+      "choices": [
+        {
+          "label": "Zu Sprint Reviews mit passenden Meilenstein-Kennzahlen und Risiko-Updates einladen",
+          "verdict": "best",
+          "outcome": "Dauerhafte sichtbare Ausrichtung",
+          "explain": "Regelmäßige Demos echter Inkremente verhindern überraschende Erwartungslücken."
+        },
+        {
+          "label": "Nur eine grüne RAG-E-Mail ohne Demo senden",
+          "verdict": "avoid",
+          "outcome": "Verdeckt Wahrnehmungslücken",
+          "explain": "Optimistische Zusammenfassungen machen echtes Produktfeedback nicht früh sichtbar."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Verfolgen Sie Erwartungen interner und externer Kunden getrennt, in den eigenen Worten jeder Gruppe.
-- Prüfen Sie jede Lieferabwägung gegen beide Listen und halten Sie Lücken mit ausgleichenden Handlungen fest.
-- Überwachen Sie die Zufriedenheit monatlich mit verhaltensbezogenen Maßen neben Umfragen.
-- Reagieren Sie sichtbar und rückverfolgbar, sodass vorgebrachte Erwartungen datierte Handlungen erzeugen.
+:::predict Nach einer Demo bemerkt ein Betriebs-Stakeholder, er habe angenommen, alte Berichtsexporte blieben in Phase eins unverändert, obwohl die Abschaltung im Projektauftrag genehmigt war. Was tun Sie als Nächstes?
+Erkennen Sie die Wahrnehmungslücke ruhig an, prüfen Sie gemeinsam die genehmigte Umfangsbasislinie, klären Sie die Geschäftsauswirkung einer geänderten Reihenfolge und leiten Sie jeden Änderungswunsch über die integrierte Änderungssteuerung statt über informelle Nebenarbeit.
+:::
 
-## Zusammenfassung
+:::warning Schweigen niemals als Zustimmung werten
+Wenn ein Stakeholder vor einem wichtigen Release nicht mehr auf Updates antwortet, behandeln Sie das Schweigen als Risiko und nicht als Freigabe. Bestätigen Sie die Bereitschaft direkt über strukturierte Abnahmen, Live-Demos und dokumentierte Checklisten.
+:::
 
-- Interne und externe Kunden erwarten Unterschiedliches: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Ausrichtung an Erwartungen muss Lieferdruck überleben: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Zufriedenheitsüberwachung braucht verhaltensbezogene Belege: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Sichtbar zu reagieren schließt die Erwartungsschleife: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den doppelten Erwartungsverfolger und das Antwortprotokoll in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Eine Release-Entscheidung mit Verantwortlichen und Nachweisen protokollieren
+
+Beim Gate in Monat vier sollte die Projektleitung nicht behaupten, das Ziel der Antragstellenden sei voll erfüllt: Der aktuelle Median liegt bei 17 Tagen, zwei Tage über dem 15-Tage-Wunschziel, aber drei Tage innerhalb der Charta-Grenze von 20 Tagen. Empfohlen wird die Freigabe des klareren Formulars nur, wenn der Betrieb bestätigt, dass das Übergangsmakro allen Sachbearbeitungsteams vorliegt und die Checkliste die verbleibende Doppelerfassung offen vermerkt.
+
+Die Serviceleitung verantwortet die Gate-Entscheidung und trägt Zielwert der Antragstellenden, Chartagrenze, aktuellen Median, Umfragewert und die Formularabbruchrate von 6 Prozent in den Erwartungstracker ein. Der Betrieb verantwortet den Makrozugang und die Nacharbeitskennzahl, die von 31 auf 19 Schleifen je Woche sank. Der Product Owner verantwortet den vollständigen Wegfall der Doppelerfassung in Release zwei und veröffentlicht das Zieldatum im Release-Hinweis. Die Kommunikationsleitung antwortet dem Bauverband binnen einer Woche mit demselben Median und dem nächsten Prüfdatum und korrigiert veraltete veröffentlichte Zahlen, ohne über Wahrnehmungen zu streiten.
+
+In der nächsten Monatsprüfung bleiben Umfrage- und Abbruchdaten der Antragstellenden strikt getrennt von Personalumfrage und Nacharbeitswerten. Eine Entscheidung wird eskaliert, sobald der Median über die Chartagrenze von 20 Tagen steigt, das Makro für ein Bearbeitungsteam nicht verfügbar ist oder die Nacharbeit wieder Richtung Ausgangswert von 31 Schleifen wandert. Das Projekt kann dann den betroffenen Ablauf verschieben oder zusätzliche Unterstützung einplanen, jeweils mit verantwortlicher Person und Datum. Ein grüner kombinierter Zufriedenheitswert gilt niemals als Freigabekriterium, weil er eine rote Kundengruppe verdecken kann.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Interne und externe Kundenerwartungen getrennt in deren eigenen Begriffen verfolgen.
+- Jeden Lieferkompromiss gegen beide Listen prüfen und Lücken mit Ausgleichsmaßnahmen festhalten.
+- Zufriedenheit monatlich mit Verhaltenskennzahlen neben Umfragen messen.
+- Sichtbar und nachvollziehbar reagieren, damit gemeldete Erwartungen zu datierten Maßnahmen führen.
+:::

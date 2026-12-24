@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: it
 title: "Coinvolgere gli stakeholder: identificazione e analisi"
-summary: "Identifichi gli stakeholder, analizzi i loro bisogni e l'influenza e adatti il coinvolgimento a ciascun gruppo."
+summary: "Identificare gli stakeholder, analizzarne bisogni e influenza e adattare il coinvolgimento a ciascun gruppo."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Scenario di progetto
+Un programma di resilienza alle alluvioni coinvolge agricoltori, un gestore idrico, due comuni, un regolatore ambientale e un ente finanziatore nazionale. I primi incontri di consultazione attraggono soprattutto gli agricoltori, mentre il gestore idrico, i cui impianti sono al centro del progetto, invia personale junior privo di mandato. Il programme manager scopre che l'elenco stakeholder nomina le organizzazioni ma non le persone le cui decisioni contano davvero, e che la comunicazione è rimasta identica per tutti i gruppi nonostante bisogni profondamente diversi. Prima del prossimo gate progettuale deve identificare gli stakeholder reali, analizzarne potere, interesse e bisogni e adattare l'approccio di coinvolgimento per gruppo.
+:::
 
-Un programma di resilienza alle alluvioni colpisce agricoltori, un gestore idrico, due consigli, un regolatore ambientale e un ente nazionale di finanziamento. Gli eventi di consultazione anticipata attirano soprattutto agricoltori, mentre il gestore idrico, i cui asset stanno al centro della progettazione, invia personale junior senza mandato. La responsabile del programma scopre che la lista degli stakeholder nomina organizzazioni ma non le persone reali le cui decisioni contano e che la comunicazione è stata identica per ogni gruppo nonostante bisogni molto diversi. Prima del prossimo gate di progettazione deve identificare gli stakeholder reali, analizzare potere, interesse e bisogno per ciascuno e adattare un approccio di coinvolgimento per gruppo.
+## Identificare e analizzare gli stakeholder
 
-## Cosa è necessario sapere
+### L'identificazione indica persone e ruoli, non solo organizzazioni
 
-### L'identificazione significa persone e ruoli, non solo organizzazioni
+**L'identificazione indica persone e ruoli, non solo organizzazioni**: un registro stakeholder che elenca solo sigle aziendali non guida l'azione, perché le organizzazioni non partecipano alle riunioni né approvano progetti. L'identificazione individua i ruoli specifici e, ove possibile, le persone nominate che detengono diritti decisionali, controllano risorse, subiscono impatti o possono bloccare l'avanzamento. Per il programma anti-allagamento ciò significa il responsabile asset del gestore idrico anziché il gestore idrico, il portavoce idrico del sindacato agricolo anziché gli agricoltori in generale e il funzionario incaricato del regolatore anziché l'agenzia. Ogni voce registra inoltre perché quello stakeholder conti per il progetto, evitando di trasformare il registro in una rubrica generica. Il registro si rivede a ogni gate perché personale e influenza mutano man mano che il progetto prende forma.
 
-**L'identificazione significa persone e ruoli, non solo organizzazioni**: Una lista di stakeholder che nomina organizzazioni non può guidare l'azione, perché le organizzazioni non partecipano a riunioni né approvano progetti. L'identificazione trova i ruoli specifici e, dove possibile, individui nominati che detengono diritti decisionali, controllano risorse, sopportano impatti o possono bloccare il progresso. Per il programma antiallagamento ciò significa il responsabile asset del gestore idrico invece del gestore idrico, il portavoce idrico dell'unione agricoltori invece degli agricoltori in generale e l'ufficiale caso del regolatore invece dell'agenzia. Ogni voce registra anche perché questo stakeholder conta per questo progetto, il che impedisce alla lista di diventare un elenco di chiunque l'organizzazione abbia mai incontrato. La lista è rivista a ogni gate, perché personale e influenza cambiano man mano che il progetto diventa reale.
+Valuti l'elenco verificando se ogni voce nomina un ruolo, una motivazione e una decisione o un impatto che la lega al progetto.
 
-Valuti la lista in base al fatto che ogni voce nomini un ruolo, un motivo e una decisione o impatto che la collega al progetto.
+### L'analisi pesa insieme potere, interesse e bisogno
 
-### L'analisi pesa potere, interesse e bisogno insieme
+**L'analisi pesa insieme potere, interesse e bisogno**: l'analisi degli stakeholder esamina almeno tre dimensioni: il potere di influenzare gli esiti, l'interesse nei risultati e il bisogno che il progetto deve soddisfare. L'ente finanziatore detiene potere elevato e interesse moderato. Gli agricoltori hanno basso potere formale individuale ma interesse elevato e massimo bisogno, poiché i loro terreni si allagano per primi. Il regolatore ha potere di gate tramite le autorizzazioni e basso interesse nei dettagli progettuali. Valutare queste dimensioni separatamente evita l'errore tipico di coinvolgere solo i potenti: agricoltori coinvolti tardi diventano oppositori sostenuti dalla stampa locale, mentre il finanziatore contattato ogni giorno non ottiene nulla di utile. Il risultato dell'analisi è un ordine di priorità per lo sforzo di coinvolgimento, riesaminato nel corso del progetto.
 
-**L'analisi pesa potere, interesse e bisogno insieme**: L'analisi degli stakeholder esamina almeno tre dimensioni: il potere di influenzare gli esiti, l'interesse che detengono nei risultati e il bisogno che il progetto deve soddisfare per loro. L'ente di finanziamento detiene potere alto e interesse moderato. Gli agricoltori detengono basso potere formale individualmente ma interesse alto e il bisogno più alto, poiché la loro terra si allaga prima. Il regolatore detiene potere di gate tramite consensi e basso interesse nei dettagli progettuali. Tracciare queste dimensioni separatamente impedisce l'errore comune di coinvolgere solo i potenti: gli agricoltori coinvolti tardi diventano oppositori con supporto della stampa locale, mentre l'ente di finanziamento coinvolto quotidianamente non guadagna nulla di cui necessita. L'output dell'analisi è un ordine di priorità per lo sforzo di coinvolgimento, riesaminato man mano che il progetto avanza.
+Valuti l'analisi verificando se potere, interesse e bisogno siano valutati separatamente prima di fissare le priorità.
 
-Valuti l'analisi in base al fatto che potere, interesse e bisogno siano punteggiati separatamente prima che le priorità siano fissate.
+### La comunicazione su misura rispetta come lavora ciascun gruppo
 
-### La comunicazione adattata rispetta come lavora ciascun gruppo
+**La comunicazione su misura rispetta come lavora ciascun gruppo**: stakeholder diversi richiedono contenuti, canali, tempistiche e linguaggio diversi. Il regolatore necessita di invii formali con pacchetti di evidenze secondo calendario di legge. Gli agricoltori necessitano di mappe semplici di campo, incontri serali e risposte sugli indennizzi prima di poter discutere di modellazione idraulica. Il gestore idrico necessita di workshop ingegneristici con i dati dei propri impianti sul tavolo. Inviare un'unica newsletter a tutti e tre spreca il tempo del regolatore, ignora i vincoli degli agricoltori e non raggiunge mai il decisore del gestore idrico. Personalizzare non è favoritismo: ogni gruppo riceve ciò che serve per svolgere la propria parte, e il manager documenta la personalizzazione affinché i sostituti possano mantenerla.
 
-**La comunicazione adattata rispetta come lavora ciascun gruppo**: Stakeholder diversi richiedono contenuto, canale, tempistica e linguaggio diversi. Il regolatore richiede submission formali con pacchetti di prove secondo tempistica statutaria. Gli agricoltori richiedono mappe a livello di campo in linguaggio semplice, sessioni serali e risposte sul risarcimento prima di poter interagire con la modellazione idraulica. Il gestore idrico richiede workshop ingegneristici con i suoi dati asset sul tavolo. Inviare una newsletter unica a tutti e tre spreca il tempo del regolatore, manca i vincoli degli agricoltori e non raggiunge mai il decisore del gestore idrico. Adattare non è favoritismo: ciascun gruppo riceve ciò che gli serve per svolgere la sua parte, e il responsabile del progetto registra l'adattamento così che i sostituti possano mantenerlo.
+Valuti la personalizzazione verificando se ogni gruppo riceve contenuto, canale e tempistica richiesti dal proprio ruolo.
 
-Valuti l'adattamento in base al fatto che ciascun gruppo riceva contenuto, canale e tempistica che il suo ruolo richiede davvero.
+### Il coinvolgimento si esegue e si adatta, non si annuncia una volta
 
-### Il coinvolgimento è eseguito e aggiustato, non annunciato una volta
+**Il coinvolgimento si esegue e si adatta, non si annuncia una volta**: un piano di coinvolgimento chiuso in un cassetto non coinvolge nessuno. Eseguire significa pianificare interazioni per gruppo, nominare proprietari delle relazioni e integrare il feedback nel processo progettuale. Quando il gestore idrico smette di inviare personale con mandato, questo è un dato di coinvolgimento: il canale attuale sta fallendo, e il manager scala direttamente al responsabile asset anziché ripetere inviti inutili. Ottimizzare l'allineamento significa verificare periodicamente se bisogni, aspettative e obiettivi di progetto coincidano ancora, adattando il piano in caso di deriva. La fiducia costruita mantenendo promesse piccole, come far arrivare le risposte sugli indennizzi alla data promessa, sostiene il programma nei gate contestati.
 
-**Il coinvolgimento è eseguito e aggiustato, non annunciato una volta**: Un piano di coinvolgimento che giace in un cassetto non coinvolge nessuno. L'esecuzione significa interazioni pianificate per gruppo, responsabili nominati per le relazioni e feedback catturato nel processo di progettazione. Quando il gestore idrico smette di inviare personale con mandato, quello è dato di coinvolgimento: il canale corrente sta fallendo e il responsabile esegue escalation direttamente al responsabile asset invece di ripetere inviti. Ottimizzare l'allineamento significa verificare periodicamente se bisogni degli stakeholder, aspettative e obiettivi del progetto coincidono ancora e aggiustare il piano dove derivano. La fiducia costruita mantenendo promesse su elementi piccoli, come risposte sul risarcimento arrivate alla data promessa, è ciò che porta il programma oltre il gate di progettazione contestato.
+Valuti l'esecuzione dalle interazioni programmate con proprietari e dall'evidenza che il feedback abbia modificato un elemento di progetto o piano.
 
-Valuti l'esecuzione da interazioni pianificate per gruppo con responsabili e prova che il feedback ha cambiato un elemento di progettazione o piano.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per l'analisi degli stakeholder con coinvolgimento adattato per gruppo e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
+## Mappare potere, interesse e impatto
 
-## Come funziona nella pratica
+Ricostruire identificazione, analisi e coinvolgimento su misura per il programma di resilienza alle alluvioni.
 
-Ricostruisca identificazione degli stakeholder, analisi e coinvolgimento adattato per il programma di resilienza alle alluvioni.
-
-1. Riscriva la lista degli stakeholder con ruoli nominati, il motivo per cui ciascuno conta e la decisione o l'impatto che detiene.
-2. Punteggi ciascun stakeholder per potere, interesse e bisogno e fissi la priorità di coinvolgimento dal quadro combinato.
-3. Per i sei stakeholder principali, scriva l'approccio adattato: contenuto, canale, tempistica, responsabile e data della prossima interazione.
-4. Pianifichi deliberatamente la sessione col responsabile asset del gestore idrico, sostituendo la presenza junior con un decisore con mandato.
-5. Fissi il coinvolgimento degli agricoltori per le serate con mappe di campo e risposte sul risarcimento preparate in anticipo.
-6. Riesamini l'analisi al gate di progettazione e registri ogni cambiamento di priorità con il suo motivo.
+1. Riscrivere il registro stakeholder con ruoli nominati, motivo di rilevanza e decisione o impatto detenuto.
+2. Valutare ciascuno stakeholder per potere, interesse e bisogno e stabilire la priorità dal quadro combinato.
+3. Per i sei stakeholder principali scrivere l'approccio su misura: contenuto, canale, tempistica, proprietario e prossima data.
+4. Programmare deliberatamente la sessione con il responsabile asset del gestore idrico, sostituendo la presenza junior con un decisore incaricato.
+5. Fissare gli incontri con gli agricoltori di sera con mappe di campo e risposte sugli indennizzi preparate in anticipo.
+6. Riesaminare l'analisi al gate progettuale registrando ogni cambio di priorità con la relativa motivazione.
 
 ```text
 stakeholder analysis (extract, gate 2)
@@ -59,34 +74,100 @@ regulator case officer: power gate, interest low, need evidence pack
 tailor: statutory submission timetable
 ```
 
-L'analisi separa nomi organizzativi in persone accountable con bisogni distinti. La voce del gestore idrico spiega perché la presenza junior ha fallito: il canale non ha mai raggiunto il diritto decisionale. La voce degli agricoltori abbina bisogno alto a un formato cui possono davvero partecipare, mentre la voce del regolatore protegge la tempistica dei consensi. La priorità ora segue insieme bisogno e potere invece che volume delle email ricevute.
+L'analisi separa i nomi di organizzazioni in persone responsabili con bisogni distinti. La voce del gestore idrico spiega perché la presenza junior fallisse: il canale non raggiungeva il diritto decisionale. La voce degli agricoltori abbina un bisogno elevato a un formato davvero frequentabile, mentre quella del regolatore protegge il calendario autorizzativo. La priorità segue ora insieme bisogno e potere anziché il volume di email ricevute.
 
 | Stakeholder | Bisogno dominante | Forma di coinvolgimento |
 |---|---|---|
-| Responsabile asset gestore idrico | Accesso ai dati di progettazione | Workshop ingegneristico |
-| Unione agricoltori | Mappe e risposte sul risarcimento | Sessioni serali |
-| Ufficiale del regolatore | Pacchetto di prove | Tempistica statutaria |
+| Responsabile asset idrico | Accesso dati progettuali | Workshop ingegneristico |
+| Sindacato agricoltori | Mappe e risposte indennizzi | Incontri serali |
+| Funzionario regolatore | Pacchetto evidenze | Calendario di legge |
 
-## Errori comuni
+## Insidie pratiche nella delivery
 
-- **Elencare organizzazioni invece di persone.** Nessuno possiede la relazione e la presenza resta junior e senza mandato.
-- **Coinvolgere solo i potenti.** I gruppi ad alto bisogno ignorati presto tornano dopo come opposizione organizzata.
-- **Inviare comunicazione identica a tutti.** Una newsletter unica manca ogni bisogno distinto insieme.
-- **Annunciare il piano e archiviarlo.** Il coinvolgimento che non è pianificato e posseduto non accade.
-- **Punteggiare solo l'influenza.** Potere senza interesse e bisogno ordina male l'intero sforzo di coinvolgimento.
+- **Elencare organizzazioni anziché persone.** Nessuno possiede la relazione e la presenza resta junior e priva di mandato.
+- **Coinvolgere solo i potenti.** I gruppi con alto bisogno ignorati presto tornano dopo come opposizione organizzata.
+- **Inviare la stessa comunicazione a tutti.** Un'unica newsletter manca simultaneamente ogni bisogno specifico.
+- **Annunciare il piano e archiviarlo.** Un coinvolgimento non programmato né assegnato non accade.
+- **Valutare solo l'influenza.** Il potere senza interesse e bisogno falsa l'intera priorità di coinvolgimento.
 
-## Focus sull'esame
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Ciclo dall'identificazione degli stakeholder al monitoraggio continuo",
+  "caption": "Processo continuo per mappare gli stakeholder, pianificare il coinvolgimento e colmare i divari di aspettativa.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identificare",
+      "sub": "Registro e ruoli"
+    },
+    {
+      "id": "ana",
+      "label": "Analizzare",
+      "sub": "Matrice Potere / Interesse"
+    },
+    {
+      "id": "plan",
+      "label": "Coinvolgere",
+      "sub": "Strategia su misura"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorare",
+      "sub": "Adattare all'evoluzione"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identificare presto",
+      "note": "Registri ogni gruppo coinvolto, sponsor, utente finale e regolatore nel registro stakeholder.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analizzare l'influenza",
+      "note": "Valuti potere, interesse, impatto e livelli di coinvolgimento attuali rispetto a quelli desiderati.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Personalizzare il coinvolgimento",
+      "note": "Concentri la collaborazione attiva sugli stakeholder ad alto potere tenendo adeguatamente informati i gruppi a basso impatto.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Monitorare e adattare",
+      "note": "Rivaluti gli stakeholder ai phase gate o in caso di grandi modifiche affinché nessuna nuova voce venga trascurata.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifichi ruoli nominati con un motivo legato a una decisione, risorsa o impatto.
-- Analizzi potere, interesse e bisogno separatamente, poi fissi la priorità di coinvolgimento.
-- Adatti contenuto, canale, tempistica e responsabile a ciascun gruppo chiave di stakeholder.
-- Esegua secondo programmazione, catturi il feedback nelle decisioni e rianalizzi a ogni gate.
+:::predict A metà di una distribuzione CRM, un consulente legale appena nominato solleva obiezioni sulla residenza dei dati che nessuno aveva tracciato prima. Quale passaggio di processo previene sorprese simili?
+Mantenga il registro stakeholder come artefatto vivo. Riesegua identificazione e analisi a ogni phase gate, cambio di leadership, inserimento di fornitori o espansione di funzionalità AI affinché le nuove autorità coinvolte entrino nel piano prima di bloccare la delivery.
+:::
 
-## Riepilogo
+:::warning Non confondere le voci forti con l'alto impatto
+Uno stakeholder che invia email frequenti può avere poca autorità decisionale, mentre un regolatore silenzioso o un responsabile operativo può bloccare il go-live. Valuti oggettivamente sia potere sia interesse e verifichi a ogni milestone i livelli attuali rispetto a quelli desiderati.
+:::
 
-- L'identificazione significa persone e ruoli, non solo organizzazioni: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'analisi pesa potere, interesse e bisogno insieme: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La comunicazione adattata rispetta come lavora ciascun gruppo: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il coinvolgimento è eseguito e aggiustato, non annunciato una volta: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sull'analisi degli stakeholder con coinvolgimento adattato per gruppo in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+### Mantenere aggiornata l'analisi degli stakeholder
+
+Prima del prossimo gate progettuale, verifichi che il responsabile asset del gestore idrico disponga del mandato per approvare l'accesso ai dati di progetto; il delegato junior che ha partecipato ai workshop precedenti non può sostituire quel diritto decisionale. Mantenga il portavoce idrico del sindacato agricoltori sul canale serale e consegni al funzionario regolatore il pacchetto evidenze secondo calendario di legge. Il programme manager possiede il registro aggiornato, mentre ciascun proprietario di relazione registra risposta e bisogni ancora aperti. Il pacchetto di gate deve indicare chi ha esaminato ciascuna opzione, quali evidenze ha ricevuto e quale autorizzazione o decisione progettuale resti aperta. Se emerge un nuovo consulente legale, un gruppo di proprietari terrieri o un ruolo operativo, lo inserisca prima della decisione di gate anziché dopo una contestazione.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
+- Identificare ruoli nominati con una motivazione legata a decisione, risorsa o impatto.
+- Analizzare separatamente potere, interesse e bisogno, poi fissare la priorità di coinvolgimento.
+- Adattare contenuto, canale, tempistica e proprietario a ciascun gruppo chiave.
+- Eseguire secondo calendario, integrare il feedback nelle decisioni e rianalizzare a ogni gate.
+:::

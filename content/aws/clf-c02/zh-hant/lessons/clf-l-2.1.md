@@ -1,127 +1,155 @@
 ---
 id: clf-l-2.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
 lang: zh-hant
-title: "AWS 共同責任模型：雲端的安全與雲端中的安全"
-summary: "AWS 負責保護什麼、客戶負責保護什麼、這條界線在 Amazon EC2、Amazon RDS、AWS Lambda 與 Amazon S3 之間如何移動，以及哪些控制項是共同承擔的。"
+title: "AWS 責任共擔模型：雲端本身的安全性與雲端中的安全性"
+summary: "AWS 負責保護什麼、客戶負責保護什麼、責任邊界如何在 Amazon EC2、Amazon RDS、AWS Lambda 與 Amazon S3 間移動，以及哪些控制項屬於共擔控制。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: "Shared responsibility model (AWS Risk and Compliance whitepaper)"
+    checked: 2026-11-24
+    expect: ["security of the cloud", "security in the cloud"]
+  - url: https://aws.amazon.com/compliance/shared-responsibility-model/
+    title: "Shared Responsibility Model (AWS compliance page)"
+    checked: 2026-11-24
+    expect: ["Security in the Cloud"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html
+    title: "The shared responsibility model for security (AWS Well-Architected)"
+    checked: 2026-12-24
+    expect: ["guest operating system", "database engine", "Customers are responsible for managing their data"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html
+    title: "Managing Lambda runtime updates (AWS Lambda Developer Guide)"
+    checked: 2026-12-24
+    expect: ["Auto runtime update mode", "publishing updated base images"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+    title: "Backup retention period (Amazon RDS User Guide)"
+    checked: 2026-12-24
+    expect: ["backup retention period", "can't disable automated backups"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring default encryption (Amazon S3 User Guide)"
+    checked: 2026-12-24
+    expect: ["new objects are automatically encrypted", "AWS Key Management Service"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 金融科技資安稽核啟動
+外部稽核員向一家金融科技新創提出三個尖銳問題：*誰負責為 Amazon EC2 Web 伺服器上的 Linux 作業系統安裝修補程式？誰負責更新 Amazon RDS 上的 PostgreSQL 引擎？誰控制存放客戶對帳單的 Amazon S3 儲存貯體是否公開？* 回答「AWS 負責安全」會立刻失敗；每個答案都直接源自 **AWS Shared Responsibility Model（責任共擔模型）**。
+:::
 
-## 情境
+## 雲端本身的安全性（AWS）與雲端中的安全性（客戶）
 
-一位稽核人員在一家金融科技新創的啟動會議上提出三個問題。誰負責修補貴公司 EC2 網頁伺服器上的作業系統？誰負責修補 Amazon RDS 執行個體背後的資料庫引擎？誰決定存放客戶對帳單的 S3 儲存貯體是否公開？這家新創的資安負責人有一週時間提交書面答覆，而稽核人員已明確表示，「AWS 負責安全」不算答案。負責人需要為公司使用的每項服務，清楚劃分 AWS 與新創公司各自的責任。
+AWS 將雲端安全性清楚劃分為兩半：
+- **AWS 負責雲端本身的安全性（Security OF the Cloud）**：實體資料中心門禁與環境控制、伺服器/磁碟/路由器硬體、全球基礎設施（Regions、AZs、Edge locations）、虛擬化 hypervisor 以及受管服務軟體層。
+- **客戶負責雲端中的安全性（Security IN the Cloud）**：客戶資料分類與加密選擇、**IAM** 使用者/角色/MFA、網路防火牆規則（Security Groups 與 Network ACLs）、EC2 客體作業系統、應用程式碼與公開存取設定。
 
-## 核心知識
-
-### 同一個模型的兩面
-
-AWS 把安全與合規分為兩個部分：
-
-- **AWS 負責雲端的安全。**這涵蓋執行所有 AWS 服務的基礎架構：設施、實體主機、網路、虛擬化層，以及執行各服務受管部分的軟體。
-- **客戶負責雲端中的安全。**這涵蓋您放到 AWS 上的內容，以及您如何設定它：您的資料、身分與存取設定、您自行管理的作業系統、網路規則、應用程式程式碼，以及加密選擇。
-
-這個模型減少了客戶的工作量，因為 AWS 承擔了實體與基礎架構層。但它不會消除客戶的工作。即使儲存貯體跑在 AWS 硬體上，設定錯誤的儲存貯體仍然是客戶的問題。
-
-### AWS 涵蓋的範圍
-
-- **資料中心的實體安全**：存取控制、警衛、攝影機、環境控制。
-- **硬體與基礎架構**：伺服器、儲存裝置、網路設備，以及它們的維護與報廢。
-- **全球基礎架構**：Region、可用區域與邊緣位置。
-- **虛擬化層**：將一位客戶的執行個體與另一位客戶隔開的 hypervisor。
-- **受管服務的軟體**：例如 Amazon RDS 上的資料庫引擎修補，或 AWS Lambda 上的執行階段。
-
-### 客戶負責的範圍
-
-- **客戶資料**：儲存了什麼、誰可以讀取、是否加密。
-- **身分與存取管理**：使用者、角色、政策、MFA。
-- **客體作業系統**，以及您所管理執行個體上的軟體，包括修補程式。
-- **網路與防火牆設定**：安全群組、網路 ACL、路由。
-- **用戶端與伺服器端的加密選擇**，以及網路流量的保護。
-
-### 界線會隨服務移動
-
-AWS 管理得越多，它承擔的技術堆疊就越多。但客戶的責任永遠不會降到零。
-
-| 服務 | AWS 負責 | 客戶負責 |
-|---|---|---|
-| **Amazon EC2**（基礎架構即服務） | 實體主機、hypervisor、網路 | 客體作業系統修補、已安裝的軟體、安全群組、IAM、資料 |
-| **Amazon RDS**（受管資料庫） | 主機、作業系統、資料庫引擎修補、自動備份 | 資料庫使用者與權限、網路存取、加密設定、資料 |
-| **AWS Lambda**（無伺服器） | 伺服器、作業系統、執行階段修補、擴展 | 函式程式碼、函式權限、它處理的資料 |
-| **Amazon S3**（物件儲存） | 儲存基礎架構、持久性 | 儲存貯體政策、Block Public Access 設定、加密選擇、資料 |
-
-### 共同控制項
-
-有些控制項在兩邊都有一部分責任。AWS 稱之為共同控制項：
-
-- **修補管理**：AWS 修補基礎架構；您修補客體作業系統與應用程式。
-- **組態管理**：AWS 設定其基礎架構設備；您設定作業系統、資料庫與應用程式。
-- **安全意識與訓練**：AWS 訓練其員工；您訓練自己的員工。
-
-另外還有**繼承控制項**，客戶完全由 AWS 繼承，例如實體與環境控制。客戶不會自行測試資料中心的門鎖，而是依賴 AWS 的合規報告。
-
-### 永遠屬於客戶的部分
-
-無論是哪一項服務，有三件事始終由客戶負責：**資料**、誰能**存取**它，以及在服務提供選項時是否要**加密**它。這是記住這個模型最簡短的方式。
-
-## 實務運作方式
-
-資安負責人以責任矩陣的形式，為稽核人員撰寫答覆。
-
-```text
-Responsibility matrix: statements platform
-
-Control                         EC2 web tier   RDS database   S3 statements
-Physical datacenter security    AWS            AWS            AWS
-Host hardware and hypervisor    AWS            AWS            AWS
-Operating system patching       Startup        AWS            n/a
-Database engine patching        n/a            AWS            n/a
-Maintenance window choice       n/a            Startup        n/a
-Network rules (security groups) Startup        Startup        n/a
-Public access to data           Startup        Startup        Startup
-Encryption at rest setting      Startup        Startup        Startup
-IAM users, roles, MFA           Startup        Startup        Startup
-Data classification             Startup        Startup        Startup
+```oca-walkthrough
+{
+  "id": "clf-l-2-1-shared-resp-flow",
+  "mode": "flow",
+  "platform": "AWS Shared Responsibility Model",
+  "title": "雲端本身的安全性與雲端中的安全性如何隨 AWS 服務移動",
+  "caption": "從 Amazon EC2 到 RDS、Lambda 再到 S3，AWS 接管的底層堆疊越多，但客戶資料、IAM 存取控制與加密選擇始終由客戶負責。",
+  "trademark": "OpenCert Academy 依據 AWS 文件繪製的原創架構圖。Amazon Web Services 與 AWS 是 Amazon.com, Inc. 或其關係企業的商標。OpenCert Academy 與 Amazon Web Services 無關，亦未獲其背書。",
+  "nodes": [
+    { "id": "ec2", "role": "基礎設施（IaaS）", "label": "Amazon EC2" },
+    { "id": "rds", "role": "受管資料庫", "label": "Amazon RDS" },
+    { "id": "lam", "role": "無伺服器", "label": "AWS Lambda" },
+    { "id": "s3", "role": "抽象儲存", "label": "Amazon S3" }
+  ],
+  "edges": [
+    { "from": "ec2", "to": "rds", "label": "AWS 接管 OS 與 DB 引擎" },
+    { "from": "rds", "to": "lam", "label": "AWS 接管執行期與擴縮" },
+    { "from": "lam", "to": "s3", "label": "AWS 接管儲存層" }
+  ],
+  "steps": [
+    {
+      "label": "1. Amazon EC2：客戶負責客體 OS 修補與 Security Groups 設定",
+      "note": "AWS 保護實體資料中心、主機硬體與 hypervisor。客戶負責更新 Linux/Windows 客體作業系統、設定 Security Groups、管理 IAM 並加密資料。",
+      "activeNodes": ["ec2"],
+      "states": { "ec2": "客體 OS = 客戶" },
+      "badge": "彈性最高，客戶承擔的維運比例也最大"
+    },
+    {
+      "label": "2. Amazon RDS：AWS 於您選定的時窗內更新主機 OS 與 DB 引擎",
+      "note": "AWS 負責引擎更新與啟用中的自動備份。客戶須檢查維護時窗與備份保留期、測試還原，並管理資料庫使用者、Security Groups、加密設定與資料。",
+      "activeNodes": ["ec2", "rds"],
+      "activeEdge": "ec2->rds",
+      "states": { "rds": "DB 引擎 = AWS" },
+      "badge": "資料庫防火牆規則、加密與使用者仍歸客戶負責"
+    },
+    {
+      "label": "3. AWS Lambda：AWS 維護平台與受管執行期",
+      "note": "AWS 維運底層主機。此函式採用 Auto 模式的受管執行期；若為容器函式，負責人需以更新映像重建並重新部署。程式碼、相依套件、IAM 與資料仍歸客戶負責。",
+      "activeNodes": ["rds", "lam"],
+      "activeEdge": "rds->lam",
+      "states": { "lam": "程式碼與 IAM = 客戶" },
+      "badge": "無需修補伺服器，但程式碼與 IAM 權限仍屬於您"
+    },
+    {
+      "label": "4. Amazon S3：客戶負責 Bucket Policies、Block Public Access 與資料",
+      "note": "AWS 維運儲存基礎設施並對新物件執行預設靜態加密。客戶負責檢視 S3 Block Public Access 與 bucket policies、選擇所需 AWS KMS 金鑰並分類資料。",
+      "activeNodes": ["lam", "s3"],
+      "activeEdge": "lam->s3",
+      "states": { "s3": "資料與存取 = 永遠歸客戶" },
+      "badge": "資料、存取控制（IAM）與加密選擇永遠不會移交給 AWS"
+    }
+  ]
+}
 ```
 
-### 回答三個問題
+## 繼承控制、共擔控制與客戶專屬控制
 
-1. **EC2 作業系統修補**：由新創公司負責。它使用自動化的修補基準與每週一次的變更時段，並保留報告作為證據。
-2. **RDS 引擎修補**：AWS 會在新創公司選定的維護時段內套用。新創公司的工作是選擇時段，並確保引擎版本仍受支援。
-3. **S3 儲存貯體存取**：由新創公司負責。帳戶層級已開啟 Block Public Access，儲存貯體政策只允許 statements 應用程式角色讀取。
+| 控制類別 | 意義 | AWS 考試典型範例 |
+|---|---|---|
+| **繼承控制（Inherited controls）** | 客戶 100% 自 AWS 繼承的控制項（透過 **AWS Artifact** 報告佐證） | 實體資料中心門禁識別證、保全人員、空調系統、實體媒體銷毀 |
+| **共擔控制（Shared controls）** | AWS 與客戶各自於其負責層級落實的控制項 | **修補程式管理**（AWS 修補主機；您修補 EC2 客體 OS）、**組態管理**、**資安意識與培訓** |
+| **客戶專屬控制（Customer-specific controls）** | 完全由客戶於自身應用與帳戶內負責的控制項 | 資料分類、S3 Block Public Access、IAM 原則、應用程式碼安全性 |
 
-### 檢查 S3 設定
+驗證帳戶層級 S3 阻擋公開存取設定以作為稽核證據：
 
-S3 主控台會顯示帳戶與儲存貯體層級的 Block Public Access。資安負責人透過 CLI 擷取帳戶設定，放入證據資料夾：
-
-```text
+```bash
 aws s3control get-public-access-block --account-id 111122223333
 ```
 
-輸出會顯示四項設定，且全部為 true。開啟這些設定是客戶的決定，這也就是用一道指令展現的共同責任模型。
+:::predict 先預測再查看：工程師部署了一台執行 Ubuntu 的 **Amazon EC2** 執行個體與一個執行 PostgreSQL 的 **Amazon RDS** 執行個體。誰負責安裝 EC2 的 Linux 安全修補程式？誰負責安裝 RDS 的 PostgreSQL 引擎修補程式？
+**1. 客戶**負責修補 **Amazon EC2** 上的 Ubuntu 客體作業系統（雲端*中*的安全性）。**2. AWS** 負責於客戶選定的維護時窗內為 **Amazon RDS** 安裝 PostgreSQL 引擎修補程式（雲端*本身*的安全性）。
+:::
 
-### 以 AWS 證據支持 AWS 的控制項
+:::warning 責任共擔模型常見考試陷阱
+- **以為 AWS 會修補 EC2 客體作業系統**：在 EC2 上 AWS 的職責止於 hypervisor；客體 OS 修補始終歸客戶負責。
+- **將 S3 公開存取風險推給 AWS**：bucket policy 與 Block Public Access 完全屬於客戶組態。
+- **遺忘三大共擔控制**：**修補程式管理**、**組態管理**與**資安意識與培訓**始終橫跨 AWS 與客戶雙方。
+:::
 
-對於矩陣中屬於 AWS 的部分，負責人會從 AWS Artifact 下載相關的 AWS 合規報告並附上。稽核人員會接受這些報告作為實體與基礎架構控制項的證明，因為這些控制項是由 AWS 繼承的。
+:::exam-lens CLF-C02 第 2 域（clf-2.1）檢查點
+- 牢記精準用語：**AWS = 雲端本身的安全性（Security OF the Cloud）**（實體設施、硬體、全球基礎設施、hypervisor、受管服務層）；**客戶 = 雲端中的安全性（Security IN the Cloud）**（資料、IAM、客體 OS、Security Groups/NACLs、加密選擇）。
+- 熟記**三大共擔控制**：**修補程式管理**、**組態管理**與**資安意識與培訓**。
+- 牢記在所有 AWS 服務中，**客戶資料**、**IAM 存取控制**與**加密選擇**始終由客戶負責。
+:::
 
-## 常見誤區
 
-- **以為 AWS 會修補 EC2 的客體作業系統。**在 EC2 上，作業系統由您負責。AWS 只修補主機與 hypervisor。
-- **以為使用受管服務就把資料責任移給 AWS。**在每一項服務中，資料、存取與加密選擇都仍由客戶負責。
-- **把 S3 的公開存取當成 AWS 設定。**儲存貯體政策與 Block Public Access 都是客戶的設定。
-- **忘記共同控制項。**修補、組態與訓練各自都有 AWS 的部分，也有客戶的部分。
-- **假設每項服務的劃分都相同。**界線會移動：EC2 留給您的比 RDS 多，RDS 又比 Lambda 多。
+## 將責任邊界套用至四項具體服務
 
-## 考試重點
+請依工作負載與服務類型定位責任邊界，服務名稱本身無法免除客戶責任。
 
-- 把一項任務指派給 AWS 或客戶，例如實體安全屬於 AWS，安全群組規則屬於客戶。
-- 說明責任如何在 EC2、RDS、Lambda 與 S3 之間移動。
-- 辨識修補管理與組態管理等共同控制項。
-- 知道客戶資料、IAM 與加密選擇始終由客戶負責。
-- 正確使用「雲端的安全」與「雲端中的安全」這兩個說法。
+| 稽核項目 | AWS 責任 | 客戶責任 | 有效驗收證據 |
+|---|---|---|---|
+| Amazon EC2 | 實體設施、主機硬體、網路與虛擬化 | Linux/Windows 客體修補、應用套件、Security Group、IAM 存取與資料 | 最新修補清單、核准入站規則、工作負載角色與資料加密設定 |
+| Amazon RDS | 底層基礎設施、主機作業系統與受管資料庫引擎維護 | 資料庫使用者與授權、資料、網路規則、加密選擇與維護時窗設定 | 引擎版本與維護時窗、資料庫主體審查、安全群組範圍與加密狀態 |
+| AWS Lambda | 底層伺服器、作業系統與受管執行平台 | 函式程式碼、觸發條件設定、執行角色權限、應用資料與相關設定 | 觸發範圍、角色原則、程式碼發布紀錄與輸入輸出測試 |
+| Amazon S3 | 儲存服務基礎設施與持久性機制 | 資料分類、物件存取、bucket policy、Block Public Access 與加密設定 | bucket policy 與公開存取審查、加密狀態與核准存取路徑 |
 
-## 總結
+唯讀檢查也有範圍限制：`get-public-access-block` 僅回傳帳戶層級設定，不代表每個儲存貯體原則或存取點皆安全無虞。請為每項證據記錄帳戶、Region、資源 ID、觀察時間與複核人，並由 AWS Artifact 佐證 AWS 側實體與虛擬化控制。
 
-- AWS 負責保護雲端：設施、硬體、網路、hypervisor 與受管服務軟體。
-- 客戶負責保護放進雲端的內容：資料、身分、設定、客體作業系統與程式碼。
-- 服務的受管程度越高，AWS 承擔得越多，但資料與存取決策永遠屬於客戶。
-- 修補管理、組態管理與訓練都是共同控制項。
-- AWS Artifact 中的 AWS 合規報告，涵蓋客戶從 AWS 繼承的控制項。
+### 在不超出證據範圍的前提下審查變更
+
+在每季控制審查中，各負責人匯出核准資源清單並各取一樣本：基礎設施團隊簽核 EC2 客體修補紀錄；資料庫負責人確認 RDS 引擎版本、維護時窗與使用者權限；應用負責人核對 Lambda 版本、觸發器與執行角色；資料負責人檢視 S3 bucket policy 與 Block Public Access。發現缺口時，請先定位對應層級的負責人並於同一範圍內閉環。

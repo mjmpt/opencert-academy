@@ -1,92 +1,120 @@
 ---
 id: pmp-l-prc-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: de
-title: "Terminplan planen und verwalten: aufbauen und baselinen"
-summary: "Bereiten Sie den Terminplan für den gewählten Ansatz vor, schätzen Sie Aufgaben und baselinen Sie den Plan."
+title: "Terminplan planen und steuern: Aufbau und Basislinie"
+summary: "Erstellen Sie den Terminplan passend zum gewählten Ansatz, schätzen Sie Aufgaben und legen Sie die Basislinie fest."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Eine Hafenbehörde plant eine Terminalerweiterung mit Tiefbau, Kranbeschaffung und einem neuen Betriebssystem. Der Tiefbau folgt Wetterfenstern und Gezeitentabellen. Die Kranfertigung ist mit 30 Wochen geplant. Das Softwareteam arbeitet in agilen Inkrementen, muss aber feste Inbetriebnahmedaten treffen. Die Programmleitung muss einen einzigen Terminplan mit prädiktivem Rückgrat erstellen, Aufgaben belegt schätzen, mit Hafenbetrieb und dem benachbarten Baggerprojekt abstimmen und die Basislinie festlegen.
+:::
 
-Eine Hafenbehörde plant eine Terminalerweiterung mit Tiefbau, Kranbeschaffung und einem neuen Betriebssystem. Tiefbau folgt Wetterfenstern und Gezeitentabellen. Krane tragen achtzehn Monate Fertigungsvorlauf. Das Softwareteam arbeitet in agilen Inkrementen, muss aber mit festen Inbetriebnahmedaten integrieren. Die Programmleitung muss einen Terminplan bauen, der das vorausschauende Rückgrat ehrt, Aufgaben mit Belegen schätzen, mit Hafenbetrieb und dem benachbarten Baggerprojekt koordinieren und den Terminplan baselinen, sodass spätere Abweichung etwas Ehrliches zum Messen hat.
+## Projektterminplan aufbauen und als Basislinie fixieren
 
-## Was Sie wissen müssen
+### Die Terminplanerstellung folgt dem Entwicklungsansatz
 
-### Terminvorbereitung folgt dem Entwicklungsansatz
+**Die Terminplanerstellung folgt dem Entwicklungsansatz**: Ein Terminplan richtet sich nach dem gewählten Ansatz je Komponente. Tiefbau erhält ein prädiktives Netzwerk mit Gezeiten- und Wetterbedingungen. Krane erhalten Beschaffungsmeilensteine rückwärts aus der Fertigungsdauer. Software-Inkremente erhalten Iterationspläne, die an Integrationsdaten verankert sind. Hybride Kohärenz entsteht an den Nahtstellen: Software-Integrationen richten sich nach Kranlieferung und Liegeplatzbereitschaft im Rückgrat. Ein einziges Terminplanartefakt trägt alle drei Rhythmen, kurzfristig detailliert und langfristig auf Meilensteinebene.
 
-**Terminvorbereitung folgt dem Entwicklungsansatz**: Eine Terminplanung vorzubereiten beginnt beim gewählten Ansatz pro Komponente. Tiefbau erhält ein vorausschauendes Netzwerk, gestützt auf Gezeiten und Wetter Einschränkungen. Krane erhalten Beschaffungsmeilensteine, rückwärts von der Fertigungsvorlaufzeit. Softwareinkremente erhalten Iterationspläne, angeheftet an Integrationsdaten, statt vorzugeben, der Merkmal Umfang sei Quartale im Voraus fest. Hybride Kohärenz kommt von den Nähten: Software Integrationsereignisse richten sich auf Kranliefer und Liegeplatzbereitschaft Daten im Rückgrat aus. Ein Terminplan Artefakt trägt alle drei Rhythmen mit ihren verschiedenen Planungshorizonten, detailliert nahe und auf Meilensteinebene ferner. Einheitliche Detailtiefe überall zu erzwingen verschwendet Planungsaufwand an ferner Software und verpflichtet die wetterabhängigen Arbeiten zu wenig, wo Daten unnachgiebig sind.
+Beurteilen Sie die Erstellung danach, ob jeder Rhythmus zum Ansatz passt und Nahtstellen an den Rückgratdaten liegen.
 
-Beurteilen Sie die Vorbereitung danach, ob jeder Komponenten Terminrhythmus zu seinem Ansatz passt und Nähte auf Rückgratdaten ausgerichtet sind.
+### Schätzungen nutzen Benchmarks, Historie und Dreipunkte
 
-### Schätzen nutzt Vergleichswerte, Historie und drei Punkte
+**Schätzungen nutzen Benchmarks, Historie und Dreipunkte**: Aufgabenschätzungen verbinden Dauern, Abhängigkeiten, Meilensteine und gegebenenfalls Story Points auf Basis historischer Daten. Das Hafenteam vergleicht die Kranmontage mit zwei ähnlichen Terminals und nutzt bei großer Unsicherheit Dreipunktschätzungen. Ein Paket mit optimistisch 10, wahrscheinlich 14 und pessimistisch 18 Wochen ergibt (10 + 4 × 14 + 18) / 6 = 14 Wochen. Historische Gezeitenausfälle passen Tiefbaudauern realistisch an. Mit ihrer Basis protokollierte Schätzungen lassen spätere Abweichungen sauber in Schätzfehler, Ausführungsverzug oder Umfangsänderung trennen.
 
-**Schätzen nutzt Vergleichswerte, Historie und drei Punkte**: Aufgabenschätzungen verbinden Aktivitätsdauern, Abhängigkeiten, Meilensteine und wo relevant Story Points, gegründet auf historischen Daten und Vergleichswerten. Das Hafenteam vergleicht die Kranaufstellung gegen zwei vergleichbare Terminals und nutzt Dreipunktschätzungen, wo Unsicherheit breit ist. Ein Paket mit optimistisch 10, wahrscheinlichst 14 und pessimistisch 18 Wochen schätzt auf 10 plus 4 mal 14 plus 18, alles geteilt durch 6, was 14 Wochen ergibt. Historische Gezeiten Ausfallzeiten Raten passen Tiefbaudauern an, statt Wetter als verbale Einschränkung zu lassen. Mit ihrer Grundlage festgehaltene Schätzungen lassen spätere Abweichung als Schätzfehler, Ausführungsverzögerung oder Umfangsänderung diagnostizieren, drei Ursachen, die drei verschiedene Reaktionen brauchen.
+Beurteilen Sie Schätzungen danach, ob Basis, historische Quelle und Dreipunktwerte je wesentlicher Aufgabe dokumentiert sind.
 
-Beurteilen Sie Schätzungen danach, ob Grundlage, historische Quelle und Dreipunktwerte pro bedeutender Aufgabe festgehalten sind.
+### Abhängigkeiten und Koordination zeigen die echten Grenzen
 
-### Abhängigkeiten und Koordination decken die echten Einschränkungen auf
+**Abhängigkeiten und Koordination zeigen die echten Grenzen**: Die Terminplanerstellung sequenziert nach Abhängigkeiten einschließlich externer Faktoren: Übergabe der Baggerrinne, Liegeplatzsperrungen im Hafenbetrieb und städtische Leitungsumlegungen. Die Montage wartet sowohl auf die Kranlieferung als auch auf die parallele Kaiverstärkung. Die Basislinie legt beide Vorgänger auf Woche 36. Ein Verzug auf einem der beiden Zweige kann den Montagestart verschieben; daher erhält jeder Zweig eine verantwortliche Person.
 
-**Abhängigkeiten und Koordination decken die echten Einschränkungen auf**: Den Terminplan zu schaffen bedeutet, nach Abhängigkeiten zu reihen, einschließlich externer: Kanalübergabe des Baggerprojekts, Liegeplatzschließungen des Hafenbetriebs und städtische Versorgungsumleitungen. Koordinationsbesprechungen mit dem Betrieb legen Schließungsfenster fest, bevor das Netzwerk um Wünsche herum härtet. Die Abhängigkeitskette der Kranaufstellung ist unnachgiebig: Fertigung, Versand, Kai Verstärkung, Aufstellung, Inbetriebnahme. Diese Kette aufzuzeichnen zeigt die Kaiarbeiten als den bestimmenden Vorgänger, sodass Management Aufmerksamkeit und Reserve dort sitzen statt sich gleichmäßig zu verteilen. Frühe Abhängigkeits Ehrlichkeit verwandelt spätere Überraschungen in überwachte Risiken mit bereits benannten verantwortlichen Personen.
+Beurteilen Sie das Netzwerk danach, ob externe Abhängigkeiten Verantwortliche und bestätigte Termine tragen.
 
-Beurteilen Sie das Netzwerk danach, ob externe Abhängigkeiten verantwortliche Personen und bestätigte Daten von ihren Eigentümern tragen.
+### Die Basislinie friert die Referenz für Abweichungen ein
 
-### Baselinen friert die Referenz ein, gegen die Abweichung gemessen wird
+**Die Basislinie friert die Referenz für Abweichungen ein**: Die Basislinie hält genehmigte Termine als Leistungsreferenz nach Abstimmung von Meilensteinen und Pufferverantwortung fest. Im Hafen umfasst sie Kranlieferwoche, Liegeplatz-Gate und Software-Integrationen, versioniert und an den Hafenbetrieb sowie das Nachbarprojekt verteilt. Ein Terminplanmanagementplan definiert Aktualisierungsrhythmus, Schwellenwerte und Änderungsweg.
 
-**Baselinen friert die Referenz ein, gegen die Abweichung gemessen wird**: Den Terminplan zu baselinen hält die genehmigten Daten nach Übereinkunft der Stakeholder zu Meilensteinen und Puffer Eigentümerschaft als Leistungsreferenz fest. Die Hafenbasislinie umfasst die Woche der Kranlieferung, das Liegeplatzbereitschaftstor und Software Integrationsereignisse, versioniert und an Betrieb und benachbartes Projekt verteilt. Ausführung verwaltet dann gegen die Basislinie mit einem Terminplan Managementplan, der Aktualisierungsrhythmus, Abweichungsschwellen und Änderungswege festlegt. Ohne Basislinie verhandelt jedes Prognosegespräch neu, was versprochen wurde. Mit einer ist Verzug eine Zahl mit einer Ursache, Puffernutzung ist sichtbares Gemeinschaftseigentum, und Erholungsoptionen lassen sich gegen die ursprüngliche Zusage bepreisen.
+Beurteilen Sie die Basislinie danach, ob genehmigte Meilensteine versioniert, geteilt und änderungsgesteuert sind.
 
-Beurteilen Sie das Baselinen danach, ob genehmigte Meilensteindaten versioniert, mit abhängigen Parteien geteilt und änderungsgesteuert sind.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den baselinierten Terminplan mit Schätzungen und Abhängigkeiten erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Kritischen Pfad und Meilensteine abbilden
 
-## So funktioniert es in der Praxis
+Erstellen und baselinen Sie den Terminplan der Terminalerweiterung über Tiefbau, Krane und Software.
 
-Bauen und baselinen Sie den Terminplan der Terminalerweiterung über Tiefbau, Krane und Softwareinkremente hinweg.
-
-1. Planen Sie jeden Komponentenrhythmus nach Ansatz, mit detailliertem nahem und Meilenstein ebenem fernem Horizont.
-2. Schätzen Sie bedeutende Aufgaben aus Vergleichswerten und Historie, mit Dreipunktwerten, wo Unsicherheit breit ist.
-3. Reihen Sie Abhängigkeiten einschließlich Baggerübergabe, Liegeplatzschließungen und Versorgungsumleitungen mit von Eigentümern bestätigten Daten.
-4. Verfolgen Sie die Krankette, um den bestimmenden Vorgänger zu finden, und konzentrieren Sie Reserve und Aufmerksamkeit dort.
-5. Vereinbaren Sie Meilensteine und Puffer Eigentümerschaft mit Stakeholdern, dann baselinen und versionieren Sie den Terminplan.
-6. Veröffentlichen Sie den Terminplan Managementplan: Aktualisierungsrhythmus, Abweichungsschwellen und Änderungsweg.
+1. Planen Sie jeden Komponentenrhythmus passend zum Ansatz, kurzfristig detailliert und langfristig auf Meilensteinebene.
+2. Schätzen Sie wichtige Aufgaben aus Benchmarks und Historie, bei hoher Unsicherheit mit Dreipunktwerten.
+3. Sequenzieren Sie Abhängigkeiten einschließlich Baggerübergabe, Liegeplatzsperrungen und Leitungsumlegungen mit bestätigten Daten.
+4. Verfolgen Sie die Krankette, um den bestimmenden Vorgänger zu erkennen und Reserven gezielt zu schützen.
+5. Stimmen Sie Meilensteine und Pufferverantwortung mit Stakeholdern ab und versionieren Sie die Basislinie.
+6. Veröffentlichen Sie den Terminplanmanagementplan mit Rhythmus, Schwellenwerten und Änderungsweg.
 
 ```text
-schedule baseline extract (extract)
+schedule baseline extract
 civil berth works: predictive network, tide windows, milestone week 40
-crane chain: manufacture 30 weeks, ship 6, quay ready week 34, erect weeks 38 to 44
+cranes: manufacture ends week 30, shipment ends week 36
+parallel quay reinforcement: ready week 36
+erect weeks 36 to 42, then commission through week 44
 commissioning gate: week 48, shared with port operations
 software: increments every 3 weeks, integration event week 44
 three point example: (10 + 4x14 + 18) / 6 = 14 weeks
 baseline version 1.0, dependent dredging project notified
 ```
 
-Der Basislinienauszug zeigt hybride Planung, die als ein Artefakt arbeitet. Agiles Softwaredetail bleibt nahe, während sein Integrationsereignis an der Krankette sperrt, sodass keine Seite vorgibt, der andere Rhythmus existiere nicht. Die Dreipunktberechnung wird mit ihren Eingaben festgehalten und macht die Schätzung von vierzehn Wochen prüfbar, wenn Ist Werte eintreffen. Das benachbarte Baggerprojekt bei der Baselierung zu informieren verwandelt Koordination aus einer späteren Entdeckung in eine verwaltete Abhängigkeit.
+Der Auszug zeigt hybride Planung in einem Artefakt. Agile Softwaredetails bleiben kurzfristig, während die Integration fest an der Krankette hängt. Die Dreipunktrechnung bleibt nachvollziehbar, und die frühe Benachrichtigung des Baggerprojekts macht Koordination zu einer gesteuerten Abhängigkeit.
 
-| Komponente | Rhythmus | Schlüsselanker |
+| Komponente | Rhythmus | Zentraler Anker |
 |---|---|---|
-| Tiefbau | Vorausschauendes Netzwerk | Gezeiten Meilenstein Woche 40 |
-| Krane | Beschaffungsmeilensteine | Kai bereit Woche 34 |
-| Software | Inkremente von 3 Wochen | Integrationswoche 44 |
+| Tiefbau | Prädiktives Netzwerk | Gezeitenmeilenstein Woche 40 |
+| Krane | Beschaffungsmeilensteine | Versand und Kai bereit Woche 36 |
+| Software | 3-Wochen-Inkremente | Integration Woche 44 |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Einheitliche Detailtiefe überall.** Ferne Software überplant, Wetterarbeiten untergeschützt, Aufwand in beiden Richtungen verschwendet.
-- **Schätzungen ohne Grundlage.** Später nicht diagnostizierbare Abweichung verschwendet das Erholungsgespräch.
-- **Angenommene externe Abhängigkeiten.** Unbestätigte Übergabedaten von Nachbarn werden zu kritischen Überraschungen.
-- **Gleichmäßig verteilte Reserve.** Bestimmende Vorgänger brauchen Schutz und nicht gleiche Anteile für alle Aufgaben.
-- **Keine Basislinie.** Verzug wird zur Meinung, weil nichts festgelegt wurde, gegen das zu messen wäre.
+- **Überall gleiche Detailtiefe.** Ferne Software überplant, wetterabhängiger Bau untergeschützt.
+- **Schätzungen ohne Basis.** Spätere Abweichungen lassen sich nicht ursächlich klären.
+- **Externe Abhängigkeiten nur angenommen.** Unbestätigte Übergaben werden zu kritischen Überraschungen.
+- **Reserve gleichmäßig streuen.** Bestimmende Vorgänger brauchen Schutz statt Gleichverteilung.
+- **Keine Basislinie.** Verzögerung wird zur Meinungssache ohne Referenz.
 
-## Prüfungsschwerpunkt
+:::predict Aufgabe C besitzt 6 Tage **Gesamtpuffer (Total Float)** und 2 Tage **freien Puffer (Free Float)**. Sie verzögert sich um 4 Tage. Verschiebt sich das Projektenddatum?
+Nein. Weil die Verzögerung von 4 Tagen innerhalb des 6-tägigen **Gesamtpuffers** bleibt, verschiebt sich das Projektenddatum nicht. Sie überschreitet jedoch den **freien Puffer** von 2 Tagen und verzögert den unmittelbaren Nachfolger um 2 Tage.
+:::
 
-- Bereiten Sie Terminrhythmen pro Ansatz vor, mit ausgerichteten Nähten auf einem Artefakt.
-- Schätzen Sie aus Historie und Vergleichswerten, mit festgehaltenen Dreipunktwerten.
-- Bestätigen Sie externe Abhängigkeiten mit verantwortlichen Personen und Daten, bevor Sie baselinen.
-- Baselinen Sie genehmigte Meilensteine unter Änderungssteuerung mit einem Managementplan.
+:::warning Auch nahezu kritische Pfade beobachten
+Ein Pfad mit nur 1 oder 2 Tagen Puffer kann nach einer kleinen Lieferantenverzögerung sofort zum neuen kritischen Pfad werden. Prüfen Sie jeden Berichtszyklus sowohl Aktivitäten ohne Puffer als auch nahezu kritische Pfade.
+:::
 
-## Zusammenfassung
+### Abhängigkeiten und Puffer realistisch prüfen
 
-- Terminvorbereitung folgt dem Entwicklungsansatz: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Schätzen nutzt Vergleichswerte, Historie und drei Punkte: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Abhängigkeiten und Koordination decken die echten Einschränkungen auf: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Baselinen friert die Referenz ein, gegen die Abweichung gemessen wird: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den baselinierten Terminplan mit Schätzungen und Abhängigkeiten in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Hinterfragen Sie optimistische Dauern vor der Basislinienfreigabe mit historischen Teamdaten und Dreipunktschätzungen bei hoher Unsicherheit. Verankern Sie Vor- und Nachlaufzeiten, externe Lieferantenmeilensteine und behördliche Prüffenster ausdrücklich im Netzplan, damit der kritische Pfad echte Grenzen zeigt.
+
+### Die Pufferentscheidung schließen, ohne das falsche Datum zu verschieben
+
+Die Terminplanung verantwortet die Netzplanberechnung; die Aufgabenverantwortung bestätigt das tatsächliche Ende. Erfassen Sie die sechs Tage Gesamtpuffer getrennt von den zwei Tagen freiem Puffer. Eine Verzögerung von vier Tagen verbraucht den freien Puffer vollständig und verschiebt den unmittelbaren Nachfolger um zwei Tage, bleibt aber innerhalb der sechs Tage Gesamtpuffer (zwei Tage Rest). Melden Sie das Projektende deshalb nicht als vier Tage verspätet, sondern aktualisieren und informieren Sie den Nachfolger. Diese Trennung entspricht auch dem Hafenfall in Lektion 8b, wo die 10 Arbeitstage netzwerkinterner Puffer beim Kranversand und die 10 Tage Gate-Marge getrennte Größen sind.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Terminplanrhythmen je Ansatz mit abgestimmten Nahtstellen in einem Artefakt planen.
+- Aus Historie und Benchmarks schätzen und Dreipunktwerte dokumentieren.
+- Externe Abhängigkeiten vor der Basislinie mit Verantwortlichen und Terminen bestätigen.
+- Genehmigte Meilensteine änderungsgesteuert mit Managementplan als Basislinie fixieren.
+:::

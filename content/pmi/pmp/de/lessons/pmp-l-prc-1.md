@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: de
 title: "Einen integrierten Plan entwickeln: Ansatz und Strategie"
-summary: "Bewerten Sie Bedarf und Komplexität des Projekts und empfehlen Sie dann einen vorausschauenden, agilen oder hybriden Ansatz und eine Ausführungsstrategie."
+summary: "Bewerten Sie Projektbedarf und Komplexität und empfehlen Sie einen prädiktiven, agilen oder hybriden Ansatz samt Umsetzungsstrategie."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Nationalmuseum startet ein dreijähriges Programm mit zwei sehr unterschiedlichen Hälften. Die Bauarbeiten für eine neue Galerie folgen festen Sicherheitsvorschriften, saisonalen Wetterfenstern und einem unverrückbaren Baugenehmigungsdatum. Digitale Ausstellungen hängen dagegen davon ab, was Besuchende spannend finden, was sich zu Beginn nicht vollständig spezifizieren lässt. Der Sponsor verlangt einen gemeinsamen Plan für beide Hälften. Die Programmleitung muss Bedarf, Komplexität und Umfang je Hälfte bewerten, einen passenden Ansatz empfehlen und eine genehmigungsfähige Umsetzungsstrategie verfassen.
+:::
 
-Ein nationales Museum eröffnet ein Dreijahresprogramm mit zwei sehr unterschiedlichen Hälften. Bauarbeiten für eine neue Galerie folgen festen Sicherheitsregeln, saisonalen Wetterfenstern und einem Gemeindedatum für die Genehmigung, das nicht verschiebbar ist. Digitale Exponate hängen dagegen davon ab, dass Kuratorinnen und Kuratoren entdecken, was Besucherinnen und Besucher genießen. Das kann zu Beginn niemand vollständig festlegen. Der Sponsor bittet um einen Plan, der beide Hälften abdeckt. Die Programmleitung muss Bedarf, Komplexität und Größenordnung für jede Hälfte bewerten, einen Ansatz pro Hälfte empfehlen und eine Ausführungsstrategie schreiben, die der Sponsor genehmigen kann, statt eine Methode auf Arbeit zu zwingen, die offensichtlich verschieden ist.
+## Prädiktive, adaptive oder hybride Lieferung wählen
 
-## Was Sie wissen müssen
+### Die Bewertung beginnt bei Bedarf, Komplexität und Wandel
 
-### Bewertung beginnt mit Bedarf, Komplexität und Wandel
+**Die Bewertung beginnt bei Bedarf, Komplexität und Wandel**: Der integrierte Plan beginnt damit zu prüfen, was die konkrete Arbeit vom Management verlangt. Stabile Anforderungen, feste externe Daten und hohe regulatorische Folgen sprechen für prädiktive Planung mit detaillierten Basislinien. Anforderungen, die erst im Gebrauch entstehen, geringe Änderungskosten und häufiges Stakeholder-Feedback sprechen für adaptive Lieferung in kurzen Inkrementen. Komplexität zählt als eigener Faktor: Viele voneinander abhängige Teile brauchen unabhängig vom Lieferansatz eine saubere Integrationsdisziplin. Der Galeriebau verlangt prädiktive Steuerung, weil Genehmigung und Wetterfenster die Reihenfolge vorgeben. Die digitalen Ausstellungen verlangen adaptive Zyklen, weil die Besucherresonanz die eigentliche Spezifikation ist. Wer diese Faktoren je Komponente festhält, verhindert Methodendebatten nach Modeströmungen.
 
-**Bewertung beginnt mit Bedarf, Komplexität und Wandel**: Der integrierte Plan beginnt damit zu bewerten, was die Arbeit von der Führung braucht. Stabile Anforderungen, feste externe Termine und hohe aufsichtsrechtliche Folgen deuten auf vorausschauende Planung mit detaillierten Basisplänen hin. Anforderungen, die sich durch Nutzung ergeben, geringe Änderungskosten und häufige Rückmeldung der Stakeholder deuten auf adaptive Lieferung in Inkrementen hin. Komplexität zählt getrennt: Viele wechselseitig abhängige Teile brauchen Integrationsdisziplin unabhängig vom Ansatz. Der Museumsbau braucht vorausschauende Steuerung, weil Genehmigung und Wetterfenster die Reihenfolge festlegen. Die digitalen Exponate brauchen adaptive Zyklen, weil die Reaktion der Besucherinnen und Besucher die Spezifikation ist. Die Bewertungsfaktoren pro Komponente festzuhalten verhindert, dass Ansatzdebatten zu Modestreitigkeiten zwischen Lagern werden.
+Beurteilen Sie die Bewertung danach, ob jede Komponente Anforderungsstabilität, externen Termindruck und Änderungsfolgen nennt.
 
-Beurteilen Sie die Bewertung danach, ob jede Komponente Anforderungsstabilität, Druck durch externe Termine und Konsequenz von Änderung auflistet.
+### Der Ansatz wird je Komponente empfohlen, nicht nach Ideologie
 
-### Ansatz wird pro Komponente empfohlen, nicht pro Ideologie
+**Der Ansatz wird je Komponente empfohlen, nicht nach Ideologie**: Die Empfehlung für prädiktiv, adaptiv oder hybrid ist eine bewusste Entwurfsentscheidung je Komponente. Der Galeriebau erhält einen prädiktiven Plan mit Basislinienterminplan und formeller Änderungssteuerung. Die digitalen Ausstellungen erhalten agile Iterationen mit kuratiertem Backlog und festem Demo-Rhythmus. Die Nahtstelle dazwischen, also Strom- und Befestigungspunkte innerhalb der festen Gebäudehülle, erhält eine hybride Behandlung: prädiktive Termine für die Bereitschaft der Hülle, adaptive Bestückung mit Inhalten. Die Entscheidungsvorlage zeigt dem Sponsor die Logik klar auf: was festliegt, was erst entdeckt wird und wo die Schnittstellen sitzen. Eine einzige Methode für beide Hälften würde entweder die Ausstellungen auf falsche Spezifikationen einfrieren oder den Bau in wöchentliche Improvisation auflösen.
 
-**Ansatz wird pro Komponente empfohlen, nicht pro Ideologie**: Predictive, adaptive oder hybrid zu empfehlen ist eine Gestaltungsentscheidung, die Komponente für Komponente getroffen wird. Der Galeriebau erhält einen vorausschauenden Plan mit Basis Terminplan und Änderungssteuerung. Digitale Exponate erhalten agile Iterationen mit einem kuratierten Backlog und Vorführungsrhythmus. Die Schnittstelle dazwischen, Strom und Montagestellen der Exponate in der festen Hülle, erhält hybride Behandlung: vorausschauende Termine für die Hüllenbereitschaft, adaptive Befüllung mit Inhalten. Das Empfehlungspapier zeigt dem Sponsor die Überlegung: was fest ist, was entdeckbar ist und wo die Nähte sitzen. Sponsoren genehmigen Überlegungen, denen sie folgen können. Eine einzige Methode, beiden Hälften aufgezwungen, würde entweder die Exponate in falsche Spezifikationen einfrieren oder den Bau in wöchentliche Improvisation auflösen.
+Beurteilen Sie die Empfehlung danach, ob feste, entdeckbare und Nahtstellen-Komponenten jeweils einen begründeten Ansatz tragen.
 
-Beurteilen Sie die Empfehlung danach, ob feste, entdeckbare und Naht Komponenten jeweils einen festgelegten Ansatz tragen.
+### Die Umsetzungsstrategie verbindet den Ansatz mit der Lieferrealität
 
-### Ausführungsstrategie verbindet Ansatz mit Lieferrealität
+**Die Umsetzungsstrategie verbindet den Ansatz mit der Lieferrealität**: Eine Umsetzungsstrategie beschreibt konkret, wie Arbeit tatsächlich fließt: wer liefert, in welcher Reihenfolge, über welche Umgebungen, mit welchen Lieferanten und an welchen Governance-Punkten. Im Museum sequenziert sie den Rohbau nach den Genehmigungsmeilensteinen, startet die Ausstellungserkundung parallel ab Monat zwei und setzt klare Integrationspunkte, an denen adaptive Inhalte auf die feste Baustruktur treffen. Zudem benennt sie kritische Informationsbedarfe wie Nachhaltigkeitsberichte für die Förderstelle und Barrierefreiheitsnormen für die Ausstellungen, damit diese Vorgaben den Entwurf von Beginn an formen statt als späte Auflagen zu überraschen. Ohne Umsetzungsstrategie bleibt ein Methodenlabel abstrakt, und die Teams improvisieren genau jene Verbindungen, die über den Erfolg entscheiden.
 
-**Ausführungsstrategie verbindet Ansatz mit Lieferrealität**: Eine Ausführungsstrategie sagt, wie Arbeit tatsächlich fließen wird: wer liefert, in welcher Reihenfolge, durch welche Umgebungen, mit welchen Lieferanten und unter welchen Governancepunkten. Für das Museum reiht sie den Hüllenbau zu Genehmigungsmeilensteinen, führt die Exponatentdeckung ab Monat zwei parallel aus und legt Integrationsprüfpunkte fest, wo adaptive Inhalte auf vorausschauende Struktur treffen. Die Strategie benennt auch kritische Informationsbedürfnisse, etwa Nachhaltigkeitsberichte für die Förderstelle und Barrierefreiheitsstandards für Exponate, sodass diese Anforderungen die frühe Gestaltung formen statt als späte Einschränkungen einzutreffen. Ohne Ausführungsstrategie bleibt ein Ansatzlabel abstrakt, und Teams improvisieren die Verbindungen, die über Erfolg entscheiden.
+Beurteilen Sie die Strategie danach, ob Reihenfolge, Verantwortliche, Integrationspunkte und kritische Informationsbedarfe genannt sind.
 
-Beurteilen Sie die Strategie danach, ob Reihenfolge, verantwortliche Personen, Integrationspunkte und kritische Informationsbedürfnisse alle benannt sind.
+### Umfangs- und Abhängigkeitsbemessung verhindert Scheingenauigkeit
 
-### Größenordnung und Abhängigkeitsbemessung verhindern falsche Präzision
-
-**Größenordnung und Abhängigkeitsbemessung verhindern falsche Präzision**: Schätzungen und Pläne müssen zu Größe und Abhängigkeitsprofil der Arbeit passen. Ein Dreijahresprogramm mit Abhängigkeiten von Gemeinde, Versorger und Kuratorium braucht zusammenfassende Planung über Teilprojekte hinweg, während ein Zweiwochen Prototyp für ein Exponat einen einseitigen Plan braucht. Die Größenordnung zu bewerten bedeutet, Abhängigkeiten zwischen Komponenten zu kartieren, gemeinsame Ressourcen zu identifizieren und zu prüfen, wo eine Verzögerung kaskadiert. Die Museumshülle verzögert jedes Exponat unabhängig von dessen agilem Fortschritt, sodass der integrierte Plan die Hüllentermine mit mehr Reserve und Governance Aufmerksamkeit schützt als jedes einzelne Exponat. Verhältnismäßigkeit verhindert, dass kleine Komponenten Programm Papierkram tragen, und dass große Abhängigkeiten sich in leichten Plänen verstecken.
+**Umfangs- und Abhängigkeitsbemessung verhindert Scheingenauigkeit**: Schätzungen und Pläne müssen zu Größe und Abhängigkeitsprofil der Arbeit passen. Ein dreijähriges Programm mit Behörden-, Versorger- und Kuratierungsabhängigkeiten braucht konsolidierte Planung, während ein zweiwöchiger Ausstellungsprototyp mit einer Seite auskommt. Verzögert sich die Museumshülle, verzögert sie jede Ausstellung ungeachtet des agilen Fortschritts; deshalb schützt der integrierte Plan die Hüllentermine mit mehr Puffer und Governance-Aufmerksamkeit.
 
 Beurteilen Sie die Bemessung danach, ob Abhängigkeitskaskaden kartiert sind und das Planungsgewicht ihnen folgt.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Ansatzempfehlung und die Ausführungsstrategie erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Den Ansatz an die Unsicherheit anpassen
 
-Bewerten Sie die Komponenten des Museumsprogramms und entwerfen Sie die Empfehlung zu Ansatz und Ausführungsstrategie zur Genehmigung durch den Sponsor.
+Bewerten Sie die Museumskomponenten und entwerfen Sie Ansatz- und Umsetzungsstrategie für die Sponsorenfreigabe.
 
-1. Listen Sie für jede Komponente Anforderungsstabilität, feste externe Termine, Konsequenz von Änderung und Anzahl der Abhängigkeiten auf.
-2. Empfehlen Sie pro Komponente vorausschauend, adaptiv oder hybrid, mit den neben jeder Empfehlung genannten Bewertungsfaktoren.
-3. Schreiben Sie die Ausführungsstrategie: Reihenfolge, Lieferverantwortliche, Integrationsprüfpunkte, Einbeziehung der Lieferanten und Governancepunkte.
-4. Benennen Sie kritische Informationsanforderungen, einschließlich Nachhaltigkeitsberichte und Barrierefreiheitsstandards, und wo jede in den Plan eintritt.
-5. Kartieren Sie Abhängigkeiten über Komponenten hinweg und markieren Sie, welche Verzögerungen kaskadieren, und setzen Sie dann Reserve und Prüfgewicht entsprechend.
-6. Stellen Sie die Empfehlung als kurzes Entscheidungspapier mit Optionen, Überlegung und der erbetenen Sponsorentscheidung vor.
+1. Listen Sie je Komponente Anforderungsstabilität, feste externe Termine, Änderungsfolgen und Zahl der Abhängigkeiten auf.
+2. Empfehlen Sie prädiktiv, adaptiv oder hybrid je Komponente samt Bewertungsfaktoren.
+3. Schreiben Sie die Umsetzungsstrategie: Reihenfolge, Lieferverantwortung, Integrationspunkte, Lieferanten und Governance-Tore.
+4. Benennen Sie kritische Informationsbedarfe inklusive Nachhaltigkeitsbericht und Barrierefreiheit und deren Planpunkt.
+5. Kartieren Sie komponentenübergreifende Abhängigkeiten und Kaskadenrisiken und passen Sie Puffer sowie Prüfgewicht an.
+6. Legen Sie die Empfehlung als knappe Entscheidungsvorlage mit Optionen, Begründung und gewünschter Entscheidung vor.
 
 ```text
 approach recommendation (extract)
@@ -58,34 +73,89 @@ critical info: sustainability report quarterly, accessibility standard EN 301 54
 integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
 ```
 
-Die Empfehlung verdient die Genehmigung des Sponsors, weil die Überlegung pro Komponente sichtbar ist. Die hybride Naht bei Strom und Montagestellen ist, wo die meisten Programme still scheitern, weil jede Seite annimmt, die andere verantwortet die Schnittstelle. Sie als eigene Komponente mit beiden Disziplinen zu benennen verhindert diese Lücke. Die Zeile zu kritischen Informationen zieht Nachhaltigkeit und Barrierefreiheit in die Planung von Monat eins, statt sie bei der Prüfung zu entdecken.
+Die Empfehlung überzeugt den Sponsor, weil die Begründung je Komponente sichtbar ist. Die hybride Nahtstelle bei Strom und Befestigungen ist der Punkt, an dem Programme meist still scheitern, weil beide Seiten sie bei der anderen vermuten. Ihre Benennung als eigene Komponente verhindert genau diese Lücke. Nachhaltigkeit und Barrierefreiheit fließen ab Monat eins ein statt erst im Audit.
 
 | Komponente | Ansatz | Entscheidender Faktor |
 |---|---|---|
-| Galeriebau | Predictive | Feste Genehmigung und Wetterfenster |
-| Digitale Exponate | Adaptive | Reaktion der Besucherinnen und Besucher ist die Spezifikation |
-| Strom und Montagestellen | Hybrid | Feste Hülle, adaptive Inhalte |
+| Galeriebau | Prädiktiv | Feste Genehmigungs- und Wetterfenster |
+| Digitale Ausstellungen | Adaptiv | Besucherresonanz ist die Spezifikation |
+| Strom und Befestigung | Hybrid | Feste Hülle, adaptive Inhalte |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Eine Methode für das ganze Programm.** Fest und entdeckbar in einen einzigen Ansatz gepresste Arbeit scheitert an beiden Enden.
-- **Ansatz nach Mode wählen.** Lagerloyalität ersetzt Bewertungsfaktoren, und der Sponsor sieht keine Überlegung zur Genehmigung.
-- **Die Ausführungsstrategie auslassen.** Ein Ansatzlabel ohne Reihenfolge und verantwortliche Personen überlässt die Integration der Improvisation.
-- **Späte kritische Informationen.** Bei der Prüfung entdeckte Nachhaltigkeit und Barrierefreiheit erzwingen teure Neugestaltung.
-- **Abhängigkeitskaskaden ignorieren.** Eine verzögerte Hülle entwertet still jeden abhängigen Exponatplan.
+- **Eine Methode für das ganze Programm.** Feste und entdeckbare Arbeit in einen Ansatz zu pressen schadet beiden Seiten.
+- **Ansatz nach Mode wählen.** Lagerdenken ersetzt Bewertungsfaktoren, und der Sponsor sieht keine Begründung.
+- **Umsetzungsstrategie auslassen.** Ein Methodenlabel ohne Reihenfolge und Verantwortung überlässt Integration dem Zufall.
+- **Kritische Informationen zu spät einholen.** Nachhaltigkeit und Barrierefreiheit im Audit erzwingen teure Nacharbeit.
+- **Abhängigkeitskaskaden ignorieren.** Eine verspätete Hülle entwertet still jeden abhängigen Ausstellungsplan.
 
-## Prüfungsschwerpunkt
+```oca-lab
+{
+  "id": "pmp-l-prc-1-approach-selection",
+  "type": "branch",
+  "title": "Prädiktive, adaptive oder hybride Lieferung wählen",
+  "prompt": "Passen Sie den Lieferansatz an die Anforderungssicherheit und regulatorische Vorgaben an.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Ein Brückenbauprojekt hat feste Sicherheitsvorschriften, gut bekannte technische Spezifikationen und hohe Kosten für späte Nacharbeit. Welcher Ansatz passt am besten?",
+      "choices": [
+        {
+          "label": "Prädiktiv (Wasserfall) mit gestuften Phasenfreigaben",
+          "next": "d2",
+          "verdict": "best",
+          "outcome": "Passt zu geringer Unsicherheit",
+          "explain": "Gut definierte, prüfungsintensive Arbeit mit teuren späten Änderungen eignet sich für prädiktive Planung."
+        },
+        {
+          "label": "Rein adaptiv ohne vorab erstellte Entwurfsbasislinie",
+          "verdict": "avoid",
+          "outcome": "Hohes Nacharbeits- und Sicherheitsrisiko",
+          "explain": "Das Weglassen technischer Basisvorgaben lädt gefährliche und teure Änderungen ein."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Eine Bank modernisiert eine mobile App (sich entwickelnde UX) und integriert sie zugleich mit einem Kernbuchungssystem unter festen vierteljährlichen Prüfungen. Welcher Ansatz passt am besten?",
+      "choices": [
+        {
+          "label": "Hybrid: iterative agile Sprints für UX, prädiktive Gates für Compliance-Releases",
+          "verdict": "best",
+          "outcome": "Verbindet Tempo und Kontrolle",
+          "explain": "Hybrid-Anpassung nutzt agiles Lernen bei hoher Unsicherheit und prädiktive Governance bei festen regulatorischen Gates."
+        },
+        {
+          "label": "Das gesamte Programm in starre jährliche Phasentore zwingen",
+          "verdict": "avoid",
+          "outcome": "Verpasst Kundenfeedback",
+          "explain": "Mobile UX ein Jahr im Voraus festzuschreiben ignoriert sich wandelnde Nutzerbedürfnisse."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Bewerten Sie Stabilität, Termindruck, Konsequenz und Abhängigkeiten pro Komponente.
-- Empfehlen Sie pro Komponente vorausschauend, adaptiv oder hybrid mit festgelegter Überlegung.
-- Schreiben Sie eine Ausführungsstrategie, die Reihenfolge, verantwortliche Personen, Integrationspunkte und kritische Informationen benennt.
-- Skalieren Sie das Planungsgewicht nach Größenordnung und Kaskadenrisiko, nicht nach der Sichtbarkeit der Komponente.
+:::predict Ein Sponsor verlangt einen festen End-to-End-Liefertermin für ein völlig neues KI-Forschungsprodukt, dessen Nutzeranforderungen sich noch wöchentlich ändern. Welche Planungsberatung sollte die Projektleitung geben?
+Erklären Sie den Zielkonflikt transparent: Nutzen Sie iterative oder hybride Erkundungsinkremente mit zeitlich begrenzten Meilensteinen und regelmäßiger Neupriorisierung, damit frühe Erkenntnisse die Unsicherheit senken, bevor langfristige Zusagen fixiert werden.
+:::
 
-## Zusammenfassung
+:::warning Methodik an Projektmerkmale anpassen, nicht an Gewohnheit
+Agil nur aus Modernität zu wählen (oder prädiktiv nur wegen vorhandener Vorlagen) schwächt die Lieferung. Stimmen Sie Rhythmus, Dokumententiefe und Governance-Gates auf Anforderungsstabilität, Regulierungstiefe und Änderungskosten ab.
+:::
 
-- Bewertung beginnt mit Bedarf, Komplexität und Wandel: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Ansatz wird pro Komponente empfohlen, nicht pro Ideologie: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Ausführungsstrategie verbindet Ansatz mit Lieferrealität: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Größenordnung und Abhängigkeitsbemessung verhindern falsche Präzision: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Ansatzempfehlung und die Ausführungsstrategie in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Eine Strategie auf Komponentenebene zur Freigabe vorlegen
+
+Die Programmleitung empfiehlt, die Galeriehülle prädiktiv zu baselinen und die digitalen Ausstellungen adaptiv umzusetzen, ergänzt um einen hybriden Plan für Strom- und Befestigungsschnittstellen. Diese Wahl folgt den Fakten statt einer Vorliebe für eine Methode: Baugenehmigung und Wetterfenster begrenzen den Rohbau; Besucherreaktionen zeigen sich erst in der Nutzung; und die physische Schnittstelle muss bereitstehen, bevor adaptive Inhalte eingebaut werden können. Die Schnittstelle ist daher eine eigene benannte Komponente mit Verantwortlichen aus Bauwesen und Kuratorentechnik, nicht eine versteckte Annahme zwischen zwei Plänen.
+
+Der Sponsor genehmigt die integrierte Strategie und die Entscheidungsvorlage. Die Bauleitung verantwortet die Hüllenprognose und berichtet, ob Genehmigung und Wetterfenster weiterhin den Kontrollpunkt in Monat 14 tragen. Die kuratorisch-technische Produktleitung führt das Ausstellungs-Backlog mit einer Demonstration alle drei Wochen. Die Integrationsleitung verantwortet den Schnittstellenplan und sichert prädiktive Bereitschaftstermine für die Hülle bei adaptiver Einpassung während der Monate 15 bis 20. Ein Verzug der Hülle wird als Abhängigkeit für die Ausstellungsinstallation gemeldet, nicht nur als isolierte Bauabweichung.
+
+Die Programmleitung führt eine monatliche Integrationsprüfung durch und protokolliert Genehmigungsstatus, Hüllenprognose, offene Schnittstellenentscheidungen, Barrierefreiheitsprüfung nach EN 301 549 und den vierteljährlichen Nachhaltigkeitsbericht. Barrierefreiheit wird während Entwurf und Demo geprüft statt erst im Audit. Die Strategie gilt erst als angenommen, sobald der Sponsor Komponentenansätze, Verantwortliche, Integrationspunkte, kritische Informationsbedarfe und den Eskalationsweg bei Abhängigkeitsverzug genehmigt hat.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Stabilität, Termindruck, Änderungsfolgen und Abhängigkeiten je Komponente bewerten.
+- Prädiktiv, adaptiv oder hybrid je Komponente mit sichtbarer Begründung empfehlen.
+- Eine Umsetzungsstrategie mit Reihenfolge, Verantwortung, Integrationspunkten und kritischen Informationen verfassen.
+- Das Planungsgewicht an Umfang und Kaskadenrisiko ausrichten statt an Sichtbarkeit.
+:::

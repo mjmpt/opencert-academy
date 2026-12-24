@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
 lang: de
 title: "Organisatorischen Wandel unterstützen"
-summary: "Bewerten Sie die Organisationskultur und evaluieren Sie die Wirkung von Wandel auf das Projekt mit erforderlichen Maßnahmen."
+summary: "Bewerten Sie die Organisationskultur und analysieren Sie die Auswirkungen des Wandels auf das Projekt samt nötigen Maßnahmen."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Eine nationale Bank führt das Hypothekengeschäft zweier Altbanken während einer Systemmigration zu einem gemeinsamen Service zusammen. Die Kulturen unterscheiden sich stark: Die eine Bank entscheidet über Gremienvorlagen, die andere über Flurgespräche mit der zuständigen Führungskraft. Die Belegschaft hört Gerüchte über Filialschließungen, bevor eine offizielle Mitteilung erscheint. Der Migrationsplan unterstellt Entscheidungen binnen 48 Stunden, während die Hälfte der Mitarbeitenden auf formelle Vorlagen wartet, die zwei Wochen brauchen. Die Projektleitung muss die kulturelle Realität bewerten, die Auswirkungen des organisatorischen Wandels auf das Projekt analysieren und Maßnahmen festlegen, die Lieferung innerhalb einer Umstrukturierung möglich machen.
+:::
 
-Eine nationale Bank führt ihre Hypothekenbetriebe von zwei Altbanken während einer Systemmigration in einen Dienst zusammen. Die Kulturen unterscheiden sich scharf: Eine Bank entscheidet per Ausschusspapier, die andere per Flurgespräch mit der verantwortlichen Führungskraft. Mitarbeitende hören Gerüchte über Filialschließungen vor jeder offiziellen Kommunikation. Der Migrationszeitplan nimmt Entscheidungen in achtundvierzig Stunden an, während die Hälfte der Belegschaft auf formale Papiere wartet, die zwei Wochen dauern. Die Projektleitung muss die kulturelle Wirklichkeit bewerten, evaluieren, wie der organisatorische Wandel das Projekt beeinflusst, und Maßnahmen bestimmen, die Lieferung innerhalb einer sich umstrukturierenden Organisation möglich machen.
+## Organisatorischen Wandel begleiten
 
-## Was Sie wissen müssen
+### Kulturbewertung betrachtet, wie Entscheidungen wirklich fallen
 
-### Kulturbewertung schaut darauf, wie Entscheidungen wirklich geschehen
+**Kulturbewertung betrachtet, wie Entscheidungen wirklich fallen**: Die Bewertung der Organisationskultur untersucht das ungeschriebene Betriebssystem: wie Entscheidungen tatsächlich entstehen, wie Informationen fließen, was belohnt wird und wie Wandel aufgenommen wird. In der fusionierten Bank existieren Vorlagenkultur und Flurkultur nebeneinander; derselbe Entscheidungsantrag bewegt sich deshalb in zwei verschiedenen Geschwindigkeiten. Methoden umfassen Stakeholder-Interviews, das Nachzeichnen jüngster Entscheidungen und das Beobachten von Sitzungen im Vergleich zum beschriebenen Prozess. Die Projektleitung kartiert die Kultur je betroffener Gruppe, statt der gesamten Organisation ein einziges Etikett zu geben. Das Ergebnis ist praktisch: Entscheidungswege, vertrauenswürdige Kanäle und Empfindlichkeiten wie Schließungsgerüchte, die offizielles Schweigen verstärkt.
 
-**Kulturbewertung schaut darauf, wie Entscheidungen wirklich geschehen**: Organisationskultur zu bewerten untersucht das ungeschriebene Betriebssystem: wie Entscheidungen tatsächlich getroffen werden, wie Information reist, was belohnt wird und wie Wandel aufgenommen wird. In der fusionierten Bank koexistieren Ausschusspapierkultur und Flurkultur, sodass derselbe Entscheidungswunsch mit zwei Geschwindigkeiten reist, je nachdem, welche Altgruppe ihn erhält. Bewertungsmethoden umfassen Stakeholderbefragungen, Entscheidungsverfolgung an jüngsten Beispielen und Beobachtung des Besprechungsverhaltens gegen den festgelegten Prozess. Die Projektleitung kartiert Kultur pro betroffener Gruppe, statt der ganzen Organisation eine Persönlichkeit zuzuweisen. Bewertungsergebnis ist praktisch: Entscheidungswege, vertrauenswürdige Kanäle und Empfindlichkeiten wie Schließungsgerüchte, die offizielles Schweigen verstärkt. Gegen festgelegten Prozess allein geplante Projekte stoßen an jedem Tor mit echter Kultur zusammen.
+Beurteilen Sie die Bewertung danach, ob Entscheidungswege und Informationsflüsse je Gruppe aus beobachtetem Verhalten abgeleitet sind.
 
-Beurteilen Sie die Bewertung danach, ob Entscheidungswege und Informationsflüsse aus beobachtetem Verhalten pro Gruppe kartiert sind.
+### Die Wirkungsanalyse verknüpft Umstrukturierung mit Projektgrößen
 
-### Bewertung der Wandelwirkung verbindet Umstrukturierung mit Projektvariablen
+**Die Wirkungsanalyse verknüpft Umstrukturierung mit Projektgrößen**: Die Folgen organisatorischen Wandels für das Projekt zu bewerten verfolgt Umstrukturierungseffekte bis in Umfang, Terminplan, Ressourcen, Stakeholder und Risiko. Unsicherheit über Filialschließungen treibt Fluktuation unter erfahrenen Hypothekenberatenden, die die Migration dringend benötigt. Die Vorlagenkultur dehnt die Entscheidungsdauer über die Annahme von 48 Stunden hinaus und presst Testfenster zusammen. Führungskräfte der Flurkultur kündigen während der Fusion und nehmen informelle Entscheider mit, auf die sich der Plan still verlassen hatte. Jede Auswirkung wird mit Maßnahme und Termin gekoppelt: Bindungsmaßnahmen vor Kündigungswellen, Puffer für Entscheidungslatenz im Terminplan und schriftliche Dokumentation von Flurentscheidungen.
 
-**Bewertung der Wandelwirkung verbindet Umstrukturierung mit Projektvariablen**: Die Wirkung organisatorischen Wandels auf das Projekt zu evaluieren verfolgt Umstrukturierungswirkungen auf Umfang, Terminplan, Ressourcen, Stakeholder und Risiko zurück. Unsicherheit über Filialschließungen treibt Abwanderung erfahrener Hypothekenberaterinnen und Hypothekenberater, die die Migration braucht. Ausschuskultur streckt Entscheidungslatenz über die Annahme von achtundvierzig Stunden hinaus und verdichtet Testfenster. Flurkultur Führungskräfte kündigen während der Fusion und entfernen informelle Entscheidungsträger, von denen der Plan still abhing. Jede Wirkung paart sich mit einer erforderlichen Maßnahme und einem Zeitpunkt: Bindungsmaßnahmen für knappe Beraterinnen und Berater vor Kündigungswellen, Entscheidungslatenz Puffer im Terminplan und Formalisierung von Flurentscheidungen in festgehaltene Genehmigungen. Wirkungsevaluierung verwandelt Fusionsangst in verwaltete Projektvariablen mit verantwortlichen Personen.
+Beurteilen Sie die Bewertung danach, ob jede kulturelle Auswirkung auf eine Projektgröße, eine Maßnahme und eine verantwortliche Person zurückführt.
 
-Beurteilen Sie die Evaluierung danach, ob jede Kulturwirkung zu einer Projektvariablen, Maßnahme und verantwortlichen Person verfolgt wird.
+### Maßnahmen verbinden Tempo, Kommunikation und Entscheidungsdesign
 
-### Maßnahmen verbinden Tempo, Kommunikation und Entscheidungsgestaltung
+**Maßnahmen verbinden Tempo, Kommunikation und Entscheidungsdesign**: Erforderliche Maßnahmen reagieren auf die kulturelle Realität, statt sie wegzudenken. Das Bankprojekt veröffentlicht Entscheidungswege je Thema mit benannten Vorlagen- und Flurverantwortlichen, setzt klare Fristen in Tagen und dokumentiert Flurentscheidungen binnen eines Tages im Projektprotokoll, damit Prüfspuren erhalten bleiben. Die Kommunikation füllt Gerüchtevakuen direkt mit datierten Fakten zu den Prüfzeitplänen der Filialen, auch wenn noch nicht alles feststeht. Zudem legt die Projektplanung Meilensteine um Spitzenphasen der Umstrukturierung herum und vermeidet Produktivstarts mitten in angekündigten Restrukturierungswellen.
 
-**Maßnahmen verbinden Tempo, Kommunikation und Entscheidungsgestaltung**: Erforderliche Maßnahmen reagieren auf kulturelle Wirklichkeit, statt sie wegzuwünschen. Das Bankprojekt veröffentlicht Entscheidungswege pro Thema, die Papier und Flurinhaber benennen, setzt Diensterwartungen in Tagen pro Weg und hält Flurentscheidungen innerhalb eines Tages im Projektprotokoll fest, sodass Prüfspuren überleben. Kommunikation adressiert Gerüchte Vakuum direkt mit datierten Fakten zu Zeitplänen der Filialprüfung, wie unvollständig sie auch sind, weil Schweigen die schlimmste Version zirkulieren lässt. Wandelunterstützung reiht auch Projektmeilensteine um Fusionsspitzen herum und vermeidet die Inbetriebnahme während angekündigter Umstrukturierungswellen, wo die Aufmerksamkeit der Mitarbeitenden zusammenbricht. Verbundene Maßnahmen respektieren beide Kulturen, während sie die Organisation auf ein Betriebsmuster bewegen, gegen das das Projekt planen kann.
+Beurteilen Sie Maßnahmen danach, ob Entscheidungsdesign, Kommunikation und Terminfolge die kartierte Kultur widerspiegeln.
 
-Beurteilen Sie Maßnahmen danach, ob Entscheidungsgestaltung, Kommunikation und Reihenfolge alle kartierte Kultur abbilden.
+### Verstärkung sichert das neue Muster nach dem Produktivstart
 
-### Verstärkung hält das neue Muster nach der Inbetriebnahme aufrecht
+**Verstärkung sichert das neue Muster nach dem Produktivstart**: Den organisatorischen Wandel zu unterstützen reicht über die Projektlieferung hinaus bis in die Festigung: neue Entscheidungswege im Regelbetrieb, Schulungen, die übergangsweise in beiden Kulturen funktionieren, und Führungskräfte, die das Zielmuster vorleben. Die Bank misst die Entscheidungsdauer nach der Migration wöchentlich und zeigt den Weg zum Standard von 48 Stunden, während alte Gewohnheiten schwinden. Rückmeldekanäle erkennen Rückfälle früh, sobald unter Druck wieder Flurabkürzungen oder Papierstaus auftauchen. Ohne Festigung fallen Teams beim ersten Druck in alte Muster zurück, und der fusionierte Dienst arbeitet teuer als zwei Banken in einem System.
 
-**Verstärkung hält das neue Muster nach der Inbetriebnahme aufrecht**: Organisatorischen Wandel zu unterstützen reicht über die Projektlieferung hinaus in die Verstärkung: neue Entscheidungswege, die im Betrieb genutzt werden, Schulung, die innerhalb beider Kulturen übergangsweise arbeitet, und Führungsverhalten, das das Zielmuster vorlebt. Die Bank verfolgt die Entscheidungslatenz nach der Migration wöchentlich und veröffentlicht Verbesserung hin zum Standard von achtundvierzig Stunden, wenn alte Papiergewohnheiten verblassen. Rückmeldungskanäle der Mitarbeitenden fangen Regression früh, wenn Flurabkürzungen oder Papierwarteschlangen unter Druck wieder auftauchen. Verstärkung verwandelt Anpassungen der Projektära in Organisationsgewohnheit. Ohne sie kehren Teams zu Altmustern zurück, sobald die Projektaufmerksamkeit weiterzieht, und der fusionierte Dienst leistet sich als zwei Banken, die ein System teilen, das teuerste Ergebnis, das Umstrukturierung erzeugen kann.
+Beurteilen Sie die Festigung danach, ob Kennzahlen nach dem Start zeigen, dass das neue Entscheidungsmuster unter Normaldruck hält.
 
-Beurteilen Sie die Verstärkung danach, ob Maße nach der Inbetriebnahme zeigen, dass das neue Entscheidungsmuster unter normalem Druck aufrechterhalten wird.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Kulturwirkungsbewertung und Maßnahmen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Teams auf neue Arbeitsweisen vorbereiten
 
-## So funktioniert es in der Praxis
+Bewerten Sie die Fusionskultur der Bankmigration und bauen Sie die Maßnahmen in den Projektplan ein.
 
-Bewerten Sie die Fusionskultur in der Bankmigration und bauen Sie die Wirkungsmaßnahmen in den Projektplan ein.
-
-1. Kartieren Sie Entscheidungswege, Informationsflüsse und Wandelsensitivitäten pro Altgruppe aus beobachtetem Verhalten.
-2. Verfolgen Sie Umstrukturierungswirkungen zu Umfang, Terminplan, Ressourcen, Stakeholdern und Risiken zurück.
-3. Fügen Sie Maßnahmen mit verantwortlichen Personen und Zeitpunkten hinzu: Bindung, Latenzpuffer, festgehaltene Flurentscheidungen.
-4. Veröffentlichen Sie datierte Fakten zur Filialprüfung, um das Gerüchte Vakuum zu schließen, aktualisiert in festem Rhythmus.
-5. Reihen Sie Migrationsmeilensteine weg von Umstrukturierungsspitzen und schützen Sie Testfenster.
-6. Verfolgen Sie Entscheidungslatenz und Rückmeldungskanäle nach der Inbetriebnahme, bis das neue Muster hält.
+1. Kartieren Sie Entscheidungswege, Informationsflüsse und Empfindlichkeiten je Altbank aus beobachtetem Verhalten.
+2. Übertragen Sie Umstrukturierungseffekte auf Umfang, Terminplan, Ressourcen, Stakeholder und Risiken.
+3. Ergänzen Sie Maßnahmen mit Verantwortlichen und Terminen: Bindung, Latenzpuffer, protokollierte Flurentscheidungen.
+4. Veröffentlichen Sie datierte Fakten zur Filialprüfung im festen Rhythmus, um Gerüchtevakuen zu schließen.
+5. Legen Sie Migrationsmeilensteine weg von Umstrukturierungsspitzen und schützen Sie Testfenster.
+6. Verfolgen Sie Entscheidungsdauer und Rückmeldungen nach dem Produktivstart, bis das neue Muster stabil ist.
 
 ```text
 culture and impact assessment (extract)
@@ -58,34 +73,39 @@ communication: branch review facts published fortnightly, dates stated
 reinforcement metric: decision latency weekly, target 2 days by month 6
 ```
 
-Die Bewertung behandelt Kultur als messbare Betriebsrealität statt als Atmosphäre. Entscheidungslatenz pro Altgruppe erklärt die Terminverdichtung, die der Plan erlitt, und bemisst den Puffer ehrlich. Flurentscheidungen festzuhalten behält Geschwindigkeit, während eine Prüfspur geschaffen wird, respektiert Kultur B und behebt ihre Schwäche. Vierzehntägige datierte Fakten wetteifern mit Gerüchten auf dem Terminplan, was der einzige Weg ist, wie offizielle Kommunikation gewinnt. Das Verstärkungsmaß beweist, ob nach der Inbetriebnahme tatsächlich ein Betriebsmuster entsteht.
+Die Bewertung behandelt Kultur als messbare Betriebsrealität statt als vage Stimmung. Die Entscheidungsdauer je Gruppe erklärt den Termindruck, den der Plan erlitten hat, und bemisst den Puffer realistisch. Flurentscheidungen zu protokollieren bewahrt Geschwindigkeit und schafft zugleich eine Prüfspur. Vierzehntägliche datierte Fakten konkurrieren planmäßig mit Gerüchten. Die Kennzahl nach dem Start zeigt, ob wirklich ein gemeinsames Betriebsmuster entsteht.
 
-| Kulturzug | Projektwirkung | Maßnahme |
+| Kulturmerkmal | Projektauswirkung | Maßnahme |
 |---|---|---|
-| Papierlatenz 10 Tage | Testfenster verdichtet | Torpuffer und Weg Dienstniveaus |
-| Flur unaufgezeichnet | Lücken in der Prüfspur | Entscheidungen innerhalb von 1 Tag protokollieren |
-| Schließungsgerüchte | Risiko der Beraterabwanderung | Datierte Fakten vierzehntägig |
+| Vorlagenlatenz 10 Tage | Testfenster komprimiert | Gate-Puffer und Weg-SLAs |
+| Unprotokollierte Flurwege | Lücken in der Prüfspur | Entscheidungen binnen 1 Tag erfassen |
+| Schließungsgerüchte | Risiko von Beraterabgängen | Vierzehntägliche datierte Fakten |
 
-## Häufige Fehler
+## Wo Projektpläne scheitern
 
-- **Gegen festgelegten Prozess planen.** Organigramme und Handbücher weichen an jeder Entscheidung von der Flurwirklichkeit ab.
-- **Eine Kulturbezeichnung.** Fusionierte Organisationen halten mehrere Betriebssysteme, die getrennte Karten brauchen.
-- **Abwanderungssignale ignorieren.** Knappe Mitarbeitende gehen in Gerüchte Vakuum, bevor Bindung handelt.
-- **Schweigen als Kommunikation.** Unbeantwortete Fragen erhalten Schlimmstfall Antworten aus inoffiziellen Kanälen.
-- **Inbetriebnahme und aufgeben.** Unverstärkter Wandel kehrt beim ersten Druck zu Altmustern zurück.
+- **Planung nach Papierprozess.** Organigramme und Handbücher weichen bei jeder Entscheidung von der Flurrealität ab.
+- **Ein einziges Kulturetikett.** Fusionierte Organisationen tragen mehrere Betriebssysteme, die getrennte Karten brauchen.
+- **Abgangssignale ignorieren.** Knappe Fachkräfte gehen in Gerüchtevakuen, bevor Bindungsmaßnahmen greifen.
+- **Schweigen als Kommunikation.** Unbeantwortete Fragen erhalten die schlechtestmögliche Antwort aus inoffiziellen Kanälen.
+- **Starten und liegenlassen.** Nicht verstärkter Wandel fällt beim ersten Druck in alte Muster zurück.
 
-## Prüfungsschwerpunkt
+:::predict Eine neu eingeführte Analyseplattform besteht jeden technischen Abnahmetest, doch 70 % der Regionalleitungen exportieren Daten weiter in alte Tabellenkalkulationen. Welche Projektdimension wurde unterfinanziert?
+Organisatorisches Änderungsmanagement. Kombinieren Sie technische Lieferung mit rollenbasierten Schulungen, lokalen Change-Multiplikatoren, sichtbarer Unterstützung durch Führungskräfte, angepassten Anreizen und leicht erreichbarem Support, damit Nutzende die neue Arbeitsweise wirklich übernehmen.
+:::
 
-- Bewerten Sie Kultur aus beobachteten Entscheidungen und Informationsflüssen pro Gruppe.
-- Verfolgen Sie Wirkungen organisatorischen Wandels zu Projektvariablen mit Maßnahmen und verantwortlichen Personen zurück.
-- Gestalten Sie Entscheidungen, Kommunikation und Reihenfolge um kulturelle Wirklichkeit herum.
-- Verstärken Sie mit Maßen nach der Inbetriebnahme, bis das neue Muster hält.
+:::warning Bereitschaftsbewertungen schlagen Überraschungen am Starttag
+Messen Sie operative Bereitschaft, Stimmung der Stakeholder und Reibung im Arbeitsablauf schon Wochen vor der Umstellung. Widerstand früh anzugehen kostet nur einen Bruchteil dessen, was eine gerettete Akzeptanz nach einem Pflichtstart kostet.
+:::
 
-## Zusammenfassung
+### Akzeptanz nach dem Produktivstart sichern
 
-- Kulturbewertung schaut darauf, wie Entscheidungen wirklich geschehen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Bewertung der Wandelwirkung verbindet Umstrukturierung mit Projektvariablen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Maßnahmen verbinden Tempo, Kommunikation und Entscheidungsgestaltung: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Verstärkung hält das neue Muster nach der Inbetriebnahme aufrecht: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Kulturwirkungsbewertung und Maßnahmen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Der Start eines neuen Arbeitsablaufs oder KI-gestützten Werkzeugs ist die Halbzeit des organisatorischen Wandels, nicht die Ziellinie. Messen Sie Akzeptanzkennzahlen 30, 60 und 90 Tage nach dem Start, verbinden Sie zögernde Teams mit anerkannten Kolleginnen und Kollegen als Multiplikatoren, beseitigen Sie Reibung in Schulungsunterlagen und stellen Sie alte Tabellen oder Schattenprozesse ab, sobald die Bereitschaftsziele erreicht sind.
+
+Behandeln Sie beim nächsten Migrations-Gate die beiden Altkulturen nicht als eine einzige Warteschlange. Leiten Sie wirkungsvolle Entscheidungen über das Vorlagengremium und planen Sie die beobachtete Vorlaufzeit von zehn Arbeitstagen im Gate-Plan ein. Erfassen Sie operative Flurentscheidungen desselben Tages innerhalb eines Arbeitstags im Projektprotokoll, damit Tempo die Rückverfolgbarkeit nicht zerstört. Die bisherige Planannahme von 48 Stunden ist durch den beobachteten Vorlagenweg widerlegt; der Fünftagespuffer je Gate ist daher nur eine Teilminderung und braucht eine verantwortliche Person, die prüft, ob er das Testfenster wirklich schützt. Überprüfen Sie Bindungsmaßnahmen für die vierzehn knappen Beratenden, bevor Gerüchte Abgänge beschleunigen. Verfolgen Sie die wöchentliche Entscheidungsdauer gegen das Zweitagesziel in Monat sechs.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Kultur aus beobachteten Entscheidungen und Informationsflüssen je Gruppe bewerten.
+- Auswirkungen organisatorischen Wandels auf Projektgrößen mit Maßnahmen und Verantwortlichen abbilden.
+- Entscheidungen, Kommunikation und Terminfolge an die kulturelle Realität anpassen.
+- Mit Kennzahlen nach dem Produktivstart verstärken, bis das neue Muster hält.
+:::

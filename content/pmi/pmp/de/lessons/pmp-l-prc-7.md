@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: de
 title: "Qualität planen und optimieren: Anforderungen und Prozesse"
-summary: "Sammeln Sie Qualitätsanforderungen, planen Sie Qualitätsprozesse und Werkzeuge und führen Sie den Qualitätsplan aus."
+summary: "Erheben Sie Qualitätsanforderungen, planen Sie Qualitätsprozesse und Werkzeuge und setzen Sie den Qualitätsplan um."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Medizingeräteanbieter führt ein Berichts-Dashboard ein, das von Laborgeräten gespeist wird. Krankenhäuser achten vor allem auf Kennzeichnungen zur Ergebnisgenauigkeit und auf Prüfspuren. Aufsichtsbehörden achten auf Kalibrierungsnachweise und Änderungshistorie. Ärztliches Personal achtet auf die Durchlaufzeit von der Probe bis zum lesbaren Bericht. Das erste Release besteht die Funktionstests, doch zwei Krankenhäuser lehnen es ab: Kennzeichnungen nutzen das falsche Farbschema, und die Prüfspur kann nicht rekonstruieren, wer ein Ergebnis geändert hat. Die Qualitätsleitung muss Anforderungen je Stakeholder erheben, passende Prozesse und Werkzeuge planen und den Plan als laufendes System umsetzen statt als Testphase ganz am Ende.
+:::
 
-Ein Lieferant für medizinische Geräte startet ein Berichts Dashboard, das von Laborinstrumenten gespeist wird. Krankenhäusern geht es am meisten um Kennzeichen zur Ergebnissgenauigkeit und Prüfspuren. Aufsichtsbehörden geht es um Kalibrierungsdatensätze und Änderungshistorie. Klinikpersonal geht es um die Durchlaufzeit von der Probe bis zum lesbaren Bericht. Die erste Freigabe besteht Funktionstests, dennoch lehnen zwei Krankenhäuser sie ab: Kennzeichen erscheinen in der falschen Farbkonvention, und die Prüfspur kann nicht rekonstruieren, wer ein Ergebnis änderte. Die Qualitätsleitung muss Qualitätsanforderungen pro Stakeholder sammeln, Prozesse und Werkzeuge planen, die diese Fehler vor der Krankenhausabnahme fangen, und den Plan als arbeitendes System ausführen statt als Testphase am Ende.
+## Qualitätsanforderungen und zweckmäßige Prozesse
 
-## Was Sie wissen müssen
+### Qualitätsanforderungen stammen getrennt von jedem Stakeholder
 
-### Qualitätsanforderungen kommen von jedem Stakeholder getrennt
+**Qualitätsanforderungen stammen getrennt von jedem Stakeholder**: Qualitätsanforderungen beschreiben die Merkmale, die ein Liefergegenstand erfüllen muss, und die Standards, denen er genügen muss. Sie werden getrennt je Stakeholdergruppe erhoben, weil jede Gruppe andere Eigenschaften bewertet. Krankenhäuser verlangen Genauigkeitskennzeichnungen in ihrem Farbschema und vollständige Prüfspuren. Aufsichtsbehörden verlangen Kalibrierungsrückverfolgbarkeit und kontrollierte Änderungsprotokolle. Ärztliches Personal verlangt Durchlaufzeiten innerhalb definierter Minuten. Ein einziges gemischtes Zufriedenheitsziel hätte jede Ablehnungsursache übersehen, weil jede Anforderung bei einer anderen verantwortlichen Stelle liegt. Jeder Eintrag hält Quelle, geltenden Standard, Kennzahl und Abnahmepunkt fest.
 
-**Qualitätsanforderungen kommen von jedem Stakeholder getrennt**: Qualitätsanforderungen nennen die Eigenschaften, die ein Lieferergebnis haben muss, und die Standards, die es erfüllen muss, gesammelt pro Stakeholdergruppe, weil sie verschiedene Attribute beurteilen. Krankenhäuser verlangen Genauigkeitskennzeichen in ihrer Farbkonvention und vollständige Prüfspuren. Aufsichtsbehörden verlangen Kalibrierungs Rückverfolgbarkeit und kontrollierte Änderungsdatensätze. Klinikpersonal verlangt Durchlauf innerhalb definierter Minuten. Diese als ein gemischtes Ziel zur Nutzerzufriedenheit zu sammeln hätte jede Ablehnungsursache verfehlt, weil jede Anforderung bei einer anderen verantwortlichen Person lebt. Jede Anforderung hält bei Bedarf ihre Quelle, ihren Standard oder Abschnitt, ihr Maß und ihren Abnahmepunkt fest. So gesammelte Anforderungen verwandeln Qualität aus einer vagen Bestrebung in Kriterien, gegen die sowohl der Testplan als auch die Krankenhausabnahme ausführen kann.
-
-Beurteilen Sie gesammelte Anforderungen danach, ob jede eine Stakeholderquelle, einen Standard, wo einer gilt, und ein messbares Kriterium trägt.
+Beurteilen Sie erhobene Anforderungen danach, ob jede eine Stakeholder-Quelle, gegebenenfalls einen Standard und ein messbares Kriterium trägt.
 
 ### Qualität wird in Prozesse geplant, nicht am Ende hineingetestet
 
-**Qualität wird in Prozesse geplant, nicht am Ende hineingetestet**: Qualität zu planen wählt die Prozesse und Werkzeuge, die Fehler verhindern und sie effizient entdecken: Entwurfsprüfungen für Kennzeichenkonventionen, automatisierte Verifizierung der Prüfspur, an Freigaben gebundene Kalibrierungstore und Stichprobenregeln zur Messung der Durchlaufzeit. Die Dashboardfehler teilen ein Muster: Beide waren früh durch Verfahren entdeckbar, Prüfung der Farbkonvention in der Entwurfsphase und Tests zur Rekonstruktion der Prüfspur während des Baus, zu einem Bruchteil der Kosten einer Krankenhausablehnung. Prozesswahl wägt Fehlerkosten in jeder Phase. Präventionswerkzeuge kosten Analystenzeit. Erkennungswerkzeuge kosten Ausführungszeit. Fehler kosten Krankenhausvertrauen und Nacharbeit unter Vertragsstrafen. Der Plan verteilt Aufwand dorthin, wo die Gesamtkosten der Qualität fallen, und nicht dorthin, wohin Testgewohnheit zeigt.
+**Qualität wird in Prozesse geplant, nicht am Ende hineingetestet**: Qualitätsplanung wählt Prozesse und Werkzeuge, die Fehler verhindern oder effizient erkennen: Entwurfsprüfungen für Farbschemata, automatisierte Prüfung der Prüfspur, Kalibrierungs-Gates vor dem Release und Stichprobenregeln für die Durchlaufzeit. Beide Dashboard-Fehler waren früh im Prozess erkennbar: das Farbschema in der Entwurfsprüfung und die Rekonstruktion der Prüfspur während der Umsetzung, zu einem Bruchteil der Kosten einer Krankenhausablehnung. Die Prozessauswahl wägt Fehlerkosten je Phase ab: Prävention kostet Analysezeit, Prüfung kostet Laufzeit, Fehler kosten Vertrauen und Vertragsstrafen.
 
-Beurteilen Sie den Qualitätsplan danach, ob jede wichtige Anforderung vor dem Ende des Baus einem Präventions oder Erkennungsprozess zugeordnet ist.
+Beurteilen Sie den Qualitätsplan danach, ob jede wichtige Anforderung vor Ende der Umsetzung einem Präventions- oder Prüfprozess zugeordnet ist.
 
-### Werkzeuge und Techniken passen zum Fehlermodus
+### Werkzeuge und Techniken passen zur Fehlerart
 
-**Werkzeuge und Techniken passen zum Fehlermodus**: Qualitätswerkzeuge werden für den Fehler gewählt, den sie adressieren. Prüflisten quantifizieren Kennzeichenfehler pro Klinik. Ursache Wirkungs Analyse strukturiert, warum die Rekonstruktion der Prüfspur scheiterte. Regelkarten verfolgen Durchlauf Schwankung pro Stunde. Flussdiagramme machen den Änderungspfad sichtbar, sodass der fehlende Prüfschritt offensichtlich ist. Die Leitung widersteht Werkzeugmode und hält den Grund pro Auswahl im Qualitätsplan fest: dieses Werkzeug, für diese Anforderung, das diesen Beleg an diesem Tor erzeugt. Werkzeugausgabe speist Entscheidungen. Eine Regelkarte, die Durchlauf Schwankung konzentriert in einer Instrumentenschicht zeigt, löst eine Personalprüfung aus. Das ist Qualitätsmanagement, das betriebliche Änderung erzeugt, statt Diagramme abzulegen.
+**Werkzeuge und Techniken passen zur Fehlerart**: Qualitätswerkzeuge werden passend zum jeweiligen Fehlerbild gewählt. Fehlersammellisten zählen Farbfehler je Klinik. Ursache-Wirkungs-Analysen strukturieren, warum die Prüfspur nicht rekonstruierbar war. Regelkarten verfolgen Schwankungen der Durchlaufzeit nach Stunde. Flussdiagramme machen den Änderungsweg sichtbar, sodass ein fehlender Protokollschritt sofort auffällt. Die Qualitätsleitung vermeidet Modewerkzeuge und hält je Wahl den Grund fest: dieses Werkzeug für diese Anforderung mit diesem Nachweis an diesem Gate. Eine Regelkarte, die Schwankungen in einer Geräteschicht zeigt, löst eine Personalprüfung aus und führt zu operativer Verbesserung.
 
-Beurteilen Sie die Werkzeugwahl danach, ob jedes Werkzeug einen Fehlermodus und die Entscheidung benennt, die seine Ausgabe informiert.
+Beurteilen Sie die Werkzeugwahl danach, ob jedes Werkzeug eine Fehlerart und die unterstützte Entscheidung benennt.
 
-### Den Plan auszuführen erzeugt Belege an Toren
+### Die Umsetzung erzeugt Nachweise an Gates
 
-**Den Plan auszuführen erzeugt Belege an Toren**: Ausführung bedeutet, die geplanten Prozesse auszuführen und an jedem Tor Belege zu erzeugen: Prüfdatensätze mit geschlossenen Maßnahmen, Testergebnisse zur Rekonstruktion der Prüfspur, Kalibrierungstor Freigaben, gebunden an Freigabeversionen. Laufende Qualitätsprüfungen während des Baus fangen Drift früh, und Compliance Prüfungen gegen die in der Planung gesammelten Standardabschnitte laufen. Die erneute Freigabe des Dashboards besteht die Krankenhausabnahme, weil Belege zur Prüfung der Kennzeichenkonvention und Ergebnisse der Rekonstruktion mit dem Bau eintreffen und nicht als Versprechen. Belegdisziplin schützt auch das Team: Fragt ein Krankenhaus Monate später eine Ergebnisänderung an, beantwortet der während der Ausführung erzeugte Prüfspur Beleg in Minuten, statt eine Untersuchung auszulösen.
+**Die Umsetzung erzeugt Nachweise an Gates**: Umsetzung bedeutet, die geplanten Prozesse auszuführen und an jedem Gate Nachweise zu erzeugen: abgeschlossene Prüfprotokolle, Rekonstruktionstests der Prüfspur und an Releaseversionen gekoppelte Kalibrierungsfreigaben. Laufende Qualitätsprüfungen während der Entwicklung erkennen Drift früh, und regulatorische Prüfungen gleicht das Team gegen die geplanten Normklauseln ab. Die Nachlieferung besteht die Abnahme, weil Nachweise für Farbschema und Prüfspur direkt mit dem Build geliefert werden statt als Versprechen. Fragt ein Krankenhaus Monate später nach einer Ergebnisänderung, antwortet die Prüfspur in Minuten.
 
-Beurteilen Sie die Ausführung danach, ob Torbelege pro Anforderung existieren, datiert und mit der von ihnen genehmigten Freigabe verlinkt.
+Beurteilen Sie die Umsetzung danach, ob Gate-Nachweise je Anforderung datiert und mit der freigegebenen Releaseversion verknüpft vorliegen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Qualitätsplan und das Torbelegpaket erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Qualität einbauen statt spät prüfen
 
-Planen Sie Qualität für das Dashboard nach Stakeholder Anforderungen, Prozesswahl, Werkzeugen und Torbelegen.
+Planen Sie die Qualität für das Dashboard über Stakeholder-Anforderungen, Prozesswahl, Werkzeuge und Gate-Nachweise.
 
-1. Sammeln Sie Qualitätsanforderungen pro Stakeholdergruppe mit Quelle, Standard, Maß und Abnahmepunkt.
-2. Ordnen Sie jede Anforderung Präventions und Erkennungsprozessen zu, unter Berücksichtigung der Phasenkosten.
-3. Wählen Sie Werkzeuge pro Fehlermodus und halten Sie die Entscheidung fest, die jede Werkzeugausgabe informieren muss.
-4. Bauen Sie Torbelege in den Freigabeprozess ein: geschlossene Prüfungen, Rekonstruktionstests, Kalibrierungsfreigaben.
-5. Führen Sie die Prüfung der Kennzeichenkonvention und den Test zur Rekonstruktion der Prüfspur am aktuellen Bau aus und protokollieren Sie Befunde.
-6. Geben Sie an Krankenhäuser mit Torbelegen neu aus, verlinkt zur Freigabeversion für die Abnahme.
+1. Erheben Sie Qualitätsanforderungen je Stakeholdergruppe mit Quelle, Standard, Kennzahl und Abnahmepunkt.
+2. Ordnen Sie jede Anforderung Präventions- und Prüfprozessen unter Berücksichtigung der Fehlerkosten je Phase zu.
+3. Wählen Sie Werkzeuge je Fehlerart und halten Sie die Entscheidung fest, die jedes Ergebnis stützen muss.
+4. Verankern Sie Gate-Nachweise im Releaseprozess: geschlossene Reviews, Rekonstruktionstests und Kalibrierungsfreigaben.
+5. Führen Sie Farbschema-Prüfung und Rekonstruktionstest am aktuellen Build durch und protokollieren Sie Befunde.
+6. Liefern Sie das Release mit versionsgebundenem Nachweispaket zur Abnahme an die Krankenhäuser aus.
 
 ```text
 quality plan gate evidence (extract)
@@ -58,34 +73,43 @@ turnaround: control chart by hour, variance traced to night shift staffing
 acceptance: hospitals accept release with evidence pack
 ```
 
-Die Torbelege zeigen, dass Qualität während des Baus ausgeführt wurde statt danach behauptet zu werden. Die Kennzeichenprüfung fing die Farbkonvention in der Entwurfsphase, wo Korrektur Stunden statt eine Krankenhausablehnung kostete. Rekonstruktionstests beweisen die Prüfspuranforderung mit einer Zahl und nicht mit einer Meinung. Belege mit Freigabe 2.1 zu verlinken lässt eine spätere Krankenhausanfrage gegen den exakten Bau beantworten, der das umstrittene Ergebnis erzeugte.
+Die Gate-Nachweise zeigen Qualität in der Entwicklung statt Behauptungen danach. Die Entwurfsprüfung fand das Farbschema früh, als die Korrektur Stunden statt einer Ablehnung kostete. Der Rekonstruktionstest belegt die Prüfanforderung mit einer Zahl statt einer Meinung. Die Verknüpfung mit Release 2.1 erlaubt später eine präzise Antwort auf jede Rückfrage.
 
-| Anforderung | Prozess | Torbeleg |
+| Anforderung | Prozess | Gate-Nachweis |
 |---|---|---|
-| Kennzeichenkonvention | Entwurfsprüfung | Unterzeichnete Prüfung, Fehler geschlossen |
-| Prüfspur | Rekonstruktionstest | 40 von 40 verfolgt |
-| Kalibrierung | Freigabetor | Freigabe pro Instrument |
+| Farbschema | Entwurfsprüfung | Unterzeichnetes Review, Fehler geschlossen |
+| Prüfspur | Rekonstruktionstest | 40 von 40 nachvollzogen |
+| Kalibrierung | Release-Gate | Freigabe je Gerät |
 
-## Häufige Fehler
+## Praktische Stolpersteine in der Umsetzung
 
-- **Qualität als Endtest.** In der Entwurfsphase entdeckbare Fehler werden zu Krankenhausablehnungen zu maximalen Kosten.
-- **Gemischte Qualitätsziele.** Ein Zufriedenheitswunsch verbirgt die pro Stakeholder geltenden Kriterien, die tatsächlich die Abnahme scheitern lassen.
-- **Werkzeugwahl nach Mode.** Diagramme ohne Fehlermodus oder Entscheidung im Sinn werden zu Abheftübungen.
-- **Später versprochene Belege.** Torbehauptungen ohne datierte, Bauversionen verlinkende Datensätze brechen bei der ersten Anfrage zusammen.
-- **Prüfungen ohne Abschluss.** Festgehaltene und ignorierte Befunde lehren Teams, dass Qualitätstore Theater sind.
+- **Qualität als Abschlusstest.** Im Entwurf erkennbare Fehler werden zu teuren Krankenhausablehnungen.
+- **Gemischte Qualitätsziele.** Ein pauschales Zufriedenheitsziel verdeckt genau die Kriterien, die bei der Abnahme scheitern.
+- **Werkzeuge nach Mode.** Diagramme ohne Fehlerart oder Entscheidung enden in Aktenordnern.
+- **Nachweise später versprechen.** Gate-Aussagen ohne datierte Verknüpfung zur Build-Version brechen bei der ersten Prüfung.
+- **Reviews ohne Abschluss.** Notierte und ignorierte Befunde machen Qualitäts-Gates zu Theater.
 
-## Prüfungsschwerpunkt
+:::predict Ein Team entdeckt in der letzten Benutzerabnahme kurz vor dem Start Dutzende kritischer Fehler und verschiebt den Start um drei Wochen. Welcher Qualitätswandel verhindert eine Wiederholung?
+Wechseln Sie von **später Prüfung** zu **eingebauter Prävention**: klare Akzeptanzkriterien, automatisierte Unit- und Integrationstests, Peer-Reviews, Continuous-Integration-Gates und laufende Qualitätsaudits.
+:::
 
-- Sammeln Sie Qualitätsanforderungen pro Stakeholder mit Standards und messbaren Kriterien.
-- Planen Sie Präventions und Erkennungsprozesse, abgestimmt auf Fehlerkosten pro Phase.
-- Wählen Sie Werkzeuge pro Fehlermodus, jedes an eine Entscheidung gebunden, die seine Ausgabe informiert.
-- Führen Sie mit datierten Torbelegen aus, verlinkt zur genehmigten Freigabeversion.
+:::warning Güteklasse (Grade) ist nicht Qualität (Quality)
+Eine niedrige **Güteklasse** (einfacher Funktionsumfang für budgetbewusste Nutzende) ist völlig akzeptabel, wenn sie vorab vereinbart wurde; niedrige **Qualität** (Fehler, Abstürze, verfehlte Anforderungen) ist auf keiner Stufe akzeptabel.
+:::
 
-## Zusammenfassung
+### Qualität in iterative Releases einbetten
 
-- Qualitätsanforderungen kommen von jedem Stakeholder getrennt: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Qualität wird in Prozesse geplant, nicht am Ende hineingetestet: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Werkzeuge und Techniken passen zum Fehlermodus: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Den Plan auszuführen erzeugt Belege an Toren: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Qualitätsplan und das Torbelegpaket in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Halten Sie in agilen und hybriden Projekten die **Definition of Done** in jedem Sprint ausdrücklich und unverhandelbar fest. Automatisierte Regressionstests, Peer-Reviews, Sicherheitsscans und Barrierefreiheitstests fangen Fehler ab, solange Korrekturen günstig sind.
+
+### Die beiden Ablehnungsbefunde in Release-Gates überführen
+
+Die Qualitätsleitung übersetzt die Ablehnungsgründe zuerst in unabhängig prüfbare Anforderungen. Die Farbanforderung benennt das genehmigte Farbschema, die Bedeutung jedes Zustands und barrierefreie oder gedruckte Darstellungen. Die Prüfanforderung legt fest, welche Änderungen samt Identität, Zeitstempel und Vorwert gespeichert werden und wer den Verlauf abrufen darf. Kalibrierungs- und Änderungshistorienpflichten der Aufsichtsbehörden bleiben getrennte Anforderungen mit nachvollziehbaren Quellen.
+
+Erstellen Sie eine Spur von jeder Anforderung zu Prozess, Test, Verantwortung und Release-Nachweis. Die vorliegenden Zahlen (40 von 40 Änderungen für Release 2.1 nachvollzogen sowie Kalibrierungsnachweis je Gerät) stützen die Abnahme nur, wenn die Testfälle alle geforderten Änderungswege abdecken und exakt an dieses Release gebunden sind. Vor der Neuauslieferung läuft die vereinbarte Abnahmesuite mit Klinikvertretungen: Fehlt eine Pflichtzuordnung, ist eine Änderung nicht rekonstruierbar oder fehlt ein Kalibrierungsnachweis, schlägt das Release-Gate fehl.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Qualitätsanforderungen je Stakeholder mit Standards und messbaren Kriterien erheben.
+- Präventions- und Prüfprozesse passend zu Fehlerkosten je Phase planen.
+- Werkzeuge je Fehlerart wählen und an eine konkrete Entscheidung koppeln.
+- Mit datierten Gate-Nachweisen gekoppelt an die freigegebene Releaseversion umsetzen.
+:::

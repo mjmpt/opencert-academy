@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: de
-title: "Umfang entwickeln und verwalten: Definition und Vereinbarung"
-summary: "Definieren Sie den Projektumfang, erzielen Sie die Zustimmung der Stakeholder und schützen Sie die vereinbarte Grenze."
+title: "Umfang entwickeln und steuern: Definition und Vereinbarung"
+summary: "Definieren Sie den Projektumfang, sichern Sie die Zustimmung der Stakeholder und schützen Sie die vereinbarte Grenze."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Eine Krankenhausgruppe unterzeichnet einen Vertrag über eine elektronische Patientenakte für Ambulanzen. Die Umfangsbeschreibung verspricht Anmeldung, Terminplanung und Befundnotizen. Sechs Wochen nach Start der Konzeption fordern Klinikleitungen Wartezimmeranzeigen, Abrechnungshinweise und automatische Überweisungsbriefe, jeweils als kleine Ergänzung beschrieben. Der Lieferant bepreist jeden Punkt als Änderung. Der Sponsor besteht darauf, ein modernes Aktensystem enthalte all das ohnehin. Die Projektleitung muss eine Umfangsdefinition erstellen, die Ein- und Ausschlüsse eindeutig klärt, protokollierte Zustimmung sichern und jeder späteren Ergänzung einen fairen, sichtbaren Weg geben.
+:::
 
-Eine Krankenhausgruppe unterschreibt einen Vertrag zur Lieferung einer elektronischen Patientenakte für ambulante Kliniken. Die Umfangsbeschreibung verspricht Registrierung, Terminplanung und Notizen. Sechs Wochen nach Beginn der Gestaltung bitten Klinikleitungen um Wartezimmer Anzeigen, Abrechnungscodes Hinweise und automatische Überweisungsbriefe, jedes als kleine Ergänzung beschrieben. Der Lieferant bepreist jedes als Änderung. Der Sponsor besteht darauf, der Vertrag decke bereits alles ab, was ein modernes Aktensystem tut. Die Projektleitung muss eine Umfangsdefinition erzeugen, die präzise genug ist, um Einschlüsse und Ausschlüsse zu beilegen, festgehaltene Zustimmung der Stakeholder erzielen und jeder späteren Ergänzung einen fairen und sichtbaren Weg geben.
+## Projektumfang definieren und vereinbaren
 
-## Was Sie wissen müssen
+### Die Umfangsdefinition trennt enthalten, ausgeschlossen und angenommen
 
-### Umfangsdefinition trennt Eingeschlossenes, Ausgeschlossenes und Angenommenes
+**Die Umfangsdefinition trennt enthalten, ausgeschlossen und angenommen**: Eine brauchbare Umfangsdefinition führt auf, was das Projekt liefert, was es ausdrücklich nicht liefert und auf welchen Annahmen und Einschränkungen es ruht. Enthalten heißt hier Anmeldung, Terminplanung und Kliniknotizen mit benannten Schnittstellen. Ausgeschlossen heißt Wartezimmeranzeigen, Abrechnungshinweise und Überweisungsbriefe, so vernünftig sie auch klingen. Annahmen betreffen die Bereitschaft der Klinikrechner und die Netzwerkkapazität. Die Ausschlussliste leistet mehr Arbeit als jeder andere Abschnitt, weil strittige Ergänzungen fast immer behaupten, sie seien offensichtlich enthalten gewesen. Schriftliche Ausschlüsse verwandeln spätere Streitigkeiten von Gedächtnisduellen in klares Nachschlagen.
 
-**Umfangsdefinition trennt Eingeschlossenes, Ausgeschlossenes und Angenommenes**: Eine brauchbare Umfangsdefinition listet, was das Projekt liefern wird, was es ausdrücklich nicht liefern wird, und die Annahmen und Einschränkungen, auf die es sich stützt. Eingeschlossen heißt hier Registrierung, Terminplanung und klinische Notizen mit benannten Schnittstellen. Ausgeschlossen heißt Wartezimmeranzeigen, Abrechnungshinweise und Überweisungsbriefe, wie vernünftig sie auch klingen mögen. Annahmen decken die Bereitschaft der Klinik Hardware und die Netzwerkkapazität ab. Die Ausschlussliste leistet mehr Arbeit als jeder andere Abschnitt, weil umstrittene Ergänzungen unveränderlich behaupten, sie seien offensichtlich eingeschlossen gewesen. Schriftlich vereinbarte Ausschlüsse verwandeln spätere Argumente von Gedächtniswettbewerben in Nachschlagen. Annahmen schützen das Team, wenn eine vorausgesetzte Bedingung versagt, und geben dem Änderungsweg eine sachliche Grundlage statt eines Schuldaustauschs.
+Beurteilen Sie eine Umfangsdefinition danach, ob sich ein strittiger Punkt durch Nachschlagen in enthalten, ausgeschlossen oder angenommen klären lässt.
 
-Beurteilen Sie eine Umfangsdefinition danach, ob ein umstrittener Punkt durch Nachschlagen in Eingeschlossen, Ausgeschlossen oder Annahmen beigelegt werden kann.
+### Vereinbarung bedeutet protokollierte Annahme durch Entscheidungsberechtigte
 
-### Zustimmung bedeutet festgehaltene Akzeptanz durch Inhaber von Entscheidungsrechten
+**Vereinbarung bedeutet protokollierte Annahme durch Entscheidungsberechtigte**: Zustimmung von Stakeholdern ist kein Beifall nach einer Präsentation. Sie ist die protokollierte Annahme durch die Rollen mit Entscheidungsrecht: der Sponsor für den finanzierten Umfang, Klinikleitungen für den klinischen Arbeitsablauf und der Lieferant für den Lieferumfang. Das Krankenhausprojekt sammelt Unterschriften oder protokollierte Freigaben für eine datierte Umfangsversion; abweichende Meinungen werden vermerkt und nötigenfalls durch den Sponsor entschieden. Version eins friert das Projekt nicht ein, sondern schafft die Basislinie, gegen die jede Änderung verglichen wird. Ohne protokollierte Einigung trägt jede Partei ihren privaten Umfang im Kopf.
 
-**Zustimmung bedeutet festgehaltene Akzeptanz durch Inhaber von Entscheidungsrechten**: Die Zustimmung der Stakeholder ist kein Beifall bei einer Präsentation. Sie ist festgehaltene Akzeptanz von den Rollen mit Entscheidungsrechten: dem Sponsor für den Finanzierungsumfang, den Klinikleitungen für den klinischen Arbeitsablaufumfang und dem Lieferanten für den Lieferumfang. Das Krankenhausprojekt sammelt Unterschriften oder festgehaltene Genehmigungen gegen eine datierte Umfangsversion, mit vermerktem Widerspruch, der bei Bedarf durch Sponsor Entscheidung gelöst wird. Zustimmung zur Umfangsversion eins friert das Projekt nicht ein; sie legt die Basislinie fest, gegen die jede Änderung verglichen wird. Ohne festgehaltene Zustimmung trägt jede Partei einen privaten Umfang, und jede Gestaltungsbesprechung verhandelt die Grenze aus dem Gedächtnis neu. Basislinien Disziplin ist es, was spätere Flexibilität sicher statt chaotisch macht.
+Beurteilen Sie die Einigung danach, ob datierte Freigaben aller Entscheidungsberechtigten für dieselbe Version vorliegen.
 
-Beurteilen Sie die Zustimmung danach, ob eine datierte Akzeptanz von jedem Inhaber eines Entscheidungsrechts für dieselbe Version existiert.
+### Grenzen werden früh mit konkreten Beispielen getestet
 
-### Grenzen werden früh mit konkreten Beispielen geprüft
+**Grenzen werden früh mit konkreten Beispielen getestet**: Abstrakte Umfangstexte verbergen Abweichungen bis in die Umsetzung. Konkrete Beispiele legen sie in Woche sechs statt in Monat neun offen. Die Projektleitung geht mit jeder Stakeholdergruppe zehn Grenzbeispiele durch: Wartezimmeranzeigen, Abrechnungshinweise, Überweisungsbriefe, SMS-Erinnerungen und sechs weitere Punkte, und notiert jeweils „drin“ oder „draußen“. Klinikleitungen erkennen, dass vermeintliche Selbstverständlichkeiten auf der Ausschlussliste stehen, solange ihre Unterschrift noch verhandelbar ist. Der Lieferant sieht, dass die Ausschlussliste ihn vor unbezahltem Mehrumfang schützt.
 
-**Grenzen werden früh mit konkreten Beispielen geprüft**: Abstrakte Umfangsbeschreibungen verbergen Divergenz bis zum Bau. Die Grenze mit konkreten Beispielen zu testen deckt sie in Woche sechs statt in Monat neun auf. Die Projektleitung geht mit jeder Stakeholdergruppe zehn Grenzfälle durch: Wartezimmeranzeigen, Abrechnungshinweise, Überweisungsbriefe, Text Erinnerungen an Patienten und sechs weitere, und hält für jeden ein oder aus fest. Klinikleitungen entdecken, dass ihre angenommenen Einschlüsse auf der Ausschlussliste sitzen, während ihre Unterschriften noch billig zu besprechen sind. Der Lieferant entdeckt, dass die Ausschlussliste ihn vor unbezahltem Kriechen schützt. Beispielprüfung verwandelt den Umfang aus Prosa in ein gemeinsames mentales Modell, und die Ergebnisse ändern die Umfangsbeschreibung vor der Basislinien Genehmigung.
+Beurteilen Sie den Grenztest danach, ob strittige Beispiele mit jeder Stakeholdergruppe schriftlich eingestuft wurden.
 
-Beurteilen Sie die Grenzprüfung danach, ob Grenzfälle mit jeder Stakeholdergruppe schriftlich klassifiziert wurden.
+### Der Umfang wird nach der Vereinbarung laufend gesteuert
 
-### Umfang wird nach der Zustimmung kontinuierlich verwaltet
+**Der Umfang wird nach der Vereinbarung laufend gesteuert**: Mit der Vereinbarung beginnt die Umfangssteuerung erst. Die Leitung prüft die Passung des Umfangs an jedem Entwurfs-Gate, ordnet neue Anfragen gegen die Basislinie ein und leitet echte Ergänzungen mit Kosten- und Terminfolgen durch die Änderungssteuerung. Punkte innerhalb der Grenze laufen als geplante Arbeit. Punkte außerhalb erhalten bepreiste Optionen einschließlich Verschiebung in eine spätere Phase. Die Grenze zu schützen heißt nicht, Verbesserungen abzulehnen; es heißt, sie fair um Geld und Zeit konkurrieren zu lassen.
 
-**Umfang wird nach der Zustimmung kontinuierlich verwaltet**: Zustimmung beginnt die Umfangsverwaltung, statt sie zu beenden. Die Projektleitung prüft die Eignung des Umfangs an jedem Gestaltungstor, prüft neue Wünsche gegen die Basislinie und leitet echte Ergänzungen mit festgelegten Kosten und Terminfolgen durch die Änderungssteuerung. Wünsche innerhalb der vereinbarten Grenze laufen als geplante Arbeit weiter. Wünsche außerhalb erhalten bepreiste Optionen, einschließlich Verschiebung in eine spätere Phase. Die Grenze zu schützen ist nicht Verbesserung zu verweigern; es ist sicherzustellen, dass Verbesserungen fair um Geld und Zeit wetteifern, statt frei durch Begeisterung einzutreten. Die Umfangsbasislinie, das Änderungsprotokoll und die Torprüfungen halten zusammen das Projekt bei dem, was vereinbart wurde, während sie ihm erlauben, sich bewusst zu entwickeln.
+Beurteilen Sie die Steuerung danach, ob jede neue Anfrage innerhalb eines Prüfzyklus gegen die Basislinie eingeordnet wird.
 
-Beurteilen Sie die Verwaltung danach, ob jeder neue Wunsch innerhalb eines Prüfungszyklus gegen die Basislinie klassifiziert wird.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Umfangsbasislinie und ihren Akzeptanzdatensatz erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Anforderungen vor der Umsetzung festigen
 
-## So funktioniert es in der Praxis
+Definieren Sie den Umfang der Patientenakte, testen Sie seine Grenzen mit den Stakeholdern und sichern Sie die protokollierte Einigung.
 
-Definieren Sie den Umfang der Patientenakte, testen Sie seine Grenze mit Stakeholdern und sichern Sie festgehaltene Zustimmung.
-
-1. Entwerfen Sie die Umfangsbeschreibung mit eingeschlossenen Punkten, expliziten Ausschlüssen, Annahmen und Einschränkungen in getrennten Listen.
-2. Bauen Sie zehn Grenzbeispiele und klassifizieren Sie jedes getrennt mit Klinikleitungen, Sponsor und Lieferant.
-3. Ändern Sie die Umfangsbeschreibung dort, wo Klassifizierungen gemeinsames Missverständnis zeigen, und halten Sie den Grund fest.
-4. Sammeln Sie datierte Akzeptanz von Sponsor, Klinikleitungen und Lieferant gegen eine nummerierte Umfangsversion.
-5. Richten Sie den Weg für Umfangsänderungen ein: Klassifizierung gegen die Basislinie, bepreiste Optionen, Entscheidung, Basislinien Aktualisierung.
-6. Prüfen Sie die ersten drei Ergänzungswünsche gegen die Basislinie und halten Sie Ergebnisse im Umfangsprotokoll fest.
+1. Entwerfen Sie die Umfangsbeschreibung mit getrennten Listen für enthaltene Leistungen, ausdrückliche Ausschlüsse, Annahmen und Einschränkungen.
+2. Erstellen Sie zehn Grenzbeispiele und stufen Sie jedes getrennt mit Klinikleitungen, Sponsor und Lieferanten ein.
+3. Passen Sie die Umfangsbeschreibung an, wo Einstufungen Missverständnisse zeigen, und protokollieren Sie den Grund.
+4. Holen Sie datierte Freigaben von Sponsor, Klinikleitungen und Lieferanten für eine nummerierte Version ein.
+5. Richten Sie den Änderungsweg ein: Einstufung gegen die Basislinie, bepreiste Optionen, Entscheidung und Basislinienupdate.
+6. Prüfen Sie die ersten drei Ergänzungswünsche gegen die Basislinie und dokumentieren Sie die Ergebnisse im Umfangsprotokoll.
 
 ```text
 scope baseline v1 (extract)
@@ -58,34 +73,43 @@ acceptance: sponsor, 4 clinic leads, supplier, dated week 7
 borderline test: 10 items classified, 3 moved from assumed included to excluded
 ```
 
-Die Basislinie verwandelt den Streit in Monat neun in ein Nachschlagen in Woche sieben. Die Ausschlussliste ist der schützende Kern: Jede beliebte Ergänzung wurde im Voraus benannt und herausbepreist, sodass Wünsche nun als ehrliche Änderungen mit Optionen eintreten. Die Anzahl der Grenzprüfungen zeigt, dass die Zustimmung an konkreten Punkten geprüft wurde, statt aus einer Präsentation angenommen zu werden. Festgehaltene Akzeptanz von drei Arten von Entscheidungsrechtsinhabern macht die Basislinie durchsetzbar.
+Die Basislinie verwandelt den Streit aus Monat neun in ein Nachschlagen in Woche sieben. Die Ausschlussliste ist der schützende Kern: Jede beliebte Ergänzung wurde vorab benannt und ausgegrenzt, sodass Anfragen nun ehrlich als Änderung mit Optionen eingehen. Die Zahl der Grenztests beweist, dass die Einigung konkret geprüft wurde. Datierte Freigaben aller drei Entscheidungsrollen machen die Basislinie belastbar.
 
-| Umfangselement | Beispiel | Schützt gegen |
+| Umfangselement | Beispiel | Schützt vor |
 |---|---|---|
-| Eingeschlossen | Modul für klinische Notizen | Ausgelassene Lieferung |
-| Ausgeschlossen | Überweisungsbriefe | Unbezahltes Umfangswachstum |
-| Angenommen | Bereitschaft der Arbeitsstationen | Schuldzuweisung für gescheiterte Bedingungen |
+| Enthalten | Modul Kliniknotizen | Ausgelassener Lieferung |
+| Ausgeschlossen | Überweisungsbriefe | Unbezahltem Umfangswachstum |
+| Angenommen | Bereitschaft der Arbeitsplätze | Schuldzuweisung bei fremden Vorbedingungen |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Umfang nur als Prosa.** Mehrdeutige Beschreibungen lassen jede Partei eine private Version in den Bau tragen.
-- **Zustimmung durch Beifall.** Unaufgezeichnete Akzeptanz verdampft bei der ersten umstrittenen Rechnung.
-- **Die Ausschlussliste auslassen.** Unbenannte Punkte gelten in den Köpfen jedes Wünschenden als eingeschlossen.
-- **Optionale Grenzprüfung.** In Monat neun entdeckte Divergenz kostet zehnmal die Korrektur in Woche sechs.
-- **Alle Ergänzungen verweigern.** Eine Grenze, die nie bepreiste Änderung zulässt, lädt stattdessen zu Flurkriechen ein.
+- **Umfang nur als Fließtext.** Vage Aussagen lassen jede Partei eine eigene Version in die Entwicklung tragen.
+- **Einigung durch Beifall.** Unprotokollierte Zustimmung verdampft bei der ersten strittigen Rechnung.
+- **Die Ausschlussliste weglassen.** Unbenannte Punkte gelten im Kopf jeder antragstellenden Person automatisch als enthalten.
+- **Grenztests als Option.** Erst in Monat neun entdeckte Abweichungen kosten das Zehnfache der Klärung in Woche sechs.
+- **Alle Ergänzungen abblocken.** Eine Grenze, die keine bepreisten Änderungen zulässt, lädt Flurwünsche ein.
 
-## Prüfungsschwerpunkt
+:::predict Ein Team beginnt mit dem Architekturentwurf, bevor bestätigt ist, welche Funktionen für Release eins ausdrücklich **außerhalb des Umfangs** liegen. Welches Risiko steigt sofort?
+Unbegrenzte Anforderungsausweitung und widersprüchliche Stakeholder-Annahmen. Dokumentieren Sie ausdrückliche Ausschlüsse gemeinsam mit Akzeptanzkriterien und Annahmen, damit Team und Sponsor dieselbe Grenze teilen.
+:::
 
-- Definieren Sie Eingeschlossenes, Ausgeschlossenes, Annahmen und Einschränkungen als getrennte prüfbare Listen.
-- Testen Sie die Grenze mit konkreten Grenzfall Punkten aus jeder Stakeholdergruppe.
-- Halten Sie datierte Akzeptanz von jedem Inhaber eines Entscheidungsrechts gegen eine Umfangsversion fest.
-- Verwalten Sie den Umfang kontinuierlich: klassifizieren Sie Wünsche gegen die Basislinie und bepreisen Sie echte Änderungen.
+:::warning Rückverfolgbarkeit verhindert verwaiste Arbeit
+Verknüpfen Sie jede wichtige Anforderung vom Geschäftsziel über Liefergegenstand und Testfall bis zur Abnahme. Rückverfolgbarkeit deckt sowohl fehlende Pflichtvorgaben als auch unnötige Goldrandfunktionen auf.
+:::
 
-## Zusammenfassung
+### Akzeptanzkriterien mit Nutzenden abstimmen
 
-- Umfangsdefinition trennt Eingeschlossenes, Ausgeschlossenes und Angenommenes: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Zustimmung bedeutet festgehaltene Akzeptanz durch Inhaber von Entscheidungsrechten: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Grenzen werden früh mit konkreten Beispielen geprüft: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Umfang wird nach der Zustimmung kontinuierlich verwaltet: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Umfangsbasislinie und ihren Akzeptanzdatensatz in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Formulieren Sie Akzeptanzkriterien beobachtbar und prüfbar, sodass Qualitätssicherung, Endnutzende und Sponsoren sie identisch verstehen. Negative Testfälle, Barrierefreiheitsnormen, Datenschutzschutzmaßnahmen und Leistungsziele früh einzubeziehen hält Anforderungsstreits aus der Endabnahme fern.
+
+### Die Umfangsbasislinie vor der Ausweitung im Entwurf schließen
+
+Die Projektleitung verantwortet die Umfangsbasislinie und das Anfrageprotokoll. Der Sponsor verantwortet Finanzierung und abschließende Grenzentscheidung, die vier Klinikleitungen verantworten die klinische Arbeitsablaufabnahme, und der Lieferant bestätigt, was seine Schätzung abdeckt. Vor dem Gate in Woche sieben führt die Projektleitung den Zehnpunkte-Grenztest mit jeder Gruppe durch und trägt jede Einstufung gegen dieselbe Version ein. Wartezimmeranzeigen, Abrechnungshinweise, Überweisungsbriefe und SMS-Erinnerungen bleiben in Version eins ausdrücklich ausgeschlossen, sofern keine genehmigte Änderung sie aufnimmt.
+
+Das Abnahmepaket umfasst die vier getrennten Listen, die zehn Einstufungen und datierte Freigaben von Sponsor, allen vier Klinikleitungen und dem Lieferanten. Es verknüpft zudem die Annahme zur Arbeitsplatzbereitschaft mit der Netzwerkerhebung vom März und benennt die prüfende Stelle vor dem Einsatz. Für die ersten drei Ergänzungswünsche dokumentiert das Protokoll die geprüfte Basislinienklausel, die Einstufung innen oder außen, bepreiste Optionen, die entscheidungsbefugte Person und das Entscheidungsdatum.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Enthaltene Leistungen, Ausschlüsse, Annahmen und Einschränkungen als getrennte prüfbare Listen definieren.
+- Die Grenze mit konkreten Beispielen aus jeder Stakeholdergruppe testen.
+- Datierte Freigaben aller Entscheidungsberechtigten für eine einzige Umfangsversion protokollieren.
+- Den Umfang laufend steuern: Anfragen gegen die Basislinie einordnen und echte Änderungen bepreisen.
+:::

@@ -1,115 +1,100 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: zh-hant
-title: "雲端經濟學：固定與可變成本、授權與合理配置"
-summary: "遷移到 AWS 後預算會有什麼變化、哪些成本會消失、授權選擇如何影響帳單，以及為什麼合理配置、自動化與受管服務能省錢。"
+title: "雲端經濟學：固定與可變成本、授權與 right-sizing"
+summary: "遷往 AWS 後預算會有哪些變化、哪些成本會消失、授權選擇如何影響帳單，以及為何 right-sizing、自動化與受管服務能夠節省費用。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 情境
+:::brief CFO 提出的五年期 TCO 挑戰
+一家製造業將五年期地端硬體預算與 AWS Pricing Calculator 估算並排放置。CFO 懷疑雲端估算遺漏了隱藏項目，並詢問既有的按核心資料庫授權能否遷往 AWS。要給出誠實的財務答覆，必須比較完整的 **Total Cost of Ownership (TCO)**，理解 AWS 的**三大基本成本驅動因素**，在 **BYOL** 與 **License Included** 之間做出正確選擇，並套用 **right-sizing** 與**自動化**。
+:::
 
-一家製造公司比較兩份五年期預算。自有機房的預算包含伺服器更新、新的儲存陣列、電力、冷卻、機櫃空間，以及兩位每週花半週在硬體上的工程師。來自定價計算機的 AWS 估算，則有運算、儲存與資料傳輸的每月金額。財務長注意到 AWS 的估算看起來比較便宜，但懷疑它漏掉了某些項目，她也想知道公司現有的資料庫授權能否轉移過去。她請 IT 經理說明哪些數字可以比較、每一邊隱藏了什麼，以及遷移後如何避免 AWS 帳單持續成長。
+## AWS 成本的三大基本驅動因素與 TCO
 
-## 核心知識
+根據 *How AWS Pricing Works* 白皮書，**AWS 成本的三大基本驅動因素**主導了幾乎每份帳單：**運算（compute）**、**儲存（storage）**與**出站資料傳輸（outbound data transfer）**（來自網際網路的入站資料傳輸通常免費）。
 
-### 固定成本與可變成本
+比較地端 IT（**固定成本 / CapEx**）與 AWS（**可變成本 / OpEx**）時，請對比完整的 **Total Cost of Ownership (TCO)**，而非將單純的伺服器發票直接對比完整雲端帳單：
 
-- **固定成本（自有機房）**：您預先購買硬體，無論是否使用都要付費。您會以預期尖峰加上緩衝來配置容量，因此一年中大部分時間都有容量閒置。
-- **可變成本（AWS）**：您依使用的秒數、小時數、請求數或 GB 付費。使用量下降，帳單也會下降。
-
-固定成本通常是**資本支出（CapEx）**：購買的資產需在數年內折舊。雲端成本通常是**營運支出（OpEx）**：從營運預算中隨用隨付。這種轉變會改變財務規劃的方式，因為帳單現在會隨業務變動。
-
-### 什麼會驅動 AWS 帳單
-
-How AWS Pricing Works 白皮書列出了三個基本成本驅動因素：**運算**、**儲存**與**對外資料傳輸**。從網際網路傳入的資料通常不收費。傳送到網際網路的資料則依 GB 收費。大多數其他費用都是這三者的變形，例如 API 請求，或資料庫的佈建輸送量。
-
-### 總體擁有成本
-
-公平的比較應該看**總體擁有成本（TCO）**。在自有機房中，許多成本從未出現在伺服器報價單上：
-
-| 成本項目 | 自有機房 | AWS |
+| 成本項目 | 地端環境（常隱藏於硬體報價之外） | 在 AWS 上 |
 |---|---|---|
-| 伺服器與儲存硬體 | 預先購買，每隔數年更新 | 已包含在每小時或每 GB 的價格中 |
-| 資料中心空間、電力、冷卻 | 租金與公用事業帳單 | 已包含 |
-| 實體安全 | 警衛、門禁卡、攝影機 | 已包含（屬於 AWS 的責任） |
-| 硬體維護合約 | 每年支付 | 不需要 |
-| 花在上架、佈線、更換硬碟的員工時間 | 真實存在，但常被忽略 | 轉向價值較高的工作 |
-| 軟體授權 | 另外購買 | 自備授權或已包含授權 |
-| 作業系統修補、應用程式工作 | 由您的員工負責 | 在 EC2 上仍由您負責；使用受管服務則較少 |
+| **伺服器與儲存陣列** | 前期 CapEx 採購 + 每 4 年更新週期 | 包含於隨用隨付的運算與儲存單價 |
+| **電力、冷卻、機櫃空間與實體安全** | 持續電費、代管租金、門禁與保全費用 | 包含於 AWS 基礎設施定價 |
+| **硬體維護與人力支出** | 維護合約與團隊維護實體設備的工時 | AWS 營運實體基礎設施；客戶仍負責工作負載維運與支援 |
+| **OS/DB 修補程式與備份** | 取決於內部團隊與支援合約 | EC2 由客戶管理客體 OS；受管服務邊界依產品而異；RDS 仍需選擇備份保留並測試還原 |
+| **出站資料傳輸** | 取決於電信商與專線合約 | 出站至網際網路或跨 Region 流量依服務、路徑與免費額度計費 |
 
-員工時間是最常被遺漏的項目。如果兩位工程師每週各花半週在硬體上，那就相當於一份全職薪資。除非有人寫下來，否則 AWS 估算不會把它顯示為節省的金額。
+## 授權策略：BYOL 對比 License Included 與 Dedicated Hosts
 
-### 授權策略
+| 授權選項 | 運作方式 | 適用時機 |
+|---|---|---|
+| **Bring Your Own License (BYOL)** | 在 AWS 重複使用符合條件的既有軟體授權；**Amazon EC2 Dedicated Hosts** 暴露實體插槽與核心以滿足按插槽或核心授權條款 | 擁有支援雲端遷移或 Dedicated Host 條款的既有企業授權 |
+| **License Included** | 符合條件的軟體授權（如特定 EC2 AMI 上的 Windows Server）直接併入服務費用 | 適合工作負載時選用，並確認計費單位與另行授權的產品 |
 
-- **自備授權（BYOL）**：如果授權條款允許，您可以在 AWS 上使用已經擁有的授權。部分授權綁定實體插槽或核心數。**Dedicated Hosts** 提供專供您使用的實體伺服器，並可看到插槽與核心數，有助於符合這些條款。
-- **已包含授權（License included）**：每小時價格已包含授權，例如 Amazon EC2 上的 Windows Server，或 Amazon RDS 上的部分資料庫引擎。您不必再追蹤授權數量，而且只在資源運行時付費。
+## 讓雲端帳單保持精簡的三大營運槓桿
 
-哪一種比較便宜，取決於您已擁有的授權及其條款。考試要求您知道這兩種選項都存在，以及為什麼 Dedicated Hosts 對 BYOL 很重要。
-
-### 合理配置
-
-**合理配置（Right-sizing）**是指讓資源的大小與類型符合實際工作負載。一台大型執行個體上的伺服器平均 CPU 只有 8%，您付的費用大部分都被浪費了。在雲端，您可以透過停止與啟動來變更執行個體類型，因此合理配置是例行工作，而不是硬體專案。AWS Compute Optimizer 與 AWS Cost Explorer 中的建議，會指出負載不需要那麼大的執行個體。
-
-### 自動化與受管服務
-
-- **自動化**會在沒有人使用時關閉資源，從而省錢。在晚上七點停止、早上七點啟動的開發環境，每週大約只運行一半的時數。
-- 搭配 AWS CloudFormation 的**基礎架構即程式碼**，讓您可以在專案結束後刪除整個測試環境，之後再重建，因此中間期間不必付費。
-- Amazon RDS、Amazon ECS on AWS Fargate 或 AWS Lambda 等**受管服務**，會把修補、備份與伺服器管理從您的團隊身上移除。每小時價格可能高於單純的 EC2 執行個體，但如果把員工時間算進去，總成本通常較低。
-
-## 實務運作方式
-
-IT 經理重新建立比較，讓兩邊計算的項目相同。
+1. **Right-sizing**：量測真實 CPU 與記憶體使用率，而非 1:1 照搬過大的地端伺服器規格。運用 **AWS Compute Optimizer** 與 **AWS Cost Explorer** 建議平滑縮小未充分利用的執行個體。
+2. **排程與自動化**：在夜間與週末自動停止非正式開發/測試執行個體（約可減半執行時間），並以 **AWS CloudFormation** 在專案閒置時徹底移除暫時環境。
+3. **受管與無伺服器服務**：綜合比較 AWS 帳單與客戶投入工時。Amazon RDS 可降低資料庫管理負擔，AWS Fargate 與 AWS Lambda 可免去維護底層客體主機，但團隊仍須驗證復原能力並計入保留資源費用。
 
 ```text
-Five-year comparison (planning units, not list prices)
-
-On premises
-  Hardware refresh (year 1)          400
-  Storage array (year 1)             150
-  Power, cooling, space (5 years)    250
-  Maintenance contracts (5 years)    100
-  Staff time on hardware (5 years)   300
-  Total                             1200
-
-AWS (after right-sizing)
-  Compute, steady workloads          380
-  Compute, dev/test (stopped nights)  90
-  Storage                            140
-  Outbound data transfer              60
-  Managed database (patching moved)  180
-  Total                              850
-
-Not in either total: application support staff (same on both sides)
+製造業五年期 TCO 彙總（規劃單位）：
+- 地端總計（硬體 + 儲存 + 電力/空間 + 維護合約 + 硬體人力）：1,200
+- AWS 經 right-sizing 總計（穩態運算 + 夜間停機開發 + 儲存 + 出站 + RDS）：850
+- 關鍵行動：4 週利用率分析、BYOL 與 RDS License Included 比較、每月檢視 Compute Optimizer
 ```
 
-### 讓 AWS 數字可信的步驟
+## 依據明確假設建立估算
 
-1. **先量測再配置。** 團隊收集目前伺服器四週的 CPU 與記憶體資料。大多數伺服器的使用率低於 20%，因此 AWS 估算採用的執行個體比一對一複製的更小。
-2. **區分穩定與可變的用量。** ERP 伺服器每小時都在運行，適合日後使用 Savings Plan。測試伺服器則設定停止排程。
-3. **依產品決定授權方式。** 資料庫授權以核心計算，因此團隊會比較 Dedicated Hosts 上的 BYOL，與 Amazon RDS 的已包含授權。作業系統授權改用已包含授權。
-4. **計算對外資料量。** 公司每天都會把圖面傳給供應商，因此估算中加入了對外資料傳輸，這是初稿遺漏的項目。
-5. **每月檢討。** 遷移後，每月都檢查 Cost Explorer 與 Compute Optimizer，每個閒置資源都要有負責人說明原因，或將其移除。
+CFO 應能重現估算過程，而非只收到一個孤立的月度總額。以下練習費率僅為本課虛構規劃數值，並非 AWS 官方牌價或區域報價。真實估算應於 AWS Pricing Calculator 中填入所選 Region、作業系統、執行個體系列、儲存設定、傳輸目的地、支援方案與適用折扣。
 
-## 常見誤區
+假設 Web 層有 2 台基礎執行個體每月運作 730 小時，並在計畫尖峰時段增加 6 台執行個體運作 90 小時。若以每執行個體小時 0.10 規劃美元計算，運算費用為 (2 × 730 + 6 × 90) × 0.10 = 200 規劃美元。若團隊誤讓全部 8 台全天候運作，同樣單價下則為 8 × 730 × 0.10 = 584 規劃美元，僅此單行便相差 384 規劃美元。再加上 2,000 GB-月儲存（40 規劃美元）與 500 GB 出站傳輸（25 規劃美元），簡化小計為 265 規劃美元。五年期比較切勿只把淡季單月乘以 60 當作 TCO，而應建立包含成長、季節尖峰、非正式環境排程、資料保留與出站流量的完整模型。
 
-- **把伺服器報價與 AWS 估算相比。** 應比較總體擁有成本：空間、電力、維護與員工時間都屬於自有機房的一邊。
-- **把伺服器規格一比一照搬。** 自有機房的伺服器是依尖峰與成長配置的；應量測實際使用量，並進行合理配置。
-- **忘記對外資料傳輸。** 傳入通常免費；傳送到網際網路的對外資料則是成本驅動因素。
-- **以為 BYOL 一定較便宜。** 有些授權需要 Dedicated Hosts，或有雲端專用條款；已包含授權可能更簡單，也可能更便宜。
-- **讓非正式環境整夜運行。** 為未使用的環境排程或刪除，是最容易節省成本的做法之一。
+## 將運算購買承諾與工作負載風險匹配
 
-## 考試重點
+購買選項改變符合條件運算用量的單價，本身不會提高應用可靠性。需求不明時可由 On-Demand 起步；待 Cost Explorer 呈現穩定小時基準且可承擔一年或三年承諾時，再評估 Savings Plans。Compute Savings Plan 跨 EC2、Fargate 與 Lambda 具備彈性；EC2 Instance Savings Plan 綁定單一系列與 Region；Reserved Instances 綁定一致的 EC2 配置與期限。Spot 容量僅適合可容忍中斷的任務（如支援檢查點的轉碼批次）。
 
-- 說明固定與可變成本的差異，以及從 CapEx 轉向 OpEx 的意義。
-- 辨識遷移後哪些成本會消失或轉移，包括資料中心與硬體相關的人力成本。
-- 知道三個主要成本驅動因素：運算、儲存與對外資料傳輸。
-- 認識 BYOL、已包含授權，以及 Dedicated Hosts 對依插槽或依核心計費授權的作用。
-- 說明合理配置、排程、基礎架構即程式碼與受管服務如何降低成本。
+:::predict 先預測再查看：一家公司擁有嚴格綁定在**實體伺服器插槽與核心**上的舊版資料庫授權。哪一種 Amazon EC2 購買選項可讓其合法於 AWS 套用 **Bring Your Own License (BYOL)**？
+**Amazon EC2 Dedicated Hosts。** 專用主機為您的帳戶提供實體伺服器的獨占使用權及插槽與核心可見性，可滿足伺服器綁定型 BYOL 的技術要求。請務必由授權負責人確認實際條款允許計畫用法。
+:::
 
-## 總結
+:::warning 雲端經濟學常見陷阱
+- **1:1 照搬地端伺服器規格**：實體伺服器按多年尖峰採購，應先量測真實負載再執行 right-sizing。
+- **遺漏出站資料傳輸**：向網際網路傳送大型檔案或影片是 AWS 三大核心成本驅動因素之一。
+- **在 TCO 中漏計硬體人力時間**：兩名工程師每週花一半時間維護硬體，等同於在地端基準中隱藏了一份全職薪資。
+:::
 
-- 自有機房主要是固定的預先成本；AWS 則是可變、隨用隨付的成本。
-- 運算、儲存與對外資料傳輸，決定了大部分的 AWS 帳單。
-- 公平的比較會計入總體擁有成本，包括員工時間。
-- BYOL 與已包含授權都是選項；Dedicated Hosts 支援依插槽計費的授權。
-- 合理配置、排程、基礎架構即程式碼與受管服務，能讓帳單與實際使用量相符。
+:::exam-lens CLF-C02 第 1 域（clf-1.4）檢查點
+- 熟記 **AWS 成本三大基本驅動因素**：**運算（compute）**、**儲存（storage）**與**出站資料傳輸（outbound data transfer）**（入站通常免費）。
+- 比較地端 CapEx 與 AWS OpEx 時必須計算完整 **TCO**（電力、冷卻、空間、維護合約、硬體人員工時）。
+- 將綁定實體插槽/核心的 **BYOL** 直接對應至 **Amazon EC2 Dedicated Hosts**，並與 **License Included** 區分。
+- 記住 **AWS Compute Optimizer**、**right-sizing**、夜間停機排程、**CloudFormation** 移除暫時環境與受管服務皆為核心降本槓桿。
+:::

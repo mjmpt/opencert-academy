@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: de
-title: "Konflikte verwalten: Quellen und Kontext"
-summary: "Erkennen Sie, woher ein Konflikt kommt, und lesen Sie seinen Kontext, bevor Sie eine Reaktion wählen."
+title: "Konflikte steuern: Quellen und Kontext"
+summary: "Erkennen Sie, wo Konflikte entstehen, und lesen Sie ihren Kontext, bevor Sie eine Reaktion wählen."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Digitalisierungsprojekt einer Stadtverwaltung gerät in Woche sechs ins Stocken. Die Datenschutzleitung blockiert einen Migrationsschritt mit Verweis auf Aufbewahrungsregeln. Die Lieferleitung sagt, die Blockade gefährde einen Fördermeilenstein. Flurgespräche verhärten sich zu Lagern, die jeweils andere Absätze des Projektauftrags zitieren. Die Projektleitung hat keinen schriftlich vereinbarten Konfliktansatz, kein Protokoll über den Beginn des Streits und in drei Tagen eine Lenkungssitzung, in der beide Seiten gegensätzliche Entscheidungen fordern werden. Sie muss die Quellen abbilden, den Kontext erfassen und einen Lösungsweg vorbereiten, den der Lenkungsausschuss tatsächlich annehmen kann.
+:::
 
-Ein Digitalisierungsprojekt einer Stadtverwaltung gerät in Woche sechs ins Stocken. Die Datenschutzleitung blockiert einen Schritt zur Datenmigration und beruft sich auf Aufbewahrungsregeln. Die Lieferleitung sagt, die Blockade gefährde einen Zuschuss Meilenstein. Beläuschte Flurgespräche verhärten sich zu Lagern, und jedes Lager zitiert einen anderen Abschnitt der Projektcharta. Die Projektleitung hat kein vereinbartes Verfahren zum Umgang mit Konflikten schriftlich festgehalten, keine Aufzeichnung, wann der Streit begann, und eine Lenkungsbesprechung in drei Tagen, in der beide Leitungen einander entgegengesetzte Anträge auf eine Entscheidung vorstellen werden. Die Projektleitung muss die Quellen kartieren, den Kontext lesen und einen Lösungsweg vorbereiten, den die Lenkungsgruppe tatsächlich übernehmen kann.
+## Quellen und Kontext von Projektkonflikten
 
-## Was Sie wissen müssen
+### Konfliktquellen liegen in der Struktur, nicht in der Persönlichkeit
 
-### Konfliktquellen sitzen in der Struktur, nicht in der Persönlichkeit
+**Konfliktquellen liegen in der Struktur, nicht in der Persönlichkeit**: Die meisten Projektkonflikte gehen auf erkennbare strukturelle Quellen zurück: knappe Ressourcen, unklare Befugnisse, widersprüchliche Ziele, Termindruck sowie Werte oder fachliche Standards, die in verschiedene Richtungen ziehen. Die Datenschutzblockade ist eine Standardquelle, der Fördermeilenstein eine Termin- und Finanzierungsquelle, und die Zitate aus dem Projektauftrag zeigen eine Befugnisquelle, weil niemand weiß, welche Klausel vorgeht. Die Quelle zu benennen zählt, weil jede Quelle eine andere Lösung verlangt. Ein Ressourcenkonflikt reagiert auf Umverteilung oder Sequenzierung, ein Standardkonflikt auf eine verbindliche Auslegung durch die zuständige Stelle. Ein Standardproblem als Persönlichkeitsproblem abzustempeln kostet Wochen und beschädigt Vertrauen.
 
-**Konfliktquellen sitzen in der Struktur, nicht in der Persönlichkeit**: Die meisten Projektkonflikte gehen auf erkennbare strukturelle Quellen zurück: knappe Ressourcen, unklare Zuständigkeit, widersprüchliche Ziele, Termindruck sowie Werte oder berufliche Standards, die in verschiedene Richtungen ziehen. Die Blockade des Datenschutzes ist eine Standardquelle, der Zuschuss Meilenstein ist eine Termin und Finanzierungsquelle, und die Zitate aus der Charta zeigen eine Zuständigkeitsquelle, weil niemand sagen kann, welcher Abschnitt gilt. Die Quelle zu benennen ist wichtig, weil jede Quelle ein anderes Heilmittel annimmt. Ein Ressourcenzusammenstoß reagiert auf Umverteilung oder Reihenfolge, während ein Standardzusammenstoß auf eine vereinbarte Auslegung durch die verantwortliche Stelle reagiert. Ein Standardproblem als Persönlichkeitsproblem zu bezeichnen verschwendet Wochen und beschädigt das Vertrauen zu der Fachperson, die eine berechtigte Einschränkung vorbrachte.
+Beurteilen Sie die Analyse danach, ob jede Beschwerde unter einer strukturellen Quelle mit Verantwortung statt unter einem Persönlichkeitsetikett abgelegt ist.
 
-Beurteilen Sie die Analyse danach, ob jede Beschwerde unter einer strukturellen Quelle mit verantwortlicher Person abgelegt wird, und nicht unter einer Persönlichkeitsbezeichnung.
+### Der Kontext entscheidet, welche Reaktion fair und tragfähig ist
 
-### Der Kontext entscheidet, welche Reaktion fair und gangbar ist
+**Der Kontext entscheidet, welche Reaktion fair und tragfähig ist**: Derselbe Konflikt braucht je nach Zeitpunkt, Tragweite, Beziehungen und Umkehrbarkeit unterschiedliche Behandlung. Ein Konflikt in Woche sechs eines Förderprojekts mit festem Stichtag und unumkehrbarem Migrationsschritt verlangt frühe Eskalation an die zuständige Instanz statt langer Teamdiskussion. In einem flexiblen agilen Umfeld mit umkehrbaren Schritten kann ein kleiner Test Evidenz liefern. Kontextfaktoren sind Entscheidungsrechte, Fristendruck, Einigkeit über Fakten und die weitere tägliche Zusammenarbeit nach dem Urteil. Wer diese Faktoren festhält, vermeidet es, unabhängig von der Lage eine Lieblingstechnik anzuwenden.
 
-**Der Kontext entscheidet, welche Reaktion fair und gangbar ist**: Derselbe Streit braucht je nach Zeitpunkt, Einsatz, Beziehungen und Umkehrbarkeit eine andere Behandlung. Ein Konflikt in Woche sechs eines festen Zuschussprojekts mit einem unumkehrbaren Migrationsschritt verlangt eine frühe Eskalation an die verantwortliche Stelle statt langwieriger Teambesprechung. In einer flexiblen agilen Umgebung mit umkehrbaren Schritten kann das Team einen kleinen Versuch wagen und Belege den Streit entscheiden lassen. Zu den Kontextfaktoren gehören, wer Entscheidungsrechte besitzt, wie bald die Entscheidung greift, ob Fakten vereinbart sind und ob die Parteien nach der Entscheidung weiter täglich zusammenarbeiten müssen. Diese Faktoren festzuhalten hindert die Projektleitung daran, eine Lieblingstechnik unabhängig von der vorliegenden Lage anzuwenden.
+Beurteilen Sie Ihren Plan danach, ob Entscheidungsrechte, Fristendruck, Umkehrbarkeit und Arbeitsbeziehungen vor der Technikwahl gelistet sind.
 
-Beurteilen Sie Ihren Plan, indem Sie Entscheidungsrechte, Termindruck, Umkehrbarkeit und Arbeitsbeziehungen auflisten, bevor Sie eine Technik benennen.
+### Grundregeln machen privaten Frust zu besprechbarem Verhalten
 
-### Spielregeln verwandeln privaten Ärger in besprechbares Verhalten
+**Grundregeln machen privaten Frust zu besprechbarem Verhalten**: Ein Team, das früh Grundregeln vereinbart, kann Verhalten benennen, ohne Personen abzustempeln. Gute Regeln klären, wie Bedenken gemeldet werden, welche Belege zählen, wer eine Pause ausrufen darf und wie Entscheidungen protokolliert werden. Dem Digitalisierungsteam fehlten solche Regeln, sodass Sorgen auf dem Flur zu Lagern wurden. Nachträglich eingeführte Regeln wirken, wenn sie für alle einschließlich der Leitung gelten und sofort am ersten realen Fall angewandt werden. Regeln schützen zudem Fachpersonen: Die Datenschutzleitung kann ein Aufbewahrungsbedenken über den vereinbarten Kanal melden, statt als Verhinderer zu gelten.
 
-**Spielregeln verwandeln privaten Ärger in besprechbares Verhalten**: Ein Team, das früh Spielregeln vereinbart, kann Verhalten benennen, ohne Personen zu benennen. Nützliche Regeln decken ab, wie Uneinigkeiten vorgebracht werden, welche Belege zählen, wer eine Pause verlangen darf und wie Entscheidungen festgehalten werden. Das Digitalisierungsteam hatte keine solchen Regeln, also wanderten Bedenken über den Flur und bildeten Lager. Spielregeln mitten im Konflikt einzuführen funktioniert, wenn die Projektleitung sie als Verfahren für alle rahmt, einschließlich der Führung, und sie auf das erste lebende Thema anwendet, statt über vergangenes Verhalten zu belehren. Regeln schützen auch Fachpersonen: Die Datenschutzleitung kann ein Aufbewahrungsbedenken über den vereinbarten Kanal vorbringen, statt dafür als hinderlich abgestempelt zu werden, dass sie es überhaupt vorbringt.
+Beurteilen Sie Grundregeln danach, ob ein Bedenken gemeldet werden kann, ohne dass die meldende Person als schwierig abgestempelt wird.
 
-Beurteilen Sie Spielregeln danach, ob ein Bedenken über sie vorgebracht werden kann, ohne dass die vorbringende Person als schwierig bezeichnet wird.
+### Frühes Sichtbarmachen schlägt späte Eskalation
 
-### Frühes Ansprechen schlägt eine späte Explosion
+**Frühes Sichtbarmachen schlägt späte Eskalation**: Konflikte werden teurer, je stärker sich Positionen verhärten und je größer das Publikum wird. Ein nach dem Workshop vertraulich angesprochenes Bedenken kostet ein Gespräch. Dasselbe Bedenken in einer Lenkungssitzung mit gefährdeter Förderung kostet Glaubwürdigkeit und erzwingt womöglich ein öffentliches Urteil, das keine Seite steuert. Deshalb plant die Projektleitung feste Punkte ein: ein kurzes Feld für Risiken und Unstimmigkeiten im Standup, ein wöchentlich geprüftes Konfliktprotokoll und die Norm, dass frühes Melden Anerkennung bringt. Frühes Sichtbarmachen liefert zudem bessere Fakten, solange Erinnerungen frisch sind.
 
-**Frühes Ansprechen schlägt eine späte Explosion**: Konflikte werden teurer, wenn Positionen sich verhärten und Publikum sich vervielfacht. Ein Bedenken, das privat nach einem Workshop vorgebracht wird, kostet ein Gespräch. Dasselbe Bedenken, in einer Lenkungsbesprechung mit Zuschussmitteln auf dem Spiel vorgebracht, kostet Glaubwürdigkeit und kann eine öffentliche Entscheidung erzwingen, die keine Seite kontrolliert. Die Projektleitung baut daher routinemäßige Ansprachepunkte in den Plan ein: einen kurzen Slot für Risiken und Uneinigkeiten in den Standups, ein wöchentlich geprüftes Konfliktprotokoll und eine Norm, dass frühes Vorbringen Dank statt Vorwurf erhält. Frühes Ansprechen erzeugt auch bessere Belege, weil Erinnerungen frisch sind und der umstrittene Schritt meist noch nicht geschehen ist.
+Beurteilen Sie Meldegewohnheiten danach, wie früh Bedenken im Verhältnis zum betroffenen Arbeitsschritt im Protokoll landen.
 
-Beurteilen Sie Ihre Ansprachegewohnheiten danach, wie früh Bedenken das Protokoll erreichen, gemessen gegen das Datum, an dem der zugrunde liegende Schritt geschieht.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für das Konfliktprotokoll, seine Quellen und Kontextnotizen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Streitpunkte diagnostizieren, bevor sie sich verhärten
 
-## So funktioniert es in der Praxis
+Kartieren Sie den Digitalisierungskonflikt vor der Lenkungssitzung und erstellen Sie die eigene Aufzeichnung zu Quellen und Kontext.
 
-Kartieren Sie den Digitalisierungskonflikt vor der Lenkungsbesprechung und bereiten Sie den eigenen Datensatz der Projektleitung zu Quellen und Kontext vor.
-
-1. Listen Sie jede aktive Beschwerde in einer Zeile auf und versehen Sie sie dann mit ihrer strukturellen Quelle: Ressource, Zuständigkeit, Ziel, Termin oder Standard.
-2. Markieren Sie bei dem Streit um die Charta die beiden widerstreitenden Abschnitte und benennen Sie die Rolle, die zu ihrer Auslegung befugt ist.
-3. Schreiben Sie die Kontextfaktoren neben jede Beschwerde: Entscheidungsfrist, Umkehrbarkeit, vereinbarte Fakten und fortbestehende Arbeitsbeziehung.
-4. Entwerfen Sie fünf Spielregeln zu Vorbringen von Bedenken, Belegen, Pausen, Festhalten von Entscheidungen und Eskalation und verteilen Sie sie zur Kommentierung.
-5. Öffnen Sie ein Konfliktprotokoll mit Datum des Vorbringens, Quelle, Kontext, verantwortlicher Person und nächstem Schritt für den Streit um die Datenmigration.
-6. Informieren Sie beide Leitungen getrennt über den Eskalationsweg, damit die Lenkungsbesprechung Optionen statt Ultimaten hört.
+1. Formulieren Sie jede aktive Beschwerde in einer Zeile und ordnen Sie sie einer Strukturquelle zu: Ressource, Befugnis, Ziel, Termin oder Standard.
+2. Markieren Sie im Streit um den Projektauftrag die beiden widersprüchlichen Klauseln und benennen Sie die auslegungsbefugte Rolle.
+3. Schreiben Sie die Kontextfaktoren neben jeden Punkt: Entscheidungsfrist, Umkehrbarkeit, bestätigte Fakten und laufende Zusammenarbeit.
+4. Entwerfen Sie fünf Grundregeln zu Meldung, Belegen, Pausen, Entscheidungsprotokoll und Eskalation und geben Sie sie zur Kommentierung frei.
+5. Öffnen Sie ein Konfliktprotokoll mit Meldedatum, Quelle, Kontext, Verantwortung und nächstem Schritt für die Datenmigration.
+6. Informieren Sie beide Leitungen getrennt über den Eskalationsweg, damit die Lenkungssitzung Optionen statt Ultimaten hört.
 
 ```text
 conflict log entry 14
@@ -57,34 +72,33 @@ decision right: data protection lead interprets retention, sponsor decides sched
 ground rule test: concern raised in log within 1 working day
 ```
 
-Der Protokolleintrag trennt, was wer entscheiden kann, was die Flurversion zu einem einzigen Schrei Wettkampf verwischt hatte. Der Standard bleibt bei seiner verantwortlichen Fachperson, während die Terminabwägung an den Sponsor geht, der die Finanzierungsfolge verantwortet. Die Prüfung der Spielregel macht frühes Ansprechen messbar, sodass die Projektleitung der Lenkungsgruppe zeigen kann, dass das Verfahren repariert wird und nicht die Persönlichkeiten.
+Bitten Sie die Datenschutzleitung vor der Lenkungssitzung in drei Tagen, die anwendbare Aufbewahrungsklausel schriftlich auszulegen. Halten Sie den Migrationsschritt pausiert, solange diese Auslegung offen ist, weil der Schritt laut Szenario unumkehrbar ist. Bitten Sie parallel die Lieferleitung, die Terminfolge des neuntägigen Förderstichtags zu beziffern und eine Umplanungsoption für den Sponsor vorzubereiten. Die Fachleitung sollte nicht unter Druck gesetzt werden, den Standard aufzugeben, und nicht gezwungen werden, den Finanzierungskonflikt zu entscheiden. So trennt der Lenkungsausschuss sauber den datenschutzkonformen Pfad von der Terminentscheidung des Sponsors.
 
-| Quelle | Typisches Heilmittel | Falsches Heilmittel |
+| Quelle | Typische Lösung | Falsche Lösung |
 |---|---|---|
-| Knappe Ressource | Arbeit umverteilen oder Reihenfolge festlegen | Das Team zu mehr Anstrengung ermahnen |
-| Unklare Zuständigkeit | Das Entscheidungsrecht benennen und eskalieren | Unter gleichberechtigten Stimmen abstimmen |
-| Widerstreitende Standards | Verantwortliche Auslegung | Termindruck als Argument |
+| Knappe Ressource | Umverteilen oder sequenzieren | Das Team zu mehr Einsatz ermahnen |
+| Unklare Befugnis | Entscheidungsrecht benennen und eskalieren | Unter Gleichrangigen abstimmen |
+| Widersprüchliche Standards | Verbindliche Auslegung | Termindruck als Argument nutzen |
 
-## Häufige Fehler
+## Praktische Stolpersteine in der Umsetzung
 
-- **Ein Standardbedenken als Behinderung bezeichnen.** Die Fachperson, die eine gesetzliche Pflicht schützt, wird für die Erfüllung ihrer Aufgabe getadelt.
-- **Eine Lieblingstechnik überall anwenden.** Der Kontext entscheidet die Reaktion, und ein Workshop kann keine Rechtsauslegung beilegen.
-- **Bedenken über den Flur wandern lassen.** Lager bilden sich privat lange bevor die Projektleitung eine bearbeitbare Fassung hört.
-- **Spielregeln nur für das Team schreiben.** Regeln, die die Führung ausnehmen, lehren alle, dass die Regeln Dekoration sind.
-- **Warten, bis die Lenkungsbesprechung die Fakten ans Licht bringt.** Frische Belege früh schlagen einstudierte Positionen spät.
+- **Standardbedenken als Blockade abtun.** Die Fachperson wird für die Wahrnehmung einer gesetzlichen Pflicht getadelt.
+- **Überall eine Lieblingstechnik nutzen.** Der Kontext bestimmt die Reaktion, und ein Workshop löst keine Rechtsauslegung.
+- **Bedenken über den Flur laufen lassen.** Lager bilden sich im Verborgenen, lange bevor eine bearbeitbare Version vorliegt.
+- **Grundregeln nur für das Team schreiben.** Ausnahmen für Führungskräfte machen Regeln zur Dekoration.
+- **Bis zur Lenkungssitzung auf Fakten warten.** Frische Belege schlagen spät eingeübte Positionen.
 
-## Prüfungsschwerpunkt
+:::predict Zwei Fachspezialisten streiten darüber, ob eine KI-Komponente eines Anbieters genutzt oder eine interne Regel-Engine gebaut werden soll. Beide legen belastbare Risikoanalysen vor. Ist dieser Konflikt schädlich?
+Nicht zwingend. Sachbezogener, belegter Konflikt verbessert Architekturentscheidungen, wenn er offen geführt wird. Bearbeiten Sie ihn früh über strukturierte Abwägungskriterien (Kosten, Bias, Wartbarkeit, Compliance), bevor daraus ein persönlicher Streit entsteht.
+:::
 
-- Ordnen Sie jede Beschwerde einer strukturellen Quelle zu, bevor Sie eine Reaktion wählen.
-- Halten Sie Entscheidungsrechte, Frist, Umkehrbarkeit und Beziehungen als Kontext für jeden Konflikt fest.
-- Nutzen Sie vereinbarte Spielregeln, damit sich Bedenken an Verhalten und Verfahren heften und nicht an Personen.
-- Sprechen Sie Uneinigkeiten früh über ein Protokoll und einen routinemäßigen Slot an, solange Belege frisch sind.
+:::warning Grundursachen von Oberflächenreibung trennen
+Ein scharfer Ton im Standup spiegelt oft vorgelagerte Unklarheit wie fehlende Zuständigkeit, widersprüchliche Kennzahlen oder unrealistische Termine. Diagnostizieren Sie zuerst strukturelle Quellen, bevor Sie Einzelpersonen zu Kommunikationsgewohnheiten coachen, und halten Sie bestätigte Fakten sachlich im Problem- oder Konfliktprotokoll fest.
+:::
 
-## Zusammenfassung
-
-- Konfliktquellen sitzen in der Struktur, nicht in der Persönlichkeit: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Der Kontext entscheidet, welche Reaktion fair und gangbar ist: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Spielregeln verwandeln privaten Ärger in besprechbares Verhalten: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Frühes Ansprechen schlägt eine späte Explosion: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie das Konfliktprotokoll, seine Quellen und Kontextnotizen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Jede Beschwerde vor der Wahl einer Reaktion unter einer strukturellen Quelle erfassen.
+- Entscheidungsrechte, Frist, Umkehrbarkeit und Beziehungen als Kontext dokumentieren.
+- Vereinbarte Grundregeln nutzen, damit Bedenken Verhalten und Prozess betreffen statt Personen.
+- Unstimmigkeiten früh über Protokoll und festen Tagesordnungspunkt sichtbar machen.
+:::
