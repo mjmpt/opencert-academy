@@ -1,14 +1,46 @@
 ---
 id: clf-l-3.5
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
 lang: ko
-title: "AWS 네트워킹: VPC, 서브넷, 보안 그룹, 네트워크 ACL과 Route 53"
-summary: "VPC가 어떻게 구성되는지, 트래픽이 퍼블릭과 프라이빗 서브넷에 어떻게 도달하는지, 상태 저장 보안 그룹과 상태 비저장 네트워크 ACL의 차이, DNS와 엣지 서비스가 사용자를 라우팅하는 방식을 설명합니다."
+title: "AWS networking: VPC, subnet, Security Group, NACL, Route 53"
+summary: "VPC path, NACL과 Security Group, DNS와 network evidence를 확인합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["subnet", "internet gateway"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control traffic to your AWS resources using security groups (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateful"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateless"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+    title: "What is Amazon Route 53? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DNS", "health checking"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["static IP addresses"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpcs.html
+    title: "describe-vpcs (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes your VPCs", "VpcId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
-SaaS 회사가 고객 포털을 AWS로 옮기고 있습니다. 웹 서버는 로드 밸런서를 통해 인터넷에서 접근할 수 있어야 합니다. 데이터베이스는 인터넷에서 절대 접근할 수 없어야 합니다. 그럼에도 데이터베이스 서버는 운영 체제 패치를 내려받아야 합니다. 보안팀은 지난달 공격 이후 웹 서브넷 전체에서 악성 IP 대역 하나를 차단하고 싶어 합니다. 제품팀은 고객이 `portal.example.com`으로 포털에 접속하고, 기본 사이트가 중단되면 자동으로 장애 조치되기를 원합니다. 네트워크 엔지니어는 구축 티켓이 시작되기 전에 설계를 그립니다.
+:::brief VPC와 엣지 네트워크 장애 티켓
+유료 콘텐츠 플랫폼은 public web tier를 AWS에 배치하고 private application/database subnet은 인터넷에서 직접 접근되지 않게 하려 합니다. 파트너 IP 하나가 비정상 요청을 보내고, 사용자는 느린 정적 콘텐츠를 신고합니다. 팀은 subnet, Security Group, Network ACL, NAT Gateway, CloudFront와 Global Accelerator의 역할을 구분하고 각 control의 scope를 기록해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -60,6 +92,130 @@ SaaS 회사가 고객 포털을 AWS로 옮기고 있습니다. 웹 서버는 로
 | Route 53 | DNS | 이름 관리, 상태 기반 장애 조치, 지연 시간 라우팅 |
 | CloudFront | 엣지의 HTTP 캐싱 | 사용자 가까이에 있는 정적 및 동적 웹 콘텐츠 |
 | Global Accelerator | 네트워크 계층, 고정 애니캐스트 IP | 리전 간 빠른 장애 조치, TCP 또는 UDP 애플리케이션 |
+
+## VPC traffic path 추적하기
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-5-vpc-traffic-flow",
+  "mode": "flow",
+  "platform": "Amazon VPC Multi-Tier Networking",
+  "title": "Route 53, IGW, Network ACL, Security Group, NAT Gateway로 3계층 app 보호",
+  "caption": "Route 53가 이용자를 Internet Gateway로 안내합니다. stateless NACL은 public subnet 경계에서 악성 IP를 거부하고 stateful Security Group은 ALB -> App -> DB로 연결됩니다. NAT Gateway는 private server의 outbound patch 연결을 제공합니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "r53",
+      "role": "Global DNS",
+      "label": "Route 53 + IGW"
+    },
+    {
+      "id": "pub",
+      "role": "Public Subnet",
+      "label": "NACL + ALB + NAT GW"
+    },
+    {
+      "id": "app",
+      "role": "Private Subnet",
+      "label": "app 계층 (Security Group은 ALB 허용)"
+    },
+    {
+      "id": "db",
+      "role": "Isolated Subnet",
+      "label": "DB 계층 (port 5432만 허용"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r53",
+      "to": "pub",
+      "label": "HTTPS 443"
+    },
+    {
+      "from": "pub",
+      "to": "app",
+      "label": "SG-to-SG 8080"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "label": "SG-to-SG 5432"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. health check failover로 portal.example.com 해석 (Route 53 + IGW)",
+      "note": "Amazon Route 53는 DNS query에 응답하고 eu-west-1이 비정상이면 자동 전환하는 health check를 실행합니다. 정상 traffic은 Internet Gateway(IGW)를 통해 VPC로 들어옵니다.",
+      "activeNodes": [
+        "r53"
+      ],
+      "states": {
+        "r53": "Health check = Healthy"
+      },
+      "badge": "public subnet route table에는 0.0.0.0/0 -> IGW 경로가 있습니다."
+    },
+    {
+      "label": "2. subnet 경계에서 악성 CIDR 명시 거부 (Network ACL)",
+      "note": "Security Group은 Allow rule만 지원합니다. ALB/NAT Gateway가 있는 public subnet의 stateless Network ACL에서 Rule 100(Allow all)보다 앞에 Rule 90(Deny 203.0.113.0/24)을 추가합니다.",
+      "activeNodes": [
+        "r53",
+        "pub"
+      ],
+      "activeEdge": "r53->pub",
+      "states": {
+        "pub": "Rule 90 blocks attacker"
+      },
+      "badge": "NACL은 stateless subnet 수준 제어이며 번호 순서와 명시적 Deny를 지원합니다."
+    },
+    {
+      "label": "3. stateful Security Group 연결과 NAT Gateway 경유 patch",
+      "note": "private app subnet에는 IGW 경로가 없습니다. 0.0.0.0/0은 OS patch용 outbound 전용 NAT Gateway를 가리킵니다. sg-web은 sg-alb에서 오는 inbound 8080만 허용합니다.",
+      "activeNodes": [
+        "pub",
+        "app"
+      ],
+      "activeEdge": "pub->app",
+      "states": {
+        "app": "Outbound-only via NAT GW"
+      },
+      "badge": "Security Group은 stateful이며 return traffic을 자동 허용합니다."
+    },
+    {
+      "label": "4. database를 격리된 private subnet에 보호",
+      "note": "DB subnet에는 internet 경로가 없습니다. sg-db는 sg-web에서 오는 port 5432만 허용합니다. internet을 통하지 않고 S3/DynamoDB에 접근할 때 VPC Endpoint를 사용합니다.",
+      "activeNodes": [
+        "app",
+        "db"
+      ],
+      "activeEdge": "app->db",
+      "states": {
+        "db": "Zero internet route"
+      },
+      "badge": "다층 방어: private routing과 연결된 Security Group"
+    }
+  ]
+}
+```
+
+## 좁은 범위의 VPC read evidence
+
+```bash
+aws ec2 describe-vpcs \
+  --vpc-ids vpc-0123456789abcdef0 \
+  --query 'Vpcs[0].{Id:VpcId,Cidr:CidrBlock,State:State}' \
+  --region eu-west-1 \
+  --output json
+```
+
+```json
+{
+  "Id": "vpc-0123456789abcdef0",
+  "Cidr": "10.30.0.0/16",
+  "State": "available"
+}
+```
+
+`available` 상태는 VPC가 존재함을 보일 뿐 DB 접근성을 보장하지 않습니다. timeout이면 DNS, route table, NACL forward/return rule, security group source, listener를 순서대로 확인합니다. 한 번에 한 rule만 바꾸고 같은 client에서 재시험하며 진단을 위해 DB ingress를 `0.0.0.0/0`로 열지 않습니다.
 
 ## 실무 작동 방식
 
@@ -126,3 +282,15 @@ aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc123 --query "
 - 보안 그룹은 인스턴스에 적용되는 상태 저장 허용 방화벽이고, 네트워크 ACL은 서브넷에 적용되는 상태 비저장 규칙으로 거부도 할 수 있습니다.
 - VPC 피어링은 두 VPC를 연결하고, Transit Gateway는 허브를 통해 여러 네트워크를 연결합니다.
 - Route 53은 DNS와 장애 조치를 담당하고, CloudFront는 엣지에서 캐시하며, Global Accelerator는 AWS 네트워크를 통해 고정 IP를 제공합니다.
+
+:::predict 확인 전 예측: 보안 담당자가 악성 CIDR `203.0.113.0/24`에서 들어오는 패킷을 public subnet 전체에서 명시적으로 차단하려 합니다. Security Group과 Network ACL 중 어디에 Deny rule을 추가해야 하나요?
+Network ACL입니다. Security Group은 Allow rule만 지원하며 명시적 Deny를 만들 수 없습니다. Network ACL은 subnet 경계에서 번호 순서대로 Allow와 Deny를 평가합니다.
+:::
+:::warning VPC 및 엣지 네트워크 시험 함정
+- NAT Gateway는 private instance가 시작한 outbound 연결을 허용합니다. 인터넷이 private instance로 시작하는 연결을 허용하지 않습니다.
+- 사용자 정의 Network ACL은 stateless입니다. 양방향 return traffic rule도 맞춰야 합니다.
+- CloudFront는 HTTP 콘텐츠를 edge에서 cache하고, Global Accelerator는 static IP 두 개를 제공해 TCP/UDP traffic을 AWS global network로 route합니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.5) 확인 항목
+VPC는 한 Region, subnet은 한 AZ에 속합니다. Internet Gateway는 양방향 인터넷, NAT Gateway는 private subnet의 outbound 전용, VPC Endpoint는 AWS service로의 private access에 사용됩니다. Security Group은 instance-level/stateful/Allow-only, Network ACL은 subnet-level/stateless/Allow와 Deny입니다.
+:::

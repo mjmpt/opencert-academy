@@ -1,14 +1,62 @@
 ---
 id: clf-l-4.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.2]
 lang: ko
-title: "비용 청구와 비용 관리: Budgets, Cost Explorer, 가격 계산기, Organizations, 태그"
-summary: "구축 전에 추정하고, 초과 지출 전에 알리고, 사후에 분석하며, AWS Organizations와 비용 할당 태그로 여러 계정과 프로젝트에 걸쳐 하나의 청구서를 나눕니다."
+title: "AWS billing 도구: estimate, alert, analyze, allocate"
+summary: "Pricing Calculator, Budgets, Cost Explorer, read-only budget 확인과 screenshot workflow를 다룹니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+    title: "Managing your costs with AWS Budgets (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["actual", "forecasted", "budgeted amount"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+    title: "Analyzing your costs and usage with AWS Cost Explorer (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["view and analyze your costs and usage", "forecasted costs"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html
+    title: "Generating estimates with Pricing Calculator (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["estimate your planned cloud costs", "purchase commitments"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
+    title: "Configuring budget actions (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["run an action on your behalf", "manual approval"]
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html
+    title: "Activating user-defined cost allocation tags (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["management account", "up to 24 hours"]
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html
+    title: "Consolidated billing for AWS Organizations (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["consolidated billing"]
+  - url: https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html
+    title: "Control Your AWS Costs (AWS tutorial)"
+    checked: 2026-12-24
+    expect: ["Monthly cost budget", "budgeted amount"]
+  - url: https://aws.amazon.com/terms/
+    title: "AWS Site Terms"
+    checked: 2026-12-24
+    expect: ["CC-BY-SA-4.0"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["billing", "budget", "cost management"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/budgets/describe-budget.html
+    title: "AWS CLI reference: describe-budget"
+    checked: 2026-12-24
+    expect: ["--account-id", "--budget-name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
-한 대학교 IT 부서는 연구 그룹 30개의 프로젝트를 AWS에서 호스팅합니다. 각 그룹은 자체 계정과 자체 연구 보조금을 가지고 있습니다. 지난달 한 그룹이 연휴 주말 내내 GPU 클러스터를 켜 둔 채 두었고, 4일 만에 분기 예산 전체를 써 버렸습니다. 청구서가 도착할 때까지 아무도 알아채지 못했습니다. IT 관리자는 재무팀에서 티켓을 받습니다. "모든 그룹에 프로젝트 시작 전 추정치를, 돈이 바닥나기 전 알림을, 누가 얼마를 썼는지 보여 주는 월간 보고서를, 공정하게 나눌 수 있는 청구서 하나를 제공해 주십시오."
+:::brief 연구 보조금 비용 급증
+대학은 연구 보조금별로 AWS member account 30개를 운영합니다. 연휴 주말이 지나자 한 연구실에서 실험 GPU 작업이 예상보다 오래 실행된 것을 발견했습니다. 재무팀은 계획된 대체 환경의 비용을 추정하고, 초과 전에 연구실에 알리고, 월말 이후 청구 원인을 설명하고, 보조금별 비용을 배분해야 합니다. 질문마다 적합한 도구가 다릅니다. 이번 학습은 읽기 전용 검토와 안전한 연습을 다루며, 실제 예산 생성, action 연결, 계정 결제 설정 변경을 수행하지 않습니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,40 +105,113 @@ summary: "구축 전에 추정하고, 초과 지출 전에 알리고, 사후에 
 
 태그는 과거 비용에는 적용되지 않으므로 일찍 활성화하십시오. **비용 범주**는 규칙에 따라 비용을 묶습니다. 예를 들어 한 학부에 속한 모든 계정과 태그를 하나로 묶습니다.
 
-## 실무 작동 방식
+## budget alert control을 화면에서 확인
 
-IT 관리자가 비용 통제 장치를 설정합니다.
+이 walkthrough는 **Use a template (simplified)**와 **Monthly cost budget**을 확인하는 화면 실습이며 저장하지 않습니다. $100.00은 예시값이지 spend cap, grant cap, 지출 승인액이 아닙니다. 화면에는 actual 85%/100%, forecasted 100% 알림이 보입니다. Budget 데이터는 즉시 반영되지 않을 수 있고 threshold 후에도 비용이 더 누적될 수 있습니다.
 
-```text
-구조
-  관리 계정: uni-billing (워크로드 없음)
-  OU Research: 그룹 계정 30개
-  OU Teaching: 강의 계정
-  Teaching에 SCP: GPU 인스턴스 패밀리 거부
-태그 (비용 할당 태그로 활성화)
-  project, grant-id, owner
-그룹별
-  제안서에 첨부된 Pricing Calculator 추정치
-  월간 비용 예산 = 보조금 금액 / 12
-    알림 1: 실제 지출 > 50퍼센트 -> 그룹 책임자
-    알림 2: 예측 지출 > 100퍼센트 -> 그룹 책임자 및 IT
-    작업: 실제 지출 100퍼센트 시 새 인스턴스 거부 정책 적용
-월간
-  계정과 grant-id별로 묶은 Cost Explorer 보고서
-  CUR을 S3에 저장, 재무팀 분할을 위한 Athena 쿼리
+```oca-walkthrough
+{
+  "id": "clf-l-4-2-monthly-budget-template",
+  "mode": "screen",
+  "platform": "AWS Billing and Cost Management: AWS Budgets",
+  "title": "저장하지 않고 월간 비용 예산 템플릿 읽기",
+  "trademark": "AWS Control Your AWS Costs tutorial의 screenshot에서 console header와 vendor mark를 제거한 crop입니다. CC BY-SA 4.0에 따라 수정했습니다. Copyright Amazon Web Services. AWS 및 AWS Budgets는 Amazon.com, Inc. 또는 affiliates의 상표입니다. OpenCert Academy는 AWS와 독립적입니다.",
+  "steps": [
+    {
+      "label": "간소화 템플릿 경로 확인",
+      "img": "/static/course/clf-c02/budget-template-type.webp",
+      "alt": "Use a template (simplified) 옵션이 선택된 예산 설정 화면",
+      "hotspots": [
+        {
+          "x": 2.31,
+          "y": 13.55,
+          "w": 47.06,
+          "h": 17.29
+        }
+      ],
+      "note": "선택된 Use a template (simplified) 항목을 읽습니다. 이 화면 안내는 시각 자료이며 예산을 만들거나 저장하지 않습니다."
+    },
+    {
+      "label": "Monthly cost budget 찾기",
+      "img": "/static/course/clf-c02/budget-template-type.webp",
+      "alt": "AWS 예산 템플릿 가운데 선택된 Monthly cost budget",
+      "hotspots": [
+        {
+          "x": 50.63,
+          "y": 58.64,
+          "w": 47.06,
+          "h": 17.52
+        }
+      ],
+      "note": "Monthly cost budget 템플릿은 반복되는 월간 비용 목표에 사용합니다. 이미지의 선택 상태는 계정 설정을 변경하지 않습니다."
+    },
+    {
+      "label": "금액 입력란 읽기",
+      "img": "/static/course/clf-c02/budget-template-alerts.webp",
+      "alt": "예시 값 100.00이 보이는 예산 금액 입력란",
+      "hotspots": [
+        {
+          "x": 2.31,
+          "y": 40.84,
+          "w": 62.71,
+          "h": 6.3
+        }
+      ],
+      "note": "표시된 100.00은 튜토리얼의 예시입니다. 지출 상한이나 지출 승인이 아닙니다."
+    },
+    {
+      "label": "기본 알림 임계값 확인",
+      "img": "/static/course/clf-c02/budget-template-alerts.webp",
+      "alt": "실제 비용과 예측 비용 알림 임계값 요약",
+      "hotspots": [
+        {
+          "x": 2.42,
+          "y": 82.63,
+          "w": 95.06,
+          "h": 13.74
+        }
+      ],
+      "note": "템플릿 요약에는 실제 비용 85% 및 100%, 예측 비용 100% 알림이 표시됩니다. 알림은 지출을 강제로 중단하지 않습니다."
+    }
+  ]
+}
 ```
 
-### CLI로 예산 만들기
+공식 tutorial: [AWS Control Your AWS Costs tutorial](https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html). 원본 vendor PNG: [name-cost-budget.png](https://docs.aws.amazon.com/images/hands-on/latest/control-your-costs-free-tier-budgets/images/name-cost-budget.png). 두 crop은 console header와 vendor mark를 제거했으며 control은 변경하지 않았습니다. Copyright Amazon Web Services. CC BY-SA 4.0 [license](https://creativecommons.org/licenses/by-sa/4.0/) 및 [AWS Site Terms](https://aws.amazon.com/terms/) 조건으로 수정했습니다. AWS와 AWS Budgets는 Amazon.com, Inc. 또는 affiliates의 상표입니다. OpenCert Academy는 AWS와 독립적입니다.
 
-```text
-aws budgets create-budget --account-id 111122223333 --budget file://budget.json --notifications-with-subscribers file://alerts.json
+:::predict 확인 전 예측: Aurora 배포 비용을 미리 추정하고, 실제 또는 예측 지출이 보조금 임계값을 넘으면 재무팀에 알리고, 지난달 증가 원인을 계정과 service별로 설명해야 합니다. 각 요청에 어떤 AWS 도구를 고르나요?
+AWS Pricing Calculator는 배포 전 추정, AWS Budgets는 실제/예측 임계값 알림, Cost Explorer는 기간·계정·service별 사후 분석에 사용합니다. 예산 알림은 지출을 막는 hard cap이 아닙니다.
+:::
+:::warning 예산 알림은 지출 상한이 아니다
+AWS Budgets는 임계값 알림을 제공하지만 지출을 자동으로 멈추지는 않습니다. 예산 데이터 갱신은 지연될 수 있고, 별도 Budget action도 권한과 target을 검토한 뒤 승인해야 합니다.
+:::
+:::exam-lens CLF-C02 objective clf-4.2: 청구와 비용 도구 구분
+Pricing Calculator는 사전 추정, Budgets는 임계값 알림, Cost Explorer는 사용량 분석, CUR/데이터 내보내기는 상세 청구 항목 분석에 맞습니다.
+:::
+
+## budget 설정을 read-only로 되돌아보기
+
+```bash
+aws budgets describe-budget \
+  --account-id 111122223333 \
+  --budget-name research-training-monthly \
+  --query 'Budget.{Name:BudgetName,Limit:BudgetLimit,Period:TimeUnit}' \
+  --output json
 ```
 
-예산 파일에는 금액, 기간 단위(월간), 비용 필터를 설정합니다. 알림 파일에는 임계값, 각 임계값이 실제 지출인지 예측 지출인지, 이메일 또는 SNS 구독자를 나열합니다. 콘솔에서는 **Budgets**를 연 다음 **Create budget**을 선택하면 템플릿이 나타납니다. 여기에는 어떤 요금이든 나타나는 즉시 알림을 보내는 **제로 지출 예산**도 포함됩니다.
+```json
+{
+  "Name": "research-training-monthly",
+  "Limit": {"Amount": "2000", "Unit": "USD"},
+  "Period": "MONTHLY"
+}
+```
 
-### GPU 사고 다시 살펴보기
+## 승인된 예산 설정을 읽기 전용으로 검증
 
-새 설정에서는 GPU 클러스터가 금요일 저녁에 시작됩니다. 토요일 아침이 되면 예측 지출이 월 예산의 100퍼센트를 넘기므로, 그룹 책임자와 IT가 이메일을 받습니다. 아무도 조치하지 않으면, 실제 지출이 예산에 도달할 때 예산 작업이 거부 정책을 적용하고 새 인스턴스는 시작할 수 없습니다. 주말 비용은 이전의 일부에 그칩니다.
+연구 보조금 ticket에는 예산 이름, 월간 기간, 금액, 계정 또는 payer 범위, grant-id 필터, 알림 수신자와 threshold type을 기록합니다. `describe-budget` 결과가 금액과 기간을 보여 주더라도 필터와 알림 구독까지 검증한 것은 아닙니다. 승인된 변경을 수행한 담당자는 console에서 실제 scope와 수신자를 별도로 확인하고, 저장 후 읽기 전용 조회와 비교해야 합니다.
+
+예산 알림은 지출을 차단하는 hard cap이 아닙니다. 비용 데이터의 갱신 지연 때문에 threshold를 넘긴 뒤 알림이 도착할 수 있고, AWS Budget action을 별도로 구성하더라도 target, role, 정책을 검토해야 합니다. 잘못된 계정 범위, 활성화되지 않은 cost allocation tag, 잘못된 이메일이 발견되면 rollout을 멈추고 승인된 설정을 수정합니다. 비용 증가 원인은 Cost Explorer에서 기간과 account/service/tag 기준을 고정해 조사하고, GPU 실험이 끝난 뒤에도 worker가 남았는지 확인합니다.
 
 ### 청구서 나누기
 

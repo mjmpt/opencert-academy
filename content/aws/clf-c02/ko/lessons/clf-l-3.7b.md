@@ -1,14 +1,46 @@
 ---
 id: clf-l-3.7b
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: ko
-title: "AWS의 분석 서비스: Kinesis, Glue, Athena, Redshift, EMR, Amazon Quick"
-summary: "스트리밍 데이터 수집부터 카탈로그, 쿼리, 데이터 웨어하우스, 대시보드까지 이어지는 분석 흐름과, Athena, Redshift, EMR, OpenSearch 중에서 고르는 방법을 설명합니다."
+title: "AWS analytics: Kinesis, Glue, Athena, Redshift, Quick Sight"
+summary: "stream ingestion, catalog/ETL, S3 SQL, warehouse BI와 query metadata 조회를 학습합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon athena, amazon kinesis, aws glue, amazon quick", "Amazon Quick"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SQL", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
+    title: "What is AWS Glue? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ETL"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["real time"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Quick Sight", "business intelligence", "QuickSight APIs"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/athena/get-query-execution.html
+    title: "get-query-execution (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["query-execution-id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
-같은 보험회사는 여러 해 동안 쌓인 청구 데이터를 Amazon S3에 CSV와 Parquet 파일로 보관하고 있습니다. 개발팀 밖에서는 아무도 이 데이터를 쿼리할 수 없어서, 관리자들은 보고서 하나를 받으려고 일주일을 기다립니다. 텔레매틱스 팀은 보험에 가입한 자동차 40,000대의 장치에서 운전 데이터도 수집합니다. 차량마다 몇 초에 한 번씩 측정값이 들어오며, 팀은 위험 운전을 1분 안에 찾아내기를 원합니다. 재무팀은 지역별 청구 비용을 보여 주는 월간 대시보드를 원합니다. 분석 책임자는 이런 티켓을 받습니다. "S3 데이터를 SQL로 쿼리할 수 있게 만들고, 자동차 데이터는 실시간으로 처리하며, 데이터 센터를 사지 않고 재무팀에 대시보드를 제공하십시오."
+:::brief 연구 데이터 분석 경로
+연구실은 S3에 쌓인 Parquet 자료를 가끔 SQL로 분석하고, 재무팀은 수십 TB warehouse에 매일 여러 동시 dashboard query를 실행합니다. 데이터팀은 streaming, catalog/ETL, serverless SQL, warehouse와 visualization을 맞는 순서로 연결하고 쿼리 비용 근거를 남겨야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -64,6 +96,147 @@ Glue는 데이터 레이크를 쓸 수 있게 만드는 첫 단계인 경우가 
 | 사용자 지정 Spark 또는 Hadoop 처리 | EMR | 관리형 오픈 소스 프레임워크 |
 | 검색과 로그 분석 | OpenSearch Service | 전문 검색과 로그 대시보드 |
 | 몇 초 안에 데이터에 반응 | Kinesis Data Streams | 실시간 스트리밍 |
+
+## raw event에서 dashboard까지 analytics 흐름
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-7b-analytics-flow",
+  "mode": "flow",
+  "platform": "AWS Serverless Analytics & Streaming Pipeline",
+  "title": "실시간 차량 telemetry와 S3 data lake에서 SQL query와 AWS Quick Sight dashboard까지",
+  "caption": "Kinesis와 Data Firehose가 실시간 stream을 S3에 넣습니다. AWS Glue가 CSV를 catalog/Parquet으로 변환하고 Athena가 S3에서 serverless SQL을 실행하며 Quick Sight가 dashboard를 표시합니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "kin",
+      "role": "실시간 stream",
+      "label": "Kinesis & Data Firehose"
+    },
+    {
+      "id": "s3",
+      "role": "Data Lake",
+      "label": "Amazon S3"
+    },
+    {
+      "id": "glue",
+      "role": "catalog와 ETL",
+      "label": "AWS Glue"
+    },
+    {
+      "id": "ath",
+      "role": "serverless SQL",
+      "label": "Amazon Athena"
+    },
+    {
+      "id": "qs",
+      "role": "BI dashboard",
+      "label": "AWS Quick Sight"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kin",
+      "to": "s3",
+      "label": "deliver stream"
+    },
+    {
+      "from": "s3",
+      "to": "glue",
+      "label": "crawl & convert Parquet"
+    },
+    {
+      "from": "glue",
+      "to": "ath",
+      "label": "Data Catalog tables"
+    },
+    {
+      "from": "ath",
+      "to": "qs",
+      "label": "visual reports"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 실시간 stream 수집과 반응 (Kinesis + Data Firehose)",
+      "note": "Amazon Kinesis Data Streams가 차량 40,000대의 실시간 측정치를 수집하고 Lambda가 급제동을 수 초 안에 표시합니다. Amazon Data Firehose는 raw stream을 Amazon S3로 계속 전달합니다.",
+      "activeNodes": [
+        "kin",
+        "s3"
+      ],
+      "activeEdge": "kin->s3",
+      "states": {
+        "kin": "Sub-minute alerts",
+        "s3": "Raw lake stored"
+      },
+      "badge": "데이터 도착 즉시 처리해야 하면 Kinesis 사용"
+    },
+    {
+      "label": "2. schema 탐색 및 Parquet 변환 (AWS Glue)",
+      "note": "serverless AWS Glue Crawler가 schema를 추정해 Glue Data Catalog에 넣고 야간 Glue ETL job이 큰 CSV를 압축/partition된 Parquet으로 변환합니다.",
+      "activeNodes": [
+        "s3",
+        "glue"
+      ],
+      "activeEdge": "s3->glue",
+      "states": {
+        "glue": "CSV -> Partitioned Parquet"
+      },
+      "badge": "Parquet과 partitioning으로 이후 SQL scan 비용을 크게 줄임"
+    },
+    {
+      "label": "3. Amazon S3에 SQL query 실행 (Amazon Athena)",
+      "note": "Amazon Athena는 Glue Data Catalog를 사용해 S3에서 standard SQL을 실행합니다. server 관리나 data load 없이 scan한 TB에 따라 과금됩니다.",
+      "activeNodes": [
+        "glue",
+        "ath"
+      ],
+      "activeEdge": "glue->ath",
+      "states": {
+        "ath": "Pay-per-query SQL"
+      },
+      "badge": "동시 BI warehouse workload가 크면 Amazon Redshift 고려"
+    },
+    {
+      "label": "4. browser BI dashboard 공유 (AWS Quick Sight)",
+      "note": "AWS Quick Sight는 Athena, Redshift, S3에 연결하여 재무 담당자가 SQL 작성이나 raw bucket 접근 없이 지역별 비용을 확인하도록 합니다.",
+      "activeNodes": [
+        "ath",
+        "qs"
+      ],
+      "activeEdge": "ath->qs",
+      "states": {
+        "qs": "Finance dashboard live"
+      },
+      "badge": "Visualize answers without moving raw data into spreadsheets"
+    }
+  ]
+}
+```
+
+## Athena 실행 정보를 query 실행 없이 확인
+
+기존 QueryExecutionId를 읽는 command는 새 query를 실행하지 않습니다. 따라서 query scan을 발생시키지 않고 이전 실행 상태와 처리량만 확인합니다.
+
+```bash
+# Read metadata for an existing, completed training query. This does not execute SQL.
+aws athena get-query-execution \
+  --region us-east-1 \
+  --query-execution-id 11111111-2222-3333-4444-555555555555 \
+  --query 'QueryExecution.{State:Status.State,ScannedBytes:Statistics.DataScannedInBytes,OutputLocation:ResultConfiguration.OutputLocation,WorkGroup:WorkGroup}' \
+  --output json
+```
+
+```sql
+-- Serverless Amazon Athena query reading only the 2026 Parquet partition in S3
+SELECT region, count(*) AS claims, sum(amount) AS total_cost
+FROM claims
+WHERE year = 2026
+GROUP BY region
+ORDER BY total_cost DESC;
+```
+
+Athena metadata 조회와 새 query 실행을 구분합니다. 실제 scan 비용은 query를 실행할 때 발생할 수 있으므로 workgroup와 output location을 확인합니다.
 
 ## 실무 작동 방식
 
@@ -128,3 +301,25 @@ Amazon Quick에서 재무 분석가는 Athena를 데이터 소스로 연결하�
 - Glue는 데이터를 크롤링하고, 카탈로그화하고, 변환하며, Athena는 적재 없이 S3에 SQL을 실행합니다.
 - Redshift는 무거운 분석 보고를 위한 데이터 웨어하우스이고, EMR은 Spark와 Hadoop을 실행합니다.
 - Amazon Quick은 쿼리 결과를 공유 가능한 대시보드로 바꿉니다.
+
+:::predict 확인 전 예측: 한 팀은 S3 Parquet에 주간 ad-hoc SQL 10건을 server 없이 실행하고, 다른 팀은 구조화된 50 TB warehouse에서 무겁고 동시성이 높은 BI 보고서를 매일 돌립니다. 두 팀에 맞는 AWS service는 무엇인가요?
+S3에 저장된 자료를 사용량에 따라 과금하며 serverless SQL로 조회하려면 Amazon Athena, 대규모 동시 BI warehouse에는 Amazon Redshift가 적합합니다.
+:::
+:::warning Analytics 시험 함정
+- Athena는 저장된 S3 object를 query합니다. 실시간 telemetry alert에는 Kinesis Data Streams가 더 적합합니다.
+- AWS Quick은 넓은 platform 이름이며 AWS Quick Sight는 Athena, Redshift, S3 위에서 동작하는 BI visualization/dashboard service입니다.
+- Glue ETL과 Parquet 변환을 생략하고 원시 CSV 전체를 반복 scan하면 지연과 TB당 query 비용이 늘 수 있습니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.7 Analytics) 확인 항목
+Kinesis/Firehose는 stream, Glue는 ETL과 Data Catalog, Athena는 S3 serverless SQL, Redshift는 columnar data warehouse, EMR은 big-data framework, OpenSearch는 search/log analytics, Quick Sight는 BI dashboard에 사용됩니다.
+:::
+:::predict Athena 조회 정보 확인
+월간 dashboard가 느립니다. 이전 Athena query가 완료됐는지와 scan한 데이터 크기를 확인하려면 어떤 read-only command를 사용하며, 실제 query scan 비용을 발생시키는 동작은 무엇인가요?
+기존 execution ID로 `aws athena get-query-execution`을 호출하면 저장된 상태와 scan 통계를 조회합니다. SQL을 실행하지 않습니다. 새 query를 제출하거나 다시 실행해야 데이터를 처리하며 query 비용이 발생할 수 있습니다.
+:::
+:::warning Metadata 조회를 query 시험으로 오해하지 않기
+`get-query-execution` 성공은 해당 execution record를 읽을 수 있음을 보여 줍니다. SQL을 다시 실행하거나 table의 현재 내용을 검증하지 않으며, 새 보고서의 scan byte 수도 보장하지 않습니다. Workgroup과 execution ID를 기록하고 별도 test query 전 저장 상태를 확인합니다.
+:::
+:::exam-lens clf-3.7 analytics service 인식
+Kinesis Data Streams는 stream 수집·처리, Data Firehose는 record 전달, Glue는 catalog와 변환, Athena는 주로 S3 serverless SQL, Redshift는 data warehouse, EMR은 big-data framework, OpenSearch는 search와 운영 analytics에 사용됩니다. AWS Quick은 platform이고 Quick Sight는 BI/dashboard 기능입니다. Athena GetQueryExecution은 저장된 실행을 조회하며 SQL을 실행하지 않습니다.
+:::

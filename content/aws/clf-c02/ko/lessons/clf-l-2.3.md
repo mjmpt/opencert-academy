@@ -1,14 +1,74 @@
 ---
 id: clf-l-2.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.3]
 lang: ko
-title: "접근 관리: IAM 사용자, 역할, 정책, 루트 사용자, IAM Identity Center"
-summary: "AWS 계정에서 누가 무엇을 할 수 있는지, 루트 사용자를 왜 잠가 두어야 하는지, 정책, 역할, 최소 권한이 어떻게 작동하는지, IAM Identity Center와 Secrets Manager가 어디에 맞는지 설명합니다."
+title: "AWS IAM access 관리와 최소 권한"
+summary: "root user, IAM policy, role, IAM Identity Center, Secrets Manager와 credential report를 설명합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["temporary credentials", "least-privilege", "MFA"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html
+    title: "AWS account root user (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["root user"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+    title: "What is IAM Identity Center? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["IAM Identity Center"]
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["rotate"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "identity-based policies"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:putobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html
+    title: "Generate credential reports for your AWS account"
+    checked: 2026-12-23
+    expect: ["credential report", "generated within the past four hours"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/iam/get-credential-report.html
+    title: "AWS CLI command reference: get-credential-report"
+    checked: 2026-12-23
+    expect: ["base64-encoded", "generatedtime"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+    title: "Revoke user access in IAM Identity Center"
+    checked: 2026-12-23
+    expect: ["permission set assignments", "revoke user access"]
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+    title: "Rotate AWS Secrets Manager secrets"
+    checked: 2026-12-23
+    expect: ["automatic rotation", "rotation by lambda function"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html
+    title: "Identity-based policies and resource-based policies"
+    checked: 2026-12-24
+    expect: ["Identity-based policies are attached", "Resource-based policies are attached", "both accounts"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html
+    title: "Policy evaluation for requests within a single account"
+    checked: 2026-12-24
+    expect: ["explicit deny in any", "same account"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
+:::brief 감사 전 접근 권한 정비
 한 마케팅 대행사는 2년 전 창업자의 이메일 주소로 AWS 계정을 열었습니다. 지금도 모든 직원이 공유 비밀번호로 그 루트 사용자로 로그인합니다. 매일 밤 도는 보고서 스크립트의 액세스 키는 공유 문서에 붙여져 있고, 봄에 퇴사한 계약직 직원이 아직 비밀번호를 알고 있습니다. 고객사는 다음 달에 보안 검토를 예약해 두었습니다. 새 IT 관리자는 티켓을 받습니다. "검토 전에 접근을 정리하세요. 아무도 루트를 쓰지 않고, 모두 개인 로그인을 쓰며, 스크립트는 저장된 키를 더 이상 쓰지 않아야 합니다."
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -64,60 +124,168 @@ summary: "AWS 계정에서 누가 무엇을 할 수 있는지, 루트 사용자�
 | 버킷 하나를 읽는 파트너 계정 | 계정 간 IAM 역할 또는 버킷 정책 |
 | 역할을 쓸 수 없는 서드파티 도구 | 좁은 정책과 교체되는 키를 가진 IAM 사용자, 최후의 수단으로만 |
 
-## 실무 작동 방식
+## IAM 최소 권한 평가 실습
 
-IT 관리자는 이 수정을 네 단계로 나눈 하나의 변경 작업으로 계획합니다.
+`reporting_lambda_role`의 rule을 조정합니다. 입력 object read와 output object write만 허용하고 delete와 bucket list는 거부합니다. 이 실습은 한 role의 rule만 평가하며 condition, permissions boundary, organization policy, bucket policy는 평가하지 않습니다.
 
-```text
-변경: AWS 접근 정리 (에이전시 계정 111122223333)
-
-1단계  루트 사용자
-        비밀번호 변경, MFA 기기 등록, 루트 액세스 키 모두 삭제
-        복구 정보는 공유 문서가 아니라 회사 금고에 보관
-2단계  직원 로그인
-        IAM Identity Center 활성화, 회사 ID 공급자 연결
-        권한 세트: AdminAccess (2명), PowerUser (개발자), ReadOnly (계정 관리자)
-3단계  보고 스크립트
-        스크립트를 IAM 역할이 연결된 Lambda 함수로 옮김
-        역할 정책: S3 버킷 하나 읽기, 보고서 버킷 하나 쓰기
-        이전 액세스 키 삭제
-4단계  검토
-        IAM 자격 증명 보고서 확인, 사용하지 않는 사용자와 키 제거
-```
-
-### 스크립트를 위한 최소 권한 정책
-
-```text
+```oca-lab
 {
-  "Version": "2012-10-17",
-  "Statement": [
+  "id": "clf-l-2-3-iam-policy",
+  "type": "policy",
+  "title": "AWS IAM 최소 권한과 명시적 Deny 평가",
+  "prompt": "Lambda role이 campaigns/q4.csv를 읽고 reports/q4.csv에 쓰되 입력을 삭제하거나 source bucket을 나열하지 않도록 최소 rule을 활성화하세요.",
+  "trademark": "Simulated AWS IAM policy exercise. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "rules": [
     {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject"],
-      "Resource": "arn:aws:s3:::agency-campaign-data/*"
+      "id": "iam-lambda-read-campaign",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": true
     },
     {
-      "Effect": "Allow",
-      "Action": ["s3:PutObject"],
-      "Resource": "arn:aws:s3:::agency-reports/*"
+      "id": "iam-lambda-write-reports",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::agency-reports/reports/q4.csv",
+      "enabled": false
+    },
+    {
+      "id": "iam-lambda-broad-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": true
+    },
+    {
+      "id": "iam-explicit-deny-delete-campaign",
+      "effect": "DENY",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "Lambda role이 agency-campaign-data에서 object 읽기",
+      "subject": "reporting_lambda_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "expect": "ALLOW",
+      "explain": "명시적 Allow가 source campaign object 읽기를 허용합니다."
+    },
+    {
+      "label": "Lambda role이 agency-reports에 report 쓰기",
+      "subject": "reporting_lambda_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::agency-reports/reports/q4.csv",
+      "expect": "ALLOW",
+      "explain": "role이 완성된 report를 쓰도록 iam-lambda-write-reports를 활성화하세요."
+    },
+    {
+      "label": "Lambda role이 agency-campaign-data에서 s3:DeleteObject 시도",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "expect": "DENY",
+      "explain": "iam-explicit-deny-delete-campaign을 활성화하거나 기존 Allow를 비활성화하세요. 명시적 Deny는 모든 Allow보다 우선합니다."
+    },
+    {
+      "label": "Lambda role이 source bucket 목록 조회 시도",
+      "subject": "reporting_lambda_role",
+      "action": "s3:ListBucket",
+      "resource": "arn:aws:s3:::agency-campaign-data",
+      "expect": "DENY",
+      "explain": "작업은 알고 있는 key를 읽습니다. bucket 수준 ListBucket을 허용하는 rule은 없습니다."
     }
   ]
 }
 ```
 
-이 역할은 한 버킷에서 읽고 다른 버킷에 쓸 수 있습니다. 그 밖에는 아무것도 허용되지 않습니다. 허용되지 않은 모든 것은 기본적으로 거부되기 때문입니다.
+## 범위를 제한한 S3 identity policy 작성
 
-### 결과 확인하기
+[Amazon S3 identity policy 공식 예시](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html)에서 각 action에 필요한 resource ARN 유형을 확인합니다. 함수는 job configuration에서 두 object key를 받으므로 bucket을 둘러볼 필요가 없습니다. named input object에는 `s3:GetObject`, named report object에는 `s3:PutObject`만 허용합니다. `s3:ListBucket`, delete, wildcard 권한은 포함하지 않습니다. 예시는 같은 account와 일반 object를 가정하며 별도 KMS permission은 필요하지 않습니다.
 
-IAM 콘솔 대시보드는 루트 MFA 같은 보안 권장 사항을 보여 줍니다. CLI에서는 다음과 같이 확인합니다.
-
-```text
-aws iam get-account-summary
-aws iam generate-credential-report
-aws iam get-credential-report
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::agency-reports/reports/q4.csv"
+    }
+  ]
+}
 ```
 
-요약에는 사용자, 역할, MFA 기기 수가 나옵니다. 자격 증명 보고서는 사용자별 비밀번호와 키의 사용 기간, 마지막 사용 시점을 나열하며, 이는 고객사에 제출하는 증거 묶음에 들어갑니다.
+이 permissions policy를 execution role에 연결합니다. 별도의 trust policy는 Lambda service가 role을 assume하도록 합니다. Trust는 누가 role credentials를 얻는지, permission policy는 assume 뒤 무엇을 할 수 있는지 정의합니다. 필요 없어진 legacy delete grant를 제거하고, 전환 중에는 input key에 제한된 explicit Deny로 matching Allow를 막을 수 있습니다. bucket list와 unrelated object read도 시험해 범위가 좁은지 확인합니다.
+
+## IAM Credential Report로 계정 자격 증명 감사
+
+[Credential Report 절차](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html)에 따라 승인된 operator는 현재 report를 가져와 IAM user의 password와 access key 상태를 점검합니다. 결과는 Base64로 인코딩된 CSV이며 보호된 audit 위치에 저장합니다. AWS가 최근 4시간 안에 만든 report를 재사용할 수 있으므로 evidence로 쓰기 전 생성 시각을 확인하세요. 이 명령은 report를 조회하고 계정 설정을 변경하지 않습니다.
+
+```bash
+aws iam get-credential-report --query Content --output text | base64 --decode > credential-report.csv
+```
+
+## Identity policy, resource policy와 role trust 구분
+
+Identity-based policy는 IAM user, group 또는 role에 연결됩니다. Resource-based policy는 S3 bucket 같은 resource에 연결되어 접근 주체와 동작을 지정합니다. Role trust policy는 어떤 principal이 `sts:AssumeRole`을 호출할 수 있는지 정하며 role permissions policy를 대신하지 않습니다.
+
+다음 가상 same-account bucket policy는 지정된 input object 읽기를 허용하고 TLS 없는 S3 요청을 거부합니다. 다른 policy의 Allow를 없애지는 않지만 일치하는 explicit Deny가 우선합니다.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyRequestsWithoutTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::agency-campaign-data",
+        "arn:aws:s3:::agency-campaign-data/*"
+      ],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    },
+    {
+      "Sid": "AllowReportRoleReadInput",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/reporting_lambda_role" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv"
+    }
+  ]
+}
+```
+
+대표 trust policy는 Lambda service principal만 명시하며 access key나 password를 포함하지 않습니다.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+Role, 연결된 managed/inline policy와 bucket policy를 각각 읽기 전용으로 검토합니다. `s3:ListBucket`은 bucket ARN에 적용되고 GetObject, PutObject, DeleteObject는 object ARN에 적용됩니다. IAM Identity Center permission set은 사람의 account access용이며 workload execution role과 다릅니다. 퇴사한 contractor는 assignment를 제거하고 AWS의 [active session revocation 절차](https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html)를 적용합니다. Upstream identity를 disable하는 것만으로 이미 발급된 role session 종료가 증명되지는 않습니다.
 
 ## 흔한 실수
 
@@ -142,3 +310,19 @@ aws iam get-credential-report
 - 요청은 기본적으로 거부되고, Allow는 허용하며, 명시적인 Deny는 항상 이깁니다.
 - IAM Identity Center는 권한 세트를 통해 직원에게 여러 계정에 대한 하나의 로그인을 제공합니다.
 - Secrets Manager는 비밀을 저장하고 교체하므로, 비밀이 코드나 문서에 남지 않습니다.
+
+## identity policy, resource policy, trust 관계 구분하기
+
+identity policy는 user/group/role에 연결되고 resource policy는 S3 bucket 같은 resource에 연결됩니다. IAM role trust policy는 누가 `sts:AssumeRole`을 호출할 수 있는지 정하며, role permissions policy는 role을 맡은 뒤 무엇을 할 수 있는지 정합니다. 둘 다 허용되어야 workload가 임시 자격 증명을 얻고 작업을 수행합니다.
+
+동일 계정에서도 적용되는 explicit deny는 allow를 재정의합니다. cross-account 접근은 principal 계정의 identity 권한과 resource 계정의 bucket policy 양쪽을 확인합니다. `s3:ListBucket`은 bucket ARN에, `s3:GetObject`/`PutObject`/`DeleteObject`는 object ARN에 적용됩니다. IAM credential report는 IAM user password/key 상태를 보여 주지만 IAM Identity Center assignment, role trust, bucket policy를 대체하지 않습니다.
+:::predict 확인 전 예측: 두 IAM group이 같은 user에 `Allow s3:*`와 `Deny s3:DeleteObject`를 각각 부여하면 삭제가 허용되나요?
+아니요. **명시적 Deny는 어떤 적용 Allow보다 우선**합니다.
+:::
+:::warning IAM 주의사항
+- EC2/Lambda code에 장기 access key를 넣지 말고 role 기반 임시 credential을 사용합니다.
+- Secrets Manager는 secret 저장/rotation, KMS는 encryption key 관리입니다.
+:::
+:::exam-lens CLF-C02 objective clf-2.3
+root 보호, workforce SSO, workload role, least privilege와 explicit deny 규칙을 구분합니다.
+:::

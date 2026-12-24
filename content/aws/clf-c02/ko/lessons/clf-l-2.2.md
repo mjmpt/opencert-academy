@@ -117,42 +117,30 @@ AWS Config는 지원되는 리소스의 구성을 기록하고 변경 이력을 
 
 규모가 큰 회사는 **AWS Organizations**와 서비스 제어 정책을 함께 써서 모든 멤버 계정에서 특정 작업을 막습니다. 또한 **AWS Control Tower**로 가드레일이 있는 다중 계정 환경을 설정합니다. 이 내용은 접근 관리와 결제를 다루는 수업에서 다시 나옵니다.
 
-## 실무 작동 방식
+## 감사 증거와 구성 평가 구분하기
 
-클라우드 팀은 평가자의 항목에 하나씩 답하고, 다음 해를 위해 과정을 자동화합니다.
+감사자는 `sg-0123456789abcdef0` Security Group에 대해 두 가지를 묻습니다. 누가 API를 호출해 변경했으며, 호출 전후 리소스 상태는 어떠했나요? CloudTrail은 event time, actor, source address, API operation과 request detail을 포함할 수 있는 활동 기록입니다. AWS Config는 기록된 resource configuration과 rule 평가를 제공합니다. Config 결과만으로 변경자를 확인할 수는 없습니다. 같은 Region에서 시간과 resource ID를 맞춰 두 증거를 비교하세요.
 
-```text
-항목 1: AWS PCI DSS 증거
-  콘솔: AWS Artifact > Reports > "PCI" 검색
-  현재 인증서를 내려받아 감사 폴더에 보관
+CloudTrail Event History는 한 Region의 management event를 최대 90일 보여 주며, S3 object read 같은 data event를 포함하지 않습니다. 6개월 전 변경을 확인하려면 해당 기간과 event type에 맞는 trail 또는 event data store가 미리 설정되어 있어야 합니다. 기록 설정 전 사건은 소급 수집되지 않습니다. AWS Config도 관련 resource type과 Region의 recorder가 사건 당시 활성화되어야 합니다. 설정되지 않았다면 이력 부재를 준수 증거로 해석하지 마세요.
 
-항목 2: 저장된 카드 데이터 암호화
-  S3 버킷 card-vault: 기본 암호화 SSE-KMS, 고객 관리형 키
-  RDS 데이터베이스 payments: 같은 키 계열로 스토리지 암호화
-  키 정책: payments-app 역할만 복호화 가능
-  증거: 키 정책 JSON, Config 규칙 결과, CloudTrail Decrypt 이벤트
+아래 명령은 eu-west-1의 가상 Security Group에 대한 management activity와 Config history만 읽습니다. 리소스를 변경하지 않습니다. 날짜와 ID는 교육용 예시이므로 승인된 account에서 허가된 범위로 바꿔 실행합니다. 빈 CloudTrail 결과라면 Region, event name, 기간과 90일 제한을 확인하세요. Config history가 없다고 나오면 recorder가 `AWS::EC2::SecurityGroup`을 기록했는지 account owner에게 확인합니다. AccessDenied가 나오면 오류를 보존하고 읽기 전용 audit role을 요청합니다.
 
-항목 3: 14일의 보안 그룹 변경
-  CloudTrail: 이벤트 AuthorizeSecurityGroupIngress, 사용자, 원본 IP, 시간
-  Config: sg-0a1b2c3d의 구성 타임라인, 변경 전후
+```bash
+aws cloudtrail lookup-events \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress \
+  --start-time 2026-11-14T00:00:00Z --end-time 2026-11-14T23:59:59Z \
+  --region eu-west-1 --max-items 20 \
+  --query 'Events[].{Time:EventTime,User:Username,Event:EventName,Resources:Resources}' \
+  --output table
+
+aws configservice get-resource-config-history \
+  --resource-type AWS::EC2::SecurityGroup --resource-id sg-0123456789abcdef0 \
+  --region eu-west-1 --max-items 20 \
+  --query 'configurationItems[].{CapturedAt:configurationItemCaptureTime,Status:configurationItemStatus}' \
+  --output table
 ```
 
-### CloudTrail에서 변경 찾기
-
-CLI에서 엔지니어는 이벤트를 이름으로 조회합니다.
-
-```text
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress --max-results 20
-```
-
-결과에는 사용자, 시간, 원본 IP, 요청 파라미터가 나타나며, 요청 파라미터에는 추가된 포트와 CIDR 범위가 들어 있습니다.
-
-### 다음 해를 쉽게 만들기
-
-1. **조직 trail**을 만들어, 모든 계정의 CloudTrail 로그가 보존 기간이 긴 하나의 보호된 S3 버킷으로 전송되도록 합니다.
-2. 사용 중인 모든 계정과 리전에서 **AWS Config**를 켜고, 결제 환경용 적합성 팩을 적용합니다.
-3. PCI DSS 프레임워크로 **AWS Audit Manager** 평가를 설정하여 증거가 지속적으로 수집되도록 합니다.
-4. 감사 실행 절차서에 Artifact 다운로드 단계를 유지합니다. 인증서는 매년 갱신되기 때문입니다.
+AWS Artifact는 AWS의 control report와 agreement를 제공합니다. 고객 application의 준수 상태를 증명하지는 않습니다. KMS key를 생성해도 모든 S3 bucket, EBS volume, RDS database에 자동 적용되지는 않으므로 실제 암호화 설정과 key policy, service permission을 따로 확인합니다. 6개월 audit packet에는 원래 요청, account와 Region, CloudTrail event 또는 archive 결과, Config timeline과 rule 결과, EBS 암호화 증거를 보관합니다.
 
 ## 흔한 실수
 
@@ -183,3 +171,15 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 CloudTrail은 API activity를 기록하고 Config는 resource configuration과 rule 평가를 추적합니다. Artifact는 compliance report와 agreement를 제공하지만 개별 workload의 구성을 증명하지 않습니다. encryption in transit와 at rest는 서로 다른 control입니다. AWS KMS key type과 key policy도 별도 검토합니다.
 
 작업 요청에 필요한 evidence만 읽습니다. EC2 security group 변경 history는 Config resource timeline으로, 해당 API actor/time은 CloudTrail event history 또는 trail로 확인합니다. EBS 암호화 규칙 준수는 Config rule evaluation으로 확인합니다. 기록이 없으면 Config recording/trail 범위를 확인하고, 미수집 기간을 과거 evidence라고 주장하지 않습니다.
+
+:::predict 확인 전 예측: 감사자가 최근 6개월간 EC2 security group의 기록된 변경 이력과 EBS 암호화 규칙 평가를 요구합니다. 두 질문에 답하는 AWS service는 무엇인가요?
+AWS Config입니다. Recorder가 해당 resource type, Region, 기간을 기록했어야 합니다. Config history는 저장된 상태를 보여 주고 rule은 EBS 암호화 준수 여부를 평가합니다. API 호출자를 찾아야 한다면 CloudTrail을 확인합니다.
+:::
+:::warning Compliance 및 audit 시험 함정
+- AWS Artifact는 AWS 관리 인프라 증거를 제공하며 고객 애플리케이션의 준수 상태를 증명하지 않습니다. 서비스 범위 목록도 확인하세요.
+- CloudTrail은 누가 어떤 API를 호출했는지, Config는 resource 상태와 rule 평가, CloudWatch는 운영 metric과 log 및 alarm을 보여 줍니다.
+- CloudTrail Event History는 한 Region의 management event를 최대 90일 보관합니다. 장기 audit에는 사전에 trail이나 event data store를 구성해야 합니다.
+:::
+:::exam-lens CLF-C02 Domain 2 (clf-2.2) 확인 항목
+Artifact는 AWS compliance report와 agreement, Audit Manager는 framework별 audit evidence 수집에 사용합니다. CloudTrail은 API 활동, AWS Config는 configuration history와 compliance rule, CloudWatch는 운영 metric/log/alarm을 담당합니다. KMS는 encryption key를 관리하고 TLS는 전송 중 데이터를 보호합니다.
+:::

@@ -1,14 +1,184 @@
 ---
 id: clf-l-2.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
 lang: ko
-title: "보안 서비스: Shield, WAF, GuardDuty, Inspector, Security Hub와 도움을 얻는 곳"
-summary: "어떤 AWS 서비스가 공격을 차단하고, 어떤 서비스가 위협을 탐지하며, 어떤 서비스가 취약점이나 민감한 데이터를 찾는지, 네트워크 통제가 어디에 맞는지, 보안 조언과 제품을 어디서 얻는지 설명합니다."
+title: "AWS security service와 방어적 incident triage"
+summary: "Shield/WAF/GuardDuty/Inspector/Macie/Security Hub의 역할과 evidence source를 구분합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html
+    title: "AWS Shield (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DDoS"]
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+    title: "AWS WAF (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["web application firewall"]
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["threat detection"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["vulnerability", "Amazon EC2 instances", "container images in Amazon ECR", "Lambda functions"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "What is AWS Security Hub? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["security posture"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-11-24
+    expect: ["close security gaps"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html
+    title: "What are Security Hub and Security Hub CSPM?"
+    checked: 2026-12-24
+    expect: ["Security Hub CSPM", "Security Hub", "GuardDuty", "Inspector"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-24
+    expect: ["sensitive data", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 나쁜 한 주의 incident response 계획
+티켓 판매 기업은 DDoS traffic, 유출된 credential, EC2의 오래된 library CVE를 차례로 발견했습니다. 각 문제의 최초 evidence를 제공하는 방어 서비스와 중앙 집계 역할을 구분합니다.
+:::
 
 한 온라인 티켓 판매 회사에 힘든 한 주가 찾아옵니다. 화요일에는 큰 공연 판매 중에 트래픽 폭주가 사이트를 덮칩니다. 수요일에는 로그에 공격으로 알려진 IP 대역에서 오는 API 호출이 나타나는데, 사무실에서만 써야 하는 액세스 키를 사용하고 있습니다. 목요일 스캔에서는 EC2 인스턴스 두 대에 알려진 취약점이 있는 오래된 라이브러리가 보고됩니다. 금요일에 CISO는 운영 책임자에게 계획을 요청합니다. 각 문제를 어떤 AWS 서비스가 맡는지, 팀이 모든 발견 사항을 한곳에서 어떻게 볼 수 있는지, 다음번에는 어디서 도움을 얻을 수 있는지를 담아 달라는 것입니다.
+
+## 경계 보호부터 통합 가시성까지 AWS 보안 서비스 연결
+
+```oca-walkthrough
+{
+  "id": "clf-l-2-4-security-pipeline",
+  "mode": "flow",
+  "platform": "AWS Layered Security Architecture",
+  "title": "DDoS, 웹 공격, 활성 위협, CVE에 맞는 AWS 보안 서비스 찾기",
+  "caption": "Shield는 DDoS 트래픽을 흡수하고, WAF는 악성 HTTP 요청을 걸러내며, GuardDuty는 로그에서 활성 위협을 탐지합니다. Inspector는 소프트웨어 취약점을 검사하고 Security Hub는 발견 항목을 모읍니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "sh",
+      "role": "DDoS 방어",
+      "label": "AWS Shield"
+    },
+    {
+      "id": "waf",
+      "role": "L7 HTTP 필터",
+      "label": "AWS WAF"
+    },
+    {
+      "id": "gd",
+      "role": "위협 탐지",
+      "label": "Amazon GuardDuty"
+    },
+    {
+      "id": "insp",
+      "role": "CVE 검사",
+      "label": "Amazon Inspector"
+    },
+    {
+      "id": "hub",
+      "role": "통합 현황",
+      "label": "AWS Security Hub"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sh",
+      "to": "waf",
+      "label": "정상 L3/L4 트래픽"
+    },
+    {
+      "from": "waf",
+      "to": "gd",
+      "label": "실행 로그"
+    },
+    {
+      "from": "gd",
+      "to": "hub",
+      "label": "위협 발견 항목"
+    },
+    {
+      "from": "insp",
+      "to": "hub",
+      "label": "CVE 발견 항목"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 경계에서 대량 DDoS 트래픽 흡수 (AWS Shield)",
+      "note": "Shield Standard는 모든 AWS 계정에서 자동으로 제공되는 무료 L3/L4 보호 기능입니다. CloudFront와 Route 53을 보호합니다. 유료 Shield Advanced는 강화된 완화 기능, Shield Response Team (SRT) 접근, DDoS 확장 비용 보호를 추가합니다.",
+      "activeNodes": [
+        "sh"
+      ],
+      "states": {
+        "sh": "DDoS 완화"
+      },
+      "badge": "Shield는 대량 트래픽을 막고 WAF는 HTTP 내용을 검사합니다."
+    },
+    {
+      "label": "2. 악성 HTTP 요청과 봇 필터링 (AWS WAF)",
+      "note": "CloudFront, Application Load Balancer 또는 API Gateway에 연결하여 SQL injection, XSS, 악성 봇, 지리적 차단 및 과도한 수집 트래픽을 차단합니다.",
+      "activeNodes": [
+        "sh",
+        "waf"
+      ],
+      "activeEdge": "sh->waf",
+      "states": {
+        "waf": "SQLi / 속도 규칙"
+      },
+      "badge": "AWS Firewall Manager로 Organizations 전체에 WAF/Shield 규칙을 적용할 수 있습니다."
+    },
+    {
+      "label": "3. 로그에서 활성 침해 탐지 (Amazon GuardDuty)",
+      "note": "GuardDuty는 CloudTrail, VPC Flow Logs, DNS 로그와 위협 정보를 분석하여 침해된 키, 암호화폐 채굴, 악성 IP 신호를 에이전트 없이 탐지합니다.",
+      "activeNodes": [
+        "gd"
+      ],
+      "states": {
+        "gd": "탈취 키 탐지"
+      },
+      "badge": "Regional service입니다. 사용하는 각 Region에서 GuardDuty를 활성화하세요."
+    },
+    {
+      "label": "4. EC2, ECR 이미지, Lambda의 CVE 검사 (Amazon Inspector)",
+      "note": "Inspector는 EC2 인스턴스, ECR 컨테이너 이미지, Lambda 함수에서 알려진 소프트웨어 취약점과 의도하지 않은 네트워크 노출을 계속 검사하고 새 CVE가 공개되면 다시 검사합니다.",
+      "activeNodes": [
+        "insp"
+      ],
+      "states": {
+        "insp": "오래된 라이브러리 CVE"
+      },
+      "badge": "S3의 민감한 PII 검색에는 Amazon Macie를 함께 사용하세요."
+    },
+    {
+      "label": "5. 발견 항목과 보안 상태를 모아서 보기 (AWS Security Hub)",
+      "note": "Security Hub는 GuardDuty, Inspector, Macie와 파트너 도구의 발견 항목을 교차 계정 대시보드에 모아 보안 표준과 비교합니다. Amazon Detective는 원인 조사를 돕습니다.",
+      "activeNodes": [
+        "gd",
+        "insp",
+        "hub"
+      ],
+      "activeEdge": "insp->hub",
+      "states": {
+        "hub": "통합 보안 현황"
+      },
+      "badge": "흩어진 경고를 우선순위가 있는 한 가지 작업 대기열로 모읍니다."
+    }
+  ]
+}
+```
 
 ## 알아야 할 핵심 내용
 
@@ -65,7 +235,6 @@ AWS 보안 서비스는 몇 가지 묶음으로 나뉩니다. 먼저 묶음을 �
 
 운영 책임자는 계획을 문제와 통제를 담은 하나의 표로 작성한 뒤 설정 단계를 적습니다.
 
-```text
 문제                           서비스              조치
 화요일: 트래픽 폭주             Shield Standard     이미 켜져 있음, 자동 작동
                                 Shield Advanced     판매일에 맞춰 평가
@@ -75,13 +244,12 @@ AWS 보안 서비스는 몇 가지 묶음으로 나뉩니다. 먼저 묶음을 �
 목요일: 취약한 라이브러리       Inspector           EC2 및 ECR 스캔 켜기
                                 Systems Manager     다음 변경 기간에 패치
 금요일: 한눈에 보기             Security Hub        켜기, GuardDuty 및 Inspector 추가
-```
 
 ### 탐지 켜기
 
 CLI에서 팀은 주 리전에서 GuardDuty를 켭니다.
 
-```text
+```bash
 aws guardduty create-detector --enable --region eu-west-1
 ```
 
@@ -118,3 +286,20 @@ aws guardduty create-detector --enable --region eu-west-1
 - GuardDuty는 로그에서 위협을 탐지하고, Inspector는 취약점을 찾으며, Macie는 민감한 데이터를 찾습니다.
 - Security Hub는 발견 사항을 모으고, 표준에 비추어 보안 상태를 점검합니다.
 - Trusted Advisor, AWS 문서, Marketplace가 보안 도움과 제품을 얻는 주요 장소입니다.
+
+## evidence가 답해야 할 질문에 따라 incident 분류
+
+Shield Standard는 자동 DDoS 보호, WAF는 HTTP/HTTPS request 조건과 rate rule을 적용합니다. GuardDuty는 CloudTrail/VPC Flow Logs/DNS signal에서 의심 활동 finding을 만들지만 app patch나 사용자 신원 확인을 대신하지 않습니다. Inspector는 지원되는 EC2, ECR image, Lambda의 CVE와 network exposure를 탐지하며 모든 dependency가 검사됐다는 보증은 아닙니다. Macie는 S3의 민감 데이터 발견을 돕습니다. finding ID, account, Region, principal/resource, 시각과 severity를 기록하고 승인된 response 절차를 따릅니다.
+
+AWS Security Hub는 finding 우선순위와 대응을 한 곳에서 지원하며 Security Hub CSPM은 기준에 따른 security posture 평가 역할이 있습니다. 실제 운영 ticket에는 정확한 console service/feature를 씁니다. Security Hub는 GuardDuty/Inspector/Macie의 대체 탐지기가 아닙니다.
+:::predict 확인 전 예측: EC2/ECR의 알려진 CVE와 S3의 민감 PII를 각각 자동 발견하려면 어떤 service 두 개를 사용하나요?
+**Amazon Inspector**와 **Amazon Macie**입니다.
+:::
+:::warning 보안 service 혼동
+- DDoS는 Shield, HTTP content/rate filtering은 WAF입니다.
+- GuardDuty는 active threat detection, Inspector는 software vulnerability scan입니다.
+- Shield Standard는 자동 제공되고 Shield Advanced는 유료 tier입니다.
+:::
+:::exam-lens CLF-C02 objective clf-2.4
+Shield/WAF 보호, GuardDuty threat detection, Inspector CVE, Macie S3 sensitive data, Detective investigation, Security Hub aggregation을 구분합니다.
+:::

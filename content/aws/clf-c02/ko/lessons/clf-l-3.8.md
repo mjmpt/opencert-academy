@@ -1,14 +1,66 @@
 ---
 id: clf-l-3.8
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
 lang: ko
-title: "기타 범위 서비스: 메시징, 업무 애플리케이션, 개발자 도구, 엔드 유저 컴퓨팅, IoT"
-summary: "디커플링을 위한 SQS, SNS, EventBridge, 업무 요구를 위한 Amazon Connect와 Amazon SES, 개발자를 위한 CodeBuild, CodePipeline, X-Ray, WorkSpaces, Amplify, AWS IoT Core를 설명합니다."
+title: "AWS integration: SQS, SNS, EventBridge와 X-Ray"
+summary: "queue, pub/sub, event routing, tracing 및 queue health 읽기를 구분합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon workspaces secure browser", "aws codebuild, aws codepipeline, and aws x-ray", "Amazon Simple Queue Service", "Amazon Simple Notification Service", "Amazon EventBridge"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Maintenance mode", "security issues only", "OpenTelemetry"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["queue"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["publish"]
+  - url: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+    title: "What is Amazon Connect? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["contact center"]
+  - url: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
+    title: "What is Amazon SES? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["email"]
+  - url: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+    title: "What is WorkSpaces? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["virtual"]
+  - url: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+    title: "What is AWS Amplify Hosting? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["builds, hosts, and scales your web app"]
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+    title: "What is AWS IoT? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["devices"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-resources-required-process-messages.html
+    title: "Resources required to process Amazon SQS messages (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ApproximateNumberOfMessagesVisible", "approximate"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["event bus", "events"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
-한 전자상거래 회사의 주문 서비스는 창고 시스템이 느릴 때마다 중단됩니다. 각 주문이 고객에게 확인을 보내기 전에 창고의 응답을 기다리기 때문입니다. 고객 서비스팀은 기존 전화 시스템 대신 클라우드 콜센터를 원합니다. 마케팅팀은 주문 확인 이메일을 대규모로 보내야 합니다. 다른 나라의 계약직 직원에게는 회사 도구가 설치된 Windows 데스크톱이 필요하지만, 노트북을 보낼 수는 없습니다. 개발자들은 자동 빌드와, 결제 과정에서 어느 부분이 느린지 볼 방법을 원합니다. 플랫폼팀은 한 번의 스프린트 계획 회의에서 이 다섯 가지 요청을 모두 받습니다.
+:::brief 주문 이벤트와 개발 도구 선택
+온라인 상점은 주문을 처리하는 worker가 잠시 중단돼도 일을 보존하고, 완료 이벤트를 여러 구독자에게 보내며, AWS service event를 규칙으로 route해야 합니다. 동시에 개발팀은 느린 checkout 단계의 원인을 추적해야 합니다. 주문 본문이나 실제 queue message를 꺼내지 않고도 각 서비스의 역할을 설명할 수 있어야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -60,6 +112,132 @@ SQS는 매우 높은 처리량을 내는 **표준 큐**와, 메시지 순서를 
 ### 개발자 도구가 함께 동작하는 방식
 
 일반적인 릴리스 흐름은 개발자가 코드를 병합할 때 시작됩니다. CodePipeline이 소스 저장소의 변경을 감지하고 파이프라인을 시작합니다. CodeBuild가 코드를 컴파일하고 단위 테스트를 실행합니다. 테스트가 통과하면 CodeDeploy 또는 다른 배포 작업이 새 버전을 롤아웃합니다. 보통은 먼저 테스트 단계에 배포하고, 승인을 받은 뒤 운영 환경에 배포합니다. 그다음 X-Ray가 실제 트래픽에서 새 버전이 어떻게 동작하는지 보여 줍니다. 각 도구는 하나의 일만 맡고, 함께 수동 릴리스 체크리스트를 대신합니다.
+
+## SQS/SNS/EventBridge로 app을 분리하기
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-8-decoupling-flow",
+  "mode": "flow",
+  "platform": "AWS Application Integration (SQS & SNS)",
+  "title": "Amazon SQS로 checkout 주문을 분리하고 Amazon SNS로 배송 알림 fan-out",
+  "caption": "Amazon SQS가 주문 message를 보관해 warehouse가 느려도 checkout이 중단되지 않게 합니다. Amazon SNS는 배송 event를 여러 subscriber에 동시에 전달합니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "ord",
+      "role": "생산자",
+      "label": "Checkout Order API"
+    },
+    {
+      "id": "sqs",
+      "role": "pull queue",
+      "label": "Amazon SQS"
+    },
+    {
+      "id": "wh",
+      "role": "소비자",
+      "label": "Warehouse Worker"
+    },
+    {
+      "id": "sns",
+      "role": "pub/sub fan-out",
+      "label": "Amazon SNS Topic"
+    },
+    {
+      "id": "sub",
+      "role": "구독자",
+      "label": "Customer SES + Analytics"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ord",
+      "to": "sqs",
+      "label": "send-message"
+    },
+    {
+      "from": "sqs",
+      "to": "wh",
+      "label": "poll at own pace"
+    },
+    {
+      "from": "wh",
+      "to": "sns",
+      "label": "publish shipped"
+    },
+    {
+      "from": "sns",
+      "to": "sub",
+      "label": "push fan-out"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 주문을 비동기로 buffer (Amazon SQS)",
+      "note": "checkout은 주문을 SQS queue에 넣고 고객에게 즉시 확인을 보냅니다. 높은 처리량은 Standard, 순서 보장과 exactly-once 요구는 FIFO를 고려합니다.",
+      "activeNodes": [
+        "ord",
+        "sqs"
+      ],
+      "activeEdge": "ord->sqs",
+      "states": {
+        "sqs": "Orders buffered safely"
+      },
+      "badge": "warehouse가 멈추면 checkout 장애 대신 SQS에서 주문 대기"
+    },
+    {
+      "label": "2. 처리 가능한 속도로 pull 및 처리 (warehouse worker)",
+      "note": "warehouse worker가 SQS를 poll하고 처리 가능한 속도로 주문을 처리한 뒤 완료 message를 삭제합니다. flash-sale peak는 queue가 흡수합니다.",
+      "activeNodes": [
+        "sqs",
+        "wh"
+      ],
+      "activeEdge": "sqs->wh",
+      "states": {
+        "wh": "Polls & deletes msg"
+      },
+      "badge": "SQS는 pull queue, SNS는 push pub/sub"
+    },
+    {
+      "label": "3. 배송 event를 여러 consumer에 전달 (Amazon SNS)",
+      "note": "배송 시 warehouse가 Amazon SNS topic에 한 번 publish하면 warehouse code 변경 없이 Amazon SES email flow와 analytics queue에 전달됩니다.",
+      "activeNodes": [
+        "wh",
+        "sns",
+        "sub"
+      ],
+      "activeEdge": "sns->sub",
+      "states": {
+        "sns": "한 번 publish -> 여러 target"
+      },
+      "badge": "AWS와 SaaS의 구조화 event를 rule로 route할 때 Amazon EventBridge 사용"
+    }
+  ]
+}
+```
+
+## message를 받지 않고 queue health 조회
+
+`get-queue-attributes`는 approximate queue attribute를 읽을 뿐 message를 receive/delete하지 않습니다. 반환값은 approximate이며 정확한 delivery 상태나 message별 처리 완료를 증명하지 않습니다.
+
+```bash
+# Inspect approximate counts only. This does not receive or delete messages.
+aws sqs get-queue-attributes \
+  --region us-east-1 \
+  --queue-url https://sqs.us-east-1.amazonaws.com/111122223333/orders-training \
+  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible ApproximateNumberOfMessagesDelayed
+```
+
+```json
+{
+  "Attributes": {
+    "ApproximateNumberOfMessages": "42",
+    "ApproximateNumberOfMessagesNotVisible": "8",
+    "ApproximateNumberOfMessagesDelayed": "3"
+  }
+}
+```
 
 ## 실무 작동 방식
 
@@ -123,3 +301,25 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - Amazon Connect는 클라우드 콜센터이고, Amazon SES는 대규모로 이메일을 보냅니다.
 - CodeBuild는 빌드하고, CodePipeline은 릴리스를 자동화하며, X-Ray는 요청을 추적합니다.
 - WorkSpaces는 가상 데스크톱을 제공하고, Amplify는 웹 앱을 빌드하고 호스팅하며, IoT Core는 기기를 연결합니다.
+
+:::predict 확인 전 예측: checkout 요청에서 지연의 80%를 만드는 microservice 단계를 추적하고, 외부 SaaS provider의 결제 실패 event를 pattern rule로 Lambda에 전달하려 합니다. 두 AWS service는 무엇인가요?
+AWS X-Ray는 분산 trace와 service map으로 느린 요청을 진단합니다. Amazon EventBridge는 AWS, custom, SaaS partner event를 rule로 route하는 event bus입니다.
+:::
+:::warning Integration 및 developer-tool 혼동
+- 느린 consumer가 buffer된 메시지를 필요로 하면 SNS push보다 Amazon SQS pull queue가 적합합니다.
+- CodeBuild는 compile/test, CodePipeline은 release stage orchestration, X-Ray는 분산 요청 trace에 사용됩니다.
+- Contractor가 내부 web app만 필요하다면 full desktop VM 대신 Amazon WorkSpaces Secure Browser를 검토합니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.8) 확인 항목
+SQS는 pull queue, SNS는 pub/sub push fan-out, EventBridge는 SaaS event를 포함한 rule-based event bus입니다. Connect는 contact center, SES는 email, CodeBuild/CodePipeline/CodeDeploy는 build·pipeline·deployment, X-Ray는 trace, WorkSpaces는 virtual desktop/browser, Amplify는 web hosting, AppSync는 GraphQL, IoT Core는 connected device에 맞습니다.
+:::
+:::predict Service family 선택
+Worker가 잠시 offline되어도 주문을 보존하고, 완료 알림을 세 subscriber에 보내며, AWS service event를 pattern으로 route해야 합니다. 세 요구에 맞는 service는 무엇인가요?
+Amazon SQS는 durable queue와 consumer polling, Amazon SNS는 topic fan-out, Amazon EventBridge는 event pattern matching과 routing에 사용합니다. Queue는 fan-out topic을 대신하지 않고 EventBridge는 transaction queue가 아닙니다.
+:::
+:::warning Queue 속성은 정확한 처리 완료 수가 아니다
+SQS queue count는 approximate metric이므로 추세 파악에 사용합니다. backlog 확인을 위해 message를 consume하지 말고, queue가 비었다고 업무 처리가 끝났다고 단정하지 마세요. Consumer idempotency는 queue semantics와 별도로 필요합니다.
+:::
+:::exam-lens CLF-C02 objective clf-3.8: service family 식별
+SQS는 work buffer, SNS는 여러 subscriber에 publish, EventBridge는 event match/route에 사용됩니다. Connect는 contact center, SES는 email, CodeBuild와 CodePipeline은 build/delivery, X-Ray는 request trace를 지원합니다. Production message/data를 노출하지 않고 positive/negative 결과를 검증하세요.
+:::

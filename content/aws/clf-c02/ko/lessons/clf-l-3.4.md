@@ -1,12 +1,58 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: ko
-title: "AWS의 데이터베이스: RDS, Aurora, DynamoDB와 목적별 엔진"
-summary: "직접 관리하는 데이터베이스와 관리형 데이터베이스, 관계형과 NoSQL의 차이, 캐시, 그래프, 문서에 맞는 목적별 엔진, AWS DMS로 다운타임을 줄이며 데이터베이스를 옮기는 방법을 설명합니다."
+title: "AWS database: RDS, Aurora, DynamoDB와 목적별 engine"
+summary: "managed database, failover와 read scaling, AWS DMS migration의 차이를 익힙니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 여행 예약 database 현대화
+여행 platform은 Oracle 유지보수에 분기마다 이틀을 쓰고 지난해 drive 장애로 6시간 중단됐습니다. flash-sale cart는 단일 자릿수 ms 응답이 필요하고 fraud team은 연결된 card/device를 분석합니다. workload에 맞는 관리형 database와 AWS DMS를 선택합니다.
+:::
 
 여행 예약 회사는 자체 데이터센터의 서버 두 대에서 Oracle을 운영합니다. 데이터베이스 팀은 분기마다 이틀을 패치와 백업 확인에 씁니다. 작년에는 디스크 하나가 고장 나서 여섯 시간 동안 서비스가 중단되었습니다. 새 모바일 앱에는 플래시 세일 중에도 규모와 관계없이 몇 밀리초 안에 응답하는 장바구니 저장소가 필요합니다. 부정 거래 탐지팀은 카드, 기기, 주소를 공유하는 연결된 계정 묶음을 찾고자 합니다. 데이터 책임자는 이런 티켓을 받습니다. "각 요구에 맞는 데이터베이스를 제안하고, Oracle을 한 시간 미만의 다운타임으로 옮기는 방법을 마련하십시오."
 
@@ -62,6 +108,36 @@ AWS에서 데이터베이스를 운영하는 방법은 두 가지입니다.
 ### 데이터베이스 마이그레이션: AWS DMS
 
 **AWS Database Migration Service(AWS DMS)**는 원본 데이터베이스에서 AWS의 대상 데이터베이스로 데이터를 옮깁니다. 이동하는 동안 원본은 계속 사용할 수 있고, DMS는 전환할 때까지 변경 사항을 계속 복제하므로 다운타임을 짧게 유지합니다. DMS는 **동종** 마이그레이션(Oracle에서 Oracle로)과 **이종** 마이그레이션(Oracle에서 Aurora PostgreSQL로)을 지원합니다. 이종 이동에서는 **AWS Schema Conversion Tool**과 DMS 스키마 변환이 스키마와 코드 객체를 변환합니다.
+
+## AWS DMS로 중단 시간을 줄이기
+
+DMS는 source가 online 상태로 write를 받는 동안 full load와 CDC를 수행할 수 있습니다. 아래 명령은 training DB instance 설정만 읽는 CLI 예시이며 변경을 수행하지 않습니다.
+
+```bash
+# Read the verified configuration of one training DB instance. This is a read-only request.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
+```
+
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
+```
+
+## failover 보호와 read capacity를 구분하기
+
+일반적인 RDS Multi-AZ DB instance는 다른 AZ에 synchronous standby를 두어 managed failover를 지원하지만 standby는 reporting read endpoint가 아닙니다. Read Replica는 asynchronous replication으로 read-only query를 처리하므로 writer 부하를 줄일 수 있지만 lag가 생길 수 있습니다. Multi-AZ DB cluster는 writer와 두 reader를 가진 별도 deployment type입니다. query latency, connection limit, index와 consistency 요구를 확인한 뒤 선택합니다. fixture의 available/MultiAZ/Public 값은 구성 snapshot일 뿐 실제 failover나 복구 시간을 입증하지 않습니다.
+
+## engine migration을 변경 계획으로 다루기
+
+engine 변경이 있는 Oracle-to-Aurora PostgreSQL 이동은 schema conversion 및 application 검증이 필요합니다. row count, CDC lag, 대표 query, test write와 recovery owner를 확인하고 write-freeze window를 합의합니다. 수락에 실패하면 source를 authoritative로 유지하고 혼합 write를 피합니다. DNS를 되돌리는 것만으로 안전한 rollback이 보장되지 않습니다.
 
 ## 실무 작동 방식
 
@@ -119,3 +195,15 @@ aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracl
 - DynamoDB는 규모와 관계없이 한 자릿수 밀리초 성능을 제공하는 서버리스 NoSQL입니다.
 - ElastiCache는 캐시를 담당하고, Neptune은 그래프를, DocumentDB는 MongoDB 호환 문서를 담당합니다.
 - AWS DMS는 원본이 계속 동작하는 동안 데이터베이스를 옮깁니다.
+
+:::predict 확인 전 예측: Amazon RDS 애플리케이션에 AZ 장애 시 자동 failover가 필요하고, primary DB를 과부하시키지 않도록 읽기 전용 보고 query가 5배 늘 때 추가 처리 용량이 필요합니다. 서로 다른 두 요구에 맞는 RDS 기능은 무엇인가요?
+RDS Multi-AZ는 다른 Availability Zone의 synchronous standby를 사용해 고가용성과 automatic failover를 제공합니다. RDS Read Replicas는 read-heavy traffic을 비동기적으로 분산하고 확장합니다.
+:::
+:::warning Database 시험 함정
+- Multi-AZ는 availability/failover, Read Replicas는 읽기 확장에 사용합니다.
+- Ad-hoc SQL join에는 DynamoDB보다 RDS 또는 Aurora가 적합합니다. DynamoDB는 key 기반 고확장 접근 패턴에 맞습니다.
+- ElastiCache는 휘발성 cache입니다. 영속적인 Valkey/Redis 호환 메모리 database가 필요하면 MemoryDB를 검토합니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.4) 확인 항목
+RDS는 관계형 엔진, Aurora는 cloud-native MySQL/PostgreSQL 호환, DynamoDB는 serverless NoSQL, ElastiCache는 cache, MemoryDB는 durable in-memory, Neptune은 graph, DocumentDB는 MongoDB 호환 문서 DB입니다. Multi-AZ는 failover, Read Replicas는 read scaling에 사용합니다. AWS DMS는 이기종/동종 migration을 돕고 엔진 변경 시 Schema Conversion Tool을 함께 검토합니다.
+:::
