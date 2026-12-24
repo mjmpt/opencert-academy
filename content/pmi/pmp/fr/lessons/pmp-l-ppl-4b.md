@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: fr
-title: "Engager les parties prenantes : confiance, influence et alignement"
-summary: "Exécuter le plan d'engagement, bâtir la confiance et aligner les besoins des parties prenantes sur les objectifs du projet."
+title: "Mobiliser les parties prenantes : confiance, influence et alignement"
+summary: "Exécuter le plan d’engagement, bâtir la confiance et aligner les besoins des parties prenantes sur les objectifs du projet."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Le programme de résilience aux crues entre en conception détaillée. Le responsable des actifs du service des eaux assiste désormais aux ateliers, les agriculteurs accueillent les sessions en soirée et le régulateur accepte les dossiers de preuves à temps. Pourtant, l'organisme de financement signale que l'alignement de digue préféré menace un habitat protégé, et deux dirigeants municipaux commencent à faire campagne pour un alignement moins coûteux auquel les agriculteurs s'opposent. La responsable de programme doit garder la confiance de chaque groupe tout en les déplaçant vers une conception alignée unique, en utilisant une influence gagnée par des promesses tenues plutôt que par la pression, et montrer à l'organisme de financement un récit d'alignement révisé qui satisfait toujours les objectifs anti-crues.
 
-## Ce que vous devez savoir
+:::
+## Bâtir la confiance, exercer une influence et obtenir l’alignement
 
 ### La confiance se bâtit sur de petites promesses tenues
 
@@ -36,9 +52,7 @@ Jugez l'alignement selon qu'un tableau d'arbitrages partagé unique porte les cr
 
 Jugez l'adaptabilité selon que le plan d'engagement change aux portes en réponse au pouvoir et au besoin qui glissent.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du tableau d'alignement et du compte rendu de décision à la porte, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Maintenir l’engagement des parties prenantes au fil des phases
 
 Faites passer le programme anti-crues d'options contestées à une décision de conception alignée unique avant la porte de financement.
 
@@ -50,12 +64,12 @@ Faites passer le programme anti-crues d'options contestées à une décision de 
 6. Réanalysez pouvoir et besoin des parties prenantes à la porte et consignez les changements au plan avec des propriétaires et des dates.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+tableau d’alignement (extrait, jalon de financement)
+option A, digue : objectif anti-crue atteint, règle de protection de l’habitat non respectée, coût élevé
+option B, mur moins cher : objectif anti-crue non atteint pour 2 groupes agricoles, coût faible
+option C, tracé déplacé : objectif anti-crue atteint, habitat protégé par des mesures, coût moyen
+promesses tenues : réponses sur l’indemnisation à la date convenue, deux fois
+étape suivante : décision du sponsor sur l’arbitrage de l’option C, jour 10
 ```
 
 Le tableau force une base de preuves partagée unique dans trois salles, pour que chaque groupe négocie contre les mêmes faits. L'option C émerge non du volume de persuasion mais de critères que chaque groupe avait déjà acceptés. La ligne des promesses rappelle au commanditaire pourquoi les agriculteurs et le service des eaux assistent toujours : de petits engagements ont été tenus selon le calendrier, ce qui a acheté de la crédibilité pour la seule grande décision contestée.
@@ -66,7 +80,7 @@ Le tableau force une base de preuves partagée unique dans trois salles, pour qu
 | Conseils municipaux | Coût total | Comparaison des coûts des options |
 | Syndicat des agriculteurs | Terres et indemnisation | Cartes de terrain, réponses |
 
-## Pièges fréquents
+## Points de rupture dans les plans de projet
 
 - **Dépenser la confiance en volume.** Des présentations plus bruyantes à des parties prenantes qui vous ont déjà entendu érodent plutôt que bâtissent l'influence.
 - **Négocier dans des tableurs privés.** Chaque groupe défendant ses propres chiffres empêche une vraie discussion d'arbitrages.
@@ -74,18 +88,21 @@ Le tableau force une base de preuves partagée unique dans trois salles, pour qu
 - **Garder le plan d'engagement de la dernière porte.** Le pouvoir glisse entre les portes, et des canaux périmés manquent les nouveaux décideurs.
 - **Briser de petites promesses.** Une seule date d'indemnisation manquée pèse plus qu'une saison de bulletins bien formatés.
 
-## Points clés pour l'examen
+:::predict Un responsable fonctionnel refuse toujours de libérer du temps pour les tests d’assurance qualité, malgré trois courriels de statut sur le risque de jalon. Quel ajustement d’engagement serait le plus efficace ?
+Remplacez les courriels unidirectionnels par un échange direct. Écoutez les contraintes opérationnelles concurrentes du responsable, présentez des options d’impact sur le calendrier étayées et construisez ensemble un compromis de capacité que chacun pourra défendre auprès de la direction.
+:::
 
-- Bâtissez la confiance par des promesses datées tenues, surtout sur les éléments que les parties prenantes valorisent le plus.
-- Influencez chaque groupe par ses propres critères légitimes, avec des preuves partagées.
-- Négociez les arbitrages sur un tableau partagé unique contre les besoins des parties prenantes et les objectifs du projet.
-- Réanalysez et adaptez l'engagement à chaque porte à mesure que pouvoir et besoin glissent.
+:::warning La confiance s’érode vite lorsque les mauvaises nouvelles arrivent tard
+Des mises à jour transparentes et précoces, accompagnées d’options concrètes d’atténuation, préservent la crédibilité même si le calendrier glisse. Cacher un indicateur orange jusqu’au dépassement d’une échéance détruit l’influence plus vite qu’un écart signalé honnêtement plusieurs semaines à l’avance.
+:::
 
-## Résumé
+### Adapter les actions qui renforcent la confiance
 
-- La confiance se bâtit sur de petites promesses tenues : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'influence fonctionne par la légitimité, pas par le volume : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'alignement se négocie contre les objectifs, pas contre le volume : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'engagement s'adapte à mesure que le projet traverse les portes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le tableau d'alignement et le compte rendu de décision à la porte dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+La crédibilité ne signifie pas la même chose pour chaque partie prenante : la finance croit aux prévisions rapprochées, les opérations aux procédures d’exécution testées et les sponsors à une présentation concise et honnête des risques. Adaptez votre préparation et votre rythme de transparence à ce que chaque décideur valorise. La décision du sponsor au jour 10 sur l’option C est le point d’acceptation de cet alignement. Avant cette date, le financeur reçoit le plan d’atténuation pour l’habitat, les conseils municipaux la même comparaison des coûts et le syndicat des agriculteurs les cartes de terrain avec les réponses sur l’indemnisation. La responsable du programme possède le dossier de preuves partagé; le responsable de chaque groupe confirme que son critère est traité. L’option A reste inacceptable tant que la règle sur l’habitat n’est pas respectée, et l’option B reste inacceptable tant que deux groupes agricoles ne bénéficient pas de l’objectif anti-crue. Ne consignez l’option C comme alignée que lorsque les mesures de protection de l’habitat sont prouvées et que l’objectif anti-crue est maintenu. Si un critère manque, soumettez explicitement l’arbitrage au sponsor au lieu de confondre présence des parties prenantes et consensus.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Bâtir la confiance en tenant les promesses datées, surtout celles qui comptent pour les parties prenantes.
+- Influencer chaque groupe par ses critères légitimes et des preuves partagées.
+- Négocier les arbitrages sur un tableau commun, selon les besoins et les objectifs du projet.
+- Réanalyser et adapter l’engagement à chaque jalon, quand pouvoir et besoins évoluent.
+:::
