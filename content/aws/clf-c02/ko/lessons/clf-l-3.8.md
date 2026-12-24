@@ -52,6 +52,18 @@ sources:
     title: "What is Amazon EventBridge? (AWS documentation)"
     checked: 2026-12-24
     expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -175,7 +187,7 @@ SQS는 매우 높은 처리량을 내는 **표준 큐**와, 메시지 순서를 
   "steps": [
     {
       "label": "1. 주문을 비동기로 buffer (Amazon SQS)",
-      "note": "checkout은 주문을 SQS queue에 넣고 고객에게 즉시 확인을 보냅니다. 높은 처리량은 Standard, 순서 보장과 exactly-once 요구는 FIFO를 고려합니다.",
+      "note": "결제 서비스는 주문을 Amazon SQS에 넣고 접수 사실을 알립니다. FIFO는 그룹 안에서 순서를 유지하고 전송 중복을 줄입니다. 소비자가 같은 주문을 다시 받더라도 결과가 중복되지 않도록 설계합니다.",
       "activeNodes": [
         "ord",
         "sqs"
@@ -238,6 +250,8 @@ aws sqs get-queue-attributes \
   }
 }
 ```
+
+FIFO는 5분 중복 제거 구간에 속하는 재전송을 중복으로 처리합니다. 작업자가 가시성 제한 시간이 지나기 전에 메시지를 삭제하지 않으면 해당 주문을 다시 받을 수 있습니다. 주문 ID를 기준으로 재고 차감 같은 작업이 한 번만 반영되도록 설계합니다. 이 근삿값은 생산자가 전송을 중단한 뒤에도 일관성을 확보하는 데 최소 1분이 걸릴 수 있습니다.
 
 ## 실무 작동 방식
 

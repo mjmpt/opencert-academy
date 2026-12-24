@@ -1,120 +1,124 @@
 ---
 id: clf-l-3.7
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: fr
-title: "Services d'IA et d'apprentissage automatique sur AWS"
-summary: "Services d'IA prêts à l'emploi pour les documents, le texte, les images, la parole et le chat, Amazon SageMaker AI pour construire vos propres modèles, et Amazon Bedrock et Amazon Q pour l'IA générative."
+title: "Services d’IA et d’apprentissage automatique sur AWS"
+summary: "Services d’IA prêts à l’emploi pour documents, texte, images, parole et chat ; Amazon Bedrock et Amazon Q pour l’IA générative ; Amazon SageMaker AI pour construire des modèles personnalisés."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon sagemaker ai, amazon lex"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SageMaker AI", "Build, train, and deploy ML and foundation models"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "What is Amazon Bedrock? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["foundation models"]
+  - url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+    title: "What is Amazon Lex V2? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["conversational interfaces"]
+  - url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html
+    title: "Amazon Bedrock or Amazon SageMaker AI? (AWS Decision Guide)"
+    checked: 2026-12-24
+    expect: ["Amazon Bedrock", "Amazon SageMaker AI"]
+  - url: https://docs.aws.amazon.com/textract/latest/dg/sync.html
+    title: "Process single-page documents synchronously with Amazon Textract (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["single-page documents", "JPEG, PNG, PDF, and TIFF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Automatiser les demandes d’indemnisation sans perdre le contrôle humain
+L’assureur traite chaque jour 5 000 formulaires de sinistre numérisés. Les clients doivent pouvoir déclarer un sinistre par téléphone en dehors des heures ouvrables. Les équipes veulent repérer le sentiment dans les plaintes, résumer de longs dossiers et entraîner un modèle de fraude sur les résultats historiques autorisés. Le choix doit distinguer les API d’IA prêtes à l’emploi, les applications génératives avec modèles de fondation et le développement de modèles personnalisés. L’automatisation peut préparer ou signaler une information ; un responsable de sinistre conserve la décision défavorable.
+:::
 
-Une compagnie d'assurance reçoit chaque jour 5 000 formulaires de sinistre sous forme de PDF numérisés, et des employés saisissent à la main les champs dans le système de gestion des sinistres. Les clients veulent déclarer un sinistre par téléphone en dehors des heures de bureau. L'équipe réclamations lit chaque e-mail pour repérer les messages en colère, et l'équipe data science, composée de deux personnes, veut construire un modèle qui prédit quels sinistres sont susceptibles d'être frauduleux. Le directeur des opérations demande à l'architecte cloud quels services AWS aident chaque groupe, et lesquels exigent des compétences en apprentissage automatique.
+## Trois niveaux d’IA et de machine learning sur AWS
 
-## Ce qu'il faut savoir
-
-### Trois niveaux d'IA sur AWS
-
-AWS propose l'IA et l'apprentissage automatique à trois niveaux. Plus vous construisez vous-même, plus vous gagnez en contrôle, et plus vous avez besoin de compétences.
-
-| Niveau | Ce que vous obtenez | Compétences requises | Exemples |
+| Niveau | Utilisateur type | Compétence et infrastructure | Services AWS |
 |---|---|---|---|
-| **Services d'IA** | Un modèle entraîné derrière une API pour une tâche courante | Les développeurs appellent une API ; aucune compétence en ML | Textract, Comprehend, Rekognition, Lex, Polly, Transcribe, Translate |
-| **Services d'IA générative** | Modèles de fondation et assistants | Rédaction de requêtes (prompts), intégration aux applications | Amazon Bedrock, Amazon Q |
-| **Plateforme de ML** | Outils pour construire, entraîner et déployer vos propres modèles | Data scientists et ingénieurs ML | Amazon SageMaker AI |
+| **1. Services d’IA prêts à l’emploi** | Développeur qui appelle une API gérée | Pas d’expertise ML ; pas de cluster à administrer | Textract, Comprehend, Rekognition, Lex, Polly, Transcribe, Translate, Kendra |
+| **2. IA générative** | Développeurs, équipes informatiques et utilisateurs métier | Prompts, intégration et contrôle des accès ; pas de GPU à gérer | Amazon Bedrock, Amazon Q |
+| **3. Plateforme de ML personnalisé** | Data scientists et ingénieurs ML | Préparer, entraîner, évaluer, régler et déployer des modèles | Amazon SageMaker AI |
 
-### Services d'IA prêts à l'emploi
+Le niveau le plus personnalisable n’est pas automatiquement le meilleur. Une API gérée peut déjà remplir une tâche commune. Une plateforme de modèle personnalisé est utile lorsque les données et le cas métier exigent une prédiction que les services prêts à l’emploi ne fournissent pas. Pour chaque demande, commencez par le résultat attendu, les données permises, la personne qui vérifiera le résultat et l’échec qui impose une revue manuelle.
 
-| Service | Tâche | Exemple dans l'assurance |
+## Comparer rapidement les services d’IA CLF-C02
+
+| Besoin métier | Service AWS exact | Différence à retenir |
 |---|---|---|
-| **Amazon Textract** | Extraire le texte imprimé et manuscrit, les formulaires et les tableaux des documents numérisés | Lire les champs du formulaire de sinistre |
-| **Amazon Comprehend** | Traitement du langage naturel : entités, expressions clés, sentiment, langue | Signaler les e-mails en colère grâce à un sentiment négatif |
-| **Amazon Rekognition** | Analyser les images et les vidéos : objets, scènes, visages, texte, contenus inappropriés | Vérifier que les photos de dégâts montrent bien un véhicule |
-| **Amazon Lex** | Créer des interfaces conversationnelles (chatbots) par la voix et par le texte | Déclaration de sinistre par téléphone en dehors des heures de bureau |
-| **Amazon Polly** | Transformer le texte en parole naturelle | Lire l'état du sinistre à voix haute sur la ligne téléphonique |
-| **Amazon Transcribe** | Transformer la parole en texte | Transcrire les appels enregistrés pour les revoir |
-| **Amazon Translate** | Traduire le texte d'une langue à l'autre | Traduire les sinistres envoyés dans d'autres langues |
-| **Amazon Kendra** | Recherche intelligente dans les documents de l'entreprise | Rechercher dans les contrats d'assurance par question |
+| Extraire du texte imprimé ou manuscrit, des formulaires et tableaux de PDF numérisés | **Amazon Textract** | Renvoie des blocs structurés et relations de formulaire, au-delà d’un OCR brut |
+| Détecter sentiment, entités, expressions clés ou langue dans du texte | **Amazon Comprehend** | NLP pour comprendre le texte et trier des messages de plainte |
+| Analyser images et vidéos : objets, scènes, visages ou contenu inapproprié | **Amazon Rekognition** | Vision par ordinateur pour examiner, par exemple, des photos de dommages |
+| Construire un chatbot conversationnel vocal ou textuel | **Amazon Lex** | Interface conversationnelle qui peut s’intégrer à Amazon Connect |
+| Convertir du texte en parole | **Amazon Polly** | Lit le statut d’un dossier par téléphone |
+| Convertir une parole enregistrée en texte | **Amazon Transcribe** | Produit des transcriptions consultables |
+| Traduire entre langues | **Amazon Translate** | Traduction automatique neuronale |
+| Chercher en langage naturel dans des documents d’entreprise | **Amazon Kendra** | Recherche intelligente dans les dépôts de contrats et de politiques |
+| Construire une application générative avec des modèles de fondation via une API | **Amazon Bedrock** | Accès géré aux modèles, bases de connaissances et agents |
+| Fournir un assistant génératif prêt à l’emploi | **Amazon Q** | Q Developer pour le code et AWS ; Q Business pour les connaissances d’entreprise avec contrôle d’accès |
+| Construire, entraîner, régler et déployer un modèle personnalisé | **Amazon SageMaker AI** | Notebooks, tâches d’entraînement, réglage et endpoints d’inférence |
 
-Ces services sont facturés à l'usage. Vous envoyez des données à l'API, et vous recevez des résultats. Vous ne choisissez pas de serveurs et vous n'entraînez pas de modèles, même si certains services vous permettent d'ajouter des étiquettes ou des vocabulaires personnalisés.
+## Automatiser la réception des sinistres avec une supervision responsable
 
-### Amazon SageMaker AI
+La commande ci-dessous analyse un document fictif d’une seule page depuis un objet S3 de formation et demande l’analyse des formulaires et tableaux. Elle retourne les types de blocs détectés et le nombre de pages, pas une décision de sinistre. L’opération peut être facturée lorsqu’elle est exécutée sur AWS. Utilisez un compte de formation autorisé et un document synthétique dans S3, dans la même Région. Pour un document de plusieurs pages, utilisez le flux asynchrone documenté au lieu de supposer qu’une requête synchrone convient.
 
-**Amazon SageMaker AI** est un service entièrement géré pour construire, entraîner et déployer des modèles d'apprentissage automatique. Il fournit des notebooks pour la préparation des données, un entraînement managé sur un calcul extensible, le réglage automatique des modèles et des points de terminaison pour servir les prédictions. Les data scientists y recourent lorsqu'aucun service prêt à l'emploi ne convient, par exemple pour un modèle de fraude entraîné sur l'historique de sinistres de l'entreprise. SageMaker AI supprime le travail de construction et d'exploitation de l'infrastructure de ML ; il ne supprime pas le besoin de comprendre les données et le modèle.
-
-### Amazon Bedrock
-
-**Amazon Bedrock** donne accès à des **modèles de fondation** d'Amazon et d'autres entreprises d'IA, par une seule API. Vous pouvez les utiliser pour générer du texte, résumer, répondre à des questions et construire des agents, sans gérer d'infrastructure. Vous pouvez personnaliser les modèles avec vos propres données et les relier aux connaissances de l'entreprise grâce à la recherche augmentée. Bedrock convient aux applications d'IA générative, comme la rédaction de réponses aux clients ou le résumé de longs dossiers de sinistre.
-
-### Amazon Q
-
-**Amazon Q** est l'assistant d'IA générative d'AWS. **Amazon Q Developer** aide les développeurs et le personnel informatique à écrire, expliquer et dépanner du code, et à comprendre les ressources AWS. **Amazon Q Business** répond aux questions et accomplit des tâches à partir des sources de données de l'entreprise, avec des contrôles d'accès.
-
-### Lequel choisir
-
-| Besoin | Choisir |
-|---|---|
-| Une tâche courante comme l'OCR, la traduction ou la parole | Un service d'IA (Textract, Translate, Transcribe) |
-| Un chatbot ou un bot vocal | Amazon Lex |
-| Une application d'IA générative utilisant des modèles de fondation | Amazon Bedrock |
-| Un assistant pour les développeurs ou pour les connaissances de l'entreprise | Amazon Q |
-| Un modèle sur mesure entraîné sur vos propres données | Amazon SageMaker AI |
-
-## Comment cela fonctionne en pratique
-
-L'architecte associe le besoin de chaque équipe à un service.
-
-```text
-Équipe            Besoin                             Service
-Réception sinistres Lire 5,000 formulaires numérisés par jour  Amazon Textract (formulaires et tableaux)
-Centre d'appels   Déclaration vocale hors heures      Bot Amazon Lex, voix Amazon Polly,
-                                                      via le centre de contacts
-Réclamations      Repérer les e-mails en colère       Analyse de sentiment Amazon Comprehend
-Data science      Modèle de prédiction de fraude      Amazon SageMaker AI
-Gestionnaires     Résumés des longs dossiers de sinistres   Modèle de fondation Amazon Bedrock
+```bash
+# Extraire les formulaires et tableaux d’un sinistre fictif d’une page dans le bucket de formation.
+aws textract analyze-document \
+  --region eu-west-1 \
+  --document '{"S3Object":{"Bucket":"oca-training-claims-example","Name":"sample/claim-48213.pdf"}}' \
+  --feature-types FORMS TABLES \
+  --query '{Pages:DocumentMetadata.Pages,BlockTypes:Blocks[].BlockType}' \
+  --output json
 ```
 
-### Le flux de saisie
+Une réponse d’analyse ne garantit pas que chaque champ est exact. L’équipe doit comparer les champs attendus, notamment le numéro de police et les montants, à une source de référence. Les valeurs manquantes ou à faible confiance restent des brouillons et sont envoyées à un employé. Une mesure d’acceptation utile est le taux de champs correctement extraits sur un jeu de formulaires représentatif, avec un seuil par champ et un nombre d’exceptions envoyées au contrôle humain. Si la qualité baisse pour un type de formulaire ou un groupe de clients, suspendre l’automatisation concernée et revoir l’échantillon, le modèle ou le processus.
 
-1. Un PDF numérisé arrive dans un bucket S3.
-2. Un événement S3 démarre une fonction Lambda.
-3. La fonction appelle Textract pour analyser le document à la recherche de formulaires et de tableaux.
-4. Textract renvoie des paires clé-valeur, comme « Policy number » et sa valeur, avec un score de confiance.
-5. La fonction écrit les champs dans la base des sinistres. Les champs à faible confiance sont envoyés à un employé pour vérification.
+Pour le modèle de fraude, SageMaker AI permet à l’équipe data science de préparer les variables, d’entraîner et de comparer des candidats. L’équipe définit une séparation de validation avant de regarder le résultat, vérifie les faux positifs par catégorie pertinente et fait examiner les signalements par un gestionnaire. Un score de modèle ne constitue pas à lui seul une décision de refus. Bedrock, de son côté, est à évaluer pour résumer un dossier avec un modèle de fondation ou retrouver des passages approuvés ; l’équipe configure toujours l’accès aux documents, l’ancrage des réponses et les garde-fous.
 
-```text
-aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","Name":"2026/11/claim-48213.pdf"}}' --feature-types FORMS TABLES
-```
+:::predict Avant de vérifier : l’équipe service client veut (1) transcrire des appels enregistrés, (2) repérer les e-mails exprimant de la colère et (3) construire un assistant génératif qui résume de longs dossiers avec des modèles de fondation sans gérer de GPU. Quels sont les trois services AWS exacts ?
+**1. Amazon Transcribe** transforme la parole en texte. **2. Amazon Comprehend** analyse le sentiment et le langage. **3. Amazon Bedrock** fournit l’API gérée de modèles de fondation pour les applications génératives.
+:::
 
-Les employés cessent de saisir chaque champ et ne vérifient que ceux qui sont incertains.
+:::warning Confusions fréquentes à l’examen sur l’IA et le ML
+- N’utilisez pas SageMaker AI pour recréer une fonction déjà disponible dans Textract ou Translate sans besoin personnalisé démontré.
+- Lex fournit l’interface conversationnelle ; Polly parle à partir du texte ; Transcribe transforme la parole en texte.
+- Textract extrait le contenu et la structure d’un document ; Comprehend analyse le sens et le sentiment d’un texte.
+- Bedrock donne accès à des modèles de fondation préentraînés. Il ne signifie pas que l’équipe entraîne un modèle de fondation depuis zéro.
+:::
 
-### Le modèle de fraude
+:::exam-lens CLF-C02 Domaine 3 (clf-3.7 IA/ML)
+Associez Textract aux documents, Comprehend au NLP et au sentiment, Rekognition aux images et vidéos, Lex aux chatbots, Polly à la synthèse vocale, Transcribe à la transcription, Translate aux langues et Kendra à la recherche. Choisissez Bedrock pour une application générative utilisant des modèles de fondation. Choisissez SageMaker AI pour développer, entraîner, régler ou déployer un modèle personnalisé. Amazon SageMaker est la plateforme plus large ; SageMaker AI est le service d’IA nommé. Gardez une revue humaine pour les décisions importantes.
+:::
 
-L'équipe data science exporte vers S3 deux années de sinistres étiquetés, prépare les caractéristiques dans un notebook SageMaker AI, entraîne un modèle sur du calcul managé, puis le déploie sur un point de terminaison. Le système de sinistres appelle ce point de terminaison pour obtenir un score de risque pour chaque nouveau sinistre. Le modèle doit être réentraîné à mesure que les schémas de fraude évoluent, ce que l'équipe planifie chaque trimestre.
+## Examiner une demande d’IA avant de choisir un service
 
-### Usage responsable
+L’équipe sinistres demande un assistant qui résume les polices et suggère les passages d’un dossier à vérifier par un humain. La demande vise un modèle de fondation existant, la recherche dans des documents approuvés et un contrôle de réponse. Elle ne demande pas à l’assureur d’inventer une architecture de modèle. Amazon Bedrock est le premier service à évaluer, car il donne accès à des modèles de fondation et à des outils pour créer des applications génératives. L’équipe doit cependant configurer les modèles, les données de référence, les droits et les protections. « Géré » ne signifie pas « toujours exact » et n’autorise pas l’envoi de données sensibles sans revue de politique.
 
-L'architecte ajoute deux règles à la conception. Une personne examine tout sinistre signalé par le modèle avant qu'il ne soit refusé, et l'équipe vérifie les résultats du modèle entre différents groupes de clients afin de détecter tout biais injuste. AWS documente les pratiques d'IA responsable pour Bedrock comme pour SageMaker AI, et l'examen attend de vous que vous sachiez que la revue humaine et la surveillance restent votre responsabilité.
+Une autre demande demande au groupe data science de prédire la fraude à partir des résultats historiques, de variables structurées et d’étiquettes autorisées de l’assureur. SageMaker AI couvre le chemin plus large de préparation, entraînement, réglage, évaluation et déploiement. Comparez les modèles sur un jeu de validation tenu à part et observez les erreurs par catégorie de sinistre. Une tâche d’entraînement ne décide pas de la politique de refus. Le gestionnaire reste responsable des décisions défavorables selon le processus de l’entreprise.
 
-## Pièges courants
+La plateforme Amazon SageMaker est plus large et comprend des capacités de données, d’analytique et d’IA. Le nom de service **Amazon SageMaker AI** désigne les fonctions de développement et de déploiement de modèles. Ne réduisez pas la plateforme entière à un notebook, et ne présentez pas Bedrock et SageMaker AI comme interchangeables. Bedrock vise les applications et agents construits autour de modèles de fondation. SageMaker AI permet des flux personnalisés, prédictifs et classiques avec davantage de contrôle de développement. Une équipe peut combiner les deux, mais cette intégration est un choix d’architecture, pas une obligation.
 
-- **Choisir SageMaker AI pour une tâche qu'un service d'IA accomplit déjà.** Si Textract ou Translate convient, utilisez-le ; aucun entraînement n'est nécessaire.
-- **Confondre Lex avec Polly et Transcribe.** Lex construit la conversation. Polly fait parler le texte. Transcribe convertit la parole en texte.
-- **Croire que Bedrock entraîne des modèles à partir de zéro.** Il donne accès à des modèles de fondation existants, que vous pouvez personnaliser.
-- **Confondre Comprehend et Textract.** Textract extrait le texte des documents. Comprehend trouve le sens du texte.
-- **Supposer que les résultats de l'IA ne nécessitent aucune vérification.** Gardez une personne dans la boucle pour les décisions qui touchent les clients.
+### Accepter, différer ou refuser le périmètre proposé
 
-## Points clés de l'examen
+Avant de relier des dossiers clients au pilote, définissez des critères. Utilisez un petit échantillon autorisé sans identifiants personnels. Vérifiez que chaque réponse cite ou désigne une source, puis posez des questions dont la réponse n’existe pas dans le corpus approuvé. Le pilote n’est acceptable que si l’assistant refuse d’inventer une politique non étayée, respecte les droits du rôle autorisé et permet au gestionnaire de distinguer les suggestions générées du texte source. Si une réponse donne avec assurance une décision de sinistre sans preuve, arrêtez le déploiement et corrigez la recherche, le prompt ou le circuit de revue.
 
-- Associer une tâche métier à un service d'IA prêt à l'emploi, comme Textract, Comprehend, Rekognition, Lex, Polly, Transcribe ou Translate.
-- Savoir que SageMaker AI sert à construire, entraîner et déployer des modèles sur mesure.
-- Reconnaître Amazon Bedrock comme le service pour les modèles de fondation et les applications d'IA générative.
-- Identifier Amazon Q comme l'assistant d'IA générative pour les développeurs et les utilisateurs métier.
-- Comprendre que les services d'IA ne demandent aucune expertise en ML, alors que SageMaker AI en demande.
+Gardez un ticket de validation distinct pour le modèle de fraude. Enregistrez la version du jeu de données, la date de séparation, le taux de faux positifs que l’équipe peut examiner et le seuil qui envoie un dossier en revue manuelle. Comparez le modèle de référence et le candidat sur des dossiers mis de côté. Acceptez une amélioration seulement si la mesure convenue progresse sans écart inexpliqué important pour un groupe concerné. Si le gain n’existe que sur les données d’entraînement ou si un segment subit beaucoup plus de faux positifs, refusez la mise en production et examinez données et méthode d’évaluation. Au niveau Cloud Practitioner, il faut reconnaître la catégorie de service et la limite de supervision, pas mémoriser un algorithme particulier.
 
-## Résumé
+:::warning Un service d’IA géré a toujours un responsable de décision
+Bedrock réduit le travail d’infrastructure d’une application à modèles de fondation, et SageMaker AI peut gérer l’infrastructure de développement de modèles. Aucun ne remplace la revue des droits sur les données, des accès, de la précision, des biais, de la confidentialité et des décisions lourdes de conséquences. Gardez les textes générés au stade d’aide tant qu’un responsable n’a pas vérifié leur usage.
+:::
 
-- Les services d'IA d'AWS exposent des modèles entraînés via des API pour les documents, le texte, les images, la parole et le chat.
-- Textract lit les documents, Comprehend analyse le texte, Rekognition analyse les images et les vidéos.
-- Lex construit des chatbots ; Polly parle ; Transcribe écoute ; Translate traduit.
-- SageMaker AI construit, entraîne et déploie des modèles sur mesure.
-- Bedrock donne accès aux modèles de fondation ; Amazon Q est l'assistant d'IA générative.
+:::exam-lens Choisir un service pour l’objectif clf-3.7
+Utilisez les API prêtes à l’emploi lorsque la capacité demandée existe déjà. Choisissez Amazon Bedrock pour une application générative à modèles de fondation. Choisissez Amazon SageMaker AI pour développer, entraîner, régler ou déployer un modèle personnalisé. Distinguez la plateforme Amazon SageMaker du service SageMaker AI et conservez une supervision humaine pour les décisions importantes.
+:::

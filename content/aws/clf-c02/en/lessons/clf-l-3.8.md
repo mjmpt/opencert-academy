@@ -52,6 +52,18 @@ sources:
     title: "What is Amazon EventBridge? (AWS documentation)"
     checked: 2026-12-24
     expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -90,7 +102,7 @@ Tightly coupled APIs fail together: when the warehouse backend slows down, the c
   "steps": [
     {
       "label": "1. Buffer orders asynchronously (Amazon SQS)",
-      "note": "Checkout drops each order into an Amazon SQS queue (Standard for high throughput or FIFO for exact order & exactly-once processing) and confirms the customer immediately.",
+      "note": "Checkout puts each order in Amazon SQS and confirms receipt. FIFO orders messages within a group and deduplicates sends in the configured interval. Consumers still make order effects idempotent.",
       "activeNodes": ["ord", "sqs"],
       "activeEdge": "ord->sqs",
       "states": { "sqs": "Orders buffered safely" },
@@ -174,6 +186,8 @@ aws sqs get-queue-attributes \
   }
 }
 ```
+
+FIFO send deduplication covers eligible repeated sends in a five-minute interval. If a worker receives an order and does not delete the message before its visibility timeout expires, it can receive the order again. Use the order ID to keep the business operation idempotent. AWS also says these approximate counters may need at least one minute after producers stop before reaching consistency.
 
 The visible count indicates messages available for retrieval; the not-visible count approximates messages currently in flight; and the delayed count indicates messages not yet available because of queue or message delay. These values are explicitly approximate because SQS is distributed. They are useful for a backlog trend, not an exact accounting ledger or proof that 42 unique orders remain. A positive acceptance check is that the operator sees the attribute values and leaves all messages available to their consumers. The negative path is to use `receive-message` merely to “check the queue.” That is a read that changes message visibility for the visibility timeout and can interfere with a production worker, even if the caller does not delete the message. Do not perform that action as an inspection step.
 
