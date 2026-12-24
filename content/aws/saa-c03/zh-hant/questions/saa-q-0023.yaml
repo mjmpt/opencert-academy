@@ -1,7 +1,7 @@
 id: saa-q-0023
 exam: saa-c03
 lang: zh-hant
-scenario: "分佈於兩個可用區域的五十個 Linux 算圖節點必須同時讀取並寫入相同的專案檔案。"
+scenario: "分佈於兩個可用區域的五十個 Linux 算圖節點必須同時讀取並寫入相同的專案檔案。算圖軟體設定為透過 NFSv4.1 掛載儲存空間。"
 question: "哪一項儲存服務符合需求？"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "gp3 磁碟區不支援 EBS Multi-Attach。gp3 Multi-AZ 的待命複本在容錯移轉前無法讀寫資料，因此無法提供同時存取共用檔案的能力。"
     c: "屬於本機且暫時性的儲存空間。"
-    d: "該服務是為 Windows 用戶端提供 SMB 協定。"
+    d: "FSx for Windows File Server 提供 SMB 檔案共用，支援的 Linux 用戶端也可使用。此工作負載需要 NFSv4.1。"

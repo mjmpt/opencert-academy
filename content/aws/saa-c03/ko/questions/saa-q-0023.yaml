@@ -1,7 +1,7 @@
 id: saa-q-0023
 exam: saa-c03
 lang: ko
-scenario: "두 개의 AZ에 걸쳐 있는 50개의 Linux 렌더링 노드가 동일한 프로젝트 파일을 동시에 읽고 써야 합니다."
+scenario: "두 개의 AZ에 걸쳐 있는 50개의 Linux 렌더링 노드가 동일한 프로젝트 파일을 동시에 읽고 써야 합니다. 렌더링 소프트웨어는 스토리지를 NFSv4.1로 마운트하도록 구성되어 있습니다."
 question: "어떤 스토리지가 적합합니까?"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "gp3 볼륨은 EBS Multi-Attach를 지원하지 않습니다. gp3 Multi-AZ의 대기 복제본은 장애 조치 전에 데이터를 읽거나 쓸 수 없으므로 여러 노드가 파일을 동시에 공유할 수 없습니다."
     c: "로컬이며 임시 스토리지입니다."
-    d: "Windows 클라이언트용 SMB 파일 시스템입니다."
+    d: "FSx for Windows File Server는 지원되는 Linux 클라이언트에서도 접속할 수 있는 SMB 파일 공유를 제공합니다. 이 워크로드에는 NFSv4.1이 필요합니다."

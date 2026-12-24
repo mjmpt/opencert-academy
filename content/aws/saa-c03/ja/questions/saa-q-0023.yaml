@@ -1,7 +1,7 @@
 id: saa-q-0023
 exam: saa-c03
 lang: ja
-scenario: "2つのAZにまたがる50台のLinuxレンダリングノードが、同じプロジェクトファイルを同時に読み書きする必要があります。"
+scenario: "2つのAZにまたがる50台のLinuxレンダリングノードが、同じプロジェクトファイルを同時に読み書きする必要があります。レンダリングソフトウェアは NFSv4.1 でストレージをマウントするように構成されています。"
 question: "どのストレージが適していますか。"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "gp3ボリュームはEBS Multi-Attachに対応していません。gp3 Multi-AZのスタンバイレプリカはフェイルオーバーまで読み書きできないため、複数ノードが同時に使う共有ファイルシステムにはなりません。"
     c: "ローカルかつ一時的なストレージです。"
-    d: "これはWindowsクライアント向けのSMBです。"
+    d: "FSx for Windows File Server は、対応する Linux クライアントでも利用できる SMB ファイル共有を提供します。このワークロードには NFSv4.1 が必要です。"

@@ -1,7 +1,7 @@
 id: saa-q-0023
 exam: saa-c03
 lang: es
-scenario: "Cincuenta nodos de renderizado Linux en dos AZ deben leer y escribir los mismos archivos de proyecto al mismo tiempo."
+scenario: "Cincuenta nodos de renderizado Linux en dos AZ deben leer y escribir los mismos archivos de proyecto al mismo tiempo. El software de renderizado está configurado para montar el almacenamiento mediante NFSv4.1."
 question: "¿Qué almacenamiento encaja?"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "Los volúmenes gp3 no admiten EBS Multi-Attach. En un volumen gp3 Multi-AZ, la réplica en espera no puede leer ni escribir datos hasta la conmutación por error, de modo que no ofrece acceso simultáneo a los archivos."
     c: "Locales y temporales."
-    d: "Es SMB para clientes Windows."
+    d: "FSx for Windows File Server ofrece recursos compartidos SMB, también para clientes Linux compatibles. Este sistema requiere NFSv4.1."
