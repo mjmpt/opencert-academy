@@ -1,116 +1,107 @@
 ---
 id: clf-l-4.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
 lang: de
-title: "Technische Ressourcen und AWS-Support-Pläne"
-summary: "Die aktuellen AWS-Support-Pläne, Trusted Advisor und AWS Health, Partner und AWS Marketplace, wo Sie Dokumentation und Antworten aus der Community finden und wie Sie Missbrauch melden."
+title: "AWS Support und technische Ressourcen: den richtigen Eskalationspfad wählen"
+summary: "Ordnen Sie aktuelle AWS-Supportpläne technischen Eskalationen zu, unterscheiden Sie Trusted Advisor von AWS Health und finden Sie passende Dokumentation, Partner, Marketplace oder Missbrauchskanäle."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["AWS Business Support+", "AWS Enterprise Support", "AWS Unified Operations", "24x7 phone, web, and chat"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+    title: "Developer, Business, and Enterprise On-Ramp end of support (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["January 1, 2027", "throughout 2026", "AWS GovCloud (US) Region"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["save money", "Service Limits category", "all Trusted Advisor checks"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Health API"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/cloud-watch-events-integration.html
+    title: "Configuring Amazon EventBridge for AWS Health (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["specific AWS Health events", "when events change"]
+  - url: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+    title: "What is AWS Marketplace? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["third-party software"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Checkout-Ausfall um 03:00 Uhr
+Die Checkout-API eines regionalen Einzelhändlers ist während einer Verkaufsaktion nicht erreichbar. Der Bereitschaftsingenieur benötigt technische Unterstützung, einen kontospezifischen Wartungshinweis von AWS und Hinweise zu einem möglichen Konfigurationsrisiko. Die Betriebsleitung fragt zudem, ob der Supportplan einen benannten Ansprechpartner für Architekturprüfungen vorsieht. Das Team muss jede Anfrage an den richtigen Dienst und Tarif richten statt ein vages Sammelticket zu öffnen.
+:::
 
-Eine Einzelhandelskette betreibt ihr Kassensystem auf AWS. Im letzten Monat musste ein Datenbankproblem um 3 Uhr morgens bis zum Morgen warten, weil das Unternehmen nur Basic Support hatte und bei AWS niemand für einen technischen Fall erreichbar war. Die Filialen verloren vier Stunden lang Kartenzahlungen. Der CTO wünscht sich nun technische Hilfe rund um die Uhr für die Produktion, einen benannten Ansprechpartner bei AWS für Architekturprüfungen vor dem Weihnachtsgeschäft, eine Übersicht über AWS-seitige Vorfälle mit Auswirkungen auf die eigenen Ressourcen sowie eine Liste, wo Entwickler vor dem Eröffnen eines Support-Falls nachsehen sollen. Der Cloud-Manager erhält das Ticket.
+## Einen Supportplan nach der Anforderung wählen
 
-## Was Sie wissen müssen
+| Aktueller Plan | Nutzen, wenn das Ticket erfordert | Wichtige Dienstgrenze |
+|---|---|---|
+| **Basic Support** | Konto- oder Abrechnungshilfe, Quotenerhöhungen, Dokumentation, Foren und grundlegende Dienststatus-Sicht. | Keine technischen Supportfälle mit Cloud Support Engineers. Enthält eine ausgewählte Teilmenge an Trusted-Advisor-Prüfungen. |
+| **AWS Business Support+** | 24x7-Zugang zu Cloud Support Engineers per Telefon, Web und Chat sowie über 500 Trusted-Advisor-Prüfungen und AWS Support API. | Aktuelle AWS-Angaben nennen unter 30 Minuten bis zur menschlichen Reaktion bei geschäftskritischem Systemausfall. Prüfen Sie die aktuelle Tarifseite. |
+| **AWS Enterprise Support** | Ein benannter Technical Account Manager (TAM), strategische Reviews und bis zu 15 Minuten Reaktionsziel bei produktionskritischen Fällen. | Der benannte TAM und die tiefere proaktive Begleitung sind die zentralen Eskalationsmerkmale. |
+| **AWS Unified Operations** | Tiefere operative Partnerschaft für kritische Workloads mit benanntem TAM und Domain Specialist Engineer, Architekturberatung, Event-Management und Runbooks. | Die höchste Zusammenarbeitsstufe, nicht nur ein anderer Name für Standard-Support. |
 
-### AWS-Support-Pläne (aktuelles Angebot)
+Support-Leistungen und Plannamen haben sich geändert. Stand **24. Dezember 2026** listet AWS Basic, AWS Business Support+, AWS Enterprise Support und AWS Unified Operations als aktuelle Pläne. Bestehende Kunden von Developer Support und klassischem Business Support können ihre Pläne fortführen oder vor dem 1. Januar 2027 wechseln. Enterprise-On-Ramp-Kunden werden bei Vertragsverlängerung oder in regelmäßigen Wellen im Jahr 2026 nach vorheriger E-Mail-Ankündigung auf Enterprise Support umgestellt. Für GovCloud (US) nennt AWS eine Ausnahme, in der Developer, Business und Enterprise On-Ramp weiterhin verfügbar bleiben. Stellen Sie einen alten Namen nicht als neu wählbaren Plan in einer regulären kommerziellen Region dar.
 
-| Plan | Wichtigste Leistungen |
-|---|---|
-| **Basic** | Für jedes Konto enthalten. Hilfe zu Konto und Abrechnung, Erhöhung von Service Quotas, Dokumentation, Whitepaper, AWS re:Post, grundlegende Trusted-Advisor-Prüfungen, AWS Health Dashboard |
-| **AWS Business Support+** | Technische Unterstützung rund um die Uhr (24x7) mit KI-gestützter Hilfe, die Ihre Umgebung kennt, sowie Zugang zu AWS-Technikern. Alle Trusted-Advisor-Prüfungen |
-| **AWS Enterprise Support** | Alles oben Genannte plus ein benannter **Technical Account Manager (TAM)**, schnellere Reaktionszeiten bei geschäftskritischen Fällen und inklusive AWS Security Incident Response |
-| **AWS Unified Operations** | Die höchste Stufe für unternehmenskritischen Betrieb mit engster Zusammenarbeit |
+Veröffentlichte Reaktionszeiten beschreiben den ersten menschlichen Kontakt nach Schweregrad und Tarif, keine Garantie für eine vollständige Behebung in dieser Frist. Wer einen benannten TAM braucht, wählt Enterprise Support oder höher; der Wechsel von Basic zu Business Support+ eröffnet technische Fälle, weist aber noch keinen TAM zu. Kein Supportplan ersetzt ein getestetes Rollback.
 
-AWS hat angekündigt, dass die älteren Pläne **Developer**, **Business** und **Enterprise On-Ramp** am 1. Januar 2027 enden. Älteres Lernmaterial, das diese Pläne aufführt, ist für neue Kunden nicht mehr aktuell.
+## Den Vorfall zu einer präzisen Belegquelle lenken
 
-### Den passenden Plan auswählen
+Trennen Sie beim Checkout-Ausfall zuerst Anwendungssymptome von Ereignissen auf AWS-Seite. Ein Ingenieur kann im AWS Health Dashboard kontospezifische geplante Änderungen und betroffene Ressourcen prüfen. AWS-Health-Ereignisse lassen sich auch über Amazon EventBridge routen, damit das Betriebsteam seinen Vorfallskanal benachrichtigt, sobald passende Ereignisse eintreffen. Das Dashboard und die EventBridge-Zustellung stehen allen AWS-Kunden zur Verfügung. Der Zugriff auf die AWS Health API hängt vom gewählten Plan und dessen regionaler Verfügbarkeit ab. Ein öffentliches Dienststatus-Ereignis beweist noch nicht, dass die eigenen Ressourcen des Händlers betroffen sind; prüfen Sie zuerst Umfang und betroffene Ressourcen, bevor Sie Verkehr umleiten.
 
-| Bedarf | Niedrigster passender Plan |
-|---|---|
-| Nur Abrechnungsfragen und Quota-Erhöhungen | Basic |
-| Technische Supportfälle rund um die Uhr für die Produktion | Business Support+ |
-| Ein benannter TAM und proaktive Architekturprüfungen | Enterprise Support |
-| Unternehmenskritischer Betrieb mit engster Zusammenarbeit | Unified Operations |
+AWS Trusted Advisor beantwortet eine andere Frage: „Hat unsere AWS-Konfiguration ein Problem oder eine Optimierungsmöglichkeit?“ Die Empfehlungen umfassen Kostenoptimierung, Leistung, Sicherheit, Fehlertoleranz, Service Limits und Operational Excellence. Basic Support bietet alle Prüfungen der Kategorie Service Limits sowie ausgewählte Sicherheits- und Fehlertoleranzprüfungen, teils mit manueller Aktualisierung. Business Support+, Enterprise Support und Unified Operations bieten sämtliche Trusted-Advisor-Prüfungen und API-Zugriff. Trusted Advisor ist ein Empfehlungsdienst; er setzt Behebungen nicht automatisch um und dient nicht als Ereignis-Feed für einen AWS-Ausfall.
 
-### AWS Trusted Advisor
+Das Vorfallsteam kann einer einfachen Belegreihenfolge folgen: Dokumentieren Sie betroffenes Konto, Region, Ressourcenkennungen, erste Beobachtungszeit, Fehlermeldung und jüngstes Änderungsfenster. Prüfen Sie AWS Health nach passenden kontospezifischen Ereignissen. Sehen Sie in den öffentlichen Status-Dashboards nach unabhängigen Ereignissen. Prüfen Sie anschließend vertrauenswürdige Betriebstelemetrie und einen Trusted-Advisor-Befund, falls die Ursache in der Konfiguration liegen könnte. Nennt ein AWS-Health-Hinweis eine Wartungsmaßnahme an einer Ressource, erfassen Sie Zieldatum und Verantwortlichen. Empfiehlt ein Trusted-Advisor-Befund eine Netzwerk- oder Sicherheitsänderung, validieren Sie sie vor dem Anwenden im eigenen Änderungsprozess. Behandeln Sie keinen der beiden Befunde als Anweisung für ungeprüfte Produktionsänderungen.
 
-**AWS Trusted Advisor** prüft Ihre AWS-Umgebung und gibt Empfehlungen, wenn Möglichkeiten bestehen, Geld zu sparen, Systemverfügbarkeit und Leistung zu verbessern oder Sicherheitslücken zu schließen. Zu den Kategorien gehören Kostenoptimierung, Leistung, Sicherheit, Fehlertoleranz, Service Limits (Quotas) und operative Exzellenz. Basic enthält einen Kernsatz an Prüfungen; Business Support+ und höhere Pläne erhalten alle Prüfungen und können sie über die AWS Support API nutzen.
+## Passende Hilfe für die Aufgabe finden
 
-### AWS Health
+AWS Prescriptive Guidance liefert Muster für Migration, Modernisierung und Betrieb. AWS Knowledge Center enthält Antworten auf häufige Fehler und Dienstfragen. AWS re:Post ist die Community-Frage-und-Antwort-Plattform von AWS, auf der sowohl AWS-Mitarbeitende als auch Community-Mitglieder beitragen. Dokumentation und Best-Practice-Leitfäden stehen auch ohne kostenpflichtigen technischen Supportplan bereit. Die praktische Reihenfolge lautet: genaue Dienstdokumentation und Fehlertext durchsuchen; passenden Knowledge-Center-Artikel lesen; Prescriptive Guidance für breitere Muster heranziehen; dann re:Post für Community-Diskussion nutzen. Für Produktionsprobleme, die einen AWS-Ingenieur erfordern, nutzen Sie einen Plan mit technischen Supportfällen.
 
-**AWS Health** bietet fortlaufende Transparenz über den Zustand Ihrer Ressourcen und der von Ihnen genutzten AWS-Dienste. Das **AWS Health Dashboard** zeigt Ereignisse an, die Ihr Konto betreffen, etwa einen Ausfall in einer AZ, geplante Wartungen oder erforderliche Maßnahmen, sowie den allgemeinen Dienststatus. Die **AWS Health API** ermöglicht automatisierte Reaktionen, zum Beispiel das Weiterleiten von Ereignissen an Amazon EventBridge und weiter in einen Chat-Kanal.
+Für externe Unterstützung umfasst das AWS Partner Network Beratungs- oder Managed-Service-Partner sowie Softwareanbieter. Ein Systems Integrator unterstützt bei Analyse, Migration oder verwaltetem Betrieb; ein Independent Software Vendor liefert ein Produkt, das auf AWS läuft oder sich damit integriert. AWS Marketplace ist ein Katalog zum Entdecken, Kaufen und Bereitstellen von Drittanbieter-Software, Daten und Diensten. Ein Marketplace-Produkt kann auf der AWS-Rechnung erscheinen, es können aber weiterhin die eigenen Supportbedingungen des Anbieters gelten. AWS Professional Services sind hauseigene spezialisierte Beratungsleistungen von AWS, kein Drittanbieter-Angebot im Marketplace.
 
-### Antworten finden, bevor Sie einen Fall eröffnen
+Melden Sie vermuteten Missbrauch aus AWS-Ressourcen über den Missbrauchskanal an das **AWS Trust and Safety Team**. Beispiele sind unerwünschte E-Mails, Port-Scans, Schadsoftware oder Denial-of-Service-Aktivität. Eine Abrechnungsfrage oder ein normaler Dienstausfall gehören in einen anderen Kanal. Sichern Sie beim Melden Quelladresse, Zeitraum, Ziel und relevante Logs und vermeiden Sie jede Interaktion mit dem mutmaßlichen Akteur. Ein normaler Supportfall ersetzt keine Meldung an Trust and Safety.
 
-| Ressource | Was sie bietet |
-|---|---|
-| **AWS-Dokumentation** und **Whitepaper** | Offizielle Referenz für jeden Dienst sowie Architekturleitfäden |
-| **AWS Prescriptive Guidance** | Erprobte Strategien, Leitfäden und Muster für Migrationen und Architekturen |
-| **AWS Knowledge Center** | Antworten auf die häufigsten Supportfragen |
-| **AWS re:Post** | Fragen und Antworten aus der Community unter Beteiligung von AWS-Experten |
-| **AWS Blogs** und **AWS Skill Builder** | Neuigkeiten, Beispiele und Schulungen |
+Für einen CLI-gestützten Eskalationsprozess rufen Sie zuerst aktuelle Dienst- und Kategoriecodes ab. Die folgende Leseabfrage erfordert Zugriff auf die Support API. Prüfen Sie den betroffenen Dienst und wählen Sie passende Kategorie- und Schweregradcodes, bevor Sie einen Fall anlegen.
 
-### Partner und Marketplace
-
-- Das **AWS Partner Network (APN)** umfasst **Systemintegratoren** (Beratungspartner, die Workloads entwerfen, migrieren und betreiben) sowie **Independent Software Vendors (ISVs)**, die Software verkaufen, die auf AWS läuft oder sich in AWS integriert. Partner erhalten Schulungen, Zertifizierungen und weitere Vorteile.
-- **AWS Marketplace** ist ein kuratierter digitaler Katalog mit Software, Daten und Diensten von Drittanbietern, die Sie auf AWS finden, kaufen, bereitstellen und verwalten können. Die Gebühren erscheinen auf Ihrer AWS-Rechnung, und der Dienst bietet Werkzeuge für Kostenmanagement, Governance und Berechtigungen.
-- **AWS Professional Services** und **AWS Solutions Architects** sind AWS-eigene Experten für größere Projekte und Designberatung.
-
-### Missbrauch melden
-
-Wenn AWS-Ressourcen für Missbrauch genutzt werden, etwa Spam, Port-Scanning, Denial of Service oder illegale Inhalte, melden Sie dies dem **AWS Trust and Safety Team**, unabhängig davon, ob es sich um Ihre eigenen Ressourcen oder die eines anderen Kunden handelt.
-
-## So funktioniert es in der Praxis
-
-Der Cloud-Manager hält die Support-Entscheidung fest.
-
-```text
-Anforderung                              Antwort
-Technische 24x7-Hilfe für den Checkout   AWS Business Support+ (Minimum)
-Benannter Kontakt für Architekturreviews AWS Enterprise Support (TAM)
-AWS-seitige Vorfälle für unsere Systeme  AWS Health Dashboard, Events an EventBridge
-Prüfungen zu Kosten, Sicherheit, Limits  Trusted Advisor, voller Umfang mit bezahltem Plan
-Entscheidung: Enterprise Support für das Produktionskonto
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
 ```
 
-### Einen Fall um 3 Uhr morgens eröffnen
+## Den Eskalationspfad auf den Checkout-Fall anwenden
 
-Mit dem neuen Plan öffnet der Bereitschaftstechniker das **Support Center**, wählt technischen Support, den Dienst (Amazon RDS) und den Schweregrad, der den Auswirkungen auf die Produktion entspricht. Der Fall lässt sich auch über die CLI eröffnen:
+Angenommen, der Händler bestätigt, dass sein eigener RDS-Endpunkt nicht erreichbar ist, während Health Checks der Anwendungsaufgaben fehlschlagen. Der Bereitschaftsingenieur erfasst Datenbankkennung, Region, Startzeit, Anwendungsfehler, letzte bekannte erfolgreiche Anfrage und jüngstes Deployment. Listet das AWS Health Dashboard ein betroffenes RDS-Objekt oder eine geplante Änderung, verknüpft der Ingenieur dieses Ereignis im Vorfallsprotokoll. Fehlt ein passendes Ereignis, beweist diese Abwesenheit noch keine korrekte Anwendungskonfiguration; setzen Sie die regulären Gesundheits- und Netzwerkprüfungen fort. Technische Fälle lassen sich nur öffnen, wenn der abonnierte Plan sie umfasst. Die Fallbeschreibung sollte Geschäftswirkung und beobachtete Belege enthalten statt bloß „Datenbank ausgefallen“.
 
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
-```
+Wünscht das Team 24x7-Zugang zu Ingenieuren, ist Business Support+ die passende aktuelle Planfähigkeit. Erfordert die Anforderung einen benannten technischen Kontoverantwortlichen für jährliche Architekturprüfungen, ist Enterprise Support die niedrigste klar passende Stufe. Unified Operations kommt in Betracht, wenn ein kritischer Workload eine tiefere laufende Betriebspartnerschaft, spezialisierte Ingenieure, Event-Management und vorbereitete Runbooks benötigt. Käufer sollten veröffentlichte Kosten und Leistungsumfang mit dem gewünschten Engagement vergleichen, statt eine Stufe nur nach dem Namen zu wählen. Kein Supportplan entbindet davon, Vorfallsverantwortung zu behalten, Wiederherstellungen zu testen und interne Änderungskontrollen einzuhalten.
 
-Die von diesem Befehl genutzte AWS Support API setzt einen kostenpflichtigen Support-Plan voraus.
+:::predict Ein Manager fordert zwei Kontrollen: eine Warnung bei geplanten AWS-Änderungen an einer RDS-Ressource und eine regelmäßige Prüfung auf unverschlüsselten Speicher oder andere Konfigurationsrisiken. Welche Dienste passen, und welcher Tarifhinweis zählt für technische Supportfälle?
+Nutzen Sie AWS Health (optional mit Amazon EventBridge) für AWS-seitige Ereignisse mit Bezug zu Konto oder Ressourcen. Nutzen Sie AWS Trusted Advisor für Konfigurationsempfehlungen. Basic Support umfasst keine technischen Fälle mit Cloud Support Engineers; ein aktueller kostenpflichtiger technischer Supportplan wie AWS Business Support+ bietet sie. Ein benannter TAM gehört zu Enterprise Support.
+:::
 
-### AWS-Health-Ereignisse weiterleiten
+:::warning Ereignis, Befund und Ingenieurantwort nicht verwechseln
+AWS Health meldet AWS-Ereignisse und betroffene Ressourcen. Trusted Advisor prüft Konfigurationen gegen Empfehlungen. Ein Supportfall verbindet berechtigte Kunden mit technischem AWS-Personal. Prüfen Sie stets, ob ein Ereignis wirklich Konto oder Ressource nennt, validieren Sie Befunde mit aktuellen Belegen und wählen Sie die Fall-Schwere anhand dokumentierter Auswirkung.
+:::
 
-Das Team erstellt eine EventBridge-Regel, die AWS-Health-Ereignisse für RDS und EC2 erkennt und an ein SNS-Topic für den Bereitschaftskanal sendet. Wenn AWS eine Wartung auf einem Datenbank-Host plant, sieht das Team dies Tage im Voraus statt erst während des Vorfalls.
-
-### Die erste Anlaufstelle für Entwickler
-
-Bevor Entwickler einen Fall eröffnen, prüfen sie das AWS Health Dashboard auf ein AWS-seitiges Ereignis, danach das Knowledge Center und die AWS-Dokumentation zur Fehlermeldung und anschließend re:Post. Die Architekturprüfung für das Weihnachtsgeschäft wird mit dem TAM vereinbart, der zudem eine gemeinsame Durchsicht der Trusted-Advisor-Ergebnisse organisiert.
-
-## Häufige Fehler
-
-- **Technische Supportfälle im Plan Basic erwarten.** Basic deckt Hilfe zu Konto und Abrechnung ab; technischer Support erfordert einen kostenpflichtigen Plan.
-- **Einen TAM in Business Support+ erwarten.** Ein benannter TAM ist ab Enterprise Support enthalten.
-- **Alte Plannamen verwenden.** Developer, Business und Enterprise On-Ramp laufen aus; lernen Sie das aktuelle Angebot.
-- **Trusted Advisor mit AWS Health verwechseln.** Trusted Advisor prüft Ihre Konfiguration; AWS Health meldet AWS-Ereignisse, die Sie betreffen.
-- **Missbrauch nur über einen Supportfall melden.** Missbrauchsmeldungen gehören an das AWS Trust and Safety Team.
-
-## Prüfungsschwerpunkt
-
-- Die aktuellen AWS-Support-Pläne vergleichen und den niedrigsten Plan wählen, der eine Anforderung erfüllt.
-- Wissen, was Trusted Advisor prüft und welche Pläne den vollständigen Satz an Prüfungen erhalten.
-- Das AWS Health Dashboard und die AWS Health API für Ereignisse erkennen, die Ihre Ressourcen betreffen.
-- Dokumentation, Prescriptive Guidance, Knowledge Center und re:Post als Selbsthilferessourcen identifizieren.
-- Die Rollen des APN, von Systemintegratoren, ISVs, AWS Marketplace und dem Trust and Safety Team erklären.
-
-## Zusammenfassung
-
-- Aktuelle Pläne: Basic, Business Support+, Enterprise Support und Unified Operations.
-- Business Support+ ergänzt technische 24x7-Hilfe; Enterprise Support ergänzt einen benannten TAM.
-- Trusted Advisor empfiehlt Verbesserungen für Kosten, Leistung, Sicherheit, Fehlertoleranz und Limits.
-- AWS Health zeigt AWS-Ereignisse mit Bezug zu Ihrem Konto an und kann Automatisierungen auslösen.
-- Partner, Marketplace, Dokumentation, re:Post und das Trust and Safety Team vervollständigen die Ressourcen.
+:::exam-lens CLF-C02 Lernziel clf-4.3: technische Ressourcen und Support-Optionen erkennen
+Basic deckt Konto- und Abrechnungshilfe sowie Quotenerhöhungen ab. Business Support+ bietet 24x7-Technikfälle und alle Trusted-Advisor-Prüfungen. Enterprise Support ergänzt einen benannten TAM und schnellere Reaktion bei produktionskritischen Fällen. Unified Operations bietet tiefere operative Beratung. Trusted Advisor prüft Konfigurationen, AWS Health meldet Dienst- und Kontoereignisse. Prescriptive Guidance, Knowledge Center und re:Post dienen der Selbsthilfe. AWS Marketplace bietet Drittanbieterprodukte, und AWS Trust and Safety nimmt Missbrauchsmeldungen entgegen.
+:::
