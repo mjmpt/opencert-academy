@@ -54,12 +54,12 @@ After discovering the portfolio, classify every application into one of seven st
 | Strategy | Nickname / meaning | Effort | Hospital portfolio example |
 |---|---|---|---|
 | **Rehost** | *Lift and shift* (move servers as-is to EC2) | Low / Fast | 92 in-house Java Linux servers moved rapidly before lease exit |
-| **Relocate** | *Hypervisor-level lift and shift* (move VMware cluster to VMware Cloud on AWS without modifying VMs) | Low / Fast | 60 small VMware VMs relocated intact |
+| **Relocate** | *Hypervisor-level lift and shift* (move a VMware cluster to a supported destination without modifying VMs) | Low application change | Assess whether the 60 small VMware VMs can move intact after the destination is confirmed |
 | **Replatform** | *Lift, tinker, and shift* (swap in managed services without changing core app code) | Medium | 24 self-managed PostgreSQL databases moved to **Amazon RDS** |
 | **Refactor** | *Re-architect* (redesign cloud-native with serverless/containers for agility & scale) | High | Core appointment-booking API redesigned in Phase 2 |
 | **Repurchase** | *Drop and shop* (replace custom/legacy software with a SaaS offering) | Medium | Legacy email and HR packages replaced with SaaS |
 | **Retain** | *Revisit* (keep on-premises for now due to hardware ties or compliance) | None now | 6 lab systems physically wired to local clinic devices |
-| **Retire** | Decommission unused systems immediately | Lowest | 18 zero-login reporting servers archived and shut off first |
+| **Retire** | Decommission unused systems after owner approval | No application migration | Review dependencies and retention for 18 reporting servers before taking them offline |
 
 ## Matching AWS migration services to workloads
 
@@ -69,7 +69,7 @@ After discovering the portfolio, classify every application into one of seven st
 
 ```text
 Hospital 4-wave migration sequence:
-- Wave 1 (Retire):                Shut down 18 unused servers immediately -> frees licenses
+- Wave 1 (Retire):                Validate dependencies, retention and service-owner approvals for the 18 candidates, then retire approved workloads
 - Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers; 60 VMware VMs only if a supported relocation destination is confirmed
 - Wave 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS for 24 PostgreSQL DBs + SaaS email/HR
 - Wave 4 (Refactor + Retain):     Modernize booking API post-exit; retain 6 hardware-bound lab systems

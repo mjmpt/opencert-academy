@@ -1,16 +1,41 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: ja
 title: "クラウドエコノミクス: 固定費と変動費、ライセンス、ライトサイジング"
 summary: "AWS への移行後に予算がどう変化するか、どのコストが消えるか、ライセンス選択が請求額にどう影響するか、そしてライトサイジング・自動化・マネージドサービスがなぜコスト削減につながるかを解説します。"
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
 ---
 
-## シナリオ
+:::brief CFO の 5 年間 TCO 比較
 
 ある製造業が 2 つの 5 年間予算を比較しています。オンプレミス予算には、サーバー更新、新しいストレージアレイ、電力、冷却、ラック領域、そして週の半分をハードウェア対応に費やすエンジニア 2 名の人件費が含まれています。一方、AWS Pricing Calculator で作成した見積もりには、コンピュート、ストレージ、データ転送の月額項目が並んでいます。CFO は AWS の見積もりの方が安く見えることに気付きつつも、見落としがあるのではないかと疑っており、既存のデータベースライセンスを持ち込めるかどうかも確認したいと考えています。そこで IT マネージャーに対し、どの数値が比較可能か、双方に隠れたコストは何か、移行後に AWS 請求額が膨らまないようどう管理するかを尋ねました。
 
-## 押さえておくべきこと
+:::
+
+## AWS のコストと TCO を左右する 3 つの基本要因
 
 ### 固定費と変動費
 
@@ -39,14 +64,14 @@ summary: "AWS への移行後に予算がどう変化するか、どのコスト
 
 最も見落とされやすいのがスタッフ工数です。エンジニア 2 名が週の半分をハードウェアに費やしているなら、それはフルタイム 1 名分の給与に相当しますが、明示的に書き出さない限り AWS の見積書には削減額として表れません。
 
-### ライセンス戦略
+## ライセンス戦略: BYOL、License Included、Dedicated Hosts
 
 - **既存ライセンスの持ち込み（BYOL）**: ライセンス条件で許可されている場合、すでに保有しているライセンスを AWS 上で利用します。物理ソケット数やコア数に紐付くライセンスもあります。**Dedicated Hosts** は顧客専用の物理サーバーを提供し、ソケット数やコア数を確認できるため、こうしたライセンス要件への適合に役立ちます。
-- **ライセンス込み（License included）**: Amazon EC2 上の Windows Server や Amazon RDS の一部データベースエンジンのように、時間料金にライセンスが含まれる方式です。ライセンス数の追跡が不要になり、リソースが稼働している間だけ支払います。
+- **ライセンス込み（License included）**: Amazon EC2 上の Windows Server や Amazon RDS の一部データベースエンジンのように、時間料金にライセンスが含まれる方式です。利用するサービスやイメージで、対象ライセンスの課金単位を確認します。別途ライセンスが必要な製品や、コンピュートを停止しても残る料金は見積もりに加えます。
 
 どちらが安いかは保有ライセンスとその条件によって異なります。試験では、両方の選択肢が存在することと、BYOL における Dedicated Hosts の役割を知っておく必要があります。
 
-### ライトサイジング
+## クラウド請求を抑える 3 つの運用レバー
 
 **ライトサイジング**とは、リソースのサイズやタイプを実際のワークロードに合わせる取り組みです。平均 CPU 使用率が 8% の大型インスタンスは、支払っている費用の大半を無駄にしています。クラウドでは停止と起動だけでインスタンスタイプを変更できるため、ライトサイジングはハードウェア交換プロジェクトではなく日常的な運用タスクになります。AWS Compute Optimizer や AWS Cost Explorer の推奨事項を使うと、負荷に対して大きすぎるインスタンスを特定できます。
 
@@ -54,9 +79,22 @@ summary: "AWS への移行後に予算がどう変化するか、どのコスト
 
 - **自動化**は、誰も使っていない時間帯にリソースを停止してコストを削減します。午後 7 時に停止し午前 7 時に起動する開発環境は、1 週間の約半分の稼働時間で済みます。
 - AWS CloudFormation による **Infrastructure as Code** を使えば、プロジェクト終了後にテスト環境全体を削除し、必要になったときに再構築できるため、使わない間の課金を防げます。
-- Amazon RDS、AWS Fargate 上の Amazon ECS、AWS Lambda などの**マネージドサービス**は、パッチ適用、バックアップ、サーバー管理をチームから取り除きます。時間単価は素の EC2 インスタンスより高い場合でも、スタッフ工数を含めた総コストでは安くなることがよくあります。
+- Amazon RDS、AWS Fargate 上の Amazon ECS、AWS Lambda などの**マネージドサービス**は、製品に応じてチームの運用作業を減らします。たとえば Amazon RDS ではバックアップの保持期間を選び、復元を検証します。Fargate や Lambda では AWS が実行環境のホストを運用し、利用者はアプリケーション、依存関係やデータを管理します。サービス料金と、チームに残る作業の両方を比較します。
 
-## 実際の仕組み
+## 明示した前提で Pricing Calculator の見積もりを作る
+
+CFO は合計額だけでなく入力前提も再現できる必要があります。次の料金はこの教材だけの架空の計画単位であり、AWS の現行価格や見積もりではありません。実際の Pricing Calculator ではリージョン、OS、インスタンスファミリー、ストレージ、転送先、サポート、割引を設定します。
+
+Web 層を通常は 2 台で月 730 時間、ピーク時だけ 6 台を追加して 90 時間稼働させる仮定にします。架空の単価を 1 インスタンス時間あたり 0.10 とすると、(2 × 730 + 6 × 90) × 0.10 = 200 計画単位です。誤って 8 台すべてを 730 時間起動した場合は 8 × 730 × 0.10 = 584、差は 384 になります。これは単純化したコンピュート費だけで、インスタンスファミリー、OS、EBS、ロードバランサー、税、割引などは含みません。
+
+ストレージ 2,000 GB 月を架空の 0.02/GB 月、送信転送 500 GB を 0.05/GB とすると、それぞれ 40 と 25、簡易小計は 265 計画単位です。データベース時間と容量、スナップショット、監視、サポートなどは別途加算します。5 年比較では低利用の 1 か月を 60 倍するのではなく、成長、季節ピーク、非本番スケジュール、保持期間、送信量をモデル化します。オンプレミスには更新、電力、場所、保守、人件費を含め、AWS では顧客側に残る運用業務も含めます。
+
+## ワークロードリスクに合わせて購入コミットメントを選ぶ
+
+購入方式は対象コンピュートの料金計算を変えますが、アプリケーションの信頼性を保証しません。使用量が不確かで短期なら On-Demand が出発点です。Cost Explorer で安定した時間あたり使用量を確認し、1 年または 3 年の契約を引き受けられるなら Savings Plans を比較します。Compute Savings Plans は対象コンピュート間で柔軟性があり、EC2 Instance Savings Plans はインスタンスファミリーとリージョンに結び付きます。Reserved Instances は一貫した EC2 構成と契約期間に対応する購入です。割引表示だけでなく契約期間と予測使用量を確認します。
+
+Spot は中断に耐えられる処理に限ります。チェックポイントがあり再実行できるレンダリングや変換処理なら候補になります。同期的な顧客セッションや唯一のチェックアウト DB を Spot に依存させません。メーカーの例では、常時利用の DB と Web 基準量を先に見積もり、季節の追加 6 台は通年利用に含めないで分けます。背景ジョブだけを Spot 候補として、代替容量と再開方法を記録します。
+
 
 IT マネージャーは、双方で同じ項目を数えるように比較表を作り直しました。
 
@@ -90,7 +128,11 @@ AWS（ライトサイジング後）
 4. **送信データ転送を見込む。** 毎日サプライヤーへ図面を送っているため、初稿で抜けていた送信データ転送費を見積もりに加えます。
 5. **毎月見直す。** 移行後は毎月 Cost Explorer と Compute Optimizer を確認し、遊休リソースは担当者が理由を説明するか削除します。
 
-## よくある落とし穴
+:::predict 確認する前に考えましょう。レガシーデータベースのライセンスが物理サーバーのソケット数とコア数に厳密に結び付いています。AWS で Bring Your Own License（BYOL）を適用できる可能性を評価する EC2 購入方式は何ですか。
+**Amazon EC2 Dedicated Hosts** です。物理ホストを専有し、ソケット数とコア数を確認できます。ただし実際の利用可否はライセンス条件で決まるため、ライセンス所有者が契約を確認します。
+:::
+
+:::warning クラウドエコノミクスの落とし穴
 
 - **サーバー見積書と AWS 見積もりをそのまま比べること。** スペース、電力、保守、スタッフ工数をオンプレミス側に含めた総所有コストで比較する必要があります。
 - **サーバーサイズを 1 対 1 でコピーすること。** オンプレミスサーバーはピークと将来の成長を見込んで大きめに構成されているため、実使用量を測ってライトサイジングします。
@@ -98,7 +140,9 @@ AWS（ライトサイジング後）
 - **BYOL が常に安いと思い込むこと。** Dedicated Hosts が必要になったりクラウド利用条件が絡んだりするため、ライセンス込みの方がシンプルで安い場合もあります。
 - **非本番環境を夜間も動かし続けること。** スケジュール停止や未使用環境の削除は、最も手軽に効果が出る削減策の 1 つです。
 
-## 試験のポイント
+:::
+
+:::exam-lens CLF-C02 Domain 1 (clf-1.4) の確認点
 
 - 固定費と変動費の違い、および CapEx から OpEx への移行を説明できるようにする。
 - データセンター費やハードウェア対応の人件費を含め、移行後に消えるコストや移動するコストを識別する。
@@ -106,10 +150,10 @@ AWS（ライトサイジング後）
 - BYOL、ライセンス込み、およびソケット・コア課金ライセンスにおける Dedicated Hosts の役割を理解する。
 - ライトサイジング、自動化、マネージドサービスがどのようにコストを下げるか説明できるようにする。
 
-## まとめ
 
 - オンプレミスは初期一括の固定費が中心であり、AWS は使った分だけ支払う変動費が中心です。
 - AWS の請求額を左右する主な要因は、コンピュート、ストレージ、送信データ転送の 3 つです。
 - 公平な比較には、スタッフ工数を含めた総所有コスト（TCO）を用います。
 - BYOL とライセンス込みの両方が利用でき、ソケット単位などのライセンスには Dedicated Hosts が役立ちます。
 - ライトサイジング、スケジュール停止、Infrastructure as Code、マネージドサービスにより、コストを実際の利用に見合った水準に保てます。
+:::
