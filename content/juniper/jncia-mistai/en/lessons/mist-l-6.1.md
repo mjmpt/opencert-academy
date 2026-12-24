@@ -4,30 +4,22 @@ exam: jncia-mistai
 exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
 objective_ids: [mist-6.1]
 lang: en
-title: "Location-based Services: Mist vBLE, asset visibility, and engagement"
-summary: "Mist patented virtual Bluetooth LE antenna array architecture, machine-learning location estimation, Asset Visibility, and vBLE User Engagement."
+title: "Mist location services and virtual beacon evidence"
+summary: "Distinguish Asset Visibility from Engagement and use a site-scoped read to verify virtual beacon definitions without claiming location accuracy."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/documentation/location-introduction/
-    title: "Location Introduction (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["virtual beacons", "Mist SDK"]
-  - url: https://www.mist.com/documentation/location-how-it-works/
-    title: "Location How It Works (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["eight unique directional antennas", "intercept"]
-  - url: https://www.mist.com/documentation/asset-tracking/
-    title: "Asset Tracking (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Asset Visibility", "vBLE Engagement", "listen mode"]
-  - url: https://www.mist.com/documentation/virtual-beacons/
-    title: "Virtual Beacons (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Virtual beacons", "immediate/near/far"]
-  - url: https://www.mist.com/documentation/enable-bluetooth-services-per-site/
-    title: "Enable Bluetooth Services per Site (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Engagement", "Asset Visibility"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/location-services/topics/task/add-virtual-beacons.html
+    title: "Add virtual beacons"
+    checked: 2026-12-23
+    expect: ["Location", "Live View"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/location-services/topics/concept/mist-loc-svcs-overview.html
+    title: "Mist location services overview"
+    checked: 2026-12-23
+    expect: ["location"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/automation-integration/topics/task/use-mist-api-reference.html
+    title: "Use the Mist API reference"
+    checked: 2026-12-23
+    expect: ["API reference", "region"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -36,110 +28,122 @@ status: draft
 
 ## Scenario
 
-A regional hospital wants two location capabilities across its main medical building without bolting hundreds of battery-powered Bluetooth beacons onto walls and replacing batteries every year. First, biomedical staff lose time every shift hunting for infusion pumps and mobile ultrasound carts across three wings. Second, patients arriving with the hospital's iOS or Android mobile app need indoor turn-by-turn wayfinding and automatic check-in notifications when they enter specific clinic waiting rooms. You need to explain how Juniper Mist's Virtual Bluetooth LE (vBLE) array works without physical beacons or RF calibration surveys, and how **Asset Visibility** and **vBLE User Engagement** differ in licensing, AP radio behavior, and client setup.
+A hospital's mobile application team reports that a check-in prompt is shown at the wrong room. The network team wants to know whether the virtual beacon record exists at the intended floorplan location before involving the app team. A read-only check can confirm the saved definition. It cannot prove that a handset received a proximity event or that the map coordinates match the physical room. Your job is to separate configuration, subscription, and observed location behavior.
 
 ## What you need to know
 
-### Mist vBLE architecture and machine learning
+### Two location use cases
 
-Traditional indoor location systems relied either on coarse Wi-Fi RSSI trilateration or on physical battery-operated BLE beacons that required manual placement, reprogramming, and battery maintenance. Juniper Mist embeds a patented **Virtual Bluetooth LE (vBLE)** antenna array directly inside Mist APs (and dedicated BT11 BLE beacons).
+Mist location services include **Asset Visibility** and **Engagement**. Asset Visibility helps locate Wi-Fi clients and compatible BLE-tagged assets. Engagement supports app experiences such as wayfinding and proximity messaging through an application integrated with the Mist SDK. They serve different workflows and may require different subscriptions. Check the organization's actual subscription and the site's enabled services before troubleshooting a missing result.
 
-How Mist vBLE calculates location:
+Mist APs provide BLE sensing capabilities used by the location service. A BLE asset tag advertises according to its own configuration; an app-based engagement experience depends on the client app and its integration. Turning on Bluetooth on a phone does not, by itself, make that phone a supported advertising asset tag. Avoid treating the two products as interchangeable or assuming that a visible floorplan object means a client app has received it.
 
-- **Directional multi-beam array**: Unlike single-antenna BLE designs, Mist uses a single transmitter driving **eight unique directional antennas**. Each directional beam produces a probability surface, and the Mist Cloud combines all probability surfaces to pinpoint the most likely coordinates on a scaled floorplan.
-- **Unsupervised machine learning without site surveys**: For each directional beam and device type, Mist continuously derives two path-loss constants: **path loss exponent (`ple`)** and **intercept** (expected signal strength at 1 meter from the antenna), accounting for AP orientation and ceiling height. As devices move, ML updates individualized path-loss formulas per mobile model (such as iPhone vs Android tablet) automatically, eliminating periodic BLE calibration surveys.
-- **Site enablement**: Bluetooth services are enabled per site (`Enable Bluetooth Services`) once licensed, and can be disabled on individual APs if required. Note that **Engagement** and **Asset Visibility** are **two separate subscriptions**.
+### Virtual beacons are software definitions
 
-### vBLE User Engagement and Virtual Beacons
+A virtual beacon (vBeacon) is a software object placed on a floorplan, rather than a separate battery-powered transmitter. The current workflow is in **Location > Live View**: choose the site and floorplan, then view or manage vBeacons on that map. The object can contain identifiers and placement-related properties. The user-facing app behavior depends on its own supported integration and configuration.
 
-**vBLE User Engagement** delivers indoor blue-dot wayfinding, proximity messaging, and dwell analytics for mobile devices running an application integrated with the **Mist SDK** (iOS or Android).
+A vBeacon record can be present while its floorplan position is wrong, while a relevant service subscription is absent, or while the mobile app does not consume the intended beacon. A cloud record is not a measurement of handset position. Before claiming a location fault, validate the site and floorplan, inspect the map placement, confirm relevant service entitlements, and obtain client-side evidence from the app owner.
 
-- **How it works**: The Mist AP's vBLE array operates in **transmit mode**, broadcasting directional BLE signals. The mobile app's Mist SDK collects BLE RSSI readings plus mobile phone sensor data and sends them to the Mist Cloud every second while the user moves.
-- **Virtual Beacons (vBeacons)**: Instead of mounting physical hardware beacons, admins place unlimited software **Virtual Beacons** anywhere on a floorplan (`Location > Live View > Beacons and Zones`) or automate them via REST API (for example, creating a 3 PM conference room beacon and replacing it at 5 PM for the next session).
-- **Proximity callbacks**: When a user's app enters a vBeacon's configured range (**immediate**, **near**, or **far**), the Mist SDK fires a notification callback (`onNotificationReceived` on Android, `didReceiveNotificationMessage` on iOS) to display a lock-screen or in-app message.
+### Read one site's definitions
 
-### Asset Visibility
+The official [Juniper Mist API workspace](https://www.postman.com/juniper-mist/mist-systems-s-public-workspace/documentation/sbkq1fm/mist-cloud-apis-2608-1-0?entity=request-224925-84448469-b2a0-4211-b0c1-3f15bfac6056) documents the `getSiteVirtualBeacons` site-scoped read:
 
-**Asset Visibility** locates and monitors physical equipment, Wi-Fi clients, and BLE-tagged assets (medical pumps, wheelchairs, warehouse pallets, hospital beds) on floorplans and across defined **Zones**.
+```http
+GET /api/v1/sites/:site_id/vbeacons
+```
 
-- **How it works**: Mist APs operate in **listen mode** to receive periodic BLE advertisement "chirps" from third-party BLE tags (such as Blue Vision, Kontakt.io, or Radius Networks tags). Mist recommends configuring tags above **100 ms** chirp intervals and **0 dBm** transmit power, balancing update responsiveness against tag battery life.
-- **Combined mode**: If a site enables **both** Asset Visibility and vBLE Engagement, the AP array splits time as a **part-time transmitter and part-time listener**; if Asset Visibility is the primary or sole use case, running in **listen mode** avoids unnecessary BLE transmissions.
-- **Live View and automation**: In `Location > Live View`, admins inspect named assets, current zone placement, **Location History**, and **RF Glasses** debugging overlays. In production deployments, organizations pull zone transitions and tag coordinates programmatically using Mist **APIs and Webhooks** (`location` / `BLE Asset RSSI` topics).
-- **Important phone caveat**: Turning on Bluetooth on a standard smartphone does **not** make the phone broadcast as a BLE tag; phones actively receive unless a third-party app explicitly configures them to transmit BLE advertisements.
+Use the API host that matches the real Mist portal region. HPE's API reference explains how to select the regional API endpoint and use the API reference. Do not assume every customer uses the global host. Keep the site ID from the ticket's verified site record, use a read-only credential with access only as broad as the task needs, and avoid putting tokens in shell history or lesson output.
+
+A simulated request, with the host and identifiers clearly replaced, is:
+
+```bash
+curl --fail-with-body -sS -H "Authorization: Token ${MIST_READ_TOKEN}" \
+  "https://${MIST_API_HOST}/api/v1/sites/${SITE_ID}/vbeacons"
+```
+
+Here `MIST_API_HOST` is the regional API hostname for the tenant, `SITE_ID` is the site's UUID, and `MIST_READ_TOKEN` is a protected local environment value. Never use a guessed UUID or copy a real tenant token into a ticket. The endpoint returns the site's virtual beacon collection. A record may include fields such as `uuid`, `major`, `minor`, `name`, `map_id`, `x`, and `y`. Verify the current response schema in the API reference before building an integration around it.
 
 ## How it works in practice
 
-Configure both Asset Visibility and vBLE User Engagement for the hospital's main wing:
+The ticket says “the Cardiology prompt appears near Radiology.” Keep the test read-only:
 
-Step 1: Verify the organization holds both **Asset Visibility** and **Engagement** subscriptions (`Organization > Subscriptions`), upload scaled floorplan images under `Location > Live View`, place APs accurately with ceiling height and orientation, and check **Enable Bluetooth Services** in Site Configuration.
+1. Confirm the customer tenant and portal region. Resolve the actual API hostname from that portal, then confirm the site ID from the ticket's site record. Do not substitute a different region or a similarly named test site.
+2. In **Location > Live View**, select that site and the intended floorplan. Inspect the vBeacon name and displayed map placement. Record which floorplan was selected.
+3. If using the API, issue the documented `GET /api/v1/sites/:site_id/vbeacons` for that site. Inspect only the relevant object's identity and placement fields. A successful response proves that the endpoint returned a definition, not that the app received an event.
+4. Compare the returned `map_id` and coordinates with the portal floorplan and the app team's observation. Ask the app team for the test client, app version, time, and observed behavior. Keep the output synthetic in training records.
+5. If the record points to another map or an unexpected area, capture the evidence and route a proposed correction through the normal change process. Do not make an edit while doing a verification read.
 
-Step 2: Configure the biomedical team's BLE asset tags at `> 100 ms` chirp intervals and `0 dBm` power, map tag MAC addresses to asset names (for example `Pump-ICU-04`), define `ICU-Wing` and `Storage-Bay` zones in Live View, and verify tag visibility with `Location History` and `RF Glasses`.
-
-Step 3: Create a Virtual Beacon for the Cardiology Waiting Room via UI (`Location > Live View > Beacons and Zones`) or query/manage vBeacons via the Mist REST API:
-
-```bash
-# Create a Virtual Beacon for Cardiology check-in via Mist REST API
-curl -sS -X POST \
-  -H "Authorization: Token ${MIST_ORG_TOKEN}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Cardiology-Check-In",
-    "message": "Welcome to Cardiology. Tap to complete mobile check-in.",
-    "url": "https://hospital.example.org/checkin",
-    "power": 18,
-    "power_mode": "custom",
-    "map_id": "a4386034-a10f-461a-99ef-33bc478b02a8",
-    "x_m": 42.5,
-    "y_m": 18.2
-  }' \
-  "https://api.mist.com/api/v1/sites/${MIST_SITE_ID}/vbeacons"
-```
+**Simulated output for training only:**
 
 ```json
-// Example vBeacon stats record returned by GET /api/v1/sites/:site_id/stats/vbeacons
+[
+  {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "major": 410,
+    "minor": 7,
+    "name": "Cardiology-Check-In",
+    "map_id": "00000000-0000-4000-8000-000000000002",
+    "x": 42.5,
+    "y": 18.2
+  }
+]
+```
+
+This output says that the simulated site collection includes one named definition associated with a synthetic map UUID. In the documented collection response, `x` and `y` are pixel coordinates. They still need to be compared with the selected floorplan. This does not prove a real location or successful phone notification.
+
+Separate identity matching from delivery testing. First, match the returned beacon UUID and its major and minor identifiers to the intended beacon shown for the confirmed site. Then compare `map_id` with the floorplan selected in **Location > Live View**. A matching name is insufficient because names can be reused or changed; a matching identifier still does not establish that the object is positioned on the intended room. If the returned `map_id` belongs to another floor, record the returned identifier, selected site, and floorplan evidence. Do not edit the record during the read. Submit a correction through the site's change process, then repeat the same scoped GET and verify the corrected map association in Live View.
+
+A separate client test is needed to evaluate delivery. Ask the application owner to identify the test device, app version, time window, and expected room. Have them observe whether the integrated app receives the intended beacon or prompt while the tester is at the mapped location. Compare that observation with the beacon identity and placement already checked. If the app does not receive it, investigate its Mist SDK integration and relevant service entitlement with the application team. Do not report the API record as proof of SDK delivery, and do not infer delivery failure from a map mismatch alone. These separate checks make the ticket actionable: one verifies the configuration identity, another verifies its map association, and the final one records actual client behavior.
+
+```oca-lab
 {
-  "name": "Cardiology-Check-In",
-  "uuid": "00000000-0000-1000-8000-000000000000",
-  "major": 0,
-  "minor": 0,
-  "message": "Welcome to Cardiology. Tap to complete mobile check-in.",
-  "power": 18,
-  "power_mode": "custom",
-  "x_m": 42.5,
-  "y_m": 18.2
+  "id": "mist-l-6-1-vbeacon-read",
+  "type": "branch",
+  "title": "Verify a virtual beacon without changing it",
+  "prompt": "The app team reports a misplaced check-in prompt. Choose the next action for a read-only investigation.",
+  "trademark": "HPE and Juniper are trademarks of Hewlett Packard Enterprise and Juniper Networks. OpenCert Academy is independent and is not affiliated with or endorsed by HPE or Juniper Networks.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "You have the confirmed tenant and site. Which API path is the documented site collection read?",
+      "choices": [
+        {"label": "GET /api/v1/sites/:site_id/vbeacons using the tenant's regional API host", "next": "d2", "verdict": "best", "outcome": "Scoped read selected", "explain": "The documented collection endpoint scopes the read to one site. Resolve the regional host from the actual portal."},
+        {"label": "POST to /api/v1/sites/:site_id/vbeacons to check whether the object is present", "verdict": "avoid", "outcome": "Write path selected", "explain": "POST is not the documented read path and can create a resource. Do not use a write operation for evidence gathering."},
+        {"label": "GET /api/v1/orgs/:org_id/vbeacons and infer the exact site from the response", "verdict": "avoid", "outcome": "Wrong scope", "explain": "The cited collection is site-scoped. Keep the test tied to the verified site in the ticket."}
+      ]
+    },
+    "d2": {
+      "prompt": "The response contains the beacon name, map_id, and coordinates. What can you conclude?",
+      "choices": [
+        {"label": "A definition was returned; compare its map placement and obtain app-side evidence before claiming delivery", "verdict": "best", "outcome": "Conclusion matches evidence", "explain": "A stored object is not proof of correct physical placement or a client app receiving a proximity event."},
+        {"label": "The client definitely received the prompt at the correct physical location", "verdict": "avoid", "outcome": "Claim exceeds evidence", "explain": "The API read establishes definition data only. It does not measure phone location or verify app behavior."}
+      ]
+    }
+  }
 }
 ```
 
-Step 4: Subscribe an asset-management webhook to receive real-time BLE asset zone updates without polling the dashboard.
+## Troubleshooting decision table
 
-### vBLE User Engagement vs Asset Visibility
-
-| Dimension | vBLE User Engagement | Asset Visibility |
+| Observation | Supported conclusion | Next evidence |
 |---|---|---|
-| Primary goal | Mobile wayfinding, proximity alerts, engagement analytics | Locating tagged physical assets & Wi-Fi/BLE clients |
-| AP vBLE array mode | Transmit mode (broadcasts directional BLE beams) | Listen mode (or part-time listener/transmitter if combined) |
-| Client / tag requirement | Mobile app integrating the **Mist SDK** | Physical BLE asset tags (>100 ms interval, 0 dBm recommended) |
-| Key configuration items | Virtual Beacons (vBeacons), `immediate`/`near`/`far` zones | Named BLE assets, Zones, Location History, RF Glasses |
-| Subscription | Dedicated Engagement subscription | Dedicated Asset Visibility subscription |
+| GET returns a vBeacon record | A definition is present in the selected site's response | Compare `map_id` and placement in **Location > Live View** |
+| No matching record appears | The selected site response did not include that match | Verify site, region, permissions, name, and current API schema |
+| Map placement looks correct | Portal depicts the definition at that map location | Test with the app team and capture client/time evidence |
+| Client did not show a prompt | A user-visible experience failed | Check app integration, service entitlement, client test, and relevant event evidence |
 
 ## Common pitfalls
 
-- **Assuming one BLE subscription covers both Asset Visibility and User Engagement.** Mist licenses **Engagement** and **Asset Visibility** as two separate subscriptions.
-- **Expecting employee or visitor smartphones with Bluetooth turned on to show up as tracked BLE asset tags.** Phones receive BLE by default and do not advertise like BLE asset tags unless a specialized app makes them transmit.
-- **Installing physical battery beacons alongside Mist APs for vBeacon messaging.** Mist's vBLE array and software Virtual Beacons replace physical battery beacons and can be created, moved, or deleted dynamically via the dashboard or REST API.
-- **Running manual periodic BLE calibration walks whenever furniture or partitions move.** Mist's machine learning continuously updates per-device `ple` and `intercept` path-loss models automatically.
-- **Relying on manual `Live View` inspection instead of APIs/Webhooks for production asset tracking.** Live View and `RF Glasses` are great for validation and debugging, while production workflows use Mist APIs and Webhooks.
+- **Using a write method to verify a record.** Keep this task to the documented scoped GET.
+- **Hardcoding a universal API hostname.** Mist API endpoints are regional; use the portal's region.
+- **Treating virtual beacon existence as proof of location accuracy.** Compare the floorplan and app observation.
+- **Assuming Asset Visibility and Engagement are the same service.** Confirm the requirement and subscription for the specific use case.
+- **Treating simulated values as production output.** The example is fabricated training data.
 
 ## Exam focus
 
-- Explain Mist's **vBLE antenna array** (single transmitter driving eight unique directional antennas), probability surfaces, and unsupervised ML (`ple` path loss exponent and `intercept` at 1 meter) without calibration surveys.
-- Contrast **vBLE User Engagement** (AP transmits, Mist SDK on mobile app sends RSSI + sensor telemetry every second, Virtual Beacons with `immediate`/`near`/`far` proximity) and **Asset Visibility** (AP listens for BLE tag chirps, zones, location history, RF Glasses).
-- Know that **Engagement** and **Asset Visibility** require separate subscriptions and change the AP array's transmit/listen behavior.
-- Remember that standard phones with Bluetooth enabled do not act as advertising BLE tags without an app explicitly transmitting.
+Explain the distinct purpose of Asset Visibility and Engagement. Identify **Location > Live View** as the portal place to inspect vBeacons on a selected site and floorplan. Recognize `GET /api/v1/sites/:site_id/vbeacons` as a read of one site's collection, use the customer's regional API host, and avoid extrapolating from record existence to subscription, position accuracy, or app delivery.
 
 ## Summary
 
-- Mist APs integrate an 8-beam directional vBLE antenna array and ML path-loss modeling (`ple` and `intercept`) to locate devices without battery beacons or site surveys.
-- Engagement and Asset Visibility are licensed separately and control whether the AP array transmits, listens, or splits time between both modes.
-- vBLE User Engagement uses the Mist SDK in mobile apps and software Virtual Beacons (`immediate`/`near`/`far`) for wayfinding and proximity notifications.
-- Asset Visibility tracks BLE asset tags (recommended >100 ms interval, 0 dBm) across floorplan zones using Live View, RF Glasses, APIs, and Webhooks.
+Virtual beacons are software definitions displayed on a selected floorplan. A site-scoped GET can verify the returned definition, while **Location > Live View** supports map inspection. Neither proves the client's physical position or app behavior. Confirm tenant, region, site, map, service entitlement, and client evidence before reporting a cause. Keep investigation commands read-only and use simulated output in training.

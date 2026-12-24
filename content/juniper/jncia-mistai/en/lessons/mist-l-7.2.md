@@ -4,34 +4,22 @@ exam: jncia-mistai
 exam_version: "not stated on the page (news list shows a JNCIA-MistAI exam update on 2025-03-06)"
 objective_ids: [mist-7.2]
 lang: en
-title: "Mist support options, updates, and documentation"
-summary: "Opening and tracking Mist support tickets and RMAs, controlling Mist Support Access, reviewing update advisories, and navigating documentation."
+title: "Mist support evidence and Junos read-only checks"
+summary: "Collect scoped AP and switch evidence, open a support ticket through current dashboard labels, and avoid treating missing telemetry as proof of hardware failure."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/documentation/open-support-ticket-2/
-    title: "How to Open a Support Ticket (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Support Tickets", "Urgent priority", "AP MAC address"]
-  - url: https://www.mist.com/documentation/historical-support-tickets/
-    title: "Historical Support Tickets (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["120 days", "archived"]
-  - url: https://www.mist.com/documentation/how-to-request-an-rma/
-    title: "How to Request an RMA (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["RMA", "MAC address"]
-  - url: https://www.mist.com/documentation/how-to-create-a-feature-request-on-the-mist-dashboard/
-    title: "How to Create a Feature Request on the Mist Dashboard (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["bulb symbol", "Product Management"]
-  - url: https://www.mist.com/documentation/block-juniper-mist-support-access-for-your-organization/
-    title: "Block Juniper Mist Support Access (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Support Access"]
-  - url: https://www.mist.com/documentation/november-7th-2024-updates/
-    title: "November 7th 2024 Updates (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["SIRT", "PBN", "Product Updates"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/hardware/ap43/shared-content/topics/task/ap-request-rma.html
+    title: "Request an RMA for an AP"
+    checked: 2026-12-23
+    expect: ["Support Tickets", "I still need to create a ticket", "Utilities", "Send AP Log to Mist"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-poe-interface.html
+    title: "show poe interface"
+    checked: 2026-12-23
+    expect: ["Operational status", "Power consumed", "IEEE PD Detected"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-lldp-neighbors.html
+    title: "show lldp neighbors"
+    checked: 2026-12-23
+    expect: ["Local Interface", "Chassis Id", "System name"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -40,87 +28,117 @@ status: draft
 
 ## Scenario
 
-During a campus switch and wireless rollout, one Mist AP fails to boot past a blinking LED pattern, a security officer asks how to verify Juniper SIRT security advisories for deployed EX switches and restrict Mist Support engineers from viewing the organization between cases, and a team lead wants to track weekly Mist Cloud changes plus submit a dashboard feature enhancement. You need to walk the operations team through every Mist support, update, and documentation workflow: opening and managing support tickets or RMAs, viewing archived tickets, toggling Support Access, checking Product Updates and SIRT/PBN advisories, and using the Mist documentation and ideas portals.
+An access point in a clinic is offline and staff report a flashing LED. The switch is reachable, but the ticket does not yet include port evidence. The support engineer needs a concise case with the device identity, observed symptom, and safe checks already performed. You will use Junos read-only commands for one physical port, interpret the fields conservatively, and follow the current Mist support flow. Missing LLDP or an empty output is a clue to investigate, not proof that the AP hardware has failed.
 
 ## What you need to know
 
-### Support tickets and RMA workflow
+### Build a useful support record
 
-Mist provides direct case management inside the dashboard under the **Question Mark (`?`)** menu in the upper-right corner (`? > Support Tickets`), or via email at `support@mist.com` (using your verified Mist account credentials). Recall from RBAC rules that **Super User** and **Network Admin (All Sites Access)** can open and update support tickets from the GUI, whereas site-restricted Network Admins, Helpdesk, and Observers cannot.
+Before opening a case, record the tenant and site, AP name and MAC address, approximate start time with time zone, exact LED behavior, whether the issue affects one or several devices, and the changes immediately before the incident. Keep observations separate from conclusions. “No LLDP neighbor appeared on this port at 09:14” is evidence. “The AP is dead” is a conclusion that needs more evidence.
 
-When clicking **Create a Ticket**, you choose the matching ticket type (**Subscriptions**, **Configuration Help**, **Problem**, or **Questions**). Key support details include:
+For an AP RMA request, HPE's current workflow asks for relevant device and diagnostic information. Useful evidence can include the AP MAC address, exact LED blink pattern or a short video, whether the switch sees the AP, PoE status, whether the device obtains an IP address, gateway reachability, and troubleshooting already performed. Include sanitized logs when available. Do not attach unrelated user data or secrets.
 
-- **24/7 Urgent priority**: Mist does not use a separate phone-intake hotline to open tickets; instead, for emergencies, you submit an **Urgent priority** ticket anytime (24/7) and can include a phone number or meeting invite so an engineer reaches out immediately.
-- **Additional email recipients**: Tickets support a comma-separated **CC (optional)** field (during creation or after the ticket is open) across Subscriptions, Configuration Help, Problem, and Questions cases.
-- **Hardware failure and RMA details**: To speed up troubleshooting or a Return Merchandise Authorization (**RMA**), open a support ticket specifying the defective device's **MAC address** and diagnostic facts: exact AP LED blink pattern (ideally a short 1-minute video), whether the switch port learns the AP MAC address, PoE power status, DHCP IP and Layer 3 gateway ping results, troubleshooting steps already tried, and device logs (note that logs cannot be pulled from a disconnected or dead unit).
-- **Historical ticket retention**: `? > Support Tickets` displays open and closed tickets in the UI for up to **120 days** (with timeframe filters up to a year for active/recent views); tickets older than 120 days are **archived** and can be retrieved by opening a support ticket.
+### Read-only Junos evidence
 
-### Support Access and Feature Requests
+On the switch that directly feeds the AP, first confirm the physical interface from the site record or wiring map. Then use supported read-only commands for that one interface:
 
-- **Blocking Support Access**: For strict security compliance, a Super User can disable Juniper Mist support engineers' visibility into the organization under `Organization > Settings > Support Access` by unchecking the support access box (and re-enabling it temporarily when troubleshooting requires live support inspection).
-- **Feature Requests**: Clicking the **bulb symbol** next to `?` in the upper-right corner opens the Mist Product Features portal (`ideas.mist.com`), where admins search existing ideas, **upvote** requests, or post new feature ideas reviewed and prioritized by Product Management.
+```junos
+show poe interface ge-0/0/12
+show lldp neighbors interface ge-0/0/12
+```
 
-### Update information and security advisories
+The Junos command reference documents `show poe interface [interface-name]` and `show lldp neighbors interface <interface-name>`. A platform may not support PoE, and an AP may be connected through an intermediate device. Check the switch model and topology before interpreting the result. Do not change port configuration as part of evidence collection.
 
-Because Mist Cloud deploys updates continuously via microservices, staying current on platform, firmware, and security notices relies on four built-in channels:
+For PoE, fields include **PoE Interface**, **Administrative status**, **Operational status**, **Operational status detail**, **Power limit on the interface**, **Power consumed**, **Class of power device**, and **PoE Mode**. Record the values exactly. For LLDP, useful fields include **Local Interface**, **Chassis Id**, **Port info**, and **System name**. A neighbor entry can corroborate that a device is advertising LLDP on the selected link. Absence can result from cabling, an intermediate device, LLDP configuration, a port mismatch, or an offline endpoint. It does not alone identify which cause applies.
 
-1. **Product Updates (Release Notes)**: Accessible via the `?` help menu, documenting weekly Mist Cloud features, UI changes, Marvis enhancements, and API updates (now hosted on Juniper's documentation portal).
-2. **Firmware Updates**: Accessible under `?` (to inspect the latest Production and previous releases) and `Organization > Site Settings` (showing firmware tags: `Production`, `rc2`, `rc1`, `Not Tagged`), with two-week advance notice before a release is marked Production.
-3. **Security Alerts**: Dedicated security advisories and an RSS feed covering platform and protocol vulnerabilities.
-4. **SIRT and PBN Reports**: By linking your Juniper Networks account (`Organization > Admin > Settings > Account Integration`), `Organization > Admin > Inventory > Installed Base` displays **Security Incident Response Team (SIRT)** advisories and **Proactive Bug Notifications (PBNs)** for Juniper devices, filtered by the running Junos OS version on connected devices, or by hardware model for disconnected inventory.
+### Current Mist ticket path
 
-### Mist documentation
+Open the help menu with `?`, then choose **Support Tickets** and **Create a Ticket**. Select the current ticket type that best matches the problem. The HPE workflow may offer a documentation search first. If it does not resolve the request, use **I still need to create a ticket**. Include a short summary, impacted sites or devices, the incident description, time context, and supporting evidence.
 
-The **Question Mark (`?`)** menu links directly to official **Mist Documentation**, which has been unified into **Juniper's documentation portal** alongside Juniper's broader product documentation (while Firmware Updates and Security Alerts remain in their dedicated locations). Inside the portal, admins can search across Wi-Fi, Wired, WAN, Access Assurance, Marvis, Location Services, and API references, and Marvis Conversational Assistant can also surface relevant Mist documentation links directly in response to admin queries.
+If logs are needed and the AP can still be reached, the AP page provides **Utilities > Send AP Log to Mist**. The documented operation takes about 30 seconds to one minute. Do not reboot the AP during that collection interval. A disconnected or powered-off device may not be able to send logs, so say so in the case rather than claiming that a log was collected.
+
+When hardware replacement may be appropriate, use the support case to document symptoms and request the vendor's assessment. Do not promise that an RMA will be approved from a single PoE or LLDP result. Support can ask for more evidence, and a suspected hardware issue should be compared with power, link, addressing, and site context.
 
 ## How it works in practice
 
-Execute the operations team's four support and governance tasks step by step:
+The AP at site `sim-clinic-east` is reported offline. The technician confirms switch port `ge-0/0/12` from the wiring record and runs only the two reads above.
 
-Step 1: Before opening an RMA ticket for the dead AP, gather the pre-ticket hardware checklist on the connected EX switch so support does not have to ask back-and-forth:
+**Simulated training output:**
 
-```junos
-# Check PoE power delivery, LLDP, and MAC learning on the switch port feeding the AP
+```text
 show poe interface ge-0/0/12
+PoE Interface             : ge-0/0/12
+Administrative status     : Enabled
+Operational status        : ON
+Operational status detail : IEEE PD Detected
+Power limit on the interface: 30.0W
+Power consumed            : 7.2W
+Class of power device     : 4
+PoE Mode                  : 802.3at
+
 show lldp neighbors interface ge-0/0/12
-show ethernet-switching table interface ge-0/0/12
+Local Interface : ge-0/0/12
+Chassis Id      : 00:11:22:33:44:55
+Port info       : eth0
+System name     : sim-ap-clinic-07
 ```
 
-Step 2: Click `? > Support Tickets > Create a Ticket`, choose **Problem**, paste the AP MAC address, LED pattern description, switch PoE/MAC output, and add the campus lead's email in **CC (optional)** (using **Urgent** priority only if an active site outage requires immediate 24/7 contact).
+This fabricated example shows PoE reported ON and an LLDP neighbor name. It does not prove that the simulated neighbor is the ticket's AP unless the chassis ID or other inventory identity matches. Nor does PoE ON establish that the AP booted fully or that its management path works. The operational detail should be included exactly and compared with current platform documentation.
 
-Step 3: After the case closes, enforce least-privilege vendor access under `Organization > Settings > Support Access` by unchecking the support access checkbox until the next support engagement.
+Next, confirm the AP identity against Mist inventory. If it is reachable enough to provide logs, use **Utilities > Send AP Log to Mist** and wait for the collection to finish before rebooting. Open `? > Support Tickets > Create a Ticket`, select the appropriate current type, and include the confirmed AP MAC, symptom timeline, exact switch outputs, and any known tests. If the documentation search does not answer the case, select **I still need to create a ticket**. Request support guidance on replacement only after the evidence is attached.
 
-Step 4: Review security and release readiness every Monday:
-- Open `Organization > Admin > Inventory > Installed Base` to check **SIRT** and **PBN** notices filtered to your switches' exact Junos OS releases.
-- Open `? > Product Updates` to review recent cloud enhancements (such as new Marvis Actions or webhook fields) and `?` Firmware notes before the weekly auto-upgrade window.
+```oca-lab
+{
+  "id": "mist-l-7-2-ap-support-evidence",
+  "type": "branch",
+  "title": "Prepare an AP support case",
+  "prompt": "An AP is offline. A switch is reachable and the exact port is confirmed. Choose the next evidence-based action.",
+  "trademark": "HPE and Juniper are trademarks of Hewlett Packard Enterprise and Juniper Networks. OpenCert Academy is independent and is not affiliated with or endorsed by HPE or Juniper Networks.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Which check collects useful evidence without changing the switch?",
+      "choices": [
+        {"label": "Run show poe interface ge-0/0/12 and show lldp neighbors interface ge-0/0/12, then record exact fields", "next": "d2", "verdict": "best", "outcome": "Scoped read-only evidence", "explain": "Both documented Junos commands can inspect one selected interface without changing configuration."},
+        {"label": "Disable and re-enable PoE on the port before recording its current state", "verdict": "avoid", "outcome": "Unapproved change", "explain": "That changes service and destroys the initial evidence. Gather the documented read-only output first."},
+        {"label": "Run show poe interface on every switch port and assume the AP is the first result", "verdict": "avoid", "outcome": "Scope is ambiguous", "explain": "Use the confirmed physical interface and correlate the returned neighbor identity with inventory."}
+      ]
+    },
+    "d2": {
+      "prompt": "The PoE output says ON, but no LLDP neighbor is listed. What should the technician conclude?",
+      "choices": [
+        {"label": "Record both observations, confirm topology and identity, then include them in the support case", "verdict": "best", "outcome": "Evidence kept separate from diagnosis", "explain": "Missing LLDP alone can have several causes and does not prove hardware failure."},
+        {"label": "Declare the AP hardware failed and promise an RMA", "verdict": "avoid", "outcome": "Diagnosis exceeds evidence", "explain": "PoE and LLDP are partial evidence. Support may need identity, LED, IP, gateway, and log details."}
+      ]
+    }
+  }
+}
+```
 
-### Mist support and update channels
+## Support evidence checklist
 
-| Channel / location | Purpose | Retention / cadence | Who can access / trigger |
-|---|---|---|---|
-| `? > Support Tickets` (`support@mist.com`) | Open cases, 24/7 Urgent priority, RMAs, CC recipients | Visible 120 days in UI; archived after | Super User & Network Admin (All Sites) |
-| `Organization > Settings > Support Access` | Enable or block Juniper Mist support access to the org | On-demand toggle | Super User |
-| Bulb icon (`ideas.mist.com`) | Submit or upvote product feature requests | Reviewed by Product Management | Mist portal admins |
-| `? > Product Updates` & Firmware notes | Weekly cloud release notes & AP firmware tags | Weekly cloud updates / 2-week Prod notice | All Mist admins |
-| `Inventory > Installed Base` (with Juniper account) | Device-specific SIRT security advisories & PBN reports | Continuous (filtered by Junos version if connected) | Admins with linked Juniper account |
+| Evidence item | Example | Why it helps |
+|---|---|---|
+| Device identity | AP name and MAC from inventory | Ties the case and switch observations to one device |
+| Time and symptom | LED description and first failure time | Establishes when and how the issue appears |
+| PoE output | Operational status and consumed power | Shows switch-reported power state on the selected port |
+| LLDP output | Chassis Id and System name if present | Helps correlate the link neighbor with the AP |
+| IP and gateway test | Result, source, and time | Adds management reachability context |
+| AP log | Sent through the AP page when available | Gives support device diagnostics; do not reboot during send |
 
 ## Common pitfalls
 
-- **Looking for a phone hotline number to open a standard Mist support ticket.** Mist opens tickets via `? > Support Tickets` or `support@mist.com`; urgent 24/7 incidents use an **Urgent priority** ticket with a contact number or meeting invite attached.
-- **Expecting closed support tickets from six months ago to appear directly in the UI list.** Tickets stay visible in `? > Support Tickets` for **120 days** and are archived afterward (retrievable by opening a ticket).
-- **Asking a site-restricted `Network Admin` or `Helpdesk` user to open a support ticket in the GUI.** Only `Super User` and `Network Admin (All Sites Access)` can open/update tickets from the Mist GUI.
-- **Submitting an RMA ticket without the defective device's MAC address, PoE status, or LED pattern.** Including the MAC address, LED pattern/video, switch MAC/PoE verification, and gateway ping speeds up RMA validation.
-- **Leaving Mist Support Access permanently enabled in regulated environments without policy review.** Uncheck `Support Access` under `Organization > Settings` when external troubleshooting is not active.
+- **Treating a missing LLDP entry as proof of AP hardware failure.** Check interface, topology, LLDP behavior, and identity.
+- **Calling PoE ON proof that the AP is healthy.** Power state does not establish boot, management, or service health.
+- **Changing the port while gathering evidence.** Keep first observations intact and use the site's change process for remediation.
+- **Using a broad or guessed port command.** Confirm the interface and use the documented interface argument.
+- **Rebooting during AP log transfer.** Wait for **Send AP Log to Mist** to finish.
+- **Stating an RMA is guaranteed.** Submit evidence and let support assess the request.
 
 ## Exam focus
 
-- Know how to open and manage **Support Tickets** (`? > Support Tickets` or `support@mist.com`), handle 24/7 **Urgent priority** requests, add `CC (optional)` recipients, and submit **RMA** details (MAC address, LED pattern, PoE/IP/logs).
-- Remember the **120-day** UI retention window for historical tickets (archived thereafter) and which roles can access GUI tickets (`Super User`, `Network Admin All Sites`).
-- Know where to block **Support Access** (`Organization > Settings`), submit feature requests (**bulb icon** -> `ideas.mist.com`), view **SIRT/PBN** advisories (`Inventory > Installed Base`), and find **Product Updates**, **Firmware Updates**, **Security Alerts**, and **Documentation** (`?` menu).
+Know the current `? > Support Tickets > Create a Ticket` path and the **I still need to create a ticket** step when the documentation search does not resolve the case. Recognize **Utilities > Send AP Log to Mist** and its collection interval. Identify valid scoped Junos reads and fields from PoE and LLDP output. Explain why a missing neighbor or a power indication is evidence to correlate, not a complete hardware diagnosis.
 
 ## Summary
 
-- Mist Support Tickets (`? > Support Tickets` or `support@mist.com`) support Subscriptions, Configuration Help, Problem, and Questions cases, 24/7 Urgent priority escalation, CC email recipients, and RMA requests.
-- Historical tickets remain visible in the dashboard for 120 days before archiving.
-- Super Users can block Juniper Mist Support Access under `Organization > Settings > Support Access`, and admins can submit or upvote ideas via the bulb icon.
-- Update and security channels include `?` Documentation and Product Updates on Juniper's documentation portal, Firmware release listings, Security Alerts, and Installed Base SIRT/PBN advisories.
+A useful support case joins verified AP identity, exact symptom and time, and scoped switch evidence. `show poe interface ge-0/0/12` and `show lldp neighbors interface ge-0/0/12` are read-only checks when run on the relevant Junos switch. Interpret the vendor fields conservatively. Use the current Mist support flow and wait for AP log collection before rebooting. Missing data narrows the investigation; it does not by itself prove failure.
