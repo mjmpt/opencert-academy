@@ -52,7 +52,7 @@ An **Amazon VPC** spans a single **AWS Region** with a chosen CIDR block (such a
   "mode": "flow",
   "platform": "Amazon VPC Multi-Tier Networking",
   "title": "How Route 53, IGW, Network ACLs, Security Groups, and NAT Gateway protect a 3-tier app",
-  "caption": "Route 53 directs users to the Internet Gateway, stateless NACLs deny hostile IPs at the public subnet edge, stateful Security Groups chain ALB -> App -> DB, and NAT Gateway gives private servers outbound-only patch access.",
+  "caption": "Route 53 resolves the hostname to the configured public ALB. The Internet Gateway carries public traffic, Network ACLs filter at subnet boundaries, and stateful Security Groups constrain access from ALB to application to database. Private servers can initiate outbound connections through the NAT Gateway.",
   "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "nodes": [
     { "id": "r53", "role": "Global DNS", "label": "Route 53 + IGW" },
@@ -68,7 +68,7 @@ An **Amazon VPC** spans a single **AWS Region** with a chosen CIDR block (such a
   "steps": [
     {
       "label": "1. Resolve portal.example.com with health-checked failover (Route 53 + IGW)",
-      "note": "Amazon Route 53 answers DNS queries and runs health checks to fail over automatically if eu-west-1 becomes unhealthy. Valid traffic enters the VPC through the Internet Gateway (IGW).",
+      "note": "Route 53 returns the configured ALB DNS answer. When the primary fails its configured health evaluation, failover routing can return the secondary record. Clients connect to the public ALB through the Internet Gateway (IGW).",
       "activeNodes": ["r53"],
       "states": { "r53": "Health check = Healthy" },
       "badge": "Public subnets have a route table entry pointing 0.0.0.0/0 -> IGW"
@@ -83,7 +83,7 @@ An **Amazon VPC** spans a single **AWS Region** with a chosen CIDR block (such a
     },
     {
       "label": "3. Chain stateful Security Groups and route patches via NAT Gateway",
-      "note": "The private app subnet has NO route to the IGW; its 0.0.0.0/0 route points to the NAT Gateway for outbound-only OS patching. sg-web allows inbound 8080 strictly from sg-alb.",
+      "note": "The private application subnet has no direct route to the IGW. Its 0.0.0.0/0 route points to the NAT Gateway so hosts can initiate outbound connections, for example to fetch OS patches. The NAT Gateway does not filter traffic by purpose. sg-web allows inbound 8080 only from sg-alb.",
       "activeNodes": ["pub", "app"],
       "activeEdge": "pub->app",
       "states": { "app": "Outbound-only via NAT GW" },

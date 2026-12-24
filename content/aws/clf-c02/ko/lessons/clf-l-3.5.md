@@ -101,7 +101,7 @@ status: draft
   "mode": "flow",
   "platform": "Amazon VPC Multi-Tier Networking",
   "title": "Route 53, IGW, Network ACL, Security Group, NAT Gateway로 3계층 app 보호",
-  "caption": "Route 53가 이용자를 Internet Gateway로 안내합니다. stateless NACL은 public subnet 경계에서 악성 IP를 거부하고 stateful Security Group은 ALB -> App -> DB로 연결됩니다. NAT Gateway는 private server의 outbound patch 연결을 제공합니다.",
+  "caption": "Route 53는 호스트 이름을 구성된 public ALB로 확인합니다. 공개 트래픽은 Internet Gateway를 거칩니다. Network ACL은 서브넷 경계에서 필터링하고 stateful Security Group은 ALB, 앱, DB 사이의 접근을 제어합니다. private 서버는 NAT Gateway를 통해 아웃바운드 연결을 시작할 수 있습니다.",
   "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "nodes": [
     {
@@ -145,7 +145,7 @@ status: draft
   "steps": [
     {
       "label": "1. health check failover로 portal.example.com 해석 (Route 53 + IGW)",
-      "note": "Amazon Route 53는 DNS query에 응답하고 eu-west-1이 비정상이면 자동 전환하는 health check를 실행합니다. 정상 traffic은 Internet Gateway(IGW)를 통해 VPC로 들어옵니다.",
+      "note": "Route 53는 구성된 ALB의 DNS 응답을 반환합니다. 기본 대상이 구성된 상태 평가를 통과하지 못하면 failover 라우팅은 보조 레코드를 반환할 수 있습니다. 클라이언트는 Internet Gateway(IGW)를 통해 public ALB에 연결합니다.",
       "activeNodes": [
         "r53"
       ],
@@ -169,7 +169,7 @@ status: draft
     },
     {
       "label": "3. stateful Security Group 연결과 NAT Gateway 경유 patch",
-      "note": "private app subnet에는 IGW 경로가 없습니다. 0.0.0.0/0은 OS patch용 outbound 전용 NAT Gateway를 가리킵니다. sg-web은 sg-alb에서 오는 inbound 8080만 허용합니다.",
+      "note": "private 앱 서브넷에는 IGW로 향하는 직접 경로가 없습니다. 0.0.0.0/0 경로는 NAT Gateway를 가리켜 운영 체제 패치 다운로드 같은 아웃바운드 연결을 시작할 수 있게 합니다. NAT Gateway는 트래픽 용도에 따라 필터링하지 않습니다. sg-web은 sg-alb에서 오는 인바운드 8080만 허용합니다.",
       "activeNodes": [
         "pub",
         "app"

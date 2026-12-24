@@ -52,7 +52,7 @@ Un VPC couvre une Région et utilise une plage CIDR choisie, ici `10.30.0.0/16`.
   "mode": "flow",
   "platform": "Amazon VPC Multi-Tier Networking",
   "title": "Comment Route 53, IGW, ACL réseau, groupes de sécurité et NAT Gateway protègent une application à trois niveaux",
-  "caption": "Route 53 oriente les utilisateurs vers l’Internet Gateway. Les ACL sans état bloquent les adresses hostiles à la limite du sous-réseau public. Les groupes de sécurité avec état relient ALB -> application -> base. NAT Gateway permet aux serveurs privés de télécharger les correctifs en sortie.",
+  "caption": "Route 53 résout le nom vers l’ALB public configuré. Le trafic public passe par l’Internet Gateway. Les Network ACL filtrent à la limite du sous-réseau et les Security Groups avec état contrôlent les accès de l’ALB vers l’application, puis vers la base. Les serveurs privés peuvent initier des connexions sortantes par NAT Gateway.",
   "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "nodes": [
     {
@@ -96,7 +96,7 @@ Un VPC couvre une Région et utilise une plage CIDR choisie, ici `10.30.0.0/16`.
   "steps": [
     {
       "label": "1. Résoudre portal.example.com avec basculement contrôlé (Route 53 + IGW)",
-      "note": "Amazon Route 53 répond aux requêtes DNS et exécute des contrôles de santé. Si eu-west-1 devient indisponible, le routage peut basculer vers la cible secondaire configurée. Le trafic valide entre dans le VPC par l’Internet Gateway (IGW).",
+      "note": "Route 53 renvoie la réponse DNS de l’ALB configuré. Si la cible principale échoue au contrôle d’état configuré, le routage de basculement peut renvoyer l’enregistrement secondaire. Les clients atteignent l’ALB public par l’Internet Gateway (IGW).",
       "activeNodes": [
         "r53"
       ],
@@ -120,7 +120,7 @@ Un VPC couvre une Région et utilise une plage CIDR choisie, ici `10.30.0.0/16`.
     },
     {
       "label": "3. Relier les Security Groups avec état et acheminer les correctifs via NAT Gateway",
-      "note": "Le sous-réseau privé de l’application n’a AUCUNE route vers l’IGW. Sa route 0.0.0.0/0 pointe vers NAT Gateway pour les correctifs du système en sortie uniquement. sg-web autorise le port entrant 8080 uniquement depuis sg-alb.",
+      "note": "Le sous-réseau privé de l’application n’a pas de route directe vers l’IGW. Sa route 0.0.0.0/0 pointe vers NAT Gateway pour permettre les connexions sortantes, par exemple pour télécharger les correctifs. NAT Gateway ne filtre pas selon l’usage du trafic. sg-web autorise le port entrant 8080 uniquement depuis sg-alb.",
       "activeNodes": [
         "pub",
         "app"
