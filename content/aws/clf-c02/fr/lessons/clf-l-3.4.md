@@ -1,14 +1,58 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: fr
 title: "Bases de données sur AWS : RDS, Aurora, DynamoDB et moteurs spécialisés"
 summary: "Bases auto-gérées ou managées, relationnel ou NoSQL, quel moteur spécialisé convient au cache, aux graphes ou aux documents, et comment AWS DMS déplace une base avec peu d'interruption."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Une entreprise de réservation de voyages fait tourner Oracle sur deux serveurs dans son propre centre de données. L'équipe base de données passe deux jours par trimestre à appliquer des correctifs et à vérifier les sauvegardes, et une panne de disque l'an dernier a provoqué six heures d'arrêt. La nouvelle application mobile a besoin d'un magasin pour le panier d'achat qui répond en quelques millisecondes, à n'importe quelle échelle, y compris pendant les ventes flash. L'équipe antifraude veut repérer les réseaux de comptes liés qui partagent des cartes, des appareils et des adresses. Le responsable des données reçoit un ticket : « Proposer une base de données pour chaque besoin, et un moyen de migrer Oracle avec moins d'une heure d'arrêt ».
+:::brief Modernisation de la base de données de réservation de voyages
+Une plateforme de réservation utilise Oracle sur deux serveurs sur site. L’équipe DBA passe deux jours par trimestre à appliquer des correctifs et tester les sauvegardes ; une panne de disque a causé six heures d’indisponibilité l’an dernier. L’application mobile a besoin d’un panier à accès par clé en quelques millisecondes, tandis que l’équipe fraude veut analyser les liens entre cartes, appareils et comptes. Le choix de bases AWS conçues pour chaque usage et d’AWS DMS doit réduire les week-ends de maintenance et limiter l’interruption de migration à moins d’une heure.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -63,38 +107,51 @@ Les bases **NoSQL** stockent les données dans des formats souples, comme des pa
 
 **AWS Database Migration Service (AWS DMS)** déplace les données d'une base source vers une cible sur AWS. La source reste en service pendant le transfert, et DMS peut continuer à répliquer les modifications jusqu'à la bascule, ce qui garde l'arrêt court. Il prend en charge les migrations **homogènes** (Oracle vers Oracle) et **hétérogènes** (Oracle vers Aurora PostgreSQL). Pour les migrations hétérogènes, l'**AWS Schema Conversion Tool** et la conversion de schéma DMS convertissent les objets de schéma et de code.
 
-## Comment cela fonctionne en pratique
+## Réduire l’interruption avec AWS Database Migration Service (AWS DMS)
 
-Le responsable des données rédige la proposition.
+AWS DMS charge les données puis capture les changements en continu pendant que la base source reste en ligne. Une migration homogène Oracle vers RDS Oracle conserve davantage de comportement du moteur. Une migration hétérogène Oracle vers Aurora PostgreSQL exige aussi une conversion et des essais de schéma ; DMS transporte les données, tandis que AWS Schema Conversion Tool ou DMS Schema Conversion aide à traiter procédures stockées et objets spécifiques au moteur.
 
-```text
-Besoin                        Service                       Raison
-Base de réservations (Oracle) Amazon RDS for Oracle,        Même moteur, correctifs et sauvegardes gérés, veille dans la 2e zone
-                              Multi-AZ
-Panier d'achat                Amazon DynamoDB, à la demande Millisecondes à toute échelle,
-                                                            sans serveurs, paiement à la requête
-Cache de session et recherche Amazon ElastiCache (Valkey)   Lectures en microsecondes pour les données chaudes
-Réseaux de fraude             Amazon Neptune                Requêtes de graphe sur les cartes,
-                                                            appareils et adresses partagés
-Migration                     AWS DMS, chargement complet   La source reste active, bascule en
-                              puis réplication continue     une courte fenêtre de changement
+La commande suivante lit la configuration d’une instance RDS de formation. Les résultats sont fictifs et ne prouvent ni un basculement réel, ni son temps de reprise, ni l’accès client à l’endpoint.
+
+```bash
+# Read the verified configuration of one training DB instance. This is a read-only request.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-### Le plan de bascule Oracle
-
-1. Créez l'instance RDS for Oracle en Multi-AZ, avec une durée de conservation des sauvegardes et une fenêtre de maintenance en dehors des heures de pointe des réservations.
-2. Créez une instance de réplication DMS, les points de terminaison source et cible, et une tâche avec **chargement complet et capture des modifications de données**.
-3. Laissez le chargement complet se terminer pendant que les réservations continuent sur les anciens serveurs. DMS applique ensuite les modifications en cours.
-4. Pendant la fenêtre de bascule, arrêtez les écritures sur la source, laissez DMS appliquer les dernières modifications, pointez l'application vers le point de terminaison RDS et testez.
-5. Gardez les anciens serveurs en lecture seule pendant une semaine, comme solution de repli.
-
-### Les réglages que l'équipe décide encore
-
-```text
-aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracle-se2 --db-instance-class db.m6i.xlarge --allocated-storage 500 --multi-az --backup-retention-period 14 --storage-encrypted --master-username admin --manage-master-user-password
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
 ```
 
-La commande montre ce qu'un service managé vous demande encore de décider : moteur, taille, stockage, Multi-AZ, durée de conservation des sauvegardes et chiffrement. Le mot de passe maître est stocké dans AWS Secrets Manager et non sur la ligne de commande.
+```text
+Correspondance de la base de réservation :
+- Réservations principales (Oracle) -> Amazon RDS for Oracle Multi-AZ (migration active via AWS DMS)
+- Panier de ventes flash -> Amazon DynamoDB (NoSQL serverless à la demande)
+- Cache de sessions et de recherche -> Amazon ElastiCache (Valkey)
+- Détection de réseaux de fraude -> Amazon Neptune (base de graphes)
+```
+
+## Séparer la protection contre le basculement de la capacité de lecture
+
+Un déploiement RDS Multi-AZ standard garde un standby synchrone dans une autre Availability Zone pour la disponibilité et le basculement géré. Ce standby n’est pas un endpoint de lecture pour les rapports. Une Read Replica réplique de façon asynchrone et peut servir des requêtes en lecture seule ; ses données peuvent donc être en retard. Un cluster RDS Multi-AZ est un type distinct avec un writer et deux reader instances. Vérifiez le type de déploiement au lieu de supposer que chaque option appelée Multi-AZ offre les mêmes capacités de lecture.
+
+Pour le système de réservation, le writer doit conserver la cohérence transactionnelle et un plan de reprise. Le panier avec trafic variable peut mieux correspondre au modèle key-value de DynamoDB. Pour les rapports multipliés par cinq, une Read Replica peut réduire la charge du writer si le délai de réplication est acceptable. Si les valeurs les plus récentes sont obligatoires, examinez d’abord plans de requête, index, connexions et fenêtre de traitement. Une replica ne corrige pas une requête qui balaie toutes les lignes.
+
+Le résultat simulé `Status: available`, `MultiAZ: true`, `Public: false` indique l’état disponible, l’option Multi-AZ activée et l’absence d’accessibilité publique déclarée. Il ne prouve ni qu’un failover a été exercé, ni son délai, ni que les rapports respectent une cible de latence. Les identifiants `ledger-train` et `abcexample` sont fictifs.
+
+## Planifier une migration de moteur comme un changement
+
+Avant le chargement complet, inventoriez les tables, volumes, dépendances et responsables de reprise. Vérifiez l’état de la tâche et les statistiques de tables, puis attendez que la capture de changements se rapproche de zéro. Comparez les nombres de lignes, testez des lectures applicatives et vérifiez que les écritures effectuées pendant l’essai apparaissent sur la cible. Fixez à l’avance la fenêtre de gel des écritures, le retard maximal acceptable et le propriétaire du retour arrière.
+
+Si la cible échoue aux contrôles, arrêtez le basculement et gardez la source comme writer de référence. Ne dirigez pas certains clients vers la cible pendant que d’autres écrivent encore sur la source. Après une écriture en production sur les deux bases, remettre seulement le DNS vers la source peut perdre ou séparer des données. Consignez chaque décision, comparez les résultats et ne basculez qu’après validation de l’application et du plan de reprise.
 
 ## Pièges courants
 
@@ -119,3 +176,15 @@ La commande montre ce qu'un service managé vous demande encore de décider : mo
 - DynamoDB est un NoSQL serverless avec une performance de l'ordre de la milliseconde à n'importe quelle échelle.
 - ElastiCache sert de cache, Neptune gère les graphes, DocumentDB gère les documents compatibles MongoDB.
 - AWS DMS migre des bases pendant que la source continue de tourner.
+
+:::predict Avant de vérifier : une application Amazon RDS doit basculer automatiquement si une AZ échoue et absorber cinq fois plus de requêtes de rapport en lecture seule sans surcharger la base principale. Quelles deux fonctions distinctes répondent à ces besoins ?
+RDS Multi-AZ fournit un standby synchrone et le basculement pour la haute disponibilité. RDS Read Replicas distribue les lectures de façon asynchrone et peut réduire la charge du writer.
+:::
+:::warning Pièges sur les bases de données
+- Multi-AZ répond à la disponibilité et au failover ; Read Replicas à la montée en charge des lectures.
+- Les jointures SQL complexes conviennent à RDS ou Aurora ; DynamoDB cible les accès par clé à grande échelle.
+- ElastiCache est un cache volatil, pas une base durable. MemoryDB vise le stockage durable en mémoire compatible Valkey/Redis.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.4) checkpoints
+RDS prend en charge les moteurs relationnels, Aurora est compatible MySQL/PostgreSQL, DynamoDB est NoSQL serverless, ElastiCache est un cache, MemoryDB une base en mémoire durable, Neptune une base graphe et DocumentDB des documents compatibles MongoDB. Multi-AZ assure le failover ; Read Replicas mettent les lectures à l’échelle. AWS DMS migre les bases ; utilisez la conversion de schéma quand le moteur change.
+:::
