@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: es
 title: "Planificar y optimizar la calidad: costo, cumplimiento y mejora"
-summary: "Gestione el costo de calidad, asegure el cumplimiento regulatorio y promueva la mejora continua desde las revisiones."
+summary: "Gestione el costo de la calidad, garantice el cumplimiento regulatorio e impulse la mejora continua desde las revisiones."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un año después del relanzamiento del tablero, el líder de calidad revisa el libro de costos. Las revisiones preventivas y pruebas de evaluación cuestan 50000 anuales. Los fallos internos detectados antes de lanzar cuestan 45000 en retrabajo. Los fallos externos que llegan a hospitales cuestan 60000 en soporte, créditos y una multa contractual. Una auditoría regulatoria halla completos los registros de calibración, pero archivado el historial de cambios en hilos de correo en lugar del sistema controlado. El líder debe optimizar el costo de la calidad, cerrar la brecha de archivo de cumplimiento y convertir las revisiones en mejoras que bajen el costo total.
+:::
 
-Un año después del relanzamiento del tablero, la líder de calidad revisa el libro de costos. Las revisiones de prevención y las pruebas de evaluación cuestan 50000 anualmente. Las fallas internas atrapadas antes de la versión cuestan 45000 en rehacer. Las fallas externas que llegan a hospitales cuestan 60000 en soporte, créditos y una penalización contractual. Una auditoría regulatoria también encuentra los registros de calibración completos pero el historial de cambios archivado en cadenas de correo en lugar del sistema controlado. La líder debe gestionar el costo de calidad como un problema de optimización, cerrar el vacío de archivo de cumplimiento y convertir las revisiones de calidad en mejora que reduzca el costo total en lugar de añadir peso al proceso.
+## Costo de calidad, cumplimiento y mejora
 
-## Lo que necesita saber
+### El costo de la calidad convierte la optimización en un problema numérico
 
-### El costo de calidad vuelve la optimización un problema de números
+**El costo de la calidad convierte la optimización en un problema numérico**: el costo de la calidad suma prevención, evaluación, falla interna y falla externa para optimizar el gasto en lugar de discutir opiniones. El libro registra prevención 20000, evaluación 30000, falla interna 45000 y falla externa 60000, sumando 155000 anuales. Domina la falla externa, señal de subinversión en prevención y evaluación. Trasladar 15000 hacia revisiones de diseño y pruebas automatizadas de reconstrucción reduce razonablemente las fallas internas y externas por encima del gasto añadido. La regla es marginal: invierta la siguiente unidad donde más baje el costo total y deténgase cuando prevenir cueste más que la falla evitada.
 
-**El costo de calidad vuelve la optimización un problema de números**: El costo de calidad suma los costos de prevención, evaluación, falla interna y falla externa para que el gasto en calidad pueda optimizarse en lugar de debatirse. El libro del tablero lee prevención 20000, evaluación 30000, falla interna 45000, falla externa 60000, lo cual suma 155000 anualmente. La falla externa domina, lo cual señala subinversión en prevención y evaluación pese a su costo visible. Desplazar 15000 hacia revisiones de diseño y pruebas automatizadas de reconstrucción plausiblemente reduce la falla interna y externa más de lo que cuesta el desplazamiento. La regla de optimización es marginal: gaste la siguiente unidad donde reduzca más el costo total y deténgase cuando la prevención adicional cueste más que la falla que elimina. Sin el libro, los debates de calidad intercambian anécdotas mientras la categoría costosa se oculta.
-
-Juzgue el costo de calidad según las cuatro categorías se sumen y el siguiente gasto siga la reducción marginal.
+Evalúe el costo de la calidad comprobando si se suman las cuatro categorías y el siguiente gasto sigue la reducción marginal.
 
 ### La sostenibilidad entra en el cuadro de costo de calidad
 
-**La sostenibilidad entra en el cuadro de costo de calidad**: El costo de calidad incluye consecuencias de desperdicio y rehacer más allá de las facturas. Las versiones rechazadas queman tiempo clínico hospitalario, las repeticiones de instrumentos consumen reactivos y los ciclos de parche de emergencia portan riesgo de incidentes. Las revisiones de calidad del tablero registran, por tanto, efectos de sostenibilidad junto al dinero: corridas repetidas evitadas, energía de ciclos de reconstrucción prevenidos y horas clínicas devueltas. Estas entradas fortalecen los casos de prevención que los costos puros de licencias subestiman, porque una revisión de diseño que impide un rechazo hospitalario ahorra horas clínicas en nueve sitios. La sostenibilidad también moldea las elecciones de herramientas, favoreciendo comprobaciones automatizadas que corren baratas sobre ciclos manuales que queman repetidamente tiempo escaso de especialistas. La calidad optimizada protege a pacientes, presupuestos y capacidad del personal juntos.
+**La sostenibilidad entra en el cuadro de costo de calidad**: el costo de calidad incluye desperdicios y retrabajos más allá de facturas. Entregas rechazadas consumen tiempo clínico hospitalario, corridas repetidas gastan reactivos y parches urgentes añaden riesgo operativo. Las revisiones registran efectos de sostenibilidad junto al dinero: repeticiones evitadas, energía ahorrada y horas clínicas devueltas. Esto fortalece casos de prevención que solo licencias subestiman y favorece verificaciones automatizadas frente a ciclos manuales repetitivos que agotan especialistas.
 
-Juzgue la integración de la sostenibilidad según el desperdicio evitado y las horas aparezcan junto al dinero en el libro de calidad.
+Evalúe la integración de sostenibilidad comprobando si desperdicios evitados y horas aparecen junto al dinero en el libro de calidad.
 
-### El cumplimiento regulatorio necesita evidencia controlada, no correo
+### El cumplimiento regulatorio exige evidencia controlada, no correo electrónico
 
-**El cumplimiento regulatorio necesita evidencia controlada, no correo**: El cumplimiento fracasa silenciosamente cuando la evidencia vive en lugares no controlados. Los registros de calibración estaban completos en sustancia, pero el historial de cambios residía en cadenas de correo en las que el auditor no podía confiar como registros controlados. El patrón correctivo es sistémico: defina la ubicación controlada por tipo de registro, migre el historial basado en cadenas, restrinja los derechos de edición y añada una comprobación de archivo a la puerta de lanzamiento. Las revisiones de cumplimiento muestrean entonces el sistema controlado directamente. Esto no es burocracia por sí misma. En un dominio regulado el registro es parte del producto, porque hospitales y reguladores actúan sobre el historial tanto como sobre la lectura actual. La disciplina de archivo en el lanzamiento impide hallazgos de auditoría que ninguna cantidad de ingeniería correcta puede compensar.
+**El cumplimiento regulatorio exige evidencia controlada, no correo electrónico**: el cumplimiento falla en silencio cuando la evidencia vive en sitios no controlados. La calibración estaba completa, pero el historial de cambios vivía en correos donde el auditor no puede confiar como registro controlado. La corrección es sistémica: definir la ubicación controlada por tipo de registro, migrar el historial, restringir edición y añadir control de archivo a la puerta de lanzamiento. En un entorno regulado el registro es parte del producto y la disciplina de archivo previene hallazgos que ninguna buena ingeniería compensa.
 
-Juzgue el cumplimiento según un auditor pueda muestrear registros controlados directamente sin pedir exportaciones de correo.
+Evalúe el cumplimiento comprobando si un auditor puede muestrear registros controlados directamente sin pedir exportaciones de correo.
 
-### La mejora continua procede de la evidencia de revisiones
+### La mejora continua surge de la evidencia de las revisiones
 
-**La mejora continua procede de la evidencia de revisiones**: Las revisiones continuas de calidad generan mejora cuando los hallazgos se convierten en cambios con propietario y efectos de costo esperados. Las revisiones del tablero producen tres mejoras: comprobaciones automatizadas de la convención de banderas en la canalización de construcción, una comprobación de archivo de calibración en la puerta de lanzamiento y guía de dotación para tiempos de respuesta desde la evidencia de gráficos de control. Cada mejora declara la categoría de falla que ataca y la línea del libro que debería reducir el próximo año. La disciplina de mejora también retira herramientas que dejan de ganar su costo. Revisar el propio sistema de calidad, anualmente, mantiene los procesos proporcionados cuando los patrones de falla cambian. La optimización de calidad es, por tanto, un circuito: medir el costo, mejorar el proceso que causa el costo dominante, volver a medir.
+**La mejora continua surge de la evidencia de las revisiones**: las revisiones generan mejora cuando sus hallazgos se vuelven cambios con propietario y efecto esperado en costo. Aquí producen tres mejoras: comprobaciones automatizadas de banderas en compilación, verificación de archivo de calibración en la puerta y guía de dotación basada en gráficos de control. Cada una nombra la categoría de falla que ataca y retira herramientas que ya no compensan su costo. Optimizar calidad es un ciclo: medir costos, mejorar el proceso que origina el gasto dominante y volver a medir.
 
-Juzgue la mejora según los hallazgos de revisión se conviertan en cambios con propietario que ataquen una categoría de costo nombrada.
+Evalúe la mejora comprobando si los hallazgos se convierten en cambios con propietario orientados a una categoría nombrada de costo.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del libro de costo de calidad y las acciones de mejora y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Comparación entre costos de prevención y costos de falla
 
-## Cómo funciona en la práctica
+Optimice el costo de calidad del tablero, cierre la brecha de cumplimiento y convierta las revisiones en acciones de mejora.
 
-Optimice el costo de calidad del tablero, cierre el vacío de archivo de cumplimiento y convierta las revisiones en acciones de mejora.
-
-1. Sume el costo de calidad por categoría e identifique el costo dominante de falla que impulsa el total.
-2. Desplace el gasto hacia prevención y evaluación donde la reducción marginal de fallas exceda el costo añadido.
-3. Añada al libro de calidad el desperdicio de rehacer, las corridas repetidas y las horas clínicas junto a los costos monetarios.
-4. Mueva el historial de cambios al sistema controlado con derechos de edición y una comprobación de archivo en la puerta de lanzamiento.
-5. Convierta los hallazgos de revisión en mejoras con propietario, cada una que ataque una categoría de costo nombrada.
-6. Vuelva a medir el libro el próximo trimestre y retire las actividades de calidad que ya no se paguen a sí mismas.
+1. Sume el costo de la calidad por categoría e identifique la falla dominante.
+2. Traslade gasto hacia prevención y evaluación donde la reducción marginal de fallas supere el costo añadido.
+3. Añada desperdicio por retrabajo, repeticiones y horas clínicas junto a los costos monetarios.
+4. Migre el historial de cambios al sistema controlado con control de edición y verificación en puerta.
+5. Convierta hallazgos de revisión en mejoras con propietario dirigidas a una categoría concreta de costo.
+6. Vuelva a medir el libro el trimestre siguiente y retire actividades que ya no resulten rentables.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+libro de costo de la calidad (extracto, anual)
+prevención 20000, evaluación 30000, falla interna 45000, falla externa 60000
+total 155000, la falla externa es el 39 por ciento del total
+decisión: sumar 15000 a prevención, verificaciones automatizadas de banderas y reconstrucción
+sostenibilidad: corridas repetidas evitadas y horas clínicas registradas por versión
+cumplimiento: historial de cambios migrado, verificación de archivo en puerta activa
 ```
 
-El libro vuelve el argumento de optimización aritmética en lugar de retórica. La falla externa en sesenta mil contra cincuenta mil de prevención y evaluación prueba que el balance actual compra la falla cara. El desplazamiento de quince mil se justifica por la categoría que ataca y la nueva medición del próximo trimestre probará la afirmación. Migrar el historial de cambios cierra el hallazgo de auditoría en su raíz sistémica en lugar de disculparse por el archivo en correo.
+El libro convierte la optimización en aritmética. Una falla externa de sesenta mil frente a cincuenta mil en prevención y evaluación demuestra que el equilibrio actual paga fallas con creces. El ajuste de quince mil se justifica por la categoría que ataca y la remediación del próximo trimestre pondrá a prueba esa afirmación. Migrar el historial cierra el hallazgo en su causa raíz.
 
 | Categoría | Costo | Señal de optimización |
 |---|---|---|
-| Prevención más evaluación | 50000 | Subfinanciado frente a la falla |
-| Falla interna | 45000 | Rehacer todavía alto |
-| Falla externa | 60000 | Dominante, atacar primero |
+| Prevención más evaluación | 50000 | Subfinanciada frente a fallas |
+| Falla interna | 45000 | Retrabajo aún alto |
+| Falla externa | 60000 | Dominante, atender primero |
 
-## Errores comunes
+## Dónde fallan los planes de proyecto
 
-- **Debatir la calidad sin el libro.** Las anécdotas protegen las actividades favoritas mientras el costo dominante se oculta.
-- **Más prevención en todas partes.** El gasto más allá del beneficio marginal eleva el costo total mientras parece virtuoso.
-- **Cumplimiento por correo.** La sustancia correcta en lugares no controlados todavía fracasa en la confianza de auditoría.
-- **Revisiones que archivan hallazgos.** La salida de revisión no convertida es teatro de mejora con actas adjuntas.
-- **Ignorar los costos de desperdicio.** Las horas de rehacer y las corridas repetidas pertenecen a la economía de calidad.
+- **Debatir calidad sin libro de costos.** Anécdotas protegen actividades favoritas mientras el gasto dominante se oculta.
+- **Más prevención en todo.** Gastar más allá del beneficio marginal sube el costo total.
+- **Cumplimiento por correo.** Sustancia correcta en ubicaciones sin control falla igualmente en auditoría.
+- **Revisiones que solo archivan hallazgos.** Resultados sin convertir en acciones son teatro con actas.
+- **Ignorar costos de desperdicio.** Horas de retrabajo y repeticiones pertenecen a la economía de la calidad.
 
-## Enfoque del examen
+:::predict Finanzas pregunta por qué el proyecto presupuesta tiempo extra para pruebas automatizadas, revisión entre pares y controles de sesgo de IA antes del lanzamiento. ¿Cómo lo justifica el Costo de la Calidad (COQ)?
+Los costos de prevención y evaluación (costo de conformidad) son mucho menores que los **costos de falla** internos y externos (retrabajo, caídas en producción, multas regulatorias, pérdida de clientes y daño reputacional) cuando los defectos escapan.
+:::
 
-- Sume las cuatro categorías de costo de calidad y optimice en el margen.
-- Incluya desperdicio, rehacer y tiempo clínico en el costo de calidad, con efectos de sostenibilidad declarados.
-- Mantenga la evidencia de cumplimiento en sistemas controlados muestreados directamente por auditores.
-- Convierta los hallazgos de revisión en mejoras con propietario que ataquen categorías de costo nombradas, y luego vuelva a medir.
+:::warning Verifique el cumplimiento junto con los defectos de producto
+Un entregable puede superar todas las pruebas funcionales y aun así incumplir normas de accesibilidad, privacidad o sostenibilidad. Incluya criterios de cumplimiento explícitamente en listas de verificación y auditorías de calidad.
+:::
 
-## Resumen
+### Equilibrio entre presupuesto de prevención y exposición al riesgo
 
-- El costo de calidad vuelve la optimización un problema de números: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La sostenibilidad entra en el cuadro de costo de calidad: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El cumplimiento regulatorio necesita evidencia controlada, no correo: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La mejora continua procede de la evidencia de revisiones: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el libro de costo de calidad y las acciones de mejora en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Ajuste la inversión en calidad en proporción al costo de la falla. Un dispositivo de seguridad del paciente o un libro financiero regulado exige verificación rigurosa, trazabilidad y auditorías independientes, mientras un prototipo interno desechable admite comprobaciones ligeras sin comprometer seguridad ni privacidad.
+
+### Cierre la brecha de auditoría y pruebe la inversión en calidad
+
+El líder de calidad posee el libro de costos y el registro de acciones correctivas. El gerente de lanzamientos posee la nueva verificación de archivo en sistema controlado y el custodio de calibración traslada el historial desde hilos de correo hacia ese sistema. Antes de la próxima puerta, el custodio debe vincular cada cambio con su registro de calibración mientras el control de acceso impide ediciones sin rastro. El auditor debe muestrear directamente el sistema controlado sin pedir exportaciones de correo.
+
+El libro sirve como línea base: 20,000 de prevención más 30,000 de evaluación, 45,000 de falla interna y 60,000 de falla externa, para un total anual de 155,000. El líder puede mover 15,000 hacia revisión de diseño y pruebas automatizadas de reconstrucción, pero no debe declarar ahorros antes de observar resultados. En la próxima revisión trimestral, compare las cuatro categorías con esta línea base y compruebe si la falla interna y externa combinadas bajaron más de los 15,000 añadidos. Si no lo logran, revise la intervención en lugar de sostenerla solo por estar aprobada. Registre cada hallazgo con propietario, fecha límite, categoría objetivo y próxima fecha de medición.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Sumar las cuatro categorías del costo de calidad y optimizar en el margen.
+- Incluir desperdicio, retrabajo y tiempo clínico en el costo de calidad junto con sostenibilidad.
+- Mantener evidencia de cumplimiento en sistemas controlados muestreados directamente por auditores.
+- Convertir hallazgos en mejoras con propietario sobre categorías de costo y volver a medir.
+:::

@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: es
 title: "Desarrollar y gestionar el alcance: definición y acuerdo"
 summary: "Defina el alcance del proyecto, obtenga el acuerdo de las partes interesadas y proteja el límite acordado."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un grupo hospitalario firma un contrato para entregar un registro electrónico de pacientes en clínicas ambulatorias. La declaración de alcance promete registro, citas y notas clínicas. Seis semanas después de iniciar el diseño, los gerentes de clínica solicitan pantallas para sala de espera, sugerencias de códigos de facturación y cartas automáticas de derivación, cada una descrita como un pequeño añadido. El proveedor cotiza cada una como cambio. El patrocinador insiste en que el contrato ya cubre todo lo que hace un sistema moderno de registros. El gerente del proyecto debe elaborar una definición de alcance suficientemente precisa para zanjar inclusiones y exclusiones, obtener acuerdo registrado de las partes interesadas y dar a todo añadido posterior una ruta justa y visible.
+:::
 
-Un grupo hospitalario firma un contrato para entregar un registro electrónico de pacientes para clínicas ambulatorias. La declaración de alcance promete registro, programación y notas. Seis semanas después del inicio del diseño, las gerencias de clínica solicitan pantallas de sala de espera, indicaciones de códigos de facturación y cartas automáticas de derivación, cada una descrita como una adición pequeña. El proveedor valora cada una como un cambio. El patrocinador insiste en que el contrato ya cubre cualquier cosa que hace un sistema moderno de registros. La gerente del proyecto debe producir una definición de alcance lo bastante precisa para resolver inclusiones y exclusiones, obtener un acuerdo registrado de partes interesadas y dar a cada adición posterior una ruta justa y visible.
+## Definición y acuerdo del alcance del proyecto
 
-## Lo que necesita saber
+### La definición de alcance separa incluido, excluido y supuesto
 
-### La definición del alcance separa incluido, excluido y supuesto
+**La definición de alcance separa incluido, excluido y supuesto**: una definición útil de alcance lista qué entregará el proyecto, qué no entregará explícitamente y qué supuestos y restricciones utiliza. Incluido aquí significa registro, citas y notas clínicas con interfaces nombradas. Excluido significa pantallas de sala de espera, sugerencias de facturación y cartas de derivación, por razonables que parezcan. Los supuestos abarcan preparación de equipos en clínicas y capacidad de red. La lista de exclusiones trabaja más que cualquier otra sección, porque todo añadido disputado afirma invariablemente que obviamente estaba incluido. Las exclusiones acordadas por escrito convierten discusiones posteriores en simples consultas en lugar de concursos de memoria. Los supuestos protegen al equipo si falla una condición esperada, dando base factual a la ruta de cambio en vez de buscar culpables.
 
-**La definición del alcance separa incluido, excluido y supuesto**: Una definición útil del alcance enumera lo que el proyecto entregará, lo que explícitamente no entregará y los supuestos y restricciones en los que se apoya. Incluido aquí significa registro, programación y notas de clínica con interfaces nombradas. Excluido significa pantallas de sala de espera, indicaciones de facturación y cartas de derivación, por razonables que suenen. Los supuestos cubren la disposición del hardware de clínica y la capacidad de red. La lista de excluidos hace más trabajo que cualquier otra sección, porque las adiciones disputadas suelen afirmar que obviamente estaban incluidas. Las exclusiones acordadas por escrito convierten los argumentos posteriores de concursos de memoria en consultas. Los supuestos protegen al equipo cuando una condición de la que se dependía falla, lo cual da a la ruta de cambio una base factual en lugar de un intercambio de culpas.
+Evalúe una definición de alcance comprobando si un punto disputado puede resolverse consultando las listas de incluido, excluido o supuestos.
 
-Juzgue una definición de alcance según un elemento disputado pueda resolverse por consulta en incluidos, excluidos o supuestos.
+### Acuerdo significa aceptación registrada por quienes tienen derecho de decisión
 
-### El acuerdo significa aceptación registrada por quienes poseen derechos de decisión
+**Acuerdo significa aceptación registrada por quienes tienen derecho de decisión**: el acuerdo de partes interesadas no es un aplauso tras una presentación. Es aceptación registrada de los roles con derechos de decisión: el patrocinador para el alcance financiado, los líderes clínicos para el alcance del flujo clínico y el proveedor para el alcance de entrega. El proyecto hospitalario reúne firmas o aprobaciones registradas sobre una versión fechada del alcance, anotando disensos y resolviéndolos con fallo del patrocinador cuando corresponde. Aceptar la versión uno no congela el proyecto; establece la línea base contra la que se compara todo cambio. Sin acuerdo registrado, cada parte carga un alcance privado y cada reunión de diseño renegocia el límite de memoria. La disciplina de línea base hace segura y ordenada la flexibilidad posterior.
 
-**El acuerdo significa aceptación registrada por quienes poseen derechos de decisión**: El acuerdo de partes interesadas no es el aplauso en una presentación. Es la aceptación registrada de los roles que poseen derechos de decisión: el patrocinador para el alcance financiado, los líderes de clínica para el alcance del flujo clínico y el proveedor para el alcance de entrega. El proyecto hospitalario recopila firmas o aprobaciones registradas contra una versión fechada del alcance, con el disenso anotado y resuelto por fallo del patrocinador donde sea necesario. El acuerdo sobre la versión uno del alcance no congela el proyecto; establece la línea base contra la que cada cambio se compara. Sin un acuerdo registrado, cada parte porta un alcance privado y cada reunión de diseño renegocia el límite desde la memoria. La disciplina de línea base es lo que vuelve segura la flexibilidad posterior en lugar de caótica.
+Evalúe el acuerdo comprobando si existe aceptación fechada de cada titular de derecho de decisión para la misma versión.
 
-Juzgue el acuerdo según exista aceptación fechada de cada titular de derecho de decisión para la misma versión.
+### Los límites se prueban pronto con ejemplos concretos
 
-### Los límites se prueban con ejemplos concretos temprano
+**Los límites se prueban pronto con ejemplos concretos**: las declaraciones abstractas ocultan divergencias hasta la construcción. Probar el límite con ejemplos concretos las expone en la semana seis en lugar del mes nueve. El gerente recorre diez elementos límite con cada grupo de partes interesadas: pantallas de sala de espera, sugerencias de facturación, cartas de derivación, recordatorios por mensaje de texto y seis más, registrando si entran o quedan fuera. Los gerentes de clínica descubren que sus inclusiones supuestas están en la lista de exclusiones mientras aún es barato conversar. El proveedor descubre que la lista de exclusiones lo protege de crecimiento impago. Probar ejemplos convierte el alcance de prosa en un modelo mental compartido y sus resultados ajustan la declaración antes de aprobar la línea base.
 
-**Los límites se prueban con ejemplos concretos temprano**: Las declaraciones abstractas de alcance ocultan la divergencia hasta la construcción. Probar el límite con ejemplos concretos la expone en la semana seis en lugar del mes nueve. La gerente recorre con cada grupo de partes interesadas diez elementos limítrofes: pantallas de sala de espera, indicaciones de facturación, cartas de derivación, recordatorios por texto al paciente y seis más, registrando dentro o fuera por cada uno. Las gerencias de clínica descubren que sus inclusiones supuestas residen en la lista de excluidos mientras sus firmas todavía son baratas de debatir. El proveedor descubre que la lista de excluidos lo protege de la expansión no pagada. La prueba con ejemplos convierte el alcance de prosa en un modelo mental compartido y los resultados enmiendan la declaración de alcance antes de la aprobación de la línea base.
-
-Juzgue la prueba de límites según los elementos limítrofes se clasificaron por escrito con cada grupo de partes interesadas.
+Evalúe la prueba de límites comprobando si los elementos fronterizos se clasificaron por escrito con cada grupo.
 
 ### El alcance se gestiona continuamente tras el acuerdo
 
-**El alcance se gestiona continuamente tras el acuerdo**: El acuerdo inicia la gestión del alcance en lugar de terminarla. La gerente revisa la aptitud del alcance en cada puerta de diseño, comprueba las solicitudes nuevas contra la línea base y encamina las adiciones genuinas mediante el control de cambios con las consecuencias de costo y cronograma declaradas. Las solicitudes dentro del límite acordado avanzan como trabajo planeado. Las solicitudes fuera de él reciben opciones valoradas, incluido el aplazamiento a una fase posterior. Proteger el límite no es rechazar la mejora; es asegurar que las mejoras compitan justamente por dinero y tiempo en lugar de entrar gratis por entusiasmo. La línea base del alcance, el registro de cambios y las revisiones de puerta juntos mantienen al proyecto entregando lo acordado mientras todavía le permiten evolucionar deliberadamente.
+**El alcance se gestiona continuamente tras el acuerdo**: el acuerdo inicia la gestión del alcance en lugar de cerrarla. El gerente revisa la vigencia del alcance en cada puerta de diseño, contrasta solicitudes nuevas con la línea base y enruta los verdaderos añadidos mediante control de cambios con consecuencias de costo y cronograma. Las solicitudes dentro del límite acordado avanzan como trabajo planificado. Las que caen fuera reciben opciones valoradas, incluido aplazarlas a una fase posterior. Proteger el límite no significa rechazar mejoras; significa asegurar que las mejoras compitan con justicia por dinero y tiempo en lugar de entrar gratis por entusiasmo. Línea base, registro de cambios y revisiones de puerta mantienen juntos lo acordado permitiendo una evolución deliberada.
 
-Juzgue la gestión según cada solicitud nueva se clasifique contra la línea base dentro de un ciclo de revisión.
+Evalúe la gestión comprobando si cada nueva solicitud se clasifica frente a la línea base en un ciclo de revisión.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la línea base del alcance y su registro de aceptación y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Fijación de requisitos antes de la ejecución
 
-## Cómo funciona en la práctica
+Defina el alcance del registro de pacientes, pruebe su límite con las partes interesadas y obtenga acuerdo registrado.
 
-Defina el alcance del registro de pacientes, pruebe su límite con las partes interesadas y asegure un acuerdo registrado.
-
-1. Redacte la declaración de alcance con elementos incluidos, exclusiones explícitas, supuestos y restricciones en listas separadas.
-2. Construya diez ejemplos limítrofes y clasifique cada uno con líderes de clínica, patrocinador y proveedor por separado.
-3. Enmiende la declaración de alcance donde las clasificaciones revelen incomprensión compartida y registre el motivo.
-4. Recopile aceptación fechada del patrocinador, líderes de clínica y proveedor contra una versión numerada única del alcance.
-5. Fije la ruta de cambio del alcance: clasificación contra la línea base, opciones valoradas, decisión, actualización de la línea base.
-6. Revise las tres primeras solicitudes de adición contra la línea base y registre los resultados en el registro de alcance.
+1. Redacte la declaración de alcance con listas separadas de elementos incluidos, exclusiones explícitas, supuestos y restricciones.
+2. Prepare diez ejemplos fronterizos y clasifique cada uno por separado con líderes clínicos, patrocinador y proveedor.
+3. Modifique la declaración donde las clasificaciones revelen malentendidos compartidos y registre el motivo.
+4. Obtenga aceptación fechada del patrocinador, líderes clínicos y proveedor para una única versión numerada del alcance.
+5. Establezca la ruta de cambio de alcance: clasificación frente a línea base, opciones valoradas, decisión y actualización de línea base.
+6. Revise las tres primeras solicitudes de añadido contra la línea base y registre el resultado en el registro de alcance.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+línea base de alcance v1 (extracto)
+incluido: registro, citas, notas clínicas, 2 interfaces nombradas
+excluido: pantallas de sala de espera, sugerencias de facturación, cartas de derivación, recordatorios por texto
+supuestos: estaciones de clínica listas, capacidad de red según estudio de marzo
+aceptación: patrocinador, 4 líderes clínicos, proveedor, fechado semana 7
+prueba fronteriza: 10 elementos clasificados, 3 movidos de supuestamente incluidos a excluidos
 ```
 
-La línea base convierte el argumento del mes nueve en una consulta de la semana siete. La lista de excluidos es el núcleo protector: cada adición popular fue nombrada y excluida por precio de antemano, por lo cual las solicitudes ahora entran como cambios honestos con opciones. El conteo de la prueba limítrofe muestra que el acuerdo se probó en elementos concretos en lugar de suponerse desde una presentación. La aceptación registrada de tres tipos de titulares de derechos de decisión vuelve exigible la línea base.
+La línea base convierte la disputa del mes nueve en una consulta de la semana siete. La lista de exclusiones es el núcleo protector: cada añadido popular quedó nombrado y fuera de precio por adelantado, por lo que las solicitudes entran ahora como cambios honestos con opciones. El conteo de la prueba fronteriza demuestra que el acuerdo se puso a prueba con casos concretos y no se asumió por una presentación. La aceptación registrada por los tres tipos de derecho de decisión hace exigible la línea base.
 
-| Elemento del alcance | Ejemplo | Protege contra |
+| Elemento de alcance | Ejemplo | Protege contra |
 |---|---|---|
-| Incluido | Módulo de notas de clínica | Entrega omitida |
-| Excluido | Cartas de derivación | Crecimiento no pagado del alcance |
-| Supuesto | Disposición de estaciones de trabajo | Culpa por condiciones fallidas |
+| Incluido | Módulo de notas clínicas | Entrega omitida |
+| Excluido | Cartas de derivación | Crecimiento impago de alcance |
+| Supuesto | Estaciones listas | Culpa por condiciones fallidas |
 
-## Errores comunes
+## Trampas de entrega que conviene vigilar
 
-- **Alcance solo como prosa.** Las declaraciones ambiguas dejan que cada parte porte una versión privada hasta la construcción.
-- **Acuerdo por aplauso.** La aceptación no registrada se evapora en la primera factura disputada.
-- **Omitir la lista de excluidos.** Los elementos sin nombre se consideran incluidos por defecto en la mente de cada solicitante.
-- **Probar el límite opcionalmente.** La divergencia descubierta en el mes nueve cuesta diez veces la corrección de la semana seis.
-- **Rechazar todas las adiciones.** Un límite que nunca admite cambios valorados invita en cambio a la expansión de pasillo.
+- **Alcance solo en prosa.** Declaraciones ambiguas permiten que cada parte lleve una versión privada a la construcción.
+- **Acuerdo por aplauso.** La aceptación sin registrar se evapora ante la primera factura disputada.
+- **Omitir la lista de exclusiones.** Todo elemento no nombrado se asume incluido en la mente de quien lo pide.
+- **Prueba fronteriza opcional.** Las divergencias descubiertas en el mes nueve cuestan diez veces más que corregirlas en la semana seis.
+- **Rechazar todo añadido.** Un límite que nunca admite cambios valorados invita en cambio al desvío informal por pasillo.
 
-## Enfoque del examen
+:::predict Un equipo empieza a diseñar la arquitectura antes de confirmar qué funcionalidades quedan explícitamente **fuera de alcance** en la entrega uno. ¿Qué riesgo aumenta de inmediato?
+Expansión descontrolada de requisitos y supuestos contradictorios entre partes interesadas. Documente exclusiones explícitas junto con criterios de aceptación y supuestos para que cada integrante del equipo y patrocinador comparta el mismo límite.
+:::
 
-- Defina incluidos, excluidos, supuestos y restricciones como listas separadas comprobables.
-- Pruebe el límite con elementos limítrofes concretos de cada grupo de partes interesadas.
-- Registre aceptación fechada de cada titular de derecho de decisión contra una versión única del alcance.
-- Gestione el alcance continuamente: clasifique las solicitudes contra la línea base y valore los cambios genuinos.
+:::warning La trazabilidad de requisitos evita el trabajo huérfano
+Vincule cada requisito principal desde el objetivo de negocio hasta el entregable, caso de prueba y firma de aceptación. La trazabilidad detecta tanto obligaciones obligatorias omitidas como funciones añadidas por exceso que nadie solicitó.
+:::
 
-## Resumen
+### Alineación de criterios de aceptación con los usuarios
 
-- La definición del alcance separa incluido, excluido y supuesto: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El acuerdo significa aceptación registrada por quienes poseen derechos de decisión: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Los límites se prueban con ejemplos concretos temprano: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El alcance se gestiona continuamente tras el acuerdo: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje la línea base del alcance y su registro de aceptación en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Redacte criterios de aceptación de requisitos en lenguaje observable y verificable que ingenieros de QA, usuarios finales y patrocinadores interpreten igual. Incluir temprano casos negativos, normas de accesibilidad, salvaguardas de privacidad y metas de desempeño mantiene las disputas fuera de las pruebas finales de aceptación.
+
+### Cierre la línea base de alcance antes de que se expanda el diseño
+
+El gerente del proyecto posee la línea base de alcance y el registro de solicitudes. El patrocinador posee el financiamiento y la decisión final del límite, los cuatro líderes clínicos poseen la aceptación del flujo clínico y el proveedor confirma qué cubre su estimación de entrega. Antes de que el diseño supere la puerta de la semana siete, el gerente realiza la prueba fronteriza de diez elementos con cada grupo de decisión y registra cada clasificación sobre la misma versión numerada. Las pantallas de sala de espera, sugerencias de facturación, cartas de derivación y recordatorios por texto permanecen explícitamente excluidos en la versión uno salvo aprobación mediante la ruta autorizada de cambio. Todo desacuerdo se registra con su impacto y se envía al patrocinador para fallo fechado; asistir a una reunión o mostrar entusiasmo verbal no constituye aceptación.
+
+El paquete de aceptación contiene las listas de incluidos, excluidos, supuestos y restricciones; las diez clasificaciones fronterizas; y aprobación fechada del patrocinador, los cuatro líderes clínicos y el proveedor. También vincula el supuesto de estaciones listas con el estudio de red de marzo e identifica quién lo verificará antes del despliegue. Para cada una de las tres primeras solicitudes de añadido, el registro consigna la cláusula revisada de la línea base, si está dentro o fuera del alcance, las opciones valoradas de cronograma y costo cuando está fuera, el propietario de la decisión y su fecha. El gerente revisa nuevas solicitudes en cada puerta de diseño y devuelve una clasificación inicial en un ciclo de revisión. Una solicitud solo avanza como trabajo planificado si coincide con la línea base aceptada. Un verdadero añadido avanza únicamente tras aprobación y actualización correspondiente de la línea base, evitando que el proveedor construya funciones sin fondos o que la clínica descubra un flujo omitido en el arranque.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Definir incluidos, excluidos, supuestos y restricciones como listas separadas y verificables.
+- Probar el límite con ejemplos fronterizos concretos junto a cada grupo de partes interesadas.
+- Registrar aceptación fechada de cada titular de derecho de decisión sobre una misma versión.
+- Gestionar el alcance continuamente: clasificar solicitudes frente a la línea base y valorar los cambios reales.
+:::

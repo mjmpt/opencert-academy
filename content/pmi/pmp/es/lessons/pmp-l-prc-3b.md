@@ -1,91 +1,120 @@
 ---
 id: pmp-l-prc-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: es
 title: "Ayudar a asegurar la entrega basada en valor: medir y verificar"
-summary: "Verifique que la medición de beneficios esté en su lugar, evalúe opciones de entrega y examine el valor del negocio continuamente."
+summary: "Verifique que exista medición de beneficios, evalúe opciones de entrega y examine el valor de negocio de principio a fin."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/learning/library/make-earned-value-work-project-6001
+    title: "How to make earned value work on your project (PMI)"
+    checked: 2026-12-24
+    expect: ["Estimate at Completion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Seis meses después de iniciar la reconstrucción de la plataforma benéfica, han caído las pérdidas por fraude y la conversión de pago subió del 41 al 48 por ciento. La junta plantea ahora preguntas más exigentes: ¿el rediseño causó la mejora de conversión o cambió la composición del tráfico de la campaña de otoño? ¿La donación recurrente crece realmente frente al caso de valor o los donantes únicos solo cambian de etiqueta? El líder de producto debe mostrar un sistema de medición que rastree beneficios con honestidad, evaluar opciones de entrega frente al valor realizado y examinar continuamente el valor de negocio para que la junta financie la fase siguiente con evidencia y no por inercia.
+:::
 
-Seis meses después del inicio de la reconstrucción de la plataforma de la organización benéfica, las pérdidas por fraude cayeron y la conversión del pago subió del 41 al 48 por ciento. La junta ahora hace preguntas más difíciles. ¿Causó el trabajo de rediseño la ganancia de conversión o cambió la mezcla de tráfico de la campaña de otoño? ¿Está creciendo realmente la donación recurrente frente al caso de valor o los donantes únicos están cambiando etiquetas? La líder de producto debe mostrar un sistema de medición que rastree los beneficios honestamente, evaluar las opciones de entrega frente al valor realizado y examinar el valor del negocio continuamente para que la junta financie la siguiente fase con evidencia en lugar de impulso.
-
-## Lo que necesita saber
+## Medición y verificación del valor entregado
 
 ### Un sistema de medición se acuerda antes de que lleguen los resultados
 
-**Un sistema de medición se acuerda antes de que lleguen los resultados**: Verificar la entrega de valor requiere un sistema de medición definido con las partes interesadas antes de juzgar los resultados. El sistema de la organización benéfica fija líneas base desde el período previo a la reconstrucción, define cada medida de beneficio, nombra su fuente y fija la cadencia de revisión con la junta. La línea base de conversión usa la misma definición de tráfico antes y después, lo cual impide que los cambios de mezcla se disfracen de mejora. Acordar el sistema temprano también detiene la selección interesada, donde cada facción cita la métrica que halaga su trabajo. El sistema incluye medidas de guarda, como tasas de quejas y horas de conciliación del personal, para que una ganancia de conversión comprada confundiendo a donantes aparezca como daño en otra parte en lugar de ocultarse en un número principal único.
+**Un sistema de medición se acuerda antes de que lleguen los resultados**: verificar la entrega de valor exige un sistema de medición definido con las partes interesadas antes de juzgar resultados. El sistema fija líneas base del periodo previo a la reconstrucción, define cada medida de beneficio, nombra su fuente y acuerda cadencia de revisión con la junta. La línea base de conversión usa la misma definición de tráfico antes y después, evitando que cambios de composición simulen mejoras. Acordar el sistema temprano evita también la selección interesada, donde cada grupo cita la métrica que le conviene. El sistema incluye medidas de resguardo, como tasas de quejas y horas de conciliación, para que una ganancia lograda confundiendo donantes aparezca como daño en otro indicador en lugar de ocultarse tras un titular.
 
-Juzgue el sistema según líneas base, definiciones, fuentes y guardas se fijaron antes de revisar los resultados.
+Evalúe el sistema comprobando si líneas base, definiciones, fuentes y resguardos se fijaron antes de revisar resultados.
 
-### Los beneficios se rastrean contra el caso de valor original
+### Los beneficios se rastrean frente al caso de valor original
 
-**Los beneficios se rastrean contra el caso de valor original**: Examinar el valor del negocio durante todo el proyecto significa comparar los beneficios realizados con el caso que justificó el financiamiento, componente por componente. La restauración de confianza rastrea la tasa de pérdida por fraude contra la línea base del incidente. La donación recurrente rastrea los donantes mensuales nuevos contra el pronóstico que financió la fase dos. El rastreo expone el cambio de etiquetas, donde donantes existentes convertidos a estatus mensual inflan el crecimiento sin ingreso nuevo. La varianza frente al caso de valor dispara respuestas documentadas: investigar, ajustar o revisar el caso con aprobación del patrocinador. El rastreo de valor es, por tanto, un circuito de gobernanza, no un ritual de informes, y su credibilidad depende de informar fallos con la misma prominencia que los aciertos.
+**Los beneficios se rastrean frente al caso de valor original**: examinar el valor de negocio durante todo el proyecto significa comparar beneficios realizados con el caso que justificó la inversión, componente por componente. La restauración de confianza rastrea la tasa de pérdida por fraude contra la línea base del incidente. La donación recurrente rastrea nuevos donantes mensuales contra el pronóstico que financió la fase dos. El seguimiento expone el cambio de etiqueta, donde donantes existentes que pasan a modalidad mensual inflan el crecimiento sin nuevos ingresos. Las desviaciones frente al caso activan respuestas documentadas: investigar, ajustar o revisar el caso con aprobación del patrocinador. Por ello el seguimiento de valor es un ciclo de gobernanza y su credibilidad exige informar incumplimientos con igual visibilidad que los logros.
 
-Juzgue el rastreo según las varianzas frente al caso de valor porten causas y respuestas, tanto aciertos como fallos.
+Evalúe el seguimiento comprobando si las desviaciones respecto al caso de valor incluyen causas y respuestas, tanto logros como incumplimientos.
 
-### Las opciones de entrega se evalúan por valor demostrado
+### Las opciones de entrega se evalúan según valor demostrado
 
-**Las opciones de entrega se evalúan por valor demostrado**: Evaluar las opciones de entrega para demostrar valor significa comparar maneras de entregar el alcance restante contra la evidencia de lo que funcionó. La organización benéfica compara continuar con los incrementos del proveedor actual frente a traer la optimización del pago internamente, puntuando cada una por impacto demostrado en la conversión, costo por punto ganado y riesgo para la campaña de primavera. El valor demostrado disciplina la elección: la opción con incrementos probados porta menos riesgo de pronóstico que la opción más barata no probada. La evaluación también revisa honestamente las elecciones pasadas, incluido el rediseño narrativo ahora programado después de los bloqueos, cuya hipótesis de valor debe probarse con un piloto medido antes del financiamiento completo.
+**Las opciones de entrega se evalúan según valor demostrado**: evaluar opciones de entrega para demostrar valor implica comparar formas de completar el alcance restante usando evidencia de lo que sí funcionó. La organización compara continuar con los incrementos del proveedor actual frente a internalizar la optimización del pago, calificando cada opción por impacto demostrado en conversión, costo por punto ganado y riesgo para la campaña de primavera. El valor demostrado disciplina la elección: la opción con incrementos probados implica menor riesgo de pronóstico que la alternativa más barata sin probar. La evaluación también revisita decisiones pasadas con honestidad, incluido el rediseño narrativo programado tras los bloqueos, cuya hipótesis de valor debe probarse en un piloto medido antes de financiarse por completo.
 
-Juzgue la evaluación de opciones según las puntuaciones descansen en resultados demostrados de este proyecto, no en promesas del proveedor.
+Evalúe las opciones comprobando si los puntajes descansan en resultados demostrados de este proyecto y no en promesas del proveedor.
 
-### El valor ganado añade disciplina de costo y cronograma a los beneficios
+### El valor ganado suma disciplina de costo y cronograma a los beneficios
 
-**El valor ganado añade disciplina de costo y cronograma a los beneficios**: El rastreo de beneficios muestra resultados, mientras que el valor ganado muestra eficiencia de entrega frente al plan. A mitad de la fase dos la organización benéfica registra valor planeado 100000, valor ganado 85000 y costo real 95000 para el conjunto de paquetes de trabajo. La varianza de costo es ganado menos real, negativo 10000. La varianza de cronograma es ganado menos planeado, negativo 15000. El índice de desempeño de costo es 85000 dividido por 95000, cerca de 0.89, y el índice de desempeño de cronograma es 85000 dividido por 100000, 0.85. Con un presupuesto al completar de 400000, la estimación al completar por tendencia de costo es 400000 dividido por 0.895, cerca de 447059, lo cual pronostica cerca de 47059 por encima del presupuesto a menos que mejore la eficiencia. Presentar el valor ganado junto a las medidas de beneficio impide que un proyecto que entrega resultados tarde y con sobrecosto parezca sano solo por los beneficios.
+**El valor ganado suma disciplina de costo y cronograma a los beneficios**: el seguimiento de beneficios muestra resultados, mientras el valor ganado muestra eficiencia de entrega frente al plan. A mitad de la fase dos, la organización registra valor planificado 100000, valor ganado 85000 y costo real 95000 para el conjunto de paquetes de trabajo. La desviación de costo es ganado menos real, menos 10000. La desviación de cronograma es ganado menos planificado, menos 15000. El índice de desempeño de costo es 85000 dividido por 95000, cerca de 0.89, y el índice de desempeño de cronograma es 85000 dividido por 100000, es decir 0.85. Con un presupuesto al completar de 400000, la estimación al completar según tendencia de costo es 400000 dividido por 0.895, cerca de 447059, proyectando unos 47059 sobre presupuesto si no mejora la eficiencia. Presentar el valor ganado junto con los beneficios impide que un proyecto tardío y sobrecosteado parezca sano solo por sus resultados.
 
-Juzgue los informes de valor ganado según varianzas, índices y pronóstico se calculen y expliquen, tanto en dinero como en tiempo.
+Evalúe los informes de valor ganado comprobando si desviaciones, índices y pronóstico se calculan y explican en dinero y tiempo.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del sistema de medición de beneficios y la revisión de valor ganado y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Seguimiento de beneficios más allá de completar salidas
 
-## Cómo funciona en la práctica
+Construya el sistema de medición de beneficios para la plataforma benéfica y evalúe las opciones de entrega de la fase dos.
 
-Construya el sistema de medición de beneficios para la plataforma de la organización benéfica y evalúe las opciones de entrega de la fase dos.
-
-1. Fije líneas base, definiciones, fuentes y guardas para cada medida de beneficio con la junta antes de la revisión.
-2. Rastree cada componente de valor contra el caso original y registre las varianzas con causas y respuestas.
-3. Separe el crecimiento recurrente genuino del cambio de etiquetas usando datos de cohortes de donantes.
-4. Puntúe las opciones de entrega de la fase dos por valor demostrado, costo por ganancia y riesgo para la campaña.
-5. Calcule el valor ganado para el conjunto de paquetes de trabajo y presente el pronóstico con los supuestos de eficiencia declarados.
-6. Pilote el rediseño narrativo en un segmento de campaña y condicione el financiamiento completo a la respuesta medida.
+1. Fije líneas base, definiciones, fuentes y resguardos para cada medida de beneficio con la junta antes de la revisión.
+2. Rastree cada componente de valor frente al caso original y registre desviaciones con causas y respuestas.
+3. Separe el crecimiento genuino de donantes recurrentes del cambio de etiqueta usando datos de cohorte.
+4. Califique las opciones de entrega de la fase dos según valor demostrado, costo por ganancia y riesgo de campaña.
+5. Calcule el valor ganado del conjunto de paquetes y presente el pronóstico declarando los supuestos de eficiencia.
+6. Realice un piloto del rediseño narrativo en un segmento de campaña y condicione el financiamiento total a la respuesta medida.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
+revisión de beneficios y valor ganado (extracto)
+conversión: 41 a 48 por ciento, misma definición de tráfico, quejas estables
+recurrentes: nuevos donantes mensuales más 640, cambio de etiqueta excluido por cohorte
+valor ganado: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+EAC 447059 frente a BAC 400000, sobrecosto proyectado cerca de 47059 a eficiencia actual
 ```
 
-La revisión responde honestamente la pregunta de causalidad de la junta manteniendo constantes las definiciones y comprobando cohortes. El cambio de etiquetas se excluye por datos en lugar de por aseveración, lo cual protege el caso de financiamiento. El valor ganado muestra la eficiencia de entrega rezagada frente al éxito de beneficios, por lo cual la junta ve ambas verdades: resultados que mejoran mientras la eficiencia de costo y cronograma necesita corrección antes de escalar la fase dos.
+La revisión responde honestamente a la pregunta de causalidad manteniendo constantes las definiciones y revisando cohortes. El cambio de etiqueta se excluye con datos y no con afirmaciones, protegiendo el caso de financiamiento. El valor ganado muestra que la eficiencia va detrás del éxito en beneficios, por lo que la junta ve ambas realidades: resultados mejorando mientras la eficiencia de costo y cronograma exige corrección antes de escalar la fase dos.
 
 | Medida | Línea base | Actual |
 |---|---|---|
-| Finalización del pago | 41 por ciento | 48 por ciento |
-| Donantes mensuales nuevos | Pronóstico en el caso | Más 640, cohortes comprobadas |
-| Índice de desempeño de costo | 1.00 planeado | 0.89 real |
+| Pago completado | 41 por ciento | 48 por ciento |
+| Nuevos donantes mensuales | Pronóstico del caso | Más 640, cohortes verificadas |
+| Índice de desempeño de costo | 1.00 planificado | 0.89 real |
 
-## Errores comunes
+## Dónde fallan los planes de proyecto
 
-- **Medir a posteriori.** Las definiciones elegidas cuando llegan los resultados invitan a la selección interesada por cada facción.
-- **Métricas principales sin guardas.** La conversión comprada confundiendo donantes oculta el daño fuera del gráfico.
-- **Informar solo aciertos.** Un caso de valor revisado selectivamente pierde credibilidad con el primer fallo.
-- **Opciones puntuadas por promesas.** Los pronósticos del proveedor sin resultados demostrados del proyecto valoran mal el riesgo.
-- **Beneficios sin eficiencia.** Los resultados sanos entregados tarde y con sobrecosto todavía amenazan el financiamiento.
+- **Medir después del hecho.** Definiciones elegidas tras ver resultados invitan a la selección interesada de cada grupo.
+- **Métricas titulares sin resguardos.** Mejorar conversión confundiendo al donante oculta daño fuera del gráfico.
+- **Informar solo logros.** Un caso de valor revisado selectivamente pierde credibilidad en el primer incumplimiento.
+- **Opciones calificadas por promesas.** Pronósticos de proveedores sin resultados demostrados en el proyecto subestiman el riesgo.
+- **Beneficios sin eficiencia.** Buenos resultados entregados tarde y con sobrecosto igualmente amenazan el financiamiento.
 
-## Enfoque del examen
+:::predict Una plataforma de software se lanza a tiempo y bajo presupuesto, pero seis meses después la cancelación de clientes sigue igual. ¿Tuvo éxito el proyecto en entrega de valor?
+La entrega de salidas tuvo éxito, pero la **realización de beneficios** quedó corta. Rastree los indicadores clave posteriores al lanzamiento (adopción, tiempo de ciclo, ahorros energéticos, retención) en el plan de realización de beneficios y diagnostique pronto las barreras de adopción o flujo de trabajo.
+:::
 
-- Fije el sistema de medición con líneas base y guardas antes de juzgar resultados.
-- Rastree los beneficios contra el caso de valor original, informando fallos con igual prominencia.
-- Evalúe las opciones de entrega por valor demostrado de este proyecto.
-- Empareje las medidas de beneficio con varianzas, índices y pronóstico de valor ganado.
+:::warning Las salidas no son resultados
+Contar funciones entregadas o puntos de historia cerrados demuestra actividad, no impacto de negocio. Empareje cada hito principal con un indicador medible de resultado vinculado al caso de negocio original.
+:::
 
-## Resumen
+### Transición limpia de la propiedad de beneficios
 
-- Un sistema de medición se acuerda antes de que lleguen los resultados: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Los beneficios se rastrean contra el caso de valor original: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las opciones de entrega se evalúan por valor demostrado: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El valor ganado añade disciplina de costo y cronograma a los beneficios: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el sistema de medición de beneficios y la revisión de valor ganado en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Como la mayoría de los beneficios financieros y de adopción se materializan semanas o meses después del cierre del proyecto, designe un **propietario de beneficios** nombrado dentro de operaciones mucho antes del traspaso. Entregue mediciones base, tableros de seguimiento y fechas de revisión para que la verificación de valor continúe sin fricción tras disolverse el equipo del proyecto.
+
+### Mantenga activa la propiedad de beneficios tras la salida del equipo
+
+En la puerta de fase dos de la organización, el líder de producto debe informar dos realidades juntas: la finalización del pago subió del 41 al 48 por ciento, un alza de siete puntos porcentuales bajo la misma definición de tráfico, mientras el conjunto de paquetes va atrasado y sobre costo. La junta no debe atribuir esa ganancia al rediseño hasta que el dueño del producto verifique la mezcla de tráfico y el análisis de cohorte. El líder de recaudación posee el beneficio de donación recurrente y comprueba que los 640 nuevos donantes mensuales excluyan a donantes únicos que solo cambiaron de etiqueta. El líder financiero posee la comparación del caso de valor y el cálculo de valor ganado. El propietario de beneficios en operaciones recibe definiciones base, tablero y calendario de revisión antes de que se disuelva el equipo del proyecto.
+
+La aritmética de valor ganado es: CV = EV − AC = $85,000 − $95,000 = −$10,000; SV = EV − PV = $85,000 − $100,000 = −$15,000. CPI = EV / AC = 85,000 / 95,000 = 0.8947, aproximadamente 0.89. SPI = EV / PV = 85,000 / 100,000 = 0.85. Con un BAC de $400,000 y suponiendo que continúe la eficiencia de costo actual, EAC = BAC / CPI = 400,000 / (85,000 / 95,000) = aproximadamente $447,059, unos $47,059 sobre presupuesto. Son pronósticos basados en el supuesto declarado, no un costo final garantizado. El líder financiero verifica los valores fuente y explica cualquier redondeo antes de que la junta los use.
+
+En la próxima revisión mensual, la aceptación requiere la misma definición de conversión y cohorte de tráfico, la verificación de cohorte de donantes recurrentes, los resguardos de quejas y conciliación, y una explicación de las desviaciones de costo y cronograma. El patrocinador decide si aprueba el siguiente incremento, modifica su alcance o solicita un plan de recuperación. El gerente del proyecto registra la decisión, el propietario y la fecha; operaciones continúa el seguimiento de beneficios tras el cierre. Si el rediseño se prueba como piloto en un segmento de campaña, el financiamiento completo permanece condicionado a la respuesta medida de los donantes, no a terminar el trabajo visual.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Fijar el sistema de medición con líneas base y resguardos antes de juzgar resultados.
+- Rastrear beneficios frente al caso original de valor informando incumplimientos con igual visibilidad.
+- Evaluar opciones de entrega según valor demostrado en este proyecto.
+- Emparejar medidas de beneficio con desviaciones, índices y pronóstico de valor ganado.
+:::

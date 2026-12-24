@@ -1,91 +1,179 @@
 ---
 id: pmp-l-prc-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: es
 title: "Ayudar a asegurar la entrega basada en valor: identificar y priorizar"
-summary: "Identifique los componentes de valor con las partes interesadas y priorice el trabajo por valor y retroalimentación."
+summary: "Identifique componentes de valor con las partes interesadas y priorice el trabajo según valor y retroalimentación."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Una organización benéfica reconstruye su plataforma de donaciones tras un incidente de fraude que erosionó la confianza. Las correcciones contra fraude son urgentes, el proceso de pago es lento, faltan páginas de donación mensual y el equipo de mercadeo desea un rediseño narrativo antes de la campaña de otoño. Las donaciones cubren salarios, así que cada semana de baja conversión perjudica servicios reales. La junta pregunta por qué la hoja de ruta empieza por el rediseño. El líder de producto debe identificar componentes de valor con las partes interesadas en términos claros, priorizar el backlog por valor y evidencia, y mostrar a la junta una secuencia donde reparar la confianza y proteger ingresos preceda al pulido visual.
+:::
 
-Una organización benéfica reconstruye su plataforma de donaciones después de que un incidente de fraude erosionó la confianza. Las correcciones del fraude son urgentes, el pago es lento, faltan las páginas de donación mensual y el equipo de marketing quiere un rediseño narrativo antes de la campaña de otoño. Las donaciones cubren salarios, por lo cual cada semana de conversión débil daña servicios reales. La junta pregunta por qué la hoja de ruta empieza con trabajo de rediseño. La líder de producto debe identificar los componentes de valor con las partes interesadas en términos claros, priorizar la cartera por valor y evidencia y mostrar a la junta una secuencia donde la reparación de la confianza y la protección del ingreso precedan al pulido de presentación.
+## Identificación y priorización del valor de negocio
 
-## Lo que necesita saber
+### Los componentes de valor se nombran con quienes los poseen
 
-### Los componentes de valor se nombran con las personas que los poseen
+**Los componentes de valor se nombran con quienes los poseen**: la entrega basada en valor empieza identificando componentes de valor junto con las partes interesadas clave: los resultados que justifican la inversión. Para la organización son confianza de donantes restaurada, conversión de pago recuperada, crecimiento de donación recurrente y horas de personal ahorradas en conciliación. Cada componente necesita un propietario que sienta el problema y una medida que demuestre movimiento. Nombrarlos con las partes interesadas, y no por ellas, evita que la hoja de ruta optimice para quien escribe la lista de funciones más larga. Reparar el fraude valorado solo por ingenieros suena a mantenimiento, mientras que la junta lo entiende como restauración de confianza con impacto en ingresos. Nombrar juntos alinea la discusión del backlog sobre resultados.
 
-**Los componentes de valor se nombran con las personas que los poseen**: La entrega basada en valor empieza por identificar los componentes de valor junto con las partes interesadas clave: los resultados que hacen valiosa la inversión. Para la organización benéfica estos son confianza del donante restaurada, conversión del pago recuperada, crecimiento de la donación recurrente y horas del personal ahorradas en conciliación. Cada componente necesita un propietario que sienta el dolor y una medida que pruebe el movimiento. Nombrar los componentes con las partes interesadas, no para ellas, impide que la hoja de ruta optimice para quien escriba la lista más larga de características. La reparación del fraude valorada solo por ingenieros suena a higiene, mientras que la junta la escucha como restauración de confianza con una consecuencia en el ingreso por donaciones. El nombramiento compartido alinea el argumento de la cartera sobre resultados.
+Evalúe la identificación comprobando si cada componente de valor tiene un propietario interesado y una medida verificable.
 
-Juzgue la identificación según cada componente de valor tenga un propietario parte interesada y una medida probatoria.
+### La priorización pondera valor frente a costo, riesgo y momento
 
-### La priorización pondera valor frente a costo, riesgo y tiempo
+**La priorización pondera valor frente a costo, riesgo y momento**: los backlogs priorizados ordenan el trabajo según valor entregado por unidad de costo y riesgo, ajustado por plazos y dependencias. Las correcciones contra fraude puntúan alto porque protegen ingresos y reputación, tienen costo moderado y desbloquean la campaña. La velocidad de pago puntúa alto porque las mejoras de conversión se acumulan cada día. El rediseño narrativo puntúa menos ahora porque su valor depende de un tráfico que el pago defectuoso desperdicia. Presentar el orden con su justificación permite cuestionar supuestos en lugar de intercambiar opiniones. La prioridad se revisa cuando cambia la evidencia: si cesan las pérdidas por fraude, el orden se actualiza abiertamente en lugar de defender por orgullo la lógica del trimestre pasado.
 
-**La priorización pondera valor frente a costo, riesgo y tiempo**: Las carteras priorizadas ordenan el trabajo por valor entregado por unidad de costo y riesgo, ajustado por plazos y dependencias. Las correcciones del fraude puntúan alto en valor porque protegen ingreso y reputación, con costo moderado, y desbloquean la campaña. La velocidad del pago puntúa alto porque las ganancias de conversión se componen a diario. El rediseño narrativo puntúa más bajo ahora porque su valor depende del tráfico que el pago roto desperdicia. Presentar el ordenamiento con la justificación de puntuación permite a las partes interesadas cuestionar supuestos en lugar de intercambiar opiniones. La prioridad se revisa cuando cambia la evidencia: si las pérdidas por fraude cesan, el ordenamiento se actualiza abiertamente en lugar de defender la lógica del trimestre pasado por orgullo.
+Evalúe la priorización comprobando si la justificación del orden, puntajes y disparadores de revisión están registrados y visibles.
 
-Juzgue la priorización según la justificación del ordenamiento, las puntuaciones y los disparadores de revisión estén registrados y visibles.
+### La retroalimentación de partes interesadas es evidencia cuando es estructurada
 
-### La retroalimentación de partes interesadas es evidencia cuando está estructurada
+**La retroalimentación de partes interesadas es evidencia cuando es estructurada**: priorizar mejora cuando la retroalimentación llega estructurada: donantes que abandonan en el paso de pago, tickets de soporte por recibos duplicados y horas de conciliación informadas por finanzas. La intensidad no estructurada, como la voz más jerárquica de la sala, no es retroalimentación. El líder de producto instrumenta el embudo, revisa temas de soporte semanalmente y lleva el panorama estructurado a la priorización. Cuando la preferencia de mercadeo choca con los datos del embudo, mandan los datos y la preferencia se programa honestamente después de los bloqueos. Los ciclos de retroalimentación también validan tras el lanzamiento: el movimiento de conversión confirma o refuta la hipótesis de valor que justificó la prioridad.
 
-**La retroalimentación de partes interesadas es evidencia cuando está estructurada**: La priorización por valor mejora cuando la retroalimentación llega estructurada: donantes que abandonan en el paso de pago, tickets de soporte sobre recibos duplicados, finanzas que informan horas de conciliación. El ruido no estructurado, como la voz más senior de la sala, no es retroalimentación. La líder de producto instrumenta el embudo, revisa los temas de soporte semanalmente y lleva el cuadro estructurado a la priorización. Cuando la preferencia de marketing y los datos del embudo chocan, los datos lideran y la preferencia se programa honestamente después de los bloqueos. Los circuitos de retroalimentación también validan tras la versión: el movimiento de la conversión confirma o refuta la hipótesis de valor que justificó la prioridad y cierra el ciclo de aprendizaje para el siguiente ordenamiento.
+Evalúe la retroalimentación comprobando si llega como conducta medida con fuentes, no como opinión ponderada por jerarquía.
 
-Juzgue la retroalimentación según llegue como comportamiento medido con fuentes, no como opinión ponderada por antigüedad.
+### El valor incremental supera a las promesas de valor de una sola vez
 
-### El valor incremental vence a las afirmaciones de valor de gran explosión
+**El valor incremental supera a las promesas de valor de una sola vez**: evaluar oportunidades de entrega incremental moldea la secuencia y el riesgo. Las correcciones contra fraude se lanzan primero porque el valor de confianza es urgente y comprobable. La velocidad de pago sigue en una entrega ligera que demuestra mejora en conversión antes de la construcción más pesada de donación mensual. Cada incremento entrega valor utilizable y evidencia, reemplazando la promesa de gran lanzamiento donde el valor llega solo al final. Además disciplina la priorización: un elemento demasiado grande para aprender de él se divide hasta poder lanzar su primera porción valiosa. La junta observa protección de ingresos en el mes dos en lugar de una presentación optimista en el mes nueve.
 
-**El valor incremental vence a las afirmaciones de valor de gran explosión**: Evaluar las oportunidades de entregar valor incrementalmente moldea la secuencia y el riesgo. Las correcciones del fraude se lanzan primero porque el valor de confianza es urgente y comprobable. La velocidad del pago sigue en una versión delgada que prueba el movimiento de la conversión antes de la construcción más pesada de donación mensual. Cada incremento entrega valor utilizable y evidencia, lo cual reemplaza la promesa de gran explosión donde el valor llega solo al final. La entrega incremental también disciplina la priorización: un elemento demasiado grande para aprender de él se trocea hasta que su primera porción valiosa pueda enviarse. La junta ve protección del ingreso en el mes dos en lugar de una presentación de confianza en el mes nueve.
+Evalúe la incrementalidad comprobando si la primera entrega ya aporta un componente de valor medible.
 
-Juzgue la incrementalidad según la primera versión ya entregue un componente medible de valor.
+## Secuenciación de incrementos para resultados tempranos
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de los componentes de valor y la cartera priorizada y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+Identifique los componentes de valor de la plataforma de donaciones y elabore el orden de prioridad basado en evidencia para la junta.
 
-## Cómo funciona en la práctica
-
-Identifique los componentes de valor de la plataforma de donaciones y produzca el orden de prioridades basado en evidencia para la junta.
-
-1. Ejecute un taller de componentes de valor con junta, finanzas, soporte e ingeniería, nombrando propietarios y medidas por componente.
-2. Puntúe los elementos de la cartera contra valor, costo, riesgo, plazo y dependencia, y publique la justificación del ordenamiento.
-3. Instrumente el embudo de donaciones y los temas de soporte para que la retroalimentación llegue como comportamiento medido.
-4. Trocee los principales elementos en incrementos que cada uno entregue valor medible, empezando por las correcciones del fraude.
-5. Secuencie explícitamente la dependencia de la campaña de otoño, mostrando de qué incrementos anteriores depende.
-6. Fije una revisión mensual de repriorización vinculada a la evidencia de conversión, confianza y conciliación.
+1. Realice un taller de componentes de valor con junta, finanzas, soporte e ingeniería, nombrando propietarios y medidas por componente.
+2. Califique los elementos del backlog frente a valor, costo, riesgo, plazo y dependencia, y publique la justificación del orden.
+3. Instrumente el embudo de donación y los temas de soporte para que la retroalimentación llegue como conducta medida.
+4. Divida los principales elementos en incrementos que entreguen valor medible, empezando por las correcciones de fraude.
+5. Secuencie explícitamente la dependencia de la campaña de otoño mostrando qué incrementos previos requiere.
+6. Fije una revisión mensual de repriorización vinculada a evidencia de conversión, confianza y conciliación.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+componentes de valor (extracto)
+confianza restaurada: tasa de pérdida por fraude y contracargos, propietario líder de finanzas
+conversión recuperada: porcentaje de pago completado, propietario líder de producto
+donación recurrente: nuevos donantes mensuales por mes, propietario líder de recaudación
+prioridad 1: correcciones de fraude, alto valor de confianza, desbloquea campaña
+prioridad 2: porción de velocidad de pago, prueba de conversión en 3 semanas
 ```
 
-El ordenamiento de la junta ahora descansa en resultados con propietario en lugar de preferencia de presentación. La reparación del fraude lidera porque su componente de valor, la confianza restaurada, protege cada libra posterior de campañas. La porción de pago se dimensiona para probar el movimiento de la conversión dentro de tres semanas, lo cual convierte una hipótesis de valor en evidencia antes de la inversión más pesada en donación mensual. Cada componente porta a la parte interesada que lo juzgará, lo cual mantiene honesta la priorización cuando las opiniones divergen.
+El orden para la junta descansa ahora en resultados con propietario en vez de preferencias de presentación. Reparar el fraude encabeza la lista porque su componente de valor, restaurar confianza, protege cada aporte de las campañas siguientes. La porción de pago está dimensionada para demostrar mejora de conversión en tres semanas, convirtiendo una hipótesis en evidencia antes de invertir en la donación mensual. Cada componente incluye a la parte interesada que lo evaluará, manteniendo honesta la priorización cuando divergen opiniones.
 
 | Componente de valor | Medida | Primer incremento |
 |---|---|---|
-| Confianza restaurada | Tasa de pérdida por fraude | Versión de correcciones del fraude |
-| Conversión recuperada | Finalización del pago | Porción de velocidad |
+| Confianza restaurada | Tasa de pérdida por fraude | Entrega de correcciones de fraude |
+| Conversión recuperada | Pago completado | Porción de velocidad |
 | Donación recurrente | Donantes mensuales | Páginas de donación fase 2 |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
-- **Listas de características como valor.** La lista más larga gana mientras los resultados con propietario pasan hambre.
-- **Prioridad por antigüedad.** La preferencia interna ruidosa anula el comportamiento medido de donantes.
-- **Retroalimentación no estructurada.** La opinión sin evidencia de embudo y tickets no puede ordenarse ni refutarse.
-- **Valor de gran explosión.** Las promesas aplazadas al lanzamiento final dejan la confianza y el ingreso expuestos por meses.
-- **Prioridades congeladas.** Los ordenamientos defendidos después de que la evidencia cambia se convierten en costo hundido con hoja de ruta.
+- **Listas de funciones como valor.** Gana la lista más larga mientras los resultados con propietario quedan desatendidos.
+- **Prioridad por jerarquía.** Una preferencia interna ruidosa desplaza la conducta medida de los donantes.
+- **Retroalimentación no estructurada.** Opiniones sin evidencia de embudo ni tickets no pueden ordenarse ni refutarse.
+- **Valor de una sola vez.** Promesas diferidas al lanzamiento final dejan expuestos ingresos y confianza durante meses.
+- **Prioridades congeladas.** Órdenes defendidos tras cambiar la evidencia se vuelven costo hundido con hoja de ruta.
 
-## Enfoque del examen
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-3-value-delivery",
+  "mode": "flow",
+  "platform": "PMI Value-Based Delivery",
+  "title": "De la necesidad de negocio a la realización verificada de beneficios",
+  "caption": "Asegurar que las salidas del proyecto se traduzcan en valor estratégico medible tras el lanzamiento.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "nodes": [
+    {
+      "id": "need",
+      "label": "Necesidad estratégica",
+      "sub": "Caso de negocio y metas"
+    },
+    {
+      "id": "prio",
+      "label": "Priorizar backlog",
+      "sub": "Mayor valor primero"
+    },
+    {
+      "id": "inc",
+      "label": "Entregar incrementos",
+      "sub": "MVP y retroalimentación"
+    },
+    {
+      "id": "ben",
+      "label": "Verificar beneficios",
+      "sub": "Medir resultados"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Anclar en la estrategia",
+      "note": "Vincule los objetivos del proyecto directamente con resultados medibles de negocio y metas de sostenibilidad.",
+      "activeNodes": [
+        "need"
+      ]
+    },
+    {
+      "label": "2. Secuenciar por valor",
+      "note": "Priorice primero el trabajo que ofrece mayor valor de negocio y reducción más rápida de riesgo.",
+      "activeNodes": [
+        "prio"
+      ]
+    },
+    {
+      "label": "3. Liberar temprano",
+      "note": "Entregue incrementos utilizables para validar supuestos con partes interesadas reales antes de invertir más.",
+      "activeNodes": [
+        "inc"
+      ]
+    },
+    {
+      "label": "4. Rastrear beneficios",
+      "note": "Mida adopción real, ahorros de costo o impacto en ingresos frente al plan de realización de beneficios.",
+      "activeNodes": [
+        "ben"
+      ]
+    }
+  ]
+}
+```
 
-- Identifique los componentes de valor conjuntamente, cada uno con un propietario parte interesada y una medida probatoria.
-- Priorice por valor frente a costo, riesgo, plazo y dependencia, con justificación visible.
-- Estructure la retroalimentación como comportamiento medido y revísela con una cadencia fija.
-- Trocee el trabajo para que los incrementos tempranos entreguen valor medible y evidencia.
+:::predict Dos elementos del backlog ofrecen igual potencial de ingresos, pero el Elemento A habilita cumplimiento regulatorio crítico y valida pronto la integración de IA más riesgosa. ¿Cuál debe entregarse primero?
+El Elemento A. La priorización basada en valor equilibra **retorno comercial, reducción de riesgo, urgencia de cumplimiento y valor de aprendizaje** juntos en lugar de ordenar únicamente por entusiasmo a corto plazo.
+:::
 
-## Resumen
+:::warning Defina el Producto Mínimo Viable en torno al aprendizaje, no a calidad incompleta
+Un MVP entrega el incremento utilizable más pequeño que valida con seguridad una hipótesis central de valor. Nunca recorte controles esenciales de seguridad, accesibilidad o privacidad de datos en nombre de entregar más rápido.
+:::
 
-- Los componentes de valor se nombran con las personas que los poseen: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La priorización pondera valor frente a costo, riesgo y tiempo: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La retroalimentación de partes interesadas es evidencia cuando está estructurada: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El valor incremental vence a las afirmaciones de valor de gran explosión: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje los componentes de valor y la cartera priorizada en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Validación continua de hipótesis de valor
+
+Trate cada incremento priorizado como una hipótesis verificable ligada a una métrica medible de negocio. Si la retroalimentación temprana o la telemetría de adopción muestran un desempeño insuficiente, repriorice el resto del backlog hacia resultados de mayor valor en lugar de terminar a ciegas cada función imaginada originalmente.
+
+### Apruebe una secuencia de valor con evidencia explícita de aceptación
+
+En la próxima revisión de la junta, el líder de producto debe recomendar la secuencia ya respaldada por las medidas de valor: lanzar primero las correcciones contra fraude, entregar luego la porción de velocidad de pago y financiar las páginas de donación mensual solo tras revisar la prueba de conversión. El rediseño narrativo de otoño permanece en el backlog, pero no precede al trabajo que protege la confianza de los donantes y permite recibir donaciones de forma confiable. La junta puede cuestionar los supuestos, por lo que el líder presenta a los propietarios de cada componente de valor y la fuente de evidencia junto a cada clasificación en lugar de defender el orden como preferencia personal.
+
+El líder de finanzas posee la línea base de fraude y revisa la tasa de pérdida y los contracargos tras lanzar la corrección. El líder de producto posee la tasa de pago completado y la definición del embudo. El líder de recaudación posee los nuevos donantes mensuales y confirma que la medida cuenta nuevos donantes recurrentes y no donantes únicos reetiquetados. Ingeniería posee la evidencia de lanzamiento y la preparación de reversión; soporte posee los temas semanales de tickets sobre recibos duplicados y errores de pago. La próxima revisión de aceptación es en tres semanas, cuando la porción de pago debe mostrar su resultado frente a la línea base sin cambios y la corrección de fraude no debe mostrar regresión en la confiabilidad de pagos. Si la conversión no mejora o aumentan las quejas, el equipo registra el resultado y ajusta el orden del backlog en la revisión mensual. No declara valor solo por terminar una función.
+
+La decisión de financiamiento de la junta queda condicionada a mantener visible la evidencia: cada componente tiene un propietario interesado, una línea base, una medida y una fecha de revisión. El líder de producto registra por qué espera el rediseño visual, qué evento lo adelantaría y quién puede aprobar esa repriorización. Esto convierte la hoja de ruta en una hipótesis de valor verificable en lugar de una lista fija de funciones que deba completarse sin importar los resultados.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Identificar componentes de valor en conjunto, cada uno con propietario interesado y medida verificable.
+- Priorizar por valor frente a costo, riesgo, plazo y dependencia, con justificación visible.
+- Estructurar la retroalimentación como conducta medida y revisarla con cadencia fija.
+- Dividir el trabajo para que los primeros incrementos entreguen valor medible y evidencia.
+:::
