@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
 lang: it
 title: "Pianificare e gestire la finanza: bisogni, riserve e tracciamento"
 summary: "Analizzi i bisogni finanziari, quantifichi le riserve e pianifichi tracciamento e reporting della spesa per il ciclo di vita."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un'università costruisce un'estensione di laboratorio di ricerca con un inviluppo di sovvenzione fisso. La sovvenzione copre costruzione e attrezzature, esclude i costi operativi dopo l'apertura e scade se non spesa entro trenta mesi. La lead finanza avverte che la stima non porta contingenza visibile, i prezzi delle attrezzature fluttuano con i tassi di cambio e tre flussi di finanziamento riportano la spesa su tre cicli diversi. Il responsabile del progetto deve analizzare i bisogni finanziari nel ciclo di vita, quantificare contingenza e riserve di gestione trasparentemente e pianificare tracciamento e reporting della spesa su cui ente erogante, università e team di progetto possano tutti fare affidamento.
+:::
 
-## Cosa è necessario sapere
+## Bisogni di finanziamento, riserve e baseline di costo
 
 ### L'analisi dei bisogni finanziari copre l'intero ciclo di vita
 
@@ -36,9 +51,7 @@ Valuti il tracciamento in base al fatto che cadenza, baseline, mappatura di rico
 
 Valuti il reporting in base al fatto che ogni livello di governance riceva un prodotto nominato a data fissa riconciliato al registro.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il piano finanziario con riserve e progettazione del tracciamento e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Separare la contingenza dalla riserva di gestione
 
 Costruisca il piano finanziario dell'estensione laboratorio: bisogni, riserve, cadenza di tracciamento e prodotti di reporting.
 
@@ -66,7 +79,7 @@ Il piano rende visibile la protezione. La contingenza quantificata da rischi val
 | Gestione 250k | Ignoti ignoti | Comitato finanza |
 | Budget operativo | Costi post apertura | Ciclo universitario |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Finanziare solo la costruzione.** I costi operativi esclusi diventano una crisi del giorno di apertura.
 - **Contingenza nascosta.** Allocazioni spalmate non possono essere difese, tracciate o rilasciate razionalmente.
@@ -74,18 +87,31 @@ Il piano rende visibile la protezione. La contingenza quantificata da rischi val
 - **Tracciamento progettato dopo.** Codici non riconciliati di progetto e registro sprecano ogni fine mese.
 - **Ignorare la scadenza della sovvenzione.** Ordini tardivi contro tranche in scadenza bloccano denaro mentre i bisogni restano.
 
-## Focus sull'esame
+:::predict Un responsabile del progetto deve coprire costi per una sorpresa regolamentare **ignoto-ignoto** mai identificata nel registro dei rischi. Quale riserva la copre?
+La **riserva di gestione**. Ricordi: la **riserva di contingenza** sta *dentro* la baseline di costo per rischi identificati (`known-unknowns`); la **riserva di gestione** sta *fuori* dalla baseline di costo (parte del budget totale del progetto) e richiede l'approvazione dello sponsor o della governance formale per essere usata.
+:::
 
+:::warning Separi i limiti di finanziamento dall'earned value totale
+Anche se un progetto resta sotto il suo budget annuale totale, superare un **limite di finanziamento** trimestrale può fermare i pagamenti ai fornitori. Riconcili i piani di spesa cadenzati nel tempo con i calendari di flusso di cassa della finanza presto.
+:::
+
+### Rivedere presto le baseline di costo con la finanza
+
+Validi trattamenti contabili (CapEx rispetto a OpEx), assunzioni di valuta, scalatori di inflazione e calendari di pagamento dei fornitori con la finanza prima di bloccare la baseline di costo. Catturare variabilità di tassazione, licenze o consumo cloud durante la pianificazione mantiene i prelievi delle riserve concentrati su rischi di consegna genuini invece che su sviste di budget basilari.
+
+### Riconciliare la sovvenzione di 30 mesi con la decisione operativa del mese 18
+
+Il lead finanza dovrebbe mantenere tre importi distinti nel pacchetto di approvazione: la baseline di costruzione e attrezzature da $6,2 milioni, la contingenza di $420.000 dentro tale baseline e la riserva di gestione di $250.000 trattenuta separatamente. La contingenza non è autorità extra sopra i $6,2 milioni. La sua base a livello di riga dovrebbe collegarsi al registro dei rischi, incluse condizioni del terreno e movimento cambio attrezzature, con probabilità, impatto, responsabile della risposta ed esposizione residua. Se un rischio si verifica, registri il prelievo effettivo e aggiorni la stima e la riserva rimanente. Non rietichetti un aumento di ambito non approvato come contingenza. La riserva di gestione resta sotto controllo del comitato finanza ed è rilasciata solo tramite il suo processo decisionale dichiarato.
+
+Una mappa di finanziamento dovrebbe riconciliare la baseline ai tre flussi senza implicare che condividano un unico insieme di regole. Per ciascun flusso, mostri spesa impegnata e prevista, categorie eleggibili, ciclo di reporting, condizione di scadenza e la persona che certifica il reclamo. Gli impegni settimanali consentono al team di costruzione di vedere gli ordini di acquisto prima che arrivino le fatture. L'earned value mensile e la riconciliazione al registro mostrano se il progresso registrato supporta la previsione di costo. I controlli trimestrali della sovvenzione confermano spesa eleggibile e prove mentre c'è ancora tempo per correggere un problema di codifica o documentazione. Un report di varianza dovrebbe distinguere un cambiamento reale della previsione di costo da uno spostamento temporale tra periodi di finanziamento.
+
+La sovvenzione scade se fondi eleggibili restano non spesi dopo il mese 30, ma evitare la scadenza non è un motivo per effettuare ordini prematuri o non necessari. Il responsabile del progetto dovrebbe sovrapporre lead time di approvvigionamento, date di consegna, gate di accettazione e cicli di fatturazione al calendario della sovvenzione. Un ordine di attrezzature che arriva dopo il periodo eleggibile può essere un rischio materiale anche se il suo ordine di acquisto è emesso prima. Assegni a ciascun pacchetto a rischio un responsabile e una data d'azione, poi esegua escalation quando la previsione mostra tempo insufficiente per consegna e accettazione. Il comitato può allora scegliere una risequenziazione conforme o cercare una decisione formale di finanziamento invece di incorrere in un impegno non supportato.
+
+Il documento separato sui costi operativi è dovuto al mese 18, dodici mesi prima della fine del periodo di sovvenzione. Dovrebbe identificare tecnici post-apertura, consumabili, supporto di servizio e percorso di finanziamento universitario, con un responsabile di budget tenuto a rispondere e una data di approvazione. Quel documento non è una richiesta di riserva e non dovrebbe essere nascosto nella contingenza di costruzione. Il gate decisionale deve verificarsi abbastanza presto perché il ciclo universitario approvi costi ricorrenti prima che la struttura apra. Un report mensile utile mostra quindi previsione di costruzione corrente, contingenza usata e rimanente, richieste di riserva di gestione in attesa di azione del comitato, condizioni della sovvenzione, impegni sensibili alla scadenza e stato del documento del mese 18. Il comitato finanza può agire su un problema nominato invece di scoprire all'apertura che le attrezzature sono finanziate ma le operazioni no.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Analizzi bisogni del ciclo di vita con condizioni di finanziamento e costi esclusi dichiarati.
 - Quantifichi la contingenza dai rischi e trattenga separatamente la riserva di gestione con autorità nominata di rilascio.
 - Pianifichi cadenza di tracciamento, baseline e riconciliazione al registro prima della prima spesa.
 - Anticipi scadenza e sfide finanziarie future nella sovrapposizione del piano di spesa.
-
-## Riepilogo
-
-- L'analisi dei bisogni finanziari copre l'intero ciclo di vita: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le riserve quantificano l'incertezza invece di nasconderla: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il tracciamento della spesa è pianificato prima che il denaro si muova: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il reporting finanziario serve decisioni a ogni livello di governance: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul piano finanziario con riserve e progettazione del tracciamento in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

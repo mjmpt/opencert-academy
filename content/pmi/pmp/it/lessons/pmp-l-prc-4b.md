@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: it
 title: "Pianificare e gestire le risorse: ottimizzare la disponibilità"
 summary: "Gestisca i fabbisogni di risorse durante la consegna, ottimizzi l'allocazione e risponda quando la disponibilità cambia."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Quattro mesi dopo l'avvio della migrazione dell'emittente, un'avaria operativa di trasmissione tira l'ingegnere di studio lead nella copertura incidenti per tre settimane. La conversione di archivio procede più lentamente del piano perché i metadati legacy sono più disordinati del rilevato. Un archivista contrattualizzato si dimette con quattro settimane di preavviso. Il responsabile del progetto deve ottimizzare ciò che resta: riallocare persone senza bruciare i pochi flessibili, risequenziare il lavoro per corrispondere alla capacità reale e mantenere credibile la milestone di migrazione verso il regolatore gestendo attivamente le risorse invece di difendere il piano originale.
+:::
 
-## Cosa è necessario sapere
+## Ottimizzare disponibilità e carico delle risorse
 
 ### L'ottimizzazione opera sulla disponibilità reale, aggiornata settimanalmente
 
@@ -36,9 +51,7 @@ Valuti lo sfruttamento in base al fatto che esperti scarsi siano abbinati, sosti
 
 Valuti l'escalation in base al fatto che le carenze raggiungano la governance con opzioni valutate prima che le milestone falliscano.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il record di riottimizzazione e l'escalation delle opzioni e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Risolvere colli di bottiglia tra team condivisi
 
 Riottimizzi le risorse dell'emittente per l'assenza per incidente e la dimissione dell'archivista ed esegua escalation della carenza residua.
 
@@ -66,7 +79,7 @@ Il record mostra l'ottimizzazione come ripianificazione basata su prove invece c
 | Affiancamento | Lead e sostituto | Copertura futura incidenti |
 | Escalation opzioni | Carenza archivista | Onestà delle milestone |
 
-## Errori comuni
+## Errori comuni da evitare
 
 - **Difendere il piano originale.** Allocazioni cartacee che divergono dalla realtà producono mosse di crisi invece di aggiustamenti settimanali.
 - **Razziare ripetutamente i flessibili.** Sovraccarico permanente sui volenterosi termina in dimissioni e avarie di qualità.
@@ -74,18 +87,29 @@ Il record mostra l'ottimizzazione come ripianificazione basata su prove invece c
 - **Assorbimento silenzioso.** Ore insostenibili nascondono carenze finché il fallimento è attribuito all'esecuzione.
 - **Non ribaselinare nulla.** Obiettivi distaccati dalla realtà rilevata rendono finzione ogni report settimanale.
 
-## Focus sull'esame
+:::predict Uno specialista chiave è sovraccarico al 140% su due attività sovrapposte: una sul percorso critico e una con 12 giorni di float totale. Quale tecnica di ottimizzazione risolve questo senza aggiungere personale?
+**Resource leveling** (o **resource smoothing** dentro il float disponibile). Ritardi prima l'attività non critica dentro il suo float di 12 giorni, così l'attività sul percorso critico finisce in tempo mantenendo sostenibile l'utilizzo del team.
+:::
 
+:::warning Cross-training precoce per eliminare punti singoli di guasto
+Affidarsi a un solo specialista per dispiegamenti critici o attività di validazione AI trasforma un'assenza per malattia di routine in una crisi di progetto. Costruisca deliberatamente lavoro in coppia e competenze di backup nella capacità dello sprint.
+:::
+
+### Monitorare carico del team e segnali di burnout
+
+Lo straordinario sostenuto nasconde temporaneamente lacune di capacità mentre aumenta tassi di difetto e turnover. Osservi carryover di sprint consecutivi, leakage di difetti e indicatori di pulse del team accanto agli istogrammi risorse, così il sovraccarico viene risolto tramite risequenziamento, cross-training o aggiunte di capacità approvate prima che la qualità crolli.
+
+### Decidere la carenza d'archivio prima che la settimana diciotto si chiuda
+
+Alla settimana 17, il responsabile risorse ha tre fatti duri: l'ingegnere capo è in copertura incidenti fino alla settimana 19, il commissioning è protetto per la settimana 20 e l'indagine d'archivio ha ridotto il throughput atteso da 800 a 520 elementi a settimana. È una carenza di 280 elementi a settimana, ossia il 35 per cento sotto l'assunzione precedente. Il preavviso di quattro settimane dell'archivista significa che aspettare la partenza per decidere rimuoverebbe la finestra di risposta più economica. Il responsabile del programma dovrebbe mantenere la data dovuta della decisione di governance della settimana 18 e presentare le tre opzioni con prezzo già nominate nel record: contratto premium, consulenza di pensionati o risequenziamento con preavviso precoce al regolatore.
+
+Il responsabile archivio possiede le prove dietro il tasso di 520 elementi, inclusi i batch campione e i difetti di metadati. Il responsabile approvvigionamenti possiede lead time e costo del contratto sostitutivo; il direttore operativo possiede se una consulenza di pensionati sia disponibile e quali limiti di trasferimento di conoscenza si applichino. Il responsabile del programma possiede le opzioni di programmazione integrata e fa la raccomandazione alla governance. Il referente regolatore prepara l'avviso di impatto ma lo invia solo se l'opzione approvata cambia una milestone impegnata. Questo tiene informato lo stakeholder senza presentare una data non approvata come fatto.
+
+L'accettazione della decisione della settimana 18 richiede un'opzione registrata, impatto su costo e qualità, responsabile risorse nominato, data di inizio della mitigazione e conseguenza sulla milestone. Lo slot di commissioning della settimana 20 resta protetto; lo snagging dello studio resta nelle settimane 20-22 solo finché rimane dentro il float registrato. L'affiancamento tra ingegnere capo e sostituto continua durante lo slot protetto, e le richieste di review restano pianificate così che il lavoro incidenti non frammenti il commissioning. La previsione d'archivio è aggiornata a 520 elementi a settimana finché nuove prove campione supportano un cambiamento. Se nessuna opzione chiude la lacuna, sponsor e organo di governance decidono se spostare la milestone o ridurre l'ambito; il team non assorbe la lacuna con straordinario indefinito né mantiene silenziosamente la vecchia assunzione di 800 elementi.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Aggiorni settimanalmente la disponibilità dalla realtà e ripianifichi le settimane colpite dai fatti.
 - Dia al lavoro critico e regolamentare prima pretesa e faccia ruotare equamente i sacrifici.
 - Moltiplichi la competenza scarsa tramite affiancamenti, sostituti e tempo esperto protetto.
 - Esegua escalation delle carenze residue con opzioni valutate prima che le milestone le assorbano silenziosamente.
-
-## Riepilogo
-
-- L'ottimizzazione opera sulla disponibilità reale, aggiornata settimanalmente: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La riallocazione protegge il lavoro critico e distribuisce equamente il dolore: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le competenze scarse sono sfruttate tramite affiancamenti e sostituti: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le carenze sono eseguite in escalation con opzioni, non assorbite silenziosamente: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul record di riottimizzazione e sull'escalation delle opzioni in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

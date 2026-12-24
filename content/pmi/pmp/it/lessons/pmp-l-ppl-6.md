@@ -1,16 +1,31 @@
 ---
 id: pmp-l-ppl-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
 lang: it
 title: "Gestire le aspettative degli stakeholder"
 summary: "Tracci le aspettative dei clienti interni ed esterni, monitori la soddisfazione e risponda man mano che i bisogni cambiano."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Una riprogettazione del servizio comunale di concessione edilizia serve residenti che fanno domanda di permessi di costruzione e personale interno che li elabora. I residenti attendono una decisione in quindici giorni. La charter del consiglio promette venti. Il personale di elaborazione attende che il nuovo flusso rimuova la doppia immissione dati, cosa che la prima release non fa. Le indagini di soddisfazione mostrano residenti contenti dei moduli più chiari mentre la frustrazione del personale cresce e un'associazione esterna di sviluppatori pubblica critiche che il progetto è lento. Il responsabile del servizio deve tracciare separatamente le aspettative di entrambi i gruppi di clienti, monitorare la soddisfazione con prove e rispondere con aggiustamenti visibili invece che con una unica newsletter rassicurante.
+:::
 
-## Cosa è necessario sapere
+## Gestire l'evoluzione delle aspettative degli stakeholder
 
 ### Clienti interni ed esterni attendono cose diverse
 
@@ -36,9 +51,7 @@ Valuti il monitoraggio in base al fatto che ogni aspettativa abbia una misura da
 
 Valuti la risposta in base al fatto che gli stakeholder possano tracciare la loro aspettativa sollevata fino a un'azione datata.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il tracker duale delle aspettative e il registro delle risposte e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Chiudere presto le lacune di percezione
 
 Costruisca il tracciamento duale delle aspettative dei clienti e il ciclo mensile di risposta per la riprogettazione delle concessioni.
 
@@ -62,11 +75,11 @@ Il tracker mantiene i due gruppi di clienti visibili fianco a fianco, cosa che i
 
 | Gruppo di clienti | Aspettativa chiave | Prova corrente |
 |---|---|---|
-| Residenti | Decisione entro 20 giorni | Mediana 17 giorni |
+| Residenti | Decisione entro 15 giorni; limite charter 20 giorni | Mediana 17 giorni |
 | Personale di elaborazione | Nessuna doppia immissione | Macro spedita, correzione in release 2 |
 | Sviluppatori | Tempistica prevedibile | Dati mediani pubblicati |
 
-## Errori comuni
+## Errori comuni da evitare
 
 - **Mediare la soddisfazione tra gruppi.** Un ambra misto nasconde il gruppo rosso che romperà il lancio.
 - **Sacrificare aspettative silenziosamente sotto pressione.** La lacuna emerge dopo come tradimento, a costo massimo.
@@ -74,18 +87,73 @@ Il tracker mantiene i due gruppi di clienti visibili fianco a fianco, cosa che i
 - **Ascoltare senza rispondere.** Sessioni che non cambiano nulla insegnano agli stakeholder a smettere di sollevare preoccupazioni.
 - **Un messaggio unico per tutti i clienti.** Residenti, personale e sviluppatori richiedono fatti, canali e date diversi.
 
-## Focus sull'esame
+```oca-lab
+{
+  "id": "pmp-l-ppl-6-stakeholder-expectation",
+  "type": "branch",
+  "title": "Gestire aspettative mutevoli degli stakeholder",
+  "prompt": "Selezioni la risposta che mantiene la fiducia degli stakeholder fondata su prove verificate.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Un dirigente chiave si aspetta una funzionalità AI completa in produzione il mese prossimo, benché la baseline di release approvata consegni solo un pilot di sola lettura. Che cosa dovrebbe fare?",
+      "choices": [
+        {
+          "label": "Incontrarsi prontamente con il dirigente, mostrare l'ambito in baseline e rivedere le opzioni formali di modifica",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Disallineamento risolto presto",
+          "explain": "Il confronto trasparente con la baseline approvata reimposta le aspettative senza nascondere la realtà di consegna."
+        },
+        {
+          "label": "Promettere informalmente di comprimere la funzionalità AI completa nello sprint",
+          "verdict": "avoid",
+          "outcome": "Innesca scope creep e burnout",
+          "explain": "Gli impegni informali violano la governance ed erodono la fiducia quando le scadenze slittano."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Dopo aver reimpostato le aspettative, come mantiene allineato quel dirigente nelle tre iterazioni successive?",
+      "choices": [
+        {
+          "label": "Invitarlo alle sprint review con metriche di milestone e aggiornamenti sui rischi su misura",
+          "verdict": "best",
+          "outcome": "Allineamento visibile sostenuto",
+          "explain": "Dimostrazioni regolari di incrementi reali prevengono gap di aspettative a sorpresa."
+        },
+        {
+          "label": "Inviare solo un'email di riepilogo RAG verde senza demo",
+          "verdict": "avoid",
+          "outcome": "Nasconde lacune di percezione",
+          "explain": "Riepiloghi di stato ottimistici non fanno emergere presto il vero feedback sul prodotto."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Dopo una demo, uno stakeholder operativo commenta di aver assunto che gli export di report legacy sarebbero rimasti invariati durante la fase uno, anche se la dismissione era stata approvata nella charter. Che cosa fa dopo?
+Riconosca con calma la lacuna di percezione, riesamini insieme la baseline di ambito approvata, confermi l'impatto sul business di cambiare la sequenza di transizione e instradi ogni aggiustamento di ambito richiesto tramite il controllo integrato delle modifiche invece di promettere lavoro laterale informale.
+:::
+
+:::warning Non fare mai affidamento sul silenzio come accettazione
+Quando uno stakeholder smette di rispondere agli aggiornamenti prima di una release importante, tratti il silenzio come segnale di rischio e non come approvazione. Confermi la prontezza direttamente tramite review strutturate di firma, dimostrazioni dal vivo e checklist operative documentate.
+:::
+
+### Registrare una decisione di rilascio per il permesso edilizio con responsabili e prove
+
+Al gate del quarto mese, il responsabile del servizio non dovrebbe descrivere il rollout come pienamente conforme alle aspettative dei residenti: la mediana corrente dei tempi di decisione è di 17 giorni, due giorni più lenta dell'obiettivo di 15 giorni dei residenti, anche se è tre giorni dentro il limite di 20 giorni della charter del consiglio. La raccomandazione è rilasciare il modulo di domanda più chiaro solo se il responsabile operativo conferma che la macro intermedia di immissione dati è disponibile per ogni team di elaborazione e la checklist di rilascio registra la lacuna residua della doppia immissione. Questo mantiene visibile il valore corrente senza cambiare silenziosamente la charter o fingere che l'esito per il personale sia completo.
+
+Il responsabile del servizio possiede la decisione al gate e registra nel tracker delle aspettative l'obiettivo dei residenti, il limite della charter, la mediana corrente, il risultato dell'indagine e il tasso di abbandono del modulo del 6 per cento. Il responsabile operativo possiede l'accesso alla macro e la misura della rilavorazione, scesa da 31 a 19 loop a settimana. Il product owner possiede la rimozione completa della doppia immissione nella release due e pubblica la sua data obiettivo nella nota di rilascio. Il responsabile della comunicazione risponde all'associazione degli sviluppatori entro una settimana usando la stessa mediana e la data della prossima review, poi corregge ogni cifra pubblicata obsoleta senza discutere sulla percezione.
+
+Per la review mensile successiva, i dati di indagine e abbandono dei residenti restano separati dai dati di indagine e rilavorazione del personale. Una decisione viene escalata se la mediana sale sopra il limite di 20 giorni della charter, se la macro non è disponibile per un team di elaborazione o se la rilavorazione torna verso la baseline di 31 loop. Il progetto può allora ritardare il flusso interessato o aggiungere capacità di supporto, con responsabile e data registrati. Un punteggio di soddisfazione combinato verde non è un criterio di rilascio perché può nascondere un gruppo di clienti rosso.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Tracci separatamente aspettative di clienti interni ed esterni, nei termini propri di ciascun gruppo.
 - Verifichi ogni compromesso di consegna rispetto a entrambe le liste e registri le lacune con azioni compensative.
 - Monitori la soddisfazione con misure comportamentali accanto alle indagini, mensilmente.
 - Risponda visibilmente e tracciabilmente, così che aspettative sollevate producano azioni datate.
-
-## Riepilogo
-
-- Clienti interni ed esterni attendono cose diverse: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'allineamento alle aspettative deve sopravvivere alla pressione di consegna: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il monitoraggio della soddisfazione richiede prove comportamentali: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Rispondere visibilmente chiude il ciclo delle aspettative: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul tracker duale delle aspettative e sul registro delle risposte in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

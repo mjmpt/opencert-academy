@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: it
 title: "Gestire la chiusura del progetto: approvazione e transizione"
 summary: "Ottenga l'approvazione del completamento, valuti la prontezza alla transizione e chiuda pulitamente le attività."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un servizio di archivi cittadino digitalizza quarant'anni di record comunali in due fasi. La fase uno termina con scansione completa e portale pubblico live. La fase due, arricchimento metadati, dipende dagli output della fase uno ma ha finanziamento separato. Lo sponsor chiede se la fase uno è chiusa. Il fornitore rivendica il completamento. Il team operativo archivi non ha ancora assunto le due persone per gestire il portale. Il formato di passaggio metadati del catalogo non fu mai concordato. Il responsabile del progetto deve determinare i criteri di chiusura, ottenere l'approvazione degli stakeholder del completamento, valutare la prontezza per la transizione alle operazioni e alla fase due e concludere propriamente attività di approvvigionamento, finanza e apprendimento.
+:::
 
-## Cosa è necessario sapere
+## Accettazione formale, transizione e chiusura
 
 ### I criteri di chiusura sono concordati prima che il completamento sia rivendicato
 
@@ -36,9 +51,7 @@ Valuti la prontezza in base al fatto che i riceventi abbiano eseguito il lavoro 
 
 Valuti la chiusura in base al fatto che contratti, conti, risorse, record e lezioni mostrino tutti stato concluso con responsabili.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la checklist di chiusura di fase e il record di approvazione e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Completare contratti, archivi e lezioni apprese
 
 Chiuda la fase uno di digitalizzazione rispetto a criteri scritti, con validazione di transizione per operazioni e fase due.
 
@@ -66,7 +79,7 @@ La checklist mostra la chiusura come verifica invece che cerimonia. Le condizion
 | Transizione | Prova generale con riceventi | 2 condizioni datate |
 | Concluse | Fornitore e conti saldati | Concluso, lezioni archiviate |
 
-## Errori comuni
+## Errori comuni da evitare
 
 - **Completamento per annuncio.** Rivendicazioni del fornitore e ottimismo dello sponsor sostituiscono la verifica dei criteri.
 - **Approvazione senza prove.** Firme distaccate dai criteri non proteggono nessuno in dispute successive.
@@ -74,18 +87,90 @@ La checklist mostra la chiusura come verifica invece che cerimonia. Le condizion
 - **Fili sciolti alla dispersione.** Contratti e conti aperti si fatturano da soli a lungo dopo che il team se ne va.
 - **Lezioni saltate.** Il valore della retrospettiva decade entro settimane mentre la fase successiva ripete gli errori.
 
-## Focus sull'esame
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Sequenza strutturata di chiusura e transizione del progetto",
+  "caption": "Assicurare accettazione formale, chiusura pulita dei contratti, passaggio alle operazioni e lezioni archiviate.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Accettazione formale",
+      "sub": "Verificare criteri soddisfatti"
+    },
+    {
+      "id": "ops",
+      "label": "Passaggio di consegne",
+      "sub": "Transizione alle operazioni"
+    },
+    {
+      "id": "proc",
+      "label": "Chiudere i contratti",
+      "sub": "Pagamenti finali e rilascio"
+    },
+    {
+      "id": "ll",
+      "label": "Archivio e lezioni",
+      "sub": "Aggiornare gli asset organizzativi"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Confermare l'accettazione",
+      "note": "Ottenga l'accettazione firmata dei consegnabili dallo sponsor o dal cliente rispetto ai criteri concordati.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Trasferire la proprietà",
+      "note": "Consegni documentazione, runbook e responsabilità di supporto pulitamente alle operazioni.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Chiudere approvvigionamento e team",
+      "note": "Saldi le fatture dei fornitori, archivi i record e rilasci formalmente i membri del team.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Catturare le lezioni",
+      "note": "Registri successi, trappole e metriche AI/processo nel repository delle lezioni apprese.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
+:::predict Un progetto completa la milestone tecnica finale e il team festeggia, eppure due contratti con fornitori restano aperti e il team operativo non ha mai ricevuto i runbook. Il progetto è chiuso?
+No. La chiusura formale richiede **accettazione firmata del cliente**, **passaggio alle operazioni** completato, **approvvigionamenti chiusi** e pagamenti finali, **risorse del team rilasciate**, record di progetto archiviati e **lezioni apprese** documentate.
+:::
+
+:::warning Esegua la chiusura anche su progetti annullati
+Se uno sponsor termina un progetto in anticipo perché le condizioni di mercato esterne sono cambiate, esegua comunque la chiusura formale per archiviare i prodotti di lavoro, saldare pulitamente gli obblighi con i fornitori, catturare perché è avvenuta la decisione di stop e rilasciare adeguatamente il personale.
+:::
+
+### Verificare sistematicamente la prontezza alla chiusura
+
+Usi una breve checklist di chiusura che copra accettazione dei consegnabili, disposizione dei difetti aperti, formazione operativa, saldo fatture fornitori, chiusura contratti, indicizzazione archivi, revoca accessi, riconoscimento del team e cattura delle lezioni apprese. Percorrere esplicitamente ogni voce previene che addebiti aperti persistenti o lavoro di supporto non posseduto riemergano mesi dopo il lancio.
+
+### Chiudere la fase uno con condizioni di transizione datate
+
+Il responsabile del progetto possiede la checklist di chiusura di fase e il pacchetto di prove. Lo sponsor possiede la decisione di accettazione aziendale, le operazioni archivi possiedono la prontezza operativa e il lead fase due possiede l'accettazione del passaggio metadati. La dichiarazione del fornitore che la scansione è completa non basta: lo sponsor verifica i volumi di scansione accettati rispetto alle prove contrattuali, gli utenti confermano l'esito del portale e le operazioni provano in generale il playbook di supporto. Il formato metadati deve essere concordato e un batch campione deve essere consumato dalla fase due prima che il passaggio sia dichiarato pronto. Qualunque eccezione è scritta come condizione con responsabile e data, non nascosta dentro un'approvazione generale.
+
+Il pacchetto di approvazione registra che lo sponsor ha firmato, gli utenti hanno accettato e le operazioni hanno firmato con la condizione di personale. I due posti operatore restano dovuti entro il mese due e il formato metadati resta dovuto entro il giorno 30. Le operazioni riportano prove di personale e prova generale; il lead fase due registra se il campione si importa nel formato concordato; approvvigionamenti e finanza registrano batch accettati, riconciliazione delle fatture finali e saldo del fornitore. Il responsabile del progetto chiude la fase uno solo quando i criteri scritti sono soddisfatti o l'approvatore autorizzato ha accettato ciascuna condizione datata. Il responsabile della transizione conferma percorso di supporto, accesso, posizione dei record e contatto di escalation. Un audit finale verifica che i record di progetto siano indicizzati, i conti riconciliati, le risorse rilasciate e le azioni della retrospettiva assegnate prima che il team si disperda. Se una condizione manca la sua data, lo sponsor riesamina impatto e proprietà invece di lasciare che una transizione incompleta diventi silenziosamente prassi aziendale.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Definisca criteri di chiusura per consegnabile prima che il completamento sia rivendicato.
 - Registri approvazione di accettazione da ciascun detentore di diritto rispetto alle prove dei criteri.
 - Validi la transizione con prova generale con i riceventi, con lacune come condizioni datate.
 - Concluda approvvigionamento, finanza, risorse, record e lezioni su una checklist unica.
-
-## Riepilogo
-
-- I criteri di chiusura sono concordati prima che il completamento sia rivendicato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'approvazione degli stakeholder è registrata rispetto ai criteri: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La prontezza alla transizione è validata, non assunta: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La chiusura conclude approvvigionamento, finanza, risorse e apprendimento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla checklist di chiusura di fase e sul record di approvazione in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

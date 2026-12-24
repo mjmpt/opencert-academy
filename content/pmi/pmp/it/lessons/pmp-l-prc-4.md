@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: it
 title: "Pianificare e gestire le risorse: definire e pianificare"
 summary: "Definisca i fabbisogni di risorse dall'ambito e pianifichi disponibilità, competenze e tempistica prima che il lavoro inizi."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un'emittente regionale migra i servizi di playout in una nuova sede in nove mesi. L'ambito elenca sistemi di studio, collegamenti di trasmissione e conversione di archivio, ma nessuno ha tradotto tale ambito in persone. Due reparti assumono che gli stessi tre ingegneri siano disponibili. La conversione di archivio necessita specialisti che esistono solo in un team in pensionamento. Il responsabile del progetto deve definire i fabbisogni di risorse per pacchetto di lavoro, pianificare competenze e disponibilità rispetto alla programmazione ed esporre le carenze mentre assunzione o sequenziamento possono ancora correggerle.
+:::
 
-## Cosa è necessario sapere
+## Definire e pianificare le risorse di progetto
 
 ### La definizione delle risorse traduce l'ambito in persone e mezzi
 
@@ -36,9 +51,7 @@ Valuti il realismo della capacità in base al fatto che rampa, allocazione part 
 
 Valuti la pianificazione anticipata in base al fatto che le risorse a lunga consegna mostrino azioni di acquisizione che iniziano prima delle loro date di bisogno.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il piano risorse con tracciamento della domanda e azioni di acquisizione e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Adeguare competenze, capacità e attrezzature
 
 Definisca e pianifichi le risorse per la migrazione playout dell'emittente in tutti e tre i flussi di lavoro.
 
@@ -66,7 +79,7 @@ L'estratto trasforma una collisione nascosta in una decisione datata. Sequenziar
 | Competenza a lunga consegna | Bisogno mese 5, preavviso 3 mesi | Contrattare al mese 1 |
 | Gate da persona chiave | Un solo commissioner nominato | Sostituto dal mese 2 |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Ambito senza traduzione in risorse.** I paragrafi non possono essere turnati, assunti o sequenziati rispetto al calendario.
 - **Contare teste ignorando la competenza.** Roster sicuri falliscono alla prima avaria reale.
@@ -74,18 +87,29 @@ L'estratto trasforma una collisione nascosta in una decisione datata. Sequenziar
 - **Nessun sostituto per lavoro gated.** Un'assenza ferma un pacchetto che la programmazione tratta come inarrestabile.
 - **Acquisizione tardiva.** Specialisti ordinati alla data di bisogno arrivano un periodo di preavviso troppo tardi.
 
-## Focus sull'esame
+:::predict Un piano di progetto assume disponibilità al 100% da due ingegneri di sicurezza cloud condivisi che portano anche il reperibilità di produzione. Che cosa succede entro la settimana tre?
+Grave slittamento della programmazione e burnout. Modelli **capacità produttiva realistica** (tenendo conto di supporto BAU, riunioni, ferie e curve di apprendimento) e confermi gli impegni direttamente con i responsabili funzionali prima di bloccare la baseline.
+:::
 
+:::warning Pianificare le risorse non umane accanto alle persone
+Ambienti di test mancanti, quote di calcolo GPU, hardware specializzato o licenze API AI bloccano i team altrettanto gravemente del personale mancante. Tracci risorse fisiche, digitali e di fornitore nello stesso piano risorse.
+:::
+
+### Considerare ramp-up e sostenibilità nei piani
+
+I nuovi membri del team e gli specialisti esterni hanno bisogno di tempo di onboarding prima di raggiungere la piena produttività, e infrastrutture distribuite o ad alto consumo energetico (come i cluster di training AI) comportano reali compromessi di costo e sostenibilità. Consideri curve di ramp-up realistiche, ferie e lead time non umani nei piani di risorse in baseline fin dall'inizio.
+
+### Approvare il piano risorse del mese quattro dalle prove della collisione
+
+Il responsabile del programma dovrebbe risolvere la collisione delle settimane 15-20 prima che la baseline tratti gli stessi tre ingegneri come disponibili contemporaneamente a studio fit-out e collegamenti di trasmissione. La decisione nell'estratto del piano risorse è spostare lo snagging dello studio nelle settimane 21 e 22, lasciando gli ingegneri sul commissioning di trasmissione perché porta la conseguenza normativa. Il responsabile del programma possiede quella decisione di sequenza e conferma con entrambi i responsabili di dipartimento che le assegnazioni riviste siano impegni reali, non prenotazioni su foglio di calcolo. Il responsabile studio possiede le date spostate dello snagging; il responsabile trasmissione possiede il controllo di prontezza al commissioning e conferma che la domanda del mese quattro non sia cambiata.
+
+Il lavoro d'archivio ha un vincolo diverso. Due specialisti sono stati contrattualizzati al mese uno per un inizio al mese cinque, e i successori sono stati affiancati a loro dal mese uno. Il responsabile archivio possiede il registro settimanale di trasferimento e verifica che ogni successore possa completare un'attività di conversione rappresentativa con le regole di metadati legacy. Il responsabile consegna traccia le date di preavviso degli specialisti rispetto alla data di bisogno del pacchetto di lavoro. Se i successori non possono completare l'attività senza assistenza prima che gli specialisti partano, il responsabile solleva un rischio di conoscenza residua e propone un'estensione nominata o un'altra mitigazione approvata invece di considerare il ruolo coperto.
+
+Il piano è accettato per la review di programmazione successiva solo dopo che il grafico settimanale della domanda mostra nessun doppio prenotazione nelle settimane 15-22, le allocazioni di supporto e ferie dei tre ingegneri sono incluse, la disponibilità degli specialisti d'archivio è confermata e un sostituto è nominato per il commissioning di trasmissione. Le prove includono impegni scritti dei responsabili funzionali, l'istogramma risorse, la sequenza studio rivista e il record dell'esercitazione d'archivio. Il responsabile riesamina il piano settimanalmente durante il periodo di picco ed esegue escalation di ogni nuovo incidente o conflitto di ferie mentre le opzioni di risequenziamento restano disponibili. Un elenco di nomi da solo non è prova che la risorsa sia disponibile alla competenza e data richieste.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Traduca l'ambito in requisiti tracciati: ruolo, competenza, quantità, tempistica, proficiency.
 - Tracci la domanda rispetto all'offerta nominata per settimana e risolva le sovraallocazioni per scritto.
 - Sconti per rampa e allocazione part time e nomini sostituti per ogni pacchetto gated.
 - Avvii presto l'acquisizione a lunga consegna e assicuri impegni scritti di disponibilità.
-
-## Riepilogo
-
-- La definizione delle risorse traduce l'ambito in persone e mezzi: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La disponibilità è pianificata rispetto alla programmazione, non auspicata: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Competenze e capacità includono le persone dietro i nomi: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'approvvigionamento anticipato di risorse scarse protegge il percorso critico: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul piano risorse con tracciamento della domanda e azioni di acquisizione in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

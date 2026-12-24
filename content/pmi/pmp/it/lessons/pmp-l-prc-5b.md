@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-5b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
 lang: it
 title: "Pianificare e gestire gli approvvigionamenti: esecuzione e fornitori"
 summary: "Esegua gli approvvigionamenti, negozi gli accordi, gestisca i fornitori e verifichi che gli obiettivi siano soddisfatti."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Scenario di progetto
+Quattro mesi dopo l'aggiudicazione, l'operatore di trasporto performa in modo diseguale. I tempi di risposta violano nelle serate weekend. Gli audit di pulizia mostrano sette siti che passano e due fallimenti ripetuti. L'operatore incolpa i ritardi di dimissione ospedaliera, che colpiscono davvero la prontezza e richiede un aumento tariffario che il contratto non consente evidentemente. Il responsabile contratti dell'azienda sanitaria deve gestire il fornitore rispetto all'accordo, valutare le prestazioni del fornitore con prove, negoziare onestamente il problema dell'interfaccia di dimissione e verificare che gli obiettivi di approvvigionamento, trasporto sicuro e tempestivo in nove siti, siano davvero soddisfatti invece che meramente contrattualizzati.
+:::
 
-## Scenario
-
-Quattro mesi dopo l'aggiudicazione, l'operatore di trasporto performa in modo diseguale. I tempi di risposta violano nelle serate weekend. Gli audit di pulizia passano in due ospedali e falliscono in uno. L'operatore incolpa i ritardi di dimissione ospedaliera, che colpiscono davvero la prontezza e richiede un aumento tariffario che il contratto non consente evidentemente. Il responsabile contratti dell'azienda sanitaria deve gestire il fornitore rispetto all'accordo, valutare le prestazioni del fornitore con prove, negoziare onestamente il problema dell'interfaccia di dimissione e verificare che gli obiettivi di approvvigionamento, trasporto sicuro e tempestivo in nove siti, siano davvero soddisfatti invece che meramente contrattualizzati.
-
-## Cosa è necessario sapere
+## Esecuzione dei fornitori, reclami e accettazione
 
 ### Eseguire il piano di approvvigionamento significa gestire l'accordo quotidianamente
 
@@ -36,9 +51,7 @@ Valuti la negoziazione in base al fatto che interessi, alternative e limiti di c
 
 Valuti la verifica in base al fatto che esiti campionati, non solo i report del fornitore, determinino il giudizio trimestrale.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il record di prestazioni e negoziazione del fornitore e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Sovrintendere ai fornitori durante la consegna
 
 Gestisca il fornitore di trasporto durante il primo trimestre diseguale e negozi i problemi weekend e dimissione.
 
@@ -66,7 +79,7 @@ Il record segmenta le prestazioni così che il fallimento weekend non possa nasc
 | Audit pulizia | 2 siti falliscono ripetutamente | Piano di rimedio, riaudit |
 | Interfaccia dimissione | Causa condivisa di ritardo | Protocollo di notifica concordato |
 
-## Errori comuni
+## Dove i piani di progetto si rompono
 
 - **Firmare e rilassarsi.** Accordi non gestiti derivano finché la violazione diventa la prima vera conversazione.
 - **Prestazioni mediate.** Il successo infrasettimanale che nasconde il fallimento weekend fuorvia completamente la governance.
@@ -74,18 +87,35 @@ Il record segmenta le prestazioni così che il fallimento weekend non possa nasc
 - **Auto reporting del fornitore.** La verifica solo dalla dashboard del fornitore manca la realtà a livello di sito.
 - **Clausole mai applicate.** Crediti scritti ma mai addebitati insegnano che le misure sono decorative.
 
-## Focus sull'esame
+:::predict Un fornitore invia una fattura sostenendo che una milestone è completa, eppure il Suo lead QA mostra due difetti di sicurezza obbligatori ancora aperti. Cosa dovrebbe fare il responsabile del progetto?
+Sospenda l'accettazione formale della milestone e la firma della fattura finché il consegnabile non soddisfi i **criteri di accettazione** contrattualizzati, documenti formalmente per iscritto i difetti specifici e faccia riferimento alla clausola di rimedio concordata.
+:::
 
+:::warning Gestisca i reclami dei fornitori oggettivamente tramite i termini contrattuali
+Le emozioni salgono rapidamente durante le dispute con i fornitori. Mantenga organizzati corrispondenza datata, verbali di riunione firmati, prove di test e ordini di modifica, così che le negoziazioni (e se necessario la risoluzione alternativa delle dispute) si basino strettamente sui fatti.
+:::
+
+### Mantenere registri puliti di amministrazione contrattuale
+
+Assegni una chiara proprietà interna per tracciare i consegnabili del fornitore, le metriche SLA, la riconciliazione delle fatture e i registri degli ordini di modifica durante tutta l'esecuzione. Registri oggettivi coerenti proteggono sia acquirente sia venditore se il personale cambia o se sorgono disaccordi commerciali vicino ai pagamenti di milestone o alla chiusura del progetto.
+
+### Risolvere il reclamo sul servizio weekend con un pacchetto di prove equilibrato
+
+Il responsabile contratti dovrebbe separare tre domande prima di negoziare: cosa misura l'accordo, quale parte ha controllato ciascun ritardo e quale cambiamento l'accordo permette. I record di dispatch possono mostrare quando è arrivata una richiesta, quando l'ospedale ha marcato un paziente pronto, quando è stato assegnato un equipaggio e quando il veicolo è arrivato. Confronti quei timestamp con le regole di orologio del contratto invece di trattare ogni ritardo end-to-end come fallimento dell'operatore. La spiegazione dell'operatore sul ritardo di dimissione è rilevante solo per intervalli che il contratto definisce controllati dall'ospedale o esclusi. Conservi i record sottostanti e i commenti di entrambe le parti così che la review sia riproducibile.
+
+Per la misura di risposta weekend, riporti il risultato del 71 percento in target dall'estratto trimestrale accanto alla soglia contrattuale, ai siti interessati, alle finestre serali e ai crediti di servizio applicati. Non lo diluisca con il risultato del 94 percento infrasettimanale. Per la pulizia, alleghi i record di audit dei due siti con fallimento ripetuto e la milestone di rimedio al giorno 30. Chieda al fornitore di identificare responsabili correttivi e prove, poi pianifichi il riaudit. Il protocollo di notifica accettato dovrebbe nominare chi invia il segnale di "pronto", quale canale sia autorevole, la risposta attesa dal dispatch e come i messaggi persi siano registrati. Questo affronta la causa condivisa senza cancellare il fallimento di personale controllato dal fornitore.
+
+Il comitato dovrebbe autorizzare un inviluppo di negoziazione prima della riunione. In questo caso, lo scenario permette di tagliare il servizio di mezzogiorno di basso valore per finanziare un premium weekend, ma il responsabile del progetto dovrebbe verificare che il cambiamento resti entro obiettivi di servizio approvati, autorità di budget e controllo dei cambiamenti contrattuale. Registri il servizio di baseline, lo scambio proposto, l'impatto sugli ospedali che dipendono dai viaggi di mezzogiorno, la data effettiva e il responsabile dell'approvazione. Se lo scambio non può proteggere l'accesso essenziale, esegua escalation con alternative invece di promettere un aggiustamento tariffario oltre l'autorità. Una volta concordato, aggiorni insieme il record contrattuale, la programmazione operativa, le misure, la base delle fatture e le comunicazioni agli stakeholder.
+
+La verifica trimestrale dovrebbe usare un campione rappresentativo di viaggi in tutti e nove gli ospedali e riconciliarlo con dispatch, audit, reclami e record di fattura. L'estratto riporta che l'obiettivo è stato soddisfatto in sette siti su nove; non è un passaggio complessivo finché due siti falliscono ancora la pulizia. Il comitato necessita un elenco di eccezioni a livello di sito, responsabili, date di riaudit e una dichiarazione chiara su se il servizio sicuro e tempestivo sia soddisfatto in ciascuna sede. La review contrattuale del mese sei dovrebbe controllare se il rimedio si sia chiuso, se il roster weekend abbia cambiato la misura e se il protocollo negoziato abbia ridotto i ritardi attribuibili. Conservi la traccia decisionale così che future decisioni di estensione o riassegnazione usino prestazioni dimostrate invece del ricordo.
+
+### La review contrattuale del mese sei chiude il ciclo operativo
+
+Alla review del mese sei, confronti il roster weekend e il protocollo di dispatch con il successivo report segmentato di risposta. Confermi se ciascuno dei due siti falliti nella pulizia abbia superato il riaudit pianificato e mantenga il risultato separato per ospedale. Riconcili crediti, fatture e record di viaggi accettati allo stesso periodo contrattuale. Se un'azione correttiva promessa è in ritardo, registri la data mancata, il responsabile e il passo contrattuale successivo; non marchi il problema chiuso perché una riunione si è tenuta. La decisione del comitato dovrebbe dichiarare se l'obiettivo di servizio è soddisfatto in ciascun sito, cosa resta aperto e se lo scambio autorizzato continua a proteggere l'accesso. Questa review fornisce alla decisione di estensione o riassegnazione una cronologia di prestazioni documentata invece di un riepilogo del fornitore.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Esegua l'approvvigionamento tramite cadenza, registri e prove da entrambi i sistemi.
 - Valuti le prestazioni dei fornitori segmentate, con conseguenze scritte applicate proporzionatamente.
 - Negozii da interessi preparati, alternative e limiti di concessione.
 - Verifichi gli obiettivi di approvvigionamento con esiti campionati a ogni gate.
-
-## Riepilogo
-
-- Eseguire il piano di approvvigionamento significa gestire l'accordo quotidianamente: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le prestazioni dei fornitori sono valutate rispetto alle misure contrattualizzate: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La strategia di negoziazione separa interessi da posizioni: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La verifica chiude il ciclo rispetto agli obiettivi di approvvigionamento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul record di prestazioni e negoziazione del fornitore in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

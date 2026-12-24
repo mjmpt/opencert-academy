@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: it
 title: "Sviluppare e gestire l'ambito: scomposizione e controllo"
 summary: "Scomponga l'ambito in pacchetti di lavoro gestibili e controlli l'ambito fino all'accettazione."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 La baseline di ambito della cartella clinica è firmata, eppure la pianificazione della consegna si blocca. Il modulo note da solo contiene registrazione del triage, supporto alla prescrizione e generazione lettere, stimato da tre team con tre totali diversi. I responsabili delle cliniche non possono dire cosa sarà utilizzabile al primo go live perché l'ambito vive come paragrafi, non come pezzi consegnabili. Il responsabile del progetto deve scomporre l'ambito concordato in una struttura di scomposizione del lavoro con un dizionario, allineare i pacchetti di lavoro a proprietà del team e stime e stabilire un controllo che verifichi l'ambito consegnato rispetto alla baseline in accettazione.
+:::
 
-## Cosa è necessario sapere
+## Scomposizione dell'ambito e controllo dei cambiamenti
 
 ### La scomposizione converte la prosa di ambito in pezzi consegnabili
 
@@ -36,9 +51,7 @@ Valuti il roll up in base al fatto che ogni pacchetto si colleghi verso l'alto a
 
 Valuti il controllo in base al fatto che l'accettazione di pacchetto avvenga ai gate rispetto ai criteri del dizionario, prima che il go live ne dipenda.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la scomposizione del lavoro con dizionario e conti di controllo e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Prevenire lo scope creep silenzioso
 
 Scomponga l'ambito della cartella clinica in pacchetti, scriva il dizionario ed esegua la prima review di controllo al gate.
 
@@ -66,7 +79,7 @@ La scomposizione espone la dipendenza nascosta tra note e modelli di riferimento
 | Supporto prescrizione | Insieme di allarmi live | Registro allarmi riesaminato dai clinici |
 | Lettere digitate | Lettera dalle note | Lettere campione approvate |
 
-## Errori comuni
+## Errori comuni da evitare
 
 - **Scomporre per attività.** I rami verbali riportano sforzo mentre i consegnabili silenziosamente non appaiono mai.
 - **Scomposizione senza dizionario.** Pacchetti ambigui riproducono la disputa di stima a ogni livello.
@@ -74,18 +87,75 @@ La scomposizione espone la dipendenza nascosta tra note e modelli di riferimento
 - **Accettazione solo alla fine.** Le sostituzioni scoperte al go live costano multipli delle scoperte ai gate.
 - **Introdurre furtivamente elementi esclusi.** Le dipendenze da pezzi fuori ambito devono emergere come modifiche o opzioni.
 
-## Focus sull'esame
+```oca-lab
+{
+  "id": "pmp-l-prc-2b-scope-creep",
+  "type": "branch",
+  "title": "Rispondere a una richiesta di ambito non approvata",
+  "prompt": "Scelga l'azione disciplinata per proteggere la baseline di ambito.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "sc1",
+  "nodes": {
+    "sc1": {
+      "prompt": "Durante i test, un responsabile di dipartimento chiede direttamente a uno sviluppatore di aggiungere un nuovo formato di export non nella WBS approvata. Che cosa dovrebbe fare il project manager?",
+      "choices": [
+        {
+          "label": "Registrare una richiesta di cambiamento formale e valutare impatti su programmazione, costo, qualità e rischio",
+          "next": "sc2",
+          "verdict": "best",
+          "outcome": "Baseline di ambito protetta",
+          "explain": "Valuti ogni cambiamento post-baseline tramite controllo integrato dei cambiamenti prima di modificare il lavoro."
+        },
+        {
+          "label": "Approvarlo verbalmente perché lo sviluppatore dice che richiede solo un giorno",
+          "verdict": "avoid",
+          "outcome": "Incoraggia scope creep silenzioso",
+          "explain": "Aggiunte laterali non valutate si accumulano in milestone mancate e test non a budget."
+        }
+      ]
+    },
+    "sc2": {
+      "prompt": "Il Change Control Board approva il nuovo formato di export. Che cosa deve accadere prima che gli sviluppatori inizino a programmare?",
+      "choices": [
+        {
+          "label": "Aggiornare baseline di ambito, WBS, programmazione, costo e notificare gli stakeholder interessati",
+          "verdict": "best",
+          "outcome": "Esecuzione sincronizzata",
+          "explain": "Aggiornare baseline e record assicura che tutti misurino i progressi rispetto alla nuova verità approvata."
+        },
+        {
+          "label": "Dire agli sviluppatori di iniziare subito e sistemare i documenti alla chiusura",
+          "verdict": "avoid",
+          "outcome": "Crea deriva della baseline",
+          "explain": "Baseline obsolete invalidano metriche di earned value e reporting agli stakeholder."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Durante una sprint review, uno sviluppatore dimostra orgogliosamente un filtro di report extra non richiesto costruito in una notte "per deliziare il cliente". Come dovrebbe rispondere il project manager?
+Riconosca privatamente l'iniziativa dello sviluppatore, poi spieghi perché il **gold plating** non approvato consuma budget, aggiunge carico di test/manutenzione e aggira la prioritizzazione del prodotto. Instradi le idee di funzionalità future attraverso il Product Owner o il processo di controllo dei cambiamenti.
+:::
+
+:::warning Controllare il dizionario WBS prima di accettare il lavoro
+Un'etichetta WBS breve può nascondere enormi differenze di sforzo. Mantenga voci concise del dizionario WBS che specifichino lavoro incluso, lavoro escluso, criteri di accettazione e responsabile per ogni deliverable principale.
+:::
+
+### Educare gli stakeholder alla protezione dell'ambito
+
+Inquadrare il controllo dei cambiamenti come protezione del valore invece che burocrazia guadagna la cooperazione di stakeholder impegnati. Spieghi chiaramente come valutare ogni aggiunta proposta rispetto a programmazione, costo, qualità e obiettivi di sostenibilità consenta al business di sostituire consapevolmente lavoro di valore inferiore invece di sovraccaricare silenziosamente il team di consegna.
+
+### Chiudere il primo gate di pacchetto rispetto alla baseline
+
+Il project manager possiede WBS, dizionario e registro di controllo dell'ambito. Il responsabile operativo delle cliniche accetta registrazione e check-in; il responsabile clinico accetta note e supporto alla prescrizione; lo sponsor accetta il finanziamento del conto di controllo e ogni proposta di cambio di ambito. I responsabili di pacchetto forniscono prove di test prima di ogni gate. Il pacchetto delle note non può passare con una sola demo: deve rispettare il confine del dizionario per registrazione triage, supporto alla prescrizione e lettere dattiloscritte, mentre i template di invio restano esclusi. I tre team ri-stimano da quella stessa voce, e il project manager registra una stima riconciliata invece di portare tre totali incomparabili nel conto di controllo.
+
+Alla milestone di registrazione della settimana 20, il responsabile operativo delle cliniche registra il test del flusso di check-in e il tempo di coda misurato. Al gate di accettazione delle note della settimana 26, il responsabile clinico riesamina il registro degli alert e le lettere dattiloscritte campione rispetto ai criteri del dizionario. Il responsabile registra ogni esito come accettato, lavoro correttivo dentro la baseline o cambiamento proposto fuori baseline. Il pacchetto di accettazione deve collegare ogni pacchetto al suo responsabile, stima, budget del conto di controllo, milestone e risultato dei test. Il conto di controllo resta entro il budget di 1,4m e nessun pacchetto può essere riportato completo mentre manchi un test o una decisione richiesta. I template di invio restano un'opzione di fase due con l'attuale valutazione di costo e programmazione di 180k. Lo sponsor decide se finanziare quell'opzione; il team di consegna non la assorbe come ambito silenzioso. Queste prove di gate consentono allo sponsor di verificare cosa contenga il primo go-live e danno al team successivo un record datato di ciò che resta escluso.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Scomponga l'ambito concordato in pacchetti orientati ai consegnabili, stimabili, assegnabili.
 - Scriva voci di dizionario che rendano inequivocabili stime e accettazione.
 - Consolidi pacchetti in conti di controllo che portano budget, milestone e gate di qualità.
 - Verifichi l'ambito consegnato rispetto alla baseline ai gate e instrada le lacune correttamente.
-
-## Riepilogo
-
-- La scomposizione converte la prosa di ambito in pezzi consegnabili: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il dizionario rende inequivocabile ciascun pacchetto: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il roll up collega i pacchetti a costo, programmazione e accettazione: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il controllo di ambito verifica la consegna rispetto alla baseline: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla scomposizione del lavoro con dizionario e conti di controllo in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

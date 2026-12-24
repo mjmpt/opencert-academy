@@ -1,16 +1,31 @@
 ---
 id: pmp-l-ppl-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
 lang: it
 title: "Allineare le aspettative degli stakeholder"
 summary: "Categorizzi gli stakeholder, faccia emergere le loro aspettative e le allinei tramite discussione facilitata."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Una società di logistica sostituisce il suo sistema di gestione magazzino in cinque depositi. La sede centrale attende un processo standard unico ovunque. I responsabili di deposito attendono che le variazioni locali sopravvivano. Gli autisti attendono meno passaggi sul dispositivo handheld. La finanza attende risparmi sulle licenze nel primo anno. Ciascuna aspettativa è ragionevole da sola e insieme non possono tutte essere soddisfatte per intero. Il responsabile del progetto sostituisce una cassetta dei suggerimenti con categorizzazione strutturata, workshop facilitati sulle aspettative in due depositi e un unico registro delle aspettative che abbina ogni aspettativa a una risposta concordata e un responsabile, così i conflitti emergono mentre le scelte progettuali sono ancora economiche.
+:::
 
-## Cosa è necessario sapere
+## Allineare aspettative eterogenee degli stakeholder
 
 ### La categorizzazione rende gestibile il lavoro sulle aspettative
 
@@ -36,9 +51,7 @@ Valuti la facilitazione in base al fatto che aspettative confliggenti siano stat
 
 Valuti il mentoring in base al fatto che la conoscenza degli stakeholder abbia cambiato visibilmente una decisione progettuale entro il mese successivo.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il registro delle aspettative e gli esiti dei workshop e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Risolvere esplicitamente le priorità concorrenti
 
 Esegua l'allineamento delle aspettative per la sostituzione del sistema di magazzino in tutti e cinque i depositi.
 
@@ -66,7 +79,7 @@ Il registro converte quattro speranze ragionevoli ma concorrenti in posizioni da
 | Depositi | Bisogni di layout locale | 3 varianti approvate |
 | Autisti | Meno passaggi sul dispositivo | Limite 12 scansioni nella progettazione |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Raccogliere aspettative tramite cassetta dei suggerimenti.** Commenti in silos non si confrontano mai e i conflitti arrivano allo stadio contrattuale.
 - **Accettare formulazioni vaghe delle aspettative.** Più facile e migliore non possono essere verificati, così la delusione è garantita e senza colpa.
@@ -74,18 +87,23 @@ Il registro converte quattro speranze ragionevoli ma concorrenti in posizioni da
 - **Mancare categorie silenziose.** I team di supporto assenti dalla lista ereditano variazioni che non hanno mai concordato di assorbire.
 - **Lasciare che l'allineamento decada dopo i workshop.** Senza mentoring e revisioni del registro, le vecchie aspettative riaffermano silenziosamente se stesse.
 
-## Focus sull'esame
+:::predict Il marketing vuole un lancio beta immediato per visibilità, mentre la sicurezza pretende due settimane extra di penetration testing sui flussi di dati dei clienti. Come allinea le aspettative?
+Faciliti una revisione congiunta dei compromessi confrontando valore di business, esposizione normativa e opzioni di lancio (per esempio rilasciare puntuale una demo di sola lettura senza PII mentre si mette in sicurezza il flusso completo prima della GA). Esegua escalation dei conflitti di tolleranza irrisolti allo sponsor con una raccomandazione scritta.
+:::
 
+:::warning Registrare l'allineamento per iscritto con termini misurabili
+Frasi come "rilascio rapido" o "alta affidabilità" significano cose diverse per dipartimenti diversi. Traduca ogni aspettativa concordata in criteri di accettazione concreti, obiettivi di servizio ed esclusioni esplicite registrate nella charter di progetto, nella backlog o nel piano degli stakeholder.
+:::
+
+### Gestire priorità dipartimentali concorrenti
+
+Quando due unità di business chiedono esiti mutuamente esclusivi, riunisca entrambi i responsabili attorno alla charter di progetto approvata e a criteri misurabili di valore per il business. Facilitare un compromesso visibile previene accordi laterali privati che poi fratturano le programmazioni di consegna, erodono la fiducia dello sponsor o impongono rilavorazioni last-minute non a budget.
+
+Usi i workshop di progettazione nei due depositi come verifica di accettazione prima che il contratto blocchi il flusso di lavoro. Il responsabile di processo possiede il nucleo standard; i responsabili di deposito confermano che le tre varianti di layout elencate coprano i loro vincoli reali; e il rappresentante degli autisti verifica il limite di dodici scansioni e la regola di non ridigitazione su un'attività reale con pallet. La finanza possiede la misura delle licenze al mese dodici e conferma se il consolidamento dei depositi sia un'assunzione o una decisione approvata. Registri ogni esito nel registro delle aspettative, inclusa ogni eccezione e il suo responsabile. Se uno dei depositi pilota necessita di una quarta variante di layout o gli autisti superano il limite di scansioni, riapra la progettazione con le categorie interessate prima dell'approvvigionamento. Le coppie di mentoring verificano poi che l'accordo scritto regga ancora un turno operativo stagionale, non solo l'esempio del workshop.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Categorizzi gli stakeholder per diritti, impatto e preoccupazione prima di raccogliere aspettative.
 - Riscriva ogni aspettativa in linguaggio comportamentale verificabile e la confermi con il gruppo.
 - Faciliti aspettative confliggenti faccia a faccia su un artefatto condiviso unico e registri l'esito quel giorno.
 - Usi coppie di mentoring per mantenere le aspettative concordate radicate nella realtà operativa.
-
-## Riepilogo
-
-- La categorizzazione rende gestibile il lavoro sulle aspettative: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le aspettative devono essere identificate in termini comportamentali: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La facilitazione allinea le aspettative più velocemente della circolazione: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Mentoring e sponsorship consolidano l'allineamento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul registro delle aspettative e sugli esiti dei workshop in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

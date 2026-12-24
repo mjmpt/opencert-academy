@@ -1,16 +1,35 @@
 ---
 id: pmp-l-prc-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: it
 title: "Pianificare e gestire la programmazione: costruire e baseline"
 summary: "Prepari la programmazione per l'approccio scelto, stimi i compiti e inserisca il piano in baseline."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Scenario di progetto
+Un'autorità portuale pianifica l'espansione di un terminal che include opere civili, approvvigionamento gru e un nuovo sistema operativo. Le opere civili seguono finestre meteo e tabelle di marea. La produzione delle gru richiede 30 settimane. Il team software lavora in incrementi agili ma deve integrarsi con date fisse di commissioning. Il responsabile del programma deve costruire una programmazione unica che onori la spina dorsale predittiva, stimare i compiti con prove, coordinarsi con le operazioni portuali e il progetto di dragaggio vicino e inserire la programmazione in baseline così che la varianza successiva abbia qualcosa di onesto rispetto a cui misurarsi.
+:::
 
-## Scenario
-
-Un'autorità portuale pianifica l'espansione di un terminal che include opere civili, approvvigionamento gru e un nuovo sistema operativo. Le opere civili seguono finestre meteo e tabelle di marea. Le gru portano un tempo di produzione di diciotto mesi. Il team software lavora in incrementi agili ma deve integrarsi con date fisse di commissioning. Il responsabile del programma deve costruire una programmazione unica che onori la spina dorsale predittiva, stimare i compiti con prove, coordinarsi con le operazioni portuali e il progetto di dragaggio vicino e inserire la programmazione in baseline così che la varianza successiva abbia qualcosa di onesto rispetto a cui misurarsi.
-
-## Cosa è necessario sapere
+## Costruire e inserire in baseline la programmazione di progetto
 
 ### La preparazione della programmazione segue l'approccio di sviluppo
 
@@ -26,7 +45,7 @@ Valuti le stime in base al fatto che base, fonte storica e valori a tre punti si
 
 ### Dipendenze e coordinamento espongono i vincoli reali
 
-**Dipendenze e coordinamento espongono i vincoli reali**: Creare la programmazione significa sequenziare per dipendenze, incluse quelle esterne: passaggio canale del progetto di dragaggio, chiusure banchina delle operazioni portuali e diversioni di servizi di proprietà della città. Le riunioni di coordinamento con le operazioni fissano le finestre di chiusura prima che la rete si indurisca su desideri. La catena di dipendenza dell'erezione gru è implacabile: produzione, spedizione, rinforzo banchina, erezione, commissioning. Tracciare tale catena rivela le opere di banchina come predecessore pacemaker, così attenzione gestionale e contingenza stanno lì invece di diffondersi uniformemente. L'onestà sulle dipendenze presto converte sorprese dopo in rischi monitorati con responsabili già nominati.
+**Dipendenze e coordinamento espongono i vincoli reali**: Creare la programmazione significa sequenziare per dipendenze, incluse quelle esterne: passaggio del canale del progetto di dragaggio, chiusure delle banchine delle operazioni portuali e diversioni di servizi di proprietà della città. Le riunioni di coordinamento con le operazioni fissano le finestre di chiusura prima che la rete si indurisca attorno a desideri. L'erezione attende sia la spedizione delle gru sia il rinforzo parallelo della banchina. La baseline colloca entrambi i predecessori alla settimana 36. Uno slittamento su uno dei due rami può quindi spostare l'inizio dell'erezione, per cui assegni a ciascun ramo un responsabile e li monitori entrambi. L'onestà sulle dipendenze presto converte sorprese successive in rischi monitorati con responsabili già nominati.
 
 Valuti la rete in base al fatto che dipendenze esterne portino responsabili e date confermate dai loro proprietari.
 
@@ -36,9 +55,7 @@ Valuti la rete in base al fatto che dipendenze esterne portino responsabili e da
 
 Valuti la baseline in base al fatto che date approvate delle milestone siano versionate, condivise con parti dipendenti e controllate per modifiche.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la programmazione baseline con stime e dipendenze e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Mappare percorso critico e milestone
 
 Costruisca e inserisca in baseline la programmazione di espansione del terminal tra opere civili, gru e incrementi software.
 
@@ -50,9 +67,11 @@ Costruisca e inserisca in baseline la programmazione di espansione del terminal 
 6. Pubblichi il piano di gestione programmazione: cadenza aggiornamento, soglie varianza e via di modifica.
 
 ```text
-schedule baseline extract (extract)
+schedule baseline extract
 civil berth works: predictive network, tide windows, milestone week 40
-crane chain: manufacture 30 weeks, ship 6, quay ready week 34, erect weeks 38 to 44
+cranes: manufacture ends week 30, shipment ends week 36
+parallel quay reinforcement: ready week 36
+erect weeks 36 to 42, then commission through week 44
 commissioning gate: week 48, shared with port operations
 software: increments every 3 weeks, integration event week 44
 three point example: (10 + 4x14 + 18) / 6 = 14 weeks
@@ -64,10 +83,10 @@ L'estratto baseline mostra pianificazione ibrida che opera come artefatto unico.
 | Componente | Ritmo | Ancora chiave |
 |---|---|---|
 | Opere civili | Rete predittiva | Milestone marea settimana 40 |
-| Gru | Milestone di approvvigionamento | Banchina pronta settimana 34 |
+| Gru | Milestone di approvvigionamento | Spedizione e banchina pronte settimana 36 |
 | Software | Incrementi 3 settimane | Integrazione settimana 44 |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Dettaglio uniforme ovunque.** Software distante sovrapianificato, opere meteo sottoprotette, sforzo sprecato in entrambe le direzioni.
 - **Stime senza base.** Varianza non diagnosticabile dopo spreca la conversazione di recupero.
@@ -75,18 +94,29 @@ L'estratto baseline mostra pianificazione ibrida che opera come artefatto unico.
 - **Contingenza diffusa uniformemente.** I predecessori pacemaker necessitano protezione, non quote uguali per tutti i compiti.
 - **Nessuna baseline.** Lo slittamento diventa opinione perché nulla fu fissato rispetto a cui misurare.
 
-## Focus sull'esame
+:::predict Il compito C ha 6 giorni di **float totale** e 2 giorni di **float libero**. Slitta di 4 giorni. La data di fine del progetto si sposta?
+No. Poiché lo slittamento di 4 giorni resta dentro i 6 giorni di **float totale** del compito C, la data di fine complessiva del progetto non è influenzata, anche se supera i 2 giorni di **float libero** e ritarda di 2 giorni il compito successore immediato.
+:::
 
+:::warning Osservi anche i percorsi quasi critici
+Un percorso con solo 1 o 2 giorni di float può diventare il nuovo percorso critico dopo un lieve ritardo di un fornitore. Monitori le attività a float zero e quasi critiche a ogni ciclo di reporting.
+:::
+
+### Verificare con senso critico dipendenze e buffer della programmazione
+
+Prima di pubblicare una programmazione in baseline, metta alla prova le durate ottimistiche con dati storici del team e stime a tre punti dove l'incertezza è alta. Verifichi che lead, lag, milestone di fornitori esterni e finestre di approvazione regolamentare stiano esplicitamente nel diagramma di rete, così che il percorso critico calcolato rifletta i veri vincoli operativi.
+
+### Controllo rapido tra contesti predittivi, agili e ibridi
+
+### Chiudere la decisione sul float senza muovere la data sbagliata
+
+Per il controllo del float, lo scheduler possiede il calcolo di rete e il responsabile dell'attività conferma la fine effettiva. Registri i sei giorni di float totale del compito separatamente dai suoi due giorni di float libero prima di approvare qualunque risposta di recupero. Uno slittamento di quattro giorni usa tutti e due i giorni di float libero, quindi il successore immediato è previsto due giorni dopo. Lo stesso slittamento resta dentro i sei giorni di float totale del compito, lasciando due giorni di float totale; sotto le assunzioni di rete dichiarate, non sposta la data di fine del progetto. Il responsabile del progetto dovrebbe aggiornare la previsione del successore, ricalcolare il percorso e notificare quel responsabile, ma non dovrebbe riportare la fine del progetto come quattro giorni in ritardo.
+
+La prova di accettazione è un estratto datato della programmazione che mostra date baseline e previste, entrambi i valori di float, la varianza di quattro giorni e la data risultante del successore. Lo scheduler registra il calcolo; il proprietario dell'attività convalida durata effettiva e rimanente; il proprietario del successore conferma l'impatto di passaggio. Il responsabile verifica poi gli altri percorsi e vincoli prima di pubblicare lo stato, poiché un vincolo separato o una logica cambiata potrebbe alterare la previsione di fine. Questa distinzione corrisponde anche al caso della programmazione del terminal nella lezione 8b, dove i 10 giorni lavorativi di float relativo alla rete della spedizione e il margine di gate di 10 giorni sono misure diverse. L'aggiornamento settimanale dovrebbe preservare la baseline, mostrare quale float è stato consumato e assegnare una decisione di recupero solo se la previsione ricalcolata minaccia il gate approvato.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Prepari ritmi di programmazione per approccio con giunture allineate su un artefatto unico.
 - Stimi da storia e benchmark, con valori registrati a tre punti.
 - Confermi dipendenze esterne con proprietari e date prima della baseline.
 - Inserisca milestone approvate in baseline sotto controllo modifiche con un piano di gestione.
-
-## Riepilogo
-
-- La preparazione della programmazione segue l'approccio di sviluppo: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La stima usa benchmark, storia e tre punti: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Dipendenze e coordinamento espongono i vincoli reali: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La baseline congela il riferimento rispetto a cui è misurata la varianza: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla programmazione baseline con stime e dipendenze in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

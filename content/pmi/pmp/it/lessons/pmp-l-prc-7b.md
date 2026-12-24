@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: it
 title: "Pianificare e ottimizzare la qualità: costo, conformità e miglioramento"
 summary: "Gestisca il costo della qualità, assicuri la conformità regolamentare e guidi il miglioramento continuo dalle review."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un anno dopo il rilancio della dashboard, il lead qualità riesamina il registro dei costi. Le review di prevenzione e i test di valutazione costano 50000 annualmente. I fallimenti interni catturati prima della release costano 45000 in rilavorazione. I fallimenti esterni che raggiungono gli ospedali costano 60000 in supporto, crediti e una penalità contrattuale. Un audit regolamentare trova anche record di calibrazione completi ma cronologia modifiche archiviata in thread di posta invece che nel sistema controllato. Il lead deve gestire il costo della qualità come problema di ottimizzazione, chiudere la lacuna di archiviazione della conformità e trasformare le review di qualità in miglioramento che riduca il costo totale invece di aggiungere peso di processo.
+:::
 
-## Cosa è necessario sapere
+## Costo della qualità, conformità e miglioramento
 
 ### Il costo della qualità rende l'ottimizzazione un problema di numeri
 
@@ -36,9 +51,7 @@ Valuti la conformità in base al fatto che un auditor possa campionare record co
 
 Valuti il miglioramento in base al fatto che i findings delle review diventino modifiche possedute mirate a una categoria di costo nominata.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il registro del costo della qualità e le azioni di miglioramento e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Pesare prevenzione e costi di fallimento
 
 Ottimizzi il costo qualità della dashboard, chiuda la lacuna di archiviazione della conformità e converta le review in azioni di miglioramento.
 
@@ -66,7 +79,7 @@ Il registro rende l'argomento di ottimizzazione aritmetica invece che retorica. 
 | Fallimento interno | 45000 | Rilavorazione ancora alta |
 | Fallimento esterno | 60000 | Dominante, attaccare prima |
 
-## Errori comuni
+## Dove i piani di progetto si rompono
 
 - **Dibattere la qualità senza il registro.** Gli aneddoti proteggono attività preferite mentre il costo dominante si nasconde.
 - **Più prevenzione ovunque.** Spesa oltre il beneficio marginale alza il costo totale sembrando virtuosa.
@@ -74,18 +87,27 @@ Il registro rende l'argomento di ottimizzazione aritmetica invece che retorica. 
 - **Review che archiviano findings.** Output di review non convertito è teatro di miglioramento con verbali allegati.
 - **Ignorare i costi di spreco.** Ore di rilavorazione e esecuzioni ripetute appartengono all'economia della qualità.
 
-## Focus sull'esame
+:::predict La finanza domanda perché il progetto preveda tempo extra per test automatizzati, peer review e controlli di bias AI prima del lancio. Come lo giustifica il Cost of Quality (COQ)?
+I costi di prevenzione e valutazione (costo della conformità) sono molto inferiori ai **costi di fallimento** interni ed esterni (rilavorazione, interruzioni di produzione, multe regolamentari, churn dei clienti e danno reputazionale) sostenuti quando i difetti sfuggono.
+:::
 
+:::warning Verifichi la conformità accanto ai difetti del prodotto
+Un consegnabile può passare ogni test funzionale e fallire comunque gli standard di accessibilità, privacy o sostenibilità. Includa criteri di conformità esplicitamente nelle checklist e negli audit di qualità.
+:::
+
+### Bilanciare i budget di prevenzione con l'esposizione al rischio
+
+Abbini l'investimento in qualità proporzionalmente al costo del fallimento. Un dispositivo per la sicurezza del paziente o un registro finanziario regolamentato richiedono verifica rigorosa, tracciabilità e audit indipendenti, mentre un prototipo interno usa e getta può favorire controlli esplorativi più leggeri senza compromettere i confini di sicurezza o privacy fondamentali.
+
+### Chiudere la lacuna di audit e testare l'investimento in qualità
+
+Il lead qualità possiede il registro dei costi e il record delle azioni correttive. Il release manager possiede il nuovo controllo di archiviazione nel sistema controllato e il custode dei record di calibrazione possiede lo spostamento della cronologia dai thread di posta a quel sistema. Prima del successivo gate di release, il custode deve collegare ogni voce di cronologia modifiche al suo record di calibrazione, mentre il controllo degli accessi impedisce modifiche non tracciate. L'auditor dovrebbe poter selezionare un campione dalla posizione controllata e seguirlo senza chiedere a un membro del team di esportare posta. Questo chiude il difetto del sistema di prove invece di limitarsi a ripetere che i record di calibrazione stessi erano completi.
+
+Il registro è la baseline per la decisione di prevenzione: 20.000 di prevenzione più 30.000 di valutazione, 45.000 di fallimento interno e 60.000 di fallimento esterno, per un costo totale annuo di 155.000. Il lead può spostare 15.000 in review progettuali e controlli automatizzati di ricostruzione, ma non dovrebbe rivendicare un risparmio prima di osservare i risultati. Il responsabile dell'automazione registra quali release della dashboard ricevono i controlli; il lead qualità registra difetti sfuggiti, rilavorazione, supporto e crediti ospedalieri e spreco da esecuzioni ripetute rispetto alle stesse definizioni di categoria. Alla successiva review trimestrale, confronti le quattro categorie con questa baseline e verifichi se il costo combinato di fallimento interno ed esterno sia sceso di più dei 15.000 aggiunti. Se la riduzione misurata non supera la spesa, riveda l'intervento invece di preservarlo perché è stato approvato. Registri i findings delle review come azioni con responsabile, data di scadenza, categoria target e data della prossima misurazione. La prova di chiusura è quindi una traccia di audit controllata, i controlli rilasciati e un registro comparabile, non una dichiarazione generica che la qualità è migliorata.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Totalizzi tutte e quattro le categorie di costo della qualità e ottimizzi al margine.
 - Includi spreco, rilavorazione e tempo dei clinici nel costo della qualità, con effetti di sostenibilità dichiarati.
 - Tenga prove di conformità in sistemi controllati campionati direttamente dagli auditor.
 - Converta i findings delle review in miglioramenti posseduti mirati a categorie nominate di costo, poi rimisuri.
-
-## Riepilogo
-
-- Il costo della qualità rende l'ottimizzazione un problema di numeri: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La sostenibilità entra nel quadro dei costi di qualità: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La conformità regolamentare richiede prove controllate, non posta: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il miglioramento continuo viene dalle prove delle review: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul registro del costo della qualità e sulle azioni di miglioramento in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

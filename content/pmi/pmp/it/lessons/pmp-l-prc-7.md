@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: it
 title: "Pianificare e ottimizzare la qualità: requisiti e processi"
 summary: "Raccolga i requisiti di qualità, pianifichi processi e strumenti di qualità ed esegua il piano qualità."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un fornitore di dispositivi medici lancia una dashboard di reporting alimentata da strumenti di laboratorio. Gli ospedali curano soprattutto i flag di accuratezza dei risultati e le tracce di audit. I regolatori curano record di calibrazione e cronologia modifiche. I clinici curano il tempo di turnaround dal campione al report leggibile. La prima release passa i test funzionali eppure due ospedali la rifiutano: i flag sono visualizzati nella convenzione colore sbagliata e la traccia di audit non può ricostruire chi ha emendato un risultato. Il lead qualità deve raccogliere requisiti di qualità per stakeholder, pianificare processi e strumenti che catturino tali fallimenti prima dell'accettazione ospedaliera ed eseguire il piano come sistema operativo invece che fase di test alla fine.
+:::
 
-## Cosa è necessario sapere
+## Requisiti di qualità e processi adatti allo scopo
 
 ### I requisiti di qualità vengono da ciascuno stakeholder separatamente
 
@@ -36,9 +51,7 @@ Valuti la selezione degli strumenti in base al fatto che ogni strumento nomini u
 
 Valuti l'esecuzione in base al fatto che esista prova di gate per requisito, datata e collegata alla release che ha approvato.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per piano qualità e pacchetto di prove di gate e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Costruire qualità invece di ispezionare tardi
 
 Pianifichi la qualità per la dashboard per requisiti stakeholder, selezione processi, strumenti e prove ai gate.
 
@@ -66,7 +79,7 @@ Le prove di gate mostrano qualità eseguita durante la costruzione invece che as
 | Traccia di audit | Test di ricostruzione | 40 di 40 tracciati |
 | Calibrazione | Gate di release | Approvazione per strumento |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Qualità come collaudo finale.** Difetti rilevabili in progettazione diventano rifiuti ospedalieri a costo massimo.
 - **Obiettivi di qualità misti.** Un unico desiderio di soddisfazione nasconde i criteri per stakeholder che falliscono davvero l'accettazione.
@@ -74,18 +87,31 @@ Le prove di gate mostrano qualità eseguita durante la costruzione invece che as
 - **Prove promesse dopo.** Rivendicazioni di gate senza record datati che collegano versioni build collassano alla prima query.
 - **Review senza chiusura.** Findings registrati e ignorati insegnano ai team che i gate di qualità sono teatro.
 
-## Focus sull'esame
+:::predict Un team cattura decine di difetti critici durante il test finale di accettazione utente subito prima del go-live, spostando il lancio indietro di tre settimane. Quale cambio di qualità previene il ripetersi?
+Passi da **ispezione tardiva** a **prevenzione integrata**: criteri di accettazione chiari, test unitari/integrazione automatizzati, peer review, gate di integrazione continua e audit di qualità continui che confermano che i processi sono seguiti.
+:::
 
+:::warning Il grado non è qualità
+Un **grado** basso (un insieme di funzionalità basilare per utenti attenti al budget) è del tutto accettabile se concordato in anticipo; una **qualità** bassa (bug, crash, requisiti mancati) non è mai accettabile a nessun livello di grado.
+:::
+
+### Integrare la qualità nelle release iterative
+
+Nei progetti agili e ibridi, mantenga la **Definition of Done** esplicita e non negoziabile in ogni sprint. Controlli di regressione automatizzati, peer review, scansioni di sicurezza e test di accessibilità catturano difetti mentre le correzioni restano economiche, proteggendo sia cadenza di rilascio sia fiducia del cliente.
+
+### Trasformare i due findings di rifiuto ospedaliero in gate di release
+
+Il lead qualità dovrebbe prima convertire le dichiarazioni di rifiuto in requisiti testabili indipendentemente. Il requisito sui flag ospedalieri deve nominare la convenzione colore approvata, definire il significato di ciascuno stato e identificare qualunque rappresentazione di accessibilità o report stampato che debba restare non ambigua. Clinici e rappresentanti ospedalieri dovrebbero approvare una schermata e un report campione prima che l'implementazione proceda. Il requisito di audit dovrebbe definire quali emendamenti di risultato sono registrati, quale identità utente è catturata, il timestamp e il valore precedente conservati e chi può recuperare la cronologia. Gli obblighi di calibrazione e cronologia modifiche dei regolatori restano requisiti separati con fonti tracciabili. Non inferisca che un flag visivamente corretto provi il risultato sottostante o la sua auditabilità.
+
+Costruisca una traccia da ciascun requisito al suo processo, test, responsabile e prova di release. Una review progettuale controlla la mappatura colori prima che l'interfaccia sia costruita. Un account di test esegue allora un emendamento controllato e verifica che il record di audit possa ricostruire attore, ora, vecchio valore, nuovo valore e motivazione richiesti dalla specifica approvata. I controlli di calibrazione dovrebbero usare il record corrente di ciascuno strumento e bloccare la release quando un record richiesto è assente o scaduto. Il tempo di turnaround dovrebbe essere misurato dall'evento campione concordato al report leggibile, con fonte temporale ed esclusioni fissate in anticipo. Se due ospedali usano convenzioni diverse, il lead qualità deve risolvere il requisito con gli stakeholder invece di fare una supposizione locale.
+
+L'estratto esistente fornisce un gate utile: 40 emendamenti su 40 sono stati tracciati per la release 2.1 e il record di calibrazione esiste per strumento. Quei fatti supportano l'accettazione solo se la popolazione di test copre i percorsi di emendamento richiesti e i record sono collegati a quella release esatta. Un conteggio superato senza casi di test, ambiente, esclusioni e disposizione dei difetti è prova debole. Allo stesso modo, "due difetti di colore corretti" necessita di un record di review chiuso e un retest di ciascuno stato interessato. Il lead qualità dovrebbe conservare risultati falliti e superati, revisore, data, identificatore build e qualunque deviazione approvata, così che un altro revisore possa riprodurre la decisione.
+
+Prima di riemettere, esegua la suite di accettazione concordata con rappresentanti ospedalieri o loro delegati autorizzati. Il gate di release dovrebbe fallire se qualunque stato di flag obbligatorio è mappato in modo errato, qualunque emendamento richiesto non può essere ricostruito o manca prova di calibrazione. Un grafico di turnaround può rivelare variazione del turno notturno, ma non rinuncia a un limite contrattuale individuale. Se il turno notturno è la causa, assegni un'azione di personale o processo e ripeta la misura dopo il cambiamento. L'accettazione ospedaliera segue un pacchetto di prove completo legato alla build, non una promessa di fornire record dopo. Dopo il rilascio, tracci i trend di difetti e risultati di turnaround per strumento, sito e turno; usi il trend per rivedere il processo solo tramite controllo modifiche approvato.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Raccolga requisiti di qualità per stakeholder con standard e criteri misurabili.
 - Pianifichi processi di prevenzione e rilevamento corrispondenti al costo dei difetti per fase.
 - Selezioni strumenti per modo di fallimento, ciascuno legato a una decisione che il suo output informa.
 - Esegua con prove datate di gate collegate alla versione release approvata.
-
-## Riepilogo
-
-- I requisiti di qualità vengono da ciascuno stakeholder separatamente: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La qualità è pianificata nei processi, non collaudata alla fine: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Strumenti e tecniche corrispondono al modo di fallimento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Eseguire il piano produce prove ai gate: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul piano qualità e sul pacchetto di prove di gate in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

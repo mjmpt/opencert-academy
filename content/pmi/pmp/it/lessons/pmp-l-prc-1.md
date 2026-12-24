@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: it
 title: "Sviluppare un piano integrato: approccio e strategia"
 summary: "Valuti bisogni e complessità del progetto, poi raccomandi un approccio predittivo, agile o ibrido e una strategia di esecuzione."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un museo nazionale apre un programma triennale con due metà molto diverse. I lavori edili per una nuova galleria seguono regole di sicurezza fisse, finestre meteo stagionali e una data di consenso del consiglio che non può muoversi. Le mostre digitali, per contrasto, dipendono dai curatori che scoprono cosa piace ai visitatori, cosa nessuno può specificare per intero all'inizio. Lo sponsor chiede un piano unico che copra entrambe le metà. Il responsabile del programma deve valutare bisogni, complessità ed entità per ciascuna metà, raccomandare un approccio per metà e scrivere una strategia di esecuzione che lo sponsor possa approvare, invece di forzare un metodo unico su lavoro che differisce evidentemente.
+:::
 
-## Cosa è necessario sapere
+## Scegliere una consegna predittiva, adattiva o ibrida
 
 ### La valutazione inizia da bisogno, complessità e cambiamento
 
@@ -36,9 +51,7 @@ Valuti la strategia in base al fatto che sequenza, responsabili, punti di integr
 
 Valuti il dimensionamento in base al fatto che le propagazioni da dipendenze siano mappate e il peso di pianificazione le segua.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la raccomandazione di approccio e la strategia di esecuzione e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Adeguare l'approccio all'incertezza
 
 Valuti i componenti del programma del museo e bozzi la raccomandazione di approccio e strategia di esecuzione per l'approvazione dello sponsor.
 
@@ -66,7 +79,7 @@ La raccomandazione guadagna l'approvazione dello sponsor perché il ragionamento
 | Mostre digitali | Adattivo | La risposta dei visitatori è la specifica |
 | Alimentazione e montaggi | Ibrido | Struttura fissa, contenuto adattivo |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Un metodo unico per l'intero programma.** Lavoro fisso e scopribile schiacciati in un approccio unico fallisce a entrambe le estremità.
 - **Scegliere l'approccio per moda.** La lealtà di campo sostituisce i fattori di valutazione e lo sponsor non vede ragionamento da approvare.
@@ -74,18 +87,75 @@ La raccomandazione guadagna l'approvazione dello sponsor perché il ragionamento
 - **Informazione critica tardiva.** Sostenibilità e accessibilità scoperte in audit forzano riprogettazione costosa.
 - **Ignorare le propagazioni da dipendenze.** Una struttura in ritardo invalida silenziosamente ogni piano dipendente di mostra.
 
-## Focus sull'esame
+```oca-lab
+{
+  "id": "pmp-l-prc-1-approach-selection",
+  "type": "branch",
+  "title": "Selezionare consegna predittiva, adattiva o ibrida",
+  "prompt": "Allinei l'approccio di consegna del progetto alla certezza dei requisiti e ai vincoli normativi.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Un progetto di costruzione di un ponte ha codici di sicurezza fissi, specifiche ingegneristiche ben comprese e alto costo di rilavorazione tardiva. Quale approccio si adatta meglio?",
+      "choices": [
+        {
+          "label": "Predittivo (waterfall) con approvazioni di fase a gate",
+          "next": "d2",
+          "verdict": "best",
+          "outcome": "Corrisponde a bassa incertezza",
+          "explain": "Lavoro ben definito e ad alta conformità con cambi tardivi costosi si adatta alla pianificazione predittiva."
+        },
+        {
+          "label": "Adattivo puro senza baseline di progettazione iniziale",
+          "verdict": "avoid",
+          "outcome": "Alto rischio di rilavorazione e sicurezza",
+          "explain": "Saltare specifiche strutturali iniziali invita cambi pericolosi e costosi."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Una banca enterprise modernizza un'app mobile (UX in evoluzione) integrando al contempo un core ledger soggetto a audit normativi trimestrali fissi. Quale approccio si adatta meglio?",
+      "choices": [
+        {
+          "label": "Ibrido: sprint agili iterativi per l'UX, gate predittivi per le release di conformità",
+          "verdict": "best",
+          "outcome": "Bilancia velocità e controllo",
+          "explain": "Il tailoring ibrido applica apprendimento agile dove l'incertezza è alta e governance predittiva dove le normative richiedono gate fissi."
+        },
+        {
+          "label": "Forzare l'intero programma in rigidi gate di fase annuali",
+          "verdict": "avoid",
+          "outcome": "Manca il feedback del cliente",
+          "explain": "Bloccare l'UX mobile con un anno di anticipo ignora i bisogni mutevoli degli utenti."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Uno sponsor pretende una data di consegna fissa end-to-end per un nuovo prodotto di ricerca AI i cui requisiti utenti cambiano ancora ogni settimana. Quale guida di pianificazione dovrebbe offrire il project manager?
+Spieghi apertamente il compromesso: usi incrementi di scoperta iterativi o ibridi con milestone time-boxed e riprioritarizzazione regolare, così che le scoperte precoci riducano l'incertezza prima di bloccare impegni a lungo termine.
+:::
+
+:::warning Adattare la metodologia ai tratti del progetto, non all'abitudine
+Scegliere agile solo perché suona moderno (o predittivo solo perché esistono template) indebolisce la consegna. Abbini cadenza, profondità documentale e gate di governance a stabilità dei requisiti, scrutinio normativo e costo del cambiamento.
+:::
+
+### Presentare una strategia per componente all'approvazione dello sponsor
+
+La raccomandazione del responsabile del programma è mettere in baseline predittivamente l'involucro della galleria e gestire adattivamente le mostre per i visitatori, con un piano ibrido per le interfacce di alimentazione e montaggio. La scelta segue le prove più che una preferenza di metodo: il consenso del consiglio e il meteo stagionale vincolano la sequenza dell'involucro; le reazioni dei visitatori non sono conoscibili finché le persone non usano le mostre; e l'interfaccia fisica deve essere pronta prima che il contenuto adattivo possa essere installato. L'interfaccia è quindi un componente di lavoro nominato con responsabili della costruzione e della tecnologia curatoriale, non un'assunzione nascosta tra due piani.
+
+Lo sponsor possiede l'approvazione della strategia integrata e del documento decisionale. Il responsabile costruzione possiede la previsione dell'involucro e riporta se consenso e finestra meteo sostengono ancora il checkpoint di involucro pronto al mese 14. Il responsabile curatore-prodotto possiede la backlog delle mostre e una dimostrazione ogni tre settimane. Il responsabile integrazione possiede il record decisionale su alimentazione e montaggi, confermando date predittive di prontezza per l'involucro mentre consente decisioni adattive di adattamento nei mesi 15-20. Uno slittamento nella prontezza dell'involucro è riportato come dipendenza che colpisce l'installazione delle mostre, non solo come varianza di costruzione.
+
+Il responsabile del programma fissa una review di integrazione mensile e registra le prove: stato del consenso, previsione dell'involucro, decisioni di interfaccia irrisolte, verifica dell'accessibilità rispetto a EN 301 549 e report di sostenibilità trimestrale dell'ente di finanziamento. L'accessibilità è verificata durante la progettazione delle mostre e a ogni dimostrazione, non rinviata a un audit. I dati di sostenibilità hanno una fonte nominata e un responsabile di reporting a fine trimestre. Se una decisione di interfaccia richiesta è ancora aperta al gate del mese 14, lo sponsor riesamina opzioni come risequenziare l'installazione o trattenere la mostra interessata, con impatti dichiarati su programmazione e valore per i visitatori. Il team non nasconde quell'incertezza dentro un unico stato di programma verde.
+
+La strategia è accettata solo quando lo sponsor ha approvato approcci per componente, responsabili, checkpoint di integrazione, bisogni informativi critici e percorso di escalation per uno slittamento di dipendenza. Il record distingue le date in baseline dell'involucro e il tetto di budget dalla backlog evolutiva delle mostre. Quel confine consente scoperta senza implicare che approvazioni normative o impegni con fornitori siano anch'essi flessibili. A ogni demo di tre settimane, il responsabile curatore aggiorna la backlog dalle prove dei visitatori; a ogni review mensile di integrazione, lo sponsor vede se l'involucro fisso e il lavoro mutevole delle mostre si incontrano ancora alla giuntura pianificata.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Valuti stabilità, pressione sulle date, conseguenza e dipendenze per componente.
 - Raccomandi predittivo, adattivo o ibrido per componente con ragionamento dichiarato.
 - Scriva una strategia di esecuzione che nomini sequenza, responsabili, punti di integrazione e informazione critica.
 - Dimensioni il peso di pianificazione per entità e rischio di propagazione, non per visibilità del componente.
-
-## Riepilogo
-
-- La valutazione inizia da bisogno, complessità e cambiamento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'approccio è raccomandato per componente, non per ideologia: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La strategia di esecuzione collega l'approccio alla realtà di consegna: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Dimensionamento di entità e dipendenze previene la falsa precisione: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla raccomandazione di approccio e sulla strategia di esecuzione in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::
