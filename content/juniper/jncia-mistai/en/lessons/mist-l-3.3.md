@@ -8,26 +8,22 @@ title: "Mist Access Assurance for cloud-native network access control"
 summary: "Cloud-native NAC architecture, global geoaffinity and RadSec tunnels, IdP/MDM integrations, and 802.1X, MAB, and Multi-PSK authentication."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/documentation/introduction-to-mist-access-assurance-part-1/
-    title: "Introduction to Mist Access Assurance Part 1 (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["authentication service", "RadSec", "Intune"]
-  - url: https://www.mist.com/documentation/access-assurance-getting-started-guide/
-    title: "Access Assurance Getting Started Guide (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["802.1X", "MAB", "Multi-PSK", "Mist Auth"]
-  - url: https://www.mist.com/documentation/mist-access-architecture-2/
-    title: "Mist Access Architecture 2 (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["geoaffinity", "redundancy mechanism"]
-  - url: https://www.mist.com/documentation/wired-authentication-using-mist-access-assurance/
-    title: "Wired Authentication Using Mist Access Assurance (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Mac address authentication bypass", "REST API"]
-  - url: https://www.mist.com/documentation/what-should-nac-look-like/
-    title: "What Should NAC Look Like (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["microservices", "single pane of glass"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-access/topics/topic-map/access-assurance-auth-policy.html
+    title: "Configure Authentication Policy (HPE Mist Access Assurance)"
+    checked: 2026-12-23
+    expect: ["Organization > Access > Auth Policies", "Allow", "Hit Count"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-access/topics/topic-map/access-assurance-policy-label.html
+    title: "Configure Authentication Policy Labels (HPE Mist Access Assurance)"
+    checked: 2026-12-23
+    expect: ["MDM Compliance", "Compliant", "Unknown"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-access/topics/task/mist-access-identity-providers-intune.html
+    title: "Integrate with Microsoft Intune (HPE Mist Access Assurance)"
+    checked: 2026-12-23
+    expect: ["quarantine VLAN", "compliance state", "Creating Policy Rules"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-management/topics/topic-map/mist-subscription-types.html
+    title: "Subscription Types for Juniper Mist, Access Assurance"
+    checked: 2026-12-23
+    expect: ["Access Assurance", "active client", "IoT Assurance"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -83,28 +79,19 @@ Implement the three-tier policy for corporate laptops, wired IoT cameras, and co
 
 Step 1: Verify APs and EX switches meet minimum firmware/Junos prerequisites and connect **Microsoft Entra ID** and **Microsoft Intune** connectors under `Organization > Access > Access Assurance` (or Auth Settings).
 
-Step 2: Create a Client List label (`Approved-IoT-Cameras`) containing the MAC addresses or vendor OUI prefixes of the wired conference-room cameras. You can populate this label automatically from your CMDB using the Mist REST API:
+Step 2: In the Access Assurance configuration available to your tenant, inspect the identity source, policy match conditions, and resulting access assignment before any rollout. Keep example client identifiers synthetic. This is a simulated ticket observation, not a portal policy preview: the helpdesk note says `clinic-tablet-17: MDM Compliance Compliant` and `clinic-tablet-18: MDM lookup pending`. HPE documents MDM Compliance as a match label with Compliant, Non-Compliant, and Unknown values. The Intune integration guide describes an initial quarantine placement while device compliance is being verified. Confirm the tenant policy and current client event before assigning a real outcome.
 
-```bash
-# Create or update an Org NAC Tag / Client List for wired MAB cameras via Mist REST API
-curl -sS -X POST \
-  -H "Authorization: Token ${MIST_ORG_TOKEN}" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Approved-IoT-Cameras",
-    "type": "match",
-    "match": "client_mac",
-    "values": ["001788a1b2c3", "001788d4e5f6"]
-  }' \
-  "https://api.mist.com/api/v1/orgs/${MIST_ORG_ID}/nactags"
-```
+:::predict Decide the fallback
+A managed tablet has a valid certificate, but its MDM posture is `unknown` because the provider check timed out. Should it match the compliant-device rule, or follow the tenant's explicit fallback policy?
+Do not treat `Unknown` as the same state as `Non-Compliant`. The Intune integration guide describes initial quarantine while the MDM lookup completes. Confirm the configured rule and tenant behavior for `Unknown` with the identity and network owners before rollout.
+:::
 
 Step 3: Define ordered **Auth Policies** in Mist Access Assurance:
-- Rule 1 (`Wired-Cert-Corp`): Match `Wired` + `802.1X Certificate` + `Intune Compliant == True` -> Assign `Corp-VLAN` (VLAN 100).
-- Rule 2 (`Wireless-Cert-Corp`): Match `Wireless` + `EAP-TLS` + `Intune Compliant == True` -> Assign `Corp-VLAN` (VLAN 100).
+- Rule 1 (`Wired-Cert-Corp`): Match `Wired` + `802.1X Certificate` + `MDM Compliance: Compliant` -> Assign `Corp-VLAN` (VLAN 100).
+- Rule 2 (`Wireless-Cert-Corp`): Match `Wireless` + `EAP-TLS` + `MDM Compliance: Compliant` -> Assign `Corp-VLAN` (VLAN 100).
 - Rule 3 (`Wired-IoT-MAB`): Match `Wired` + `MAB` + `Client Label: Approved-IoT-Cameras` -> Assign `IoT-VLAN` (VLAN 3000).
 
-Step 4: Enable **Mist Auth** in the WLAN Template (`Security: Enterprise 802.1X`) and Switch Template, and configure a separate **Multi-PSK** SSID for contractor tablets that cannot enroll in 802.1X.
+Step 4: In the existing WLAN and switch template views, inspect whether the intended authentication service is `Mist Auth` and whether the client path is 802.1X, MAB, or Multi-PSK. Compare the displayed choice with the approved access design. Treat any mismatch as a change request. Do not enable a service or alter a template during this review.
 
 ### Access Assurance onboarding options compared
 
@@ -114,6 +101,10 @@ Step 4: Enable **Mist Auth** in the WLAN Template (`Security: Enterprise 802.1X`
 | 802.1X (EAP-TTLS / TEAP) | Wireless & Wired | Yes | Server cert + user credentials / IdP check | Environments transitioning from passwords to certs |
 | MAB | Wired | No | Switch-sent MAC address matched against Client List / OUI labels | Wired IoT (cameras, badge readers, lighting hubs) |
 | Multi-PSK (MPSK) | Wireless | No | Unique per-device/group passphrases on one SSID | Wireless IoT and unmanaged BYOD endpoints |
+
+### Confirm identity, policy, and subscription scope
+
+Access Assurance is an organization-level service. Confirm the organization, identity-provider connector, device population, and active subscription before interpreting a policy result. HPE Juniper Networking describes Access Assurance subscriptions in relation to active client use over a seven-day period, so use the current subscription page for capacity and feature details. Product plans can change. Do not infer a subscription tier from a policy editor or a client count alone. Before a production rollout, have the identity owner confirm the attributes returned by the provider and have the network owner confirm the VLAN or role assigned by each rule.
 
 ## Common pitfalls
 

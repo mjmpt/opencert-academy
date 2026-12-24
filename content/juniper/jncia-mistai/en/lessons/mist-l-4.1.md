@@ -8,30 +8,22 @@ title: "Mist AI insights, SLEs, packet captures, alerts, and audit logs"
 summary: "Wireless and wired Service-Level Expectations, dynamic packet captures, Site Insights, alert severity and templates, and organization audit logs."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/documentation/service-level-expectations-sle/
-    title: "Service Level Expectations (SLE) (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Time to Connect", "Successful Connects", "AP Health"]
-  - url: https://www.mist.com/documentation/wired-service-level-expectations-sle/
-    title: "Wired Service Level Expectations (SLE) (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Switch Health", "TxDrops"]
-  - url: https://www.mist.com/documentation/dynamic-packet-captures/
-    title: "Dynamic Packet Captures (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Dynamic Packet Captures", "paperclip"]
-  - url: https://www.mist.com/documentation/insights/
-    title: "Site Insights (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Monitor", "Entire Site"]
-  - url: https://www.mist.com/documentation/alerts/
-    title: "Alert Framework (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Infrastructure", "Marvis Events", "My Account"]
-  - url: https://www.mist.com/documentation/webhooks/
-    title: "Setting up Webhooks in Mist (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Audit Logs", "audits"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-aiops/shared-content/topics/topic-map/wireless-sle.html
+    title: "Wireless SLEs (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Time to Connect", "Internet Services", "Root Cause Analysis"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-wireless/shared-content/topics/topic-map/packet-captures.html
+    title: "Dynamic and Manual Packet Captures (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["paperclip icons", "Download Packet Capture", "Monitor > Service Levels"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-management/topics/topic-map/monitor-audit-logs.html
+    title: "Monitor Administrator Activities (Audit Logs) (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Organization > Admin > Audit Logs", "Search by Message", "View details"]
+  - url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-aiops/topics/concept/aiops-in-action.html
+    title: "AIOps in Action (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Client Events", "Audit Logs", "dynamic packet capture"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -46,100 +38,120 @@ At 08:45 AM, employees on the third floor report that laptops take nearly half a
 
 ### Service-Level Expectations (SLEs)
 
-Mist's **Predictive Analytics and Correlation Engine (PACE)** applies data science and machine learning to measure actual end-user experience rather than simple device uptime. PACE presents these measurements on the dashboard as **Service-Level Expectations (SLEs)**.
+Mist presents telemetry as SLEs so an administrator can see user experience, then drill into the classifiers contributing to a poor result. A success-rate value is the share of experiences that met the configured goal for that metric. It is not a measurement of connection time by itself. Select the organization, site, device context, and time period that match the ticket before comparing results. Subscription entitlements affect which views appear.
 
-For **Wireless**, Mist PACE monitors **seven SLE metrics**:
+The wireless SLE view includes these metrics:
 
-1. **Time to Connect**: Measures successful connections exceeding the configured threshold (`t_connected` minus `t_first_assoc`). Classifiers fire when latency exceeds **2 sigma** (two standard deviations) from the site moving average across **Association Latency**, **Authentication Latency**, **DHCP Latency**, and **IP Services Latency** (time between DHCP and first DNS packet). Failed connections are excluded here and counted under Successful Connects.
-2. **Throughput**: Tracks user minutes where estimated client throughput drops below goal, classified into **Capacity** (with sub-classifiers: Device Capability, WiFi Interference, Non WiFi Interference, High Bandwidth Utilization, Excessive Client Load), **Coverage**, and **Network Issues** (wired/WAN capacity, latency, jitter).
-3. **Coverage**: Tracks active user minutes where RSSI falls below the site threshold (default `-72 dBm`). Classifiers identify **Weak Signal**, **Asymmetry Uplink** (AP hears a weak client signal because AP transmit power exceeds client capability), and **Asymmetry Downlink** (client hears a weak AP signal).
-4. **Capacity**: Tracks per-user available channel capacity across **WiFi interference**, **Non-WiFi interference**, **Client Count**, and **Client Usage**.
-5. **Roaming**: Measures roaming quality using a **1 to 5 severity score** (1 = excellent, 2 = default target, 5 = worst). Classifiers include **Latency** (Slow OKC Roams > `400 ms`, Slow 11r Roams > `400 ms`, Slow Standard Roams > `2 seconds`), **Stability** (`Failed to fast Roam`), and **Signal Quality** (`Suboptimal Roam` when RSSI drops by > 6 dB below the coverage threshold, and `Sticky Client` when a better AP by > 6 dB was available).
-6. **Successful Connects**: Tracks the percentage of successful Authorization, Association, DHCP, ARP, and DNS attempts on initial connect, roam, and ongoing traffic.
-7. **AP Health**: Tracks AP Reboots, AP Unreachable events (cloud disconnect), and Site Down events (all APs unreachable; disconnected APs age out after **7 days**).
+| Wireless SLE | What it describes | Example classifiers or evidence |
+|---|---|---|
+| Time to Connect | Elapsed time from a client's association packet until it can move data | Authorization, Association, Internet Services, DHCP |
+| Successful Connects | Success or failure of initial connections, roams, and ongoing connectivity | Association, Authorization, DHCP, ARP, DNS |
+| Coverage | Active client signal strength as measured by the AP | Weak Signal, Asymmetry Downlink, Asymmetry Uplink |
+| Roaming | Successful roaming between APs and a quality score | Latency, Stability, Signal Quality |
+| Throughput | Estimated throughput per client, compared with the configured goal | Network Issues, Coverage, Device Capability, Capacity |
+| Capacity | Available portion of total RF channel capacity | Non-Wi-Fi Interference, Client Usage, Wi-Fi Interference, Client Count |
+| AP Health | Time APs are operational without rebooting or losing cloud connectivity | Low Power, AP Disconnected, Ethernet, Network |
 
-For **Wired**, Mist tracks **three SLE metrics** (`Throughput`, `Switch Health`, `Successful Connects`), where Throughput includes **Congestion** (measured using ratios including `TxDrops` to `TxPackets`, `Txbps` to link speed, and `RxSpeed` to link speed), uplink congestion, MTU mismatches, and duplex/speed negotiation.
+HPE Mist Wired Assurance also presents Wired SLEs for **Throughput**, **Switch Health**, and **Successful Connects**. Use the domain and selected context to interpret the result. A weak SLE identifies user impact; a classifier and its details help narrow the cause.
 
-### Dynamic and manual packet captures
+### Dynamic packet captures
 
-When a wireless failure occurs, Mist automatically saves a **Dynamic Packet Capture (dpcap)** without requiring manual triggers. Failing events that trigger automatic captures include:
+A qualifying wireless connection failure can trigger a short-term dynamic capture. Documented event types include DHCP Timeout, DHCP Denied, DHCP Terminated, Authorization Failure, 11r FBT Failure, OKC Auth Failure, and Association Failure. Captures are saved to the cloud. The documented workflow is `Monitor > Service Levels`, click **Insights**, open the relevant **Events** tab, then select an event marked with a paperclip. Open the event details and choose **Download Packet Capture**. The capture is supporting evidence for the event. It does not by itself establish the cause of every client symptom.
 
-- **DHCP**: `DHCP Timeout` (no Offer after Discover), `DHCP Denied` (server sent `DHCP NAK`), `DHCP Terminated` (client did not finish Request).
-- **Authorization Failure**: MIC failure, RADIUS timeout, `Access-Reject`, or incomplete auth.
-- **Roaming / Association**: `11r FBT Failure`, `OKC Auth Failure`, `Association Failure`.
+Manual captures are a separate tool. Do not start one as an automatic response to an SLE decline. First use the existing event evidence and follow the site's access and change process if more capture is needed.
 
-In the **Client Events** section of Insights, events with a saved capture display a **paperclip icon**; clicking the event reveals the **Download Packet Capture** button. Admins (including Helpdesk) can also start/stop **manual packet captures** on demand.
+### Insights, alerts, and audit records
 
-### Insights
+The selected context and time period shape the SLE view. From an SLE classifier, open Root Cause Analysis for details about scope and impact. Insights can then show the affected client or event timeline. Follow the event links rather than assuming an organization summary describes every site equally.
 
-Under `Monitor > Insights`, Mist presents correlated timelines, client events, channel/power history, and performance graphs at three selectable scopes: **Entire Site**, **Access Point**, or **Client**, across selectable time windows. Insights connect SLE drops directly to system changes, RRM events, and client-level events.
+Use the Alerts view to check whether the relevant notification is already configured for the affected scope. Confirm recipients and personal notification settings using the current portal labels. Do not create or alter an alert while collecting evidence for an incident.
 
-### Alerts and notifications
-
-`Monitor > Alerts` provides real-time visibility across three alert categories: **Infrastructure** (AP/switch offline, health check failed; note that user-initiated reboots do not raise an offline alarm), **Marvis** (linked to Marvis Actions such as Bad Cable, ARP/DHCP/Auth failures, Non-compliant firmware), and **Security** (rogue/honeypot APs, threats).
-
-Alerts are color-coded by severity:
-
-- **Red**: Critical
-- **Orange**: Warning
-- **Blue**: Informational (no immediate action needed)
-
-Admins configure **Alert Templates** (`Monitor > Alerts > Alerts Configuration`) scoped to the entire org or specific sites and choose recipients (all org admins, all site admins, or custom email list). Crucially, even if an admin is listed in an Alert Template, they **must also individually enable Email notifications under `My Account`** to receive alert emails; otherwise, alerts only appear in the dashboard.
-
-### Audit Logs
-
-`Organization > Audit Logs` records administrative and automated configuration actions across the organization, including who performed the change (`admin_name`), source IP (`src_ip`), timestamp, affected site or WLAN, and exact message (for example, `Delete WLAN`, `Update Site`, `Update Privilege`, or Auto-Provisioning site/profile assignments). Audit logs can also be streamed in real time via the `audits` webhook topic.
+For administrative changes, open `Organization > Admin > Audit Logs`. The page supports time, admin, and site filters, plus a `Search by Message` box. Some entries provide a `View details` link. In the simulated ticket observation below, a row for the relevant administrator and site has a message mentioning an update to site settings. That observation can line up a change with an incident, but it does not prove causation.
 
 ## How it works in practice
 
 Resolve the 08:45 AM ticket by walking the Mist monitoring workflow from SLEs down to packet traces and Audit Logs:
 
-Step 1: Open `Monitor > Service Levels` for the site and click **Time to Connect** (which dropped to 68%). Expand the **DHCP Latency** classifier to see whether delays affect all VLANs or one subnet, and check **Roaming > Signal Quality** for `Sticky Client` or `Slow Standard Roams` (> 2 s) in the conference-room hallway.
+Step 1: Open `Monitor > Service Levels`, select the affected site and incident time, then inspect **Time to Connect**. The simulated ticket evidence shows `68% success rate` and a visible `DHCP` classifier contribution. This value means 68 percent of the measured experiences met the configured SLE goal. It does not mean DHCP took 68 percent longer. Use the timeline and classifier details to check whether the impact is localized to the staff WLAN or spans other clients.
 
-Step 2: Navigate to `Monitor > Insights`, switch scope to an affected client (`Client`), find a red `DHCP Timeout` or `11r FBT Failure` line marked with a **paperclip icon**, and click **Download Packet Capture** to inspect the 802.11 frames in Wireshark.
+Step 2: Click **Insights** from the SLE view. In the relevant Events tab, inspect the affected client's event sequence. The simulated event list contains `DHCP Timeout` and shows a paperclip on that event. Click the event, review its details, and use **Download Packet Capture** if the button is present. Record the observed failure stage and time. Do not infer a root cause from the icon alone.
 
-Step 3: Check `Organization > Audit Logs` (or pull recent audit events via REST API) to verify whether an overnight edit caused the `11r` roaming failures:
+Step 3: Open `Organization > Admin > Audit Logs`. Set the time period, filter by the relevant admin and site, and use `Search by Message` for the affected setting. The simulated view includes a matching administrator and a message about a site settings update. Open `View details` if it is available. Compare the change time with the SLE and client event timeline before treating it as a cause.
 
-```bash
-# Retrieve recent organization audit logs via Mist REST API
-curl -sS -H "Authorization: Token ${MIST_ORG_TOKEN}" \
-  "https://api.mist.com/api/v1/orgs/${MIST_ORG_ID}/logs?limit=10" | jq '.results[] | {timestamp, admin_name, src_ip, message}'
+:::predict Decide what to check next
+The Time to Connect view shows DHCP among its classifiers, and Audit Logs show a site settings update in the same period. Should you roll back the WLAN immediately, or inspect the failing client event first?
+Inspect the client event first. The DHCP classifier points to a DHCP-related delay. Inspect the event details and available packet capture to confirm the failing stage. Treat the audit message as a time-correlated lead, not proof of cause.
+:::
+
+```oca-lab
+{
+  "id": "mist-l-4-1-narrow-sle-triage",
+  "type": "branch",
+  "title": "Narrow the SLE failure before taking action",
+  "prompt": "A helpdesk ticket says several users in one office cannot connect. Use Mist monitoring evidence to narrow the investigation before proposing remediation.",
+  "trademark": "HPE Juniper Networking and Mist are trademarks of their respective owners. OpenCert Academy is independent.",
+  "start": "sle",
+  "nodes": {
+    "sle": {
+      "prompt": "Which first step matches the ticket and preserves useful evidence?",
+      "choices": [
+        {
+          "label": "Reset the full AP fleet so every device starts from a known state",
+          "verdict": "avoid",
+          "outcome": "The action is broader than the evidence",
+          "explain": "The report is scoped to one office. A fleet reset disrupts unrelated users and removes the chance to compare the failing site with healthy sites. Start with the site's measured experience."
+        },
+        {
+          "label": "Open Monitor > Service Levels, select the reported site and time range, and identify the SLE with the user impact",
+          "next": "classifier",
+          "verdict": "best",
+          "outcome": "The investigation is scoped",
+          "explain": "The SLE view summarizes user experience by selected scope and time. Selecting the reported site avoids treating an organization-wide average as the local cause."
+        }
+      ]
+    },
+    "classifier": {
+      "prompt": "The site's Successful Connects SLE is below its baseline. What is the next preferred step?",
+      "choices": [
+        {
+          "label": "Open the failing classifier, then use its affected client or event details in Monitor > Insights to compare the failure stage and time",
+          "verdict": "best",
+          "outcome": "Evidence is narrow enough for a change proposal",
+          "explain": "A classifier identifies the kind of failure. Drilling into affected clients and events can distinguish association, authorization, DHCP, or another stage. Record the observed scope and time before asking for a targeted change."
+        }
+      ]
+    }
+  }
+}
 ```
 
-Step 4: Under `Monitor > Alerts > Alerts Configuration`, create an Alert Template targeting `DHCP Failures`, `Authentication Failures`, and `Offline` events, and remind on-call engineers to check the Email Notifications box in `My Account`.
+Step 4: Review the existing Alerts view and the tenant notification settings for the affected site. Record whether the incident type and intended recipient are covered. Keep alert configuration changes in a separate approved request.
 
-### The 7 Wireless SLEs at a glance
+### Read the result at the right level
 
-| Wireless SLE | What it measures | Key classifiers / thresholds |
-|---|---|---|
-| Time to Connect | Successful connect latency (`t_connected` minus `t_first_assoc`) | Association, Authentication, DHCP, IP Services (> 2 sigma) |
-| Throughput | User minutes below estimated throughput target | Capacity (5 sub-classifiers), Coverage, Network Issues |
-| Coverage | Active user minutes below RSSI threshold (default `-72 dBm`) | Asymmetry Uplink, Asymmetry Downlink, Weak Signal |
-| Capacity | Per-user available channel airtime/capacity | WiFi Interference, Non-WiFi Interference, Client Count, Client Usage |
-| Roaming | Roam success/quality (severity scale 1 to 5, default 2) | Latency (`400 ms` 11r/OKC, `2 s` standard), Stability, Signal Quality (`6 dB`) |
-| Successful Connects | % of successful Auth, Assoc, DHCP, ARP, DNS attempts | Authorization, Association, DHCP, ARP, DNS failures |
-| AP Health | AP availability & cloud reachability (ages out after 7 days) | AP Reboots, AP Unreachable, Site Down |
+A site-level SLE may aggregate impact from several clients and APs. A classifier can identify a failure category, and its Root Cause Analysis details can narrow the affected scope. Compare the client, WLAN, AP, and timeline information available for that event before proposing a configuration change. Use only threshold values displayed for the tenant and metric being reviewed.
+
+### Scope and entitlement checks
+
+Start with the exact organization, site, device, and time range named in the ticket. `Monitor > Service Levels` has wireless, wired, and WAN views when the tenant has the required subscriptions. If a view or classifier is absent, verify entitlement, role, device support, and selected scope before treating the absence as a health result. HPE Juniper Networking documentation describes SLE scores as telemetry-based indicators and provides drill-downs to events or Insights. A score narrows the search; it does not by itself establish the cause. Packet capture availability and details depend on the event and product context. Handle any capture according to the organization's access and retention rules.
 
 ## Common pitfalls
 
-- **Looking for failed connections inside the `Time to Connect` SLE.** Connections that never complete are excluded from `Time to Connect` and tracked under `Successful Connects`.
-- **Raising AP transmit power to fix an `Asymmetry Uplink` Coverage failure.** High AP power makes clients hear the AP (`Downlink`) while the AP still cannot hear the low-power client (`Asymmetry Uplink`); lower or balance AP power and improve AP density instead.
-- **Adding engineers to an Alert Template and wondering why no emails arrive.** Each recipient must also individually enable Email notifications inside their own `My Account` settings.
-- **Expecting a user-initiated AP reboot to trigger an Infrastructure Offline alert.** Manual user-driven reboots are intentionally suppressed from Offline alarms.
-- **Ignoring the paperclip icon in Client Events.** Dynamic Packet Captures are already captured automatically on DHCP, Authorization, Association, 11r, and OKC failures without waiting for a manual sniffer session.
+- **Treating a Time to Connect success rate as a latency duration.** The success rate describes experiences meeting the configured threshold. Open a classifier to see the contributing issue category.
+- **Changing radio power from an SLE summary alone.** Inspect the affected client, AP, and RF context before proposing a radio adjustment.
+- **Assuming an alert message proves the cause.** Compare its scope and timestamp with the event and SLE evidence.
+- **Resetting or rebooting a fleet after a localized SLE failure.** First identify the affected site, classifier, and clients.
+- **Assuming every event has a capture.** Download is available only for events marked with the paperclip.
 
 ## Exam focus
 
-- Know all **7 Wireless SLEs** (`Time to Connect`, `Throughput`, `Coverage`, `Capacity`, `Roaming`, `Successful Connects`, `AP Health`) and the **3 Wired SLEs** (`Throughput`, `Switch Health`, `Successful Connects`), plus key classifiers (2 sigma, Asymmetry Uplink/Downlink, 400 ms vs 2 s roam, 7-day AP age-out).
-- Identify which failing client events trigger automatic **Dynamic Packet Captures** and how they appear (`paperclip` icon in Client Events under Insights).
+- Recognize the wireless SLE names and the three wired SLEs. Match a classifier to the kind of connection or service issue it describes.
+- Identify the documented wireless events that can trigger dynamic packet capture and use the paperclip workflow to retrieve a capture.
 - Know the three **Insights** scopes (`Entire Site`, `Access Point`, `Client`).
-- Distinguish the three **Alert** groups (`Infrastructure`, `Marvis`, `Security`), color severities (Red/Orange/Blue), and the `My Account` per-user email opt-in requirement.
-- Understand what **Audit Logs** record (`Organization > Audit Logs`) and how they track admin and auto-provisioning changes.
+- Use alert configuration as notification context and Audit Logs as evidence of administrator actions.
+- Find administrator actions in `Organization > Admin > Audit Logs` with time, admin, site, and message filters.
 
 ## Summary
 
-- Mist PACE evaluates 7 Wireless SLEs and 3 Wired SLEs using machine learning baselines and granular failure classifiers.
-- Dynamic Packet Captures save packet traces automatically on DHCP, Authorization, Association, 11r FBT, and OKC failures, marked by a paperclip icon in Insights.
-- `Monitor > Insights` provides correlated timelines at Entire Site, Access Point, and Client scopes.
-- `Monitor > Alerts` groups Red (critical), Orange (warning), and Blue (informational) alerts across Infrastructure, Marvis, and Security, with email delivery requiring both Alert Templates and `My Account` opt-in.
-- `Organization > Audit Logs` provides an immutable record of configuration and privilege changes, also streamable via webhooks.
+- Use SLE scope and classifier details to locate the affected site, client, and failure category before proposing a change.
+- Use a paperclip-marked event to retrieve an available dynamic packet capture. Compare the event timeline with filtered Audit Logs to assess, but not assume, change impact.
