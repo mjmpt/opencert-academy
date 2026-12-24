@@ -1,92 +1,172 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: es
-title: "Comprometer a las partes interesadas: identificación y análisis"
-summary: "Identifique a las partes interesadas, analice sus necesidades e influencia y adapte el compromiso a cada grupo."
+title: "Involucrar a las partes interesadas: identificación y análisis"
+summary: "Identifique a las partes interesadas, analice sus necesidades e influencia y adapte el involucramiento a cada grupo."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un programa de resiliencia contra inundaciones afecta a agricultores, una empresa de agua, dos municipios, un regulador ambiental y un organismo nacional de financiamiento. Los eventos iniciales de consulta convocan sobre todo a agricultores, mientras que la empresa de agua, cuyos activos están en el centro del diseño, envía personal junior sin mandato. La gerente del programa descubre que la lista de partes interesadas nombra organizaciones y no a las personas reales cuyas decisiones importan, y que la comunicación ha sido idéntica para todos los grupos pese a sus necesidades totalmente distintas. Antes de la próxima puerta de diseño, debe identificar a las partes interesadas reales, analizar poder, interés y necesidad de cada una y adaptar un enfoque de involucramiento por grupo.
+:::
 
-Un programa de resiliencia contra inundaciones afecta a agricultores, una empresa de agua, dos consejos municipales, un regulador ambiental y un organismo nacional de financiamiento. Los eventos iniciales de consulta atraen principalmente a agricultores, mientras que la empresa de agua, cuyos activos están en el centro del diseño, envía personal júnior sin mandato. La gerente del programa descubre que la lista de partes interesadas nombra organizaciones pero no a las personas reales cuyas decisiones importan, y que la comunicación ha sido idéntica para cada grupo pese a necesidades muy distintas. Antes de la siguiente puerta de diseño debe identificar a las partes interesadas reales, analizar poder, interés y necesidad de cada una y adaptar un enfoque de compromiso por grupo.
+## Identificación y análisis de partes interesadas
 
-## Lo que necesita saber
+### La identificación nombra personas y roles, no solo organizaciones
 
-### La identificación significa personas y roles, no solo organizaciones
+**La identificación nombra personas y roles, no solo organizaciones**: una lista de partes interesadas que solo menciona organizaciones no impulsa acciones, porque las organizaciones no asisten a reuniones ni aprueban diseños. Identificar significa ubicar los roles específicos y, cuando sea posible, a las personas nombradas que poseen derechos de decisión, controlan recursos, sufren impactos o pueden bloquear el avance. En el programa contra inundaciones esto implica al gerente de activos de la empresa de agua en lugar de la empresa en general, al portavoz de agua del sindicato agrario en lugar de los agricultores en general y al oficial de caso del regulador en lugar de la agencia. Cada entrada registra también por qué esa parte interesada importa para este proyecto, evitando que la lista se convierta en un directorio genérico. La lista se revisa en cada puerta porque el personal y la influencia cambian conforme el proyecto se vuelve real.
 
-**La identificación significa personas y roles, no solo organizaciones**: Una lista de partes interesadas que nombra organizaciones no puede impulsar la acción, porque las organizaciones no asisten a reuniones ni aprueban diseños. La identificación encuentra los roles específicos y, donde sea posible, a las personas nombradas que poseen derechos de decisión, controlan recursos, soportan impactos o pueden bloquear el avance. Para el programa contra inundaciones eso significa el gerente de activos de la empresa de agua en lugar de la empresa, el portavoz de agua del sindicato de agricultores en lugar de agricultores en general y el oficial de casos del regulador en lugar de la agencia. Cada entrada también registra por qué esta parte interesada importa para este proyecto, lo cual impide que la lista se convierta en un directorio de todos los que la organización ha conocido alguna vez. La lista se revisa en cada puerta, porque el personal y la influencia cambian cuando el proyecto se vuelve real.
+Evalúe la lista comprobando si cada entrada nombra un rol, un motivo y una decisión o impacto que la vincula con el proyecto.
 
-Juzgue la lista según cada entrada nombre un rol, una razón y una decisión o impacto que la vincule al proyecto.
+### El análisis pondera juntos poder, interés y necesidad
 
-### El análisis pondera poder, interés y necesidad juntos
+**El análisis pondera juntos poder, interés y necesidad**: el análisis de partes interesadas examina al menos tres dimensiones: el poder para influir en los resultados, el interés en ellos y la necesidad que el proyecto debe satisfacerles. El organismo financiador tiene poder alto e interés moderado. Los agricultores tienen bajo poder formal individualmente, pero alto interés y la mayor necesidad porque sus tierras se inundan primero. El regulador posee poder de puerta mediante permisos y bajo interés en detalles de diseño. Graficar estas dimensiones por separado evita el error común de involucrar solo a los poderosos: los agricultores convocados tarde se vuelven opositores con apoyo de prensa local, mientras que involucrar a diario al financiador no le aporta nada útil. El resultado del análisis es un orden de prioridad para el esfuerzo de involucramiento, revisado conforme avanza el proyecto.
 
-**El análisis pondera poder, interés y necesidad juntos**: El análisis de partes interesadas examina al menos tres dimensiones: el poder para influir en resultados, el interés que tienen en los resultados y la necesidad que el proyecto debe satisfacer para ellas. El organismo de financiamiento posee alto poder e interés moderado. Los agricultores poseen bajo poder formal individualmente pero alto interés y la mayor necesidad, ya que su tierra se inunda primero. El regulador posee poder de puerta mediante consentimientos y bajo interés en detalles de diseño. Graficar estas dimensiones por separado detiene el error común de comprometer solo a los poderosos: los agricultores comprometidos tarde se convierten en opositores con apoyo de la prensa local, mientras que el organismo de financiamiento comprometido a diario no gana nada que necesite. El resultado del análisis es un orden de prioridad para el esfuerzo de compromiso, revisado cuando el proyecto avanza.
-
-Juzgue el análisis según poder, interés y necesidad se puntúen por separado antes de fijar prioridades.
+Evalúe el análisis comprobando si poder, interés y necesidad se califican por separado antes de fijar prioridades.
 
 ### La comunicación adaptada respeta cómo trabaja cada grupo
 
-**La comunicación adaptada respeta cómo trabaja cada grupo**: Las distintas partes interesadas necesitan contenido, canal, tiempo y lenguaje distintos. El regulador necesita presentaciones formales con paquetes de evidencia en un cronograma estatutario. Los agricultores necesitan mapas a nivel de campo en lenguaje claro, sesiones vespertinas y respuestas sobre compensación antes de poder comprometerse con el modelado hidráulico. La empresa de agua necesita talleres de ingeniería con sus datos de activos sobre la mesa. Enviar un boletín único a los tres desperdicia el tiempo del regulador, pierde las restricciones de los agricultores y nunca llega a quien decide en la empresa de agua. Adaptar no es favoritismo: cada grupo recibe lo que necesita para cumplir su parte, y la gerente del proyecto registra la adaptación para que los suplentes puedan mantenerla.
+**La comunicación adaptada respeta cómo trabaja cada grupo**: distintas partes interesadas necesitan contenido, canal, momento e idioma distintos. El regulador requiere presentaciones formales con paquetes de evidencia según un calendario estatutario. Los agricultores necesitan mapas sencillos a nivel de parcela, sesiones vespertinas y respuestas sobre compensaciones antes de involucrarse en modelos hidráulicos. La empresa de agua necesita talleres de ingeniería con sus datos de activos sobre la mesa. Enviar un único boletín a los tres hace perder el tiempo al regulador, ignora las restricciones de los agricultores y nunca llega a quien decide en la empresa de agua. Adaptar no es favoritismo: cada grupo recibe lo que necesita para cumplir su papel, y la gerencia registra esa adaptación para que sus suplentes puedan sostenerla.
 
-Juzgue la adaptación según cada grupo reciba el contenido, el canal y el tiempo que su rol realmente requiere.
+Evalúe la adaptación comprobando si cada grupo recibe el contenido, canal y momento que realmente exige su rol.
 
-### El compromiso se ejecuta y se ajusta, no se anuncia una vez
+### El involucramiento se ejecuta y se ajusta, no se anuncia una sola vez
 
-**El compromiso se ejecuta y se ajusta, no se anuncia una vez**: Un plan de compromiso que permanece en un cajón no compromete a nadie. Ejecutar significa interacciones programadas por grupo, propietarios nombrados para las relaciones y retroalimentación capturada en el proceso de diseño. Cuando la empresa de agua deja de enviar personal con mandato, eso es dato de compromiso: el canal actual está fallando y la gerente escala directamente al gerente de activos en lugar de repetir invitaciones. Optimizar la alineación significa comprobar periódicamente si las necesidades de las partes interesadas, las expectativas y los objetivos del proyecto todavía coinciden y ajustar el plan donde divergen. La confianza construida mediante promesas cumplidas en asuntos pequeños, como respuestas de compensación que llegan en la fecha prometida, es lo que sostendrá al programa en la controvertida puerta de diseño.
+**El involucramiento se ejecuta y se ajusta, no se anuncia una sola vez**: un plan de involucramiento guardado en un cajón no involucra a nadie. Ejecutar significa interacciones programadas por grupo, propietarios nombrados para cada relación y retroalimentación incorporada al diseño. Cuando la empresa de agua deja de enviar personal con mandato, eso es un dato de involucramiento: el canal actual está fallando y la gerencia escala directamente al gerente de activos en lugar de repetir invitaciones. Optimizar la alineación implica revisar periódicamente si las necesidades, expectativas y objetivos del proyecto siguen coincidiendo y ajustar el plan donde se desvían. La confianza construida cumpliendo promesas pequeñas, como respuestas sobre compensación en la fecha prometida, es lo que sostiene al programa en una puerta de diseño difícil.
 
-Juzgue la ejecución por interacciones programadas por grupo con propietarios y evidencia de que la retroalimentación cambió un elemento de diseño o plan.
+Evalúe la ejecución por las interacciones programadas con propietario por grupo y la evidencia de que la retroalimentación modificó un diseño o plan.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del análisis de partes interesadas con compromiso adaptado por grupo y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Mapeo de poder, interés e impacto
 
-## Cómo funciona en la práctica
+Reconstruya la identificación, el análisis y el involucramiento adaptado del programa de resiliencia contra inundaciones.
 
-Reconstruya la identificación de partes interesadas, el análisis y el compromiso adaptado para el programa de resiliencia contra inundaciones.
-
-1. Reescriba la lista de partes interesadas con roles nombrados, la razón por la que cada una importa y la decisión o impacto que posee.
-2. Puntúe a cada parte interesada en poder, interés y necesidad y fije la prioridad de compromiso desde el cuadro combinado.
-3. Para las seis principales partes interesadas, escriba el enfoque adaptado: contenido, canal, tiempo, propietario y fecha de la siguiente interacción.
-4. Programe deliberadamente la sesión con el gerente de activos de la empresa de agua, reemplazando la asistencia júnior por quien decide con mandato.
-5. Fije el compromiso con los agricultores para las tardes con mapas de campo y respuestas de compensación preparadas de antemano.
-6. Revise el análisis en la puerta de diseño y registre cada cambio de prioridad con su razón.
+1. Reescriba la lista de partes interesadas con roles nombrados, motivo por el cual importan y decisión o impacto que sostienen.
+2. Califique poder, interés y necesidad de cada parte interesada y fije la prioridad de involucramiento desde el conjunto.
+3. Para las seis partes interesadas principales, redacte el enfoque adaptado: contenido, canal, momento, propietario y próxima fecha de interacción.
+4. Programe deliberadamente la sesión del gerente de activos de la empresa de agua, reemplazando la asistencia junior por alguien con mandato.
+5. Fije el involucramiento con agricultores en horario vespertino con mapas de campo y respuestas sobre compensaciones preparadas de antemano.
+6. Revise el análisis en la puerta de diseño y registre cada cambio de prioridad junto con su motivo.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+análisis de partes interesadas (extracto, puerta 2)
+gerente de activos de la empresa de agua: poder alto, interés alto, necesidad acceso a datos de diseño
+adaptación: taller de ingeniería, datos de activos en mesa, mensual
+portavoz del sindicato agrario: poder medio, interés alto, necesidad mapas de campo y compensación
+adaptación: sesiones vespertinas, mapas claros, respuestas antes de modelar
+oficial de caso del regulador: poder de puerta, interés bajo, necesidad paquete de evidencia
+adaptación: calendario estatutario de presentaciones
 ```
 
-El análisis separa los nombres de organizaciones en personas responsables con necesidades distintas. La entrada de la empresa de agua explica por qué fracasó la asistencia júnior: el canal nunca llegó al derecho de decisión. La entrada de los agricultores empareja alta necesidad con un formato al que realmente pueden asistir, mientras que la entrada del regulador protege el cronograma de consentimientos. La prioridad sigue ahora la necesidad y el poder juntos en lugar del volumen de correos recibidos.
+El análisis convierte nombres de organizaciones en personas responsables con necesidades distintas. La entrada de la empresa de agua explica por qué falló la asistencia junior: el canal nunca llegó al derecho de decisión. La entrada agraria une una alta necesidad con un formato al que pueden asistir, mientras que la del regulador protege el calendario de permisos. La prioridad sigue ahora la necesidad y el poder en conjunto en lugar del volumen de correos recibidos.
 
-| Parte interesada | Necesidad dominante | Forma de compromiso |
+| Parte interesada | Necesidad dominante | Forma de involucramiento |
 |---|---|---|
-| Gerente de activos de la empresa de agua | Acceso a datos de diseño | Taller de ingeniería |
-| Sindicato de agricultores | Mapas y respuestas de compensación | Sesiones vespertinas |
-| Oficial del regulador | Paquete de evidencia | Cronograma estatutario |
+| Gerente de activos (agua) | Acceso a datos de diseño | Taller de ingeniería |
+| Sindicato agrario | Mapas y respuestas de compensación | Sesiones vespertinas |
+| Oficial del regulador | Paquete de evidencia | Calendario estatutario |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
-- **Enumerar organizaciones en lugar de personas.** Nadie posee la relación y la asistencia permanece júnior y sin mandato.
-- **Comprometer solo a los poderosos.** Los grupos de alta necesidad ignorados temprano vuelven después como oposición organizada.
-- **Enviar comunicación idéntica a todos.** Un boletín único pierde todas las necesidades distintas a la vez.
-- **Anunciar el plan y archivarlo.** El compromiso que no se programa ni posee no ocurre.
-- **Puntuar solo la influencia.** El poder sin interés y necesidad desordena todo el esfuerzo de compromiso.
+- **Listar organizaciones en lugar de personas.** Nadie es dueño de la relación y la asistencia permanece junior y sin mandato.
+- **Involucrar solo a los poderosos.** Los grupos de alta necesidad ignorados al inicio regresan luego como oposición organizada.
+- **Enviar la misma comunicación a todos.** Un único boletín desatiende todas las necesidades distintas al mismo tiempo.
+- **Anunciar el plan y archivarlo.** El involucramiento sin calendario ni propietario no sucede.
+- **Calificar solo la influencia.** El poder sin interés ni necesidad desordena todo el esfuerzo de involucramiento.
 
-## Enfoque del examen
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Ciclo desde identificación de partes interesadas hasta monitoreo continuo",
+  "caption": "Proceso continuo para mapear partes interesadas, planificar el involucramiento y cerrar brechas de expectativa.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identificar",
+      "sub": "Registro y roles"
+    },
+    {
+      "id": "ana",
+      "label": "Analizar",
+      "sub": "Matriz poder / interés"
+    },
+    {
+      "id": "plan",
+      "label": "Involucrar",
+      "sub": "Estrategia adaptada"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorear",
+      "sub": "Ajustar según cambios"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identificar temprano",
+      "note": "Registre a cada grupo afectado, patrocinador, usuario final y regulador en el registro de partes interesadas.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analizar influencia",
+      "note": "Evalúe poder, interés, impacto y niveles de involucramiento actuales frente a deseados.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Adaptar involucramiento",
+      "note": "Enfoque la colaboración activa en partes de alto poder manteniendo informados adecuadamente a grupos de menor impacto.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Monitorear y adaptar",
+      "note": "Reevalúe a las partes interesadas en las puertas de fase o ante cambios mayores para no omitir voces recién afectadas.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifique roles nombrados con una razón vinculada a una decisión, un recurso o un impacto.
-- Analice poder, interés y necesidad por separado y luego fije la prioridad de compromiso.
-- Adapte contenido, canal, tiempo y propietario a cada grupo clave de partes interesadas.
-- Ejecute según el cronograma, capture la retroalimentación en las decisiones y vuelva a analizar en cada puerta.
+:::predict A mitad de la implementación de un CRM, una nueva asesoría jurídica plantea objeciones de residencia de datos que nadie rastreó antes. ¿Qué paso del proceso evita sorpresas así?
+Mantenga el registro de partes interesadas como artefacto vivo. Repita la identificación y el análisis en cada puerta de fase, cambio de liderazgo, incorporación de proveedor o expansión de funciones de IA para que las nuevas autoridades entren al plan antes de bloquear la entrega.
+:::
 
-## Resumen
+:::warning No confunda voces ruidosas con alto impacto
+Una parte interesada que envía correos frecuentes puede tener poca autoridad de decisión, mientras que un regulador o responsable operativo discreto puede detener por completo la puesta en marcha. Grafique con objetividad tanto poder como interés y revise los niveles de involucramiento actuales frente a deseados en cada hito.
+:::
 
-- La identificación significa personas y roles, no solo organizaciones: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El análisis pondera poder, interés y necesidad juntos: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La comunicación adaptada respeta cómo trabaja cada grupo: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El compromiso se ejecuta y se ajusta, no se anuncia una vez: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el análisis de partes interesadas con compromiso adaptado por grupo en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Mantener vigente el análisis de partes interesadas
+
+Antes de la próxima puerta de diseño, verifique que el gerente de activos de la empresa de agua tenga mandato para aprobar el acceso a los datos de diseño; el delegado junior que asistió a talleres anteriores no puede sustituir ese derecho de decisión. Mantenga al portavoz de agua del sindicato agrario en la ruta de sesiones vespertinas y entregue al oficial de caso del regulador el paquete de evidencia conforme al calendario estatutario. La gerente del programa es propietaria del registro actualizado, mientras cada propietario de involucramiento registra la respuesta y las necesidades sin resolver. El paquete de puerta debe mostrar quién revisó cada opción, qué evidencia recibió y qué consentimiento o decisión de diseño permanece abierto. Si surge una nueva asesoría legal, grupo de propietarios de tierras o rol operativo, incorpórelo antes de la decisión de puerta y no después de un reclamo.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Identificar roles nombrados con un motivo vinculado a decisión, recurso o impacto.
+- Analizar poder, interés y necesidad por separado y fijar luego la prioridad de involucramiento.
+- Adaptar contenido, canal, momento y propietario a cada grupo clave.
+- Ejecutar según calendario, incorporar la retroalimentación en decisiones y reanalizar en cada puerta.
+:::

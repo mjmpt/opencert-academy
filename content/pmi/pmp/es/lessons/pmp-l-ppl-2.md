@@ -1,90 +1,103 @@
 ---
 id: pmp-l-ppl-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: es
 title: "Gestionar conflictos: fuentes y contexto"
-summary: "Identifique de dónde procede el conflicto y lea su contexto antes de elegir una respuesta."
+summary: "Identifique de dónde surge el conflicto y lea su contexto antes de elegir una respuesta."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un proyecto municipal de digitalización se detiene en la semana seis. El responsable de protección de datos bloquea un paso de migración de datos citando reglas de retención. El líder de entrega afirma que el bloqueo amenaza un hito de subvención. Comentarios escuchados en los pasillos se endurecen en bandos, cada uno citando una cláusula distinta del acta de constitución del proyecto. El gerente del proyecto no cuenta con un enfoque escrito de manejo de conflictos, no tiene registro de cuándo empezó el desacuerdo y enfrenta una reunión directiva en tres días donde ambos líderes pedirán fallos opuestos. El gerente debe mapear las fuentes, leer el contexto y preparar una ruta de resolución que el comité directivo pueda adoptar realmente.
+:::
 
-Un proyecto de digitalización del consejo municipal se detiene en la semana seis. El responsable de protección de datos bloquea un paso de migración de datos, citando las reglas de retención. El responsable de entrega dice que el bloqueo amenaza un hito de subvención. Los comentarios escuchados en el pasillo se endurecen en bandos, cada bando cita una cláusula distinta de la carta constitutiva del proyecto. El gerente del proyecto no tiene un enfoque acordado por escrito para manejar conflictos, ningún registro de cuándo empezó el desacuerdo y una reunión directiva en tres días donde ambos responsables presentarán solicitudes opuestas de fallo. El gerente debe mapear las fuentes, leer el contexto y preparar una ruta de resolución que el grupo directivo pueda realmente adoptar.
+## Fuentes y contexto del conflicto en el proyecto
 
-## Lo que necesita saber
+### Las fuentes del conflicto están en la estructura, no en la personalidad
 
-### Las fuentes de conflicto residen en la estructura, no en la personalidad
+**Las fuentes del conflicto están en la estructura, no en la personalidad**: la mayoría de los conflictos de proyecto se remonta a fuentes estructurales identificables: recursos escasos, autoridad poco clara, objetivos en conflicto, presión de cronograma y valores o normas profesionales que tiran en direcciones distintas. El bloqueo de protección de datos es una fuente de normas; el hito de la subvención es una fuente de cronograma y financiamiento; y las citas del acta muestran una fuente de autoridad, porque nadie distingue qué cláusula prevalece. Nombrar la fuente importa porque cada una admite un remedio diferente. Un choque de recursos responde a reasignación o secuenciación, mientras que un choque de normas responde a una interpretación acordada de la autoridad responsable. Llamar problema de personalidad a un problema de normas desperdicia semanas y daña la confianza con el especialista que señaló una restricción legítima.
 
-**Las fuentes de conflicto residen en la estructura, no en la personalidad**: La mayor parte del conflicto del proyecto se remonta a fuentes estructurales identificables: recursos escasos, autoridad poco clara, objetivos en conflicto, presión de cronograma y valores o estándares profesionales que tiran en direcciones distintas. El bloqueo de protección de datos es una fuente de estándares, el hito de subvención es una fuente de cronograma y financiamiento, y las citas de la carta muestran una fuente de autoridad, porque nadie puede decir qué cláusula gobierna. Nombrar la fuente importa porque cada fuente acepta un remedio distinto. Un choque de recursos responde a la reasignación o la secuenciación, mientras que un choque de estándares responde a una interpretación acordada desde la autoridad responsable. Llamar problema de personalidad a un problema de estándares desperdicia semanas y daña la confianza en el especialista que planteó una restricción legítima.
-
-Juzgue el análisis según cada queja se archive bajo una fuente estructural con un propietario, no bajo una etiqueta de personalidad.
+Evalúe el análisis comprobando si cada queja se clasifica bajo una fuente estructural con propietario y no bajo una etiqueta personal.
 
 ### El contexto decide qué respuesta es justa y viable
 
-**El contexto decide qué respuesta es justa y viable**: El mismo desacuerdo necesita un manejo distinto según el tiempo, las apuestas, las relaciones y la reversibilidad. Un conflicto en la semana seis de un proyecto de subvención fija, con un paso de migración irreversible, exige una escalada temprana a la autoridad responsable en lugar de una discusión prolongada del equipo. En un entorno ágil flexible con pasos reversibles, el equipo puede probar un ensayo pequeño y dejar que la evidencia resuelva el argumento. Los factores de contexto incluyen quién posee los derechos de decisión, qué tan pronto muerde la decisión, si los hechos están acordados y si las partes deben seguir trabajando juntas a diario después del fallo. Registrar esos factores impide que el gerente aplique una técnica favorita independientemente de la situación frente a él.
+**El contexto decide qué respuesta es justa y viable**: el mismo desacuerdo exige un manejo distinto según el momento, lo que está en juego, las relaciones y la reversibilidad. Un conflicto en la semana seis de un proyecto con subvención fija y un paso de migración irreversible exige una escalada temprana a la autoridad responsable y no una discusión prolongada del equipo. En un entorno ágil flexible con pasos reversibles, el equipo puede probar un experimento pequeño y dejar que la evidencia zanje el debate. Los factores de contexto incluyen quién posee los derechos de decisión, cuándo surte efecto la decisión, si los hechos están acordados y si las partes deberán seguir trabajando juntas a diario tras el fallo. Registrar esos factores evita aplicar una técnica favorita sin importar la situación real.
 
-Juzgue su plan enumerando derechos de decisión, presión de plazo, reversibilidad y relaciones de trabajo antes de nombrar una técnica.
+Evalúe el plan comprobando si se listan derechos de decisión, presión de plazo, reversibilidad y relaciones de trabajo antes de nombrar una técnica.
 
-### Las reglas básicas convierten la frustración privada en comportamiento discutible
+### Las reglas básicas convierten la frustración privada en conducta discutible
 
-**Las reglas básicas convierten la frustración privada en comportamiento discutible**: Un equipo que acuerda reglas básicas temprano puede nombrar comportamientos sin nombrar personas. Las reglas útiles cubren cómo se plantean los desacuerdos, qué evidencia cuenta, quién puede pedir una pausa y cómo se registran las decisiones. El equipo de digitalización no tenía tales reglas, por lo cual las preocupaciones viajaron por el pasillo y se convirtieron en bandos. Introducir reglas en medio del conflicto funciona si el gerente las formula como proceso para todos, incluido el liderazgo, y las aplica al primer problema en vivo en lugar de disertar sobre el comportamiento pasado. Las reglas también protegen a los especialistas: el responsable de protección de datos puede plantear una preocupación de retención mediante el canal acordado en lugar de ser tachado de obstruccionista por plantearla.
+**Las reglas básicas convierten la frustración privada en conducta discutible**: un equipo que acuerda reglas básicas desde el principio puede señalar conductas sin señalar personas. Las reglas útiles cubren cómo se plantean los desacuerdos, qué evidencia cuenta, quién puede pedir una pausa y cómo se registran las decisiones. El equipo de digitalización carecía de tales reglas, por lo que las inquietudes viajaron por los pasillos y se convirtieron en bandos. Introducir reglas en medio de un conflicto funciona si el gerente las enmarca como un proceso para todos, incluido el liderazgo, y las aplica al primer tema real en lugar de sermonear sobre conductas pasadas. Las reglas también protegen a los especialistas: el responsable de protección de datos puede plantear una inquietud de retención por el canal acordado sin ser tildado de obstructivo por hacer su trabajo.
 
-Juzgue las reglas básicas según una preocupación pueda plantearse mediante ellas sin que quien la plantea sea etiquetado como difícil.
+Evalúe las reglas básicas comprobando si una inquietud puede plantearse a través de ellas sin que quien la plantea sea etiquetado como difícil.
 
-### La afloración temprana vence a la explosión tardía
+### Hacer aflorar el conflicto temprano supera a una explosión tardía
 
-**La afloración temprana vence a la explosión tardía**: Los conflictos se vuelven más costosos cuando las posiciones se endurecen y las audiencias se multiplican. Una preocupación planteada en privado tras un taller cuesta una conversación. La misma preocupación planteada en una reunión directiva con financiamiento de subvención en juego cuesta credibilidad y puede forzar un fallo público que ninguna parte controla. El gerente del proyecto construye, por tanto, puntos rutinarios de afloración en el plan: un espacio breve de riesgos y desacuerdos en las reuniones diarias de pie, un registro de conflictos revisado semanalmente y una norma de que plantear una preocupación temprano gana agradecimiento en lugar de culpa. La afloración temprana también produce mejor evidencia, porque los recuerdos están frescos y el paso controvertido normalmente todavía no ocurrió.
+**Hacer aflorar el conflicto temprano supera a una explosión tardía**: los conflictos se vuelven más costosos a medida que se endurecen las posturas y se multiplican las audiencias. Una inquietud planteada en privado tras un taller cuesta una conversación. La misma inquietud planteada en una reunión directiva con fondos de subvención en juego cuesta credibilidad y puede forzar un fallo público que ninguna parte controla. Por ello, el gerente del proyecto incorpora puntos rutinarios de detección en el plan: un espacio breve de riesgos y desacuerdos en las reuniones diarias, un registro de conflictos revisado semanalmente y la norma de que levantar una inquietud temprano merece agradecimiento y no culpa. La detección temprana también produce mejor evidencia, porque los recuerdos están frescos y el paso disputado normalmente aún no ha ocurrido.
 
-Juzgue los hábitos de afloración por qué tan temprano llegan las preocupaciones al registro, medidos contra la fecha en que ocurre el paso subyacente.
+Evalúe los hábitos de detección midiendo cuán temprano llegan las inquietudes al registro frente a la fecha en que ocurre el paso subyacente.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del registro de conflictos, sus fuentes y notas de contexto y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Diagnóstico de disputas antes de que se endurezcan
 
-## Cómo funciona en la práctica
+Mapee el conflicto de digitalización antes de la reunión directiva y prepare el registro propio del gerente sobre fuentes y contexto.
 
-Mapee el conflicto de digitalización antes de la reunión directiva y prepare el registro propio del gerente de fuentes y contexto.
-
-1. Enumere cada queja activa en una línea y luego etiquete su fuente estructural: recurso, autoridad, objetivo, cronograma o estándar.
-2. Para la disputa de la carta, marque las dos cláusulas en conflicto y nombre el rol autorizado para interpretarlas.
-3. Escriba los factores de contexto junto a cada queja: plazo de decisión, reversibilidad, hechos acordados y relación de trabajo continua.
-4. Redacte cinco reglas básicas que cubran plantear preocupaciones, evidencia, pausas, registro de decisiones y escalada, y circúlelas para comentarios.
+1. Liste cada queja activa en una línea y etiquete su fuente estructural: recurso, autoridad, objetivo, cronograma o norma.
+2. En la disputa sobre el acta, marque las dos cláusulas en conflicto y nombre el rol autorizado para interpretarlas.
+3. Escriba los factores de contexto junto a cada queja: fecha límite de decisión, reversibilidad, hechos acordados y relación de trabajo continua.
+4. Redacte cinco reglas básicas que cubran cómo plantear inquietudes, evidencia, pausas, registro de decisiones y escalada, y compártalas para comentarios.
 5. Abra un registro de conflictos con fecha de planteamiento, fuente, contexto, propietario y siguiente paso para la disputa de migración de datos.
-6. Informe por separado a ambos responsables sobre la ruta de escalada, para que la reunión directiva escuche opciones en lugar de ultimátums.
+6. Informe a ambos líderes por separado sobre la ruta de escalada para que la reunión directiva escuche opciones en lugar de ultimátums.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+entrada 14 del registro de conflictos
+fuente: norma (regla de retención) más autoridad (conflicto entre cláusulas 3 y 7 del acta)
+contexto: hito de subvención en 9 días, paso de migración irreversible
+derecho de decisión: responsable de protección de datos interpreta retención, patrocinador decide compensación de cronograma
+prueba de regla básica: inquietud registrada en el registro en 1 día laborable
 ```
 
-La entrada del registro separa qué puede decidirse por quién, lo cual la versión de pasillo había difuminado en una sola disputa gritada. El estándar permanece con su especialista responsable, mientras que la compensación de cronograma va al patrocinador que posee la consecuencia de financiamiento. La prueba de la regla básica hace medible la afloración temprana, para que el gerente pueda mostrar al grupo directivo que se está reparando el proceso, no las personalidades.
+Antes de la reunión directiva en tres días, pida al responsable de protección de datos que identifique la cláusula de retención aplicable y entregue su interpretación por escrito. Mantenga pausado el paso de migración mientras esa interpretación esté sin resolver porque el escenario indica que el paso es irreversible. En paralelo, pida al líder de entrega que valore la consecuencia en cronograma del plazo de nueve días de la subvención y prepare una opción de resecuenciación para el patrocinador. Quien interpreta la norma no debe recibir presión para negociarla, y el especialista no debe verse obligado a decidir la compensación financiera. La decisión directiva podrá registrar entonces dos hechos separados: la ruta conforme a retención y la elección de cronograma del patrocinador. Añada fecha, propietario y próxima verificación al registro de conflictos para que los equipos vean que la disputa pasó de reclamos de pasillo a una decisión responsable.
 
-| Fuente | Remedio típico | Remedio equivocado |
+| Fuente | Remedio típico | Remedio erróneo |
 |---|---|---|
 | Recurso escaso | Reasignar o secuenciar el trabajo | Exhortar al equipo a esforzarse más |
 | Autoridad poco clara | Nombrar el derecho de decisión y escalar | Votar entre voces iguales |
-| Estándares en conflicto | Interpretación responsable | Presión de cronograma como argumento |
+| Normas en conflicto | Interpretación responsable | Usar presión de cronograma como argumento |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
-- **Etiquetar una preocupación de estándares como obstrucción.** El especialista que protege un deber legal recibe culpa por hacer el trabajo.
-- **Aplicar una técnica favorita en todas partes.** El contexto decide la respuesta, y un taller no puede resolver una interpretación legal.
-- **Dejar que las preocupaciones viajen por el pasillo.** Los bandos se forman en privado mucho antes de que el gerente escuche una versión procesable.
-- **Escribir reglas básicas solo para el equipo.** Las reglas que eximen al liderazgo enseñan a todos que las reglas son decorativas.
-- **Esperar la reunión directiva para aflorar los hechos.** La evidencia fresca temprano vence a las posiciones ensayadas tarde.
+- **Etiquetar una inquietud normativa como obstrucción.** Se culpa al especialista que protege un deber legal por cumplir su trabajo.
+- **Aplicar una única técnica favorita en todo lugar.** El contexto decide la respuesta y un taller no resuelve una interpretación legal.
+- **Dejar que las inquietudes viajen por pasillos.** Se forman bandos en privado mucho antes de que el gerente escuche una versión procesable.
+- **Escribir reglas básicas solo para el equipo.** Las reglas que eximen al liderazgo enseñan que son decorativas.
+- **Esperar a la reunión directiva para revelar hechos.** La evidencia fresca y temprana supera a las posturas ensayadas y tardías.
 
-## Enfoque del examen
+:::predict Dos especialistas discrepan sobre si usar un componente de IA de proveedor o construir un motor de reglas interno. Ambos presentan evidencia válida de riesgo. ¿Es dañino este conflicto?
+No necesariamente. El conflicto centrado en la tarea y basado en evidencia mejora las decisiones de arquitectura cuando se gestiona abiertamente. Atiéndalo temprano mediante criterios estructurados de compensación (costo, sesgo, mantenibilidad y cumplimiento) antes de que se convierta en una disputa personal.
+:::
 
-- Archive cada queja bajo una fuente estructural antes de elegir una respuesta.
-- Registre derechos de decisión, plazo, reversibilidad y relaciones como contexto de cada conflicto.
-- Utilice reglas básicas acordadas para que las preocupaciones se adjunten al comportamiento y el proceso, no a las personas.
-- Aflorar los desacuerdos temprano mediante un registro y un espacio rutinario, mientras la evidencia está fresca.
+:::warning Distinga las causas raíz de la fricción superficial
+Un tono tenso en la reunión diaria suele reflejar una ambigüedad previa, como propiedad poco clara, métricas contradictorias o plazos poco realistas. Diagnostique las fuentes estructurales antes de dar coaching sobre hábitos interpersonales y registre objetivamente los hechos acordados en el registro de problemas o conflictos.
+:::
 
-## Resumen
-
-- Las fuentes de conflicto residen en la estructura, no en la personalidad: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El contexto decide qué respuesta es justa y viable: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las reglas básicas convierten la frustración privada en comportamiento discutible: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La afloración temprana vence a la explosión tardía: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el registro de conflictos, sus fuentes y notas de contexto en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Clasificar cada queja bajo una fuente estructural antes de elegir una respuesta.
+- Registrar derechos de decisión, plazo, reversibilidad y relaciones como contexto de cada conflicto.
+- Usar reglas básicas acordadas para que las inquietudes recaigan sobre conductas y procesos, no sobre personas.
+- Hacer aflorar los desacuerdos temprano mediante un registro y un espacio rutinario mientras la evidencia esté fresca.
+:::
