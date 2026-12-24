@@ -1,14 +1,42 @@
 ---
 id: clf-l-1.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
 lang: fr
 title: "Bien concevoir sur AWS : les six piliers du Well-Architected Framework"
 summary: "Excellence opérationnelle, sécurité, fiabilité, efficacité des performances, optimisation des coûts et durabilité, les principes de conception qui les sous-tendent, et la manière dont une revue Well-Architected transforme les constats en corrections."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["secure, reliable, efficient, cost-effective, and sustainable"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html
+    title: "CLF-C02 exam guide, Domain 1: Cloud Concepts"
+    checked: 2026-11-24
+    expect: ["Well-Architected"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/get-workload.html
+    title: "get-workload (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Get an existing workload", "ReviewOwner"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAnswers.html
+    title: "ListAnswers API and error responses (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ResourceNotFoundException", "The requested resource was not found"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/list-answers.html
+    title: "list-answers (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["List of answers for a particular workload and lens", "PillarId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Une entreprise de logiciels vend une application de prise de rendez-vous à des cabinets dentaires. Le trimestre dernier, elle a connu deux pannes. La première vient d'une modification manuelle d'un équilibreur de charge, faite à 2 heures du matin par un ingénieur épuisé. La seconde vient de son unique serveur de base de données, tombé en panne sans réplica de secours, et la restauration depuis la sauvegarde a pris cinq heures. Pendant le même trimestre, la facture mensuelle AWS a augmenté de 40 pour cent, alors que le trafic est resté stable. Le directeur technique ouvre un ticket : « Examinez la charge de travail de rendez-vous par rapport au Well-Architected Framework d'AWS, listez les constats par pilier, et proposez les trois corrections qui apportent le plus de valeur. »
+:::brief Analyse après incident de la plateforme de réservation dentaire
+Une plateforme SaaS de réservation pour cliniques dentaires a subi deux incidents majeurs en un trimestre : un ingénieur épuisé a cassé un load balancer par une action manuelle dans la console à 02:00, puis un serveur de base de données unique est tombé sans instance de secours, ce qui a imposé cinq heures de restauration depuis la sauvegarde. Dans le même temps, la facture AWS mensuelle a augmenté de 40 % alors que le trafic restait stable. Une revue AWS Well-Architected classe les lacunes selon ses six piliers et transforme les compromis d’architecture en corrections prioritaires.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -62,6 +90,75 @@ La durabilité est le pilier le plus récent. Il porte sur l'impact environnemen
 ### L'outil AWS Well-Architected
 
 L'**outil AWS Well-Architected** de la console est gratuit. Vous définissez une charge de travail, répondez aux questions de chaque pilier, et l'outil liste les risques élevés et moyens, avec des liens vers des indications d'amélioration. Les **lentilles** ajoutent des questions pour des types de charges de travail précis, comme le sans serveur ou le SaaS.
+
+## Vérifier la revue de la clinique avant de prioriser une constatation
+
+```oca-lab
+{
+  "id": "clf-l-1-2-wellarchitected-terminal",
+  "type": "terminal",
+  "title": "Inspecter la revue Well-Architected de la clinique",
+  "prompt": "Confirmez la charge Dental Booking Platform et son responsable en us-east-1. Puis listez uniquement ses réponses Reliability.",
+  "trademark": "Illustrative local AWS CLI fixture based on AWS CLI documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "Revue en lecture seule dans AWS CloudShell",
+  "envBadge": "Données locales simulées",
+  "welcome": "Instantané de revue de la clinique. Charge attendue : Dental Booking Platform, responsable Clinic Cloud Team, Région us-east-1. Aucune requête AWS n’est envoyée.",
+  "helpText": "La tâche 1 confirme le nom de la charge, son responsable et sa Région de déploiement. La tâche 2 lit les réponses Reliability de la revue en cours. Aucune tâche ne crée de jalon Well-Architected ni n’enregistre de modification dans AWS.",
+  "commands": {
+    "aws wellarchitected list-answers --region us-west-2 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "An error occurred (ResourceNotFoundException) when calling the ListAnswers operation: Workload not found in us-west-2.",
+    "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"security\",\n      \"QuestionId\": \"clinic-access-review-01\",\n      \"QuestionTitle\": \"Review workload access\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}"
+  },
+  "tasks": [
+    {
+      "id": "verify-clinic-workload",
+      "prompt": "Tâche 1 : vérifiez ID, nom, responsable et Région de la charge clinique.",
+      "hint": "aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload.{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment}' --output json",
+      "accept": [
+        "^aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload\\.\\{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"WorkloadName\": \"Dental Booking Platform\",\n  \"ReviewOwner\": \"Clinic Cloud Team\",\n  \"AwsRegions\": [\n    \"us-east-1\"\n  ],\n  \"Environment\": \"PRODUCTION\"\n}",
+      "success": "Le nom de la charge, le responsable, l’ID et la Région correspondent au ticket de la clinique. Cela confirme quelle revue a été interrogée, mais ne prouve pas que l’architecture respecte les pratiques d’un pilier.",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "Vérifiez d’abord le nom de la charge et le responsable de la revue. Examinez ensuite les réponses de pilier pour cet ID de charge et cette Région précis."
+        },
+        {
+          "match": "^aws wellarchitected get-workload",
+          "why": "Conservez l’ID exact de la charge, la Région us-east-1 et les champs de requête afin de vérifier le nom, le responsable et le périmètre."
+        }
+      ]
+    },
+    {
+      "id": "inspect-reliability-answers",
+      "prompt": "Tâche 2 : après vérification, consultez les réponses Reliability et examinez les niveaux de risque.",
+      "hint": "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json",
+      "accept": [
+        "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '\\{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries\\[\\]\\.\\{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk\\}\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-recovery-review-01\",\n      \"QuestionTitle\": \"Test recovery procedures\",\n      \"IsApplicable\": true,\n      \"Risk\": \"HIGH\"\n    },\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-change-review-02\",\n      \"QuestionTitle\": \"Manage change automation\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}",
+      "success": "La requête est limitée à Reliability et renvoie deux résumés de réponse simulés. HIGH et MEDIUM sont des niveaux de risque de revue, pas une probabilité de panne, un résultat de test ni la preuve qu’un contrôle fonctionne. Lisez la réponse détaillée et ses éléments justificatifs avant de fixer une priorité de correction.",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers --region us-west-2",
+          "why": "L’ID de charge appartient à us-east-1. Une ResourceNotFoundException dans us-west-2 ne renseigne pas sur les réponses Reliability enregistrées dans la bonne Région."
+        },
+        {
+          "match": "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security",
+          "why": "Security est un autre pilier. Cette tâche demande des éléments pour Reliability, utilisez donc --pillar-id reliability."
+        },
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "Conservez l’ID de charge vérifié, la Région, l’alias officiel de lentille wellarchitected, le pilier reliability et les cinq champs de résumé demandés."
+        }
+      ]
+    }
+  ]
+}
+```
+
+`get-workload` confirme nom, responsable, ID et Région; `list-answers` renvoie les résumés du pilier demandé. Les ID sont fictifs. HIGH/MEDIUM sont des niveaux de risque, pas une probabilité de panne ni un test de reprise réussi.
 
 ## Comment cela fonctionne en pratique
 
@@ -117,3 +214,14 @@ La base de données de secours double à peu près le coût de la base, ce qui v
 - Les changements manuels risqués relèvent de l'excellence opérationnelle ; les points de défaillance uniques relèvent de la fiabilité.
 - Les ressources inactives ou surdimensionnées sont des problèmes de coût, et souvent aussi de durabilité.
 - L'outil Well-Architected gratuit enregistre les revues, les risques, les plans d'amélioration et les jalons.
+
+:::predict Avant de vérifier: ajouter un standby Multi-AZ double l’estimation. Quels piliers sont en compromis et quel outil console gratuit suit la décision?
+Reliability et Cost Optimization sont en compromis. AWS Well-Architected Tool consigne décision et jalons.
+:::
+:::warning Pièges Well-Architected
+- Chiffrement/IAM relèvent de Security; failover/reprise de Reliability.
+- Sustainability est le sixième pilier.
+:::
+:::exam-lens CLF-C02 Domain 1 (clf-1.2)
+L’outil gratuit enregistre les risques et arbitrages, mais ne prouve pas qu’un contrôle fonctionne.
+:::
