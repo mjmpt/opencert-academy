@@ -1,116 +1,107 @@
 ---
 id: clf-l-4.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
 lang: ar
-title: "الموارد التقنية وخطط AWS Support"
-summary: "خطط AWS Support الحالية، وTrusted Advisor وAWS Health، والشركاء وAWS Marketplace، وأين تجد الوثائق وإجابات المجتمع، وكيفية الإبلاغ عن إساءة الاستخدام."
+title: "دعم AWS والموارد التقنية: اختر مسار التصعيد الصحيح"
+summary: "طابق مستويات AWS Support الحالية مع احتياجات التصعيد التقني، وميّز Trusted Advisor من AWS Health، واعثر على الوثائق أو الشريك أو Marketplace أو قناة الإبلاغ عن إساءة الاستخدام المناسبة."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["AWS Business Support+", "AWS Enterprise Support", "AWS Unified Operations", "24x7 phone, web, and chat"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+    title: "Developer, Business, and Enterprise On-Ramp end of support (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["January 1, 2027", "throughout 2026", "AWS GovCloud (US) Region"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["save money", "Service Limits category", "all Trusted Advisor checks"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Health API"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/cloud-watch-events-integration.html
+    title: "Configuring Amazon EventBridge for AWS Health (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["specific AWS Health events", "when events change"]
+  - url: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+    title: "What is AWS Marketplace? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["third-party software"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## السيناريو
+:::brief انقطاع الدفع في الساعة 03:00
+تتعطل واجهة برمجة تطبيقات الدفع لدى سلسلة متاجر تجزئة إقليمية أثناء بيع العطلات. يحتاج المهندس المناوب إلى مساعدة تقنية، وإشعار صيانة من AWS يخص الحساب، ودليل حول خطر تهيئة محتمل. كما يسأل مدير العمليات هل تستطيع خطة الدعم الخاصة بالشركة توفير جهة اتصال حساب مسماة لمراجعة البنية. يجب أن يوجه الفريق كل طلب إلى الخدمة والمستوى الصحيحين بدلاً من فتح تذكرة غامضة واحدة لكل شأن.
+:::
 
-تدير سلسلة متاجر تجزئة نظام الدفع الخاص بها على AWS. في الشهر الماضي اضطرت مشكلة في قاعدة البيانات عند الساعة 3 صباحًا إلى الانتظار حتى الصباح، لأن الشركة كانت تملك Basic Support فقط ولم يكن بالإمكان الوصول إلى أي شخص في AWS لحالة تقنية. خسرت المتاجر أربع ساعات من مدفوعات البطاقات. يريد المدير التقني الآن مساعدة تقنية على مدار الساعة للإنتاج، وجهة اتصال مسماة في AWS لمراجعات البنية قبل موسم الأعياد، وطريقة لرؤية الحوادث من جانب AWS التي تؤثر على موارد الشركة، وقائمة بالأماكن التي يجب أن يبحث فيها المهندسون قبل فتح تذكرة دعم. يتولى مدير السحابة التذكرة.
+## اختيار خطة دعم من المتطلب
 
-## ما تحتاج إلى معرفته
+| الخطة الحالية | استخدمها عندما تتطلب التذكرة | حد الخدمة الذي يجب تذكره |
+|---|---|---|
+| **Basic Support** | مساعدة الحساب أو الفوترة، وزيادات حصة الخدمة (service quota increases)، والوثائق، والمنتديات، ورؤية أساسية لحالة الخدمة. | لا توفر حالات دعم تقنية مع مهندسي Cloud Support. وتتضمن Basic مجموعة مختارة من فحوصات Trusted Advisor. |
+| **AWS Business Support+** | وصول على مدار 24x7 إلى مهندسي Cloud Support عبر الهاتف والويب والدردشة، مع أكثر من 500 فحص لـ Trusted Advisor وواجهة AWS Support API. | تذكر إرشادات AWS الحالية أقل من 30 دقيقة للتفاعل البشري في الحالات الحرجة لتعطل النظام. تحقق من صفحة الخطة الحالية للأهلية وفئة الحالة الدقيقة. |
+| **AWS Enterprise Support** | مدير حساب تقني معين (Technical Account Manager، TAM)، ومراجعات استراتيجية، واستجابة تصل إلى 15 دقيقة للحالات الحرجة للإنتاج. | التميز في قدرات التصعيد هو TAM المسمى والمشاركة الاستباقية الأعمق. |
+| **AWS Unified Operations** | شراكة تشغيلية أعمق لأحمال العمل الحرجة، مع TAM معين ومهندس متخصص بالمجال (Domain Specialist Engineer)، وإرشاد معماري، وإدارة أحداث، وأدلة تشغيل (runbooks). | إنه أعلى مستوى مشاركة، وليس مجرد اسم آخر لحالة دعم قياسية. |
 
-### خطط AWS Support (التشكيلة الحالية)
+تغيرت استحقاقات الدعم وأسماء الخطط. واعتباراً من **24 ديسمبر 2026**، تدرج AWS Basic وAWS Business Support+ وAWS Enterprise Support وAWS Unified Operations كتشكيلة الخطط الحالية. ويستطيع العملاء الحاليون على Developer Support وBusiness Support الكلاسيكية متابعة خططهم أو اختيار الترقية قبل 1 يناير 2027. ويجري نقل عملاء Enterprise On-Ramp إلى Enterprise Support عند تجديد العقد أو في دفعات دورية خلال عام 2026 مع إشعار بريدي مسبق. وتذكر AWS استثناءً في GovCloud (US) تبقى فيه الخطط القديمة Developer وBusiness وEnterprise On-Ramp متاحة. لا تعرض اسماً قديماً كخطة قابلة للاختيار حديثاً في Region تجارية عادية.
 
-| الخطة | الميزات الرئيسية |
-|---|---|
-| **Basic** | مضمنة لكل حساب. مساعدة الحساب والفوترة، وزيادات حصص الخدمة (service quota increases)، والوثائق، والأوراق البيضاء، وAWS re:Post، وفحوصات Trusted Advisor الأساسية، وAWS Health Dashboard |
-| **AWS Business Support+** | دعم تقني على مدار 24x7 مع مساعدة مدعومة بالذكاء الاصطناعي تعرف بيئتك، وإمكانية الوصول إلى مهندسي AWS. وفحوصات Trusted Advisor الكاملة |
-| **AWS Enterprise Support** | كل ما سبق بالإضافة إلى **technical account manager (TAM)** مخصص، واستجابة أسرع للحالات الحرجة للأعمال، وتضمين AWS Security Incident Response |
-| **AWS Unified Operations** | أعلى مستوى، للعمليات بالغة الأهمية مع أوثق مستوى من المشاركة |
+تصف صفحات الخطط المنشورة أهداف الاستجابة حسب خطورة الحالة والخطة. وهي أهداف لأول تفاعل بشري وليست وعداً بحل الحادثة بالكامل في ذلك الوقت. يجب على المدير الذي يحتاج إلى TAM معين اختيار Enterprise Support أو أعلى؛ فالانتقال من Basic إلى Business Support+ يوفر حالات تقنية لكنه لا يعين TAM بحد ذاته. لانتقال ترحيل مباشر أو إطلاق كبير، أكد أي متطلب لتخطيط الأحداث بصورة منفصلة. خطة الدعم لا تجعل التغيير آمناً تلقائياً ولا تستبدل خطة تراجع مختبرة.
 
-أعلنت AWS أن الخطط الأقدم **Developer** و**Business** و**Enterprise On-Ramp** تنتهي في 1 يناير 2027. والمواد الدراسية الأقدم التي تدرج تلك الخطط قديمة بالنسبة للعملاء الجدد.
+## توجيه الحادثة إلى مصدر دقيق للأدلة
 
-### اختيار خطة
+أثناء انقطاع الدفع، ميّز أولاً أعراض التطبيق من أحداث جانب AWS. يستطيع المهندس فحص AWS Health Dashboard للتغييرات المجدولة الخاصة بالحساب والموارد المتأثرة. ويمكن أيضاً توجيه أحداث AWS Health باستخدام Amazon EventBridge، بما يتيح لفريق العمليات تنبيه قناة الحوادث عند وصول أحداث مطابقة. لوحة المعلومات وتسليم أحداث EventBridge متاحان لجميع عملاء AWS. أما الوصول إلى AWS Health API فيعتمد على الخطة والتوفر الإقليمي الحالي للخطة. وحدث صحة خدمة عام ليس دليلاً على تأثر موارد المتجر نفسها؛ تحقق من نطاق الحدث والموارد المتأثرة قبل تغيير حركة المرور.
 
-| الحاجة | أقل خطة مناسبة |
-|---|---|
-| أسئلة الفوترة وزيادات الحصص فقط | Basic |
-| حالات تقنية على مدار 24x7 للإنتاج | Business Support+ |
-| TAM مخصص ومراجعات استباقية | Enterprise Support |
-| عمليات بالغة الأهمية مع أوثق مشاركة | Unified Operations |
+يجيب AWS Trusted Advisor على سؤال مختلف: "هل في تهيئة AWS لدينا مشكلة أو فرصة تحسين؟" يمكن أن تشمل توصياته تحسين التكلفة والأداء والأمان والتسامح مع الأعطال وحدود الخدمة والتميز التشغيلي. تملك Basic Support جميع فحوصات حدود الخدمة ومجموعة مختارة من فحوصات الأمان والتسامح مع الأعطال، مع متطلبات تحديث يدوي لبعض الفحوصات. وتوفر Business Support+ وEnterprise Support وUnified Operations جميع فحوصات Trusted Advisor والوصول إلى API. Trusted Advisor خدمة توصيات؛ فلا تنفذ كل معالجة تلقائياً وليست تغذية أحداث لانقطاع AWS.
 
-### AWS Trusted Advisor
+يستطيع فريق الحادثة استخدام تسلسل أدلة بسيط. سجّل الحساب المتأثر وRegion ومعرفات الموارد ووقت الملاحظة الأولى ورسالة الخطأ ونافذة التغيير الأخيرة. افحص AWS Health بحثاً عن أحداث مطابقة تخص الحساب. وافحص لوحات حالة الخدمات بحثاً عن أحداث عامة مستقلة. ثم راجع القياس التشغيلي الموثوق ونتيجة Trusted Advisor إذا كان السبب محتملاً في التهيئة. وإذا سمى إشعار AWS Health إجراء صيانة على مورد، فسجّل التاريخ الموصى به والمالك. وإذا أوصت نتيجة Trusted Advisor بتغيير شبكة أو أمان، فتحقق من التوصية في الخدمة وعملية التغيير المعنية قبل تطبيقها. لا تعامل أي نتيجة كتعليمات لإجراء تغيير إنتاجي غير مراجع.
 
-يفحص **AWS Trusted Advisor** بيئة AWS الخاصة بك ويقدم توصيات عندما تكون هناك فرص لتوفير المال، أو تحسين توافر النظام وأدائه، أو المساعدة في سد الثغرات الأمنية. وتشمل الفئات تحسين التكلفة، والأداء، والأمان، والتسامح مع الأعطال، وحدود الخدمة (الحصص)، والتميز التشغيلي. تتضمن خطة Basic مجموعة أساسية من الفحوصات؛ وتحصل خطة Business Support+ وما فوق على جميع الفحوصات ويمكنها استخدامها عبر AWS Support API.
+## العثور على المساعدة المناسبة للعمل
 
-### AWS Health
+يوفر AWS Prescriptive Guidance أنماط الترحيل والتحديث والعمليات. ويحتوي AWS Knowledge Center على إجابات للأخطاء الشائعة وأسئلة الخدمات. وAWS re:Post هو موقع الأسئلة والأجوبة المجتمعي من AWS حيث يمكن لموظفي AWS وأعضاء المجتمع المساهمة. والوثائق وأوراق أفضل الممارسات متاحة حتى عندما لا يملك الفريق خطة دعم تقني مدفوعة. الترتيب عملي: ابحث في وثائق الخدمة المحددة ونص الخطأ؛ راجع مقالاً ذا صلة في Knowledge Center؛ استشر Prescriptive Guidance عندما يكون الاحتياج نمطاً أوسع؛ ثم استخدم re:Post للنقاش المجتمعي. أما مشكلة الإنتاج التي تحتاج إلى مهندس AWS فتتطلب خطة تسمح بحالات الدعم التقني.
 
-يمنح **AWS Health** رؤية مستمرة لحالة مواردك وخدمات AWS التي تستخدمها. وتعرض **AWS Health Dashboard** الأحداث التي تؤثر على حسابك، مثل انقطاع في AZ واحدة أو صيانة مجدولة أو إجراء مطلوب، إضافة إلى الحالة العامة للخدمة. وتتيح لك **AWS Health API** أتمتة الاستجابات، مثل إرسال الأحداث إلى Amazon EventBridge ومن ثم إلى قناة محادثة.
+للمساعدة الخارجية، تضم AWS Partner Network شركاء استشاريين أو شركاء خدمات مُدارة وبائعي برمجيات. يستطيع Systems Integrator المساعدة في الاستكشاف أو الترحيل أو العمليات المُدارة؛ ويزود Independent Software Vendor بمنتج قد يعمل على AWS أو يتكامل معها. وAWS Marketplace كتالوج يستطيع العملاء فيه اكتشاف برامج وبيانات وخدمات طرف ثالث وشراءها ونشرها. قد يظهر منتج Marketplace على فاتورة AWS، لكن شروط دعم البائع نفسه قد تظل سارية. وAWS Professional Services التزامات استشارية متخصصة من AWS نفسها وليست إدراجاً في Marketplace طرف ثالث.
 
-### العثور على إجابات قبل فتح تذكرة دعم
+أبلغ عن إساءة الاستخدام المشتبه بها الصادرة من موارد AWS إلى فريق AWS Trust and Safety عبر قناة الإبلاغ عن الإساءة. تتضمن الأمثلة البريد غير المرغوب فيه وفحص المنافذ والمحتوى الضار أو نشاط حجب الخدمة. سؤال الفوترة أو انقطاع خدمة عادي ينتمي إلى قناة مختلفة. احفظ عنوان المصدر الملاحظ والنطاق الزمني والوجهة والسجلات ذات الصلة عند الإبلاغ عن إساءة، وتجنب التفاعل مع الفاعل المشتبه به. لا ينبغي استخدام حالة دعم عادية بديلاً عن تقرير Trust and Safety.
 
-| المورد | ما يقدمه |
-|---|---|
-| **AWS documentation** و**whitepapers** | المرجع الرسمي لكل خدمة، وإرشادات البنية المعمارية |
-| **AWS Prescriptive Guidance** | استراتيجيات وأدلة وأنماط مجربة للترحيل والبنى المعمارية |
-| **AWS Knowledge Center** | إجابات عن أسئلة الدعم الأكثر شيوعًا |
-| **AWS re:Post** | أسئلة وإجابات المجتمع، بمشاركة خبراء AWS |
-| **AWS blogs** و**AWS Skill Builder** | الأخبار والأمثلة والتدريب |
+لعملية تصعيد قائمة على CLI، استرجع أكواد الخدمة والفئات الحالية أولاً. يتطلب الاستدعاء التالي للقراءة استحقاق Support API. تحقق من الخدمة المتأثرة واختر أكواد الفئة والخطورة المنطبقة قبل فتح حالة.
 
-### الشركاء وMarketplace
-
-- تشمل **AWS Partner Network (APN)** **system integrators**، وهم شركاء استشاريون يصممون أحمال العمل ويرحلونها ويشغلونها، و**independent software vendors (ISVs)**، الذين يبيعون برامج تعمل على AWS أو تتكامل معها. ويحصل الشركاء على التدريب والشهادات ومزايا أخرى.
-- **AWS Marketplace** هو كتالوج رقمي منسق لبرامج وبيانات وخدمات الطرف الثالث يمكنك العثور عليها وشراؤها ونشرها وإدارتها على AWS. تظهر الرسوم على فاتورة AWS الخاصة بك، ويوفر أدوات لإدارة التكاليف والحوكمة والاستحقاقات.
-- **AWS Professional Services** و**AWS solutions architects** هم خبراء AWS أنفسهم للمشاريع الأكبر وإرشادات التصميم.
-
-### الإبلاغ عن إساءة الاستخدام
-
-إذا استُخدمت موارد AWS لإساءة الاستخدام، مثل الرسائل المزعجة (spam) أو فحص المنافذ (port scanning) أو هجمات حجب الخدمة (denial of service) أو المحتوى غير القانوني، فإنك تبلغ عنها إلى **AWS Trust and Safety team**، سواء كانت الموارد لك أم لعميل آخر.
-
-## كيف يعمل ذلك عمليا
-
-يكتب مدير السحابة قرار الدعم.
-
-```text
-Requirement                              Answer
-24x7 technical help for checkout         AWS Business Support+ (minimum)
-Named contact for architecture reviews   AWS Enterprise Support (TAM)
-AWS-side incidents for our resources     AWS Health Dashboard, events to EventBridge
-Health checks on cost, security, limits  Trusted Advisor, full checks with paid plan
-Decision: Enterprise Support on the production account
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
 ```
 
-### فتح تذكرة عند الساعة 3 صباحًا
+## تطبيق مسار التصعيد على حالة الدفع
 
-مع الخطة الجديدة، يفتح المهندس المناوب **Support Center**، ويختار الدعم التقني، والخدمة (Amazon RDS)، ومستوى الخطورة الذي يطابق تأثير الإنتاج. كما يمكن فتح التذكرة من CLI:
+لنفترض أن المتجر يؤكد أن نقطة نهاية RDS الخاصة به غير قابلة للوصول بينما تفشل فحوصات سلامة مهام التطبيق. يسجل المهندس المناوب معرف قاعدة البيانات وRegion ووقت البدء وخطأ التطبيق وآخر طلب ناجح معروف والنشر الأخير. وإذا عرض AWS Health Dashboard مورد RDS متأثراً أو تغييراً مجدولاً، يربط المهندس ذلك الحدث بسجل الحادثة. وإذا لم يظهر حدث مطابق، فغيابه لا يثبت أن تهيئة التطبيق صحيحة؛ تابع فحوصات السلامة والشبكة العادية. ويستطيع الفريق فتح حالة تقنية فقط عندما تتضمن الخطة المشترك فيها حالات تقنية. يجب أن يذكر ملخص الحالة أثر العمل والأدلة الملاحظة لا مجرد "قاعدة البيانات متعطلة".
 
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
-```
+إذا طلب الفريق وصولاً هندسياً على مدار 24x7، فإن Business Support+ هي قدرة الخطة الحالية ذات الصلة. وإذا تضمن المتطلب جهة اتصال حساب تقنية معينة لمراجعات البنية السنوية، فإن Enterprise Support هي المستوى الأدنى الذي يطابق الحاجة المذكورة بوضوح. ويمكن النظر في Unified Operations عندما يحتاج عبء عمل حرج إلى علاقة تشغيلية مستمرة أعمق ومهندسين متخصصين وإدارة أحداث وأدلة تشغيل جاهزة. وعلى المشتري مقارنة التكلفة والنطاق المنشورين مع المشاركة المطلوبة بدلاً من اختيار مستوى من اسمه فقط. ولا تلغي أي خطة دعم الحاجة إلى الاحتفاظ بملكية الحادثة واختبار الاستعادة واتباع ضوابط التغيير في المؤسسة.
 
-تتطلب AWS Support API المستخدمة في هذا الأمر خطة دعم مدفوعة.
+:::predict يطلب مدير ضابطين: تنبيهاً عندما تجدول AWS تغييراً يؤثر في مورد RDS، وفحصاً دورياً للتخزين غير المشفر أو توصيات تهيئة أخرى. أي الخدمتين تناسبان ذلك، وأي حقيقة عن الخطة تهم إذا أراد الفريق فتح حالة تقنية؟
+استخدم AWS Health، مع تكامل اختياري مع Amazon EventBridge، لأحداث جانب AWS التي تؤثر في الحساب أو الموارد. واستخدم AWS Trusted Advisor لتوصيات التهيئة. لا توفر Basic Support حالات تقنية مع مهندسي Cloud Support؛ أما خطة الدعم التقني المدفوعة الحالية مثل AWS Business Support+ فتوفرها. وTAM المسمى قدرة تخص Enterprise Support.
+:::
 
-### توجيه أحداث AWS Health
+:::warning لا تخلط بين حدث ونتيجة واستجابة مهندس
+يبلغ AWS Health عن أحداث AWS ومعلومات الموارد المتأثرة. ويحلل Trusted Advisor التهيئة مقابل الفحوصات والتوصيات. وتمنح حالة الدعم العميل المسموح له قناة إلى موظفي AWS التقنيين. هذه الأدوار مختلفة. تأكد من أن الحدث يسمي الحساب أو المورد فعلاً، وتحقق من النتيجة بأدلة التهيئة الحالية، وحدد خطورة الحالة من الأثر الموثق بدلاً من اختيار تسمية "عاجل" لتجاوز العملية.
+:::
 
-ينشئ الفريق قاعدة EventBridge تطابق أحداث AWS Health لـ RDS وEC2 وترسلها إلى موضوع SNS لقناة المناوبة. وعندما تجدول AWS صيانة على مضيف قاعدة بيانات، يراها الفريق قبل أيام بدلًا من رؤيتها أثناء الحادثة.
-
-### قائمة المحطة الأولى للمهندسين
-
-قبل فتح تذكرة، يتحقق المهندسون من AWS Health Dashboard بحثًا عن حدث من جانب AWS، ثم من Knowledge Center ووثائق AWS لرسالة الخطأ، ثم من re:Post. ويتم حجز مراجعة البنية لموسم الأعياد مع TAM، الذي يرتب أيضًا مراجعة لنتائج Trusted Advisor.
-
-## الأخطاء الشائعة
-
-- **توقع فتح حالات تقنية على خطة Basic.** تغطي Basic مساعدة الحساب والفوترة؛ ويتطلب الدعم التقني خطة مدفوعة.
-- **توقع وجود TAM في Business Support+.** يأتي TAM المخصص مع Enterprise Support وما فوق.
-- **استخدام أسماء الخطط القديمة.** خطط Developer وBusiness وEnterprise On-Ramp في طريقها للانتهاء؛ تعلّم التشكيلة الحالية.
-- **الخلط بين Trusted Advisor وAWS Health.** يفحص Trusted Advisor تكوينك؛ بينما يبلغ AWS Health عن أحداث AWS التي تؤثر عليك.
-- **الإبلاغ عن إساءة الاستخدام عبر تذكرة دعم فقط.** تذهب بلاغات إساءة الاستخدام إلى AWS Trust and Safety team.
-
-## تركيز الاختبار
-
-- مقارنة خطط AWS Support الحالية واختيار أقل خطة تلبي الحاجة.
-- معرفة ما يفحصه Trusted Advisor وأي الخطط تحصل على المجموعة الكاملة.
-- التعرف على AWS Health Dashboard وAWS Health API للأحداث التي تؤثر على مواردك.
-- تحديد الوثائق وPrescriptive Guidance وKnowledge Center وre:Post كموارد للمساعدة الذاتية.
-- شرح أدوار APN وsystem integrators وISVs وAWS Marketplace وTrust and Safety team.
-
-## الملخص
-
-- الخطط الحالية: Basic وBusiness Support+ وEnterprise Support وUnified Operations.
-- تضيف Business Support+ مساعدة تقنية على مدار 24x7؛ وتضيف Enterprise Support مدير حساب تقنيًا مخصصًا (TAM).
-- يوصي Trusted Advisor بتغييرات للتكلفة والأداء والأمان والتسامح مع الأعطال والحدود.
-- يعرض AWS Health أحداث AWS التي تؤثر على حسابك ويمكنه تغذية الأتمتة.
-- يكمل الشركاء وMarketplace والوثائق وre:Post وTrust and Safety team مجموعة الموارد.
+:::exam-lens هدف CLF-C02 clf-4.3: تحديد الموارد التقنية وخيارات الدعم
+تتعامل Basic مع مساعدة الحساب والفوترة وزيادات الحصص. وتقدم Business Support+ حالات تقنية على مدار 24x7 وجميع فحوصات Trusted Advisor. وتضيف Enterprise Support TAM معيناً واستجابة أسرع للحالات الحرجة للإنتاج. وتضيف Unified Operations إرشاداً تشغيلياً أعمق. يراجع Trusted Advisor التهيئة، بينما يبلغ AWS Health عن أحداث الخدمة والحساب. ويخدم AWS Prescriptive Guidance وKnowledge Center وre:Post أغراض المساعدة الذاتية المختلفة. وAWS Marketplace لمنتجات الطرف الثالث، ويستقبل AWS Trust and Safety تقارير الإساءة.
+:::
