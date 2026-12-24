@@ -48,12 +48,23 @@ sources:
     title: "Rotate AWS Secrets Manager secrets"
     checked: 2026-12-23
     expect: ["automatic rotation", "rotation by lambda function"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html
+    title: "Identity-based policies and resource-based policies"
+    checked: 2026-12-24
+    expect: ["Identity-based policies are attached", "Resource-based policies are attached", "both accounts"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html
+    title: "Policy evaluation for requests within a single account"
+    checked: 2026-12-24
+    expect: ["explicit deny in any", "same account"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-
 :::brief Pre-Audit Access Remediation
 A marketing agency created its AWS account two years ago using the founder's email, and everyone still shares that **root user** password. A nightly reporting script uses a static access key pasted in a shared doc, and a former contractor still knows the login. Locking down AWS access before next month's client review requires securing the root user, switching staff to **AWS IAM Identity Center**, replacing static keys with **IAM Roles (temporary credentials)**, and storing remaining credentials in **AWS Secrets Manager**.
 :::
@@ -181,10 +192,9 @@ A developer cannot become the account root user through an identity policy that 
 
 ## Auditing account credentials with the IAM Credential Report
 
-After migrating the reporting script, adapt the AWS [credential-report procedure](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html) to check the status of the old IAM users and keys in the authorized account. Generate the report, confirm that it is ready, then download the CSV. This Bash example assumes access to the report APIs.
+After migrating the reporting script, follow the AWS [credential-report procedure](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html) to check the status of the old IAM users and keys. Ask an authorized operator to generate the report if no recent one exists. The following example retrieves an existing report using `GetCredentialReport`. Run it from an approved audit directory.
 
 ```bash
-aws iam generate-credential-report
 aws iam get-credential-report --query Content --output text | base64 --decode > credential-report.csv
 ```
 
@@ -208,3 +218,62 @@ If a password must still exist, identify the service that consumes it and who ca
 - Know policy evaluation order: **Implicit Deny by default -> Explicit Allow -> Explicit Deny ALWAYS wins**.
 - Pick **AWS Secrets Manager** when a question mentions storing and **automatically rotating** database credentials or API secrets.
 :::
+
+
+## Compare identity policies, resource policies, and role trust
+
+An identity-based policy is attached to an IAM user, group, or role and describes what that identity may request. A resource-based policy is attached to a resource, such as an S3 bucket, and describes which principal can use that resource and for which actions. An IAM role also has a trust policy: that resource policy says which principal may call `sts:AssumeRole`. The trust policy is not the role's permissions policy. A role needs an allowed trust path to obtain temporary credentials and then permissions for the service action it must perform.
+
+
+A bucket policy is a resource-based policy attached to the bucket. This fictional same-account policy grants the role permission to read the named input object and denies non-TLS S3 requests to the bucket and its objects. The read grant does not remove access granted by another applicable policy. A matching explicit deny overrides an allow.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyRequestsWithoutTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::agency-campaign-data",
+        "arn:aws:s3:::agency-campaign-data/*"
+      ],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    },
+    {
+      "Sid": "AllowReportRoleReadInput",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/reporting_lambda_role" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv"
+    }
+  ]
+}
+```
+
+The reporting function uses the same account as the two example buckets. Its role's identity policy allows `s3:GetObject` on the one input key and `s3:PutObject` on the one report key. It has no `s3:ListBucket`, delete, or wildcard access. A bucket policy can add a resource-side restriction or an explicit deny, but adding an allow does not make the overall design least-privilege if another applicable policy grants broader access. In a cross-account design, the identity account must authorize its principal and the resource account must authorize that principal in the resource policy. Both sides must be considered. In all cases, a matching explicit deny overrides an allow.
+
+A representative trust policy for this function names only the Lambda service principal. It contains no access key or password:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+The role's permissions policy remains the separate two-object identity policy shown earlier. The trust statement answers “who may obtain this role?”; the `s3:GetObject` and `s3:PutObject` statements answer “what may the role do after it is assumed?” The deployment owner should verify the function's configured execution role and the trust principal before reviewing S3 access. A role that cannot be assumed fails before its S3 permissions matter.
+
+For read-only inspection, review the role, its attached managed policies, and the resource policy independently. A returned role document shows its trust relationship; attached and inline policy inspection shows permissions associated with the role. The S3 bucket policy is a resource-side view. Compare exact actions and ARNs. `s3:ListBucket` applies to the bucket ARN, while `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` apply to object ARNs. A policy can parse as valid JSON and still be too broad or point to the wrong ARN.
+
+For human staff, IAM Identity Center permission sets assign access to AWS accounts through roles and support centralized federation. A permission set is not the same thing as a workload execution role. Use a person's job task to select a permission set, and use a workload role for EC2, Lambda, or another AWS service that needs temporary credentials. On contractor offboarding, remove assignments and address already active sessions through the documented revocation procedure. Do not rely on disabling the upstream user alone as proof that an issued session has ended.
+
+The credential report is useful for inventorying IAM user passwords and access keys, but it does not replace an IAM Identity Center assignment review, role trust review, or S3 bucket-policy review. It can be generated and downloaded with read-oriented IAM report APIs after authorization; the report may be reused if generated recently, so check its timestamp before treating it as evidence of a recent change. Store the report only in an approved audit location because it contains account credential-status information. Never put secret values or live keys in a lesson, terminal fixture, or ticket.

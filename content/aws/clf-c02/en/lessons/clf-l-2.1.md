@@ -16,12 +16,19 @@ sources:
     title: "Shared Responsibility Model (AWS compliance page)"
     checked: 2026-11-24
     expect: ["Security in the Cloud"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html
+    title: "The shared responsibility model for security (AWS Well-Architected)"
+    checked: 2026-12-24
+    expect: ["guest operating system", "database engine", "Customers are responsible for managing their data"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-
 :::brief Fintech Security Audit Kickoff
 An external auditor asks a fintech startup three sharp questions: *Who patches the Linux OS on your Amazon EC2 web servers? Who patches the PostgreSQL engine on Amazon RDS? Who controls whether your customer-statements Amazon S3 bucket is public?* Answering "AWS handles security" fails immediately; every answer flows directly from the **AWS Shared Responsibility Model**.
 :::
@@ -116,3 +123,33 @@ aws s3control get-public-access-block --account-id 111122223333
 - Know the **three shared controls**: **Patch management**, **Configuration management**, and **Awareness and training**.
 - Remember **Customer Data**, **IAM Access**, and **Encryption choices** remain customer responsibilities across every AWS service.
 :::
+
+
+## Apply the responsibility boundary to four services
+
+Use the workload and the service type to locate the boundary. The service name alone does not remove customer tasks.
+
+| Audit item | AWS responsibility | Customer responsibility | Useful acceptance evidence |
+|---|---|---|---|
+| Amazon EC2 | Physical facilities, host hardware, network, and virtualization | Guest Linux or Windows patching, application packages, Security Group configuration, IAM access, and data | Current patch inventory, approved ingress, assigned workload role, and data encryption setting |
+| Amazon RDS | Underlying infrastructure, host operating system, and managed database engine maintenance | Database users and grants, data, network rules, encryption choices, and selecting a maintenance window | Engine version and maintenance window, database principal review, security group scope, and encryption status |
+| AWS Lambda | Underlying servers, operating system, and managed execution platform | Function code, trigger configuration, execution-role permissions, application data, and supported function settings | Trigger scope, role policy, code release record, and tested input/output |
+| Amazon S3 | Storage service infrastructure and durability mechanisms | Data classification, object access, bucket policy, Block Public Access, and encryption configuration | Bucket policy and public-access review, encryption configuration, and owner-approved object access |
+
+This table is a decision aid, not a transfer of liability. For RDS, AWS can manage the engine platform and maintenance process, but the customer still manages database-level users and the content of the database. A maintenance window is a customer scheduling choice; it is not permission to ignore an available update. With EC2, the customer manages the guest operating system even though AWS operates the hypervisor. Installing a monitoring agent or a package does not transfer guest maintenance to AWS.
+
+For Lambda, “serverless” describes the infrastructure operations AWS performs. It does not mean that customer code, the execution role, event source permissions, application dependencies, or output data become AWS responsibilities. An overly broad execution role can expose the same data even when the code runs on fully managed infrastructure. For S3, infrastructure durability does not decide whether a particular customer object should be public or who may read it. Access and data classification stay customer decisions.
+
+Before the fintech audit, list each control by resource and owner. For an EC2 service, name the team that applies guest patches and the approver for inbound Security Group rules. For RDS, identify the engine maintenance window and the database administrator who reviews grants. For Lambda, record the code owner and execution-role owner. For S3, record the data owner and who reviews public access. A control marked “AWS” without a service-specific evidence path is not a sufficient audit answer.
+
+Read-only inspection can support this review, but each result has a limited scope. The account-level S3 Block Public Access query already shown reports the account configuration, not every bucket policy, object access point, or workload identity. A successful response proves the caller could read that setting at that moment. It does not establish that every data path is private or that a user cannot access an object through another authorized path. Record the account and Region, compare resource-level settings, and keep the result with the correct control owner.
+
+The shared model also includes shared controls. AWS patches and maintains its infrastructure; the customer applies guest updates to EC2. AWS configures its infrastructure; the customer configures its database and application. AWS trains its workforce; the customer trains its employees. These examples show a shared category with distinct implementation layers, not a single action performed jointly. When a question asks who does a specific task, identify the layer and service before choosing an owner.
+
+### Review changes without claiming more than the evidence shows
+
+For the next quarterly control review, the service owner exports the approved resource inventory and selects one example of each service. The infrastructure team signs the EC2 guest patch record and confirms that the Security Group has only the required application ingress. The database owner records the RDS engine version, approved maintenance window, database user review, and encryption choice. The application owner records which Lambda version is deployed, which events can invoke it, and which actions its execution role can perform. The data owner reviews the S3 bucket policy, Block Public Access posture, and a sample of approved data paths. Each piece of evidence names the account, Region, resource identifier, observation time, and reviewer.
+
+If an EC2 patch is missing, the first follow-up is to the customer team that manages the guest operating system. If an RDS engine maintenance is pending, the service owner checks the maintenance schedule and any required restart with the database owner. If a Lambda role has an unexpected action, the function owner reviews the trust relationship and permission policy separately. If an S3 object is reachable unexpectedly, review the applicable IAM policy, bucket policy, access point, and public-access block settings rather than assuming AWS storage infrastructure can decide the customer's intended audience.
+
+This evidence also helps the auditor distinguish an operational failure from a control ownership failure. AWS's facility and virtualization safeguards can be documented through AWS Artifact and service assurance materials. The customer's patch inventory, IAM review, encryption configuration, and data classification come from the customer's own accounts and procedures. A report that proves one side of the model does not close an open control on the other side. The accountable owner should accept each record only after its time period and resource scope match the stated audit question.

@@ -23,7 +23,7 @@ sources:
   - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
     title: "What is Amazon Inspector? (AWS documentation)"
     checked: 2026-11-24
-    expect: ["vulnerability"]
+    expect: ["vulnerability", "Amazon EC2 instances", "container images in Amazon ECR", "Lambda functions"]
   - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
     title: "What is AWS Security Hub? (AWS documentation)"
     checked: 2026-11-24
@@ -32,12 +32,23 @@ sources:
     title: "AWS Trusted Advisor (AWS Support User Guide)"
     checked: 2026-11-24
     expect: ["close security gaps"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html
+    title: "What are Security Hub and Security Hub CSPM?"
+    checked: 2026-12-24
+    expect: ["Security Hub CSPM", "Security Hub", "GuardDuty", "Inspector"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-24
+    expect: ["sensitive data", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-
 :::brief Bad-Week Incident Response Plan
 An online ticket seller gets hammered across three consecutive days: Tuesday brings a volumetric DDoS flood during a concert sale, Wednesday logs reveal leaked credentials called from a malicious IP address, and Thursday surfaces an unpatched library CVE on two EC2 web servers. Mapping each threat to the exact **AWS protection, detection, scanning, and aggregation service** gives the ops team one unified defense.
 :::
@@ -142,3 +153,20 @@ aws guardduty create-detector --enable --region eu-west-1
 - Match threats fast: DDoS -> **Shield** (Standard free vs Advanced paid/SRT); SQLi/XSS/rate limit -> **WAF**; active log threat detection -> **GuardDuty**; EC2/ECR/Lambda CVEs -> **Inspector**; S3 sensitive data -> **Macie**; root-cause graph -> **Detective**; central dashboard -> **Security Hub**.
 - Remember **Trusted Advisor** recommends closing security gaps (open ports, missing root MFA), while **AWS Marketplace** supplies third-party security appliances.
 :::
+
+
+## Triage the incident by the question the evidence must answer
+
+For Tuesday's high traffic, first separate availability protection from web request rules. AWS Shield Standard is automatic DDoS protection; AWS WAF is a configurable web ACL that can match HTTP and HTTPS request characteristics and apply allow, block, count, or rate-based rules. A WAF rule is not a replacement for network and transport DDoS mitigation. If the requirement asks about a paid Shield Advanced feature or a response team, verify the current contract and resource eligibility rather than assuming it is included in Standard. The operator's evidence is the protected resource, current service coverage, and the relevant dashboard or event record, not a test that intentionally floods production.
+
+Wednesday's leaked credential alert is a detection and response ticket. Amazon GuardDuty analyzes security signals and produces findings about suspicious activity; it does not patch the credential-using application or automatically prove which employee owned the key. Preserve the finding ID, account, Region, affected principal or resource, first-seen time, and severity, then use an approved response process to identify the principal and contain access. Do not paste credentials into the ticket or reproduce the suspicious activity. If the question is instead whether a package has a known software vulnerability, Amazon Inspector is the more relevant scanner.
+
+Thursday's outdated-library report also maps to Inspector. Inspector continuously discovers supported EC2 instances, ECR container images, and Lambda functions and reports vulnerability or unintended network exposure findings. The team must verify whether the affected asset is in scope, identify the installed package and remediation owner, and confirm the finding after an approved patch. Inspector is not a log-based threat detector, and a “no finding” response is not evidence that every package, unsupported asset, or application dependency has been assessed.
+
+The privacy question about customer identifiers in S3 maps to Amazon Macie. Macie helps discover sensitive data in S3 and evaluates bucket security and access posture. A finding requires an authorized data owner to assess the object, expected use, and access path. A sensitive-data classification is not the same as a vulnerability scan or a block rule. Avoid copying real customer data into a training exercise; use a fictitious finding record with a bucket name, Region, discovery time, and owner.
+
+AWS Security Hub and AWS Security Hub CSPM have related but distinct roles in current AWS documentation. Security Hub gives teams a unified experience for prioritizing and responding to findings, while Security Hub CSPM evaluates security posture against standards and best practices. GuardDuty and Inspector findings can flow into the broader Security Hub experience. The foundational exam may use the familiar term AWS Security Hub for central findings, but an operational ticket should name the exact console service or feature that produced the finding. Do not confuse a central findings view with the tool that detected the threat, scanned the software, or checked a configuration.
+
+A short triage record should state: what happened, which service provides the first evidence, what it can establish, and what it cannot establish. For a DDoS symptom, note resource and availability before choosing Shield/WAF evidence. For an IAM anomaly, preserve GuardDuty finding context and CloudTrail activity. For a CVE, inspect the Inspector asset and package evidence. For sensitive S3 data, route the Macie finding to the data owner. Security Hub can help prioritize across those records; Trusted Advisor offers account recommendations and AWS Marketplace lists partner products. Neither substitutes for investigating the primary finding.
+
+Keep this lesson defensive and service-selection focused. The correct response to an alert is to preserve authorized evidence, follow the incident plan, and ask the service owner to approve containment. A classroom example should not provide attack traffic, exploit code, credential harvesting steps, or instructions to probe a real endpoint. A named finding, a harmless log excerpt, and a before/after status are enough to teach how to select a service and evaluate ownership.
