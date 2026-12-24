@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 The flood resilience programme enters detailed design. The water utility asset manager now attends workshops, farmers welcome the evening sessions, and the regulator accepts evidence packs on time. Yet the funding body signals that the preferred embankment alignment threatens a protected habitat, and two council leaders begin campaigning for a cheaper alignment that farmers oppose. The programme manager must keep trust with each group while moving them toward one aligned design, using influence earned through kept promises rather than pressure, and must show the funding body a revised alignment story that still meets flood objectives.
+:::
 
-## What you need to know
+## Building trust, influence and alignment
 
 ### Trust is built on kept small promises
 
@@ -52,9 +52,8 @@ Judge alignment by whether one shared trade off table carries every group criter
 
 Judge adaptability by whether the engagement plan changes at gates in response to shifting power and need.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the alignment table and gate decision record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Sustaining stakeholder engagement across phases
 
 Move the flood programme from contested options to one aligned design decision before the funding gate.
 
@@ -82,7 +81,7 @@ The table forces one shared evidence base into three rooms, so each group negoti
 | Councils | Total cost | Option cost comparison |
 | Farmers union | Land and compensation | Field maps, answers |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Spending trust on volume.** Louder presentations to stakeholders who already heard you erode rather than build influence.
 - **Negotiating in private spreadsheets.** Each group defending its own numbers prevents a real trade off discussion.
@@ -90,18 +89,23 @@ The table forces one shared evidence base into three rooms, so each group negoti
 - **Keeping last gate engagement plan.** Power shifts between gates, and stale channels miss new decision makers.
 - **Breaking small promises.** One missed compensation date outweighs a season of well formatted newsletters.
 
-## Exam focus
+:::predict A functional manager remains resistant to releasing QA capacity despite three status emails explaining the milestone risk. What engagement adjustment is most effective?
+Move from one-way status emails to a direct, interactive conversation. Listen to the manager's competing operational pressures, share verified schedule impact options, and co-create a staffing trade-off both sides can defend to leadership.
+:::
 
+:::warning Trust erodes fastest when bad news arrives late
+Transparent, early updates paired with concrete mitigation options build credibility even when timelines slip. Hiding amber indicators until a deadline passes destroys influence faster than reporting an honest variance weeks in advance.
+:::
+
+### Tailoring trust-building actions
+
+Different stakeholders define credibility differently: finance trusts reconciled forecasts, operations trusts tested runbooks, and sponsors trust concise risk honesty. Match your preparation and transparency rhythm to what each decision-maker values most.
+
+The sponsor’s day-ten decision on option C is the acceptance point for this alignment. Before that date, the funding body receives the habitat mitigation plan, the councils receive the same option-cost comparison, and the farmers union receives field maps with compensation answers. The programme manager owns the shared evidence pack; the relevant group lead confirms that its criterion is answered. Option A remains unacceptable while the habitat rule is failed, and option B remains unacceptable while two farm clusters lose the flood objective. Record option C as aligned only when the habitat mitigation is evidenced and the flood objective still holds. If a criterion is not met, escalate that explicit trade-off to the sponsor instead of presenting stakeholder attendance as consensus.
+
+:::exam-lens What the July 2026 ECO tests
 - Build trust through dated promises kept, especially on items stakeholders value most.
 - Influence each group through its own legitimate criteria, with shared evidence.
 - Negotiate trade offs on one shared table against stakeholder needs and project objectives.
 - Reanalyse and adapt engagement at every gate as power and need shift.
-
-## Summary
-
-- Trust is built on kept small promises: keep the named owner, the current evidence, and the next review point together in one record.
-- Influence works through legitimacy, not volume: keep the named owner, the current evidence, and the next review point together in one record.
-- Alignment is negotiated against objectives, not against volume: keep the named owner, the current evidence, and the next review point together in one record.
-- Engagement adapts as the project moves through gates: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the alignment table and gate decision record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A flood resilience programme affects farmers, a water utility, two councils, an environmental regulator, and a national funding body. Early consultation events draw mostly farmers, while the utility, whose assets sit at the centre of the design, sends junior staff with no mandate. The programme manager discovers that the stakeholder list names organisations but not the actual people whose decisions matter, and that communication has been identical for every group despite wildly different needs. Before the next design gate she must identify the real stakeholders, analyse power, interest, and need for each, and tailor an engagement approach per group.
+:::
 
-## What you need to know
+## Identifying and analyzing stakeholders
 
 ### Identification means people and roles, not just organisations
 
@@ -52,9 +52,8 @@ Judge tailoring by whether each group receives the content, channel, and timing 
 
 Judge execution by scheduled interactions per group with owners, and evidence that feedback changed a design or plan item.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the stakeholder analysis with tailored engagement per group and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Mapping power, interest and impact
 
 Rebuild stakeholder identification, analysis, and tailored engagement for the flood resilience programme.
 
@@ -83,7 +82,7 @@ The analysis separates organisational names into accountable people with distinc
 | Farmers union | Maps and compensation answers | Evening sessions |
 | Regulator officer | Evidence pack | Statutory timetable |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Listing organisations instead of people.** Nobody owns the relationship, and attendance stays junior and mandate free.
 - **Engaging only the powerful.** High need groups ignored early return later as organised opposition.
@@ -91,18 +90,84 @@ The analysis separates organisational names into accountable people with distinc
 - **Announcing the plan and filing it.** Engagement that is not scheduled and owned does not happen.
 - **Scoring only influence.** Power without interest and need misorders the entire engagement effort.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Stakeholder identification to ongoing monitoring cycle",
+  "caption": "Continuous process for mapping stakeholders, planning engagement, and closing expectation gaps.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identify",
+      "sub": "Register & roles"
+    },
+    {
+      "id": "ana",
+      "label": "Analyze",
+      "sub": "Power / Interest grid"
+    },
+    {
+      "id": "plan",
+      "label": "Engage",
+      "sub": "Tailored strategy"
+    },
+    {
+      "id": "mon",
+      "label": "Monitor",
+      "sub": "Adjust as project shifts"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identify Early",
+      "note": "Capture every affected group, sponsor, end user, and regulator in the stakeholder register.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analyze Influence",
+      "note": "Assess power, interest, impact, and current vs desired engagement levels.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Tailor Engagement",
+      "note": "Focus active collaboration on high-power stakeholders while keeping low-impact groups appropriately informed.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Monitor & Adapt",
+      "note": "Re-evaluate stakeholders at phase gates or major changes so newly affected voices are never missed.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
+:::predict Midway through a CRM deployment, a newly appointed legal counsel raises data-residency objections nobody tracked earlier. What process step prevents surprises like this?
+Maintain the stakeholder register as a living artifact. Re-run stakeholder identification and analysis at every phase gate, leadership change, vendor addition, or AI feature expansion so newly affected authorities enter your engagement plan before they block delivery.
+:::
+
+:::warning Do not confuse loud voices with high impact
+A stakeholder who sends frequent emails may hold low decision authority, while a quiet regulator or operations lead can halt go-live entirely. Plot both power and interest objectively, and review current versus desired engagement levels in every milestone check.
+:::
+
+### Keeping stakeholder analysis current
+
+Before the next design gate, verify that the utility’s asset manager has the mandate to approve access to the design data; the junior delegate who attended earlier workshops cannot stand in for that decision right. Keep the farmers union water spokesperson on the evening-session route and give the regulator case officer the evidence pack on the statutory timetable. The programme manager owns the refreshed register, while each engagement owner records the response and unresolved need. The gate pack should show who reviewed each option, what evidence they received, and which consent or design decision remains open. If a new counsel, landholder group, or operational role appears, add it before the gate decision rather than after a challenge.
+
+:::exam-lens What the July 2026 ECO tests
 - Identify named roles with a reason tied to a decision, resource, or impact.
 - Analyse power, interest, and need separately, then set engagement priority.
 - Tailor content, channel, timing, and owner to each key stakeholder group.
 - Execute on schedule, capture feedback into decisions, and reanalyse at each gate.
-
-## Summary
-
-- Identification means people and roles, not just organisations: keep the named owner, the current evidence, and the next review point together in one record.
-- Analysis weighs power, interest, and need together: keep the named owner, the current evidence, and the next review point together in one record.
-- Tailored communication respects how each group works: keep the named owner, the current evidence, and the next review point together in one record.
-- Engagement is executed and adjusted, not announced once: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the stakeholder analysis with tailored engagement per group in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
