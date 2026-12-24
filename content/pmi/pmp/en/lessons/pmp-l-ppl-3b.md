@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Three months into the payments platform work, the steering group presses for a fixed release date nine weeks out, while the team reports that fraud screening integration could take six or ten weeks depending on a vendor test environment. The project manager carries the team concerns into the steering meeting without softening them into false certainty, and separately runs a problem solving session where a junior tester spots that the vendor delay risk shrinks if test data can be anonymised earlier. The manager must represent the team voice faithfully, draw on varied experience in the room, and solve the planning problem without either surrendering the team position or stonewalling the sponsor.
+:::
 
-## What you need to know
+## Psychological safety and collaborative problem solving
 
 ### Representing the voice means reporting without editing courage
 
@@ -52,9 +52,8 @@ Judge the session by whether criteria were agreed before options were scored.
 
 Judge support by whether accommodations follow stated norms that any member could invoke.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the steering note and problem solving session record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Turning diverse views into better decisions
 
 Prepare the steering representation and run the fraud screening problem solving session for the payments team.
 
@@ -82,7 +81,7 @@ The steering note preserves the range and the dependency, which is what makes th
 | Generate | Options without scoring | At least 3 options |
 | Decide | Score against prior criteria | Recorded owner and date |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Softening ranges into false certainty.** Governance decides on fiction and blames the team when reality invoices it.
 - **Letting seniority rank every idea.** The freshest observation often sits with the newest person in the room.
@@ -90,18 +89,23 @@ The steering note preserves the range and the dependency, which is what makes th
 - **Handling support as private favours.** Invisible exceptions read as unfairness and corrode trust.
 - **Leaving the session undecided.** An unrecorded discussion reopens by corridor within days.
 
-## Exam focus
+:::predict During a sprint review, junior team members stay silent while two senior leads debate an approach that overlooks regional sustainability requirements. What facilitation move helps?
+Use structured round-robin input or silent written brainstorming before open debate so quieter specialists surface compliance, accessibility, and sustainability risks without competing for airtime.
+:::
 
+:::warning Track decisions alongside diverse perspectives
+Inviting broad input frustrates teams if nobody closes the loop. Summarize the viewpoints heard, state the decision and its rationale clearly, record dissent objectively for future risk monitoring, and confirm the accountable owner for next steps.
+:::
+
+### Balancing speed and inclusive dialogue
+
+Structured facilitation keeps collaborative sessions brisk without drowning out minority viewpoints. Time-box exploratory rounds, capture dissenting evidence visibly, and close every session with explicit owners, dates, and a short written summary.
+
+At the next steering review, keep the six-to-ten-week estimate as a range until the vendor confirms its test-environment date. The project manager owns that follow-up and records the vendor evidence before the sponsor selects a release commitment. In parallel, the compliance lead checks the anonymised data sample on day two, as the session record requires. Acceptance is not “the environment arrived”; it is a usable vendor environment plus approved test data and a revised estimate that still states the dependency. If the check fails, keep the date risk visible and bring the options back to the sponsor rather than converting uncertainty into a fixed promise. The team should receive a short written decision summary within one hour, preserving the support norm while making the next owner and review point clear.
+
+:::exam-lens What the July 2026 ECO tests
 - Carry team estimates, ranges, and dissent upward without editing their meaning.
 - Design sessions so varied experience contributes and gets credited in the outcome.
 - Run problem solving in sequence: define, generate, evaluate against criteria, decide, record.
 - Make support for varied needs a visible norm any member can invoke.
-
-## Summary
-
-- Representing the voice means reporting without editing courage: keep the named owner, the current evidence, and the next review point together in one record.
-- Varied experience is a problem solving asset: keep the named owner, the current evidence, and the next review point together in one record.
-- Problem solving follows a visible sequence: keep the named owner, the current evidence, and the next review point together in one record.
-- Support for varied needs keeps differences productive: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the steering note and problem solving session record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A logistics company replaces its warehouse management system across five depots. Headquarters expects one standard process everywhere. Depot managers expect local variations to survive. Drivers expect fewer handheld device steps. Finance expects licence savings in year one. Each expectation is reasonable alone, and together they cannot all be met in full. The project manager replaces a suggestion box with structured categorisation, facilitated expectation workshops at two depots, and a single expectations register that pairs every expectation with an agreed response and an owner, so conflicts surface while design choices are still cheap.
+:::
 
-## What you need to know
+## Aligning diverse stakeholder expectations
 
 ### Categorisation makes expectation work manageable
 
@@ -52,9 +52,8 @@ Judge facilitation by whether conflicting expectations were negotiated face to f
 
 Judge mentoring by whether stakeholder knowledge visibly changed a design decision within the following month.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the expectations register and workshop outcomes and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Resolving competing priorities explicitly
 
 Run expectation alignment for the warehouse system replacement across all five depots.
 
@@ -82,7 +81,7 @@ The register converts four reasonable but competing hopes into dated, owned posi
 | Depots | Local layout needs | 3 sanctioned variants |
 | Drivers | Fewer device steps | 12 scan limit in design |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Collecting expectations by suggestion box.** Siloed comments never confront each other, and conflicts arrive at contract stage.
 - **Accepting vague expectation wording.** Easier and better cannot be tested, so disappointment is guaranteed and blameless.
@@ -90,18 +89,23 @@ The register converts four reasonable but competing hopes into dated, owned posi
 - **Missing quiet categories.** Support teams absent from the list inherit variations they never agreed to absorb.
 - **Letting alignment decay after workshops.** Without mentoring and register reviews, old expectations quietly reassert themselves.
 
-## Exam focus
+:::predict Marketing wants an immediate beta launch for visibility, while Security demands two extra weeks of penetration testing on customer data flows. How do you align expectations?
+Facilitate a joint trade-off review comparing business value, regulatory exposure, and launch options (for example, releasing a non-PII read-only demo on time while securing the full workflow before GA). Escalate unresolved tolerance conflicts to the sponsor with a written recommendation.
+:::
 
+:::warning Capture alignment in writing with measurable terms
+Phrases such as "fast rollout" or "high reliability" mean different things to different departments. Translate every agreed expectation into concrete acceptance criteria, service targets, and explicit exclusions recorded in the project charter, backlog, or stakeholder plan.
+:::
+
+### Navigating competing departmental priorities
+
+When two business units ask for mutually exclusive outcomes, bring both leads together around the approved project charter and measurable business value criteria. Facilitating a visible trade-off prevents private side agreements that later fracture delivery schedules, erode sponsor confidence, or force unbudgeted last-minute rework.
+
+Use the two-depot design workshops as the acceptance check before the contract locks the workflow. The process lead owns the standard core; depot managers confirm that the three listed layout variants cover their real constraints; and the driver representative checks the twelve-scan limit and no-retyping rule against a pallet task. Finance owns the month-twelve licence measure and confirms whether depot consolidation is an assumption or an approved decision. Record each result in the expectations register, including any exception and its owner. If either pilot depot needs a fourth layout variant or drivers exceed the scan limit, reopen the design with the affected categories before procurement. The mentoring pairs then test that the written agreement still fits a seasonal operating shift, not just the workshop example.
+
+:::exam-lens What the July 2026 ECO tests
 - Categorise stakeholders by rights, impact, and concern before collecting expectations.
 - Rewrite every expectation in testable behavioural language and confirm it with the group.
 - Facilitate conflicting expectations face to face on one shared artefact, and record the outcome that day.
 - Use mentoring pairs to keep agreed expectations grounded in operational reality.
-
-## Summary
-
-- Categorisation makes expectation work manageable: keep the named owner, the current evidence, and the next review point together in one record.
-- Expectations must be identified in behavioural terms: keep the named owner, the current evidence, and the next review point together in one record.
-- Facilitation aligns expectations faster than circulation: keep the named owner, the current evidence, and the next review point together in one record.
-- Mentoring and sponsorship consolidate alignment: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the expectations register and workshop outcomes in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
