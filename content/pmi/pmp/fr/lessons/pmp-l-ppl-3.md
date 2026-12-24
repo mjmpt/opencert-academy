@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: fr
-title: "Diriger l'équipe de projet : attentes et autorité"
-summary: "Fixer des attentes au niveau de l'équipe, clarifier les rôles et donner aux personnes l'autorité de faire leur meilleur travail."
+title: "Diriger l’équipe : attentes et autorité"
+summary: "Définir des attentes collectives, clarifier les rôles et donner aux personnes l’autorité nécessaire pour bien travailler."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une équipe de plateforme de paiements de onze personnes passe à dix-neuf après la fusion de deux unités de livraison. Le travail ralentit malgré davantage de personnes. Les nouveaux membres ne savent pas qui approuve les changements de base de données, les rétrospectives produisent des plaintes mais aucune décision, et deux responsables techniques forts refont discrètement le travail de l'autre. Le responsable de projet hérite d'une équipe à haute compétence et faible clarté. Sous un mois, elle doit établir des attentes partagées, des rôles visibles et une réelle autorité de décision pour les personnes les plus proches du travail, tout en maintenant des portes de qualité que le domaine des paiements exige réellement.
 
-## Ce que vous devez savoir
+:::
+## Attentes de leadership et autorité de décision
 
 ### Les attentes fonctionnent quand elles sont fixées au niveau de l'équipe
 
@@ -36,9 +52,7 @@ Jugez l'autorité selon la liste écrite des décisions que l'équipe peut prend
 
 Jugez le choix de style selon que vous pouvez nommer la personne, le risque et la raison pour laquelle vous avez dirigé ainsi aujourd'hui.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier des attentes de l'équipe, du graphique des rôles et de la frontière d'autorité, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Guider l’équipe avec des garde-fous clairs
 
 Reconstruisez les attentes de l'équipe, les rôles et l'autorité de décision pour l'équipe de paiements fusionnée sous un mois.
 
@@ -50,15 +64,18 @@ Reconstruisez les attentes de l'équipe, les rôles et l'autorité de décision 
 6. Revoyez le graphique et les attentes avec les nouveaux membres à la semaine deux et ajustez les noms, pas les normes.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+attentes d’équipe (rédigées par l’équipe, jour 5)
+pas de reprise silencieuse : signaler les chevauchements à la réunion quotidienne le jour même
+blocages signalés sous 1 heure, revues terminées sous 1 jour ouvrable
+responsables de décision : schéma, version, incident, fournisseur (tableau v1 publié)
+décisions autonomes de l’équipe : séquencement du sprint, approche de mise en œuvre
+à approbation obligatoire : modification du schéma et mise en production (enjeu réglementaire)
 ```
 
 L'artefact rend visible la structure invisible. Des attentes rédigées par l'équipe convertissent la plainte de retravail en une norme auto-surveillée. Le graphique des responsabilités met fin à la boucle de refonte entre les deux responsables en nommant un propriétaire par décision avant que le travail ne se duplique. La frontière d'autorité protège l'autonomie là où elle est sûre et garde les portes réglementaires explicites, pour que personne ne confonde la liberté avec une absence de contrôle.
+
+
+Utilisez les deux premières semaines après la publication du tableau v1 pour tester ces garde-fous. Pour un échange de tâches qui ne touche qu’au séquencement du sprint, l’équipe décide et consigne le changement sans attendre la cheffe de projet. Pour une proposition qui modifie le schéma de base de données ou une mise en production, le responsable nommé reçoit les preuves et rend la décision soumise à approbation. Suivez le travail en double et les blocages sans propriétaire dans le tableau de l’équipe, puis examinez la tendance avec les onze membres d’origine et les huit nouveaux à la date convenue. Si les deux mêmes responsables techniques continuent de reprendre le travail l’un de l’autre, vérifiez si le tableau attribue un responsable unique ou ne fait que nommer deux contributeurs. Corrigez la répartition des rôles si les preuves montrent un défaut d’orientation, tout en gardant stables les règles de comportement convenues pour les nouveaux membres.
 
 | Classe de décision | Qui décide | Exemple |
 |---|---|---|
@@ -66,7 +83,7 @@ L'artefact rend visible la structure invisible. Des attentes rédigées par l'é
 | Consultée | Responsable technique plus équipe | Changement d'outillage |
 | Gardée | Approbateur nommé | Changement de schéma, version |
 
-## Pièges fréquents
+## Pièges à éviter dans la livraison
 
 - **Annoncer des attentes d'en haut.** Une liste que l'équipe n'a jamais rédigée se lit comme de la surveillance et invite une non-conformité silencieuse.
 - **Laisser les rôles comme des titres de poste.** Les titres ne routent pas les questions, et le travail dupliqué remplit le vide.
@@ -74,18 +91,69 @@ L'artefact rend visible la structure invisible. Des attentes rédigées par l'é
 - **Ne rien protéger.** Un responsable qui ajoute des réunions au lieu de retirer des obstacles ne dirige pas l'équipe.
 - **Un style pour tout le monde.** Les experts étouffent et les nouveaux se noient sous le même traitement.
 
-## Points clés pour l'examen
+```oca-lab
+{
+  "id": "pmp-l-ppl-3-leadership-style",
+  "type": "branch",
+  "title": "Choisir la bonne réponse de leadership",
+  "prompt": "Adaptez votre action de leadership à la maturité de l’équipe et au contexte de décision.",
+  "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
+  "start": "l1",
+  "nodes": {
+    "l1": {
+      "prompt": "Une équipe agile auto-organisée est bloquée par un retard d’approbation entre services qui ralentit son engagement de sprint. Comment la diriger ?",
+      "choices": [
+        {
+          "label": "Lever le blocage externe et laisser l’équipe diriger l’exécution technique",
+          "next": "l2",
+          "verdict": "best",
+          "outcome": "Leadership au service de l’équipe",
+          "explain": "Le leadership au service de l’équipe élimine les blocages organisationnels tout en préservant son autonomie."
+        },
+        {
+          "label": "Réattribuer vous-même les tâches quotidiennes de chaque développeur jusqu’à la fin du retard",
+          "verdict": "avoid",
+          "outcome": "La microgestion affaiblit la responsabilisation",
+          "explain": "Prendre le contrôle de l’exécution signale un manque de confiance et ne règle pas le blocage externe."
+        }
+      ]
+    },
+    "l2": {
+      "prompt": "Une équipe nouvellement formée demande quelles modifications d’architecture elle peut approuver sans escalade. Que faut-il établir ?",
+      "choices": [
+        {
+          "label": "Une charte de délégation claire, avec seuils de décision et déclencheurs d’escalade",
+          "verdict": "best",
+          "outcome": "Décisions rapides et imputables",
+          "explain": "Des limites de décision explicites donnent de l’autonomie à l’équipe et informent le sponsor des changements à fort impact."
+        },
+        {
+          "label": "Exiger l’approbation du sponsor pour chaque changement mineur",
+          "verdict": "avoid",
+          "outcome": "Crée un blocage majeur",
+          "explain": "Les escalades excessives ralentissent la livraison et démotivent les spécialistes compétents."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Rédigez les attentes avec l'équipe, affichez-les et revoyez-les à une date.
-- Cartographiez les décisions récurrentes sur des propriétaires nommés dans un graphique utilisable par les nouveaux membres.
-- Accordez une autorité de décision définie avec des portes explicites et des seuils d'escalade.
-- Ajustez le style de leadership à la personne, au risque de la tâche et au moment, et sachez dire pourquoi.
+:::predict Une équipe agile expérimentée manque une dépendance de version parce qu’elle attend l’approbation du chef de projet pour un simple échange de tâches interne. Quel manque de leadership cela révèle-t-il ?
+Des droits de décision ambigus. Publiez des garde-fous précis : les choix d’exécution quotidiens appartiennent à l’équipe, tandis que les seuils de périmètre, de coût ou de conformité déclenchent une escalade vers le chef de projet ou le sponsor.
+:::
 
-## Résumé
+:::warning Adaptez votre style sans abandonner la responsabilisation
+Le leadership au service de l’équipe lève les obstacles et développe l’autonomie; il n’élimine ni les objectifs clairs, ni les normes de qualité, ni le coaching rapide lorsque les engagements glissent à répétition. Ajustez votre niveau de guidage à la connaissance du domaine et au risque réglementaire.
+:::
 
-- Les attentes fonctionnent quand elles sont fixées au niveau de l'équipe : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Des rôles clairs mettent fin au travail dupliqué et abandonné : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'autorité signifie de réels droits de décision à frontières claires : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le style de leadership suit la situation et la personne : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez les attentes de l'équipe, le graphique des rôles et la frontière d'autorité dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Accompagner les membres vers l’autonomie
+
+Soutenez les spécialistes en développement par des retours ciblés, des objectifs de résultat clairs et du temps de concentration protégé, plutôt que par des consignes détaillées à chaque étape. À mesure que leur compétence progresse, élargissez leur autorité de décision tout en gardant visibles les critères de qualité et les seuils d’escalade.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Rédiger les attentes avec l’équipe, les afficher et convenir d’une date de revue.
+- Relier les décisions récurrentes à des responsables nommés dans un tableau utilisable par les nouveaux membres.
+- Déléguer des droits définis avec des approbations et seuils d’escalade explicites.
+- Adapter le style de leadership à la personne, au risque de la tâche et au moment, et pouvoir l’expliquer.
+:::

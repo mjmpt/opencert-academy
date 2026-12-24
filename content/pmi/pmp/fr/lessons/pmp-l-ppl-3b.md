@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: fr
-title: "Diriger l'équipe de projet : voix, variété et résolution de problèmes"
-summary: "Représenter la voix de l'équipe, utiliser des expériences variées et résoudre des problèmes en leader présent dans la salle."
+title: "Diriger l’équipe : expression, diversité et résolution de problèmes"
+summary: "Porter fidèlement la voix de l’équipe, mobiliser des expériences variées et résoudre les problèmes en leader."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Trois mois après le début du travail sur la plateforme de paiements, le groupe de pilotage presse pour une date de version fixe dans neuf semaines, pendant que l'équipe rapporte que l'intégration du filtrage anti-fraude pourrait prendre six ou dix semaines selon un environnement de test du fournisseur. Le responsable de projet porte les inquiétudes de l'équipe à la réunion de pilotage sans les adoucir en fausse certitude, et anime séparément une session de résolution de problèmes où une testeuse junior repère que le risque de retard du fournisseur rétrécit si les données de test peuvent être anonymisées plus tôt. Le responsable doit représenter la voix de l'équipe fidèlement, s'appuyer sur des expériences variées dans la salle et résoudre le problème de planification sans abandonner la position de l'équipe ni faire de l'obstruction envers le commanditaire.
 
-## Ce que vous devez savoir
+:::
+## Sécurité psychologique et résolution collaborative
 
 ### Représenter la voix signifie rapporter sans éditer le courage
 
@@ -36,9 +52,7 @@ Jugez la session selon que les critères ont été convenus avant que les option
 
 Jugez le soutien selon que les accommodements suivent des normes énoncées que tout membre pourrait invoquer.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la note de pilotage et du compte rendu de la session de résolution de problèmes, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Transformer la diversité des points de vue en meilleures décisions
 
 Préparez la représentation au pilotage et animez la session de résolution du problème de filtrage anti-fraude pour l'équipe de paiements.
 
@@ -50,12 +64,12 @@ Préparez la représentation au pilotage et animez la session de résolution du 
 6. Convenez cette semaine d'une norme visible de soutien, comme des résumés écrits ou des horaires flexibles, et publiez-la à l'équipe.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+note de pilotage (voix de l’équipe, semaine 12)
+estimation : filtrage antifraude 6 à 10 semaines, dépend du banc de test fournisseur
+demande : environnement disponible 3 semaines plus tôt, données anonymisées v1
+décision de session : anonymiser un échantillon tôt, contrôle conformité au jour 2
+critères : risque de date en premier, sécurité réglementaire comme condition
+norme de soutien : résumé écrit sous 1 heure après chaque décision
 ```
 
 La note de pilotage préserve la fourchette et la dépendance, ce qui rend la décision du commanditaire informée plutôt que théâtrale. La décision de session combine l'observation de la testeuse junior et la vérification de conformité senior, ce qu'aucun groupe n'atteint seul. La norme de soutien convertit des besoins variés en une règle publiée, pour que les membres puissent s'y fier sans négocier des exceptions privées.
@@ -66,7 +80,7 @@ La note de pilotage préserve la fourchette et la dépendance, ce qui rend la d�
 | Générer | Des options sans notation | Au moins 3 options |
 | Décider | Noter par rapport aux critères préalables | Propriétaire et date consignés |
 
-## Pièges fréquents
+## Erreurs courantes à éviter
 
 - **Adoucir des fourchettes en fausse certitude.** La gouvernance décide sur de la fiction et blâme l'équipe quand la réalité lui facture.
 - **Laisser l'ancienneté classer chaque idée.** L'observation la plus fraîche siège souvent avec la personne la plus récente dans la salle.
@@ -74,18 +88,21 @@ La note de pilotage préserve la fourchette et la dépendance, ce qui rend la d�
 - **Traiter le soutien comme des faveurs privées.** Des exceptions invisibles se lisent comme une iniquité et corrodent la confiance.
 - **Laisser la session indécise.** Une discussion non consignée rouvre par couloir sous quelques jours.
 
-## Points clés pour l'examen
+:::predict Pendant une revue de sprint, les membres juniors restent silencieux tandis que deux responsables seniors débattent d’une approche qui néglige des exigences régionales de durabilité. Quelle animation aiderait ?
+Organisez un tour de table structuré ou une réflexion écrite et silencieuse avant le débat libre. Les spécialistes plus discrets pourront faire ressortir les risques de conformité, d’accessibilité et de durabilité sans devoir rivaliser pour prendre la parole.
+:::
 
-- Portez vers le haut les estimations, les fourchettes et le désaccord de l'équipe sans en éditer le sens.
-- Concevez des sessions pour que des expériences variées contribuent et soient créditées dans le résultat.
-- Animez la résolution de problèmes en séquence : définir, générer, évaluer par rapport aux critères, décider, consigner.
-- Faites du soutien aux besoins variés une norme visible que tout membre peut invoquer.
+:::warning Consignez les décisions avec les différents points de vue
+Une large participation frustre l’équipe si personne ne conclut. Résumez les avis entendus, expliquez la décision et sa justification, consignez objectivement les désaccords pour le suivi des risques et confirmez le responsable des prochaines actions.
+:::
 
-## Résumé
+### Concilier rapidité et dialogue inclusif
 
-- Représenter la voix signifie rapporter sans éditer le courage : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Une expérience variée est un atout de résolution de problèmes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La résolution de problèmes suit une séquence visible : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Soutenir des besoins variés garde les différences productives : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la note de pilotage et le compte rendu de la session de résolution de problèmes dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Une animation structurée garde les séances collaboratives brèves sans étouffer les points de vue minoritaires. Limitez les phases d’exploration dans le temps, rendez visibles les éléments contraires et clôturez chaque séance avec des responsables, des dates et un court compte rendu écrit. À la prochaine revue de pilotage, gardez l’estimation de six à dix semaines comme une fourchette jusqu’à confirmation de la date du banc de test fournisseur. Le chef de projet suit cette confirmation et consigne la preuve avant que le sponsor ne choisisse un engagement de livraison. En parallèle, la responsable conformité vérifie au jour 2 l’échantillon anonymisé, conformément au compte rendu. L’acceptation ne signifie pas seulement que l’environnement est arrivé : il doit être utilisable, les données de test approuvées et l’estimation révisée doit toujours mentionner la dépendance. Si le contrôle échoue, gardez le risque de date visible et présentez de nouveau les options au sponsor au lieu de transformer l’incertitude en promesse ferme. Envoyez à l’équipe un bref compte rendu écrit sous une heure, avec le prochain responsable et le prochain point de contrôle.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Porter au niveau de gouvernance estimations, fourchettes et désaccords sans en changer le sens.
+- Concevoir des séances où les expériences diverses contribuent et sont reconnues.
+- Résoudre dans l’ordre : définir, générer, évaluer selon les critères, décider et consigner.
+- Faire du soutien aux besoins variés une norme visible accessible à chaque membre.
+:::
