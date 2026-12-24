@@ -8,30 +8,22 @@ title: "Mist Wired Assurance, WAN Assurance, and Routing Assurance"
 summary: "Cloud-managed switching with Wired Assurance, SD-WAN monitoring and management with WAN Assurance, and core observability with Routing Assurance."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/resources/wired-assurance/
-    title: "Wired Assurance Overview (Mist)"
-    checked: 2026-12-08
-    expect: ["Mist Wired Assurance", "Junos streaming telemetry"]
-  - url: https://www.mist.com/documentation/an-introduction-to-wired-assurance/
-    title: "An Introduction to Wired Assurance (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Day 0", "Day 1", "Day 2", "brownfield"]
-  - url: https://www.mist.com/documentation/wan-assurance-cloud-based-platforms-to-monitor-and-manage-the-juniper-sd-wan-portfolio/
-    title: "WAN Assurance Cloud-Based Platforms (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Juniper SRX", "Juniper SSR", "Monitor Only"]
-  - url: https://www.mist.com/documentation/wired-dashboards/
-    title: "Wired Dashboards (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Wired Network Insights", "Sustainability Analytics"]
-  - url: https://www.mist.com/documentation/wan-dashboards/
-    title: "WAN Dashboards (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["WAN Insights", "Jitter"]
-  - url: https://www.mist.com/documentation/november-7th-2024-updates/
-    title: "November 7th 2024 Updates (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Juniper Mist Routing Assurance", "Core Routers"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wired/topics/concept/wired-assurance-overview.html
+    title: "Juniper Mist Wired Assurance Overview"
+    checked: 2026-12-23
+    expect: ["device onboarding", "configuration at scale", "monitoring and troubleshooting"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wired/topics/concept/switch-dashboard.html
+    title: "Switch Details (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Switch Insights", "Switch Utilities", "Last Config"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-analytics/topics/topic-map/premium-analytics-wan-assurance-srx.html
+    title: "WAN Insights for SRX Series Firewalls"
+    checked: 2026-12-23
+    expect: ["WAN SLE metrics", "jitter", "packet loss"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/product-updates/2024/november-7th-2024-updates.html
+    title: "November 7th 2024 Updates, Routing Assurance Integration"
+    checked: 2026-12-23
+    expect: ["Routing Assurance Integration", "A Mist organization", "Core Routers"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -82,18 +74,16 @@ Onboard a branch switch, a WAN gateway, and a Routing Assurance link for unified
 
 Step 1: On a greenfield EX4100 switch, scan its QR code with the Mist AI app (or apply the order activation code), assign it to site `Branch-Austin`, and enable `Switch configuration management` so it inherits the global Switch Template.
 
-Step 2: For a brownfield SRX345 that must initially keep its existing CLI policy, adopt it in **Monitor Only** mode by applying the Mist outbound SSH/telemetry snippet generated under `WAN Edges > Adopt WAN Edges`:
+Step 2: For a brownfield WAN Edge, first confirm the device model, software release, management owner, and required assurance mode with the service owner. Use the Mist portal's WAN Edge onboarding flow to review the currently generated adoption instructions for that tenant. Do not copy a generic snippet into a production device. In this simulated review, the portal reports `Device: SRX345`, `Mode: Monitor Only`, and `Status: awaiting device configuration`. This is a safe observation. It does not claim that a device is adopted or that its existing management will remain unchanged without checking the current vendor procedure.
 
-```junos
-# Example Junos outbound-ssh stanza pattern used during brownfield adoption
-set system services outbound-ssh client mist-cloud device-id <ORG_SITE_DEVICE_UUID>
-set system services outbound-ssh client mist-cloud services netconf
-set system services outbound-ssh client mist-cloud oc-term.mistsys.net port 2200
-```
+:::predict Choose the onboarding scope
+The branch owner says the existing SRX configuration must stay under its current management process. Which plan matches that constraint: verify Monitor Only onboarding, or enable cloud configuration management before checking ownership?
+Verify the Monitor Only onboarding requirements and confirm the owner approves the integration. Monitor Only is the option described for telemetry and visibility while existing management continues. The portal's current model and release eligibility still need to be checked for the real device.
+:::
 
-Step 3: After confirming WAN link telemetry (`WAN Insights (SRX)`) shows normal latency, jitter, and packet loss, inspect the branch switch front-panel view (`Switches > Switch Details`) and test a suspect desk jack remotely using the built-in **cable test** and **bounce port** utilities.
+Step 3: Inspect WAN telemetry for the affected site, then open the branch switch and review its status, port errors, and Switch Insights. In this simulated view, WAN link loss is within the site baseline while switch port `ge-0/0/18` reports rising receive errors. Record the distinction and route any test request through the site change process. Do not bounce the port during evidence gathering.
 
-Step 4: Link the enterprise routing team's observability instance under `Organization > Settings > Routing Assurance Integration` with the Routing Assurance Org ID and API token, then verify `WAN Edges > Core Routers` opens for org-level admins.
+Step 4: If the tenant already uses Routing Assurance, verify the integration tile under `Organization > Settings` and confirm whether `WAN Edges > Core Routers` is visible to an organization-level admin. Do not create or alter an integration while triaging a switch or WAN incident.
 
 ### Wired Assurance vs WAN Assurance vs Routing Assurance
 
@@ -103,6 +93,10 @@ Step 4: Link the enterprise routing team's observability instance under `Organiz
 | Onboarding / integration | QR/Activation ZTP (greenfield) or Junos adoption (brownfield) | Monitor Only script/ZTP or full Monitor & Manage via WAN Edge templates | Org-level API integration (`Organization > Settings > Routing Assurance Integration`) |
 | Key management model | Switch Templates, Dynamic Port Profiles (colorless ports) | WAN Edge Templates, Hub Profiles, Application Policies | AIOps routing observability & anomaly insights (`WAN Edges > Core Routers`) |
 | Telemetry & dashboards | Junos streaming telemetry, 5 Wired Dashboards (incl. Sustainability/PoE) | WAN SLEs, 2 WAN Dashboards (`WAN Insights (SRX/SSR)`: latency, jitter, loss) | Proactive routing anomaly detection in linked Routing Assurance portal |
+
+### Confirm device and assurance scope before diagnosing
+
+Use the intended Mist organization and site selector before comparing switch or WAN results. A site may contain managed devices and devices shown only for visibility. For an EX switch, `Switches > select switch > Switch Insights` provides event and performance context; `Utilities` offers the available tests for that device. Treat the portal's reported connection state and configuration status as observations. They do not prove an application path works. WAN subscription availability and supported management modes depend on the service, platform, and tenant. Check the current device-specific guide before planning onboarding. Routing Assurance requires an organization-level admin to see `WAN Edges > Core Routers`; the linked organization is tenant-specific.
 
 ## Common pitfalls
 
