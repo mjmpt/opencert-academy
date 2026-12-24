@@ -36,7 +36,7 @@ Judge control by whether every request, including senior email requests, enters 
 
 ### Impact analysis covers every baseline the change touches
 
-**Impact analysis covers every baseline the change touches**: Executing change control means assessing impact before approval: scope, schedule, cost, resources, quality, risk, contracts, and benefits. The exam module adds historical timetable integration, estimated at three weeks and 42000, pulls the data analyst from migration testing, and introduces data quality risk on records excluded for cause. Impact analysis also checks cumulative drift: the ninth small change may break a milestone that each change individually spared. Options accompany impact: implement now, defer to phase two, implement a reduced slice, or reject with reason. The decision maker sees the trade off whole, including what approving displaces, because approval without displacement honesty spends the same resources twice.
+**Impact analysis covers every baseline the change touches**: Before approval, check scope, schedule, cost, resources, quality, risk, contracts, and benefits. The full exam module request would add historical timetable integration. The estimate is three weeks and $42,000. It would also divert the data analyst from migration testing and introduce data quality risk. Check the effect of this request alongside earlier changes to the same milestone. Compare implementing the full request, deferring it to phase two, implementing reduced scope, and rejecting it. Show what each option would displace so the decision maker can see which work competes for the same resources.
 
 Judge analysis by whether all baselines, cumulative drift, and displaced work are stated with options.
 
@@ -46,9 +46,9 @@ Judge analysis by whether all baselines, cumulative drift, and displaced work ar
 
 Judge tiering by whether authority follows cost, schedule, and commitment consequence with records per decision.
 
-### Approved changes enter the baselines or they did not happen
+### Update the baselines after the relevant approvals
 
-**Approved changes enter the baselines or they did not happen**: Implementing approved changes means updating plans, budgets, schedules, contracts, and documents to reflect the decision, then verifying delivery against the revised baseline. The exam module approval updates the supplier contract with the timetable data clause, the schedule with integration milestones, and the budget with the 42000 held against management reserve release. Communicating change status to requesters and affected teams closes the loop: the examinations office learns the module lands in week thirty four, not at the hoped week twenty six. Change control succeeds when the project baselines, contracts, and communications all tell the same new story, versioned and dated.
+Record the board’s reduced scope and its conditions in the change log. Procurement prepares the proposed contract variation, the scheduler models the revised milestones, and finance checks the new estimate and who can approve a reserve release. The board’s scope decision alone does not release the $42,000 estimate or authorize a supplier to start work. Give the examinations office the decision and the next review date. Confirm the delivery date once the schedule and funding approvals are recorded.
 
 Judge implementation by whether every baseline artefact reflects the approved change within one cycle.
 
@@ -67,18 +67,20 @@ Install change control for the library migration and process the exam reporting 
 ```text
 change record CR-014 (extract)
 request: exam invigilation reporting module, examinations office, week 28
-impact: +3 weeks, +42000, analyst diverted from testing, timetable data risk
+full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
 cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced slice, sponsor notes data commitment
-baselines updated: contract variation 7, schedule v5, reserve release 42000
+decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
+reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
+authorization pending: proposed contract variation 7, revised schedule and funding decision
+reserve release: none recorded
 ```
 
-The record shows control converting an email into governed scope. Impact statement includes the uncomfortable items: diverted analyst and data risk on deliberately excluded records. Cumulative float reporting prevents ninth change blindness, where each approval looks small and the milestone quietly dies. Baselining the decision across contract, schedule, and budget before delivery starts keeps the supplier scoping enthusiasm inside funded boundaries.
+The record links the request to its effect on analyst capacity and the timetable-data risk. Reviewing the accumulated changes makes the four days of remaining float visible before work is authorized. Procurement, the scheduler, and finance must reconcile the scope, schedule, and authorized budget before issuing a work order.
 
 | Impact area | Assessment | Option effect |
 |---|---|---|
-| Schedule | Plus 3 weeks, float 4 days | Reduced slice plus 1 week |
-| Cost | 42000 against reserve | Phase budget protected |
+| Schedule | Plus 3 weeks for the full request, with 4 days of float remaining | Reduced slice estimated at plus 1 week, subject to schedule review |
+| Cost | $42,000 estimated for the full request | Revised estimate and reserve authorization pending |
 | Risk | Historical data quality | Sample validation first |
 
 ## Common missteps to avoid
@@ -86,7 +88,7 @@ The record shows control converting an email into governed scope. Impact stateme
 - **Senior bypass.** Email requests from authority figures skipping the log teach everyone control is optional.
 - **Helpful unlogged scoping.** Supplier effort before approval spends money on ungoverned scope.
 - **Impact on cost only.** Schedule, resource, quality, and risk effects surface later as surprises.
-- **Ignoring cumulative drift.** Nine small approvals consume the float nobody was watching in total.
+- **Ignoring cumulative drift.** Several small approvals can consume the same milestone float.
 - **Approval without baseline updates.** Documents telling old stories guarantee delivery disputes.
 
 ```oca-walkthrough
@@ -175,7 +177,7 @@ Seasoned project managers look past direct labor hours when sizing a change requ
 
 ### Decide CR-014 without allowing the full request to enter delivery
 
-At week 28, the examinations office’s email becomes CR-014 in the central register. The record distinguishes the full request from the decision actually made. The full module estimate is three weeks and $42,000, requires historical timetable data, and diverts an analyst from migration testing. Nine prior changes have left four days of milestone float. The board may approve, defer, request a smaller slice, or reject. Here it approves a reduced slice. The decision record must state exactly what that slice includes, which report fields are excluded, who owns acceptance, and the delivery date. The illustrative figures describe this case only; they are not organization-wide thresholds.
+At week 28, the examinations office’s email becomes CR-014, the ninth change request of this phase. The full module is estimated at three weeks and $42,000, requires historical timetable data, and diverts an analyst from migration testing. The milestone has four days of float remaining. The board may approve, defer, request a smaller slice, or reject. Here it approves reduced scope. The decision record specifies included and excluded report fields and the acceptance owner. It records a delivery commitment only after the remaining approvals. The figures describe this case.
 
 Before a supplier starts chargeable scoping, procurement receives the decision and checks the existing contract’s authorization process. The project manager updates the change log with the board’s conditions and checks whether the sponsor must separately authorize the timetable-data commitment. The schedule analyst models the reduced slice against the four-day float, and the finance owner confirms the actual cost and reserve authority. Because the source case does not state the reduced-slice price, the board must not represent the full $42,000 estimate as the approved release without a revised estimate. The amount stays unapproved until that estimate and funding authority are recorded.
 
