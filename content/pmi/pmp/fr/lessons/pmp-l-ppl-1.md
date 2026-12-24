@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
 lang: fr
 title: "Élaborer une vision commune"
-summary: "Créer et maintenir une vision partagée du projet que les parties prenantes clés peuvent répéter et utiliser pour décider."
+summary: "Créer et maintenir une vision partagée que les parties prenantes clés peuvent répéter et utiliser pour décider."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un groupe hospitalier régional lance un projet de remplacement de la planification des rendez-vous dans neuf cliniques. Le commanditaire décrit la réussite comme moins de créneaux vides. Les responsables de clinique la décrivent comme des files téléphoniques plus courtes. Les chirurgiens la décrivent comme un temps de bloc opératoire protégé. Le responsable de projet trouve trois jeux de diapositives différents en circulation, chacun prétendant énoncer la vision du projet, et le groupe de pilotage ne peut pas s'entendre sur le fait qu'une fonctionnalité proposée de réservation en libre-service soutient la vision ou l'éloigne. Le responsable doit construire une phrase de vision partagée unique, la tester contre des décisions réelles et la garder actuelle à mesure que les priorités des cliniques changent pendant le déploiement.
 
-## Ce que vous devez savoir
+:::
+## Principes d’une vision partagée
 
 ### Une vision partagée nomme le résultat en mots simples
 
@@ -36,9 +52,7 @@ Jugez la fraîcheur selon la date de revue sur l'énoncé de vision, et non selo
 
 Jugez le diagnostic selon que vous pouvez pointer le terme ou la mesure unique où les répétitions ont divergé.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la vision partagée et de ses décisions de pilotage, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Aligner l’équipe autour d’un même résultat
 
 Construisez le dossier de la vision partagée pour le projet de planification hospitalière et testez-le contre la proposition controversée de libre-service.
 
@@ -50,11 +64,11 @@ Construisez le dossier de la vision partagée pour le projet de planification ho
 6. Consignez la décision de pilotage sur la proposition par rapport à la vision, pour que le filtre soit vu fonctionner en public.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+vision : les patients de chaque clinique obtiennent plus vite un rendez-vous adapté
+mesure : créneaux vides réduits de 50 % en 6 mois
+responsable : chef de projet, revue à chaque réunion de pilotage
+test de proposition : réservation autonome pour les patients ayant des difficultés par téléphone
+règle de décision : approuver seulement si la mesure des rendez-vous s’améliore
 ```
 
 L'artefact transforme la vision d'un slogan en un filtre de décision. La ligne de mesure empêche chaque groupe de clinique de traduire plus tôt dans un sens privé. Le propriétaire et le rythme de revue gardent la phrase actuelle quand les listes d'attente remplacent les créneaux vides comme contrainte principale. La règle de décision donne au groupe de pilotage un test applicable à toute proposition en moins d'une minute.
@@ -65,7 +79,7 @@ L'artefact transforme la vision d'un slogan en un filtre de décision. La ligne 
 | Bénéficiaire | Patients dans les neuf cliniques | Utilisateurs, non nommés |
 | Mesure | Créneaux vides en baisse de 50 pour cent en 6 mois | Réussite définie au lancement seulement |
 
-## Pièges fréquents
+## Erreurs courantes à éviter
 
 - **Rédiger la vision comme une liste de produit.** Les fonctionnalités ne peuvent pas régler les disputes de priorité, car chaque groupe imagine un produit différent derrière elles.
 - **Traiter la promotion comme un événement de lancement.** Une vision utilisée une fois au lancement n'a aucune force quand arrive la première décision contestée.
@@ -73,18 +87,17 @@ L'artefact transforme la vision d'un slogan en un filtre de décision. La ligne 
 - **Répéter la communication quand les termes divergent.** Davantage de messages avec le même mot ambigu approfondissent le malentendu.
 - **Laisser la mesure sans propriétaire.** Personne ne surveille le chiffre, donc personne ne remarque quand la vision cesse de correspondre à la réalité.
 
-## Points clés pour l'examen
+:::predict Au milieu d’un déploiement hybride, une sous-équipe améliore sa vélocité en sautant les contrôles d’accessibilité prévus dans la vision commune du produit. Que faut-il revoir en premier ?
+Revoir avec toute l’équipe la vision partagée et la définition de « terminé », afin que les objectifs locaux d’efficacité restent liés au résultat client convenu.
+:::
 
-- Énoncez bénéficiaire, résultat, mesure et horizon dans une phrase qu'une partie prenante peut répéter.
-- Utilisez la vision comme test d'ouverture pour toute proposition contestée, en public.
-- Revoyez la vision aux portes et après des changements externes majeurs, et datez le changement.
-- Quand les répétitions divergent, trouvez le terme ou la mesure exact qui l'a causé et corrigez ce terme.
+:::warning Gardez les visions vérifiables
+Un slogan qui ne permet pas de trancher entre périmètre, vitesse et qualité échoue dès que la pression de livraison augmente. Ancrez la vision dans des critères de réussite mesurables et réexaminez-la lorsque les commanditaires, les règles ou des hypothèses importantes sur l’IA changent.
+:::
 
-## Résumé
-
-- Une vision partagée nomme le résultat en mots simples : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Promouvoir la vision signifie l'utiliser dans les décisions : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Garder la vision actuelle est une activité gérée : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le malentendu remonte généralement à une cause racine cachée : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le dossier de la vision partagée et ses décisions de pilotage dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Énoncer bénéficiaire, résultat, mesure et horizon dans une phrase qu’une partie prenante peut répéter.
+- Utiliser publiquement la vision comme premier filtre pour toute proposition contestée.
+- Revoir et dater la vision aux jalons et après un changement externe important.
+- Si les reformulations divergent, trouver le terme ou la mesure en cause et le clarifier.
+:::

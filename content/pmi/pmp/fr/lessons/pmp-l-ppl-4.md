@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: fr
-title: "Engager les parties prenantes : identification et analyse"
-summary: "Identifier les parties prenantes, analyser leurs besoins et leur influence, et adapter l'engagement à chaque groupe."
+title: "Mobiliser les parties prenantes : identification et analyse"
+summary: "Identifier les parties prenantes, analyser leurs besoins et leur influence, puis adapter l’engagement à chaque groupe."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un programme de résilience aux crues touche des agriculteurs, un service des eaux, deux conseils municipaux, un régulateur environnemental et un organisme national de financement. Les premiers événements de consultation attirent surtout des agriculteurs, alors que le service des eaux, dont les actifs sont au centre de la conception, envoie du personnel junior sans mandat. La responsable de programme découvre que la liste des parties prenantes nomme des organisations mais pas les personnes réelles dont les décisions comptent, et que la communication a été identique pour chaque groupe malgré des besoins très différents. Avant la prochaine porte de conception, elle doit identifier les vraies parties prenantes, analyser pouvoir, intérêt et besoin pour chacune et adapter une approche d'engagement par groupe.
 
-## Ce que vous devez savoir
+:::
+## Identifier et analyser les parties prenantes
 
 ### L'identification signifie des personnes et des rôles, pas seulement des organisations
 
@@ -36,9 +52,7 @@ Jugez l'adaptation selon que chaque groupe reçoit le contenu, le canal et le ca
 
 Jugez l'exécution selon des interactions programmées par groupe avec des propriétaires, et la preuve que les retours ont modifié un élément de conception ou de plan.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de l'analyse des parties prenantes avec l'engagement adapté par groupe, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Cartographier pouvoir, intérêt et impact
 
 Reconstruisez l'identification des parties prenantes, l'analyse et l'engagement adapté pour le programme de résilience aux crues.
 
@@ -50,13 +64,13 @@ Reconstruisez l'identification des parties prenantes, l'analyse et l'engagement 
 6. Revoyez l'analyse à la porte de conception et consignez chaque changement de priorité avec son motif.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+analyse des parties prenantes (extrait, jalon 2)
+responsable des actifs du service des eaux : pouvoir élevé, intérêt élevé, besoin d’accès aux données de conception
+adaptation : atelier d’ingénierie, données d’actifs sur la table, tous les mois
+porte-parole du syndicat des agriculteurs : pouvoir moyen, intérêt élevé, besoin de cartes de terrain et d’information sur l’indemnisation
+adaptation : séances en soirée, cartes en langage simple, réponses avant la modélisation
+agent responsable du régulateur : pouvoir de validation, intérêt faible, besoin d’un dossier de preuves
+adaptation : calendrier réglementaire de soumission
 ```
 
 L'analyse sépare les noms d'organisations en personnes responsables aux besoins distincts. L'entrée du service des eaux explique pourquoi la présence junior a échoué : le canal n'atteignait jamais le droit de décision. L'entrée des agriculteurs apparie un besoin élevé à un format auquel ils peuvent réellement assister, pendant que l'entrée du régulateur protège le calendrier d'autorisations. La priorité suit désormais ensemble le besoin et le pouvoir plutôt que le volume de courriels reçus.
@@ -67,7 +81,10 @@ L'analyse sépare les noms d'organisations en personnes responsables aux besoins
 | Syndicat des agriculteurs | Cartes et réponses d'indemnisation | Sessions en soirée |
 | Agent du régulateur | Dossier de preuves | Calendrier légal |
 
-## Pièges fréquents
+
+Avant le prochain jalon de conception, vérifiez que le responsable des actifs du service des eaux a le mandat d’approuver l’accès aux données de conception. Le délégué junior présent aux ateliers précédents ne peut pas remplacer ce décideur. Gardez le porte-parole du syndicat des agriculteurs dans le parcours des séances en soirée et transmettez le dossier de preuves à l’agent responsable du régulateur selon le calendrier réglementaire. La responsable du programme actualise le registre; chaque responsable d’engagement consigne la réponse et le besoin encore ouvert. Le dossier de jalon doit indiquer qui a examiné chaque option, quelles preuves ont été reçues et quelle approbation ou décision de conception reste à prendre. Si un nouvel avocat, groupe de propriétaires ou rôle opérationnel apparaît, ajoutez-le avant la décision de jalon plutôt qu’après une contestation.
+
+## Écueils pratiques à éviter
 
 - **Énumérer des organisations au lieu de personnes.** Personne ne possède la relation, et la présence reste junior et sans mandat.
 - **N'engager que les puissants.** Des groupes à besoin élevé ignorés tôt reviennent plus tard comme une opposition organisée.
@@ -75,18 +92,84 @@ L'analyse sépare les noms d'organisations en personnes responsables aux besoins
 - **Annoncer le plan et le classer.** Un engagement non programmé et sans propriétaire ne se produit pas.
 - **Noter seulement l'influence.** Le pouvoir sans intérêt ni besoin mal ordonne tout l'effort d'engagement.
 
-## Points clés pour l'examen
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "Mobiliserment des parties prenantes PMI",
+  "title": "Cycle d’identification et de suivi des parties prenantes",
+  "caption": "Processus continu pour cartographier les parties prenantes, planifier l’engagement et réduire les écarts d’attentes.",
+  "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identifier",
+      "sub": "Registre et rôles"
+    },
+    {
+      "id": "ana",
+      "label": "Analyser",
+      "sub": "Matrice pouvoir/intérêt"
+    },
+    {
+      "id": "plan",
+      "label": "Mobiliser",
+      "sub": "Approche adaptée"
+    },
+    {
+      "id": "mon",
+      "label": "Suivre",
+      "sub": "Ajuster selon l’évolution du projet"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identifier Early",
+      "note": "Consignez dans le registre chaque groupe touché, sponsor, utilisateur final et régulateur.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analyser Influence",
+      "note": "Évaluez pouvoir, intérêt, impact et niveaux actuel et souhaité d’engagement.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Tailor Mobiliserment",
+      "note": "Collaborez activement avec les parties à fort pouvoir et informez de façon adaptée les groupes à faible impact.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Suivre & Adapt",
+      "note": "Réévaluez les parties prenantes aux jalons et lors de changements majeurs pour ne pas manquer de nouvelles voix concernées.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifiez des rôles nommés assortis d'un motif lié à une décision, une ressource ou un impact.
-- Analysez séparément pouvoir, intérêt et besoin, puis fixez la priorité d'engagement.
-- Adaptez contenu, canal, calendrier et propriétaire à chaque groupe clé de parties prenantes.
-- Exécutez selon le calendrier, captez les retours dans les décisions et réanalysez à chaque porte.
+:::predict Au milieu d’un déploiement CRM, une nouvelle conseillère juridique soulève des objections sur la résidence des données, qui n’avaient pas été suivies. Quelle pratique évite ce type de surprise ?
+Maintenez le registre des parties prenantes à jour. Reprenez l’identification et l’analyse à chaque jalon, changement de direction, ajout de fournisseur ou extension d’une fonctionnalité d’IA, afin d’intégrer les nouvelles autorités à l’engagement avant qu’elles ne bloquent la livraison.
+:::
 
-## Résumé
+:::warning Ne confondez pas les voix fortes avec un impact élevé
+Une personne qui envoie souvent des courriels peut avoir peu de pouvoir décisionnel, tandis qu’un régulateur discret ou un responsable des opérations peut bloquer la mise en service. Évaluez objectivement pouvoir et intérêt, puis comparez l’engagement actuel au niveau souhaité à chaque jalon.
+:::
 
-- L'identification signifie des personnes et des rôles, pas seulement des organisations : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'analyse pèse ensemble pouvoir, intérêt et besoin : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Une communication adaptée respecte la façon de travailler de chaque groupe : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'engagement s'exécute et s'ajuste, il ne s'annonce pas une fois : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez l'analyse des parties prenantes avec l'engagement adapté par groupe dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Maintenir l’analyse des parties prenantes à jour
+
+Avant le prochain jalon, vérifiez que le responsable des actifs du service des eaux peut approuver l’accès aux données de conception; le délégué junior des premiers ateliers ne détient pas ce droit. Gardez le porte-parole des agriculteurs sur le parcours des séances en soirée et transmettez le dossier de preuves à l’agent du régulateur selon le calendrier prescrit. La responsable du programme actualise le registre, et chaque responsable d’engagement consigne les réponses et les besoins non résolus. Le dossier de décision doit montrer qui a examiné chaque option, quelles preuves ont été communiquées et quelle approbation reste ouverte. Ajoutez tout nouveau conseiller juridique, propriétaire foncier ou rôle opérationnel avant la décision de jalon, pas après une contestation.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Identifier des rôles nommés liés à une décision, une ressource ou un impact.
+- Analyser séparément pouvoir, intérêt et besoin, puis fixer la priorité d’engagement.
+- Adapter contenu, canal, calendrier et responsable à chaque groupe clé.
+- Exécuter selon le calendrier, intégrer les retours aux décisions et réanalyser à chaque jalon.
+:::
