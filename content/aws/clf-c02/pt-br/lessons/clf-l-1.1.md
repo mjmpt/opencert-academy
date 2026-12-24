@@ -1,18 +1,38 @@
 ---
 id: clf-l-1.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
 lang: pt-br
 title: "Por que as empresas migram para a AWS: as seis vantagens da computação em nuvem"
-summary: "Custo variável, economia de escala, fim do chute sobre capacidade, rapidez, sem manutenção de datacenter e alcance global, além de alta disponibilidade, elasticidade e agilidade, cada uma ligada a uma decisão real."
+summary: "Custo variável, economia de escala, fim das estimativas de capacidade, rapidez, menos manutenção de datacenter e alcance global, além de alta disponibilidade, elasticidade e agilidade ligadas a decisões reais."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Decisão sobre a renovação de hardware
 Um varejista regional roda a loja virtual em seis servidores em um rack alugado. Todo novembro a loja fica lenta durante a promoção de fim de ano, e duas vezes no ano passado a página de checkout ficou fora do ar por uma hora. Todo fevereiro os mesmos servidores ficam com 10 por cento de carga. O aluguel do rack e a renovação do hardware vencem no ano que vem, e o orçamento para servidores novos já está na mesa da diretora financeira. Ela abre um chamado para o responsável de TI: "Antes de assinar este orçamento, me diga em palavras simples o que muda se a loja for para a AWS, e quais dessas mudanças podemos medir."
 
 O responsável de TI precisa responder com os benefícios que a própria AWS descreve, ligar cada um a uma linha do orçamento ou a um incidente passado, e evitar prometer coisas que a nuvem não faz sozinha.
+:::
 
-## O que você precisa saber
+## Relacionar as seis vantagens da AWS a decisões reais
 
 ### As seis vantagens em uma tabela
 
@@ -51,7 +71,7 @@ Manter um datacenter significa energia, refrigeração, segurança física, peç
 
 A AWS tem Regiões em vários continentes. Cada Região contém várias **Zonas de Disponibilidade**, que são locais isolados com energia e rede próprias. Uma empresa pode implantar a mesma aplicação em outra Região para atender usuários de lá com menor latência, sem assinar um contrato de locação no exterior.
 
-### Alta disponibilidade, elasticidade e agilidade
+## Diferenciar alta disponibilidade, elasticidade, escalabilidade e agilidade
 
 A tarefa do exame nomeia três benefícios relacionados. Eles soam parecidos, então compare-os com cuidado.
 
@@ -63,27 +83,26 @@ A tarefa do exame nomeia três benefícios relacionados. Eles soam parecidos, en
 
 **Escalabilidade** é próxima de elasticidade. Um sistema escalável pode crescer para atender mais carga. Um sistema elástico cresce e diminui sozinho conforme a carga muda. Todo sistema elástico é escalável, mas um sistema que você aumenta à mão uma vez por ano é escalável e não elástico.
 
-## Como funciona na prática
+## Demonstrar elasticidade sem confundi-la com alcance global
+
+O varejista pode tornar a alegação de elasticidade verificável. Suponha que um dia normal tenha 1.200 solicitações de checkout por minuto e que duas instâncias web mantenham o percentil 95 da latência abaixo de 450 milissegundos. Para uma campanha de fim de ano, a previsão sobe para 4.800 solicitações por minuto durante três horas. A equipe pode executar um teste de carga e uma expansão controlada para verificar se a capacidade é adicionada antes de ultrapassar o objetivo de latência e removida quando o tráfego cai. O aumento de quatro vezes é uma entrada do cenário, não uma promessa de que sempre bastarão quatro vezes mais instâncias. CPU, memória, conexões do banco e taxa de acerto do cache podem virar gargalos antes da camada web.
+
+Registre a quantidade inicial e final de instâncias, o tempo entre o sinal de demanda e a capacidade saudável, as tentativas de checkout com falha e a latência do percentil 95. Por exemplo, a equipe pode definir como objetivo de teste passar de duas para seis instâncias saudáveis em até oito minutos e manter falhas de checkout abaixo de 0,2%. Esses limites são definidos pelo varejista, não padrões da AWS. Se a CPU subir enquanto o pool de conexões do banco já estiver saturado, adicionar instâncias web pode piorar o incidente. Verifique cada camada e defina um gatilho de reversão, como pausar o teste se os erros de pagamento ultrapassarem o limite acordado.
+
+A mesma evidência mantém distintas as seis vantagens. Despesa variável significa que a conta acompanha os recursos provisionados; economia de escala descreve a escala de compra e operação do provedor. Parar de adivinhar capacidade significa provisionar recursos medidos conforme a evidência. Velocidade e agilidade aparecem quando alguém cria uma pilha de teste descartável e a remove depois. A AWS assume a manutenção física do datacenter, mas isso não elimina a responsabilidade do cliente pelas aplicações. Alcance global significa poder escolher outra Região para uma necessidade de negócio; não significa que o serviço ou os dados apareçam nela automaticamente.
+
+Portabilidade também precisa de um teste específico do negócio. Antes de chamar uma migração de reversível, inventarie as dependências: extensões do banco, pacotes do sistema operacional, listas de permissão de pagamentos, TTL de DNS e backups podem afetar o plano de retorno. Uma imagem de contêiner ou infraestrutura como código pode tornar a implantação mais repetível, mas não garante que formatos de dados ou recursos de serviços gerenciados funcionem sem mudanças em outro ambiente. Uma carga de trabalho pequena e não produtiva é um teste de portabilidade mais seguro do que a troca do checkout. Compare as etapas de implantação, o tempo de recuperação e a exportação dos dados com o procedimento atual e registre quais dependências impedem uma volta rápida.
+
+## Transformar as vantagens em métricas mensuráveis do primeiro ano
 
 O responsável de TI escreve uma comparação de uma página para a diretora financeira. Os números são unidades de planejamento, não preços, então a comparação continua válida quando os preços mudarem.
 
 ```text
-Hoje (ambiente local)
-  Servidores comprados para o pico:      6
-  Uso médio fora de novembro:            10 por cento
-  Renovação de hardware a cada 4 anos:   1 orçamento, pago à vista
-  Tempo da equipe com hardware:          cerca de 1 dia por semana
-
-Proposta (AWS, uma Região, duas Zonas de Disponibilidade)
-  Servidores web de base:                2 (um por Zona de Disponibilidade)
-  Pico de novembro:                      até 8, adicionados pelo Auto Scaling
-  Banco de dados:                        gerenciado, com um standby na segunda zona
-  Custo de hardware à vista:             nenhum
-  Tempo da equipe com hardware:          nenhum
-
-O que a área financeira verá
-  A conta mensal sobe em novembro e cai a partir de janeiro
-  Nenhum orçamento de renovação no ano 4
+Retailer AWS proposal (single Region, 2 Availability Zones):
+- Baseline web tier:  2 EC2 instances (1 per AZ) behind Elastic Load Balancing
+- November peak:      Auto Scaling out up to 8 instances -> scales back to 2 in January
+- Database:           Managed RDS Multi-AZ with automatic standby failover
+- Measurable KPIs:    Monthly cost per order | Checkout downtime minutes | Time to build staging | Hardware hours = 0
 ```
 
 ### Ligando cada linha a uma vantagem
@@ -98,7 +117,7 @@ O que a área financeira verá
 
 O responsável de TI mostra à diretora como as Regiões e as zonas aparecem em uma conta. No Console de Gerenciamento da AWS, o seletor de Região na barra superior lista as Regiões. Pelo terminal:
 
-```text
+```bash
 aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZones[].ZoneName"
 ```
 
@@ -108,21 +127,27 @@ O comando lista os nomes das zonas de uma Região. Cada uma delas é um domínio
 
 A diretora financeira pediu resultados mensuráveis. O responsável de TI se compromete com quatro números para o primeiro ano: custo mensal por pedido, minutos de indisponibilidade do checkout, tempo para criar um ambiente de teste e horas da equipe gastas com hardware. Cada número se liga a uma vantagem, então a revisão em doze meses será uma comparação, não uma opinião.
 
-## Armadilhas comuns
+:::predict Preveja antes de conferir: uma startup diz que, por ter migrado um único servidor web para a AWS, a aplicação agora tem alta disponibilidade automática e os dados são replicados globalmente. Quais são os dois equívocos?
+Resposta: consulte os critérios de evidência e os conceitos comparados nesta lição antes de escolher.
+:::
+
+:::warning Armadilhas comuns
 
 - **Confundir economia de escala com economizar usando menos.** Economia de escala são os preços unitários menores da AWS. Desligar servidores ociosos é dimensionamento correto, e isso é trabalho seu.
 - **Misturar elasticidade com alta disponibilidade.** Elasticidade acompanha a demanda. Alta disponibilidade sobrevive a falhas. Um projeto pode ter uma sem a outra.
 - **Presumir que a nuvem é sempre mais barata.** Um servidor deixado rodando em tamanho completo o ano todo pode custar mais do que o planejado. A vantagem é poder ajustar o custo ao uso, não que o custo caia sozinho.
 - **Achar que um servidor único na nuvem é altamente disponível.** A alta disponibilidade vem do seu projeto, como cópias em duas Zonas de Disponibilidade, não da palavra nuvem.
 - **Tratar "chegar ao mundo todo" como mover dados para o exterior por padrão.** Os dados ficam na Região que você escolhe. Estar em várias Regiões é uma opção, não uma cópia automática.
+:::
 
-## Foco do exame
+:::exam-lens Pontos de verificação do CLF-C02
 
 - Associe uma afirmação de negócio a uma das seis vantagens, por exemplo "sem investimento antecipado" a despesa variável.
 - Diferencie elasticidade, escalabilidade, alta disponibilidade e agilidade em um cenário curto.
 - Reconheça que a economia de escala reduz os preços da AWS, enquanto o dimensionamento correto reduz o seu próprio desperdício.
 - Explique em palavras simples a mudança de CapEx para OpEx.
 - Saiba que as Zonas de Disponibilidade são a base da alta disponibilidade dentro de uma Região.
+:::
 
 ## Resumo
 
