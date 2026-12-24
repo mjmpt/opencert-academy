@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A city council digitisation project stalls in week six. The data protection lead blocks a data migration step, citing retention rules. The delivery lead says the block threatens a grant milestone. Overheard corridor remarks harden into camps, each camp quoting a different clause of the project charter. The project manager has no agreed conflict handling approach in writing, no record of when the disagreement started, and a steering meeting in three days where both leads will present opposing requests for a ruling. The manager must map the sources, read the context, and prepare a resolution path that the steering group can actually adopt.
+:::
 
-## What you need to know
+## Sources and context of project conflict
 
 ### Conflict sources sit in structure, not personality
 
@@ -52,9 +52,8 @@ Judge ground rules by whether a concern can be raised through them without the r
 
 Judge surfacing habits by how early concerns reach the log, measured against the date the underlying step occurs.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the conflict log, its sources, and context notes and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Diagnosing disputes before they harden
 
 Map the digitisation conflict before the steering meeting and prepare the manager's own record of sources and context.
 
@@ -73,7 +72,7 @@ decision right: data protection lead interprets retention, sponsor decides sched
 ground rule test: concern raised in log within 1 working day
 ```
 
-The log entry separates what can be decided by whom, which the corridor version had blurred into a single shouting match. The standard stays with its accountable specialist, while the schedule trade off goes to the sponsor who owns the funding consequence. The ground rule test makes early surfacing measurable, so the manager can show the steering group that the process, not personalities, is being repaired.
+Before the steering meeting in three days, ask the data protection lead to identify the applicable retention clause and provide the interpretation in writing. Keep the migration step paused while that interpretation is unresolved because the scenario says the step is irreversible. In parallel, ask the delivery lead to price the schedule consequence of the nine-day grant deadline and prepare a resequencing option for the sponsor. The lead who interprets the standard should not be pressured to trade it away, and the specialist should not be asked to decide the funding trade-off. The steering decision can then record two separate facts: the retention-compliant path and the sponsor's schedule choice. Add the date, owner, and next check to the conflict log so the teams can see that the dispute has moved from corridor claims to an accountable decision.
 
 | Source | Typical remedy | Wrong remedy |
 |---|---|---|
@@ -81,7 +80,7 @@ The log entry separates what can be decided by whom, which the corridor version 
 | Unclear authority | Name the decision right and escalate | Vote among equal voices |
 | Conflicting standards | Accountable interpretation | Schedule pressure as argument |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Labelling a standards concern as obstruction.** The specialist protecting a legal duty gets blamed for doing the job.
 - **Applying one favourite technique everywhere.** Context decides the response, and a workshop cannot settle a legal interpretation.
@@ -89,18 +88,17 @@ The log entry separates what can be decided by whom, which the corridor version 
 - **Writing ground rules for the team only.** Rules that exempt leadership teach everyone the rules are decorative.
 - **Waiting for the steering meeting to surface facts.** Fresh evidence early beats rehearsed positions late.
 
-## Exam focus
+:::predict Two specialists disagree over whether to use a vendor AI component or build an internal rule engine. Both present valid risk evidence. Is this conflict harmful?
+Not necessarily. Task-focused conflict grounded in evidence improves architectural decisions when managed openly. Address it early through structured trade-off criteria (cost, bias, maintainability, compliance) before it turns into a personal dispute.
+:::
 
+:::warning Distinguish root causes from surface friction
+A sharp tone in a standup often reflects an upstream ambiguity such as unclear ownership, conflicting metrics, or unrealistic deadlines. Diagnose structural sources before coaching individuals on interpersonal habits, and record agreed facts objectively in the issue or conflict log.
+:::
+
+:::exam-lens What the July 2026 ECO tests
 - File every complaint under a structural source before choosing a response.
 - Record decision rights, deadline, reversibility, and relationships as the context for each conflict.
 - Use agreed ground rules so concerns attach to behaviour and process, not to people.
 - Surface disagreements early through a log and a routine slot, while evidence is fresh.
-
-## Summary
-
-- Conflict sources sit in structure, not personality: keep the named owner, the current evidence, and the next review point together in one record.
-- Context decides which response is fair and workable: keep the named owner, the current evidence, and the next review point together in one record.
-- Ground rules turn private frustration into discussable behaviour: keep the named owner, the current evidence, and the next review point together in one record.
-- Early surfacing beats late explosion: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the conflict log, its sources, and context notes in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

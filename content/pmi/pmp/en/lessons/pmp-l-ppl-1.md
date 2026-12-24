@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A regional hospital group starts a project to replace appointment scheduling across nine clinics. The sponsor describes success as fewer empty slots. Clinic managers describe success as shorter phone queues. Surgeons describe success as protected theatre time. The project manager finds three different slide decks in circulation, each claiming to state the project vision, and the steering group cannot agree whether a proposed self service booking feature supports the vision or distracts from it. The manager must build one shared vision sentence, test it against live decisions, and keep it current as clinic priorities shift during rollout.
+:::
 
-## What you need to know
+## Shared vision fundamentals
 
 ### A shared vision names the outcome in plain words
 
@@ -52,9 +52,8 @@ Judge currency by the review date on the vision statement, not by confidence in 
 
 Judge diagnosis by whether you can point to the single term or measure where the repeats diverged.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the shared vision record and its steering decisions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Aligning the team around one outcome
 
 Build the shared vision record for the hospital scheduling project and test it against the disputed self service proposal.
 
@@ -73,7 +72,7 @@ proposal test: self service booking for patients who struggle by phone
 decision rule: approve only if the appointment measure improves
 ```
 
-The artefact turns the vision from a slogan into a decision filter. The measure line stops each clinic group from translating sooner into a private meaning. The owner and review rhythm keep the sentence current when waiting lists replace empty slots as the main constraint. The decision rule gives the steering group a test it can apply to any proposal in under a minute.
+At each steering meeting, compare the empty-slot measure with the same baseline and report it across all nine clinics, not only as a regional total. A regional improvement can hide a clinic where access worsened, so the owner should show both the aggregate result and the clinic-level pattern before asking the group to scale self service. The proposal is not successful merely because the feature shipped or bookings moved online. The decision record should state whether the agreed measure moved, which patients benefited, and what accessibility or phone support evidence remains open. If the six-month target is missed, review the wording and assumptions with clinic representatives before changing the vision; do not lower the target just to describe delivery as success.
 
 | Vision element | Good form | Failure form |
 |---|---|---|
@@ -81,7 +80,7 @@ The artefact turns the vision from a slogan into a decision filter. The measure 
 | Beneficiary | Patients in all nine clinics | Users, unnamed |
 | Measure | Empty slots down 50 percent in 6 months | Success defined at launch only |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Writing the vision as a product list.** Features cannot settle priority disputes because each group imagines a different product behind them.
 - **Treating promotion as a launch event.** A vision used once at kickoff has no force when the first contested decision arrives.
@@ -89,18 +88,17 @@ The artefact turns the vision from a slogan into a decision filter. The measure 
 - **Repeating communication when terms diverge.** More messages with the same ambiguous word deepen the misunderstanding.
 - **Leaving the measure unowned.** Nobody watches the number, so nobody notices when the vision stops matching reality.
 
-## Exam focus
+:::predict Midway through a hybrid rollout, a sub-team optimizes its sprint velocity by skipping accessibility checks that belong to the shared product vision. What should the project manager revisit first?
+Revisit the shared vision and Definition of Done with the whole team so local efficiency targets stay anchored to the customer outcome everyone agreed to deliver.
+:::
 
+:::warning Keep vision statements testable
+A slogan that cannot resolve a real trade-off between scope, speed, and quality fails when delivery pressure rises. Anchor the vision in measurable success criteria and revisit it whenever sponsors, regulations, or key AI assumptions shift.
+:::
+
+:::exam-lens What the July 2026 ECO tests
 - State beneficiary, outcome, measure, and horizon in one sentence a stakeholder can repeat.
 - Use the vision as the opening test for every contested proposal, in public.
 - Review the vision at gates and after major external change, and date the change.
 - When repeats diverge, find the exact term or measure that caused it and fix that term.
-
-## Summary
-
-- A shared vision names the outcome in plain words: keep the named owner, the current evidence, and the next review point together in one record.
-- Promoting the vision means using it in decisions: keep the named owner, the current evidence, and the next review point together in one record.
-- Keeping the vision current is a managed activity: keep the named owner, the current evidence, and the next review point together in one record.
-- Misunderstanding usually traces to a hidden root cause: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the shared vision record and its steering decisions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
