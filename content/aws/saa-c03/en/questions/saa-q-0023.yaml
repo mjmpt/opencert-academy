@@ -6,7 +6,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Fifty Linux render nodes across two AZs must read and write the same project files at the same time."
+scenario: "Fifty Linux render nodes across two AZs must read and write the same project files at the same time. The render software is configured to mount storage over NFSv4.1."
 question: "Which storage fits?"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -19,7 +19,7 @@ explanation:
   wrong:
     b: "A gp3 volume does not support EBS Multi-Attach. A gp3 Multi-AZ standby cannot read or write the data until failover, so it cannot provide simultaneous shared file access."
     c: "Local and temporary."
-    d: "That is SMB for Windows clients."
+    d: "FSx for Windows File Server provides SMB file shares, including for supported Linux clients. This workload requires NFSv4.1."
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
     title: "What is Amazon Elastic File System?"
@@ -33,6 +33,14 @@ sources:
     title: "Amazon EBS Multi-AZ volumes"
     checked: 2026-12-23
     expect: ["standby replica", "fail over"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html
+    title: "How Amazon EFS works (Amazon EFS User Guide)"
+    checked: 2026-12-24
+    expect: ["NFSv4.1 client", "concurrently from multiple NFS clients"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/supported-fsx-clients.html
+    title: "Accessing your data (Amazon FSx for Windows File Server User Guide)"
+    checked: 2026-12-24
+    expect: ["Server Message Block (SMB) protocol", "Amazon Linux"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

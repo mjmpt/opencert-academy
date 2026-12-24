@@ -1,7 +1,7 @@
 id: saa-q-0023
 exam: saa-c03
 lang: fr
-scenario: "Cinquante nœuds de rendu Linux répartis sur deux zones de disponibilité doivent lire et écrire simultanément les mêmes fichiers de projet."
+scenario: "Cinquante nœuds de rendu Linux répartis sur deux zones de disponibilité doivent lire et écrire simultanément les mêmes fichiers de projet. Le logiciel de rendu est configuré pour monter le stockage avec NFSv4.1."
 question: "Quel stockage convient ?"
 options:
   - { id: a, text: "Amazon EFS" }
@@ -13,4 +13,4 @@ explanation:
   wrong:
     b: "Un volume gp3 ne prend pas en charge EBS Multi-Attach. La réplique de secours d'un volume gp3 Multi-AZ ne peut accéder aux données en lecture ou en écriture qu'après le basculement. Elle ne fournit donc pas un partage de fichiers simultané."
     c: "Local et temporaire."
-    d: "Il utilise SMB pour les clients Windows."
+    d: "FSx for Windows File Server fournit des partages SMB, y compris pour les clients Linux compatibles. Ce système de rendu exige NFSv4.1."
