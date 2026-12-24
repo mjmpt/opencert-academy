@@ -1,14 +1,182 @@
 ---
 id: clf-l-2.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.4]
 lang: fr
 title: "Services de sécurité : Shield, WAF, GuardDuty, Inspector, Security Hub et où trouver de l'aide"
 summary: "Quel service AWS bloque les attaques, lequel détecte les menaces, lequel trouve les vulnérabilités ou les données sensibles, comment s'articulent les contrôles réseau, et où se trouvent les conseils et les produits de sécurité."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html
+    title: "AWS Shield (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DDoS"]
+  - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+    title: "AWS WAF (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["web application firewall"]
+  - url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    title: "What is Amazon GuardDuty? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["threat detection"]
+  - url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+    title: "What is Amazon Inspector? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["vulnerability", "Amazon EC2 instances", "container images in Amazon ECR", "Lambda functions"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+    title: "What is AWS Security Hub? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["security posture"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-11-24
+    expect: ["close security gaps"]
+  - url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html
+    title: "What are Security Hub and Security Hub CSPM?"
+    checked: 2026-12-24
+    expect: ["Security Hub CSPM", "Security Hub", "GuardDuty", "Inspector"]
+  - url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+    title: "What is Amazon Macie?"
+    checked: 2026-12-24
+    expect: ["sensitive data", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Plan de réponse après une mauvaise semaine
+Une billetterie en ligne traverse trois journées difficiles. Mardi, une attaque DDoS volumétrique survient pendant une vente de concert. Mercredi, les journaux révèlent des identifiants divulgués utilisés depuis une adresse IP malveillante. Jeudi, une bibliothèque vulnérable obsolète apparaît sur deux serveurs web EC2. L’équipe doit choisir le service de protection, de détection, d’analyse ou d’agrégation adapté et conserver des éléments de preuve sûrs.
+:::
 
-Une billetterie en ligne traverse une mauvaise semaine. Le mardi, un afflux de trafic frappe le site pendant la vente d'un grand concert. Le mercredi, ses journaux montrent des appels d'API venant d'une plage d'adresses IP connue pour ses attaques, avec une clé d'accès qui ne devrait servir que depuis le bureau. Le jeudi, une analyse signale une bibliothèque obsolète présentant une vulnérabilité connue sur deux instances EC2. Le vendredi, le RSSI demande au responsable des opérations un plan : quel service AWS traite chaque problème, comment l'équipe voit tous les constats au même endroit, et où obtenir de l'aide la prochaine fois.
+## De la protection en périphérie à la visibilité centralisée
+
+```oca-walkthrough
+{
+  "id": "clf-l-2-4-security-pipeline",
+  "mode": "flow",
+  "platform": "AWS Layered Security Architecture",
+  "title": "Associer DDoS, attaques web, menaces actives et CVE aux services AWS adaptés",
+  "caption": "Shield absorbe les inondations DDoS, WAF filtre le trafic HTTP malveillant, GuardDuty détecte les menaces actives dans les journaux, Inspector analyse les vulnérabilités logicielles et Security Hub agrège les constats.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "sh",
+      "role": "Protection DDoS",
+      "label": "AWS Shield"
+    },
+    {
+      "id": "waf",
+      "role": "Filtre HTTP L7",
+      "label": "AWS WAF"
+    },
+    {
+      "id": "gd",
+      "role": "Détection des menaces",
+      "label": "Amazon GuardDuty"
+    },
+    {
+      "id": "insp",
+      "role": "Analyse CVE",
+      "label": "Amazon Inspector"
+    },
+    {
+      "id": "hub",
+      "role": "Vue centralisée",
+      "label": "AWS Security Hub"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sh",
+      "to": "waf",
+      "label": "trafic L3/L4 sain"
+    },
+    {
+      "from": "waf",
+      "to": "gd",
+      "label": "journaux d’exécution"
+    },
+    {
+      "from": "gd",
+      "to": "hub",
+      "label": "constats de menace"
+    },
+    {
+      "from": "insp",
+      "to": "hub",
+      "label": "constats CVE"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Absorber les attaques DDoS volumétriques à la périphérie (AWS Shield)",
+      "note": "Shield Standard est automatique et gratuit pour tous les comptes AWS. Il protège les couches L3/L4 sur CloudFront et Route 53. Shield Advanced est payant et ajoute des mesures d’atténuation, l’accès à Shield Response Team (SRT) et une protection contre certains coûts de montée en charge DDoS.",
+      "activeNodes": [
+        "sh"
+      ],
+      "states": {
+        "sh": "DDoS atténué"
+      },
+      "badge": "Shield absorbe les attaques volumétriques ; WAF inspecte les requêtes HTTP."
+    },
+    {
+      "label": "2. Filtrer les requêtes HTTP malveillantes et les bots (AWS WAF)",
+      "note": "Associé à CloudFront, Application Load Balancer ou API Gateway, AWS WAF peut bloquer l’injection SQL, XSS, bots malveillants, trafic géobloqué et adresses IP de scraping à débit élevé.",
+      "activeNodes": [
+        "sh",
+        "waf"
+      ],
+      "activeEdge": "sh->waf",
+      "states": {
+        "waf": "Règles SQLi et débit"
+      },
+      "badge": "AWS Firewall Manager aide à appliquer les règles WAF/Shield dans AWS Organizations."
+    },
+    {
+      "label": "3. Détecter les compromissions actives à partir des journaux (Amazon GuardDuty)",
+      "note": "GuardDuty analyse CloudTrail, VPC Flow Logs et les journaux DNS avec du renseignement sur les menaces et du machine learning. Il peut signaler des clés compromises, du minage de cryptomonnaie ou des adresses IP malveillantes sans agent principal à installer.",
+      "activeNodes": [
+        "gd"
+      ],
+      "states": {
+        "gd": "Clé volée signalée"
+      },
+      "badge": "GuardDuty est régional : activez-le dans chaque Région utilisée."
+    },
+    {
+      "label": "4. Analyser EC2, les images ECR et Lambda à la recherche de CVE (Amazon Inspector)",
+      "note": "Inspector analyse en continu les instances EC2, images de conteneur ECR et fonctions Lambda prises en charge pour détecter les vulnérabilités connues et expositions réseau involontaires. Une nouvelle CVE peut déclencher une nouvelle analyse.",
+      "activeNodes": [
+        "insp"
+      ],
+      "states": {
+        "insp": "CVE dans une bibliothèque obsolète"
+      },
+      "badge": "Pour découvrir des données personnelles sensibles dans S3, associez Amazon Macie."
+    },
+    {
+      "label": "5. Agréger les constats et l’état de sécurité (AWS Security Hub)",
+      "note": "Security Hub rassemble les constats de GuardDuty, Inspector, Macie et d’outils partenaires dans une vue intercomptes comparée aux normes de sécurité. Amazon Detective aide à examiner les causes.",
+      "activeNodes": [
+        "gd",
+        "insp",
+        "hub"
+      ],
+      "activeEdge": "insp->hub",
+      "states": {
+        "hub": "Vue de sécurité unifiée"
+      },
+      "badge": "Les alertes dispersées deviennent une file d’actions avec des priorités."
+    }
+  ]
+}
+```
 
 ## Ce qu'il faut savoir
 
@@ -65,7 +233,6 @@ Les services de sécurité d'AWS se répartissent en quelques groupes. Apprendre
 
 Le responsable des opérations rédige le plan sous forme de tableau de problèmes et de contrôles, puis décrit les étapes de mise en place.
 
-```text
 Problème                       Service             Action
 Mardi : afflux de trafic        Shield Standard     déjà actif, automatique
                                 Shield Advanced     évaluer pour les jours de soldes
@@ -75,13 +242,12 @@ Mercredi : appels d'IP suspectes GuardDuty           activer dans toutes les Ré
 Jeudi : bibliothèque vulnérable Inspector           activer l'analyse EC2 et ECR
                                 Systems Manager     correctif lors de la prochaine fenêtre de changement
 Vendredi : vue unique           Security Hub        activer, ajouter GuardDuty et Inspector
-```
 
 ### Activer la détection
 
 Depuis la CLI, l'équipe active GuardDuty dans la Région principale :
 
-```text
+```bash
 aws guardduty create-detector --enable --region eu-west-1
 ```
 
@@ -118,3 +284,15 @@ La clé d'accès mentionnée dans le constat est désactivée immédiatement, et
 - GuardDuty détecte les menaces à partir des journaux ; Inspector trouve les vulnérabilités ; Macie trouve les données sensibles.
 - Security Hub regroupe les constats et vérifie la posture selon des normes.
 - Trusted Advisor, la documentation AWS et Marketplace sont les principaux lieux d'aide et de produits de sécurité.
+
+:::predict Avant de vérifier : quel service repère automatiquement les bibliothèques obsolètes avec des CVE sur EC2 et les images ECR, et lequel découvre des données d’identité sensibles exposées dans des buckets S3 ?
+Amazon Inspector analyse les vulnérabilités logicielles sur EC2, ECR et Lambda. Amazon Macie découvre des données sensibles dans Amazon S3 et aide à examiner la posture d’accès des buckets.
+:::
+:::warning Confusions fréquentes entre services de sécurité
+- Shield atténue les attaques DDoS ; WAF filtre les requêtes HTTP/HTTPS et applique les règles de débit.
+- GuardDuty détecte les menaces actives dans les signaux et journaux ; Inspector analyse les vulnérabilités logicielles et l’exposition réseau.
+- Shield Standard est automatique et gratuit ; Shield Advanced est l’offre payante avec des capacités supplémentaires.
+:::
+:::exam-lens CLF-C02 Domain 2 (clf-2.4) checkpoints
+DDoS : Shield. SQLi, XSS et limitation de débit : WAF. Menace active dans les journaux : GuardDuty. CVE EC2/ECR/Lambda : Inspector. Données sensibles S3 : Macie. Investigation : Detective. Agrégation : Security Hub. Trusted Advisor formule des recommandations ; Marketplace propose des produits tiers.
+:::
