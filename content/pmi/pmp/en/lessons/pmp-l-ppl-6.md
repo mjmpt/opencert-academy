@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A municipal permitting service redesign serves residents who apply for building permits and internal staff who process them. Residents expect a decision in fifteen days. The council charter promises twenty. Processing staff expect the new workflow to remove duplicate data entry, which the first release does not do. Satisfaction surveys show residents content with clearer forms while staff frustration grows, and an external developer association publishes criticism that the project is slow. The service manager must track both customer groups expectations separately, monitor satisfaction with evidence, and respond with visible adjustments rather than a single reassuring newsletter.
+:::
 
-## What you need to know
+## Managing evolving stakeholder expectations
 
 ### Internal and external customers expect different things
 
@@ -52,9 +52,8 @@ Judge monitoring by whether each expectation has a survey measure plus a behavio
 
 Judge response by whether stakeholders can trace their raised expectation to a dated action.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the dual expectation tracker and response log and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Closing perception gaps early
 
 Build the dual customer expectation tracking and monthly response cycle for the permitting redesign.
 
@@ -78,11 +77,11 @@ The tracker keeps the two customer groups visible side by side, which the blende
 
 | Customer group | Key expectation | Current evidence |
 |---|---|---|
-| Residents | Decision within 20 days | Median 17 days |
+| Residents | Decision within 15 days; charter limit 20 days | Median 17 days |
 | Processing staff | No duplicate entry | Macro shipped, fix in release 2 |
 | Developers | Predictable timing | Median data published |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Averaging satisfaction across groups.** A blended amber hides the red group that will break the launch.
 - **Trading expectations silently under pressure.** The gap surfaces later as betrayal, at maximum cost.
@@ -90,18 +89,73 @@ The tracker keeps the two customer groups visible side by side, which the blende
 - **Listening without responding.** Sessions that change nothing teach stakeholders to stop raising concerns.
 - **One message for all customers.** Residents, staff, and developers need different facts, channels, and dates.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-ppl-6-stakeholder-expectation",
+  "type": "branch",
+  "title": "Manage shifting stakeholder expectations",
+  "prompt": "Select the response that keeps stakeholder trust grounded in verified evidence.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "A key executive expects a full production AI feature next month, though the approved release baseline delivers only a read-only pilot. What should you do?",
+      "choices": [
+        {
+          "label": "Meet promptly with the executive, show the baselined scope, and review formal change options",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Misalignment resolved early",
+          "explain": "Transparent comparison against the approved baseline resets expectations without hiding delivery reality."
+        },
+        {
+          "label": "Promise to squeeze the full AI feature into the sprint informally",
+          "verdict": "avoid",
+          "outcome": "Triggers scope creep and burnout",
+          "explain": "Informal commitments break governance and erode trust when deadlines slip."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "After resetting expectations, how should you keep that executive aligned during the next three iterations?",
+      "choices": [
+        {
+          "label": "Invite them to sprint reviews with tailored milestone metrics and risk updates",
+          "verdict": "best",
+          "outcome": "Sustained visible alignment",
+          "explain": "Regular demonstrations of real increments prevent surprise expectation gaps."
+        },
+        {
+          "label": "Send only a green RAG summary email with no demo",
+          "verdict": "avoid",
+          "outcome": "Hides perception gaps",
+          "explain": "Optimistic status summaries fail to surface real product feedback early."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict After a demo, an operations stakeholder remarks that they assumed legacy reporting exports would stay unchanged during phase one, even though deprecation was approved in the charter. What should you do next?
+Acknowledge the perception gap calmly, review the approved scope baseline together, confirm the business impact of changing the transition sequence, and route any requested scope adjustment through integrated change control rather than promising informal side work.
+:::
+
+:::warning Never rely on silence as acceptance
+When a stakeholder stops replying to updates before a major release, treat silence as a risk signal rather than approval. Confirm readiness directly through structured sign-off reviews, live demonstrations, and documented operational checklists.
+:::
+
+### Record a permitting release decision with owners and evidence
+
+At the month-four gate, the service manager should not describe the rollout as fully meeting resident expectations: the current median decision time is 17 days, two days slower than the 15-day resident target, although it is three days inside the council charter’s 20-day limit. The recommendation is to release the clearer application form only if the operations lead confirms that the interim data-entry macro is available to every processing team and the release checklist records the remaining duplicate-entry gap. This keeps the current value visible without silently changing the charter or pretending that the staff outcome is complete.
+
+The service manager owns the gate decision and records the resident target, charter limit, current median, survey result, and 6 percent form-abandonment rate in the expectation tracker. The operations lead owns macro access and the rework measure, which has fallen from 31 to 19 loops per week. The product owner owns the full duplicate-entry removal in release two and publishes its target date in the release note. The communications lead responds to the developer association within one week using the same median and the next review date, then corrects any outdated published figure without arguing about perception.
+
+For the next monthly review, residents’ survey and abandonment data stay separate from staff survey and rework data. A decision is escalated if the median rises above the 20-day charter limit, if the macro is unavailable to a processing team, or if rework returns toward the 31-loop baseline. The project can then delay the affected workflow or add support capacity, with the accountable owner and date recorded. A green combined satisfaction score is not a release criterion because it can conceal a red customer group.
+
+:::exam-lens What the July 2026 ECO tests
 - Track internal and external customer expectations separately, in each group own terms.
 - Test every delivery trade off against both lists, and record gaps with compensating actions.
 - Monitor satisfaction with behavioural measures beside surveys, monthly.
 - Respond visibly and traceably, so raised expectations produce dated actions.
-
-## Summary
-
-- Internal and external customers expect different things: keep the named owner, the current evidence, and the next review point together in one record.
-- Alignment to expectations must survive delivery pressure: keep the named owner, the current evidence, and the next review point together in one record.
-- Satisfaction monitoring needs behavioural evidence: keep the named owner, the current evidence, and the next review point together in one record.
-- Responding visibly closes the expectation loop: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the dual expectation tracker and response log in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A hospital group signs a contract to deliver an electronic patient record for outpatient clinics. The scope statement promises registration, scheduling, and notes. Six weeks into design, clinic managers request waiting room displays, billing code prompts, and automatic referral letters, each described as a small addition. The supplier prices each as a change. The sponsor insists the contract already covers anything a modern record system does. The project manager must produce a scope definition precise enough to settle inclusions and exclusions, obtain recorded stakeholder agreement, and give every later addition a fair and visible route.
+:::
 
-## What you need to know
+## Defining and agreeing project scope
 
 ### Scope definition separates included, excluded, and assumed
 
@@ -52,9 +52,8 @@ Judge boundary testing by whether borderline items were classified in writing wi
 
 Judge management by whether every new request is classified against the baseline within one review cycle.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the scope baseline and its acceptance record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Locking requirements before execution
 
 Define the patient record scope, test its boundary with stakeholders, and secure recorded agreement.
 
@@ -82,7 +81,7 @@ The baseline turns the month nine argument into a week seven lookup. The exclude
 | Excluded | Referral letters | Unpaid scope growth |
 | Assumed | Workstation readiness | Blame for failed conditions |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Scope as prose only.** Ambiguous statements let every party carry a private version into build.
 - **Agreement by applause.** Unrecorded acceptance evaporates at the first disputed invoice.
@@ -90,18 +89,27 @@ The baseline turns the month nine argument into a week seven lookup. The exclude
 - **Optional boundary testing.** Divergence discovered in month nine costs ten times the week six fix.
 - **Refusing all additions.** A boundary that never admits priced change invites corridor creep instead.
 
-## Exam focus
+:::predict A team starts designing architecture before confirming which features are explicitly **out of scope** for release one. What risk immediately rises?
+Unbounded requirements expansion and conflicting stakeholder assumptions. Document explicit exclusions alongside acceptance criteria and assumptions so every team member and sponsor shares the same boundary.
+:::
 
+:::warning Requirements traceability prevents orphan work
+Link every major requirement from business objective through deliverable, test case, and acceptance sign-off. Traceability catches both missing mandatory obligations and gold-plated features nobody requested.
+:::
+
+### Aligning acceptance criteria with users
+
+Write requirement acceptance criteria in observable, testable language that QA engineers, end users, and sponsors interpret identically. Including negative cases, accessibility standards, privacy safeguards, and performance targets early keeps requirements disputes out of final acceptance testing.
+
+### Close the scope baseline before design expands
+
+The project manager owns the scope baseline and the request log. The sponsor owns funding and the final boundary decision, the four clinic leads own clinical workflow acceptance, and the supplier confirms what its delivery estimate covers. Before design proceeds beyond the week seven gate, the manager conducts the ten-item boundary test with each decision-right group and records each classification against the same numbered scope version. The waiting room displays, billing prompts, referral letters, and text reminders stay explicitly excluded in version one unless the authorized change route approves them. Any disagreement is recorded with its impact and sent to the sponsor for a dated ruling; meeting attendance or verbal enthusiasm does not count as acceptance.
+
+The acceptance packet contains the included, excluded, assumption, and constraint lists; the ten borderline classifications; and dated approval from the sponsor, all four clinic leads, and the supplier. It also shows the clinic workstation readiness assumption tied to the March network survey and identifies who will verify it before deployment. For each of the first three addition requests, the request log records the baseline clause checked, whether the item is inside or outside scope, the priced schedule and cost options when outside, the decision owner, and the decision date. The project manager reviews new requests at each design gate and returns an initial classification within one review cycle. A request may proceed as planned work only when it matches the accepted baseline. A genuine addition proceeds only after approval and a corresponding baseline update, so the supplier does not build an unfunded feature and the clinic does not discover an omitted workflow at go live.
+
+:::exam-lens What the July 2026 ECO tests
 - Define included, excluded, assumptions, and constraints as separate testable lists.
 - Test the boundary with concrete borderline items from each stakeholder group.
 - Record dated acceptance from every decision right holder against one scope version.
 - Manage scope continuously: classify requests against the baseline and price genuine changes.
-
-## Summary
-
-- Scope definition separates included, excluded, and assumed: keep the named owner, the current evidence, and the next review point together in one record.
-- Agreement means recorded acceptance by decision right holders: keep the named owner, the current evidence, and the next review point together in one record.
-- Boundaries are tested with concrete examples early: keep the named owner, the current evidence, and the next review point together in one record.
-- Scope is managed continuously after agreement: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the scope baseline and its acceptance record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Three months into museum delivery, the integrated plan exists but decisions still arrive by anecdote. The build lead reports the shell is fine. The exhibit lead reports visitors will love the prototypes. The finance lead reports spend is broadly on track. Each report uses different numbers, different dates, and different definitions of done. The sponsor asks a simple question the programme cannot answer: based on the plan, what should we decide differently this month. The programme manager must install a delivery rhythm and a fit for purpose data set so plan based decisions replace anecdote at each governance point.
+:::
 
-## What you need to know
+## Delivery decisions and performance data
 
 ### Delivery planning turns the integrated plan into a rhythm
 
@@ -52,9 +52,8 @@ Judge analysis by whether each variance carries a cause, options, and a recommen
 
 Judge alignment by whether recent decisions trace into updated plan lines within one cycle.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the delivery cadence, data dictionary, and decision pack and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Tailoring governance with real metrics
 
 Install the delivery cadence and decision data set for the museum programme, then run the first sponsor decision cycle.
 
@@ -82,7 +81,7 @@ The pack converts three conflicting anecdotes into one traceable decision. The d
 | Milestone variance | Integrated schedule | Build contingency use |
 | Commitment spend | Finance system | Budget reallocation |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Anecdote governance.** Conflicting impressions replace plan evidence at every sponsor meeting.
 - **Data defined during arguments.** Each side exports a different basis and the meeting becomes a definitions debate.
@@ -90,18 +89,27 @@ The pack converts three conflicting anecdotes into one traceable decision. The d
 - **Decisions that never reach the plan.** Approved changes orphaned in minutes corrupt every downstream date.
 - **Cadence by crisis.** Evidence assembled only under pressure arrives too late to correct cheaply.
 
-## Exam focus
+:::predict A stakeholder asks why two separate teams report different "percent complete" numbers for the same hybrid program. What is the root cause?
+Inconsistent measurement definitions. Standardize objective work performance metrics (completed accepted deliverables, burnup charts, earned value milestones) so leadership reviews comparable evidence instead of subjective estimates.
+:::
 
+:::warning Separate raw data from actionable information
+Dumping uncontextualized spreadsheets onto steering committees slows decisions. Present concise trend indicators, variance explanations, forecasted impacts, and clear decision options tailored to the governance audience.
+:::
+
+### Turning metrics into timely decisions
+
+Select a compact scorecard combining leading indicators (blocked items, defect discovery rate, assumption changes) with lagging indicators (CPI, SPI, accepted deliverables). Reviewing both together lets leadership adjust plans early rather than merely describing past misses after budgets are already spent.
+
+### Close the first sponsor decision cycle with traceable evidence
+
+The programme manager owns the decision calendar and the integrated data dictionary. Component leads own the source measures: the exhibit lead reports prototype dwell time and demo outcomes, the build lead reports milestone variance and seam readiness, and finance reports spend on the agreed commitment basis. The manager checks definitions before the monthly pack is issued, so no lead can change the denominator or status rule during the meeting. Evidence is due before the sponsor decision point, not assembled afterward. The exhibit demos remain on their three-week rhythm, build reviews stay monthly, and joint integration reviews occur at seam dates where a choice can still protect downstream work.
+
+For this cycle, the pack must show the observed dwell time at 40 percent below target, the cause supported by prototype evidence, and the three options with cost and schedule consequences. The recommendation is the six-week interaction redesign at 85k from retained contingency. The sponsor owns the funding decision; the exhibit lead owns the redesign outcome and test plan; the programme manager owns propagation into the integrated plan and budget. Acceptance is measurable: the sponsor records a decision against the pack, the data dictionary names a definition, source, owner, and refresh date for every measure, and the approved choice appears in plan v4 and the budget baseline within one cycle. The manager then samples five recent decisions. All five must link from a dated decision record to the changed plan line or an explicit accepted-variance record. A missing link is assigned to the artifact owner before the next monthly review.
+
+:::exam-lens What the July 2026 ECO tests
 - Translate the integrated plan into a delivery cadence with fixed decision points.
 - Define each measure once: definition, source, owner, refresh date.
 - Analyse variance into causes, options, and a recommendation for the named decision maker.
 - Propagate every significant decision into the integrated plan within one cycle.
-
-## Summary
-
-- Delivery planning turns the integrated plan into a rhythm: keep the named owner, the current evidence, and the next review point together in one record.
-- Data collection must match the decisions it feeds: keep the named owner, the current evidence, and the next review point together in one record.
-- Analysis converts data into options and recommendations: keep the named owner, the current evidence, and the next review point together in one record.
-- Plan alignment is rechecked after every significant decision: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the delivery cadence, data dictionary, and decision pack in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

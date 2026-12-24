@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A regional rail operator introduces a new rostering system for 640 drivers and guards. Depot managers need rosters two weeks ahead. Union representatives need duty change patterns four weeks ahead. Drivers need personal notifications at least 48 hours before a changed duty. The project team meanwhile emails a weekly PDF that nobody opens, holds meetings drivers cannot attend during shifts, and discovers a serious misunderstanding about weekend duties only from a union grievance. The project manager must design a communication strategy per audience, build feedback loops that actually return answers, and produce reports each audience uses rather than files.
+:::
 
-## What you need to know
+## Communication planning and channel discipline
 
 ### Strategy starts from audience decisions, not from channels
 
@@ -52,9 +52,8 @@ Judge a loop by the percentage of inputs answered within the stated norm, sample
 
 Judge reports by whether each has a named decision audience, a fixed template, and a versioned record.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the communication matrix and loop closure sample and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Keeping messages timely and verifiable
 
 Design the communication strategy, feedback loops, and reporting products for the rail rostering rollout.
 
@@ -82,7 +81,7 @@ The matrix replaces the unread weekly PDF with decision timed products per audie
 | Depot managers | Roster planning | 2 weeks |
 | Drivers | Personal planning | 48 hours |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Starting from channels.** A weekly PDF designed for senders convenience reaches nobody decision in time.
 - **Broadcast with no return path.** Misunderstandings surface as grievances instead of feedback.
@@ -90,18 +89,90 @@ The matrix replaces the unread weekly PDF with decision timed products per audie
 - **One report for everyone.** Governance needs decisions, depots need exceptions, and drivers need personal notice.
 - **Unversioned distribution lists.** Auditors and successors cannot reproduce who was told what and when.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-8-comm-planning",
+  "mode": "flow",
+  "platform": "PMI Communication Management",
+  "title": "Targeted project communication feedback loop",
+  "caption": "Turning raw project data into audience-appropriate messages with confirmed understanding.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "aud",
+      "label": "Audience Needs",
+      "sub": "Who needs what & when"
+    },
+    {
+      "id": "fmt",
+      "label": "Method & Channel",
+      "sub": "Push, pull, interactive"
+    },
+    {
+      "id": "send",
+      "label": "Deliver Message",
+      "sub": "Clear, concise, factual"
+    },
+    {
+      "id": "fb",
+      "label": "Confirm Receipt",
+      "sub": "Feedback loop"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Define Audience Needs",
+      "note": "Determine exact information needs, frequency, and format for sponsors, team members, and external partners.",
+      "activeNodes": [
+        "aud"
+      ]
+    },
+    {
+      "label": "2. Pick Channel",
+      "note": "Use interactive meetings for complex decisions, push updates for alerts, and pull repositories for detailed reports.",
+      "activeNodes": [
+        "fmt"
+      ]
+    },
+    {
+      "label": "3. Craft & Send",
+      "note": "Tailor detail level to the decision maker without burying key risks inside jargon.",
+      "activeNodes": [
+        "send"
+      ]
+    },
+    {
+      "label": "4. Confirm Understanding",
+      "note": "Verify key takeaways and actions were received and understood, adjusting the communication plan if confusion recurs.",
+      "activeNodes": [
+        "fb"
+      ]
+    }
+  ]
+}
+```
 
+:::predict An executive sponsor complains they missed a critical vendor slip buried on page four of a detailed weekly engineering PDF. What communication update fixes this?
+Adjust the communication management plan to match audience needs: deliver a concise one-page executive summary highlighting red/amber variances, decisions required, and owner dates via push update, while linking the detailed technical report inside a shared pull repository.
+:::
+
+:::warning Confirm understanding, not just delivery
+Sending an email proves transmission, not comprehension. For high-impact scope, compliance, AI governance, or schedule messages, use interactive confirmation asking affected leads to restate next actions, dates, and dependencies in their own words.
+:::
+
+### Make the rail communication matrix operational
+
+For the next rostering release, the communications lead owns one versioned matrix rather than sending the same weekly PDF to every audience. The union representatives receive proposed duty patterns four weeks ahead through the formal pack, with a monthly session and written minutes as their return path. Depot managers receive the roster pack two weeks ahead in the scheduling system and by email; comments are assigned to a named depot-planning owner, with a two-working-day response norm. Each driver receives an individual change notice at least 48 hours before the change, with a short-code reply that the duty manager checks during the same shift.
+
+The decision evidence is not simply a sent timestamp. The communications lead samples whether each channel produced a response within its stated norm and records the week-six result of 94 percent. The remaining six percent is reviewed by audience and reason; a missed response from a depot that must publish a roster is escalated before the two-week planning window closes. A driver reply that indicates a misunderstanding is routed to the duty manager that shift, not left in a general mailbox. Union pattern concerns are answered in the monthly session and captured in minutes so the negotiation record is reproducible.
+
+The programme manager owns the monthly steering pack, which uses a fixed template with milestone status, budget variance, top risks, and decisions required. The depot product stays daily and exception-based, listing only roster changes. The comms owner reviews distribution lists and templates weekly, versions each change, and records the source of any wording correction. In week six, drivers reported that the weekend-duty text was misleading. The owner changed the template within the week and sent a correction to all depots with the reason attached. This is a closed loop because the audience can see the effect of its feedback.
+
+A release is ready only when the three lead times are met, every outbound channel has a staffed return path, and the open responses have named owners. If the short-code service has not been tested or the depot comments have no assigned owner, the project should fix that gap before sending the notices. The one-page steering summary can point to the detailed pack in the shared repository, but it should put the vendor slip, variance, required decision, and owner date on the first page so an executive does not have to discover a critical issue on page four.
+
+:::exam-lens What the July 2026 ECO tests
 - Design communication from audience decisions, with lead times those decisions require.
 - Pair every outbound channel with an owned return path and a stated response norm.
 - Close loops visibly by logging answers and changing content when feedback warrants it.
 - Produce fixed template reports for governance and tailored products for operational audiences.
-
-## Summary
-
-- Strategy starts from audience decisions, not from channels: keep the named owner, the current evidence, and the next review point together in one record.
-- Transparency and collaboration need two way channels: keep the named owner, the current evidence, and the next review point together in one record.
-- Feedback loops must close visibly and quickly: keep the named owner, the current evidence, and the next review point together in one record.
-- Reporting requirements and governance shape the products: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the communication matrix and loop closure sample in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
