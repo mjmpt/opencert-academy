@@ -161,6 +161,7 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 - **すべてのサービスがすべてのプログラムの対象だと決めつけること。** フレームワークごとの対象サービス一覧を確認する必要があります。
 - **CloudWatch を監査ログとして扱うこと。** CloudWatch はメトリクス、ログ、アラーム向けであり、API 操作の監査記録は CloudTrail です。
 
+:::
 :::exam-lens CLF-C02 Domain 2 (clf-2.2) の確認点
 
 - AWS Artifact が AWS のコンプライアンスレポートと契約をオンデマンドで提供することを知っておく。
@@ -168,6 +169,7 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,Attribut
 - 転送中および保存時の暗号化と、鍵管理における AWS KMS の役割を説明できるようにする。
 - フレームワークに対応付けた継続的な証跡収集サービスとして AWS Audit Manager を識別する。
 - コンプライアンス要件はサービスおよびプログラムごとに異なることを理解する。
+:::
 
 
 - AWS Artifact では、AWS の監査レポートの無料ダウンロードや契約への同意ができます。
@@ -213,4 +215,3 @@ aws configservice get-resource-config-history \
 ```
 
 CloudTrail の結果が空なら、何も起きなかったと結論する前にリージョン、イベント名、時間範囲、90 日の制限を確認します。Config がリソース未記録を返した場合は、履歴がクリーンだとは言えません。顧客固有のアカウント ID は保護された監査保管先に保存し、教材ページに公開しません。
-:::

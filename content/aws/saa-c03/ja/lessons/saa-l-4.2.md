@@ -97,4 +97,3 @@ AWS Gravitonへの移行では、削減額を見積もる前にapplication archi
 ## 契約日程に照らして購入判断を確認する
 
 現行applicationの終了日、移行予定、財務部の承認予定日を記録します。移行期間の重複中に対象となる利用を予測します。旧環境の終了後にutilizationを再計算し、一時的な移行peakを根拠に複数年commitmentを結ばないようにします。料金commitmentを見直してもcapacity reservationが必要な需要は記録しておきます。
-:::

@@ -61,6 +61,40 @@ func TestPredictRequiresAnswer(t *testing.T) {
 	}
 }
 
+func TestMissingCalloutClosersDoNotHideLaterExercises(t *testing.T) {
+	body := ":::brief Ticket\n" +
+		"```oca-walkthrough\n" +
+		`{"id":"w1","mode":"portal","title":"Review","steps":[{"label":"Inspect the queue","note":"Read the item status"}]}` +
+		"\n```\n\n" +
+		":::predict What changes?\nThe other items stay pending.\n" +
+		":::warning Inspect only the active item\nCheck its state first.\n:::\n"
+	res, err := renderLessonBody([]byte(body), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Problems) != 2 || res.Problems[0] != "unclosed :::brief callout block" ||
+		res.Problems[1] != "unclosed :::predict callout block" {
+		t.Fatalf("expected both missing callout closers, got %v", res.Problems)
+	}
+	if !strings.Contains(res.HTML, `data-wid="w1"`) || !strings.Contains(res.HTML, `class="callout-warn"`) {
+		t.Fatal("a missing callout closer hid a later exercise or warning")
+	}
+}
+
+func TestCalloutMarkerInsideFencedExample(t *testing.T) {
+	body := ":::brief Ticket\n```text\n:::\n:::warning example\n```\n:::\n:::"
+	res, err := renderLessonBody([]byte(body), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Problems) != 1 || res.Problems[0] != "unexpected ::: callout closing marker" {
+		t.Fatalf("expected only the stray closer outside the example, got %v", res.Problems)
+	}
+	if !strings.Contains(res.HTML, `class="callout-scenario"`) {
+		t.Fatal("the enclosing callout did not render")
+	}
+}
+
 func TestWalkthroughEnforcesTrademarkAndBounds(t *testing.T) {
 	missingTM := "```oca-walkthrough\n" + `{
   "id": "w1",
