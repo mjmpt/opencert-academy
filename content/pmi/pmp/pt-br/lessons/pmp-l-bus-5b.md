@@ -1,91 +1,158 @@
 ---
 id: pmp-l-bus-5b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: pt-br
 title: "Planejar e gerenciar riscos: monitorar, controlar e comunicar"
 summary: "Monitore e controle riscos, execute respostas e comunique o status do impacto dos riscos às partes interessadas."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Seis meses após reconstruir o registro, as mitigações do programa contra inundações funcionam apenas em parte. A qualificação da dupla fonte está dois meses atrasada, mantendo a exposição do aço. Níveis revisados de ressaca foram absorvidos no projeto com pequeno aumento de custo. Surge um novo risco: o pátio de fabricação reporta escassez regional de mão de obra. O conselho municipal questiona se concluir a barreira antes do inverno segue viável. O gerente precisa monitorar e controlar riscos com dados atuais, executar e ajustar respostas e comunicar impactos em termos que permitam decidir.
+:::
 
-Seis meses após reconstruir o registro, as mitigações do programa de enchentes funcionam parcialmente. A qualificação da fonte dupla está dois meses atrasada, então a exposição ao aço permanece. Os níveis de maré revisados foram absorvidos no desenho, com um aumento modesto de custo. Surge um risco novo: o pátio de fabricação relata escassez de mão de obra em toda a região. O conselho questiona se a conclusão da barreira antes do inverno permanece crível. O gerente de programa precisa monitorar e controlar riscos com dados atuais, executar e ajustar respostas e comunicar o status do impacto dos riscos em termos sobre os quais o conselho municipal e o conselho do programa possam decidir.
+## Monitoramento de riscos e execução de respostas
 
-## O que você precisa saber
+### O monitoramento troca a idade do registro por exposição atual
 
-### O monitoramento substitui a idade do registro pela exposição atual
+**O monitoramento troca a idade do registro por exposição atual**: monitorar e controlar riscos opera com dados frescos: andamento das respostas, proximidade de gatilhos, novas informações e exposição residual recalculada em cada revisão. Atraso na dupla fonte significa que a exposição do aço segue próxima do EMV original apesar do gasto. O risco de ressaca cai após absorção no projeto. Escassez de mão de obra entra como novo risco com causa. O resultado é um relatório de variações: exposições encerradas, crescidas, respostas atrasadas e gatilhos próximos. Sem recálculo, programas celebram esforço enquanto a exposição não muda.
 
-**O monitoramento substitui a idade do registro pela exposição atual**: Monitorar e controlar riscos corre sobre insumos novos: progresso das respostas, proximidade de disparos, informação nova e exposição residual recalculados a cada revisão. A fonte dupla atrasada significa que a exposição à falha do aço permanece perto do VME original apesar do dinheiro gasto, um fato que o gerente relata claramente. A exposição ao risco de maré cai após a absorção no desenho, liberando atenção e parte da justificativa de contingência. A escassez de mão de obra entra como um risco novo, com formulação por causa a partir da inteligência do pátio. A saída do monitoramento é um relatório de deltas: exposições aposentadas, exposições crescidas, respostas deslizando e disparos se aproximando. Sem recálculo, os programas celebram atividade de mitigação enquanto a exposição permanece inalterada, o padrão de relatório mais perigoso na gestão de riscos.
+Avalie o monitoramento verificando se a exposição residual é recalculada em cada ciclo a partir do progresso real.
 
-Julgue o monitoramento se a exposição residual é recalculada a partir do progresso das respostas a cada ciclo.
+### Executar respostas inclui ativação de contingências e contingenciamentos
 
-### Executar respostas inclui contingência e ativação de alternativas
+**Executar respostas inclui ativação de contingências e contingenciamentos**: executar o plano significa realizar respostas: qualificar segunda fonte de aço, reservar janelas antecipadas e engajar o município. Quando gatilhos disparam, planos alternativos entram em ação por pré-acordo em vez de improviso. O gatilho de mão de obra, uso do pátio acima do limite por dois meses seguidos, aciona divisão da fabricação entre dois pátios com custo premium aprovado dentro dos limites do plano. O acompanhamento compara gasto de resposta com exposição reduzida.
 
-**Executar respostas inclui contingência e ativação de alternativas**: Executar o plano de gestão de riscos significa levar as respostas adiante: qualificar a segunda fonte de aço, manter slots iniciais de fabricação e envolver o conselho municipal nas janelas de fechamento. Quando os disparos disparam, as alternativas se ativam por acordo prévio em vez de invenção de emergência. O disparo de escassez de mão de obra, utilização do pátio acima do limite por dois meses consecutivos, ativa a alternativa de dividir a fabricação entre dois pátios a custo premium, aprovada no plano de resposta original dentro dos limites declarados. A execução das respostas acompanha o custo contra o orçamento de resposta, para que o gasto de mitigação permaneça proporcional à exposição reduzida. Respostas que custam mais que a exposição que aposentam são contestadas na revisão, por mais diligente que a atividade pareça.
+Avalie a execução verificando se gatilhos, planos alternativos e gasto frente à exposição são rastreados por risco.
 
-Julgue a execução se disparos, alternativas e gasto de resposta contra exposição são acompanhados por risco.
+### Status de risco é comunicado como impacto nos objetivos
 
-### O status dos riscos se comunica como impacto nos objetivos
+**Status de risco é comunicado como impacto nos objetivos**: comunicar impacto traduz movimentos do registro para linguagem de objetivos: viabilidade de entrega antes do inverno, previsão orçamentária e segurança pública. O conselho recebe três números: exposição do aço após progresso, projeto de ressaca dentro da contingência e custo do plano alternativo de mão de obra se acionado. Oportunidades realizadas, como travamento antecipado de preço do aço, aparecem com evidência. Comunicação honesta permite ajustar datas, orçamentos ou aceitação enquanto ainda é possível.
 
-**O status dos riscos se comunica como impacto nos objetivos**: Comunicar o status do impacto dos riscos traduz o movimento do registro para a linguagem dos objetivos: credibilidade da conclusão antes do inverno, previsão orçamentária, conformidade com deveres de segurança. O conselho municipal recebe três números que importam: exposição ao aço após o progresso da mitigação, desenho de maré assentado dentro da contingência e custo da alternativa de mão de obra se disparar. O relatório ao conselho espelha a disciplina de impedimentos de ranquear por impacto nos objetivos. A comunicação também cobre oportunidades: trava inicial de preço do aço explorada, economizando contra o movimento do índice, relatada como benefício realizado, com evidência. A comunicação honesta de impacto permite à governança ajustar datas, orçamentos ou níveis de aceitação enquanto o ajuste permanece possível, em vez de descobrir a realidade dos riscos no prazo do inverno.
+Avalie a comunicação verificando se partes interessadas recebem impacto em objetivos e decisões, não apenas contagem de entradas.
 
-Julgue a comunicação se as partes interessadas recebem impacto nos objetivos e decisões, e não contagens do registro.
+### Riscos secundários e exposição residual ficam visíveis
 
-### Riscos secundários e exposição residual permanecem visíveis
+**Riscos secundários e exposição residual ficam visíveis**: respostas geram seus próprios riscos. Dupla fonte traz variação de qualidade entre fornecedores, exigindo inspeção extra. Janelas antecipadas consomem caixa mais cedo. O monitoramento captura riscos criados pelas respostas e os adiciona ao registro com responsáveis. A exposição residual após todas as respostas é reportada como posição aceita financiada por contingência. Trade-offs de sustentabilidade, como maior carbono incorporado do segundo fornecedor, ficam explícitos.
 
-**Riscos secundários e exposição residual permanecem visíveis**: Respostas criam seus próprios riscos. A fonte dupla introduz variância de qualidade entre fornecedores, exigindo capacidade de inspeção que o plano original não orçou. Slots iniciais de fabricação consomem fluxo de caixa mais cedo que o perfil de financiamento presumiu. O monitoramento vigia riscos nascidos de respostas e os adiciona ao registro, com donos. A exposição residual após todas as respostas é relatada como a posição de risco aceita que o conselho financia por contingência. Riscos de sustentabilidade seguem o mesmo padrão: aço de uma segunda fonte pode carregar carbono incorporado maior, uma troca que o programa registra explicitamente em vez de descobrir em seu relatório de sustentabilidade. Resíduos visíveis convertem a aceitação de risco em uma decisão governada.
+Avalie a visibilidade verificando se riscos secundários e exposição residual aparecem no mesmo relatório das mitigações.
 
-Julgue a visibilidade se riscos nascidos de respostas e exposição residual aparecem no mesmo relatório que as mitigações.
+## Acompanhamento do risco residual e reservas
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do relatório de status de riscos com exposição residual e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Monitore os riscos do programa conforme o andamento das mitigações e comunique a exposição revisada ao conselho.
 
-## Como funciona na prática
-
-Monitore os riscos do programa de enchentes pelo progresso das mitigações e comunique a exposição revisada ao conselho municipal e ao conselho do programa.
-
-1. Recalcule a exposição residual por risco a partir do progresso real das mitigações e da proximidade de disparos.
-2. Acompanhe a execução das respostas, o gasto contra a exposição aposentada e a prontidão para ativação de alternativas.
-3. Relate o impacto nos objetivos: conclusão antes do inverno, previsão orçamentária, deveres de segurança, com decisões necessárias.
-4. Adicione riscos nascidos de respostas, como variância de qualidade do fornecedor e timing de fluxo de caixa, ao registro.
-5. Declare a exposição residual aceita e a base de contingência para as decisões de financiamento do conselho.
-6. Registre oportunidades realizadas, com evidência, ao lado das ameaças, no mesmo produto de status.
+1. Recalcule exposição residual por risco segundo progresso real e proximidade de gatilhos.
+2. Acompanhe execução das respostas, gasto frente à exposição reduzida e prontidão de planos alternativos.
+3. Reporte impacto nos objetivos: entrega no inverno, previsão orçamentária e segurança, com decisões necessárias.
+4. Adicione riscos secundários como variação de qualidade do fornecedor e momento de fluxo de caixa ao registro.
+5. Declare exposição residual aceita e base de contingência para decisões de verba do conselho.
+6. Registre oportunidades realizadas com evidência junto às ameaças no mesmo relatório.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+relatório de status de riscos (extrato, mês 15)
+aço: dupla fonte 2 meses atrasada, EMV residual ainda cerca de 60000, janelas alternativas mantidas
+ressaca: absorvida no projeto, custo +38000 dentro da contingência, exposição encerrada
+mão de obra: gatilho de uso do pátio a 1 mês de ativação, custo alternativo 55000
+secundário: variação de qualidade do fornecedor, recurso de inspeção adicionado
+decisão do conselho: aprovar envelope alternativo, credibilidade da data de inverno revisada
 ```
 
-O relatório recusa conforto baseado em atividade. Dinheiro de mitigação gasto sem progresso de qualificação deixa a exposição inalterada, e o status diz isso. Aposentar a maré libera justificativa de contingência que o conselho pode realocar conscientemente. O disparo de mão de obra se aproximando da ativação é relatado com seu custo de alternativa antes de disparar, para que o conselho municipal ouça a pergunta de credibilidade do inverno enquanto opções permanecem. O risco secundário da fonte dupla entra imediatamente no registro, mantendo os efeitos colaterais da resposta governados.
+O relatório rejeita conforto baseado apenas em atividade. Dinheiro gasto sem avanço na qualificação deixa a exposição intacta. Encerrar a ressaca libera justificativa de contingência para realocação consciente. O gatilho de mão de obra próximo é reportado com seu custo antes de disparar. O risco secundário entra imediatamente no registro.
 
 | Risco | Posição residual | Decisão necessária |
 |---|---|---|
-| Falha do aço | VME de cerca de 60000 permanece | Manter slots de alternativa |
-| Revisão de maré | Aposentada dentro da contingência | Justificativa de realocação anotada |
-| Escassez de mão de obra | Disparo próximo, alternativa 55000 | Aprovar envelope |
+| Falha do aço | EMV cerca de 60000 permanece | Manter janelas alternativas |
+| Revisão de ressaca | Encerrada na contingência | Registrar justificativa |
+| Escassez de mão de obra | Gatilho próximo, plano 55000 | Aprovar envelope |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Atividade como progresso.** Esforço de mitigação relatado enquanto a exposição permanece parada fabrica falsa garantia.
-- **Disparos sem alternativas.** Sinais de pré-aviso sem ativação pré-acordada desperdiçam o aviso.
-- **Contagens do registro como comunicação.** As partes interessadas precisam de impacto nos objetivos, e não de totais de entradas.
-- **Riscos secundários invisíveis.** Respostas criando novas exposições não monitoradas se compõem silenciosamente.
-- **Resíduos escondidos.** Conselhos não podem financiar um risco aceito que não conseguem ver.
+- **Atividade como progresso.** Relatar esforço enquanto exposição não muda fabrica falsa segurança.
+- **Gatilhos sem plano alternativo.** Alertas sem ativação pré-acordada desperdiçam o aviso.
+- **Contagem do registro como comunicação.** Partes interessadas precisam de impacto nos objetivos, não totais.
+- **Riscos secundários invisíveis.** Efeitos colaterais das respostas se acumulam sem controle.
+- **Residuais ocultos.** Conselhos não podem financiar risco aceito que não enxergam.
 
-## Foco do exame
+```oca-lab
+{
+  "id": "pmp-l-bus-5b-risk-response",
+  "type": "branch",
+  "title": "Selecione a estratégia adequada de resposta a riscos",
+  "prompt": "Escolha a estratégia correspondente a cada ameaça ou oportunidade.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "start": "r1",
+  "nodes": {
+    "r1": {
+      "prompt": "Um fornecedor crítico de nuvem apresenta alto risco de perder certificação regulatória. Você troca para um provedor já certificado antes de assinar o contrato. Qual estratégia é essa?",
+      "choices": [
+        {
+          "label": "Evitar",
+          "next": "r2",
+          "verdict": "best",
+          "outcome": "Ameaça eliminada",
+          "explain": "Alterar o plano para eliminar totalmente a ameaça é evitar o risco."
+        },
+        {
+          "label": "Aceitar",
+          "verdict": "avoid",
+          "outcome": "Não corresponde à eliminação ativa",
+          "explain": "A aceitação não toma ação proativa para eliminar a ameaça."
+        }
+      ]
+    },
+    "r2": {
+      "prompt": "Você identifica uma oportunidade de economizar 20% em energia adotando uma região de hospedagem mais sustentável, desde que a equipe se certifique rápido. Qual estratégia acelera o ganho?",
+      "choices": [
+        {
+          "label": "Explorar (ou Melhorar)",
+          "verdict": "best",
+          "outcome": "Captura ativamente a oportunidade",
+          "explain": "Explorar toma ações decisivas para garantir que a oportunidade positiva aconteça."
+        },
+        {
+          "label": "Mitigar",
+          "verdict": "avoid",
+          "outcome": "Aplica-se a ameaças, não oportunidades",
+          "explain": "Mitigar reduz probabilidade ou impacto de ameaças negativas."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Recalcule a exposição residual a partir do progresso das mitigações a cada ciclo.
-- Execute respostas com disparos, alternativas e gastos proporcionais à exposição.
-- Comunique riscos como impacto nos objetivos, com decisões anexadas.
-- Acompanhe riscos secundários e exposição residual no mesmo produto de status.
+:::predict Após mitigar o risco de indisponibilidade de fornecedor adicionando uma segunda fonte, a equipe descobre erros de incompatibilidade de esquema na integração dupla. Que tipo de risco é esse?
+Um **risco secundário**: novo risco criado diretamente ao executar uma resposta. Registre riscos secundários e qualquer **risco residual** imediatamente no registro, atribua responsáveis e atualize contingências quando cabível.
+:::
 
-## Resumo
+:::warning Verifique gatilhos proativamente antes que as reservas acabem
+Um plano de resposta só funciona quando alguém vigia a condição de gatilho. Revise gatilhos prioritários e consumo de reservas em cada reunião de status e encerre riscos obsoletos quando a janela de exposição passar.
+:::
 
-- O monitoramento substitui a idade do registro pela exposição atual: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Executar respostas inclui contingência e ativação de alternativas: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O status dos riscos se comunica como impacto nos objetivos: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Riscos secundários e exposição residual permanecem visíveis: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o relatório de status de riscos com exposição residual em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Revisão de riscos residuais e secundários
+
+Toda resposta altera o cenário do projeto. Após executar mitigação ou contingência, avalie quanto **risco residual** resta e se surgiu algum **risco secundário** (como latência ou residência de dados ao mudar de região em nuvem). Acompanhe o consumo das reservas frente ao prazo restante.
+
+Para a próxima revisão do conselho, separe evidência de previsão. A resposta do aço ainda não retirou o EMV aproximado de $60,000 porque a dupla fonte segue dois meses atrasada. O redesenho de ressaca soma $38,000, ainda contidos na contingência aprovada. O gatilho de mão de obra está a um mês da ativação: compare o plano alternativo de $55,000 com a meta de inverno agora, nomeie quem aprova e registre a próxima verificação. Se cruzar o limite, ative o plano pré-acordado dentro da autoridade sem esperar reunião de rotina.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Recalcular exposição residual a cada ciclo conforme progresso da mitigação.
+- Executar respostas com gatilhos, planos alternativos e gasto proporcional à exposição.
+- Comunicar riscos como impacto nos objetivos com decisões associadas.
+- Rastrear riscos secundários e exposição residual no mesmo relatório de status.
+:::

@@ -1,91 +1,110 @@
 ---
 id: pmp-l-bus-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-7]
 lang: pt-br
 title: "Apoiar a mudança organizacional"
-summary: "Avalie a cultura organizacional e avalie o impacto da mudança no projeto, com as ações necessárias."
+summary: "Avalie a cultura organizacional e o impacto da mudança no projeto com as ações necessárias."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um banco nacional funde operações hipotecárias de dois bancos legados em um único serviço durante migração de sistemas. As culturas divergem muito: um decide por documento de comitê, outro por conversa de corredor com executivo responsável. Equipes ouvem boatos de fechamento de agências antes de qualquer comunicado oficial. O cronograma supõe decisões em quarenta e oito horas, enquanto metade do pessoal aguarda documentos formais que levam duas semanas. O gerente precisa avaliar a cultura real, medir impacto no projeto e agir para viabilizar a entrega em meio à reestruturação.
+:::
 
-Um banco nacional funde suas operações de hipotecas de dois bancos legados em um único serviço durante uma migração de sistemas. As culturas diferem fortemente: um banco decide por documento de comitê, o outro por conversa de corredor com o executivo responsável. O pessoal ouve rumores de fechamento de agências antes de qualquer comunicação oficial. O cronograma da migração presume decisões em quarenta e oito horas, enquanto metade da força de trabalho espera por documentos formais que levam duas semanas. O gerente de projeto precisa avaliar a realidade cultural, avaliar como a mudança organizacional impacta o projeto e determinar ações que tornem a entrega possível dentro de uma organização em reestruturação.
+## Apoio à adoção da mudança organizacional
 
-## O que você precisa saber
+### A avaliação cultural observa como decisões realmente acontecem
 
-### A avaliação de cultura olha como as decisões realmente acontecem
+**A avaliação cultural observa como decisões realmente acontecem**: avaliar cultura examina o sistema operacional não escrito: como decisões ocorrem de fato, como a informação circula, o que é premiado e como mudanças são recebidas. No banco fundido, comitê documental e corredor coexistem, criando duas velocidades. Os métodos incluem entrevistas, rastreamento de decisões recentes e observação de reuniões frente ao processo oficial. Mapear por grupo evita atribuir uma única personalidade a toda a empresa e expõe canais confiáveis e sensibilidades como boatos de fechamento.
 
-**A avaliação de cultura olha como as decisões realmente acontecem**: Avaliar a cultura organizacional examina o sistema operacional não escrito: como as decisões realmente acontecem, como a informação viaja, o que é recompensado e como a mudança é recebida. No banco fundido, a cultura de documento de comitê e a cultura de corredor coexistem, então o mesmo pedido de decisão viaja a duas velocidades dependendo de qual grupo legado o recebe. Os métodos de avaliação incluem entrevistas com partes interessadas, rastreio de decisões em exemplos recentes e observação do comportamento em reuniões contra o processo declarado. O gerente mapeia a cultura por grupo afetado em vez de atribuir uma personalidade única à organização inteira. A saída da avaliação é prática: rotas de decisão, canais de confiança e sensibilidades como rumores de fechamento que o silêncio oficial amplifica. Projetos planejados apenas contra o processo declarado colidem com a cultura real em cada gate.
+Avalie o diagnóstico verificando se rotas de decisão e fluxos de informação foram mapeados pelo comportamento observado por grupo.
 
-Julgue a avaliação se rotas de decisão e fluxos de informação estão mapeados a partir do comportamento observado por grupo.
+### Avaliação de impacto liga reestruturação a variáveis do projeto
 
-### A avaliação de impacto da mudança liga a reestruturação a variáveis do projeto
+**Avaliação de impacto liga reestruturação a variáveis do projeto**: avaliar impacto rastreia efeitos da reestruturação em escopo, cronograma, recursos, partes interessadas e risco. Incerteza sobre fechamento gera saída de consultores experientes. Cultura de comitê estende latência além de quarenta e oito horas e comprime janelas de teste. Líderes de corredor pedem demissão, removendo decisores informais. Cada impacto recebe ação e prazo: retenção de especialistas, folga de latência no cronograma e formalização de decisões de corredor.
 
-**A avaliação de impacto da mudança liga a reestruturação a variáveis do projeto**: Avaliar o impacto da mudança organizacional no projeto rastreia efeitos da reestruturação sobre escopo, cronograma, recursos, partes interessadas e risco. A incerteza de fechamento de agências impulsiona a rotatividade entre consultores de hipotecas experientes de que a migração precisa. A cultura de comitê estende a latência de decisão além da premissa de quarenta e oito horas, comprimindo janelas de testes. Líderes da cultura de corredor pedem demissão durante a fusão, removendo tomadores informais de decisão dos quais o plano silenciosamente dependia. Cada impacto pareia com uma ação requerida e timing: medidas de retenção para consultores escassos antes das ondas de demissão, folgas de latência de decisão no cronograma e formalização de decisões de corredor em aprovações registradas. A avaliação de impacto converte ansiedade de fusão em variáveis gerenciadas do projeto, com donos.
+Avalie a análise verificando se cada impacto cultural se vincula a uma variável do projeto, ação e responsável.
 
-Julgue a avaliação se cada impacto cultural remonta a uma variável do projeto, ação e dono.
+### Ações combinam ritmo, comunicação e desenho de decisões
 
-### As ações misturam ritmo, comunicação e desenho de decisões
+**Ações combinam ritmo, comunicação e desenho de decisões**: ações respondem à cultura real em vez de ignorá-la. O projeto publica rotas por tema nomeando titulares de comitê e corredor, define prazos em dias e registra decisões de corredor em até um dia para preservar auditoria. A comunicação combate boatos com fatos datados sobre revisões de agências. O apoio também evita colocar go-live em picos de reestruturação onde a atenção colapsa.
 
-**As ações misturam ritmo, comunicação e desenho de decisões**: As ações requeridas respondem à realidade cultural em vez de desejá-la embora. O projeto do banco publica rotas de decisão por tema, nomeando os detentores de documento e de corredor, define expectativas de serviço em dias por rota e registra decisões de corredor no log do projeto dentro de um dia, para que trilhas de auditoria sobrevivam. A comunicação trata diretamente os vazios de rumor, com fatos datados sobre cronogramas de revisão de agências, por mais incompletos que sejam, porque o silêncio deixa circular a pior versão. O apoio à mudança também sequencia marcos do projeto em torno dos picos de fusão, evitando a entrada em operação durante ondas anunciadas de reestruturação, onde a atenção do pessoal colapsa. Ações misturadas respeitam as duas culturas enquanto movem a organização rumo a um padrão operacional único contra o qual o projeto pode planejar.
+Avalie ações verificando se desenho de decisões, comunicação e sequenciamento refletem a cultura mapeada.
 
-Julgue as ações se desenho de decisões, comunicação e sequenciamento refletem todos a cultura mapeada.
+### Reforço sustenta o novo padrão após o go-live
 
-### O reforço sustenta o novo padrão após a entrada em operação
+**Reforço sustenta o novo padrão após o go-live**: apoiar mudança continua após entrega com reforço: novas rotas em operação, treinamento transitório para ambas as culturas e liderança dando exemplo. O banco monitora latência de decisão semanalmente após a migração rumo à meta de quarenta e oito horas. Canais de feedback captam regressão cedo se atalhos ou filas reaparecerem sob pressão. Sem reforço, a operação vira dois bancos dividindo o mesmo sistema.
 
-**O reforço sustenta o novo padrão após a entrada em operação**: Apoiar a mudança organizacional se estende além da entrega do projeto ao reforço: novas rotas de decisão usadas nas operações, treinamento que funciona transitoriamente dentro das duas culturas e comportamento da liderança modelando o padrão-alvo. O banco acompanha a latência de decisão após a migração semanalmente, publicando melhoria rumo ao padrão de quarenta e oito horas à medida que velhos hábitos de documento desaparecem. Canais de retorno do pessoal capturam regressão cedo, quando atalhos de corredor ou filas de papel reaparecem sob pressão. O reforço converte adaptações da era do projeto em hábito organizacional. Sem ele, as equipes revertem aos padrões legados no momento em que a atenção do projeto se move, e o serviço fundido atua como dois bancos compartilhando um sistema, o resultado mais caro que uma reestruturação pode produzir.
+Avalie o reforço verificando se métricas pós-go-live mostram o novo padrão sustentado sob pressão normal.
 
-Julgue o reforço se métricas pós entrada em operação mostram o novo padrão de decisão sustentado sob pressão normal.
+## Preparação das equipes para novas formas de trabalhar
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da avaliação de cultura e impacto e das ações e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Avalie a cultura da fusão bancária e incorpore ações de impacto ao plano do projeto.
 
-## Como funciona na prática
-
-Avalie a cultura da fusão na migração do banco e construa as ações de impacto no plano do projeto.
-
-1. Mapeie rotas de decisão, fluxos de informação e sensibilidades à mudança por grupo legado, a partir do comportamento observado.
-2. Rastreie impactos da reestruturação sobre escopo, cronograma, recursos, partes interessadas e riscos.
-3. Anexe ações com donos e timing: retenção, folgas de latência, decisões de corredor registradas.
-4. Publique fatos datados de revisão de agências para fechar o vazio de rumores, atualizados em cadência fixa.
-5. Sequencie marcos da migração longe dos picos de reestruturação e proteja janelas de testes.
-6. Acompanhe a latência de decisão e canais de retorno após a entrada em operação, até o novo padrão se sustentar.
+1. Mapeie rotas de decisão, fluxos de informação e sensibilidades por grupo legado a partir de observação.
+2. Rastreie impactos da reestruturação em escopo, cronograma, recursos, partes interessadas e riscos.
+3. Associe ações com responsáveis e prazos: retenção, folgas de latência e decisões de corredor registradas.
+4. Publique fatos datados sobre revisão de agências para fechar vácuo de boatos em cadência fixa.
+5. Sequencie marcos fora de picos de reestruturação protegendo janelas de teste.
+6. Acompanhe latência de decisão e feedback pós-go-live até consolidar o novo padrão.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+avaliação cultural e impacto (extrato)
+legado A: decisões por documento de comitê, latência 10 dias úteis
+legado B: decisões de corredor, latência mesmo dia, sem registro
+ações de impacto: registrar decisões em 1 dia, folga de cronograma +5 dias por portão, retenção de 14 consultores escassos
+comunicação: fatos de revisão de agências publicados quinzenalmente com datas
+métrica de reforço: latência semanal de decisão, meta 2 dias até mês 6
 ```
 
-A avaliação trata a cultura como realidade operacional mensurável em vez de atmosfera. A latência de decisão por grupo legado explica a compressão de cronograma que o plano sofreu e dimensiona a folga honestamente. Registrar decisões de corredor mantém a velocidade criando trilha de auditoria, respeitando a cultura B enquanto corrige sua fraqueza. Fatos datados quinzenais competem com o rumor no cronograma, que é a única forma de a comunicação oficial vencer. A métrica de reforço prova se um padrão operacional único realmente emerge após a entrada em operação.
+A avaliação trata cultura como realidade operacional mensurável. Latência por grupo explica a compressão do cronograma e dimensiona a folga. Registrar decisões de corredor preserva agilidade e cria trilha de auditoria. Fatos quinzenais datados vencem boatos, e a métrica de reforço comprova se o padrão unificado se mantém.
 
 | Traço cultural | Impacto no projeto | Ação |
 |---|---|---|
-| Latência de documento de 10 dias | Janelas de testes comprimidas | Folgas de gate e SLAs de rota |
-| Corredor não registrado | Lacunas de trilha de auditoria | Registrar decisões dentro de 1 dia |
-| Rumores de fechamento | Risco de rotatividade de consultores | Fatos datados quinzenalmente |
+| Latência documental de 10 dias | Janelas de teste comprimidas | Folgas de portão e SLAs |
+| Corredor sem registro | Lacunas de auditoria | Registrar decisões em 1 dia |
+| Boatos de fechamento | Risco de evasão de consultores | Fatos datados quinzenalmente |
 
-## Armadilhas comuns
+## Onde os planos de projeto falham
 
-- **Planejar contra o processo declarado.** Organogramas e manuais divergem da realidade de corredor em toda decisão.
-- **Um único rótulo cultural.** Organizações fundidas abrigam múltiplos sistemas operacionais que precisam de mapas separados.
-- **Ignorar sinais de rotatividade.** Pessoal escasso sai durante vazios de rumor antes que a retenção aja.
-- **Silêncio como comunicação.** Perguntas sem resposta recebem respostas de pior caso de canais não oficiais.
-- **Entrada em operação e abandono.** Mudança não reforçada reverte aos padrões legados sob a primeira pressão.
+- **Planejar só pelo processo oficial.** Organogramas e manuais divergem da realidade de corredor.
+- **Uma única etiqueta cultural.** Empresas fundidas abrigam múltiplos sistemas operacionais.
+- **Ignorar sinais de evasão.** Especialistas saem no vácuo de boatos antes da retenção agir.
+- **Silêncio como comunicação.** Perguntas sem resposta recebem as piores versões informais.
+- **Entregar e abandonar.** Mudança sem reforço regride na primeira pressão.
 
-## Foco do exame
+:::predict Uma nova plataforma analítica passa em todos os testes técnicos, mas 70% dos gerentes regionais continuam exportando dados para planilhas antigas. Que dimensão foi subfinanciada?
+Gestão de mudança organizacional. Combine entrega técnica com treinamento por função, multiplicadores locais, reforço executivo, incentivos alinhados e suporte acessível para adoção real.
+:::
 
-- Avalie a cultura a partir de decisões observadas e fluxos de informação por grupo.
-- Rastreie impactos da mudança organizacional sobre variáveis do projeto, com ações e donos.
-- Desenhe decisões, comunicação e sequenciamento em torno da realidade cultural.
-- Reforce com métricas pós entrada em operação, até o novo padrão se sustentar.
+:::warning Avaliações de prontidão superam surpresas no lançamento
+Meça prontidão operacional, sentimento das partes interessadas e atritos de fluxo semanas antes da virada. Tratar resistência cedo custa uma fração de resgatar baixa adoção após o go-live obrigatório.
+:::
 
-## Resumo
+### Sustentação da adoção após o go-live
 
-- A avaliação de cultura olha como as decisões realmente acontecem: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A avaliação de impacto da mudança liga a reestruturação a variáveis do projeto: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As ações misturam ritmo, comunicação e desenho de decisões: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O reforço sustenta o novo padrão após a entrada em operação: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a avaliação de cultura e impacto e as ações em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+Lançar um novo fluxo ou ferramenta de IA é o meio do caminho, não a chegada. Meça adoção em 30, 60 e 90 dias, pareie equipes resistentes com colegas de referência, reduza atritos nos guias e aposente planilhas paralelas quando metas de prontidão forem atingidas.
+
+No próximo portão, não trate as duas culturas como uma fila única. Envie decisões de alto impacto pelo comitê reservando os dez dias úteis observados. Para decisões operacionais rápidas do corredor, registre em até um dia útil. Como o plano supunha quarenta e oito horas, a folga de cinco dias por portão é mitigação parcial que precisa de responsável. Cheque ações de retenção para os quatorze consultores escassos antes que boatos acelerem saídas e acompanhe latência semanal frente à meta de dois dias no mês seis.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Avaliar cultura a partir de decisões observadas e fluxos de informação por grupo.
+- Ligar impactos organizacionais a variáveis do projeto com ações e responsáveis.
+- Desenhar decisões, comunicação e sequenciamento conforme a cultura real.
+- Reforçar com métricas pós-go-live até consolidar o novo padrão.
+:::

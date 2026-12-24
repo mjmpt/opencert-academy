@@ -1,91 +1,126 @@
 ---
 id: pmp-l-bus-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
 lang: pt-br
 title: "Definir e estabelecer a governança do projeto: estrutura"
-summary: "Estabeleça estrutura de governança, regras e relatórios usando ativos de processo organizacionais, com métricas de sucesso definidas."
+summary: "Estabeleça a estrutura de governança, as regras e os relatórios usando ativos de processos organizacionais, com métricas de sucesso definidas."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Uma modernização nacional da sinalização ferroviária abrange quatro regiões com equipamentos legados distintos, dois contratados e um regulador de segurança que espera evidências em cada portão de decisão. As regiões tomam decisões locais incompatíveis sobre os regimes de testes. O conselho do programa recebe relatórios em quatro formatos e não consegue determinar se o programa está seguro, no prazo ou sofrendo desvio. O gerente do programa precisa estabelecer uma única estrutura de governança baseada nos ativos de processos organizacionais, definir como fluem decisões, relatórios, ética e escalonamento, e estabelecer métricas de sucesso utilizáveis pelo conselho nas quatro regiões.
+:::
 
-Uma modernização nacional de sinalização ferroviária corre em quatro regiões com equipamentos legados diferentes, dois contratados e um regulador de segurança esperando evidência em cada gate. As regiões tomam decisões locais incompatíveis sobre regimes de teste. O conselho do programa recebe relatórios em quatro formatos e não consegue dizer se o programa está seguro, no prazo ou derivando. O gerente de programa precisa estabelecer uma estrutura única de governança tirada dos ativos de processo organizacionais, definir como decisões, relatórios, ética e escalonamento fluem e definir métricas de sucesso que o conselho possa usar nas quatro regiões.
+## Desenho de estruturas de governança do projeto
 
-## O que você precisa saber
+### A estrutura de governança define quem decide o quê e onde
 
-### A estrutura de governança nomeia quem decide o quê, onde
+**A estrutura de governança define quem decide o quê e onde**: a governança do projeto é a estrutura de direitos de decisão, responsabilidades, processos e relatórios que dirige o projeto. Estabelecê-la significa mapear qual instância decide o quê: o conselho do programa aprova as linhas de base e as passagens de portão, os conselhos regionais gerenciam a entrega dentro dos limites delegados, e as funções da autoridade de segurança se articulam com os portões de evidência do regulador. Uma estrutura extraída dos ativos de processos organizacionais reutiliza modelos comprovados para termos de referência, cadência de reuniões e formatos de relatório em vez de inventar variantes regionais. Uma única estrutura com limites de delegação regional encerra a divergência nos regimes de testes, pois as escolhas locais passam a ocorrer dentro de fronteiras claras com rotas de escalonamento para cima. A clareza da governança fica visível na rapidez com que uma dúvida encontra quem deve decidi-la.
 
-**A estrutura de governança nomeia quem decide o quê, onde**: Governança de projeto é o marco de direitos de decisão, responsabilidades, processos e relatórios que dirige o projeto. Estabelecê-la significa mapear qual órgão decide o quê: o conselho do programa aprova baselines e passagens por gates, os conselhos regionais gerenciam a entrega dentro de limites delegados, e as funções da autoridade de segurança se interligam com os gates de evidência do regulador. Estrutura tirada dos ativos de processo organizacionais reutiliza modelos provados de termos de referência, cadência de reuniões e formatos de relatório em vez de inventar variantes regionais. Uma estrutura única com limites de delegação regional encerra a divergência de regimes de teste, porque as escolhas locais agora ocorrem dentro de fronteiras declaradas, com rotas de escalonamento para cima. A clareza de governança é visível na rapidez com que uma pergunta encontra seu tomador de decisão.
+Avalie a estrutura verificando se cada classe recorrente de decisão corresponde a uma instância nomeada com limites de delegação.
 
-Julgue a estrutura se cada classe recorrente de decisão mapeia para um órgão nomeado, com limites de delegação.
+### Regras, procedimentos e políticas vêm dos ativos de processos
 
-### Regras, procedimentos e políticas vêm de ativos de processo
+**Regras, procedimentos e políticas vêm dos ativos de processos**: a governança opera por meio de regras, procedimentos, ética e políticas, preferencialmente adaptadas de ativos de processos organizacionais em que a organização já confia. O programa ferroviário adota a política de mudanças existente, o procedimento de relatórios de segurança e o código de conduta, acrescentando limites específicos do programa onde a entrega regional exige. A adaptação registra o que foi alterado e por quê, para que os auditores vejam escolhas deliberadas em vez de desvio. Regras de ética merecem espaço explícito: conflitos de interesse em compras, honestidade das evidências enviadas ao regulador e brindes de contratados são regidos por escrito com canais de declaração. Procedimentos que existem apenas em trocas de e-mail falham na primeira rotatividade de pessoal. Documentos controlados de governança, com responsáveis e versões, sobrevivem às mudanças de equipe.
 
-**Regras, procedimentos e políticas vêm de ativos de processo**: A governança opera por regras, procedimentos, ética e políticas, preferencialmente adaptados de ativos de processo organizacionais em que a organização já confia. O programa ferroviário adota a política de mudanças existente, o procedimento de relatório de segurança e o código de conduta, e então adiciona limites específicos do programa onde a entrega regional precisa deles. Adaptar registra o que foi ajustado e por quê, para que auditores vejam escolhas deliberadas em vez de deriva. As regras de ética merecem lugar explícito: conflitos de interesse em compras, honestidade de evidência perante o regulador e presentes de contratados são governados por escrito, com rotas de declaração. Procedimentos que vivem apenas em tópicos de e-mail falham na primeira rotação de pessoal. Documentos controlados de governança, com donos e versões, sobrevivem à mudança de pessoal.
+Avalie as regras verificando se cada documento de governança é uma adaptação versionada de um ativo organizacional com um responsável.
 
-Julgue as regras se cada documento de governança é uma adaptação versionada de um ativo organizacional, com um dono.
+### Linhas de reporte tornam todo o portfólio legível
 
-### Linhas de relatório tornam todo o portfólio legível
+**Linhas de reporte tornam todo o portfólio legível**: estabelecer governança inclui definir o reporte: o que sobe, em qual formato, com que frequência e qual decisão cada relatório apoia. Quatro formatos regionais tornam-se um único pacote do programa com anexos regionais, métricas comuns e uma página de decisões. As linhas de reporte também correm lateralmente: regiões que compartilham instalações de teste informam conflitos de capacidade ao fórum de operações do programa antes que virem pleitos de cronograma. A legibilidade é o teste. Um membro do conselho que leia o anexo de qualquer região consegue responder às mesmas cinco perguntas no mesmo lugar. Quando os formatos se unificam, a comparação torna-se possível, permitindo ao conselho direcionar recursos à região que realmente precisa em vez daquela que reporta mais alto.
 
-**Linhas de relatório tornam todo o portfólio legível**: Estabelecer governança inclui definir relatórios: o que sobe, em que formato, com que frequência e que decisão cada relatório apoia. Quatro formatos regionais viram um pacote único de programa, com anexos regionais, métricas comuns e uma página de decisões. As linhas de relatório também correm lateralmente: regiões compartilhando instalações de teste relatam conflitos de capacidade no fórum de operações do programa antes que virem alegações de cronograma. Legibilidade é o teste. Um membro do conselho lendo qualquer anexo regional pode responder às mesmas cinco perguntas no mesmo lugar. Quando os formatos se unificam, a comparação se torna possível, e comparar é o que permite ao conselho dirigir recursos à região que precisa deles em vez da região que relata mais alto.
+Avalie os relatórios verificando se qualquer região pode ser comparada nos mesmos campos e nas mesmas posições.
 
-Julgue os relatórios se qualquer região pode ser comparada nos mesmos campos, nas mesmas posições.
+### Métricas de sucesso são definidas no nível de governança
 
-### As métricas de sucesso se definem no nível de governança
+**Métricas de sucesso são definidas no nível de governança**: a governança define métricas de sucesso antes que a entrega comece a julgar a si mesma. O programa ferroviário define completude das evidências de segurança nos portões, cumprimento de marcos, variação de custos e taxas de escape de defeitos como medidas de sucesso, cada uma com limites que alimentam decisões do conselho. Métricas definidas pela governança evitam que equipes regionais otimizem medidas locais prejudiciais ao programa, como acelerar testes reduzindo evidências. As métricas também se conectam aos benefícios: melhorias de confiabilidade da sinalização que a modernização visa entregar, acompanhadas desde o caso de negócio. Definir sucesso no conselho e desdobrá-lo às regiões mantém todas as equipes alinhadas ao resultado do programa em vez da cor do próprio painel.
 
-**As métricas de sucesso se definem no nível de governança**: A governança define métricas de sucesso antes que a entrega comece a julgar a si mesma. O programa ferroviário define completude da evidência de segurança nos gates, adesão a marcos, variação de custo e taxas de escape de defeitos como medidas de sucesso do programa, cada uma com limites alimentando decisões do conselho. Métricas definidas pela governança impedem que equipes regionais otimizem medidas locais que prejudicam o programa, como vazão de testes conseguida afinando a evidência. As métricas de sucesso também se ligam a benefícios: melhorias de confiabilidade da sinalização que a modernização existe para entregar, acompanhadas a partir do caso de negócio. Definir sucesso no nível do conselho, e então decompor medidas para as regiões, mantém cada equipe mirando o resultado do programa em vez de sua própria cor de painel.
+Avalie a definição de sucesso verificando se as métricas do conselho se desdobram em medidas regionais com limites declarados.
 
-Julgue a definição de sucesso se métricas do conselho se decompõem em medidas regionais, com limites declarados.
-
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da estrutura de governança, do formato do pacote e das métricas de sucesso e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
-
-## Como funciona na prática
+## Esclarecimento de papéis, portões e supervisão
 
 Estabeleça a governança do programa de sinalização ferroviária: estrutura, regras, relatórios e métricas de sucesso.
 
-1. Mapeie classes de decisão para órgãos, com limites de delegação e rotas de escalonamento.
-2. Adote e adapte documentos de governança a partir dos ativos de processo organizacionais, registrando adaptações.
-3. Publique regras de ética e de conflito, com rotas de declaração para todo o pessoal de conselhos e de entrega.
-4. Unifique os relatórios regionais em um pacote único de programa, com campos comuns e uma página de decisões.
-5. Defina métricas de sucesso do programa com limites, decompostas em medidas regionais.
-6. Conduza o primeiro ciclo do conselho na nova estrutura e registre decisões tomadas no nível correto.
+1. Mapeie as classes de decisão para instâncias com limites de delegação e rotas de escalonamento.
+2. Adote e adapte documentos de governança a partir dos ativos de processos organizacionais, registrando as adaptações.
+3. Publique regras de ética e conflitos com canais de declaração para toda a equipe do conselho e da entrega.
+4. Unifique os relatórios regionais em um único pacote do programa com campos comuns e página de decisões.
+5. Defina métricas de sucesso do programa com limites, desdobradas em medidas regionais.
+6. Execute o primeiro ciclo do conselho na nova estrutura e registre as decisões tomadas no nível correto.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+pacote de governança (extrato)
+decisões do conselho: linhas de base, portões, orçamento acima de 2 por cento, aceitação de evidências de segurança
+delegação regional: sequenciamento e recursos locais dentro da linha de base
+relatórios: um pacote único, regiões como anexos, página de decisões primeiro
+métricas de sucesso: evidência de portão completa, cumprimento de marcos, variação de custo, escapes de defeitos
+escalonamento: região para programa em até 5 dias úteis após violação de limite
 ```
 
-A estrutura encerra quatro dialetos incompatíveis de relatório tornando um pacote a linguagem do conselho e o detalhe regional um anexo. Os limites de delegação protegem a velocidade regional em decisões de sequenciamento, mantendo baseline e aceitação de segurança no nível do programa, onde a exposição regulatória se assenta. Métricas de sucesso definidas no nível do conselho impedem uma região de vencer localmente faminta de evidência, já que a completude de gate é medida identicamente em toda parte. A regra de escalonamento em cinco dias dá aos problemas regionais nascentes uma rota datada para cima.
+A estrutura encerra quatro dialetos incompatíveis de relatórios ao tornar um único pacote o idioma do conselho e o detalhe regional um anexo. Limites de delegação protegem a velocidade regional no sequenciamento enquanto mantêm aprovação de linha de base e segurança no programa, onde está a exposição ao regulador. Métricas definidas no conselho impedem uma região de vencer localmente sacrificando evidências, pois a completude de portão é medida igualmente em todo lugar. A regra de escalonamento de cinco dias oferece aos problemas regionais uma rota datada para cima.
 
-| Órgão | Decide | Escala |
+| Instância | Decide | Escala |
 |---|---|---|
-| Conselho do programa | Baselines, gates, aceitação de segurança | Ao patrocinador e ao regulador |
+| Conselho do programa | Linhas de base, portões, aceitação de segurança | Ao patrocinador e regulador |
 | Conselhos regionais | Sequenciamento, recursos locais | Violação de limite em 5 dias |
 | Fórum de operações | Capacidade de instalações compartilhadas | Conflitos ao conselho do programa |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Estrutura pelo organograma.** Linhas de relatório copiadas de departamentos perdem por completo os direitos de decisão do projeto.
-- **Documentos de governança inventados.** Ignorar ativos de processo descarta modelos provados e histórico de auditoria.
-- **Quatro formatos de relatório.** Pacotes regionais incomparáveis tornam a direção do conselho impossível.
-- **Métricas definidas localmente pelas equipes.** Otimização local deixa famintos resultados do programa, como a evidência de segurança.
-- **Ética não escrita.** Interesses não declarados de contratados emergem na auditoria como falha de governança.
+- **Estrutura copiada do organograma.** Linhas de reporte departamentais ignoram completamente os direitos de decisão do projeto.
+- **Documentos de governança inventados.** Ignorar ativos de processos descarta modelos comprovados e histórico de auditoria.
+- **Quatro formatos de relatório.** Pacotes regionais incomparáveis impossibilitam o direcionamento pelo conselho.
+- **Métricas definidas localmente pelas equipes.** A otimização local compromete resultados do programa, como evidências de segurança.
+- **Ética sem registro escrito.** Interesses não declarados de contratados aparecem na auditoria como falha de governança.
 
-## Foco do exame
+:::predict Duas unidades de negócio lançam ferramentas sobrepostas de relatório de sustentabilidade no mesmo portfólio porque nenhum projeto reporta ao mesmo comitê diretor. Que lacuna de governança permitiu isso?
+Falta de alinhamento de governança no nível de portfólio. Estabeleça supervisão clara de comitê diretor, critérios compartilhados de portão de fase e direitos explícitos de decisão para resolver investimentos sobrepostos, dependências e gargalos de recursos compartilhados antes que o financiamento continue.
+:::
 
-- Mapeie classes de decisão para órgãos, com limites de delegação tirados de ativos de processo.
-- Adapte regras, procedimentos, ética e políticas como documentos controlados versionados.
-- Unifique relatórios em um pacote legível único, com anexos regionais.
-- Defina métricas de sucesso do programa com limites, decompostas para as equipes.
+:::warning Ajuste o porte da governança à velocidade de entrega
+Comitês de aprovação burocráticos levam equipes ágeis a contornos informais, enquanto a ausência de governança cria riscos não gerenciados de conformidade e orçamento. Adapte frequência de portões, limites de escalonamento e profundidade de artefatos ao tamanho, perfil de risco e rigor regulatório do projeto.
+:::
 
-## Resumo
+### Governança em portfólios híbridos e habilitados por IA
 
-- A estrutura de governança nomeia quem decide o quê, onde: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Regras, procedimentos e políticas vêm de ativos de processo: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Linhas de relatório tornam todo o portfólio legível: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As métricas de sucesso se definem no nível de governança: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a estrutura de governança, o formato do pacote e as métricas de sucesso em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+Quando projetos híbridos combinam portões regulatórios preditivos com sprints ágeis de software, defina a governança pelo **peso da decisão**, não por uma contagem uniforme de reuniões. Exija aprovação formal do comitê diretor para limites de financiamento, obrigações regulatórias e políticas de implantação de modelos de IA, enquanto delega a ordenação do backlog do sprint ao dono do produto e à equipe de entrega. Revise a autoridade do termo de abertura sempre que o patrocinador mudar ou mandatos de sustentabilidade alterarem a tolerância ao risco aceitável.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Mapear classes de decisão para instâncias com limites de delegação extraídos de ativos de processos.
+- Adaptar regras, procedimentos, ética e políticas como documentos controlados e versionados.
+- Unificar relatórios em um único pacote legível com anexos regionais.
+- Definir métricas de sucesso do programa com limites e desdobrá-las às equipes.
+:::
+
+### Primeiro ciclo do conselho: comprove que a estrutura funciona
+
+A secretaria do programa pode testar a estrutura no primeiro ciclo mensal do conselho. Antes da reunião, cada região envia os mesmos seis campos: data prevista do portão, variação da linha de base aprovada, situação das evidências de segurança, decisão aberta, responsável e prazo de decisão. A secretaria verifica se os totais regionais conciliam com a visão do programa e sinaliza evidências ausentes como desconhecidas em vez de verdes. Isso evita tratar um campo em branco como resultado favorável.
+
+Na reunião, a presidência separa decisões do conselho do programa de escolhas de execução regional. Uma região pode resequenciar trabalho local dentro de sua linha de base e caso de segurança aprovados. Um pedido para alterar marco do programa, aprovar verba além da autoridade delegada ou aceitar evidência incompleta de portão vai para a instância definida nos termos de referência. O conselho registra decisão, justificativa, condições, responsável e data de revisão no registro de decisões. Se faltar autoridade delegada ou especialista, registra o ponto em aberto e o encaminha ao patrocinador ou responsável qualificado de segurança. Isso não implica que o conselho substitua um regulador.
+
+Uma medida mensal prática é a latência de decisão: dias úteis entre um pedido completo e uma decisão autorizada. Combine-a com completude do pacote, quantidade de ações atrasadas e número de regiões usando definições comuns de métricas. Esses indicadores testam se o mecanismo de governança funciona. Eles não provam que o sistema de sinalização é seguro nem que os benefícios esperados foram realizados. Aceitação de segurança e realização de benefícios exigem evidências e responsáveis próprios.
+
+Os limites ilustrativos do cenário ferroviário, incluindo delegação orçamentária de dois por cento e escalonamento em cinco dias, são regras locais propostas. Não são requisitos do PMI nem limites legais confirmados. O patrocinador e as áreas autorizadas de segurança e finanças devem aprová-los para o programa real.
+
+## Nota sobre as fontes
+
+A página do guia prático [Governance of Portfolios, Programs, and Projects do PMI](https://www.pmi.org/standards/governance) descreve estruturas de governança em diferentes níveis organizacionais. Os papéis, limites, métricas e rotas de decisão ferroviários são ilustrativos. Obtenha aprovação local antes de aplicá-los a um projeto.

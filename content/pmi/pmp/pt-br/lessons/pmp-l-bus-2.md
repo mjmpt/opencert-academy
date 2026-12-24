@@ -1,91 +1,152 @@
 ---
 id: pmp-l-bus-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
 lang: pt-br
 title: "Planejar e gerenciar conformidade: requisitos e categorias"
-summary: "Confirme requisitos de conformidade, classifique-os e identifique cedo ameaças à conformidade."
+summary: "Confirme requisitos de conformidade, classifique-os e identifique cedo as ameaças à conformidade."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Uma indústria de alimentos instala uma nova linha de envase sujeita à legislação de segurança alimentar, regras de rotulagem, normas de segurança de máquinas, obrigações trabalhistas para temporários e um código de auditoria de varejista mais rigoroso que a lei em alguns pontos. O plano trata conformidade como inspeção final. O maquinário chega sem documentação de conformidade no idioma exigido. Modelos de escala temporária violam limites de jornada noturna. A auditoria do varejista falha em registros de rastreabilidade que o projeto nunca planejou produzir. O gerente do projeto deve confirmar cada requisito, classificar categorias e encontrar ameaças enquanto o desenho ainda está aberto.
+:::
 
-Um fabricante de alimentos instala uma nova linha de embalagem sujeita à lei de segurança de alimentos, regras de rotulagem, padrões de segurança de máquinas, obrigações trabalhistas para pessoal temporário e um código de auditoria de varejista mais estrito que a lei em alguns pontos. O plano do projeto trata a conformidade como uma inspeção final. As máquinas chegam sem documentação de conformidade no idioma exigido. Os modelos de pessoal temporário violam regras de jornada nos turnos da noite. A auditoria do varejista falha em registros de rastreabilidade que o desenho nunca planejou produzir. O gerente de projeto precisa confirmar cada requisito de conformidade, classificar categorias e encontrar ameaças enquanto as escolhas de desenho ainda estão abertas.
+## Requisitos de conformidade, IA e sustentabilidade
 
-## O que você precisa saber
+### Requisitos de conformidade são confirmados pela fonte da obrigação
 
-### Os requisitos de conformidade se confirmam por fonte de obrigação
+**Requisitos de conformidade são confirmados pela fonte da obrigação**: planejar conformidade começa confirmando cada requisito na fonte autoritativa: legislação, regulação, normas, contratos e códigos do cliente. O projeto lista higiene alimentar, rotulagem e alérgenos, conformidade de máquinas, jornada de temporários e código do varejista como obrigações distintas com responsáveis. Confirmar significa ler o texto vigente ou acionar o especialista responsável, não confiar na memória de projetos anteriores. Cada requisito registra onde atua no ciclo de vida: desenho, especificação de compras, evidência de instalação ou procedimento operacional. Assim requisitos entram no plano como trabalho, não como achados tardios de auditoria.
 
-**Os requisitos de conformidade se confirmam por fonte de obrigação**: Planejar a conformidade começa confirmando cada requisito em sua fonte autorizada: legislação, regulamentação, padrões, contratos e códigos de cliente. O projeto de embalagem lista regras de higiene e segurança de alimentos, lei de rotulagem e divulgação de alérgenos, requisitos de conformidade de máquinas, limites de jornada para pessoal temporário e o código de auditoria do varejista como obrigações separadas, com donos. Confirmar significa ler o texto vigente ou envolver o especialista responsável, e não confiar na memória do último projeto. Cada requisito registra onde morde no ciclo de vida do projeto: escolhas de desenho, especificações de compras, evidência de instalação ou procedimentos operacionais. Requisitos confirmados assim entram nos planos como trabalho, enquanto conformidade presumida entra como achados de auditoria.
+Avalie a confirmação verificando se cada obrigação remete a um texto-fonte vigente com responsável nomeado e ponto do ciclo de vida.
 
-Julgue a confirmação se cada obrigação remonta a um texto fonte vigente, com um dono nomeado e ponto do ciclo de vida.
+### Classificação separa legal, regulatório, contratual e voluntário
 
-### A classificação separa legal, regulatório, contratual e voluntário
+**Classificação separa legal, regulatório, contratual e voluntário**: classificar categorias esclarece consequências e flexibilidade. Requisitos legais trazem sanções estatutárias e às vezes responsabilidade pessoal. Regulatórios afetam licença e permissão de operação. Contratuais geram remédios comerciais com clientes. Normas voluntárias afetam acesso ao mercado, como códigos de varejistas que operam como licença para vender. Tratar o código do varejista como enfeite voluntário até falhar na auditoria compromete receita. Classificar também agrupa evidências e cadências de revisão, alocando especialistas com eficiência. Errar a classificação custa nos dois sentidos: tratar lei como guia gera sanção; tratar guia como lei desperdiça orçamento.
 
-**A classificação separa legal, regulatório, contratual e voluntário**: Classificar categorias de conformidade esclarece consequência e flexibilidade. Requisitos legais carregam penalidades estatutárias e às vezes responsabilidade pessoal. Requisitos regulatórios carregam consequências de licença e operação. Requisitos contratuais carregam remédios comerciais com clientes. Padrões voluntários carregam efeitos de acesso ao mercado, como códigos de varejista que funcionam como licença para comercializar. A linha de embalagem trata o código do varejista como decoração voluntária até a falha de auditoria mostrar que ele governa receita. A classificação também agrupa requisitos por tipo de evidência e cadência de revisão, permitindo ao plano de conformidade designar especialistas com eficiência. Classificar errado é caro nas duas direções: tratar a lei como orientação convida à persecução, enquanto tratar a orientação como lei queima orçamento defendendo nada.
+Avalie a classificação verificando se consequência e tipo de evidência constam por categoria, com o código do varejista devidamente ponderado.
 
-Julgue a classificação se consequência e tipo de evidência estão declarados por categoria, com o código do varejista ponderado corretamente.
+### Ameaças à conformidade são identificadas por requisito
 
-### As ameaças à conformidade se identificam por requisito
+**Ameaças à conformidade são identificadas por requisito**: para cada requisito, pergunte o que pode causar violação: omissão de desenho, lacuna documental do fornecedor, escala inadequada, atalho por pressão de prazo ou evidência arquivada de forma inutilizável. O erro de idioma decorre da especificação de compra que omitiu a cláusula. A violação de jornada decorre de escala aprovada sem revisão trabalhista. A falha de rastreabilidade decorre de um desenho incapaz de gerar registros exigidos. Identificar ameaças por requisito converte conformidade de lista final em riscos gerenciados no desenho, cada um com ação preventiva e responsável.
 
-**As ameaças à conformidade se identificam por requisito**: Para cada requisito, o plano pergunta o que poderia causar violação: omissão de desenho, lacunas de documentação do fornecedor, modelos de pessoal, atalhos por pressão de cronograma ou evidência arquivada em forma inutilizável. A falha de idioma das máquinas remonta à especificação de compras omitindo o idioma da documentação. A violação de jornada remonta ao desenho de turnos aprovado sem revisão trabalhista. A falha de rastreabilidade remonta ao desenho nunca produzir os registros que o código de auditoria exige. Identificar ameaças por requisito converte a conformidade de uma lista verificada no fim em riscos gerenciados durante o desenho. Cada ameaça recebe uma ação preventiva e um dono, espelhando a prática de riscos porque falhas de conformidade seguem a mesma anatomia de outros riscos do projeto.
+Avalie a análise de ameaças verificando se cada requisito lista causas de violação com ações preventivas e responsáveis.
 
-Julgue a análise de ameaças se cada requisito lista causas de violação, com ações preventivas e donos.
+### A abordagem de conformidade é decidida explicitamente por categoria
 
-### A abordagem de conformidade se decide explicitamente por categoria
+**A abordagem de conformidade é decidida explicitamente por categoria**: defina ações necessárias categoria por categoria. Obrigações legais recebem controles de desenho e geração de evidência nos pacotes de trabalho. Regulatórias recebem engajamento com a autoridade e preparo para inspeção. Contratuais recebem alinhamento de cláusulas e preparo de auditoria do cliente. Códigos voluntários recebem decisões explícitas de adoção com impacto em receita declarado. A linha aloca especialista de segurança alimentar em revisões de desenho, consultor trabalhista em aprovação de turnos e cláusula documental na compra das máquinas.
 
-**A abordagem de conformidade se decide explicitamente por categoria**: Determine a abordagem e as ações necessárias para tratar necessidades de conformidade, categoria por categoria. Obrigações legais recebem controles desenhados e produção de evidência construída nos pacotes de trabalho. Obrigações regulatórias recebem envolvimento da autoridade e prontidão para inspeção. Obrigações contratuais recebem alinhamento de cláusulas contratuais e preparação para auditoria do cliente. Códigos voluntários recebem decisões de adoção, com consequências de receita declaradas. A linha de embalagem designa um especialista de segurança de alimentos para revisões de desenho, um assessor trabalhista para aprovação de padrões de turnos e uma cláusula de documentação à compra das máquinas. Abordagens explícitas substituem a premissa fatal de que a conformidade se atende sozinha quando pessoas sérias tentam com força.
+Avalie as decisões de abordagem verificando se cada categoria possui ações, responsáveis e prazos no plano.
 
-Julgue as decisões de abordagem se cada categoria traz ações, donos e timing no plano.
+## Mapeamento de obrigações regulatórias e éticas
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do registro de conformidade com categorias e ameaças e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Construa o registro de conformidade da linha de envase: requisitos, categorias, ameaças e abordagens.
 
-## Como funciona na prática
-
-Construa o registro de conformidade para a linha de embalagem: requisitos, categorias, ameaças e abordagens.
-
-1. Confirme cada obrigação em seu texto fonte, com um especialista responsável como dono.
-2. Classifique cada requisito por consequência legal, regulatória, contratual ou voluntária, e tipo de evidência.
-3. Mapeie cada requisito ao seu ponto do ciclo de vida, onde desenho ou compras devem agir.
-4. Liste ameaças de violação por requisito, com ações preventivas e donos.
-5. Atribua abordagens por categoria: controles de desenho, envolvimento da autoridade, alinhamento contratual, decisões de adoção.
-6. Revise o registro nos gates de desenho e atualize ameaças conforme fornecedores e modelos de pessoal se firmam.
+1. Confirme cada obrigação no texto-fonte com um especialista responsável.
+2. Classifique cada requisito por consequência legal, regulatória, contratual ou voluntária e tipo de evidência.
+3. Mapeie cada requisito ao ponto do ciclo de vida onde desenho ou compras devem agir.
+4. Liste ameaças de violação por requisito com ações preventivas e responsáveis.
+5. Atribua abordagens por categoria: controles de desenho, engajamento com autoridade, cláusulas contratuais e adoção.
+6. Revise o registro nos portões de desenho e atualize ameaças conforme fornecedores e escalas se definam.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+registro de conformidade (extrato)
+higiene alimentar: legal, revisão de desenho por especialista, ameaça de higienização tardia
+rotulagem e alérgenos: legal, portão de aprovação de arte, ameaça de arte atrasada do varejista
+conformidade de máquinas: regulatória, idioma da documentação em cláusula de compra
+jornada de temporários: legal, aprovação de turnos por consultor trabalhista
+código do varejista: contratual na prática, rastreabilidade embutida na linha
 ```
 
-O registro trata o código do varejista em seu peso verdadeiro. Funcionando como licença para comercializar, ele recebe ação de desenho em vez de improviso na semana da auditoria. Cada ameaça nomeia o mecanismo, como cláusulas de compra omitindo o idioma da documentação, o que torna a prevenção uma edição de compras em vez de um slogan de treinamento. Classificar por consequência permite à equipe gastar esforço de especialistas onde penalidades e receita realmente se concentram.
+O registro dá ao código do varejista seu peso real. Atuando como licença para vender, recebe ação de desenho em vez de improviso na semana da auditoria. Cada ameaça nomeia o mecanismo exato, tornando a prevenção um ajuste de compras em vez de slogan de treinamento.
 
 | Categoria | Exemplo | Consequência |
 |---|---|---|
-| Legal | Regras de jornada | Penalidades estatutárias |
-| Regulatório | Conformidade de máquinas | Não pode operar em conformidade |
-| Contratual na prática | Código de auditoria do varejista | Perda de receita e de listagem |
+| Legal | Regras de jornada | Sanções estatutárias |
+| Regulatória | Conformidade de máquinas | Impedimento de operação conforme |
+| Contratual na prática | Código do varejista | Perda de receita e listagem |
 
-## Armadilhas comuns
+## Onde os planos de projeto falham
 
-- **Conformidade como inspeção final.** Omissões de desenho descobertas na auditoria custam redesenho em vez de tempo de revisão.
-- **Requisitos baseados em memória.** Premissas do último projeto perdem textos vigentes e obrigações novas.
-- **Classificar errado o código do varejista.** Voluntário no papel, existencial na receita, planejado como decoração.
-- **Ameaças sem nome.** Consciência genérica não sucede ação de especialista no mecanismo exato de falha.
-- **Uma abordagem para tudo.** Obrigações legais, regulatórias e comerciais precisam de controles e evidências diferentes.
+- **Conformidade como inspeção final.** Omissões de desenho descobertas em auditoria custam redesenho em vez de revisão.
+- **Requisitos baseados em memória.** Premissas antigas perdem textos vigentes e novas obrigações.
+- **Classificar mal o código do varejista.** Voluntário no papel, existencial na receita, planejado como adorno.
+- **Ameaças sem nome.** Consciência genérica não direciona ação técnica ao mecanismo real de falha.
+- **Uma abordagem única para tudo.** Obrigações legais, regulatórias e comerciais exigem controles distintos.
 
-## Foco do exame
+```oca-lab
+{
+  "id": "pmp-l-bus-2-compliance-audit",
+  "type": "branch",
+  "title": "Classifique obrigações de conformidade de IA e sustentabilidade",
+  "prompt": "Responda a requisitos regulatórios e éticos emergentes na entrega do projeto.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "start": "cp1",
+  "nodes": {
+    "cp1": {
+      "prompt": "Uma equipe planeja treinar um assistente interno de IA com transcrições de suporte contendo dados pessoais. O que deve ocorrer antes de iniciar o treinamento?",
+      "choices": [
+        {
+          "label": "Envolver líderes de privacidade e jurídico para avaliar consentimento, minimização de dados e controles de viés",
+          "verdict": "best",
+          "outcome": "Conformidade responsável de IA",
+          "explain": "Trate privacidade, obrigações regulatórias e salvaguardas éticas de IA proativamente antes de processar dados."
+        },
+        {
+          "label": "Seguir imediatamente e pedir revisão jurídica após lançar o piloto",
+          "verdict": "avoid",
+          "outcome": "Exposição regulatória grave",
+          "explain": "Conformidade retroativa não desfaz tratamento ilícito de dados nem dano reputacional."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Confirme requisitos em textos fonte vigentes, com donos especialistas.
-- Classifique por consequência e tipo de evidência, ponderando códigos pelo efeito real.
-- Identifique ameaças de violação por requisito, com ações preventivas.
-- Decida uma abordagem explícita por categoria, com timing no ciclo de vida.
+:::predict Um líder de engenharia propõe usar uma IA generativa para resumir contratos confidenciais de clientes e acelerar sprints de revisão. Qual passo de conformidade deve preceder o piloto?
+Consulte jurídico, privacidade e segurança para verificar termos contratuais, residência de dados, retenção do modelo, revisão humana obrigatória e monitoramento de viés antes de processar qualquer dado do cliente.
+:::
 
-## Resumo
+:::warning Incorpore sustentabilidade e conformidade aos critérios de aceitação
+Tratar obrigações regulatórias, de IA ética e de sustentabilidade como auditorias da última semana garante retrabalho caro. Traduza cada norma obrigatória em requisitos testáveis na EAP ou na Definição de Pronto desde o primeiro dia.
+:::
 
-- Os requisitos de conformidade se confirmam por fonte de obrigação: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A classificação separa legal, regulatório, contratual e voluntário: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As ameaças à conformidade se identificam por requisito: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A abordagem de conformidade se decide explicitamente por categoria: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro de conformidade com categorias e ameaças em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Acompanhamento conjunto de IA, privacidade e sustentabilidade
+
+No esquema de julho de 2026, conformidade vai além de licenças clássicas e abrange **uso responsável de IA, residência de dados, acessibilidade e metas de sustentabilidade ambiental**. Mapeie cada obrigação a um responsável concreto, método de verificação e prazo no registro de conformidade. Trate revisões éticas de IA (testes de viés, supervisão humana, transparência) como trabalho planejado e orçado.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Confirmar requisitos em textos-fonte vigentes com especialistas responsáveis.
+- Classificar por consequência e evidência, ponderando códigos pelo efeito real.
+- Identificar ameaças de violação por requisito com ações preventivas.
+- Decidir abordagem explícita por categoria, agendada no ciclo de vida.
+:::
+
+### Transforme o registro em checagens de desenho e compras
+
+Para a linha de envase, o gerente não deve declarar aplicável de memória uma regra específica de higiene, rotulagem, máquinas ou trabalho. O responsável de conformidade confirma jurisdição, produto, equipamento, contrato e contexto do cliente com jurídico qualificado ou especialista designado. O registro guarda título e versão da fonte, data de acesso, seção relevante, decisão de aplicabilidade, evidência necessária e confirmador. Se houver dúvida, o status fica como "confirmação necessária", com responsável e prazo. Um código de varejista pode ser contratualmente vinculante mesmo não sendo lei.
+
+Uma vez confirmada, traduza a obrigação em requisito inspecionável: lista de verificação de desenho, ponto de retenção de arte gráfica ou teste de rastreabilidade de lote da entrada ao despacho. Cada item recebe ID, ação preventiva, verificação, autoridade de aceitação, prazo e local da evidência. Controles do projeto conferem se compras e pacotes de trabalho citam o mesmo ID.
+
+A cada portão de desenho, revise novos documentos de fornecedores, mudanças de processo e dúvidas pendentes de aplicabilidade. Mudanças em componentes ou rotas podem invalidar evidências prévias, exigindo reavaliação registrada. Mantenha trilha de auditoria de quem decidiu e em qual fonte se baseou.
+
+Todos os exemplos de envase e categorias desta lição são ilustrativos. Nenhuma jurisdição, estatuto, cláusula ou aprovação regulatória é confirmada. Verifique consequências e classificações legais com profissionais qualificados em fontes autoritativas vigentes.
+
+## Nota sobre as fontes
+
+A página [PMP exam update do PMI](https://www.pmi.org/certifications/project-management-pmp/new-exam) fornece contexto de versão do exame para o exercício do registro. Verifique requisitos legais, regulatórios, contratuais e de clientes em fontes autoritativas vigentes antes de aceitar um desenho.

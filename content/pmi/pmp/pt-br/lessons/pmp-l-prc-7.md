@@ -1,91 +1,118 @@
 ---
 id: pmp-l-prc-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: pt-br
 title: "Planejar e otimizar a qualidade: requisitos e processos"
-summary: "Reúna requisitos de qualidade, planeje processos e ferramentas de qualidade e execute o plano de qualidade."
+summary: "Levante requisitos de qualidade, planeje processos e ferramentas, e execute o plano de qualidade."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um fornecedor de dispositivos médicos lança um painel de relatórios alimentado por instrumentos de laboratório. Hospitais se importam sobretudo com sinalizações de precisão e trilhas de auditoria. Reguladores se importam com registros de calibração e histórico de mudanças. Médicos se importam com o tempo entre coleta da amostra e relatório legível. O primeiro release passa em testes funcionais, mas dois hospitais o rejeitam: sinalizações usam convenção de cor errada e a trilha de auditoria não reconstrói quem alterou um resultado. O líder de qualidade precisa levantar requisitos por parte interessada, planejar processos e ferramentas que peguem falhas antes da aceitação hospitalar e executar o plano como sistema vivo em vez de fase de teste no final.
+:::
 
-Um fornecedor de dispositivos médicos lança um dashboard de relatórios alimentado por instrumentos de laboratório. Os hospitais se importam mais com sinalizadores de precisão de resultados e trilhas de auditoria. Os reguladores se importam com registros de calibração e histórico de mudanças. Os clínicos se importam com o tempo de resposta da amostra ao relatório legível. A primeira versão passa nos testes funcionais, mas dois hospitais a rejeitam: os sinalizadores aparecem na convenção de cores errada e a trilha de auditoria não reconstrói quem alterou um resultado. O líder de qualidade precisa reunir requisitos de qualidade por parte interessada, planejar processos e ferramentas que capturem essas falhas antes da aceitação hospitalar e executar o plano como um sistema de trabalho em vez de uma fase de testes no fim.
+## Requisitos de qualidade e processos adequados
 
-## O que você precisa saber
+### Requisitos de qualidade vêm de cada parte interessada separadamente
 
-### Os requisitos de qualidade vêm de cada parte interessada separadamente
+**Requisitos de qualidade vêm de cada parte interessada separadamente**: requisitos de qualidade definem as características exigidas de um entregável e as normas aplicáveis, levantados por grupo porque cada um avalia atributos diferentes. Hospitais exigem sinalizações de precisão na convenção de cores correta e trilhas completas de auditoria. Reguladores exigem rastreabilidade de calibração e histórico controlado de mudanças. Médicos exigem tempo de resposta em minutos definidos. Fundir tudo em meta genérica de satisfação esconderia cada causa de rejeição, já que cada requisito tem um responsável diferente. Cada requisito registra fonte, norma ou cláusula aplicável, medida e ponto de aceitação, transformando qualidade em critério testável.
 
-**Os requisitos de qualidade vêm de cada parte interessada separadamente**: Requisitos de qualidade declaram as características que um entregável precisa ter e os padrões que precisa atender, reunidos por grupo de partes interessadas porque eles julgam atributos diferentes. Os hospitais exigem sinalizadores de precisão em sua convenção de cores e trilhas de auditoria completas. Os reguladores exigem rastreabilidade de calibração e registros controlados de mudanças. Os clínicos exigem resposta dentro de minutos definidos. Coletar isso como um objetivo único e misturado de satisfação do usuário teria perdido cada causa de rejeição, já que cada requisito vive com um dono diferente. Cada requisito registra sua fonte, padrão ou cláusula onde aplicável, medida e ponto de aceitação. Requisitos reunidos assim convertem a qualidade de uma aspiração vaga em critérios contra os quais tanto o plano de testes quanto a aceitação hospitalar podem executar.
+Avalie requisitos verificando se cada um traz fonte interessada, norma aplicável e critério mensurável.
 
-Julgue os requisitos reunidos se cada um traz uma fonte de parte interessada, um padrão onde aplicável e um critério mensurável.
+### Qualidade é planejada nos processos, não testada só no final
 
-### A qualidade se planeja nos processos, não se testa no fim
+**Qualidade é planejada nos processos, não testada só no final**: planejar qualidade escolhe processos e ferramentas para prevenir defeitos e detectá-los com eficiência: revisões de desenho para convenções de cor, verificação automatizada de trilhas de auditoria, portões de calibração ligados à versão e amostragem de tempo de resposta. Ambas as falhas do painel eram detectáveis cedo por processo, revisão de cores no desenho e testes de reconstrução na construção, a uma fração do custo de rejeição hospitalar. Prevenção custa tempo de análise; detecção custa execução; falha custa confiança hospitalar e multas contratuais.
 
-**A qualidade se planeja nos processos, não se testa no fim**: Planejar a qualidade seleciona os processos e ferramentas que previnem defeitos e os detectam com eficiência: revisões de desenho para convenções de sinalizadores, verificação automatizada da trilha de auditoria, gates de calibração ligados à liberação e regras de amostragem para medir o tempo de resposta. As falhas do dashboard compartilham um padrão: ambas eram detectáveis cedo por processo, revisão da convenção de cores na fase de desenho e testes de reconstrução da trilha durante a construção, por uma fração do custo da rejeição hospitalar. A seleção de processos pondera o custo do defeito em cada etapa. Ferramentas de prevenção custam tempo de analista. Ferramentas de detecção custam tempo de execução. Falhas custam confiança hospitalar e retrabalho sob penalidades contratuais. O plano aloca esforço onde o custo total da qualidade cai, e não onde o hábito de testes aponta.
+Avalie o plano verificando se cada requisito principal mapeia a um processo de prevenção ou detecção antes do fim da construção.
 
-Julgue o plano de qualidade se cada requisito principal mapeia para um processo de prevenção ou detecção antes de a construção terminar.
+### Ferramentas e técnicas combinam com o modo de falha
 
-### Ferramentas e técnicas correspondem ao modo de falha
+**Ferramentas e técnicas combinam com o modo de falha**: ferramentas são escolhidas para a falha que tratam. Folhas de verificação quantificam erros de sinalização por clínica. Análise de causa e efeito estrutura por que a reconstrução de auditoria falhou. Gráficos de controle acompanham variação de tempo de resposta por hora. Fluxogramas exibem o caminho de alteração expondo a etapa faltante. O líder resiste a modismos e registra o motivo de cada escolha no plano: esta ferramenta, para este requisito, gerando esta evidência neste portão. Saídas alimentam decisões operacionais concretas em vez de virar arquivo.
 
-**Ferramentas e técnicas correspondem ao modo de falha**: Ferramentas de qualidade são escolhidas pela falha que tratam. Folhas de verificação quantificam erros de sinalizadores por clínica. A análise de causa e efeito estrutura por que a reconstrução da auditoria falhou. Gráficos de controle acompanham a variação do tempo de resposta por hora. Fluxogramas tornam visível o caminho de alteração, para que a etapa de auditoria ausente fique óbvia. O líder resiste à moda de ferramentas e registra o motivo por seleção no plano de qualidade: esta ferramenta, para este requisito, produzindo esta evidência neste gate. A saída da ferramenta alimenta decisões. Um gráfico de controle mostrando variação de tempo de resposta concentrada em um turno de instrumento dispara revisão de pessoal, o que é gestão da qualidade produzindo mudança operacional em vez de apenas arquivar gráficos.
+Avalie escolhas verificando se cada ferramenta nomeia um modo de falha e a decisão que sua saída informa.
 
-Julgue a seleção de ferramentas se cada ferramenta nomeia um modo de falha e a decisão que sua saída informa.
+### Executar o plano produz evidência nos portões
 
-### Executar o plano produz evidência nos gates
+**Executar o plano produz evidência nos portões**: executar significa rodar os processos planejados e gerar evidência datada em cada portão: registros de revisão com ações fechadas, resultados de teste de reconstrução de auditoria e assinaturas de calibração ligadas a versões. Revisões contínuas na construção captam desvios cedo e verificações regulatórias checam cláusulas vigentes coletadas no planejamento. O relançamento passa na aceitação hospitalar porque a evidência chega junto à versão, não como promessa futura. Quando um hospital questiona uma alteração meses depois, o registro responde em minutos.
 
-**Executar o plano produz evidência nos gates**: Executar significa rodar os processos planejados e produzir evidência em cada gate: registros de revisão com ações encerradas, resultados de testes de reconstrução de auditoria, aprovações de gate de calibração ligadas a versões de liberação. Revisões contínuas de qualidade durante a construção capturam desvios cedo, e verificações de conformidade regulatória rodam contra as cláusulas de padrão coletadas no planejamento. A nova liberação do dashboard passa na aceitação hospitalar porque a evidência da revisão de convenção de sinalizadores e os resultados da reconstrução de auditoria chegam com a construção, e não como promessas. A disciplina de evidência também protege a equipe: quando um hospital questiona uma alteração de resultado meses depois, a evidência da trilha de auditoria produzida durante a execução responde em minutos em vez de disparar uma investigação.
+Avalie execução verificando se existe evidência datada por requisito ligada à versão aprovada.
 
-Julgue a execução se existe evidência de gate por requisito, datada e ligada à liberação que aprovou.
+## Qualidade embutida em vez de inspeção tardia
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do plano de qualidade e do pacote de evidências de gate e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Planeje qualidade para o painel com requisitos por parte interessada, processos, ferramentas e evidência de portão.
 
-## Como funciona na prática
-
-Planeje a qualidade do dashboard por requisitos das partes interessadas, seleção de processos, ferramentas e evidência de gate.
-
-1. Colete requisitos de qualidade por grupo de partes interessadas, com fonte, padrão, medida e ponto de aceitação.
-2. Mapeie cada requisito para processos de prevenção e detecção, considerando custos por etapa.
-3. Selecione ferramentas por modo de falha e registre a decisão que cada saída de ferramenta precisa informar.
-4. Construa evidência de gate no processo de liberação: revisões encerradas, testes de reconstrução, aprovações de calibração.
-5. Rode a revisão da convenção de sinalizadores e o teste de reconstrução de auditoria na construção atual e registre achados.
-6. Reemita aos hospitais com evidência de gate ligada à versão de liberação para aceitação.
+1. Levante requisitos por grupo interessado com fonte, norma, medida e ponto de aceitação.
+2. Mapeie cada requisito a processos de prevenção e detecção considerando custo por etapa.
+3. Selecione ferramentas por modo de falha registrando qual decisão cada saída informa.
+4. Integre evidência de portão ao release: revisões fechadas, reconstrução e assinaturas de calibração.
+5. Rode revisão de convenção de cores e teste de reconstrução na versão atual registrando achados.
+6. Reemita aos hospitais com pacote de evidências ligado à versão exata para aceitação.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+evidência de portão do plano de qualidade (extrato)
+convenção de cores: revisão de desenho assinada, 2 falhas corrigidas antes da construção
+trilha de auditoria: teste de reconstrução 40 de 40 alterações rastreadas, versão 2.1
+calibração: registro de portão por instrumento, release bloqueado até completar
+tempo de resposta: gráfico de controle por hora, variação ligada à escala noturna
+aceitação: hospitais aceitam release com pacote de evidência
 ```
 
-A evidência de gate mostra a qualidade executada durante a construção em vez de afirmada depois dela. A revisão de sinalizadores capturou a convenção de cores na fase de desenho, onde a correção custou horas em vez de uma rejeição hospitalar. O teste de reconstrução prova o requisito de auditoria com uma contagem, e não uma opinião. Ligar a evidência à liberação 2.1 permite que uma consulta hospitalar posterior seja respondida contra a construção exata que produziu o resultado disputado.
+A evidência mostra qualidade executada durante a construção, não afirmada depois. A revisão achou a cor no desenho onde corrigir custa horas em vez de rejeição hospitalar. O teste de reconstrução comprova auditoria por contagem, não opinião. Ligar evidências à versão 2.1 permite responder dúvidas futuras sobre a compilação exata que gerou o resultado contestado.
 
-| Requisito | Processo | Evidência de gate |
+| Requisito | Processo | Evidência de portão |
 |---|---|---|
-| Convenção de sinalizadores | Revisão de desenho | Revisão assinada, falhas encerradas |
+| Convenção de cores | Revisão de desenho | Revisão assinada, falhas fechadas |
 | Trilha de auditoria | Teste de reconstrução | 40 de 40 rastreadas |
-| Calibração | Gate de liberação | Aprovação por instrumento |
+| Calibração | Portão de release | Assinatura por instrumento |
 
-## Armadilhas comuns
+## Armadilhas práticas na entrega
 
-- **Qualidade como teste final.** Defeitos detectáveis no desenho viram rejeições hospitalares ao custo máximo.
-- **Objetivos de qualidade misturados.** Um desejo único de satisfação esconde os critérios por parte interessada que realmente falham na aceitação.
-- **Seleção de ferramentas pela moda.** Gráficos sem um modo de falha ou decisão em mente viram exercícios de arquivamento.
-- **Evidência prometida depois.** Alegações de gate sem registros datados ligando versões de construção colapsam na primeira consulta.
-- **Revisões sem encerramento.** Achados registrados e ignorados ensinam às equipes que gates de qualidade são teatro.
+- **Qualidade só no teste final.** Defeitos detectáveis no desenho viram rejeições hospitalares caras.
+- **Metas de qualidade misturadas.** Uma meta única esconde critérios específicos que falham na aceitação.
+- **Escolher ferramentas por moda.** Gráficos sem modo de falha nem decisão viram arquivo morto.
+- **Evidência prometida depois.** Alegações sem registros datados e versão caem na primeira dúvida.
+- **Revisões sem fechamento.** Achados ignorados ensinam que portões de qualidade são teatro.
 
-## Foco do exame
+:::predict Uma equipe encontra dezenas de defeitos críticos na aceitação final antes do go-live, atrasando o lançamento em três semanas. Que mudança de qualidade evita repetir isso?
+Migre de **inspeção tardia** para **prevenção integrada**: critérios claros de aceitação, testes automatizados unitários e de integração, revisões por pares, portões de integração contínua e auditorias de qualidade contínuas confirmando que os processos são seguidos.
+:::
 
-- Reúna requisitos de qualidade por parte interessada, com padrões e critérios mensuráveis.
-- Planeje processos de prevenção e detecção correspondentes ao custo do defeito por etapa.
-- Selecione ferramentas por modo de falha, cada uma ligada a uma decisão que sua saída informa.
-- Execute com evidência de gate datada ligada à versão de liberação aprovada.
+:::warning Grau não é qualidade
+**Grau** baixo (conjunto básico de recursos para orçamento enxuto) é aceitável quando acordado antes; **qualidade** baixa (erros, quedas, requisitos falhos) nunca é aceitável em nenhum nível de grau.
+:::
 
-## Resumo
+### Incorporação da qualidade em entregas iterativas
 
-- Os requisitos de qualidade vêm de cada parte interessada separadamente: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A qualidade se planeja nos processos, não se testa no fim: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Ferramentas e técnicas correspondem ao modo de falha: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Executar o plano produz evidência nos gates: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o plano de qualidade e o pacote de evidências de gate em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+Em projetos ágeis e híbridos, mantenha a **Definição de Pronto** explícita e inegociável em todo sprint. Regressão automatizada, revisões por pares, varreduras de segurança e testes de acessibilidade pegam defeitos enquanto corrigir custa pouco, protegendo cadência e confiança do cliente.
+
+### Transforme os dois achados de rejeição hospitalar em portões de release
+
+O líder de qualidade precisa converter primeiro os motivos de rejeição em requisitos testáveis independentes. O requisito de sinalização nomeia a convenção aprovada de cores, define o significado de cada estado e cobre acessibilidade e impressão sem ambiguidade. Médicos e representantes hospitalares aprovam tela e relatório modelo antes da implementação. O requisito de auditoria define quais alterações são gravadas, identidade do usuário capturada, carimbo de data/hora, valor anterior mantido e quem consulta o histórico. Obrigações regulatórias de calibração seguem separadas com fonte rastreável; nunca presuma que uma cor certa comprova o resultado subjacente ou sua auditabilidade.
+
+Rastreie cada requisito até processo, teste, dono e evidência. Uma revisão de desenho checa o mapeamento de cores antes de codificar. Uma conta de teste faz alteração controlada e confirma reconstrução de ator, data/hora, valor antigo, novo e motivo exigido. Portões de calibração usam o registro atual de cada instrumento e bloqueiam o release se faltar algum registro obrigatório ou estiver vencido. Se dois hospitais adotarem convenções distintas, resolva com partes interessadas em vez de chutar localmente.
+
+O extrato mostra um portão útil: 40 de 40 alterações rastreadas na versão 2.1 e calibração por instrumento. Esses fatos só sustentam aceitação se os testes cobrirem os caminhos exigidos e apontarem para essa versão exata. Guarde resultados aprovados e falhos, revisor, data, identificador da compilação e desvios aprovados para reprodução independente.
+
+Antes de reemitir, rode a suíte acordada com representantes hospitalares ou delegados autorizados. O portão deve falhar se houver estado obrigatório de cor errado, alteração irreconstruível ou calibração ausente. Um gráfico de turno noturno revela causa para ação de escala, mas não isenta limite contratual individual; corrija e meça novamente após a mudança. Aceitação hospitalar acompanha pacote completo de evidências ligado à versão, nunca promessa posterior.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Levantar requisitos por parte interessada com normas e critérios mensuráveis.
+- Planejar prevenção e detecção alinhadas ao custo de defeito por etapa.
+- Selecionar ferramentas por modo de falha ligadas à decisão que informam.
+- Executar com evidência datada de portão ligada à versão aprovada.
+:::

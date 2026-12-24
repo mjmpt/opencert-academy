@@ -1,91 +1,152 @@
 ---
 id: pmp-l-ppl-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: pt-br
 title: "Gerenciar conflitos: resolução e regras básicas"
-summary: "Combine uma estratégia de resolução, aplique as regras básicas com justiça e corrija violações sem danificar a confiança."
+summary: "Acorde uma estratégia de resolução, aplique regras básicas com justiça e corrija violações sem ferir a confiança."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+O comitê diretor decide que proteção de dados interpretará retenção e o patrocinador aceita atraso de cinco dias na migração para proteger o subsídio resequenciando outras tarefas. Duas semanas depois o mesmo padrão ameaça um painel de relatórios: o líder de analytics quer liberar dados brutos a um contratado, segurança se opõe e um membro da equipe viola as novas regras criticando um colega em chat coletivo em vez de registrar a preocupação. O gerente precisa executar a estratégia acordada de resolução na disputa do painel, corrigir a violação proporcionalmente e manter ambos os líderes colaborando na próxima entrega em seis dias.
+:::
 
-O grupo diretor decide que o responsável pela proteção de dados interpretará a retenção, e o patrocinador aceita um atraso de cinco dias na migração para proteger o financiamento reordenando outro trabalho. Duas semanas depois, o mesmo padrão ameaça um dashboard de relatórios: o líder de análise quer liberar registros brutos para um contratado, o líder de segurança se opõe, e um membro da equipe viola as novas regras básicas ao criticar um colega em um chat de grupo em vez de levantar a preocupação no registro. O gerente de projeto precisa executar a estratégia de resolução combinada na disputa do dashboard, corrigir a violação das regras básicas de forma proporcional e manter os dois líderes trabalhando juntos na próxima versão, que começa em seis dias.
+## Estratégias de resolução e regras básicas da equipe
 
-## O que você precisa saber
+### Uma estratégia acordada vence a improvisação
 
-### Uma estratégia de resolução combinada vence o improviso
+**Uma estratégia acordada vence a improvisação**: uma estratégia acordada antes define a sequência de passos antes que posições endureçam: conversa direta entre as partes, sessão facilitada pelo gerente, escalonamento ao direito de decisão previsto e decisão registrada. Acordar a sequência com a equipe calma evita a impressão de que escalar é punição. No caso do painel, a dúvida vai primeiro à segurança, direito já estabelecido na decisão anterior. O gerente facilita, o especialista interpreta e o patrocinador assume impactos de prazo. Cada etapa tem prazo limite para que debates travados avancem sobre trilhos.
 
-**Uma estratégia de resolução combinada vence o improviso**: Uma estratégia de resolução combinada antecipadamente nomeia a sequência de etapas antes que as posições endureçam: discussão direta entre as partes, sessão facilitada com o gerente de projeto, escalonamento ao direito de decisão nomeado no plano e depois uma decisão registrada. Combinar a sequência enquanto a equipe está calma remove a suspeita de que o escalonamento é uma punição. No caso do dashboard, a estratégia envia a questão da liberação de dados ao líder de segurança para interpretação primeiro, porque esse direito de decisão já havia sido estabelecido na decisão da migração. O gerente facilita, o especialista responsável interpreta e o patrocinador assume qualquer consequência de cronograma. Cada etapa tem um limite de tempo, então uma discussão travada avança sobre trilhos em vez de girar em loop.
-
-Julgue a estratégia pelo fato de o próximo passo e seu dono estarem escritos antes de a reunião começar.
+Avalie a estratégia verificando se próximo passo e responsável estão escritos antes de a reunião começar.
 
 ### Corrigir uma violação protege as regras e a pessoa
 
-**Corrigir uma violação protege as regras e a pessoa**: Quando um membro da equipe viola as regras básicas, o gerente trata do comportamento específico, de seu impacto e da alternativa combinada, em particular, prontamente e sem rotular novamente a pessoa. A crítica no chat de grupo é tratada nomeando a regra, perguntando qual preocupação está por trás dela e redirecionando essa preocupação para o registro, onde ela recebe uma audiência justa. Envergonhar em público ensina a esconder, enquanto ignorar a violação ensina que as regras valem apenas quando convém. A correção proporcional também inclui verificar se a própria regra falhou: se o registro é lento ou ignorado, os membros usarão canais informais mais rápidos, e o gerente precisa reparar o canal além do comportamento.
+**Corrigir uma violação protege as regras e a pessoa**: diante de violação de regra básica, o gerente trata o comportamento específico, o impacto e a alternativa acordada em privado, rapidamente e sem rotular a pessoa. A crítica no chat é tratada nomeando a regra, investigando a preocupação subjacente e redirecionando-a ao registro justo. Humilhação pública ensina ocultação; ignorar a falha ensina que regras só valem quando convém. Correção proporcional inclui checar se o canal falhou: se o registro for lento ou ignorado, a equipe usará vias informais mais rápidas.
 
-Julgue a correção pelo fato de o comportamento parar, a preocupação subjacente entrar no canal adequado e a confiança sobreviver.
+Avalie a correção verificando se o comportamento para, a preocupação entra no canal certo e a confiança permanece.
 
-### Regras básicas comuns são combinadas, visíveis e simétricas
+### Regras comuns são acordadas, visíveis e simétricas
 
-**Regras básicas comuns são combinadas, visíveis e simétricas**: As regras estimulam a adesão quando a equipe as redige, as vê afixadas onde o trabalho acontece e vê a liderança segui-las. Regras eficazes são curtas, comportamentais e testáveis: levantar preocupações no registro dentro de um dia útil, criticar propostas em vez de pessoas, permitir que qualquer membro peça uma pausa, registrar decisões onde toda a equipe possa lê-las. A simetria é o mais importante. Se o gerente de projeto interrompe livremente enquanto impõe alternância de fala aos outros, a adesão desaba. Revisões periódicas mantêm as regras realistas à medida que a equipe muda, e os novos participantes recebem as regras junto com sua primeira atribuição em vez de aprendê-las após uma primeira violação.
+**Regras comuns são acordadas, visíveis e simétricas**: regras geram adesão quando a equipe as redige, vê expostas onde trabalha e observa líderes seguindo-as. Boas regras são curtas, comportamentais e testáveis: registrar preocupações em um dia útil, criticar propostas em vez de pessoas, permitir pedidos de pausa e registrar decisões onde todos leem. Simetria é essencial: se o gerente interrompe livremente enquanto cobra turnos de fala dos demais, a adesão desaba. Novos membros recebem as regras na primeira tarefa, não após o primeiro erro.
 
-Julgue as regras pelo fato de um novo participante conseguir declará-las após a primeira semana e ver os líderes obedecendo a elas.
+Avalie regras verificando se um novato consegue citá-las após uma semana e vê líderes cumprindo-as.
 
-### A resolução termina com um resultado registrado e implementado
+### A resolução termina com resultado registrado e implementado
 
-**A resolução termina com um resultado registrado e implementado**: Uma discussão que termina sem registro é uma pausa, não uma resolução. O gerente encerra cada conflito com a decisão, o direito de decisão usado, as ações que se seguem e a data até a qual as peças afetadas do plano serão atualizadas. No caso do dashboard, a decisão, uma extração de dados mascarada em vez de registros brutos, desencadeia atualizações na tarefa de compras e no plano de versão dentro de dois dias. Os dois líderes então confirmam o trabalho reordenado na próxima reunião diária, publicamente, o que reconstrói o relacionamento de trabalho que a disputa tensionou. O acompanhamento na revisão seguinte verifica se a decisão se manteve ou se a preocupação perdedora era na verdade um alerta que o projeto deveria ouvir.
+**A resolução termina com resultado registrado e implementado**: discussão sem registro é pausa, não resolução. Feche cada conflito com decisão, direito usado, ações seguintes e data de atualização do plano. No painel, decidir por extrato mascarado aciona atualização da tarefa de compras e do plano de lançamento em dois dias. Ambos os líderes confirmam o trabalho resequenciado publicamente na reunião diária seguinte, recompondo a relação.
 
-Julgue o encerramento pelo registro datado e pelas peças atualizadas do plano, e não por rostos relaxados ao fim da reunião.
+Avalie o fechamento pelo registro datado e pelos trechos atualizados do plano, não por rostos aliviados ao fim da reunião.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro de resolução da disputa do dashboard e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Execução da sequência acordada de disputas
 
-## Como funciona na prática
+Conduza a disputa de dados do painel pela estratégia acordada e trate a violação de regra na mesma semana.
 
-Execute a disputa de dados do dashboard por meio da estratégia combinada e trate a violação das regras básicas na mesma semana.
-
-1. Escreva a sequência de resolução com dono e limite de tempo para cada etapa, e compartilhe-a com os dois líderes antes de qualquer reunião conjunta.
-2. Realize a sessão facilitada, confirme os fatos acordados e envie a questão de interpretação ao líder de segurança.
-3. Encontre o membro da equipe que postou no chat de grupo: nomeie a regra, redirecione a preocupação para o registro e combine o canal alternativo.
-4. Verifique se o próprio processo do registro contribuiu para a violação e corrija qualquer atraso ou lacuna que encontrar.
-5. Registre a decisão, a decisão da extração mascarada e as duas atualizações de plano com donos e datas.
-6. Confirme a decisão na próxima reunião diária e revise-a na reunião semanal seguinte.
+1. Escreva a sequência de resolução com responsável e prazo por etapa e compartilhe antes de qualquer reunião conjunta.
+2. Faça a sessão facilitada, confirme fatos acordados e envie a interpretação à segurança.
+3. Reúna-se com quem postou no chat: nomeie a regra, redirecione a preocupação ao registro e acorde o canal alternativo.
+4. Verifique se o próprio registro contribuiu para a violação e corrija atrasos ou lacunas.
+5. Registre a decisão do extrato mascarado e as duas atualizações de plano com responsáveis e datas.
+6. Confirme a decisão na reunião diária seguinte e revise na reunião semanal.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+registro de resolução 31
+decisão: extrato mascarado para contratado, sem dados brutos
+direito de decisão: interpretação da segurança, patrocinador aceita deslocamento de 2 dias
+violação tratada: crítica em chat redirecionada à entrada 32 do registro de conflitos
+atualizações pendentes: tarefa de compras e plano de lançamento em 2 dias
+acompanhamento: revisão semanal, dia 7
 ```
 
-O registro mostra três resultados que precisam andar juntos: uma decisão, uma adesão às regras reparada e mudanças no plano. A aceitação pelo patrocinador do deslocamento de dois dias torna a troca visível em vez de deixar que ela surja depois como atraso. Redirecionar a crítica do chat para o registro preserva a preocupação removendo o ataque pessoal, e a data de acompanhamento testa se a decisão sobrevive ao contato com a pressão de entrega.
+Trate a próxima entrega como teste de aceitação do registro 31. Antes do acesso, segurança confirma que o extrato está mascarado; o gerente confirma atualização de compras e plano de lançamento. A preocupação técnica segue na entrada 32, enquanto o feedback privado permanece confidencial. No dia sete, verifique se o contratado usou apenas o extrato aprovado, se ambos os planos foram atualizados e se preocupações voltaram ao registro.
 
-| Etapa | Dono | Limite de tempo |
+| Etapa | Responsável | Prazo |
 |---|---|---|
-| Discussão direta | Os dois líderes | 2 dias úteis |
-| Sessão facilitada | Gerente de projeto | Dia 3 |
+| Discussão direta | Ambos os líderes | 2 dias úteis |
+| Sessão facilitada | Gerente do projeto | Dia 3 |
 | Decisão de interpretação | Especialista responsável | Dia 4, registrada |
 
-## Armadilhas comuns
+## Onde os planos de projeto falham
 
-- **Improvisar o escalonamento como punição.** As equipes escondem preocupações quando levantar uma desencadeia uma reunião armadilha.
-- **Corrigir a pessoa em vez do comportamento.** A vergonha produz ocultação, e a preocupação desce ao subterrâneo junto com a lição.
-- **Aplicar as regras de forma assimétrica.** Um líder isento aposenta todo o conjunto de regras.
-- **Terminar com apertos de mão e nenhum registro.** Decisões não documentadas são relitigadas no próximo prazo.
-- **Ignorar um canal quebrado.** Se o registro é lento, os canais informais vencerão independentemente de lembretes.
+- **Improvisar escalonamento como castigo.** Equipes escondem problemas quando escalar vira emboscada.
+- **Corrigir a pessoa em vez do comportamento.** Constrangimento gera ocultação e leva a lição embora.
+- **Aplicar regras de forma assimétrica.** Um líder isento invalida o conjunto inteiro.
+- **Terminar com aperto de mão sem registro.** Decisões verbais voltam a brigar no próximo prazo.
+- **Ignorar canal quebrado.** Se o registro é lento, vias informais vencem lembretes.
 
-## Foco do exame
+```oca-lab
+{
+  "id": "pmp-l-ppl-2b-conflict-triage",
+  "type": "branch",
+  "title": "Resolva um conflito de equipe e violação de regras básicas",
+  "prompt": "Escolha a ação que protege segurança psicológica e regras básicas acordadas.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Um engenheiro sênior critica publicamente um colega em chat coletivo em vez de usar o registro de conflitos acordado. O que o gerente deve fazer primeiro?",
+      "choices": [
+        {
+          "label": "Reunir-se em privado com o engenheiro para tratar comportamento, impacto e canal do registro",
+          "next": "c2",
+          "verdict": "best",
+          "outcome": "Confiança e regras preservadas",
+          "explain": "Orientação privada e rápida trata o comportamento sem humilhação pública e redireciona a preocupação ao canal acordado."
+        },
+        {
+          "label": "Repreender o engenheiro no mesmo chat público",
+          "verdict": "avoid",
+          "outcome": "Prejudica segurança psicológica",
+          "explain": "Humilhação pública desestimula franqueza futura e empurra desacordos para baixo do tapete."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Dois líderes técnicos seguem travados sobre liberar dados brutos de clientes a um contratado de analytics. Quem deve decidir a interpretação?",
+      "choices": [
+        {
+          "label": "Encaminhar a interpretação ao responsável por segurança ou proteção de dados",
+          "verdict": "best",
+          "outcome": "Usa direitos de decisão acordados",
+          "explain": "Siga o direito de decisão de governança em vez de improvisar ou votar política de segurança."
+        },
+        {
+          "label": "Passar por cima dos dois para manter o sprint andando",
+          "verdict": "avoid",
+          "outcome": "Cria exposição de conformidade",
+          "explain": "Ignorar especialistas responsáveis enfraquece a governança e expõe o projeto a risco regulatório."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Combine a sequência de resolução, os donos e os limites de tempo antes que a disputa chegue ao pico.
-- Envie questões de interpretação ao direito de decisão nomeado e trocas de cronograma ao patrocinador.
-- Corrija violações em particular e de forma proporcional: comportamento, impacto, alternativa combinada.
-- Encerre todo conflito com um registro datado e as atualizações de plano resultantes.
+:::predict Depois que uma violação de regra é tratada em privado, um colega pergunta na retrospectiva por que não houve bronca pública. Como o gerente deve responder?
+Confirme com calma que o comportamento foi tratado pelo caminho acordado sem expor detalhes confidenciais de pessoal, reforçando a norma compartilhada de registrar futuras preocupações prontamente no log de conflitos.
+:::
 
-## Resumo
+:::warning Revise as regras quando os canais de trabalho mudarem
+Equipes distribuídas entre fusos horários, chats e documentação por IA inventam canais paralelos rapidamente. Avalie se lentidão no registro motivou o desvio, corrija o gargalo e reconfirme regras com novos integrantes na integração.
+:::
 
-- Uma estratégia de resolução combinada vence o improviso: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Corrigir uma violação protege as regras e a pessoa: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Regras básicas comuns são combinadas, visíveis e simétricas: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A resolução termina com um resultado registrado e implementado: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro de resolução da disputa do dashboard em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Acordar sequência de resolução, responsáveis e prazos antes de a disputa escalar.
+- Enviar interpretações ao direito de decisão nomeado e trocas de prazo ao patrocinador.
+- Corrigir violações em privado e proporcionalmente: comportamento, impacto e alternativa.
+- Fechar todo conflito com registro datado e atualizações resultantes do plano.
+:::

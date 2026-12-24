@@ -1,91 +1,160 @@
 ---
 id: pmp-l-ppl-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
 lang: pt-br
-title: "Gerenciar as expectativas das partes interessadas"
-summary: "Acompanhe as expectativas de clientes internos e externos, monitore a satisfação e responda conforme as necessidades mudam."
+title: "Gerenciar expectativas das partes interessadas"
+summary: "Acompanhe expectativas de clientes internos e externos, monitore a satisfação e responda conforme as necessidades mudam."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um redesenho municipal de licenciamento de obras atende moradores que pedem alvarás e servidores internos que os analisam. Moradores esperam decisão em quinze dias. A carta de serviço da prefeitura promete vinte. Servidores esperam que o novo fluxo elimine redigitação de dados, algo não entregue na primeira versão. Pesquisas mostram moradores satisfeitos com formulários mais claros enquanto cresce a frustração interna, e uma associação externa de construtores critica a lentidão. O gerente precisa acompanhar ambos os públicos separadamente, monitorar satisfação com evidência e responder com ajustes visíveis em vez de um boletim tranquilizador único.
+:::
 
-Uma reformulação do serviço municipal de licenças atende moradores que solicitam alvarás de construção e funcionários internos que os processam. Os moradores esperam uma decisão em quinze dias. O estatuto do município promete vinte. Os funcionários de processamento esperam que o novo fluxo elimine a entrada duplicada de dados, o que a primeira versão não faz. Pesquisas de satisfação mostram moradores satisfeitos com formulários mais claros enquanto a frustração dos funcionários cresce, e uma associação externa de incorporadores publica críticas de que o projeto é lento. A gestora do serviço precisa acompanhar as expectativas dos dois grupos de clientes separadamente, monitorar a satisfação com evidência e responder com ajustes visíveis em vez de um único boletim tranquilizador.
-
-## O que você precisa saber
+## Gestão de expectativas em evolução das partes interessadas
 
 ### Clientes internos e externos esperam coisas diferentes
 
-**Clientes internos e externos esperam coisas diferentes**: Projetos servem clientes externos, que recebem o produto, e clientes internos, que o operam ou dele dependem, e suas expectativas divergem de forma previsível. Os moradores julgam os alvarás por rapidez e clareza. Os funcionários de processamento julgam o fluxo por esforço, taxas de erro e se o treinamento corresponde às telas. Gerenciar expectativas começa listando os dois grupos separadamente, com suas expectativas em seus próprios termos, em vez de misturá-las em uma pontuação média de satisfação que esconde um grupo em falha. A pontuação misturada no projeto de licenças lia âmbar enquanto a prontidão dos funcionários silenciosamente ficava vermelha, e a primeira versão quase foi lançada em um back office despreparado porque a média parecia aceitável.
+**Clientes internos e externos esperam coisas diferentes**: projetos atendem clientes externos que recebem o produto e clientes internos que o operam ou dependem dele, e suas expectativas divergem previsivelmente. Moradores julgam alvarás por rapidez e clareza. Servidores julgam o fluxo por esforço, taxa de erros e aderência entre treinamento e telas. Gerenciar expectativas começa listando ambos separadamente nos termos de cada grupo, sem fundir tudo em média única que esconde quem vai mal. Aqui a média parecia âmbar enquanto a prontidão interna ficava vermelha, quase lançando a primeira versão para uma operação despreparada.
 
-Julgue o acompanhamento pelo fato de expectativas internas e externas serem listadas e medidas separadamente.
+Avalie o acompanhamento verificando se expectativas internas e externas são listadas e medidas separadamente.
 
-### O alinhamento às expectativas precisa sobreviver à pressão de entrega
+### O alinhamento às expectativas deve sobreviver à pressão de entrega
 
-**O alinhamento às expectativas precisa sobreviver à pressão de entrega**: A gestão de expectativas é testada quando a pressão de entrega tenta a equipe a trocar silenciosamente resultados declarados. O atalho tentador nas licenças era lançar com a entrada duplicada intacta e chamar isso de melhoria faseada, o que quebraria a expectativa dos funcionários que tornava a reformulação valiosa. Manter os resultados alinhados significa verificar cada decisão de versão contra as duas listas de expectativas e registrar qualquer lacuna deliberada com uma medida compensatória e uma data. Os moradores podem esperar pela remoção da entrada duplicada se forem informados claramente e os funcionários internos receberem alívio provisório, como uma macro que pré-preenche campos repetidos. Trocas silenciosas sempre emergem depois como traição, geralmente no pior momento.
+**O alinhamento às expectativas deve sobreviver à pressão de entrega**: gestão de expectativas é testada quando a pressão de prazo tenta sacrificar resultados em silêncio. O atalho tentador era lançar mantendo a redigitação e chamar de melhoria faseada, quebrando a expectativa central dos servidores. Manter alinhamento exige conferir cada decisão de release frente a ambas as listas e registrar toda lacuna deliberada com medida compensatória e data. Moradores podem aguardar a remoção completa se informados com franqueza enquanto servidores recebem alívio interino, como macro que preenche campos repetidos.
 
-Julgue o alinhamento pelo fato de toda troca de entrega nomear a expectativa afetada e a ação compensatória.
+Avalie o alinhamento verificando se cada troca de entrega nomeia a expectativa afetada e a ação compensatória.
 
-### O monitoramento de satisfação precisa de evidência comportamental
+### Monitoramento de satisfação exige evidência comportamental
 
-**O monitoramento de satisfação precisa de evidência comportamental**: Pesquisas sozinhas enganam, porque respondentes educadamente satisfeitos e funcionários silenciosamente furiosos podem produzir pontuações semelhantes. Evidência comportamental é mais forte: taxas de abandono no formulário de solicitação, loops de retrabalho entre equipes de processamento, chamados de suporte por tipo de alvará e os tempos de resposta publicados pela associação de incorporadores. O projeto de licenças adiciona duas medidas comportamentais por grupo de clientes ao seu painel mensal ao lado da pontuação da pesquisa. Quando o retrabalho dos funcionários sobe enquanto as pontuações da pesquisa se mantêm, a gerente investiga o fluxo em vez de comemorar a pesquisa. Responder conforme necessário significa agir sobre o sinal comportamental dentro de um ciclo, para que as partes interessadas vejam o monitoramento converter-se em ajuste.
+**Monitoramento de satisfação exige evidência comportamental**: pesquisas isoladas enganam, pois respondentes educados e equipe irritada podem gerar notas parecidas. Evidência comportamental é mais forte: taxa de abandono de formulário, ciclos de retrabalho entre equipes, chamados de suporte por tipo de alvará e tempos divulgados pela associação de construtores. O projeto adiciona duas medidas comportamentais por grupo ao painel mensal junto à nota da pesquisa. Quando retrabalho sobe com pesquisa estável, o gerente investiga o fluxo em vez de comemorar a nota.
 
-Julgue o monitoramento pelo fato de cada expectativa ter uma medida de pesquisa mais uma medida comportamental revistas mensalmente.
+Avalie o monitoramento verificando se cada expectativa combina medida de pesquisa e medida comportamental revisadas mensalmente.
 
-### Responder visivelmente fecha o loop de expectativas
+### Responder com visibilidade fecha o ciclo de expectativas
 
-**Responder visivelmente fecha o loop de expectativas**: As partes interessadas julgam a gestão de expectativas pela resposta, não pelas sessões de escuta. Quando os dados dos funcionários mostram a entrada duplicada persistindo, o projeto entrega a macro provisória, retreina duas equipes e publica expectativas revisadas de tempo de processamento para os moradores com o motivo anexado. Cada resposta é registrada contra a expectativa original para que a trilha seja auditável. Críticas externas recebem uma resposta factual com a mediana atual de dias de processamento, corrigindo os números desatualizados da associação sem defensiva. A resposta visível ensina aos dois grupos de clientes que levantar expectativas cedo produz ação, o que mantém fluindo a informação de que a gerente precisa para o próximo ciclo de ajustes.
+**Responder com visibilidade fecha o ciclo de expectativas**: partes interessadas julgam a gestão pela resposta, não por sessões de escuta. Quando os dados mostram redigitação persistindo, o projeto entrega a macro interina, retreina duas equipes e publica prazos revisados aos moradores com justificativa. Cada ação vincula-se à expectativa original garantindo trilha auditável. Críticas externas recebem resposta factual com a mediana atual de dias, corrigindo dados desatualizados da associação sem defensiva.
 
-Julgue a resposta pelo fato de as partes interessadas poderem rastrear sua expectativa levantada até uma ação datada.
+Avalie a resposta verificando se partes interessadas conseguem rastrear sua expectativa até uma ação datada.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do rastreador duplo de expectativas e do log de respostas e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Fechamento precoce de lacunas de percepção
 
-## Como funciona na prática
+Construa o acompanhamento dual de expectativas e o ciclo mensal de resposta no redesenho de licenciamento.
 
-Construa o rastreamento duplo de expectativas de clientes e o ciclo mensal de respostas para a reformulação das licenças.
-
-1. Liste as expectativas externas dos moradores e as expectativas internas dos funcionários em seções separadas, cada uma nos próprios termos do grupo.
-2. Anexe duas medidas por expectativa: uma baseada em pesquisa e uma comportamental, com valores atuais e donos.
-3. Verifique o plano da próxima versão contra as duas listas e registre toda lacuna deliberada com uma medida compensatória e data.
-4. Entregue uma ação provisória de alívio para a maior frustração dos funcionários, e publique o cronograma revisado dos moradores com seu motivo.
-5. Responda às críticas da associação de incorporadores com dados atuais de mediana de processamento dentro de uma semana.
-6. Revise os dois painéis mensalmente e registre cada expectativa como atendida, em risco ou ajustada, com evidência.
+1. Liste expectativas externas de moradores e internas de servidores em seções separadas nos termos de cada grupo.
+2. Associe duas medidas por expectativa: uma de pesquisa e outra comportamental, com valores atuais e responsáveis.
+3. Confira o próximo plano de release contra ambas as listas registrando toda lacuna deliberada com compensação e data.
+4. Entregue alívio interino para a principal frustração interna e publique o prazo revisado aos moradores com motivo.
+5. Responda à crítica da associação de construtores com dados medianos atuais em até uma semana.
+6. Revise ambos os painéis mensalmente marcando cada expectativa como atendida, em risco ou ajustada com evidência.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+rastreador de expectativas (extrato, mês 4)
+moradores: desejam decisão em 15 dias, carta 20 dias, mediana atual 17
+medida: pesquisa 82 por cento satisfeitos, abandono de formulário 6 por cento
+servidores: eliminar redigitação, status atual macro interina entregue
+medida: ciclos de retrabalho caíram de 31 para 19 por semana
+próxima resposta: solução completa no release 2, data publicada
 ```
 
-O rastreador mantém os dois grupos de clientes visíveis lado a lado, o que a pontuação misturada tinha escondido. Os moradores veem uma mediana honesta contra um número honesto do estatuto em vez de uma promessa que o sistema ainda não consegue cumprir. Os funcionários veem sua maior frustração respondida com uma ação provisória datada e um compromisso de versão. Medidas comportamentais, abandono e loops de retrabalho, capturam o que a educação nas pesquisas esconde.
+O rastreador expõe ambos os grupos lado a lado, algo que a média ocultava. Moradores veem mediana honesta frente ao limite da carta de serviço. Servidores veem sua maior dor respondida com ação interina datada e compromisso de release. Medidas comportamentais captam o que a cortesia das pesquisas esconde.
 
-| Grupo de clientes | Expectativa principal | Evidência atual |
+| Grupo de clientes | Expectativa-chave | Evidência atual |
 |---|---|---|
-| Moradores | Decisão em até 20 dias | Mediana de 17 dias |
-| Funcionários de processamento | Sem entrada duplicada | Macro entregue, correção na versão 2 |
-| Incorporadores | Timing previsível | Dados de mediana publicados |
+| Moradores | Decisão em 15 dias; limite carta 20 dias | Mediana de 17 dias |
+| Servidores | Sem redigitação | Macro entregue, correção no release 2 |
+| Construtores | Prazos previsíveis | Dados medianos publicados |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Misturar a satisfação entre grupos.** Um âmbar misturado esconde o grupo vermelho que quebrará o lançamento.
-- **Trocar expectativas silenciosamente sob pressão.** A lacuna emerge depois como traição, ao custo máximo.
-- **Apenas pesquisas.** Pontuações educadas coexistem com retrabalho e abandono crescentes até a falha se tornar pública.
-- **Ouvir sem responder.** Sessões que não mudam nada ensinam as partes interessadas a parar de levantar preocupações.
-- **Uma única mensagem para todos os clientes.** Moradores, funcionários e incorporadores precisam de fatos, canais e datas diferentes.
+- **Fazer média de satisfação entre grupos.** Um âmbar combinado esconde o grupo vermelho que derruba o lançamento.
+- **Sacrificar expectativas em silêncio sob pressão.** A lacuna volta como quebra de confiança no pior momento.
+- **Usar só pesquisas.** Notas educadas convivem com retrabalho e abandono crescentes até a falha virar pública.
+- **Ouvir sem responder.** Sessões que nada mudam ensinam a parar de reportar preocupações.
+- **Mensagem única para todos.** Moradores, servidores e construtores exigem dados, canais e datas distintos.
 
-## Foco do exame
+```oca-lab
+{
+  "id": "pmp-l-ppl-6-stakeholder-expectation",
+  "type": "branch",
+  "title": "Gerencie expectativas em mudança das partes interessadas",
+  "prompt": "Selecione a resposta que mantém a confiança ancorada em evidência verificada.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Um executivo-chave espera um recurso completo de IA em produção no mês que vem, mas a linha de base aprovada entrega apenas piloto de leitura. O que você deve fazer?",
+      "choices": [
+        {
+          "label": "Reunir-se prontamente com o executivo, mostrar o escopo da linha de base e revisar opções formais de mudança",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Desalinhamento resolvido cedo",
+          "explain": "Comparação transparente com a linha de base aprovada realinha expectativas sem esconder a realidade de entrega."
+        },
+        {
+          "label": "Prometer encaixar o recurso completo de IA informalmente no sprint",
+          "verdict": "avoid",
+          "outcome": "Gera aumento de escopo e esgotamento",
+          "explain": "Compromissos informais quebram a governança e corroem confiança quando prazos estouram."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Após realinhar expectativas, como manter esse executivo alinhado nas próximas três iterações?",
+      "choices": [
+        {
+          "label": "Convidá-lo às revisões de sprint com métricas adaptadas de marco e atualizações de risco",
+          "verdict": "best",
+          "outcome": "Alinhamento visível sustentado",
+          "explain": "Demonstrações regulares de incrementos reais previnem surpresas de expectativa."
+        },
+        {
+          "label": "Enviar apenas e-mail verde sem demonstração",
+          "verdict": "avoid",
+          "outcome": "Esconde lacunas de percepção",
+          "explain": "Resumos otimistas não expõem feedback real sobre o produto cedo."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Acompanhe as expectativas de clientes internos e externos separadamente, nos próprios termos de cada grupo.
-- Teste toda troca de entrega contra as duas listas, e registre lacunas com ações compensatórias.
-- Monitore a satisfação com medidas comportamentais ao lado de pesquisas, mensalmente.
-- Responda de forma visível e rastreável, para que expectativas levantadas produzam ações datadas.
+:::predict Após uma demo, um líder operacional diz que presumiu que relatórios legados seguiriam intactos na fase um, embora sua desativação tenha sido aprovada no termo de abertura. O que você deve fazer?
+Reconheça a lacuna de percepção com calma, revise a linha de base de escopo juntos, confirme o impacto comercial de mudar a transição e encaminhe qualquer ajuste pedido pelo controle integrado de mudanças em vez de prometer trabalho paralelo informal.
+:::
 
-## Resumo
+:::warning Nunca confie no silêncio como aceitação
+Quando uma parte interessada para de responder antes de um release crítico, trate o silêncio como sinal de risco e não aprovação. Confirme prontidão diretamente em revisões formais de aceite, demos ao vivo e checklists operacionais documentados.
+:::
 
-- Clientes internos e externos esperam coisas diferentes: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O alinhamento às expectativas precisa sobreviver à pressão de entrega: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O monitoramento de satisfação precisa de evidência comportamental: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Responder visivelmente fecha o loop de expectativas: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o rastreador duplo de expectativas e o log de respostas em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Registre uma decisão de release de licenciamento com responsáveis e evidências
+
+No portão do mês quatro, o gerente do serviço não deve descrever a entrega como totalmente atendendo moradores: a mediana atual é de 17 dias, dois dias acima da meta de 15 dias dos moradores, embora três dias dentro do limite de 20 dias da carta de serviço. A recomendação é liberar o formulário mais claro apenas se operações confirmar que a macro interina chegou a todas as equipes e o checklist registrar a lacuna pendente de redigitação. Isso mantém o valor atual visível sem alterar silenciosamente a carta nem fingir conclusão plena interna.
+
+O gerente detém a decisão do portão e registra meta dos moradores, limite da carta, mediana atual, pesquisa e abandono de 6 por cento no rastreador. Operações detém acesso à macro e medida de retrabalho, que caiu de 31 para 19 ciclos semanais. O dono do produto detém a remoção completa da redigitação no release dois com data publicada. Comunicações responde à associação de construtores em uma semana usando a mesma mediana e próxima data de revisão.
+
+Na próxima revisão mensal, dados de moradores seguem separados dos dados de servidores. Escalona-se se a mediana passar de 20 dias, se faltar macro em alguma equipe ou se retrabalho voltar aos 31 ciclos. Uma média verde combinada não é critério de lançamento porque pode esconder um grupo vermelho.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Acompanhar expectativas internas e externas separadamente nos termos de cada grupo.
+- Conferir cada troca de entrega frente a ambas as listas registrando lacunas e compensações.
+- Monitorar satisfação mensalmente com evidência comportamental além de pesquisas.
+- Responder de forma visível e rastreável ligando expectativas a ações datadas.
+:::

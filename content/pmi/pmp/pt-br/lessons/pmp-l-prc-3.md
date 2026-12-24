@@ -1,91 +1,175 @@
 ---
 id: pmp-l-prc-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: pt-br
-title: "Ajudar a garantir a entrega baseada em valor: identificar e priorizar"
-summary: "Identifique componentes de valor com as partes interessadas e priorize o trabalho por valor e retorno."
+title: "Ajudar a garantir entrega baseada em valor: identificar e priorizar"
+summary: "Identifique componentes de valor com partes interessadas e priorize trabalho por valor e feedback."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Uma instituição beneficente reconstrói sua plataforma de doações após um incidente de fraude que abalou a confiança dos doadores. Correções antifraude são urgentes, o checkout está lento, faltam páginas de doação mensal e a equipe de marketing quer um redesenho narrativo antes da campanha de outono. As doações pagam salários, então cada semana de conversão fraca prejudica serviços reais. O conselho pergunta por que o roteiro abre com redesenho. O líder de produto precisa identificar componentes de valor com as partes interessadas em termos claros, priorizar o backlog por valor e evidência e mostrar uma sequência em que reparo de confiança e proteção de receita venham antes do polimento visual.
+:::
 
-Uma instituição beneficente reconstrói sua plataforma de doações após um incidente de fraude corroer a confiança. As correções de fraude são urgentes, o checkout é lento, faltam páginas de doação mensal e a equipe de marketing quer um redesenho de storytelling antes da campanha de outono. As doações cobrem salários, então cada semana de conversão fraca prejudica serviços reais. O conselho pergunta por que o roteiro começa com trabalho de redesenho. A líder de produto precisa identificar componentes de valor com as partes interessadas em termos simples, priorizar o backlog por valor e evidência, e mostrar ao conselho uma sequência em que reparo de confiança e proteção de receita vêm antes do polimento de apresentação.
+## Identificação e priorização de valor de negócio
 
-## O que você precisa saber
+### Componentes de valor são nomeados com quem os detém
 
-### Os componentes de valor são nomeados com quem os detém
+**Componentes de valor são nomeados com quem os detém**: entrega baseada em valor começa identificando componentes de valor junto às partes interessadas principais: os resultados que justificam o investimento. Para a instituição, são confiança dos doadores restaurada, conversão no checkout recuperada, crescimento da doação recorrente e horas salvas na conciliação financeira. Cada componente precisa de um responsável que sinta o problema e uma medida que comprove avanço. Nomear com as partes interessadas, e não por elas, evita um roteiro otimizado para quem escreve a maior lista de funcionalidades. Reparar fraude valorizado só por engenheiros parece manutenção; apresentado ao conselho, vira restauração de confiança com impacto direto em receita.
 
-**Os componentes de valor são nomeados com quem os detém**: A entrega baseada em valor começa identificando componentes de valor junto com as partes interessadas fundamentais: os resultados que tornam o investimento válido. Para a instituição, são confiança de doadores restaurada, conversão do checkout recuperada, crescimento de doações recorrentes e horas de equipe economizadas na conciliação. Cada componente precisa de um dono que sente a dor e de uma medida que prove movimento. Nomear componentes com as partes interessadas, e não para elas, evita que o roteiro otimize para quem escreve a lista mais longa de recursos. O reparo da fraude valorizado apenas por engenheiros soa como higiene, enquanto o conselho o ouve como restauração de confiança com consequência sobre a receita de doações. A nomeação compartilhada alinha a discussão do backlog sobre resultados.
+Avalie a identificação verificando se cada componente de valor tem dono interessado e medida verificável.
 
-Julgue a identificação se cada componente de valor tem um dono parte interessada e uma medida comprobatória.
+### Priorização pondera valor contra custo, risco e momento
 
-### A priorização pondera valor contra custo, risco e timing
+**Priorização pondera valor contra custo, risco e momento**: backlogs priorizados ordenam itens por valor entregue por unidade de custo e risco, ajustado a prazos e dependências. Correções antifraude pontuam alto porque protegem receita e reputação, têm custo moderado e desbloqueiam a campanha. Velocidade no checkout pontua alto porque ganhos de conversão se acumulam todos os dias. O redesenho narrativo pontua menos agora pois seu valor depende do tráfego que o checkout lento desperdiça. Apresentar o ranking com racional permite desafiar premissas em vez de trocar opiniões, e prioridades mudam abertamente quando a evidência muda.
 
-**A priorização pondera valor contra custo, risco e timing**: Backlogs priorizados ranqueiam o trabalho por valor entregue por unidade de custo e risco, ajustado por prazos e dependências. As correções de fraude pontuam alto em valor porque protegem receita e reputação, têm custo moderado e desbloqueiam a campanha. A velocidade do checkout pontua alto porque ganhos de conversão se acumulam diariamente. O redesenho de storytelling pontua mais baixo agora porque seu valor depende do tráfego que o checkout quebrado desperdiça. Apresentar o ranqueamento com justificativa de pontuação permite às partes interessadas contestar premissas em vez de trocar opiniões. A prioridade é revista conforme a evidência muda: se as perdas por fraude param, o ranqueamento atualiza abertamente em vez de defender a lógica do trimestre passado por orgulho.
+Avalie a priorização verificando se racional, pontuações e gatilhos de revisão estão registrados e visíveis.
 
-Julgue a priorização se justificativa do ranqueamento, pontuações e gatilhos de revisão estão registrados e visíveis.
+### Feedback das partes interessadas vira evidência quando estruturado
 
-### O retorno das partes interessadas é evidência quando é estruturado
+**Feedback das partes interessadas vira evidência quando estruturado**: a priorização melhora quando o feedback chega estruturado: doadores abandonando no pagamento, chamados de suporte sobre recibos duplicados e finanças reportando horas de conciliação. Volume de voz ou cargo mais alto na sala não é feedback. O líder de produto instrumenta o funil, revisa temas de suporte semanalmente e leva o quadro estruturado à priorização. Quando preferência de marketing conflita com dados do funil, os dados lideram e a preferência entra honestamente após os bloqueadores. Ciclos de feedback também validam após o lançamento: movimento de conversão confirma ou refuta a hipótese de valor.
 
-**O retorno das partes interessadas é evidência quando é estruturado**: A priorização por valor melhora quando o retorno chega estruturado: doadores abandonando na etapa de pagamento, chamados de suporte sobre recibos duplicados, finanças relatando horas de conciliação. O barulho não estruturado, como a voz mais sênior da sala, não é retorno. A líder de produto instrumenta o funil, revisa temas de suporte semanalmente e leva o quadro estruturado à priorização. Quando a preferência de marketing e os dados do funil conflitam, os dados lideram e a preferência é agendada honestamente depois dos bloqueios. Os loops de retorno também validam após a liberação: movimento de conversão confirma ou refuta a hipótese de valor que justificou a prioridade, fechando o ciclo de aprendizagem para o próximo ranqueamento.
+Avalie o feedback verificando se chega como comportamento medido com fontes, nunca opinião pesada por senioridade.
 
-Julgue o retorno se ele chega como comportamento medido com fontes, e não como opinião ponderada por senioridade.
+### Valor incremental supera promessas de lançamento único
 
-### Valor incremental vence alegações de valor big bang
+**Valor incremental supera promessas de lançamento único**: avaliar oportunidades de entrega incremental molda sequência e risco. Correções antifraude saem primeiro porque confiança é urgente e testável. Velocidade no checkout segue em entrega enxuta provando conversão antes da construção mais pesada de doação mensal. Cada incremento entrega valor utilizável e evidência, substituindo a promessa de big bang em que valor só aparece no fim. Além disso disciplina o fatiamento: itens grandes demais para aprender são divididos até a primeira fatia valiosa. O conselho vê proteção de receita no mês dois em vez de apresentação confiante no mês nove.
 
-**Valor incremental vence alegações de valor big bang**: Avaliar oportunidades de entregar valor incrementalmente molda sequência e risco. As correções de fraude são liberadas primeiro porque o valor de confiança é urgente e testável. A velocidade do checkout segue em uma versão enxuta que prova movimento de conversão antes da construção mais pesada de doação mensal. Cada incremento entrega valor utilizável e evidência, substituindo a promessa big bang em que o valor chega apenas no fim. A entrega incremental também disciplina a priorização: um item grande demais para aprender dele é fatiado até sua primeira fatia valiosa poder ser enviada. O conselho vê proteção de receita no segundo mês em vez de uma apresentação de confiança no nono mês.
+Avalie incrementalidade verificando se o primeiro release já entrega um componente de valor mensurável.
 
-Julgue a incrementalidade se a primeira versão já entrega um componente de valor mensurável.
+## Sequenciamento de incrementos para resultados iniciais
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro dos componentes de valor e do backlog priorizado e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Identifique os componentes de valor da plataforma de doações e gere a ordem de prioridade baseada em evidência para o conselho.
 
-## Como funciona na prática
-
-Identifique os componentes de valor da plataforma de doações e produza a ordem de prioridade baseada em evidência para o conselho.
-
-1. Conduza um workshop de componentes de valor com conselho, finanças, suporte e engenharia, nomeando donos e medidas por componente.
-2. Pontue itens do backlog contra valor, custo, risco, prazo e dependência, e publique a justificativa do ranqueamento.
-3. Instrumente o funil de doações e os temas de suporte para que o retorno chegue como comportamento medido.
-4. Fatie os itens principais em incrementos que entreguem cada um valor mensurável, começando pelas correções de fraude.
-5. Sequencie explicitamente a dependência da campanha de outono, mostrando de quais incrementos anteriores ela depende.
-6. Defina uma revisão mensal de repriorização ligada a evidência de conversão, confiança e conciliação.
+1. Realize workshop de valor com conselho, finanças, suporte e engenharia nomeando donos e medidas por componente.
+2. Pontue itens do backlog em valor, custo, risco, prazo e dependência publicando o racional do ranking.
+3. Instrumente o funil de doação e temas de suporte para que feedback chegue como comportamento medido.
+4. Divida itens principais em incrementos com valor mensurável começando pelas correções antifraude.
+5. Sequencie explicitamente a dependência da campanha de outono mostrando quais incrementos prévios exige.
+6. Defina revisão mensal de repriorização ligada a evidências de conversão, confiança e conciliação.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+componentes de valor (extrato)
+confiança restaurada: taxa de fraude e estornos, dono finanças
+conversão recuperada: percentual de conclusão no checkout, dono produto
+doação recorrente: novos doadores mensais por mês, dono captação
+prioridade 1: correções antifraude, alto valor de confiança, destrava campanha
+prioridade 2: fatia de velocidade do checkout, prova de conversão em 3 semanas
 ```
 
-O ranqueamento do conselho agora repousa em resultados com dono, em vez de preferência de apresentação. O reparo da fraude lidera porque seu componente de valor, confiança restaurada, protege cada libra das campanhas posteriores. A fatia do checkout é dimensionada para provar movimento de conversão em três semanas, transformando uma hipótese de valor em evidência antes do investimento mais pesado em doação mensal. Cada componente carrega a parte interessada que o julgará, o que mantém a priorização honesta quando as opiniões divergem.
+O ranking agora se apoia em resultados com dono em vez de preferência de apresentação. Antifraude lidera porque confiança restaurada protege cada doação das campanhas seguintes. A fatia de velocidade está dimensionada para comprovar conversão em três semanas antes de investir na construção de doação mensal. Cada componente traz a parte interessada que o avaliará, mantendo a priorização honesta quando opiniões divergem.
 
 | Componente de valor | Medida | Primeiro incremento |
 |---|---|---|
-| Confiança restaurada | Taxa de perda por fraude | Liberação das correções de fraude |
-| Conversão recuperada | Conclusão do checkout | Fatia de velocidade |
-| Doação recorrente | Doadores mensais | Páginas de doação fase 2 |
+| Confiança restaurada | Taxa de fraude | Release antifraude |
+| Conversão recuperada | Conclusão no checkout | Fatia de velocidade |
+| Doação recorrente | Doadores mensais | Páginas fase 2 |
 
-## Armadilhas comuns
+## Armadilhas práticas na entrega
 
-- **Listas de recursos como valor.** A lista mais longa vence enquanto resultados com dono passam fome.
-- **Prioridade por senioridade.** Preferência interna barulhenta sobrepuja o comportamento medido dos doadores.
-- **Retorno não estruturado.** Opinião sem evidência de funil e chamados não pode ser ranqueada nem refutada.
-- **Valor big bang.** Promessas adiadas ao lançamento final deixam confiança e receita expostas por meses.
-- **Prioridades congeladas.** Ranqueamentos defendidos após a evidência mudar viram custo afundado com um roteiro.
+- **Listas de funcionalidades como valor.** Maior lista vence enquanto resultados com dono ficam sem atenção.
+- **Prioridade por senioridade.** Preferência interna ruidosa atropela comportamento medido dos doadores.
+- **Feedback sem estrutura.** Opiniões sem dados de funil e chamados não se comparam nem refutam.
+- **Valor só no fim.** Promessas adiadas para o lançamento final deixam receita e confiança expostas por meses.
+- **Prioridades congeladas.** Rankings defendidos após mudança de evidência viram custo afundado com roteiro.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-3-value-delivery",
+  "mode": "flow",
+  "platform": "PMI Value-Based Delivery",
+  "title": "Da necessidade de negócio à realização verificada de benefícios",
+  "caption": "Garantindo que saídas do projeto se traduzam em valor estratégico mensurável após o lançamento.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "need",
+      "label": "Necessidade estratégica",
+      "sub": "Caso de negócio e metas"
+    },
+    {
+      "id": "prio",
+      "label": "Priorizar backlog",
+      "sub": "Maior valor primeiro"
+    },
+    {
+      "id": "inc",
+      "label": "Entregar incrementos",
+      "sub": "MVP e feedback"
+    },
+    {
+      "id": "ben",
+      "label": "Verificar benefícios",
+      "sub": "Medir resultados"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ancorar na estratégia",
+      "note": "Ligue objetivos do projeto diretamente a resultados mensuráveis e metas de sustentabilidade.",
+      "activeNodes": [
+        "need"
+      ]
+    },
+    {
+      "label": "2. Sequenciar por valor",
+      "note": "Priorize primeiro trabalho de maior valor de negócio e redução mais rápida de risco.",
+      "activeNodes": [
+        "prio"
+      ]
+    },
+    {
+      "label": "3. Liberar cedo",
+      "note": "Entregue incrementos usáveis para validar premissas com partes reais antes de investir mais.",
+      "activeNodes": [
+        "inc"
+      ]
+    },
+    {
+      "label": "4. Rastrear benefícios",
+      "note": "Meça adoção real, economia de custo ou impacto em receita frente ao plano de benefícios.",
+      "activeNodes": [
+        "ben"
+      ]
+    }
+  ]
+}
+```
 
-- Identifique componentes de valor conjuntamente, cada um com um dono parte interessada e medida comprobatória.
-- Priorize por valor contra custo, risco, prazo e dependência, com justificativa visível.
-- Estruture o retorno como comportamento medido e revise-o em cadência fixa.
-- Fatie o trabalho para que incrementos iniciais entreguem valor mensurável e evidência.
+:::predict Dois itens do backlog têm mesmo potencial de receita, mas o Item A viabiliza conformidade crítica e valida cedo a integração de IA mais arriscada. Qual vai primeiro?
+O Item A. Priorização por valor equilibra **retorno, redução de risco, urgência regulatória e aprendizado** em conjunto em vez de ordenar só pelo entusiasmo de curto prazo.
+:::
 
-## Resumo
+:::warning Defina MVP em torno de aprendizado, não qualidade incompleta
+Um MVP entrega o menor incremento usável para validar com segurança uma hipótese central. Nunca corte controles essenciais de segurança, acessibilidade ou privacidade para acelerar entregas.
+:::
 
-- Os componentes de valor são nomeados com quem os detém: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A priorização pondera valor contra custo, risco e timing: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O retorno das partes interessadas é evidência quando é estruturado: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Valor incremental vence alegações de valor big bang: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe os componentes de valor e o backlog priorizado em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Validação contínua de hipóteses de valor
+
+Trate cada incremento priorizado como hipótese testável ligada a métrica concreta de negócio. Se telemetria ou feedback mostrarem desempenho abaixo do esperado, repriorize o restante do backlog para resultados mais valiosos em vez de terminar às cegas cada recurso imaginado inicialmente.
+
+### Aprove uma sequência de valor com evidência explícita
+
+Na próxima revisão do conselho, recomende a sequência já apoiada pelas medidas de valor: liberar primeiro as correções antifraude, depois entregar a fatia de velocidade do checkout e financiar as páginas de doação mensal apenas após revisar a prova de conversão. O redesenho narrativo de outono permanece no backlog, mas não precede o trabalho que protege a confiança dos doadores e garante recebimento confiável. Finanças detém a linha base de fraude e revisa perdas e estornos; produto detém a conclusão no checkout; captação detém novos doadores mensais garantindo excluir doadores únicos reetiquetados; engenharia detém evidências de release e reversão; e suporte acompanha chamados semanais sobre recibos duplicados. A próxima revisão em três semanas decide pela evidência medida, não apenas por funcionalidade entregue.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Identificar componentes de valor juntos, cada um com dono e medida verificável.
+- Priorizar por valor frente a custo, risco, prazo e dependência com racional visível.
+- Estruturar feedback como comportamento medido revisado em cadência fixa.
+- Fatiar trabalho para primeiros incrementos entregarem valor mensurável e evidência.
+:::

@@ -1,91 +1,189 @@
 ---
 id: pmp-l-prc-8b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: pt-br
-title: "Planejar e gerenciar o cronograma: analisar e controlar"
-summary: "Execute o plano de gestão do cronograma, analise a variação e recupere o caminho crítico."
+title: "Planejar e gerenciar cronograma: analisar e controlar"
+summary: "Execute o plano de gestão do cronograma, analise variações e recupere o caminho crítico."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["longest path through the project", "critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+No fim da semana de status 30, a equipe de ampliação do terminal analisa dois atrasos de caminho. A fabricação dos guindastes prevê término na semana 30. O envio leva seis semanas. O reforço e prontidão do cais é um predecessor paralelo, também planejado para terminar na semana 36, mas sua previsão atual é semana 38, duas semanas atrasado. A montagem só pode iniciar após envio e prontidão do cais, leva seis semanas e é seguida por duas semanas de comissionamento. Dragagem e berço formam um caminho separado de 42 semanas com entrega três dias úteis atrasada. O portão aprovado de comissionamento é a semana 48. Use cinco dias úteis por semana, vínculos término-início, sem antecipações ou esperas e sem nivelamento de recursos neste modelo simplificado. O gerente precisa distinguir folga de rede de margem até o portão.
+:::
 
-Na semana trinta, o programa do terminal relata atraso. O reforço do cais terminou duas semanas tarde. O projeto de dragagem entregou três dias tarde. A fabricação dos guindastes está no prazo. Os incrementos de software continuam estáveis. A operação do porto pergunta se o gate de comissionamento da semana quarenta e oito ainda se sustenta. O gerente de programa precisa analisar a variação do cronograma contra a baseline, identificar o caminho crítico a partir da lógica da rede e apresentar opções de recuperação que protejam o gate sem fingir que existe folga onde a rede diz que não existe.
+## Análise de variações e controle do cronograma
 
-## O que você precisa saber
+### Análise de caminho crítico mostra onde o atraso realmente morde
 
-### A análise do caminho crítico encontra onde o atraso realmente morde
+**Análise de caminho crítico mostra onde o atraso realmente morde**: analisar variações começa pela lógica de rede, não pela atividade atrasada mais ruidosa. A precedência é explícita: fabricação de guindastes termina semana 30 e envio segue até semana 36. Reforço e prontidão do cais é predecessor paralelo com término base semana 36 e previsão atual semana 38. Montagem espera ambos os predecessores, começando semana 38, terminando semana 44, e comissionamento termina semana 46. A linha de base aprovada era 30 + 6 + 6 + 2 = 44 semanas. Agora o ramo atrasado de prontidão do cais controla a previsão na semana 46. Envio tem duas semanas, ou 10 dias úteis, de folga relativa de rede frente ao cais. A previsão ainda atende o portão semana 48 com duas semanas, ou 10 dias úteis, de margem. O atraso consumiu metade da margem original de 20 dias úteis sem mover o portão externo. Outros 10 dias úteis consumiriam o resto e chegariam exatamente ao portão; mais atraso o violaria sem recuperação ou mudança aprovada. O atraso de três dias da dragagem está no outro caminho e não altera a previsão controladora enquanto sua folga for positiva.
 
-**A análise do caminho crítico encontra onde o atraso realmente morde**: A análise de variação de cronograma começa pela lógica da rede, não pela atividade atrasada mais barulhenta. O segmento da cadeia dos guindastes vai da fabricação ao embarque, à prontidão do cais, à montagem e ao comissionamento. O atraso de duas semanas do cais está diretamente nesse caminho, então move o gate a menos que seja recuperado. O atraso da entrega da dragagem afeta as obras do berço, com folga disponível, então ameaça menos apesar de ser discutido primeiro nas reuniões. Calcular os comprimentos dos caminhos torna o argumento concreto: o caminho pelo cais e pela montagem dos guindastes totaliza o maior comprimento e impulsiona a data do gate. Esforço de recuperação gasto fora desse caminho é teatro desperdiçado, por mais ocupado que pareça nos relatórios semanais.
+Avalie a análise verificando se o impacto do atraso é calculado pela rede, caminho por caminho.
 
-Julgue a análise se o impacto do atraso é calculado pela rede, caminho por caminho.
+### Folga é propriedade compartilhada gasta com deliberação
 
-### A folga é propriedade compartilhada gasta deliberadamente
+**Folga é propriedade compartilhada gasta com deliberação**: reporte folga sempre contra referência nomeada. No caminho de guindaste e cais, a previsão semana 46 fica 10 dias úteis antes do portão semana 48. O envio termina semana 36, duas semanas antes do cais na semana 38, tendo 10 dias úteis de folga relativa. São medidas distintas: folga antes do portão e folga antes de a sucessora iniciar. No caminho de berço, base semana 42 mais três dias úteis dá previsão semana 42.6, com 27 dias úteis até o portão semana 48 e 17 dias úteis relativos ao término controlador semana 46. O atraso consome três dias de cada medida do berço.
 
-**A folga é propriedade compartilhada gasta deliberadamente**: A folga total em caminhos não críticos absorve pequenos atrasos sem mover marcos, e consumir folga é uma decisão gerenciada, não um acidente descoberto depois. A folga das obras do berço absorveu o atraso da dragagem, protegendo o marco da semana quarenta. O gerente acompanha o consumo de folga por caminho na atualização semanal, porque folga gasta silenciosamente por uma equipe vira criticidade imposta a todos. Caminhos quase críticos recebem status de vigilância: se sua folga cair abaixo do limite de relatório, eles entram na pauta de recuperação antes de virarem o caminho crítico. A disciplina da folga converte o relatório de cronograma de anúncios de datas em alerta precoce sobre onde o gate está realmente ameaçado.
+Avalie gestão de folga verificando se o consumo é acompanhado por caminho com limites de alerta.
 
-Julgue a gestão da folga se o consumo é acompanhado por caminho, com limites de vigilância combinados.
+### Opções de recuperação são precificadas contra o portão
 
-### As opções de recuperação são precificadas contra o gate
+**Opções de recuperação são precificadas contra o portão**: recuperar um portão ameaçado exige escolher entre resequenciamento, recursos extras, faseamento de escopo e mudança aceita de data, precificando custo, risco e qualidade. Como a previsão atual é semana 46, não afirme que o portão já se moveu. Avalie segundo turno no cais, preparação paralela de engenharia/inspeção que respeite a lógica ou comissionamento em fases. Paralelismo não pode iniciar montagem antes de ambos os predecessores terminarem; comprimir sem avaliar cura do concreto repete o erro original.
 
-**As opções de recuperação são precificadas contra o gate**: Recuperar um gate ameaçado significa escolher entre re-sequenciamento, recursos adicionais, faseamento de escopo e movimento de data aceito, cada um precificado em custo, risco e consequência de qualidade. As opções de recuperação do cais incluem trabalho noturno nos restos do reforço a custo premium, paralelizar a preparação da montagem e fasear o comissionamento para que a integração de software prossiga no berço um enquanto o berço dois termina. O gerente apresenta as opções contra o gate da semana quarenta e oito, com efeitos sobre a folga declarados. Comprimir trabalho crítico sem precificar o risco de qualidade na cura do concreto do cais repete o erro original em nova forma. Opções precificadas permitem à operação do porto escolher conscientemente entre dinheiro, disrupção do faseamento e movimento de data.
+Avalie recuperação verificando se opções citam efeito no portão, custo e risco de qualidade antes de pedir decisão.
 
-Julgue a recuperação se as opções declaram efeito no gate, custo e risco de qualidade antes de uma escolha ser pedida.
+### Executar o plano mantém a variação visível toda semana
 
-### Executar o plano mantém a variação visível semanalmente
+**Executar o plano mantém a variação visível toda semana**: atualizações semanais por inícios e términos reais, recálculo de rede e reporte frente a limites mantêm o cronograma vivo. Duas semanas previstas de atraso no cais excedem o limite de escalonamento de cinco dias úteis. Na semana 30 a equipe registra semana 38, checa envio e recursos e escala os 10 dias úteis restantes de margem até o portão. Mudanças na linha de base ocorrem apenas por controle de mudanças preservando a variação original para lições aprendidas.
 
-**Executar o plano mantém a variação visível semanalmente**: A execução do cronograma sob o plano de gestão significa atualizações semanais a partir de inícios e fins reais, recálculo da rede e relatório de variação contra limites da baseline. Duas semanas de deslize do cais dispararam a pauta de recuperação dentro de um ciclo de atualização porque o limite foi definido em cinco dias para atividades do caminho crítico. O recálculo semanal também captura mudanças de lógica: se um predecessor termina cedo fora de sequência, os sucessores não são automaticamente puxados à frente sem verificações de recursos. A disciplina produz um cronograma que permanece um instrumento de previsão em vez de um ritual de relatório, e toda decisão de recuperação atualiza a baseline apenas por controle de mudanças, preservando o registro original de variação para as lições aprendidas.
+Avalie execução verificando se recálculo semanal move decisões de recuperação em um ciclo após violação de limite.
 
-Julgue a execução se o recálculo semanal move decisões de recuperação para dentro de um ciclo da violação do limite.
+## Uso seguro de compressão e execução rápida
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da análise do caminho crítico e das opções de recuperação e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Analise a variação do terminal na semana trinta e prepare opções precificadas de recuperação para o portão de comissionamento.
 
-## Como funciona na prática
-
-Analise a variação do cronograma do terminal na semana trinta e prepare opções precificadas de recuperação para o gate de comissionamento.
-
-1. Recalcule a rede a partir dos reais e calcule comprimentos de caminhos para identificar o caminho crítico.
-2. Aloque o atraso do cais e o atraso da dragagem aos seus caminhos e declare separadamente os efeitos no gate.
-3. Acompanhe o consumo de folga por caminho e coloque caminhos quase críticos em status de vigilância.
-4. Precifique opções de recuperação: trabalho noturno, preparação paralela, comissionamento faseado, movimento de data.
-5. Apresente as opções à operação do porto, com consequências de custo, risco, qualidade e folga declaradas.
-6. Registre a recuperação escolhida, atualize previsões semanalmente e mantenha intacto o registro de variação da baseline.
+1. Recalcule a rede a partir dos realizados e calcule comprimentos para achar o caminho crítico.
+2. Aloque atrasos de cais e dragagem aos respectivos caminhos informando efeitos separados.
+3. Acompanhe consumo de folga por caminho colocando caminhos quase críticos em alerta.
+4. Precifique opções: turno noturno, preparação paralela, comissionamento em fases e mudança de data.
+5. Apresente opções a operações portuárias com custo, risco, qualidade e folga.
+6. Registre a recuperação escolhida, atualize previsões semanalmente e preserve o histórico base.
 
 ```text
-critical path check (worked extract)
-path via quay and erection: manufacture 30 + ship 6 + erection 6 + commissioning 2 = 44 weeks driving gate
-path via berth works: total 42 weeks, float 2 weeks absorbs dredging delay
-quay delay +2 weeks sits on driving path, gate at risk without recovery
-options: night working +18k protects gate, phased commissioning protects gate with disruption
-float watch: berth path float now 1 week, weekly review
+checagem de caminho crítico (extrato trabalhado)
+data de status: fim da semana 30; portão aprovado de comissionamento: semana 48
+calendário: 5 dias úteis/semana; vínculos término-início; sem esperas/antecipações; sem nivelamento
+fabricação dos guindastes: término semana 30; envio: 6 semanas, término semana 36
+reforço/prontidão do cais: término base semana 36; previsão atual semana 38, 2 semanas atrasado
+montagem espera envio e cais pronto; 6 semanas da semana 38 à semana 44
+comissionamento: 2 semanas; término controlador atual semana 46
+caminho controlador base: 30 + max(6 envio, 6 cais pronto) + 6 montagem + 2 comissionamento = 44 semanas
+margem base ao portão: 48 - 44 = 4 semanas = 20 dias úteis
+margem atual ao portão: 48 - 46 = 2 semanas = 10 dias úteis; atraso consumiu 10 de 20 dias
+mais 10 dias úteis atingem semana 48; atraso adicional viola portão sem recuperação/mudança
+folga relativa ramo envio: semana 38 - semana 36 = 2 semanas = 10 dias úteis
+caminho do berço: base semana 42 + 3 dias úteis = previsão semana 42.6
+folga do berço ao portão: 48 - 42.6 = 5.4 semanas = 27 dias úteis
+folga relativa do berço: 46 - 42.6 = 3.4 semanas = 17 dias úteis
 ```
 
-O cálculo mostra por que a ordem da reunião importa: o atraso da dragagem discutido primeiro carrega proteção de folga, enquanto o atraso do cais move o gate. Totais de caminhos convertem ansiedade de cronograma em aritmética que o conselho de operações pode auditar. O status de vigilância de folga no caminho do berço significa que o atraso absorvido é monitorado em vez de esquecido. As opções de recuperação são precificadas antes do compromisso, incluindo o risco de qualidade que o trabalho noturno no concreto carregaria.
+O cálculo mostra o atraso do cais consumindo metade da margem original mantendo intacto o marco externo da semana 48. Envio e cais são paralelos, então duas semanas entre seus términos são folga relativa do envio. O berço tem 27 dias úteis até o portão e 17 relativos à semana 46.
 
-| Caminho | Comprimento | Efeito no gate |
+| Caminho | Duração | Efeito no portão |
 |---|---|---|
-| Cais e montagem | 44 semanas | Impulsiona, atraso move o gate |
-| Obras do berço | 42 semanas | Folga de 2 semanas absorve o atraso |
-| Incrementos de software | Alinhados à integração | Protegidos pela opção de faseamento |
+| Envio e cais pronto em paralelo | Envio semana 36, cais semana 38 | Ramo envio tem 10 dias úteis de folga relativa |
+| Montagem e comissionamento | Início semana 38, fim semana 46 | Restam 10 dias úteis até portão semana 48 |
+| Obras de berço | Base semana 42, previsão semana 42.6 | 17 dias úteis relativos, 27 até o portão |
+| Incrementos de software | Alinhados à integração | Protegidos por opção de fases |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Atraso mais barulhento primeiro.** A atenção da reunião segue o volume de reclamação em vez da lógica da rede.
-- **Folga gasta em silêncio.** Consumo não acompanhado torna caminhos saudáveis críticos sem aviso.
-- **Recuperação sem precificação.** Compressão sem custo troca risco de cronograma por falha de qualidade.
-- **Apenas atualizações mensais.** Violações de limite descobertas tarde perdem a janela barata de recuperação.
-- **Apagar a variação com nova baseline.** Apagar as datas originais destrói responsabilidade e aprendizagem.
+- **Atender primeiro o atraso mais ruidoso.** Atenção segue reclamações em vez da lógica de rede.
+- **Gastar folga em silêncio.** Consumo não rastreado torna críticos caminhos saudáveis sem aviso.
+- **Recuperar sem precificar.** Comprimir sem medir custo troca risco de prazo por falha de qualidade.
+- **Atualizar só por mês.** Violações descobertas tarde perdem a janela barata de recuperação.
+- **Refazer linha de base para esconder desvíos.** Apagar datas originais destrói responsabilidade e aprendizado.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-8b-schedule-control",
+  "mode": "flow",
+  "platform": "PMI Schedule Control",
+  "title": "Fluxo de monitoramento de caminho crítico e compressão de cronograma",
+  "caption": "Protegendo marcos acompanhando folga, variação e opções controladas de compressão.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "cp",
+      "label": "Caminho crítico",
+      "sub": "Folga de caminho e portão"
+    },
+    {
+      "id": "var",
+      "label": "Variação de cronograma",
+      "sub": "Real vs linha de base"
+    },
+    {
+      "id": "comp",
+      "label": "Opções de compressão",
+      "sub": "Compressão ou paralelismo"
+    },
+    {
+      "id": "upd",
+      "label": "Refazer base / monitorar",
+      "sub": "Checagens de risco e custo"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Monitorar caminho crítico",
+      "note": "Compare o caminho previsto mais longo ao portão semana 48; término semana 46 deixa 10 dias úteis de margem.",
+      "activeNodes": [
+        "cp"
+      ]
+    },
+    {
+      "label": "2. Medir variação",
+      "note": "Na semana 30, registre previsão semana 38 de cais pronto frente à base semana 36 e recalcule caminhos.",
+      "activeNodes": [
+        "var"
+      ]
+    },
+    {
+      "label": "3. Avaliar compressão",
+      "note": "Avalie compressão ou paralelismo só após checar lógica predecessora, recursos, custo e risco de retrabalho.",
+      "activeNodes": [
+        "comp"
+      ]
+    },
+    {
+      "label": "4. Atualizar e comunicar",
+      "note": "A previsão é semana 46 frente ao portão semana 48 inalterado; escale se a margem se aproximar de zero.",
+      "activeNodes": [
+        "upd"
+      ]
+    }
+  ]
+}
+```
 
-- Analise a variação pela lógica da rede e por comprimentos de caminhos calculados.
-- Acompanhe a folga por caminho como propriedade compartilhada, com limites de vigilância.
-- Precifique opções de recuperação contra o gate, com custo e risco de qualidade declarados.
-- Atualize semanalmente a partir dos reais e mantenha a variação da baseline visível sob controle de mudanças.
+:::predict Um patrocinador exige recuperar duas semanas em lançamento de data fixa. Você considera **execução rápida** (revisão de segurança em paralelo à codificação). Qual compensação deve apontar primeiro?
+**Execução rápida** evita custo imediato extra de equipe frente à **compressão**, mas eleva risco de **retrabalho, defeitos e falhas de conformidade**. Documente o risco extra e obtenha aprovação do patrocinador antes.
+:::
 
-## Resumo
+:::warning Comprima apenas atividades do caminho crítico
+Adicionar horas extras ou recursos a uma tarefa com folga ampla gasta dinheiro sem encurtar o término do projeto em um único dia.
+:::
 
-- A análise do caminho crítico encontra onde o atraso realmente morde: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A folga é propriedade compartilhada gasta deliberadamente: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As opções de recuperação são precificadas contra o gate: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Executar o plano mantém a variação visível semanalmente: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a análise do caminho crítico e as opções de recuperação em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Comunicação honesta de opções de recuperação
+
+Quando atraso no caminho crítico ameaça marco comprometido, apresente alternativas concretas comparando custo extra (**compressão**), risco extra de retrabalho (**execução rápida**), entrega em fases (**redução de escopo**) ou nova data base. Trocas transparentes mantêm confiança e evitam cronogramas inviáveis.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Analisar variação pela lógica de rede e comprimentos calculados.
+- Acompanhar folga por caminho como bem compartilhado com limites de alerta.
+- Precificar opções de recuperação frente ao portão citando custo e risco de qualidade.
+- Atualizar semanalmente por realizados mantendo variação base sob controle de mudanças.
+:::
+
+## Nota sobre as fontes
+
+O artigo [Scheduling 101 do PMI](https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701) descreve o caminho mais longo em uma rede de atividades e a necessidade de revisar caminhos com pouca folga. Durações trabalhadas e portão são premissas deste caso. Valide calendários, vínculos, restrições e recursos no cronograma aprovado antes de comprometer nova data.

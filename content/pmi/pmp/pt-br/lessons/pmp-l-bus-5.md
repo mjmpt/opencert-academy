@@ -1,92 +1,182 @@
 ---
 id: pmp-l-bus-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: pt-br
 title: "Planejar e gerenciar riscos: identificação e análise"
-summary: "Identifique riscos, analise probabilidade e impacto e mantenha respostas no registro de riscos."
+summary: "Identifique riscos, analise probabilidade e impacto, e mantenha respostas no registro de riscos."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um programa de barreira contra inundações para uma cidade costeira mantém um registro de riscos atualizado pela última vez na aprovação, há nove meses. Desde então, uma empresa irmã do fornecedor de aço entrou em administração judicial, novos dados de ressaca elevaram os níveis de água de projeto e a eleição municipal mudou o apetite político para fechamento de vias. O registro ainda lista riscos climáticos genéricos sem responsáveis. O gerente do programa precisa reconstruir a identificação com dados atuais, analisar riscos quantitativamente o bastante para priorizar, elaborar o plano de gestão de riscos e executar respostas viáveis contratual e politicamente.
+:::
 
-Um programa de barreira contra enchentes para uma cidade costeira carrega um registro de riscos atualizado por último na aprovação, há nove meses. Desde então, o fornecedor de aço entrou em administração de uma empresa irmã, novos dados de maré de tempestade elevaram os níveis de água de desenho e a eleição do conselho municipal mudou o apetite político para fechamentos de vias. O registro ainda lista um risco genérico de clima, sem donos. O gerente de programa precisa reconstruir a identificação de riscos a partir das condições atuais, analisar riscos quantitativamente o bastante para priorizar, desenvolver um plano de gestão de riscos e executar respostas que sobrevivam ao contato com compras e política.
+## Identificação e análise de riscos do projeto
 
-## O que você precisa saber
+### A identificação usa evidência atual, não memória da aprovação
 
-### A identificação usa evidência atual, não memória da época da aprovação
+**A identificação usa evidência atual, não memória da aprovação**: identificar riscos significa examinar o projeto de novo: causas internas, ameaças externas, fornecedores, regulação, ambiente e premissas vencidas. O programa acrescenta concentração do fornecimento de aço após a administração da empresa irmã, níveis revisados de ressaca invalidando premissas de projeto e política municipal afetando permissões de fechamento. Os métodos combinam listas de programas anteriores, workshops com especialistas, revisão de premissas e inteligência de fornecedores. Cada risco é redigido como causa, evento e efeito: como o fornecimento de aço está concentrado, uma falha do fornecedor pode atrasar a fabricação da barreira em meses. Redigir a causa importa porque respostas atacam causas, enquanto citar apenas o evento convida à espera passiva.
 
-**A identificação usa evidência atual, não memória da época da aprovação**: Identificar riscos significa varrer o projeto de novo: causas internas, ameaças externas, fornecedores, regulamentação, ambiente e premissas expiradas. O programa de enchentes adiciona concentração de fornecimento de aço após a administração da empresa irmã, níveis de maré revisados invalidando premissas de desenho e política do conselho afetando licenças de fechamento. Os métodos de identificação combinam listas de verificação de programas passados, workshops com especialistas, revisões de premissas e inteligência de fornecedores. Cada risco é formulado como causa, evento e efeito: porque o fornecimento de aço está concentrado, a falha do fornecedor poderia atrasar a fabricação da barreira em meses. A formulação por causa importa porque as respostas atacam causas, enquanto a formulação só por evento convida à esperança passiva. A identificação nova nos gates substitui o registro da época da aprovação, que silenciosamente parou de descrever o projeto.
-
-Julgue a identificação se cada risco declara causa, evento e efeito a partir de evidência atual.
+Avalie a identificação verificando se cada risco declara causa, evento e efeito com base em evidência atual.
 
 ### A análise prioriza por probabilidade, impacto e exposição
 
-**A análise prioriza por probabilidade, impacto e exposição**: Analisar riscos pontua probabilidade e impacto para ranquear a atenção, e então quantifica a exposição onde decisões de dinheiro se seguem. Falha do aço a trinta por cento de probabilidade, com consequência de custo de 200000, resulta em valor monetário esperado (EMV) de 60000. Um atraso de drenagem a vinte por cento, com consequência de 50000, resulta em 10000. A exposição total precificada de 70000 informa discussões de contingência com aritmética em vez de adjetivos. A pontuação qualitativa serve ao registro mais amplo: a revisão dos níveis de maré pontua impacto alto porque toca desenho, licenças e deveres de segurança pública. A análise também separa ameaças de oportunidades, já que regras revisadas de financiamento podem favorecer compras antecipadas. A análise ranqueada dirige orçamentos de resposta à exposição, e não a qualquer dono de risco que argumente mais tempo.
+**A análise prioriza por probabilidade, impacto e exposição**: analisar riscos pontua probabilidade e impacto para ordenar a atenção e quantifica exposição onde decisões financeiras seguem. Falha do aço a trinta por cento com consequência de 200000 gera valor monetário esperado (EMV) de 60000. Atraso de drenagem a vinte por cento com consequência de 50000 gera 10000. A exposição precificada total de 70000 orienta a conversa de contingência com aritmética em vez de adjetivos. Pontuação qualitativa cobre o restante: revisão de níveis de ressaca tem impacto alto por tocar projeto, licenças e segurança pública. A análise também separa ameaças de oportunidades, direcionando orçamento de resposta à exposição real.
 
-Julgue a análise se probabilidade, impacto, exposição e VME estão registrados e somados onde dinheiro se segue.
+Avalie a análise verificando se probabilidade, impacto, exposição e EMV constam e são somados onde decisões financeiras seguem.
 
-### As respostas se escolhem por risco, com donos e disparos
+### Respostas são escolhidas por risco com responsáveis e gatilhos
 
-**As respostas se escolhem por risco, com donos e disparos**: Respostas a riscos para ameaças incluem evitar, transferir, mitigar e aceitar, escolhidas por custo-efetividade e controle. A concentração de aço se mitiga por qualificação de fonte dupla e slots iniciais de fabricação, com o residual aceito precificado na contingência. O risco de dados de maré se mitiga por revisão de desenho contra os novos níveis antes que a fabricação trave. O risco político das licenças se transfere parcialmente por envolvimento inicial do conselho e acordo legal sobre janelas de fechamento. Cada resposta carrega um dono, disparo ou timing, custo e exposição residual após o tratamento. As respostas a oportunidades espelham a lógica: explorar financiamento acelerado travando preços do aço cedo. Respostas sem donos são desejos, e desejos povoam registros que parecem gerenciados enquanto a exposição cresce não gerenciada.
+**Respostas são escolhidas por risco com responsáveis e gatilhos**: respostas para ameaças incluem evitar, transferir, mitigar e aceitar, escolhidas por custo-benefício e controle. Concentração de aço mitiga-se qualificando segunda fonte e reservando janelas antecipadas de fabricação, com residual precificado em contingência. Risco de ressaca mitiga-se revisando o projeto antes de travar a fabricação. Risco político de permissão transfere-se parcialmente com engajamento municipal antecipado e acordo formal de janelas de fechamento. Cada resposta traz responsável, gatilho ou momento, custo e exposição residual. Oportunidades seguem lógica paralela: explorar financiamento acelerado travando preços de aço cedo.
 
-Julgue as respostas se estratégia, dono, timing do disparo, custo e exposição residual estão registrados por risco.
+Avalie respostas verificando se estratégia, responsável, gatilho, custo e exposição residual constam por risco.
 
-### O registro e o plano se mantêm como instrumentos vivos
+### Registro e plano são mantidos como instrumentos vivos
 
-**O registro e o plano se mantêm como instrumentos vivos**: Desenvolver o plano de gestão de riscos define papéis, cadência, escalas de pontuação, orçamentos e produtos de relatório para o trabalho de risco. Manter o registro significa revisão mensal no nível do programa, atualizações disparadas por eventos quando fornecedores ou regulamentações se movem, e aposentadoria de riscos que passam ou se materializam em problemas. Riscos de estilo de segurança de TI ruim em outros programas seguem o mesmo padrão: entradas de registro decaem em ficção sem ritmo de revisão. A comunicação de status leva as principais exposições ao conselho, com o progresso das respostas, espelhando a prática de impedimentos da lição anterior. Um registro mantido é a diferença entre gestão de riscos como capacidade do projeto e gestão de riscos como um fichário de aprovação que ninguém abre de novo.
+**Registro e plano são mantidos como instrumentos vivos**: desenvolver o plano de gestão de riscos define papéis, cadência, escalas, orçamentos e produtos de reporte. Manter o registro significa revisões mensais no programa, atualizações por evento quando fornecedores ou regulações mudam e encerramento de riscos superados ou materializados em problemas. A comunicação de status leva as maiores exposições ao conselho junto ao andamento das respostas. Um registro vivo diferencia gestão de riscos real de uma pasta de aprovação que ninguém reabre.
 
-Julgue a manutenção se revisões de cadência atualizam entradas, aposentam riscos mortos e relatam as principais exposições para cima.
+Avalie a manutenção verificando se revisões periódicas atualizam entradas, encerram riscos mortos e reportam maiores exposições para cima.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do registro de riscos reconstruído com o ranqueamento por VME e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Pontuação de probabilidade, impacto e gatilhos
 
-## Como funciona na prática
+Reconstrua identificação, análise, respostas e cadência de manutenção dos riscos da barreira contra inundações.
 
-Reconstrua a identificação, a análise, as respostas e a cadência de manutenção de riscos da barreira contra enchentes.
-
-1. Conduza uma identificação nova em fornecedores, dados de desenho, política, regulamentação, clima e premissas expiradas.
-2. Formule cada risco como causa, evento e efeito, com um dono responsável.
-3. Pontue probabilidade e impacto, calcule o VME para riscos precificados e ranqueie por exposição.
-4. Escolha evitar, transferir, mitigar ou aceitar por risco, com disparos, custos e residuais.
-5. Escreva o plano de gestão de riscos: papéis, cadência, escalas, orçamentos e relatório ao conselho.
-6. Defina revisões mensais e disparadas por eventos do registro, aposentando itens passados e materializados.
+1. Faça nova identificação em fornecedores, dados de projeto, política, regulação, clima e premissas vencidas.
+2. Redija cada risco como causa, evento e efeito, com responsável nomeado.
+3. Pontue probabilidade e impacto, calcule EMV para riscos precificados e ordene por exposição.
+4. Escolha evitar, transferir, mitigar ou aceitar por risco, com gatilhos, custos e residuais.
+5. Redija o plano de gestão de riscos: papéis, cadência, escalas, orçamentos e reporte ao conselho.
+6. Defina revisões mensais e por evento do registro, encerrando itens superados e materializados.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+extrato do registro de riscos (reconstruído, mês 9)
+R-03 falha do fornecedor de aço: 30 por cento x 200000 = EMV 60000, mitigar com dupla fonte
+R-07 atraso de drenagem: 20 por cento x 50000 = EMV 10000, mitigar com sequenciamento
+EMV total precificado: 70000, base para discussão de contingência
+R-11 níveis de ressaca revisados: impacto alto, revisão de projeto antes da fabricação
+R-14 política de permissão de fechamento: transferir via acordo municipal, responsável patrocinador
+cadência de revisão: mensal no programa, por evento em notícias de fornecedores
 ```
 
-O registro reconstruído precifica o que o conselho precisa financiar e ranqueia o que a equipe precisa agir primeiro. O valor monetário esperado converte a concentração de aço de uma preocupação em uma exposição de 60000, com uma mitigação cujo custo pode ser comparado honestamente. A formulação por causa expõe as intervenções: fonte dupla ataca a concentração, revisão de desenho ataca premissas antigas de maré. Cadência mensal mais disparos por eventos mantêm o registro descrevendo o projeto atual em vez da cerimônia de aprovação.
+O registro reconstruído precifica o que o conselho deve financiar e ordena o que a equipe deve agir primeiro. O EMV transforma a concentração de aço de preocupação em exposição de 60000 com mitigação comparável honestamente. Redigir causas expõe intervenções concretas: dupla fonte ataca concentração e revisão de projeto ataca premissas vencidas.
 
 | Risco | Exposição | Resposta |
 |---|---|---|
-| Falha do aço | VME 60000 | Mitigar fonte dupla |
-| Níveis de maré | Alto impacto no desenho | Mitigar revisão primeiro |
-| Política de licenças | Ameaça ao cronograma | Transferir por acordo |
+| Falha do aço | EMV 60000 | Mitigar com dupla fonte |
+| Níveis de ressaca | Projeto impacto alto | Mitigar revisando antes |
+| Política de permissão | Ameaça de cronograma | Transferir via acordo |
 
-## Armadilhas comuns
+## Armadilhas de entrega a observar
 
 - **Registros da época da aprovação.** Riscos antigos descrevem um projeto que não existe mais.
-- **Formulação só por evento.** Sem causas, as respostas não têm o que atacar.
-- **Análise por adjetivos.** Alto e assustador, sem probabilidade nem VME, não consegue ranquear orçamentos.
-- **Respostas sem dono.** Estratégias atribuídas a ninguém são desejos arquivados como gestão.
-- **Registro nunca revisto.** Cadência mensal é a diferença entre instrumento e fichário.
+- **Redação apenas do evento.** Sem causas, respostas não têm onde atuar.
+- **Análise por adjetivos.** "Alto" e "assustador" sem probabilidade nem EMV não ordenam orçamentos.
+- **Respostas sem responsável.** Estratégias atribuídas a ninguém são desejos arquivados como gestão.
+- **Registro nunca revisado.** Cadência mensal separa instrumento vivo de pasta morta.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-bus-5-risk-lifecycle",
+  "mode": "flow",
+  "platform": "PMI Risk Management",
+  "title": "Fluxo completo de gestão de riscos do projeto",
+  "caption": "Identificação, pontuação, priorização e planejamento de respostas para ameaças e oportunidades.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identificar riscos",
+      "sub": "Ameaças e oportunidades"
+    },
+    {
+      "id": "qual",
+      "label": "Análise qualitativa",
+      "sub": "Prob. \u00d7 Impacto"
+    },
+    {
+      "id": "resp",
+      "label": "Planejar respostas",
+      "sub": "Responsável e gatilhos"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorar e revisar",
+      "sub": "Residuais e novos riscos"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identificar cedo",
+      "note": "Identifique riscos em workshops, listas, premissas, dependências de IA e análises externas.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analisar e priorizar",
+      "note": "Pontue probabilidade, impacto e urgência para focar atenção nos itens de alta exposição.",
+      "activeNodes": [
+        "qual"
+      ]
+    },
+    {
+      "label": "3. Atribuir respostas",
+      "note": "Nomeie um responsável, estratégia concreta, condição de gatilho e reserva de contingência quando cabível.",
+      "activeNodes": [
+        "resp"
+      ]
+    },
+    {
+      "label": "4. Monitorar continuamente",
+      "note": "Revisite o registro em reuniões periódicas para encerrar riscos fechados e capturar riscos secundários.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifique riscos de novo como causa, evento e efeito, com donos.
-- Analise probabilidade, impacto e exposição, usando VME onde dinheiro se segue.
-- Escolha respostas por risco, com disparos, custos e exposição residual.
-- Mantenha o registro em cadência, com relato de exposição ao conselho.
+:::predict Uma equipe identifica 45 riscos potenciais em um workshop inicial e pede imediatamente ao patrocinador contingência cobrindo os 45. Por que isso é prematuro?
+Faça primeiro análise qualitativa (e quantitativa quando cabível) para priorizar probabilidade, impacto, proximidade e urgência. Concentre orçamento de resposta e atenção nos itens de alta exposição em vez de diluir esforço entre itens triviais.
+:::
 
-## Resumo
+:::warning Inclua oportunidades junto com ameaças
+Gestão de riscos não é apenas defensiva. Busque deliberadamente oportunidades positivas (como ferramentas de IA reutilizáveis, descontos de infraestrutura de menor carbono ou sinergias paralelas com fornecedores) que acelerem valor ou reduzam custo total de ciclo de vida.
+:::
 
-- A identificação usa evidência atual, não memória da época da aprovação: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A análise prioriza por probabilidade, impacto e exposição: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As respostas se escolhem por risco, com donos e disparos: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O registro e o plano se mantêm como instrumentos vivos: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro de riscos reconstruído com o ranqueamento por VME em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Ampliação das fontes de identificação de riscos
+
+Evite depender apenas de um brainstorming inicial. Busque ameaças e oportunidades em registros de premissas, lições aprendidas, saúde financeira de fornecedores, roteiros regulatórios, avaliações de sustentabilidade e revisões de dependências de IA.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Identificar riscos atualizados como causa, evento e efeito com responsáveis.
+- Analisar probabilidade, impacto e exposição, usando EMV onde decisões financeiras seguem.
+- Escolher respostas por risco com gatilhos, custos e exposição residual.
+- Manter o registro em cadência regular com reporte de exposição ao conselho.
+:::
+
+### Revisão de riscos do mês nove e decisão de financiamento
+
+A revisão do mês nove começa com atualização do fornecedor de aço, dados revisados de ressaca e conversa sobre permissões de fechamento. O responsável por R-03 confirma fonte e data da informação e registra causa, evento possível e efeito. A 30 por cento de probabilidade e $200,000 de consequência, o EMV simples é $60,000. R-07 a 20 por cento e $50,000 gera $10,000. Os $70,000 combinados são exposição de planejamento para discussão, não perda garantida nem pedido automático de contingência. Finanças confere sobreposição, atualidade e adequação do método.
+
+Antes de financiar a dupla fonte, compras levanta prazo de qualificação, capacidade, evidência de qualidade e base de preço. O responsável compara custo da resposta com os $60,000 de exposição e registra probabilidade e impacto residuais. A mudança de ressaca exige dado revisado, data de decisão de projeto, análise necessária e ponto de parada antes da fabricação. O patrocinador conduz a relação de permissões neste caso ilustrativo, mas a equipe confirma autoridade real e processos públicos exigidos.
+
+A revisão registra uma decisão por entrada: manter resposta, alterar resposta, aceitar residual, escalar, converter em problema ou encerrar com justificativa. Revisão mensal é a cadência planejada, enquanto mudanças verificadas antecipam atualizações.
+
+Todas as probabilidades, impactos em dólares, datas e respostas são entradas fictícias de caso. A aritmética ilustra EMV e não define contingência real. As páginas públicas do PMI sobre a [certificação PMP](https://www.pmi.org/certifications/project-management-pmp) e o [novo exame](https://www.pmi.org/certifications/project-management-pmp/new-exam) fornecem contexto do exame, não estimativas de risco específicas.

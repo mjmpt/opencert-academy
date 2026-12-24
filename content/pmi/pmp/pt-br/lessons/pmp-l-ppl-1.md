@@ -1,90 +1,103 @@
 ---
 id: pmp-l-ppl-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
 lang: pt-br
 title: "Desenvolver uma visão comum"
-summary: "Crie e mantenha uma visão de projeto compartilhada que as partes interessadas fundamentais possam repetir e usar para decidir."
+summary: "Crie e mantenha uma visão compartilhada do projeto que as partes interessadas principais possam repetir e usar para decisões."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um grupo hospitalar regional inicia um projeto para substituir o agendamento de consultas em nove clínicas. O patrocinador descreve sucesso como menos horários vazios. Gerentes de clínica descrevem sucesso como filas telefônicas menores. Cirurgiões descrevem sucesso como tempo de centro cirúrgico protegido. O gerente do projeto encontra três apresentações distintas em circulação, cada uma afirmando trazer a visão do projeto, e o comitê diretor não concorda se uma funcionalidade proposta de autoagendamento apoia a visão ou distrai dela. O gerente precisa construir uma única frase de visão compartilhada, testá-la frente a decisões reais e mantê-la atual conforme as prioridades das clínicas mudam durante a implantação.
+:::
 
-Um grupo hospitalar regional inicia um projeto para substituir o agendamento de consultas em nove clínicas. O patrocinador descreve o sucesso como menos horários vagos. Os gestores das clínicas descrevem o sucesso como filas de telefone mais curtas. Os cirurgiões descrevem o sucesso como tempo protegido de centro cirúrgico. O gerente de projeto encontra três apresentações diferentes em circulação, cada uma afirmando declarar a visão do projeto, e o grupo diretor não consegue concordar se um recurso proposto de agendamento por autoatendimento apoia a visão ou desvia dela. O gerente precisa construir uma única frase de visão compartilhada, testá-la contra decisões reais e mantê-la atualizada enquanto as prioridades das clínicas mudam durante a implantação.
-
-## O que você precisa saber
+## Fundamentos da visão compartilhada
 
 ### Uma visão compartilhada nomeia o resultado em palavras simples
 
-**Uma visão compartilhada nomeia o resultado em palavras simples**: Uma visão comum é uma declaração curta do estado futuro que o projeto existe para criar, escrita de modo que uma parte interessada ocupada possa repeti-la com precisão sem abrir o termo de abertura (project charter). Ela nomeia o beneficiário, o resultado que melhora e a medida que prova a melhora, ao mesmo tempo em que evita recursos do produto e linguagem interna de método. No caso do hospital, uma visão utilizável poderia ser: pacientes em todas as clínicas conseguem uma consulta adequada mais cedo, com os horários vagos reduzidos pela metade em seis meses. Cada palavra ali pode ser conferida nos dados das clínicas. Uma visão que nomeia apenas o novo software não consegue resolver discussões sobre recursos, porque cada grupo imagina um sistema diferente por trás das mesmas palavras.
+**Uma visão compartilhada nomeia o resultado em palavras simples**: uma visão comum é uma declaração curta do estado futuro que o projeto existe para criar, escrita para que uma parte interessada ocupada consiga repeti-la com precisão sem abrir o termo de abertura. Ela nomeia o beneficiário, o resultado que melhora e a medida que comprova melhora, evitando recursos de produto e jargão metodológico. No caso do hospital, uma visão utilizável pode dizer: pacientes em todas as clínicas conseguem uma consulta adequada mais cedo, com horários vazios reduzidos pela metade em seis meses. Cada palavra aí pode ser verificada nos dados da clínica. Uma visão que cita apenas o novo software não resolve debates sobre funcionalidades, pois cada grupo imagina um sistema diferente por trás das mesmas palavras.
 
-Julgue uma visão pedindo a duas partes interessadas que a repitam separadamente e depois compare a repetição com a medida escrita na página.
+Avalie uma visão pedindo que duas partes interessadas a repitam separadamente e comparando cada repetição com a medida registrada na página.
 
 ### Promover a visão significa usá-la nas decisões
 
-**Promover a visão significa usá-la nas decisões**: Promoção não é um cartaz de lançamento nem um único discurso de abertura. O gerente de projeto repete a visão em reuniões do comitê diretor, abre documentos de decisão com o resultado que eles servem e pede que cada proposta declare qual parte da visão ela promove. Quando um recurso de autoatendimento é proposto, o teste é se ele encurta o caminho até uma consulta adequada para pacientes que têm dificuldade com o agendamento por telefone, e não se o recurso é moderno ou barato de construir. O uso repetido ensina às partes interessadas que a visão é um filtro de trabalho. Dentro de dois ciclos de reunião, as pessoas começam a trazer propostas já mapeadas para a visão, o que reduz surpresas tardias e protege o escasso tempo de análise para trocas genuínas.
+**Promover a visão significa usá-la nas decisões**: promoção não é cartaz de lançamento nem discurso único de abertura. O gerente repete a visão nas reuniões do comitê diretor, abre documentos de decisão com o resultado atendido e pede que cada proposta indique qual parte da visão ela faz avançar. Quando propõem autoagendamento, o teste é se ele encurta o caminho até uma consulta adequada para pacientes com dificuldade no telefone, não se o recurso é moderno ou barato. O uso repetido ensina que a visão é filtro operacional. Em dois ciclos de reunião, as pessoas já chegam com propostas mapeadas à visão, reduzindo surpresas tardias e poupando tempo de análise para compensações reais.
 
-Julgue a promoção pelo fato de as propostas já chegarem mapeadas para a visão, e não pela quantidade de cartazes impressos.
+Avalie a promoção verificando se as propostas já chegam mapeadas à visão, e não quantos cartazes foram impressos.
 
-### Manter a visão atualizada é uma atividade gerenciada
+### Manter a visão atual é uma atividade gerenciada
 
-**Manter a visão atualizada é uma atividade gerenciada**: Uma visão escrita no início fica desatualizada quando regulamentações, financiamento, padrões de demanda ou prioridades organizacionais mudam. Mantê-la atualizada significa revisá-la em gates de fase (stage gates) e após eventos externos significativos, registrando em seguida o que permaneceu igual e qual formulação mudou. Se a redução de horários vagos deixar de importar porque as listas de espera se tornarem a restrição determinante, a visão deve mudar para tempo de espera e dizer isso abertamente. O perigo é o desvio silencioso: as equipes continuam construindo rumo à frase antiga enquanto a liderança espera silenciosamente a nova. Uma linha de visão datada no registro do projeto, revista a cada trimestre, evita esse desvio e dá aos novos participantes o motivo atual do trabalho.
+**Manter a visão atual é uma atividade gerenciada**: uma visão escrita na iniciação envelhece quando regulações, financiamento, demanda ou prioridades organizacionais mudam. Mantê-la atual significa revisá-la em portões de fase e após eventos externos relevantes, registrando o que ficou igual e o que mudou. Se reduzir horários vazios deixar de importar porque filas de espera viraram a restrição principal, a visão deve migrar para tempo de espera abertamente. O perigo é o desvio silencioso: equipes constroem rumo à frase antiga enquanto líderes esperam a nova. Uma linha datada de visão no registro do projeto, revisada trimestralmente, previne esse desvio e dá aos novos membros a razão atual do trabalho.
 
-Julgue a atualidade pela data de revisão na declaração de visão, e não pela confiança no workshop original.
+Avalie a atualidade pela data de revisão da declaração de visão, não pela confiança no workshop original.
 
-### O mal entendido costuma remontar a uma causa raiz oculta
+### Mal-entendidos costumam ter uma causa raiz oculta
 
-**O mal entendido costuma remontar a uma causa raiz oculta**: Quando as partes interessadas repetem a visão de forma diferente, a lacuna raramente vem de descuido. As causas habituais são uma palavra de resultado que significa coisas diferentes para grupos diferentes, um beneficiário deixado implícito ou uma medida sem dono. Desmembrar a situação significa entrevistar as partes que discordam, comparar suas repetições palavra por palavra e nomear o termo exato que divergiu. Em uma clínica, mais cedo significava mais cedo pelo telefone, enquanto em outra significava mais cedo do ponto de vista clínico. Quando a divergência é nomeada, o gerente reescreve esse termo com uma definição compartilhada e uma medida acordada pela clínica. Tratar o sintoma com mais comunicação repete a confusão; corrigir o termo raiz a elimina.
+**Mal-entendidos costumam ter uma causa raiz oculta**: quando partes interessadas repetem a visão de modo diferente, a lacuna raramente vem de descuido. Causas comuns são uma palavra de resultado com sentidos distintos, beneficiário implícito ou medida sem dono. Desmontar a situação exige entrevistar quem discorda, comparar as repetições palavra por palavra e nomear o termo exato que divergiu. Em uma clínica, "mais cedo" significava mais cedo no telefone; em outra, mais cedo clinicamente. Nomeada a divergência, o gerente reescreve o termo com definição compartilhada e medida acordada. Tratar o sintoma com mais comunicação repete a confusão; corrigir o termo raiz a elimina.
 
-Julgue o diagnóstico pela sua capacidade de apontar o único termo ou medida onde as repetições divergiram.
+Avalie o diagnóstico verificando se você consegue apontar o termo ou medida única em que as repetições divergiram.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da visão compartilhada e suas decisões do comitê diretor e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Alinhamento da equipe em torno de um único resultado
 
-## Como funciona na prática
+Construa o registro de visão compartilhada do projeto hospitalar e teste-o frente à proposta disputada de autoagendamento.
 
-Construa o registro da visão compartilhada para o projeto de agendamento do hospital e teste a proposta contestada de autoatendimento contra esse registro.
-
-1. Colete as três formulações de visão existentes e liste cada resultado, beneficiário e medida que cada uma declara.
-2. Redija uma frase de visão com beneficiário, resultado, medida e horizonte de tempo, e depois leia essa frase em voz alta para uma pessoa de cada grupo de clínicas.
-3. Reescreva qualquer termo que os leitores interpretem de forma diferente, adicionando a definição compartilhada ao lado da frase no registro do projeto.
-4. Mapeie a proposta de autoatendimento para a visão em duas linhas: o resultado que ela promove e a medida que se moveria.
-5. Coloque a linha da visão, sua data de revisão e seu dono no topo do modelo do pacote do comitê diretor.
-6. Registre a decisão do comitê diretor sobre a proposta contra a visão, para que o filtro seja visto funcionando em público.
+1. Reúna as três redações de visão existentes e liste cada resultado, beneficiário e medida que afirmam.
+2. Redija uma única frase de visão com beneficiário, resultado, medida e horizonte, lendo-a em voz alta para uma pessoa de cada grupo clínico.
+3. Reescreva qualquer termo interpretado de formas distintas, adicionando a definição compartilhada ao lado da frase no registro.
+4. Mapeie a proposta de autoagendamento à visão em duas linhas: o resultado que avança e a medida que moverá.
+5. Coloque a linha de visão, sua data de revisão e seu responsável no topo do modelo do pacote diretor.
+6. Registre a decisão diretiva sobre a proposta frente à visão para que o filtro seja visto funcionando publicamente.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+visão: pacientes em todas as clínicas conseguem uma consulta adequada mais cedo
+medida: horários vazios reduzidos em 50 por cento em 6 meses
+responsável: gerente do projeto, revisada em cada reunião diretiva
+teste de proposta: autoagendamento para pacientes com dificuldade pelo telefone
+regra de decisão: aprovar apenas se a medida de consultas melhorar
 ```
 
-O artefato transforma a visão de um slogan em um filtro de decisões. A linha de medida impede que cada grupo de clínicas traduza mais cedo para um significado privado. O dono e o ritmo de revisão mantêm a frase atualizada quando as listas de espera substituem os horários vagos como restrição principal. A regra de decisão dá ao grupo diretor um teste que pode ser aplicado a qualquer proposta em menos de um minuto.
+Em cada reunião diretiva, compare a medida de horários vazios com a mesma linha de base e reporte-a nas nove clínicas, não só como total regional. Uma melhora regional pode esconder uma clínica em que o acesso piorou, então o responsável deve mostrar resultado agregado e padrão por clínica antes de ampliar o autoagendamento. A proposta não é bem-sucedida só porque foi entregue ou porque reservas migraram para a internet. O registro de decisão deve indicar se a medida acordada se moveu, quais pacientes se beneficiaram e que evidência de acessibilidade ou suporte telefônico segue aberta. Se a meta de seis meses não for atingida, revise redação e premissas com representantes clínicos antes de mudar a visão; não baixe a meta apenas para chamar a entrega de sucesso.
 
-| Elemento da visão | Forma adequada | Forma de falha |
+| Elemento da visão | Boa forma | Forma falha |
 |---|---|---|
-| Resultado | Menos horários vagos, esperas mais curtas | Novo software de agendamento entregue |
-| Beneficiário | Pacientes nas nove clínicas | Usuários, sem nome |
-| Medida | Horários vagos reduzidos em 50 por cento em 6 meses | Sucesso definido apenas no lançamento |
+| Resultado | Menos horários vazios e esperas menores | Novo software de agendamento entregue |
+| Beneficiário | Pacientes em todas as nove clínicas | Usuários, sem especificar |
+| Medida | Horários vazios 50% menores em 6 meses | Sucesso definido só no lançamento |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Escrever a visão como uma lista de produtos.** Recursos não conseguem resolver disputas de prioridade porque cada grupo imagina um produto diferente por trás deles.
-- **Tratar a promoção como um evento de lançamento.** Uma visão usada uma única vez na abertura não tem força quando a primeira decisão contestada aparece.
-- **Deixar a visão desviar em silêncio.** As equipes constroem rumo à formulação antiga enquanto os líderes esperam novos resultados, e os dois lados se sentem traídos.
-- **Repetir a comunicação quando os termos divergem.** Mais mensagens com a mesma palavra ambígua aprofundam o mal entendido.
-- **Deixar a medida sem dono.** Ninguém observa o número, então ninguém nota quando a visão deixa de corresponder à realidade.
+- **Escrever a visão como lista de produto.** Funcionalidades não resolvem disputas de prioridade porque cada grupo imagina um produto diferente.
+- **Tratar promoção como evento de lançamento.** Visão usada só no kickoff perde força na primeira decisão contestada.
+- **Deixar a visão derivar em silêncio.** Equipes constroem para a frase antiga enquanto líderes esperam novos resultados.
+- **Repetir comunicação quando termos divergem.** Mais mensagens com a mesma palavra ambígua aprofundam a confusão.
+- **Deixar a medida sem dono.** Ninguém acompanha o número e ninguém nota quando a visão para de refletir a realidade.
 
-## Foco do exame
+:::predict No meio de uma implantação híbrida, uma subequipe otimiza sua velocidade de sprint pulando checagens de acessibilidade que pertencem à visão compartilhada do produto. O que o gerente do projeto deve revisar primeiro?
+Revise a visão compartilhada e a Definição de Pronto com toda a equipe para que metas locais de eficiência permaneçam ancoradas ao resultado de cliente que todos concordaram em entregar.
+:::
 
-- Declare beneficiário, resultado, medida e horizonte em uma frase que uma parte interessada possa repetir.
-- Use a visão como o teste inicial para toda proposta contestada, em público.
-- Revise a visão em gates e após mudanças externas importantes, e date a mudança.
-- Quando as repetições divergirem, encontre o termo ou medida exato que causou isso e corrija esse termo.
+:::warning Mantenha declarações de visão testáveis
+Um slogan incapaz de resolver uma compensação real entre escopo, rapidez e qualidade falha quando a pressão aumenta. Ancore a visão em critérios mensuráveis de sucesso e revisite-a sempre que patrocinadores, regulações ou premissas-chave de IA mudarem.
+:::
 
-## Resumo
-
-- Uma visão compartilhada nomeia o resultado em palavras simples: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Promover a visão significa usá-la nas decisões: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Manter a visão atualizada é uma atividade gerenciada: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O mal entendido costuma remontar a uma causa raiz oculta: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro da visão compartilhada e suas decisões do comitê diretor em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Declarar beneficiário, resultado, medida e horizonte em uma frase repetível.
+- Usar a visão como teste inicial de toda proposta disputada, publicamente.
+- Revisar a visão em portões e após grandes mudanças externas, datando alterações.
+- Quando repetições divergem, achar o termo ou medida exata que causou a diferença e corrigi-lo.
+:::
