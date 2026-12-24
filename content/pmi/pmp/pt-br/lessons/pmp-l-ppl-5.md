@@ -1,91 +1,110 @@
 ---
 id: pmp-l-ppl-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
 lang: pt-br
-title: "Alinhar as expectativas das partes interessadas"
-summary: "Categorize as partes interessadas, faça emergir suas expectativas e alinhe-as por discussão facilitada."
+title: "Alinhar expectativas das partes interessadas"
+summary: "Categorize partes interessadas, revele suas expectativas e alinhe-as por meio de discussão facilitada."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Uma empresa de logística substitui seu sistema de gerenciamento de armazéns em cinco depósitos. A matriz espera um processo padrão único em todos os locais. Gerentes de depósito esperam preservar variações locais. Motoristas esperam menos etapas no coletor portátil. Finanças espera economia de licenças já no primeiro ano. Cada expectativa faz sentido isoladamente, mas juntas não podem ser plenamente atendidas. O gerente substitui a caixa de sugestões por categorização estruturada, workshops facilitados de expectativas em dois depósitos e um único registro que associa cada expectativa a uma resposta acordada e um responsável, trazendo conflitos à tona enquanto decisões de desenho ainda são baratas.
+:::
 
-Uma empresa de logística substitui seu sistema de gestão de armazéns em cinco depósitos. A matriz espera um único processo padrão em toda parte. Os gestores dos depósitos esperam que variações locais sobrevivam. Os motoristas esperam menos etapas no dispositivo portátil. As finanças esperam economias de licenças no primeiro ano. Cada expectativa é razoável isoladamente, e juntas elas não podem ser todas atendidas por completo. O gerente de projeto substitui uma caixa de sugestões por categorização estruturada, workshops facilitados de expectativas em dois depósitos e um único registro de expectativas que combina cada expectativa com uma resposta acordada e um dono, para que os conflitos venham à tona enquanto as escolhas de desenho ainda são baratas.
+## Alinhamento de expectativas diversas das partes interessadas
 
-## O que você precisa saber
+### Categorização torna o trabalho de expectativas gerenciável
 
-### A categorização torna o trabalho com expectativas gerenciável
+**Categorização torna o trabalho de expectativas gerenciável**: partes interessadas com direitos de decisão, impactos e preocupações semelhantes podem ser tratadas como categoria com abordagem compartilhada de engajamento. O projeto logístico organiza as pessoas em operações de depósito, donos de processo na matriz, motoristas, finanças e suporte de sistemas, dialogando com cada categoria em vez de perseguir quarenta opiniões soltas. Categorizar também expõe vozes ausentes: suporte de sistemas não aparecia na lista inicial, mas herda toda variação de processo aprovada pela matriz. Categorias são ferramentas práticas que permitem preparar a evidência certa para a sala certa e notar resultados mutuamente exclusivos antes de travar contratos.
 
-**A categorização torna o trabalho com expectativas gerenciável**: Partes interessadas com direitos de decisão, impactos e preocupações semelhantes podem ser tratadas como uma categoria com uma abordagem de envolvimento compartilhada. O projeto de logística ordena as pessoas em operações de depósito, donos de processo da matriz, motoristas, finanças e suporte a sistemas, e então dialoga com cada categoria em vez de perseguir quarenta opiniões individuais. A categorização também expõe vozes ausentes: o suporte a sistemas não aparece em nenhuma lista inicial, mas herda cada variação de processo que a matriz aprova. Categorias são ferramentas de trabalho, não burocracia. Elas permitem que o gerente prepare a evidência certa para a sala certa, compare conjuntos de expectativas entre grupos e note quando duas categorias querem resultados mutuamente exclusivos antes que os contratos codifiquem o conflito.
+Avalie a categorização verificando se cada categoria compartilha direitos de decisão e preocupações que justificam uma abordagem única.
 
-Julgue a categorização pelo fato de cada categoria compartilhar direitos de decisão e preocupações que justifiquem uma única abordagem de envolvimento.
+### Expectativas precisam ser descritas em termos comportamentais
 
-### As expectativas devem ser identificadas em termos comportamentais
+**Expectativas precisam ser descritas em termos comportamentais**: expectativas vagas não se alinham. Motoristas dizendo que o coletor precisa ficar mais fácil só ajuda quando traduzido em termos observáveis: menos de doze bipes por palete, sem redigitar placa do veículo e bip de confirmação em até um segundo. Economia esperada por finanças vira contagem datada de licenças e condição de consolidação de depósitos. O gerente entrevista cada categoria, escreve expectativas em linguagem testável e relê para confirmação. Redação comportamental revela conflitos ocultos cedo: processo padrão e variação local parecem compatíveis até virarem regras concretas para a mesma etapa de recebimento.
 
-**As expectativas devem ser identificadas em termos comportamentais**: Expectativas vagas não podem ser alinhadas. Motoristas dizendo que o trabalho com o dispositivo precisa ser mais fácil só se torna útil quando traduzido em termos observáveis: menos de doze leituras por palete, nenhuma redigitação da placa do veículo, tom de confirmação dentro de um segundo. Finanças esperando economias se torna uma contagem de licenças datada e uma condição de consolidação de depósitos. O gerente entrevista cada categoria, registra as expectativas em linguagem testável e as relê para confirmação. A formulação comportamental também revela conflitos ocultos cedo: processo padrão da matriz e variação local do depósito soam ambos razoáveis até cada um ser escrito como uma regra concreta para a mesma etapa de recebimento.
+Avalie uma expectativa verificando se duas pessoas na sala concordam sobre que evidência comprova seu atendimento.
 
-Julgue uma expectativa pelo fato de duas pessoas na sala concordarem sobre qual evidência provaria seu atendimento.
+### Facilitação alinha expectativas mais rápido que circulação de minutas
 
-### A facilitação alinha expectativas mais rápido que a circulação
+**Facilitação alinha expectativas mais rápido que circulação de minutas**: circular minuta de padrão para comentários junta objeções isoladas que ninguém enxerga ao mesmo tempo. Discussão facilitada coloca expectativas em conflito na mesma sala, no mesmo mural, com o gerente arbitrando até uma decisão. No primeiro workshop de depósito, passos padrão da matriz e variações locais de recebimento foram desenhados no mesmo mapa de processo, negociando quais etapas realmente exigiam variação pelo layout físico. O resultado, núcleo padrão com três variantes locais autorizadas, atendeu ao espírito de ambos. Facilitar custa um dia; negociar por e-mail em cadeia custa um mês e deixa ressentimento.
 
-**A facilitação alinha expectativas mais rápido que a circulação**: Enviar um padrão preliminar para comentários coleta objeções isoladas que ninguém vê juntas. A discussão facilitada coloca as expectativas conflitantes em uma sala, em uma parede, com o gerente de projeto arbitrando rumo a uma decisão. No primeiro workshop de depósito, as etapas padrão da matriz e as variações de recebimento do depósito foram ambas desenhadas no mesmo mapa de processo, e o grupo negociou quais etapas realmente precisavam de variação por motivos de layout físico. O resultado, um núcleo padrão com três variantes locais sancionadas, satisfez o espírito das duas expectativas. Facilitar custa um dia. Negociação serial por e-mail sobre o mesmo conflito custa um mês e deixa ressentimento em seu rastro.
-
-Julgue a facilitação pelo fato de as expectativas conflitantes terem sido negociadas face a face e registradas naquele dia.
+Avalie a facilitação verificando se expectativas conflitantes foram negociadas face a face e registradas no mesmo dia.
 
 ### Mentoria e patrocínio consolidam o alinhamento
 
-**Mentoria e patrocínio consolidam o alinhamento**: O alinhamento decai quando os grupos ouvidos incluem pessoas cuja compreensão ainda está se formando. Organizar oportunidades de mentoria, parear campeões de depósito com donos de processo durante o desenho e agir sobre os insights da mentoria mantém as expectativas fundadas na realidade operacional. Um campeão de depósito que faz mentoria com um analista da matriz sobre picos de recebimento evita um padrão que falha todo novembro. O gerente de projeto trata a mentoria como manutenção de expectativas: os relacionamentos levam as posições acordadas ao trabalho diário depois que os workshops terminam. Agir sobre as oportunidades de mentoria também sinaliza que o conhecimento das partes interessadas muda decisões, o que é o incentivo mais forte para que elas continuem contribuindo com expectativas honestas.
+**Mentoria e patrocínio consolidam o alinhamento**: alinhamento se desgasta quando grupos ouvidos incluem pessoas cuja compreensão ainda está se formando. Organizar mentorias, parear multiplicadores de depósito com donos de processo durante o desenho e agir sobre esses aprendizados mantém expectativas ancoradas na operação real. Um multiplicador de depósito orientando um analista da matriz sobre picos sazonais evita um padrão que falha todo novembro. O gerente trata mentoria como manutenção do alinhamento: relacionamentos carregam acordos para o dia a dia após os workshops.
 
-Julgue a mentoria pelo fato de o conhecimento das partes interessadas ter mudado visivelmente uma decisão de desenho no mês seguinte.
+Avalie a mentoria verificando se o conhecimento das partes interessadas mudou visivelmente alguma decisão de desenho no mês seguinte.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro de expectativas e os resultados dos workshops e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Resolução explícita de prioridades concorrentes
 
-## Como funciona na prática
+Execute o alinhamento de expectativas na substituição do sistema de armazéns nos cinco depósitos.
 
-Execute o alinhamento de expectativas para a substituição do sistema de armazém nos cinco depósitos.
-
-1. Categorize as partes interessadas por direitos de decisão, impacto e preocupação, e verifique as listas de categorias em busca de vozes ausentes.
-2. Entreviste cada categoria e reescreva cada expectativa em linguagem comportamental testável, e depois a releia para confirmação.
-3. Conduza workshops facilitados nos dois primeiros depósitos, com expectativas conflitantes desenhadas em um único mapa de processo compartilhado.
-4. Registre a posição negociada por expectativa: aceitar, adaptar ou recusar com motivo e dono, no registro.
-5. Pareie campeões de depósito com donos de processo da matriz para a fase de desenho e registre as decisões que a mentoria deles muda.
-6. Revise o registro em cada implantação de depósito e registre o desvio de expectativas antes que ele vire resistência.
+1. Categorize partes interessadas por direitos de decisão, impacto e preocupação e procure vozes ausentes.
+2. Entreviste cada categoria, reescreva expectativas em linguagem comportamental testável e releia para confirmação.
+3. Conduza workshops facilitados nos dois primeiros depósitos desenhando expectativas opostas em um único mapa de processo.
+4. Registre a posição negociada por expectativa: aceitar, adaptar ou recusar com motivo e responsável no registro.
+5. Pareie multiplicadores de depósito com donos de processo da matriz no desenho e anote decisões alteradas pela mentoria.
+6. Revisite o registro em cada implantação de depósito e documente desvios antes que virem resistência.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+registro de expectativas (extrato)
+processo padrão da matriz: etapas centrais idênticas em todos os depósitos, dono líder de processo
+variação de depósito: autorizada apenas para etapas de layout, 3 variantes listadas
+expectativa dos motoristas: menos de 12 bipes por palete, sem redigitar placa
+finanças: contagem de licenças reduzida até o mês 12, condição consolidação de depósitos
+status: variantes acordadas no workshop dia 4, duplas de mentoria ativas
 ```
 
-O registro converte quatro esperanças razoáveis, mas concorrentes, em posições datadas e com dono. A formulação das variantes sancionadas importa: a variação sobrevive onde o layout a exige, dentro de um padrão que a matriz pode auditar. A expectativa dos motoristas agora é mensurável no dispositivo, então o teste de aceitação pode prová-la. Os pares de mentoria mantêm o padrão acordado honesto contra picos sazonais que a equipe de desenho nunca trabalhou.
+O registro converte quatro expectativas razoáveis mas concorrentes em posições datadas e com responsáveis. Definir variantes autorizadas preserva flexibilidade onde o layout exige dentro de um padrão auditável pela matriz. A expectativa dos motoristas torna-se mensurável no dispositivo para testes de aceitação. Duplas de mentoria mantêm o padrão realista diante de picos sazonais.
 
 | Categoria | Expectativa central | Resposta acordada |
 |---|---|---|
-| Matriz | Um núcleo padrão único | Núcleo padrão adotado |
-| Depósitos | Necessidades locais de layout | 3 variantes sancionadas |
-| Motoristas | Menos etapas no dispositivo | Limite de 12 leituras no desenho |
+| Matriz | Núcleo padrão único | Núcleo padrão adotado |
+| Depósitos | Necessidades locais de layout | 3 variantes autorizadas |
+| Motoristas | Menos passos no coletor | Limite de 12 bipes no desenho |
 
-## Armadilhas comuns
+## Armadilhas de entrega a observar
 
-- **Coletar expectativas por caixa de sugestões.** Comentários isolados nunca se confrontam, e os conflitos chegam na fase de contrato.
-- **Aceitar formulação vaga de expectativas.** Mais fácil e melhor não podem ser testados, então a decepção é garantida e sem culpa.
-- **Circular preliminares em vez de facilitar.** E-mails seriais trocam posições sem nunca construir o mapa compartilhado.
-- **Perder categorias silenciosas.** Equipes de suporte ausentes da lista herdam variações que nunca concordaram em absorver.
-- **Deixar o alinhamento decair após os workshops.** Sem mentoria e revisões do registro, expectativas antigas reassumem silenciosamente o poder.
+- **Coletar expectativas por caixa de sugestões.** Comentários isolados nunca se confrontam e conflitos estouram no contrato.
+- **Aceitar redação vaga.** "Mais fácil" e "melhor" não se testam, garantindo decepção sem responsável.
+- **Circular minutas em vez de facilitar.** E-mails em série trocam posições sem montar mapa compartilhado.
+- **Esquecer categorias silenciosas.** Suporte ausente da lista herda variações que nunca aceitou absorver.
+- **Deixar alinhamento cair após workshops.** Sem mentoria e revisões, velhas expectativas retornam silenciosamente.
 
-## Foco do exame
+:::predict Marketing quer lançamento beta imediato por visibilidade, enquanto Segurança exige duas semanas extras de testes de invasão nos fluxos de dados de clientes. Como você alinha expectativas?
+Facilite uma revisão conjunta de compensações comparando valor de negócio, exposição regulatória e opções de lançamento (por exemplo, liberar uma demo de leitura sem dados pessoais no prazo enquanto protege o fluxo completo antes da disponibilidade geral). Escale conflitos de tolerância sem solução ao patrocinador com recomendação escrita.
+:::
 
-- Categorize as partes interessadas por direitos, impacto e preocupação antes de coletar expectativas.
-- Reescreva cada expectativa em linguagem comportamental testável e confirme-a com o grupo.
-- Facilite expectativas conflitantes face a face em um único artefato compartilhado, e registre o resultado naquele dia.
-- Use pares de mentoria para manter expectativas acordadas fundadas na realidade operacional.
+:::warning Registre alinhamento por escrito em termos mensuráveis
+Expressões como "implantação rápida" ou "alta confiabilidade" significam coisas diferentes por área. Traduza cada expectativa acordada em critérios concretos de aceitação, metas de serviço e exclusões explícitas no termo de abertura, backlog ou plano de partes interessadas.
+:::
 
-## Resumo
+### Navegação entre prioridades departamentais concorrentes
 
-- A categorização torna o trabalho com expectativas gerenciável: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- As expectativas devem ser identificadas em termos comportamentais: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A facilitação alinha expectativas mais rápido que a circulação: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Mentoria e patrocínio consolidam o alinhamento: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro de expectativas e os resultados dos workshops em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+Quando duas unidades pedem resultados mutuamente exclusivos, reúna ambos os líderes em torno do termo de abertura aprovado e critérios mensuráveis de valor. Facilitar uma compensação visível evita acordos paralelos privados que fraturam cronogramas, corroem confiança do patrocinador e forçam retrabalho sem orçamento.
+
+Use os workshops de desenho dos dois depósitos como verificação de aceitação antes de o contrato travar o fluxo. O líder de processo detém o núcleo padrão; gerentes de depósito confirmam que as três variantes cobrem restrições reais; e o representante dos motoristas confere o limite de doze bipes e a regra de não redigitar placa em tarefa real de palete. Finanças detém a meta de licenças do mês doze e confirma se consolidação de depósitos é premissa ou decisão aprovada. Registre cada resultado no registro de expectativas com exceções e responsáveis. Se algum depósito piloto precisar de quarta variante ou motoristas passarem do limite de bipes, reabra o desenho antes de compras. As duplas de mentoria então testam se o acordo escrito também cabe em turno sazonal, não só no exemplo do workshop.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Categorizar partes interessadas por direitos, impacto e preocupação antes de coletar expectativas.
+- Reescrever cada expectativa em linguagem comportamental testável e confirmar com o grupo.
+- Facilitar expectativas conflitantes face a face em artefato único e registrar o desfecho no dia.
+- Usar duplas de mentoria para manter acordos ancorados na operação real.
+:::

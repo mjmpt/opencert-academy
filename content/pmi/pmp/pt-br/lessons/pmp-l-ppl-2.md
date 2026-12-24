@@ -1,90 +1,103 @@
 ---
 id: pmp-l-ppl-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: pt-br
 title: "Gerenciar conflitos: fontes e contexto"
 summary: "Identifique de onde vem o conflito e leia seu contexto antes de escolher uma resposta."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um projeto municipal de digitalização para na semana seis. O responsável por proteção de dados bloqueia uma etapa de migração citando regras de retenção. O líder de entrega diz que o bloqueio ameaça um marco de subsídio. Comentários de corredor viram grupos fechados, cada lado citando uma cláusula diferente do termo de abertura. O gerente do projeto não tem abordagem escrita de conflitos, não registra quando o desacordo começou e enfrenta reunião diretiva em três dias com pedidos opostos. O gerente precisa mapear fontes, ler o contexto e preparar um caminho de resolução adotável pelo comitê diretor.
+:::
 
-Um projeto de digitalização de uma câmara municipal trava na sexta semana. O responsável pela proteção de dados bloqueia uma etapa de migração de dados, citando regras de retenção. O líder de entrega diz que o bloqueio ameaça um marco de financiamento. Comentários ouvidos nos corredores endurecem e formam campos, cada campo citando uma cláusula diferente do termo de abertura do projeto. O gerente de projeto não tem uma abordagem de tratamento de conflitos acordada por escrito, não tem registro de quando o desacordo começou e tem uma reunião do comitê diretor em três dias, na qual os dois líderes apresentarão pedidos opostos de uma decisão. O gerente precisa mapear as fontes, ler o contexto e preparar um caminho de resolução que o grupo diretor possa realmente adotar.
+## Fontes e contexto do conflito no projeto
 
-## O que você precisa saber
+### Fontes de conflito estão na estrutura, não na personalidade
 
-### As fontes de conflito estão na estrutura, não na personalidade
+**Fontes de conflito estão na estrutura, não na personalidade**: quase todo conflito remete a fontes estruturais identificáveis: recursos escassos, autoridade pouco clara, objetivos conflitantes, pressão de cronograma e padrões profissionais em direções distintas. O bloqueio de proteção de dados é fonte de normas; o marco de subsídio é fonte de cronograma e financiamento; e as citações do termo revelam fonte de autoridade. Nomear a fonte importa porque cada uma aceita um remédio próprio: choque de recursos pede realocação ou sequenciamento; choque de normas pede interpretação acordada pela autoridade responsável. Chamar problema de normas de problema de personalidade desperdiça semanas e destrói confiança.
 
-**As fontes de conflito estão na estrutura, não na personalidade**: A maior parte dos conflitos de projeto remonta a fontes estruturais identificáveis: recursos escassos, autoridade pouco clara, objetivos conflitantes, pressão de cronograma e valores ou padrões profissionais que puxam em direções diferentes. O bloqueio da proteção de dados é uma fonte de padrão, o marco de financiamento é uma fonte de cronograma e financiamento, e as citações do termo de abertura mostram uma fonte de autoridade, porque ninguém consegue dizer qual cláusula governa. Nomear a fonte importa porque cada fonte aceita um remédio diferente. Um choque de recursos responde a realocação ou sequenciamento, enquanto um choque de padrões responde a uma interpretação acordada da autoridade responsável. Chamar um problema de padrões de problema de personalidade desperdiça semanas e danifica a confiança no especialista que levantou uma restrição legítima.
-
-Julgue a análise pelo fato de cada reclamação estar arquivada sob uma fonte estrutural com um dono, e não sob um rótulo de personalidade.
+Avalie a análise verificando se cada queixa está registrada sob uma fonte estrutural com responsável, não sob rótulo pessoal.
 
 ### O contexto decide qual resposta é justa e viável
 
-**O contexto decide qual resposta é justa e viável**: O mesmo desacordo precisa de tratamento diferente dependendo de timing, importância, relacionamentos e reversibilidade. Um conflito na sexta semana de um projeto com financiamento fixo, com uma etapa de migração irreversível, pede escalonamento precoce à autoridade responsável em vez de discussão longa em equipe. Em um ambiente ágil flexível, com etapas reversíveis, a equipe pode testar uma pequena tentativa e deixar a evidência resolver a discussão. Os fatores de contexto incluem quem detém os direitos de decisão, com que rapidez a decisão produz efeito, se os fatos estão acordados e se as partes precisam continuar trabalhando juntas diariamente após a decisão. Registrar esses fatores impede que o gerente aplique uma técnica favorita independentemente da situação diante dele.
+**O contexto decide qual resposta é justa e viável**: o mesmo desacordo exige tratamento distinto conforme prazo, impacto, relações e reversibilidade. Um conflito na semana seis de projeto com subsídio fixo e migração irreversível pede escalonamento precoce à autoridade responsável, não debate prolongado. Em ambiente ágil com passos reversíveis, a equipe pode testar um experimento pequeno e deixar a evidência decidir. Fatores de contexto incluem quem detém direitos de decisão, quando a decisão pesa, se fatos são acordados e se as partes continuarão trabalhando juntas diariamente.
 
-Julgue seu plano listando direitos de decisão, pressão de prazo, reversibilidade e relacionamentos de trabalho antes de nomear uma técnica.
+Avalie o plano listando direitos de decisão, pressão de prazo, reversibilidade e relações antes de nomear uma técnica.
 
-### Regras básicas transformam frustração privada em comportamento discutível
+### Regras básicas transformam frustração privada em conduta discutível
 
-**Regras básicas transformam frustração privada em comportamento discutível**: Uma equipe que concorda com regras básicas cedo pode nomear comportamentos sem nomear pessoas. Regras úteis cobrem como os desacordos são levantados, qual evidência conta, quem pode pedir uma pausa e como as decisões são registradas. A equipe de digitalização não tinha essas regras, então as preocupações viajavam pelos corredores e se tornavam campos. Introduzir regras no meio de um conflito funciona se o gerente as apresentar como processo para todos, incluindo a liderança, e aplicá-las ao primeiro problema real em vez de dar uma palestra sobre comportamentos passados. As regras também protegem especialistas: o responsável pela proteção de dados pode levantar uma preocupação de retenção pelo canal acordado em vez de ser tratado como obstrucionista por levantá-la.
+**Regras básicas transformam frustração privada em conduta discutível**: uma equipe que acorda regras cedo consegue nomear comportamentos sem atacar pessoas. Regras úteis cobrem como levantar desacordos, que evidência vale, quem pode pedir pausa e como registrar decisões. Sem essas regras, preocupações viram fofoca de corredor e facções. Introduzir regras durante um conflito funciona quando o gerente as enquadra como processo para todos, incluindo liderança. Regras também protegem especialistas: proteção de dados pode levantar restrições pelo canal acordado sem ser taxada de obstrutiva.
 
-Julgue as regras básicas pelo fato de uma preocupação poder ser levantada por meio delas sem que quem a levantou seja rotulado de difícil.
+Avalie regras verificando se uma preocupação pode ser registrada sem que quem levantou seja rotulado como difícil.
 
-### Tornar visível cedo vence explodir tarde
+### Evidenciar cedo supera explosões tardias
 
-**Tornar visível cedo vence explodir tarde**: Os conflitos ficam mais caros à medida que as posições endurecem e os públicos se multiplicam. Uma preocupação levantada em particular depois de um workshop custa uma conversa. A mesma preocupação levantada em uma reunião do comitê diretor, com financiamento em jogo, custa credibilidade e pode forçar uma decisão pública que nenhum dos lados controla. O gerente de projeto, portanto, constrói pontos rotineiros de visibilidade no plano: um espaço curto para riscos e divergências nas reuniões diárias, um registro de conflitos revisto semanalmente e uma norma de que levantar uma preocupação cedo rende agradecimento em vez de culpa. Tornar visível cedo também produz evidência melhor, porque as memórias estão frescas e a etapa contestada geralmente ainda não aconteceu.
+**Evidenciar cedo supera explosões tardias**: conflitos encarecem conforme posições endurecem e plateias aumentam. Uma preocupação tratada em privado após workshop custa uma conversa; na reunião diretiva com verba em jogo custa credibilidade e força decisões públicas indesejadas. Por isso o gerente inclui espaços rotineiros de detecção: ponto breve de desacordos nas reuniões diárias, registro de conflitos revisado semanalmente e norma de agradecer quem levanta riscos cedo. Além disso, a evidência está fresca antes da etapa disputada ocorrer.
 
-Julgue os hábitos de visibilidade pela rapidez com que as preocupações chegam ao registro, medida em relação à data em que a etapa subjacente ocorre.
+Avalie hábitos de detecção medindo quão cedo preocupações chegam ao registro frente à data da etapa subjacente.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do log de conflitos, suas fontes e suas notas de contexto e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Diagnóstico de disputas antes que endureçam
 
-## Como funciona na prática
+Mapeie o conflito de digitalização antes da reunião diretiva e prepare o registro de fontes e contexto.
 
-Mapeie o conflito de digitalização antes da reunião do comitê diretor e prepare o registro próprio do gerente, com fontes e contexto.
-
-1. Liste cada reclamação ativa em uma linha e depois marque sua fonte estrutural: recurso, autoridade, objetivo, cronograma ou padrão.
-2. Para a disputa do termo de abertura, marque as duas cláusulas conflitantes e nomeie o papel autorizado a interpretá-las.
-3. Escreva os fatores de contexto ao lado de cada reclamação: prazo de decisão, reversibilidade, fatos acordados e relacionamento de trabalho contínuo.
-4. Redija cinco regras básicas cobrindo como levantar preocupações, evidência, pausas, registro de decisões e escalonamento, e circule-as para comentários.
-5. Abra um registro de conflitos com data de levantamento, fonte, contexto, dono e próximo passo para a disputa da migração de dados.
-6. Informe os dois líderes separadamente sobre o caminho de escalonamento, para que a reunião do comitê diretor ouça opções em vez de ultimatos.
+1. Liste cada queixa ativa em uma linha e marque a fonte estrutural: recurso, autoridade, objetivo, cronograma ou norma.
+2. Na disputa do termo de abertura, destaque as duas cláusulas conflitantes e nomeie o papel autorizado a interpretá-las.
+3. Registre fatores de contexto ao lado de cada item: prazo de decisão, reversibilidade, fatos acordados e relação contínua.
+4. Redija cinco regras básicas cobrindo registro de preocupações, evidência, pausas, registro de decisões e escalonamento.
+5. Abra um registro de conflitos com data, fonte, contexto, responsável e próximo passo para a disputa de migração.
+6. Alinhe ambos os líderes separadamente sobre a rota de escalonamento para que a reunião ouça opções, não ultimatos.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+registro de conflitos entrada 14
+fonte: norma (regra de retenção) mais autoridade (conflito cláusulas 3 e 7 do termo)
+contexto: marco do subsídio em 9 dias, etapa de migração irreversível
+direito de decisão: proteção de dados interpreta retenção, patrocinador decide compensação de prazo
+teste da regra básica: preocupação lançada no registro em até 1 dia útil
 ```
 
-A entrada no registro separa o que pode ser decidido por quem, o que a versão de corredor tinha confundido em uma única discussão aos gritos. O padrão permanece com seu especialista responsável, enquanto a troca de cronograma vai para o patrocinador que arca com a consequência de financiamento. O teste da regra básica torna a visibilidade precoce mensurável, para que o gerente possa mostrar ao grupo diretor que o processo, e não as personalidades, está sendo reparado.
+Antes da reunião em três dias, peça a proteção de dados que identifique a cláusula aplicável e entregue interpretação por escrito. Mantenha a migração pausada enquanto a interpretação estiver aberta, pois o cenário diz que é irreversível. Em paralelo, peça ao líder de entrega o impacto em cronograma do marco de nove dias e uma opção de resequenciamento ao patrocinador. Quem interpreta a norma não deve ser pressionado a negociá-la, e o especialista não deve decidir a troca financeira. Assim a decisão diretiva registra dois fatos distintos: o caminho conforme retenção e a escolha de prazo do patrocinador.
 
 | Fonte | Remédio típico | Remédio errado |
 |---|---|---|
-| Recurso escasso | Realocar ou sequenciar o trabalho | Exortar a equipe a se esforçar mais |
-| Autoridade pouco clara | Nomear o direito de decisão e escalar | Votar entre vozes iguais |
-| Padrões conflitantes | Interpretação da autoridade responsável | Pressão de cronograma como argumento |
+| Recurso escasso | Realocar ou sequenciar | Pedir mais esforço |
+| Autoridade confusa | Nomear direito de decisão e escalar | Votar entre iguais |
+| Normas em conflito | Interpretação responsável | Pressão de prazo como argumento |
 
-## Armadilhas comuns
+## Armadilhas práticas na entrega
 
-- **Rotular uma preocupação de padrões como obstrução.** O especialista que protege uma obrigação legal é culpado por fazer o trabalho.
-- **Aplicar uma única técnica favorita em toda parte.** O contexto decide a resposta, e um workshop não pode resolver uma interpretação legal.
-- **Deixar as preocupações viajarem pelos corredores.** Campos se formam em particular muito antes de o gerente ouvir uma versão tratável.
-- **Escrever regras básicas apenas para a equipe.** Regras que isentam a liderança ensinam a todos que as regras são decorativas.
-- **Esperar a reunião do comitê diretor para revelar fatos.** Evidência nova cedo vence posições ensaiadas tarde.
+- **Rotular preocupação normativa como obstrução.** O especialista cumprindo dever legal acaba culpado pelo seu trabalho.
+- **Usar uma única técnica favorita sempre.** Contexto decide resposta; workshop não resolve interpretação legal.
+- **Deixar preocupações correrem no corredor.** Facções se formam longe do registro processável.
+- **Escrever regras só para a equipe.** Isentar líderes ensina que regras são decorativas.
+- **Esperar a reunião diretiva para mostrar fatos.** Evidência fresca supera posições ensaiadas.
 
-## Foco do exame
+:::predict Dois especialistas discordam entre usar componente de IA de fornecedor ou construir motor interno de regras. Ambos trazem evidência válida de risco. Esse conflito é ruim?
+Não necessariamente. Conflito focado na tarefa e baseado em evidência melhora decisões técnicas quando gerido abertamente. Trate-o cedo com critérios estruturados de troca (custo, viés, manutenção e conformidade) antes que vire disputa pessoal.
+:::
 
-- Arquive toda reclamação sob uma fonte estrutural antes de escolher uma resposta.
-- Registre direitos de decisão, prazo, reversibilidade e relacionamentos como o contexto de cada conflito.
-- Use regras básicas acordadas para que as preocupações se prendam a comportamento e processo, e não a pessoas.
-- Torne os desacordos visíveis cedo por meio de um registro e de um espaço rotineiro, enquanto a evidência está nova.
+:::warning Diferencie causas raiz de atrito superficial
+Tom ríspido na reunião diária costuma refletir ambiguidade anterior, como propriedade confusa, métricas opostas ou prazos irreais. Diagnostique fontes estruturais antes de orientar comportamento interpessoal e registre fatos acordados objetivamente no log de problemas ou conflitos.
+:::
 
-## Resumo
-
-- As fontes de conflito estão na estrutura, não na personalidade: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O contexto decide qual resposta é justa e viável: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Regras básicas transformam frustração privada em comportamento discutível: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Tornar visível cedo vence explodir tarde: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o registro de conflitos, suas fontes e notas de contexto em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Classificar cada queixa sob uma fonte estrutural antes de escolher resposta.
+- Registrar direitos de decisão, prazo, reversibilidade e relações como contexto.
+- Usar regras básicas acordadas ligadas a comportamento e processo, não pessoas.
+- Trazer desacordos cedo por registro e espaço rotineiro enquanto a evidência está fresca.
+:::

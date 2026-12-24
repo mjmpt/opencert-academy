@@ -1,91 +1,177 @@
 ---
 id: pmp-l-ppl-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-8]
 lang: pt-br
 title: "Planejar e gerenciar a comunicação"
-summary: "Defina uma estratégia de comunicação com loops de retorno e relatórios adequados às necessidades do público."
+summary: "Defina estratégia de comunicação com ciclos de feedback e relatórios adequados a cada público."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um operador ferroviário regional implanta um novo sistema de escalas para 640 maquinistas e agentes. Gerentes de pátio precisam das escalas duas semanas antes. Representantes sindicais precisam de padrões de mudança de jornada quatro semanas antes. Maquinistas precisam de aviso pessoal ao menos 48 horas antes de uma escala alterada. Enquanto isso, a equipe do projeto envia por e-mail um PDF semanal que ninguém abre, realiza reuniões às quais os maquinistas não conseguem comparecer durante os turnos e descobre um mal-entendido grave sobre plantões de fim de semana apenas por reclamação sindical. O gerente do projeto precisa desenhar uma estratégia de comunicação por público, construir ciclos de feedback que devolvam respostas reais e produzir relatórios que cada público realmente utilize em vez de arquivar.
+:::
 
-Uma operadora ferroviária regional introduz um novo sistema de escalas para 640 motoristas e guardas. Os gestores de depósito precisam das escalas com duas semanas de antecedência. Os representantes sindicais precisam dos padrões de mudança de serviço com quatro semanas. Os motoristas precisam de notificações pessoais pelo menos 48 horas antes de um serviço alterado. A equipe do projeto, enquanto isso, envia por e-mail um PDF semanal que ninguém abre, realiza reuniões às quais os motoristas não podem comparecer durante os turnos e descobre um sério mal entendido sobre serviços de fim de semana apenas por uma queixa sindical. O gerente de projeto precisa desenhar uma estratégia de comunicação por público, construir loops de retorno que realmente devolvam respostas e produzir relatórios que cada público usa em vez de apenas arquivar.
+## Planejamento de comunicação e disciplina de canais
 
-## O que você precisa saber
+### A estratégia parte das decisões do público, não dos canais
 
-### A estratégia começa nas decisões do público, não nos canais
+**A estratégia parte das decisões do público, não dos canais**: uma estratégia de comunicação existe para levar a informação certa a cada público a tempo das decisões que precisa tomar. Gerentes de pátio decidem escalas, representantes sindicais negociam padrões de jornada e maquinistas organizam a vida familiar em torno de turnos alterados. Cada decisão dita conteúdo, antecedência e canal: gerentes precisam de pacote de planejamento duas semanas antes por e-mail e acesso ao sistema; representantes sindicais precisam de padrões agregados quatro semanas antes em pacote formal; e maquinistas precisam de aviso pessoal 48 horas antes por SMS e mural do pátio. Começar pelos canais gera o PDF semanal que ninguém abre. Começar pelas decisões produz uma matriz auditável: público, decisão, conteúdo, antecedência, canal, responsável e rota de feedback.
 
-**A estratégia começa nas decisões do público, não nos canais**: Uma estratégia de comunicação existe para levar a informação certa a cada público a tempo das decisões que ele precisa tomar. Gestores de depósito decidem escalas, representantes sindicais negociam padrões de serviço e motoristas planejam a vida familiar em torno de serviços alterados. Cada decisão dita conteúdo, antecedência e canal: gestores precisam de um pacote de planejamento com duas semanas de antecedência por e-mail e acesso ao sistema, representantes sindicais precisam de padrões agregados de serviço com quatro semanas em um pacote formal, e motoristas precisam de notificações pessoais 48 horas antes por mensagem de texto e quadro do depósito. Começar pelos canais produz o PDF semanal que ninguém abre. Começar pelas decisões produz uma matriz que o gerente pode auditar: público, decisão, conteúdo, antecedência, canal, dono e rota de retorno.
+Avalie a estratégia verificando se toda entrada vincula um público a uma decisão datada que ele precisa tomar.
 
-Julgue uma estratégia pelo fato de cada entrada ligar um público a uma decisão datada que ele precisa tomar.
+### Transparência e colaboração exigem canais bidirecionais
 
-### Transparência e colaboração precisam de canais de mão dupla
+**Transparência e colaboração exigem canais bidirecionais**: comunicação de mão única alimenta boatos quando o público não consegue fazer perguntas nem contestar conteúdo. A estratégia de escalas emparelha cada canal de saída com um caminho de retorno: gerentes de pátio comentam a viabilidade no sistema de planejamento, representantes sindicais levam preocupações de padrões a uma sessão mensal agendada e maquinistas respondem por códigos curtos no SMS ou falam com multiplicadores do pátio. Colaboração também significa cocriar conteúdo onde o público detém experiência, como maquinistas revisando o texto do aviso para clareza antes do lançamento. Desenho bidirecional custa esforço no início e evita queixas formais depois.
 
-**Transparência e colaboração precisam de canais de mão dupla**: A comunicação por difusão cria rumores quando os públicos não podem fazer perguntas nem contestar o conteúdo. A estratégia de escalas combina cada canal de saída com um caminho de retorno: gestores de depósito comentam no sistema de planejamento sobre a viabilidade das escalas, representantes sindicais levantam preocupações de padrão em uma sessão mensal agendada, e motoristas respondem a códigos curtos nas mensagens de texto ou levantam problemas com os campeões de depósito. Colaborar também significa coproduzir o conteúdo onde os públicos detêm especialização, como motoristas revisando a redação das notificações quanto à clareza antes do lançamento. O desenho de mão dupla custa esforço inicial e economiza queixas depois, porque os problemas chegam como retorno estruturado em vez de reclamações formais descobertas semanas tarde.
+Avalie a transparência verificando se cada público tem canal de retorno funcional que produza resposta registrada.
 
-Julgue a transparência pelo fato de cada público ter um caminho de retorno funcional que produza uma resposta registrada.
+### Ciclos de feedback devem fechar de modo visível e rápido
 
-### Os loops de retorno precisam fechar visivelmente e rápido
+**Ciclos de feedback devem fechar de modo visível e rápido**: um ciclo de feedback só se completa quando quem enviou sabe o que aconteceu com sua contribuição. O gerente define normas de resposta por canal: comentários de planejamento respondidos em dois dias úteis, consultas de código curto de maquinistas respondidas no mesmo turno e pontos sindicais respondidos na sessão mensal com ata escrita. O fechamento do ciclo é registrado e amostrado na revisão semanal. Quando maquinistas sinalizaram que o texto sobre plantões de fim de semana era enganoso, o modelo de SMS mudou na mesma semana e um aviso corretivo foi enviado a todos os pátios citando o retorno recebido. Fechamento visível ensina ao público que opinar funciona, elevando honestidade e volume de contribuições úteis.
 
-**Os loops de retorno precisam fechar visivelmente e rápido**: Um loop de retorno só está completo quando quem enviou sabe o que aconteceu com sua contribuição. O gerente de projeto define normas de resposta por canal: comentários de planejamento respondidos em dois dias úteis, consultas por código curto de motoristas respondidas no mesmo turno, preocupações sindicais de padrão respondidas na sessão mensal com atas escritas. O fechamento do loop é registrado e amostrado na revisão semanal. Quando os motoristas sinalizaram a redação dos serviços de fim de semana como enganosa, o modelo de texto mudou dentro da semana e um aviso de correção foi aos depósitos citando o retorno dos motoristas. O fechamento visível ensina aos públicos que o retorno funciona, o que aumenta a honestidade e o volume de contribuições úteis.
+Avalie um ciclo pelo percentual de entradas respondidas dentro da norma declarada, amostrado semanalmente.
 
-Julgue um loop pelo percentual de contribuições respondidas dentro da norma declarada, amostrado semanalmente.
+### Requisitos de reporte e governança moldam os produtos
 
-### Requisitos de relatório e governança moldam os produtos
+**Requisitos de reporte e governança moldam os produtos**: relatórios servem à governança quando atendem decisões do patrocinador e exigências de auditoria: um pacote diretor mensal com status de marcos, variação orçamentária, maiores riscos e decisões necessárias, produzido em modelo e data fixos. Relatórios operacionais servem aos turnos: o pacote do pátio é diário e por exceção, listando apenas escalas alteradas. Apoiar processos de governança significa manter matriz de comunicação, listas de distribuição e modelos sob controle de versões no registro do projeto para que um auditor ou sucessor reproduza quem foi avisado do quê e quando. O alinhamento vale nos dois sentidos: relatórios moldados ao público e evidência moldada à auditoria a partir dos mesmos dados base.
 
-**Requisitos de relatório e governança moldam os produtos**: Os relatórios servem à governança quando correspondem às decisões do patrocinador e às necessidades de auditoria: um pacote mensal do comitê diretor com status de marcos, variação orçamentária, principais riscos e decisões necessárias, produzido em modelo fixo em data fixa. Relatórios operacionais servem aos turnos: o pacote de planejamento do depósito é diário e baseado em exceções, listando apenas escalas que mudaram. Apoiar os processos de governança significa que o gerente mantém a matriz de comunicação, as listas de distribuição e os modelos de relatório sob controle de versão no registro do projeto, para que um auditor ou um sucessor possa reproduzir quem foi informado sobre o quê, e quando. O alinhamento importa nas duas direções: relatórios para partes interessadas são moldados às necessidades do público, e evidências de governança são moldadas às necessidades de auditoria, a partir dos mesmos dados subjacentes do projeto.
+Avalie relatórios verificando se cada um tem público decisor nomeado, modelo fixo e registro versionado.
 
-Julgue os relatórios pelo fato de cada um ter um público de decisão nomeado, um modelo fixo e um registro versionado.
+## Mensagens oportunas e verificáveis
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da matriz de comunicação e da amostra de fechamento de loops e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Desenhe a estratégia de comunicação, os ciclos de feedback e os produtos de relatório para a implantação ferroviária de escalas.
 
-## Como funciona na prática
-
-Desenhe a estratégia de comunicação, os loops de retorno e os produtos de relatório para a implantação das escalas ferroviárias.
-
-1. Construa a matriz de decisões por público: público, decisão, conteúdo, antecedência, canal, dono, rota de retorno.
-2. Defina as antecedências a partir das decisões: padrões sindicais 4 semanas, pacotes de depósito 2 semanas, aviso a motoristas 48 horas.
-3. Anexe um caminho de retorno a todo canal de saída, com dono nomeado e norma de resposta em horas ou dias.
-4. Coproduza a redação das notificações aos motoristas com representantes dos motoristas e teste as respostas por código curto antes do lançamento.
-5. Crie dois produtos de relatório: o pacote mensal do comitê diretor para governança e o pacote diário de exceções para os depósitos.
-6. Amostre o fechamento de loops na revisão semanal e publique a taxa de resposta e quaisquer mudanças de modelo feitas.
+1. Monte a matriz público-decisão: público, decisão, conteúdo, antecedência, canal, responsável e rota de retorno.
+2. Defina antecedências pelas decisões: padrões sindicais 4 semanas, pacotes de pátio 2 semanas e aviso a maquinistas 48 horas.
+3. Associe uma rota de retorno a cada canal de saída, com responsável nomeado e norma de resposta em horas ou dias.
+4. Cocrie o texto do aviso com representantes dos maquinistas e teste respostas por código curto antes do lançamento.
+5. Crie dois produtos de relatório: o pacote diretor mensal para governança e o pacote diário de exceções para pátios.
+6. Amostre o fechamento de ciclos na revisão semanal e divulgue taxa de resposta e ajustes feitos nos modelos.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+matriz de comunicação (extrato)
+representantes sindicais: padrões de turno, 4 semanas antes, pacote formal, sessão mensal, resposta em ata
+gerentes de pátio: pacote de escala, 2 semanas antes, sistema e e-mail, comentário no sistema, resposta 2 dias
+maquinistas: aviso pessoal de mudança, 48 horas antes, SMS, resposta código curto, mesmo turno
+pacote diretor: mensal, modelo fixo, página de decisões primeiro
+amostra semana 6: 94 por cento respondidos dentro da norma
 ```
 
-A matriz substitui o PDF semanal não lido por produtos com timing de decisão por público. As antecedências vêm das decisões que cada grupo precisa tomar, não da conveniência do projeto. A amostra de loops prova que o retorno fecha dentro das normas declaradas, e a correção da redação dos motoristas mostra o loop mudando o conteúdo em público. A governança recebe seu pacote mensal fixo enquanto os depósitos recebem uma lista diária de exceções que realmente abrirão.
+A matriz substitui o PDF semanal ignorado por produtos com prazo guiado pela decisão de cada público. Antecedências derivam das decisões necessárias, não da conveniência do projeto. A amostra comprova que o feedback fecha dentro das normas declaradas, e a correção do texto para maquinistas mostra o ciclo alterando conteúdo publicamente. A governança recebe seu pacote mensal fixo enquanto pátios recebem uma lista diária de exceções realmente útil.
 
 | Público | Decisão apoiada | Antecedência |
 |---|---|---|
 | Representantes sindicais | Negociação de padrões | 4 semanas |
-| Gestores de depósito | Planejamento de escalas | 2 semanas |
-| Motoristas | Planejamento pessoal | 48 horas |
+| Gerentes de pátio | Planejamento de escalas | 2 semanas |
+| Maquinistas | Planejamento pessoal | 48 horas |
 
-## Armadilhas comuns
+## Onde os planos de projeto falham
 
-- **Começar pelos canais.** Um PDF semanal desenhado para a conveniência de quem envia não alcança decisão alguma a tempo.
-- **Difusão sem caminho de retorno.** Mal entendidos emergem como queixas em vez de retorno.
-- **Retorno coletado, nunca fechado.** Os públicos aprendem que a contribuição desaparece e param de enviá-la.
-- **Um único relatório para todos.** A governança precisa de decisões, os depósitos de exceções e os motoristas de aviso pessoal.
-- **Listas de distribuição sem versão.** Auditores e sucessores não conseguem reproduzir quem foi informado sobre o quê e quando.
+- **Começar pelos canais.** Um PDF semanal cômodo para o emissor não chega a tempo da decisão de ninguém.
+- **Difusão sem caminho de retorno.** Mal-entendidos aparecem como reclamações formais em vez de feedback.
+- **Feedback coletado e nunca fechado.** Públicos aprendem que suas contribuições somem e param de enviar.
+- **Um único relatório para todos.** Governança precisa de decisões, pátios precisam de exceções e maquinistas de aviso pessoal.
+- **Listas de distribuição sem versão.** Auditores e sucessores não conseguem reproduzir quem foi informado e quando.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-8-comm-planning",
+  "mode": "flow",
+  "platform": "PMI Communication Management",
+  "title": "Ciclo direcionado de feedback de comunicação do projeto",
+  "caption": "Transformando dados brutos em mensagens adequadas a cada público com compreensão confirmada.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "aud",
+      "label": "Necessidades do público",
+      "sub": "Quem precisa do quê e quando"
+    },
+    {
+      "id": "fmt",
+      "label": "Método e canal",
+      "sub": "Push, pull, interativo"
+    },
+    {
+      "id": "send",
+      "label": "Entregar mensagem",
+      "sub": "Clara, concisa e factual"
+    },
+    {
+      "id": "fb",
+      "label": "Confirmar recebimento",
+      "sub": "Ciclo de feedback"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Definir necessidades",
+      "note": "Determine necessidades exatas de informação, frequência e formato para patrocinadores, equipe e parceiros.",
+      "activeNodes": [
+        "aud"
+      ]
+    },
+    {
+      "label": "2. Escolher canal",
+      "note": "Use reuniões interativas para decisões complexas, alertas push para avisos e repositórios pull para detalhes.",
+      "activeNodes": [
+        "fmt"
+      ]
+    },
+    {
+      "label": "3. Redigir e enviar",
+      "note": "Ajuste o detalhe ao decisor sem enterrar riscos críticos em jargão técnico.",
+      "activeNodes": [
+        "send"
+      ]
+    },
+    {
+      "label": "4. Confirmar compreensão",
+      "note": "Verifique se pontos-chave e ações foram recebidos e compreendidos, ajustando o plano se houver confusão.",
+      "activeNodes": [
+        "fb"
+      ]
+    }
+  ]
+}
+```
 
-- Desenhe a comunicação a partir das decisões do público, com as antecedências que essas decisões exigem.
-- Combine todo canal de saída com um caminho de retorno com dono e uma norma de resposta declarada.
-- Feche loops visivelmente registrando respostas e mudando o conteúdo quando o retorno justifica.
-- Produza relatórios de modelo fixo para governança e produtos adaptados para públicos operacionais.
+:::predict Um patrocinador executivo reclama que perdeu um atraso crítico de fornecedor escondido na página quatro de um PDF semanal detalhado de engenharia. Que ajuste resolve?
+Adapte o plano de comunicação às necessidades do público: entregue resumo executivo de uma página destacando desvios vermelhos/âmbar, decisões pedidas e datas de responsáveis via push, ligando o relatório detalhado em repositório pull compartilhado.
+:::
 
-## Resumo
+:::warning Confirme compreensão, não apenas entrega
+Enviar e-mail prova transmissão, não entendimento. Para mensagens de alto impacto sobre escopo, conformidade, IA ou cronograma, peça confirmação interativa para líderes repetirem próximas ações, datas e dependências com suas próprias palavras.
+:::
 
-- A estratégia começa nas decisões do público, não nos canais: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Transparência e colaboração precisam de canais de mão dupla: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Os loops de retorno precisam fechar visivelmente e rápido: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Requisitos de relatório e governança moldam os produtos: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a matriz de comunicação e a amostra de fechamento de loops em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Torne a matriz ferroviária operacional
+
+Na próxima liberação de escalas, o responsável de comunicações mantém uma única matriz versionada em vez de enviar o mesmo PDF semanal a todos os públicos. Representantes sindicais recebem os padrões propostos quatro semanas antes no pacote formal, com sessão mensal e atas escritas como rota de retorno. Gerentes de pátio recebem o pacote de escalas duas semanas antes no sistema de planejamento e por e-mail; comentários vão para um responsável nomeado com norma de resposta de dois dias úteis. Cada maquinista recebe aviso individual ao menos 48 horas antes da mudança, com resposta por código curto checada pelo chefe de turno durante a mesma jornada.
+
+A evidência de decisão não é apenas o carimbo de envio. O responsável por comunicações amostra se cada canal gerou resposta dentro da norma e registra o resultado de 94 por cento na semana seis. Os 6 por cento restantes são revisados por público e motivo; resposta atrasada de pátio que precisa publicar escala é escalada antes de fechar a janela de duas semanas. Resposta de maquinista indicando dúvida segue direto ao chefe de turno naquele mesmo turno, não para uma caixa geral. Preocupações sindicais são respondidas na sessão mensal e registradas em ata para reprodutibilidade.
+
+O gerente do programa detém o pacote diretor mensal, em modelo fixo com status de marcos, variação orçamentária, maiores riscos e decisões necessárias. O produto do pátio continua diário e por exceção, listando apenas escalas alteradas. O responsável de comunicações revisa listas e modelos semanalmente, versiona mudanças e registra a origem de qualquer correção de texto. Na semana seis, maquinistas informaram que o texto de plantão de fim de semana estava enganoso; o modelo mudou na mesma semana e correção seguiu a todos os pátios explicando o motivo.
+
+Um release só está pronto quando as três antecedências são atendidas, cada canal de saída conta com retorno com pessoal designado e respostas abertas têm responsáveis nomeados. Se o serviço de código curto não foi testado ou comentários de pátio não têm responsável, corrija antes de disparar avisos. O resumo executivo de uma página pode apontar ao pacote detalhado no repositório compartilhado, mas traz atraso de fornecedor, variação, decisão exigida e data logo na primeira página.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Desenhar comunicação pelas decisões do público e suas antecedências.
+- Emparejar cada canal de saída com rota de retorno com responsável e norma de resposta.
+- Fechar ciclos visivelmente registrando respostas e ajustando conteúdo quando necessário.
+- Produzir relatórios fixos para governança e produtos adaptados para operação.
+:::

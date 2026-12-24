@@ -1,92 +1,172 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: pt-br
-title: "Envolver partes interessadas: identificação e análise"
-summary: "Identifique as partes interessadas, analise suas necessidades e influência e adapte o envolvimento a cada grupo."
+title: "Engajar partes interessadas: identificação e análise"
+summary: "Identifique partes interessadas, analise necessidades e influência, e adapte o engajamento a cada grupo."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um programa de resiliência contra inundações afeta agricultores, uma companhia de água, duas prefeituras, um regulador ambiental e um órgão nacional financiador. Eventos iniciais de consulta atraem principalmente agricultores, enquanto a companhia de água, cujos ativos estão no centro do projeto, envia pessoal júnior sem mandato. A gerente do programa descobre que a lista de partes interessadas cita organizações em vez das pessoas reais cujas decisões importam e que a comunicação foi idêntica para todos os grupos apesar de necessidades bem distintas. Antes do próximo portão de projeto, ela precisa identificar as partes interessadas reais, analisar poder, interesse e necessidade de cada uma e adaptar uma abordagem de engajamento por grupo.
+:::
 
-Um programa de resiliência contra enchentes afeta agricultores, uma concessionária de água, dois municípios, um regulador ambiental e um órgão nacional de financiamento. Os eventos iniciais de consulta atraem sobretudo agricultores, enquanto a concessionária, cujos ativos estão no centro do desenho, envia funcionários juniores sem mandato. A gestora do programa descobre que a lista de partes interessadas nomeia organizações, mas não as pessoas reais cujas decisões importam, e que a comunicação tem sido idêntica para todos os grupos apesar de necessidades muito diferentes. Antes do próximo gate de desenho, ela precisa identificar as partes interessadas reais, analisar poder, interesse e necessidade de cada uma e adaptar uma abordagem de envolvimento por grupo.
-
-## O que você precisa saber
+## Identificação e análise de partes interessadas
 
 ### Identificação significa pessoas e papéis, não apenas organizações
 
-**Identificação significa pessoas e papéis, não apenas organizações**: Uma lista de partes interessadas que nomeia organizações não consegue orientar ações, porque organizações não participam de reuniões nem aprovam desenhos. A identificação encontra os papéis específicos e, quando possível, indivíduos nomeados que detêm direitos de decisão, controlam recursos, sofrem impactos ou podem bloquear o progresso. Para o programa de enchentes, isso significa o gestor de ativos da concessionária em vez da concessionária, o porta-voz de água do sindicato dos agricultores em vez de agricultores em geral, e o responsável pelo caso no regulador em vez da agência. Cada entrada também registra por que essa parte interessada importa para este projeto, o que evita que a lista se torne um diretório de todos que a organização já conheceu. A lista é revista em cada gate, porque pessoal e influência mudam à medida que o projeto se torna real.
+**Identificação significa pessoas e papéis, não apenas organizações**: uma lista de partes interessadas que cita apenas organizações não gera ação, porque organizações não comparecem a reuniões nem aprovam projetos. Identificar significa encontrar papéis específicos e, quando possível, indivíduos nomeados que detêm direitos de decisão, controlam recursos, sofrem impactos ou podem bloquear o avanço. Para o programa contra inundações, isso significa o gerente de ativos da companhia de água em vez da companhia, o porta-voz hídrico do sindicato rural em vez de agricultores em geral e o oficial de caso do regulador em vez da agência. Cada entrada também registra por que essa parte importa para este projeto, evitando virar um diretório genérico. A lista é revisitada em cada portão conforme pessoas e influência mudam.
 
-Julgue a lista pelo fato de cada entrada nomear um papel, um motivo e uma decisão ou impacto que a ligue ao projeto.
+Avalie a lista verificando se toda entrada nomeia papel, motivo e decisão ou impacto ligado ao projeto.
 
 ### A análise pondera poder, interesse e necessidade juntos
 
-**A análise pondera poder, interesse e necessidade juntos**: A análise de partes interessadas examina pelo menos três dimensões: o poder de influenciar resultados, o interesse que elas têm nos resultados e a necessidade que o projeto precisa atender para elas. O órgão de financiamento detém alto poder e interesse moderado. Os agricultores detêm baixo poder formal individualmente, mas alto interesse e a maior necessidade, já que suas terras alagam primeiro. O regulador detém poder de gate por meio de consentimentos e baixo interesse nos detalhes de desenho. Plotar essas dimensões separadamente evita o erro comum de envolver apenas os poderosos: agricultores envolvidos tarde se tornam oponentes com apoio da imprensa local, enquanto o órgão de financiamento envolvido diariamente não ganha nada do que precisa. A saída da análise é uma ordem de prioridade para o esforço de envolvimento, revista à medida que o projeto avança.
+**A análise pondera poder, interesse e necessidade juntos**: a análise de partes interessadas examina ao menos três dimensões: poder para influenciar resultados, interesse nos resultados e necessidade que o projeto precisa atender. O órgão financiador tem poder alto e interesse moderado. Agricultores têm baixo poder formal individual, mas alto interesse e maior necessidade pois suas terras alagam primeiro. O regulador detém poder de portão via licenças e baixo interesse em detalhes de desenho. Pontuar essas dimensões separadamente evita o erro comum de engajar apenas os poderosos: agricultores engajados tarde viram oposição organizada com imprensa local, enquanto engajar o financiador todo dia nada acrescenta. O resultado é uma ordem de prioridade revisada conforme o projeto avança.
 
-Julgue a análise pelo fato de poder, interesse e necessidade serem pontuados separadamente antes que as prioridades sejam definidas.
+Avalie a análise verificando se poder, interesse e necessidade são pontuados separadamente antes de definir prioridades.
 
 ### Comunicação adaptada respeita como cada grupo trabalha
 
-**Comunicação adaptada respeita como cada grupo trabalha**: Partes interessadas diferentes precisam de conteúdo, canal, timing e linguagem diferentes. O regulador precisa de submissões formais com pacotes de evidência em um cronograma legal. Os agricultores precisam de mapas de campo em linguagem simples, sessões noturnas e respostas sobre indenização antes de poderem se envolver com modelagem hidráulica. A concessionária precisa de workshops de engenharia com seus dados de ativos sobre a mesa. Enviar um único boletim aos três desperdiça o tempo do regulador, perde as restrições dos agricultores e nunca alcança o tomador de decisão da concessionária. Adaptar não é favoritismo: cada grupo recebe o que precisa para desempenhar seu papel, e a gerente de projeto registra a adaptação para que substitutos possam mantê-la.
+**Comunicação adaptada respeita como cada grupo trabalha**: partes interessadas diferentes exigem conteúdo, canal, momento e linguagem diferentes. O regulador precisa de submissões formais com pacotes de evidência em calendário estatutário. Agricultores precisam de mapas claros de campo, sessões noturnas e respostas sobre indenizações antes de discutir modelagem hidráulica. A companhia de água precisa de oficinas de engenharia com seus dados de ativos sobre a mesa. Enviar um único boletim aos três desperdiça o tempo do regulador, perde as restrições dos agricultores e não alcança o decisor da companhia. Adaptar não é favoritismo: cada grupo recebe o que precisa para cumprir seu papel, e o gerente registra a adaptação para substitutos manterem.
 
-Julgue a adaptação pelo fato de cada grupo receber o conteúdo, o canal e o timing que seu papel realmente exige.
+Avalie a adaptação verificando se cada grupo recebe conteúdo, canal e momento exigidos pelo seu papel.
 
-### O envolvimento é executado e ajustado, não anunciado uma vez
+### Engajamento é executado e ajustado, não anunciado uma vez
 
-**O envolvimento é executado e ajustado, não anunciado uma vez**: Um plano de envolvimento que fica na gaveta não envolve ninguém. Executar significa interações agendadas por grupo, donos nomeados para os relacionamentos e retorno capturado no processo de desenho. Quando a concessionária para de enviar pessoal com mandato, isso é dado de envolvimento: o canal atual está falhando, e a gerente escala diretamente ao gestor de ativos em vez de repetir convites. Otimizar o alinhamento significa verificar periodicamente se as necessidades, expectativas das partes interessadas e objetivos do projeto ainda coincidem, e ajustar o plano onde eles divergem. A confiança construída cumprindo promessas em itens pequenos, como respostas de indenização chegando na data prometida, é o que sustenta o programa no gate de desenho contestado.
+**Engajamento é executado e ajustado, não anunciado uma vez**: plano de engajamento guardado em gaveta não engaja ninguém. Execução significa interações agendadas por grupo, responsáveis nomeados para relacionamentos e retorno capturado para dentro do projeto. Quando a companhia de água deixa de enviar equipe com mandato, isso é dado de engajamento: o canal atual falhou e a gerente escala diretamente ao gerente de ativos em vez de repetir convites. Otimizar alinhamento exige checar periodicamente se necessidades, expectativas e objetivos ainda coincidem e ajustar onde derivam. Confiança construída cumprindo pequenas promessas datadas sustenta o programa nos portões contestados.
 
-Julgue a execução por interações agendadas por grupo com donos, e evidência de que o retorno mudou um item de desenho ou de plano.
+Avalie a execução pelas interações agendadas com responsáveis e evidência de que o feedback alterou um item de projeto ou plano.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da análise de partes interessadas com envolvimento adaptado por grupo e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+## Mapeamento de poder, interesse e impacto
 
-## Como funciona na prática
+Reconstrua identificação, análise e engajamento adaptado do programa de resiliência contra inundações.
 
-Reconstrua a identificação, a análise e o envolvimento adaptado das partes interessadas para o programa de resiliência contra enchentes.
-
-1. Reescreva a lista de partes interessadas com papéis nomeados, o motivo de cada uma importar e a decisão ou impacto que ela detém.
-2. Pontue cada parte interessada em poder, interesse e necessidade, e defina a prioridade de envolvimento a partir do quadro combinado.
-3. Para as seis principais partes interessadas, escreva a abordagem adaptada: conteúdo, canal, timing, dono e data da próxima interação.
-4. Agende deliberadamente a sessão com o gestor de ativos da concessionária, substituindo a presença júnior por um tomador de decisão com mandato.
-5. Defina o envolvimento dos agricultores para noites, com mapas de campo e respostas sobre indenização preparados antecipadamente.
-6. Revise a análise no gate de desenho e registre cada mudança de prioridade com seu motivo.
+1. Reescreva a lista com papéis nomeados, motivo pelo qual importam e decisão ou impacto detido.
+2. Pontue poder, interesse e necessidade de cada parte e defina a prioridade de engajamento combinada.
+3. Para as seis principais partes, escreva abordagem adaptada: conteúdo, canal, momento, responsável e próxima data.
+4. Agende deliberadamente sessão com o gerente de ativos da água, trocando presença júnior por decisor com mandato.
+5. Defina encontros noturnos com agricultores com mapas de campo e respostas de indenização preparadas antes.
+6. Revise a análise no portão de projeto registrando cada mudança de prioridade com seu motivo.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+análise de partes interessadas (extrato, portão 2)
+gerente de ativos da água: poder alto, interesse alto, necessidade acesso a dados de projeto
+adaptação: oficina de engenharia, dados de ativos na mesa, mensal
+porta-voz rural: poder médio, interesse alto, necessidade mapas de campo e indenização
+adaptação: sessões noturnas, mapas claros, respostas antes da modelagem
+oficial regulador: poder de portão, interesse baixo, necessidade pacote de evidência
+adaptação: calendário estatutário de submissões
 ```
 
-A análise separa nomes de organizações em pessoas responsáveis com necessidades distintas. A entrada da concessionária explica por que a presença júnior falhou: o canal nunca alcançou o direito de decisão. A entrada dos agricultores combina alta necessidade com um formato ao qual eles realmente podem comparecer, enquanto a entrada do regulador protege o cronograma de consentimentos. A prioridade agora segue necessidade e poder juntos em vez do volume de e-mails recebidos.
+A análise separa nomes organizacionais em pessoas responsáveis com necessidades distintas. A entrada da companhia de água explica por que a presença júnior falhou: o canal nunca chegou ao direito de decisão. A entrada rural combina alta necessidade com formato acessível em horário noturno, enquanto o regulador protege o calendário de licenças. A prioridade agora segue poder e necessidade juntos em vez do volume de e-mails recebidos.
 
-| Parte interessada | Necessidade dominante | Forma de envolvimento |
+| Parte interessada | Necessidade dominante | Forma de engajamento |
 |---|---|---|
-| Gestor de ativos da concessionária | Acesso a dados de desenho | Workshop de engenharia |
-| Sindicato dos agricultores | Mapas e respostas sobre indenização | Sessões noturnas |
-| Responsável do regulador | Pacote de evidência | Cronograma legal |
+| Gerente de ativos (água) | Acesso a dados de projeto | Oficina de engenharia |
+| Sindicato rural | Mapas e respostas de indenização | Sessões noturnas |
+| Oficial regulador | Pacote de evidência | Calendário estatutário |
 
-## Armadilhas comuns
+## Armadilhas práticas na entrega
 
-- **Listar organizações em vez de pessoas.** Ninguém é dono do relacionamento, e a presença permanece júnior e sem mandato.
-- **Envolver apenas os poderosos.** Grupos de alta necessidade ignorados cedo retornam depois como oposição organizada.
-- **Enviar comunicação idêntica a todos.** Um único boletim perde todas as necessidades distintas de uma vez.
-- **Anunciar o plano e arquivá-lo.** Envolvimento não agendado nem com dono não acontece.
-- **Pontuar apenas influência.** Poder sem interesse e necessidade ordena errado todo o esforço de envolvimento.
+- **Listar organizações em vez de pessoas.** Ninguém assume o relacionamento e a presença segue júnior e sem mandato.
+- **Engajar apenas os poderosos.** Grupos de alta necessidade ignorados cedo retornam como oposição organizada.
+- **Enviar comunicação idêntica a todos.** Um único boletim perde todas as necessidades distintas de uma só vez.
+- **Anunciar o plano e arquivar.** Engajamento sem agenda nem responsável não acontece.
+- **Pontuar apenas influência.** Poder sem interesse e necessidade desordena todo o esforço de engajamento.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Ciclo da identificação ao monitoramento contínuo de partes interessadas",
+  "caption": "Processo contínuo para mapear partes interessadas, planejar engajamento e fechar lacunas de expectativa.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identificar",
+      "sub": "Registro e papéis"
+    },
+    {
+      "id": "ana",
+      "label": "Analisar",
+      "sub": "Matriz poder / interesse"
+    },
+    {
+      "id": "plan",
+      "label": "Engajar",
+      "sub": "Estratégia adaptada"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorar",
+      "sub": "Ajustar conforme mudanças"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identificar cedo",
+      "note": "Registre todo grupo afetado, patrocinador, usuário final e regulador no registro de partes interessadas.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analisar influência",
+      "note": "Avalie poder, interesse, impacto e engajamento atual versus desejado.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Adaptar engajamento",
+      "note": "Foque colaboração ativa em alto poder mantendo grupos de menor impacto adequadamente informados.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Monitorar e adaptar",
+      "note": "Reavalie partes interessadas em portões ou grandes mudanças para não perder novas vozes afetadas.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifique papéis nomeados com um motivo ligado a uma decisão, recurso ou impacto.
-- Analise poder, interesse e necessidade separadamente, e depois defina a prioridade de envolvimento.
-- Adapte conteúdo, canal, timing e dono a cada grupo fundamental de partes interessadas.
-- Execute no cronograma, capture retorno nas decisões e reanalise em cada gate.
+:::predict No meio da implantação de um CRM, um novo jurídico levanta objeções de residência de dados não rastreadas antes. Que passo previne surpresas assim?
+Manter o registro de partes interessadas como artefato vivo. Reexecute identificação e análise em todo portão de fase, troca de liderança, adição de fornecedor ou expansão de recursos de IA para engajar novas autoridades antes que travem a entrega.
+:::
 
-## Resumo
+:::warning Não confunda vozes altas com alto impacto
+Quem manda muitos e-mails pode ter baixa autoridade de decisão, enquanto um regulador silencioso ou líder operacional pode travar o go-live por completo. Mapeie poder e interesse objetivamente e revise engajamento atual versus desejado em cada marco.
+:::
 
-- Identificação significa pessoas e papéis, não apenas organizações: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A análise pondera poder, interesse e necessidade juntos: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Comunicação adaptada respeita como cada grupo trabalha: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O envolvimento é executado e ajustado, não anunciado uma vez: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a análise de partes interessadas com envolvimento adaptado por grupo em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Manter atualizada a análise de partes interessadas
+
+Antes do próximo portão de projeto, confirme que o gerente de ativos da companhia de água tem mandato para aprovar acesso aos dados de projeto; o delegado júnior que participou das oficinas anteriores não substitui esse direito de decisão. Mantenha o porta-voz hídrico do sindicato rural na rota de sessões noturnas e entregue ao oficial regulador o pacote de evidências no calendário estatutário. A gerente do programa detém o registro atualizado, enquanto cada responsável pelo engajamento registra respostas e necessidades abertas. O pacote do portão mostra quem revisou cada opção, qual evidência recebeu e que consentimento ou decisão de projeto permanece aberto. Se surgir novo jurídico, grupo fundiário ou papel operacional, inclua-o antes da decisão de portão e não após uma contestação.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Identificar papéis nomeados com motivo ligado a decisão, recurso ou impacto.
+- Analisar poder, interesse e necessidade separadamente antes de priorizar.
+- Adaptar conteúdo, canal, momento e responsável a cada grupo-chave.
+- Executar em agenda, incorporar retorno nas decisões e reanalisar em todo portão.
+:::

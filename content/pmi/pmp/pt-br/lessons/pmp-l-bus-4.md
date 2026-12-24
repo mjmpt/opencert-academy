@@ -1,92 +1,119 @@
 ---
 id: pmp-l-bus-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
 lang: pt-br
 title: "Remover impedimentos e gerenciar problemas"
 summary: "Avalie, priorize e remova impedimentos, e resolva problemas quando riscos se materializam."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um projeto de automação de laboratório hospitalar realiza reuniões diárias em que os mesmos bloqueios se repetem. O acesso ao ambiente de testes leva nove dias por solicitação. Uma especificação crítica de interface do analisador pertence a um fornecedor que responde mensalmente. Dois riscos do registro viraram problemas silenciosamente: o único engenheiro de integração está de licença prolongada e o fornecedor de consumíveis estéreis perdeu duas entregas. A equipe trabalha mais a cada semana e entrega menos. O gerente do projeto precisa avaliar o impacto dos impedimentos, priorizar com rigor, aplicar intervenções adequadas a cada bloqueio e tratar riscos materializados como problemas com responsáveis e rotas de resolução.
+:::
 
-Um projeto de automação de laboratório hospitalar conduz reuniões diárias em que os mesmos bloqueios se repetem. O acesso ao ambiente de teste leva nove dias por pedido. Uma especificação crítica de interface do analisador pertence a um fabricante que responde mensalmente. Dois riscos do registro viraram silenciosamente problemas: o único engenheiro de integração está em licença estendida, e o fornecedor de consumíveis esterilizados perdeu duas entregas. A equipe trabalha mais forte a cada semana e entrega menos. O gerente de projeto precisa avaliar o impacto dos impedimentos, priorizar impiedosamente, aplicar intervenções correspondentes a cada bloqueio e tratar riscos materializados como problemas, com donos e caminhos de resolução.
+## Remoção de impedimentos e gestão de problemas
 
-## O que você precisa saber
+### Impedimentos são avaliados pelo impacto no fluxo
 
-### Os impedimentos se avaliam pelo impacto no fluxo
+**Impedimentos são avaliados pelo impacto no fluxo**: avaliar impedimentos significa medir como cada bloqueio afeta o fluxo de entrega, o risco de marcos e o tempo de espera da equipe, em vez de apenas listar frustrações. Um acesso de nove dias atrasa cada ciclo de teste, multiplicando seu impacto pelo plano. O atraso na especificação do fornecedor trava uma interface enquanto outros trabalhos seguem ao redor. A licença do único engenheiro de integração paralisa toda uma frente de trabalho, o maior impacto apesar da baixa visibilidade nas conversas diárias. A avaliação classifica bloqueios por custo do atraso e amplitude de dependências, surpreendendo equipes: a reclamação recorrente mais educada raramente é a mais cara. Impacto quantificado transforma desabafo diário em insumo de priorização que a governança pode financiar e escalar.
 
-**Os impedimentos se avaliam pelo impacto no fluxo**: Avaliar impedimentos significa medir como cada bloqueio afeta o fluxo de entrega, o risco de marcos e o tempo de espera da equipe, e não apenas listar frustrações. O acesso ao ambiente em nove dias atrasa cada ciclo de testes, então seu impacto se multiplica pelo plano. O atraso da especificação do fabricante condiciona uma interface, enquanto outro trabalho prossegue ao redor dela. A licença estendida do único engenheiro de integração para uma frente inteira de trabalho, o maior impacto apesar da baixa visibilidade na conversa das reuniões diárias. A avaliação de impacto ranqueia bloqueios por custo de atraso e amplitude de dependência, o que costuma surpreender as equipes: a reclamação recorrente mais educada raramente é a mais custosa. Impacto quantificado transforma desabafo em reunião diária em um insumo de priorização contra o qual a governança pode financiar e escalar.
+Avalie o diagnóstico verificando se cada impedimento registra custo do atraso e amplitude de dependências frente ao plano.
 
-Julgue a avaliação se cada impedimento carrega custo de atraso e amplitude de dependência contra o plano.
+### A priorização concentra a intervenção onde o fluxo para
 
-### A priorização foca a intervenção onde o fluxo para
+**A priorização concentra a intervenção onde o fluxo para**: priorizar impedimentos segue a mesma lógica de priorizar trabalho: maior impacto no fluxo primeiro, com antiguidade como sinal secundário. O gerente trata a lista por ordem de impacto e reforma o acesso ao ambiente antes de cobrar a especificação do fornecedor, pois liberar testes destrava dez desenvolvedores enquanto a especificação afeta uma única interface com contorno disponível. Destacar impedimentos à governança usa a mesma evidência classificada, trocando a queixa mais alta pelo custo medido do atraso. Priorizar também define o que espera: itens de menor impacto recebem atenção datada em vez de heroísmo imediato, e a equipe vê uma ordem deliberada.
 
-**A priorização foca a intervenção onde o fluxo para**: Priorizar impedimentos aplica a mesma lógica de priorizar trabalho: maior impacto no fluxo primeiro, com o envelhecimento como sinal secundário. O gerente de projeto trabalha a lista em ordem de impacto, garantindo a reforma do acesso ao ambiente antes de perseguir a especificação do fabricante, porque o fluxo de testes desbloqueia dez desenvolvedores, enquanto a especificação condiciona uma interface com contorno disponível. Destacar impedimentos à governança usa a mesma evidência ranqueada, substituindo a reclamação mais alta por custo de atraso medido. Priorizar também define o que espera. Impedimentos de impacto menor recebem atenção datada em vez de heroísmo instantâneo, e a equipe vê uma ordem deliberada em vez de quem gritou por último. O ranqueamento visível constrói confiança de que a atenção da gestão segue a evidência.
+Avalie a priorização verificando se a ordem de intervenção segue impacto medido no fluxo, com esperas declaradas abertamente.
 
-Julgue a priorização se a ordem de intervenção segue o impacto medido no fluxo, com esperas declaradas abertamente.
+### A estratégia de intervenção combina com o tipo de bloqueio
 
-### A estratégia de intervenção corresponde ao tipo de bloqueio
+**A estratégia de intervenção combina com o tipo de bloqueio**: determinar e aplicar uma intervenção exige diagnosticar cada impedimento: atraso de processo, dependência externa, ausência de recurso ou vácuo de decisão, cada qual exigindo resposta própria. Acesso ao ambiente pede redesenho de processo com ambientes padrão pré-aprovados, não escalonamento heroico por pedido. Especificação do fornecedor pede alavancagem contratual e escalonamento datado via gerente de contas. Licença do engenheiro pede acelerar treinamento cruzado e cobertura planejada, além de capacidade emprestada de integração. Reavaliar semanalmente fecha o ciclo: estratégias que falham são substituídas em vez de repetidas como teatro de processo.
 
-**A estratégia de intervenção corresponde ao tipo de bloqueio**: Determinar e aplicar uma estratégia de intervenção significa diagnosticar cada impedimento: atraso de processo, dependência externa, ausência de recurso ou vácuo de decisão, cada um aceitando uma intervenção diferente. O acesso ao ambiente precisa de redesenho de processo, com ambientes padrão pré-aprovados, e não de heroísmo de escalonamento por pedido. A especificação do fabricante precisa de alavanca contratual e de um escalonamento datado pelo gerente de conta. A licença do engenheiro precisa de aceleração de treinamento cruzado e cobertura planejada, aplicada antes de a licença começar idealmente, agora como controle de danos, com capacidade emprestada de integração. Reavaliar continuamente fecha o loop: as intervenções são verificadas semanalmente quanto ao efeito, e estratégias que falham são substituídas em vez de repetidas. Intervenção sem reavaliação vira teatro de processo ritual em torno de bloqueios inalterados.
+Avalie intervenções verificando se a estratégia combina com o tipo de bloqueio e a reavaliação semanal substitui falhas.
 
-Julgue as intervenções se a estratégia corresponde ao tipo de bloqueio e a reavaliação semanal substitui falhas.
+### Problemas são riscos materializados que exigem resolução
 
-### Problemas são riscos que se materializaram e precisam de caminhos de resolução
+**Problemas são riscos materializados que exigem resolução**: reconhecer quando um risco vira problema significa que o evento incerto aconteceu e exige resolução, não monitoramento. O fornecedor de consumíveis perdendo entregas deixou de ser risco para virar problema com impacto de estoque nesta semana. O gerente move o item para o registro de problemas com responsável, impacto, decisão de contorno e abordagem acordada com partes interessadas: dividir pedidos entre dois fornecedores enquanto qualifica uma segunda fonte permanente. Fechar o problema exige evidência de que o impacto acabou, não apenas reuniões realizadas. Depois o registro de riscos atualiza o item com as consequências reais aprendidas para futuras estimativas.
 
-**Problemas são riscos que se materializaram e precisam de caminhos de resolução**: Reconhecer quando um risco vira problema significa que o evento incerto aconteceu e agora requer resolução em vez de monitoramento. O fornecedor de consumíveis perdendo entregas não é mais um risco para discutir; é um problema, com consequências de estoque nesta semana. O gerente de projeto o converte ao log de problemas, com dono, impacto, decisão de contorno e abordagem de resolução acordada com as partes interessadas: pedidos divididos entre dois fornecedores neste mês, enquanto uma segunda fonte permanente se qualifica. Colaborar com as partes interessadas na resolução importa porque contornos costumam precisar de acordo de operações, compras e qualidade. O encerramento do problema requer evidência de que o impacto terminou, e não apenas de que reuniões aconteceram. O registro de riscos então atualiza o item materializado para as consequências reais aprendidas, alimentando estimativas futuras.
+Avalie o tratamento de problemas verificando se riscos materializados seguem para resolução com responsável e evidência de fechamento.
 
-Julgue o tratamento de problemas se riscos materializados migram para caminhos de resolução com dono, com evidência de encerramento.
+## Condução de problemas ativos até o fechamento responsável
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro do quadro de impedimentos e das conversões de problemas e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Desbloqueie os impedimentos da automação do laboratório e converta riscos materializados em problemas com responsáveis.
 
-## Como funciona na prática
-
-Limpe os impedimentos da automação do laboratório e converta riscos materializados em problemas com dono.
-
-1. Meça cada bloqueio das reuniões diárias por custo de atraso e amplitude de dependência contra o plano de marcos.
-2. Ranqueie impedimentos por impacto no fluxo e publique a ordem, com atenção datada para itens menores.
-3. Aplique intervenções por tipo: redesenho do processo de ambiente, escalonamento do fabricante, cobertura de integração.
-4. Reavalie o efeito das intervenções semanalmente e substitua estratégias que não restauram o fluxo.
-5. Converta os riscos de consumíveis e de licença do engenheiro em problemas, com donos, contornos e acordo das partes interessadas.
-6. Encerre problemas apenas com evidência de que o impacto terminou, e atualize o registro de riscos com as consequências reais.
+1. Meça cada bloqueio da reunião diária por custo do atraso e amplitude de dependências frente ao plano de marcos.
+2. Classifique impedimentos por impacto no fluxo e publique a ordem com atenção datada para itens menores.
+3. Aplique intervenções tipificadas: redesenho de processo de ambiente, escalonamento ao fornecedor e cobertura de integração.
+4. Reavalie o efeito semanalmente e substitua estratégias que não restaurem o fluxo.
+5. Converta os riscos de consumíveis e licença do engenheiro em problemas com responsáveis, contornos e acordo das partes interessadas.
+6. Feche problemas apenas com evidência de fim do impacto e atualize o registro de riscos com consequências reais.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+quadro de impedimentos e problemas (extrato)
+P1 acesso ao ambiente 9 dias: ambientes padrão pré-aprovados, espera abaixo de 1 dia
+impulsionador: especificação do analisador do fornecedor, escalonamento via gerente de contas, data dia 10
+P1 licença do engenheiro de integração: capacidade emprestada 3 dias/semana, treinamento cruzado iniciado
+problema I-07 consumíveis: pedido dividido emitido, segundo fornecedor em qualificação
+problema I-08 ausência do engenheiro: frente replanejada com escala de cobertura
+reavaliação semanal: impacto no fluxo classificado, 2 intervenções substituídas
 ```
 
-O quadro mostra gestão por impacto no fluxo em vez de volume de reclamações. A reforma do ambiente ataca o bloqueio multiplicador com mudança de processo, encerrando heroísmo por pedido. O item do fabricante escala por alavanca comercial, com uma data, correspondendo a seu tipo de dependência. Riscos materializados viram problemas, com contornos acordados pelas partes interessadas que precisarão conviver com eles, e o encerramento espera evidência. A reavaliação semanal impede que intervenções falhadas virem rituais permanentes.
+O quadro demonstra gestão por impacto no fluxo em vez de volume de reclamações. A reforma do ambiente ataca o bloqueio multiplicador com mudança de processo. O item do fornecedor escala com alavancagem comercial datada. Riscos materializados viram problemas com contornos acordados e fechamento baseado em evidência. A reavaliação semanal impede que intervenções falhas virem rituais permanentes.
 
 | Bloqueio | Tipo | Intervenção |
 |---|---|---|
 | Acesso ao ambiente | Atraso de processo | Ambientes padrão pré-aprovados |
-| Especificação do fabricante | Dependência externa | Escalonamento contratual datado |
-| Entregas perdidas do fornecedor | Problema de risco materializado | Pedido dividido, qualificar segunda fonte |
+| Especificação do fornecedor | Dependência externa | Escalonamento contratual datado |
+| Entregas perdidas | Problema de risco materializado | Pedido dividido, qualificar segunda fonte |
 
-## Armadilhas comuns
+## Onde os planos de projeto falham
 
-- **Repetição em reunião diária sem ranqueamento.** Os mesmos bloqueios recitados semanalmente enquanto o impacto no fluxo segue não medido.
-- **Priorização pelo mais barulhento primeiro.** O volume de reclamações faminta os bloqueios multiplicadores que realmente param a entrega.
-- **Um único estilo de intervenção.** Heroísmo de escalonamento não pode corrigir desenho de processo nem pessoas ausentes.
-- **Riscos observados após se materializarem.** Eventos ocorridos precisam de caminhos de resolução, não de linguagem de monitoramento.
-- **Encerramento pela reunião realizada.** Problemas fecham com evidência do impacto encerrado, e não com presença.
+- **Repetição na reunião diária sem classificação.** Os mesmos bloqueios recitados toda semana sem medir impacto no fluxo.
+- **Priorização por quem reclama mais alto.** Volume de queixas sufoca bloqueios multiplicadores que travam a entrega.
+- **Um único estilo de intervenção.** Heroísmo de escalonamento não corrige desenho de processo nem ausência de pessoas.
+- **Seguir vigiando riscos materializados.** Eventos ocorridos exigem resolução, não linguagem de monitoramento.
+- **Fechamento por reunião realizada.** Problemas fecham com evidência de fim do impacto, não com lista de presença.
 
-## Foco do exame
+:::predict Uma equipe ágil aponta o mesmo atraso de provisionamento de ambiente como impedimento em quatro reuniões diárias seguidas, mas ninguém agiu. O que o gerente do projeto deve fazer?
+Converta o impedimento recorrente em um problema rastreado com um único responsável, data-alvo de resolução e gatilho explícito de escalonamento caso continue pendente antes do próximo compromisso de sprint.
+:::
 
-- Avalie impedimentos pelo impacto no fluxo e amplitude de dependência.
-- Priorize a intervenção pelo custo de atraso medido, com esperas declaradas abertamente.
-- Corresponda a estratégia de intervenção ao tipo de bloqueio e reavalie semanalmente.
-- Mova riscos materializados para resolução de problemas com dono, com evidência de encerramento.
+:::warning Separe problemas ativos de riscos potenciais
+Um risco é um evento incerto que pode acontecer; um problema é uma dificuldade ativa acontecendo agora. Mantenha riscos no registro de riscos com planos de resposta e gatilhos, e transfira ameaças materializadas ao registro de problemas com propriedade corretiva imediata.
+:::
 
-## Resumo
+### Escalonamento limpo de impedimentos persistentes
 
-- Os impedimentos se avaliam pelo impacto no fluxo: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A priorização foca a intervenção onde o fluxo para: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A estratégia de intervenção corresponde ao tipo de bloqueio: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Problemas são riscos que se materializaram e precisam de caminhos de resolução: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe o quadro de impedimentos e as conversões de problemas em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+Quando um bloqueio excede a autoridade da equipe (como aprovação de segurança entre departamentos ou acesso a laboratório compartilhado), vincule o registro do problema diretamente ao marco ou meta de sprint afetada para que patrocinadores vejam o impacto concreto. Mantenha um único responsável em cada problema ativo, confirme a próxima revisão e verifique se o gargalo foi realmente eliminado antes de fechar.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Avaliar impedimentos por impacto no fluxo e amplitude de dependências.
+- Priorizar intervenção pelo custo medido do atraso, declarando esperas abertamente.
+- Combinar estratégia de intervenção ao tipo de bloqueio e reavaliar semanalmente.
+- Mover riscos materializados para resolução com responsável e evidência de fechamento.
+:::
+
+### Revise o quadro do laboratório no próximo ponto semanal
+
+A primeira medida da equipe é o tempo de espera decorrido, não o número de queixas. O acesso ao ambiente levou nove dias por solicitação. O ambiente padrão pré-aprovado proposto reduz a meta para menos de um dia; o responsável deve comparar registros de tempo dos próximos pedidos para confirmar o efeito. A especificação do analisador continua com o fornecedor. O gerente de contas conduz o escalonamento com resposta até o dia 10. Até o documento chegar, a equipe de interface registra o que pode avançar e o que segue bloqueado, sem declarar recuperação de cronograma antes de resolver a dependência e recalcular o plano.
+
+Dois eventos se materializaram. A licença prolongada do engenheiro de integração virou o problema I-08, com a frente replanejada com escala de cobertura. A capacidade emprestada é de três dias semanais e o treinamento cruzado começou. O líder rastreia quais tarefas a cobertura consegue concluir e quais lacunas de passagem permanecem. O fornecedor de consumíveis perdeu duas entregas, então I-07 registra estoque atual, próxima data necessária, aprovação de qualidade para pedidos divididos e responsável de compras. O segundo fornecedor está em qualificação, mas não conta como suprimento antes da aceitação formal de qualidade e compras.
+
+Na revisão semanal, o gerente compara dias reais de espera, itens bloqueados, previsão de marcos e ações com a revisão anterior. Se ambientes padrão continuarem acima da meta, o responsável pelo processo investiga a fila em vez de repetir o contorno manual. Se o fornecedor perder o dia 10, o gerente de contas aciona a rota contratual confirmada. Se o estoque não cobrir o próximo período, compras e qualidade decidem sobre o pedido dividido. O problema segue aberto até conter o impacto com evidência.
+
+Esses números e datas são ilustrativos. Nenhum remédio contratual ou regra de qualificação de fornecedor é presumido. A página pública do [exame PMP do PMI](https://www.pmi.org/certifications/project-management-pmp) é a referência do conteúdo programático, não fonte de limites operacionais locais.

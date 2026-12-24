@@ -1,91 +1,177 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: pt-br
-title: "Gerenciar o encerramento do projeto: aprovação e transição"
-summary: "Obtenha aprovação de conclusão, valide a prontidão para transição e encerre as atividades de forma limpa."
+title: "Gerenciar encerramento do projeto: aprovação e transição"
+summary: "Obtenha aprovação de conclusão, valide prontidão para transição e encerre atividades com ordem."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Cenário do projeto
+Um serviço municipal de arquivos digitaliza quarenta anos de atas em duas fases. A fase um termina com digitalização concluída e portal público ativo. A fase dois, enriquecimento de metadados, depende das saídas da fase um mas tem verba própria. O patrocinador pergunta se a fase um está fechada. O fornecedor alega conclusão. Operações ainda não contratou os dois servidores para manter o portal e o formato de entrega de metadados nunca foi acordado. O gerente do projeto precisa definir critérios de encerramento, obter aprovação formal, validar prontidão para transição para operações e fase dois e concluir compras, finanças e aprendizado com ordem.
+:::
 
-Um serviço de arquivo municipal digitaliza quarenta anos de registros do município em duas fases. A fase um termina com a digitalização concluída e o portal público no ar. A fase dois, enriquecimento de metadados, depende das saídas da fase um, mas tem financiamento separado. O patrocinador pergunta se a fase um está encerrada. O fornecedor alega conclusão. A equipe de operações do arquivo ainda não contratou os dois funcionários para operar o portal. O formato de entrega dos metadados do catálogo nunca foi combinado. O gerente de projeto precisa determinar os critérios de encerramento, obter aprovação das partes interessadas sobre a conclusão, validar a prontidão para transição às operações e à fase dois, e concluir devidamente as atividades de compras, finanças e aprendizagem.
+## Aceitação formal, transição e encerramento
 
-## O que você precisa saber
+### Critérios de encerramento são acordados antes de alegar conclusão
 
-### Os critérios de encerramento se combinam antes de a conclusão ser alegada
+**Critérios de encerramento são acordados antes de alegar conclusão**: definir critérios para fechar projeto ou fase significa combinar antes o que pronto quer dizer: entregáveis aceitos, defeitos abaixo do limite, documentação completa, conciliação financeira concluída e donos de transição nomeados. Na fase um não havia critérios escritos, então conclusão virou debate entre volume digitalizado e prontidão operacional. Critérios escritos transformam a reunião de encerramento em verificação objetiva e distinguem encerramento de fase de encerramento do programa completo.
 
-**Os critérios de encerramento se combinam antes de a conclusão ser alegada**: Determinar critérios para encerrar um projeto ou fase significa definir, antecipadamente, o que concluído significa: entregáveis aceitos, defeitos abaixo do limite, documentação completa, reconciliação financeira terminada e donos da transição nomeados. Os critérios da fase um de digitalização nunca foram escritos, então a conclusão virou uma discussão entre contagens de digitalização e prontidão operacional. Critérios escritos convertem a reunião de encerramento em um exercício de verificação. Os critérios também distinguem encerramento de fase de encerramento de projeto: a fase um pode encerrar com o portal no ar e o formato de metadados combinado como condição de entrada da fase dois, sem fingir que o programa inteiro terminou. Combinar critérios cedo é o que evita que o encerramento vire uma negociação refém de quem teme assinar.
+Avalie critérios verificando se condições de pronto por tipo de entregável foram escritas antes de alegar conclusão.
 
-Julgue os critérios se as condições de concluído por tipo de entregável foram escritas antes de a conclusão ser alegada.
+### Aprovação das partes interessadas é registrada contra os critérios
 
-### A aprovação das partes interessadas se registra contra os critérios
+**Aprovação das partes interessadas é registrada contra os critérios**: papéis com direito de aceitação assinam a evidência: patrocinador para resultados de negócio, operações para suporte e usuários ou representantes para usabilidade. A aprovação da fase um registra aceitação do portal, confirmação dos volumes digitalizados contra o contrato e aceitação operacional condicionada à contratação do pessoal. Divergências ficam registradas como condições datadas em vez de travar tudo indefinidamente, protegendo todos em disputas futuras que se resolvem pelos critérios assinados.
 
-**A aprovação das partes interessadas se registra contra os critérios**: Obter aprovação das partes interessadas significa que os papéis detentores dos direitos de aceitação assinam a evidência de conclusão: o patrocinador quanto a resultados de negócio, as operações quanto a sustentabilidade e os usuários ou seus representantes quanto a usabilidade. A aprovação da fase um registra a aceitação do portal pelo serviço de arquivo, a confirmação do patrocinador dos volumes digitalizados contra o contrato e a aceitação pelas operações do modelo de suporte uma vez financiado o pessoal. A discordância é registrada com condições em vez de bloquear indefinidamente: as operações assinam com a contratação de pessoal como condição rastreada e datada. A aprovação registrada protege todos depois, porque disputas sobre o que foi aceito dezoito meses depois se resolvem contra os critérios assinados e a evidência, e não contra a memória.
+Avalie aprovação verificando se assinaturas datadas de cada detentor de aceite acompanham a evidência dos critérios.
 
-Julgue a aprovação se assinaturas datadas de cada detentor de direito de aceitação se juntam à evidência dos critérios.
+### Prontidão para transição é validada, não presumida
 
-### A prontidão para transição se valida, não se presume
+**Prontidão para transição é validada, não presumida**: valide se a equipe receptora ou próxima fase consegue realmente assumir o trabalho. Aqui a transição falha em dois pontos: duas vagas não preenchidas e formato de metadatos sem acordo. Validação usa checklists e ensaios: operações roda o manual de suporte do portal e fase dois importa um lote amostra no formato acordado. Lacunas viram condições datadas escaladas ao patrocinador quando bloqueiam a transição. Declarar prontidão apenas pelo término do fornecedor transfere risco invisível para operações.
 
-**A prontidão para transição se valida, não se presume**: Validar a prontidão para transição testa se a equipe receptora ou a próxima fase pode realmente assumir. A transição do portal falha na prontidão em dois pontos: postos de operador vagos e um formato de metadados não combinado para o enriquecimento da fase dois. A validação de prontidão usa listas de verificação e ensaios: a equipe de operações executa o manual de suporte do portal, a equipe da fase dois consome um lote de amostra de metadados no formato combinado. Lacunas encontradas viram condições de encerramento, com donos e datas, escalonadas ao patrocinador quando bloqueiam a transição. Declarar a transição pronta apenas pela conclusão do fornecedor transfere risco invisivelmente às operações, onde ele emerge como falha de serviço atribuída à equipe errada.
+Avalie prontidão verificando se receptores executaram o trabalho em ensaio, não apenas receberam documentos.
 
-Julgue a prontidão se os receptores executaram o trabalho no ensaio, e não se os documentos foram entregues.
+### O encerramento conclui compras, finanças, recursos e aprendizado
 
-### O encerramento conclui compras, finanças, recursos e aprendizagem
+**O encerramento conclui compras, finanças, recursos e aprendizado**: concluir atividades fecha toda ponta solta: contratos liquidados com aceite e pagamento final, contas conciliadas contra linha de base, recursos liberados com reconhecimento e registros completos, e lições aprendidas capturadas com memória fresca. Aqui a fase um liquida faturas por lotes aceitos, encerra contrato de digitalização, arquiva registros acessivelmente e faz retrospectiva alimentando ativos organizacionais para a fase dois. Um checklist conduzido pelo gerente evita contratos abertos faturando anos depois.
 
-**O encerramento conclui compras, finanças, recursos e aprendizagem**: Concluir atividades encerra cada fio aberto: contratos de fornecedores liquidados com aceitação final e pagamento, contas financeiras reconciliadas com reais contra a baseline, recursos liberados com agradecimentos e registros completos, e lições aprendidas capturadas enquanto a memória está fresca. O encerramento da digitalização liquida faturas de digitalização contra lotes aceitos, libera o contrato dos scanners, arquiva registros do projeto de forma acessível e realiza uma retrospectiva cujas ações alimentam os ativos de processo organizacionais para a fase dois. Fios abertos deixados no encerramento viram arqueologia cara depois. Uma lista de verificação de encerramento de propriedade do gerente de projeto, revista na reunião de aprovação, garante que o projeto termine como uma conclusão gerenciada em vez de uma equipe se dispersando enquanto pontas soltas se faturam por anos.
+Avalie encerramento verificando se contratos, contas, recursos, registros e lições mostram status concluído com donos.
 
-Julgue o encerramento se contratos, contas, recursos, registros e lições mostram todos status concluído, com donos.
+## Conclusão de contratos, arquivos e lições aprendidas
 
-A verificação precisa de uma observação nova, e não de uma lembrança da ação recém executada. Reabra o registro da lista de verificação de encerramento de fase e do registro de aprovação e compare o valor anterior, a decisão tomada e o valor posterior nos mesmos campos. Confira também a persistência, e não apenas o resultado imediato: um acordo guardado no lugar errado, uma data revisada que nunca chegou ao cronograma compartilhado ou uma nota de parte interessada arquivada no grupo errado passam em uma olhada rápida e falham na revisão seguinte. Olhe também para os vizinhos ao lado. Se um plano mudou, confirme que o registro, o backlog ou a lista de comunicação relacionados ainda apontam para a versão atual. Registre a fonte exata consultada, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você reconstrua o raciocínio. Esse hábito transforma uma resposta plausível em evidência, e evidência é o que as opções de cenário recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo declarado, à restrição e ao momento no ciclo de vida do projeto.
+Feche a fase um de digitalização contra critérios escritos com validação de transição para operações e fase dois.
 
-## Como funciona na prática
-
-Encerre a fase um da digitalização contra critérios escritos, com validação de transição para operações e fase dois.
-
-1. Escreva os critérios de encerramento de fase por tipo de entregável, distinguindo conclusão de fase de conclusão de programa.
-2. Verifique cada critério contra evidência e liste lacunas com donos antes da reunião de aprovação.
-3. Ensaie as operações do portal com a equipe receptora e teste uma amostra de metadados com a equipe da fase dois.
-4. Obtenha aprovação datada do patrocinador, das operações e dos representantes dos usuários contra a evidência dos critérios.
-5. Liquide contrato e pagamentos do fornecedor contra lotes aceitos, reconcilie contas finais, libere recursos.
-6. Arquive registros, realize a retrospectiva e transfira lições para os ativos de processo organizacionais.
+1. Escreva critérios de encerramento por tipo de entregável separando fase de programa completo.
+2. Verifique cada critério com evidências listando lacunas e donos antes da reunião de aprovação.
+3. Ensaie operação do portal com equipe receptora e teste lote de metadatos com a fase dois.
+4. Obtenha aprovação datada de patrocinador, operações e usuários contra a evidência.
+5. Liquide contrato e pagamentos por lotes aceitos, concilie contas finais e libere recursos.
+6. Arquive registros, faça retrospectiva e transfira lições aos ativos organizacionais.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+checklist de encerramento (extrato, fase 1)
+critérios atendidos: volumes aceitos, portal no ar, defeitos abaixo do limite
+condições: 2 vagas operacionais até mês 2, formato de metadatos dia 30
+aprovação: patrocinador assinou, operações assinou com condição de pessoal, usuários aceitaram
+ensaio de transição: manual executado, amostra de metadatos importada pela fase 2
+concluído: fornecedor liquidado, contas conciliadas, registros arquivados, retrospectiva realizada
 ```
 
-A lista mostra o encerramento como verificação em vez de cerimônia. As condições são explícitas e datadas, para que o risco de pessoal das operações seja de alguém antes que a pressão da entrada em operação atinja o pico. O ensaio de transição prova que os receptores podem operar e consumir, o que documentos sozinhos nunca provam. A conclusão financeira e de compras fica ao lado da aprovação, evitando a cauda comum em que um projeto encerrado continua gerando faturas e pedidos de registros por anos.
+O checklist trata encerramento como verificação, não cerimônia. Condições datadas gerenciam risco de pessoal antes do pico operacional. O ensaio prova capacidade real de operar e consumir e encerrar compras evita faturas perdidas após a dispersão da equipe.
 
-| Elemento de encerramento | Evidência | Status |
+| Elemento | Evidência | Status |
 |---|---|---|
-| Entregáveis | Volumes aceitos, portal no ar | Critérios atendidos |
+| Entregáveis | Volumes aceitos, portal ativo | Critérios atendidos |
 | Transição | Ensaio com receptores | 2 condições datadas |
-| Liquidação | Fornecedor e contas liquidados | Concluído, lições arquivadas |
+| Fechamento | Fornecedor e contas liquidados | Concluído, lições arquivadas |
 
-## Armadilhas comuns
+## Erros comuns a evitar
 
-- **Conclusão por anúncio.** Alegações do fornecedor e otimismo do patrocinador substituem a verificação de critérios.
-- **Aprovação sem evidência.** Assinaturas desvinculadas dos critérios não protegem ninguém em disputas posteriores.
-- **Transição presumida pronta.** Receptores descobrindo lacunas na entrega convertem o encerramento em falha de serviço.
-- **Pontas soltas na dispersão.** Contratos e contas abertos se faturam muito depois de a equipe partir.
-- **Pular as lições.** O valor da retrospectiva decai em semanas enquanto a próxima fase repete os erros.
+- **Conclusão por anúncio.** Alegação de fornecedor e otimismo substituem verificação de critérios.
+- **Aprovação sem evidência.** Assinaturas soltas não protegem em disputas futuras.
+- **Presumir transição pronta.** Lacunas descobertas na entrega viram falha de serviço.
+- **Pontas soltas na saída.** Contratos e contas abertos faturam muito após o fim.
+- **Pular lições.** Valor da retrospectiva cai rápido enquanto a próxima fase repete erros.
 
-## Foco do exame
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Sequência estruturada de encerramento e transição do projeto",
+  "caption": "Garantindo aceitação formal, fechamento limpo de contratos, passagem operacional e lições arquivadas.",
+  "trademark": "Simulação de cenário ilustrativa baseada no PMP Examination Content Outline (atualização de julho de 2026). PMP e PMI são marcas registradas da Project Management Institute, Inc. A OpenCert Academy não é afiliada nem endossada pelo PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Aceitação formal",
+      "sub": "Verificar critérios"
+    },
+    {
+      "id": "ops",
+      "label": "Passagem",
+      "sub": "Transição à operação"
+    },
+    {
+      "id": "proc",
+      "label": "Fechar contratos",
+      "sub": "Pagamentos e liberação"
+    },
+    {
+      "id": "ll",
+      "label": "Arquivar e lições",
+      "sub": "Atualizar ativos org."
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Confirmar aceitação",
+      "note": "Obtenha aceite assinado do patrocinador ou cliente frente aos critérios acordados.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Transferir propriedade",
+      "note": "Entregue documentação, manuais e suporte ordenadamente para operações.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Fechar compras e equipe",
+      "note": "Liquide faturas de fornecedores, arquive registros e libere formalmente a equipe.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Capturar lições",
+      "note": "Registre sucessos, armadilhas e métricas de processo ou IA no repositório de lições.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
-- Defina critérios de encerramento por entregável antes de a conclusão ser alegada.
-- Registre aprovação de aceitação de cada detentor de direito contra a evidência dos critérios.
-- Valide a transição por ensaio com receptores, com lacunas como condições datadas.
-- Conclua compras, finanças, recursos, registros e lições em uma única lista de verificação.
+:::predict Um projeto bate seu último marco técnico e a equipe comemora, mas dois contratos seguem abertos e operações nunca recebeu manuais. O projeto está encerrado?
+Não. Encerramento formal exige **aceitação assinada**, **passagem operacional completa**, **compras encerradas** e pagamentos finais, **equipe liberada**, registros arquivados e **lições aprendidas** documentadas.
+:::
 
-## Resumo
+:::warning Execute encerramento mesmo em projetos cancelados
+Se o patrocinador cancelar um projeto cedo por mudanças externas, faça o encerramento formal para arquivar produtos, liquidar obrigações, registrar motivo do cancelamento e liberar a equipe adequadamente.
+:::
 
-- Os critérios de encerramento se combinam antes de a conclusão ser alegada: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A aprovação das partes interessadas se registra contra os critérios: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- A prontidão para transição se valida, não se presume: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- O encerramento conclui compras, finanças, recursos e aprendizagem: mantenha o dono nomeado, a evidência atual e o próximo ponto de revisão juntos em um único registro.
-- Trabalhe a lista de verificação de encerramento de fase e o registro de aprovação em uma ordem fixa: observe, decida com as pessoas certas, registre e depois verifique com uma leitura nova.
-- Escolha a opção que protege o objetivo do projeto e as pessoas que precisam usar o resultado, e não a opção que apenas parece ativa.
+### Auditoria sistemática da prontidão de encerramento
+
+Use checklist curto cobrindo aceite de entregáveis, disposição de defeitos abertos, treinamento operacional, liquidação de faturas, encerramento contratual, indexação de arquivos, revogação de acessos, reconhecimento da equipe e captura de lições.
+
+### Feche a fase um com condições datadas de transição
+
+O gerente do projeto detém checklist e pacote de evidências; patrocinador detém aceite de negócio; operações detém prontidão operacional; e fase dois detém aceite de entrega de metadatos. Alegação do fornecedor não basta: confira volumes contratados contra evidência, usabilidade do portal com usuários e ensaio do manual de suporte com operações. O formato de metadatos precisa ser acordado e importado em lote de amostra pela fase dois antes de chamar a transição de pronta.
+
+O pacote de aprovação registra assinatura do patrocinador, aceite dos usuários e assinatura de operações condicionada ao pessoal. As duas vagas operacionais vencem no mês dois e o formato de metadatos no dia 30. Compras e finanças registram lotes aceitos, conciliação final e liquidação do fornecedor. Uma auditoria final confirma registros indexados, contas conciliadas, recursos liberados e ações da retrospectiva atribuídas antes da dispersão da equipe. Se uma condição perder o prazo, o patrocinador revisa impacto e responsabilidade em vez de aceitar transição incompleta em silêncio.
+
+:::exam-lens O que o ECO de julho de 2026 avalia
+- Definir critérios de encerramento por entregável antes de alegar conclusão.
+- Registrar aprovação de cada titular de aceite contra evidência dos critérios.
+- Validar transição por ensaio com receptores deixando lacunas como condições datadas.
+- Concluir compras, finanças, recursos, registros e lições em checklist único.
+:::
