@@ -1,16 +1,32 @@
 ---
 id: pmp-l-prc-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
 lang: fr
-title: "Planifier et gérer l'approvisionnement : stratégie et contrats"
-summary: "Planifier l'approvisionnement, choisir les types de contrats et construire une solution de livraison conforme au risque et à la valeur."
+title: "Planifier et gérer les achats : stratégie et contrats"
+summary: "Planifier les achats, choisir les types de contrat et construire une solution de livraison adaptée aux risques et à la valeur."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un conseil régional de santé achète un service de transport de patients couvrant neuf hôpitaux pendant cinq ans. Les véhicules sont faciles à spécifier. Les temps de réponse, le nettoyage de contrôle des infections et la couverture du week-end dépendent de comportements du fournisseur qu'un contrat doit façonner plutôt que décrire seulement. Deux offres arrivent : une offre à prix fixe bon marché d'un nouvel entrant et une offre plus chère d'un opérateur établi aux dossiers de nettoyage audités. Le responsable de l'approvisionnement doit planifier la stratégie d'approvisionnement, sélectionner les types de contrats par élément et développer une solution de livraison que le conseil peut défendre sous audit.
 
-## Ce que vous devez savoir
+:::
+## Stratégie d’achat et types de contrat
 
 ### La planification de l'approvisionnement part du besoin et de la réalité du marché
 
@@ -36,9 +52,7 @@ Jugez la sélection selon que les critères ont été publiés avant les offres 
 
 Jugez la solution selon que la mobilisation, les rôles de gestion, les mesures et la sortie sont conçus avant l'attribution.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la stratégie d'approvisionnement et du compte rendu d'évaluation, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Répartir le risque de livraison entre acheteur et fournisseur
 
 Planifiez la stratégie d'approvisionnement du transport de patients, le mélange de contrats et l'évaluation des fournisseurs pour le conseil de santé.
 
@@ -50,12 +64,12 @@ Planifiez la stratégie d'approvisionnement du transport de patients, le mélang
 6. Concevez la solution de livraison : calendrier de mobilisation, rôle du responsable de contrat, mesures de service, reporting, substitution et sortie.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+stratégie d’achat (extrait)
+véhicules : fourniture à prix fixe selon spécification; risque de défaut transféré au fournisseur
+courses ordinaires : prix fixe par course terminée, crédits de service si le délai de réponse est dépassé
+couverture de pointe : remboursement selon coûts audités, barème convenu
+nettoyage : norme mesurable, audit mensuel, régime de crédits
+attribution : score de valeur totale; opérateur établi; dossier de notation conservé
 ```
 
 La stratégie refuse une forme de contrat unique pour des risques dissemblables. La fourniture de véhicules peut être fixe car la spécification est stable, alors que la demande de pointe reste remboursable parce que personne ne peut prévoir honnêtement les pics hivernaux. Chiffrer les trajets avec des crédits de service convertit les promesses de réponse en incitatifs de comportement. Une notation conservée protège la décision du conseil selon laquelle l'offre la moins chère a perdu sur la résilience et les preuves d'audit, ce qui est le type de décision que les audits existent pour tester.
@@ -66,7 +80,7 @@ La stratégie refuse une forme de contrat unique pour des risques dissemblables.
 | Trajets principaux | Fixe par trajet plus crédits | Performance de réponse |
 | Couverture de pointe | Coûts audités remboursables | Volume de demande partagé |
 
-## Pièges fréquents
+## Écueils pratiques à éviter
 
 - **Spécifier sans réalité du marché.** Des exigences impossibles récoltent des offres fantaisistes chiffrées pour échouer.
 - **Un type de contrat pour tout.** Des formes familières mésalloent le risque dans les deux sens à la fois.
@@ -74,18 +88,77 @@ La stratégie refuse une forme de contrat unique pour des risques dissemblables.
 - **Critères inventés après les offres.** Une pondération après coup pour favoriser un soumissionnaire détruit la défendabilité à l'audit.
 - **Attribution sans conception d'exploitation.** Des contrats non gérés dérivent jusqu'à ce que le manquement soit la première conversation.
 
-## Points clés pour l'examen
+```oca-lab
+{
+  "id": "pmp-l-prc-5-contract-choice",
+  "type": "branch",
+  "title": "Choisir le type de contrat d’achat adapté",
+  "prompt": "Répartissez convenablement l’incertitude de périmètre et le risque financier entre l’acheteur et le fournisseur.",
+  "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
+  "start": "p1",
+  "nodes": {
+    "p1": {
+      "prompt": "Les exigences sont entièrement définies et stables, et votre organisation veut une prévisibilité maximale des coûts. Quel contrat convient ?",
+      "choices": [
+        {
+          "label": "Prix forfaitaire ferme (FFP)",
+          "next": "p2",
+          "verdict": "best",
+          "outcome": "Risque de coût limité pour l’acheteur",
+          "explain": "Lorsque le périmètre est clairement défini, le FFP transfère l’essentiel du risque de dépassement au vendeur."
+        },
+        {
+          "label": "Coût remboursable avec honoraires fixes (CPFF)",
+          "verdict": "avoid",
+          "outcome": "Expose l’acheteur à un coût sans plafond",
+          "explain": "Quand le périmètre est clair, un contrat à coûts remboursables laisse à l’acheteur le risque de dépassement."
+        }
+      ]
+    },
+    "p2": {
+      "prompt": "Une équipe R-D a rapidement besoin de deux spécialistes en IA pour un travail exploratoire dont le périmètre évoluera chaque semaine. Quel contrat convient le mieux ?",
+      "choices": [
+        {
+          "label": "Temps et matériel (T&M) avec plafond maximal",
+          "verdict": "best",
+          "outcome": "Souple avec garde-fous budgétaires",
+          "explain": "Le T&M s’adapte à un périmètre évolutif; un plafond protège l’acheteur contre les dépenses incontrôlées."
+        },
+        {
+          "label": "Prix forfaitaire ferme sans phase de découverte",
+          "verdict": "avoid",
+          "outcome": "Entraîne des avenants constants",
+          "explain": "Un prix fixe pour un travail exploratoire mal défini provoque des différends et des marges de précaution élevées."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Planifiez l'approvisionnement depuis le besoin et la capacité du marché, élément par élément.
-- Choisissez les types de contrats par une allocation délibérée du risque, énoncée par élément.
-- Publiez les critères d'évaluation avant l'appel d'offres et conservez la notation pour l'audit.
-- Concevez mobilisation, gestion du contrat, mesures et sortie avant l'attribution.
+:::predict Avant d’envoyer une demande de propositions (RFP), une équipe se rend compte que la moitié veut développer le module analytique à l’interne et l’autre acheter un service SaaS. Quelle analyse faut-il mener d’abord ?
+Une analyse structurée de **faire ou acheter** comparant coût total sur le cycle de vie, différenciation stratégique, conformité de sécurité et de résidence des données, empreinte de durabilité, dépendance au fournisseur et capacité de maintenance interne.
+:::
 
-## Résumé
+:::warning Faites correspondre les incitations contractuelles aux résultats attendus
+Un contrat à prix fixe mal rédigé encourage les demandes de changement défensives à chaque évolution d’exigence. Un contrat en régie sans plafond transfère tout le risque d’inefficacité à l’acheteur. Reliez les paiements aux livrables dont l’acceptation est vérifiée.
+:::
 
-- La planification de l'approvisionnement part du besoin et de la réalité du marché : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le type de contrat alloue le risque délibérément : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La sélection des fournisseurs pèse la valeur, pas le prix seul : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La solution de livraison relie l'approvisionnement aux opérations : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la stratégie d'approvisionnement et le compte rendu d'évaluation dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Évaluer la durabilité des fournisseurs et les risques de l’IA
+
+Une évaluation d’achat ne se limite pas au prix le plus bas. Notez les fournisseurs sur leur capacité technique, les références de livraison, les certifications de sécurité, les clauses de protection des données, la transparence de l’IA et les engagements environnementaux. L’attribution doit protéger la réputation à long terme autant que le coût unitaire.
+
+### Documenter l’attribution et les contrôles de service pour les neuf hôpitaux
+
+Le responsable des achats relie chaque promesse notée à un contrôle opérationnel. Avant publication, le conseil confirme que la définition d’une course précise l’horodatage de répartition, le début du chronomètre de réponse, les pauses autorisées et exclues et le système source servant à mesurer un dépassement. « Réponse rapide » ne permet pas de décider d’un crédit. Pour le nettoyage, définissez la procédure attendue, les preuves à conserver, la personne qui échantillonne le travail et la reprise requise après un audit échoué. Les deux fournisseurs chiffrent ainsi la même exigence et le responsable de contrat applique la clause de façon cohérente après l’attribution.
+
+La comparaison conserve les pondérations publiées, les notes de chaque évaluateur, les preuves et la résolution des écarts importants. Le prix supérieur de l’opérateur établi se justifie seulement si l’historique de nettoyage vérifié et le plan de personnel des fins de semaine compensent l’écart selon les priorités annoncées. Les références vérifient un volume comparable, la couverture de fin de semaine, la gestion d’incident et la fiabilité des dossiers. Elles ne deviennent pas un critère informel ajouté après la clôture des offres. Si une preuve manque, consignez la lacune et notez-la selon la méthode publiée au lieu de la remplacer par une hypothèse.
+
+Pour la transition, le responsable de contrat fixe un jalon de préparation avant la première course réelle : contacts de répartition nommés dans les neuf hôpitaux, roulements approuvés, dossiers de véhicules et de nettoyage, voie d’escalade et essai à blanc du flux de rapports. La revue hebdomadaire du premier trimestre compare alors les résultats réels de réponse et de nettoyage aux mesures définies. Un dépassement répété suit les étapes convenues de correction et de crédit. Le droit d’intervention s’applique au seuil documenté et par l’autorité désignée, pas en remplacement de la gestion courante. À chaque revue, le conseil reçoit la décision, le responsable, la date cible et les preuves de clôture requises. Ce dispositif rend la solution vérifiable de la mobilisation à la sortie du contrat.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Planifier l’achat à partir des besoins et de la capacité du marché, élément par élément.
+- Choisir les contrats selon une répartition délibérée et explicite des risques.
+- Publier les critères avant l’appel d’offres et conserver les notes pour l’audit.
+- Concevoir mobilisation, rôles de gestion, mesures et sortie avant l’attribution.
+:::

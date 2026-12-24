@@ -1,16 +1,32 @@
 ---
 id: pmp-l-prc-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
 lang: fr
 title: "Planifier et gérer les finances : besoins, réserves et suivi"
-summary: "Analyser les besoins financiers, quantifier les réserves et planifier le suivi des dépenses et le reporting pour le cycle de vie."
+summary: "Analyser les besoins financiers, quantifier les réserves et planifier le suivi des dépenses et le reporting sur tout le cycle de vie."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une université construit une extension de laboratoire de recherche sous une enveloppe de subvention fixe. La subvention couvre la construction et l'équipement, exclut les coûts d'exploitation après l'ouverture et expire si elle n'est pas dépensée sous trente mois. Le responsable financier avertit que l'estimation ne porte aucune contingence visible, que les prix des équipements fluctuent avec les taux de change et que trois flux de financement rapportent les dépenses selon trois cycles différents. Le responsable de projet doit analyser les besoins financiers au long du cycle de vie, quantifier la contingence et les réserves de gestion de façon transparente et planifier un suivi des dépenses et un reporting sur lesquels l'organisme de subvention, l'université et l'équipe de projet peuvent tous s'appuyer.
 
-## Ce que vous devez savoir
+:::
+## Besoins de financement, réserves et références de coût
 
 ### L'analyse des besoins financiers couvre tout le cycle de vie
 
@@ -36,9 +52,7 @@ Jugez le suivi selon que le cadencement, la base de référence, la correspondan
 
 Jugez le reporting selon que chaque niveau de gouvernance reçoit un produit nommé à une date fixe réconcilié au grand livre.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du plan financier avec les réserves et la conception du suivi, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Séparer la contingence de la réserve de management
 
 Construisez le plan financier de l'extension du laboratoire : besoins, réserves, cadencement de suivi et produits de reporting.
 
@@ -50,12 +64,12 @@ Construisez le plan financier de l'extension du laboratoire : besoins, réserves
 6. Définissez trois produits de reporting pour l'équipe, le comité financier et l'organisme de subvention avec des modèles et des dates.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+plan financier (extrait)
+référence construction : 6,2 M sur 3 sources de financement; conditions cartographiées par source
+contingence : 420 k quantifiés depuis le registre des risques, inclus dans la référence, libération par le comité de projet
+réserve de management : 250 k détenus par le comité financier, hors référence de coût, libération par décision formelle
+coûts d’exploitation dès le mois 31 : exclus de la subvention, dossier budgétaire universitaire dû au mois 18
+suivi : engagements hebdomadaires, valeur acquise mensuelle, contrôles trimestriels de subvention
 ```
 
 Le plan rend la protection visible. Une contingence quantifiée depuis des risques chiffrés peut être défendue ligne par ligne, alors qu'une réserve de gestion détenue hors de l'autorité du projet arrête le pillage silencieux. La ligne des coûts d'exploitation empêche le piège classique du jour d'ouverture où un bâtiment financé manque de techniciens financés. Superposer le calendrier des dépenses sur l'expiration de la subvention convertit un calendrier financier en une contrainte de livraison que l'équipe peut gérer.
@@ -66,7 +80,7 @@ Le plan rend la protection visible. Une contingence quantifiée depuis des risqu
 | Gestion 250k | Inconnus inconnus | Comité financier |
 | Budget d'exploitation | Coûts après l'ouverture | Cycle universitaire |
 
-## Pièges fréquents
+## Pièges à éviter dans la livraison
 
 - **Financer la construction seulement.** Des coûts d'exploitation exclus deviennent une crise du jour d'ouverture.
 - **Contingence cachée.** Des allocations étalées ne peuvent être ni défendues, ni suivies, ni libérées rationnellement.
@@ -74,18 +88,31 @@ Le plan rend la protection visible. Une contingence quantifiée depuis des risqu
 - **Suivi conçu plus tard.** Des codes non réconciliés du projet et du grand livre gaspillent chaque fin de mois.
 - **Ignorer l'expiration de la subvention.** Des commandes tardives sur des tranches expirantes immobilisent l'argent pendant que les besoins demeurent.
 
-## Points clés pour l'examen
+:::predict Le chef de projet doit couvrir le coût d’une surprise réglementaire **inconnue à l’avance**, jamais inscrite au registre des risques. Quelle réserve peut la couvrir ?
+La **réserve de management**. La **réserve pour imprévus** se trouve *dans* la référence de coût et couvre les risques identifiés, parfois appelés « inconnues connues ». La réserve de management se trouve *hors* de la référence de coût, mais dans le budget total du projet; son utilisation exige l’approbation du sponsor ou de la gouvernance formelle.
+:::
 
-- Analysez les besoins du cycle de vie avec les conditions de financement et les coûts exclus énoncés.
-- Quantifiez la contingence depuis les risques et détenez la réserve de gestion séparément, avec une autorité de libération nommée.
-- Planifiez le cadencement de suivi, la base de référence et la réconciliation au grand livre avant la première dépense.
-- Anticipez l'expiration et les défis financiers futurs dans la superposition du plan de dépenses.
+:::warning Distinguez les limites de financement de la valeur acquise totale
+Même si un projet respecte son budget annuel total, dépasser un plafond de financement trimestriel peut suspendre les paiements aux fournisseurs. Rapprochez tôt le profil temporel des dépenses du calendrier de trésorerie de la finance.
+:::
 
-## Résumé
+### Examiner tôt les références de coût avec la finance
 
-- L'analyse des besoins financiers couvre tout le cycle de vie : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les réserves quantifient l'incertitude au lieu de la cacher : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le suivi des dépenses est planifié avant le mouvement de l'argent : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le reporting financier sert les décisions à chaque niveau de gouvernance : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le plan financier avec les réserves et la conception du suivi dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Validez avec la finance les traitements comptables, comme CapEx et OpEx, les hypothèses de devises, les clauses d’inflation et les calendriers de paiement des fournisseurs avant de fixer la référence de coût. Repérer tôt taxes, licences et variations de consommation cloud permet de garder les prélèvements sur réserve pour les vrais risques de livraison, pas pour des omissions budgétaires de base.
+
+### Rapprocher la subvention de 30 mois et la décision opérationnelle du mois 18
+
+Le dossier d’approbation distingue trois montants : la référence de construction et d’équipement de 6,2 millions de dollars, les 420 000 dollars de contingence inclus dans cette référence et les 250 000 dollars de réserve de management détenus séparément. La contingence n’ajoute pas 420 000 dollars d’autorité aux 6,2 millions. Son détail renvoie au registre des risques, dont les conditions du sol et le mouvement des taux de change, avec probabilité, impact, responsable de réponse et exposition restante. Si un risque survient, consignez le prélèvement réel et actualisez estimation et solde. Ne rebaptisez pas un ajout de périmètre non approuvé en contingence. La réserve de management reste sous le contrôle du comité financier et n’est libérée qu’après sa décision officielle.
+
+La carte des financements rapproche la référence des trois sources sans prétendre qu’elles suivent les mêmes règles. Pour chaque source, indiquez dépenses engagées et prévues, catégories admissibles, périodicité de rapport, date ou condition d’expiration et personne qui certifie la demande. Le suivi hebdomadaire des engagements permet à la construction de voir les bons de commande avant les factures. La valeur acquise mensuelle et le rapprochement du grand livre vérifient si l’avancement enregistré soutient la prévision de coût. Les contrôles trimestriels de subvention confirment l’admissibilité et les preuves assez tôt pour corriger codage ou documentation. Le rapport d’écart distingue une vraie modification de prévision d’un simple déplacement entre périodes de financement.
+
+La subvention expire si les fonds admissibles restent inutilisés après le mois 30, mais éviter l’expiration ne justifie pas des commandes prématurées ou inutiles. Superposez délais d’achat, livraisons, jalons d’acceptation et cycles de facture au calendrier de subvention. Une commande d’équipement livrée après la période admissible peut représenter un risque important même si le bon de commande part avant. Attribuez un responsable et une date d’action à chaque lot à risque. Si la prévision ne laisse pas assez de temps pour livraison et acceptation, escaladez le sujet. Le conseil pourra alors choisir un réordonnancement admissible ou demander une décision formelle de financement sans prendre un engagement injustifié.
+
+Le dossier des coûts d’exploitation séparés est dû au mois 18, douze mois avant la fin de la subvention. Il identifie techniciens, consommables et soutien après l’ouverture, la voie budgétaire universitaire, un responsable de budget et une date d’approbation. Ce dossier n’est pas une demande de réserve et ne doit pas être caché dans la contingence de construction. Le jalon doit laisser assez de temps au cycle universitaire pour approuver les charges récurrentes avant l’ouverture. Le rapport mensuel présente donc la prévision de construction, la contingence utilisée et restante, les demandes de réserve de management en attente, les conditions de subvention, les engagements sensibles à l’expiration et l’état du dossier du mois 18. Le comité financier peut traiter un sujet précis au lieu de découvrir à l’ouverture qu’il existe des équipements financés, mais pas de budget de fonctionnement.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Analyser les besoins sur le cycle de vie, les conditions de financement et les coûts exclus.
+- Quantifier la contingence à partir des risques et garder séparément la réserve de management avec son autorité de libération.
+- Planifier cadence, référence et rapprochement comptable avant la première dépense.
+- Anticiper expiration et difficultés financières futures dans le calendrier des dépenses.
+:::
