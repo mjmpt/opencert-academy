@@ -113,10 +113,10 @@ status: draft
       ],
       "activeEdge": "kin->s3",
       "states": {
-        "kin": "Sub-minute alerts",
+        "kin": "1 分未満でアラートを出す想定",
         "s3": "Raw lake stored"
       },
-      "badge": "Use Kinesis when data must be processed in real time as it arrives"
+      "badge": "到着したデータを即時に処理する必要がある場合は Kinesis を使う"
     },
     {
       "label": "2. schema を検出して Parquet に変換する (AWS Glue)",
@@ -127,9 +127,9 @@ status: draft
       ],
       "activeEdge": "s3->glue",
       "states": {
-        "glue": "CSV -> Partitioned Parquet"
+        "glue": "CSV を Parquet に変換してパーティション分割"
       },
-      "badge": "Parquet + partitioning dramatically cuts downstream SQL scan cost"
+      "badge": "Parquet とパーティションを使い、後続の SQL が読み取るデータ量を減らす"
     },
     {
       "label": "3. Amazon S3 に対して SQL query を実行する (Amazon Athena)",
@@ -140,9 +140,9 @@ status: draft
       ],
       "activeEdge": "glue->ath",
       "states": {
-        "ath": "Pay-per-query SQL"
+        "ath": "読み取ったデータ量に基づく SQL クエリの課金"
       },
-      "badge": "Move to Amazon Redshift when heavy concurrent BI warehousing justifies clusters"
+      "badge": "同時実行の多い BI 分析に専用のデータウェアハウスが必要なら Amazon Redshift を検討"
     },
     {
       "label": "4. browser で BI dashboard を共有する (AWS Quick Sight)",
@@ -153,9 +153,9 @@ status: draft
       ],
       "activeEdge": "ath->qs",
       "states": {
-        "qs": "Finance dashboard live"
+        "qs": "財務ダッシュボードに表示"
       },
-      "badge": "Visualize answers without moving raw data into spreadsheets"
+      "badge": "元データをスプレッドシートに移さずに結果を可視化"
     }
   ]
 }
@@ -253,7 +253,7 @@ fixture output で `SUCCEEDED` と scanned bytes を確認します。失敗 sta
 
 クローラーの実行後、Data Catalog に `claims` テーブルが作成されます。アナリストは Athena コンソールを開いて次を実行します。
 
-```text
+```sql
 SELECT region, count(*) AS claims, sum(amount) AS total_cost
 FROM claims
 WHERE year = 2026
@@ -307,4 +307,17 @@ Athena は 2026 年のパーティションだけを読み取るため、スキ�
 - raw ingest は Kinesis、catalog/ETL は Glue、S3 の ad-hoc SQL は Athena、warehouse BI は Redshift の役割を見ます。
 - Athena execution status は `get-query-execution` で読み取り、query を実行することとは区別します。
 - Quick Sight は BI visualization service です。
+:::
+
+:::predict 実行済み Athena クエリのスキャン量を確認する
+実行済みのクエリの状態と読み取ったデータ量を、SQL を再実行せずに確認するコマンドは何ですか。
+`aws athena get-query-execution` で実行 ID を指定し、状態と `DataScannedInBytes` を確認します。データを実際にスキャンするのはクエリを実行したときです。
+:::
+
+:::warning クエリの履歴と現在の動作を区別する
+`SUCCEEDED` は対象の実行が成功したことを示します。テーブルの定義やパーティションが変わった後の性能を確認するには、承認済みの検証を別途実行します。
+:::
+
+:::exam-lens clf-3.7 の分析サービス
+S3 上のデータに対する随時の SQL には Athena を選びます。同時実行の多いデータウェアハウスでは Redshift を検討し、ダッシュボードで結果を共有する場合は Amazon Quick を使います。
 :::

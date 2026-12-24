@@ -24,6 +24,10 @@ sources:
     title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
     checked: 2026-12-24
     expect: ["capacity reservations", "pricing models"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "EC2 Spot Instance interruption notices (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["two-minute warning", "hibernation"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -70,6 +74,8 @@ A low-risk pilot measures completed segments, retry count, and time to resume ov
 The database vendor licenses the software per physical socket. Dedicated Hosts expose host-level placement and socket or core information that can support eligible server-bound licenses. The licensing team must confirm contract terms and AWS License Manager configuration before the purchase. Dedicated Instances provide single-tenant hardware, but do not give the same physical host and socket control required by this case. Selecting the wrong model can make an apparent compute saving irrelevant because the license is still charged or noncompliant.
 
 At the annual demo, the release coordinator needs twenty matching instances in `eu-west-1a` for two days. The coordinator uses an On-Demand Capacity Reservation only for the required shape and interval, verifies the reservation state and matching attributes before the event, and removes the reservation after the event. The reservation does not ensure the application is healthy or that quota is available. The acceptance record includes the AZ, instance type, target date, launch test, and cleanup confirmation. Capacity reservation charges can remain even when capacity is unused, so an open reservation is not a free standby pool.
+
+Spot interruption notices are best-effort. Stop and terminate notices normally give two minutes, while hibernation starts immediately when its notice is issued. Checkpoint work throughout the job so it can resume even if the notification arrives too late to finish a file.
 
 :::predict A finance lead proposes a 40% discount for a twenty-instance On-Demand Capacity Reservation and asks whether Dedicated Instances meet a per-socket database license. What should the platform lead correct?
 An On-Demand Capacity Reservation reserves matching capacity in a specific AZ at On-Demand rates; it is not itself a discount. A Savings Plan may reduce eligible compute charges separately. Dedicated Hosts are the option to evaluate for per-socket or per-core server-bound licensing because they provide physical host visibility. Dedicated Instances provide single-tenant hardware without the same host-level control.

@@ -36,6 +36,10 @@ sources:
     title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
     checked: 2026-12-24
     expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -74,6 +78,15 @@ AWS Prescriptive Guidance provides migration, modernization, and operational pat
 For outside assistance, the AWS Partner Network includes consulting or managed-service partners and software vendors. A Systems Integrator can help with discovery, migration, or managed operations; an Independent Software Vendor supplies a product that may run on or integrate with AWS. AWS Marketplace is a catalog where customers can discover, buy, and deploy third-party software, data, and services. A marketplace product can appear on the AWS bill, but the vendor’s own support terms can still apply. AWS Professional Services are AWS’s own specialist consulting engagements, not a third-party marketplace listing.
 
 Report suspected abuse originating from AWS resources to the AWS Trust and Safety team using its abuse reporting channel. Examples include unsolicited email, port scanning, malicious content, or denial-of-service activity. A billing question or ordinary service outage belongs in a different channel. Preserve the observed source address, time range, destination, and relevant logs when reporting abuse, and avoid interacting with the suspected actor. A normal support case should not be used as a substitute for a Trust and Safety report.
+
+For a CLI-based escalation process, retrieve the current service and category codes first. The following read requires a Support API entitlement. Verify the affected service and select applicable category and severity codes before filing a case.
+
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
+```
 
 ## Apply the escalation path to the checkout case
 

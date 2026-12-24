@@ -133,9 +133,9 @@ EC サイト team は checkout 処理を分離し、order event を複数 consum
       ],
       "activeEdge": "ord->sqs",
       "states": {
-        "sqs": "Orders buffered safely"
+        "sqs": "注文はキューで処理待ち"
       },
-      "badge": "If the warehouse stalls, orders wait safely in SQS instead of crashing checkout"
+      "badge": "倉庫側の処理が止まっても、注文は SQS に残り、決済処理を継続できる"
     },
     {
       "label": "2. 無理のない速度で取り出して処理する (warehouse worker)",
@@ -146,9 +146,9 @@ EC サイト team は checkout 処理を分離し、order event を複数 consum
       ],
       "activeEdge": "sqs->wh",
       "states": {
-        "wh": "Polls & deletes msg"
+        "wh": "メッセージを取得し処理後に削除"
       },
-      "badge": "SQS = pull-based queue; SNS = push-based pub/sub"
+      "badge": "SQS は受信側が取り出すキュー、SNS は購読先に配信するサービス"
     },
     {
       "label": "3. 出荷 event を複数 consumer に配信する (Amazon SNS)",
@@ -160,9 +160,9 @@ EC サイト team は checkout 処理を分離し、order event を複数 consum
       ],
       "activeEdge": "sns->sub",
       "states": {
-        "sns": "1 publish -> N targets"
+        "sns": "1 回の発行で複数の購読先に配信"
       },
-      "badge": "Use Amazon EventBridge when routing structured events by rules across AWS & SaaS"
+      "badge": "AWS や SaaS の構造化イベントをルールで振り分ける場合は Amazon EventBridge を使う"
     }
   ]
 }
@@ -318,4 +318,17 @@ aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/11112222
 - SQS の asynchronous queue、SNS fan-out、EventBridge event routing を communication pattern で選びます。
 - queue depth は read-only `get-queue-attributes` で調べ、message receive/delete は行いません。
 - AWS service family と目的を結び付け、X-Ray を distributed trace、Step Functions を workflow orchestration として識別します。
+:::
+
+:::predict 注文処理に合うサービスを選ぶ
+倉庫担当のワーカーが停止中も注文を待機させ、注文完了を独立した 3 つの購読先に通知し、AWS のサービスイベントを条件別に振り分けるには何を使いますか。
+ワーカーの処理待ちは Amazon SQS、複数の購読先への通知は Amazon SNS、イベントパターンに基づく振り分けは Amazon EventBridge です。
+:::
+
+:::warning キュー属性は概数
+SQS の件数は傾向の把握に使います。注文の完了数は注文システムの記録で確認し、調査のために本番メッセージを取得したり削除したりしないでください。
+:::
+
+:::exam-lens clf-3.8 のサービス分類
+SQS は処理待ちのメッセージを保持し、SNS は購読先に配信し、EventBridge は条件に沿ってイベントをルーティングします。Amazon Connect はコンタクトセンター、SES はメール、X-Ray はアプリケーションのリクエスト追跡に使います。
 :::

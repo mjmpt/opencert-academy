@@ -44,6 +44,10 @@ sources:
     title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
     checked: 2026-12-24
     expect: ["billing", "budget", "cost management"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/budgets/describe-budget.html
+    title: "AWS CLI reference: describe-budget"
+    checked: 2026-12-24
+    expect: ["--account-id", "--budget-name"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -124,6 +128,26 @@ The training walkthrough highlights one control at a time. First inspect the sim
 For an approved research grant, finance might review an actual cost alert at 70% of the monthly target and a forecast alert at 90%. The thresholds are policy choices, not universal AWS defaults. A forecast needs enough historical usage data and can change as new usage arrives. Budget data is not instantaneous, so spend can continue to accrue before or after a threshold notice. A project may choose to configure an action, but an action requires a role, a specific target and an explicit policy decision. Some actions can apply a restrictive IAM policy or target selected EC2 or RDS resources; they should not be added casually to a training example.
 
 Before approval, verify the payer or account scope, grant filter, email subscription, and the threshold type. A positive acceptance check is that the saved budget’s scope and recipient match the signed change ticket and the console shows the expected cost type and period. A negative check is to search for the same grant in Cost Explorer and confirm that an unactivated tag is not mistakenly treated as a valid cost allocation dimension. If the recipient is wrong or the budget includes every account instead of one grant, stop and correct the design before any save action.
+
+## Read back the saved budget
+
+In an authorized training account, the following read checks the named budget and reports its configured period and amount. The account ID and response are fixtures. The limit in this example is a configured threshold. Verify filters and notifications separately, then record the budget name and review date in the grant ticket.
+
+```bash
+aws budgets describe-budget \
+  --account-id 111122223333 \
+  --budget-name research-training-monthly \
+  --query 'Budget.{Name:BudgetName,Limit:BudgetLimit,Period:TimeUnit}' \
+  --output json
+```
+
+```json
+{
+  "Name": "research-training-monthly",
+  "Limit": {"Amount": "2000", "Unit": "USD"},
+  "Period": "MONTHLY"
+}
+```
 
 ## Analyze spend and allocate it across accounts
 

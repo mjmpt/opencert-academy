@@ -87,20 +87,19 @@ When evaluating failover, distinguish single-AZ EBS from [EBS Multi-AZ volumes](
 
 ## Automating contract aging with S3 Lifecycle rules
 
-**S3 Lifecycle** rules execute **transition actions** (move to cheaper storage classes) and **expiration actions** (delete after legal retention ends) automatically by prefix or object tag:
+**S3 Lifecycle** rules change storage classes or make objects eligible for expiration based on the configured filter and object age. This training example sets transition timing for the `scans/` prefix. Agree the retention start event and release requirements with the records owner before adding expiration. For required deletion protection, evaluate version-level retention or a legal hold with [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html).
 
 ```json
 {
   "Rules": [
     {
-      "ID": "contracts-10-years",
+      "ID": "contracts-storage-tiers",
       "Filter": { "Prefix": "scans/" },
       "Status": "Enabled",
       "Transitions": [
         { "Days": 30,  "StorageClass": "STANDARD_IA" },
         { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
-      ],
-      "Expiration": { "Days": 3650 }
+      ]
     }
   ]
 }

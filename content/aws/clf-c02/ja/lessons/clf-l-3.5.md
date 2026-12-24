@@ -23,7 +23,7 @@ sources:
   - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
     title: "What is Amazon Route 53? (AWS documentation)"
     checked: 2026-11-24
-    expect: ["DNS", "正常性確認ing"]
+    expect: ["DNS", "health checking"]
   - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
     title: "What is AWS Global Accelerator? (AWS documentation)"
     checked: 2026-11-24
