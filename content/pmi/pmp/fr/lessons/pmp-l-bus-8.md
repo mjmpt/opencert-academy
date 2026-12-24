@@ -1,16 +1,32 @@
 ---
 id: pmp-l-bus-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
 lang: fr
-title: "Évaluer les changements de l'environnement d'affaires externe"
-summary: "Surveiller les changements externes, évaluer et prioriser leur impact sur le périmètre et le backlog, et revoir en continu."
+title: "Évaluer les changements de l’environnement d’affaires externe"
+summary: "Surveiller les évolutions externes, évaluer leur impact sur le périmètre et le backlog, puis réexaminer les priorités en continu."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un opérateur régional de traversiers planifie des conversions de navires électriques sur six routes. Les prix du diesel chutent, une nouvelle règle d'émissions pour les zones portuaires est annoncée avec un délai de dix-huit mois, les fournisseurs de batteries signalent des pénuries de cellules et un opérateur concurrent reçoit une subvention pour des navires hybrides. Le backlog de conversions a été priorisé pour le confort des passagers il y a trois ans. Le responsable de projet doit surveiller l'environnement externe systématiquement, évaluer l'impact de chaque changement sur le périmètre et le backlog, reprioriser avec des preuves et garder la surveillance vivante comme un cycle de gouvernance récurrent plutôt qu'un atelier stratégique unique.
+:::
 
-## Ce que vous devez savoir
+## Évaluer les évolutions de l’environnement externe
 
 ### La surveillance couvre la réglementation, la technologie, les marchés et la géopolitique
 
@@ -36,9 +52,7 @@ Jugez la priorisation selon que les remaniements portent des preuves, des consé
 
 Jugez les habitudes de revue selon que les balayages reviennent selon le rythme et que les deltas entrent dans les décisions de backlog sur preuves.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la surveillance environnementale et de la repriorisation du backlog, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Adapter les plans aux marchés, à la réglementation et aux nouvelles technologies
 
 Surveillez l'environnement de l'opérateur de traversiers et repriorisez le backlog de conversions électriques sur preuves.
 
@@ -50,12 +64,12 @@ Surveillez l'environnement de l'opérateur de traversiers et repriorisez le back
 6. Faites passer les changements de backlog approuvés par le contrôle des changements et mettez à jour les prévisions de bénéfices.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+surveillance de l’environnement et repriorisation (extrait)
+réglementation : règle d’émissions portuaires, délai de 18 mois, routes portuaires accélérées
+approvisionnement : pénurie de cellules, conversions par étapes sur les routes les plus courtes, batteries plus petites
+marché : baisse du diesel, justification d’économies affaiblie sur les routes lointaines
+concurrence : subvention hybride du concurrent, solution hybride intérimaire maintenue pour la route 5
+backlog v9 : routes portuaires 1 à 3 en premier, confort en phase 2, conversion de la route 6 annulée
 ```
 
 Le remaniement montre les preuves environnementales gouvernant l'ordre du backlog plutôt que les préférences initiales de confort. La réglementation gagne la priorité, car les dates de conformité priment sur les commodités, pendant que la rareté des batteries façonne le phasage selon la longueur des routes. La conversion annulée est consignée comme une décision environnementale assortie de preuves de subvention, ce qui protège l'équipe des accusations de dérive. Des conséquences retracées à travers le contrôle des changements transforment la surveillance en une séquence financée plutôt qu'en un commentaire stratégique.
@@ -66,7 +80,7 @@ Le remaniement montre les preuves environnementales gouvernant l'ordre du backlo
 | Pénurie de batteries | Routes les plus courtes phasées | Renseignement fournisseurs |
 | Chute du diesel | Cas d'économies lointaines affaibli | Série de prix de marché |
 
-## Pièges fréquents
+## Pièges à éviter dans la livraison
 
 - **Ateliers de stratégie uniques.** Des revues environnementales fraîches classées pendant que les marchés bougent chaque trimestre.
 - **Balayage des catégories favorites.** Une surveillance des prix qui manque la réglementation réécrit la stratégie par surprise.
@@ -74,18 +88,21 @@ Le remaniement montre les preuves environnementales gouvernant l'ordre du backlo
 - **Backlogs gelés.** Les priorités d'hier livrées ponctuellement dans un monde changé.
 - **Remaniements silencieux.** Une repriorisation non documentée se lit comme une dérive et détruit la confiance dans la planification.
 
-## Points clés pour l'examen
+:::predict À mi-parcours d’un produit prévu sur douze mois, une nouvelle règle régionale sur la transparence de l’IA entre en vigueur et un concurrent lance une offre moins chère. Que doit faire d’abord le chef de projet ?
+Réévaluer immédiatement avec le sponsor et le responsable produit le dossier d’affaires, les obligations de conformité, les risques et les hypothèses de valeur. Recommander ensuite une adaptation étayée : reprioriser des fonctionnalités, ajouter des contrôles, modifier le périmètre ou arrêter proprement si les bénéfices ne justifient plus l’investissement.
+:::
 
-- Surveillez des catégories définies avec des sources nommées, des propriétaires et des dates.
-- Évaluez chaque changement par rapport au backlog, aux coûts, aux délais et aux bénéfices.
-- Repriorisez ouvertement avec des preuves et des conséquences retracées à travers le contrôle des changements.
-- Revoyez en continu selon le rythme et selon les événements, en alimentant les deltas dans la gouvernance.
+:::warning Suivez les signaux externes pendant toute l’exécution
+Un projet n’évolue pas en vase clos. Suivez les changements réglementaires, les prix du marché, les ruptures d’approvisionnement, les exigences de durabilité et les capacités émergentes de l’IA à chaque jalon de phase. Les plans doivent refléter les conditions actuelles, pas les hypothèses de l’année précédente.
+:::
 
-## Résumé
+### Relier les analyses externes à la valeur d’affaires
 
-- La surveillance couvre la réglementation, la technologie, les marchés et la géopolitique : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'évaluation d'impact traduit le changement en termes de périmètre et de backlog : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La priorisation révise le backlog ouvertement et retrace les conséquences : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Une revue continue fait de la surveillance environnementale une habitude de gouvernance : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la surveillance environnementale et la repriorisation du backlog dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Planifiez de légères analyses avant les principaux jalons et les revues trimestrielles. Examinez l’offre concurrente, la disponibilité des fournisseurs, les règles de déclaration énergétique et carbone, les attentes des clients et les capacités émergentes de l’IA. Traduisez toute évolution importante en modification concrète du backlog, en entrée de risque ou en demande formelle de changement. Au prochain examen trimestriel, classez les évolutions selon l’obligation, le bénéfice et la contrainte de livraison, et non selon leur visibilité. La règle portuaire arrive dans dix-huit mois et modifie l’obligation de conformité : les routes portuaires précèdent donc les éléments de confort. La pénurie de cellules justifie de phaser d’abord les routes courtes où de plus petites batteries conviennent; confirmez cette hypothèse avec les données d’ingénierie et du fournisseur avant toute commande. La baisse du diesel réduit les économies attendues sur les routes lointaines : ne gardez ces travaux que si les bénéfices actualisés justifient encore le capital et le calendrier. Consignez la subvention hybride du concurrent comme justification de l’option intérimaire pour la route 5. Dans la version 9 du backlog, rendez explicite l’annulation de la conversion de la route 6, le travail déplacé et la conséquence financière. Désignez un responsable de veille par catégorie et rouvrez la décision si la date réglementaire, l’allocation de cellules ou l’hypothèse de prix change. La révision devient alors vérifiable et réversible, plutôt qu’une réaction non documentée à un titre de presse.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Surveiller des catégories définies avec des sources, responsables et dates nommés.
+- Évaluer chaque évolution par rapport au backlog, aux coûts, au calendrier et aux bénéfices.
+- Reprioriser ouvertement sur preuves et tracer les conséquences par le contrôle des changements.
+- Revoir selon une cadence et lors d’événements, puis intégrer les écarts à la gouvernance.
+:::
