@@ -54,6 +54,16 @@ These four cloud benefits sound close in prose yet answer completely different a
 
 Every elastic system is scalable, but a system resized by hand once a year is scalable without being elastic. Likewise, running a single EC2 instance in one Availability Zone is **not** highly available just because it runs in AWS.
 
+## Proving elasticity without confusing it with global reach
+
+The retailer can make the November claim testable. Suppose a normal weekday serves 1,200 checkout requests per minute and two web instances keep the 95th-percentile response time below 450 milliseconds. A holiday campaign forecast raises demand to 4,800 requests per minute for a three-hour window. The engineering team can use a load test and a controlled scale-out exercise to check whether the service adds capacity before the response-time objective is missed, then removes it after traffic falls. The fourfold request increase is a scenario input, not a promise that four times as many instances will always be enough. CPU, memory, database connections, and cache hit rate can become bottlenecks before the web tier does.
+
+Record the initial and final instance count, the time from the demand signal to healthy capacity, the number of failed checkout attempts, and the 95th-percentile latency. For example, a test may accept a scale-out from two to six healthy instances within eight minutes while keeping failed checkouts below 0.2%. Those are retailer-defined service objectives, not AWS defaults. If CPU rises but the database connection pool is already saturated, adding web instances can worsen the incident. The team should verify each tier and use a rollback trigger, such as pausing the load test if payment errors cross the agreed limit.
+
+The same evidence keeps the six advantages distinct. Variable expense means the bill follows the resources actually provisioned, while economies of scale describes AWS's provider-level purchasing and operating scale. Stopping capacity guesses means the team can provision measured capacity in response to evidence. Speed and agility is visible when a developer can create a disposable test stack and remove it after the experiment. No datacenter upkeep moves hardware maintenance work away from the retailer, but it does not remove responsibility for application operations. Global reach means the team can choose another Region for a business requirement; it does not mean the service or its data automatically appears there.
+
+Portability also needs a business-specific test. The retailer should inventory dependencies before treating a move as reversible: database extensions, operating-system packages, payment-provider allowlists, DNS TTLs, and backups can all affect a return plan. A container image or Infrastructure as Code can make deployment more repeatable, but it does not guarantee that data formats or managed-service features work unchanged elsewhere. A small nonproduction workload is a better portability trial than a checkout cutover. Compare the deployment steps, recovery time, and data-export result with the current runbook, then record which dependencies prevent a quick move.
+
 ## Turning advantages into measurable first-year metrics
 
 ```text

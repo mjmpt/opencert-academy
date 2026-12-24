@@ -18,8 +18,12 @@ sources:
     expect: ["Rehost", "Replatform", "Refactor", "Retire", "Retain", "Relocate", "Repurchase"]
   - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
     title: "What is AWS Transform MGN? (AWS documentation)"
-    checked: 2026-11-24
+    checked: 2026-12-24
     expect: ["continuous block-level replication"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-from-vmware-to-the-aws-cloud/introduction.html
+    title: "Transitioning from VMware to the AWS Cloud (AWS Prescriptive Guidance)"
+    checked: 2026-12-24
+    expect: ["no longer resold by AWS", "available through Broadcom"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -66,10 +70,24 @@ After discovering the portfolio, classify every application into one of seven st
 ```text
 Hospital 4-wave migration sequence:
 - Wave 1 (Retire):                Shut down 18 unused servers immediately -> frees licenses
-- Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers + VMware Cloud on AWS for 60 VMs
+- Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers; 60 VMware VMs only if a supported relocation destination is confirmed
 - Wave 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS for 24 PostgreSQL DBs + SaaS email/HR
 - Wave 4 (Refactor + Retain):     Modernize booking API post-exit; retain 6 hardware-bound lab systems
 ```
+
+## Setting a reversible first-wave cutover with measurable evidence
+
+The estate's VMware count identifies a relocation candidate, and the migration team must confirm the destination before it enters the approved schedule. AWS stopped selling new VMware Cloud on AWS subscriptions and renewals through AWS. For an existing supported arrangement, check vendor terms, destination capacity and connectivity. If the relocation path is unavailable, assess the VMs for individual rehosting or another suitable strategy.
+
+The first application should be small enough to learn from and important enough to test the migration process. In this portfolio, the team can choose a low-risk internal reporting service from the 92 Linux Java servers, after confirming that the service owner agrees it is not one of the forgotten systems marked for retirement. AWS Transform MGN can continuously replicate supported source servers for a rehost path. The team still needs to assess networking, security groups, identity, licensing, DNS, and application dependencies before declaring the target ready.
+
+Before a change window, record a baseline: normal request volume, error rate, response time, database lag if used, and the last known successful backup. Define a short validation script or checklist that checks service health, a representative read, an authorized write to a test record, and the expected downstream integration. Keep the source workload available during the first validation period if the application design and change plan permit it. The cutover is accepted only when the target passes the same checks and the service owner confirms the business workflow, not merely when the virtual machine boots.
+
+For example, the change board might require 30 minutes of stable target health, a 95th-percentile response time under 500 milliseconds, no increase above 0.5 percentage points in application errors, and a successful test transaction. These are scenario-specific acceptance thresholds, not AWS service guarantees. If the threshold fails, stop adding production traffic, capture logs and replication status, and return DNS or routing to the source according to the approved plan. The exact rollback method depends on the application and on whether writes have begun on the target. Once two systems accept writes, a simple DNS reversal can create divergent data. A migration plan must state how to pause writes, reconcile or discard test data, and identify the authoritative copy.
+
+After the window, compare source and target metrics and retain the evidence with the migration record. Confirm that the target backup completed, monitoring alerts route to the operations owner, and access follows the intended least-privilege design. Do not retire the source immediately just because the new instance is healthy. A defined observation period and a successful restore or recovery exercise give the team a safer point to remove old capacity. This is how the first rehost produces learning for later waves while keeping the exit deadline visible.
+
+CAF perspectives make the cutover a coordinated change rather than a server-copy task. Platform owners prove that the landing zone, network routes, and account controls are ready. Security owners validate identity, logs, encryption, and incident response. Operations staff update alerts and runbooks. Business and Governance owners confirm the service objective, budget, risk decision, and benefit measure. People leaders make sure the team that will operate the target has practiced the new workflow. A migration can technically succeed while the organization is not ready to support it, so each perspective contributes evidence before the wave is called complete.
 
 :::predict Predict before checking: a migration lead plans to move a 60-VM VMware cluster directly to **VMware Cloud on AWS** without altering guest operating systems or applications, and also plans to move a self-managed MySQL server onto **Amazon RDS** without changing application code. Name both 7 R strategies accurately.
 **1. Relocate** (moving an entire VMware cluster at the hypervisor level to VMware Cloud on AWS). **2. Replatform** (making targeted cloud optimizations like moving a self-managed database to Amazon RDS without rewriting the core application).
