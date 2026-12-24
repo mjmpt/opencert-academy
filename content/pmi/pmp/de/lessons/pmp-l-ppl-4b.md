@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: de
-title: "Stakeholder einbinden: Vertrauen, Einfluss und Angleichung"
-summary: "Führen Sie den Einbindungsplan aus, bauen Sie Vertrauen auf und richten Sie die Bedürfnisse der Stakeholder an den Projektzielen aus."
+title: "Stakeholder einbinden: Vertrauen, Einfluss und Ausrichtung"
+summary: "Setzen Sie den Einbindungsplan um, bauen Sie Vertrauen auf und richten Sie Stakeholder-Bedürfnisse an den Projektzielen aus."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Das Hochwasserschutzprogramm geht in die Detailplanung. Die Anlagenleitung des Wasserversorgers nimmt nun an Workshops teil, Landwirte begrüßen die Abendtermine, und die Aufsichtsbehörde akzeptiert Nachweispakete fristgerecht. Doch die Förderstelle signalisiert, dass die bevorzugte Dammtrasse einen geschützten Lebensraum gefährdet, und zwei Gemeindespitzen werben für eine günstigere Trasse, die die Landwirte ablehnen. Die Programmleitung muss das Vertrauen aller Gruppen bewahren, sie über glaubwürdige Einflussnahme auf einen abgestimmten Entwurf bewegen und der Förderstelle eine überarbeitete Trasse zeigen, die das Hochwasserziel weiterhin erfüllt.
+:::
 
-Das Programm zur Hochwasserresilienz tritt in die Detailgestaltung ein. Der Anlagenmanager des Wasserwerks nimmt nun an Workshops teil, Landwirtinnen und Landwirte begrüßen die Abendsitzungen, und die Aufsicht akzeptiert Belegpakete pünktlich. Dennoch signalisiert die Förderstelle, dass die bevorzugte Deichlinie ein geschütztes Habitat bedroht, und zwei Gemeindeführungen beginnen, für eine billigere Linie zu werben, der Landwirtinnen und Landwirte widersprechen. Die Programmleitung muss das Vertrauen zu jeder Gruppe halten, während sie sie auf einen gemeinsamen angeglichenen Entwurf hin bewegt. Sie nutzt durch eingehaltene Versprechen verdienten Einfluss statt Druck und muss der Förderstelle eine überarbeitete Linienführungsgeschichte zeigen, die die Hochwasserziele weiterhin erfüllt.
+## Vertrauen, Einfluss und Ausrichtung aufbauen
 
-## Was Sie wissen müssen
+### Vertrauen entsteht durch eingehaltene kleine Zusagen
 
-### Vertrauen wird durch eingehaltene kleine Versprechen aufgebaut
+**Vertrauen entsteht durch eingehaltene kleine Zusagen**: Vertrauen von Stakeholdern ist keine Kommunikationskampagne. Es wächst, wenn das Projekt hält, was es zugesagt hat, zu dem Datum, das es genannt hat, besonders bei Punkten, die Stakeholdern am wichtigsten sind. Das Hochwasserprogramm versprach Antworten zur Entschädigung vor den Modellierungssitzungen und lieferte sie zweimal pünktlich. Deshalb sprechen Landwirte Bedenken heute im Workshop an statt über die Lokalpresse. Vertrauen übersteht auch Meinungsverschiedenheiten, wenn das Verfahren berechenbar bleibt: Wer schlechte Nachrichten früh mit Belegen erhält, bleibt im Gespräch. Eine einzige gebrochene Zusage bei einem sichtbaren Thema kann Monate sorgfältiger Arbeit auslöschen.
 
-**Vertrauen wird durch eingehaltene kleine Versprechen aufgebaut**: Das Vertrauen der Stakeholder ist keine Kommunikationskampagne. Es sammelt sich, wenn das Projekt tut, was es zu tun sagte, zu den versprochenen Terminen, besonders bei Dingen, die den Stakeholdern am wichtigsten sind. Das Hochwasserprogramm versprach Entschädigungsantworten vor den Modellierungssitzungen und lieferte sie zweimal pünktlich. Dieser Rekord ist der Grund, warum Landwirtinnen und Landwirte Bedenken nun in Workshops vorbringen statt über die Lokalpresse. Vertrauen überlebt auch Uneinigkeit, wenn das Verfahren vorhersehbar ist: Stakeholder, die schlechte Nachrichten früh mit Belegen erhalten, bleiben eingebunden. Ein einziges gebrochenes Versprechen bei einem sichtbaren Punkt kann monatelange sorgfältige Arbeit auslöschen, weil Stakeholder ihre Erwartungen an jedes künftige Versprechen des Projekts vernünftigerweise aktualisieren.
+Beurteilen Sie Vertrauen danach, ob Stakeholder Probleme früh und direkt bei Ihnen statt über Dritte ansprechen.
 
-Beurteilen Sie Vertrauen danach, ob Stakeholder Probleme früh und direkt bei Ihnen vorbringen statt über Dritte.
+### Einfluss wirkt über Legitimität, nicht über Lautstärke
 
-### Einfluss wirkt durch Legitimität, nicht durch Lautstärke
+**Einfluss wirkt über Legitimität, nicht über Lautstärke**: Stakeholder zu beeinflussen bedeutet, jeder Gruppe Gründe zu geben, die an ihren eigenen berechtigten Anliegen ansetzen und mit Belegen gestützt sind. Die Förderstelle achtet auf Lebensraumschutz und Wirtschaftlichkeit. Landwirte achten auf Flächenverlust und Entschädigungssicherheit. Gemeinden achten auf Gesamtkosten und politisches Risiko. Die Leitung erstellt daher drei abgestimmte Fassungen der überarbeiteten Trasse, jede ehrlich, jede mit dem Anliegen beginnend, das die jeweilige Gruppe verantwortet. Dieselbe technische Präsentation lauter zu wiederholen behandelt Stakeholder wie Hindernisse.
 
-**Einfluss wirkt durch Legitimität, nicht durch Lautstärke**: Stakeholder zu beeinflussen bedeutet, jeder Gruppe Gründe zu geben, die in ihren eigenen berechtigten Anliegen gerahmt und durch Belege gestützt sind. Der Förderstelle geht es um Habitat Compliance und Wirtschaftlichkeit. Landwirtinnen und Landwirte geht es um Landverlust und Entschädigungssicherheit. Kommunen geht es um Gesamtkosten und Wahlrisiko. Die Projektleitung bereitet daher drei angeglichene Versionen des Falls zur überarbeiteten Linie vor, jede ehrlich, jede mit dem Anliegen voran, das diese Gruppe verantwortet. Dieselbe technische Präsentation lauter zu wiederholen behandelt Stakeholder als Hindernisse. Maßgeschneiderter Einfluss respektiert ihre Entscheidungsrechte und macht Zustimmung zur vernünftigen Wahl für jede Gruppe nach ihren eigenen Kriterien. So werden umstrittene Entwürfe tatsächlich genehmigt.
+Beurteilen Sie Einfluss danach, ob jede Gruppe erklären kann, warum der Vorschlag ihrem eigenen berechtigten Anliegen dient.
 
-Beurteilen Sie Einfluss danach, ob jede Gruppe sagen kann, warum der Vorschlag ihrem eigenen berechtigten Anliegen dient.
+### Ausrichtung wird an Zielen verhandelt, nicht nach Lautstärke
 
-### Angleichung wird gegen Ziele verhandelt, nicht gegen Lautstärke
+**Ausrichtung wird an Zielen verhandelt, nicht nach Lautstärke**: Optimale Ausrichtung prüft Stakeholder-Bedürfnisse, Erwartungen und Projektziele gemeinsam und verhandelt Zielkonflikte offen. Die günstigere Gemeindetrasse spart Geld, verfehlt aber das Hochwasserziel für zwei Hofgruppen. Der ursprüngliche Damm erreicht das Ziel, verletzt aber Artenschutzvorgaben. Die Leitung trägt jede Option gegen alle drei Kriteriensätze in einer gemeinsamen Tabelle ab, damit niemand aus einer privaten Tabelle argumentiert. Wo Ziele unvereinbar aufeinanderprallen, eskaliert sie den dokumentierten Zielkonflikt statt einen Scheinkonsens zu erzwingen.
 
-**Angleichung wird gegen Ziele verhandelt, nicht gegen Lautstärke**: Die Angleichung zu optimieren bedeutet, Bedürfnisse der Stakeholder, Erwartungen und Projektziele zusammen zu prüfen und Abwägungen explizit zu verhandeln. Die billigere Gemeindelinie spart Geld, verfehlt aber das Hochwasserziel für zwei Bauernhof Cluster. Der ursprüngliche Deich erfüllt das Ziel, verfehlt aber die Habitatregeln. Die Projektleitung kartiert jede Option gegen die drei Kriterienbündel in einer gemeinsamen Tabelle, sodass keine Gruppe aus einer privaten Tabellenkalkulation argumentiert. Wo Ziele unversöhnlich widerstreiten, eskaliert die Projektleitung mit der kartierten Abwägung, statt einen falschen Konsens zu erzwingen. Sichtbare Abwägungen schützen das Programm auch später: Steigen die Kosten, zeigt der Datensatz, welches Kriterium bewusst und von wem priorisiert wurde.
+Beurteilen Sie Ausrichtung danach, ob eine gemeinsame Abwägungstabelle alle Gruppenkriterien und das Hochwasserziel abbildet.
 
-Beurteilen Sie die Angleichung danach, ob eine gemeinsame Abwägungstabelle die Kriterien jeder Gruppe und das Hochwasserziel trägt.
+### Einbindung passt sich über die Gates hinweg an
 
-### Einbindung passt sich an, wenn das Projekt durch Tore geht
+**Einbindung passt sich über die Gates hinweg an**: Bedürfnisse von Stakeholdern verschieben sich zwischen Phasen-Gates. In der Konzeptphase wollten Landwirte gehört werden. In der Detailplanung brauchen sie Sicherheit beim Flächenverbrauch. Die Förderstelle wechselt kurz vor der Genehmigung von der Beobachtung in die Gatekeeper-Rolle. Die Leitung analysiert Stakeholder an jedem Gate neu, stellt unpassende Kanäle ein und nimmt neue Entscheidende auf, sobald deren Befugnis greift.
 
-**Einbindung passt sich an, wenn das Projekt durch Tore geht**: Bedürfnisse der Stakeholder verschieben sich zwischen Toren. In der Konzeptphase mussten Landwirtinnen und Landwirte gehört werden. In der Detailgestaltung brauchen sie Sicherheit zum Landverlust. Die Förderstelle bewegt sich vom Beobachter zur Torhüterin, wenn die Genehmigung näher rückt. Die Projektleitung analysiert Stakeholder an jedem Tor neu, beendet Kanäle, die nicht mehr passen, und fügt neue Entscheidungsträger hinzu, wenn ihre Zuständigkeit aktiviert wird. Gemeindeführungen, die spät werben, sind nicht allein ein Kommunikationsversagen; sie sind ein Stakeholder, dessen Macht wuchs, als die Wahl näher rückte, und der Einbindungsplan muss mit dieser Tatsache wachsen. Anpassungsfähigkeit hält den Aufwand dort konzentriert, wo Entscheidungen tatsächlich getroffen werden, statt bei Beziehungen, die vor sechs Monaten zählten.
+Beurteilen Sie Anpassungsfähigkeit danach, ob sich der Einbindungsplan an Gates entsprechend veränderter Macht und Bedürfnisse ändert.
 
-Beurteilen Sie die Anpassungsfähigkeit danach, ob der Einbindungsplan sich an Toren als Reaktion auf verschobene Macht und verschobenen Bedarf ändert.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Angleichungstabelle und den Datensatz zur Torentscheidung erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Stakeholder-Einbindung über Phasen hinweg sichern
 
-## So funktioniert es in der Praxis
+Führen Sie das Hochwasserprogramm vor dem Förder-Gate von umstrittenen Optionen zu einer abgestimmten Entwurfsentscheidung.
 
-Bewegen Sie das Hochwasserprogramm von umstrittenen Optionen zu einer gemeinsamen angeglichenen Entwurfsentscheidung vor dem Förderungstor.
-
-1. Listen Sie die kleinen Versprechen an jede Gruppe auf und markieren Sie, welche am versprochenen Datum gehalten wurden.
-2. Bereiten Sie den Fall zur überarbeiteten Linie in drei ehrlichen Versionen vor, jede mit dem berechtigten Anliegen dieser Gruppe voran.
-3. Bauen Sie eine gemeinsame Abwägungstabelle, die jede Option gegen Hochwasserziele, Habitatregeln, Kosten und Entschädigungssicherheit bewertet.
-4. Halten Sie getrennte Arbeitssitzungen mit Förderstelle, Kommunen und Landwirtegewerkschaft ab und nutzen Sie in jedem Raum dieselbe Tabelle.
-5. Eskalieren Sie jeden unversöhnlichen Konflikt an den Sponsor mit der kartierten Abwägung, und nicht mit einer als Konsens verkleideten bevorzugten Antwort.
-6. Analysieren Sie Macht und Bedarf der Stakeholder am Tor neu und halten Sie Planänderungen mit verantwortlichen Personen und Daten fest.
+1. Listen Sie die kleinen Zusagen je Gruppe auf und markieren Sie, welche pünktlich eingehalten wurden.
+2. Erstellen Sie die überarbeitete Trassenbegründung in drei ehrlichen Fassungen, jeweils mit dem Kernanliegen der Gruppe vorangestellt.
+3. Bauen Sie eine gemeinsame Abwägungstabelle über Hochwasserziel, Lebensraumschutz, Kosten und Entschädigungssicherheit.
+4. Führen Sie getrennte Arbeitssitzungen mit Förderstelle, Gemeinden und Bauernverband auf Grundlage derselben Tabelle.
+5. Eskalieren Sie unvereinbare Konflikte mit abgebildetem Zielkonflikt an den Sponsor statt als vermeintlichen Konsens.
+6. Analysieren Sie Macht und Bedarf am Gate neu und dokumentieren Sie Planänderungen mit Verantwortlichen und Daten.
 
 ```text
 alignment table (extract, funding gate)
@@ -58,34 +73,39 @@ promises kept: compensation answers on date, twice
 next: sponsor decision on option C trade off, day 10
 ```
 
-Die Tabelle zwingt eine gemeinsame Beweisbasis in drei Räume, sodass jede Gruppe gegen dieselben Fakten verhandelt. Option C entsteht nicht aus Überzeugungslautstärke, sondern aus Kriterien, die jede Gruppe bereits akzeptierte. Die Versprechenszeile erinnert den Sponsor daran, warum Landwirtinnen und Landwirte und das Wasserwerk weiterhin teilnehmen: Kleine Verpflichtungen wurden planmäßig gehalten, was Glaubwürdigkeit für die eine große umstrittene Entscheidung kaufte.
+Die Tabelle zwingt eine einzige gemeinsame Datenbasis in drei Räume, sodass alle Gruppen über dieselben Fakten verhandeln. Option C entsteht nicht durch Überredungslautstärke, sondern aus Kriterien, denen jede Gruppe bereits zustimmte. Die Zeile zu eingehaltenen Zusagen erinnert den Sponsor daran, warum Landwirte und Versorger noch mitarbeiten.
 
-| Torgruppe | Verantwortet dieses Kriterium | Benötigte Belege |
+| Gate-Gruppe | Verantwortetes Kriterium | Benötigter Nachweis |
 |---|---|---|
-| Förderstelle | Habitat Compliance | Minderungsplan |
-| Kommunen | Gesamtkosten | Kostenvergleich der Optionen |
-| Landwirtegewerkschaft | Land und Entschädigung | Feldkarten, Antworten |
+| Förderstelle | Lebensraumschutz | Minderungsplan |
+| Gemeinden | Gesamtkosten | Optionskostenvergleich |
+| Bauernverband | Flächen und Entschädigung | Flurkarten, Antworten |
 
-## Häufige Fehler
+## Wo Projektpläne scheitern
 
-- **Vertrauen für Lautstärke ausgeben.** Lautere Präsentationen an Stakeholder, die Sie bereits hörten, zersetzen statt aufzubauen Einfluss.
-- **In privaten Tabellenkalkulationen verhandeln.** Jede Gruppe, die ihre eigenen Zahlen verteidigt, verhindert eine echte Abwägungsbesprechung.
-- **Falschen Konsens erzwingen.** Eine kartierte Abwägung zu eskalieren ist Führung, und sie zu verbergen speichert einen schlimmeren Konflikt.
-- **Den Einbindungsplan des letzten Tores behalten.** Macht verschiebt sich zwischen Toren, und veraltete Kanäle verfehlen neue Entscheidungsträger.
-- **Kleine Versprechen brechen.** Ein verpasstes Entschädigungsdatum wiegt schwerer als eine Saison gut formatierter Rundbriefe.
+- **Vertrauen gegen Lautstärke tauschen.** Lautere Präsentationen an Stakeholder, die Sie schon gehört haben, mindern Einfluss.
+- **In privaten Tabellen verhandeln.** Wenn jede Gruppe eigene Zahlen verteidigt, entsteht keine echte Abwägung.
+- **Scheinkonsens erzwingen.** Einen dokumentierten Zielkonflikt zu eskalieren ist Führung; ihn zu verstecken rächt sich später.
+- **Den Plan vom letzten Gate behalten.** Macht verschiebt sich zwischen Gates, und alte Kanäle verfehlen neue Entscheider.
+- **Kleine Zusagen brechen.** Ein verpasster Entschädigungstermin wiegt schwerer als viele gut gestaltete Newsletter.
 
-## Prüfungsschwerpunkt
+:::predict Eine Fachabteilungsleitung zögert trotz dreier Status-E-Mails zum Meilensteinrisiko, QS-Kapazität freizugeben. Welche Anpassung der Einbindung ist am wirksamsten?
+Wechseln Sie von einseitigen Status-E-Mails in ein direktes, interaktives Gespräch. Hören Sie sich die konkurrierenden Betriebsbelastungen an, teilen Sie geprüfte Terminoptionen und entwickeln Sie gemeinsam eine Personalabwägung, die beide Seiten vor der Leitung vertreten können.
+:::
 
-- Bauen Sie Vertrauen durch datierte eingehaltene Versprechen auf, besonders bei Dingen, die Stakeholder am meisten schätzen.
-- Beeinflussen Sie jede Gruppe über ihre eigenen berechtigten Kriterien mit gemeinsamen Belegen.
-- Verhandeln Sie Abwägungen auf einer gemeinsamen Tabelle gegen Bedürfnisse der Stakeholder und Projektziele.
-- Analysieren und passen Sie die Einbindung an jedem Tor neu an, wenn Macht und Bedarf sich verschieben.
+:::warning Vertrauen schwindet am schnellsten bei späten schlechten Nachrichten
+Transparente, frühe Updates mit konkreten Minderungsoptionen bauen Glaubwürdigkeit auf, selbst wenn Termine rutschen. Gelbe Ampeln bis zum Fristablauf zu verstecken zerstört Einfluss schneller als eine ehrliche Abweichung Wochen im Voraus.
+:::
 
-## Zusammenfassung
+### Vertrauensbildende Maßnahmen zuschneiden
 
-- Vertrauen wird durch eingehaltene kleine Versprechen aufgebaut: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Einfluss wirkt durch Legitimität, nicht durch Lautstärke: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Angleichung wird gegen Ziele verhandelt, nicht gegen Lautstärke: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Einbindung passt sich an, wenn das Projekt durch Tore geht: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Angleichungstabelle und den Datensatz zur Torentscheidung in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Unterschiedliche Stakeholder definieren Glaubwürdigkeit verschieden: Finanzen vertraut abgestimmten Prognosen, Betrieb vertraut getesteten Runbooks und Sponsoren vertrauen knapper Risikoechtheit. Passen Sie Vorbereitung und Transparenzrhythmus daran an, was jede Entscheidungsstelle am meisten schätzt.
+
+Die Entscheidung des Sponsors an Tag zehn zu Option C ist der Abnahmepunkt dieser Ausrichtung. Vor diesem Datum erhält die Förderstelle den Minderungsplan für den Lebensraum, die Gemeinden denselben Optionskostenvergleich und der Bauernverband Flurkarten mit Entschädigungsantworten. Die Programmleitung verantwortet das gemeinsame Nachweispaket; die jeweilige Gruppenleitung bestätigt, dass ihr Kriterium beantwortet ist. Option A bleibt unzulässig, solange die Lebensraumregel verletzt ist, und Option B bleibt unzulässig, solange zwei Hofgruppen den Hochwasserschutz verlieren. Dokumentieren Sie Option C erst als abgestimmt, wenn die Minderung belegt ist und das Hochwasserziel weiter gilt.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Vertrauen über eingehaltene datierte Zusagen aufbauen, besonders bei wichtigen Themen.
+- Jede Gruppe über ihre eigenen legitimen Kriterien mit gemeinsamen Belegen beeinflussen.
+- Zielkonflikte auf einer gemeinsamen Tabelle gegen Stakeholder-Bedürfnisse und Projektziele verhandeln.
+- Die Einbindung an jedem Gate neu analysieren und an veränderte Macht und Bedürfnisse anpassen.
+:::

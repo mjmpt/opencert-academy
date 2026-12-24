@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: de
-title: "Projektabschluss verwalten: Genehmigung und Übergang"
-summary: "Erzielen Sie die Abschlussgenehmigung, validieren Sie die Übergangsbereitschaft und schließen Sie Aktivitäten sauber ab."
+title: "Projektabschluss steuern: Genehmigung und Übergabe"
+summary: "Holen Sie die Abschlussfreigabe ein, prüfen Sie die Übergabebereitschaft und schließen Sie alle Aktivitäten sauber ab."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Stadtarchiv digitalisiert vierzig Jahre Akten in zwei Phasen. Phase eins endet mit abgeschlossenem Scannen und aktivem öffentlichem Portal. Phase zwei, die Metadatenanreicherung, baut darauf auf, hat aber eine eigene Finanzierung. Der Sponsor fragt, ob Phase eins abgeschlossen ist. Der Lieferant behauptet Fertigstellung. Der Archivbetrieb hat die beiden Stellen für den Portalbetrieb noch nicht besetzt, und das Übergabeformat für die Katalog-Metadaten wurde nie vereinbart. Die Projektleitung muss Abschlusskriterien festlegen, Stakeholder-Freigabe einholen, die Übergabebereitschaft prüfen und Beschaffung, Finanzen sowie Lernen geordnet abschließen.
+:::
 
-Ein städtischer Archivdienst digitalisiert vierzig Jahre Gemeindedaten in zwei Phasen. Phase eins endet mit abgeschlossener Digitalisierung und live gegaltetem öffentlichen Portal. Phase zwei, Metadatenanreicherung, hängt von Ergebnissen der Phase eins ab, hat aber separate Finanzierung. Der Sponsor fragt, ob Phase eins geschlossen ist. Der Lieferant behauptet Fertigstellung. Das Archivbetriebsteam hat die zwei Mitarbeitenden zum Betrieb des Portals noch nicht eingestellt. Das Übergabeformat für Katalogmetadaten wurde nie vereinbart. Die Projektleitung muss Abschlusskriterien bestimmen, die Genehmigung der Stakeholder für den Abschluss erzielen, die Bereitschaft zum Übergang in den Betrieb und zu Phase zwei validieren und Beschaffungs, Finanz und Lernaktivitäten ordentlich abschließen.
-
-## Was Sie wissen müssen
+## Formelle Abnahme, Übergabe und Abschluss
 
 ### Abschlusskriterien werden vereinbart, bevor Fertigstellung behauptet wird
 
-**Abschlusskriterien werden vereinbart, bevor Fertigstellung behauptet wird**: Die Kriterien zu bestimmen, um ein Projekt oder eine Phase zu schließen, bedeutet im Voraus zu definieren, was fertig bedeutet: akzeptierte Lieferergebnisse, Fehler unter der Schwelle, vollständige Dokumentation, abgeschlossene finanzielle Abstimmung und benannte Übergangsverantwortliche. Die Kriterien für Phase eins der Digitalisierung wurden nie geschrieben, sodass Fertigstellung zum Streit zwischen Digitalisierungszahlen und Betriebsbereitschaft wurde. Geschriebene Kriterien verwandeln die Abschlussbesprechung in eine Verifizierungsübung. Kriterien unterscheiden auch Phasenabschluss von Projektabschluss: Phase eins kann mit live Portal schließen und vereinbartem Metadatenformat als Eintrittsbedingung für Phase zwei, ohne vorzugeben, das ganze Programm sei fertig. Kriterien früh zu vereinbaren verhindert, dass Abschluss zu einer Verhandlung wird, die von der Person als Geisel gehalten wird, die sich vor dem Unterschreiben fürchtet.
+**Abschlusskriterien werden vereinbart, bevor Fertigstellung behauptet wird**: Kriterien für den Projekt- oder Phasenabschluss definieren im Voraus, was „fertig“ heißt: abgenommene Liefergegenstände, Fehler unter der Schwelle, vollständige Dokumentation, abgeglichene Finanzen und benannte Übergabeverantwortliche. In Phase eins fehlten schriftliche Kriterien, sodass der Abschluss zum Streit zwischen Scanzahlen und Betriebsbereitschaft wurde. Zudem trennen klare Kriterien den Phasenabschluss vom Gesamtabschluss: Phase eins kann schließen, wenn das Portal läuft und das Metadatenformat als Eingangsbedingung für Phase zwei feststeht.
 
-Beurteilen Sie Kriterien danach, ob Fertig Bedingungen pro Lieferergebnisart geschrieben wurden, bevor Fertigstellung behauptet wurde.
+Beurteilen Sie Kriterien danach, ob Fertigbedingungen je Liefergegenstandstyp vor der Fertigstellungsmeldung schriftlich vorlagen.
 
-### Stakeholdergenehmigung wird gegen die Kriterien festgehalten
+### Stakeholder-Freigabe wird gegen die Kriterien protokolliert
 
-**Stakeholdergenehmigung wird gegen die Kriterien festgehalten**: Die Genehmigung der Stakeholder zu erzielen bedeutet, dass die Rollen mit Abnahmerechten die Abschlussbelege unterzeichnen: der Sponsor für Geschäftsergebnisse, der Betrieb für Unterstützbarkeit und Nutzerinnen und Nutzer oder ihre Vertretungen für Nutzbarkeit. Die Genehmigung der Phase eins hält die Portalakzeptanz durch den Archivdienst, die Bestätigung des Sponsors zu Digitalisierungsumfängen gegen den Vertrag und die Betriebsakzeptanz des Unterstützungsmodells fest, sobald Personal finanziert ist. Widerspruch wird mit Bedingungen festgehalten statt unbegrenzt zu blockieren: Der Betrieb unterschreibt mit der Personaleinstellung als verfolgter Bedingung und Datum. Festgehaltene Genehmigung schützt später alle, weil Streit darüber, was vor achtzehn Monaten akzeptiert wurde, gegen die unterzeichneten Kriterien und Belege gelöst wird und nicht gegen Erinnerung.
+**Stakeholder-Freigabe wird gegen die Kriterien protokolliert**: Die Einholung der Stakeholder-Freigabe bedeutet, dass die abnahmeberechtigten Rollen die Abschlussnachweise unterzeichnen: der Sponsor für den Geschäftsnutzen, der Betrieb für die Betreibbarkeit und Nutzende für die Brauchbarkeit. In Phase eins umfasst das die Portalabnahme durch den Archivdienst, die Bestätigung der Scanmengen gegen den Vertrag und die bedingte Zustimmung des Betriebs unter Verweis auf die noch offenen Stellen. Abweichungen werden als datierte Auflagen festgehalten statt den Abschluss unbegrenzt zu blockieren.
 
-Beurteilen Sie die Genehmigung danach, ob datierte Unterschriften von jedem Inhaber eines Abnahmerechts an den Kriterienbelegen haften.
+Beurteilen Sie die Freigabe danach, ob datierte Unterschriften aller Abnahmeberechtigten an den Kriteriennachweisen hängen.
 
-### Übergangsbereitschaft wird validiert, nicht angenommen
+### Übergabebereitschaft wird geprüft, nicht unterstellt
 
-**Übergangsbereitschaft wird validiert, nicht angenommen**: Die Bereitschaft zum Übergang zu validieren prüft, ob das empfangende Team oder die nächste Phase tatsächlich übernehmen kann. Der Portalübergang scheitert an der Bereitschaft in zwei Punkten: unbesetzte Bedienerstellen und ein unvereinbartes Metadatenformat für die Anreicherung in Phase zwei. Bereitschaftsvalidierung nutzt Checklisten und Proben: Betriebspersonal führt das Unterstützungsspielbuch des Portals aus, das Team der Phase zwei verbraucht eine Metadatenprobe im vereinbarten Format. Gefundene Lücken werden zu Abschlussbedingungen mit verantwortlichen Personen und Daten und an den Sponsor eskaliert, wenn sie den Übergang blockieren. Den Übergang allein auf Lieferantenfertigstellung hin als bereit zu erklären überträgt Risiko unsichtbar an den Betrieb, wo es als Dienstversagen auftaucht, das dem falschen Team zugeschrieben wird.
+**Übergabebereitschaft wird geprüft, nicht unterstellt**: Die Prüfung der Übergabebereitschaft testet, ob das übernehmende Team oder die nächste Phase wirklich übernehmen kann. Die Portalübergabe scheitert an zwei Punkten: unbesetzte Betriebsstellen und fehlendes Metadatenformat für Phase zwei. Deshalb nutzt die Prüfung Checklisten und Generalproben: Der Betrieb spielt das Support-Playbook durch, und Phase zwei importiert eine Test-Metadatendatei im vereinbarten Format. Lücken werden zu datierten Abschlussbedingungen mit Verantwortung.
 
-Beurteilen Sie die Bereitschaft danach, ob Empfänger die Arbeit in der Probe ausführten und nicht danach, ob Dokumente übergeben wurden.
+Beurteilen Sie die Bereitschaft danach, ob die Empfängerseite die Arbeit in einer Probe ausgeführt hat, nicht an übergebenen Dokumenten.
 
-### Abschluss schließt Beschaffung, Finanzen, Ressourcen und Lernen ab
+### Der Abschluss beendet Beschaffung, Finanzen, Ressourcen und Lernen
 
-**Abschluss schließt Beschaffung, Finanzen, Ressourcen und Lernen ab**: Aktivitäten abzuschließen schließt jeden offenen Faden: Lieferantenverträge mit endgültiger Abnahme und Zahlung beigelegt, Finanzkonten mit Ist Werten gegen die Basislinie abgestimmt, Ressourcen mit Dank freigegeben und Datensätzen vollständig, und gelernte Lektionen festgehalten, solange Erinnerung frisch ist. Der Abschluss der Digitalisierung legt Digitalisierungsrechnungen gegen akzeptierte Posten bei, gibt den Scannervertrag frei, archiviert Projektdatensätze zugänglich und hält eine Retrospektive ab, deren Maßnahmen in die organisatorischen Prozessvermögen für Phase zwei einfließen. Am Abschluss gelassene offene Fäden werden später zu teurer Archäologie. Eine von der Projektleitung verantwortete Abschlusscheckliste, geprüft in der Genehmigungsbesprechung, stellt sicher, dass das Projekt als verwaltete Schlussfolgerung endet, statt als Team auseinanderzugehen, während lose Enden sich jahrelang Rechnungen schreiben.
+**Der Abschluss beendet Beschaffung, Finanzen, Ressourcen und Lernen**: Abschlussaktivitäten schließen jeden offenen Faden: Lieferantenverträge werden mit Endabnahme und Schlusszahlung beendet, Konten gegen die Basislinie abgeglichen, Ressourcen offiziell freigegeben und Lessons Learned frisch erfasst. Offene Fäden beim Teamabbau führen Jahre später zu kostspieligen Nachforschungen und unerwarteten Rechnungen. Eine von der Projektleitung geführte Abschlusscheckliste sorgt für einen gesteuerten Abschluss.
 
-Beurteilen Sie den Abschluss danach, ob Verträge, Konten, Ressourcen, Datensätze und Lektionen alle abgeschlossenen Status mit verantwortlichen Personen zeigen.
+Beurteilen Sie den Abschluss danach, ob Verträge, Konten, Ressourcen, Archive und Lessons Learned alle als abgeschlossen mit Verantwortung markiert sind.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Phasenabschlusscheckliste und den Genehmigungsdatensatz erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Verträge, Archive und Lessons Learned abschließen
 
-Schließen Sie Digitalisierungsphase eins gegen geschriebene Kriterien, mit Übergangsvalidierung für Betrieb und Phase zwei.
+Schließen Sie Phase eins der Digitalisierung gegen schriftliche Kriterien samt Übergabeprüfung für Betrieb und Phase zwei ab.
 
-1. Schreiben Sie Phasenabschlusskriterien pro Lieferergebnisart und unterscheiden Sie Phasenabschluss von Programmabschluss.
-2. Verifizieren Sie jedes Kriterium gegen Belege und listen Sie Lücken mit verantwortlichen Personen vor der Genehmigungsbesprechung auf.
-3. Proben Sie den Portalbetrieb mit dem empfangenden Team und testen Sie eine Metadatenprobe mit dem Team der Phase zwei.
-4. Erzielen Sie datierte Genehmigung von Sponsor, Betrieb und Nutzervertretungen gegen die Kriterienbelege.
-5. Legen Sie Lieferantenvertrag und Zahlungen gegen akzeptierte Posten bei, stimmen Sie Endkonten ab und geben Sie Ressourcen frei.
-6. Archivieren Sie Datensätze, halten Sie die Retrospektive ab und übertragen Sie Lektionen in organisatorische Prozessvermögen.
+1. Formulieren Sie Abschlusskriterien je Liefergegenstandstyp und trennen Sie Phasen- vom Programmabschluss.
+2. Prüfen Sie jedes Kriterium gegen Nachweise und listen Sie Lücken mit Verantwortung vor der Freigabesitzung.
+3. Proben Sie den Portalbetrieb mit dem Betriebsteam und testen Sie ein Metadatenmuster mit Phase zwei.
+4. Holen Sie datierte Freigaben von Sponsor, Betrieb und Nutzervertretung gegen die Kriteriennachweise ein.
+5. Rechnen Sie Lieferantenvertrag und Zahlungen gegen abgenommene Chargen ab, schließen Sie Konten und geben Sie Ressourcen frei.
+6. Archivieren Sie Unterlagen, halten Sie die Retrospektive ab und überführen Sie Lessons Learned in Prozessvermögen.
 
 ```text
 closure checklist (extract, phase 1)
@@ -58,34 +73,104 @@ transition rehearsal: support playbook run, metadata sample consumed by phase 2 
 concluded: supplier settled, accounts reconciled, records archived, retrospective held
 ```
 
-Die Checkliste zeigt Abschluss als Verifizierung statt als Zeremonie. Bedingungen sind explizit und datiert, sodass das Personalbesetzungsrisiko des Betriebs verantwortet wird, bevor der Inbetriebnahmedruck seinen Höhepunkt erreicht. Die Übergangsprobe beweist, dass Empfänger betreiben und verbrauchen können, was Dokumente allein nie beweisen. Finanz und Beschaffungsabschluss sitzt neben der Genehmigung und verhindert den üblichen Schwanz, wo ein geschlossenes Projekt jahrelang Rechnungen und Datensatzanfragen erzeugt.
+Die Checkliste zeigt den Abschluss als Prüfung statt bloßer Zeremonie. Auflagen sind ausdrücklich und datiert, sodass das Personalrisiko im Betrieb früh verantwortet wird. Die Übergabeprobe beweist reale Übernahmefähigkeit. Der finanzielle und vertragliche Abschluss verhindert späte Nachrechnungen.
 
-| Abschlusselement | Beleg | Status |
+| Abschlusselement | Nachweis | Status |
 |---|---|---|
-| Lieferergebnisse | Akzeptierte Umfänge, live Portal | Kriterien erfüllt |
-| Übergang | Probe mit Empfängern | 2 Bedingungen datiert |
-| Abschluss | Lieferant und Konten beigelegt | Abgeschlossen, Lektionen abgelegt |
+| Liefergegenstände | Abgenommene Mengen, Portal aktiv | Kriterien erfüllt |
+| Übergabe | Probe mit Empfängerseite | 2 datierte Auflagen |
+| Endabrechnung | Lieferant und Konten abgeglichen | Abgeschlossen, Lektionen archiviert |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Fertigstellung durch Ankündigung.** Lieferantenbehauptungen und Sponsoroptimismus ersetzen die Kriterienverifizierung.
-- **Genehmigung ohne Belege.** Von Kriterien gelöste Unterschriften schützen später niemanden in Streitigkeiten.
-- **Angenommener Übergangsbereitschaft.** Empfänger, die Lücken bei der Übergabe entdecken, verwandeln Abschluss in Dienstversagen.
-- **Lose Enden bei der Zerstreuung.** Offene Verträge und Konten schreiben sich lange Rechnungen, nachdem das Team ging.
-- **Lektionen überspringen.** Retrospektivenwert zerfällt innerhalb von Wochen, während die nächste Phase die Fehler wiederholt.
+- **Abschluss per Ansage.** Lieferantenbehauptungen und Optimismus ersetzen die Kriterienprüfung.
+- **Freigabe ohne Nachweis.** Unterschriften ohne Kriterienbezug schützen in späteren Streitigkeiten niemanden.
+- **Übergabe als gegeben annehmen.** Erst nach Übergabe entdeckte Lücken werden zu Betriebsstörungen.
+- **Lose Enden bei Teamauflösung.** Offene Verträge und Konten verursachen weiter Rechnungen.
+- **Lessons Learned auslassen.** Ihr Wert schwindet binnen Wochen, während die nächste Phase dieselben Fehler wiederholt.
 
-## Prüfungsschwerpunkt
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Strukturierter Projektabschluss- und Übergabeablauf",
+  "caption": "Formelle Abnahme, sauberer Vertragsabschluss, Betriebsübergabe und archivierte Erkenntnisse sichern.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Formelle Abnahme",
+      "sub": "Kriterien prüfen"
+    },
+    {
+      "id": "ops",
+      "label": "Übergabe",
+      "sub": "Transfer in Betrieb"
+    },
+    {
+      "id": "proc",
+      "label": "Verträge schließen",
+      "sub": "Schlusszahlung & Freigabe"
+    },
+    {
+      "id": "ll",
+      "label": "Archiv & Lernen",
+      "sub": "Prozessvermögen pflegen"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Abnahme bestätigen",
+      "note": "Holen Sie die unterzeichnete Abnahme von Sponsor oder Kundenseite gegen vereinbarte Kriterien ein.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Verantwortung übergeben",
+      "note": "Übergeben Sie Dokumentation, Runbooks und Supportpflichten sauber an den Betrieb.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Beschaffung & Team schließen",
+      "note": "Begleichen Sie Lieferantenrechnungen, archivieren Sie Unterlagen und geben Sie Teammitglieder formell frei.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Erkenntnisse erfassen",
+      "note": "Halten Sie Erfolge, Stolpersteine und KI-/Prozesskennzahlen im Lessons-Learned-Repository fest.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
-- Definieren Sie Abschlusskriterien pro Lieferergebnis, bevor Fertigstellung behauptet wird.
-- Halten Sie die Abnahmegenehmigung von jedem Rechtsinhaber gegen Kriterienbelege fest.
-- Validieren Sie den Übergang durch Probe mit Empfängern, mit Lücken als datierte Bedingungen.
-- Schließen Sie Beschaffung, Finanzen, Ressourcen, Datensätze und Lektionen auf einer Checkliste ab.
+:::predict Ein Projekt erreicht seinen letzten technischen Meilenstein und das Team feiert, doch zwei Lieferantenverträge sind noch offen und der Betrieb hat noch keine Runbooks erhalten. Ist das Projekt abgeschlossen?
+Nein. Ein formeller Abschluss verlangt **unterzeichnete Kundenabnahme**, abgeschlossene **Betriebsübergabe**, **geschlossene Verträge** und Schlusszahlungen, **freigegebene Ressourcen**, archivierte Projektunterlagen und dokumentierte **Lessons Learned**.
+:::
 
-## Zusammenfassung
+:::warning Abschluss auch bei abgebrochenen Projekten durchführen
+Bricht ein Sponsor ein Projekt wegen veränderter Marktbedingungen früh ab, führen Sie trotzdem einen formellen Abschluss durch: Ergebnisse archivieren, Lieferantenpflichten sauber regeln, Abbruchgrund dokumentieren und Personal ordentlich freigeben.
+:::
 
-- Abschlusskriterien werden vereinbart, bevor Fertigstellung behauptet wird: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Stakeholdergenehmigung wird gegen die Kriterien festgehalten: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Übergangsbereitschaft wird validiert, nicht angenommen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Abschluss schließt Beschaffung, Finanzen, Ressourcen und Lernen ab: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Phasenabschlusscheckliste und den Genehmigungsdatensatz in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Abschlussbereitschaft systematisch prüfen
+
+Nutzen Sie eine kurze Abschlusscheckliste für Lieferabnahme, Umgang mit offenen Fehlern, Betriebsschulung, Schlussrechnungen, Vertragsabschluss, Archivindex, Rechteentzug, Teamanerkennung und Lessons Learned. Jeder einzeln abgehakte Punkt verhindert späte Nachforderungen oder herrenlose Supportaufgaben.
+
+### Phase eins mit datierten Übergabeauflagen schließen
+
+Die Projektleitung verantwortet Abschlusscheckliste und Nachweispaket. Der Sponsor verantwortet die Geschäftsabnahme, der Archivbetrieb die Betriebsbereitschaft und die Leitung von Phase zwei die Metadatenübergabe. Die Behauptung des Lieferanten reicht nicht aus: Der Sponsor prüft die Scanmengen, Nutzende bestätigen das Portal, und der Betrieb probt das Playbook. Die beiden Betriebsstellen bleiben bis Monat zwei fällig, das Metadatenformat bis Tag 30. Erst wenn alle schriftlichen Kriterien erfüllt oder jede datierte Auflage von der befugten Stelle akzeptiert ist, wird Phase eins formell geschlossen.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Abschlusskriterien je Liefergegenstand festlegen, bevor Fertigstellung behauptet wird.
+- Abnahmefreigaben aller Berechtigten gegen Kriteriennachweise protokollieren.
+- Übergabe durch Generalprobe mit Empfängerseite prüfen und Lücken als datierte Auflagen führen.
+- Beschaffung, Finanzen, Ressourcen, Archive und Lessons Learned auf einer Checkliste abschließen.
+:::

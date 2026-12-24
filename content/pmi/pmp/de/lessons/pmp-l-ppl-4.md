@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: de
 title: "Stakeholder einbinden: Identifikation und Analyse"
-summary: "Identifizieren Sie Stakeholder, analysieren Sie ihre Bedürfnisse und ihren Einfluss und passen Sie die Einbindung an jede Gruppe an."
+summary: "Identifizieren Sie Stakeholder, analysieren Sie Bedürfnisse und Einfluss und schneiden Sie die Einbindung auf jede Gruppe zu."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Hochwasserschutzprogramm betrifft Landwirte, einen Wasserversorger, zwei Gemeinden, eine Umweltaufsichtsbehörde und eine nationale Förderstelle. Frühe Beratungsveranstaltungen ziehen vor allem Landwirte an, während der Versorger, dessen Anlagen im Kern des Entwurfs liegen, Nachwuchskräfte ohne Mandat schickt. Die Programmleitung erkennt, dass die Stakeholder-Liste Organisationen statt tatsächlicher Entscheidungspersonen nennt und dass jede Gruppe dieselbe Kommunikation erhält. Vor dem nächsten Entwurfs-Gate muss sie die echten Stakeholder identifizieren, Macht, Interesse und Bedarf analysieren und je Gruppe einen passenden Einbindungsansatz festlegen.
+:::
 
-Ein Programm zur Hochwasserresilienz betrifft Landwirtinnen und Landwirte, ein Wasserwerk, zwei Kommunen, eine Umweltaufsicht und eine nationale Förderstelle. Frühe Konsultationsveranstaltungen ziehen meist Landwirtinnen und Landwirte an, während das Wasserwerk, dessen Anlagen im Zentrum der Gestaltung liegen, juniorige Mitarbeitende ohne Mandat sendet. Die Programmleitung entdeckt, dass die Stakeholderliste Organisationen benennt, aber nicht die tatsächlichen Personen, deren Entscheidungen zählen, und dass die Kommunikation für jede Gruppe identisch war, trotz wild unterschiedlicher Bedürfnisse. Vor dem nächsten Gestaltungstor muss sie die echten Stakeholder identifizieren, Macht, Interesse und Bedarf für jeden analysieren und einen Ansatz zur Einbindung pro Gruppe maßschneidern.
+## Stakeholder identifizieren und analysieren
 
-## Was Sie wissen müssen
+### Identifikation meint Personen und Rollen, nicht nur Organisationen
 
-### Identifikation bedeutet Personen und Rollen, nicht nur Organisationen
+**Identifikation meint Personen und Rollen, nicht nur Organisationen**: Eine Stakeholder-Liste, die nur Organisationen nennt, löst kein Handeln aus, weil Organisationen weder Sitzungen besuchen noch Entwürfe genehmigen. Identifikation findet konkrete Rollen und möglichst benannte Personen, die Entscheidungsrechte halten, Ressourcen steuern, Folgen tragen oder den Fortschritt stoppen können. Im Hochwasserprogramm sind das die Anlagenleitung des Wasserversorgers statt „der Versorger“, die Wassersprecherin des Bauernverbands statt „Landwirte“ und die zuständige Sachbearbeitung der Aufsichtsbehörde statt „die Behörde“. Jeder Eintrag hält zudem fest, warum die Person für dieses Projekt wichtig ist.
 
-**Identifikation bedeutet Personen und Rollen, nicht nur Organisationen**: Eine Stakeholderliste, die Organisationen benennt, kann keine Handlung auslösen, weil Organisationen keine Besprechungen besuchen und keine Entwürfe genehmigen. Identifikation findet die konkreten Rollen und, wo möglich, benannte Personen, die Entscheidungsrechte besitzen, Ressourcen kontrollieren, Auswirkungen tragen oder Fortschritt blockieren können. Für das Hochwasserprogramm bedeutet das den Anlagenmanager des Wasserwerks statt des Wasserwerks, die Sprecherin oder den Sprecher der Landwirtegewerkschaft zum Wasser statt der Landwirtinnen und Landwirte allgemein und die Fallbearbeiterin oder den Fallbearbeiter der Aufsicht statt der Behörde. Jeder Eintrag hält auch fest, warum dieser Stakeholder für dieses Projekt zählt. Das verhindert, dass die Liste zu einem Verzeichnis aller Personen wird, die die Organisation je traf. Die Liste wird an jedem Tor erneut geprüft, weil Personal und Einfluss sich verschieben, wenn das Projekt real wird.
+Beurteilen Sie die Liste danach, ob jeder Eintrag Rolle, Grund und eine zugehörige Entscheidung oder Auswirkung nennt.
 
-Beurteilen Sie die Liste danach, ob jeder Eintrag eine Rolle, einen Grund und eine Entscheidung oder Auswirkung benennt, die ihn an das Projekt bindet.
+### Die Analyse wägt Macht, Interesse und Bedarf gemeinsam ab
 
-### Analyse wägt Macht, Interesse und Bedarf zusammen
-
-**Analyse wägt Macht, Interesse und Bedarf zusammen**: Die Stakeholderanalyse untersucht mindestens drei Dimensionen: die Macht, Ergebnisse zu beeinflussen, das Interesse an den Ergebnissen und den Bedarf, den das Projekt für sie erfüllen muss. Die Förderstelle besitzt hohe Macht und mittleres Interesse. Landwirtinnen und Landwirte besitzen einzeln geringe formale Macht, aber hohes Interesse und den höchsten Bedarf, weil ihr Land zuerst flutet. Die Aufsicht besitzt Tormacht über Genehmigungen und geringes Interesse an Gestaltungsdetails. Diese Dimensionen getrennt aufzuzeichnen stoppt den üblichen Fehler, nur die Mächtigen einzubinden: Spät eingebundene Landwirtinnen und Landwirte werden zu Gegnern mit Unterstützung der Lokalpresse, während die täglich eingebundene Förderstelle nichts gewinnt, was sie braucht. Das Ergebnis der Analyse ist eine Prioritätenreihenfolge für den Einbindungsaufwand, die geprüft wird, während das Projekt voranschreitet.
+**Die Analyse wägt Macht, Interesse und Bedarf gemeinsam ab**: Die Stakeholder-Analyse betrachtet mindestens drei Dimensionen: die Macht, Ergebnisse zu beeinflussen, das Interesse an den Resultaten und den Bedarf, den das Projekt erfüllen muss. Die Förderstelle hält hohe Macht und mittleres Interesse. Landwirte haben einzeln geringe formale Macht, aber hohes Interesse und den größten Bedarf, weil ihr Land zuerst überflutet wird. Die Aufsichtsbehörde hält Gate-Macht durch Genehmigungen und geringes Interesse an Entwurfsdetails. Wer diese Dimensionen getrennt bewertet, vermeidet den häufigen Fehler, nur die Mächtigen einzubinden.
 
 Beurteilen Sie die Analyse danach, ob Macht, Interesse und Bedarf getrennt bewertet werden, bevor Prioritäten gesetzt werden.
 
 ### Maßgeschneiderte Kommunikation respektiert, wie jede Gruppe arbeitet
 
-**Maßgeschneiderte Kommunikation respektiert, wie jede Gruppe arbeitet**: Unterschiedliche Stakeholder brauchen unterschiedliche Inhalte, Kanäle, Zeitpunkte und Sprachen. Die Aufsicht braucht formale Einreichungen mit Belegpaketen in einem gesetzlichen Zeitplan. Landwirtinnen und Landwirte brauchen Karten auf Feld Ebene in einfacher Sprache, Abendsitzungen und Antworten zur Entschädigung, bevor sie sich mit hydraulischer Modellierung befassen können. Das Wasserwerk braucht Ingenieurworkshops mit seinen Anlagendaten auf dem Tisch. Einen Rundbrief an alle drei zu senden verschwendet die Zeit der Aufsicht, verfehlt die Einschränkungen der Landwirtinnen und Landwirte und erreicht nie den Entscheidungsträger des Wasserwerks. Maßschneidern ist keine Bevorzugung: Jede Gruppe erhält, was sie braucht, um ihren Teil zu spielen, und die Projektleitung hält die Maßschneiderung fest, damit Stellvertretungen sie pflegen können.
+**Maßgeschneiderte Kommunikation respektiert, wie jede Gruppe arbeitet**: Verschiedene Stakeholder brauchen unterschiedliche Inhalte, Kanäle, Zeitpunkte und Sprache. Die Aufsichtsbehörde braucht formelle Einreichungen mit Nachweispaketen im gesetzlichen Zeitplan. Landwirte brauchen verständliche Flurkarten, Abendtermine und Antworten zur Entschädigung, bevor sie über hydraulische Modelle sprechen. Der Versorger braucht Ingenieurworkshops mit seinen Anlagendaten auf dem Tisch. Ein einziger Newsletter für alle drei verschwendet die Zeit der Behörde, verfehlt die Bedürfnisse der Landwirte und erreicht die Entscheidungsinstanz des Versorgers nie.
 
-Beurteilen Sie die Maßschneiderung danach, ob jede Gruppe Inhalt, Kanal und Zeitpunkt erhält, die ihre Rolle tatsächlich erfordert.
+Beurteilen Sie das Zuschneiden danach, ob jede Gruppe Inhalt, Kanal und Takt erhält, die ihre Rolle wirklich verlangt.
 
-### Einbindung wird ausgeführt und angepasst, nicht einmalig angekündigt
+### Einbindung wird umgesetzt und angepasst, nicht einmal verkündet
 
-**Einbindung wird ausgeführt und angepasst, nicht einmalig angekündigt**: Ein Einbindungsplan, der in einer Schublade liegt, bindet niemanden ein. Ausführung bedeutet geplante Interaktionen pro Gruppe, benannte Verantwortliche für Beziehungen und in den Gestaltungsprozess aufgenommene Rückmeldungen. Wenn das Wasserwerk aufhört, mandatierte Mitarbeitende zu senden, sind das Einbindungsdaten: Der aktuelle Kanal versagt, und die Projektleitung eskaliert direkt an den Anlagenmanager, statt Einladungen zu wiederholen. Die Angleichung zu optimieren bedeutet, regelmäßig zu prüfen, ob Bedürfnisse der Stakeholder, Erwartungen und Projektziele weiterhin zusammenfallen, und den Plan anzupassen, wo sie abdriften. Vertrauen, das durch eingehaltene Versprechen bei kleinen Dingen aufgebaut wurde, etwa Entschädigungsantworten am versprochenen Datum, trägt das Programm durch das umstrittene Gestaltungstor.
+**Einbindung wird umgesetzt und angepasst, nicht einmal verkündet**: Ein Einbindungsplan in der Schublade bindet niemanden ein. Umsetzung bedeutet geplante Termine je Gruppe, benannte Beziehungsverantwortliche und in den Entwurf rückgekoppeltes Feedback. Schickt der Versorger keine mandatierten Personen mehr, ist das ein Signal: Der Kanal versagt, und die Leitung eskaliert direkt an die Anlagenleitung. Optimierte Ausrichtung prüft regelmäßig, ob Bedürfnisse, Erwartungen und Projektziele noch übereinstimmen, und passt den Plan bei Drift an.
 
-Beurteilen Sie die Ausführung nach geplanten Interaktionen pro Gruppe mit verantwortlichen Personen und Belegen dafür, dass Rückmeldungen einen Entwurfs oder Planeintrag änderten.
+Beurteilen Sie die Umsetzung anhand geplanter Interaktionen mit Verantwortlichen und Nachweisen, dass Feedback einen Entwurf oder Plan veränderte.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Stakeholderanalyse mit maßgeschneiderter Einbindung pro Gruppe erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Macht, Interesse und Auswirkung abbilden
 
-Bauen Sie Identifikation, Analyse und maßgeschneiderte Einbindung der Stakeholder für das Programm zur Hochwasserresilienz neu auf.
+Bauen Sie Identifikation, Analyse und maßgeschneiderte Einbindung für das Hochwasserschutzprogramm neu auf.
 
-1. Schreiben Sie die Stakeholderliste mit benannten Rollen neu, mit dem Grund, warum jeder zählt, und der Entscheidung oder Auswirkung, die er besitzt.
-2. Bewerten Sie jeden Stakeholder nach Macht, Interesse und Bedarf und setzen Sie die Einbindungspriorität aus dem kombinierten Bild.
-3. Schreiben Sie für die sechs wichtigsten Stakeholder den maßgeschneiderten Ansatz: Inhalt, Kanal, Zeitpunkt, verantwortliche Person und Datum der nächsten Interaktion.
-4. Planen Sie bewusst die Sitzung mit dem Anlagenmanager des Wasserwerks und ersetzen Sie juniorige Teilnahme durch eine mandatierte entscheidungstragende Person.
-5. Setzen Sie die Einbindung der Landwirtinnen und Landwirte auf Abende mit Feldkarten und im Voraus vorbereiteten Entschädigungsantworten.
-6. Prüfen Sie die Analyse am Gestaltungstor und halten Sie jede Änderung der Priorität mit ihrem Grund fest.
+1. Schreiben Sie die Stakeholder-Liste mit benannten Rollen, Begründung und Entscheidungs- oder Wirkungsbezug neu.
+2. Bewerten Sie jeden Stakeholder nach Macht, Interesse und Bedarf und leiten Sie die Priorität aus dem Gesamtbild ab.
+3. Definieren Sie für die sechs wichtigsten Stakeholder den Ansatz: Inhalt, Kanal, Zeitpunkt, Verantwortung und nächstes Datum.
+4. Planen Sie gezielt das Treffen mit der Anlagenleitung des Versorgers, um fehlendes Mandat zu beheben.
+5. Legen Sie Termine mit Landwirten auf den Abend und bereiten Sie Flurkarten sowie Entschädigungsantworten vorab vor.
+6. Überprüfen Sie die Analyse am Entwurfs-Gate und dokumentieren Sie jede Prioritätsänderung mit Begründung.
 
 ```text
 stakeholder analysis (extract, gate 2)
@@ -59,34 +74,100 @@ regulator case officer: power gate, interest low, need evidence pack
 tailor: statutory submission timetable
 ```
 
-Die Analyse trennt Organisationsnamen in verantwortliche Personen mit unterschiedlichen Bedürfnissen. Der Eintrag des Wasserwerks erklärt, warum juniorige Teilnahme versagte: Der Kanal erreichte nie das Entscheidungsrecht. Der Eintrag der Landwirtinnen und Landwirte paart hohen Bedarf mit einem Format, an dem sie tatsächlich teilnehmen können, während der Eintrag der Aufsicht den Genehmigungszeitplan schützt. Priorität folgt nun Bedarf und Macht zusammen statt der Menge empfangener E-Mails.
+Die Analyse löst Organisationsnamen in verantwortliche Personen mit klaren Bedürfnissen auf. Der Eintrag zum Versorger erklärt, warum Junior-Teilnahme scheiterte: Der Kanal erreichte das Entscheidungsrecht nie. Der Eintrag zu den Landwirten verbindet hohen Bedarf mit einem erreichbaren Format, während die Aufsichtsbehörde den Genehmigungstakt schützt.
 
-| Stakeholder | Dominanter Bedarf | Form der Einbindung |
+| Stakeholder | Hauptbedarf | Einbindungsform |
 |---|---|---|
-| Anlagenmanager des Wasserwerks | Zugang zu Gestaltungsdaten | Ingenieurworkshop |
-| Landwirtegewerkschaft | Karten und Entschädigungsantworten | Abendsitzungen |
-| Aufsichtsperson | Belegpaket | Gesetzlicher Zeitplan |
+| Anlagenleitung Versorger | Zugang zu Entwurfsdaten | Ingenieurworkshop |
+| Bauernverband | Karten und Entschädigungsantworten | Abendtermine |
+| Aufsichtsbehörde | Nachweispaket | Gesetzlicher Zeitplan |
 
-## Häufige Fehler
+## Praktische Stolpersteine in der Umsetzung
 
-- **Organisationen statt Personen auflisten.** Niemand verantwortet die Beziehung, und die Teilnahme bleibt juniorig und ohne Mandat.
-- **Nur die Mächtigen einbinden.** Früher ignorierte Gruppen mit hohem Bedarf kehren später als organisierte Opposition zurück.
-- **Identische Kommunikation an alle senden.** Ein Rundbrief verfehlt jeden unterschiedlichen Bedarf gleichzeitig.
-- **Den Plan ankündigen und abheften.** Einbindung, die nicht geplant und verantwortet wird, geschieht nicht.
-- **Nur Einfluss bewerten.** Macht ohne Interesse und Bedarf ordnet den gesamten Einbindungsaufwand falsch.
+- **Organisationen statt Personen listen.** Niemand verantwortet die Beziehung, und Treffen bleiben ohne Mandat.
+- **Nur die Mächtigen einbinden.** Ignorierte Gruppen mit hohem Bedarf kehren als organisierter Widerstand zurück.
+- **Identische Kommunikation an alle.** Ein Newsletter verfehlt jedes einzelne Bedürfnis gleichzeitig.
+- **Den Plan verkünden und abheften.** Nicht geplante und nicht verantwortete Einbindung findet nicht statt.
+- **Nur Einfluss bewerten.** Macht ohne Interesse und Bedarf ordnet den Aufwand falsch.
 
-## Prüfungsschwerpunkt
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Zyklus von der Stakeholder-Identifikation bis zur Überwachung",
+  "caption": "Kontinuierlicher Prozess zur Kartierung von Stakeholdern, Einbindungsplanung und Schließung von Erwartungslücken.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identifizieren",
+      "sub": "Register & Rollen"
+    },
+    {
+      "id": "ana",
+      "label": "Analysieren",
+      "sub": "Macht/Interesse-Matrix"
+    },
+    {
+      "id": "plan",
+      "label": "Einbinden",
+      "sub": "Zugeschnittene Strategie"
+    },
+    {
+      "id": "mon",
+      "label": "Überwachen",
+      "sub": "Bei Wandel anpassen"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Früh identifizieren",
+      "note": "Erfassen Sie jede betroffene Gruppe, Sponsoren, Endnutzende und Aufsichtsbehörden im Stakeholder-Register.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Einfluss analysieren",
+      "note": "Bewerten Sie Macht, Interesse, Auswirkung sowie den aktuellen gegenüber dem gewünschten Einbindungsgrad.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Einbindung zuschneiden",
+      "note": "Richten Sie aktive Zusammenarbeit auf Stakeholder mit hoher Macht aus und informieren Sie Gruppen mit geringer Wirkung angemessen.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Überwachen & Anpassen",
+      "note": "Bewerten Sie Stakeholder an Phasen-Gates oder größeren Änderungen neu, damit neu betroffene Stimmen nicht übersehen werden.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifizieren Sie benannte Rollen mit einem Grund, der an Entscheidung, Ressource oder Auswirkung gebunden ist.
-- Analysieren Sie Macht, Interesse und Bedarf getrennt und setzen Sie dann die Einbindungspriorität.
-- Passen Sie Inhalt, Kanal, Zeitpunkt und verantwortliche Person an jede wichtige Stakeholdergruppe an.
-- Führen Sie nach Plan aus, speisen Sie Rückmeldungen in Entscheidungen ein und analysieren Sie an jedem Tor neu.
+:::predict Mitten in einer CRM-Einführung erhebt eine neu ernannte Rechtsberatung Einwände zur Datenresidenz, die vorher niemand erfasst hatte. Welcher Prozessschritt verhindert solche Überraschungen?
+Führen Sie das Stakeholder-Register als lebendes Artefakt. Wiederholen Sie Identifikation und Analyse an jedem Phasen-Gate, bei Führungswechseln, neuen Lieferanten oder Erweiterungen um KI-Funktionen, damit neu betroffene Stellen rechtzeitig in Ihren Einbindungsplan gelangen.
+:::
 
-## Zusammenfassung
+:::warning Laute Stimmen nicht mit hoher Auswirkung verwechseln
+Ein Stakeholder mit vielen E-Mails kann geringe Entscheidungsbefugnis besitzen, während eine ruhige Aufsichtsbehörde oder Betriebsleitung den Produktivstart stoppen kann. Tragen Sie Macht und Interesse sachlich ab und prüfen Sie Ist- und Soll-Einbindung an jedem Meilenstein.
+:::
 
-- Identifikation bedeutet Personen und Rollen, nicht nur Organisationen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Analyse wägt Macht, Interesse und Bedarf zusammen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Maßgeschneiderte Kommunikation respektiert, wie jede Gruppe arbeitet: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Einbindung wird ausgeführt und angepasst, nicht einmalig angekündigt: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Stakeholderanalyse mit maßgeschneiderter Einbindung pro Gruppe in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Stakeholder-Analyse aktuell halten
+
+Prüfen Sie vor dem nächsten Entwurfs-Gate, ob die Anlagenleitung des Versorgers das Mandat zur Freigabe der Entwurfsdaten besitzt; die früher entsandte Nachwuchskraft kann dieses Entscheidungsrecht nicht ersetzen. Halten Sie den Bauernverband auf der Abendtermin-Route und liefern Sie der Aufsichtsbehörde das Nachweispaket im gesetzlichen Zeitplan. Die Programmleitung verantwortet das aktualisierte Register, während jede beziehungspflegende Person Rückmeldungen und offene Bedarfe protokolliert. Das Gate-Paket zeigt, wer jede Option prüfte, welche Nachweise vorlagen und welche Entscheidung noch offen ist.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Benannte Rollen mit Begründung bezogen auf Entscheidung, Ressource oder Auswirkung identifizieren.
+- Macht, Interesse und Bedarf getrennt analysieren und daraus die Priorität ableiten.
+- Inhalt, Kanal, Zeitpunkt und Verantwortung je zentraler Gruppe zuschneiden.
+- Planmäßig umsetzen, Feedback in Entscheidungen einbinden und an jedem Gate neu analysieren.
+:::

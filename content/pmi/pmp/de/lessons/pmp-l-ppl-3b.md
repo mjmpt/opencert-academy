@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: de
 title: "Das Projektteam führen: Stimme, Vielfalt und Problemlösung"
-summary: "Vertreten Sie die Stimme des Teams, nutzen Sie vielfältige Erfahrung und lösen Sie Probleme als Führung im Raum."
+summary: "Vertreten Sie die Stimme des Teams, nutzen Sie unterschiedliche Erfahrungen und lösen Sie Probleme aktiv im Raum."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Drei Monate nach Start der Zahlungsplattform drängt der Lenkungsausschuss auf ein festes Releasedatum in neun Wochen, während das Team berichtet, die Betrugsprüfungs-Integration könne je nach Lieferanten-Testumgebung sechs bis zehn Wochen dauern. Die Projektleitung trägt die Bedenken des Teams ohne Beschönigung in die Sitzung und leitet getrennt einen Problemlösungs-Workshop, in dem ein junger Tester erkennt, dass das Verzögerungsrisiko sinkt, wenn Testdaten früher anonymisiert werden. Sie muss die Teamstimme treu vertreten, unterschiedliche Erfahrungen einbinden und das Planungsproblem lösen, ohne das Team zu verraten oder den Sponsor abzublocken.
+:::
 
-Drei Monate nach Beginn der Arbeit an der Zahlungsplattform drängt die Lenkungsgruppe auf ein festes Freigabedatum in neun Wochen, während das Team berichtet, dass die Integration der Betrugsprüfung je nach einer Lieferanten Testumgebung sechs oder zehn Wochen dauern könnte. Die Projektleitung trägt die Anliegen des Teams in die Lenkungsbesprechung, ohne sie zu falscher Gewissheit abzuschwächen, und führt getrennt eine Sitzung zur Problemlösung durch, in der eine juniorige Testerin erkennt, dass das Risiko der Lieferantenverzögerung schrumpft, wenn Testdaten früher anonymisiert werden können. Die Projektleitung muss die Stimme des Teams getreu vertreten, vielfältige Erfahrung im Raum nutzen und das Planungsproblem lösen, ohne entweder die Position des Teams aufzugeben oder den Sponsor zu blockieren.
+## Psychologische Sicherheit und gemeinsame Problemlösung
 
-## Was Sie wissen müssen
+### Die Stimme zu vertreten heißt, Mut nicht wegzuredigieren
 
-### Die Stimme zu vertreten bedeutet, ohne beschönigte Courage zu berichten
+**Die Stimme zu vertreten heißt, Mut nicht wegzuredigieren**: Die Projektleitung ist der Kanal des Teams in die Governance. Treue Vertretung berichtet Schätzungen mit ihren Bandbreiten, Risiken mit ihren Belegen und Widerspruch mit seinen Gründen, auch wenn die Nachricht den Sponsor enttäuscht. Wer die Botschaft für mehr Scheinzuversicht glättet, zerstört genau die Information, die die Governance braucht, und lehrt das Team, dass Ehrlichkeit bestraft wird. In der Lenkungssitzung nennt die Leitung die Bandbreite von sechs bis zehn Wochen, die Lieferantenabhängigkeit und die Bitte um eine frühe Testumgebung genau so, wie das Team sie formuliert hat. Der Sponsor darf trotzdem ein Datum wählen, entscheidet dann aber auf realer Grundlage.
 
-**Die Stimme zu vertreten bedeutet, ohne beschönigte Courage zu berichten**: Die Projektleitung ist der Kanal des Teams in die Governance. Getreue Vertretung berichtet Schätzungen mit ihren Bereichen, Risiken mit ihren Belegen und Widerspruch mit seinen Gründen, selbst wenn die Neuigkeiten den Sponsor enttäuschen. Die Botschaft beschönigend umzuformulieren zerstört die Information, die Governance braucht, und lehrt das Team, dass Ehrlichkeit bestraft wird. Danach hört die Projektleitung nur noch gefilterte gute Neuigkeiten. In der Lenkungsbesprechung stellt die Projektleitung den Bereich von sechs bis zehn Wochen, die Lieferantenabhängigkeit dahinter und den Wunsch des Teams nach einer frühen Testumgebung genau so vor, wie das Team es formulierte. Der Sponsor kann trotzdem ein Datum wählen, wählt aber mit echter Information, und das Team sieht seine Stimme unversehrt bei den Entscheidungsträgern ankommen.
+Beurteilen Sie die Vertretung danach, ob das Team seine eigenen Worte im Bericht nach oben wiedererkennt.
 
-Beurteilen Sie die Vertretung danach, ob das Team seine eigenen Worte im aufwärts gerichteten Bericht wiedererkennt.
+### Vielfältige Erfahrung ist ein Vermögenswert in der Problemlösung
 
-### Vielfältige Erfahrung ist ein Vermögen zur Problemlösung
+**Vielfältige Erfahrung ist ein Vermögenswert in der Problemlösung**: Teams lösen Probleme besser, wenn unterschiedliche Erfahrungsstufen und Perspektiven bewusst einbezogen werden. Der junge Tester sieht die Anonymisierungsabkürzung, weil er letzte Woche die Testskripte des Lieferanten ausführte, während erfahrene Architektinnen die Compliance-Grenzen dazu kennen. Die Leitung strukturiert die Sitzung so, dass beide Beiträge wirken: zuerst die Beobachtung, dann die Rahmenprüfung, dann der gemeinsame Plan. Psychologische Sicherheit schützt dieses Kapital. Werden jüngere Stimmen abgewimmelt, verliert das Team seinen frischesten Blick.
 
-**Vielfältige Erfahrung ist ein Vermögen zur Problemlösung**: Teams lösen Probleme besser, wenn verschiedene Erfahrungsstufen und Perspektiven bewusst einbezogen werden. Die juniorige Testerin sieht die Abkürzung über die Anonymisierung, weil sie letzte Woche die Lieferanten Testskripte ausführte, während erfahrene Architektinnen und Architekten die Compliance Einschränkungen darum sehen. Die Projektleitung strukturiert die Sitzung so, dass beide Beiträge landen: zuerst die Beobachtung, dann die Einschränkungsprüfung, dann ein kombinierter Plan. Psychologische Sicherheit steuert dieses Vermögen. Wenn juniorige Mitarbeitende lernen, dass Beobachtungen abgetan werden, verliert das Team seine frischesten Augen. In einem fusionierten Team sind das oft die Menschen, die den neuesten Werkzeugen und den ältesten Umgehungen am nächsten stehen. Einbeziehung ist daher eine gestaltete Praxis mit Sprecherreihenfolge und Anerkennungsnormen und keine Hoffnung.
-
-Beurteilen Sie die Einbeziehung danach, ob die angenommene Lösung Beiträge enthält, die auf verschiedene Erfahrungsstufen zurückführbar sind.
+Beurteilen Sie Inklusion danach, ob die gewählte Lösung erkennbare Beiträge unterschiedlicher Erfahrungsstufen enthält.
 
 ### Problemlösung folgt einer sichtbaren Reihenfolge
 
-**Problemlösung folgt einer sichtbaren Reihenfolge**: Wirksame Problemlösung im Raum trennt Verstehen von Entscheiden. Die Projektleitung definiert das Problem in einem Satz, den beide Seiten akzeptieren, sammelt Fakten und Einschränkungen, erzeugt Optionen ohne Bewertung, bewertet gegen Kriterien, die der Sponsor bereits signalisierte, entscheidet dann und hält fest. Zum Bewerten zu springen tötet die Anonymisierungsidee, bevor Compliance sie zu einer sicheren Option formen kann. Die Reihenfolge schützt auch davor, dass die lauteste Stimme gewinnt: Früher vereinbarte Kriterien wie Datumrisiko und aufsichtsrechtliche Sicherheit disziplinieren die spätere Wahl. Das Festhalten der Entscheidung und ihrer verantwortlichen Person schließt die Sitzung, sodass das Problem nicht in der folgenden Woche in Flurform wieder auflebt.
+**Problemlösung folgt einer sichtbaren Reihenfolge**: Wirksame gemeinsame Problemlösung trennt Verstehen von Entscheiden. Die Leitung beschreibt das Problem in einem Satz, den beide Seiten teilen, sammelt Fakten und Grenzen, entwickelt Optionen ohne sofortige Bewertung, bewertet anhand vorab genannter Kriterien des Sponsors und hält Entscheidung sowie Verantwortung fest. Zu frühes Bewerten tötet die Anonymisierungsidee, bevor Compliance sie sicher gestalten kann. Die Reihenfolge schützt zudem vor der lautesten Stimme im Raum: früh vereinbarte Kriterien wie Terminrisiko und regulatorische Sicherheit steuern die Wahl.
 
-Beurteilen Sie die Sitzung danach, ob Kriterien vereinbart wurden, bevor Optionen bewertet wurden.
+Beurteilen Sie die Sitzung danach, ob Kriterien vereinbart waren, bevor Optionen bewertet wurden.
 
-### Unterstützung vielfältiger Bedürfnisse hält Unterschiede produktiv
+### Unterstützung für unterschiedliche Bedürfnisse hält Vielfalt produktiv
 
-**Unterstützung vielfältiger Bedürfnisse hält Unterschiede produktiv**: Teammitglieder bringen vielfältige Fähigkeiten, Einschränkungen und Umstände mit: Betreuungspflichten, Barrierefreiheitsbedürfnisse, Sprachhintergründe und Karrierestufen. Diese Unterschiede zu unterstützen ist praktische Führung und keine Dekoration. Flexible Arbeitszeiten für eine wichtige Testerin während der Schulferien, schriftliche Zusammenfassungen für Mitarbeitende, die in Text besser verarbeiten, und Tandemanordnungen, die Lieferantenwissen von erfahrenen zu juniorigen Personen übertragen, halten alle die Produktivität des Teams aufrecht. Die Projektleitung handhabt solche Unterstützung über sichtbare Normen statt als Sondergunst, sodass Anpassung nicht als Ungerechtigkeit liest. Wenn Unterstützung sichtbar und regelbasiert ist, wird Vielfalt produktiv: Das Team deckt mehr Situationen ab und behält Menschen, deren Verlust es sich nicht leisten kann.
+**Unterstützung für unterschiedliche Bedürfnisse hält Vielfalt produktiv**: Teammitglieder bringen unterschiedliche Fähigkeiten, Rahmenbedingungen und Lebenslagen mit: Betreuungsaufgaben, Barrierefreiheitsbedarfe, Sprachhintergründe und Karrierestufen. Diese Unterschiede zu unterstützen ist praktische Führung. Flexible Arbeitszeiten in Schulferien, schriftliche Zusammenfassungen für textorientiertes Arbeiten und Pairing zum Wissenstransfer halten das Team leistungsfähig. Entscheidend ist, dass solche Unterstützung über sichtbare Regeln statt private Gefälligkeiten läuft, damit sie fair wirkt.
 
-Beurteilen Sie Unterstützung danach, ob Anpassungen festgelegten Normen folgen, die jedes Mitglied anrufen kann.
+Beurteilen Sie Unterstützung danach, ob Regelungen sichtbaren Normen folgen, auf die sich jedes Mitglied berufen kann.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Lenkungsnotiz und den Datensatz zur Sitzung zur Problemlösung erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Unterschiedliche Sichtweisen in bessere Entscheidungen verwandeln
 
-Bereiten Sie die Lenkungsvertretung vor und führen Sie die Sitzung zur Problemlösung zur Betrugsprüfung für das Zahlungsteam durch.
+Bereiten Sie die Vertretung im Lenkungsausschuss vor und leiten Sie die Problemlösungssitzung zur Betrugsprüfung.
 
-1. Schreiben Sie die Position des Teams in den eigenen Worten des Teams: Bereichsschätzung, Abhängigkeit und der konkrete Wunsch nach der Testumgebung.
-2. Erproben Sie die Lenkungspräsentation so, dass Bereiche und Risiken unversehrt überleben, und notieren Sie die Kriterien des Sponsors für die Datumsentscheidung.
-3. Eröffnen Sie die Sitzung zur Problemlösung mit einer ein Satz Problemdefinition, auf die sich Lieferantenleitung, Architektinnen und Architekten sowie Testende einigen.
-4. Erzeugen Sie Optionen, bevor Sie eine davon bewerten, einschließlich der frühen Anonymisierungsidee der Testerin.
-5. Bewerten Sie Optionen gegen Datumrisiko und aufsichtsrechtliche Sicherheit, entscheiden Sie und halten Sie verantwortliche Person und nächste Handlung fest.
-6. Vereinbaren Sie diese Woche eine sichtbare Unterstützungsnorm, etwa schriftliche Zusammenfassungen oder flexible Arbeitszeiten, und veröffentlichen Sie sie im Team.
+1. Schreiben Sie die Teamposition in den Worten des Teams auf: Bandbreitenschätzung, Abhängigkeit und konkrete Bitte um die Testumgebung.
+2. Proben Sie die Vorstellung für den Lenkungsausschuss, damit Bandbreiten und Risiken unversehrt bleiben, und notieren Sie die Kriterien des Sponsors.
+3. Eröffnen Sie die Problemlösung mit einem von Lieferantenleitung, Architektur und Test geteilten Problemsatz.
+4. Sammeln Sie Optionen ohne sofortige Bewertung, einschließlich der frühen Anonymisierungsidee des Testers.
+5. Bewerten Sie die Optionen nach Terminrisiko und regulatorischer Sicherheit, entscheiden Sie und halten Sie Verantwortung und nächsten Schritt fest.
+6. Vereinbaren Sie diese Woche eine sichtbare Unterstützungsnorm wie schriftliche Zusammenfassungen und veröffentlichen Sie sie im Team.
 
 ```text
 steering note (team voice, week 12)
@@ -58,34 +73,39 @@ criteria: date risk first, regulatory safety as gate
 support norm: written summaries within 1 hour of decisions
 ```
 
-Die Lenkungsnotiz bewahrt den Bereich und die Abhängigkeit, was die Entscheidung des Sponsors informiert statt theatralisch macht. Die Sitzungsentscheidung verbindet die Beobachtung der juniorigen Testerin mit der erfahrenen Compliance Prüfung, was keine der beiden Gruppen allein erreicht. Die Unterstützungsnorm verwandelt vielfältige Bedürfnisse in eine veröffentlichte Regel, sodass Teammitglieder sich darauf verlassen können, ohne private Ausnahmen verhandeln zu müssen.
+Die Lenkungsnotiz bewahrt Bandbreite und Abhängigkeit, wodurch die Entscheidung des Sponsors fundiert statt inszeniert ist. Die Sitzungsentscheidung verbindet die Beobachtung des jungen Testers mit der Compliance-Prüfung der erfahrenen Kräfte. Die Unterstützungsnorm macht unterschiedliche Bedürfnisse zu einer veröffentlichten Regel statt zu geheimen Ausnahmen.
 
-| Sitzungsetappe | Zweck | Ergebnis |
+| Sitzungsphase | Zweck | Ergebnis |
 |---|---|---|
-| Definieren | Ein vereinbarter Problemsatz | Gemeinsames Ziel |
-| Erzeugen | Optionen ohne Bewertung | Mindestens 3 Optionen |
-| Entscheiden | Bewertung gegen frühere Kriterien | Festgehaltene verantwortliche Person und Datum |
+| Definieren | Ein geteilter Problemsatz | Gemeinsames Ziel |
+| Entwickeln | Optionen ohne Bewertung | Mindestens 3 Optionen |
+| Entscheiden | Bewertung gegen Vorabkriterien | Protokollierte Verantwortung und Datum |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Bereiche zu falscher Gewissheit abschwächen.** Governance entscheidet auf Fiktion und gibt dem Team die Schuld, wenn die Wirklichkeit die Rechnung stellt.
-- **Seniorität jede Idee reihen lassen.** Die frischeste Beobachtung sitzt oft bei der neuesten Person im Raum.
-- **Optionen bewerten, während man sie erzeugt.** Frühe Bewertung tötet hybride Lösungen, bevor sie sich bilden.
-- **Unterstützung als private Gunsten handhaben.** Unsichtbare Ausnahmen lesen sich als Ungerechtigkeit und zersetzen Vertrauen.
-- **Die Sitzung unentschieden lassen.** Eine unaufgezeichnete Besprechung lebt innerhalb von Tagen per Flur wieder auf.
+- **Bandbreiten in Scheinsicherheit glätten.** Die Governance entscheidet auf Fiktion und gibt dem Team später die Schuld.
+- **Dienstalter jede Idee ordnen lassen.** Die frischeste Beobachtung liegt oft bei der neuesten Person im Raum.
+- **Optionen schon beim Sammeln bewerten.** Frühe Kritik zerstört hybride Lösungen, bevor sie entstehen.
+- **Unterstützung als private Gefälligkeit behandeln.** Unsichtbare Ausnahmen wirken unfair und zerstören Vertrauen.
+- **Die Sitzung ohne Entscheidung beenden.** Eine unprotokollierte Runde öffnet sich binnen Tagen auf dem Flur wieder.
 
-## Prüfungsschwerpunkt
+:::predict In einem Sprint Review bleiben jüngere Teammitglieder still, während zwei leitende Personen einen Ansatz diskutieren, der regionale Nachhaltigkeitsvorgaben übersieht. Welche Moderationstechnik hilft?
+Nutzen Sie strukturiertes Reihum-Feedback oder stilles schriftliches Brainstorming vor der offenen Debatte, damit ruhigere Fachkräfte Compliance-, Barrierefreiheits- und Nachhaltigkeitsrisiken einbringen können, ohne um Redezeit kämpfen zu müssen.
+:::
 
-- Tragen Sie Schätzungen, Bereiche und Widerspruch des Teams aufwärts, ohne ihre Bedeutung zu bearbeiten.
-- Gestalten Sie Sitzungen so, dass vielfältige Erfahrung beiträgt und im Ergebnis anerkannt wird.
-- Führen Sie Problemlösung in Reihenfolge aus: definieren, erzeugen, gegen Kriterien bewerten, entscheiden, festhalten.
-- Machen Sie Unterstützung vielfältiger Bedürfnisse zu einer sichtbaren Norm, die jedes Mitglied anrufen kann.
+:::warning Entscheidungen gemeinsam mit vielfältigen Perspektiven verfolgen
+Breite Beteiligung frustriert Teams, wenn niemand den Kreis schließt. Fassen Sie die gehörten Sichtweisen zusammen, begründen Sie Entscheidung und Logik klar, dokumentieren Sie abweichende Stimmen sachlich für die Risikobeobachtung und bestätigen Sie die verantwortliche Person.
+:::
 
-## Zusammenfassung
+### Tempo und inklusiven Dialog ausbalancieren
 
-- Die Stimme zu vertreten bedeutet, ohne beschönigte Courage zu berichten: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Vielfältige Erfahrung ist ein Vermögen zur Problemlösung: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Problemlösung folgt einer sichtbaren Reihenfolge: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Unterstützung vielfältiger Bedürfnisse hält Unterschiede produktiv: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Lenkungsnotiz und den Datensatz zur Sitzung zur Problemlösung in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Strukturierte Moderation hält gemeinsame Sitzungen zügig, ohne Minderheitsstimmen zu übertönen. Begrenzen Sie Erkundungsrunden zeitlich, halten Sie abweichende Belege sichtbar fest und schließen Sie jede Sitzung mit klaren Verantwortlichen, Terminen und einer kurzen schriftlichen Zusammenfassung.
+
+Behalten Sie bei der nächsten Lenkungssitzung die Schätzung von sechs bis zehn Wochen als Bandbreite bei, bis der Lieferant den Termin der Testumgebung bestätigt. Die Projektleitung verfolgt das nach und dokumentiert den Lieferantennachweis, bevor der Sponsor ein festes Releasedatum zusagt. Parallel prüft die Compliance-Leitung an Tag zwei die anonymisierte Datenstichprobe. Abnahme heißt nicht „die Umgebung traf ein“, sondern nutzbare Umgebung plus genehmigte Testdaten und überarbeitete Schätzung samt Abhängigkeit. Das Team erhält binnen einer Stunde eine kurze schriftliche Entscheidungszusammenfassung.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Teamschätzungen, Bandbreiten und Widerspruch unverändert nach oben tragen.
+- Sitzungen so gestalten, dass unterschiedliche Erfahrung beiträgt und anerkannt wird.
+- Problemlösung geordnet führen: definieren, entwickeln, gegen Kriterien bewerten, entscheiden, protokollieren.
+- Unterstützung für unterschiedliche Bedürfnisse als sichtbare Norm verankern.
+:::

@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-9
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
 lang: de
-title: "Projektstatus bewerten: Maße und Artefakte"
-summary: "Bewerten Sie den Status mit maßgeschneiderten Maßen und Artefakten, abgestimmt zu einem vertrauenswürdigen Bild."
+title: "Projektstatus bewerten: Kennzahlen und Artefakte"
+summary: "Bewerten Sie den Status mit passenden Kennzahlen und Artefakten, abgeglichen zu einem verlässlichen Gesamtbild."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Verkehrsministerium führt ein landesweites Ticketsystem an vierzig Bahnhöfen ein. Das Lenkungspaket zeigt grünen Status, doch Bahnhofsleitungen melden Ticket-Gates ohne Stromanschluss, unvollständige Schulungen an elf Bahnhöfen und ein Rechnungsmuster, das auf doppelte Hardwarelieferung hindeutet. Jedes Artefakt zeigt nur eine Teilwahrheit. Die Programmleitung muss Kennzahlen definieren, Artefakte auf Erstellung, Prüfung, Aktualität und Zugänglichkeit testen, widersprüchliche Signale abgleichen und einen Status berichten, auf dem der Vorstand handeln kann.
+:::
 
-Ein Verkehrsministerium führt eine nationale Fahrkartenausgabe an vierzig Stationen ein. Das Lenkungspaket zeigt grünen Status, dennoch melden Stationsleitungen Fahrkartenschranken, die ohne Stromanschlüsse eintreffen, unfertige Schulung an elf Stationen und ein Lieferantenrechnungsmuster, das zweimal gelieferte Hardware nahelegt. Jedes Artefakt erzählt eine teilweise Wahrheit. Die Programmleitung muss den Status ordentlich bewerten: Maße definieren, sicherstellen, dass Artefakte erstellt, geprüft, aktualisiert und zugänglich sind, widerstreitende Signale abstimmen und einen Status kommunizieren, auf den der Vorstand handeln kann, statt einer aus Optimismus zusammengesetzten Farbe.
+## Projektstatus anhand von Artefakten bewerten
 
-## Was Sie wissen müssen
+### Statusbewertung braucht Kennzahlen für echte Entscheidungen
 
-### Statusbewertung braucht für Entscheidungen definierte Maße
+**Statusbewertung braucht Kennzahlen für echte Entscheidungen**: Die Bewertung des Projektstatus beginnt damit, je Governance-Entscheidung festzulegen, was gemessen wird und warum. Das Ticketprogramm verfolgt Installationsabschluss je Bahnhof, Strombereitschaft, Schulungsabschluss, Fehleranzahlen nach Schweregrad und Ausgaben gegen Basislinie. Jede Kennzahl besitzt eine Definition, eine Quelle, eine verantwortliche Person und eine Eskalationsschwelle. Schulungsabschluss unter neunzig Prozent stoppt die Gate-Aktivierung an einem Bahnhof automatisch, eine Regel, die vor dem Konflikt vereinbart wurde.
 
-**Statusbewertung braucht für Entscheidungen definierte Maße**: Den Projektstatus zu bewerten beginnt damit zu definieren, was gemessen wird und warum, pro Entscheidung, die die Governance trifft. Das Fahrkartenprogramm verfolgt Installationsabschluss pro Station, Strombereitschaft, Schulungsabschluss, Fehlerzahlen nach Schwere und Ausgaben gegen die Basislinie. Jedes Maß trägt eine Definition, ein Quellartefakt, eine verantwortliche Person und eine Schwelle, die Eskalation auslöst. Maßdefinition verhindert das Grünwasch Muster, wo jeder Arbeitsstrom sein Lieblingsmaß berichtet. Schwellen zählen ebenso wie Definitionen: Schulung unter neunzig Prozent an einer Station pausiert ihre Schrankenaktivierung automatisch, eine Regel, die vereinbart wurde, bevor sich jemand verteidigen musste. Status wird dann zur Bewertung gegen vereinbarte Maße statt zum Erzählwettbewerb zwischen Teams.
+Beurteilen Sie Kennzahlen danach, ob Definition, Quelle, Verantwortung und Eskalationsschwelle je Maß dokumentiert sind.
 
-Beurteilen Sie Maße danach, ob Definition, Quelle, verantwortliche Person und Eskalationsschwelle pro Maß festgehalten sind.
+### Artefakte müssen erstellt, geprüft, aktuell und zugänglich sein
 
-### Artefakte müssen erstellt, geprüft, aktualisiert und zugänglich sein
+**Artefakte müssen erstellt, geprüft, aktuell und zugänglich sein**: Projektartefakte bilden die Beweisbasis des Status: Terminpläne, Protokolle, Register, Testergebnisse und Berichte. Die Gesundheitsprüfung nutzt vier Tests: erstellt (existiert das Artefakt für die behauptete Arbeit?), geprüft (hat eine zweite Person es hinterfragt?), aktuell (spiegelt es diese Woche statt letzten Monat?) und zugänglich (finden Entscheidende und Prüfende die aktuelle Version ohne Rückfrage?). Im Ticketprogramm war der Schulungstracker drei Wochen alt, und die Stromerhebung fehlte für sechs Bahnhöfe.
 
-**Artefakte müssen erstellt, geprüft, aktualisiert und zugänglich sein**: Projektartefakte sind die Belegbasis des Status: Terminpläne, Protokolle, Register, Testergebnisse und Berichte. Den Status zu bewerten umfasst, die Artefaktgesundheit an vier Prüfungen zu kontrollieren. Erstellt: Existiert das Artefakt für die behauptete Arbeit. Geprüft: Hat ein zweites Augenpaar es angefochten. Aktualisiert: Bildet es die aktuelle Woche statt den letzten Monat ab. Zugänglich: Können Entscheidungsträger und prüfende Personen die aktuelle Version finden, ohne die Autorin oder den Autor zu fragen. Das Fahrkartenprogramm findet den Schulungsverfolger drei Wochen alt und die Strombereitschaftsaufnahme für sechs Stationen fehlend, Lücken, die die Lenkungsüberraschung erklären. Artefakt Anpassung zählt auch: Eine Einführung an vierzig Stationen braucht andere Artefakte als eine Fünf Personen Studie, und überschüssige Artefakte, die niemand pflegt, sind schlimmer als ein schlanker, aktuell gehaltener Satz.
+Beurteilen Sie Artefakte unabhängig von ihren Inhaltsbehauptungen auf Erstellung, Prüfung, Aktualität und Zugänglichkeit.
 
-Beurteilen Sie Artefakte nach Erstellung, Prüfung, Aktualität und Zugänglichkeit, unabhängig von ihren Inhaltsbehauptungen geprüft.
+### Abgleich verwandelt widersprüchliche Artefakte in ein einziges Bild
 
-### Abstimmung verwandelt widerstreitende Artefakte in ein Bild
+**Abgleich verwandelt widersprüchliche Artefakte in ein einziges Bild**: Ein Abgleich vergleicht Artefakte untereinander und mit der Realität vor Ort. Lieferscheine melden vierzig gelieferte Gate-Sets. Rechnungen deuten auf Duplikate hin. Begehungen zeigen vierunddreißig installierte Sets. Der Abgleich findet sechs Sets im Depot, die auf Strom warten, eine Tatsache, die kein einzelnes Artefakt zeigte. Eine monatliche Abstimmung über Terminplan, Finanzen und Lieferung deckt solche Lücken auf und hält Diskrepanzen mit Verantwortlichen und Fristen fest.
 
-**Abstimmung verwandelt widerstreitende Artefakte in ein Bild**: Abstimmung vergleicht Artefakte miteinander und mit Realitätsprüfungen. Lieferant Lieferscheine behaupten vierzig gelieferte Schrankensätze. Das Rechnungsmuster legt Duplikate nahe. Standortaufnahmen zeigen vierunddreißig installiert. Diese drei Quellen abzustimmen verortet sechs Sätze in einem Depot, das auf Stromanschluss wartet, eine Tatsache, die keines der Artefakte allein aussagte. Die Projektleitung führt eine monatliche Abstimmung über Terminplan, Finanzen und Lieferartefakte ein und protokolliert Diskrepanzen mit verantwortlichen Personen und Lösungsdaten. Abstimmung gilt auch für Maße: Ausgaben Fertigstellungswert gegen physischen Abschluss prüft auf Phantomfortschritt. Ein abgestimmtes Statusbild, mit offen aufgelisteten Diskrepanzen, ist es, was die Governance tatsächlich braucht. Polierte Übereinstimmung zwischen Artefakten ist verdächtig, bis Abstimmung beweist, dass sie verdient ist.
+Beurteilen Sie den Abgleich danach, ob Abweichungen zwischen Artefakten mit Verantwortung und Lösungsdatum protokolliert werden.
 
-Beurteilen Sie die Abstimmung danach, ob artefaktübergreifende Diskrepanzen mit verantwortlichen Personen protokolliert und zu Daten beseitigt werden.
+### Kommunikation und Artefaktprüfung halten den Status glaubwürdig
 
-### Kommunikation und Artefaktprüfung halten den Status vertrauenswürdig
+**Kommunikation und Artefaktprüfung halten den Status glaubwürdig**: Statuskommunikation zeigt das abgeglichene Bild samt Abweichungen, Ursachen und offenen Entscheidungen. Das Ministeriumspaket beginnt mit drei roten Bahnhöfen, dem gerissenen Schulungsschwellenwert und dem Depotfund, jeweils verknüpft mit den zugrunde liegenden Artefakten. Zugleich prüft die Leitung, welche Artefakte wirklich genutzt werden, und streicht überflüssige Dokumente, damit das System schlank und ehrlich bleibt.
 
-**Kommunikation und Artefaktprüfung halten den Status vertrauenswürdig**: Status zu kommunizieren bedeutet, das abgestimmte Bild mit Abweichung, Ursachen und erforderlichen Entscheidungen in dem Format vorzustellen, das die Governance nutzt. Das Ministeriumspaket führt mit drei roten Stationen, dem Bruch der Schulungsschwelle und dem Depot Hardwarebefund, jeweils an seine abstimmenden Artefakte gebunden. Die Projektleitung prüft auch die Wirksamkeit der Artefaktverwaltung selbst: welche Artefakte Entscheidungsträger tatsächlich nutzen, welche nur der Form wegen gepflegt werden und welche völlig fehlen. Ungenutzte Artefakte aufzugeben und fehlende hinzuzufügen hält das System schlank und ehrlich. Vertrauenswürdiger Status ist ein gepflegtes System und keine monatliche Schreibübung, und seine Pflegekosten werden beim ersten Mal zurückgezahlt, wenn eine Überraschung verhindert wird.
+Beurteilen Sie die Kommunikation danach, ob das Paket abgeglichene Abweichungen und Entscheidungen vor der Ampelzusammenfassung zeigt.
 
-Beurteilen Sie die Kommunikation danach, ob das Paket abgestimmte Diskrepanzen und Entscheidungen vor der Farbzusammenfassung ans Licht bringt.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für das abgestimmte Statuspaket und die Artefaktprüfung erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Fortschrittsfakten von Optimismus trennen
 
-## So funktioniert es in der Praxis
+Bewerten Sie den Status des Ticketrollouts an vierzig Bahnhöfen und gleichen Sie die widersprüchlichen Artefakte vor der Lenkungssitzung ab.
 
-Bewerten Sie den Status der Fahrkarteneinführung an vierzig Stationen und stimmen Sie die widerstreitenden Artefakte vor der Lenkungsbesprechung ab.
-
-1. Definieren Sie den Satz der Statusmaße mit Definitionen, Quellen, verantwortlichen Personen und Eskalationsschwellen.
-2. Prüfen Sie Artefakte gegen Erstellung, Prüfung, Aktualität und Zugänglichkeit und reparieren Sie gefundene Lücken.
-3. Stimmen Sie Terminplan, Finanz, Liefer und Schulungsartefakte Station für Station ab und protokollieren Sie Diskrepanzen.
-4. Verifizieren Sie den physischen Abschluss gegen Ausgabenbehauptungen für eine Stichprobe von Stationen.
-5. Bauen Sie das Lenkungspaket aus dem abgestimmten Bild, führend mit Brüchen und erforderlichen Entscheidungen.
-6. Prüfen Sie, welche Artefakte ihre Pflege verdienen, und geben Sie auf oder fügen Sie entsprechend hinzu.
+1. Definieren Sie das Statuskennzahlenset mit Definitionen, Quellen, Verantwortlichen und Eskalationsschwellen.
+2. Prüfen Sie Artefakte auf Erstellung, Prüfung, Aktualität und Zugänglichkeit und beheben Sie gefundene Lücken.
+3. Gleichen Sie Terminplan, Finanzen, Lieferung und Schulung Bahnhof für Bahnhof ab und protokollieren Sie Diskrepanzen.
+4. Prüfen Sie den physischen Fortschritt an einer Bahnhofs-Stichprobe gegen die Ausgabenmeldungen.
+5. Bauen Sie das Lenkungspaket auf dem abgeglichenen Bild auf und stellen Sie Verstöße und Entscheidungen nach vorn.
+6. Prüfen Sie, welche Artefakte ihren Pflegeaufwand rechtfertigen, und streichen oder ergänzen Sie entsprechend.
 
 ```text
 reconciliation extract (station group north)
@@ -58,34 +73,41 @@ status decision: 3 stations red, activation paused, duplicate invoice disputed
 artifact fixes: weekly tracker update owner named, power surveys for 6 stations
 ```
 
-Die Abstimmung erklärt das Versagen des grünen Pakets in einer Ansicht. Hardware existiert, sitzt aber ohne Strom, Schulungsbelege sind alt genau dort, wo sich das Risiko konzentriert, und Finanzartefakte fangen ein Duplikat, das die Lieferscheine verbergen. Jede Diskrepanz trägt eine verantwortliche Person und eine Statusfolge, besonders die an die vereinbarte Schulungsschwelle gebundene Aktivierungspause. Der Vorstand erhält Entscheidungen statt Farben, was der Punkt der Statusbewertung überhaupt ist.
+Der Abgleich erklärt das Versagen des grünen Pakets auf einen Blick. Hardware existiert, wartet aber ohne Strom; Schulungsdaten sind genau am Risikoort veraltet; Finanzdaten fangen drei Doppelabrechnungen ab. Der Vorstand erhält konkrete Entscheidungen statt bloßer Ampelfarben.
 
-| Artefakt | Behauptung | Abgestimmte Wahrheit |
+| Artefakt | Behauptung | Abgeglichene Wahrheit |
 |---|---|---|
 | Lieferscheine | 40 geliefert | 34 installiert, 6 warten auf Strom |
-| Schulungsverfolger | Vollständig | Alt, 11 Stationen unter Schwelle |
-| Rechnungen | Pro Lieferung | 3 doppelte Belastungen bestritten |
+| Schulungstracker | Vollständig | Veraltet, 11 Bahnhöfe unter Schwelle |
+| Rechnungen | Je Lieferung | 3 Doppelberechnungen bestritten |
 
-## Häufige Fehler
+## Praktische Stolpersteine in der Umsetzung
 
-- **Status durch Erzählung.** Aus Optimismus zusammengesetzte Arbeitsstromfarben verbergen die Stationsrealität.
-- **Einmal erstellte Artefakte.** Veraltete Verfolger, die Entscheidungen steuern, erzeugen selbstbewusste Falschheit.
-- **Einquellen Vertrauen.** Lieferscheine, Rechnungen und Aufnahmen müssen sich abstimmen, bevor Status geglaubt wird.
-- **Maße ohne Schwellen.** Maße, die nichts auslösen, werden zu Besprechungsdekoration.
-- **Artefakt Aufblähung.** Ungepflegter Überschuss verbirgt die wenigen Artefakte, die zählen, in Ablagegeräusch.
+- **Status als Erzählung.** Aus Optimismus zusammengestellte Ampeln verdecken die Realität am Bahnhof.
+- **Artefakte einmalig erstellen.** Veraltete Tracker produzieren sichere Fehlentscheidungen.
+- **Einer einzigen Quelle trauen.** Lieferscheine, Rechnungen und Begehungen müssen zusammenpassen.
+- **Kennzahlen ohne Schwellenwert.** Maße ohne Auslöser sind bloße Meeting-Dekoration.
+- **Artefaktflut.** Ungepflegtes Übermaß versteckt die wenigen wichtigen Unterlagen im Rauschen.
 
-## Prüfungsschwerpunkt
+:::predict Eine technische Leitung meldet eine Aufgabe in drei Wochenberichten in Folge als „90 % fertig“. Welche objektive Prüfung durchbricht subjektive Statusmeldungen?
+Knüpfen Sie Fortschrittsmeldungen an **prüfbare Fertigstellungskriterien** (lauffähige Demo, bestandene Testsuite, unterzeichnetes Peer-Review oder binäre 0/100- bzw. 50/50-Meilensteinregeln) statt an gefühlte Prozentzahlen.
+:::
 
-- Definieren Sie Maße nach den Governanceentscheidungen, denen sie dienen, mit Schwellen.
-- Prüfen Sie Artefakte auf Erstellung, Prüfung, Aktualität und Zugänglichkeit, angepasst an die Projektgröße.
-- Stimmen Sie Artefakte gegeneinander und gegen die physische Realität ab und protokollieren Sie Diskrepanzen mit verantwortlichen Personen.
-- Kommunizieren Sie abgestimmten Status mit Brüchen und Entscheidungen zuerst, Farben danach.
+:::warning Trends früh markieren, nicht nur Einzelbilder
+Eine Woche geringer Abweichung kann Rauschen sein; drei Wochen in Folge fallender `SPI` oder wachsender Fehlerstau zeigen einen systemischen Trend, der Ursachenanalyse und Gegensteuern verlangt.
+:::
 
-## Zusammenfassung
+### Visuelle Radiatoren für gemeinsame Statusklarheit nutzen
 
-- Statusbewertung braucht für Entscheidungen definierte Maße: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Artefakte müssen erstellt, geprüft, aktualisiert und zugänglich sein: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Abstimmung verwandelt widerstreitende Artefakte in ein Bild: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Kommunikation und Artefaktprüfung halten den Status vertrauenswürdig: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie das abgestimmte Statuspaket und die Artefaktprüfung in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Gemeinsame Dashboards, Kanban-Boards, Burnup-Diagramme und knappe Meilenstein-Tracker erlauben Stakeholdern laufende Einsicht in geprüften Fortschritt statt auf wöchentliche Präsentationen zu warten. Eine einzige transparente Datenquelle senkt den Berichtsaufwand und lenkt Sitzungen auf Entscheidungen und Blocker.
+
+### Den Lenkungsbericht mit Bahnhofsdaten schließen
+
+Die Programmleitung verantwortet das abgeglichene Statuspaket. Bahnhofsleitungen verantworten Installation und Strombereitschaft; die Schulungsleitung verantwortet den aktuellen Tracker; Finanzen verantwortet den Rechnungsabgleich; und der Lieferant muss auf die drei vermuteten Doppelberechnungen antworten. Der Auszug zeigt 40 gemeldete Gate-Sets, 34 installierte, sechs wartend auf Strom, einen drei Wochen alten Tracker, 11 Bahnhöfe unter 90 Prozent und drei rote Bahnhöfe. Halten Sie diese Kennzahlen getrennt, solange keine Bahnhofstabelle Überschneidungen belegt. Die Aktivierungsverantwortung pausiert die drei roten Bahnhöfe und meldet geänderte Zahlen erst nach vollständigem Abgleich.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Kennzahlen nach den unterstützten Governance-Entscheidungen mit Schwellenwerten definieren.
+- Artefakte passend zur Projektgröße auf Erstellung, Prüfung, Aktualität und Zugänglichkeit testen.
+- Artefakte untereinander und gegen die physische Realität abgleichen und Abweichungen verantwortet erfassen.
+- Abgeglichenen Status mit Verstößen und Entscheidungen vor den Ampelfarben berichten.
+:::

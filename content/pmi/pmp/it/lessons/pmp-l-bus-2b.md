@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
 lang: it
 title: "Pianificare e gestire la conformità: conseguenze e misurazione"
-summary: "Analizzi le conseguenze della non conformità, agisca sulle esigenze e misuri l'estensione della conformità."
+summary: "Analizzare le conseguenze della non conformità, intervenire sulle esigenze e misurare l'estensione della conformità."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Scenario di progetto
+Quattro mesi prima dell'apertura della linea di confezionamento, un pre-audit rileva tre lacune. L'artwork dell'etichettatura allergeni su una famiglia di prodotti è privo di un'avvertenza obbligatoria. I turni notturni del personale interinale superano i calcoli dell'orario di lavoro in due settimane del piano turni. I registri di tracciabilità esistono per gli ingredienti ma si interrompono al ciclo di rilavorazione, quindi una simulazione di richiamo non riesce a identificare i pallet coinvolti. Il codice del distributore rende la lacuna sull'etichetta un rischio di esclusione dal listino, il diritto del lavoro rende i turni un rischio di sanzione e la normativa alimentare rende la tracciabilità un divieto operativo. Il project manager deve analizzare le conseguenze per ciascuna lacuna, decidere azioni proporzionate e misurare in modo credibile il grado di conformità prima dell'apertura.
+:::
 
-Quattro mesi prima dell'apertura della linea di confezionamento, un pre audit trova tre lacune. La grafica di etichettatura degli allergeni su una famiglia di prodotti manca di un avviso obbligatorio. I turni notturni del personale interinale superano i calcoli dell'orario di lavoro in due settimane del programma. I registri di tracciabilità esistono per gli ingredienti ma si interrompono al ciclo di rilavorazione, così un richiamo simulato non riesce a identificare i pallet colpiti. Il codice del dettagliante rende la lacuna di etichettatura un rischio di delisting, il diritto del lavoro rende il programma un rischio di sanzioni e il diritto sulla sicurezza alimentare rende la tracciabilità un divieto operativo. Il responsabile del progetto deve analizzare le conseguenze per lacuna, decidere azioni proporzionate alla conseguenza e misurare in modo credibile l'estensione della conformità prima dell'apertura.
-
-## Cosa è necessario sapere
+## Conseguenze della conformità e misurazione
 
 ### L'analisi delle conseguenze dimensiona ogni violazione prima di agire
 
-**L'analisi delle conseguenze dimensiona ogni violazione prima di agire**: Analizzare le conseguenze della non conformità esamina sanzioni legali, divieto operativo, rimedi contrattuali, perdita di ricavi e danno reputazionale per lacuna. La lacuna di etichettatura rischia il delisting da parte del dettagliante di una famiglia. La lacuna del programma rischia sanzioni regolamentari e cambiamenti forzati del personale. L'interruzione di tracciabilità rischia che alla linea sia vietato operare finché la capacità di richiamo non sia dimostrata, la conseguenza più grave pur suonando più tecnica. Il dimensionamento delle conseguenze ordina la risposta: la correzione di tracciabilità ottiene priorità progettuale e budget per straordinari, il programma ottiene revisione immediata del modello, l'etichettatura ottiene correzione della grafica dentro il ciclo di approvazione. Senza analisi delle conseguenze, i team correggono prima la lacuna più facile e incontrano l'audit con quella fatale intatta.
+**L'analisi delle conseguenze dimensiona ogni violazione prima di agire**: analizzare le conseguenze della non conformità esamina sanzioni legali, divieto operativo, rimedi contrattuali, perdita di ricavi e danno reputazionale per ciascuna lacuna. La lacuna sull'etichetta rischia il delisting di una famiglia da parte del distributore. La lacuna sui turni rischia sanzioni regolatorie e modifiche forzate del personale. L'interruzione della tracciabilità rischia il blocco operativo della linea finché non viene dimostrata la capacità di richiamo: la conseguenza più grave, sebbene sembri la più tecnica. Il dimensionamento delle conseguenze ordina la risposta: la tracciabilità ottiene priorità progettuale e budget di straordinari, i turni ottengono una revisione immediata dello schema e l'etichetta ottiene la correzione grafica nel ciclo approvativo. Senza analisi delle conseguenze, i team risolvono prima la lacuna più facile e affrontano l'audit con quella fatale ancora aperta.
 
-Valuti l'analisi delle conseguenze in base al fatto che effetti su sanzioni, divieto, contratto e ricavi siano dimensionati per lacuna.
+Valuti l'analisi verificando se effetti di sanzione, divieto, contratto e ricavi sono dimensionati per ciascuna lacuna.
 
-### Le azioni sono proporzionate a conseguenza e causa
+### Le azioni sono proporzionate alla conseguenza e alla causa
 
-**Le azioni sono proporzionate a conseguenza e causa**: Determini le azioni necessarie per lacuna in base alla causa, non per rimedio generico. La correzione della grafica richiede l'autorità di approvazione e una decisione di ristampa. Il programma richiede riprogettazione del modello con il consulente del lavoro che verifica i calcoli, non esortazioni ai responsabili. La tracciabilità richiede riprogettazione della registrazione del ciclo di rilavorazione, verificata con richiamo simulato. Ogni azione porta responsabile, data e metodo di verifica. La disciplina sulla causa radice conta perché i sintomi ricorrono quando le cause restano. Una correzione di etichettatura che corregge solo questa grafica lascia invariato il gate di approvazione che l'ha lasciata passare, garantendo che la prossima famiglia fallisca nello stesso modo. Le azioni verificate con nuovo collaudo chiudono le lacune. Le azioni verificate con rassicurazione le riaprono in audit.
+**Le azioni sono proporzionate alla conseguenza e alla causa**: determini le azioni necessarie per ogni lacuna partendo dalla causa, non con correzioni generiche. La correzione grafica richiede l'autorità di approvazione e una decisione di ristampa. I turni richiedono la riprogettazione dello schema con il consulente del lavoro che verifica i calcoli, non semplici esortazioni ai manager. La tracciabilità richiede la riprogettazione della registrazione del ciclo di rilavorazione, verificata tramite simulazione di richiamo. Ogni azione riporta proprietario, data e metodo di verifica. La disciplina della causa radice conta perché i sintomi si ripresentano se le cause restano. Una correzione grafica che sistema solo questa etichetta lascia invariato il gate approvativo che l'ha lasciata passare, garantendo che la famiglia successiva fallisca allo stesso modo. Le azioni verificate da nuovo test chiudono le lacune; quelle verificate solo da dichiarazione le riaprono in audit.
 
-Valuti le azioni in base al fatto che causa, responsabile, data e test di verifica siano registrati per lacuna.
+Valuti le azioni verificando se causa, proprietario, data e test di verifica sono registrati per ciascuna lacuna.
 
-### L'estensione della conformità è misurata, non dichiarata
+### Il grado di conformità si misura, non si dichiara
 
-**L'estensione della conformità è misurata, non dichiarata**: Misurare l'estensione della conformità campiona le prove rispetto a ogni requisito su una scala definita: completamente conforme con prove, conforme per progettazione in attesa di verifica, parziale con rimedio datato o non conforme. Il programma di confezionamento misura riga per riga su quarantadue requisiti, riportando conteggi e lacune pesate per conseguenza. Il richiamo simulato diventa la misura di tracciabilità: pallet identificati entro il tempo obiettivo o no. La conformità del programma misura le ore calcolate per lavoratore per settimana dal sistema reale dei programmi, non dalla politica pianificata. La misurazione converte il reporting al comitato da asserzione a prova, e mostra la decisione di apertura poggiata su prove campionate tra le categorie invece che sull'assenza di reclami.
+**Il grado di conformità si misura, non si dichiara**: misurare l'estensione della conformità campiona evidenze rispetto a ogni requisito su una scala definita: pienamente conforme con evidenza, conforme per progettazione in attesa di verifica, parziale con rimedio datato o non conforme. Il programma di confezionamento misura riga per riga su quarantadue requisiti, riportando conteggi e lacune ponderate per conseguenza. La simulazione di richiamo diventa la misura della tracciabilità: pallet identificati entro il tempo obiettivo oppure no. La conformità dei turni misura le ore calcolate per lavoratore a settimana dal sistema reale dei turni, non dalla politica pianificata. La misurazione trasforma il reporting al consiglio da affermazione a evidenza e dimostra che la decisione di apertura si basa su prove campionate attraverso le categorie anziché sull'assenza di reclami.
 
-Valuti la misurazione in base al fatto che prove campionate per requisito sostengano l'estensione riportata.
+Valuti la misurazione verificando se evidenze campionate per requisito supportano l'estensione riportata.
 
 ### La non conformità residua è governata apertamente fino alla chiusura
 
-**La non conformità residua è governata apertamente fino alla chiusura**: Alcune lacune non possono chiudersi prima dell'apertura senza distruggere il progetto, e la governance deve portarle apertamente. Il programma registra gli elementi residui con controlli intermedi: ore interinali dei turni notturni limitate da allarme di sistema, famiglia di prodotti colpita trattenuta dal listing finché la grafica non è approvata, pallet di rilavorazione in quarantena in attesa di verifica di tracciabilità. Ogni residuo porta una condizione di scadenza che forza chiusura o escalation. La governance aperta protegge l'azienda in sede di enforcement, perché la gestione dimostrabile di lacune note si legge diversamente dall'occultamento. Protegge anche la decisione di apertura: il comitato sa esattamente quali rischi ha accettato, per quanto e quali prove li ritireranno.
+**La non conformità residua è governata apertamente fino alla chiusura**: alcune lacune non possono essere chiuse prima dell'apertura senza compromettere il progetto, e la governance deve gestirle alla luce del sole. Il programma registra le voci residue con controlli provvisori: ore notturne degli interinali bloccate da un avviso di sistema, famiglia di prodotti interessata tenuta fuori dal listino fino all'approvazione dell'artwork, pallet rilavorati in quarantena in attesa di verifica della tracciabilità. Ciascun residuo porta una condizione di scadenza che impone chiusura o escalation. La governance aperta tutela l'azienda in sede ispettiva, perché la gestione dimostrabile di lacune note ha un peso molto diverso dall'occultamento. Protegge inoltre la decisione di apertura: il consiglio sa esattamente quali rischi ha accettato, per quanto tempo e quali evidenze li estingueranno.
 
-Valuti la governance dei residui in base al fatto che controlli intermedi, condizioni di scadenza e responsabili siano registrati per lacuna aperta.
+Valuti la governance dei residui verificando se controlli provvisori, condizioni di scadenza e proprietari sono registrati per ogni lacuna aperta.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per misurazione di conformità e controlli sui residui e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
 
-## Come funziona nella pratica
+## Dimostrare l'aderenza tramite evidenze di audit
 
-Risponda alle lacune del pre audit della linea di confezionamento con analisi delle conseguenze, azioni correttive ed estensione misurata della conformità.
+Rispondere alle lacune del pre-audit della linea di confezionamento con analisi delle conseguenze, azioni correttive e misura della conformità.
 
-1. Dimensioni le conseguenze per lacuna tra sanzioni, divieto, contratto e ricavi, e ordini la risposta.
-2. Assegni azioni basate sulla causa con responsabili, date e test di verifica incluso il richiamo simulato.
-3. Misuri l'estensione della conformità requisito per requisito da prove campionate, pesata per conseguenza.
-4. Collochi le lacune residue sotto controlli intermedi con condizioni di scadenza e inneschi di escalation.
-5. Riporti la posizione misurata al comitato di apertura dichiarando le fonti di prova.
-6. Chiuda e ricollaudi ogni lacuna, aggiornando il registro finché gli elementi residui arrivano a zero o a scadenza accettata.
+1. Dimensionare le conseguenze per lacuna su sanzioni, divieto, contratto e ricavi e ordinare la risposta.
+2. Assegnare azioni basate sulla causa con proprietari, date e test di verifica inclusa la simulazione di richiamo.
+3. Misurare il grado di conformità requisito per requisito su evidenze campionate, ponderate per conseguenza.
+4. Sottoporre le lacune residue a controlli provvisori con condizioni di scadenza e trigger di escalation.
+5. Riferire la posizione misurata al consiglio di apertura indicando le fonti di evidenza.
+6. Chiudere e rieseguire il test di ogni lacuna, aggiornando il registro fino ad azzerare i residui o raggiungere una scadenza accettata.
 
 ```text
 compliance measurement (extract, pre opening)
@@ -58,34 +73,53 @@ roster: 2 weeks breach calculated, pattern revised, system alert live
 residuals: 3 items under interim controls with expiry dates
 ```
 
-La misurazione sostituisce la fiducia di apertura con estensione campionata. I tempi del richiamo simulato rendono la tracciabilità un verdetto basato su prove invece di una intenzione progettuale, e la decisione di trattenere la linea segue onestamente l'analisi delle conseguenze. I controlli intermedi mantengono il rischio residuo governato e datato invece che dimenticato. Il comitato apre a occhi aperti: trentacinque requisiti provati, sette elementi gestiti da un piano pesato per conseguenza, zero elementi nascosti.
+La misurazione sostituisce la fiducia dell'apertura con un'estensione campionata. I tempi della simulazione di richiamo rendono la tracciabilità un verdetto basato su evidenze anziché un'intenzione progettuale, e il fermo linea discende onestamente dall'analisi delle conseguenze. I controlli provvisori mantengono il rischio residuo governato e datato anziché dimenticato. Il consiglio apre a occhi aperti: trentacinque requisiti documentati, sette voci gestite con un piano ponderato per conseguenza, zero voci nascoste.
 
-| Lacuna | Conseguenza | Controllo intermedio |
+| Lacuna | Conseguenza | Controllo provvisorio |
 |---|---|---|
-| Interruzione di tracciabilità | Operatività vietata | Linea trattenuta, rilavorazione in quarantena |
-| Grafica allergeni | Perdita di listing | Famiglia trattenuta dal lancio |
-| Ore del programma | Sanzione statutaria | Modello rivisto, allarme di sistema |
+| Interruzione tracciabilità | Operatività vietata | Linea ferma, rilavorati in quarantena |
+| Artwork allergeni | Perdita referenziazione | Famiglia esclusa dal lancio |
+| Ore piano turni | Sanzione di legge | Schema rivisto, avviso di sistema |
 
-## Errori comuni
+## Trappole di delivery da monitorare
 
-- **Correzione più facile prima.** Chiudere lacune banali mentre quelle fatali invecchiano garantisce il fallimento dell'atteggiamento in audit.
-- **Rassicurazione come verifica.** Non ricollaudare nulla e credere ai piani riapre le lacune in sede di enforcement.
-- **Estensione per dichiarazione.** Percentuali del comitato senza prove campionate fuorviano le decisioni di apertura.
-- **Residui occultati.** Lacune note nascoste alla governance diventano colpevolezza quando scoperte.
-- **Solo correzioni dei sintomi.** Gate di approvazione invariati riproducono la stessa violazione al prodotto successivo.
+- **Prima la correzione più facile.** Chiudere lacune banali mentre quelle fatali restano aperte garantisce il fallimento in audit.
+- **Dichiarazione al posto della verifica.** Non ritestare nulla e fidarsi dei piani riapre le lacune in sede ispettiva.
+- **Estensione per dichiarazione.** Percentuali al consiglio senza evidenze campionate fuorviano le decisioni di apertura.
+- **Residui nascosti.** Lacune note occultate alla governance diventano colpa aggravata quando emergono.
+- **Solo correzioni sintomatiche.** Gate approvativi invariati riproducono la stessa violazione sul prodotto successivo.
 
-## Focus sull'esame
+:::predict Un revisore esterno chiede prova che ogni rilascio dell'ultimo trimestre abbia superato i controlli di accessibilità e conservazione dati. Il Suo team afferma "li eseguiamo sempre", ma non conserva registrazioni. Qual è il rischio di conformità?
+La conformità non verificabile equivale a non conformità durante gli audit formali. Automatizzi la raccolta leggera delle evidenze (report di test, timestamp di approvazione, log di firma, metriche energetiche o di carbonio ove richiesto) in ogni flusso di rilascio così da mantenere prove sempre pronte per l'audit.
+:::
 
-- Dimensioni le conseguenze per violazione tra sanzione, divieto, contratto e ricavi.
-- Agisca sulle cause con responsabili, date e test di verifica per lacuna.
-- Misuri l'estensione della conformità da prove campionate, requisito per requisito.
-- Governi i residui apertamente con controlli intermedi e condizioni di scadenza.
+:::warning Misurare i trend di conformità, non solo esiti binari superato/fallito
+Monitorare mancati incidenti ripetuti, tempi di ciclo di bonifica e controlli derogati rivela precocemente lacune sistemiche di processo prima che una svista minore degeneri in sanzioni normative o danno reputazionale.
+:::
 
-## Riepilogo
+### Costruire una prontezza continua all'audit
 
-- L'analisi delle conseguenze dimensiona ogni violazione prima di agire: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le azioni sono proporzionate a conseguenza e causa: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'estensione della conformità è misurata, non dichiarata: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La non conformità residua è governata apertamente fino alla chiusura: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla misurazione di conformità e sui controlli dei residui in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+Si prepari agli audit esterni con continuità anziché correre l'ultima settimana prima del lancio. Integri la verifica di conformità direttamente nei controlli CI/CD, nei pacchetti di onboarding dei fornitori e nelle checklist di accettazione delle milestone. Quando viene concessa un'eccezione o deroga temporanea, registri l'autorità approvante, il controllo compensativo e una data di scadenza ferma affinché la bonifica non si fermi silenziosamente dopo il go-live.
+
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
+- Dimensionare le conseguenze per violazione su sanzione, divieto, contratto e ricavi.
+- Intervenire sulle cause con proprietari, date e test di verifica per lacuna.
+- Misurare il grado di conformità da evidenze campionate, requisito per requisito.
+- Governare i residui apertamente con controlli provvisori e condizioni di scadenza.
+:::
+
+
+### Decisione di apertura: rendere visibili evidenze e autorità
+
+Il consiglio di apertura dovrebbe ricevere uno stato di conformità datato con una riga per requisito e una riga separata per ciascun campione di evidenza. Nel registro illustrativo di 42 voci, 35 dispongono di evidenze, cinque hanno un rimedio datato e due risultano attualmente non conformi. Questi conteggi descrivono solo lo stato: non sono una percentuale di superamento a meno che l'organizzazione non abbia definito un denominatore significativo e il trattamento dello stato parziale. L'esito della simulazione di richiamo è sei ore rispetto a un obiettivo illustrativo di due ore. Il verbale di prova deve indicare lotto, orari di inizio e fine, registri esaminati, pallet localizzati, lacune, osservatore ed esito del nuovo test. Finché l'autorità responsabile non accetta il risultato rispetto al requisito reale, il progetto non deve definirlo conforme.
+
+Il documento decisionale del consiglio separa le determinazioni legali o regolatorie dai controlli di progetto. Un project manager può raccomandare di sospendere una famiglia di prodotti, assegnare un'azione correttiva o richiedere una decisione al ruolo autorizzato, ma non deve affermare che una linea è legalmente vietata a operare se non lo stabilisce l'autorità competente o una fonte verificata. Dove fonte o applicabilità sono ancora in verifica, contrassegni lo stato come irrisolto e mantenga l'attività interessata sotto un fermo prudenziale approvato dall'organizzazione. Registri decisore, motivazione, condizioni e data di scadenza o revisione.
+
+Per ogni voce parziale, il proprietario presenta causa radice, contenimento, azione correttiva, evidenze richieste per la chiusura e data del nuovo test. Il responsabile qualità verifica le evidenze di chiusura in modo indipendente rispetto a chi ha eseguito la correzione laddove i controlli del progetto richiedano separazione. Il consiglio segue giorni di apertura, voci scadute, rilievi ripetuti e tasso di superamento dei nuovi test. Queste misure operative indicano se la bonifica avanza, ma non sostituiscono una determinazione competente di conformità.
+
+I conteggi, il risultato di richiamo di sei ore, l'obiettivo di due ore, il rischio di delisting e le conseguenze operative di questo esempio sono illustrativi. Non sono soglie legali, regolatorie, del distributore o PMI confermate. Confermi requisiti applicabili e autorità decisionale prima di utilizzarli per una decisione di apertura reale.
+
+## Nota sulla fonte
+
+La [pagina di aggiornamento dell'esame PMP di PMI](https://www.pmi.org/certifications/project-management-pmp/new-exam) fornisce il contesto di versione d'esame. Misurazioni e soglie sono ipotesi per l'esercizio. Stabilisca lo stato effettivo di conformità e le conseguenze utilizzando fonti autorevoli vigenti e la revisione specialistica autorizzata dall'organizzazione.

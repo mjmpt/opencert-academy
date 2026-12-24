@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
 lang: de
-title: "Compliance planen und verwalten: Folgen und Messung"
-summary: "Analysieren Sie Folgen von Nichtcompliance, handeln Sie bei Bedarfen und messen Sie das Ausmaß der Compliance."
+title: "Compliance planen und steuern: Folgen und Messung"
+summary: "Analysieren Sie die Folgen von Verstößen, ergreifen Sie verhältnismäßige Maßnahmen und messen Sie den Grad der Compliance."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Vier Monate vor Eröffnung der Verpackungslinie findet ein Voraudit drei Lücken. Der Allergenkennzeichnung einer Produktfamilie fehlt ein vorgeschriebener Warnhinweis. Nachtschichten für Leiharbeitskräfte überschreiten in zwei Wochen des Dienstplans die Arbeitszeitberechnungen. Rückverfolgbarkeitsdaten existieren für Rohstoffe, brechen aber in der Nacharbeitsschleife ab, sodass ein simulierter Rückruf betroffene Paletten nicht identifizieren kann. Der Handelskodex macht die Kennzeichnungslücke zum Listungsrisiko, das Arbeitsrecht macht den Dienstplan zum Bußgeldrisiko, und das Lebensmittelrecht macht die Rückverfolgbarkeit zum Betriebsverbot. Die Projektleitung muss die Folgen je Lücke analysieren, verhältnismäßige Maßnahmen festlegen und den Compliance-Grad vor der Eröffnung glaubwürdig messen.
+:::
 
-Vier Monate vor der Eröffnung der Verpackungslinie findet eine Vorprüfung drei Lücken. Das Allergenkennzeichnungs Artwork auf einer Produktfamilie fehlt eine erforderliche Warnung. Nachtschichten für Zeitarbeitspersonal überschreiten in zwei Wochen des Dienstplans die Arbeitszeitberechnungen. Rückverfolgbarkeitsdatensätze existieren für Zutaten, brechen aber an der Nacharbeitsschleife, sodass ein Scheinrückruf betroffene Paletten nicht identifizieren kann. Der Händlerkodex macht die Kennzeichnungslücke zum Listungsrisiko, Arbeitsrecht macht den Dienstplan zum Strafenrisiko, und Lebensmittelsicherheitsrecht macht Rückverfolgbarkeit zum Betriebsverbot. Die Projektleitung muss Folgen pro Lücke analysieren, Maßnahmen verhältnismäßig zur Folge entscheiden und das Ausmaß der Compliance vor der Eröffnung glaubwürdig messen.
+## Folgen von Verstößen und Compliance-Messung
 
-## Was Sie wissen müssen
+### Die Folgenanalyse bewertet jeden Verstoß vor dem Handeln
 
-### Folgenanalyse bemisst jeden Bruch, bevor gehandelt wird
+**Die Folgenanalyse bewertet jeden Verstoß vor dem Handeln**: Die Analyse von Folgen fehlender Compliance untersucht gesetzliche Strafen, Betriebsverbote, Vertragsstrafen, Umsatzverluste und Reputationsschäden je Lücke. Die Kennzeichnungslücke gefährdet die Listung einer Produktfamilie beim Handel. Die Dienstplanlücke birgt behördliche Strafen und erzwungene Personalumstellungen. Der Bruch der Rückverfolgbarkeit riskiert ein Betriebsverbot der Linie, bis die Rückruffähigkeit nachgewiesen ist. Das ist die gravierendste Folge, obwohl sie am technischsten klingt. Die Folgenabschätzung ordnet die Reihenfolge der Reaktionen: Die Rückverfolgbarkeit erhält Entwurfspriorität und Überstundenbudget, der Dienstplan erhält sofortige Umplanung, die Kennzeichnung eine Druckvorlagenkorrektur im Freigabezyklus. Ohne Folgenanalyse beheben Teams zuerst die leichteste Lücke und laufen mit der fatalen ins Audit.
 
-**Folgenanalyse bemisst jeden Bruch, bevor gehandelt wird**: Die Folgen von Nichtcompliance zu analysieren untersucht gesetzliche Strafen, Betriebsverbot, Vertragsrechtsbehelfe, Umsatzverlust und Rufschaden pro Lücke. Die Kennzeichnungslücke riskiert Händler Auslistung einer Familie. Die Dienstplanlücke riskiert aufsichtsrechtliche Strafen und erzwungene Personaländerungen. Der Rückverfolgbarkeitsbruch riskiert, dass die Linie vom Betrieb ausgeschlossen wird, bis Rückruffähigkeit bewiesen ist, die schwerwiegendste Folge, obwohl sie am technischsten klingt. Folgenbemessung ordnet die Reaktion: Die Rückverfolgbarkeitskorrektur erhält Gestaltungsvorrang und Überstundenbudget, der Dienstplan erhält sofortige Musterrevision, die Kennzeichnung erhält Artworkkorrektur innerhalb des Genehmigungszyklus. Ohne Folgenanalyse korrigieren Teams zuerst die leichteste Lücke und treffen die Prüfung mit der tödlichen unberührt.
-
-Beurteilen Sie die Folgenanalyse danach, ob Strafen, Verbot, Vertrag und Umsatzwirkungen pro Lücke bemessen werden.
+Beurteilen Sie die Folgenanalyse danach, ob Strafen, Verbote, Vertrags- und Umsatzeffekte je Lücke bewertet sind.
 
 ### Maßnahmen sind verhältnismäßig zu Folge und Ursache
 
-**Maßnahmen sind verhältnismäßig zu Folge und Ursache**: Bestimmen Sie notwendige Maßnahmen pro Lücke nach Ursache und nicht nach generischer Sanierung. Artworkkorrektur braucht die Genehmigungsbehörde und eine Nachdruckentscheidung. Der Dienstplan braucht Musterneugestaltung mit der Arbeitsberatung, die Berechnungen prüft, und keine Ermahnung an Leitungen. Rückverfolgbarkeit braucht Neugestaltung der Aufzeichnung der Nacharbeitsschleife, getestet durch Scheinrückruf. Jede Maßnahme trägt verantwortliche Person, Datum und Verifizierungsmethode. Grundursachendisziplin zählt, weil Symptome wiederkehren, wenn Ursachen bleiben. Eine Kennzeichnungs Korrektur, die nur dieses Artwork korrigiert, lässt das Genehmigungstor, das es durchließ, unverändert und garantiert, dass die nächste Familie auf dieselbe Weise versagt. Durch erneute Prüfung verifizierte Maßnahmen schließen Lücken. Durch Versicherung verifizierte Maßnahmen öffnen sie bei der Prüfung erneut.
+**Maßnahmen sind verhältnismäßig zu Folge und Ursache**: Legen Sie Maßnahmen je Lücke anhand der Ursache fest, nicht über pauschale Nachbesserung. Die Druckvorlagenkorrektur braucht die Freigabestelle und eine Nachdruckentscheidung. Der Dienstplan braucht eine Neugestaltung mit rechnerischer Prüfung durch die Arbeitsrechtsberatung, nicht bloße Appelle an Schichtleiter. Die Rückverfolgbarkeit braucht eine neu gestaltete Datenerfassung für die Nacharbeitsschleife, geprüft durch einen simulierten Rückruf. Jede Maßnahme nennt Verantwortlichkeit, Frist und Prüfmethode. Ursachenarbeit zählt, weil Symptome wiederkehren, wenn Ursachen bleiben. Eine Korrektur nur dieser einen Druckvorlage lässt das fehlerhafte Freigabe-Gate unverändert und garantiert denselben Fehler bei der nächsten Produktfamilie. Maßnahmen, die durch Wiederholungstests geprüft werden, schließen Lücken wirklich. Bloße Zusicherungen öffnen sie im Audit erneut.
 
-Beurteilen Sie Maßnahmen danach, ob Ursache, verantwortliche Person, Datum und Verifizierungstest pro Lücke festgehalten sind.
+Beurteilen Sie Maßnahmen danach, ob Ursache, Verantwortlichkeit, Datum und Prüftest je Lücke dokumentiert sind.
 
-### Das Ausmaß der Compliance wird gemessen, nicht erklärt
+### Der Grad der Compliance wird gemessen, nicht behauptet
 
-**Das Ausmaß der Compliance wird gemessen, nicht erklärt**: Das Ausmaß der Compliance zu messen beprobt Belege gegen jede Anforderung auf einer definierten Skala: voll compliant mit Belegen, durch Gestaltung compliant, Verifizierung ausstehend, teilweise mit datierter Sanierung oder nichtcompliant. Das Verpackungsprogramm misst Zeile für Zeile über zweiundvierzig Anforderungen und berichtet Zählungen und die nach Folge gewichteten Lücken. Scheinrückruf wird zum Rückverfolgbarkeitsmaß: Paletten innerhalb der Zielzeit identifiziert oder nicht. Dienstplan Compliance misst berechnete Stunden pro Arbeitskraft pro Woche aus dem tatsächlichen Dienstplansystem und nicht aus geplanter Richtlinie. Messung verwandelt Vorstandsberichterstattung von Behauptung in Belege und zeigt die Eröffnungsentscheidung auf stichprobenartigem Nachweis über Kategorien ruhend statt auf dem Fehlen von Beschwerden.
+**Der Grad der Compliance wird gemessen, nicht behauptet**: Den Grad der Compliance zu messen heißt, Nachweise je Anforderung anhand einer definierten Skala zu prüfen: vollständig konform mit Nachweis, konform laut Entwurf bis zur Prüfung, teilweise konform mit terminierter Nachbesserung oder nicht konform. Das Verpackungsprogramm prüft Zeile für Zeile alle 42 Anforderungen und berichtet Anzahlen sowie gewichtete Lücken nach Folge. Der simulierte Rückruf wird zur Kennzahl der Rückverfolgbarkeit: Paletten innerhalb der Zielzeit identifiziert oder nicht. Die Dienstplan-Compliance misst die berechneten Stunden je Arbeitskraft und Woche aus dem realen Dienstplansystem statt aus einer geplanten Richtlinie. Messung verwandelt Vorstandsberichte von Behauptungen in Nachweise und zeigt, dass die Eröffnungsentscheidung auf Stichproben über alle Kategorien hinweg ruht.
 
-Beurteilen Sie die Messung danach, ob stichprobenartige Belege pro Anforderung das berichtete Ausmaß stützen.
+Beurteilen Sie die Messung danach, ob geprüfte Nachweise je Anforderung den gemeldeten Grad tatsächlich belegen.
 
-### Verbleibende Nichtcompliance wird offen verwaltet, bis sie geschlossen ist
+### Verbleibende Abweichungen werden bis zur Schließung offen gesteuert
 
-**Verbleibende Nichtcompliance wird offen verwaltet, bis sie geschlossen ist**: Manche Lücken lassen sich vor der Eröffnung nicht schließen, ohne das Projekt zu zerstören, und die Governance muss sie offen tragen. Das Programm hält verbleibende Punkte mit vorübergehenden Steuerungen fest: Nachtschicht Stunden für Zeitarbeit durch Systemwarnung begrenzt, betroffene Produktfamilie von der Listung zurückgehalten, bis die Artworkgenehmigung landet, Nacharbeitspaletten in Quarantäne, bis die Rückverfolgbarkeitsverifizierung abgeschlossen ist. Jeder Rest trägt eine Verfallsbedingung, die Abschluss oder Eskalation erzwingt. Offene Governance schützt das Unternehmen in Durchsetzungssituationen, weil nachweisbare Verwaltung bekannter Lücken anders liest als Verbergung. Sie schützt auch die Eröffnungsentscheidung: Der Vorstand weiß genau, welche Risiken er akzeptierte, wie lange und welche Belege sie beenden werden.
+**Verbleibende Abweichungen werden bis zur Schließung offen gesteuert**: Manche Lücken lassen sich vor der Eröffnung nicht schließen, ohne das Projekt zu gefährden. Dann muss die Governance sie offen führen. Das Programm verzeichnet offene Restpunkte mit Übergangskontrollen: Nachtschichtstunden von Leiharbeitskräften werden per Systemwarnung begrenzt, die betroffene Produktfamilie bleibt bis zur Druckvorlagenfreigabe von der Listung zurückgehalten, und Nacharbeitspaletten werden bis zur geprüften Rückverfolgbarkeit gesperrt. Jeder Restpunkt trägt eine Verfallsbedingung, die Schließung oder Eskalation erzwingt. Offene Steuerung schützt das Unternehmen auch gegenüber Behörden, weil nachweisbares Management bekannter Lücken völlig anders wirkt als Verheimlichung. Der Vorstand weiß genau, welche Risiken er für wie lange akzeptiert hat und welcher Nachweis sie beendet.
 
-Beurteilen Sie die Rest Governance danach, ob vorübergehende Steuerungen, Verfallsbedingungen und verantwortliche Personen pro offener Lücke festgehalten sind.
+Beurteilen Sie die Steuerung von Restabweichungen danach, ob Übergangskontrollen, Verfallsbedingungen und Verantwortliche je offener Lücke festgehalten sind.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Compliance Messung und die Reststeuerungen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Einhaltung durch Audit-Nachweise belegen
 
-Reagieren Sie auf die Lücken der Vorprüfung der Verpackungslinie mit Folgenanalyse, Korrekturmaßnahmen und gemessenem Complianceausmaß.
+Reagieren Sie auf die Voraudit-Lücken der Verpackungslinie mit Folgenanalyse, Korrekturmaßnahmen und gemessenem Compliance-Grad.
 
-1. Bemessen Sie Folgen pro Lücke über Strafen, Verbot, Vertrag und Umsatz und ordnen Sie die Reaktion.
-2. Weisen Sie ursachenbasierte Maßnahmen mit verantwortlichen Personen, Daten und Verifizierungstests, einschließlich Scheinrückruf, zu.
-3. Messen Sie das Complianceausmaß Anforderung für Anforderung aus stichprobenartigen Belegen, gewichtet nach Folge.
-4. Stellen Sie verbleibende Lücken unter vorübergehende Steuerungen mit Verfallsbedingungen und Eskalationsauslösern.
-5. Berichten Sie die gemessene Position dem Eröffnungsvorstand mit festgelegten Belegquellen.
-6. Schließen und prüfen Sie jede Lücke erneut und aktualisieren Sie das Register, bis Restpunkte null oder akzeptierten Verfall erreichen.
+1. Bewerten Sie die Folgen je Lücke nach Strafen, Verbot, Vertrag und Umsatz und priorisieren Sie die Reaktion.
+2. Weisen Sie ursachenbezogene Maßnahmen mit Verantwortlichen, Terminen und Prüftests einschließlich simuliertem Rückruf zu.
+3. Messen Sie den Compliance-Grad Anforderung für Anforderung aus Stichprobennachweisen, gewichtet nach Folge.
+4. Stellen Sie verbleibende Lücken unter Übergangskontrollen mit Verfallsbedingungen und Eskalationsauslösern.
+5. Berichten Sie den gemessenen Stand unter Angabe der Nachweisquellen an den Eröffnungsvorstand.
+6. Schließen und testen Sie jede Lücke erneut, bis alle Restpunkte bei null oder einer genehmigten Ausnahme liegen.
 
 ```text
 compliance measurement (extract, pre opening)
@@ -58,34 +73,52 @@ roster: 2 weeks breach calculated, pattern revised, system alert live
 residuals: 3 items under interim controls with expiry dates
 ```
 
-Die Messung ersetzt Eröffnungsvertrauen durch stichprobenartiges Ausmaß. Die Zeit des Scheinrückrufs macht Rückverfolgbarkeit zu einem Belegurteil statt zu einer Gestaltungsabsicht, und die Entscheidung, die Linie zurückzuhalten, folgt ehrlich aus der Folgenanalyse. Vorübergehende Steuerungen halten das Restrisiko verwaltet und datiert statt vergessen. Der Vorstand eröffnet mit offenen Augen: fünfunddreißig Anforderungen belegt, sieben Punkte durch folgen gewichteten Plan verwaltet, null Punkte verborgen.
+Die Messung ersetzt Eröffnungsoptimismus durch einen belegten Stand. Die Zeit des simulierten Rückrufs macht Rückverfolgbarkeit zu einem Nachweisurteil statt zu einer Entwurfsabsicht, und das Zurückhalten der Linie folgt konsequent aus der Folgenanalyse. Übergangskontrollen halten Restrisiken gesteuert und terminiert statt vergessen. Der Vorstand entscheidet mit offenen Augen: 35 Anforderungen belegt, sieben Punkte nach Folgen gewichtet gesteuert, null Punkte verborgen.
 
-| Lücke | Folge | Vorübergehende Steuerung |
+| Lücke | Folge | Übergangskontrolle |
 |---|---|---|
-| Rückverfolgbarkeitsbruch | Betrieb verboten | Linie zurückgehalten, Nacharbeit in Quarantäne |
-| Allergen Artwork | Listungsverlust | Familie vom Start zurückgehalten |
-| Dienstplanstunden | Gesetzliche Strafe | Muster überarbeitet, Systemwarnung |
+| Bruch der Rückverfolgbarkeit | Betriebsverbot | Linie angehalten, Nacharbeit gesperrt |
+| Allergen-Druckvorlage | Listungsverlust | Produktfamilie vom Start zurückgehalten |
+| Dienstplanstunden | Gesetzliche Strafe | Schichtmodell überarbeitet, Systemwarnung |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Leichteste Korrektur zuerst.** Triviale Lücken schließen, während tödliche altern, garantiert Versagen der Prüfhaltung.
-- **Versicherung als Verifizierung.** Nichts erneut prüfen und Plänen glauben öffnet Lücken bei der Durchsetzung erneut.
-- **Ausmaß durch Erklärung.** Vorstandsprozentsätze ohne stichprobenartige Belege irreführen Eröffnungsentscheidungen.
-- **Verborgene Reste.** Der Governance verborgene bekannte Lücken werden bei Entdeckung zur Schuld.
-- **Nur Symptomkorrekturen.** Unveränderte Genehmigungstore reproduzieren denselben Bruch beim nächsten Produkt.
+- **Leichteste Korrektur zuerst.** Harmlose Lücken zu schließen, während fatale altern, garantiert das Scheitern im Audit.
+- **Zusicherung statt Prüfung.** Nichts erneut zu testen und Plänen zu glauben öffnet Lücken bei der Durchsetzung wieder.
+- **Grad per Behauptung.** Prozentzahlen im Vorstand ohne geprüfte Nachweise verfälschen Eröffnungsentscheidungen.
+- **Verborgene Restpunkte.** Bekannte Lücken vor der Governance zu verstecken wird bei Entdeckung zum Verschulden.
+- **Nur Symptomkorrekturen.** Unveränderte Freigabe-Gates erzeugen denselben Verstoß beim nächsten Produkt erneut.
 
-## Prüfungsschwerpunkt
+:::predict Ein externer Prüfer verlangt den Nachweis, dass jedes Release des letzten Quartals Barrierefreiheits- und Aufbewahrungsprüfungen bestanden hat. Ihr Team sagt: „Wir führen die immer durch“, führt aber keine Protokolle. Was ist das Compliance-Risiko?
+Nicht belegbare Compliance gilt in formellen Audits als Nicht-Compliance. Automatisieren Sie schlanke Nachweiserfassung (Testberichte, Freigabezeitstempel, Genehmigungsprotokolle und gegebenenfalls Energie- oder CO2-Kennzahlen) als Teil jedes Release-Prozesses, damit Nachweise dauerhaft prüfungsbereit bleiben.
+:::
 
-- Bemessen Sie Folgen pro Bruch über Strafe, Verbot, Vertrag und Umsatz hinweg.
-- Handeln Sie Ursachen mit verantwortlichen Personen, Daten und Verifizierungstests pro Lücke.
-- Messen Sie das Complianceausmaß aus stichprobenartigen Belegen, Anforderung für Anforderung.
-- Verwalten Sie Reste offen mit vorübergehenden Steuerungen und Verfallsbedingungen.
+:::warning Compliance-Trends messen, nicht nur bestanden/nicht bestanden
+Wiederholte Beinahe-Verstöße, lange Behebungszeiten und gewährte Ausnahmen legen systemische Prozesslücken früh offen, bevor ein kleines Versehen zu Bußgeldern oder Reputationsschäden eskaliert.
+:::
 
-## Zusammenfassung
+### Laufende Prüfungsbereitschaft aufbauen
 
-- Folgenanalyse bemisst jeden Bruch, bevor gehandelt wird: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Maßnahmen sind verhältnismäßig zu Folge und Ursache: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Das Ausmaß der Compliance wird gemessen, nicht erklärt: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Verbleibende Nichtcompliance wird offen verwaltet, bis sie geschlossen ist: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Compliance Messung und die Reststeuerungen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Bereiten Sie sich kontinuierlich auf externe Audits vor, statt in der letzten Woche vor dem Start zu improvisieren. Verankern Sie Compliance-Prüfungen direkt in CI/CD-Prüfungen, Lieferanten-Onboarding-Paketen und Meilenstein-Abnahmelisten. Wenn eine Ausnahme oder befristete Abweichung gewährt wird, dokumentieren Sie die genehmigende Stelle, die kompensierende Kontrolle und ein festes Ablaufdatum, damit die Nachbesserung nach dem Produktivstart nicht stillschweigend stehen bleibt.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Folgen je Verstoß über Strafen, Verbot, Vertrag und Umsatz hinweg bewerten.
+- Ursachen mit Verantwortlichen, Terminen und Prüftests je Lücke bearbeiten.
+- Den Compliance-Grad Anforderung für Anforderung aus Stichprobennachweisen messen.
+- Restabweichungen offen mit Übergangskontrollen und Verfallsbedingungen steuern.
+:::
+
+
+### Eröffnungsentscheidung: Nachweise und Befugnisse sichtbar machen
+
+Der Eröffnungsvorstand sollte einen datierten Compliance-Status mit einer Zeile je Anforderung und einer separaten Zeile je Nachweisstichprobe erhalten. Im illustrativen Register mit 42 Einträgen verfügen 35 über Nachweise, fünf haben eine terminierte Nachbesserung und zwei sind aktuell nicht konform. Diese Zahlen beschreiben nur den Status. Sie ergeben keine Bestehensquote, solange die Organisation keinen sinnvollen Nenner und keinen Umgang mit Teilstatus definiert hat. Der simulierte Rückruf dauert sechs Stunden gegenüber einem illustrativen Ziel von zwei Stunden. Das Testprotokoll nennt Charge, Start- und Endzeit, geprüfte Unterlagen, gefundene Paletten, Lücken, beobachtende Person und Wiederholungstest. Solange die zuständige Stelle das Ergebnis nicht anhand der tatsächlichen Anforderung akzeptiert, darf das Projekt die Anforderung nicht als konform bezeichnen.
+
+Die Vorstandsvorlage trennt rechtliche oder regulatorische Feststellungen von Projektkontrollen. Eine Projektleitung darf empfehlen, eine Produktfamilie zurückzuhalten, eine Korrekturmaßnahme zuzuweisen oder eine Entscheidung der autorisierten Stelle anzufordern. Sie sollte nicht behaupten, eine Linie sei gesetzlich verboten, sofern keine zuständige Behörde oder geprüfte Quelle dies feststellt. Ist Quelle oder Anwendbarkeit noch offen, kennzeichnen Sie den Status als ungeklärt und halten Sie die betroffene Aktivität unter einer von der Organisation genehmigten vorsichtigen Sperre. Dokumentieren Sie Entscheidungsträger, Grundlage, Auflagen und Verfalls- oder Überprüfungsdatum.
+
+Für jeden offenen Teilpunkt stellt die verantwortliche Person Grundursache, Eindämmung, Korrekturmaßnahme, benötigten Abschlussnachweis und Datum des Wiederholungstests vor. Die Qualitätsleitung prüft den Abschlussnachweis unabhängig von der ausführenden Person, sofern die Projektkontrollen eine Trennung vorsehen. Der Vorstand verfolgt offene Tage, überfällige Punkte, Wiederholungsbefunde und Erfolgsquoten bei Wiederholungstests. Diese operativen Kennzahlen zeigen, ob die Nachbesserung vorankommt; sie ersetzen jedoch keine fachkundige Compliance-Feststellung.
+
+Die Stückzahlen, das Rückrufergebnis von sechs Stunden, das Zweistundenziel, das Listungsrisiko und die Betriebsfolgen in diesem Beispiel sind illustrativ. Sie sind keine bestätigten gesetzlichen, regulatorischen, handelsbezogenen oder PMI-Schwellenwerte. Bestätigen Sie anwendbare Anforderungen und Entscheidungsbefugnisse vor einer realen Eröffnungsentscheidung.
+
+## Quellenhinweis
+
+Die [Seite zum PMP-Prüfungsupdate](https://www.pmi.org/certifications/project-management-pmp/new-exam) von PMI bietet den Kontext zur Prüfungsversion. Messwerte und Schwellenwerte sind Annahmen für die Übung. Ermitteln Sie den tatsächlichen Compliance-Status und die Folgen anhand aktueller maßgeblicher Quellen und der autorisierten Fachprüfung Ihrer Organisation.

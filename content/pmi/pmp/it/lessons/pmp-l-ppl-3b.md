@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: it
-title: "Guidare il team di progetto: voce, varietà e problem solving"
-summary: "Rappresenti la voce del team, usi esperienze varie e risolva i problemi come leader nella stanza."
+title: "Guidare il team di progetto: voce, varietà e risoluzione dei problemi"
+summary: "Rappresentare la voce del team, valorizzare esperienze diverse e risolvere i problemi come leader."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Scenario di progetto
+A tre mesi dall'avvio sulla piattaforma pagamenti, il comitato direttivo preme per una data di rilascio fissa tra nove settimane, mentre il team riferisce che l'integrazione del controllo frodi potrebbe richiedere da sei a dieci settimane a seconda di un ambiente di test del fornitore. Il project manager porta le preoccupazioni del team in riunione direttiva senza addolcirle in falsa certezza e svolge separatamente una sessione di risoluzione problemi in cui una tester junior intuisce che il rischio ritardo si riduce se i dati di test vengono anonimizzati prima. Il manager deve rappresentare fedelmente la voce del team, attingere alle esperienze diverse presenti e risolvere il problema pianificatorio senza cedere la posizione del team né chiudersi verso lo sponsor.
+:::
 
-Tre mesi dopo l'avvio del lavoro sulla piattaforma pagamenti, il gruppo direttivo preme per una data di release fissa tra nove settimane, mentre il team segnala che l'integrazione dello screening antifrode potrebbe richiedere sei o dieci settimane a seconda di un ambiente di test del fornitore. Il responsabile del progetto porta le preoccupazioni del team nella riunione direttiva senza ammorbidirle in falsa certezza e, separatamente, svolge una sessione di problem solving in cui una tester junior nota che il rischio del ritardo del fornitore si riduce se i dati di test possono essere anonimizzati prima. Il responsabile deve rappresentare fedelmente la voce del team, attingere a esperienze varie nella stanza e risolvere il problema di pianificazione senza arrendersi alla posizione del team né ostacolare lo sponsor.
+## Sicurezza psicologica e risoluzione collaborativa dei problemi
 
-## Cosa è necessario sapere
+### Rappresentare la voce significa riferire senza smussare il coraggio
 
-### Rappresentare la voce significa riportare senza modificare il coraggio
+**Rappresentare la voce significa riferire senza smussare il coraggio**: il project manager è il canale del team verso la governance. Una rappresentanza fedele riporta stime con relativi intervalli, rischi con relative evidenze e dissenso con relative motivazioni, anche quando la notizia delude lo sponsor. Modificare il messaggio per sembrare più sicuri distrugge l'informazione di cui la governance ha bisogno e insegna al team che l'onestà viene punita, dopodiché il manager ascolterà solo buone notizie filtrate. Nella riunione direttiva il manager presenta l'intervallo da sei a dieci settimane, la dipendenza dal fornitore e la richiesta del team di anticipare l'ambiente di test, esattamente come esposto. Lo sponsor può comunque scegliere una data, ma decide su dati reali, e il team vede la propria voce giungere intatta ai decisori.
 
-**Rappresentare la voce significa riportare senza modificare il coraggio**: Il responsabile del progetto è il canale del team verso la governance. La rappresentazione fedele riporta stime con i loro intervalli, rischi con le loro prove e dissenso con i suoi motivi, anche quando la notizia delude lo sponsor. Modificare il messaggio per sembrare più sicuro distrugge l'informazione di cui la governance ha bisogno e insegna al team che l'onestà è punita, dopo di che il responsabile sente solo buone notizie filtrate. Nella riunione direttiva il responsabile presenta l'intervallo da sei a dieci settimane, la dipendenza dal fornitore dietro di esso e la richiesta del team per un ambiente di test anticipato, esattamente come il team l'ha dichiarata. Lo sponsor può ancora scegliere una data, ma sceglie con informazione reale, e il team vede la propria voce raggiungere intatta i decisori.
+Valuti la rappresentanza verificando se il team riconosce le proprie parole nel report verso l'alto.
 
-Valuti la rappresentazione in base al fatto che il team riconosca le proprie parole nel report verso l'alto.
+### L'esperienza variegata è una risorsa per risolvere problemi
 
-### L'esperienza varia è un asset di problem solving
+**L'esperienza variegata è una risorsa per risolvere problemi**: i team risolvono meglio i problemi quando livelli di esperienza e prospettive diverse vengono inclusi deliberatamente. La tester junior individua la scorciatoia dell'anonimizzazione perché ha eseguito gli script del fornitore la settimana scorsa, mentre gli architetti senior colgono i vincoli di conformità collegati. Il manager struttura la sessione affinché entrambi i contributi emergano: prima l'osservazione, poi la verifica dei vincoli, infine un piano combinato. La sicurezza psicologica governa questa risorsa. Se lo staff junior impara che le osservazioni vengono liquidate, il team perde gli occhi più freschi, spesso quelli più vicini agli strumenti nuovi e ai vecchi workaround. L'inclusione è dunque una pratica progettata, con regole di turno e riconoscimento, non una speranza.
 
-**L'esperienza varia è un asset di problem solving**: I team risolvono i problemi meglio quando diversi livelli di esperienza e prospettive sono deliberatamente inclusi. La tester junior vede la scorciatoia dell'anonimizzazione perché ha eseguito gli script di test del fornitore la settimana scorsa, mentre gli architetti senior vedono i vincoli di conformità intorno ad essa. Il responsabile struttura la sessione così che entrambi i contributi atterrino: prima l'osservazione, poi il controllo dei vincoli, poi un piano combinato. La sicurezza psicologica governa questo asset. Se il personale junior apprende che le osservazioni sono respinte, il team perde i suoi occhi più freschi, che in un team fuso sono spesso le persone più vicine agli strumenti più nuovi e ai workaround più vecchi. L'inclusione è quindi una pratica progettata, con ordine di parola e norme di credito, non una speranza.
+Valuti l'inclusione verificando se la soluzione adottata contiene contributi riconducibili a livelli di esperienza differenti.
 
-Valuti l'inclusione in base al fatto che la soluzione adottata contenga contributi riconducibili a diversi livelli di esperienza.
+### La risoluzione dei problemi segue una sequenza visibile
 
-### Il problem solving segue una sequenza visibile
+**La risoluzione dei problemi segue una sequenza visibile**: un'efficace risoluzione in riunione separa la comprensione dalla decisione. Il manager definisce il problema in una frase accettata da entrambe le parti, raccoglie fatti e vincoli, genera opzioni senza valutarle, valuta rispetto ai criteri già indicati dallo sponsor, quindi decide e registra. Saltare subito alla valutazione uccide l'idea dell'anonimizzazione prima che la conformità possa trasformarla in opzione sicura. La sequenza protegge anche dalla vittoria della voce più forte: criteri concordati presto, come rischio data e sicurezza normativa, disciplinano la scelta successiva. Registrare decisione e proprietario chiude la sessione evitando che il problema si riapra nei corridoi la settimana seguente.
 
-**Il problem solving segue una sequenza visibile**: Un problem solving efficace in stanza separa comprensione da decisione. Il responsabile definisce il problema in una frase che entrambe le parti accettano, raccoglie fatti e vincoli, genera opzioni senza valutazione, valuta rispetto a criteri che lo sponsor ha già segnalato, poi decide e registra. Saltare alla valutazione uccide l'idea di anonimizzazione prima che la conformità possa modellarla in un'opzione sicura. La sequenza protegge anche dal vincere della voce più forte: criteri concordati presto, come rischio sulla data e sicurezza regolamentare, disciplinano la scelta successiva. Registrare la decisione e il suo responsabile chiude la sessione, così il problema non si riapre in forma di corridoio la settimana successiva.
+Valuti la sessione verificando se i criteri siano stati concordati prima di assegnare punteggi alle opzioni.
 
-Valuti la sessione in base al fatto che i criteri siano stati concordati prima che le opzioni fossero punteggiate.
+### Il supporto a bisogni diversi rende produttive le differenze
 
-### Il supporto a bisogni vari mantiene produttive le differenze
+**Il supporto a bisogni diversi rende produttive le differenze**: i membri del team portano competenze, vincoli e circostanze differenti: carichi di cura, esigenze di accessibilità, background linguistici e fasi di carriera. Sostenere tali differenze è leadership pratica, non decorazione. Orari flessibili per un tester chiave durante le chiusure scolastiche, riepiloghi scritti per chi elabora meglio il testo e affiancamenti che trasferiscono conoscenza del fornitore dai senior ai junior mantengono produttivo il team. Il manager gestisce questo supporto tramite norme visibili anziché favori privati, così l'accomodamento non appare ingiusto. Quando il supporto è visibile e basato su regole, la varietà diventa produttiva: il team copre più situazioni e trattiene persone che non può permettersi di perdere.
 
-**Il supporto a bisogni vari mantiene produttive le differenze**: I membri del team portano competenze, vincoli e circostanze vari: responsabilità di cura, bisogni di accessibilità, provenienze linguistiche e stadi di carriera. Supportare tali differenze è leadership pratica, non decorazione. Orari flessibili per una tester chiave durante le vacanze scolastiche, riepiloghi scritti per il personale che elabora meglio in testo e accordi di affiancamento che trasferiscono conoscenza del fornitore dal senior al junior mantengono tutti il team produttivo. Il responsabile gestisce tale supporto tramite norme visibili invece di favori speciali, così l'accomodamento non si legge come ingiustizia. Quando il supporto è visibile e basato su regole, la varietà diventa produttiva: il team copre più situazioni e trattiene persone che non può permettersi di perdere.
+Valuti il supporto verificando se gli adattamenti seguono norme dichiarate invocabili da qualsiasi membro.
 
-Valuti il supporto in base al fatto che gli accomodamenti seguano norme dichiarate che qualsiasi membro potrebbe invocare.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la nota direttiva e il record della sessione di problem solving e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
+## Trasformare visioni diverse in decisioni migliori
 
-## Come funziona nella pratica
+Preparare la rappresentazione direttiva e condurre la sessione di risoluzione problemi sul controllo frodi per il team pagamenti.
 
-Preparare la rappresentazione direttiva e svolgere la sessione di problem solving sullo screening antifrode per il team pagamenti.
-
-1. Scriva la posizione del team nei termini propri del team: stima a intervallo, dipendenza e richiesta specifica per l'ambiente di test.
-2. Provi la presentazione direttiva così che intervalli e rischi sopravvivano intatti, e annoti i criteri dello sponsor per la decisione sulla data.
-3. Apra la sessione di problem solving con una definizione del problema in una frase concordata da lead del fornitore, architetti e tester.
-4. Generi opzioni prima di valutarne alcuna, inclusa l'idea di anonimizzazione anticipata della tester.
-5. Punteggi le opzioni rispetto a rischio sulla data e sicurezza regolamentare, decida e registri responsabile e prossima azione.
-6. Concordi una norma visibile di supporto questa settimana, come riepiloghi scritti o orari flessibili, e la pubblichi al team.
+1. Scrivere la posizione del team nei suoi termini: stima a intervallo, dipendenza e richiesta specifica per l'ambiente di test.
+2. Provare la presentazione direttiva affinché intervalli e rischi restino intatti e annotare i criteri dello sponsor per la data.
+3. Aprire la sessione con una definizione del problema in una frase concordata da referente fornitore, architetti e tester.
+4. Generare opzioni prima di valutarle, includendo l'idea di anonimizzazione precoce proposta dalla tester.
+5. Valutare le opzioni su rischio data e sicurezza normativa, decidere e registrare proprietario e prossima azione.
+6. Concordare questa settimana una norma di supporto visibile, come riepiloghi scritti o orari flessibili, e pubblicarla al team.
 
 ```text
 steering note (team voice, week 12)
@@ -58,34 +73,39 @@ criteria: date risk first, regulatory safety as gate
 support norm: written summaries within 1 hour of decisions
 ```
 
-La nota direttiva preserva l'intervallo e la dipendenza, che è ciò che rende la decisione dello sponsor informata invece che teatrale. La decisione di sessione combina l'osservazione della tester junior con il controllo di conformità senior, cosa che nessun gruppo raggiunge da solo. La norma di supporto converte bisogni vari in una regola pubblicata, così i membri del team possono affidarsi a essa senza negoziare eccezioni private.
+La nota direttiva preserva l'intervallo e la dipendenza, rendendo la decisione dello sponsor informata anziché teatrale. La decisione della sessione unisce l'osservazione della tester junior alla verifica di conformità senior, risultato che nessun gruppo avrebbe raggiunto da solo. La norma di supporto converte bisogni diversi in una regola pubblicata, così che i membri possano contarvi senza negoziare eccezioni private.
 
-| Fase di sessione | Scopo | Output |
+| Fase sessione | Scopo | Risultato |
 |---|---|---|
-| Definire | Una frase di problema concordata | Obiettivo condiviso |
+| Definire | Una frase problema condivisa | Obiettivo comune |
 | Generare | Opzioni senza punteggio | Almeno 3 opzioni |
-| Decidere | Punteggiare rispetto a criteri precedenti | Responsabile e data registrati |
+| Decidere | Valutare su criteri previi | Proprietario e data registrati |
 
-## Errori comuni
+## Errori comuni da evitare
 
-- **Ammorbidire gli intervalli in falsa certezza.** La governance decide su finzione e incolpa il team quando la realtà la fattura.
-- **Lasciare che la seniority classifichi ogni idea.** L'osservazione più fresca spesso sta con la persona più nuova nella stanza.
-- **Punteggiare le opzioni mentre le si genera.** La valutazione anticipata uccide le soluzioni ibride prima che si formino.
-- **Gestire il supporto come favori privati.** Le eccezioni invisibili si leggono come ingiustizia e corrodono la fiducia.
-- **Lasciare la sessione indecisa.** Una discussione non registrata si riapre in corridoio entro giorni.
+- **Ammorbidire gli intervalli in falsa certezza.** La governance decide su finzione e incolpa il team quando la realtà presenta il conto.
+- **Lasciare che l'anzianità classifichi ogni idea.** L'osservazione più fresca spesso appartiene alla persona più nuova nella stanza.
+- **Valutare le opzioni mentre le si genera.** Il giudizio precoce uccide soluzioni ibride prima che prendano forma.
+- **Gestire il supporto come favori privati.** Eccezioni invisibili sembrano ingiustizie ed erodono la fiducia.
+- **Chiudere la sessione senza decisione.** Una discussione non registrata si riapre nei corridoi nel giro di giorni.
 
-## Focus sull'esame
+:::predict Durante una sprint review, i membri junior restano in silenzio mentre due lead senior discutono un approccio che trascura requisiti regionali di sostenibilità. Quale mossa di facilitazione aiuta?
+Usi turni strutturati di intervento o brainstorming scritto silenzioso prima del dibattito aperto affinché gli specialisti più riservati facciano emergere rischi di conformità, accessibilità e sostenibilità senza dover contendere lo spazio di parola.
+:::
 
-- Porti verso l'alto stime, intervalli e dissenso del team senza modificarne il significato.
-- Progetti sessioni così che esperienze varie contribuiscano e ricevano credito nell'esito.
-- Esegua il problem solving in sequenza: definire, generare, valutare rispetto a criteri, decidere, registrare.
-- Renda il supporto a bisogni vari una norma visibile che qualsiasi membro può invocare.
+:::warning Tracciare le decisioni accanto alle prospettive diverse
+Sollecitare contributi ampi frustra i team se nessuno chiude il cerchio. Riassuma i punti ascoltati, dichiari chiaramente decisione e motivazione, registri il dissenso oggettivamente per il monitoraggio futuro dei rischi e confermi il proprietario responsabile dei passi successivi.
+:::
 
-## Riepilogo
+### Bilanciare rapidità e dialogo inclusivo
 
-- Rappresentare la voce significa riportare senza modificare il coraggio: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'esperienza varia è un asset di problem solving: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il problem solving segue una sequenza visibile: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il supporto a bisogni vari mantiene produttive le differenze: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla nota direttiva e sul record della sessione di problem solving in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+La facilitazione strutturata mantiene le sessioni collaborative rapide senza soffocare i punti di vista minoritari. Limiti nel tempo i giri esplorativi, raccolga visibilmente le evidenze di dissenso e chiuda ogni sessione con proprietari espliciti, date e un breve riepilogo scritto.
+
+Alla prossima revisione direttiva, mantenga la stima da sei a dieci settimane come intervallo finché il fornitore non conferma la data del proprio ambiente di test. Il project manager possiede tale verifica e registra le evidenze del fornitore prima che lo sponsor scelga un impegno di rilascio. In parallelo, il responsabile conformità esamina il campione dati anonimizzato al secondo giorno, come prevede il verbale. L'accettazione non è "l'ambiente è arrivato"; è un ambiente utilizzabile più dati approvati e una stima rivista che esplicita ancora la dipendenza. Se il controllo fallisce, mantenga visibile il rischio data e riporti le opzioni allo sponsor anziché trasformare l'incertezza in promessa fissa. Il team deve ricevere un breve riepilogo decisionale scritto entro un'ora, preservando la norma di supporto e chiarendo prossimo proprietario e punto di revisione.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
+- Portare verso l'alto stime, intervalli e dissenso del team senza alterarne il significato.
+- Strutturare le sessioni affinché esperienze diverse contribuiscano e ricevano credito nel risultato.
+- Condurre la risoluzione in sequenza: definire, generare, valutare su criteri, decidere, registrare.
+- Rendere il supporto a bisogni diversi una norma visibile invocabile da ogni membro.
+:::

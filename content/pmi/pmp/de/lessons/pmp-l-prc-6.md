@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
 lang: de
-title: "Finanzen planen und verwalten: Bedarf, Reserven und Verfolgung"
-summary: "Analysieren Sie den Finanzbedarf, quantifizieren Sie Reserven und planen Sie Ausgabenverfolgung und Berichterstattung für den Lebenszyklus."
+title: "Finanzen planen und steuern: Bedarf, Reserven und Nachverfolgung"
+summary: "Analysieren Sie Finanzbedarfe, quantifizieren Sie Reserven und planen Sie Ausgabenverfolgung und Berichtswesen über den Lebenszyklus."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Eine Universität baut einen Forschungsanbau mit festem Förderrahmen. Die Förderung deckt Bau und Ausstattung, schließt laufende Betriebskosten nach Eröffnung jedoch aus und verfällt, wenn sie nicht binnen dreißig Monaten ausgegeben wird. Die Finanzleitung warnt, dass die Schätzung keine sichtbare Reserve enthält, Gerätepreise mit Wechselkursen schwanken und drei Förderströme in drei verschiedenen Zyklen berichten. Die Projektleitung muss den Finanzbedarf über den gesamten Lebenszyklus analysieren, Risikovorsorge und Managementreserve transparent beziffern und eine verlässliche Ausgabenverfolgung planen.
+:::
 
-Eine Universität baut eine Erweiterung eines Forschungslabors mit einem festen Zuschusshüllenbetrag. Der Zuschuss deckt Bau und Ausrüstung, schließt Betriebskosten nach der Eröffnung aus und verfällt, wenn er innerhalb von dreißig Monaten unausgegeben bleibt. Die Finanzleitung warnt, die Schätzung trage keine sichtbare Reserve, Ausrüstungspreise schwanken mit Wechselkursen, und drei Finanzierungsströme melden Ausgaben in drei verschiedenen Zyklen. Die Projektleitung muss den Finanzbedarf über den Lebenszyklus analysieren, Reserve und Managementreserve transparent quantifizieren und Ausgabenverfolgung und Berichterstattung planen, auf die sich Zuschussgeber, Universität und Projektteam alle verlassen können.
+## Finanzierungsbedarf, Reserven und Kostenbasislinien
 
-## Was Sie wissen müssen
+### Die Finanzbedarfsanalyse umfasst den gesamten Lebenszyklus
 
-### Finanzbedarfsanalyse deckt den ganzen Lebenszyklus ab
+**Die Finanzbedarfsanalyse umfasst den gesamten Lebenszyklus**: Finanzplanung beginnt damit, jeden Mittelbedarf von der Initiierung bis zum Abschluss und darüber hinaus zu erfassen: Bau, Ausrüstung, Projektpersonal, Übergabe und die von der Förderung ausdrücklich ausgeschlossenen Betriebskosten. Der Laborfall birgt genau hier eine Falle: Die Förderung zahlt Gebäude und Ausstattung, während die Universität ab Monat einunddreißig Technikpersonal und Verbrauchsmaterialien selbst finanzieren muss. Diese Pflicht muss bei der Genehmigung sichtbar sein statt erst am Eröffnungstag aufzufallen. Ebenso kartiert die Analyse Förderquellen, Bedingungen, Verfallsregeln und Berichtspflichten je Quelle, damit keine Tranche still verfällt oder eine Bedingung verletzt wird.
 
-**Finanzbedarfsanalyse deckt den ganzen Lebenszyklus ab**: Finanzplanung zu beginnen bedeutet zu identifizieren, welchen Finanzbedarf es von der Initiierung bis zum Abschluss und darüber hinaus gibt: Bau, Ausrüstung, Personal während der Lieferung, Übergang und die Betriebskosten, die der Zuschuss betont ausschließt. Der Laborfall verbirgt hier eine Falle. Der Zuschuss finanziert Gebäude und Ausstattung, während die Universität Technikerinnen und Techniker und Verbrauchsmaterial ab Monat einunddreißig finanzieren muss, ein Bedarf, den der Finanzplan bei der Genehmigung ans Licht bringen muss, statt bei der Eröffnung entdeckt zu werden. Bedarfsanalyse kartiert auch Finanzierungsquellen, Bedingungen, Verfallsregeln und Berichtspflichten pro Quelle. Ein Projekt, das seine Gesamtkosten kennt, aber nicht seine Finanzierungsbedingungen, scheitert weiterhin, meist in dem Moment, in dem eine unausgegebene Tranche verfällt oder eine Bedingung gebrochen wird.
+Beurteilen Sie die Analyse danach, ob Lebenszyklusbedarfe, Förderbedingungen und ausgeschlossene Betriebskosten vollständig aufgeführt sind.
 
-Beurteilen Sie die Analyse danach, ob Bedarfe über den Lebenszyklus, Finanzierungsbedingungen und ausgeschlossene Betriebskosten alle aufgelistet sind.
+### Reserven quantifizieren Unsicherheit statt sie zu verstecken
 
-### Reserven quantifizieren Unsicherheit, statt sie zu verbergen
+**Reserven quantifizieren Unsicherheit statt sie zu verstecken**: Die Risikovorsorge (Contingency Reserve) deckt identifizierte Risiken und Schätzunsicherheiten innerhalb des Projektumfangs ab, beziffert aus Risikoregister und Schätzbandbreiten. Die Managementreserve deckt unbekannte Risiken außerhalb der Befugnis der Projektleitung ab und liegt bei höherer Governance. Im Laborfall stützen Baugrund- und Wechselkursrisiken eine sichtbar ausgewiesene Risikovorsorge innerhalb der Basislinie, während die Managementreserve beim Finanzausschuss liegt. Auch die Berechnungsmethode zählt: Erwartungswerte summieren Wahrscheinlichkeit mal Auswirkung, und Schätzbandbreiten ergänzen eine Sicherheitsmarge. Versteckte Puffer in jeder Kostenzeile verhindern Transparenz über Schutz und Verbrauch.
 
-**Reserven quantifizieren Unsicherheit, statt sie zu verbergen**: Die Eventualreserve deckt identifizierte Risiken und Schätzunsicherheit innerhalb des Projektumfangs ab, quantifiziert aus dem Risikoregister und Schätzbereichen. Die Managementreserve deckt unbekannte Unbekannte außerhalb der Zuständigkeit der Projektleitung ab, gehalten von höherer Governance. Für das Labor rechtfertigen bepreiste Risiken wie Bodenbedingungen und Ausrüstungs Wechselbewegung eine quantifizierte, sichtbar im Budget gehaltene Eventualreserve, während die Managementreserve beim Finanzausschuss der Universität zur Freigabe durch Entscheidung liegt. Die Quantifizierungsmethode zählt: Der monetäre Erwartungswert summiert Wahrscheinlichkeit mal Auswirkung für bepreiste Risiken, und Schätzbereiche fügen eine Vertraulichkeitszugabe hinzu. Versteckte, in jede Zeile verschmierte Eventualreserve verhindert, dass die Governance sieht, welcher Schutz existiert und wofür er bereits ausgegeben wurde.
+Beurteilen Sie Reserven danach, ob die Risikovorsorge aus Risiken beziffert, die Managementreserve getrennt gehalten und die Freigabebefugnis benannt ist.
 
-Beurteilen Sie Reserven danach, ob die Eventualreserve aus Risiken quantifiziert ist, die Managementreserve getrennt gehalten wird und die Freigabe Zuständigkeit festgehalten ist.
+### Ausgabenverfolgung wird geplant, bevor Geld fließt
 
-### Ausgabenverfolgung wird geplant, bevor Geld sich bewegt
+**Ausgabenverfolgung wird geplant, bevor Geld fließt**: Ausgaben über den Lebenszyklus zu verfolgen legt vorab fest, was wann von wem und gegen welche Basislinie erfasst wird. Das Labor nutzt wöchentliche Bindungsverfolgung für Bauaufträge, monatliches Earned-Value-Reporting ab Basislinienfreigabe und vierteljährliche Förderbedingungsprüfungen je Finanzierungsstrom. Die Kontenplan-Zuordnung zwischen Arbeitspaketen und Finanzsystem erspart monatliche Handarbeit. Zugleich macht die Überlagerung von Ausgabenplan und Förderkalender späte Bestellrisiken früh sichtbar.
 
-**Ausgabenverfolgung wird geplant, bevor Geld sich bewegt**: Ausgaben über den Lebenszyklus zu verfolgen bedeutet im Voraus zu entscheiden, was wann von wem und gegen welche Basislinie festgehalten wird. Das Labor setzt wöchentliche Verpflichtungsverfolgung für Bauaufträge, monatliche Fertigstellungswert Berichte nach der Baselierung und vierteljährliche Zuschussbedingungsprüfungen pro Finanzierungsstrom. Das Verfolgungsdesign umfasst die Zuordnung des Kontenplans zwischen Projektarbeitspaketen und Finanzsystemcodes, sodass Projektberichte und Hauptbücher jeden Monat ohne manuelle Übersetzung abgestimmt werden. Künftige Finanzherausforderungen zu antizipieren gehört ebenfalls in den Plan: spät im Zuschussfenster platzierte Ausrüstungsbestellungen riskieren Verfall, eine Zeit Einschränkung, die nur sichtbar wird, wenn Ausgabenplan und Zuschusskalender gemeinsam geprüft werden.
+Beurteilen Sie die Verfolgung danach, ob Rhythmus, Basislinie, Kontenabgleich und Verfallsrisiken vor der ersten Ausgabe gestaltet sind.
 
-Beurteilen Sie die Verfolgung danach, ob Rhythmus, Basislinie, Abstimmungszuordnung und Verfallrisiken vor der ersten Ausgabe entworfen sind.
+### Finanzberichterstattung unterstützt Entscheidungen auf jeder Governance-Ebene
 
-### Finanzberichterstattung dient Entscheidungen auf jeder Governanceebene
+**Finanzberichterstattung unterstützt Entscheidungen auf jeder Governance-Ebene**: Geplante Finanzberichte liefern unterschiedliche Produkte für unterschiedliche Entscheidungen. Das Projektteam braucht wöchentliche Mittelbindungen und Prognosen für Bestellungen. Der Finanzausschuss braucht monatliche Abweichungen zur Basislinie samt Reservestatus. Die Förderstelle braucht vierteljährliche Bedingungsnachweise und förderfähige Ausgaben. Ein einziger Bericht für alle drei Ebenen lässt immer genau dort Details vermissen, wo Entscheidungen fallen.
 
-**Finanzberichterstattung dient Entscheidungen auf jeder Governanceebene**: Geplante Finanzberichterstattung erzeugt unterschiedliche Produkte für unterschiedliche Entscheidungen. Das Projektteam braucht wöchentliche Verpflichtungs und Prognosedaten, um Aufträge zu verwalten. Der Finanzausschuss der Universität braucht monatliche Abweichung gegen die Basislinie mit Reservestatus. Der Zuschussgeber braucht vierteljährliche Bedingungs Compliance und Ausgaben nach förderfähiger Kategorie. Ein Bericht kann nicht allen dreien dienen, und ihn dazu zu zwingen garantiert fehlende Details dort, wo Entscheidungen beißen. Der Berichtsplan benennt jedes Produkt, seine Zielgruppe, Vorlage, Datum und Abstimmung mit dem Hauptbuch. Wenn Berichterstattung so geplant ist, hört die Finanzabteilung auf, die Abteilung zu sein, die Überraschungen verkündet, und wird zum Frühwarnsystem, mit dem das Projekt verwaltet.
+Beurteilen Sie Berichte danach, ob jede Governance-Ebene ein benanntes Produkt zu einem festen Datum abgestimmt auf das Hauptbuch erhält.
 
-Beurteilen Sie die Berichterstattung danach, ob jede Governanceebene ein benanntes Produkt an einem festen Datum erhält, abgestimmt mit dem Hauptbuch.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Finanzplan mit Reserven und Verfolgungsentwurf erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Risikovorsorge von Managementreserve trennen
 
-## So funktioniert es in der Praxis
+Erstellen Sie den Finanzplan für den Laboranbau: Bedarf, Reserven, Verfolgungsrhythmus und Berichtsprodukte.
 
-Bauen Sie den Finanzplan für die Laborerweiterung: Bedarf, Reserven, Verfolgungsrhythmus und Berichtsprodukte.
-
-1. Listen Sie Finanzbedarfe über den Lebenszyklus auf, einschließlich Übergang und nach der Eröffnung anfallender, vom Zuschuss ausgeschlossener Betriebskosten.
-2. Kartieren Sie jede Finanzierungsquelle mit Bedingungen, förderfähigen Kategorien, Berichtspflichten und Verfalldaten.
-3. Quantifizieren Sie die Eventualreserve aus bepreisten Risiken und Schätzbereichen und platzieren Sie die Managementreserve mit ihrer Freigabe Zuständigkeit.
-4. Entwerfen Sie die Ausgabenverfolgung: Zuordnung Arbeitspaket zu Hauptbuch, wöchentliche Verpflichtungen, monatlicher Fertigstellungswert, vierteljährliche Bedingungsprüfungen.
-5. Legen Sie den Ausgabenplan über den Kalender zum Zuschussverfall und markieren Sie Risiken der späten Bestellung mit verantwortlichen Personen.
-6. Definieren Sie drei Berichtsprodukte für Team, Finanzausschuss und Zuschussgeber mit Vorlagen und Daten.
+1. Listen Sie Lebenszyklusbedarfe einschließlich Übergabe und ausgeschlossener Betriebskosten nach Eröffnung auf.
+2. Kartieren Sie jede Förderquelle mit Bedingungen, förderfähigen Kategorien, Berichtspflichten und Verfallsdaten.
+3. Beziffern Sie die Risikovorsorge aus bewerteten Risiken und legen Sie die Managementreserve zur Freigabeinstanz.
+4. Gestalten Sie die Verfolgung: Kontenzuordnung, wöchentliche Bindungen, monatlicher Earned Value, vierteljährliche Förderprüfungen.
+5. Legen Sie den Ausgabenplan über den Förderkalender und markieren Sie späte Bestellrisiken mit Verantwortung.
+6. Definieren Sie drei Berichtsprodukte für Team, Finanzausschuss und Förderstelle mit Vorlagen und Terminen.
 
 ```text
 financial plan (extract)
@@ -58,34 +73,47 @@ operating costs from month 31: excluded from grant, university budget paper due 
 tracking: weekly commitments, monthly earned value, quarterly grant checks
 ```
 
-Der Plan macht den Schutz sichtbar. Aus bepreisten Risiken quantifizierte Eventualreserve lässt sich Zeile für Zeile verteidigen, während außerhalb der Projekt Zuständigkeit gehaltene Managementreserve stille Plünderung stoppt. Die Zeile zu Betriebskosten verhindert die klassische Eröffnungstag Falle, wo ein finanziertes Gebäude keine finanzierten Technikerinnen und Techniker hat. Ausgabenzeitierung über den Zuschussverfall zu legen verwandelt einen Finanzkalender in eine Liefer Einschränkung, die das Team verwalten kann.
+Der Plan macht den Schutz sichtbar. Die aus Risiken bezifferte Risikovorsorge lässt sich Zeile für Zeile begründen, während die getrennt geführte Managementreserve ungesteuerte Entnahmen verhindert. Die Zeile zu Betriebskosten verhindert ein eröffnetes Gebäude ohne bezahltes Personal.
 
-| Reserve | Hält vor für | Freigegeben durch |
+| Reserve | Deckt ab | Freigegeben durch |
 |---|---|---|
-| Eventualreserve 420k | Bepreiste Risiken im Umfang | Projektvorstand |
-| Managementreserve 250k | Unbekannte Unbekannte | Finanzausschuss |
-| Betriebsbudget | Kosten nach der Eröffnung | Universitätszyklus |
+| Risikovorsorge 420k | Bewertete Risiken im Umfang | Projektvorstand |
+| Managementreserve 250k | Unbekannte Risiken | Finanzausschuss |
+| Betriebsbudget | Kosten nach Eröffnung | Universitätszyklus |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Nur den Bau finanzieren.** Ausgeschlossene Betriebskosten werden zur Eröffnungstag Krise.
-- **Versteckte Eventualreserve.** Verschmierte Zugaben lassen sich nicht verteidigen, verfolgen oder vernünftig freigeben.
-- **Reserven ohne Zuständigkeit.** Unverantwortete Reserven werden von der Person ausgegeben, die zuerst schreit.
-- **Verfolgung später entwerfen.** Unabgestimmte Projekt und Hauptbuch Codes verschwenden jedes Monatsende.
-- **Zuschussverfall ignorieren.** Späte Aufträge gegen verfallende Tranchen lassen Geld stranden, während Bedarfe bleiben.
+- **Nur den Bau finanzieren.** Ausgeschlossene Betriebskosten werden am Eröffnungstag zur Krise.
+- **Versteckte Risikovorsorge.** Verteilte Aufschläge lassen sich weder begründen noch sinnvoll freigeben.
+- **Reserven ohne Befugnis.** Herrenlose Reserven verbraucht die lauteste Abteilung zuerst.
+- **Verfolgung erst später planen.** Unabgestimmte Projekt- und Buchhaltungskonten kosten jeden Monatsabschluss.
+- **Förderverfall ignorieren.** Späte Bestellungen lassen Mittel verfallen, obwohl Bedarf besteht.
 
-## Prüfungsschwerpunkt
+:::predict Eine Projektleitung muss Kosten für eine **unbekannte (unknown-unknown)** regulatorische Überraschung decken, die nie im Risikoregister stand. Welche Reserve greift?
+Die **Managementreserve**. Denken Sie daran: Die **Risikovorsorge (Contingency Reserve)** liegt *innerhalb* der Kostenbasislinie für identifizierte Risiken (`known-unknowns`); die **Managementreserve** liegt *außerhalb* der Kostenbasislinie (Teil des Gesamtbudgets) und erfordert eine Freigabe durch Sponsor oder formelle Governance.
+:::
 
-- Analysieren Sie Bedarfe über den Lebenszyklus mit festgehaltenen Finanzierungsbedingungen und ausgeschlossenen Kosten.
-- Quantifizieren Sie Eventualreserve aus Risiken und halten Sie Managementreserve getrennt mit benannter Freigabe Zuständigkeit.
-- Planen Sie Verfolgungsrhythmus, Basislinie und Hauptbuch Abstimmung vor der ersten Ausgabe.
-- Antizipieren Sie Verfall und künftige Finanzherausforderungen in der Überlagerung des Ausgabenplans.
+:::warning Finanzierungsgrenzen vom Earned Value trennen
+Selbst wenn ein Projekt unter seinem Jahresgesamtbudget bleibt, kann das Überschreiten einer vierteljährlichen **Finanzierungsgrenze** Lieferantenzahlungen stoppen. Stimmen Sie zeitlich gestaffelte Ausgabenpläne früh mit dem Cashflow-Kalender ab.
+:::
 
-## Zusammenfassung
+### Kostenbasislinien früh mit Finanzen abstimmen
 
-- Finanzbedarfsanalyse deckt den ganzen Lebenszyklus ab: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Reserven quantifizieren Unsicherheit, statt sie zu verbergen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Ausgabenverfolgung wird geplant, bevor Geld sich bewegt: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Finanzberichterstattung dient Entscheidungen auf jeder Governanceebene: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Finanzplan mit Reserven und Verfolgungsentwurf in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Prüfen Sie Buchungslogik (CapEx gegen OpEx), Währungsannahmen, Preisgleitklauseln und Zahlungspläne vor der Basislinienfreigabe mit der Finanzabteilung. Wer Steuer-, Lizenz- oder Cloud-Schwankungen früh abfängt, schont die Reserve für echte Lieferrisiken.
+
+### Die 30-Monats-Förderung mit der Betriebsentscheidung in Monat 18 abstimmen
+
+Die Finanzleitung sollte im Genehmigungspaket drei Beträge strikt getrennt halten: die Bau- und Ausstattungsbasislinie von $6.2 Millionen, die innerhalb dieser Basislinie liegende Risikovorsorge von $420,000 und die getrennt geführte Managementreserve von $250,000. Die Risikovorsorge ist keine zusätzliche Befugnis über die $6.2 Millionen hinaus. Ihre Zeilenbasis verknüpft sich mit dem Risikoregister, einschließlich Baugrund- und Wechselkursrisiken, jeweils mit Wahrscheinlichkeit, Auswirkung, Verantwortung und Restexposition. Tritt ein Risiko ein, dokumentieren Sie die tatsächliche Entnahme und aktualisieren Sie Schätzung und Restreserve. Eine ungenehmigte Umfangserweiterung darf niemals als Risikovorsorge umbenannt werden. Die Managementreserve bleibt unter Kontrolle des Finanzausschusses und wird nur über dessen definiertes Entscheidungsverfahren freigegeben.
+
+Eine Finanzierungskarte stimmt die Basislinie auf die drei Förderströme ab, ohne gleiche Regeln zu unterstellen. Für jeden Strom zeigen Sie gebundene und prognostizierte Ausgaben, förderfähige Kategorien, Berichtszyklus, Verfallsbedingung und die bestätigende Stelle. Wöchentliche Bindungen zeigen dem Bauteam Bestellungen vor Rechnungseingang. Monatlicher Earned Value und Hauptbuchabgleich prüfen, ob der erfasste Fortschritt die Kostenprognose trägt. Vierteljährliche Förderprüfungen bestätigen förderfähige Ausgaben und Nachweise, solange Buchungs- oder Dokumentationsfehler noch korrigierbar sind. Ein Abweichungsbericht trennt eine echte Kostenänderung sauber von einer zeitlichen Verschiebung zwischen Perioden.
+
+Die Förderung verfällt, wenn förderfähige Mittel nach Monat 30 nicht ausgegeben sind; den Verfall zu vermeiden ist jedoch kein Grund für verfrühte oder unnötige Bestellungen. Die Projektleitung legt Beschaffungsvorlaufzeiten, Liefertermine, Abnahme-Gates und Rechnungszyklen über den Förderkalender. Eine Gerätebestellung, die erst nach dem Förderzeitraum eintrifft, kann ein wesentliches Risiko sein, selbst wenn die Bestellung früher ausgelöst wurde. Weisen Sie jedem gefährdeten Paket eine verantwortliche Person und ein Aktionsdatum zu.
+
+Die gesonderte Betriebskostenvorlage ist in Monat 18 fällig, zwölf Monate vor Ende der Förderfrist. Sie benennt Technikpersonal nach Eröffnung, Verbrauchsmaterialien, Serviceunterstützung und den Finanzierungsweg der Universität samt verantwortlicher Budgetstelle und Genehmigungsdatum. Diese Vorlage ist kein Reserveantrag und gehört nicht in die Baurisikovorsorge. Das Entscheidungsgate liegt früh genug für den Universitätszyklus, damit laufende Kosten vor Eröffnung gesichert sind. Ein hilfreicher Monatsbericht zeigt daher Bauprognose, genutzte und verbleibende Risikovorsorge, offene Anträge zur Managementreserve, Förderbedingungen, verfallskritische Bestellungen und den Stand der Vorlage aus Monat 18.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Lebenszyklusbedarfe samt Förderbedingungen und ausgeschlossenen Kosten analysieren.
+- Risikovorsorge aus Risiken beziffern und Managementreserve getrennt mit Freigabebefugnis halten.
+- Verfolgungsrhythmus, Basislinie und Hauptbuchabgleich vor der ersten Ausgabe planen.
+- Verfallsdaten und künftige Finanzierungsherausforderungen im Ausgabenplan abbilden.
+:::

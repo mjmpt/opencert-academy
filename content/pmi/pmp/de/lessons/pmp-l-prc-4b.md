@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: de
-title: "Ressourcen planen und verwalten: Verfügbarkeit optimieren"
-summary: "Verwalten Sie Ressourcenbedürfnisse während der Lieferung, optimieren Sie die Zuweisung und reagieren Sie, wenn Verfügbarkeit sich ändert."
+title: "Ressourcen planen und steuern: Verfügbarkeit optimieren"
+summary: "Steuern Sie Ressourcenbedarfe in der Umsetzung, optimieren Sie die Zuteilung und reagieren Sie auf veränderte Verfügbarkeit."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Vier Monate nach Start der Senderverlagerung zieht eine Störung im Übertragungsbetrieb die leitende Studioingenieurin für drei Wochen in den Störungsdienst. Die Archivumwandlung läuft langsamer als geplant, weil die alten Metadaten unordentlicher sind als erhoben. Zudem kündigt eine beauftragte Archivkraft mit vier Wochen Frist. Die Projektleitung muss die verbleibenden Ressourcen optimieren: Personen umschichten ohne die wenigen Flexiblen zu überlasten, Arbeit an die reale Kapazität anpassen und den Migrationsmeilenstein gegenüber der Aufsichtsbehörde glaubwürdig halten.
+:::
 
-Vier Monate nach Beginn der Sendermigration zieht ein betrieblicher Übertragungsfehler die leitende Studioingenieurin oder den leitenden Studioingenieur für drei Wochen in die Vorfalldeckung. Die Archivumwandlung läuft langsamer als geplant, weil die Alt Metadaten schmutziger sind als untersucht. Eine beauftragte Archivarin kündigt mit vier Wochen Frist. Die Projektleitung muss optimieren, was bleibt: Menschen umverteilen, ohne die wenigen Flexiblen zu verbrennen, Arbeit neu reihen, um zu echter Kapazität zu passen, und den Migrationsmeilenstein gegenüber der Aufsicht glaubwürdig halten, indem sie Ressourcen aktiv verwaltet, statt den ursprünglichen Plan zu verteidigen.
+## Ressourcenverfügbarkeit und Auslastung optimieren
 
-## Was Sie wissen müssen
+### Optimierung arbeitet mit realer Verfügbarkeit, wöchentlich aktualisiert
 
-### Optimierung arbeitet an echter Verfügbarkeit, wöchentlich aktualisiert
+**Optimierung arbeitet mit realer Verfügbarkeit, wöchentlich aktualisiert**: Ressourcensteuerung in der Umsetzung basiert auf der aktuellen Verfügbarkeit, die wöchentlich aus realen Zuweisungen, Störungen und Urlaub aktualisiert wird. Auf dem Papier standen drei Ingenieure in Monat vier; die Realität zeigt zwei für drei Wochen sowie eine Archivkraft mit halbem Durchsatz während der Datenprüfung. Optimierung plant die betroffenen Wochen auf Basis dieser Fakten neu: Die Inbetriebnahme der Übertragung behält ihr geschütztes Zeitfenster, Studio-Nacharbeiten nutzen ihren Puffer, und Archivziele werden an die erhobene Realität angepasst. Wöchentliche Aktualisierung fängt Schwankungen ab, bevor daraus Krisen werden.
 
-**Optimierung arbeitet an echter Verfügbarkeit, wöchentlich aktualisiert**: Ressourcenverwaltung während der Lieferung läuft auf aktueller Verfügbarkeit, wöchentlich aus tatsächlichen Zuweisungen, Vorfällen und Urlaub aufgefrischt. Der Plan auf Papier sagte drei Ingenieurinnen und Ingenieure in Monat vier. Die Wirklichkeit sagt zwei, für drei Wochen, plus eine Archivarin bei halber Leistung, während die Metadaten Qualität bewertet wird. Zu optimieren bedeutet, die betroffenen Wochen aus diesen Fakten neu zu planen: Die Übertragungsinbetriebnahme hält ihren geschützten Slot, Studio Nacharbeiten nehmen die Verzögerung in ihrer Reserve auf, und Durchsatzzziele des Archivs werden auf untersuchte Wirklichkeit neu basiert. Wöchentliche Auffrischung zählt, weil Verfügbarkeit in vorfallanfälligen Betrieben schnell zerfällt, und eine monatliche Überraschung erzwingt Krisen Umverteilungen, die eine wöchentliche Anpassung still aufnimmt.
+Beurteilen Sie die Optimierung danach, ob der Ressourcenplan die tatsächlichen Zuweisungen und Störungen dieser Woche widerspiegelt.
 
-Beurteilen Sie die Optimierung danach, ob der Ressourcenplan die tatsächlichen Zuweisungen und Vorfälle dieser Woche abbildet.
+### Umschichtung schützt kritische Arbeit und verteilt Belastung fair
 
-### Umverteilung schützt kritische Arbeit und verteilt Schmerz fair
+**Umschichtung schützt kritische Arbeit und verteilt Belastung fair**: Personen umzuschichten ist der sichtbarste Hebel und muss zugleich Kritikalität und Fairness beachten. Kritischer Pfad und regulatorische Meilensteine erhalten Vorrang auf knappe Fähigkeiten. Die übrige Last verteilt sich über das Umsequenzieren unkritischer Arbeit statt immer dieselben flexiblen Kräfte auszulaugen. Der Sender lehnt es ab, den Engpass durch endlose Überstunden der beiden übrigen Ingenieure zu überdecken, weil Erschöpfung bei der Übertragungsinbetriebnahme genau jene Fehler erzeugt, die der Umzug verhindern soll. Fairness ist operativ sinnvoll: Teams, die faire Rotation sehen, tragen Belastung mit.
 
-**Umverteilung schützt kritische Arbeit und verteilt Schmerz fair**: Menschen zu bewegen ist der sichtbare Hebel, und er muss von Kritikalität und Fairness zusammen gesteuert werden. Arbeit am kritischen Pfad und aufsichtsrechtliche Meilensteine erhalten den ersten Anspruch auf knappe Fähigkeiten. Der verbleibende Schmerz breitet sich aus, indem weniger kritische Arbeit neu geordnet wird, statt wiederholt dasselbe flexible Team zu plündern. Der Sender weigert sich, den Ingenieur Engpass zu lösen, indem er die Arbeitsstunden der zwei verbleibenden Ingenieurinnen und Ingenieure unbegrenzt verlängert, weil erschöpfte Genauigkeit bei der Übertragungsinbetriebnahme genau die Fehler erzeugt, die die Migration verhindern soll. Fairness ist operativ und nicht sentimental: Teams, die sehen, wie Opfer vernünftig rotieren, bieten weiterhin Mühe an, während Teams, die für permanente Überlastung herausgepickt werden, sie still zurückziehen.
+Beurteilen Sie die Umschichtung danach, ob kritische Arbeit geschützt wird und Opfer rotieren statt dauerhaft auf wenigen Schultern zu landen.
 
-Beurteilen Sie die Umverteilung danach, ob kritische Arbeit geschützt wird und Opfer rotieren, statt permanent auf den wenigen Flexiblen zu landen.
+### Knappe Fähigkeiten werden durch Pairing und Vertretungen vervielfacht
 
-### Knappe Fähigkeiten werden durch Paarung und Stellvertretungen vervielfacht
+**Knappe Fähigkeiten werden durch Pairing und Vertretungen vervielfacht**: Knappe Kompetenzen zu optimieren bedeutet oft, sie zu vervielfachen statt nur zu verschieben. Die leitende Ingenieurin im geschützten Zeitfenster mit ihrer Vertretung zu paaren überträgt Urteilsvermögen im laufenden Betrieb, sodass künftige Störungsausfälle weniger schmerzen. Im Archiv koppelt sich die verbleibende Fachkraft mit einer nachfolgenden Person an den schwierigsten Metadatenpaketen. Zugleich schützt die Leitung Expertenzeit vor ständigen Unterbrechungen durch feste Prüfzeitfenster.
 
-**Knappe Fähigkeiten werden durch Paarung und Stellvertretungen vervielfacht**: Knappe Fähigkeit zu optimieren bedeutet oft, sie zu vervielfachen statt zu bewegen. Die leitende Ingenieurin oder den leitenden Ingenieur während des geschützten Inbetriebnahme Slots mit der benannten Stellvertretung zu paaren überträgt Urteilsvermögen, während beide arbeiten, sodass die Vorfall Abwesenheit das nächste Mal weniger schadet. Für die Archivumwandlung paart sich die verbleibende Archivarin mit einer Nachfolgerin bei den schmutzigsten Metadaten Posten und verwandelt ein Durchsatzproblem in eine Investition in Wissenstransfer. Vervielfachung umfasst auch, Experten Unterbrechungen zu beschränken: Die Prüfungswarteschlange der leitenden Ingenieurin oder des leitenden Ingenieurs erhält geplante Slots statt ständiger Forderungen und schützt tiefe Arbeit auf dem begrenzten Pfad. Vervielfachen schlägt Rationieren, weil das Projekt mit fähigeren Menschen endet, als es begann.
+Beurteilen Sie diese Hebelwirkung danach, ob knappe Fachkräfte gepaart, vertreten und vor Unterbrechungen geschützt werden.
 
-Beurteilen Sie die Vervielfachung danach, ob knappe Expertinnen und Experten gepaart, vertreten und vor Unterbrechungen geschützt werden und nicht bloß neu zugewiesen.
+### Engpässe werden mit Optionen eskaliert statt still geschluckt
 
-### Engpässe werden mit Optionen eskaliert, nicht still aufgenommen
+**Engpässe werden mit Optionen eskaliert statt still geschluckt**: Wenn Umschichtung und Umsequenzierung einen Engpass nicht schließen können, eskaliert die Leitung mit Optionen und Folgen, bevor der Meilenstein still Schaden nimmt. Die Kündigung der Archivkraft erzeugt drei bepreiste Optionen: Ersatz zu höheren Tagessätzen beauftragen, das ausscheidende Paar beratend verlängern oder die Archivumwandlung mit früher Meldung an die Aufsichtsbehörde hinter den Studiomeilenstein legen. Stilles Abfedern durch Überstunden erzeugt schlechte Qualität, die später der Umsetzung statt einer unterlassenen Ressourcenentscheidung angelastet wird.
 
-**Engpässe werden mit Optionen eskaliert, nicht still aufgenommen**: Wenn Umverteilung und Neureihung einen Engpass nicht decken können, eskaliert die Projektleitung mit Optionen und Folgen, bevor der Meilenstein den Schaden still aufnimmt. Die Kündigung der Archivarin stellt drei bepreiste Optionen vor: Ersatz zu Premiumsätzen beauftragen, das ausscheidende Paar als Beratung verlängern oder die Archivumwandlung hinter den Studio Meilenstein neu reihen, mit früh informierter Aufsicht. Jede Option nennt Folgen für Meilenstein, Kosten und Qualität. Eskalation mit Optionen ist Stärke, weil Governance bewusst abwägen kann. Stille Aufnahme erzeugt das vertraute Muster, wo das Team unhaltbare Stunden arbeitet, Qualität unsichtbar abrutscht und das endgültige Versagen der Ausführung zugeschrieben wird statt einer Ressourcenentscheidung, die niemand treffen wollte.
+Beurteilen Sie die Eskalation danach, ob Engpässe mit bepreisten Optionen vor einem Meilensteinverlust bei der Governance landen.
 
-Beurteilen Sie die Eskalation danach, ob Engpässe die Governance mit bepreisten Optionen erreichen, bevor Meilensteine versagen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für den Neuoptimierungsdatensatz und die Eskalation der Optionen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Engpässe über geteilte Teams hinweg lösen
 
-## So funktioniert es in der Praxis
+Optimieren Sie die Senderressourcen für Störungsausfall und Archivkündigung und eskalieren Sie den verbleibenden Engpass.
 
-Optimieren Sie die Ressourcen des Senders für die Vorfall Abwesenheit und die Kündigung der Archivarin neu und eskalieren Sie den verbleibenden Engpass.
-
-1. Frischen Sie die Verfügbarkeit aus tatsächlichen Zuweisungen, Vorfällen und Urlaub auf und planen Sie die betroffenen Wochen neu.
-2. Schützen Sie die Übertragungsinbetriebnahme mit dem ersten Anspruch auf knappe Ingenieurinnen und Ingenieure und reihen Sie Nacharbeiten in die Reserve neu.
-3. Paaren Sie die leitende Ingenieurin oder den leitenden Ingenieur mit der Stellvertretung und planen Sie Experten Prüfungsslots, um tiefe Arbeit zu schützen.
-4. Basieren Sie den Archivdurchsatz auf untersuchte Metadaten Wirklichkeit neu, mit Nachfolger Paarung bei den schwierigsten Posten.
-5. Bepreisen Sie drei Optionen für den Engpass bei der Archivarin und eskalieren Sie zur Governance mit Meilensteinfolgen.
-6. Halten Sie überarbeitete Zuweisungen, verantwortliche Personen und Prüfungsdaten fest und informieren Sie die Aufsicht früh über jede Meilenstein Änderung.
+1. Aktualisieren Sie die Verfügbarkeit aus realen Zuweisungen, Störungen und Urlaub und planen Sie die betroffenen Wochen neu.
+2. Schützen Sie die Übertragungsinbetriebnahme mit Vorrang auf knappe Kräfte und legen Sie Nacharbeiten in den Puffer.
+3. Paaren Sie leitende Ingenieurin und Vertretung und reservieren Sie feste Prüfzeitfenster für fokussiertes Arbeiten.
+4. Setzen Sie die Archiv-Durchsatzbasislinie auf die erhobene Metadatenrealität mit Pairing bei den schwierigsten Paketen.
+5. Bepreisen Sie drei Optionen für den Archivengpass und eskalieren Sie diese mit Meilensteinfolgen an die Governance.
+6. Protokollieren Sie geänderte Zuteilungen, Verantwortliche und Prüfdaten und informieren Sie die Aufsichtsbehörde früh bei Terminänderungen.
 
 ```text
 reoptimisation record (extract, week 17)
@@ -58,34 +73,45 @@ archivist shortfall options: premium contract, retiree consultancy, resequence w
 governance decision due: week 18, options paper issued
 ```
 
-Der Datensatz zeigt Optimierung als belegbasierte Neuplanung statt als Ermahnung. Der Durchsatz fällt auf die untersuchte Rate, was das anschließende Meilenstein Gespräch ehrlich macht. Paarung und geschützte Slots vervielfachen die knappe Ingenieurin oder den knappen Ingenieur, statt den Engpass nur herumzubewegen. Das Optionspapier legt die Folge der Kündigung vor die Governance, während drei Reaktionen noch verfügbar sind. Das ist der letzte Moment, in dem die Wahl noch billig ist.
+Der Eintrag zeigt Optimierung als belegte Neuplanung statt Durchhalteparolen. Der Durchsatz sinkt auf den gemessenen Wert, wodurch die folgende Meilensteindiskussion ehrlich wird. Pairing und geschützte Zeitfenster vervielfachen knappe Kapazität. Die Optionsvorlage bringt die Kündigungsfolge vor die Governance, solange noch drei tragfähige Wege offen sind.
 
-| Hebel | Angewandt auf | Schützt |
+| Hebel | Angewendet auf | Schützt |
 |---|---|---|
-| Neureihung | Studio Nacharbeiten | Übertragungsmeilenstein |
-| Paarung | Leitung und Stellvertretung | Künftige Vorfall Deckung |
-| Optionen eskalieren | Engpass bei Archivarin | Ehrlichkeit des Meilensteins |
+| Umsequenzieren | Studio-Nacharbeiten | Übertragungsmeilenstein |
+| Pairing | Leitung und Vertretung | Künftige Störungsvertretung |
+| Optionen eskalieren | Archivengpass | Meilensteinehrlichkeit |
 
-## Häufige Fehler
+## Häufige Fehltritte vermeiden
 
-- **Den ursprünglichen Plan verteidigen.** Von der Wirklichkeit abweichende Papierzuteilungen erzeugen Krisenbewegungen statt wöchentlichen Anpassungen.
-- **Die Flexiblen wiederholt plündern.** Permanente Überlastung der Bereiten endet in Kündigungen und Qualitätsfehlern.
-- **Expertinnen und Experten bewegen, ohne sie zu vervielfachen.** Knappheit zu rationieren lässt das Projekt so zerbrechlich zurück, wie es begann.
-- **Stille Aufnahme.** Unhaltbare Stunden verbergen Engpässe, bis das Versagen der Ausführung zugeschrieben wird.
-- **Nichts neu basieren.** Von untersuchter Wirklichkeit abgelöste Ziele machen jeden Wochenbericht zur Fiktion.
+- **Den ursprünglichen Plan verteidigen.** Papierpläne, die von der Realität abweichen, erzeugen Krisen statt wöchentlicher Anpassung.
+- **Immer die Flexiblen abziehen.** Dauerhafte Überlastung der Hilfsbereiten endet in Kündigungen und Fehlern.
+- **Experten verschieben ohne sie zu vervielfachen.** Knappheit nur zu rationieren lässt das Projekt so verwundbar wie am Anfang.
+- **Stilles Abfedern.** Unhaltbare Überstunden verbergen Engpässe, bis das Scheitern der Umsetzung angelastet wird.
+- **Nichts neu baselinen.** Ziele fern der erhobenen Realität machen jeden Wochenbericht zur Fiktion.
 
-## Prüfungsschwerpunkt
+:::predict Eine Schlüsselfachkraft ist über zwei parallele Aufgaben zu 140 % ausgelastet: eine auf dem kritischen Pfad und eine mit 12 Tagen Gesamtpuffer. Welche Optimierungstechnik löst das ohne neues Personal?
+**Ressourcenausgleich (Resource Leveling)** bzw. **Ressourcenglättung (Resource Smoothing)** innerhalb des verfügbaren Puffers. Verschieben Sie zuerst die unkritische Aufgabe innerhalb ihres 12-tägigen Puffers, damit die kritische Aufgabe pünktlich endet und die Auslastung tragfähig bleibt.
+:::
 
-- Frischen Sie die Verfügbarkeit wöchentlich aus der Wirklichkeit auf und planen Sie betroffene Wochen aus Fakten neu.
-- Geben Sie kritischer und aufsichtsrechtlicher Arbeit den ersten Anspruch und rotieren Sie Opfer fair.
-- Vervielfachen Sie knappe Fähigkeit durch Paarung, Stellvertretungen und geschützte Expertenzeit.
-- Eskalieren Sie verbleibende Engpässe mit bepreisten Optionen, bevor Meilensteine sie still aufnehmen.
+:::warning Frühzeitig quer qualifizieren gegen Einzelausfälle
+Wer für kritische Deployments oder KI-Prüfungen von einer einzigen Fachkraft abhängt, verwandelt normale Krankheitstage in Projektkrisen. Planen Sie Pairing und Vertretungswissen bewusst in die Sprintkapazität ein.
+:::
 
-## Zusammenfassung
+### Arbeitslast und Überlastungssignale überwachen
 
-- Optimierung arbeitet an echter Verfügbarkeit, wöchentlich aktualisiert: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Umverteilung schützt kritische Arbeit und verteilt Schmerz fair: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Knappe Fähigkeiten werden durch Paarung und Stellvertretungen vervielfacht: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Engpässe werden mit Optionen eskaliert, nicht still aufgenommen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie den Neuoptimierungsdatensatz und die Eskalation der Optionen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Anhaltende Überstunden verdecken Kapazitätslücken vorübergehend, steigern aber Fehlerquoten und Fluktuation. Beobachten Sie wiederkehrende Sprint-Überträge, Fehlerdurchschlupf und Team-Stimmung neben Ressourcenhistogrammen, damit Überlastungen durch Umsequenzierung, Cross-Training oder genehmigte Kapazität gelöst werden, bevor die Qualität einbricht.
+
+### Den Archivengpass vor Ende von Woche achtzehn entscheiden
+
+In Woche 17 liegen drei harte Fakten vor: Die leitende Ingenieurin ist bis Woche 19 im Störungsdienst, die Inbetriebnahme in Woche 20 bleibt geschützt, und die Archiverhebung senkte den erwarteten Durchsatz von 800 auf 520 Einheiten je Woche. Das ist ein Rückstand von 280 Einheiten je Woche oder 35 Prozent unter der bisherigen Annahme. Die vierwöchige Kündigungsfrist der Archivkraft bedeutet, dass ein Abwarten bis zum Ausscheiden das günstigste Reaktionsfenster schließen würde. Die Programmleitung hält daher den Entscheidungstermin in Woche 18 ein und legt die drei bereits genannten bepreisten Optionen vor: Premium-Vertrag, Ruhestandsberatung oder Umsequenzierung mit früher Meldung an die Aufsichtsbehörde.
+
+Die Archivleitung verantwortet die Belege hinter der Rate von 520 Einheiten einschließlich Stichprobenpaketen und Metadatenfehlern. Der Einkauf verantwortet Vorlaufzeit und Kosten eines Ersatzvertrags; die Betriebsleitung klärt, ob eine Ruhestandsberatung verfügbar ist und welche Grenzen beim Wissenstransfer gelten. Die Programmleitung verantwortet die integrierten Terminoptionen und spricht die Empfehlung an die Governance aus. Die Kontaktstelle zur Aufsichtsbehörde bereitet die Änderungsanzeige vor, versendet sie aber nur, wenn die genehmigte Option tatsächlich einen zugesagten Meilenstein verschiebt.
+
+Die Annahme der Entscheidung in Woche 18 erfordert eine protokollierte Option, Kosten- und Qualitätsauswirkungen, eine benannte Ressourcenverantwortung, ein Startdatum der Maßnahme und die Meilensteinfolge. Das Zeitfenster für die Inbetriebnahme in Woche 20 bleibt geschützt; Studio-Nacharbeiten bleiben nur in den Wochen 20 bis 22, solange sie im Puffer liegen. Das Pairing zwischen leitender Ingenieurin und Vertretung läuft weiter, und die Archivprognose rechnet mit 520 Einheiten je Woche, bis neue Stichproben eine Änderung belegen.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Verfügbarkeit wöchentlich aus der Realität aktualisieren und betroffene Wochen faktenbasiert neu planen.
+- Kritischer und regulatorischer Arbeit Vorrang geben und Opfer fair rotieren.
+- Knappe Kompetenzen durch Pairing, Vertretungen und geschützte Expertenzeit vervielfachen.
+- Verbleibende Engpässe mit bepreisten Optionen eskalieren, bevor Meilensteine still Schaden nehmen.
+:::

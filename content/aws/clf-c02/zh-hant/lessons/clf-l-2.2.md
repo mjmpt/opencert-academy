@@ -1,125 +1,132 @@
 ---
 id: clf-l-2.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
 lang: zh-hant
-title: "安全、治理與合規：Artifact、加密、CloudTrail 與 Config"
-summary: "在哪裡找到 AWS 合規報告、資料如何在傳輸中與靜態時以 AWS KMS 加密，以及哪些服務記錄活動、組態與稽核證據。"
+title: "安全性、治理與合規性：Artifact、加密、CloudTrail 與 Config"
+summary: "從何處取得 AWS 合規報告、如何使用 AWS KMS 保護傳輸中與靜態資料，以及哪些服務會記錄活動、組態變更與稽核證據。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: "What is AWS Artifact? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["on-demand downloads of aws security and compliance documents"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+    title: "AWS Key Management Service (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["create and control the keys used to encrypt and sign your data"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What Is AWS CloudTrail? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["auditing"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What Is AWS Config? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["configuration"]
+  - url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+    title: "What is AWS Audit Manager? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["evidence"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+    title: "Working with CloudTrail event history"
+    checked: 2026-12-24
+    expect: ["past 90 days", "management events", "data events"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+    title: "AWS Config terminology and concepts"
+    checked: 2026-12-24
+    expect: ["configuration history", "AWS Config rule", "COMPLIANT"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html
+    title: "Data protection in AWS KMS"
+    checked: 2026-12-24
+    expect: ["Encryption at rest", "Encryption in transit"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html
+    title: "lookup-events (AWS CLI command reference)"
+    checked: 2026-12-24
+    expect: ["within the last 90 days", "--lookup-attributes", "--region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/configservice/get-resource-config-history.html
+    title: "get-resource-config-history (AWS CLI command reference)"
+    checked: 2026-12-24
+    expect: ["--resource-type", "--resource-id", "configurationItems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 年度 PCI DSS 評估清單
+一家準備進行 PCI DSS 稽核的支付處理商必須迅速交付三項證據：（1）AWS 底層基礎設施符合 PCI DSS 的獨立證明，（2）已儲存卡片資料由客戶受控金鑰加密的證明，以及（3）顯示上月 14 日*誰*開啟了 Security Group 連接埠以及該安全群組前後組態變化的時間軸。每個問題都精準對應一項專用的 AWS 治理服務。
+:::
 
-## 情境
+## 將合規、加密與稽核服務對應至正確問題
 
-一家支付公司正在準備年度 PCI DSS 評估。評估人員寄來一份三項清單。第一，證明 AWS 本身對公司所使用的基礎架構符合 PCI DSS。第二，證明儲存的卡片資料已加密，且公司掌控金鑰。第三，記錄上個月 14 號是誰修改了支付 API 前方的安全群組，以及該群組修改前後的樣子。合規經理把清單轉給雲端團隊，並附註：「請告訴我每個答案由哪一項 AWS 服務提供，並把設定做好，讓明年只需要一個下午就能完成。」
-
-## 核心知識
-
-### 合規文件：AWS Artifact
-
-**AWS Artifact** 可隨需下載 AWS 的安全與合規文件，例如 ISO 認證、PCI DSS 證明與 SOC 報告。這些是獨立稽核人員對 AWS 所運行控制項出具的報告。Artifact 也是您檢視並接受與 AWS 之間協議的地方，適用於您的帳戶或組織，例如健康資料的商業夥伴附錄。透過主控台即可存取，而且免費。
-
-Artifact 證明的是 **AWS** 負責的部分。它不能證明您自己的設定符合合規要求。您必須以自己的證據展示您的那一部分，這又回到共同責任模型。
-
-### 合規計畫因服務而異
-
-AWS 參與許多合規計畫，而每個計畫都會列出其適用範圍內的服務。在把受監管的資料放入某項服務之前，請先確認該服務已列在該計畫中。一項適用於一般資料的服務，在您所在的 Region 中，可能尚未納入特定框架的範圍。
-
-### 傳輸中與靜態加密
-
-- **傳輸中**：用戶端與 AWS 端點之間移動的資料使用 TLS。您自己的元件之間也應使用 TLS，例如從應用程式到資料庫。
-- **靜態**：大多數 AWS 儲存與資料庫服務都能加密磁碟上的資料。許多服務現在預設即會加密。例如，Amazon S3 會預設加密新物件。
-
-### AWS Key Management Service
-
-**AWS KMS** 讓您建立並掌控用來加密與簽署資料的金鑰。金鑰受硬體安全模組保護，且絕不會以明文形式離開 KMS。Amazon S3、Amazon EBS 與 Amazon RDS 等其他服務，會呼叫 KMS 來保護其資料金鑰。
-
-| 金鑰類型 | 由誰管理 | 典型用途 |
+| 稽核或治理問題 | AWS 服務 | 核心考試要點 |
 |---|---|---|
-| **AWS 擁有的金鑰** | AWS，跨多個帳戶使用 | 預設加密，適用於您不需要查看或管理金鑰的情況 |
-| **AWS 管理的金鑰** | AWS，位於您的帳戶中，專供單一服務使用 | 使用您可在帳戶中查看並稽核的金鑰進行加密 |
-| **客戶管理的金鑰** | 您 | 您自己的金鑰政策、輪替設定，以及停用金鑰的選項 |
+| *「我在哪裡下載 AWS 的 SOC、ISO 或 PCI DSS 稽核報告並簽署 BAA？」* | **AWS Artifact** | **免費**自助隨需下載 AWS 安全與合規文件及協議（僅證明 **AWS 側**責任） |
+| *「如何建立並控制用於加密 S3、EBS 與 RDS 靜態資料的金鑰？」* | **AWS KMS** | 硬體支援的金鑰管理（**AWS owned**、**AWS managed** 或 **Customer managed keys**，支援自訂金鑰原則與輪換；明文金鑰永不離開 KMS） |
+| *「誰在何時、從哪個 IP 發起了 `AuthorizeSecurityGroupIngress` API 呼叫？」* | **AWS CloudTrail** | 記錄 API/主控台/CLI/SDK 活動；**Event History** 免費保留 **90 天**；建立寫入 S3 的 **organization trail**（或 CloudTrail Lake）供長期保留 |
+| *「Security Group `sg-0a1b` 修改前後長什麼樣？是否違反我們的規則？」* | **AWS Config** | 記錄資源**組態歷史**；**Config rules** 與 **Conformance Packs** 持續評估合規狀態 |
+| *「API 目前效能如何？是否需要通知維運人員？」* | **Amazon CloudWatch** | 維運**指標、日誌與警示**（並非 API 稽核歷史） |
+| *「如何持續蒐集證據並對應至 PCI DSS 或 HIPAA 框架？」* | **AWS Audit Manager** | 自動化持續蒐集稽核證據並直接對應至合規框架 |
+| *「如何在單一儀表板中彙總跨帳戶安全發現？」* | **AWS Security Hub** | 彙總 GuardDuty、Inspector、Macie 與標準檢查的統一安全態勢檢視 |
 
-**金鑰政策**決定誰可以使用與管理每個金鑰。對評估人員而言，客戶管理的金鑰能證明公司掌控對卡片資料金鑰的存取，而且每一次金鑰使用都會記錄在 CloudTrail 中。
+在大規模多帳戶治理中，可將這些工具搭配 **AWS Organizations**（以 **Service Control Policies / SCPs** 設定最大權限護欄）與 **AWS Control Tower**（內建預設護欄的自動化 landing zone）。
 
-### 記錄活動、組態與證據
+## 傳輸中加密、靜態加密與 AWS KMS 金鑰類型
 
-多項服務分別回答不同的稽核問題。請把它們當成一組來學。
+- **傳輸中加密（In transit）**：在用戶端、負載平衡器、AWS 端點與內部資料庫之間強制使用 **TLS**。
+- **靜態加密（At rest）**：Amazon S3 預設加密新物件；將 EBS、RDS 與 S3 搭配 **AWS KMS** 實現集中金鑰治理：
+  - **AWS owned keys**：由 AWS 跨帳戶透明管理（無可見性與額外費用）。
+  - **AWS managed keys**：在您的帳戶中為特定 AWS 服務建立（可檢視可稽核，原則由 AWS 管理）。
+  - **Customer managed keys**：客戶完全掌控**金鑰原則**、輪換排程、啟用/停用與 CloudTrail 使用日誌（適合 PCI DSS 證據）。
 
-| 服務 | 回答的問題 | 範例 |
-|---|---|---|
-| **AWS CloudTrail** | 誰在何時、從何處做了什麼？ | 使用者 dana 在 22:41 呼叫的 `AuthorizeSecurityGroupIngress` |
-| **AWS Config** | 這個資源隨時間的樣子是什麼，它是否符合我的規則？ | 安全群組修改前後的樣子，以及一條標示 22 埠對外開放的規則 |
-| **Amazon CloudWatch** | 它的效能如何，是否應通知某人？ | 支付 API 的指標、日誌與警示 |
-| **AWS Audit Manager** | 我如何收集證據並對應到框架？ | 持續蒐集的 PCI DSS 控制項證據 |
-| **AWS Security Hub** | 我的安全發現在哪裡，以及我如何依標準評分？ | 跨帳戶的安全發現總覽 |
+## 於稽核調查期間查詢 API 變更
 
-### 更深入的 CloudTrail
+稽核需要兩份獨立紀錄：CloudTrail 顯示 API 動作與呼叫者（完整紀錄亦可能含來源 IP）；AWS Config 顯示已記錄的資源組態與適用規則評估結果。歸因變更前請於同一 Region 與時間視窗內交叉比對。
 
-CloudTrail 記錄您帳戶中的 API 活動：主控台操作、CLI 與 SDK 呼叫，以及 AWS 服務代表您發出的呼叫。主控台中的**事件歷史記錄**會免費顯示過去 90 天的管理事件。若需要更長的保留期，您可以建立**追蹤（trail）**，把日誌檔案傳送到 S3 儲存貯體，或使用 CloudTrail Lake 查詢事件。
+:::predict 先預測再查看：稽核員需要過去六個月內某個 EC2 Security Group 的組態歷史紀錄，並評估 EBS 磁碟區是否符合帳戶加密規則。哪一項 AWS 服務能同時滿足這兩項需求？
+**AWS Config。** 其記錄器須已涵蓋相關資源、Region 與時間段。組態歷史展示擷取的資源狀態，已設定規則則評估 EBS 加密狀態。若還需確認是誰呼叫了 API，請使用 CloudTrail。
+:::
 
-### 更深入的 Config
+:::warning 合規與稽核考試陷阱
+- **將 AWS Artifact 當作自有應用合規的證明**：Artifact 僅涵蓋 **AWS 受管基礎設施**；同時請檢查各合規計畫的 *Services in Scope* 清單。
+- **混淆 CloudTrail、Config 與 CloudWatch**：**CloudTrail = 誰做了什麼（API 稽核）**；**Config = 當時長什麼樣與規則合規**；**CloudWatch = 效能指標、日誌與警示**。
+- **僅靠 CloudTrail Event History 進行一年期稽核**：Event History 僅保留 **90 天**；必須設定寫入 S3 的 **trail** 才能支援多年保留。
+:::
 
-AWS Config 會記錄支援的資源其組態，並保存變更歷史。**Config 規則**會依據期望的設定評估資源，例如「所有 EBS 磁碟區都已加密」或「沒有安全群組允許從任何地方使用 SSH」，並將每個資源標示為合規或不合規。**一致性套件（conformance packs）**會把某個框架的規則集中在一起。
+:::exam-lens CLF-C02 第 2 域（clf-2.2）檢查點
+- 牢記 **AWS Artifact**（免費隨需合規報告與協議）與 **AWS Audit Manager**（持續合規框架證據蒐集）。
+- 區分 **CloudTrail**（API 活動稽核、90 天 Event History 對比 S3 trail）、**AWS Config**（組態時間軸與合規規則）與 **CloudWatch**（維運指標/日誌/警示）。
+- 牢記以 **AWS KMS** 建立與控制加密金鑰（**AWS owned**、**AWS managed**、**Customer managed**），並以 TLS 實現傳輸中加密。
+:::
 
-### 大規模治理
 
-大型公司還會使用搭配服務控制政策的 **AWS Organizations**，在所有成員帳戶中阻止特定動作；也會使用 **AWS Control Tower**，以護欄建立受治理的多帳戶環境。這些內容會在存取與帳單的課程中再次出現。
+## 將稽核活動證據與組態評估分開
 
-## 實務運作方式
+稽核員針對 Security Group `sg-0a1b` 提出兩個不同問題：誰呼叫了變更 API，以及變更前後資源組態為何。CloudTrail 是活動紀錄；AWS Config 負責組態歷史與規則評估，可標記 `COMPLIANT` 或 `NON_COMPLIANT`，但本身不會直接指認變更者。請對齊時間、資源 ID 與 Region。
 
-雲端團隊逐項回答評估人員的問題，並把明年的工作自動化。
+CloudTrail Event history 無需建立 trail 即可檢視單一 Region 內最多 90 天的管理事件，但不會記錄 S3 物件級資料事件；因此六個月稽核必須事前設定長期保留的 trail 或 event data store，日誌不會回溯補收。AWS Config 同樣要求記錄器已覆蓋目標資源類型與 Region。另外，建立 KMS 金鑰不會自動套用至每個資源，必須個別核查資源實際加密設定與金鑰原則。
 
-```text
-第 1 項：AWS PCI DSS 證據
-  主控台：AWS Artifact -> Reports -> 搜尋 "PCI"
-  下載目前的證明，存入稽核資料夾
+### 僅讀取工單所需的證據
 
-第 2 項：已儲存卡片資料的加密
-  S3 儲存貯體 card-vault：預設加密 SSE-KMS，客戶管理的金鑰
-  RDS 資料庫 payments：儲存體以同一金鑰系列加密
-  金鑰政策：只有 payments-app 角色可以解密
-  證據：金鑰政策 JSON、Config 規則結果、CloudTrail Decrypt 事件
+以下指令擷取單一 Security Group 最近的 CloudTrail 管理活動與 Config 組態歷史，不會變更任何 AWS 資源。
 
-第 3 項：14 號的安全群組變更
-  CloudTrail：事件 AuthorizeSecurityGroupIngress、使用者、來源 IP、時間
-  Config：sg-0a1b2c3d 的組態時間軸，變更前後
+```bash
+aws cloudtrail lookup-events \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress \
+  --start-time 2026-11-14T00:00:00Z --end-time 2026-11-14T23:59:59Z \
+  --region eu-west-1 --max-items 20 \
+  --query 'Events[].{Time:EventTime,User:Username,Event:EventName,Resources:Resources}' \
+  --output table
+
+aws configservice get-resource-config-history \
+  --resource-type AWS::EC2::SecurityGroup --resource-id sg-0123456789abcdef0 \
+  --region eu-west-1 --max-items 20 \
+  --query 'configurationItems[].{CapturedAt:configurationItemCaptureTime,Status:configurationItemStatus}' \
+  --output table
 ```
 
-### 在 CloudTrail 中找出變更
-
-工程師從 CLI 依事件名稱查詢：
-
-```text
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress --max-results 20
-```
-
-結果會顯示使用者、時間、來源 IP，以及請求參數，其中包括新增的埠與 CIDR 範圍。
-
-### 讓明年更輕鬆
-
-1. 建立**組織追蹤（organization trail）**，讓每個帳戶的 CloudTrail 日誌都傳送到一個受保護、保留期較長的 S3 儲存貯體。
-2. 在每個使用中的帳戶與 Region 開啟 **AWS Config**，並為支付環境設定一致性套件。
-3. 以 PCI DSS 框架建立 **AWS Audit Manager** 評估，讓證據持續蒐集。
-4. 把 Artifact 下載步驟保留在稽核操作手冊中，因為證明每年都會更新。
-
-## 常見誤區
-
-- **用 CloudTrail 回答「它當時長什麼樣子」。**CloudTrail 記錄 API 呼叫。Config 記錄由此產生的組態與合規狀態。
-- **以為 Artifact 能證明您的合規。**它只涵蓋 AWS 的控制項。您自己的控制項需要您自己的證據。
-- **依賴 90 天的事件歷史記錄。**稽核通常需要一年或更長；應建立追蹤並寫入 S3。
-- **假設每項服務都在每個計畫的範圍內。**請查看該框架的適用服務清單。
-- **把 CloudWatch 當成稽核日誌。**CloudWatch 用於指標、日誌與警示；CloudTrail 才是 API 動作的記錄。
-
-## 考試重點
-
-- 知道 AWS Artifact 可隨需提供 AWS 合規報告與協議。
-- 分辨 CloudTrail（誰做了什麼）、Config（資源狀態與規則）與 CloudWatch（效能與警示）。
-- 說明傳輸中與靜態加密，以及 AWS KMS 在管理金鑰上的角色。
-- 認識 AWS Audit Manager 可依框架持續蒐集證據。
-- 理解合規要求會因服務與計畫而不同。
-
-## 總結
-
-- AWS Artifact 免費提供 AWS 稽核報告的下載，並讓您接受協議。
-- AWS KMS 建立並掌控加密金鑰；金鑰政策控制其使用方式。
-- CloudTrail 記錄 API 活動；事件歷史記錄保存 90 天，追蹤可保留更長的日誌。
-- AWS Config 記錄組態歷史，並依規則進行檢查。
-- Audit Manager 為框架蒐集證據；Security Hub 則在一個檢視中彙整安全發現。
+範例日期為虛構稽核視窗，請在核准帳戶中替換為真實範圍與資源 ID。若事件查詢為空，先核對 Region、事件名稱、時間範圍與 90 天限制；若 Config 顯示未被記錄，切勿宣稱歷史無誤。

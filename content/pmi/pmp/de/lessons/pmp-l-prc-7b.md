@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: de
 title: "Qualität planen und optimieren: Kosten, Compliance und Verbesserung"
-summary: "Verwalten Sie die Qualitätskosten, sichern Sie aufsichtsrechtliche Compliance und treiben Sie kontinuierliche Verbesserung aus Prüfungen."
+summary: "Steuern Sie die Qualitätskosten, sichern Sie regulatorische Compliance und treiben Sie kontinuierliche Verbesserung aus Prüfungen voran."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Jahr nach dem Neustart des Dashboards prüft die Qualitätsleitung das Kostenbuch. Präventionsreviews und Prüfaufwand kosten jährlich 50000. Interne Fehler vor dem Release kosten 45000 an Nacharbeit. Externe Fehler bei Krankenhäusern kosten 60000 an Support, Gutschriften und einer Vertragsstrafe. Zudem stellt ein Behördenaudit fest, dass Kalibrierungsnachweise vollständig sind, die Änderungshistorie aber in E-Mail-Verläufen statt im kontrollierten System liegt. Die Leitung muss die Qualitätskosten optimieren, die Ablagelücke schließen und Reviews in gezielte Verbesserungen verwandeln.
+:::
 
-Ein Jahr nach dem erneuten Start des Dashboards prüft die Qualitätsleitung das Kostenbuch. Präventionsprüfungen und Bewertungstests kosten jährlich 50000. Vor der Freigabe gefangene interne Fehler kosten 45000 an Nacharbeit. Krankenhäuser erreichende externe Fehler kosten 60000 an Unterstützung, Gutschriften und einer Vertragsstrafe. Eine Aufsichtsprüfung findet auch vollständige Kalibrierungsdatensätze, aber Änderungshistorie in E-Mail Fäden abgelegt statt im kontrollierten System. Die Leitung muss die Qualitätskosten als Optimierungsproblem verwalten, die Compliance Ablagelücke schließen und Qualitätsprüfungen in Verbesserung verwandeln, die die Gesamtkosten senkt, statt Prozessgewicht hinzuzufügen.
+## Qualitätskosten, Compliance und Verbesserung
 
-## Was Sie wissen müssen
+### Qualitätskosten machen Optimierung zu einer Rechenaufgabe
 
-### Qualitätskosten machen Optimierung zu einem Zahlenproblem
+**Qualitätskosten machen Optimierung zu einer Rechenaufgabe**: Qualitätskosten (Cost of Quality, COQ) summieren Prävention, Prüfung (Appraisal), interne Fehlerkosten und externe Fehlerkosten. Im Dashboard-Kostenbuch stehen 20000 Prävention, 30000 Prüfung, 45000 interne Fehler und 60000 externe Fehler, zusammen 155000 jährlich. Externe Fehler dominieren mit 39 Prozent und zeigen Unterinvestition in Prävention und Prüfung. Eine Umschichtung von 15000 in Entwurfsreviews und automatisierte Rekonstruktionstests kann interne und externe Fehlerkosten stärker senken als die Mehrausgabe kostet. Die Optimierungsregel ist marginal: Investieren Sie die nächste Einheit dort, wo sie die Gesamtkosten am stärksten senkt, und stoppen Sie, sobald weitere Prävention teurer ist als der vermiedene Fehler.
 
-**Qualitätskosten machen Optimierung zu einem Zahlenproblem**: Qualitätskosten summieren Präventions, Bewertungs, interne Fehler und externe Fehlerkosten, sodass Qualitätsausgaben optimiert statt erstritten werden können. Das Dashboardbuch liest Prävention 20000, Bewertung 30000, interner Fehler 45000, externer Fehler 60000, zusammen 155000 jährlich. Externer Fehler dominiert, was Unterinvestition in Prävention und Bewertung signalisiert, trotz ihrer sichtbaren Kosten. 15000 in Entwurfsprüfungen und automatisierte Rekonstruktionstests zu verschieben senkt plausibel interne und externe Fehler um mehr, als die Verschiebung kostet. Die Optimierungsregel ist marginal: Geben Sie die nächste Einheit dort aus, wo sie die Gesamtkosten am meisten senkt, und hören Sie auf, wenn weitere Präventionskosten den entfernten Fehler übersteigen. Ohne das Buch tauschen Qualitätsdebatten Anekdoten, während die teure Kategorie sich verbirgt.
+Beurteilen Sie Qualitätskosten danach, ob alle vier Kategorien summiert sind und die nächste Ausgabe der marginalen Senkung folgt.
 
-Beurteilen Sie die Qualitätskosten danach, ob alle vier Kategorien summiert werden und die nächste Ausgabe der marginalen Senkung folgt.
+### Nachhaltigkeit gehört in das Bild der Qualitätskosten
 
-### Nachhaltigkeit tritt in das Bild der Qualitätskosten ein
+**Nachhaltigkeit gehört in das Bild der Qualitätskosten**: Qualitätskosten umfassen Abfall und Nacharbeit jenseits reiner Rechnungen. Abgelehnte Releases binden ärztliche Zeit, wiederholte Geräteläufe verbrauchen Reagenzien, und Notfall-Patches tragen Betriebsrisiken. Deshalb vermerken die Reviews neben Geld auch vermiedene Wiederholungsläufe, eingesparte Energie aus Neubuilds und zurückgewonnene Klinikstunden. So werden Präventionsmaßnahmen ehrlich bewertet, und automatisierte Prüfungen erhalten Vorrang vor wiederholten manuellen Zyklen.
 
-**Nachhaltigkeit tritt in das Bild der Qualitätskosten ein**: Qualitätskosten umfassen Abfall und Nacharbeitfolgen jenseits von Rechnungen. Abgelehnte Freigaben verbrennen Zeit klinischen Personals in Krankenhäusern, wiederholte Instrumentenläufe verbrauchen Reagenzien, und Notfall Patchzyklen tragen Vorfallrisiko. Die Qualitätsprüfungen des Dashboards halten daher Nachhaltigkeitswirkungen neben Geld fest: vermiedene Wiederholungsläufe, Energie aus verhinderten Neuaufbauzyklen und zurückgegebene Klinikerstunden. Diese Einträge stärken Präventionsfälle, die reine Lizenzkosten untertreiben, weil eine Entwurfsprüfung, die eine Krankenhausablehnung verhindert, Klinikerstunden über neun Standorte spart. Nachhaltigkeit formt auch Werkzeugwahl und bevorzugt automatisierte Prüfungen, die billig laufen, gegenüber manuellen Zyklen, die knappe Spezialistenzeit wiederholt verbrennen. Optimierte Qualität schützt Patientinnen und Patienten, Budgets und Personalkapazität zusammen.
+Beurteilen Sie die Nachhaltigkeitsintegration danach, ob vermiedener Abfall und Zeit neben Geldbeträgen im Qualitätsbuch stehen.
 
-Beurteilen Sie die Nachhaltigkeitsintegration danach, ob vermiedener Abfall und Stunden neben Geld im Qualitätsbuch erscheinen.
+### Regulatorische Compliance braucht kontrollierte Nachweise statt E-Mails
 
-### Aufsichtsrechtliche Compliance braucht kontrollierte Belege, keine E-Mail
+**Regulatorische Compliance braucht kontrollierte Nachweise statt E-Mails**: Compliance scheitert still, wenn Nachweise an unkontrollierten Orten liegen. Die Kalibrierungsnachweise waren inhaltlich vollständig, doch die Änderungshistorie steckte in E-Mail-Verläufen, auf die sich kein Prüfer verlassen kann. Die systemische Lösung lautet: kontrollierten Ablageort je Nachweistyp festlegen, Verläufe migrieren, Bearbeitungsrechte begrenzen und eine Ablageprüfung in das Release-Gate einbauen. Im regulierten Bereich ist das Protokoll Teil des Produkts.
 
-**Aufsichtsrechtliche Compliance braucht kontrollierte Belege, keine E-Mail**: Compliance versagt still, wenn Belege an unkontrollierten Orten leben. Kalibrierungsdatensätze waren der Sache nach vollständig, dennoch saß die Änderungshistorie in E-Mail Fäden, auf die sich die prüfende Person als kontrollierte Datensätze nicht verlassen konnte. Das Korrekturmuster ist systemisch: Definieren Sie den kontrollierten Ort pro Datensatzart, migrieren Sie die fadenbasierte Historie, beschränken Sie Bearbeitungsrechte und fügen Sie eine Ablageprüfung zum Freigabetor hinzu. Compliance Prüfungen beproben dann das kontrollierte System direkt. Das ist keine Bürokratie um ihrer selbst willen. In einem aufsichtsrechtlichen Bereich ist der Datensatz Teil des Produkts, weil Krankenhäuser und Aufsichtsbehörden auf der Historie ebenso handeln wie auf der aktuellen Messung. Ablagedisziplin bei der Freigabe verhindert Prüfbefunde, die keine noch so korrekte Ingenieurarbeit ausgleichen kann.
+Beurteilen Sie Compliance danach, ob Prüfende kontrollierte Aufzeichnungen direkt abrufen können statt E-Mail-Exporte anzufordern.
 
-Beurteilen Sie die Compliance danach, ob eine prüfende Person kontrollierte Datensätze direkt beproben kann, ohne um E-Mail Exporte zu bitten.
+### Kontinuierliche Verbesserung entsteht aus Review-Nachweisen
 
-### Kontinuierliche Verbesserung kommt aus Prüfungsbelegen
+**Kontinuierliche Verbesserung entsteht aus Review-Nachweisen**: Laufende Qualitätsprüfungen erzeugen Verbesserung, wenn Befunde zu verantworteten Änderungen mit erwarteter Kostenwirkung werden. Im Dashboard entstehen drei Maßnahmen: automatisierte Farbschema-Prüfungen in der Build-Pipeline, eine Ablageprüfung für Kalibrierungen am Release-Gate und Personalhinweise auf Basis der Regelkarten. Jede Maßnahme nennt die Zielkategorie im Kostenbuch, und einmal jährlich werden Werkzeuge gestrichen, die ihre Kosten nicht mehr einspielen.
 
-**Kontinuierliche Verbesserung kommt aus Prüfungsbelegen**: Laufende Qualitätsprüfungen erzeugen Verbesserung, wenn Befunde in verantwortete Änderungen mit erwarteten Kostenwirkungen übergehen. Die Dashboardprüfungen erzeugen drei Verbesserungen: automatisierte Prüfungen der Kennzeichenkonvention in der Baupipeline, eine Kalibrierungs Ablageprüfung am Freigabetor und Anleitung zur Durchlauf Besetzung aus Regelkartenbelegen. Jede Verbesserung nennt die Fehlerkategorie, die sie angreift, und die Buchzeile, die sie nächstes Jahr senken soll. Verbesserungsdisziplin gibt auch Werkzeuge auf, die ihre Kosten nicht mehr verdienen. Das Qualitätssystem selbst jährlich zu prüfen hält Prozesse verhältnismäßig, wenn Fehlermuster sich verschieben. Qualitätsoptimierung ist daher eine Schleife: Kosten messen, den Prozess verbessern, der die dominanten Kosten verursacht, erneut messen.
+Beurteilen Sie Verbesserungen danach, ob Review-Befunde zu verantworteten Änderungen für eine benannte Kostenkategorie werden.
 
-Beurteilen Sie die Verbesserung danach, ob Prüfungsbefunde zu verantworteten Änderungen werden, die auf eine benannte Kostenkategorie zielen.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für das Buch der Qualitätskosten und die Verbesserungsmaßnahmen erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Prävention gegen Fehlerkosten abwägen
 
-## So funktioniert es in der Praxis
+Optimieren Sie die Qualitätskosten des Dashboards, schließen Sie die Ablagelücke und überführen Sie Reviews in Verbesserungen.
 
-Optimieren Sie die Qualitätskosten des Dashboards, schließen Sie die Compliance Ablagelücke und verwandeln Sie Prüfungen in Verbesserungsmaßnahmen.
-
-1. Summieren Sie die Qualitätskosten nach Kategorie und identifizieren Sie die dominanten Fehlerkosten, die die Summe treiben.
-2. Verschieben Sie Ausgaben zu Prävention und Bewertung, wo marginale Fehlersenkung die hinzugefügten Kosten übersteigt.
-3. Fügen Sie Nacharbeitsabfall, Wiederholungsläufe und Klinikerstunden neben Geldkosten zum Qualitätsbuch hinzu.
-4. Bewegen Sie die Änderungshistorie in das kontrollierte System, mit Bearbeitungsrechten und einer Ablageprüfung am Freigabetor.
-5. Verwandeln Sie Prüfungsbefunde in verantwortete Verbesserungen, jede auf eine benannte Kostenkategorie zielend.
-6. Messen Sie das Buch nächstes Quartal erneut und geben Sie Qualitätsaktivitäten auf, die sich nicht mehr selbst bezahlen.
+1. Summieren Sie die Qualitätskosten nach Kategorie und identifizieren Sie die dominierende Fehlerkostenart.
+2. Verlagern Sie Mittel in Prävention und Prüfung, wo die erwartete Fehlersenkung den Mehraufwand übersteigt.
+3. Ergänzen Sie Nacharbeitsabfall, Wiederholungsläufe und Klinikstunden neben den Geldwerten im Qualitätsbuch.
+4. Überführen Sie die Änderungshistorie in das kontrollierte System mit Zugriffsrechten und Gate-Prüfung.
+5. Wandeln Sie Review-Befunde in verantwortete Verbesserungen mit Zielkategorie um.
+6. Messen Sie das Kostenbuch im nächsten Quartal erneut und streichen Sie unwirtschaftliche Aktivitäten.
 
 ```text
 cost of quality ledger (extract, annual)
@@ -58,34 +73,41 @@ sustainability: avoided repeat runs and clinician hours logged per release
 compliance: change history migrated, gate filing check live
 ```
 
-Das Buch macht das Optimierungsargument zu Arithmetik statt zu Rhetorik. Externer Fehler bei sechzigtausend gegen fünfzigtausend Prävention und Bewertung beweist, dass die aktuelle Balance Fehler teuer kauft. Die Verschiebung um fünfzehntausend wird durch die Kategorie gerechtfertigt, die sie angreift, und die erneute Messung im nächsten Quartal wird die Behauptung testen. Die Änderungshistorie zu migrieren schließt den Prüfbefund an seiner systemischen Wurzel, statt sich für E-Mail Ablage zu entschuldigen.
+Das Kostenbuch macht die Optimierung arithmetisch statt rhetorisch. Externe Fehler von 60000 gegen 50000 für Prävention und Prüfung belegen, dass Fehler derzeit teuer eingekauft werden. Die Umschichtung von 15000 wird im nächsten Quartal am selben Kostenbuch geprüft. Die Migration der Änderungshistorie schließt den Auditbefund an der Ursache.
 
 | Kategorie | Kosten | Optimierungssignal |
 |---|---|---|
-| Prävention plus Bewertung | 50000 | Unterfinanziert gegen Fehler |
-| Interner Fehler | 45000 | Nacharbeit weiterhin hoch |
-| Externer Fehler | 60000 | Dominant, zuerst angreifen |
+| Prävention plus Prüfung | 50000 | Unterfinanziert gegenüber Fehlern |
+| Interne Fehler | 45000 | Nacharbeit weiterhin hoch |
+| Externe Fehler | 60000 | Dominant, zuerst angreifen |
 
-## Häufige Fehler
+## Wo Projektpläne scheitern
 
-- **Qualität ohne Buch debattieren.** Anekdoten schützen Lieblingsaktivitäten, während die dominanten Kosten sich verbergen.
-- **Mehr Prävention überall.** Ausgaben jenseits des marginalen Nutzens erhöhen die Gesamtkosten, während sie tugendhaft wirken.
-- **Compliance per E-Mail.** Korrekte Sache an unkontrollierten Orten scheitert weiterhin an der Prüfverlässlichkeit.
-- **Prüfungen, die Befunde abheften.** Nicht überführte Prüfungsausgabe ist Verbesserungstheater mit Protokollen.
+- **Über Qualität ohne Kostenbuch streiten.** Anekdoten schützen Lieblingsmaßnahmen, während der Hauptkostenblock verborgen bleibt.
+- **Überall mehr Prävention.** Ausgaben jenseits des Grenznutzens steigern die Gesamtkosten.
+- **Compliance per E-Mail.** Richtiger Inhalt an unkontrollierten Orten scheitert im Audit.
+- **Reviews ohne Umsetzung.** Nur protokollierte Befunde sind Verbesserungstheater.
 - **Abfallkosten ignorieren.** Nacharbeitsstunden und Wiederholungsläufe gehören in die Qualitätsökonomie.
 
-## Prüfungsschwerpunkt
+:::predict Die Finanzabteilung fragt, warum das Projekt vor dem Start extra Zeit für automatisierte Tests, Peer-Reviews und KI-Bias-Prüfungen einplant. Wie begründet Cost of Quality (COQ) das?
+Präventions- und Prüfkosten (Kosten der Konformität) sind deutlich geringer als interne und externe **Fehlerkosten** (Nacharbeit, Ausfälle, Bußgelder, Kundenabwanderung und Reputationsschäden), die entstehen, wenn Fehler durchschlüpfen.
+:::
 
-- Summieren Sie alle vier Kategorien der Qualitätskosten und optimieren Sie an der Marge.
-- Beziehen Sie Abfall, Nacharbeit und Zeit des Klinikpersonals in die Qualitätskosten ein, mit festgehaltenen Nachhaltigkeitswirkungen.
-- Halten Sie Compliance Belege in kontrollierten Systemen, die prüfende Personen direkt beproben.
-- Verwandeln Sie Prüfungsbefunde in verantwortete Verbesserungen, die auf benannte Kostenkategorien zielen, und messen Sie dann erneut.
+:::warning Compliance neben Produktfehlern prüfen
+Ein Liefergegenstand kann jeden Funktionstest bestehen und trotzdem Barrierefreiheits-, Datenschutz- oder Nachhaltigkeitsvorgaben verfehlen. Nehmen Sie Compliance-Kriterien ausdrücklich in Qualitätschecklisten und Audits auf.
+:::
 
-## Zusammenfassung
+### Präventionsbudgets am Risiko ausrichten
 
-- Qualitätskosten machen Optimierung zu einem Zahlenproblem: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Nachhaltigkeit tritt in das Bild der Qualitätskosten ein: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Aufsichtsrechtliche Compliance braucht kontrollierte Belege, keine E-Mail: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Kontinuierliche Verbesserung kommt aus Prüfungsbelegen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie das Buch der Qualitätskosten und die Verbesserungsmaßnahmen in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Passen Sie Qualitätsinvestitionen verhältnismäßig an die Fehlerkosten an. Ein sicherheitskritisches Medizingerät oder reguliertes Hauptbuch verlangt strenge Prüfung, Rückverfolgbarkeit und unabhängige Audits; ein interner Wegwerf-Prototyp darf leichtere Prüfungen nutzen, ohne Sicherheits- oder Datenschutzgrenzen zu verletzen.
+
+### Die Auditlücke schließen und die Qualitätsinvestition testen
+
+Die Qualitätsleitung verantwortet Kostenbuch und Korrekturmaßnahmen. Die Releasesteuerung verantwortet die neue Ablageprüfung im kontrollierten System, und die zuständige Person für Kalibrierungsunterlagen überführt die E-Mail-Historie dorthin. Vor dem nächsten Release-Gate muss jeder Eintrag zur Änderungshistorie mit dem passenden Kalibrierungsdatensatz verknüpft sein, während Zugriffsrechte unprotokollierte Änderungen verhindern. Das Kostenbuch dient als Basislinie: 20,000 Prävention, 30,000 Prüfung, 45,000 interne Fehler und 60,000 externe Fehler (zusammen 155,000 jährlich). Bei der nächsten Quartalsprüfung vergleichen Sie alle vier Kategorien mit dieser Basislinie und prüfen, ob die Summe aus internen und externen Fehlerkosten um mehr als die zusätzlichen 15,000 gesunken ist.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Alle vier Qualitätskostenkategorien summieren und marginal optimieren.
+- Abfall, Nacharbeit und Klinikzeit samt Nachhaltigkeitswirkung in Qualitätskosten einrechnen.
+- Compliance-Nachweise in kontrollierten Systemen für direkte Prüferstichproben halten.
+- Review-Befunde in verantwortete Verbesserungen für benannte Kostenkategorien überführen und nachmessen.
+:::

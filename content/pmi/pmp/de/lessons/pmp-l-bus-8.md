@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
 lang: de
-title: "Änderungen der externen Geschäftsumgebung evaluieren"
-summary: "Überblicken Sie externe Änderungen, bewerten und priorisieren Sie ihre Wirkung auf Umfang und Backlog und prüfen Sie kontinuierlich."
+title: "Externe Veränderungen im Geschäftsumfeld bewerten"
+summary: "Beobachten Sie externe Veränderungen, bewerten und priorisieren Sie ihre Auswirkungen auf Umfang und Backlog und überprüfen Sie sie laufend."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein regionaler Fährbetreiber plant den Umbau auf Elektrofähren auf sechs Strecken. Die Dieselpreise fallen stark, eine neue Emissionsregel für Hafenzonen wird mit achtzehn Monaten Vorlauf angekündigt, Batterielieferanten melden Zellengpässe, und ein Wettbewerber erhält Subventionen für Hybridfähren. Das Umrüstungs-Backlog war vor drei Jahren nach Fahrgastkomfort priorisiert worden. Die Projektleitung muss das externe Umfeld systematisch beobachten, jede Veränderung auf Umfang und Backlog bewerten, anhand von Nachweisen neu priorisieren und die Beobachtung als wiederkehrenden Governance-Zyklus verankern statt als einmaligen Strategieworkshop.
+:::
 
-Ein regionaler Fährbetreiber plant elektrische Schiffsumbauten über sechs Routen. Dieselpreise fallen stark, eine neue Emissionsregel für Hafenzonen wird mit achtzehn Monaten Vorlauf angekündigt, Batterielieferanten melden Zellenmangel, und ein konkurrierender Betreiber erhält Zuschüsse für Hybridfähren. Das Umrüstungsbacklog wurde vor drei Jahren nach Passagierkomfort priorisiert. Die Projektleitung muss die externe Umgebung systematisch überblicken, die Wirkung jeder Änderung auf Umfang und Backlog bewerten, mit Belegen neu priorisieren und die Erhebung als wiederkehrenden Governancezyklus am Leben halten statt als einmaliger Strategieworkshop.
+## Veränderungen im externen Geschäftsumfeld bewerten
 
-## Was Sie wissen müssen
+### Beobachtung deckt Regulierung, Technologie, Märkte und Geopolitik ab
 
-### Überblick deckt Regulierung, Technologie, Märkte und Geopolitik ab
+**Beobachtung deckt Regulierung, Technologie, Märkte und Geopolitik ab**: Das externe Umfeld zu beobachten bedeutet, definierte Kategorien im festen Rhythmus zu prüfen: Regulierung, Technologie, Marktwirtschaft, Wettbewerb, Geopolitik und Lieferketten sowie gesellschaftliche Erwartungen. Die Fährenbeobachtung verfolgt den Zeitplan der Emissionsregel, Versorgung und Preise bei Batteriezellen, Wirtschaftlichkeit von Diesel gegenüber Strom, Wettbewerbersubventionen und den Druck der Hafenstädte auf Luftqualität. Je Kategorie sind Quellen benannt: Behördenveröffentlichungen, Lieferanteninformationen, Marktdaten und Wettbewerberberichte. Eine Beobachtung mit benannten Quellen und Daten ersetzt Flureindrücke als Planungsgrundlage. Klare Kategorien verhindern blinde Flecken, bei denen Teams gebannt Preise beobachten und die Regulierung verpassen, die den gesamten Fall umschreibt.
 
-**Überblick deckt Regulierung, Technologie, Märkte und Geopolitik ab**: Änderungen der externen Umgebung zu überblicken bedeutet, definierte Kategorien in einem Rhythmus zu scannen: Regulierung, Technologie, Marktökonomie, Wettbewerb, Geopolitik und Lieferketten sowie soziale Erwartungen. Die Fährerhebung verfolgt die Zeitlinie der Emissionsregel, Versorgung und Preise von Batteriezellen, Betriebsökonomie von Diesel gegen Strom, Wettbewerberzuschüsse und Druck zur Luftqualität in der Hafengemeinde. Quellen werden pro Kategorie benannt: Aufsichtsveröffentlichungen, Lieferanteninformationen, Marktdaten und Wettbewerber Einreichungen. Eine Erhebung mit benannten Quellen und Daten ersetzt Flureindruck als Planungseingabe. Kategoriestruktur verhindert modische Blindheit, wo Teams Preise obsessiv verfolgen und die Regulierung verpassen, die den ganzen Fall umschreibt.
+Beurteilen Sie die Beobachtung danach, ob jede Kategorie benannte Quellen, Daten und eine verantwortliche Person besitzt.
 
-Beurteilen Sie die Erhebung danach, ob jede Kategorie benannte Quellen, Daten und einen Scan Verantwortlichen besitzt.
+### Wirkungsbewertung übersetzt Wandel in Umfangs- und Backlog-Begriffe
 
-### Wirkungsbewertung übersetzt Änderung in Umfangs und Backlogbegriffe
+**Wirkungsbewertung übersetzt Wandel in Umfangs- und Backlog-Begriffe**: Die Wirkungsbewertung beantwortet, was jede externe Veränderung für Umfang, Backlog-Priorität, Kosten, Terminplan und Nutzen bedeutet. Die Emissionsregel beschleunigt die Umrüstung der Hafenstrecken und kann Komfortfunktionen für offene Seestrecken verdrängen. Der Batterieengpass verzögert zwei Schiffe und stärkt gestufte Umrüstungen beginnend mit den kürzesten Strecken, auf denen kleinere Pakete reichen. Der Dieselpreisverfall schwächt die Betriebskostenersparnis auf Fernstrecken, während die Hafenvorgabe die Hafenstrecken stärkt. Jede Veränderung wird ausdrücklich gegen konkrete Backlog-Einträge bewertet und erzeugt einen datengestützten Neupriorisierungsvorschlag für den Vorstand. Auch Veränderungen ohne Backlog-Wirkung werden protokolliert, damit Nichthandeln eine bewusste Entscheidung ist.
 
-**Wirkungsbewertung übersetzt Änderung in Umfangs und Backlogbegriffe**: Die Wirkung zu bewerten beantwortet, was jede externe Änderung mit Projektumfang, Backlogpriorität, Kosten, Terminplan und Nutzen tut. Die Emissionsregel beschleunigt Hafenroutenumbauten und kann die für Hochseerouten priorisierten Komfortmerkmale überholen. Batteriemangel verzögert zwei Schiffe und stärkt den Fall für phasenweise Umrüstungen, beginnend mit den kürzesten Routen, wo kleinere Pakete genügen. Der starke Fall des Dieselpreises schwächt die Geschichte der Betriebseinsparungen für ferne Routen, während Hafencompliance sie stärkt. Wirkungsbewertung bewertet jede Änderung explizit gegen aktuelle Backlogpunkte und erzeugt einen Neupriorisierungsvorschlag, über den der Vorstand auf Belegen entscheidet. Änderungen, die keinen Backlogpunkt berühren, halten die Bewertung weiterhin fest, sodass Nichtstun eine Entscheidung ist statt eines Versehens.
+Beurteilen Sie die Bewertung danach, ob jede Veränderung gegen benannte Backlog-Einträge und Nutzenziele bewertet wird.
 
-Beurteilen Sie die Bewertung danach, ob jede Änderung gegen benannte Backlogpunkte und Nutzen bewertet wird.
+### Priorisierung passt das Backlog offen an und verfolgt Folgen
 
-### Priorisierung überarbeitet das Backlog offen und verfolgt Folgen
+**Priorisierung passt das Backlog offen an und verfolgt Folgen**: Die Neupriorisierung anhand der Bewertung ordnet den Umfang mit sichtbaren Abwägungen neu. Hafenstrecken rücken wegen der Compliance nach vorn, Komfortfunktionen wechseln in Phase zwei, und eine Fernstreckenumrüstung wird zugunsten einer Hybrid-Übergangslösung gestrichen, die zur Subventionslage des Wettbewerbers passt. Nachverfolgte Folgen umfassen geänderte Lieferantenbestellungen, angepasste Crew-Schulungen und Finanzierungsauflagen, die an Emissionsdaten gebunden sind. Die Begründung wird gegen die Beobachtungsnachweise dokumentiert, damit spätere Prüfer verstehen, warum sich das Backlog bewegte. Offene Überarbeitung schützt das Team vor dem Vorwurf der Drift. Eingefrorene Backlogs in bewegten Märkten liefern die Strategie von gestern pünktlich.
 
-**Priorisierung überarbeitet das Backlog offen und verfolgt Folgen**: Aufgrund der Bewertung neu zu priorisieren mischt den Umfang mit sichtbaren Abwägungen neu. Hafenrouten rücken aus Compliancegründen zuerst vor, Komfortmerkmale verschieben sich in Phase zwei, und ein Hochseeumbau wird zugunsten hybrider Zwischenmaßnahmen abgesagt, passend zur Wettbewerberzuschusslandschaft. Verfolgte Folgen umfassen Änderungen bei Lieferantenaufträgen, Neureihung der Besatzungsschulung und an Emissionsdaten gebundene Finanzierungsbedingungen. Priorisierungsbegründung wird gegen die Erhebungsbelege festgehalten, sodass spätere Prüfende sehen, warum sich das Backlog bewegte. Offene Überarbeitung schützt das Team vor dem Vorwurf der Drift: Das Backlog änderte sich, weil sich die Umgebung änderte, dokumentiert zum Entscheidungszeitpunkt. Eingefrorene Backlogs in sich bewegenden Umgebungen liefern die gestrige Strategie pünktlich.
+Beurteilen Sie die Priorisierung danach, ob Umstellungen Nachweise, nachverfolgte Folgen und dokumentierte Entscheidungen tragen.
 
-Beurteilen Sie die Priorisierung danach, ob Neumischungen Belege, verfolgte Folgen und festgehaltene Entscheidungen tragen.
+### Kontinuierliche Prüfung macht Umfeldbeobachtung zur Governance-Gewohnheit
 
-### Kontinuierliche Prüfung macht Umgebungsscannen zu einer Governancegewohnheit
+**Kontinuierliche Prüfung macht Umfeldbeobachtung zur Governance-Gewohnheit**: Kontinuierliche Prüfung verankert die Beobachtung im Governance-Rhythmus: vierteljährliche Kategorienprüfungen, ereignisgesteuerte Prüfungen bei Regulierungsankündigungen oder Lieferantenausfällen und eine jährliche Fitnessprüfung des Backlogs gegen die Nutzenziele. Der Fährbetreiber weist jeder Kategorie eine verantwortliche Person zu und speist Abweichungen in dieselben Änderungs- und Risikoprozesse ein wie interne Vorschläge. Dabei achtet das Team auch auf Chancen: schneller fallende Batteriepreise würden Umrüstungen beschleunigen, sofern Kapitalregeln es zulassen. Projekte, die laufend prüfen, passen sich durch Entscheidung an; Projekte, die nie prüfen, passen sich durch Zufall und meist teuer an.
 
-**Kontinuierliche Prüfung macht Umgebungsscannen zu einer Governancegewohnheit**: Die externe Umgebung kontinuierlich zu prüfen plant die Erhebung in den Governance rhythmus ein: vierteljährliche Kategorien Scans, ereignisgesteuerte Prüfungen bei Regulierungsankündigungen oder Lieferantenversagen und eine jährliche Backlog Eignungsprüfung gegen Nutzen. Der Fährbetreiber weist Scan Verantwortliche pro Kategorie zu und speist Deltas in dieselben Änderungs und Risikoprozesse ein, die für interne Vorschläge genutzt werden. Prüfdisziplin achtet auch auf Gelegenheit: Schneller als prognostiziert fallende Batteriepreise würden Umrüstungen beschleunigen, wenn Kapitalfreigaberegeln es erlauben. Umgebungsprüfung schließt die Schleife mit den Lektionen zur Wertlieferung, wo Nutzen und Prioritäten gegen aktuelle Wirklichkeit erneut getestet werden. Projekte, die kontinuierlich prüfen, passen sich durch Entscheidung an. Projekte, die nie prüfen, passen sich durch Unfall an, meist teuer.
+Beurteilen Sie Prüfgewohnheiten danach, ob Beobachtungen rhythmisch wiederkehren und Abweichungen belegt in Backlog-Entscheidungen einfließen.
 
-Beurteilen Sie Prüfgewohnheiten danach, ob Scans im Rhythmus wiederkehren und Deltas auf Belegen in Backlogentscheidungen eintreten.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Umgebungserhebung und die Backlog Neupriorisierung erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Pläne an Markt-, Regulierungs- und KI-Wandel anpassen
 
-## So funktioniert es in der Praxis
+Beobachten Sie das Umfeld des Fährbetreibers und priorisieren Sie das Umrüstungs-Backlog anhand von Nachweisen neu.
 
-Überblicken Sie die Umgebung des Fährbetreibers und priorisieren Sie das Backlog der Elektroumbauten auf Belegen neu.
-
-1. Scannen Sie die Kategorien Regulierung, Technologie, Markt, Wettbewerb, Lieferkette und Soziales mit benannten Quellen und verantwortlichen Personen.
-2. Bewerten Sie jede wesentliche Änderung explizit gegen Backlogpunkte, Kosten, Terminplan und Nutzen.
-3. Priorisieren Sie das Backlog neu mit festgehaltenen Begründungen und verfolgten Folgen für Lieferanten, Schulung und Finanzierung.
-4. Stellen Sie die Neumischung dem Vorstand als Umgebungsbelege, Optionen und festgehaltene verdrängte Arbeit vor.
-5. Installieren Sie vierteljährlichen und ereignisgesteuerten Prüfrhythmus mit Kategorieverantwortlichen.
-6. Führen Sie genehmigte Backlogänderungen durch die Änderungssteuerung ein und aktualisieren Sie Nutzenprognosen.
+1. Prüfen Sie Regulierung, Technologie, Markt, Wettbewerb, Lieferkette und Gesellschaft mit benannten Quellen und Verantwortlichen.
+2. Bewerten Sie jede wesentliche Veränderung ausdrücklich gegen Backlog-Einträge, Kosten, Terminplan und Nutzen.
+3. Priorisieren Sie das Backlog neu mit dokumentierter Begründung und nachverfolgten Lieferanten-, Schulungs- und Finanzierungsfolgen.
+4. Präsentieren Sie die Umstellung dem Vorstand mit Umfeldnachweisen, Optionen und verdrängter Arbeit.
+5. Verankern Sie vierteljährliche und ereignisgesteuerte Prüfungen mit Kategorienverantwortlichen.
+6. Steuern Sie genehmigte Backlog-Änderungen über die Änderungssteuerung ein und aktualisieren Sie Nutzenprognosen.
 
 ```text
 environment survey and reprioritisation (extract)
@@ -58,34 +73,39 @@ competition: rival hybrid subsidy, interim hybrid retained for route 5
 backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
 ```
 
-Die Neumischung zeigt Umgebungsbelege, die die Backlog Reihenfolge regieren statt ursprünglicher Komfortpräferenzen. Regulierung gewinnt Priorität, weil Compliance Daten Annehmlichkeiten überragen, während Batteriemangel die Phasierung nach Routenlänge formt. Der abgesagte Umbau wird als Umgebungsentscheidung mit Zuschussbelegen festgehalten und schützt das Team vor Driftvorwürfen. Durch die Änderungssteuerung verfolgte Folgen verwandeln die Erhebung in finanzierte Reihenfolge statt in strategischen Kommentar.
+Die Umstellung zeigt, wie Umfeldnachweise die Backlog-Reihenfolge statt alter Komfortwünsche bestimmen. Regulierung gewinnt Vorrang, weil Compliance-Fristen vor Ausstattung gehen, während Batterieknappheit die Stufung nach Streckenlänge formt. Die gestrichene Umrüstung wird als Umfeldentscheidung mit Subventionsnachweis dokumentiert und schützt das Team vor Driftvorwürfen. Nachverfolgte Folgen über die Änderungssteuerung verwandeln die Beobachtung in eine finanzierte Reihenfolge.
 
-| Änderung | Backlogwirkung | Belegquelle |
+| Veränderung | Backlog-Wirkung | Nachweisquelle |
 |---|---|---|
-| Emissionsregel | Hafenrouten zuerst | Aufsichtsveröffentlichung |
-| Batteriemangel | Kürzeste Routen phasenweise | Lieferanteninformationen |
-| Dieselpreisverfall | Ferner Sparfall geschwächt | Marktpreisreihen |
+| Emissionsregel | Hafenstrecken zuerst | Behördenveröffentlichung |
+| Batterieengpass | Kürzeste Strecken gestuft | Lieferanteninformation |
+| Dieselpreisverfall | Einsparfall Fernstrecken geschwächt | Marktpreisreihe |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Einmalige Strategieworkshops.** Frische Umgebungsprüfungen werden abgelegt, während sich Märkte vierteljährlich bewegen.
-- **Lieblingskategorien scannen.** Preisbeobachtung, die Regulierung verpasst, schreibt die Strategie durch Überraschung um.
-- **Wirkung ohne Backlog Bewertung.** Allgemeine Sorge mischt nie eine einzige Priorität neu.
-- **Eingefrorene Backlogs.** Gestern Prioritäten pünktlich in eine veränderte Welt geliefert.
-- **Stille Neumischungen.** Undokumentierte Neupriorisierung liest sich als Drift und zerstört Vertrauen in die Planung.
+- **Einmalige Strategieworkshops.** Einmalige Umweltprüfungen werden abgelegt, während sich Märkte vierteljährlich bewegen.
+- **Nur Lieblingskategorien prüfen.** Preisbeobachtung ohne Regulierungsblick wird von neuen Regeln überrascht.
+- **Wirkung ohne Backlog-Bewertung.** Allgemeine Sorge bewegt keine einzige Priorität.
+- **Eingefrorene Backlogs.** Prioritäten von gestern werden pünktlich in eine veränderte Welt geliefert.
+- **Stille Umstellungen.** Undokumentierte Neupriorisierung wirkt wie Drift und zerstört Vertrauen in die Planung.
 
-## Prüfungsschwerpunkt
+:::predict Auf halbem Weg eines zwölfmonatigen Produktprojekts tritt eine neue regionale KI-Transparenzverordnung in Kraft und ein Wettbewerber startet eine günstigere Alternative. Was sollte die Projektleitung zuerst tun?
+Bewerten Sie Business Case, Compliance-Pflichten, Risikoregister und Werthypothesen umgehend gemeinsam mit Sponsor und Product Owner. Empfehlen Sie adaptive Anpassungen (Funktionen neu priorisieren, Compliance-Kontrollen ergänzen, Umfang schwenken oder geordnet beenden, falls der Nutzen die Investition nicht mehr rechtfertigt).
+:::
 
-- Überblicken Sie definierte Kategorien mit benannten Quellen, verantwortlichen Personen und Daten.
-- Bewerten Sie jede Änderung gegen Backlog, Kosten, Terminplan und Nutzen.
-- Priorisieren Sie offen neu mit Belegen und verfolgten Folgen durch die Änderungssteuerung.
-- Prüfen Sie kontinuierlich im Rhythmus und bei Ereignissen und speisen Sie Deltas in die Governance ein.
+:::warning Externe Signale während der gesamten Umsetzung beobachten
+Projekte laufen nie im luftleeren Raum. Verfolgen Sie regulatorische Änderungen, Marktpreise, Lieferkettenstörungen, Nachhaltigkeitsvorgaben und neue KI-Fähigkeiten an jedem Phasen-Gate, damit Pläne an der aktuellen strategischen Realität ausgerichtet bleiben statt an Annahmen des Vorjahres.
+:::
 
-## Zusammenfassung
+### Externe Beobachtungen mit Geschäftswert verknüpfen
 
-- Überblick deckt Regulierung, Technologie, Märkte und Geopolitik ab: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Wirkungsbewertung übersetzt Änderung in Umfangs und Backlogbegriffe: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Priorisierung überarbeitet das Backlog offen und verfolgt Folgen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Kontinuierliche Prüfung macht Umgebungsscannen zu einer Governancegewohnheit: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Umgebungserhebung und die Backlog Neupriorisierung in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Planen Sie schlanke Umfeldprüfungen vor wichtigen Phasen-Gates und vierteljährlichen Planungsrunden. Bewerten Sie Veränderungen bei Wettbewerbern, Lieferkettenverfügbarkeit, Energie- und CO2-Berichtspflichten, Kundenerwartungen und neuen KI-Fähigkeiten. Übersetzen Sie wesentliche externe Verschiebungen in konkrete Backlog-Anpassungen, Risikoeinträge oder formelle Änderungsanträge, damit das Projekt weiter echten strategischen Wert liefert.
+
+Ordnen Sie die Veränderungen bei der nächsten vierteljährlichen Prüfung nach Pflicht, Nutzen und Liefergrenze statt nach öffentlicher Sichtbarkeit. Die Hafenemissionsregel hat achtzehn Monate Vorlauf und verändert den Compliance-Fall; daher rücken Hafenstrecken vor Komfortarbeiten. Die Batterieknappheit spricht für eine Stufung nach kürzesten Strecken mit kleineren Paketen; bestätigen Sie diese Annahme mit Technik- und Lieferantennachweisen vor Bestellfreigabe. Der Dieselpreisverfall schwächt den Einsparfall für Fernstrecken; behalten Sie diese Arbeit nur, wenn der aktualisierte Nutzen Kapital und Terminplan trägt. Halten Sie die Hybrid-Subvention des Wettbewerbers als Beleg für die Übergangslösung auf Strecke fünf fest und machen Sie die Streichung von Strecke sechs in Backlog Version 9 mit verdrängter Arbeit und Finanzierungsfolge explizit. Benennen Sie für jede Kategorie eine verantwortliche Person und öffnen Sie die Entscheidung neu, sobald sich eine Vorschrift, Zellzuteilung oder Preisannahme ändert.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Definierte Kategorien mit benannten Quellen, Verantwortlichen und Daten beobachten.
+- Jede Veränderung gegen Backlog, Kosten, Terminplan und Nutzen bewerten.
+- Offen anhand von Nachweisen und nachverfolgten Folgen über die Änderungssteuerung neu priorisieren.
+- Laufend im Rhythmus und bei Ereignissen prüfen und Abweichungen in die Governance einspeisen.
+:::

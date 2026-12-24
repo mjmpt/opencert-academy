@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: de
-title: "Das Projektteam führen: Erwartungen und Zuständigkeit"
-summary: "Legen Sie Erwartungen auf Teamebene fest, klären Sie Rollen und geben Sie den Menschen Zuständigkeit für ihre beste Arbeit."
+title: "Das Projektteam führen: Erwartungen und Befugnisse"
+summary: "Setzen Sie Erwartungen auf Teamebene, klären Sie Rollen und geben Sie Menschen echte Entscheidungsbefugnisse."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Team für eine Zahlungsplattform wächst nach der Zusammenlegung zweier Einheiten von elf auf neunzehn Personen. Trotz mehr Personal verlangsamt sich die Arbeit. Neue Mitglieder erkennen nicht, wer Datenbankänderungen genehmigt, Retrospektiven bringen Klagen statt Entscheidungen, und zwei starke technische Leitungen überarbeiten unbemerkt gegenseitig ihre Arbeit. Die Projektleitung übernimmt ein Team mit hoher Kompetenz und geringer Klarheit. Binnen eines Monats muss sie gemeinsame Erwartungen, sichtbare Rollen und echte Entscheidungsbefugnis schaffen, ohne die im Zahlungsverkehr erforderlichen Qualitäts-Gates aufzugeben.
+:::
 
-Ein Team für eine Zahlungsplattform mit elf Personen wächst nach dem Zusammenschluss zweier Liefereinheiten auf neunzehn. Die Arbeit verlangsamt sich trotz mehr Personen. Neue Teammitglieder können nicht sagen, wer Datenbankänderungen freigibt, Retrospektiven erzeugen Beschwerden aber keine Entscheidungen, und zwei starke Tech Leads überarbeiten sich gegenseitig stillschweigend die Arbeit. Die Projektleitung erbt ein Team mit hoher Kompetenz und niedriger Klarheit. Innerhalb eines Monats muss sie gemeinsame Erwartungen, sichtbare Rollen und echte Entscheidungszuständigkeit für die Menschen einrichten, die der Arbeit am nächsten sind, während sie Qualitätsgatter beibehält, die der Zahlungsbereich tatsächlich erfordert.
-
-## Was Sie wissen müssen
+## Führungserwartungen und Entscheidungsbefugnis
 
 ### Erwartungen wirken, wenn sie auf Teamebene gesetzt werden
 
-**Erwartungen wirken, wenn sie auf Teamebene gesetzt werden**: Individuelle Ziele zählen, aber Erwartungen auf Teamebene steuern das tägliche Verhalten, das die Lieferung bestimmt: wie schnell Arbeit aufgenommen wird, wie Übergaben signalisiert werden, was fertig bedeutet und wie Blocker vorgebracht werden. Erwartungen auf Teamebene zu setzen bedeutet, dass die Gruppe sie gemeinsam entwirft, sie dort aushängt, wo Arbeit geschieht, und sie in Retrospektiven prüft. Im Zahlungsteam greifen Erwartungen wie kein stilles Nacharbeiten, Blocker innerhalb einer Stunde vorbringen und Prüfungen innerhalb eines Arbeitstages umgesetzt bei den beobachteten Fehlermustern an. Von der Projektleitung allein geschrieben, würde dieselbe Liste wie Überwachung wirken. Vom Team nach einer offenen Besprechung des Nacharbeitsproblems entworfen, wird sie zu einer gegenseitigen Verpflichtung, auf die die Projektleitung zeigen kann, ohne Schuld zu personalisieren.
+**Erwartungen wirken, wenn sie auf Teamebene gesetzt werden**: Individuelle Ziele zählen, doch Teamerwartungen steuern das tägliche Verhalten, das die Lieferung bestimmt: wie schnell Arbeit übernommen wird, wie Übergaben signalisiert werden, was „fertig“ heißt und wie Blocker gemeldet werden. Erwartungen auf Teamebene bedeutet, dass die Gruppe sie gemeinsam entwirft, am Arbeitsplatz sichtbar macht und in Retrospektiven überprüft. Im Zahlungsteam greifen Regeln wie keine stille Doppelarbeit, Blocker binnen einer Stunde melden und Reviews binnen eines Arbeitstags abschließen direkt die beobachteten Fehler an. Von der Leitung allein verfasst würde dieselbe Liste wie Überwachung wirken; gemeinsam erarbeitet wird sie zu einer gegenseitigen Zusage.
 
-Beurteilen Sie Erwartungen danach, ob das Team sie entwarf und sie ohne Blick in ein Dokument zitieren kann.
+Beurteilen Sie Erwartungen danach, ob das Team sie mitentworfen hat und ohne Dokument wiedergeben kann.
 
-### Klare Rollen beenden duplizierte und fallen gelassene Arbeit
+### Klare Rollen beenden doppelte und liegengebliebene Arbeit
 
-**Klare Rollen beenden duplizierte und fallen gelassene Arbeit**: Zwei starke Leitungen, die sich gegenseitig die Arbeit überarbeiten, zeigen ein Problem mit Rollengrenzen, kein Motivationsproblem. Klare Rollen benennen, wer jede Entscheidung verantwortet, wer beiträgt, wer konsultiert wird und wer informiert wird, Entscheidung für Entscheidung statt als vager Jobtitel. Das Zahlungsteam kartiert seine wiederkehrenden Entscheidungen: Schemaänderungen, Freigaben, Vorfall Entscheidungen und Lieferanten Eskalationen erhalten jeweils eine benannte verantwortliche Person. Ein einfaches Verantwortungsdiagramm neben dem Board lässt ein neues Teammitglied eine Frage in Sekunden leiten. Rollen schützen das Team auch zur Prüfungszeit, weil Verantwortung für ein schlechtes Ergebnis an der sichtbaren Entscheidungs Gestaltung haftet und nicht an der Person, die am nächsten stand, als es auftauchte.
+**Klare Rollen beenden doppelte und liegengebliebene Arbeit**: Zwei starke Leitungen, die sich gegenseitig überarbeiten, zeigen ein Problem der Rollengrenzen, nicht der Motivation. Klare Rollen benennen Entscheidung für Entscheidung, wer verantwortet, beiträgt, konsultiert und informiert wird, statt nur vage Jobtitel zu führen. Das Zahlungsteam kartiert seine wiederkehrenden Entscheidungen: Schemaänderungen, Releasefreigaben, Störungseinsätze und Lieferanteneskalationen erhalten jeweils eine benannte verantwortliche Person. Eine einfache Verantwortungsmatrix neben dem Board erlaubt neuen Mitgliedern, eine Frage in Sekunden richtig zu leiten.
 
-Beurteilen Sie die Rollenklarheit danach, ob ein neues Teammitglied die zehn häufigsten Fragen leiten kann, ohne die Projektleitung zu fragen.
+Beurteilen Sie Rollenklarheit danach, ob ein neues Mitglied die zehn häufigsten Fragen ohne Rückfrage an die Leitung richtig zuordnen kann.
 
-### Zuständigkeit bedeutet echte Entscheidungsrechte mit klaren Grenzen
+### Befugnis bedeutet echte Entscheidungsrechte mit klaren Grenzen
 
-**Zuständigkeit bedeutet echte Entscheidungsrechte mit klaren Grenzen**: Zuständigkeit wird manchmal als Abwesenheit von Führung missverstanden. Richtig ausgeübt gewährt sie Entscheidungszuständigkeit für definierte Arbeitsklassen, mit im Voraus genannten Budgets, Qualitätsgattern und Eskalationsschwellen. Das Zahlungsteam kann seine Sprintarbeit selbst reihen und Umsetzungsansätze frei wählen, während Schemaänderungen und Produktionsfreigaben gegattert bleiben, weil aufsichtsrechtliche Folgen daran hängen. Diese Grenze selbst erteilt Erlaubnis: Die Menschen hören auf zu überlegen, ob eine Entscheidung umgekehrt wird, und Eskalation wird ein definierter Weg statt ein Gesichtsverlust. Die Projektleitung beseitigt auch Hindernisse, beschafft fehlenden Zugang und schützt das Team vor Status Besprechungskriechen. Das ist aktive Arbeit und keine Abdankung.
+**Befugnis bedeutet echte Entscheidungsrechte mit klaren Grenzen**: Befugnis wird manchmal mit fehlendem Management verwechselt. Richtig gelebt gewährt sie Entscheidungsrechte für definierte Arbeitsklassen, mit vorab genannten Budgets, Qualitäts-Gates und Eskalationsschwellen. Das Zahlungsteam darf Sprintarbeit frei sequenzieren und Umsetzungswege wählen, während Schemaänderungen und Produktionsreleases gegated bleiben, weil regulatorische Folgen daran hängen. Genau diese Grenze schafft Sicherheit: Menschen fragen sich nicht mehr, ob eine Entscheidung später gekippt wird, und Eskalation wird zur definierten Route statt zum Gesichtsverlust. Die Leitung räumt zudem Hindernisse weg, sichert fehlende Zugänge und schützt das Team vor unnötigen Statusmeetings.
 
-Beurteilen Sie die Zuständigkeit nach der schriftlichen Liste der Entscheidungen, die das Team ohne Nachfrage treffen darf, und den verbleibenden Gattern.
+Beurteilen Sie Befugnis anhand der schriftlichen Liste von Entscheidungen, die das Team ohne Rückfrage treffen darf, und der verbleibenden Gates.
 
-### Führungsstil folgt der Lage und der Person
+### Der Führungsstil folgt der Situation und der Person
 
-**Führungsstil folgt der Lage und der Person**: Kein einzelner Stil passt zu einem Team mit erfahrenen Personen, die Autonomie brauchen, und neuen Teammitgliedern, die Struktur brauchen. Die Projektleitung liest Erfahrung, Aufgabenrisiko und Zeitdruck und passt sich dann an: direkte Anweisung für einen aufsichtsrechtlichen Freigabe Schritt, Coaching Fragen für eine Tech Leitung beim Setzen von Erwartungen und Delegation für einen erfahrenen Trupp bei der Planung seiner Iteration. Der Stil verschiebt sich auch im Projektlebenszyklus, strafft sich nahe Prüfungen und lockert sich während der Entdeckung. Konstante ist die Absicht: Die Projektleitung wählt den Stil bewusst für Person und Moment und kann die Wahl erklären. Gewohnheitsstil, unabhängig vom Kontext angewendet, erstickt entweder Expertinnen und Experten oder lässt Neueinsteigerinnen und Neueinsteiger zurück, und beide Fehler sehen in einem fusionierten Team wie schlechte Leistung aus.
+**Der Führungsstil folgt der Situation und der Person**: Kein einzelner Stil passt zu einem Team aus erfahrenen Profis, die Autonomie brauchen, und neuen Mitgliedern, die Struktur brauchen. Die Projektleitung liest Erfahrung, Aufgabenrisiko und Zeitdruck und passt sich an: klare Anweisung bei einem regulatorischen Releaseschritt, Coaching-Fragen für eine technische Leitung bei Erwartungen und Delegation für ein erfahrenes Team bei der Sprintplanung. Der Stil wechselt auch über den Lebenszyklus, straffer nahe an Audits und offener in der Erkundung. Ein starrer Gewohnheitsstil erstickt Expertinnen und Experten oder überfordert Neueinsteiger.
 
-Beurteilen Sie die Stilwahl danach, ob Sie die Person, das Risiko und den Grund nennen können, warum Sie heute so führten.
+Beurteilen Sie die Stilwahl danach, ob Sie Person, Risiko und Grund für Ihre heutige Führungsweise benennen können.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für die Teamerwartungen, das Rollendiagramm und die Zuständigkeitsgrenze erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
 
-## So funktioniert es in der Praxis
+## Teams mit klaren Leitplanken führen
 
-Bauen Sie Teamerwartungen, Rollen und Entscheidungszuständigkeit für das fusionierte Zahlungsteam innerhalb eines Monats neu auf.
+Bauen Sie Teamerwartungen, Rollen und Entscheidungsbefugnis für das fusionierte Zahlungsteam binnen eines Monats neu auf.
 
-1. Führen Sie eine fokussierte Retrospektive zum Nacharbeitsproblem durch und sammeln Sie die Verhaltensweisen, die das Team selbst sehen möchte.
-2. Entwerfen Sie fünf Erwartungen auf Teamebene aus dieser Besprechung, hängen Sie sie beim Board aus und vereinbaren Sie ein Prüfungsdatum.
-3. Kartieren Sie die zehn häufigsten Entscheidungen mithilfe eines einfachen Verantwortungsdiagramms auf verantwortliche Personen und veröffentlichen Sie es.
-4. Schreiben Sie die Zuständigkeitsgrenze: allein vom Team getroffene Entscheidungen, konsultationserfordernde Entscheidungen und gegatterte Entscheidungen.
-5. Beseitigen Sie diese Woche ein strukturelles Hindernis, etwa fehlenden Zugang oder eine unnötige Statusbesprechung, und sagen Sie es öffentlich.
-6. Prüfen Sie Diagramm und Erwartungen mit neuen Teammitgliedern in Woche zwei und passen Sie Namen an, nicht Standards.
+1. Führen Sie eine fokussierte Retrospektive zur Doppelarbeit durch und sammeln Sie die Verhaltensweisen, die das Team selbst sehen möchte.
+2. Formulieren Sie fünf Teamerwartungen daraus, hängen Sie sie ans Board und vereinbaren Sie ein Prüfdatum.
+3. Ordnen Sie die zehn häufigsten Entscheidungen in einer einfachen Verantwortungsmatrix benannten Personen zu und veröffentlichen Sie sie.
+4. Schreiben Sie die Befugnisgrenze auf: allein entschiedene, beratene und gegatete Entscheidungen.
+5. Beseitigen Sie diese Woche ein strukturelles Hindernis wie fehlenden Zugang oder ein überflüssiges Statusmeeting und sagen Sie es öffentlich.
+6. Prüfen Sie Matrix und Erwartungen in Woche zwei mit neuen Mitgliedern und passen Sie Namen an, nicht Standards.
 
 ```text
 team expectations (drafted by team, day 5)
@@ -58,34 +73,85 @@ team decides alone: sprint sequencing, implementation approach
 gated: schema change and production release (regulatory)
 ```
 
-Das Artefakt macht die unsichtbare Struktur sichtbar. Vom Team entworfene Erwartungen verwandeln die Nacharbeitsbeschwerde in eine selbst überwachte Norm. Das Verantwortungsdiagramm beendet die Schleife der beiden Leitungen zur gegenseitigen Nacharbeit, indem es eine verantwortliche Person pro Entscheidung benennt, bevor Arbeit dupliziert wird. Die Zuständigkeitsgrenze schützt Autonomie dort, wo sie sicher ist, und hält aufsichtsrechtliche Gatter explizit, sodass niemand Freiheit mit fehlender Kontrolle verwechselt.
+Nutzen Sie die ersten zwei Wochen nach Veröffentlichung von Matrix v1 als Test der neuen Leitplanken. Betrifft ein routinemäßiger Aufgabentausch nur die Sprintreihenfolge, entscheidet das Team selbst und protokolliert es ohne auf die Projektleitung zu warten. Ändert ein Vorschlag das Datenbankschema oder ein Produktionsrelease, erhält die benannte Genehmigungsstelle die Nachweise und entscheidet am Gate. Verfolgen Sie Doppelarbeit und herrenlose Blocker auf dem Board und besprechen Sie das Muster mit den elf bisherigen und acht neuen Mitgliedern. Arbeiten dieselben beiden Leitungen weiter doppelt, prüfen Sie, ob die Matrix wirklich genau eine verantwortliche Person benennt.
 
 | Entscheidungsklasse | Wer entscheidet | Beispiel |
 |---|---|---|
-| Team entscheidet | Trupp | Sprint Reihenfolge, Ansatz |
-| Konsultiert | Tech Leitung plus Trupp | Werkzeugänderung |
-| Gegattert | Benannte genehmigende Person | Schemaänderung, Freigabe |
+| Teamentscheidung | Team | Sprintreihenfolge, Umsetzungsweg |
+| Konsultiert | Technische Leitung plus Team | Werkzeugänderung |
+| Gegated | Benannte Genehmigungsstelle | Schemaänderung, Release |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Erwartungen von oben verkünden.** Eine Liste, die das Team nie entwarf, liest sich wie Überwachung und lädt zu stiller Nichtbefolgung ein.
-- **Rollen als Jobtitel belassen.** Titel leiten keine Fragen, und duplizierte Arbeit füllt das Vakuum.
-- **Abwesenheit Zuständigkeit nennen.** Zuständigkeit ohne Grenzen erzeugt entweder Zaghaftigkeit oder rücksichtslose Entscheidungen.
-- **Nichts abschirmen.** Eine Projektleitung, die Besprechungen hinzufügt statt Hindernisse zu beseitigen, führt das Team nicht.
-- **Ein Stil für alle.** Expertinnen und Experten ersticken, und Neueinsteigerinnen und Neueinsteiger ertrinken unter derselben Behandlung.
+- **Erwartungen von oben verkünden.** Eine nicht mitentworfene Liste wirkt wie Überwachung und erzeugt stille Verweigerung.
+- **Rollen als bloße Titel belassen.** Titel leiten keine Fragen weiter, und Doppelarbeit füllt das Vakuum.
+- **Abwesenheit mit Befugnis verwechseln.** Befugnis ohne Grenzen erzeugt Zögerlichkeit oder riskante Alleingänge.
+- **Nichts abschirmen.** Wer Meetings ergänzt statt Hindernisse beseitigt, führt das Team nicht.
+- **Ein Stil für alle.** Erfahrene ersticken und Neueinsteiger gehen unter derselben Behandlung unter.
 
-## Prüfungsschwerpunkt
+```oca-lab
+{
+  "id": "pmp-l-ppl-3-leadership-style",
+  "type": "branch",
+  "title": "Die passende Führungsreaktion wählen",
+  "prompt": "Passen Sie Ihr Führungshandeln an die Reife des Teams und den Entscheidungskontext an.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "l1",
+  "nodes": {
+    "l1": {
+      "prompt": "Ein selbstorganisierendes agiles Team wird durch eine abteilungsübergreifende Genehmigungsverzögerung an seiner Sprintzusage blockiert. Wie sollten Sie führen?",
+      "choices": [
+        {
+          "label": "Das externe Hindernis beseitigen und das Team die technische Umsetzung verantworten lassen",
+          "next": "l2",
+          "verdict": "best",
+          "outcome": "Servant Leadership in Aktion",
+          "explain": "Servant Leader räumen organisatorische Blocker weg und bewahren die Autonomie des Teams."
+        },
+        {
+          "label": "Alle täglichen Aufgaben der Entwickelnden selbst neu verteilen, bis die Verzögerung endet",
+          "verdict": "avoid",
+          "outcome": "Mikromanagement schwächt Eigenverantwortung",
+          "explain": "Die Ausführung selbst zu übernehmen signalisiert Misstrauen und löst den externen Blocker nicht."
+        }
+      ]
+    },
+    "l2": {
+      "prompt": "Ein neu geformtes Team bittet um Klarheit, welche Architekturänderungen es ohne Eskalation genehmigen darf. Was sollten Sie einrichten?",
+      "choices": [
+        {
+          "label": "Eine klare Delegationscharta mit Teamgrenzen und Eskalationsauslösern",
+          "verdict": "best",
+          "outcome": "Schnelle, verantwortliche Entscheidungen",
+          "explain": "Ausdrückliche Entscheidungsgrenzen befähigen Teams und halten Sponsoren bei folgenreichen Änderungen informiert."
+        },
+        {
+          "label": "Für jede kleine Änderung eine Sponsorenfreigabe verlangen",
+          "verdict": "avoid",
+          "outcome": "Schafft einen schweren Engpass",
+          "explain": "Übereskalation bremst die Lieferung aus und demotiviert fähige Fachkräfte."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Entwerfen Sie Erwartungen mit dem Team, hängen Sie sie aus und prüfen Sie sie zu einem Datum.
-- Kartieren Sie wiederkehrende Entscheidungen auf benannte verantwortliche Personen in einem Diagramm, das Neueinsteigerinnen und Neueinsteiger nutzen können.
-- Gewähren Sie definierte Entscheidungszuständigkeit mit expliziten Gattern und Eskalationsschwellen.
-- Passen Sie den Führungsstil an Person, Aufgabenrisiko und Moment an und können Sie sagen, warum.
+:::predict Ein erfahrenes agiles Team verpasst eine Release-Abhängigkeit, weil es auf die Genehmigung der Projektleitung für einen routinemäßigen internen Aufgabentausch wartete. Welche Führungslücke zeigt das?
+Unklare Entscheidungsbefugnis. Veröffentlichen Sie ausdrückliche Team-Leitplanken, die benennen, welche täglichen Umsetzungsentscheidungen dem Team gehören und welche Umfangs-, Kosten- oder Compliance-Schwellen eine Eskalation an Projektleitung oder Sponsor verlangen.
+:::
 
-## Zusammenfassung
+:::warning Führungsstil anpassen, ohne Verantwortlichkeit aufzugeben
+Servant Leadership beseitigt Hindernisse und stärkt Autonomie; es schafft jedoch weder klare Ziele noch Qualitätsstandards oder rechtzeitiges Coaching ab, wenn Zusagen wiederholt verfehlt werden. Richten Sie den Führungsgrad an der Domänenvertrautheit und dem regulatorischen Risiko aus.
+:::
 
-- Erwartungen wirken, wenn sie auf Teamebene gesetzt werden: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Klare Rollen beenden duplizierte und fallen gelassene Arbeit: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Zuständigkeit bedeutet echte Entscheidungsrechte mit klaren Grenzen: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Führungsstil folgt der Lage und der Person: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie die Teamerwartungen, das Rollendiagramm und die Zuständigkeitsgrenze in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+### Teammitglieder Richtung Autonomie coachen
+
+Unterstützen Sie wachsende Fachkräfte mit gezieltem Feedback, klaren Ergebniszielen und geschützter Fokuszeit statt kleinteiliger Aufgabenlisten. Mit steigender Kompetenz erweitern Sie die Entscheidungsbefugnis und halten Qualitätskriterien sowie Eskalationsschwellen sichtbar.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Erwartungen gemeinsam mit dem Team entwerfen, aushängen und terminiert überprüfen.
+- Wiederkehrende Entscheidungen in einer für neue Mitglieder nutzbaren Matrix zuordnen.
+- Definierte Entscheidungsbefugnis mit klaren Gates und Eskalationsschwellen gewähren.
+- Den Führungsstil an Person, Aufgabenrisiko und Moment anpassen und begründen können.
+:::

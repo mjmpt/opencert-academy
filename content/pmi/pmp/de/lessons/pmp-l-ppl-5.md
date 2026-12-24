@@ -1,91 +1,111 @@
 ---
 id: pmp-l-ppl-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
 lang: de
-title: "Erwartungen der Stakeholder ausrichten"
-summary: "Kategorisieren Sie Stakeholder, decken Sie ihre Erwartungen auf und richten Sie sie durch moderierte Besprechung aus."
+title: "Stakeholder-Erwartungen angleichen"
+summary: "Kategorisieren Sie Stakeholder, machen Sie Erwartungen sichtbar und gleichen Sie sie durch moderierte Diskussion ab."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Projektszenario
+Ein Logistikunternehmen ersetzt sein Lagerverwaltungssystem an fünf Standorten. Die Zentrale erwartet überall einen einheitlichen Standardprozess. Die Depotleitungen erwarten, dass lokale Varianten bleiben. Fahrpersonal erwartet weniger Schritte am Handheld-Gerät. Die Finanzabteilung erwartet Lizenzeinsparungen im ersten Jahr. Jede Erwartung ist für sich vernünftig, aber zusammen lassen sie sich nicht vollständig erfüllen. Die Projektleitung ersetzt einen Kummerkasten durch strukturierte Kategorisierung, moderierte Workshops in zwei Depots und ein einziges Erwartungsregister mit abgestimmter Reaktion und Verantwortung, damit Konflikte sichtbar werden, solange Entwurfsänderungen noch günstig sind.
+:::
 
-Ein Logistikunternehmen ersetzt sein Lagerverwaltungssystem in fünf Depots. Die Zentrale erwartet überall einen standardisierten Prozess. Depotleitungen erwarten, dass lokale Abweichungen überleben. Fahrende erwarten weniger Schritte auf dem Handgerät. Die Finanzabteilung erwartet Lizenzersparnisse im ersten Jahr. Jede Erwartung ist allein vernünftig, und zusammen können sie nicht alle voll erfüllt werden. Die Projektleitung ersetzt eine Vorschlagsbox durch strukturierte Kategorisierung, moderierte Erwartungsworkshops in zwei Depots und ein einziges Erwartungsregister, das jede Erwartung mit einer vereinbarten Reaktion und einer verantwortlichen Person paart, sodass Konflikte auftauchen, solange Gestaltungsentscheidungen noch billig sind.
+## Unterschiedliche Stakeholder-Erwartungen angleichen
 
-## Was Sie wissen müssen
+### Kategorisierung macht Erwartungsarbeit steuerbar
 
-### Kategorisierung macht die Erwartungsarbeit handhabbar
+**Kategorisierung macht Erwartungsarbeit steuerbar**: Stakeholder mit ähnlichen Entscheidungsrechten, Auswirkungen und Anliegen lassen sich als Kategorie mit gemeinsamem Einbindungsansatz führen. Das Logistikprojekt ordnet Personen in Depotbetrieb, Prozessverantwortung der Zentrale, Fahrpersonal, Finanzen und Systemsupport und spricht mit jeder Kategorie statt vierzig Einzelmeinungen nachzujagen. Kategorisierung legt auch fehlende Stimmen offen: Der Systemsupport fehlte auf jeder frühen Liste, erbt aber jede genehmigte Prozessvariante. Kategorien sind Arbeitsmittel, keine Bürokratie. Sie erlauben es, Widersprüche zwischen Gruppen zu erkennen, bevor Verträge den Konflikt zementieren.
 
-**Kategorisierung macht die Erwartungsarbeit handhabbar**: Stakeholder mit ähnlichen Entscheidungsrechten, Auswirkungen und Anliegen können als Kategorie mit einem gemeinsamen Ansatz zur Einbindung behandelt werden. Das Logistikprojekt sortiert Menschen in Depotbetrieb, Prozessverantwortliche der Zentrale, Fahrende, Finanzabteilung und Systemunterstützung und spricht dann mit jeder Kategorie, statt vierzig einzelnen Meinungen nachzujagen. Kategorisierung deckt auch fehlende Stimmen auf: Die Systemunterstützung erscheint auf keiner frühen Liste, erbt aber jede Prozessabweichung, die die Zentrale genehmigt. Kategorien sind Arbeitswerkzeuge und keine Bürokratie. Sie erlauben der Projektleitung, die richtigen Belege für den richtigen Raum vorzubereiten, Erwartungssätze quer durch Gruppen zu vergleichen und zu bemerken, wenn zwei Kategorien einander ausschließende Ergebnisse wollen, bevor Verträge den Konflikt kodieren.
+Beurteilen Sie die Kategorisierung danach, ob jede Gruppe ähnliche Entscheidungsrechte und Anliegen teilt.
 
-Beurteilen Sie die Kategorisierung danach, ob jede Kategorie Entscheidungsrechte und Anliegen teilt, die einen Ansatz zur Einbindung rechtfertigen.
+### Erwartungen müssen in beobachtbarem Verhalten formuliert werden
 
-### Erwartungen müssen in verhaltensbezogenen Worten identifiziert werden
+**Erwartungen müssen in beobachtbarem Verhalten formuliert werden**: Vage Erwartungen lassen sich nicht angleichen. Die Aussage des Fahrpersonals, die Arbeit am Gerät müsse einfacher werden, wird erst prüfbar, wenn sie als beobachtbare Regel gefasst ist: weniger als zwölf Scans je Palette, kein erneutes Eintippen des Kennzeichens, Bestätigungston binnen einer Sekunde. Finanzeinsparungen werden zu einer datierten Lizenzzahl und einer Bedingung zur Depotzusammenlegung. Verhaltensnahe Sprache legt verborgene Konflikte früh offen: Einheitsprozess und lokale Variante klingen beide sinnvoll, bis sie denselben Wareneingangsschritt regeln.
 
-**Erwartungen müssen in verhaltensbezogenen Worten identifiziert werden**: Vage Erwartungen können nicht ausgerichtet werden. Dass Fahrende sagen, die Gerätearbeit müsse leichter werden, wird erst nützlich, wenn es in beobachtbare Worte übersetzt wird: weniger als zwölf Scans pro Palette, kein erneutes Tippen der Fahrzeugregistrierung, Bestätigungston innerhalb einer Sekunde. Die Erwartung der Finanzabteilung zu Ersparnissen wird zu einer datierten Lizenzanzahl und einer Bedingung zur Depot Zusammenlegung. Die Projektleitung befragt jede Kategorie, hält Erwartungen in prüfbarer Sprache fest und liest sie zur Bestätigung zurück. Verhaltensbezogene Formulierung deckt auch verborgene Konflikte früh auf: Standardprozess der Zentrale und lokale Abweichung des Depots klingen beide vernünftig, bis jede als konkrete Regel für denselben Wareneingangsschritt geschrieben wird.
+Beurteilen Sie eine Erwartung danach, ob zwei Personen im Raum sich einig sind, welcher Nachweis ihre Erfüllung beweist.
 
-Beurteilen Sie eine Erwartung danach, ob zwei Personen im Raum sich einig sind, welche Belege beweisen würden, dass sie erfüllt ist.
+### Moderation gleicht Erwartungen schneller an als Umläufe
 
-### Moderation richtet Erwartungen schneller aus als Zirkulation
+**Moderation gleicht Erwartungen schneller an als Umläufe**: Ein Standardentwurf im Umlauf sammelt isolierte Einwände, die niemand gemeinsam sieht. Eine moderierte Diskussion bringt widersprüchliche Erwartungen an eine Wand in einen Raum. Im ersten Depot-Workshop lagen Standardschritte und lokale Abweichungen auf derselben Prozesskarte, sodass die Gruppe verhandelte, wo das physische Layout echte Varianten verlangt. Ergebnis: ein Standardkern mit drei genehmigten lokalen Varianten. Moderation kostet einen Tag; serielle E-Mail-Verhandlungen kosten einen Monat.
 
-**Moderation richtet Erwartungen schneller aus als Zirkulation**: Einen Entwurf zur Kommentierung herumzusenden sammelt isolierte Einwände, die niemand zusammen sieht. Moderierte Besprechung bringt die widerstreitenden Erwartungen in einen Raum, an eine Wand, mit der Projektleitung als Schiedsrichterin auf eine Entscheidung hin. Beim ersten Depotworkshop wurden die Standard Schritte der Zentrale und die Wareneingangsabweichungen des Depots auf dieselbe Prozesskarte gezeichnet, und die Gruppe verhandelte, welche Schritte Abweichung aus Gründen der physischen Anordnung wirklich brauchen. Das Ergebnis, ein Standardkern mit drei genehmigten lokalen Varianten, befriedigte den Geist beider Erwartungen. Moderation kostet einen Tag. Serielle Verhandlung per E-Mail über denselben Konflikt kostet einen Monat und lässt Groll in ihrem Gefolge zurück.
+Beurteilen Sie die Moderation danach, ob widersprüchliche Erwartungen persönlich verhandelt und noch am selben Tag festgehalten wurden.
 
-Beurteilen Sie Moderation danach, ob widerstreitende Erwartungen von Angesicht zu Angesicht verhandelt und an diesem Tag festgehalten wurden.
+### Mentoring und Patenschaften festigen die Ausrichtung
 
-### Mentoring und Sponsoring festigen die Ausrichtung
+**Mentoring und Patenschaften festigen die Ausrichtung**: Ausrichtung zerfällt, wenn Beteiligte die Betriebswirklichkeit noch nicht voll kennen. Strukturierte Mentoring-Paare zwischen Depot-Multiplikatoren und Prozessverantwortlichen der Zentrale halten Erwartungen geerdet. Wer Spitzenzeiten im November aus erster Hand erklärt bekommt, baut keinen Standard, der in der Hochsaison bricht. Mentoring zeigt Stakeholdern zudem, dass ihr Wissen echte Entscheidungen verändert.
 
-**Mentoring und Sponsoring festigen die Ausrichtung**: Ausrichtung zerfällt, wenn zu den gehörten Gruppen Menschen gehören, deren Verständnis sich noch bildet. Mentoring Gelegenheiten zu organisieren, Depot Champions in der Gestaltungsphase mit Prozessverantwortlichen zu paaren und auf die Mentoring Einsichten zu handeln hält Erwartungen in der betrieblichen Wirklichkeit verankert. Ein Depot Champion, der eine Analystin der Zentrale beim Wareneingang in Spitzenzeiten mentoriert, verhindert einen Standard, der jeden November versagt. Die Projektleitung behandelt Mentoring als Pflege von Erwartungen: Beziehungen tragen die vereinbarten Positionen in die tägliche Arbeit, nachdem die Workshops enden. Auf Mentoring Gelegenheiten zu handeln signalisiert auch, dass das Wissen der Stakeholder Entscheidungen ändert. Das ist der stärkste Anreiz für Stakeholder, ehrliche Erwartungen weiter beizutragen.
+Beurteilen Sie Mentoring danach, ob Stakeholder-Wissen im Folgemonat sichtbar eine Entwurfsentscheidung veränderte.
 
-Beurteilen Sie Mentoring danach, ob das Wissen der Stakeholder innerhalb des folgenden Monats sichtbar eine Gestaltungsentscheidung änderte.
 
-Die Verifizierung braucht eine frische Beobachtung und keine Erinnerung an die eben ausgeführte Handlung. Öffnen Sie die Akte für das Erwartungsregister und die Workshop Ergebnisse erneut und vergleichen Sie den Vorher Wert, die getroffene Entscheidung und den Nachher Wert in denselben Feldern. Prüfen Sie auch die Dauerhaftigkeit neben dem unmittelbaren Ergebnis: Eine Vereinbarung, die am falschen Ort abgelegt wurde, ein überarbeitetes Datum, das nie den gemeinsamen Terminplan erreichte, oder eine Stakeholdernotiz, die unter der falschen Gruppe abgelegt wurde, bestehen eine flüchtige Sichtprüfung und scheitern bei der nächsten Prüfung. Schauen Sie auch seitwärts auf die Nachbarn. Wenn ein Plan sich änderte, bestätigen Sie, dass das zugehörige Register, Backlog oder die Kommunikationsliste weiterhin auf die aktuelle Version zeigt. Halten Sie die genau konsultierte Quelle, das Datum und das Feld fest, das den Erfolg bewies, damit eine prüfende Person den Nachweis wiederholen kann, ohne Sie um die Rekonstruktion der Überlegung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, was Szenariooptionen belohnen, wenn zwei Auswahlmöglichkeiten hilfreich klingen, aber nur eine zum erklärten Ziel, zur Einschränkung und zum Zeitpunkt im Projektlebenszyklus passt.
+## Konkurrierende Prioritäten ausdrücklich klären
 
-## So funktioniert es in der Praxis
+Führen Sie die Erwartungsangleichung für den Austausch des Lagerverwaltungssystems an allen fünf Standorten durch.
 
-Führen Sie die Ausrichtung der Erwartungen für die Ersetzung des Lagersystems in allen fünf Depots aus.
-
-1. Kategorisieren Sie Stakeholder nach Entscheidungsrechten, Auswirkung und Anliegen und prüfen Sie die Kategorielisten auf fehlende Stimmen.
-2. Befragen Sie jede Kategorie und schreiben Sie jede Erwartung in prüfbarer verhaltensbezogener Sprache neu und lesen Sie sie dann zur Bestätigung zurück.
-3. Führen Sie moderierte Workshops in den ersten beiden Depots mit widerstreitenden, auf eine gemeinsame Prozesskarte gezeichneten Erwartungen durch.
-4. Halten Sie die verhandelte Position pro Erwartung fest: annehmen, anpassen oder mit Grund und verantwortlicher Person ablehnen, im Register.
-5. Paaren Sie Depot Champions mit Prozessverantwortlichen der Zentrale für die Gestaltungsphase und protokollieren Sie Entscheidungen, die ihr Mentoring ändert.
-6. Prüfen Sie das Register bei jeder Depot Einführung erneut und halten Sie Erwartungsdrift fest, bevor sie zu Widerstand wird.
+1. Kategorisieren Sie Stakeholder nach Entscheidungsrechten, Auswirkung und Anliegen und prüfen Sie auf fehlende Stimmen.
+2. Befragen Sie jede Kategorie, formulieren Sie jede Erwartung prüfbar und lesen Sie sie zur Bestätigung vor.
+3. Führen Sie moderierte Workshops in den ersten beiden Depots auf einer gemeinsamen Prozesskarte durch.
+4. Protokollieren Sie je Erwartung die vereinbarte Position: annehmen, anpassen oder ablehnen mit Grund und Verantwortung.
+5. Bilden Sie Mentoring-Paare zwischen Depots und Zentrale für die Entwurfsphase und dokumentieren Sie Änderungen.
+6. Prüfen Sie das Register bei jeder Depoteinführung und halten Sie Drift fest, bevor Widerstand entsteht.
 
 ```text
 expectations register (extract)
 HQ standard process: core steps identical at all depots, owner process lead
 depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
+driver expectation: under 12 scans per pallet, no retyping of registration
 finance: licence count down by month 12, condition depot consolidation
 status: variants agreed in workshop day 4, mentoring pairs active
 ```
 
-Das Register verwandelt vier vernünftige, aber widerstreitende Hoffnungen in datierte, verantwortete Positionen. Die Formulierung zu genehmigten Varianten zählt: Abweichung überlebt dort, wo die Anordnung sie verlangt, innerhalb eines Standards, den die Zentrale prüfen kann. Die Erwartung der Fahrenden ist nun auf dem Gerät messbar, sodass die Abnahmeprüfung sie beweisen kann. Mentoring Paare halten den vereinbarten Standard ehrlich gegen saisonale Spitzen, die das Gestaltungsteam nie bearbeitete.
+Das Register verwandelt vier vernünftige, aber konkurrierende Wünsche in datierte und verantwortete Positionen. Die Formulierung zu genehmigten Varianten erlaubt Abweichung nur dort, wo das Layout sie erfordert, innerhalb eines prüfbaren Kerns. Die Fahrererwartung ist am Gerät messbar und kann in der Abnahme geprüft werden. Mentoring-Paare halten den Standard gegen saisonale Spitzen belastbar.
 
 | Kategorie | Kernerwartung | Vereinbarte Reaktion |
 |---|---|---|
-| Zentrale | Ein Standardkern | Standardkern angenommen |
-| Depots | Bedürfnisse der lokalen Anordnung | 3 genehmigte Varianten |
-| Fahrende | Weniger Geräte Schritte | Limit von 12 Scans im Entwurf |
+| Zentrale | Ein Standardkern | Standardkern übernommen |
+| Depots | Lokale Layoutbedarfe | 3 genehmigte Varianten |
+| Fahrpersonal | Weniger Geräteschritte | Limit von 12 Scans im Entwurf |
 
-## Häufige Fehler
+## Auf diese Umsetzungsfallen achten
 
-- **Erwartungen per Vorschlagsbox sammeln.** Isolierte Kommentare treten einander nie gegenüber, und Konflikte treffen im Vertragsstadium ein.
-- **Erwartungsformulierungen vage akzeptieren.** Leichter und besser lassen sich nicht prüfen, sodass Enttäuschung garantiert und schuldlos ist.
-- **Entwürfe zirkulieren statt moderieren.** Serielle E-Mails tauschen Positionen aus, ohne je die gemeinsame Karte zu bauen.
-- **Ruhige Kategorien übersehen.** Unterstützungsteams, die auf der Liste fehlen, erben Abweichungen, deren Aufnahme sie nie vereinbarten.
-- **Ausrichtung nach den Workshops zerfallen lassen.** Ohne Mentoring und Registerprüfungen setzen sich alte Erwartungen still wieder durch.
+- **Erwartungen per Kummerkasten sammeln.** Isolierte Kommentare begegnen sich nie, und Konflikte platzen erst im Vertrag.
+- **Vage Formulierungen akzeptieren.** „Einfacher“ und „besser“ lassen sich nicht testen.
+- **Entwürfe verschicken statt moderieren.** Serielle E-Mails tauschen Positionen ohne gemeinsame Karte.
+- **Stille Kategorien übersehen.** Nicht eingeladene Supportteams erben Varianten, denen sie nie zustimmten.
+- **Ausrichtung nach Workshops verfallen lassen.** Ohne Mentoring und Registerprüfung kehren alte Erwartungen still zurück.
 
-## Prüfungsschwerpunkt
+:::predict Das Marketing wünscht einen sofortigen Beta-Start für Sichtbarkeit, während die Sicherheit zwei zusätzliche Wochen Penetrationstests für Kundendatenflüsse fordert. Wie gleichen Sie die Erwartungen an?
+Moderieren Sie eine gemeinsame Abwägung von Geschäftswert, regulatorischem Risiko und Startoptionen (etwa eine termingerechte Demo ohne personenbezogene Daten, während der Vollworkflow vor der allgemeinen Freigabe abgesichert wird). Eskalieren Sie ungelöste Toleranzkonflikte mit schriftlicher Empfehlung an den Sponsor.
+:::
 
-- Kategorisieren Sie Stakeholder nach Rechten, Auswirkung und Anliegen, bevor Sie Erwartungen sammeln.
-- Schreiben Sie jede Erwartung in prüfbarer verhaltensbezogener Sprache neu und bestätigen Sie sie mit der Gruppe.
-- Moderieren Sie widerstreitende Erwartungen von Angesicht zu Angesicht auf einem gemeinsamen Artefakt und halten Sie das Ergebnis an diesem Tag fest.
-- Nutzen Sie Mentoring Paare, um vereinbarte Erwartungen in der betrieblichen Wirklichkeit verankert zu halten.
+:::warning Ausrichtung schriftlich in messbaren Begriffen festhalten
+Formulierungen wie „schnelle Einführung“ oder „hohe Zuverlässigkeit“ bedeuten in jeder Abteilung etwas anderes. Übersetzen Sie jede vereinbarte Erwartung in konkrete Akzeptanzkriterien, Serviceziele und ausdrückliche Ausschlüsse im Projektauftrag, Backlog oder Stakeholder-Plan.
+:::
 
-## Zusammenfassung
+### Konkurrierende Bereichsprioritäten steuern
 
-- Kategorisierung macht die Erwartungsarbeit handhabbar: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Erwartungen müssen in verhaltensbezogenen Worten identifiziert werden: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Moderation richtet Erwartungen schneller aus als Zirkulation: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Mentoring und Sponsoring festigen die Ausrichtung: Halten Sie die benannte verantwortliche Person, die aktuellen Belege und den nächsten Prüfzeitpunkt zusammen in einem Datensatz fest.
-- Arbeiten Sie das Erwartungsregister und die Workshop Ergebnisse in fester Reihenfolge ab: beobachten, mit den richtigen Personen entscheiden, festhalten und dann mit einem frischen Lesen verifizieren.
-- Wählen Sie die Option, die das Projektziel und die Menschen schützt, die das Ergebnis nutzen müssen, und nicht die Option, die lediglich aktiv aussieht.
+Wenn zwei Geschäftseinheiten sich ausschließende Ergebnisse fordern, führen Sie beide Leitungen rund um den genehmigten Projektauftrag und messbare Wertkriterien zusammen. Eine sichtbare Abwägung verhindert Nebenabsprachen, die später Terminpläne sprengen oder unbudgetierte Nacharbeit erzwingen.
+
+Nutzen Sie die beiden Depot-Workshops als Abnahmeprüfung, bevor der Vertrag den Ablauf festschreibt. Die Prozessverantwortung trägt den Standardkern; die Depotleitungen bestätigen, dass die drei Layoutvarianten ihre realen Grenzen abdecken; und die Vertretung des Fahrpersonals prüft das Zwölf-Scan-Limit sowie die Regel ohne erneutes Eintippen direkt an einer Palette. Finanzen verantwortet die Lizenzkennzahl in Monat zwölf und bestätigt, ob die Depotzusammenlegung eine Annahme oder eine genehmigte Entscheidung ist.
+
+:::exam-lens Was der ECO vom Juli 2026 prüft
+- Stakeholder vor der Erwartungssammlung nach Rechten, Auswirkung und Anliegen kategorisieren.
+- Jede Erwartung prüfbar in Verhaltenssprache umformulieren und mit der Gruppe bestätigen.
+- Widersprüchliche Erwartungen persönlich an einem gemeinsamen Artefakt moderieren und protokollieren.
+- Mentoring-Paare nutzen, damit vereinbarte Erwartungen in der Betriebspraxis verankert bleiben.
+:::
