@@ -1,16 +1,34 @@
 ---
 id: clf-l-1.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
 lang: fr
 title: "Pourquoi les entreprises migrent vers AWS : les six avantages du cloud computing"
 summary: "Dépense variable, économies d'échelle, fin des estimations de capacité, rapidité, fin de l'entretien des centres de données et portée mondiale, ainsi que haute disponibilité, élasticité et agilité, chacun lié à une décision réelle."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Un détaillant régional fait tourner sa boutique en ligne sur six serveurs installés dans une baie louée. Chaque année en novembre, la boutique ralentit pendant la vente des fêtes, et deux fois l'an dernier, la page de paiement a expiré pendant une heure. Chaque février, les mêmes serveurs tournent à 10 pour cent de leur charge. Le bail de la baie et un renouvellement du matériel arrivent tous deux l'année prochaine, et le devis du fournisseur pour de nouveaux serveurs est sur le bureau de la directrice financière. Elle ouvre un ticket pour le responsable informatique : « Avant de signer ce devis, dites-moi simplement ce qui change si la boutique passe sur AWS, et lesquels de ces changements nous pouvons mesurer. »
-
-Le responsable informatique doit répondre avec les bénéfices que décrit AWS lui-même, relier chacun d'eux à une ligne du budget ou à un incident passé, et éviter de promettre des choses que le cloud ne fait pas tout seul.
+:::brief Renouvellement du matériel : décision financière
+Un détaillant régional exploite sa boutique en ligne sur six serveurs vieillissants dans une baie de colocation louée. Chaque vente de novembre, le paiement expire sous la charge maximale ; en février, ces mêmes serveurs restent à 10 % d’utilisation CPU. Avant de signer un devis de renouvellement sur quatre ans, la directrice financière demande un aperçu clair des six avantages du cloud computing AWS et des mesures concrètes permettant de vérifier si la migration crée une valeur commerciale réelle.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -68,22 +86,11 @@ La **scalabilité** est proche de l'élasticité. Un système scalable peut cro�
 Le responsable informatique rédige pour la directrice financière une comparaison d'une page. Les chiffres sont des unités de planification, et non des prix, si bien que la comparaison reste valable quand les prix changent.
 
 ```text
-Today (on premises)
-  Servers bought for peak:          6
-  Average use outside November:     10 percent
-  Hardware refresh every 4 years:   1 quote, paid up front
-  Staff time on hardware:           about 1 day per week
-
-Proposed (AWS, single Region, two Availability Zones)
-  Baseline web servers:             2 (one per Availability Zone)
-  November peak:                    up to 8, added by Auto Scaling
-  Database:                         managed, with a standby in the second zone
-  Up-front hardware cost:           none
-  Staff time on hardware:           none
-
-What finance will see
-  Monthly bill rises in November, falls from January
-  No refresh quote in year 4
+Offre AWS du détaillant (une Région, deux Availability Zones) :
+- Niveau web initial : 2 instances EC2 (1 par AZ) derrière Elastic Load Balancing
+- Pointe de novembre : Auto Scaling monte jusqu’à 8 instances, puis revient à 2 en janvier
+- Base de données : RDS Multi-AZ managé avec basculement automatique vers le standby
+- Indicateurs mesurables : coût mensuel par commande | minutes d’indisponibilité du paiement | délai de création de préproduction | heures consacrées au matériel = 0
 ```
 
 ### Associer chaque ligne à un avantage
@@ -98,7 +105,7 @@ What finance will see
 
 Le responsable informatique montre à la directrice comment se présentent les Régions et les zones depuis un compte. Dans la console de gestion AWS, le sélecteur de Région dans la barre supérieure liste les Régions. Depuis un terminal :
 
-```text
+```bash
 aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZones[].ZoneName"
 ```
 
@@ -131,3 +138,18 @@ La directrice financière a demandé des résultats mesurables. Le responsable i
 - L'élasticité modifie la capacité selon la demande, automatiquement. La haute disponibilité maintient une charge de travail en marche malgré les pannes.
 - L'agilité est le court délai entre une idée et une expérience en fonctionnement, avec un faible coût en cas d'échec.
 - Les Régions et les zones de disponibilité rendent possibles la portée mondiale et la haute disponibilité, mais votre architecture doit les utiliser.
+
+## Prouver l’élasticité sans la confondre avec la portée mondiale
+
+Une journée normale sert 1 200 requêtes de paiement par minute avec deux instances et un p95 inférieur à 450 ms. Une campagne prévoit 4 800 requêtes par minute pendant trois heures. Une charge contrôlée vérifie si la capacité devient saine avant de dépasser l’objectif de latence, puis si elle diminue lorsque la demande retombe. Cette hausse par quatre est une hypothèse, pas une promesse de capacité. CPU, mémoire, connexions base de données et cache peuvent devenir le goulot d’étranglement. Consignez le nombre initial et final d’instances, le délai de mise à l’échelle, les paiements échoués et le p95. L’objectif dépend du détaillant, pas des valeurs par défaut AWS. Les coûts des volumes EBS, licences et transferts peuvent persister après l’arrêt du calcul.
+:::predict Avant de vérifier: un serveur web unique déplacé vers AWS garantit-il haute disponibilité et réplication mondiale?
+Non. La haute disponibilité demande plusieurs Availability Zones; la réplication inter-Région doit être configurée explicitement.
+:::
+:::warning Pièges cloud
+- Économies d’échelle AWS et right-sizing client sont différents.
+- L’élasticité ajuste automatiquement la capacité; la haute disponibilité résiste aux défaillances.
+- Une capacité de pointe allumée toute l’année peut coûter plus cher.
+:::
+:::exam-lens CLF-C02 Domain 1 (clf-1.1)
+Associez les six avantages AWS et distinguez haute disponibilité, élasticité, évolutivité et agilité.
+:::

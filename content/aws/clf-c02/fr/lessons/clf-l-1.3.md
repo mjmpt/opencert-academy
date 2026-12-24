@@ -1,14 +1,38 @@
 ---
 id: clf-l-1.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
 lang: fr
 title: "Planifier une migration : l'AWS CAF et les stratégies de migration"
 summary: "Les bénéfices de la migration vers AWS, les six perspectives de l'AWS CAF, les sept stratégies de migration courantes, et les services qui déplacent les serveurs, les bases de données et les grands volumes de données."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html
+    title: "An Overview of the AWS Cloud Adoption Framework (AWS whitepaper)"
+    checked: 2026-11-24
+    expect: ["AWS Cloud Adoption Framework (AWS CAF)"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: 2026-11-24
+    expect: ["Rehost", "Replatform", "Refactor", "Retire", "Retain", "Relocate", "Repurchase"]
+  - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
+    title: "What is AWS Transform MGN? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["continuous block-level replication"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-from-vmware-to-the-aws-cloud/introduction.html
+    title: "Transitioning from VMware to the AWS Cloud (AWS Prescriptive Guidance)"
+    checked: 2026-12-24
+    expect: ["no longer resold by AWS", "available through Broadcom"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Un groupe hospitalier dispose de 220 serveurs dans un ancien centre de données dont le contrat prend fin dans 18 mois. Certaines applications sont des progiciels de fournisseurs sous licence annuelle. D'autres sont des applications Java internes tournant sous Linux. Un cluster VMware fait tourner environ 60 petites machines virtuelles. Quelques systèmes n'ont plus eu d'ouverture de session depuis des années. Le DSI demande un plan de migration qui couvre les personnes, le budget et les risques, et non seulement les serveurs. Il veut que chaque application soit classée dans une catégorie claire avant la réunion du comité de pilotage du mois prochain.
+:::brief Plan de sortie du centre de données en 18 mois
+Un groupe hospitalier doit libérer un centre de données vieillissant de 220 serveurs avant l’expiration du bail dans 18 mois. Son parc comprend 60 VM VMware, 92 applications Java Linux internes, 24 serveurs PostgreSQL autogérés, d’anciens progiciels de messagerie et RH, 6 systèmes de laboratoire reliés au matériel des cliniques et 18 serveurs oubliés sans connexion depuis deux ans. Une sortie fluide exige l’alignement organisationnel de l’AWS Cloud Adoption Framework (AWS CAF), une stratégie parmi les 7 R pour chaque application et les services de migration AWS adaptés.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -105,3 +129,17 @@ Dans la perspective Personnes, les RH et les responsables d'équipe planifient l
 - Chaque application reçoit sa propre stratégie, après examen de sa valeur, de l'effort et du risque.
 - AWS Transform MGN réhéberge les serveurs par réplication continue au niveau des blocs ; AWS DMS déplace les bases de données avec peu d'indisponibilité.
 - Un plan de migration couvre les personnes, le budget et la gouvernance, en plus des serveurs.
+
+## Préparer une bascule réversible avec des preuves
+
+Inventoriez dépendances, propriétaire, classification des données, interruption autorisée et seuil de retour arrière. Déplacer un environnement VMware tel quel vers VMware Cloud on AWS est Relocate; déplacer une VM vers EC2 est Rehost. Déplacer une base auto-gérée vers RDS sans changer le moteur ni le code peut relever de Replatform selon le changement réel. Répétez la migration, comparez les données, mesurez le délai de bascule et la santé applicative. En cas d’échec, gardez la source comme système de référence.
+:::predict Avant de vérifier: déplacer un cluster VMware sans changer les invités vers VMware Cloud on AWS, puis une base MySQL auto-gérée vers RDS, correspond à quelles stratégies?
+Le premier est **Relocate**. Le second est généralement **Replatform** si le passage au service RDS géré constitue le changement.
+:::
+:::warning Pièges de migration
+- Ne confondez pas Rehost vers EC2 et Relocate d’un environnement virtualisé.
+- Validez données et reprise avant le changement DNS.
+:::
+:::exam-lens CLF-C02 objective clf-1.3
+Associez AWS CAF, les 7R et les services de migration aux preuves de bascule.
+:::

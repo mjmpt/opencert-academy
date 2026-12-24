@@ -1,14 +1,42 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: fr
 title: "Économie du cloud : coût fixe ou variable, licences et dimensionnement juste"
 summary: "Ce qui change dans le budget après le passage à AWS, les coûts qui disparaissent, l'effet des choix de licence sur la facture, et pourquoi le dimensionnement juste, l'automatisation et les services managés font économiser de l'argent."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Une entreprise industrielle compare deux budgets sur cinq ans. Le budget sur site comprend le renouvellement des serveurs, une nouvelle baie de stockage, l'électricité, le refroidissement, l'espace en baie et deux ingénieurs qui passent la moitié de leur semaine sur le matériel. L'estimation AWS, issue du calculateur de prix, comporte une ligne mensuelle pour le calcul, le stockage et le transfert de données. La directrice financière remarque que l'estimation AWS semble moins chère, mais soupçonne qu'elle oublie des éléments. Elle se demande aussi si les licences de base de données existantes peuvent être transférées. Elle demande au responsable informatique quels chiffres sont comparables, ce que chaque côté cache, et comment éviter que la facture AWS n'augmente après la migration.
+:::brief Défi de TCO sur cinq ans présenté par la directrice financière
+Un fabricant compare son budget matériel sur site sur cinq ans à une estimation AWS Pricing Calculator. La directrice financière soupçonne que l’estimation cloud oublie des coûts et demande si les licences de base de données par cœur existantes peuvent être transférées sur AWS. Une réponse financière honnête compare le coût total de possession (TCO), explique les trois facteurs fondamentaux du coût AWS, distingue BYOL de License Included et applique le right-sizing et l’automatisation.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -113,3 +141,19 @@ Not in either total: application support staff (same on both sides)
 - Une comparaison équitable compte le coût total de possession, y compris le temps du personnel.
 - Le BYOL et la licence incluse sont deux options ; les Dedicated Hosts prennent en charge les licences par socket.
 - Le dimensionnement juste, les calendriers, l'infrastructure as code et les services managés gardent la facture alignée sur l'usage réel.
+
+## Construire une estimation à partir d’hypothèses explicites
+
+Comparez cinq années avec le même périmètre: calcul, stockage, sauvegarde, transfert, support, licences, personnel et sortie du centre de données. Séparez usage moyen, pointe, inactivité et croissance. Pricing Calculator produit une estimation, pas une facture garantie.
+
+N’engagez qu’une base d’usage stable mesurée. Suivez utilisation, couverture et coûts résiduels. Une licence liée aux sockets/cœurs peut nécessiter un Dedicated Host; vérifiez le contrat et ne supposez pas qu’un Dedicated Instance offre la même visibilité physique.
+:::predict Avant de vérifier: une licence base de données impose un lien aux sockets et cœurs physiques. Quelle option EC2 examiner pour BYOL?
+Les **Dedicated Hosts**, sous réserve du contrat et des conditions AWS.
+:::
+:::warning Pièges économiques
+- AWS ne garantit pas une réduction automatique des coûts.
+- Un engagement de calcul n’est pas un plafond de facture.
+:::
+:::exam-lens CLF-C02 objective clf-1.4
+Comparez TCO, licences, usage stable et coûts hors calcul avant un engagement.
+:::
