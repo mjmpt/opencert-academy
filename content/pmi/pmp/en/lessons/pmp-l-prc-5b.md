@@ -23,7 +23,7 @@ status: draft
 ---
 
 :::brief Project scenario
-Four months after award, the transport operator performs unevenly. Response times breach on weekend evenings. Cleaning audits pass at two hospitals and fail at one. The operator blames hospital discharge delays, which do affect readiness, and requests a rate increase the contract does not obviously allow. The health board contract manager must manage the supplier against the agreement, evaluate vendor performance with evidence, negotiate the discharge interface problem honestly, and verify that procurement objectives, safe timely transport across nine sites, are actually being met rather than merely contracted.
+Four months after award, the transport operator performs unevenly. Response times breach on weekend evenings. The cleaning register shows seven sites passing and two repeat failures. The operator blames hospital discharge delays, which do affect readiness, and requests a rate increase the contract does not obviously allow. The health board contract manager must manage the supplier against the agreement, evaluate vendor performance with evidence, negotiate the discharge interface problem honestly, and verify that procurement objectives, safe timely transport across nine sites, are actually being met rather than merely contracted.
 :::
 
 ## Vendor execution, claims and acceptance

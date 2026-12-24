@@ -1,16 +1,32 @@
 ---
 id: pmp-l-prc-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: fr
 title: "Planifier et gérer les ressources : optimiser la disponibilité"
-summary: "Gérer les besoins en ressources pendant la livraison, optimiser l'affectation et répondre quand la disponibilité change."
+summary: "Gérer les besoins en ressources pendant la livraison, optimiser leur affectation et répondre aux changements de disponibilité."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Quatre mois après le début de la migration du diffuseur, une panne opérationnelle de transmission attire l'ingénieur principal de studio dans une couverture d'incident pendant trois semaines. La conversion d'archives avance plus lentement que prévu parce que les métadonnées héritées sont plus désordonnées que mesurées. Un archiviste contractuel démissionne avec quatre semaines de préavis. Le responsable de projet doit optimiser ce qui reste : réaffecter des personnes sans brûler les quelques flexibles, reséquencer le travail pour correspondre à la capacité réelle et garder le jalon de migration crédible auprès du régulateur en gérant les ressources activement plutôt qu'en défendant le plan initial.
 
-## Ce que vous devez savoir
+:::
+## Optimiser la disponibilité et la charge des ressources
 
 ### L'optimisation fonctionne sur la disponibilité réelle, mise à jour chaque semaine
 
@@ -36,9 +52,7 @@ Jugez le levier selon que les experts rares sont jumelés, suppléés et protég
 
 Jugez l'escalade selon que les manques atteignent la gouvernance avec des options chiffrées avant que les jalons n'échouent.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du compte rendu de réoptimisation et de l'escalade des options, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Résoudre les goulots d’étranglement dans les équipes partagées
 
 Réoptimisez les ressources du diffuseur pour l'absence d'incident et la démission de l'archiviste, et escaladez le manque résiduel.
 
@@ -50,12 +64,12 @@ Réoptimisez les ressources du diffuseur pour l'absence d'incident et la démiss
 6. Consignez les affectations révisées, les propriétaires et les dates de revue, et informez tôt le régulateur de tout changement de jalon.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+registre de réoptimisation (extrait, semaine 17)
+ingénieur principal : couverture d’incident semaines 17 à 19; mise en service protégée semaine 20
+travaux de finition : déplacés aux semaines 20 à 22 dans la marge; responsable, chef studio
+débit archives : référence révisée de 800 à 520 éléments par semaine selon le sondage
+options pour le poste d’archiviste : contrat au tarif majoré, consultation du retraité, réordonnancement avec avis au régulateur
+décision de gouvernance due : semaine 18; dossier d’options envoyé
 ```
 
 Le dossier montre l'optimisation comme une replanification fondée sur des preuves plutôt que comme une exhortation. Le débit chute au taux mesuré, ce qui rend honnête la conversation ultérieure sur le jalon. Le jumelage et les créneaux protégés multiplient l'ingénieur rare au lieu de simplement déplacer la pénurie. Le document d'options met la conséquence de la démission devant la gouvernance pendant que trois réponses restent disponibles, ce qui est le dernier moment où le choix reste peu coûteux.
@@ -66,7 +80,7 @@ Le dossier montre l'optimisation comme une replanification fondée sur des preuv
 | Jumelage | Principal et suppléant | Couverture d'incident future |
 | Escalade d'options | Manque d'archiviste | Honnêteté du jalon |
 
-## Pièges fréquents
+## Erreurs courantes à éviter
 
 - **Défendre le plan initial.** Des affectations sur papier divergeant de la réalité produisent des mouvements de crise au lieu d'ajustements hebdomadaires.
 - **Piller les flexibles à répétition.** Une surcharge permanente sur les volontaires se termine en démissions et en pannes de qualité.
@@ -74,18 +88,29 @@ Le dossier montre l'optimisation comme une replanification fondée sur des preuv
 - **Absorption silencieuse.** Des heures intenables cachent les manques jusqu'à ce que l'échec soit attribué à l'exécution.
 - **Ne rien rebaseliner.** Des cibles détachées de la réalité mesurée font de chaque rapport hebdomadaire une fiction.
 
-## Points clés pour l'examen
+:::predict Un spécialiste clé est affecté à 140 % sur deux tâches qui se chevauchent : l’une est sur le chemin critique, l’autre dispose de 12 jours de marge totale. Quelle technique optimise la charge sans ajouter de personnel ?
+Le **lissage des ressources** dans la marge disponible. Décalez d’abord la tâche non critique dans ses 12 jours de marge pour protéger l’échéance du chemin critique tout en maintenant une charge soutenable.
+:::
 
-- Rafraîchissez chaque semaine la disponibilité depuis la réalité et replanifiez les semaines touchées depuis les faits.
-- Donnez au travail critique et réglementaire une première réclamation, et faites tourner les sacrifices équitablement.
-- Multipliez les compétences rares par le jumelage, les suppléants et un temps d'expert protégé.
-- Escaladez les manques résiduels avec des options chiffrées avant que les jalons ne les absorbent en silence.
+:::warning Formez des remplaçants tôt pour éviter les points uniques de défaillance
+Dépendre d’une seule personne pour une mise en service ou une validation d’IA transforme une absence ordinaire en crise. Intégrez binômes et compétences de relève à la capacité planifiée.
+:::
 
-## Résumé
+### Suivre la charge et les signes d’épuisement
 
-- L'optimisation fonctionne sur la disponibilité réelle, mise à jour chaque semaine : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La réaffectation protège le travail critique et répartit équitablement la douleur : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les compétences rares se démultiplient par le jumelage et les suppléants : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les manques sont escaladés avec des options, pas absorbés en silence : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le compte rendu de réoptimisation et l'escalade des options dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Les heures supplémentaires prolongées masquent temporairement un manque de capacité, mais augmentent les défauts et les départs. Suivez report de tâches d’un sprint au suivant, défauts qui échappent aux contrôles et indicateurs de climat d’équipe avec les histogrammes de ressources. Réglez la surallocation par réordonnancement, formation croisée ou ajout de capacité approuvé avant que la qualité ne chute.
+
+### Décider des archives avant la fin de la semaine 18
+
+En semaine 17, le responsable dispose de trois faits : l’ingénieur principal couvre l’incident jusqu’à la semaine 19, la mise en service est protégée en semaine 20 et le relevé des archives a fait passer le débit prévu de 800 à 520 éléments par semaine. Le manque est de 280 éléments, soit 35 % de moins que l’hypothèse précédente. Avec un préavis de quatre semaines pour l’archiviste, attendre son départ supprimerait la fenêtre de réponse la moins coûteuse. Le responsable de programme maintient l’échéance de décision de gouvernance en semaine 18 et soumet les trois options chiffrées : contrat au tarif majoré, consultation du retraité ou réordonnancement avec avis préalable au régulateur.
+
+Le responsable des archives possède les preuves du débit de 520, notamment les lots échantillonnés et les défauts de métadonnées. Les achats possèdent le délai et le coût d’un contrat de remplacement; la direction des opérations vérifie si une consultation du retraité est possible et ses limites de transfert de connaissances. Le responsable de programme possède les options de calendrier intégré et recommande une voie à la gouvernance. La liaison avec le régulateur prépare un avis d’impact, mais ne l’envoie que si l’option approuvée modifie un jalon engagé. Cela informe la partie prenante sans présenter une date non approuvée comme un fait.
+
+La décision de semaine 18 est acceptée lorsqu’elle consigne l’option, les impacts de coût et de qualité, le responsable de ressource, la date de démarrage de l’atténuation et la conséquence sur le jalon. Le créneau de mise en service de semaine 20 reste protégé; les finitions studio restent en semaines 20 à 22 seulement tant qu’elles tiennent dans leur marge consignée. Le binôme ingénieur principal et suppléant continue durant le créneau protégé, et les demandes de revue restent planifiées pour que les incidents ne fragmentent pas le travail. La prévision d’archives demeure à 520 éléments par semaine jusqu’à ce qu’un nouvel échantillon justifie une modification. Si aucune option ne ferme l’écart, le sponsor et la gouvernance décident de déplacer le jalon ou de réduire le périmètre; l’équipe ne comble pas le manque par des heures supplémentaires indéfinies et ne conserve pas discrètement l’ancienne hypothèse de 800 éléments.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Actualiser chaque semaine la disponibilité réelle et replanifier les semaines touchées à partir des faits.
+- Donner la priorité au chemin critique et aux obligations réglementaires, en répartissant équitablement les sacrifices.
+- Multiplier les compétences rares par le travail en binôme, la relève et du temps expert protégé.
+- Escalader les manques résiduels avec des options chiffrées avant qu’ils ne compromettent les jalons.
+:::
