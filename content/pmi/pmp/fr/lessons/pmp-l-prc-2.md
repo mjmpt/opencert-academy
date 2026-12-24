@@ -1,16 +1,32 @@
 ---
 id: pmp-l-prc-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: fr
-title: "Élaborer et gérer le périmètre : définition et accord"
-summary: "Définir le périmètre du projet, obtenir l'accord des parties prenantes et protéger la frontière convenue."
+title: "Définir et gérer le périmètre : définition et accord"
+summary: "Définir le périmètre, obtenir l’accord des parties prenantes et protéger les limites convenues."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un groupe hospitalier signe un contrat pour livrer un dossier patient électronique pour des cliniques externes. L'énoncé de périmètre promet l'inscription, la planification et les notes. Six semaines après le début de la conception, les responsables de clinique demandent des écrans de salle d'attente, des invites de codes de facturation et des lettres de référence automatiques, chacun décrit comme un petit ajout. Le fournisseur facture chacun comme un changement. Le commanditaire insiste que le contrat couvre déjà tout ce qu'un système moderne de dossier fait. Le responsable de projet doit produire une définition du périmètre assez précise pour régler les inclusions et les exclusions, obtenir un accord consigné des parties prenantes et donner à chaque ajout ultérieur une voie juste et visible.
 
-## Ce que vous devez savoir
+:::
+## Définir et convenir du périmètre du projet
 
 ### La définition du périmètre sépare inclus, exclus et supposé
 
@@ -36,9 +52,7 @@ Jugez le test des frontières selon que des éléments limites ont été classé
 
 Jugez la gestion selon que chaque nouvelle demande est classée par rapport à la base de référence sous un cycle de revue.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la base de référence du périmètre et de son compte rendu d'acceptation, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Fixer les exigences avant l’exécution
 
 Définissez le périmètre du dossier patient, testez sa frontière avec les parties prenantes et sécurisez un accord consigné.
 
@@ -50,12 +64,12 @@ Définissez le périmètre du dossier patient, testez sa frontière avec les par
 6. Revoyez les trois premières demandes d'ajout par rapport à la base de référence et consignez les résultats dans le registre de périmètre.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+référence de périmètre v1 (extrait)
+inclus : inscription, planification, notes de clinique, 2 interfaces nommées
+exclus : affichage en salle d’attente, invites de facturation, lettres d’orientation, rappels texto
+hypothèses : postes de travail prêts, capacité réseau selon l’étude datée de mars
+acceptation : sponsor, 4 responsables de clinique, fournisseur; approbation datée semaine 7
+test des limites : 10 éléments classés; 3 passés de « supposé inclus » à « exclu »
 ```
 
 La base de référence transforme l'argument du mois neuf en une recherche de la semaine sept. La liste des exclusions est le cœur protecteur : chaque ajout populaire a été nommé et exclu par avance, pour que les demandes entrent désormais comme des changements honnêtes assortis d'options. Le nombre du test des limites montre que l'accord a été testé sur des éléments concrets plutôt que supposé depuis une présentation. Une acceptation consignée de trois types de détenteurs de droits de décision rend la base de référence applicable.
@@ -66,7 +80,7 @@ La base de référence transforme l'argument du mois neuf en une recherche de la
 | Exclus | Lettres de référence | Croissance non payée du périmètre |
 | Supposé | Préparation des postes de travail | Blâme pour des conditions échouées |
 
-## Pièges fréquents
+## Pièges à éviter dans la livraison
 
 - **Périmètre en prose seulement.** Des énoncés ambigus laissent chaque partie porter une version privée dans la construction.
 - **Accord par applaudissements.** Une acceptation non consignée s'évapore à la première facture contestée.
@@ -74,18 +88,27 @@ La base de référence transforme l'argument du mois neuf en une recherche de la
 - **Test des frontières optionnel.** Une divergence découverte au mois neuf coûte dix fois le correctif de la semaine six.
 - **Refuser tous les ajouts.** Une frontière qui n'admet jamais un changement chiffré invite plutôt la dérive de couloir.
 
-## Points clés pour l'examen
+:::predict Une équipe commence la conception de l’architecture avant de confirmer quelles fonctionnalités sont explicitement **hors périmètre** pour la version 1. Quel risque augmente immédiatement ?
+L’expansion incontrôlée des exigences et les attentes contradictoires des parties prenantes. Consignez des exclusions explicites avec les critères d’acceptation et les hypothèses pour que l’équipe et le sponsor partagent la même limite.
+:::
 
-- Définissez inclus, exclus, hypothèses et contraintes comme des listes testables séparées.
-- Testez la frontière avec des éléments limites concrets de chaque groupe de parties prenantes.
-- Consignez une acceptation datée de chaque détenteur de droits de décision par rapport à une version unique du périmètre.
-- Gérez le périmètre en continu : classez les demandes par rapport à la base de référence et chiffrez les changements authentiques.
+:::warning La traçabilité des exigences évite le travail sans rattachement
+Reliez chaque exigence majeure de l’objectif d’affaires au livrable, au cas de test et à l’approbation d’acceptation. La traçabilité repère les obligations manquantes comme les fonctionnalités ajoutées sans demande.
+:::
 
-## Résumé
+### Aligner les critères d’acceptation sur les utilisateurs
 
-- La définition du périmètre sépare inclus, exclus et supposé : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'accord signifie une acceptation consignée par les détenteurs de droits de décision : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les frontières sont testées tôt avec des exemples concrets : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Le périmètre est géré en continu après l'accord : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la base de référence du périmètre et son compte rendu d'acceptation dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Rédigez des critères observables et testables que l’assurance qualité, les utilisateurs et le sponsor interprètent de la même façon. Ajoutez tôt les cas négatifs, l’accessibilité, la protection des renseignements et les objectifs de performance afin d’éviter les disputes d’exigences au moment de l’acceptation finale.
+
+### Fermer la référence de périmètre avant d’élargir la conception
+
+Le chef de projet possède la référence de périmètre et le registre des demandes. Le sponsor décide du financement et de la limite finale; les quatre responsables de clinique acceptent les flux de travail cliniques; le fournisseur confirme ce que couvre son estimation. Avant de dépasser le jalon de semaine 7, le chef de projet effectue le test de dix éléments avec chaque groupe doté d’un droit de décision et consigne chaque classement dans la même version numérotée. Les affichages, invites de facturation, lettres d’orientation et rappels texto restent explicitement exclus de la version 1 tant que la procédure autorisée de changement ne les a pas approuvés. Tout désaccord est consigné avec son impact puis soumis au sponsor pour une décision datée; présence à la réunion ou enthousiasme verbal ne vaut pas acceptation.
+
+Le dossier d’acceptation contient les listes d’inclusions, exclusions, hypothèses et contraintes, les dix classements de limites et l’approbation datée du sponsor, des quatre responsables cliniques et du fournisseur. Il relie aussi l’hypothèse de préparation des postes à l’étude réseau de mars et nomme la personne chargée de la vérifier avant le déploiement. Pour chacune des trois premières demandes d’ajout, le registre indique la clause de référence vérifiée, le classement dans ou hors périmètre, les options chiffrées de coût et calendrier, le décideur et la date. Le chef de projet fournit un classement initial sous un cycle de revue. Un élément conforme à la référence peut avancer comme travail prévu. Un véritable ajout n’avance qu’après approbation et mise à jour correspondante de la référence; le fournisseur ne construit donc pas une fonctionnalité non financée et la clinique ne découvre pas un flux omis le jour de la mise en service.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Définir séparément les inclusions, exclusions, hypothèses et contraintes dans des listes testables.
+- Tester les limites avec des exemples concrets proposés par chaque groupe de parties prenantes.
+- Consigner l’acceptation datée de chaque décideur pour une même version du périmètre.
+- Gérer le périmètre en continu : classer les demandes selon la référence et chiffrer les changements réels.
+:::

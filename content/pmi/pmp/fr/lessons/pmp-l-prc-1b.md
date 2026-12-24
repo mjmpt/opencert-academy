@@ -1,16 +1,32 @@
 ---
 id: pmp-l-prc-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: fr
 title: "Élaborer un plan intégré : construction et dépendances"
-summary: "Créer le plan intégré, estimer l'effort et les ressources, et vérifier les plans consolidés pour des lacunes et de la valeur."
+summary: "Créer le plan intégré, estimer l’effort et les ressources, puis vérifier les plans consolidés et leur valeur."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Le commanditaire du programme du musée approuve l'approche hybride. Six semaines plus tard, les plans des sous-projets existent côte à côte et se contredisent. L'équipe de construction programme la remise de la galerie au mois quatorze. L'équipe des expositions a besoin des fixations installées au mois treize. L'organisme de financement attend un rapport de durabilité au mois douze qui exige des données énergétiques d'un modèle de bâtiment que personne n'a commandé. Le responsable de programme doit désormais créer un plan intégré unique à partir des parties, estimer l'effort consolidé et la demande en ressources et exposer les lacunes de dépendances pendant qu'elles restent peu coûteuses à fermer.
 
-## Ce que vous devez savoir
+:::
+## Construire le plan intégré et examiner les dépendances
 
 ### Le plan intégré est un artefact unique, pas un dossier de plans
 
@@ -36,9 +52,7 @@ Jugez la revue selon que chaque dépendance est retracée jusqu'à un propriéta
 
 Jugez la maintenance selon que le dernier changement approuvé est reflété de façon cohérente dans chaque date de composante touchée.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du plan intégré consolidé et des actions sur les lacunes, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Relier le périmètre, le calendrier, le coût et les risques
 
 Consolidez les six plans de sous-projets du musée en un plan intégré unique et fermez les lacunes de dépendances trouvées.
 
@@ -50,12 +64,12 @@ Consolidez les six plans de sous-projets du musée en un plan intégré unique e
 6. Fixez la revue mensuelle de données comparant les réels au plan intégré, avec des actions de variance assignées.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+plan intégré v3 (extrait)
+remise de la coque : mois 14; pose des fixations prévue au mois 13,5; responsable, chef construction
+charge curatoriale : 120 % de 2 personnes, écart 0,4 ETP; recrutement prévu au jour 20
+rapport de durabilité mois 12 : modèle énergétique commandé, livraison attendue au mois 10
+revue mensuelle : réalisé comparé au plan; écarts supérieurs à 5 % escaladés
+version : le plan intégré v3 remplace les sous-plans v1 à v6 pour le sponsor
 ```
 
 L'extrait montre l'intégration accomplissant un vrai travail. La collision de dates des fixations est résolue dans la séquence consolidée au lieu de surgir au mois treize. La surallocation des conservateurs devient une action d'embauche datée, et non une surprise d'épuisement. La lacune de durabilité se ferme en commandant le modèle énergétique deux mois avant que le rapport en ait besoin, ce qui est la différence entre une dépendance découverte et une dépendance subie.
@@ -66,7 +80,7 @@ L'extrait montre l'intégration accomplissant un vrai travail. La collision de d
 | Surallocation | Consolidation des ressources | Action d'embauche jour 20 |
 | Prédécesseur manquant | Traçage à rebours | Modèle énergétique mois 10 |
 
-## Pièges fréquents
+## Écueils pratiques à éviter
 
 - **Un dossier appelé plan.** Des sous-plans optimisés localement entrent en collision exactement aux coutures que personne ne possède.
 - **Estimer par composante seulement.** Des personnes partagées réservées trois fois restent invisibles jusqu'au mois de pic.
@@ -74,18 +88,27 @@ L'extrait montre l'intégration accomplissant un vrai travail. La collision de d
 - **Revue de valeur sautée.** Des composantes dérivées consomment l'effort de consolidation longtemps après la mort de leur logique de financement.
 - **Approuver une fois, ne jamais entretenir.** Le premier changement rend le plan consolidé fictif.
 
-## Points clés pour l'examen
+:::predict Deux équipes qui travaillent dans un même plan intégré découvrent sans cesse des relais API manqués deux jours avant la fin du sprint. Quel artefact de planification corrigerait cette lacune ?
+Entretenez une **carte des dépendances** dans le plan intégré ou le tableau interéquipes. Pour chaque relais, nommez le livrable amont, le consommateur aval, la date de transfert, le critère d’acceptation et le responsable. Réexaminez-la pendant les synchronisations hebdomadaires.
+:::
 
-- Consolidez tous les éléments de gestion en un plan versionné unique que le commanditaire peut approuver.
-- Totalisez l'effort et les ressources à travers les composantes et testez-les par rapport à la disponibilité réelle.
-- Retracez chaque dépendance jusqu'à un propriétaire et une date, et revoyez les composantes pour une valeur continue.
-- Maintenez le plan par des mises à jour gérées et une comparaison mensuelle des réels.
+:::warning N’assemblez pas des plans en silos
+Un calendrier préparé séparément du budget, du registre des risques et du plan de ressources masque immédiatement les conflits. Vérifiez la cohérence entre plans chaque fois qu’une référence ou une hypothèse majeure change.
+:::
 
-## Résumé
+### Mettre à l’épreuve les hypothèses du plan intégré
 
-- Le plan intégré est un artefact unique, pas un dossier de plans : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les estimations doivent consolider l'effort et la demande en ressources : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La revue des dépendances trouve des lacunes, des collisions et une valeur manquante : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La maintenance garde le plan intégré vivant : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le plan intégré consolidé et les actions sur les lacunes dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Parcourez le plan de bout en bout avec les responsables fonctionnels avant d’en fixer la référence. Cherchez les dépendances circulaires, les congés non consignés, les délais de mise à disposition des environnements fournisseurs et les fenêtres de revue de conformité manquantes. Cette validation interéquipes précoce évite les surprises en cascade et les reprises coûteuses en cours d’exécution.
+
+### Fermer les dépendances du plan du musée
+
+Le responsable de programme possède le plan intégré et son registre de dépendances. Chaque responsable de sous-projet possède les dates et preuves de ses livrables; le responsable de programme règle les interfaces entre équipes, tandis que le sponsor décide des compromis de périmètre, financement ou valeur qui restent ouverts. Avant la prochaine revue mensuelle, les responsables construction et expositions doivent résoudre le conflit apparent entre la remise de coque au mois 14 et le jalon de fixations au mois 13,5. Ils vérifient le véritable prédécesseur et proposent une séquence faisable; seul le sponsor approuve toute modification de date de référence. Tant que la dépendance n’est pas clarifiée, le plan doit montrer l’interface comme non résolue, sans laisser croire que les deux dates peuvent rester telles quelles. Le responsable des installations doit commander le modèle énergétique à la date inscrite pour fournir les données au rapport de durabilité du mois 12. Le responsable des ressources règle la charge curatoriale de 120 % pour deux personnes, avec le recrutement prévu au jour 20. Ce sont des tâches et des dates inscrites dans le plan versionné.
+
+La preuve d’acceptation est un extrait consolidé où chaque dépendance intercomposantes indique un prédécesseur, un responsable et une date requise; des totaux mensuels de ressources sans pointe non attribuée dépassant la capacité; et un journal de changements reliant chaque mise à jour approuvée aux composantes touchées. À chaque revue mensuelle, le responsable compare le réalisé au plan et escalade les écarts supérieurs au seuil existant de 5 % avec leur cause et une décision de récupération. Le sponsor accepte la version intégrée seulement si les six sous-plans concordent et si les dates du rapport de financement, de la construction et des expositions décrivent une séquence cohérente. Toute modification de date ou d’hypothèse doit être mise à jour par les responsables concernés avant la prochaine publication, puis le responsable de programme republie une version unique qui remplace la précédente.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Consolider les éléments de gestion en un plan versionné que le sponsor peut approuver.
+- Totaliser l’effort et les ressources entre composantes et les vérifier par rapport à la capacité réelle.
+- Relier chaque dépendance à un responsable et une date, puis vérifier la valeur des composantes.
+- Maintenir le plan par des mises à jour gouvernées et une comparaison mensuelle avec le réalisé.
+:::
