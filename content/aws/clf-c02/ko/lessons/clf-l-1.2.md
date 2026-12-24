@@ -1,9 +1,37 @@
 ---
 id: clf-l-1.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
 lang: ko
-title: "AWS에서 잘 설계하기: Well-Architected Framework의 여섯 가지 기둥"
-summary: "운영 우수성, 보안, 안정성, 성능 효율성, 비용 최적화, 지속 가능성과 그 바탕이 되는 설계 원칙, 그리고 Well-Architected 검토가 발견 사항을 개선 조치로 바꾸는 방법을 설명합니다."
+title: "AWS Well-Architected Framework: 6가지 pillar"
+summary: "운영 우수성, 보안, 안정성, 성능 효율성, 비용 최적화, 지속 가능성 및 검토 근거와 변경 우선순위를 설명합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["secure, reliable, efficient, cost-effective, and sustainable"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html
+    title: "CLF-C02 exam guide, Domain 1: Cloud Concepts"
+    checked: 2026-11-24
+    expect: ["Well-Architected"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/get-workload.html
+    title: "get-workload (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Get an existing workload", "ReviewOwner"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAnswers.html
+    title: "ListAnswers API and error responses (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ResourceNotFoundException", "The requested resource was not found"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/list-answers.html
+    title: "list-answers (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["List of answers for a particular workload and lens", "PillarId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## 시나리오
@@ -63,6 +91,75 @@ summary: "운영 우수성, 보안, 안정성, 성능 효율성, 비용 최적�
 
 콘솔의 **AWS Well-Architected Tool**은 무료로 사용할 수 있습니다. 워크로드를 정의하고 각 기둥에 대한 질문에 답하면, 도구가 위험도가 높은 문제와 중간인 문제를 개선 안내 링크와 함께 나열합니다. **렌즈**는 서버리스나 SaaS처럼 특정 워크로드 유형에 맞는 질문을 추가합니다.
 
+## clinic 검토 범위를 확인한 뒤 발견 사항의 우선순위를 정하기
+
+```oca-lab
+{
+  "id": "clf-l-1-2-wellarchitected-terminal",
+  "type": "terminal",
+  "title": "clinic Well-Architected 검토 기록 확인",
+  "prompt": "us-east-1의 Dental Booking Platform workload와 담당자를 확인한 다음 Well-Architected lens의 Reliability pillar 답변만 조회합니다.",
+  "trademark": "AWS CLI 문서를 바탕으로 한 로컬 모의 fixture입니다. Amazon Web Services와 AWS는 Amazon.com, Inc. 또는 그 affiliates의 상표입니다. OpenCert Academy는 Amazon Web Services와 제휴하거나 승인을 받은 조직이 아닙니다.",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "AWS CloudShell read-only review",
+  "envBadge": "Simulated local fixture",
+  "welcome": "clinic 검토 기록 예시입니다. 예상 workload는 Dental Booking Platform, 담당자는 Clinic Cloud Team, Region은 us-east-1입니다. AWS에 요청을 보내지 않습니다.",
+  "helpText": "Task 1에서 workload 이름, 담당자, 배포 Region을 확인합니다. Task 2에서는 현재 검토의 Reliability 답변을 읽습니다. 어느 Task도 Well-Architected milestone을 만들거나 AWS에 변경 사항을 저장하지 않습니다.",
+  "commands": {
+    "aws wellarchitected list-answers --region us-west-2 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "An error occurred (ResourceNotFoundException) when calling the ListAnswers operation: Workload not found in us-west-2.",
+    "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"security\",\n      \"QuestionId\": \"clinic-access-review-01\",\n      \"QuestionTitle\": \"Review workload access\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}"
+  },
+  "tasks": [
+    {
+      "id": "verify-clinic-workload",
+      "prompt": "Task 1: clinic workload를 식별합니다. WorkloadId가 예시 ID, WorkloadName이 Dental Booking Platform, ReviewOwner가 Clinic Cloud Team이며 AwsRegions에 us-east-1이 포함되는지 확인합니다.",
+      "hint": "aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload.{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment}' --output json",
+      "accept": [
+        "^aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload\\.\\{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"WorkloadName\": \"Dental Booking Platform\",\n  \"ReviewOwner\": \"Clinic Cloud Team\",\n  \"AwsRegions\": [\n    \"us-east-1\"\n  ],\n  \"Environment\": \"PRODUCTION\"\n}",
+      "success": "workload 이름, 담당자, ID, Region이 clinic 작업 요청과 일치합니다. 조회 대상을 확인한 것이며 architecture가 pillar 실천 항목을 충족한다는 증거는 아닙니다.",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "먼저 workload 이름과 검토 담당자를 확인한 뒤, 이 workload ID와 Region의 pillar 답변을 살펴보세요."
+        },
+        {
+          "match": "^aws wellarchitected get-workload",
+          "why": "이름, 담당자, 범위를 확인할 수 있도록 workload ID, us-east-1 Region, query field를 그대로 유지하세요."
+        }
+      ]
+    },
+    {
+      "id": "inspect-reliability-answers",
+      "prompt": "Task 2: ID 확인 후 이 workload의 Well-Architected lens에서 Reliability pillar 답변만 조회하고 반환된 위험도를 살펴봅니다.",
+      "hint": "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json",
+      "accept": [
+        "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '\\{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries\\[\\]\\.\\{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk\\}\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-recovery-review-01\",\n      \"QuestionTitle\": \"Test recovery procedures\",\n      \"IsApplicable\": true,\n      \"Risk\": \"HIGH\"\n    },\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-change-review-02\",\n      \"QuestionTitle\": \"Manage change automation\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}",
+      "success": "query는 Reliability로 제한되며 모의 답변 요약 2개를 반환합니다. HIGH와 MEDIUM은 검토 위험도이지 장애 확률, 시험 결과, control 작동 증거가 아닙니다. 개선 우선순위를 정하기 전에 원 답변과 근거를 확인하세요.",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers --region us-west-2",
+          "why": "workload ID는 us-east-1에 속합니다. us-west-2의 ResourceNotFoundException은 올바른 Region에 기록된 Reliability 답변에 대해 아무것도 알려주지 않습니다."
+        },
+        {
+          "match": "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security",
+          "why": "Security는 다른 pillar입니다. 이 작업은 Reliability 근거를 요청하므로 --pillar-id reliability를 사용하세요."
+        },
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "확인된 workload ID, Region, 공식 wellarchitected lens alias, reliability pillar, 요청된 답변 요약 field 5개를 그대로 유지하세요."
+        }
+      ]
+    }
+  ]
+}
+```
+
+두 명령은 서로 다른 질문에 답합니다. `get-workload`는 이름, 검토 담당자, 관련 Region을 확인하고 `list-answers`는 선택한 lens/pillar의 요약과 위험도를 반환합니다. clinic fixture의 question ID는 가상의 값입니다. HIGH는 조사할 발견 사항이지 실패 확률이나 복구 시험 결과가 아닙니다. database 발견 사항에는 격리 환경 복구 시험과 예약 샘플 검증이 여전히 필요합니다.
+
 ## 실무 작동 방식
 
 팀은 Well-Architected Tool에서 검토를 실행하고 결과를 정리합니다.
@@ -117,3 +214,25 @@ CTO는 가치를 요청했습니다. Multi-AZ 대기 인스턴스는 다섯 시�
 - 수동적이고 위험한 변경은 운영 우수성 문제이며, 단일 장애 지점은 안정성 문제입니다.
 - 유휴 상태이거나 과하게 큰 리소스는 비용 문제이며, 종종 지속 가능성 문제이기도 합니다.
 - 무료 Well-Architected Tool은 검토, 위험, 개선 계획, 마일스톤을 기록합니다.
+
+## 여섯 pillar 발견 사항을 순서 있는 변경 계획으로 전환하기
+
+모든 검토 항목을 같은 긴급도로 취급하지 않습니다. 고객 영향, 가능성, 개선에 걸리는 시간을 기준으로 우선순위를 정하고 각 항목에 담당자와 검증 근거를 연결합니다. 5시간 database 복구는 예약을 중단시키므로 먼저 격리 환경에서 최근 backup을 복원하고 소요 시간을 측정하며 예약 예시와 audit record를 확인합니다. 복구가 반복 가능해진 후 Multi-AZ 변경을 계획합니다. standby는 AZ 장애 영향을 줄일 수 있지만 backup이나 복구 시험을 대체하지 않습니다.
+
+두 번째는 operational excellence입니다. 새벽 변경은 review된 IaC pipeline으로 옮기고 staging에서 먼저 검증합니다. 성공 배포, 실패 변경의 rollback 시험, reviewer와 operator가 남는 audit trail을 수락 근거로 삼습니다. 이는 수작업 편차를 줄이지만 security나 database 복구를 증명하지 않습니다.
+
+세 번째 비용 증가는 Cost Explorer에서 service/account/tag 별로 묶어 조사합니다. 동일 날짜 구간에서 유휴 개발 instance, storage 증가, 예상 밖 data transfer를 확인합니다. 예를 들어 월 지출 95% 이상을 owner와 service에 설명하고 승인 시간 밖에 특정 개발 환경을 중지하는 목표를 세울 수 있습니다. 이는 clinic의 통제 목표이지 framework 기준이 아닙니다.
+
+:::predict 확인 전 예측: instance/zone 장애 후 복구를 위해 Multi-AZ standby를 추가하고 예상 비용이 두 배가 되는 것을 감수합니다. 어떤 pillar 간 절충이며 무료로 결정과 milestone을 추적하는 도구는 무엇인가요?
+**Reliability를 높이고 Cost Optimization을 일부 양보**하는 절충입니다. 무료 **AWS Well-Architected Tool**에 결정과 milestone을 기록합니다.
+:::
+:::warning Well-Architected 시험 함정
+- encryption과 IAM은 Security, failover/backup/recovery는 Reliability에 속합니다.
+- Sustainability는 여섯 번째 pillar입니다. 오래된 data를 정리하고 utilization을 높이는 사례가 포함됩니다.
+- 성능에 맞는 더 빠른 compute는 Performance Efficiency, 동일 결과의 비용을 낮추는 것은 Cost Optimization입니다.
+:::
+:::exam-lens CLF-C02 Domain 1 (clf-1.2) 확인 항목
+- Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability의 여섯 pillar를 익힙니다.
+- Well-Architected Tool은 무료이며 Lens, HIGH/MEDIUM 위험 발견 사항, 절충과 milestone을 기록합니다.
+- 검토 기록은 개선을 안내하지만 제어가 실제 작동하거나 복구된 사실을 대신 증명하지 않습니다.
+:::

@@ -1,12 +1,34 @@
 ---
 id: clf-l-1.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
 lang: ko
-title: "기업이 AWS로 옮기는 이유: 클라우드 컴퓨팅의 여섯 가지 장점"
-summary: "변동 비용, 규모의 경제, 용량 추측 불필요, 속도, 데이터 센터 운영 부담 해소, 전 세계 배포, 그리고 고가용성, 탄력성, 민첩성을 실제 의사 결정과 연결해 설명합니다."
+title: "기업이 AWS로 이전하는 이유: cloud computing의 6가지 장점"
+summary: "변동 비용, 규모의 경제, 용량 예측 중단, 속도, data center 유지 부담 감소, global reach를 실제 지표와 연결합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 하드웨어 교체 결정 요약
+지역 소매업체는 임대한 코로케이션 랙의 오래된 서버 6대로 온라인 쇼핑몰을 운영합니다. 11월 연말 판매 때는 checkout이 느려지고, 2월에는 CPU 사용률이 10%에 머뭅니다. 4년 하드웨어 교체 계약에 서명하기 전에 AWS 클라우드의 6가지 장점을 지표와 연결해 검토합니다.
+:::
 
 지역 소매업체가 임대한 랙에 있는 서버 여섯 대로 온라인 쇼핑몰을 운영하고 있습니다. 매년 11월 연말 세일 기간에는 쇼핑몰이 느려지고, 작년에는 결제 페이지가 한 시간 동안 두 번 시간 초과로 멈췄습니다. 반면 2월에는 같은 서버의 부하가 10퍼센트에 머뭅니다. 랙 임대 계약과 하드웨어 교체 시점이 모두 내년에 돌아오고, 새 서버에 대한 공급업체 견적서는 재무 이사의 책상 위에 있습니다. 재무 이사는 IT 팀장에게 티켓을 엽니다. "이 견적서에 서명하기 전에, 쇼핑몰을 AWS로 옮기면 무엇이 어떻게 달라지는지 쉬운 말로 설명해 주세요. 그중 측정할 수 있는 변화는 무엇인지도 알려 주세요."
 
@@ -20,7 +42,7 @@ AWS는 개요 백서에서 클라우드 컴퓨팅의 장점 여섯 가지를 설
 
 | 장점 | 실무에서의 의미 | 소매업체 예시 |
 |---|---|---|
-| **고정 비용을 변동 비용으로 전환** | 서버를 미리 구매하지 않습니다. 사용한 만큼, 사용한 때에 비용을 냅니다 | 서명할 서버 견적이 없고, 청구 금액은 트래픽을 따라갑니다 |
+| **고정 비용을 변동 비용으로 전환** | 서버를 미리 구매하지 않습니다. 사용한 만큼, 사용한 때에 비용을 냅니다 | 서명할 서버 견적이 없고, 청구 금액은 실제로 유지하거나 측정하는 리소스 비용을 반영합니다 |
 | **대규모 규모의 경제 활용** | AWS는 어떤 한 회사도 이르지 못할 규모로 구매하고 운영하므로 단위당 가격이 낮습니다 | 시간당 컴퓨팅 비용이 소매업체가 직접 구축할 때보다 저렴합니다 |
 | **용량 추측 중단** | 몇 분 안에 용량을 추가하거나 제거할 수 있으므로, 최고 수요에 맞춰 미리 사 둘 필요가 없습니다 | 한 달 내내 쓰지도 않을 서버 여섯 대를 피크 기준으로 맞출 필요가 없습니다 |
 | **속도와 민첩성 향상** | 새 리소스는 몇 번의 클릭이나 명령 한 줄이면 준비됩니다 | 새 검색 기능을 시험하기 위해 같은 날 오후에 쇼핑몰 테스트 사본을 만듭니다 |
@@ -29,7 +51,7 @@ AWS는 개요 백서에서 클라우드 컴퓨팅의 장점 여섯 가지를 설
 
 ### 고정 비용을 변동 비용으로 전환
 
-온프레미스에서는 쇼핑몰이 한 개를 팔든 만 개를 팔든 서버 여섯 대의 비용을 냅니다. 이것이 **고정 비용**이며, 흔히 **자본 지출(CapEx)**에 해당합니다. 가치가 떨어지는 자산에 미리 쓰는 돈입니다. AWS에서는 실행 중인 인스턴스에 대해 초 단위 또는 시간 단위로, 스토리지에 대해 GB 단위로, 외부로 보낸 데이터에 대해 GB 단위로 비용을 냅니다. 이것이 **변동 비용**이며, 보통 **운영 비용(OpEx)**으로 처리합니다. 2월에 트래픽이 줄면 청구 금액도 줄어듭니다. 실험이 실패하면 팀은 리소스를 삭제하고 비용 지불을 멈춥니다.
+온프레미스에서는 쇼핑몰이 한 개를 팔든 만 개를 팔든 서버 여섯 대의 비용을 냅니다. 이것이 **고정 비용**이며, 흔히 **자본 지출(CapEx)**에 해당합니다. 가치가 떨어지는 자산에 미리 쓰는 돈입니다. AWS에서는 실행 중인 인스턴스에 대해 초 단위 또는 시간 단위로, 스토리지에 대해 GB 단위로, 외부로 보낸 데이터에 대해 GB 단위로 비용을 냅니다. 이것이 **변동 비용**이며, 보통 **운영 비용(OpEx)**으로 처리합니다. 2월에 트래픽이 줄어도 유지 중인 storage, license, reservation, data transfer 비용은 남을 수 있습니다. 삭제한 리소스의 compute 요금은 종료될 수 있지만 보존된 EBS volume 등은 계속 비용이 발생할 수 있습니다. 청구서의 어떤 항목이 실제로 줄었는지 확인해야 합니다.
 
 ### 대규모 규모의 경제 활용
 
@@ -131,3 +153,27 @@ aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZone
 - 탄력성은 수요에 따라 용량을 자동으로 바꿉니다. 고가용성은 장애가 나도 워크로드를 계속 실행합니다.
 - 민첩성은 아이디어에서 실행 중인 실험까지 걸리는 짧은 시간이며, 실패 비용이 낮습니다.
 - 리전과 가용 영역은 전 세계 도달과 고가용성을 가능하게 하지만, 설계가 이를 실제로 사용해야 합니다.
+
+## 탄력성을 글로벌 확장과 혼동하지 말고 측정하기
+
+평일 checkout이 분당 1,200건이고 web instance 2대가 p95 응답 시간을 450ms 이하로 유지한다고 가정합니다. holiday campaign은 3시간 동안 분당 4,800건을 예측합니다. load test와 통제된 scale-out으로 목표 latency가 깨지기 전에 capacity가 늘고 traffic 감소 후 줄어드는지 확인합니다. 네 배 요청 증가가 항상 instance 네 배를 뜻하지는 않습니다. CPU, memory, database connection, cache hit rate가 먼저 병목이 될 수 있습니다.
+
+초기/최종 instance 수, 신호부터 healthy capacity까지의 시간, checkout 실패 수, p95 latency를 기록합니다. 예를 들어 2대에서 6대까지 8분 이내에 확장하고 실패율 0.2% 미만을 유지하는 기준은 retailer가 정한 목표이지 AWS 기본값이 아닙니다. CPU가 높아도 database connection pool이 포화라면 web instance 추가가 문제를 키울 수 있으므로 각 tier를 확인하고 결제 오류가 합의한 기준을 넘으면 load test를 중지합니다.
+
+variable expense는 provisioned resource에 따른 청구를, economies of scale은 AWS provider의 구매·운영 규모를 뜻합니다. idle capacity를 제거하는 right-sizing은 고객의 cost optimization 업무입니다. staging stack을 만들고 실험 후 제거하면 speed/agility를 측정할 수 있지만 application 운영 책임까지 AWS로 옮겨지는 것은 아닙니다. global reach도 다른 Region을 선택할 수 있다는 뜻이지 data가 자동 복제된다는 뜻이 아닙니다.
+
+portable하다고 가정하기 전에 database extension, OS package, payment provider allowlist, DNS TTL, backup을 inventory합니다. container와 IaC는 배포 재현성을 높일 수 있지만 data format이나 managed service feature의 호환성을 보장하지 않습니다. nonproduction workload로 배포 절차, 복구 시간, data export를 시험한 뒤 이동 제한 요소를 기록합니다.
+
+:::predict 확인 전 예측: 단일 web server를 AWS로 옮긴 startup이 자동 고가용성과 자동 글로벌 복제를 얻었다고 주장합니다. 어떤 오해 두 가지가 있나요?
+**첫째, 고가용성은 여러 Availability Zone에 걸친 설계가 필요합니다.** 단일 AZ의 EC2 한 대는 단일 장애점입니다. **둘째, 몇 분 만에 global deployment가 가능하다는 것은 선택 기능입니다.** cross-Region replication을 구성하지 않는 한 data는 선택한 Region 안에 있습니다.
+:::
+:::warning Cloud 개념 시험 함정
+- AWS의 규모의 경제와 고객의 right-sizing을 혼동하지 않습니다.
+- 자동 탄력성과 장애를 견디는 고가용성은 서로 다른 요구입니다.
+- peak 용량을 1년 내내 켜 두면 cloud가 항상 더 저렴한 것은 아닙니다.
+:::
+:::exam-lens CLF-C02 Domain 1 (clf-1.1) 확인 항목
+- 변동 비용, 규모의 경제, 용량 추측 중단, 속도/민첩성, 데이터센터 유지 부담 절감, 글로벌 배포라는 6가지 장점을 연결합니다.
+- 고가용성은 AZ 장애 대응, 탄력성은 수요에 따른 자동 scale out/in, 확장성은 성장 능력, 민첩성은 빠른 실험입니다.
+- 고객 data는 cross-Region replication을 설정하지 않는 한 선택한 AWS Region을 자동으로 벗어나지 않습니다.
+:::

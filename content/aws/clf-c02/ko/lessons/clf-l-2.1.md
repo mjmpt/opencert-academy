@@ -1,14 +1,156 @@
 ---
 id: clf-l-2.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
 lang: ko
-title: "AWS 공동 책임 모델: 클라우드의 보안, 클라우드에서의 보안"
-summary: "AWS가 보호하는 것과 고객이 보호하는 것, Amazon EC2, Amazon RDS, AWS Lambda, Amazon S3에서 그 경계가 어떻게 움직이는지, 그리고 공유되는 통제 항목을 설명합니다."
+title: "AWS Shared Responsibility Model"
+summary: "Security OF/IN the Cloud 경계와 EC2, RDS, Lambda, S3별 책임을 구분합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: "Shared responsibility model (AWS Risk and Compliance whitepaper)"
+    checked: 2026-11-24
+    expect: ["security of the cloud", "security in the cloud"]
+  - url: https://aws.amazon.com/compliance/shared-responsibility-model/
+    title: "Shared Responsibility Model (AWS compliance page)"
+    checked: 2026-11-24
+    expect: ["Security in the Cloud"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html
+    title: "The shared responsibility model for security (AWS Well-Architected)"
+    checked: 2026-12-24
+    expect: ["guest operating system", "database engine", "Customers are responsible for managing their data"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html
+    title: "Managing Lambda runtime updates (AWS Lambda Developer Guide)"
+    checked: 2026-12-24
+    expect: ["Auto runtime update mode", "publishing updated base images"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+    title: "Backup retention period (Amazon RDS User Guide)"
+    checked: 2026-12-24
+    expect: ["backup retention period", "can't disable automated backups"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring default encryption (Amazon S3 User Guide)"
+    checked: 2026-12-24
+    expect: ["new objects are automatically encrypted", "AWS Key Management Service"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief fintech 보안 감사 시작
+금융 기술팀은 AWS와 고객의 책임을 service별로 나누고, 감사 질문에 실제 근거로 답해야 합니다. AWS가 관리하는 infrastructure와 고객이 구성하는 data, identity, network control을 구분합니다.
+:::
 
 한 핀테크 스타트업을 검토하는 감사인이 착수 회의에서 세 가지 질문을 합니다. EC2 웹 서버의 운영 체제 패치는 누가 적용합니까? Amazon RDS 인스턴스 뒤의 데이터베이스 엔진 패치는 누가 적용합니까? 고객 명세서가 들어 있는 S3 버킷을 공개할지는 누가 결정합니까? 스타트업의 보안 책임자에게는 서면 답변을 보낼 시간이 일주일 있으며, 감사인은 "AWS가 보안을 담당합니다"라는 말은 답이 아니라고 분명히 했습니다. 책임자는 회사가 쓰는 서비스마다 AWS와 스타트업 사이의 경계를 그어야 합니다.
+
+## AWS service별 shared responsibility 경계
+
+```oca-walkthrough
+{
+  "id": "clf-l-2-1-shared-resp-flow",
+  "mode": "flow",
+  "platform": "AWS Shared Responsibility Model",
+  "title": "AWS service에 따라 Security OF와 Security IN the Cloud 책임이 어떻게 달라지는가",
+  "caption": "Amazon EC2에서 RDS, Lambda, S3로 이동할수록 AWS가 관리하는 계층이 늘지만 customer data, IAM access, encryption 선택은 계속 고객 책임입니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "ec2",
+      "role": "인프라 (IaaS)",
+      "label": "Amazon EC2"
+    },
+    {
+      "id": "rds",
+      "role": "관리형 DB",
+      "label": "Amazon RDS"
+    },
+    {
+      "id": "lam",
+      "role": "서버리스",
+      "label": "AWS Lambda"
+    },
+    {
+      "id": "s3",
+      "role": "추상화된 storage",
+      "label": "Amazon S3"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ec2",
+      "to": "rds",
+      "label": "AWS가 OS와 DB engine을 관리"
+    },
+    {
+      "from": "rds",
+      "to": "lam",
+      "label": "AWS가 runtime과 scaling을 관리"
+    },
+    {
+      "from": "lam",
+      "to": "s3",
+      "label": "AWS가 storage 계층을 관리"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Amazon EC2: 고객이 guest OS를 patch하고 Security Group을 설정",
+      "note": "AWS는 물리 data center, host hardware, hypervisor를 보호합니다. 고객은 Linux/Windows guest OS를 patch하고 Security Group, IAM, data encryption을 관리합니다.",
+      "activeNodes": [
+        "ec2"
+      ],
+      "states": {
+        "ec2": "guest OS = 고객"
+      },
+      "badge": "유연성이 가장 높고 고객 운영 책임도 가장 큼"
+    },
+    {
+      "label": "2. Amazon RDS: AWS가 정한 maintenance window에 host OS와 DB engine을 patch",
+      "note": "AWS는 engine update와 활성화된 자동 backup을 운영합니다. 고객은 maintenance window와 backup 보존 기간을 검토하고 restore를 시험하며 DB user, Security Group, encryption 설정, data를 관리합니다.",
+      "activeNodes": [
+        "ec2",
+        "rds"
+      ],
+      "activeEdge": "ec2->rds",
+      "states": {
+        "rds": "DB engine = AWS"
+      },
+      "badge": "DB firewall rule, encryption, user는 계속 고객 책임"
+    },
+    {
+      "label": "3. AWS Lambda: AWS가 platform과 관리형 runtime을 유지",
+      "note": "AWS는 기반 host를 운영합니다. 이 function은 Auto mode의 managed runtime을 사용합니다. container 기반 function은 업데이트된 image로 rebuild/redeploy해야 합니다. application code, dependency, IAM, data는 고객 책임입니다.",
+      "activeNodes": [
+        "rds",
+        "lam"
+      ],
+      "activeEdge": "rds->lam",
+      "states": {
+        "lam": "code와 IAM = 고객"
+      },
+      "badge": "server patch는 없지만 code와 IAM 권한은 고객 책임"
+    },
+    {
+      "label": "4. Amazon S3: Bucket Policy, Block Public Access, data는 고객 책임",
+      "note": "AWS는 storage를 운영하고 새 object를 저장 시 암호화합니다. 고객은 S3 Block Public Access와 bucket policy를 검토하고 필요한 AWS KMS key를 선택하며 data를 분류합니다.",
+      "activeNodes": [
+        "lam",
+        "s3"
+      ],
+      "activeEdge": "lam->s3",
+      "states": {
+        "s3": "data와 access = 항상 고객 책임"
+      },
+      "badge": "data, access(IAM), encryption 선택은 AWS로 이전되지 않음"
+    }
+  ]
+}
+```
 
 ## 알아야 할 핵심 내용
 

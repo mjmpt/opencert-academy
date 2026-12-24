@@ -1,12 +1,42 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: ko
-title: "클라우드 경제성: 고정 비용과 변동 비용, 라이선스, 적정 규모화"
-summary: "AWS로 옮긴 뒤 예산에서 무엇이 달라지는지, 어떤 비용이 사라지는지, 라이선스 선택이 청구 금액에 어떤 영향을 주는지, 그리고 적정 규모화, 자동화, 관리형 서비스가 비용을 줄이는 이유를 설명합니다."
+title: "AWS cloud economics와 총소유비용"
+summary: "TCO, license, right-sizing, automation, purchase commitment를 workload 근거로 비교합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief CFO의 5년 TCO 과제
+CFO는 5년 동안 직접 운영과 AWS 운영의 총비용을 비교해 달라고 요청했습니다. 계산에는 license, 유지보수, utilization, 잔여 storage/network 비용과 구매 commitment를 포함합니다.
+:::
 
 한 제조 회사가 5년짜리 예산 두 가지를 비교합니다. 온프레미스 예산에는 서버 교체, 새 스토리지 어레이, 전력, 냉각, 랙 공간, 그리고 주의 절반을 하드웨어에 쓰는 엔지니어 두 명이 포함되어 있습니다. 가격 계산기로 만든 AWS 견적에는 컴퓨팅, 스토리지, 데이터 전송에 대한 월별 항목이 있습니다. CFO는 AWS 견적이 더 저렴해 보이지만 빠진 항목이 있을 것이라고 의심합니다. 또한 회사가 가진 기존 데이터베이스 라이선스를 옮길 수 있는지도 궁금해합니다. 그녀는 IT 관리자에게 어떤 숫자가 서로 비교 가능한지, 각 쪽이 무엇을 숨기고 있는지, 이전 후에 AWS 청구 금액이 계속 늘지 않게 하려면 어떻게 해야 하는지 묻습니다.
 
@@ -113,3 +143,19 @@ Not in either total: application support staff (same on both sides)
 - 공정한 비교는 직원 시간을 포함한 총소유비용을 계산합니다.
 - BYOL과 라이선스 포함은 모두 선택지이며, Dedicated Hosts는 소켓 기반 라이선스를 지원합니다.
 - 적정 규모화, 일정, 코드형 인프라(IaC), 관리형 서비스는 청구 금액을 실제 사용량에 맞춰 줍니다.
+
+## 명시적 가정으로 calculator estimate 만들기
+
+5년 TCO에는 EC2 compute만 넣지 않습니다. storage, backup, data transfer, support, software license, 운영 인력, 기존 facility 종료 비용을 같은 기간과 통화로 비교합니다. usage profile은 월평균뿐 아니라 peak, idle, growth를 나눠 기록합니다. AWS Pricing Calculator 결과는 입력 가정에 대한 estimate이며 invoice guarantee가 아닙니다.
+
+purchase commitment는 예측 가능한 baseline usage에만 맞춥니다. utilization/coverage를 매달 점검하고 workload가 사라지거나 Region/family가 달라질 경우 잔여 commitment를 표시합니다. BYOL license가 physical socket/core에 묶인 경우 Dedicated Host의 host-level visibility/placement가 필요한지 license terms로 확인합니다. Dedicated Instance는 동일 제어를 자동 제공하지 않습니다.
+:::predict 확인 전 예측: legacy database license가 물리 socket/core에 엄격히 묶여 있습니다. AWS에서 BYOL을 적용할 때 어떤 EC2 purchase option을 검토해야 하나요?
+**Dedicated Hosts**를 검토합니다. 물리 host 수준의 가시성과 배치를 제공하지만, license 약관과 AWS 적용 조건을 별도로 확인해야 합니다.
+:::
+:::warning cloud economics 함정
+- AWS 전환이 자동으로 비용을 절감한다고 가정하지 않습니다.
+- commitment는 월 청구액 상한이 아니며, 미사용 commitment와 storage/network 비용이 남을 수 있습니다.
+:::
+:::exam-lens CLF-C02 objective clf-1.4
+TCO에는 compute 외 비용과 운영 가정을 포함하고, BYOL/tenancy 조건을 purchase option과 연결합니다.
+:::
