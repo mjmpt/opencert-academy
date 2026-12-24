@@ -165,6 +165,7 @@ Uma matriz de decisão documentada evita rediscutir os mesmos critérios em cada
 
 :::predict Uma startup com duas pessoas cria uma API JSON sem estado, usada esporadicamente durante o dia e sem tráfego à noite. Ela precisa provisionar um cluster GKE Standard com vários nós?
 **Não.** Para uma única API, a administração de nós acrescentaria trabalho sem atender a uma restrição descrita. Cloud Run executa o contêiner e escala conforme as solicitações, inclusive até zero. A equipe deve confirmar a latência de inicialização e a capacidade do banco antes da entrada em produção.
+:::
 
 :::warning Regra prática: escolha o serviço mais gerenciado possível
 Use **Compute Engine** apenas quando licenças ou kernels exigirem controle total de SO.

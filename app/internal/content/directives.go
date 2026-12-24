@@ -155,6 +155,20 @@ type renderedLesson struct {
 	Problems       []string
 }
 
+func lessonCallout(line string) (kind, title string) {
+	spec, ok := strings.CutPrefix(line, ":::")
+	if !ok {
+		return "", ""
+	}
+	kind, title, _ = strings.Cut(strings.TrimSpace(spec), " ")
+	switch kind {
+	case "brief", "exam-lens", "warning", "predict":
+		return kind, strings.TrimSpace(title)
+	default:
+		return "", ""
+	}
+}
+
 // renderLessonBody preprocesses semantic callout fences (:::brief, :::exam-lens,
 // :::warning, :::predict) and interactive JSON widget fences (oca-walkthrough,
 // oca-lab, oca-figure), runs Goldmark in strict safe mode on Markdown prose,
@@ -246,16 +260,28 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 		}
 
 		if strings.HasPrefix(trimmed, ":::") && len(trimmed) > 3 {
-			spec := strings.TrimSpace(strings.TrimPrefix(trimmed, ":::"))
-			kind, arg, _ := strings.Cut(spec, " ")
-			arg = strings.TrimSpace(arg)
-			if kind == "brief" || kind == "exam-lens" || kind == "warning" || kind == "predict" {
+			kind, arg := lessonCallout(trimmed)
+			if kind != "" {
 				var inner []string
 				closed := false
+				inExample := false
 				for i++; i < len(lines); i++ {
-					if strings.TrimSpace(lines[i]) == ":::" {
-						closed = true
-						break
+					boundary := strings.TrimSpace(lines[i])
+					if !inExample {
+						if boundary == ":::" {
+							closed = true
+							break
+						}
+						nested, _ := lessonCallout(boundary)
+						if nested != "" || boundary == "```oca-walkthrough" ||
+							boundary == "```oca-lab" || boundary == "```oca-figure" {
+							// Process the next directive separately after reporting the missing closer.
+							i--
+							break
+						}
+					}
+					if strings.HasPrefix(boundary, "```") {
+						inExample = !inExample
 					}
 					inner = append(inner, lines[i])
 				}
@@ -302,6 +328,9 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 				}
 				continue
 			}
+		}
+		if trimmed == ":::" {
+			res.Problems = append(res.Problems, "unexpected ::: callout closing marker")
 		}
 
 		outLines = append(outLines, line)

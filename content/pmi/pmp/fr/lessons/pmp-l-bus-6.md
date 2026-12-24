@@ -24,6 +24,7 @@ status: draft
 
 :::brief Scénario
 Une entreprise de services aux installations gère quarante contrats de maintenance avec des équipes séparées qui répètent les mêmes erreurs contrat après contrat. Une équipe apprend que les réunions mensuelles avec les clients sans registre d'actions produisent des engagements oubliés. Une autre apprend la même leçon deux ans plus tard à un coût plus élevé. Les revues de fin de projet ont lieu, les notes sont classées et rien ne change, car personne ne possède la conversion des leçons en actifs de processus mis à jour. Le responsable de l'amélioration continue doit construire la boucle : capturer les leçons, mettre à jour les processus d'amélioration, réviser les actifs organisationnels que les équipes utilisent réellement et vérifier que les contrats suivants se comportent différemment.
+:::
 
 ## L’amélioration continue à chaque itération
 

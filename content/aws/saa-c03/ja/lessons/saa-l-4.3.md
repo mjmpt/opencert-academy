@@ -100,4 +100,3 @@ DynamoDB capacity modeは実測request需要から選びます。workloadとclus
 翌月のdatabase費用を比べる前に、training clusterをworkload別にtagし、replay、snapshot restore、schema migration、replica試験があった期間を記録します。検証中のclusterは普通の夜間より多くread処理する場合があります。そのactivityを通常trafficに合わせて月額費用を予測します。利用者増加を見込んだ別の予測も残します。
 
 開発clusterでは、静穏時間後の最初の接続試行からquery成功までを測定します。application response timeには別の受け入れ基準を設定します。pauseでcompute費用を減らせても、retryにより最初のrequestが遅れることがあります。開発作業が遅延を許容するなら、その環境で構成を維持し、静穏時間が続いているか定期的に確認します。
-:::
