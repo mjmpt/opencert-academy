@@ -1,117 +1,96 @@
 ---
 id: clf-l-4.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
 lang: es
-title: "Modelos de precios de AWS: On-Demand, Savings Plans, instancias reservadas, Spot y opciones dedicadas"
-summary: "Qué opción de compra de cómputo encaja con cada carga de trabajo, cómo funcionan el pago por adelantado y el uso compartido en AWS Organizations, cómo se cobra la transferencia de datos y cómo los niveles de almacenamiento cambian el precio."
+title: "Precios de cómputo en AWS: compromisos, interrupción, capacidad y licencias"
+summary: "Elija un modelo de compra según la estabilidad de la carga de trabajo, la tolerancia a interrupciones, las necesidades de capacidad y los requisitos de licencias, y luego valide el compromiso con el uso real."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["On-Demand Instances", "Spot Instances", "Dedicated Hosts", "Reserved Instances", "Savings Plans", "Capacity Reservations"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: "What are Savings Plans? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["one or three year period", "All upfront", "Partial upfront", "No upfront"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html
+    title: "How billing works with Reserved Instances (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["pay for the entire term", "upfront, partially upfront, or monthly"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["capacity reservations", "pricing models"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "EC2 Spot Instance interruption notices (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["two-minute warning", "hibernation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Renovación de cómputo para analítica de vídeo
+Una pequeña empresa de analítica de vídeo tiene cuatro costos de cómputo que revisar antes de renovar su presupuesto anual en la nube. Su API de clientes funciona todo el día, la cola nocturna de codificación puede pausarse y reanudarse desde puntos de control, una licencia de base de datos está vinculada a zócalos físicos y una demostración para un cliente está programada en una zona de disponibilidad específica. Finanzas busca una factura menor, pero el responsable de plataforma debe demostrar que la API sigue disponible y que el trabajo por lotes tolera interrupciones. La decisión parte de la evidencia de la carga de trabajo, no del mayor descuento anunciado.
+:::
 
-Una startup de análisis de vídeo tiene cuatro tipos de cómputo y una factura que creció más rápido que sus ingresos. Una API web funciona todas las horas del año con una carga constante. Un trabajo nocturno por lotes procesa grabaciones, puede reiniciarse si se interrumpe y termina cuando termina. Una base de datos con licencia necesita un servidor físico porque la licencia cuenta sockets. Dos veces al año la empresa hace una gran demostración para clientes y necesita tener la capacidad disponible ese día en una zona de disponibilidad concreta. El responsable financiero abre un ticket: "Para cada carga de trabajo, ¿cuál es la opción más barata que sigue funcionando, y a qué nos comprometemos?".
+## Asocie las opciones de compra a la evidencia de la carga de trabajo
 
-## Lo que necesita saber
-### Opciones de compra de cómputo
-
-| Opción | Cómo funciona | Compromiso | Encaja con |
+| Opción | Compromiso y principio de facturación | Buen encaje | Evidencia que recopilar antes de elegir |
 |---|---|---|---|
-| **Instancias On-Demand** | Paga por segundo u hora por lo que se ejecuta | Ninguno | Cargas cortas, impredecibles o nuevas; pruebas |
-| **Savings Plans** | Se compromete a un importe en dólares de uso de cómputo por hora, durante uno o tres años, a cambio de una tarifa menor | 1 o 3 años | Uso constante que puede cambiar de tipo de instancia o de servicio |
-| **Instancias reservadas (RI)** | Se compromete a una configuración de instancia concreta en una Región o AZ durante uno o tres años | 1 o 3 años | Uso constante de un tipo de instancia conocido; también se ofrecen para RDS y otros servicios |
-| **Instancias Spot** | Usan capacidad sobrante de EC2 con un gran descuento; AWS puede recuperarla con un aviso de dos minutos | Ninguno | Trabajos tolerantes a fallos y flexibles: lotes, compilaciones de CI, renderizado, análisis |
-| **Dedicated Hosts** | Un servidor físico totalmente dedicado a usted, con visibilidad de sockets y núcleos | On-Demand o reservado | Licencias por socket o por núcleo, cumplimiento normativo |
-| **Dedicated Instances** | Sus instancias en hardware no compartido con otros clientes, sin control a nivel de host | On-Demand o reservado | Requisitos de aislamiento sin necesidades de licencia |
-| **Reservas de capacidad On-Demand** | Reservan capacidad en una AZ concreta por el tiempo que quiera, facturada a tarifa On-Demand | Ninguno; se cancela en cualquier momento | Capacidad garantizada para eventos o planes de recuperación |
+| **On-Demand Instances** | Sin compromiso a largo plazo. Paga por el cómputo utilizado según las reglas de facturación del servicio. | Cargas nuevas, pruebas cortas y picos variables. | Una línea base corta es desconocida o cambia demasiado para respaldar un compromiso. |
+| **Compute Savings Plans** | Compromiso de gasto horario constante durante uno o tres años. | Una línea base estable de cómputo que puede moverse entre EC2, AWS Fargate y AWS Lambda. | Recomendaciones de Cost Explorer y una línea base horaria conservadora entre los servicios probables. |
+| **EC2 Instance Savings Plans** | Compromiso de importe horario para una familia de instancias EC2 en una Región durante uno o tres años. | Una familia EC2 y una Región predecibles con cierta flexibilidad en tamaño, sistema operativo o tenencia. | Familia y Región estables, con uso medido por encima del compromiso horario propuesto. |
+| **Reserved Instances** | Compromiso con una configuración coincidente durante uno o tres años a cambio de un descuento de facturación. | Una configuración EC2 conocida o servicios compatibles de base de datos y caché que ofrezcan reservas. | Atributos coincidentes, plazo, opción de pago y uso esperado durante todo el plazo. |
+| **Spot Instances** | Usa capacidad EC2 sobrante con descuento variable. AWS puede interrumpir la instancia. | Trabajo por lotes con puntos de control, compilaciones u otras tareas tolerantes a interrupciones. | El trabajo puede guardar puntos de control, reiniciarse sin riesgo y usar más de una opción adecuada de capacidad. |
+| **Dedicated Hosts** | Paga por un host físico dedicado a la cuenta, con visibilidad de host y zócalos. | Requisitos de aislamiento y licencias vinculadas al servidor por zócalo, núcleo o máquina virtual. | Términos de licencia, plan de uso del host y aprobación de la unidad de ubicación mayor. |
+| **Dedicated Instances** | Ejecuta instancias en hardware de inquilino único. | Una carga que necesita hardware dedicado pero no control a nivel de host. | Una política o requisito de aislamiento que acepte específicamente instancias dedicadas. |
+| **On-Demand Capacity Reservations** | Reserva capacidad EC2 en una zona de disponibilidad nombrada a tarifas On-Demand. | Un evento conocido que debe lanzar instancias coincidentes en una AZ concreta. | Atributos de instancia, AZ, ventana temporal y plan de cancelación tras el evento. |
 
-### Savings Plans con más detalle
+Un descuento y una garantía de capacidad resuelven problemas distintos. Un Savings Plan o una Reserved Instance pueden reducir la factura del uso elegible coincidente. Una On-Demand Capacity Reservation se factura a tarifas On-Demand y reserva capacidad en una zona de disponibilidad. No crea un descuento por sí sola. Una carga puede aprovechar el beneficio de un Savings Plan elegible mientras coincide con una reserva de capacidad, pero son dos decisiones separadas: una afecta a la tarifa de facturación y la otra protege la capacidad.
 
-Hay varios tipos de Savings Plans. Dos son los más importantes para este examen:
+## Estime un compromiso sin ocultar costos residuales
 
-- **Compute Savings Plans** se aplican al uso de EC2 sin importar la familia de instancia, el tamaño, la AZ, la Región o el sistema operativo, y también a AWS Fargate y AWS Lambda. Son los más flexibles.
-- **EC2 Instance Savings Plans** se aplican a una familia de instancias en una Región, con un descuento mayor a cambio de menos flexibilidad.
+Los últimos 90 días de la API muestran un mínimo entre semana cercano a 7 USD por hora y un pico sostenido en horario laboral cercano a 13 USD. Durante el lanzamiento festivo, el gasto alcanza brevemente los 19 USD. Un Compute Savings Plan propuesto de 12 USD por hora podría cubrir una parte constante del uso elegible, incluido un traslado futuro a Fargate o Lambda. No significa que cada dólar del compromiso de 12 USD se consumirá en cada hora. Si el uso elegible cae por debajo del compromiso, la parte no usada no se convierte en crédito para una hora posterior. Si el uso sube por encima, el uso elegible adicional se factura a la tarifa aplicable.
 
-Se compromete a un gasto por hora, por ejemplo 10 dólares de cómputo por hora. El uso hasta esa cantidad obtiene la tarifa con descuento; el uso por encima se factura a tarifa On-Demand.
+Una revisión útil abarca al menos un ciclo operativo completo. Marque los picos semanales y estacionales, identifique recursos de prueba temporales y separe el cómputo del almacenamiento, la red, las licencias y el soporte. Compare el compromiso horario con una semana habitual de baja demanda y también con un período ocupado. Si es probable migrar a un servicio nuevo, un Compute Savings Plan suele ofrecer cobertura más amplia en EC2, Fargate y Lambda que un EC2 Instance Savings Plan. Si se prevé mantener la flota en una familia EC2 y Región elegidas, puede considerarse el plan más estrecho de EC2 Instance. En ambos casos, un plan es un compromiso financiero, no una instrucción que lanza o mantiene recursos en ejecución.
 
-### Opciones de pago por adelantado
+Para las Reserved Instances, confirme que la carga de trabajo en ejecución coincida con los atributos de la reserva y que la organización espere aprovechar el descuento durante todo el plazo. AWS factura el plazo aunque la instancia coincidente esté detenida o no exista. Una reserva no es un interruptor que apague automáticamente una instancia al terminar el plazo. Cuando expira, la instancia sigue funcionando a su tarifa aplicable a menos que un operador la cambie o detenga. Por eso un ticket de renovación debe registrar el fin del plazo, el propietario, la decisión de reemplazo y la evidencia de Cost Explorer utilizada.
 
-Los Savings Plans y las instancias reservadas ofrecen pago **total por adelantado (all upfront)**, **parcial por adelantado (partial upfront)** y **sin pago por adelantado (no upfront)**. Más pago por adelantado da un descuento mayor. Los plazos de tres años dan descuentos mayores que los de un año.
+Los Savings Plans ofrecen opciones de pago **All Upfront**, **Partial Upfront** y **No Upfront**. Estas describen cuándo se paga el compromiso, no si el compromiso horario es opcional. Las opciones de pago de Reserved Instances dependen de la oferta y pueden incluir pago inicial o mensual. Compare la obligación total del plazo y el momento de desembolso en lugar de suponer que «No Upfront» significa «sin compromiso». El descuento efectivo depende del uso elegible, el tipo seleccionado y la opción de pago. No copie una cifra pública de descuento máximo en un caso de negocio sin comprobar el precio actual para la carga de trabajo exacta.
 
-### Compartir descuentos en AWS Organizations
+## Trate Spot como una política de interrupción
 
-Con la facturación consolidada de AWS Organizations, el descuento de las instancias reservadas y de los Savings Plans comprados en una cuenta puede aplicarse al uso equivalente de otras cuentas de la misma organización. La cuenta de administración puede desactivar el uso compartido para cuentas concretas. Así, un equipo central puede comprar compromisos para toda la empresa.
+La cola de codificación guarda un punto de control tras cada segmento corto y mantiene su manifiesto de entrada fuera del trabajador. Antes de habilitar Spot, el propietario comprueba que un trabajador pueda detenerse a mitad de segmento, reiniciarse sin corromper la salida completada y evitar procesar dos veces el mismo elemento de un cliente. Un trabajo que no tolere interrupciones no debe asignarse a Spot solo porque el precio sea atractivo. Para una flota mixta, el equipo puede usar opciones de ubicación diversificadas u optimizadas para capacidad mediante un servicio de orquestación adecuado, pero la decisión de Cloud Practitioner es la misma: use Spot solo cuando la aplicación pueda gestionar interrupciones de capacidad.
 
-### Precios de la transferencia de datos
+Un piloto de bajo riesgo mide segmentos completados, reintentos y tiempo de reanudación durante una semana. Si una interrupción simulada de un trabajador provoca una salida ausente o una tarea facturable duplicada, el diseño de puntos de control requiere mejoras antes de un despliegue mayor. Un piloto correcto demuestra que la cola vuelve al recuento esperado y que todos los objetos terminados tienen una única suma de comprobación verificada. El propietario operativo también configura una alerta de interrupción y una ruta alternativa para ejecuciones con plazos estrictos.
 
-| Tráfico | Cargo típico |
-|---|---|
-| **Entrante** desde internet hacia AWS | Generalmente sin cargo |
-| **Saliente** desde AWS hacia internet | Se cobra por GB, a menor precio por GB con más volumen |
-| **Entre Regiones** | Se cobra por GB |
-| **Entre zonas de disponibilidad** de una Región | Se cobra en muchos servicios |
-| **Dentro de una sola AZ** usando IP privadas | A menudo gratuito |
+## Separe la tenencia dedicada del control de licencias
 
-La transferencia de datos saliente es uno de los tres impulsores principales del costo, junto con el cómputo y el almacenamiento. Amazon CloudFront puede reducir el costo de servir contenido a los usuarios.
+El proveedor de la base de datos licencia el software por zócalo físico. Los Dedicated Hosts exponen la ubicación a nivel de host e información de zócalos o núcleos que puede respaldar licencias vinculadas al servidor elegibles. El equipo de licencias debe confirmar los términos contractuales y la configuración de AWS License Manager antes de la compra. Las Dedicated Instances ofrecen hardware de inquilino único, pero no brindan el mismo control físico de host y zócalos que exige este caso. Elegir el modelo equivocado puede volver irrelevante un ahorro aparente de cómputo porque la licencia sigue cobrándose o incumpliendo condiciones.
 
-### Precios del almacenamiento
+En la demostración anual, el coordinador de lanzamientos necesita veinte instancias coincidentes en `eu-west-1a` durante dos días. Usa una On-Demand Capacity Reservation únicamente para la forma e intervalo requeridos, verifica el estado de la reserva y los atributos coincidentes antes del evento y elimina la reserva después. La reserva no garantiza que la aplicación esté sana ni que haya cuota disponible. El registro de aceptación incluye la AZ, el tipo de instancia, la fecha objetivo, la prueba de lanzamiento y la confirmación de limpieza. Los cargos de la reserva de capacidad pueden mantenerse incluso sin uso, por lo que una reserva abierta no es un grupo gratuito en espera.
 
-El almacenamiento se factura principalmente por GB al mes. Las clases más baratas cambian un precio de almacenamiento menor por cargos de recuperación, duraciones mínimas de almacenamiento o un acceso más lento. S3 Standard cuesta más por GB que S3 Glacier Deep Archive pero no tiene cargo de recuperación. Los tipos de volumen de EBS difieren en precio según el rendimiento, y las IOPS aprovisionadas añaden costo. Las solicitudes, como las llamadas PUT y GET de S3, también se cobran.
+Las notificaciones de interrupción de Spot son de mejor esfuerzo. Los avisos de detención y terminación normalmente ofrecen dos minutos, mientras que la hibernación comienza de inmediato al emitirse su aviso. Guarde puntos de control durante todo el trabajo para poder reanudarlo aunque la notificación llegue demasiado tarde para terminar un archivo.
 
-## Cómo funciona en la práctica
+:::predict Un responsable financiero propone un descuento del 40 % para una On-Demand Capacity Reservation de veinte instancias y pregunta si las Dedicated Instances cumplen una licencia de base de datos por zócalo. ¿Qué debe corregir el responsable de plataforma?
+Una On-Demand Capacity Reservation reserva capacidad coincidente en una AZ específica a tarifas On-Demand; no es un descuento en sí misma. Un Savings Plan puede reducir aparte los cargos de cómputo elegibles. Los Dedicated Hosts son la opción que debe evaluarse para licencias vinculadas al servidor por zócalo o por núcleo porque ofrecen visibilidad del host físico. Las Dedicated Instances brindan hardware de inquilino único sin ese mismo control a nivel de host.
+:::
 
-El responsable financiero y el arquitecto revisan las cargas de trabajo.
+## Valide un cambio de compra con un conjunto pequeño de evidencia
 
-```text
-Carga de trabajo         Patrón                        Elección
-API web                  24x7, constante, puede pasar  Compute Savings Plan, 1 año,
-                         a contenedores el año que viene sin pago por adelantado, dimensionado a la base
-Lote nocturno            Interrumpible, flexible       Instancias Spot, varios tipos de instancia,
-                         inicio y fin                  puntos de control en los trabajos
-Base de datos con licencia Licencia por socket         Dedicated Host
-Días de demostración     Capacidad en una AZ           Reserva de capacidad On-Demand para
-                         dos días al año               la ventana de la demo, luego cancelar
-Todo lo que supere la base  Picos, pruebas             On-Demand
-```
+Para la API, adjunte el gráfico de uso, el tipo de Savings Plan elegido, el importe horario, el plazo, la opción de pago y una previsión de lo que queda fuera del compromiso. Para la cola por lotes, adjunte la prueba de puntos de control y el resultado de interrupción. Para la base de datos, adjunte la interpretación de licencias aprobada y una estimación de ubicación en hosts. Para la demostración, adjunte la prueba de capacidad en la AZ y el responsable de limpieza. Esta evidencia permite a finanzas comparar ahorros y obligaciones mientras operaciones revisa si el servicio sigue siendo utilizable.
 
-### Dimensionar el Savings Plan
+Rechace una propuesta cuando su previsión suponga que una reserva es un descuento, trate un compromiso horario como un límite mensual, ignore el plazo o dependa de Spot para un trabajo sin puntos de control. Una alternativa más segura es mantener la carga incierta en On-Demand mientras se recopilan datos de uso y revisar la compra después con una línea base medida. El registro de cambios también debe enumerar cargos que no son de cómputo y que la opción de compra no cubre, como volúmenes EBS, transferencia de datos, licencias de software y soporte.
 
-El arquitecto abre las recomendaciones de Savings Plans en la consola de Facturación y administración de costos. Basándose en los últimos 30 días, sugiere un compromiso por hora y muestra el ahorro estimado. El equipo se compromete a algo ligeramente inferior a la base constante, para que cada dólar comprometido se use, y deja que los picos se ejecuten On-Demand.
+:::warning Los compromisos no fijan un tope a la factura
+Los Savings Plans y las Reserved Instances no limitan el gasto total en AWS. Aplican beneficios de facturación conforme a sus reglas de elegibilidad, mientras que el uso adicional y los servicios no cubiertos pueden seguir sumando cargos. Una On-Demand Capacity Reservation puede generar cargos independientemente de si una instancia usa la capacidad reservada. Revise tanto los informes de uso como los de compromiso antes de tratar un plan como un límite de control de costos.
+:::
 
-### Hacer seguro el uso de Spot
-
-El trabajo por lotes guarda el progreso después de cada archivo de vídeo. Si AWS recupera una instancia Spot, el aviso de dos minutos permite al trabajo terminar el archivo actual, y la siguiente instancia continúa desde el último punto de control. Usar varios tipos de instancia aumenta la probabilidad de que haya capacidad sobrante disponible.
-
-### Comparar la factura
-
-```text
-Cómputo mensual, unidades de planificación
-                     Antes (todo On-Demand)   Después
-API web                      100                 72   (Savings Plan)
-Lote nocturno                 60                 18   (Spot)
-Base de datos con licencia    40                 40   (Dedicated Host, necesario)
-Capacidad para demos           0                  3   (reserva, 2 días)
-Total                        200                133
-```
-
-## Errores comunes
-
-- **Ejecutar trabajos por lotes interrumpibles On-Demand.** Spot está pensado para ellos con un gran descuento.
-- **Poner una base de datos de producción que no puede detenerse en Spot.** La capacidad Spot puede recuperarse con dos minutos de aviso.
-- **Comprar un compromiso mayor que el uso constante.** El compromiso no usado se paga igualmente; dimensiona según la base.
-- **Confundir Dedicated Hosts con Dedicated Instances.** Solo los Dedicated Hosts dan visibilidad de sockets y núcleos para el licenciamiento.
-- **Pensar que una reserva de capacidad es un descuento.** Garantiza capacidad a tarifas On-Demand; combínela con un Savings Plan para obtener un descuento.
-
-## Enfoque del examen
-
-- Elegir On-Demand, Savings Plans, instancias reservadas, Spot, Dedicated Hosts, Dedicated Instances o reservas de capacidad para una carga de trabajo descrita.
-- Conocer los plazos de uno y tres años y las opciones de pago por adelantado.
-- Explicar cómo se comparten los descuentos entre cuentas en AWS Organizations.
-- Describir los cargos de transferencia de datos: entrante generalmente gratuita, saliente y entre Regiones con cargo.
-- Entender que las clases de almacenamiento intercambian precio de almacenamiento por costo y velocidad de recuperación.
-
-## Resumen
-
-- On-Demand no tiene compromiso; los Savings Plans y las instancias reservadas cambian un compromiso de 1 o 3 años por tarifas más bajas.
-- Los Compute Savings Plans son los más flexibles y también cubren Fargate y Lambda.
-- Spot es lo más barato para trabajo interrumpible; AWS avisa con dos minutos antes de recuperarlo.
-- Los Dedicated Hosts respaldan licencias por socket; las reservas de capacidad garantizan capacidad en una AZ.
-- Los datos entrantes son generalmente gratuitos, la transferencia saliente y entre Regiones tiene cargo, y el precio del almacenamiento varía según la clase.
+:::exam-lens Objetivo clf-4.1 del CLF-C02: comparar modelos de precios
+Busque cuatro señales en el escenario: la **estabilidad** orienta hacia un compromiso; la **capacidad de interrupción** puede orientar hacia Spot; la **capacidad requerida en una AZ** orienta hacia una Capacity Reservation; y las **licencias vinculadas al servidor o la visibilidad de host** orientan hacia Dedicated Hosts. On-Demand conserva la flexibilidad sin plazo. Los Savings Plans comprometen uso horario por uno o tres años; Compute Savings Plans abarcan EC2, Fargate y Lambda, mientras que EC2 Instance Savings Plans se vinculan a una familia de instancias y una Región. Las Reserved Instances son compromisos basados en configuración. La opción de pago cambia el calendario de caja, no el hecho del compromiso.
+:::

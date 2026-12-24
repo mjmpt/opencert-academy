@@ -1,124 +1,231 @@
 ---
 id: clf-l-3.8
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
 lang: es
 title: "Otros servicios en el alcance: mensajería, aplicaciones de negocio, herramientas para desarrolladores, computación para el usuario final e IoT"
 summary: "SQS, SNS y EventBridge para desacoplar, Amazon Connect y Amazon SES para necesidades de negocio, CodeBuild, CodePipeline y X-Ray para desarrolladores, WorkSpaces, Amplify y AWS IoT Core."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon workspaces secure browser", "aws codebuild, aws codepipeline, and aws x-ray", "Amazon Simple Queue Service", "Amazon Simple Notification Service", "Amazon EventBridge"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Maintenance mode", "security issues only", "OpenTelemetry"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["queue"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["publish"]
+  - url: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+    title: "What is Amazon Connect? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["contact center"]
+  - url: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
+    title: "What is Amazon SES? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["email"]
+  - url: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+    title: "What is WorkSpaces? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["virtual"]
+  - url: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+    title: "What is AWS Amplify Hosting? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["builds, hosts, and scales your web app"]
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+    title: "What is AWS IoT? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["devices"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-resources-required-process-messages.html
+    title: "Resources required to process Amazon SQS messages (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ApproximateNumberOfMessagesVisible", "approximate"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Paquete de sprint para plataforma de comercio electrónico
+Una empresa de comercio electrónico reúne cinco requisitos prácticos en un mismo sprint: desacoplar su API de pago que se bloquea respecto de un backend de almacén lento, sustituir una centralita antigua por un centro de contacto en la nube, enviar grandes volúmenes de correos de confirmación de pedido, ofrecer escritorios virtuales Windows seguros a contratistas en el extranjero sin enviar portátiles y automatizar lanzamientos CI/CD mientras rastrea llamadas lentas de pago. Cada requisito se asigna a un servicio administrado específico de AWS.
+:::
 
-El servicio de pedidos de una empresa de comercio electrónico se cae cada vez que el sistema del almacén va lento, porque cada pedido espera la respuesta del almacén antes de confirmarle algo al cliente. El servicio de atención al cliente quiere un centro de llamadas en la nube en lugar de su antiguo sistema telefónico. Marketing necesita enviar correos de confirmación de pedidos a gran escala. Unos contratistas de otro país necesitan un escritorio de Windows con las herramientas de la empresa, sin que se les envíen portátiles. Los desarrolladores quieren compilaciones automatizadas y una forma de ver qué parte del proceso de pago es lenta. El equipo de plataforma recibe las cinco peticiones en una misma reunión de planificación de sprint.
+## Desacoplar aplicaciones distribuidas con SQS, SNS y EventBridge
 
-## Lo que necesita saber
-### Integración de aplicaciones
+Las API fuertemente acopladas fallan juntas: cuando el backend del almacén se ralentiza, la interfaz de pago agota el tiempo de espera y pierde pedidos. Desacoplar con búferes administrados de mensajería rompe esa cadena de fallos:
 
-Desacoplar significa que los componentes se comunican a través de un búfer o un intermediario (broker) en lugar de llamarse directamente. Si una parte se ralentiza o falla, las demás siguen funcionando.
-
-| Servicio | Patrón | Cómo funciona | Ejemplo |
-|---|---|---|---|
-| **Amazon SQS** | **Cola** | Un productor envía mensajes a una cola; un consumidor los extrae cuando está listo y los borra después de procesarlos | Los pedidos esperan en una cola hasta que el almacén los toma |
-| **Amazon SNS** | **Publicación y suscripción** | Un editor envía un mensaje a un tema; SNS entrega copias a cada suscriptor (correo, SMS, HTTP, SQS, Lambda) | "Pedido enviado" llega al cliente y a analítica a la vez |
-| **Amazon EventBridge** | **Bus de eventos** | Los eventos de servicios de AWS, de sus aplicaciones y de socios SaaS se comparan con reglas y se enrutan a destinos | Cuando falla un pago, se inicia una función de Lambda |
-
-SQS ofrece **colas estándar** con un rendimiento muy alto y **colas FIFO** que mantienen el orden y procesan cada mensaje una vez. Una cola conserva los mensajes durante un periodo de retención que usted fija, así que un consumidor lento se pone al día más tarde en lugar de perder trabajo.
-
-### Aplicaciones de negocio
-
-- **Amazon Connect** es un centro de contacto en la nube para voz y chat. Paga por lo que usa, sin hardware telefónico. Puede usar bots de Amazon Lex para el autoservicio.
-- **Amazon Simple Email Service (Amazon SES)** envía correos transaccionales y de marketing a gran escala, y también puede recibir correos.
-
-### Herramientas para desarrolladores
-
-| Servicio | Función |
-|---|---|
-| **AWS CodeBuild** | Compila el código fuente, ejecuta pruebas y genera artefactos de compilación, sin servidores de compilación que administrar |
-| **AWS CodePipeline** | Automatiza el flujo de publicación desde el código fuente hasta la compilación, la prueba y el despliegue |
-| **AWS CodeDeploy** | Automatiza los despliegues en EC2, servidores locales, Lambda y ECS |
-| **AWS X-Ray** | Traza las peticiones a través de una aplicación distribuida para encontrar componentes lentos o con fallos |
-
-### Computación para el usuario final
-
-- **Amazon WorkSpaces** ofrece escritorios virtuales, de Windows o Linux, a los que los usuarios se conectan desde casi cualquier dispositivo. Los datos se quedan en AWS, no en el dispositivo.
-- La familia WorkSpaces también incluye la transmisión de aplicaciones, que envía aplicaciones de escritorio individuales a un navegador, y **Amazon WorkSpaces Secure Browser**, un navegador administrado para acceder a sitios web internos y aplicaciones SaaS desde dispositivos no administrados.
-
-### Front end, móvil e IoT
-
-- **AWS Amplify** construye, aloja y escala aplicaciones web, con una base de datos Postgres administrada e inicio de sesión de usuarios conectado a servicios de AWS.
-- **AWS AppSync** ofrece APIs GraphQL administradas para aplicaciones.
-- **AWS IoT Core** conecta dispositivos a la nube, les permite enviar y recibir mensajes de forma segura, y enruta sus datos a otros servicios de AWS.
-
-### Habilitación de clientes
-
-La lista de tareas también incluye la habilitación de clientes, es decir, AWS Support. Se trata en la lección de soporte.
-
-### Por qué importa desacoplar para la fiabilidad
-
-En un diseño fuertemente acoplado, cada llamada espera a que responda el siguiente componente. Un almacén lento hace que el servicio de pedidos vaya lento, y un almacén caído hace que el servicio de pedidos se caiga. Una cola rompe esa cadena. El servicio de pedidos solo necesita que la cola acepte el mensaje, y SQS es un servicio administrado y de alta disponibilidad, así que el servicio de pedidos sigue funcionando durante la caída del almacén. Este es el principio de diseño de desacoplar componentes del Well-Architected Framework, aplicado con un servicio administrado en lugar de código a medida.
-
-### Cómo encajan las herramientas para desarrolladores
-
-Un flujo de publicación típico empieza cuando un desarrollador fusiona su código. CodePipeline detecta el cambio en el repositorio de código fuente e inicia la canalización. CodeBuild compila el código y ejecuta las pruebas unitarias. Si las pruebas pasan, CodeDeploy u otra acción de despliegue distribuye la nueva versión, a menudo primero a una fase de prueba y después a producción tras una aprobación. X-Ray muestra después cómo se comporta la nueva versión con tráfico real. Cada herramienta hace un trabajo, y juntas sustituyen una lista manual de publicación.
-
-## Cómo funciona en la práctica
-
-El equipo de plataforma responde a las cinco peticiones.
-
-```text
-Petición                       Servicio                  Notas
-El servicio de pedidos falla   Cola de Amazon SQS        El servicio de pedidos envía, el almacén consulta
-Notificaciones de pedidos      Tema de Amazon SNS        Correo al cliente más cola de analítica
-Centro de llamadas en la nube  Amazon Connect            Bot de Lex para "dónde está mi pedido"
-Correos de confirmación        Amazon SES                Dominio de envío verificado
-Escritorios de contratistas    Amazon WorkSpaces         Paquete de Windows, imagen con herramientas de la empresa
-Compilaciones y pago lento     CodePipeline, CodeBuild,  Canalización en cada fusión;
-                               AWS X-Ray                 trazas de las peticiones de pago
+```oca-walkthrough
+{
+  "id": "clf-l-3-8-decoupling-flow",
+  "mode": "flow",
+  "platform": "AWS Application Integration (SQS & SNS)",
+  "title": "Desacoplar pedidos de pago con Amazon SQS y difundir alertas de envío mediante Amazon SNS",
+  "caption": "Amazon SQS almacena en búfer los mensajes de pedido para que un almacén lento nunca bloquee el pago, mientras Amazon SNS envía un evento de envío simultáneamente a varios suscriptores.",
+  "trademark": "Diagrama arquitectónico original de OpenCert Academy basado en documentación de AWS. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada ni respaldada por Amazon Web Services.",
+  "nodes": [
+    { "id": "ord", "role": "Productor", "label": "API de pedidos de pago" },
+    { "id": "sqs", "role": "Cola de extracción", "label": "Amazon SQS" },
+    { "id": "wh", "role": "Consumidor", "label": "Trabajador de almacén" },
+    { "id": "sns", "role": "Difusión pub/sub", "label": "Tema de Amazon SNS" },
+    { "id": "sub", "role": "Suscriptores", "label": "SES cliente + Analítica" }
+  ],
+  "edges": [
+    { "from": "ord", "to": "sqs", "label": "send-message" },
+    { "from": "sqs", "to": "wh", "label": "consultar a su ritmo" },
+    { "from": "wh", "to": "sns", "label": "publicar enviado" },
+    { "from": "sns", "to": "sub", "label": "difusión push" }
+  ],
+  "steps": [
+    {
+      "label": "1. Almacene pedidos en búfer de forma asíncrona (Amazon SQS)",
+      "note": "El sistema de pago coloca cada pedido en Amazon SQS y confirma la recepción. FIFO ordena los mensajes dentro de un grupo y deduplica envíos en el intervalo configurado. Los consumidores siguen debiendo hacer idempotentes los efectos del pedido.",
+      "activeNodes": ["ord", "sqs"],
+      "activeEdge": "ord->sqs",
+      "states": { "sqs": "Pedidos en búfer seguro" },
+      "badge": "Si el almacén se detiene, los pedidos esperan en SQS sin bloquear el pago"
+    },
+    {
+      "label": "2. Extraiga y procese a un ritmo sostenible (trabajador de almacén)",
+      "note": "Los trabajadores del almacén consultan SQS, procesan pedidos a su propio ritmo y eliminan cada mensaje completado. Ningún pedido se pierde incluso durante picos de ventas relámpago.",
+      "activeNodes": ["sqs", "wh"],
+      "activeEdge": "sqs->wh",
+      "states": { "wh": "Extrae y elimina msj" },
+      "badge": "SQS = cola por extracción (pull); SNS = pub/sub por envío (push)"
+    },
+    {
+      "label": "3. Difunda eventos de envío a varios consumidores (Amazon SNS)",
+      "note": "Al enviar un pedido, el almacén publica una vez en un tema de Amazon SNS, que empuja el aviso simultáneamente a un flujo de correo de Amazon SES y a una cola de analítica sin cambiar el código del almacén.",
+      "activeNodes": ["wh", "sns", "sub"],
+      "activeEdge": "sns->sub",
+      "states": { "sns": "1 publicación -> N destinos" },
+      "badge": "Use Amazon EventBridge al enrutar eventos estructurados por reglas entre AWS y SaaS"
+    }
+  ]
+}
 ```
 
-### Desacoplar el servicio de pedidos
+## Referencia completa de servicios para la tarea 3.8 del CLF-C02
 
-Antes, el servicio de pedidos llamaba a la API del almacén y esperaba. Ahora escribe un mensaje en una cola y confirma el pedido al cliente de inmediato.
+| Categoría | Servicio de AWS | Función principal y palabras clave del examen |
+|---|---|---|
+| **Mensajería e integración** | **Amazon SQS** | **Cola** administrada (desacoplamiento por extracción; colas **Standard** frente a **FIFO**) |
+| **Mensajería e integración** | **Amazon SNS** | Difusión **publicación/suscripción** por envío hacia temas (SMS, correo, HTTP, Lambda, SQS) |
+| **Mensajería e integración** | **Amazon EventBridge** | **Bus de eventos** sin servidor que empareja eventos de AWS, propios y de **socios SaaS** mediante reglas |
+| **Aplicaciones de negocio** | **Amazon Connect** | **Centro de contacto** en la nube de pago por uso (voz y chat; se integra con Amazon Lex) |
+| **Aplicaciones de negocio** | **Amazon SES** | Envío y recepción de **correo electrónico** transaccional y de marketing a gran volumen |
+| **CI/CD y rastreo para desarrollo** | **AWS CodeBuild** | Ejecutor sin servidor de compilación y pruebas (compila código y ejecuta pruebas unitarias) |
+| **CI/CD y rastreo para desarrollo** | **AWS CodePipeline** | Orquesta las etapas de lanzamiento de extremo a extremo (origen -> compilación -> prueba -> despliegue) |
+| **CI/CD y rastreo para desarrollo** | **AWS CodeDeploy** | Automatiza el despliegue de aplicaciones en EC2, servidores locales, Lambda y ECS |
+| **CI/CD y rastreo para desarrollo** | **AWS X-Ray** | **Rastreo distribuido de solicitudes** para detectar llamadas lentas o fallidas entre microservicios |
+| **Computación para usuario final** | **Amazon WorkSpaces** | Escritorios virtuales Windows o Linux administrados. La transferencia de datos depende de los controles y ubicaciones configurados. |
+| **Computación para usuario final** | **Amazon WorkSpaces Secure Browser** | Navegador seguro administrado para acceder a aplicaciones web/SaaS internas desde dispositivos no administrados |
+| **Web, móvil e IoT** | **AWS Amplify** | Herramientas para crear aplicaciones web de pila completa y alojar sus interfaces web |
+| **Web, móvil e IoT** | **AWS AppSync** | API **GraphQL** administradas y sin servidor |
+| **Web, móvil e IoT** | **AWS IoT Core** | Conecta de forma segura millones de **dispositivos IoT** a los servicios de AWS |
 
-```text
-aws sqs send-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --message-body '{"order":"A-1042","items":3}'
+Para el pedido A-1042, el productor de pago puede usar `SendMessage` de SQS para encolar un elemento de trabajo pequeño. El consumidor del almacén lo procesa aparte. La inspección de cola de solo lectura siguiente ofrece al operador una señal de acumulación sin enviar ni recibir ningún mensaje.
+
+:::predict Prevea antes de comprobar: los desarrolladores necesitan rastrear **qué paso de microservicio** causa el 80 % de la latencia de pago, Y necesitan enrutar eventos de fallo de pago desde un proveedor SaaS externo hacia una función de AWS Lambda mediante reglas de coincidencia de patrones. Nombre los dos servicios exactos de AWS.
+**1. AWS X-Ray** (rastreo distribuido y mapas de servicio para diagnosticar solicitudes lentas). **2. Amazon EventBridge** (bus de eventos sin servidor que enruta eventos de AWS, propios y de socios SaaS mediante reglas).
+:::
+
+:::warning Confusiones comunes sobre integración y herramientas de desarrollo
+- **Usar SNS cuando un consumidor lento necesita almacenamiento en búfer por extracción**: SNS envía de inmediato; **SQS** guarda los mensajes de forma segura hasta que el consumidor los extrae.
+- **Confundir CodeBuild, CodePipeline y X-Ray**: **CodeBuild** compila y prueba; **CodePipeline** orquesta las etapas de lanzamiento; **X-Ray** rastrea solicitudes distribuidas en vivo.
+- **Elegir WorkSpaces completo cuando los contratistas solo necesitan apps web internas**: **Amazon WorkSpaces Secure Browser** ofrece un navegador administrado sin máquinas virtuales de escritorio completas.
+:::
+
+:::exam-lens Puntos de verificación del dominio 3 del CLF-C02 (clf-3.8)
+- Separe **SQS** (cola por extracción, Standard/FIFO), **SNS** (difusión pub/sub por envío) y **EventBridge** (bus de eventos basado en reglas, incluidos eventos SaaS).
+- Asocie rápido: **Connect** (centro de contacto en la nube), **SES** (correo), **CodeBuild** (compilación/pruebas), **CodePipeline** (orquestador CI/CD), **CodeDeploy** (despliegue), **X-Ray** (rastreo distribuido), **WorkSpaces / WorkSpaces Secure Browser** (escritorios virtuales / navegador seguro), **Amplify** (alojamiento web), **AppSync** (GraphQL) e **IoT Core** (dispositivos conectados).
+:::
+
+
+## Lea la salud de la cola sin extraer un mensaje
+
+Un equipo de pago observa retrasos en las actualizaciones de almacén y quiere saber si la cola se está acumulando. El operador puede inspeccionar los atributos de la cola SQS sin llamar a `ReceiveMessage`, de modo que ningún mensaje se vuelve temporalmente invisible y ningún consumidor altera la cola. La URL y los valores siguientes son datos ficticios de entrenamiento.
+
+```bash
+# Inspeccionar solo recuentos aproximados. Esto no recibe ni elimina mensajes.
+aws sqs get-queue-attributes \
+  --region us-east-1 \
+  --queue-url https://sqs.us-east-1.amazonaws.com/111122223333/orders-training \
+  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible ApproximateNumberOfMessagesDelayed
 ```
 
-El trabajador del almacén consulta la cola, procesa cada pedido y borra el mensaje:
-
-```text
-aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --wait-time-seconds 20
+```json
+{
+  "Attributes": {
+    "ApproximateNumberOfMessages": "42",
+    "ApproximateNumberOfMessagesNotVisible": "8",
+    "ApproximateNumberOfMessagesDelayed": "3"
+  }
+}
 ```
 
-Si el almacén va lento, los mensajes esperan en la cola. El servicio de pedidos ya no se cae, y no se pierde ningún pedido.
+La deduplicación de envíos en FIFO cubre envíos repetidos elegibles dentro de un intervalo de cinco minutos. Si un trabajador recibe un pedido y no elimina el mensaje antes de que expire su tiempo de espera de visibilidad, puede volver a recibir el pedido. Use el ID de pedido para mantener idempotente la operación de negocio. AWS también indica que estos contadores aproximados pueden necesitar al menos un minuto después de que los productores dejen de enviar para alcanzar consistencia.
 
-### Difusión con SNS
+El recuento visible indica mensajes disponibles para recuperación; el no visible aproxima los mensajes actualmente en curso; y el retrasado indica mensajes aún no disponibles por el retraso de cola o mensaje. Estos valores son explícitamente aproximados porque SQS es distribuido. Sirven para observar tendencias de acumulación, no como un libro contable exacto ni como prueba de que queden exactamente 42 pedidos únicos. Una comprobación positiva de aceptación es que el operador ve los valores de atributo y deja todos los mensajes disponibles para sus consumidores. El camino negativo es usar `receive-message` solo para «mirar la cola». Esa lectura cambia la visibilidad del mensaje durante el tiempo de espera de visibilidad y puede interferir con un trabajador en producción, aunque quien llama no elimine el mensaje. No realice esa acción como paso de inspección.
 
-Cuando un pedido se envía, el almacén publica un mensaje en un tema de SNS. El tema tiene dos suscriptores: un punto de correo para el cliente y una cola de SQS para analítica. Una publicación, dos entregas, y añadir un tercer suscriptor más adelante no requiere cambios de código en el almacén.
+Si el recuento sigue alto en observaciones repetidas, inspeccione el estado y la tasa de procesamiento de los consumidores, y luego compruebe si la configuración de cola de mensajes fallidos y la política de reenvío coinciden con el diseño del servicio. Una cola de mensajes fallidos vacía no demuestra que todos los pedidos hayan terminado; un mensaje puede seguir visible, en curso o esperando en un servicio posterior. Tenga presente el tipo de cola y la semántica de entrega. Las colas Standard priorizan alto rendimiento y pueden entregar duplicados o desorden. Las colas FIFO admiten ordenación dentro de grupos de mensajes y deduplicación, pero la lógica de la aplicación sigue necesitando manejo idempotente. No prometa resultados de negocio exactamente una vez basándose solo en el tipo de cola.
 
-### Encontrar el paso lento del proceso de pago
+## Seleccione el servicio de integración según el patrón de comunicación
 
-Los desarrolladores activan el trazado de X-Ray para la API de pago y sus funciones de Lambda. El mapa de servicios de X-Ray muestra que el 80 por ciento del tiempo del pago se gasta esperando una llamada de cálculo de impuestos, que el equipo guarda en caché.
+| Requisito | Servicio | Evidencia de ejemplo y límite |
+|---|---|---|
+| Almacenar trabajo en búfer hasta que un consumidor pueda procesarlo | **Amazon SQS** | Un productor envía un mensaje a una cola; un trabajador consulta y procesa. La cola desacopla el ritmo de productor y consumidor. |
+| Enviar una notificación a muchos suscriptores | **Amazon SNS** | Un publicador envía a un tema y SNS difunde a los puntos de conexión suscritos. No es una cola duradera por extracción para trabajo acumulado. |
+| Enrutar eventos de servicios AWS y aplicaciones por patrón de evento | **Amazon EventBridge** | Un bus de eventos evalúa atributos de evento y enruta coincidencias hacia destinos. No es igual que una cola de pedidos FIFO. |
+| Atender interacciones entrantes y salientes de centro de contacto | **Amazon Connect** | Flujos administrados de centro de contacto, agentes y canales de comunicación. No es infraestructura de entrega de correo. |
+| Enviar correo electrónico de aplicación | **Amazon SES** | Servicio para enviar y recibir correo electrónico. Deben cumplirse los requisitos de identidad y envío antes de producción. |
+| Crear, alojar y desplegar una app web o móvil | **AWS Amplify** | Herramientas administradas de front end y aplicación. No es un intermediario de mensajería de uso general. |
+| Automatizar pasos de compilación y lanzamiento | **AWS CodeBuild / AWS CodePipeline** | CodeBuild ejecuta comandos de compilación y prueba; CodePipeline orquesta el flujo de lanzamiento. |
+| Rastrear solicitudes en una aplicación distribuida | **AWS X-Ray** | El servicio de rastreo recibe y muestra trazas. Para instrumentación nueva, siga la recomendación de OpenTelemetry de AWS en lugar de empezar con los SDK heredados o el daemon de X-Ray. |
+| Ofrecer escritorios virtuales administrados | **Amazon WorkSpaces** | Entrega escritorios alojados en la nube a usuarios. Siguen aplicando los requisitos de cuenta, identidad, red y ciclo de vida. |
+| Conectar y administrar dispositivos IoT | **AWS IoT Core** | Conectividad y mensajería de dispositivos para cargas IoT. No es un centro de contacto ni herramienta de correo. |
 
-## Errores comunes
+Para la ruta de pago, la API puede colocar un mensaje de pedido en SQS y responder sin esperar de forma síncrona a un trabajador del almacén. El trabajador procesa la cola a su ritmo y puede enviar un evento de finalización a SNS si varios suscriptores independientes necesitan la actualización. EventBridge resulta útil cuando los eventos de servicios o aplicaciones deben emparejarse y enrutarse hacia distintos destinos. Estos patrones pueden coexistir: un evento de negocio puede enrutarse, difundirse y encolarse para consumidores independientes. La selección depende de si el requisito es almacenamiento en búfer, difusión o enrutamiento por patrón de evento.
 
-- **Usar SNS cuando un consumidor debe procesar cada mensaje a su propio ritmo.** SNS empuja; SQS almacena hasta que el consumidor extrae.
-- **Usar SQS para enviar un mensaje a muchos receptores.** Use la difusión de SNS a varias colas o puntos de conexión.
-- **Confundir EventBridge con SQS.** EventBridge enruta eventos por reglas hacia destinos; SQS almacena mensajes para un consumidor.
-- **Elegir WorkSpaces cuando los usuarios solo necesitan una aplicación o un navegador.** La transmisión de aplicaciones o WorkSpaces Secure Browser pueden encajar mejor.
-- **Pensar que X-Ray compila código.** X-Ray traza peticiones; CodeBuild compila y CodePipeline orquesta las publicaciones.
+La prueba de aceptación de la ruta de pedidos usa un ID de pedido ficticio. Confirma el acuse del productor y luego verifica el registro de finalización del consumidor y el resultado posterior. Un caso negativo deja al trabajador fuera de servicio y confirma que el pedido sigue en la cola en lugar de desaparecer con la solicitud fallida. Un segundo caso negativo publica un evento que no debe coincidir con la regla de EventBridge y confirma que el destino no relacionado no se ejecuta. Son pruebas de diseño en un entorno controlado, no comandos para ejecutar en una cuenta de producción.
 
-## Enfoque del examen
+:::predict Elija la familia de servicios
+Un servicio de pago necesita almacenar pedidos en búfer para un trabajador que puede estar temporalmente desconectado, publicar un aviso de pedido completado a tres suscriptores independientes y enrutar eventos de servicios AWS por patrón de evento. ¿Qué tres servicios encajan con esas necesidades separadas?
+Use Amazon SQS para la cola duradera de trabajo y consulta del consumidor, Amazon SNS para la difusión basada en temas y Amazon EventBridge para la coincidencia y el enrutamiento de eventos por patrón. Una sola cola no es un tema de difusión, y EventBridge no es la cola transaccional ordenada del trabajador.
+:::
 
-- Elegir SQS, SNS o EventBridge para desacoplar, difundir o enrutar eventos.
-- Reconocer Amazon Connect para centros de contacto y Amazon SES para correo electrónico.
-- Relacionar CodeBuild, CodePipeline, CodeDeploy y X-Ray con sus funciones.
-- Identificar WorkSpaces y WorkSpaces Secure Browser para la computación del usuario final.
-- Conocer AWS Amplify para alojar y escalar aplicaciones web con base de datos e inicio de sesión administrados, y AWS IoT Core para conectar dispositivos.
+:::warning Los atributos de la cola no demuestran el estado exacto de entrega
+Los recuentos de la cola SQS son aproximados. Son señales operativas de tendencia, no conteos autoritativos de transacciones de negocio completadas. No consuma mensajes para inspeccionar la acumulación, no deduzca finalización a partir de una cola vacía y no suponga que la semántica de la cola sustituye a la idempotencia en el consumidor.
+:::
 
-## Resumen
+:::exam-lens Objetivo clf-3.8 del CLF-C02: identificar familias de servicios
+SQS almacena trabajo en búfer, SNS publica hacia varios suscriptores y EventBridge empareja y enruta eventos. Connect atiende centros de contacto; SES gestiona correo electrónico. CodeBuild y CodePipeline respaldan compilación y entrega; X-Ray ayuda a rastrear solicitudes. WorkSpaces ofrece escritorios virtuales, Amplify respalda desarrollo y alojamiento de aplicaciones y AWS IoT Core conecta dispositivos IoT. Elija según la necesidad de comunicación o aplicación y verifique los resultados positivos y negativos sin exponer mensajes ni datos de producción.
+:::
 
-- SQS pone en cola los mensajes para que los componentes trabajen a su ritmo; SNS entrega un mensaje a muchos suscriptores.
-- EventBridge enruta eventos de AWS, de sus aplicaciones y de socios SaaS mediante reglas.
-- Amazon Connect es un centro de contacto en la nube; Amazon SES envía correos a gran escala.
-- CodeBuild compila, CodePipeline automatiza las publicaciones y X-Ray traza las peticiones.
-- WorkSpaces ofrece escritorios virtuales; Amplify construye y aloja aplicaciones web; IoT Core conecta dispositivos.
+
+### Compruebe la ruta actual de instrumentación de X-Ray
+
+AWS X-Ray sigue siendo el servicio de rastreo, pero sus SDK heredados y el daemon de X-Ray entraron en modo de mantenimiento el 25 de febrero de 2026. El cronograma actual de AWS indica que esos componentes heredados reciben únicamente correcciones de seguridad y no incorporan nuevas mejoras funcionales; no indica fecha de finalización. AWS recomienda soluciones OpenTelemetry para instrumentar aplicaciones y enviar trazas a X-Ray. Mantenga separados esos datos: elegir X-Ray como el servicio que recibe y muestra trazas no significa que una aplicación nueva deba empezar con el SDK heredado y el daemon. Un ticket de cambio para un servicio nuevo debe indicar la ruta de instrumentación OpenTelemetry, el destino de las trazas y el responsable que valida los mapas de servicio. Una aplicación heredada existente debe registrar su dependencia actual de paquete y daemon y planificar una migración compatible, sin tratar un aviso histórico de retirada como una fecha de fin vigente anunciada.
