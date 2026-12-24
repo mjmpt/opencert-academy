@@ -1,91 +1,116 @@
 ---
 id: pmp-l-prc-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: es
 title: "Planificar y gestionar recursos: definir y planificar"
-summary: "Defina los requisitos de recursos desde el alcance y planifique disponibilidad, habilidades y tiempos antes de que empiece el trabajo."
+summary: "Defina los requisitos de recursos a partir del alcance y planifique disponibilidad, habilidades y momentos antes de iniciar el trabajo."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Una emisora regional migra sus servicios de emisión a una nueva instalación durante nueve meses. El alcance incluye sistemas de estudio, enlaces de transmisión y conversión de archivo, pero nadie ha traducido ese alcance en personas. Dos departamentos suponen disponibles a los mismos tres ingenieros. La conversión de archivo necesita especialistas que solo existen en un equipo próximo a jubilarse. El gerente del proyecto debe definir requisitos de recursos por paquete de trabajo, planificar habilidades y disponibilidad frente al cronograma, y exponer escaseces mientras contratar o resecuenciar aún permite resolverlas.
+:::
 
-Una cadena regional de televisión migra los servicios de emisión a una instalación nueva durante nueve meses. El alcance enumera sistemas de estudio, enlaces de transmisión y conversión de archivo, pero nadie ha traducido ese alcance a personas. Dos departamentos suponen disponibles a los mismos tres ingenieros. La conversión de archivo necesita especialistas que solo existen en un equipo que se jubila. La gerente del proyecto debe definir los requisitos de recursos por paquete de trabajo, planificar habilidades y disponibilidad contra el cronograma y exponer las escaseces mientras la contratación o la secuenciación todavía pueden corregirlas.
+## Definición y planificación de recursos del proyecto
 
-## Lo que necesita saber
+### La definición de recursos traduce el alcance en personas y medios
 
-### La definición de recursos traduce el alcance a personas y medios
+**La definición de recursos traduce el alcance en personas y medios**: planificar recursos comienza convirtiendo el alcance en requisitos concretos: roles, habilidades, cantidades, plazos y recursos no humanos como licencias, entornos y equipos. La conversión de archivo pasa a ser dos archivistas de medios durante cinco meses más capacidad de almacenamiento semanal, no un párrafo del alcance. Cada requisito se rastrea hasta un paquete de trabajo, ligando las escaseces a entregables concretos en lugar de dejarlas como inquietud general. Los requisitos también indican niveles de dominio: un ingeniero de transmisión que puso en marcha dos instalaciones difiere de uno que solo observó una puesta en marcha, y omitir esa distinción produce turnos optimistas que fallan al primer incidente.
 
-**La definición de recursos traduce el alcance a personas y medios**: La planificación de recursos empieza por convertir el alcance en requisitos concretos: roles, habilidades, cantidades, tiempos y recursos no humanos como licencias, entornos y equipos. La conversión de archivo se convierte en dos archiveros de medios por cinco meses más throughput de almacenamiento por semana, no un párrafo en un documento de alcance. Cada requisito se remonta a un paquete de trabajo, por lo cual las escaseces se adjuntan a entregables en lugar de flotar como ansiedad general. Los requisitos también declaran niveles de dominio. Un ingeniero de transmisión que ha puesto en servicio dos instalaciones difiere de uno que ha observado una puesta en servicio, y una planificación que ignora la distinción produce programaciones confiadas que fracasan en la primera falla. La calidad de la definición determina si las compras, la contratación y la programación tienen algo real con qué trabajar.
-
-Juzgue la definición según cada paquete de trabajo enumere roles, habilidades, cantidades, tiempos y dominio rastreados al alcance.
+Evalúe la definición comprobando si cada paquete de trabajo lista roles, habilidades, cantidades, plazos y nivel de dominio vinculados al alcance.
 
 ### La disponibilidad se planifica contra el cronograma, no se desea
 
-**La disponibilidad se planifica contra el cronograma, no se desea**: Los recursos planeados enfrentan el calendario en un plan de recursos que grafica la demanda por semana contra el suministro por persona y habilidad. El gráfico de la cadena muestra a los mismos tres ingenieros demandados por el equipamiento del estudio y los enlaces de transmisión en el mes cuatro, una sobreasignación que la secuenciación resuelve moviendo retoques no críticos del estudio dos semanas después. La disponibilidad también contabiliza licencias, capacitación, deberes de soporte y la fecha de fin de los archiveros que se jubilan, hechos que los planes optimistas omiten. Donde la demanda excede el suministro, el plan registra la respuesta elegida: resecuenciar, contratar, contratar externamente o reducir el alcance, con el propietario de la decisión nombrado. Un plan de recursos que solo enumera necesidades sin confrontar el suministro es un deseo presentado como tabla.
+**La disponibilidad se planifica contra el cronograma, no se desea**: los recursos planificados se encuentran con el calendario en un plan que grafica la demanda semanal frente a la oferta por persona y habilidad. El gráfico de la emisora muestra a los mismos tres ingenieros solicitados por adecuación de estudio y enlaces de transmisión en el mes cuatro, una sobreasignación que se resuelve moviendo los remates no críticos de estudio dos semanas después. La disponibilidad incluye vacaciones, capacitación, soporte operativo y fecha de jubilación de los archivistas, datos que los planes optimistas omiten. Donde la demanda supera la oferta, el plan registra la respuesta elegida: resecuenciar, contratar, subcontratar o reducir alcance, con propietario de decisión nombrado.
 
-Juzgue el plan según la demanda semanal se grafique contra suministro nombrado, con sobreasignaciones resueltas por escrito.
+Evalúe el plan comprobando si la demanda semanal se grafica frente a oferta nombrada y las sobreasignaciones se resuelven por escrito.
 
-### Las habilidades y la capacidad incluyen a las personas detrás de los nombres
+### Las habilidades y la capacidad consideran a las personas detrás de los nombres
 
-**Las habilidades y la capacidad incluyen a las personas detrás de los nombres**: Los planes de recursos fracasan cuando cuentan cabezas e ignoran capacidad, contexto y continuidad. El equipo de archivo necesita archiveros que conozcan las particularidades heredadas de metadatos, conocimiento poseído por el par que se jubila, por lo cual el plan empareja sucesores desde el mes uno en lugar de suponer que la capacidad genérica llega productiva. La planificación de capacidad descuenta la rampa de quienes se incorporan, a expertos en la materia que dividen tiempo entre proyectos y a la dependencia de persona clave donde un individuo limita un paquete de trabajo. La gerente registra un suplente nombrado para cada paquete limitado. Estos ajustes parecen pesimistas junto a una hoja de cálculo limpia de dotación, y son exactamente lo que separa a los planes que sobreviven el mes tres de los planes que colapsan en narrativas heroicas de horas extras.
+**Las habilidades y la capacidad consideran a las personas detrás de los nombres**: los planes de recursos fallan cuando cuentan cabezas ignorando capacidad, contexto y continuidad. El equipo de archivo necesita archivistas que conozcan las particularidades de metadatos heredados que posee la pareja próxima a jubilarse, por lo que el plan empareja sucesores desde el mes uno en lugar de asumir que capacidad genérica llegará productiva. La planificación descuenta el tiempo de adaptación de quienes se incorporan, el tiempo compartido de especialistas en otros proyectos y la dependencia de personas clave que bloquean un paquete. El gerente nombra un suplente para cada paquete con puerta. Estos ajustes parecen pesimistas junto a una hoja limpia y son exactamente lo que distingue planes sostenibles de semanas de horas extras heroicas.
 
-Juzgue el realismo de capacidad según la rampa, la asignación a tiempo parcial y los suplentes de persona clave sean explícitos.
+Evalúe el realismo de capacidad comprobando si adaptación, asignación parcial y suplentes de personas clave son explícitos.
 
-### La compra temprana de recursos escasos protege la ruta crítica
+### La adquisición temprana de recursos escasos protege la ruta crítica
 
-**La compra temprana de recursos escasos protege la ruta crítica**: Algunos recursos no pueden obtenerse rápido: archiveros especialistas, entornos de prueba y kits de transmisión portan plazos de entrega contados en meses. La planificación identifica temprano los elementos de plazo largo y empieza la adquisición antes de que muerda la fecha de necesidad. La cadena contrata especialistas de archivo en el mes uno para un inicio en el mes cinco, lo cual da tiempo a que corran los períodos de aviso. La acción temprana incluye también asegurar compromisos internos por escrito de jefes de departamento, porque la disponibilidad supuesta se evapora cuando compiten incidentes operativos. El plan de recursos contiene, por tanto, acciones de adquisición con propietarios y fechas junto al gráfico de demanda, lo cual convierte la dotación de una sorpresa recurrente en compras gestionadas con plazos honrados.
+**La adquisición temprana de recursos escasos protege la ruta crítica**: algunos recursos no se obtienen con rapidez: archivistas especializados, entornos de prueba y equipos de transmisión tienen plazos de entrega de meses. Planificar identifica pronto los elementos de largo plazo e inicia su adquisición antes de que venza la fecha necesaria. La emisora contrata especialistas de archivo en el mes uno para iniciar en el mes cinco, dando margen a sus periodos de preaviso. También asegura por escrito los compromisos internos de jefes de departamento, porque la disponibilidad supuesta se evapora cuando compiten incidentes operativos. Así el plan incluye acciones de adquisición con propietarios y fechas junto al gráfico de demanda.
 
-Juzgue la planificación temprana según los recursos de plazo largo muestren acciones de adquisición que empiezan antes de sus fechas de necesidad.
+Evalúe la planificación temprana comprobando si los recursos de largo plazo muestran acciones de adquisición iniciadas antes de su fecha de necesidad.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del plan de recursos con gráfico de demanda y acciones de adquisición y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Ajuste de habilidades, capacidad y equipos
 
-## Cómo funciona en la práctica
+Defina y planifique los recursos de la migración de emisión en los tres frentes de trabajo.
 
-Defina y planifique recursos para la migración de emisión de la cadena en los tres flujos de trabajo.
-
-1. Traduzca cada paquete de trabajo a roles, habilidades, cantidades, tiempos, dominio y necesidades de equipo.
-2. Grafique la demanda semanal contra suministro nombrado, incluidos licencias, deberes de soporte y fechas de jubilación.
-3. Resuelva las sobreasignaciones mediante decisiones de resecuenciar, contratar, contratar externamente o reducir el alcance registradas con propietarios.
-4. Descuente la capacidad por la rampa y la asignación a tiempo parcial y nombre un suplente para cada paquete limitado.
-5. Empiece acciones de adquisición para especialistas y equipos de plazo largo, con fechas de contrato adelantadas a las fechas de necesidad.
-6. Obtenga compromisos escritos de disponibilidad de jefes de departamento para cada recurso interno nombrado.
+1. Traduzca cada paquete de trabajo en roles, habilidades, cantidades, plazos, dominio y equipos necesarios.
+2. Grafique la demanda semanal frente a oferta nombrada, incluyendo vacaciones, soporte y fechas de jubilación.
+3. Resuelva sobreasignaciones mediante decisiones registradas de resecuenciar, contratar, subcontratar o reducir alcance con propietarios.
+4. Descuente capacidad por adaptación y asignación parcial, y nombre un suplente para cada paquete con puerta.
+5. Inicie acciones de adquisición para especialistas y equipos de largo plazo con fechas contractuales previas a la necesidad.
+6. Obtenga compromisos escritos de disponibilidad de los jefes de departamento para cada recurso interno nombrado.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+plan de recursos (extracto, pico del mes 4)
+adecuación de estudio: 3 ingenieros demandados semanas 15 a 20
+enlaces de transmisión: los mismos 3 ingenieros demandados semanas 15 a 20
+resolución: remates de estudio movidos a semanas 21 a 22, propietario gerente del programa
+archivo: 2 especialistas contratados mes 1, inicio mes 5, sucesores emparejados desde mes 1
+suplente nombrado: puesta en marcha de transmisión, suplente inicia mes 2
 ```
 
-El extracto convierte una colisión oculta en una decisión fechada. Secuenciar los retoques después protege el hito de transmisión, que porta la consecuencia regulatoria. Contratar archiveros cuatro meses antes honra sus restricciones de aviso, mientras que emparejar sucesores desde el mes uno transfiere el conocimiento que se jubila antes de que se vaya. El suplente nombrado termina el punto único de falla que un plan de conteo de cabezas habría ocultado.
+El extracto transforma una colisión oculta en una decisión fechada. Secuenciar los remates después protege el hito de transmisión, que conlleva consecuencia regulatoria. Contratar archivistas cuatro meses antes respeta sus plazos de preaviso, mientras emparejar sucesores desde el mes uno transfiere el conocimiento antes de su partida. El suplente nombrado elimina el punto único de falla que un plan de conteo de personal habría ocultado.
 
-| Riesgo de recursos | Señal del plan | Acción |
+| Riesgo de recurso | Señal del plan | Acción |
 |---|---|---|
-| Sobreasignación | Mismos nombres dos veces en semanas pico | Resecuenciar un flujo |
-| Habilidad de plazo largo | Necesidad mes 5, aviso 3 meses | Contratar en el mes 1 |
-| Puerta de persona clave | Un comisionador nombrado | Suplente desde el mes 2 |
+| Sobreasignación | Mismos nombres dos veces en semanas pico | Resecuenciar un frente |
+| Habilidad de largo plazo | Necesidad mes 5, preaviso 3 meses | Contratar en mes 1 |
+| Puerta en persona clave | Un solo responsable de puesta en marcha | Suplente desde mes 2 |
 
-## Errores comunes
+## Trampas de entrega que conviene vigilar
 
-- **Alcance sin traducción de recursos.** Los párrafos no pueden programarse, contratarse ni secuenciarse contra un calendario.
-- **Contar cabezas ignorando el dominio.** Las programaciones confiadas fracasan en la primera falla real.
-- **Suponer disponibilidad completa.** Las licencias, el trabajo de soporte y las jubilaciones consumen la capacidad que nadie graficó.
-- **Sin suplente para trabajo limitado.** Una ausencia detiene un paquete que el cronograma trata como imparable.
-- **Adquisición tardía.** Los especialistas pedidos en la fecha de necesidad llegan un período de aviso demasiado tarde.
+- **Alcance sin traducción a recursos.** Los párrafos no se pueden programar, contratar ni secuenciar en un calendario.
+- **Contar personas ignorando dominio.** Turnos confiados fallan ante el primer incidente real.
+- **Asumir disponibilidad total.** Vacaciones, soporte y jubilaciones consumen la capacidad que nadie graficó.
+- **Sin suplente para trabajo con puerta.** Una ausencia detiene un paquete que el cronograma trata como imparable.
+- **Adquisición tardía.** Especialistas pedidos en la fecha de necesidad llegan un periodo de preaviso demasiado tarde.
 
-## Enfoque del examen
+:::predict Un plan de proyecto supone disponibilidad del 100% de dos ingenieros compartidos de seguridad en la nube que también atienden guardias de producción. ¿Qué ocurre en la semana tres?
+Retrasos graves de cronograma y desgaste. Modele una **capacidad productiva realista** (considerando soporte operativo, reuniones, vacaciones y curvas de aprendizaje) y confirme compromisos directamente con los gerentes funcionales antes de fijar la línea base.
+:::
 
-- Traduzca el alcance a requisitos rastreados: rol, habilidad, cantidad, tiempo, dominio.
-- Grafique la demanda contra suministro nombrado por semana y resuelva sobreasignaciones por escrito.
-- Descuente por la rampa y la asignación parcial y dé un suplente a cada paquete limitado.
-- Empiece temprano la adquisición de plazo largo y asegure compromisos escritos de disponibilidad.
+:::warning Planifique recursos no humanos junto con las personas
+La falta de entornos de prueba, cuotas de cómputo GPU, hardware especializado o licencias de API de IA detiene a los equipos tanto como la falta de personal. Rastree recursos físicos, digitales y de proveedores dentro del mismo plan de recursos.
+:::
 
-## Resumen
+### Consideración de adaptación y sostenibilidad en los planes
 
-- La definición de recursos traduce el alcance a personas y medios: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La disponibilidad se planifica contra el cronograma, no se desea: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las habilidades y la capacidad incluyen a las personas detrás de los nombres: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La compra temprana de recursos escasos protege la ruta crítica: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el plan de recursos con gráfico de demanda y acciones de adquisición en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Los nuevos integrantes y especialistas externos necesitan tiempo de incorporación antes de alcanzar productividad plena, y la infraestructura distribuida o intensiva en energía (como clústeres de entrenamiento de IA) implica compensaciones reales de costo y sostenibilidad. Incluya curvas realistas de adaptación, feriados y plazos no humanos en los planes base desde el inicio.
+
+### Apruebe el plan de recursos del mes cuatro con la evidencia de colisión
+
+El gerente del programa debe resolver la colisión de las semanas 15 a 20 antes de que la línea base trate a los mismos tres ingenieros como disponibles simultáneamente para adecuación de estudio y enlaces de transmisión. La decisión del extracto mueve los remates de estudio a las semanas 21 y 22, manteniendo a los ingenieros en la puesta en marcha de transmisión por su consecuencia regulatoria. El gerente del programa posee esa decisión de secuencia y confirma con ambos jefes de departamento que las asignaciones revisadas son compromisos reales y no reservas en hoja de cálculo. El líder de estudio posee las fechas movidas de remates; el líder de transmisión posee la verificación de preparación y confirma que la demanda del mes cuatro no cambió.
+
+El trabajo de archivo tiene otra restricción. Dos especialistas fueron contratados en el mes uno para iniciar en el mes cinco, y los sucesores se emparejaron con ellos desde el mes uno. El gerente de archivo posee la bitácora semanal de transferencia y comprueba que cada sucesor complete una tarea representativa de conversión con las reglas de metadatos heredados. El gerente de entrega compara las fechas de preaviso con la fecha de necesidad del paquete. Si los sucesores no logran completar la tarea sin ayuda antes de la partida de los especialistas, eleva un riesgo residual de conocimiento y propone una extensión o mitigación aprobada en lugar de dar por cubierto el rol.
+
+El plan se acepta para la siguiente revisión de cronograma solo cuando el gráfico semanal no muestra doble reserva en las semanas 15 a 22, incluye soporte y vacaciones de los tres ingenieros, confirma la disponibilidad de los archivistas y nombra un suplente para la puesta en marcha de transmisión. La evidencia incluye compromisos escritos de gerentes funcionales, el histograma de recursos, la secuencia revisada de estudio y el registro de práctica de archivo. El gerente revisa el plan semanalmente durante el periodo pico y escala cualquier nuevo conflicto de incidente o licencia mientras sigan abiertas opciones de resecuenciación. Una lista de nombres por sí sola no demuestra que el recurso esté disponible con el dominio y en la fecha requeridos.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Traducir el alcance en requisitos trazables: rol, habilidad, cantidad, momento y dominio.
+- Graficar demanda frente a oferta nombrada por semana y resolver sobreasignaciones por escrito.
+- Descontar adaptación y asignación parcial, y asignar suplente a cada paquete con puerta.
+- Iniciar adquisiciones de largo plazo con anticipación y asegurar compromisos escritos de disponibilidad.
+:::

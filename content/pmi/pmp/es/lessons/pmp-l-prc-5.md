@@ -1,91 +1,164 @@
 ---
 id: pmp-l-prc-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
 lang: es
-title: "Planificar y gestionar las compras: estrategia y contratos"
-summary: "Planifique las compras, elija tipos de contrato y construya una solución de entrega que coincida con riesgo y valor."
+title: "Planificar y gestionar adquisiciones: estrategia y contratos"
+summary: "Planifique las adquisiciones, elija tipos de contrato y construya una solución de entrega acorde al riesgo y valor."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Una junta regional de salud adquiere un servicio de transporte de pacientes para nueve hospitales durante cinco años. Los vehículos son fáciles de especificar. Los tiempos de respuesta, la limpieza de control de infecciones y la cobertura de fines de semana dependen de conductas del proveedor que el contrato debe moldear y no solo describir. Llegan dos ofertas: una barata a precio fijo de un nuevo entrante y otra más alta de un operador consolidado con auditorías de limpieza verificadas. El responsable de compras debe planificar la estrategia, seleccionar tipos de contrato por elemento y diseñar una solución de entrega defendible ante auditoría.
+:::
 
-Una junta regional de salud compra un servicio de transporte de pacientes que cubre nueve hospitales durante cinco años. Los vehículos son fáciles de especificar. Los tiempos de respuesta, la limpieza de control de infecciones y la cobertura de fin de semana dependen del comportamiento del proveedor que un contrato debe moldear en lugar de meramente describir. Llegan dos ofertas: una oferta barata a precio fijo de un nuevo participante y una oferta más cara de un operador establecido con registros auditados de limpieza. La líder de compras debe planificar la estrategia de compras, seleccionar tipos de contrato por elemento y desarrollar una solución de entrega que la junta pueda defender ante una auditoría.
+## Estrategia de adquisiciones y tipos de contrato
 
-## Lo que necesita saber
+### La planificación de adquisiciones parte de la necesidad y la realidad del mercado
 
-### La planificación de compras parte de la necesidad y la realidad del mercado
+**La planificación de adquisiciones parte de la necesidad y la realidad del mercado**: planificar adquisiciones inicia definiendo qué se debe obtener, en qué cantidades y calidades, y frente a qué capacidad real del mercado. El servicio requiere vehículos, tripulaciones, limpieza y coordinación central en nueve sedes con picos distintos. El análisis de mercado evalúa si existen proveedores capaces, cuánto cobran y dónde se concentra el riesgo de dependencia. Redactar requisitos sin mirar el mercado produce ofertas que prometen lo imposible. El plan también separa elementos: vehículos admiten compra o arrendamiento, tripulaciones exigen contratación de servicios y limpieza requiere niveles de servicio medibles. Las opciones de comprar, construir o asociarse se registran por elemento antes de endurecer pliegos.
 
-**La planificación de compras parte de la necesidad y la realidad del mercado**: Planificar las compras empieza por definir qué debe obtenerse, en qué cantidades y calidades y contra qué capacidad de mercado. El servicio de transporte necesita vehículos, tripulaciones, regímenes de limpieza y coordinación de sala de control en nueve sitios con patrones pico distintos. El análisis de mercado pregunta si existen proveedores capaces, qué cobran y dónde se concentra el riesgo de dependencia. Los requisitos escritos sin la realidad del mercado invitan a ofertas que prometen lo imposible y valoran la fantasía. El plan también separa elementos: los vehículos convienen a compra o arrendamiento, las tripulaciones convienen a la contratación de servicios y la limpieza conviene a niveles de servicio medibles. Las compensaciones entre comprar, construir y asociarse se registran por elemento antes de que los documentos de licitación endurezcan supuestos.
+Evalúe la planificación comprobando si necesidad, capacidad de mercado y opciones de comprar, construir o asociarse se registran por elemento.
 
-Juzgue la planificación según necesidad, capacidad de mercado y elecciones de comprar, construir o asociarse estén registrados por elemento.
+### El tipo de contrato asigna el riesgo de forma deliberada
 
-### El tipo de contrato asigna el riesgo deliberadamente
+**El tipo de contrato asigna el riesgo de forma deliberada**: el tipo de contrato preferido depende de dónde debe recaer el riesgo. Precio fijo conviene a salidas bien definidas y alcance estable, como suministro de vehículos según especificación. Costos reembolsables convienen a alcances inciertos donde el comprador necesita ver costos reales, como transiciones de demanda desconocida. Tiempo y materiales se ajusta a demanda variable en incrementos. Para el transporte, el servicio central usa precio fijo por viaje completado con créditos de servicio, mientras la cobertura de picos usa tarifas reembolsables contra costos auditados. Elegir el contrato más familiar para todo traslada riesgos con recargos punitivos o retiene riesgos imposibles de gestionar.
 
-**El tipo de contrato asigna el riesgo deliberadamente**: Los tipos de contrato preferidos siguen dónde debe residir el riesgo. El precio fijo conviene a salidas bien definidas con alcance estable, como el suministro de vehículos según especificación. El reembolsable conviene a un alcance incierto donde el comprador debe ver los costos reales, como el período de transición de demanda desconocida. El tiempo y materiales conviene a incrementos de demanda variable. Para el servicio de transporte, el servicio central en curso encaja en un precio fijo por viaje completado con créditos de servicio, mientras que la cobertura de picos de demanda encaja en tasas reembolsables contra costos auditados. Elegir el tipo de contrato familiar más barato para todo transfiere riesgos que el proveedor valora punitivamente o retiene riesgos que el comprador no puede gestionar. La asignación es estrategia, no texto estándar.
-
-Juzgue la selección de contratos según cada elemento declare qué riesgos se mueven, cuáles permanecen y por qué.
+Evalúe la selección comprobando si cada elemento indica qué riesgos se trasladan, cuáles se retienen y por qué.
 
 ### La selección de proveedores pondera valor, no solo precio
 
-**La selección de proveedores pondera valor, no solo precio**: Evaluar las ofertas solo por precio compra la interpretación más barata de la especificación. La oferta baja del nuevo participante supone tripulaciones austeras y limpieza ligera, exactamente los comportamientos que el servicio no puede tolerar. Los criterios de evaluación publicados de antemano puntúan precio, evidencia de tiempo de respuesta, historial de auditoría de limpieza, resiliencia de dotación y credibilidad de transición. Las comprobaciones de referencias con clientes existentes portan un peso proporcionado al riesgo. El registro de la junta muestra al operador establecido ganando por valor total pese al precio mayor, con la puntuación preservada para auditoría. Publicar criterios antes de que lleguen las ofertas también disciplina a los evaluadores: desplazar prioridades a mitad de la evaluación para favorecer a un proveedor preferido se vuelve visible y, por tanto, raro.
+**La selección de proveedores pondera valor, no solo precio**: evaluar ofertas solo por precio compra la interpretación más barata de la especificación. La oferta baja del nuevo entrante asume tripulaciones ajustadas y limpieza ligera, justo las conductas intolerables. Los criterios publicados de antemano califican precio, evidencia de tiempos de respuesta, historial de auditorías de limpieza, resiliencia de personal y credibilidad de transición. Las referencias con clientes actuales pesan en proporción al riesgo. El registro muestra al operador consolidado ganando por valor total pese a mayor precio, preservando los puntajes para auditoría. Publicar criterios antes de recibir ofertas evita cambiar prioridades a mitad del proceso para favorecer a alguien.
 
-Juzgue la selección según los criterios se publicaron antes de las ofertas y la puntuación se preservó para auditoría.
+Evalúe la selección comprobando si los criterios se publicaron antes de las ofertas y los puntajes se conservan para auditoría.
 
-### La solución de entrega une las compras con las operaciones
+### La solución de entrega une compras con operación
 
-**La solución de entrega une las compras con las operaciones**: Desarrollar una solución de entrega significa diseñar cómo funcionará realmente el servicio comprado: cronograma de movilización, roles de gestión contractual, medición del desempeño, productos de informes y disposiciones de salida desde el día uno. La solución de transporte nombra una gerente de contratos en la junta de salud, revisiones operativas semanales durante el primer trimestre, informes mensuales de servicio contra medidas de respuesta y limpieza y un régimen de intervención si los tiempos de respuesta incumplen umbrales dos veces. Los objetivos de compras se verifican después contra estas medidas, no contra la ceremonia de firma. Planificar la relación operativa durante las compras impide el patrón común donde un contrato bien licitado aterriza en una organización sin capacidad para gestionarlo.
+**La solución de entrega une compras con operación**: desarrollar la solución de entrega significa diseñar cómo operará realmente el servicio adquirido: cronograma de movilización, roles de gestión contractual, medición de desempeño, informes y cláusulas de salida desde el día uno. La solución nombra un administrador de contrato en la junta, revisiones semanales durante el primer trimestre, informes mensuales frente a métricas de respuesta y limpieza, y un régimen de intervención si los tiempos de respuesta incumplen dos veces los umbrales. Los objetivos de compras se verifican luego contra estas medidas y no contra la ceremonia de firma. Diseñar la relación operativa evita que un buen contrato caiga en una organización incapaz de gestionarlo.
 
-Juzgue la solución según movilización, roles de gestión, medidas y salida se diseñen antes de la adjudicación.
+Evalúe la solución comprobando si movilización, roles de gestión, medidas y salida se diseñan antes de adjudicar.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la estrategia de compras y el registro de evaluación y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Asignación del riesgo de entrega entre comprador y vendedor
 
-## Cómo funciona en la práctica
+Planifique la estrategia de adquisiciones, mezcla contractual y evaluación de proveedores del transporte de pacientes.
 
-Planifique la estrategia de compras de transporte de pacientes, la mezcla de contratos y la evaluación de proveedores para la junta de salud.
-
-1. Defina los requisitos por elemento: vehículos, tripulaciones, limpieza, cobertura de picos, coordinación de control, en nueve sitios.
-2. Analice la capacidad del mercado y registre las elecciones de comprar, construir o asociarse con riesgos de dependencia por elemento.
-3. Asigne tipos de contrato por elemento con asignación de riesgos declarada: precio fijo, reembolsable y créditos de servicio.
-4. Publique criterios y pesos de evaluación antes de la licitación: precio, evidencia de respuesta, auditorías de limpieza, resiliencia, transición.
-5. Puntúe ambas ofertas contra los criterios, ejecute referencias y preserve el registro de puntuación para auditoría.
-6. Diseñe la solución de entrega: cronograma de movilización, rol de gerente de contratos, medidas de servicio, informes, intervención y salida.
+1. Defina requisitos por elemento: vehículos, tripulaciones, limpieza, cobertura de picos y coordinación central en nueve sedes.
+2. Analice la capacidad del mercado y registre opciones de comprar, construir o asociarse con riesgos de dependencia.
+3. Asigne tipos de contrato por elemento con asignación explícita de riesgo: precio fijo, reembolsable y créditos de servicio.
+4. Publique criterios y pesos antes de licitar: precio, evidencia de respuesta, auditorías de limpieza, resiliencia y transición.
+5. Califique ambas ofertas, verifique referencias y conserve el registro de puntuación para auditoría.
+6. Diseñe la solución de entrega: movilización, rol del administrador contractual, métricas, informes, intervención y salida.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+estrategia de adquisiciones (extracto)
+vehículos: suministro a precio fijo según especificación, riesgo de defectos al proveedor
+viajes centrales: precio fijo por viaje completado, créditos por incumplimiento de respuesta
+cobertura de picos: reembolsable contra costos auditados, tarifario acordado
+limpieza: estándar medible, auditoría mensual, régimen de créditos
+base de adjudicación: puntaje de valor total, operador consolidado, registro conservado
 ```
 
-La estrategia rechaza una forma contractual única para riesgos distintos. El suministro de vehículos puede ser fijo porque la especificación es estable, mientras que la demanda pico permanece reembolsable porque nadie puede pronosticar honestamente los picos de invierno. Valorar los viajes con créditos de servicio convierte las promesas de respuesta en incentivos conducidos. La puntuación preservada protege la decisión de la junta de que la oferta más barata perdió por resiliencia y evidencia de auditoría, que es el tipo de decisión que las auditorías existen para probar.
+La estrategia rechaza un contrato único para riesgos distintos. El suministro de vehículos puede ser fijo porque su especificación es estable, mientras los picos siguen siendo reembolsables porque nadie predice con honestidad las alzas de invierno. Vincular viajes con créditos de servicio convierte las promesas de respuesta en incentivos reales. Conservar la puntuación respalda la decisión de que la oferta barata perdió en resiliencia y evidencia de auditoría.
 
-| Elemento | Forma contractual | Riesgo movido |
+| Elemento | Modalidad contractual | Riesgo trasladado |
 |---|---|---|
 | Vehículos | Suministro a precio fijo | Defectos al proveedor |
 | Viajes centrales | Fijo por viaje más créditos | Desempeño de respuesta |
 | Cobertura de picos | Costos auditados reembolsables | Volumen de demanda compartido |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
-- **Especificar sin la realidad del mercado.** Los requisitos imposibles cosechan ofertas fantasía valoradas para fracasar.
-- **Un tipo de contrato para todo.** Las formas familiares asignan mal el riesgo en ambas direcciones a la vez.
-- **Evaluación solo por precio.** La interpretación más barata de limpieza y tripulaciones es el servicio que usted recibirá.
-- **Criterios inventados después de las ofertas.** La ponderación posterior para favorecer a un licitante destruye la defensa ante auditoría.
-- **Adjudicar sin diseño operativo.** Los contratos sin gestión derivan hasta que el incumplimiento es la primera conversación.
+- **Especificar sin realidad de mercado.** Requisitos imposibles cosechan ofertas ficticias destinadas a fallar.
+- **Un tipo de contrato para todo.** Esquemas familiares asignan mal el riesgo en ambos sentidos.
+- **Evaluar solo por precio.** La interpretación más barata de limpieza y tripulación es el servicio que recibirá.
+- **Criterios inventados tras recibir ofertas.** Recalibrar pesos para favorecer a un postor destruye la defensa en auditoría.
+- **Adjudicar sin diseño operativo.** Los contratos sin gestión derivan hasta que el incumplimiento abre la conversación.
 
-## Enfoque del examen
+```oca-lab
+{
+  "id": "pmp-l-prc-5-contract-choice",
+  "type": "branch",
+  "title": "Elija el tipo de contrato de adquisición adecuado",
+  "prompt": "Asigne adecuadamente la incertidumbre del alcance y el riesgo financiero entre comprador y vendedor.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "start": "p1",
+  "nodes": {
+    "p1": {
+      "prompt": "Los requisitos están completamente definidos y son estables, y su organización desea máxima previsibilidad de costos. ¿Qué tipo de contrato encaja?",
+      "choices": [
+        {
+          "label": "Precio Fijo Firme (FFP)",
+          "next": "p2",
+          "verdict": "best",
+          "outcome": "Riesgo de costo del comprador minimizado",
+          "explain": "FFP traslada la mayor parte del riesgo de sobrecosto al vendedor cuando el alcance está claramente especificado."
+        },
+        {
+          "label": "Costo Más Honorario Fijo (CPFF)",
+          "verdict": "avoid",
+          "outcome": "Expone al comprador a costos abiertos",
+          "explain": "Los contratos de costos reembolsables dejan al comprador asumiendo el riesgo de sobrecosto cuando el alcance ya está claro."
+        }
+      ]
+    },
+    "p2": {
+      "prompt": "Un equipo de I+D necesita dos ingenieros especialistas en IA rápidamente para trabajo exploratorio cuyo alcance exacto evolucionará semanalmente. ¿Qué tipo de contrato encaja mejor?",
+      "choices": [
+        {
+          "label": "Tiempo y Materiales (T&M) con un tope máximo",
+          "verdict": "best",
+          "outcome": "Flexible con resguardos presupuestarios",
+          "explain": "T&M admite alcance evolutivo mientras el tope protege al comprador contra gastos descontrolados."
+        },
+        {
+          "label": "Precio Fijo Firme sin fase de descubrimiento",
+          "verdict": "avoid",
+          "outcome": "Genera órdenes de cambio constantes",
+          "explain": "Los contratos de precio fijo en trabajo exploratorio indefinido provocan disputas y fuertes recargos."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Planifique las compras desde la necesidad y la capacidad de mercado, elemento por elemento.
-- Elija tipos de contrato por asignación deliberada de riesgos, declarada por elemento.
-- Publique los criterios de evaluación antes de la licitación y preserve la puntuación para auditoría.
-- Diseñe movilización, gestión contractual, medidas y salida antes de la adjudicación.
+:::predict Antes de emitir una Solicitud de Propuestas (RFP), un equipo nota que la mitad desea construir internamente el módulo analítico y la otra mitad comprar una herramienta SaaS. ¿Qué análisis va primero?
+Un análisis estructurado de **hacer o comprar** comparando costo total del ciclo de vida, diferenciación estratégica, cumplimiento de seguridad y residencia de datos, huella de sostenibilidad, dependencia de proveedor y capacidad interna de mantenimiento.
+:::
 
-## Resumen
+:::warning Alinee los incentivos contractuales con los resultados deseados
+Un contrato de precio fijo mal redactado invita a órdenes de cambio defensivas cuando evolucionan los requisitos, mientras que un contrato de tiempo y materiales sin tope traslada todo el riesgo de ineficiencia al comprador. Vincule los hitos de pago con la aceptación verificada de entregables.
+:::
 
-- La planificación de compras parte de la necesidad y la realidad del mercado: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El tipo de contrato asigna el riesgo deliberadamente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La selección de proveedores pondera valor, no solo precio: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La solución de entrega une las compras con las operaciones: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje la estrategia de compras y el registro de evaluación en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Evaluación de sostenibilidad y riesgo de IA en proveedores
+
+Las evaluaciones modernas de adquisiciones consideran más que el precio más bajo. Califique a los proveedores candidatos en capacidad técnica, referencias de entrega, certificaciones de seguridad, términos de protección de datos, prácticas de transparencia en IA y compromisos de sostenibilidad ambiental para proteger la reputación organizacional a largo plazo junto con el costo unitario.
+
+### Evidencia de adjudicación y controles de servicio para los nueve hospitales
+
+El responsable de compras debe convertir la estrategia en un registro de decisión que vincule cada promesa calificada con una verificación operativa. Antes de emitir el pliego, la junta confirma que la definición de viaje especifique la marca de tiempo de despacho, el reloj de respuesta, las condiciones aprobadas de pausa y el sistema fuente que mide incumplimientos. Una frase como "respuesta oportuna" no sostiene un crédito de servicio. Lo mismo vale para la limpieza: defina el proceso requerido, la evidencia que debe conservarse, quién muestrea el trabajo y cómo se repite una auditoría fallida. Estos detalles permiten que ambos postores coticen el mismo requisito y que el administrador contractual aplique la cláusula de manera consistente tras adjudicar.
+
+La comparación de ofertas debe conservar los pesos publicados, la puntuación de cada evaluador, la evidencia de respaldo y la resolución de diferencias relevantes. El precio más alto del operador consolidado solo es defendible si el registro demuestra cómo su historial verificado de limpieza y dotación de fines de semana compensan la diferencia según las prioridades de la junta. Una llamada de referencia debe verificar volumen comparable, cobertura de fines de semana, manejo de incidentes y confiabilidad de registros, sin volverse un criterio extra informal introducido tras cerrar las ofertas. Si falta evidencia, registre esa brecha y califíquela según el método publicado en vez de llenarla con supuestos.
+
+Para la transición, el administrador contractual debe fijar una puerta de preparación antes del primer viaje real: contactos nombrados de despacho en los nueve hospitales, turnos aprobados, registros de vehículos y limpieza, ruta de escalada y una prueba del flujo de informes. La revisión semanal del primer trimestre compara luego resultados reales de respuesta y limpieza contra las medidas definidas. Un incumplimiento repetido sigue los pasos acordados de mejora y créditos. Los derechos de intervención se reservan al umbral y autoridad documentados, no como sustituto de la gestión cotidiana. Al cierre de cada revisión, la junta recibe decisión, propietario, fecha límite y evidencia necesaria para cerrar. Esto hace verificable la solución desde la movilización hasta la salida.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Planificar adquisiciones desde la necesidad y la capacidad de mercado, elemento por elemento.
+- Elegir tipos de contrato por asignación deliberada de riesgo, declarada por elemento.
+- Publicar criterios de evaluación antes de licitar y conservar la puntuación para auditoría.
+- Diseñar movilización, gestión contractual, medidas y salida antes de adjudicar.
+:::

@@ -1,91 +1,118 @@
 ---
 id: pmp-l-prc-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-6]
 lang: es
-title: "Planificar y gestionar finanzas: necesidades, reservas y rastreo"
-summary: "Analice las necesidades financieras, cuantifique las reservas y planifique el rastreo y los informes del gasto para el ciclo de vida."
+title: "Planificar y gestionar finanzas: necesidades, reservas y seguimiento"
+summary: "Analice necesidades financieras, cuantifique reservas y planifique el seguimiento e informes de gasto del ciclo de vida."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Una universidad construye una ampliación de laboratorio de investigación con un fondo de subvención fijo. La subvención cubre construcción y equipos, excluye costos operativos tras la apertura y vence si no se gasta en treinta meses. El líder financiero advierte que la estimación no muestra contingencia visible, los precios de equipos fluctúan con el tipo de cambio y tres fuentes de financiamiento informan gastos en ciclos distintos. El gerente del proyecto debe analizar las necesidades financieras del ciclo de vida, cuantificar con transparencia reservas de contingencia y gestión, y planificar un seguimiento e informes de gasto confiables para el financiador, la universidad y el equipo.
+:::
 
-Una universidad construye una extensión de laboratorio de investigación con un sobre de subvención fijo. La subvención cubre construcción y equipamiento, excluye costos operativos posteriores a la apertura y vence si no se gasta en treinta meses. La líder de finanzas advierte que la estimación no porta contingencia visible, los precios de equipamiento fluctúan con los tipos de cambio y tres flujos de financiamiento informan el gasto en tres ciclos distintos. La gerente del proyecto debe analizar las necesidades financieras en el ciclo de vida, cuantificar la contingencia y las reservas de gestión transparentemente y planificar el rastreo y los informes del gasto en los que el organismo de subvención, la universidad y el equipo del proyecto puedan apoyarse.
-
-## Lo que necesita saber
+## Necesidades de financiamiento, reservas y líneas base de costo
 
 ### El análisis de necesidades financieras cubre todo el ciclo de vida
 
-**El análisis de necesidades financieras cubre todo el ciclo de vida**: Planificar las finanzas empieza por identificar cada necesidad de financiamiento desde la iniciación hasta el cierre y más allá: construcción, equipamiento, dotación durante la entrega, transición y los costos operativos que la subvención excluye deliberadamente. El caso del laboratorio esconde una trampa aquí. La subvención financia el edificio y el equipo, mientras que la universidad debe financiar técnicos y consumibles desde el mes treinta y uno, una necesidad que el plan financiero debe aflorar en la aprobación en lugar de descubrirla en la apertura. El análisis de necesidades también mapea fuentes de financiamiento, condiciones, reglas de vencimiento y obligaciones de informes por fuente. Un proyecto que conoce su costo total pero no sus condiciones de financiamiento todavía fracasa, normalmente en el momento en que vence una tranche no gastada o se incumple una condición.
+**El análisis de necesidades financieras cubre todo el ciclo de vida**: planificar finanzas inicia identificando cada necesidad desde el inicio hasta el cierre y más allá: construcción, equipos, personal durante la entrega, transición y costos operativos excluidos expresamente por la subvención. El caso oculta una trampa: la subvención financia edificio y equipos, mientras la universidad debe costear técnicos y consumibles desde el mes treinta y uno, algo que debe aflorar en la aprobación y no al abrir. También mapea fuentes, condiciones, reglas de vencimiento y obligaciones de reporte por fuente. Un proyecto que conoce su costo total pero desconoce condiciones de financiamiento falla cuando vence un tramo sin gastar o se incumple una condición.
 
-Juzgue el análisis según necesidades del ciclo de vida, condiciones de financiamiento y costos operativos excluidos estén todos enumerados.
+Evalúe el análisis comprobando si necesidades del ciclo de vida, condiciones de financiamiento y costos operativos excluidos aparecen todos listados.
 
 ### Las reservas cuantifican la incertidumbre en lugar de ocultarla
 
-**Las reservas cuantifican la incertidumbre en lugar de ocultarla**: La reserva de contingencia cubre riesgos identificados e incertidumbre de estimación dentro del alcance del proyecto, cuantificada desde el registro de riesgos y los rangos de estimación. La reserva de gestión cubre los desconocidos fuera de la autoridad de la gerente del proyecto, mantenida por la gobernanza superior. Para el laboratorio, los elementos de riesgo valorados como las condiciones del suelo y el movimiento cambiario del equipamiento justifican una contingencia cuantificada mantenida visiblemente en el presupuesto, mientras que la reserva de gestión reside en el comité de finanzas de la universidad para su liberación por decisión. El método de cuantificación importa: el valor monetario esperado suma probabilidad por impacto para riesgos valorados y los rangos de estimación añaden un subsidio de confianza. La contingencia oculta repartida en cada línea impide que la gobernanza vea qué protección existe y en qué ya se gastó.
+**Las reservas cuantifican la incertidumbre en lugar de ocultarla**: la reserva de contingencia cubre riesgos identificados e incertidumbre de estimación dentro del alcance, cuantificada desde el registro de riesgos y rangos de estimación. La reserva de gestión cubre lo desconocido desconocido fuera de la autoridad del gerente del proyecto, retenida por la gobernanza superior. En el laboratorio, riesgos valorados como condiciones del suelo y fluctuación cambiaria justifican una contingencia visible dentro del presupuesto, mientras la reserva de gestión queda bajo el comité financiero universitario. El valor monetario esperado suma probabilidad por impacto y los rangos añaden margen de confianza. Ocultar contingencia repartida en cada partida impide ver qué protección existe y en qué se ha gastado.
 
-Juzgue las reservas según la contingencia se cuantifique desde los riesgos, la reserva de gestión se mantenga por separado y la autoridad de liberación esté declarada.
+Evalúe las reservas comprobando si la contingencia se cuantifica desde riesgos, la reserva de gestión se mantiene aparte y se indica la autoridad de liberación.
 
-### El rastreo del gasto se planifica antes de que se mueva el dinero
+### El seguimiento del gasto se planifica antes de mover dinero
 
-**El rastreo del gasto se planifica antes de que se mueva el dinero**: Rastrear el gasto durante el ciclo de vida significa decidir de antemano qué se registra, cuándo, por quién y contra qué línea base. El laboratorio fija rastreo semanal de compromisos para pedidos de construcción, informes mensuales de valor ganado una vez con línea base y comprobaciones trimestrales de condiciones de subvención por flujo de financiamiento. El diseño de rastreo incluye el mapeo del plan de cuentas entre paquetes de trabajo del proyecto y códigos del sistema financiero, para que los informes del proyecto y los libros contables concilien sin traducción manual cada mes. Anticipar futuros desafíos financieros pertenece también al plan: los pedidos de equipamiento colocados tarde en la ventana de subvención arriesgan el vencimiento, una restricción de tiempo visible solo cuando el plan de gasto y el calendario de subvención se revisan juntos.
+**El seguimiento del gasto se planifica antes de mover dinero**: rastrear el gasto a lo largo del ciclo de vida implica decidir antes qué se registra, cuándo, quién lo hace y contra qué línea base. El laboratorio fija seguimiento semanal de compromisos para órdenes de obra, valor ganado mensual tras fijar línea base y revisiones trimestrales de condiciones de subvención por fuente. Incluye el mapeo contable entre paquetes de trabajo y códigos financieros para conciliar informes y libros sin traducción manual cada mes. También anticipa retos futuros: pedidos de equipo tardíos arriesgan vencimiento de la subvención, visible solo al superponer plan de gasto y calendario del fondo.
 
-Juzgue el rastreo según cadencia, línea base, mapeo de conciliación y riesgos de vencimiento se diseñen antes del primer gasto.
+Evalúe el seguimiento comprobando si cadencia, línea base, mapeo de conciliación y riesgos de vencimiento se diseñan antes del primer gasto.
 
-### Los informes financieros sirven a las decisiones en cada nivel de gobernanza
+### Los informes financieros sirven a las decisiones de cada nivel de gobernanza
 
-**Los informes financieros sirven a las decisiones en cada nivel de gobernanza**: Los informes financieros planeados producen productos distintos para decisiones distintas. El equipo del proyecto necesita datos semanales de compromisos y pronóstico para gestionar pedidos. El comité de finanzas de la universidad necesita varianza mensual contra la línea base con el estado de reservas. El organismo de subvención necesita cumplimiento trimestral de condiciones y gasto por categoría elegible. Un informe no puede servir a los tres y forzarlo a hacerlo garantiza detalle faltante donde muerden las decisiones. El plan de informes nombra cada producto, su audiencia, plantilla, fecha y conciliación con el libro contable. Cuando los informes se planifican así, finanzas deja de ser el departamento que anuncia sorpresas y se convierte en el sistema de alerta temprana con el que el proyecto gestiona.
+**Los informes financieros sirven a las decisiones de cada nivel de gobernanza**: la presentación financiera planificada entrega productos distintos para decisiones distintas. El equipo necesita datos semanales de compromisos y pronóstico para gestionar pedidos. El comité financiero necesita desviación mensual contra línea base y estado de reservas. El ente otorgante necesita cumplimiento trimestral y gasto por categoría elegible. Un único informe no sirve a los tres. El plan nombra cada producto, audiencia, plantilla, fecha y conciliación con el libro mayor. Así finanzas deja de anunciar sorpresas y se convierte en alerta temprana para gestionar el proyecto.
 
-Juzgue los informes según cada nivel de gobernanza reciba un producto nombrado en una fecha fija conciliado con el libro contable.
+Evalúe los informes comprobando si cada nivel de gobernanza recibe un producto nombrado en fecha fija conciliado con el libro mayor.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del plan financiero con reservas y diseño de rastreo y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Separación entre reserva de contingencia y de gestión
 
-## Cómo funciona en la práctica
+Construya el plan financiero de la ampliación del laboratorio: necesidades, reservas, cadencia de seguimiento y productos de informe.
 
-Construya el plan financiero de la extensión del laboratorio: necesidades, reservas, cadencia de rastreo y productos de informes.
-
-1. Enumere las necesidades de financiamiento del ciclo de vida, incluidos la transición y los costos operativos posteriores a la apertura excluidos de la subvención.
-2. Mapee cada fuente de financiamiento con condiciones, categorías elegibles, obligaciones de informes y fechas de vencimiento.
-3. Cuantifique la contingencia desde los riesgos valorados y los rangos de estimación y coloque la reserva de gestión con su autoridad de liberación.
-4. Diseñe el rastreo del gasto: mapeo de paquetes de trabajo al libro contable, compromisos semanales, valor ganado mensual, comprobaciones trimestrales de condiciones.
-5. Superponga el plan de gasto al calendario de vencimiento de la subvención y señale los riesgos de pedidos tardíos con propietarios.
-6. Defina tres productos de informes para equipo, comité de finanzas y organismo de subvención con plantillas y fechas.
+1. Liste necesidades de todo el ciclo de vida, incluidos transición y costos operativos posteriores excluidos de la subvención.
+2. Mapee cada fuente de financiamiento con condiciones, categorías elegibles, reportes obligatorios y fechas de vencimiento.
+3. Cuantifique la contingencia desde riesgos valorados y rangos, y asigne la reserva de gestión a su autoridad de liberación.
+4. Diseñe el seguimiento: mapeo paquete a libro mayor, compromisos semanales, valor ganado mensual y controles trimestrales.
+5. Superponga el plan de gasto sobre el calendario de vencimiento de subvención señalando riesgos tardíos con propietarios.
+6. Defina tres productos de informe para equipo, comité financiero y ente otorgante con plantillas y fechas.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+plan financiero (extracto)
+línea base de construcción: 6.2m en 3 fuentes de financiamiento, condiciones mapeadas por fuente
+contingencia: 420k cuantificada desde registro de riesgos, dentro de línea base, liberada por junta del proyecto
+reserva de gestión: 250k retenida por comité financiero, liberación solo por decisión
+costos operativos desde mes 31: excluidos de subvención, documento presupuestario universitario mes 18
+seguimiento: compromisos semanales, valor ganado mensual, revisiones trimestrales de subvención
 ```
 
-El plan vuelve visible la protección. La contingencia cuantificada desde los riesgos valorados puede defenderse línea por línea, mientras que la reserva de gestión mantenida fuera de la autoridad del proyecto detiene el asalto silencioso. La línea de costo operativo impide la trampa clásica del día de apertura donde un edificio financiado carece de técnicos financiados. Superponer el momento del gasto al vencimiento de la subvención convierte un calendario financiero en una restricción de entrega que el equipo puede gestionar.
+El plan hace visible la protección. La contingencia cuantificada desde riesgos puede defenderse partida por partida, mientras la reserva de gestión fuera de la autoridad del proyecto evita usos silenciosos. La línea operativa previene la trampa de inaugurar un edificio financiado sin técnicos financiados. Superponer tiempos de gasto y vencimiento convierte un calendario financiero en restricción gestionable.
 
-| Reserva | Mantiene para | Liberada por |
+| Reserva | Cubre | Liberada por |
 |---|---|---|
-| Contingencia 420k | Riesgos valorados dentro del alcance | Junta del proyecto |
-| Gestión 250k | Desconocidos | Comité de finanzas |
-| Presupuesto operativo | Costos posteriores a la apertura | Ciclo universitario |
+| Contingencia 420k | Riesgos valorados en alcance | Junta del proyecto |
+| Gestión 250k | Desconocidos desconocidos | Comité financiero |
+| Presupuesto operativo | Costos tras apertura | Ciclo universitario |
 
-## Errores comunes
+## Trampas de entrega que conviene vigilar
 
-- **Financiar solo la construcción.** Los costos operativos excluidos se convierten en una crisis del día de apertura.
-- **Contingencia oculta.** Los subsidios repartidos no pueden defenderse, rastrearse ni liberarse racionalmente.
-- **Reservas sin autoridad.** Las reservas sin propietario las gasta quien grite primero.
-- **Rastreo diseñado después.** Los códigos no conciliados del proyecto y el libro contable desperdician cada cierre de mes.
-- **Ignorar el vencimiento de la subvención.** Los pedidos tardíos contra tranches que vencen dejan dinero varado mientras las necesidades permanecen.
+- **Financiar solo la construcción.** Costos operativos excluidos se convierten en crisis de inauguración.
+- **Contingencia oculta.** Márgenes diluidos no pueden defenderse, rastrearse ni liberarse con lógica.
+- **Reservas sin autoridad.** Reservas sin propietario se gastan por quien pide primero.
+- **Seguimiento diseñado tarde.** Códigos sin conciliar consumen tiempo en cada cierre mensual.
+- **Ignorar vencimiento de subvención.** Pedidos tardíos dejan fondos perdidos mientras siguen existiendo necesidades.
 
-## Enfoque del examen
+:::predict Un gerente de proyecto necesita cubrir el costo de una sorpresa regulatoria **desconocida desconocida** que nunca se identificó en el registro de riesgos. ¿Qué reserva la cubre?
+La **reserva de gestión**. Recuerde: la **reserva de contingencia** está *dentro* de la línea base de costos para riesgos identificados (`conocidos desconocidos`); la **reserva de gestión** está *fuera* de la línea base (forma parte del presupuesto total) y requiere aprobación del patrocinador o gobernanza formal.
+:::
 
-- Analice las necesidades del ciclo de vida con las condiciones de financiamiento y los costos excluidos declarados.
-- Cuantifique la contingencia desde los riesgos y mantenga la reserva de gestión por separado con autoridad de liberación nombrada.
-- Planifique cadencia de rastreo, línea base y conciliación contable antes del primer gasto.
-- Anticipe el vencimiento y los futuros desafíos financieros en la superposición del plan de gasto.
+:::warning Separe límites de financiamiento del valor ganado total
+Aunque un proyecto se mantenga bajo su presupuesto anual total, superar un **límite trimestral de financiamiento** puede detener pagos a proveedores. Concilie pronto los planes de gasto por periodo con los calendarios de flujo de caja de finanzas.
+:::
 
-## Resumen
+### Revisión temprana de líneas base de costo con finanzas
 
-- El análisis de necesidades financieras cubre todo el ciclo de vida: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las reservas cuantifican la incertidumbre en lugar de ocultarla: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El rastreo del gasto se planifica antes de que se mueva el dinero: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Los informes financieros sirven a las decisiones en cada nivel de gobernanza: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el plan financiero con reservas y diseño de rastreo en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Valide tratamientos contables (CapEx frente a OpEx), supuestos cambiarios, ajustes inflacionarios y calendarios de pago antes de fijar la línea base. Detectar pronto impuestos, licencias o variabilidad en nube mantiene el uso de reservas centrado en riesgos reales de entrega y no en descuidos básicos de presupuesto.
+
+### Concilie la subvención de 30 meses con la decisión operativa del mes 18
+
+El líder financiero debe mantener tres montos separados en el paquete de aprobación: la línea base de construcción y equipos de $6.2 millones, la contingencia de $420,000 dentro de esa línea base y la reserva de gestión separada de $250,000. La contingencia no es autoridad adicional sobre los $6.2 millones. Su respaldo se vincula al registro de riesgos, incluyendo suelo y tipo de cambio, con probabilidad, impacto, propietario y exposición restante. Si ocurre un riesgo, registre el retiro real y actualice estimación y saldo. No reetiquete un aumento de alcance no aprobado como contingencia. La reserva de gestión permanece bajo control del comité financiero.
+
+Un mapa de financiamiento debe conciliar la línea base con las tres fuentes sin suponer reglas idénticas. Para cada fuente, muestre gasto comprometido y proyectado, categorías elegibles, ciclo de informe, condición de vencimiento y persona que certifica el reclamo. Los compromisos semanales permiten ver órdenes antes de recibir facturas. El valor ganado mensual y la conciliación contable comprueban si el avance respalda el pronóstico. Las revisiones trimestrales confirman gasto elegible y evidencia mientras aún cabe corregir codificaciones. Un informe de desviación debe distinguir un cambio real de costo frente a un desfase temporal entre periodos.
+
+La subvención vence si quedan fondos elegibles sin gastar tras el mes 30, pero evitar el vencimiento no justifica pedidos prematuros o innecesarios. Superponga plazos de compra, entregas, puertas de aceptación y ciclos de factura sobre el calendario del fondo. Un equipo que llega tras el periodo elegible es riesgo material aunque la orden salga antes. Asigne propietario y fecha a cada paquete en riesgo y escale cuando el pronóstico no alcance entrega y aceptación.
+
+El documento separado de costos operativos vence en el mes 18, doce meses antes del fin de la subvención. Debe identificar técnicos, consumibles, soporte y ruta de financiamiento universitario con propietario y fecha de aprobación. No es solicitud de reserva ni debe ocultarse en contingencia de obra. El informe mensual útil muestra entonces pronóstico de construcción, contingencia usada y restante, solicitudes de reserva de gestión pendientes, condiciones de subvención, compromisos sensibles al vencimiento y estado del documento del mes 18.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Analizar necesidades del ciclo de vida indicando condiciones de financiamiento y costos excluidos.
+- Cuantificar contingencia desde riesgos y mantener aparte la reserva de gestión con autoridad nombrada.
+- Planificar cadencia de seguimiento, línea base y conciliación contable antes del primer gasto.
+- Anticipar vencimientos y retos financieros futuros al superponer gasto y calendario.
+:::

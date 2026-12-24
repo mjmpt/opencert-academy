@@ -1,91 +1,112 @@
 ---
 id: pmp-l-ppl-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
 lang: es
 title: "Ayudar a asegurar la transferencia de conocimiento"
-summary: "Identifique el conocimiento crítico, recopílelo de las personas adecuadas y construya un entorno donde ocurra la transferencia."
+summary: "Identifique el conocimiento crítico, recopílelo de las personas adecuadas y construya un entorno donde la transferencia ocurra."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Una empresa de agua reemplaza su sistema de supervisión de la sala de control. Dos operadores veteranos poseen conocimiento no documentado sobre el comportamiento de las bombas durante tormentas, particularidades de válvulas en la sección más antigua de la red y la secuencia manual de respaldo cuando cae la telemetría. Uno se jubila en cinco semanas. El proyecto construye el nuevo sistema en plazo mientras el conocimiento que garantiza la seguridad durante la primera temporada de tormentas sigue en dos cabezas y una libreta llena de abreviaturas. El gerente del proyecto debe identificar el conocimiento crítico, recopilarlo en forma utilizable con los operadores y crear arreglos de trabajo donde la transferencia continúe tras la puesta en marcha en lugar de terminar en la entrega.
+:::
 
-Una empresa de agua reemplaza el sistema de supervisión de su sala de control. Dos operadores veteranos poseen conocimiento no documentado sobre el comportamiento de bombas durante tormentas, las particularidades de válvulas en la sección más antigua de la red y la secuencia manual de respaldo cuando la telemetría cae. Uno se jubila en cinco semanas. El proyecto construye el sistema nuevo según el cronograma mientras el conocimiento que lo mantiene seguro durante la primera temporada de tormentas reside en dos cabezas y un cuaderno de abreviaturas. La gerente del proyecto debe identificar el conocimiento crítico, recopilarlo en forma utilizable con los operadores y crear arreglos de trabajo donde la transferencia continúe después de la salida en vivo en lugar de terminar en la entrega.
+## Diseño de una transferencia eficaz de conocimiento
 
-## Lo que necesita saber
+### El conocimiento crítico se identifica por consecuencia, no por volumen
 
-### El conocimiento crítico se encuentra por consecuencia, no por volumen
+**El conocimiento crítico se identifica por consecuencia, no por volumen**: no todo conocimiento tiene el mismo peso. El gerente identifica el conocimiento crítico preguntando qué falla haría daño: qué criterio no documentado evita inundaciones, pérdida de servicio u operación insegura si su titular falta mañana. La secuenciación de bombas en tormenta y el respaldo de telemetría califican. Las preferencias de formato de informe no. Una prueba simple de criticidad lista cada elemento, la consecuencia de su ausencia, cuántas personas lo poseen y la fecha en que el titular deja de estar disponible. Esa prueba concentra el escaso esfuerzo de transferencia donde la ausencia es peligrosa. También protege a los expertos de solicitudes interminables sobre trivialidades, que suelen convertir a titulares dispuestos en personas reacias.
 
-**El conocimiento crítico se encuentra por consecuencia, no por volumen**: No todo el conocimiento importa por igual. La gerente identifica el conocimiento crítico preguntando qué falla dolería: qué juicio no documentado impide inundaciones, pérdida de servicio u operación insegura si su titular está ausente mañana. La secuenciación de bombas en tormentas y el respaldo de telemetría califican. Las preferencias de formato de informes no. Una prueba simple de criticidad enumera cada elemento de conocimiento, la consecuencia de su ausencia, cuántas personas lo poseen y la fecha en que el titular deja de estar disponible. Esa prueba concentra el escaso esfuerzo de transferencia donde la ausencia es peligrosa. También protege a los expertos de solicitudes interminables de documentación sobre trivialidades, que es como los titulares dispuestos se vuelven reacios.
-
-Juzgue la identificación según cada elemento enumere consecuencia de la ausencia, titulares y fecha de indisponibilidad.
+Evalúe la identificación comprobando si cada elemento lista consecuencia de ausencia, titulares y fecha de indisponibilidad.
 
 ### Recopilar significa sesiones de trabajo y artefactos probados
 
-**Recopilar significa sesiones de trabajo y artefactos probados**: El conocimiento de los practicantes se transfiere mejor en sesiones de trabajo vinculadas a tareas reales, no en cuestionarios de jubilación. La empresa ejecuta recorridos de escenarios de tormenta donde cada veterano narra un incidente pasado mientras un sucesor opera las pantallas nuevas, y el resultado de la sesión es un procedimiento probado de respaldo con capturas del sistema en vivo. Las entradas abreviadas del cuaderno se convierten en un glosario confirmado por ambos veteranos. Recopilar incluye también verificación: un sucesor realiza el respaldo sin ayuda durante un simulacro programado y los vacíos encontrados se convierten en la agenda de la sesión siguiente. Los documentos producidos sin una prueba de desempeño en la herramienta real omiten rutinariamente el paso que importa bajo presión.
+**Recopilar significa sesiones de trabajo y artefactos probados**: el conocimiento de quienes ejecutan se transfiere mejor en sesiones de trabajo ligadas a tareas reales, no en cuestionarios de jubilación. La empresa ejecuta recorridos de escenarios de tormenta donde cada veterano relata un incidente pasado mientras un sucesor opera las nuevas pantallas, y el resultado es un procedimiento de respaldo probado con capturas del sistema real. Las abreviaturas de la libreta se convierten en un glosario confirmado por ambos veteranos. Recopilar incluye verificación: un sucesor ejecuta el respaldo sin supervisión durante un simulacro programado y los vacíos detectados se convierten en la agenda de la siguiente sesión. Los documentos creados sin una prueba de desempeño en la herramienta real omiten sistemáticamente el paso que importa bajo presión.
 
-Juzgue la recopilación según un sucesor haya realizado la tarea sin ayuda en el sistema real.
+Evalúe la recopilación comprobando si un sucesor ha ejecutado la tarea sin ayuda en el sistema real.
 
 ### La transferencia necesita un entorno, no un evento
 
-**La transferencia necesita un entorno, no un evento**: Un solo día de entrega fracasa porque la transferencia es conductual: los sucesores necesitan práctica repetida, acceso a expertos en horas extrañas y permiso para hacer preguntas básicas sin vergüenza. La empresa programa turnos emparejados durante la primera temporada de tormentas, mantiene un canal de expertos con personal durante el clima severo y añade el avance de la transferencia a la revisión semanal del proyecto. Los operadores nuevos se suman a los turnos emparejados en rotación, por lo cual el conocimiento se extiende más allá de los primeros sucesores. El entorno incluye también herramientas: grabaciones de pantalla indexadas por tipo de incidente, el glosario confirmado y el procedimiento de respaldo enlazado desde la pantalla de la sala de control. El entorno vence al evento porque los proyectos siempre enfrentan su prueba real después del hito formal de transferencia.
+**La transferencia necesita un entorno, no un evento**: un solo día de entrega falla porque transferir es un proceso conductual: los sucesores necesitan práctica repetida, acceso a expertos fuera de horario normal y permiso para hacer preguntas básicas sin vergüenza. La empresa programa turnos en pareja durante la primera temporada de tormentas, mantiene un canal con expertos durante clima severo y añade el avance de transferencia a la revisión semanal del proyecto. Nuevos operadores se suman en rotación para difundir el conocimiento más allá de los primeros sucesores. El entorno incluye herramientas: grabaciones de pantalla indexadas por tipo de incidente, glosario confirmado y procedimiento de respaldo enlazado en la pantalla de control. Un entorno supera a un evento porque la prueba real siempre llega después del hito formal de entrega.
 
-Juzgue el entorno según la actividad de transferencia continúe en la rotación semanas después del hito de entrega.
+Evalúe el entorno comprobando si la actividad de transferencia continúa en la rotación semanas después del hito de traspaso.
 
-### Fomentar la transferencia protege a las personas y el registro
+### Fomentar la transferencia protege a las personas y al registro
 
-**Fomentar la transferencia protege a las personas y el registro**: Los expertos comparten más cuando el proyecto trata su conocimiento como valioso y su tiempo restante como escaso. La gerente negocia sesiones protegidas lejos de la presión de turnos, acredita a los contribuyentes por nombre en los artefactos y actualiza los activos de procesos de la organización para que el proyecto siguiente herede los procedimientos y el glosario. El reconocimiento importa en la práctica: un veterano que ve el conocimiento de tormentas salvar a un sucesor durante un simulacro enseña a toda la sala de control a documentar. La gerente registra igualmente qué transferencia permanece incompleta en la jubilación, como un comportamiento de válvula solo explorado parcialmente, y lo lleva como un riesgo explícito del proyecto con una mitigación de sesiones programadas de llamada de vuelta.
+**Fomentar la transferencia protege a las personas y al registro**: los expertos comparten más cuando el proyecto trata su conocimiento como valioso y su tiempo restante como escaso. El gerente negocia sesiones protegidas lejos de la presión del turno, acredita por nombre a quienes contribuyen en los artefactos y actualiza los activos de procesos de la organización para que el próximo proyecto herede procedimientos y glosario. El reconocimiento importa en la práctica: un veterano que ve su conocimiento de tormentas salvar a un sucesor durante un simulacro enseña a toda la sala de control a documentar. Asimismo, el gerente registra qué transferencia queda incompleta al momento de jubilarse, como un comportamiento de válvula explorado solo en parte, y lo lleva como riesgo explícito mitigado con sesiones programadas de consulta posterior.
 
-Juzgue el fomento según los contribuyentes sean acreditados, el tiempo esté protegido y los vacíos residuales aparezcan como riesgos rastreados.
+Evalúe el fomento comprobando si se acredita a los colaboradores, se protege su tiempo y los vacíos residuales figuran como riesgos rastreados.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del registro de conocimiento crítico y los resultados de simulacros y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Prevención de la pérdida de experiencia en un solo punto
 
-## Cómo funciona en la práctica
+Asegure el conocimiento de la temporada de tormentas de los dos operadores que se retiran antes de poner en marcha el nuevo sistema de supervisión.
 
-Asegure el conocimiento de la temporada de tormentas de los dos operadores que se jubilan antes de que el nuevo sistema de supervisión entre en vivo.
-
-1. Enumere los elementos de conocimiento crítico con consecuencia de la ausencia, titulares actuales y la fecha de jubilación de cada titular.
-2. Ejecute recorridos de escenarios de tormenta donde los sucesores operan las pantallas nuevas mientras los veteranos narran incidentes pasados.
-3. Convierta las abreviaturas del cuaderno en un glosario confirmado y produzca un procedimiento probado de respaldo de telemetría.
-4. Haga simulacros de cada sucesor realizando el respaldo sin ayuda y convierta los vacíos encontrados en la agenda de la sesión siguiente.
-5. Programe turnos emparejados y un canal de expertos durante la primera temporada de tormentas, con el avance de la transferencia en las revisiones semanales.
-6. Registre el conocimiento residual incompleto como un riesgo rastreado, con sesiones nombradas de llamada de vuelta como mitigación.
+1. Liste los elementos críticos de conocimiento con consecuencia de ausencia, titulares actuales y fecha de jubilación de cada uno.
+2. Ejecute recorridos de escenarios de tormenta donde los sucesores operen las nuevas pantallas mientras los veteranos narran incidentes previos.
+3. Convierta las abreviaturas de la libreta en un glosario confirmado y elabore un procedimiento probado de respaldo ante caída de telemetría.
+4. Realice simulacros donde cada sucesor ejecute el respaldo sin ayuda y convierta los vacíos hallados en la agenda siguiente.
+5. Programe turnos en pareja y un canal de expertos durante la primera temporada de tormentas, revisando el avance semanalmente.
+6. Registre el conocimiento residual incompleto como riesgo rastreado con sesiones nombradas de consulta como mitigación.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+registro de conocimiento crítico (extracto)
+secuenciación de bombas en tormenta: consecuencia inundación, 2 titulares, jubilación día 35
+respaldo ante pérdida de telemetría: consecuencia pérdida de servicio, simulacro aprobado por 3 sucesores
+particularidades de válvulas en sección antigua: consecuencia operación insegura, explorado parcialmente
+mitigación: sesiones de consulta reservadas, turnos en pareja durante temporada de tormentas
+glosario: 84 términos confirmados por ambos operadores
 ```
 
-El registro concentra el esfuerzo por consecuencia, por lo cual el conocimiento que impide inundaciones se transfiere primero y se prueba con mayor rigor. El resultado del simulacro importa más que los conteos de documentos: los sucesores realizaron el respaldo sin ayuda en la herramienta real. El elemento de válvula explorado parcialmente permanece visible como un riesgo en lugar de ocultarse detrás de un hito completado de entrega, y las sesiones de llamada de vuelta ofrecen al proyecto una mitigación fechada.
+El registro concentra el esfuerzo según la consecuencia, de modo que la prevención de inundaciones se transfiere primero y se prueba con mayor rigor. El resultado del simulacro vale más que el conteo de documentos: los sucesores ejecutaron el respaldo sin ayuda en la herramienta real. El tema de válvulas parcialmente explorado permanece visible como riesgo en lugar de ocultarse tras un hito cerrado, y las sesiones de consulta ofrecen una mitigación fechada.
 
 | Elemento de conocimiento | Consecuencia | Prueba de transferencia |
 |---|---|---|
-| Secuenciación de bombas en tormentas | Riesgo de inundación | Recorridos de escenario completados |
+| Secuenciación de bombas en tormenta | Riesgo de inundación | Recorridos de escenarios completos |
 | Respaldo de telemetría | Pérdida de servicio | Simulacro sin ayuda aprobado |
-| Particularidades de válvulas, sección antigua | Operación insegura | Sesiones de llamada de vuelta reservadas |
+| Particularidades de válvulas antiguas | Operación insegura | Sesiones de consulta reservadas |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
-- **Documentar todo por igual.** Las solicitudes de trivialidades agotan a los expertos y entierran el conocimiento contra inundaciones en volumen.
-- **Cuestionarios de jubilación.** Los formularios capturan lo que las personas escriben con calma y omiten lo que hacen bajo presión de tormenta.
-- **Un solo día de entrega.** Las pruebas reales llegan después del hito, cuando el experto ya se fue.
-- **Documentos sin probar.** Los procedimientos nunca realizados en la herramienta en vivo omiten el paso que falla bajo presión.
-- **Ocultar vacíos residuales.** El conocimiento inexplorado declarado transferido se vuelve un riesgo operativo sin propietario.
+- **Documentar todo por igual.** Las solicitudes triviales agotan a los expertos y entierran el conocimiento crítico en volumen.
+- **Cuestionarios de jubilación.** Los formularios capturan lo que se escribe con calma y omiten lo que se hace bajo tormenta.
+- **Un único día de entrega.** Las pruebas reales llegan después del hito, cuando el experto ya partió.
+- **Documentos sin probar.** Los procedimientos nunca ejecutados en la herramienta real omiten el paso que falla bajo presión.
+- **Ocultar vacíos residuales.** El conocimiento sin explorar declarado como transferido se vuelve un riesgo operativo sin propietario.
 
-## Enfoque del examen
+:::predict Un arquitecto clave de bases de datos planea jubilarse seis semanas antes del paso a producción. Pedirle un documento de 60 páginas ha fallado en proyectos anteriores. ¿Qué enfoque funciona mejor?
+Combine documentación viva (manuales operativos, registros de decisiones de arquitectura y riesgos conocidos) con acompañamiento activo, simulacros inversos donde el sucesor ejecuta tareas mientras el arquitecto observa y recorridos grabados ligados a escenarios operativos reales.
+:::
 
-- Priorice el conocimiento por consecuencia de la ausencia, conteo de titulares y fecha de indisponibilidad.
-- Recopile mediante sesiones de escenario en el sistema real, terminando con una prueba de desempeño sin ayuda.
-- Construya un entorno de transferencia: turnos emparejados, canal de expertos, artefactos indexados, revisión semanal.
-- Acredite a los contribuyentes, proteja su tiempo y lleve los vacíos residuales como riesgos rastreados.
+:::warning Verifique la transferencia probando el desempeño sin el experto
+La documentación guardada en una carpeta sin indexar genera falsa tranquilidad. Confirme que el equipo receptor puede ubicar, ejecutar y diagnosticar tareas esenciales de forma independiente antes de que el especialista saliente deje el proyecto.
+:::
 
-## Resumen
+### Cierre deliberadamente la ventana de transferencia de cinco semanas
 
-- El conocimiento crítico se encuentra por consecuencia, no por volumen: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Recopilar significa sesiones de trabajo y artefactos probados: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La transferencia necesita un entorno, no un evento: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Fomentar la transferencia protege a las personas y el registro: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el registro de conocimiento crítico y los resultados de simulacros en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+El gerente del proyecto debe tratar la salida del operador en cinco semanas como un límite real de disponibilidad, no como un hito que pueda cerrarse contando páginas. La decisión inmediata es reservar esta semana una sesión protegida de escenario de tormenta para las particularidades de válvulas de la sección antigua, porque ese elemento mantiene una consecuencia de operación insegura y solo se ha explorado parcialmente. El sucesor opera las nuevas pantallas de control mientras el veterano narra las condiciones que alteran la respuesta de la válvula. El responsable de seguridad observa, registra los límites confirmados en el procedimiento y marca toda condición no verificada como riesgo abierto en lugar de convertirla en instrucción segura.
+
+El respaldo de telemetría tiene evidencia más sólida: tres sucesores aprobaron el simulacro sin ayuda. El gerente registra la fecha del simulacro, la versión del sistema, los observadores y cualquier pista requerida. Si un sucesor necesitó ayuda, esa es una verificación de independencia fallida y pasa a una sesión de seguimiento aunque el manual escrito parezca completo. El gerente de operaciones posee la rotación de turnos en pareja durante la primera temporada de tormentas, mientras el gerente del proyecto posee la revisión semanal de transferencia y confirma que el canal de expertos tenga una ruta escalada con personal durante clima severo.
+
+Antes de la partida del operador, el gerente revisa el registro de conocimiento crítico con ambos veteranos y los sucesores. El registro muestra dos titulares para la secuenciación de bombas, un simulacro de respaldo aprobado, 84 términos de glosario confirmados por ambos operadores y el vacío restante de válvulas con dos sesiones fechadas de consulta solicitadas. La empresa registra quién puede responder tras la jubilación y en qué condiciones puede ser contactado. La decisión de puerta se basa entonces en desempeño demostrado y un riesgo residual visible: la transferencia del respaldo se acepta, pero el conocimiento incompleto de válvulas sigue abierto hasta que seguridad lo verifique o el proyecto apruebe otra mitigación. El entorno de transferencia continúa en rotación tras la entrega formal.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Priorizar conocimiento por consecuencia de ausencia, cantidad de titulares y fecha de indisponibilidad.
+- Recopilar mediante sesiones de escenario en el sistema real, cerrando con una prueba de desempeño sin ayuda.
+- Construir un entorno de transferencia: turnos en pareja, canal de expertos, artefactos indexados y revisión semanal.
+- Acreditar a quienes colaboran, proteger su tiempo y mantener los vacíos residuales como riesgos rastreados.
+:::

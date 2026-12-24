@@ -1,91 +1,177 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: es
 title: "Gestionar el cierre del proyecto: aprobación y transición"
-summary: "Obtenga la aprobación de finalización, valide la disposición para la transición y cierre las actividades limpiamente."
+summary: "Obtenga aprobación de cierre, valide la preparación para la transición y cierre las actividades con orden."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un servicio municipal de archivos digitaliza cuarenta años de actas en dos fases. La fase uno termina con el escaneo completo y el portal público en vivo. La fase dos, enriquecimiento de metadatos, depende de salidas de la fase uno pero tiene financiamiento aparte. El patrocinador pregunta si la fase uno está cerrada. El proveedor afirma haber concluido. El equipo operativo aún no ha contratado a las dos personas para operar el portal y nunca se acordó el formato de entrega de metadatos. El gerente del proyecto debe fijar criterios de cierre, obtener aprobación formal, validar la preparación para la transición a operación y fase dos, y cerrar compras, finanzas y aprendizaje con orden.
+:::
 
-Un servicio de archivos municipal digitaliza cuarenta años de registros del consejo en dos fases. La fase uno termina con el escaneo completo y el portal público en vivo. La fase dos, el enriquecimiento de metadatos, depende de las salidas de la fase uno pero tiene financiamiento separado. El patrocinador pregunta si la fase uno está cerrada. El proveedor afirma la finalización. El equipo de operaciones de archivo todavía no ha contratado a las dos personas para ejecutar el portal. El formato de entrega de metadatos del catálogo nunca se acordó. La gerente del proyecto debe determinar los criterios de cierre, obtener la aprobación de finalización de las partes interesadas, validar la disposición para la transición a operaciones y a la fase dos y concluir adecuadamente las actividades de compras, finanzas y aprendizaje.
+## Aceptación formal, transición y cierre
 
-## Lo que necesita saber
+### Los criterios de cierre se acuerdan antes de declarar finalización
 
-### Los criterios de cierre se acuerdan antes de afirmar la finalización
+**Los criterios de cierre se acuerdan antes de declarar finalización**: determinar criterios para cerrar un proyecto o fase significa definir de antemano qué significa "terminado": entregables aceptados, defectos bajo umbral, documentación completa, conciliación financiera concluida y propietarios de transición nombrados. En la fase uno no se escribieron criterios, así que el cierre se volvió una discusión entre conteo de escaneos y preparación operativa. Los criterios escritos convierten el cierre en verificación y distinguen cierre de fase frente a cierre del programa completo.
 
-**Los criterios de cierre se acuerdan antes de afirmar la finalización**: Determinar los criterios para cerrar un proyecto o fase significa definir, de antemano, qué significa terminado: entregables aceptados, defectos por debajo del umbral, documentación completa, conciliación financiera terminada y propietarios de transición nombrados. Los criterios de la fase uno de digitalización nunca se escribieron, por lo cual la finalización se convirtió en un argumento entre conteos de escaneo y disposición operativa. Los criterios escritos convierten la reunión de cierre en un ejercicio de verificación. Los criterios también distinguen el cierre de fase del cierre del proyecto: la fase uno puede cerrarse con el portal en vivo y el formato de metadatos acordado como condición de entrada a la fase dos, sin fingir que terminó todo el programa. Acordar los criterios temprano es lo que impide que el cierre se convierta en una negociación mantenida como rehén por quien teme firmar.
-
-Juzgue los criterios según las condiciones de terminado por tipo de entregable se escribieron antes de afirmar la finalización.
+Evalúe los criterios comprobando si las condiciones de terminado por tipo de entregable se escribieron antes de reclamar finalización.
 
 ### La aprobación de partes interesadas se registra contra los criterios
 
-**La aprobación de partes interesadas se registra contra los criterios**: Obtener la aprobación de partes interesadas significa que los roles que poseen derechos de aceptación firman la evidencia de finalización: el patrocinador para los resultados del negocio, operaciones para la capacidad de soporte y los usuarios o sus representantes para la usabilidad. La aprobación de la fase uno registra la aceptación del portal por el servicio de archivo, la confirmación del patrocinador de los volúmenes escaneados contra el contrato y la aceptación por operaciones del modelo de soporte una vez financiada la dotación. El disenso se registra con condiciones en lugar de bloquear indefinidamente: operaciones firma con la contratación de personal como una condición rastreada y fechada. La aprobación registrada protege después a todos, porque las disputas sobre qué se aceptó dieciocho meses después se resuelven contra los criterios y la evidencia firmados, no contra la memoria.
+**La aprobación de partes interesadas se registra contra los criterios**: obtener aprobación significa que quienes poseen derechos de aceptación firman la evidencia: patrocinador para resultados de negocio, operaciones para soporte y usuarios para usabilidad. La fase uno registra aceptación del portal por el archivo, confirmación de volúmenes por el patrocinador y aceptación operativa condicionada al financiamiento del personal. Los disensos quedan registrados como condiciones fechadas en lugar de bloquear indefinidamente, protegiendo a todos ante disputas futuras.
 
-Juzgue la aprobación según firmas fechadas de cada titular de derecho de aceptación se adjunten a la evidencia de criterios.
+Evalúe la aprobación comprobando si hay firmas fechadas de cada titular de derecho de aceptación vinculadas a la evidencia.
 
-### La disposición para la transición se valida, no se supone
+### La preparación para la transición se valida, no se supone
 
-**La disposición para la transición se valida, no se supone**: Validar la disposición para la transición prueba si el equipo receptor o la fase siguiente pueden realmente asumir el trabajo. La transición del portal fracasa en disposición en dos cuentas: puestos de operador sin cubrir y un formato de metadatos no acordado para el enriquecimiento de la fase dos. La validación de disposición usa listas de verificación y ensayos: el personal de operaciones ejecuta el manual de soporte del portal y el equipo de la fase dos consume un lote de muestra de metadatos en el formato acordado. Los vacíos encontrados se convierten en condiciones de cierre con propietarios y fechas, escalados al patrocinador cuando bloquean la transición. Declarar la transición lista solo por la finalización del proveedor transfiere el riesgo invisiblemente a operaciones, donde aflora como una falla de servicio atribuida al equipo equivocado.
+**La preparación para la transición se valida, no se supone**: validar la preparación comprueba si el equipo receptor o la fase siguiente pueden asumir la operación. La transición del portal falla en dos puntos: dos vacantes sin cubrir y formato de metadatos sin acordar. La validación usa listas y ensayos: operaciones ejecuta el manual de soporte y fase dos importa un lote de muestra en el formato acordado. Los vacíos se vuelven condiciones fechadas escaladas al patrocinador si bloquean la transición.
 
-Juzgue la disposición según quienes reciben realizaron el trabajo en ensayo, no según los documentos se entregaron.
+Evalúe la preparación comprobando si los receptores ejecutaron el trabajo en ensayo y no solo recibieron documentos.
 
 ### El cierre concluye compras, finanzas, recursos y aprendizaje
 
-**El cierre concluye compras, finanzas, recursos y aprendizaje**: Concluir las actividades cierra cada hilo abierto: contratos con proveedores liquidados con aceptación final y pago, cuentas financieras conciliadas con los reales contra la línea base, recursos liberados con agradecimiento y registros completos y lecciones aprendidas capturadas mientras la memoria está fresca. El cierre de la digitalización liquida las facturas de escaneo contra lotes aceptados, libera el contrato de escáneres, archiva accesiblemente los registros del proyecto y celebra una retrospectiva cuyas acciones alimentan los activos de procesos de la organización para la fase dos. Los hilos abiertos dejados en el cierre se convierten después en arqueología costosa. Una lista de verificación de cierre propiedad de la gerente del proyecto, revisada en la reunión de aprobación, asegura que el proyecto termine como una conclusión gestionada en lugar de un equipo que se dispersa mientras los cabos sueltos se facturan solos durante años.
+**El cierre concluye compras, finanzas, recursos y aprendizaje**: concluir actividades cierra todo hilo abierto: contratos liquidados con aceptación y pago final, cuentas conciliadas contra línea base, recursos liberados con reconocimiento y registros completos, y lecciones aprendidas capturadas en caliente. Dejar cabos sueltos convierte el cierre en arqueología costosa durante años. Una lista de verificación dirigida por el gerente garantiza un final ordenado.
 
-Juzgue el cierre según contratos, cuentas, recursos, registros y lecciones muestren todos estatus concluido con propietarios.
+Evalúe el cierre comprobando si contratos, cuentas, recursos, registros y lecciones muestran estado concluido con propietarios.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la lista de verificación de cierre de fase y el registro de aprobación y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Cierre de contratos, archivos y lecciones aprendidas
 
-## Cómo funciona en la práctica
+Cierre la fase uno de digitalización frente a criterios escritos con validación de transición para operaciones y fase dos.
 
-Cierre la fase uno de digitalización contra criterios escritos, con validación de transición para operaciones y la fase dos.
-
-1. Escriba los criterios de cierre de fase por tipo de entregable, distinguiendo la finalización de fase de la finalización del programa.
-2. Verifique cada criterio contra la evidencia y enumere vacíos con propietarios antes de la reunión de aprobación.
-3. Ensaye las operaciones del portal con el equipo receptor y pruebe una muestra de metadatos con el equipo de la fase dos.
-4. Obtenga aprobación fechada del patrocinador, operaciones y representantes de usuarios contra la evidencia de criterios.
-5. Liquidé el contrato con el proveedor y los pagos contra lotes aceptados, concilie las cuentas finales y libere los recursos.
-6. Archive los registros, celebre la retrospectiva y transfiera las lecciones a los activos de procesos de la organización.
+1. Escriba criterios de cierre por tipo de entregable distinguiendo cierre de fase de cierre de programa.
+2. Verifique cada criterio contra evidencia y liste brechas con propietarios antes de la reunión de aprobación.
+3. Ensaye la operación del portal con el equipo receptor y pruebe una muestra de metadatos con la fase dos.
+4. Obtenga aprobación fechada de patrocinador, operaciones y representantes de usuarios frente a la evidencia.
+5. Liquide contrato y pagos según lotes aceptados, concilie cuentas finales y libere recursos.
+6. Archive registros, realice la retrospectiva y transfiera lecciones a los activos de procesos organizacionales.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+lista de cierre (extracto, fase 1)
+criterios cumplidos: volúmenes de escaneo aceptados, portal en vivo, defectos bajo umbral
+condiciones: 2 puestos operativos a cubrir para mes 2, formato de metadatos acordado día 30
+aprobación: patrocinador firmó, operaciones firmó con condición de personal, usuarios aceptaron
+ensayo de transición: manual de soporte ejecutado, muestra de metadatos importada por fase 2
+concluido: proveedor liquidado, cuentas conciliadas, registros archivados, retrospectiva realizada
 ```
 
-La lista de verificación muestra el cierre como verificación en lugar de ceremonia. Las condiciones son explícitas y fechadas, por lo cual el riesgo de dotación de operaciones recibe propietario antes de que alcance su pico la presión de salida en vivo. El ensayo de transición prueba que quienes reciben pueden operar y consumir, lo cual los documentos solos nunca prueban. La conclusión financiera y de compras reside junto a la aprobación, lo cual impide la cola común donde un proyecto cerrado sigue generando facturas y solicitudes de registros durante años.
+La lista muestra el cierre como verificación y no ceremonia. Las condiciones son explícitas y fechadas para gestionar el riesgo de personal antes del pico operativo. El ensayo demuestra capacidad real de operación y consumo, algo que los documentos solos nunca prueban. Liquidar compras y finanzas evita la estela de facturas tardías tras dispersar al equipo.
 
-| Elemento de cierre | Evidencia | Estatus |
+| Elemento de cierre | Evidencia | Estado |
 |---|---|---|
-| Entregables | Volúmenes aceptados, portal en vivo | Criterios cumplidos |
+| Entregables | Volúmenes aceptados, portal activo | Criterios cumplidos |
 | Transición | Ensayo con receptores | 2 condiciones fechadas |
-| Cierre | Proveedor y cuentas liquidados | Concluido, lecciones archivadas |
+| Cierre administrativo | Proveedor y cuentas liquidados | Concluido, lecciones archivadas |
 
-## Errores comunes
+## Errores frecuentes que conviene evitar
 
-- **Finalización por anuncio.** Las afirmaciones del proveedor y el optimismo del patrocinador sustituyen a la verificación de criterios.
-- **Aprobación sin evidencia.** Las firmas desvinculadas de los criterios no protegen a nadie en disputas posteriores.
-- **Transición supuesta lista.** Quienes reciben descubren vacíos en la entrega y convierten el cierre en falla de servicio.
-- **Cabos sueltos en la dispersión.** Los contratos y cuentas abiertos se facturan solos mucho después de que el equipo se va.
-- **Omitir las lecciones.** El valor de la retrospectiva se degrada en semanas mientras la fase siguiente repite los errores.
+- **Finalización por anuncio.** Reclamos del proveedor y optimismo del patrocinador sustituyen la verificación.
+- **Aprobación sin evidencia.** Firmas separadas de criterios no protegen ante disputas futuras.
+- **Suponer lista la transición.** Descubrir vacíos al traspasar convierte el cierre en falla de servicio.
+- **Cabos sueltos al dispersar.** Contratos y cuentas abiertos siguen facturando mucho después de terminar.
+- **Omitir lecciones.** El valor de la retrospectiva cae en semanas mientras la fase siguiente repite errores.
 
-## Enfoque del examen
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Secuencia estructurada de cierre y transición del proyecto",
+  "caption": "Garantizar aceptación formal, cierre limpio de contratos, traspaso operativo y archivo de lecciones.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Aceptación formal",
+      "sub": "Verificar criterios"
+    },
+    {
+      "id": "ops",
+      "label": "Traspaso",
+      "sub": "Transición a operación"
+    },
+    {
+      "id": "proc",
+      "label": "Cerrar contratos",
+      "sub": "Pagos finales y liberación"
+    },
+    {
+      "id": "ll",
+      "label": "Archivar y lecciones",
+      "sub": "Actualizar activos org."
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Confirmar aceptación",
+      "note": "Obtenga aceptación firmada de entregables del patrocinador o cliente frente a criterios acordados.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Transferir propiedad",
+      "note": "Entregue con orden documentación, manuales operativos y responsabilidades de soporte a operaciones.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Cerrar compras y equipo",
+      "note": "Liquide facturas de proveedores, archive registros y libere formalmente a los integrantes del equipo.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Capturar lecciones",
+      "note": "Registre éxitos, trampas y métricas de proceso o IA en el repositorio de lecciones aprendidas.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
-- Defina los criterios de cierre por entregable antes de afirmar la finalización.
-- Registre la aprobación de aceptación de cada titular de derecho contra la evidencia de criterios.
-- Valide la transición mediante ensayo con receptores, con vacíos como condiciones fechadas.
-- Concluya compras, finanzas, recursos, registros y lecciones en una lista de verificación única.
+:::predict Un proyecto termina su último hito técnico y el equipo celebra, pero dos contratos con proveedores siguen abiertos y operaciones nunca recibió manuales. ¿Está cerrado el proyecto?
+No. El cierre formal exige **aceptación firmada del cliente**, **traspaso operativo completo**, **adquisiciones cerradas** y pagos finales, **recursos liberados**, registros archivados y **lecciones aprendidas** documentadas.
+:::
 
-## Resumen
+:::warning Ejecute el cierre incluso en proyectos cancelados
+Si un patrocinador cancela un proyecto anticipadamente por cambios en el mercado, ejecute igualmente el cierre formal para archivar productos, liquidar obligaciones con proveedores, registrar el motivo de la cancelación y liberar con orden al personal.
+:::
 
-- Los criterios de cierre se acuerdan antes de afirmar la finalización: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La aprobación de partes interesadas se registra contra los criterios: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La disposición para la transición se valida, no se supone: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El cierre concluye compras, finanzas, recursos y aprendizaje: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje la lista de verificación de cierre de fase y el registro de aprobación en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Auditoría sistemática de la preparación para el cierre
+
+Use una lista breve de cierre que cubra aceptación de entregables, disposición de defectos abiertos, capacitación operativa, liquidación de facturas, cierre contractual, indexado de archivos, revocación de accesos, reconocimiento del equipo y captura de lecciones aprendidas.
+
+### Cierre la fase uno con condiciones fechadas de transición
+
+El gerente del proyecto posee la lista de cierre y el paquete de evidencia. El patrocinador posee la aceptación de negocio, operaciones de archivo posee la preparación operativa y el líder de fase dos posee la aceptación de entrega de metadatos. La afirmación del proveedor sobre escaneos completos no basta: el patrocinador verifica volúmenes aceptados contra evidencia contractual, los usuarios confirman el portal y operaciones ensaya el manual de soporte. El formato de metadatos debe acordarse e importarse en muestra por fase dos antes de llamar listo el traspaso. Toda excepción queda escrita como condición con propietario y fecha.
+
+El paquete de aprobación registra firma del patrocinador, aceptación de usuarios y firma operativa condicionada al personal. Los dos puestos operativos vencen en el mes dos y el formato de metadatos en el día 30. Operaciones informa evidencia de contratación y ensayo; fase dos registra si la muestra se importa en el formato acordado; compras y finanzas registran lotes aceptados, conciliación final y liquidación del proveedor. El gerente cierra la fase solo cuando se cumplen criterios o cada condición fechada tiene aprobación autorizada. Una auditoría final confirma registros indexados, cuentas conciliadas, recursos liberados y acciones de retrospectiva asignadas antes de dispersar al equipo.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Definir criterios de cierre por entregable antes de reclamar finalización.
+- Registrar aprobación de cada titular de derecho frente a la evidencia de criterios.
+- Validar la transición mediante ensayo con receptores dejando brechas como condiciones fechadas.
+- Concluir compras, finanzas, recursos, registros y lecciones en una única lista.
+:::

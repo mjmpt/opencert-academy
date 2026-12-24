@@ -1,91 +1,189 @@
 ---
 id: pmp-l-prc-8b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: es
 title: "Planificar y gestionar el cronograma: analizar y controlar"
-summary: "Ejecute el plan de gestión del cronograma, analice la variación y recupere la ruta crítica."
+summary: "Ejecute el plan de gestión del cronograma, analice desviaciones y recupere la ruta crítica."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["longest path through the project", "critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Al cierre de la semana de estado 30, el equipo de ampliación de la terminal revisa dos retrasos de ruta. La fabricación de grúas proyecta finalizar en la semana 30. El envío dura seis semanas. El refuerzo y disponibilidad del muelle es un predecesor paralelo, también previsto para finalizar en la semana 36, pero su último pronóstico es la semana 38, dos semanas tarde. El montaje solo puede iniciar tras concluir envío y disponibilidad de muelle, dura seis semanas y le siguen dos semanas de puesta en marcha. Dragado y atraque forman una ruta separada de 42 semanas con entrega tres días laborables tarde. La puerta aprobada de puesta en marcha es la semana 48. Use cinco días laborables por semana, vínculos fin a inicio, sin adelantos ni retrasos ni nivelación de recursos en este modelo simplificado. El gerente debe distinguir la holgura de red del margen a la puerta.
+:::
 
-En la semana treinta el programa de la terminal informa retraso. El refuerzo del muelle terminó dos semanas tarde. El proyecto de dragado entregó tres días tarde. La fabricación de grúas va a tiempo. Los incrementos de software continúan constantemente. Las operaciones del puerto preguntan si la puerta de puesta en servicio de la semana cuarenta y ocho todavía se mantiene. La gerente del programa debe analizar la variación del cronograma contra la línea base, identificar la ruta crítica desde la lógica de red y presentar opciones de recuperación que protejan la puerta sin fingir que existe margen donde la red dice que no.
+## Análisis de desviaciones y control del cronograma
 
-## Lo que necesita saber
+### El análisis de ruta crítica muestra dónde muerde realmente el retraso
 
-### El análisis de ruta crítica encuentra dónde muerde realmente el retraso
+**El análisis de ruta crítica muestra dónde muerde realmente el retraso**: analizar desviaciones inicia con la lógica de red y no con la actividad retrasada más ruidosa. La precedencia es explícita: fabricación de grúas termina semana 30 y envío llega a semana 36. El refuerzo y disponibilidad del muelle es predecesor paralelo con fin base semana 36 y pronóstico actual semana 38. El montaje espera ambos predecesores, así que inicia semana 38, termina semana 44 y puesta en marcha termina semana 46. La línea base aprobada era 30 + 6 + 6 + 2 = 44 semanas. Ahora la rama tardía de muelle listo controla el pronóstico en semana 46. El envío tiene dos semanas, o 10 días laborables, de holgura relativa de red frente al muelle. El pronóstico actual aún cumple la puerta de la semana 48 con dos semanas, o 10 días laborables, de margen a la puerta. El retraso existente consumió la mitad del margen original de 20 días laborables sin mover la puerta externa. Otros 10 días laborables consumirían el margen restante y llegarían a la puerta; cualquier retraso mayor la incumpliría sin recuperación o cambio aprobado. Los tres días del dragado están en otra ruta y no cambian este pronóstico mientras su holgura siga positiva.
 
-**El análisis de ruta crítica encuentra dónde muerde realmente el retraso**: El análisis de variación del cronograma empieza con la lógica de red, no con la actividad retrasada más ruidosa. El segmento de cadena de grúas va de fabricación a envío a disposición del muelle a montaje a puesta en servicio. El retraso del muelle de dos semanas reside directamente en esa ruta, por lo cual mueve la puerta a menos que se recupere. El retraso de entrega del dragado afecta las obras del muelle con margen disponible, por lo cual amenaza menos pese a debatirse primero en las reuniones. Calcular las longitudes de ruta vuelve concreto el argumento: la ruta mediante muelle y montaje de grúas suma lo más largo e impulsa la fecha de la puerta. El esfuerzo de recuperación gastado fuera de esa ruta es teatro desperdiciado, por ocupado que parezca en los informes semanales.
+Evalúe el análisis comprobando si el impacto de retraso se calcula a través de la red, ruta por ruta.
 
-Juzgue el análisis según el impacto del retraso se calcule mediante la red, ruta por ruta.
+### La holgura es propiedad compartida que se gasta con deliberación
 
-### El margen es propiedad compartida gastada deliberadamente
+**La holgura es propiedad compartida que se gasta con deliberación**: la holgura debe informarse contra una referencia nombrada. En la ruta de grúa y muelle, el pronóstico semana 46 queda a 10 días laborables de la puerta semana 48. La rama de envío termina semana 36, dos semanas antes del muelle en semana 38, por lo que tiene 10 días laborables de holgura relativa de red. Son medidas distintas: una es margen antes de la puerta y otra margen antes de iniciar la sucesora. En la ruta de atraque, la base semana 42 más tres días laborables da pronóstico semana 42.6, con 27 días laborables hasta la puerta semana 48 y 17 días laborables relativos al fin controlador semana 46. El retraso consume tres días de cada medida de atraque. Actualizar ambas comparaciones semanalmente muestra cuándo una ruta se vuelve determinante y si la puerta sigue alcanzable.
 
-**El margen es propiedad compartida gastada deliberadamente**: El margen total en rutas no críticas absorbe retrasos pequeños sin mover hitos y consumir margen es una decisión gestionada, no un accidente descubierto después. El margen de las obras del muelle absorbió el retraso del dragado y protegió el hito de la semana cuarenta. La gerente rastrea el consumo de margen por ruta en la actualización semanal, porque el margen gastado silenciosamente por un equipo se convierte en criticidad impuesta a todos. Las rutas casi críticas reciben estatus de vigilancia: si su margen cae por debajo del umbral de informes, se suman a la agenda de recuperación antes de convertirse en la ruta crítica. La disciplina del margen convierte los informes del cronograma de anuncios de fechas en alerta temprana sobre dónde la puerta está genuinamente amenazada.
-
-Juzgue la gestión del margen según el consumo se rastree por ruta con umbrales de vigilancia acordados.
+Evalúe la gestión de holguras comprobando si el consumo se rastrea por ruta con umbrales de vigilancia acordados.
 
 ### Las opciones de recuperación se valoran contra la puerta
 
-**Las opciones de recuperación se valoran contra la puerta**: Recuperar una puerta amenazada significa elegir entre resecuenciar, añadir recursos, dividir el alcance por fases y aceptar el movimiento de fecha, cada uno valorado en costo, riesgo y consecuencia de calidad. Las opciones de recuperación del muelle incluyen trabajo nocturno sobre restos de refuerzo a costo premium, paralelizar la preparación del montaje y dividir la puesta en servicio por fases para que la integración de software avance en el muelle uno mientras termina el muelle dos. La gerente presenta opciones contra la puerta de la semana cuarenta y ocho con los efectos sobre el margen declarados. Aplastar el trabajo crítico sin valorar el riesgo de calidad sobre el curado del concreto del muelle repite el error original en una forma nueva. Las opciones valoradas permiten a las operaciones del puerto elegir conscientemente entre dinero, disrupción por fases y movimiento de fecha.
+**Las opciones de recuperación se valoran contra la puerta**: recuperar una puerta amenazada exige elegir entre resecuenciación, recursos adicionales, fases de alcance y movimiento aceptado de fecha, valorando costo, riesgo y calidad. Como el pronóstico actual es semana 46, el gerente no debe afirmar que la puerta ya se movió. Las opciones deben mostrar si protegen parte o la totalidad de los 10 días laborables restantes: segundo turno para disponibilidad de muelle, preparación anticipada de ingeniería e inspección que no rompa la lógica o puesta en marcha por fases si los criterios lo permiten. Cada opción necesita verificación de recursos, costo extra, implicaciones de calidad y seguridad y pronóstico claro. La ejecución rápida no puede iniciar montaje antes de concluir ambos predecesores; comprimir sin valorar riesgo de curado de hormigón repite el error original.
 
-Juzgue la recuperación según las opciones declaren efecto sobre la puerta, costo y riesgo de calidad antes de solicitar una elección.
+Evalúe la recuperación comprobando si las opciones declaran efecto en la puerta, costo y riesgo de calidad antes de pedir una elección.
 
-### Ejecutar el plan mantiene visible la varianza semanalmente
+### Ejecutar el plan mantiene visible la desviación cada semana
 
-**Ejecutar el plan mantiene visible la varianza semanalmente**: La ejecución del cronograma bajo el plan de gestión significa actualizaciones semanales desde inicios y finales reales, recálculo de la red e informes de varianza contra umbrales de línea base. Dos semanas de deslizamiento del muelle dispararon la agenda de recuperación dentro de un ciclo de actualización porque el umbral se fijó en cinco días sobre actividades de ruta crítica. El recálculo semanal también atrapa cambios de lógica: si un predecesor termina temprano fuera de secuencia, los sucesores no se adelantan automáticamente sin comprobaciones de recursos. La disciplina produce un cronograma que permanece como instrumento de pronóstico en lugar de ritual de informes y cada decisión de recuperación actualiza la línea base solo mediante control de cambios, lo cual preserva el registro original de varianza para las lecciones aprendidas.
+**Ejecutar el plan mantiene visible la desviación cada semana**: ejecutar el cronograma bajo el plan exige actualizaciones semanales desde inicios y fines reales, recálculo de red y reporte de desviaciones contra umbrales base. El retraso previsto de dos semanas en muelle listo supera el umbral de escalada de cinco días laborables. En la semana 30 el equipo registra semana 38, revisa supuestos de envío y recursos y escala los 10 días laborables restantes de margen a la puerta. Cada decisión de recuperación actualiza la línea base solo por control de cambios, conservando el registro original de desviación para lecciones aprendidas.
 
-Juzgue la ejecución según el recálculo semanal mueva las decisiones de recuperación dentro de un ciclo tras incumplir umbrales.
+Evalúe la ejecución comprobando si el recálculo semanal impulsa decisiones de recuperación en un ciclo tras superar el umbral.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del análisis de ruta crítica y las opciones de recuperación y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Uso seguro de compresión y ejecución rápida
 
-## Cómo funciona en la práctica
+Analice la desviación de cronograma de la terminal en la semana treinta y prepare opciones valoradas de recuperación para la puerta de puesta en marcha.
 
-Analice la variación del cronograma de la terminal en la semana treinta y prepare opciones valoradas de recuperación para la puerta de puesta en servicio.
-
-1. Recalcule la red desde los reales y calcule las longitudes de ruta para identificar la ruta crítica.
-2. Asigne el retraso del muelle y el retraso del dragado a sus rutas y declare los efectos sobre la puerta por separado.
-3. Rastree el consumo de margen por ruta y coloque las rutas casi críticas en estatus de vigilancia.
-4. Valore las opciones de recuperación: trabajo nocturno, preparación en paralelo, puesta en servicio por fases, movimiento de fecha.
-5. Presente las opciones a las operaciones del puerto con consecuencias sobre costo, riesgo, calidad y margen declaradas.
-6. Registre la recuperación elegida, actualice los pronósticos semanalmente y mantenga intacto el registro de varianza de línea base.
+1. Recalcule la red desde datos reales y calcule longitudes de ruta para identificar la ruta crítica.
+2. Asigne el retraso de muelle y dragado a sus respectivas rutas e informe sus efectos por separado.
+3. Rastree el consumo de holgura por ruta y ponga en vigilancia las rutas casi críticas.
+4. Valore opciones de recuperación: trabajo nocturno, preparación paralela, puesta en marcha por fases y movimiento de fecha.
+5. Presente opciones a operaciones portuarias con consecuencias de costo, riesgo, calidad y holgura.
+6. Registre la recuperación elegida, actualice pronósticos semanalmente y conserve intacto el registro de desviación base.
 
 ```text
-critical path check (worked extract)
-path via quay and erection: manufacture 30 + ship 6 + erection 6 + commissioning 2 = 44 weeks driving gate
-path via berth works: total 42 weeks, float 2 weeks absorbs dredging delay
-quay delay +2 weeks sits on driving path, gate at risk without recovery
-options: night working +18k protects gate, phased commissioning protects gate with disruption
-float watch: berth path float now 1 week, weekly review
+verificación de ruta crítica (extracto trabajado)
+fecha de estado: fin de semana 30; puerta aprobada de puesta en marcha: semana 48
+calendario: 5 días laborables/semana; vínculos fin a inicio; sin adelantos/retrasos; sin nivelación
+fabricación de grúas: fin semana 30; envío: 6 semanas, fin semana 36
+refuerzo/disponibilidad de muelle: fin base semana 36; pronóstico actual semana 38, 2 semanas tarde
+montaje espera envío y muelle listo; 6 semanas de semana 38 a semana 44
+puesta en marcha: 2 semanas; fin controlador actual semana 46
+ruta controladora base: 30 + max(6 envío, 6 muelle listo) + 6 montaje + 2 puesta en marcha = 44 semanas
+margen base a la puerta: 48 - 44 = 4 semanas = 20 días laborables
+margen actual a la puerta: 48 - 46 = 2 semanas = 10 días laborables; el retraso consumió 10 de 20 días
+10 días laborables adicionales alcanzan semana 48; más retraso incumple la puerta sin recuperación/cambio
+holgura relativa rama envío: semana 38 - semana 36 = 2 semanas = 10 días laborables
+ruta de atraque: base semana 42 + 3 días laborables = pronóstico semana 42.6
+holgura de atraque a la puerta: 48 - 42.6 = 5.4 semanas = 27 días laborables
+holgura relativa de atraque: 46 - 42.6 = 3.4 semanas = 17 días laborables
 ```
 
-El cálculo muestra por qué importa el orden de la reunión: el retraso del dragado debatido primero porta protección de margen, mientras que el retraso del muelle mueve la puerta. Los totales de ruta convierten la ansiedad del cronograma en aritmética que la junta de operaciones puede auditar. El estatus de vigilancia del margen sobre la ruta del muelle significa que el retraso absorbido se monitorea en lugar de olvidarse. Las opciones de recuperación se valoran antes del compromiso, incluido el riesgo de calidad que portaría el trabajo nocturno sobre el concreto.
+El cálculo demuestra que el retraso del muelle consume la mitad del margen original dejando intacto el hito externo de la semana 48. Envío y muelle son predecesores paralelos, así que las dos semanas entre sus fines proyectados son holgura relativa del envío. La ruta de atraque tiene 27 días laborables hasta la puerta y 17 respecto al fin actual semana 46. Cualquier recuperación exige revisión de recursos y calidad antes de comprometerse.
 
-| Ruta | Longitud | Efecto sobre la puerta |
+| Ruta | Duración | Efecto en puerta |
 |---|---|---|
-| Muelle y montaje | 44 semanas | Impulsa, el retraso mueve la puerta |
-| Obras del muelle | 42 semanas | Margen 2 semanas absorbe el retraso |
-| Incrementos de software | Alineados a integración | Protegidos por la opción de fases |
+| Envío y muelle listo en paralelo | Envío semana 36, muelle semana 38 | Rama envío tiene 10 días laborables de holgura relativa |
+| Montaje y puesta en marcha | Inicio semana 38, fin semana 46 | Quedan 10 días laborables a la puerta semana 48 |
+| Obras de atraque | Base semana 42, pronóstico semana 42.6 | 17 días laborables relativos, 27 a la puerta |
+| Incrementos de software | Alineados a integración | Protegidos por opción de fases |
 
-## Errores comunes
+## Errores frecuentes que conviene evitar
 
-- **El retraso más ruidoso primero.** La atención de la reunión sigue el volumen de quejas en lugar de la lógica de red.
-- **Margen gastado silenciosamente.** El consumo sin rastrear vuelve críticas a rutas sanas sin advertencia.
-- **Recuperación sin valoración.** Aplastar sin costar intercambia el riesgo de cronograma por falla de calidad.
-- **Solo actualizaciones mensuales.** Los incumplimientos de umbrales descubiertos tarde pierden la ventana barata de recuperación.
-- **Borrar la varianza con nueva línea base.** Borrar las fechas originales destruye la responsabilidad y el aprendizaje.
+- **Atender primero el retraso más ruidoso.** La atención sigue quejas en lugar de lógica de red.
+- **Gastar holgura en silencio.** El consumo sin rastrear vuelve críticas rutas sanas sin aviso.
+- **Recuperar sin valorar.** Comprimir sin estimar costos cambia riesgo de cronograma por fallo de calidad.
+- **Actualizar solo cada mes.** Detectar tarde incumplimientos de umbral cierra la ventana económica de recuperación.
+- **Rehacer línea base para borrar desvíos.** Eliminar fechas originales destruye rendición de cuentas y aprendizaje.
 
-## Enfoque del examen
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-8b-schedule-control",
+  "mode": "flow",
+  "platform": "PMI Schedule Control",
+  "title": "Flujo de monitoreo de ruta crítica y compresión de cronograma",
+  "caption": "Protección de hitos mediante seguimiento de holguras, desviaciones y opciones controladas de compresión.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "nodes": [
+    {
+      "id": "cp",
+      "label": "Ruta crítica",
+      "sub": "Holgura de ruta y puerta"
+    },
+    {
+      "id": "var",
+      "label": "Desviación de cronograma",
+      "sub": "Real frente a línea base"
+    },
+    {
+      "id": "comp",
+      "label": "Opciones de compresión",
+      "sub": "Compresión o ejecución rápida"
+    },
+    {
+      "id": "upd",
+      "label": "Nueva línea base / vigilar",
+      "sub": "Controles de riesgo y costo"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Monitorear ruta crítica",
+      "note": "Compare la ruta proyectada más larga con la puerta semana 48; el fin actual semana 46 deja 10 días laborables de margen.",
+      "activeNodes": [
+        "cp"
+      ]
+    },
+    {
+      "label": "2. Medir desviación",
+      "note": "En la semana 30, registre el pronóstico semana 38 de muelle listo frente a la base semana 36 y actualice fechas de ruta.",
+      "activeNodes": [
+        "var"
+      ]
+    },
+    {
+      "label": "3. Evaluar compresión",
+      "note": "Evalúe compresión o ejecución rápida solo tras revisar lógica predecesora, recursos, costo y riesgo de retrabajo.",
+      "activeNodes": [
+        "comp"
+      ]
+    },
+    {
+      "label": "4. Actualizar y comunicar",
+      "note": "El pronóstico es semana 46 frente a la puerta semana 48 sin cambios; escale si el margen proyectado se acerca a cero.",
+      "activeNodes": [
+        "upd"
+      ]
+    }
+  ]
+}
+```
 
-- Analice la variación mediante la lógica de red y las longitudes calculadas de ruta.
-- Rastree el margen por ruta como propiedad compartida con umbrales de vigilancia.
-- Valore las opciones de recuperación contra la puerta con costo y riesgo de calidad declarados.
-- Actualice semanalmente desde los reales y mantenga visible la varianza de línea base bajo control de cambios.
+:::predict Un patrocinador exige recuperar dos semanas en un lanzamiento con fecha fija. Usted considera **ejecución rápida** en dos fases secuenciales (ejecutar revisión de seguridad en paralelo con codificación). ¿Qué compensación debe señalar primero?
+La **ejecución rápida** evita costos inmediatos adicionales de personal frente a la **compresión**, pero eleva el riesgo de **retrabajo, defectos y hallazgos de cumplimiento omitidos**. Documente el aumento de riesgo y obtenga aprobación del patrocinador antes de proceder.
+:::
 
-## Resumen
+:::warning Comprima únicamente actividades de la ruta crítica
+Añadir horas extras o recursos a una tarea con holgura amplia gasta dinero extra sin acortar ni un solo día la fecha final del proyecto.
+:::
 
-- El análisis de ruta crítica encuentra dónde muerde realmente el retraso: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El margen es propiedad compartida gastada deliberadamente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las opciones de recuperación se valoran contra la puerta: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Ejecutar el plan mantiene visible la varianza semanalmente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el análisis de ruta crítica y las opciones de recuperación en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Comunicación honesta de opciones de recuperación
+
+Cuando un retraso en ruta crítica amenaza un hito comprometido, presente a los patrocinadores alternativas concretas comparando costo extra (**compresión**), mayor riesgo de retrabajo (**ejecución rápida**), entrega por fases (**reducción de alcance**) o fecha base revisada. Las compensaciones transparentes construyen confianza duradera y evitan cronogramas insostenibles.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Analizar desviaciones mediante lógica de red y longitudes calculadas de ruta.
+- Rastrear holguras por ruta como propiedad compartida con umbrales de vigilancia.
+- Valorar opciones de recuperación contra la puerta indicando costo y riesgo de calidad.
+- Actualizar semanalmente con datos reales manteniendo visible la desviación base bajo control de cambios.
+:::
+
+## Nota sobre las fuentes
+
+El artículo [Scheduling 101 del PMI](https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701) describe la ruta más larga en una red de actividades y la necesidad de vigilar rutas con poca holgura. Las duraciones trabajadas y la puerta son supuestos de este caso. Valide calendarios reales, vínculos, restricciones y recursos en el cronograma aprobado antes de comprometer una fecha de recuperación.

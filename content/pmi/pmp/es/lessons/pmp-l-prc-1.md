@@ -1,91 +1,162 @@
 ---
 id: pmp-l-prc-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: es
 title: "Desarrollar un plan integrado: enfoque y estrategia"
-summary: "Evalúe las necesidades y la complejidad del proyecto y recomiende un enfoque predictivo, ágil o híbrido y una estrategia de ejecución."
+summary: "Evalúe las necesidades y la complejidad del proyecto, y recomiende un enfoque predictivo, ágil o híbrido y una estrategia de ejecución."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un museo nacional inicia un programa de tres años con dos mitades muy distintas. Las obras de construcción de una nueva galería siguen normas fijas de seguridad, ventanas climáticas estacionales y una fecha inamovible de permiso municipal. Las exhibiciones digitales, en cambio, dependen de que los curadores descubran qué disfrutan los visitantes, algo imposible de especificar por completo al inicio. El patrocinador pide un solo plan que cubra ambas mitades. El gerente del programa debe evaluar necesidades, complejidad y magnitud de cada mitad, recomendar un enfoque por componente y redactar una estrategia de ejecución aprobable por el patrocinador, en lugar de imponer un solo método a trabajos claramente distintos.
+:::
 
-Un museo nacional abre un programa de tres años con dos mitades muy distintas. Las obras de construcción de una nueva galería siguen reglas fijas de seguridad, ventanas climáticas estacionales y una fecha de consentimiento del consejo que no puede moverse. Las exhibiciones digitales, en contraste, dependen de que los curadores descubran qué disfrutan los visitantes, lo cual nadie puede especificar por completo al inicio. El patrocinador pide un plan único que cubra ambas mitades. El gerente del programa debe evaluar necesidades, complejidad y magnitud de cada mitad, recomendar un enfoque por mitad y escribir una estrategia de ejecución que el patrocinador pueda aprobar, en lugar de forzar un método único sobre trabajo que claramente difiere.
+## Elección de entrega predictiva, adaptativa o híbrida
 
-## Lo que necesita saber
+### La evaluación empieza por necesidad, complejidad y cambio
 
-### La evaluación parte de la necesidad, la complejidad y el cambio
+**La evaluación empieza por necesidad, complejidad y cambio**: el plan integrado comienza evaluando qué necesita el trabajo de la gestión. Requisitos estables, fechas externas fijas y alta consecuencia regulatoria apuntan a planificación predictiva con líneas base detalladas. Requisitos que emergen con el uso, bajo costo de cambio y retroalimentación frecuente apuntan a entrega adaptativa en incrementos. La complejidad importa por separado: muchas partes interdependientes requieren disciplina de integración sin importar el enfoque. El edificio del museo necesita control predictivo porque el permiso y el clima fijan la secuencia. Las exhibiciones digitales necesitan ciclos adaptativos porque la respuesta del visitante es la especificación. Registrar estos factores por componente evita que el debate de enfoques sea una moda entre bandos.
 
-**La evaluación parte de la necesidad, la complejidad y el cambio**: El plan integrado empieza por evaluar qué necesita el trabajo de la gestión. Los requisitos estables, las fechas externas fijas y la alta consecuencia regulatoria apuntan hacia una planificación predictiva con líneas base detalladas. Los requisitos que emergen mediante el uso, el bajo costo del cambio y la retroalimentación frecuente de partes interesadas apuntan hacia una entrega adaptativa en incrementos. La complejidad importa por separado: muchas piezas interdependientes necesitan disciplina de integración independientemente del enfoque. La construcción del museo necesita control predictivo porque el consentimiento y las ventanas climáticas fijan la secuencia. Las exhibiciones digitales necesitan ciclos adaptativos porque la respuesta del visitante es la especificación. Registrar los factores de evaluación por componente impide que los debates de enfoque se conviertan en concursos de moda entre bandos.
-
-Juzgue la evaluación según cada componente enumere estabilidad de requisitos, presión de fechas externas y consecuencia del cambio.
+Evalúe el análisis comprobando si cada componente lista estabilidad de requisitos, presión de fecha externa y consecuencia del cambio.
 
 ### El enfoque se recomienda por componente, no por ideología
 
-**El enfoque se recomienda por componente, no por ideología**: Recomendar predictivo, adaptativo o híbrido es una decisión de diseño tomada componente por componente. La construcción de la galería recibe un plan predictivo con cronograma con línea base y control de cambios. Las exhibiciones digitales reciben iteraciones ágiles con una cartera curada y cadencia de demostraciones. La interfaz entre ambos, el suministro eléctrico de exhibiciones y puntos de montaje dentro del cascarón fijo, recibe tratamiento híbrido: fechas predictivas para la disposición del cascarón y llenado adaptativo de contenido. El documento de recomendación muestra al patrocinador el razonamiento: qué está fijo, qué es descubrible y dónde están las costuras. Los patrocinadores aprueban razonamientos que pueden seguir. Un método único impuesto a ambas mitades congelaría las exhibiciones en especificaciones equivocadas o disolvería la construcción en improvisación semanal.
+**El enfoque se recomienda por componente, no por ideología**: recomendar un enfoque predictivo, adaptativo o híbrido es una decisión de diseño componente por componente. La obra de la galería recibe un plan predictivo con cronograma de línea base y control de cambios. Las exhibiciones digitales reciben iteraciones ágiles con backlog curado y cadencia de demostraciones. La interfaz entre ambos, energía y soportes de montaje dentro de la estructura fija, recibe tratamiento híbrido: fechas predictivas para la estructura lista y contenido adaptativo. El documento de recomendación muestra al patrocinador el razonamiento: qué es fijo, qué es descubrible y dónde están las uniones. Los patrocinadores aprueban razonamientos claros. Imponer un único método a ambas mitades congelaría las exhibiciones en especificaciones erróneas o disolvería la obra en improvisación semanal.
 
-Juzgue la recomendación según los componentes fijos, descubribles y de costura lleven cada uno un enfoque declarado.
+Evalúe la recomendación comprobando si componentes fijos, descubribles y de unión tienen un enfoque explícito.
 
 ### La estrategia de ejecución conecta el enfoque con la realidad de entrega
 
-**La estrategia de ejecución conecta el enfoque con la realidad de entrega**: Una estrategia de ejecución declara cómo fluirá realmente el trabajo: quién entrega, en qué secuencia, mediante qué entornos, con qué proveedores y bajo qué puntos de gobernanza. Para el museo secuencia la construcción del cascarón hacia los hitos de consentimiento, ejecuta el descubrimiento de exhibiciones en paralelo desde el mes dos y fija puntos de integración donde el contenido adaptativo encuentra la estructura predictiva. La estrategia también nombra necesidades críticas de información, como los informes de sostenibilidad para el organismo de financiamiento y los estándares de accesibilidad para exhibiciones, para que esos requisitos moldeen el diseño temprano en lugar de llegar como restricciones tardías. Sin una estrategia de ejecución, una etiqueta de enfoque permanece abstracta y los equipos improvisan las conexiones que determinan el éxito.
+**La estrategia de ejecución conecta el enfoque con la realidad de entrega**: una estrategia de ejecución indica cómo fluirá realmente el trabajo: quién entrega, en qué secuencia, por qué entornos, con qué proveedores y bajo qué puntos de gobernanza. Para el museo secuencia la construcción de la estructura según hitos del permiso, corre en paralelo el descubrimiento de exhibiciones desde el mes dos y fija puntos de integración donde el contenido adaptativo se une a la estructura predictiva. La estrategia también nombra necesidades críticas de información, como reportes de sostenibilidad para el financiador y normas de accesibilidad para las exhibiciones, de modo que moldeen el diseño temprano en lugar de aparecer como restricciones tardías. Sin estrategia de ejecución, la etiqueta de enfoque queda abstracta y los equipos improvisan las conexiones decisivas.
 
-Juzgue la estrategia según secuencia, propietarios, puntos de integración y necesidades críticas de información estén todos nombrados.
+Evalúe la estrategia comprobando si se nombran secuencia, propietarios, puntos de integración y necesidades críticas de información.
 
-### El dimensionamiento de magnitud y dependencias impide la falsa precisión
+### El dimensionamiento de magnitud y dependencias evita falsa precisión
 
-**El dimensionamiento de magnitud y dependencias impide la falsa precisión**: Las estimaciones y los planes deben coincidir con el tamaño y el perfil de dependencias del trabajo. Un programa de tres años con dependencias de consejo, servicios públicos y curatoriales necesita planificación consolidada entre subproyectos, mientras que un prototipo de exhibición de dos semanas necesita un plan de una página. Evaluar la magnitud significa mapear dependencias entre componentes, identificar recursos compartidos y comprobar dónde un retraso se propaga en cascada. El cascarón del museo retrasado retrasa cada exhibición independientemente de su avance ágil, por lo cual el plan integrado protege las fechas del cascarón con más contingencia y atención de gobernanza que cualquier exhibición única. La proporcionalidad impide que componentes pequeños porten documentación de grado de programa y impide que dependencias grandes se oculten dentro de planes ligeros.
+**El dimensionamiento de magnitud y dependencias evita falsa precisión**: estimaciones y planes deben ajustarse al tamaño y perfil de dependencias del trabajo. Un programa de tres años con dependencias municipales, de servicios públicos y curatoriales necesita planificación consolidada entre subproyectos, mientras un prototipo de exhibición de dos semanas necesita un plan de una página. Evaluar magnitud significa mapear dependencias entre componentes, identificar recursos compartidos y ver dónde se propaga un retraso. La estructura del museo retrasa todas las exhibiciones sin importar su avance ágil, por lo que el plan integrado protege esas fechas con mayor contingencia y gobernanza que cualquier exhibición aislada. La proporcionalidad evita papeleo excesivo en piezas pequeñas y dependencias grandes ocultas en planes ligeros.
 
-Juzgue el dimensionamiento según las cascadas de dependencias estén mapeadas y el peso de planificación las siga.
+Evalúe el dimensionamiento comprobando si las cascadas de dependencia están mapeadas y el peso de planificación las refleja.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la recomendación de enfoque y la estrategia de ejecución y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
-
-## Cómo funciona en la práctica
+## Ajuste del enfoque a la incertidumbre
 
 Evalúe los componentes del programa del museo y redacte la recomendación de enfoque y estrategia de ejecución para aprobación del patrocinador.
 
-1. Para cada componente enumere estabilidad de requisitos, fechas externas fijas, consecuencia del cambio y conteo de dependencias.
-2. Recomiende predictivo, adaptativo o híbrido por componente, con los factores de evaluación declarados junto a cada recomendación.
-3. Escriba la estrategia de ejecución: secuencia, propietarios de entrega, puntos de integración, participación de proveedores y puntos de gobernanza.
-4. Nombre los requisitos críticos de información, incluidos los informes de sostenibilidad y los estándares de accesibilidad, y dónde entra cada uno en el plan.
-5. Mapee las dependencias entre componentes y marque qué retrasos se propagan en cascada, y luego fije contingencia y peso de revisión en consecuencia.
-6. Presente la recomendación como un documento breve de decisión con opciones, razonamiento y la decisión solicitada al patrocinador.
+1. Para cada componente, liste estabilidad de requisitos, fechas externas fijas, consecuencia del cambio y número de dependencias.
+2. Recomiende enfoque predictivo, adaptativo o híbrido por componente, con los factores de evaluación junto a cada recomendación.
+3. Redacte la estrategia de ejecución: secuencia, propietarios de entrega, puntos de integración, proveedores y puntos de gobernanza.
+4. Nombre requisitos críticos de información, incluidos reportes de sostenibilidad y normas de accesibilidad, indicando dónde entran al plan.
+5. Mapee dependencias entre componentes, marque qué retrasos se propagan y ajuste contingencia y peso de revisión en consecuencia.
+6. Presente la recomendación como un documento breve de decisión con opciones, razonamiento y decisión solicitada al patrocinador.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+recomendación de enfoque (extracto)
+construcción de galería: predictivo, permiso + ventanas climáticas fijas, cronograma con línea base
+exhibiciones de visitantes: adaptativo, backlog + demostración cada 3 semanas
+energía y soportes de exhibición: híbrido, fechas predictivas de estructura, ajuste adaptativo
+información crítica: reporte trimestral de sostenibilidad, norma de accesibilidad EN 301 549
+puntos de integración: estructura lista mes 14, montaje de exhibiciones meses 15 a 20
 ```
 
-La recomendación gana la aprobación del patrocinador porque el razonamiento es visible por componente. La costura híbrida en suministro y montajes es donde la mayoría de programas fracasan silenciosamente, ya que cada lado supone que el otro posee la interfaz. Nombrarla como un componente propio con ambas disciplinas asignadas impide ese vacío. La línea de información crítica trae la sostenibilidad y la accesibilidad a la planificación del mes uno en lugar de descubrirlas en la auditoría.
+La recomendación gana la aprobación del patrocinador porque el razonamiento es visible por componente. La unión híbrida en energía y soportes es donde la mayoría de los programas fallan en silencio, pues cada lado supone que el otro posee la interfaz. Nombrarla como componente propio con ambas disciplinas asignadas evita ese vacío. La línea de información crítica lleva sostenibilidad y accesibilidad a la planificación del mes uno en lugar de descubrirlas en auditoría.
 
 | Componente | Enfoque | Factor decisivo |
 |---|---|---|
-| Construcción de la galería | Predictivo | Consentimiento y ventanas climáticas fijos |
+| Construcción de galería | Predictivo | Permiso y ventanas climáticas fijas |
 | Exhibiciones digitales | Adaptativo | La respuesta del visitante es la especificación |
-| Suministro y montajes | Híbrido | Cascarón fijo, contenido adaptativo |
+| Energía y soportes | Híbrido | Estructura fija y contenido adaptativo |
 
-## Errores comunes
+## Trampas de entrega que conviene vigilar
 
-- **Un método para todo el programa.** El trabajo fijo y descubrible aplastado en un enfoque único fracasa en ambos extremos.
-- **Elegir el enfoque por moda.** La lealtad de bando reemplaza a los factores de evaluación y el patrocinador no ve razonamiento que aprobar.
-- **Omitir la estrategia de ejecución.** Una etiqueta de enfoque sin secuencia ni propietarios deja la integración a la improvisación.
-- **Información crítica tardía.** La sostenibilidad y la accesibilidad descubiertas en la auditoría fuerzan un rediseño costoso.
-- **Ignorar las cascadas de dependencias.** Un cascarón retrasado invalida silenciosamente cada plan dependiente de exhibiciones.
+- **Un solo método para todo el programa.** Forzar trabajo fijo y descubrible en un único enfoque falla en ambos extremos.
+- **Elegir enfoque por moda.** La lealtad a un bando reemplaza el análisis y el patrocinador no ve razonamiento que aprobar.
+- **Omitir la estrategia de ejecución.** Una etiqueta sin secuencia ni propietarios deja la integración a la improvisación.
+- **Información crítica tardía.** Descubrir sostenibilidad y accesibilidad en auditoría obliga a rediseños costosos.
+- **Ignorar cascadas de dependencia.** Una estructura retrasada invalida en silencio todo plan de exhibición dependiente.
 
-## Enfoque del examen
+```oca-lab
+{
+  "id": "pmp-l-prc-1-approach-selection",
+  "type": "branch",
+  "title": "Seleccione entrega predictiva, adaptativa o híbrida",
+  "prompt": "Ajuste el enfoque de entrega del proyecto a la certeza de requisitos y las restricciones regulatorias.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Un proyecto de construcción de puente tiene códigos fijos de seguridad, especificaciones de ingeniería bien comprendidas y alto costo de retrabajo tardío. ¿Qué enfoque encaja mejor?",
+      "choices": [
+        {
+          "label": "Predictivo (cascada) con aprobaciones de fase con puerta",
+          "next": "d2",
+          "verdict": "best",
+          "outcome": "Encaja con baja incertidumbre",
+          "explain": "El trabajo bien definido, regulado y con cambios tardíos costosos se adapta a la planificación predictiva."
+        },
+        {
+          "label": "Adaptativo puro sin línea base de diseño inicial",
+          "verdict": "avoid",
+          "outcome": "Alto riesgo de retrabajo y seguridad",
+          "explain": "Omitir especificaciones estructurales iniciales invita a cambios peligrosos y costosos."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Un banco empresarial moderniza una aplicación móvil (UX evolutiva) integrándola con un libro mayor central sujeto a auditorías regulatorias trimestrales fijas. ¿Qué enfoque encaja mejor?",
+      "choices": [
+        {
+          "label": "Híbrido: sprints ágiles iterativos para UX y puertas predictivas para lanzamientos de cumplimiento",
+          "verdict": "best",
+          "outcome": "Equilibra velocidad y control",
+          "explain": "La adaptación híbrida aplica aprendizaje ágil donde hay alta incertidumbre y gobernanza predictiva donde la regulación exige puertas fijas."
+        },
+        {
+          "label": "Forzar todo el programa a puertas rígidas anuales de fase",
+          "verdict": "avoid",
+          "outcome": "Pierde retroalimentación del cliente",
+          "explain": "Congelar la UX móvil un año antes ignora las necesidades cambiantes de los usuarios."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Evalúe estabilidad, presión de fechas, consecuencia y dependencias por componente.
-- Recomiende predictivo, adaptativo o híbrido por componente con razonamiento declarado.
-- Escriba una estrategia de ejecución que nombre secuencia, propietarios, puntos de integración e información crítica.
-- Escale el peso de planificación a la magnitud y el riesgo de cascada, no a la visibilidad del componente.
+:::predict Un patrocinador exige una fecha fija de entrega de extremo a extremo para un producto totalmente nuevo de investigación de IA cuyos requisitos de usuario siguen cambiando cada semana. ¿Qué orientación de planificación debe ofrecer el gerente del proyecto?
+Explique la compensación con transparencia: utilice incrementos iterativos o híbridos de descubrimiento con hitos acotados en el tiempo y repriorización regular para que los hallazgos tempranos reduzcan la incertidumbre antes de fijar compromisos de largo plazo.
+:::
 
-## Resumen
+:::warning Adapte la metodología a los rasgos del proyecto, no a la costumbre
+Elegir ágil simplemente porque suena moderno (o predictivo solo porque existen plantillas) debilita la entrega. Ajuste cadencia, profundidad documental y puertas de gobernanza a la estabilidad de requisitos, supervisión regulatoria y costo del cambio.
+:::
 
-- La evaluación parte de la necesidad, la complejidad y el cambio: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El enfoque se recomienda por componente, no por ideología: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La estrategia de ejecución conecta el enfoque con la realidad de entrega: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El dimensionamiento de magnitud y dependencias impide la falsa precisión: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje la recomendación de enfoque y la estrategia de ejecución en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Presente una estrategia por componente para aprobación del patrocinador
+
+La recomendación del gerente del programa es establecer de forma predictiva la línea base de la estructura de la galería y ejecutar de forma adaptativa las exhibiciones de visitantes, con un plan híbrido para las interfaces de energía y montaje. Esta elección sigue la evidencia y no una preferencia de método: el permiso municipal y el clima estacional restringen la secuencia de la estructura; la reacción de los visitantes no se conoce hasta que usan las exhibiciones; y la interfaz física debe estar lista antes de instalar contenido adaptativo. Por tanto, la interfaz es un componente nombrado con propietarios de construcción y de tecnología curatorial, no un supuesto oculto entre dos planes.
+
+El patrocinador posee la aprobación de la estrategia integrada y del documento de decisión. El gerente de construcción posee el pronóstico de la estructura e informa si el permiso y la ventana climática aún sostienen el punto de control del mes 14. El líder curatorial de producto posee el backlog de exhibiciones y una demostración cada tres semanas. El líder de integración posee el registro de decisiones de energía y montaje, confirmando fechas predictivas de disponibilidad de estructura mientras permite decisiones adaptativas de ajuste entre los meses 15 y 20. Un retraso en la estructura se informa como dependencia que afecta la instalación de exhibiciones, no solo como desviación de obra.
+
+El gerente del programa fija una revisión mensual de integración y registra la evidencia: estado del permiso, pronóstico de estructura, decisiones abiertas de interfaz, verificación de accesibilidad frente a EN 301 549 y el reporte trimestral de sostenibilidad del financiador. La accesibilidad se verifica durante el diseño y cada demostración, no se posterga a auditoría. Los datos de sostenibilidad tienen fuente nombrada y propietario de informe trimestral. Si una decisión obligatoria de interfaz sigue abierta en la puerta del mes 14, el patrocinador evalúa opciones como resecuenciar la instalación o retener la exhibición afectada, declarando impactos en cronograma y valor para el visitante. El equipo no oculta esa incertidumbre bajo un único estado verde.
+
+La estrategia se acepta solo cuando el patrocinador aprueba los enfoques por componente, propietarios, puntos de integración, necesidades críticas de información y ruta de escalada ante un retraso de dependencia. El registro distingue las fechas con línea base y el techo presupuestario de la estructura del backlog cambiante de exhibiciones. Ese límite permite descubrir sin sugerir que los permisos regulatorios o compromisos con proveedores también sean flexibles. En cada demostración de tres semanas, el líder curatorial actualiza el backlog según la evidencia de visitantes; en cada revisión mensual de integración, el patrocinador verifica si la estructura fija y el trabajo cambiante de exhibición siguen coincidiendo en la unión planificada.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Evaluar estabilidad, presión de fecha, consecuencia y dependencias por componente.
+- Recomendar enfoque predictivo, adaptativo o híbrido por componente con razonamiento explícito.
+- Redactar una estrategia de ejecución con secuencia, propietarios, puntos de integración e información crítica.
+- Ajustar el peso de planificación a la magnitud y al riesgo de cascada, no a la visibilidad del componente.
+:::

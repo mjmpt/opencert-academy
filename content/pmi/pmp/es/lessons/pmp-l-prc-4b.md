@@ -1,91 +1,116 @@
 ---
 id: pmp-l-prc-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: es
-title: "Planificar y gestionar recursos: optimizar la disponibilidad"
-summary: "Gestione las necesidades de recursos durante la entrega, optimice la asignación y responda cuando cambie la disponibilidad."
+title: "Planificar y gestionar recursos: optimizar disponibilidad"
+summary: "Gestione necesidades de recursos durante la entrega, optimice la asignación y responda cuando cambie la disponibilidad."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Cuatro meses después de iniciar la migración de la emisora, una falla operativa de transmisión retira al ingeniero líder de estudio para cubrir incidentes durante tres semanas. La conversión de archivo avanza más lento de lo previsto porque los metadatos heredados están más desordenados de lo estimado. Una archivista contratada renuncia con cuatro semanas de preaviso. El gerente del proyecto debe optimizar lo disponible: reasignar personas sin agotar a los pocos más flexibles, resecuenciar el trabajo según capacidad real y mantener creíble el hito de migración ante el regulador gestionando activamente los recursos en vez de defender el plan original.
+:::
 
-Cuatro meses después del inicio de la migración de la cadena, una falla operativa de transmisión retira al ingeniero principal de estudio a cubrir un incidente durante tres semanas. La conversión de archivo avanza más lento de lo planeado porque los metadatos heredados son más desordenados de lo relevado. Un archivero contratado renuncia con cuatro semanas de aviso. La gerente del proyecto debe optimizar lo que queda: reasignar personas sin agotar a los pocos flexibles, resecuenciar el trabajo para coincidir con la capacidad real y mantener creíble el hito de migración ante el regulador gestionando los recursos activamente en lugar de defender el plan original.
+## Optimización de la disponibilidad y carga de recursos
 
-## Lo que necesita saber
+### La optimización opera sobre disponibilidad real, actualizada cada semana
 
-### La optimización trabaja sobre la disponibilidad real, actualizada semanalmente
+**La optimización opera sobre disponibilidad real, actualizada cada semana**: la gestión de recursos durante la entrega usa disponibilidad vigente, actualizada semanalmente con asignaciones reales, incidentes y vacaciones. El plan en papel decía tres ingenieros en el mes cuatro. La realidad indica dos durante tres semanas, más una archivista a medio rendimiento mientras se evalúa la calidad de metadatos. Optimizar exige replanificar las semanas afectadas desde esos hechos: la puesta en marcha de transmisión conserva su espacio protegido, los remates de estudio absorben el retraso dentro de su holgura y las metas de rendimiento de archivo se ajustan a la realidad inspeccionada. Actualizar semanalmente importa porque la disponibilidad cae rápido en operaciones propensas a incidentes y evita sorpresas mensuales de crisis.
 
-**La optimización trabaja sobre la disponibilidad real, actualizada semanalmente**: La gestión de recursos durante la entrega funciona con disponibilidad actual, refrescada semanalmente desde las asignaciones reales, los incidentes y las licencias. El plan en papel decía tres ingenieros en el mes cuatro. La realidad dice dos, durante tres semanas, más un archivero a mitad de rendimiento mientras se evalúa la calidad de metadatos. Optimizar significa replanificar las semanas afectadas desde esos hechos: la puesta en servicio de transmisión retiene su espacio protegido, los retoques de estudio absorben el retraso dentro de su margen y las metas de throughput de archivo se vuelven a basar en la realidad relevada. El refresco semanal importa porque la disponibilidad se degrada rápidamente en operaciones propensas a incidentes y una sorpresa mensual fuerza reasignaciones de crisis que un ajuste semanal absorbe silenciosamente.
+Evalúe la optimización comprobando si el plan de recursos refleja las asignaciones e incidentes reales de esta semana.
 
-Juzgue la optimización según el plan de recursos refleje las asignaciones e incidentes reales de esta semana.
+### La reasignación protege el trabajo crítico y reparte el sacrificio con justicia
 
-### La reasignación protege el trabajo crítico y distribuye el dolor justamente
+**La reasignación protege el trabajo crítico y reparte el sacrificio con justicia**: mover personas es la palanca visible y debe regirse por criticidad y equidad. La ruta crítica y los hitos regulatorios tienen prioridad sobre habilidades escasas. El resto del impacto se absorbe resecuenciando trabajo menos crítico en lugar de exigir siempre al mismo equipo flexible. La emisora se niega a resolver la falta de ingenieros alargando indefinidamente el horario de los dos restantes, porque el cansancio en la puesta en marcha de transmisión provoca exactamente las fallas que la migración busca evitar. La equidad es operativa: los equipos que ven rotar los esfuerzos de forma racional siguen colaborando, mientras los sobrecargados permanentemente se retraen en silencio.
 
-**La reasignación protege el trabajo crítico y distribuye el dolor justamente**: Mover personas es la palanca visible y debe gobernarse por criticidad y equidad juntas. El trabajo de ruta crítica y los hitos regulatorios reciben la primera reclamación sobre las habilidades escasas. El dolor restante se extiende resecuenciando trabajo de menor criticidad en lugar de asaltar repetidamente al mismo equipo flexible. La cadena se niega a resolver la escasez de ingenieros extendiendo indefinidamente las horas de los dos ingenieros restantes, porque la precisión agotada en la puesta en servicio de transmisión crea exactamente las fallas que la migración existe para impedir. La equidad es operativa, no sentimental: los equipos que ven rotar racionalmente los sacrificios siguen ofreciendo esfuerzo voluntario, mientras que los equipos señalados para sobrecarga permanente lo retiran silenciosamente.
+Evalúe la reasignación comprobando si el trabajo crítico está protegido y los esfuerzos rotan en vez de recaer siempre en los mismos.
 
-Juzgue la reasignación según el trabajo crítico esté protegido y los sacrificios roten en lugar de caer permanentemente sobre los pocos flexibles.
+### Las habilidades escasas se multiplican mediante acompañamiento y suplentes
 
-### Las habilidades escasas se potencian mediante emparejamiento y suplentes
+**Las habilidades escasas se multiplican mediante acompañamiento y suplentes**: optimizar una habilidad escasa suele exigir multiplicarla en lugar de solo moverla. Emparejar al ingeniero líder con su suplente durante la puesta en marcha protegida transfiere criterio mientras trabajan, reduciendo el daño de futuras ausencias. En archivo, la archivista restante se empareja con un sucesor en los lotes más complejos, convirtiendo un problema de ritmo en inversión de transferencia. Multiplicar también implica limitar interrupciones al experto: su cola de revisiones recibe franjas programadas en lugar de demandas constantes, protegiendo el trabajo profundo en la ruta con puerta.
 
-**Las habilidades escasas se potencian mediante emparejamiento y suplentes**: Optimizar una habilidad escasa a menudo significa multiplicarla en lugar de moverla. Emparejar al ingeniero principal con el suplente nombrado durante el espacio protegido de puesta en servicio transfiere juicio mientras ambos trabajan, por lo cual la ausencia por incidente dolerá menos la próxima vez. Para la conversión de archivo, el archivero restante se empareja con un sucesor sobre los lotes de metadatos más desordenados, lo cual convierte un problema de throughput en una inversión en transferencia de conocimiento. Potenciar incluye también restringir las interrupciones a expertos: la cola de revisión del ingeniero principal recibe espacios programados en lugar de demandas constantes, lo cual protege el trabajo profundo en la ruta limitada. Multiplicar vence a racionar porque el proyecto termina con más personas capaces de las que empezó.
+Evalúe el aprovechamiento comprobando si los expertos escasos tienen pareja, suplente y tiempo protegido, no solo reasignaciones.
 
-Juzgue el potenciamiento según los expertos escasos estén emparejados, con suplentes y protegidos de interrupciones, no simplemente reasignados.
+### Los déficits se escalan con opciones, no se absorben en silencio
 
-### Las escaseces se escalan con opciones, no se absorben silenciosamente
+**Los déficits se escalan con opciones, no se absorben en silencio**: cuando reasignar y resecuenciar no cubren un déficit, el gerente escala con opciones y consecuencias antes de que el hito absorba el daño en silencio. La renuncia de la archivista presenta tres opciones valoradas: contratar reemplazo a tarifa premium, extender a la pareja saliente como consultores o resecuenciar la conversión de archivo detrás del hito de estudio avisando pronto al regulador. Cada opción declara consecuencias en hitos, costo y calidad. Escalar con opciones permite que la gobernanza decida conscientemente. Absorber en silencio produce horas insostenibles, caída invisible de calidad y fallos atribuidos luego a ejecución en lugar de a una decisión de recursos no tomada.
 
-**Las escaseces se escalan con opciones, no se absorben silenciosamente**: Cuando la reasignación y la resecuenciación no pueden cubrir una escasez, la gerente escala con opciones y consecuencias antes de que el hito absorba el daño silenciosamente. La renuncia del archivero presenta tres opciones valoradas: contratar un reemplazo a tasas premium, extender al par que se jubila en consultoría o resecuenciar la conversión de archivo detrás del hito de estudio con el regulador informado temprano. Cada opción declara consecuencias sobre hito, costo y calidad. Escalar con opciones es fortaleza, porque la gobernanza puede intercambiar conscientemente. La absorción silenciosa produce el patrón familiar donde el equipo trabaja horas insostenibles, la calidad resbala invisiblemente y la falla eventual llega atribuida a la ejecución en lugar de a una decisión de recursos que nadie quiso tomar.
+Evalúe la escalada comprobando si los déficits llegan a gobernanza con opciones valoradas antes de incumplir hitos.
 
-Juzgue la escalada según las escaseces lleguen a la gobernanza con opciones valoradas antes de que los hitos fracasen.
+## Resolución de cuellos de botella en equipos compartidos
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la reoptimización y la escalada de opciones y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+Reoptimice los recursos de la emisora ante la ausencia por incidente y la renuncia de la archivista, y escale el déficit residual.
 
-## Cómo funciona en la práctica
-
-Reoptimice los recursos de la cadena para la ausencia por incidente y la renuncia del archivero y escale la escasez residual.
-
-1. Refresque la disponibilidad desde asignaciones reales, incidentes y licencias y replanifique las semanas afectadas.
-2. Proteja la puesta en servicio de transmisión con la primera reclamación sobre los ingenieros escasos y resecuencie los retoques al margen.
-3. Empareje al ingeniero principal con el suplente y programe espacios de revisión experta para proteger el trabajo profundo.
-4. Vuelva a basar el throughput de archivo a la realidad relevada de metadatos, con emparejamiento de sucesor sobre los lotes más difíciles.
-5. Valore tres opciones para la escasez de archivero y escálelas a la gobernanza con consecuencias sobre hitos.
-6. Registre las asignaciones revisadas, propietarios y fechas de revisión e informe temprano al regulador cualquier cambio de hito.
+1. Actualice la disponibilidad según asignaciones reales, incidentes y licencias, y replanifique las semanas afectadas.
+2. Proteja la puesta en marcha de transmisión con prioridad sobre ingenieros escasos y mueva remates dentro de la holgura.
+3. Empareje al ingeniero líder con su suplente y programe franjas de revisión para proteger el trabajo profundo.
+4. Ajuste la línea base de rendimiento de archivo a la realidad de metadatos inspeccionada, emparejando sucesores en los lotes difíciles.
+5. Valore tres opciones para el déficit de archivista y escale a gobernanza con consecuencias sobre hitos.
+6. Registre asignaciones revisadas, propietarios y fechas de revisión, avisando pronto al regulador ante cualquier cambio de hito.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+registro de reoptimización (extracto, semana 17)
+ingeniero líder: cobertura de incidentes semanas 17 a 19, puesta en marcha protegida semana 20
+remates: resecuenciados a semanas 20 a 22 dentro de holgura, propietario líder de estudio
+rendimiento de archivo: ajustado de 800 a 520 elementos por semana según inspección
+opciones déficit archivista: contrato premium, consultoría jubilados, resecuenciar con aviso al regulador
+decisión de gobernanza pendiente: semana 18, documento de opciones emitido
 ```
 
-El registro muestra la optimización como replanificación basada en evidencia en lugar de exhortación. El throughput cae a la tasa relevada, lo cual vuelve honesta la conversación posterior sobre hitos. El emparejamiento y los espacios protegidos multiplican al ingeniero escaso en lugar de simplemente mover la escasez alrededor. El documento de opciones pone la consecuencia de la renuncia frente a la gobernanza mientras tres respuestas permanecen disponibles, que es el último momento en que la elección todavía es barata.
+El registro muestra la optimización como replanificación basada en evidencia y no exhortación. Bajar el rendimiento a la tasa real vuelve honesta la conversación de hitos. El emparejamiento y las franjas protegidas multiplican al ingeniero escaso en vez de mover la escasez de lado a lado. El documento de opciones expone la consecuencia de la renuncia ante gobernanza mientras siguen disponibles tres respuestas, el último momento en que elegir sigue siendo barato.
 
 | Palanca | Aplicada a | Protege |
 |---|---|---|
-| Resecuenciar | Retoques de estudio | Hito de transmisión |
-| Emparejamiento | Principal y suplente | Cobertura futura de incidentes |
-| Escalar opciones | Escasez de archivero | Honestidad de hitos |
+| Resecuenciar | Remates de estudio | Hito de transmisión |
+| Emparejar | Líder y suplente | Cobertura futura de incidentes |
+| Escalar opciones | Déficit de archivista | Honestidad de hitos |
 
-## Errores comunes
+## Errores frecuentes que conviene evitar
 
-- **Defender el plan original.** Las asignaciones en papel que divergen de la realidad producen movimientos de crisis en lugar de ajustes semanales.
-- **Asaltar repetidamente a los flexibles.** La sobrecarga permanente sobre los dispuestos termina en renuncias y fallas de calidad.
-- **Mover expertos sin multiplicarlos.** Racionar la escasez deja al proyecto tan frágil como empezó.
-- **Absorción silenciosa.** Las horas insostenibles ocultan las escaseces hasta que el fracaso se atribuye a la ejecución.
-- **No volver a basar nada.** Las metas desvinculadas de la realidad relevada vuelven ficticio cada informe semanal.
+- **Defender el plan original.** Asignaciones en papel alejadas de la realidad provocan crisis en lugar de ajustes semanales.
+- **Exigir siempre a los más flexibles.** La sobrecarga permanente termina en renuncias y fallas de calidad.
+- **Mover expertos sin multiplicarlos.** Racionar la escasez deja al proyecto igual de frágil que al inicio.
+- **Absorción silenciosa.** Horas insostenibles ocultan déficits hasta que el fallo se atribuye a ejecución.
+- **No ajustar líneas base.** Metas desconectadas de la realidad convierten cada informe semanal en ficción.
 
-## Enfoque del examen
+:::predict Un especialista clave está sobreasignado al 140% en dos tareas superpuestas: una en la ruta crítica y otra con 12 días de holgura total. ¿Qué técnica de optimización resuelve esto sin sumar personal?
+**Nivelación de recursos** (o **suavizado de recursos** dentro de la holgura disponible). Retrase primero la tarea no crítica dentro de sus 12 días de holgura para que la tarea crítica termine a tiempo manteniendo un uso sostenible del equipo.
+:::
 
-- Refresque la disponibilidad semanalmente desde la realidad y replanifique las semanas afectadas desde los hechos.
-- Dé la primera reclamación al trabajo crítico y regulatorio y rote los sacrificios justamente.
-- Multiplique la habilidad escasa mediante emparejamiento, suplentes y tiempo experto protegido.
-- Escale las escaseces residuales con opciones valoradas antes de que los hitos las absorban silenciosamente.
+:::warning Capacite de forma cruzada temprano para eliminar puntos únicos de falla
+Depender de un solo especialista para despliegues críticos o validaciones de IA convierte una baja médica rutinaria en crisis. Incorpore trabajo en pareja y habilidades de respaldo deliberadamente en la capacidad del sprint.
+:::
 
-## Resumen
+### Monitoreo de carga de trabajo y señales de desgaste
 
-- La optimización trabaja sobre la disponibilidad real, actualizada semanalmente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La reasignación protege el trabajo crítico y distribuye el dolor justamente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las habilidades escasas se potencian mediante emparejamiento y suplentes: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Las escaseces se escalan con opciones, no se absorben silenciosamente: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el registro de reoptimización y la escalada de opciones en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Las horas extras sostenidas ocultan temporalmente vacíos de capacidad mientras elevan defectos y rotación. Observe arrastres consecutivos entre sprints, fuga de defectos e indicadores de clima junto con los histogramas de recursos para resolver sobreasignaciones mediante resecuenciación, capacitación cruzada o capacidad adicional aprobada antes de que colapse la calidad.
+
+### Decida el déficit de archivo antes de que cierre la semana dieciocho
+
+En la semana 17, el gerente de recursos cuenta con tres hechos duros: el ingeniero líder cubre incidentes hasta la semana 19, la puesta en marcha está protegida en la semana 20 y la inspección de archivo redujo el rendimiento esperado de 800 a 520 elementos por semana. Eso equivale a un déficit de 280 elementos semanales, un 35 por ciento menos que el supuesto previo. El preaviso de cuatro semanas de la archivista hace que esperar a su salida cierre la ventana de respuesta más económica. El gerente del programa debe mantener el vencimiento de decisión de gobernanza en la semana 18 y presentar las tres opciones valoradas: contrato premium, consultoría con jubilados o resecuenciación con aviso temprano al regulador.
+
+El gerente de archivo posee la evidencia detrás de la tasa de 520 elementos, incluidos lotes de muestra y defectos de metadatos. El líder de compras posee el plazo y costo del contrato de reemplazo; el director de operaciones determina si existe disponibilidad para consultoría de jubilados y sus límites de transferencia. El gerente del programa posee las opciones integradas de cronograma y presenta la recomendación a gobernanza. El enlace regulatorio prepara el aviso de impacto, pero lo envía solo si la opción aprobada modifica un hito comprometido. Así la parte interesada queda informada sin presentar una fecha no aprobada como un hecho.
+
+Aceptar la decisión de la semana 18 exige registrar la opción, impacto en costo y calidad, propietario nombrado del recurso, fecha de inicio de mitigación y consecuencia sobre hitos. El espacio de puesta en marcha de la semana 20 sigue protegido; los remates de estudio permanecen entre las semanas 20 y 22 solo mientras sigan dentro de su holgura registrada. El emparejamiento entre líder y suplente continúa durante el espacio protegido y las solicitudes de revisión siguen programadas para no fragmentar la labor. El pronóstico de archivo se actualiza con 520 elementos semanales hasta que nuevas muestras respalden un cambio. Si ninguna opción cierra la brecha, el patrocinador y gobernanza deciden si mover el hito o reducir el alcance; el equipo no absorbe la brecha con horas extras indefinidas ni conserva en silencio el supuesto antiguo de 800 elementos.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Actualizar disponibilidad cada semana desde la realidad y replanificar las semanas afectadas con hechos.
+- Dar prioridad al trabajo crítico y regulatorio, y rotar sacrificios con justicia.
+- Multiplicar habilidades escasas mediante acompañamiento, suplentes y tiempo experto protegido.
+- Escalar déficits residuales con opciones valoradas antes de que los hitos los absorban en silencio.
+:::
