@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A payments platform team of eleven grows to nineteen after a merger of two delivery units. Work slows despite more people. New joiners cannot tell who approves database changes, retrospectives produce complaints but no decisions, and two strong tech leads quietly redo each other's work. The project manager inherits a team with high skill and low clarity. Within a month she must establish shared expectations, visible roles, and real decision authority for the people closest to the work, while keeping quality gates that the payments domain genuinely requires.
+:::
 
-## What you need to know
+## Leadership expectations and decision authority
 
 ### Expectations work when they are set at team level
 
@@ -52,9 +52,8 @@ Judge authority by the written list of decisions the team may take without askin
 
 Judge style choice by whether you can name the person, the risk, and the reason you led that way today.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the team expectations, role chart, and authority boundary and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Guiding teams with clear guardrails
 
 Rebuild team expectations, roles, and decision authority for the merged payments team within one month.
 
@@ -74,7 +73,7 @@ team decides alone: sprint sequencing, implementation approach
 gated: schema change and production release (regulatory)
 ```
 
-The artefact makes the invisible structure visible. Expectations drafted by the team convert the rework complaint into a self policed norm. The responsibility chart ends the two leads redo loop by naming one owner per decision before work duplicates. The authority boundary protects autonomy where it is safe and keeps regulatory gates explicit, so nobody mistakes freedom for absence of control.
+Use the first two weeks after posting chart v1 as a test of the new guardrails. When a routine task swap affects only sprint sequencing, the squad decides and records the change without waiting for the project manager. When a proposal changes the database schema or production release, the named approver receives the evidence and makes the gated decision. Track duplicate work and unowned blockers in the team board, then review the pattern with the eleven original and eight new members at the agreed checkpoint. If the same two leads still redo each other's work, inspect whether the chart assigns one accountable owner or merely lists both as contributors. Change the role mapping when evidence shows a routing gap, while keeping the team's agreed behaviour standards stable for new joiners.
 
 | Decision class | Who decides | Example |
 |---|---|---|
@@ -82,7 +81,7 @@ The artefact makes the invisible structure visible. Expectations drafted by the 
 | Consulted | Tech lead plus squad | Tooling change |
 | Gated | Named approver | Schema change, release |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Announcing expectations from above.** A list the team never drafted reads as surveillance and invites quiet non compliance.
 - **Leaving roles as job titles.** Titles do not route questions, and duplicated work fills the vacuum.
@@ -90,18 +89,69 @@ The artefact makes the invisible structure visible. Expectations drafted by the 
 - **Shielding nothing.** A manager who adds meetings instead of removing obstacles is not leading the team.
 - **One style for everyone.** Experts suffocate and newcomers drown under the same treatment.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-ppl-3-leadership-style",
+  "type": "branch",
+  "title": "Select the right leadership response",
+  "prompt": "Match your leadership action to the team's maturity and decision context.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "l1",
+  "nodes": {
+    "l1": {
+      "prompt": "A self-organizing agile team is blocked by a cross-department approval delay slowing their sprint commitment. How should you lead?",
+      "choices": [
+        {
+          "label": "Remove the external impediment and let the team own technical execution",
+          "next": "l2",
+          "verdict": "best",
+          "outcome": "Servant leadership in action",
+          "explain": "Servant leaders clear organizational blockers while preserving team autonomy."
+        },
+        {
+          "label": "Reassign every developer's daily tasks yourself until the delay clears",
+          "verdict": "avoid",
+          "outcome": "Micromanagement erodes ownership",
+          "explain": "Taking over execution signals distrust and fails to fix the actual external blocker."
+        }
+      ]
+    },
+    "l2": {
+      "prompt": "A newly formed team asks for clarity on which architectural changes they can approve without escalating. What should you establish?",
+      "choices": [
+        {
+          "label": "A clear delegation charter naming team thresholds and escalation triggers",
+          "verdict": "best",
+          "outcome": "Fast, accountable decisions",
+          "explain": "Explicit decision boundaries empower teams while keeping sponsors informed on high-impact changes."
+        },
+        {
+          "label": "Require sponsor sign-off on every minor change",
+          "verdict": "avoid",
+          "outcome": "Creates severe bottleneck",
+          "explain": "Over-escalation stalls delivery and demoralizes capable specialists."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict An experienced agile team misses a release dependency because it waited for the project manager to approve a routine internal task swap. What leadership gap does this reveal?
+Ambiguous decision authority. Publish explicit team guardrails naming which day-to-day execution choices belong to the team and which scope, cost, or compliance thresholds require escalation to the project manager or sponsor.
+:::
+
+:::warning Adapt leadership style without abandoning accountability
+Servant leadership removes obstacles and builds autonomy; it does not eliminate clear objectives, quality standards, or timely coaching when commitments slip repeatedly. Match your guidance level to the team's domain familiarity and regulatory risk exposure.
+:::
+
+### Coaching team members toward autonomy
+
+Support growing specialists with targeted feedback, clear outcome goals, and protected focus time rather than step-by-step task scripts. As competence rises, widen decision authority accordingly while keeping quality criteria and escalation thresholds visible.
+
+:::exam-lens What the July 2026 ECO tests
 - Draft expectations with the team, post them, and review them on a date.
 - Map recurring decisions to named owners in a chart new joiners can use.
 - Grant defined decision authority with explicit gates and escalation thresholds.
 - Adjust leadership style to the person, the task risk, and the moment, and be able to say why.
-
-## Summary
-
-- Expectations work when they are set at team level: keep the named owner, the current evidence, and the next review point together in one record.
-- Clear roles end duplicated and dropped work: keep the named owner, the current evidence, and the next review point together in one record.
-- Authority means real decision rights with clear boundaries: keep the named owner, the current evidence, and the next review point together in one record.
-- Leadership style follows the situation and the person: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the team expectations, role chart, and authority boundary in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

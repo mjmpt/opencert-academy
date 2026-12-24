@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 The steering group rules that the data protection lead will interpret retention, and the sponsor accepts a five day migration delay to protect the grant by resequenceing other work. Two weeks later the same pattern threatens a reporting dashboard: the analytics lead wants raw records released to a contractor, the security lead objects, and a team member breaches the new ground rules by criticising a colleague in a group chat instead of raising the concern in the log. The project manager must run the agreed resolution strategy on the dashboard dispute, rectify the ground rule violation proportionately, and keep both leads working together on the next release, which starts in six days.
+:::
 
-## What you need to know
+## Resolution strategies and team ground rules
 
 ### An agreed resolution strategy beats improvisation
 
@@ -52,9 +52,8 @@ Judge rules by whether a new joiner can state them after week one and sees leade
 
 Judge closure by the dated record and the updated plan pieces, not by relaxed faces at the end of the meeting.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the resolution record for the dashboard dispute and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Running the agreed dispute sequence
 
 Run the dashboard data dispute through the agreed strategy and handle the ground rule breach in the same week.
 
@@ -74,7 +73,7 @@ plan updates due: procurement task and release plan within 2 days
 follow up: weekly review, day 7
 ```
 
-The record shows three outcomes that must travel together: a ruling, a repaired rule following, and plan changes. The sponsor acceptance of the two day shift makes the trade off visible instead of letting it emerge later as slippage. Redirecting the chat criticism into the log preserves the concern while removing the personal attack, and the follow up date tests whether the ruling survives contact with delivery pressure.
+Treat the next release as the acceptance check for record 31. Before contractor access, the security lead verifies that the extract is masked and that raw records are excluded; the project manager confirms the procurement task and release plan reflect the approved two-day shift. The engineer's concern remains in conflict log entry 32, while the private coaching record stays confidential. At the day-seven review, check whether the contractor used only the approved extract, whether both plan updates landed within two days, and whether concerns returned to the agreed log instead of the group chat. If any check fails, reopen the relevant control with its accountable owner rather than treating the original ruling as proof that implementation succeeded.
 
 | Step | Owner | Time limit |
 |---|---|---|
@@ -82,7 +81,7 @@ The record shows three outcomes that must travel together: a ruling, a repaired 
 | Facilitated session | Project manager | Day 3 |
 | Interpretation ruling | Accountable specialist | Day 4, recorded |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Improvising escalation as punishment.** Teams hide concerns when raising one triggers an ambush meeting.
 - **Rectifying the person instead of the behaviour.** Shame produces concealment, and the concern goes underground with the lesson.
@@ -90,18 +89,65 @@ The record shows three outcomes that must travel together: a ruling, a repaired 
 - **Ending with handshakes and no record.** Undocumented rulings get relitigated at the next deadline.
 - **Ignoring a broken channel.** If the log is slow, informal channels will win regardless of reminders.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-ppl-2b-conflict-triage",
+  "type": "branch",
+  "title": "Resolve a team conflict and ground-rule breach",
+  "prompt": "Choose the action that protects both psychological safety and agreed project ground rules.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "A senior engineer publicly criticizes a colleague in a group chat instead of using the agreed conflict log. What should the project manager do first?",
+      "choices": [
+        {
+          "label": "Meet the engineer privately to address the behavior, impact, and log channel",
+          "next": "c2",
+          "verdict": "best",
+          "outcome": "Trust and rules both preserved",
+          "explain": "Private, prompt coaching addresses the behavior without public shaming and redirects the underlying concern into the agreed channel."
+        },
+        {
+          "label": "Reprimand the engineer in the same public group chat",
+          "verdict": "avoid",
+          "outcome": "Damages psychological safety",
+          "explain": "Public shaming discourages future candor and pushes disagreements underground."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Two technical leads remain deadlocked on releasing raw customer data to an analytics contractor. Who should rule on the data-release interpretation?",
+      "choices": [
+        {
+          "label": "Route the interpretation question to the accountable security/data-protection lead",
+          "verdict": "best",
+          "outcome": "Uses agreed decision rights",
+          "explain": "Follow the established governance decision right rather than improvising or voting on security policy."
+        },
+        {
+          "label": "Override both leads yourself to keep the sprint moving",
+          "verdict": "avoid",
+          "outcome": "Creates compliance exposure",
+          "explain": "Bypassing accountable specialists undermines governance and exposes the project to regulatory risk."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict After a ground-rule breach is handled privately, a colleague asks in the next retrospective why no public reprimand occurred. How should the project manager respond?
+Confirm calmly that the behavior was addressed through the agreed coaching path without sharing confidential personnel details, and reinforce the team's shared norm to raise future concerns promptly inside the conflict log.
+:::
+
+:::warning Revisit rules when work channels change
+Teams operating across time zones, chat tools, and AI-assisted documentation quickly invent informal side channels. Inspect whether slow log workflows drove the workaround, fix the bottleneck, and reconfirm ground rules with new joiners during onboarding.
+:::
+
+:::exam-lens What the July 2026 ECO tests
 - Agree the resolution sequence, owners, and time limits before the dispute peaks.
 - Send interpretation questions to the named decision right, and schedule trade offs to the sponsor.
 - Rectify violations privately and proportionately: behaviour, impact, agreed alternative.
 - Close every conflict with a dated record and the resulting plan updates.
-
-## Summary
-
-- An agreed resolution strategy beats improvisation: keep the named owner, the current evidence, and the next review point together in one record.
-- Rectifying a violation protects the rules and the person: keep the named owner, the current evidence, and the next review point together in one record.
-- Common ground rules are agreed, visible, and symmetrical: keep the named owner, the current evidence, and the next review point together in one record.
-- Resolution ends with a recorded, implemented outcome: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the resolution record for the dashboard dispute in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
