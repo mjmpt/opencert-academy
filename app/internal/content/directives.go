@@ -291,6 +291,9 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 					}
 					addBlock(`<div class="callout-warn">` + title + ibuf.String() + `</div>`)
 				case "predict":
+					if strings.TrimSpace(innerBody) == "" {
+						res.Problems = append(res.Problems, ":::predict callout needs an answer")
+					}
 					prompt := arg
 					if prompt == "" {
 						prompt = "Predict the result before checking"

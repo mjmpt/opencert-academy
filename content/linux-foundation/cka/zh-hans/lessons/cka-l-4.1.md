@@ -72,6 +72,7 @@ volumeBindingMode: WaitForFirstConsumer
 类中的参数由指定驱动解释。Kubernetes API 接受 StorageClass，并不能证明驱动也接受这些参数。消费 Pod 出现后，配置事件才可能给出参数错误。遇到驱动错误时，对照驱动文档，找到它实际部署的命名空间，检查 controller。修订配置时可以先用新类名单独验证，再让未来的 PVC 采用它。如果已有 PVC 承载数据，另行制定存储迁移计划。
 
 :::predict PVC 采用 WaitForFirstConsumer，状态为 Pending，目前没有 Pod 使用它。事件记录能帮助确认什么？
+事件应显示此 PVC 正在等待第一个使用它的 Pod。`WaitForFirstConsumer` 会推迟绑定或预配，使卷符合该 Pod 的调度拓扑。在有 Pod 引用此声明并开始选择调度位置后，再检查 PVC 状态。
 :::
 
 ## 从调度追踪到挂载

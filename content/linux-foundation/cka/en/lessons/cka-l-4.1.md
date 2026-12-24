@@ -76,6 +76,7 @@ With the first class, the driver can create a volume when scheduling identifies 
 Parameters belong to the named driver. The Kubernetes API can accept a class with parameters that the driver rejects. A provisioning event can reveal that error after a consuming Pod appears. Use the driver's documentation and inspect the controller in its deployed namespace when you have a driver error. A new class name makes it possible to test a corrected configuration separately before pointing future claims at it. A storage change on a claim that already holds data needs its own migration plan.
 
 :::predict A new claim is Pending and its class uses WaitForFirstConsumer. No Pod references it yet. What should the event history help you confirm?
+The events should confirm that the claim is waiting for its first consuming Pod. With `WaitForFirstConsumer`, binding or provisioning waits so the volume can match that Pod’s scheduling topology. Check the claim again after a Pod references it and the scheduler considers its placement.
 :::
 
 ## Follow scheduling through to the mount

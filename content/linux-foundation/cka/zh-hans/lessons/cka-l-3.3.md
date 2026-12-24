@@ -40,6 +40,7 @@ Pod IP 地址在发布和恢复过程中可能变化。Service 为调用方提�
 | `LoadBalancer` | 提供商分配的地址或主机名与暴露端口 | `status.loadBalancer.ingress`、控制器或提供商证据以及适用的下游目标健康状态 |
 
 :::predict Service 监听端口 80，应用容器监听端口 8080，分配的节点端口为 30007。集群内调用方使用哪个端口？获准的外部 NodePort 调用方使用哪个端口？
+集群内调用方访问 Service 名称或 ClusterIP 的 `80` 端口。获准的外部调用方访问可达节点地址的 `30007` 端口。Kubernetes 将请求转发到应用容器的 `8080` 端口，这是后端端口。
 :::
 
 ## 在官方 NodePort 示例中对应三个端口

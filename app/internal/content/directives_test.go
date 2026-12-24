@@ -51,6 +51,16 @@ Distinguish EXSTART from 2WAY.
 	}
 }
 
+func TestPredictRequiresAnswer(t *testing.T) {
+	res, err := renderLessonBody([]byte(":::predict Which port accepts the request?\n \n:::"), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Problems) != 1 || res.Problems[0] != ":::predict callout needs an answer" {
+		t.Fatalf("expected a missing prediction answer problem, got %v", res.Problems)
+	}
+}
+
 func TestWalkthroughEnforcesTrademarkAndBounds(t *testing.T) {
 	missingTM := "```oca-walkthrough\n" + `{
   "id": "w1",

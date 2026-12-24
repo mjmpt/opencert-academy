@@ -37,6 +37,7 @@ Pod 可能同时运行应用和边车。通过 Pod 规格或 `describe` 输出�
 先看上次终止理由与退出码。启动配置错误可能出现在前一个容器的标准错误流，而新实例只输出当前运行情况。镜像拉取失败发生在应用启动前，可以通过事件定位。容器入口程序成功退出后，也可能按重启策略再次启动。定位故障时检查事件和日志是否对应同一容器和时间。
 
 :::predict Pod 中有 worker 和 proxy，只有 worker 重启了。怎样选择 worker 上一个实例的日志？
+运行 `kubectl -n reports logs report-worker-6f7d -c worker --previous`。`-c worker` 选择 worker 容器，`--previous` 显示它上一次实例仍保留的日志。
 :::
 
 ## 采集与重启有关的时间范围
