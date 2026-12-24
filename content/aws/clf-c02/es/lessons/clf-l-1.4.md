@@ -1,10 +1,42 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: es
 title: "Economía de la nube: costo fijo frente a variable, licencias y dimensionamiento"
 summary: "Qué cambia en el presupuesto después de mudarse a AWS, qué costos desaparecen, cómo afectan las decisiones de licencias a la factura y por qué el dimensionamiento, la automatización y los servicios administrados ahorran dinero."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+
+:::brief Reto de TCO a cinco años del director financiero
+Una fabricante compara la renovación local con una arquitectura AWS. Finanzas exige incluir licencias, energía, operación, almacenamiento y transferencia, no solo el precio de cómputo.
+:::
 
 ## Escenario
 
@@ -57,29 +89,16 @@ El **dimensionamiento correcto (right-sizing)** significa ajustar el tamaño y e
 
 ## Cómo funciona en la práctica
 
-El gerente de TI rehace la comparación para que ambos lados cuenten lo mismo.
 
 ```text
-Comparación a cinco años (unidades de planificación, no precios de lista)
-
-En instalaciones propias
-  Renovación de hardware (año 1)          400
-  Matriz de almacenamiento (año 1)        150
-  Energía, refrigeración, espacio (5 años)  250
-  Contratos de mantenimiento (5 años)     100
-  Tiempo del personal en hardware (5 años) 300
-  Total                                  1200
-
-AWS (después del dimensionamiento correcto)
-  Cómputo, cargas constantes               380
-  Cómputo, desarrollo/pruebas (detenido de noche)  90
-  Almacenamiento                           140
-  Transferencia de datos saliente           60
-  Base de datos administrada (parcheo trasladado)  180
-  Total                                    850
-
-No incluido en ninguno de los totales: personal de soporte de aplicaciones (igual en ambos lados)
+Resumen de TCO a 5 años del fabricante (unidades de planificación):
+- Total local (hardware + almacenamiento + energía/espacio + contratos + personal de hardware): 1,200
+- Total AWS dimensionado correctamente (cómputo estable + desarrollo detenido por la noche + almacenamiento + salida de datos + RDS): 850
+- Acciones clave: perfilar utilización durante 4 semanas, comprobar BYOL frente a licencia incluida de RDS, revisar Compute Optimizer cada mes
 ```
+
+
+El gerente de TI rehace la comparación para que ambos lados cuenten lo mismo.
 
 ### Pasos que mantienen honesta la cifra de AWS
 
@@ -88,6 +107,18 @@ No incluido en ninguno de los totales: personal de soporte de aplicaciones (igua
 3. **Decidir el licenciamiento por producto.** Las licencias de base de datos son por núcleo, así que el equipo compara BYOL en Dedicated Hosts contra Amazon RDS con licencia incluida. Las licencias del sistema operativo pasan a licencia incluida.
 4. **Contar los datos salientes.** La empresa envía planos a sus proveedores todos los días, así que la estimación incluye la transferencia de datos saliente, que un primer borrador había dejado fuera.
 5. **Revisar cada mes.** Después de la mudanza, Cost Explorer y Compute Optimizer se revisan cada mes, y cada recurso inactivo tiene un responsable que lo explica o lo elimina.
+
+:::predict Prevé antes de comprobar: licencias de base de datos están vinculadas estrictamente a sockets y núcleos físicos. ¿Qué opción de compra EC2 permite evaluar BYOL conforme a esos términos?
+Evalúa **Dedicated Hosts**, que ofrecen visibilidad del host físico, sockets y núcleos. Confirma los términos de licencia; Dedicated Instances no ofrecen el mismo control.
+:::
+
+:::warning Errores de economía de nube
+No compares solo el precio de una instancia. Incluye operación, almacenamiento, transferencia, soporte, licencias y el trabajo de mantener cada alternativa.
+:::
+
+:::exam-lens Puntos de verificación del CLF-C02 para clf-1.4
+Explica costo fijo y variable, TCO, BYOL y dimensionamiento. Valida estimaciones con perfiles de utilización observados.
+:::
 
 ## Errores comunes
 

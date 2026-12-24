@@ -1,10 +1,38 @@
 ---
 id: clf-l-1.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
 lang: es
 title: "Planificar una migración: el AWS CAF y las estrategias de migración"
 summary: "Los beneficios de mudarse a AWS, las seis perspectivas del AWS CAF, las siete estrategias comunes de migración y los servicios que mueven servidores, bases de datos y grandes volúmenes de datos."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html
+    title: "An Overview of the AWS Cloud Adoption Framework (AWS whitepaper)"
+    checked: 2026-11-24
+    expect: ["AWS Cloud Adoption Framework (AWS CAF)"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: 2026-11-24
+    expect: ["Rehost", "Replatform", "Refactor", "Retire", "Retain", "Relocate", "Repurchase"]
+  - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
+    title: "What is AWS Transform MGN? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["continuous block-level replication"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-from-vmware-to-the-aws-cloud/introduction.html
+    title: "Transitioning from VMware to the AWS Cloud (AWS Prescriptive Guidance)"
+    checked: 2026-12-24
+    expect: ["no longer resold by AWS", "available through Broadcom"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+
+:::brief Plan de salida del centro de datos en 18 meses
+Un hospital migra sistemas clínicos por fases. El equipo valida dependencias, selecciona una estrategia R por aplicación y prepara a las personas afectadas por el cambio.
+:::
 
 ## Escenario
 
@@ -52,26 +80,17 @@ AWS Prescriptive Guidance enumera siete estrategias comunes de migración, a men
 
 ## Cómo funciona en la práctica
 
-El líder de la migración hace un ejercicio de descubrimiento y ordena los 220 servidores en una hoja de cartera.
 
 ```text
-Cartera de aplicaciones (220 servidores)
-
-Grupo          Cantidad  Ejemplos                           Herramienta
-Retirar           18     Antiguos servidores de informes, sin inicios de sesión  ninguna; archivar datos antes
-Retener            6     Sistema de laboratorio ligado a dispositivos locales   se queda, revisar en el año 2
-Reubicar          60     Clúster VMware (VM pequeñas)          VMware Cloud on AWS
-Rehospedar        92     Apps Java propias sobre Linux         AWS Transform MGN
-Replataformar     24     Servidores PostgreSQL autoadministrados  Amazon RDS, AWS DMS
-Recomprar         12     Paquetes antiguos de correo y RRHH    productos SaaS
-Refactorizar       8     API de reserva de citas               rediseño sin servidor, fase 2
-
-Plan por oleadas
-  Oleada 1: retirar (libera licencias y espacio en bastidor)
-  Oleada 2: rehospedar y reubicar (cumple la fecha límite del contrato)
-  Oleada 3: replataformar y recomprar
-  Oleada 4: refactorizar después de salir del centro de datos
+Secuencia de migración hospitalaria en 4 oleadas:
+- Oleada 1 (Retirar): validar dependencias, retención y aprobación de responsables para los 18 candidatos; retirar las cargas aprobadas
+- Oleada 2 (Rehost + Relocate): AWS Transform MGN para 92 servidores Java; trasladar las 60 máquinas virtuales VMware solo si se confirma un destino de reubicación compatible
+- Oleada 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS para 24 bases PostgreSQL + correo y RR. HH. SaaS
+- Oleada 4 (Refactor + Retain): modernizar la API de reservas después de la salida; conservar 6 sistemas de laboratorio vinculados a hardware
 ```
+
+
+El líder de la migración hace un ejercicio de descubrimiento y ordena los 220 servidores en una hoja de cartera.
 
 ### Cambio final de un servidor rehospedado
 
@@ -80,6 +99,18 @@ Para cada servidor Java, el equipo instala el agente de replicación. AWS Transf
 ### Cubrir el lado de las personas
 
 Usando la perspectiva de Personas, RRHH y los jefes de equipo planifican la formación del personal de operaciones antes de la oleada 2. La perspectiva de Gobernanza fija un presupuesto por oleada y un beneficio que seguir, como las horas ahorradas en parcheo. La perspectiva de Seguridad define la estructura de cuentas y los registros antes de que se mueva el primer servidor. Esto es lo que quería decir el CIO con "no solo servidores".
+
+:::predict Prevé antes de comprobar: un clúster VMware de 60 máquinas virtuales se traslada a VMware Cloud on AWS sin cambiar el SO ni las aplicaciones. Un servidor MySQL autogestionado pasa a Amazon RDS sin cambiar código. ¿Qué estrategias R corresponden?
+VMware Cloud on AWS corresponde a **Relocate**; pasar MySQL a Amazon RDS sin cambiar código corresponde a **Replatform**.
+:::
+
+:::warning Trampas de estrategia de migración
+Rehost cambia ubicación con pocos cambios; relocate mueve máquinas compatibles; replatform adopta una plataforma administrada; refactor modifica la arquitectura. Retire o retenga solo con aprobación y evidencia.
+:::
+
+:::exam-lens Puntos de verificación del CLF-C02 para clf-1.3
+Diferencia las siete estrategias R y relaciona AWS CAF con negocio, personas, gobernanza, plataforma, seguridad y operaciones.
+:::
 
 ## Errores comunes
 
