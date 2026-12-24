@@ -28,6 +28,10 @@ sources:
     title: "What is AWS Global Accelerator? (AWS documentation)"
     checked: 2026-11-24
     expect: ["static IP addresses"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpcs.html
+    title: "describe-vpcs (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes your VPCs", "VpcId"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -118,11 +122,37 @@ An **Amazon VPC** spans a single **AWS Region** with a chosen CIDR block (such a
 | **Amazon CloudFront** | HTTP/HTTPS CDN edge caching | Caches web/media content at edge locations close to global users |
 | **AWS Global Accelerator** | Network layer (TCP/UDP) with **2 static anycast IP addresses** | Fast deterministic global routing and instant failover over the AWS backbone for non-HTTP or fixed-IP workloads |
 
-Verify route tables after deployment to confirm private subnets never route directly to the Internet Gateway:
+Confirm the VPC identity and primary CIDR with one scoped read:
 
 ```bash
-aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc123 --query "RouteTables[].Routes[]"
+aws ec2 describe-vpcs \
+  --vpc-ids vpc-0123456789abcdef0 \
+  --query 'Vpcs[0].{Id:VpcId,Cidr:CidrBlock,State:State}' \
+  --region eu-west-1 \
+  --output json
 ```
+
+```json
+{
+  "Id": "vpc-0123456789abcdef0",
+  "Cidr": "10.30.0.0/16",
+  "State": "available"
+}
+```
+
+## Diagnose the whole path before changing a rule
+
+The CLI example is a deliberately narrow inventory read. It confirms one VPC ID, its primary CIDR block, and its state in `eu-west-1`. It does not show which subnets exist, which route table is associated with a subnet, whether a security group allows the source, or whether DNS resolves to the intended endpoint. A VPC marked `available` can still contain an unreachable database. Do not turn this result into a claim that the portal is reachable.
+
+For a portal timeout, follow the path from the caller to the database and collect evidence at each boundary. First confirm that `portal.example.com` resolves to the expected public endpoint and that any Route 53 health-check or failover record has the intended target. Next identify the load balancer subnet and inspect the subnet's associated route table. A public subnet needs an Internet Gateway route and an appropriate public address path for internet-originated traffic. A private application subnet commonly uses a NAT Gateway for outbound package updates, but that route does not let the internet initiate a connection to the application. The database subnet should not have a public route merely because the application needs database access.
+
+Then test the security controls for the exact five-tuple: source address, source port, destination address, destination port, and protocol. A security group on the database ENI should allow TCP 5432 from the application security group when the design uses that chain. Security groups are stateful, so response traffic for an allowed connection is automatically tracked. A network ACL is stateless and is associated with a subnet, so its ordered inbound and outbound rules must also permit the forward and return packets. A custom ACL that allows inbound 5432 but blocks the reply path can still cause a timeout. The NACL is not a substitute for narrowing the database security group.
+
+Use observation to distinguish likely causes. If DNS returns the wrong address, a route rule change will not fix the client. If the application resolves correctly but its packets never reach the load balancer, inspect the public route, address assignment, and inbound subnet ACL. If the load balancer is healthy but the app cannot open TCP 5432, verify the app-to-database route, both security groups, NACL return ports, and the database listener status. Record timestamps and source/destination details so log entries can be compared. A successful TCP handshake shows transport reachability from that test location, but it does not prove that the application has valid database credentials or that its query is correct.
+
+Before a change, capture the current route-table association and rule order. Make one approved change at a time, then repeat the same test from the same source. If the result gets worse, roll back that specific change rather than opening all inbound traffic. Avoid using `0.0.0.0/0` for database administration as a diagnostic shortcut. A broad allow can mask the real path error while exposing a service to unintended sources. After recovery, record which control blocked the path and add a regression check to the deployment review.
+
+For a change-window record, include the client subnet and AZ, resolved destination address, test time, route-table ID, relevant security-group IDs, and NACL rule numbers. Compare one before-and-after request with the same client and target. A short packet capture or connection log can show whether the SYN reached the target and whether a reply returned, but it does not replace checking application authentication or database health. Set an objective stop condition, such as no successful handshake within the five-minute test window, and state who can approve rollback. Recheck a second subnet after the first path works so an accidental single-AZ route does not look like a complete repair. Preserve a console or CLI snapshot of the old associations and rules before editing them. This gives the operator a narrow, reversible change plan and makes the evidence useful to the next on-call engineer.
 
 :::predict Predict before checking: a security engineer needs to **explicitly block** all incoming packets from a single abusive CIDR (`203.0.113.0/24`) across an entire public subnet. Should they add a Deny rule to the **Security Group** or to the **Network ACL**?
 **To the Network ACL.** **Security Groups support Allow rules only** and cannot create explicit Deny rules. **Network ACLs** operate at the subnet boundary and evaluate numbered Allow and Deny rules in ascending order.

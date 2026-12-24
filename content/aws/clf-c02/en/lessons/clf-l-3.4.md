@@ -36,6 +36,14 @@ sources:
     title: "What is AWS Database Migration Service? (AWS documentation)"
     checked: 2026-11-24
     expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -68,18 +76,40 @@ Running a database directly on **Amazon EC2** makes sense only when you need OS-
 **AWS DMS** replicates data from an on-premises or cloud database into AWS **while the source database remains online and accepting traffic** (full load plus ongoing change data capture / CDC). DMS supports both **homogeneous** migrations (Oracle -> RDS Oracle) and **heterogeneous** migrations (Oracle -> Aurora PostgreSQL, paired with **AWS Schema Conversion Tool / DMS Schema Conversion** to convert schemas and stored procedures).
 
 ```bash
-# Provision Multi-AZ encrypted RDS for Oracle with Secrets Manager master password
-aws rds create-db-instance \
-  --db-instance-identifier bookings-prod \
-  --engine oracle-se2 \
-  --db-instance-class db.m6i.xlarge \
-  --allocated-storage 500 \
-  --multi-az \
-  --backup-retention-period 14 \
-  --storage-encrypted \
-  --master-username admin \
-  --manage-master-user-password
+# Read the verified configuration of one training DB instance. This is a read-only request.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
 ```
+
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
+```
+
+## Separate failover protection from read capacity
+
+The two RDS features in the prediction solve different problems. A standard Multi-AZ DB instance deployment keeps a synchronous standby in another Availability Zone for availability and managed failover. That standby is not a read endpoint for reporting traffic. A read replica uses asynchronous replication to serve eligible read-only queries, so its data can lag behind the writer. An RDS Multi-AZ DB cluster is a separate deployment type with a writer and two reader instances that can serve reads as well as act as failover targets. Check the deployment type instead of assuming every label containing Multi-AZ has the same read behavior.
+
+For the travel platform, the booking writer needs transactional consistency and a recovery plan, so a supported Multi-AZ deployment can address an Availability Zone failure. The flash-sale cart has a key-based access pattern and rapidly changing demand; DynamoDB may fit that shape better than forcing cart operations into a relational design. The analyst's fivefold report surge is a different question. If reports can tolerate replica lag and use read-only queries, a read replica can reduce load on the writer. If reports need the freshest committed values, first inspect query plans, indexes, connection limits, and the time window. A replica is not a free consistency guarantee, and adding one does not fix a bad query that scans every row.
+
+Use the read-only CLI response above as configuration evidence. In this simulated fixture, the output reports `Status: available`, `MultiAZ: true`, and `Public: false`. Those values show the instance is currently available, that the Multi-AZ setting is enabled, and that RDS does not mark the instance publicly accessible. They do not prove an actual failover occurred, show its recovery time, demonstrate that a client can reach the endpoint, or confirm that reporting queries stay within a latency target. The `ledger-train` identifier and `abcexample` endpoint are synthetic fixture values. Do not use the example as a real database endpoint.
+
+Set a measurable acceptance plan before choosing a service. For example, the team can load a representative reporting query at five times its normal concurrency, track p95 latency and writer CPU, and compare the result before and after routing read-only traffic to an approved replica. It can separately test failover in a nonproduction environment, record the time until a client reconnects, and verify a known booking row after recovery. These are customer test criteria, not AWS defaults or an availability guarantee. Keep a rollback plan for application connection changes, such as restoring the previous writer endpoint configuration if the replica lag or error rate crosses the agreed stop threshold.
+
+## Plan an engine migration as a change, not a copy
+
+AWS DMS can perform a full load and capture ongoing source changes, but a working replication task alone does not prove that the target schema or application is ready. A homogeneous Oracle-to-RDS Oracle move can retain more engine behavior. A heterogeneous Oracle-to-Aurora PostgreSQL move requires schema conversion work and application testing; DMS moves data, while AWS Schema Conversion Tool or DMS Schema Conversion helps identify and convert schema objects. Stored procedures, data types, sequences, SQL functions, and vendor-specific syntax deserve explicit review because conversion output can require edits.
+
+For a low-risk first migration, inventory tables, approximate data volume, dependencies, and the recovery owner before starting. During full load, verify task status and table statistics. After CDC catches up, compare row counts for representative tables, run application-level reads, and check that writes made during the test appear on the target. A checksum or business aggregate can add confidence, but it does not replace checking key relationships or the application's real transaction paths. Agree on a maximum replication lag and a final write-freeze window with the service owner before cutover.
+
+If the target fails acceptance, stop the cutover and keep the original writer authoritative. Do not point some clients at the target while others still write to the source. If production writes have already reached both databases, returning DNS to the source can lose or fork data. The change plan should state how to pause writes, preserve logs, decide which database is authoritative, and reconcile any target-only changes. After an accepted cutover, keep the old database read-only only if the approved plan permits it, and retire it after backups, monitoring, and owner sign-off are confirmed. AWS DMS reduces migration downtime in suitable cases; it does not automatically make rollback safe.
 
 ```text
 Travel booking database mapping:
