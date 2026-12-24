@@ -52,6 +52,18 @@ sources:
     title: "What is Amazon EventBridge? (AWS documentation)"
     checked: 2026-12-24
     expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -126,7 +138,7 @@ EC サイト team は checkout 処理を分離し、order event を複数 consum
   "steps": [
     {
       "label": "1. order を非同期に一時保持する (Amazon SQS)",
-      "note": "checkout は各 order を Amazon SQS queue に入れて顧客へすぐ確認を返します。高 throughput には Standard、順序と exactly-once processing 要件には FIFO を選びます。",
+      "note": "決済処理は各注文を Amazon SQS に入れて受付を通知します。FIFO はグループ内の順序を維持し、送信時の重複を抑えます。注文の処理は再実行しても結果が変わらないように設計します。",
       "activeNodes": [
         "ord",
         "sqs"
@@ -240,6 +252,8 @@ aws sqs get-queue-attributes \
   }
 }
 ```
+
+FIFO では、5 分間の重複排除期間内の対象となる再送信を重複として扱います。注文を受信したワーカーが Visibility Timeout の終了までにメッセージを削除しなければ、別の受信が起こり得ます。注文 ID を使い、在庫更新などが重複しないように設計します。これらの概算値は、プロデューサーが送信を止めてから整合するまでに少なくとも 1 分かかることがあります。
 
 Approximate number は正確な delivery state の証明ではなく、短時間の揺れがあります。queue を読むだけで message payload を消費しないことを確認し、alert threshold と timestamp を並べて判断します。
 
