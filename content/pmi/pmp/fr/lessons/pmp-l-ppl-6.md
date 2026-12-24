@@ -1,16 +1,32 @@
 ---
 id: pmp-l-ppl-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-6]
 lang: fr
 title: "Gérer les attentes des parties prenantes"
-summary: "Suivre les attentes des clients internes et externes, surveiller la satisfaction et répondre à mesure que les besoins glissent."
+summary: "Suivre les attentes des clients internes et externes, mesurer leur satisfaction et répondre à l’évolution de leurs besoins."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une refonte d'un service municipal de permis sert des résidents qui demandent des permis de construire et du personnel interne qui les traite. Les résidents attendent une décision sous quinze jours. La charte du conseil promet vingt jours. Le personnel de traitement attend que le nouveau flux supprime la double saisie de données, ce que la première version ne fait pas. Les enquêtes de satisfaction montrent des résidents contents des formulaires plus clairs pendant que la frustration du personnel grandit, et une association externe de promoteurs publie une critique selon laquelle le projet est lent. Le responsable du service doit suivre séparément les attentes des deux groupes de clients, surveiller la satisfaction avec des preuves et répondre par des ajustements visibles plutôt qu'un bulletin rassurant unique.
 
-## Ce que vous devez savoir
+:::
+## Gérer l’évolution des attentes des parties prenantes
 
 ### Les clients internes et externes attendent des choses différentes
 
@@ -36,9 +52,7 @@ Jugez la surveillance selon que chaque attente a une mesure d'enquête plus une 
 
 Jugez la réponse selon que les parties prenantes peuvent retracer leur attente soulevée jusqu'à une action datée.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du double suivi des attentes et du registre des réponses, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Combler rapidement les écarts de perception
 
 Construisez le double suivi des attentes des clients et le cycle mensuel de réponse pour la refonte des permis.
 
@@ -50,12 +64,12 @@ Construisez le double suivi des attentes des clients et le cycle mensuel de rép
 6. Revoyez les deux tableaux de bord mensuellement et consignez chaque attente comme satisfaite, à risque ou ajustée avec preuves.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+suivi des attentes (extrait, mois 4)
+résidents : décision souhaitée sous 15 jours, charte 20 jours, médiane actuelle 17
+mesure : 82 % satisfaits selon l’enquête, 6 % d’abandon du formulaire
+personnel : suppression de la double saisie, macro provisoire déployée
+mesure : cycles de reprise réduits de 31 à 19 par semaine
+prochaine réponse : correction complète en version 2, date publiée
 ```
 
 Le suivi garde les deux groupes de clients visibles côte à côte, ce que le score mélangé avait caché. Les résidents voient une médiane honnête par rapport à un chiffre de charte honnête plutôt qu'une promesse que le système ne peut pas encore tenir. Le personnel voit sa principale frustration répondue par une action intérimaire datée et un engagement de version. Des mesures comportementales, l'abandon et les boucles de retravail, attrapent ce que la politesse des enquêtes dissimule.
@@ -66,7 +80,7 @@ Le suivi garde les deux groupes de clients visibles côte à côte, ce que le sc
 | Personnel de traitement | Aucune double saisie | Macro livrée, correctif en version 2 |
 | Promoteurs | Calendrier prévisible | Données médianes publiées |
 
-## Pièges fréquents
+## Erreurs courantes à éviter
 
 - **Moyenner la satisfaction entre groupes.** Un orange mélangé cache le groupe rouge qui brisera le lancement.
 - **Échanger les attentes silencieusement sous pression.** L'écart réapparaît plus tard comme une trahison, au coût maximal.
@@ -74,18 +88,71 @@ Le suivi garde les deux groupes de clients visibles côte à côte, ce que le sc
 - **Écouter sans répondre.** Des sessions qui ne changent rien enseignent aux parties prenantes à cesser de soulever des inquiétudes.
 - **Un message pour tous les clients.** Les résidents, le personnel et les promoteurs ont besoin de faits, de canaux et de dates différents.
 
-## Points clés pour l'examen
+```oca-lab
+{
+  "id": "pmp-l-ppl-6-stakeholder-expectation",
+  "type": "branch",
+  "title": "Gérer l’évolution des attentes des parties prenantes",
+  "prompt": "Choisissez la réponse qui fonde la confiance sur des preuves vérifiées.",
+  "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Un dirigeant clé attend une fonctionnalité d’IA complète en production le mois prochain, alors que la référence de version approuvée ne prévoit qu’un pilote en lecture seule. Que faire ?",
+      "choices": [
+        {
+          "label": "Rencontrer rapidement le dirigeant, présenter le périmètre de référence et examiner les options formelles de changement",
+          "next": "s2",
+          "verdict": "best",
+          "outcome": "Écart d’attentes traité tôt",
+          "explain": "Comparer ouvertement la demande à la référence approuvée rétablit des attentes réalistes sans masquer la situation de livraison."
+        },
+        {
+          "label": "Promettre de faire entrer informellement la fonctionnalité complète dans le sprint",
+          "verdict": "avoid",
+          "outcome": "Entraîne une dérive du périmètre et de l’épuisement",
+          "explain": "Les engagements informels contournent la gouvernance et érodent la confiance lorsque les délais glissent."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Après avoir réajusté les attentes, comment garder le dirigeant aligné pendant les trois prochaines itérations ?",
+      "choices": [
+        {
+          "label": "L’inviter aux revues de sprint avec des indicateurs de jalon et des mises à jour de risques adaptés",
+          "verdict": "best",
+          "outcome": "Alignement visible dans la durée",
+          "explain": "Des démonstrations régulières de livrables réels évitent les écarts d’attentes découverts trop tard."
+        },
+        {
+          "label": "Envoyer seulement un courriel de statut vert, sans démonstration",
+          "verdict": "avoid",
+          "outcome": "Masque les écarts de perception",
+          "explain": "Des résumés optimistes ne font pas ressortir assez tôt les véritables retours sur le produit."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Suivez séparément les attentes des clients internes et externes, dans les termes propres à chaque groupe.
-- Testez chaque arbitrage de livraison par rapport aux deux listes et consignez les écarts avec des actions compensatoires.
-- Surveillez la satisfaction avec des mesures comportementales à côté des enquêtes, mensuellement.
-- Répondez de façon visible et traçable, pour que les attentes soulevées produisent des actions datées.
+:::predict Après une démonstration, une personne des opérations dit qu’elle pensait que les exports de rapports historiques resteraient inchangés pendant la phase 1, même si leur retrait est approuvé dans la charte. Que faire ensuite ?
+Reconnaissez calmement l’écart de perception, relisez ensemble la référence de périmètre approuvée, confirmez l’impact d’un changement de séquencement et soumettez toute modification demandée au contrôle intégré des changements au lieu de promettre du travail parallèle informel.
+:::
 
-## Résumé
+:::warning Ne prenez jamais le silence pour une acceptation
+Si une partie prenante cesse de répondre avant une version majeure, traitez ce silence comme un signal de risque, pas comme une approbation. Vérifiez la préparation directement par une revue de validation, une démonstration en direct et une liste de contrôle opérationnelle consignée.
+:::
 
-- Les clients internes et externes attendent des choses différentes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'alignement sur les attentes doit survivre à la pression de livraison : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La surveillance de la satisfaction exige des preuves comportementales : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Répondre visiblement boucle la boucle des attentes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le double suivi des attentes et le registre des réponses dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Consigner une décision de version avec responsables et preuves
+
+Au jalon du mois 4, le responsable du service ne doit pas prétendre que la livraison répond entièrement aux attentes des résidents : la médiane actuelle est de 17 jours, soit deux jours au-delà de leur cible de 15 jours, mais trois jours sous la limite de 20 jours inscrite dans la charte. Recommandez la livraison des formulaires clarifiés seulement si la responsable des opérations confirme que la macro provisoire est disponible à toutes les équipes de traitement et que la liste de contrôle signale encore l’écart de double saisie. Le responsable du service consigne la cible résidente, la limite de la charte, la médiane actuelle, le résultat de satisfaction de 82 % et les 6 % d’abandon. Les opérations possèdent l’accès à la macro et la mesure de reprise, passée de 31 à 19 cycles par semaine. Le responsable produit possède l’élimination complète de la double saisie dans la version 2 et publie sa date cible. Le responsable de la communication répond à l’association des promoteurs sous une semaine avec la même médiane et la prochaine date de revue.
+
+À la prochaine revue mensuelle, gardez séparées les données d’enquête et d’abandon des résidents et celles d’enquête et de reprise du personnel. Escaladez si la médiane dépasse la limite de 20 jours, si une équipe ne peut pas utiliser la macro ou si les reprises remontent vers la base de 31 par semaine. L’équipe peut alors retarder le flux concerné ou ajouter du soutien, avec un responsable et une date consignés. Un score global vert ne constitue pas un critère de mise en service, car il peut cacher un groupe client en difficulté.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Suivre séparément les attentes des clients internes et externes, dans leurs propres termes.
+- Évaluer chaque arbitrage de livraison selon les deux listes et consigner les écarts et mesures compensatoires.
+- Mesurer la satisfaction avec des indicateurs de comportement en plus des enquêtes, chaque mois.
+- Répondre de façon visible et traçable pour que les attentes soulevées produisent des actions datées.
+:::

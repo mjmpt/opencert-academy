@@ -68,7 +68,7 @@ Run expectation alignment for the warehouse system replacement across all five d
 expectations register (extract)
 HQ standard process: core steps identical at all depots, owner process lead
 depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
+driver expectation: under 12 scans per pallet, no retyping of registration
 finance: licence count down by month 12, condition depot consolidation
 status: variants agreed in workshop day 4, mentoring pairs active
 ```
