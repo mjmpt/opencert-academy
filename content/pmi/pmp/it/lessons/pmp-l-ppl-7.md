@@ -1,16 +1,31 @@
 ---
 id: pmp-l-ppl-7
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-7]
 lang: it
 title: "Aiutare a garantire il trasferimento delle conoscenze"
 summary: "Identifichi le conoscenze critiche, le raccolga dalle persone giuste e costruisca un ambiente in cui avviene il trasferimento."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un gestore idrico sostituisce il sistema di supervisione della sala di controllo. Due operatori veterani detengono conoscenza non documentata sul comportamento delle pompe durante le tempeste, sulle peculiarità delle valvole della sezione di rete più vecchia e sulla sequenza manuale di fallback quando la telemetria cade. Uno va in pensione tra cinque settimane. Il progetto costruisce il nuovo sistema in orario mentre la conoscenza che lo mantiene sicuro durante la prima stagione delle tempeste sta in due teste e in un quaderno di abbreviazioni. Il responsabile del progetto deve identificare la conoscenza critica, raccoglierla in forma utilizzabile con gli operatori e creare accordi di lavoro in cui il trasferimento continui dopo il go live invece di terminare al passaggio di consegne.
+:::
 
-## Cosa è necessario sapere
+## Progettare un trasferimento efficace della conoscenza
 
 ### La conoscenza critica si trova per conseguenza, non per volume
 
@@ -36,9 +51,7 @@ Valuti l'ambiente in base al fatto che l'attività di trasferimento continui in 
 
 Valuti la promozione in base al fatto che i contributori siano accreditati, il tempo sia protetto e le lacune residue compaiano come rischi tracciati.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il registro delle conoscenze critiche e i risultati delle esercitazioni e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Prevenire la perdita di competenze da punto singolo
 
 Assicuri la conoscenza sulla stagione delle tempeste dai due operatori in pensionamento prima che il nuovo sistema di supervisione vada live.
 
@@ -66,7 +79,7 @@ Il registro concentra lo sforzo per conseguenza, così la conoscenza di prevenzi
 | Fallback di telemetria | Perdita di servizio | Esercitazione senza aiuto superata |
 | Peculiarità valvole, sezione vecchia | Operatività non sicura | Sessioni di richiamo prenotate |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Documentare tutto ugualmente.** Le richieste di banalità esauriscono gli esperti e seppelliscono la conoscenza antiallagamento nel volume.
 - **Questionari di pensionamento.** I moduli catturano ciò che le persone scrivono con calma e omettono ciò che fanno sotto pressione di tempesta.
@@ -74,18 +87,25 @@ Il registro concentra lo sforzo per conseguenza, così la conoscenza di prevenzi
 - **Documenti non collaudati.** Le procedure mai eseguite nello strumento vivo saltano il passo che fallisce sotto pressione.
 - **Nascondere lacune residue.** Conoscenza inesplorata dichiarata trasferita diventa un rischio operativo senza responsabile.
 
-## Focus sull'esame
+:::predict Un architetto chiave di database prevede di andare in pensione sei settimane prima del cutover in produzione. Chiedergli semplicemente di scrivere un documento di 60 pagine è fallito in progetti passati. Quale approccio di trasferimento della conoscenza funziona meglio?
+Abbini documentazione viva (runbook, record di decisioni architetturali, rischi noti) a shadowing attivo, esercitazioni di reverse-shadowing in cui il successore esegue attività mentre l'architetto osserva e walkthrough registrati legati a scenari operativi reali.
+:::
 
+:::warning Verificare il trasferimento della conoscenza testando il recupero senza l'esperto
+Documentazione archiviata in una cartella non indicizzata crea falso sollievo. Confermi che il team ricevente possa localizzare, eseguire e risolvere problemi su attività core in modo indipendente prima che lo specialista in uscita lasci il progetto.
+:::
+
+### Chiudere deliberatamente la finestra di trasferimento di cinque settimane
+
+Il responsabile del progetto dovrebbe trattare la partenza dell'operatore in pensione tra cinque settimane come un vero confine di disponibilità, non come una milestone di passaggio che può essere dichiarata completa contando pagine. La decisione immediata è riservare questa settimana una sessione protetta di scenario di tempesta per le stranezze delle valvole della sezione più vecchia, perché quella voce ha ancora una conseguenza di funzionamento non sicuro ed è solo parzialmente esplorata. Il successore opera le nuove schermate di controllo mentre il veterano racconta le condizioni che cambiano la risposta delle valvole. Il responsabile sicurezza osserva, registra i limiti confermati nella procedura e segna ogni condizione non verificata come rischio aperto invece di convertirla in un'istruzione sicura.
+
+Il fallback delle telecomunicazioni esistente ha prove più forti: tre successori hanno superato l'esercitazione non assistita. Il responsabile del progetto registra la data dell'esercitazione, la versione del sistema, gli osservatori e ogni suggerimento necessario. Se un successore ha avuto bisogno di un suggerimento, è un controllo di indipendenza fallito e diventa una sessione di follow-up, anche se il runbook scritto sembra completo. Il responsabile operativo possiede la rotazione dei turni in coppia durante la prima stagione di tempeste, mentre il responsabile del progetto possiede la review settimanale del trasferimento e conferma che il canale esperti abbia un percorso di escalation presidiato durante il maltempo.
+
+Prima che l'operatore se ne vada, il responsabile rivede il registro delle conoscenze critiche con entrambi i veterani e i successori. Il registro mostra due detentori per la sequenza delle pompe, un'esercitazione di fallback superata, 84 termini del glossario confermati da entrambi gli operatori e la lacuna residua delle valvole con due sessioni di richiamo datate richieste. L'azienda registra chi può rispondere dopo la pensione e a quali condizioni può essere raggiunto. La decisione al gate si basa quindi su prestazione dimostrata e rischio residuo visibile: il trasferimento del fallback è accettato, ma la conoscenza incompleta delle valvole resta aperta finché il responsabile sicurezza non la verifica o il progetto approva un'altra mitigazione. L'ambiente di trasferimento continua sulla rotazione dopo il passaggio formale.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Dia priorità alla conoscenza per conseguenza dell'assenza, numero di detentori e data di indisponibilità.
 - Raccolga tramite sessioni di scenario nel sistema reale, terminando con un test di prestazione senza aiuto.
 - Costruisca un ambiente di trasferimento: turni in coppia, canale esperti, artefatti indicizzati, review settimanale.
 - Accrediti i contributori, protegga il loro tempo e porti le lacune residue come rischi tracciati.
-
-## Riepilogo
-
-- La conoscenza critica si trova per conseguenza, non per volume: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Raccogliere significa sessioni di lavoro e artefatti collaudati: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il trasferimento richiede un ambiente, non un evento: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Promuovere il trasferimento protegge le persone e il record: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul registro delle conoscenze critiche e sui risultati delle esercitazioni in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

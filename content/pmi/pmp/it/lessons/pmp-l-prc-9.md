@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-9
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-9]
 lang: it
 title: "Valutare lo stato del progetto: metriche e artefatti"
 summary: "Valuti lo stato con metriche e artefatti adattati, riconciliati in un quadro unico affidabile."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un ministero dei trasporti gestisce un rollout nazionale di bigliettazione in quaranta stazioni. Il pacchetto direttivo mostra stato verde, eppure i responsabili di stazione segnalano gate di bigliettazione in arrivo senza connessioni elettriche, formazione incompleta in undici stazioni e un modello di fatture del fornitore che suggerisce hardware consegnato due volte. Ciascun artefatto racconta una verità parziale. Il responsabile del programma deve valutare propriamente lo stato: definire metriche, assicurare che gli artefatti siano creati, riesaminati, aggiornati e accessibili, riconciliare segnali confliggenti e comunicare uno stato su cui il comitato possa agire invece di un colore assemblato dall'ottimismo.
+:::
 
-## Cosa è necessario sapere
+## Valutare lo stato del progetto dagli artefatti
 
 ### La valutazione di stato richiede metriche definite per le decisioni
 
@@ -36,9 +51,7 @@ Valuti la riconciliazione in base al fatto che discrepanze tra artefatti siano r
 
 Valuti la comunicazione in base al fatto che il pacchetto faccia emergere discrepanze riconciliate e decisioni prima del riepilogo per colore.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il pacchetto di stato riconciliato e l'audit degli artefatti e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Separare i fatti di progresso dall'ottimismo
 
 Valuti lo stato del rollout di bigliettazione in quaranta stazioni e riconcili gli artefatti confliggenti prima della riunione direttiva.
 
@@ -66,7 +79,7 @@ La riconciliazione spiega il fallimento del pacchetto verde in una vista unica. 
 | Tracker formazione | Completo | Obsoleto, 11 stazioni sotto soglia |
 | Fatture | Per consegna | 3 addebiti duplicati contestati |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Stato per narrazione.** Colori dei flussi di lavoro assemblati dall'ottimismo nascondono la realtà a livello di stazione.
 - **Artefatti creati una volta.** Tracker obsoleti che guidano decisioni producono erroneità fiduciosa.
@@ -74,18 +87,29 @@ La riconciliazione spiega il fallimento del pacchetto verde in una vista unica. 
 - **Metriche senza soglie.** Misure che non innescano nulla diventano decorazione di riunione.
 - **Gonfiore di artefatti.** Eccesso non mantenuto nasconde i pochi artefatti che contano dentro rumore di archiviazione.
 
-## Focus sull'esame
+:::predict Un lead tecnico marca un compito "90% completo" per tre report settimanali consecutivi. Quale controllo oggettivo taglia via il reporting di stato soggettivo?
+Leghi il reporting di progresso a **criteri di completamento verificabili** (demo funzionante, suite di test superata, peer review firmata o regole binarie 0/100 / 50/50 per milestone) invece di percentuali basate sull'intuito.
+:::
 
+:::warning Segnali i trend presto, non solo singole istantanee
+Una settimana di lieve varianza può essere rumore; tre settimane consecutive di `SPI` in calo o backlog difetti crescente segnalano un trend sistemico che richiede analisi della causa radice e azione correttiva proattiva.
+:::
+
+### Usare radiatori visivi per la chiarezza condivisa dello stato
+
+Dashboard condivise, bacheche Kanban, grafici burnup e tracker sintetici delle milestone consentono agli stakeholder di ispezionare il progresso verificato continuamente invece di aspettare i deck settimanali di stato. Mantenere un'unica fonte di verità trasparente riduce l'overhead di reporting e concentra le riunioni direttamente su decisioni e bloccanti.
+
+### Controllo rapido tra contesti predittivi, agili e ibridi
+
+### Chiudere il report direttivo con prove a livello di stazione
+
+Il responsabile del programma possiede il pacchetto di stato riconciliato. I responsabili di stazione possiedono le prove di installazione fisica e prontezza elettrica; il lead formazione possiede il tracker di presenze corrente; la finanza possiede il matching delle fatture; e il fornitore deve rispondere ai tre sospetti addebiti duplicati. Prima della review direttiva successiva, il responsabile riconcilia per ciascuna stazione nota di consegna, rilevazione del sito, record di formazione e riferimento fattura. L'estratto corrente mostra 40 insiemi gate riportati, 34 installati, sei in attesa di alimentazione, un tracker formazione obsoleto di tre settimane, 11 stazioni sotto la soglia concordata del 90 percento e tre stazioni rosse. Mantenga quelle misure separate a meno che una tabella incrociata a livello di stazione provi la sovrapposizione. Non le totalizzi come stazioni colpite distinte solo dal report aggregato.
+
+Il pacchetto è accettato solo quando il tracker settimanale ha un aggiornatore e una data nominati, esistono rilevazioni per le sei installazioni dipendenti dall'alimentazione, lo stato di formazione è aggiornato per tutte le 40 stazioni e la finanza ha verificato o contestato formalmente ogni addebito duplicato. Il responsabile dell'attivazione mette in pausa le tre stazioni rosse come registrato e riporta un conteggio cambiato solo dopo la riconciliazione. Ciascuna metrica conserva definizione, fonte, responsabile, data di aggiornamento e soglia di escalation. Il responsabile del programma presenta prima violazioni e decisioni, poi il colore complessivo. Il comitato può allora decidere su attivazione, pagamento dei fornitori o recupero con prove che collegano lo stato fisico a programmazione e spesa. Una review campione dovrebbe mostrare che ciascuno stato di stazione riportato può essere tracciato a artefatti correnti e che ogni discrepanza ha un responsabile e una data di scadenza prima del ciclo successivo.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Definisca metriche dalle decisioni di governance che servono, con soglie.
 - Verifichi gli artefatti per creazione, review, valuta e accessibilità, adattati alla dimensione del progetto.
 - Riconcili gli artefatti tra loro e con la realtà fisica, registrando discrepanze con responsabili.
 - Comunichi stato riconciliato con violazioni e decisioni prima, colori dopo.
-
-## Riepilogo
-
-- La valutazione di stato richiede metriche definite per le decisioni: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Gli artefatti devono essere creati, riesaminati, aggiornati e accessibili: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La riconciliazione trasforma artefatti confliggenti in un quadro unico: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Comunicazione e review degli artefatti mantengono affidabile lo stato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul pacchetto di stato riconciliato e sull'audit degli artefatti in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

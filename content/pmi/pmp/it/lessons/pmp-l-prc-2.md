@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: it
 title: "Sviluppare e gestire l'ambito: definizione e accordo"
 summary: "Definisca l'ambito del progetto, ottenga l'accordo degli stakeholder e protegga il confine concordato."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un gruppo ospedaliero firma un contratto per consegnare una cartella clinica elettronica per le cliniche ambulatoriali. La dichiarazione di ambito promette registrazione, programmazione e note. Sei settimane dopo l'avvio della progettazione, i responsabili delle cliniche richiedono display per sala di attesa, prompt di codici di fatturazione e lettere di riferimento automatiche, ciascuna descritta come piccola aggiunta. Il fornitore le valuta ciascuna come modifica. Lo sponsor insiste che il contratto copre già tutto ciò che un moderno sistema di cartella fa. Il responsabile del progetto deve produrre una definizione di ambito abbastanza precisa da risolvere inclusioni ed esclusioni, ottenere un accordo registrato degli stakeholder e dare a ogni aggiunta successiva una via giusta e visibile.
+:::
 
-## Cosa è necessario sapere
+## Definire e concordare l'ambito di progetto
 
 ### La definizione di ambito separa incluso, escluso e assunto
 
@@ -36,9 +51,7 @@ Valuti la verifica dei confini in base al fatto che elementi di confine siano st
 
 Valuti la gestione in base al fatto che ogni nuova richiesta sia classificata rispetto alla baseline entro un ciclo di revisione.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la baseline di ambito e il suo record di accettazione e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Bloccare i requisiti prima dell'esecuzione
 
 Definisca l'ambito della cartella clinica, ne verifichi il confine con gli stakeholder e assicuri un accordo registrato.
 
@@ -66,7 +79,7 @@ La baseline trasforma l'argomento del mese nove in una consultazione della setti
 | Escluso | Lettere di riferimento | Crescita non pagata di ambito |
 | Assunto | Prontezza workstation | Colpa per condizioni fallite |
 
-## Errori comuni
+## Attenzione a queste trappole di consegna
 
 - **Ambito solo in prosa.** Dichiarazioni ambigue permettono a ciascuna parte di portare una versione privata nella costruzione.
 - **Accordo per applauso.** L'accettazione non registrata evapora alla prima fattura contestata.
@@ -74,18 +87,27 @@ La baseline trasforma l'argomento del mese nove in una consultazione della setti
 - **Verifica di confine opzionale.** Divergenza scoperta al mese nove costa dieci volte la correzione della settimana sei.
 - **Rifiutare tutte le aggiunte.** Un confine che non ammette mai modifiche valutate invita al creep in corridoio.
 
-## Focus sull'esame
+:::predict Un team inizia a progettare l'architettura prima di confermare quali funzionalità siano esplicitamente **fuori ambito** per la release uno. Quale rischio sale subito?
+Espansione illimitata dei requisiti e assunzioni confliggenti degli stakeholder. Documenti esclusioni esplicite insieme a criteri di accettazione e assunzioni, così ogni membro del team e lo sponsor condividono lo stesso confine.
+:::
 
+:::warning La tracciabilità dei requisiti previene il lavoro orfano
+Colleghi ogni requisito principale dall'obiettivo di business attraverso deliverable, caso di test e firma di accettazione. La tracciabilità coglie sia obblighi obbligatori mancanti sia funzionalità dorate che nessuno ha richiesto.
+:::
+
+### Allineare i criteri di accettazione con gli utenti
+
+Scriva criteri di accettazione dei requisiti in linguaggio osservabile e verificabile che ingegneri QA, utenti finali e sponsor interpretino allo stesso modo. Includere presto casi negativi, standard di accessibilità, salvaguardie della privacy e obiettivi di prestazione tiene le dispute sui requisiti fuori dal test finale di accettazione.
+
+### Chiudere la baseline di ambito prima che la progettazione si espanda
+
+Il project manager possiede la baseline di ambito e il registro delle richieste. Lo sponsor possiede il finanziamento e la decisione finale sul confine, i quattro responsabili di clinica possiedono l'accettazione del flusso clinico e il fornitore conferma cosa copre la sua stima di consegna. Prima che la progettazione proceda oltre il gate della settimana sette, il responsabile conduce il test di confine sui dieci elementi con ciascun gruppo con diritti decisionali e registra ogni classificazione rispetto alla stessa versione di ambito numerata. Display in sala d'attesa, prompt di fatturazione, lettere di invio e promemoria via SMS restano esplicitamente esclusi nella versione uno salvo approvazione del percorso di modifica autorizzato. Ogni disaccordo è registrato con il suo impatto e inviato allo sponsor per una decisione datata; la presenza a riunioni o l'entusiasmo verbale non contano come accettazione.
+
+Il pacchetto di accettazione contiene le liste di incluso, escluso, assunzioni e vincoli; le dieci classificazioni di confine; e l'approvazione datata dello sponsor, di tutti e quattro i responsabili di clinica e del fornitore. Mostra anche l'assunzione di prontezza delle postazioni cliniche legata all'indagine di rete di marzo e identifica chi la verificherà prima del dispiegamento. Per ciascuna delle prime tre richieste di aggiunta, il registro delle richieste annota la clausola di baseline verificata, se l'elemento sia dentro o fuori ambito, le opzioni di programmazione e costo con prezzo quando fuori, il responsabile decisionale e la data della decisione. Il project manager riesamina le nuove richieste a ogni gate di progettazione e restituisce una classificazione iniziale entro un ciclo di review. Una richiesta può procedere come lavoro pianificato solo quando corrisponde alla baseline accettata. Un'aggiunta reale procede solo dopo approvazione e corrispondente aggiornamento della baseline, così il fornitore non costruisce una funzionalità non finanziata e la clinica non scopre un flusso mancante al go live.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Definisca incluso, escluso, assunzioni e vincoli come liste separate verificabili.
 - Verifichi il confine con elementi concreti di confine da ciascun gruppo di stakeholder.
 - Registri accettazione datata da ogni detentore di diritto decisionale rispetto a una versione unica di ambito.
 - Gestisca l'ambito continuamente: classifichi le richieste rispetto alla baseline e valuti le modifiche genuine.
-
-## Riepilogo
-
-- La definizione di ambito separa incluso, escluso e assunto: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Accordo significa accettazione registrata dai detentori dei diritti decisionali: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- I confini sono verificati presto con esempi concreti: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'ambito è gestito continuamente dopo l'accordo: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla baseline di ambito e sul suo record di accettazione in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

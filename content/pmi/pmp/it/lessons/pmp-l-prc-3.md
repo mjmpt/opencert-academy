@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: it
 title: "Aiutare a garantire la consegna basata sul valore: identificare e dare priorità"
 summary: "Identifichi i componenti di valore con gli stakeholder e dia priorità al lavoro per valore e feedback."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un ente benefico ricostruisce la sua piattaforma di donazioni dopo che un incidente di frode ha eroso la fiducia. Le correzioni antifrode sono urgenti, il checkout è lento, mancano le pagine di donazione mensile e il team marketing vuole una riprogettazione storytelling prima dell'appello autunnale. Le donazioni coprono gli stipendi, così ogni settimana di conversione debole danneggia servizi reali. Il comitato chiede perché la roadmap inizi con lavoro di riprogettazione. Il lead di prodotto deve identificare i componenti di valore con gli stakeholder in termini semplici, dare priorità alla backlog per valore e prove e mostrare al comitato una sequenza in cui riparazione della fiducia e protezione del reddito vengono prima del ritocco di presentazione.
+:::
 
-## Cosa è necessario sapere
+## Identificare e prioritizzare il valore di business
 
 ### I componenti di valore sono nominati con le persone che li possiedono
 
@@ -36,9 +51,7 @@ Valuti il feedback in base al fatto che arrivi come comportamento misurato con f
 
 Valuti l'incrementalità in base al fatto che la prima release consegni già un componente di valore misurabile.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per i componenti di valore e la backlog prioritizzata e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Sequenziare incrementi per esiti precoci
 
 Identifichi i componenti di valore della piattaforma di donazioni e produca l'ordine di priorità basato su prove per il comitato.
 
@@ -66,7 +79,7 @@ La classificazione del comitato ora poggia su esiti posseduti invece che su pref
 | Conversione recuperata | Completamento checkout | Porzione velocità |
 | Donazioni ricorrenti | Donatori mensili | Pagine donazioni fase 2 |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Liste di funzionalità come valore.** La lista più lunga vince mentre gli esiti posseduti affamano.
 - **Priorità per seniority.** La preferenza interna rumorosa sovrasta il comportamento misurato dei donatori.
@@ -74,18 +87,84 @@ La classificazione del comitato ora poggia su esiti posseduti invece che su pref
 - **Valore big bang.** Promesse rinviate al lancio finale lasciano fiducia e reddito esposti per mesi.
 - **Priorità congelate.** Classificazioni difese dopo che le prove cambiano diventano costo sommerso con una roadmap.
 
-## Focus sull'esame
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-3-value-delivery",
+  "mode": "flow",
+  "platform": "PMI Value-Based Delivery",
+  "title": "Dal bisogno di business alla realizzazione verificata dei benefici",
+  "caption": "Garantire che gli output del progetto si traducano in valore strategico misurabile dopo il lancio.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "need",
+      "label": "Bisogno strategico",
+      "sub": "Business case e obiettivi"
+    },
+    {
+      "id": "prio",
+      "label": "Prioritizzare la backlog",
+      "sub": "Prima il valore più alto"
+    },
+    {
+      "id": "inc",
+      "label": "Consegnare incrementi",
+      "sub": "MVP e feedback"
+    },
+    {
+      "id": "ben",
+      "label": "Verificare i benefici",
+      "sub": "Misurare gli esiti"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ancorare alla strategia",
+      "note": "Colleghi gli obiettivi del progetto direttamente a esiti di business misurabili e obiettivi di sostenibilità.",
+      "activeNodes": ["need"]
+    },
+    {
+      "label": "2. Sequenziare per valore",
+      "note": "Prioritizzi prima il lavoro che consegna il massimo valore di business e la più rapida riduzione del rischio.",
+      "activeNodes": ["prio"]
+    },
+    {
+      "label": "3. Rilasciare presto",
+      "note": "Consegni incrementi utilizzabili per validare le assunzioni con stakeholder reali prima di investire ulteriormente.",
+      "activeNodes": ["inc"]
+    },
+    {
+      "label": "4. Tracciare i benefici",
+      "note": "Misuri adozione effettiva, risparmi di costo o impatto di ricavo rispetto al piano di realizzazione dei benefici.",
+      "activeNodes": ["ben"]
+    }
+  ]
+}
+```
 
+:::predict Due elementi della backlog offrono pari potenziale di ricavo, ma l'elemento A abilita una conformità normativa critica e valida presto l'integrazione AI più rischiosa. Quale dovrebbe essere rilasciato prima?
+L'elemento A. La prioritizzazione basata sul valore bilancia insieme **ritorno di business, riduzione del rischio, urgenza di conformità e valore di apprendimento** invece di classificare rigorosamente sull'entusiasmo per funzionalità a breve termine.
+:::
+
+:::warning Definire il Minimum Viable Product attorno all'apprendimento, non a qualità incompleta
+Un MVP consegna l'incremento utilizzabile più piccolo che valida in sicurezza un'ipotesi di valore centrale. Non rimuova mai controlli essenziali di sicurezza, accessibilità o privacy dei dati in nome di un rilascio più rapido.
+:::
+
+### Validare continuamente le ipotesi di valore
+
+Tratti ogni incremento di release prioritizzato come un'ipotesi verificabile legata a una metrica di business misurabile. Se il feedback precoce dei clienti o la telemetria di adozione mostra che una funzionalità sottoperforma, riprioritizzi la backlog rimanente verso esiti di valore più alto invece di finire ciecamente ogni funzionalità originariamente immaginata.
+
+### Approvare una sequenza di valore con prove esplicite di accettazione
+
+Alla prossima review del consiglio, il responsabile prodotto dovrebbe raccomandare la sequenza già supportata dalle misure di valore: rilasciare prima le correzioni frode, consegnare poi lo slice di velocità del checkout e finanziare le pagine di donazione mensile solo dopo la review del test di conversione. La riprogettazione narrativa autunnale resta nella backlog, ma non precede il lavoro che protegge la fiducia dei donatori e consente all'ente di beneficenza di ricevere donazioni in modo affidabile. Il consiglio può contestare le assunzioni, quindi il responsabile presenta i responsabili dei componenti di valore e la fonte di prova accanto a ogni classifica invece di difendere l'ordine come preferenza personale.
+
+Il responsabile finanza possiede la baseline frode e riesamina tasso di perdita e chargeback dopo il rilascio della correzione. Il responsabile prodotto possiede il completamento del checkout e la sua definizione di funnel. Il responsabile fundraising possiede i nuovi donatori mensili e conferma che la misura conti nuovi donatori ricorrenti invece di donatori una tantum riclassificati. L'ingegneria possiede le prove di rilascio e la prontezza al rollback; il supporto possiede i temi settimanali dei ticket su ricevute duplicate ed errori di pagamento. La prossima review di accettazione è tra tre settimane, quando lo slice di checkout deve mostrare il completamento rispetto alla baseline invariata e la correzione frode non deve mostrare regressioni nell'affidabilità dei pagamenti. Se la conversione non migliora o i reclami salgono, il team registra il risultato e cambia l'ordine della backlog alla review mensile. Non dichiara valore dalla sola funzionalità completata.
+
+La decisione di finanziamento del consiglio è condizionata al fatto che le prove restino visibili: ogni componente ha un responsabile stakeholder, una baseline, una misura e una data di review. Il responsabile prodotto registra perché la riprogettazione della presentazione attenda, quale evento la sposterebbe prima e chi può approvare quella riprioritarizzazione. Questo trasforma la roadmap in un'ipotesi di valore verificabile, invece che in un elenco fisso di funzionalità da completare a prescindere dai risultati.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Identifichi congiuntamente i componenti di valore, ciascuno con un responsabile stakeholder e una misura dimostrativa.
 - Dia priorità per valore rispetto a costo, rischio, scadenza e dipendenza, con motivazione visibile.
 - Strutturi il feedback come comportamento misurato e lo riesamini con cadenza fissa.
 - Affetti il lavoro così che incrementi anticipati consegnino valore misurabile e prove.
-
-## Riepilogo
-
-- I componenti di valore sono nominati con le persone che li possiedono: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La prioritizzazione pesa il valore rispetto a costo, rischio e tempistica: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il feedback degli stakeholder è prova quando è strutturato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il valore incrementale batte le rivendicazioni di valore big bang: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sui componenti di valore e sulla backlog prioritizzata in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

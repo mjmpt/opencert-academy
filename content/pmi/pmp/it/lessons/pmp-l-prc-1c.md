@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-1c
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: it
 title: "Sviluppare un piano integrato: decisioni di consegna e dati"
 summary: "Pianifichi il ritmo di consegna, usi i dati per decisioni informate e mantenga il piano allineato man mano che il lavoro procede."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Tre mesi dopo l'inizio della consegna museale, il piano integrato esiste ma le decisioni arrivano ancora per aneddoto. Il responsabile costruzioni riporta che la struttura sta bene. Il responsabile mostre riporta che ai visitatori piaceranno i prototipi. Il responsabile finanza riporta che la spesa è in generale in linea. Ciascun report usa numeri diversi, date diverse e definizioni diverse di fatto. Lo sponsor pone una domanda semplice a cui il programma non può rispondere: in base al piano, cosa dovremmo decidere diversamente questo mese. Il responsabile del programma deve installare un ritmo di consegna e un insieme di dati adeguato allo scopo così che le decisioni basate sul piano sostituiscano l'aneddoto a ogni punto di governance.
+:::
 
-## Cosa è necessario sapere
+## Decisioni di consegna e dati di prestazione
 
 ### La pianificazione della consegna trasforma il piano integrato in un ritmo
 
@@ -36,9 +51,7 @@ Valuti l'analisi in base al fatto che ogni varianza porti una causa, opzioni e u
 
 Valuti l'allineamento in base al fatto che decisioni recenti risalgano a righe aggiornate del piano entro un ciclo.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per cadenza di consegna, dizionario dati e pacchetto decisionale e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Adattare la governance con metriche reali
 
 Installi la cadenza di consegna e l'insieme di dati decisionali per il programma museale, poi esegua il primo ciclo decisionale dello sponsor.
 
@@ -66,7 +79,7 @@ Il pacchetto converte tre aneddoti confliggenti in una decisione tracciabile. La
 | Varianza milestone | Programmazione integrata | Uso contingenza costruzione |
 | Spesa impegni | Sistema finanza | Riallocazione budget |
 
-## Errori comuni
+## Dove i piani di progetto si rompono
 
 - **Governance ad aneddoto.** Impressioni confliggenti sostituiscono prove del piano a ogni riunione dello sponsor.
 - **Dati definiti durante gli argomenti.** Ciascuna parte esporta una base diversa e la riunione diventa un dibattito sulle definizioni.
@@ -74,18 +87,27 @@ Il pacchetto converte tre aneddoti confliggenti in una decisione tracciabile. La
 - **Decisioni che non raggiungono mai il piano.** Modifiche approvate orfane nei verbali corrompono ogni data a valle.
 - **Cadenza per crisi.** Prove assemblate solo sotto pressione arrivano troppo tardi per correggere economicamente.
 
-## Focus sull'esame
+:::predict Uno stakeholder chiede perché due team separati riportino numeri diversi di "percentuale completata" per lo stesso programma ibrido. Qual è la causa radice?
+Definizioni di misurazione incoerenti. Standardizzi metriche oggettive di prestazione del lavoro (deliverable accettati completati, grafici burnup, milestone di earned value) così che la direzione riesamini prove comparabili invece di stime soggettive.
+:::
 
+:::warning Separare dati grezzi da informazioni azionabili
+Scaricare fogli di calcolo senza contesto nei comitati di direzione rallenta le decisioni. Presenti indicatori di tendenza concisi, spiegazioni della varianza, impatti previsti e chiare opzioni decisionali adattate al pubblico di governance.
+:::
+
+### Trasformare le metriche in decisioni tempestive
+
+Selezioni una scorecard compatta che combini indicatori anticipatori (elementi bloccati, tasso di scoperta difetti, cambi di assunzione) con indicatori ritardati (CPI, SPI, deliverable accettati). Riesaminarli insieme consente alla direzione di aggiustare i piani presto invece di descrivere soltanto mancanze passate dopo che i budget sono già spesi.
+
+### Chiudere il primo ciclo decisionale dello sponsor con prove tracciabili
+
+Il responsabile del programma possiede il calendario decisionale e il dizionario dati integrato. I responsabili di componente possiedono le misure di fonte: il responsabile mostre riporta il tempo di permanenza dei prototipi e gli esiti delle demo, il responsabile costruzione riporta la varianza di milestone e la prontezza delle giunture, e la finanza riporta la spesa sulla base di impegno concordata. Il responsabile verifica le definizioni prima dell'emissione del pacchetto mensile, così nessun responsabile può cambiare denominatore o regola di stato durante la riunione. Le prove sono dovute prima del punto decisionale dello sponsor, non assemblate dopo. Le demo delle mostre restano sul loro ritmo di tre settimane, le review costruzione restano mensili e le review congiunte di integrazione avvengono alle date di giuntura dove una scelta può ancora proteggere il lavoro a valle.
+
+Per questo ciclo, il pacchetto deve mostrare il tempo di permanenza osservato al 40 per cento sotto l'obiettivo, la causa supportata da prove dei prototipi e le tre opzioni con conseguenze di costo e programmazione. La raccomandazione è la riprogettazione dell'interazione in sei settimane a 85k dalla contingency trattenuta. Lo sponsor possiede la decisione di finanziamento; il responsabile mostre possiede l'esito della riprogettazione e il piano di test; il responsabile del programma possiede la propagazione nel piano integrato e nel budget. L'accettazione è misurabile: lo sponsor registra una decisione rispetto al pacchetto, il dizionario dati nomina una definizione, fonte, responsabile e data di aggiornamento per ogni misura, e la scelta approvata compare nel piano v4 e nella baseline di budget entro un ciclo. Il responsabile campiona poi cinque decisioni recenti. Tutte e cinque devono collegarsi da un record decisionale datato alla riga di piano cambiata o a un record esplicito di varianza accettata. Un collegamento mancante è assegnato al responsabile dell'artefatto prima della review mensile successiva.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Traduca il piano integrato in una cadenza di consegna con punti decisionali fissi.
 - Definisca ciascuna misura una volta: definizione, fonte, responsabile, data di aggiornamento.
 - Analizzi la varianza in cause, opzioni e una raccomandazione per il decisore nominato.
 - Propaghi ogni decisione significativa nel piano integrato entro un ciclo.
-
-## Riepilogo
-
-- La pianificazione della consegna trasforma il piano integrato in un ritmo: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La raccolta dati deve corrispondere alle decisioni che alimenta: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'analisi converte i dati in opzioni e raccomandazioni: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'allineamento del piano è ricontrollato dopo ogni decisione significativa: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla cadenza di consegna, sul dizionario dati e sul pacchetto decisionale in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

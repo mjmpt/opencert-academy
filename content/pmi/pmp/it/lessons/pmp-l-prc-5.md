@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
 lang: it
 title: "Pianificare e gestire gli approvvigionamenti: strategia e contratti"
 summary: "Pianifichi gli approvvigionamenti, scelga i tipi di contratto e costruisca una soluzione di consegna corrispondente a rischio e valore."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Un'azienda sanitaria regionale acquista un servizio di trasporto pazienti che copre nove ospedali per cinque anni. I veicoli sono facili da specificare. Tempi di risposta, pulizia per il controllo delle infezioni e copertura weekend dipendono dal comportamento del fornitore che un contratto deve modellare invece che meramente descrivere. Arrivano due offerte: un'offerta economica a prezzo fisso da un nuovo entrante e un'offerta più cara da un operatore affermato con record di pulizia sottoposti ad audit. Il responsabile degli approvvigionamenti deve pianificare la strategia di approvvigionamento, selezionare i tipi di contratto per elemento e sviluppare una soluzione di consegna che il comitato possa difendere in audit.
+:::
 
-## Cosa è necessario sapere
+## Strategia di approvvigionamento e tipi di contratto
 
 ### La pianificazione degli approvvigionamenti inizia da bisogno e realtà di mercato
 
@@ -36,9 +51,7 @@ Valuti la selezione in base al fatto che i criteri fossero pubblicati prima dell
 
 Valuti la soluzione in base al fatto che mobilizzazione, ruoli di gestione, misure e uscita siano progettati prima dell'aggiudicazione.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per strategia di approvvigionamento e record di valutazione e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Allocare il rischio di consegna tra acquirente e venditore
 
 Pianifichi la strategia di approvvigionamento del trasporto pazienti, il mix contrattuale e la valutazione dei fornitori per l'azienda sanitaria.
 
@@ -66,7 +79,7 @@ La strategia rifiuta una forma contrattuale unica per rischi dissimili. La forni
 | Viaggi core | Fisso per viaggio più crediti | Prestazione di risposta |
 | Copertura picchi | Costi sottoposti ad audit rimborsabili | Volume di domanda condiviso |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Specificare senza realtà di mercato.** Requisiti impossibili raccolgono offerte fantasiose valutate per fallire.
 - **Un tipo di contratto unico per tutto.** Forme familiari allocano male il rischio in entrambe le direzioni insieme.
@@ -74,18 +87,77 @@ La strategia rifiuta una forma contrattuale unica per rischi dissimili. La forni
 - **Criteri inventati dopo le offerte.** Ponderazione post hoc per favorire un offerente distrugge la difendibilità in audit.
 - **Aggiudicazione senza progettazione operativa.** Contratti non gestiti derivano finché la violazione è la prima conversazione.
 
-## Focus sull'esame
+```oca-lab
+{
+  "id": "pmp-l-prc-5-contract-choice",
+  "type": "branch",
+  "title": "Scegliere il tipo di contratto di approvvigionamento corretto",
+  "prompt": "Allocare in modo appropriato incertezza di ambito e rischio finanziario tra acquirente e venditore.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "p1",
+  "nodes": {
+    "p1": {
+      "prompt": "I requisiti sono completamente definiti e stabili e l'organizzazione vuole massima prevedibilità dei costi. Quale tipo di contratto si adatta?",
+      "choices": [
+        {
+          "label": "Firm Fixed Price (FFP)",
+          "next": "p2",
+          "verdict": "best",
+          "outcome": "Rischio di costo dell'acquirente minimizzato",
+          "explain": "FFP sposta la maggior parte del rischio di sforamento costi al venditore quando l'ambito è chiaramente specificato."
+        },
+        {
+          "label": "Cost Plus Fixed Fee (CPFF)",
+          "verdict": "avoid",
+          "outcome": "Espone l'acquirente a costi aperti",
+          "explain": "I contratti cost-reimbursable lasciano all'acquirente il rischio di sforamento costi quando l'ambito è già chiaro."
+        }
+      ]
+    },
+    "p2": {
+      "prompt": "Un team R&D ha bisogno rapidamente di due ingegneri AI specialisti per lavoro esplorativo il cui ambito esatto evolverà ogni settimana. Quale tipo di contratto si adatta meglio?",
+      "choices": [
+        {
+          "label": "Time and Materials (T&M) con tetto not-to-exceed",
+          "verdict": "best",
+          "outcome": "Flessibile con guardrail di budget",
+          "explain": "T&M supporta ambito in evoluzione mentre un tetto protegge l'acquirente da spesa incontrollata."
+        },
+        {
+          "label": "Firm Fixed Price senza fase di scoperta",
+          "verdict": "avoid",
+          "outcome": "Innesca ordini di modifica costanti",
+          "explain": "I contratti a prezzo fisso su lavoro esplorativo non definito causano dispute e pesanti margini cautelativi."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Prima di inviare una Request for Proposal (RFP), un team si accorge che metà vuole costruire internamente il modulo analytics mentre l'altra metà vuole comprare uno strumento SaaS. Quale analisi va prima?
+Una **make-or-buy analysis** strutturata che confronti costo totale del ciclo di vita, differenziazione strategica, conformità sicurezza/data-residency, impronta di sostenibilità, lock-in del fornitore e capacità di manutenzione interna.
+:::
+
+:::warning Allineare gli incentivi contrattuali agli esiti desiderati
+Un contratto a prezzo fisso scritto male invita a ordini di modifica difensivi ogni volta che i requisiti evolvono, mentre un contratto time-and-materials senza tetto sposta tutto il rischio di inefficienza sull'acquirente. Allinei le milestone di pagamento all'accettazione verificata dei deliverable.
+:::
+
+### Valutare sostenibilità dei fornitori e rischio AI
+
+Le valutazioni di approvvigionamento moderne pesano più del prezzo d'offerta più basso. Valuti i fornitori candidati su capacità tecnica, referenze di consegna, certificazioni di sicurezza, termini di protezione dei dati, pratiche di trasparenza AI e impegni di sostenibilità ambientale, così che le aggiudicazioni proteggano la reputazione organizzativa a lungo termine accanto al costo unitario.
+
+### Prove di aggiudicazione e controlli di servizio per il contratto dei nove ospedali
+
+Il responsabile approvvigionamenti dovrebbe trasformare la strategia in un record decisionale che colleghi ogni promessa valutata a un controllo operativo. Prima del rilascio, il consiglio conferma che la definizione di corsa specifichi timestamp di dispatch, orologio di risposta, condizioni di pausa approvate e sistema di fonte usato per misurare una violazione. Una frase come "risposta pronta" non può supportare una decisione di credito. Lo stesso vale per la pulizia: definisca il processo richiesto, la prova da conservare, chi campiona il lavoro e come un audit fallito venga ripetuto. Questi dettagli consentono a entrambi gli offerenti di prezzare lo stesso requisito e al responsabile di contratto di applicare la clausola coerentemente dopo l'aggiudicazione.
+
+Il confronto delle offerte dovrebbe conservare i pesi pubblicati, il punteggio di ogni valutatore, la prova dietro il punteggio e la risoluzione delle differenze materiali. Il prezzo più alto dell'operatore affermato è difendibile solo se il record di valutazione mostra come la sua storia di pulizia verificata e il piano di personale nel fine settimana compensino la differenza di prezzo rispetto alle priorità dichiarate del consiglio. Una chiamata di referenza dovrebbe testare volume di servizio comparabile, copertura del fine settimana, gestione incidenti e affidabilità dei record. Non dovrebbe diventare un criterio extra informale introdotto dopo la chiusura delle offerte. Se mancano prove, registri quella lacuna e la valuti secondo il metodo pubblicato invece di riempirla con assunzioni.
+
+Per la transizione, il responsabile di contratto dovrebbe fissare un gate di prontezza prima della prima corsa live: contatti di dispatch nominati in tutti e nove gli ospedali, turni approvati, record di veicoli e pulizia, percorso di escalation e una prova a secco del feed di reporting. La review settimanale per il primo trimestre può poi confrontare risultati reali di risposta e pulizia con le misure definite. Una violazione ripetuta segue i passi concordati di miglioramento e credito del contratto. I diritti di step-in sono riservati alla soglia e all'autorità documentate, non usati come sostituto della gestione di routine. Alla fine di ogni review, il consiglio riceve decisione, responsabile, data di scadenza e prove necessarie per chiuderla. Questo rende la soluzione di consegna testabile dalla mobilitazione all'uscita.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Pianifichi gli approvvigionamenti da bisogno e capacità di mercato, elemento per elemento.
 - Scelga i tipi di contratto per allocazione deliberata del rischio, dichiarata per elemento.
 - Pubblichi criteri di valutazione prima della gara e conservi il punteggio per audit.
 - Progetti mobilizzazione, gestione contratto, misure e uscita prima dell'aggiudicazione.
-
-## Riepilogo
-
-- La pianificazione degli approvvigionamenti inizia da bisogno e realtà di mercato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il tipo di contratto alloca deliberatamente il rischio: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La selezione dei fornitori pesa il valore, non solo il prezzo: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La soluzione di consegna unisce approvvigionamento e operazioni: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla strategia di approvvigionamento e sul record di valutazione in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

@@ -1,16 +1,31 @@
 ---
 id: pmp-l-ppl-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: it
 title: "Coinvolgere gli stakeholder: fiducia, influenza e allineamento"
 summary: "Esegua il piano di coinvolgimento, costruisca fiducia e allinei i bisogni degli stakeholder agli obiettivi di progetto."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Il programma di resilienza alle alluvioni entra nella progettazione dettagliata. Il responsabile asset del gestore idrico ora partecipa ai workshop, gli agricoltori accolgono le sessioni serali e il regolatore accetta in tempo i pacchetti di prove. Eppure l'ente di finanziamento segnala che l'allineamento preferito dell'argine minaccia un habitat protetto e due leader di consiglio iniziano a fare campagna per un allineamento più economico cui gli agricoltori si oppongono. La responsabile del programma deve mantenere la fiducia con ciascun gruppo mentre li muove verso una progettazione unica allineata, usando influenza guadagnata tramite promesse mantenute invece di pressione e deve mostrare all'ente di finanziamento una storia di allineamento rivista che soddisfi ancora gli obiettivi antiallagamento.
+:::
 
-## Cosa è necessario sapere
+## Costruire fiducia, influenza e allineamento
 
 ### La fiducia si costruisce su piccole promesse mantenute
 
@@ -36,9 +51,7 @@ Valuti l'allineamento in base al fatto che una tabella condivisa unica di compro
 
 Valuti l'adattabilità in base al fatto che il piano di coinvolgimento cambi ai gate in risposta a potere e bisogno mutevoli.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per la tabella di allineamento e il record della decisione al gate e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Sostenere il coinvolgimento degli stakeholder attraverso le fasi
 
 Porti il programma antiallagamento da opzioni contestate a una unica decisione progettuale allineata prima del gate di finanziamento.
 
@@ -66,7 +79,7 @@ La tabella forza una unica base di prove condivisa in tre stanze, così ciascun 
 | Consigli | Costo totale | Confronto costi delle opzioni |
 | Unione agricoltori | Terra e risarcimento | Mappe di campo, risposte |
 
-## Errori comuni
+## Dove i piani di progetto si rompono
 
 - **Spendere fiducia in volume.** Presentazioni più forti a stakeholder che ti hanno già sentito erodono invece di costruire influenza.
 - **Negoziare in fogli privati.** Ciascun gruppo che difende i propri numeri impedisce una vera discussione sui compromessi.
@@ -74,18 +87,23 @@ La tabella forza una unica base di prove condivisa in tre stanze, così ciascun 
 - **Mantenere il piano di coinvolgimento dell'ultimo gate.** Il potere cambia tra i gate e canali obsoleti mancano nuovi decisori.
 - **Rompere piccole promesse.** Una data di risarcimento mancata pesa più di una stagione di newsletter ben formattate.
 
-## Focus sull'esame
+:::predict Un responsabile funzionale resta riluttante a liberare capacità QA nonostante tre email di stato spieghino il rischio sulla milestone. Quale aggiustamento del coinvolgimento è più efficace?
+Passi dalle email di stato unidirezionali a una conversazione diretta e interattiva. Ascolti le pressioni operative concorrenti del responsabile, condivida opzioni verificate di impatto sulla programmazione e co-crei un compromesso sull'organico che entrambe le parti possano difendere davanti alla direzione.
+:::
 
+:::warning La fiducia si erode più in fretta quando le cattive notizie arrivano tardi
+Aggiornamenti trasparenti e precoci accompagnati da opzioni di mitigazione concrete costruiscono credibilità anche quando le scadenze slittano. Nascondere gli indicatori ambra fino al superamento di una scadenza distrugge l'influenza più rapidamente del riportare una varianza onesta con settimane di anticipo.
+:::
+
+### Adattare le azioni di costruzione della fiducia
+
+Stakeholder diversi definiscono la credibilità in modo diverso: la finanza si fida delle previsioni riconciliate, l'operatività dei runbook collaudati e gli sponsor dell'onestà concisa sui rischi. Allinei preparazione e ritmo di trasparenza a ciò che ciascun decisore valorizza di più.
+
+La decisione dello sponsor al giorno dieci sull'opzione C è il punto di accettazione per questo allineamento. Prima di quella data, l'ente di finanziamento riceve il piano di mitigazione dell'habitat, i consigli ribadiscono il confronto dei costi delle opzioni e l'unione agricoltori riceve le mappe dei campi con le risposte sul risarcimento. La responsabile del programma possiede il pacchetto di prove condiviso; il referente del gruppo pertinente conferma che il suo criterio ha risposta. L'opzione A resta inaccettabile finché fallisce la regola sull'habitat e l'opzione B resta inaccettabile finché due grappoli di aziende agricole perdono l'obiettivo antiallagamento. Registri l'opzione C come allineata solo quando la mitigazione dell'habitat è dimostrata e l'obiettivo antiallagamento tiene ancora. Se un criterio non è soddisfatto, esegua escalation di quel compromesso esplicito allo sponsor invece di presentare la partecipazione degli stakeholder come consenso.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Costruisca fiducia tramite promesse datate mantenute, specialmente sugli elementi che gli stakeholder valorizzano di più.
 - Influenzi ciascun gruppo tramite i suoi criteri legittimi, con prove condivise.
 - Tratti i compromessi su una tabella condivisa unica rispetto a bisogni degli stakeholder e obiettivi di progetto.
 - Rianalizzi e adatti il coinvolgimento a ogni gate man mano che potere e bisogno cambiano.
-
-## Riepilogo
-
-- La fiducia si costruisce su piccole promesse mantenute: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'influenza opera tramite legittimità, non volume: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'allineamento è negoziato rispetto agli obiettivi, non rispetto al volume: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il coinvolgimento si adatta man mano che il progetto passa i gate: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sulla tabella di allineamento e sul record della decisione al gate in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

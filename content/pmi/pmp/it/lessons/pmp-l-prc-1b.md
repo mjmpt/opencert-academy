@@ -1,16 +1,31 @@
 ---
 id: pmp-l-prc-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: it
 title: "Sviluppare un piano integrato: costruzione e dipendenze"
 summary: "Crei il piano integrato, stimi sforzo e risorse e verifichi i piani consolidati per lacune e valore."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Lo sponsor del programma museale approva l'approccio ibrido. Sei settimane dopo i piani dei sottoprogetti esistono fianco a fianco e si contraddicono. Il team di costruzione pianifica la consegna della galleria al mese quattordici. Il team mostre necessita montaggi installati al mese tredici. L'ente di finanziamento attende un report di sostenibilità al mese dodici che necessita dati energetici da un modello edilizio che nessuno ha commissionato. Il responsabile del programma deve ora creare un piano integrato unico dalle parti, stimare sforzo consolidato e domanda di risorse ed esporre le lacune di dipendenza mentre sono ancora economiche da chiudere.
+:::
 
-## Cosa è necessario sapere
+## Costruire piani integrati e dipendenze
 
 ### Il piano integrato è un artefatto unico, non una cartella di piani
 
@@ -36,9 +51,7 @@ Valuti la revisione in base al fatto che ogni dipendenza risalga a un responsabi
 
 Valuti il mantenimento in base al fatto che l'ultima modifica approvata sia riflessa coerentemente in ogni data colpita di componente.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il piano integrato consolidato e le azioni sulle lacune e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Collegare ambito, programmazione, costo e rischio
 
 Consolidi i sei piani dei sottoprogetti museali in un piano integrato unico e chiuda le lacune di dipendenza trovate.
 
@@ -66,7 +79,7 @@ L'estratto mostra l'integrazione che fa lavoro reale. Lo scontro sulla data dei 
 | Sovraallocazione | Consolidamento risorse | Azione di assunzione giorno 20 |
 | Predecessore mancante | Tracciamento all'indietro | Modello energetico mese 10 |
 
-## Errori comuni
+## Trappole pratiche nella consegna
 
 - **Una cartella chiamata piano.** Sottopiani ottimizzati localmente collidono esattamente sulle giunture che nessuno possiede.
 - **Stimare solo per componente.** Persone condivise prenotate tre volte restano invisibili finché il mese di picco.
@@ -74,18 +87,27 @@ L'estratto mostra l'integrazione che fa lavoro reale. Lo scontro sulla data dei 
 - **Revisione del valore saltata.** Componenti derivati consumano sforzo di consolidamento a lungo dopo che la loro logica di finanziamento è morta.
 - **Approvare una volta, mai mantenere.** La prima modifica rende finzionale il piano consolidato.
 
-## Focus sull'esame
+:::predict Due team che lavorano dentro un unico piano integrato continuano a scoprire passaggi API mancati due giorni prima della fine dello sprint. Quale artefatto di pianificazione chiude questa lacuna?
+Mantenga una **mappa delle dipendenze** esplicita (dentro il piano integrato o una bacheca inter-team) che nomini ogni deliverable a monte, consumatore a valle, data di handoff, criterio di accettazione e responsabile, riesaminata in sync settimanali.
+:::
 
+:::warning Non assemblare i piani in silos isolati
+Una programmazione costruita separatamente da budget, registro rischi e piano risorse nasconde subito i conflitti. Validare la coerenza tra piani ogni volta che cambia una baseline o un'assunzione importante.
+:::
+
+### Stress-testare le assunzioni del piano integrato
+
+Percorra il piano integrato dall'inizio alla fine con i responsabili funzionali prima di metterlo in baseline per cogliere dipendenze circolari, ferie non dichiarate, lacune di lead time sugli ambienti fornitori e finestre di review di conformità mancanti. La validazione precoce tra team evita sorprese a cascata a metà esecuzione che impongono costosi recuperi di emergenza della programmazione.
+
+### Chiudere il piano del museo alle sue giunture di dipendenza
+
+Il responsabile del programma possiede il piano integrato e vi tiene il registro delle dipendenze. Ciascun responsabile di sottoprogetto possiede date e prove dei propri deliverable; il responsabile risolve le giunture tra team, mentre lo sponsor decide compromessi irrisolti di ambito, finanziamento o valore. Prima della prossima review mensile, il responsabile costruzione e il responsabile mostre devono risolvere l'apparente scontro tra la consegna dell'involucro al mese 14 e la milestone di montaggio al mese 13,5. Verificano il predecessore reale e propongono una sequenza fattibile; lo sponsor approva ogni cambio di data in baseline. Finché quella dipendenza non è esplicita, il piano deve mostrare la giuntura come irrisolta invece di implicare che entrambe le date possano stare come scritte. Il responsabile strutture deve commissionare il modello energetico entro la data registrata, così che i suoi dati siano pronti per il report di sostenibilità del mese 12. Il responsabile risorse deve risolvere la domanda dei curatori del 120 per cento su due persone, con l'azione di assunzione dovuta al giorno 20. Sono lavoro e date nominati nel piano versionato.
+
+La prova di accettazione è un estratto del piano consolidato con ogni dipendenza tra componenti che mostri predecessore, responsabile e data richiesta; totali mensili delle risorse che non mostrino picchi non assegnati oltre la capacità disponibile; e un registro dei cambiamenti che colleghi ogni aggiornamento approvato ai componenti colpiti. A ogni review mensile, il responsabile confronta gli effettivi con il piano ed esegue escalation di varianze oltre la soglia esistente del 5 per cento con causa e decisione di recupero. Lo sponsor accetta la versione integrata solo quando i sei sottopiani si riconciliano con essa e le date di report di finanziamento, costruzione e mostre raccontano la stessa sequenza. Se una data o assunzione cambia, i responsabili interessati aggiornano le proprie voci prima della release successiva, e il responsabile ripubblica una versione sostitutiva unica.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Consolidi tutti gli elementi di gestione in un piano versionato unico che lo sponsor può approvare.
 - Totalizzi sforzo e risorse tra componenti e li verifichi rispetto alla disponibilità reale.
 - Tracci ogni dipendenza fino a responsabile e data e riesamini i componenti per valore continuo.
 - Mantenga il piano tramite aggiornamenti gestiti e confronto mensile con gli effettivi.
-
-## Riepilogo
-
-- Il piano integrato è un artefatto unico, non una cartella di piani: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le stime devono consolidare sforzo e domanda di risorse: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- La revisione delle dipendenze trova lacune, scontri e valore mancante: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Il mantenimento mantiene vivo il piano integrato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul piano integrato consolidato e sulle azioni sulle lacune in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::

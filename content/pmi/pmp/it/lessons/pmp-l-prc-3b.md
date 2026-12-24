@@ -1,16 +1,35 @@
 ---
 id: pmp-l-prc-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: it
 title: "Aiutare a garantire la consegna basata sul valore: misurare e verificare"
 summary: "Verifichi che la misurazione dei benefici sia in atto, valuti le opzioni di consegna ed esamini continuamente il valore aziendale."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/learning/library/make-earned-value-work-project-6001
+    title: "How to make earned value work on your project (PMI)"
+    checked: 2026-12-24
+    expect: ["Estimate at Completion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## Scenario
-
+:::brief Scenario di progetto
 Sei mesi dopo l'avvio della ricostruzione della piattaforma dell'ente benefico, le perdite antifrode sono cadute e la conversione checkout è salita dal 41 al 48 percento. Il comitato ora pone domande più dure. La riprogettazione ha causato il guadagno di conversione, o è cambiata la miscela di traffico dell'appello autunnale? Le donazioni ricorrenti stanno davvero crescendo rispetto al caso di valore, o i donatori una tantum stanno cambiando etichetta? La lead di prodotto deve mostrare un sistema di misurazione che traccia i benefici onestamente, valutare le opzioni di consegna rispetto al valore realizzato ed esaminare continuamente il valore aziendale così che il comitato finanzi la prossima fase su prove invece che su slancio.
+:::
 
-## Cosa è necessario sapere
+## Misurare e verificare il valore consegnato
 
 ### Un sistema di misurazione è concordato prima che arrivino i risultati
 
@@ -36,9 +55,7 @@ Valuti la valutazione delle opzioni in base al fatto che i punteggi poggino su r
 
 Valuti il reporting di earned value in base al fatto che varianze, indici e previsione siano calcolati e spiegati, in denaro e tempo allo stesso modo.
 
-La verifica richiede una osservazione nuova, non il ricordo dell'azione appena compiuta. Riapra il registro per il sistema di misurazione dei benefici e la review di earned value e confronti il valore precedente, la decisione presa e il valore successivo negli stessi campi. Verifichi anche la persistenza insieme al risultato immediato: un accordo archiviato nel posto sbagliato, una data rivista che non è mai arrivata alla programmazione condivisa o una nota su uno stakeholder archiviata nel gruppo sbagliato supereranno un controllo rapido e falliranno alla revisione successiva. Osservi anche lateralmente gli elementi vicini. Se un piano è cambiato, confermi che il registro, la backlog o la lista di comunicazione correlati puntino ancora alla versione corrente. Registri la fonte esatta consultata, la data e il campo che ha dimostrato il successo, così un revisore può ripetere il controllo senza chiederLe di ricostruire il ragionamento. Tale abitudine trasforma una risposta plausibile in prova, e la prova è ciò che le opzioni di scenario premiano quando due scelte suonano utili ma solo una corrisponde all'obiettivo dichiarato, al vincolo e al momento del ciclo di vita del progetto.
-
-## Come funziona nella pratica
+## Tracciare i benefici oltre il completamento degli output
 
 Costruisca il sistema di misurazione dei benefici per la piattaforma dell'ente benefico e valuti le opzioni di consegna della fase due.
 
@@ -66,7 +83,7 @@ La review risponde onestamente alla domanda causale del comitato mantenendo le d
 | Nuovi donatori mensili | Previsione nel caso | Più 640, coorti verificate |
 | Indice di prestazione di costo | 1.00 pianificato | 0.89 effettivo |
 
-## Errori comuni
+## Dove i piani di progetto si rompono
 
 - **Misurare dopo il fatto.** Definizioni scelte quando i risultati arrivano invitano selezione delle ciliegie da parte di ogni fazione.
 - **Metriche di titolo senza guardrail.** Conversione ottenuta confondendo i donatori nasconde danno fuori dal grafico.
@@ -74,18 +91,29 @@ La review risponde onestamente alla domanda causale del comitato mantenendo le d
 - **Opzioni punteggiate su promesse.** Previsioni dei fornitori senza risultati dimostrati del progetto valutano male il rischio.
 - **Benefici senza efficienza.** Esiti sani consegnati tardi e oltre costo minacciano ancora il finanziamento.
 
-## Focus sull'esame
+:::predict Una piattaforma software lancia in tempo e sotto budget, ma sei mesi dopo il churn dei clienti resta invariato. Il progetto ha avuto successo nella consegna di valore?
+La consegna degli output è riuscita, ma la **realizzazione dei benefici** è mancata. Tracci KPI di esito post-lancio (adozione, tempo ciclo, risparmi energetici, fidelizzazione) dentro il piano di realizzazione dei benefici e diagnostichi prontamente barriere di adozione o flusso di lavoro.
+:::
 
+:::warning Gli output non sono esiti
+Contare funzionalità rilasciate o story point chiusi dimostra attività, non impatto sul business. Abbini ogni milestone principale a un indicatore di esito misurabile legato al business case originale.
+:::
+
+### Trasferire con pulizia la proprietà dei benefici
+
+Poiché la maggior parte dei benefici finanziari e di adozione dei clienti si materializza settimane o mesi dopo la chiusura del progetto, assegni un **benefit owner** di business nominato dentro l'operatività ben prima del passaggio. Fornisca misure di baseline, dashboard di tracciamento e date di review, così la verifica del valore continua senza intoppi dopo che il team di progetto si scioglie.
+
+### Mantenere attiva la proprietà dei benefici dopo che il team di progetto se ne va
+
+Per il gate di fase due dell'ente di beneficenza, il responsabile prodotto dovrebbe riportare insieme due verità: il completamento del checkout è passato dal 41 al 48 per cento, un aumento di sette punti percentuali sotto la stessa definizione di traffico, mentre l'insieme dei pacchetti di lavoro è dietro il piano e sopra costo. Il consiglio non dovrebbe attribuire quel guadagno alla riprogettazione finché il product owner non verifica il mix di traffico e l'analisi di coorte. Il responsabile fundraising possiede il beneficio della donazione ricorrente e verifica che i 640 nuovi donatori mensili riportati escludano donatori una tantum che hanno semplicemente cambiato etichetta. Il responsabile finanza possiede il confronto con il caso di valore e il calcolo dell'earned value. Il benefit owner nell'operatività riceve le definizioni di baseline, la dashboard e il calendario di review prima che il team di progetto si sciolga.
+
+L'aritmetica dell'earned value è: CV = EV − AC = 85.000 − 95.000 = −10.000; SV = EV − PV = 85.000 − 100.000 = −15.000. CPI = EV / AC = 85.000 / 95.000 = 0,8947, ossia circa 0,89. SPI = EV / PV = 85.000 / 100.000 = 0,85. Con BAC di 400.000 e l'assunzione che l'efficienza di costo corrente continui, EAC = BAC / CPI = 400.000 / (85.000 / 95.000) = circa 447.059, ossia circa 47.059 sopra budget. Sono previsioni basate sull'assunzione dichiarata, non un costo finale garantito. Il responsabile finanza verifica i valori di fonte e spiega ogni arrotondamento prima che il consiglio li usi.
+
+Alla prossima review mensile, l'accettazione richiede la stessa definizione di conversione e coorte di traffico, il controllo di coorte dei donatori ricorrenti, i guardrail di reclami e riconciliazione e una spiegazione delle varianze di costo e programmazione. Lo sponsor decide se approvare l'incremento successivo, cambiarne l'ambito o richiedere un piano di recupero. Il project manager registra decisione, responsabile e data; l'operatività continua il tracciamento dei benefici dopo la chiusura. Se la riprogettazione viene pilotata su un segmento della campagna, il finanziamento completo resta vincolato alla risposta misurata dei donatori, non al completamento del lavoro visivo.
+
+:::exam-lens Che cosa verifica l'ECO di luglio 2026
 - Fissi il sistema di misurazione con baseline e guardrail prima di giudicare i risultati.
 - Tracci i benefici rispetto al caso di valore originale, riportando i mancati con pari prominenza.
 - Valuti le opzioni di consegna sul valore dimostrato da questo progetto.
 - Abbini misure di beneficio a varianze di earned value, indici e previsione.
-
-## Riepilogo
-
-- Un sistema di misurazione è concordato prima che arrivino i risultati: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- I benefici sono tracciati rispetto al caso di valore originale: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Le opzioni di consegna sono valutate sul valore dimostrato: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- L'earned value aggiunge disciplina di costo e programmazione ai benefici: mantenga insieme in un unico registro responsabile nominato, prova corrente e prossimo punto di riesame.
-- Lavori sul sistema di misurazione dei benefici e sulla review di earned value in un ordine fisso: osservi, decida con le persone giuste, registri, poi verifichi con una lettura nuova.
-- Scelga l'opzione che protegge l'obiettivo del progetto e le persone che devono usare il risultato, non l'opzione che sembra soltanto attiva.
+:::
