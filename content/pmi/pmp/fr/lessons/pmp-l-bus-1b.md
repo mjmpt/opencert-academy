@@ -1,16 +1,36 @@
 ---
 id: pmp-l-bus-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
 lang: fr
 title: "Définir et établir la gouvernance du projet : escalade"
-summary: "Décrire les voies d'escalade et les seuils pour que les problèmes atteignent le bon niveau avant de devenir des crises."
+summary: "Décrire les voies d’escalade et les seuils pour que les problèmes atteignent le bon niveau avant de devenir des crises."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario de projet
 Deux mois après le début du programme de signalisation ferroviaire, un conseil régional découvre que des pénuries d'équipements d'essais retarderont deux stations de six semaines. La région espère que les heures supplémentaires combleront l'écart et ne dit rien vers le haut. Quatre semaines plus tard, le retard atteint huit semaines, le coût apparaît dans les comptes du programme sans explication, et le régulateur demande pourquoi le dossier du conseil affichait du vert. Le responsable de programme doit construire des voies d'escalade avec des seuils explicites, pour que les problèmes de délais, de coûts, de sécurité et de qualité atteignent le niveau qui peut réellement décider, au moment où décider est encore utile.
+:::
 
-## Ce que vous devez savoir
+## Voies d’escalade et droits de décision
 
 ### Les voies d'escalade nomment la route et le délai
 
@@ -36,9 +56,8 @@ Jugez la qualité de l'escalade selon que les options, les impacts et les dates 
 
 Jugez la santé des voies selon les délais mesurés de la détection à la décision, revus chaque trimestre au niveau du conseil.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier des voies d'escalade, des seuils et du test de rejeu, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
 
-## Comment cela fonctionne en pratique
+## Acheminer les blocages vers le responsable compétent
 
 Construisez les voies d'escalade et les seuils du programme ferroviaire et testez-les sur le cas de la pénurie d'équipements.
 
@@ -50,12 +69,12 @@ Construisez les voies d'escalade et les seuils du programme ferroviaire et teste
 6. Revoyez les indicateurs d'escalade chaque trimestre et resserrez les seuils là où un mouvement tardif est constaté.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+seuils d'escalade (extrait)
+calendrier : écart de plus de 5 jours ouvrés sur un prédécesseur de jalon ; transmission région vers programme sous 5 jours ouvrés après le dépassement
+coût : écart de plus de 2 % du compte de contrôle ; escalade avec prévision
+preuve de sécurité : toute lacune à un jalon ; le jour même au conseil de programme et à l'interface du régulateur
+qualité : défauts échappés au-delà du taux convenu pendant 2 semaines consécutives
+rejeu : manque d'équipement déclenché en semaine 2 ; options chiffrées avant les comptes de semaine 4
 ```
 
 Le rejeu quantifie l'amélioration de gouvernance : la même pénurie remonte quatre semaines plus tôt, pendant que les options de transfert et de location restent chiffrées et disponibles. Des seuils par dimension respectent le fait que les preuves de sécurité ne peuvent pas attendre les bandes de tolérance, alors que l'écart de coûts mérite une réponse proportionnée. Mesurer les délais de la détection à la décision rend l'escalade elle-même mesurable, ce qui est la façon dont le conseil a découvert que son dossier vert rapportait le silence plutôt que la santé.
@@ -66,7 +85,7 @@ Le rejeu quantifie l'amélioration de gouvernance : la même pénurie remonte qu
 | Délais | 5 jours sur un prédécesseur de porte | 5 jours ouvrables |
 | Coûts | 2 pour cent du compte de contrôle | Avec la mise à jour des prévisions |
 
-## Pièges fréquents
+## Pièges pratiques de livraison
 
 - **Escalade par courtoisie.** Attendre la réunion hebdomadaire pendant que les seuils brûlent gaspille la fenêtre de décision peu coûteuse.
 - **Seuils fixés au feeling.** Des déclencheurs non documentés font de l'escalade une négociation sur la loyauté.
@@ -74,18 +93,65 @@ Le rejeu quantifie l'amélioration de gouvernance : la même pénurie remonte qu
 - **Voies fondées sur la permission.** Les routes qui exigent une approbation échouent précisément quand l'approbation est l'obstacle.
 - **Voies non revues.** Une escalade sur papier dont l'usage est puni fabrique une fausse assurance du conseil.
 
-## Points clés pour l'examen
+```oca-lab
+{
+  "id": "pmp-l-bus-1b-governance-escalation",
+  "type": "branch",
+  "title": "Acheminer efficacement une escalade de gouvernance",
+  "prompt": "Choisissez une voie d'escalade qui respecte les seuils et les droits de décision.",
+  "trademark": "Simulation illustrative fondée sur l'Examination Content Outline PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n'est ni affilié à PMI ni approuvé par PMI.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "Un retard fournisseur menace de décaler un jalon de trois semaines, au-delà de la tolérance de cinq jours approuvée par le sponsor. Que faites-vous ?",
+      "choices": [
+        {
+          "label": "Escalader sans délai au comité de pilotage et au sponsor, avec options et analyse d'impact",
+          "verdict": "best",
+          "outcome": "Décision de gouvernance informée",
+          "explain": "Quand un écart dépasse la tolérance convenue, transmettez les faits, les options et une voie recommandée."
+        },
+        {
+          "label": "Cacher le retard jusqu'au mois prochain en espérant que le fournisseur rattrape le temps",
+          "verdict": "avoid",
+          "outcome": "Les options de reprise disparaissent",
+          "explain": "Une escalade tardive réduit les choix de réponse et nuit à la confiance du sponsor."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Définissez les routes par classe de problème, avec des détenteurs de décision et des délais.
-- Fixez des seuils mesurables par dimension qui déclenchent le mouvement automatiquement.
-- Envoyez les options, les impacts et les dates de décision avec chaque escalade.
-- Revoyez chaque trimestre la performance de la détection à la décision et réajustez les seuils.
+:::predict Une responsable de projet constate mardi après-midi qu'un risque fournisseur dépasse la tolérance, mais attend la réunion de pilotage du vendredi pour en parler. Quel est le coût réel de cette attente ?
+La perte d'options de reprise. Une escalade efficace transmet rapidement les dépassements urgents, avec des faits vérifiés, deux ou trois options évaluées, les compromis de coût et de calendrier, ainsi qu'une décision recommandée. Les sponsors peuvent agir tant que des solutions restent viables.
+:::
 
-## Résumé
+:::warning Ne jamais escalader sans contexte ni options
+Transmettre aux dirigeants un problème brut (« le fournisseur est en retard ») les force à improviser. Joignez la base de référence, l'écart exact, la cause racine confirmée, la comparaison des options et la date limite de décision.
+:::
 
-- Les voies d'escalade nomment la route et le délai : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les seuils transforment les jugements en déclencheurs : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'escalade transporte des options, pas seulement des problèmes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La revue de gouvernance teste si l'escalade fonctionne réellement : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez les voies d'escalade, les seuils et le test de rejeu dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Préparer une note d'escalade claire
+
+Une note efficace tient sur une page : base de référence ou tolérance dépassée, données de performance vérifiées, cause racine confirmée, deux ou trois options comparant coût, calendrier, qualité et durabilité, recommandation et échéance de décision. Reporter la décision du sponsor dans le journal des décisions garde les responsabilités claires pendant les revues et les audits.
+
+:::exam-lens Ce que teste l'ECO de juillet 2026
+- Définir les voies par catégorie de problème, avec décideurs et délais.
+- Fixer des seuils mesurables par dimension qui déclenchent la transmission.
+- Accompagner chaque escalade d'options, d'impacts et de dates de décision.
+- Revoir chaque trimestre le délai entre détection et décision, puis ajuster les seuils.
+:::
+
+### Rejouer le manque à partir d'une escalade datée
+
+À la première détection, la responsable régionale des essais crée un enregistrement de problème au lieu d'attendre le rapport hebdomadaire. Elle indique les gares touchées, les dates de fin prévues, la confirmation du fournisseur, le nombre d'équipements disponibles et la date de vérification du manque. La responsable de livraison régionale prend en charge le confinement immédiat. Le problème dépasse le seuil illustratif de cinq jours sur un prédécesseur de jalon ; la personne chargée du contrôle du programme le reçoit dans le délai prévu au plan. Le décideur est nommé. Un message dans une boîte partagée ne constitue pas une escalade tant que le décideur n'a pas accusé réception et qu'une date de décision n'est pas fixée.
+
+La note compare trois actions. Transférer un équipement d'une région en avance peut protéger le jalon, mais consommer sa marge. Une location peut préserver la séquence, mais exige des vérifications de disponibilité, d'étalonnage, de transport et d'achat. Réordonner les essais par gare peut réduire l'impact immédiat, mais demande une coordination des interfaces et du régulateur. Chaque option précise la date de fin prévue, le coût, le risque de qualité ou de sécurité, le responsable de ressource et les hypothèses. La note recommande une voie et indique la dernière date de décision acceptable. Les promesses fournisseur non étayées restent marquées comme non vérifiées et ne deviennent pas une reprise prévisionnelle.
+
+Après la décision, comparez les heures de détection, revue régionale, réception par le programme, décision et clôture. Comptez les escalades complètes à la première soumission et celles dont la décision a dépassé l'échéance. Le conseil peut alors déterminer si le seuil était trop tardif, si le destinataire manquait d'autorité ou si l'analyse était incomplète. Si les seuils ou les voies changent, le responsable de gouvernance met à jour le plan contrôlé, informe les régions et vérifie l'adoption au cycle suivant.
+
+Le déclenchement en semaine deux et le seuil de cinq jours sont des hypothèses illustratives. Aucun guide PMI ne les prescrit et aucune règle du régulateur n'est affirmée. Avant d'appliquer une voie réelle, confirmez l'autorité, les notifications obligatoires et les délais de signalement de sécurité auprès des spécialistes concernés.
+
+## Note sur les sources
+
+La page PMI [Governance of Portfolios, Programs, and Projects](https://www.pmi.org/standards/governance) décrit la gouvernance aux niveaux projet, programme et portefeuille. Les délais, seuils et faits relatifs à l'équipement sont propres au scénario. Définissez les seuils opérationnels avec le décideur autorisé.

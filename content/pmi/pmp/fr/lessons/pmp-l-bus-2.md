@@ -1,16 +1,32 @@
 ---
 id: pmp-l-bus-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
 lang: fr
 title: "Planifier et gérer la conformité : exigences et catégories"
-summary: "Confirmer les exigences de conformité, les classer et identifier tôt les menaces pour la conformité."
+summary: "Confirmer les exigences de conformité, les classer et repérer tôt les menaces à leur respect."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario de projet
 Un fabricant de produits alimentaires installe une nouvelle ligne d'emballage soumise au droit de la sécurité alimentaire, aux règles d'étiquetage, aux normes de sécurité des machines, aux obligations d'emploi pour le personnel intérimaire et à un code d'audit du détaillant plus strict que la loi à certains endroits. Le plan de projet traite la conformité comme une inspection finale. Les machines arrivent sans documentation de conformité dans la langue requise. Les modèles de personnel intérimaire enfreignent les règles de temps de travail sur les équipes de nuit. L'audit du détaillant échoue sur les dossiers de traçabilité que la conception n'a jamais prévu de produire. Le responsable de projet doit confirmer chaque exigence de conformité, classer les catégories et trouver les menaces tant que les choix de conception restent ouverts.
+:::
 
-## Ce que vous devez savoir
+## Exigences de conformité, IA et durabilité
 
 ### Les exigences de conformité sont confirmées par source d'obligation
 
@@ -36,9 +52,8 @@ Jugez l'analyse des menaces selon que chaque exigence énumère les causes de ma
 
 Jugez les décisions d'approche selon que chaque catégorie porte des actions, des propriétaires et un calendrier dans le plan.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du registre de conformité avec les catégories et les menaces, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
 
-## Comment cela fonctionne en pratique
+## Cartographier les obligations réglementaires et éthiques
 
 Construisez le registre de conformité de la ligne d'emballage : exigences, catégories, menaces et approches.
 
@@ -50,12 +65,12 @@ Construisez le registre de conformité de la ligne d'emballage : exigences, cat�
 6. Revoyez le registre aux portes de conception et mettez à jour les menaces à mesure que les fournisseurs et les modèles de personnel se précisent.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+registre de conformité (extrait)
+hygiène et sécurité alimentaire : juridique, revue de conception par un spécialiste, risque de nettoyabilité tardive de l'équipement
+étiquetage et allergènes : juridique, validation des visuels, risque de réception après le jalon d'approbation
+conformité des machines : réglementaire, langue de la documentation dans la clause d'achat
+temps de travail intérimaire : juridique, validation du modèle d'équipe par un conseiller en droit du travail
+code d'audit du détaillant : contractuel en pratique, dossiers de traçabilité intégrés à la ligne
 ```
 
 Le registre traite le code du détaillant à son poids réel. Fonctionnant comme un permis de commercer, il reçoit une action de conception plutôt qu'une improvisation de semaine d'audit. Chaque menace nomme le mécanisme, comme des clauses d'achat qui omettent la langue de la documentation, ce qui fait de la prévention une modification d'approvisionnement plutôt qu'un slogan de formation. La classification par conséquence permet à l'équipe de dépenser l'effort des spécialistes là où les sanctions et les revenus se concentrent réellement.
@@ -66,7 +81,7 @@ Le registre traite le code du détaillant à son poids réel. Fonctionnant comme
 | Réglementaire | Conformité des machines | Impossible d'exploiter en conformité |
 | Contractuelle en effet | Code d'audit du détaillant | Perte de revenu et de référencement |
 
-## Pièges fréquents
+## Points de rupture du plan de projet
 
 - **Conformité comme inspection finale.** Les omissions de conception découvertes à l'audit coûtent une reconception plutôt qu'un temps de revue.
 - **Exigences fondées sur la mémoire.** Les hypothèses du dernier projet manquent les textes actuels et les nouvelles obligations.
@@ -74,18 +89,65 @@ Le registre traite le code du détaillant à son poids réel. Fonctionnant comme
 - **Menaces non nommées.** Une sensibilisation générique ne déclenche aucune action de spécialiste au mécanisme d'échec exact.
 - **Une approche pour tout.** Les obligations juridiques, réglementaires et commerciales exigent des contrôles et des preuves différents.
 
-## Points clés pour l'examen
+```oca-lab
+{
+  "id": "pmp-l-bus-2-compliance-audit",
+  "type": "branch",
+  "title": "Trier les obligations de conformité en IA et durabilité",
+  "prompt": "Répondez aux exigences réglementaires et éthiques émergentes pendant la livraison du projet.",
+  "trademark": "Simulation illustrative fondée sur l'Examination Content Outline PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n'est ni affilié à PMI ni approuvé par PMI.",
+  "start": "cp1",
+  "nodes": {
+    "cp1": {
+      "prompt": "Une équipe prévoit d'entraîner un assistant IA interne sur des transcriptions de support client contenant des données personnelles. Que faut-il faire avant le début de l'entraînement ?",
+      "choices": [
+        {
+          "label": "Faire examiner le consentement, la minimisation des données et les garde-fous contre les biais par les responsables vie privée et juridique",
+          "verdict": "best",
+          "outcome": "Conformité de l'IA responsable",
+          "explain": "Traitez de façon proactive la vie privée, les obligations réglementaires et les garanties éthiques avant le traitement des données."
+        },
+        {
+          "label": "Commencer immédiatement et demander une revue juridique après le lancement du pilote",
+          "verdict": "avoid",
+          "outcome": "Risque réglementaire élevé",
+          "explain": "Une revue rétroactive ne peut pas annuler un traitement illégal ni réparer un préjudice réputationnel."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Confirmez les exigences depuis des textes sources actuels, avec des propriétaires spécialistes.
-- Classez selon la conséquence et le type de preuve, en pondérant les codes selon leur effet réel.
-- Identifiez les menaces de manquement par exigence, avec des actions préventives.
-- Décidez une approche explicite par catégorie, calée dans le cycle de vie.
+:::predict Un responsable ingénierie propose d'utiliser un outil génératif d'IA pour résumer des contrats client confidentiels et accélérer les sprints de revue. Quelle étape de conformité doit précéder le pilote ?
+Consultez les responsables juridiques, vie privée et sécurité pour vérifier les clauses du contrat, la résidence des données, les règles de conservation du modèle, la revue humaine et le suivi des biais avant de traiter des données client.
+:::
 
-## Résumé
+:::warning Intégrer la durabilité et la conformité aux critères d'acceptation
+Reporter les obligations réglementaires, éthiques liées à l'IA et environnementales à l'audit final entraîne des reprises coûteuses. Traduisez dès le début chaque exigence obligatoire en critère testable dans la WBS ou dans la définition de terminé du backlog produit.
+:::
 
-- Les exigences de conformité sont confirmées par source d'obligation : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La classification sépare le juridique, le réglementaire, le contractuel et le volontaire : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les menaces pour la conformité sont identifiées par exigence : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'approche de conformité est décidée explicitement par catégorie : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le registre de conformité avec les catégories et les menaces dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Suivre ensemble les obligations d'IA, de vie privée et de durabilité
+
+Dans le programme d'examen de juillet 2026, la conformité dépasse les permis de sécurité classiques et inclut **l'utilisation responsable de l'IA, la résidence des données, l'accessibilité et les objectifs de durabilité environnementale**. Reliez chaque obligation à un responsable, une méthode de vérification et une échéance dans le registre. Planifiez les revues d'IA éthique, comme les tests de biais, la supervision humaine et les avis de transparence, comme du travail de projet doté d'un budget, pas comme une revue parallèle non rémunérée.
+
+:::exam-lens Ce que teste l'ECO de juillet 2026
+- Confirmer les exigences à partir de textes sources actuels avec des spécialistes responsables.
+- Classer selon la conséquence et le type de preuve, en pondérant les codes selon leur effet réel.
+- Identifier les causes possibles d'écart par exigence et définir des actions préventives.
+- Choisir une approche explicite par catégorie et la placer dans le cycle de vie.
+:::
+
+### Transformer le registre en contrôles de conception et d'achat
+
+Pour la ligne d'emballage, la responsable ne déclare pas de mémoire qu'une règle d'hygiène, d'étiquetage, de machine ou de travail s'applique. Le responsable conformité confirme la juridiction, le produit, l'équipement, le contrat et le contexte client avec un juriste ou un spécialiste désigné. Le registre conserve le titre et la version de la source, la date d'accès, la section pertinente, la décision d'applicabilité, la preuve attendue et la personne qui a confirmé. Si l'applicabilité reste inconnue, le statut devient « confirmation requise » avec un responsable et une échéance. Le code d'un détaillant peut être contractuellement obligatoire pour ce client sans être une loi ; le responsable du contrat vérifie l'accord signé au lieu de choisir une catégorie universelle.
+
+Après confirmation, traduisez l'obligation en exigence vérifiable. Une exigence de nettoyabilité peut devenir une liste de contrôle de conception et une demande de preuve au fournisseur. Une validation d'étiquette peut devenir un point d'arrêt sur les visuels contrôlés. La traçabilité peut exiger un test qui suit un lot de la réception à l'expédition, en passant par la production et le retravail. Chaque ligne indique un identifiant, une action préventive, une méthode de vérification, une autorité d'acceptation, une échéance et un emplacement de preuve. Le responsable du contrôle vérifie que les spécifications d'achat et les lots de travail utilisent le même identifiant : la réponse du fournisseur peut alors être reliée à la décision qu'elle justifie.
+
+À chaque jalon de conception, examinez les nouveaux documents fournisseurs, les changements de processus et les questions d'applicabilité. Un composant ou procédé modifié peut invalider une preuve antérieure. Le responsable marque l'exigence à réévaluer et consigne la raison. Gardez une trace de la personne ayant décidé de l'applicabilité et de la source consultée. Le registre reste vérifiable sans laisser croire qu'une personne chargée du projet a tranché une interprétation juridique.
+
+Les exemples d'emballage et les catégories d'obligations sont illustratifs. Aucune juridiction, loi, clause de norme, mise en garde obligatoire ou autorisation réglementaire n'est confirmée. Des personnes qualifiées doivent vérifier les conséquences et classifications auprès de sources actuelles avant le projet réel.
+
+## Note sur les sources
+
+La page de mise à jour de l'examen [PMP exam update](https://www.pmi.org/certifications/project-management-pmp/new-exam) donne le contexte de version pour l'exercice de registre. Vérifiez toute exigence juridique, réglementaire, contractuelle ou client auprès de sources actuelles faisant autorité avant d'accepter une conception.
