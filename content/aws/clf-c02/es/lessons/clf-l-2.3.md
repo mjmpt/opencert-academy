@@ -1,10 +1,74 @@
 ---
 id: clf-l-2.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.3]
 lang: es
 title: "Gestión de accesos: usuarios, roles y políticas de IAM, el usuario raíz e IAM Identity Center"
 summary: "Quién puede hacer qué en una cuenta de AWS, por qué el usuario raíz se mantiene bajo llave, cómo funcionan las políticas, los roles y el mínimo privilegio, y dónde encajan IAM Identity Center y Secrets Manager."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "Security best practices in IAM (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["temporary credentials", "least-privilege", "MFA"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html
+    title: "AWS account root user (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["root user"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+    title: "What is IAM Identity Center? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["IAM Identity Center"]
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+    title: "What is AWS Secrets Manager? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["rotate"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+    title: "IAM policy evaluation logic"
+    checked: 2026-12-23
+    expect: ["explicit deny", "identity-based policies"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html
+    title: "Identity-based policy examples for Amazon S3"
+    checked: 2026-12-23
+    expect: ["s3:getobject", "s3:putobject", "s3:listbucket"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html
+    title: "Generate credential reports for your AWS account"
+    checked: 2026-12-23
+    expect: ["credential report", "generated within the past four hours"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/iam/get-credential-report.html
+    title: "AWS CLI command reference: get-credential-report"
+    checked: 2026-12-23
+    expect: ["base64-encoded", "generatedtime"]
+  - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html
+    title: "Revoke user access in IAM Identity Center"
+    checked: 2026-12-23
+    expect: ["permission set assignments", "revoke user access"]
+  - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+    title: "Rotate AWS Secrets Manager secrets"
+    checked: 2026-12-23
+    expect: ["automatic rotation", "rotation by lambda function"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html
+    title: "Identity-based policies and resource-based policies"
+    checked: 2026-12-24
+    expect: ["Identity-based policies are attached", "Resource-based policies are attached", "both accounts"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html
+    title: "Policy evaluation for requests within a single account"
+    checked: 2026-12-24
+    expect: ["explicit deny in any", "same account"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+
+:::brief Corrección de acceso antes de auditoría
+Una función Lambda debe leer un archivo de campaña y escribir un informe, sin listar el bucket de origen ni borrar el dato. El ticket exige mínimo privilegio y comprobar la prioridad del Deny explícito.
+:::
 
 ## Escenario
 
@@ -65,44 +129,150 @@ Las **políticas administradas por AWS** las escribe y actualiza AWS para funcio
 
 ## Cómo funciona en la práctica
 
-El gerente de TI planifica la solución como un solo cambio con cuatro pasos.
 
-```text
-Cambio: limpieza de accesos a AWS (cuenta de la agencia 111122223333)
-
-Paso 1  Usuario raíz
-        Cambiar la contraseña, registrar el dispositivo MFA, eliminar cualquier clave de acceso raíz
-        Guardar los datos de recuperación en la caja fuerte de la empresa, no en un documento compartido
-Paso 2  Inicio de sesión del personal
-        Activar IAM Identity Center, conectar el proveedor de identidades de la empresa
-        Conjuntos de permisos: AdminAccess (2 personas), PowerUser (desarrolladores), ReadOnly (gestores de cuentas)
-Paso 3  Script de informes
-        Mover el script a una función Lambda con un rol de IAM
-        Política del rol: leer un bucket de S3, escribir en un bucket de informes
-        Eliminar la clave de acceso antigua
-Paso 4  Revisión
-        Informe de credenciales de IAM, eliminar usuarios y claves sin uso
+```oca-lab
+{
+  "id": "clf-l-2-3-iam-policy",
+  "type": "policy",
+  "title": "Evaluar mínimo privilegio y denegación explícita de AWS IAM",
+  "prompt": "Habilita las reglas mínimas para que el rol Lambda pueda leer campaigns/q4.csv y escribir reports/q4.csv, sin borrar el archivo de entrada ni enumerar el bucket de origen.",
+  "trademark": "Ejercicio simulado de políticas AWS IAM. Amazon Web Services y AWS son marcas comerciales de Amazon.com, Inc. o sus afiliadas. OpenCert Academy no está afiliada ni respaldada por Amazon Web Services.",
+  "rules": [
+    {
+      "id": "iam-lambda-read-campaign",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": true
+    },
+    {
+      "id": "iam-lambda-write-reports",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::agency-reports/reports/q4.csv",
+      "enabled": false
+    },
+    {
+      "id": "iam-lambda-broad-delete-legacy",
+      "effect": "ALLOW",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": true
+    },
+    {
+      "id": "iam-explicit-deny-delete-campaign",
+      "effect": "DENY",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "enabled": false
+    }
+  ],
+  "requests": [
+    {
+      "label": "El rol Lambda lee agency-campaign-data",
+      "subject": "reporting_lambda_role",
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "expect": "ALLOW",
+      "explain": "Allow explícito concede acceso de lectura al bucket de campañas de origen."
+    },
+    {
+      "label": "El rol Lambda escribe en agency-reports",
+      "subject": "reporting_lambda_role",
+      "action": "s3:PutObject",
+      "resource": "arn:aws:s3:::agency-reports/reports/q4.csv",
+      "expect": "ALLOW",
+      "explain": "Habilita iam-lambda-write-reports para que el rol escriba los informes terminados."
+    },
+    {
+      "label": "El rol Lambda intenta s3:DeleteObject en agency-campaign-data",
+      "subject": "reporting_lambda_role",
+      "action": "s3:DeleteObject",
+      "resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv",
+      "expect": "DENY",
+      "explain": "Habilita iam-explicit-deny-delete-campaign (o deshabilita el Allow heredado): un Deny explícito siempre prevalece sobre cualquier Allow."
+    },
+    {
+      "label": "El rol Lambda intenta enumerar el bucket de origen",
+      "subject": "reporting_lambda_role",
+      "action": "s3:ListBucket",
+      "resource": "arn:aws:s3:::agency-campaign-data",
+      "expect": "DENY",
+      "explain": "El worker lee una clave conocida. Ninguna regla concede la acción ListBucket a nivel de bucket."
+    }
+  ]
+}
 ```
 
-### Una política de mínimo privilegio para el script
-
-```text
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": ["s3:GetObject"],
-      "Resource": "arn:aws:s3:::agency-campaign-data/*"
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv"
     },
     {
       "Effect": "Allow",
-      "Action": ["s3:PutObject"],
-      "Resource": "arn:aws:s3:::agency-reports/*"
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::agency-reports/reports/q4.csv"
     }
   ]
 }
 ```
+
+```bash
+aws iam get-credential-report --query Content --output text | base64 --decode > credential-report.csv
+```
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyRequestsWithoutTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::agency-campaign-data",
+        "arn:aws:s3:::agency-campaign-data/*"
+      ],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    },
+    {
+      "Sid": "AllowReportRoleReadInput",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/reporting_lambda_role" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agency-campaign-data/campaigns/q4.csv"
+    }
+  ]
+}
+```
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+```
+
+
+El gerente de TI planifica la solución como un solo cambio con cuatro pasos.
+
+### Una política de mínimo privilegio para el script
 
 El rol puede leer un bucket y escribir en otro. No se permite nada más, porque todo lo que no está permitido se deniega por defecto.
 
@@ -110,13 +280,27 @@ El rol puede leer un bucket y escribir en otro. No se permite nada más, porque 
 
 El panel de IAM de la consola muestra recomendaciones de seguridad, como MFA para el usuario raíz. Desde la CLI:
 
-```text
-aws iam get-account-summary
-aws iam generate-credential-report
-aws iam get-credential-report
-```
-
 El resumen cuenta usuarios, roles y dispositivos MFA. El informe de credenciales enumera a cada usuario con la antigüedad de su contraseña y de sus claves y su último uso, y ese informe va al paquete de evidencias para el cliente.
+
+:::predict Prevé antes de comprobar: un grupo permite `s3:*` y otro deniega `s3:DeleteObject` para `agency-campaign-data/*`. ¿Puede el usuario borrar objetos?
+No. Un **Deny explícito** prevalece sobre cualquier Allow. Reduce también el permiso amplio y concede solo acciones y recursos necesarios.
+:::
+
+:::warning Trampas comunes de IAM
+Un Allow no neutraliza un Deny explícito. `s3:GetObject` y `s3:ListBucket` son acciones distintas con ARN de objeto y de bucket. No concedas listar si el worker conoce la clave.
+:::
+
+:::exam-lens Puntos de verificación del CLF-C02 para clf-2.3
+Distingue usuarios, grupos, roles y políticas; aplica mínimo privilegio; comprende MFA, credenciales y precedencia de Deny sobre Allow.
+:::
+
+### Revisar permisos efectivos y evidencia de credenciales
+
+Evalúa cada solicitud con el principal que la realiza, la acción, el recurso y el contexto. Una política basada en identidad puede permitir `s3:GetObject` sobre el ARN del archivo de entrada, pero no concede por ese motivo `s3:ListBucket`. Esa acción se aplica al ARN del bucket. Para escribir el informe, el rol necesita `s3:PutObject` únicamente sobre el objeto de destino. El acceso a la clave de entrada no debe incluir `s3:DeleteObject`. Si una política heredada amplia concede borrado, una denegación explícita de ese recurso prevalece. En producción, elimina el Allow sobrante cuando sea posible; mantener permisos contradictorios hace más difícil revisar el acceso.
+
+La política de confianza del rol y la política de permisos resuelven preguntas distintas. La primera determina quién puede asumir el rol; en esta fixture, la entidad de confianza es el servicio Lambda. La segunda determina qué puede hacer el rol después de asumirlo. No otorgues permisos de administración al servicio para resolver un error de acceso a un solo objeto. Revisa el mensaje de denegación, confirma el ARN exacto y añade únicamente la acción requerida en el recurso correcto. Una condición como `aws:SecureTransport` puede exigir TLS en las solicitudes al bucket, pero no sustituye permisos de lectura o escritura.
+
+El informe de credenciales de IAM sirve para revisar el estado de credenciales de usuarios IAM, como fechas de uso o rotación. El comando de esta lección recupera el informe disponible y lo decodifica localmente; no crea usuarios ni rota claves. Trata el CSV como información sensible, limita el acceso al archivo, bórralo de ubicaciones compartidas cuando ya no se necesite y no lo incluyas en una captura o repositorio. Para acceso humano, prefiere credenciales temporales mediante IAM Identity Center y MFA en lugar de compartir claves de larga duración. La documentación describe [políticas de ejemplo para Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html), la [revocación de permisos de usuario en IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html) y el [informe de credenciales de IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html).
 
 ## Errores comunes
 

@@ -1,10 +1,34 @@
 ---
 id: clf-l-1.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
 lang: es
 title: "Por qué las empresas se mudan a AWS: las seis ventajas de la computación en la nube"
 summary: "Costo variable, economías de escala, sin adivinar la capacidad, rapidez, sin mantener centros de datos y alcance global, además de alta disponibilidad, elasticidad y agilidad, cada una ligada a una decisión real."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+
+:::brief Decisión sobre renovación de hardware
+Una empresa minorista compara renovar servidores locales con migrar a AWS. Debe planificar una base estable y un pico estacional, y medir los resultados después del cambio.
+:::
 
 ## Escenario
 
@@ -64,26 +88,21 @@ La **escalabilidad** está cerca de la elasticidad. Un sistema escalable puede c
 
 ## Cómo funciona en la práctica
 
-El responsable de TI escribe una comparación de una página para la directora financiera. Las cifras son unidades de planificación, no precios, así que la comparación sigue siendo válida cuando cambian los precios.
 
 ```text
-Hoy (en las instalaciones propias)
-  Servidores comprados para el pico:       6
-  Uso promedio fuera de noviembre:         10 por ciento
-  Renovación de hardware cada 4 años:      1 cotización, pagada por adelantado
-  Tiempo del personal en hardware:         unos 1 día por semana
-
-Propuesta (AWS, una Región, dos zonas de disponibilidad)
-  Servidores web base:                     2 (uno por zona de disponibilidad)
-  Pico de noviembre:                       hasta 8, agregados por Auto Scaling
-  Base de datos:                           administrada, con un respaldo en la segunda zona
-  Costo de hardware por adelantado:        ninguno
-  Tiempo del personal en hardware:         ninguno
-
-Qué verá finanzas
-  La factura mensual sube en noviembre, baja desde enero
-  No hay cotización de renovación en el año 4
+Propuesta AWS para comercio minorista (una Región, 2 Availability Zones):
+- Nivel web de base: 2 instancias EC2 (1 por AZ) detrás de Elastic Load Balancing
+- Pico de noviembre: Auto Scaling amplía hasta 8 instancias -> vuelve a 2 en enero
+- Base de datos: Amazon RDS Multi-AZ administrado con conmutación automática al standby
+- KPI medibles: costo mensual por pedido | minutos de interrupción del checkout | tiempo para crear staging | horas de hardware = 0
 ```
+
+```bash
+aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZones[].ZoneName"
+```
+
+
+El responsable de TI escribe una comparación de una página para la directora financiera. Las cifras son unidades de planificación, no precios, así que la comparación sigue siendo válida cuando cambian los precios.
 
 ### Relacionar cada línea con una ventaja
 
@@ -97,15 +116,23 @@ Qué verá finanzas
 
 El responsable de TI le muestra a la directora cómo se ven las Regiones y las zonas desde una cuenta. En la consola de administración de AWS, el selector de Región de la barra superior lista las Regiones. Desde una terminal:
 
-```text
-aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZones[].ZoneName"
-```
-
 El comando lista los nombres de las zonas de una Región. Cada una es un dominio de fallo separado que la tienda puede usar.
 
 ### Qué medir después de la mudanza
 
 La directora financiera pidió resultados medibles. El responsable de TI se compromete con cuatro cifras para el primer año: costo mensual por pedido, minutos de caída de la página de pago, tiempo para crear un entorno de prueba y horas del personal dedicadas al hardware. Cada cifra se relaciona con una ventaja, así que la revisión dentro de doce meses será una comparación y no una opinión.
+
+:::predict Prevé antes de comprobar: una startup trasladó su único servidor web a AWS y afirma que ya tiene alta disponibilidad y que sus datos se replican en todo el mundo. ¿Qué dos ideas son incorrectas?
+Un único servidor no tiene alta disponibilidad por estar en AWS. La replicación global debe diseñarse y configurarse; no ocurre automáticamente.
+:::
+
+:::warning Trampas de conceptos de nube
+La nube ofrece capacidades de elasticidad, alcance global y disponibilidad, pero el diseño y la configuración determinan si una carga realmente las utiliza.
+:::
+
+:::exam-lens Puntos de verificación del CLF-C02 para clf-1.1
+Relaciona costo variable, economías de escala, dimensionamiento, agilidad, mantenimiento de centros de datos y alcance global con evidencias del escenario.
+:::
 
 ## Errores comunes
 
