@@ -1,16 +1,36 @@
 ---
 id: pmp-l-bus-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
 lang: fr
 title: "Définir et établir la gouvernance du projet : structure"
 summary: "Établir la structure, les règles et le reporting de gouvernance à partir des actifs de processus organisationnels, avec des indicateurs de réussite définis."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario de projet
 Une modernisation nationale de la signalisation ferroviaire s'étend sur quatre régions aux équipements hérités différents, avec deux entrepreneurs et un régulateur de sécurité qui attend des preuves à chaque porte de décision. Les régions prennent des décisions locales incompatibles sur les régimes d'essais. Le conseil de programme reçoit des rapports dans quatre formats et ne peut pas déterminer si le programme est sûr, dans les délais ou en dérive. Le responsable de programme doit établir une structure de gouvernance unique issue des actifs de processus organisationnels, définir la circulation des décisions, du reporting, de l'éthique et de l'escalade, et fixer des indicateurs de réussite utilisables par le conseil dans les quatre régions.
+:::
 
-## Ce que vous devez savoir
+## Concevoir la structure de gouvernance du projet
 
 ### La structure de gouvernance nomme qui décide quoi, et où
 
@@ -36,9 +56,8 @@ Jugez le reporting selon qu'une région quelconque peut être comparée sur les 
 
 Jugez la définition de la réussite selon que les indicateurs du conseil se décomposent en mesures régionales dont les seuils sont énoncés.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la structure de gouvernance, du format du dossier et des indicateurs de réussite, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
 
-## Comment cela fonctionne en pratique
+## Clarifier les rôles, les jalons et la supervision
 
 Établissez la gouvernance du programme de signalisation ferroviaire : structure, règles, reporting et indicateurs de réussite.
 
@@ -50,15 +69,15 @@ La vérification exige une observation fraîche, pas le souvenir de l'action qui
 6. Faites tourner le premier cycle du conseil sur la nouvelle structure et consignez les décisions prises au bon niveau.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+dossier de gouvernance (extrait)
+décisions du conseil : bases de référence, jalons, budget au-delà de 2 %, acceptation des preuves de sécurité
+délégation régionale : séquencement et ressources locales dans la base approuvée
+reporting : dossier unique, régions en annexes, page de décisions en premier
+indicateurs de réussite : preuves complètes aux jalons, respect des dates, écart de coût, défauts échappés
+escalade : région vers programme sous 5 jours ouvrés après dépassement d'un seuil
 ```
 
-La structure met fin à quatre dialectes de reporting incompatibles en faisant du dossier unique la langue du conseil et du détail régional une annexe. Les limites de délégation protègent la rapidité régionale sur les décisions de séquencement tout en maintenant l'approbation des bases de référence et de la sécurité au niveau du programme, là où se situe l'exposition au régulateur. Les indicateurs de réussite définis au niveau du conseil empêchent une région de gagner localement en affamant les preuves, puisque la complétude aux portes se mesure de la même façon partout. La règle d'escalade à cinq jours donne aux problèmes régionaux naissants une voie datée vers le haut.
+La structure met fin à quatre dialectes de reporting incompatibles en faisant du dossier unique la langue du conseil et du détail régional une annexe. Les limites de délégation protègent la rapidité régionale sur les décisions de séquencement tout en maintenant l'approbation des bases de référence et de la sécurité au niveau du programme, là où se situe l'exposition au régulateur. Les indicateurs de réussite définis au niveau du conseil empêchent une région de gagner localement en réduisant les preuves requises, puisque la complétude aux portes se mesure de la même façon partout. La règle d'escalade à cinq jours donne aux problèmes régionaux naissants une voie datée vers le haut.
 
 | Organe | Décide | Escalade |
 |---|---|---|
@@ -66,7 +85,7 @@ La structure met fin à quatre dialectes de reporting incompatibles en faisant d
 | Conseils régionaux | Séquencement, ressources locales | Dépassement de seuil sous 5 jours |
 | Forum des opérations | Capacité des installations partagées | Conflits vers le conseil de programme |
 
-## Pièges fréquents
+## Éviter les erreurs de gouvernance courantes
 
 - **Structure calquée sur l'organigramme.** Des lignes de reporting copiées des départements manquent entièrement les droits de décision du projet.
 - **Documents de gouvernance inventés.** Contourner les actifs de processus jette des modèles éprouvés et l'historique d'audit.
@@ -74,18 +93,35 @@ La structure met fin à quatre dialectes de reporting incompatibles en faisant d
 - **Indicateurs fixés localement par les équipes.** L'optimisation locale affame les résultats du programme, comme les preuves de sécurité.
 - **Éthique laissée non écrite.** Les intérêts non déclarés des entrepreneurs réapparaissent à l'audit comme un échec de gouvernance.
 
-## Points clés pour l'examen
+:::predict Deux unités métier lancent des outils de reporting de durabilité qui se chevauchent dans un même portefeuille, car aucun projet ne relève du même comité de pilotage. Quel manque de gouvernance a permis cette situation ?
+Il manquait un alignement de gouvernance au niveau du portefeuille. Une supervision claire par le comité de pilotage, des critères de jalon communs et des droits de décision explicites permettent de traiter les investissements qui se recouvrent, les dépendances et les conflits de ressources avant de poursuivre leur financement.
+:::
 
-- Cartographiez les classes de décisions sur les organes, avec des limites de délégation issues des actifs de processus.
-- Adaptez les règles, procédures, éthique et politiques sous forme de documents contrôlés et versionnés.
-- Unifiez le reporting en un dossier lisible unique, avec des annexes régionales.
-- Définissez les indicateurs de réussite du programme avec des seuils, décomposés vers les équipes.
+:::warning Adapter la gouvernance au rythme de livraison
+Des comités d'approbation trop lourds poussent les équipes agiles à contourner les règles. À l'inverse, l'absence de gouvernance expose le projet à des risques de conformité et de budget non maîtrisés. Adaptez la fréquence des jalons, les seuils d'escalade et le niveau de détail des livrables à la taille, au risque et à la surveillance réglementaire du projet.
+:::
 
-## Résumé
+### Gouvernance des portefeuilles hybrides et assistés par l'IA
 
-- La structure de gouvernance nomme qui décide quoi, et où : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les règles, procédures et politiques proviennent des actifs de processus : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les lignes de reporting rendent tout le portefeuille lisible : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les indicateurs de réussite sont définis au niveau de la gouvernance : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la structure de gouvernance, le format du dossier et les indicateurs de réussite dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Quand un projet hybride combine des jalons réglementaires prédictifs et des sprints logiciels agiles, définissez la gouvernance selon le **poids de la décision**, pas selon un nombre uniforme de réunions. Exigez une validation formelle du comité de pilotage pour les seuils de financement, les obligations réglementaires et les règles de déploiement des modèles d'IA. Confiez l'ordre du backlog de sprint au product owner et à l'équipe de livraison. Réexaminez l'autorité définie dans la charte si le sponsor change ou si des engagements de durabilité modifient la tolérance au risque.
+
+:::exam-lens Ce que teste l'ECO de juillet 2026
+- Relier les catégories de décision aux organes et aux limites de délégation issues des actifs de processus.
+- Adapter les règles, procédures, principes d'éthique et politiques en documents contrôlés et versionnés.
+- Unifier le reporting dans un dossier lisible, avec des annexes régionales.
+- Définir des indicateurs de réussite avec des seuils, puis les décliner dans les équipes.
+:::
+
+### Premier cycle du conseil : vérifier que la structure fonctionne
+
+Avant la première réunion mensuelle, chaque région soumet les mêmes six champs : date prévue du prochain jalon, écart à la base approuvée, état des preuves de sécurité, décision en attente, responsable désigné et échéance de décision. Le secrétaire rapproche les totaux régionaux avec la vue du programme. Une preuve manquante est marquée comme inconnue, pas comme verte. Un champ vide ne devient pas un résultat favorable par défaut.
+
+Pendant la réunion, la présidence distingue les décisions du conseil de programme des choix d'exécution régionaux. Une région peut réordonner les travaux dans sa base approuvée et son dossier de sécurité. Une modification de jalon, un financement au-delà de l'autorité déléguée ou l'acceptation de preuves incomplètes est transmis à l'organe prévu dans le mandat. Le conseil consigne sa décision, son motif, ses conditions, le responsable et la date de révision dans le journal des décisions. S'il ne possède pas l'autorité ou le spécialiste requis, il transmet le point non résolu au sponsor ou au responsable de sécurité qualifié. Il ne prétend pas remplacer le régulateur.
+
+Mesurez chaque mois le délai de décision, en jours ouvrés entre la réception d'une demande complète et la décision d'une personne autorisée. Suivez-le avec la complétude du dossier, les actions en retard et la part des régions utilisant les définitions de mesures communes. Ces indicateurs vérifient le fonctionnement de la gouvernance. Ils ne prouvent ni la sécurité du système ni la réalisation des bénéfices. Ces résultats exigent leurs propres preuves et responsables.
+
+Les seuils proposés dans le cas ferroviaire, dont la délégation budgétaire de deux pour cent et l'escalade sous cinq jours, sont des règles locales illustratives. Ce ne sont ni des exigences PMI ni des seuils légaux confirmés. Le sponsor et les responsables autorisés de sécurité et de finance doivent les approuver pour le programme réel.
+
+## Note sur les sources
+
+La page PMI du guide de pratique [Governance of Portfolios, Programs, and Projects](https://www.pmi.org/standards/governance) décrit les cadres de gouvernance à différents niveaux de l'organisation. Les rôles, seuils, indicateurs et voies de décision du cas ferroviaire sont illustratifs. Obtenez une approbation locale avant de les appliquer.
