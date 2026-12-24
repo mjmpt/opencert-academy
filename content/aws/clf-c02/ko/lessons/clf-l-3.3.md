@@ -1,14 +1,175 @@
 ---
 id: clf-l-3.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
 lang: ko
-title: "AWS 컴퓨팅: EC2, 컨테이너, Lambda, Auto Scaling과 로드 밸런서"
-summary: "EC2 인스턴스 패밀리, 컨테이너나 서버리스를 사용해야 할 때, Auto Scaling과 Elastic Load Balancing이 함께 동작하는 방식, 더 단순한 플랫폼 옵션을 설명합니다."
+title: "AWS compute: EC2, container, Lambda, Auto Scaling"
+summary: "compute 선택, target health, timeout과 workload fit을 검증합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+    title: "Amazon EC2 instance types (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["General purpose", "Compute optimized", "Memory optimized", "Storage optimized", "Accelerated computing"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+    title: "What is AWS Lambda? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["without provisioning or managing servers"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+    title: "Configure Lambda Event Function timeout (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["1,800 seconds (30 minutes)", "5,400 seconds (90 minutes)"]
+  - url: https://aws.amazon.com/lambda/pricing/
+    title: "AWS Lambda pricing (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["Provisioned Concurrency Pricing"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+    title: "Process Amazon S3 event notifications with Lambda (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["Amazon S3 invokes your function asynchronously"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Fargate"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Auto Scaling group"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
+    title: "What is Elastic Load Balancing? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Application Load Balancer", "Network Load Balancer"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["fails open"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/describe-auto-scaling-groups.html
+    title: "Inspect an Auto Scaling group (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--auto-scaling-group-names", "LifecycleState", "DesiredCapacity"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "Inspect Application Load Balancer target health (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--target-group-arn", "Target.ResponseCodeMismatch"]
+  - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
+    title: "What is AWS Elastic Beanstalk? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Elastic Beanstalk"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
+    title: "Use Elastic Load Balancing with an Auto Scaling group (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["automatically deregistered", "health checks"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/getting-started-elastic-load-balancing.html
+    title: "Prepare to attach Elastic Load Balancing (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["same AWS account, VPC, and Region", "takes care of registering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 미디어 플랫폼의 컴퓨팅 환경을 개편하다
+점심에 traffic이 급증하는 web tier, 2시간 영상 transcode, 하루 수백 회 이미지 resize를 적절한 EC2/Auto Scaling/Lambda/Batch workload로 분리합니다.
+:::
 
 한 미디어 회사는 오래된 서버에서 세 가지 워크로드를 운영합니다. 웹 프런트엔드는 점심시간마다 트래픽이 세 배로 늘고, 밤에는 거의 없어집니다. 야간 동영상 트랜스코딩 작업은 약 두 시간 동안 강력한 CPU가 필요합니다. 편집자가 업로드하는 이미지마다 크기를 조정하는 작은 코드는 하루에 수백 번 실행됩니다. 서버를 교체할 때가 되었고, 아키텍트에게는 이런 티켓이 있습니다. "각 워크로드에 맞는 AWS 컴퓨팅 옵션을 고르고, 웹 프런트엔드는 서버 하나가 고장 나도 누군가 호출받지 않고 계속 동작하게 하십시오."
+
+## Elastic Load Balancing, EC2 Auto Scaling, Lambda 연결
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-3-compute-flow",
+  "mode": "flow",
+  "platform": "AWS Elastic & Serverless Compute",
+  "title": "Application Load Balancer, EC2 Auto Scaling, event-driven Lambda 조합",
+  "caption": "구성 예시입니다. ALB가 web target을 확인하고 Auto Scaling group이 capacity를 유지하며 S3 upload가 Lambda Event Function을 호출합니다.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "alb",
+      "role": "Layer 7 HTTP/HTTPS",
+      "label": "Application Load Balancer"
+    },
+    {
+      "id": "asg",
+      "role": "최소 2 / 최대 10",
+      "label": "EC2 Auto Scaling (Multi-AZ)"
+    },
+    {
+      "id": "s3",
+      "role": "Event Trigger",
+      "label": "S3 Upload Bucket"
+    },
+    {
+      "id": "lam",
+      "role": "On-demand Event Function",
+      "label": "AWS Lambda Resize"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alb",
+      "to": "asg",
+      "label": "registered targets"
+    },
+    {
+      "from": "asg",
+      "to": "s3",
+      "label": "editor uploads image"
+    },
+    {
+      "from": "s3",
+      "to": "lam",
+      "label": "event invocation"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 정상 target에 HTTP traffic 분산 (Elastic Load Balancing)",
+      "note": "Application Load Balancer는 host 또는 path 기준으로 HTTP request를 route하며 보통 정상 target으로 전달합니다. 활성화된 모든 zone에서 target group의 모든 target이 health check에 실패하면 load balancer가 fail-open 상태로 해당 target에 전달할 수 있습니다.",
+      "activeNodes": [
+        "alb"
+      ],
+      "states": {
+        "alb": "health check 수행 중"
+      },
+      "badge": "ELB는 traffic을 분산하고 Auto Scaling은 instance 수를 조정"
+    },
+    {
+      "label": "2. 점심 peak에 scale out하고 장애 instance 교체 (EC2 Auto Scaling)",
+      "note": "group은 template을 이용해 두 Availability Zone에 instance를 시작합니다. 이 예에서는 최소 2대, 최대 10대이며 CPU target 50%는 별도로 구성됩니다. group health check가 비정상 instance 교체를 시작할 수 있습니다.",
+      "activeNodes": [
+        "alb",
+        "asg"
+      ],
+      "activeEdge": "alb->asg",
+      "states": {
+        "asg": "instance 2 -> 8 -> 2"
+      },
+      "badge": "교체된 instance가 정상 상태가 되는지 확인"
+    },
+    {
+      "label": "3. S3 upload 뒤 이미지 크기 조정 (AWS Lambda)",
+      "note": "upload 알림이 설정된 on-demand Lambda Event Function을 호출합니다. 최대 timeout은 30분입니다. 이 구성은 요청 및 compute 사용량에 따라 과금되며 이미지 작업은 최대 시간보다 훨씬 짧습니다.",
+      "activeNodes": [
+        "s3",
+        "lam"
+      ],
+      "activeEdge": "s3->lam",
+      "states": {
+        "lam": "request 수와 실행 시간에 따라 과금"
+      },
+      "badge": "2시간 transcode는 별도 batch job으로 실행"
+    }
+  ]
+}
+```
 
 ## 알아야 할 핵심 내용
 
@@ -76,6 +237,23 @@ Auto Scaling과 ELB는 짝을 이루어 동작합니다. 그룹은 인스턴스�
 - **Amazon Lightsail**: 월 고정 요금 묶음으로 제공되는 간단한 가상 서버입니다. 소규모 웹사이트와 단순한 앱에 적합합니다.
 - **AWS Batch**: 어떤 규모에서든 배치 컴퓨팅 작업을 실행하고, 그 컴퓨팅을 대신 관리합니다.
 
+## Capacity와 target health를 별도로 확인
+
+```bash
+aws autoscaling describe-auto-scaling-groups \
+  --region eu-west-1 --auto-scaling-group-names web-asg \
+  --query 'AutoScalingGroups[0].{Desired:DesiredCapacity,Min:MinSize,Max:MaxSize,Instances:Instances[].{Id:InstanceId,Lifecycle:LifecycleState},TargetGroups:TargetGroupARNs}' \
+  --output json
+
+aws elbv2 describe-target-health \
+  --region eu-west-1 \
+  --target-group-arn arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef \
+  --query 'TargetHealthDescriptions[].{Id:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
+```
+
+read-only 조회에서 desired/min/max와 target reason을 구분합니다. `Target.ResponseCodeMismatch`이면 release 전에 health check path와 application response를 확인합니다. 600초 grace period는 이 예의 값이지 일반 권장값이 아닙니다. CPU target policy는 별도 구성입니다.
+
 ## 실무 작동 방식
 
 아키텍트는 컴퓨팅 계획을 작성합니다.
@@ -130,3 +308,15 @@ Lambda 함수는 S3 이벤트 알림으로 업로드 버킷과 연결됩니다. 
 - Lambda는 이벤트 기반 코드를 실행합니다. 사용하는 호출 유형의 최대 실행 시간을 확인하십시오.
 - Auto Scaling은 인스턴스 수를 조정하고 복구하며, ELB는 정상 대상에 트래픽을 분산합니다.
 - Elastic Beanstalk과 Lightsail은 전체 제어가 필요 없을 때 앱 실행을 단순하게 해 줍니다.
+
+:::predict 확인 전 예측: EC2 host를 provision/patch/right-size하지 않고 Amazon ECS microservice를 실행하려면 어떤 compute engine을 선택하나요?
+**AWS Fargate**입니다. ECS/EKS가 orchestration을 하고 Fargate가 serverless container compute를 제공합니다.
+:::
+:::warning compute 선택 함정
+- 2시간 transcode는 일반 Lambda 최대 30분을 초과합니다. Managed Instances 비동기 예외도 최대 90분이며 모든 mapping에 적용되지는 않습니다.
+- Auto Scaling은 instance count를 바꾸고 ELB는 traffic을 분산합니다.
+- Fargate는 orchestrator가 아닙니다.
+:::
+:::exam-lens CLF-C02 objective clf-3.3
+EC2 family, ECS/EKS/Fargate/ECR/Lambda, load balancer 및 AWS Batch 역할을 구분합니다.
+:::

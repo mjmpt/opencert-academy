@@ -1,14 +1,62 @@
 ---
 id: clf-l-3.6
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
 lang: ko
-title: "AWS 스토리지: S3 스토리지 클래스, EBS, EFS, FSx와 백업"
-summary: "객체, 블록, 파일 스토리지의 차이, S3 스토리지 클래스와 수명 주기 규칙이 비용과 접근 속도를 어떻게 맞바꾸는지, 하이브리드 스토리지와 백업 옵션을 설명합니다."
+title: "AWS storage: S3, EBS, file system, lifecycle, backup"
+summary: "storage type, S3 class, lifecycle, versioning, retention과 backup 근거를 구분합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["S3 Standard", "S3 Intelligent-Tiering", "S3 Glacier Deep Archive", "S3 One Zone-IA"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
+    title: "What is Amazon EBS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["block storage"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["synchronously replicates", "standby replica"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["file system"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Windows File Server"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["centralize"]
+  - url: https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html
+    title: "What is Amazon S3 File Gateway? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Storage Gateway"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html
+    title: "get-bucket-versioning (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the versioning state of a bucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "get-bucket-lifecycle-configuration (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the lifecycle configuration information set on the bucket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
-
-한 법률 사무소가 서버실을 없애는 중입니다. 변호사들은 스캔한 계약서를 첫 달에는 자주 열어 보고, 그 뒤에는 드물게, 1년이 지나면 거의 열어 보지 않습니다. 하지만 사무소는 계약서를 10년 동안 보관해야 합니다. 문서 관리 앱은 EC2에서 실행되며, 데이터베이스를 위한 빠른 디스크가 필요합니다. Windows 사용자들은 지금과 같은 폴더 권한을 가진 공유 드라이브를 원합니다. 회선 속도가 느린 두 지점은 최근 파일에 로컬로 접근하기를 원합니다. IT 책임자는 이런 티켓을 받습니다. "요구마다 스토리지 서비스 하나씩, 계약서를 위한 비용 계획, 이 모든 것을 포함하는 백업 계획을 마련하십시오."
+:::brief Windows 파일과 장기 보관 스토리지 계획
+한 법률 사무소가 서버실을 없애고 있습니다. 변호사들은 스캔 계약서를 첫 달에는 자주 열고 이후에는 드물게 접근하지만 10년 보관해야 합니다. 문서 앱에는 EC2의 빠른 disk가 필요하고 Windows 사용자는 기존 folder permission이 유지되는 공유 drive를 원합니다. 느린 회선의 두 지점은 최근 파일을 local로 열어야 합니다. IT 책임자는 용도별 storage와 계약서 비용 및 backup 계획을 비교합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -60,6 +108,75 @@ summary: "객체, 블록, 파일 스토리지의 차이, S3 스토리지 클래�
 
 **AWS Backup**은 EBS, EFS, FSx, RDS, DynamoDB, S3 같은 서비스의 백업을 중앙에서 관리하고 자동화합니다. **백업 계획**은 일정, 보존 기간, 복사 규칙을 정하며, 리소스는 태그로 할당합니다. 백업 볼트는 복구 지점을 보관하며, 이를 다른 리전이나 계정으로 복사할 수 있습니다.
 
+## bucket을 변경하지 않고 storage 설정 읽기
+
+```oca-lab
+{
+  "id": "clf-l-3-6-s3-retention-readonly-terminal",
+  "type": "terminal",
+  "title": "versioning과 lifecycle 설정 확인",
+  "prompt": "교육용 archive bucket의 versioning 상태를 확인한 뒤 lifecycle transition을 조회합니다. 쓰기, 삭제, bucket 설정 변경은 하지 않습니다.",
+  "trademark": "Illustrative local AWS CLI fixture based on AWS CLI documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "AWS CloudShell 읽기 전용 storage 확인",
+  "envBadge": "로컬 모의 데이터",
+  "welcome": "교육용 archive 예시입니다. bucket은 oca-training-archive-example입니다. AWS 요청을 보내거나 bucket 상태를 변경하지 않습니다.",
+  "helpText": "1단계는 versioning, 2단계는 lifecycle rule을 조회합니다. transition rule은 backup/restore 성공 증거가 아닙니다.",
+  "tasks": [
+    {
+      "id": "read-versioning-state",
+      "prompt": "1단계: 지정된 교육용 bucket의 versioning Status를 조회합니다.",
+      "hint": "aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '{Status:Status}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '\\{Status:Status\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "{\n  \"Status\": \"Enabled\"\n}",
+      "success": "모의 응답에서 versioning이 활성화되어 있습니다. overwrite 후 이전 object version을 보존할 수 있지만 restore 시험이나 별도 backup 존재를 증명하지는 않습니다.",
+      "diagnostics": [
+        {
+          "match": "^aws s3api put-bucket-versioning",
+          "why": "이 작업은 읽기 전용 확인입니다. bucket versioning 설정을 변경하지 마세요."
+        },
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "안내에 나온 교육용 bucket, status 조회 표현식, Region을 그대로 사용하세요."
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "첫 단계는 versioning 확인입니다. lifecycle rule보다 먼저 상태를 읽으세요."
+        }
+      ]
+    },
+    {
+      "id": "read-lifecycle-rule",
+      "prompt": "2단계: versioning 확인 후 같은 bucket의 lifecycle rule ID, state, prefix, transition을 조회합니다.",
+      "hint": "aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules[].{Id:ID,State:Status,Prefix:Filter.Prefix,Transitions:Transitions}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules\\[\\]\\.\\{Id:ID,State:Status,Prefix:Filter\\.Prefix,Transitions:Transitions\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "[\n  {\n    \"Id\": \"archive-compliance-logs\",\n    \"State\": \"Enabled\",\n    \"Prefix\": \"logs/\",\n    \"Transitions\": [\n      {\n        \"Days\": 90,\n        \"StorageClass\": \"GLACIER\"\n      }\n    ]\n  }\n]",
+      "success": "모의 rule은 logs/ prefix의 object를 90일 후 transition합니다. 변경 전 prefix와 기간이 승인된 보존 정책과 맞는지 확인하세요.",
+      "diagnostics": [
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "versioning 조회는 완료되었습니다. 같은 교육용 bucket의 lifecycle을 조회하세요."
+        },
+        {
+          "match": "^aws s3api put-bucket-lifecycle-configuration",
+          "why": "이 실습은 설정 변경이 아니라 확인입니다. get operation으로 현재 rule을 읽으세요."
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "rule을 작업 요청과 대조하도록 bucket, prefix projection, output format을 그대로 유지하세요."
+        }
+      ]
+    }
+  ]
+}
+```
+
+이 교육용 rule은 logs/ prefix object를 생성 후 90일에 GLACIER로 이동합니다. 객체 나이는 생성 후 경과 시간이며, 법적 retention 종료 시점이나 보존 잠금 기간과 같지 않습니다. 90일 transition은 10년 계약 보존을 충족하지 않습니다. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)은 version에 적용되는 WORM 보존 기능이므로 법무 담당과 retention mode/기간을 확인합니다. Lifecycle transition은 backup/restore 완료 증거가 아니며 복구 검증은 격리 위치에서 별도 수행합니다.
+
 ## 실무 작동 방식
 
 IT 책임자는 스토리지 계획을 작성합니다.
@@ -74,30 +191,33 @@ Windows 공유 드라이브         FSx for Windows File Server     사무소의
 백업                          AWS Backup                      태그별 계획 backup=daily
 ```
 
-### 계약서 수명 주기 규칙
+### 계약서의 스토리지 클래스 전환
 
-```text
+```json
 {
   "Rules": [
     {
-      "ID": "contracts-10-years",
+      "ID": "contracts-storage-tiers",
       "Filter": { "Prefix": "scans/" },
       "Status": "Enabled",
       "Transitions": [
         { "Days": 30,  "StorageClass": "STANDARD_IA" },
         { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
-      ],
-      "Expiration": { "Days": 3650 }
+      ]
     }
   ]
 }
 ```
 
-```text
-aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod --lifecycle-configuration file://lifecycle.json
+```bash
+aws s3api get-bucket-versioning \
+  --bucket oca-training-archive-example \
+  --query '{Status:Status}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-새 스캔본은 변호사들이 사용하는 동안 S3 Standard에 저장됩니다. 30일이 지나면 Standard-IA로 옮겨지며, 여전히 밀리초 단위로 읽을 수 있습니다. 1년이 지나면 가장 저렴한 클래스인 Glacier Deep Archive로 옮겨지며, 복원에는 몇 시간이 걸립니다. 10년이 지나면 만료됩니다. 사무소는 1년 이상 된 계약서를 보려면 복원 요청이 필요하다고 변호사들에게 알려 줍니다.
+위 명령은 예제 버킷의 버전 관리 상태를 읽습니다. 수명 주기 예제는 스캔본을 30일 후 Standard-IA로, 365일 후 S3 Glacier Deep Archive로 전환합니다. Deep Archive의 객체를 읽으려면 복원을 요청해야 합니다. 수명 주기의 객체 나이는 생성 시각을 기준으로 계산합니다. 계약 체결이나 종료를 기준으로 하는 보존 기간은 기록 관리 담당자가 확인해야 합니다. 삭제 방지가 필요하면 [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)의 버전별 보존 기한이나 법적 보존 기능을 검토합니다.
 
 ### 백업 계획
 
@@ -126,3 +246,16 @@ AWS Backup 계획은 매일 01:00에 실행되며, 일일 백업을 35일 동안
 - 수명 주기 규칙은 객체의 나이, 접두사, 태그에 따라 자동으로 전환하고 만료시킵니다.
 - FSx for Windows File Server는 Windows 권한을 가진 SMB 공유를 제공하고, EFS는 NFS로 Linux를 지원합니다.
 - Storage Gateway는 온프레미스 사이트를 클라우드 스토리지에 연결하고, AWS Backup은 백업 계획을 중앙에서 관리합니다.
+
+:::predict 확인 전 예측: Windows EC2 15대가 SMB와 Active Directory permission을 사용해 동시에 mount할 공유 파일 시스템이 필요합니다. 접근 패턴을 예측할 수 없는 S3 데이터의 storage class도 골라야 합니다. 정확한 두 AWS service는 무엇인가요?
+Amazon FSx for Windows File Server는 AD 연동 SMB file share를 제공합니다. Amazon S3 Intelligent-Tiering은 접근 패턴 변화에 따라 object를 access tier 사이에서 자동 이동합니다.
+:::
+:::warning AWS storage 시험 함정
+- EC2 Instance Store는 instance가 중지 또는 종료되면 사라지는 ephemeral storage입니다. 영속 block disk에는 Amazon EBS를 사용합니다.
+- EFS는 Linux용 NFS입니다. Windows SMB/AD 공유에는 Amazon FSx for Windows File Server를 사용합니다.
+- S3 One Zone-IA는 한 AZ에 있습니다. 다시 만들 수 있는 데이터에만 검토하세요.
+- Glacier Deep Archive 복구에는 시간이 걸립니다. archive object를 즉시 읽어야 하면 Glacier Instant Retrieval을 검토합니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.6) 확인 항목
+S3는 object, EBS는 persistent block, EC2 Instance Store는 temporary storage입니다. Intelligent-Tiering은 불확실한 access, One Zone-IA는 재생성 가능한 데이터, Glacier Instant/Flexible/Deep Archive는 필요한 복구 시간과 비용에 맞춥니다. S3 Lifecycle은 transition/expiration, Storage Gateway는 hybrid cache, AWS Backup은 중앙화된 backup plan에 사용됩니다.
+:::

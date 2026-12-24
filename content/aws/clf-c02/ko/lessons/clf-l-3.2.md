@@ -1,12 +1,50 @@
 ---
 id: clf-l-3.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
 lang: ko
-title: "AWS 글로벌 인프라: 리전, 가용 영역, 엣지 로케이션"
-summary: "AWS가 전 세계에 어떻게 배치되어 있는지, 리전을 고르는 방법, 가용 영역이 고가용성을 제공하는 방식, 엣지 로케이션, Local Zones, Wavelength, Outposts가 적합한 경우를 설명합니다."
+title: "AWS global infrastructure: Region과 Availability Zone"
+summary: "Region 선택, AZ ID, Multi-AZ, Edge Location, Local Zones, Wavelength와 Outposts를 설명합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones", "Local Zones", "Wavelength"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    title: "AWS Regions (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Region"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["edge locations"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html
+    title: "AZ IDs (AWS Regions and Availability Zones documentation)"
+    checked: 2026-12-24
+    expect: ["accounts created before November 2025", "All other Regions use a uniform mapping", "use1-az1"]
+  - url: https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html
+    title: "How AWS Local Zones work (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["extension of an AWS Region in geographic proximity to your users", "Local Zones"]
+  - url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+    title: "What is AWS Outposts? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["on premises", "Availability Zone"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 독일 online bank infrastructure 결정
+고객 data는 EU 안에 두고, AZ 장애를 견디며, 브라질 사용자에게 public image를 빠르게 전달합니다. Region, Multi-AZ, Edge Location을 requirement 순서로 선택합니다.
+:::
 
 독일의 한 온라인 은행이 AWS에 새 고객 포털을 만들려고 합니다. 법무팀은 고객 데이터가 유럽연합 안에 머물러야 한다고 말합니다. 이사회는 데이터센터에 화재나 정전이 발생해도 포털이 계속 운영되기를 원합니다. 마케팅팀은 은행이 소규모 사업을 운영하는 브라질 고객들이 이미지와 명세서를 불러오는 데 몇 초씩 기다린다고 보고합니다. 아키텍트는 설계 검토 전에 세 가지 결정을 문서로 작성해야 합니다. 어느 리전을 쓸지, 가용 영역을 몇 개 쓸지, 그리고 데이터를 EU 밖으로 옮기지 않으면서 먼 곳의 사용자에게 콘텐츠를 빠르게 전달하는 방법입니다.
 
@@ -50,6 +88,17 @@ AWS 지침은 네 가지 주요 요소를 제시합니다. 다음 순서대로 �
 | **단일 AZ** | 인스턴스 하나의 장애 외에는 보호하지 않습니다 | 가장 낮습니다. 테스트에는 적합합니다 |
 | **다중 AZ** | 데이터센터 또는 영역의 장애 | 중간 수준입니다. 운영 환경의 기본 구성입니다 |
 | **다중 리전** | 리전 전체에 영향을 주는 사건. 다른 대륙의 사용자에게도 서비스합니다 | 가장 높습니다. 데이터 복제와 장애 조치 설계가 필요합니다 |
+
+## AZ ID로 물리 배치를 확인하기
+
+AZ name은 legacy independently mapped Region에서 2025년 11월 이전 생성 account마다 다른 physical zone을 가리킬 수 있습니다. 같은 Region의 이후 account는 공통 mapping을 받으며, 그 외 Region은 uniform mapping입니다. cross-account로 같은 physical zone을 지정해야 할 때 AZ ID를 사용합니다.
+
+```bash
+aws ec2 describe-availability-zones \
+  --region eu-central-1 \
+  --query "AvailabilityZones[].[ZoneName,ZoneId]" \
+  --output table
+```
 
 ## 실무 작동 방식
 
@@ -109,3 +158,15 @@ CloudFront는 남아메리카의 엣지 로케이션에서 캐시된 이미지�
 - 리전은 규정 준수를 먼저 보고, 다음으로 지연 시간, 서비스 제공 여부, 가격을 기준으로 고릅니다.
 - 운영 환경은 최소 두 개의 AZ에 걸쳐 실행하십시오. 리전 단위 사건이나 전 세계 사용자에게는 다중 리전을 사용하십시오.
 - CloudFront 엣지 로케이션은 사용자 가까이에서 콘텐츠를 캐시합니다. Local Zones, Wavelength, Outposts는 AWS를 필요한 곳에 더 가깝게 가져옵니다.
+
+:::predict 확인 전 예측: 병원은 환자 telemetry를 자체 건물 안에 보관하면서 표준 AWS API로 EC2와 EBS를 배포해야 합니다. 통신 startup은 5G carrier network 안에서 매우 낮은 지연 시간이 필요합니다. 어떤 두 AWS infrastructure extension이 맞나요?
+병원에는 자체 시설에 설치하는 AWS Outposts가 적합합니다. 통신사의 5G network 안에 AWS compute/storage를 배치하는 AWS Wavelength는 startup의 지연 요구에 맞습니다.
+:::
+:::warning Global infrastructure 시험 함정
+- Region을 가격으로 먼저 고르지 말고 compliance와 data residency를 우선 확인합니다.
+- Availability Zone은 Region 안에서 workload를 실행합니다. Edge Location은 CloudFront, Route 53, Global Accelerator의 전달과 가속에 사용됩니다.
+- Local Zones는 대도시, Wavelength는 5G carrier edge, Outposts는 고객 시설 안의 AWS rack입니다.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.2) 확인 항목
+Region 선택 순서는 compliance/residency, latency, service availability, pricing입니다. Multi-AZ는 Region 안의 고가용성 설계입니다. CloudFront Edge Locations는 CDN cache, Local Zones는 대도시 저지연, Wavelength는 5G carrier, Outposts는 고객 시설 내 AWS infrastructure에 맞습니다.
+:::

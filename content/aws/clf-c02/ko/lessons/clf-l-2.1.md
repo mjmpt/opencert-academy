@@ -267,3 +267,15 @@ aws s3control get-public-access-block --account-id 111122223333
 - 서비스가 더 많이 관리될수록 AWS가 맡는 부분이 늘지만, 고객 데이터와 접근 결정은 여전히 고객의 몫입니다.
 - 패치 관리, 구성 관리, 교육은 공유 통제입니다.
 - AWS Artifact의 AWS 규정 준수 보고서는 고객이 AWS로부터 상속받는 통제를 다룹니다.
+
+:::predict 확인 전 예측: Ubuntu를 실행하는 Amazon EC2와 PostgreSQL을 실행하는 Amazon RDS를 배포했습니다. EC2의 Linux 보안 패치와 RDS PostgreSQL 엔진 패치는 각각 누가 적용하나요?
+고객이 EC2의 Ubuntu 게스트 OS를 패치합니다. AWS는 고객이 선택한 유지 관리 기간에 RDS PostgreSQL 엔진 패치를 적용합니다.
+:::
+:::warning Shared Responsibility Model 시험 함정
+- AWS는 EC2 hypervisor까지 관리하지만 게스트 OS 패치는 고객 책임입니다.
+- S3 public access와 bucket policy 설정은 고객이 결정하고 검토합니다.
+- Patch management, configuration management, awareness and training은 AWS와 고객이 각 계층에서 나누어 수행합니다.
+:::
+:::exam-lens CLF-C02 Domain 2 (clf-2.1) 확인 항목
+AWS는 물리 시설, 하드웨어, 글로벌 인프라, hypervisor와 managed service 계층을 보호합니다. 고객은 data, IAM, guest OS, Security Groups/NACLs와 encryption 선택을 관리합니다. Patch management, configuration management, awareness and training은 공유 통제입니다.
+:::

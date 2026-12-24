@@ -1,12 +1,70 @@
 ---
 id: clf-l-3.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.1]
 lang: ko
-title: "AWS에 배포하고 운영하는 방법: 콘솔, CLI, SDK, CloudFormation과 연결 방식"
-summary: "사람과 프로그램이 AWS에 접근하는 방법, 코드형 인프라가 일회성 클릭보다 나은 이유, 클라우드, 하이브리드, 온프레미스 배포 모델, 사이트를 AWS에 연결하는 옵션을 설명합니다."
+title: "AWS API 접근과 CloudFormation IaC"
+summary: "CloudShell, CLI, SDK, CloudFormation, hybrid connectivity를 사용한 반복 가능한 운영을 설명합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+    title: "What is CloudFormation? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["you create a template that describes all the aws resources that you want"]
+  - url: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+    title: "What is the AWS CLI? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["command line"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html
+    title: "Types of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["hybrid deployment", "private cloud"]
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+    title: "What is AWS Direct Connect? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["dedicated"]
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+    title: "What is AWS Site-to-Site VPN? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Site-to-Site VPN"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html
+    title: "AWS::EC2::Subnet resource reference and IPv4 subnet sample"
+    checked: 2026-12-23
+    expect: ["subnet with an ipv4 cidr", "vpcid", "availabilityzone"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-vpc.html
+    title: "AWS::EC2::VPC resource reference"
+    checked: 2026-12-23
+    expect: ["aws::ec2::vpc", "cidrblock"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html
+    title: "AWS CLI command reference: cloudformation deploy"
+    checked: 2026-12-23
+    expect: ["change set", "--no-execute-changeset"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/cloudshell/latest/userguide/working-with-aws-cloudshell.html
+    title: "AWS CloudShell concepts (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Working in AWS Regions", "AWS_REGION", "persistent storage"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html
+    title: "describe-instances (AWS CLI v2 command reference)"
+    checked: 2026-12-24
+    expect: ["--filters", "--query", "--region"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lint.html
+    title: "Validate templates with cfn-lint (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["resource provider schemas", "before you send a template"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 반복 가능한 build와 창고 연결
+물류 회사는 수작업 console 구성으로 test 재구축에 2주가 걸리고 창고의 public internet 연결도 끊깁니다. CloudFormation IaC와 VPN/Direct Connect를 선택합니다.
+:::
 
 한 물류 회사는 콘솔에서 클릭하며 첫 AWS 환경을 만들었습니다. 6개월이 지나자 아무도 세 번째 서브넷이 왜 있는지 설명하지 못했습니다. 실수 한 번 뒤에 테스트 환경을 다시 만드는 데 2주가 걸렸습니다. 창고들은 재고 시스템을 위해 AWS와 안정적이고 전용으로 연결되는 회선이 필요합니다. 현재 재고 시스템은 공용 인터넷을 통해 동작하고, 바쁜 시간대에는 연결이 끊깁니다. 팀 리더는 같은 스프린트에서 두 개의 티켓을 받습니다. "환경을 반복 가능하게 만들기"와 "창고가 AWS에 연결되는 방식 정하기"입니다.
 
@@ -54,6 +112,156 @@ AWS 개요 백서는 세 가지 클라우드 배포 모델을 설명합니다.
 | **AWS Client VPN** | 노트북을 사용하는 개별 사용자를 위한 관리형 VPN | 사설 리소스가 필요한 원격 근무 직원 |
 
 여러 회사는 이들을 함께 사용합니다. Direct Connect를 주 경로로 두고 Site-to-Site VPN을 백업으로 두는 식입니다. Direct Connect는 물리적 회선을 준비해야 하므로 설정에 더 오래 걸립니다.
+
+## CloudShell에서 identity와 범위를 제한한 inventory 확인
+
+CloudShell은 console session credential을 CLI에 전달합니다. 먼저 STS account/role을 확인하고, 그 후에만 정확한 Region/tag/query로 inventory를 읽습니다. 빈 결과를 피하려고 filter를 넓히지 않습니다.
+
+```oca-lab
+{
+  "id": "clf-l-3-1-awscli-terminal",
+  "type": "terminal",
+  "title": "AWS CloudShell 읽기 전용 inventory 확인",
+  "prompt": "먼저 account와 role을 확인한 뒤 eu-west-1의 training tag instance만 조사합니다. identity가 예상과 다르면 중단하세요.",
+  "trademark": "Illustrative local AWS CLI fixture based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "promptText": "cloudshell$",
+  "hostTitle": "AWS CloudShell read-only check",
+  "envBadge": "Local AWS CLI fixture",
+  "welcome": "교육용 sandbox의 예상 account는 111122223333, role은 TrainingReadOnly입니다. 예시는 로컬에서 실행되며 AWS 요청을 보내지 않습니다.",
+  "helpText": "Task 1은 identity 확인입니다. Task 2는 inventory 조회이며 정확히 범위를 제한한 command가 통과한 뒤에만 예시 결과를 반환합니다. production tag command는 선택적 음성 확인이며 필수 과제가 아닙니다.",
+  "commands": {
+    "aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=production' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json": "[]",
+    "aws ec2 describe-instances --region eu-west-2 --filters 'Name=tag:Environment,Values=training' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json": "[]"
+  },
+  "tasks": [
+    {
+      "id": "identity",
+      "prompt": "Task 1: identity query를 그대로 실행합니다. account가 111122223333이고 ARN에 assumed-role/TrainingReadOnly/가 포함되는지 확인하세요. 하나라도 다르면 중단합니다.",
+      "hint": "aws sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output json",
+      "accept": [
+        "^aws sts get-caller-identity --query '\\{Account:Account,Arn:Arn\\}' --output json$"
+      ],
+      "output": "{\n  \"Account\": \"111122223333\",\n  \"Arn\": \"arn:aws:sts::111122223333:assumed-role/TrainingReadOnly/student\"\n}",
+      "success": "교육용 account와 read-only role이 일치합니다. 이제 inventory 과제를 진행할 수 있습니다.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-instances",
+          "why": "EC2 inventory를 요청하기 전에 STS identity 확인을 실행하고 검증하세요."
+        },
+        {
+          "match": "^aws sts get-caller-identity",
+          "why": "두 identity field를 검증할 수 있도록 Account와 Arn query 및 JSON 출력을 그대로 유지하세요."
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "prompt": "Task 2: identity 확인 후 eu-west-1의 training tag instance만 조회해 요청된 세 field를 반환합니다.",
+      "hint": "aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=training' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json",
+      "accept": [
+        "^aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=training' --query 'Reservations\\[\\]\\.Instances\\[\\]\\.\\{InstanceId:InstanceId,State:State\\.Name,AZ:Placement\\.AvailabilityZone\\}' --output json$"
+      ],
+      "output": "[\n  {\n    \"InstanceId\": \"i-0123456789abcdef0\",\n    \"State\": \"stopped\",\n    \"AZ\": \"eu-west-1a\"\n  }\n]",
+      "success": "범위를 정확히 제한한 조회에서 eu-west-1a의 stopped 교육용 instance 한 대가 반환되었습니다. Describe 작업은 상태만 읽으며 instance를 시작하거나 변경하지 않습니다.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-instances --region eu-west-2",
+          "why": "이 작업은 eu-west-1로 범위가 정해져 있습니다. eu-west-2의 빈 결과는 의도된 음성 확인이며 과제 완료가 아닙니다."
+        },
+        {
+          "match": "^aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=production'",
+          "why": "선택적 production tag 음성 확인은 빈 목록을 반환합니다. 교육용 inventory 과제의 필수 단계가 아닙니다."
+        },
+        {
+          "match": "^aws ec2 describe-instances",
+          "why": "과제 안내에 나온 Region, Environment=training filter, 세 field query와 JSON 출력을 그대로 사용하세요."
+        }
+      ]
+    }
+  ]
+}
+```
+
+## CloudFormation template을 local 검증하고 change set 검토
+
+```oca-lab
+{
+  "id": "clf-l-3-1-cfn-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "network.yaml",
+  "title": "CloudFormation VPC와 subnet template 완성",
+  "prompt": "Resources 안에 Vpc와 AppSubnetA를 정의하고 정확한 subnet property를 입력하세요. comment를 property 대신 사용하지 마세요.",
+  "trademark": "Simulated AWS CloudFormation Infrastructure-as-Code exercise. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "starter": "AWSTemplateFormatVersion: \"2010-09-09\"\nDescription: Repeatable inventory network\nResources:\n  Vpc:\n    Type: AWS::EC2::VPC\n    Properties:\n      CidrBlock: 10.20.0.0/16\n  AppSubnetA:\n    Type: AWS::EC2::Subnet\n    Properties:\n      VpcId: TODO\n      CidrBlock: TODO\n      AvailabilityZone: TODO\n",
+  "hint": "Inside Resources > AppSubnetA, use Type: AWS::EC2::Subnet and indent Properties with VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a.",
+  "diagnostics": [
+    {
+      "match": "TODO",
+      "why": "실제 YAML mapping의 모든 placeholder를 바꾸세요."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Resources 아래 AppSubnetA를 EC2 subnet으로 선언",
+      "mustMatch": "^Resources:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  Vpc:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::VPC[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*10\\.20\\.0\\.0/16[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  AppSubnetA:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::Subnet[ \\t]*$",
+      "okMsg": "AppSubnetA는 필요한 resource type을 가진 실제 resource mapping입니다.",
+      "failMsg": "AppSubnetA를 Resources 아래에 두고 Type을 AWS::EC2::Subnet으로 설정하세요."
+    },
+    {
+      "name": "필요한 CIDR을 가진 EC2 VPC로 Vpc 선언",
+      "mustMatch": "^Resources:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  Vpc:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::VPC[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*10\\.20\\.0\\.0/16[ \\t]*$",
+      "okMsg": "선언한 Vpc resource의 type과 상위 주소 범위가 예상과 일치합니다.",
+      "failMsg": "참조하기 전에 Resources 아래 Vpc를 AWS::EC2::VPC, CidrBlock 10.20.0.0/16으로 선언하세요."
+    },
+    {
+      "name": "필요한 속성을 AppSubnetA Properties 안에 배치",
+      "mustMatch": "^  AppSubnetA:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::Subnet[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      VpcId:[ \\t]*!Ref[ \\t]+Vpc[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*(?:10\\.20\\.1\\.0/24|\"10\\.20\\.1\\.0/24\"|'10\\.20\\.1\\.0/24')[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      AvailabilityZone:[ \\t]*(?:eu-west-1a|\"eu-west-1a\"|'eu-west-1a')[ \\t]*$",
+      "okMsg": "세 값이 subnet Properties mapping 안에 포함되어 있습니다.",
+      "failMsg": "요청한 구조대로 세 값을 AppSubnetA > Properties 아래에 들여쓰기하세요."
+    },
+    {
+      "name": "physical ID를 복사하지 않고 선언된 VPC 참조",
+      "mustMatch": "^      VpcId:\\s*!Ref\\s+Vpc\\s*$",
+      "okMsg": "!Ref는 subnet을 VPC logical ID에 연결하고 의존성을 선언합니다.",
+      "failMsg": "실제 Properties mapping 안에 VpcId: !Ref Vpc를 사용하세요."
+    },
+    {
+      "name": "VPC 범위 안에서 요청한 subnet CIDR 사용",
+      "mustMatch": "^      CidrBlock:\\s*[\\\"\\']?10\\.20\\.1\\.0/24[\\\"\\']?\\s*$",
+      "okMsg": "10.20.1.0/24는 선언된 VPC 범위 10.20.0.0/16에 포함됩니다.",
+      "failMsg": "실제 CidrBlock 속성을 10.20.1.0/24로 설정하세요."
+    },
+    {
+      "name": "예제 subnet을 eu-west-1a에 지정",
+      "mustMatch": "^      AvailabilityZone:\\s*[\\\"\\']?eu-west-1a[\\\"\\']?\\s*$",
+      "okMsg": "교육용 예제는 eu-west-1a에 명시적으로 배치됩니다.",
+      "failMsg": "실제 AvailabilityZone 속성을 eu-west-1a로 설정하세요."
+    }
+  ]
+}
+```
+
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Repeatable inventory network
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+  AppSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: eu-west-1a
+```
+
+```bash
+aws cloudformation deploy --template-file network.yaml \
+  --stack-name inventory-test --region eu-west-1 --no-execute-changeset
+```
 
 ## 실무 작동 방식
 
@@ -128,3 +336,15 @@ aws cloudformation deploy --template-file network.yaml --stack-name inventory-te
 - CloudFormation은 템플릿으로 스택을 만들며, 스택을 삭제하면 리소스도 제거됩니다.
 - 클라우드, 하이브리드, 온프레미스가 세 가지 배포 모델이며, 기존 기업에는 하이브리드가 흔합니다.
 - Site-to-Site VPN은 빠르고 인터넷을 통해 동작하며, Direct Connect는 전용 사설 연결입니다.
+
+:::predict 확인 전 예측: 창고는 48시간 안에 AWS로 private connectivity가 필요하고, 6개월 뒤에는 인터넷을 거치지 않는 전용 대역폭이 필요합니다. 이번 주에 연결할 경로와 지금 주문할 경로는 무엇인가요?
+이번 주에는 인터넷을 통한 암호화 IPsec 터널인 AWS Site-to-Site VPN을 연결합니다. 전용 물리 회선을 준비해야 하는 AWS Direct Connect는 6개월 일정으로 주문하고 VPN을 백업 경로로 유지합니다.
+:::
+:::warning Deployment 및 connectivity 시험 함정
+- Direct Connect는 인터넷 밖의 전용 회선이지만 기본 암호화를 제공하지 않습니다. 암호화가 필요하면 VPN 또는 MACsec을 추가합니다.
+- Cloud/Hybrid/On-premises는 deployment model이고 IaaS/PaaS/SaaS는 service model입니다.
+- Stack 삭제 전 DeletionPolicy와 service별 보존 조건을 확인하세요.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.1) 확인 항목
+Console은 시각적 단건 작업, CLI/CloudShell은 terminal script, SDK는 application code, CloudFormation/CDK는 반복 가능한 IaC에 적합합니다. Site-to-Site VPN은 빠른 IPsec 연결, Direct Connect는 전용 회선과 긴 준비 기간, Client VPN은 개별 원격 사용자 연결입니다.
+:::
