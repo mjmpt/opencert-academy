@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A hospital laboratory automation project runs daily standups where the same blockers repeat. Test environment access takes nine days per request. A critical analyser interface specification is owned by a vendor who answers monthly. Two risks from the register have quietly become issues: the single integration engineer is on extended leave, and the sterile consumables supplier missed two deliveries. The team works harder each week and ships less. The project manager must evaluate impediment impact, prioritise ruthlessly, apply interventions matched to each blocker, and treat materialised risks as issues with owners and resolution paths.
+:::
 
-## What you need to know
+## Removing impediments and managing issues
 
 ### Impediments are evaluated by impact on flow
 
@@ -52,9 +52,8 @@ Judge interventions by whether strategy matches blocker type and weekly reassess
 
 Judge issue handling by whether materialised risks move to owned resolution paths with closure evidence.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the impediment board and issue conversions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Driving active problems to accountable closure
 
 Clear the laboratory automation impediments and convert materialised risks into owned issues.
 
@@ -83,7 +82,7 @@ The board shows management by flow impact rather than complaint volume. Environm
 | Vendor specification | External dependency | Contractual escalation dated |
 | Supplier deliveries missed | Materialised risk issue | Split order, qualify second source |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Standup repetition without ranking.** The same blockers recited weekly while flow impact goes unmeasured.
 - **Loudest first prioritisation.** Complaint volume starves the multiplier blockers that actually stop delivery.
@@ -91,18 +90,33 @@ The board shows management by flow impact rather than complaint volume. Environm
 - **Risks watched after materialising.** Occurred events need resolution paths, not monitoring language.
 - **Closure by meeting held.** Issues close on evidence of ended impact, not attendance.
 
-## Exam focus
+:::predict An agile team flags the same environment-provisioning delay as an impediment in four consecutive daily standups, yet no owner has acted. What should the project manager do?
+Convert the recurring impediment into a tracked issue with one accountable owner, a target resolution date, and an explicit escalation trigger if unresolved before the next sprint commitment.
+:::
 
+:::warning Separate active issues from potential risks
+A risk is an uncertain event that might happen; an issue is an active problem occurring right now. Keep risks inside the risk register with response plans and triggers, and move realized threats into the issue log with immediate corrective ownership.
+:::
+
+### Escalating persistent impediments cleanly
+
+When a blocker exceeds the project team's authority (such as cross-department security sign-off or shared lab access), link the issue entry directly to the affected milestone or sprint goal so sponsors see concrete delivery impact. Keep one accountable owner named on every active issue, confirm the next review date, and verify the fix actually removed the bottleneck before moving the item to closed.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Evaluate impediments by flow impact and dependency breadth.
 - Prioritise intervention by measured delay cost, with waits stated openly.
 - Match intervention strategy to blocker type and reassess weekly.
 - Move materialised risks into owned issue resolution with closure evidence.
+:::
 
-## Summary
 
-- Impediments are evaluated by impact on flow: keep the named owner, the current evidence, and the next review point together in one record.
-- Prioritisation focuses intervention where flow stops: keep the named owner, the current evidence, and the next review point together in one record.
-- Intervention strategy matches the blocker type: keep the named owner, the current evidence, and the next review point together in one record.
-- Issues are risks that materialised and need resolution paths: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the impediment board and issue conversions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Review the laboratory board at the next weekly checkpoint
+
+The team’s first measure is elapsed waiting time, not the number of complaints. Environment access has taken nine days per request. The proposed pre-approved standard environment reduces the target wait to under one day; the owner must compare timestamps for the next requests to confirm whether the change worked. The analyser specification remains with the vendor. The account manager owns the escalation, with a response date on day 10. Until the document arrives, the interface team records what work can proceed and what is blocked. No schedule recovery is claimed until the dependency is resolved and the plan is recalculated.
+
+Two events have materialized. The integration engineer’s extended leave is now issue I-08, with the workstream replanned around a cover roster. Borrowed capacity is three days each week and cross-training has started. The project lead tracks which integration tasks the cover can complete and the handover gaps that remain. The consumables supplier has missed two deliveries, so I-07 records stock on hand, the next required delivery date, quality approval for split orders, and the procurement owner. A second supplier is being qualified, but qualification is not counted as supply until quality and procurement accept it.
+
+At the weekly review, the PM compares actual wait days, blocked work items, milestone forecast, and owner actions with the previous review. If standard environments still take more than the target, the process owner investigates the queue rather than repeating the same request-by-request workaround. If the vendor misses day 10, the account manager uses the contract’s confirmed escalation route. If stock cannot cover the next work period, procurement and quality decide whether the split order is acceptable. The issue stays open until the impact is contained and evidence supports closure.
+
+These case figures and dates are illustrative. No contractual remedy or supplier qualification rule is assumed. PMI’s public [PMP exam page](https://www.pmi.org/certifications/project-management-pmp) is the blueprint reference, not a source for the local operational thresholds.

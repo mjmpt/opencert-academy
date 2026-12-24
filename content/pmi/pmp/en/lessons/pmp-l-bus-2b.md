@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Four months before the packaging line opens, a pre audit finds three gaps. Allergen labelling artwork on one product family lacks a required warning. Night shifts for agency staff exceed working time calculations in two weeks of the roster. Traceability records exist for ingredients but break at the rework loop, so a mock recall cannot identify affected pallets. The retailer code makes the labelling gap a listing risk, labour law makes the roster a penalty risk, and food safety law makes traceability an operating prohibition. The project manager must analyse consequences per gap, decide actions proportionate to consequence, and measure compliance extent credibly before opening.
+:::
 
-## What you need to know
+## Compliance consequences and measurement
 
 ### Consequence analysis sizes each breach before acting
 
@@ -52,9 +52,8 @@ Judge measurement by whether sampled evidence per requirement supports the exten
 
 Judge residual governance by whether interim controls, expiry conditions, and owners are recorded per open gap.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the compliance measurement and residual controls and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Proving adherence through audit evidence
 
 Respond to the packaging line pre audit gaps with consequence analysis, corrective actions, and measured compliance extent.
 
@@ -82,7 +81,7 @@ The measurement replaces opening confidence with sampled extent. Mock recall tim
 | Allergen artwork | Listing loss | Family held from launch |
 | Roster hours | Statutory penalty | Pattern revised, system alert |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Easiest fix first.** Closing trivial gaps while fatal ones age guarantees audit posture failure.
 - **Assurance as verification.** Retesting nothing and believing plans reopens gaps at enforcement.
@@ -90,18 +89,37 @@ The measurement replaces opening confidence with sampled extent. Mock recall tim
 - **Concealed residuals.** Known gaps hidden from governance become culpability when discovered.
 - **Symptom fixes only.** Unchanged approval gates reproduce the same breach next product.
 
-## Exam focus
+:::predict An external auditor requests proof that every release in the past quarter passed accessibility and data-retention checks. Your team says "we always run those," but keeps no records. What is the compliance risk?
+Unverifiable compliance counts as non-compliance during formal audits. Automate lightweight evidence capture (test reports, sign-off timestamps, approval logs, carbon/energy metrics where required) as part of every release workflow so proof stays continuously audit-ready.
+:::
 
+:::warning Measure compliance trends, not only binary pass/fail
+Tracking repeat near-misses, remediation cycle times, and waived controls reveals systemic process gaps early before a minor oversight escalates into regulatory penalties or reputational damage.
+:::
+
+### Building continuous audit readiness
+
+Prepare for external audits continuously instead of scrambling during the final week before launch. Embed compliance verification directly into CI/CD checks, supplier onboarding packets, and milestone acceptance checklists. When an exception or temporary waiver is granted, record the approving authority, compensating control, and firm expiration date so remediation never stalls silently after go-live.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Size consequences per breach across penalty, prohibition, contract, and revenue.
 - Action causes with owners, dates, and verification tests per gap.
 - Measure compliance extent from sampled evidence, requirement by requirement.
 - Govern residuals openly with interim controls and expiry conditions.
+:::
 
-## Summary
 
-- Consequence analysis sizes each breach before acting: keep the named owner, the current evidence, and the next review point together in one record.
-- Actions are proportionate to consequence and cause: keep the named owner, the current evidence, and the next review point together in one record.
-- Extent of compliance is measured, not declared: keep the named owner, the current evidence, and the next review point together in one record.
-- Residual noncompliance is governed openly until closed: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the compliance measurement and residual controls in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Opening decision: make evidence and authority visible
+
+The opening board should receive a dated compliance status with one row per requirement and a separate row for each evidence sample. For the illustrative 42-item register, 35 items have evidence, five have dated remediation, and two are currently noncompliant. Those counts describe status only. They are not a pass percentage unless the organization has defined a meaningful denominator and treatment for partial status. The mock recall result is six hours against an illustrative two-hour target. The test record should identify the lot, start and stop times, records reviewed, pallets located, gaps, observer, and retest result. Until the responsible authority accepts the result against the actual requirement, the project must not call the requirement compliant.
+
+The board decision paper separates legal or regulatory determinations from project controls. A project manager can recommend holding a product family, assigning a corrective action, or requesting a decision from the authorized role. The manager should not claim that a line is legally prohibited from operating unless the competent authority or verified source establishes that conclusion. Where the source or applicability is still being confirmed, label the status unresolved and keep the affected activity under a conservative hold approved by the organization. Record the decision maker, basis, conditions, and expiry or review date.
+
+For each partial item, the owner presents the root cause, containment, corrective action, evidence required to close, and date for retest. The quality lead verifies the closure evidence independently of the person who performed the correction where the project’s controls require separation. The board tracks days open, overdue items, repeat findings, and retest pass rate. These operational measures show whether remediation is progressing. They do not substitute for a competent compliance determination.
+
+The counts, six-hour recall result, two-hour target, listing risk, and operating consequences in this example are illustrative. They are not confirmed legal, regulatory, retailer, or PMI thresholds. Confirm the applicable requirements and decision authority before using them on a real opening decision.
+
+## Source note
+
+PMI’s [PMP exam update page](https://www.pmi.org/certifications/project-management-pmp/new-exam) provides exam-version context. The measurements and thresholds are assumptions for the exercise. Establish actual compliance status and consequences using current authoritative sources and the organization’s authorized specialist review.

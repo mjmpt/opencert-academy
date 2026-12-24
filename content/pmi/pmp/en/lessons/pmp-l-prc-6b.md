@@ -16,17 +16,25 @@ sources:
     title: "Project Management Professional (PMP) (PMI)"
     checked: 2026-12-11
     expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/blog/earned-value-management
+    title: "Earned Value Management: Reading the Numbers (PMI)"
+    checked: 2026-12-23
+    expect: ["Estimate at completion (EAC)", "Cost Performance Index (CPI)"]
+  - url: https://www.pmi.org/learning/library/make-earned-value-work-project-6001
+    title: "How to make earned value work on your project (PMI)"
+    checked: 2026-12-23
+    expect: ["Estimate at Completion (EAC)", "To Complete Performance Index"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Eighteen months into the laboratory project, monthly reporting shows trouble. The work completed to date was planned to cost 100000 in this period, actually earned value of 85000, while 95000 was spent. The total budget at completion is 400000 for the measured scope. Ground risk materialised and equipment prices moved. The finance committee asks whether the project needs more money, who releases it, and whether current performance will recover or must be forecast honestly. The project manager must monitor variance through governance, manage reserves by their rules, and present a forecast the committee can act on.
+:::
 
-## What you need to know
+## Controlling spend and forecasting completion
 
 ### Variance analysis separates cost, schedule, and scope effects
 
@@ -42,7 +50,7 @@ Judge index reporting by whether CPI and SPI are computed, trended, and explaine
 
 ### Forecasting applies performance honestly to remaining work
 
-**Forecasting applies performance honestly to remaining work**: Estimating final cost projects current efficiency onto remaining work. Estimate at completion using the cost index is budget at completion divided by CPI: 400000 divided by (85000/95000) is approximately 447059. Estimate to complete is that forecast minus spend to date: 447059 minus 95000 is about 352059. Variance at completion is 400000 minus 447059, about negative 47059, the forecast overrun at current efficiency. The forecast states its assumption plainly: future work proceeds at the demonstrated cost efficiency. If the committee believes ground risk is now exhausted, it can request a blended forecast, but the efficiency based figure remains the honest baseline for decision.
+**Forecasting applies performance honestly to remaining work**: Estimating final cost projects current efficiency onto remaining work. Estimate at completion using the cost index is budget at completion divided by CPI: 400000 divided by (85000/95000) is approximately 447059. Estimate to complete is that forecast minus spend to date: 447059 minus 95000 is about 352059. Variance at completion is 400000 minus 447059, about negative 47059, the forecast overrun at current efficiency. The forecast states its assumption plainly: future work proceeds at the demonstrated cost efficiency. If the ground risk has ended and remaining work has a different cost profile, build a documented bottom-up estimate to complete (ETC) and calculate EAC as actual cost plus that ETC. For this case, divide BAC by CPI for an EAC of about $447,059. Subtract AC from EAC for an ETC of about $352,059. That performance-based scenario assumes future work continues at the observed CPI. A bottom-up alternative must price accepted remaining scope, open purchase orders, escalation, testing, and closeout. Compare the methods and explain why one better represents remaining work. Any baseline change still needs approval through change control.
 
 Judge forecasting by whether EAC, ETC, and VAC are computed with the efficiency assumption stated.
 
@@ -52,9 +60,8 @@ Judge forecasting by whether EAC, ETC, and VAC are computed with the efficiency 
 
 Judge closure by whether reserve releases and funding decisions are recorded against the forecast that prompted them.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the finance committee pack with earned value forecast and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Interpreting variance with earned value
 
 Present the laboratory variance, indices, forecast, and reserve decision to the finance committee.
 
@@ -82,7 +89,7 @@ The pack gives the committee arithmetic it can audit in minutes. Separate varian
 | CPI | 0.895 | Under 1, inefficient cost |
 | Forecast overrun | About 47059 | VAC at current efficiency |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **One blended red number.** Undifferentiated variance hides whether to fix cost, schedule, or both.
 - **Averaging away trends.** A single month index without trend invites hope based forecasting.
@@ -90,18 +97,91 @@ The pack gives the committee arithmetic it can audit in minutes. Separate varian
 - **Reserves spent informally.** Releases without governance records destroy the reserve logic.
 - **Reporting without decision.** Red charts circulated with no options waste the committee meeting.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-6b-evm-control",
+  "mode": "flow",
+  "platform": "PMI Financial Control",
+  "title": "Earned value tracking and cost forecasting loop",
+  "caption": "Comparing planned, earned, and actual performance to forecast total project cost.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "base",
+      "label": "Cost Baseline",
+      "sub": "PV & BAC"
+    },
+    {
+      "id": "ev",
+      "label": "Measure Work",
+      "sub": "EV vs AC"
+    },
+    {
+      "id": "var",
+      "label": "Variance Ratios",
+      "sub": "CPI & SPI"
+    },
+    {
+      "id": "fc",
+      "label": "Forecast & Act",
+      "sub": "EAC, VAC & changes"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Baseline Budget",
+      "note": "Track time-phased Planned Value (PV) summing to Budget at Completion (BAC).",
+      "activeNodes": [
+        "base"
+      ]
+    },
+    {
+      "label": "2. Capture Actuals",
+      "note": "Compare Earned Value (EV of completed work) against Actual Cost (AC) paid.",
+      "activeNodes": [
+        "ev"
+      ]
+    },
+    {
+      "label": "3. Analyze Indexes",
+      "note": "CPI = EV/AC (< 1 means over budget); SPI = EV/PV (< 1 means behind schedule).",
+      "activeNodes": [
+        "var"
+      ]
+    },
+    {
+      "label": "4. Re-forecast",
+      "note": "Calculate Estimate at Completion (EAC) and raise corrective actions before reserves deplete.",
+      "activeNodes": [
+        "fc"
+      ]
+    }
+  ]
+}
+```
 
+:::predict At mid-project, `EV = $400k`, `AC = $500k`, and `PV = $400k`. What do `CPI` and `SPI` indicate?
+`CPI = EV / AC = 0.80` (over budget: earning \$0.80 of value per \$1.00 spent) and `SPI = EV / PV = 1.00` (on schedule). Focus corrective action on cost efficiency and re-forecast **EAC** immediately.
+:::
+
+:::warning Do not assume early cost overruns fix themselves
+A low cumulative CPI is a warning signal, not a universal rule about when performance will recover. PMI library articles discuss historical observations about cumulative CPI stabilization, but they do not prove this laboratory will follow that pattern. Compare several consistent status periods, verify the cost cutoff, and inspect remaining work before choosing a forecast. A one-time excavation invoice can depress one period; repeated labor inefficiency across comparable work packages supports a different conclusion.
+:::
+
+### Pairing earned value with operational reality
+
+Quantitative metrics like `CPI`, `SPI`, and `EAC` flag variances quickly, yet numbers alone never explain root cause. Pair variance trends directly with team insights, supplier status, and scope logs before selecting corrective actions so interventions fix real bottlenecks rather than masking symptoms.
+
+When evaluating scenario options, first identify whether the team operates in a predictive, adaptive, or hybrid environment and which governance threshold applies. Next, compare each candidate action against documented baselines, stakeholder agreements, and verified performance evidence so you pick the proactive, ethical step that protects value rather than patching symptoms temporarily. Document the resulting decision, accountable owner, and follow-up review date inside the appropriate project artifact.
+
+:::exam-lens What the July 2026 ECO tests
 - Decompose variance into cost and schedule effects with causes.
 - Compute and trend CPI and SPI with explanations for governance.
 - Forecast EAC, ETC, and VAC on stated efficiency assumptions.
 - Route reserve releases and funding choices through governance with records.
+:::
 
-## Summary
 
-- Variance analysis separates cost, schedule, and scope effects: keep the named owner, the current evidence, and the next review point together in one record.
-- Indices turn variance into comparable performance signals: keep the named owner, the current evidence, and the next review point together in one record.
-- Forecasting applies performance honestly to remaining work: keep the named owner, the current evidence, and the next review point together in one record.
-- Reserves and governance turn forecasts into decisions: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the finance committee pack with earned value forecast in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+## Source notes
+
+PMI’s current [earned value overview](https://www.pmi.org/blog/earned-value-management) defines the common measures and presents EAC as a current-efficiency projection. PMI’s [earned value practice article](https://www.pmi.org/learning/library/make-earned-value-work-project-6001) discusses progress measurement, forecast assumptions, and historical CPI observations. Treat historical observations as context for investigation, not a guarantee about this project.

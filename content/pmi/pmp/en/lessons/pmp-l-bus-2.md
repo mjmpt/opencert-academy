@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A food manufacturer installs a new packaging line subject to food safety law, labelling rules, machinery safety standards, employment obligations for agency staff, and a retailer audit code stricter than the law in places. The project plan treats compliance as a final inspection. Machinery arrives without conformity documentation in the required language. Agency staffing models breach working time rules on night shifts. The retailer audit fails on traceability records the design never planned to produce. The project manager must confirm every compliance requirement, classify categories, and find threats while design choices are still open.
+:::
 
-## What you need to know
+## Compliance requirements, AI and sustainability
 
 ### Compliance requirements are confirmed per obligation source
 
@@ -52,9 +52,8 @@ Judge threat analysis by whether each requirement lists breach causes with preve
 
 Judge approach decisions by whether each category carries actions, owners, and timing in the plan.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the compliance register with categories and threats and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Mapping regulatory and ethical obligations
 
 Build the compliance register for the packaging line: requirements, categories, threats, and approaches.
 
@@ -82,7 +81,7 @@ The register treats the retailer code at its true weight. Functioning as a licen
 | Regulatory | Machinery conformity | Cannot operate compliantly |
 | Contractual in effect | Retailer audit code | Revenue and listing loss |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Compliance as final inspection.** Design omissions discovered at audit cost redesign instead of review time.
 - **Memory based requirements.** Last project assumptions miss current texts and new obligations.
@@ -90,18 +89,67 @@ The register treats the retailer code at its true weight. Functioning as a licen
 - **Threats unnamed.** Generic awareness succeeds no specialist action at the exact failure mechanism.
 - **One approach for all.** Legal, regulatory, and commercial obligations need different controls and evidence.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-bus-2-compliance-audit",
+  "type": "branch",
+  "title": "Triage AI and sustainability compliance obligations",
+  "prompt": "Respond to emerging regulatory and ethical requirements inside project delivery.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "cp1",
+  "nodes": {
+    "cp1": {
+      "prompt": "A team plans to train an internal AI assistant on customer support transcripts that include personal data. What must happen before training begins?",
+      "choices": [
+        {
+          "label": "Engage privacy/legal leads to assess consent, data minimization, and bias guardrails",
+          "verdict": "best",
+          "outcome": "Responsible AI compliance",
+          "explain": "Address privacy, regulatory obligations, and ethical AI safeguards proactively before processing data."
+        },
+        {
+          "label": "Proceed immediately and ask legal to review after pilot launch",
+          "verdict": "avoid",
+          "outcome": "Severe regulatory exposure",
+          "explain": "Retroactive compliance cannot undo unlawful data processing or reputational harm."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict An engineering lead proposes using a generative AI summarization tool on confidential client contracts to speed up review sprints. What compliance step must precede pilot use?
+Consult legal, privacy, and security leads to verify contract terms, data residency, model retention policies, human-in-the-loop review requirements, and bias monitoring obligations before processing any client data.
+:::
+
+:::warning Embed sustainability and compliance into acceptance criteria
+Treating regulatory, ethical AI, and environmental sustainability obligations as final-week audits guarantees expensive rework. Translate every mandatory standard into testable requirements inside the WBS or product backlog Definition of Done from day one.
+:::
+
+### Tracking AI, privacy, and sustainability obligations together
+
+Under the July 2026 exam outline, compliance reaches beyond classic safety permits into **responsible AI use, data residency, accessibility, and environmental sustainability targets**. Map each obligation to a concrete owner, verification method, and due date inside the compliance register. Treat ethical AI reviews (bias testing, human oversight, transparency notices) as scheduled project work with budgeted effort rather than unpaid side reviews.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Confirm requirements from current source texts with specialist owners.
 - Classify by consequence and evidence type, weighting codes by real effect.
 - Identify breach threats per requirement with preventive actions.
 - Decide an explicit approach per category, timed into the life cycle.
+:::
 
-## Summary
 
-- Compliance requirements are confirmed per obligation source: keep the named owner, the current evidence, and the next review point together in one record.
-- Classification separates legal, regulatory, contractual, and voluntary: keep the named owner, the current evidence, and the next review point together in one record.
-- Threats to compliance are identified per requirement: keep the named owner, the current evidence, and the next review point together in one record.
-- Compliance approach is decided explicitly per category: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the compliance register with categories and threats in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Turn the register into design and procurement checks
+
+For the packaging line, the project manager should not declare a specific hygiene, labeling, machinery, or labor rule applicable from memory. The compliance owner first confirms the jurisdiction, product, equipment, contract, and customer context with qualified counsel or the designated specialist. The register records the source title and version, access date, relevant section, applicability decision, evidence needed, and person who confirmed it. If applicability is unresolved, the status is “confirmation required,” with an owner and due date. A retailer code may be contractually binding for this customer even if it is not legislation. The contract owner checks the signed agreement instead of assigning a universal legal category.
+
+Once confirmed, translate the obligation into a requirement that can be inspected. A cleanability requirement may become a design review checklist and supplier evidence request. A label approval requirement may become a controlled artwork hold point. Traceability may become a test that follows a lot through receipt, production, rework, and dispatch. Each item has a requirement ID, prevention action, verification method, acceptance authority, due date, and evidence location. The project controls lead checks that procurement specifications and work packages refer to the same requirement ID, so a supplier response can be traced to the design decision it supports.
+
+At each design gate, review new supplier documents, process changes, and unresolved applicability questions. A change to a component or production route can invalidate earlier evidence. The owner marks the affected requirement for reassessment and records the reason. Keep an audit trail of who made the applicability decision and which source they used. That makes the register reviewable without pretending that project management has settled a legal interpretation.
+
+All packaging examples and obligation categories in this lesson are illustrative. No jurisdiction, statute, standard clause, required warning, or regulatory approval is confirmed. Legal consequences and classifications must be checked against current authoritative sources by qualified people for the actual project.
+
+## Source note
+
+PMI’s [PMP exam update page](https://www.pmi.org/certifications/project-management-pmp/new-exam) provides exam-version context for the register exercise. Verify applicable legal, regulatory, contractual, and customer requirements against current authoritative sources before accepting a design.

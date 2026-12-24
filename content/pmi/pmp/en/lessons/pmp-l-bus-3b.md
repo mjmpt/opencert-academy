@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 The library migration change board now approves changes weekly, yet complaints persist. Requesters cannot see where their proposals sit. A rejected timetable integration request resurfaces as a corridor promise made by a well meaning team leader. Approved changes reach the supplier but the operations manual still describes the old process, and trainers teach screens that no longer exist. The project manager must communicate change status visibly, implement approved changes completely including documentation, and close the loop so rejected means rejected and approved means built, documented, and trained.
+:::
 
-## What you need to know
+## Communicating approved changes and closing loops
 
 ### Change status is communicated to requesters by name
 
@@ -52,9 +52,8 @@ Judge documentation by whether changed artefacts cite the change record and curr
 
 Judge closure by sampled chain audits with shadow scope explicitly searched for and reported.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the change bulletin and closure audit findings and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Keeping baselines and logs synchronized
 
 Close the communication and documentation gaps in library migration change control.
 
@@ -81,7 +80,7 @@ The bulletin makes status findable faster than rumour, which is the operational 
 | Deferred | Requester with reason | Phase 2 candidate list |
 | Implemented | Trainers and support | Training and config baselines |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Silent queues.** Requesters guessing status build shadow scope around unanswered proposals.
 - **Corridor promises honoured informally.** Verbal scope bypasses impact analysis and funding entirely.
@@ -89,18 +88,36 @@ The bulletin makes status findable faster than rumour, which is the operational 
 - **Documentation lag tolerated.** Divergent truths guarantee someone eventually operates the wrong version.
 - **Closure without audit.** Unsampled chains hide training lag and shadow scope until handover.
 
-## Exam focus
+:::predict After the CCB approves a two-week schedule extension for a regulatory update, one vendor continues delivering against the old date and incurs avoidable rush fees. What breakdown caused this?
+Incomplete change closure. Every approved change must update **all** affected baselines, contracts, schedules, and risk registers, followed by targeted communication confirming acknowledgment from every impacted internal team and external supplier.
+:::
 
+:::warning Archive rejected and deferred changes too
+Keeping a clean rationale for rejected or deferred change requests prevents teams from re-debating the same proposal every sprint and preserves complete audit traceability during project reviews.
+:::
+
+### Synchronizing artifacts after approval
+
+After a decision is recorded, run a quick artifact sweep across the scope baseline, WBS dictionary, schedule, cost baseline, risk register, procurement logs, and communication plan. Verify every downstream vendor and internal lead acknowledges the updated target date in writing. Closing the communication loop cleanly turns a board vote into coordinated execution instead of parallel conflicting plans.
+
+### Quick check across predictive, agile, and hybrid settings
+
+On the July 2026 exam, strong answers consistently follow three disciplined habits regardless of methodology. First, verify current facts inside the relevant artifact (register, baseline, backlog, dashboard, or contract) before escalating or changing course. Second, choose the collaborative, transparent, and proportionate response that engages the right accountable owner rather than issuing unilateral directives. Third, weigh downstream impacts across scope, schedule, cost, quality, risk, sustainability, and responsible AI obligations, and update affected records once a decision is made so every stakeholder stays aligned on verified truth.
+
+:::exam-lens What the July 2026 ECO tests
 - Communicate stage, outcome, and next date to every requester weekly.
 - Implement changes completely: delivery, documentation, training, and configuration together.
 - Version updated documents with change references users can trace.
 - Audit the full chain at closure, hunting shadow scope explicitly.
+:::
 
-## Summary
 
-- Change status is communicated to requesters by name: keep the named owner, the current evidence, and the next review point together in one record.
-- Implementation includes documentation, training, and configuration: keep the named owner, the current evidence, and the next review point together in one record.
-- Documentation reflects changes under version control: keep the named owner, the current evidence, and the next review point together in one record.
-- Change closure audits the whole chain: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the change bulletin and closure audit findings in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Close the week-34 communication loop
+
+At the week-34 bulletin cutoff, the change owner reconciles each status against the signed decision record. CR-014 is approved as a reduced slice for delivery in week 37. The bulletin names the requester, approved scope boundary, delivery owner, next acceptance checkpoint, and the training version that will be issued. It does not imply the excluded historical load was approved. The product owner and supplier lead acknowledge the same scope and target in the project record. If the supplier’s work order still contains the full module, the change owner flags a mismatch before work proceeds.
+
+CR-016 remains deferred as a phase-two candidate with a review in month two. “Deferred” does not authorize design or build work. The requester receives the reason, the review date, and the evidence needed to reconsider it. CR-017 is a corridor promise with no register entry. The manager records the discovered request for traceability, tells the team no work is authorized, and routes it for normal impact analysis. The record should not label the item approved merely because someone made a verbal commitment.
+
+The closure audit found two changes whose training updates lagged. For each, the training owner records the old version, affected learner group, correction date, and evidence that the revised material was issued. The change owner verifies the manual, configuration, training, supplier instruction, and acceptance evidence that apply to that change. A change closes only when its required artefacts and user communication are complete or an authorized exception is recorded. The next audit checks whether the revised checklist caught these gaps.
+
+The week numbers, change IDs, and audit sample are illustrative case facts. PMI’s public [governance practice guide page](https://www.pmi.org/standards/governance) gives general governance context; it does not prescribe this bulletin cadence or closure checklist.
