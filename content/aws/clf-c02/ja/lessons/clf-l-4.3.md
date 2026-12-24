@@ -1,16 +1,58 @@
 ---
 id: clf-l-4.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
 lang: ja
-title: "技術リソースと AWS Support プラン"
-summary: "最新の AWS Support プラン、Trusted Advisor と AWS Health、パートナーと AWS Marketplace、ドキュメントやコミュニティでの調べ方、不正利用の報告方法を解説します。"
+title: "AWS Support と technical resource: Health、Trusted Advisor、help"
+summary: "Support plan、AWS Health event、Trusted Advisor recommendation、公式 help resource を incident evidence に沿って選びます。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["AWS Business Support+", "AWS Enterprise Support", "AWS Unified Operations", "24x7 phone, web, and chat"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+    title: "Developer, Business, and Enterprise On-Ramp end of support (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["January 1, 2027", "throughout 2026", "AWS GovCloud (US) Region"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["save money", "Service Limits category", "all Trusted Advisor checks"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Health API"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/cloud-watch-events-integration.html
+    title: "Configuring Amazon EventBridge for AWS Health (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["specific AWS Health events", "when events change"]
+  - url: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+    title: "What is AWS Marketplace? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["third-party software"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 午前 3 時の checkout outage
+深夜の checkout outage で team は AWS 側の service event、構成上の security recommendation、technical support case を切り分ける必要があります。AWS Health、Trusted Advisor、Support plan と公式 help resource の役割を混同せず、account scope と incident evidence を記録します。
+:::
 
 ある小売チェーンが AWS 上でレジ決済システムを運用しています。先月、午前 3 時にデータベース障害が発生しましたが、同社は Basic Support しか契約していなかったため技術ケースで AWS に連絡できず、朝まで待つしかありませんでした。店舗では 4 時間にわたりカード決済が停止しました。CTO は今、本番環境向けの 24 時間 365 日体制の技術サポート、繁忙期前のアーキテクチャレビューを担当する専任の AWS 窓口、自社リソースに影響する AWS 側インシデントを把握する手段、そしてケースを起票する前にエンジニアが確認すべきリソース一覧を求めています。クラウドマネージャーにそのチケットが割り当てられました。
 
-## 押さえておくべきこと
+## 要件に合う AWS Support plan を選ぶ
 
 ### AWS Support プラン（現行ラインナップ）
 
@@ -21,7 +63,7 @@ summary: "最新の AWS Support プラン、Trusted Advisor と AWS Health、パ
 | **AWS Enterprise Support** | 上記すべてに加え、専任の**テクニカルアカウントマネージャー（TAM）**、ビジネスクリティカルなケースへのより迅速な応答、および AWS Security Incident Response を標準付帯 |
 | **AWS Unified Operations** | ミッションクリティカルな運用向けに最も密接な連携を提供する最上位プラン |
 
-AWS は、従来の **Developer**、**Business**、**Enterprise On-Ramp** プランを 2027 年 1 月 1 日に終了すると発表しています。それらのプランを掲載した古い学習教材は、新規顧客向けの現行情報としては古くなっています。
+AWS は、従来の **Developer**、**Business**、**Enterprise On-Ramp** プランを 2027 年 1 月 1 日に終了すると発表しています。それらのプランを掲載した古い学習教材は、新規顧客向けの現行情報としては古くなっています。AWS GovCloud (US) Region は例外で、従来の 3 プランも引き続き利用できます。Enterprise On-Ramp の既存顧客は、2026 年中の契約更新時や段階的な移行で Enterprise Support に移り、事前にメールで通知を受け取ります。
 
 ### プランの選び方
 
@@ -38,7 +80,7 @@ AWS は、従来の **Developer**、**Business**、**Enterprise On-Ramp** プラ
 
 ### AWS Health
 
-**AWS Health** は、使用中のリソースと AWS サービスの状態を継続的に可視化します。**AWS Health Dashboard** には、1 つの AZ での障害、予定されたメンテナンス、対応が必要な通知など自社アカウントに影響するイベントと、一般的なサービスステータスが表示されます。**AWS Health API** を使えば、イベントを Amazon EventBridge 経由でチャットチャネルへ送るなど、対応を自動化できます。
+**AWS Health** は、使用中のリソースと AWS サービスの状態を継続的に可視化します。**AWS Health Dashboard** には、1 つの AZ での障害、予定されたメンテナンス、対応が必要な通知など自社アカウントに影響するイベントと、一般的なサービスステータスが表示されます。Amazon EventBridge のルールで AWS Health イベントをチャットチャネルなどへ転送できます。AWS Health API への直接アクセスは対象プランの条件を確認します。
 
 ### ケース起票前に答えを探すリソース
 
@@ -75,13 +117,14 @@ AWS は、従来の **Developer**、**Business**、**Enterprise On-Ramp** プラ
 
 ### 午前 3 時のケース起票
 
-新しいプランにより、オンコール担当エンジニアは **Support Center** を開き、技術サポート、対象サービス（Amazon RDS）、本番影響に見合う重要度を選択してケースを起票します。CLI からも起票できます。
+新しいプランにより、オンコール担当エンジニアは **Support Center** を開き、技術サポート、対象サービス（Amazon RDS）、本番影響に見合う重要度を選択してケースを起票します。CLI を使う場合は、起票前に有効なサービスコードとカテゴリコードを取得します。次の参照には AWS Support API を利用できるプランが必要です。取得した値から実際のサービスとカテゴリを選び、重要度は本番影響に応じて決めます。
 
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
 ```
-
-このコマンドが使用する AWS Support API の利用には、有料のサポートプランが必要です。
 
 ### AWS Health イベントのルーティング
 
@@ -114,3 +157,24 @@ aws support create-case --subject "RDS checkout DB unreachable" --service-code a
 - Trusted Advisor はコスト、パフォーマンス、セキュリティ、耐障害性、制限に関する改善提案を行います。
 - AWS Health は自社アカウントに影響する AWS イベントを表示し、自動化にも連携できます。
 - パートナー、Marketplace、ドキュメント、re:Post、Trust and Safety チームがサポート体制を補完します。
+
+## インシデントの調査に必要な情報源を選ぶ
+
+AWS Health は service event と resource status を示し、Trusted Advisor は設定・cost・security recommendation を提供します。technical engineer の回答が必要なら Support plan の case entitlement を確認します。Health event は support engineer response ではなく、recommendation も outage root cause の証明ではありません。
+
+checkout case には account、Region、service/resource ID、発生時刻と timezone、影響 user、直近変更、error rate、復旧状況を記録します。password、access key、顧客 card data を添付しません。最初に公式 documentation/Knowledge Center を検索し、必要なら適切な severity と plan で case を作成します。
+
+## 作業に合った支援を探す
+
+AWS Docs は product configuration、Knowledge Center はよくある troubleshooting、AWS Health は service/account event、Trusted Advisor は recommendation を扱います。AWS Marketplace partner は契約と製品選定の対象で AWS Support case と同じものではありません。RDS resource の予定変更 alert と unencrypted storage recommendation は別 service で確認します。technical case の利用可否は現在の plan と entitlement に依存するため、現行 plan page を確認します。
+
+:::predict 確認前に予測する: manager が RDS resource に影響する AWS scheduled change alert と、unencrypted storage 等の定期 configuration recommendation を求めています。どの service が適し、technical case を開く際に何を確認しますか。
+AWS Health scheduled change event と Trusted Advisor check を使います。technical case の entitlement は現行 AWS Support plan によって確認します。
+:::
+:::warning event、finding、engineer response を混同しない
+AWS Health event は service/resource event、Trusted Advisor finding は recommendation、Support case response は plan に応じた technical support です。各 source の時間範囲と account/Region scope を確認します。
+:::
+:::exam-lens CLF-C02 objective clf-4.3: technical resource と Support option
+- AWS Health は service event、Trusted Advisor は recommendation、AWS Support は plan に応じた case response です。
+- 公式 docs、Knowledge Center、Marketplace の役割を区別し、現在の plan entitlement を確認します。
+:::

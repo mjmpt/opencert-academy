@@ -197,28 +197,31 @@ Windows 共有ドライブ          FSx for Windows File Server     事務所の
 
 ### 契約書のライフサイクルルール
 
-```text
+```json
 {
   "Rules": [
     {
-      "ID": "contracts-10-years",
+      "ID": "contracts-storage-tiers",
       "Filter": { "Prefix": "scans/" },
       "Status": "Enabled",
       "Transitions": [
         { "Days": 30,  "StorageClass": "STANDARD_IA" },
         { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
-      ],
-      "Expiration": { "Days": 3650 }
+      ]
     }
   ]
 }
 ```
 
-```text
-aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod --lifecycle-configuration file://lifecycle.json
+```bash
+aws s3api get-bucket-versioning \
+  --bucket oca-training-archive-example \
+  --query '{Status:Status}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-新しいスキャンファイルは弁護士が使用する間 S3 Standard に保存されます。30 日後に Standard-IA へ移行しますが、ミリ秒単位で読み取り可能です。1 年後には最も安価な Glacier Deep Archive へ移行し、復元には数時間かかります。10 年後には有効期限で削除されます。事務所は弁護士に対し、1 年以上前の契約書には復元リクエストが必要であることを周知します。
+読み取り専用のコマンドで、研修用バケットのバージョニングの状態を調べます。例のルールでは、スキャンを 30 日後に Standard-IA、365 日後に S3 Glacier Deep Archive に移行します。Deep Archive のオブジェクトを参照するには復元リクエストが必要です。本番の削除条件は、記録管理の担当者と保存の起算日と期間を確認してから別途決めます。S3 Lifecycle の日数はオブジェクトの作成時刻を基準とし、契約の締結日や終了日を計算しません。削除防止が必要な場合は、バージョン単位の [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) の保持期限やリーガルホールドを検討します。
 
 ### バックアッププラン
 

@@ -133,7 +133,7 @@ status: draft
       ],
       "activeEdge": "sh->waf",
       "states": {
-        "waf": "SQLi / rate rule"
+        "waf": "SQL インジェクションや過剰なリクエストをルールで制御"
       },
       "badge": "AWS Firewall Manager で Organizations 全体に WAF/Shield ルールを適用"
     },

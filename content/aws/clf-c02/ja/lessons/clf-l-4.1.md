@@ -1,16 +1,46 @@
 ---
 id: clf-l-4.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.1]
 lang: ja
-title: "AWS の料金モデル: オンデマンド、Savings Plans、リザーブド、スポット、専有オプション"
-summary: "ワークロードごとのコンピューティング購入オプションの選び方、前払いと AWS Organizations での割引共有の仕組み、データ転送の課金、ストレージ階層による価格の違いを解説します。"
+title: "AWS pricing model: On-Demand、Savings Plans、Spot、capacity"
+summary: "workload に応じた購入 option、commitment の残余費用、Spot interruption、tenancy と license requirement を評価します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["On-Demand Instances", "Spot Instances", "Dedicated Hosts", "Reserved Instances", "Savings Plans", "Capacity Reservations"]
+  - url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+    title: "What are Savings Plans? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["one or three year period", "All upfront", "Partial upfront", "No upfront"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html
+    title: "How billing works with Reserved Instances (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["pay for the entire term", "upfront, partially upfront, or monthly"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["capacity reservations", "pricing models"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html
+    title: "EC2 Spot Instance interruption notices (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["two-minute warning", "hibernation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 動画分析 workload の compute 更新
+動画分析会社は、平日 1 日 8 時間、20 台の EC2 を使う batch workload を更新します。購入案を比べる際は利用パターン、契約の時間単位 commitment、残る storage/network charge、Spot interruption を一緒に確認します。
+:::
 
 ある動画分析スタートアップは 4 種類のコンピューティングワークロードを運用していますが、請求額が売上より速いペースで増えています。Web API は年間を通じて 24 時間一定の負荷で稼働しています。夜間のバッチジョブは映像を処理するもので、中断されても再開でき、完了時刻に厳密な制約はありません。ライセンス付きデータベースはライセンスがソケット単位でカウントされるため、物理サーバーが必要です。また年に 2 回、大規模な顧客デモを実施するため、その日は特定の 1 つのアベイラビリティゾーンに確実にキャパシティを確保しておく必要があります。財務リードがチケットを起票しました。「各ワークロードについて、要件を満たす最も安価な選択肢と、何にコミットすることになるかを整理してください。」
 
-## 押さえておくべきこと
+## ワークロードの実測値から購入オプションを選ぶ
 
 ### コンピューティング購入オプション
 
@@ -79,7 +109,7 @@ Web API                  24x7 定常稼働、来年コンテナへ     Compute S
 
 ### スポットインスタンスを安全に使う工夫
 
-バッチジョブは動画ファイル 1 本ごとに進捗を保存します。AWS がスポットインスタンスを回収する場合、2 分前の通知を受けて処理中のファイルを完了させ、次のインスタンスが直前のチェックポイントから処理を引き継ぎます。複数のインスタンスタイプを指定しておくことで、余剰キャパシティを確保できる可能性を高めます。
+バッチジョブは動画ファイル 1 本ごとに進捗を保存します。AWS がスポットインスタンスを停止または終了するときの通知は通常 2 分前ですが、通知の配信はベストエフォートです。休止の場合は、通知と同時に休止の処理が始まります。ファイルの処理中も進捗を定期的に保存し、次のインスタンスが直前のチェックポイントから再開できるようにします。複数のインスタンスタイプを指定しておくことで、余剰キャパシティを確保できる可能性を高めます。
 
 ### 請求額の比較
 
@@ -96,7 +126,7 @@ Web API                      100                    72   (Savings Plan)
 ## よくある落とし穴
 
 - **中断可能なバッチジョブをオンデマンドで実行すること。** 大幅な割引が得られるスポットインスタンスが適しています。
-- **停止できない本番データベースをスポットに配置すること。** スポットキャパシティは 2 分前の通知で回収される可能性があります。
+- **停止できない本番データベースをスポットに配置すること。** スポットキャパシティは回収される可能性があります。中断を許容する設計が必要です。
 - **定常利用量を超えるコミットメントを購入すること。** 未使用のコミットメントにも料金が発生するため、ベースラインに合わせてサイズを決めてください。
 - **Dedicated Hosts と Dedicated Instances を混同すること。** ライセンス管理に必要なソケット数とコア数の可視性を提供するのは Dedicated Hosts のみです。
 - **キャパシティ予約を割引オプションだと考えること。** オンデマンド料金でキャパシティを保証する仕組みです。割引を得るには Savings Plan と組み合わせてください。
@@ -116,3 +146,28 @@ Web API                      100                    72   (Savings Plan)
 - スポットは中断可能な処理に最も安価であり、回収前には 2 分前の通知が行われます。
 - Dedicated Hosts はソケット単位のライセンスに対応し、キャパシティ予約は特定 AZ のキャパシティを保証します。
 - インバウンドデータ転送は原則無料、アウトバウンドとリージョン間転送は課金され、ストレージ価格はクラスによって異なります。
+
+## 利用コミットメントと追加費用を分けて見積もる
+
+Savings Plans は対象 compute usage の料金を下げますが、利用されない commitment を無駄にすることがあります。まず 4 週間以上の時間別 usage を見て、最低限継続する量だけを commitment 候補にします。EC2 Instance Savings Plans、Compute Savings Plans、On-Demand、Spot は柔軟性や対象が異なります。Savings Plan は capacity reservation ではなく、discount も請求額の上限ではありません。
+
+On-Demand Capacity Reservation は指定 Availability Zone に capacity を確保する仕組みで、単独では 40% discount を提供しません。Dedicated Instance は host tenancy 分離を提供しますが、per-socket license requirement を自動的に満たす Dedicated Host と同じではありません。license term と placement requirement を別々に確認します。
+
+Spot は interruption を許容できる workload に限ります。checkpoint、retry、job queue を用意し、通知を受けて安全に終了できるかを test します。Spot は常時 capacity 保証ではありません。storage、data transfer、load balancer など compute 以外の費用も月次 estimate に含めます。
+
+## 購入変更を小さな証拠セットで検証する
+
+承認前に Cost Explorer で instance family、Region、時間帯ごとの実利用を確認し、Pricing Calculator で同じ構成を見積もります。購入後は請求明細と Savings Plans utilization/coverage を比較し、予測外の idle commitment や residual cost を調べます。estimate と実績が違う場合は、利用時間、data transfer、storage、license、shared discount eligibility を分けて調査します。
+
+:::predict 確認前に予測する: finance lead が 20 台分の On-Demand Capacity Reservation に 40% discount があると言い、Dedicated Instance で socket 単位 database license 要件を満たすと主張しています。何を訂正しますか。
+Capacity Reservation は指定 AZ の capacity を予約しますが、それ自体で 40% discount を与えません。Dedicated Instance は Dedicated Host と同じ socket/host 可視性を提供しません。割引、capacity、license 条件を分けて確認します。
+:::
+:::warning commitment は請求額の上限ではない
+- Savings Plans は適格 compute usage の料金を下げますが、unused commitment や非 compute charge を消しません。
+- Spot は中断され得ます。checkpoint 可能な job に使い、予測可能な連続 capacity と取り違えないでください。
+- Dedicated Instance と Dedicated Host は同じ tenancy/license control ではありません。
+:::
+:::exam-lens CLF-C02 objective clf-4.1: pricing model を比較する
+- On-Demand は柔軟性、Savings Plans/Reserved Instances は適格な継続利用への割引、Spot は中断可能 workload、Capacity Reservation は AZ capacity 予約です。
+- 購入前に実利用と残余費用を測り、購入後に utilization、coverage、請求差を確認します。
+:::

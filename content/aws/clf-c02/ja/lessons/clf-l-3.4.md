@@ -109,7 +109,7 @@ AWS でデータベースを運用する方法は 2 つあります。
 
 **AWS Database Migration Service (AWS DMS)** は、ソースデータベースから AWS 上のターゲットへデータを移行します。移行中もソースデータベースは稼働し続け、切り替え（カットオーバー）まで DMS が変更を継続的にレプリケートできるため、ダウンタイムを短く抑えられます。**同種移行**（Oracle から Oracle）と**異種移行**（Oracle から Aurora PostgreSQL）の両方に対応しています。異種移行では、**AWS Schema Conversion Tool** や DMS Schema Conversion がスキーマとコードオブジェクトを変換します。
 
-## Purpose-built AWS database decision matrix
+## 用途に合った AWS データベースを選ぶ
 
 DMS は source が online で traffic を受けている間に full load と ongoing change data capture (CDC) を行います。homogeneous migration は Oracle から RDS Oracle のように同一 engine 間で移行します。heterogeneous migration は Oracle から Aurora PostgreSQL などへ移り、schema conversion と application test が必要です。
 

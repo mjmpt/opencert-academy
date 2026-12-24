@@ -186,3 +186,11 @@ aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","
 - Bedrock は foundation model を使う generative AI application、SageMaker AI は custom ML workflow です。
 - managed service を選んでも data scope、output review、escalation の owner は必要です。
 :::
+
+:::warning マネージド AI の結果にも承認責任者が必要
+Textract が読み取った保険金額を元の書類と照合し、差分や未抽出の欄は担当者が確認します。ページ数だけを根拠に保険金の支払いを承認しないでください。
+:::
+
+:::exam-lens clf-3.7 の AI サービス
+書類のテキストやフォーム抽出は Textract、音声の文字起こしは Transcribe、既存の基盤モデルを使う生成 AI アプリは Bedrock、モデルの構築や学習が必要なら SageMaker AI を検討します。
+:::
