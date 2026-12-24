@@ -8,45 +8,58 @@ title: "Initial configuration: prerequisites, claiming, sites, templates, labels
 summary: "Factory resets, firewall prerequisites, organizations and sites, device claiming and onboarding, configuration templates, labels, and WxLAN policies."
 origin: ai-draft
 sources:
-  - url: https://www.mist.com/documentation/ports-enable-firewall/
-    title: "Ports to Enable on Your Firewall (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["TCP 443", "api-ws.mist.com"]
-  - url: https://www.mist.com/documentation/factory-reset-ap/
-    title: "Factory Reset AP (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["Reset button", "DHCP"]
-  - url: https://www.mist.com/documentation/claiming-aps/
-    title: "Claiming APs (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["activation code", "claim code", "QR code"]
-  - url: https://www.mist.com/documentation/config-templates-and-hierarchy/
-    title: "Config Templates and Hierarchy (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["global template", "override"]
-  - url: https://www.mist.com/documentation/wxlan-access-policy/
-    title: "WxLAN Access Policy (Mist Documentation)"
-    checked: 2026-12-08
-    expect: ["WxLAN policies", "user label", "Micro-Segmentation"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/task/ap-factory-reset.html
+    title: "Reset an AP to the Factory-Default Configuration (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Set IP Address to DHCP", "green-off-yellow-off", "valid IP address from the DHCP server"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/ref/firewall-ports-to-open.html
+    title: "Firewall Ports and IP Addresses for Firewall Configuration (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["manage.eu.mist.com (TCP 443)", "api.eu.mist.com (TCP 443)", "api-ws.eu.mist.com (TCP 443)"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/task/inventory-assign-devices-to-sites.html
+    title: "Assign APs to Sites (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Unassigned on the Inventory page", "Organization > Inventory", "Assign to Site"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/task/auto-provision-site.html
+    title: "Automatically Assign Devices to Sites (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["claimed or adopted into your organization", "not yet assigned to a site", "Organization > Admin > Settings"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/concept/configuration-objects.html
+    title: "Configuration Objects and Hierarchy (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["organization", "site", "device"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/task/mist-wlan-template-create-labels.html
+    title: "Using Labels in a WxLAN Policy (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Organization > Wireless | Labels", "site-level policy", "only organization-level labels"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/topic-map/wxlan-policy.html
+    title: "WxLAN Access Policies (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["until it finds a rule where all user labels are satisfied", "network segmentation", "least privilege"]
+  - url: https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/task/add-site.html
+    title: "Configure a Site (HPE Mist)"
+    checked: 2026-12-23
+    expect: ["Configure a Site", "name, time zone, and location"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
+## Clinic launch: AP reset, onboarding, and segmentation
 
 Your team is opening a new regional clinic. Four Mist APs arrived from a test lab with old static IP settings, and two new Juniper EX switches are still in their shipping boxes. Before the Monday clinical go-live, you must reset the lab APs to factory defaults, verify the branch firewall allows Mist Cloud connectivity, create the organization and site structure with site variables, claim and assign all devices, apply a standardized switch and WLAN configuration template, and enforce micro-segmentation between clinical tablets and guest devices using labels and WxLAN policies.
 
-## What you need to know
+## Mist prerequisites, hierarchy, and policy scope
 
 ### Factory defaults and network prerequisites
 
-When reusing a Mist AP from a lab or prior deployment, start by checking its IP settings in the dashboard: if it had a static IP, switch its AP Details IP setting back to **DHCP** before resetting so it can obtain an address on the new LAN. To perform a **hardware factory reset**:
+When reusing a Mist AP from a lab or prior deployment, open `Organization > Access Points`, select the AP, set `IP Address` to **DHCP**, and save before resetting. A reset removes the existing configuration, and the AP must receive a valid DHCP address to reconnect to Mist Cloud. To perform the hardware factory reset:
 
 1. Power off the AP.
-2. Press and hold the **Reset button** while powering the AP back on.
-3. Keep holding until the boot sequence begins (when the green and yellow LEDs start blinking).
+2. Use a thin pointed object to press and hold the **Reset button** while powering the AP on.
+3. Keep holding while the LED blinks red, pauses, and returns to red blinking. Release the button when the LED begins the `green-off-yellow-off` pattern.
+4. After the AP finishes booting, green and yellow blinking means it is attempting to connect to Mist Cloud. Verify it receives an address and appears in the intended organization before claiming or assigning it again.
 
 For a Mist AP, switch, or WAN edge to join and stay connected to the Mist Cloud, the local network must provide:
 
@@ -78,81 +91,60 @@ After devices appear in `Organization > Inventory`, you assign them to a site (`
 2. **Site-level configuration**: Inherits template settings and can **override** specific values for that site (for example, pointing that branch to a local RADIUS server `172.20.1.10`).
 3. **Device-level configuration**: Overrides both the global template and the site configuration for a single switch or AP.
 
-Note one important exception: custom **CLI snippets** on switches are combined rather than purely overwritten, forming a cumulative configuration alongside inherited template settings.
+When reviewing a template change, inspect the rendered configuration and the target device rather than assuming a site override replaced every inherited value. Record the intended owner and scope for each setting so a later device-level change does not silently diverge from the organization baseline.
 
 ### Labels and WxLAN policies
 
-**Labels** are reusable tags that classify users, client devices, or network resources for policies and WLAN targeting. You can create labels at two scopes:
+**Labels** classify users and resources for WLAN policies. Create organization-level labels from `Organization > Wireless | Labels` before building a template policy. The WxLAN policy editor exposes organization-level labels for template rules; do not make a rollout depend on a site-level label appearing in an organization template. Keep any local site labels scoped to their site and verify their availability in the current site policy editor before using them.
 
-- **Organization labels** (`Organization > Labels`): Referenced inside organization-level WLAN Config Templates and policies across multiple sites.
-- **Site labels** (`Site > Labels`): Scoped strictly to that individual site and also populated when you dynamically tag a client or AP from its detail page.
+The available label types depend on whether a label represents a user or a resource. The current policy guide lists user types such as AAA Attribute, Access Point, Wi-Fi Client, and WLAN, and resource types such as Application, Hostname, IP Address, and Port. Choose a type based on the identity or destination the policy must match, then validate the value against a known client or resource.
 
-Items you can label include AAA attributes, Wi-Fi clients (by MAC or name), BLE assets, app clients, WLANs, Access Points, IP addresses, hostnames, and application ports.
+**WxLAN Access Policies** match users on the left with resources on the right, then allow or deny access for segmentation and least privilege. Rules are evaluated from the top down, and the first matching rule is applied. A WLAN template policy takes precedence over a site policy when its rule matches. Put narrow, intentional exceptions ahead of broad rules, and finish with an explicit default decision that matches the use case.
 
-**WxLAN Access Policies** use **User Labels** (source, left side) and **Resource Labels** or built-in resource types (destination, right side) to allow or deny traffic directly at the Mist AP for **micro-segmentation**, role-based access, and **least privilege**. When a wireless client connects to a template-managed WLAN, Mist evaluates **organization-level policies in the Config Template first**; only if no organization policy rule matches does Mist evaluate **site-level WxLAN policies**.
-
-## How it works in practice
+## Day 0 to Day 1 clinic acceptance
 
 Follow this Day 0 to Day 1 sequence to bring the regional clinic online cleanly.
 
-Step 1: Verify the clinic firewall permits outbound `TCP 443` to your regional Mist Cloud endpoints (for Global 01: `manage.mist.com`, `api.mist.com`, `api-ws.mist.com`, and `portal.mist.com`) and confirm DHCP offers leases on the AP management VLAN.
+Step 1: Verify the clinic firewall permits outbound `TCP 443` to the regional Mist endpoints in the current firewall reference. For this EMEA 01 case, check `manage.eu.mist.com`, `api.eu.mist.com`, `api-ws.eu.mist.com`, and `portal.eu.mist.com`. Confirm DNS resolution and a valid DHCP lease from the AP management VLAN. Use FQDN-based rules because vendor endpoint IP addresses can change.
 
-Step 2: Reset the four reused lab APs by holding the **Reset button** while powering them on until the green and yellow LEDs blink, then claim all APs and new EX switches using the order **Activation Code** (`Organization > Subscriptions`) or **QR Code** in the Mist AI app.
+Step 2: For each reused AP, confirm the management VLAN has DHCP, save its address setting as `DHCP`, and perform the documented Reset button sequence. Wait for the post-reset green/yellow cloud-connection blink, then verify the device is visible before claiming it. Claim the new APs and EX switches using the approved **Activation Code** under `Organization > Subscriptions`, individual device claim codes in Inventory, or the Mist AI app QR workflow supported for the device.
+
+:::predict Predict the Inventory state: an AP is in the organization but has not been assigned to a site. What status should the AP show, and what portal action moves it into the clinic site?
+The AP appears as `Unassigned` under `Organization > Inventory`. Select the AP, choose `More > Assign to Site`, select the existing `Clinic-North` site, and confirm the assignment. Then verify that the AP appears under that site and continues to show its actual connection state. A site assignment is not proof of cloud connectivity, so check both scope and status before applying a template.
+:::
 
 Step 3: Create site `Clinic-North` under `Organization > Site Configuration`, define site variables (`SITE_CORP_VLAN = 110`, `SITE_IOT_VLAN = 130`, `SITE_RADIUS_IP = 172.20.10.50`), and assign the claimed devices to `Clinic-North`.
 
 Step 4: Build an organization-level **Config Template** referencing the site variables, attach it to the `Clinic` site group, and override only the local RADIUS server IP at `Clinic-North` if needed.
 
-Step 5: Define Org Labels and a WxLAN Policy (matching the Mist API structure below) so clinical tablets (`User Label: Clinical-Staff`) can reach EHR servers (`Resource Label: EHR-Subnets`) while guest devices are blocked from internal RFC 1918 subnets:
-
-```json
-{
-  "name": "Clinic-Template-WxLAN-Rules",
-  "rules": [
-    {
-      "name": "Allow-Clinical-to-EHR",
-      "src_tags": ["label-clinical-staff"],
-      "dst_allow_wxtags": ["label-ehr-subnets"],
-      "enabled": true,
-      "action": "allow"
-    },
-    {
-      "name": "Isolate-Guest-from-Internal",
-      "src_tags": ["label-guest-users"],
-      "dst_deny_wxtags": ["label-internal-rfc1918"],
-      "enabled": true,
-      "action": "deny"
-    }
-  ]
-}
-```
+Step 5: In the WLAN template policy editor, create organization-level labels for the approved clinical identity and EHR destination. Add an allow rule for `Clinical-Staff` to `EHR-Subnets`, then a deny rule for `Guest-Users` to the approved internal address resources. Keep guest-to-internet access separate from internal-resource access. Confirm the rule order in the visual policy and verify each case with a test client. Mist evaluates the first matching rule, so a broad allow above the guest deny would defeat the intended restriction.
 
 ### Organization-level versus site-level scope
 
 | Feature | Organization level | Site level | Precedence / interaction |
 |---|---|---|---|
 | Config Templates | Defined once, bound to sites/groups | Site settings inherit template values | Site overrides Org; device overrides Site |
-| Labels | Created under `Organization > Labels` | Created under `Site > Labels` | Org labels work in Org templates; Site labels work only on that site |
+| Labels | `Organization > Wireless | Labels` provides labels for WLAN template policy rules | Site context is separate | Confirm label availability in the current policy editor before relying on scope |
 | WxLAN Policies | Configured inside Org Config Template | Configured on the individual Site | Org policy evaluated first; Site policy checked only if no Org rule matches |
 | Site Variables | Referenced inside Org templates (`{{VAR}}`) | Values populated per Site | Lets one template scale across many branch subnets and VLANs |
 
-## Common pitfalls
+## Onboarding and policy mistakes
 
 - **Factory-resetting an AP that still has a static IP in a new DHCP-only VLAN, or forgetting to wait for the green/yellow LED blink.** Always verify DHCP expectations and hold the reset button through power-on until the boot LED pattern starts.
 - **Connecting an AP directly to an ISP modem without a LAN router or DHCP server.** The AP may reach the cloud, yet wireless clients cannot obtain local DHCP addresses or reach local resources.
 - **Assuming site-level WxLAN policies override organization-level policies.** For WxLAN policies, Mist evaluates organization-level Config Template policies first; site-level rules apply only if no organization rule matches.
-- **Trying to reference a Site Label inside an Organization Config Template.** Site labels exist only within their site and cannot be attached to organization-wide WLAN templates.
-- **Forgetting outbound `TCP 443` access to `api-ws.*` or regional cloud hosts.** Allowing only `manage.mist.com` breaks device WebSocket connections or regional cloud instances like `manage.eu.mist.com`.
+- **Assuming a label appears in every policy scope.** The WxLAN template editor exposes organization-level labels. Create and verify the label at the supported scope before publishing the policy.
+- **Forgetting outbound `TCP 443` access to regional WebSocket or device hosts.** Allowing only the admin portal can leave cloud management or device connectivity incomplete. Compare the firewall rules with the current region-specific vendor table and test DNS from the AP management VLAN.
 
-## Exam focus
+## JN0-253 objective checks
 
 - Know the AP hardware factory reset sequence and network prerequisites (DHCP, DNS, PoE, outbound TCP 443 endpoints).
 - Distinguish the three claiming methods (**activation code**, **claim code**, **QR code**) and greenfield claiming vs brownfield adoption.
-- Understand the **Organization -> Site -> Device** configuration inheritance and override hierarchy (including CLI combination behavior).
+- Understand the **Organization -> Site -> Device** configuration hierarchy, and verify how the target object inherits or overrides each setting.
 - Contrast Organization vs Site **Labels** and **WxLAN Access Policies** (Org WxLAN policies evaluate before Site WxLAN policies).
 - Know how **Site Variables** keep organization templates reusable across sites with different subnets or VLAN IDs.
 
-## Summary
+## Clinic rollout decision summary
 
 - Factory-resetting an AP requires holding the Reset button during power-on until the green and yellow LEDs blink.
 - Devices require DHCP/IP, DNS, PoE, and outbound TCP 443 to the regional Mist Cloud endpoints (`manage.*`, `api.*`, `api-ws.*`, `portal.*`).
