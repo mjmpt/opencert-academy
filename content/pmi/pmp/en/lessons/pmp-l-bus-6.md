@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A facilities services company runs forty maintenance contracts with separate teams that repeat the same mistakes contract by contract. One team learns that monthly client meetings without an actions log produce forgotten commitments. Another learns the same lesson two years later at higher cost. Post project reviews happen, notes are filed, and nothing changes because nobody owns converting lessons into updated process assets. The continuous improvement lead must build the loop: capture lessons, update improvement processes, revise the organisational assets teams actually use, and verify the next contracts behave differently.
+:::
 
-## What you need to know
+## Continuous improvement across iterations
 
 ### Lessons learned need capture at the moment of learning
 
@@ -52,9 +52,8 @@ Judge asset updates by whether a new team inherits the lesson inside its standar
 
 Judge verification by whether sampled behaviour and outcomes changed after the asset update.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the improvement loop register and verification sample and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Converting retrospectives into tested changes
 
 Build the continuous improvement loop across the forty facilities contracts.
 
@@ -82,7 +81,7 @@ The register traces one lesson from contract pain to portfolio asset to measured
 | Asset update | Playbook clause v4.2 | New contracts inherit it |
 | Verification | Behaviour sample | Missed actions down 40 percent |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Closure archaeology only.** Lessons harvested months later lose causes, evidence, and owners.
 - **War story capture.** Anecdotes without reusable structure cannot aggregate into patterns.
@@ -90,18 +89,25 @@ The register traces one lesson from contract pain to portfolio asset to measured
 - **Assets never updated.** Learning filed in notes while playbooks stay wrong repeats costs per contract.
 - **Rollout without verification.** Unsampled improvements may be theatre with version numbers.
 
-## Exam focus
+:::predict A team holds energetic sprint retrospectives every two weeks, yet the exact same deployment defects keep recurring three months later. What step is missing?
+Convert retrospective insights into **one or two small, owned, time-boxed improvement actions** inside the next sprint backlog, define how success will be measured, and inspect the outcome at the following retrospective before adding new experiments.
+:::
 
+:::warning Favor small tested experiments over sweeping overhauls
+Continuous improvement works best when teams isolate one bottleneck at a time, test an adjustment, verify the metric improved, and share proven practices with neighboring teams through lessons learned repositories.
+:::
+
+### Sustaining improvement across predictive and agile teams
+
+Continuous improvement belongs in every delivery model, not only Scrum retrospectives. Predictive teams can run concise phase-end lessons workshops, feed process metrics back into organizational templates, and trim redundant status reviews. Track whether each adopted improvement actually moved a concrete indicator (defect escape rate, cycle time, rework hours, or stakeholder satisfaction) before standardizing it across sibling projects.
+
+### Quick check across predictive, agile, and hybrid settings
+
+Use the six-contract sample as a decision gate, not a victory claim. Five of six new contracts met the one-working-day log rule, so compliance is 83% (5 ÷ 6, rounded). Missed actions fell 40%, which is an encouraging outcome, but one contract still missed the behaviour standard. Ask its contract lead whether the delay came from unclear ownership, a meeting template, or a workload exception; assign one corrective action and sample that contract again next month. Keep playbook version 4.2 in force while the evidence is incomplete. At the next quarterly pattern review, compare the repeat sample with the same definition and disclose both the rate and the sample size. Promote the rule as a portfolio asset only when the evidence shows it can be followed across different contract teams, not because one team reports that the new wording feels clearer.
+
+:::exam-lens What the July 2026 ECO tests
 - Capture lessons during delivery in a standard reusable template.
 - Maintain the improvement process itself: owners, cadence, current templates.
 - Convert lessons into versioned organisational assets new teams inherit.
 - Verify by sampled behaviour change and outcome movement, then iterate.
-
-## Summary
-
-- Lessons learned need capture at the moment of learning: keep the named owner, the current evidence, and the next review point together in one record.
-- Improvement processes are updated or lessons stay decorative: keep the named owner, the current evidence, and the next review point together in one record.
-- Organisational process assets carry learning to the next project: keep the named owner, the current evidence, and the next review point together in one record.
-- Improvement is verified by changed behaviour and results: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the improvement loop register and verification sample in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A regional ferry operator plans electric vessel refits across six routes. Diesel prices plunge, a new emissions rule for harbour zones is announced with eighteen month lead time, battery suppliers report cell shortages, and a competing operator receives subsidy for hybrid vessels. The refit backlog was prioritised for passenger comfort three years ago. The project manager must survey the external environment systematically, assess each change impact on scope and backlog, reprioritise with evidence, and keep the survey alive as a repeating governance cycle rather than a one off strategic workshop.
+:::
 
-## What you need to know
+## Evaluating external business environment shifts
 
 ### Surveying covers regulation, technology, markets, and geopolitics
 
@@ -52,9 +52,8 @@ Judge prioritisation by whether reshuffles carry evidence, traced consequences, 
 
 Judge review habits by whether scans recur on cadence and deltas enter backlog decisions on evidence.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the environment survey and backlog reprioritisation and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Adapting plans to market, regulatory and AI change
 
 Survey the ferry operator environment and reprioritise the electric refit backlog on evidence.
 
@@ -82,7 +81,7 @@ The reshuffle shows environmental evidence governing backlog order instead of or
 | Battery shortage | Phased shortest routes | Supplier intelligence |
 | Diesel plunge | Distant savings case weakened | Market price series |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **One off strategy workshops.** Fresh environment reviews filed while markets move quarterly.
 - **Scanning favourite categories.** Price watching that misses regulation rewrites strategy by surprise.
@@ -90,18 +89,23 @@ The reshuffle shows environmental evidence governing backlog order instead of or
 - **Frozen backlogs.** Yesterday priorities delivered punctually into a changed world.
 - **Silent reshuffles.** Undocumented reprioritisation reads as drift and destroys trust in planning.
 
-## Exam focus
+:::predict Halfway through a 12-month product build, a new regional AI transparency regulation takes effect and a competitor launches a lower-priced alternative. What should the project manager do first?
+Evaluate the business case, compliance obligations, risk register, and value hypotheses immediately with the sponsor and product owner. Recommend adaptive adjustments (re-prioritizing features, adding compliance controls, pivoting scope, or stopping gracefully if benefits no longer justify investment).
+:::
 
+:::warning Monitor external signals throughout execution
+Projects never run in a vacuum. Track regulatory shifts, market pricing, supply-chain disruptions, sustainability mandates, and emerging AI capabilities at every phase gate so plans stay aligned with current strategic reality rather than last year's assumptions.
+:::
+
+### Connecting external scans to business value
+
+Schedule lightweight environmental scans ahead of major phase gates and quarterly planning reviews. Evaluate shifts in competitor offerings, supply-chain availability, energy/carbon reporting laws, customer expectations, and emerging AI capabilities. Translate material external shifts into concrete backlog adjustments, risk entries, or formal change requests so the project continues delivering real strategic value rather than executing an obsolete charter.
+
+At the next quarterly review, rank the changes by obligation, benefit, and delivery constraint rather than by how visible they are. The harbour emissions rule has an eighteen-month lead time and changes the compliance case, so harbour routes move ahead of comfort work. Battery supply is constrained, which supports phasing the shortest routes first where smaller packs fit the design; confirm that assumption with the engineering and supplier evidence before releasing orders. The diesel price drop weakens the savings case for distant routes, so retain that work only if its updated benefits justify the capital and schedule. Record the competing hybrid subsidy as evidence for the route-five interim option, then make the route-six cancellation explicit in backlog version 9 with the displaced work and funding consequence. Name a scanning owner for each category and reopen the decision when a regulation date, cell allocation, or price assumption changes. This makes the backlog revision reviewable and reversible on evidence instead of an undocumented reaction to headlines.
+
+:::exam-lens What the July 2026 ECO tests
 - Survey defined categories with named sources, owners, and dates.
 - Assess each change against backlog, cost, schedule, and benefits.
 - Reprioritise openly with evidence and traced consequences through change control.
 - Review continually on cadence and on events, feeding deltas into governance.
-
-## Summary
-
-- Surveying covers regulation, technology, markets, and geopolitics: keep the named owner, the current evidence, and the next review point together in one record.
-- Impact assessment translates change into scope and backlog terms: keep the named owner, the current evidence, and the next review point together in one record.
-- Prioritisation revises the backlog openly and traces consequences: keep the named owner, the current evidence, and the next review point together in one record.
-- Continual review makes environmental scanning a governance habit: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the environment survey and backlog reprioritisation in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

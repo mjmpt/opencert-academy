@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A national bank merges its mortgage operations from two legacy banks into one service during a systems migration. The cultures differ sharply: one bank decides by committee paper, the other by corridor conversation with the accountable executive. Staff hear rumours of branch closures before any official communication. The migration timeline assumes decisions in forty eight hours, while half the workforce waits for formal papers that take two weeks. The project manager must assess the cultural reality, evaluate how the organisational change impacts the project, and determine actions that make delivery possible inside a restructuring organisation.
+:::
 
-## What you need to know
+## Supporting organizational change adoption
 
 ### Culture assessment looks at how decisions really happen
 
@@ -52,9 +52,8 @@ Judge actions by whether decision design, communication, and sequencing all refl
 
 Judge reinforcement by whether post go live metrics show the new decision pattern sustained under normal pressure.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the culture impact assessment and actions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Preparing teams for new ways of working
 
 Assess merger culture in the bank migration and build the impact actions into the project plan.
 
@@ -82,7 +81,7 @@ The assessment treats culture as measurable operating reality rather than atmosp
 | Corridor unrecorded | Audit trail gaps | Log decisions within 1 day |
 | Closure rumours | Advisor attrition risk | Dated facts fortnightly |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Planning against stated process.** Org charts and manuals diverge from corridor reality at every decision.
 - **One culture label.** Merged organisations hold multiple operating systems needing separate maps.
@@ -90,18 +89,23 @@ The assessment treats culture as measurable operating reality rather than atmosp
 - **Silence as communication.** Unanswered questions get worst case answers from unofficial channels.
 - **Go live and abandon.** Unreinforced change reverts to legacy patterns under first pressure.
 
-## Exam focus
+:::predict A newly deployed analytics platform meets every technical acceptance test, yet 70% of regional managers keep exporting data into legacy spreadsheets. What project dimension was underfunded?
+Organizational change management. Pair technical delivery with targeted role-based training, local change champions, executive reinforcement, updated incentives, and accessible support channels so end users actually adopt the new way of working.
+:::
 
+:::warning Readiness assessments beat launch-day surprises
+Measure operational readiness, stakeholder sentiment, and workflow friction weeks before cutover. Addressing resistance early costs a fraction of rescuing low adoption after a mandatory go-live date.
+:::
+
+### Sustaining adoption after go-live
+
+Launching a new workflow or AI-assisted tool is the midpoint of organizational change, not the finish line. Measure adoption metrics at 30, 60, and 90 days post-launch, pair reluctant teams with respected peer champions, remove friction inside training guides, and retire legacy spreadsheets or shadow processes once readiness targets are met so teams commit fully to the new operating model.
+
+For the next migration gate, do not treat the two legacy cultures as one approval queue. Route a high-impact decision through the paper committee and reserve its observed ten-working-day lead time in the gate plan. For an operational decision that the corridor group can make the same day, capture the decision in the project log within one working day so speed does not remove traceability. The current plan assumed forty-eight hours; that assumption is disproved by the observed paper route, so the five-day buffer per gate is only a partial mitigation and needs an owner to test whether it protects the test window. Retention actions for the fourteen scarce advisors should be checked before branch-review rumours accelerate departures. Track weekly latency against the two-day month-six target and report the group and sample behind each result. If the trend misses the target, adjust decision authority or sequencing with the accountable sponsor rather than relabelling a late approval as a team performance problem.
+
+:::exam-lens What the July 2026 ECO tests
 - Assess culture from observed decisions and information flows per group.
 - Trace organisational change impacts onto project variables with actions and owners.
 - Design decisions, communication, and sequencing around cultural reality.
 - Reinforce with post go live metrics until the new pattern sustains.
-
-## Summary
-
-- Culture assessment looks at how decisions really happen: keep the named owner, the current evidence, and the next review point together in one record.
-- Change impact evaluation connects restructuring to project variables: keep the named owner, the current evidence, and the next review point together in one record.
-- Actions blend pace, communication, and decision design: keep the named owner, the current evidence, and the next review point together in one record.
-- Reinforcement sustains the new pattern after go live: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the culture impact assessment and actions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
