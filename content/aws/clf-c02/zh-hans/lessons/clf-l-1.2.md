@@ -1,119 +1,166 @@
 ---
 id: clf-l-1.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.2]
 lang: zh-hans
 title: "在 AWS 上做好架构设计：Well-Architected Framework 的六大支柱"
-summary: "卓越运营、安全性、可靠性、性能效率、成本优化和可持续性，它们背后的设计原则，以及 Well-Architected 审查如何将发现转化为改进措施。"
+summary: "卓越运营、安全性、可靠性、性能效率、成本优化和可持续发展，以及它们背后的设计原则和 Well-Architected 审查如何将发现转化为改进。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    title: "AWS Well-Architected Framework (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["secure, reliable, efficient, cost-effective, and sustainable"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html
+    title: "CLF-C02 exam guide, Domain 1: Cloud Concepts"
+    checked: 2026-11-24
+    expect: ["Well-Architected"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/get-workload.html
+    title: "get-workload (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Get an existing workload", "ReviewOwner"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_ListAnswers.html
+    title: "ListAnswers API and error responses (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ResourceNotFoundException", "The requested resource was not found"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/wellarchitected/list-answers.html
+    title: "list-answers (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["List of answers for a particular workload and lens", "PillarId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 牙科预约平台故障复盘
+一个面向牙科诊所的 SaaS 预约平台在一个季度内发生了两次重大故障：一名疲劳的工程师在凌晨 02:00 手动点击控制台弄坏了负载均衡器，另一台没有备用节点的单机数据库发生故障，导致耗时五小时从备份恢复。与此同时，尽管流量持平，每月的 AWS 账单却上涨了 40%。运行一次 **AWS Well-Architected Framework** 审查可以将每个缺口归类到**六大支柱**，并把架构权衡转化为有优先级的修复项。
+:::
 
-一家软件公司向牙科诊所销售预约应用。上个季度发生了两次中断事故。第一次是一名疲惫的工程师在凌晨 2 点手动修改负载均衡器导致的。第二次是因为单台数据库服务器在没有备用实例的情况下发生故障，从备份恢复耗时五个小时。同一季度内，流量保持平稳，但月度 AWS 账单却增长了 40%。CTO 开了一张工单：“对照 AWS Well-Architected Framework 审查预约应用工作负载，按支柱列出发现的问题，并提出最有价值的三项修复方案。”
+## AWS Well-Architected Framework 的六大支柱
 
-## 核心知识
+**AWS Well-Architected Framework** 指导团队构建**安全、可靠、高效、经济且可持续**的云系统。请熟记全部六大支柱，并能判断每项故障或最佳实践归属哪一支柱：
 
-### 该框架是什么
+| 支柱 | 核心关注点 | 典型设计原则与实践 | 牙科预约平台发现 |
+|---|---|---|---|
+| **1. Operational Excellence（卓越运营）** | 运行和监控系统；持续改进流程 | 运维即代码、**频繁、小型、可逆的变更**、完善运行手册、从无指责的事后复盘中学习 | 凌晨 02:00 在控制台手动修改生产负载均衡器 |
+| **2. Security（安全性）** | 保护数据、身份与系统 | 稳固的身份基础（最小权限、MFA）、通过日志实现可追溯性、多层防护、传输与静态加密 | 三名工程师共用同一个管理员登录账号 |
+| **3. Reliability（可靠性）** | 从故障中自动恢复并满足需求 | 测试恢复流程、**自动从故障中恢复**、跨多 AZ 水平扩展、停止猜测容量 | 单机数据库无 Multi-AZ 备用；从未测试备份恢复 |
+| **4. Performance Efficiency（性能效率）** | 随需求演进高效利用计算资源 | 普及先进技术（托管/无服务器）、几分钟内全球化部署、试验合适的资源类型 | 为降低延迟选择最优计算与存储层级 |
+| **5. Cost Optimization（成本优化）** | 避免不必要支出并交付业务价值 | 实施云财务管理、采用消费模式、衡量整体效率、right-sizing 并停止空闲资源 | 开发/测试实例 24x7 运行；流量持平但账单上涨 40% |
+| **6. Sustainability（可持续发展）** | 最小化云工作负载对环境和能源的影响 | 最大化资源利用率、采用托管/共享服务、选择高效硬件、删除无用数据与日志 | 将原始日志无限期保留在热存储中 |
 
-**AWS Well-Architected Framework** 是一套用于在云中构建和运行工作负载的设计原则、评估问题与最佳实践。AWS 将其目标描述为帮助您构建安全、可靠、高效、具成本效益且可持续的系统。该框架分为**六大支柱**。审查是一场围绕各支柱之间权衡取舍的讨论，而不是通过或不通过的审计。例如，增加第二个 Availability Zone 会提高可靠性，同时也会增加成本，团队需要决定这种权衡是否值得。
+## 跨支柱的核心云设计原则
 
-### 六大支柱
+- **面向故障设计**：假定磁盘、实例和 AZ 都会发生故障，并在架构中加入自动故障转移。
+- **解耦组件**：在各层之间放置队列（如 Amazon SQS），防止慢速消费者拖垮前端。
+- **实现弹性并并行思考**：使用多台尺寸合适的实例水平扩展，而不是购买一台超大服务器。
+- **自动化**：通过 Infrastructure as Code 和 CI/CD 流水线部署，确保每次变更都可重复、可回滚。
 
-| 支柱 | 关注点 | 典型实践 |
-|---|---|---|
-| **卓越运营** | 运行和监控系统，持续改进流程 | 进行小规模、高频次、可回滚的变更。自动化部署。开展事后复盘 |
-| **安全性** | 保护数据、系统和资产 | 最小权限、通过日志实现可追溯性、加密、逐层防护 |
-| **可靠性** | 从故障中恢复并满足需求 | 自动恢复、水平扩展、经过测试的备份与故障转移 |
-| **性能效率** | 随需求变化高效利用资源 | 选择合适的资源类型、使用托管与无服务器服务、测试新选项 |
-| **成本优化** | 避免不必要的开支 | 仅按使用量付费、衡量支出、合理调整规模、关闭闲置资源 |
-| **可持续性** | 降低环境影响 | 提高资源利用率、选择高效硬件与托管服务、仅保留必要数据 |
+## 使用免费的 AWS Well-Architected Tool 开展审查
 
-### 卓越运营
-
-这一支柱关注您日常如何运行工作负载。变更应通过代码和流水线执行，而不是手动点击控制台。每次变更应保持小规模，以便轻松回滚。团队应编写运行手册、监控指标，并在事故后开展无指责复盘，避免同类故障再次发生。凌晨 2 点的负载均衡器变更就是典型的卓越运营问题。
-
-### 安全性
-
-安全性支柱关注您如何保护身份、数据和基础设施。核心理念包括基于最小权限的稳固身份基础、通过日志记录实现可追溯性、在每一层（网络、实例、应用、数据）实施安全防护、传输中与静态数据加密，以及针对安全事件做好准备。安全性也是责任共担模型与架构设计的交汇点：AWS 保护底层基础设施，您保护构建在其上的内容。
-
-### 可靠性
-
-可靠性意味着工作负载在需要时能够按预期运行，并在出现故障时能够恢复。相关实践包括跨多个 Availability Zones 运行、自动替换故障组件、通过水平扩展替代单台大型服务器，以及在真正需要之前测试恢复流程。单台数据库服务器属于可靠性问题。
-
-### 性能效率
-
-这一支柱关注您是否为任务选择了合适的资源，并随着需求和服务的演进持续评估。无服务器服务和托管服务通常能省去调优服务器的工作。使用靠近用户的 Regions 和边缘站点可以降低延迟。在云端测试新实例类型的成本很低，因此团队应主动验证。
-
-### 成本优化
-
-成本优化意味着只为能够产生价值的资源付费。相关实践包括按工作负载衡量成本、合理调整规模、选择合适的定价模型、停止闲置资源以及将成本归属到负责人。流量平稳而账单增长 40%，直接指向这一支柱。
-
-### 可持续性
-
-可持续性是最新的支柱。它关注工作负载对环境的影响：最大化利用率以用更少的服务器完成同等工作、使用共享基础设施的托管服务、选择高能效硬件，以及删除不再需要的数据。许多可持续性实践同时也能节省资金。
-
-### 考试中常考的设计原则
-
-- **面向故障设计**：假设任何组件都可能发生故障，并规划自动恢复机制。
-- **解耦组件**：在 Web 层与订单处理程序之间引入队列，这样处理程序变慢时不会拖垮整个网站。
-- **实现弹性**：随需求自动扩展和缩减，而不是按峰值固定配置。
-- **并行思维**：多台小型实例往往优于单台大型实例。
-- **自动化**：使用基础设施即代码和流水线，确保环境可重复构建。
-
-### AWS Well-Architected Tool
-
-控制台中的 **AWS Well-Architected Tool** 可免费使用。您定义一个工作负载，回答每个支柱的问题，工具便会列出高风险和中等风险问题，并附上改进指南链接。**Lenses** 则针对特定类型的工作负载（例如无服务器或 SaaS）补充专门的问题。
-
-## 实践运作方式
-
-团队在 Well-Architected Tool 中完成审查并整理出如下结果。
+AWS Management Console 中的 **AWS Well-Architected Tool** 是**免费**的，并支持专门的 **Lenses**（如 Serverless、SaaS 或 Generative AI）。审查是一种建设性的架构对话，而非通过/失败的审计，它会识别**高风险问题（HRIs）**，记录有意的支柱权衡，并通过已保存的 **milestones** 跟踪进展。
 
 ```text
-Workload: booking-app (production, eu-west-1)
-Review date: change window 14
-
-Pillar                   Finding                                   Risk
-Operational excellence   Manual console changes in production      High
-Reliability              Single database instance, no standby      High
-Reliability              Restore from backup never tested          Medium
-Cost optimization        Dev and test instances run 24x7           High
-Cost optimization        Instances sized for last year's peak      Medium
-Security                 Shared admin user for three engineers     High
-Sustainability           Old log files kept forever in hot storage Medium
-
-Top three fixes
-  1. Database: enable a Multi-AZ standby          (reliability)
-  2. Changes: deploy only through templates       (operational excellence)
-  3. Schedule dev and test to stop at night       (cost optimization)
+预约应用 Well-Architected 审查前三项修复：
+1. Reliability:            启用 Multi-AZ 备用数据库并每季度开展恢复演练（权衡：接受更高的数据库成本）
+2. Operational Excellence: 用经过审查的 Infrastructure as Code 流水线替代控制台手动操作
+3. Cost Optimization:      在非工作时间自动停止开发/测试环境
+下一冲刺（Security）：      停用共享管理员登录 -> 个人 IAM Identity Center 账号 + MFA
 ```
 
-### 为何优先这三项
+## 在确定修复优先级前先核实诊所审查记录
 
-CTO 要求最具价值的修复。Multi-AZ 备用实例消除了五小时宕机的根源。基于模板的变更消除了凌晨 2 点宕机的根源，并让每次变更都可审查。在非办公时间自动停止开发与测试环境一步即可削减大部分成本增长。共享管理员用户同样属于高风险问题，因此安全负责人将其排入下一个迭代，改为独立身份并启用 MFA。
+Well-Architected Tool 会为指定工作负载记录审查答案。只读检查可以先确认诊所团队查看的是目标工作负载，再仅检查 Reliability 支柱的答案摘要。以下 fixture 使用虚构 ID 和本地模拟输出。这些命令不会更新工作负载、修改答案、创建 milestone 或向 AWS 发送请求。在真实账号中，请使用获批的只读身份并在依赖结果前核对 Region 和负责人。
 
-### 团队记录的权衡取舍
+```oca-lab
+{
+  "id": "clf-l-1-2-wellarchitected-terminal",
+  "type": "terminal",
+  "title": "检查诊所的 Well-Architected 审查记录",
+  "prompt": "确认 us-east-1 中的 Dental Booking Platform 工作负载与负责人。随后仅列出 Well-Architected lens 下 Reliability 支柱的答案摘要。",
+  "trademark": "基于 AWS CLI 文档的本地模拟 AWS CLI fixture。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 Amazon Web Services 无关，亦未获其背书。",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "AWS CloudShell 只读审查",
+  "envBadge": "本地模拟 fixture",
+  "welcome": "诊所审查快照。预期工作负载：Dental Booking Platform，负责人 Clinic Cloud Team，Region 为 us-east-1。不会发送任何 AWS 请求。",
+  "helpText": "任务 1 确认工作负载名称、负责人和部署 Region。任务 2 读取当前审查中的 Reliability 答案。两个任务都不会创建 milestone 或修改 AWS。",
+  "commands": {
+    "aws wellarchitected list-answers --region us-west-2 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "An error occurred (ResourceNotFoundException) when calling the ListAnswers operation: Workload not found in us-west-2.",
+    "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"security\",\n      \"QuestionId\": \"clinic-access-review-01\",\n      \"QuestionTitle\": \"Review workload access\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}"
+  },
+  "tasks": [
+    {
+      "id": "verify-clinic-workload",
+      "prompt": "任务 1：识别诊所工作负载。确认 WorkloadId 为 fixture ID，WorkloadName 为 Dental Booking Platform，ReviewOwner 为 Clinic Cloud Team，且 AwsRegions 包含 us-east-1。",
+      "hint": "aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload.{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment}' --output json",
+      "accept": [
+        "^aws wellarchitected get-workload --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --query 'Workload\\.\\{WorkloadId:WorkloadId,WorkloadName:WorkloadName,ReviewOwner:ReviewOwner,AwsRegions:AwsRegions,Environment:Environment\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"WorkloadName\": \"Dental Booking Platform\",\n  \"ReviewOwner\": \"Clinic Cloud Team\",\n  \"AwsRegions\": [\n    \"us-east-1\"\n  ],\n  \"Environment\": \"PRODUCTION\"\n}",
+      "success": "工作负载名称、负责人、ID 和 Region 与诊所工单一致。这确认了查询对象，但并不证明架构已经符合相应支柱的最佳实践。",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "请先验证工作负载名称和审查负责人，再查询该 ID 和 Region 下的支柱答案。"
+        },
+        {
+          "match": "^aws wellarchitected get-workload",
+          "why": "请保持准确的工作负载 ID、us-east-1 Region 和查询字段，以便核对名称、负责人和范围。"
+        }
+      ]
+    },
+    {
+      "id": "inspect-reliability-answers",
+      "prompt": "任务 2：完成身份核对后，列出该工作负载在 Well-Architected lens 下 Reliability 支柱的答案并查看返回的风险值。",
+      "hint": "aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries[].{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk}}' --output json",
+      "accept": [
+        "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id reliability --query '\\{WorkloadId:WorkloadId,LensAlias:LensAlias,AnswerSummaries:AnswerSummaries\\[\\]\\.\\{PillarId:PillarId,QuestionId:QuestionId,QuestionTitle:QuestionTitle,IsApplicable:IsApplicable,Risk:Risk\\}\\}' --output json$"
+      ],
+      "output": "{\n  \"WorkloadId\": \"a1b2c3d4e5f678901234567890abcdef\",\n  \"LensAlias\": \"wellarchitected\",\n  \"AnswerSummaries\": [\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-recovery-review-01\",\n      \"QuestionTitle\": \"Test recovery procedures\",\n      \"IsApplicable\": true,\n      \"Risk\": \"HIGH\"\n    },\n    {\n      \"PillarId\": \"reliability\",\n      \"QuestionId\": \"clinic-change-review-02\",\n      \"QuestionTitle\": \"Manage change automation\",\n      \"IsApplicable\": true,\n      \"Risk\": \"MEDIUM\"\n    }\n  ]\n}",
+      "success": "查询范围已限定在 Reliability 并返回两条模拟答案摘要。HIGH 和 MEDIUM 是审查风险评级，并非停机概率、测试结果或控制有效性的证明。设定修复优先级前请先阅读完整答案与佐证材料。",
+      "diagnostics": [
+        {
+          "match": "^aws wellarchitected list-answers --region us-west-2",
+          "why": "该工作负载 ID 属于 us-east-1。us-west-2 的 ResourceNotFoundException 无法说明正确 Region 中的 Reliability 答案。"
+        },
+        {
+          "match": "^aws wellarchitected list-answers --region us-east-1 --workload-id a1b2c3d4e5f678901234567890abcdef --lens-alias wellarchitected --pillar-id security",
+          "why": "Security 是另一个支柱。本任务需要 Reliability 证据，请使用 --pillar-id reliability。"
+        },
+        {
+          "match": "^aws wellarchitected list-answers",
+          "why": "请保留已验证的工作负载 ID、Region、官方 wellarchitected lens 别名、reliability 支柱及五个所需摘要字段。"
+        }
+      ]
+    }
+  ]
+}
+```
 
-备用数据库大致会使数据库成本翻倍，这与成本优化方向相反。团队接受这一成本，因为宕机给诊所带来的损失更大。他们将其记录在审查结果中，使之成为明确决策而非意外。修复完成后，团队再次运行审查并在工具中保存为里程碑，以展示改进进展。
+这两个命令回答的问题不同。`get-workload` 核对工作负载记录，包括名称、审查负责人及关联的 AWS Regions。`list-answers` 返回所选 lens 的摘要，含 `PillarId`、`QuestionTitle`、适用性及 `HIGH` 或 `MEDIUM` 等风险值。模拟输出中的 `QuestionId` 为虚构诊所 fixture ID，而非 AWS 官方最佳实践 ID。`HIGH` 评级提示需要深入调查，但不是故障概率，也不替代恢复测试。对于数据库问题，诊所仍需开展受控恢复演练，记录恢复时间并验证示例预约数据。
 
-## 常见误区
+## 将六大支柱发现转化为有序变更计划
 
-- **将加密和最小权限归入可靠性。** 它们属于安全性。可靠性关注从故障中恢复和满足需求。
-- **遗漏可持续性。** 它是第六大支柱，在列举时最容易被忘掉。
-- **把审查当成审计。** 它是一次结构化讨论，旨在产出改进计划，且该工具本身免费。
-- **混淆性能效率与成本优化。** 为提升速度选择合适实例类型属于性能效率。用更少花费获得同样结果属于成本优化。
-- **试图一次性修复所有问题。** 框架鼓励优先处理高风险问题，并接受合理的权衡取舍。
+诊所团队不应将每条审查答案都视为同等紧急的任务，而应按客户影响、发生概率和降低风险所需时间排序，并为每项指定负责人和验收证据。本次故障的第一冲刺聚焦可靠性，因为耗时五小时的数据库恢复直接阻断预约。团队在隔离环境中测试从近期备份恢复，确认示例预约与审计记录完整后，再安排 Multi-AZ 架构变更。备用节点可以减轻单个 AZ 故障的影响，但不能替代备份和恢复测试。
 
-## 考试重点
+第二优先级是卓越运营。造成凌晨 02:00 故障的负载均衡器变更应迁移到经过审查的 Infrastructure as Code 流水线，并在测试环境验证后发布，同时保留回滚至上一个已知良好版本的能力。第三优先级是调查流量持平却上涨 40% 的账单，借助 Cost Explorer 按服务、账号或标签分组排查空闲开发实例、存储增长和异常数据传输。
 
-- 能够说出六大支柱的名称，并将实践或审查发现准确对应到所属支柱。
-- 识别面向故障设计、解耦、弹性和并行思维等设计原则。
-- 知道 Well-Architected Tool 是一项用于开展审查的免费控制台服务。
-- 理解各支柱之间可能存在冲突，审查过程会记录权衡决策。
-- 识别提高利用率和采用托管服务等可持续性实践。
+安全性与可持续发展同样需要跟踪行动项：安全方面用个人身份、MFA 和最小权限角色替换共享管理员账号，并通过 CloudTrail 验证不同身份的操作记录；可持续发展方面为原始日志设定保留期限，确认旧数据转移或过期后查询仍满足需求；性能效率方面针对代表性预约搜索开展负载测试，避免仅凭 CPU 指标盲目升级实例。
 
-## 总结
+:::predict 先预测再查看：团队新增了一台 Multi-AZ 备用数据库以提高实例或可用区故障后的恢复能力，同时接受估算成本翻倍。这是哪两个支柱之间的有意权衡？哪个免费 AWS 控制台工具可记录该决策与后续 milestones？
+**Reliability（提升）**与 **Cost Optimization（权衡牺牲）**，可通过免费的 **AWS Well-Architected Tool** 进行记录与里程碑跟踪。
+:::
 
-- Well-Architected Framework 包含六大支柱：卓越运营、安全性、可靠性、性能效率、成本优化和可持续性。
-- 每个支柱都有对应的设计原则和审查问题；审查用于发现高风险与中风险项。
-- 手动且高风险的变更属于卓越运营问题；单点故障属于可靠性问题。
-- 闲置或过度配置的资源属于成本问题，通常也是可持续性问题。
-- 免费的 Well-Architected Tool 用于记录审查、风险、改进计划和里程碑。
+:::warning Well-Architected 常见考试陷阱
+- **将加密或 IAM 归入 Reliability**：身份、日志和加密属于 **Security**；故障转移、备份和恢复属于 **Reliability**。
+- **遗忘 Sustainability**：它是第六大支柱，常出现在最大化利用率、删除陈旧数据或选择节能实例的题目中。
+- **混淆 Performance Efficiency 与 Cost Optimization**：为降低延迟选择更快或更合适的计算/无服务器资源属于 **Performance Efficiency**；在同等业务产出下降低支出属于 **Cost Optimization**。
+:::
+
+:::exam-lens CLF-C02 第 1 域（clf-1.2）检查点
+- 熟记全部**六大支柱**：**Operational Excellence**、**Security**、**Reliability**、**Performance Efficiency**、**Cost Optimization** 和 **Sustainability**。
+- 准确匹配实践：运维即代码/小型可逆变更 -> **Operational Excellence**；经过测试的故障转移与 Multi-AZ -> **Reliability**；最小权限与加密 -> **Security**；提高利用率与清理无用数据 -> **Sustainability**。
+- 牢记 **AWS Well-Architected Tool** **免费**，支持 **Lenses**，可识别高/中风险问题并记录权衡与 milestones。
+:::

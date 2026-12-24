@@ -1,121 +1,164 @@
 ---
 id: clf-l-4.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.2]
 lang: zh-hans
-title: "账单与成本管理：Budgets、Cost Explorer、Pricing Calculator、Organizations 与标签"
-summary: "在构建前估算成本，在超支前发出告警，在事后进行分析，并使用 AWS Organizations 和成本分配标签将一份账单拆分到多个账户和项目。"
+title: "AWS 账单控制：估算、告警、分析与分摊"
+summary: "用 Pricing Calculator 规划成本、用 Budgets 设定阈值、用 Cost Explorer 分析趋势，并通过已激活的成本分配标签实现跨账号分摊。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+    title: "Managing your costs with AWS Budgets (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["actual", "forecasted", "budgeted amount"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html
+    title: "Analyzing your costs and usage with AWS Cost Explorer (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["view and analyze your costs and usage", "forecasted costs"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html
+    title: "Generating estimates with Pricing Calculator (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["estimate your planned cloud costs", "purchase commitments"]
+  - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
+    title: "Configuring budget actions (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["run an action on your behalf", "manual approval"]
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html
+    title: "Activating user-defined cost allocation tags (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["management account", "up to 24 hours"]
+  - url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html
+    title: "Consolidated billing for AWS Organizations (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["consolidated billing"]
+  - url: https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html
+    title: "Control Your AWS Costs (AWS tutorial)"
+    checked: 2026-12-24
+    expect: ["Monthly cost budget", "budgeted amount"]
+  - url: https://aws.amazon.com/terms/
+    title: "AWS Site Terms"
+    checked: 2026-12-24
+    expect: ["CC-BY-SA-4.0"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["billing", "budget", "cost management"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/budgets/describe-budget.html
+    title: "AWS CLI reference: describe-budget"
+    checked: 2026-12-24
+    expect: ["--account-id", "--budget-name"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 科研经费成本意外
+一所大学为不同科研课题维护了三十个 AWS 成员账号。长周末后，某个实验室发现一项 GPU 实验运行时间远超预期。财务部门需要估算替换集群成本、在超支前向实验室告警、在月底解释账单并按课题分摊支出。每个问题都对应不同的工具；本课仅做只读审查与安全演练，不会创建真实预算或修改账单设置。
+:::
 
-某大学 IT 部门在 AWS 上为 30 个研究团队托管项目。每个团队都有自己的账户和科研经费。上个月，一个团队在假期周末忘记关闭 GPU 集群，四天内花光了整个季度的预算。直到账单寄来才有人发现。IT 经理收到财务办公室的工单："为每个团队在项目开始前提供估算，在资金耗尽前发出告警，提供每月谁花了多少钱的报告，并生成一份可以公平分摊的账单。"
+## 在每个计费阶段使用正确的工具
 
-## 核心知识
+| 工单问题 | 工具 | 提供什么 | 不做什么 |
+|---|---|---|---|
+| “这套规划架构大概要花多少钱？” | **AWS Pricing Calculator** | 基于服务、Region、用量、折扣与购买假设的建模估算 | 不展示账号实际账单，也不保证真实用量 |
+| “实际或预测成本是否接近阈值？” | **AWS Budgets** | 针对成本、用量、预留和 Savings Plans 的阈值告警与可选操作 | 预算并非硬性消费封顶，通知发出时费用仍可能继续增加 |
+| “上月变动由哪个账号、服务、Region 或标签驱动？” | **AWS Cost Explorer** | 面向成本与用量的交互视图、过滤、分组、趋势与预测 | 并非发送预算阈值通知的工具 |
+| “哪些明细账单行支持内部分摊？” | **AWS Cost and Usage Report (CUR) 或 Data Exports** | 用于报表与分析的详细计费和用量数据 | 不替代预算或阈值设置 |
+| “账号如何分组与统一开票？” | **AWS Organizations** | 成员账号、OU、合并计费与策略护栏 | 合并计费不会合并成员账号的资源或权限 |
+| “某项资源的费用归属哪个课题？” | **成本分配标签或账号标签** | 用于对符合条件账单记录分组的已激活维度 | 普通资源标签不会自动成为生效的计费维度 |
 
-### 构建前、运行中与事后
+## 在资源配置前完成估算
 
-成本工具遵循一条清晰的时间线。请掌握每个工具对应的阶段。
+实验室申请新的计算集群、数据库、存储与出站传输。估算者应记录 Region、实例系列与数量、预期时长、存储容量、数据传输以及计划中的 Savings Plan 或 Reserved Instance 覆盖，并把保存的估算链接和假设清单附在架构工单上。比较备选方案时每次仅调整一项假设，确保不会因漏算数据库 I/O 或出站流量而误判成本。
 
-| 阶段 | 问题 | 工具 |
-|---|---|---|
-| **构建前** | 这套架构将花费多少？ | **AWS Pricing Calculator** |
-| **月中运行期间** | 我们是否即将超支？ | **AWS Budgets** |
-| **事后分析** | 钱花在哪里了，趋势如何？ | **AWS Cost Explorer** |
-| **详细分析数据** | 用于自建报表的逐行明细 | **AWS Cost and Usage Report** 与数据导出 |
-| **组织结构** | 如何对账户分组并拆分账单？ | **AWS Organizations**、成本分配标签、成本类别 |
+## 将预算配置为告警控制
 
-### AWS Pricing Calculator
+官方教程展示了 **Use a template (simplified)** 路径与 **Monthly cost budget** 模板。下方无需提交表单即可检查真实界面控件。示例截图中的 **$100.00** 金额与邮箱仅作演示用途，切勿直接复制到真实账号中：`$100.00` 并非支出上限或审批额度，截图展示了实际 85%、实际 100% 和预测 100% 的默认告警设置。
 
-**AWS Pricing Calculator** 为计划中的架构构建**估算**。您添加服务、选择区域并输入使用量，它会显示每月和每年的费用。您可以对项目分组、保存估算并分享链接。它使用公开定价，因此在任何资源创建之前即可使用。每份研究提案都会附带一份估算。
-
-### AWS Budgets
-
-**AWS Budgets** 允许您设置成本或使用量额度，并在实际支出或**预测**支出超过阈值（例如月度预算的 80%）时，通过电子邮件或 Amazon SNS 接收**告警**。预算类型包括成本预算、使用量预算、Savings Plans 预算和 Reserved Instance 预算。**Budget actions** 可以自动响应，例如应用限制性 IAM 策略或停止特定 EC2 实例。预测告警原本可以在 GPU 集群启动的第一天就发现问题。
-
-### AWS Cost Explorer
-
-**Cost Explorer** 以图表和表格形式展示过去的成本和使用情况，支持按服务、账户、区域、标签等维度筛选和分组。它可以预测未来支出，并提供实例规格调整（right-sizing）和 Savings Plans 建议。使用它可以回答"账单为什么增长"以及"哪个账户或标签花费最多"。
-
-### 详细账单数据
-
-**AWS Cost and Usage Report (CUR)** 将最详细的成本和使用数据逐行投递到 S3 存储桶。团队可以使用 Amazon Athena 查询这些数据，或将其加载到 Amazon Quick 等 BI 工具中制作自定义报表。
-
-### AWS Organizations 与合并账单
-
-**AWS Organizations** 将多个账户归入一个**管理账户（management account）**之下。
-
-- **合并账单（Consolidated billing）** 为所有成员账户提供一份统一账单和一种付款方式。使用量会合并计算以享受阶梯用量折扣，并且 Reserved Instance 和 Savings Plans 折扣可以共享。
-- **组织单元（Organizational units, OUs）** 用于对账户分组，例如"Research"和"Teaching"。
-- **服务控制策略（Service control policies, SCPs）** 为 OU 中的账户设置最大权限边界，例如"Teaching OU 中禁止使用 GPU 实例类型"。
-
-### 成本分配标签
-
-**标签（tag）** 是键值对标识，例如 `project=genomics-lab`。要在账单中使用标签，必须在 Billing and Cost Management 控制台中将其**激活**为**成本分配标签（cost allocation tags）**。激活后的标签会出现在 Cost Explorer 和 Cost and Usage Report 中。标签分为两类：
-
-- **AWS 生成的标签**，例如 `aws:createdBy`。
-- **用户定义的标签**，由您自行创建并应用。
-
-标签不会回溯应用到过去的成本，因此请尽早激活。**Cost categories** 按规则对成本进行分组，例如将属于同一院系的所有账户和标签归为一组。
-
-## 实践运作方式
-
-IT 经理配置了成本控制体系。
-
-```text
-组织结构
-  管理账户：uni-billing（不运行工作负载）
-  OU Research：30 个团队账户
-  OU Teaching：课程账户
-  Teaching 上的 SCP：拒绝 GPU 实例系列
-标签（已激活为成本分配标签）
-  project、grant-id、owner
-每个团队
-  提案中附带 Pricing Calculator 估算
-  月度成本预算 = 经费总额 / 12
-    告警 1：实际支出 > 50%  -> 通知团队负责人
-    告警 2：预测支出 > 100% -> 通知团队负责人与 IT
-    操作：实际支出达到 100% 时，应用 deny-new-instances 策略
-每月例行
-  按账户和 grant-id 分组的 Cost Explorer 报告
-  投递 CUR 至 S3，通过 Athena 查询进行财务分摊
+```oca-walkthrough
+{
+  "id": "clf-l-4-2-monthly-budget-template",
+  "mode": "screen",
+  "platform": "AWS Billing and Cost Management: AWS Budgets",
+  "title": "在不提交表单的前提下阅读月度成本预算模板",
+  "trademark": "截图源自官方 AWS Control Your AWS Costs 教程。裁切已移除控制台顶栏与厂商标识，并按 CC BY-SA 4.0 协议改编。Copyright Amazon Web Services。AWS 与 AWS Budgets 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 独立于 AWS。",
+  "steps": [
+    {
+      "label": "检查简化模板路径",
+      "img": "/static/course/clf-c02/budget-template-type.webp",
+      "alt": "选中 Use a template simplified 选项的预算创建界面",
+      "hotspots": [{"x": 2.31, "y": 13.55, "w": 47.06, "h": 17.29}],
+      "note": "查看选中的 Use a template (simplified) 选项。本演练仅供视觉学习，不会创建或保存任何预算。"
+    },
+    {
+      "label": "找到 Monthly cost budget",
+      "img": "/static/course/clf-c02/budget-template-type.webp",
+      "alt": "在 AWS 预算模板中选中的 Monthly cost budget",
+      "hotspots": [{"x": 50.63, "y": 58.64, "w": 47.06, "h": 17.52}],
+      "note": "Monthly cost budget 模板用于重复性的月度成本目标。在此图片中选中它不会触发任何账号操作。"
+    },
+    {
+      "label": "读取金额字段",
+      "img": "/static/course/clf-c02/budget-template-alerts.webp",
+      "alt": "显示说明性数值 100.00 的预算金额字段",
+      "hotspots": [{"x": 2.31, "y": 40.84, "w": 62.71, "h": 6.30}],
+      "note": "显示的 100.00 是教程示例值，既不是封顶额度，也不授权消费。"
+    },
+    {
+      "label": "检查默认告警阈值",
+      "img": "/static/course/clf-c02/budget-template-alerts.webp",
+      "alt": "展示实际与预测告警阈值的信息摘要",
+      "hotspots": [{"x": 2.42, "y": 82.63, "w": 95.06, "h": 13.74}],
+      "note": "模板摘要展示实际支出 85% 与 100% 以及预测支出 100%。通知并非硬性停机限制。"
+    }
+  ]
+}
 ```
 
-### 通过 CLI 创建预算
+### 设定告警并明确生产边界
 
-```text
-aws budgets create-budget --account-id 111122223333 --budget file://budget.json --notifications-with-subscribers file://alerts.json
+批准课题预算时，财务可设定实际支出 70% 告警与预测支出 90% 告警。预算数据并非实时零延迟，可选的自动预算操作需要专门 IAM 角色、明确目标与审批流程，切勿随意添加到练习环境中。审批前请核对账号范围、课题过滤器、收件邮箱与阈值类型，并用未激活标签做负向验证。
+
+## 读回已保存的预算
+
+以下只读命令在获批训练账号中检查指定预算的周期与金额。本 CLI 示例中的 **$2,000**（`"Amount": "2000"`）阈值是独立于上方模板截图 **$100.00** 的 fixture 示例值。
+
+```bash
+aws budgets describe-budget \
+  --account-id 111122223333 \
+  --budget-name research-training-monthly \
+  --query 'Budget.{Name:BudgetName,Limit:BudgetLimit,Period:TimeUnit}' \
+  --output json
 ```
 
-预算文件设置金额、时间单位（每月）和成本筛选条件。告警文件列出阈值、每个阈值是实际值还是预测值，以及电子邮件或 SNS 订阅者。在控制台中，进入 **Budgets** 然后点击 **Create budget** 会提供模板，其中包括只要出现任何费用就会立即告警的 **zero spend budget**。
+```json
+{
+  "Name": "research-training-monthly",
+  "Limit": {"Amount": "2000", "Unit": "USD"},
+  "Period": "MONTHLY"
+}
+```
 
-### 复盘 GPU 事件
+## 分析支出并跨账号分摊
 
-采用新配置后，GPU 集群在周五晚上启动。到周六早上，预测支出超过月度预算的 100%，团队负责人和 IT 人员随即收到邮件。如果无人处理，当实际支出达到预算时，budget action 会应用拒绝策略，新实例将无法启动。这个周末的花费只是上次的一小部分。
+月度数据刷新后，大学可在 Cost Explorer 中按服务与关联账号分组并按课题标签过滤；细粒度对账行则使用 CUR 或 Data Exports。在 AWS Organizations 中，管理账号掌控合并计费并激活用户自定义成本分配标签（如 `grant-id` 和 `project`，区分大小写）。成员账号无法自行激活组织级资源成本分配标签。标签在打标与激活后可能最多需要 24 小时才会体现在报告中，且激活不会回溯改写历史账单。
 
-### 拆分账单
+## 预测并核验正确的成本工具
 
-财务部门收到一份合并账单。按 `grant-id` 分组的 Cost Explorer 报告显示每笔经费的份额，而 CUR 查询则提供审计人员所需的逐行明细。未打标签的资源会显示为"No tag"，IT 经理每月都会跟进处理。
+:::predict 团队有三项需求：估算即将部署的 Aurora、在实际或预测支出跨越课题阈值时通知财务，以及解释上月成本上涨源于哪个账号和服务。应分别选用哪些 AWS 工具？
+使用 AWS Pricing Calculator 估算规划架构，使用 AWS Budgets 发送实际或预测阈值通知，使用 Cost Explorer 分析历史成本与用量。需要明细账单行时配合 CUR 或 Data Exports。
+:::
 
-## 常见误区
+:::warning 预算告警不是硬性消费封顶
+AWS Budgets 可以发出通知并配置受支持的操作，但 AWS 用量与费用在通知后仍可能继续累加。教程截图中的 `$100` 阈值不会预留资金或阻断服务使用。请将预算视为监控控制，并单独评审任何自动化操作。
+:::
 
-- **使用 Cost Explorer 来防止超支。** 它用于分析过去支出；Budgets 才能在资金耗尽前告警并采取行动。
-- **指望 Pricing Calculator 显示实际成本。** 它估算的是计划成本；实际成本在 Cost Explorer 和账单中查看。
-- **给资源打了标签却从未激活。** 只有激活后的成本分配标签才会出现在账单工具中。
-- **在管理账户中运行工作负载。** 应将其专门用于账单和治理。
-- **认为合并账单会合并账户。** 各个账户仍然保持独立；合并的只是账单和折扣。
+:::exam-lens CLF-C02 目标 clf-4.2：区分计费与成本工具
+Pricing Calculator 负责部署前估算；Budgets 负责实际/预测阈值告警与可选操作；Cost Explorer 负责历史分析与趋势；CUR/Data Exports 提供明细记录；Organizations 负责分组与合并计费；成本分配标签必须在正确的计费范围内激活。
+:::
 
-## 考试重点
+### 截图署名与来源
 
-- 根据描述的需求选择 Pricing Calculator、Budgets、Cost Explorer 或 Cost and Usage Report。
-- 解释 AWS Organizations 中的合并账单、用量折扣和共享节省。
-- 知道成本分配标签必须激活后才能出现在账单工具中。
-- 识别针对实际支出和预测支出的预算告警，以及 budget actions。
-- 识别 SCP 作为限制组织内账户操作范围的手段。
-
-## 总结
-
-- Pricing Calculator 在构建前估算；Budgets 在月中告警；Cost Explorer 在事后分析。
-- Cost and Usage Report 提供最详细的逐行明细数据。
-- AWS Organizations 提供统一账单、合并用量定价和跨账户共享折扣。
-- 成本分配标签一旦激活，即可按项目、团队或经费拆分成本。
-- SCP 和 budget actions 增加了护栏，在账单生成前阻止超支。
+本课截图裁切自官方 [AWS Control Your AWS Costs 教程](https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html)中的原始图片 [name-cost-budget.png](https://docs.aws.amazon.com/images/hands-on/latest/control-your-costs-free-tier-budgets/images/name-cost-budget.png)。裁切仅移除控制台顶栏与厂商标识，未改动控件本身。Copyright Amazon Web Services。依据 [AWS Site Terms](https://aws.amazon.com/terms/) 按 [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/)改编。AWS 与 AWS Budgets 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 独立于 AWS。
