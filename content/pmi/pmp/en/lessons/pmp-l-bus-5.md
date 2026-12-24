@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A flood barrier programme for a coastal town carries a risk register last updated at approval, nine months ago. Since then the steel supplier entered administration of a sister company, new storm surge data raised design water levels, and the town council election changed the political appetite for road closures. The register still lists generic weather risk with no owners. The programme manager must rebuild risk identification from current conditions, analyse risks quantitatively enough to prioritise, develop a risk management plan, and execute responses that survive contact with procurement and politics.
+:::
 
-## What you need to know
+## Identifying and analyzing project risks
 
 ### Identification uses current evidence, not approval era memory
 
@@ -52,9 +52,8 @@ Judge responses by whether strategy, owner, trigger timing, cost, and residual e
 
 Judge maintenance by whether cadence reviews update entries, retire dead risks, and report top exposures upward.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the rebuilt risk register with EMV ranking and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Scoring probability, impact and triggers
 
 Rebuild flood barrier risk identification, analysis, responses, and the maintenance cadence.
 
@@ -83,7 +82,7 @@ The rebuilt register prices what the board must fund and ranks what the team mus
 | Surge levels | High impact design | Mitigate review first |
 | Permit politics | Schedule threat | Transfer via agreement |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Approval era registers.** Stale risks describe a project that no longer exists.
 - **Event only phrasing.** Without causes, responses have nothing to attack.
@@ -91,18 +90,96 @@ The rebuilt register prices what the board must fund and ranks what the team mus
 - **Ownerless responses.** Strategies assigned to nobody are wishes filed as management.
 - **Register reviewed never.** Monthly cadence is the difference between instrument and binder.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-bus-5-risk-lifecycle",
+  "mode": "flow",
+  "platform": "PMI Risk Management",
+  "title": "End-to-end project risk management flow",
+  "caption": "Identifying, scoring, prioritizing, and planning responses for both threats and opportunities.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identify Risks",
+      "sub": "Threats & opportunities"
+    },
+    {
+      "id": "qual",
+      "label": "Qualitative Analysis",
+      "sub": "Prob \u00d7 Impact scoring"
+    },
+    {
+      "id": "resp",
+      "label": "Plan Responses",
+      "sub": "Owner & triggers"
+    },
+    {
+      "id": "mon",
+      "label": "Monitor & Review",
+      "sub": "Residual & new risks"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identify Early",
+      "note": "Surface risks across workshops, checklists, assumptions, AI dependencies, and external scans.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analyze & Prioritize",
+      "note": "Score probability, impact, and urgency to focus attention on high-exposure items.",
+      "activeNodes": [
+        "qual"
+      ]
+    },
+    {
+      "label": "3. Assign Responses",
+      "note": "Name one risk owner, concrete response strategy, trigger condition, and contingency reserve if needed.",
+      "activeNodes": [
+        "resp"
+      ]
+    },
+    {
+      "label": "4. Monitor Continuously",
+      "note": "Revisit the risk register in regular meetings to retire closed risks and catch secondary risks.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
+:::predict A team identifies 45 potential risks in a kickoff workshop and immediately asks the sponsor for contingency budget covering all 45. Why is this premature?
+Perform qualitative (and where warranted, quantitative) risk analysis first to prioritize probability, impact, proximity, and urgency. Concentrate response budgets and owner attention on high-exposure risks rather than spreading effort evenly across trivial items.
+:::
+
+:::warning Include opportunities alongside threats
+Risk management is not only defensive. Scan deliberately for positive opportunities (such as reusable AI tooling, lower-carbon infrastructure discounts, or parallel vendor synergies) that can accelerate value or reduce total lifecycle cost.
+:::
+
+### Broadening risk identification sources
+
+Avoid relying solely on one brainstorming session at kickoff. Pull potential threats and opportunities from assumption logs, prior lessons learned, supplier financial health checks, regulatory roadmaps, sustainability assessments, and AI-dependency reviews. Scoring probability, impact, and proximity consistently lets the team direct mitigation budgets toward the few exposures capable of derailing business value.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Identify risks fresh as cause, event, and effect with owners.
 - Analyse probability, impact, and exposure, using EMV where money follows.
 - Choose responses per risk with triggers, costs, and residual exposure.
 - Maintain the register on a cadence with board exposure reporting.
+:::
 
-## Summary
 
-- Identification uses current evidence, not approval era memory: keep the named owner, the current evidence, and the next review point together in one record.
-- Analysis prioritises by probability, impact, and exposure: keep the named owner, the current evidence, and the next review point together in one record.
-- Responses are chosen per risk with owners and triggers: keep the named owner, the current evidence, and the next review point together in one record.
-- The register and plan are maintained as live instruments: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the rebuilt risk register with EMV ranking in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Month-nine risk review and funding decision
+
+The month-nine review starts with the steel supplier update, the revised storm-surge information, and the closure-permit discussion. The risk owner for R-03 confirms the source and date of the supplier information, then records the cause, possible event, and schedule or cost effect. At 30 percent probability and $200,000 consequence, the simple expected monetary value is $60,000. R-07’s 20 percent probability and $50,000 consequence produce $10,000. Their combined $70,000 is a planning exposure for discussion, not a guaranteed loss or an automatic contingency request. The finance owner checks whether the consequences overlap, whether the estimates are current, and whether the organization’s chosen quantitative method supports adding them.
+
+Before funding dual sourcing, procurement identifies qualification lead time, capacity, quality evidence, and price basis. The risk owner compares response cost with the $60,000 exposure and records residual probability and impact after mitigation. The surge-level change is not reduced to an “impact high” label alone: engineering names the revised input, the design decision date, the analysis required, and the fabrication hold point. The sponsor owns the closure-permit relationship in this illustrative case, but the project team confirms actual authority and any required public process before relying on an agreement.
+
+The register review records a decision for each entry: continue response, change response, accept residual exposure, escalate, convert a materialized event to an issue, or retire with rationale. Monthly review is the planned cadence in this scenario, while verified supplier, design, or political changes trigger an earlier update. The board receives the top exposures, response owners, due dates, changed assumptions, and decisions needed. A response is not complete because an action was assigned; the owner reports evidence and the remaining exposure at the next review.
+
+All probabilities, dollar impacts, dates, and response assumptions here are fictional case inputs. The arithmetic illustrates expected monetary value and does not establish a real project contingency. PMI’s public [PMP certification page](https://www.pmi.org/certifications/project-management-pmp) and [new exam page](https://www.pmi.org/certifications/project-management-pmp/new-exam) provide exam context, not project-specific risk estimates.

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A university library system migration is eighty percent complete when the examinations office requests a new reporting module for invigilated exam papers. The request arrives by email from a senior manager, the supplier helpfully starts scoping it, and the project team discovers two weeks later that the module needs historical timetable data the migration deliberately excluded. Nobody logged the request. Nobody assessed impact. The project manager must install change control: log every request, analyse impact across the baselines, decide through the proper authority, and make the email request travel the same governed route as every other change.
+:::
 
-## What you need to know
+## Integrated change control and impact analysis
 
 ### Change control starts with a log nobody bypasses
 
@@ -52,9 +52,8 @@ Judge tiering by whether authority follows cost, schedule, and commitment conseq
 
 Judge implementation by whether every baseline artefact reflects the approved change within one cycle.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the change log entry and board decision record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Evaluating scope, schedule, cost and risk together
 
 Install change control for the library migration and process the exam reporting module request through it.
 
@@ -82,7 +81,7 @@ The record shows control converting an email into governed scope. Impact stateme
 | Cost | 42000 against reserve | Phase budget protected |
 | Risk | Historical data quality | Sample validation first |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Senior bypass.** Email requests from authority figures skipping the log teach everyone control is optional.
 - **Helpful unlogged scoping.** Supplier effort before approval spends money on ungoverned scope.
@@ -90,18 +89,96 @@ The record shows control converting an email into governed scope. Impact stateme
 - **Ignoring cumulative drift.** Nine small approvals consume the float nobody was watching in total.
 - **Approval without baseline updates.** Documents telling old stories guarantee delivery disputes.
 
-## Exam focus
+```oca-walkthrough
+{
+  "id": "pmp-l-bus-3-change-control",
+  "mode": "flow",
+  "platform": "PMI Integrated Change Control",
+  "title": "Integrated Change Control workflow",
+  "caption": "Evaluating every proposed change holistically before updating baselines or executing work.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "req",
+      "label": "Log Request",
+      "sub": "Change register"
+    },
+    {
+      "id": "imp",
+      "label": "Impact Analysis",
+      "sub": "Scope, cost, time, risk"
+    },
+    {
+      "id": "ccb",
+      "label": "CCB Decision",
+      "sub": "Approve / Defer / Reject"
+    },
+    {
+      "id": "upd",
+      "label": "Update & Notify",
+      "sub": "Baselines & team"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Capture Formally",
+      "note": "Log every change request with business rationale and requester details.",
+      "activeNodes": [
+        "req"
+      ]
+    },
+    {
+      "label": "2. Assess Full Impact",
+      "note": "Evaluate scope, schedule, budget, quality, sustainability, compliance, and risk effects together.",
+      "activeNodes": [
+        "imp"
+      ]
+    },
+    {
+      "label": "3. Decide via Governance",
+      "note": "Route to the authorized decision maker or Change Control Board (CCB) per thresholds.",
+      "activeNodes": [
+        "ccb"
+      ]
+    },
+    {
+      "label": "4. Sync Baselines",
+      "note": "Update affected plans, logs, and schedules, and communicate clearly to all impacted stakeholders.",
+      "activeNodes": [
+        "upd"
+      ]
+    }
+  ]
+}
+```
 
+:::predict A stakeholder submits an urgent feature request mid-execution claiming "it costs nothing extra." What must integrated change control still check?
+Check hidden impacts across testing effort, security reviews, documentation, regulatory compliance, sustainability targets, vendor contracts, and critical-path dependencies. Zero coding hours rarely means zero total project impact.
+:::
+
+:::warning Distinguish change control across predictive and adaptive teams
+Predictive projects route changes to baselined plans through a formal Change Control Board (CCB). Adaptive teams re-prioritize the product backlog continuously inside agreed budget and timeboxes, yet still escalate changes affecting fixed contracts, compliance gates, or overall business case outcomes.
+:::
+
+### Evaluating non-obvious change impacts
+
+Seasoned project managers look past direct labor hours when sizing a change request. Ask five quick questions before presenting the impact summary: does this touch a critical-path task, alter a fixed vendor contract, introduce new regulatory or AI-bias exposure, change environmental or energy consumption targets, or require retraining end users? Documenting all five impacts ensures the Change Control Board makes a genuinely informed decision.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Log every change on arrival in one queue, regardless of requester seniority.
 - Analyse impact across all baselines plus cumulative drift, with priced options.
 - Tier decision rights by consequence and record approvers and conditions.
 - Implement approved changes into every affected baseline within one cycle.
+:::
 
-## Summary
 
-- Change control starts with a log nobody bypasses: keep the named owner, the current evidence, and the next review point together in one record.
-- Impact analysis covers every baseline the change touches: keep the named owner, the current evidence, and the next review point together in one record.
-- Decision rights match change size and consequence: keep the named owner, the current evidence, and the next review point together in one record.
-- Approved changes enter the baselines or they did not happen: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the change log entry and board decision record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Decide CR-014 without allowing the full request to enter delivery
+
+At week 28, the examinations office’s email becomes CR-014 in the central register. The record distinguishes the full request from the decision actually made. The full module estimate is three weeks and $42,000, requires historical timetable data, and diverts an analyst from migration testing. Nine prior changes have left four days of milestone float. The board may approve, defer, request a smaller slice, or reject. Here it approves a reduced slice. The decision record must state exactly what that slice includes, which report fields are excluded, who owns acceptance, and the delivery date. The illustrative figures describe this case only; they are not organization-wide thresholds.
+
+Before a supplier starts chargeable scoping, procurement receives the decision and checks the existing contract’s authorization process. The project manager updates the change log with the board’s conditions and checks whether the sponsor must separately authorize the timetable-data commitment. The schedule analyst models the reduced slice against the four-day float, and the finance owner confirms the actual cost and reserve authority. Because the source case does not state the reduced-slice price, the board must not represent the full $42,000 estimate as the approved release without a revised estimate. The amount stays unapproved until that estimate and funding authority are recorded.
+
+The reconciliation check compares the approved scope statement, supplier work order, schedule version, forecast, and requester notification. Each must reference CR-014 and the same approved slice. If the supplier quote still describes the full module, implementation stops while the discrepancy is resolved. At the next weekly review, the project manager checks actual analyst allocation and remaining milestone float against the forecast. A changed date or scope goes back through the agreed authority rather than being silently absorbed.
+
+PMI’s public [governance practice guide page](https://www.pmi.org/standards/governance) provides context for decision frameworks. The case’s board, reserve, dates, and delegation rules are illustrative project assumptions.

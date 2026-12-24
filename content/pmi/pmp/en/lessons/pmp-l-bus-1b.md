@@ -16,17 +16,21 @@ sources:
     title: "PMP exam update and domain weights (PMI)"
     checked: 2026-12-12
     expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Two months into the rail signalling programme, a regional board discovers test equipment shortages will delay two stations by six weeks. The region hopes overtime will close the gap and says nothing upward. Four weeks later the delay is eight weeks, the cost appears in the programme accounts without explanation, and the regulator asks why the board pack showed green. The programme manager must build escalation paths with explicit thresholds, so schedule, cost, safety, and quality problems reach the level that can actually decide, at the moment deciding is still useful.
+:::
 
-## What you need to know
+## Escalation paths and decision rights
 
 ### Escalation paths name the route and the clock
 
@@ -52,9 +56,8 @@ Judge escalation quality by whether options, impacts, and decision dates travel 
 
 Judge path health by measured detection to decision times, reviewed quarterly at board level.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the escalation paths, thresholds, and replay test and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Routing blockers to the accountable owner
 
 Build escalation paths and thresholds for the rail programme and test them against the equipment shortage case.
 
@@ -82,7 +85,7 @@ The replay quantifies the governance improvement: the same shortage surfaces fou
 | Schedule | 5 days on gate predecessor | 5 working days |
 | Cost | 2 percent control account | With forecast update |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Escalation by courtesy.** Waiting for the weekly meeting while thresholds burn wastes the cheap decision window.
 - **Thresholds set by feel.** Undocumented triggers make escalation a negotiation about loyalty.
@@ -90,18 +93,66 @@ The replay quantifies the governance improvement: the same shortage surfaces fou
 - **Permission based paths.** Routes needing approval fail precisely when approval is the obstacle.
 - **Unreviewed paths.** Paper escalation with punished use manufactures false board assurance.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-bus-1b-governance-escalation",
+  "type": "branch",
+  "title": "Route a governance escalation effectively",
+  "prompt": "Choose the escalation path that respects thresholds and decision rights.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "A vendor delay threatens to push a milestone 3 weeks past the sponsor-approved tolerance threshold of 5 days. What should you do?",
+      "choices": [
+        {
+          "label": "Escalate promptly to the steering committee/sponsor with options and impact analysis",
+          "verdict": "best",
+          "outcome": "Informed governance decision",
+          "explain": "When a variance breaches agreed tolerance, escalate with facts, options, and a recommended path."
+        },
+        {
+          "label": "Hide the delay until next month hoping the vendor catches up",
+          "verdict": "avoid",
+          "outcome": "Removes recovery options",
+          "explain": "Delayed escalation shrinks response choices and damages sponsor trust."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A project manager notices a supplier risk breaching tolerance on Tuesday afternoon but waits until Friday's steering meeting to mention it. What is the real cost of waiting?
+Lost recovery options. Effective escalation routes time-sensitive threshold breaches promptly with verified facts, two or three evaluated options, cost/schedule trade-offs, and a clear recommended decision so sponsors can act while alternatives remain viable.
+:::
+
+:::warning Never escalate without context or options
+Handing executives a raw problem ("the vendor is late") forces ad-hoc guessing. Bring the baseline reference, exact variance, root cause, option comparison, and required decision date every time you escalate.
+:::
+
+### Preparing clean escalation briefs
+
+An effective escalation memo fits on one page: the baseline or tolerance breached, verified current performance data, root cause confirmed so far, two or three options showing cost, schedule, quality, and sustainability trade-offs, the recommended path, and the exact deadline for a decision. Recording the sponsor ruling right back in the decision log keeps accountability clear for future reviews and audits.
+
+:::exam-lens What the July 2026 ECO tests
 - Define routes per issue class with decision holders and clocks.
 - Set measurable thresholds per dimension that trigger movement automatically.
 - Send options, impacts, and decision dates with every escalation.
 - Review detection to decision performance quarterly and retune thresholds.
+:::
 
-## Summary
 
-- Escalation paths name the route and the clock: keep the named owner, the current evidence, and the next review point together in one record.
-- Thresholds convert judgement calls into triggers: keep the named owner, the current evidence, and the next review point together in one record.
-- Escalation carries options, not just problems: keep the named owner, the current evidence, and the next review point together in one record.
-- Governance review tests whether escalation actually works: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the escalation paths, thresholds, and replay test in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### Replay the shortage using a dated escalation record
+
+At the first detection, the regional test lead creates an issue record rather than waiting for the weekly board pack. The record identifies the affected stations, the baseline finish dates, the supplier confirmation, the number of test sets available, and the date the shortage was verified. The regional delivery manager owns immediate containment. The issue crosses the illustrative five-working-day gate-predecessor threshold, so the programme controls lead receives it within the route and clock approved in the governance plan. The receiving decision owner is named. A message to a mailbox is not an escalation unless that owner acknowledges receipt and a decision deadline is set.
+
+The decision brief compares three feasible actions. Transferring a test set from an early region may protect the affected gate but could consume that region’s float. A rental may preserve sequence but requires availability, calibration, transport, and procurement checks. Resequencing stations may reduce immediate impact but needs interface and regulator coordination. Each option shows the predicted finish, cost basis, quality or safety exposure, resource owner, and assumptions. The brief recommends one option and states the latest date by which the board must decide. Unsupported vendor promises are recorded as unverified, not as forecast recovery.
+
+To test the route after the decision, compare timestamps for detection, regional review, programme receipt, decision, and closure. Also count how many escalations arrived complete on first submission and how many exceeded their decision deadline. The board can then determine whether the threshold was too late, the recipient lacked authority, or the analysis arrived incomplete. If the approved thresholds or routes change, the governance owner updates the controlled plan, informs all regions, and checks the next cycle for adoption.
+
+The week-two trigger and the five-day threshold in this case are illustrative assumptions. No PMI source prescribes them, and no regulator rule is asserted here. Confirm actual authority, notification duties, and safety reporting deadlines with the organization’s responsible specialists before applying a real escalation route.
+
+## Source note
+
+PMI’s [Governance of Portfolios, Programs, and Projects practice guide page](https://www.pmi.org/standards/governance) describes governance implementation at project, program, and portfolio levels. The escalation times, cost thresholds, and equipment details are assumptions for this case. Set operational thresholds with the authorized decision owner.

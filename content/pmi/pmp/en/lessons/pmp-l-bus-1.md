@@ -16,17 +16,21 @@ sources:
     title: "PMP exam update and domain weights (PMI)"
     checked: 2026-12-12
     expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A national rail signalling upgrade runs across four regions with different legacy equipment, two contractors, and a safety regulator expecting evidence at every gate. Regions make incompatible local decisions about testing regimes. The programme board receives reports in four formats and cannot tell whether the programme is safe, on time, or drifting. The programme manager must establish one governance structure drawn from organisational process assets, define how decisions, reporting, ethics, and escalation flow, and set success metrics the board can use across all four regions.
+:::
 
-## What you need to know
+## Designing project governance structures
 
 ### Governance structure names who decides what, where
 
@@ -52,9 +56,8 @@ Judge reporting by whether any region can be compared on the same fields in the 
 
 Judge success definition by whether board metrics decompose into regional measures with thresholds stated.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the governance structure, pack format, and success metrics and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Clarifying roles, gates and oversight
 
 Establish rail signalling programme governance: structure, rules, reporting, and success metrics.
 
@@ -82,7 +85,7 @@ The structure ends four incompatible reporting dialects by making one pack the b
 | Regional boards | Sequencing, local resourcing | Threshold breach in 5 days |
 | Operations forum | Shared facility capacity | Conflicts to programme board |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Structure by organisation chart.** Reporting lines copied from departments miss project decision rights entirely.
 - **Invented governance documents.** Bypassing process assets discards proven templates and audit history.
@@ -90,18 +93,37 @@ The structure ends four incompatible reporting dialects by making one pack the b
 - **Metrics set by teams locally.** Local optimisation starves programme outcomes such as safety evidence.
 - **Ethics left unwritten.** Undeclared contractor interests surface at audit as governance failure.
 
-## Exam focus
+:::predict Two business units launch overlapping sustainability reporting tools inside one portfolio because neither project reports to the same steering group. What governance gap allowed this?
+Missing portfolio-level governance alignment. Establish clear steering committee oversight, shared stage-gate criteria, and explicit decision rights so overlapping investments, dependencies, and shared resource bottlenecks are resolved before funding continues.
+:::
 
+:::warning Right-size governance to delivery speed
+Bureaucratic approval boards slow agile teams into workarounds, while absent governance invites unmanaged compliance and budget risk. Tailor gate frequency, escalation thresholds, and artifact depth to project size, risk profile, and regulatory scrutiny.
+:::
+
+### Governance across hybrid and AI-enabled portfolios
+
+When hybrid projects combine predictive regulatory gates with agile software sprints, define governance by **decision weight** rather than uniform meeting counts. Require formal steering sign-off for funding thresholds, regulatory obligations, and AI model deployment policies while delegating sprint backlog ordering to the product owner and delivery team. Revisit charter authority whenever sponsor changes or sustainability mandates reshape acceptable risk tolerances.
+
+
+:::exam-lens What the July 2026 ECO tests
 - Map decision classes to bodies with delegation limits from process assets.
 - Tailor rules, procedures, ethics, and policies as versioned controlled documents.
 - Unify reporting into one legible pack with regional annexes.
 - Define programme success metrics with thresholds, decomposed to teams.
+:::
 
-## Summary
 
-- Governance structure names who decides what, where: keep the named owner, the current evidence, and the next review point together in one record.
-- Rules, procedures, and policies come from process assets: keep the named owner, the current evidence, and the next review point together in one record.
-- Reporting lines make the whole portfolio legible: keep the named owner, the current evidence, and the next review point together in one record.
-- Success metrics are defined at governance level: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the governance structure, pack format, and success metrics in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+### First board cycle: prove that the structure works
+
+The programme secretary can test the structure in the first monthly board cycle. Before the meeting, each region submits the same six fields: forecast gate date, approved baseline variance, safety evidence status, open decision, accountable owner, and decision deadline. The secretary checks that regional totals reconcile to the programme view and flags missing evidence as unknown rather than green. This avoids treating a blank field as a successful result.
+
+At the meeting, the chair separates decisions that belong to the programme board from regional execution choices. A region can resequence local work inside its approved baseline and safety case. A request to change a programme milestone, approve funding beyond delegated authority, or accept incomplete gate evidence goes to the body named in the terms of reference. The board records its decision, rationale, conditions, owner, and review date in the decision log. If the board lacks a delegated authority or specialist, it records the unresolved point and routes it to the sponsor or qualified safety lead. It does not imply that the programme board can replace a regulator.
+
+A practical monthly measure is decision latency: working days from a complete request to an authorized decision. Pair it with pack completeness, number of overdue actions, and the count of regions using the common metric definitions. These indicators test whether the governance mechanism functions. They do not prove that the signalling system is safe or that expected benefits have been achieved. Safety acceptance and benefit realization need their own evidence and accountable owners.
+
+Illustrative thresholds in the rail scenario, including the two-percent budget delegation and five-day escalation time, are proposed local rules. They are not PMI requirements or confirmed legal thresholds. The sponsor and the organization’s authorized safety and finance roles must approve them for the actual programme.
+
+## Source note
+
+PMI’s [Governance of Portfolios, Programs, and Projects practice guide page](https://www.pmi.org/standards/governance) describes governance frameworks across organizational levels. The rail roles, thresholds, metrics, and decision route are illustrative. Obtain local approval before applying them to a project.
