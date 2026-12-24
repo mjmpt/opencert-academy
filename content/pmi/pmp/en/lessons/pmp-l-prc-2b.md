@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 The patient record scope baseline is signed, yet delivery planning stalls. The notes module alone contains triage recording, prescribing support, and letter generation, estimated by three teams with three different totals. Clinic managers cannot tell what will be usable at the first go live because the scope lives as paragraphs, not as deliverable pieces. The project manager must break the agreed scope into a work breakdown structure with a dictionary, align work packages with team ownership and estimates, and establish control that verifies delivered scope against the baseline at acceptance.
+:::
 
-## What you need to know
+## Scope breakdown and change control
 
 ### Breakdown converts scope prose into deliverable pieces
 
@@ -52,9 +52,8 @@ Judge roll up by whether every package ties to budget, milestone, and acceptance
 
 Judge control by whether package acceptance happens at gates against dictionary criteria, before go live depends on it.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the work breakdown with dictionary and control accounts and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Preventing silent scope creep
 
 Break the patient record scope into packages, write the dictionary, and run the first gate control review.
 
@@ -82,7 +81,7 @@ The breakdown exposes the hidden dependency between notes and excluded referral 
 | Prescribing support | Alert set live | Alert log reviewed by clinicians |
 | Typed letters | Letter from notes | Sample letters approved |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Decomposing by activity.** Verb branches report effort while deliverables quietly never appear.
 - **Breakdown without dictionary.** Ambiguous packages reproduce the estimate dispute at every level.
@@ -90,18 +89,75 @@ The breakdown exposes the hidden dependency between notes and excluded referral 
 - **Acceptance only at the end.** Substitutions discovered at go live cost multiples of gate discoveries.
 - **Smuggling excluded items.** Dependencies on out of scope pieces must surface as changes or options.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-prc-2b-scope-creep",
+  "type": "branch",
+  "title": "Respond to an unapproved scope request",
+  "prompt": "Choose the disciplined action to protect the scope baseline.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "sc1",
+  "nodes": {
+    "sc1": {
+      "prompt": "During testing, a department head asks a developer directly to add a brand-new export format not in the approved WBS. What should the project manager do?",
+      "choices": [
+        {
+          "label": "Log a formal change request and assess schedule, cost, quality, and risk impacts",
+          "next": "sc2",
+          "verdict": "best",
+          "outcome": "Scope baseline protected",
+          "explain": "Evaluate every post-baseline change through integrated change control before modifying work."
+        },
+        {
+          "label": "Approve it verbally because the developer says it takes only one day",
+          "verdict": "avoid",
+          "outcome": "Encourages silent scope creep",
+          "explain": "Unassessed side additions accumulate into missed milestones and unbudgeted testing."
+        }
+      ]
+    },
+    "sc2": {
+      "prompt": "The Change Control Board approves the new export format. What must happen before developers start coding?",
+      "choices": [
+        {
+          "label": "Update the scope baseline, WBS, schedule, cost, and notify affected stakeholders",
+          "verdict": "best",
+          "outcome": "Synchronized execution",
+          "explain": "Updating baselines and records ensures everyone measures progress against the newly approved truth."
+        },
+        {
+          "label": "Tell developers to begin immediately and fix the documents at closure",
+          "verdict": "avoid",
+          "outcome": "Creates baseline drift",
+          "explain": "Outdated baselines invalidate earned value metrics and stakeholder reporting."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict During a sprint review, a developer proudly demonstrates an extra unrequested reporting filter built overnight "to delight the client." How should the project manager respond?
+Acknowledge the developer's initiative privately, then explain why unapproved **gold plating** consumes budget, adds testing/maintenance burden, and bypasses product prioritization. Route future feature ideas through the Product Owner or change control process.
+:::
+
+:::warning Check the WBS Dictionary before accepting work
+A short WBS label can hide huge effort differences. Keep concise WBS Dictionary entries specifying included work, excluded work, acceptance criteria, and accountable owner for every major deliverable.
+:::
+
+### Educating stakeholders on scope protection
+
+Framing change control as value protection rather than bureaucracy earns cooperation from busy stakeholders. Explain clearly how assessing each proposed addition against schedule, cost, quality, and sustainability goals lets the business consciously swap lower-value work out instead of silently overloading the delivery team.
+
+### Close the first package gate against the baseline
+
+The project manager owns the WBS, dictionary, and scope control log. The clinic operations owner accepts registration and check-in; the clinical lead accepts notes and prescribing support; the sponsor accepts the control-account funding and any proposed scope change. Package owners provide test evidence before each gate. The notes package cannot pass on a demo alone: it must meet the dictionary boundary for triage recording, prescribing support, and typed letters, while referral templates remain excluded. The three teams re-estimate from that same entry, and the project manager records one reconciled estimate rather than carrying three incomparable totals into the control account.
+
+At the week 20 registration milestone, the clinic operations owner records the check-in flow test and measured queue time. At the notes acceptance gate in week 26, the clinical lead reviews the alert log and sample typed letters against the dictionary criteria. The manager records each result as accepted, corrective work within baseline, or a proposed change outside baseline. The acceptance packet must link each package to its accountable owner, estimate, control-account budget, milestone, and test result. The control account remains within its 1.4m budget, and no package can be reported complete while a required test or decision is missing. Referral templates remain a phase two option with the existing 180k cost and schedule assessment. The sponsor decides whether to fund that option; the delivery team does not absorb it as quiet scope. This gate evidence lets the sponsor verify what the first go-live contains and gives the next team a dated record of what is still excluded.
+
+:::exam-lens What the July 2026 ECO tests
 - Decompose agreed scope into deliverable oriented, estimable, assignable packages.
 - Write dictionary entries that make estimates and acceptance unambiguous.
 - Roll packages up into control accounts carrying budget, milestones, and quality gates.
 - Verify delivered scope against the baseline at gates, and route gaps correctly.
-
-## Summary
-
-- Breakdown converts scope prose into deliverable pieces: keep the named owner, the current evidence, and the next review point together in one record.
-- The dictionary makes each package unambiguous: keep the named owner, the current evidence, and the next review point together in one record.
-- Roll up connects packages to cost, schedule, and acceptance: keep the named owner, the current evidence, and the next review point together in one record.
-- Scope control verifies delivery against the baseline: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the work breakdown with dictionary and control accounts in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

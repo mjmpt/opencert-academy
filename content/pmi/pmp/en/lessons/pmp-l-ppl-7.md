@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A water utility replaces its control room supervisory system. Two veteran operators hold undocumented knowledge about pump behaviour during storms, valve quirks on the oldest network section, and the manual fallback sequence when telemetry drops. One retires in five weeks. The project builds the new system on schedule while the knowledge that keeps it safe during the first storm season sits in two heads and a notebook of abbreviations. The project manager must identify the critical knowledge, gather it into usable form with the operators, and create working arrangements where transfer continues after go live rather than ending at handover.
+:::
 
-## What you need to know
+## Designing effective knowledge transfer
 
 ### Critical knowledge is found by consequence, not by volume
 
@@ -52,9 +52,8 @@ Judge the environment by whether transfer activity continues on the rota weeks a
 
 Judge fostering by whether contributors are credited, time is protected, and residual gaps appear as tracked risks.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the critical knowledge log and drill results and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Preventing single-point expertise loss
 
 Secure storm season knowledge from the two retiring operators before the new supervisory system goes live.
 
@@ -82,7 +81,7 @@ The log concentrates effort by consequence, so the flooding prevention knowledge
 | Telemetry fallback | Service loss | Unaided drill passed |
 | Valve quirks, old section | Unsafe operation | Call back sessions booked |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Documenting everything equally.** Trivia requests exhaust experts and bury the flooding knowledge in volume.
 - **Retirement questionnaires.** Forms capture what people write calmly, and omit what they do under storm pressure.
@@ -90,18 +89,25 @@ The log concentrates effort by consequence, so the flooding prevention knowledge
 - **Untested documents.** Procedures never performed in the live tool skip the step that fails under pressure.
 - **Hiding residual gaps.** Unexplored knowledge declared transferred becomes an unowned operational risk.
 
-## Exam focus
+:::predict A key database architect plans to retire six weeks before production cutover. Simply asking them to write a 60-page document has failed in past projects. What knowledge-transfer approach works better?
+Pair living documentation (runbooks, architecture decision records, known risks) with active shadowing, reverse-shadowing drills where the successor executes tasks while the architect observes, and recorded walkthroughs tied to real operational scenarios.
+:::
 
+:::warning Verify knowledge transfer by testing recall without the expert
+Documentation stored inside an unindexed folder creates false comfort. Confirm the receiving team can locate, execute, and troubleshoot core tasks independently before the departing specialist rolls off the project.
+:::
+
+### Close the five-week transfer window deliberately
+
+The project manager should treat the retiring operator’s departure in five weeks as a real availability boundary, not as a handover milestone that can be declared complete by counting pages. The immediate decision is to reserve one protected storm-scenario session this week for the oldest-section valve quirks, because that item still has an unsafe-operation consequence and is only partially explored. The successor operates the new control screens while the veteran narrates the conditions that change the valve response. The safety lead observes, records the confirmed limits in the procedure, and marks any unverified condition as an open risk rather than converting it into a confident instruction.
+
+The existing telemetry fallback has stronger evidence: three successors passed the unaided drill. The project manager records the drill date, system version, observers, and any prompts required. If a successor needed a prompt, that is a failed independence check and becomes a follow-up session, even if the written runbook looks complete. The operations manager owns the paired-shift rota through the first storm season, while the project manager owns the weekly transfer review and confirms that the expert channel has a staffed escalation path during severe weather.
+
+Before the operator leaves, the manager reviews the critical-knowledge log with both veterans and the successors. The log shows two holders for pump sequencing, a passed fallback drill, 84 glossary terms confirmed by both operators, and the remaining valve gap with two dated call-back sessions requested. The utility records who can answer after retirement and the terms on which they can be reached. The gate decision is therefore based on demonstrated performance and a visible residual risk: transfer of the fallback is accepted, but the incomplete valve knowledge remains open until the safety lead verifies it or the project approves another mitigation. The transfer environment continues on the rota after the formal handover.
+
+:::exam-lens What the July 2026 ECO tests
 - Prioritise knowledge by consequence of absence, holder count, and unavailability date.
 - Gather through scenario sessions in the real system, ending with an unaided performance test.
 - Build a transfer environment: paired shifts, expert channel, indexed artefacts, weekly review.
 - Credit contributors, protect their time, and carry residual gaps as tracked risks.
-
-## Summary
-
-- Critical knowledge is found by consequence, not by volume: keep the named owner, the current evidence, and the next review point together in one record.
-- Gathering means working sessions and tested artefacts: keep the named owner, the current evidence, and the next review point together in one record.
-- Transfer needs an environment, not an event: keep the named owner, the current evidence, and the next review point together in one record.
-- Fostering transfer protects the people and the record: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the critical knowledge log and drill results in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A national museum opens a three year programme with two very different halves. Building works for a new gallery follow fixed safety rules, seasonal weather windows, and a council consent date that cannot move. Digital exhibits, by contrast, depend on curators discovering what visitors enjoy, which nobody can specify fully at the start. The sponsor asks for one plan covering both halves. The programme manager must assess needs, complexity, and magnitude for each half, recommend an approach per half, and write an execution strategy the sponsor can approve, rather than forcing one method onto work that plainly differs.
+:::
 
-## What you need to know
+## Choosing predictive, adaptive or hybrid delivery
 
 ### Assessment starts with need, complexity, and change
 
@@ -52,9 +52,8 @@ Judge the strategy by whether sequence, owners, integration points, and critical
 
 Judge sizing by whether dependency cascades are mapped and planning weight follows them.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the approach recommendation and execution strategy and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Matching the approach to uncertainty
 
 Assess the museum programme components and draft the approach and execution strategy recommendation for sponsor approval.
 
@@ -82,7 +81,7 @@ The recommendation earns sponsor approval because the reasoning is visible per c
 | Digital exhibits | Adaptive | Visitor response is the spec |
 | Power and mounts | Hybrid | Fixed shell, adaptive content |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **One method for the whole programme.** Fixed and discoverable work crushed into a single approach fails at both ends.
 - **Choosing approach by fashion.** Camp loyalty replaces assessment factors, and the sponsor sees no reasoning to approve.
@@ -90,18 +89,75 @@ The recommendation earns sponsor approval because the reasoning is visible per c
 - **Late critical information.** Sustainability and accessibility discovered at audit force expensive redesign.
 - **Ignoring dependency cascades.** A delayed shell quietly invalidates every dependent exhibit plan.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-prc-1-approach-selection",
+  "type": "branch",
+  "title": "Select predictive, adaptive, or hybrid delivery",
+  "prompt": "Match the project delivery approach to requirements certainty and regulatory constraints.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "A bridge construction project has fixed safety codes, well-understood engineering specs, and high cost of late rework. Which approach fits best?",
+      "choices": [
+        {
+          "label": "Predictive (waterfall) with gated phase approvals",
+          "next": "d2",
+          "verdict": "best",
+          "outcome": "Matches low uncertainty",
+          "explain": "Well-defined, compliance-heavy work with costly late changes suits predictive planning."
+        },
+        {
+          "label": "Pure adaptive with no upfront design baseline",
+          "verdict": "avoid",
+          "outcome": "High rework and safety risk",
+          "explain": "Skipping upfront structural specs invites dangerous and expensive changes."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "An enterprise bank is modernizing a mobile app (evolving UX) while integrating with a core ledger subject to fixed quarterly regulatory audits. Which approach fits best?",
+      "choices": [
+        {
+          "label": "Hybrid: iterative agile sprints for UX, predictive gates for compliance releases",
+          "verdict": "best",
+          "outcome": "Balances speed and control",
+          "explain": "Hybrid tailoring applies agile learning where uncertainty is high and predictive governance where regulations demand fixed gates."
+        },
+        {
+          "label": "Force the entire program into rigid annual phase gates",
+          "verdict": "avoid",
+          "outcome": "Misses customer feedback",
+          "explain": "Locking mobile UX a year ahead ignores evolving user needs."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A sponsor demands a fixed end-to-end delivery date for a brand-new AI research product whose user requirements are still shifting weekly. What planning guidance should the project manager offer?
+Explain the trade-off transparently: use iterative or hybrid discovery increments with time-boxed milestones and regular re-prioritization so early findings reduce uncertainty before locking long-range commitments.
+:::
+
+:::warning Tailor methodology to project traits, not habit
+Selecting agile simply because it sounds modern (or predictive simply because templates exist) undermines delivery. Match cadence, documentation depth, and governance gates to requirements stability, regulatory scrutiny, and cost of change.
+:::
+
+### Submit a component-level strategy for sponsor approval
+
+The programme manager’s recommendation is to baseline the gallery shell predictively and run visitor exhibits adaptively, with a hybrid plan for power and mounting interfaces. This choice follows the evidence rather than a preference for a method: council consent and seasonal weather constrain the shell sequence; visitor reactions are not knowable until people use the exhibits; and the physical interface must be ready before adaptive content can be installed. The interface is therefore a named work component with owners from construction and curatorial technology, not an assumption hidden between two plans.
+
+The sponsor owns approval of the integrated strategy and the decision paper. The construction manager owns the shell forecast and reports whether consent and the weather window still support the month-14 shell-ready checkpoint. The curator-product lead owns the exhibit backlog and a demonstration every three weeks. The integration lead owns the power and mount decision record, confirming predictive readiness dates for the shell while allowing adaptive fit decisions during months 15 through 20. A slip in shell readiness is reported as a dependency that affects exhibit installation, not merely as a construction variance.
+
+The programme manager sets a monthly integration review and records the evidence: consent status, shell forecast, unresolved interface decisions, accessibility verification against EN 301 549, and the funding body’s quarterly sustainability report. Accessibility is checked during exhibit design and each demonstration, not deferred to an audit. Sustainability data has a named source and a quarter-end reporting owner. If a required interface decision is still open at the month-14 gate, the sponsor reviews options such as resequencing installation or holding the affected exhibit, with schedule and visitor-value impacts stated. The team does not conceal that uncertainty inside a single green programme status.
+
+The strategy is accepted only when the sponsor has approved the component approaches, owners, integration checkpoints, critical information needs, and escalation path for a dependency slip. The record distinguishes the baselined shell dates and budget ceiling from the evolving exhibit backlog. That boundary permits discovery without implying that regulatory approvals or supplier commitments are also flexible. At each three-week demo, the curator lead updates the backlog from visitor evidence; at each monthly integration review, the sponsor sees whether the fixed shell and the changing exhibit work still meet at the planned seam.
+
+:::exam-lens What the July 2026 ECO tests
 - Assess stability, date pressure, consequence, and dependencies per component.
 - Recommend predictive, adaptive, or hybrid per component with stated reasoning.
 - Write an execution strategy naming sequence, owners, integration points, and critical information.
 - Scale planning weight to magnitude and cascade risk, not to component visibility.
-
-## Summary
-
-- Assessment starts with need, complexity, and change: keep the named owner, the current evidence, and the next review point together in one record.
-- Approach is recommended per component, not per ideology: keep the named owner, the current evidence, and the next review point together in one record.
-- Execution strategy connects approach to delivery reality: keep the named owner, the current evidence, and the next review point together in one record.
-- Magnitude and dependency sizing prevent false precision: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the approach recommendation and execution strategy in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

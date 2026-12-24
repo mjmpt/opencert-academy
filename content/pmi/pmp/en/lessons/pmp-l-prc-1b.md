@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 The museum programme sponsor approves the hybrid approach. Six weeks later the subproject plans exist side by side and contradict each other. The build team schedules gallery handover in month fourteen. The exhibit team needs mounts installed in month thirteen. The funding body expects a sustainability report in month twelve that needs energy data from a building model nobody has commissioned. The programme manager must now create one integrated plan from the parts, estimate consolidated effort and resource demand, and expose dependency gaps while they are still cheap to close.
+:::
 
-## What you need to know
+## Building integrated plans and dependencies
 
 ### The integrated plan is one artefact, not a folder of plans
 
@@ -52,9 +52,8 @@ Judge the review by whether every dependency is traced to an owner, a date, and 
 
 Judge maintenance by whether the latest approved change is reflected consistently in every affected component date.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the consolidated integrated plan and gap actions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Connecting scope, schedule, cost and risk
 
 Consolidate the six museum subproject plans into one integrated plan and close the dependency gaps found.
 
@@ -82,7 +81,7 @@ The extract shows integration doing real work. The mount date clash is resolved 
 | Overallocation | Resource consolidation | Hire action day 20 |
 | Missing predecessor | Backward trace | Energy model month 10 |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **A folder called a plan.** Locally optimised subplans collide exactly at the seams nobody owns.
 - **Estimating per component only.** Shared people booked three times stay invisible until the peak month.
@@ -90,18 +89,27 @@ The extract shows integration doing real work. The mount date clash is resolved 
 - **Value review skipped.** Drifted components consume consolidation effort long after their funding logic died.
 - **Approving once, never maintaining.** First change renders the consolidated plan fictional.
 
-## Exam focus
+:::predict Two teams working inside one integrated plan keep discovering missed API handoffs two days before sprint end. What planning artifact closes this gap?
+Maintain an explicit **dependency map** (inside the integrated plan or cross-team board) naming each upstream deliverable, downstream consumer, handoff date, acceptance criterion, and accountable lead, reviewed in weekly syncs.
+:::
 
+:::warning Do not assemble plans in isolated silos
+A schedule built separately from the budget, risk register, and resource plan hides conflicts immediately. Validate cross-plan consistency whenever any baseline or major assumption changes.
+:::
+
+### Stress-testing integrated plan assumptions
+
+Walk through your integrated plan end to end with functional leads before baselining to catch circular dependencies, unstated holidays, lead-time gaps on vendor environments, and missing compliance review windows. Early cross-team validation avoids cascading mid-execution surprises that force expensive emergency schedule recovery.
+
+### Close the museum plan at its dependency seams
+
+The programme manager owns the integrated plan and keeps the dependency register with it. Each subproject lead owns the dates and evidence for their deliverables; the manager resolves cross-team seams, while the sponsor decides unresolved scope, funding, or value trade-offs. Before the next monthly review, the build lead and exhibit lead must resolve the apparent clash between the month 14 shell handover and the month 13.5 mount milestone. They check the actual predecessor and propose one feasible sequence; the sponsor approves any baseline date change. Until that dependency is explicit, the plan must show the seam as unresolved rather than imply both dates can stand as written. The facilities lead must commission the energy model by the recorded date so its data is ready for the month 12 sustainability report. The resource owner must resolve the curator demand of 120 percent across two people, with the hire action due on day 20. These are named work and dates in the versioned plan.
+
+Acceptance evidence is a consolidated plan extract with every cross-component dependency showing predecessor, accountable owner, and required date; monthly resource totals showing no unassigned peak above available capacity; and a change log linking each approved update to affected components. At each monthly review, the manager compares actuals with plan and escalates variances above the existing 5 percent threshold with a cause and recovery decision. The sponsor accepts the integrated version only when the six subplans reconcile to it and the funding report, build, and exhibit dates tell the same sequence. If a date or assumption changes, the affected leads update their entries before the next release, and the manager republishes one superseding version.
+
+:::exam-lens What the July 2026 ECO tests
 - Consolidate all management elements into one versioned plan the sponsor can approve.
 - Total effort and resources across components and test them against real availability.
 - Trace every dependency to owner and date, and review components for continued value.
 - Maintain the plan through managed updates and monthly actuals comparison.
-
-## Summary
-
-- The integrated plan is one artefact, not a folder of plans: keep the named owner, the current evidence, and the next review point together in one record.
-- Estimates must consolidate effort and resource demand: keep the named owner, the current evidence, and the next review point together in one record.
-- Dependency review finds gaps, clashes, and missing value: keep the named owner, the current evidence, and the next review point together in one record.
-- Maintenance keeps the integrated plan alive: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the consolidated integrated plan and gap actions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
