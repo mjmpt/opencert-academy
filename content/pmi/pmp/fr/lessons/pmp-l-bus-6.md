@@ -1,16 +1,31 @@
 ---
 id: pmp-l-bus-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
 lang: fr
 title: "Amélioration continue"
-summary: "Utiliser les retours d'expérience, garder les processus d'amélioration à jour et mettre à jour les actifs de processus organisationnels."
+summary: "Utiliser les retours d’expérience, maintenir les processus d’amélioration à jour et actualiser les actifs organisationnels."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de services aux installations gère quarante contrats de maintenance avec des équipes séparées qui répètent les mêmes erreurs contrat après contrat. Une équipe apprend que les réunions mensuelles avec les clients sans registre d'actions produisent des engagements oubliés. Une autre apprend la même leçon deux ans plus tard à un coût plus élevé. Les revues de fin de projet ont lieu, les notes sont classées et rien ne change, car personne ne possède la conversion des leçons en actifs de processus mis à jour. Le responsable de l'amélioration continue doit construire la boucle : capturer les leçons, mettre à jour les processus d'amélioration, réviser les actifs organisationnels que les équipes utilisent réellement et vérifier que les contrats suivants se comportent différemment.
 
-## Ce que vous devez savoir
+## L’amélioration continue à chaque itération
 
 ### Les retours d'expérience exigent une capture au moment de l'apprentissage
 
@@ -36,9 +51,7 @@ Jugez les mises à jour d'actifs selon qu'une nouvelle équipe hérite de la le�
 
 Jugez la vérification selon que les comportements et les résultats échantillonnés ont changé après la mise à jour des actifs.
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du registre de la boucle d'amélioration et de l'échantillon de vérification, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
-
-## Comment cela fonctionne en pratique
+## Transformer les rétrospectives en changements vérifiés
 
 Construisez la boucle d'amélioration continue sur les quarante contrats de services aux installations.
 
@@ -50,12 +63,12 @@ Construisez la boucle d'amélioration continue sur les quarante contrats de serv
 6. Reconcevez ou retirez les améliorations qui échouent à la vérification, et revoyez annuellement la fraîcheur des actifs.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+registre de la boucle d’amélioration (extrait)
+leçon L-118 : réunions sans registre d’actions, engagements oubliés, 3 contrats concernés
+mise à jour d’actif : clause du manuel, registre sous 1 jour ouvrable, version 4.2
+correction du processus : responsable nommé pour la revue trimestrielle, modèle réduit à 1 page
+échantillon de vérification : 6 nouveaux contrats, conformité 5 sur 6, actions manquées en baisse de 40 %
+étape suivante : promouvoir la modification du guide d’estimation issue du schéma P-09
 ```
 
 Le registre suit une leçon de la douleur au contrat à l'actif de portefeuille jusqu'au changement de comportement mesuré. L'agrégation entre contrats est ce qui expose le schéma ; aucune équipe unique ne possédait assez de preuves pour agir seule. Le langage versionné du manuel rend la leçon héritable par des équipes qui n'ont jamais rencontré le client initial. L'échantillonnage de vérification empêche les mises à jour d'actifs de devenir une décoration d'étagère, et la réduction de quarante pour cent donne à la boucle sa crédibilité pour la prochaine promotion de schéma.
@@ -66,7 +79,7 @@ Le registre suit une leçon de la douleur au contrat à l'actif de portefeuille 
 | Mise à jour d'actif | Clause du manuel v4.2 | Les nouveaux contrats l'héritent |
 | Vérification | Échantillon de comportements | Actions manquées en baisse de 40 pour cent |
 
-## Pièges fréquents
+## Écueils pratiques à éviter
 
 - **Archéologie de clôture seulement.** Des leçons récoltées des mois plus tard perdent causes, preuves et propriétaires.
 - **Capture en histoires de guerre.** Des anecdotes sans structure réutilisable ne peuvent pas s'agréger en schémas.
@@ -74,18 +87,32 @@ Le registre suit une leçon de la douleur au contrat à l'actif de portefeuille 
 - **Actifs jamais mis à jour.** Un apprentissage classé dans des notes pendant que les manuels restent faux répète les coûts contrat après contrat.
 - **Déploiement sans vérification.** Des améliorations non échantillonnées peuvent être du théâtre avec des numéros de version.
 
-## Points clés pour l'examen
+
 
 - Capturez les leçons pendant la livraison dans un modèle standard réutilisable.
 - Maintenez le processus d'amélioration lui-même : propriétaires, rythme, modèles actuels.
 - Convertissez les leçons en actifs organisationnels versionnés que les nouvelles équipes héritent.
 - Vérifiez par des changements de comportement échantillonnés et un mouvement des résultats, puis itérez.
 
-## Résumé
+:::predict Une équipe tient des rétrospectives de sprint toutes les deux semaines, mais les mêmes défauts de déploiement réapparaissent trois mois plus tard. Quelle étape manque ?
+Transformer les constats en **une ou deux petites actions d’amélioration**, avec un responsable et une échéance dans le prochain backlog de sprint. Définir une mesure de réussite, puis examiner le résultat à la rétrospective suivante avant de lancer de nouvelles expériences.
+:::
 
-- Les retours d'expérience exigent une capture au moment de l'apprentissage : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les processus d'amélioration sont mis à jour ou les leçons restent décoratives : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les actifs de processus organisationnels portent l'apprentissage au projet suivant : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'amélioration est vérifiée par des comportements et des résultats modifiés : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le registre de la boucle d'amélioration et l'échantillon de vérification dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+:::warning Préférez des expériences limitées et vérifiées aux refontes générales
+L’amélioration continue fonctionne quand l’équipe isole un obstacle, teste un ajustement, vérifie la mesure et partage la pratique confirmée avec les équipes voisines. Un changement généralisé avant cette vérification risque de diffuser un défaut à quarante contrats.
+:::
+
+### Maintenir l’amélioration dans les équipes prédictives et agiles
+
+L’amélioration continue ne se limite pas aux rétrospectives Scrum. Une équipe prédictive peut organiser un bilan bref à la fin d’une phase, intégrer les mesures de processus dans les modèles organisationnels et supprimer les revues de statut redondantes. Avant de normaliser une modification dans plusieurs projets, comparer une mesure concrète, par exemple le taux de défauts échappés, le temps de cycle, les heures de reprise ou la satisfaction des parties prenantes. Une équipe hybride peut reprendre la même boucle en alternant les bilans de phase et les rétrospectives de livraison.
+
+### Contrôler l’adoption au prochain échantillon
+
+Traitez l’échantillon de six contrats comme une décision de contrôle, pas comme une victoire complète. Cinq contrats sur six respectent la règle du registre sous un jour ouvrable, soit 83 % (5 ÷ 6, arrondi). Les actions manquées ont diminué de 40 %, résultat encourageant, mais un contrat ne respecte toujours pas le comportement attendu. Son responsable doit déterminer si le retard vient d’une responsabilité mal définie, du modèle de réunion ou d’une exception de charge, puis enregistrer une correction et reprendre l’échantillon le mois suivant. Gardez la version 4.2 du manuel en vigueur tant que la preuve reste incomplète. À la prochaine revue trimestrielle, comparez le résultat avec la même définition et publiez le taux ainsi que la taille de l’échantillon. Ne généralisez la règle que lorsqu’elle fonctionne dans plusieurs équipes.
+
+:::exam-lens Ce que teste l’ECO de juillet 2026
+- Capturer les leçons pendant la livraison dans un modèle standard réutilisable.
+- Maintenir le processus d’amélioration : responsables, cadence et modèles à jour.
+- Transformer les leçons en actifs organisationnels versionnés dont héritent les nouvelles équipes.
+- Vérifier les changements observés et les résultats, puis ajuster la démarche.
+:::
