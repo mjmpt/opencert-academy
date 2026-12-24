@@ -1,133 +1,101 @@
 ---
 id: clf-l-1.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.1]
 lang: de
-title: "Warum Unternehmen zu AWS wechseln: die sechs Vorteile des Cloud-Computing"
-summary: "Variable Kosten, Skaleneffekte, keine Kapazitätsschätzungen, Geschwindigkeit, kein Rechenzentrumsbetrieb und globale Reichweite sowie Hochverfügbarkeit, Elastizität und Agilität, jeweils verknüpft mit einer realen Entscheidung."
+title: "Warum Unternehmen zu AWS wechseln: die sechs Vorteile des Cloud-Computings"
+summary: "Variable Kosten, Skaleneffekte, kein Raten bei der Kapazität, Geschwindigkeit, kein eigener Rechenzentrumsbetrieb und globale Reichweite sowie Hochverfügbarkeit, Elastizität und Agilität, jeweils verknüpft mit realen Entscheidungen."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Entscheidungsvorlage zur Hardware-Erneuerung
+Ein regionaler Einzelhändler betreibt seinen Webshop auf sechs veralteten Servern in einem gemieteten Colocation-Rack. Jedes Jahr im November während des Weihnachtsgeschäfts läuft der Checkout bei Spitzenlast in Timeouts; jedes Jahr im Februar liegen dieselben Server bei 10 % CPU-Auslastung. Bevor ein Vierjahresangebot für neue Hardware unterschrieben wird, möchte die Finanzleitung eine klare Einordnung der **sechs Vorteile des Cloud-Computings** von AWS und konkrete Kennzahlen, die belegen, ob ein Wechsel zu AWS tatsächlichen Geschäftswert bringt.
+:::
 
-Ein regionaler Einzelhändler betreibt seinen Webshop auf sechs Servern in einem gemieteten Rack. Jedes Jahr im November wird der Shop während des Weihnachtsgeschäfts langsam, und zweimal im letzten Jahr lief die Kassen-Seite eine Stunde lang in einen Timeout. Jeden Februar laufen dieselben Server mit 10 Prozent Auslastung. Der Rack-Mietvertrag und eine Hardware-Erneuerung stehen nächstes Jahr an, und das Angebot des Herstellers für neue Server liegt auf dem Schreibtisch der Finanzdirektorin. Sie eröffnet ein Ticket für die IT-Leitung: „Bevor ich dieses Angebot unterschreibe, erklären Sie mir in einfachen Worten, was sich ändert, wenn der Shop zu AWS wechselt, und welche dieser Änderungen wir messen können.“
+## Die sechs Vorteile des Cloud-Computings von AWS auf reale Entscheidungen beziehen
 
-Die IT-Leitung muss mit den Vorteilen antworten, die AWS selbst beschreibt, jeden Vorteil einer Position im Budget oder einem früheren Vorfall zuordnen und vermeiden, Dinge zu versprechen, die die Cloud nicht von selbst erledigt.
+In der Prüfung CLF-C02 müssen Sie regelmäßig ein kurzes Geschäftsszenario dem passenden AWS-Vorteil aus dem Whitepaper *Overview of Amazon Web Services* zuordnen:
 
-## Was Sie wissen müssen
-
-### Die sechs Vorteile in einer Tabelle
-
-AWS beschreibt sechs Vorteile des Cloud-Computing in seinem Übersichts-Whitepaper. In der Prüfung wird erwartet, dass Sie jeden Vorteil einer Geschäftssituation zuordnen können. Lernen Sie sie daher als Entscheidungen und nicht als Schlagworte.
-
-| Vorteil | Was es in der Praxis bedeutet | Beispiel des Einzelhändlers |
+| AWS-Cloud-Vorteil | Konkrete betriebliche Bedeutung | Auswirkung auf die Händlerentscheidung |
 |---|---|---|
-| **Fixe Ausgaben gegen variable Ausgaben tauschen** | Kein Vorabkauf von Servern. Sie zahlen für das, was Sie nutzen, wenn Sie es nutzen | Kein Serverangebot zu unterschreiben; die Rechnung folgt dem Datenverkehr |
-| **Von massiven Skaleneffekten profitieren** | AWS kauft und betreibt in einem Maßstab, den kein einzelnes Unternehmen erreicht, sodass der Stückpreis niedriger ist | Rechenleistung pro Stunde kostet weniger, als der Einzelhändler sie selbst bereitstellen könnte |
-| **Keine Kapazität mehr schätzen** | Kapazität innerhalb von Minuten hinzufügen oder entfernen, statt für die Spitzenlast zu kaufen | Keine Dimensionierung von sechs Servern für nur einen Monat im Jahr mehr |
-| **Geschwindigkeit und Agilität steigern** | Neue Ressourcen sind nur wenige Klicks oder einen Befehl entfernt | Eine Testkopie des Shops für die neue Suchfunktion noch am selben Nachmittag |
-| **Kein Geld mehr für Betrieb und Wartung von Rechenzentren ausgeben** | Arbeitszeit verlagert sich von Rack-Montage und Verkabelung hin zu Aufgaben, die Kunden bemerken | Die zwei Mitarbeitenden, die Festplatten tauschen, arbeiten stattdessen am Shop |
-| **In Minuten global gehen** | Bereitstellung in AWS Regions auf der ganzen Welt mit wenigen Klicks | Ein Webshop für Kunden in einem anderen Land ohne dortigen Rechenzentrumsvertrag |
+| **1. Fixkosten gegen variable Kosten tauschen** | Vorab-Serverkäufe (**CapEx**) durch nutzungsabhängige Abrechnung (**OpEx**) ersetzen | Das Hardware-Angebot durch eine Schätzung für alle beibehaltenen und abgerechneten Ressourcen im November und Februar ersetzen |
+| **2. Von enormen Skaleneffekten profitieren** | AWS verteilt Einkaufs- und Betriebskosten auf sehr viele Kunden | Die angebotenen AWS-Tarife und Supportbedarfe mit den eigenen Kosten des Händlers vergleichen |
+| **3. Kapazität nicht länger schätzen** | Rechenleistung laufend an den Bedarf anpassen, statt für eine einzelne Spitze zu kaufen | Prüfen, ob zusätzliche Kapazität den Checkout im November stabilisiert und ob Abbau im Februar Leerlaufkosten vermeidet |
+| **4. Geschwindigkeit und Agilität steigern** | Test- und Produktionsumgebungen in Minuten bereitstellen statt Wochen auf Bestellungen zu warten | Am selben Nachmittag einen Staging-Shop starten und gescheiterte Experimente günstig löschen |
+| **5. Kein Geld mehr für Betrieb und Wartung eigener Rechenzentren ausgeben** | Rack-Einbau, Verkabelung, Strom, Kühlung und Festplattentausch an AWS abgeben | Ingenieure verbessern die Checkout-Rate statt Hardware zu pflegen |
+| **6. In Minuten global werden** | Workloads per Klick in AWS-Regionen weltweit bereitstellen, ohne Auslandsflächen zu mieten | Internationale Kunden mit niedriger Latenz bedienen und Daten in den gewählten Regionen halten |
 
-### Fixe Ausgaben gegen variable Ausgaben tauschen
+Beachten Sie eine feine Unterscheidung aus der Prüfung: **enorme Skaleneffekte** erklären, warum AWS niedrigere Stückpreise anbieten kann, während **Right-Sizing** (ungenutzte Server abschalten oder überdimensionierte Instanzen verkleinern) Ihre eigene Kostendisziplin ist.
 
-Vor Ort (On-Premises) bezahlt der Einzelhändler für sechs Server, unabhängig davon, ob der Shop einen Artikel oder zehntausend verkauft. Das ist eine **fixe Ausgabe** und oft eine **Investitionsausgabe (CapEx)**: Geld, das im Voraus für Vermögenswerte ausgegeben wird, die an Wert verlieren. Auf AWS zahlt der Shop pro Sekunde oder pro Stunde für laufende Instanzen, pro GB für Speicher und pro GB für ausgehende Daten. Das ist eine **variable Ausgabe**, die üblicherweise als **Betriebsausgabe (OpEx)** behandelt wird. Wenn der Datenverkehr im Februar sinkt, sinkt auch die Rechnung. Wenn ein Experiment scheitert, löscht das Team die Ressourcen und zahlt nicht weiter.
+## Hochverfügbarkeit, Elastizität, Skalierbarkeit und Agilität unterscheiden
 
-### Von massiven Skaleneffekten profitieren
+Diese vier Cloud-Begriffe klingen ähnlich, beantworten aber völlig unterschiedliche Architekturfragen:
 
-AWS betreibt Millionen von Servern für Hunderttausende von Kunden. Der Einkauf von Hardware, Strom und Netzwerkkapazität in dieser Größenordnung senkt die Stückkosten, und AWS hat diese niedrigeren Preise im Laufe der Zeit weitergegeben. Der Einzelhändler kann einen solchen Preis für sechs Server nicht verhandeln. Beachten Sie, was dieser Vorteil nicht ist: Es geht nicht darum, dass der Einzelhändler weniger Ressourcen verbraucht. Das ist Right-Sizing, ein eigenes Konzept aus der Lektion zur Cloud-Ökonomie.
-
-### Keine Kapazität mehr schätzen
-
-Wenn Sie Hardware kaufen, müssen Sie schätzen. Schätzen Sie zu hoch, zahlen Sie im Februar für ungenutzte Server. Schätzen Sie zu niedrig, läuft der Checkout im November in einen Timeout. In der Cloud können Sie klein starten und bei Bedarf Kapazität hinzufügen, oft automatisch. Das ist der Vorteil, der die beiden Ausfälle im Weihnachtsgeschäft des Einzelhändlers löst.
-
-### Geschwindigkeit und Agilität steigern
-
-Ein neuer Server vor Ort erfordert eine Bestellung, eine Lieferung, Rack-Montage, Verkabelung und eine Betriebssysteminstallation. Das kann Wochen dauern. Auf AWS ist derselbe Server in Minuten bereit. Da Ressourcen günstig zu erstellen und günstig zu löschen sind, probieren Teams mehr Ideen aus. Ein gescheitertes Experiment kostet ein paar Stunden Rechenleistung, nicht einen Server, der vier Jahre lang in der Ecke steht.
-
-### Kein Geld mehr für Betrieb und Wartung von Rechenzentren ausgeben
-
-Der Betrieb eines Rechenzentrums bedeutet Strom, Kühlung, physische Sicherheit, Ersatzteile und Bereitschaftspersonal zum Austausch defekter Festplatten. AWS übernimmt diese Arbeit. Die Mitarbeitenden des Einzelhändlers können ihre Zeit für das Produkt, die Geschwindigkeit des Shops und die Kunden einsetzen. AWS bezeichnet dies als Konzentration auf die Arbeit, die Ihr Unternehmen von anderen unterscheidet.
-
-### In Minuten global gehen
-
-AWS verfügt über Regions auf mehreren Kontinenten. Jede Region enthält mehrere **Availability Zones**, also isolierte Standorte mit eigener Stromversorgung und eigenem Netzwerk. Ein Unternehmen kann dieselbe Anwendung in einer anderen Region bereitstellen, um Nutzer dort mit geringerer Latenz zu bedienen, ohne im Ausland einen Mietvertrag abzuschließen.
-
-### Hochverfügbarkeit, Elastizität und Agilität
-
-Der Aufgabenbereich der Prüfung nennt drei verwandte Vorteile. Sie klingen ähnlich, vergleichen Sie sie daher sorgfältig.
-
-| Vorteil | Frage, die er beantwortet | Wie AWS ihn bereitstellt |
+| Eigenschaft | Kernfrage | Wie AWS-Architekturen sie umsetzen |
 |---|---|---|
-| **Hochverfügbarkeit (High Availability)** | Läuft der Workload weiter, wenn eine Komponente ausfällt? | Kopien in mehr als einer Availability Zone, Load Balancer, die Datenverkehr nur an fehlerfreie Server senden |
-| **Elastizität (Elasticity)** | Passt sich die Kapazität automatisch nach oben und unten an die Nachfrage an? | Amazon EC2 Auto Scaling fügt bei Spitzenlast Instanzen hinzu und entfernt sie danach wieder |
-| **Agilität (Agility)** | Wie schnell kommen wir von der Idee zu einem laufenden Test? | On-Demand-Ressourcen, verwaltete Dienste, Infrastructure as Code |
+| **Hochverfügbarkeit** | Bleibt der Shop erreichbar, wenn ein Server oder Rechenzentrum ausfällt? | Mehrere Instanzen über **zwei oder mehr Availability Zones** hinter einem Load Balancer plus Multi-AZ-Datenbank-Standby |
+| **Skalierbarkeit** | Kann die Architektur für größere Lasten wachsen? | Ressourcen nach oben oder in die Breite vergrößern (auch manuell), wenn das Geschäft wächst |
+| **Elastizität** | Wächst UND schrumpft die Kapazität **automatisch** mit der aktuellen Nachfrage? | **Amazon EC2 Auto Scaling** fügt für November-Spitzen Instanzen hinzu und baut sie im Januar wieder ab |
+| **Agilität** | Wie schnell können Teams neue Ideen testen, starten oder verwerfen? | Self-Service auf Abruf, verwaltete Dienste und reproduzierbare Infrastructure as Code |
 
-**Skalierbarkeit (Scalability)** liegt nahe bei Elastizität. Ein skalierbares System kann wachsen, um mehr Last zu bewältigen. Ein elastisches System wächst und schrumpft selbstständig, wenn sich die Last ändert. Jedes elastische System ist skalierbar, aber ein System, das Sie einmal im Jahr manuell skalieren, ist skalierbar und nicht elastisch.
+Jedes elastische System ist skalierbar, aber ein System, das einmal pro Jahr von Hand vergrößert wird, ist skalierbar ohne elastisch zu sein. Ebenso ist eine einzelne EC2-Instanz in einer Availability Zone **nicht** hochverfügbar, nur weil sie in AWS läuft.
 
-## So funktioniert es in der Praxis
+## Elastizität belegen, ohne sie mit globaler Reichweite zu verwechseln
 
-Die IT-Leitung erstellt einen einseitigen Vergleich für die Finanzdirektorin. Die Zahlen sind Planungseinheiten und keine Preise, damit der Vergleich gültig bleibt, wenn sich Preise ändern.
+Der Händler kann die November-Annahme testbar machen. Angenommen, ein normaler Werktag verarbeitet 1.200 Checkout-Anfragen pro Minute, und zwei Web-Instanzen halten die Antwortzeit im 95. Perzentil unter 450 Millisekunden. Eine Kampagnenprognose erhöht den Bedarf für drei Stunden auf 4.800 Anfragen pro Minute. Das Engineering-Team kann mit einem Lasttest und einer kontrollierten Scale-out-Übung prüfen, ob der Dienst Kapazität hinzufügt, bevor das Antwortzeit-Ziel verfehlt wird, und sie danach wieder abbaut. Der vierfache Anstieg ist ein Szenariowert, keine Garantie, dass immer viermal so viele Instanzen genügen. CPU, Arbeitsspeicher, Datenbankverbindungen und Cache-Trefferquote können vor der Web-Schicht zum Engpass werden.
+
+Erfassen Sie die Anfangs- und Endzahl der Instanzen, die Zeit vom Nachfragesignal bis zur gesunden Kapazität, die fehlgeschlagenen Checkout-Versuche und die Latenz im 95. Perzentil. Ein Test kann beispielsweise ein Skalieren von zwei auf sechs gesunde Instanzen binnen acht Minuten akzeptieren, während fehlgeschlagene Checkouts unter 0,2 % bleiben. Das sind selbst definierte Serviceziele des Händlers, keine AWS-Standardwerte. Wenn die CPU steigt, aber der Verbindungspool der Datenbank bereits erschöpft ist, können zusätzliche Web-Instanzen den Vorfall verschlimmern. Das Team sollte jede Schicht prüfen und einen Abbruchauslöser definieren, etwa das Pausieren des Lasttests bei zu vielen Zahlungsfehlern.
+
+Dieselbe Evidenz trennt die sechs Vorteile sauber. Variable Kosten bedeuten, dass die Rechnung den tatsächlich bereitgestellten Ressourcen folgt, während Skaleneffekte die Einkaufs- und Betriebsskalierung auf Anbieterseite beschreiben. Keine Kapazitätsschätzung mehr bedeutet, dass das Team gemessene Kapazität auf Basis von Daten bereitstellt. Geschwindigkeit und Agilität zeigen sich, wenn ein Entwickler einen temporären Test-Stack anlegt und danach wieder löscht. Der Verzicht auf eigenen Rechenzentrumsbetrieb nimmt dem Händler Hardwarewartung ab, nicht aber die Verantwortung für den Anwendungsbetrieb. Globale Reichweite bedeutet, dass das Team für eine geschäftliche Anforderung eine andere Region wählen kann; sie bedeutet nicht, dass ein Dienst oder Daten dort automatisch erscheinen.
+
+Portabilität erfordert ebenfalls einen geschäftsspezifischen Test. Der Händler sollte Abhängigkeiten inventarisieren, bevor er einen Umzug als umkehrbar betrachtet: Datenbankerweiterungen, Betriebssystempakete, Freigabelisten von Zahlungsanbietern, DNS-TTLs und Backups beeinflussen den Rückkehrplan. Ein Container-Image oder Infrastructure as Code macht Bereitstellungen wiederholbarer, garantiert aber nicht, dass Datenformate oder Funktionen verwalteter Dienste anderswo unverändert arbeiten. Ein kleiner Nicht-Produktions-Workload ist als Portabilitätstest besser geeignet als eine Checkout-Umstellung. Vergleichen Sie Bereitstellungsschritte, Wiederherstellungszeit und Datenexport mit dem aktuellen Runbook und halten Sie fest, welche Abhängigkeiten einen schnellen Wechsel blockieren.
+
+## Vorteile in messbare Kennzahlen für das erste Jahr übersetzen
 
 ```text
-Heute (On-Premises)
-  Für Spitzenlast gekaufte Server:  6
-  Durchschnittliche Last außerhalb Nov.: 10 Prozent
-  Hardware-Erneuerung alle 4 Jahre: 1 Angebot, im Voraus bezahlt
-  Personalzeit für Hardware:        etwa 1 Tag pro Woche
-
-Vorschlag (AWS, eine Region, zwei Availability Zones)
-  Basis-Webserver:                  2 (einer pro Availability Zone)
-  November-Spitzenlast:             bis zu 8, hinzugefügt durch Auto Scaling
-  Datenbank:                        verwaltet, mit Standby in der zweiten Zone
-  Vorabkosten für Hardware:         keine
-  Personalzeit für Hardware:        keine
-
-Was die Finanzabteilung sieht
-  Monatliche Rechnung steigt im November, sinkt ab Januar
-  Kein Erneuerungsangebot in Jahr 4
+AWS-Vorschlag für den Händler (eine Region, 2 Availability Zones):
+- Basis-Webschicht:   2 EC2-Instanzen (1 pro AZ) hinter Elastic Load Balancing
+- November-Spitze:    Auto Scaling bis zu 8 Instanzen -> Skalierung zurück auf 2 im Januar
+- Datenbank:          Verwaltetes RDS Multi-AZ mit automatischem Standby-Failover
+- Messbare KPIs:      Monatskosten pro Bestellung | Checkout-Ausfallminuten | Zeit für Staging-Aufbau | Hardware-Stunden = 0
 ```
 
-### Zuordnung jeder Zeile zu einem Vorteil
+Prüfen Sie verfügbare Ausfalldomänen in einer gewählten Region mit einer kurzen CLI-Abfrage:
 
-- Kein Vorabangebot und eine Rechnung, die dem Datenverkehr folgt: **Fixe Ausgaben gegen variable Ausgaben tauschen**.
-- Zwei Server den Großteil des Jahres und acht im November: **Keine Kapazität mehr schätzen**, umgesetzt durch **Elastizität**.
-- Ein Server in jeder von zwei Availability Zones und eine Standby-Datenbank: **Hochverfügbarkeit**. Wenn eine Zone ein Problem hat, hält die andere den Shop offen.
-- Eine Staging-Kopie des Shops, die in Minuten aus einer Vorlage erstellt wird: **Geschwindigkeit und Agilität**.
-- Keine Festplattentausche oder Rack-Besuche: **Kein Geld mehr für Betrieb und Wartung von Rechenzentren ausgeben**.
-
-### Überprüfung der globalen Infrastruktur
-
-Die IT-Leitung zeigt der Direktorin, wie die Regions und Zones in einem Konto aussehen. In der AWS Management Console listet die Regionsauswahl in der oberen Leiste die Regions auf. In einem Terminal:
-
-```text
+```bash
 aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZones[].ZoneName"
 ```
 
-Der Befehl listet die Zonennamen einer Region auf. Jede Zone ist eine separate Fehlerdomäne, die der Shop nutzen kann.
+:::predict Prüfen Sie vor dem Aufdecken: Ein Startup behauptet, weil es seinen einzelnen Webserver zu AWS verschoben hat, sei die Anwendung automatisch hochverfügbar und die Daten würden automatisch global repliziert. Welche zwei Missverständnisse liegen vor?
+**1. Hochverfügbarkeit erfordert ein Design über mehrere Availability Zones** (eine einzelne EC2-Instanz in einer AZ bleibt ein Single Point of Failure). **2. „In Minuten global werden“ ist eine Option, keine automatische Replikation**; Ihre Daten bleiben strikt in der gewählten **AWS-Region**, solange Sie keine regionsübergreifende Replikation konfigurieren.
+:::
 
-### Was nach dem Wechsel gemessen wird
+:::warning Typische Prüfungsfallen bei Cloud-Konzepten
+- **Skaleneffekte mit Right-Sizing verwechseln**: AWS kann Stückkosten durch Skalierung senken. Verschwendung reduzieren Sie, indem Sie Auslastung prüfen und ungenutzte Kapazität freigegeben abschalten.
+- **Elastizität mit Hochverfügbarkeit verwechseln**: Elastizität reagiert automatisch auf Laständerungen; Hochverfügbarkeit übersteht Hardware- oder AZ-Ausfälle.
+- **Annehmen, die Cloud sei automatisch günstiger**: Wenn für Spitzenlast dimensionierte Instanzen das ganze Jahr rund um die Uhr laufen, kann das teurer sein als eigene Hardware.
+:::
 
-Die Finanzdirektorin bat um messbare Ergebnisse. Die IT-Leitung legt für das erste Jahr vier Kennzahlen fest: monatliche Kosten pro Bestellung, Minuten an Checkout-Ausfallzeit, Zeit bis zur Erstellung einer Testumgebung und Personalstunden für Hardware. Jede Kennzahl verweist auf einen Vorteil, sodass die Überprüfung nach zwölf Monaten ein Vergleich und keine Meinung ist.
-
-## Häufige Fehler
-
-- **Skaleneffekte mit Einsparungen durch geringeren Verbrauch verwechseln.** Skaleneffekte sind die niedrigeren Stückpreise von AWS. Das Abschalten ungenutzter Server ist Right-Sizing, also Ihre eigene Arbeit.
-- **Elastizität und Hochverfügbarkeit vermischen.** Elastizität folgt der Nachfrage. Hochverfügbarkeit übersteht Ausfälle. Ein Design kann das eine ohne das andere haben.
-- **Annehmen, dass die Cloud immer günstiger ist.** Ein Server, der das ganze Jahr in voller Größe läuft, kann mehr kosten als geplant. Der Vorteil besteht darin, dass Sie die Kosten an die Nutzung anpassen können, nicht darin, dass Kosten von selbst sinken.
-- **Denken, ein einzelner Server in der Cloud sei hochverfügbar.** Hochverfügbarkeit entsteht durch Ihr Design, etwa Kopien in zwei Availability Zones, nicht durch das Wort Cloud.
-- **„Global gehen“ so verstehen, als würden Daten standardmäßig ins Ausland verschoben.** Daten bleiben in der von Ihnen gewählten Region. Global zu gehen ist eine Option, keine automatische Kopie.
-
-## Prüfungsschwerpunkt
-
-- Ordnen Sie eine geschäftliche Aussage einem der sechs Vorteile zu, zum Beispiel „keine Vorabinvestition“ den variablen Ausgaben.
-- Unterscheiden Sie Elastizität, Skalierbarkeit, Hochverfügbarkeit und Agilität in einem kurzen Szenario.
-- Erkennen Sie, dass Skaleneffekte die AWS-Preise senken, während Right-Sizing Ihre eigene Verschwendung reduziert.
-- Erklären Sie den Wechsel von CapEx zu OpEx in einfachen Worten.
-- Wissen Sie, dass Availability Zones der Baustein für Hochverfügbarkeit innerhalb einer Region sind.
-
-## Zusammenfassung
-
-- AWS nennt sechs Vorteile: variable Ausgaben, Skaleneffekte, keine Kapazitätsschätzungen, Geschwindigkeit und Agilität, kein Rechenzentrumsbetrieb sowie globale Reichweite.
-- Variable Ausgaben bedeuten, dass Sie für das zahlen, was läuft, üblicherweise als Betriebsausgaben.
-- Elastizität passt Kapazität automatisch an die Nachfrage an. Hochverfügbarkeit hält einen Workload trotz Ausfällen am Laufen.
-- Agilität bedeutet kurze Zeit von der Idee bis zum laufenden Experiment bei geringen Kosten im Fehlerfall.
-- Regions und Availability Zones ermöglichen globale Reichweite und Hochverfügbarkeit, aber Ihr Design muss sie aktiv nutzen.
+:::exam-lens CLF-C02 Domain 1 (clf-1.1) Prüfpunkte
+- Ordnen Sie Geschäftshinweise direkt allen **sechs AWS-Vorteilen** zu: variable Kosten (CapEx -> OpEx), enorme Skaleneffekte, keine Kapazitätsschätzung, Geschwindigkeit und Agilität, kein Rechenzentrumsbetrieb und in Minuten global werden.
+- Trennen Sie **Hochverfügbarkeit** (übersteht Ausfälle über mehrere AZs), **Elastizität** (automatisches Skalieren mit der Last), **Skalierbarkeit** (Fähigkeit zu wachsen) und **Agilität** (schnelles, günstiges Experimentieren).
+- Merken Sie sich: Kundendaten verlassen die gewählte **AWS-Region** niemals automatisch.
+:::

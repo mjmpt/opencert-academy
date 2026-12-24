@@ -1,125 +1,142 @@
 ---
 id: clf-l-2.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.2]
 lang: de
 title: "Sicherheit, Governance und Compliance: Artifact, Verschlüsselung, CloudTrail und Config"
-summary: "Wo Sie AWS-Compliance-Berichte finden, wie Daten bei der Übertragung und im Ruhezustand mit AWS KMS verschlüsselt werden und welche Dienste Aktivitäten, Konfigurationen und Prüfnachweise aufzeichnen."
+summary: "Wo Sie AWS-Compliance-Berichte finden, wie Daten bei Übertragung und Speicherung mit AWS KMS verschlüsselt werden und welche Dienste Aktivitäten, Konfigurationen und Audit-Nachweise aufzeichnen."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+    title: "What is AWS Artifact? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["on-demand downloads of aws security and compliance documents"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+    title: "AWS Key Management Service (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["create and control the keys used to encrypt and sign your data"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What Is AWS CloudTrail? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["auditing"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+    title: "What Is AWS Config? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["configuration"]
+  - url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+    title: "What is AWS Audit Manager? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["evidence"]
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+    title: "Working with CloudTrail event history"
+    checked: 2026-12-24
+    expect: ["past 90 days", "management events", "data events"]
+  - url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+    title: "AWS Config terminology and concepts"
+    checked: 2026-12-24
+    expect: ["configuration history", "AWS Config rule", "COMPLIANT"]
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html
+    title: "Data protection in AWS KMS"
+    checked: 2026-12-24
+    expect: ["Encryption at rest", "Encryption in transit"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html
+    title: "lookup-events (AWS CLI command reference)"
+    checked: 2026-12-24
+    expect: ["within the last 90 days", "--lookup-attributes", "--region"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/configservice/get-resource-config-history.html
+    title: "get-resource-config-history (AWS CLI command reference)"
+    checked: 2026-12-24
+    expect: ["--resource-type", "--resource-id", "configurationItems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Checkliste für das jährliche PCI-DSS-Audit
+Ein Zahlungsdienstleister muss für sein PCI-DSS-Audit schnell drei Nachweise liefern: (1) einen unabhängigen Beleg, dass die zugrunde liegende AWS-Infrastruktur PCI DSS erfüllt, (2) den Nachweis, dass gespeicherte Kartendaten mit kundengesteuerten Schlüsseln verschlüsselt sind, und (3) eine Zeitleiste, *wer* am 14. des Vormonats einen Port in einer Security Group geöffnet hat sowie *wie* die Security Group vorher und nachher aussah. Jede Frage führt klar zu einem eigenen AWS-Governance-Dienst.
+:::
 
-## Szenario
+## Compliance-, Verschlüsselungs- und Audit-Dienste den richtigen Fragen zuordnen
 
-Ein Zahlungsdienstleister bereitet sich auf seine jährliche PCI-DSS-Prüfung vor. Der Prüfer sendet eine Liste mit drei Punkten. Erstens: Nachweis, dass AWS selbst PCI DSS für die genutzte Infrastruktur erfüllt. Zweitens: Nachweis, dass gespeicherte Kartendaten verschlüsselt sind und das Unternehmen die Schlüssel kontrolliert. Drittens: ein Protokoll darüber, wer die Security Group vor der Zahlungs-API am 14. des letzten Monats geändert hat und wie die Gruppe vorher und nachher aussah. Die Compliance-Leitung leitet die Liste mit einer Notiz an das Cloud-Team weiter: „Sagen Sie mir, welcher AWS-Dienst mir jede Antwort liefert, und richten Sie es so ein, dass es nächstes Jahr nur einen Nachmittag dauert.“
-
-## Was Sie wissen müssen
-
-### Compliance-Dokumente: AWS Artifact
-
-**AWS Artifact** bietet den bedarfsgerechten Download von AWS-Sicherheits- und Compliance-Dokumenten wie ISO-Zertifizierungen, PCI-DSS-Bestätigungen und SOC-Berichten. Dies sind Berichte unabhängiger Prüfer über die von AWS betriebenen Kontrollen. In Artifact prüfen und akzeptieren Sie außerdem Vereinbarungen mit AWS für Ihr Konto oder Ihre Organisation, etwa ein Business Associate Addendum für Gesundheitsdaten. Der Zugriff erfolgt über die Konsole und ist kostenlos.
-
-Artifact belegt, wofür **AWS** verantwortlich ist. Es beweist nicht, dass Ihre eigene Konfiguration konform ist. Ihre Seite weisen Sie mit eigenen Belegen nach, was erneut dem Modell der geteilten Verantwortung entspricht.
-
-### Compliance-Programme unterscheiden sich je Dienst
-
-AWS nimmt an vielen Compliance-Programmen teil, und jedes Programm listet die einbezogenen Dienste auf. Bevor Sie regulierte Daten in einem Dienst ablegen, prüfen Sie, ob der Dienst für dieses Programm gelistet ist. Ein Dienst, der für allgemeine Daten geeignet ist, gehört in Ihrer Region möglicherweise noch nicht zum Geltungsbereich eines bestimmten Frameworks.
-
-### Verschlüsselung bei der Übertragung und im Ruhezustand
-
-- **Bei der Übertragung (In Transit)**: Daten, die zwischen Clients und AWS-Endpunkten übertragen werden, nutzen TLS. Sie verwenden TLS auch zwischen Ihren eigenen Komponenten, zum Beispiel zwischen der Anwendung und der Datenbank.
-- **Im Ruhezustand (At Rest)**: Die meisten AWS-Speicher- und Datenbankdienste können Daten auf Datenträgern verschlüsseln. Viele tun dies inzwischen standardmäßig. Amazon S3 verschlüsselt beispielsweise neue Objekte standardmäßig.
-
-### AWS Key Management Service
-
-Mit **AWS KMS** erstellen und steuern Sie die Schlüssel, die zum Verschlüsseln und Signieren Ihrer Daten verwendet werden. Schlüssel werden durch Hardware-Sicherheitsmodule geschützt und verlassen KMS niemals im Klartext. Andere Dienste wie Amazon S3, Amazon EBS und Amazon RDS rufen KMS auf, um ihre Datenschlüssel zu schützen.
-
-| Schlüsseltyp | Wer verwaltet ihn | Typische Verwendung |
+| Audit- oder Governance-Frage | AWS-Dienst | Wichtige Prüfungsfakten |
 |---|---|---|
-| **AWS owned keys** | AWS, kontoübergreifend genutzt | Standardverschlüsselung, bei der Sie den Schlüssel nicht sehen oder verwalten müssen |
-| **AWS managed keys** | AWS, in Ihrem Konto, für einen Dienst | Verschlüsselung mit einem Schlüssel, den Sie in Ihrem Konto sehen und prüfen können |
-| **Customer managed keys** | Sie | Ihre eigene Schlüsselrichtlinie, Rotationseinstellungen und die Möglichkeit, den Schlüssel zu deaktivieren |
+| *„Wo lade ich AWS-SOC-, ISO- oder PCI-DSS-Berichte herunter und unterzeichne ein BAA?“* | **AWS Artifact** | **Kostenlose** Self-Service-Downloads von AWS-Sicherheits- und Compliance-Dokumenten sowie Vereinbarungen (belegt nur die **AWS-Seite**) |
+| *„Wie erstellen und verwalten wir Schlüssel zur Verschlüsselung von Daten im Ruhezustand in S3, EBS und RDS?“* | **AWS KMS** | Hardwaregestützte Schlüsselverwaltung (**AWS owned**, **AWS managed** oder **Customer managed keys** mit eigenen Richtlinien und Rotation; verlassen KMS nie im Klartext) |
+| *„Wer hat den API-Aufruf `AuthorizeSecurityGroupIngress` wann und von welcher IP ausgeführt?“* | **AWS CloudTrail** | Protokolliert API-, Konsolen-, CLI- und SDK-Aktivitäten; **Event History** speichert **90 Tage** kostenlos; für Langzeitaufbewahrung **Organization Trail** nach S3 (oder CloudTrail Lake) anlegen |
+| *„Wie sah Security Group `sg-0a1b` vorher und nachher aus, und verstößt sie gegen unsere Regeln?“* | **AWS Config** | Zeichnet den **Konfigurationsverlauf** von Ressourcen auf; **Config Rules** und **Conformance Packs** bewerten fortlaufend die Compliance |
+| *„Wie performt die API gerade, und sollte der Bereitschaftsdienst alarmiert werden?“* | **Amazon CloudWatch** | Operative **Metriken, Logs und Alarme** (KEINE API-Audit-Historie) |
+| *„Wie sammeln wir laufend Nachweise für PCI DSS oder HIPAA und ordnen sie zu?“* | **AWS Audit Manager** | Automatisierte, laufende Sammlung von Audit-Belegen direkt zugeordnet zu Compliance-Frameworks |
+| *„Wie bündeln wir Sicherheitsbefunde über mehrere Konten in einem Dashboard?“* | **AWS Security Hub** | Zentrale Sicherheitsübersicht aus GuardDuty, Inspector, Macie und Standardprüfungen |
 
-Eine **Schlüsselrichtlinie (Key Policy)** legt fest, wer jeden Schlüssel verwenden und verwalten darf. Für den Prüfer zeigen Customer managed keys, dass das Unternehmen den Zugriff auf die Schlüssel für Kartendaten kontrolliert, und jede Verwendung eines Schlüssels wird in CloudTrail protokolliert.
+Für skalierte Multi-Account-Governance kombinieren Sie diese Dienste mit **AWS Organizations** (**Service Control Policies / SCPs** als maximale Berechtigungsschranken) und **AWS Control Tower** (automatisierte Landing Zone mit vorgefertigten Leitplanken).
 
-### Aktivitäten, Konfiguration und Nachweise aufzeichnen
+## Verschlüsselung bei Übertragung, im Ruhezustand und AWS-KMS-Schlüsseltypen
 
-Mehrere Dienste beantworten unterschiedliche Prüfungsfragen. Lernen Sie sie als zusammengehörige Gruppe.
+- **Bei Übertragung**: Erzwingen Sie **TLS** zwischen Clients, Load Balancern, AWS-Endpunkten und internen Datenbanken.
+- **Im Ruhezustand**: Amazon S3 verschlüsselt neue Objekte standardmäßig; kombinieren Sie EBS, RDS und S3 mit **AWS KMS** für zentrale Schlüsselverwaltung:
+  - **AWS owned keys**: transparent von AWS über Konten hinweg verwaltet (keine Sichtbarkeit und keine Zusatzkosten).
+  - **AWS managed keys**: in Ihrem Konto für einen bestimmten AWS-Dienst erstellt (sichtbar und prüfbar, Richtlinie von AWS verwaltet).
+  - **Customer managed keys**: volle Kundenkontrolle über **Schlüsselrichtlinien**, Rotationszeitpläne, Aktivierung/Deaktivierung und CloudTrail-Nutzungslogs (ideal als PCI-DSS-Nachweis).
 
-| Dienst | Beantwortet die Frage | Beispiel |
-|---|---|---|
-| **AWS CloudTrail** | Wer hat was, wann und von wo getan? | Der Aufruf `AuthorizeSecurityGroupIngress` durch Benutzerin dana um 22:41 Uhr |
-| **AWS Config** | Wie sah diese Ressource im Zeitverlauf aus, und entspricht sie meinen Regeln? | Die Security Group vorher und nachher sowie eine Regel, die Port 22 als weltweit offen meldet |
-| **Amazon CloudWatch** | Wie ist die Leistung, und sollte jemand benachrichtigt werden? | Metriken, Protokolle und Alarme für die Zahlungs-API |
-| **AWS Audit Manager** | Wie sammle ich Nachweise und ordne sie einem Framework zu? | Nachweise für PCI-DSS-Kontrollen, die kontinuierlich gesammelt werden |
-| **AWS Security Hub** | Wo sind meine Sicherheitsbefunde, und wie stehe ich gegenüber Standards da? | Eine zentrale Ansicht der Befunde über Konten hinweg |
+## API-Änderungen bei einer Audit-Untersuchung abfragen
 
-### CloudTrail im Detail
+Das Audit benötigt zwei getrennte Aufzeichnungen. CloudTrail zeigt die API-Aktion und den Aufrufer. Der vollständige Ereignisdatensatz kann auch die Quell-IP enthalten. AWS Config zeigt aufgezeichnete Ressourcenkonfigurationen und Ergebnisse zutreffender Regeln. Vergleichen Sie beide Datensätze in derselben Region und demselben Zeitfenster, bevor Sie eine Änderung zuordnen.
 
-CloudTrail zeichnet API-Aktivitäten in Ihrem Konto auf: Konsolenaktionen, CLI- und SDK-Aufrufe sowie Aufrufe, die AWS-Dienste in Ihrem Auftrag ausführen. Der **Event history**-Bereich in der Konsole zeigt die letzten 90 Tage der Verwaltungsereignisse ohne zusätzliche Kosten an. Für eine längere Aufbewahrung erstellen Sie einen **Trail**, der Protokolldateien in einen S3-Bucket liefert, oder nutzen CloudTrail Lake zum Abfragen von Ereignissen.
+:::predict Prüfen Sie vor dem Aufdecken: Ein Prüfer benötigt den aufgezeichneten Verlauf einer EC2-Security-Group über die letzten sechs Monate sowie eine Bewertung, ob EBS-Volumes die Verschlüsselungsregel des Kontos erfüllen. Welcher AWS-Dienst deckt beides ab?
+**AWS Config.** Sein Recorder muss die relevanten Ressourcen, die Region und den Zeitraum erfasst haben. Der Konfigurationsverlauf zeigt erfasste Ressourcenzustände, und eine konfigurierte Regel prüft die EBS-Verschlüsselung. Nutzen Sie CloudTrail, wenn der Prüfer den API-Aufrufer identifizieren muss.
+:::
 
-### Config im Detail
+:::warning Typische Prüfungsfallen bei Compliance und Audits
+- **AWS Artifact als Nachweis für die eigene Anwendungs-Compliance betrachten**: Artifact deckt nur die **von AWS verwaltete Infrastruktur** ab; prüfen Sie auch die *Services in Scope*-Liste des jeweiligen Programms.
+- **CloudTrail, Config und CloudWatch verwechseln**: **CloudTrail = Wer hat was getan (API-Audit)**; **Config = Wie sah es aus und Regel-Compliance**; **CloudWatch = Leistungsmetriken, Logs und Alarme**.
+- **Für 1-Jahres-Audits nur auf CloudTrail Event History setzen**: Event History speichert nur **90 Tage**; richten Sie einen **Trail** nach S3 für mehrjährige Aufbewahrung ein.
+:::
 
-AWS Config zeichnet die Konfiguration unterstützter Ressourcen auf und führt eine Änderungshistorie. **Config Rules** bewerten Ressourcen anhand gewünschter Einstellungen, etwa „alle EBS-Volumes verschlüsselt“ oder „keine Security Group erlaubt SSH von überall“, und markieren jede Ressource als konform oder nicht konform. **Conformance Packs** bündeln Regeln für ein Framework.
+:::exam-lens CLF-C02 Domain 2 (clf-2.2) Prüfpunkte
+- Kennen Sie **AWS Artifact** (kostenlose On-Demand-Compliance-Berichte und Vereinbarungen) sowie **AWS Audit Manager** (fortlaufende Framework-Belegsammlung).
+- Trennen Sie **CloudTrail** (API-Aktivitätsaudit, 90-Tage-Event-History vs. S3-Trail), **AWS Config** (Konfigurationsverlauf und Compliance-Regeln) und **CloudWatch** (operative Metriken, Logs und Alarme).
+- Kennen Sie **AWS KMS** zum Erstellen und Steuern von Schlüsseln (**AWS owned**, **AWS managed**, **Customer managed**) und TLS für die Verschlüsselung bei Übertragung.
+:::
 
-### Governance in großem Maßstab
 
-Größere Unternehmen nutzen zusätzlich **AWS Organizations** mit Service Control Policies, um Aktionen in allen Mitgliedskonten zu unterbinden, sowie **AWS Control Tower**, um eine gesteuerte Multi-Account-Umgebung mit Leitplanken aufzubauen. Diese Dienste werden in den Lektionen zu Zugriff und Abrechnung erneut aufgegriffen.
+## Audit-Nachweise von Konfigurationsbewertung trennen
 
-## So funktioniert es in der Praxis
+Ein Prüfer stellt zwei verschiedene Fragen zu Security Group `sg-0a1b`: Wer hat die API aufgerufen, die sie geändert hat, und wie sah die Ressource vorher und nachher aus? CloudTrail ist das Aktivitätsprotokoll. Ein Management-Ereignis kann Zeitpunkt, Akteur, Quelladresse, API-Operation und Anfragedetails zeigen. AWS Config ist der Dienst für Konfigurationsverlauf und Regelbewertung. Seine Ressourcen-Zeitleiste zeigt aufgezeichnete Konfigurationselemente über die Zeit, und eine Config-Regel kann eine Ressource gegenüber einer definierten Prüfung als `COMPLIANT` oder `NON_COMPLIANT` einstufen. Ein Config-Ergebnis identifiziert allein noch nicht den Menschen, der die Änderung vorgenommen hat. Korrelieren Sie Zeit, Ressourcen-ID und Region über beide Belegquellen hinweg.
 
-Das Cloud-Team beantwortet die Liste des Prüfers Punkt für Punkt und automatisiert das nächste Jahr.
+Die CloudTrail Event History steht ohne Erstellung eines Trails zur Verfügung und zeigt bis zu 90 Tage Management-Ereignisse in einer Region. Sie zeigt keine Datenereignisse wie jeden einzelnen Objekt-Lesezugriff in S3. Eine Sechsmonatsuntersuchung lässt sich nicht allein aus der aktuellen Event-History-Ansicht abschließen. Die Organisation benötigt schon vor dem Vorfall einen Trail oder Event Data Store mit passender Aufbewahrungsdauer und Ereignisauswahl. Protokolle werden nicht rückwirkend für Zeiträume vor Aktivierung der Aufzeichnung gesammelt. Ein CloudTrail-Eintrag zeigt zudem, dass eine API-Anfrage gestellt wurde; er beweist nicht, dass die Ressource danach dauerhaft konform blieb.
 
-```text
-Punkt 1: AWS-PCI-DSS-Nachweis
-  Konsole: AWS Artifact > Reports > nach "PCI" suchen
-  Aktuelle Bestätigung herunterladen, im Prüfungsordner ablegen
+Belege aus AWS Config haben eigene Voraussetzungen. Der Recorder muss für den relevanten Ressourcentyp und die Region aktiviert sein. Wurde eine Security Group nicht aufgezeichnet, existiert ihr vollständiger Verlauf eventuell nicht. Der aktuelle Regelstatus und historische Konfigurationselemente beantworten unterschiedliche Fragen: Ein Compliance-Status prüft aktuelle oder geplante Bedingungen, während ein Konfigurationselement den gespeicherten Zustand beschreibt. Der Prüfer sollte Regelname, Ressourcen-ID, Erfassungszeitpunkt, Compliance-Ergebnis und das genaue Konfigurationselement sichern. Ein Regelergebnis belegt die Auswertung dieser Regel, nicht dass jede Kontrolle eines Frameworks erfüllt ist.
 
-Punkt 2: Verschlüsselung gespeicherter Kartendaten
-  S3-Bucket card-vault: Standardverschlüsselung SSE-KMS, Customer managed key
-  RDS-Datenbank payments: Speicher mit derselben Schlüsselfamilie verschlüsselt
-  Key Policy: nur die Rolle payments-app darf entschlüsseln
-  Nachweise: Key-Policy-JSON, Config-Rule-Ergebnisse, CloudTrail-Decrypt-Ereignisse
+Nutzen Sie reine Leseanfragen im freigegebenen Audit-Konto. Begrenzen Sie die Suche bei aktuellen Management-Aktivitäten auf das erwartete Ereignis und die Region und vergleichen Sie den Zeitstempel mit der Config-Zeitleiste. Nutzen Sie für den Ressourcenverlauf Typ und ID; legen Sie keine unbeteiligten Kontokonfigurationen im Ticket ab. Liefert einer der Aufrufe `AccessDenied`, bewahren Sie die Fehlermeldung auf und bitten den Kontoverantwortlichen um eine passend eingegrenzte Rolle. Fordern Sie keine breiten Schreibrechte an, nur um Audit-Nachweise zu lesen.
 
-Punkt 3: Änderung der Security Group am 14.
-  CloudTrail: Ereignis AuthorizeSecurityGroupIngress, Benutzer, Quell-IP, Zeit
-  Config: Konfigurationsverlauf von sg-0a1b2c3d, vorher und nachher
+Verschlüsselung ist eine eigene Kontrolle getrennt von Governance-Nachweisen. TLS schützt Daten während der Kommunikation zwischen Client und Dienst; ein KMS-Schlüssel unterstützt Verschlüsselung im Ruhezustand für integrierte Ressourcen. Das Erstellen eines KMS-Schlüssels wendet ihn nicht automatisch auf jeden S3-Bucket, jedes EBS-Volume oder jede RDS-Datenbank an. Prüfen Sie die tatsächliche Verschlüsselungseinstellung der Ressource sowie Schlüsselrichtlinie oder Dienstberechtigungen. Customer managed keys bieten mehr Kontrolle über Richtlinien und Lebenszyklus, bringen aber auch die betriebliche Verantwortung mit sich, keinen Schlüssel zu deaktivieren oder zu löschen, der aktive Daten schützt.
+
+AWS Artifact beantwortet eine andere Audit-Frage. Es liefert AWS-Compliance-Berichte und Vereinbarungen, damit ein Prüfer die Kontrollen von AWS nachvollziehen und der Kunde Vereinbarungen annehmen kann. Diese Dokumente zertifizieren nicht die Kundenanwendung und beweisen nicht, dass die Kontokonfiguration konform ist. Legen Sie Berichtstitel, Abdeckungszeitraum, enthaltene Dienste und Vereinbarungsstatus dem Nachweispaket bei. Fragt der Prüfer nach Ihrer eigenen Security Group oder Verschlüsselung, nutzen Sie kontointerne Aktivitäts- und Konfigurationsnachweise statt eines Artifact-Berichts als Ersatz.
+
+Ein praktisches Nachweispaket für das Sechsmonatsticket enthält die ursprüngliche Prüfanfrage, Konto und Region, das CloudTrail-Abfrage- oder Archivergebnis, die Config-Ressourcen-Zeitleiste samt Regelbewertung und den Verschlüsselungsbefund für das EBS-Volume. Deckt die CloudTrail-Aufbewahrung das Datum nicht ab, halten Sie diese Einschränkung fest, statt einen Akteur aus dem aktuellen Zustand abzuleiten. War die Config-Aufzeichnung nicht aktiv, dokumentieren Sie die fehlende Historie und legen fest, welche künftige Abdeckung nötig ist. So bleibt der Unterschied zwischen beobachtetem Ereignis, Ressourcenzustand und Richtlinienbewertung klar.
+
+### Nur die für das Ticket benötigten Nachweise lesen
+
+Die folgenden Befehle rufen aktuelle CloudTrail-Management-Aktivität und den aufgezeichneten Config-Verlauf für eine einzelne Security Group ab. Sie ändern keine AWS-Ressourcen. CloudTrail Event History ist auf Management-Ereignisse in einer Region und die letzten 90 Tage beschränkt. Die Config-Verlaufsabfrage begrenzt sich auf eine Ressource und eine kurze Ergebnisseite. Für ein Sechsmonatsaudit muss ein Prüfer einen zuvor konfigurierten Trail oder Event Data Store mit passender Aufbewahrung nutzen und den gewünschten Zeitraum abfragen. Eine Config-Verlaufsantwort ist nur für aufgezeichnete Ressourcentypen und aufbewahrte Konfigurationselemente verfügbar.
+
+```bash
+aws cloudtrail lookup-events \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress \
+  --start-time 2026-11-14T00:00:00Z --end-time 2026-11-14T23:59:59Z \
+  --region eu-west-1 --max-items 20 \
+  --query 'Events[].{Time:EventTime,User:Username,Event:EventName,Resources:Resources}' \
+  --output table
+
+aws configservice get-resource-config-history \
+  --resource-type AWS::EC2::SecurityGroup --resource-id sg-0123456789abcdef0 \
+  --region eu-west-1 --max-items 20 \
+  --query 'configurationItems[].{CapturedAt:configurationItemCaptureTime,Status:configurationItemStatus}' \
+  --output table
 ```
 
-### Die Änderung in CloudTrail finden
-
-Über die CLI sucht der Ingenieur das Ereignis nach dem Namen:
-
-```text
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AuthorizeSecurityGroupIngress --max-results 20
-```
-
-Das Ergebnis zeigt den Benutzer, die Uhrzeit, die Quell-IP und die Anfrageparameter, einschließlich Port und hinzugefügtem CIDR-Bereich.
-
-### Das nächste Jahr einfacher machen
-
-1. Erstellen Sie einen **Organization Trail**, sodass jedes Konto CloudTrail-Protokolle in einen geschützten S3-Bucket mit langer Aufbewahrungsdauer sendet.
-2. Aktivieren Sie **AWS Config** in jedem genutzten Konto und jeder Region mit einem Conformance Pack für die Zahlungsumgebung.
-3. Richten Sie eine **AWS Audit Manager**-Bewertung mit dem PCI-DSS-Framework ein, damit Nachweise kontinuierlich gesammelt werden.
-4. Behalten Sie den Download-Schritt in Artifact im Prüfungs-Runbook bei, da die Bestätigung jedes Jahr erneuert wird.
-
-## Häufige Fehler
-
-- **CloudTrail für die Frage „wie sah es aus“ verwenden.** CloudTrail zeichnet den API-Aufruf auf. Config zeichnet die resultierende Konfiguration und den Compliance-Status auf.
-- **Denken, Artifact beweise Ihre eigene Compliance.** Es deckt nur AWS-Kontrollen ab. Ihre eigenen Kontrollen erfordern eigene Nachweise.
-- **Sich auf 90 Tage Event history verlassen.** Audits erfordern oft ein Jahr oder mehr; erstellen Sie einen Trail zu S3.
-- **Annehmen, jeder Dienst sei in jedem Programm enthalten.** Prüfen Sie die Liste der einbezogenen Dienste für das jeweilige Framework.
-- **CloudWatch als Audit-Protokoll betrachten.** CloudWatch dient für Metriken, Protokolle und Alarme; CloudTrail ist das Protokoll der API-Aktionen.
-
-## Prüfungsschwerpunkt
-
-- Wissen Sie, dass AWS Artifact AWS-Compliance-Berichte und Vereinbarungen auf Abruf bereitstellt.
-- Unterscheiden Sie CloudTrail (wer hat was getan), Config (Ressourcenzustand und Regeln) und CloudWatch (Leistung und Alarme).
-- Beschreiben Sie Verschlüsselung bei der Übertragung und im Ruhezustand sowie die Rolle von AWS KMS bei der Schlüsselverwaltung.
-- Erkennen Sie AWS Audit Manager für die kontinuierliche Nachweissammlung mit Zuordnung zu Frameworks.
-- Verstehen Sie, dass Compliance-Anforderungen je Dienst und Programm variieren.
-
-## Zusammenfassung
-
-- AWS Artifact ermöglicht kostenlose Downloads von AWS-Prüfberichten und das Akzeptieren von Vereinbarungen.
-- AWS KMS erstellt und verwaltet Verschlüsselungsschlüssel; Key Policies steuern deren Nutzung.
-- CloudTrail zeichnet API-Aktivitäten auf; Event history umfasst 90 Tage, Trails speichern Protokolle länger.
-- AWS Config zeichnet die Konfigurationshistorie auf und prüft sie gegen Regeln.
-- Audit Manager sammelt Nachweise für Frameworks; Security Hub fasst Befunde in einer Ansicht zusammen.
+Das Beispieldatum ist ein fiktives Audit-Fenster. Ersetzen Sie es in einem autorisierten Konto durch den genehmigten Zeitraum und die echte Ressourcen-ID. Ist die Ereignissuche leer, prüfen Sie Region, Ereignisnamen, Zeitraum und das 90-Tage-Limit, bevor Sie folgern, es habe keine Änderung gegeben. Meldet die Config-Abfrage, dass die Ressource nicht aufgezeichnet wurde, behaupten Sie keinen sauberen Verlauf. Fragen Sie den Kontoverantwortlichen, ob der Recorder zu diesem Zeitpunkt `AWS::EC2::SecurityGroup` abdeckte. Bewahren Sie kundenspezifische Kontokennungen in geschütztem Audit-Speicher auf, statt sie auf einer Lernseite zu veröffentlichen.
