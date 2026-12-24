@@ -49,6 +49,7 @@ Read the last termination reason and exit code before drawing conclusions. A con
 | Central logging system | Historical logs across restarts, Pod replacements and rotation when collected | Scope and retention depend on the installation |
 
 :::predict The Pod has a worker and a proxy. The worker restarted but the proxy did not. Which command selects the worker's prior output without mixing in the proxy?
+Use `kubectl -n reports logs report-worker-6f7d -c worker --previous`. `-c worker` selects the worker container. `--previous` displays its preceding instance’s logs when they are retained.
 :::
 
 ## Capture a bounded time window

@@ -58,6 +58,7 @@ Counting Pods alone can lead to the wrong choice. Start with the number of nodes
 Access modes help Kubernetes match claims and volumes. `ReadOnlyMany` alone does not guarantee that writing is impossible after mounting. Set `readOnly: true` on the relevant mount when containers only need to read, and use backend permissions or a read-only export where write prevention must be enforced beyond one container. Test access from the intended client locations using the expected identity. A successful attach on one node only demonstrates that specific attachment.
 
 :::predict A database uses ReadWriteOnce. Two Pods land on the same node during an update. Which setting would constrain the mount to a single Pod on compatible storage?
+Choose `ReadWriteOncePod` on a compatible CSI volume. `ReadWriteOnce` restricts read-write mounting to one node, so two Pods on that node can still use the volume. `ReadWriteOncePod` restricts it to a single Pod across the cluster.
 :::
 
 ## Inspect and change the reclaim policy before a migration

@@ -45,6 +45,7 @@ Use `ClusterIP` when ordinary in-cluster access meets the requirement. It suppli
 | `LoadBalancer` | Provider-assigned address or hostname and the exposed port | `status.loadBalancer.ingress`, controller or provider evidence, and downstream target health where applicable |
 
 :::predict The service listens on port 80. The application container listens on port 8080. The assigned node port is 30007. Which port does the in-cluster caller use? Which port does the approved external NodePort caller use?
+The in-cluster caller uses the Service name or ClusterIP on port `80`. The approved external caller uses a reachable node address on `30007`. Kubernetes forwards to the application container port `8080`; that is the backend port.
 :::
 
 ## Map the three ports in the vendor NodePort example

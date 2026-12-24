@@ -53,6 +53,7 @@ kubectl -n reports get endpointslices -l kubernetes.io/service-name=reports-api 
 当 `targetPort` 是字符串时，将其与选中 Pod 的容器端口名称及解析后的 slice 端口进行对比。在发布期间，同一个名称可能在不同 Pod 版本上解析出不同的端口号。确认应用实际监听的端口以及对应 slice 是否携带了这些端口。当 `targetPort` 是数字时，将其与监听套接字及协议进行对比。另一个端口上的就绪检查成功，并不代表业务流量端口配置正确。
 
 :::predict Service 对外暴露端口 80，选中的后端报告端口 8080。直接测试 Pod IP 时应使用哪个端口？
+直接使用 Pod IP 的 `8080` 端口，连接应用的监听器。`80` 是 Service 入口端口，Kubernetes 在这条路径上把请求转发到选中的后端。
 :::
 
 ## 用同一请求对比后端路径与 Service 路径

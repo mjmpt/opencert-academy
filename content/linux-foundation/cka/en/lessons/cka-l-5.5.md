@@ -58,6 +58,7 @@ The first query assumes the live Service selects `app=reports-api`; use the reco
 When `targetPort` is a string, compare it with the container port names on the selected Pods and the resolved slice ports. A matching name can resolve to different numbers on different Pod versions during a rollout. Check which numbers the applications actually listen on and whether the corresponding slices carry them. When `targetPort` is numeric, compare that number with the listening socket and protocol. A readiness test on a different port can succeed even though the traffic socket is wrong.
 
 :::predict The Service exposes port 80. The selected backend reports port 8080. Which port belongs in the direct Pod IP check?
+Use the Pod IP with port `8080`. A direct Pod IP check contacts the application listener. Port `80` belongs to the Service path, where Kubernetes forwards requests to the selected backend.
 :::
 
 ## Use the same request to compare backend and Service paths

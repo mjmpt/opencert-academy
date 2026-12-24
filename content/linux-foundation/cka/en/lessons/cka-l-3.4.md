@@ -97,6 +97,7 @@ The Route references a backend in its own namespace. If a team moves the Service
 Changing the match or the backend has different observable results. A matched request can reach the wrong healthy application after a backend name is changed. An incorrect prefix can leave the request unmatched, or a more specific route can handle it. Record the request hostname and path, selected parent and returned application identity. If the intended application needs a path rewrite, review the implementation's filter support and configure it explicitly. A prefix match alone decides which rule applies. Sending a request below that prefix does not by itself remove the prefix before forwarding it.
 
 :::predict A Gateway accepts routes from reports, but the HTTPRoute selects an old listener name. Which object fields would you compare first?
+Compare `HTTPRoute.spec.parentRefs[].sectionName` with the target Gateway’s `spec.listeners[].name`. Check that the parent reference names the intended Gateway and namespace, then inspect the parent’s `Accepted` condition on the HTTPRoute.
 :::
 
 ## Read status and send the intended request

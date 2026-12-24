@@ -60,6 +60,7 @@ A common ClusterIP Service supplies a stable in-cluster address and a DNS name w
 | Client outside the cluster | The deployment's authorized entry point | The cluster edge and exposed route serve that request |
 
 :::predict Two reporting Pods use port 8080. Why can both be healthy on one node while two containers in a single Pod may conflict on that port?
+Separate Pods have their own network namespaces and Pod IPs, so both can bind port `8080`. Containers in the same Pod share its IP address and port space. If both try to bind the same address and port, the second listener can fail to start.
 :::
 
 ## Adapt the upstream hostnames connectivity check
