@@ -12,6 +12,10 @@ sources:
     title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
     checked: 2026-11-24
     expect: ["Trade fixed expense for variable expense", "economies of scale", "Stop guessing capacity", "Go global in minutes"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+    title: "Amazon EC2 instance state changes (Amazon EC2 User Guide)"
+    checked: 2026-12-24
+    expect: ["Billing by instance state", "Charges are incurred for the storage of any Amazon EBS volumes"]
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
     title: "Regions and Zones (Amazon EC2 User Guide)"
     checked: 2026-11-24
@@ -32,14 +36,14 @@ CLF-C02 regularly tests your ability to match a short business scenario to the e
 
 | AWS Cloud Advantage | Plain operational meaning | Retailer decision impact |
 |---|---|---|
-| **1. Trade fixed expense for variable expense** | Replace up-front server purchases (**CapEx**) with pay-as-you-go metered billing (**OpEx**) | No four-year hardware quote; monthly bill rises in November and falls in February |
-| **2. Benefit from massive economies of scale** | AWS buys and operates infrastructure for hundreds of thousands of customers, lowering per-unit prices | Lower hourly compute cost than a 6-server retailer could ever negotiate |
-| **3. Stop guessing capacity** | Scale compute up or down in minutes instead of overbuying for peak or crashing when traffic spikes | Eliminates both February idle servers and November checkout timeouts |
+| **1. Trade fixed expense for variable expense** | Replace up-front server purchases (**CapEx**) with pay-as-you-go metered billing (**OpEx**) | Replace the hardware quote with an estimate for every retained or metered resource across November and February |
+| **2. Benefit from massive economies of scale** | AWS can spread purchasing and operating costs across many customers | Compare the quoted AWS rates and support needs with the retailer’s own costs |
+| **3. Stop guessing capacity** | Adjust compute as demand changes instead of buying for a single peak | Test whether adding capacity improves November checkout and whether reducing it avoids idle compute charges in February |
 | **4. Increase speed and agility** | Provision test and production environments in minutes instead of waiting weeks for purchase orders | Spin up a staging shop the same afternoon and delete failed experiments cheaply |
 | **5. Stop spending money running and maintaining data centers** | Offload racking, cabling, power, cooling, and failed disk swaps to AWS | Engineers spend time improving checkout conversion instead of hardware upkeep |
 | **6. Go global in minutes** | Deploy workloads into AWS Regions worldwide in clicks without leasing overseas colocation facilities | Expand to international shoppers with low latency while keeping data in chosen Regions |
 
-Notice a subtle distinction tested on the exam: **massive economies of scale** explains why **AWS's unit prices** drop, whereas **right-sizing** (turning off idle servers or shrinking oversized instances) is your own cost-optimization habit.
+Notice a subtle distinction tested on the exam: **massive economies of scale** explains how AWS can offer lower unit prices, whereas **right-sizing** (turning off idle servers or shrinking oversized instances) is your own cost-optimization habit.
 
 ## Distinguishing High Availability, Elasticity, Scalability, and Agility
 
@@ -85,7 +89,7 @@ aws ec2 describe-availability-zones --region eu-west-1 --query "AvailabilityZone
 :::
 
 :::warning Common Cloud Concepts exam traps
-- **Mixing up economies of scale with right-sizing**: AWS lowers unit prices via scale; you lower waste by stopping idle resources.
+- **Mixing up economies of scale with right-sizing**: AWS can reduce unit costs through scale. You can reduce waste by checking usage and removing idle capacity with approval.
 - **Confusing elasticity with high availability**: elasticity matches changing demand automatically; high availability survives hardware or AZ failure.
 - **Assuming cloud is automatically cheaper**: leaving peak-sized instances running 24x7 all year can cost more than on-premises hardware.
 :::
