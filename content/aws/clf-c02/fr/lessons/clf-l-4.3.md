@@ -1,116 +1,107 @@
 ---
 id: clf-l-4.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
 lang: fr
-title: "Ressources techniques et offres AWS Support"
-summary: "Les offres AWS Support actuelles, Trusted Advisor et AWS Health, les partenaires et AWS Marketplace, où trouver la documentation et les réponses de la communauté, et comment signaler un abus."
+title: "AWS Support et ressources techniques : choisir la bonne escalade"
+summary: "Associer les offres AWS Support actuelles aux besoins d'escalade, distinguer Trusted Advisor de AWS Health et choisir la bonne documentation, le bon partenaire ou le bon canal de signalement."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["AWS Business Support+", "AWS Enterprise Support", "AWS Unified Operations", "24x7 phone, web, and chat"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+    title: "Developer, Business, and Enterprise On-Ramp end of support (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["January 1, 2027", "throughout 2026", "AWS GovCloud (US) Region"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["save money", "Service Limits category", "all Trusted Advisor checks"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Health API"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/cloud-watch-events-integration.html
+    title: "Configuring Amazon EventBridge for AWS Health (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["specific AWS Health events", "when events change"]
+  - url: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+    title: "What is AWS Marketplace? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["third-party software"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Panne du paiement à 03:00
+Une chaîne régionale de magasins ne peut plus utiliser son API de paiement pendant les soldes de fin d'année. L'ingénieur d'astreinte a besoin d'une aide technique, d'un avis de maintenance AWS propre au compte et d'éléments sur un risque de configuration possible. Le responsable des opérations demande aussi si l'offre Support permet d'avoir un interlocuteur AWS nommé pour une revue d'architecture. L'équipe doit diriger chaque demande vers le service et le niveau adaptés au lieu d'ouvrir un ticket vague pour tous les problèmes.
+:::
 
-Une chaîne de magasins de détail exploite son système de caisse sur AWS. Le mois dernier, un problème de base de données à 3 h du matin a dû attendre le matin, car l'entreprise n'avait que l'offre Basic et personne chez AWS n'a pu être joint pour un dossier technique. Les magasins ont perdu quatre heures de paiements par carte. Le CTO veut désormais une aide technique en continu pour la production, un interlocuteur nommé chez AWS pour les revues d'architecture avant la saison des fêtes, un moyen de voir les incidents côté AWS qui touchent les ressources de l'entreprise, et une liste des endroits où les ingénieurs doivent chercher avant d'ouvrir un dossier. Le responsable cloud reçoit le ticket.
+## Choisir une offre Support selon le besoin
 
-## Ce qu'il faut savoir
+| Offre actuelle | À choisir si le ticket demande | Limite de service à connaître |
+|---|---|---|
+| **Basic Support** | Aide liée au compte ou à la facturation, hausse de quota, documentation, forums et visibilité de base sur l'état des services. | Ne fournit pas de dossiers techniques traités par les Cloud Support Engineers. Comprend une sélection de contrôles Trusted Advisor. |
+| **AWS Business Support+** | Accès 24 h/24 et 7 j/7 aux Cloud Support Engineers par téléphone, web et chat, plus de 500 contrôles Trusted Advisor et l'AWS Support API. | AWS indique actuellement un délai inférieur à 30 minutes pour le premier échange humain concernant une panne critique pour l'activité. Vérifiez l'admissibilité et la catégorie exacte sur la page du plan. |
+| **AWS Enterprise Support** | Technical Account Manager (TAM) désigné, revues stratégiques et réponse allant jusqu'à 15 minutes pour les dossiers critiques de production. | Le TAM désigné et l'accompagnement proactif approfondi distinguent cette escalade. |
+| **AWS Unified Operations** | Partenariat opérationnel renforcé pour les charges critiques, avec TAM et Domain Specialist Engineer désignés, conseils d'architecture, gestion d'événements et runbooks. | C'est le niveau d'engagement le plus poussé, pas un simple autre nom pour un dossier de support ordinaire. |
 
-### Offres AWS Support (gamme actuelle)
+Les noms et les droits des offres ont évolué. Au **24 décembre 2026**, AWS répertorie Basic, AWS Business Support+, AWS Enterprise Support et AWS Unified Operations. Les clients existants sur Developer Support et Business Support classique peuvent conserver leur offre ou choisir une mise à niveau avant le 1er janvier 2027. Les clients Enterprise On-Ramp passent à Enterprise Support au renouvellement du contrat ou par lots périodiques en 2026 ; AWS les avertit par courriel à l'avance. AWS signale une exception pour AWS GovCloud (US), où Developer, Business et Enterprise On-Ramp restent disponibles. Dans une Région commerciale ordinaire, ne présentez donc pas un ancien nom comme une nouvelle offre à souscrire.
 
-| Offre | Principales fonctionnalités |
-|---|---|
-| **Basic** | Incluse pour chaque compte. Aide sur le compte et la facturation, hausses de quotas de service, documentation, livres blancs, AWS re:Post, vérifications de base de Trusted Advisor, AWS Health Dashboard |
-| **AWS Business Support+** | Assistance technique 24 h/24 et 7 j/7, avec une aide assistée par l'IA qui connaît votre environnement, et accès aux ingénieurs AWS. Ensemble complet des vérifications Trusted Advisor |
-| **AWS Enterprise Support** | Tout ce qui précède, plus un **gestionnaire de compte technique (TAM)** désigné, une réponse plus rapide pour les dossiers critiques pour l'activité, et AWS Security Incident Response inclus |
-| **AWS Unified Operations** | Le niveau le plus élevé, pour les opérations critiques avec l'engagement le plus étroit |
+Les pages des offres publient des objectifs de réponse selon la gravité et le plan. Il s'agit de cibles pour le premier contact humain, pas d'une promesse de résolution complète dans ce délai. Un responsable qui a besoin d'un TAM désigné doit choisir Enterprise Support ou une offre supérieure. Passer de Basic à Business Support+ donne accès aux dossiers techniques, mais n'assigne pas à lui seul un TAM. Pour une bascule de migration ou un lancement important, vérifiez séparément les besoins de gestion d'événement. Une offre Support ne rend pas un changement sûr automatiquement et ne remplace pas un retour arrière testé.
 
-AWS a annoncé que les anciennes offres **Developer**, **Business** et **Enterprise On-Ramp** prendront fin le 1er janvier 2027. Les supports d'étude plus anciens qui citent ces offres sont dépassés pour les nouveaux clients.
+## Acheminer l'incident vers une source de preuve précise
 
-### Choisir une offre
+Pendant la panne de paiement, séparez d'abord les symptômes applicatifs des événements côté AWS. Un ingénieur peut consulter AWS Health Dashboard pour rechercher un changement planifié propre au compte ou une ressource affectée. Les événements AWS Health peuvent aussi être routés avec Amazon EventBridge afin d'avertir le canal d'incident quand un événement correspondant arrive. Le tableau de bord et la livraison des événements EventBridge sont accessibles à tous les clients AWS. L'accès à AWS Health API dépend de l'offre et de sa disponibilité dans la Région concernée. Un événement public de santé du service ne prouve pas que les ressources du magasin sont touchées ; vérifiez la portée de l'événement et les ressources indiquées avant de modifier le trafic.
 
-| Besoin | Offre la moins chère qui convient |
-|---|---|
-| Questions de facturation et hausses de quotas uniquement | Basic |
-| Dossiers techniques 24 h/24 et 7 j/7 pour la production | Business Support+ |
-| Un TAM désigné et des revues proactives | Enterprise Support |
-| Opérations critiques avec l'engagement le plus étroit | Unified Operations |
+AWS Trusted Advisor répond à une autre question : « La configuration AWS présente-t-elle un problème ou une possibilité d'optimisation ? » Ses recommandations peuvent concerner les coûts, les performances, la sécurité, la tolérance aux pannes, les limites de service et l'excellence opérationnelle. Basic Support comprend tous les contrôles Service Limits et une sélection de contrôles Security et Fault Tolerance. Certains contrôles doivent être actualisés manuellement. Business Support+, Enterprise Support et Unified Operations donnent accès à l'ensemble des contrôles Trusted Advisor et à l'API. Trusted Advisor formule des recommandations ; il n'applique pas automatiquement chaque correction et ne sert pas de flux d'événements pour une panne AWS.
 
-### AWS Trusted Advisor
+L'équipe d'incident suit une séquence de preuves simple. Elle note le compte, la Région, les identifiants des ressources, l'heure de début, le message d'erreur et la fenêtre du dernier changement. Elle vérifie AWS Health pour repérer les événements propres au compte, puis les tableaux de bord publics pour les incidents indépendants. Elle examine ensuite la télémétrie et un constat Trusted Advisor si la configuration peut être en cause. Si un avis AWS Health nomme une maintenance sur une ressource, notez la date recommandée et le responsable. Si Trusted Advisor conseille un changement réseau ou de sécurité, vérifiez-le dans le service concerné et dans le processus de changement avant de l'appliquer. Ni un événement ni un constat ne justifie une modification de production sans revue.
 
-**AWS Trusted Advisor** inspecte votre environnement AWS et formule des recommandations lorsqu'il existe des occasions d'économiser de l'argent, d'améliorer la disponibilité et les performances du système, ou de combler des failles de sécurité. Les catégories comprennent l'optimisation des coûts, les performances, la sécurité, la tolérance aux pannes, les limites de service (quotas) et l'excellence opérationnelle. Basic inclut un ensemble de vérifications de base ; Business Support+ et les offres supérieures donnent accès à toutes les vérifications et permettent de les utiliser via l'API AWS Support.
+## Trouver une aide adaptée au travail
 
-### AWS Health
+AWS Prescriptive Guidance propose des modèles pour les migrations, la modernisation et les opérations. AWS Knowledge Center répond à des erreurs et questions fréquentes. AWS re:Post est le site communautaire de questions-réponses AWS, où le personnel AWS et la communauté peuvent contribuer. La documentation et les guides de bonnes pratiques restent disponibles sans offre payante de support technique. Une démarche pratique consiste à chercher d'abord la documentation exacte du service et le texte de l'erreur, puis un article Knowledge Center, ensuite un modèle Prescriptive Guidance si le besoin est plus général, et enfin une discussion re:Post. Pour un incident de production qui exige un ingénieur AWS, choisissez une offre autorisant les dossiers techniques.
 
-**AWS Health** donne une visibilité continue sur l'état de vos ressources et des services AWS que vous utilisez. Le **AWS Health Dashboard** affiche les événements qui touchent votre compte, comme une panne dans une AZ, une maintenance planifiée ou une action requise, ainsi que l'état général des services. L'**API AWS Health** permet d'automatiser les réactions, par exemple en envoyant les événements vers Amazon EventBridge, puis vers un canal de discussion.
+Pour une aide externe, AWS Partner Network rassemble des partenaires-conseils ou de services gérés ainsi que des éditeurs de logiciels. Un Systems Integrator peut aider à découvrir, migrer ou exploiter une charge ; un Independent Software Vendor fournit un produit qui fonctionne sur AWS ou s'y intègre. AWS Marketplace est un catalogue pour découvrir, acheter et déployer des logiciels, données et services tiers. Un produit Marketplace peut apparaître sur la facture AWS, mais les conditions de support du fournisseur peuvent rester distinctes. AWS Professional Services correspond aux missions de spécialistes AWS, pas à une annonce tierce de Marketplace.
 
-### Trouver des réponses avant d'ouvrir un dossier
+Signalez à AWS Trust and Safety les abus présumés provenant de ressources AWS. Cela peut inclure des courriels non sollicités, un balayage de ports, un contenu malveillant ou une activité de déni de service. Une question de facturation ou une panne ordinaire relève d'un autre canal. Conservez l'adresse source observée, la période, la destination et les journaux utiles ; n'interagissez pas avec l'acteur soupçonné. Un dossier de support classique ne remplace pas un signalement à Trust and Safety.
 
-| Ressource | Ce qu'elle propose |
-|---|---|
-| **Documentation AWS** et **livres blancs** | Référence officielle pour chaque service, et conseils d'architecture |
-| **AWS Prescriptive Guidance** | Stratégies, guides et modèles éprouvés pour les migrations et les architectures |
-| **AWS Knowledge Center** | Réponses aux questions de support les plus fréquentes |
-| **AWS re:Post** | Questions et réponses de la communauté, avec la participation d'experts AWS |
-| **Blogs AWS** et **AWS Skill Builder** | Actualités, exemples et formations |
+Pour préparer une escalade avec la CLI, récupérez d'abord les codes actuels de services et de catégories. La lecture ci-dessous requiert un droit d'accès à l'API Support. Vérifiez le service concerné et choisissez les codes de catégorie et de gravité pertinents avant de déposer un dossier.
 
-### Partenaires et Marketplace
-
-- Le **AWS Partner Network (APN)** comprend les **intégrateurs de systèmes**, des partenaires de conseil qui conçoivent, migrent et exploitent les charges de travail, et les **éditeurs de logiciels indépendants (ISV)** qui vendent des logiciels fonctionnant sur AWS ou s'y intégrant. Les partenaires bénéficient de formations, de certifications et d'autres avantages.
-- **AWS Marketplace** est un catalogue numérique sélectionné de logiciels, de données et de services tiers que vous pouvez trouver, acheter, déployer et gérer sur AWS. Les frais apparaissent sur votre facture AWS, et la plateforme propose des outils de gestion des coûts, de gouvernance et de droits.
-- **AWS Professional Services** et les **architectes de solutions AWS** sont les experts propres d'AWS pour les projets plus importants et les conseils de conception.
-
-### Signaler un abus
-
-Si des ressources AWS servent à un abus, comme le spam, le balayage de ports, le déni de service ou des contenus illégaux, vous le signalez à l'équipe **AWS Trust and Safety**, que les ressources vous appartiennent ou qu'elles appartiennent à un autre client.
-
-## Comment cela fonctionne en pratique
-
-Le responsable cloud rédige la décision de support.
-
-```text
-Exigence                                 Réponse
-Assistance technique 24h/24 et 7j/7 pour le paiement   AWS Business Support+ (minimum)
-Interlocuteur nommé pour les revues d'architecture     AWS Enterprise Support (TAM)
-Incidents côté AWS sur nos ressources    AWS Health Dashboard, événements vers EventBridge
-Contrôles de santé sur coûts, sécurité, limites  Trusted Advisor, contrôles complets avec offre payante
-Décision : Enterprise Support sur le compte de production
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
 ```
 
-### Ouvrir un dossier à 3 h du matin
+## Appliquer le chemin d'escalade au cas de paiement
 
-Avec la nouvelle offre, l'ingénieur d'astreinte ouvre le **Support Center**, choisit l'assistance technique, le service (Amazon RDS) et la gravité qui correspond à l'impact sur la production. Le dossier peut aussi être ouvert depuis la CLI :
+Supposons que le magasin confirme que son point de terminaison RDS est inaccessible pendant que les contrôles de santé des tâches applicatives échouent. L'ingénieur d'astreinte note l'identifiant de base, la Région, l'heure de début, l'erreur de l'application, la dernière requête réussie et le déploiement récent. Si AWS Health Dashboard indique une ressource RDS touchée ou un changement planifié, il relie cet événement au dossier d'incident. Si aucun événement correspondant n'apparaît, cela ne prouve pas que la configuration applicative est correcte ; poursuivez les vérifications de santé et de réseau. L'équipe ne peut ouvrir un dossier technique que si son offre inclut ce service. Le résumé du dossier indique l'impact commercial et les preuves observées, pas seulement « base de données en panne ».
 
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
-```
+Si l'équipe demande un accès permanent à des ingénieurs, la fonctionnalité actuelle correspond à Business Support+. Si elle exige un contact technique désigné pour les revues annuelles d'architecture, Enterprise Support est le niveau le plus bas qui satisfait clairement ce besoin. Unified Operations peut convenir à une charge critique qui nécessite une relation opérationnelle approfondie, des spécialistes, une gestion d'événements et des runbooks prêts. L'acheteur compare le prix et la portée publiés aux besoins au lieu de choisir selon le seul nom de l'offre. Aucun plan ne retire à l'équipe la responsabilité de l'incident, des tests de reprise et des contrôles de changement.
 
-L'API AWS Support utilisée par cette commande exige une offre de support payante.
+:::predict Un responsable demande deux contrôles : une alerte quand AWS planifie un changement touchant une ressource RDS, et un examen récurrent du stockage non chiffré ou d'autres recommandations de configuration. Quels services conviennent, et quel détail de plan compte si l'équipe veut ouvrir un dossier technique ?
+Utilisez AWS Health, éventuellement relié à Amazon EventBridge, pour les événements AWS concernant le compte ou ses ressources. Utilisez AWS Trusted Advisor pour les recommandations sur la configuration. Basic Support ne fournit pas de dossiers techniques auprès de Cloud Support Engineers ; une offre technique payante actuelle comme AWS Business Support+ le permet. Un TAM désigné est une fonctionnalité Enterprise Support.
+:::
 
-### Router les événements AWS Health
+:::warning Ne pas confondre événement, constat et réponse d'ingénieur
+AWS Health rapporte les événements AWS et les informations sur les ressources concernées. Trusted Advisor analyse la configuration au moyen de contrôles et de recommandations. Un dossier Support donne à un client autorisé un canal vers le personnel technique AWS. Ces rôles sont différents. Vérifiez qu'un événement nomme bien le compte ou la ressource, confrontez un constat aux preuves de configuration actuelles et choisissez la gravité du dossier selon l'impact constaté. Ne sélectionnez pas « urgent » pour contourner le processus.
+:::
 
-L'équipe crée une règle EventBridge qui filtre les événements AWS Health pour RDS et EC2 et les envoie vers une rubrique SNS du canal d'astreinte. Quand AWS planifie une maintenance sur un hôte de base de données, l'équipe le voit plusieurs jours à l'avance, au lieu de le découvrir pendant un incident.
-
-### La liste de premiers réflexes des ingénieurs
-
-Avant d'ouvrir un dossier, les ingénieurs consultent le AWS Health Dashboard pour un événement côté AWS, puis le Knowledge Center et la documentation AWS pour le message d'erreur, puis re:Post. La revue d'architecture des fêtes est réservée avec le TAM, qui organise aussi une revue des constats de Trusted Advisor.
-
-## Pièges courants
-
-- **Attendre des dossiers techniques avec Basic.** Basic couvre l'aide sur le compte et la facturation ; le support technique exige une offre payante.
-- **Attendre un TAM avec Business Support+.** Un TAM désigné est inclus à partir d'Enterprise Support.
-- **Utiliser d'anciens noms d'offres.** Developer, Business et Enterprise On-Ramp prennent fin ; apprenez la gamme actuelle.
-- **Confondre Trusted Advisor et AWS Health.** Trusted Advisor vérifie votre configuration ; AWS Health signale les événements AWS qui vous touchent.
-- **Signaler un abus uniquement par un dossier de support.** Les signalements d'abus vont à l'équipe AWS Trust and Safety.
-
-## Points clés de l'examen
-
-- Comparer les offres AWS Support actuelles et choisir la moins chère qui répond à un besoin.
-- Savoir ce que vérifie Trusted Advisor et quelles offres donnent accès à l'ensemble complet.
-- Reconnaître le AWS Health Dashboard et l'API AWS Health pour les événements qui touchent vos ressources.
-- Identifier la documentation, Prescriptive Guidance, Knowledge Center et re:Post comme ressources d'autoassistance.
-- Expliquer les rôles de l'APN, des intégrateurs de systèmes, des ISV, d'AWS Marketplace et de l'équipe Trust and Safety.
-
-## Résumé
-
-- Offres actuelles : Basic, Business Support+, Enterprise Support et Unified Operations.
-- Business Support+ ajoute l'assistance technique 24 h/24 et 7 j/7 ; Enterprise Support ajoute un TAM désigné.
-- Trusted Advisor recommande des changements pour les coûts, les performances, la sécurité, la tolérance aux pannes et les limites.
-- AWS Health affiche les événements AWS qui touchent votre compte et peut alimenter l'automatisation.
-- Les partenaires, Marketplace, la documentation, re:Post et l'équipe Trust and Safety complètent les ressources.
+:::exam-lens Objectif CLF-C02 clf-4.3 : identifier les ressources techniques et les offres Support
+Basic couvre l'aide au compte, à la facturation et aux quotas. Business Support+ offre des dossiers techniques 24 h/24 et 7 j/7 et tous les contrôles Trusted Advisor. Enterprise Support ajoute un TAM désigné et une réponse plus rapide aux dossiers critiques de production. Unified Operations apporte un accompagnement opérationnel plus approfondi. Trusted Advisor examine la configuration, tandis qu'AWS Health signale des événements de service ou de compte. AWS Prescriptive Guidance, Knowledge Center et re:Post répondent à des besoins différents d'auto-assistance. AWS Marketplace concerne les produits tiers, et AWS Trust and Safety reçoit les signalements d'abus.
+:::
