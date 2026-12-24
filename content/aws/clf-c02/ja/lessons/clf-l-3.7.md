@@ -1,16 +1,50 @@
 ---
 id: clf-l-3.7
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: ja
-title: "AWS の AI および機械学習サービス"
-summary: "ドキュメント、テキスト、画像、音声、チャット向けの既製 AI サービス、独自モデルを構築する Amazon SageMaker AI、生成 AI 向けの Amazon Bedrock と Amazon Q を解説します。"
+title: "AWS AI/ML service: Transcribe、Comprehend、Textract、Bedrock"
+summary: "AWS AI service、SageMaker AI と Bedrock の違い、document extraction、human oversight を含む責任ある AI 運用を解説します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon sagemaker ai, amazon lex"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SageMaker AI", "Build, train, and deploy ML and foundation models"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "What is Amazon Bedrock? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["foundation models"]
+  - url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+    title: "What is Amazon Lex V2? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["conversational interfaces"]
+  - url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html
+    title: "Amazon Bedrock or Amazon SageMaker AI? (AWS Decision Guide)"
+    checked: 2026-12-24
+    expect: ["Amazon Bedrock", "Amazon SageMaker AI"]
+  - url: https://docs.aws.amazon.com/textract/latest/dg/sync.html
+    title: "Process single-page documents synchronously with Amazon Textract (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["single-page documents", "JPEG, PNG, PDF, and TIFF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 保険請求の AI 自動化
+保険会社は、請求書類の振り分けと顧客対応を改善したい一方、保険判断を無人で委ねることはできません。既存の AI service と custom model、foundation model の違いを見極め、人が判断を承認する運用を設計します。
+:::
 
 ある保険会社では毎日 5,000 件の保険金請求書がスキャン済み PDF として届き、事務員が手作業で請求システムに項目を入力しています。顧客は営業時間外でも電話で請求を報告したいと考えています。苦情対応チームは怒っている顧客のメールを見つけるためにすべてのメールを読んでおり、2 名のデータサイエンスチームは不正の可能性が高い請求を予測するモデルを構築したいと考えています。運用責任者はクラウドアーキテクトに、各グループに適した AWS サービスと、そのうち機械学習のスキルが必要なものはどれかを尋ねました。
 
-## 押さえておくべきこと
+## AWS の AI と Machine Learning の 3 つの層
 
 ### AWS における AI の 3 つのレイヤー
 
@@ -59,7 +93,27 @@ AWS は 3 つのレベルで AI および機械学習サービスを提供して
 | 開発者向けまたは社内知識向けアシスタント | Amazon Q |
 | 自社データで学習させたカスタムモデル | Amazon SageMaker AI |
 
-## 実際の仕組み
+## 既製 AI service を素早く選ぶ
+
+## AI request を確認して service を選ぶ
+
+### 受付書類を read-only で文字起こしする
+
+Amazon Textract は文書画像から文字、表、form field を抽出します。training fixture の CLI 例は `s3://oca-training-claims/sample-claim.pdf` を解析するものです。これは例の値であり、実 AWS 呼び出しや実顧客データを使う指示ではありません。実際の利用では承認済みの S3 object と IAM scope を確認します。
+
+```bash
+# Extract forms and tables from one synthetic, single-page claim in the training bucket.
+aws textract analyze-document \
+  --region eu-west-1 \
+  --document '{"S3Object":{"Bucket":"oca-training-claims-example","Name":"sample/claim-48213.pdf"}}' \
+  --feature-types FORMS TABLES \
+  --query '{Pages:DocumentMetadata.Pages,BlockTypes:Blocks[].BlockType}' \
+  --output json
+```
+
+返却 JSON の block と confidence は抽出結果を確認する材料で、保険請求の妥当性や顧客の意図を自動で承認するものではありません。低 confidence、欠落ページ、手書き欄があれば担当者へ回します。Amazon Comprehend は文章の sentiment/entities、Amazon Bedrock は managed foundation model access、SageMaker AI は custom model build/train/deploy の選択肢です。AI の出力には責任者、許可 data、誤判定時の escalation path を設定します。
+
+### 実際の仕組み
 
 アーキテクトは各チームの要件をサービスに対応づけます。
 
@@ -95,7 +149,7 @@ aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","
 
 アーキテクトは設計に 2 つのルールを加えます。モデルがフラグを立てた請求を却下する前には必ず人間が確認すること、そして顧客グループ間で不公平なバイアスが生じていないかモデルの結果を点検することです。AWS は Bedrock と SageMaker AI の両方で責任ある AI の実践を文書化しており、試験でも人間によるレビューと監視が顧客の責任として残ることが問われます。
 
-## よくある落とし穴
+### よくある落とし穴
 
 - **既製の AI サービスで対応できるタスクに SageMaker AI を選ぶこと。** Textract や Translate が使えるなら、学習不要のそちらを利用してください。
 - **Lex と Polly、Transcribe を混同すること。** Lex は対話を構築します。Polly はテキストを読み上げます。Transcribe は音声をテキストに変換します。
@@ -103,7 +157,7 @@ aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","
 - **Comprehend と Textract を混同すること。** Textract は文書からテキストを抽出します。Comprehend はテキストの意味を分析します。
 - **AI の出力に確認が不要だと考えること。** 顧客に影響する判断には必ず人間を介在させてください。
 
-## 試験のポイント
+### 試験のポイント
 
 - Textract、Comprehend、Rekognition、Lex、Polly、Transcribe、Translate などの既製 AI サービスを業務タスクに対応づける。
 - SageMaker AI がカスタムモデルの構築、学習、デプロイ向けであることを把握する。
@@ -111,10 +165,24 @@ aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","
 - Amazon Q を開発者およびビジネスユーザー向けの生成 AI アシスタントとして識別する。
 - AI サービスは ML 専門知識が不要である一方、SageMaker AI は必要であることを理解する。
 
-## まとめ
+### まとめ
 
 - AWS の AI サービスは、文書、テキスト、画像、音声、チャット向けの学習済みモデルを API 経由で提供します。
 - Textract は文書を読み取り、Comprehend はテキストを分析し、Rekognition は画像と動画を分析します。
 - Lex はチャットボットを構築し、Polly は話し、Transcribe は聞き取り、Translate は翻訳します。
 - SageMaker AI はカスタムモデルの構築、学習、デプロイを行います。
 - Bedrock は基盤モデルへのアクセスを提供し、Amazon Q は生成 AI アシスタントです。
+
+:::predict 確認前に予測する: 録音通話の transcript 化、怒りを表す顧客 email の検出、GPU を自主管理せず foundation model で長い請求 file を要約するには、それぞれどの AWS service が適切ですか。
+**Amazon Transcribe、Amazon Comprehend、Amazon Bedrock** です。音声 recognition、文章分析、managed foundation model application の役割を区別します。
+:::
+:::warning AI/ML の混同
+- Amazon Bedrock は managed foundation model application 向けで、customer の custom model training platform そのものではありません。custom model の build/train/deploy は SageMaker AI を検討します。
+- Textract は文書から text/form/table を抽出し、Comprehend は文章の言語的特徴を分析します。
+- model output は業務判断の承認や責任者レビューの代わりになりません。
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.7 AI/ML) の確認点
+- Transcribe は音声から text、Comprehend は natural language 分析、Textract は文書抽出です。
+- Bedrock は foundation model を使う generative AI application、SageMaker AI は custom ML workflow です。
+- managed service を選んでも data scope、output review、escalation の owner は必要です。
+:::

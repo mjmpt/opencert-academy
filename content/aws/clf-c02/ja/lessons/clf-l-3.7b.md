@@ -1,16 +1,167 @@
 ---
 id: clf-l-3.7b
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: ja
-title: "AWS の分析サービス: Kinesis、Glue、Athena、Redshift、EMR、Amazon Quick"
-summary: "ストリーミングデータの収集からカタログ化、クエリ、データウェアハウス、ダッシュボードまでの一連の分析フローと、Athena、Redshift、EMR、OpenSearch の使い分けを解説します。"
+title: "AWS analytics: Kinesis、Glue、Athena、Redshift、Quick Sight"
+summary: "raw data ingestion、catalog/ETL、S3 SQL query、warehouse BI と Athena query metadata の read-only 確認を解説します。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon athena, amazon kinesis, aws glue, amazon quick", "Amazon Quick"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SQL", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
+    title: "What is AWS Glue? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ETL"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["real time"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Quick Sight", "business intelligence", "QuickSight APIs"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/athena/get-query-execution.html
+    title: "get-query-execution (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["query-execution-id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 保険 data lake と telematics pipeline
+保険会社は車両 telemetry と claim event を取り込み、分析担当が SQL で調べ、BI dashboard で確認できるようにします。取り込み、catalog、query、visualization の役割を分けます。
+:::
 
 先ほどの保険会社には、数年分の保険金請求データが CSV および Parquet ファイルとして Amazon S3 に保存されています。開発チーム以外の誰もクエリを実行できないため、マネージャーはレポートを 1 件受け取るのに 1 週間待っています。また、テレマティクスチームは 40,000 台の保険対象車両に搭載されたデバイスから数秒ごとに走行データを収集しており、1 分以内に危険運転を検知したいと考えています。財務チームは地域別の請求コストを示す月次ダッシュボードを求めています。分析リードに次のチケットが割り当てられました。「データセンターを購入せずに、S3 のデータを SQL でクエリ可能にし、車両データをリアルタイムで処理し、財務チームにダッシュボードを提供してください。」
 
-## 押さえておくべきこと
+## raw event から dashboard までの analytics chain
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-7b-analytics-flow",
+  "mode": "flow",
+  "platform": "AWS Serverless Analytics & Streaming Pipeline",
+  "title": "リアルタイム車両 telemetry と S3 data lake から SQL query、AWS Quick Sight dashboard まで",
+  "caption": "Kinesis と Data Firehose がリアルタイム stream を S3 に取り込み、AWS Glue が CSV を調査・変換して Parquet にし、Amazon Athena が S3 上で serverless SQL を実行し、AWS Quick Sight が経営 dashboard を表示します。",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "kin",
+      "role": "Real-Time Stream",
+      "label": "Kinesis & Data Firehose"
+    },
+    {
+      "id": "s3",
+      "role": "Data Lake",
+      "label": "Amazon S3"
+    },
+    {
+      "id": "glue",
+      "role": "Catalog & ETL",
+      "label": "AWS Glue"
+    },
+    {
+      "id": "ath",
+      "role": "Serverless SQL",
+      "label": "Amazon Athena"
+    },
+    {
+      "id": "qs",
+      "role": "BI Dashboards",
+      "label": "AWS Quick Sight"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kin",
+      "to": "s3",
+      "label": "deliver stream"
+    },
+    {
+      "from": "s3",
+      "to": "glue",
+      "label": "crawl & convert Parquet"
+    },
+    {
+      "from": "glue",
+      "to": "ath",
+      "label": "Data Catalog tables"
+    },
+    {
+      "from": "ath",
+      "to": "qs",
+      "label": "visual reports"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. リアルタイム stream を収集して反応する (Kinesis + Data Firehose)",
+      "note": "Amazon Kinesis Data Streams は 40,000 台の車両から live reading を取り込み、Lambda が急ブレーキを数秒以内に検出します。Amazon Data Firehose は raw stream を継続的に Amazon S3 へ送ります。",
+      "activeNodes": [
+        "kin",
+        "s3"
+      ],
+      "activeEdge": "kin->s3",
+      "states": {
+        "kin": "Sub-minute alerts",
+        "s3": "Raw lake stored"
+      },
+      "badge": "Use Kinesis when data must be processed in real time as it arrives"
+    },
+    {
+      "label": "2. schema を検出して Parquet に変換する (AWS Glue)",
+      "note": "serverless AWS Glue Crawler が schema を推測して Glue Data Catalog に登録し、夜間の Glue ETL job が大きな CSV を圧縮・partition 化された Parquet file に変換します。",
+      "activeNodes": [
+        "s3",
+        "glue"
+      ],
+      "activeEdge": "s3->glue",
+      "states": {
+        "glue": "CSV -> Partitioned Parquet"
+      },
+      "badge": "Parquet + partitioning dramatically cuts downstream SQL scan cost"
+    },
+    {
+      "label": "3. Amazon S3 に対して SQL query を実行する (Amazon Athena)",
+      "note": "Amazon Athena は Glue Data Catalog を使って S3 上で standard SQL を実行します。server 管理や data load は不要で、料金は scan した TB に基づきます。",
+      "activeNodes": [
+        "glue",
+        "ath"
+      ],
+      "activeEdge": "glue->ath",
+      "states": {
+        "ath": "Pay-per-query SQL"
+      },
+      "badge": "Move to Amazon Redshift when heavy concurrent BI warehousing justifies clusters"
+    },
+    {
+      "label": "4. browser で BI dashboard を共有する (AWS Quick Sight)",
+      "note": "AWS Quick Sight は Athena、Redshift、S3 に接続し、財務担当者が SQL を書いたり raw bucket に触れたりせずに地域別費用を確認できます。",
+      "activeNodes": [
+        "ath",
+        "qs"
+      ],
+      "activeEdge": "ath->qs",
+      "states": {
+        "qs": "Finance dashboard live"
+      },
+      "badge": "Visualize answers without moving raw data into spreadsheets"
+    }
+  ]
+}
+```
+
+## raw event から dashboard までの analytics chain
 
 ### 分析のパイプライン
 
@@ -65,7 +216,22 @@ Glue は、データレイクを活用可能にする最初のステップとし
 | 検索およびログ分析 | OpenSearch Service | 全文検索とログダッシュボード |
 | 数秒以内にデータへ反応する処理 | Kinesis Data Streams | リアルタイムストリーミング |
 
-## 実際の仕組み
+## AWS analytics と query service を選ぶ
+
+次の AWS CLI v2 command は既存 `QueryExecutionId` の状態と処理量を読み取ります。新しい query を開始せず、query-scan charge も発生させません。
+
+```bash
+# Read metadata for an existing, completed training query. This does not execute SQL.
+aws athena get-query-execution \
+  --region us-east-1 \
+  --query-execution-id 11111111-2222-3333-4444-555555555555 \
+  --query 'QueryExecution.{State:Status.State,ScannedBytes:Statistics.DataScannedInBytes,OutputLocation:ResultConfiguration.OutputLocation,WorkGroup:WorkGroup}' \
+  --output json
+```
+
+fixture output で `SUCCEEDED` と scanned bytes を確認します。失敗 status は query 自体を再実行する承認ではありません。実際に query を実行すれば対象データの scan に応じた料金があり得るため、cost owner と workgroup output location を先に確認します。
+
+## query を起動せず Athena の実行情報を確認する
 
 分析リードは設計図を作成します。
 
@@ -105,7 +271,7 @@ Athena は 2026 年のパーティションだけを読み取るため、スキ�
 
 財務アナリストは Amazon Quick でデータソースとして Athena に接続し、整形済みの請求テーブルを選んで地域別コストのマップと月次推移グラフを作成します。ダッシュボードは財務マネージャーと共有され、生データへのアクセス権限を与えずにブラウザーで閲覧できるようにします。
 
-## よくある落とし穴
+### よくある落とし穴
 
 - **S3 ファイルに対する少数のアドホッククエリに Redshift を使うこと。** その用途には Athena の方がシンプルで安価です。
 - **リアルタイムアラートに Athena を使うこと。** Athena は保存済みデータをクエリします。到着するストリームの処理には Kinesis を使ってください。
@@ -113,7 +279,7 @@ Athena は 2026 年のパーティションだけを読み取るため、スキ�
 - **毎回生の CSV をスキャンすること。** Parquet に変換してパーティション分割することで、クエリコストと実行時間を削減できます。
 - **Amazon Quick をデータベースと混同すること。** データソースの情報を可視化するサービスであり、データウェアハウスの代わりではありません。
 
-## 試験のポイント
+### 試験のポイント
 
 - 要件に応じて Kinesis、Glue、Athena、Redshift、EMR、OpenSearch Service、Amazon Quick を使い分ける。
 - Athena は S3 データに対して直接 SQL を実行し、クエリ単位で課金されることを把握する。
@@ -121,10 +287,24 @@ Athena は 2026 年のパーティションだけを読み取るため、スキ�
 - リアルタイムストリーミング（Kinesis）とバッチ分析（Athena、Redshift）を区別する。
 - Amazon Quick（旧 QuickSight）をビジネスインテリジェンスおよびダッシュボードサービスとして識別する。
 
-## まとめ
+### まとめ
 
 - AWS の分析は「収集、保存、カタログ化、クエリ、可視化」の流れで構成されます。
 - Kinesis はストリーミングデータをリアルタイムに収集・処理し、Firehose はストリームをストレージへ配信します。
 - Glue はデータのクロール、カタログ化、変換を行い、Athena はロード不要で S3 に対して SQL クエリを実行します。
 - Redshift は高負荷な分析レポート向けのデータウェアハウスであり、EMR は Spark や Hadoop を実行します。
 - Amazon Quick はクエリ結果を共有ダッシュボードに変換します。
+
+:::predict 確認前に予測する: S3 上の Parquet file に週 10 回 ad-hoc SQL を実行する team と、50 TB の structured warehouse table に毎日重い同時 BI report を実行する team にはどの service が適しますか。
+**Amazon Athena** は S3 data を serverless SQL で調べる用途、**Amazon Redshift** は大規模・高並行の warehouse analytics に適します。
+:::
+:::warning analytics の混同
+- Athena は S3 data を query し、Glue Data Catalog は schema/metadata を管理します。
+- Amazon Quick は広い analytics umbrella、Amazon Quick Sight は BI visualization で、namespace `quicksight` は維持されます。
+- Athena の query execution metadata を読むことと、新しい query を実行して data scan を起こすことは別です。
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.7 Analytics) の確認点
+- raw ingest は Kinesis、catalog/ETL は Glue、S3 の ad-hoc SQL は Athena、warehouse BI は Redshift の役割を見ます。
+- Athena execution status は `get-query-execution` で読み取り、query を実行することとは区別します。
+- Quick Sight は BI visualization service です。
+:::
