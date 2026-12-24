@@ -44,20 +44,35 @@ sources:
     title: "Health checks for Application Load Balancer target groups (AWS documentation)"
     checked: 2026-12-23
     expect: ["fails open"]
-  - url: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/create-auto-scaling-group.html
-    title: "Create an Auto Scaling group (AWS CLI v2)"
-    checked: 2026-12-23
-    expect: ["target-group-arns", "health-check-grace-period"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/describe-auto-scaling-groups.html
+    title: "Inspect an Auto Scaling group (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--auto-scaling-group-names", "LifecycleState", "DesiredCapacity"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "Inspect Application Load Balancer target health (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--target-group-arn", "Target.ResponseCodeMismatch"]
   - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
     title: "What is AWS Elastic Beanstalk? (AWS documentation)"
     checked: 2026-11-24
     expect: ["Elastic Beanstalk"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
+    title: "Use Elastic Load Balancing with an Auto Scaling group (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["automatically deregistered", "health checks"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/getting-started-elastic-load-balancing.html
+    title: "Prepare to attach Elastic Load Balancing (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["same AWS account, VPC, and Region", "takes care of registering"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-
 :::brief Media Platform Compute Modernization
 A media company is retiring aging servers hosting three very different workloads: a web front end whose traffic triples every lunchtime and drops near zero overnight, a 2-hour nightly CPU-intensive video transcoding batch, and a short script that resizes editor image uploads a few hundred times a day. Matching each workload to the right **Amazon EC2** family, **Auto Scaling + Elastic Load Balancing**, **Containers/Fargate**, or **AWS Lambda** removes late-night server pages and idle compute spend.
 :::
@@ -134,24 +149,26 @@ A media company is retiring aging servers hosting three very different workloads
 | **Amazon Lightsail** | Predictable flat-monthly-bundle virtual servers | Simple websites & small apps |
 | **AWS Batch** | Managed dynamic batch compute scheduling at scale | AWS provisions/scales compute per batch job |
 
-## Connect a launch template to the web target group
+## Inspect web capacity and target health separately
 
-This command adapts the [AWS CLI example that creates a group with a target group](https://docs.aws.amazon.com/cli/latest/reference/autoscaling/create-auto-scaling-group.html#examples). Replace the fictional template, version, subnet IDs and target group ARN with resources in your authorized sandbox. The existing target group needs to belong to the same VPC as the subnets. A load balancer listener must send traffic to that target group before requests reach the new instances. This example creates billable resources if run against AWS. The group has two zones for the scenario, and desired capacity starts at two. Traffic demand can change that desired count later when a scaling policy is configured.
+The media team's sandbox already has an Auto Scaling group called `web-asg`. Use the confirmed training account and `eu-west-1` for both reads. The first command shows the capacity settings, instance life-cycle states and attached target groups. The second uses the expected group's ARN to check whether the load balancer can use each instance. Substitute the corresponding group name and target group ARN only when inspecting an authorized sandbox.
 
 ```bash
-# Attach a multi-AZ Auto Scaling group to an ALB target group
-aws autoscaling create-auto-scaling-group \
-  --auto-scaling-group-name web-asg \
-  --launch-template LaunchTemplateName=web-lt,Version=1 \
-  --min-size 2 --max-size 10 --desired-capacity 2 \
-  --health-check-type ELB --health-check-grace-period 600 \
-  --vpc-zone-identifier "subnet-0aa1,subnet-0bb2" \
-  --target-group-arns arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef
+aws autoscaling describe-auto-scaling-groups \
+  --region eu-west-1 --auto-scaling-group-names web-asg \
+  --query 'AutoScalingGroups[0].{Desired:DesiredCapacity,Min:MinSize,Max:MaxSize,Instances:Instances[].{Id:InstanceId,Lifecycle:LifecycleState},TargetGroups:TargetGroupARNs}' \
+  --output json
+
+aws elbv2 describe-target-health \
+  --region eu-west-1 \
+  --target-group-arn arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef \
+  --query 'TargetHealthDescriptions[].{Id:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-After creating a group, read its live state with `aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg`. Check its subnet list, desired capacity and instance lifecycle states in the [describe command response](https://docs.aws.amazon.com/cli/latest/reference/autoscaling/describe-auto-scaling-groups.html#output). Then use the target group's health view to verify registration and application health. An EC2 instance can be running while the web application is still starting. When every registered target fails health checks, the load balancer can fail open. Keep a separate application alarm so the team has evidence that users can successfully reach the web endpoint during deployment or a failure.
+The ticket expects desired capacity 2, minimum 2 and maximum 10. Suppose the first read shows two instances `InService`. The second read shows one `healthy` with a null reason and the other `unhealthy` with `Target.ResponseCodeMismatch`. The readiness check fails. Inspect the health check path and the application's HTTP response before approving the release. A null result on the first read warrants checking the account, Region and name before looking for unrelated groups. When every registered target fails health checks, the load balancer can fail open. Use a separate application request check to verify the experience users receive.
 
-The health check type enables the group to use the load balancer's health information as well as EC2 health. The grace period gives a new instance time to initialize before the group uses those health failures for replacement. It is a scenario choice taken from the vendor example. Evaluate the time the actual application needs to boot and become ready. A grace period does not force the load balancer to send traffic to a target that has yet to pass its initial checks. The CPU target in the walkthrough would be a separate target-tracking policy. Creating the group and setting minimum and maximum sizes does not install that policy.
+With Elastic Load Balancing health checks enabled, Auto Scaling can use load balancer health as well as its default EC2 health checks. The sandbox uses a 600-second grace period to give applications time to initialize before the group uses health failures for replacement. Choose the value from observed initialization time. The grace period does not make the load balancer route traffic to a target that has yet to pass its initial checks. The CPU goal in the walkthrough requires a separate target-tracking policy.
 
 ## Set the function timeout for the image workload
 
@@ -162,6 +179,22 @@ AWS documents up to 90 minutes for asynchronous invocations and eligible event s
 The image function in this example uses ordinary on-demand compute. Request counts and compute duration contribute to its charges. Provisioned Concurrency has a separate charge while it is configured. Other resources such as S3 can incur costs regardless of how often the function runs. Include the whole pipeline when comparing the cost of the old media server with the proposed layout.
 
 Write resized images to a separate destination bucket in this design. If the function writes back to the same bucket and its writes match the notification filter, that output can invoke the function again. The [AWS guide to S3 notifications](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html) documents this risk and also describes filtering event notifications to a specific input prefix.
+
+## Verify the compute choice with a small acceptance check
+
+For the media front end, the Application Load Balancer is the request entry point and the Auto Scaling group owns EC2 capacity. The group can launch and register instances across the two selected Availability Zones, replace an instance after health checks report a problem, and adjust capacity within its minimum and maximum. The ALB does not create EC2 capacity by itself; the Auto Scaling group does not route HTTP requests by host or path. The launch template supplies the instance configuration, while the target group records where the listener sends requests. Keep those responsibilities separate in the ticket.
+
+Before a sandbox deployment, confirm that the target group and Auto Scaling group use the same account, VPC, and Region. Check that the listener points at the target group and that the instance security group allows the listener and health-check ports from the load balancer. A healthy EC2 status is not the same as a healthy application target. Capture the target registration and health state after the instance reaches `InService`; if the target stays unhealthy, inspect application startup and the health-check path before widening network access. The current example uses a 600-second grace period to give startup time. That is a scenario value, not a universal recommendation.
+
+The desired count of two in the example is an initial capacity, not an automatic CPU scaling policy. The minimum prevents a scale-in below the stated baseline; the maximum caps growth. To respond to lunchtime demand, the owner must separately configure and test a scaling policy with an appropriate signal and cooldown behavior. If no policy exists, setting a max of ten does not cause the group to scale to eight. When the lunchtime request count rises, verify both instance count and healthy targets. At night, confirm that scale-in does not remove all serving capacity. The load balancer's healthy-host alarm identifies a loss of serving targets. An application request check shows whether users can complete the operation.
+
+The two-hour video conversion is a batch workload with a defined start and completion record. A single ordinary on-demand Lambda invocation cannot run for two hours: its maximum configured timeout is 1,800 seconds, or 30 minutes. Under the documented exception, AWS Lambda Managed Instances allow asynchronous invocations and eligible event source mappings up to 5,400 seconds, or 90 minutes; Amazon MQ and Amazon DocumentDB mappings are excluded, and a synchronous caller may stop waiting earlier. Ninety minutes is still shorter than the two-hour job. AWS Batch is a better conceptual fit for a scheduled CPU-heavy job because it manages the scheduling of batch compute rather than holding an event function open. A container task can be useful when the application is already packaged and needs its own runtime, but it does not automatically make a long task a serverless function.
+
+For a few hundred image uploads scattered through the day, an S3 event can invoke Lambda on demand. The application does not need a continuously polling EC2 server. Keep source uploads separate from resized output, or apply an input prefix filter, so the function's own writes do not trigger another invocation. Size the timeout using realistic large files and slow reads, not only an average sample. A function timeout can end the invocation, while a synchronous service in front may have a shorter response timeout of its own. If an event arrives during a transient error, use idempotent output naming and appropriate retry or failure handling so replay does not create confusing duplicates.
+
+The operator can verify configuration with read-only `describe` commands before approving a change. For an existing group, inspect desired, minimum, and maximum capacity, attached target groups, and the instance states. For an ALB target group, inspect target health and its reason codes. For the image function, inspect the configured timeout and memory, then compare them with duration and error metrics. A green configuration check does not demonstrate a successful upload, so use one harmless test image and verify the resulting object exactly once. Keep the two-hour transcode evidence separate from the event-driven image test.
+
+The exam distinction is about responsibility and fit, not implementing a production fleet. EC2 gives control over the virtual machine and requires the customer to manage its guest and application. Containers package an application; ECS or EKS orchestrates tasks or pods. Fargate supplies serverless container compute, not orchestration. Lambda runs code in response to events without managing server instances. Elastic Beanstalk automates a common platform deployment while exposing underlying AWS resources. Lightsail provides a simpler bundled virtual server choice. AWS Batch schedules batch work. Choose the simplest option that fits the workload's run time, event pattern, control needs, and expected idle time.
 
 :::predict Predict before checking: a team wants to run containerized microservices using **Amazon ECS** without provisioning, patching, or right-sizing underlying EC2 host instances. Which AWS compute engine should they pair with ECS?
 **AWS Fargate.** Fargate is the **serverless compute engine** for containers running on **Amazon ECS** or **Amazon EKS**: you specify container CPU and memory per task and AWS manages all host infrastructure underneath.

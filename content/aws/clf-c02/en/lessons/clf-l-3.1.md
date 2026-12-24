@@ -40,12 +40,27 @@ sources:
     title: "AWS CLI command reference: cloudformation deploy"
     checked: 2026-12-23
     expect: ["change set", "--no-execute-changeset"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/cloudshell/latest/userguide/working-with-aws-cloudshell.html
+    title: "AWS CloudShell concepts (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Working in AWS Regions", "AWS_REGION", "persistent storage"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instances.html
+    title: "describe-instances (AWS CLI v2 command reference)"
+    checked: 2026-12-24
+    expect: ["--filters", "--query", "--region"]
+  - url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lint.html
+    title: "Validate templates with cfn-lint (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["resource provider schemas", "before you send a template"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
-
 :::brief Sprint Priorities: Repeatable Builds & Warehouse Connectivity
 A logistics firm built its first AWS environment by hand in the console; six months later nobody knows why a third subnet exists, and rebuilding test took two weeks. At the same time, warehouses need a steady private link to the AWS inventory system because public internet drops disrupt peak picking hours. Solving both tickets requires **Infrastructure as Code (AWS CloudFormation)** plus picking cleanly between **AWS Site-to-Site VPN** and **AWS Direct Connect**.
 :::
@@ -63,6 +78,83 @@ The console, CLI and SDKs send authenticated requests to AWS APIs. Authorization
 
 Favor the console for **one-time operations**, and use CLI scripts, **AWS Systems Manager**, or **CloudFormation** for **repeatable processes** so environments stay identical and auditable.
 
+## Read identity and a scoped inventory in AWS CloudShell
+
+AWS CloudShell is a browser-managed shell launched from the signed-in AWS Management Console. It forwards the console session credentials to AWS CLI, so the operator does not copy long-lived keys into the terminal. The CloudShell environment is Region-aware: selecting a Region starts a shell environment in that Region, and the `AWS_REGION` environment variable sets the CLI default. A command-level `--region` overrides that default for that command. The console selector and an explicit CLI override are related context controls, not proof that the active role can access the intended account.
+
+The operator request is deliberately read-only. First use STS to identify the account and principal; the expected fixture is account `111122223333` and an assumed `TrainingReadOnly` role. If either differs, stop. Do not try another profile, region, or role to force a match. Only after identity passes, use EC2 `describe-instances` with an explicit `eu-west-1` Region and `Environment=training` tag filter. JMESPath narrows the returned reservations to instance ID, state, and Availability Zone. The local fixture's one result is stopped in `eu-west-1a`. Stopped does not mean cost-free: attached EBS storage and other retained resources can still incur charges, while instance compute charges generally stop for an ordinary stopped instance. The query proves only the fields returned by this response.
+
+A common unsafe shortcut is to remove the filter after an empty response. In the fixture, changing the requested tag to `production` intentionally returns `[]`; the correct response is to report that no matching training record exists, not broaden the read. A wrong Region also returns no matching sample. The environment badge states that this is a local simulation. It does not create an AWS connection or prove that a real user's permissions are sufficient. In a real training account, use an approved read-only role and the required account boundary.
+
+CloudShell home storage is Region-specific and limited; the same home directory does not follow the user into a different Region. Temporary locations are recycled when a session ends. Keep files that need to persist in the supported home directory, avoid treating scratch files as durable evidence, and never store credentials in lesson output. CloudShell availability also does not replace account access control. AWS authorizes each API request using the current principal and its policies. A successful identity call does not prove that the later EC2 action is authorized. If the inventory call is denied, preserve the error and ask the sandbox owner to review the role; do not escalate permissions as part of a fundamentals exercise.
+
+The exercise reflects the exam's interface-selection objective: the console is useful for visual exploration, CloudShell for an interactive CLI without local installation, a local CLI for scripted administration, SDKs for application code, and CloudFormation for declarative, repeatable resource management. It does not ask a learner to modify infrastructure.
+
+```oca-lab
+{
+  "id": "clf-l-3-1-awscli-terminal",
+  "type": "terminal",
+  "title": "Inspect a read-only training account in AWS CloudShell",
+  "prompt": "First confirm the training account and role. Only then inspect training-tagged instances in eu-west-1. Stop if the identity is unexpected.",
+  "trademark": "Illustrative local AWS CLI fixture based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "promptText": "cloudshell$",
+  "hostTitle": "AWS CloudShell read-only check",
+  "envBadge": "Local AWS CLI fixture",
+  "welcome": "Training sandbox: expected account 111122223333 and role TrainingReadOnly. The fixture runs locally and sends no AWS requests.",
+  "helpText": "Task 1 is identity. Task 2 is the inventory and returns its fixture output only after the exact scoped command passes. The production-tag command is an optional negative check, not a required task.",
+  "commands": {
+    "aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=production' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json": "[]",
+    "aws ec2 describe-instances --region eu-west-2 --filters 'Name=tag:Environment,Values=training' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json": "[]"
+  },
+  "tasks": [
+    {
+      "id": "identity",
+      "prompt": "Task 1: run the exact identity query. Confirm the account is 111122223333 and the ARN contains assumed-role/TrainingReadOnly/. Stop if either check fails.",
+      "hint": "aws sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output json",
+      "accept": [
+        "^aws sts get-caller-identity --query '\\{Account:Account,Arn:Arn\\}' --output json$"
+      ],
+      "output": "{\n  \"Account\": \"111122223333\",\n  \"Arn\": \"arn:aws:sts::111122223333:assumed-role/TrainingReadOnly/student\"\n}",
+      "success": "Identity matches the training account and read-only role. The inventory task is now available.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-instances",
+          "why": "Run and verify the STS identity check before requesting any EC2 inventory."
+        },
+        {
+          "match": "^aws sts get-caller-identity",
+          "why": "Keep the exact Account and Arn query and JSON output so both identity fields can be checked."
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "prompt": "Task 2: after identity is confirmed, list only training-tagged instances in eu-west-1 and return the three requested fields.",
+      "hint": "aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=training' --query 'Reservations[].Instances[].{InstanceId:InstanceId,State:State.Name,AZ:Placement.AvailabilityZone}' --output json",
+      "accept": [
+        "^aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=training' --query 'Reservations\\[\\]\\.Instances\\[\\]\\.\\{InstanceId:InstanceId,State:State\\.Name,AZ:Placement\\.AvailabilityZone\\}' --output json$"
+      ],
+      "output": "[\n  {\n    \"InstanceId\": \"i-0123456789abcdef0\",\n    \"State\": \"stopped\",\n    \"AZ\": \"eu-west-1a\"\n  }\n]",
+      "success": "The exact scoped read returned one stopped training instance in eu-west-1a. Describe operations read state; they do not start or change an instance.",
+      "diagnostics": [
+        {
+          "match": "^aws ec2 describe-instances --region eu-west-2",
+          "why": "This ticket is scoped to eu-west-1. The empty eu-west-2 response is an intentional negative check, not task completion."
+        },
+        {
+          "match": "^aws ec2 describe-instances --region eu-west-1 --filters 'Name=tag:Environment,Values=production'",
+          "why": "This optional production-tag negative check returns an empty list. It is not required for the training inventory task."
+        },
+        {
+          "match": "^aws ec2 describe-instances",
+          "why": "Keep the exact Region, Environment=training filter, three-field query, and JSON output from the task hint."
+        }
+      ]
+    }
+  ]
+}
+```
+
 ## Interactive lab: complete a declarative CloudFormation YAML template
 
 This exercise adapts the official [CloudFormation IPv4 subnet example](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html#aws-resource-ec2-subnet--examples). The vendor sample shows a subnet referencing a VPC defined elsewhere in the template. Here the network team controls both resources in one file and uses a different address range and Availability Zone.
@@ -75,41 +167,83 @@ Complete `network.yaml` by linking `AppSubnetA` to the `Vpc` logical ID and choo
   "type": "code",
   "lang": "yaml",
   "file": "network.yaml",
-  "title": "Complete an AWS CloudFormation VPC and Subnet Template",
-  "prompt": "Update network.yaml so AppSubnetA has Type: AWS::EC2::Subnet, references VpcId: !Ref Vpc, sets CidrBlock: 10.20.1.0/24, and places it in AvailabilityZone: eu-west-1a.",
+  "title": "Complete and validate a CloudFormation VPC and subnet",
+  "prompt": "Complete network.yaml so Resources contains a Vpc resource and an AppSubnetA resource. The subnet must use Type AWS::EC2::Subnet, a Properties block, VpcId: !Ref Vpc, CidrBlock 10.20.1.0/24, and AvailabilityZone eu-west-1a. Do not use comments as substitutes for YAML properties.",
   "trademark": "Simulated AWS CloudFormation Infrastructure-as-Code exercise. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "starter": "AWSTemplateFormatVersion: \"2010-09-09\"\nDescription: Repeatable inventory network\nResources:\n  Vpc:\n    Type: AWS::EC2::VPC\n    Properties:\n      CidrBlock: 10.20.0.0/16\n  AppSubnetA:\n    Type: AWS::EC2::Subnet\n    Properties:\n      VpcId: TODO\n      CidrBlock: TODO\n      AvailabilityZone: TODO\n",
-  "hint": "Replace the three TODO lines with: VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a",
+  "hint": "Inside Resources > AppSubnetA, use Type: AWS::EC2::Subnet and indent Properties with VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a.",
   "diagnostics": [
     {
       "match": "TODO",
-      "why": "Replace every TODO placeholder with the exact CloudFormation property value (!Ref Vpc, 10.20.1.0/24, eu-west-1a)."
+      "why": "Replace every placeholder in the actual YAML mapping."
     }
   ],
   "tests": [
     {
-      "name": "Links subnet to Vpc using !Ref Vpc",
-      "mustMatch": "VpcId:\\s*!Ref\\s+Vpc",
-      "okMsg": "CloudFormation resolves VPC creation order automatically via !Ref Vpc.",
-      "failMsg": "Set VpcId: !Ref Vpc so CloudFormation attaches the subnet to the declared VPC."
+      "name": "Declares AppSubnetA as an EC2 subnet under Resources",
+      "mustMatch": "^Resources:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  Vpc:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::VPC[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*10\\.20\\.0\\.0/16[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  AppSubnetA:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::Subnet[ \\t]*$",
+      "okMsg": "AppSubnetA is a real resource mapping with the required resource type.",
+      "failMsg": "Put AppSubnetA under Resources and set its Type to AWS::EC2::Subnet."
     },
     {
-      "name": "Assigns subnet CIDR 10.20.1.0/24",
-      "mustMatch": "CidrBlock:\\s*['\"]?10\\.20\\.1\\.0/24['\"]?",
-      "okMsg": "Subnet CIDR carved cleanly inside the 10.20.0.0/16 VPC range.",
-      "failMsg": "Set CidrBlock: 10.20.1.0/24 inside AppSubnetA."
+      "name": "Declares Vpc as an EC2 VPC with the required CIDR",
+      "mustMatch": "^Resources:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*  Vpc:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::VPC[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*10\\.20\\.0\\.0/16[ \\t]*$",
+      "okMsg": "The declared Vpc resource has the expected type and parent range.",
+      "failMsg": "Under Resources, declare Vpc as AWS::EC2::VPC with CidrBlock 10.20.0.0/16 before referencing it."
     },
     {
-      "name": "Pins subnet to AvailabilityZone eu-west-1a",
-      "mustMatch": "AvailabilityZone:\\s*['\"]?eu-west-1a['\"]?",
-      "okMsg": "Subnet mapped explicitly to a single Availability Zone (eu-west-1a).",
-      "failMsg": "Set AvailabilityZone: eu-west-1a inside AppSubnetA."
+      "name": "Places the required properties inside AppSubnetA Properties",
+      "mustMatch": "^  AppSubnetA:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Type:[ \\t]*AWS::EC2::Subnet[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*    Properties:[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      VpcId:[ \\t]*!Ref[ \\t]+Vpc[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      CidrBlock:[ \\t]*(?:10\\.20\\.1\\.0/24|\"10\\.20\\.1\\.0/24\"|'10\\.20\\.1\\.0/24')[ \\t]*\\n(?:[ \\t]*(?:#[^\\n]*)?\\n)*      AvailabilityZone:[ \\t]*(?:eu-west-1a|\"eu-west-1a\"|'eu-west-1a')[ \\t]*$",
+      "okMsg": "The three values are nested under the subnet Properties mapping.",
+      "failMsg": "Keep all three values indented under AppSubnetA > Properties, in the requested structure."
+    },
+    {
+      "name": "References the declared VPC instead of copying a physical ID",
+      "mustMatch": "^      VpcId:\\s*!Ref\\s+Vpc\\s*$",
+      "okMsg": "!Ref connects the subnet to the VPC logical ID and declares a dependency.",
+      "failMsg": "Use VpcId: !Ref Vpc inside the actual Properties mapping."
+    },
+    {
+      "name": "Uses the requested subnet CIDR inside the VPC range",
+      "mustMatch": "^      CidrBlock:\\s*[\\\"\\']?10\\.20\\.1\\.0/24[\\\"\\']?\\s*$",
+      "okMsg": "10.20.1.0/24 is within the declared 10.20.0.0/16 VPC range.",
+      "failMsg": "Set the actual CidrBlock property to 10.20.1.0/24."
+    },
+    {
+      "name": "Pins the example subnet to eu-west-1a",
+      "mustMatch": "^      AvailabilityZone:\\s*[\\\"\\']?eu-west-1a[\\\"\\']?\\s*$",
+      "okMsg": "The training example is explicitly placed in eu-west-1a.",
+      "failMsg": "Set the actual AvailabilityZone property to eu-west-1a."
     }
   ]
 }
 ```
 
-## Review a change set before applying it
+### Local validation and a known-good reference
+
+Before a template is uploaded, a local linter can catch schema errors that the text editor cannot. The official `cfn-lint` guidance describes checks against CloudFormation resource provider schemas and additional rules, while also making clear that local validation is not a deployment. In the sandbox used to verify this lesson, `cfn-lint` 1.64.0 accepts the valid reference below with a single W3010 notice: the training case names `eu-west-1a` explicitly to teach an AZ property, while a production template may prefer an AZ-independent design. The notice is expected for this fixed example, not a syntax failure.
+
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Repeatable inventory network
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+  AppSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: eu-west-1a
+```
+
+A syntactically valid YAML document can still be an invalid CloudFormation template. `VpcId` belongs inside `AppSubnetA.Properties`; the VPC reference must name the logical ID exactly; and the subnet CIDR must fit within the VPC CIDR without overlapping another subnet. A comment beginning with `#` is not a property, and a plausible-looking line at the wrong indentation level is not part of the subnet resource. The lab tests those structural relationships rather than merely searching for words. The reference does not include a route table, internet gateway, or public route, so it describes subnet address allocation only, not internet reachability.
+
+After local validation, use a change set to inspect the proposed impact before execution. A successful `cfn-lint` run does not check account permissions, quotas, live service availability, or the safety of replacing an existing resource. Review the target account and Region, stack name, proposed additions, replacements, and deletions. If a replacement affects an in-use subnet, stop and plan a migration. If the resource fails during deployment, read stack events and preserve the template as the source of truth; manually changing the resource without reconciling IaC makes later review and repeat deployments unreliable.
+
+## Validate the template, then review a change set before applying it
 
 In an authorized AWS test account, adapt the [AWS CLI deploy example](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html) to preview the inventory stack. The `--no-execute-changeset` option creates a change set and stops before applying the resources. The reported change set can be examined on the stack's Change sets tab. Check the account, Region and stack name first. A change set on an existing stack might include replacements or deletions as well as additions.
 
