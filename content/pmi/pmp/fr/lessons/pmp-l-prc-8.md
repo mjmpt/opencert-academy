@@ -1,92 +1,125 @@
 ---
 id: pmp-l-prc-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: fr
 title: "Planifier et gérer le calendrier : construire et mettre en base de référence"
 summary: "Préparer le calendrier pour l'approche choisie, estimer les tâches et mettre le plan en base de référence."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Scénario du projet
+L’autorité portuaire prépare l’agrandissement d’un terminal : travaux civils, achat de grues et nouveau système d’exploitation. Les travaux civils dépendent des marées et de fenêtres météo. La fabrication des grues est prévue sur 30 semaines. L’équipe logicielle livre par incréments agiles, mais doit participer à des dates fixes de mise en service. La ou le gestionnaire de programme doit réunir ces rythmes dans un échéancier cohérent, estimer les activités à partir de données, coordonner les opérations portuaires et le projet de dragage voisin, puis établir une référence honnête pour mesurer les écarts.
+:::
 
-Une autorité portuaire planifie l'extension d'un terminal couvrant des travaux civils, l'approvisionnement en grues et un nouveau système d'exploitation. Les travaux civils suivent les fenêtres météorologiques et les tables de marées. Les grues portent un délai de fabrication de dix-huit mois. L'équipe logicielle travaille par incréments agiles mais doit s'intégrer à des dates fixes de mise en service. Le responsable de programme doit construire un calendrier unique honorant l'épine dorsale prédictive, estimer les tâches avec des preuves, coordonner avec les opérations portuaires et le projet voisin de dragage et mettre le calendrier en base de référence pour que la variance ultérieure ait quelque chose d'honnête contre quoi se mesurer.
+## Construire et établir la référence de l’échéancier
 
-## Ce que vous devez savoir
+### Préparer l’échéancier selon l’approche de développement
 
-### La préparation du calendrier suit l'approche de développement
+**Chaque composant doit garder un rythme adapté à son approche.** Les travaux civils suivent un réseau prédictif avec contraintes de marée et de météo. Les grues sont planifiées à rebours depuis les jalons de fabrication et le long délai d’approvisionnement. Le logiciel est découpé en incréments, arrimés aux dates d’intégration, sans prétendre que le périmètre des fonctions est fixe des trimestres à l’avance. La cohérence hybride se joue aux interfaces : les événements d’intégration s’alignent sur la livraison des grues et la disponibilité du quai. Un seul échéancier réunit ces rythmes, avec des détails proches à court terme et des jalons plus larges à long terme. Uniformiser le niveau de détail gaspille l’effort sur les fonctions logicielles lointaines et protège insuffisamment les travaux météo à dates rigides.
 
-**La préparation du calendrier suit l'approche de développement** : préparer un calendrier commence par l'approche sélectionnée par composante. Les travaux civils obtiennent un réseau prédictif étayé par des contraintes de marée et de météo. Les grues obtiennent des jalons d'approvisionnement à rebours depuis le délai de fabrication. Les incréments logiciels obtiennent des plans d'itération épinglés aux dates d'intégration plutôt que de prétendre un périmètre de fonctionnalités fixe des trimestres à l'avance. La cohérence hybride vient des coutures : les événements d'intégration logicielle s'alignent sur la livraison des grues et les dates de préparation des postes à quai dans l'épine dorsale. Un artefact de calendrier unique porte les trois rythmes avec leurs horizons de planification différents, détaillé à court terme et au niveau des jalons plus loin. Forcer un détail uniforme partout gaspille l'effort de planification sur un logiciel lointain et sous-engage les travaux dépendants de la météo où les dates sont impitoyables.
+Jugez la préparation selon l’adéquation du rythme de chaque composant et l’alignement de ses interfaces sur les dates de référence.
 
-Jugez la préparation selon que le rythme de calendrier de chaque composante correspond à son approche et que les coutures s'alignent sur les dates de l'épine dorsale.
+### Estimer avec des références, l’historique et trois points
 
-### L'estimation utilise des repères, l'historique et trois points
+**Une estimation importante doit montrer sa base.** Combinez durées, dépendances, jalons et, si pertinent, points de récit, en vous appuyant sur l’historique et des références comparables. L’équipe compare le montage des grues à deux terminaux semblables. Lorsque l’incertitude est large, utilisez trois points. Pour une activité estimée à 10 semaines au mieux, 14 semaines le plus probable et 18 au pire, le calcul est (10 + 4 × 14 + 18) / 6 = 14 semaines. Les taux historiques d’interruption dus aux marées ajustent les durées civiles au lieu de laisser la météo comme réserve verbale. Notez la base de chaque estimation pour distinguer plus tard une erreur d’estimation, un retard d’exécution ou une modification de périmètre. Ces causes appellent des réponses différentes.
 
-**L'estimation utilise des repères, l'historique et trois points** : des estimations de tâches combinent durées d'activités, dépendances, jalons et, le cas échéant, des points d'effort, fondées sur des données historiques et des repères. L'équipe portuaire repère l'érection des grues contre deux terminaux comparables et utilise des estimations à trois points là où l'incertitude est large. Un lot avec un optimiste de 10, un plus probable de 14 et un pessimiste de 18 semaines s'estime à 10 plus 4 fois 14 plus 18, le tout divisé par 6, ce qui donne 14 semaines. Des taux historiques d'arrêt dus aux marées ajustent les durées civiles plutôt que de laisser la météo comme une réserve verbale. Des estimations consignées avec leur base permettent plus tard de diagnostiquer la variance comme une erreur d'estimation, un retard d'exécution ou un changement de périmètre, trois causes exigeant trois réponses différentes.
+Jugez les estimations selon la présence, pour chaque activité importante, de la base historique et des trois valeurs lorsque l’incertitude le justifie.
 
-Jugez les estimations selon que la base, la source historique et les valeurs à trois points sont consignées par tâche significative.
+### Les dépendances et la coordination révèlent les contraintes réelles
 
-### Les dépendances et la coordination exposent les vraies contraintes
+**Le réseau doit inclure les dépendances externes.** Il faut la remise du chenal par le projet de dragage, les fermetures de quai décidées par les opérations portuaires et les déviations de services publics gérées par la ville. Les réunions de coordination confirment les fenêtres avant de figer un réseau fondé sur de simples souhaits. Le montage attend la livraison des grues et le renforcement du quai, mené en parallèle. Dans la référence, les deux prédécesseurs se terminent en semaine 36. Un retard sur l’une de ces branches peut donc repousser le montage. Désignez un responsable pour chaque branche et suivez les deux dates. Une dépendance confirmée tôt devient un risque surveillé avec un responsable, pas une surprise tardive.
 
-**Les dépendances et la coordination exposent les vraies contraintes** : créer le calendrier signifie séquencer par dépendances, y compris externes : la remise du chenal du projet de dragage, les fermetures de postes à quai par les opérations portuaires et les déviations de services publics détenues par la ville. Des réunions de coordination avec les opérations fixent les fenêtres de fermeture avant que le réseau ne durcisse autour de souhaits. La chaîne de dépendances de l'érection des grues est impitoyable : fabrication, expédition, renforcement du quai, érection, mise en service. Tracer cette chaîne révèle les travaux du quai comme le prédécesseur rythmant, pour que l'attention de la direction et la contingence siègent là au lieu de se répartir uniformément. Une honnêteté des dépendances tôt convertit les surprises ultérieures en risques surveillés assortis de propriétaires déjà nommés.
+Jugez le réseau selon la présence d’un responsable et d’une date confirmée par le propriétaire de chaque dépendance externe.
 
-Jugez le réseau selon que les dépendances externes portent des propriétaires et des dates confirmées par leurs propriétaires.
+### Établir la référence qui permettra de mesurer les écarts
 
-### La mise en base de référence gèle la référence contre laquelle la variance se mesure
+**La référence fixe les dates approuvées auxquelles l’exécution sera comparée.** Obtenez l’accord des parties prenantes sur les jalons et la propriété des marges, puis versionnez les dates de livraison des grues, de disponibilité du quai et d’intégration logicielle. Transmettez-les aux opérations et au projet voisin. Le plan de gestion de l’échéancier précise ensuite la fréquence des mises à jour, les seuils de variance et le processus de changement. Sans référence, chaque discussion de prévision renégocie la promesse. Avec une référence, le retard est un écart mesurable avec une cause; la consommation de marge est visible et les options de rattrapage peuvent être chiffrées par rapport à l’engagement initial.
 
-**La mise en base de référence gèle la référence contre laquelle la variance se mesure** : mettre le calendrier en base de référence consigne les dates approuvées comme référence de performance, après l'accord des parties prenantes sur les jalons et la propriété de la marge. La base de référence du port inclut la semaine de livraison des grues, la porte de préparation des postes à quai et les événements d'intégration logicielle, versionnée et distribuée aux opérations et au projet voisin. L'exécution gère alors par rapport à la base de référence avec un plan de gestion du calendrier énonçant le cadencement de mise à jour, les seuils de variance et les voies de changement. Sans base de référence, chaque conversation de prévision renégocie ce qui a été promis. Avec une base, le glissement est un chiffre assorti d'une cause, la consommation de marge est une propriété partagée visible et des options de récupération peuvent être chiffrées par rapport à l'engagement initial.
+Jugez la référence selon que les jalons approuvés sont versionnés, partagés avec les dépendants et protégés par le contrôle des changements.
 
-Jugez la mise en base de référence selon que des dates de jalons approuvées sont versionnées, partagées avec les parties dépendantes et contrôlées par changement.
+## Cartographier le chemin critique et les jalons
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du calendrier en base de référence avec les estimations et les dépendances, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
+Construisez et établissez la référence du terminal en intégrant travaux civils, grues et incréments logiciels.
 
-## Comment cela fonctionne en pratique
-
-Construisez et mettez en base de référence le calendrier d'extension du terminal à travers les travaux civils, les grues et les incréments logiciels.
-
-1. Planifiez le rythme de chaque composante par approche, avec un détail à court terme et des horizons lointains au niveau des jalons.
-2. Estimez les tâches significatives depuis des repères et l'historique, en utilisant des valeurs à trois points là où l'incertitude est large.
-3. Séquencez les dépendances y compris la remise du dragage, les fermetures de postes à quai et les déviations de services publics avec des dates confirmées par les propriétaires.
-4. Retracez la chaîne des grues pour trouver le prédécesseur rythmant et concentrez-y contingence et attention.
-5. Convenez avec les parties prenantes des jalons et de la propriété de la marge, puis mettez le calendrier en base de référence et versionnez-le.
-6. Publiez le plan de gestion du calendrier : cadencement de mise à jour, seuils de variance et voie de changement.
+1. Choisissez un rythme adapté à chaque approche, détaillé à court terme et sous forme de jalons plus loin.
+2. Estimez les activités importantes avec l’historique et trois points lorsque l’incertitude est forte.
+3. Inscrivez la remise du dragage, les fermetures de quai et les déviations de services avec responsables et dates confirmées.
+4. Suivez la chaîne des grues pour repérer le prédécesseur déterminant et concentrer la contingence.
+5. Convenez des jalons et de la propriété des marges, puis versionnez la référence.
+6. Publiez le plan de gestion : cadence de mise à jour, seuils et procédure de changement.
 
 ```text
-schedule baseline extract (extract)
-civil berth works: predictive network, tide windows, milestone week 40
-crane chain: manufacture 30 weeks, ship 6, quay ready week 34, erect weeks 38 to 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+extrait de la référence d’échéancier
+travaux civils du quai : réseau prédictif, fenêtres de marée, jalon semaine 40
+grues : fabrication terminée en semaine 30, transport terminé en semaine 36
+renforcement du quai en parallèle : quai prêt en semaine 36
+montage des semaines 36 à 42, puis mise en service jusqu’en semaine 44
+porte de mise en service : semaine 48, partagée avec les opérations portuaires
+logiciel : incréments de 3 semaines, intégration semaine 44
+exemple trois points : (10 + 4 × 14 + 18) / 6 = 14 semaines
+référence version 1.0, projet de dragage voisin avisé
 ```
 
-L'extrait de base de référence montre une planification hybride fonctionnant comme un artefact unique. Le détail agile du logiciel reste à court terme pendant que son événement d'intégration se verrouille sur la chaîne des grues, pour qu'aucun côté ne prétende faire disparaître le rythme de l'autre. Le calcul à trois points est consigné avec ses intrants, ce qui rend l'estimation de quatorze semaines auditable quand les réels arrivent. Notifier le projet voisin de dragage dès la base de référence transforme la coordination d'une découverte ultérieure en une dépendance gérée.
+L’extrait montre un hybride dans un seul artefact. Le détail logiciel reste proche dans le temps, mais son intégration est alignée sur la chaîne des grues. Les données du calcul à trois points sont inscrites, donc les 14 semaines pourront être examinées quand les résultats réels arriveront. Avertir le projet de dragage au moment de la référence transforme la coordination en dépendance gérée.
 
-| Composante | Rythme | Ancrage clé |
+| Composant | Rythme | Ancrage |
 |---|---|---|
-| Travaux civils | Réseau prédictif | Jalon de marée semaine 40 |
-| Grues | Jalons d'approvisionnement | Quai prêt semaine 34 |
-| Logiciel | Incréments de 3 semaines | Intégration semaine 44 |
+| Travaux civils | Réseau prédictif | Jalon marée, semaine 40 |
+| Grues | Jalons d’approvisionnement | Grues livrées et quai prêt, semaine 36 |
+| Logiciel | Incréments de 3 semaines | Intégration, semaine 44 |
 
-## Pièges fréquents
+## Pièges à surveiller pendant la livraison
 
-- **Détail uniforme partout.** Un logiciel lointain surplanifié, des travaux météo sous-protégés, un effort gaspillé dans les deux sens.
-- **Estimations sans base.** Une variance ultérieure indiagnostiquable gaspille la conversation de récupération.
-- **Dépendances externes supposées.** Des dates de remise non confirmées de voisins deviennent des surprises critiques.
-- **Contingence répartie uniformément.** Des prédécesseurs rythmants ont besoin de protection, pas de parts égales pour toutes les tâches.
-- **Aucune base de référence.** Le glissement devient une opinion car rien n'a été fixé contre quoi mesurer.
+- **Même niveau de détail partout.** Le logiciel lointain est surplanifié et les travaux météo insuffisamment protégés.
+- **Estimations sans base.** Il devient impossible de diagnostiquer la variance ou de choisir une reprise utile.
+- **Dépendances externes présumées.** Une date de remise non confirmée devient une surprise critique.
+- **Contingence répartie uniformément.** Il faut protéger les prédécesseurs déterminants, pas attribuer une part égale à chaque activité.
+- **Absence de référence.** Le retard reste une opinion faute de date fixe à comparer.
 
-## Points clés pour l'examen
+:::predict L’activité C a six jours de **marge totale** et deux jours de **marge libre**. Elle prend quatre jours de retard. La date de fin du projet se déplace-t-elle ?
+Non. Le retard reste dans les six jours de marge totale, donc il ne modifie pas la fin du projet. Il dépasse toutefois les deux jours de marge libre et retarde son successeur immédiat de deux jours.
+:::
 
-- Préparez des rythmes de calendrier par approche avec des coutures alignées sur un artefact unique.
-- Estimez depuis l'historique et des repères, avec des valeurs à trois points consignées.
-- Confirmez les dépendances externes avec des propriétaires et des dates avant la mise en base de référence.
-- Mettez sous contrôle de changement des jalons approuvés en base de référence, assortis d'un plan de gestion.
+:::warning Surveiller aussi les chemins presque critiques
+Un chemin ne disposant que d’un ou deux jours de marge peut devenir critique après un léger retard fournisseur. Suivez chemins à marge nulle et presque critiques à chaque cycle de rapport.
+:::
 
-## Résumé
+### Vérifier la logique des dépendances et des marges
 
-- La préparation du calendrier suit l'approche de développement : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'estimation utilise des repères, l'historique et trois points : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Les dépendances et la coordination exposent les vraies contraintes : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La mise en base de référence gèle la référence contre laquelle la variance se mesure : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le calendrier en base de référence avec les estimations et les dépendances dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Avant de publier une référence, comparez les durées optimistes aux données historiques de l’équipe et utilisez trois estimations quand l’incertitude est élevée. Vérifiez que délais, avances, jalons fournisseur et fenêtres réglementaires figurent explicitement dans le réseau. Le chemin critique calculé doit refléter les contraintes opérationnelles réelles.
+
+### Vérification rapide des contextes prédictif, agile et hybride
+
+Un calendrier prédictif met en évidence séquence et jalons; une équipe agile suit des incréments et critères d’acceptation; un mode hybride relie ces vues aux interfaces fixes. Gardez une définition commune des jalons, propriétaires et dates, sans imposer le même détail à toutes les activités.
+
+### Fermer la décision de marge sans déplacer la mauvaise date
+
+La personne qui planifie le réseau calcule les marges, et le propriétaire de l’activité confirme la fin réelle. Consignez séparément les six jours de marge totale et les deux jours de marge libre avant d’approuver une récupération. Un retard de quatre jours consomme les deux jours de marge libre; le successeur immédiat est donc prévu deux jours plus tard. Mais ce retard reste dans la marge totale de six jours, laissant deux jours, et ne modifie pas la fin du projet selon la logique donnée. Mettez à jour la prévision du successeur, recalculez le chemin et avisez son responsable. Ne déclarez pas le projet en retard de quatre jours.
+
+La preuve d’acceptation est un extrait daté montrant référence et prévision, les deux marges, les quatre jours de variance et la nouvelle date du successeur. La personne qui planifie inscrit le calcul; le propriétaire de l’activité valide le réalisé et la durée restante; le propriétaire du successeur confirme l’effet sur le transfert. Avant de publier l’état, vérifiez les autres chemins et contraintes, car une autre dépendance ou une logique modifiée peut changer la prévision de fin. Cette distinction correspond aussi au cas du terminal de la leçon 8b : les 10 jours ouvrables de marge réseau du transport des grues et les 10 jours avant la porte ne sont pas la même mesure. La mise à jour hebdomadaire conserve la référence, montre la marge consommée et ne lance une action de reprise que si le calcul menace le jalon approuvé.
+
+:::exam-lens Ce que l’ECO de juillet 2026 évalue
+- Préparer des rythmes d’échéancier adaptés aux approches et réunis dans un même artefact.
+- Estimer avec références et historique, en conservant les valeurs à trois points.
+- Confirmer les dépendances externes avec responsables et dates avant la référence.
+- Protéger les jalons approuvés par contrôle de changement et plan de gestion.
+:::
