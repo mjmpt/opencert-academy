@@ -52,7 +52,7 @@ status: draft
   "mode": "flow",
   "platform": "Amazon VPC Multi-Tier Networking",
   "title": "Route 53、IGW、Network ACL、Security Group、NAT Gateway で 3 層 app を保護する",
-  "caption": "Route 53 が利用者を Internet Gateway へ導き、stateless NACL が 公開 subnet 境界で不正 IP を拒否します。stateful Security Group を ALB -> App -> DB と連鎖し、NAT Gateway が private server の outbound patch access を提供します。",
+  "caption": "Route 53 は名前を設定済みの公開 ALB に解決します。公開トラフィックは Internet Gateway を通ります。Network ACL はサブネット境界でフィルターし、ステートフルな Security Group は ALB、アプリ、データベース間の接続を制御します。プライベート サーバーは NAT Gateway 経由で外向きの接続を開始できます。",
   "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "nodes": [
     {
@@ -96,7 +96,7 @@ status: draft
   "steps": [
     {
       "label": "1. 正常性確認 failover 付きで portal.example.com を解決する (Route 53 + IGW)",
-      "note": "Amazon Route 53 は DNS 問い合わせ に応答し、eu-west-1 が 異常 の場合に自動 failover する 正常性確認 を実行します。有効な 通信 は Internet Gateway (IGW) を通って VPC に入ります。",
+      "note": "Route 53 は設定された ALB の DNS 応答を返します。プライマリが設定済みのヘルスチェックを通過しない場合、フェイルオーバー ルーティングでセカンダリ レコードが返ることがあります。クライアントは Internet Gateway (IGW) を経由して公開 ALB に接続します。",
       "activeNodes": [
         "r53"
       ],
@@ -120,7 +120,7 @@ status: draft
     },
     {
       "label": "3. stateful Security Group を連鎖し、NAT Gateway 経由で 更新用通信 を送る",
-      "note": "private app subnet には IGW route がありません。OS patch 用 `0.0.0.0/0` route は outbound-only で NAT Gateway を向きます。sg-web は sg-alb からの inbound 8080 のみ許可します。",
+      "note": "プライベート アプリ サブネットには IGW への直接ルートはありません。0.0.0.0/0 は NAT Gateway を向き、OS のパッチ取得などの外向き接続を開始できます。NAT Gateway は通信の用途でフィルターしません。sg-web は sg-alb からの受信 8080 のみ許可します。",
       "activeNodes": [
         "pub",
         "app"
