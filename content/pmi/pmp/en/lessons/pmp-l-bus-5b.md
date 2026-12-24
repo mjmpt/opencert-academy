@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Six months after rebuilding the register, the flood programme mitigations are partly working. Dual sourcing qualification is two months behind, so steel exposure remains. Revised surge levels are absorbed into design with a modest cost increase. A new risk emerges: the fabrication yard reports labour shortages across the region. The council questions whether barrier completion before winter remains credible. The programme manager must monitor and control risks with current data, execute and adjust responses, and communicate risk impact status in terms the council and board can decide on.
+:::
 
-## What you need to know
+## Monitoring risks and executing responses
 
 ### Monitoring replaces register age with current exposure
 
@@ -52,9 +52,8 @@ Judge communication by whether stakeholders receive objective impact and decisio
 
 Judge visibility by whether response born risks and residual exposure appear in the same report as mitigations.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the risk status report with residual exposure and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Tracking residual risk and reserves
 
 Monitor flood programme risks through mitigation progress and communicate revised exposure to council and board.
 
@@ -82,7 +81,7 @@ The report refuses activity based comfort. Mitigation money spent without qualif
 | Surge revision | Retired inside contingency | Redeploy rationale noted |
 | Labour shortage | Trigger near, fallback 55000 | Approve envelope |
 
-## Common pitfalls
+## Common missteps to avoid
 
 - **Activity as progress.** Mitigation effort reported while exposure stands still manufactures false assurance.
 - **Triggers without fallbacks.** Pre warning signals with no pre agreed activation waste the warning.
@@ -90,18 +89,71 @@ The report refuses activity based comfort. Mitigation money spent without qualif
 - **Invisible secondary risks.** Responses creating new exposures unmonitored compound quietly.
 - **Residuals hidden.** Boards cannot fund accepted risk they cannot see.
 
-## Exam focus
+```oca-lab
+{
+  "id": "pmp-l-bus-5b-risk-response",
+  "type": "branch",
+  "title": "Select the appropriate risk response strategy",
+  "prompt": "Pick the strategy that matches each threat or opportunity.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "r1",
+  "nodes": {
+    "r1": {
+      "prompt": "A critical third-party cloud supplier poses a high risk of missing regulatory certification. You switch to an already-certified provider before contract award. Which strategy is this?",
+      "choices": [
+        {
+          "label": "Avoid",
+          "next": "r2",
+          "verdict": "best",
+          "outcome": "Threat eliminated",
+          "explain": "Changing the plan to remove the threat entirely is risk avoidance."
+        },
+        {
+          "label": "Accept",
+          "verdict": "avoid",
+          "outcome": "Does not match active removal",
+          "explain": "Acceptance takes no proactive action to eliminate the threat."
+        }
+      ]
+    },
+    "r2": {
+      "prompt": "You spot an opportunity to save 20% in energy costs by adopting a more sustainable hosting region, provided your team gets certified quickly. Which strategy accelerates the gain?",
+      "choices": [
+        {
+          "label": "Exploit (or Enhance)",
+          "verdict": "best",
+          "outcome": "Actively captures the opportunity",
+          "explain": "Exploit takes decisive action to ensure the positive opportunity definitely happens."
+        },
+        {
+          "label": "Mitigate",
+          "verdict": "avoid",
+          "outcome": "Applies to threats, not opportunities",
+          "explain": "Mitigate reduces probability or impact of negative threats."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict After mitigating a vendor outage risk by adding a secondary supplier, the team discovers the dual-supplier integration introduces new schema-mismatch bugs. What kind of risk is this?
+A **secondary risk**: a new risk created directly by executing a risk response. Record secondary risks and any remaining **residual risk** in the risk register immediately, assign owners, and update contingency reserves where justified.
+:::
+
+:::warning Check triggers proactively before reserves run dry
+A response plan works only when someone watches the trigger condition. Review high-priority triggers and reserve burn rates at every status meeting, and close obsolete risks cleanly once their exposure window passes.
+:::
+
+### Reviewing residual and secondary risks
+
+Every risk response changes the project landscape. After executing a mitigation or contingency plan, evaluate how much **residual risk** remains and whether the response introduced any **secondary risk** (for example, switching to a new cloud region adding latency or data-residency checks). Track reserve drawdowns against remaining project duration so sponsors never discover an empty contingency buffer late in execution.
+
+For the next council review, separate evidence from forecast. The steel response has not yet retired the roughly $60,000 EMV because the second source remains two months behind; money spent on qualification is not proof of reduced exposure. The surge redesign adds $38,000, but the approved contingency still contains it, so record the cost and the exposure retired as separate facts. The labour trigger is one month from activation. Compare the $55,000 split-yard fallback with the winter completion objective now, name the approval owner, and record the date on which the trigger will be checked again. If the threshold is crossed, activate the pre-agreed fallback within its authority; do not wait for the next routine meeting. At the following review, verify supplier qualification evidence and update residual exposure before describing steel risk as improved.
+
+:::exam-lens What the July 2026 ECO tests
 - Recompute residual exposure from mitigation progress every cycle.
 - Execute responses with triggers, fallbacks, and spend proportionate to exposure.
 - Communicate risk as impact on objectives with decisions attached.
 - Track secondary risks and residual exposure in the same status product.
-
-## Summary
-
-- Monitoring replaces register age with current exposure: keep the named owner, the current evidence, and the next review point together in one record.
-- Executing responses includes contingency and fallback activation: keep the named owner, the current evidence, and the next review point together in one record.
-- Risk status is communicated as impact on objectives: keep the named owner, the current evidence, and the next review point together in one record.
-- Secondary risks and residual exposure stay visible: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the risk status report with residual exposure in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
