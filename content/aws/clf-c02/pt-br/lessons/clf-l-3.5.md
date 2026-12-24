@@ -1,14 +1,46 @@
 ---
 id: clf-l-3.5
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
 lang: pt-br
-title: "Redes na AWS: VPC, sub-redes, security groups, network ACLs e Route 53"
-summary: "Como uma VPC é organizada, como o tráfego chega a sub-redes públicas e privadas, a diferença entre security groups com estado e network ACLs sem estado, e como o DNS e os serviços de borda direcionam os usuários."
+title: "Redes na AWS: VPC, sub-redes, Security Groups, NACLs, DNS e conectividade"
+summary: "Como o tráfego percorre uma VPC, como Security Groups e Network ACLs filtram pacotes e como DNS, endpoints e serviços de borda se conectam."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["subnet", "internet gateway"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control traffic to your AWS resources using security groups (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateful"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateless"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+    title: "What is Amazon Route 53? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DNS", "health checking"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["static IP addresses"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpcs.html
+    title: "describe-vpcs (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes your VPCs", "VpcId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Arquitetura VPC de um portal SaaS
 Uma empresa SaaS está migrando o portal de clientes para a AWS. Os servidores web devem ser acessíveis pela internet por meio de um balanceador de carga. O banco de dados nunca pode ser acessível pela internet. Os servidores de banco ainda precisam baixar patches do sistema operacional. A equipe de segurança também quer bloquear uma faixa de IPs hostis de toda a sub-rede web depois de um ataque no mês passado, e a equipe de produto quer que os clientes acessem o portal em `portal.example.com`, com failover automático se o site principal cair. O engenheiro de rede desenha o projeto antes de começar o chamado de construção.
+:::
 
 ## O que você precisa saber
 
@@ -65,24 +97,59 @@ Os security groups são o controle principal. As network ACLs acrescentam uma ca
 
 O engenheiro de rede documenta o layout.
 
-```text
-VPC portal-prod  10.0.0.0/16  eu-west-1
-
-Sub-rede          AZ          CIDR          Rota 0.0.0.0/0 para  Hospeda
-public-a          eu-west-1a  10.0.0.0/24   internet gateway     ALB, NAT gateway
-public-b          eu-west-1b  10.0.1.0/24   internet gateway     ALB
-app-a             eu-west-1a  10.0.10.0/24  NAT gateway          servidores web
-app-b             eu-west-1b  10.0.11.0/24  NAT gateway          servidores web
-db-a              eu-west-1a  10.0.20.0/24  nenhuma              banco primário
-db-b              eu-west-1b  10.0.21.0/24  nenhuma              banco standby
-
-Security groups
-  sg-alb   entrada 443 de 0.0.0.0/0
-  sg-web   entrada 8080 somente de sg-alb
-  sg-db    entrada 5432 somente de sg-web
-Network ACL nas sub-redes públicas
-  regra 90  negar tudo de 203.0.113.0/24
-  regra 100 permitir tudo (comportamento padrão mantido)
+```oca-walkthrough
+{
+  "id": "clf-l-3-5-vpc-traffic-flow",
+  "mode": "flow",
+  "platform": "Amazon VPC Multi-Tier Networking",
+  "title": "Como Route 53, IGW, Network ACLs, Security Groups e NAT Gateway protegem uma aplicação de três camadas",
+  "caption": "Route 53 responde ao DNS com o alias configurado para o load balancer. Os clientes então chegam ao ALB público pela Internet Gateway (IGW); NACLs sem estado podem negar IPs hostis na borda da sub-rede pública, e Security Groups com estado encadeiam ALB -> aplicação -> banco de dados. O NAT Gateway permite que instâncias privadas iniciem conexões de saída, por exemplo para buscar patches do sistema operacional.",
+  "trademark": "Diagrama arquitetural original do OpenCert Academy baseado na documentação da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. OpenCert Academy não é afiliada nem endossada pela Amazon Web Services.",
+  "nodes": [
+    { "id": "r53", "role": "DNS global", "label": "Route 53 + IGW" },
+    { "id": "pub", "role": "Sub-rede pública", "label": "NACL + ALB + NAT GW" },
+    { "id": "app", "role": "Sub-rede privada", "label": "Camada de app (SG permite ALB)" },
+    { "id": "db", "role": "Sub-rede isolada", "label": "Camada de banco (somente porta 5432)" }
+  ],
+  "edges": [
+    { "from": "r53", "to": "pub", "label": "HTTPS 443" },
+    { "from": "pub", "to": "app", "label": "SG-to-SG 8080" },
+    { "from": "app", "to": "db", "label": "SG-to-SG 5432" }
+  ],
+  "steps": [
+    {
+      "label": "1. Resolva portal.example.com com failover verificado (Route 53 + IGW)",
+      "note": "Amazon Route 53 responde às consultas DNS com o alias do load balancer configurado. Com base no health check, o DNS pode escolher um registro secundário configurado; isso não significa que uma Região não saudável sempre fará failover automaticamente. Os clientes chegam ao ALB público pela Internet Gateway (IGW).",
+      "activeNodes": ["r53"],
+      "states": { "r53": "Health check = saudável" },
+      "badge": "Sub-redes públicas têm rota 0.0.0.0/0 -> IGW"
+    },
+    {
+      "label": "2. Negue explicitamente um CIDR hostil na borda da sub-rede (Network ACL)",
+      "note": "Como Security Groups aceitam apenas regras Allow, adicione a regra 90 (Deny 203.0.113.0/24) da Network ACL, sem estado, antes da regra 100 (Allow all) nas sub-redes públicas que hospedam o ALB e o NAT Gateway. A avaliação usa a ordem numérica das regras; confirme também o tráfego de retorno exigido pela NACL.",
+      "activeNodes": ["r53", "pub"],
+      "activeEdge": "r53->pub",
+      "states": { "pub": "Regra 90 bloqueia invasor" },
+      "badge": "NACLs não têm estado, atuam na sub-rede, usam regras numeradas e permitem Deny explícito"
+    },
+    {
+      "label": "3. Encadeie Security Groups com estado e use NAT Gateway para conexões de saída",
+      "note": "A sub-rede privada da aplicação NÃO tem rota para o IGW; sua rota 0.0.0.0/0 aponta para o NAT Gateway, que permite às instâncias privadas iniciar conexões de saída, como buscar patches do sistema operacional. O NAT Gateway não restringe a saída apenas a patches. sg-web permite entrada na porta 8080 estritamente a partir de sg-alb.",
+      "activeNodes": ["pub", "app"],
+      "activeEdge": "pub->app",
+      "states": { "app": "Somente saída via NAT GW" },
+      "badge": "Security Groups têm estado (tráfego de retorno permitido automaticamente)"
+    },
+    {
+      "label": "4. Isole o banco de dados em sub-redes privadas isoladas",
+      "note": "As sub-redes do banco não têm rota para a internet; sg-db aceita a porta 5432 estritamente de sg-web. Use VPC Endpoints quando sub-redes privadas precisarem acessar S3 ou DynamoDB sem passar pela internet.",
+      "activeNodes": ["app", "db"],
+      "activeEdge": "app->db",
+      "states": { "db": "Sem rota para a internet" },
+      "badge": "Defesa em profundidade: rotas privadas + Security Groups encadeados"
+    }
+  ]
+}
 ```
 
 ### Por que o banco está seguro
@@ -97,27 +164,46 @@ Os security groups não conseguem negar, então o engenheiro acrescenta a regra 
 
 No Route 53, o engenheiro cria um registro de failover para `portal.example.com`. O primário aponta para o balanceador de carga em eu-west-1, com uma verificação de integridade; o secundário aponta para uma página estática de manutenção em outra Região. Se a verificação de integridade falhar, o Route 53 responde com o secundário.
 
-```text
-aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc123 --query "RouteTables[].Routes[]"
+```bash
+aws ec2 describe-vpcs \
+  --vpc-ids vpc-0123456789abcdef0 \
+  --query 'Vpcs[0].{Id:VpcId,Cidr:CidrBlock,State:State}' \
+  --region eu-west-1 \
+  --output json
 ```
 
 O engenheiro executa este comando depois da construção para confirmar que apenas as sub-redes públicas roteiam para o internet gateway.
 
-## Armadilhas comuns
+:::predict Preveja antes de conferir: um chamado pede bloquear explicitamente um endereço IP de origem na borda da sub-rede. Qual controle pode expressar esse deny?
+Use uma **Network ACL**, que pode ter regras explícitas de allow e deny aplicadas à sub-rede. Um Security Group permite tráfego e não tem regra deny explícita.
+:::
+
+:::warning Armadilhas comuns
 
 - **Colocar um banco de dados em uma sub-rede pública "por conveniência".** Use sub-redes privadas e referências a security groups.
 - **Esperar que um security group negue uma faixa de IPs.** Security groups apenas permitem; use uma network ACL para negar.
 - **Esquecer o tráfego de retorno em uma network ACL.** As ACLs são sem estado; permita a faixa de portas efêmeras para as respostas.
 - **Achar que um NAT gateway deixa a internet alcançar instâncias privadas.** Ele permite apenas conexões de saída.
 - **Presumir que o peering de VPC é transitivo.** Use o Transit Gateway para conexões em formato de hub entre muitas VPCs.
+:::
 
-## Foco do exame
+:::exam-lens Pontos de verificação do CLF-C02
 
 - Descreva uma VPC, sub-redes, tabelas de rotas, internet gateways e NAT gateways.
 - Diferencie security groups (com estado, nível de instância, apenas permissão) de network ACLs (sem estado, nível de sub-rede, permissão e negação).
 - Coloque os recursos corretamente em sub-redes públicas ou privadas.
 - Conheça o Route 53 para DNS, registro de domínios e roteamento baseado em saúde.
 - Escolha o CloudFront ou o Global Accelerator para entrega na borda e roteamento global rápido.
+:::
+
+```json
+{
+  "Id": "vpc-0123456789abcdef0",
+  "Cidr": "10.30.0.0/16",
+  "State": "available"
+}
+```
+
 
 ## Resumo
 

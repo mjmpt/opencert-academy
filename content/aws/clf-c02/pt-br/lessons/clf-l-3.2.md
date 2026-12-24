@@ -1,14 +1,50 @@
 ---
 id: clf-l-3.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
 lang: pt-br
 title: "Infraestrutura global da AWS: Regiões, Zonas de Disponibilidade e locais de borda"
-summary: "Como a AWS está distribuída pelo mundo, como escolher uma Região, como as Zonas de Disponibilidade dão alta disponibilidade e quando os locais de borda, as Local Zones, o Wavelength ou o Outposts se encaixam."
+summary: "Como escolher uma Região, usar Zonas de Disponibilidade para alta disponibilidade e decidir quando usar edge locations, Local Zones, Wavelength ou Outposts."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones", "Local Zones", "Wavelength"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    title: "AWS Regions (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Region"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["edge locations"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html
+    title: "AZ IDs (AWS Regions and Availability Zones documentation)"
+    checked: 2026-12-24
+    expect: ["accounts created before November 2025", "All other Regions use a uniform mapping", "use1-az1"]
+  - url: https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html
+    title: "How AWS Local Zones work (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["extension of an AWS Region in geographic proximity to your users", "Local Zones"]
+  - url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+    title: "What is AWS Outposts? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["on premises", "Availability Zone"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Decisão de infraestrutura de um banco digital alemão
 Um banco online alemão planeja um novo portal de clientes na AWS. O jurídico diz que os dados dos clientes devem permanecer na União Europeia. A diretoria quer que o portal continue funcionando se um datacenter tiver um incêndio ou uma falta de energia. A equipe de marketing informa que clientes no Brasil, onde o banco tem uma pequena operação, esperam vários segundos para as imagens e os extratos carregarem. O arquiteto tem três decisões para registrar antes da revisão de projeto: qual Região, quantas Zonas de Disponibilidade e como acelerar o conteúdo para usuários distantes sem tirar os dados da UE.
+:::
 
 ## O que você precisa saber
 
@@ -29,7 +65,7 @@ A orientação da AWS lista quatro fatores principais. Avalie-os nesta ordem:
 
 Uma **Zona de Disponibilidade (AZ)** é um ou mais datacenters distintos, com energia, rede e conectividade redundantes, dentro de uma Região. Cada Região tem várias AZs. Elas são separadas fisicamente, muitas vezes por muitos quilômetros, então um incêndio, uma enchente ou um evento de energia em uma delas não afeta as outras. As AZs de uma Região são ligadas por uma rede de alta largura de banda e baixa latência, então uma aplicação pode rodar por elas como um único sistema. Colocar cópias de uma aplicação em **duas ou mais AZs** é a forma padrão de obter alta disponibilidade.
 
-Nomes de AZ como `eu-central-1a` são mapeados para zonas físicas de forma diferente em cada conta. A AWS também publica os **IDs de AZ**, como `euc1-az1`, que são os mesmos para todos.
+Nomes de AZ como `eu-central-1a` são mapeados para zonas físicas de forma diferente em cada conta. A AWS também publica os **IDs de AZ**, como `euc1-az1`, que são os mesmos para todos. A regra depende da Região e da data de criação da conta. Nas Regiões com mapeamento legado independente, contas criadas antes de novembro de 2025 podem associar `us-east-1a` a zonas físicas diferentes. Nessas mesmas Regiões, contas criadas a partir de novembro de 2025 recebem o mesmo mapeamento de nomes. Nas demais Regiões, o mapeamento é uniforme. Assim, não conclua que `eu-central-1a` tem mapeamento independente só porque isso pode ocorrer em outra Região. Para confirmar o posicionamento compartilhado entre contas, compare IDs de AZ, não apenas letras finais. A consulta de `describe-availability-zones` abaixo mostra o nome visível na conta e o ID estável; registre os dois no chamado de arquitetura.
 
 ### Locais de borda e Amazon CloudFront
 
@@ -55,28 +91,16 @@ Os **locais de borda** são sites da AWS em muito mais cidades do que existem Re
 
 O arquiteto escreve o registro de decisão de infraestrutura.
 
-```text
-Registro de decisão: infraestrutura do portal de clientes
-
-Região:            eu-central-1 (Frankfurt)
-  Motivo:          residência de dados na UE (exigência legal), perto da
-                   maioria dos clientes, todos os serviços necessários disponíveis
-Disponibilidade:   Multi-AZ, três AZs
-  Camada web:      Auto Scaling group em eu-central-1a, 1b, 1c
-  Banco de dados:  Amazon RDS Multi-AZ, standby em uma segunda AZ
-Entrega de conteúdo: Amazon CloudFront na frente do portal
-  Em cache:        imagens, scripts, PDFs públicos
-  Fora do cache:   dados da conta (servidos de Frankfurt, criptografados)
-Não escolhido:     Multi-Região (custo; reavaliar se o regulador exigir)
+```bash
+aws ec2 describe-availability-zones \
+  --region eu-central-1 \
+  --query "AvailabilityZones[].[ZoneName,ZoneId]" \
+  --output table
 ```
 
 ### Verificando as zonas da Região
 
-```text
-aws ec2 describe-availability-zones --region eu-central-1 --query "AvailabilityZones[].[ZoneName,ZoneId]" --output table
-```
-
-A tabela lista o nome e o ID de cada zona. O arquiteto usa os IDs no projeto para que outras equipes possam identificar as mesmas zonas físicas.
+A tabela lista o nome e o ID de cada zona. O arquiteto usa os IDs no projeto para que outras equipes possam identificar as mesmas zonas físicas. No chamado, anote a conta, a Região, a data de criação e os IDs observados nas duas contas antes da revisão.
 
 ### Testando o projeto contra a pergunta da diretoria
 
@@ -86,21 +110,27 @@ Se um datacenter de uma AZ falhar, o balanceador de carga deixa de enviar tráfe
 
 O CloudFront entrega as imagens em cache de um local de borda na América do Sul. A primeira requisição em uma cidade vai para Frankfurt; as seguintes vêm da borda. Os dados dos clientes não são armazenados em cache e permanecem na UE, então a exigência legal é cumprida enquanto o problema de carregamento lento desaparece.
 
-## Armadilhas comuns
+:::predict Preveja antes de conferir: um hospital precisa manter telemetria sensível fisicamente dentro do próprio prédio e ainda provisionar EC2 e EBS pelas APIs padrão da AWS. Uma operadora também precisa de latência muito baixa dentro da rede 5G. Quais extensões se encaixam?
+**AWS Outposts** para infraestrutura gerenciada da AWS instalada no datacenter do hospital e **AWS Wavelength** para computação dentro da rede 5G da operadora.
+:::
+
+:::warning Armadilhas comuns
 
 - **Escolher uma Região pela latência antes da conformidade.** As regras de residência de dados vêm primeiro; elas eliminam opções.
 - **Confundir Zonas de Disponibilidade com locais de borda.** As AZs rodam as suas cargas de trabalho dentro de uma Região. Os locais de borda armazenam conteúdo em cache e rodam serviços de borda.
 - **Achar que uma única AZ basta para produção.** Uma AZ única é um ponto único de falha no nível do datacenter.
 - **Presumir que todo serviço existe em toda Região.** Confirme a disponibilidade antes de se comprometer.
 - **Escolher o Outposts para baixa latência dentro de uma cidade.** O Outposts coloca a AWS no seu datacenter; as Local Zones colocam a AWS perto de uma área metropolitana.
+:::
 
-## Foco do exame
+:::exam-lens Pontos de verificação do CLF-C02
 
 - Descreva Regiões, Zonas de Disponibilidade e locais de borda e como eles se relacionam.
 - Escolha uma Região usando conformidade, latência, disponibilidade de serviços e preço.
 - Explique como várias AZs dão alta disponibilidade e quando o multi-Região se justifica.
 - Saiba que o CloudFront usa locais de borda para armazenar conteúdo em cache perto dos usuários.
 - Associe Local Zones, Wavelength e Outposts aos seus casos de uso.
+:::
 
 ## Resumo
 

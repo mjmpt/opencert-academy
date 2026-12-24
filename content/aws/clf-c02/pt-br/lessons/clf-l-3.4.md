@@ -1,14 +1,58 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: pt-br
-title: "Bancos de dados na AWS: RDS, Aurora, DynamoDB e motores específicos"
-summary: "Bancos autogerenciados versus gerenciados, relacional versus NoSQL, qual motor específico serve para cache, grafos ou documentos, e como o AWS DMS move um banco com pouco tempo de parada."
+title: "Bancos de dados na AWS: RDS, Aurora, DynamoDB, ElastiCache e migração"
+summary: "Quando escolher bancos gerenciados, relacionais, NoSQL ou especializados, e como AWS DMS reduz a interrupção durante uma migração."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Modernização do banco de reservas de viagens
 Uma empresa de reservas de viagens roda Oracle em dois servidores no seu próprio datacenter. A equipe de banco de dados passa dois dias a cada trimestre em patches e verificação de backups, e uma falha de disco no ano passado causou uma queda de seis horas. O novo aplicativo móvel precisa de um armazenamento de carrinho de compras que responda em poucos milissegundos em qualquer escala, inclusive durante vendas relâmpago. A equipe de fraude quer encontrar grupos de contas ligadas que compartilham cartões, dispositivos e endereços. O líder de dados recebe um chamado: "Proponha um banco de dados para cada necessidade, e uma forma de migrar o Oracle com menos de uma hora de parada."
+:::
 
 ## O que você precisa saber
 
@@ -67,22 +111,13 @@ O **AWS Database Migration Service (AWS DMS)** move dados de um banco de origem 
 
 O líder de dados escreve a proposta.
 
-```text
-Necessidade                   Serviço                       Motivo
-Banco de reservas (Oracle)    Amazon RDS for Oracle,        Mesmo motor; patches e
-                              Multi-AZ                      backups tratados; standby
-                                                            em uma 2ª AZ
-Carrinho de compras           Amazon DynamoDB, sob demanda  Milissegundos em qualquer
-                                                            escala, sem servidores,
-                                                            pagamento por requisição
-Cache de sessão e busca       Amazon ElastiCache (Valkey)   Leituras em microssegundos
-                                                            para dados quentes
-Grupos de fraude              Amazon Neptune                Consultas de grafo sobre
-                                                            cartões, dispositivos e
-                                                            endereços compartilhados
-Migração                      AWS DMS, carga completa mais  Origem continua ativa,
-                              replicação contínua           cutover em uma janela curta
-                                                            de mudança
+```bash
+# Read the verified configuration of one training DB instance. This is a read-only request.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
 ```
 
 ### O plano de cutover do Oracle
@@ -95,27 +130,47 @@ Migração                      AWS DMS, carga completa mais  Origem continua at
 
 ### Configurações que a equipe ainda controla
 
-```text
-aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracle-se2 --db-instance-class db.m6i.xlarge --allocated-storage 500 --multi-az --backup-retention-period 14 --storage-encrypted --master-username admin --manage-master-user-password
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
 ```
 
 O comando mostra o que um serviço gerenciado ainda pede que você decida: motor, tamanho, armazenamento, Multi-AZ, retenção de backup e criptografia. A senha mestre é armazenada no AWS Secrets Manager, e não na linha de comando.
 
-## Armadilhas comuns
+:::predict Preveja antes de conferir: a equipe precisa de failover automático após falha de uma AZ e também de capacidade adicional de leitura. Quais recursos atendem a cada necessidade?
+**Amazon RDS Multi-AZ** oferece failover; **Amazon RDS Read Replicas** adiciona capacidade de leitura. São recursos distintos.
+:::
+
+:::warning Armadilhas comuns
 
 - **Rodar um banco no EC2 para economizar sem contar o tempo da equipe.** Patches, backups e failover são trabalho real; o RDS os faz.
 - **Confundir Multi-AZ com réplicas de leitura.** O Multi-AZ serve para disponibilidade, com failover automático. As réplicas de leitura servem para escalar leituras.
 - **Escolher o DynamoDB para junções complexas e relatórios ad hoc.** O NoSQL se encaixa em padrões de acesso conhecidos; o relacional se encaixa em consultas complexas.
 - **Achar que o Aurora é um dialeto SQL separado.** Ele é compatível com MySQL e PostgreSQL.
 - **Tratar o ElastiCache como sistema de registro.** Ele é um cache; mantenha os dados autoritativos em um banco de dados.
+:::
 
-## Foco do exame
+:::exam-lens Pontos de verificação do CLF-C02
 
 - Explique a diferença entre um banco no EC2 e um serviço de banco gerenciado.
 - Escolha RDS ou Aurora para necessidades relacionais e DynamoDB para necessidades de NoSQL serverless.
 - Associe necessidades específicas ao ElastiCache, MemoryDB, Neptune e DocumentDB.
 - Saiba o que o Multi-AZ e as réplicas de leitura oferecem, cada um.
 - Reconheça o AWS DMS para migrar bancos com parada mínima, inclusive entre motores diferentes.
+:::
+
+```text
+Travel booking database mapping:
+- Core bookings (Oracle)   -> Amazon RDS for Oracle Multi-AZ (migrated live via AWS DMS)
+- Flash-sale shopping cart -> Amazon DynamoDB (On-Demand serverless NoSQL)
+- Hot session/search cache -> Amazon ElastiCache (Valkey)
+- Fraud ring detection     -> Amazon Neptune (graph database)
+```
+
 
 ## Resumo
 
