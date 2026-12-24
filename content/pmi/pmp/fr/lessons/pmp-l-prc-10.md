@@ -1,91 +1,127 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: fr
 title: "Gérer la clôture du projet : approbation et transition"
 summary: "Obtenir l'approbation d'achèvement, valider la préparation à la transition et conclure proprement les activités."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Scénario du projet
+Un service d’archives municipales numérise quarante ans de dossiers en deux phases. La première s’achève avec les numérisations terminées et le portail en production. La phase deux, enrichissement des métadonnées, dépend des livrables de la première mais dispose d’un financement distinct. Le commanditaire demande si la phase un est close. Le fournisseur affirme avoir terminé, mais les opérations n’ont pas encore recruté deux personnes pour le portail et le format des métadonnées n’est pas convenu. Le chef de projet doit fixer les critères de clôture, obtenir les approbations requises, tester la transition vers les opérations et la phase deux, puis conclure approvisionnement, finances, ressources et apprentissages.
+:::
 
-Un service d'archives municipales numérise quarante ans de dossiers municipaux en deux phases. La phase un se termine avec la numérisation achevée et le portail public en production. La phase deux, l'enrichissement des métadonnées, dépend des produits de la phase un mais dispose d'un financement séparé. Le commanditaire demande si la phase un est close. Le fournisseur revendique l'achèvement. L'équipe des opérations d'archives n'a pas encore embauché les deux personnes pour exploiter le portail. Le format de remise des métadonnées du catalogue n'a jamais été convenu. Le responsable de projet doit déterminer les critères de clôture, obtenir l'approbation d'achèvement des parties prenantes, valider la préparation à la transition vers les opérations et la phase deux et conclure correctement les activités d'approvisionnement, financières et d'apprentissage.
+## Acceptation formelle, transition et clôture
 
-## Ce que vous devez savoir
+### Convenez des critères de clôture avant de déclarer l’achèvement
 
-### Les critères de clôture sont convenus avant que l'achèvement soit revendiqué
+Définir les critères de clôture signifie préciser à l’avance ce qui constitue un résultat terminé : livrables acceptés, défauts sous le seuil, documentation complète, comptes rapprochés et propriétaires de transition nommés. La phase un n’a pas de critères écrits; le débat oppose alors les volumes numérisés à la préparation opérationnelle. Des critères transforment la réunion en vérification. Ils distinguent aussi clôture de phase et clôture du programme : la phase un peut fermer avec le portail actif et le format des métadonnées fixé comme condition d’entrée de la phase deux, sans prétendre que le programme complet est terminé.
 
-**Les critères de clôture sont convenus avant que l'achèvement soit revendiqué** : déterminer les critères pour clore un projet ou une phase signifie définir à l'avance ce que terminé signifie : des livrables acceptés, des défauts sous le seuil, une documentation complète, une réconciliation financière achevée et des propriétaires de transition nommés. Les critères de la phase un de numérisation n'ont jamais été écrits, si bien que l'achèvement est devenu un argument entre les volumes numérisés et la préparation opérationnelle. Des critères écrits convertissent la réunion de clôture en un exercice de vérification. Les critères distinguent aussi la clôture de phase de la clôture de projet : la phase un peut se clore avec le portail en production et le format des métadonnées convenu comme condition d'entrée de la phase deux, sans prétendre que le programme entier est terminé. Convenir tôt des critères empêche la clôture de devenir une négociation prise en otage par la personne qui craint de signer.
+Jugez les critères selon la définition écrite, par type de livrable, avant la revendication d’achèvement.
 
-Jugez les critères selon que des conditions de terminé par type de livrable ont été écrites avant que l'achèvement soit revendiqué.
+### Consignez l’approbation des parties prenantes selon les critères
 
-### L'approbation des parties prenantes est consignée par rapport aux critères
+Les rôles qui détiennent les droits d’acceptation signent les preuves : commanditaire pour le résultat d’affaires, opérations pour l’exploitabilité, utilisateurs ou représentants pour l’utilisabilité. Pour la phase un, le dossier lie l’acceptation du portail, les volumes numérisés comparés au contrat et le modèle de support au recrutement financé. Le désaccord est consigné comme une condition datée, pas comme un blocage indéfini : les opérations signent sous condition d’embauche. Les critères et preuves signés résoudront les disputes ultérieures mieux que les souvenirs.
 
-**L'approbation des parties prenantes est consignée par rapport aux critères** : obtenir l'approbation des parties prenantes signifie que les rôles détenant les droits d'acceptation signent les preuves d'achèvement : le commanditaire pour les résultats d'affaires, les opérations pour l'exploitabilité et les utilisateurs ou leurs représentants pour l'utilisabilité. L'approbation de la phase un consigne l'acceptation du portail par le service d'archives, la confirmation par le commanditaire des volumes numérisés par rapport au contrat et l'acceptation par les opérations du modèle de support une fois le personnel financé. Le dissentiment est consigné avec des conditions plutôt que bloquer indéfiniment : les opérations signent avec l'embauche du personnel comme condition suivie et datée. Une approbation consignée protège tout le monde plus tard, car les disputes sur ce qui a été accepté dix-huit mois après se résolvent par rapport aux critères signés et aux preuves, et non par rapport à la mémoire.
+Jugez l’approbation selon la présence de signatures datées de chaque détenteur de droit, reliées aux preuves.
 
-Jugez l'approbation selon que des signatures datées de chaque détenteur de droits d'acceptation s'attachent aux preuves des critères.
+### Valider la transition au lieu de la supposer prête
 
-### La préparation à la transition est validée, pas supposée
+Testez si l’équipe réceptrice ou la phase suivante peut réellement prendre le relais. Deux lacunes ressortent : les postes d’opérateurs manquent et le format des métadonnées pour la phase deux n’est pas convenu. Faites exécuter le manuel de support par les opérations et faites importer un échantillon au format convenu par l’équipe suivante. Toute lacune devient une condition de clôture avec responsable et date; le commanditaire arbitre ce qui bloque. Supposer la transition prête parce que le fournisseur a fini transfère le risque aux opérations et peut devenir un défaut de service.
 
-**La préparation à la transition est validée, pas supposée** : valider la préparation à la transition teste si l'équipe réceptrice ou la phase suivante peut réellement prendre le relais. La transition du portail échoue à la préparation sur deux comptes : des postes d'opérateurs non pourvus et un format de métadonnées non convenu pour l'enrichissement de la phase deux. La validation de préparation utilise des listes de contrôle et des répétitions : le personnel des opérations exécute le manuel de support du portail, l'équipe de la phase deux consomme un échantillon de métadonnées au format convenu. Les lacunes trouvées deviennent des conditions de clôture assorties de propriétaires et de dates, escaladées au commanditaire quand elles bloquent la transition. Déclarer la transition prête sur le seul achèvement du fournisseur transfère le risque invisiblement aux opérations, où il réapparaît comme un échec de service attribué à la mauvaise équipe.
+Jugez la préparation selon la répétition du travail par les récepteurs, pas la seule remise de documents.
 
-Jugez la préparation selon que les récepteurs ont exécuté le travail en répétition, et non selon que des documents ont été remis.
+### Conclure approvisionnement, finances, ressources et apprentissages
 
-### La clôture conclut l'approvisionnement, les finances, les ressources et l'apprentissage
+Fermez tous les fils ouverts : contrats réglés après acceptation et paiement final, comptes rapprochés au réalisé et à la référence, ressources libérées, dossiers accessibles et leçons consignées pendant que la mémoire est fraîche. Réglez les factures par rapport aux lots acceptés, libérez le contrat de numérisation, archivez les dossiers du projet et transférez les actions de rétrospective aux actifs de processus pour la phase deux. Des contrats et comptes ouverts continuent à produire factures et demandes après le départ de l’équipe. Une liste détenue par le chef de projet, examinée à l’approbation, termine le projet par une conclusion gérée.
 
-**La clôture conclut l'approvisionnement, les finances, les ressources et l'apprentissage** : conclure des activités ferme chaque fil ouvert : des contrats fournisseurs réglés avec acceptation finale et paiement, des comptes financiers réconciliés avec les réels par rapport à la base de référence, des ressources libérées avec remerciements et des dossiers complets, et des retours d'expérience capturés pendant que la mémoire est fraîche. La clôture de la numérisation règle les factures de numérisation par rapport aux lots acceptés, libère le contrat de numériseurs, archive les dossiers du projet de façon accessible et tient une rétrospective dont les actions alimentent les actifs de processus organisationnels pour la phase deux. Des fils ouverts laissés à la clôture deviennent une archéologie coûteuse plus tard. Une liste de contrôle de clôture détenue par le responsable de projet, revue à la réunion d'approbation, veille à ce que le projet se termine comme une conclusion gérée plutôt qu'une équipe qui se disperse pendant que des bouts lâches se facturent pendant des années.
+Jugez la clôture selon le statut conclu et le responsable de chaque contrat, compte, ressource, dossier et leçon.
 
-Jugez la clôture selon que les contrats, les comptes, les ressources, les dossiers et les retours d'expérience montrent tous un statut conclu assorti de propriétaires.
+## Conclure les contrats, les archives et les leçons
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier de la liste de contrôle de clôture de phase et du compte rendu d'approbation, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
+Clôturez la phase un selon des critères écrits, avec transition testée pour les opérations et la phase deux.
 
-## Comment cela fonctionne en pratique
-
-Clôturez la phase un de numérisation par rapport à des critères écrits, avec une validation de transition pour les opérations et la phase deux.
-
-1. Écrivez des critères de clôture de phase par type de livrable, en distinguant l'achèvement de phase de l'achèvement de programme.
-2. Vérifiez chaque critère par rapport aux preuves et énumérez les lacunes avec des propriétaires avant la réunion d'approbation.
-3. Répétez les opérations du portail avec l'équipe réceptrice et testez un échantillon de métadonnées avec l'équipe de la phase deux.
-4. Obtenez une approbation datée du commanditaire, des opérations et des représentants des utilisateurs par rapport aux preuves des critères.
-5. Réglez le contrat fournisseur et les paiements par rapport aux lots acceptés, réconciliez les comptes finaux, libérez les ressources.
-6. Archivez les dossiers, tenez la rétrospective et transférez les retours d'expérience dans les actifs de processus organisationnels.
+1. Écrivez les critères par type de livrable et distinguez fin de phase et fin de programme.
+2. Vérifiez les preuves et attribuez les lacunes avant la réunion d’approbation.
+3. Répétez les opérations du portail et testez un échantillon de métadonnées avec l’équipe suivante.
+4. Obtenez l’approbation datée du commanditaire, des opérations et des représentants utilisateurs.
+5. Réglez contrat et paiements selon les lots acceptés, rapprochez comptes et libérez les ressources.
+6. Archivez, tenez la rétrospective et transférez les leçons aux actifs organisationnels.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+liste de clôture (extrait, phase 1)
+critères atteints : volumes acceptés, portail actif, défauts sous seuil
+conditions : 2 postes opérateur à pourvoir d’ici mois 2, format métadonnées convenu au jour 30
+approbation : commanditaire signé, opérations signées sous condition de personnel, utilisateurs acceptent
+répétition transition : manuel support exécuté, échantillon métadonnées consommé par phase 2
+conclusion : fournisseur réglé, comptes rapprochés, dossiers archivés, rétrospective tenue
 ```
 
-La liste de contrôle montre la clôture comme une vérification plutôt qu'une cérémonie. Les conditions sont explicites et datées, pour que le risque de personnel des opérations soit possédé avant que la pression de mise en production ne culmine. La répétition de transition prouve que les récepteurs peuvent exploiter et consommer, ce que les documents seuls ne prouvent jamais. La conclusion financière et d'approvisionnement siège à côté de l'approbation, ce qui empêche la queue courante où un projet clos continue de générer des factures et des demandes de dossiers pendant des années.
+La liste montre une vérification plutôt qu’une cérémonie. Les conditions sont écrites et datées afin que le risque d’effectifs reste attribué avant la pression de mise en service. La répétition prouve que les récepteurs peuvent exploiter et importer; un document seul ne le démontre pas. La conclusion contractuelle et financière accompagne les signatures pour éviter qu’un projet clos ne continue à produire des factures.
 
-| Élément de clôture | Preuve | Statut |
+| Élément | Preuve | État |
 |---|---|---|
-| Livrables | Volumes acceptés, portail en production | Critères satisfaits |
-| Transition | Répétition avec les récepteurs | 2 conditions datées |
-| Conclusion | Fournisseur et comptes réglés | Conclu, retours classés |
+| Livrables | Volumes acceptés, portail en service | Critères satisfaits |
+| Transition | Répétition avec récepteurs | 2 conditions datées |
+| Clôture | Fournisseur et comptes réglés | Terminé, leçons classées |
 
-## Pièges fréquents
+## Erreurs courantes à éviter
 
-- **Achèvement par annonce.** Des revendications du fournisseur et un optimisme du commanditaire remplacent la vérification des critères.
-- **Approbation sans preuves.** Des signatures détachées des critères ne protègent personne dans les disputes ultérieures.
-- **Transition supposée prête.** Des récepteurs qui découvrent des lacunes au transfert convertissent la clôture en échec de service.
-- **Bouts lâches à la dispersion.** Des contrats et comptes ouverts se facturent longtemps après le départ de l'équipe.
-- **Retours sautés.** La valeur de la rétrospective se dégrade en quelques semaines pendant que la phase suivante répète les erreurs.
+- **Clôturer par annonce.** L’affirmation du fournisseur remplace la vérification des critères.
+- **Approuver sans preuve.** Les signatures détachées des critères ne protègent pas en cas de litige.
+- **Supposer la transition prête.** Les récepteurs découvrent alors les lacunes en exploitation.
+- **Laisser des comptes ouverts.** Les coûts continuent après dispersion de l’équipe.
+- **Sauter les leçons.** La phase suivante répète les erreurs alors que leur mémoire s’efface.
 
-## Points clés pour l'examen
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Clôture structurée et transition de projet",
+  "caption": "Formaliser l’acceptation, régler le contrat, transférer aux opérations et archiver les leçons.",
+  "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
+  "nodes": [{"id":"acc","label":"Acceptation formelle","sub":"Vérifier les critères"},{"id":"ops","label":"Transfert","sub":"Passage aux opérations"},{"id":"proc","label":"Clore les contrats","sub":"Paiements et libération"},{"id":"ll","label":"Archives et leçons","sub":"Mettre à jour les actifs"}],
+  "steps": [{"label":"1. Confirmer l’acceptation","note":"Obtenez l’acceptation signée par le commanditaire ou client selon les critères convenus.","activeNodes":["acc"]},{"label":"2. Transférer la responsabilité","note":"Remettez clairement documentation, manuels et responsabilités de support aux opérations.","activeNodes":["ops"]},{"label":"3. Fermer achats et équipe","note":"Réglez les factures, archivez les dossiers et libérez formellement les membres.","activeNodes":["proc"]},{"label":"4. Consigner les leçons","note":"Consignez réussites, pièges et mesures de processus dans le registre des leçons.","activeNodes":["ll"]}]
+}
+```
 
-- Définissez des critères de clôture par livrable avant que l'achèvement soit revendiqué.
-- Consignez l'approbation d'acceptation de chaque détenteur de droits par rapport aux preuves des critères.
-- Validez la transition par une répétition avec les récepteurs, avec des lacunes comme conditions datées.
-- Concluez approvisionnement, finances, ressources, dossiers et retours sur une liste de contrôle unique.
+:::predict Le projet termine son dernier jalon technique et l’équipe célèbre, mais deux contrats fournisseurs restent ouverts et les opérations n’ont pas reçu les manuels. Le projet est-il clos ?
+Non. La clôture formelle exige **acceptation client signée**, **transfert aux opérations**, **contrats et paiements clos**, **ressources libérées**, dossiers archivés et **leçons apprises documentées**.
+:::
 
-## Résumé
+:::warning Clore formellement même un projet annulé
+Si le commanditaire arrête un projet après un changement du marché, archivez quand même les livrables, réglez les obligations fournisseurs, consignez la raison de l’arrêt et libérez correctement les personnes.
+:::
 
-- Les critères de clôture sont convenus avant que l'achèvement soit revendiqué : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'approbation des parties prenantes est consignée par rapport aux critères : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La préparation à la transition est validée, pas supposée : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La clôture conclut l'approvisionnement, les finances, les ressources et l'apprentissage : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez la liste de contrôle de clôture de phase et le compte rendu d'approbation dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+### Auditer méthodiquement la préparation à la clôture
+
+Utilisez une liste couvrant acceptation, défauts encore ouverts, formation opérationnelle, factures et contrats, indexation des archives, retrait des accès, reconnaissance de l’équipe et leçons. La revue explicite évite qu’un coût sans propriétaire ou un support non transféré reparaisse des mois après la livraison.
+
+### Clore la phase un avec des conditions de transition datées
+
+Le chef de projet détient liste et dossier de preuves. Le commanditaire décide de l’acceptation, l’équipe d’archives confirme la préparation opérationnelle et la responsable de phase deux accepte les métadonnées. L’affirmation du fournisseur ne suffit pas : le commanditaire compare les volumes au contrat, les utilisateurs confirment le portail et les opérations répètent le manuel. Le format doit être convenu et un lot échantillon importé avant de déclarer le transfert prêt. Chaque exception porte un responsable et une date.
+
+Le dossier note la signature du commanditaire, l’acceptation des utilisateurs et la signature conditionnelle des opérations. Les deux postes restent dus au mois 2; le format des métadonnées au jour 30. Les opérations fournissent la preuve d’effectifs et de répétition; la phase deux confirme l’import; approvisionnement et finance rapprochent lots acceptés, dernière facture et règlement. Le chef ne clôture que lorsque les critères sont atteints ou que l’approbateur autorisé accepte chaque condition datée. Le responsable de transition confirme route de support, accès, emplacement des dossiers et contact d’escalade. Un dernier audit vérifie indexation, rapprochement, libération des ressources et attribution des actions avant dispersion. Si une date est manquée, le commanditaire réévalue effet et responsable plutôt que de laisser l’inachèvement devenir la norme.
+
+:::exam-lens Ce que l’ECO de juillet 2026 évalue
+- Définir les critères de clôture par livrable avant de déclarer l’achèvement.
+- Relier l’approbation de chaque ayant droit aux preuves des critères.
+- Tester le transfert avec les récepteurs et dater les conditions restantes.
+- Conclure approvisionnement, finances, ressources, archives et leçons dans une liste unique.
+:::

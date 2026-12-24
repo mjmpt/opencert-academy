@@ -27,7 +27,7 @@ status: draft
 ---
 
 :::brief Project scenario
-A port authority plans a terminal expansion spanning civil works, crane procurement, and a new operating system. Civil works follow weather windows and tide tables. Cranes carry an eighteen month manufacturing lead. The software team works in agile increments but must integrate with fixed commissioning dates. The programme manager must build one schedule honouring the predictive backbone, estimate tasks with evidence, coordinate with port operations and the neighbouring dredging project, and baseline the schedule so variance later has something honest to measure against.
+A port authority plans a terminal expansion spanning civil works, crane procurement, and a new operating system. Civil works follow weather windows and tide tables. Crane manufacture is planned to take 30 weeks. The software team works in agile increments but must integrate with fixed commissioning dates. The programme manager must build one schedule honouring the predictive backbone, estimate tasks with evidence, coordinate with port operations and the neighbouring dredging project, and baseline the schedule so variance later has something honest to measure against.
 :::
 
 ## Building and baselining the project schedule
@@ -46,7 +46,7 @@ Judge estimates by whether basis, historical source, and three point values are 
 
 ### Dependencies and coordination expose the real constraints
 
-**Dependencies and coordination expose the real constraints**: Creating the schedule means sequencing by dependencies, including external ones: dredging project channel handover, port operations berth closures, and utility diversions owned by the city. Coordination meetings with operations fix closure windows before the network hardens around wishes. The crane erection dependency chain is unforgiving: manufacture, shipping, quay reinforcement, erection, commissioning. Plotting that chain reveals the quay works as the pacing predecessor, so management attention and contingency sit there instead of spreading evenly. Dependency honesty early converts surprises later into monitored risks with owners already named.
+**Dependencies and coordination expose the real constraints**: Creating the schedule means sequencing by dependencies, including external ones: dredging project channel handover, port operations berth closures, and utility diversions owned by the city. Coordination meetings with operations fix closure windows before the network hardens around wishes. Erection waits for both the crane shipment and the parallel quay reinforcement. The baseline puts both predecessors at week 36. A slip on either branch can then move the erection start, so assign each branch an owner and monitor both. Dependency honesty early converts surprises later into monitored risks with owners already named.
 
 Judge the network by whether external dependencies carry owners and confirmed dates from their owners.
 
@@ -69,9 +69,11 @@ Build and baseline the terminal expansion schedule across civil works, cranes, a
 6. Publish the schedule management plan: update cadence, variance thresholds, and change route.
 
 ```text
-schedule baseline extract (extract)
+schedule baseline extract
 civil berth works: predictive network, tide windows, milestone week 40
-crane chain: manufacture 30 weeks, ship 6, quay ready week 34, erect weeks 38 to 44
+cranes: manufacture ends week 30, shipment ends week 36
+parallel quay reinforcement: ready week 36
+erect weeks 36 to 42, then commission through week 44
 commissioning gate: week 48, shared with port operations
 software: increments every 3 weeks, integration event week 44
 three point example: (10 + 4x14 + 18) / 6 = 14 weeks
@@ -83,7 +85,7 @@ The baseline extract shows hybrid planning working as one artefact. Agile softwa
 | Component | Rhythm | Key anchor |
 |---|---|---|
 | Civil works | Predictive network | Tide milestone week 40 |
-| Cranes | Procurement milestones | Quay ready week 34 |
+| Cranes | Procurement milestones | Shipment and quay ready week 36 |
 | Software | 3 week increments | Integration week 44 |
 
 ## Watch for these delivery traps

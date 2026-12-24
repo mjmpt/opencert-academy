@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: fr
 title: "Planifier et optimiser la qualité : coût, conformité et amélioration"
 summary: "Gérer le coût de la qualité, assurer la conformité réglementaire et conduire l'amélioration continue depuis les revues."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Scénario du projet
+Un an après le redémarrage du tableau de bord, la responsable qualité examine le grand livre des coûts. Les revues de prévention et les tests d’évaluation coûtent 50 000 par an. Les défauts internes détectés avant livraison entraînent 45 000 de reprises. Les défauts externes qui atteignent les hôpitaux coûtent 60 000 en assistance, crédits et pénalité contractuelle. Un audit réglementaire confirme que les dossiers d’étalonnage sont complets, mais constate que l’historique des modifications est conservé dans des courriels au lieu du système contrôlé. La responsable doit optimiser le coût de la qualité, combler la lacune documentaire et transformer les revues en améliorations qui réduisent le coût total.
+:::
 
-Un an après le relancement du tableau de bord, le responsable qualité revoit le grand livre des coûts. Les revues de prévention et les tests d'appréciation coûtent 50000 par an. Les échecs internes attrapés avant la version coûtent 45000 en retravail. Les échecs externes atteignant les hôpitaux coûtent 60000 en support, crédits et une pénalité contractuelle. Un audit réglementaire constate aussi des dossiers d'étalonnage complets mais un historique de changements classé dans des fils de courriel plutôt que dans le système contrôlé. Le responsable doit gérer le coût de la qualité comme un problème d'optimisation, fermer la lacune de classement de conformité et transformer les revues qualité en une amélioration qui réduit le coût total plutôt qu'en ajouter du poids de processus.
+## Coût de la qualité, conformité et amélioration
 
-## Ce que vous devez savoir
+### Le coût de la qualité transforme l’optimisation en question chiffrée
 
-### Le coût de la qualité fait de l'optimisation un problème de chiffres
+**Le coût de la qualité additionne quatre catégories.** Totalisez prévention, évaluation, défaillances internes et défaillances externes afin d’optimiser l’investissement plutôt que de débattre d’impressions. Le registre du tableau de bord indique 20 000 en prévention, 30 000 en évaluation, 45 000 en défaillances internes et 60 000 en défaillances externes, soit 155 000 par an. Le coût externe domine. Cela peut signaler une prévention et une évaluation insuffisantes malgré leurs coûts visibles. Déplacer 15 000 vers les revues de conception et les tests automatisés de reconstruction peut réduire les défaillances internes et externes de plus que ce montant. La règle est marginale : investir là où la prochaine dépense réduit le plus le coût total, puis arrêter lorsque la prévention supplémentaire coûte davantage que les défaillances évitées. Sans registre, les anecdotes cachent la catégorie la plus chère.
 
-**Le coût de la qualité fait de l'optimisation un problème de chiffres** : le coût de la qualité totalise les coûts de prévention, d'appréciation, d'échec interne et d'échec externe pour que la dépense qualité puisse être optimisée plutôt que débattue. Le grand livre du tableau de bord lit prévention 20000, appréciation 30000, échec interne 45000, échec externe 60000, pour un total annuel de 155000. L'échec externe domine, ce qui signale un sous-investissement en prévention et en appréciation malgré leur coût visible. Déplacer 15000 vers des revues de conception et des tests automatisés de reconstruction réduirait plausiblement l'échec interne et externe de plus que le coût du déplacement. La règle d'optimisation est marginale : dépensez la prochaine unité là où elle réduit le plus le coût total, et arrêtez quand une prévention supplémentaire coûte plus que l'échec qu'elle retire. Sans le grand livre, les débats de qualité échangent des anecdotes pendant que la catégorie coûteuse se cache.
+Jugez le coût de la qualité selon le total des quatre catégories et la justification marginale de la prochaine dépense.
 
-Jugez le coût de la qualité selon que les quatre catégories sont totalisées et que la prochaine dépense suit la réduction marginale.
+### La durabilité fait partie du calcul de qualité
 
-### La durabilité entre dans le tableau des coûts de qualité
+**Les coûts de qualité incluent les déchets et reprises qui ne figurent pas toujours sur une facture.** Un déploiement refusé mobilise du temps clinique, des analyses répétées consomment des réactifs et les correctifs d’urgence ajoutent du risque d’incident. Les revues consignent donc aussi les effets de durabilité : analyses répétées évitées, énergie économisée en évitant les reconstructions et heures cliniques rendues aux équipes. Ces données renforcent les investissements préventifs qu’un coût de licence seul sous-estimerait. Une revue de conception qui évite un refus dans l’un des neuf hôpitaux peut épargner de nombreuses heures cliniques. Préférez les contrôles automatisés peu coûteux aux répétitions manuelles qui consomment à plusieurs reprises du temps spécialisé. L’optimisation protège ensemble les patients, le budget et la capacité du personnel.
 
-**La durabilité entre dans le tableau des coûts de qualité** : le coût de la qualité inclut les conséquences du gaspillage et du retravail au-delà des factures. Des versions rejetées brûlent du temps de cliniciens hospitaliers, des exécutions répétées d'instruments consomment des réactifs et des cycles de correctifs d'urgence portent un risque d'incident. Les revues qualité du tableau de bord consignent donc des effets de durabilité à côté de l'argent : des exécutions répétées évitées, l'énergie de cycles de reconstruction évités et des heures de cliniciens rendues. Ces entrées renforcent les cas de prévention que les seuls coûts de licences sous-estiment, car une revue de conception qui empêche un rejet hospitalier économise des heures de cliniciens dans neuf sites. La durabilité façonne aussi les choix d'outils, en favorisant des contrôles automatisés qui tournent à peu de frais sur des cycles manuels qui brûlent à répétition du temps de spécialiste rare. Une qualité optimisée protège ensemble les patients, les budgets et la capacité du personnel.
+Jugez l’intégration de la durabilité selon la présence des déchets et des heures évités à côté des montants.
 
-Jugez l'intégration de la durabilité selon que le gaspillage évité et les heures apparaissent à côté de l'argent dans le grand livre qualité.
+### La conformité exige des preuves contrôlées, pas des courriels
 
-### La conformité réglementaire exige des preuves contrôlées, pas des courriels
+**Une preuve peut être correcte en substance et rester impropre à un audit si elle n’est pas maîtrisée.** Les dossiers d’étalonnage étaient complets, mais l’historique des changements se trouvait dans des échanges de courriels que l’auditeur ne pouvait pas traiter comme des dossiers contrôlés. Corrigez la cause système : définissez l’emplacement contrôlé de chaque type de dossier, migrez l’historique, limitez les droits de modification et ajoutez une vérification de classement à la porte de livraison. Les revues de conformité échantillonnent ensuite directement le système contrôlé. Dans un domaine réglementé, le dossier fait partie du produit : hôpitaux et organismes de réglementation s’appuient autant sur l’historique que sur la valeur actuelle. Un classement vérifié à chaque version évite des constats d’audit qu’une ingénierie correcte ne peut compenser.
 
-**La conformité réglementaire exige des preuves contrôlées, pas des courriels** : la conformité échoue silencieusement quand les preuves vivent dans des endroits non contrôlés. Les dossiers d'étalonnage étaient complets en substance, et pourtant l'historique de changements siégeait dans des fils de courriel sur lesquels l'auditeur ne pouvait pas s'appuyer comme des dossiers contrôlés. Le schéma correctif est systémique : définir l'emplacement contrôlé par type de dossier, migrer l'historique fondé sur les fils, restreindre les droits d'édition et ajouter une vérification de classement à la porte de version. Les revues de conformité échantillonnent alors directement le système contrôlé. Ce n'est pas de la bureaucratie gratuite. Dans un domaine réglementé, le dossier fait partie du produit, car les hôpitaux et les régulateurs agissent sur l'historique autant que sur la lecture actuelle. La discipline de classement à la version empêche des constats d'audit qu'aucune quantité d'ingénierie correcte ne peut compenser.
+Jugez la conformité selon la capacité de l’auditeur à prélever un échantillon dans le système contrôlé sans demander une exportation de courriels.
 
-Jugez la conformité selon qu'un auditeur peut échantillonner directement des dossiers contrôlés sans demander des exports de courriels.
+### Les revues produisent une amélioration continue lorsqu’elles guident l’action
 
-### L'amélioration continue vient des preuves de revue
+**Un constat ne devient une amélioration que s’il mène à un changement attribué et mesurable.** Les revues proposent trois actions : automatiser la vérification des couleurs dans le pipeline, contrôler le classement de l’étalonnage à la porte de livraison et ajuster les effectifs de traitement selon les cartes de contrôle. Chaque action indique la catégorie de défaut visée et la ligne de coûts qui devrait diminuer l’année suivante. Réexaminez aussi les outils qui ne justifient plus leur coût. Une revue annuelle du système qualité maintient des processus proportionnés lorsque les modes de défaillance changent. La boucle est simple : mesurer, corriger le processus responsable du coût dominant, puis mesurer à nouveau.
 
-**L'amélioration continue vient des preuves de revue** : des revues continues de qualité génèrent une amélioration quand les constats se convertissent en changements dotés de propriétaires avec des effets de coûts attendus. Les revues du tableau de bord produisent trois améliorations : des contrôles automatisés de convention d'indicateurs dans la chaîne de construction, une vérification de classement d'étalonnage à la porte de version et des orientations de personnel sur le délai d'exécution depuis des preuves de graphiques de contrôle. Chaque amélioration énonce la catégorie d'échec qu'elle attaque et la ligne du grand livre qu'elle devrait réduire l'année prochaine. La discipline d'amélioration retire aussi des outils qui cessent de gagner leur coût. Revoir le système qualité lui-même, annuellement, garde les processus proportionnés à mesure que les schémas d'échec glissent. L'optimisation de la qualité est donc une boucle : mesurer le coût, améliorer le processus causant le coût dominant, remesurer.
+Jugez l’amélioration selon la transformation des constats en actions attribuées visant une catégorie chiffrée.
 
-Jugez l'amélioration selon que les constats de revue deviennent des changements dotés de propriétaires ciblant une catégorie de coût nommée.
+## Arbitrer entre prévention et coûts de défaillance
 
-La vérification exige une observation fraîche, pas le souvenir de l'action qui vient d'être accomplie. Rouvrez le dossier du grand livre du coût de la qualité et des actions d'amélioration, et comparez la valeur d'avant, la décision prise et la valeur d'après dans les mêmes champs. Vérifiez aussi la persistance, pas seulement le résultat immédiat : un accord rangé au mauvais endroit, une date révisée qui n'a jamais atteint le calendrier partagé ou une note de partie prenante classée sous le mauvais groupe passeront un coup d'œil rapide et échoueront à la revue suivante. Regardez aussi sur les côtés, vers les voisins. Si un plan a changé, confirmez que le registre, le backlog ou la liste de communication associé pointe toujours vers la version actuelle. Consignez la source exacte consultée, la date et le champ qui a prouvé la réussite, pour qu'un relecteur puisse répéter la vérification sans que vous ayez à reconstruire le raisonnement. Cette habitude transforme une réponse plausible en preuve, et la preuve est ce que les options de scénario récompensent quand deux choix semblent utiles alors qu'un seul correspond à l'objectif énoncé, à la contrainte et au moment du cycle de vie du projet.
+Optimisez le coût de qualité du tableau de bord, corrigez le classement de conformité et convertissez les revues en actions d’amélioration.
 
-## Comment cela fonctionne en pratique
-
-Optimisez le coût de qualité du tableau de bord, fermez la lacune de classement de conformité et convertissez les revues en actions d'amélioration.
-
-1. Totalisez le coût de la qualité par catégorie et identifiez le coût d'échec dominant qui pilote le total.
-2. Déplacez la dépense vers la prévention et l'appréciation là où la réduction marginale d'échec dépasse le coût ajouté.
-3. Ajoutez le gaspillage de retravail, les exécutions répétées et les heures de cliniciens au grand livre qualité à côté des coûts monétaires.
-4. Déplacez l'historique de changements dans le système contrôlé avec des droits d'édition et une vérification de classement à la porte de version.
-5. Convertissez les constats de revue en améliorations dotées de propriétaires, chacune ciblant une catégorie de coût nommée.
-6. Remesurez le grand livre le trimestre suivant et retirez les activités qualité qui ne se paient plus elles-mêmes.
+1. Totalisez les coûts par catégorie et repérez la défaillance qui pèse le plus.
+2. Déplacez les dépenses vers la prévention et l’évaluation si la réduction marginale attendue dépasse le coût ajouté.
+3. Ajoutez au registre les reprises, analyses répétées et heures cliniques perdues.
+4. Migrez l’historique dans le système contrôlé, avec droits de modification et vérification au jalon.
+5. Transformez les constats de revue en actions attribuées à une catégorie de coût.
+6. Mesurez de nouveau au trimestre suivant et retirez les activités qui ne sont plus rentables.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+registre du coût de la qualité (extrait annuel)
+prévention 20000, évaluation 30000, défaillance interne 45000, défaillance externe 60000
+total 155000, défaillance externe égale à 39 % du total
+décision : ajouter 15000 en prévention, contrôles automatisés des couleurs et de reconstruction
+durabilité : analyses répétées évitées et heures cliniques consignées par version
+conformité : historique migré, contrôle de classement actif à la porte
 ```
 
-Le grand livre rend l'argument d'optimisation arithmétique plutôt que rhétorique. Un échec externe de soixante mille contre cinquante mille de prévention et d'appréciation prouve que l'équilibre actuel achète l'échec cher. Le déplacement de quinze mille est justifié par la catégorie qu'il attaque, et la remesure du trimestre suivant testera l'affirmation. Migrer l'historique de changements ferme le constat d'audit à sa racine systémique plutôt que de présenter des excuses pour le classement par courriel.
+Le calcul rend l’arbitrage concret. Les défaillances externes à 60 000 dépassent les 50 000 dépensés en prévention et évaluation; l’équilibre actuel achète des défaillances coûteuses. Le transfert de 15 000 est associé à une catégorie à réduire. La mesure du trimestre suivant vérifiera l’hypothèse. La migration de l’historique corrige la cause du constat d’audit au lieu de s’excuser pour le recours aux courriels.
 
-| Catégorie | Coût | Signal d'optimisation |
-|---|---|---|
-| Prévention plus appréciation | 50000 | Sous-financées face à l'échec |
-| Échec interne | 45000 | Retravail toujours élevé |
-| Échec externe | 60000 | Dominant, attaquer d'abord |
+| Catégorie | Coût | Signal d’optimisation |
+|---|---:|---|
+| Prévention et évaluation | 50 000 | Trop faibles face aux défaillances |
+| Défaillance interne | 45 000 | Reprises encore élevées |
+| Défaillance externe | 60 000 | Catégorie dominante à réduire d’abord |
 
-## Pièges fréquents
+## Pièges fréquents dans le plan
 
-- **Débattre de la qualité sans le grand livre.** Des anecdotes protègent des activités favorites pendant que le coût dominant se cache.
-- **Davantage de prévention partout.** Une dépense au-delà du bénéfice marginal augmente le coût total tout en semblant vertueuse.
-- **Conformité par courriel.** Une substance correcte dans des endroits non contrôlés échoue toujours à la fiabilité d'audit.
-- **Revues qui classent des constats.** Un produit de revue non converti est un théâtre d'amélioration assorti de minutes.
-- **Ignorer les coûts de gaspillage.** Les heures de retravail et les exécutions répétées appartiennent à l'économie de la qualité.
+- **Débattre sans registre.** Les anecdotes protègent des activités préférées tandis que le coût dominant reste caché.
+- **Augmenter toute prévention.** Au-delà du bénéfice marginal, la dépense augmente le coût total même si elle semble vertueuse.
+- **Prouver la conformité par courriel.** Un contenu correct dans un emplacement non contrôlé ne suffit pas à l’audit.
+- **Classer les constats sans agir.** Des revues sans actions attribuées ne créent aucune amélioration.
+- **Ignorer les déchets.** Reprises et analyses répétées appartiennent à l’économie de qualité.
 
-## Points clés pour l'examen
+:::predict La finance demande pourquoi le projet prévoit du temps supplémentaire pour les tests automatisés, les revues par les pairs et les contrôles de biais d’IA. Comment le coût de la qualité justifie-t-il cet investissement ?
+Les dépenses de prévention et d’évaluation, c’est-à-dire de conformité, restent inférieures aux **coûts de défaillance** : reprises, interruption de production, sanctions réglementaires, départs de clients et atteinte à la réputation lorsque des défauts s’échappent.
+:::
 
-- Totalisez les quatre catégories du coût de la qualité et optimisez à la marge.
-- Incluez le gaspillage, le retravail et le temps des cliniciens dans le coût de la qualité, avec des effets de durabilité énoncés.
-- Détenez des preuves de conformité dans des systèmes contrôlés échantillonnés directement par les auditeurs.
-- Convertissez les constats de revue en améliorations dotées de propriétaires ciblant des catégories de coût nommées, puis remesurez.
+:::warning Vérifier la conformité en plus des défauts du produit
+Un livrable peut réussir tous les tests fonctionnels et échouer aux normes d’accessibilité, de confidentialité ou de durabilité. Inscrivez explicitement ces critères dans les listes de contrôle et les audits qualité.
+:::
 
-## Résumé
+### Adapter le budget de prévention à l’exposition au risque
 
-- Le coût de la qualité fait de l'optimisation un problème de chiffres : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La durabilité entre dans le tableau des coûts de qualité : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- La conformité réglementaire exige des preuves contrôlées, pas des courriels : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- L'amélioration continue vient des preuves de revue : gardez le propriétaire nommé, la preuve actuelle et le prochain point de revue ensemble dans un seul dossier.
-- Travaillez le grand livre du coût de la qualité et les actions d'amélioration dans un ordre fixe : observer, décider avec les bonnes personnes, consigner, puis vérifier par une lecture fraîche.
-- Choisissez l'option qui protège l'objectif du projet et les personnes qui doivent utiliser le résultat, pas celle qui semble simplement active.
+Proportionnez l’investissement qualité au coût d’une défaillance. Un dispositif lié à la sécurité des patients ou un registre financier réglementé exige vérification rigoureuse, traçabilité et audits indépendants. Un prototype interne jetable peut utiliser des contrôles exploratoires plus légers sans dépasser les limites essentielles de sécurité et de confidentialité.
+
+### Corriger l’écart d’audit et vérifier l’investissement qualité
+
+La responsable qualité tient le registre des coûts et la fiche d’action corrective. La responsable des mises en production ajoute le contrôle de classement au système contrôlé; la personne responsable des dossiers d’étalonnage y migre l’historique des courriels. Avant la prochaine porte, chaque entrée d’historique doit être liée à son dossier d’étalonnage et les droits doivent empêcher les modifications non suivies. L’auditeur doit sélectionner un échantillon dans l’emplacement contrôlé et le suivre sans solliciter une exportation de messages. On corrige ainsi le défaut du système de preuve, plutôt que de répéter que les dossiers d’étalonnage étaient complets.
+
+Le registre constitue la référence de la décision : 20 000 de prévention, 30 000 d’évaluation, 45 000 de défaillances internes et 60 000 d’externes, pour 155 000 au total. La responsable peut transférer 15 000 aux revues de conception et aux tests automatisés, mais ne doit pas annoncer une économie avant d’en mesurer les effets. La personne responsable de l’automatisation indique les versions couvertes. La responsable qualité consigne défauts échappés, reprises, assistance hospitalière, crédits et analyses répétées selon les mêmes catégories. Au prochain examen trimestriel, comparez les quatre catégories à cette référence et vérifiez si la baisse combinée des défaillances internes et externes dépasse la dépense additionnelle de 15 000. Dans le cas contraire, révisez l’action au lieu de la conserver uniquement parce qu’elle a été approuvée. Pour chaque constat, consignez un responsable, une échéance, une catégorie cible et la date de mesure suivante. La preuve finale associe une trace contrôlée, des contrôles livrés et un registre comparable; elle ne se limite pas à affirmer que la qualité s’est améliorée.
+
+:::exam-lens Ce que l’ECO de juillet 2026 évalue
+- Totaliser les quatre catégories du coût de la qualité et optimiser à la marge.
+- Inclure déchets, reprises et temps clinique, en précisant les effets de durabilité.
+- Conserver les preuves réglementaires dans un système contrôlé directement échantillonné.
+- Transformer les revues en améliorations attribuées visant une catégorie de coût, puis mesurer de nouveau.
+:::
