@@ -20,6 +20,18 @@ sources:
     title: "The shared responsibility model for security (AWS Well-Architected)"
     checked: 2026-12-24
     expect: ["guest operating system", "database engine", "Customers are responsible for managing their data"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html
+    title: "Managing Lambda runtime updates (AWS Lambda Developer Guide)"
+    checked: 2026-12-24
+    expect: ["Auto runtime update mode", "publishing updated base images"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+    title: "Backup retention period (Amazon RDS User Guide)"
+    checked: 2026-12-24
+    expect: ["backup retention period", "can't disable automated backups"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring default encryption (Amazon S3 User Guide)"
+    checked: 2026-12-24
+    expect: ["new objects are automatically encrypted", "AWS Key Management Service"]
   - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
     title: "CLF-C02 exam guide revisions"
     checked: 2026-12-24
@@ -68,15 +80,15 @@ AWS divides cloud security cleanly into two halves:
     },
     {
       "label": "2. Amazon RDS: AWS patches host OS and DB engine inside your window",
-      "note": "AWS manages host OS, database engine patching, and automated backups. The customer chooses the maintenance window, manages DB users, Security Groups, encryption settings, and data.",
+      "note": "AWS operates engine updates and automated backups when enabled. The customer reviews the maintenance window and backup retention, tests restores, and owns database users, Security Groups, encryption settings, and data.",
       "activeNodes": ["ec2", "rds"],
       "activeEdge": "ec2->rds",
       "states": { "rds": "DB Engine = AWS" },
       "badge": "Customer still owns DB firewall rules, encryption, and users"
     },
     {
-      "label": "3. AWS Lambda: AWS runs servers, OS, and runtime patching",
-      "note": "For serverless functions, AWS patches the underlying OS and execution runtime. The customer secures application code, least-privilege IAM execution roles, and processed data.",
+      "label": "3. AWS Lambda: AWS maintains the platform and managed runtimes",
+      "note": "AWS operates the underlying hosts. This function uses a managed runtime in Auto mode. A container-based function owner rebuilds and redeploys from an updated image. Application code, dependencies, IAM and data remain customer responsibilities.",
       "activeNodes": ["rds", "lam"],
       "activeEdge": "rds->lam",
       "states": { "lam": "Code & IAM = Customer" },
@@ -84,7 +96,7 @@ AWS divides cloud security cleanly into two halves:
     },
     {
       "label": "4. Amazon S3: Customer owns Bucket Policies, Block Public Access, and Data",
-      "note": "AWS provides underlying storage durability. The customer configures S3 Block Public Access, bucket policies, encryption choices, and data classification.",
+      "note": "AWS runs storage and encrypts new objects at rest. The customer reviews S3 Block Public Access and bucket policies, selects any required AWS KMS keys, and classifies data.",
       "activeNodes": ["lam", "s3"],
       "activeEdge": "lam->s3",
       "states": { "s3": "Data & Access = ALWAYS Customer" },
@@ -138,7 +150,7 @@ Use the workload and the service type to locate the boundary. The service name a
 
 This table is a decision aid, not a transfer of liability. For RDS, AWS can manage the engine platform and maintenance process, but the customer still manages database-level users and the content of the database. A maintenance window is a customer scheduling choice; it is not permission to ignore an available update. With EC2, the customer manages the guest operating system even though AWS operates the hypervisor. Installing a monitoring agent or a package does not transfer guest maintenance to AWS.
 
-For Lambda, “serverless” describes the infrastructure operations AWS performs. It does not mean that customer code, the execution role, event source permissions, application dependencies, or output data become AWS responsibilities. An overly broad execution role can expose the same data even when the code runs on fully managed infrastructure. For S3, infrastructure durability does not decide whether a particular customer object should be public or who may read it. Access and data classification stay customer decisions.
+Record the Lambda runtime update mode or container image digest alongside the code release. For Lambda, “serverless” describes the infrastructure operations AWS performs. It does not mean that customer code, the execution role, event source permissions, application dependencies, or output data become AWS responsibilities. An overly broad execution role can expose the same data even when the code runs on fully managed infrastructure. For S3, infrastructure durability does not decide whether a particular customer object should be public or who may read it. Access and data classification stay customer decisions.
 
 Before the fintech audit, list each control by resource and owner. For an EC2 service, name the team that applies guest patches and the approver for inbound Security Group rules. For RDS, identify the engine maintenance window and the database administrator who reviews grants. For Lambda, record the code owner and execution-role owner. For S3, record the data owner and who reviews public access. A control marked “AWS” without a service-specific evidence path is not a sufficient audit answer.
 
