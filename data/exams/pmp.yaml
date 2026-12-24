@@ -5,6 +5,7 @@ exams:
     vendor: PMI
     name: "Project Management Professional (PMP)"
     code: PMP
+    archetype: gov-mgmt
     version: "Exam Content Outline, July 2026 update"
     target_for_content: true
     version_notes: "The July 2026 update changed domain weights to People 33%, Process 41% and Business Environment 26%, and adds AI and sustainability in project scenarios (PMI, read 2026-12-11). Content is built for the 2026 outline only."

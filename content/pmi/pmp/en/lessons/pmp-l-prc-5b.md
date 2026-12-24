@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 Four months after award, the transport operator performs unevenly. Response times breach on weekend evenings. Cleaning audits pass at two hospitals and fail at one. The operator blames hospital discharge delays, which do affect readiness, and requests a rate increase the contract does not obviously allow. The health board contract manager must manage the supplier against the agreement, evaluate vendor performance with evidence, negotiate the discharge interface problem honestly, and verify that procurement objectives, safe timely transport across nine sites, are actually being met rather than merely contracted.
+:::
 
-## What you need to know
+## Vendor execution, claims and acceptance
 
 ### Executing the procurement plan means managing the agreement daily
 
@@ -52,9 +52,8 @@ Judge negotiation by whether interests, alternatives, and concession limits were
 
 Judge verification by whether sampled outcomes, not supplier reports alone, determine the quarterly judgement.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the supplier performance and negotiation record and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Overseeing suppliers through delivery
 
 Manage the transport supplier through the uneven first quarter and negotiate the weekend and discharge issues.
 
@@ -82,7 +81,7 @@ The record segments performance so weekend failure cannot hide inside weekday av
 | Cleaning audits | 2 sites repeat fail | Remedial plan, re audit |
 | Discharge interface | Shared delay cause | Notification protocol agreed |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Signing and relaxing.** Unmanaged agreements drift until breach becomes the first real conversation.
 - **Averaged performance.** Weekday success concealing weekend failure misleads governance completely.
@@ -90,18 +89,35 @@ The record segments performance so weekend failure cannot hide inside weekday av
 - **Supplier self reporting.** Verification from the supplier dashboard alone misses site level reality.
 - **Clauses never applied.** Credits written but never charged teach that measures are decorative.
 
-## Exam focus
+:::predict A vendor submits an invoice claiming a milestone is complete, yet your QA lead shows two mandatory security defects still open. What should the project manager do?
+Hold formal milestone acceptance and invoice sign-off until the deliverable satisfies the contracted **acceptance criteria**, document the specific defects formally in writing, and reference the agreed remediation clause.
+:::
 
+:::warning Manage vendor claims objectively through contract terms
+Emotions escalate quickly during supplier disputes. Keep dated correspondence, signed meeting minutes, test evidence, and change orders organized so negotiations (and if needed, alternative dispute resolution) rely strictly on facts.
+:::
+
+### Maintaining clean contract administration records
+
+Assign clear internal ownership for tracking vendor deliverables, SLA metrics, invoice reconciliation, and change-order logs throughout execution. Consistent objective records protect both buyer and seller if personnel turn over or commercial disagreements arise near milestone payments or project closeout.
+
+### Resolve the weekend service claim with a balanced evidence pack
+
+The contract manager should separate three questions before negotiating: what the agreement measures, which party controlled each delay, and what change the agreement permits. Dispatch records can show when a request arrived, when the hospital marked a patient ready, when a crew was assigned, and when the vehicle arrived. Compare those timestamps with the contract’s clock rules rather than treating every end-to-end delay as operator failure. The operator’s discharge-delay explanation is relevant only for intervals the contract defines as hospital-controlled or excluded. Preserve the underlying records and both parties’ comments so the review is reproducible.
+
+For the weekend response measure, report the 71 percent in-target result from the quarter extract alongside the contract threshold, affected sites, evening windows, and applied service credits. Do not dilute it with the 94 percent weekday result. For cleaning, attach the two repeat-fail site audit records and the day-30 remedial milestone. Ask the supplier to identify corrective owners and evidence, then schedule the re-audit. The accepted notification protocol should name who sends the “ready” signal, which channel is authoritative, the response expected from dispatch, and how missed messages are logged. This addresses the shared cause without erasing the vendor-controlled staffing failure.
+
+The board should authorize a negotiation envelope before the meeting. In this case, the scenario permits trimming the low-value midday service to fund a weekend premium, but the project manager should verify that the change remains within approved service objectives, budget authority, and contract change control. Record the baseline service, proposed trade, impact on hospitals that rely on midday trips, effective date, and approval owner. If the trade cannot protect essential access, escalate with alternatives rather than promising a rate adjustment beyond authority. Once agreed, update the contract record, operating schedule, measures, invoice basis, and stakeholder communications together.
+
+Quarterly verification should use a representative sample of trips across all nine hospitals and reconcile it to dispatch, audit, complaint, and invoice records. The extract reports that the objective was met at seven of nine sites; that is not an overall pass while two sites still fail cleaning. The board needs a site-level exception list, owners, re-audit dates, and a clear statement about whether safe and timely service is being met at each location. Month-six contract review should check whether the remediation closed, whether the weekend roster changed the measure, and whether the negotiated protocol reduced attributable delays. Keep the decision trail so future extension or retender decisions use demonstrated performance rather than recollection.
+
+### Month-six contract review closes the operating loop
+
+At the month-six review, compare the weekend roster and dispatch protocol with the next segmented response report. Confirm whether each of the two failed cleaning sites passed its scheduled re-audit, and keep the result separate by hospital. Reconcile credits, invoices, and accepted trip records to the same contract period. If a promised corrective action is late, record the missed date, responsible owner, and next contractual step; do not mark the issue closed because a meeting occurred. The board’s decision should state whether the service objective is met at each site, what remains open, and whether the authorized trade continues to protect access. This review gives the extension or retender decision a documented performance history rather than a supplier summary.
+
+:::exam-lens What the July 2026 ECO tests
 - Execute procurement through cadence, logs, and evidence from both systems.
 - Evaluate vendor performance segmented, with written consequences applied proportionately.
 - Negotiate from prepared interests, alternatives, and concession limits.
 - Verify procurement objectives by sampled outcomes at every gate.
-
-## Summary
-
-- Executing the procurement plan means managing the agreement daily: keep the named owner, the current evidence, and the next review point together in one record.
-- Vendor performance is evaluated against contracted measures: keep the named owner, the current evidence, and the next review point together in one record.
-- Negotiation strategy separates interests from positions: keep the named owner, the current evidence, and the next review point together in one record.
-- Verification closes the loop against procurement objectives: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the supplier performance and negotiation record in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

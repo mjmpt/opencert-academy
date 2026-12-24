@@ -16,17 +16,21 @@ sources:
     title: "PMP exam update and domain weights (PMI)"
     checked: 2026-12-12
     expect: ["Business Environment"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["critical path"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A port authority plans a terminal expansion spanning civil works, crane procurement, and a new operating system. Civil works follow weather windows and tide tables. Cranes carry an eighteen month manufacturing lead. The software team works in agile increments but must integrate with fixed commissioning dates. The programme manager must build one schedule honouring the predictive backbone, estimate tasks with evidence, coordinate with port operations and the neighbouring dredging project, and baseline the schedule so variance later has something honest to measure against.
+:::
 
-## What you need to know
+## Building and baselining the project schedule
 
 ### Schedule preparation follows the development approach
 
@@ -52,9 +56,8 @@ Judge the network by whether external dependencies carry owners and confirmed da
 
 Judge baselining by whether approved milestone dates are versioned, shared with dependent parties, and change controlled.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the baselined schedule with estimates and dependencies and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Mapping critical path and milestones
 
 Build and baseline the terminal expansion schedule across civil works, cranes, and software increments.
 
@@ -83,7 +86,7 @@ The baseline extract shows hybrid planning working as one artefact. Agile softwa
 | Cranes | Procurement milestones | Quay ready week 34 |
 | Software | 3 week increments | Integration week 44 |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Uniform detail everywhere.** Distant software overplanned, weather works underprotected, effort wasted both ways.
 - **Estimates without basis.** Undiagnosable variance later wastes the recovery conversation.
@@ -91,18 +94,29 @@ The baseline extract shows hybrid planning working as one artefact. Agile softwa
 - **Contingency spread evenly.** Pacing predecessors need protection, not equal shares for all tasks.
 - **No baseline.** Slippage becomes opinion because nothing was fixed to measure against.
 
-## Exam focus
+:::predict Task C has 6 days of **total float** and 2 days of **free float**. It slips by 4 days. Does the project finish date move?
+No. Because the 4-day slip stays within Task C's 6-day **total float**, the overall project end date is unaffected, though it exceeds the 2-day **free float** and delays its immediate successor task by 2 days.
+:::
 
+:::warning Watch near-critical paths too
+A path with only 1 or 2 days of float can become the new critical path after a minor supplier delay. Monitor both zero-float and near-critical activities every reporting cycle.
+:::
+
+### Sanity-checking schedule dependencies and buffers
+
+Before publishing a baselined schedule, challenge optimistic durations with historical team data and three-point estimates where uncertainty is high. Verify leads, lags, external vendor milestones, and regulatory approval windows sit explicitly in the network diagram so the calculated critical path reflects true operational constraints.
+
+### Quick check across predictive, agile, and hybrid settings
+
+### Close the float decision without moving the wrong date
+
+For the float check, the scheduler owns the network calculation and the activity owner confirms the actual finish. Record the task’s six days of total float separately from its two days of free float before approving any recovery response. A four-day slip uses all two days of free float, so the immediate successor is forecast two days later. The same slip remains within the task’s six-day total float, leaving two days of total float; under the stated network assumptions, it does not move the project finish date. The project manager should update the successor forecast, recalculate the path, and notify that owner, but should not report the project end as four days late.
+
+Acceptance evidence is a dated schedule extract showing the baseline and forecast dates, both float values, the four-day variance, and the resulting successor date. The scheduler records the calculation; the task owner validates the actual and remaining duration; the successor owner confirms the handoff impact. The manager then checks the other paths and constraints before publishing status, since a separate constraint or changed logic could alter the finish forecast. This distinction also matches the terminal schedule case in lesson 8b, where shipment’s 10 working days of network-relative float and the 10-day gate margin are different measures. The weekly update should preserve the baseline, show which float was consumed, and assign a recovery decision only if the recalculated forecast threatens the approved gate.
+
+:::exam-lens What the July 2026 ECO tests
 - Prepare schedule rhythms per approach with aligned seams on one artefact.
 - Estimate from history and benchmarks, with three point values recorded.
 - Confirm external dependencies with owners and dates before baselining.
 - Baseline approved milestones under change control with a management plan.
-
-## Summary
-
-- Schedule preparation follows the development approach: keep the named owner, the current evidence, and the next review point together in one record.
-- Estimating uses benchmarks, history, and three points: keep the named owner, the current evidence, and the next review point together in one record.
-- Dependencies and coordination expose the real constraints: keep the named owner, the current evidence, and the next review point together in one record.
-- Baselining freezes the reference variance is measured against: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the baselined schedule with estimates and dependencies in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A transport ministry runs a national ticketing rollout across forty stations. The steering pack shows green status, yet station managers report ticket gates arriving without power connections, training unfinished at eleven stations, and a supplier invoice pattern suggesting hardware delivered twice. Each artifact tells a partial truth. The programme manager must evaluate status properly: define metrics, ensure artifacts are created, reviewed, updated, and accessible, reconcile conflicting signals, and communicate a status the board can act on instead of a colour assembled from optimism.
+:::
 
-## What you need to know
+## Evaluating project status from artifacts
 
 ### Status evaluation needs metrics defined for decisions
 
@@ -52,9 +52,8 @@ Judge reconciliation by whether cross artifact discrepancies are logged with own
 
 Judge communication by whether the pack surfaces reconciled discrepancies and decisions before the colour summary.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the reconciled status pack and artifact audit and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Separating progress facts from optimism
 
 Evaluate ticketing rollout status across forty stations and reconcile the conflicting artifacts before the steering meeting.
 
@@ -82,7 +81,7 @@ The reconciliation explains the green pack failure in one view. Hardware exists 
 | Training tracker | Complete | Stale, 11 stations under threshold |
 | Invoices | Per delivery | 3 duplicate charges disputed |
 
-## Common pitfalls
+## Practical pitfalls in delivery
 
 - **Status by narrative.** Workstream colours assembled from optimism hide station level reality.
 - **Artifacts created once.** Stale trackers steering decisions produce confident wrongness.
@@ -90,18 +89,29 @@ The reconciliation explains the green pack failure in one view. Hardware exists 
 - **Metrics without thresholds.** Measures that trigger nothing become meeting decoration.
 - **Artifact bloat.** Unmaintained excess hides the few artifacts that matter inside filing noise.
 
-## Exam focus
+:::predict A technical lead marks a task "90% complete" for three consecutive weekly reports. What objective check cuts through subjective status reporting?
+Tie progress reporting to **verifiable completion criteria** (working demo, passing test suite, signed peer review, or binary 0/100 / 50/50 milestone rules) rather than gut-feel percentages.
+:::
 
+:::warning Flag trends early, not only single snapshots
+One week of minor variance may be noise; three consecutive weeks of declining `SPI` or growing defect backlog signal a systemic trend requiring root-cause analysis and proactive corrective action.
+:::
+
+### Using visual radiators for shared status clarity
+
+Shared dashboards, Kanban boards, burnup charts, and concise milestone trackers let stakeholders inspect verified progress continuously rather than waiting for weekly status decks. Keeping one transparent source of truth cuts reporting overhead and focuses meetings directly on decisions and blockers.
+
+### Quick check across predictive, agile, and hybrid settings
+
+### Close the steering report with station-level evidence
+
+The programme manager owns the reconciled status pack. Station managers own the physical installation and power-readiness evidence; the training lead owns the current attendance tracker; finance owns invoice matching; and the supplier must respond to the three suspected duplicate charges. Before the next steering review, the manager reconciles each station’s delivery note, site survey, training record, and invoice reference. The current extract shows 40 gate sets reported, 34 installed, six awaiting power, a training tracker three weeks stale, 11 stations below the agreed 90 percent threshold, and three stations red. Keep those measures separate unless a station-level crosswalk proves overlap. Do not total them as distinct affected stations from the aggregate report alone.
+
+The pack is accepted only when the weekly tracker has a named updater and date, surveys exist for the six power-dependent installations, training status is refreshed for all 40 stations, and finance has either verified or formally disputed each duplicate charge. The activation owner pauses the three red stations as recorded, and reports any changed count only after reconciliation. Each metric retains its definition, source, owner, refresh date, and escalation threshold. The programme manager presents breaches and decisions first, then the overall colour. The board can then decide on activation, supplier payment, or recovery with evidence that links the physical state to the schedule and spend. A sample review should show that each reported station status can be traced to current artifacts and that every discrepancy has an owner and due date before the next cycle.
+
+:::exam-lens What the July 2026 ECO tests
 - Define metrics by the governance decisions they serve, with thresholds.
 - Test artifacts for creation, review, currency, and accessibility, tailored to project size.
 - Reconcile artifacts against each other and physical reality, logging discrepancies with owners.
 - Communicate reconciled status with breaches and decisions first, colours second.
-
-## Summary
-
-- Status evaluation needs metrics defined for decisions: keep the named owner, the current evidence, and the next review point together in one record.
-- Artifacts must be created, reviewed, updated, and accessible: keep the named owner, the current evidence, and the next review point together in one record.
-- Reconciliation turns conflicting artifacts into one picture: keep the named owner, the current evidence, and the next review point together in one record.
-- Communication and artifact review keep status trustworthy: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the reconciled status pack and artifact audit in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

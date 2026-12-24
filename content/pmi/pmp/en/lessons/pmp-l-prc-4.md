@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 A regional broadcaster migrates playout services to a new facility over nine months. The scope lists studio systems, transmission links, and archive conversion, but nobody has translated that scope into people. Two departments assume the same three engineers are available. The archive conversion needs specialists who only exist in one retiring team. The project manager must define resource requirements by work package, plan skills and availability against the schedule, and expose shortages while hiring or sequencing can still fix them.
+:::
 
-## What you need to know
+## Defining and planning project resources
 
 ### Resource definition translates scope into people and means
 
@@ -52,9 +52,8 @@ Judge capacity realism by whether ramp up, part time allocation, and key person 
 
 Judge early planning by whether long lead resources show acquisition actions starting before their need dates.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the resource plan with demand plot and acquisition actions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Matching skills, capacity and equipment
 
 Define and plan resources for the broadcaster playout migration across all three work streams.
 
@@ -82,7 +81,7 @@ The extract turns a hidden collision into a dated decision. Sequencing snagging 
 | Long lead skill | Need month 5, notice 3 months | Contract in month 1 |
 | Key person gate | One commissioner named | Deputy from month 2 |
 
-## Common pitfalls
+## Watch for these delivery traps
 
 - **Scope without resource translation.** Paragraphs cannot be rostered, hired, or sequenced against a calendar.
 - **Counting heads ignoring proficiency.** Confident rosters fail at the first real fault.
@@ -90,18 +89,29 @@ The extract turns a hidden collision into a dated decision. Sequencing snagging 
 - **No deputy for gated work.** One absence stops a package the schedule treats as unstoppable.
 - **Late acquisition.** Specialists ordered at need date arrive a notice period too late.
 
-## Exam focus
+:::predict A project plan assumes 100% availability from two shared cloud security engineers who also carry production on-call duties. What happens by week three?
+Severe schedule slippage and burnout. Model **realistic productive capacity** (accounting for BAU support, meetings, leave, and learning curves) and confirm commitments directly with functional managers before locking the baseline.
+:::
 
+:::warning Plan non-human resources alongside people
+Missing test environments, GPU compute quotas, specialized hardware, or AI API licenses stall teams just as badly as missing staff. Track physical, digital, and vendor resources inside the same resource plan.
+:::
+
+### Factoring ramp-up and sustainability into plans
+
+New team members and external specialists need onboarding time before reaching full productivity, and distributed or energy-intensive infrastructure (such as AI training clusters) carries real cost and sustainability trade-offs. Factor realistic ramp-up curves, holidays, and non-human lead times into baseline resource plans from the start.
+
+### Approve the month-four resource plan from the collision evidence
+
+The programme manager should resolve the weeks 15 through 20 collision before the baseline treats the same three engineers as available to studio fit-out and transmission links at once. The decision in the resource-plan extract is to move studio snagging into weeks 21 and 22, leaving the engineers on transmission commissioning because it carries the regulatory consequence. The programme manager owns that sequence decision and confirms with both department heads that the revised assignments are real commitments, not spreadsheet reservations. The studio lead owns the moved snagging dates; the transmission lead owns the commissioning readiness check and confirms the month-four demand has not changed.
+
+The archive work has a different constraint. Two specialists were contracted in month one for a month-five start, and successors have paired with them from month one. The archive manager owns the weekly transfer log and verifies that each successor can complete a representative conversion task with the legacy metadata rules. The delivery manager tracks the specialists’ notice dates against the work package need date. If the successors cannot complete the task unaided before the specialists leave, the manager raises a residual knowledge risk and proposes a named extension or another approved mitigation rather than counting the role as covered.
+
+The plan is accepted for the next schedule review only after the weekly demand chart shows no double-booking in weeks 15 through 22, the three engineers’ support and leave allocations are included, the archive specialists’ availability is confirmed, and a deputy is named for transmission commissioning. Evidence includes written functional-manager commitments, the resource histogram, the revised studio sequence, and the archive drill record. The manager reviews the plan weekly during the peak period and escalates any new incident or leave conflict while resequencing options remain. A list of names alone is not evidence that the resource is available at the required proficiency and date.
+
+:::exam-lens What the July 2026 ECO tests
 - Translate scope into traced requirements: role, skill, quantity, timing, proficiency.
 - Plot demand against named supply by week and resolve overallocations in writing.
 - Discount for ramp up and part allocation, and deputy every gated package.
 - Start long lead acquisition early and secure written availability commitments.
-
-## Summary
-
-- Resource definition translates scope into people and means: keep the named owner, the current evidence, and the next review point together in one record.
-- Availability is planned against the schedule, not wished: keep the named owner, the current evidence, and the next review point together in one record.
-- Skills and capacity include the people behind the names: keep the named owner, the current evidence, and the next review point together in one record.
-- Early procurement of scarce resources protects the critical path: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the resource plan with demand plot and acquisition actions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::

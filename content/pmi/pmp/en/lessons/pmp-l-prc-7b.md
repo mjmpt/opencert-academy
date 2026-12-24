@@ -22,11 +22,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Project scenario
 One year after the dashboard relaunch, the quality lead reviews the cost ledger. Prevention reviews and appraisal testing cost 50000 annually. Internal failures caught before release cost 45000 in rework. External failures reaching hospitals cost 60000 in support, credits, and one contract penalty. A regulator audit also finds calibration records complete but change history filed in email threads rather than the controlled system. The lead must manage cost of quality as an optimisation problem, close the compliance filing gap, and turn quality reviews into improvement that reduces total cost rather than adding process weight.
+:::
 
-## What you need to know
+## Cost of quality, compliance and improvement
 
 ### Cost of quality makes optimisation a numbers problem
 
@@ -52,9 +52,8 @@ Judge compliance by whether an auditor can sample controlled records directly wi
 
 Judge improvement by whether review findings become owned changes targeting a named cost category.
 
-Verification needs a fresh observation, not a memory of the action just taken. Reopen the record for the cost of quality ledger and improvement actions and compare the before value, the decision made, and the after value in the same fields. Check persistence as well as the immediate result: an agreement stored in the wrong place, a revised date that never reached the shared schedule, or a stakeholder note filed under the wrong group will pass a quick glance and fail at the next review. Look sideways at neighbours too. If a plan changed, confirm the related register, backlog, or communication list still points at the current version. Record the exact source consulted, the date, and the field that proved success, so a reviewer can repeat the check without asking you to reconstruct the reasoning. That habit turns a plausible answer into evidence, and evidence is what scenario options reward when two choices sound helpful but only one matches the stated goal, constraint, and moment in the project life cycle.
 
-## How it works in practice
+## Weighing prevention against failure costs
 
 Optimise dashboard quality cost, close the compliance filing gap, and convert reviews into improvement actions.
 
@@ -82,7 +81,7 @@ The ledger makes the optimisation argument arithmetic instead of rhetorical. Ext
 | Internal failure | 45000 | Rework still high |
 | External failure | 60000 | Dominant, attack first |
 
-## Common pitfalls
+## Where project plans break down
 
 - **Debating quality without the ledger.** Anecdotes protect favourite activities while the dominant cost hides.
 - **More prevention everywhere.** Spend beyond marginal benefit raises total cost while feeling virtuous.
@@ -90,18 +89,27 @@ The ledger makes the optimisation argument arithmetic instead of rhetorical. Ext
 - **Reviews that file findings.** Unconverted review output is improvement theatre with minutes attached.
 - **Ignoring waste costs.** Rework hours and repeat runs belong in quality economics.
 
-## Exam focus
+:::predict Finance questions why the project budgets extra time for automated testing, peer review, and AI bias checks before launch. How does Cost of Quality (COQ) justify it?
+Prevention and appraisal costs (cost of conformance) are far lower than internal and external **failure costs** (rework, production outages, regulatory fines, customer churn, and reputational damage) incurred when defects escape.
+:::
 
+:::warning Verify compliance alongside product defects
+A deliverable can pass every functional test yet fail accessibility, privacy, or sustainability standards. Include compliance criteria explicitly in quality checklists and audits.
+:::
+
+### Balancing prevention budgets with risk exposure
+
+Match quality investment proportionally to the cost of failure. A patient-safety device or regulated financial ledger demands rigorous verification, traceability, and independent audits, whereas a disposable internal prototype can favor lighter exploratory checks without compromising core security or privacy boundaries.
+
+### Close the audit gap and test the quality investment
+
+The quality lead owns the cost ledger and the corrective-action record. The release manager owns the new controlled-system filing check, and the calibration-record custodian owns moving the email-thread history into that system. Before the next release gate, the custodian must link each change-history entry to its calibration record, while access control prevents untracked edits. The auditor should be able to select a sample from the controlled location and follow it without asking a team member to export email. This closes the evidence-system defect rather than merely restating that the calibration records themselves were complete.
+
+The ledger is the baseline for the prevention decision: 20,000 prevention plus 30,000 appraisal, 45,000 internal failure, and 60,000 external failure, for 155,000 total annual cost. The lead may move 15,000 into design review and automated reconstruction checks, but should not claim a saving before observing results. The automation owner records which dashboard releases receive the checks; the quality lead records escaped defects, rework, hospital support and credits, and repeat-run waste against the same category definitions. At the next quarterly review, compare the four categories with this baseline and check whether the combined internal and external failure cost fell by more than the added 15,000. If the measured reduction does not exceed the spend, revise the intervention instead of preserving it because it was approved. Record review findings as actions with an owner, due date, target category, and next measurement date. The closeout evidence is therefore a controlled audit trail, the released checks, and a comparable ledger, not a generic statement that quality improved.
+
+:::exam-lens What the July 2026 ECO tests
 - Total all four cost of quality categories and optimise at the margin.
 - Include waste, rework, and clinician time in quality cost, with sustainability effects stated.
 - Hold compliance evidence in controlled systems sampled directly by auditors.
 - Convert review findings into owned improvements targeting named cost categories, then remeasure.
-
-## Summary
-
-- Cost of quality makes optimisation a numbers problem: keep the named owner, the current evidence, and the next review point together in one record.
-- Sustainability enters the quality cost picture: keep the named owner, the current evidence, and the next review point together in one record.
-- Regulatory compliance needs controlled evidence, not email: keep the named owner, the current evidence, and the next review point together in one record.
-- Continuous improvement comes from review evidence: keep the named owner, the current evidence, and the next review point together in one record.
-- Work the cost of quality ledger and improvement actions in a fixed order: observe, decide with the right people, record, then verify with a fresh read.
-- Choose the option that protects the project objective and the people who must use the result, not the option that merely looks active.
+:::
