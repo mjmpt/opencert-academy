@@ -1,107 +1,106 @@
 ---
 id: clf-l-1.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
 lang: it
-title: "Pianificare una migrazione: l'AWS CAF e le strategie di migrazione"
-summary: "I vantaggi del passaggio ad AWS, le sei prospettive dell'AWS CAF, le sette strategie di migrazione più comuni e i servizi che spostano server, database e grandi insiemi di dati."
+title: "Pianificare una migrazione: AWS CAF e le strategie di migrazione"
+summary: "I vantaggi del passaggio ad AWS, le sei prospettive dell'AWS CAF, le sette strategie comuni di migrazione e i servizi che trasferiscono server, database e grandi volumi di dati."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html
+    title: "An Overview of the AWS Cloud Adoption Framework (AWS whitepaper)"
+    checked: 2026-11-24
+    expect: ["AWS Cloud Adoption Framework (AWS CAF)"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: 2026-11-24
+    expect: ["Rehost", "Replatform", "Refactor", "Retire", "Retain", "Relocate", "Repurchase"]
+  - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
+    title: "What is AWS Transform MGN? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["continuous block-level replication"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-from-vmware-to-the-aws-cloud/introduction.html
+    title: "Transitioning from VMware to the AWS Cloud (AWS Prescriptive Guidance)"
+    checked: 2026-12-24
+    expect: ["no longer resold by AWS", "available through Broadcom"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Piano di uscita dal data center in 18 mesi
+Un gruppo ospedaliero deve liberare un data center obsoleto da 220 server prima della scadenza del contratto di locazione tra 18 mesi. Il parco macchine unisce 60 VM VMware, 92 applicazioni Java Linux interne, 24 server PostgreSQL autogestiti, suite legacy di posta e HR, 6 sistemi di laboratorio collegati via cavo a dispositivi clinici locali e 18 server dimenticati senza accessi da due anni. Un'uscita ordinata richiede allineamento organizzativo tramite l'**AWS Cloud Adoption Framework (AWS CAF)**, classificazione di ogni app nelle **7 R** e i servizi di migrazione AWS corretti.
+:::
 
-Un gruppo ospedaliero ha 220 server in un vecchio data center il cui contratto scade tra 18 mesi. Alcune applicazioni sono pacchetti di fornitori con licenze annuali. Altre sono applicazioni Java interne su Linux. Un cluster VMware esegue circa 60 piccole macchine virtuali. Alcuni sistemi non hanno avuto accessi da anni. Il CIO chiede un piano di migrazione che copra persone, budget e rischi, non solo i server, e vuole che ogni applicazione sia collocata in una categoria chiara prima della riunione del comitato di guida del mese prossimo.
+## Le sei prospettive dell'AWS Cloud Adoption Framework (AWS CAF)
 
-## Cosa è necessario sapere
+I piani tecnici di migrazione spesso si bloccano su budget, formazione o approvazione dei rischi. L'**AWS CAF** struttura la trasformazione cloud in **sei prospettive** (tre capacità di **Business** e tre capacità **Tecniche**) lungo quattro fasi (**Envision, Align, Launch, Scale**):
 
-### Perché migrare
+| Gruppo | Prospettiva CAF | Stakeholder tipici | Obiettivo principale |
+|---|---|---|---|
+| **Business** | **Business** | CEO, CFO, product owner | Garantire che gli investimenti cloud accelerino i risultati aziendali (ricavi, riduzione rischi, ESG, efficienza operativa) |
+| **Business** | **People** | HR, team lead, personale | Collegare tecnologia e business tramite **formazione**, competenze, nuovi ruoli, cultura e gestione del cambiamento organizzativo |
+| **Business** | **Governance** | CIO, program manager, risk officer | Gestione finanziaria cloud, priorità di portafoglio, monitoraggio dei benefici, controlli di rischio e conformità |
+| **Tecnico** | **Platform** | Architetti, ingegneri di piattaforma | Landing zone multi-account, networking, pattern riutilizzabili, pipeline CI/CD |
+| **Tecnico** | **Security** | CISO, ingegneri della sicurezza | Identità, rilevamento, protezione di infrastruttura e dati, risposta agli incidenti |
+| **Tecnico** | **Operations** | Team Ops e SRE | Monitoraggio, osservabilità, gestione incidenti ed eventi, patching, resilienza |
 
-L'esame chiede di capire i vantaggi del passaggio ad AWS, non solo i meccanismi. AWS elenca vantaggi dell'adozione del cloud come la riduzione del rischio aziendale, il miglioramento delle prestazioni ambientali, sociali e di governance (ESG), l'aumento dei ricavi e una maggiore efficienza operativa. Nel caso dell'ospedale, la fine del contratto del data center è il fattore scatenante, ma il caso di business è una consegna più rapida dei nuovi servizi ai pazienti, meno interruzioni e meno tempo del personale dedicato all'hardware.
+## Le sette strategie di migrazione (le 7 R)
 
-### L'AWS Cloud Adoption Framework (AWS CAF)
+Dopo l'analisi del portafoglio, classifichi ogni applicazione in una delle sette strategie in base a valore di business, scadenza e sforzo di refactoring:
 
-L'**AWS CAF** organizza le indicazioni di AWS per una trasformazione cloud in **sei prospettive**. Ogni prospettiva raggruppa capacità e ha i propri stakeholder. Una migrazione che pianifica solo la parte tecnica di solito si blocca su budget, competenze o governance.
+| Strategia | Soprannome / significato | Impegno | Esempio nel portafoglio ospedaliero |
+|---|---|---|---|
+| **Rehost** | *Lift and shift* (spostare i server così come sono su EC2) | Basso / rapido | 92 server Java Linux interni spostati rapidamente prima della scadenza del contratto |
+| **Relocate** | *Lift and shift a livello hypervisor* (spostare un cluster VMware verso una destinazione supportata senza modificare le VM) | Minima modifica applicativa | Valutare se le 60 piccole VM VMware possano spostarsi intatte dopo conferma della destinazione |
+| **Replatform** | *Lift, tinker, and shift* (adottare servizi gestiti senza riscrivere il codice centrale) | Medio | 24 database PostgreSQL autogestiti spostati su **Amazon RDS** |
+| **Refactor** | *Re-architect* (riprogettare in modo cloud-native con serverless/container per agilità e scala) | Alto | API centrale di prenotazione visite riprogettata nella Fase 2 |
+| **Repurchase** | *Drop and shop* (sostituire software interno o legacy con un servizio SaaS) | Medio | Pacchetti legacy di posta e HR sostituiti con SaaS |
+| **Retain** | *Revisit* (mantenere on-premises per ora a causa di vincoli hardware o conformità) | Nessuno ora | 6 sistemi di laboratorio collegati fisicamente ai dispositivi clinici locali |
+| **Retire** | Dismettere sistemi inutilizzati dopo approvazione del proprietario | Nessuna migrazione | Verificare dipendenze e conservazione per 18 server di reportistica prima dello spegnimento |
 
-| Prospettiva | Stakeholder | Esempio di preoccupazione |
-|---|---|---|
-| **Business** | CEO, CFO, responsabili di business | Spesa cloud collegata ai risultati aziendali |
-| **People** | HR, responsabili di team, personale | Formazione, nuovi ruoli, cultura e gestione del cambiamento |
-| **Governance** | CIO, responsabili di programma, responsabili del rischio | Portafoglio, budget, monitoraggio dei benefici, rischio e conformità |
-| **Platform** | Architetti, ingegneri | Landing zone, rete, ambienti, pattern |
-| **Security** | CISO, team di sicurezza | Identità, rilevamento, protezione dei dati, risposta agli incidenti |
-| **Operations** | Team di operations e supporto | Monitoraggio, gestione degli incidenti, patch, capacità |
+## Associare i servizi di migrazione AWS ai carichi di lavoro
 
-Business, people e governance sono le capacità di business. Platform, security e operations sono le capacità tecniche. Il CAF descrive anche gli ambiti di trasformazione (tecnologia, processo, organizzazione e prodotto) e un insieme di fasi: envision, align, launch e scale.
-
-### Le sette strategie di migrazione
-
-AWS Prescriptive Guidance elenca sette strategie di migrazione comuni, spesso chiamate le 7 R. Se ne sceglie una per ogni applicazione, dopo averne valutato valore, costo e rischio.
-
-| Strategia | Che cosa succede | Sforzo tipico |
-|---|---|---|
-| **Rehost** (lift and shift) | Il server viene spostato così com'è su Amazon EC2 | Basso; è il percorso più rapido |
-| **Relocate** | Un intero ambiente VMware viene spostato su VMware Cloud on AWS senza modifiche alle VM | Basso |
-| **Replatform** (lift and reshape) | Si apportano piccole modifiche per usare un servizio gestito, per esempio un database su Amazon RDS | Medio |
-| **Refactor** (re-architect) | L'applicazione viene riprogettata per usare funzionalità cloud native come serverless o container | Alto; il massimo beneficio nel lungo periodo |
-| **Repurchase** (drop and shop) | L'applicazione viene sostituita con un prodotto SaaS | Medio; si spostano licenza e dati |
-| **Retain** (revisit) | La si mantiene dove si trova per ora, spesso per una dipendenza o un investimento recente | Nessuno per ora |
-| **Retire** | La si spegne perché nessuno ne ha bisogno | Minimo; fa risparmiare subito |
-
-### Servizi che spostano carichi di lavoro e dati
-
-- **AWS Transform MGN** (in precedenza AWS Application Migration Service) esegue la replica continua a livello di blocco dei server di origine verso AWS. Si avviano istanze di test, si verificano e poi si esegue il cutover. È il servizio principale per il rehost. Il materiale di studio più vecchio usa il nome precedente.
-- **AWS Database Migration Service (AWS DMS)** sposta i database con tempi di fermo minimi, tra motori uguali o diversi. La sorgente resta online durante lo spostamento.
-- **AWS DataSync** copia dati di file via rete dallo storage locale ai servizi di storage AWS come Amazon S3 e Amazon EFS.
-
-## Come funziona nella pratica
-
-Il responsabile della migrazione svolge un'attività di discovery e riporta i 220 server in un foglio del portafoglio.
+- **AWS Transform MGN** (in precedenza *AWS Application Migration Service*): **replica continua a livello di blocco** di server fisici, virtuali o cloud verso AWS per migrazioni **Rehost** con fermi minimi e test rapidi di cutover.
+- **AWS Database Migration Service (AWS DMS)**: migra database relazionali e NoSQL (omogenei o eterogenei) mantenendo attivo il database sorgente fino al cutover finale.
+- **AWS DataSync**: trasferimento file online automatizzato e accelerato tra storage NFS/SMB locale e **Amazon S3**, **Amazon EFS** o **Amazon FSx**.
 
 ```text
-Portafoglio applicazioni (220 server)
-
-Gruppo       Numero  Esempi                             Strumento
-Retire         18    Vecchi server di reportistica, senza accessi  nessuno, archiviare prima i dati
-Retain          6    Sistema di laboratorio legato a dispositivi locali  resta, rivedere nel secondo anno
-Relocate       60    Cluster VMware (VM piccole)        VMware Cloud on AWS
-Rehost         92    Applicazioni Java interne su Linux AWS Transform MGN
-Replatform     24    Server PostgreSQL gestiti in proprio  Amazon RDS, AWS DMS
-Repurchase     12    Vecchi pacchetti di posta e HR     prodotti SaaS
-Refactor        8    API per la prenotazione degli appuntamenti  riprogettazione serverless, fase 2
-
-Piano per ondate
-  Ondata 1: retire (libera licenze e spazio nel rack)
-  Ondata 2: rehost e relocate (rispetta la scadenza del contratto)
-  Ondata 3: replatform e repurchase
-  Ondata 4: refactor dopo l'uscita dal data center
+Sequenza di migrazione in 4 ondate dell'ospedale:
+- Ondata 1 (Retire):                Verificare dipendenze, conservazione e approvazioni per i 18 candidati, poi dismettere
+- Ondata 2 (Rehost + Relocate):     AWS Transform MGN per 92 server Java; 60 VM VMware solo se confermata destinazione supportata
+- Ondata 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS per 24 DB PostgreSQL + SaaS per email/HR
+- Ondata 4 (Refactor + Retain):     Modernizzare l'API di prenotazione dopo l'uscita; mantenere 6 sistemi di laboratorio
 ```
 
-### Cutover per un server rehostato
+## Impostare un cutover reversibile della prima ondata con prove misurabili
 
-Per ogni server Java, il team installa l'agente di replica. AWS Transform MGN copia i dischi in modo continuo su un'area di staging nell'account di destinazione. Il team avvia un'istanza di test, verifica l'applicazione e pianifica il cutover in una finestra di modifica. Al cutover, la replica si allinea, il team avvia l'istanza finale, aggiorna il DNS e tiene il server di origine spento ma integro per un periodo di rollback.
+Il numero di macchine VMware identifica un candidato per Relocate, ma il team deve confermare la destinazione prima di inserirla nel calendario approvato. AWS ha smesso di vendere nuovi abbonamenti e rinnovi di VMware Cloud on AWS tramite AWS. Per un accordo esistente supportato, verifichi condizioni del fornitore, capacità di destinazione e connettività. Se il percorso Relocate non è disponibile, valuti le VM per un Rehost individuale o un'altra strategia adatta.
 
-### Coprire la parte relativa alle persone
+La prima applicazione dovrebbe essere abbastanza piccola per imparare e abbastanza rilevante per testare il processo. In questo portafoglio il team può scegliere un servizio interno di reportistica a basso rischio tra i 92 server Java Linux, dopo aver confermato che il proprietario non lo consideri un sistema da dismettere. AWS Transform MGN può replicare continuamente i server sorgente supportati per un percorso Rehost. Il team deve comunque verificare rete, gruppi di sicurezza, identità, licenze, DNS e dipendenze applicative prima di dichiarare pronta la destinazione.
 
-Usando la prospettiva People, HR e i responsabili di team pianificano la formazione per il personale delle operations prima dell'ondata 2. La prospettiva Governance imposta un budget per ogni ondata e un beneficio da monitorare, come le ore risparmiate nella gestione delle patch. La prospettiva Security definisce la struttura degli account e il logging prima che si sposti il primo server. È questo che il CIO intendeva con "non solo i server".
+Prima di una finestra di modifica registri una baseline: volume tipico delle richieste, tasso di errore, tempi di risposta, eventuale ritardo del database e ultimo backup riuscito. Definisca una breve checklist di convalida che controlli salute del servizio, una lettura rappresentativa, una scrittura di test autorizzata e l'integrazione a valle prevista. Mantenga disponibile il carico sorgente durante la prima fase di convalida se il piano lo consente. Il cutover è accettato solo quando la destinazione supera gli stessi controlli e il proprietario conferma il flusso di business, non semplicemente quando la VM si avvia.
 
-## Errori comuni
+Ad esempio, il change board può richiedere 30 minuti di salute stabile, latenza al 95° percentile sotto 500 millisecondi, nessun aumento superiore a 0,5 punti percentuali negli errori e una transazione di test riuscita. Sono soglie specifiche dello scenario, non garanzie AWS. Se la soglia fallisce, interrompa il traffico produttivo, raccolga log e stato di replica e riporti DNS o routing alla sorgente secondo il piano approvato. Il metodo esatto di rollback dipende dall'applicazione e dal fatto che siano già iniziate scritture sulla destinazione: quando due sistemi accettano scritture, un semplice ritorno DNS può creare dati divergenti.
 
-- **Fare il rehost di tutto per impostazione predefinita.** Il rehost è rapido, ma alcune applicazioni conviene dismetterle o sostituirle, il che fa risparmiare di più.
-- **Confondere relocate con rehost.** Relocate sposta un intero parco VMware su VMware Cloud on AWS senza toccare le VM. Il rehost sposta i singoli server su EC2.
-- **Pianificare solo le prospettive tecniche.** La formazione saltata e la mancanza di un responsabile del budget bloccano le migrazioni tanto quanto i problemi tecnici.
-- **Confondere i servizi di migrazione.** La replica dei server è AWS Transform MGN. I database sono AWS DMS. I dati di file via rete sono AWS DataSync.
-- **Dimenticare retain.** Mantenere per ora un'applicazione in locale è una decisione valida e documentata.
+Dopo la finestra confronti metriche di sorgente e destinazione e conservi le prove nel registro di migrazione. Verifichi che il backup di destinazione sia completato, che gli allarmi raggiungano il team operativo e che gli accessi seguano il minimo privilegio. Non dismetta immediatamente la sorgente solo perché la nuova istanza è sana. Un periodo di osservazione definito e un esercizio di ripristino riuscito rendono più sicuro il rilascio della vecchia capacità.
 
-## Focus sull'esame
+Le prospettive CAF trasformano il cutover in una modifica coordinata anziché in una semplice copia di server. I responsabili Platform dimostrano che landing zone, rotte e controlli di account sono pronti. Security valida identità, log, crittografia e risposta agli incidenti. Operations aggiorna allarmi e runbook. Business e Governance confermano obiettivo di servizio, budget, rischio e metriche di beneficio. People si assicura che il team operativo abbia esercitato il nuovo flusso.
 
-- Elencare le sei prospettive dell'AWS CAF e distinguere quelle di business da quelle tecniche.
-- Collegare una breve descrizione a una delle sette strategie di migrazione.
-- Riconoscere i vantaggi dell'adozione del cloud elencati da AWS, come un rischio aziendale minore e una migliore efficienza operativa.
-- Scegliere il servizio giusto per spostare server, database o dati di file.
-- Sapere che la prospettiva People copre formazione, ruoli e gestione del cambiamento.
+:::predict Preveda prima di controllare: un responsabile di migrazione pianifica di spostare un cluster di 60 VM VMware direttamente su **VMware Cloud on AWS** senza modificare sistemi operativi guest o applicazioni, e di spostare un server MySQL autogestito su **Amazon RDS** senza cambiare il codice applicativo. Indichi esattamente entrambe le strategie delle 7 R.
+**1. Relocate** (spostare un intero cluster VMware a livello hypervisor verso VMware Cloud on AWS). **2. Replatform** (applicare ottimizzazioni cloud mirate come il passaggio a Amazon RDS senza riscrivere il codice centrale).
+:::
 
-## Riepilogo
+:::warning Trappole comuni sulle strategie di migrazione
+- **Confondere Rehost con Relocate**: **Rehost** sposta singoli server su EC2 (spesso con AWS Transform MGN); **Relocate** sposta una piattaforma VMware o container a livello hypervisor/infrastruttura (come VMware Cloud on AWS).
+- **Dimenticare la prospettiva People**: formazione, nuovi ruoli cloud e gestione del cambiamento organizzativo appartengono alla prospettiva **People** (gruppo Business).
+- **Ignorare Retire e Retain**: spegnere server inutilizzati fa risparmiare subito, e mantenere sistemi vincolati all'hardware è una scelta architetturale valida e consapevole.
+:::
 
-- L'AWS CAF raggruppa le indicazioni per l'adozione in sei prospettive: business, people, governance, platform, security e operations.
-- Le sette strategie sono rehost, relocate, replatform, refactor, repurchase, retain e retire.
-- Ogni applicazione riceve una propria strategia dopo la valutazione di valore, sforzo e rischio.
-- AWS Transform MGN esegue il rehost dei server con replica continua a livello di blocco; AWS DMS sposta i database con pochi fermi.
-- Un piano di migrazione copre persone, budget e governance oltre ai server.
+:::exam-lens Punti di verifica CLF-C02 Dominio 1 (clf-1.3)
+- Separi le **tre prospettive CAF Business** (**Business, People, Governance**) dalle **tre prospettive Tecniche** (**Platform, Security, Operations**).
+- Associ chiaramente ogni scenario a tutte le **7 R**: **Rehost**, **Relocate**, **Replatform**, **Refactor**, **Repurchase**, **Retain** e **Retire**.
+- Associ gli strumenti di migrazione: **AWS Transform MGN** (server tramite replica continua a livello di blocco), **AWS DMS** (database con fermo minimo) e **AWS DataSync** (trasferimenti file online verso S3/EFS/FSx).
+:::

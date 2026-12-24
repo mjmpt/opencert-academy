@@ -1,128 +1,169 @@
 ---
 id: clf-l-3.5
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.5]
 lang: it
-title: "Rete su AWS: VPC, subnet, security group, network ACL e Route 53"
-summary: "Come è strutturata una VPC, come il traffico raggiunge subnet pubbliche e private, la differenza tra security group con stato e network ACL senza stato, e come DNS e servizi di edge instradano gli utenti."
+title: "Networking su AWS: VPC, subnet, Security Groups, Network ACLs e Route 53"
+summary: "Com'è strutturata una VPC, come il traffico raggiunge subnet pubbliche e private, la differenza tra Security Groups stateful e Network ACLs stateless e come DNS e servizi edge instradano gli utenti."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+    title: "What is Amazon VPC? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["subnet", "internet gateway"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    title: "Control traffic to your AWS resources using security groups (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateful"]
+  - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+    title: "Control subnet traffic with network access control lists (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["stateless"]
+  - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
+    title: "What is Amazon Route 53? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["DNS", "health checking"]
+  - url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+    title: "What is AWS Global Accelerator? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["static IP addresses"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpcs.html
+    title: "describe-vpcs (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes your VPCs", "VpcId"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Progettazione architettura VPC per un portale SaaS
+Un'azienda SaaS sta costruendo la propria VPC di produzione in `eu-west-1` con quattro regole ferme: i clienti raggiungono `portal.example.com` con failover DNS automatico, un intervallo IP ostile (`203.0.113.0/24`) deve essere bloccato esplicitamente al perimetro della subnet, i server web si trovano in subnet private scaricando patch del sistema operativo in uscita e il database PostgreSQL non ha alcuna esposizione a internet. Stratificare **Route 53**, **subnet pubbliche e private**, **NAT Gateway**, **Network ACLs** e **Security Groups** soddisfa ogni requisito con chiarezza.
+:::
 
-Un'azienda SaaS sta spostando il portale clienti su AWS. I server web devono essere raggiungibili da internet tramite un load balancer. Il database non deve mai essere raggiungibile da internet. I server di database hanno comunque bisogno di scaricare le patch del sistema operativo. Il team di sicurezza vuole anche bloccare un intervallo di IP ostili su tutta la subnet web, dopo un attacco il mese scorso, e il team di prodotto vuole che i clienti raggiungano il portale su `portal.example.com` con failover automatico se il sito principale non è disponibile. L'ingegnere di rete disegna il progetto prima che inizi il ticket di realizzazione.
+## Seguire il traffico attraverso un'architettura Amazon VPC
 
-## Cosa è necessario sapere
+Una **Amazon VPC** copre una singola **Regione AWS** con un blocco CIDR scelto (come `10.0.0.0/16`), suddiviso in **subnet** in cui **ogni subnet risiede esattamente in una Availability Zone**.
 
-### Amazon VPC
-
-Una **virtual private cloud (VPC)** è una rete virtuale isolata logicamente in una Regione, con un intervallo di indirizzi IP scelto dall'utente, per esempio `10.0.0.0/16`. Al suo interno si creano **subnet**, ciascuna con una parte dell'intervallo. **Ogni subnet risiede in una sola Availability Zone**, quindi un progetto altamente disponibile usa subnet in almeno due AZ.
-
-| Componente | Ruolo |
-|---|---|
-| **Subnet** | Un intervallo di indirizzi IP in una AZ in cui collocare le risorse |
-| **Route table** | Regole che decidono dove va il traffico di una subnet |
-| **Internet gateway** | Collega la VPC a internet in entrambe le direzioni |
-| **NAT gateway** | Permette alle istanze nelle subnet private di avviare connessioni verso internet in uscita, bloccando le connessioni avviate dall'esterno |
-| **VPC endpoint** | Connessione privata dalla VPC a servizi AWS come S3, senza passare da internet |
-
-### Subnet pubbliche e private
-
-- Una **subnet pubblica** ha un percorso verso un internet gateway. Vi vanno i load balancer e i bastion host.
-- Una **subnet privata** non ha percorsi verso un internet gateway. Vi vanno i server applicativi e i database. Se hanno bisogno di accesso in uscita, per esempio per scaricare le patch, la loro route table invia il traffico internet a un NAT gateway in una subnet pubblica.
-
-### Security group e network ACL
-
-| | Security group | Network ACL |
-|---|---|---|
-| Si applica a | Istanza o interfaccia di rete | Subnet |
-| Stato | **Con stato**: il traffico di risposta è consentito automaticamente | **Senza stato**: il traffico di risposta richiede una regola propria |
-| Regole | Solo regole di consenso | Regole di consenso e di rifiuto |
-| Valutazione | Tutte le regole valutate insieme | Regole valutate in ordine numerico, vince la prima corrispondenza |
-| Predefinito | Nuovo gruppo: nessun traffico in entrata, tutto in uscita consentito | La ACL predefinita consente tutto il traffico in entrata e in uscita |
-| Uso tipico | "Il database accetta la porta 5432 solo dal security group web" | "Rifiutare 203.0.113.0/24 per tutta la subnet" |
-
-I security group sono il controllo principale. Le network ACL aggiungono uno strato a livello di subnet, per esempio per rifiutare un intervallo di indirizzi, cosa che i security group non possono fare perché non hanno regole di rifiuto.
-
-### Collegamento tra reti
-
-- Il **VPC peering** collega in modo privato due VPC. Il peering non è transitivo: se A è in peering con B e B con C, A non può raggiungere C passando da B.
-- **AWS Transit Gateway** funge da hub che collega molte VPC e reti on-premises.
-- **AWS Site-to-Site VPN** e **AWS Direct Connect** collegano un data center o un ufficio ad AWS, trattati nella lezione sulla distribuzione.
-- **AWS PrivateLink** espone un servizio in modo privato ad altre VPC.
-
-### DNS e rete di edge
-
-- **Amazon Route 53** è un servizio DNS altamente disponibile. Registra i nomi di dominio, risponde alle query DNS ed esegue **controlli di integrità**. Le politiche di instradamento includono semplice, ponderato, basato sulla latenza, failover e geolocalizzazione.
-- **Amazon CloudFront** è la rete di distribuzione dei contenuti che memorizza i contenuti nelle edge location.
-- **AWS Global Accelerator** fornisce all'applicazione due **indirizzi IP statici** e invia il traffico degli utenti sulla rete globale di AWS fino all'endpoint integro più vicino. Aiuta le applicazioni non HTTP e gli utenti che hanno bisogno di indirizzi IP fissi.
-
-| Servizio | Opera a | Ideale per |
-|---|---|---|
-| Route 53 | DNS | Nomi, failover basato sullo stato di salute, instradamento per latenza |
-| CloudFront | Cache HTTP ai margini della rete | Contenuti web statici e dinamici vicini agli utenti |
-| Global Accelerator | Livello di rete, IP anycast statici | Failover rapido tra Regioni, applicazioni TCP o UDP |
-
-## Come funziona nella pratica
-
-L'ingegnere di rete documenta la struttura.
-
-```text
-VPC portal-prod  10.0.0.0/16  eu-west-1
-
-Subnet            AZ          CIDR          Route 0.0.0.0/0 to   Holds
-public-a          eu-west-1a  10.0.0.0/24   internet gateway     ALB, NAT gateway
-public-b          eu-west-1b  10.0.1.0/24   internet gateway     ALB
-app-a             eu-west-1a  10.0.10.0/24  NAT gateway          web servers
-app-b             eu-west-1b  10.0.11.0/24  NAT gateway          web servers
-db-a              eu-west-1a  10.0.20.0/24  none                 database primary
-db-b              eu-west-1b  10.0.21.0/24  none                 database standby
-
-Security groups
-  sg-alb   inbound 443 from 0.0.0.0/0
-  sg-web   inbound 8080 from sg-alb only
-  sg-db    inbound 5432 from sg-web only
-Network ACL on public subnets
-  rule 90  deny all from 203.0.113.0/24
-  rule 100 allow all (default behavior kept)
+```oca-walkthrough
+{
+  "id": "clf-l-3-5-vpc-traffic-flow",
+  "mode": "flow",
+  "platform": "Amazon VPC Multi-Tier Networking",
+  "title": "Come Route 53, IGW, Network ACLs, Security Groups e NAT Gateway proteggono un'app a 3 livelli",
+  "caption": "Route 53 risolve il nome host verso l'ALB pubblico configurato. L'Internet Gateway trasporta il traffico pubblico, le Network ACLs filtrano ai confini della subnet e i Security Groups stateful limitano l'accesso da ALB ad applicazione e database. I server privati possono aprire connessioni in uscita tramite il NAT Gateway.",
+  "trademark": "Diagramma architetturale originale di OpenCert Academy basato sulla documentazione AWS. Amazon Web Services e AWS sono marchi di Amazon.com, Inc. o delle sue affiliate. OpenCert Academy non è affiliata né approvata da Amazon Web Services.",
+  "nodes": [
+    { "id": "r53", "role": "DNS globale", "label": "Route 53 + IGW" },
+    { "id": "pub", "role": "Subnet pubblica", "label": "NACL + ALB + NAT GW" },
+    { "id": "app", "role": "Subnet privata", "label": "Livello App (SG consente ALB)" },
+    { "id": "db", "role": "Subnet isolata", "label": "Livello DB (solo porta 5432)" }
+  ],
+  "edges": [
+    { "from": "r53", "to": "pub", "label": "HTTPS 443" },
+    { "from": "pub", "to": "app", "label": "SG a SG 8080" },
+    { "from": "app", "to": "db", "label": "SG a SG 5432" }
+  ],
+  "steps": [
+    {
+      "label": "1. Risolvere portal.example.com con failover basato su health check (Route 53 + IGW)",
+      "note": "Route 53 restituisce la risposta DNS configurata per l'ALB. Quando il primario fallisce la valutazione di salute, il failover può restituire il record secondario. I client si connettono all'ALB pubblico tramite l'Internet Gateway (IGW).",
+      "activeNodes": ["r53"],
+      "states": { "r53": "Health check = Sano" },
+      "badge": "Le subnet pubbliche hanno una rotta 0.0.0.0/0 -> IGW"
+    },
+    {
+      "label": "2. Negare esplicitamente un CIDR ostile al bordo della subnet (Network ACL)",
+      "note": "Poiché i Security Groups supportano solo regole Allow, aggiunga la regola stateless 90 (Deny 203.0.113.0/24) prima della regola 100 (Allow all) sulle subnet pubbliche che ospitano ALB e NAT Gateway.",
+      "activeNodes": ["r53", "pub"],
+      "activeEdge": "r53->pub",
+      "states": { "pub": "Regola 90 blocca attaccante" },
+      "badge": "Le NACL sono stateless, a livello subnet, numerate e supportano Deny esplicito"
+    },
+    {
+      "label": "3. Concatenare Security Groups stateful e instradare patch via NAT Gateway",
+      "note": "La subnet privata applicativa non ha rotta diretta verso l'IGW. La sua rotta 0.0.0.0/0 punta al NAT Gateway per consentire connessioni in uscita come gli aggiornamenti OS. Il NAT Gateway non filtra per scopo. sg-web consente in ingresso 8080 solo da sg-alb.",
+      "activeNodes": ["pub", "app"],
+      "activeEdge": "pub->app",
+      "states": { "app": "Solo uscita via NAT GW" },
+      "badge": "I Security Groups sono stateful (traffico di ritorno consentito automaticamente)"
+    },
+    {
+      "label": "4. Isolare il database in subnet private senza accesso internet",
+      "note": "Le subnet DB non hanno alcuna rotta verso internet; sg-db accetta la porta 5432 esclusivamente da sg-web. Usi VPC Endpoints quando le subnet private devono raggiungere S3 o DynamoDB senza passare da internet.",
+      "activeNodes": ["app", "db"],
+      "activeEdge": "app->db",
+      "states": { "db": "Zero rotte internet" },
+      "badge": "Difesa in profondità: routing privato + Security Groups concatenati"
+    }
+  ]
+}
 ```
 
-### Perché il database è sicuro
+## Security Groups contro Network ACLs (tabella essenziale CLF-C02)
 
-Le subnet del database non hanno alcun percorso verso internet, quindi nulla su internet può raggiungerle. Anche all'interno della VPC, il security group del database accetta la porta 5432 solo dalle istanze del security group web. Due livelli indipendenti proteggono il database. I server web nelle subnet applicative scaricano le patch tramite il NAT gateway, ma nessuno dall'esterno può avviare una connessione verso di loro.
+| Caratteristica | Security Group | Network ACL (NACL) |
+|---|---|---|
+| **Si applica a** | **Istanza / ENI** | **Subnet** |
+| **Stato** | **Stateful** (traffico di ritorno consentito automaticamente) | **Stateless** (occorre consentire esplicitamente le porte effimere di ritorno) |
+| **Tipi di regole** | **Solo regole Allow** (impossibile negare esplicitamente un IP) | **Regole Allow E Deny** |
+| **Ordine di valutazione** | Valuta **tutte le regole** insieme | Valuta in **ordine numerico crescente** (vince la prima corrispondenza) |
+| **Comportamento predefinito** | Un nuovo SG nega tutto l'ingresso e consente tutta l'uscita | La NACL predefinita consente tutto l'ingresso e tutta l'uscita |
 
-### Blocco dell'intervallo ostile
+## Servizi di rete tra VPC, DNS ed Edge
 
-I security group non possono rifiutare, quindi l'ingegnere aggiunge la regola 90 alla network ACL delle subnet pubbliche. Poiché le regole delle ACL vengono valutate in ordine, il rifiuto alla regola 90 si applica prima del consenso alla regola 100.
+| Servizio | Ambito / livello | Compito principale |
+|---|---|---|
+| **VPC Peering** | Collegamento privato 1:1 tra due VPC | Routing privato a bassa latenza (**non transitivo**: A-B e B-C non collega A-C) |
+| **AWS Transit Gateway** | Hub di rete regionale centrale | Collega decine o centinaia di VPC e collegamenti locali VPN/Direct Connect senza mesh complessi |
+| **VPC Endpoints / AWS PrivateLink** | Connessione privata sul backbone AWS | Raggiungere S3, DynamoDB o servizi partner in privato senza IGW né NAT Gateway |
+| **Amazon Route 53** | DNS globale e registrar di domini | Registrazione domini, routing DNS (semplice, pesato, latenza, failover, geolocalizzazione) e **health check** |
+| **Amazon CloudFront** | Caching CDN HTTP/HTTPS al bordo | Memorizza in cache contenuti web e media nelle Edge Location vicino agli utenti globali |
+| **AWS Global Accelerator** | Livello rete (TCP/UDP) con **2 indirizzi IP anycast statici** | Routing globale rapido e deterministico con failover istantaneo sul backbone AWS per carichi non HTTP o IP fissi |
 
-### DNS con failover
+Confermi l'identità della VPC e il CIDR primario con una lettura mirata:
 
-In Route 53 l'ingegnere crea un record di failover per `portal.example.com`. Il record primario punta al load balancer in eu-west-1 con un controllo di integrità; il secondario punta a una pagina statica di manutenzione in un'altra Regione. Se il controllo di integrità fallisce, Route 53 risponde con il secondario.
-
-```text
-aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc123 --query "RouteTables[].Routes[]"
+```bash
+aws ec2 describe-vpcs \
+  --vpc-ids vpc-0123456789abcdef0 \
+  --query 'Vpcs[0].{Id:VpcId,Cidr:CidrBlock,State:State}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-L'ingegnere esegue questo comando dopo la realizzazione per confermare che solo le subnet pubbliche instradano verso l'internet gateway.
+```json
+{
+  "Id": "vpc-0123456789abcdef0",
+  "Cidr": "10.30.0.0/16",
+  "State": "available"
+}
+```
 
-## Errori comuni
+## Diagnosticare l'intero percorso prima di modificare una regola
 
-- **Collocare un database in una subnet pubblica "per comodità".** Usare subnet private e riferimenti ai security group.
-- **Aspettarsi che un security group rifiuti un intervallo IP.** I security group consentono soltanto; per rifiutare serve una network ACL.
-- **Dimenticare il traffico di risposta in una network ACL.** Le ACL sono senza stato; consentire l'intervallo di porte effimere per le risposte.
-- **Pensare che un NAT gateway permetta a internet di raggiungere le istanze private.** Consente solo connessioni in uscita.
-- **Dare per scontato che il VPC peering sia transitivo.** Per connessioni a hub tra molte VPC usare Transit Gateway.
+L'esempio CLI è una lettura di inventario volutamente ristretta. Conferma un ID VPC, il blocco CIDR primario e lo stato in `eu-west-1`. Non mostra quali subnet esistano, quale tabella di routing sia associata, se un Security Group consenta la sorgente o se il DNS risolva l'endpoint previsto. Una VPC segnalata come `available` può comunque contenere un database irraggiungibile.
 
-## Focus sull'esame
+In caso di timeout del portale, segua il percorso dal chiamante fino al database raccogliendo prove a ogni confine. Verifichi prima che `portal.example.com` risolva l'endpoint pubblico atteso e che gli health check o record failover di Route 53 puntino al target corretto. Esamini poi la subnet del load balancer e la tabella di routing associata: una subnet pubblica richiede una rotta verso l'Internet Gateway, mentre una subnet applicativa privata usa un NAT Gateway solo per connessioni avviate in uscita. La subnet database non deve avere rotte pubbliche.
 
-- Descrivere VPC, subnet, route table, internet gateway e NAT gateway.
-- Distinguere i security group (con stato, a livello di istanza, solo consenso) dalle network ACL (senza stato, a livello di subnet, consenso e rifiuto).
-- Collocare correttamente le risorse in subnet pubbliche o private.
-- Sapere che Route 53 gestisce DNS, registrazione dei domini e instradamento basato sullo stato di salute.
-- Scegliere CloudFront o Global Accelerator per la distribuzione di edge e l'instradamento globale rapido.
+Verifichi poi i controlli di sicurezza per la quintupla esatta: indirizzo sorgente, porta sorgente, indirizzo destinazione, porta destinazione e protocollo. Il Security Group sull'ENI del database deve consentire TCP 5432 dal Security Group applicativo. Essendo i Security Groups stateful, le risposte sono tracciate automaticamente. Una Network ACL è invece stateless e associata alla subnet, quindi regole in ingresso e in uscita devono consentire sia andata sia ritorno.
 
-## Riepilogo
+Usi l'osservazione per distinguere le cause probabili. Se il DNS restituisce un indirizzo errato, cambiare una rotta non risolve il problema. Se il load balancer è sano ma l'app non apre TCP 5432, controlli rotta app-database, entrambi i Security Groups, porte di ritorno NACL e stato del listener del database. Un handshake TCP riuscito prova la raggiungibilità di trasporto, non la validità delle credenziali o della query.
 
-- Una VPC è una rete isolata in una Regione; ogni subnet risiede in una sola Availability Zone.
-- Le subnet pubbliche instradano verso un internet gateway; le subnet private usano un NAT gateway solo per l'accesso in uscita.
-- I security group sono firewall con stato che consentono soltanto, a livello di istanza; le network ACL sono regole di subnet senza stato, con rifiuto.
-- Il VPC peering collega due VPC; Transit Gateway collega molte reti tramite un hub.
-- Route 53 gestisce DNS e failover; CloudFront memorizza nella cache ai margini della rete; Global Accelerator fornisce IP statici sulla rete AWS.
+Prima di ogni modifica catturi l'associazione attuale delle tabelle di routing e l'ordine delle regole. Applichi una sola modifica approvata per volta e ripeta lo stesso test dalla stessa sorgente. Eviti `0.0.0.0/0` per amministrare database come scorciatoia diagnostica. Annoti nel registro della finestra di modifica subnet e AZ client, indirizzo risolto, ora del test, ID tabella di routing, ID Security Groups e numeri delle regole NACL, e verifichi una seconda subnet dopo la prima correzione.
+
+:::predict Preveda prima di controllare: un ingegnere di sicurezza deve **bloccare esplicitamente** tutti i pacchetti in ingresso da un singolo CIDR abusivo (`203.0.113.0/24`) su un'intera subnet pubblica. Deve aggiungere la regola Deny nel **Security Group** o nella **Network ACL**?
+**Nella Network ACL.** I **Security Groups supportano solo regole Allow** e non possono creare Deny espliciti. Le **Network ACLs** operano al confine della subnet e valutano regole numerate Allow e Deny in ordine crescente.
+:::
+
+:::warning Trappole d'esame su VPC ed Edge Networking
+- **Pensare che un NAT Gateway consenta connessioni avviate da internet verso istanze private**: il NAT Gateway consente esclusivamente connessioni **avviate in uscita**.
+- **Dimenticare le regole per il traffico di ritorno nelle Network ACLs personalizzate**: le NACL sono **stateless**, quindi sia le regole in ingresso sia quelle di ritorno in uscita devono corrispondere.
+- **Confondere CloudFront con Global Accelerator**: **CloudFront** memorizza in cache contenuti HTTP nelle Edge Location; **Global Accelerator** fornisce **due indirizzi IP statici** e instrada traffico TCP/UDP sulla rete globale AWS.
+:::
+
+:::exam-lens Punti di verifica CLF-C02 Dominio 3 (clf-3.5)
+- Padroneggi i mattoni VPC: **VPC** (1 Regione), **Subnet** (1 AZ), **Internet Gateway** (internet bidirezionale per subnet pubblica), **NAT Gateway** (internet solo in uscita per subnet privata) e **VPC Endpoint** (accesso privato ai servizi AWS).
+- Padroneggi **Security Groups** (livello istanza, **stateful**, **solo Allow**) contro **Network ACLs** (livello subnet, **stateless**, **Allow + Deny** numerati).
+- Separi **VPC Peering** (1:1 non transitivo) da **Transit Gateway** (hub centrale), e **Route 53** (DNS + health check) da **CloudFront** (cache CDN) e **Global Accelerator** (IP statici sulla rete AWS).
+:::

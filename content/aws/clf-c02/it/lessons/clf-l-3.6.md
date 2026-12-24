@@ -1,128 +1,206 @@
 ---
 id: clf-l-3.6
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
 lang: it
-title: "Storage su AWS: classi di storage S3, EBS, EFS, FSx e backup"
-summary: "Storage a oggetti, a blocchi e di file, come le classi di storage S3 e le regole di ciclo di vita bilanciano costo e velocità di accesso, e le opzioni di storage ibrido e di backup."
+title: "Archiviazione su AWS: classi di archiviazione S3, EBS, EFS, FSx e backup"
+summary: "Archiviazione a oggetti, a blocchi e a file, come le classi S3 e le regole di ciclo di vita bilanciano costo e velocità di accesso e le opzioni ibride e di backup."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["S3 Standard", "S3 Intelligent-Tiering", "S3 Glacier Deep Archive", "S3 One Zone-IA"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
+    title: "What is Amazon EBS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["block storage"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["synchronously replicates", "standby replica"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["file system"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Windows File Server"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["centralize"]
+  - url: https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html
+    title: "What is Amazon S3 File Gateway? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Storage Gateway"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html
+    title: "get-bucket-versioning (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the versioning state of a bucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "get-bucket-lifecycle-configuration (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the lifecycle configuration information set on the bucket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Chiusura della sala server e piano di conservazione decennale per uno studio legale
+Uno studio legale che chiude la propria sala server necessita di quattro modelli di storage più backup centralizzati: (1) contratti scansionati aperti frequentemente per 30 giorni, raramente tra i mesi 2 e 12 e archiviati per 10 anni, (2) disco persistente a bassa latenza per un database documentale su EC2, (3) unità Windows condivise che conservino permessi SMB Active Directory e (4) cache locale nelle filiali su linee WAN lente. Associare servizi a oggetti, blocchi, file, ibridi e di backup mantiene i dati durevoli ed economici.
+:::
 
-Uno studio legale sta chiudendo la propria sala server. Conserva contratti scansionati che gli avvocati aprono spesso nel primo mese, raramente dopo e quasi mai dopo un anno, ma lo studio deve conservarli per dieci anni. La sua applicazione di gestione documentale girerà su EC2 e ha bisogno di un disco veloce per il database. Gli utenti Windows vogliono un'unità condivisa con gli stessi permessi sulle cartelle che hanno oggi. Due filiali con collegamenti lenti vogliono l'accesso locale ai file recenti. Il responsabile IT riceve un ticket: "Un servizio di storage per ogni esigenza, un piano di costi per i contratti e un piano di backup che copra tutto."
+## Storage a oggetti, a blocchi e a file su AWS
 
-## Cosa è necessario sapere
+| Categoria storage | Servizio AWS | Protocollo / collegamento | Persistenza e ambito Multi-AZ | Adattamento allo studio legale |
+|---|---|---|---|---|
+| **Oggetti** | **Amazon S3** | API HTTPS (bucket piatti + chiavi oggetto) | Durabilità elevatissima su più AZ (escluse classi One Zone) | Contratti scansionati, backup, data lake, siti statici |
+| **Blocchi (persistente)** | **Amazon EBS** | Un volume Single-AZ si collega a EC2 in quella AZ | Persiste tra stop/start EC2. Gli snapshot possono essere copiati in un'altra Regione. | Disco database documentale EC2 (`gp3` SSD) |
+| **Blocchi (effimero)** | **EC2 Instance Store** | NVMe/SSD fissato fisicamente all'host | **Temporaneo**: dati persi a stop o terminazione | Solo scratch e cache sacrificabili |
+| **File (Linux NFS)** | **Amazon EFS** | File system **NFS** elastico serverless | Montato simultaneamente da molte istanze Linux su più AZ | Contenuti web o applicativi Linux condivisi |
+| **File (Windows / specializzato)** | **Amazon FSx** | **FSx for Windows File Server (SMB + AD)**, FSx for Lustre (HPC), NetApp ONTAP, OpenZFS | File system gestiti Multi-AZ | Unità Windows condivise con permessi NTFS nativi AD |
+| **Cache ibrida** | **AWS Storage Gateway** | **Amazon S3 File Gateway** espone bucket S3 come condivisioni SMB/NFS locali con cache | Collega sedi locali ad S3 | Filiali su collegamenti lenti |
+| **Backup centrale** | **AWS Backup** | **Piani di backup** e vault unificati basati su tag su EBS, EFS, FSx, RDS, DynamoDB e S3 | Punti di ripristino automatici cross-Region e cross-account | Policy giornaliera sul tag `backup=daily` |
 
-### Tre tipi di storage
+Nel valutare il failover, distingua EBS Single-AZ dai [volumi Multi-AZ di EBS](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html). I volumi Multi-AZ `gp3` e `io2` supportati replicano in modo sincrono verso uno standby in una seconda Availability Zone della stessa Regione; lo standby non serve letture né scritture fino al failover.
 
-| Tipo | Come sono memorizzati i dati | Servizi AWS | Accesso |
+## Scegliere la giusta classe di archiviazione Amazon S3
+
+| Classe S3 | Modello di accesso | Velocità di recupero | Distinzione chiave d'esame |
 |---|---|---|---|
-| **Oggetti** | Oggetti interi con metadati in un bucket piatto | **Amazon S3** | API HTTP, da qualsiasi luogo con i permessi |
-| **Blocchi** | Blocchi di dimensione fissa su un volume, come un disco rigido | **Amazon EBS**, instance store | Collegati a un'istanza EC2 |
-| **File** | File e cartelle in un file system condiviso | **Amazon EFS**, **Amazon FSx** | Montati da molti server tramite NFS o SMB |
+| **S3 Standard** | Dati attivi con accesso frequente | Millisecondi (nessun costo recupero) | Predefinita per scansioni calde (giorni 0-30) |
+| **S3 Intelligent-Tiering** | Accessi **sconosciuti o variabili** | Millisecondi (spostamento automatico) | Piccola tariffa monitoraggio; zero costo recupero; ottimizzazione automatica |
+| **S3 Standard-IA** | Accesso poco frequente, bisogno immediato | Millisecondi (costo per GB recuperato) | Dati poco frequenti Multi-AZ (giorni 30-365) |
+| **S3 One Zone-IA** | Dati poco frequenti e **ricreabili** | Millisecondi | Salvato in **una sola AZ** (più economico, perso se la AZ fallisce) |
+| **S3 Express One Zone** | Dati caldi a latenza minima in una AZ | Millisecondi a cifra singola | Classe S3 più performante |
+| **S3 Glacier Instant Retrieval** | Archivio letto ~1 volta/trimestre, bisogno **immediato** | Millisecondi | Costo archivio con recupero immediato |
+| **S3 Glacier Flexible Retrieval** | Archivi letti raramente | **Da minuti a ore** | Archivio economico bilanciato |
+| **S3 Glacier Deep Archive** | Conservazione 7-10 anni per conformità | **Ore** (di solito 12 ore standard) | **Classe S3 meno costosa** |
 
-### Amazon S3
+## Automatizzare l'invecchiamento dei contratti con le regole S3 Lifecycle
 
-**Amazon Simple Storage Service (Amazon S3)** memorizza oggetti nei **bucket**. Ogni oggetto ha una chiave (il suo nome), i dati e i metadati. S3 scala senza limiti da pianificare, ed è progettato per un'altissima durabilità grazie alla memorizzazione ridondante dei dati. Viene usato per backup, data lake, siti web statici, contenuti multimediali e file applicativi. L'accesso si controlla con policy IAM, policy dei bucket e impostazioni di Block Public Access.
+Le regole **S3 Lifecycle** cambiano classe di archiviazione o rendono gli oggetti idonei alla scadenza in base a filtro ed età. Questo esempio imposta le transizioni per il prefisso `scans/`. Concordi l'evento di avvio e i requisiti di conservazione con il responsabile prima di aggiungere la scadenza. Per la protezione obbligatoria dalla cancellazione valuti [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html).
 
-### Classi di storage S3
-
-| Classe | Ideale per | Nota |
-|---|---|---|
-| **S3 Standard** | Dati consultati di frequente | Nessun costo di recupero |
-| **S3 Intelligent-Tiering** | Modelli di accesso sconosciuti o variabili | Sposta automaticamente gli oggetti tra i livelli di accesso |
-| **S3 Standard-IA** | Dati consultati raramente che devono essere letti rapidamente | Prezzo di storage più basso, costo di recupero |
-| **S3 One Zone-IA** | Dati consultati raramente e ricreabili | Memorizzati in una sola Availability Zone |
-| **S3 Express One Zone** | Latenza molto bassa per dati usati di frequente in una AZ | Classe ad alte prestazioni |
-| **S3 Glacier Instant Retrieval** | Dati d'archivio letti circa una volta al trimestre, necessari in millisecondi | Prezzo d'archivio, accesso immediato |
-| **S3 Glacier Flexible Retrieval** | Archivi letti di rado, accettabili minuti o ore | Costo basso |
-| **S3 Glacier Deep Archive** | Conservazione a lungo termine letta una o due volte l'anno, accettabili ore | Costo più basso in assoluto |
-
-### Ciclo di vita di S3
-
-Le regole di **S3 Lifecycle** spostano gli oggetti in classi meno costose man mano che invecchiano (**azioni di transizione**) e li eliminano quando non servono più (**azioni di scadenza**). Le regole possono applicarsi a un intero bucket, a un prefisso o agli oggetti con un tag. È così che il piano dei contratti funziona senza che nessuno sposti i file a mano.
-
-### Amazon EBS e instance store
-
-**Amazon Elastic Block Store (Amazon EBS)** fornisce volumi di storage a blocchi per le istanze EC2. Un volume Single-AZ si collega a un'istanza EC2 nella stessa Availability Zone. EBS Multi-AZ replica in modo sincrono i volumi gp3 e io2 compatibili verso una seconda zona della stessa Regione. La replica di standby gestisce letture e scritture dopo il failover. Mantiene i suoi dati quando l'istanza si arresta. Gli **snapshot** sono backup di un volume in un dato momento, memorizzati da AWS, che si possono copiare in altre Regioni. I tipi di volume differiscono per prestazioni e prezzo, da SSD per uso generico a SSD con IOPS provisionati per database esigenti.
-
-**Instance store** è un disco temporaneo collegato fisicamente all'host. I suoi dati si perdono quando l'istanza si arresta o viene terminata. Va usato solo per cache e dati temporanei.
-
-### Storage di file: Amazon EFS e Amazon FSx
-
-- **Amazon EFS** è un file system elastico e serverless per carichi di lavoro Linux tramite NFS. Molte istanze in diverse Availability Zone possono montarlo contemporaneamente, e cresce e si riduce automaticamente.
-- **Amazon FSx** offre file system completamente gestiti basati su file system diffusi: **FSx for Windows File Server** (SMB, integrazione con Active Directory, permessi Windows), **FSx for Lustre** (calcolo ad alte prestazioni), **FSx for NetApp ONTAP** e **FSx for OpenZFS**.
-
-### Storage ibrido: AWS Storage Gateway
-
-**AWS Storage Gateway** dà alle applicazioni on-premises l'accesso allo storage cloud. **Amazon S3 File Gateway** presenta i bucket S3 come condivisione di file NFS o SMB in ufficio, con una cache locale per i file recenti. Altri tipi di gateway servono volumi e backup su nastro virtuale.
-
-### Backup: AWS Backup
-
-**AWS Backup** centralizza e automatizza i backup di servizi come EBS, EFS, FSx, RDS, DynamoDB e S3. Un **piano di backup** definisce la pianificazione, la conservazione e le regole di copia, e le risorse si assegnano tramite tag. I **backup vault** conservano i punti di ripristino, che si possono copiare in un'altra Regione o in un altro account.
-
-## Come funziona nella pratica
-
-Il responsabile IT scrive il piano di storage.
-
-```text
-Esigenza                      Servizio                        Impostazione
-Contratti scansionati         Bucket Amazon S3 contracts-prod Regola di ciclo di vita sotto
-Disco del database per l'app  Volume Amazon EBS gp3           Cifrato, snapshot giornalieri
-Unità condivisa Windows       FSx for Windows File Server     Unito all'AD dello studio,
-                                                              distribuzione Multi-AZ
-Filiali                       Amazon S3 File Gateway          Condivisione SMB, cache locale
-Backup                        AWS Backup                      Piano per tag backup=daily
-```
-
-### La regola di ciclo di vita dei contratti
-
-```text
+```json
 {
   "Rules": [
     {
-      "ID": "contracts-10-years",
+      "ID": "contracts-storage-tiers",
       "Filter": { "Prefix": "scans/" },
       "Status": "Enabled",
       "Transitions": [
         { "Days": 30,  "StorageClass": "STANDARD_IA" },
         { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
-      ],
-      "Expiration": { "Days": 3650 }
+      ]
     }
   ]
 }
 ```
 
-```text
-aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod --lifecycle-configuration file://lifecycle.json
+```bash
+aws s3api get-bucket-versioning \
+  --bucket oca-training-archive-example \
+  --query '{Status:Status}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-Le nuove scansioni iniziano in S3 Standard mentre gli avvocati le usano. Dopo 30 giorni passano a Standard-IA, leggibili ancora in millisecondi. Dopo un anno passano a Glacier Deep Archive, la classe più economica, dove un ripristino richiede ore. Dopo dieci anni scadono. Lo studio avvisa gli avvocati che i contratti più vecchi di un anno richiedono una richiesta di ripristino.
+## Leggere i controlli di archiviazione senza modificare il bucket
 
-### Il piano di backup
+Il ticket legale richiede prove che versioning e regole lifecycle siano configurati, partendo da richieste di sola lettura. Il seguente esercizio locale in due fasi usa comandi AWS CLI v2 che recuperano lo stato. Bucket e output sono fixture simulati di formazione.
 
-Il piano di AWS Backup viene eseguito ogni giorno alle 01:00, conserva i backup giornalieri per 35 giorni e quelli mensili per sette anni, e copia i punti di ripristino mensili in una seconda Regione. Ogni volume EBS e il file system FSx hanno il tag `backup=daily`, così le nuove risorse vengono incluse automaticamente.
+```oca-lab
+{
+  "id": "clf-l-3-6-s3-retention-readonly-terminal",
+  "type": "terminal",
+  "title": "Ispezionare le prove di versioning e lifecycle",
+  "prompt": "Verifichi lo stato del versioning sul bucket archivio di formazione, poi ispezioni la transizione lifecycle. Non scriva, elimini o modifichi la configurazione del bucket.",
+  "trademark": "Fixture locale illustrativo AWS CLI basato sulla documentazione AWS CLI. Amazon Web Services e AWS sono marchi di Amazon.com, Inc. o delle sue affiliate. OpenCert Academy non è affiliata né approvata da Amazon Web Services.",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "Verifica storage di sola lettura AWS CloudShell",
+  "envBadge": "Fixture locale simulato",
+  "welcome": "Fixture archivio di formazione. Bucket: oca-training-archive-example. Questa simulazione non invia richieste AWS e non modifica lo stato del bucket.",
+  "helpText": "Traguardo 1 legge il versioning. Traguardo 2 legge le regole lifecycle. Una regola di transizione non prova un backup o un ripristino riuscito.",
+  "tasks": [
+    {
+      "id": "read-versioning-state",
+      "prompt": "Traguardo 1: recuperi il campo Status del versioning per l'esatto bucket di formazione.",
+      "hint": "aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '{Status:Status}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '\\{Status:Status\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "{\n  \"Status\": \"Enabled\"\n}",
+      "success": "Il versioning è abilitato nella risposta simulata. Ciò può preservare versioni precedenti dopo una sovrascrittura, ma non dimostra un ripristino testato né un backup separato.",
+      "diagnostics": [
+        {
+          "match": "^aws s3api put-bucket-versioning",
+          "why": "Questo ticket richiede prove di sola lettura. Non modifichi la configurazione di versioning del bucket."
+        },
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "Mantenga il bucket esatto, la proiezione dello stato e la Regione indicati nel suggerimento."
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "Il versioning è il primo traguardo attivo. Legga prima il suo stato prima di ispezionare la regola lifecycle."
+        }
+      ]
+    },
+    {
+      "id": "read-lifecycle-rule",
+      "prompt": "Traguardo 2: dopo il versioning, elenchi ID, stato, prefisso e transizione della regola lifecycle configurata per lo stesso bucket.",
+      "hint": "aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules[].{Id:ID,State:Status,Prefix:Filter.Prefix,Transitions:Transitions}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules\\[\\]\\.\\{Id:ID,State:Status,Prefix:Filter\\.Prefix,Transitions:Transitions\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "[\n  {\n    \"Id\": \"archive-compliance-logs\",\n    \"State\": \"Enabled\",\n    \"Prefix\": \"logs/\",\n    \"Transitions\": [\n      {\n        \"Days\": 90,\n        \"StorageClass\": \"GLACIER\"\n      }\n    ]\n  }\n]",
+      "success": "La regola simulata si applica al prefisso logs/ e sposta gli oggetti corrispondenti dopo 90 giorni. Confermi che prefisso e tempistica coincidano con la policy approvata prima di qualsiasi modifica.",
+      "diagnostics": [
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "La lettura del versioning è già completata. Proseguire con la lettura lifecycle sullo stesso bucket."
+        },
+        {
+          "match": "^aws s3api put-bucket-lifecycle-configuration",
+          "why": "Questo esercizio è un'ispezione, non una modifica di configurazione. Usi l'operazione get per leggere la regola corrente."
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "Mantenga il bucket esatto, la proiezione del prefisso e il formato output per verificare la regola rispetto al ticket."
+        }
+      ]
+    }
+  ]
+}
+```
 
-## Errori comuni
+Una transizione abilitata verso `GLACIER` non equivale a un job di backup completato. Lifecycle gestisce transizioni di classe e scadenze; AWS Backup gestisce piani e punti di ripristino. Un test di ripristino dovrebbe usare una posizione isolata senza sovrascrivere il bucket attivo dei contratti.
 
-- **Usare instance store per dati che devono essere conservati.** Si perde quando l'istanza si arresta.
-- **Aspettarsi che un volume EBS si colleghi a molte istanze o a un'altra AZ.** Per i file condivisi usare EFS o FSx; per spostare un volume usare gli snapshot.
-- **Scegliere EFS per le condivisioni di file Windows.** EFS è NFS per Linux; le condivisioni SMB Windows usano FSx for Windows File Server.
-- **Archiviare in Deep Archive dati che servono in pochi minuti.** I ripristini richiedono ore; usare Glacier Instant Retrieval o Standard-IA.
-- **Conservare l'unica copia di dati importanti in One Zone-IA.** Risiede in una sola AZ; usarla solo per dati che si possono ricreare.
+Per lo studio legale, associ requisito legale e tempo di recupero prima di ottimizzare il costo: S3 Standard per scansioni frequenti, Intelligent-Tiering quando il pattern è incerto, e mai One Zone-IA per l'unica copia di un contratto firmato. Il fixture sposta `logs/` dopo 90 giorni e non rappresenta una conservazione decennale: in produzione verifichi prefisso, tag, legal hold e interazione tra versioni correnti e non correnti.
 
-## Focus sull'esame
+Infine abbini l'interfaccia storage ai client: EBS per dischi database a blocchi, EFS per NFS condiviso Linux, FSx for Windows File Server per SMB/Active Directory, S3 come API oggetti, Storage Gateway per cache locale nelle filiali e AWS Backup per centralizzare i piani compatibili.
 
-- Distinguere storage a oggetti, a blocchi e di file e associarli a S3, EBS e EFS o FSx.
-- Scegliere una classe di storage S3 in base alla frequenza di accesso e al tempo di recupero.
-- Spiegare come le regole di S3 Lifecycle spostano e fanno scadere gli oggetti.
-- Sapere che instance store è temporaneo e che EBS persiste indipendentemente dall'istanza.
-- Riconoscere Storage Gateway per l'accesso ibrido e AWS Backup per la gestione centralizzata dei backup.
+:::predict Preveda prima di controllare: un team necessita di un file system condiviso montato simultaneamente da 15 istanze EC2 **Windows** tramite **SMB** e **permessi Active Directory**, E di una classe S3 per dati con accessi **del tutto imprevedibili**. Indichi entrambi i servizi AWS esatti.
+**1. Amazon FSx for Windows File Server** (condivisioni SMB gestite con integrazione nativa Active Directory; **Amazon EFS** è solo NFS per Linux). **2. Amazon S3 Intelligent-Tiering** (sposta automaticamente gli oggetti tra livelli al cambiare dei pattern di accesso).
+:::
 
-## Riepilogo
+:::warning Trappole comuni d'esame sullo storage AWS
+- **Archiviare dati persistenti su EC2 Instance Store**: è effimero e va perso allo stop o alla terminazione; usi **Amazon EBS** per dischi a blocchi persistenti.
+- **Scegliere EFS per condivisioni SMB Windows**: EFS parla NFS per Linux; usi **Amazon FSx for Windows File Server** per condivisioni Windows SMB/AD.
+- **Mettere dati insostituibili in S3 One Zone-IA**: risiede in una sola Availability Zone; la usi solo per dati facilmente ricreabili.
+- **Aspettarsi letture al millisecondo da Glacier Deep Archive**: Deep Archive richiede ore per il ripristino; scelga **S3 Glacier Instant Retrieval** per accesso immediato.
+:::
 
-- S3 è storage a oggetti in bucket; EBS è storage a blocchi per una singola istanza; EFS e FSx sono file system condivisi.
-- Le classi S3 vanno da Standard, per l'accesso frequente, a Glacier Deep Archive, per il costo più basso.
-- Le regole di ciclo di vita spostano e fanno scadere gli oggetti automaticamente in base a età, prefisso o tag.
-- FSx for Windows File Server serve condivisioni SMB con permessi Windows; EFS serve Linux tramite NFS.
-- Storage Gateway collega i siti on-premises allo storage cloud; AWS Backup centralizza i piani di backup.
+:::exam-lens Punti di verifica CLF-C02 Dominio 3 (clf-3.6)
+- Distingua S3 (oggetti), EBS (blocchi persistenti), EC2 Instance Store (temporaneo) e file system condivisi come Amazon EFS e Amazon FSx for Windows File Server.
+- Padroneggi le **classi S3**: **Intelligent-Tiering** (sconosciuto/variabile), **One Zone-IA** (ricreabile), **Glacier Instant** (archivio in ms), **Glacier Flexible** (minuti-ore) e **Glacier Deep Archive** (costo minimo, ore).
+- Conosca **S3 Lifecycle** (transizioni + scadenza), **AWS Storage Gateway / S3 File Gateway** (cache ibrida locale verso S3) e **AWS Backup** (piani centralizzati cross-servizio).
+:::

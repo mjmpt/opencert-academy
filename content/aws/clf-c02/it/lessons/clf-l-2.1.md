@@ -1,127 +1,161 @@
 ---
 id: clf-l-2.1
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-2.1]
 lang: it
-title: "Il modello di responsabilità condivisa di AWS: sicurezza del cloud, sicurezza nel cloud"
-summary: "Che cosa protegge AWS, che cosa protegge il cliente, come si sposta il confine tra Amazon EC2, Amazon RDS, AWS Lambda e Amazon S3, e quali controlli sono condivisi."
+title: "Il modello di responsabilità condivisa AWS: sicurezza del cloud, sicurezza nel cloud"
+summary: "Cosa protegge AWS, cosa protegge il cliente, come si sposta il confine tra Amazon EC2, Amazon RDS, AWS Lambda e Amazon S3 e quali controlli sono condivisi."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html
+    title: "Shared responsibility model (AWS Risk and Compliance whitepaper)"
+    checked: 2026-11-24
+    expect: ["security of the cloud", "security in the cloud"]
+  - url: https://aws.amazon.com/compliance/shared-responsibility-model/
+    title: "Shared Responsibility Model (AWS compliance page)"
+    checked: 2026-11-24
+    expect: ["Security in the Cloud"]
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html
+    title: "The shared responsibility model for security (AWS Well-Architected)"
+    checked: 2026-12-24
+    expect: ["guest operating system", "database engine", "Customers are responsible for managing their data"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html
+    title: "Managing Lambda runtime updates (AWS Lambda Developer Guide)"
+    checked: 2026-12-24
+    expect: ["Auto runtime update mode", "publishing updated base images"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+    title: "Backup retention period (Amazon RDS User Guide)"
+    checked: 2026-12-24
+    expect: ["backup retention period", "can't disable automated backups"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
+    title: "Configuring default encryption (Amazon S3 User Guide)"
+    checked: 2026-12-24
+    expect: ["new objects are automatically encrypted", "AWS Key Management Service"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief Avvio dell'audit di sicurezza per una startup fintech
+Un revisore esterno pone tre domande nette a una startup fintech: *Chi applica le patch al sistema operativo Linux sui vostri server web Amazon EC2? Chi aggiorna il motore PostgreSQL su Amazon RDS? Chi controlla se il bucket Amazon S3 con gli estratti conto dei clienti è pubblico?* Rispondere «AWS gestisce la sicurezza» fallisce subito; ogni risposta deriva direttamente dall'**AWS Shared Responsibility Model**.
+:::
 
-## Scenario
+## Sicurezza DEL cloud (AWS) contro Sicurezza NEL cloud (cliente)
 
-Un revisore che esamina una startup fintech pone tre domande nella riunione di avvio. Chi applica le patch al sistema operativo dei server web EC2 della startup? Chi applica le patch al motore del database dietro l'istanza Amazon RDS della startup? Chi decide se il bucket S3 con gli estratti conto dei clienti è pubblico? Il responsabile della sicurezza della startup ha una settimana per inviare risposte scritte, e il revisore ha chiarito che "AWS si occupa della sicurezza" non è una risposta. Il responsabile deve tracciare il confine tra AWS e la startup per ogni servizio che l'azienda usa.
+AWS divide chiaramente la sicurezza cloud in due metà:
+- **AWS è responsabile della Sicurezza DEL cloud**: sicurezza fisica e controlli ambientali dei data center, hardware (server, dischi, router), infrastruttura globale (Regioni, AZ, Edge Location), hypervisor di virtualizzazione e strati software dei servizi gestiti.
+- **Il cliente è responsabile della Sicurezza NEL cloud**: classificazione e scelte di crittografia dei dati, utenti/ruoli/MFA **IAM**, regole firewall di rete (Security Groups e Network ACLs), sistemi operativi guest su EC2, codice applicativo e impostazioni di accesso pubblico.
 
-## Cosa è necessario sapere
-
-### Due lati dello stesso modello
-
-AWS divide la sicurezza e la conformità in due parti:
-
-- **AWS è responsabile della sicurezza del cloud.** Riguarda l'infrastruttura che esegue tutti i servizi AWS: le strutture, gli host fisici, la rete, il livello di virtualizzazione e il software che esegue le parti gestite di ciascun servizio.
-- **Il cliente è responsabile della sicurezza nel cloud.** Riguarda ciò che il cliente inserisce in AWS e il modo in cui lo configura: i suoi dati, le impostazioni di identità e accesso, i sistemi operativi che gestisce, le regole di rete, il codice applicativo e le scelte di crittografia.
-
-Il modello riduce il lavoro del cliente, perché AWS si fa carico dei livelli fisici e infrastrutturali. Non elimina il lavoro del cliente. Un bucket configurato male è un problema del cliente anche se gira su hardware AWS.
-
-### Che cosa copre AWS
-
-- **Sicurezza fisica** dei data center: controllo degli accessi, guardie, telecamere, controlli ambientali.
-- **Hardware e infrastruttura**: server, dispositivi di storage, apparecchiature di rete, e la loro manutenzione e dismissione.
-- **Infrastruttura globale**: Region, Availability Zone e edge location.
-- **Livello di virtualizzazione**: l'hypervisor che separa le istanze di un cliente da quelle di un altro.
-- **Software dei servizi gestiti**: per esempio l'applicazione delle patch al motore del database su Amazon RDS o il runtime su AWS Lambda.
-
-### Che cosa copre il cliente
-
-- **Dati del cliente**: che cosa viene memorizzato, chi può leggerlo e se è crittografato.
-- **Gestione di identità e accessi**: utenti, ruoli, policy, MFA.
-- **Sistemi operativi guest** e software sulle istanze che gestisce, comprese le patch.
-- **Configurazione di rete e firewall**: security group, network ACL, route.
-- **Scelte di crittografia lato client e lato server**, e protezione del traffico di rete.
-
-### Il confine si sposta con il servizio
-
-Più AWS gestisce, più dello stack si fa carico. La parte del cliente non scende mai a zero.
-
-| Servizio | Gestisce AWS | Gestisce il cliente |
-|---|---|---|
-| **Amazon EC2** (infrastruttura come servizio) | Host fisico, hypervisor, rete | Patch del sistema operativo guest, software installato, security group, IAM, dati |
-| **Amazon RDS** (database gestito) | Host, sistema operativo, patch del motore del database, backup automatici | Utenti e permessi del database, accesso di rete, impostazioni di crittografia, dati |
-| **AWS Lambda** (serverless) | Server, sistema operativo, patch del runtime, scalabilità | Codice della funzione, permessi della funzione, dati che tratta |
-| **Amazon S3** (storage a oggetti) | Infrastruttura di storage, durabilità | Policy del bucket, impostazioni di Block Public Access, scelta della crittografia, dati |
-
-### Controlli condivisi
-
-Alcuni controlli hanno una parte per ciascun lato. AWS li chiama controlli condivisi:
-
-- **Gestione delle patch**: AWS applica le patch all'infrastruttura; il cliente applica le patch ai sistemi operativi guest e alle applicazioni.
-- **Gestione della configurazione**: AWS configura i propri dispositivi infrastrutturali; il cliente configura i sistemi operativi, i database e le applicazioni.
-- **Consapevolezza e formazione**: AWS forma i propri dipendenti; il cliente forma i propri.
-
-Esistono anche i **controlli ereditati**, che il cliente riceve interamente da AWS, come i controlli fisici e ambientali. Il cliente non verifica le serrature delle porte del data center; per questi si affida ai report di conformità di AWS.
-
-### Sempre del cliente
-
-Qualunque sia il servizio, tre cose restano al cliente: i **dati**, chi ha **accesso** ad essi, e la decisione di **crittografarli** quando il servizio offre la scelta. È il modo più breve per ricordare il modello.
-
-## Come funziona nella pratica
-
-Il responsabile della sicurezza scrive le risposte per il revisore sotto forma di matrice delle responsabilità.
-
-```text
-Responsibility matrix: statements platform
-
-Control                         EC2 web tier   RDS database   S3 statements
-Physical datacenter security    AWS            AWS            AWS
-Host hardware and hypervisor    AWS            AWS            AWS
-Operating system patching       Startup        AWS            n/a
-Database engine patching        n/a            AWS            n/a
-Maintenance window choice       n/a            Startup        n/a
-Network rules (security groups) Startup        Startup        n/a
-Public access to data           Startup        Startup        Startup
-Encryption at rest setting      Startup        Startup        Startup
-IAM users, roles, MFA           Startup        Startup        Startup
-Data classification             Startup        Startup        Startup
+```oca-walkthrough
+{
+  "id": "clf-l-2-1-shared-resp-flow",
+  "mode": "flow",
+  "platform": "AWS Shared Responsibility Model",
+  "title": "Come si sposta il confine tra Sicurezza DEL cloud e Sicurezza NEL cloud sui servizi AWS",
+  "caption": "Passando da Amazon EC2 a RDS, Lambda e S3, AWS gestisce una parte maggiore dello stack, ma dati dei clienti, accessi IAM e scelte di crittografia restano SEMPRE responsabilità del cliente.",
+  "trademark": "Diagramma architetturale originale di OpenCert Academy basato sulla documentazione AWS. Amazon Web Services e AWS sono marchi di Amazon.com, Inc. o delle sue affiliate. OpenCert Academy non è affiliata né approvata da Amazon Web Services.",
+  "nodes": [
+    { "id": "ec2", "role": "Infrastruttura (IaaS)", "label": "Amazon EC2" },
+    { "id": "rds", "role": "DB gestito", "label": "Amazon RDS" },
+    { "id": "lam", "role": "Serverless", "label": "AWS Lambda" },
+    { "id": "s3", "role": "Storage astratto", "label": "Amazon S3" }
+  ],
+  "edges": [
+    { "from": "ec2", "to": "rds", "label": "AWS gestisce OS + motore DB" },
+    { "from": "rds", "to": "lam", "label": "AWS gestisce runtime + scala" },
+    { "from": "lam", "to": "s3", "label": "AWS gestisce livello storage" }
+  ],
+  "steps": [
+    {
+      "label": "1. Amazon EC2: il cliente applica patch all'OS guest e configura i Security Groups",
+      "note": "AWS protegge il data center fisico, l'hardware host e l'hypervisor. Il cliente aggiorna l'OS guest Linux/Windows, configura i Security Groups, gestisce IAM e cifra i dati.",
+      "activeNodes": ["ec2"],
+      "states": { "ec2": "OS guest = Cliente" },
+      "badge": "Massima flessibilità, quota operativa cliente più alta"
+    },
+    {
+      "label": "2. Amazon RDS: AWS aggiorna OS host e motore DB nella finestra scelta",
+      "note": "AWS gestisce gli aggiornamenti del motore e i backup automatici se abilitati. Il cliente verifica finestra di manutenzione e conservazione backup, testa i ripristini e gestisce utenti DB, Security Groups, crittografia e dati.",
+      "activeNodes": ["ec2", "rds"],
+      "activeEdge": "ec2->rds",
+      "states": { "rds": "Motore DB = AWS" },
+      "badge": "Firewall DB, crittografia e utenti restano al cliente"
+    },
+    {
+      "label": "3. AWS Lambda: AWS mantiene la piattaforma e i runtime gestiti",
+      "note": "AWS gestisce gli host sottostanti. Questa funzione usa un runtime gestito in modalità Auto. Per funzioni container il proprietario ricrea e ridistribuisce da un'immagine aggiornata. Codice, dipendenze, IAM e dati restano responsabilità del cliente.",
+      "activeNodes": ["rds", "lam"],
+      "activeEdge": "rds->lam",
+      "states": { "lam": "Codice & IAM = Cliente" },
+      "badge": "Nessun server da patchare, ma codice e permessi IAM restano suoi"
+    },
+    {
+      "label": "4. Amazon S3: il cliente gestisce Bucket Policies, Block Public Access e dati",
+      "note": "AWS gestisce lo storage e cifra a riposo i nuovi oggetti. Il cliente verifica S3 Block Public Access e bucket policies, sceglie eventuali chiavi AWS KMS e classifica i dati.",
+      "activeNodes": ["lam", "s3"],
+      "activeEdge": "lam->s3",
+      "states": { "s3": "Dati & Accesso = SEMPRE Cliente" },
+      "badge": "Dati, accessi (IAM) e scelte di crittografia NON passano MAI ad AWS"
+    }
+  ]
+}
 ```
 
-### Rispondere alle tre domande
+## Controlli ereditati, condivisi e specifici del cliente
 
-1. **Patch del sistema operativo EC2**: la startup. Usa una baseline di patch automatica e una finestra di modifica settimanale, e conserva il report come prova.
-2. **Patch del motore RDS**: AWS le applica nella finestra di manutenzione che la startup sceglie. La parte della startup consiste nello scegliere la finestra e nel mantenere supportata la versione del motore.
-3. **Accesso al bucket S3**: la startup. Block Public Access è attivo a livello di account, e la policy del bucket consente letture solo dal ruolo applicativo delle dichiarazioni.
+| Categoria di controllo | Significato | Esempi concreti per l'esame AWS |
+|---|---|---|
+| **Controlli ereditati** | Controlli che il cliente eredita al 100% da AWS (documentati nei report **AWS Artifact**) | Badge di accesso fisico al data center, vigilanza, climatizzazione, smaltimento fisico dei supporti |
+| **Controlli condivisi** | Sia AWS sia il cliente applicano il controllo al proprio livello | **Gestione patch** (AWS aggiorna gli host; il cliente aggiorna l'OS guest EC2), **Gestione configurazione**, **Sensibilizzazione e formazione** |
+| **Controlli specifici del cliente** | Di esclusiva responsabilità del cliente all'interno dell'applicazione e dell'account | Classificazione dei dati, S3 Block Public Access, policy IAM, sicurezza del codice applicativo |
 
-### Verificare l'impostazione di S3
+Verifichi in modo pulito la protezione dall'accesso pubblico S3 a livello di account per la documentazione di audit:
 
-La console S3 mostra Block Public Access a livello di account e di bucket. Dalla CLI il responsabile acquisisce l'impostazione dell'account per la cartella delle prove:
-
-```text
+```bash
 aws s3control get-public-access-block --account-id 111122223333
 ```
 
-L'output mostra quattro impostazioni, tutte su true. Attivarle è una decisione del cliente, ed è il modello di responsabilità condivisa in un solo comando.
+:::predict Preveda prima di controllare: un ingegnere distribuisce un'istanza **Amazon EC2** con Ubuntu e un'istanza **Amazon RDS** con PostgreSQL. Chi è responsabile di applicare le patch di sicurezza Linux su EC2 e chi applica le patch del motore PostgreSQL su RDS?
+**1. Il cliente** applica le patch al sistema operativo guest Ubuntu su **Amazon EC2** (Sicurezza *nel* cloud). **2. AWS** applica le patch del motore PostgreSQL su **Amazon RDS** nella finestra di manutenzione scelta dal cliente (Sicurezza *del* cloud).
+:::
 
-### Usare le prove AWS per i controlli AWS
+:::warning Trappole d'esame sul modello di responsabilità condivisa
+- **Pensare che AWS applichi patch agli OS guest EC2**: su EC2 AWS si ferma all'hypervisor; il patching dell'OS guest spetta sempre al cliente.
+- **Attribuire ad AWS i permessi pubblici di S3**: bucket policy e impostazioni Block Public Access sono rigorosamente configurazioni del cliente.
+- **Dimenticare i controlli condivisi**: **Gestione patch**, **Gestione configurazione** e **Sensibilizzazione e formazione** coinvolgono sempre sia AWS sia il cliente.
+:::
 
-Per la parte AWS della matrice, il responsabile scarica dalla AWS Artifact i report di conformità AWS pertinenti e li allega. Il revisore li accetta per i controlli fisici e infrastrutturali, che sono ereditati da AWS.
+:::exam-lens Punti di verifica CLF-C02 Dominio 2 (clf-2.1)
+- Usi le espressioni esatte: **AWS = Sicurezza DEL cloud** (fisica, hardware, infrastruttura globale, hypervisor, livello servizio gestito); **Cliente = Sicurezza NEL cloud** (dati, IAM, OS guest, Security Groups/NACLs, scelte di crittografia).
+- Conosca i **tre controlli condivisi**: **Gestione patch**, **Gestione configurazione** e **Sensibilizzazione e formazione**.
+- Ricordi che **dati dei clienti**, **accessi IAM** e **scelte di crittografia** restano responsabilità del cliente su ogni servizio AWS.
+:::
 
-## Errori comuni
 
-- **Pensare che AWS applichi le patch ai sistemi operativi guest di EC2.** Su EC2, il sistema operativo è del cliente. AWS applica le patch solo all'host e all'hypervisor.
-- **Pensare che un servizio gestito sposti la responsabilità dei dati su AWS.** Dati, accesso e scelte di crittografia restano al cliente in ogni servizio.
-- **Trattare l'accesso pubblico a S3 come un'impostazione di AWS.** Le policy del bucket e Block Public Access sono configurazioni del cliente.
-- **Dimenticare i controlli condivisi.** Patch, configurazione e formazione hanno ciascuna una parte AWS e una parte del cliente.
-- **Presumere che la divisione sia uguale per ogni servizio.** Il confine si sposta: EC2 lascia più lavoro al cliente rispetto a RDS, e RDS più di Lambda.
+## Applicare il confine di responsabilità a quattro servizi
 
-## Focus sull'esame
+Usi il carico di lavoro e il tipo di servizio per individuare il confine. Il solo nome del servizio non elimina le attività del cliente.
 
-- Assegnare un compito ad AWS o al cliente, per esempio la sicurezza fisica ad AWS e le regole dei security group al cliente.
-- Spiegare come si sposta la responsabilità tra EC2, RDS, Lambda e S3.
-- Riconoscere i controlli condivisi come la gestione delle patch e la gestione della configurazione.
-- Sapere che i dati del cliente, IAM e le scelte di crittografia restano sempre al cliente.
-- Usare correttamente le espressioni sicurezza del cloud e sicurezza nel cloud.
+| Voce di audit | Responsabilità AWS | Responsabilità cliente | Prove utili di accettazione |
+|---|---|---|---|
+| Amazon EC2 | Strutture fisiche, hardware host, rete e virtualizzazione | Patching Linux/Windows guest, pacchetti applicativi, Security Group, accessi IAM e dati | Inventario patch aggiornato, ingress approvato, ruolo assegnato e stato crittografia dati |
+| Amazon RDS | Infrastruttura sottostante, OS host e manutenzione del motore database gestito | Utenti e permessi DB, dati, regole di rete, scelte di crittografia e finestra di manutenzione | Versione motore e finestra di manutenzione, revisione utenti DB, ambito Security Group e crittografia |
+| AWS Lambda | Server sottostanti, sistema operativo e piattaforma gestita di esecuzione | Codice funzione, configurazione trigger, permessi ruolo di esecuzione, dati applicativi e impostazioni | Ambito trigger, policy ruolo, registro rilasci codice e input/output testati |
+| Amazon S3 | Infrastruttura di storage e meccanismi di durabilità | Classificazione dati, accesso agli oggetti, bucket policy, Block Public Access e configurazione crittografia | Revisione bucket policy e accesso pubblico, stato crittografia e percorsi di accesso approvati |
 
-## Riepilogo
+Questa tabella è una guida decisionale, non un trasferimento di responsabilità. Su RDS AWS può gestire il motore e il processo di manutenzione, ma il cliente continua a gestire utenti e contenuti del database. La finestra di manutenzione è una scelta di calendario del cliente, non un permesso di ignorare aggiornamenti disponibili. Su EC2 il cliente gestisce l'OS guest anche se AWS opera l'hypervisor.
 
-- AWS protegge il cloud: strutture, hardware, rete, hypervisor e software dei servizi gestiti.
-- Il cliente protegge ciò che inserisce nel cloud: dati, identità, configurazione, sistema operativo guest e codice.
-- Più il servizio è gestito, più AWS si fa carico, ma mai dei dati del cliente o delle decisioni sugli accessi.
-- Gestione delle patch, gestione della configurazione e formazione sono controlli condivisi.
-- I report di conformità AWS in AWS Artifact coprono i controlli che i clienti ereditano da AWS.
+Registri per Lambda la modalità di aggiornamento runtime o il digest dell'immagine container accanto al rilascio del codice. «Serverless» descrive le operazioni infrastrutturali svolte da AWS, non il trasferimento di codice, ruolo di esecuzione o dati. Su S3 la durabilità dell'infrastruttura non decide se un oggetto debba essere pubblico o chi possa leggerlo.
+
+Prima dell'audit fintech elenchi ogni controllo per risorsa e proprietario. Una voce contrassegnata «AWS» senza percorso di prova specifico non basta in audit. L'ispezione di sola lettura supporta la revisione ma ha portata limitata: la query `get-public-access-block` a livello di account mostra la configurazione di account, non ogni bucket policy o punto di accesso. Registri account, Regione, risorsa, istante di osservazione e revisore per ogni prova.
+
+### Rivedere le modifiche senza dichiarare più di quanto dimostrino le prove
+
+Per la prossima revisione trimestrale, il proprietario del servizio esporta l'inventario approvato e seleziona un esempio per servizio. Il team infrastruttura firma il registro delle patch EC2 e conferma l'ingress ristretto. Il proprietario database registra versione motore RDS, finestra di manutenzione, revisione utenti e crittografia. Il proprietario app documenta versione Lambda, trigger e azioni consentite dal ruolo. Il proprietario dati verifica bucket policy, Block Public Access e percorsi approvati.
+
+Se manca una patch EC2, il primo referente è il team cliente che gestisce l'OS guest. Se è prevista una manutenzione RDS, occorre coordinarsi con il proprietario database. Se un ruolo Lambda ha un'azione inattesa, occorre rivedere trust policy e policy dei permessi. Se un oggetto S3 è esposto, si controllano policy IAM, bucket policy, access point e Block Public Access. Le garanzie fisiche di AWS sono documentate tramite AWS Artifact; le prove lato cliente provengono dai suoi account e dalle sue procedure.
