@@ -1,115 +1,108 @@
 ---
 id: clf-l-1.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.4]
 lang: de
 title: "Cloud-Ökonomie: fixe vs. variable Kosten, Lizenzierung und Right-Sizing"
-summary: "Was sich im Budget nach einem Wechsel zu AWS ändert, welche Kosten wegfallen, wie sich Lizenzentscheidungen auf die Rechnung auswirken und warum Right-Sizing, Automatisierung und verwaltete Dienste Geld sparen."
+summary: "Was sich im Budget nach dem Wechsel zu AWS ändert, welche Kosten wegfallen, wie Lizenzentscheidungen die Rechnung beeinflussen und warum Right-Sizing, Automatisierung und verwaltete Dienste Geld sparen."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html
+    title: "Key principles (How AWS Pricing Works whitepaper)"
+    checked: 2026-11-24
+    expect: ["three fundamental drivers of cost with aws: compute, storage, and outbound data transfer"]
+  - url: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+    title: "Six advantages of cloud computing (Overview of Amazon Web Services whitepaper)"
+    checked: 2026-11-24
+    expect: ["Trade fixed expense for variable expense"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+    title: "Amazon EC2 billing and purchasing options (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Dedicated Hosts"]
+  - url: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html
+    title: "What is AWS Pricing Calculator? (AWS Pricing Calculator User Guide)"
+    checked: 2026-12-24
+    expect: ["cost estimates"]
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html
+    title: "Amazon EC2 Dedicated Hosts and license eligibility (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["per-socket, per-core, or per-VM", "subject to your license terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Fünfjahres-TCO-Herausforderung durch den CFO
+Ein Fertigungsunternehmen legt ein fünfjähriges Hardware-Budget für den eigenen Betrieb neben eine Schätzung aus dem AWS Pricing Calculator. Der CFO vermutet versteckte Posten in der Cloud-Schätzung und fragt, ob bestehende Datenbanklizenzen pro Kern zu AWS umziehen können. Eine belastbare Finanzantwort erfordert einen vollständigen Vergleich der **Total Cost of Ownership (TCO)**, das Verständnis der **drei zentralen Kostentreiber von AWS**, die Wahl zwischen **BYOL** und **License Included** sowie **Right-Sizing** und **Automatisierung**.
+:::
 
-Ein Fertigungsunternehmen vergleicht zwei Fünfjahresbudgets. Das On-Premises-Budget enthält eine Server-Erneuerung, ein neues Speicher-Array, Strom, Kühlung, Rack-Fläche und zwei Ingenieure, die die Hälfte ihrer Woche mit Hardware verbringen. Die AWS-Schätzung aus dem Pricing Calculator enthält eine monatliche Position für Compute, Speicher und Datenübertragung. Die CFO bemerkt, dass die AWS-Schätzung günstiger wirkt, vermutet aber, dass Posten fehlen, und fragt sich zudem, ob die vorhandenen Datenbanklizenzen mit umziehen können. Sie fragt die IT-Leitung, welche Zahlen vergleichbar sind, was jede Seite verbirgt und wie sich verhindern lässt, dass die AWS-Rechnung nach dem Umzug weiter wächst.
+## Die drei grundlegenden Kostentreiber von AWS und TCO
 
-## Was Sie wissen müssen
+Laut dem Whitepaper *How AWS Pricing Works* bestimmen **drei grundlegende Kostentreiber in AWS** fast jede Rechnung: **Rechenleistung (Compute)**, **Speicher (Storage)** und **ausgehende Datenübertragung** (eingehende Datenübertragung aus dem Internet ist in der Regel kostenlos).
 
-### Fixe Kosten und variable Kosten
+Wenn Sie den eigenen Betrieb (**fix / CapEx**) mit AWS (**variabel / OpEx**) vergleichen, stellen Sie die vollständige **Total Cost of Ownership (TCO)** gegenüber, statt eine reine Serverrechnung mit einer vollständigen Cloud-Rechnung zu vergleichen:
 
-- **Fixe Kosten (On-Premises)**: Sie kaufen Hardware im Voraus und zahlen dafür, ob Sie sie nutzen oder nicht. Sie dimensionieren für die erwartete Spitzenlast plus Reserve, sodass ein Großteil des Jahres Kapazität ungenutzt bleibt.
-- **Variable Kosten (AWS)**: Sie zahlen pro Sekunde, Stunde, Anfrage oder GB für das, was Sie nutzen. Sinkt die Nutzung, sinkt die Rechnung.
-
-Fixe Kosten sind oft **Investitionsausgaben (CapEx)**: Vermögenswerte, die gekauft und über mehrere Jahre abgeschrieben werden. Cloud-Kosten sind üblicherweise **Betriebsausgaben (OpEx)**: Sie werden laufend aus dem Betriebsbudget bezahlt. Dieser Wechsel verändert die Finanzplanung, weil sich die Rechnung nun mit dem Geschäft bewegt.
-
-### Was die AWS-Rechnung antreibt
-
-Das Whitepaper „How AWS Pricing Works“ nennt drei grundlegende Kostentreiber: **Compute**, **Speicher (Storage)** und **ausgehende Datenübertragung (Outbound Data Transfer)**. Eingehende Datenübertragung aus dem Internet wird in der Regel nicht berechnet. Ins Internet gesendete Daten werden pro GB berechnet. Die meisten anderen Gebühren sind Varianten dieser drei, etwa API-Anfragen oder bereitgestellter Durchsatz einer Datenbank.
-
-### Gesamtbetriebskosten (Total Cost of Ownership)
-
-Ein fairer Vergleich betrachtet die **Gesamtbetriebskosten (TCO)**. Vor Ort erscheinen viele Kosten nie auf dem Serverangebot:
-
-| Kostenposition | On-Premises | Auf AWS |
+| Kostenbestandteil | On-Premises (oft außerhalb des Hardware-Angebots versteckt) | Auf AWS |
 |---|---|---|
-| Server- und Speicherhardware | Im Voraus gekauft, alle paar Jahre erneuert | Im Stunden- oder GB-Preis enthalten |
-| Rechenzentrumsfläche, Strom, Kühlung | Miet- und Versorgungsrechnungen | Enthalten |
-| Physische Sicherheit | Wachpersonal, Ausweise, Kameras | Enthalten (Verantwortung von AWS) |
-| Hardware-Wartungsverträge | Jährlich | Nicht erforderlich |
-| Personalzeit für Rack-Montage, Verkabelung, Festplattentausch | Real, aber oft versteckt | Verlagert sich auf höherwertige Arbeit |
-| Softwarelizenzen | Separat gekauft | Bring your own oder Lizenz enthalten |
-| Betriebssystem-Patching, Anwendungsarbeit | Ihr Personal | Auf EC2 weiterhin Ihre Aufgabe; weniger mit verwalteten Diensten |
+| **Server und Speicher-Arrays** | Vorab-CapEx-Kauf plus 4-Jahres-Erneuerungszyklen | In nutzungsabhängigen Compute- und Speicherpreisen enthalten |
+| **Strom, Kühlung, Rackfläche, physische Sicherheit** | Laufende Energiekosten, Colocation-Miete, Zugangskontrollen | Im Preis der AWS-Infrastruktur enthalten |
+| **Hardwarewartung und Personalaufwand** | Wartungsverträge und Teamzeit für physische Geräte | AWS betreibt seine physische Infrastruktur. Der Kunde verantwortet weiterhin den Workload-Betrieb und Support. |
+| **OS-/DB-Patching und Backups** | Abhängig von internem Betrieb und Supportverträgen | Auf EC2 verwaltet der Kunde das Gastbetriebssystem. Bei verwalteten Diensten hängt die Grenze vom Produkt ab. Bei einer RDS-Datenbank wählen Sie weiterhin Backup-Aufbewahrung und testen Restores. |
+| **Ausgehende Datenübertragung** | Abhängig vom Carrier und Konnektivitätsvertrag | Internet-Egress oder regionsübergreifender Verkehr können je nach Dienst, Pfad und Freikontingent Kosten verursachen. |
 
-Personalzeit ist die Position, die am häufigsten vergessen wird. Wenn zwei Ingenieure die Hälfte ihrer Woche mit Hardware verbringen, entspricht das einem Vollzeitgehalt, das die AWS-Schätzung nicht als Einsparung ausweist, sofern es niemand aufschreibt.
+## Lizenzstrategien: BYOL vs. License Included und Dedicated Hosts
 
-### Lizenzierungsstrategien
+| Lizenzoption | Funktionsweise | Wann wählen |
+|---|---|---|
+| **Bring Your Own License (BYOL)** | Berechtigte bestehende Softwarelizenzen in AWS weiterverwenden; **Amazon EC2 Dedicated Hosts** stellen physische Sockel und Kerne für entsprechende Lizenzbedingungen bereit | Bestehende Unternehmenslizenzen mit Cloud-Mobilität oder Dedicated-Host-Klauseln |
+| **License Included** | Eine berechtigte Softwarelizenz (wie Windows Server auf bestimmten EC2-AMIs) ist im Dienstpreis enthalten. | Nutzen Sie die enthaltene Lizenz, wenn sie zum Workload passt. Prüfen Sie Abrechnungseinheiten und separat lizenzierte Produkte. |
 
-- **Bring Your Own License (BYOL)**: Sie nutzen bereits erworbene Lizenzen auf AWS, sofern die Lizenzbedingungen dies zulassen. Manche Lizenzen sind an physische Sockel oder Kerne gebunden. **Dedicated Hosts** bieten Ihnen einen physischen Server zur alleinigen Nutzung mit Sichtbarkeit von Sockeln und Kernen, was die Einhaltung dieser Bedingungen unterstützt.
-- **Lizenz enthalten (License Included)**: Der Stundenpreis enthält bereits die Lizenz, zum Beispiel für Windows Server auf Amazon EC2 oder bestimmte Datenbank-Engines auf Amazon RDS. Sie müssen keine Lizenzzahlen mehr verfolgen und zahlen nur, solange die Ressource läuft.
+## Drei betriebliche Hebel für schlanke Cloud-Rechnungen
 
-Welche Option günstiger ist, hängt von Ihren vorhandenen Lizenzen und deren Bedingungen ab. Die Prüfung erwartet, dass Sie beide Optionen kennen und wissen, warum Dedicated Hosts für BYOL wichtig sind.
-
-### Right-Sizing
-
-**Right-Sizing** bedeutet, Größe und Typ einer Ressource an den tatsächlichen Workload anzupassen. Ein Server mit 8 Prozent durchschnittlicher CPU-Auslastung auf einer großen Instanz verschwendet den Großteil dessen, wofür Sie zahlen. In der Cloud können Sie den Instanztyp mit einem Stopp und Neustart ändern, sodass Right-Sizing eine Routineaufgabe statt eines Hardwareprojekts ist. AWS Compute Optimizer und die Empfehlungen im AWS Cost Explorer zeigen Instanzen an, die größer sind, als es ihre Last erfordert.
-
-### Automatisierung und verwaltete Dienste
-
-- **Automatisierung** spart Geld, indem sie Ressourcen abschaltet, wenn niemand sie nutzt. Entwicklungsumgebungen, die um 19 Uhr gestoppt und um 7 Uhr gestartet werden, laufen etwa die Hälfte der Stunden einer Woche.
-- **Infrastructure as Code** mit AWS CloudFormation ermöglicht es, eine gesamte Testumgebung nach einem Projekt zu löschen und später neu aufzubauen, sodass Sie dazwischen nichts bezahlen.
-- **Verwaltete Dienste** wie Amazon RDS, Amazon ECS auf AWS Fargate oder AWS Lambda nehmen Ihrem Team Patching, Backups und Serververwaltung ab. Der Stundenpreis kann höher sein als bei einer reinen EC2-Instanz, aber die Gesamtkosten sind nach Berücksichtigung der Personalzeit oft niedriger.
-
-## So funktioniert es in der Praxis
-
-Die IT-Leitung erstellt den Vergleich neu, sodass beide Seiten dieselben Posten zählen.
+1. **Right-Sizing**: Messen Sie echte CPU- und Speicherauslastung, statt überdimensionierte lokale Server 1:1 zu kopieren. Nutzen Sie Empfehlungen von **AWS Compute Optimizer** und **AWS Cost Explorer**, um unterausgelastete Instanzen sauber zu verkleinern.
+2. **Zeitplanung und Automatisierung**: Stoppen Sie Nicht-Produktions-Instanzen (Dev/Test) automatisch nachts und am Wochenende (was die Laufzeit etwa halbiert) und entfernen Sie temporäre Projektumgebungen mit **AWS CloudFormation** vollständig, bis sie wieder gebraucht werden.
+3. **Verwaltete und serverlose Dienste**: Vergleichen Sie sowohl die AWS-Rechnung als auch den eigenen Arbeitsaufwand. Amazon RDS kann Datenbankadministration verringern, während AWS Fargate und AWS Lambda in ihren verwalteten Ausführungsumgebungen keine eigenen Gast-Hosts erfordern. Das Team muss dennoch Wiederherstellung prüfen und beibehaltene Ressourcen berücksichtigen.
 
 ```text
-Fünfjahresvergleich (Planungseinheiten, keine Listenpreise)
-
-On-Premises
-  Hardware-Erneuerung (Jahr 1)       400
-  Speicher-Array (Jahr 1)            150
-  Strom, Kühlung, Fläche (5 Jahre)   250
-  Wartungsverträge (5 Jahre)         100
-  Personalzeit für Hardware (5 J.)   300
-  Gesamt                            1200
-
-AWS (nach Right-Sizing)
-  Compute, dauerhafte Workloads      380
-  Compute, Dev/Test (nachts aus)      90
-  Speicher                           140
-  Ausgehende Datenübertragung         60
-  Verwaltete Datenbank (Patching)    180
-  Gesamt                             850
-
-In keiner Summe enthalten: Personal für Anwendungssupport (auf beiden Seiten gleich)
+5-Jahres-TCO-Zusammenfassung des Herstellers (Planungseinheiten):
+- On-Premises gesamt (Hardware + Speicher + Strom/Fläche + Verträge + Hardware-Personal): 1.200
+- AWS nach Right-Sizing gesamt (Basis-Compute + nachts gestopptes Dev + Speicher + Egress + RDS): 850
+- Kernmaßnahmen: 4-Wochen-Auslastungsprofil, BYOL vs. RDS License Included prüfen, monatliches Compute-Optimizer-Review
 ```
 
-### Schritte, die die AWS-Zahlen realistisch halten
+## Eine Kalkulationsschätzung aus expliziten Annahmen aufbauen
 
-1. **Vor der Dimensionierung messen.** Das Team sammelt vier Wochen lang CPU- und Speicherdaten der aktuellen Server. Die meisten laufen unter 20 Prozent, daher nutzt die AWS-Schätzung kleinere Instanztypen statt einer Eins-zu-eins-Kopie.
-2. **Dauerhafte und variable Nutzung trennen.** Die ERP-Server laufen jede Stunde und eignen sich später gut für einen Savings Plan. Testserver erhalten einen Stopp-Zeitplan.
-3. **Lizenzierung pro Produkt entscheiden.** Die Datenbanklizenzen gelten pro Kern, daher vergleicht das Team BYOL auf Dedicated Hosts mit License-Included auf Amazon RDS. Die Betriebssystemlizenzen wechseln zu License Included.
-4. **Ausgehende Daten einrechnen.** Das Unternehmen sendet täglich Zeichnungen an Zulieferer, daher enthält die Schätzung ausgehende Datenübertragung, die im ersten Entwurf fehlte.
-5. **Monatlich prüfen.** Nach dem Umzug werden Cost Explorer und Compute Optimizer jeden Monat geprüft, und jede ungenutzte Ressource hat eine verantwortliche Person, die sie begründet oder entfernt.
+Der CFO muss die Schätzung nachvollziehen können, statt nur eine einzelne Monatssumme zu akzeptieren. Die folgenden Übungssätze sind fiktive Planungswerte für diese Lektion. Sie sind keine AWS-Listenpreise, Angebote oder aktuellen Regionstarife. Eine echte Schätzung sollte im AWS Pricing Calculator die gewählte Region, das Betriebssystem, die Instanzfamilie, die Speicherkonfiguration, Übertragungsziele, den Supportplan und eventuelle Rabatte berücksichtigen.
 
-## Häufige Fehler
+Angenommen, eine Webschicht betreibt zwei Basisinstanzen 730 Stunden pro Monat und fügt für geplante Spitzen 90 Stunden lang sechs weitere Instanzen hinzu. Für diese Übung gilt ein illustrativer Satz von 0,10 Planungsdollar pro Instanzstunde. Compute beträgt dann (2 × 730 + 6 × 90) × 0,10 = 200 Planungsdollar. Lässt das Team irrtümlich alle acht Instanzen den ganzen Monat laufen, ergibt derselbe fiktive Satz 8 × 730 × 0,10 = 584 Planungsdollar. Die Differenz beträgt 384 Planungsdollar in dieser vereinfachten Compute-Zeile. Sie zeigt, warum Elastizität und Zeitplanung Kosten beeinflussen, lässt aber Instanzfamilien, Betriebssysteme, EBS, Load Balancing, Anfragen, Steuern und Rabatte außen vor.
 
-- **Ein Serverangebot mit einer AWS-Schätzung vergleichen.** Vergleichen Sie die Gesamtbetriebskosten: Fläche, Strom, Wartung und Personalzeit gehören auf die On-Premises-Seite.
-- **Servergrößen eins zu eins kopieren.** Lokale Server sind für Spitzenlast und Wachstum dimensioniert; messen Sie die echte Nutzung und führen Sie Right-Sizing durch.
-- **Ausgehende Datenübertragung vergessen.** Eingehender Datenverkehr ist in der Regel kostenlos; ausgehender Datenverkehr ins Internet ist ein Kostentreiber.
-- **Annehmen, dass BYOL immer günstiger ist.** Manche Lizenzen erfordern Dedicated Hosts oder besondere Cloud-Bedingungen; License Included kann einfacher und günstiger sein.
-- **Nicht-produktive Umgebungen nachts weiterlaufen lassen.** Zeitpläne und das Löschen ungenutzter Umgebungen gehören zu den einfachsten Einsparungen.
+Addieren Sie nun 2.000 GB-Monate Speicher zu fiktiven 0,02 Planungsdollar pro GB-Monat, also 40 Planungsdollar. Addieren Sie 500 GB ausgehende Datenübertragung zu fiktiven 0,05 Planungsdollar pro GB, also 25 Planungsdollar. Die einfache Zwischensumme beträgt 265 Planungsdollar. Das ist keine vollständige AWS-Rechnung. Das Team muss Datenbankstunden und -speicher, Snapshots, Monitoring, Support und sonstige Nutzung ergänzen. Eingehende Übertragung wird meist nicht berechnet, aber Ziel und Dienst sollten im Calculator geprüft statt pauschal vorausgesetzt werden. Machen Sie jede Annahme sichtbar, damit die Finanzabteilung Mengen getrennt von Preisen hinterfragen kann.
 
-## Prüfungsschwerpunkt
+Für einen Fünfjahresvergleich dürfen Sie keinen einzelnen ruhigen Monat mit 60 multiplizieren und das Ergebnis TCO nennen. Modellieren Sie Wachstum, saisonale Spitzen, Zeitpläne außerhalb der Produktion, Datenaufbewahrung und ausgehenden Verkehr. Vergleichen Sie gleichwertige Geschäftskapazität und Verfügbarkeit. On-Premises-Kosten sollten Erneuerungszyklen, Strom, Fläche, Support und Personalstunden enthalten. AWS-Kosten sollten Dienste und verbleibende Betriebsarbeit beim Kunden abbilden. Wenn eine Datenbanklizenz weiterverwendet werden kann, prüfen Sie Anbieterbedingungen und AWS-Host-Anforderungen, bevor Sie Lizenzkosten abziehen. Eine Tabellenkalkulation kann Annahmen festhalten, aber der AWS Pricing Calculator erstellt eine dienstbezogene Schätzung und legt alle Eingaben zur Prüfung offen.
 
-- Erklären Sie den Unterschied zwischen fixen und variablen Kosten sowie den Wechsel von CapEx zu OpEx.
-- Identifizieren Sie, welche Kosten nach einer Migration wegfallen oder sich verlagern, einschließlich Rechenzentrums- und Hardware-Personalkosten.
-- Kennen Sie die drei wichtigsten Kostentreiber: Compute, Speicher und ausgehende Datenübertragung.
-- Erkennen Sie BYOL, License Included und die Rolle von Dedicated Hosts bei sockel- oder kernbasierten Lizenzen.
-- Beschreiben Sie, wie Right-Sizing, Automatisierung und verwaltete Dienste Kosten senken.
+## Kaufverpflichtungen für Rechenleistung am Workload-Risiko ausrichten
 
-## Zusammenfassung
+Kaufoptionen verändern die Bepreisung berechtigter Compute-Nutzung; sie machen eine Anwendung allein nicht zuverlässiger. On-Demand ist ein sinnvoller Startpunkt, wenn Nutzung unsicher, kurzlebig oder noch im Aufbau ist. Sobald Cost Explorer eine stabile stündliche Nutzung zeigt und die Organisation eine Bindung von einem oder drei Jahren eingehen kann, kommt ein Savings Plan infrage. Ein Compute Savings Plan bietet Flexibilität über berechtigte Compute-Nutzung hinweg, während ein EC2 Instance Savings Plan an eine Instanzfamilie und eine Region gebunden ist. Eine Reserved Instance bindet an eine konsistente EC2-Konfiguration und Laufzeit. Vergleichen Sie Laufzeiten und erwartete Auslastung vor der Entscheidung; kaufen Sie keine Verpflichtung allein wegen eines angezeigten Maximalrabatts.
 
-- On-Premises verursacht überwiegend fixe Vorabkosten; AWS verursacht variable, nutzungsabhängige Kosten.
-- Compute, Speicher und ausgehende Datenübertragung treiben den Großteil einer AWS-Rechnung an.
-- Ein fairer Vergleich zählt die Gesamtbetriebskosten einschließlich Personalzeit.
-- BYOL und License Included sind beide möglich; Dedicated Hosts unterstützen sockelbasierte Lizenzen.
-- Right-Sizing, Zeitpläne, Infrastructure as Code und verwaltete Dienste halten die Rechnung im Einklang mit der tatsächlichen Nutzung.
+Spot-Kapazität ist nur geeignet, wenn die Aufgabe Unterbrechungen verkraftet. Ein Render-Batch oder eine wiederholbare Datentransformation kann Fortschritt in Checkpoints sichern, offene Aufgaben neu einreihen und mehrere Kapazitätsoptionen nutzen. Die Checkout-Datenbank einer Praxis oder eine synchrone Kundensitzung darf sich nicht allein auf Spot-Kapazität verlassen. Im Entscheidungsdatensatz sollte stehen, wie ein Worker nach einer Unterbrechung fortsetzt und wie lange eine Warteschlange warten darf. Wenn der Batch seinen Termin nach Wiederholungsversuchen nicht mehr einhält, braucht er einen anderen Kapazitätsplan.
+
+Für den Hersteller belassen Sie die stetige Datenbank und die Basis-Webnachfrage in der Schätzung und vergleichen dann On-Demand mit Verpflichtungsoptionen auf Basis der gemessenen Stundenuntergrenze. Halten Sie die saisonale Aufstockung um sechs Instanzen getrennt, damit sie nicht als ganzjährige Garantienutzung zählt. Falls diese Zusatzkapazität nur für einen unterbrechbaren Hintergrundjob dient, modellieren Sie sie separat als Spot-Kandidat mit Rückfallplan. Aktualisieren Sie die Schätzung bei Änderungen von Instanzfamilie, Region, Lizenzmodell oder Zeitplan. Das hilfreiche Ergebnis ist nicht die kleinste Zahl auf dem Papier, sondern eine belastbare Schätzung, deren Risiken und Annahmen zum tatsächlichen Betrieb passen.
+
+:::predict Prüfen Sie vor dem Aufdecken: Ein Unternehmen besitzt ältere Datenbanklizenzen, die strikt an **physische Server-Sockel und Kerne** gebunden sind. Mit welcher Kaufoption von Amazon EC2 kann es **Bring Your Own License (BYOL)** auf AWS rechtmäßig nutzen?
+**Amazon EC2 Dedicated Hosts.** Ein Host gibt Ihrem Konto die ausschließliche Nutzung eines physischen Servers sowie Sichtbarkeit von Sockeln und Kernen. Das kann eine technische Voraussetzung für servergebundenes BYOL erfüllen. Lassen Sie den Lizenzverantwortlichen bestätigen, dass die konkreten Lizenzbedingungen den geplanten Einsatz erlauben.
+:::
+
+:::warning Fallstricke der Cloud-Ökonomie
+- **Lokale Servergrößen 1:1 kopieren**: Physische Server sind für mehrjährige Spitzen dimensioniert; messen Sie zuerst die echte Last und führen Sie Right-Sizing durch.
+- **Ausgehende Datenübertragung vergessen**: Große CAD-Dateien oder Videos ins Internet zu senden ist einer der drei zentralen AWS-Kostentreiber.
+- **Hardware-Personalzeit in der TCO ignorieren**: Zwei Ingenieure, die jeweils die halbe Woche Hardware pflegen, entsprechen einer vollen verdeckten Stelle in der On-Premises-Basis.
+:::
+
+:::exam-lens CLF-C02 Domain 1 (clf-1.4) Prüfpunkte
+- Merken Sie sich die **drei grundlegenden AWS-Kostentreiber**: **Rechenleistung (Compute)**, **Speicher (Storage)** und **ausgehende Datenübertragung** (eingehend ist in der Regel kostenlos).
+- Rechnen Sie die vollständige **TCO** (Strom, Kühlung, Fläche, Wartungsverträge, Hardware-Personalstunden), wenn Sie lokales CapEx mit AWS-OpEx vergleichen.
+- Ordnen Sie **BYOL** bei physischen Sockel-/Kernlizenzen direkt **Amazon EC2 Dedicated Hosts** zu und grenzen Sie es von **License Included** ab.
+- Erkennen Sie **AWS Compute Optimizer**, **Right-Sizing**, nächtliches Abschalten, **CloudFormation**-Abbau und verwaltete Dienste als zentrale Hebel für Kosteneffizienz.
+:::
