@@ -1,16 +1,62 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: ja
-title: "AWS のデータベース: RDS、Aurora、DynamoDB と専用エンジン"
-summary: "自己管理型とマネージド型のデータベース、リレーショナルと NoSQL、キャッシュやグラフ・ドキュメント向けの専用エンジン、および AWS DMS による低ダウンタイム移行を解説します。"
+title: "AWS database: RDS、Aurora、DynamoDB、purpose-built engine"
+summary: "managed と self-managed database、relational と NoSQL、read replica と Multi-AZ failover、AWS DMS migration を使い分けます。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 旅行予約 database の modernize
+旅行予約 platform は on-premises の Oracle を運用し、DBA が四半期ごとに patch と backup test に 2 日を使っています。昨年は drive 障害で 6 時間停止しました。mobile team は flash-sale cart に single-digit millisecond latency を求め、fraud analyst は共有 credit card と device のつながりを調査したいと考えています。workload に合う managed database と AWS DMS を選びます。
+:::
 
 ある旅行予約会社が、自社データセンターの 2 台のサーバーで Oracle を運用しています。データベースチームは四半期ごとに 2 日間をパッチ適用とバックアップ確認に費やしており、昨年はディスク障害により 6 時間の停止が発生しました。新しいモバイルアプリでは、フラッシュセール時を含めあらゆる規模で数ミリ秒以内に応答するショッピングカート用ストアが必要です。不正対策チームは、カード、デバイス、住所を共有する関連アカウントの不正グループを見つけ出したいと考えています。データリードに次のチケットが割り当てられました。「各要件に適したデータベースを提案し、1 時間未満のダウンタイムで Oracle を移行する方法を示してください。」
 
-## 押さえておくべきこと
+## Self-managed EC2 database と AWS managed database service を比較する
 
 ### 自己管理型かマネージド型か
 
@@ -63,7 +109,41 @@ AWS でデータベースを運用する方法は 2 つあります。
 
 **AWS Database Migration Service (AWS DMS)** は、ソースデータベースから AWS 上のターゲットへデータを移行します。移行中もソースデータベースは稼働し続け、切り替え（カットオーバー）まで DMS が変更を継続的にレプリケートできるため、ダウンタイムを短く抑えられます。**同種移行**（Oracle から Oracle）と**異種移行**（Oracle から Aurora PostgreSQL）の両方に対応しています。異種移行では、**AWS Schema Conversion Tool** や DMS Schema Conversion がスキーマとコードオブジェクトを変換します。
 
-## 実際の仕組み
+## Purpose-built AWS database decision matrix
+
+DMS は source が online で traffic を受けている間に full load と ongoing change data capture (CDC) を行います。homogeneous migration は Oracle から RDS Oracle のように同一 engine 間で移行します。heterogeneous migration は Oracle から Aurora PostgreSQL などへ移り、schema conversion と application test が必要です。
+
+```bash
+# Read the verified configuration of one training DB instance. This is a read-only request.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
+```
+
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
+```
+
+## AWS Database Migration Service (AWS DMS) で downtime を抑える
+
+標準的な RDS Multi-AZ DB instance は別 AZ に同期 standby を保持し、可用性と managed failover を提供します。standby は reporting read endpoint ではありません。read replica は非同期複製で read-only query を受けられるため writer 負荷を下げますが、replica lag が起きます。RDS Multi-AZ DB cluster は writer と 2 reader instance を持つ別 deployment type です。すべての Multi-AZ 表記が同じ read behavior とは限らないため、実際の deployment type を確認します。
+
+この fixture の `Status: available`、`MultiAZ: true`、`Public: false` は現在の設定を示しますが、実 failover、復旧時間、client reachability、query latency を証明しません。identifier と endpoint は架空です。5 倍の同時 reporting query で p95 latency と writer CPU を測定し、非 production で failover と再接続時間を試験します。threshold を超えた場合は app connection を以前の writer endpoint に戻す rollback を準備します。
+
+## failover 保護と read capacity を分ける
+
+DMS task が動作するだけでは target schema や application の準備ができた証明ではありません。heterogeneous migration では stored procedure、data type、sequence、SQL function、vendor-specific syntax を個別に確認し、conversion output を必要に応じて修正します。full load 中は task status と table statistics を確認し、CDC が追いついた後に代表 table の row count、application read、test write を比較します。cutover 前に最大 replication lag と write-freeze window を service owner と合意します。
+
+受け入れに失敗したら cutover を止め、source を authoritative writer のまま維持します。source と target に同時 write させず、production write 後に DNS を戻すだけで安全に rollback できると思わないでください。change plan に write 停止、log 保全、authoritative database の判断、target-only change の reconciliation を明記します。移行後は backup、monitoring、owner sign-off を確認してから旧 database を廃止します。
+
+## engine migration を copy ではなく change として計画する
 
 データリードは提案書をまとめます。
 
@@ -96,7 +176,7 @@ aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracl
 
 このコマンドは、マネージドサービスであっても顧客が決めるべき項目を示しています。エンジン、サイズ、ストレージ、マルチ AZ、バックアップ保持期間、暗号化です。マスターパスワードはコマンドラインに直接書かず、AWS Secrets Manager に保存されます。
 
-## よくある落とし穴
+### よくある落とし穴
 
 - **人件費を考慮せずに節約目的で EC2 上にデータベースを構築すること。** パッチ適用、バックアップ、フェイルオーバーは大きな作業負荷であり、RDS なら自動化できます。
 - **マルチ AZ とリードレプリカを混同すること。** マルチ AZ は自動フェイルオーバーによる可用性のための機能です。リードレプリカは読み取り性能をスケールするための機能です。
@@ -104,7 +184,7 @@ aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracl
 - **Aurora を独自の SQL 方言だと思い込むこと。** MySQL および PostgreSQL と互換性があります。
 - **ElastiCache を唯一の信頼できるデータソース（System of Record）として扱うこと。** キャッシュであるため、正本データはデータベースに保持してください。
 
-## 試験のポイント
+### 試験のポイント
 
 - EC2 上のデータベースとマネージドデータベースサービスの違いを説明する。
 - リレーショナル要件には RDS または Aurora を、サーバーレス NoSQL 要件には DynamoDB を選ぶ。
@@ -112,10 +192,24 @@ aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracl
 - マルチ AZ とリードレプリカがそれぞれ何を提供するかを把握する。
 - 異種エンジン間を含め、最小限のダウンタイムでデータベースを移行するサービスとして AWS DMS を識別する。
 
-## まとめ
+### まとめ
 
 - マネージドデータベースは、プロビジョニング、パッチ適用、バックアップ、フェイルオーバーの作業をチームから取り除きます。
 - RDS は MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、Db2 を実行し、Aurora は AWS の MySQL および PostgreSQL 互換エンジンです。
 - DynamoDB はあらゆる規模で 1 桁ミリ秒のパフォーマンスを提供するサーバーレス NoSQL です。
 - ElastiCache はキャッシュ、Neptune はグラフ、DocumentDB は MongoDB 互換ドキュメントを扱います。
 - AWS DMS はソースを稼働させたままデータベースを移行します。
+
+:::predict 確認前に予測する: Amazon RDS application に (1) AZ 障害時の自動 failover と、(2) primary を過負荷にせず read-only reporting query を 5 倍処理する capacity が必要です。どの 2 機能を使いますか。
+**1. RDS Multi-AZ** は別 AZ の synchronous standby によって高可用性と自動 failover を提供します。**2. RDS Read Replica** は非同期複製で read-heavy traffic を分散します。
+:::
+:::warning database の混同
+- Multi-AZ は可用性/failover、Read Replica は read scaling です。standby を reporting 用 reader と決めつけないでください。
+- ad-hoc SQL join は relational RDS/Aurora に向き、DynamoDB は大規模 key-based access に向きます。
+- ElastiCache は cache であり durable primary database ではありません。durable Valkey/Redis-compatible database が必要なら MemoryDB を検討します。
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.4) の確認点
+- RDS は relational、Aurora は MySQL/PostgreSQL-compatible、DynamoDB は serverless NoSQL、ElastiCache は cache、MemoryDB は durable in-memory、Neptune は graph、DocumentDB は MongoDB-compatible JSON です。
+- Multi-AZ failover と Read Replica read scaling を区別します。
+- downtime を抑える migration には AWS DMS を選び、engine 変更時は schema conversion と application test を計画します。
+:::
