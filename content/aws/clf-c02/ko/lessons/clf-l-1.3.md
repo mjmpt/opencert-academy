@@ -1,12 +1,38 @@
 ---
 id: clf-l-1.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-1.3]
 lang: ko
-title: "마이그레이션 계획 세우기: AWS CAF와 마이그레이션 전략"
-summary: "AWS로 옮기는 이점, AWS CAF의 여섯 가지 관점, 일곱 가지 일반 마이그레이션 전략, 서버, 데이터베이스, 대용량 데이터를 옮기는 서비스를 설명합니다."
+title: "AWS Cloud Adoption Framework와 migration strategy"
+summary: "CAF 관점, 7R migration strategy, migration tool과 단계적 cutover 근거를 설명합니다."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html
+    title: "An Overview of the AWS Cloud Adoption Framework (AWS whitepaper)"
+    checked: 2026-11-24
+    expect: ["AWS Cloud Adoption Framework (AWS CAF)"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+    title: "Migration strategies (AWS Prescriptive Guidance)"
+    checked: 2026-11-24
+    expect: ["Rehost", "Replatform", "Refactor", "Retire", "Retain", "Relocate", "Repurchase"]
+  - url: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html
+    title: "What is AWS Transform MGN? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["continuous block-level replication"]
+  - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-from-vmware-to-the-aws-cloud/introduction.html
+    title: "Transitioning from VMware to the AWS Cloud (AWS Prescriptive Guidance)"
+    checked: 2026-12-24
+    expect: ["no longer resold by AWS", "available through Broadcom"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 시나리오
+:::brief 18개월 data center 종료 계획
+회사는 18개월 안에 data center를 종료하고, 기존 VMware와 database workload를 단계적으로 AWS로 이동합니다. migration strategy와 service를 workload 특성에 맞춰 선택하고 되돌릴 수 있는 첫 wave를 계획합니다.
+:::
 
 한 병원 그룹은 18개월 뒤 계약이 끝나는 오래된 데이터 센터에 서버 220대를 두고 있습니다. 일부 애플리케이션은 연간 라이선스를 쓰는 벤더 패키지입니다. 일부는 Linux에서 실행되는 자체 개발 Java 애플리케이션입니다. VMware 클러스터에서는 작은 가상 머신 약 60대가 돌아갑니다. 몇몇 시스템은 몇 년째 로그인 기록이 없습니다. CIO는 서버만이 아니라 사람, 예산, 위험까지 포함한 마이그레이션 계획을 요청하며, 다음 달 운영위원회 회의 전에 각 애플리케이션을 분명한 범주에 배치해 두기를 원합니다.
 
@@ -105,3 +131,17 @@ Refactor        8   예약 API                                  서버리스 재
 - 각 애플리케이션은 가치, 노력, 위험을 살펴본 뒤 고유한 전략을 받습니다.
 - AWS Transform MGN은 블록 수준의 지속적 복제로 서버를 Rehost하고, AWS DMS는 다운타임을 거의 두지 않고 데이터베이스를 옮깁니다.
 - 마이그레이션 계획은 서버뿐 아니라 사람, 예산, 거버넌스도 포함합니다.
+
+## 첫 migration wave를 되돌릴 수 있게 구성하기
+
+먼저 dependency, owner, data classification, downtime 허용치, rollback trigger를 inventory합니다. VMware guest와 application 변경 없이 이동하면 rehost, application을 cloud 환경에 맞게 바꾸면 replatform/refactor와 구분합니다. database engine을 MySQL에서 RDS MySQL로 바꾸지 않는 이동은 replatform으로 단정하지 말고 actual change를 기준으로 분류합니다. rehearsal에서 data count, cutover duration, DNS TTL, application health를 기록하고 실패하면 source를 authoritative로 유지합니다.
+:::predict 확인 전 예측: VMware cluster를 guest OS/app 변경 없이 VMware Cloud on AWS로 옮기고, self-managed MySQL을 code 변경 없이 Amazon RDS로 옮깁니다. 각 migration은 어떤 7R인가요?
+첫 사례는 **Relocate**, 두 번째는 engine과 app을 그대로 두고 관리형 DB로 옮기는 조건에 따라 **Replatform**인지 실제 변경 범위를 확인해야 합니다.
+:::
+:::warning migration 전략 함정
+- workload를 옮긴다는 사실만으로 rehost와 relocate를 혼동하지 않습니다.
+- cutover rehearsal, data validation, rollback owner 없이 production DNS를 전환하지 않습니다.
+:::
+:::exam-lens CLF-C02 objective clf-1.3
+CAF 관점, 7R 전략, migration service와 cutover 근거를 workload 요구에 연결합니다.
+:::
