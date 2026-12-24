@@ -1,14 +1,173 @@
 ---
 id: clf-l-3.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.3]
 lang: fr
 title: "Calcul sur AWS : EC2, conteneurs, Lambda, Auto Scaling et équilibreurs de charge"
 summary: "Familles d'instances EC2, quand utiliser des conteneurs ou du serverless, comment Auto Scaling et Elastic Load Balancing fonctionnent ensemble, et les options de plateforme plus simples."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+    title: "Amazon EC2 instance types (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["General purpose", "Compute optimized", "Memory optimized", "Storage optimized", "Accelerated computing"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+    title: "What is AWS Lambda? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["without provisioning or managing servers"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+    title: "Configure Lambda Event Function timeout (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["1,800 seconds (30 minutes)", "5,400 seconds (90 minutes)"]
+  - url: https://aws.amazon.com/lambda/pricing/
+    title: "AWS Lambda pricing (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["Provisioned Concurrency Pricing"]
+  - url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+    title: "Process Amazon S3 event notifications with Lambda (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["Amazon S3 invokes your function asynchronously"]
+  - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+    title: "AWS Fargate for Amazon ECS (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Fargate"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+    title: "What is Amazon EC2 Auto Scaling? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Auto Scaling group"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html
+    title: "What is Elastic Load Balancing? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Application Load Balancer", "Network Load Balancer"]
+  - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+    title: "Health checks for Application Load Balancer target groups (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["fails open"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/describe-auto-scaling-groups.html
+    title: "Inspect an Auto Scaling group (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--auto-scaling-group-names", "LifecycleState", "DesiredCapacity"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-target-health.html
+    title: "Inspect Application Load Balancer target health (AWS CLI v2)"
+    checked: 2026-12-24
+    expect: ["--target-group-arn", "Target.ResponseCodeMismatch"]
+  - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html
+    title: "What is AWS Elastic Beanstalk? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Elastic Beanstalk"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html
+    title: "Use Elastic Load Balancing with an Auto Scaling group (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["automatically deregistered", "health checks"]
+  - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/getting-started-elastic-load-balancing.html
+    title: "Prepare to attach Elastic Load Balancing (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["same AWS account, VPC, and Region", "takes care of registering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Modernisation du calcul d’une plateforme média
+Une entreprise média retire des serveurs vieillissants qui hébergent trois charges différentes : un frontal web dont le trafic triple à midi et tombe presque à zéro la nuit, un traitement vidéo nocturne de deux heures limité par le processeur, et un petit script qui redimensionne quelques centaines d’images envoyées chaque jour. Une bonne combinaison d’instances EC2, Auto Scaling avec Elastic Load Balancing, conteneurs/Fargate et AWS Lambda doit éviter les astreintes nocturnes et le calcul inactif.
+:::
 
-Une entreprise de médias fait tourner trois charges de travail sur de vieux serveurs. Un frontal web voit son trafic tripler chaque jour à l'heure du déjeuner, puis tomber presque à zéro la nuit. Un traitement nocturne de transcodage vidéo a besoin de processeurs puissants pendant environ deux heures. Un petit morceau de code redimensionne chaque image que les éditeurs envoient, quelques centaines de fois par jour. Les serveurs doivent être remplacés, et l'architecte a un ticket : « Choisir la bonne option de calcul AWS pour chaque charge de travail, et faire en sorte que le frontal web survive à la panne d'un serveur sans que personne soit appelé en astreinte ».
+## Faire fonctionner ensemble ELB, EC2 Auto Scaling et Lambda
+
+```oca-walkthrough
+{
+  "id": "clf-l-3-3-compute-flow",
+  "mode": "flow",
+  "platform": "AWS Elastic & Serverless Compute",
+  "title": "Associer Application Load Balancer, EC2 Auto Scaling et AWS Lambda pilotée par événements",
+  "caption": "Exemple de site média. Application Load Balancer vérifie les cibles web, Auto Scaling maintient la capacité, et les uploads S3 déclenchent une fonction Lambda Event Function.",
+  "trademark": "Original OpenCert Academy architectural diagram based on AWS documentation. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "alb",
+      "role": "HTTP/HTTPS couche 7",
+      "label": "Application Load Balancer"
+    },
+    {
+      "id": "asg",
+      "role": "Min. 2 / max. 10",
+      "label": "EC2 Auto Scaling (Multi-AZ)"
+    },
+    {
+      "id": "s3",
+      "role": "Déclencheur d’événement",
+      "label": "S3 Upload Bucket"
+    },
+    {
+      "id": "lam",
+      "role": "Fonction à la demande",
+      "label": "AWS Lambda Resize"
+    }
+  ],
+  "edges": [
+    {
+      "from": "alb",
+      "to": "asg",
+      "label": "cibles enregistrées"
+    },
+    {
+      "from": "asg",
+      "to": "s3",
+      "label": "image envoyée par un éditeur"
+    },
+    {
+      "from": "s3",
+      "to": "lam",
+      "label": "invocation par événement"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Répartir HTTP vers des cibles saines (Elastic Load Balancing)",
+      "note": "Application Load Balancer peut router les requêtes HTTP par nom d’hôte ou chemin. Il les envoie normalement aux cibles saines. Si toutes les cibles d’un groupe échouent aux health checks dans les zones activées, l’équilibreur peut passer en fail open et router vers ces cibles.",
+      "activeNodes": [
+        "alb"
+      ],
+      "states": {
+        "alb": "Health checks actifs"
+      },
+      "badge": "ELB répartit le trafic ; Auto Scaling modifie le nombre d’instances."
+    },
+    {
+      "label": "2. Augmenter la capacité à midi et remplacer les pannes (EC2 Auto Scaling)",
+      "note": "Le groupe lance les instances depuis un template dans deux Availability Zones. Dans cet exemple, minimum 2 et maximum 10 ; une target-tracking policy CPU à 50 % est configurée séparément. Les health checks du groupe peuvent provoquer le remplacement d’instances défaillantes.",
+      "activeNodes": [
+        "alb",
+        "asg"
+      ],
+      "activeEdge": "alb->asg",
+      "states": {
+        "asg": "2 → 8 → 2 instances"
+      },
+      "badge": "Vérifiez que l’instance de remplacement devient saine."
+    },
+    {
+      "label": "3. Redimensionner une image après upload S3 (AWS Lambda)",
+      "note": "La notification upload appelle la fonction Lambda Event Function à la demande. Son timeout maximal est de 30 minutes. Ce modèle utilise des frais de requête et de calcul à la demande ; le traitement d’image prend bien moins que la durée maximale.",
+      "activeNodes": [
+        "s3",
+        "lam"
+      ],
+      "activeEdge": "s3->lam",
+      "states": {
+        "lam": "Paiement par requête et ms"
+      },
+      "badge": "Le transcodage de deux heures est un traitement batch séparé."
+    }
+  ]
+}
+```
 
 ## Ce qu'il faut savoir
 
@@ -76,36 +235,42 @@ Auto Scaling et ELB fonctionnent en binôme : le groupe ajoute et remplace les i
 - **Amazon Lightsail** : serveurs virtuels simples, à forfait mensuel fixe, pour les petits sites et les applications simples.
 - **AWS Batch** : exécute des tâches de calcul par lots à n'importe quelle échelle et gère le calcul à votre place.
 
-## Comment cela fonctionne en pratique
+## Choisir une famille d’instances EC2 adaptée
 
-L'architecte rédige le plan de calcul.
+| Famille EC2 | Atout matériel | Charges de travail fréquentes |
+|---|---|---|
+| Usage général | Équilibre CPU, mémoire et réseau | Serveurs web, petites bases, développement/test |
+| Optimisée pour le calcul | CPU haute performance | Batch, transcodage vidéo, jeux, modélisation scientifique |
+| Optimisée pour la mémoire | Grande mémoire par rapport au CPU | Base en mémoire et analyse temps réel |
+| Optimisée pour le stockage | Nombreuses E/S locales NVMe/SSD | Entrepôt, journaux, base transactionnelle locale |
+| Calcul accéléré | GPU ou accélérateur spécialisé | ML, rendu 3D et traitement vidéo |
 
-```text
-Charge de travail   Choix                                 Pourquoi
-Front web           EC2 usage général dans un groupe Auto   Pic à l'heure du déjeuner, doit survivre
-                    Scaling, min 2, max 10,                 à la panne d'une instance ou d'une zone
-                    derrière un Application Load Balancer
-Transcodage vidéo   EC2 optimisé calcul, lancé par          Deux heures de CPU intensif chaque nuit
-                    planification, arrêté après la tâche
-Redimensionnement   AWS Lambda déclenché par un envoi S3    Court, piloté par événements, inactif la journée
+Le frontal web correspond à l’usage général ; le transcodage de deux heures est limité par le CPU et relève davantage d’une instance optimisée pour le calcul ou d’un job batch. ECS orchestre les conteneurs et EKS fournit Kubernetes géré. Fargate est le moteur de calcul serverless pour les tâches ECS/EKS, pas un orchestrateur. AWS Batch planifie du calcul batch ; Elastic Beanstalk automatise l’orchestration PaaS ; Lightsail propose des offres groupées simples.
+
+## Inspecter séparément la capacité web et la santé des cibles
+
+Le groupe de formation `web-asg` est lu dans `eu-west-1`. La première commande affiche capacité souhaitée, minimum, maximum, cycle de vie et target groups. La deuxième vérifie la santé dans le groupe de cibles attendu. Les noms et l’ARN sont des fixtures de formation ; adaptez-les uniquement dans un bac à sable autorisé.
+
+```bash
+aws autoscaling describe-auto-scaling-groups \
+  --region eu-west-1 --auto-scaling-group-names web-asg \
+  --query 'AutoScalingGroups[0].{Desired:DesiredCapacity,Min:MinSize,Max:MaxSize,Instances:Instances[].{Id:InstanceId,Lifecycle:LifecycleState},TargetGroups:TargetGroupARNs}' \
+  --output json
+
+aws elbv2 describe-target-health \
+  --region eu-west-1 \
+  --target-group-arn arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef \
+  --query 'TargetHealthDescriptions[].{Id:Target.Id,State:TargetHealth.State,Reason:TargetHealth.Reason}' \
+  --output json
 ```
 
-### Construire le niveau web
+Le ticket attend Desired 2, Min 2 et Max 10. Si une cible est `unhealthy` avec `Target.ResponseCodeMismatch`, l’acceptation échoue : inspectez le chemin du health check et la réponse HTTP de l’application avant d’approuver. Une réponse vide impose de vérifier compte, Région et nom du groupe. Si toutes les cibles échouent aux health checks, l’ALB peut passer en fail open ; une requête applicative distincte reste nécessaire pour vérifier ce que voient les utilisateurs. La grace period de 600 secondes est une valeur de scénario, pas une recommandation universelle, et une CPU target-tracking policy doit être configurée séparément.
 
-1. Créez un modèle de lancement avec l'AMI web, un type d'instance à usage général et le groupe de sécurité web.
-2. Créez un groupe Auto Scaling réparti sur deux zones de disponibilité, avec un minimum de 2, une capacité souhaitée de 2 et un maximum de 10.
-3. Ajoutez une politique de suivi de cible : maintenez l'utilisation moyenne du processeur à 50 pour cent.
-4. Créez un Application Load Balancer dans les sous-réseaux publics et rattachez-lui le groupe cible du groupe.
+## Définir le timeout de la fonction d’image
 
-```text
-aws autoscaling create-auto-scaling-group --auto-scaling-group-name web-asg --launch-template LaunchTemplateName=web-lt --min-size 2 --max-size 10 --desired-capacity 2 --vpc-zone-identifier "subnet-0aa1,subnet-0bb2" --target-group-arns arn:aws:elasticloadbalancing:eu-west-1:111122223333:targetgroup/web-tg/0123456789abcdef
-```
+Le guide AWS [Lambda timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html) fixe le maximum d’une invocation on-demand Event Function à 1 800 secondes. Mesurez fichiers habituels et entrées maximales, puis réservez du temps pour les lectures S3 lentes. Une invocation synchrone peut avoir un timeout appelant plus court. Pour l’upload S3 asynchrone, l’utilisateur n’attend pas la miniature.
 
-À l'heure du déjeuner, le processeur monte, la politique ajoute des instances, et l'équilibreur de charge commence à envoyer du trafic à chaque nouvelle instance dès qu'elle réussit ses contrôles de santé. La nuit, le groupe revient à deux instances. Si une instance tombe en panne, le groupe la remplace, et personne n'est appelé en astreinte.
-
-### La fonction d'image
-
-La fonction Lambda est reliée au bucket de téléversement par une notification d'événement S3. Chaque envoi exécute la fonction une fois. Il n'y a aucun serveur à corriger, et le coût mensuel correspond à quelques centaines d'invocations courtes.
+AWS documente jusqu’à 90 minutes pour les invocations asynchrones et certains event source mappings sur Lambda Managed Instances. Cette durée plus longue exclut Amazon MQ et Amazon DocumentDB event source mappings ; les invocations synchrones restent limitées à 30 minutes. Le traitement vidéo de deux heures dépasse ces durées et doit être un job batch séparé. Écrivez les images redimensionnées dans un bucket destination distinct : réécrire dans le même bucket peut déclencher une boucle si la notification couvre aussi la sortie. Le guide AWS [S3 notifications with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html) décrit le risque et le filtrage par préfixe.
 
 ## Pièges courants
 
@@ -130,3 +295,15 @@ La fonction Lambda est reliée au bucket de téléversement par une notification
 - Lambda exécute du code déclenché par des événements. Vérifiez la durée maximale qui s'applique à votre type d'invocation.
 - Auto Scaling ajuste le nombre d'instances et remplace celles qui échouent ; ELB répartit le trafic entre les cibles saines.
 - Elastic Beanstalk et Lightsail simplifient l'exécution d'une application lorsque vous n'avez pas besoin d'un contrôle total.
+
+:::predict Avant de vérifier : l’équipe veut exécuter des microservices conteneurisés avec Amazon ECS sans provisionner, corriger ni dimensionner des hôtes EC2 sous-jacents. Quel moteur de calcul associer à ECS ?
+AWS Fargate. ECS orchestre les tâches ; Fargate exécute leurs conteneurs sans hôtes EC2 gérés par le client.
+:::
+:::warning Pièges sur le calcul AWS
+- Un transcodage unique de deux heures dépasse le maximum d’une fonction on-demand. Utilisez un job batch ou des unités plus courtes et reprenables.
+- Auto Scaling ajoute, retire ou remplace la capacité ; Elastic Load Balancing répartit les requêtes vers les cibles saines.
+- ECS et EKS orchestrent les conteneurs ; Fargate fournit le calcul serverless pour leurs conteneurs sans instances EC2.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.3) checkpoints
+Retenez les cinq familles EC2 : usage général, calcul, mémoire, stockage et calcul accéléré/GPU. Distinguez ECS, EKS, Fargate, ECR et Lambda. Application Load Balancer traite HTTP/HTTPS couche 7 ; Network Load Balancer traite TCP/UDP couche 4 avec IP statiques ; Gateway Load Balancer sert aux appliances d’inspection. Beanstalk, Lightsail et AWS Batch répondent à d’autres besoins de plateforme.
+:::

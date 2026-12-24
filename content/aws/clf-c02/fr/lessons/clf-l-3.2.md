@@ -1,14 +1,50 @@
 ---
 id: clf-l-3.2
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.2]
 lang: fr
 title: "Infrastructure mondiale d'AWS : Régions, zones de disponibilité et emplacements périphériques"
 summary: "Comment AWS est réparti dans le monde, comment choisir une Région, comment les zones de disponibilité assurent la haute disponibilité, et quand les emplacements périphériques, Local Zones, Wavelength ou Outposts sont pertinents."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+    title: "Regions and Zones (Amazon EC2 User Guide)"
+    checked: 2026-11-24
+    expect: ["Availability Zones", "Local Zones", "Wavelength"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    title: "AWS Regions (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Region"]
+  - url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+    title: "What is Amazon CloudFront? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["edge locations"]
+  - url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html
+    title: "AZ IDs (AWS Regions and Availability Zones documentation)"
+    checked: 2026-12-24
+    expect: ["accounts created before November 2025", "All other Regions use a uniform mapping", "use1-az1"]
+  - url: https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html
+    title: "How AWS Local Zones work (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["extension of an AWS Region in geographic proximity to your users", "Local Zones"]
+  - url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+    title: "What is AWS Outposts? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["on premises", "Availability Zone"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    title: "CLF-C02 exam guide revisions (AWS certification documentation)"
+    checked: 2026-12-24
+    expect: ["1.3", "October 29, 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
-
-Une banque en ligne allemande prépare un nouveau portail client sur AWS. L'équipe juridique indique que les données clients doivent rester dans l'Union européenne. Le conseil d'administration veut que le portail reste disponible si un centre de données subit un incendie ou une panne électrique. L'équipe marketing signale que les clients du Brésil, où la banque a une petite activité, attendent plusieurs secondes le chargement des images et des relevés. L'architecte doit rédiger trois décisions avant la revue de conception : quelle Région, combien de zones de disponibilité et comment accélérer les contenus pour les utilisateurs éloignés sans sortir les données de l'UE.
+:::brief Décision d’infrastructure d’une banque en ligne allemande
+Une banque numérique allemande déploie son portail client sur AWS. Les données clients doivent rester dans l’Union européenne, le portail doit résister sans intervention manuelle à une panne importante et les clients au Brésil doivent charger plus vite les images publiques. Le choix de la Région, de la conception Multi-AZ et de la distribution en périphérie doit répondre à ces trois exigences sans déplacer les données hors de l’UE.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -29,7 +65,7 @@ Les recommandations d'AWS retiennent quatre facteurs principaux. Examinez-les da
 
 Une **zone de disponibilité (AZ)** est un ou plusieurs centres de données distincts, disposant d'une alimentation électrique, d'un réseau et d'une connectivité redondants, à l'intérieur d'une Région. Chaque Région compte plusieurs AZ. Elles sont physiquement séparées, souvent de plusieurs dizaines de kilomètres, si bien qu'un incendie, une inondation ou une coupure électrique dans l'une n'affecte pas les autres. Les AZ d'une Région sont reliées par un réseau à haut débit et à faible latence, ce qui permet à une application de fonctionner sur plusieurs AZ comme un seul système. Placer des copies d'une application dans **au moins deux AZ** est la méthode standard pour obtenir une haute disponibilité.
 
-Les noms d'AZ, comme `eu-central-1a`, correspondent à des zones physiques différentes selon les comptes. AWS publie aussi des **identifiants d'AZ**, comme `euc1-az1`, qui sont identiques pour tout le monde.
+Dans les Régions à mappage historique indépendant, les comptes créés avant novembre 2025 peuvent associer un nom comme `us-east-1a` à une zone physique différente selon le compte. Dans ces mêmes Régions, les comptes créés à partir de novembre 2025 reçoivent le même mappage ; toutes les autres Régions utilisent un mappage uniforme. L’AZ ID stable, par exemple `use1-az1`, désigne la même zone physique entre comptes. `eu-central-1a` ne prouve donc pas que la Région bancaire utilise un mappage indépendant.
 
 ### Emplacements périphériques et Amazon CloudFront
 
@@ -51,40 +87,26 @@ Les **emplacements périphériques** (edge locations) sont des sites AWS situés
 | **Multi-AZ** | La panne d'un centre de données ou d'une zone | Modéré ; la norme pour la production |
 | **Multi-Région** | Un événement touchant toute une Région ; sert aussi les utilisateurs d'autres continents | Le plus élevé ; réplication des données et conception du basculement nécessaires |
 
-## Comment cela fonctionne en pratique
+## Transformer une demande de localisation en éléments de preuve
 
-L'architecte rédige l'enregistrement de décision d'infrastructure.
+Commencez par la contrainte de résidence des données : demandez au propriétaire juridique d’approuver les Régions candidates. Vérifiez ensuite que chaque Région dispose des familles EC2, bases de données, services de sécurité et fonctions nécessaires. Comparez la latence mesurée depuis les populations réelles uniquement parmi les Régions admissibles. Le prix vient en dernier et ne peut pas écarter une règle de résidence. Notez le code exact, par exemple `eu-central-1`, et contrôlez aussi la destination des sauvegardes, journaux et réplicas inter-Région.
 
-```text
-Enregistrement de décision : infrastructure du portail client
+Les AZ fournissent une possibilité de conception, pas une haute disponibilité automatique. Une application doit fonctionner sur des capacités indépendantes dans plusieurs zones, sa couche de données doit supporter le mode de panne prévu et les health checks doivent retirer une cible indisponible. Une instance unique dans un subnet reste une dépendance d’une seule AZ. Multi-AZ pour la base et Auto Scaling pour EC2 répondent à des couches différentes et exigent un test de reprise.
 
-Région :           eu-central-1 (Francfort)
-  Raison :         résidence des données dans l'UE (juridique), proche de la plupart des clients,
-                   tous les services requis disponibles
-Disponibilité :    Multi-AZ, trois zones de disponibilité
-  Niveau web :     groupe Auto Scaling sur eu-central-1a, 1b, 1c
-  Base de données : Amazon RDS Multi-AZ, veille dans une seconde zone
-Diffusion :        Amazon CloudFront devant le portail
-  Mis en cache :   images, scripts, PDF publics
-  Non mis en cache : données de compte (servies depuis Francfort, chiffrées)
-Non retenu :       Multi-Région (coût, à réexaminer si le régulateur l'exige)
+Pour le portail, CloudFront peut mettre en cache des images publiques près des utilisateurs brésiliens tandis que l’origine reste dans une Région approuvée. Ne copiez pas des dossiers sensibles dans un cache périphérique pour accélérer une page. Si un traitement doit s’exécuter près d’une ville, examinez Local Zones et la disponibilité des services. Pour une application mobile qui exige une très faible latence au sein du réseau 5G d’un opérateur, Wavelength peut convenir. Outposts vise les charges qui nécessitent du matériel AWS géré dans les locaux du client.
+
+## Utiliser les AZ IDs lorsque plusieurs comptes doivent partager une zone physique
+
+Le nom `us-east-1a` peut désigner des zones physiques différentes entre comptes uniquement dans les Régions à mappage historique indépendant et selon la date de création du compte. Dans ces Régions, les comptes créés avant novembre 2025 peuvent avoir un mappage différent ; les comptes créés à partir de novembre 2025 reçoivent le même mappage. Toutes les autres Régions utilisent un mappage uniforme. L’exemple bancaire `eu-central-1a` ne prouve donc pas que cette Région utilise un mappage par compte. Pour garantir une même zone physique entre comptes, consignez l’AZ ID stable, par exemple `use1-az1`, plutôt que de déduire la zone à partir de la lettre.
+
+```bash
+aws ec2 describe-availability-zones \
+  --region eu-central-1 \
+  --query "AvailabilityZones[].[ZoneName,ZoneId]" \
+  --output table
 ```
 
-### Vérifier les zones de la Région
-
-```text
-aws ec2 describe-availability-zones --region eu-central-1 --query "AvailabilityZones[].[ZoneName,ZoneId]" --output table
-```
-
-Le tableau liste le nom et l'identifiant de chaque zone. L'architecte utilise les identifiants dans la conception, afin que les autres équipes puissent faire correspondre les mêmes zones physiques.
-
-### Tester la conception face à la question du conseil
-
-Si un centre de données d'une AZ tombe en panne, l'équilibreur de charge cesse d'envoyer du trafic vers les instances de cette zone, Auto Scaling lance des remplaçants dans les AZ restantes, et RDS bascule vers le réplica en veille. Les clients peuvent remarquer une courte pause pendant le basculement de la base, puis le portail continue de fonctionner.
-
-### Corriger la lenteur des images au Brésil
-
-CloudFront sert les images en cache depuis un emplacement périphérique en Amérique du Sud. La première requête d'une ville va vers Francfort ; les requêtes suivantes sont servies par l'emplacement périphérique. Les données clients ne sont pas mises en cache et restent dans l'UE, donc l'exigence légale est respectée pendant que le problème de lenteur disparaît.
+La décision d’architecture doit enregistrer la frontière de résidence approuvée, la disponibilité des services, la latence mesurée, le placement AZ et le résultat du test de reprise. Si une panne de zone survient, vérifiez que l’application reste joignable et que la couche de données accepte les écritures. Pour un lien de site, testez le chemin de secours et le trafic applicatif dans les deux sens.
 
 ## Pièges courants
 
@@ -109,3 +131,15 @@ CloudFront sert les images en cache depuis un emplacement périphérique en Amé
 - Choisissez une Région d'abord selon la conformité, puis selon la latence, la disponibilité des services et le prix.
 - Faites tourner la production sur au moins deux AZ ; utilisez le multi-Région contre les événements touchant une Région entière ou pour les utilisateurs du monde entier.
 - Les emplacements périphériques de CloudFront mettent les contenus en cache près des utilisateurs ; Local Zones, Wavelength et Outposts rapprochent AWS des lieux où il est nécessaire.
+
+:::predict Avant de vérifier : un hôpital doit garder la télémétrie patient sensible physiquement dans son propre bâtiment tout en provisionnant EC2 et EBS avec les API AWS standard. Une jeune entreprise télécom demande une latence très faible dans le réseau 5G d’un opérateur. Quelles extensions d’infrastructure répondent aux deux besoins ?
+AWS Outposts fournit du matériel AWS géré dans le centre de données de l’hôpital. AWS Wavelength place calcul et stockage dans les réseaux 5G des opérateurs.
+:::
+:::warning Pièges sur l’infrastructure mondiale
+- Vérifiez d’abord conformité et résidence des données, avant le prix d’une Région.
+- Les workloads s’exécutent dans les AZ d’une Région ; les Edge Locations mettent en cache et accélèrent le trafic via CloudFront, Route 53 et Global Accelerator.
+- Local Zones désigne les grandes agglomérations, Wavelength le réseau périphérique 5G et Outposts les racks dans le centre du client.
+:::
+:::exam-lens CLF-C02 Domain 3 (clf-3.2) checkpoints
+Ordre de sélection d’une Région : conformité/résidence, latence, disponibilité des services, prix. Multi-AZ est un modèle standard de haute disponibilité dans une Région. CloudFront utilise des Edge Locations ; Local Zones rapprochent le calcul des métropoles ; Wavelength vise le réseau 5G ; Outposts installe des racks AWS dans le centre du client.
+:::
