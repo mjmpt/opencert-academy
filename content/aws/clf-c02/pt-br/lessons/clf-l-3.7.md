@@ -1,9 +1,41 @@
 ---
 id: clf-l-3.7
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: pt-br
 title: "Serviços de IA e aprendizado de máquina na AWS"
 summary: "Serviços de IA prontos para documentos, texto, imagens, fala e chat, o Amazon SageMaker AI para construir seus próprios modelos, e o Amazon Bedrock e o Amazon Q para IA generativa."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon sagemaker ai, amazon lex"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SageMaker AI", "Build, train, and deploy ML and foundation models"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "What is Amazon Bedrock? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["foundation models"]
+  - url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+    title: "What is Amazon Lex V2? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["conversational interfaces"]
+  - url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html
+    title: "Amazon Bedrock or Amazon SageMaker AI? (AWS Decision Guide)"
+    checked: 2026-12-24
+    expect: ["Amazon Bedrock", "Amazon SageMaker AI"]
+  - url: https://docs.aws.amazon.com/textract/latest/dg/sync.html
+    title: "Process single-page documents synchronously with Amazon Textract (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["single-page documents", "JPEG, PNG, PDF, and TIFF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## Cenário
@@ -61,19 +93,19 @@ O **Amazon Q** é o assistente de IA generativa da AWS. O **Amazon Q Developer**
 
 ## Como funciona na prática
 
-O arquiteto associa a necessidade de cada equipe a um serviço.
 
-```text
-Equipe            Necessidade                              Serviço
-Entrada de        Ler 5.000 formulários digitalizados      Amazon Textract (formulários
-sinistros         por dia                                  e tabelas)
-Central de        Registro de sinistro por voz fora        Bot Amazon Lex, voz Amazon Polly,
-atendimento       do horário                               pela central de contato
-Reclamações       Encontrar e-mails irritados              Sentimento do Amazon Comprehend
-Ciência de dados  Modelo de previsão de fraude             Amazon SageMaker AI
-Analistas de      Resumos de arquivos longos de sinistros  Modelo fundacional do Amazon Bedrock
-sinistros
+```bash
+# Extraia formulários e tabelas de uma solicitação sintética de uma página no bucket de treinamento.
+aws textract analyze-document \
+  --region eu-west-1 \
+  --document '{"S3Object":{"Bucket":"oca-training-claims-example","Name":"sample/claim-48213.pdf"}}' \
+  --feature-types FORMS TABLES \
+  --query '{Pages:DocumentMetadata.Pages,BlockTypes:Blocks[].BlockType}' \
+  --output json
 ```
+
+
+O arquiteto associa a necessidade de cada equipe a um serviço.
 
 ### O fluxo de entrada
 
@@ -82,10 +114,6 @@ sinistros
 3. A função chama o Textract para analisar o documento em busca de formulários e tabelas.
 4. O Textract retorna pares de chave e valor, como "Número da apólice" e o seu valor, com uma pontuação de confiança.
 5. A função grava os campos no banco de dados de sinistros. Campos com baixa confiança vão para um atendente revisar.
-
-```text
-aws textract analyze-document --document '{"S3Object":{"Bucket":"claims-inbox","Name":"2026/11/claim-48213.pdf"}}' --feature-types FORMS TABLES
-```
 
 Os atendentes deixam de digitar todos os campos e verificam apenas os incertos.
 
@@ -96,6 +124,39 @@ A equipe de ciência de dados exporta dois anos de sinistros rotulados para o S3
 ### Uso responsável
 
 O arquiteto acrescenta duas regras ao projeto. Uma pessoa revisa qualquer sinistro que o modelo sinalizar antes de ele ser recusado, e a equipe verifica os resultados do modelo entre grupos de clientes para detectar viés injusto. A AWS documenta práticas de IA responsável tanto para o Bedrock quanto para o SageMaker AI, e a prova espera que você saiba que a revisão humana e o monitoramento continuam sendo responsabilidade sua.
+
+### Revisar o escopo de IA antes de escolher o serviço
+
+Para um pedido de extração de campos de um formulário digitalizado, o Amazon Textract é o serviço pronto que analisa documentos e retorna blocos, pares de chave e valor e tabelas. A leitura de `analyze-document` nesta aula usa um arquivo sintético já colocado no bucket de treinamento. Ela solicita somente `FORMS` e `TABLES`, limita a resposta a páginas e tipos de bloco e não envia conteúdo real de sinistro. O resultado de uma chamada real ainda precisa ser avaliado: confira a página, os blocos retornados e a pontuação de confiança antes de incorporar um campo a um processo.
+
+Um pedido para classificar sentimentos em mensagens não é o mesmo que OCR: Amazon Comprehend analisa texto. Amazon Transcribe converte áudio em texto, enquanto Amazon Polly converte texto em fala. Amazon Lex oferece interfaces conversacionais. Amazon Rekognition analisa imagens e vídeo. Escolha pela tarefa de entrada e saída, não pelo uso genérico da palavra “IA”. Para um resumo generativo de um arquivo longo com modelos fundacionais, Amazon Bedrock é a família adequada. Para construir, treinar e implantar um modelo próprio com dados rotulados, Amazon SageMaker AI oferece a plataforma de ML.
+
+Antes de automatizar uma decisão de fraude, mantenha um proprietário humano responsável pelo resultado. Registre os dados de treino autorizados, a versão do modelo, as métricas e os grupos avaliados. Um escore não deve recusar automaticamente um sinistro sem revisão e sem um processo de contestação. Observe falsos positivos e falsos negativos ao longo do tempo, pois a distribuição de fraude muda. Não envie documentos pessoais para uma conta de teste nem use uma pontuação de confiança como garantia de decisão correta.
+
+
+:::brief Estratégia de automação de sinistros com IA
+Uma seguradora recebe formulários digitalizados, gravações de chamadas e mensagens de clientes. A equipe quer extrair campos, identificar sentimento e resumir arquivos longos, mas precisa que uma pessoa revise qualquer decisão de fraude antes de negar um sinistro. O chamado pede o serviço adequado para cada tarefa e uma verificação segura em um arquivo sintético.
+:::
+
+:::predict Preveja antes de conferir: uma equipe de atendimento precisa (1) converter gravações telefônicas em transcrições, (2) detectar quais e-mails expressam irritação e (3) criar um assistente generativo que resuma arquivos longos de sinistro com modelos fundacionais, sem gerenciar GPUs. Quais serviços AWS correspondem?
+Use **Amazon Transcribe**, **Amazon Comprehend** e **Amazon Bedrock**, nessa ordem. O SageMaker AI é a plataforma para construir e treinar modelos próprios.
+:::
+
+:::warning Confusões comuns de IA e ML
+OCR de documentos aponta para Textract; análise de sentimento de texto, para Comprehend; reconhecimento de imagem, para Rekognition. Bedrock oferece modelos fundacionais para IA generativa. SageMaker AI atende quem precisa construir, treinar e implantar modelos próprios. Um resultado de modelo não substitui revisão humana em decisões de alto impacto.
+:::
+
+:::exam-lens Pontos de verificação do CLF-C02 para clf-3.7
+Associe documentos, fala, texto, imagens e chat ao serviço gerenciado adequado. Diferencie serviços de IA prontos, modelos fundacionais do Bedrock e a plataforma de ML SageMaker AI. Considere supervisão humana, dados permitidos e avaliação contínua.
+:::
+
+:::warning IA gerenciada ainda precisa de um responsável pela decisão
+Serviços gerenciados reduzem a operação de infraestrutura, mas a organização continua responsável por dados, finalidade, revisão e impacto. Registre quem aprova o modelo e como usuários contestam uma decisão.
+:::
+
+:::exam-lens Escolha de serviço para o objetivo clf-3.7
+Leia primeiro a entrada e a saída solicitadas. OCR, sentimento, transcrição, tradução, geração e treinamento próprio são tarefas diferentes. Não escolha SageMaker somente porque o ticket menciona IA, nem use Bedrock como substituto automático de um serviço pronto de análise.
+:::
 
 ## Armadilhas comuns
 

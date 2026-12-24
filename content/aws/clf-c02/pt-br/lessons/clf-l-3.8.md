@@ -1,9 +1,73 @@
 ---
 id: clf-l-3.8
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
 lang: pt-br
 title: "Outros serviços no escopo: mensageria, aplicações de negócio, ferramentas de desenvolvedor, computação para o usuário final e IoT"
 summary: "SQS, SNS e EventBridge para desacoplamento, Amazon Connect e Amazon SES para necessidades de negócio, CodeBuild, CodePipeline e X-Ray para desenvolvedores, WorkSpaces, Amplify e AWS IoT Core."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon workspaces secure browser", "aws codebuild, aws codepipeline, and aws x-ray", "Amazon Simple Queue Service", "Amazon Simple Notification Service", "Amazon EventBridge"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Maintenance mode", "security issues only", "OpenTelemetry"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["queue"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["publish"]
+  - url: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+    title: "What is Amazon Connect? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["contact center"]
+  - url: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
+    title: "What is Amazon SES? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["email"]
+  - url: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+    title: "What is WorkSpaces? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["virtual"]
+  - url: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+    title: "What is AWS Amplify Hosting? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["builds, hosts, and scales your web app"]
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+    title: "What is AWS IoT? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["devices"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-resources-required-process-messages.html
+    title: "Resources required to process Amazon SQS messages (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ApproximateNumberOfMessagesVisible", "approximate"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## Cenário
@@ -22,7 +86,7 @@ Desacoplar significa que os componentes se comunicam por um buffer ou um broker,
 | **Amazon SNS** | **Publicação e assinatura** | Um publicador envia uma mensagem para um tópico; o SNS envia cópias a cada assinante (e-mail, SMS, HTTP, SQS, Lambda) | "Pedido enviado" vai para o cliente e para a análise ao mesmo tempo |
 | **Amazon EventBridge** | **Barramento de eventos** | Eventos de serviços da AWS, das suas aplicações e de parceiros SaaS são comparados com regras e roteados para destinos | Quando um pagamento falha, iniciar uma função Lambda |
 
-O SQS oferece **filas padrão**, com throughput muito alto, e **filas FIFO**, que mantêm a ordem e processam cada mensagem uma vez. A fila guarda as mensagens por um período de retenção que você define, então um consumidor lento alcança o atraso depois, em vez de perder trabalho.
+O SQS oferece **filas padrão**, com throughput muito alto, e **filas FIFO**, que mantêm a ordem dentro de grupos de mensagens e oferecem deduplicação de envios no intervalo de cinco minutos. Essa deduplicação evita certos envios repetidos elegíveis nesse intervalo; ela não garante que o efeito comercial seja executado uma única vez. A fila guarda mensagens durante o período de retenção configurado, então um consumidor lento pode alcançar o atraso depois. Se um worker recebe uma mensagem e não a exclui antes do fim do visibility timeout, a mensagem pode reaparecer e ser entregue novamente. Use o ID do pedido como chave idempotente para que uma repetição não duplique cobrança, separação de estoque ou e-mail.
 
 ### Aplicações de negócio
 
@@ -63,35 +127,135 @@ Um fluxo típico de liberação começa quando um desenvolvedor faz merge do có
 
 ## Como funciona na prática
 
-A equipe de plataforma responde aos cinco pedidos.
 
-```text
-Pedido                         Serviço                   Observações
-Serviço de pedidos trava       Fila Amazon SQS           Serviço de pedidos envia,
-                                                         armazém consome
-Notificações de pedido         Tópico Amazon SNS         E-mail do cliente mais fila
-                                                         de análise
-Central de contato em nuvem    Amazon Connect            Bot Lex para "onde está meu pedido"
-E-mails de confirmação         Amazon SES                Domínio de envio verificado
-Áreas de trabalho terceiros    Amazon WorkSpaces         Pacote Windows, imagem com
-                                                         ferramentas da empresa
-Builds e checkout lento        CodePipeline, CodeBuild,  Pipeline a cada merge;
-                               AWS X-Ray                 rastros das requisições de checkout
+```oca-walkthrough
+{
+  "id": "clf-l-3-8-decoupling-flow",
+  "mode": "flow",
+  "platform": "Integração de aplicações AWS (SQS e SNS)",
+  "title": "Desacople pedidos de checkout com Amazon SQS e distribua alertas de envio com Amazon SNS",
+  "caption": "Amazon SQS armazena mensagens de pedidos para que um armazém lento não interrompa o checkout. Amazon SNS publica um evento de envio para vários assinantes.",
+  "trademark": "Diagrama arquitetural original do OpenCert Academy, baseado na documentação da AWS. Amazon Web Services e AWS são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas. OpenCert Academy não é afiliada nem endossada pela Amazon Web Services.",
+  "nodes": [
+    {
+      "id": "ord",
+      "role": "Produtor",
+      "label": "API de pedidos do checkout"
+    },
+    {
+      "id": "sqs",
+      "role": "Fila consumida por pull",
+      "label": "Amazon SQS"
+    },
+    {
+      "id": "wh",
+      "role": "Consumidor",
+      "label": "Worker do armazém"
+    },
+    {
+      "id": "sns",
+      "role": "Distribuição pub/sub",
+      "label": "Tópico do Amazon SNS"
+    },
+    {
+      "id": "sub",
+      "role": "Assinantes",
+      "label": "E-mail SES do cliente + análise"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ord",
+      "to": "sqs",
+      "label": "send-message"
+    },
+    {
+      "from": "sqs",
+      "to": "wh",
+      "label": "consulta no próprio ritmo"
+    },
+    {
+      "from": "wh",
+      "to": "sns",
+      "label": "publica envio"
+    },
+    {
+      "from": "sns",
+      "to": "sub",
+      "label": "distribuição push"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Armazene pedidos de forma assíncrona (Amazon SQS)",
+      "note": "O checkout coloca cada pedido no Amazon SQS e confirma o recebimento. A fila FIFO ordena mensagens dentro de um grupo e elimina envios duplicados no intervalo configurado de cinco minutos. Os consumidores ainda precisam tornar os efeitos do pedido idempotentes.",
+      "activeNodes": [
+        "ord",
+        "sqs"
+      ],
+      "activeEdge": "ord->sqs",
+      "states": {
+        "sqs": "Pedidos armazenados na fila"
+      },
+      "badge": "Se o armazém parar, os pedidos aguardam no SQS em vez de interromper o checkout."
+    },
+    {
+      "label": "2. Consuma e processe em um ritmo sustentável (worker do armazém)",
+      "note": "Workers do armazém consultam o SQS, processam pedidos no próprio ritmo e excluem cada mensagem concluída. Se a mensagem não for excluída antes de expirar o visibility timeout, ela pode voltar a ser entregue; a aplicação deve tolerar a repetição.",
+      "activeNodes": [
+        "sqs",
+        "wh"
+      ],
+      "activeEdge": "sqs->wh",
+      "states": {
+        "wh": "Consulta e exclusão de mensagens"
+      },
+      "badge": "SQS usa fila pull; SNS usa publicação e assinatura push."
+    },
+    {
+      "label": "3. Distribua eventos de envio a vários consumidores (Amazon SNS)",
+      "note": "Depois do envio, o armazém publica uma vez no tópico Amazon SNS. O tópico envia o evento ao fluxo de e-mail Amazon SES e à fila de análise sem exigir alteração no código do armazém.",
+      "activeNodes": [
+        "wh",
+        "sns",
+        "sub"
+      ],
+      "activeEdge": "sns->sub",
+      "states": {
+        "sns": "1 publicação -> N destinos"
+      },
+      "badge": "Use Amazon EventBridge para rotear eventos estruturados da AWS e de parceiros SaaS por regras."
+    }
+  ]
+}
 ```
+
+```bash
+# Inspecione apenas contagens aproximadas. Isso não recebe nem exclui mensagens.
+aws sqs get-queue-attributes \
+  --region us-east-1 \
+  --queue-url https://sqs.us-east-1.amazonaws.com/111122223333/orders-training \
+  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible ApproximateNumberOfMessagesDelayed
+```
+
+```json
+{
+  "Attributes": {
+    "ApproximateNumberOfMessages": "42",
+    "ApproximateNumberOfMessagesNotVisible": "8",
+    "ApproximateNumberOfMessagesDelayed": "3"
+  }
+}
+```
+
+
+A equipe de plataforma responde aos cinco pedidos.
 
 ### Desacoplando o serviço de pedidos
 
 Antes, o serviço de pedidos chamava a API do armazém e esperava. Agora ele grava uma mensagem em uma fila e confirma o pedido ao cliente de imediato.
 
-```text
-aws sqs send-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --message-body '{"order":"A-1042","items":3}'
-```
-
 O worker do armazém consulta a fila, processa cada pedido e apaga a mensagem:
-
-```text
-aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --wait-time-seconds 20
-```
 
 Se o armazém ficar lento, as mensagens esperam na fila. O serviço de pedidos não trava mais, e nenhum pedido se perde.
 
@@ -102,6 +266,41 @@ Quando um pedido é enviado, o armazém publica uma mensagem em um tópico do SN
 ### Encontrando a etapa lenta do checkout
 
 Os desenvolvedores ativam o rastreamento do X-Ray na API de checkout e nas suas funções Lambda. O mapa de serviços do X-Ray mostra que 80 por cento do tempo do checkout é gasto esperando uma chamada de cálculo de imposto, que a equipe passa a armazenar em cache.
+
+### Ler a saúde da fila sem consumir pedidos
+
+`ApproximateNumberOfMessages` estima mensagens disponíveis para recebimento, `ApproximateNumberOfMessagesNotVisible` estima as que estão em processamento e `ApproximateNumberOfMessagesDelayed` estima as que ainda não estão disponíveis por atraso. Os valores são aproximados porque o SQS é distribuído; eles orientam tendências de backlog, mas não comprovam que existam exatamente 42 pedidos únicos nem que uma transação comercial foi concluída. Após os produtores pararem, a consistência das contagens pode demorar pelo menos um minuto. Compare observações ao longo do tempo e verifique a saúde dos consumidores e a taxa de processamento.
+
+A consulta `get-queue-attributes` é somente leitura e não recebe nem exclui mensagens. Evite `receive-message` para “inspecionar” uma fila: mesmo sem excluir a mensagem, a leitura pode torná-la invisível durante o visibility timeout e interferir em um worker de produção. Também não conclua que todos os pedidos terminaram porque a fila parece vazia. Uma mensagem pode estar em processamento, atrasada ou em um serviço subsequente. Uma fila de dead-letter vazia tampouco prova sucesso. Verifique a configuração de redrive e mantenha efeitos idempotentes no consumidor.
+
+
+:::brief Pacote de sprint para plataforma de e-commerce
+O checkout não deve esperar uma resposta síncrona do armazém. O chamado também pede alertas de envio para clientes e análise, rastreamento da etapa lenta do checkout, eventos de parceiros SaaS e uma leitura segura do backlog. Escolha cada serviço pelo padrão de comunicação e não consuma mensagens de produção para inspecionar contagens.
+:::
+
+:::predict Preveja antes de conferir: desenvolvedores precisam descobrir qual etapa de microsserviço causa 80% da latência do checkout e rotear eventos de falha de pagamento de um provedor SaaS externo a uma função AWS Lambda usando regras de correspondência. Quais são os dois serviços?
+Use **AWS X-Ray** para rastreamento distribuído e **Amazon EventBridge** para corresponder e rotear eventos por regras.
+:::
+
+:::warning Confusões comuns de integração e ferramentas
+SQS armazena mensagens para consumidores pull; SNS publica para assinantes; EventBridge corresponde eventos a regras e destinos. CodeBuild compila e testa, CodePipeline orquestra etapas de entrega e X-Ray rastreia requisições. Contagem aproximada de fila não prova entrega exata.
+:::
+
+:::exam-lens Pontos de verificação do CLF-C02 para clf-3.8
+Associe Connect a central de contato, SES a e-mail, WorkSpaces a desktops virtuais, Amplify a aplicações web e IoT Core a dispositivos. Escolha ferramentas de desenvolvedor conforme build, pipeline, implantação ou rastreamento.
+:::
+
+:::predict Escolha a família de serviços
+Uma equipe precisa guardar eventos de pedido até que um consumidor os processe; outra quer publicar um aviso de envio para vários assinantes. Use SQS para armazenar o trabalho e SNS para distribuir a publicação.
+:::
+
+:::warning Atributos da fila não provam o estado exato da entrega
+As contagens de mensagens SQS são aproximadas e podem levar tempo para refletir mudanças. Não use `receive-message` como leitura de inventário: ele altera a visibilidade temporária da mensagem.
+:::
+
+:::exam-lens Objetivo CLF-C02 clf-3.8: identificar famílias de serviços
+FIFO oferece ordenação dentro de grupos e deduplicação de envios no intervalo configurado, mas não garante efeitos comerciais únicos. Use tratamento idempotente no consumidor e escolha EventBridge para correspondência de eventos estruturados.
+:::
 
 ## Armadilhas comuns
 
