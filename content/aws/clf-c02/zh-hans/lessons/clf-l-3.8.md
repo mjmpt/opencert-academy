@@ -1,125 +1,223 @@
 ---
 id: clf-l-3.8
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.8]
 lang: zh-hans
-title: "其他考纲范围服务：消息队列、业务应用、开发工具、终端用户计算与物联网"
-summary: "用于解耦的 SQS、SNS 与 EventBridge，面向业务需求的 Amazon Connect 与 Amazon SES，面向开发者的 CodeBuild、CodePipeline 与 X-Ray，以及 WorkSpaces、Amplify 与 AWS IoT Core。"
+title: "其他考试范围服务：消息队列、业务应用、开发工具、终端用户计算与物联网"
+summary: "用于解耦的 SQS、SNS 与 EventBridge，用于业务的 Amazon Connect 与 Amazon SES，面向开发者的 CodeBuild、CodePipeline 与 X-Ray，以及 WorkSpaces、Amplify 和 AWS IoT Core。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon workspaces secure browser", "aws codebuild, aws codepipeline, and aws x-ray", "Amazon Simple Queue Service", "Amazon Simple Notification Service", "Amazon EventBridge"]
+  - url: https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html
+    title: "X-Ray SDK and Daemon Support timeline (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["Maintenance mode", "security issues only", "OpenTelemetry"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+    title: "What is Amazon Simple Queue Service? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["queue"]
+  - url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+    title: "What is Amazon SNS? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["publish"]
+  - url: https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html
+    title: "What is Amazon Connect? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["contact center"]
+  - url: https://docs.aws.amazon.com/ses/latest/dg/Welcome.html
+    title: "What is Amazon SES? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["email"]
+  - url: https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html
+    title: "What is WorkSpaces? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["virtual"]
+  - url: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
+    title: "What is AWS Amplify Hosting? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["builds, hosts, and scales your web app"]
+  - url: https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html
+    title: "What is AWS IoT? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["devices"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-resources-required-process-messages.html
+    title: "Resources required to process Amazon SQS messages (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ApproximateNumberOfMessagesVisible", "approximate"]
+  - url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+    title: "What is Amazon EventBridge? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["event bus", "events"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html
+    title: "Amazon SQS FIFO send deduplication (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["5-minute deduplication interval"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+    title: "Amazon SQS visibility timeout (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["message becomes visible again"]
+  - url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html
+    title: "Amazon SQS GetQueueAttributes (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["at least 1 minute after the producers stop sending messages"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 电商平台冲刺需求包
+一家电商公司在同一个冲刺中提出五项实际需求：将频繁超时的结账 API 与慢速仓库后端解耦、用云端呼叫中心替换老旧交换机、发送大批量订单确认邮件、无需寄送笔记本即可为海外外包人员提供安全的 Windows 虚拟桌面，以及自动化 CI/CD 发布并追踪慢速结账调用。每项需求都准确对应一项 AWS 托管服务。
+:::
 
-一家电商公司的订单服务每当仓库系统变慢时就会崩溃，因为每笔订单都必须等待仓库返回响应才能向客户确认。客服部门希望用云端呼叫中心替换老旧电话系统。营销团队需要大规模发送订单确认邮件。海外外包人员需要装有公司工具的 Windows 桌面，但公司不愿跨国寄送笔记本电脑。开发人员则希望实现自动化构建，并能定位结账流程中变慢的环节。平台团队在一次迭代规划会上同时收到了这五项需求。
+## 用 SQS、SNS 与 EventBridge 解耦分布式应用
 
-## 核心知识
+紧耦合 API 会一起故障：仓库后端变慢时，结账前端会超时并丢失订单。通过托管消息缓冲解耦即可阻断故障链：
 
-### 应用集成
-
-解耦意味着各组件通过缓冲区或消息代理进行通信，而不是直接相互调用。如果其中某一部分变慢或故障，其他部分仍可照常运行。
-
-| 服务 | 模式 | 工作方式 | 示例 |
-|---|---|---|---|
-| **Amazon SQS** | **队列（Queue）** | 生产者向队列发送消息；消费者按自身节奏拉取，处理完成后删除消息 | 订单在队列中等待，直到仓库系统取走处理 |
-| **Amazon SNS** | **发布与订阅（Pub/Sub）** | 发布者向主题发送一条消息；SNS 将副本推送给所有订阅者（邮件、短信、HTTP、SQS、Lambda） | “订单已发货”同时推送给客户和分析系统 |
-| **Amazon EventBridge** | **事件总线（Event bus）** | 来自 AWS 服务、自有应用和 SaaS 合作伙伴的事件按规则匹配并路由到目标 | 当支付失败时，触发一个 Lambda 函数 |
-
-SQS 提供极高吞吐量的**标准队列（standard queues）**，以及保证顺序且仅处理一次的**FIFO 队列**。队列会在您设置的保留期内保存消息，因此慢速消费者稍后可以追赶进度，不会丢失任务。
-
-### 业务应用
-
-- **Amazon Connect** 是支持语音和聊天的云端联络中心。您按实际使用量付费，无需电话硬件，并可集成 Amazon Lex 机器人实现自助服务。
-- **Amazon Simple Email Service (Amazon SES)** 可大规模发送事务性邮件和营销邮件，也支持接收邮件。
-
-### 开发工具
-
-| 服务 | 作用 |
-|---|---|
-| **AWS CodeBuild** | 编译源代码、运行测试并生成构建产物，无需管理构建服务器 |
-| **AWS CodePipeline** | 自动化从源代码、构建、测试到部署的完整发布流程 |
-| **AWS CodeDeploy** | 自动化部署到 EC2、本地服务器、Lambda 和 ECS |
-| **AWS X-Ray** | 在分布式应用中跟踪请求，定位缓慢或失败的组件 |
-
-### 终端用户计算
-
-- **Amazon WorkSpaces** 提供 Windows 或 Linux 虚拟桌面，用户可从几乎任何设备访问。数据保留在 AWS 中，不会落在终端设备上。
-- WorkSpaces 产品系列还包括应用流式传输（将单个桌面应用流式传输到浏览器）以及 **Amazon WorkSpaces Secure Browser**（用于在非托管设备上安全访问内部网站和 SaaS 应用的托管浏览器）。
-
-### 前端、移动端与物联网
-
-- **AWS Amplify** 用于构建、托管和扩展 Web 应用，内置与 AWS 服务集成的托管 Postgres 数据库和用户登录功能。
-- **AWS AppSync** 为应用提供托管 GraphQL API。
-- **AWS IoT Core** 将设备安全连接到云端，实现消息收发，并将设备数据路由到其他 AWS 服务。
-
-### 客户支持赋能
-
-考纲任务陈述还包含客户支持赋能，即 AWS Support，相关内容将在支持计划课程中详细讲解。
-
-### 为何解耦对可靠性至关重要
-
-在紧耦合设计中，每次调用都在等待下游组件响应。仓库变慢会拖慢订单服务，仓库崩溃则会拖垮订单服务。引入队列可以打断这条故障链。订单服务只需确认队列接收了消息即可，而 SQS 是高度可用的托管服务，因此即使仓库宕机，订单服务依然正常运行。这正是 Well-Architected Framework 中的“解耦组件”设计原则，且无需自研代码，直接由托管服务实现。
-
-### 开发工具如何协同工作
-
-典型的发布流程从开发人员合并代码开始。CodePipeline 检测到源仓库变更并启动流水线。CodeBuild 编译代码并运行单元测试。测试通过后，CodeDeploy 或其他部署操作会将新版本发布出去，通常先部署到测试阶段，经审批后再部署到生产环境。随后 X-Ray 展示新版本在真实流量下的表现。每个工具各司其职，共同取代手动发布检查清单。
-
-## 实践运作方式
-
-平台团队对五项需求逐一给出方案。
-
-```text
-Request                        Service                   Notes
-Order service crashes          Amazon SQS queue          Order service sends, warehouse polls
-Order notifications            Amazon SNS topic          Customer email plus analytics queue
-Cloud call center              Amazon Connect            Lex bot for "where is my order"
-Order confirmation emails      Amazon SES                Verified sending domain
-Contractor desktops            Amazon WorkSpaces         Windows bundle, company tools image
-Builds and slow checkout       CodePipeline, CodeBuild,  Pipeline on every merge;
-                               AWS X-Ray                 traces of checkout requests
+```oca-walkthrough
+{
+  "id": "clf-l-3-8-decoupling-flow",
+  "mode": "flow",
+  "platform": "AWS Application Integration (SQS & SNS)",
+  "title": "使用 Amazon SQS 解耦结账订单并通过 Amazon SNS 扇出配送通知",
+  "caption": "Amazon SQS 缓冲订单消息防止慢速仓库拖垮结账，Amazon SNS 则将单次发货事件同时推送至多个订阅者。",
+  "trademark": "OpenCert Academy 基于 AWS 文档绘制的原创架构图。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 Amazon Web Services 无关，亦未获其背书。",
+  "nodes": [
+    { "id": "ord", "role": "生产者", "label": "结账订单 API" },
+    { "id": "sqs", "role": "拉取队列", "label": "Amazon SQS" },
+    { "id": "wh", "role": "消费者", "label": "仓库工作节点" },
+    { "id": "sns", "role": "发布/订阅扇出", "label": "Amazon SNS Topic" },
+    { "id": "sub", "role": "订阅方", "label": "SES 邮件 + 分析" }
+  ],
+  "edges": [
+    { "from": "ord", "to": "sqs", "label": "send-message" },
+    { "from": "sqs", "to": "wh", "label": "按自身节奏拉取" },
+    { "from": "wh", "to": "sns", "label": "发布已发货" },
+    { "from": "sns", "to": "sub", "label": "推送扇出" }
+  ],
+  "steps": [
+    {
+      "label": "1. 异步缓冲订单（Amazon SQS）",
+      "note": "结账服务将订单写入 Amazon SQS 并返回确认。FIFO 在消息组内保序并在配置窗口内去重，消费者仍需保持业务逻辑幂等。",
+      "activeNodes": ["ord", "sqs"],
+      "activeEdge": "ord->sqs",
+      "states": { "sqs": "订单安全缓冲" },
+      "badge": "仓库故障时订单在 SQS 中安全等待，不会拖垮结账"
+    },
+    {
+      "label": "2. 按可持续速度拉取并处理（仓库工作节点）",
+      "note": "仓库工作节点轮询 SQS、按自身节奏处理订单并删除已完成消息。即使在闪购高峰期也不会丢失订单。",
+      "activeNodes": ["sqs", "wh"],
+      "activeEdge": "sqs->wh",
+      "states": { "wh": "拉取并删除消息" },
+      "badge": "SQS = 拉取队列；SNS = 推送发布/订阅"
+    },
+    {
+      "label": "3. 向多个消费者扇出发货事件（Amazon SNS）",
+      "note": "发货后仓库只需向 Amazon SNS 主题发布一次，即可同时推送到 Amazon SES 邮件流程与分析队列，无需改动仓库代码。",
+      "activeNodes": ["wh", "sns", "sub"],
+      "activeEdge": "sns->sub",
+      "states": { "sns": "1 次发布 -> N 个目标" },
+      "badge": "需按规则路由 AWS 与 SaaS 结构化事件请选择 Amazon EventBridge"
+    }
+  ]
+}
 ```
 
-### 解耦订单服务
+## CLF-C02 任务 3.8 完整服务速配表
 
-改造前，订单服务直接调用仓库 API 并等待响应。现在它只需向队列写入一条消息，即可立即向客户确认订单。
+| 类别 | AWS 服务 | 核心职责与考试关键词 |
+|---|---|---|
+| **消息与集成** | **Amazon SQS** | 托管**队列**（拉取式解耦；**Standard** 与 **FIFO** 队列） |
+| **消息与集成** | **Amazon SNS** | **发布/订阅**推送扇出至主题（SMS、邮件、HTTP、Lambda、SQS） |
+| **消息与集成** | **Amazon EventBridge** | 无服务器**事件总线**，按规则匹配 AWS、自定义及 **SaaS 伙伴事件** |
+| **业务应用** | **Amazon Connect** | 按量付费云端**呼叫中心**（语音与聊天；集成 Amazon Lex） |
+| **业务应用** | **Amazon SES** | 大批量事务与营销**电子邮件**收发 |
+| **开发 CI/CD 与追踪** | **AWS CodeBuild** | 无服务器构建与测试运行器（编译代码并跑单元测试） |
+| **开发 CI/CD 与追踪** | **AWS CodePipeline** | 编排端到端发布阶段（源码 -> 构建 -> 测试 -> 部署） |
+| **开发 CI/CD 与追踪** | **AWS CodeDeploy** | 自动化部署应用到 EC2、本地、Lambda 与 ECS |
+| **开发 CI/CD 与追踪** | **AWS X-Ray** | 分布式**请求追踪**，定位缓慢或失败的微服务调用 |
+| **终端用户计算** | **Amazon WorkSpaces** | 托管 Windows 或 Linux 虚拟桌面；数据传输取决于所配控制与存储位置 |
+| **终端用户计算** | **Amazon WorkSpaces Secure Browser** | 托管安全浏览器，便于从非托管设备访问内部 Web/SaaS 应用 |
+| **Web、移动与 IoT** | **AWS Amplify** | 构建全栈 Web 应用并托管其前端界面 |
+| **Web、移动与 IoT** | **AWS AppSync** | 托管无服务器 **GraphQL** API |
+| **Web、移动与 IoT** | **AWS IoT Core** | 将海量 **IoT 设备**安全连接至 AWS 服务 |
 
-```text
-aws sqs send-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --message-body '{"order":"A-1042","items":3}'
+对于订单 A-1042，结账生产者可通过 SQS `SendMessage` 排队任务，由仓库消费者异步处理。以下只读命令可在不收发消息的前提下查看积压信号。
+
+:::predict 先预测再查看：开发团队需要定位**哪个微服务步骤**造成了 80% 的结账延迟，并且需要使用模式匹配规则把外部 SaaS 的支付失败事件路由到 AWS Lambda。请写出两项准确的 AWS 服务名。
+**1. AWS X-Ray**（分布式追踪与服务拓扑诊断慢请求）。**2. Amazon EventBridge**（无服务器事件总线，按规则路由 AWS、自定义与 SaaS 伙伴事件）。
+:::
+
+:::warning 集成与开发工具常见混淆
+- **慢速消费者需要缓冲拉取存储却选用 SNS**：SNS 立即推送；**SQS** 安全保存消息等待消费者主动拉取。
+- **混淆 CodeBuild、CodePipeline 与 X-Ray**：**CodeBuild** 编译与测试；**CodePipeline** 编排发布阶段；**X-Ray** 追踪分布式实时请求。
+- **外包只需访问内部 Web 应用却采购完整 WorkSpaces**：**Amazon WorkSpaces Secure Browser** 无需完整桌面虚拟机即可提供托管安全浏览器。
+:::
+
+:::exam-lens CLF-C02 第 3 域（clf-3.8）检查点
+- 区分 **SQS**（拉取队列、Standard/FIFO）、**SNS**（发布/订阅推送扇出）与 **EventBridge**（含 SaaS 事件的规则总线）。
+- 速配：**Connect**（云端呼叫中心）、**SES**（邮件）、**CodeBuild**（构建/测试）、**CodePipeline**（CI/CD 编排）、**CodeDeploy**（部署）、**X-Ray**（分布式追踪）、**WorkSpaces / WorkSpaces Secure Browser**（虚拟桌面 / 安全浏览器）、**Amplify**（Web 托管）、**AppSync**（GraphQL）、**IoT Core**（物联网设备）。
+:::
+
+
+## 在不消费消息的情况下读取队列健康状态
+
+```bash
+# 仅检查近似计数，不接收也不删除消息。
+aws sqs get-queue-attributes \
+  --region us-east-1 \
+  --queue-url https://sqs.us-east-1.amazonaws.com/111122223333/orders-training \
+  --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible ApproximateNumberOfMessagesDelayed
 ```
 
-仓库工作进程轮询队列，处理每笔订单并删除消息：
-
-```text
-aws sqs receive-message --queue-url https://sqs.eu-west-1.amazonaws.com/111122223333/orders --wait-time-seconds 20
+```json
+{
+  "Attributes": {
+    "ApproximateNumberOfMessages": "42",
+    "ApproximateNumberOfMessagesNotVisible": "8",
+    "ApproximateNumberOfMessagesDelayed": "3"
+  }
+}
 ```
 
-即使仓库变慢，消息也会安全地留在队列中。订单服务不再崩溃，也没有任何订单丢失。
+FIFO 发送去重覆盖 5 分钟窗口内的重复发送。若消费者未在 visibility timeout 到期前删除消息，订单可能会再次被投递，因此仍需基于订单 ID 实现幂等。AWS 文档也说明这些近似计数在生产者停止发送后可能至少需要一分钟才能一致。切勿为了“看看队列”而调用 `receive-message`，因为这会改变消息可见性并干扰生产工作节点。
 
-### 使用 SNS 实现扇出分发
+## 按通信模式选择集成服务
 
-订单发货时，仓库向一个 SNS 主题发布一条消息。该主题有两个订阅者：面向客户的邮件终端节点和面向分析系统的 SQS 队列。一次发布，两处送达；日后新增第三个订阅者时，仓库代码无需任何改动。
+| 需求 | 服务 | 关键边界 |
+|---|---|---|
+| 缓冲任务直到消费者可处理 | **Amazon SQS** | 解耦生产者与消费者节奏 |
+| 向多个订阅方推送同一通知 | **Amazon SNS** | 并非持久化的拉取工作队列 |
+| 按事件模式路由 AWS 与应用事件 | **Amazon EventBridge** | 并非有序 FIFO 订单队列 |
+| 处理呼入呼出联络中心交互 | **Amazon Connect** | 并非电子邮件基础设施 |
+| 发送应用电子邮件 | **Amazon SES** | 生产前需完成发信身份验证 |
+| 构建、托管与部署 Web/移动应用 | **AWS Amplify** | 并非通用消息代理 |
+| 自动化构建与发布流程 | **AWS CodeBuild / AWS CodePipeline** | 构建测试与流水线编排分离 |
+| 追踪分布式请求 | **AWS X-Ray** | 新项目建议采用 OpenTelemetry 上报至 X-Ray |
+| 提供托管虚拟桌面 | **Amazon WorkSpaces** | 需配合账号、身份、网络与生命周期管控 |
+| 连接与管理 IoT 设备 | **AWS IoT Core** | 并非呼叫中心或邮件服务 |
 
-### 定位结账慢的环节
+验收测试应同时验证正向（确认收妥并完成处理）与负向场景（工作节点离线时消息留在队列、不匹配 EventBridge 规则的事件不触发无关目标）。
 
-开发人员为结账 API 及其 Lambda 函数开启 X-Ray 跟踪。X-Ray 服务地图显示，结账耗时的 80% 花在等待税费计算调用上，团队随后对该结果做了缓存优化。
+:::predict 选择服务家族
+结账服务需要为可能临时离线的工作节点缓冲订单、向三个独立订阅方发布完成通知，并按事件模式路由 AWS 服务事件。哪三项服务分别适合？
+使用 Amazon SQS 做持久化工作队列与拉取轮询，使用 Amazon SNS 做主题扇出，使用 Amazon EventBridge 做事件模式匹配与路由。
+:::
 
-## 常见误区
+:::warning 队列属性不能证明精确交付状态
+SQS 队列计数为近似趋势信号，并非已完成业务交易的精确账本。切勿通过消费消息检查积压，也勿假设空队列即等于全部处理成功。
+:::
 
-- **当消费者需要按自身节奏处理每条消息时选择 SNS。** SNS 是推送模式；SQS 才会暂存消息直到消费者拉取。
-- **用 SQS 将同一条消息发送给多个接收方。** 应使用 SNS 扇出到多个队列或端点。
-- **混淆 EventBridge 与 SQS。** EventBridge 按规则将事件路由到目标；SQS 为消费者缓冲消息。
-- **用户只需要单个应用或浏览器却选用完整 WorkSpaces。** 应用流式传输或 WorkSpaces Secure Browser 可能更合适。
-- **以为 X-Ray 用于构建代码。** X-Ray 负责跟踪请求；CodeBuild 负责构建，CodePipeline 负责编排发布。
+:::exam-lens CLF-C02 目标 clf-3.8：识别服务家族
+SQS 缓冲任务，SNS 扇出通知，EventBridge 匹配并路由事件；Connect 支持联络中心，SES 支持邮件；CodeBuild/CodePipeline 支持构建与交付，X-Ray 追踪请求；WorkSpaces 提供虚拟桌面，Amplify 支持 Web 开发托管，AWS IoT Core 连接 IoT 设备。
+:::
 
-## 考试重点
 
-- 为解耦、扇出分发或事件路由正确选择 SQS、SNS 或 EventBridge。
-- 识别 Amazon Connect 用于联络中心，Amazon SES 用于电子邮件发送。
-- 将 CodeBuild、CodePipeline、CodeDeploy 和 X-Ray 匹配到各自职责。
-- 识别 WorkSpaces 和 WorkSpaces Secure Browser 属于终端用户计算服务。
-- 掌握 AWS Amplify 用于托管和扩展 Web 应用（配备托管数据库和登录），AWS IoT Core 用于连接设备。
+### 检查当前 X-Ray 插桩路径
 
-## 总结
-
-- SQS 对消息排队使各组件按自身节奏工作；SNS 将一条消息推送给多个订阅者。
-- EventBridge 按规则路由来自 AWS、自有应用和 SaaS 合作伙伴的事件。
-- Amazon Connect 是云端联络中心；Amazon SES 大规模发送电子邮件。
-- CodeBuild 负责构建，CodePipeline 自动化发布，X-Ray 跟踪请求。
-- WorkSpaces 提供虚拟桌面；Amplify 构建并托管 Web 应用；IoT Core 连接设备。
+AWS X-Ray 仍是追踪服务，但旧版 X-Ray SDK 与 daemon 已于 2026 年 2 月 25 日进入维护模式，目前仅接收安全修复且无新增功能（未公布终止日期）。AWS 建议新应用采用 OpenTelemetry 方案进行插桩并将追踪数据发送到 X-Ray。选择 X-Ray 作为后端并不意味着新项目应从旧 SDK 与 daemon 起步，变更工单应明确写明 OpenTelemetry 插桩路径与追踪目的地。

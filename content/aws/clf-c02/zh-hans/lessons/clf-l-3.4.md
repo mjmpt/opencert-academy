@@ -1,121 +1,128 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: zh-hans
-title: "AWS 上的数据库服务：RDS、Aurora、DynamoDB 与专用引擎"
-summary: "自管数据库与托管数据库的对比、关系型与 NoSQL 的区别、缓存、图或文档场景应选哪种专用引擎，以及 AWS DMS 如何以极短停机时间迁移数据库。"
+title: "AWS 上的数据库：RDS、Aurora、DynamoDB 与专用数据库引擎"
+summary: "自管与托管数据库对比、关系型与 NoSQL 对比、缓存/图/文档各自对应的专用引擎，以及 AWS DMS 如何以极短停机时间迁移数据库。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 旅游预订平台数据库现代化
+一家旅游预订平台在两台本地服务器上运行 Oracle，DBA 每季度要花两天打补丁和测试备份，去年一块磁盘故障还导致六小时宕机。与此同时，移动团队需要能在任意规模下以个位数毫秒响应的闪购购物车，反欺诈分析师需要查询共享银行卡与设备的关联关系网络。将每类访问模式匹配到 AWS **专用托管数据库**与 **AWS DMS**，即可告别季度补丁周末并将切换停机控制在 1 小时内。
+:::
 
-一家旅游预订公司在自有数据中心的两台服务器上运行 Oracle。数据库团队每季度要花两天时间打补丁和检查备份，去年一块故障硬盘还引发了六小时宕机。新的移动应用需要一个购物车存储，要求在任意规模下（包括秒杀活动期间）都能在几毫秒内响应。反欺诈团队则希望找出共享银行卡、设备和地址的关联账户团伙。数据负责人收到一张工单：“为每项需求推荐一款数据库，并提出将 Oracle 迁移上云且停机时间少于一小时的方案。”
+## EC2 自管数据库对比 AWS 托管数据库服务
 
-## 核心知识
+仅当需要操作系统级访问或不支持的旧引擎时，才适合直接在 **Amazon EC2** 上运行数据库，因为 OS/引擎补丁、备份、复制与故障转移仍需客户自理。迁往 **AWS 托管数据库**则可将配置、硬件、补丁、自动备份和 Multi-AZ 故障转移交给 AWS，团队专注于模式设计、查询、加密与安全。
 
-### 自管还是托管
+## AWS 专用数据库决策矩阵
 
-在 AWS 上运行数据库有两种方式。
-
-| 方式 | 您管理的内容 | AWS 管理的内容 | 何时选择 |
-|---|---|---|---|
-| **在 Amazon EC2 上运行数据库** | 引擎安装、补丁、备份、复制、故障转移、操作系统 | 硬件、虚拟化管理程序 | 非常见引擎或版本、需要操作系统级访问权限 |
-| **托管数据库服务** | 模式、数据、用户、性能调优及自定义设置 | 预置、补丁、备份、故障转移、硬件 | 绝大多数工作负载，以消除日常运维负担 |
-
-每季度耗费整个周末的补丁与备份检查，正是托管服务能够消除的重复工作。
-
-### 关系型数据库：Amazon RDS
-
-**关系型数据库**以包含行和列的表存储数据，强制维护表间关系，并使用 SQL 查询。**Amazon Relational Database Service (Amazon RDS)** 以托管服务方式运行关系型引擎，支持 MySQL、PostgreSQL、MariaDB、Oracle、Microsoft SQL Server 和 IBM Db2。RDS 自动处理：
-
-- **自动备份**（支持时间点恢复）以及手动快照。
-- 在您选定的维护窗口内执行**补丁更新**。
-- **Multi-AZ 部署**：在另一个 Availability Zone 中维护备用实例并支持自动故障转移。
-- **只读副本（Read replicas）**：承接读取流量以减轻主库压力的副本。
-
-### Amazon Aurora
-
-**Amazon Aurora** 是 AWS 为云原生环境打造的关系型数据库引擎，兼容 **MySQL** 和 **PostgreSQL**。其存储层跨多个 Availability Zones 分布并自动扩展。**Aurora Serverless** 可随需求自动调节容量。当您需要 MySQL 或 PostgreSQL 兼容性，同时希望获得比标准 RDS 引擎更高的性能与可用性时，请选择 Aurora。
-
-### NoSQL：Amazon DynamoDB
-
-**NoSQL** 数据库以键值对或文档等灵活格式存储数据，并支持水平扩展。**Amazon DynamoDB** 是一款面向键值和文档数据的**无服务器 NoSQL** 数据库。您只需创建表并指定主键，无需管理服务器或实例规格。它在任意规模下都能提供个位数毫秒级性能。**按需（On-demand）**容量按请求计费，**全局表（global tables）**可跨 Region 复制数据。购物车场景非常适合 DynamoDB。
-
-### 专用数据库
-
-| 需求 | 服务 | 说明 |
+| 工作负载 / 访问模式 | AWS 数据库服务 | 核心考试要点 |
 |---|---|---|
-| 内存缓存、会话存储 | **Amazon ElastiCache** | 支持 Valkey、Redis OSS 或 Memcached；在数据库前端提供微秒级读取 |
-| 持久化内存数据库 | **Amazon MemoryDB** | 兼容 Valkey 与 Redis OSS，同时具备数据持久性 |
-| 图关系查询 | **Amazon Neptune** | 反欺诈团伙识别、社交网络、推荐图谱 |
-| 兼容 MongoDB 的 JSON 文档 | **Amazon DocumentDB** | 使用 MongoDB 驱动的文档工作负载 |
-| 用于分析的数据仓库 | **Amazon Redshift** | 大规模分析查询，将在分析课程中介绍 |
+| **托管关系型 SQL（6 大引擎）** | **Amazon RDS** | 支持 **MySQL、PostgreSQL、MariaDB、Oracle、Microsoft SQL Server、IBM Db2**；**Multi-AZ** = 高可用与自动故障转移；**Read Replicas** = 扩展读性能 |
+| **云原生规模化 MySQL / PostgreSQL** | **Amazon Aurora** | 专为云打造；兼容 **MySQL** 和 **PostgreSQL**；跨多 AZ 自动扩容分布式存储；**Aurora Serverless** 自动扩缩计算 |
+| **任意规模无服务器键值 / NoSQL** | **Amazon DynamoDB** | **无服务器 NoSQL**，任意规模**个位数毫秒**延迟；按需请求计费；**Global Tables** 支持跨 Region 复制 |
+| **微秒级内存缓存** | **Amazon ElastiCache** | 托管 **Valkey**、Redis OSS 或 Memcached 缓存层（非权威主数据库） |
+| **持久内存 Redis/Valkey 数据库** | **Amazon MemoryDB** | 兼容 Valkey / Redis OSS 且具备完整 Multi-AZ **持久性**的内存数据库 |
+| **高度关联的图查询** | **Amazon Neptune** | 面向欺诈团伙、社交网络和知识图谱的托管**图数据库** |
+| **兼容 MongoDB 的 JSON 文档** | **Amazon DocumentDB** | 支持 **MongoDB** 驱动的托管 JSON 文档数据库 |
+| **PB 级分析数据仓库** | **Amazon Redshift** | 面向重型 BI 报表的列式 OLAP 数据仓库 |
 
-### 关系型与 NoSQL 对比
+## 使用 AWS Database Migration Service (AWS DMS) 降低停机时间
 
-| 问题 | 关系型（RDS、Aurora） | NoSQL（DynamoDB） |
-|---|---|---|
-| 数据结构 | 固定模式、关联表 | 灵活数据项、按键访问 |
-| 查询方式 | 复杂连接与即席 SQL | 已知的按键访问模式 |
-| 扩展方式 | 以垂直扩展为主，辅以只读副本 | 水平扩展，几乎无上限 |
-| 典型用途 | 订单、财务、ERP | 购物车、会话、用户画像、游戏状态 |
+**AWS DMS** 在**源数据库保持在线并继续接收流量**的同时将其复制到 AWS（全量加载 + 持续变更数据捕获 CDC）。DMS 支持**同构**迁移（Oracle -> RDS Oracle）和**异构**迁移（Oracle -> Aurora PostgreSQL，需配合 **AWS Schema Conversion Tool / DMS Schema Conversion** 转换模式和存储过程）。
 
-### 迁移数据库：AWS DMS
-
-**AWS Database Migration Service (AWS DMS)** 将数据从源数据库迁移到 AWS 上的目标数据库。迁移期间源数据库保持可用，且 DMS 可持续复制增量变更直到切换，从而大幅缩短停机时间。它既支持**同构**迁移（Oracle 到 Oracle），也支持**异构**迁移（Oracle 到 Aurora PostgreSQL）。对于异构迁移，**AWS Schema Conversion Tool** 和 DMS Schema Conversion 可用于转换数据库模式和代码对象。
-
-## 实践运作方式
-
-数据负责人编写了如下方案建议。
-
-```text
-Need                          Service                       Reason
-Booking database (Oracle)     Amazon RDS for Oracle,        Same engine, patching and
-                              Multi-AZ                      backups handled, standby in 2nd AZ
-Shopping cart                 Amazon DynamoDB, on-demand    Milliseconds at any scale,
-                                                            no servers, pay per request
-Session and search cache      Amazon ElastiCache (Valkey)   Microsecond reads for hot data
-Fraud rings                   Amazon Neptune                Graph queries across shared
-                                                            cards, devices and addresses
-Migration                     AWS DMS, full load plus       Source stays live, cutover in
-                              ongoing replication           a short change window
+```bash
+# 读取单个训练数据库实例的配置，此为只读请求。
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-### Oracle 切换计划
-
-1. 创建启用 Multi-AZ 的 RDS for Oracle 实例，设置备份保留期以及避开预订高峰的维护窗口。
-2. 创建 DMS 复制实例、源和目标端点，以及包含**全量加载加变更数据捕获（CDC）**的迁移任务。
-3. 在旧服务器继续处理预订的同时完成全量加载，随后 DMS 持续应用增量变更。
-4. 在变更窗口内停止对源库写入，等待 DMS 应用完最后一批变更，将应用指向 RDS 端点并进行验证。
-5. 将旧服务器设为只读并保留一周作为回退保障。
-
-### 团队仍需自主决定的配置项
-
-```text
-aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracle-se2 --db-instance-class db.m6i.xlarge --allocated-storage 500 --multi-az --backup-retention-period 14 --storage-encrypted --master-username admin --manage-master-user-password
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
 ```
 
-该命令展示了托管服务仍要求您决定的内容：引擎、规格、存储容量、Multi-AZ、备份保留期和加密。主密码托管在 AWS Secrets Manager 中，而不会直接出现在命令行里。
+## 将故障转移保护与读取容量分开
 
-## 常见误区
+标准 RDS Multi-AZ 数据库实例在另一个 Availability Zone 维护同步备用实例用于可用性与自动故障转移，**不能**作为读端点分担报表查询。Read Replica 采用异步复制来承载只读查询，数据可能略微滞后于主库。RDS Multi-AZ DB Cluster 则是另一种包含一个主写节点和两个可读故障转移节点的部署类型。
 
-- **为了省钱在 EC2 上自建数据库却忽略人力成本。** 补丁、备份和故障转移都是实打实的工作量；RDS 会为您承担这些工作。
-- **混淆 Multi-AZ 与只读副本。** Multi-AZ 用于提供带自动故障转移的高可用性。只读副本用于扩展读取性能。
-- **用 DynamoDB 处理复杂多表连接和即席报表。** NoSQL 适合已知的按键访问模式；关系型数据库才适合复杂查询。
-- **以为 Aurora 是一种全新的 SQL 方言。** 它兼容 MySQL 和 PostgreSQL。
-- **把 ElastiCache 当作主数据源。** 它是缓存层；权威数据仍应保存在数据库中。
+上述 CLI 输出表明实例在仿真 fixture 中处于可用状态、开启了 Multi-AZ 且不公开访问，但并不代表已实测过故障转移或查询延迟达标。`ledger-train` 与 `abcexample` 均为合成演示值。
 
-## 考试重点
+## 将引擎迁移当作变更管理而非简单拷贝
 
-- 说明在 EC2 上自建数据库与托管数据库服务的区别。
-- 为关系型需求选择 RDS 或 Aurora，为无服务器 NoSQL 需求选择 DynamoDB。
-- 将专用需求准确匹配到 ElastiCache、MemoryDB、Neptune 和 DocumentDB。
-- 掌握 Multi-AZ 与只读副本各自提供的能力。
-- 识别 AWS DMS 用于以极低停机时间迁移数据库，包括跨引擎异构迁移。
+运行中的 DMS 任务本身不能证明目标架构或应用已就绪。异构迁移（Oracle -> Aurora PostgreSQL）需提前使用 Schema Conversion Tool 转换并重点审查存储过程、数据类型与特有 SQL 语法。切换前请盘点表规模与依赖，在 CDC 追平后比对行数与业务读写，并约定最大复制延迟和最终冻结写入窗口。切忌在切换失败时让部分客户端写新库、部分写旧库，以免数据分叉。
 
-## 总结
+```text
+旅游预订平台数据库映射：
+- 核心预订（Oracle） -> Amazon RDS for Oracle Multi-AZ（通过 AWS DMS 在线迁移）
+- 闪购购物车         -> Amazon DynamoDB（按需无服务器 NoSQL）
+- 热门会话与搜索缓存 -> Amazon ElastiCache (Valkey)
+- 欺诈团伙识别       -> Amazon Neptune（图数据库）
+```
 
-- 托管数据库将预置、补丁、备份和故障转移工作从团队中剥离。
-- RDS 支持 MySQL、PostgreSQL、MariaDB、Oracle、SQL Server 和 Db2；Aurora 是 AWS 兼容 MySQL 与 PostgreSQL 的云原生引擎。
-- DynamoDB 是无服务器 NoSQL 数据库，在任意规模下均提供个位数毫秒级性能。
-- ElastiCache 负责缓存，Neptune 负责图关系，DocumentDB 负责兼容 MongoDB 的文档数据。
-- AWS DMS 可在源库保持在线的情况下完成数据库迁移。
+:::predict 先预测再查看：一个 **Amazon RDS** 应用需要（1）某个 Availability Zone 故障时自动故障转移，以及（2）额外容量以承受 5 倍只读报表查询高峰且不压垮主库。哪两项不同的 RDS 功能可解决这两个需求？
+**1. RDS Multi-AZ** 在另一个 Availability Zone 提供同步备用节点，用于**高可用性与自动故障转移**。**2. RDS Read Replicas** 通过异步复制分担并扩展**读密集型流量**。
+:::
+
+:::warning 数据库常见考试陷阱
+- **混淆 RDS Multi-AZ 与 Read Replicas**：Multi-AZ = 可用性/故障转移；Read Replicas = 读扩展。
+- **为复杂即席 SQL 连接查询选择 DynamoDB**：多表复杂 join 属于关系型 **RDS** 或 **Aurora**；**DynamoDB** 擅长大规模按键访问模式。
+- **把 ElastiCache 当作持久化主数据库**：ElastiCache 是易失性缓存；需要持久化 Valkey/Redis 存储请选择 **MemoryDB**。
+:::
+
+:::exam-lens CLF-C02 第 3 域（clf-3.4）检查点
+- 快速匹配所有引擎：**RDS**（MySQL、PostgreSQL、MariaDB、Oracle、SQL Server、**Db2**）、**Aurora**（云原生 MySQL/PostgreSQL）、**DynamoDB**（无服务器 NoSQL、个位数 ms）、**ElastiCache**（Valkey/Redis/Memcached 缓存）、**MemoryDB**（持久内存）、**Neptune**（图）和 **DocumentDB**（兼容 MongoDB 的 JSON）。
+- 区分 **Multi-AZ**（自动故障转移）与 **Read Replicas**（读扩展）。
+- 最小停机迁移同构或异构数据库请选择 **AWS DMS**（跨引擎迁移时配合 **Schema Conversion Tool**）。
+:::

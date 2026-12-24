@@ -1,128 +1,202 @@
 ---
 id: clf-l-3.6
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.6]
 lang: zh-hans
-title: "AWS 上的存储服务：S3 存储类、EBS、EFS、FSx 与备份"
-summary: "对象存储、块存储与文件存储、S3 存储类与生命周期规则如何在成本与访问速度之间权衡，以及混合存储与集中备份选项。"
+title: "AWS 存储服务：S3 存储类、EBS、EFS、FSx 与备份"
+summary: "对象、块与文件存储，S3 存储类和生命周期规则如何权衡成本与访问速度，以及混合存储与备份选项。"
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    title: "Understanding and managing Amazon S3 storage classes (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["S3 Standard", "S3 Intelligent-Tiering", "S3 Glacier Deep Archive", "S3 One Zone-IA"]
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+    title: "Managing the lifecycle of objects (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["lifecycle"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html
+    title: "What is Amazon EBS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["block storage"]
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+    title: "Amazon EBS Multi-AZ volumes (AWS documentation)"
+    checked: 2026-12-23
+    expect: ["synchronously replicates", "standby replica"]
+  - url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+    title: "What is Amazon Elastic File System? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["file system"]
+  - url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html
+    title: "What is Amazon FSx for Windows File Server? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Windows File Server"]
+  - url: https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html
+    title: "What is AWS Backup? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["centralize"]
+  - url: https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html
+    title: "What is Amazon S3 File Gateway? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["Storage Gateway"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-versioning.html
+    title: "get-bucket-versioning (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the versioning state of a bucket"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-lifecycle-configuration.html
+    title: "get-bucket-lifecycle-configuration (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Returns the lifecycle configuration information set on the bucket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## 场景
+:::brief 律所机房撤场与十年留存计划
+一家即将撤除机房的律师事务所需要四类存储模式以及集中备份：（1）扫描合同在前 30 天频繁查阅、第 2 至 12 个月很少打开、随后归档保存 10 年；（2）供 EC2 文档数据库使用的持久低延迟磁盘；（3）保留 Active Directory SMB 权限的 Windows 共享盘；（4）在慢速 WAN 链路上提供本地分支机构缓存。合理映射对象、块、文件、混合与备份服务，即可让存储兼顾持久性与经济性。
+:::
 
-一家律师事务所即将关闭自有服务器机房。该所存储了大量扫描合同，律师在第一个月内会频繁打开，之后很少访问，一年后几乎不再打开，但必须依法保留十年。其文档管理应用将运行在 EC2 上，需要一块高速磁盘存放数据库。Windows 用户希望拥有与现在相同的共享驱动器和文件夹权限。两家网络链路较慢的分支机构希望能本地快速访问近期文件。IT 负责人收到一张工单：“为每项需求指定一款存储服务，制定合同的成本控制方案，并建立覆盖全部资源的备份计划。”
+## AWS 上的对象、块与文件存储
 
-## 核心知识
+| 存储类别 | AWS 服务 | 协议 / 挂载方式 | 持久性与 Multi-AZ 范围 | 律所匹配场景 |
+|---|---|---|---|---|
+| **对象（Object）** | **Amazon S3** | HTTPS API（扁平存储桶 + 对象键） | 跨多 AZ 超高持久性（One Zone 类除外） | 扫描合同、备份、数据湖、静态站点 |
+| **块（持久）** | **Amazon EBS** | 单 AZ 卷挂载至同 AZ 的 EC2 | 跨 EC2 启停持久保留；快照可复制到其他 Region | EC2 文档数据库磁盘（`gp3` SSD） |
+| **块（临时）** | **EC2 Instance Store** | 物理附着宿主机 NVMe/SSD | **临时**：停止或终止即丢失数据 | 仅用于临时工作空间与可丢弃缓存 |
+| **文件（Linux NFS）** | **Amazon EFS** | 无服务器弹性 **NFS** 文件系统 | 可被跨多 AZ 的大量 Linux 实例同时挂载 | 共享 Linux Web/应用内容 |
+| **文件（Windows / 专用）** | **Amazon FSx** | **FSx for Windows File Server（SMB + AD）**、FSx for Lustre（HPC）、NetApp ONTAP、OpenZFS | 托管 Multi-AZ 文件系统 | 保留原生 AD NTFS 权限的 Windows 共享盘 |
+| **混合缓存** | **AWS Storage Gateway** | **Amazon S3 File Gateway** 将 S3 暴露为本地 SMB/NFS 共享并缓存热点文件 | 连接本地办公点与 S3 | 低带宽分支机构 |
+| **集中备份** | **AWS Backup** | 覆盖 EBS、EFS、FSx、RDS、DynamoDB 与 S3 的标签驱动**备份计划**和保管库 | 自动跨 Region / 跨账号恢复点 | 按 `backup=daily` 标签每日自动备份 |
 
-### 三类存储
+评估故障转移时，请区分单 AZ EBS 与 [EBS Multi-AZ 卷](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html)。受支持的 `gp3` 与 `io2` Multi-AZ 卷会同步复制到同一 Region 第二个可用区的备用副本，故障转移前备用副本不承载读写。
 
-| 类型 | 数据存储方式 | AWS 服务 | 访问方式 |
+## 选择合适的 Amazon S3 存储类
+
+| S3 存储类 | 访问模式 | 检索速度 | 核心考试区分点 |
 |---|---|---|---|
-| **对象存储（Object）** | 扁平存储桶中带有元数据的完整对象 | **Amazon S3** | 只要有权限，随时通过 HTTP API 访问 |
-| **块存储（Block）** | 卷上的固定大小数据块，类似硬盘 | **Amazon EBS**、实例存储 | 附加到 EC2 实例 |
-| **文件存储（File）** | 共享文件系统中的文件与文件夹 | **Amazon EFS**、**Amazon FSx** | 多台服务器通过 NFS 或 SMB 挂载 |
+| **S3 Standard** | 频繁访问的活跃数据 | 毫秒级（无检索费） | 热门扫描件默认选项（0 至 30 天） |
+| **S3 Intelligent-Tiering** | **未知或变化**的访问模式 | 毫秒级（自动迁移层级） | 小额监控费；零检索费；自动优化成本 |
+| **S3 Standard-IA** | 低频访问但需即时读取 | 毫秒级（按 GB 收检索费） | 多 AZ 低频数据（30 至 365 天） |
+| **S3 One Zone-IA** | 低频且**可重新生成**的数据 | 毫秒级 | 仅存放在**单个 AZ**（成本更低，AZ 故障会丢失） |
+| **S3 Express One Zone** | 单 AZ 超低延迟热点数据 | 个位数毫秒 | 最高性能的 S3 存储类 |
+| **S3 Glacier Instant Retrieval** | 约每季度读取一次但需**即时**取回的归档 | 毫秒级 | 归档价格兼顾即时访问 |
+| **S3 Glacier Flexible Retrieval** | 很少读取的归档 | **分钟至小时** | 均衡的低成本归档 |
+| **S3 Glacier Deep Archive** | 7 至 10 年长期合规归档 | **小时级**（标准约 12 小时） | **成本最低的 S3 存储类** |
 
-### Amazon S3
+## 用 S3 Lifecycle 规则自动化合同归档
 
-**Amazon Simple Storage Service (Amazon S3)** 将对象存储在**存储桶（buckets）**中。每个对象包含键（名称）、数据和元数据。S3 可自动扩展而无需您预先规划容量，并通过冗余存储提供极高的持久性。它广泛用于备份、数据湖、静态网站、媒体和应用文件。访问权限通过 IAM 策略、存储桶策略和 Block Public Access 设置进行控制。
+**S3 Lifecycle** 规则可根据过滤器与对象年龄自动转换存储类或执行过期删除。如需强制防删除保护，请评估 [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html)。
 
-### S3 存储类
-
-| 存储类 | 最适用于 | 说明 |
-|---|---|---|
-| **S3 Standard** | 频繁访问的数据 | 无检索费用 |
-| **S3 Intelligent-Tiering** | 访问模式未知或不断变化的数据 | 在访问层之间自动移动对象 |
-| **S3 Standard-IA** | 不常访问但需要快速读取的数据 | 存储单价更低，收取检索费 |
-| **S3 One Zone-IA** | 不常访问且可重新生成的数据 | 仅存储在单个 Availability Zone |
-| **S3 Express One Zone** | 单 AZ 内对极低延迟有要求的高频访问数据 | 高性能存储类 |
-| **S3 Glacier Instant Retrieval** | 每季度大约读取一次、需要毫秒级访问的归档数据 | 归档价格，即时访问 |
-| **S3 Glacier Flexible Retrieval** | 极少读取、可接受数分钟至数小时检索的归档数据 | 成本更低 |
-| **S3 Glacier Deep Archive** | 每年仅读取一两次、可接受数小时检索的长期留存数据 | 成本最低 |
-
-### S3 生命周期
-
-**S3 Lifecycle** 规则可根据对象存放天数将其自动迁移至更便宜的存储类（**转换操作，transition actions**），并在不再需要时将其删除（**过期操作，expiration actions**）。规则可应用于整个存储桶、特定前缀或带有指定标签的对象。合同存储计划正是借此实现全自动化，无需人工搬运文件。
-
-### Amazon EBS 与实例存储
-
-**Amazon Elastic Block Store (Amazon EBS)** 为 EC2 实例提供块存储卷。Single-AZ 卷附加到同一可用区内的 EC2 实例。EBS Multi-AZ 可以把符合条件的 gp3 和 io2 卷同步复制到同一区域内的第二个可用区。备用副本在故障转移之后才能处理读写。实例停止时，卷上的数据不会丢失。**快照（Snapshots）**是卷的时间点备份，由 AWS 存储，您也可以将其复制到其他 Region。卷类型在性能和价格上各有侧重，从通用型 SSD 到适用于高要求数据库的预置 IOPS SSD。
-
-**实例存储（Instance store）** 是物理附加在宿主机上的临时磁盘。实例停止或终止时，其上的数据会丢失。请仅将其用于缓存和临时草稿数据。
-
-### 文件存储：Amazon EFS 与 Amazon FSx
-
-- **Amazon EFS** 是面向 Linux 工作负载的无服务器弹性文件系统，使用 NFS 协议。跨多个 Availability Zones 的多台实例可同时挂载，且容量自动扩缩。
-- **Amazon FSx** 提供基于主流文件系统的完全托管服务：**FSx for Windows File Server**（SMB 协议、集成 Active Directory、保留 Windows 权限）、**FSx for Lustre**（高性能计算）、**FSx for NetApp ONTAP** 以及 **FSx for OpenZFS**。
-
-### 混合存储：AWS Storage Gateway
-
-**AWS Storage Gateway** 让本地应用程序能够访问云存储。**Amazon S3 File Gateway** 在办公室内将 S3 存储桶呈现为 NFS 或 SMB 文件共享，并为近期文件提供本地缓存。其他网关类型还支持卷存储和虚拟磁带备份。
-
-### 备份：AWS Backup
-
-**AWS Backup** 跨 EBS、EFS、FSx、RDS、DynamoDB 和 S3 等服务集中自动化管理备份。**备份计划（backup plan）**定义调度、保留期和复制规则，您可以按标签关联资源。备份库（Backup vaults）保存恢复点，并支持复制到其他 Region 或账户。
-
-## 实践运作方式
-
-IT 负责人编写了如下存储方案。
-
-```text
-Need                          Service                         Setting
-Scanned contracts             Amazon S3 bucket contracts-prod Lifecycle rule below
-Database disk for the app     Amazon EBS gp3 volume           Encrypted, daily snapshots
-Windows shared drive          FSx for Windows File Server     Joined to the firm's AD,
-                                                              Multi-AZ deployment
-Branch offices                Amazon S3 File Gateway          SMB share, local cache
-Backups                       AWS Backup                      Plan by tag backup=daily
-```
-
-### 合同生命周期规则
-
-```text
+```json
 {
   "Rules": [
     {
-      "ID": "contracts-10-years",
+      "ID": "contracts-storage-tiers",
       "Filter": { "Prefix": "scans/" },
       "Status": "Enabled",
       "Transitions": [
         { "Days": 30,  "StorageClass": "STANDARD_IA" },
         { "Days": 365, "StorageClass": "DEEP_ARCHIVE" }
-      ],
-      "Expiration": { "Days": 3650 }
+      ]
     }
   ]
 }
 ```
 
-```text
-aws s3api put-bucket-lifecycle-configuration --bucket contracts-prod --lifecycle-configuration file://lifecycle.json
+```bash
+aws s3api get-bucket-versioning \
+  --bucket oca-training-archive-example \
+  --query '{Status:Status}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-新扫描的合同在律师高频查阅期间存放在 S3 Standard。30 天后转入 Standard-IA，仍支持毫秒级读取。一年后转入成本最低的 Glacier Deep Archive，恢复需要数小时。十年后自动过期删除。事务所同步告知律师，查阅满一年的合同需要提交恢复请求。
+## 在不修改存储桶的情况下读取存储控制
 
-### 备份计划
+以下两步本地练习使用 AWS CLI v2 只读命令核查版本控制与生命周期规则。存储桶名称与输出均为模拟训练 fixture，不会发送任何 AWS 请求。
 
-AWS Backup 计划每天 01:00 运行，每日备份保留 35 天，每月备份保留七年，并将月度恢复点复制到第二个 Region。每个 EBS 卷和 FSx 文件系统都带有标签 `backup=daily`，因此新资源会自动纳入备份范围。
+```oca-lab
+{
+  "id": "clf-l-3-6-s3-retention-readonly-terminal",
+  "type": "terminal",
+  "title": "检查版本控制与生命周期证据",
+  "prompt": "先检查训练归档存储桶的版本控制状态，再检查其生命周期转换规则。切勿写入、删除或更改存储桶配置。",
+  "trademark": "基于 AWS CLI 文档的本地说明性 AWS CLI fixture。Amazon Web Services 与 AWS 是 Amazon.com, Inc. 或其关联公司的商标。OpenCert Academy 与 Amazon Web Services 无关，亦未获其背书。",
+  "promptText": "aws-cloudshell$",
+  "hostTitle": "AWS CloudShell 只读存储检查",
+  "envBadge": "本地模拟 fixture",
+  "welcome": "训练归档 fixture。存储桶：oca-training-archive-example。此模拟不发送 AWS 请求且不修改存储桶状态。",
+  "helpText": "里程碑 1 读取版本控制状态；里程碑 2 读取生命周期规则。转换规则不能证明备份或恢复已通过测试。",
+  "tasks": [
+    {
+      "id": "read-versioning-state",
+      "prompt": "里程碑 1：获取该准确训练存储桶的版本控制 Status。",
+      "hint": "aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '{Status:Status}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-versioning --bucket oca-training-archive-example --query '\\{Status:Status\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "{\n  \"Status\": \"Enabled\"\n}",
+      "success": "模拟响应显示版本控制已启用。这可以在覆盖时保留旧对象版本，但不能证明已测试恢复或存在独立备份。",
+      "diagnostics": [
+        {
+          "match": "^aws s3api put-bucket-versioning",
+          "why": "本工单要求只读证据，请勿修改存储桶的版本控制配置。"
+        },
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "请保持提示中准确的训练存储桶、状态投影与 Region。"
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "版本控制是当前第一个里程碑，请先读取其状态再检查生命周期规则。"
+        }
+      ]
+    },
+    {
+      "id": "read-lifecycle-rule",
+      "prompt": "里程碑 2：核对版本控制后，列出同一存储桶已配置的生命周期规则 ID、状态、前缀及转换详情。",
+      "hint": "aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules[].{Id:ID,State:Status,Prefix:Filter.Prefix,Transitions:Transitions}' --region eu-west-1 --output json",
+      "accept": [
+        "^aws s3api get-bucket-lifecycle-configuration --bucket oca-training-archive-example --query 'Rules\\[\\]\\.\\{Id:ID,State:Status,Prefix:Filter\\.Prefix,Transitions:Transitions\\}' --region eu-west-1 --output json$"
+      ],
+      "output": "[\n  {\n    \"Id\": \"archive-compliance-logs\",\n    \"State\": \"Enabled\",\n    \"Prefix\": \"logs/\",\n    \"Transitions\": [\n      {\n        \"Days\": 90,\n        \"StorageClass\": \"GLACIER\"\n      }\n    ]\n  }\n]",
+      "success": "模拟规则作用于 logs/ 前缀并在 90 天后转换匹配对象。变更前请确认前缀与周期与获批留存政策一致。",
+      "diagnostics": [
+        {
+          "match": "^aws s3api get-bucket-versioning",
+          "why": "版本控制读取已完成，请继续执行同一存储桶的生命周期读取。"
+        },
+        {
+          "match": "^aws s3api put-bucket-lifecycle-configuration",
+          "why": "本练习是检查而非配置变更，请使用 get 操作读取当前规则。"
+        },
+        {
+          "match": "^aws s3api get-bucket-lifecycle-configuration",
+          "why": "请保持准确的存储桶、前缀投影与输出格式以对照工单核验规则。"
+        }
+      ]
+    }
+  ]
+}
+```
 
-## 常见误区
+请记住：已启用的 `GLACIER` 转换规则不等同于完成的备份作业。Lifecycle 管理存储类转换与过期；AWS Backup 管理集中备份计划与恢复点。生产环境启用过期删除前务必确认 legal hold 与前缀范围，并只在隔离位置开展恢复演练。
 
-- **用实例存储存放需要持久保存的数据。** 实例一旦停止，数据就会丢失。
-- **指望单个 EBS 卷同时挂载到多台实例或跨 AZ 使用。** 共享文件应使用 EFS 或 FSx；跨 AZ 移动卷应使用快照。
-- **为 Windows 文件共享选择 EFS。** EFS 是面向 Linux 的 NFS；Windows SMB 共享应使用 FSx for Windows File Server。
-- **把几分钟内就需要恢复的数据归档进 Deep Archive。** Deep Archive 恢复耗时数小时；应使用 Glacier Instant Retrieval 或 Standard-IA。
-- **把重要数据的唯一副本存放在 One Zone-IA。** 它只保存在单个 AZ 中，仅适合可重新生成的数据。
+:::predict 先预测再查看：团队需要一套可供 15 台 **Windows** EC2 实例通过 **SMB** 与 **Active Directory 权限**同时挂载的共享文件系统，以及一个适用于访问模式**完全不可预测**数据的 S3 存储类。请写出两项准确的 AWS 服务名。
+**1. Amazon FSx for Windows File Server**（具备原生 Active Directory 集成的托管 SMB 文件共享；**Amazon EFS** 仅面向 Linux NFS）。**2. Amazon S3 Intelligent-Tiering**（随访问模式变化自动在层级间迁移对象）。
+:::
 
-## 考试重点
+:::warning AWS 存储常见考试陷阱
+- **将持久数据存入 EC2 Instance Store**：Instance Store 为临时存储，停机或终止即丢失；持久块盘请用 **Amazon EBS**。
+- **为 Windows SMB 共享选择 EFS**：EFS 仅支持 Linux NFS；Windows SMB/AD 共享请用 **Amazon FSx for Windows File Server**。
+- **把不可替代的数据放进 S3 One Zone-IA**：One Zone-IA 仅位于单个可用区，仅适合易重新生成的数据。
+- **期待 Glacier Deep Archive 毫秒级读取**：Deep Archive 恢复需数小时；需要即时读取的归档请选 **S3 Glacier Instant Retrieval**。
+:::
 
-- 区分对象存储、块存储和文件存储，并分别映射到 S3、EBS 与 EFS/FSx。
-- 根据访问频率和检索时间选择合适的 S3 存储类。
-- 解释 S3 Lifecycle 规则如何自动转换和过期删除对象。
-- 掌握实例存储是临时的，而 EBS 的数据独立于实例持久存在。
-- 识别 Storage Gateway 用于混合存储访问，AWS Backup 用于集中备份管理。
-
-## 总结
-
-- S3 是基于存储桶的对象存储；EBS 是面向单实例的块存储；EFS 和 FSx 是共享文件系统。
-- S3 存储类覆盖从高频访问的 Standard 到最低成本的 Glacier Deep Archive。
-- 生命周期规则按对象年龄、前缀或标签自动转换存储类并清理过期对象。
-- FSx for Windows File Server 提供带 Windows 权限的 SMB 共享；EFS 通过 NFS 服务 Linux。
-- Storage Gateway 连接本地站点与云存储；AWS Backup 集中管理备份计划。
+:::exam-lens CLF-C02 第 3 域（clf-3.6）检查点
+- 区分 S3 对象存储、EBS 持久块存储、EC2 Instance Store 临时存储以及 Amazon EFS 与 Amazon FSx for Windows File Server 共享文件系统。
+- 熟记 **S3 存储类**：**Intelligent-Tiering**（未知/变化）、**One Zone-IA**（可重建）、**Glacier Instant**（毫秒归档）、**Glacier Flexible**（分钟至小时）和 **Glacier Deep Archive**（最低成本，小时级）。
+- 掌握 **S3 Lifecycle**（转换 + 过期）、**AWS Storage Gateway / S3 File Gateway**（本地到 S3 的混合缓存）和 **AWS Backup**（跨服务集中备份计划）。
+:::
