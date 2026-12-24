@@ -1,93 +1,121 @@
 ---
 id: clf-l-3.7b
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.7]
 lang: it
-title: "Servizi di analisi su AWS: Kinesis, Glue, Athena, Redshift, EMR e Amazon Quick"
-summary: "La catena dell'analisi dalla raccolta di dati in streaming a catalogazione, interrogazione, data warehouse e dashboard, e come scegliere tra Athena, Redshift, EMR e OpenSearch."
+title: "Servizi di analitica su AWS: Kinesis, Glue, Athena, Redshift, EMR e AWS Quick"
+summary: "La catena di analitica dalla raccolta di dati in streaming alla catalogazione, query, warehousing e dashboard, e come scegliere tra Athena, Redshift, EMR e OpenSearch."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html
+    title: "CLF-C02 exam guide, Domain 3: Cloud Technology and Services"
+    checked: 2026-12-24
+    expect: ["amazon athena, amazon kinesis, aws glue, amazon quick", "Amazon Quick"]
+  - url: https://docs.aws.amazon.com/athena/latest/ug/what-is.html
+    title: "What is Amazon Athena? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["SQL", "Amazon S3"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
+    title: "What is AWS Glue? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["ETL"]
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["real time"]
+  - url: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html
+    title: "What is AWS Quick? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Quick Sight", "business intelligence", "QuickSight APIs"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/athena/get-query-execution.html
+    title: "get-query-execution (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["query-execution-id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Data lake assicurativo e pipeline di telemetria
+La compagnia assicurativa conserva sei anni di file CSV e Parquet di sinistri in Amazon S3 che i manager non possono interrogare senza attendere una settimana gli sviluppatori. Nel frattempo 40.000 veicoli assicurati trasmettono telemetria di guida ogni pochi secondi richiedendo avvisi di sicurezza sotto il minuto, e la finanza vuole una dashboard mensile dei costi regionali. Collegare la catena di analitica AWS a cinque stadi risolve sia lo streaming in tempo reale sia la reportistica SQL serverless.
+:::
 
-La stessa compagnia assicurativa conserva da anni i dati dei sinistri in file CSV e Parquet su Amazon S3. Nessuno al di fuori del team di sviluppo può interrogarli, quindi i responsabili attendono una settimana per ogni report. Il team telematica raccoglie anche dati di guida dai dispositivi installati in 40.000 auto assicurate, circa una lettura per auto ogni pochi secondi, e vuole individuare una guida pericolosa entro un minuto. Il team finanza desidera una dashboard mensile del costo dei sinistri per regione. Il responsabile dell'analisi riceve un ticket: "Rendere interrogabili con SQL i dati su S3, gestire i dati delle auto in tempo reale e fornire alla finanza una dashboard, senza acquistare un data center."
+## Come scorre la catena di analitica AWS dagli eventi grezzi alle dashboard
 
-## Cosa è necessario sapere
-
-### La catena dell'analisi
-
-La maggior parte delle architetture di analisi segue gli stessi passaggi. Ogni servizio AWS copre uno o due di questi passaggi.
-
-| Passaggio | Domanda | Servizi |
-|---|---|---|
-| **Raccolta** | Come arrivano i dati, in blocchi o come flusso? | Amazon Kinesis, Amazon Data Firehose, AWS DataSync |
-| **Archiviazione** | Dove risiedono? | Amazon S3 (data lake), Amazon Redshift |
-| **Catalogazione e trasformazione** | Cosa contengono i dati e come si puliscono? | AWS Glue |
-| **Interrogazione ed elaborazione** | Come si pongono domande ai dati? | Amazon Athena, Amazon Redshift, Amazon EMR, Amazon OpenSearch Service |
-| **Visualizzazione** | Come vedono le persone le risposte? | Amazon Quick |
-
-### Amazon Kinesis
-
-**Amazon Kinesis Data Streams** raccoglie ed elabora in tempo reale grandi flussi di record di dati. I produttori, come i dispositivi installati nelle auto, scrivono i record in uno stream. I consumatori, come una funzione Lambda o un'applicazione di analisi, leggono i record e agiscono su di essi entro pochi secondi. **Amazon Data Firehose** (in precedenza Kinesis Data Firehose) carica i dati in streaming verso destinazioni come S3, Redshift o OpenSearch con poca configurazione. Si usa Kinesis quando i dati devono essere gestiti mentre arrivano, non ore dopo.
-
-### AWS Glue
-
-**AWS Glue** è un servizio serverless di integrazione dei dati. Le sue parti:
-
-- I **crawler** analizzano i dati su S3 e su altri archivi e ne deducono lo schema.
-- Il **Catalogo dati AWS Glue** memorizza le definizioni delle tabelle, così altri servizi, come Athena e Redshift, sanno cosa contengono i file.
-- I **job ETL** estraggono, trasformano e caricano i dati, per esempio convertendo CSV in Parquet o unendo due fonti.
-
-Glue è spesso il primo passaggio che rende utilizzabile un data lake.
-
-### Amazon Athena
-
-**Amazon Athena** è un servizio di interrogazione interattiva, serverless, che esegue SQL standard direttamente sui dati in Amazon S3. Non c'è nulla da caricare e nessun server da gestire. Si paga in base ai dati analizzati da ogni query, quindi formati colonnari compressi come Parquet e dati partizionati riducono il costo. Athena è adatto a domande ad hoc su un data lake.
-
-### Amazon Redshift
-
-**Amazon Redshift** è un data warehouse gestito, su scala di petabyte. Memorizza i dati in formato colonnare ottimizzato per query analitiche complesse su grandi insiemi di dati, e molti utenti possono eseguire report contemporaneamente. **Redshift Serverless** elimina la necessità di dimensionare i cluster. Si sceglie Redshift per report complessi e frequenti su dati strutturati, quando le prestazioni contano.
-
-### Amazon EMR e Amazon OpenSearch Service
-
-- **Amazon EMR** esegue framework per big data come Apache Spark e Apache Hadoop come servizio gestito, per l'elaborazione su larga scala e la preparazione per il machine learning.
-- **Amazon OpenSearch Service** fornisce ricerca e analisi dei log, usato spesso per i log delle applicazioni e per la ricerca full-text.
-
-### Amazon Quick
-
-**Amazon Quick** (in precedenza Amazon QuickSight) fornisce dashboard di business intelligence e analisi basate sull'IA. Gli utenti si collegano a fonti come Athena, Redshift o S3, costruiscono grafici e condividono le dashboard nel browser. È il modo in cui la finanza vede il costo dei sinistri senza scrivere SQL.
-
-### Scegliere un servizio di interrogazione
-
-| Esigenza | Scelta | Motivo |
-|---|---|---|
-| SQL occasionale su file in S3 | Athena | Serverless, pagamento per query, nessun caricamento |
-| Report complessi e frequenti su grandi dati strutturati | Redshift | Data warehouse costruito per le prestazioni analitiche |
-| Elaborazione personalizzata con Spark o Hadoop | EMR | Framework open source gestiti |
-| Ricerca e analisi dei log | OpenSearch Service | Ricerca full-text e dashboard dei log |
-| Reagire ai dati entro pochi secondi | Kinesis Data Streams | Streaming in tempo reale |
-
-## Come funziona nella pratica
-
-Il responsabile dell'analisi disegna l'architettura.
-
-```text
-Percorso batch (file dei sinistri)
-  Bucket S3 claims-lake/raw/        CSV e Parquet, 6 anni
-  Crawler Glue                      crea tabelle nel Catalogo dati
-  Job ETL Glue (notturno)           da CSV a Parquet, partizionato per anno/mese
-  Athena                            SQL per analisti e responsabili
-  Amazon Quick                      dashboard della finanza, aggiornata ogni giorno
-
-Percorso in streaming (telematica auto)
-  Dispositivi                       scrivono le letture in Kinesis Data Streams
-  Consumer Lambda                   segnala le frenate brusche entro pochi secondi
-  Amazon Data Firehose              invia tutte le letture su S3 per lo storico
+```oca-walkthrough
+{
+  "id": "clf-l-3-7b-analytics-flow",
+  "mode": "flow",
+  "platform": "AWS Serverless Analytics & Streaming Pipeline",
+  "title": "Dalla telemetria in tempo reale e data lake S3 alle query SQL e dashboard AWS Quick Sight",
+  "caption": "Kinesis e Data Firehose inviano flussi in tempo reale in S3, AWS Glue cataloga e converte CSV in Parquet, Amazon Athena esegue SQL serverless su S3 e AWS Quick Sight visualizza dashboard direzionali.",
+  "trademark": "Diagramma architetturale originale di OpenCert Academy basato sulla documentazione AWS. Amazon Web Services e AWS sono marchi di Amazon.com, Inc. o delle sue affiliate. OpenCert Academy non è affiliata né approvata da Amazon Web Services.",
+  "nodes": [
+    { "id": "kin", "role": "Flusso tempo reale", "label": "Kinesis & Data Firehose" },
+    { "id": "s3", "role": "Data Lake", "label": "Amazon S3" },
+    { "id": "glue", "role": "Catalogo ed ETL", "label": "AWS Glue" },
+    { "id": "ath", "role": "SQL serverless", "label": "Amazon Athena" },
+    { "id": "qs", "role": "Dashboard BI", "label": "AWS Quick Sight" }
+  ],
+  "edges": [
+    { "from": "kin", "to": "s3", "label": "consegnare flusso" },
+    { "from": "s3", "to": "glue", "label": "catalogare e Parquet" },
+    { "from": "glue", "to": "ath", "label": "tabelle Data Catalog" },
+    { "from": "ath", "to": "qs", "label": "report visivi" }
+  ],
+  "steps": [
+    {
+      "label": "1. Raccogliere e reagire a flussi in tempo reale (Kinesis + Data Firehose)",
+      "note": "Amazon Kinesis Data Streams ingerisce letture live da 40.000 veicoli così Lambda segnala frenate brusche in secondi, mentre Amazon Data Firehose consegna continuamente i flussi grezzi in Amazon S3.",
+      "activeNodes": ["kin", "s3"],
+      "activeEdge": "kin->s3",
+      "states": { "kin": "Avvisi sotto 1 min", "s3": "Lago grezzo salvato" },
+      "badge": "Usi Kinesis quando i dati vanno elaborati in tempo reale al loro arrivo"
+    },
+    {
+      "label": "2. Scoprire schemi e convertire in Parquet (AWS Glue)",
+      "note": "I crawler serverless di AWS Glue deducono gli schemi nel Glue Data Catalog e i job ETL notturni convertono pesanti file CSV in file Parquet compressi e partizionati.",
+      "activeNodes": ["s3", "glue"],
+      "activeEdge": "s3->glue",
+      "states": { "glue": "CSV -> Parquet partizionato" },
+      "badge": "Parquet + partizionamento riducono drasticamente i costi di scansione SQL"
+    },
+    {
+      "label": "3. Eseguire SQL a pagamento per query su S3 (Amazon Athena)",
+      "note": "Amazon Athena esegue SQL standard direttamente su S3 usando il Glue Data Catalog senza server da gestire né dati da caricare, fatturando strettamente per TB scansionato.",
+      "activeNodes": ["glue", "ath"],
+      "activeEdge": "glue->ath",
+      "states": { "ath": "SQL pay-per-query" },
+      "badge": "Passi ad Amazon Redshift quando il BI concorrente pesante giustifica i cluster"
+    },
+    {
+      "label": "4. Condividere dashboard BI nel browser (AWS Quick Sight)",
+      "note": "AWS Quick Sight si collega direttamente ad Athena, Redshift o S3 così la finanza consulta mappe regionali dei costi senza scrivere SQL né accedere ai bucket grezzi.",
+      "activeNodes": ["ath", "qs"],
+      "activeEdge": "ath->qs",
+      "states": { "qs": "Dashboard finanza attiva" },
+      "badge": "Visualizzi risposte senza copiare dati grezzi in fogli di calcolo"
+    }
+  ]
+}
 ```
 
-### La prima query in Athena
+## Scegliere tra i servizi AWS di analitica e query
 
-Dopo l'esecuzione del crawler, la tabella `claims` compare nel Catalogo dati. Un analista apre la console di Athena ed esegue:
+| Requisito analitico | Servizio AWS | Elemento chiave d'esame |
+|---|---|---|
+| **Ingestione ed elaborazione streaming in tempo reale** | **Amazon Kinesis Data Streams** / **Amazon Data Firehose** | Avvisi sotto il secondo (Kinesis) e consegna gestita verso S3/Redshift/OpenSearch (Firehose) |
+| **ETL serverless e metadati Data Catalog** | **AWS Glue** | Crawler deducono gli schemi nel **Data Catalog**; **ETL** serverless trasforma CSV -> Parquet |
+| **SQL ad hoc serverless direttamente su S3** | **Amazon Athena** | Zero server, zero caricamento dati; **pagamento per query (dati scansionati)** |
+| **Data warehouse colonnare su petabyte** | **Amazon Redshift** (e Redshift Serverless) | Report SQL analitici complessi e ad alta concorrenza su grandi tabelle strutturate |
+| **Big data gestito Apache Spark / Hadoop** | **Amazon EMR** | Framework open-source per big data (Spark, Hadoop, Hive) |
+| **Ricerca full-text e analitica log applicativi** | **Amazon OpenSearch Service** | Motori di ricerca e dashboard interattive sui log operativi |
+| **Dashboard di Business Intelligence (BI)** | **AWS Quick Sight** | Dashboard serverless nel browser e analisi BI assistita da IA |
 
-```text
+```sql
+-- Query serverless Amazon Athena che legge solo la partizione Parquet 2026 su S3
 SELECT region, count(*) AS claims, sum(amount) AS total_cost
 FROM claims
 WHERE year = 2026
@@ -95,36 +123,52 @@ GROUP BY region
 ORDER BY total_cost DESC;
 ```
 
-Athena legge solo la partizione del 2026, quindi la query analizza una piccola parte dei dati e costa poco. I responsabili ora ottengono risposte nello stesso giorno.
+:::predict Preveda prima di controllare: un analista deve eseguire dieci query SQL ad hoc a settimana su file Parquet già in Amazon S3 senza server da gestire, mentre un altro team esegue report BI pesanti e concorrenti ogni giorno su 50 TB di tabelle strutturate di warehouse. Abbini ogni team al servizio AWS corretto.
+**1. Amazon Athena** per SQL occasionale serverless a pagamento per query direttamente su S3. **2. Amazon Redshift** per data warehousing strutturato pesante e ad alta concorrenza.
+:::
 
-### Perché non Redshift fin dal primo giorno
+:::warning Trappole comuni d'esame sull'analitica
+- **Usare Amazon Athena per avvisi telemetrici sotto il secondo**: Athena interroga oggetti salvati su S3; usi **Amazon Kinesis Data Streams** per eventi streaming in tempo reale.
+- **Confondere AWS Quick con un database**: **AWS Quick Sight** è un **servizio di visualizzazione e dashboard BI** sopra Athena, Redshift o S3.
+- **Saltare Glue ETL e conversione Parquet**: scansionare CSV non compressi in Athena aumenta latenza e addebiti per TB scansionato.
+:::
 
-Redshift servirebbe bene report pesanti e quotidiani di molti utenti. Oggi l'azienda esegue alcune decine di query al giorno, quindi il modello di pagamento per query di Athena costa meno e non richiede pianificazione della capacità. Il responsabile annota una condizione per rivedere la scelta: se il volume o la complessità delle query crescono al punto da compromettere le prestazioni, si caricheranno i dati curati in Redshift Serverless.
+:::exam-lens Punti di verifica CLF-C02 Dominio 3 (clf-3.7 Analitica)
+- Associ nettamente tutti i sette servizi: **Kinesis / Firehose** (streaming tempo reale), **AWS Glue** (ETL serverless + Data Catalog), **Athena** (SQL serverless su S3, pay-per-scan), **Redshift** (warehouse colonnare petabyte), **EMR** (Spark/Hadoop gestito), **OpenSearch Service** (ricerca e log analytics) e **AWS Quick Sight** (dashboard BI dentro AWS Quick).
+:::
 
-### La dashboard della finanza
 
-In Amazon Quick l'analista finanziario si collega ad Athena come fonte dati, seleziona la tabella dei sinistri curata e costruisce una mappa del costo per regione e una linea di andamento mensile. La dashboard viene condivisa con i responsabili della finanza, che la vedono nel browser senza accedere ai dati grezzi.
+## Ispezionare un'esecuzione Athena senza avviare una query
 
-## Errori comuni
+Un analista finanziario segnala che un report mensile Athena ha scansionato 18 GiB invece dei 2 GiB attesi. L'operatore dovrebbe ispezionare i metadati dell'esecuzione completata prima di modificare tabelle o rieseguire SQL. L'ID di esecuzione è fittizio: `get-query-execution` legge tale esecuzione salvata, non esegue SQL, non legge le righe di risultato e non altera la tabella.
 
-- **Usare Redshift per poche query ad hoc su file in S3.** Per questo caso Athena è più semplice ed economico.
-- **Usare Athena per avvisi in tempo reale.** Athena interroga dati memorizzati; Kinesis gestisce i flussi mentre arrivano.
-- **Dimenticare il Catalogo dati.** Athena richiede le definizioni delle tabelle, che i crawler di Glue creano.
-- **Analizzare ogni volta il CSV grezzo.** Convertire in Parquet e partizionare per ridurre costo e tempi delle query.
-- **Confondere Amazon Quick con un database.** Visualizza i dati delle fonti; non sostituisce il data warehouse.
+```bash
+# Leggere i metadati di una query di formazione già completata. Non esegue SQL.
+aws athena get-query-execution \
+  --region us-east-1 \
+  --query-execution-id 11111111-2222-3333-4444-555555555555 \
+  --query 'QueryExecution.{State:Status.State,ScannedBytes:Statistics.DataScannedInBytes,OutputLocation:ResultConfiguration.OutputLocation,WorkGroup:WorkGroup}' \
+  --output json
+```
 
-## Focus sull'esame
+Un fixture può restituire `SUCCEEDED`, `19327352832` byte scansionati (18 GiB) e un percorso sotto `s3://training-results/`. Confronti i byte scansionati con partizione e intervallo attesi. Se mostra 18 GiB, controlli partizioni, filtri e formato file prima di approvare una nuova esecuzione. Questo comando è una lettura di metadati e non genera addebiti per una nuova scansione Athena.
 
-- Associare un'esigenza a Kinesis, Glue, Athena, Redshift, EMR, OpenSearch Service o Amazon Quick.
-- Sapere che Athena esegue SQL direttamente sui dati di S3 e addebita per query.
-- Riconoscere Glue come servizio serverless per ETL e catalogo dati.
-- Distinguere lo streaming in tempo reale (Kinesis) dall'analisi in batch (Athena, Redshift).
-- Identificare Amazon Quick, in precedenza QuickSight, come il servizio di business intelligence e dashboard.
+## Mantenere distinte le responsabilità della catena analitica
 
-## Riepilogo
+Kinesis Data Streams accetta record in streaming elaborabili in tempo reale; Amazon Data Firehose consegna in modo gestito i flussi verso destinazioni supportate come S3. AWS Glue fornisce integrazione e catalogo dati (i crawler deducono gli schemi ma non riparano dati sorgente corrotti). Athena esegue SQL serverless soprattutto su S3 fatturando per dati scansionati; Redshift è un data warehouse per alta concorrenza; EMR esegue framework big data come Spark; OpenSearch Service supporta ricerca e analitica operativa.
 
-- L'analisi su AWS segue la sequenza raccolta, archiviazione, catalogazione, interrogazione e visualizzazione.
-- Kinesis raccoglie ed elabora i dati in streaming in tempo reale; Firehose consegna gli stream allo storage.
-- Glue esegue crawling, catalogazione e trasformazione dei dati; Athena interroga S3 con SQL senza caricare nulla.
-- Redshift è il data warehouse per i report analitici pesanti; EMR esegue Spark e Hadoop.
-- Amazon Quick trasforma i risultati delle query in dashboard condivise.
+Il servizio di business intelligence è **AWS Quick Sight**, parte della piattaforma più ampia **AWS Quick**. AWS Quick è il prodotto ombrello per capacità che oggi vanno oltre il solo dashboarding. Quick Sight rimane la funzionalità di analitica e visualizzazione e conserva il namespace `quicksight` nelle API e integrazioni esistenti.
+
+Una verifica di accettazione sicura per il pilota conferma che il report mostri account, mese, valuta e dimensione costo corretti e che l'aggiornamento corrisponda al dataset previsto. Conservi nome report, filtri, fonte e timestamp di aggiornamento per consentire la riproduzione del risultato.
+
+:::predict Una dashboard mensile è lenta e si chiede all'ingegnere di verificare se una query Athena precedente è terminata e quanti dati ha scansionato. Quale comando è un controllo di sola lettura e quale operazione addebita invece la scansione?
+Usi `aws athena get-query-execution` con l'ID di esecuzione noto per leggere stato e statistiche di scansione senza eseguire SQL. Inviare o rieseguire una query è l'operazione che elabora dati e può generare costi Athena.
+:::
+
+:::warning Non confondere l'ispezione dei metadati con un test della query
+Una chiamata riuscita a `get-query-execution` prova che il chiamante può leggere quel record di esecuzione. Non riesegue SQL, non convalida il contenuto attuale della tabella né dimostra che un nuovo report scansionerà gli stessi byte.
+:::
+
+:::exam-lens Riconoscimento analitica per l'obiettivo clf-3.7
+Kinesis Data Streams gestisce ingestione ed elaborazione streaming in tempo reale. Data Firehose consegna flussi a destinazioni supportate. Glue cataloga e trasforma. Athena è SQL serverless su S3. Redshift è un data warehouse, EMR esegue framework big data e OpenSearch gestisce ricerca e log. AWS Quick è la piattaforma ampia mentre AWS Quick Sight è la sua funzione BI e dashboard. `GetQueryExecution` legge i metadati senza eseguire SQL.
+:::

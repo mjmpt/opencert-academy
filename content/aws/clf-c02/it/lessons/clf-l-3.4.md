@@ -1,121 +1,136 @@
 ---
 id: clf-l-3.4
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-3.4]
 lang: it
-title: "Database su AWS: RDS, Aurora, DynamoDB e motori dedicati"
-summary: "Database gestiti in proprio o come servizio gestito, relazionali contro NoSQL, quale motore dedicato è adatto a cache, grafi o documenti, e come AWS DMS sposta un database con tempi di inattività ridotti."
+title: "Database su AWS: RDS, Aurora, DynamoDB e motori specializzati"
+summary: "Database autogestiti contro gestiti, relazionali contro NoSQL, quale motore specializzato scegliere per caching, grafi o documenti e come AWS DMS sposta un database con fermo minimo."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+    title: "What is Amazon RDS? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["relational database", "Db2"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html
+    title: "What is Amazon Aurora? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MySQL", "PostgreSQL"]
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    title: "What is Amazon DynamoDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["serverless", "NoSQL"]
+  - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+    title: "What is Amazon ElastiCache? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["cache", "Valkey"]
+  - url: https://docs.aws.amazon.com/neptune/latest/userguide/intro.html
+    title: "What Is Amazon Neptune? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["graph"]
+  - url: https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html
+    title: "What is Amazon DocumentDB? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["MongoDB"]
+  - url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+    title: "What is AWS Database Migration Service? (AWS documentation)"
+    checked: 2026-11-24
+    expect: ["migrate"]
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html
+    title: "Multi-AZ DB instance deployments for Amazon RDS (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["standby DB instance", "can't use a standby replica to serve read traffic"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-instances.html
+    title: "describe-db-instances (AWS CLI Command Reference)"
+    checked: 2026-12-24
+    expect: ["Describes provisioned RDS instances", "DBInstanceIdentifier"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Modernizzazione dei database di prenotazione viaggi
+Una piattaforma di prenotazione viaggi esegue Oracle su due server locali dove i DBA dedicano due giorni ogni trimestre a patch e test di backup, e un disco guasto ha causato un'interruzione di sei ore l'anno scorso. Contemporaneamente il team mobile necessita di un carrello per vendite lampo con risposta in millisecondi a cifra singola su qualsiasi scala, e gli analisti antifrode devono interrogare reti connesse di carte e dispositivi condivisi. Abbinare ogni pattern ai **database gestiti specializzati** AWS e ad **AWS DMS** elimina i weekend trimestrali di patching e riduce il cutover sotto l'ora.
+:::
 
-Un'azienda di prenotazioni di viaggi fa girare Oracle su due server nel proprio data center. Il team database dedica due giorni per trimestre alle patch e alla verifica dei backup, e un disco guasto l'anno scorso ha causato un'interruzione di sei ore. La nuova app mobile ha bisogno di un archivio per il carrello della spesa che risponda in pochi millisecondi a qualsiasi scala, anche durante le vendite lampo. Il team antifrode vuole trovare reti di account collegati che condividono carte, dispositivi e indirizzi. Il responsabile dei dati riceve un ticket: "Proporre un database per ogni esigenza e un modo per spostare Oracle con meno di un'ora di inattività."
+## Database autogestiti su EC2 contro servizi gestiti AWS
 
-## Cosa è necessario sapere
+Eseguire un database direttamente su **Amazon EC2** ha senso solo quando occorre accesso al sistema operativo o un motore legacy non supportato, perché patching OS/motore, backup, replica e failover restano al cliente. Passare a un **database gestito AWS** delega provisioning, hardware, patching, backup automatici e failover Multi-AZ ad AWS mentre il team si concentra su schemi, query, crittografia e sicurezza.
 
-### Gestito in proprio o come servizio gestito
+## Matrice decisionale dei database specializzati AWS
 
-Su AWS si può far funzionare un database in due modi.
-
-| Approccio | Chi gestisce | Cosa gestisce AWS | Quando scegliere |
-|---|---|---|---|
-| **Database su Amazon EC2** | Installazione del motore, patch, backup, replica, failover, sistema operativo | Hardware, hypervisor | Motore o versione insoliti, serve accesso a livello di sistema operativo |
-| **Servizio di database gestito** | Schema, dati, utenti, ottimizzazione e impostazioni scelte | Provisioning, patch, backup, failover, hardware | La maggior parte dei carichi di lavoro, per eliminare il lavoro di routine |
-
-I fine settimana trimestrali dedicati a patch e backup sono proprio il tipo di lavoro che un servizio gestito elimina.
-
-### Database relazionali: Amazon RDS
-
-Un **database relazionale** memorizza i dati in tabelle con righe e colonne, fa rispettare le relazioni e si interroga con SQL. **Amazon Relational Database Service (Amazon RDS)** esegue motori relazionali come servizio gestito. I motori supportati includono MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server e IBM Db2. RDS si occupa di:
-
-- **Backup automatici** con ripristino a un momento preciso, e snapshot manuali.
-- **Patch** all'interno di una finestra di manutenzione scelta.
-- **Distribuzioni Multi-AZ**: uno standby in un'altra Availability Zone con failover automatico.
-- **Read replica**: copie che gestiscono il traffico di lettura e alleggeriscono il database principale.
-
-### Amazon Aurora
-
-**Amazon Aurora** è un motore di database relazionale progettato da AWS per il cloud e compatibile con **MySQL** e **PostgreSQL**. Il suo livello di storage è distribuito su più Availability Zone e cresce automaticamente. **Aurora Serverless** adatta la capacità alla domanda. Si sceglie Aurora quando si vuole la compatibilità con MySQL o PostgreSQL con prestazioni e disponibilità superiori a quelle di un motore standard su RDS.
-
-### NoSQL: Amazon DynamoDB
-
-I database **NoSQL** memorizzano i dati in formati flessibili, come coppie chiave-valore o documenti, e scalano in orizzontale. **Amazon DynamoDB** è un database **NoSQL serverless** per dati chiave-valore e documentali. Si crea una tabella e si sceglie una chiave primaria; non ci sono server né dimensioni di istanza. Offre prestazioni nell'ordine di pochi millisecondi a qualsiasi scala. La capacità **on-demand** addebita per richiesta, e le **tabelle globali** replicano i dati tra Regioni. Il carrello della spesa si adatta bene a DynamoDB.
-
-### Database dedicati
-
-| Esigenza | Servizio | Note |
+| Carico / pattern di accesso | Servizio database AWS | Concetti chiave d'esame |
 |---|---|---|
-| Cache in memoria, archivio di sessione | **Amazon ElastiCache** | Valkey, Redis OSS o Memcached; letture in microsecondi davanti a un database |
-| Database in memoria durevole | **Amazon MemoryDB** | Compatibile con Valkey e Redis OSS, con durabilità |
-| Relazioni a grafo | **Amazon Neptune** | Reti antifrode, reti sociali, grafi di raccomandazione |
-| Documenti JSON compatibili con MongoDB | **Amazon DocumentDB** | Carichi di lavoro documentali che usano i driver MongoDB |
-| Data warehouse per l'analisi | **Amazon Redshift** | Query analitiche di grandi dimensioni, trattate nella lezione sull'analisi |
+| **SQL relazionale gestito (6 motori)** | **Amazon RDS** | Supporta **MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, IBM Db2**; **Multi-AZ** = alta disponibilità e failover automatico; **Read Replicas** = scalare letture |
+| **MySQL / PostgreSQL cloud-native su scala** | **Amazon Aurora** | Progettato per il cloud; compatibile **MySQL** e **PostgreSQL**; storage distribuito su più AZ con crescita automatica; **Aurora Serverless** scala il calcolo automaticamente |
+| **Chiave-valore / NoSQL serverless su qualsiasi scala** | **Amazon DynamoDB** | **NoSQL serverless** con latenza in **millisecondi a cifra singola**; tariffazione On-Demand per richiesta; **Global Tables** per replica multi-Region |
+| **Cache in memoria ai microsecondi** | **Amazon ElastiCache** | Livello cache gestito **Valkey**, Redis OSS o Memcached davanti ai database (non è il sistema di registrazione) |
+| **Database in memoria durevole Redis/Valkey** | **Amazon MemoryDB** | Database in memoria compatibile Valkey / Redis OSS con piena **durabilità** Multi-AZ |
+| **Query a grafo altamente connesse** | **Amazon Neptune** | Database a **grafi** gestito per anelli di frode, social network e knowledge graph |
+| **Documenti JSON compatibili MongoDB** | **Amazon DocumentDB** | Database documentale JSON gestito compatibile con driver **MongoDB** |
+| **Data warehouse analitico su petabyte** | **Amazon Redshift** | Data warehouse OLAP colonnare per reportistica BI intensiva |
 
-### Relazionale o NoSQL
+## Ridurre al minimo i fermi con AWS Database Migration Service (AWS DMS)
 
-| Domanda | Relazionale (RDS, Aurora) | NoSQL (DynamoDB) |
-|---|---|---|
-| Forma dei dati | Schema fisso, tabelle correlate | Elementi flessibili, accesso per chiave |
-| Query | Join complessi e SQL ad hoc | Schemi di accesso noti tramite chiave |
-| Scalabilità | Principalmente verticale, più read replica | Orizzontale, praticamente illimitata |
-| Uso tipico | Ordini, contabilità, ERP | Carrelli, sessioni, profili utente, stato dei giochi |
+**AWS DMS** replica i dati da un database locale o cloud verso AWS **mentre il sorgente resta online e accetta traffico** (caricamento completo più cattura continua delle modifiche / CDC). DMS supporta migrazioni **omogenee** (Oracle -> RDS Oracle) ed **eterogenee** (Oracle -> Aurora PostgreSQL, abbinato a **AWS Schema Conversion Tool / DMS Schema Conversion** per convertire schemi e stored procedure).
 
-### Migrazione dei database: AWS DMS
-
-**AWS Database Migration Service (AWS DMS)** sposta i dati da un database di origine a una destinazione su AWS. L'origine resta in uso durante lo spostamento, e DMS può continuare a replicare le modifiche fino al passaggio finale, mantenendo breve l'inattività. Supporta migrazioni **omogenee** (Oracle verso Oracle) ed **eterogenee** (Oracle verso Aurora PostgreSQL). Per gli spostamenti eterogenei, lo **AWS Schema Conversion Tool** e DMS Schema Conversion convertono lo schema e gli oggetti di codice.
-
-## Come funziona nella pratica
-
-Il responsabile dei dati scrive la proposta.
-
-```text
-Esigenza                      Servizio                      Motivo
-Database prenotazioni (Oracle) Amazon RDS for Oracle,        Stesso motore, patch e backup gestiti,
-                              Multi-AZ                      standby nella seconda AZ
-Carrello della spesa          Amazon DynamoDB, on-demand    Millisecondi a qualsiasi scala,
-                                                            nessun server, pagamento per richiesta
-Cache di sessione e ricerca   Amazon ElastiCache (Valkey)   Letture in microsecondi sui dati più richiesti
-Reti di frode                 Amazon Neptune                Query su grafo tra carte, dispositivi
-                                                            e indirizzi condivisi
-Migrazione                    AWS DMS, full load più        L'origine resta attiva, passaggio in una
-                              replica continua              breve finestra di modifica
+```bash
+# Leggere la configurazione verificata di un'istanza DB di formazione. Richiesta di sola lettura.
+aws rds describe-db-instances \
+  --db-instance-identifier ledger-train \
+  --query 'DBInstances[0].{Status:DBInstanceStatus,MultiAZ:MultiAZ,Endpoint:Endpoint.Address,Public:PubliclyAccessible}' \
+  --region eu-west-1 \
+  --output json
 ```
 
-### Il piano di passaggio di Oracle
-
-1. Creare l'istanza RDS for Oracle con Multi-AZ, un periodo di conservazione dei backup e una finestra di manutenzione al di fuori degli orari di picco delle prenotazioni.
-2. Creare un'istanza di replica DMS, gli endpoint di origine e destinazione e un task con **full load e change data capture**.
-3. Lasciare completare il full load mentre le prenotazioni proseguono sui vecchi server. DMS applica poi le modifiche in corso.
-4. Nella finestra di modifica, interrompere le scritture sull'origine, lasciare che DMS applichi le ultime modifiche, indirizzare l'applicazione all'endpoint RDS e verificare.
-5. Tenere i vecchi server in sola lettura per una settimana, come piano di ripiego.
-
-### Impostazioni che il team deve ancora decidere
-
-```text
-aws rds create-db-instance --db-instance-identifier bookings-prod --engine oracle-se2 --db-instance-class db.m6i.xlarge --allocated-storage 500 --multi-az --backup-retention-period 14 --storage-encrypted --master-username admin --manage-master-user-password
+```json
+{
+  "Status": "available",
+  "MultiAZ": true,
+  "Endpoint": "ledger-train.abcexample.eu-west-1.rds.amazonaws.com",
+  "Public": false
+}
 ```
 
-Il comando mostra cosa chiede ancora un servizio gestito: motore, dimensione, storage, Multi-AZ, conservazione dei backup e cifratura. La password dell'amministratore è memorizzata in AWS Secrets Manager invece che nella riga di comando.
+## Separare la protezione di failover dalla capacità di lettura
 
-## Errori comuni
+Le due funzioni RDS della previsione risolvono problemi distinti. Un deployment standard di istanza Multi-AZ mantiene uno standby sincrono in un'altra Availability Zone per disponibilità e failover gestito; tale standby non serve traffico di lettura. Una Read Replica utilizza replica asincrona per scaricare query idonee di sola lettura e può presentare un leggero ritardo rispetto al writer. Un cluster RDS Multi-AZ è un tipo distinto di distribuzione con un writer e due istanze reader capaci sia di servire letture sia di fungere da target di failover. Verifichi sempre il tipo esatto di deployment.
 
-- **Far girare un database su EC2 per risparmiare senza contare il tempo del personale.** Patch, backup e failover sono lavoro reale; RDS li svolge.
-- **Confondere Multi-AZ con le read replica.** Multi-AZ serve per la disponibilità, con failover automatico. Le read replica servono a scalare le letture.
-- **Scegliere DynamoDB per join complessi e report ad hoc.** NoSQL è adatto a schemi di accesso noti; il relazionale a query complesse.
-- **Pensare che Aurora sia un dialetto SQL separato.** È compatibile con MySQL e PostgreSQL.
-- **Usare ElastiCache come sistema di riferimento.** È una cache; i dati autorevoli vanno in un database.
+Per la piattaforma viaggi, il writer delle prenotazioni richiede coerenza transazionale e ripristino: Multi-AZ copre un guasto di AZ. Il carrello lampo ha accessi per chiave e domanda variabile, quindi DynamoDB è più adatto. L'aumento di cinque volte nei report è una domanda separata: se tollerano ritardo di replica, una Read Replica allevia il writer; se richiedono dati appena committati, esamini prima piani query, indici e limiti di connessione.
 
-## Focus sull'esame
+Usi la risposta CLI come prova di configurazione. Nel fixture simulato `Status: available`, `MultiAZ: true` e `Public: false` confermano disponibilità, abilitazione Multi-AZ e assenza di accesso pubblico dichiarato da RDS. Non dimostrano un failover reale né tempi di riconnessione o latenza delle query. `ledger-train` e `abcexample` sono valori sintetici.
 
-- Spiegare la differenza tra un database su EC2 e un servizio di database gestito.
-- Scegliere RDS o Aurora per esigenze relazionali e DynamoDB per NoSQL serverless.
-- Associare le esigenze dedicate a ElastiCache, MemoryDB, Neptune e DocumentDB.
-- Sapere cosa forniscono rispettivamente Multi-AZ e le read replica.
-- Riconoscere AWS DMS per migrare database con tempi di inattività minimi, anche tra motori diversi.
+Definisca criteri di accettazione misurabili prima di scegliere un servizio, come eseguire una query rappresentativa a cinque volte la concorrenza normale (misurando latenza p95 e CPU del writer) e testare il failover in ambiente non produttivo. Mantenga un piano di rollback per le connessioni applicative.
 
-## Riepilogo
+## Pianificare una migrazione di motore come modifica, non come copia
 
-- I database gestiti tolgono al team il lavoro di provisioning, patch, backup e failover.
-- RDS esegue MySQL, PostgreSQL, MariaDB, Oracle, SQL Server e Db2; Aurora è il motore compatibile con MySQL e PostgreSQL di AWS.
-- DynamoDB è NoSQL serverless con prestazioni nell'ordine di pochi millisecondi a qualsiasi scala.
-- ElastiCache fa da cache, Neptune gestisce i grafi, DocumentDB gestisce documenti compatibili con MongoDB.
-- AWS DMS migra i database mentre l'origine resta in funzione.
+AWS DMS può eseguire full load e CDC, ma un task attivo non prova che schema di destinazione o applicazione siano pronti. Uno spostamento omogeneo (Oracle -> RDS Oracle) conserva più comportamenti del motore. Uno spostamento eterogeneo (Oracle -> Aurora PostgreSQL) richiede conversione dello schema e test applicativi; DMS sposta i dati mentre AWS Schema Conversion Tool o DMS Schema Conversion convertono gli oggetti. Stored procedure, tipi di dati, sequenze e sintassi SQL specifica meritano revisione esplicita.
+
+Prima di avviare, inventari tabelle, volumi, dipendenze e responsabile del ripristino. Dopo l'allineamento CDC confronti conteggi di righe, letture applicative e scritture di test. Concordi un ritardo massimo di replica e una finestra finale di blocco scritture prima del cutover.
+
+Se la destinazione fallisce l'accettazione, fermi il cutover e mantenga autorevole il writer originale. Non punti alcuni client verso la destinazione mentre altri scrivono ancora sulla sorgente: dopo scritture su entrambi i sistemi, riportare il DNS alla sorgente può perdere o dividere dati. Dopo un cutover riuscito, ritiri il vecchio database solo dopo backup, monitoraggio e approvazione del proprietario.
+
+```text
+Mappatura database piattaforma viaggi:
+- Prenotazioni principali (Oracle) -> Amazon RDS for Oracle Multi-AZ (migrato live con AWS DMS)
+- Carrello vendite lampo           -> Amazon DynamoDB (NoSQL serverless On-Demand)
+- Cache sessioni e ricerca         -> Amazon ElastiCache (Valkey)
+- Rilevamento anelli di frode      -> Amazon Neptune (database a grafi)
+```
+
+:::predict Preveda prima di controllare: un'applicazione su **Amazon RDS** richiede (1) failover automatico se una Availability Zone fallisce e (2) capacità extra per reggere un picco 5x di query di reportistica in sola lettura senza sovraccaricare il DB primario. Quali due funzioni distinte di RDS risolvono queste due esigenze?
+**1. RDS Multi-AZ** fornisce uno standby sincrono in un'altra Availability Zone per **alta disponibilità e failover automatico**. **2. RDS Read Replicas** scaricano e scalano in modo asincrono il **traffico ad alta intensità di lettura**.
+:::
+
+:::warning Trappole comuni d'esame sui database
+- **Confondere RDS Multi-AZ con Read Replicas**: Multi-AZ = disponibilità/failover; Read Replicas = scalabilità in lettura.
+- **Scegliere DynamoDB per join SQL ad hoc complessi**: i join multi-tabella appartengono a **RDS** o **Aurora** relazionali; **DynamoDB** eccelle su accessi per chiave ad alta scala.
+- **Trattare ElastiCache come database primario durevole**: ElastiCache è una cache volatile; scelga **MemoryDB** se serve storage Valkey/Redis durevole.
+:::
+
+:::exam-lens Punti di verifica CLF-C02 Dominio 3 (clf-3.4)
+- Associ rapidamente tutti i motori: **RDS** (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, **Db2**), **Aurora** (MySQL/PostgreSQL cloud-native), **DynamoDB** (NoSQL serverless, ms a cifra singola), **ElastiCache** (cache Valkey/Redis/Memcached), **MemoryDB** (in memoria durevole), **Neptune** (grafi) e **DocumentDB** (JSON compatibile MongoDB).
+- Conosca **Multi-AZ** (failover automatico) contro **Read Replicas** (scalabilità lettura).
+- Scelga **AWS DMS** per migrazioni omogenee o eterogenee con fermo minimo (con **Schema Conversion Tool** al cambio di motore).
+:::
