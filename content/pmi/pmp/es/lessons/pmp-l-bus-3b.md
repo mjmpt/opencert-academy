@@ -1,44 +1,58 @@
 ---
 id: pmp-l-bus-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
 lang: es
 title: "Gestionar y controlar los cambios: comunicación y cierre"
 summary: "Comunique el estado de los cambios, implemente los cambios aprobados y actualice la documentación para reflejar la realidad."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario del proyecto
 La junta de cambios de la migración de la biblioteca ahora aprueba cambios cada semana, pero las quejas persisten. Los solicitantes no pueden ver dónde se encuentran sus propuestas. Una solicitud rechazada de integración de horarios reaparece como una promesa de pasillo hecha por un líder de equipo bien intencionado. Los cambios aprobados llegan al proveedor, pero el manual de operaciones todavía describe el proceso anterior y los capacitadores enseñan pantallas que ya no existen. El gerente del proyecto debe comunicar el estado de los cambios de forma visible, implementar los cambios aprobados por completo, incluida la documentación, y cerrar el circuito para que rechazado signifique rechazado y aprobado signifique construido, documentado y capacitado.
+:::
 
-## Lo que necesita saber
+## Comunicación de cambios aprobados y cierre de ciclos
 
 ### El estado del cambio se comunica a los solicitantes por nombre
 
-**El estado del cambio se comunica a los solicitantes por nombre**: Comunicar el estado de los cambios propuestos significa que cada solicitante recibe un resultado fechado: recibido, en análisis, aprobado con condiciones, aplazado con motivo y fecha de revisión, o rechazado con motivo. El proyecto de la biblioteca publica un boletín semanal de cambios que enumera cada registro abierto, su etapa y su siguiente fecha de decisión, enviado a los solicitantes y a los equipos afectados. La visibilidad mata las promesas de pasillo porque el estado autoritativo es más fácil de encontrar que el rumor. Las solicitudes rechazadas reciben motivos respetuosos vinculados a la evidencia de impacto, lo cual invita a la nueva presentación como candidatos de la fase dos cuando corresponde. Los rechazos no comunicados se pudren hasta convertirse en alcance sombra, donde los equipos construyen silenciosamente lo que la gobernanza rechazó.
+**El estado del cambio se comunica a los solicitantes por nombre**: comunicar el estado de los cambios propuestos significa que cada solicitante recibe un resultado fechado: recibido, en análisis, aprobado con condiciones, aplazado con motivo y fecha de revisión, o rechazado con motivo. El proyecto de la biblioteca publica un boletín semanal de cambios que enumera cada registro abierto, su etapa y su siguiente fecha de decisión, enviado a los solicitantes y a los equipos afectados. La visibilidad elimina las promesas de pasillo porque el estado autoritativo es más fácil de encontrar que el rumor. Las solicitudes rechazadas reciben motivos respetuosos vinculados a la evidencia de impacto, lo cual invita a una nueva presentación como candidatos de la fase dos cuando corresponda. Los rechazos no comunicados se convierten en alcance sombra, donde los equipos construyen silenciosamente lo que la gobernanza rechazó.
 
-Juzgue la comunicación según cada solicitante pueda declarar su etapa de cambio y su siguiente fecha desde el boletín.
+Evalúe la comunicación comprobando si cada solicitante puede indicar la etapa de su cambio y la siguiente fecha a partir del boletín.
 
 ### La implementación incluye documentación, capacitación y configuración
 
-**La implementación incluye documentación, capacitación y configuración**: Implementar los cambios aprobados cubre más que el código o la construcción. Las actualizaciones de documentación, las revisiones del material de capacitación, las líneas base de configuración y los procedimientos de soporte portan todos el cambio o el proyecto entrega un sistema nuevo envuelto en instrucciones viejas. El caso de la biblioteca fracasó exactamente allí: las pantallas cambiaron, el manual y la capacitación se quedaron atrás. La lista de verificación de implementación por cambio nombra cada artefacto por actualizar con un propietario y una verificación. La verificación combina las pruebas de entrega con la inspección de la documentación, para que un cambio no pueda cerrarse mientras los capacitadores enseñan pantallas reemplazadas. La implementación completa es lo que hace reales los cambios aprobados en manos de los usuarios en lugar de reales solo en los registros del proyecto.
+**La implementación incluye documentación, capacitación y configuración**: implementar los cambios aprobados abarca más que el código o la construcción. Las actualizaciones de documentación, las revisiones del material de capacitación, las líneas base de configuración y los procedimientos de soporte incorporan el cambio, o de lo contrario el proyecto entrega un sistema nuevo envuelto en instrucciones viejas. El caso de la biblioteca falló exactamente allí: las pantallas cambiaron, pero el manual y la capacitación se quedaron atrás. La lista de verificación de implementación por cambio nombra cada artefacto que debe actualizarse con un propietario y una verificación. La verificación combina las pruebas de entrega con la inspección de la documentación, para que un cambio no pueda cerrarse mientras los capacitadores enseñan pantallas reemplazadas. La implementación completa es lo que vuelve reales los cambios aprobados en manos de los usuarios y no solo en los registros del proyecto.
 
-Juzgue la implementación según las actualizaciones de documentación, capacitación y configuración se cierren junto con la entrega técnica.
+Evalúe la implementación comprobando si las actualizaciones de documentación, capacitación y configuración se cierran junto con la entrega técnica.
 
 ### La documentación refleja los cambios bajo control de versiones
 
-**La documentación refleja los cambios bajo control de versiones**: Actualizar la documentación del proyecto para reflejar los cambios significa que los documentos de línea base, los planes y los manuales portan la realidad nueva con incrementos de versión y referencias al cambio. CR-014 aparece en el historial de versiones del cronograma, en la variación siete del contrato, en la versión tres del material de capacitación y en el apéndice del manual de operaciones. La disciplina de versiones permite que cualquier lector responda qué cambió, cuándo y bajo qué autoridad. También protege al proyecto en la aceptación, porque el alcance entregado se remonta a cambios aprobados en lugar del recuerdo. La documentación que va detrás de la implementación no es un retraso menor; es una segunda verdad divergente del proyecto que las operaciones seguirán eventualmente hasta el error.
+**La documentación refleja los cambios bajo control de versiones**: actualizar la documentación del proyecto para reflejar los cambios significa que los documentos de línea base, los planes y los manuales reflejan la realidad nueva con incrementos de versión y referencias al cambio. CR-014 aparece en el historial de versiones del cronograma, en la variación siete del contrato, en la versión tres del material de capacitación y en el apéndice del manual de operaciones. La disciplina de versiones permite que cualquier lector responda qué cambió, cuándo y bajo qué autoridad. También protege al proyecto en la aceptación, porque el alcance entregado se remonta a cambios aprobados en lugar del recuerdo. La documentación que va detrás de la implementación no es un retraso menor; es una segunda verdad divergente del proyecto que las operaciones seguirán eventualmente hasta el error.
 
-Juzgue la documentación según los artefactos cambiados citen el registro de cambio y la versión actual en todo lugar donde los usuarios miren.
+Evalúe la documentación comprobando si los artefactos modificados citan el registro de cambio y la versión actual en todo lugar donde miren los usuarios.
 
 ### El cierre del cambio audita la cadena completa
 
-**El cierre del cambio audita la cadena completa**: Cerrar un cambio audita la cadena de punta a punta: registrado a la llegada, analizado, decidido por el nivel adecuado, comunicado, implementado por completo, documentado y verificado. La auditoría trimestral de la biblioteca muestrea registros cerrados y encuentra atraso de capacitación en dos cambios, lo cual se convierte en una corrección del proceso que añade la verificación de capacitación a la lista de cierre. La auditoría también vigila el alcance sombra: trabajo entregado sin registro de cambio, la promesa de pasillo hecha carne. La disciplina de extinción importa cuando se acercan los fines de fase, cuando la presión por colar adiciones antes del cierre alcanza su máximo. El cierre auditado es lo que permite al proyecto declarar su alcance final honestamente en la entrega, cambio por cambio, hacia la aprobación o el rechazo.
+**El cierre del cambio audita la cadena completa**: cerrar un cambio audita la cadena de punta a punta: registrado a la llegada, analizado, decidido por el nivel adecuado, comunicado, implementado por completo, documentado y verificado. La auditoría trimestral de la biblioteca muestrea registros cerrados y detecta atraso de capacitación en dos cambios, lo cual se convierte en una corrección del proceso que añade la verificación de capacitación a la lista de cierre. La auditoría también vigila el alcance sombra: trabajo entregado sin registro de cambio, la promesa de pasillo convertida en realidad. La disciplina de cierre importa cuando se acercan los fines de fase, cuando la presión por colar adiciones antes del cierre alcanza su máximo. El cierre auditado permite al proyecto declarar su alcance final honestamente en el traspaso, cambio por cambio, hasta su aprobación o rechazo.
 
-Juzgue el cierre por auditorías muestreadas de la cadena con búsqueda explícita e informe del alcance sombra.
+Evalúe el cierre mediante auditorías muestreadas de la cadena con búsqueda explícita e informe del alcance sombra.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro del boletín de cambios y los hallazgos de la auditoría de cierre y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
-
-## Cómo funciona en la práctica
+## Sincronización de líneas base y registros
 
 Cierre los vacíos de comunicación y documentación en el control de cambios de la migración de la biblioteca.
 
@@ -50,14 +64,14 @@ Cierre los vacíos de comunicación y documentación en el control de cambios de
 6. Audite los cambios cerrados trimestralmente de punta a punta, incluida una búsqueda de alcance sombra no registrado.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+boletín de cambios (extracto, semana 34)
+CR-014 informes de exámenes porción reducida: aprobado, entrega semana 37, capacitación v3 emitida
+CR-016 carga histórica de horarios: aplazado a candidato de fase 2, revisión mes 2
+CR-017 elemento de promesa de pasillo: sin registro encontrado, devuelto al registro por el gerente
+auditoría de cierre: 2 cambios con atraso de capacitación, corrección de lista de verificación aplicada
 ```
 
-El boletín hace que el estado se encuentre más rápido que el rumor, que es la prueba operacional de la comunicación. La promesa de pasillo se nombra y vuelve a la gobernanza sin dramatismo, lo cual enseña al equipo dónde vive el alcance. La verificación de capacitación se suma a la lista de cierre después de que la auditoría encuentra el atraso, lo cual muestra el sistema de control mejorándose a sí mismo. Cada cambio aprobado ahora llega como construido, documentado y enseñado, que es la única forma en que los usuarios lo experimentan.
+El boletín permite encontrar el estado más rápido que el rumor, que es la prueba operativa de la comunicación. La promesa de pasillo se nombra y regresa a la gobernanza sin dramatismo, enseñando al equipo dónde vive el alcance. La verificación de capacitación se suma a la lista de cierre después de que la auditoría detecta el atraso, lo que muestra al sistema de control mejorándose a sí mismo. Cada cambio aprobado llega ahora construido, documentado y enseñado, que es la única forma en que los usuarios lo experimentan.
 
 | Etapa del cambio | Audiencia informada | Artefacto actualizado |
 |---|---|---|
@@ -65,26 +79,43 @@ El boletín hace que el estado se encuentre más rápido que el rumor, que es la
 | Aplazado | Solicitante con motivo | Lista de candidatos de la fase 2 |
 | Implementado | Capacitadores y soporte | Líneas base de capacitación y configuración |
 
-## Errores comunes
+## Trampas prácticas durante la entrega
 
 - **Colas silenciosas.** Los solicitantes que adivinan el estado construyen alcance sombra alrededor de propuestas sin respuesta.
-- **Promesas de pasillo honradas informalmente.** El alcance verbal elude por completo el análisis de impacto y el financiamiento.
-- **Código sin documentación.** Los usuarios que siguen manuales viejos convierten la entrega nueva en error operacional.
-- **Atraso de documentación tolerado.** Las verdades divergentes garantizan que alguien operará eventualmente la versión equivocada.
-- **Cierre sin auditoría.** Las cadenas sin muestrear ocultan el atraso de capacitación y el alcance sombra hasta la entrega.
+- **Promesas de pasillo cumplidas informalmente.** El alcance verbal elude por completo el análisis de impacto y el financiamiento.
+- **Código sin documentación.** Los usuarios que siguen manuales viejos convierten la entrega nueva en error operativo.
+- **Atraso de documentación tolerado.** Las verdades divergentes garantizan que alguien terminará operando la versión equivocada.
+- **Cierre sin auditoría.** Las cadenas sin muestrear ocultan el atraso de capacitación y el alcance sombra hasta el traspaso.
 
-## Enfoque del examen
+:::predict Después de que el CCB aprueba una extensión de cronograma de dos semanas para una actualización regulatoria, un proveedor continúa entregando según la fecha anterior e incurre en cargos evitables por urgencia. ¿Qué falla causó esto?
+Cierre de cambio incompleto. Todo cambio aprobado debe actualizar **todas** las líneas base, contratos, cronogramas y registros de riesgos afectados, seguido de una comunicación dirigida que confirme el acuse de recibo de cada equipo interno y proveedor externo impactado.
+:::
 
-- Comunique la etapa, el resultado y la siguiente fecha a cada solicitante cada semana.
-- Implemente los cambios por completo: entrega, documentación, capacitación y configuración juntas.
-- Versione los documentos actualizados con referencias al cambio que los usuarios puedan rastrear.
-- Audite la cadena completa al cierre, buscando explícitamente el alcance sombra.
+:::warning Archive también los cambios rechazados y aplazados
+Mantener una justificación clara para las solicitudes de cambio rechazadas o aplazadas evita que los equipos vuelvan a debatir la misma propuesta en cada sprint y preserva una trazabilidad de auditoría completa durante las revisiones del proyecto.
+:::
 
-## Resumen
+### Sincronización de artefactos después de la aprobación
 
-- El estado del cambio se comunica a los solicitantes por nombre: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La implementación incluye documentación, capacitación y configuración: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La documentación refleja los cambios bajo control de versiones: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El cierre del cambio audita la cadena completa: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje el boletín de cambios y los hallazgos de la auditoría de cierre en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+Una vez registrada una decisión, ejecute un barrido rápido de artefactos en la línea base del alcance, el diccionario de la EDT, el cronograma, la línea base de costos, el registro de riesgos, los registros de adquisiciones y el plan de comunicaciones. Verifique que cada proveedor posterior y cada líder interno acuse recibo por escrito de la nueva fecha objetivo. Cerrar el ciclo de comunicación con limpieza transforma una votación de la junta en ejecución coordinada en lugar de planes paralelos en conflicto.
+
+### Verificación rápida en entornos predictivos, ágiles e híbridos
+
+En el examen de julio de 2026, las respuestas sólidas siguen de forma constante tres hábitos disciplinados sin importar la metodología. Primero, verifique los hechos actuales dentro del artefacto pertinente (registro, línea base, backlog, tablero o contrato) antes de escalar o cambiar de rumbo. Segundo, elija la respuesta colaborativa, transparente y proporcionada que involucra al propietario responsable correcto en lugar de emitir directivas unilaterales. Tercero, sopese los impactos posteriores sobre alcance, cronograma, costo, calidad, riesgo, sostenibilidad y obligaciones de IA responsable, y actualice los registros afectados una vez tomada una decisión para que todas las partes interesadas permanezcan alineadas con hechos verificados.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Comunicar la etapa, el resultado y la siguiente fecha a cada solicitante cada semana.
+- Implementar los cambios por completo: entrega, documentación, capacitación y configuración juntas.
+- Versionar los documentos actualizados con referencias al cambio que los usuarios puedan rastrear.
+- Auditar la cadena completa al cierre, buscando explícitamente el alcance sombra.
+:::
+
+### Cierre el ciclo de comunicación de la semana 34
+
+En el corte del boletín de la semana 34, el propietario del cambio concilia cada estado con el registro de decisión firmado. CR-014 está aprobado como una porción reducida para entrega en la semana 37. El boletín indica el solicitante, el límite del alcance aprobado, el propietario de la entrega, el próximo punto de control de aceptación y la versión de capacitación que se emitirá. No implica que la carga histórica excluida haya sido aprobada. El dueño del producto y el responsable del proveedor acusan recibo del mismo alcance y objetivo en el registro del proyecto. Si la orden de trabajo del proveedor aún contiene el módulo completo, el propietario del cambio señala la discrepancia antes de que continúe el trabajo.
+
+CR-016 permanece aplazado como candidato de la fase dos con revisión en el mes dos. "Aplazado" no autoriza trabajo de diseño ni construcción. El solicitante recibe el motivo, la fecha de revisión y la evidencia necesaria para reconsiderarlo. CR-017 es una promesa de pasillo sin entrada en el registro. El gerente registra la solicitud descubierta para trazabilidad, informa al equipo que no hay trabajo autorizado y la enruta para el análisis de impacto normal. El registro no debe etiquetar el elemento como aprobado simplemente porque alguien hizo un compromiso verbal.
+
+La auditoría de cierre encontró dos cambios cuyas actualizaciones de capacitación estaban atrasadas. Para cada uno, el propietario de capacitación registra la versión anterior, el grupo de estudiantes afectado, la fecha de corrección y la evidencia de que se emitió el material revisado. El propietario del cambio verifica el manual, la configuración, la capacitación, la instrucción al proveedor y la evidencia de aceptación que aplican a ese cambio. Un cambio se cierra solo cuando sus artefactos requeridos y la comunicación al usuario están completos o cuando existe una excepción autorizada registrada. La siguiente auditoría comprueba si la lista de verificación revisada detectó estos vacíos.
+
+Los números de semana, los ID de cambio y la muestra de auditoría son datos ilustrativos del caso. La página pública de la [guía de práctica de gobernanza del PMI](https://www.pmi.org/standards/governance) ofrece contexto general de gobernanza; no prescribe esta cadencia de boletín ni esta lista de verificación de cierre.

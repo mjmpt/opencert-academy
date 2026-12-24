@@ -1,91 +1,110 @@
 ---
 id: pmp-l-ppl-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: es
 title: "Liderar el equipo del proyecto: voz, variedad y resolución de problemas"
-summary: "Represente la voz del equipo, utilice la experiencia variada y resuelva los problemas como líder en la sala."
+summary: "Represente la voz del equipo, aproveche experiencias diversas y resuelva problemas como líder presente."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Tres meses después de iniciar el trabajo de la plataforma de pagos, el comité directivo presiona por una fecha fija de lanzamiento dentro de nueve semanas, mientras el equipo informa que la integración de detección de fraude podría tardar entre seis y diez semanas según el entorno de pruebas del proveedor. El gerente del proyecto lleva las inquietudes del equipo a la reunión directiva sin suavizarlas en falsa certeza y organiza aparte una sesión de resolución de problemas donde una evaluadora junior detecta que el riesgo de retraso del proveedor disminuye si los datos de prueba se anonimizan antes. El gerente debe representar fielmente la voz del equipo, aprovechar experiencias variadas en la sala y resolver el problema de planificación sin rendir la postura del equipo ni bloquear al patrocinador.
+:::
 
-Tres meses después del trabajo en la plataforma de pagos, el grupo directivo presiona por una fecha fija de versión en nueve semanas, mientras el equipo informa que la integración de detección de fraude podría tardar seis o diez semanas dependiendo de un entorno de prueba del proveedor. La gerente del proyecto lleva las preocupaciones del equipo a la reunión directiva sin suavizarlas hasta convertirlas en una falsa certeza y, por separado, ejecuta una sesión de resolución de problemas donde una probadora júnior nota que el riesgo de retraso del proveedor se reduce si los datos de prueba pueden anonimizarse antes. La gerente debe representar fielmente la voz del equipo, apoyarse en la experiencia variada en la sala y resolver el problema de planificación sin entregar la posición del equipo ni bloquear al patrocinador.
+## Seguridad psicológica y resolución colaborativa de problemas
 
-## Lo que necesita saber
+### Representar la voz significa informar sin recortar franqueza
 
-### Representar la voz significa informar sin editar el coraje
+**Representar la voz significa informar sin recortar franqueza**: el gerente del proyecto es el canal del equipo hacia la gobernanza. Una representación fiel informa estimaciones con sus rangos, riesgos con su evidencia y disensos con sus razones, incluso cuando la noticia decepciona al patrocinador. Editar el mensaje para sonar más seguro destruye la información que la gobernanza necesita y enseña al equipo que la honestidad se castiga, tras lo cual el gerente solo escucha buenas noticias filtradas. En la reunión directiva, el gerente presenta el rango de seis a diez semanas, la dependencia del proveedor y la solicitud del equipo de un entorno de pruebas anticipado, exactamente como lo planteó el equipo. El patrocinador aún puede elegir una fecha, pero decide con información real y el equipo ve llegar intacta su voz a quienes deciden.
 
-**Representar la voz significa informar sin editar el coraje**: La gerente del proyecto es el canal del equipo hacia la gobernanza. La representación fiel informa las estimaciones con sus rangos, los riesgos con su evidencia y el disenso con sus razones, incluso cuando la noticia decepciona al patrocinador. Editar el mensaje para que suene más confiado destruye la información que la gobernanza necesita y enseña al equipo que la honestidad se castiga, tras lo cual la gerente escucha solo buenas noticias filtradas. En la reunión directiva la gerente presenta el rango de seis a diez semanas, la dependencia del proveedor detrás de él y la solicitud del equipo de un entorno de prueba temprano, exactamente como el equipo lo declaró. El patrocinador puede elegir igualmente una fecha, pero elige con información real, y el equipo ve su voz llegar intacta a quienes deciden.
-
-Juzgue la representación según el equipo reconozca sus propias palabras en el informe ascendente.
+Evalúe la representación comprobando si el equipo reconoce sus propias palabras en el informe elevado.
 
 ### La experiencia variada es un activo para resolver problemas
 
-**La experiencia variada es un activo para resolver problemas**: Los equipos resuelven mejor los problemas cuando se incluyen deliberadamente niveles distintos de experiencia y perspectivas. La probadora júnior ve el atajo de anonimización porque ejecutó los guiones de prueba del proveedor la semana pasada, mientras que los arquitectos senior ven las restricciones de cumplimiento alrededor de él. La gerente estructura la sesión para que ambas contribuciones aterricen: primero la observación, luego la comprobación de restricciones y luego un plan combinado. La seguridad psicológica gobierna este activo. Si el personal júnior aprende que las observaciones se descartan, el equipo pierde sus ojos más frescos, que en un equipo fusionado suelen ser las personas más cercanas a las herramientas más nuevas y a los atajos más viejos. La inclusión es, por tanto, una práctica diseñada, con orden de palabra y normas de crédito, no una esperanza.
+**La experiencia variada es un activo para resolver problemas**: los equipos resuelven mejor los problemas cuando se incluyen deliberadamente distintos niveles de experiencia y perspectivas. La evaluadora junior ve el atajo de anonimización porque ejecutó los guiones de prueba del proveedor la semana pasada, mientras los arquitectos senior ven las restricciones de cumplimiento asociadas. El gerente estructura la sesión para que ambos aportes lleguen: primero la observación, luego la revisión de restricciones y después un plan combinado. La seguridad psicológica gobierna este activo. Si el personal junior aprende que sus observaciones se descartan, el equipo pierde sus ojos más frescos, que en un equipo fusionado suelen estar más cerca de las herramientas nuevas y de las soluciones heredadas. La inclusión es, por tanto, una práctica diseñada con turnos de palabra y normas de reconocimiento, no un deseo.
 
-Juzgue la inclusión según la solución adoptada contenga contribuciones rastreables a niveles distintos de experiencia.
+Evalúe la inclusión comprobando si la solución adoptada contiene aportes trazables a distintos niveles de experiencia.
 
 ### La resolución de problemas sigue una secuencia visible
 
-**La resolución de problemas sigue una secuencia visible**: La resolución eficaz de problemas en la sala separa comprender de decidir. La gerente define el problema en una oración que ambas partes aceptan, recopila hechos y restricciones, genera opciones sin evaluarlas, evalúa contra criterios que el patrocinador ya señaló y luego decide y registra. Saltar a la evaluación mata la idea de anonimización antes de que el cumplimiento pueda darle forma como opción segura. La secuencia también protege contra que gane la voz más ruidosa: los criterios acordados temprano, como el riesgo de fecha y la seguridad regulatoria, disciplinan la elección posterior. Registrar la decisión y su propietario cierra la sesión, para que el problema no se reabra en forma de pasillo la semana siguiente.
+**La resolución de problemas sigue una secuencia visible**: resolver problemas eficazmente en una sesión separa comprender de decidir. El gerente define el problema en una frase aceptada por ambas partes, reúne hechos y restricciones, genera opciones sin evaluarlas, evalúa frente a criterios que el patrocinador ya señaló y luego decide y registra. Saltar a la evaluación mata la idea de anonimización antes de que cumplimiento pueda darle una forma segura. La secuencia también protege contra la voz más fuerte: los criterios acordados temprano, como riesgo de fecha y seguridad regulatoria, disciplinan la elección posterior. Registrar la decisión y su propietario cierra la sesión para que el problema no reaparezca en conversaciones de pasillo la semana siguiente.
 
-Juzgue la sesión según los criterios se acordaran antes de puntuar las opciones.
+Evalúe la sesión comprobando si los criterios se acordaron antes de calificar las opciones.
 
 ### El apoyo a necesidades variadas mantiene productivas las diferencias
 
-**El apoyo a necesidades variadas mantiene productivas las diferencias**: Los miembros del equipo aportan habilidades, restricciones y circunstancias variadas: responsabilidades de cuidado, necesidades de accesibilidad, antecedentes lingüísticos y etapas de carrera. Apoyar esas diferencias es liderazgo práctico, no decoración. Las horas flexibles para una probadora clave durante las vacaciones escolares, los resúmenes escritos para el personal que procesa mejor en texto y los arreglos de emparejamiento que transfieren el conocimiento del proveedor del senior al júnior mantienen al equipo produciendo. La gerente maneja tal apoyo mediante normas visibles en lugar de favores especiales, para que la acomodación no se lea como injusticia. Cuando el apoyo es visible y basado en reglas, la variedad se vuelve productiva: el equipo cubre más situaciones y retiene a personas que no puede perder.
+**El apoyo a necesidades variadas mantiene productivas las diferencias**: los miembros del equipo aportan habilidades, restricciones y circunstancias distintas: responsabilidades de cuidado, necesidades de accesibilidad, distintos idiomas y etapas profesionales. Apoyar esas diferencias es liderazgo práctico, no adorno. Horarios flexibles para una evaluadora clave durante vacaciones escolares, resúmenes escritos para quienes procesan mejor el texto y esquemas de acompañamiento que transfieren conocimiento del proveedor de perfiles senior a junior mantienen al equipo produciendo. El gerente gestiona ese apoyo mediante normas visibles en lugar de favores especiales, para que los ajustes no parezcan injusticia. Cuando el apoyo es visible y basado en reglas, la variedad se vuelve productiva: el equipo cubre más situaciones y retiene personas que no puede permitirse perder.
 
-Juzgue el apoyo según las acomodaciones sigan normas declaradas que cualquier miembro pueda invocar.
+Evalúe el apoyo comprobando si los ajustes siguen normas declaradas que cualquier miembro puede invocar.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de la nota directiva y el registro de la sesión de resolución de problemas y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Transformación de visiones diversas en mejores decisiones
 
-## Cómo funciona en la práctica
+Prepare la representación directiva y conduzca la sesión de resolución de problemas de detección de fraude para el equipo de pagos.
 
-Prepare la representación directiva y ejecute la sesión de resolución de problemas de detección de fraude para el equipo de pagos.
-
-1. Escriba la posición del equipo en los propios términos del equipo: estimación en rango, dependencia y la solicitud específica del entorno de prueba.
-2. Ensaye la presentación directiva para que rangos y riesgos sobrevivan intactos, y anote los criterios del patrocinador para la decisión de fecha.
-3. Abra la sesión de resolución de problemas con una definición del problema en una oración acordada por el responsable del proveedor, los arquitectos y los probadores.
-4. Genere opciones antes de evaluar cualquiera de ellas, incluida la idea temprana de anonimización de la probadora.
-5. Puntúe las opciones contra el riesgo de fecha y la seguridad regulatoria, decida y registre el propietario y la acción siguiente.
-6. Acuerde una norma visible de apoyo esta semana, como resúmenes escritos u horas flexibles, y publíquela al equipo.
+1. Redacte la postura del equipo en sus propios términos: estimación en rango, dependencia y solicitud específica del entorno de pruebas.
+2. Ensaye la presentación directiva para que rangos y riesgos sobrevivan intactos, y anote los criterios del patrocinador para la fecha.
+3. Abra la sesión de resolución con una definición del problema en una frase acordada por el líder del proveedor, arquitectos y evaluadores.
+4. Genere opciones antes de evaluar ninguna, incluida la idea temprana de anonimización propuesta por la evaluadora.
+5. Califique las opciones frente al riesgo de fecha y la seguridad regulatoria, decida y registre propietario y siguiente acción.
+6. Acuerde esta semana una norma visible de apoyo, como resúmenes escritos u horarios flexibles, y publíquela al equipo.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+nota directiva (voz del equipo, semana 12)
+estimación: detección de fraude 6 a 10 semanas, impulsor es entorno de pruebas del proveedor
+solicitud: entorno 3 semanas antes, datos anonimizados v1
+decisión de sesión: anonimizar muestra temprana, revisión de cumplimiento día 2
+criterios: riesgo de fecha primero, seguridad regulatoria como puerta
+norma de apoyo: resúmenes escritos dentro de 1 hora de las decisiones
 ```
 
-La nota directiva preserva el rango y la dependencia, que es lo que hace informada en lugar de teatral la decisión del patrocinador. La decisión de la sesión combina la observación de la probadora júnior con la comprobación senior de cumplimiento, algo que ninguno de los dos grupos alcanza solo. La norma de apoyo convierte las necesidades variadas en una regla publicada, para que los miembros del equipo puedan apoyarse en ella sin negociar excepciones privadas.
+La nota directiva preserva el rango y la dependencia, lo que hace que la decisión del patrocinador sea informada y no teatral. La decisión de la sesión combina la observación de la evaluadora junior con la verificación senior de cumplimiento, un resultado que ningún grupo alcanzaba por separado. La norma de apoyo convierte necesidades variadas en una regla publicada para que cualquier integrante pueda apoyarse en ella sin negociar excepciones privadas.
 
 | Etapa de la sesión | Propósito | Resultado |
 |---|---|---|
-| Definir | Una oración acordada del problema | Objetivo compartido |
-| Generar | Opciones sin puntuación | Al menos 3 opciones |
-| Decidir | Puntuar contra criterios previos | Propietario y fecha registrados |
+| Definir | Una frase acordada del problema | Objetivo compartido |
+| Generar | Opciones sin calificar | Al menos 3 opciones |
+| Decidir | Calificar frente a criterios previos | Propietario y fecha registrados |
 
-## Errores comunes
+## Errores frecuentes que conviene evitar
 
-- **Suavizar rangos hasta convertirlos en falsa certeza.** La gobernanza decide sobre ficción y culpa al equipo cuando la realidad factura.
-- **Dejar que la antigüedad ordene cada idea.** La observación más fresca suele estar en la persona más nueva de la sala.
-- **Puntuar opciones mientras se generan.** La evaluación temprana mata las soluciones híbridas antes de que se formen.
-- **Manejar el apoyo como favores privados.** Las excepciones invisibles se leen como injusticia y corroen la confianza.
-- **Dejar la sesión sin decidir.** Una discusión no registrada se reabre por el pasillo en días.
+- **Suavizar rangos en falsa certeza.** La gobernanza decide sobre ficción y culpa al equipo cuando la realidad cobra factura.
+- **Dejar que la antigüedad ordene cada idea.** La observación más fresca suele venir de la persona más nueva en la sala.
+- **Calificar opciones mientras se generan.** La evaluación temprana elimina soluciones híbridas antes de que se formen.
+- **Tratar el apoyo como favores privados.** Las excepciones invisibles parecen injustas y corroen la confianza.
+- **Dejar la sesión sin decidir.** Una charla no registrada reabre la discusión por los pasillos en pocos días.
 
-## Enfoque del examen
+:::predict Durante una revisión de sprint, los integrantes junior permanecen en silencio mientras dos líderes senior debaten un enfoque que omite requisitos regionales de sostenibilidad. ¿Qué acción de facilitación ayuda?
+Use turnos estructurados por ronda o lluvia de ideas escrita en silencio antes del debate abierto para que los especialistas menos vocales expresen riesgos de cumplimiento, accesibilidad y sostenibilidad sin competir por el uso de la palabra.
+:::
 
-- Lleve las estimaciones, los rangos y el disenso del equipo hacia arriba sin editar su significado.
-- Diseñe sesiones para que la experiencia variada contribuya y reciba crédito en el resultado.
-- Ejecute la resolución de problemas en secuencia: definir, generar, evaluar contra criterios, decidir, registrar.
-- Convierta el apoyo a necesidades variadas en una norma visible que cualquier miembro pueda invocar.
+:::warning Registre las decisiones junto con las perspectivas diversas
+Invitar a aportes amplios frustra al equipo si nadie cierra el ciclo. Resuma los puntos de vista escuchados, enuncie con claridad la decisión y su fundamento, registre objetivamente el disenso para monitorear riesgos futuros y confirme al propietario responsable de los siguientes pasos.
+:::
 
-## Resumen
+### Equilibrio entre rapidez y diálogo inclusivo
 
-- Representar la voz significa informar sin editar el coraje: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La experiencia variada es un activo para resolver problemas: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La resolución de problemas sigue una secuencia visible: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El apoyo a necesidades variadas mantiene productivas las diferencias: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje la nota directiva y el registro de la sesión de resolución de problemas en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+La facilitación estructurada mantiene ágiles las sesiones colaborativas sin silenciar puntos de vista minoritarios. Acote el tiempo de las rondas exploratorias, capture visiblemente la evidencia disidente y cierre cada sesión con propietarios explícitos, fechas y un breve resumen escrito.
+
+En la próxima revisión directiva, mantenga la estimación de seis a diez semanas como rango hasta que el proveedor confirme la fecha de su entorno de pruebas. El gerente del proyecto es propietario de ese seguimiento y registra la evidencia del proveedor antes de que el patrocinador elija un compromiso de lanzamiento. En paralelo, el responsable de cumplimiento revisa la muestra de datos anonimizados en el día dos, tal como exige el registro de sesión. La aceptación no es "llegó el entorno"; es un entorno útil del proveedor más datos de prueba aprobados y una estimación revisada que siga declarando la dependencia. Si la verificación falla, mantenga visible el riesgo de fecha y devuelva las opciones al patrocinador en lugar de convertir la incertidumbre en una promesa fija. El equipo debe recibir un breve resumen escrito de la decisión en menos de una hora, preservando la norma de apoyo y dejando claros el propietario y el siguiente punto de revisión.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Llevar estimaciones, rangos y disensos del equipo hacia arriba sin editar su significado.
+- Diseñar sesiones para que experiencias diversas aporten y reciban reconocimiento en el resultado.
+- Conducir la resolución de problemas en secuencia: definir, generar, evaluar frente a criterios, decidir y registrar.
+- Hacer del apoyo a necesidades variadas una norma visible que cualquier miembro pueda invocar.
+:::

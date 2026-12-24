@@ -1,91 +1,156 @@
 ---
 id: pmp-l-ppl-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: es
 title: "Liderar el equipo del proyecto: expectativas y autoridad"
-summary: "Fije expectativas a nivel de equipo, aclare los roles y otorgue a las personas autoridad para hacer su mejor trabajo."
+summary: "Establezca expectativas a nivel de equipo, aclare roles y otorgue autoridad para que las personas trabajen al máximo."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escenario del proyecto
+Un equipo de plataforma de pagos de once personas crece a diecinueve tras la fusión de dos unidades de entrega. El trabajo se desacelera pese a haber más personal. Quienes se incorporan no distinguen quién aprueba cambios de base de datos, las retrospectivas producen quejas pero no decisiones y dos líderes técnicos sólidos rehacen en silencio el trabajo del otro. La gerente del proyecto hereda un equipo con alta capacidad y baja claridad. En un mes debe establecer expectativas compartidas, roles visibles y autoridad real de decisión para quienes están más cerca del trabajo, manteniendo las puertas de calidad que exige el dominio de pagos.
+:::
 
-Un equipo de plataforma de pagos de once personas crece a diecinueve tras la fusión de dos unidades de entrega. El trabajo se ralentiza pese a tener más personas. Quienes se incorporan no pueden decir quién aprueba cambios en la base de datos, las retrospectivas producen quejas sin decisiones y dos líderes técnicos fuertes rehacen silenciosamente el trabajo del otro. La gerente del proyecto hereda un equipo con alta habilidad y baja claridad. Dentro de un mes debe establecer expectativas compartidas, roles visibles y autoridad real de decisión para las personas más cercanas al trabajo, manteniendo las puertas de calidad que el dominio de pagos realmente requiere.
-
-## Lo que necesita saber
+## Expectativas de liderazgo y autoridad de decisión
 
 ### Las expectativas funcionan cuando se fijan a nivel de equipo
 
-**Las expectativas funcionan cuando se fijan a nivel de equipo**: Los objetivos individuales importan, pero las expectativas a nivel de equipo gobiernan el comportamiento diario que determina la entrega: qué tan rápido se recoge el trabajo, cómo se señalan las entregas, qué significa terminado y cómo se plantean los bloqueos. Fijar expectativas a nivel de equipo significa que el grupo las redacta junto, las publica donde ocurre el trabajo y las revisa en las retrospectivas. En el equipo de pagos, expectativas como no rehacer en silencio, bloqueos planteados dentro de la hora y revisiones completadas dentro de un día laborable atacan directamente los modos de falla observados. Redactada por la gerente sola, la misma lista parecería vigilancia. Redactada por el equipo tras una discusión franca del problema del rehacer, se vuelve un compromiso mutuo que la gerente puede señalar sin personalizar culpas.
+**Las expectativas funcionan cuando se fijan a nivel de equipo**: los objetivos individuales importan, pero las expectativas del equipo gobiernan la conducta diaria que determina la entrega: con qué rapidez se toma el trabajo, cómo se señalan los traspasos, qué significa "terminado" y cómo se plantean los bloqueos. Fijar expectativas a nivel de equipo significa que el grupo las redacta en conjunto, las publica donde ocurre el trabajo y las revisa en las retrospectivas. En el equipo de pagos, expectativas como no hacer retrabajo en silencio, plantear bloqueos en menos de una hora y completar revisiones en un día laborable atacan directamente los fallos observados. Escrita solo por la gerencia, la misma lista sonaría a vigilancia. Redactada por el equipo tras una charla franca sobre el retrabajo, se convierte en un compromiso mutuo al que la gerencia puede remitir sin personalizar culpas.
 
-Juzgue las expectativas según el equipo las haya redactado y pueda citarlas sin consultar un documento.
+Evalúe las expectativas comprobando si el equipo las redactó y puede citarlas sin consultar un documento.
 
-### Los roles claros terminan el trabajo duplicado y el trabajo abandonado
+### Los roles claros terminan con el trabajo duplicado y abandonado
 
-**Los roles claros terminan el trabajo duplicado y el trabajo abandonado**: Dos líderes fuertes que rehacen el trabajo del otro señalan un problema de límites de roles, no un problema de motivación. Los roles claros nombran quién posee cada decisión, quién contribuye, quién es consultado y quién es informado, decisión por decisión en lugar de como un título de puesto vago. El equipo de pagos mapea sus decisiones recurrentes: cambios de esquema, aprobaciones de versión, llamadas de incidentes y escaladas a proveedores reciben cada uno un propietario nombrado. Un gráfico simple de responsabilidades publicado junto al tablero permite a quien se incorpora encaminar una pregunta en segundos. Los roles también protegen al equipo en el momento de la revisión, porque la responsabilidad por un mal resultado se adjunta al diseño de decisión que las personas podían ver, no a quien estuviera más cerca cuando afloró.
+**Los roles claros terminan con el trabajo duplicado y abandonado**: dos líderes sólidos rehaciendo el trabajo del otro revelan un problema de límites de rol, no de motivación. Los roles claros nombran quién es dueño de cada decisión, quién aporta, a quién se consulta y a quién se informa, decisión por decisión y no como un título vago de puesto. El equipo de pagos mapea sus decisiones recurrentes: cambios de esquema, aprobaciones de lanzamiento, atención de incidentes y escaladas a proveedores obtienen cada uno un propietario nombrado. Una tabla simple de responsabilidades junto al tablero permite que una persona nueva enrute una consulta en segundos. Los roles también protegen al equipo en las revisiones, porque la rendición de cuentas por un mal resultado recae sobre el diseño de decisiones visible y no sobre quien estaba más cerca cuando surgió.
 
-Juzgue la claridad de roles según quien se incorpora pueda encaminar las diez preguntas más comunes sin preguntar a la gerente.
+Evalúe la claridad de roles comprobando si una persona recién incorporada puede enrutar las diez preguntas más frecuentes sin consultar a la gerencia.
 
-### La autoridad significa derechos reales de decisión con límites claros
+### Autoridad significa derechos reales de decisión con límites claros
 
-**La autoridad significa derechos reales de decisión con límites claros**: La autoridad a veces se lee mal como ausencia de gestión. Practicada adecuadamente, otorga autoridad de decisión para clases definidas de trabajo, con presupuestos, puertas de calidad y umbrales de escalada declarados de antemano. El equipo de pagos puede secuenciar su propio trabajo de sprint y elegir enfoques de implementación libremente, mientras que los cambios de esquema y las versiones a producción permanecen cerrados porque acarrean consecuencias regulatorias. Ese límite mismo otorga permiso: las personas dejan de dudar si una decisión será revertida y la escalada se convierte en una ruta definida en lugar de una pérdida de prestigio. La gerente también elimina obstáculos, asegura el acceso faltante y protege al equipo de la proliferación de reuniones de estado, lo cual es trabajo activo, no abdicación.
+**Autoridad significa derechos reales de decisión con límites claros**: la autoridad a veces se malinterpreta como ausencia de gestión. Practicada correctamente, otorga autoridad de decisión para clases definidas de trabajo, con presupuestos, puertas de calidad y umbrales de escalada declarados de antemano. El equipo de pagos puede secuenciar su propio trabajo de sprint y elegir libremente los enfoques de implementación, mientras los cambios de esquema y lanzamientos a producción permanecen sujetos a puerta porque conllevan consecuencias regulatorias. Ese límite también da permiso: las personas dejan de dudar si su decisión será revocada y la escalada se vuelve una ruta definida en lugar de una pérdida de prestigio. La gerencia además elimina obstáculos, consigue accesos faltantes y protege al equipo del exceso de reuniones de estado, lo cual es trabajo activo y no abdicación.
 
-Juzgue la autoridad por la lista escrita de decisiones que el equipo puede tomar sin preguntar y las puertas que permanecen.
+Evalúe la autoridad por la lista escrita de decisiones que el equipo puede tomar sin preguntar y las puertas que permanecen vigentes.
 
-### El estilo de liderazgo sigue la situación y a la persona
+### El estilo de liderazgo sigue a la situación y a la persona
 
-**El estilo de liderazgo sigue la situación y a la persona**: Ningún estilo único conviene a un equipo que contiene veteranos que necesitan autonomía y personas que se incorporan que necesitan estructura. La gerente lee la experiencia, el riesgo de la tarea y la presión de tiempo, y luego ajusta: instrucción directa para un paso regulatorio de versión, preguntas de coaching para un líder técnico que fija expectativas y delegación para un equipo experimentado que planea su iteración. El estilo también cambia en el ciclo de vida del proyecto, se endurece cerca de las auditorías y se afloja durante el descubrimiento. La constante es la intención: la gerente elige el estilo deliberadamente para la persona y el momento, y puede explicar la elección. El estilo habitual, aplicado independientemente del contexto, sofoca a los expertos o abandona a quienes se incorporan, y ambos errores parecen un desempeño deficiente en un equipo fusionado.
+**El estilo de liderazgo sigue a la situación y a la persona**: ningún estilo único sirve para un equipo que mezcla veteranos que necesitan autonomía y recién llegados que necesitan estructura. La gerencia evalúa experiencia, riesgo de la tarea y presión de tiempo, y luego ajusta: instrucción directa para un paso regulatorio de lanzamiento, preguntas de coaching para un líder técnico que fija expectativas y delegación para una célula experimentada que planifica su iteración. El estilo también cambia a lo largo del ciclo de vida, ajustándose cerca de auditorías y relajándose durante el descubrimiento. La constante es la intención: el líder elige deliberadamente el estilo según la persona y el momento, y puede explicar su elección. Un estilo habitual aplicado sin considerar el contexto asfixia a los expertos o abandona a los recién llegados, y ambos errores parecen bajo desempeño en un equipo fusionado.
 
-Juzgue la elección de estilo según usted pueda nombrar a la persona, el riesgo y la razón por la que lideró así hoy.
+Evalúe la elección de estilo comprobando si puede nombrar la persona, el riesgo y la razón por la que lideró así hoy.
 
-La verificación necesita una observación nueva, no el recuerdo de la acción recién realizada. Vuelva a abrir el registro de las expectativas del equipo, el gráfico de roles y el límite de autoridad y compare el valor anterior, la decisión tomada y el valor posterior en los mismos campos. Compruebe también la persistencia junto con el resultado inmediato: un acuerdo guardado en el lugar equivocado, una fecha revisada que nunca llegó al cronograma compartido o una nota sobre una parte interesada archivada en el grupo equivocado pasarán una revisión rápida y fallarán en la revisión siguiente. Observe también hacia los lados, en los elementos vecinos. Si un plan cambió, confirme que el registro, la cartera o la lista de comunicaciones relacionados todavía apunten a la versión actual. Registre la fuente exacta consultada, la fecha y el campo que demostró el éxito, para que un revisor pueda repetir la comprobación sin pedirle que reconstruya el razonamiento. Ese hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones de escenario cuando dos opciones suenan útiles, pero solo una coincide con el objetivo declarado, la restricción y el momento del ciclo de vida del proyecto.
+## Guía para equipos con límites claros
 
-## Cómo funciona en la práctica
+Reconstruya las expectativas del equipo, los roles y la autoridad de decisión del equipo fusionado de pagos en un mes.
 
-Reconstruya las expectativas del equipo, los roles y la autoridad de decisión para el equipo fusionado de pagos dentro de un mes.
-
-1. Ejecute una retrospectiva enfocada en el problema del rehacer y recopile los comportamientos que el propio equipo quiere ver.
-2. Redacte cinco expectativas a nivel de equipo desde esa discusión, publíquelas junto al tablero y acuerde una fecha de revisión.
-3. Mapee las diez decisiones más frecuentes a propietarios mediante un gráfico simple de responsabilidades y publíquelo.
-4. Escriba el límite de autoridad: decisiones que el equipo toma solo, decisiones que necesitan consulta y decisiones cerradas.
-5. Elimine un obstáculo estructural esta semana, como el acceso faltante o una reunión redundante de estado, y dígale públicamente.
-6. Revise el gráfico y las expectativas con quienes se incorporan en la semana dos y ajuste nombres, no estándares.
+1. Ejecute una retrospectiva centrada en el problema del retrabajo y recoja las conductas que el propio equipo desea ver.
+2. Redacte cinco expectativas de equipo a partir de esa conversación, publíquelas junto al tablero y acuerde una fecha de revisión.
+3. Mapee las diez decisiones más frecuentes hacia sus propietarios con una tabla simple de responsabilidades y publíquela.
+4. Escriba el límite de autoridad: decisiones que el equipo toma solo, decisiones que requieren consulta y decisiones con puerta.
+5. Elimine esta semana un obstáculo estructural, como un acceso faltante o una reunión redundante de estado, y dígalo públicamente.
+6. Revise la tabla y las expectativas con quienes se incorporaron en la semana dos y ajuste nombres, no estándares.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+expectativas del equipo (redactadas por el equipo, día 5)
+sin retrabajo en silencio: señalar superposiciones en la reunión diaria el mismo día
+bloqueos planteados en 1 hora, revisiones en 1 día laborable
+propietarios de decisión: esquema, lanzamiento, incidente, proveedor (tabla v1 publicada)
+equipo decide solo: secuenciación de sprint, enfoque de implementación
+con puerta: cambio de esquema y lanzamiento a producción (regulatorio)
 ```
 
-El artefacto vuelve visible la estructura invisible. Las expectativas redactadas por el equipo convierten la queja del rehacer en una norma autovigilada. El gráfico de responsabilidades termina el bucle de rehacer entre dos líderes nombrando un propietario por decisión antes de que el trabajo se duplique. El límite de autoridad protege la autonomía donde es segura y mantiene explícitas las puertas regulatorias, para que nadie confunda la libertad con ausencia de control.
+Use las primeras dos semanas tras publicar la tabla v1 como prueba de los nuevos límites. Cuando un intercambio rutinario de tareas solo afecta la secuenciación del sprint, el equipo decide y registra el cambio sin esperar a la gerencia del proyecto. Cuando una propuesta modifica el esquema de base de datos o el lanzamiento a producción, el aprobador nombrado recibe la evidencia y toma la decisión en la puerta. Rastree el trabajo duplicado y los bloqueos sin propietario en el tablero del equipo, y luego revise el patrón con los once miembros originales y los ocho nuevos en el punto de control acordado. Si los mismos dos líderes siguen rehaciendo el trabajo del otro, verifique si la tabla asigna un único propietario responsable o simplemente lista a ambos como colaboradores. Modifique el mapeo de roles cuando la evidencia muestre un vacío de enrutamiento, manteniendo estables los estándares de conducta acordados para quienes se incorporan.
 
 | Clase de decisión | Quién decide | Ejemplo |
 |---|---|---|
-| Decidido por el equipo | Escuadrón | Secuenciación de sprint, enfoque |
-| Consultado | Líder técnico más escuadrón | Cambio de herramientas |
-| Cerrado | Aprobador nombrado | Cambio de esquema, versión |
+| Decidida por el equipo | Célula | Secuenciación de sprint, enfoque |
+| Consultada | Líder técnico más célula | Cambio de herramienta |
+| Con puerta | Aprobador nombrado | Cambio de esquema, lanzamiento |
 
-## Errores comunes
+## Trampas de entrega que conviene vigilar
 
-- **Anunciar expectativas desde arriba.** Una lista que el equipo nunca redactó se lee como vigilancia e invita al incumplimiento silencioso.
-- **Dejar los roles como títulos de puesto.** Los títulos no encaminan preguntas y el trabajo duplicado llena el vacío.
-- **Llamar autoridad a la ausencia.** La autoridad sin límites produce timidez o decisiones imprudentes.
-- **No proteger nada.** Una gerente que añade reuniones en lugar de eliminar obstáculos no está liderando al equipo.
-- **Un estilo para todos.** Los expertos se asfixian y quienes se incorporan se ahogan bajo el mismo trato.
+- **Anunciar expectativas desde arriba.** Una lista que el equipo nunca redactó suena a vigilancia e invita al incumplimiento silencioso.
+- **Dejar los roles como títulos de puesto.** Los títulos no enrutan preguntas y el trabajo duplicado llena el vacío.
+- **Confundir ausencia con autoridad.** La autoridad sin límites genera timidez o decisiones imprudentes.
+- **No proteger al equipo.** Un gerente que suma reuniones en lugar de quitar obstáculos no lidera al equipo.
+- **Un mismo estilo para todos.** Los expertos se sofocan y los recién llegados se desorientan con el mismo trato.
 
-## Enfoque del examen
+```oca-lab
+{
+  "id": "pmp-l-ppl-3-leadership-style",
+  "type": "branch",
+  "title": "Seleccione la respuesta de liderazgo adecuada",
+  "prompt": "Ajuste su acción de liderazgo a la madurez del equipo y al contexto de decisión.",
+  "trademark": "Simulación de escenario ilustrativa basada en el Esquema de Contenido del Examen PMP (actualización de julio de 2026). PMP y PMI son marcas registradas de Project Management Institute, Inc. OpenCert Academy no está afiliada ni respaldada por PMI.",
+  "start": "l1",
+  "nodes": {
+    "l1": {
+      "prompt": "Un equipo ágil autoorganizado está bloqueado por un retraso de aprobación entre departamentos que frena su compromiso de sprint. ¿Cómo debe liderar usted?",
+      "choices": [
+        {
+          "label": "Eliminar el impedimento externo y dejar que el equipo conduzca la ejecución técnica",
+          "next": "l2",
+          "verdict": "best",
+          "outcome": "Liderazgo de servicio en acción",
+          "explain": "Los líderes de servicio despejan bloqueos organizacionales mientras preservan la autonomía del equipo."
+        },
+        {
+          "label": "Reasignar usted mismo las tareas diarias de cada desarrollador hasta que desaparezca el retraso",
+          "verdict": "avoid",
+          "outcome": "La microgestión erosiona la propiedad",
+          "explain": "Tomar el control de la ejecución transmite desconfianza y no resuelve el bloqueo externo real."
+        }
+      ]
+    },
+    "l2": {
+      "prompt": "Un equipo recién formado pide claridad sobre qué cambios de arquitectura puede aprobar sin escalar. ¿Qué debe establecer usted?",
+      "choices": [
+        {
+          "label": "Un acuerdo claro de delegación que indique los umbrales del equipo y los disparadores de escalada",
+          "verdict": "best",
+          "outcome": "Decisiones rápidas y responsables",
+          "explain": "Los límites explícitos de decisión empoderan a los equipos mientras mantienen informados a los patrocinadores en cambios de alto impacto."
+        },
+        {
+          "label": "Exigir la firma del patrocinador en cada cambio menor",
+          "verdict": "avoid",
+          "outcome": "Genera un cuello de botella grave",
+          "explain": "La sobreescalada detiene la entrega y desmoraliza a especialistas capaces."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Redacte expectativas con el equipo, publíquelas y revíselas en una fecha.
-- Mapee las decisiones recurrentes a propietarios nombrados en un gráfico que quienes se incorporan puedan usar.
-- Otorgue autoridad definida de decisión con puertas explícitas y umbrales de escalada.
-- Ajuste el estilo de liderazgo a la persona, el riesgo de la tarea y el momento, y sepa decir por qué.
+:::predict Un equipo ágil con experiencia pierde una dependencia de lanzamiento porque esperó a que el gerente del proyecto aprobara un intercambio rutinario de tareas internas. ¿Qué vacío de liderazgo revela esto?
+Autoridad de decisión ambigua. Publique límites explícitos del equipo que indiquen qué decisiones cotidianas de ejecución pertenecen al equipo y qué umbrales de alcance, costo o cumplimiento requieren escalada al gerente del proyecto o al patrocinador.
+:::
 
-## Resumen
+:::warning Adapte el estilo de liderazgo sin abandonar la rendición de cuentas
+El liderazgo de servicio elimina obstáculos y construye autonomía; no elimina objetivos claros, estándares de calidad ni coaching oportuno cuando los compromisos se retrasan repetidamente. Ajuste el nivel de guía a la familiaridad con el dominio y a la exposición al riesgo regulatorio.
+:::
 
-- Las expectativas funcionan cuando se fijan a nivel de equipo: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Los roles claros terminan el trabajo duplicado y el trabajo abandonado: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- La autoridad significa derechos reales de decisión con límites claros: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- El estilo de liderazgo sigue la situación y a la persona: mantenga al propietario nombrado, la evidencia actual y el siguiente punto de revisión juntos en un solo registro.
-- Trabaje las expectativas del equipo, el gráfico de roles y el límite de autoridad en un orden fijo: observe, decida con las personas adecuadas, registre y luego verifique con una lectura nueva.
-- Elija la opción que protege el objetivo del proyecto y a las personas que deben utilizar el resultado, no la opción que simplemente parece activa.
+### Coaching de miembros del equipo hacia la autonomía
+
+Apoye a los especialistas en crecimiento con retroalimentación específica, metas claras de resultado y tiempo de concentración protegido en lugar de guiones paso a paso. A medida que aumenta la competencia, amplíe la autoridad de decisión manteniendo visibles los criterios de calidad y los umbrales de escalada.
+
+:::exam-lens Lo que evalúa el ECO de julio de 2026
+- Redactar expectativas con el equipo, publicarlas y revisarlas en una fecha fija.
+- Mapear decisiones recurrentes hacia propietarios nombrados en una tabla usable por quienes se incorporan.
+- Otorgar autoridad de decisión definida con puertas y umbrales de escalada explícitos.
+- Ajustar el estilo de liderazgo a la persona, el riesgo de la tarea y el momento, pudiendo explicar por qué.
+:::
