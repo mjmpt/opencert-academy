@@ -1,9 +1,49 @@
 ---
 id: clf-l-4.3
 exam: clf-c02
+exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
+objective_ids: [clf-4.3]
 lang: pt-br
 title: "Recursos técnicos e planos de suporte da AWS"
 summary: "Os planos de suporte atuais da AWS, o Trusted Advisor e o AWS Health, parceiros e o AWS Marketplace, onde encontrar documentação e respostas da comunidade, e como denunciar abuso."
+origin: ai-draft
+sources:
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html
+    title: "AWS Support plans (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["AWS Business Support+", "AWS Enterprise Support", "AWS Unified Operations", "24x7 phone, web, and chat"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+    title: "Developer, Business, and Enterprise On-Ramp end of support (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["January 1, 2027", "throughout 2026", "AWS GovCloud (US) Region"]
+  - url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+    title: "AWS Trusted Advisor (AWS Support User Guide)"
+    checked: 2026-12-24
+    expect: ["save money", "Service Limits category", "all Trusted Advisor checks"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html
+    title: "What is AWS Health? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["AWS Health Dashboard", "Amazon EventBridge", "AWS Health API"]
+  - url: https://docs.aws.amazon.com/health/latest/ug/cloud-watch-events-integration.html
+    title: "Configuring Amazon EventBridge for AWS Health (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["specific AWS Health events", "when events change"]
+  - url: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html
+    title: "What is AWS Marketplace? (AWS documentation)"
+    checked: 2026-12-24
+    expect: ["third-party software"]
+  - url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html
+    title: "CLF-C02 exam guide, Domain 4: Billing, Pricing, and Support"
+    checked: 2026-12-24
+    expect: ["AWS Support plans", "AWS knowledge center", "AWS Trust and Safety team"]
+  - url: https://docs.aws.amazon.com/cli/latest/reference/support/describe-services.html
+    title: "AWS CLI reference: describe-services"
+    checked: 2026-12-24
+    expect: ["--service-code-list", "SubscriptionRequiredException"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
 ## Cenário
@@ -21,7 +61,7 @@ Uma rede de varejo roda o sistema de checkout na AWS. No mês passado, um proble
 | **AWS Enterprise Support** | Tudo o que está acima, mais um **gerente técnico de conta (TAM)** designado, resposta mais rápida para casos críticos para o negócio e o AWS Security Incident Response incluído |
 | **AWS Unified Operations** | O nível mais alto, para operações de missão crítica com o maior nível de engajamento |
 
-A AWS anunciou que os planos antigos **Developer**, **Business** e **Enterprise On-Ramp** terminam em 1º de janeiro de 2027. Materiais de estudo antigos que listam esses planos estão desatualizados para novos clientes.
+A documentação atual diferencia opções gerais de transição de planos legados e lista uma exceção para AWS GovCloud (US). Confira a elegibilidade da conta e da Região antes de tratar um nome legado como opção contratável.
 
 ### Escolhendo um plano
 
@@ -62,24 +102,20 @@ Se recursos da AWS forem usados para abuso, como spam, varredura de portas, nega
 
 ## Como funciona na prática
 
-O gerente de nuvem escreve a decisão sobre suporte.
 
-```text
-Requisito                                Resposta
-Ajuda técnica 24x7 para o checkout       AWS Business Support+ (mínimo)
-Contato nomeado para revisões            AWS Enterprise Support (TAM)
-Incidentes do lado da AWS nos recursos   AWS Health Dashboard, eventos para o EventBridge
-Verificações de custo, segurança, limites Trusted Advisor, verificações completas com plano pago
-Decisão: Enterprise Support na conta de produção
+```bash
+aws support describe-services \
+  --region us-east-1 \
+  --query 'services[].{Name:name,Code:code,Categories:categories[].code}' \
+  --output json
 ```
+
+
+O gerente de nuvem escreve a decisão sobre suporte.
 
 ### Abrindo um caso às 3 da manhã
 
 Com o novo plano, o engenheiro de plantão abre o **Support Center**, escolhe suporte técnico, o serviço (Amazon RDS) e a severidade que corresponde ao impacto na produção. O caso também pode ser aberto pela CLI:
-
-```text
-aws support create-case --subject "RDS checkout DB unreachable" --service-code amazon-rds --severity-code urgent --category-code connectivity --communication-body "Production checkout database not accepting connections since 03:05 UTC."
-```
 
 A API de Suporte da AWS usada por este comando exige um plano de suporte pago.
 
@@ -90,6 +126,29 @@ A equipe cria uma regra do EventBridge que captura eventos do AWS Health para RD
 ### A lista de primeiras paradas dos engenheiros
 
 Antes de abrir um caso, os engenheiros verificam o AWS Health Dashboard em busca de um evento do lado da AWS, depois o Knowledge Center e a documentação da AWS para a mensagem de erro, e depois o re:Post. A revisão de arquitetura de fim de ano é agendada com o TAM, que também organiza uma revisão dos achados do Trusted Advisor.
+
+### Confirmar a linha atual de suporte e ler o catálogo
+
+A linha geral atual listada pela AWS inclui **Basic**, **AWS Business Support+**, **AWS Enterprise Support** e **AWS Unified Operations**. Conforme a documentação consultada em 24 de dezembro de 2026, clientes existentes no Developer Support e no Business Support clássico podem manter esses planos ou optar por upgrade antes de 1º de janeiro de 2027. Clientes do Enterprise On-Ramp estão sendo transferidos ao Enterprise Support durante renovações ou em lotes ao longo de 2026, com aviso prévio por e-mail. Não apresente esses nomes legados como opções novas em uma Região comercial comum. A AWS lista uma exceção para **AWS GovCloud (US)**, onde os planos legados Developer, Business e Enterprise On-Ramp continuam disponíveis.
+
+A leitura `aws support describe-services` retorna nomes de serviço, códigos e categorias que podem ser usados para preparar um caso. Ela consulta o catálogo e não abre um chamado. No cenário, a equipe escolhe Amazon RDS e uma categoria adequada ao impacto; o direito a caso técnico depende do plano contratado. O AWS Health informa eventos que afetam serviços ou recursos e pode encaminhá-los por EventBridge. O Trusted Advisor analisa recomendações de configuração em categorias como custo, desempenho, segurança, tolerância a falhas, limites e excelência operacional. Um evento Health não é uma recomendação do Trusted Advisor, e nenhum dos dois substitui a resposta de um engenheiro de suporte.
+
+
+:::brief Indisponibilidade de checkout às 03:00
+Uma rede de varejo perdeu quatro horas de pagamentos durante uma falha de banco de dados. A empresa usa Basic Support, mas o plantonista precisa de assistência técnica para produção. A liderança também quer acompanhar eventos da AWS que afetam recursos e encontrar primeiro a documentação apropriada. Separe plano de suporte, eventos Health e recomendações do Trusted Advisor.
+:::
+
+:::predict Uma gerente pede dois controles: um alerta quando a AWS agenda uma mudança que afeta um recurso RDS e uma varredura recorrente em busca de armazenamento sem criptografia ou outras recomendações de configuração. Quais serviços atendem e qual fato sobre o plano importa para abrir um caso técnico?
+Use **AWS Health** para eventos que afetam recursos e **AWS Trusted Advisor** para recomendações de configuração. Um caso técnico exige um plano de suporte pago que conceda esse direito.
+:::
+
+:::warning Não confunda evento, recomendação e resposta de engenheiro
+AWS Health informa eventos da AWS que afetam a conta; Trusted Advisor aponta oportunidades na configuração; Support conecta o cliente a assistência conforme o plano. Um não substitui os outros.
+:::
+
+:::exam-lens Objetivo CLF-C02 clf-4.3: identificar recursos técnicos e opções de suporte
+Compare os planos comerciais atuais, reconheça a exceção AWS GovCloud (US), diferencie Health de Trusted Advisor e escolha documentação, Knowledge Center, re:Post, parceiros ou Support conforme o trabalho.
+:::
 
 ## Armadilhas comuns
 
