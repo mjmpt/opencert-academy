@@ -1,91 +1,116 @@
 ---
 id: pmp-l-prc-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: pl
 title: "Planowanie i zarządzanie zasobami: optymalizacja dostępności"
-summary: "Zarządzaj zapotrzebowaniem na zasoby podczas realizacji, optymalizuj ich przydział i reaguj na zmiany dostępności."
+summary: "Zarządzaj zapotrzebowaniem na zasoby w trakcie realizacji, optymalizuj przydział i reaguj na zmiany dostępności."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+W czwartym miesiącu migracji nadawcy usterka operacyjna transmisji odciąga głównego inżyniera studia na trzy tygodnie do obsługi incydentu. Konwersja archiwum biegnie wolniej niż planowano, ponieważ dawne metadane są bardziej nieuporządkowane niż zakładano w przeglądzie. Zakontraktowany archiwista składa wypowiedzenie z czterotygodniowym okresem. Kierownik projektu musi zoptymalizować to, co pozostało: przesuwać ludzi bez wypalania garstki elastycznych osób, zmieniać kolejność prac pod realną zdolność przerobową oraz utrzymywać kamień milowy migracji wiarygodnym wobec regulatora przez aktywne zarządzanie zasobami zamiast bronienia pierwotnego planu.
+:::
 
-Cztery miesiące po rozpoczęciu migracji u nadawcy dochodzi do awarii transmisji operacyjnej, przez którą główny inżynier studia przez trzy tygodnie zajmuje się obsługą incydentu. Konwersja archiwum przebiega wolniej, niż zakładano, ponieważ zastane metadane są bardziej nieuporządkowane, niż wynikało z inwentaryzacji. Zatrudniony na umowę archiwista składa wypowiedzenie z czterotygodniowym okresem wypowiedzenia. Kierownik projektu musi zoptymalizować pozostałe zasoby: przydzielić ludzi na nowo, nie doprowadzając do przeciążenia kilku elastycznych osób, zmienić kolejność prac zgodnie z rzeczywistą wydajnością i zachować wiarygodność terminu migracji wobec regulatora. Powinien aktywnie zarządzać zasobami, zamiast bronić pierwotnego planu.
+## Optymalizacja dostępności i obciążenia zasobów
 
-## Co trzeba wiedzieć
+### Optymalizacja działa na realnej dostępności, aktualizowanej co tydzień
 
-### Optymalizacja opiera się na rzeczywistej dostępności aktualizowanej co tydzień
+**Optymalizacja działa na realnej dostępności, aktualizowanej co tydzień**: Zarządzanie zasobami podczas dostarczania opiera się na bieżącej dostępności, odświeżanej co tydzień na podstawie rzeczywistych przydziałów, incydentów i urlopów. Plan na papierze mówił trzej inżynierowie w czwartym miesiącu. Rzeczywistość mówi dwaj, na trzy tygodnie, plus jeden archiwista z połową wydajności na czas oceny jakości metadanych. Optymalizowanie oznacza przeplanowanie objętych tygodni na tych faktach: uruchomienie transmisji utrzymuje swój chroniony termin, poprawki studyjne wchłaniają opóźnienie w swoim zapasie czasu, a cele przerobu archiwum dostają nową bazę według zbadanej rzeczywistości. Cotygodniowe odświeżanie ma znaczenie, ponieważ dostępność szybko topnieje w operacjach podatnych na incydenty, a miesięczna niespodzianka wymusza kryzysowe przesunięcia, które tygodniowa korekta pochłania po cichu.
 
-**Optymalizacja opiera się na rzeczywistej dostępności aktualizowanej co tydzień**: Zarządzanie zasobami podczas realizacji bazuje na bieżącej dostępności, aktualizowanej co tydzień na podstawie faktycznych przydziałów, incydentów i urlopów. Plan zakładał trzech inżynierów w czwartym miesiącu. W rzeczywistości przez trzy tygodnie dostępnych jest dwóch, a archiwista pracuje z połową wydajności, dopóki oceniana jest jakość metadanych. Optymalizacja polega na ponownym zaplanowaniu dotkniętych tygodni z uwzględnieniem tych faktów: uruchomienie transmisji zachowuje chroniony termin, usuwanie usterek w studiu mieści opóźnienie w zapasie czasu, a cele przepustowości archiwum zostają ponownie ustalone zgodnie z wynikami inwentaryzacji. Cotygodniowa aktualizacja ma znaczenie, ponieważ dostępność szybko się zmienia w środowisku podatnym na incydenty. Miesięczne zaskoczenie wymusza kryzysowe przesunięcia, którym można zapobiec dzięki spokojnej cotygodniowej korekcie.
+Oceń optymalizację po tym, czy plan zasobów odzwierciedla rzeczywiste przydziały i incydenty z tego tygodnia.
 
-Oceniaj optymalizację na podstawie tego, czy plan zasobów odzwierciedla faktyczne przydziały i incydenty z bieżącego tygodnia.
+### Realokacja chroni prace krytyczne i dzieli obciążenie sprawiedliwie
 
-### Zmiana przydziałów chroni prace krytyczne i sprawiedliwie rozkłada obciążenie
+**Realokacja chroni prace krytyczne i dzieli obciążenie sprawiedliwie**: Przesuwanie ludzi jest widoczną dźwignią i musi być rządzone łącznie przez krytyczność oraz sprawiedliwość. Prace na ścieżce krytycznej i kamienie milowe regulacyjne mają pierwszeństwo do rzadkich umiejętności. Pozostały ciężar rozkłada się przez zmianę kolejności prac o niższej krytyczności zamiast ciągłego sięgania po ten sam elastyczny zespół. Nadawca odmawia rozwiązania niedoboru inżynierów przez bezterminowe wydłużanie godzin pracy dwóch pozostałych inżynierów, ponieważ zmęczona dokładność przy uruchomieniu transmisji tworzy dokładnie te usterki, którym migracja ma zapobiegać. Sprawiedliwość jest operacyjna, a nie sentymentalna: zespoły widzące, że wyrzeczenia rotują racjonalnie, nadal ochoczo dokładają wysiłku, podczas gdy zespoły wytypowane do trwałego przeciążenia po cichu go wycofują.
 
-**Zmiana przydziałów chroni prace krytyczne i sprawiedliwie rozkłada obciążenie**: Przenoszenie ludzi jest widocznym narzędziem i musi uwzględniać jednocześnie krytyczność oraz sprawiedliwość. Prace na ścieżce krytycznej i kamienie milowe regulacyjne mają pierwszeństwo do rzadkich kompetencji. Pozostałe obciążenie rozkłada się przez zmianę kolejności prac o niższym priorytecie, zamiast stale uszczuplać ten sam elastyczny zespół. Nadawca nie rozwiązuje niedoboru inżynierów przez bezterminowe wydłużanie czasu pracy dwóch pozostałych osób, ponieważ zmęczenie obniża dokładność przy uruchamianiu transmisji i powoduje właśnie te awarie, którym migracja ma zapobiec. Sprawiedliwość ma wymiar operacyjny, a nie sentymentalny: zespoły, które widzą racjonalną rotację wyrzeczeń, nadal chętnie podejmują dodatkowy wysiłek, a zespoły stale przeciążane po cichu przestają go oferować.
+Oceń realokację po tym, czy prace krytyczne są chronione, a wyrzeczenia rotują zamiast spadać na stałe na garstkę elastycznych osób.
 
-Oceniaj zmianę przydziałów na podstawie tego, czy chroni prace krytyczne i rotuje wyrzeczenia, zamiast stale obciążać kilka elastycznych osób.
+### Rzadkie umiejętności zwielokrotnia się przez pracę w parach i zastępców
 
-### Rzadkie kompetencje wykorzystuje się przez współpracę w parach i zastępców
+**Rzadkie umiejętności zwielokrotnia się przez pracę w parach i zastępców**: Optymalizowanie rzadkich umiejętności często oznacza ich pomnożenie zamiast przesuwania. Połączenie głównego inżyniera w parę z wyznaczonym zastępcą podczas chronionego okna uruchomienia przekazuje osąd podczas wspólnej pracy, dzięki czemu kolejna nieobecność incydentowa zaboli mniej. Dla konwersji archiwum pozostały archiwista łączy się w parę z następcą przy najtrudniejszych partiach metadanych, zamieniając problem przepustowości w inwestycję transferu wiedzy. Wykorzystanie dźwigni obejmuje też ograniczanie przerywania pracy eksperta: kolejka przeglądów głównego inżyniera dostaje wyznaczone okna zamiast ciągłych żądań, chroniąc głęboką pracę na ścieżce bramkowanej. Pomnożenie wygrywa z racjonowaniem, ponieważ projekt kończy się z większą liczbą zdolnych ludzi, niż zaczynał.
 
-**Rzadkie kompetencje wykorzystuje się przez współpracę w parach i zastępców**: Optymalizacja rzadkich kompetencji często polega na ich zwielokrotnieniu, a nie przeniesieniu. Gdy główny inżynier współpracuje z wyznaczonym zastępcą podczas chronionego terminu uruchomienia, przekazuje mu wiedzę i osąd w trakcie wspólnej pracy. Dzięki temu kolejna nieobecność z powodu incydentu będzie mniej dotkliwa. Przy konwersji archiwum pozostały archiwista współpracuje z następcą przy najbardziej nieuporządkowanych partiach metadanych, zamieniając problem z przepustowością w inwestycję w transfer wiedzy. Wykorzystanie kompetencji obejmuje też ograniczenie przerw dla ekspertów: kolejka przeglądów głównego inżyniera otrzymuje zaplanowane przedziały czasowe zamiast ciągłych próśb, co chroni czas na skupioną pracę na ścieżce krytycznej. Zwielokrotnienie kompetencji jest lepsze od ich reglamentowania, ponieważ projekt kończą osoby bardziej kompetentne niż na początku.
+Oceń mnożenie kompetencji po tym, czy rzadcy eksperci są w parach, mają zastępców i chroniony czas przed przerywaniem, a nie są jedynie przesuwani.
 
-Oceniaj wykorzystanie kompetencji na podstawie tego, czy rzadcy eksperci współpracują z zastępcami i mogą skupić się na pracy bez przerw, a nie tylko są przenoszeni między zadaniami.
+### Niedobory eskaluje się z wariantami, a nie wchłania po cichu
 
-### Niedobory eskaluje się wraz z opcjami, zamiast po cichu je wchłaniać
+**Niedobory eskaluje się z wariantami, a nie wchłania po cichu**: Gdy realokacja i zmiana kolejności nie potrafią pokryć niedoboru, kierownik eskaluje z wariantami i konsekwencjami, zanim kamień milowy wchłonie szkodę po cichu. Wypowiedzenie archiwisty stawia trzy wycenione warianty: zakontraktować zastępstwo po stawkach premium, przedłużyć współpracę z odchodzącą parą emerytów w formie konsultacji albo przesunąć konwersję archiwum za kamień milowy studia z wczesnym powiadomieniem regulatora. Każdy wariant podaje konsekwencje dla kamienia milowego, kosztów i jakości. Eskalacja z wariantami jest siłą, ponieważ ład zarządczy potrafi świadomie dokonać wymiany. Ciche wchłanianie tworzy znajomy wzorzec, w którym zespół pracuje w niemożliwych do utrzymania godzinach, jakość spada niewidocznie, a końcowa porażka zostaje przypisana wykonaniu zamiast decyzji zasobowej, której nikt nie chciał podjąć.
 
-**Niedobory eskaluje się wraz z opcjami, zamiast po cichu je wchłaniać**: Gdy zmiana przydziałów i kolejności prac nie wystarcza do pokrycia niedoboru, kierownik przedstawia opcje i ich konsekwencje, zanim kamień milowy po cichu odczuje skutki. Rezygnacja archiwisty oznacza trzy opcje z oszacowanymi kosztami: zatrudnienie zastępcy po wyższej stawce, przedłużenie współpracy z odchodzącą na emeryturę parą konsultantów albo przesunięcie konwersji archiwum za kamień milowy studia przy wczesnym poinformowaniu regulatora. Każda opcja określa konsekwencje dla kamieni milowych, kosztów i jakości. Eskalowanie z opcjami jest oznaką siły, ponieważ organy zarządzające mogą świadomie podjąć decyzję i zaakceptować kompromisy. Po cichym wchłonięciu problemu zespół zaczyna pracować w niezrównoważonym wymiarze godzin, jakość niezauważalnie spada, a późniejszą porażkę przypisuje się wykonaniu, zamiast decyzji o zasobach, której nikt nie chciał podjąć.
+Oceń eskalację po tym, czy niedobory trafiają do ładu zarządczego z wycenionymi wariantami przed porażką kamieni milowych.
 
-Oceniaj eskalację na podstawie tego, czy niedobory trafiają do organów zarządzających wraz z opcjami o oszacowanych kosztach, zanim dojdzie do przekroczenia kamieni milowych.
+## Rozwiązywanie wąskich gardeł między współdzielonymi zespołami
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wykonanym działaniu. Otwórz ponownie rejestr ponownej optymalizacji i eskalowanych opcji, a następnie porównaj w tych samych polach wartości początkowe, podjętą decyzję i wartości końcowe. Sprawdź również trwałość zapisu, nie tylko bezpośredni wynik: umowa zapisana w niewłaściwym miejscu, zmieniona data, której nie uwzględniono we wspólnym harmonogramie, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, lecz nie następną weryfikację. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia prawdopodobną odpowiedź w dowód. To dowody sprawiają, że w pytaniach scenariuszowych właściwa jest ta opcja, która odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu, nawet gdy dwie opcje brzmią pomocnie.
+Zoptymalizuj ponownie zasoby nadawcy na okoliczność nieobecności incydentowej i wypowiedzenia archiwisty oraz eskaluj pozostały niedobór.
 
-## Jak to działa w praktyce
-
-Ponownie zoptymalizuj zasoby nadawcy z uwzględnieniem nieobecności z powodu incydentu i rezygnacji archiwisty, a pozostały niedobór eskaluj.
-
-1. Zaktualizuj dostępność na podstawie faktycznych przydziałów, incydentów i urlopów, a następnie ponownie zaplanuj dotknięte tygodnie.
-2. Zapewnij pierwszeństwo rzadkim inżynierom przy uruchomieniu transmisji, a usuwanie usterek przenieś do zapasu czasu.
-3. Połącz głównego inżyniera z zastępcą i zaplanuj przeglądy eksperckie, by chronić czas na skupioną pracę.
-4. Ponownie ustal przepustowość archiwum zgodnie z rzeczywistymi wynikami inwentaryzacji metadanych, a następcę przydziel do współpracy przy najtrudniejszych partiach.
-5. Oszacuj koszty trzech opcji rozwiązania niedoboru archiwistów i przedstaw je organom zarządzającym wraz z konsekwencjami dla kamieni milowych.
-6. Zapisz zmienione przydziały, osoby odpowiedzialne i terminy przeglądów, a o każdej zmianie kamienia milowego wcześnie poinformuj regulatora.
+1. Odśwież dostępność na podstawie rzeczywistych przydziałów, incydentów i urlopów oraz przeplanuj objęte tygodnie.
+2. Chroń uruchomienie transmisji pierwszeństwem do rzadkich inżynierów i przesuń poprawki studyjne w zapas czasu.
+3. Połącz głównego inżyniera w parę z zastępcą i wyznacz okna przeglądów eksperckich dla ochrony głębokiej pracy.
+4. Przebazuj przerób archiwum do zbadanej rzeczywistości metadanych, z parami następców na najtrudniejszych partiach.
+5. Wyceń trzy warianty niedoboru archiwisty i eskaluj do ładu zarządczego z konsekwencjami dla kamienia milowego.
+6. Zapisz skorygowane przydziały, właścicieli oraz daty przeglądów i wcześnie poinformuj regulatora o każdej zmianie kamienia milowego.
 
 ```text
-rejestr ponownej optymalizacji (fragment, tydzień 17)
-główny inżynier: obsługa incydentu w tygodniach 17 do 19, chronione uruchomienie w tygodniu 20
-usuwanie usterek: przeniesione do tygodni 20 do 22 w ramach zapasu czasu, odpowiedzialny: kierownik studia
-przepustowość archiwum: ponownie ustalona z 800 na 520 elementów tygodniowo na podstawie wyników inwentaryzacji
-opcje rozwiązania niedoboru archiwistów: umowa po wyższej stawce, konsulting emerytów, zmiana kolejności z powiadomieniem regulatora
-decyzja organów zarządzających wymagana do: tydzień 18, dokument opcji wydany
+reoptimisation record (extract, week 17)
+lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
+snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
+archive throughput: rebaselined from 800 to 520 items per week on survey evidence
+archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
+governance decision due: week 18, options paper issued
 ```
 
-Rejestr pokazuje optymalizację jako ponowne planowanie oparte na dowodach, a nie nawoływanie. Przepustowość spada do poziomu z inwentaryzacji, co pozwala uczciwie omówić późniejszy termin kamienia milowego. Współpraca w parach i chronione przedziały czasowe zwielokrotniają możliwości rzadkiego inżyniera, zamiast tylko przenosić niedobór. Dokument opcji przedstawia organom zarządzającym konsekwencje rezygnacji, gdy nadal dostępne są trzy sposoby reakcji. To ostatni moment, w którym wybór pozostaje tani.
+Zapis pokazuje optymalizację jako przeplanowanie oparte na dowodach zamiast nawoływań. Przerób spada do zbadanego tempa, co czyni kolejną rozmowę o kamieniu milowym uczciwą. Praca w parach i chronione okna mnożą rzadkiego inżyniera zamiast jedynie przesuwać niedobór w kółko. Dokument z wariantami stawia konsekwencję wypowiedzenia przed ładem zarządczym, dopóki dostępne pozostają trzy odpowiedzi, co jest ostatnim momentem, gdy wybór jest jeszcze tani.
 
-| Narzędzie | Zastosowanie | Co chroni |
+| Dźwignia | Zastosowana do | Chroni |
 |---|---|---|
-| Zmiana kolejności | Usuwanie usterek w studiu | Kamień milowy transmisji |
-| Współpraca w parze | Główny inżynier i zastępca | Przyszła obsługa incydentów |
-| Eskalacja opcji | Niedobór archiwistów | Wiarygodność kamieni milowych |
+| Zmiana kolejności | Poprawki studyjne | Kamień milowy transmisji |
+| Praca w parach | Główny inżynier i zastępca | Przyszłą obsługę incydentów |
+| Eskalacja wariantów | Niedobór archiwisty | Uczciwość kamieni milowych |
 
-## Częste błędy
+## Typowe błędy do uniknięcia
 
-- **Obrona pierwotnego planu.** Przydziały na papierze, które rozmijają się z rzeczywistością, powodują działania kryzysowe zamiast cotygodniowych korekt.
-- **Ciągłe obciążanie elastycznych osób.** Stałe przeciążanie chętnych prowadzi do rezygnacji i problemów z jakością.
-- **Przenoszenie ekspertów bez zwielokrotniania ich kompetencji.** Reglamentowanie rzadkich kompetencji pozostawia projekt równie kruchym jak na początku.
-- **Po cichu wchłonięty niedobór.** Niezrównoważone godziny pracy ukrywają problem, aż porażkę przypisuje się wykonaniu.
-- **Brak ponownego ustalenia planu.** Cele oderwane od rzeczywistych wyników inwentaryzacji sprawiają, że każdy cotygodniowy raport jest fikcją.
+- **Bronienie pierwotnego planu.** Przydziały z papieru rozchodzące się z rzeczywistością rodzą kryzysowe ruchy zamiast tygodniowych korekt.
+- **Powtarzane sięganie po elastycznych.** Trwałe przeciążenie chętnych kończy się wypowiedzeniami i błędami jakościowymi.
+- **Przesuwanie ekspertów bez mnożenia ich wiedzy.** Racjonowanie rzadkości zostawia projekt równie kruchym jak na starcie.
+- **Ciche wchłanianie.** Niemożliwe do utrzymania godziny ukrywają niedobory, aż porażka zostaje przypisana wykonaniu.
+- **Brak zmiany linii bazowej.** Cele oderwane od zbadanej rzeczywistości czynią każdy cotygodniowy raport fikcją.
 
-## Zakres egzaminu
+:::predict Kluczowy specjalista jest przeciążony w 140% na dwóch nakładających się zadaniach: jednym na ścieżce krytycznej i jednym z 12 dniami całkowitego zapasu czasu. Która technika optymalizacji rozwiązuje to bez zwiększania zatrudnienia?
+**Wyrównywanie zasobów (resource leveling)** albo **wygładzanie zasobów (resource smoothing)** w ramach dostępnego zapasu czasu. Opóźnij najpierw zadanie niekrytyczne w granicach jego 12-dniowego zapasu czasu, aby zadanie ze ścieżki krytycznej zakończyło się na czas przy utrzymaniu zrównoważonego wykorzystania zespołu.
+:::
 
-- Co tydzień aktualizuj dostępność na podstawie rzeczywistej sytuacji i ponownie zaplanuj tygodnie dotknięte faktami.
-- Zapewnij pierwszeństwo pracom krytycznym i regulacyjnym oraz sprawiedliwie rotuj wyrzeczenia.
-- Zwielokrotniaj rzadkie kompetencje dzięki współpracy w parach, zastępcom i chronionemu czasowi ekspertów.
-- Eskaluj pozostałe niedobory wraz z opcjami o oszacowanych kosztach, zanim kamienie milowe po cichu je wchłoną.
+:::warning Szkol krzyżowo wcześnie, aby eliminować pojedyncze punkty awarii
+Poleganie na jednym specjaliście przy krytycznych wdrożeniach lub zadaniach walidacji AI zamienia zwykłe zwolnienie lekarskie w kryzys projektu. Wbuduj pracę w parach i umiejętności zapasowe rozmyślnie w zdolność sprintu.
+:::
 
-## Podsumowanie
+### Monitorowanie obciążenia zespołu i sygnałów wypalenia
 
-- Optymalizacja opiera się na rzeczywistej dostępności aktualizowanej co tydzień: zapisuj w jednym rejestrze wskazaną osobę odpowiedzialną, aktualne dowody i termin następnego przeglądu.
-- Zmiana przydziałów chroni prace krytyczne i sprawiedliwie rozkłada obciążenie: zapisuj w jednym rejestrze wskazaną osobę odpowiedzialną, aktualne dowody i termin następnego przeglądu.
-- Rzadkie kompetencje wykorzystuje się przez współpracę w parach i zastępców: zapisuj w jednym rejestrze wskazaną osobę odpowiedzialną, aktualne dowody i termin następnego przeglądu.
-- Niedobory eskaluje się wraz z opcjami, zamiast po cichu je wchłaniać: zapisuj w jednym rejestrze wskazaną osobę odpowiedzialną, aktualne dowody i termin następnego przeglądu.
-- Pracuj nad rejestrem ponownej optymalizacji i eskalacją opcji w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która tylko sprawia wrażenie aktywnego działania.
+Trwałe nadgodziny chwilowo ukrywają luki zdolności, podnosząc jednocześnie wskaźniki usterek i rotację kadr. Obserwuj kolejne przeniesienia zadań między sprintami, wycieki usterek oraz sygnały nastroju zespołu obok histogramów zasobów, aby przeciążenia rozwiązywać przez zmianę kolejności prac, szkolenia krzyżowe lub zatwierdzone zwiększenie zasobów przed załamaniem się jakości.
+
+### Rozstrzygnięcie niedoboru archiwum przed końcem osiemnastego tygodnia
+
+W 17. tygodniu kierownik zasobów ma trzy twarde fakty: główny inżynier obsługuje incydent do 19. tygodnia, uruchomienie jest chronione na 20. tydzień, a badanie archiwum obniżyło oczekiwany przerób z 800 do 520 pozycji tygodniowo. Daje to niedobór 280 pozycji tygodniowo, czyli o 35 procent poniżej wcześniejszego założenia. Czterotygodniowe wypowiedzenie archiwisty oznacza, że czekanie z decyzją do odejścia odebrałoby najtańsze okno reakcji. Kierownik programu powinien utrzymać termin decyzji ładu zarządczego w 18. tygodniu i złożyć trzy wycenione warianty już nazwane w zapisie: umowę premium, konsultacje emeryta lub zmianę kolejności z wczesnym powiadomieniem regulatora.
+
+Kierownik archiwum jest właścicielem dowodów stojących za tempem 520 pozycji, w tym partii próbnych i wad metadanych. Lider zakupów jest właścicielem czasu realizacji i kosztu umowy zastępczej; dyrektor operacyjny odpowiada za to, czy dostępne są konsultacje emeryta i jakie obowiązują limity transferu wiedzy. Kierownik programu jest właścicielem zintegrowanych wariantów harmonogramu i przedstawia rekomendację ładowi zarządczemu. Łącznik z regulatorem przygotowuje zawiadomienie o wpływie, lecz wysyła je wyłącznie wtedy, gdy zatwierdzony wariant zmienia zobowiązany kamień milowy. Informuje to interesariusza bez przedstawiania niezatwierdzonej daty jako faktu.
+
+Akceptacja decyzji z 18. tygodnia wymaga zapisanego wariantu, wpływu na koszt i jakość, nazwanego właściciela zasobu, daty startu łagodzenia oraz konsekwencji dla kamienia milowego. Okno uruchomienia w 20. tygodniu pozostaje chronione; poprawki studyjne pozostają w tygodniach od 20 do 22 tylko dopóty, dopóki mieszczą się w swoim zapisanym zapasie czasu. Praca w parze między głównym inżynierem a zastępcą trwa podczas chronionego okna, a prośby o przeglądy pozostają zaplanowane, aby prace incydentowe nie rozbijały uruchomienia. Prognozę archiwum aktualizuje się od poziomu 520 pozycji tygodniowo, dopóki nowe dowody z próbek nie uzasadnią zmiany. Jeśli żaden wariant nie domyka luki, sponsor i organ ładu zarządczego decydują, czy przesunąć kamień milowy, czy zmniejszyć zakres; zespół nie wchłania luki przez bezterminowe nadgodziny ani nie utrzymuje po cichu starego założenia 800 pozycji.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Odświeżać dostępność co tydzień na bazie rzeczywistości i przeplanowywać objęte tygodnie na faktach.
+- Dawać pracom krytycznym i regulacyjnym pierwszeństwo oraz rotować wyrzeczeniami sprawiedliwie.
+- Mnożyć rzadkie umiejętności przez pracę w parach, zastępców i chroniony czas ekspertów.
+- Eskalować pozostałe niedobory z wycenionymi wariantami, zanim kamienie milowe wchłoną je po cichu.
+:::

@@ -1,91 +1,177 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: pl
 title: "Zarządzanie zamknięciem projektu: zatwierdzenie i przekazanie"
-summary: "Uzyskaj zatwierdzenie ukończenia, potwierdź gotowość do przekazania i prawidłowo zakończ działania."
+summary: "Uzyskaj zatwierdzenie ukończenia, potwierdź gotowość do przekazania i czysto zamknij działania."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Miejskie archiwum cyfryzuje czterdzieści lat akt rady miejskiej w dwóch fazach. Faza pierwsza kończy się ukończeniem skanowania oraz działającym portalem publicznym. Faza druga, wzbogacanie metadanych, zależy od produktów fazy pierwszej, ale ma osobne finansowanie. Sponsor pyta, czy faza pierwsza jest zamknięta. Dostawca deklaruje ukończenie. Zespół operacyjny archiwum nie zatrudnił jeszcze dwóch pracowników do prowadzenia portalu. Format przekazania metadanych katalogowych nigdy nie został uzgodniony. Kierownik projektu musi określić kryteria zamknięcia, uzyskać zatwierdzenie ukończenia przez interesariuszy, potwierdzić gotowość do przekazania operacjom i fazie drugiej oraz właściwie zakończyć działania zakupowe, finansowe i rozwojowe.
+:::
 
-Miejska służba archiwalna digitalizuje czterdzieści lat dokumentacji rady miejskiej w dwóch etapach. Etap pierwszy kończy się po ukończeniu skanowania i uruchomieniu publicznego portalu. Etap drugi, wzbogacanie metadanych, zależy od wyników etapu pierwszego, ale ma odrębne finansowanie. Sponsor pyta, czy etap pierwszy został zamknięty. Dostawca twierdzi, że prace ukończono. Zespół operacyjny archiwum nie zatrudnił jeszcze dwóch osób do obsługi portalu. Nie uzgodniono formatu przekazania metadanych katalogowych. Kierownik projektu musi określić kryteria zamknięcia, uzyskać od interesariuszy zatwierdzenie ukończenia, potwierdzić gotowość do przekazania działań do operacji i etapu drugiego oraz prawidłowo zakończyć działania zakupowe, finansowe i związane z wyciągniętymi wnioskami.
+## Formalna akceptacja, przekazanie i zamknięcie
 
-## Co trzeba wiedzieć
+### Kryteria zamknięcia uzgadnia się przed zgłoszeniem ukończenia
 
-### Kryteria zamknięcia uzgadnia się przed ogłoszeniem ukończenia
+**Kryteria zamknięcia uzgadnia się przed zgłoszeniem ukończenia**: Określenie kryteriów zamknięcia projektu lub fazy oznacza zdefiniowanie z góry, co oznacza ukończenie: zaakceptowane produkty dostarczalne, usterki poniżej progu, kompletna dokumentacja, zakończone uzgodnienie finansowe oraz wskazani właściciele przekazania. Kryteria fazy pierwszej cyfryzacji nigdy nie zostały zapisane, więc ukończenie stało się sporem między liczbą skanów a gotowością operacyjną. Pisemne kryteria zamieniają spotkanie zamykające w ćwiczenie weryfikacyjne. Kryteria rozróżniają też zamknięcie fazy od zamknięcia projektu: faza pierwsza może zamknąć się z działającym portalem oraz formatem metadanych uzgodnionym jako warunek wejścia do fazy drugiej, bez udawania, że cały program się zakończył. Wczesne uzgodnienie kryteriów zapobiega sytuacji, w której zamknięcie staje się negocjacją trzymaną jako zakładnik przez osobę obawiającą się podpisu.
 
-**Kryteria zamknięcia uzgadnia się przed ogłoszeniem ukończenia**: Określenie kryteriów zamknięcia projektu lub etapu oznacza wcześniejsze zdefiniowanie, co znaczy „ukończono”: zaakceptowane produkty, liczba usterek poniżej progu, kompletna dokumentacja, uzgodnione rozliczenia finansowe i wskazane osoby odpowiedzialne za przekazanie. Kryteriów etapu pierwszego digitalizacji nigdy nie zapisano, więc ukończenie stało się przedmiotem sporu między liczbą skanów a gotowością operacyjną. Zapisane kryteria zmieniają spotkanie zamykające w ćwiczenie weryfikacyjne. Kryteria odróżniają też zamknięcie etapu od zamknięcia projektu: etap pierwszy można zamknąć po uruchomieniu portalu i uzgodnieniu formatu metadanych jako warunku rozpoczęcia etapu drugiego, nie udając, że cały program został ukończony. Wczesne uzgodnienie kryteriów zapobiega przekształceniu zamknięcia w negocjacje, których wynik zależy od tego, kto obawia się złożyć podpis.
+Oceń kryteria po tym, czy warunki ukończenia dla każdego typu produktu dostarczalnego zapisano przed zgłoszeniem ukończenia.
 
-Oceń kryteria pod kątem tego, czy warunki ukończenia dla każdego rodzaju produktu zapisano, zanim ogłoszono zakończenie.
+### Zatwierdzenie interesariuszy zapisuje się wobec kryteriów
 
-### Zatwierdzenie interesariuszy zapisuje się w odniesieniu do kryteriów
+**Zatwierdzenie interesariuszy zapisuje się wobec kryteriów**: Uzyskanie zatwierdzenia interesariuszy oznacza, że role posiadające prawa akceptacji podpisują dowody ukończenia: sponsor dla wyników biznesowych, operacje dla utrzymywalności oraz użytkownicy lub ich przedstawiciele dla użyteczności. Zatwierdzenie fazy pierwszej zapisuje akceptację portalu przez służbę archiwum, potwierdzenie przez sponsora wolumenów skanowania wobec umowy oraz akceptację modelu wsparcia przez operacje po sfinansowaniu obsady. Sprzeciw zapisuje się wraz z warunkami zamiast blokować w nieskończoność: operacje podpisują z rekrutacją kadry jako śledzonym warunkiem z datą. Zapisane zatwierdzenie chroni wszystkich później, ponieważ spory o to, co zaakceptowano osiemnaście miesięcy później, rozstrzyga się wobec podpisanych kryteriów i dowodów, a nie z pamięci.
 
-**Zatwierdzenie interesariuszy zapisuje się w odniesieniu do kryteriów**: Uzyskanie zatwierdzenia od interesariuszy oznacza, że osoby z prawem do akceptacji podpisują dowody ukończenia: sponsor w odniesieniu do wyników biznesowych, zespół operacyjny w odniesieniu do możliwości zapewnienia wsparcia, a użytkownicy lub ich przedstawiciele w odniesieniu do użyteczności. Zatwierdzenie etapu pierwszego obejmuje zapis akceptacji portalu przez służbę archiwalną, potwierdzenie przez sponsora zgodności liczby skanów z umową oraz akceptację modelu wsparcia przez zespół operacyjny, gdy zostaną zapewnione środki na zatrudnienie pracowników. Sprzeciw zapisuje się wraz z warunkami, zamiast pozwalać na bezterminowe blokowanie decyzji: zespół operacyjny podpisuje dokument z warunkiem zatrudnienia personelu i określonym terminem. Zapisane zatwierdzenie chroni wszystkich w przyszłości, ponieważ spory o to, co zaakceptowano osiemnaście miesięcy wcześniej, rozstrzyga się na podstawie podpisanych kryteriów i dowodów, a nie pamięci.
+Oceń zatwierdzenie po tym, czy datowane podpisy od każdego posiadacza prawa akceptacji łączą się z dowodami kryteriów.
 
-Oceń zatwierdzenie pod kątem tego, czy do dowodów spełnienia kryteriów dołączono datowane podpisy wszystkich osób mających prawo do akceptacji.
+### Gotowość do przekazania potwierdza się próbą, a nie zakłada
 
-### Gotowość do przekazania jest potwierdzana, a nie zakładana
+**Gotowość do przekazania potwierdza się próbą, a nie zakłada**: Walidacja gotowości do przekazania sprawdza, czy zespół odbierający lub kolejna faza potrafi faktycznie przejąć obowiązki. Przekazanie portalu nie przechodzi gotowości z dwóch powodów: nieobsadzonych stanowisk operatorów oraz nieuzgodnionego formatu metadanych do wzbogacania w fazie drugiej. Walidacja gotowości wykorzystuje listy kontrolne oraz próby generalne: personel operacyjny przechodzi podręcznik wsparcia portalu, a zespół fazy drugiej wczytuje próbną partię metadanych w uzgodnionym formacie. Wykryte luki stają się warunkami zamknięcia z właścicielami i datami, eskalowanymi do sponsora, gdy blokują przekazanie. Ogłaszanie gotowości do przekazania wyłącznie na podstawie ukończenia po stronie dostawcy po cichu przerzuca ryzyko na operacje, gdzie wypływa jako awaria usługi przypisana niewłaściwemu zespołowi.
 
-**Gotowość do przekazania jest potwierdzana, a nie zakładana**: Potwierdzenie gotowości do przekazania sprawdza, czy zespół przejmujący albo kolejny etap faktycznie może przejąć pracę. Portal nie jest gotowy do przekazania z dwóch powodów: nieobsadzonych stanowisk operatorów i nieuzgodnionego formatu metadanych dla wzbogacania w etapie drugim. Gotowość potwierdza się za pomocą list kontrolnych i prób: pracownicy operacyjni uruchamiają procedurę wsparcia portalu, a zespół etapu drugiego przetwarza przykładową partię metadanych w uzgodnionym formacie. Wykryte braki stają się warunkami zamknięcia z przypisanymi osobami odpowiedzialnymi i terminami. Jeśli blokują przekazanie, sprawę eskaluje się do sponsora. Ogłoszenie gotowości wyłącznie na podstawie deklaracji dostawcy niewidocznie przenosi ryzyko na zespół operacyjny, gdzie później ujawnia się ono jako awaria usługi przypisywana niewłaściwemu zespołowi.
+Oceń gotowość po tym, czy odbiorcy wykonali pracę na próbie, a nie po tym, czy przekazano dokumenty.
 
-Oceń gotowość pod kątem tego, czy odbiorcy przećwiczyli pracę, a nie tylko otrzymali dokumenty.
+### Zamknięcie kończy zakupy, finanse, zasoby i uczenie się
 
-### Zamknięcie kończy działania zakupowe, finansowe, dotyczące zasobów i wyciągniętych wniosków
+**Zamknięcie kończy zakupy, finanse, zasoby i uczenie się**: Zakończenie działań domyka każdy otwarty wątek: umowy dostawców rozliczone ostateczną akceptacją i płatnością, konta finansowe uzgodnione z wykonaniami wobec linii bazowej, zasoby zwolnione z podziękowaniem i kompletnymi zapisami, a wnioski z doświadczeń zebrane, dopóki pamięć jest świeża. Zamknięcie cyfryzacji rozlicza faktury za skanowanie wobec zaakceptowanych partii, zwalnia umowę skanera, archiwizuje zapisy projektu w dostępny sposób oraz prowadzi retrospektywę, której działania zasilają zasoby procesów organizacyjnych fazy drugiej. Otwarte wątki zostawione przy zamknięciu stają się później drogą archeologią. Lista kontrolna zamknięcia będąca własnością kierownika projektu, przejrzana na spotkaniu zatwierdzającym, zapewnia, że projekt kończy się jako zarządzane zakończenie zamiast rozproszenia zespołu, gdy luźne końce wystawiają faktury jeszcze przez lata.
 
-**Zamknięcie kończy działania zakupowe, finansowe, dotyczące zasobów i wyciągniętych wniosków**: Zakończenie działań oznacza zamknięcie wszystkich otwartych spraw: rozliczenie umów z dostawcami na podstawie końcowej akceptacji i płatności, uzgodnienie kont finansowych i porównanie rzeczywistych wartości z linią bazową, zwolnienie zasobów z podziękowaniami i kompletną dokumentacją oraz zebranie wniosków, póki pamięć jest świeża. Zamknięcie digitalizacji rozlicza faktury za skanowanie w odniesieniu do zaakceptowanych partii, kończy umowę na skaner, archiwizuje dokumentację projektu w dostępnym miejscu i przeprowadza retrospektywę, której działania zasilają organizacyjne zasoby procesów na potrzeby etapu drugiego. Otwarte sprawy pozostawione przy zamknięciu stają się później kosztownym dochodzeniem. Lista kontrolna zamknięcia, której właścicielem jest kierownik projektu i którą omawia się na spotkaniu zatwierdzającym, zapewnia zakończenie projektu w sposób uporządkowany, zamiast rozproszenia zespołu i ciągnących się latami nierozliczonych spraw.
+Oceń zamknięcie po tym, czy umowy, konta, zasoby, zapisy i wnioski wykazują status zakończony wraz z właścicielami.
 
-Oceń zamknięcie pod kątem tego, czy umowy, konta, zasoby, dokumentacja i wnioski mają status zakończonych oraz przypisane osoby odpowiedzialne.
+## Zamykanie umów, archiwów i wniosków z doświadczeń
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o dopiero co wykonanej czynności. Otwórz ponownie listę kontrolną zamknięcia etapu i zapis zatwierdzenia, a następnie porównaj w tych samych polach wartości sprzed decyzji, podjętą decyzję i wartości po niej. Sprawdź również trwałość zapisu, a nie tylko natychmiastowy rezultat: porozumienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy szybkim sprawdzeniu, a wyjdą na jaw podczas kolejnego przeglądu. Przyjrzyj się też powiązanym elementom. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazuje aktualną wersję. Zapisz dokładne sprawdzone źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód, a w zadaniach sytuacyjnych dowody pomagają wybrać właściwą opcję, gdy dwie brzmią użytecznie, lecz tylko jedna odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Zamknij pierwszą fazę cyfryzacji wobec pisemnych kryteriów, z walidacją gotowości przekazania dla operacji i fazy drugiej.
 
-## Jak to działa w praktyce
-
-Zamknij etap pierwszy digitalizacji na podstawie zapisanych kryteriów i potwierdź gotowość do przekazania do operacji oraz etapu drugiego.
-
-1. Zapisz kryteria zamknięcia dla każdego rodzaju produktu, odróżniając ukończenie etapu od ukończenia programu.
-2. Sprawdź każde kryterium na podstawie dowodów i przed spotkaniem zatwierdzającym wymień braki wraz z osobami odpowiedzialnymi.
-3. Przeprowadź próbę obsługi portalu z zespołem przejmującym oraz sprawdź próbkę metadanych z zespołem etapu drugiego.
-4. Uzyskaj datowane zatwierdzenie od sponsora, zespołu operacyjnego i przedstawicieli użytkowników w odniesieniu do dowodów spełnienia kryteriów.
-5. Rozlicz umowę z dostawcą i płatności na podstawie zaakceptowanych partii, uzgodnij końcowe konta i zwolnij zasoby.
-6. Zarchiwizuj dokumentację, przeprowadź retrospektywę i przekaż wnioski do organizacyjnych zasobów procesów.
+1. Napisz kryteria zamknięcia fazy dla każdego typu produktu dostarczalnego, odróżniając ukończenie fazy od ukończenia programu.
+2. Zweryfikuj każde kryterium na dowodach i wypisz luki z właścicielami przed spotkaniem zatwierdzającym.
+3. Przećwicz obsługę portalu z zespołem odbierającym i przetestuj próbkę metadanych z zespołem fazy drugiej.
+4. Uzyskaj datowane zatwierdzenie od sponsora, operacji i przedstawicieli użytkowników wobec dowodów kryteriów.
+5. Rozlicz umowę dostawcy oraz płatności wobec zaakceptowanych partii, uzgodnij konta końcowe i zwolnij zasoby.
+6. Zarchiwizuj zapisy, przeprowadź retrospektywę oraz przenieś wnioski do zasobów procesów organizacyjnych.
 
 ```text
-lista kontrolna zamknięcia (wyciąg, etap 1)
-spełnione kryteria: zaakceptowana liczba skanów, uruchomiony portal, liczba usterek poniżej progu
-warunki: obsadzić 2 stanowiska operatorów do 2. miesiąca, uzgodnić format metadanych do 30. dnia
-zatwierdzenie: sponsor podpisał, zespół operacyjny podpisał z warunkiem zatrudnienia, użytkownicy zaakceptowali
-próba przekazania: uruchomiono procedurę wsparcia, zespół etapu 2 przetworzył próbkę metadanych
-zakończone działania: rozliczono dostawcę, uzgodniono konta, zarchiwizowano dokumentację, przeprowadzono retrospektywę
+closure checklist (extract, phase 1)
+criteria met: scanning volumes accepted, portal live, defects below threshold
+conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
+approval: sponsor signed, operations signed with staffing condition, users accepted
+transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
+concluded: supplier settled, accounts reconciled, records archived, retrospective held
 ```
 
-Lista kontrolna przedstawia zamknięcie jako weryfikację, a nie ceremonię. Warunki są jednoznaczne i opatrzone terminami, więc ryzyko związane z zatrudnieniem pracowników operacyjnych ma właściciela, zanim presja związana z uruchomieniem usługi osiągnie szczyt. Próba przekazania dowodzi, że odbiorcy potrafią obsługiwać portal i przetwarzać dane, czego same dokumenty nie potwierdzą. Zamknięcie finansów i zakupów jest ujęte obok zatwierdzenia, co zapobiega częstej sytuacji, w której formalnie zamknięty projekt przez lata generuje faktury i wnioski o dokumentację.
+Lista kontrolna pokazuje zamknięcie jako weryfikację zamiast ceremonii. Warunki są jawne i datowane, więc ryzyko obsady operacyjnej ma właściciela, zanim urośnie presja po uruchomieniu. Próba przekazania dowodzi, że odbiorcy potrafią obsługiwać i konsumować dane, czego same dokumenty nigdy nie dowodzą. Zakończenie finansowe i zakupowe stoi obok zatwierdzenia, zapobiegając częstemu ogonowi, gdy zamknięty projekt generuje faktury i zapytania o dokumenty przez lata.
 
 | Element zamknięcia | Dowód | Status |
 |---|---|---|
-| Produkty | Zaakceptowane wolumeny, działający portal | Kryteria spełnione |
-| Przekazanie | Próba z udziałem odbiorców | 2 warunki z terminami |
-| Rozliczenie | Rozliczony dostawca i konta | Zakończono, zapisano wnioski |
+| Produkty dostarczalne | Zaakceptowane wolumeny, działający portal | Kryteria spełnione |
+| Przekazanie | Próba z odbiorcami | 2 warunki z datami |
+| Rozliczenie końcowe | Dostawca i konta rozliczone | Zakończone, wnioski zapisane |
 
-## Częste pułapki
+## Typowe błędy do uniknięcia
 
-- **Ogłoszenie ukończenia bez weryfikacji.** Deklaracje dostawcy i optymizm sponsora zastępują sprawdzenie kryteriów.
-- **Zatwierdzenie bez dowodów.** Podpisy niepowiązane z kryteriami nikogo nie chronią w późniejszych sporach.
-- **Założenie gotowości do przekazania.** Odbiorcy, którzy odkrywają braki podczas przekazania, zmieniają zamknięcie w awarię usługi.
-- **Pozostawienie spraw bez zakończenia przy rozproszeniu zespołu.** Otwarte umowy i konta generują faktury długo po odejściu zespołu.
-- **Pominięcie wniosków.** Wartość retrospektywy zanika w ciągu kilku tygodni, a kolejny etap powtarza błędy.
+- **Ukończenie przez ogłoszenie.** Deklaracje dostawcy i optymizm sponsora zastępują weryfikację kryteriów.
+- **Zatwierdzenie bez dowodów.** Podpisy oderwane od kryteriów nikogo nie chronią w późniejszych sporach.
+- **Przekazanie założone jako gotowe.** Odbiorcy odkrywający luki przy przekazaniu zamieniają zamknięcie w awarię usługi.
+- **Luźne końce przy rozproszeniu zespołu.** Otwarte umowy i konta wystawiają faktury długo po odejściu zespołu.
+- **Pominięte wnioski.** Wartość retrospektywy wietrzeje w ciągu tygodni, podczas gdy kolejna faza powtarza błędy.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Ustrukturyzowana sekwencja zamknięcia projektu i przekazania",
+  "caption": "Zapewnienie formalnej akceptacji, czystego zamknięcia umów, przekazania do operacji oraz zarchiwizowania wniosków.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Formalna akceptacja",
+      "sub": "Weryfikacja kryteriów"
+    },
+    {
+      "id": "ops",
+      "label": "Przekazanie",
+      "sub": "Przejście do operacji"
+    },
+    {
+      "id": "proc",
+      "label": "Zamknięcie umów",
+      "sub": "Płatności końcowe i zwolnienie"
+    },
+    {
+      "id": "ll",
+      "label": "Archiwum i wnioski",
+      "sub": "Aktualizacja zasobów org."
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Potwierdzenie akceptacji",
+      "note": "Uzyskaj podpisaną akceptację produktów dostarczalnych od sponsora lub klienta wobec uzgodnionych kryteriów.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Przekazanie własności",
+      "note": "Przekaż czysto dokumentację, instrukcje operacyjne i odpowiedzialność wsparcia zespołowi operacyjnemu.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Zamknięcie zakupów i zespołu",
+      "note": "Rozlicz faktury dostawców, zarchiwizuj zapisy i formalnie zwolnij członków zespołu.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Uchwycenie wniosków",
+      "note": "Zapisz sukcesy, pułapki oraz metryki AI i procesowe w repozytorium wniosków z doświadczeń.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
-- Zdefiniuj kryteria zamknięcia dla każdego produktu, zanim ogłosisz ukończenie.
-- Zapisz akceptację każdej osoby mającej prawo zatwierdzenia, odnosząc ją do dowodów spełnienia kryteriów.
-- Potwierdź gotowość do przekazania przez próbę z odbiorcami, zapisując braki jako warunki z terminami.
-- Zakończ zakupy, finanse, sprawy zasobów, dokumentację i wnioski, korzystając z jednej listy kontrolnej.
+:::predict Projekt kończy ostatni kamień milowy techniczny i zespół świętuje, jednak dwie umowy z dostawcami pozostają otwarte, a zespół operacyjny nigdy nie otrzymał instrukcji obsługi. Czy projekt jest zamknięty?
+Nie. Formalne zamknięcie wymaga **podpisanej akceptacji klienta**, ukończonego **przekazania do operacji**, **zamkniętych zamówień** i płatności końcowych, **zwolnionych zasobów zespołu**, zarchiwizowanych zapisów projektu oraz udokumentowanych **wniosków z doświadczeń**.
+:::
 
-## Podsumowanie
+:::warning Przeprowadzaj zamknięcie nawet dla anulowanych projektów
+Jeśli sponsor przedwcześnie kończy projekt, ponieważ zmieniły się zewnętrzne warunki rynkowe, nadal przeprowadź formalne zamknięcie, aby zarchiwizować produkty prac, czysto rozliczyć zobowiązania dostawców, zapisać powód decyzji o zatrzymaniu oraz właściwie zwolnić personel.
+:::
 
-- Kryteria zamknięcia uzgadnia się przed ogłoszeniem ukończenia: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Zatwierdzenie interesariuszy zapisuje się w odniesieniu do kryteriów: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Gotowość do przekazania jest potwierdzana, a nie zakładana: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Zamknięcie kończy działania zakupowe, finansowe, dotyczące zasobów i wyciągniętych wniosków: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Przeprowadź listę kontrolną zamknięcia etapu i zapis zatwierdzenia w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która jedynie sprawia wrażenie aktywności.
+### Systematyczne audytowanie gotowości zamknięcia
+
+Stosuj krótką listę kontrolną zamknięcia obejmującą akceptację produktów dostarczalnych, rozstrzygnięcie otwartych usterek, szkolenia operacji, rozliczenie faktur dostawców, zamknięcie umów, indeksację archiwum, odebranie dostępów, podziękowanie zespołowi oraz zebranie wniosków z doświadczeń. Jawne przejście każdej pozycji zapobiega powrotowi wiszących obciążeń czy niczyich prac wsparcia miesiące po starcie.
+
+### Zamknięcie fazy pierwszej z datowanymi warunkami przekazania
+
+Kierownik projektu jest właścicielem listy kontrolnej zamknięcia fazy oraz pakietu dowodów. Sponsor jest właścicielem decyzji akceptacji biznesowej, operacje archiwum są właścicielem gotowości operacyjnej, a lider fazy drugiej jest właścicielem akceptacji przekazania metadanych. Deklaracja dostawcy, że skanowanie jest ukończone, nie wystarcza: sponsor weryfikuje zaakceptowane wolumeny skanów wobec dowodów umowy, użytkownicy potwierdzają rezultat portalu, a operacje ćwiczą podręcznik wsparcia. Format metadanych musi zostać uzgodniony, a próbna partia wczytana przez fazę drugą, zanim przekazanie zostanie nazwane gotowym. Każdy wyjątek zapisuje się jako warunek z właścicielem i datą, zamiast ukrywać go w ogólnym zatwierdzeniu.
+
+Pakiet zatwierdzający zapisuje, że sponsor podpisał, użytkownicy zaakceptowali, a operacje podpisały z warunkiem obsady. Dwa stanowiska operatorów pozostają wymagalne do drugiego miesiąca, a format metadanych pozostaje wymagalny do 30. dnia. Operacje raportują dowody obsady oraz próby; lider fazy drugiej zapisuje, czy próbka importuje się w uzgodnionym formacie; zakupy i finanse zapisują zaakceptowane partie, końcowe uzgodnienie faktur oraz rozliczenie dostawcy. Kierownik projektu zamyka fazę pierwszą dopiero wtedy, gdy pisemne kryteria są spełnione albo upoważniony zatwierdzający zaakceptował każdy datowany warunek. Właściciel przekazania potwierdza ścieżkę wsparcia, dostępy, lokalizację zapisów oraz kontakt eskalacyjny. Końcowy audyt sprawdza, czy zapisy projektu są zindeksowane, konta uzgodnione, zasoby zwolnione, a działania z retrospektywy przypisane, zanim zespół się rozejdzie. Jeśli warunek mija swoją datę, sponsor przegląda wpływ i własność zamiast pozwalać, by niepełne przekazanie po cichu stało się codzienną praktyką.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Zdefiniować kryteria zamknięcia dla każdego produktu dostarczalnego przed zgłoszeniem ukończenia.
+- Zapisać zatwierdzenie akceptacji od każdego posiadacza prawa wobec dowodów kryteriów.
+- Zwalidować przekazanie przez próbę z odbiorcami, z lukami jako datowanymi warunkami.
+- Zakończyć zakupy, finanse, zasoby, zapisy i wnioski na jednej liście kontrolnej.
+:::

@@ -1,92 +1,121 @@
 ---
 id: pmp-l-prc-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: pl
 title: "Planowanie i zarządzanie harmonogramem: opracowanie i ustalenie bazowe"
-summary: "Przygotuj harmonogram zgodnie z wybranym podejściem, oszacuj zadania i ustal plan bazowy."
+summary: "Przygotuj harmonogram dla wybranego podejścia, oszacuj zadania i ustal bazę planu."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Zarząd portu planuje rozbudowę terminalu obejmującą prace budowlane, zakup dźwigów oraz nowy system operacyjny. Prace budowlane podlegają oknom pogodowym i tabelom pływów. Produkcja dźwigów ma zająć 30 tygodni. Zespół oprogramowania pracuje w przyrostach zwinnych, lecz musi zintegrować się ze sztywnymi datami uruchomienia. Kierownik programu musi zbudować jeden harmonogram szanujący predykcyjny szkielet, oszacować zadania na dowodach, skoordynować prace z operacjami portowymi oraz sąsiednim projektem pogłębiania i ustalić bazę harmonogramu, aby późniejsze odchylenia miały wobec czego uczciwie się mierzyć.
+:::
 
-Zarząd portu planuje rozbudowę terminalu obejmującą roboty budowlane, zakup suwnic i nowy system operacyjny. Roboty budowlane zależą od okien pogodowych i tabel pływów. Czas realizacji suwnic wynosi osiemnaście miesięcy. Zespół programistyczny pracuje w iteracjach agile, ale musi integrować system w ustalonych terminach odbioru technicznego. Kierownik programu musi opracować jeden harmonogram, który respektuje predykcyjne ramy, opiera szacunki zadań na dowodach, koordynuje prace z operacjami portowymi i sąsiednim projektem pogłębiania oraz ustala plan bazowy, aby późniejsze odchylenia można było rzetelnie mierzyć.
+## Budowanie i bazowanie harmonogramu projektu
 
-## Co trzeba wiedzieć
+### Przygotowanie harmonogramu podąża za podejściem rozwojowym
 
-### Przygotowanie harmonogramu zależy od podejścia do wytwarzania
+**Przygotowanie harmonogramu podąża za podejściem rozwojowym**: Przygotowanie harmonogramu zaczyna się od podejścia wybranego dla każdego komponentu. Prace budowlane dostają sieć predykcyjną wspartą ograniczeniami pływów i pogody. Dźwigi dostają kamienie milowe zakupów odliczane wstecz od czasu produkcji. Przyrosty oprogramowania dostają plany iteracji przypięte do dat integracji zamiast udawania, że zakres funkcji jest stały na kwartały naprzód. Spójność hybrydowa bierze się ze szwów: wydarzenia integracji oprogramowania wyrównują się z datami dostawy dźwigów i gotowości nabrzeża w szkielecie. Jeden artefakt harmonogramu niesie wszystkie trzy rytmy z ich różnymi horyzontami planistycznymi, szczegółowy w bliskim terminie i na poziomie kamieni milowych dalej. Wymuszanie jednolitej szczegółowości wszędzie marnuje wysiłek planowania na odległe oprogramowanie i niedostatecznie zabezpiecza prace zależne od pogody, gdzie daty nie wybaczają.
 
-**Przygotowanie harmonogramu zależy od podejścia do wytwarzania**: Przygotowanie harmonogramu rozpoczyna się od wybranego podejścia dla każdego komponentu. Roboty budowlane otrzymują predykcyjną sieć zależności uwzględniającą pływy i pogodę. Kamienie milowe zakupów suwnic wyznacza się wstecz od czasu realizacji produkcji. Przyrosty oprogramowania otrzymują plany iteracji zakotwiczone w terminach integracji, zamiast zakładać, że zakres funkcji jest ustalony na kwartały naprzód. Spójność podejścia hybrydowego zapewniają punkty styku: zdarzenia integracji oprogramowania są zgodne z terminami dostawy suwnic i gotowości nabrzeża w głównym harmonogramie. Jeden artefakt harmonogramu obejmuje wszystkie trzy rytmy i ich różne horyzonty planowania, ze szczegółami dla najbliższego okresu oraz poziomem kamieni milowych dla dalszych terminów. Wymuszanie jednakowego poziomu szczegółowości wszędzie marnuje wysiłek na odległe prace programistyczne i niedostatecznie zabezpiecza roboty zależne od pogody, których terminy są nieubłagane.
+Oceń przygotowanie po tym, czy rytm harmonogramu każdego komponentu odpowiada jego podejściu, a szwy wyrównują się z datami szkieletu.
 
-Oceniaj przygotowanie, sprawdzając, czy rytm harmonogramu każdego komponentu odpowiada jego podejściu, a punkty styku są zgodne z terminami w głównym harmonogramie.
+### Szacowanie wykorzystuje punkty odniesienia, historię i trzy punkty
 
-### Szacowanie wykorzystuje wartości porównawcze, historię i trzy punkty
+**Szacowanie wykorzystuje punkty odniesienia, historię i trzy punkty**: Szacunki zadań łączą czasy trwania czynności, zależności, kamienie milowe i tam, gdzie to właściwe, punkty historyjek, zakotwiczone w danych historycznych oraz punktach odniesienia. Zespół portowy porównuje montaż dźwigów z dwoma porównywalnymi terminalami i stosuje szacunki trzypunktowe tam, gdzie niepewność jest szeroka. Pakiet o optymistycznym 10, najbardziej prawdopodobnym 14 i pesymistycznym 18 tygodniach szacuje się jako `(10 + 4 * 14 + 18) / 6`, co daje 14 tygodni. Historyczne wskaźniki przestojów przez pływy korygują czasy prac budowlanych zamiast zostawiać pogodę jako słowne zastrzeżenie. Szacunki zapisane z ich podstawą pozwalają późniejsze odchylenie zdiagnozować jako błąd szacowania, opóźnienie wykonania albo zmianę zakresu, czyli trzy przyczyny wymagające trzech różnych reakcji.
 
-**Szacowanie wykorzystuje wartości porównawcze, historię i trzy punkty**: Szacunki zadań łączą czas trwania działań, zależności, kamienie milowe oraz, tam gdzie to właściwe, punkty historyjek. Powinny opierać się na danych historycznych i wartościach porównawczych. Zespół portowy porównuje montaż suwnic z dwoma podobnymi terminalami i stosuje szacunki trzypunktowe tam, gdzie niepewność jest duża. Dla pakietu o czasie optymistycznym 10 tygodni, najbardziej prawdopodobnym 14 tygodni i pesymistycznym 18 tygodni szacunek wynosi (10 + 4 razy 14 + 18) podzielone przez 6, czyli 14 tygodni. Historyczne wskaźniki przestojów związanych z pływami korygują czas robót budowlanych, zamiast pozostawiać pogodę jako ustne zastrzeżenie. Zapisanie podstawy szacunków pozwala później rozpoznać, czy odchylenie wynika z błędu szacowania, opóźnienia realizacji czy zmiany zakresu. Każda z tych trzech przyczyn wymaga innej reakcji.
+Oceń szacunki po tym, czy podstawa, źródło historyczne i wartości trzypunktowe są zapisane dla każdego istotnego zadania.
 
-Oceniaj szacunki, sprawdzając, czy dla każdego istotnego zadania zapisano podstawę, źródło historyczne i wartości trzech punktów.
+### Zależności i koordynacja ujawniają realne ograniczenia
 
-### Zależności i koordynacja ujawniają rzeczywiste ograniczenia
+**Zależności i koordynacja ujawniają realne ograniczenia**: Tworzenie harmonogramu oznacza układanie kolejności według zależności, w tym zewnętrznych: przekazania kanału przez projekt pogłębiania, zamknięć nabrzeży przez operacje portowe oraz przekładek mediów należących do miasta. Spotkania koordynacyjne z operacjami ustalają okna zamknięć, zanim sieć stwardnieje wokół życzeń. Montaż czeka zarówno na dostawę statkiem dźwigów, jak i na równoległe wzmocnienie nabrzeża. Linia bazowa umieszcza obu poprzedników w 36. tygodniu. Poślizg na którejkolwiek gałęzi może wtedy przesunąć start montażu, więc przypisz każdej gałęzi właściciela i monitoruj obie. Wczesna uczciwość w sprawie zależności zamienia późniejsze niespodzianki w monitorowane ryzyka ze wskazanymi już właścicielami.
 
-**Zależności i koordynacja ujawniają rzeczywiste ograniczenia**: Opracowanie harmonogramu wymaga ustalenia kolejności na podstawie zależności, w tym zewnętrznych: przekazania kanału przez projekt pogłębiania, zamknięć nabrzeża na potrzeby operacji portowych oraz zmian przebiegu instalacji należących do miasta. Spotkania koordynacyjne z operacjami ustalają okna zamknięć, zanim sieć zależności zostanie oparta na życzeniowych założeniach. Łańcuch zależności montażu suwnic nie pozostawia marginesu: produkcja, transport morski, wzmocnienie nabrzeża, montaż i odbiór techniczny. Przedstawienie tego łańcucha ujawnia, że prace przy nabrzeżu wyznaczają tempo, więc tam należy skupić uwagę kierownictwa i rezerwę, zamiast rozdzielać je równomiernie. Wczesne uczciwe określenie zależności zamienia późniejsze niespodzianki w monitorowane ryzyka z przypisanymi właścicielami.
+Oceń sieć po tym, czy zależności zewnętrzne niosą właścicieli oraz daty potwierdzone przez tych właścicieli.
 
-Oceniaj sieć zależności, sprawdzając, czy zależności zewnętrzne mają właścicieli i potwierdzone przez nich terminy.
+### Bazowanie zamraża odniesienie, wobec którego mierzy się odchylenia
 
-### Plan bazowy ustala punkt odniesienia do pomiaru odchyleń
+**Bazowanie zamraża odniesienie, wobec którego mierzy się odchylenia**: Ustalenie linii bazowej harmonogramu zapisuje zatwierdzone daty jako odniesienie dla wyników, po uzgodnieniu przez interesariuszy kamieni milowych i własności zapasu czasu. Baza portowa obejmuje tydzień dostawy dźwigów, bramkę gotowości nabrzeża oraz wydarzenia integracji oprogramowania, zwersjonowane i przekazane operacjom oraz sąsiedniemu projektowi. Realizacja zarządza następnie wobec linii bazowej za pomocą planu zarządzania harmonogramem określającego rytm aktualizacji, progi odchyleń i ścieżki zmian. Bez linii bazowej każda rozmowa o prognozie renegocjuje to, co obiecano. Z nią poślizg jest liczbą z przyczyną, zużycie zapasu czasu jest widoczną wspólną własnością, a warianty odzyskiwania dają się wycenić wobec pierwotnego zobowiązania.
 
-**Plan bazowy ustala punkt odniesienia do pomiaru odchyleń**: Ustalenie planu bazowego harmonogramu polega na zapisaniu zatwierdzonych terminów jako punktu odniesienia do oceny wyników, po uzgodnieniu kamieni milowych i odpowiedzialności za rezerwy czasowe przez interesariuszy. Plan bazowy portu obejmuje tydzień dostawy suwnic, bramkę gotowości nabrzeża i zdarzenia integracji oprogramowania. Ma numer wersji i jest przekazywany zespołowi operacji oraz sąsiedniemu projektowi. Podczas realizacji prace prowadzi się w odniesieniu do planu bazowego, zgodnie z planem zarządzania harmonogramem określającym częstotliwość aktualizacji, progi odchyleń i ścieżki wprowadzania zmian. Bez planu bazowego każda rozmowa o prognozie ponownie otwiera negocjacje dotyczące obietnic. Z planem bazowym opóźnienie ma wartość i przyczynę, wykorzystanie rezerwy czasowej jest widoczne jako wspólny zasób, a opcje naprawcze można wycenić względem pierwotnego zobowiązania.
+Oceń bazowanie po tym, czy zatwierdzone daty kamieni milowych są zwersjonowane, udostępnione stronom zależnym i objęte kontrolą zmian.
 
-Oceniaj ustalenie planu bazowego, sprawdzając, czy zatwierdzone terminy kamieni milowych mają wersje, są udostępnione stronom zależnym i podlegają kontroli zmian.
+## Mapowanie ścieżki krytycznej i kamieni milowych
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wykonanym działaniu. Otwórz ponownie zapis planu bazowego harmonogramu wraz z szacunkami i zależnościami, a następnie porównaj w tych samych polach wartość przed zmianą, podjętą decyzję i wartość po zmianie. Sprawdź również trwałość rezultatu, a nie tylko natychmiastowy efekt: ustalenie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka interesariusza przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a zawieść przy kolejnym przeglądzie. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez odtwarzania toku rozumowania. Ten nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód, a w pytaniach scenariuszowych dowody pomagają wybrać właściwą odpowiedź, gdy dwie opcje wydają się pomocne, ale tylko jedna pasuje do określonego celu, ograniczenia i etapu cyklu życia projektu.
+Zbuduj i zbazuj harmonogram rozbudowy terminalu dla prac budowlanych, dźwigów i przyrostów oprogramowania.
 
-## Jak to działa w praktyce
-
-Opracuj i ustal plan bazowy harmonogramu rozbudowy terminalu, obejmującego roboty budowlane, suwnice i przyrosty oprogramowania.
-
-1. Zaplanuj rytm każdego komponentu zgodnie z podejściem, stosując szczegóły dla najbliższego okresu i kamienie milowe dla dalszych terminów.
-2. Oszacuj istotne zadania na podstawie wartości porównawczych i historii, a przy dużej niepewności zapisz trzy wartości.
-3. Ułóż zależności, w tym przekazanie kanału po pogłębianiu, zamknięcia nabrzeża i zmiany przebiegu instalacji, z terminami potwierdzonymi przez właścicieli.
-4. Prześledź łańcuch montażu suwnic, znajdź poprzednik wyznaczający tempo i skup tam rezerwę oraz uwagę.
-5. Uzgodnij kamienie milowe i odpowiedzialność za rezerwę czasową z interesariuszami, a następnie ustal plan bazowy i nadaj harmonogramowi wersję.
-6. Opublikuj plan zarządzania harmonogramem: częstotliwość aktualizacji, progi odchyleń i ścieżkę wprowadzania zmian.
+1. Zaplanuj rytm każdego komponentu według podejścia, ze szczegółowym bliskim horyzontem i poziomem kamieni milowych dalej.
+2. Oszacuj istotne zadania z punktów odniesienia i historii, stosując wartości trzypunktowe tam, gdzie niepewność jest szeroka.
+3. Ułóż zależności obejmujące przekazanie pogłębiania, zamknięcia nabrzeży i przekładki mediów z datami potwierdzonymi przez właścicieli.
+4. Prześledź łańcuch dźwigów, aby znaleźć poprzednika narzucającego tempo, i skoncentruj tam rezerwę oraz uwagę.
+5. Uzgodnij kamienie milowe i własność zapasu czasu z interesariuszami, a następnie zbazuj i zwersjonuj harmonogram.
+6. Opublikuj plan zarządzania harmonogramem: rytm aktualizacji, progi odchyleń i ścieżkę zmian.
 
 ```text
-wyciąg z planu bazowego harmonogramu
-roboty przy nabrzeżu: predykcyjna sieć zależności, okna pływów, kamień milowy w tygodniu 40
-łańcuch suwnic: produkcja 30 tygodni, transport 6, gotowość nabrzeża w tygodniu 34, montaż w tygodniach 38 do 44
-bramka odbioru technicznego: tydzień 48, uzgodniona z operacjami portowymi
-oprogramowanie: przyrost co 3 tygodnie, zdarzenie integracji w tygodniu 44
-przykład trzech punktów: (10 + 4x14 + 18) / 6 = 14 tygodni
-wersja planu bazowego 1.0, powiadomiono zależny projekt pogłębiania
+schedule baseline extract
+civil berth works: predictive network, tide windows, milestone week 40
+cranes: manufacture ends week 30, shipment ends week 36
+parallel quay reinforcement: ready week 36
+erect weeks 36 to 42, then commission through week 44
+commissioning gate: week 48, shared with port operations
+software: increments every 3 weeks, integration event week 44
+three point example: (10 + 4x14 + 18) / 6 = 14 weeks
+baseline version 1.0, dependent dredging project notified
 ```
 
-Wyciąg z planu bazowego pokazuje, jak planowanie hybrydowe działa jako jeden artefakt. Szczegóły agile dla oprogramowania obejmują najbliższy okres, a zdarzenie integracji jest powiązane z łańcuchem suwnic, więc żadna ze stron nie ignoruje odmiennego rytmu drugiej. Obliczenie trzypunktowe zapisano wraz z danymi wejściowymi, dzięki czemu szacunek czternastu tygodni można skontrolować po uzyskaniu rzeczywistych wyników. Powiadomienie sąsiedniego projektu pogłębiania o planie bazowym zmienia koordynację z późnego odkrycia w zarządzaną zależność.
+Wyciąg z bazy pokazuje planowanie hybrydowe działające jako jeden artefakt. Szczegółowość zwinnego oprogramowania pozostaje w bliskim horyzoncie, podczas gdy jego wydarzenie integracyjne spina się z łańcuchem dźwigów, dzięki czemu żadna ze stron nie udaje, że rytm drugiej nie istnieje. Wyliczenie trzypunktowe jest zapisane ze swoimi danymi wejściowymi, czyniąc czternastotygodniowy szacunek audytowalnym, gdy nadejdą wykonania. Powiadomienie sąsiedniego projektu pogłębiania przy bazowaniu zmienia koordynację z późniejszego odkrycia w zarządzaną zależność.
 
-| Komponent | Rytm | Kluczowy punkt odniesienia |
+| Komponent | Rytm | Główna kotwica |
 |---|---|---|
-| Roboty budowlane | Predykcyjna sieć zależności | Kamień milowy pływów w tygodniu 40 |
-| Suwnice | Kamienie milowe zakupów | Gotowość nabrzeża w tygodniu 34 |
-| Oprogramowanie | Przyrosty co 3 tygodnie | Integracja w tygodniu 44 |
+| Prace budowlane | Sieć predykcyjna | Kamień milowy pływów tydzień 40 |
+| Dźwigi | Kamienie milowe zakupów | Transport i gotowość nabrzeża tydzień 36 |
+| Oprogramowanie | Przyrosty co 3 tygodnie | Integracja tydzień 44 |
 
-## Częste pułapki
+## Pułapki realizacyjne do obserwacji
 
-- **Jednakowy poziom szczegółowości wszędzie.** Oprogramowanie jest nadmiernie planowane w odległym horyzoncie, roboty zależne od pogody są niedostatecznie zabezpieczone, a wysiłek marnuje się na oba sposoby.
-- **Szacunki bez podstawy.** Późniejsze odchylenia stają się niemożliwe do zdiagnozowania, co marnuje czas na rozmowę o działaniach naprawczych.
-- **Założone zależności zewnętrzne.** Niepotwierdzone terminy przekazania od sąsiednich zespołów stają się krytycznymi niespodziankami.
-- **Rezerwa rozdzielona równomiernie.** Poprzedniki wyznaczające tempo wymagają ochrony, a nie równych udziałów dla wszystkich zadań.
-- **Brak planu bazowego.** Opóźnienie staje się kwestią opinii, bo nie ustalono punktu odniesienia do pomiaru.
+- **Jednolita szczegółowość wszędzie.** Odległe oprogramowanie przeplanowane, prace pogodowe niedostatecznie zabezpieczone, wysiłek zmarnowany w obie strony.
+- **Szacunki bez podstawy.** Niemożliwe do zdiagnozowania odchylenie marnuje później rozmowę o odzyskiwaniu planu.
+- **Założone zależności zewnętrzne.** Niepotwierdzone daty przekazania od sąsiadów stają się krytycznymi niespodziankami.
+- **Rezerwa rozłożona po równo.** Poprzednicy narzucający tempo potrzebują ochrony, a nie równych udziałów dla wszystkich zadań.
+- **Brak linii bazowej.** Poślizg staje się opinią, ponieważ niczego nie ustalono do porównań.
 
-## Zakres egzaminu
+:::predict Zadanie C ma 6 dni **zapasu całkowitego (total float)** oraz 2 dni **zapasu swobodnego (free float)**. Opóźnia się o 4 dni. Czy przesuwa się data zakończenia projektu?
+Nie. Ponieważ 4-dniowy poślizg mieści się w 6-dniowym **zapasie całkowitym** zadania C, ogólna data zakończenia projektu pozostaje nienaruszona, choć przekracza 2-dniowy **zapas swobodny** i opóźnia bezpośrednie zadanie następujące o 2 dni.
+:::
 
-- Przygotuj rytmy harmonogramu dla poszczególnych podejść, łącząc je w jednym artefakcie.
-- Szacuj na podstawie historii i wartości porównawczych, zapisując wartości trzypunktowe.
-- Przed ustaleniem planu bazowego potwierdź z właścicielami zewnętrzne zależności i terminy.
-- Ustal plan bazowy zatwierdzonych kamieni milowych, obejmij go kontrolą zmian i przygotuj plan zarządzania.
+:::warning Obserwuj również ścieżki bliskie krytycznym
+Ścieżka mająca zaledwie 1 lub 2 dni zapasu może stać się nową ścieżką krytyczną po drobnym opóźnieniu dostawcy. Monitoruj zarówno czynności o zerowym zapasie, jak i czynności bliskie krytycznym w każdym cyklu raportowym.
+:::
 
-## Podsumowanie
+### Weryfikacja założeń zależności i buforów harmonogramu
 
-- Przygotowanie harmonogramu zależy od podejścia do wytwarzania: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Szacowanie wykorzystuje wartości porównawcze, historię i trzy punkty: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zależności i koordynacja ujawniają rzeczywiste ograniczenia: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Plan bazowy ustala punkt odniesienia do pomiaru odchyleń: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj z planem bazowym harmonogramu, szacunkami i zależnościami według stałej kolejności: obserwuj, podejmij decyzję z odpowiednimi osobami, zapisz ją, a potem zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie opcję, która tylko wygląda na aktywne działanie.
+Przed opublikowaniem zbazowanego harmonogramu podważ optymistyczne czasy trwania historycznymi danymi zespołu oraz szacunkami trzypunktowymi tam, gdzie niepewność jest wysoka. Zweryfikuj, czy wyprzedzenia, opóźnienia, zewnętrzne kamienie milowe dostawców oraz okna zatwierdzeń regulacyjnych znajdują się jawnie na diagramie sieciowym, aby wyliczona ścieżka krytyczna odzwierciedlała rzeczywiste ograniczenia operacyjne.
+
+### Zamknięcie decyzji o zapasie bez przesuwania niewłaściwej daty
+
+Dla sprawdzenia zapasu planista harmonogramu jest właścicielem obliczeń sieciowych, a właściciel czynności potwierdza rzeczywiste zakończenie. Zapisz sześć dni zapasu całkowitego zadania osobno od jego dwóch dni zapasu swobodnego przed zatwierdzeniem jakiejkolwiek reakcji naprawczej. Czterodniowy poślizg zużywa oba dni zapasu swobodnego, więc bezpośredni następnik prognozowany jest o dwa dni później. Ten sam poślizg mieści się w sześciodniowym zapasie całkowitym zadania, pozostawiając dwa dni zapasu całkowitego; przy podanych założeniach sieciowych nie przesuwa to daty zakończenia projektu. Kierownik projektu powinien zaktualizować prognozę następnika, przeliczyć ścieżkę i powiadomić tamtego właściciela, lecz nie powinien raportować końca projektu jako spóźnionego o cztery dni.
+
+Dowodem akceptacji jest datowany wyciąg harmonogramu pokazujący daty bazowe i prognozowane, obie wartości zapasu, czterodniowe odchylenie oraz wynikową datę następnika. Planista zapisuje obliczenie; właściciel zadania potwierdza czas rzeczywisty i pozostały; właściciel następnika potwierdza wpływ na przekazanie. Kierownik sprawdza następnie pozostałe ścieżki i ograniczenia przed opublikowaniem statusu, ponieważ osobne ograniczenie lub zmieniona logika mogłyby zmienić prognozę ukończenia. To rozróżnienie odpowiada również przypadkowi harmonogramu terminalu z lekcji 8b, gdzie 10 dni roboczych zapasu względnego w sieci dla dostawy statkiem i 10-dniowy margines do bramki są różnymi miarami. Cotygodniowa aktualizacja powinna zachowywać linię bazową, pokazywać, który zapas został zużyty, i przypisywać decyzję naprawczą tylko wtedy, gdy przeliczona prognoza zagraża zatwierdzonej bramce.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Przygotowywać rytmy harmonogramu dla każdego podejścia ze spójnymi szwami na jednym artefakcie.
+- Szacować z historii i punktów odniesienia, z zapisanymi wartościami trzypunktowymi.
+- Potwierdzać zależności zewnętrzne z właścicielami i datami przed bazowaniem.
+- Bazować zatwierdzone kamienie milowe pod kontrolą zmian wraz z planem zarządzania.
+:::

@@ -1,91 +1,189 @@
 ---
 id: pmp-l-prc-8b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: pl
 title: "Planowanie i zarządzanie harmonogramem: analiza i kontrola"
 summary: "Realizuj plan zarządzania harmonogramem, analizuj odchylenia i odzyskuj ścieżkę krytyczną."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["longest path through the project", "critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Na koniec statusowego 30. tygodnia zespół modernizacji terminalu przegląda dwa opóźnienia ścieżek. Produkcja dźwigów ma zakończyć się w 30. tygodniu. Transport statkiem zajmuje następnie sześć tygodni. Wzmocnienie i gotowość nabrzeża jest równoległym poprzednikiem, również planowanym do ukończenia w 36. tygodniu, lecz jego najnowsza prognoza to tydzień 38, czyli dwa tygodnie opóźnienia. Montaż może ruszyć dopiero po zakończeniu zarówno transportu, jak i gotowości nabrzeża, po czym trwa sześć tygodni, a następnie dwa tygodnie zajmuje uruchomienie. Prace pogłębiarskie i stanowiskowe tworzą osobną ścieżkę 42-tygodniową, a przekazanie ma trzy dni robocze opóźnienia. Zatwierdzona zewnętrzna bramka uruchomienia to tydzień 48. Przyjmij pięć dni roboczych w tygodniu, powiązania koniec-start, brak wyprzedzeń ani opóźnień oraz brak wyrównywania zasobów w tym uproszczonym modelu. Kierownik projektu musi odróżnić zapas ścieżki sieciowej od marginesu do bramki.
+:::
 
-W trzydziestym tygodniu program rozbudowy terminalu zgłasza opóźnienie. Wzmocnienie nabrzeża zakończyło się dwa tygodnie po terminie. Projekt pogłębiania przekazał kanał trzy dni po terminie. Produkcja suwnic przebiega zgodnie z planem. Przyrosty oprogramowania są realizowane w stałym tempie. Operacje portowe pytają, czy bramka odbioru technicznego w tygodniu 48 nadal jest osiągalna. Kierownik programu musi przeanalizować odchylenia harmonogramu względem planu bazowego, określić ścieżkę krytyczną na podstawie logiki sieci i przedstawić opcje naprawcze chroniące bramkę, bez zakładania rezerwy czasowej tam, gdzie sieć jej nie wskazuje.
+## Analizowanie odchyleń i kontrolowanie harmonogramu
 
-## Co trzeba wiedzieć
+### Analiza ścieżki krytycznej pokazuje, gdzie opóźnienie naprawdę uderza
 
-### Analiza ścieżki krytycznej wskazuje, gdzie opóźnienie naprawdę ma znaczenie
+**Analiza ścieżki krytycznej pokazuje, gdzie opóźnienie naprawdę uderza**: Analiza odchyleń harmonogramu zaczyna się od logiki sieciowej, a nie od najgłośniej opóźnionego zadania. Kolejność zależności jest jednoznaczna: produkcja dźwigów kończy się w 30. tygodniu, następnie transport statkiem biegnie do 36. tygodnia. Wzmocnienie i gotowość nabrzeża jest równoległym poprzednikiem z bazowym ukończeniem w 36. tygodniu oraz bieżącą prognozą na tydzień 38. Montaż czeka na obu poprzedników, więc startuje w 38. tygodniu, kończy się w 44. tygodniu, a uruchomienie kończy się w 46. tygodniu. Zatwierdzona ścieżka bazowa wynosiła `30 + 6 + 6 + 2 = 44 tygodnie` (montaż do 42. tygodnia, uruchomienie do 44. tygodnia, zewnętrzna bramka w 48. tygodniu). Opóźniona gałąź gotowości nabrzeża steruje teraz prognozą w 46. tygodniu. Transport statkiem ma dwa tygodnie, czyli 10 dni roboczych, zapasu względnego w sieci wobec gotowości nabrzeża. Bieżąca prognoza nadal spełnia bramkę 48. tygodnia z dwoma tygodniami, czyli 10 dniami roboczymi, marginesu do bramki. Dotychczasowe opóźnienie zużyło połowę pierwotnego 20-dniowego roboczego marginesu. Nie przesunęło jeszcze zewnętrznej bramki. Kolejne 10 dni roboczych opóźnienia zrównałoby prognozę ukończenia z bramką; każde dalsze opóźnienie naruszyłoby ją bez naprawy albo zatwierdzonej zmiany bramki. Trzydniowe opóźnienie pogłębiania leży na innej ścieżce i nie zmienia tej prognozy sterującej, dopóki jego zapas pozostaje dodatni.
 
-**Analiza ścieżki krytycznej wskazuje, gdzie opóźnienie naprawdę ma znaczenie**: Analizę odchyleń harmonogramu rozpoczyna się od logiki sieci, a nie od najbardziej nagłośnionego opóźnionego działania. Odcinek łańcucha suwnic obejmuje produkcję, transport morski, gotowość nabrzeża, montaż i odbiór techniczny. Dwutygodniowe opóźnienie nabrzeża przypada bezpośrednio na tę ścieżkę, więc przesuwa termin bramki, jeśli nie zostanie nadrobione. Opóźnienie przekazania kanału przez projekt pogłębiania wpływa na roboty przy nabrzeżu, które mają rezerwę czasową, więc stanowi mniejsze zagrożenie, mimo że omawia się je jako pierwsze na spotkaniach. Obliczenie długości ścieżek konkretyzuje sytuację: najdłuższa jest ścieżka przez nabrzeże i montaż suwnic, która wyznacza termin bramki. Działania naprawcze poza tą ścieżką są niepotrzebnym teatrem, niezależnie od tego, jak pracowicie wyglądają w cotygodniowych raportach.
+Oceń analizę po tym, czy wpływ opóźnienia jest wyliczany przez sieć, ścieżka po ścieżce.
 
-Oceniaj analizę, sprawdzając, czy wpływ opóźnień obliczono dla każdej ścieżki przez sieć zależności.
+### Zapas czasu jest wspólną własnością wydawaną świadomie
 
-### Rezerwa czasowa jest wspólnym zasobem, który wykorzystuje się świadomie
+**Zapas czasu jest wspólną własnością wydawaną świadomie**: Zapas czasu trzeba raportować względem nazwanego odniesienia. Dla ścieżki dźwigów i nabrzeża prognoza z 46. tygodnia wypada na 10 dni roboczych przed bramką z 48. tygodnia. Gałąź transportu statkiem kończy się w 36. tygodniu, na dwa tygodnie przed gotowością nabrzeża w 38. tygodniu, więc ma 10 dni roboczych zapasu względnego w sieci. Te liczby są odrębne: jedna to przestrzeń przed bramką, a druga to przestrzeń przed możliwością startu następnika. Dla ścieżki stanowiska bazowe ukończenie w 42. tygodniu plus trzy dni robocze opóźnienia daje tydzień 42,6. Ma ona 27 dni roboczych do bramki z 48. tygodnia i 17 dni roboczych względem sterującego ukończenia w 46. tygodniu. Opóźnienie zużywa trzy dni robocze z każdej z miar zapasu stanowiska. Cotygodniowe aktualizowanie obu porównań pokazuje, kiedy ścieżka staje się sterująca i czy bramka pozostaje osiągalna. Zapas jest wyliczoną własnością tej sieci i podanych ograniczeń, a nie rezerwą, którą każdy zespół może wydawać niezależnie.
 
-**Rezerwa czasowa jest wspólnym zasobem, który wykorzystuje się świadomie**: Rezerwa całkowita na ścieżkach niekrytycznych absorbuje niewielkie opóźnienia bez przesuwania kamieni milowych. Jej zużycie jest zarządzaną decyzją, a nie przypadkiem odkrywanym później. Rezerwa robót przy nabrzeżu pochłonęła opóźnienie projektu pogłębiania, chroniąc kamień milowy w tygodniu 40. Kierownik śledzi wykorzystanie rezerwy na każdej ścieżce w cotygodniowej aktualizacji, ponieważ rezerwa zużyta po cichu przez jeden zespół narzuca krytyczność wszystkim pozostałym. Ścieżki bliskie krytycznej otrzymują status obserwowanych. Gdy ich rezerwa spadnie poniżej progu raportowania, trafiają do porządku działań naprawczych, zanim staną się ścieżką krytyczną. Dyscyplina w zarządzaniu rezerwą zmienia raportowanie harmonogramu z ogłaszania terminów w wczesne ostrzeganie o rzeczywistych zagrożeniach dla bramki.
+Oceń zarządzanie zapasem po tym, czy zużycie jest śledzone według ścieżek z uzgodnionymi progami obserwacji.
 
-Oceniaj zarządzanie rezerwą, sprawdzając, czy jej zużycie jest śledzone dla każdej ścieżki według uzgodnionych progów obserwacji.
+### Warianty odzyskania są wyceniane wobec bramki
 
-### Opcje naprawcze wycenia się względem bramki
+**Warianty odzyskania są wyceniane wobec bramki**: Odzyskanie zagrożonej bramki oznacza wybór między zmianą kolejności prac, dołożeniem zasobów, etapowaniem zakresu a zaakceptowanym przesunięciem daty, z których każde jest wycenione w kosztach, ryzyku i skutkach jakościowych. Ponieważ bieżącą prognozą jest tydzień 46, kierownik nie powinien opisywać bramki jako już przesuniętej. Warianty powinny pokazywać, czy chronią część albo całość pozostałych 10 dni roboczych. Zespół może zbadać drugą zmianę dla gotowości nabrzeża, wczesne przygotowanie inżynieryjne i inspekcyjne nienaruszające logiki startu albo etapowane uruchomienie, jeśli pozwalają na to kryteria akceptacji. Każdy wariant potrzebuje sprawdzenia zasobów, dodatkowego kosztu, skutków jakościowych i bezpieczeństwa oraz jasnej prognozy ukończenia. Szybkie równoległe prowadzenie (fast tracking) nie może po prostu rozpocząć montażu przed ukończeniem obu wymaganych poprzedników. Skracanie (crashing) prac krytycznych bez wyceny ryzyka jakościowego na wiązaniu betonu nabrzeża powtarza pierwotny błąd w nowej postaci. Wycenione warianty pozwalają operacjom portowym wybrać świadomie między pieniędzmi, zakłóceniem etapowania i przesunięciem daty.
 
-**Opcje naprawcze wycenia się względem bramki**: Przywrócenie zagrożonego terminu bramki wymaga wyboru spośród zmiany kolejności, dodatkowych zasobów, etapowania zakresu i zaakceptowania przesunięcia terminu. Każdą opcję wycenia się pod kątem kosztów, ryzyka i wpływu na jakość. Opcje nadrobienia opóźnienia przy nabrzeżu obejmują nocne prace nad pozostałymi elementami wzmocnienia za dodatkową opłatą, równoległe przygotowanie do montażu oraz etapowanie odbioru technicznego, aby integracja oprogramowania przebiegała przy nabrzeżu pierwszym, podczas gdy prace przy drugim są kończone. Kierownik przedstawia opcje w odniesieniu do bramki w tygodniu 48 i określa ich wpływ na rezerwę. Przyspieszanie prac krytycznych bez wyceny ryzyka jakościowego związanego z dojrzewaniem betonu przy nabrzeżu powtarza pierwotny błąd w nowej postaci. Wycenione opcje pozwalają operacjom portowym świadomie wybierać między kosztami, zakłóceniami wynikającymi z etapowania i przesunięciem terminu.
+Oceń odzyskiwanie po tym, czy warianty podają wpływ na bramkę, koszt i ryzyko jakościowe przed poproszeniem o wybór.
 
-Oceniaj działania naprawcze, sprawdzając, czy przed prośbą o wybór przedstawiono wpływ opcji na bramkę, koszt i ryzyko jakościowe.
+### Realizacja planu utrzymuje odchylenie widoczne co tydzień
 
-### Realizacja planu zapewnia cotygodniową widoczność odchyleń
+**Realizacja planu utrzymuje odchylenie widoczne co tydzień**: Realizacja harmonogramu według planu zarządzania oznacza cotygodniowe aktualizacje z rzeczywistych startów i zakończeń, przeliczenie sieci oraz raportowanie odchyleń wobec progów bazowych. Dwutygodniowe odchylenie prognozy gotowości nabrzeża przekracza pięciodniowy roboczy próg eskalacji w planie zarządzania harmonogramem. W 30. tygodniu zespół zapisuje prognozowane ukończenie w 38. tygodniu, sprawdza założenia transportu oraz zasobów i eskaluje pozostałe 10 dni roboczych marginesu do bramki. Cotygodniowe przeliczanie wyłapuje też zmiany logiki: jeśli poprzednik skończy się wcześniej poza kolejnością, następników nie wciąga się automatycznie do przodu bez sprawdzenia zasobów. Dyscyplina tworzy harmonogram pozostający narzędziem prognozowania zamiast rytuału raportowego, a każda decyzja naprawcza aktualizuje linię bazową wyłącznie przez kontrolę zmian, zachowując pierwotny zapis odchylenia do wniosków z doświadczeń.
 
-**Realizacja planu zapewnia cotygodniową widoczność odchyleń**: Realizacja harmonogramu zgodnie z planem zarządzania obejmuje cotygodniowe aktualizacje na podstawie rzeczywistych dat rozpoczęcia i zakończenia, ponowne obliczenie sieci oraz raportowanie odchyleń względem progów planu bazowego. Dwutygodniowe opóźnienie nabrzeża uruchomiło działania naprawcze w ciągu jednego cyklu aktualizacji, ponieważ próg dla działań na ścieżce krytycznej wynosił pięć dni. Cotygodniowe ponowne obliczenia wychwytują też zmiany logiki: jeśli poprzednik zakończy się wcześniej poza kolejnością, następne działania nie zostają automatycznie przyspieszone bez sprawdzenia zasobów. Dzięki tej dyscyplinie harmonogram pozostaje narzędziem prognozowania, a nie rytuałem raportowania. Każda decyzja naprawcza aktualizuje plan bazowy wyłącznie w ramach kontroli zmian, zachowując pierwotny zapis odchyleń na potrzeby wyciągania wniosków.
+Oceń realizację po tym, czy cotygodniowe przeliczanie uruchamia decyzje naprawcze w ciągu jednego cyklu od przekroczenia progu.
 
-Oceniaj realizację, sprawdzając, czy cotygodniowe ponowne obliczenia prowadzą do decyzji naprawczych w ciągu jednego cyklu od przekroczenia progu.
+## Bezpieczne stosowanie skracania i prowadzenia równoległego
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wykonanym działaniu. Otwórz ponownie zapis analizy ścieżki krytycznej i opcji naprawczych, a następnie porównaj w tych samych polach wartość przed zmianą, podjętą decyzję i wartość po zmianie. Sprawdź również trwałość rezultatu, a nie tylko natychmiastowy efekt: ustalenie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka interesariusza przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a zawieść przy kolejnym przeglądzie. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez odtwarzania toku rozumowania. Ten nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód, a w pytaniach scenariuszowych dowody pomagają wybrać właściwą odpowiedź, gdy dwie opcje wydają się pomocne, ale tylko jedna pasuje do określonego celu, ograniczenia i etapu cyklu życia projektu.
+Przeanalizuj odchylenie harmonogramu terminalu w trzydziestym tygodniu i przygotuj wycenione warianty odzyskania dla bramki uruchomienia.
 
-## Jak to działa w praktyce
-
-Przeanalizuj odchylenia harmonogramu terminalu w trzydziestym tygodniu i przygotuj wycenione opcje naprawcze dla bramki odbioru technicznego.
-
-1. Ponownie oblicz sieć na podstawie rzeczywistych danych i wyznacz długości ścieżek, aby określić ścieżkę krytyczną.
-2. Przypisz opóźnienia nabrzeża i pogłębiania do odpowiednich ścieżek oraz osobno określ ich wpływ na bramkę.
-3. Śledź wykorzystanie rezerwy dla każdej ścieżki i nadaj ścieżkom bliskim krytycznej status obserwowanych.
-4. Wyceń opcje naprawcze: prace nocne, równoległe przygotowania, etapowanie odbioru technicznego i przesunięcie terminu.
-5. Przedstaw operacjom portowym opcje wraz z ich kosztami, ryzykiem, wpływem na jakość i rezerwę.
-6. Zapisz wybrane działania naprawcze, aktualizuj prognozy co tydzień i zachowaj pierwotny zapis odchyleń od planu bazowego.
+1. Przelicz sieć na podstawie wykonań i oblicz długości ścieżek, aby wskazać ścieżkę krytyczną.
+2. Przypisz opóźnienie nabrzeża i opóźnienie pogłębiania do ich ścieżek oraz osobno określ skutki dla bramki.
+3. Śledź zużycie zapasu według ścieżek i obejmij ścieżki bliskie krytycznym statusem obserwacji.
+4. Wyceń warianty odzyskania: praca nocna, przygotowanie równoległe, etapowane uruchomienie, przesunięcie daty.
+5. Przedstaw warianty operacjom portowym z podaniem skutków dla kosztów, ryzyka, jakości i zapasu.
+6. Zapisz wybrane odzyskanie, aktualizuj prognozy co tydzień i zachowaj nienaruszony bazowy zapis odchylenia.
 
 ```text
-kontrola ścieżki krytycznej (przykładowy wyciąg)
-ścieżka przez nabrzeże i montaż: produkcja 30 + transport 6 + montaż 6 + odbiór techniczny 2 = 44 tygodnie, wyznacza termin bramki
-ścieżka przez roboty przy nabrzeżu: łącznie 42 tygodnie, rezerwa 2 tygodnie pochłania opóźnienie pogłębiania
-opóźnienie nabrzeża +2 tygodnie przypada na ścieżkę wyznaczającą termin, bramka jest zagrożona bez działań naprawczych
-opcje: prace nocne za 18 tys. chronią termin bramki, etapowanie odbioru technicznego chroni termin, ale powoduje zakłócenia
-obserwacja rezerwy: rezerwa ścieżki przy nabrzeżu wynosi teraz 1 tydzień, przegląd co tydzień
+critical path check (worked extract)
+status date: end of week 30; approved commissioning gate: week 48
+calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
+crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
+quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
+erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
+commissioning: 2 weeks; current controlling finish week 46
+baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
+baseline gate margin: 48 - 44 = 4 weeks = 20 working days
+current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
+additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
+shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
+berth path: baseline week 42 + 3 working days = week 42.6 forecast
+berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
+berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
 ```
 
-Obliczenie pokazuje, dlaczego kolejność omawiania na spotkaniach ma znaczenie: opóźnienie pogłębiania, omawiane jako pierwsze, jest chronione rezerwą, a opóźnienie nabrzeża przesuwa termin bramki. Sumy dla ścieżek zamieniają niepokój o harmonogram w obliczenia, które może skontrolować zarząd operacji. Status obserwowanej dla ścieżki przy nabrzeżu oznacza, że pochłonięte opóźnienie jest monitorowane, a nie zapomniane. Opcje naprawcze są wyceniane przed zobowiązaniem się do działania i uwzględniają ryzyko jakościowe związane z nocnymi pracami przy betonie.
+Wyliczenie pokazuje, że opóźnienie nabrzeża zużywa połowę pierwotnego marginesu do bramki, pozostawiając zewnętrzny kamień milowy 48. tygodnia nienaruszonym. Transport statkiem i gotowość nabrzeża są równoległymi poprzednikami, więc dwutygodniowa różnica między ich bieżącymi prognozami zakończenia stanowi zapas względny w sieci dla transportu. Ścieżka stanowiska ma 27 dni roboczych do bramki i 17 dni roboczych względem bieżącego ukończenia w 46. tygodniu. Wartości te pozwalają radzie operacyjnej przetestować, które opóźnienie stałoby się sterujące jako następne. Każda propozycja odzyskania nadal wymaga przeglądu zasobów i jakości przed zobowiązaniem.
 
-| Ścieżka | Długość | Wpływ na bramkę |
-|---|---:|---|
-| Nabrzeże i montaż | 44 tygodnie | Wyznacza termin, opóźnienie go przesuwa |
-| Roboty przy nabrzeżu | 42 tygodnie | Rezerwa 2 tygodnie pochłania opóźnienie |
-| Przyrosty oprogramowania | Zgodne z integracją | Chronione przez opcję etapowania |
+| Ścieżka | Długość | Skutek dla bramki |
+|---|---|---|
+| Transport i gotowość nabrzeża, równolegle | Transport tydzień 36, nabrzeże gotowe tydzień 38 | Gałąź transportu ma 10 dni roboczych zapasu względnego |
+| Montaż i uruchomienie | Start tydzień 38, koniec tydzień 46 | Pozostaje 10 dni roboczych do bramki w 48. tygodniu |
+| Prace na stanowisku | Baza tydzień 42, prognoza tydzień 42,6 | 17 dni roboczych zapasu względnego, 27 do bramki |
+| Przyrosty oprogramowania | Wyrównane do integracji | Chronione przez wariant etapowania |
 
-## Częste pułapki
+## Typowe błędy do uniknięcia
 
-- **Najpierw najbardziej nagłośnione opóźnienie.** Uwaga na spotkaniach zależy od liczby skarg, a nie od logiki sieci.
-- **Rezerwa zużywana po cichu.** Brak monitorowania zmienia zdrowe ścieżki w krytyczne bez ostrzeżenia.
-- **Działania naprawcze bez wyceny.** Nieoszacowane przyspieszanie prac zamienia ryzyko harmonogramu w awarię jakościową.
-- **Tylko comiesięczne aktualizacje.** Późne wykrycie przekroczenia progu odbiera możliwość taniego nadrobienia opóźnienia.
-- **Zmiana planu bazowego, która wymazuje odchylenia.** Usunięcie pierwotnych terminów niszczy rozliczalność i możliwość uczenia się.
+- **Najgłośniejsze opóźnienie jako pierwsze.** Uwaga na spotkaniu podąża za głośnością skarg zamiast za logiką sieciową.
+- **Zapas wydawany po cichu.** Nieśledzone zużycie zamienia zdrowe ścieżki w krytyczne bez ostrzeżenia.
+- **Odzyskiwanie bez wyceny.** Niewycenione skracanie wymienia ryzyko harmonogramu na porażkę jakościową.
+- **Aktualizacje wyłącznie miesięczne.** Przekroczenia progów odkryte późno tracą tanie okno odzyskania.
+- **Rozmywanie odchylenia zmianą bazy.** Wymazanie pierwotnych dat niszczy rozliczalność i uczenie się.
 
-## Zakres egzaminu
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-8b-schedule-control",
+  "mode": "flow",
+  "platform": "PMI Schedule Control",
+  "title": "Monitorowanie ścieżki krytycznej i przebieg kompresji harmonogramu",
+  "caption": "Ochrona kamieni milowych przez śledzenie zapasu czasu, odchyleń i kontrolowanych wariantów kompresji.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "cp",
+      "label": "Ścieżka krytyczna",
+      "sub": "Zapas ścieżki i bramki"
+    },
+    {
+      "id": "var",
+      "label": "Odchylenie harmonogramu",
+      "sub": "Wykonanie wobec bazy"
+    },
+    {
+      "id": "comp",
+      "label": "Warianty kompresji",
+      "sub": "Crashing lub Fast Track"
+    },
+    {
+      "id": "upd",
+      "label": "Rebazowanie / Monitor",
+      "sub": "Kontrole ryzyka i kosztu"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Monitorowanie ścieżki krytycznej",
+      "note": "Porównaj najdłuższą prognozowaną ścieżkę z bramką 48. tygodnia; bieżące ukończenie w 46. tygodniu zostawia 10 dni roboczych marginesu bramki.",
+      "activeNodes": [
+        "cp"
+      ]
+    },
+    {
+      "label": "2. Pomiar odchylenia",
+      "note": "W 30. tygodniu zapisz prognozę gotowości nabrzeża w 38. tygodniu wobec jej bazy z 36. tygodnia i odśwież daty ścieżek.",
+      "activeNodes": [
+        "var"
+      ]
+    },
+    {
+      "label": "3. Ocena kompresji",
+      "note": "Oceniaj skracanie (crashing) lub prowadzenie równoległe (fast tracking) dopiero po sprawdzeniu logiki poprzedników, dostępności zasobów, kosztu i ryzyka poprawek.",
+      "activeNodes": [
+        "comp"
+      ]
+    },
+    {
+      "label": "4. Aktualizacja i komunikacja",
+      "note": "Prognoza to tydzień 46 wobec niezmienionej bramki 48. tygodnia; eskaluj, jeśli prognozowany margines zbliża się do zera.",
+      "activeNodes": [
+        "upd"
+      ]
+    }
+  ]
+}
+```
 
-- Analizuj odchylenia za pomocą logiki sieci i obliczonych długości ścieżek.
-- Śledź rezerwę dla każdej ścieżki jako wspólny zasób, stosując progi obserwacji.
-- Wyceniaj opcje naprawcze w odniesieniu do bramki, określając koszty i ryzyko jakościowe.
-- Aktualizuj harmonogram co tydzień na podstawie rzeczywistych danych i zachowuj widoczność odchyleń od planu bazowego w ramach kontroli zmian.
+:::predict Sponsor żąda odzyskania dwóch tygodni przy sztywnym terminie startu. Rozważasz **prowadzenie równoległe (fast tracking)** dwóch kolejnych faz (prowadzenie przeglądu bezpieczeństwa równolegle z kodowaniem funkcji). Jaki kompromis musisz zasygnalizować najpierw?
+**Fast tracking** unika natychmiastowego dodatkowego kosztu etatów w porównaniu ze **skracaniem (crashing)**, lecz podnosi ryzyko **poprawek, usterek oraz przeoczonych ustaleń zgodności**. Udokumentuj wzrost ryzyka i uzyskaj podpis sponsora przed przystąpieniem do prac.
+:::
 
-## Podsumowanie
+:::warning Skracaj wyłącznie czynności na ścieżce krytycznej
+Dokładanie nadgodzin lub zasobów do zadania z dużym zapasem czasu wydaje dodatkowe pieniądze bez skrócenia daty zakończenia projektu choćby o jeden dzień.
+:::
 
-- Analiza ścieżki krytycznej wskazuje, gdzie opóźnienie naprawdę ma znaczenie: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Rezerwa czasowa jest wspólnym zasobem, który wykorzystuje się świadomie: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Opcje naprawcze wycenia się względem bramki: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Realizacja planu zapewnia cotygodniową widoczność odchyleń: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj z analizą ścieżki krytycznej i opcjami naprawczymi według stałej kolejności: obserwuj, podejmij decyzję z odpowiednimi osobami, zapisz ją, a potem zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie opcję, która tylko wygląda na aktywne działanie.
+### Uczciwe komunikowanie wariantów odzyskania
+
+Gdy poślizg na ścieżce krytycznej zagraża zobowiązanemu kamieniowi milowemu, przedstaw sponsorom konkretne alternatywy odzyskania porównujące dodatkowy koszt (**crashing**), podwyższone ryzyko poprawek (**fast tracking**), etapowane wydanie zakresu (**de-scoping**) albo skorygowaną datę bazową. Przejrzyste kompromisy budują trwałe zaufanie i zapobiegają niewykonalnym harmonogramom nadgodzin.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Analizować odchylenia przez logikę sieciową oraz wyliczone długości ścieżek.
+- Śledzić zapas czasu na ścieżkę jako wspólną własność z progami obserwacji.
+- Wyceniać warianty odzyskania wobec bramki z podaniem kosztu i ryzyka jakościowego.
+- Aktualizować co tydzień na wykonaniach i utrzymywać bazowe odchylenie widoczne pod kontrolą zmian.
+:::
+
+## Nota źródłowa
+
+Artykuł PMI [Scheduling 101](https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701) opisuje najdłuższą ścieżkę przez sieć czynności oraz potrzebę przeglądania ścieżek o niskim zapasie. Wyliczone czasy trwania i bramka są założeniami dla tego przypadku. Zweryfikuj rzeczywiste kalendarze, powiązania, ograniczenia i przydziały zasobów w zatwierdzonym harmonogramie przed zobowiązaniem się do daty odzyskania.

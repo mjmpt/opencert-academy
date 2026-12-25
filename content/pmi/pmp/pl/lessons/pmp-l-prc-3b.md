@@ -1,92 +1,120 @@
 ---
 id: pmp-l-prc-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-3]
 lang: pl
 title: "Zapewnianie dostarczania wartości: pomiar i weryfikacja"
-summary: "Sprawdź, czy wdrożono pomiar korzyści, oceń warianty realizacji i stale analizuj wartość biznesową."
-objective_ids: [pmp-prc-3]
+summary: "Zweryfikuj wdrożenie pomiaru korzyści, oceń warianty realizacji i badaj wartość biznesową w całym projekcie."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours"]
+  - url: https://www.pmi.org/learning/library/make-earned-value-work-project-6001
+    title: "How to make earned value work on your project (PMI)"
+    checked: 2026-12-24
+    expect: ["Estimate at Completion"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Sześć miesięcy od rozpoczęcia odbudowy platformy charytatywnej straty z oszustw spadły, a konwersja płatności wzrosła z 41 do 48 procent. Zarząd zadaje teraz trudniejsze pytania. Czy wzrost konwersji wywołało przeprojektowanie, czy zmieniła się struktura ruchu z jesiennej zbiórki? Czy darowizny cykliczne faktycznie rosną wobec uzasadnienia wartości, czy jednorazowi darczyńcy po prostu zmieniają etykiety? Lider produktu musi pokazać system pomiaru uczciwie śledzący korzyści, ocenić warianty dostarczania wobec zrealizowanej wartości oraz stale badać wartość biznesową, aby zarząd finansował następną fazę na dowodach zamiast z rozpędu.
+:::
 
-Sześć miesięcy po rozpoczęciu przebudowy platformy organizacji charytatywnej straty z oszustw spadły, a konwersja płatności w kasie wzrosła z 41 do 48 procent. Zarząd zadaje teraz trudniejsze pytania. Czy wzrost konwersji wynika z przeprojektowania, czy może zmieniła się struktura ruchu podczas jesiennej zbiórki? Czy darowizny cykliczne rzeczywiście rosną zgodnie z uzasadnieniem wartości, czy jednorazowi darczyńcy jedynie zmieniają etykietę? Lider produktu musi przedstawić system pomiaru, który rzetelnie śledzi korzyści, ocenić warianty realizacji w odniesieniu do uzyskanej wartości i stale analizować wartość biznesową. Dzięki temu zarząd będzie finansować kolejną fazę na podstawie dowodów, a nie rozpędu.
+## Pomiar i weryfikacja dostarczonej wartości
 
-## Co trzeba wiedzieć
+### System pomiaru uzgadnia się przed nadejściem wyników
 
-### System pomiaru uzgadnia się przed pojawieniem się wyników
+**System pomiaru uzgadnia się przed nadejściem wyników**: Weryfikacja dostarczania wartości wymaga systemu pomiaru zdefiniowanego z interesariuszami przed oceną wyników. System organizacji charytatywnej ustala linie bazowe z okresu sprzed odbudowy, definiuje każdą miarę korzyści, nazywa jej źródło i wyznacza rytm przeglądów z zarządem. Linia bazowa konwersji używa tej samej definicji ruchu przed i po, zapobiegając sytuacji, w której zmiany struktury ruchu udają poprawę. Wczesne uzgodnienie systemu powstrzymuje też wybiórcze dobieranie miar, gdzie każda frakcja przytacza wskaźnik stawiający jej pracę w najlepszym świetle. System zawiera miary ochronne, takie jak odsetek skarg oraz godziny uzgodnień pracowników, aby wzrost konwersji kupiony dezorientacją darczyńców ujawnił się jako szkoda gdzie indziej zamiast chować się w jednej nagłówkowej liczbie.
 
-**System pomiaru uzgadnia się przed pojawieniem się wyników**: Weryfikacja dostarczania wartości wymaga określenia systemu pomiaru wspólnie z interesariuszami, zanim oceni się rezultaty. System organizacji charytatywnej ustala wartości bazowe z okresu sprzed przebudowy, definiuje każdy miernik korzyści, wskazuje jego źródło i uzgadnia z zarządem częstotliwość przeglądów. Wartość bazowa konwersji opiera się na tej samej definicji ruchu przed zmianą i po niej, aby zmiana jego struktury nie została błędnie uznana za poprawę. Wczesne uzgodnienie systemu zapobiega też wybiórczemu dobieraniu danych, gdy każda strona powołuje się na miernik korzystny dla jej pracy. System obejmuje mierniki ochronne, takie jak liczba skarg i godziny pracy personelu poświęcone na uzgadnianie rozliczeń. Dzięki temu wzrost konwersji osiągnięty przez wprowadzanie darczyńców w błąd ujawnia się jako szkoda w innym obszarze, zamiast znikać za pojedynczą liczbą nagłówkową.
+Oceń system po tym, czy linie bazowe, definicje, źródła oraz miary ochronne ustalono przed przeglądem wyników.
 
-Oceniaj system po tym, czy wartości bazowe, definicje, źródła i mierniki ochronne ustalono przed przeglądem wyników.
+### Korzyści śledzi się wobec pierwotnego uzasadnienia wartości
 
-### Korzyści śledzi się w odniesieniu do pierwotnego uzasadnienia wartości
+**Korzyści śledzi się wobec pierwotnego uzasadnienia wartości**: Badanie wartości biznesowej w trakcie projektu oznacza porównywanie zrealizowanych korzyści z uzasadnieniem, które otworzyło finansowanie, komponent po komponencie. Odbudowa zaufania śledzi wskaźnik strat z oszustw wobec linii bazowej z okresu incydentu. Darowizny cykliczne śledzą nowych darczyńców miesięcznych wobec prognozy, która sfinansowała fazę drugą. Śledzenie ujawnia zmianę etykiet, gdzie istniejący darczyńcy przekonwertowani na status miesięczny pompują wzrost bez nowego przychodu. Odchylenie od uzasadnienia wartości wyzwala udokumentowane reakcje: zbadać, skorygować albo zrewidować uzasadnienie za zgodą sponsora. Śledzenie wartości jest zatem pętlą ładu zarządczego, a nie rytuałem raportowym, a jego wiarygodność zależy od raportowania porażek z taką samą widocznością jak sukcesów.
 
-**Korzyści śledzi się w odniesieniu do pierwotnego uzasadnienia wartości**: Bieżąca analiza wartości biznesowej projektu oznacza porównywanie uzyskanych korzyści z uzasadnieniem, na podstawie którego przyznano finansowanie, komponent po komponencie. Odbudowę zaufania mierzy się wskaźnikiem strat z oszustw w odniesieniu do wartości bazowej z okresu incydentu. Wzrost darowizn cyklicznych mierzy się liczbą nowych darczyńców miesięcznych w odniesieniu do prognozy, która uzasadniała finansowanie drugiej fazy. Śledzenie ujawnia zmianę etykiet: dotychczasowi darczyńcy uzyskują status darczyńców miesięcznych, co zawyża wzrost bez zwiększenia nowych przychodów. Odchylenie od uzasadnienia wartości uruchamia udokumentowane działania: zbadanie przyczyny, dostosowanie działań lub zmianę uzasadnienia po zatwierdzeniu przez sponsora. Śledzenie wartości jest zatem pętlą nadzoru, a nie rytuałem raportowania. Jego wiarygodność zależy od tego, czy niepowodzenia są przedstawiane równie wyraźnie jak sukcesy.
+Oceń śledzenie po tym, czy odchylenia od uzasadnienia wartości niosą przyczyny i reakcje, zarówno dla sukcesów, jak i dla porażek.
 
-Oceniaj śledzenie po tym, czy odchylenia od uzasadnienia wartości mają przypisane przyczyny i działania, zarówno w przypadku sukcesów, jak i niepowodzeń.
+### Warianty dostarczania ocenia się na wykazanej wartości
 
-### Warianty realizacji ocenia się na podstawie wykazanej wartości
+**Warianty dostarczania ocenia się na wykazanej wartości**: Ocena wariantów dostarczania dla wykazania wartości oznacza porównanie sposobów dostarczenia pozostałego zakresu wobec dowodów tego, co zadziałało. Organizacja porównuje kontynuację przyrostów obecnego dostawcy z przejęciem optymalizacji płatności siłami wewnętrznymi, punktując oba warianty według wykazanego wpływu na konwersję, kosztu na zdobyty punkt procentowy oraz ryzyka dla wiosennej zbiórki. Wykazana wartość dyscyplinuje wybór: wariant z udowodnionymi przyrostami niesie mniejsze ryzyko prognozy niż tańszy wariant nieudowodniony. Ocena uczciwie wraca też do wcześniejszych wyborów, włącznie z przeprojektowaniem warstwy opowieści zaplanowanym po blokadach, którego hipotezę wartości trzeba przetestować mierzonym pilotażem przed pełnym finansowaniem.
 
-**Warianty realizacji ocenia się na podstawie wykazanej wartości**: Ocena wariantów realizacji pod kątem wykazania wartości polega na porównaniu sposobów dostarczenia pozostałego zakresu z dowodami na to, co się sprawdziło. Organizacja charytatywna porównuje kontynuację przyrostów realizowanych przez obecnego dostawcę z przeniesieniem optymalizacji kasy do własnego zespołu. Ocenia każdy wariant pod kątem wykazanego wpływu na konwersję, kosztu uzyskania jednego punktu poprawy i ryzyka dla wiosennej zbiórki. Wykazana wartość porządkuje wybór: wariant oparty na sprawdzonych przyrostach wiąże się z mniejszym ryzykiem prognozy niż tańszy, ale niesprawdzony wariant. Ocena obejmuje również uczciwy ponowny przegląd wcześniejszych decyzji, w tym przeprojektowania narracji, zaplanowanego teraz po usunięciu przeszkód. Hipotezę jego wartości trzeba sprawdzić w mierzalnym pilotażu przed przyznaniem pełnego finansowania.
+Oceń analizę wariantów po tym, czy punktacje opierają się na wykazanych wynikach z tego projektu, a nie na obietnicach dostawcy.
 
-Oceniaj warianty po tym, czy ich punktacja opiera się na wykazanych rezultatach tego projektu, a nie na obietnicach dostawcy.
+### Wartość wypracowana dodaje dyscyplinę kosztów i harmonogramu do korzyści
 
-### Wartość wypracowana zapewnia dyscyplinę kosztów i harmonogramu w ocenie korzyści
+**Wartość wypracowana dodaje dyscyplinę kosztów i harmonogramu do korzyści**: Śledzenie korzyści pokazuje rezultaty, podczas gdy wartość wypracowana pokazuje efektywność dostarczania wobec planu. W połowie fazy drugiej organizacja charytatywna zapisuje wartość planowaną 100 000, wartość wypracowaną 85 000 oraz koszt rzeczywisty 95 000 dla zestawu pakietów prac. Odchylenie kosztów to wartość wypracowana minus rzeczywista, czyli minus 10 000. Odchylenie harmonogramu to wartość wypracowana minus planowana, czyli minus 15 000. Wskaźnik wydajności kosztowej to 85 000 podzielone przez 95 000, około 0,89, a wskaźnik wydajności harmonogramu to 85 000 podzielone przez 100 000, czyli 0,85. Przy budżecie po ukończeniu 400 000 szacunek przy ukończeniu według trendu kosztowego wynosi 400 000 podzielone przez 0,895, około 447 059, prognozując z grubsza 47 059 powyżej budżetu, jeśli efektywność się nie poprawi. Przedstawianie wartości wypracowanej obok miar korzyści powstrzymuje projekt dostarczający rezultaty późno i ponad koszt przed wyglądaniem zdrowo na samych korzyściach.
 
-**Wartość wypracowana zapewnia dyscyplinę kosztów i harmonogramu w ocenie korzyści**: Śledzenie korzyści pokazuje rezultaty, natomiast metoda wartości wypracowanej pokazuje efektywność realizacji w odniesieniu do planu. W połowie drugiej fazy organizacja charytatywna odnotowuje wartość planowaną 100000, wartość wypracowaną 85000 i koszt rzeczywisty 95000 dla zestawu pakietów roboczych. Odchylenie kosztowe to wartość wypracowana minus koszt rzeczywisty, czyli ujemne 10000. Odchylenie harmonogramowe to wartość wypracowana minus wartość planowana, czyli ujemne 15000. Wskaźnik wydajności kosztowej wynosi 85000 podzielone przez 95000, czyli około 0,89, a wskaźnik wydajności harmonogramowej wynosi 85000 podzielone przez 100000, czyli 0,85. Przy budżecie na zakończenie równym 400000, szacowany koszt końcowy oparty na bieżącym trendzie kosztów wynosi 400000 podzielone przez 0,895, czyli około 447059. Prognoza wskazuje przekroczenie budżetu o około 47059, o ile efektywność się nie poprawi. Przedstawienie wartości wypracowanej obok mierników korzyści zapobiega sytuacji, w której projekt dostarczający rezultaty z opóźnieniem i przekroczeniem kosztów wygląda na zdrowy wyłącznie dzięki korzyściom.
+Oceń raportowanie wartości wypracowanej po tym, czy odchylenia, wskaźniki oraz prognoza są obliczone i wyjaśnione zarówno w pieniądzach, jak i w czasie.
 
-Oceniaj raportowanie wartości wypracowanej po tym, czy odchylenia, wskaźniki i prognoza są prawidłowo obliczone i objaśnione, zarówno w wymiarze finansowym, jak i czasowym.
+## Śledzenie korzyści poza ukończenie produktów
 
-Weryfikacja wymaga nowej obserwacji, a nie przypomnienia sobie właśnie wykonanej czynności. Otwórz ponownie zapis systemu pomiaru korzyści i przeglądu wartości wypracowanej, a następnie porównaj w tych samych polach wartości początkowe, podjętą decyzję i wartości końcowe. Sprawdź trwałość zapisu, a także bezpośredni rezultat: umowa przechowywana w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, ale nie wytrzymają kolejnego przeglądu. Sprawdź również sąsiednie elementy. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, rejestr prac lub lista komunikacji nadal wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby osoba weryfikująca mogła powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód. W pytaniach scenariuszowych dowody decydują, gdy dwie opcje wydają się pomocne, ale tylko jedna odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Zbuduj system pomiaru korzyści dla platformy charytatywnej i oceń warianty dostarczania fazy drugiej.
 
-## Jak to działa w praktyce
-
-Zbuduj system pomiaru korzyści dla platformy organizacji charytatywnej i oceń warianty realizacji drugiej fazy.
-
-1. Przed przeglądem uzgodnij z zarządem wartości bazowe, definicje, źródła i mierniki ochronne dla każdego miernika korzyści.
-2. Śledź każdy komponent wartości w odniesieniu do pierwotnego uzasadnienia i zapisuj odchylenia wraz z przyczynami i działaniami.
-3. Wykorzystaj dane kohort darczyńców, aby oddzielić rzeczywisty wzrost darowizn cyklicznych od zmiany etykiet.
-4. Oceń warianty realizacji drugiej fazy pod kątem wykazanej wartości, kosztu uzyskania poprawy i ryzyka dla zbiórki.
-5. Oblicz wartość wypracowaną dla zestawu pakietów roboczych i przedstaw prognozę wraz z jawnymi założeniami dotyczącymi efektywności.
-6. Przeprowadź pilotaż przeprojektowania narracji na jednym segmencie zbiórki, a pełne finansowanie uzależnij od mierzalnej reakcji.
+1. Ustal z zarządem przed przeglądem linie bazowe, definicje, źródła oraz miary ochronne dla każdej miary korzyści.
+2. Śledź każdy komponent wartości wobec pierwotnego uzasadnienia i zapisuj odchylenia z przyczynami oraz reakcjami.
+3. Oddziel prawdziwy wzrost darowizn cyklicznych od zmiany etykiet za pomocą danych kohortowych darczyńców.
+4. Wypunktuj warianty dostarczania fazy drugiej według wykazanej wartości, kosztu na przyrost i ryzyka zbiórki.
+5. Oblicz wartość wypracowaną dla zestawu pakietów prac i przedstaw prognozę z podanymi założeniami efektywności.
+6. Przetestuj pilotażowo przeprojektowanie warstwy opowieści na jednym segmencie zbiórki i uzależnij pełne finansowanie od zmierzonej reakcji.
 
 ```text
-przegląd korzyści i wartości wypracowanej (wyciąg)
-konwersja: od 41 do 48 procent, ta sama definicja ruchu, liczba skarg bez zmian
-darowizny cykliczne: plus 640 nowych darczyńców miesięcznych, zmiana etykiet wykluczona kontrolą kohort
-wartość wypracowana: PV 100000, EV 85000, AC 95000
+benefits and earned value review (extract)
+conversion: 41 to 48 percent, same traffic definition, complaints flat
+recurring: new monthly donors plus 640, label switching excluded by cohort check
+earned value: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 przy BAC 400000, prognozowane przekroczenie około 47059 przy bieżącej efektywności
+EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
 ```
 
-Przegląd uczciwie odpowiada na pytanie zarządu o przyczynowość, zachowując niezmienione definicje i sprawdzając kohorty. Zmiana etykiet jest wykluczona na podstawie danych, a nie zapewnień, co chroni uzasadnienie finansowania. Wartość wypracowana pokazuje, że efektywność realizacji jest niższa mimo uzyskania korzyści. Zarząd widzi więc oba fakty: rezultaty się poprawiają, ale przed rozszerzeniem drugiej fazy trzeba skorygować efektywność kosztową i harmonogramową.
+Przegląd odpowiada uczciwie na pytanie zarządu o przyczynowość, utrzymując definicje stałe i sprawdzając kohorty. Zmiana etykiet zostaje wykluczona danymi zamiast zapewnieniem, co chroni uzasadnienie finansowania. Wartość wypracowana pokazuje efektywność dostarczania pozostającą w tyle za sukcesem korzyści, więc zarząd widzi obie prawdy: rezultaty się poprawiają, podczas gdy efektywność kosztowa i harmonogramowa wymaga korekty przed skalowaniem fazy drugiej.
 
-| Miernik | Wartość bazowa | Bieżąca wartość |
+| Miara | Linia bazowa | Stan bieżący |
 |---|---|---|
-| Ukończenie płatności w kasie | 41 procent | 48 procent |
-| Nowi darczyńcy miesięczni | Prognoza w uzasadnieniu | Plus 640, sprawdzono kohorty |
-| Wskaźnik wydajności kosztowej | Planowo 1.00 | Rzeczywiście 0.89 |
+| Ukończenie płatności | 41 procent | 48 procent |
+| Nowi miesięczni darczyńcy | Prognoza w uzasadnieniu | Plus 640, kohorty sprawdzone |
+| Wskaźnik wydajności kosztowej | 1,00 planowane | 0,89 rzeczywiste |
 
-## Częste pułapki
+## Gdzie plany projektów zawodzą
 
-- **Pomiar dopiero po fakcie.** Definicje wybierane po poznaniu wyników zachęcają każdą ze stron do wybiórczego dobierania danych.
-- **Mierniki nagłówkowe bez ochronnych.** Wzrost konwersji osiągnięty przez dezorientowanie darczyńców ukrywa szkodę poza wykresem.
-- **Raportowanie wyłącznie sukcesów.** Wybiórczy przegląd uzasadnienia wartości traci wiarygodność przy pierwszym niepowodzeniu.
-- **Ocena wariantów na podstawie obietnic.** Prognozy dostawcy bez wykazanych rezultatów projektu prowadzą do błędnej oceny ryzyka.
-- **Korzyści bez oceny efektywności.** Dobre rezultaty osiągnięte z opóźnieniem i przekroczeniem kosztów wciąż zagrażają finansowaniu.
+- **Pomiar po fakcie.** Definicje wybrane po nadejściu wyników zapraszają każdą frakcję do wybiórczego dobierania liczb.
+- **Nagłówkowe metryki bez miar ochronnych.** Konwersja kupiona dezorientacją darczyńców ukrywa szkody poza wykresem.
+- **Raportowanie wyłącznie sukcesów.** Uzasadnienie wartości przeglądane wybiórczo traci wiarygodność przy pierwszej porażce.
+- **Warianty punktowane na obietnicach.** Prognozy dostawców bez wykazanych wyników projektu źle wyceniają ryzyko.
+- **Korzyści bez efektywności.** Zdrowe rezultaty dostarczane późno i ponad koszt nadal zagrażają finansowaniu.
 
-## Najważniejsze zagadnienia egzaminacyjne
+:::predict Platforma programistyczna zostaje uruchomiona na czas i poniżej budżetu, jednak sześć miesięcy później odpływ klientów pozostaje bez zmian. Czy projekt odniósł sukces w dostarczaniu wartości?
+Dostarczenie produktu się powiodło, ale **realizacja korzyści** zawiodła. Śledź powdrożeniowe wskaźniki KPI rezultatów (adopcję, czas cyklu, oszczędności energii, utrzymanie klientów) w planie realizacji korzyści i niezwłocznie diagnozuj bariery adopcji lub obiegu pracy.
+:::
 
-- Ustal system pomiaru wraz z wartościami bazowymi i miernikami ochronnymi, zanim ocenisz wyniki.
-- Śledź korzyści w odniesieniu do pierwotnego uzasadnienia wartości, przedstawiając niepowodzenia równie wyraźnie jak sukcesy.
-- Oceniaj warianty realizacji na podstawie wartości wykazanej w tym projekcie.
-- Zestawiaj mierniki korzyści z odchyleniami, wskaźnikami i prognozą wartości wypracowanej.
+:::warning Produkty to nie rezultaty
+Zliczanie wdrożonych funkcji lub zamkniętych punktów historyjek dowodzi aktywności, a nie wpływu biznesowego. Połącz każdy główny kamień milowy z mierzalnym wskaźnikiem rezultatu powiązanym z pierwotnym uzasadnieniem biznesowym.
+:::
 
-## Podsumowanie
+### Czyste przekazanie własności korzyści
 
-- System pomiaru uzgadnia się przed pojawieniem się wyników: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Korzyści śledzi się w odniesieniu do pierwotnego uzasadnienia wartości: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Warianty realizacji ocenia się na podstawie wykazanej wartości: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Wartość wypracowana zapewnia dyscyplinę kosztów i harmonogramu w ocenie korzyści: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad systemem pomiaru korzyści i przeglądem wartości wypracowanej w stałej kolejności: obserwuj, podejmuj decyzje z właściwymi osobami, zapisuj je, a potem weryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która tylko sprawia wrażenie aktywności.
+Ponieważ większość korzyści finansowych i adopcji po stronie klientów materializuje się tygodnie lub miesiące po zamknięciu projektu, wskaż nazwanego biznesowego **właściciela korzyści** w operacjach na długo przed przekazaniem. Przekaż pomiary bazowe, pulpity śledzące oraz daty przeglądów, aby weryfikacja wartości trwała płynnie po rozwiązaniu zespołu projektowego.
+
+### Utrzymanie aktywnej własności korzyści po odejściu zespołu projektowego
+
+Dla bramki fazy drugiej organizacji charytatywnej lider produktu powinien zaraportować dwie prawdy jednocześnie: ukończenie płatności przeszło z 41 do 48 procent, czyli wzrosło o siedem punktów procentowych przy tej samej definicji ruchu, podczas gdy zestaw pakietów prac jest za planem i ponad koszt. Zarząd nie powinien przypisywać tego zysku przeprojektowaniu, dopóki właściciel produktu nie sprawdzi struktury ruchu oraz analizy kohortowej. Lider pozyskiwania funduszy jest właścicielem korzyści darowizn cyklicznych i weryfikuje, czy zaraportowane 640 nowych miesięcznych darczyńców wyklucza darczyńców jednorazowych, którzy po prostu zmienili etykietę. Lider finansów jest właścicielem porównania z uzasadnieniem wartości oraz wyliczenia wartości wypracowanej. Właściciel korzyści w operacjach otrzymuje definicje bazowe, pulpit i kalendarz przeglądów, zanim zespół projektowy się rozejdzie.
+
+Arytmetyka wartości wypracowanej wygląda następująco: CV = EV − AC = 85 000 $ − 95 000 $ = −10 000 $; SV = EV − PV = 85 000 $ − 100 000 $ = −15 000 $. CPI = EV / AC = 85 000 / 95 000 = 0,8947, czyli około 0,89. SPI = EV / PV = 85 000 / 100 000 = 0,85. Przy BAC wynoszącym 400 000 $ i założeniu utrzymania obecnej wydajności kosztowej EAC = BAC / CPI = 400 000 / (85 000 / 95 000) = około 447 059 $, czyli z grubsza 47 059 $ powyżej budżetu. Są to prognozy oparte na podanym założeniu, a nie gwarantowany koszt końcowy. Lider finansów weryfikuje wartości źródłowe i wyjaśnia wszelkie zaokrąglenia, zanim zarząd z nich skorzysta.
+
+Na kolejnym comiesięcznym przeglądzie akceptacja wymaga tej samej definicji konwersji i kohorty ruchu, sprawdzenia kohort darczyńców cyklicznych, miar ochronnych skarg i uzgodnień oraz wyjaśnienia odchyleń kosztów i harmonogramu. Sponsor decyduje, czy zatwierdzić kolejny przyrost, zmienić jego zakres, czy zażądać planu naprawczego. Kierownik projektu zapisuje decyzję, właściciela i datę; operacje kontynuują śledzenie korzyści po zamknięciu. Jeśli przeprojektowanie jest testowane pilotażowo na jednym segmencie zbiórki, pełne finansowanie pozostaje uzależnione na bramce od zmierzonej reakcji darczyńców, a nie od ukończenia prac wizualnych.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Ustalić system pomiaru z liniami bazowymi i miarami ochronnymi przed oceną wyników.
+- Śledzić korzyści wobec pierwotnego uzasadnienia wartości, raportując porażki z równą widocznością.
+- Oceniać warianty dostarczania na wykazanej wartości z tego projektu.
+- Łączyć miary korzyści z odchyleniami, wskaźnikami oraz prognozą wartości wypracowanej.
+:::
