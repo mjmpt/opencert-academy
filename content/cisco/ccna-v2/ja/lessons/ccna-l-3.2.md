@@ -106,7 +106,7 @@ primary route が routing table から消え、floating route の AD が残っ�
 - upstream reachability を判定するには必要に応じて object tracking/IP SLA を使います。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 3.2 static routes
+:::exam-lens CCNA 200-301 v2.0 試験範囲 3.2 スタティックルート
 - default、network、host、floating static route の prefix と用途を判別します。
 - recursive、directly attached、fully specified next-hop form を選びます。
 - IPv4/IPv6 の route、AD、next-hop resolution から failover 条件を説明します。
@@ -124,7 +124,7 @@ ipv6 route ::/0 fe80::1
 ```
 
 ```text
-! Corrected config with IP SLA object tracking for real failover
+! IP SLA オブジェクト追跡を使った実際のフェイルオーバー向け修正設定
 ip sla 1
  icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
  frequency 10

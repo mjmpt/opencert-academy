@@ -117,7 +117,7 @@ EtherChannel はフロー単位でフレームを分散します。たとえば 
 ## L2/L3 LACP の設定例
 
 ```text
-! Layer 2 LACP Trunk Bundle
+! レイヤー 2 LACP トランクのバンドル
 DS1(config)# interface range GigabitEthernet1/0/47 - 48
 DS1(config-if-range)# switchport mode trunk
 DS1(config-if-range)# switchport trunk allowed vlan 10,20,30
@@ -126,7 +126,7 @@ DS1(config-if-range)# exit
 DS1(config)# interface Port-channel1
 DS1(config-if)# switchport trunk native vlan 999
 
-! Layer 3 Routed LACP Bundle
+! レイヤー 3 ルーテッド LACP バンドル
 DS1(config)# interface Port-channel2
 DS1(config-if)# no switchport
 DS1(config-if)# ip address 10.1.255.5 255.255.255.252
@@ -158,7 +158,7 @@ DS1(config-if-range)# channel-group 2 mode active
 - 2 本の 1G リンクで 1 本の TCP 転送が 2 Gbps になると期待する: フローハッシュは順序維持のため 1 メンバーを選びます。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.1 EtherChannel チェックリスト
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.1 EtherChannel チェックリスト
 - LACP (IEEE 802.1AX: `active`/`passive`)、PAgP (Cisco: `desirable`/`auto`)、Static (`on`) の有効/無効な組み合わせを識別します。
 - L2/L3 Port-Channel を設定し、一致必須の全パラメーターとグローバルなフロー単位 `port-channel load-balance` を説明します。
 - `show etherchannel summary` の `SU`、`RU`、`SD`、`P`、`s`、`I`、`H` と `show lacp neighbor` を読みます。

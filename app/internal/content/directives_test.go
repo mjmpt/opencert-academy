@@ -252,3 +252,24 @@ status: draft
 		t.Fatalf("expected unknown branch next node problem, got %v", bBad.Problems)
 	}
 }
+
+func TestOneLineBriefAndInlinePrompt(t *testing.T) {
+	body := ":::brief Investigate **P1** on `Gi1/0/14`.\n:::\n\n:::predict What does `show logging` report?\nA BPDU.\n:::\n"
+	res, err := renderLessonBody([]byte(body), Markdown())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`<div class="callout-scenario"><p>Investigate <strong>P1</strong> on <code>Gi1/0/14</code>.</p>`, `<summary>What does <code>show logging</code> report?</summary>`} {
+		if !strings.Contains(res.HTML, want) {
+			t.Errorf("missing %q in %s", want, res.HTML)
+		}
+	}
+}
+
+func TestCalloutLabelEscapesUnsafeMarkup(t *testing.T) {
+	for _, label := range []string{"`cmd` <script>alert(1)</script>", "**go** [link](https://example.com)", "**go** ![image](https://example.com)", "# `heading`"} {
+		if got := calloutLabel(Markdown(), label); strings.Contains(got, "<") {
+			t.Errorf("unexpected markup in %q", got)
+		}
+	}
+}

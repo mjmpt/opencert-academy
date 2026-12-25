@@ -120,7 +120,7 @@ Ansible は、実行のたびに、ホストごとの recap (要約) の行を�
 - play recap の failed/unreachable を見落とさず、post-change assertion と rollback を用意します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.5 Ansible
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.5 Ansible
 - control node、inventory、playbook、module、collection、managed device の関係を説明します。
 - network_cli と Cisco IOS collection/module の役割を理解します。
 - `--limit`、`--check --diff`、idempotency、保存/検証手順を選びます。
@@ -161,15 +161,15 @@ Ansible は、実行のたびに、ホストごとの recap (要約) の行を�
 ```
 
 ```text
-# 1. Dry-run preview on ONE pilot switch first (no live changes)
+# 1. まずパイロット スイッチ 1 台で dry-run を確認（実環境の変更なし）
 ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001 --check --diff
 
-# 2. Apply to ONE pilot switch and verify via SSH
+# 2. パイロット スイッチ 1 台に適用し、SSH で確認
 ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001
 
-# 3. Roll out to all 150 switches
+# 3. 全 150 台のスイッチに展開
 ansible-playbook -i inventory.ini ntp.yml
 
-# Quick one-off ad-hoc read check without writing a playbook
+# playbook を作成せずに一度だけ実行する読み取り専用 ad-hoc 確認
 ansible access_switches -i inventory.ini -m cisco.ios.ios_command -a "commands='show clock'"
 ```

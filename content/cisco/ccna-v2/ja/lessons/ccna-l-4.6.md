@@ -120,7 +120,7 @@ ACL は、アドレスの範囲を **ワイルドカード マスク** で照合
 - VTY ACL を適用する前に管理元を許可し、lockout しないことを確認します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.6 IPv4 ACL
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.6 IPv4 ACL
 - standard/extended、numbered/named ACL と wildcard mask を区別します。
 - first-match と implicit deny any を適用し、ACE の順序と配置方向を判断します。
 - interface/VTY への適用後に hit counter と許可/拒否 traffic を確認します。
@@ -218,7 +218,7 @@ Cisco IOS XE の名前付き extended ACL の作成と interface への適用は
 ```
 
 ```text
-! Extended Named ACL applied INBOUND on student SVI Vlan20 (close to source)
+! 名前付き拡張 ACL を学生用 SVI Vlan20 に INBOUND で適用（送信元に近い位置）
 ip access-list extended STUDENTS-IN
  remark Block grades server BEFORE broad web permits
  10 deny   ip  192.168.20.0 0.0.0.255 host 10.1.1.10
@@ -229,7 +229,7 @@ ip access-list extended STUDENTS-IN
 interface Vlan20
  ip access-group STUDENTS-IN in
 
-! Standard ACL restricting router SSH management on VTY lines (uses access-class!)
+! 標準 ACL で VTY ラインのルーター SSH 管理アクセスを制限（access-class を使用）
 access-list 10 remark IT Admin subnet only
 access-list 10 permit 192.168.99.0 0.0.0.255
 line vty 0 15

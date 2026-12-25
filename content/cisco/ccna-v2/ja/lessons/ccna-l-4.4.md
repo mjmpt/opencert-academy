@@ -113,7 +113,7 @@ client の recursive resolver、cache TTL、authoritative server の回答を分
 - `NXDOMAIN` と `SERVFAIL` は異なります。前者は名前不存在、後者は resolver/authority 処理失敗を示します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.4 DNS
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.4 DNS
 - A、AAAA、CNAME、MX、NS、PTR の用途と制約を対応させます。
 - recursive cache、TTL、authoritative answer と negative caching を区別します。
 - OS と IOS XE の lookup tool で client/server 側の回答を検証します。
@@ -123,17 +123,17 @@ client の recursive resolver、cache TTL、authoritative server の回答を分
 
 ```text
 $ dig shop.example A +short
-198.51.100.40                     # Stale cached A record (old 86,400 s TTL still expiring)
+198.51.100.40                     # 古い A レコードがキャッシュに残存（旧 TTL 86,400 秒がまだ有効）
 
 $ dig @ns1.newhost.example shop.example A +short
-203.0.113.80                      # Authoritative server already serves new IPv4 cleanly
+203.0.113.80                      # 権威 DNS サーバーは新しい IPv4 アドレスをすでに正しく返す
 
 $ dig shop.example AAAA +short
-2001:db8:old::40                  # Forgotten AAAA record -> IPv6 shoppers hit dead old host
+2001:db8:40::40                   # 削除漏れの AAAA レコード。IPv6 利用者が停止済みの旧ホストへ接続する
 
 $ dig shop.example MX +short
-10 mail.oldhost.example.          # Stale MX -> inbound store emails bounce
+10 mail.oldhost.example.          # 古い MX レコードのため、店舗宛ての受信メールが配信不能になる
 
 $ dig -x 203.0.113.80 +short
-                                  # Empty -> hosting provider must add PTR in in-addr.arpa
+                                  # 結果なし。ホスティング事業者が in-addr.arpa に PTR レコードを追加する必要がある
 ```

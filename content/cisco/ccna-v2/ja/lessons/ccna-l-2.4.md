@@ -64,7 +64,7 @@ syslog は **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`** の形で
   "type": "terminal",
   "title": "SW-FIN の Gi1/0/14 を段階的に調査する",
   "prompt": "SW-FIN#",
-  "welcome": "Cisco IOS XE SW-FIN access switch (lab console)\nTicket: Finance desk Gi1/0/14 is offline; identify the overnight trigger before recovery.\nUse commands: show interfaces status, show logging, show mac address-table, show ip arp, show ip route",
+  "welcome": "Catalyst 9200 アクセススイッチ SW-FIN（ラボコンソール）\nチケット：08:40、経理部の Gi1/0/14 に接続した端末から ERP に到達できません。変更申請はありません。\n使用できるコマンド：show interfaces status, show interfaces status err-disabled, show logging, show mac address-table interface Gi1/0/14",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/13  fin-desk-13    connected    40         a-full a-1000 10/100/1000BaseTX\nGi1/0/14  fin-desk-14    err-disabled 40         auto   auto   10/100/1000BaseTX\nGi1/0/15  fin-desk-15    connected    40         a-full a-1000 10/100/1000BaseTX",
@@ -81,23 +81,23 @@ syslog は **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`** の形で
         "^show\\s+int(erfaces)?\\s+status$"
       ],
       "hint": "実行: show interfaces status",
-      "success": "Gi1/0/14 は VLAN 40 で err-disabled です。logging で停止理由を調べます。"
+      "success": "Gi1/0/14 は VLAN 40 で err-disabled です。両隣の Gi1/0/13 と Gi1/0/15 は接続中です。"
     },
     {
-      "prompt": "show logging で Gi1/0/14 の夜間イベントを確認します。",
+      "prompt": "show interfaces status err-disabled でポートが停止した原因を確認してください。",
       "accept": [
         "^show\\s+int(erfaces)?\\s+status\\s+err-disabled$"
       ],
-      "hint": "実行: show logging",
-      "success": "%PM-4-ERR_DISABLE と %SPANTREE-2-BLOCK_BPDUGUARD が BPDU Guard の停止原因を示します。"
+      "hint": "実行: show interfaces status err-disabled",
+      "success": "VLAN 40 の Gi1/0/14 では、Reason 欄に bpduguard と表示されています。"
     },
     {
-      "prompt": "show mac address-table で復旧後の workstation MAC を確認します。",
+      "prompt": "show logging で BPDU Guard が作動した時刻と原因を特定してください。",
       "accept": [
         "^show\\s+logging$"
       ],
-      "hint": "実行: show mac address-table interface Gi1/0/14",
-      "success": "VLAN 40 の DYNAMIC MAC 0050.b6a1.0e14 が Gi1/0/14 で学習されています。"
+      "hint": "実行: show logging",
+      "success": "03:12:44 に Gi1/0/14 で BPDU を受信しました。%SPANTREE-2-BLOCK_BPDUGUARD と %PM-4-ERR_DISABLE の記録から、BPDU Guard によるポート停止を確認できます。"
     }
   ]
 }
@@ -149,7 +149,7 @@ Facility は **`SW_MATM`**、severity は **`4` (Warning)**、mnemonic は **`MA
 
 MAC table に端末が見えて ARP がない場合、同一 VLAN の端末から gateway への ARP request/reply を確認します。ARP entry が incomplete なら、SVI の状態、VLAN の存在、trunk の許可 VLAN、duplicate IP、ACL や port security の記録を確認します。ARP が正しく解決した後で初めて routing table、次 hop、SVI ACL を調べます。これにより L1 の問題を route の問題と取り違えずに済みます。各確認の出力、実行時刻、機器名を ticket に添付し、値が変化したものと正常な観測を区別して引き継ぎます。
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.4 show/logging
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.4 show コマンドとログの確認
 - port 状態、err-disable、VLAN、MAC、ARP、route、CPU/memory に合う `show` と `include`、`exclude`、`begin`、`section` を選びます。
 - `%FACILITY-SEVERITY-MNEMONIC` と severity 0〜7、`MACFLAP_NOTIF`、`ERR_DISABLE`、`BLOCK_BPDUGUARD`、`CONFIG_I` を読み、NTP/日時付き logging/`terminal monitor` を設定します。
 - L1 -> MAC -> ARP -> Route -> ACL の順に調べ、err-disabled port を reset する前に根本原因を直します。

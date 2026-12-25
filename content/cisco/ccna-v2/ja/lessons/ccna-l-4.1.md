@@ -130,7 +130,7 @@ AAA method list に local fallback が含まれていること、local break-gla
 - `if-authenticated` fallback は server unreachable の時の認可結果を変えるため、運用 policy と照合して使用します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.1 device management access
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.1 デバイスへの管理アクセス
 - local user/SSHv2 hardening、AAA authentication/authorization/accounting の役割を説明します。
 - TACACS+ と RADIUS の transport、暗号化範囲、用途を区別します。
 - method list fallback と console/SSH lockout recovery を確認します。
@@ -172,7 +172,7 @@ aaa authorization commands 15 default group ADMIN-AAA local
 aaa accounting exec default start-stop group ADMIN-AAA
 aaa accounting commands 15 default start-stop group ADMIN-AAA
 
-! Keep physical console on local authentication to prevent AAA lockout
+! AAA サーバ障害時のロックアウトを防ぐため、物理コンソールはローカル認証のままにする
 aaa authentication login CONSOLE local
 line con 0
  login authentication CONSOLE

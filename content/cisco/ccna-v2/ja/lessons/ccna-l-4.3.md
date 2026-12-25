@@ -126,7 +126,7 @@ PAT は source address に加えて source port も変換します。複数 host
 - VPN site-to-site traffic は必要に応じて NAT exemption を設定します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.3 NAT/PAT
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.3 NAT/PAT
 - Inside/Outside Local/Global の 4 用語を packet の視点で定義します。
 - static NAT、dynamic NAT、PAT/overload の mapping と pool behavior を比べます。
 - ACL 評価順、interface role、routing prerequisite、translation table を確認します。

@@ -120,7 +120,7 @@ DS1 に `standby 1 preempt` がなければ、DS1 が戻った後も DS2 が Act
 - host の default gateway は物理 IP ではなく virtual IP に設定します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 3.4 first-hop redundancy
+:::exam-lens CCNA 200-301 v2.0 試験範囲 3.4 ファーストホップ冗長化
 - HSRP Active/Standby と VRRP Master/Backup の role を区別します。
 - virtual IP/MAC、priority、preemption、tracking による forwarding router の選出を説明します。
 - `show standby` / `show vrrp` から正常な failover と split-brain を判断します。
@@ -129,7 +129,7 @@ DS1 に `standby 1 preempt` がなければ、DS1 が戻った後も DS2 が Act
 ## IOS XE の参照出力と console example
 
 ```text
-! DS1 (Active, pri 110, preempt ON; DS2 has 10.10.10.3, default pri 100)
+! DS1（Active、優先度 110、preempt 有効。DS2 は 10.10.10.3、既定の優先度 100）
 interface Vlan10
  ip address 10.10.10.2 255.255.255.0
  standby version 2

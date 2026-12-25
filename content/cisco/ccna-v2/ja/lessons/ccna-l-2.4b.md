@@ -40,7 +40,7 @@ status: draft
 ```text
 Symbol  Meaning
 ------  --------------------------------------------------------------
-  !     Echo Reply received (round-trip L3 connectivity succeeded)
+  !     Echo Reply を受信（往復の L3 接続に成功）
   .     Timeout (packet dropped silently or ICMP blocked by firewall)
   U     ICMP Destination Unreachable returned by an intermediate router
   N     Network Unreachable
@@ -134,7 +134,7 @@ BR1 からの成功 probe は BR1 の送信元 address に対する戻り経路�
 
 MTU の調査では、DF を設定した probe の payload サイズを段階的に変え、成功する最大値を記録します。 tunnel の暗号化 header や GRE header は内側の packet より余分な bytes を使うため、物理 interface の MTU が通常値でも tunnel 上の実効 MTU は小さくなります。ICMP fragmentation-needed が遮断されると送信側は失敗理由を受け取れず、small ping は通るのに大きな transfer が停止する PMTUD black hole になります。適切な MTU/MSS を変更した後、small と large probe、TCP application test の順で再確認します。
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.4 `ping`/`traceroute`
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.4 `ping`/`traceroute`
 - IOS ping の reply、`.` timeout、`U` unreachable、`M` could not fragment、`&` TTL exceeded を解釈し、ping 成功が証明する範囲を説明します。
 - `source`、`repeat`、`size`、`df-bit` で戻り route、ACL、tunnel MTU blackhole (`ip tcp adjust-mss`) を切り分けます。
 - TTL を増やす `traceroute`、hop ごとの ICMP Time Exceeded、IOS の UDP と Windows の ICMP probe を説明し、loop と filter を区別します。

@@ -27,7 +27,7 @@ status: draft
 エンジニアは、会社が承認した AI アシスタントに、2 台の OSPF 隣接機器が数分ごとに切れ続ける理由の説明を求めたいと考えています。最初の試みである「OSPF を直して」というプロンプトでは、デバイスについて一切触れない一般的なアドバイスの長い文章が返ってきました。2 回目の試みとして、同僚が両方のルーターの完全な実行中の設定を、無料の公開チャットボットに貼り付けることを提案しました。その設定には、enable シークレット、TACACS+ のキー、SNMP コミュニティも含まれています。チーム リーダーはそれを止め、ポリシーで許可されたデータだけを使った適切な依頼文を書き、それが以前の 2 回の試みより優れている理由を説明するようエンジニアに求めました。
 :::
 
-## 運用 prompt の構成要素と情報の扱い
+## 運用プロンプトの構成要素と情報の扱い
 
 ### プロンプトが重要な理由
 
@@ -74,7 +74,7 @@ status: draft
 
 AI の出力は流暢でも誤っていることがあります。それを仮説として扱ってください。コマンドは、ドキュメントで確認するか、ラボで検証します。本番環境で何かを変更する前に、主張されている各原因をデバイスの出力で確認してください。
 
-## prompt の比較と安全な利用
+## プロンプトの比較と安全な利用
 
 ### 3 つの候補プロンプト
 
@@ -98,35 +98,34 @@ AI の出力は流暢でも誤っていることがあります。それを仮�
 役割、目的、機密情報を除いた状況、制約、期待する出力形式を明記します。password、token、private key、公開できない顧客データは除去または伏せ、必要な interface/IP は安全な例に置き換えます。
 :::
 
-:::warning Network operations prompt の注意
-- “fix it” のような曖昧な依頼でなく、観測事実、制約、検証手順、禁止 action を明記します。
-- router config をそのまま貼らず、credential、community string、key、個人情報を分類して除きます。
-- model output は案として評価し、実機適用前に syntax、scope、rollback、change approval を検証します。
+:::warning ネットワーク運用プロンプトの注意
+- 「直して」のような曖昧な依頼ではなく、観測事実、制約、検証手順、禁止する操作を明記します。
+- ルーター設定をそのまま貼らず、認証情報、community string、key、個人情報を分類して除去します。
+- モデルの出力は案として評価し、実機への適用前に構文、対象範囲、ロールバック、変更承認を検証します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.2 prompt design
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.2 プロンプト設計
 - persona、task instruction、context、constraint、output format を含めます。
 - data classification と sanitization を送信前に実施します。
-- candidate prompt を relevance、accuracy、safety、format の基準で比較します。
+- 候補プロンプトを関連性、正確性、安全性、出力形式の基準で比較します。
 :::
 
-## 運用 prompt の比較例
+## 運用プロンプトの比較例
 
 ```text
-Candidate A (FAIL - underspecified):
-  "Fix my OSPF."
-  -> Zero persona, zero platform, zero device output, zero format.
+候補 A（不合格：条件が不十分）:
+  「OSPF を直して。」
+  -> ペルソナ、プラットフォーム、機器出力、出力形式のいずれも指定されていない。
 
-Candidate B (FAIL - severe security violation):
-  "You are a network expert. Here is the full running-config of R1 and R2
-   (including enable secret, TACACS+ key, SNMP community). Why does OSPF drop?"
-  -> Leaks RESTRICTED secrets and floods context with irrelevant config lines.
+候補 B（不合格：重大なセキュリティ違反）:
+  「あなたはネットワークの専門家です。R1 と R2 の running-config 全体を示します
+   （enable secret、TACACS+ key、SNMP community を含む）。OSPF が切れるのはなぜですか。」
+  -> 制限付きの秘密情報が漏えいし、無関係な設定行でコンテキストを埋めてしまう。
 
-Candidate C (BEST CHOICE):
-  Persona: Senior network engineer troubleshooting Cisco IOS XE 17.
-  Task: Explain why OSPF between R1 and R2 on Gi0/0/1 flaps from FULL to DOWN; rank causes.
-  Data (masked): show ip ospf neighbor, show ip ospf interface Gi0/0/1 (both sides),
-                 and timestamped %OSPF-5-ADJCHG logs (all keys/secrets stripped).
-  Constraints: IOS XE 17 commands only; scope limited to Gi0/0/1; state missing evidence.
-  Output: Markdown table (Cause | Evidence | Verify Command | Fix).
+候補 C（最良の選択）:
+  ペルソナ: Cisco IOS XE 17 の障害を調べるシニア ネットワーク エンジニア。
+  タスク: R1 と R2 の Gi0/0/1 間で OSPF が FULL から DOWN へ断続する理由を説明し、原因を順位付けする。
+  データ（マスク済み）: 両側の show ip ospf neighbor、show ip ospf interface Gi0/0/1 と、タイムスタンプ付き %OSPF-5-ADJCHG ログ（key と secret はすべて削除）。
+  制約: IOS XE 17 のコマンドだけを使う。対象は Gi0/0/1 に限定し、不足している証拠があれば明記する。
+  出力: Markdown 表（原因 | 根拠 | 確認コマンド | 修正方法）。
 ```

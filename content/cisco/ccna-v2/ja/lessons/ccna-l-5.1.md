@@ -105,7 +105,7 @@ CCNA v2.0 試験では、この役割を理解し、エージェント型 AI や
 - secret と個人情報を prompt、log、external model に送らないよう分類・mask します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.1 agentic AI
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.1 エージェント型 AI
 - AI agent と単純な chatbot の tool use/loop behavior の違いを説明します。
 - agent recommendation を evidence、scope、risk、rollback、approval で評価します。
 - least privilege、human oversight、auditability を運用 guardrail として選びます。

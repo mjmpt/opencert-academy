@@ -125,7 +125,7 @@ Juniper 側では `set protocols lldp interface all` で LLDP を設定します
 - `Holdtme` のカウントダウンを障害と混同する: 値は通常減少し (例: 180 -> 121)、CDP frame を受信する 60 秒ごとに戻ります。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.3 neighbor discovery
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.3 隣接機器の検出
 - CDP (Cisco 独自、既定 ON、60 s / 180 s、`01:00:0C:CC:CC:CC`) と LLDP (IEEE 802.1AB、IOS XE で既定 OFF、30 s / 120 s、`01:80:C2:00:00:0E`) を比較します。
 - `show cdp neighbors [detail]` と `show lldp neighbors [detail]` の `Local Intrfce`/remote `Port ID`、capabilities、管理 IP、native VLAN、duplex を読み、配線図を検証します。
 - 電話/インフラリンクを維持しつつ、信頼されない/ISP port では discovery をポート単位に無効にします。

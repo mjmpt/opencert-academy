@@ -153,7 +153,7 @@ Gi1/0/49 は Root / FWD、Gi1/0/50 は Altn / BLK です。低い root path cost
 - equal-cost uplink の tie-breaker は upstream sender の BID、port priority、port number です。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.5 RSTP roles and states
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.5 RSTP のポートロールと状態
 - Root、Designated、Alternate、Backup role を root path cost と sender BID/priority/port number で判定します。
 - Discarding/`BLK`、Learning/`LRN`、Forwarding/`FWD` を 802.1D state と対応させます。
 - `P2p`、`Shr`、`P2p Edge` と Proposal/Agreement、6 秒 BPDU loss detection を読みます。

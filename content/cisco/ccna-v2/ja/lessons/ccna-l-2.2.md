@@ -152,7 +152,7 @@ PC と電話は `Gi1/0/5` で給電され link up です。PC は `10.30.0.45` �
 - ホストポートを VLAN 1 に残す: データ VLAN を明示的に設定し、未使用ポートは shutdown にします。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.2 ホスト向けエッジポート
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.2 ホスト向けエッジポート
 - `switchport mode access`、`switchport access vlan`、`switchport voice vlan`、`spanning-tree portfast`、`spanning-tree bpduguard enable` を設定します。
 - データ (untagged) と音声 (802.1Q tagged) を 1 ポートで共有する仕組みと、CDP/LLDP-MED による Voice VLAN ID の通知を説明します。
 - PoE 標準 (`802.3af` 15.4 W、`802.3at` 30 W、`802.3bt` Type 3/Class 6 は PSE 60 W / PD 51 W、Type 4/Class 8 は PSE 90 W / PD 71.3 W)、PSE/PD、`power inline` と `show power inline` / `show interfaces switchport` の出力を説明します。

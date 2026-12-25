@@ -128,7 +128,7 @@ Client `10.10.1.50.54102 > 10.20.5.10.22: Flags [S]` の 1 ms 後に、`10.20.5.
 - TCP checksum が不正に見える場合、checksum offload により NIC 送信前の capture で未計算の値が見えることがあります。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.4 packet capture
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.4 パケットキャプチャ
 - Ethernet、IP、TCP の header と SYN、ACK、FIN、RST を読みます。
 - ARP、DHCP、DNS、TCP retransmission、duplicate ACK、ICMP unreachable の意味を識別します。
 - capture point と表示 filter を選び、2 点の時刻・address・port を照合して故障範囲を示します。

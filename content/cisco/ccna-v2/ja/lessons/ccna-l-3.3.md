@@ -133,7 +133,7 @@ Area 0 broadcast segment の subnet mask を両端で比較します。/24 と /
 - DR election は non-preemptive です。後から高 priority router が来ても既存 DR が直ちに交代するとは限りません。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 3.3 OSPF
+:::exam-lens CCNA 200-301 v2.0 試験範囲 3.3 OSPF
 - OSPFv2/v3 の single-area setup と neighbor の一致条件を確認します。
 - Hello/Dead、area、subnet、authentication、network type、MTU、router ID を比較します。
 - broadcast の DR/BDR と P2P の違いを説明し、neighbor/interface output を読みます。
@@ -142,14 +142,14 @@ Area 0 broadcast segment の subnet mask を両端で比較します。/24 と /
 ## IOS XE の参照出力と console example
 
 ```text
-! OSPFv2 (interface method - crisp and exact; process ID 1 is locally significant)
+! OSPFv2（インターフェイス方式。明確で正確。プロセス ID 1 はローカルでのみ有効）
 router ospf 1
  router-id 1.1.1.1
  passive-interface GigabitEthernet0/0/2
 interface GigabitEthernet0/0/0
  ip ospf 1 area 0
 
-! OSPFv3 (IPv6 - runs over FE80:: link-local; STILL requires a 32-bit IPv4-style router-id)
+! OSPFv3（IPv6。FE80:: リンクローカル上で動作するが、32 ビットの IPv4 形式ルーター ID が引き続き必要）
 ipv6 unicast-routing
 ipv6 router ospf 1
  router-id 1.1.1.1
@@ -163,7 +163,7 @@ interface GigabitEthernet0/0/0
   "type": "terminal",
   "title": "HQ で OSPF neighbor、DR/BDR、interface parameter を確認",
   "prompt": "HQ#",
-  "welcome": "Cisco IOS XE 17.9 Router HQ (lab console)\nArea 0 broadcast segment は Gi0/0/0 (10.0.0.1/24)、Gi0/0/1 は P2P link です。\nIOS XE command を試してください: show ip ospf neighbor, show ip ospf interface brief, show ip ospf interface Gi0/0/0, show ipv6 ospf neighbor",
+  "welcome": "Cisco IOS XE 17.9 本社ルータ HQ（ラボコンソール）\nGi0/0/0（10.0.0.1/24）はエリア 0 のブロードキャストセグメントに接続されています。Gi0/0/1 はポイントツーポイントのリンクです。\n使用できるコマンド：show ip ospf neighbor, show ip ospf interface brief, show ip ospf interface Gi0/0/0, show ipv6 ospf neighbor",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show ip ospf neighbor": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           0   FULL/DROTHER    00:00:35    10.0.0.2        GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:31    10.0.0.3        GigabitEthernet0/0/0\n4.4.4.4           0   FULL/DROTHER    00:00:38    10.0.0.4        GigabitEthernet0/0/0",

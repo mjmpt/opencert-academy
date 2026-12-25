@@ -142,7 +142,7 @@ Catalyst 9200 IOS XE 17.13 の SFTP 対応は client 機能です。`ip ssh sour
 - SCP/SFTP は SSH TCP 22 を使います。FTP の control/data channel と混同しないようにします。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.2 secure file transfer
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.2 安全なファイル転送
 - encrypted SCP/SFTP と cleartext TFTP/FTP の違いを説明します。
 - IOS XE client/server role と SCP server の AAA/exec authorization prerequisite を識別します。
 - OpenSSH 9.0 `scp` default、`-O` legacy SCP flag、trusted host-key verification を適用します。
@@ -153,10 +153,10 @@ Catalyst 9200 IOS XE 17.13 の SFTP 対応は client 機能です。`ip ssh sour
 ## IOS XE の設定例と console output
 
 ```text
-! Pull an IOS XE image into flash over SCP
+! SCP 経由で IOS XE イメージを flash に取り込む
 core-sw1# copy scp://netops@10.0.0.30/images/cat9k_iosxe.17.12.bin flash:
 
-! Push running-config backup to an SFTP repository
+! running-config のバックアップを SFTP リポジトリへ送る
 core-sw1# copy running-config sftp://netops@10.0.0.30/backups/core-sw1.cfg
 ```
 
