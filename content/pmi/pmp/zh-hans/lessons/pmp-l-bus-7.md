@@ -64,12 +64,12 @@ status: draft
 6. 上线后持续追踪决策延迟和反馈渠道，直至新模式稳固。
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+文化与影响评估（摘录）
+旧文化 A：以委员会文件记录决策，延迟 10 个工作日
+旧文化 B：走廊讨论作决定，当天完成但不留记录
+影响应对：1 天内记录决策；每个关口增加 +5 天进度缓冲；留住 14 名稀缺顾问
+沟通：每两周公布分支机构复核事实，并注明日期
+强化指标：每周测量决策延迟，目标为 2 天，于第 6 月达成
 ```
 
 该评估把文化当作可度量的运行现实，而不是氛围。各原群体的决策延迟解释了计划所遭遇的进度压缩，并诚实地确定缓冲规模。记录走廊决定既保留速度又建立审计轨迹，尊重文化 B 同时修补其弱点。每两周一次的带日期事实按既定节奏与流言竞争，这是官方沟通胜出的唯一途径。强化指标则证明上线后是否真正涌现出单一运行模式。

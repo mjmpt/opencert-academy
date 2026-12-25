@@ -68,15 +68,15 @@ status: draft
 6. 发布进度管理计划：明确刷新节奏、偏差报警阈值及变更路径。
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+进度基准摘录
+码头土建工程：预测型网络计划，受潮汐窗口约束，第 40 周为里程碑
+起重机：第 30 周制造完成，第 36 周运输完成
+并行的码头加固：第 36 周就绪
+第 36 到 42 周安装，之后调试至第 44 周
+调试关口：第 48 周，与港口运营共用
+软件：每 3 周一个增量，第 44 周进行集成活动
+三点估算示例：(10 + 4x14 + 18) / 6 = 14 周
+基准版本 1.0，已通知相关的疏浚项目
 ```
 
 这份基线节选展现了混合型规划如何在一份工件内协同运转。敏捷软件细节保留在近期视野内，同时其第 44 周集成节点牢牢锚定在岸桥调试链条上，互不掩盖各自节奏。三点估算连同输入参数完整存档，确保实际工期出炉后可审计复盘。在基线锁定时同步通知邻近疏浚项目，也把跨项目配合从后期扯皮变成事前受控依赖。

@@ -64,11 +64,11 @@ status: draft
 6. 分别向两位负责人简述升级路径，使指导委员会听到的是选项而不是最后通牒。
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+冲突日志条目 14
+来源：标准（保留规则）与授权方（章程第 3 和第 7 条冲突）
+背景：距离拨款里程碑还有 9 天，迁移步骤不可逆
+决策权：数据保护负责人解释保留规则，发起人决定进度取舍
+基本规则检查：在 1 个工作日内将问题记入日志
 ```
 
 在三天后的指导委员会会议之前，请数据保护负责人指明适用的留存条款并提供书面解释。在该解释未决期间保持迁移步骤暂停，因为情景明确说明该步骤不可逆。与此同时，请交付负责人为九天后的拨款截止日期对进度后果作出标价，并为发起人准备一个重排顺序选项。负责解释标准的负责人不应被施压去拿标准作交易，专家也不应被要求去决定资金权衡。指导委员会的决定随后可以记录两个独立事实：符合留存要求的路径，以及发起人的进度选择。将日期、负责人和下一次检查加入冲突日志，使团队看到争端已经从走廊主张转变为问责决策。

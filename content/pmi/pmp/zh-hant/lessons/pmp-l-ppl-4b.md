@@ -64,12 +64,12 @@ status: draft
 6. 在關卡重新分析利害關係人權力與需求，並記錄計畫修訂內容、負責人與日期。
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+一致性表（資金關口摘錄）
+方案 A 堤壩：達到防洪目標，未滿足棲息地規則，成本高
+方案 B 較便宜的牆：2 個農場群未達到防洪目標，成本低
+方案 C 調整線路：達到防洪目標，減輕對棲息地的影響，成本中等
+兌現承諾：按期提供補償答覆，已兩次
+下一步：發起人在第 10 天決定方案 C 的取捨
 ```
 
 這張表將單一共同證據基礎帶進三間會議室，使每個群組都在同一組事實基礎上協商。方案 C 勝出不是靠說服聲量，而是靠所有群組早已認同的評選標準。表中的「守信紀錄」也提醒贊助者為何農民與自來水機構仍願意出席：過往小承諾如期兌現，替眼前這場重大爭議決策買下了珍貴的公信力。

@@ -64,12 +64,12 @@ status: draft
 6. 每月审查两块仪表板，附证据将每项期望标为已满足、有风险或已调整。
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+期望跟踪表（第 4 月摘录）
+居民：希望 15 天内作出决定，章程规定 20 天，目前中位数为 17
+指标：调查中 82% 表示满意，6% 放弃填写表格
+员工：已取消重复录入，目前已发布临时宏
+指标：返工循环从每周 31 次降至 19 次
+下一步答复：完整修复将在发布 2 中上线，日期已公布
 ```
 
 追踪器让两类客户群体并排保持可见，这正是混合分数此前掩盖的局面。居民在诚实章程数字旁看到诚实的中位数，而不是系统尚无法兑现的承诺。员工看到他们最头疼的问题获得了带日期的临时行动与发布承诺。表单放弃率和返工循环等行为指标，捕捉到了问卷礼貌背后掩藏的问题。

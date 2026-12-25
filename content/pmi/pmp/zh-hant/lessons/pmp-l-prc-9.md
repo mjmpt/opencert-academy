@@ -64,12 +64,12 @@ status: draft
 6. 覆核哪些產出物值得投入維護心力，並據此汰除或增補。
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+對賬摘錄（北部站點組）
+交貨單：40 套閘機，發票顯示 3 套可能重複收費
+現場調查：已安裝 34 套，6 套在庫房等待供電連線
+培訓：跟蹤表滯後 3 週，11 個站點低於 90% 閾值
+狀態決策：3 個站點標紅，暫停啟用，對重複發票提出爭議
+工件修正：指定每週更新跟蹤表負責人，調查 6 個站點的供電情況
 ```
 
 這份對帳一目了然地解釋了為何綠燈簡報包會失靈：硬體雖已到貨卻無電可用、訓練證據正好在風險集中處過時，財務產出物則揪出送貨單掩蓋的重複請款。每項差異皆配有負責人與狀態後果，特別是與商定訓練門檻掛鉤的啟用暫停處置。委員會收到的是具體決策而非表面燈號，這正是評估狀態的終極目的。

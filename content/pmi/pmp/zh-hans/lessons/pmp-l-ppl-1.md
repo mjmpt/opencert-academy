@@ -64,11 +64,11 @@ status: draft
 6. 对照愿景记录指导委员会对该提案的决定，使过滤器在公开场合运转可见。
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+愿景：让每家诊所的患者更快获得合适的预约时段
+指标：空闲时段减少 50%，目标期限为 6 个月
+负责人：项目经理；每次指导委员会会议复核
+方案检验：为不便电话预约的患者提供自助预约
+决策规则：只有预约指标改善时才批准
 ```
 
 在每次指导委员会会议上，将空档指标与同一基准比对，并按所有九家诊所逐一报告，而不只报区域总数。区域改善可能掩盖某家可及性恶化的诊所，因此负责人在请求团队扩大自助预约前，应同时展示汇总结果和诊所级分布。提案不能仅仅因为功能已交付或预约转到线上就算成功。决策记录应说明商定指标是否移动、哪些患者受益，以及还留有哪些无障碍或电话支持证据未决。如果六个月目标未达成，在修改愿景之前先与诊所代表审查措辞和假设；不要为了把交付描述成成功而降低目标。

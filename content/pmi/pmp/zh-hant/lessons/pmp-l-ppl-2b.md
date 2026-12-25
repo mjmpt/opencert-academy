@@ -64,12 +64,12 @@ status: draft
 6. 在下次站會公開確認裁決內容，並於隔週週會覆核落實情況。
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+解決記錄 31
+決策：向承包商提供脫敏摘錄，不提供原始記錄
+決策權：安全負責人解釋要求，發起人接受任務延後 2 天
+違規處理：將群聊中的批評轉至衝突日誌條目 32
+計劃更新截止：2 天內更新採購任務和釋出計劃
+後續跟進：每週複核，第 7 天
 ```
 
 請將下一次發布視為紀錄 31 的驗收檢查點。在承包商取得存取權限前，資安主管須驗證擷取檔確實已完成遮罩且排除原始紀錄；專案經理須確認採購任務與發布計畫均已反映核准的兩天作業調整。工程師的疑慮保留在衝突日誌第 32 筆紀錄中，而私下輔導紀錄則維持機密。在第七天覆核時，請檢查承包商是否僅使用核准的擷取檔、兩項計畫更新是否都在兩天內落地，以及成員疑慮是否已回到商定日誌而非留在群組聊天室。若任一檢查未過，應與當責負責人重新開啟相關控制措施，而非將當初的裁決當成實施成功的證明。

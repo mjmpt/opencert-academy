@@ -64,12 +64,12 @@ status: draft
 6. 針對每位具名內部資源，向部門主管取得書面可用性承諾。
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+資源計劃（第 4 月高峰摘錄）
+工作室裝修：需要 3 名工程師，時間為第 15 到 20 週
+傳輸鏈路：同樣需要 3 名工程師，時間為第 15 到 20 週
+解決方案：工作室收尾移至第 21 到 22 週，負責人為專案群經理
+檔案室：簽約 2 名專員，時間為第 1 月；第 5 月開始工作，從第 1 月起兩兩配對培養接任者
+已指定副手：負責傳輸試運轉，副手第 2 月到崗
 ```
 
 這份節錄將隱藏的衝突化為附日期的決策。將收尾修繕往後排能保護附帶監管後果的傳輸里程碑；提前四個月簽約典藏專家既尊重對方的離職預告期限制，又透過從第一個月起配對接班人確保退休前完成知識移轉；具名代理人則終結了單看人頭表容易遺漏的單點故障。

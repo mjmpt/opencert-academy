@@ -64,13 +64,13 @@ status: draft
 6. 建立每月定期與事件驅動審查，將已結束與已發生的項目退場處理。
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+風險登記冊摘錄（第 9 月重建）
+R-03 鋼材供應商失效：30% x 200000 = EMV 60000；通過雙重來源降低風險
+R-07 排水延誤：20% x 50000 = EMV 10000；通過調整順序降低風險
+定價後的 EMV 合計：70000；作為討論應急儲備的依據
+R-11 風暴潮水位修訂：影響高；製造前審查設計
+R-14 封路許可的政治風險：通過市政協議轉移，負責人為發起人
+複核頻率：專案群每月複核，收到供應商訊息時觸發複核
 ```
 
 重建後的登錄冊為委員會需要撥款的項目定出價格，並為團隊須優先行動的項目排出次序。預期貨幣價值把鋼材供應集中從籠統的擔憂轉化為 60,000 的量化曝險，讓減輕方案的成本得以誠實比較；成因描述則揭示具體干預點，雙重來源直擊供應集中，設計審查直擊過時的暴潮假設；月度節奏結合事件觸發器，讓登錄冊反映的是當下專案而非核准當天的儀式。

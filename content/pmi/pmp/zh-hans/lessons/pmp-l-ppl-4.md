@@ -64,13 +64,13 @@ status: draft
 6. 在设计关口审查分析，并记录每一项优先级变更及其原因。
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+利益相关方分析（关口 2 摘录）
+水务公司资产经理：权力高、关注度高、需要访问设计数据
+适配方式：工程研讨会，现场查看资产数据，每月举行
+农民协会发言人：权力中等、关注度高、需要田地地图和补偿信息
+适配方式：晚间会议，提供通俗地图，在建模前答复问题
+监管机构案件专员：拥有关口权限、关注度低、需要证据包
+适配方式：按法定提交时间表办理
 ```
 
 该分析把组织名称拆解成带有不同需要的问责个人。水务条目解释了初级人员参会为何失效：渠道从未触及决策权。农户条目把高需要与他们实际能出席的格式配对，而监管条目则保护许可时间表。优先级现在跟随需要与权力合力，而不是跟随收到邮件的数量。

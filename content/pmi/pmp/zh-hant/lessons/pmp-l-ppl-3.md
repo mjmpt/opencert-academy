@@ -64,12 +64,12 @@ status: draft
 6. 在第二週與新進人員共同覆核分工表與期望，只更新人名而不輕易動搖行為標準。
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+團隊期望（團隊在第 5 天擬定）
+不得默默返工：當天在站會指出工作重疊
+障礙在 1 小時內提出，評審在 1 個工作日內完成
+決策負責人：架構、釋出、事件、供應商（圖表 v1 已釋出）
+團隊自行決定：迭代工作順序、實施方式
+需要關口審批：架構變更和生產釋出（受監管）
 ```
 
 請將張貼分工表第一版後的頭兩週視為新護欄的實測期。當日常任務調換僅影響衝刺排序時，小隊可直接決策並記錄，無須等待專案經理拍板；當提案觸及資料庫結構或正式發布時，具名核准人須審查證據並作出關卡決策。請在團隊看板追蹤重複作業與無主阻礙，並在商定檢查點與原本十一位及新加入的八位成員一同覆核模式變化。若同一組兩位主管仍重做彼此工作，請檢查分工表究竟是指定了單一當責負責人，還是只把兩人都列為貢獻者。當證據顯示存在路由缺口時應修正角色對應，同時為新進人員保持既定行為標準穩定一致。

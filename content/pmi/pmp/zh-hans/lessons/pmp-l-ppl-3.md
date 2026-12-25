@@ -64,12 +64,12 @@ status: draft
 6. 在第二周与新成员审查职责图和期望，调整名单而非降低标准。
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+团队期望（团队在第 5 天拟定）
+不得默默返工：当天在站会指出工作重叠
+障碍在 1 小时内提出，评审在 1 个工作日内完成
+决策负责人：架构、发布、事件、供应商（图表 v1 已发布）
+团队自行决定：迭代工作顺序、实施方式
+需要关口审批：架构变更和生产发布（受监管）
 ```
 
 将张贴职责图第 1 版后的前两周用作新护栏的测试期。当日常任务调整只涉及冲刺排序时，小组自行决定并记录变更，无需等待项目经理。当提案涉及更改数据库模式或生产发布时，具名批准人接收证据并作出关口决策。在团队看板上追踪重复工作和无主障碍，随后在商定检查点与十一名原成员和八名新成员共同审查模式。如果那两位负责人仍在相互重做工作，检查职责图究竟指派了唯一问责负责人，还是只把两人都列为贡献者。当证据显示路由存在缺口时修改角色映射，同时保持团队商定的行为标准对新成员稳定不变。

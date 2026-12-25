@@ -68,12 +68,12 @@ status: draft
 6. 在單一募款受眾區段試點測試故事版面改版，並以實測反應作為全面撥款關卡。
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
-CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+收益與掙值審查（摘錄）
+轉化率：從 41 提升到 48%，流量定義相同，投訴持平
+經常性捐款：新增月捐者 640 人，通過群組核查排除標籤切換影響
+掙值：PV 100000，EV 85000，AC 95000
+CV -10000，SV -15000，CPI 0.89，SPI 0.85
+EAC 447059 對比 BAC 400000；按當前效率預計超支約 47059
 ```
 
 這份審查藉由固定定義與檢核世代數據，誠實回答了董事會關於因果關係的提問。標籤轉換是靠數據排除而非空口斷言，從而守護了撥款正當性；實獲值則顯示交付效率落後於效益成果，讓董事會同時看見兩項真相：成果確實改善，但第二階段擴大前必須修正成本與時程效率。

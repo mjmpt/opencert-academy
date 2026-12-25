@@ -64,14 +64,14 @@ status: draft
 6. 向请求人和受影响团队沟通决定结果和交付日期。
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+变更记录 CR-014（摘录）
+请求：考试监考报告模块，考试办公室，第 28 周
+完整请求估算：+3 周，$42,000，分析师从测试工作调离，排期数据存在风险
+累计：本阶段第 9 次变更，里程碑浮时现为 4 天
+决策：变更委员会批准缩减范围；需核实发起人是否有权承诺数据事项
+缩减范围预测：分析需 +1 周，等待供应商修订报价
+待授权：拟议合同变更 7、修订后的进度表和资金决策
+释放储备：无记录
 ```
 
 该记录将请求与其对分析师可用性的影响及课表数据风险关联起来。审查累积变更使仅剩四天的浮动时间在授权工作前清晰可见。采购、进度计划员和财务必须在下达工作订单前核对一致范围、进度和授权预算。

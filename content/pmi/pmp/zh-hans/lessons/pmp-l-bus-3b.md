@@ -64,11 +64,11 @@ status: draft
 6. 每季度端到端审计已关闭变更，包括排查未记录的影子范围。
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+变更通报（第 34 周摘录）
+CR-014 考试报告缩减部分：已批准，第 37 周交付，培训 v3 已发布
+CR-016 历史排期数据加载：推迟为第 2 阶段候选项，第 2 月复核
+CR-017 通道承诺事项：未找到记录，经理已将其放回日志
+结项审计：2 项变更的培训滞后，已修订检查清单
 ```
 
 简报使状态比流言更容易查到，这正是沟通的运行检验标准。走廊承诺被点名并平稳退回治理流程，让团队清楚范围究竟存放在哪里。审计发现滞后后，培训验证加入关闭清单，显示控制系统在自我完善。每项获批变更现在都以已构建、已归档、已教授的形态落地，而这正是用户唯一能体验到的形态。

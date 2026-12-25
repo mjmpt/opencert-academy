@@ -64,11 +64,11 @@ status: draft
 6. 每季端到端稽核已結案變更，並包含追查未記錄的影子範圍。
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+變更通報（第 34 週摘錄）
+CR-014 考試報告縮減部分：已批准，第 37 週交付，培訓 v3 已釋出
+CR-016 歷史排期資料載入：推遲為第 2 階段候選項，第 2 月複核
+CR-017 通道承諾事項：未找到記錄，經理已將其放回日誌
+結項審計：2 項變更的培訓滯後，已修訂檢查清單
 ```
 
 公報讓狀態比謠言更容易被查到，這正是溝通的實務檢驗標準。走廊承諾被具名點出並送回治理流程，毫不戲劇化卻清楚教會團隊「範圍究竟歸誰管」。稽核發現滯後後將訓練驗證補入結案清單，展現出控制系統自我改善的能力。如今每項核准變更都以已建成、已成文且已完成訓練的形態落地，這也是使用者唯一能真實體驗到的形態。

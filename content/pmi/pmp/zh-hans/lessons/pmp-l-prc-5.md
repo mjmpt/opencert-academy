@@ -64,12 +64,12 @@ status: draft
 6. 设计交付方案：动员时间表、合同经理职责、服务指标、报告节奏、介入接管与退出条款。
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+采购策略（摘录）
+车辆：按规格固定价格供货，供应商承担缺陷风险
+核心行程：每完成一趟按固定价格结算，响应超时则提供服务抵扣
+高峰备用：按审计后的实际成本报销，已商定费率表
+清洁：可衡量标准、月度审计、抵扣规则
+授标依据：总价值评分，选择成熟运营商，保留评分记录
 ```
 
 该策略拒绝把同一种合同套用到性质截然不同的风险上。车辆供给因规格稳定而锁定价格；高峰应急运力保持成本报销，因为没有任何一方能诚实预测冬季医疗高峰波峰。将核心转运趟次定价与服务扣款挂钩，把口头响应承诺转化为可约束的行为激励。妥善留存的评分档案保护了委员会的授标决定：低价投标人之所以落选，是因为在排班韧性与审计证据上失分，而这正是审计重点核验之处。

@@ -64,12 +64,12 @@ status: draft
 6. 将项目档案索引归档，召开复盘回顾会并将经验教训更新至组织过程资产。
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+收尾检查清单（第 1 阶段摘录）
+已满足标准：扫描量已验收、门户已上线、缺陷低于阈值
+条件：第 2 月前补齐 2 个操作员岗位，第 30 天前商定元数据格式
+批准：发起人签字，运营部门在人员配置条件下签字，用户已验收
+过渡演练：运行支持手册，第 2 阶段团队已使用元数据样本
+结项：供应商已结算、账户已对账、记录已归档、已召开复盘会
 ```
 
 这份收尾检查清单把收尾还原为严谨验证，而不是形式主义庆祝仪式。遗留条件写明内容与截止期限，使运营人员编制的缺口在上线运营压力全面袭来前就有明确责任人承接。移交演练通过接收方实操证明其确实能运维系统并消费数据，这是静态文档交接永远无法证明的。财务与采购结清与验收批准并列推进，彻底堵住了项目已结项却连续多年还在收到未关闭账单与查阅工单的常见尾巴隐患。

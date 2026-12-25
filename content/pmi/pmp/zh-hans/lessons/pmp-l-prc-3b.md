@@ -68,12 +68,12 @@ status: draft
 6. 在单一筹款细分受众上试点叙事性改版，将全额出资门禁挂钩至实测响应结果。
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
-CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+收益与挣值审查（摘录）
+转化率：从 41 提升到 48%，流量定义相同，投诉持平
+经常性捐款：新增月捐者 640 人，通过群组核查排除标签切换影响
+挣值：PV 100000，EV 85000，AC 95000
+CV -10000，SV -15000，CPI 0.89，SPI 0.85
+EAC 447059 对比 BAC 400000；按当前效率预计超支约 47059
 ```
 
 该评审通过保持统计口径不变并核验同期群数据，正面回答了董事会关于因果归因的质询。标签切换被数据而非口头断言所排除，保护了立项依据的真实性。挣值表明交付效率落后于收益进展，从而让董事会同时看清两重事实：业务成果在改善，但成本与进度效率必须先纠偏，才能扩大二期投入。

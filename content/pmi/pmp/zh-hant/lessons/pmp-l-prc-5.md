@@ -64,12 +64,12 @@ status: draft
 6. 設計交付方案：動員準備時程、合約經理角色、服務指標、報告機制、介入與退場條款。
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+採購策略（摘錄）
+車輛：按規格固定價格供貨，供應商承擔缺陷風險
+核心行程：每完成一趟按固定價格結算，響應超時則提供服務抵扣
+高峰備用：按審計後的實際成本報銷，已商定費率表
+清潔：可衡量標準、月度審計、抵扣規則
+授標依據：總價值評分，選擇成熟運營商，保留評分記錄
 ```
 
 這套策略拒絕將單一合約形式硬套在性質不同的風險上。車輛規格穩定，適合以固定價格採購；尖峰爆量無人能誠實預測，因此維持經稽核成本補償；將行程單價與服務減價扣款結合，則把反應時間承諾轉化為可執行的行為誘因。保留完整的評分紀錄能保護委員會「低價標因韌性與稽核證據不足而落選」的決策，這正是稽核制度存在的意義。

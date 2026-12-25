@@ -64,12 +64,12 @@ status: draft
 6. 记录带复审日期的整改计划，并将绩效历史沉淀至未来寻源决策档案。
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+供应商绩效记录（第 1 季度摘录）
+响应：工作日 94% 达到目标，周末晚间 71%，已应用抵扣
+清洁：7 个场地通过，2 个场地再次未通过审计，第 30 天完成整改计划
+谈判结果：商定出院准备就绪通知流程；缩减午间服务，为周末溢价提供资金
+验证：抽查 120 趟行程；达到目标的场地为 7 个（共检查 9 个）
+下一关口：复审未通过场地，第 6 月审查合同
 ```
 
 该记录将绩效分段呈现，使周末失守无法藏身于工作日平均数背后。按合同如实计扣服务款证明协议具备真实约束力，又避免了无谓对抗。谈判交换的是双方根本利益而非僵硬立场：运营商获得了周末排班资金支持，委员会拿到了周末覆盖保障，双方共同修补了引发部分违约的出院交接界面。按抽样趟次开展核实，则让委员会的判断始终扎根于每个院区的实际结果。

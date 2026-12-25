@@ -64,12 +64,12 @@ status: draft
 6. 重新设计或退役未通过验证的改进，并每年审查资产现行有效性。
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+改进循环登记册（摘录）
+经验 L-118：会议没有行动日志会导致承诺遗漏，影响 3 份合同
+流程资产更新：手册新增条款，须在 1 个工作日内登记，版本 4.2
+流程修正：指定季度模式复核负责人，模板缩减为 1 页
+验证抽样：抽查 6 份新合同，日志合规数为 5/6；遗漏行动减少 40%
+下一步：根据模式 P-09 推广估算指南修订
 ```
 
 该登记册把一条教训从合同痛点一路追踪到组合资产再到实测行为改变。跨合同聚合暴露了共性模式；没有任何单个团队拥有足够证据独自行动。版本化的手册措辞使从未见过原客户的团队也能继承这一教训。验证抽样防止资产更新沦为书架摆设，而百分之四十的降幅为闭环推进下一个模式赢得了公信力。

@@ -64,12 +64,12 @@ status: draft
 6. 将被排除的转诊信功能标价为第二阶段选项，附带成本和进度影响。
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+工作分解结构汇总（摘录）
+1.1 登记：匹配、同意、签到，负责人为诊所运营，里程碑第 20 周
+1.2 诊疗记录：分诊记录、处方支持、打印信件，负责人为临床主管
+字典修正了边界，估算由 3 个团队总数修订为 1 个
+控制账户 1：预算 1.4m，第 26 周验收诊疗记录时过关
+排除的依赖项：转诊模板不在范围内，第 2 阶段选项报价为 180k
 ```
 
 该分解在构建作出承诺之前就暴露了病历与已被排除的转诊模板之间的隐藏依赖。一条词典边界取代了三份互不兼容的估算，这正是分解带来的实打实回报。控制账户条目把范围绑定到资金和带日期的关口，使发起人看清验收病历工作包会把预算承诺到什么程度。标价的第二阶段选项让被排除功能以诚实方式保留生命力，而不是将其偷运进来。

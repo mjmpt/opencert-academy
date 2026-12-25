@@ -64,12 +64,12 @@ status: draft
 6. 將遭排除的轉診信函功能估價為含成本與時程影響的第二階段選項。
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+工作分解結構彙總（摘錄）
+1.1 登記：匹配、同意、簽到，負責人為診所運營，里程碑第 20 週
+1.2 診療記錄：分診記錄、處方支援、列印信件，負責人為臨床主管
+字典修正了邊界，估算由 3 個團隊總數修訂為 1 個
+控制賬戶 1：預算 1.4m，第 26 週驗收診療記錄時過關
+排除的依賴項：轉診模板不在範圍內，第 2 階段選項報價為 180k
 ```
 
 這套分解在投入建置前即揭露門診紀錄與已排除轉診範本之間的隱藏相依性。單一字典邊界取代三套彼此不相容的估算，正是分解最直接的實務收益。控制帳戶一列把範圍綁定至資金與附日期關卡，讓贊助者看清驗收門診紀錄工作包等於承諾了多少預算；已估價的第二階段選項則誠實地讓該功能維持可行，而不必偷偷夾帶進場。

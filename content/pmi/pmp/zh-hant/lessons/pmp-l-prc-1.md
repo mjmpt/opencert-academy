@@ -64,12 +64,12 @@ status: draft
 6. 將建議整理為簡短決策文件，呈現方案、理由以及請求贊助者裁決的事項。
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+方法建議（摘錄）
+展館建設：預測型，許可和天氣視窗固定，採用基準進度表
+訪客展品：適應型，待辦列表加上每 3 週一次演示
+展品電源和支架：混合型，外殼日期採用預測式安排，安裝採用適應式安排
+關鍵資訊：每季度提交可持續發展報告，無障礙標準 EN 301 549
+整合檢查點：第 14 月外殼就緒，第 15 到 20 月安裝展品
 ```
 
 這份建議之所以贏得贊助者核准，是因為每個元件背後的推理都清楚可見。電力與掛點處的混合接縫正是多數計畫無聲失敗的所在，因為雙方常各自以為介面歸對方負責；將它命名為獨立元件並指派兩邊學科的負責人，徹底堵住了該缺口。關鍵資訊列則把永續性與無障礙要求拉回第一個月的規劃，而不是等到稽核才驚覺。

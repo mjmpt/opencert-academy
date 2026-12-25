@@ -64,12 +64,12 @@ status: draft
 6. 關閉並複測每項缺口，持續更新登記冊直到殘餘項目歸零或依核准條件到期處理。
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+合規測量（開業前摘錄）
+抽樣要求：42 項；證據齊全 35 項；部分完成並註明日期 5 項；不合規 2 項
+追溯：模擬召回需 6 小時定位托盤，目標為 2 小時；生產線暫停執行
+標籤：1 個產品系列的圖稿待審批，該系列暫不列入目錄
+排班：核算出 2 週違規，已修訂班次安排，系統提醒已啟用
+剩餘事項：3 項採用臨時控制措施，並設有到期日期
 ```
 
 此衡量方式以抽樣程度取代啟用前的盲目自信。模擬召回計時讓追溯性成為證據裁決而非設計意願，暫停產線啟用的決定則誠實遵循了後果分析。臨時控制確保殘餘風險受治理且有時限，不會遭人遺忘。委員會得以在資訊透明的情況下做出啟用決策：三十五項要求已具證據、七個項目依後果加權計畫管理、零項目遭隱瞞。

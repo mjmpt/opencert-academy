@@ -64,11 +64,11 @@ status: draft
 6. 對照願景記錄指導委員會對該提案的決策，公開展示過濾機制確實運作。
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+願景：讓每家診所的患者更快獲得合適的預約時段
+指標：空閒時段減少 50%，目標期限為 6 個月
+負責人：專案經理；每次指導委員會會議複核
+方案檢驗：為不便電話預約的患者提供自助預約
+決策規則：只有預約指標改善時才批准
 ```
 
 每次指導會議都須將空檔指標與同一基準比對，並橫跨全部九間門診呈現，切勿僅呈現區域總數。整體區域改善可能掩蓋某間門診就醫可近性其實惡化的事實，因此負責人在請求全面擴大自助預約前，須同時展示整體結果與各門診型態。提案成功與否，並非取決於功能已經上線或預約轉到線上；決策紀錄須說明約定指標是否確實移動、哪些病患受惠，以及還存在哪些無障礙或電話支援證據缺口。若六個月目標未達成，應先與門診代表檢視措辭與假設，再決定是否調整願景，絕不可只為了將交付包裝為成功而調降目標。

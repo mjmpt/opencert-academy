@@ -64,12 +64,12 @@ status: draft
 6. 於每週檢視抽樣檢查迴路關閉狀況，並公布回覆率與所作的範本修訂。
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+溝通矩陣（摘錄）
+工會代表：提前 4 週協調值班安排，正式材料包，每月會議，答覆記入會議紀要
+車庫經理：提前 2 週提供排班包，通過系統和電子郵件溝通，在系統中評論，2 天內答覆
+司機：提前 48 小時傳送個人變更通知，簡訊，短程式碼回覆，同一班次內答覆
+指導委員會材料包：每月一次，固定模板，決策頁置於首頁
+第 6 週溝通閉環抽樣：94% 在規定時限內回覆
 ```
 
 這份矩陣以依受眾決策時程客製的產出，取代無人閱讀的每週 PDF。前置時間源自各群組必須作出的決策，而非專案團隊的方便。迴路抽樣證明回饋在既定標準內獲得關閉，而駕駛措辭的即時更正則公開展現回饋實際改變了內容。治理層拿到固定格式的月度報告，機務段也拿到他們真正會打開來看的每日例外清單。

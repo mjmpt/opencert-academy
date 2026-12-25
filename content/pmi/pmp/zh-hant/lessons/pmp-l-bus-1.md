@@ -68,12 +68,12 @@ status: draft
 6. 依新結構運作首次委員會週期，並記錄在正確層級作出的決策。
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+治理包（摘錄）
+委員會決策：基準、關口、超過 2% 的預算、安全證據驗收
+區域授權：在基準範圍內安排工作順序和本地資源
+報告：一份總包，各區域作為附件，決策頁置於首頁
+成功指標：關口證據完整度、里程碑達成情況、成本偏差、漏檢缺陷
+升級：超過閾值後，區域須在 5 個工作日內上報專案群
 ```
 
 此結構讓單一報告包成為委員會的共同語言，並將區域細節置於附件，進而終結四種互不相容的報告形式。授權界限保護區域在作業排序上的決策速度，同時將基準與安全驗收保留在承擔監管責任的計畫層級。由委員會層級定義的成功指標能防止某地區透過省略證據來取得帳面勝利，因為關卡完整度在各地皆以相同標準衡量。五個工作天的升級規則為正在發酵的區域問題提供具備時限的向上通報路線。

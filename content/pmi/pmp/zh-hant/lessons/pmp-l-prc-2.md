@@ -64,12 +64,12 @@ status: draft
 6. 對照基準覆核最先提出的三項追加請求，並將結果記入範圍日誌。
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+範圍基準 v1（摘錄）
+範圍內：登記、排期、診療記錄、2 個指定介面
+範圍外：候診室顯示屏、付款提示、轉診信、簡訊提醒
+假設：診所工作站已就緒，網路容量符合三月調查結果
+驗收：發起人、4 位診所負責人、供應商，日期為第 7 週
+邊界抽測：歸類 10 項，其中 3 項從假設範圍內移至範圍外
 ```
 
 這份基準把第九個月的爭論提前轉化為第七週的查表確認。排除清單是核心防線：每項熱門追加功能都事先具名排除並移出報價，因此日後請求都能以附帶選項的誠實變更進場。邊界測試計數證明共識經過具體項目檢驗，而非憑簡報印象推定；來自三類決策權持有者的紀錄同意則賦予基準真正的執行力。

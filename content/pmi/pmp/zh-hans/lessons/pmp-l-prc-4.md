@@ -64,12 +64,12 @@ status: draft
 6. 就每一名具名内部资源向部门负责人取得书面可用性承诺。
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+资源计划（第 4 月高峰摘录）
+工作室装修：需要 3 名工程师，时间为第 15 到 20 周
+传输链路：同样需要 3 名工程师，时间为第 15 到 20 周
+解决方案：工作室收尾移至第 21 到 22 周，负责人为项目群经理
+档案室：签约 2 名专员，时间为第 1 月；第 5 月开始工作，从第 1 月起两两配对培养接任者
+已指定副手：负责传输调试，副手第 2 月到岗
 ```
 
 这段节选把隐蔽的资源碰撞转化为带日期的决策。将演播室收尾整改后移，保护了带有监管合规后果的传输联调里程碑。提前四个月签约档案专家，尊重了其合同通知期约束；同时从第一个月起安排接班人结对，确保退休骨干离岗前完成隐性知识转移。指定具名副手则消除了单纯靠数人头掩盖的单点故障风险。

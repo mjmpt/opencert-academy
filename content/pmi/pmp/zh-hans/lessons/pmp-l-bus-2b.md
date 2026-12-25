@@ -64,12 +64,12 @@ status: draft
 6. 关闭并复测每处缺口，更新登记册直至剩余项清零或达到已接受的到期状态。
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+合规测量（开业前摘录）
+抽样要求：42 项；证据齐全 35 项；部分完成并注明日期 5 项；不合规 2 项
+追溯：模拟召回需 6 小时定位托盘，目标为 2 小时；生产线暂停运行
+标签：1 个产品系列的图稿待审批，该系列暂不列入目录
+排班：核算出 2 周违规，已修订班次安排，系统提醒已启用
+剩余事项：3 项采用临时控制措施，并设有到期日期
 ```
 
 度量用抽样程度取代了投产盲目自信。模拟召回计时使可追溯性成为基于证据的裁定而非设计意图，暂停投产的决定诚实地遵循了后果分析。临时控制使剩余风险保持受治理且带日期，而不是被遗忘。董事会清醒地作出投产决定：三十五项要求已有证据、七项按后果加权计划管理、零项隐瞒。

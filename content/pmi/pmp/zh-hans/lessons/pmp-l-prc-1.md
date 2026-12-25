@@ -64,12 +64,12 @@ status: draft
 6. 将建议呈报为简短决策文件，写明选项、推理和请求发起人作出的决定。
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+方法建议（摘录）
+展馆建设：预测型，许可和天气窗口固定，采用基准进度表
+访客展品：适应型，待办列表加上每 3 周一次演示
+展品电源和支架：混合型，外壳日期采用预测式安排，安装采用适应式安排
+关键信息：每季度提交可持续发展报告，无障碍标准 EN 301 549
+集成检查点：第 14 月外壳就绪，第 15 到 20 月安装展品
 ```
 
 这份建议书赢得发起人批准，因为每个组件的推理都清晰可见。供电与安装点位的混合接缝是大多数项目集悄悄失败的地方，因为各方都以为对方拥有接口。将其作为单独组件具名并同时指派两个专业团队，堵住了这一缺口。关键信息行把可持续发展和无障碍拉进第一个月的规划，而不是等到审计才发现。

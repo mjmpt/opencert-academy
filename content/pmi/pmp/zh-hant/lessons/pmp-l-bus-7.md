@@ -64,12 +64,12 @@ status: draft
 6. 上線後持續追蹤決策延遲時間與回饋管道，直到新模式穩固站穩。
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+文化與影響評估（摘錄）
+舊文化 A：以委員會檔案記錄決策，延遲 10 個工作日
+舊文化 B：走廊討論作決定，當天完成但不留記錄
+影響應對：1 天內記錄決策；每個關口增加 +5 天進度緩衝；留住 14 名稀缺顧問
+溝通：每兩週公佈分支機構複核事實，並註明日期
+強化指標：每週測量決策延遲，目標為 2 天，於第 6 月達成
 ```
 
 此評估將文化視為可衡量的營運現實，而非抽象氛圍。分群計算的決策延遲解釋了計畫為何遭遇時程壓縮，並誠實估算所需緩衝。為走廊決策補登紀錄既保留速度又補齊稽核軌跡，尊重了體系 B 的優點同時修補其弱點。每兩週定時發布的附日期事實，是官方溝通在時程上與謠言競爭並勝出的唯一方式。強化指標則在上線後驗證單一運作模式是否真正成型。

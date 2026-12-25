@@ -68,21 +68,21 @@ status: draft
 6. 记录选定的恢复方案，每周持续刷新预测，并完整保留基线偏差记录。
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+关键路径检查（计算摘录）
+状态日期：第 30 周末；批准的调试关口：第 48 周
+日历：每周 5 个工作日；完成到开始关系；无提前量或滞后；不进行资源平衡
+起重机制造：第 30 周完成；运输需 6 周，第 36 周完成
+码头加固/就绪：基准第 36 周完成；当前预测第 38 周，延迟 2 周
+安装等待运输和码头就绪；安装持续 6 周，从第 38 周到第 44 周
+调试：2 周；当前控制完成时间为第 46 周
+基准控制路径：30 + max(6 运输, 6 码头就绪) + 6 安装 + 2 调试 = 44 周
+基准关口余量：48 - 44 = 4 周 = 20 个工作日
+当前关口余量：48 - 46 = 2 周 = 10 个工作日；已有延误消耗 10 天（20 天总余量中的一半）
+再延误 10 个工作日就到第 48 周；若不追回进度或变更，继续延误就会错过关口
+运输分支相对浮时：第 38 周 - 第 36 周 = 2 周 = 10 个工作日
+码头路径：基准第 42 周 + 3 个工作日 = 预测第 42.6 周
+码头路径至关口的浮时：48 - 42.6 = 5.4 周 = 27 个工作日
+码头路径相对浮时：46 - 42.6 = 3.4 周 = 17 个工作日
 ```
 
 计算结果表明，岸壁就绪的 2 周延误消耗了原定门禁裕度的一半，同时尚未打破第 48 周外部联调门禁。海运与岸壁就绪互为并行前置活动，因此两者当前完工预测之间的 2 周差额，构成了海运分支的网络相对浮动时间。泊位路径则还有 27 个工作日到达第 48 周门禁，以及 17 个工作日到达当前第 46 周完工预测。这些清晰数字让运营委员会能够精准预判下一处可能变成瓶颈的环节；任何恢复方案在拍板前都仍须通过资源与质量复核。

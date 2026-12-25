@@ -64,12 +64,12 @@ status: draft
 6. 在关口重新分析利益相关者的权力和需要，并记录带负责人和日期的计划变更。
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+一致性表（资金关口摘录）
+方案 A 堤坝：达到防洪目标，未满足栖息地规则，成本高
+方案 B 较便宜的墙：2 个农场群未达到防洪目标，成本低
+方案 C 调整线路：达到防洪目标，减轻对栖息地的影响，成本中等
+兑现承诺：按期提供补偿答复，已两次
+下一步：发起人在第 10 天决定方案 C 的取舍
 ```
 
 这张表把一套共享证据库带进三间会议室，使每个群体对照同一批事实谈判。选项 C 脱颖而出不是靠劝说声量，而是靠每个群体已经认可的准则。兑现承诺那一行提醒发起人农户和水务公司为何仍在场：小承诺按期兑现，为这一项重大争议决策买来了公信力。

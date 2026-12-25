@@ -64,12 +64,12 @@ status: draft
 6. 建立月度重新排序评审机制，将其直接挂钩到转化率、信任度与对账工时证据。
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+价值组成部分（摘录）
+恢复信任：欺诈损失率和退单数量，负责人为财务主管
+恢复转化率：结账完成百分比，负责人为产品主管
+经常性捐款：每月新增月捐者，负责人为筹款主管
+优先级 1：修复欺诈问题，信任价值高，解除活动阻碍
+优先级 2：缩短结账时间，3 周内验证转化效果
 ```
 
 董事会的排序现在建立在责任明确的结果之上，而非页面展示偏好。欺诈修复排在首位，因为其对应的价值要素（恢复信任）直接保护后续秋季筹款活动筹集的每一笔捐款。结账提速切片的规模被控制在三周内即可证明转化率变化，从而在投入更重的月捐模块前把价值假设转化为实证。每项要素都绑定了将对其做出评判的相关方责任人，当内部意见分歧时，排序仍能保持诚实。

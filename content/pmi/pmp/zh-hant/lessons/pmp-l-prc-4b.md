@@ -64,12 +64,12 @@ status: draft
 6. 記錄修訂後的配置、負責人與覆核日期，如有任何里程碑變動須及早通知監管機關。
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+重新最佳化記錄（第 17 週摘錄）
+首席工程師：第 17 到 19 週負責事件值守，保護第 20 週的試運轉工作
+收尾：重新安排到第 20 到 22 週，仍在浮時內，負責人為工作室主管
+檔案處理能力：根據調查證據，基準從每週 800 件調整為 520 件
+檔案管理員短缺方案：高價合同、退休人員顧問、調整順序並通知監管機構
+治理決策截止第 18 週，方案檔案已釋出
 ```
 
 這份紀錄展現最佳化是基於證據的重新規劃，而非空喊加油。吞吐目標調降至實測速率，讓接下來的里程碑對話得以誠實展開；配對與受保護時段放大了稀缺工程師產能，而不只是把短缺搬家；方案簡報把辭職後果趁三個回應都還可行的時刻推到治理層桌上，這正是選擇成本依然低廉的最後視窗。

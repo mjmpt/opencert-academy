@@ -64,12 +64,12 @@ status: draft
 6. 設定與轉換率、信任及對帳證據掛鉤的月度重排審查機制。
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+價值組成部分（摘錄）
+恢復信任：欺詐損失率和退單數量，負責人為財務主管
+恢復轉化率：結賬完成百分比，負責人為產品主管
+經常性捐款：每月新增月捐者，負責人為籌款主管
+優先順序 1：修復欺詐問題，信任價值高，解除活動阻礙
+優先順序 2：縮短結賬時間，3 週內驗證轉化效果
 ```
 
 董事會排序如今奠基於具負責人的成果，而非簡報偏好。詐欺修復領先是因為其價值要素（重建信任）保護了後續秋季募款帶來的每一筆捐款。結帳切片的大小設計為能在三週內證明轉換率移動，趁投入較大的定期捐款投資前先將價值假設化為實證。每個要素都連帶著日後負責評判成效的利害關係人，使意見分歧時的排序依然保持誠實。

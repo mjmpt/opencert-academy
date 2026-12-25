@@ -64,12 +64,12 @@ status: draft
 6. 每月覆核兩張儀表板，並依證據將每項期望標記為已達成、具風險或已調整。
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+期望跟蹤表（第 4 月摘錄）
+居民：希望 15 天內作出決定，章程規定 20 天，目前中位數為 17
+指標：調查中 82% 表示滿意，6% 放棄填寫表格
+員工：已取消重複錄入，目前已釋出臨時宏
+指標：返工迴圈從每週 31 次降至 19 次
+下一步答覆：完整修復將在釋出 2 中上線，日期已公佈
 ```
 
 這份追蹤器把先前被混合分數掩蓋的兩群客戶並排呈現。市民看見相對於誠實章程上限的誠實中位數，而非系統尚無法兌現的空頭承諾；員工看見最核心的困擾獲得附日期的過渡行動與明確發布承諾回應；放棄率與重工迴圈等行為指標則精準捕捉了問卷禮貌背後藏著的問題。

@@ -64,12 +64,12 @@ status: draft
 6. 重新設計或淘汰未通過驗證的改善措施，並每年覆核資產適用性。
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+改進迴圈登記冊（摘錄）
+經驗 L-118：會議沒有行動日誌會導致承諾遺漏，影響 3 份合同
+流程資產更新：手冊新增條款，須在 1 個工作日內登記，版本 4.2
+流程修正：指定季度模式複核負責人，模板縮減為 1 頁
+驗證抽樣：抽查 6 份新合同，日誌合規數為 5/6；遺漏行動減少 40%
+下一步：根據模式 P-09 推廣估算指南修訂
 ```
 
 這份登錄冊將單一教訓從合約現場痛點一路追蹤至投資組合資產與實測行為改變。跨合約彙整使隱藏模式浮上檯面，因為任何單一團隊原本都沒有足夠證據獨立行動。具版本控制的手冊條文讓從未接觸過原客戶的新團隊也能直接繼承教訓。抽樣驗證防止資產更新淪為書架裝飾品，而遺漏行動下降百分之四十的實績，則為下一次模式升格建立公信力。

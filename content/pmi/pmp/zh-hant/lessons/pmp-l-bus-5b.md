@@ -64,12 +64,12 @@ status: draft
 6. 在同一份狀態報告中，連同威脅一併記錄具證據佐證的已實現機會。
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+風險狀態報告（第 15 月摘錄）
+鋼材：第二來源落後 2 個月，剩餘 EMV 仍約為 60000，已保留備用時段
+風暴潮：設計已吸收變更，成本 +38000 在應急儲備內，風險已消除
+勞動力：啟用後 1 個月將觸發堆場利用率閾值，備用方案成本 55000
+次要風險：供應商質量偏差，已增加檢驗資源
+委員會決策：批准備用方案額度，重新確認冬季日期的可信度
 ```
 
 這份報告拒絕用活動量製造虛假安慰。花了認證資金卻沒有認證進度，曝險便維持原樣，狀態報告就必須直白指出這點。暴潮風險退場釋出了委員會可自覺重新配置的應急預備金理由。人力觸發條件逼近啟用時，在觸發前先連同備援成本一併上報，讓議會在仍有選擇空間時檢視冬季完工可信度。雙重採購產生的次生風險立即進入登錄冊，使應對措施的副作用也維持在治理控管之下。

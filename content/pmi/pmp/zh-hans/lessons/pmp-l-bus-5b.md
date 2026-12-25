@@ -64,12 +64,12 @@ status: draft
 6. 在同一份状态产品中将已实现机会与威胁并列记录，并附证据。
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+风险状态报告（第 15 月摘录）
+钢材：第二来源落后 2 个月，剩余 EMV 仍约为 60000，已保留备用时段
+风暴潮：设计已吸收变更，成本 +38000 在应急储备内，风险已消除
+劳动力：启用后 1 个月将触发堆场利用率阈值，备用方案成本 55000
+次要风险：供应商质量偏差，已增加检验资源
+委员会决策：批准备用方案额度，重新确认冬季日期的可信度
 ```
 
 这份报告拒绝基于活动的安慰。在没有认证进展的情况下花掉减轻资金，敞口毫无变化，状态报告直白指出这一点。风暴潮风险退役释放出应急储备依据，董事会可以知情地重新调配。劳动力触发器接近激活时，在触发前便连同后备成本一并报告，使议会在仍有选择余地时听取冬季可信度问题。双源采购带来的次生风险立即进入登记册，使应对副作用始终处于治理之下。

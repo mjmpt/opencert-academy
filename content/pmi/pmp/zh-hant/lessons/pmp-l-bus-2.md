@@ -64,12 +64,12 @@ status: draft
 6. 在設計關卡審查登記冊，並隨供應商與人力模式定案而更新威脅。
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+合規登記冊（摘錄）
+食品安全衛生：法律要求；由專員審查設計；風險：裝置清潔性太晚才得到確認
+標籤和過敏原：法律要求；設定包裝圖稿審批關口；風險：零售商圖稿晚於審批時間
+機械裝置合規：監管要求；採購條款規定檔案所用語言
+派遣人員工時：法律要求；勞動顧問審批輪班安排
+零售商審計規範：實際具有合同約束力；生產線設計納入追溯記錄
 ```
 
 該登記冊按真實權重對待零售商規範：既然它實質上如同交易許可證，就須納入設計行動而非在稽核當週才臨陣應變。每項威脅都指名具體失效機制（例如採購條款遺漏文件語言），使預防工作化為明確的採購條文修訂，而非空泛的宣導口號。依後果分類讓團隊得以將專家心力集中於罰則與營收風險最集中的環節。

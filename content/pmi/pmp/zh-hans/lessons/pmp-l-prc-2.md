@@ -64,12 +64,12 @@ status: draft
 6. 对照基准审查前三项新增请求，并在范围日志中记录结果。
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+范围基准 v1（摘录）
+范围内：登记、排期、诊疗记录、2 个指定接口
+范围外：候诊室显示屏、付款提示、转诊信、短信提醒
+假设：诊所工作站已就绪，网络容量符合三月调查结果
+验收：发起人、4 位诊所负责人、供应商，日期为第 7 周
+边界抽测：归类 10 项，其中 3 项从假设范围内移至范围外
 ```
 
 基准把第九个月的争吵变成了第七周的查表。排除清单是保护核心：每项热门新增需求都提前具名并排在外部，因此现在的请求作为附带选项的诚实变更进入。边界测试计数表明商定是在具体条目上验证过的，而不是凭一场演示假设出来的。来自三类决策权持有人的书面接受让基准具有可执行力。
