@@ -43,7 +43,14 @@ An IPv6 address is **128 bits**, represented as eight 16-bit hexadecimal groups 
 1. **Omit leading zeros** inside any hextet (`0db8` -> `db8`, `0000` -> `0`). Never drop trailing zeros (`1000` stays `1000`).
 2. **Replace one contiguous run of all-zero hextets with `::`**, **at most once** per address (using `::` twice makes the number of missing groups ambiguous and is illegal).
 
-Example: `2001:0db8:0000:0000:0000:0000:0000:0001` compresses to **`2001:db8::1`**.
+Example: `2001:0db8:0000:0000:0000:0000:0000:0001` compresses to **`2001:db8::1`**. Conversely, when expanding a compressed address back into 8 full hextets during ACL or routing audits, count the explicit groups present and insert `0000` groups until all 8 hextets exist (for instance `2001:db8:acad::10` expands to `2001:0db8:acad:0000:0000:0000:0000:0010`).
+
+### Hexadecimal nibbles and subnet planning on `/48` to `/64`
+
+Because IPv6 allocates **64 bits** to the network prefix on every LAN and **64 bits** to the interface identifier, subnetting stays clean on 4-bit nibble boundaries instead of messy binary masking:
+- **Campus `/48` delegation (`2001:db8:acad::/48`)**: leaves bits `49` through `64` (**16 bits**, four full hex digits) as the **Subnet ID** (`0000` to `ffff`), providing `65,536` `/64` VLANs. Naming the fourth hextet after the VLAN ID (such as `:10::/64` for VLAN 10 and `:20::/64` for VLAN 20) makes packet captures self-documenting.
+- **Branch `/56` delegation (`2001:db8:acad:ab00::/56`)**: leaves 8 bits (`ab00::/64` through `abff::/64`) for **256** `/64` subnets.
+- **Why `/64` stays mandatory on LANs**: SLAAC and Neighbor Discovery assume a 64-bit interface ID; shortening or lengthening a user subnet to `/80` or `/96` breaks client autoconfiguration.
 
 | Standard prefix length | Bits remaining | Typical operational allocation |
 |---|---|---|
@@ -129,6 +136,17 @@ R1(config-if)# no shutdown
 ```
 
 Because link-local addresses are valid only on a single link, reusing `FE80::1` on every router interface makes default gateways easy to read, and pinging any `FE80::` neighbor requires specifying the **exit interface** (`Output Interface: GigabitEthernet0/0/0`).
+
+### Neighbor Discovery (NDP) vs IPv4 ARP and dual-stack transitions
+
+Understanding how IPv6 replaces IPv4 ARP explains several CLI outputs and failure modes:
+- **Solicited-node multicast (`FF02::1:FFxx:xxxx`)**: instead of flooding an entire VLAN with Layer 2 broadcast `FF:FF:FF:FF:FF:FF` ARP requests, IPv6 maps each host's last 24 bits into `FF02::1:FFxx:xxxx`. Only devices matching those last 24 bits process the Neighbor Solicitation (`NS`), cutting multicast wake-ups on Wi-Fi and large VLANs.
+- **Neighbor states in `show ipv6 neighbors`**: `REACH` confirms bidirectional reachability was recently verified; `STALE` means the timer expired and NDP will re-verify on the next outbound packet; `INCMP` indicates an unresolved Neighbor Solicitation with no reply yet (analogous to `Incomplete` in IPv4 ARP).
+- **Unique Local (ULA `FC00::/7`) vs Global Unicast (`2000::/3`)**: ULAs (`FD00::/8` with a 40-bit pseudo-random global ID) give stable internal lab or management addressing without an ISP block, yet edge firewalls must block `FD00::/8` from leaking onto the public Internet because ULAs are not globally unique or NATed by default.
+
+### Change-window verification and exam-option differentiation
+
+Before turning up IPv6 on a production SVI, verify three items: confirm `ipv6 unicast-routing` exists globally, check `show ipv6 interface brief` to verify both `[up/up]` status and expected `FE80::` plus `2001:...` addresses, and inspect `show ipv6 route connected` to distinguish **`C` (`/64` connected subnet routes)** from **`L` (`/128` local router receive routes)**. On exam questions, never select an option proposing two `::` blocks in one address or recommending `/80` for an end-user SLAAC VLAN.
 
 :::predict Diagnose before checking: why are LAN hosts failing to receive Router Advertisements?
 An engineer assigns `ipv6 address 2001:db8:acad:10::1/64` to `Vlan10` (`up/up`) on a fresh IOS XE router, yet clients on VLAN 10 never learn a global address or default gateway.

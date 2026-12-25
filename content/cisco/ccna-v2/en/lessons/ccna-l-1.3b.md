@@ -60,6 +60,13 @@ Forget converting every octet to binary under exam time pressure. Locate the **i
 - **`172.16.45.200/20`**: mask `255.255.240.0`, interesting octet = **3rd**, block size = `256-240 = 16`. Multiples of 16: `0, 16, 32, 48`. `45` sits in `32..47`. Network = `172.16.32.0`, broadcast = `172.16.47.255`, usable = `172.16.32.1` to `172.16.47.254`.
 - **`10.77.130.255/18`**: mask `255.255.192.0`, interesting octet = **3rd**, block size = `256-192 = 64`. `130` sits in `128..191`. Network = `10.77.128.0`, broadcast = `10.77.191.255`. Notice **`10.77.130.255` is a completely valid usable host address**, NOT a broadcast. Always check the full prefix range, never just the last octet.
 
+### Equal-size FLSM splitting vs VLSM efficiency
+
+When an exam question asks "how many equal `/27` subnets can you carve out of one `/24`, and how many hosts fit in each?", apply quick bit-borrowing math:
+- **Borrowed bits (`s`)**: moving from `/24` to `/27` borrows **`3` bits** (`27 minus 24 = 3`), yielding **`2^3 = 8` equal subnets**.
+- **Remaining host bits (`h`)**: `32 minus 27 = 5` host bits, yielding **`2^5 minus 2 = 30` usable hosts per subnet**.
+- **Why VLSM replaces fixed equal subnets**: splitting `192.168.40.0/24` into equal `/27` blocks wastes 28 addresses on every `/30` WAN link while failing to fit the 100-host User VLAN (`30 < 100`). Using **VLSM** assigns `/25` (`126` hosts) to Users, `/26` (`62` hosts) to Voice, and `/30` (`2` hosts) to WAN links inside the exact same `/24` space.
+
 ## Interactive VLSM subnetting workbench: verify the Voice `/26` block
 
 In the branch VLSM plan below, Users (`100` hosts) takes `192.168.40.0/25` (`.0` through `.127`), so Voice (`50` phones) starts immediately at `192.168.40.128/26`. Calculate its exact boundaries for IP phone `192.168.40.155/26`:
@@ -113,6 +120,13 @@ C        192.168.40.240/30 is directly connected, GigabitEthernet0/0/1
 ```
 
 On router-to-router links where both peers support **RFC 3021**, a **`/31`** (`255.255.255.254`) saves half the IP space by eliminating network/broadcast addresses and giving both addresses (`.240` and `.241`) to the two peers.
+
+### Change-window verification and detecting overlapping VLSM blocks
+
+Before deploying new subnet allocations onto campus SVIs or DHCP scopes, run three validation checks:
+1. Confirm **power-of-two boundary alignment**: every `/25` starts at `.0` or `.128`, every `/26` at `.0, .64, .128, .192`, every `/27` at multiples of `32`, and every `/28` at multiples of `16`. Any start address not divisible by its block size overlaps a neighboring block.
+2. Verify **router interface error guards**: when configuring SVIs on IOS XE (`ip address ...`), IOS checks for subnet overlap against active interfaces on the same router and rejects conflicting masks with `% ... overlaps with ...`.
+3. Verify **DHCP scope boundaries match the router SVI prefix**: if the SVI uses `192.168.40.1/25` while the DHCP pool mistakenly leases `192.168.40.0 255.255.255.0`, clients assigned `.150` sit inside the Voice VLAN range and break local ARP reachability.
 
 :::predict Verify before answering: is `10.77.130.0/18` a network address or a usable host IP?
 It is a **usable host IP**. For `/18` (mask `255.255.192.0`, 3rd-octet block size `64`), the subnet starts at `10.77.128.0` and ends at `10.77.191.255`. Both `10.77.130.0` and `10.77.130.255` lie well inside the usable host range `10.77.128.1..10.77.191.254`.

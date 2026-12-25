@@ -48,6 +48,13 @@ Right after turning up IPv6 on VLAN 10, Windows and macOS laptops acquire global
 
 **Crucial CCNA fact**: **DHCPv6 never assigns a default gateway**. Regardless of whether a network uses SLAAC, Stateless DHCPv6, or Stateful DHCPv6, clients always learn their default router from the router's **ICMPv6 Router Advertisement (RA)**, and that default gateway is the router's **`FE80::` link-local address**.
 
+### Operational comparison: Stateless vs Stateful vs Relay scopes
+
+Choosing the right dynamic IPv6 model depends on auditing and management requirements:
+- **SLAAC only** works cleanly on unmanaged IoT or guest segments where RDNSS carries DNS resolvers inside the RA and no centralized lease database is needed.
+- **Stateless DHCPv6 (`A=1, M=0, O=1`)** keeps address generation fast on endpoints via SLAAC while pulling centralized DNS suffixes, NTP servers, or VoIP options from a DHCPv6 server.
+- **Stateful DHCPv6 (`M=1`, plus `no-autoconfig` on the prefix if SLAAC must be blocked)** gives security teams an explicit lease binding table (`show ipv6 dhcp binding`) mapping MAC/DUID identifiers to leased addresses, similar to enterprise DHCPv4. Note that without `no-autoconfig` on `ipv6 nd prefix`, many clients keep the `A=1` bit active and acquire *both* a SLAAC address and a Stateful DHCPv6 lease simultaneously.
+
 ## How SLAAC works and how Modified EUI-64 builds a 64-bit IID
 
 1. Host creates its own `FE80::` link-local address and verifies uniqueness via **Duplicate Address Detection (DAD)** (sending an ICMPv6 Neighbor Solicitation for its own tentative IP).
@@ -98,6 +105,15 @@ Checklist when a host shows only `FE80::`:
 2. Confirm the advertised prefix length is exactly **`/64`** and the **A flag** is on.
 3. Check the host OS: server Linux images often disable RA acceptance (`net.ipv6.conf.eth0.accept_ra = 0`) when forwarding or static networking is assumed.
 4. Check for **DAD failure** (`DUPLICATE` state in `show ipv6 interface` or host logs), which leaves a conflicting static IP disabled.
+
+### Change-window verification and exam-option differentiation
+
+Before releasing an IPv6 VLAN into production, check `show ipv6 interface Vlan10` to confirm the exact RA interval and advertised flags (`Hosts use stateless autoconfig` vs `Hosts use DHCP to obtain addresses` when `M=1`). If clients sit on a different VLAN from the central DHCPv6 server, verify `ipv6 dhcp relay destination` points to a reachable server IPv6 address and that the server has a return route back to the relay subnet.
+
+On CCNA exam questions, separate these three high-frequency distractors immediately:
+- **EUI-64 bit flip**: always invert the **7th bit** (`XOR 2` on the second hex character of the first byte), never the 8th bit (`XOR 1`).
+- **Gateway delivery**: reject any option claiming DHCPv6 Option 3 supplies the IPv6 default gateway; Router Advertisements always supply the router's **`FE80::`** link-local gateway.
+- **Privacy addresses vs broken DHCPv6**: temporary rotating IPv6 client addresses on Windows and macOS come from **RFC 4941 / 8981 privacy extensions** running alongside SLAAC, not from short DHCPv6 lease timers.
 
 :::predict Compute the Modified EUI-64 address before checking:
 Prefix `2001:db8:10:20::/64`, MAC address `A4:11:22:33:44:55`.

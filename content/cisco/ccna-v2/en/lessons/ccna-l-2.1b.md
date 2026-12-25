@@ -47,6 +47,14 @@ An **IEEE 802.1Q trunk** carries multiple VLANs over a single physical link by i
 
 Hardening best practice: never rely on DTP. Explicitly configure **`switchport mode trunk`** + **`switchport nonegotiate`** on switch-to-switch trunks and **`switchport mode access`** on host ports so a rogue endpoint cannot negotiate a trunk. (Older Catalyst models supporting legacy ISL require `switchport trunk encapsulation dot1q` before `switchport mode trunk`.)
 
+### Reading all four blocks of `show interfaces trunk` methodically
+
+Knowing what each section of **`show interfaces trunk`** proves eliminates guesswork during a VLAN outage:
+1. **Block 1 (`Mode`, `Encapsulation`, `Status`, `Native vlan`)**: confirms `802.1q` trunking succeeded and reveals whether the local **Native VLAN** matches the peer switch.
+2. **Block 2 (`Vlans allowed on trunk`)**: reflects the manual `switchport trunk allowed vlan` filter configured on the port (`1..4094` by default). If VLAN 30 is missing here, add it explicitly with `add`.
+3. **Block 3 (`Vlans allowed and active in management domain`)**: intersects Block 2 with VLANs that actually **exist and are active** in the switch's local VLAN database (`show vlan brief`). If VLAN 30 appears in Block 2 yet disappears in Block 3, the VLAN was never created (`vlan 30`) or was shut down locally.
+4. **Block 4 (`Vlans in spanning tree forwarding state and not pruned`)**: shows which allowed, active VLANs are currently **forwarding** under STP and not blocked by VTP pruning or an inconsistent port state. Only VLANs surviving all four blocks carry user traffic across the wire.
+
 ## Interactive Cisco IOS XE CLI console: diagnose the 4 blocks of `show interfaces trunk`
 
 Inspect `SW-F2#` to verify trunk operational status, native VLAN alignment, allowed vs active VLANs, and STP forwarding across `Gi1/0/49`:
@@ -120,6 +128,20 @@ BR1(config-subif)# ip address 10.2.99.1 255.255.255.0
 ```
 
 Verify ROAS gateways with `show ip interface brief` and `show vlans`. Note that every inter-VLAN packet traverses the single physical link twice (ingress + egress), capping throughput under heavy east-west load.
+
+### Change-window precautions and verifying Router-on-a-Stick vs switch trunks
+
+When modifying live trunks during a maintenance window, protect your SSH management reachability and verify peer symmetry:
+1. **Always check `switchport trunk allowed vlan` before editing**: typing `switchport trunk allowed vlan 30` instead of `switchport trunk allowed vlan add 30` drops every existing VLAN immediately (including your management VLAN) and locks you out of remote switches until local console recovery or `reload in` rollback.
+2. **Check both sides of the native VLAN change**: moving a live trunk from native VLAN `1` to `999` triggers temporary `%CDP-4-NATIVE_VLAN_MISMATCH` and STP port-inconsistency logs until the peer switch updates to `999` as well. Verify both ends match with `show interfaces trunk` and `show cdp neighbors detail`.
+3. **Verify ROAS native subinterface tagging**: in Router-on-a-Stick (`BR1`), the subinterface matching the switch's native VLAN must carry **`encapsulation dot1Q 99 native`** (while normal tagged VLANs omit `native`), and the parent interface `Gi0/0/1` must remain `no shutdown` with zero IP address configured directly on the parent.
+
+### Exam-option differentiation: trunk faults vs DTP vs ROAS
+
+Keep these three exam traps separate:
+- **DTP pair `dynamic auto` + `dynamic auto`**: both ports listen passively and never send DTP initiation frames, so the link forms an **access** port rather than a trunk. Change at least one side to `trunk` or `dynamic desirable` (or hard-set `trunk` + `nonegotiate` on both).
+- **DTP pair `trunk` + `access`**: creates a hard mismatch where one side tags 802.1Q frames and the other expects untagged access traffic, breaking connectivity.
+- **VLAN present in Block 2 (`allowed`) yet absent in Block 3 (`allowed and active`)**: do not blame STP first; create **`vlan <id>`** in the switch's local VLAN database and confirm it becomes `active` in `show vlan brief`.
 
 :::predict Diagnose before checking: what breaks if you type `switchport trunk allowed vlan 40` on a trunk carrying VLANs 10, 20, and 30?
 Omitting **`add`** immediately **replaces** the entire allowed list with VLAN `40` alone, cutting off VLANs `10`, `20`, and `30` across the trunk (and potentially dropping your own SSH management session). Always type **`switchport trunk allowed vlan add 40`**.

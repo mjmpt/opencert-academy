@@ -54,6 +54,12 @@ Unlike full-duplex switched Ethernet, IEEE 802.11 wireless behaves like a **half
 - **Adjacent-channel interference (ACI)**: two nearby APs on **partially overlapping channels** (such as 2.4 GHz channels 1 and 3) **cannot decode each other's preambles** and transmit on top of one another, corrupting frames and causing severe retries. **ACI is far worse than CCI**, which is why 2.4 GHz plans must stick strictly to channels **`1, 6, and 11`** at `20 MHz`.
 - **Why cranking AP power backfires**: client phones and tablets transmit at fixed lower power (`12 to 15 dBm`). Turning AP power up to maximum (`23 dBm`) creates **asymmetric links** (client hears AP beacons clearly, AP cannot hear weak client replies), sticky clients that refuse to roam, and oversized overlapping cells.
 
+### Local mode vs FlexConnect and roaming domains
+
+Enterprise WLC deployments also distinguish how APs forward user traffic once associated:
+- **Local mode (central switching)**: every wireless frame travels inside the **CAPWAP data tunnel (UDP 5247)** from the AP to the WLC before reaching the wired LAN. Because the switch port only carries the AP's management IP and CAPWAP packets, the Catalyst port stays a simple **access port** with PoE and `spanning-tree portfast`.
+- **FlexConnect (local switching at remote branches)**: control frames still terminate on the central WLC over WAN (`UDP 5246`), yet user data switches locally onto branch VLANs straight from the AP's switch port. Remote FlexConnect ports therefore require an **802.1Q trunk** carrying every SSID VLAN plus a matching native management VLAN, allowing branch users to stay online even if the WAN link to the WLC drops temporarily.
+
 ## Core Wi-Fi architecture components
 
 | Component / Term | Operational definition |
@@ -89,6 +95,13 @@ Gi1/0/21  auto   on         15.4           AIR-AP2802I         4     30.0
 ```
 
 Verify `Oper` is `on` and drawn wattage matches the AP's PoE class (`Class 4` = 802.3at PoE+ up to 30 W); insufficient PoE budget causes radios to disable spatial streams or boot-loop.
+
+### Change-window verification and exam-option differentiation
+
+After updating the clinic's channel plan and switch PoE budgets, validate three operational checks before signing off:
+1. Run `show power inline` on the access switch and confirm total chassis PoE budget has comfortable headroom so all APs negotiate full radio chains (`30 W` PoE+ or higher for modern Wi-Fi 6/6E APs).
+2. Confirm on the WLC RF summary that neighboring 2.4 GHz APs sit strictly on channels `1, 6, 11` at `20 MHz`, while 5 GHz cells reuse non-overlapping `20 MHz` or `40 MHz` channels without relying on DFS channels next to helipads or coastal radar.
+3. On CCNA scenario questions, keep **SSID** (network name), **BSSID** (single AP radio MAC for that SSID), and **ESS** (multiple APs sharing one SSID for roaming) cleanly separated, and remember **802.11ac (Wi-Fi 5)** operates exclusively in **5 GHz** while **6 GHz** mandates **WPA3**.
 
 :::predict Diagnose before changing RF settings: why did all clients on AP3 drop simultaneously at 14:05?
 AP3 is operating on 5 GHz channel `52` (a **DFS** channel) near a hospital helipad, and the WLC log shows a channel move to channel `149` at 14:05.

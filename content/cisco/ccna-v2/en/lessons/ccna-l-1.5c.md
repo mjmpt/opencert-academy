@@ -53,6 +53,13 @@ Every wireless security profile governs two separate functions: **authentication
 - **WPA3-Enterprise 192-bit mode**: raises cryptographic strength for regulated high-security environments.
 - **Transition mode**: allows WPA2 and WPA3 clients on one SSID during migration (bounded by the security level of WPA2 clients).
 
+### Comparing EAP methods under 802.1X Enterprise
+
+When migrating 300 employees off a shared passphrase onto **WPA2/WPA3-Enterprise**, administrators select an **Extensible Authentication Protocol (EAP)** method between the Supplicant and the RADIUS server:
+- **EAP-TLS**: uses **mutual X.509 digital certificates** (both the RADIUS server and every client device hold trusted certificates). Because there are no passwords to phish or expire mid-shift, EAP-TLS is the gold standard in NIST SP 800-153 and enterprise CCNA designs.
+- **PEAP (Protected EAP)** and **EAP-TTLS**: use a **server-side certificate** to build an encrypted TLS tunnel first, then send standard username/password credentials (`MSCHAPv2`) safely inside that tunnel. Easier to roll out without client PKI, though clients must validate the RADIUS server certificate rather than trusting any rogue AP.
+- **MAC Authentication Bypass (MAB) / PSK isolation**: headless printers or legacy warehouse scanners that cannot run 802.1X belong on a separate restricted SSID (`IOT-LAB`) using WPA2-AES with strict firewall ACLs and zero access to corporate subnets.
+
 ## Personal (PSK/SAE) vs Enterprise (802.1X / RADIUS) architecture
 
 In **Personal mode**, every client shares one key: revoking one departing employee requires rekeying every device. In **Enterprise mode (IEEE 802.1X)**, each user or device authenticates individually via an **EAP** method (**EAP-TLS** with mutual client+server certificates is strongest; **PEAP** protects username/password inside a server-certificate TLS tunnel):
@@ -123,6 +130,22 @@ SW1(config-if)# switchport trunk allowed vlan 20,40,50,99
 
 - Client **never finishes associating/joining** -> authentication or cipher failure (wrong key, untrusted RADIUS certificate, WPA3-only mismatch on legacy client, EAP timeout). Check **RADIUS server logs first**.
 - Client **joins the SSID cleanly yet shows `169.254.x.x` (no IP)** -> wireless security **passed**; troubleshoot SSID-to-VLAN mapping, AP trunk allowed VLANs, or DHCP relay.
+
+### Change-window verification and legacy-client migration plan
+
+Rolling out WPA3 and 802.1X across 300 laptops without locking out the morning shift follows a disciplined sequence:
+1. **Pre-stage supplicant profiles and CA trust**: push the corporate RADIUS root CA and EAP-TLS client certificate via MDM (Intune, Jamf, or GPO) before cutting over the `CORP` SSID.
+2. **Test on a pilot SSID first**: validate Windows, macOS, and iOS clients in a dedicated pilot group, inspecting RADIUS `Access-Accept` logs, dynamic VLAN 20 assignment, and client isolation on `GUEST`.
+3. **Separate legacy IoT/scanners rather than downgrading `CORP`**: verify older warehouse scanners authenticate on `IOT-LAB` (`WPA2-AES`, VLAN 40) while corporate laptops stay strictly on **WPA3-Enterprise** or **WPA2/WPA3-Enterprise** with **PMF** enabled.
+4. **Verify wired switch ports for FlexConnect vs Local APs**: confirm `show interfaces trunk` allows `20,40,50,99` with native VLAN `50` on every FlexConnect AP port so dynamic VLAN returns from RADIUS never hit a pruned trunk.
+
+### Exam-option differentiation: wireless security traps
+
+Keep these four distinctions clear on exam scenarios:
+- **Personal (SAE / PSK) vs Enterprise (802.1X)**: whenever a prompt requires per-user accountability, automatic offboarding when an employee leaves, or dynamic VLAN assignment per user role, choose **802.1X Enterprise**, never WPA2/WPA3-Personal.
+- **Guest Wi-Fi without shared passwords**: choose **Enhanced Open (OWE)** over legacy Open cleartext so each visitor's radio traffic gets per-session encryption automatically.
+- **Why WEP and TKIP fail audits**: WEP (RC4 + 24-bit IV) and WPA-TKIP are cryptographically broken/deprecated and also force 802.11n/ac/ax radios to fall back to slow `54 Mbps` legacy data rates.
+- **UDP ports for RADIUS**: authentication/authorization uses **UDP 1812** (legacy 1645) and accounting uses **UDP 1813** (legacy 1646), distinct from CAPWAP **UDP 5246/5247**.
 
 :::predict Diagnose before checking: is this a RADIUS failure or a switch trunk failure?
 A new employee connects to `CORP` (WPA3-Enterprise), sees "Connected, No Internet," and receives `169.254.18.92`. RADIUS logs show `Access-Accept` returning `VLAN 20`.

@@ -116,6 +116,13 @@ Layered troubleshooting saves time because every successful test rules out every
 | Ping `1.1.1.1` works, domain names fail | Wrong DNS server or DNS server unreachable |
 | DNS resolves, HTTPS fails | Firewall rule, proxy setting, VPN split-tunnel, or app outage |
 
+### Client wireless profile, certificate clock skew, and VPN interference checks
+
+Many help-desk tickets occur on a **single laptop** right beside a working colleague because of host-side profile or tunnel state rather than the switch or AP:
+- **802.1X certificate clock skew**: EAP-TLS and PEAP validate X.509 certificate `Not Before` / `Not After` timestamps. A laptop whose CMOS clock drifted back to `2020` rejects a valid `2026` RADIUS certificate immediately, leaving the client unable to associate.
+- **Cached WPA2 vs WPA3 profile mismatch**: after an SSID upgrades from WPA2-Personal to WPA3-SAE or 802.1X, Windows and macOS sometimes cling to a saved profile with the old cipher until the user clicks **Forget Network** and reconnects cleanly.
+- **Client VPNs, split-tunnel DNS, and corporate proxies**: if `ping 10.20.8.1` and `ping 1.1.1.1` succeed yet internal intranet sites time out (or external sites fail DNS), inspect `route print` / `ip route` and `scutil --dns` / `resolvectl status` for an active VPN tunnel interface overriding the default gateway or forcing queries through an unreachable internal resolver.
+
 ## Verify subnet and gateway alignment (interactive lab)
 
 Before blaming a router or switch, verify whether a host's IP address and default gateway actually sit in the same subnet. Complete the calculation for a client assigned `10.20.8.77/26`.
@@ -175,6 +182,13 @@ SW1# show ip dhcp snooping binding
 ```
 
 An empty MAC table points to cable, NIC, or port state; a MAC learned in the wrong VLAN points to a misconfigured access VLAN.
+
+### Worked evidence preservation and exam-option differentiation
+
+When a remote user reports "the Internet is broken," always capture current configuration state **before** running disruptive resets such as `ipconfig /release` or restarting NetworkManager:
+1. Run `ipconfig /all` (Windows), `ifconfig` + `scutil --dns` (macOS), or `ip -brief address` + `ip route` + `resolvectl status` (Linux) to preserve the exact IP, mask, gateway, and DNS server evidence.
+2. Walk the ping ladder strictly bottom-up: loopback -> own NIC IP -> default gateway (`10.20.8.1`) -> external IP (`1.1.1.1`) -> DNS name lookup (`nslookup`/`dig`) -> TCP port test (`Test-NetConnection -Port 443` or `nc -vz`).
+3. On CCNA scenario questions, match symptoms cleanly: **`169.254.x.x`** = DHCP failed after L2 connected; **gateway ping fails while IP matches subnet** = check `arp -a`/`ip neighbor`, access VLAN (`show interfaces status`), or cable; **external IP ping works while hostname lookup fails** = DNS server unreachable or misconfigured; **DNS resolves while browser hangs** = firewall ACL, proxy, or TCP port 443 block. On Linux and macOS workstations, remember **`ip neighbor`** and **`arp -a`** verify whether Layer 2 MAC resolution succeeded for the local gateway before escalating to upstream routing teams, while **`netsh wlan show interfaces`** (Windows), **`wdutil info`** (macOS), and **`iw dev wlan0 link`** (Linux) prove wireless channel, band, and cipher alignment.
 
 :::predict Predict before checking: a user gets IP `169.254.44.12` on corporate Wi-Fi. Which layer failed?
 DHCP failed after the wireless link associated. Because the host has a link-local APIPA address (`169.254.0.0/16`), Wi-Fi association succeeded, so check the VLAN mapping on the WLAN/switch port, DHCP relay (`ip helper-address`), or DHCP pool exhaustion.

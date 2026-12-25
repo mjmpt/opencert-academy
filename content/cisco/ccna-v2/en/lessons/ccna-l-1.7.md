@@ -103,6 +103,13 @@ SW-CORE(config-if)# no shutdown
 
 Note that `ip helper-address` forwards **eight** default UDP broadcast services (including DHCP 67/68, TFTP 69, DNS 53, NetBIOS 137/138, TACACS 49, Time 37); harden unused ports with `no ip forward-protocol udp <port>` if security policy requires DHCP-only forwarding.
 
+### Relay agent `giaddr`, multiple scopes, and DHCP Snooping interaction
+
+Two architectural details explain why cross-subnet DHCP works reliably in large campuses:
+- **How `giaddr` selects the exact pool**: a single central DHCP server (`10.10.10.5`) can serve dozens of VLANs (`10.20.0.0/24`, `10.30.0.0/24`, `10.40.0.0/24`) simultaneously because the relay router stamps the incoming client SVI address (`10.40.0.1`) into the **`giaddr` (Gateway IP Address)** field of the relayed `DHCPDISCOVER`. The server matches `10.40.0.1` against its scopes and reserves `10.40.0.37/24` before unicasting `DHCPOFFER` back to `10.40.0.1`.
+- **Order of exclusions vs pool creation**: on an IOS XE router acting as a local DHCP server, always configure **`ip dhcp excluded-address`** *before* defining the `ip dhcp pool` network range (or clear conflicting dynamic bindings afterward) so the router never hands out its own SVI gateway `.1` or static server `.10` during initial startup.
+- **DHCP Snooping trust boundary**: access switches running `ip dhcp snooping` inspect client ports as **untrusted** and drop any `DHCPOFFER` or `DHCPACK` arriving on an untrusted port to block rogue DHCP servers. Forgetting **`ip dhcp snooping trust`** on the uplink port toward `SW-CORE` breaks legitimate leases even when `ip helper-address` is configured properly.
+
 ### 2. IOS XE Local DHCP Server (Exclusions FIRST, then Pool)
 
 ```text
@@ -130,7 +137,21 @@ BR1# show ip dhcp pool USERS
 BR1# show ip dhcp conflict
 ```
 
-Before offering an IP, an IOS DHCP server pings it; if a static device replies, IOS logs the IP in **`show ip dhcp conflict`** and stops leasing it until cleared.
+Before offering an IP, an IOS DHCP server pings it; if a static device replies, IOS logs the IP in **`show ip dhcp conflict`** and stops leasing it until cleared. Remember two operational details about conflict recovery: first, move the static printer outside the dynamic pool (or configure an explicit `ip dhcp excluded-address` range plus a host reservation), and second, run **`clear ip dhcp conflict *`** (or specific IP) in privileged EXEC mode once the duplicate device is removed so the pool can reuse healthy addresses cleanly.
+
+### Lease timers (`T1` and `T2`) and Option verification
+
+During normal operations, clients avoid hitting broadcast `DHCPDISCOVER` at every interval by following two renewal timers:
+- **At 50% of lease duration (`T1`)**: the client sends a **unicast `DHCPREQUEST`** directly to the DHCP server IP that issued the lease to extend the timer silently.
+- **At 87.5% of lease duration (`T2`)**: if `T1` received no reply (for example because the primary DHCP server went offline), the client broadcasts **`DHCPREQUEST`** to locate any surviving server holding a synchronized scope before the lease expires completely at 100%.
+
+### Exam-option differentiation: isolating the broken link in DORA
+
+When a CCNA question states that clients in one VLAN pull `169.254.x.x` while another VLAN works normally, check the option clues carefully:
+- **Server works locally on VLAN 10, fails on VLAN 40 across an L3 boundary**: missing **`ip helper-address`** on `interface Vlan40` (or mistakenly placed on the server-facing uplink instead of the client-facing SVI).
+- **Clients receive an IP and ping local peers, yet cannot reach any remote subnet**: missing **`default-router`** (Option 3) in the DHCP pool.
+- **Clients get an IP from a rogue laptop instead of the corporate server**: missing **`ip dhcp snooping`** on the access VLAN, or missing **`ip dhcp snooping trust`** on the server/relay uplink if legitimate offers are dropped silently.
+- **Pool shows `Leased = 234` out of `254` with `Excluded = 20` and `show ip dhcp conflict` lists 5 entries**: scope exhaustion or conflict exhaustion; reclaim expired leases/conflicts or expand the subnet cleanly.
 
 ## Systematic 5-point DHCP outage checklist
 
