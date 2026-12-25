@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: id
 title: "Merencanakan dan mengelola risiko: identifikasi dan analisis"
-summary: "Identifikasi risiko, analisis probabilitas dan dampak, dan pelihara respons dalam register risiko."
+summary: "Mengidentifikasi risiko, menganalisis probabilitas dan dampak, serta memelihara respons dalam register risiko."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah program tanggul banjir untuk kota pesisir memiliki register risiko yang terakhir diperbarui saat persetujuan, sembilan bulan lalu. Sejak itu perusahaan saudara milik pemasok baja masuk proses kurator, data gelombang pasang baru menaikkan tinggi muka air desain, dan pemilihan dewan kota mengubah dukungan politik terhadap penutupan jalan. Register masih mencantumkan risiko cuaca generik tanpa pemilik. Manajer program harus membangun ulang identifikasi risiko dari kondisi terkini, menganalisis risiko secara kuantitatif secukupnya untuk memprioritaskan, menyusun rencana manajemen risiko, dan mengeksekusi respons yang bertahan menghadapi realitas pengadaan serta politik.
+:::
 
-Program penghalang banjir untuk kota pesisir membawa register risiko terakhir diperbarui saat persetujuan, sembilan bulan lalu. Sejak itu pemasok baja memasuki administrasi perusahaan saudari, data lonjakan badai baru menaikkan level air desain, dan pemilihan dewan kota mengubah selera politik penutupan jalan. Register masih mendaftar risiko cuaca generik tanpa pemilik. Manajer program harus membangun ulang identifikasi risiko dari kondisi saat ini, menganalisis risiko cukup kuantitatif untuk prioritaskan, mengembangkan rencana manajemen risiko, dan eksekusi respons yang bertahan kontak dengan pengadaan dan politik.
+## Mengidentifikasi dan menganalisis risiko proyek
 
-## Hal yang perlu Anda ketahui
+### Identifikasi memakai bukti terkini, bukan ingatan saat persetujuan
 
-### Identifikasi menggunakan bukti saat ini, bukan ingatan era persetujuan
+**Identifikasi memakai bukti terkini, bukan ingatan saat persetujuan**: Mengidentifikasi risiko berarti memindai proyek secara segar: penyebab internal, ancaman eksternal, pemasok, regulasi, lingkungan, dan asumsi yang sudah kedaluwarsa. Program banjir menambahkan konsentrasi pasokan baja setelah perusahaan saudaranya masuk kurator, revisi tinggi gelombang pasang yang menggugurkan asumsi desain, dan dinamika politik dewan kota yang memengaruhi izin penutupan jalan. Metode identifikasi memadukan daftar periksa dari program terdahulu, lokakarya spesialis, tinjauan asumsi, dan intelijen pemasok. Setiap risiko dirumuskan sebagai penyebab, peristiwa, dan dampak: karena pasokan baja terkonsentrasi, kegagalan pemasok dapat menunda fabrikasi tanggul berbulan-bulan. Perumusan berbasis penyebab penting karena respons menyerang penyebabnya, sedangkan rumusan peristiwa semata hanya mengundang harapan pasif. Identifikasi segar pada setiap gerbang menggantikan register era persetujuan yang diam-diam berhenti menggambarkan proyek.
 
-**Identifikasi menggunakan bukti saat ini, bukan ingatan era persetujuan**: Mengidentifikasi risiko berarti memindai proyek segar: penyebab internal, ancaman eksternal, pemasok, regulasi, lingkungan, dan asumsi yang kedaluwarsa. Program banjir menambah konsentrasi pasokan baja setelah administrasi perusahaan saudari, level lonjakan revisi membatalkan asumsi desain, dan politik dewan memengaruhi izin penutupan. Metode identifikasi menggabungkan checklist dari program lalu, lokakarya spesialis, peninjauan asumsi, dan intelijen pemasok. Setiap risiko dirumuskan sebagai penyebab, peristiwa, dan efek: karena pasokan baja terkonsentrasi, kegagalan pemasok dapat menunda fabrikasi penghalang berbulan bulan. Rumusan penyebab penting karena respons menyerang penyebab, sedangkan rumusan peristiwa saja mengundang harapan pasif. Identifikasi segar di gerbang mengganti register era persetujuan yang diam diam berhenti menggambarkan proyek.
+Nilailah identifikasi dengan memeriksa apakah setiap risiko menyatakan penyebab, peristiwa, dan dampak berdasarkan bukti terkini.
 
-Nilailah identifikasi dari apakah setiap risiko menyatakan penyebab, peristiwa, dan efek dari bukti saat ini.
+### Analisis memprioritaskan berdasarkan probabilitas, dampak, dan paparan
 
-### Analisis memprioritaskan berdasarkan probabilitas, dampak, dan eksposur
+**Analisis memprioritaskan berdasarkan probabilitas, dampak, dan paparan**: Menganalisis risiko memberi skor probabilitas dan dampak untuk mengurutkan perhatian, lalu mengkuantifikasi paparan apabila keputusan dana mengikutinya. Kegagalan pasokan baja pada probabilitas tiga puluh persen dengan konsekuensi biaya 200000 menghasilkan nilai moneter yang diharapkan (EMV) sebesar 60000. Penundaan drainase pada dua puluh persen dengan konsekuensi 50000 menghasilkan 10000. Total paparan bernilai 70000 itu menjadi dasar diskusi dana cadangan dengan aritmetika alih-alih kata sifat. Penilaian kualitatif melayani register yang lebih luas: revisi tinggi gelombang pasang mendapat skor dampak tinggi karena menyentuh desain, perizinan, dan kewajiban keselamatan publik. Analisis juga memisahkan ancaman dari peluang, karena perubahan aturan pendanaan bisa saja mendukung percepatan pengadaan. Analisis berperingkat mengarahkan anggaran respons menuju paparan terbesar, bukan ke pemilik risiko yang berdebat paling lama.
 
-**Analisis memprioritaskan berdasarkan probabilitas, dampak, dan eksposur**: Menganalisis risiko menilai probabilitas dan dampak untuk peringkat perhatian, lalu mengkuantifikasi eksposur di mana keputusan uang mengikuti. Kegagalan baja probabilitas tiga puluh persen dengan konsekuensi biaya 200000 menghasilkan nilai moneter ekspektasi 60000. Penundaan drainase dua puluh persen dengan konsekuensi 50000 menghasilkan 10000. Total eksposur berharga 70000 menginformasikan diskusi kontinjensi dengan aritmetika bukan kata sifat. Penilaian kualitatif melayani register lebih luas: revisi level lonjakan skor dampak tinggi karena ia menyentuh desain, izin, dan tugas keselamatan publik. Analisis juga memisahkan ancaman dari peluang, karena aturan pendanaan revisi mungkin memfavoritkan pengadaan dipercepat. Analisis berperingkat mengarahkan anggaran respons menuju eksposur, bukan menuju pemilik risiko mana pun berargumen terlama.
+Nilailah analisis dengan memeriksa apakah probabilitas, dampak, paparan, dan EMV dicatat serta dijumlahkan ketika keputusan dana mengikuti.
 
-Nilailah analisis dari apakah probabilitas, dampak, eksposur, dan EMV dicatat dan dijumlahkan di mana uang mengikuti.
+### Respons dipilih per risiko lengkap dengan pemilik dan pemicu
 
-### Respons dipilih per risiko dengan pemilik dan pemicu
+**Respons dipilih per risiko lengkap dengan pemilik dan pemicu**: Respons risiko untuk ancaman mencakup menghindar (avoid), mengalihkan (transfer), memitigasi (mitigate), dan menerima (accept), dipilih berdasarkan efektivitas biaya dan kendali. Konsentrasi pasokan baja dimitigasi melalui kualifikasi pemasok ganda dan penguncian slot fabrikasi awal, dengan sisa paparan yang diterima dianggarkan dalam cadangan. Risiko data gelombang pasang dimitigasi lewat tinjauan desain terhadap ketinggian baru sebelum fabrikasi dikunci. Risiko izin politik dialihkan sebagian melalui pelibatan awal dewan kota dan perjanjian hukum mengenai jendela penutupan jalan. Setiap respons mencantumkan pemilik, pemicu atau waktu pelaksanaan, biaya, dan paparan residual setelah penanganan. Respons peluang mengikuti logika serupa: manfaatkan percepatan pendanaan dengan mengunci harga baja lebih awal. Respons tanpa pemilik hanyalah harapan, dan harapan mengisi register yang tampak dikelola sementara paparan terus membesar tanpa kendali.
 
-**Respons dipilih per risiko dengan pemilik dan pemicu**: Respons risiko untuk ancaman mencakup hindari, transfer, mitigasi, dan terima, dipilih berdasarkan efektivitas biaya dan kontrol. Konsentrasi baja dimitigasi melalui kualifikasi sumber ganda dan slot fabrikasi awal, sisa diterima berharga dalam kontinjensi. Risiko data lonjakan dimitigasi melalui peninjauan desain terhadap level baru sebelum fabrikasi terkunci. Risiko izin politik ditransfer sebagian melalui keterlibatan dewan awal dan kesepakatan legal jendela penutupan. Setiap respons membawa pemilik, pemicu atau waktu, biaya, dan eksposur sisa setelah perawatan. Respons peluang mencerminkan logika: manfaatkan pendanaan dipercepat dengan mengunci harga baja awal. Respons tanpa pemilik adalah harapan, dan harapan mengisi register yang terlihat terkelola sementara eksposur tumbuh tak terkelola.
+Nilailah respons dengan memeriksa apakah strategi, pemilik, waktu pemicu, biaya, dan paparan residual tercatat untuk setiap risiko.
 
-Nilailah respons dari apakah strategi, pemilik, waktu pemicu, biaya, dan eksposur sisa dicatat per risiko.
+### Register dan rencana dipelihara sebagai instrumen yang hidup
 
-### Register dan rencana dipelihara sebagai instrumen hidup
+**Register dan rencana dipelihara sebagai instrumen yang hidup**: Menyusun rencana manajemen risiko menetapkan peran, irama peninjauan, skala penilaian, anggaran, dan produk pelaporan untuk kerja risiko. Memelihara register berarti tinjauan bulanan di tingkat program, pembaruan berbasis peristiwa saat pemasok atau regulasi bergerak, dan penutupan risiko yang sudah lewat atau terwujud menjadi isu. Risiko bergaya keamanan TI pada program lain mengikuti pola yang sama: entri register membusuk menjadi fiksi tanpa irama tinjauan. Komunikasi status menyampaikan paparan puncak ke dewan beserta kemajuan responsnya, mencerminkan disiplin penanganan hambatan dari pelajaran sebelumnya. Register yang terpelihara menjadi pembeda antara manajemen risiko sebagai kapabilitas proyek dan manajemen risiko sebagai map persetujuan yang tidak pernah dibuka lagi.
 
-**Register dan rencana dipelihara sebagai instrumen hidup**: Mengembangkan rencana manajemen risiko menetapkan peran, irama, skala penilaian, anggaran, dan produk pelaporan untuk pekerjaan risiko. Memelihara register berarti peninjauan bulanan di tingkat program, pembaruan berbasis peristiwa ketika pemasok atau regulasi bergerak, dan pensiun risiko yang lolos atau terwujud menjadi isu. Risiko gaya keamanan TI buruk dalam program lain mengikuti pola sama: entri register meluruh menjadi fiksi tanpa ritme peninjauan. Komunikasi status membawa eksposur teratas ke dewan dengan kemajuan respons, mencerminkan praktik hambatan dari pelajaran sebelumnya. Register terpelihara adalah perbedaan antara manajemen risiko sebagai kapabilitas proyek dan manajemen risiko sebagai binder persetujuan yang tidak dibuka lagi siapa pun.
+Nilailah pemeliharaan dengan memeriksa apakah tinjauan berkala memperbarui entri, memensiunkan risiko yang sudah berlalu, dan melaporkan paparan puncak ke atas.
 
-Nilailah pemeliharaan dari apakah peninjauan irama memperbarui entri, memensiunkan risiko mati, dan melaporkan eksposur teratas ke atas.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk register risiko dibangun ulang dengan peringkat EMV serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Menilai probabilitas, dampak, dan pemicu
 
-## Cara kerja dalam praktik
+Bangun ulang identifikasi risiko tanggul banjir, analisis, respons, dan irama pemeliharaannya.
 
-Bangun ulang identifikasi, analisis, respons risiko penghalang banjir, dan irama pemeliharaan.
-
-1. Jalankan identifikasi segar antar pemasok, data desain, politik, regulasi, cuaca, dan asumsi kedaluwarsa.
-2. Rumuskan setiap risiko sebagai penyebab, peristiwa, dan efek, dengan pemilik bertanggung jawab.
-3. Nilai probabilitas dan dampak, hitung EMV untuk risiko berharga, dan peringkat berdasarkan eksposur.
-4. Pilih hindari, transfer, mitigasi, atau terima per risiko, dengan pemicu, biaya, dan sisa.
-5. Tulis rencana manajemen risiko: peran, irama, skala, anggaran, dan pelaporan dewan.
-6. Tetapkan peninjauan register bulanan dan berbasis peristiwa, pensiunkan item lolos dan terwujud.
+1. Jalankan identifikasi segar di seluruh pemasok, data desain, politik, regulasi, cuaca, dan asumsi yang kedaluwarsa.
+2. Rumuskan setiap risiko sebagai penyebab, peristiwa, dan dampak, lengkap dengan pemilik yang akuntabel.
+3. Beri skor probabilitas dan dampak, hitung EMV untuk risiko berharga uang, dan urutkan menurut paparan.
+4. Pilih avoid, transfer, mitigate, atau accept untuk tiap risiko, lengkap dengan pemicu, biaya, dan residualnya.
+5. Tulis rencana manajemen risiko: peran, irama, skala, anggaran, dan pelaporan ke dewan.
+6. Tetapkan tinjauan register bulanan dan berbasis peristiwa, sambil memensiunkan butir yang berlalu maupun yang terwujud.
 
 ```text
 risk register extract (rebuilt, month 9)
@@ -59,34 +74,112 @@ R-14 closure permit politics: transfer via council agreement, owner sponsor
 review cadence: monthly programme, event driven on supplier news
 ```
 
-Register dibangun ulang menghargai apa yang harus didanai dewan dan memeringkatkan apa yang harus ditindak tim pertama. Nilai moneter ekspektasi mengubah konsentrasi baja dari kekhawatiran menjadi eksposur 60000 dengan mitigasi yang biayanya dapat dibandingkan jujur. Rumusan penyebab mengekspos intervensinya: sumber ganda menyerang konsentrasi, peninjauan desain menyerang asumsi lonjakan usang. Irama bulanan plus pemicu peristiwa menjaga register menggambarkan proyek saat ini bukan seremoni persetujuan.
+Register yang dibangun ulang memberi harga pada apa yang harus didanai dewan dan memeringkat apa yang harus segera ditindak tim. Expected monetary value (EMV) mengubah kekhawatiran konsentrasi pasokan baja menjadi paparan 60000 dengan mitigasi yang biayanya dapat dibandingkan secara jujur. Perumusan penyebab membuka intervensi yang tepat: pemasok ganda menyerang konsentrasi pasokan, sementara tinjauan desain menyerang asumsi gelombang pasang yang kedaluwarsa. Irama bulanan ditambah pemicu peristiwa menjaga register tetap menggambarkan proyek saat ini, bukan seremoni persetujuan masa lalu.
 
-| Risiko | Eksposur | Respons |
+| Risiko | Paparan | Respons |
 |---|---|---|
-| Kegagalan baja | EMV 60000 | Mitigasi sumber ganda |
-| Level lonjakan | Desain dampak tinggi | Mitigasi tinjau dulu |
-| Politik izin | Ancaman jadwal | Transfer melalui kesepakatan |
+| Kegagalan pasokan baja | EMV 60000 | Mitigasi pemasok ganda |
+| Tinggi gelombang pasang | Dampak tinggi pada desain | Mitigasi lewat tinjauan lebih dulu |
+| Politik izin penutupan | Ancaman jadwal | Alihkan via perjanjian |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Register era persetujuan.** Risiko usang menggambarkan proyek yang tidak lagi ada.
-- **Rumusan peristiwa saja.** Tanpa penyebab, respons tidak memiliki apa pun untuk diserang.
-- **Analisis kata sifat.** Tinggi dan menakutkan tanpa probabilitas atau EMV tidak dapat memeringkat anggaran.
-- **Respons tanpa pemilik.** Strategi ditugaskan tidak ada adalah harapan diajukan sebagai manajemen.
-- **Register ditinjau tidak pernah.** Irama bulanan adalah perbedaan antara instrumen dan binder.
+- **Register era persetujuan.** Risiko yang sudah usang menggambarkan proyek yang tidak lagi ada.
+- **Rumusan peristiwa saja.** Tanpa penyebab, respons tidak memiliki sasaran untuk ditangani.
+- **Analisis kata sifat.** Label tinggi dan menakutkan tanpa probabilitas atau EMV tidak dapat memeringkat anggaran.
+- **Respons tanpa pemilik.** Strategi yang tidak ditugaskan ke siapa pun hanyalah harapan yang diarsipkan sebagai manajemen.
+- **Register tak pernah ditinjau.** Irama bulanan adalah pembeda antara instrumen kerja dan map arsip.
 
-## Fokus ujian
+```oca-walkthrough
+{
+  "id": "pmp-l-bus-5-risk-lifecycle",
+  "mode": "flow",
+  "platform": "PMI Risk Management",
+  "title": "Alur manajemen risiko proyek ujung ke ujung",
+  "caption": "Mengidentifikasi, memberi skor, memprioritaskan, dan merencanakan respons bagi ancaman maupun peluang.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identifikasi Risiko",
+      "sub": "Ancaman & peluang"
+    },
+    {
+      "id": "qual",
+      "label": "Analisis Kualitatif",
+      "sub": "Skor Prob \u00d7 Dampak"
+    },
+    {
+      "id": "resp",
+      "label": "Rencanakan Respons",
+      "sub": "Pemilik & pemicu"
+    },
+    {
+      "id": "mon",
+      "label": "Pantau & Tinjau",
+      "sub": "Risiko residual & baru"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identifikasi Sejak Dini",
+      "note": "Munculkan risiko melalui lokakarya, daftar periksa, asumsi, ketergantungan AI, dan pemindaian eksternal.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analisis & Prioritaskan",
+      "note": "Beri skor probabilitas, dampak, dan urgensi untuk memfokuskan perhatian pada butir berpaparan tinggi.",
+      "activeNodes": [
+        "qual"
+      ]
+    },
+    {
+      "label": "3. Tetapkan Respons",
+      "note": "Tunjuk satu pemilik risiko, strategi respons konkret, kondisi pemicu, serta cadangan kontinjensi bila perlu.",
+      "activeNodes": [
+        "resp"
+      ]
+    },
+    {
+      "label": "4. Pantau Berkelanjutan",
+      "note": "Tinjau ulang register risiko dalam rapat rutin untuk menutup risiko selesai dan menangkap risiko sekunder.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifikasi risiko segar sebagai penyebab, peristiwa, dan efek dengan pemilik.
-- Analisis probabilitas, dampak, dan eksposur, menggunakan EMV di mana uang mengikuti.
-- Pilih respons per risiko dengan pemicu, biaya, dan eksposur sisa.
-- Pelihara register pada irama dengan pelaporan eksposur dewan.
+:::predict Sebuah tim mengidentifikasi 45 risiko potensial dalam lokakarya kickoff dan langsung meminta sponsor menyediakan anggaran kontinjensi untuk ke-45 risiko tersebut. Mengapa langkah ini terlalu dini?
+Lakukan analisis risiko kualitatif (dan kuantitatif bila perlu) lebih dulu untuk memprioritaskan probabilitas, dampak, kedekatan waktu, dan urgensi. Pusatkan anggaran respons dan perhatian pemilik pada risiko berpaparan tinggi alih-alih menyebar upaya secara merata ke butir sepele.
+:::
 
-## Ringkasan
+:::warning Sertakan peluang di samping ancaman
+Manajemen risiko tidak semata-mata bersifat defensif. Pindailah secara sengaja peluang positif (seperti perangkat AI yang dapat dipakai ulang, potongan biaya infrastruktur rendah karbon, atau sinergi vendor paralel) yang dapat mempercepat nilai atau menekan biaya siklus hidup total.
+:::
 
-- Identifikasi menggunakan bukti saat ini, bukan ingatan era persetujuan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Analisis memprioritaskan berdasarkan probabilitas, dampak, dan eksposur: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Respons dipilih per risiko dengan pemilik dan pemicu: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Register dan rencana dipelihara sebagai instrumen hidup: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan register risiko dibangun ulang dengan peringkat EMV dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Memperluas sumber identifikasi risiko
+
+Hindari bergantung hanya pada satu sesi curah pendapat saat kickoff. Tarik potensi ancaman maupun peluang dari log asumsi, pelajaran terdahulu, pemeriksaan kesehatan keuangan pemasok, peta jalan regulasi, penilaian keberlanjutan, dan tinjauan ketergantungan AI. Penilaian probabilitas, dampak, dan kedekatan waktu secara konsisten membantu tim mengarahkan anggaran mitigasi ke segelintir paparan yang benar-benar mampu menggagalkan nilai bisnis.
+
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengidentifikasi risiko secara segar sebagai penyebab, peristiwa, dan dampak lengkap dengan pemiliknya.
+- Menganalisis probabilitas, dampak, dan paparan, memakai EMV ketika keputusan dana menyertainya.
+- Memilih respons per risiko lengkap dengan pemicu, biaya, dan paparan residual.
+- Memelihara register secara berkala disertai pelaporan paparan puncak ke dewan.
+:::
+
+
+### Tinjauan risiko bulan kesembilan dan keputusan pendanaan
+
+Tinjauan bulan kesembilan dimulai dengan pembaruan pemasok baja, informasi gelombang pasang yang direvisi, dan pembahasan izin penutupan jalan. Pemilik risiko untuk R-03 mengonfirmasi sumber dan tanggal informasi pemasok, lalu mencatat penyebab, kemungkinan peristiwa, serta efek jadwal atau biaya. Pada probabilitas 30 persen dan konsekuensi $200,000, nilai moneter yang diharapkan (EMV) sederhana sebesar $60,000. Probabilitas 20 persen dan konsekuensi $50,000 milik R-07 menghasilkan $10,000. Gabungan $70,000 tersebut merupakan paparan perencanaan untuk didiskusikan, bukan kerugian yang pasti terjadi atau permintaan dana kontinjensi otomatis. Pemilik keuangan memeriksa apakah konsekuensinya saling tumpang tindih, apakah estimasinya masih mutakhir, dan apakah metode kuantitatif pilihan organisasi mendukung penjumlahan keduanya.
+
+Sebelum mendanai pengadaan pemasok ganda, bagian pengadaan mengidentifikasi waktu tunggu kualifikasi, kapasitas, bukti kualitas, dan dasar harga. Pemilik risiko membandingkan biaya respons dengan paparan $60,000 lalu mencatat probabilitas dan dampak residual setelah mitigasi. Perubahan tinggi gelombang pasang tidak disederhanakan menjadi label "dampak tinggi" semata: tim teknik menamai masukan yang direvisi, tanggal keputusan desain, analisis yang diperlukan, dan titik tahan fabrikasi. Sponsor memegang hubungan izin penutupan dalam kasus ilustratif ini, tetapi tim proyek memastikan kewenangan aktual dan proses publik yang wajib ditempuh sebelum bergantung pada sebuah kesepakatan.
+
+Tinjauan register mencatat keputusan bagi setiap entri: lanjutkan respons, ubah respons, terima paparan residual, eskalasi, ubah peristiwa yang terwujud menjadi isu, atau tutup disertai alasan. Tinjauan bulanan adalah irama terencana dalam skenario ini, sementara perubahan terverifikasi pada pemasok, desain, atau politik memicu pembaruan lebih awal. Dewan menerima paparan puncak, pemilik respons, tanggal jatuh tempo, asumsi yang berubah, dan keputusan yang dibutuhkan. Suatu respons belum dianggap tuntas hanya karena tindakan sudah ditugaskan; pemilik melaporkan bukti serta sisa paparan pada tinjauan berikutnya.
+
+Seluruh probabilitas, dampak dolar, tanggal, dan asumsi respons di sini merupakan masukan kasus fiktif. Aritmetika tersebut mengilustrasikan expected monetary value dan tidak menetapkan dana kontinjensi proyek nyata. Halaman publik PMI untuk [halaman sertifikasi PMP](https://www.pmi.org/certifications/project-management-pmp) dan [halaman ujian baru](https://www.pmi.org/certifications/project-management-pmp/new-exam) memberi konteks ujian, bukan estimasi risiko spesifik proyek.

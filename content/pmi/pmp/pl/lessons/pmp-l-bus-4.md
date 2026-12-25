@@ -1,92 +1,119 @@
 ---
 id: pmp-l-bus-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
 lang: pl
 title: "Usuwanie przeszkód i zarządzanie problemami"
 summary: "Oceniaj, ustalaj priorytety i usuwaj przeszkody oraz rozwiązuj problemy, gdy zmaterializują się ryzyka."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Projekt automatyzacji laboratorium szpitalnego prowadzi codzienne spotkania stand-up, na których powtarzają się te same blokady. Uzyskanie dostępu do środowiska testowego zajmuje dziewięć dni na wniosek. Krytyczna specyfikacja interfejsu analizatora należy do dostawcy odpowiadającego raz w miesiącu. Dwa ryzyka z rejestru po cichu stały się problemami: jedyny inżynier integracji przebywa na przedłużonym urlopie, a dostawca sterylnych materiałów eksploatacyjnych opuścił dwie dostawy. Zespół pracuje z każdym tygodniem ciężej i dostarcza mniej. Kierownik projektu musi ocenić wpływ przeszkód, bezwzględnie ustalić priorytety, zastosować interwencje dopasowane do każdej blokady i traktować zmaterializowane ryzyka jako problemy z właścicielami oraz ścieżkami rozwiązania.
+:::
 
-Projekt automatyzacji laboratorium szpitalnego obejmuje codzienne spotkania stand-up, na których wciąż powracają te same blokady. Dostęp do środowiska testowego uzyskuje się po dziewięciu dniach od złożenia wniosku. Specyfikacją interfejsu krytycznego analizatora zarządza dostawca, który odpowiada raz w miesiącu. Dwa ryzyka z rejestru po cichu stały się problemami: jedyny inżynier integracji przebywa na przedłużonym urlopie, a dostawca sterylnych materiałów eksploatacyjnych nie zrealizował dwóch dostaw. Zespół z każdym tygodniem pracuje intensywniej, ale dostarcza mniej. Kierownik projektu musi ocenić wpływ przeszkód, bezwzględnie ustalić ich priorytety, dopasować interwencje do konkretnych blokad oraz traktować zmaterializowane ryzyka jako problemy z przypisanymi właścicielami i ścieżkami rozwiązania.
+## Usuwanie przeszkód i zarządzanie problemami
 
-## Co trzeba wiedzieć
+### Przeszkody ocenia się według wpływu na przepływ
 
-### Przeszkody ocenia się pod kątem wpływu na przepływ pracy
+**Przeszkody ocenia się według wpływu na przepływ**: Ocena przeszkód oznacza pomiar wpływu każdej blokady na przepływ dostarczania, ryzyko kamieni milowych oraz czas oczekiwania zespołu, a nie samo spisywanie frustracji. Dziewięciodniowy dostęp do środowiska opóźnia każdy cykl testów, więc jego wpływ mnoży się w całym planie. Opóźnienie specyfikacji dostawcy blokuje jeden interfejs, podczas gdy inne prace postępują wokół niego. Przedłużony urlop jedynego inżyniera integracji zatrzymuje cały strumień prac, stanowiąc największy wpływ mimo małej widoczności w rozmowach na stand-upach. Ocena wpływu szereguje blokady według kosztu opóźnienia i rozległości zależności, co zwykle zaskakuje zespoły: najuprzejmiej powtarzana skarga rzadko bywa najkosztowniejsza. Skwantyfikowany wpływ zamienia narzekanie ze stand-upu w dane priorytetyzacyjne, na podstawie których ład zarządczy może finansować i eskalować działania.
 
-**Przeszkody ocenia się pod kątem wpływu na przepływ pracy**: Ocena przeszkód polega na mierzeniu ich wpływu na tempo dostarczania, ryzyko dla kamieni milowych i czas oczekiwania zespołu, a nie tylko na spisywaniu frustracji. Dziewięciodniowe oczekiwanie na dostęp do środowiska opóźnia każdy cykl testów, więc jego wpływ narasta w całym planie. Opóźnienie specyfikacji dostawcy blokuje jeden interfejs, ale pozostałe prace mogą być kontynuowane. Przedłużona nieobecność jedynego inżyniera integracji zatrzymuje cały strumień prac. To przeszkoda o największym wpływie, mimo że rzadko pojawia się w rozmowach na stand-upach. Ocena wpływu szereguje blokady według kosztu opóźnienia i zakresu zależności, co często zaskakuje zespoły: najczęściej powtarzana, uprzejmie zgłaszana skarga rzadko oznacza największy koszt. Ujęcie wpływu w liczbach zmienia narzekanie na stand-upie w dane do ustalania priorytetów, finansowania i eskalacji przez organ nadzoru.
+Oceń analizę po tym, czy każda przeszkoda ma przypisany koszt opóźnienia i rozległość zależności względem planu.
 
-Oceń jakość analizy, sprawdzając, czy każda przeszkoda ma określony koszt opóźnienia i zakres zależności względem planu.
+### Priorytetyzacja kieruje interwencję tam, gdzie przepływ staje
 
-### Priorytety kierują interwencje tam, gdzie ustaje przepływ pracy
+**Priorytetyzacja kieruje interwencję tam, gdzie przepływ staje**: Ustalanie priorytetów przeszkód stosuje tę samą logikę co priorytetyzacja pracy: największy wpływ na przepływ jako pierwszy, a wiek blokady jako sygnał pomocniczy. Kierownik projektu realizuje listę w kolejności wpływu, przeprowadzając reformę dostępu do środowiska przed ściganiem specyfikacji dostawcy, ponieważ przepływ testów odblokowuje dziesięciu programistów, podczas gdy specyfikacja blokuje jeden interfejs z dostępnym obejściem. Zgłaszanie przeszkód do ładu zarządczego korzysta z tych samych uszeregowanych dowodów, zastępując najgłośniejszą skargę zmierzonym kosztem opóźnienia. Priorytetyzacja określa również, co czeka. Przeszkody o mniejszym wpływie otrzymują datowaną uwagę zamiast natychmiastowej heroiczności, a zespół widzi zamierzoną kolejność zamiast reakcji na tego, kto krzyczał ostatni. Widoczny ranking buduje zaufanie, że uwaga kierownictwa podąża za dowodami.
 
-**Priorytety kierują interwencje tam, gdzie ustaje przepływ pracy**: Ustalanie priorytetów przeszkód opiera się na tej samej logice co priorytetyzacja pracy: najpierw największy wpływ na przepływ, a wiek przeszkody jest sygnałem drugorzędnym. Kierownik projektu realizuje działania według kolejności wpływu i najpierw usprawnia dostęp do środowiska, zamiast ścigać dostawcę w sprawie specyfikacji. Odblokuje to testy dziesięciu programistów, podczas gdy specyfikacja blokuje jeden interfejs, dla którego istnieje rozwiązanie zastępcze. Przedstawianie przeszkód organowi nadzoru opiera się na tych samych uszeregowanych dowodach i zastępuje najgłośniejszą skargę zmierzonym kosztem opóźnienia. Priorytety wskazują też, na co trzeba poczekać. Mniej istotne przeszkody otrzymują określone terminy uwagi zamiast natychmiastowych bohaterskich interwencji, a zespół widzi przemyślaną kolejność zamiast kolejności wyznaczonej przez osobę, która ostatnio najgłośniej protestowała. Widoczny ranking buduje zaufanie, że uwaga kierownictwa podąża za dowodami.
+Oceń priorytetyzację po tym, czy kolejność interwencji podąża za zmierzonym wpływem na przepływ, z otwarcie wskazanymi oczekiwaniami.
 
-Oceń ustalanie priorytetów, sprawdzając, czy kolejność interwencji wynika ze zmierzonego wpływu na przepływ pracy, a terminy oczekiwania są jasno podane.
+### Strategia interwencji odpowiada typowi blokady
 
-### Strategia interwencji odpowiada rodzajowi blokady
+**Strategia interwencji odpowiada typowi blokady**: Określenie i zastosowanie strategii interwencji oznacza zdiagnozowanie każdej przeszkody: opóźnienia procesowego, zależności zewnętrznej, braku zasobu lub próżni decyzyjnej, z których każda wymaga innej interwencji. Dostęp do środowiska wymaga przeprojektowania procesu ze wstępnie zatwierdzonymi środowiskami standardowymi, a nie heroicznych eskalacji dla pojedynczego wniosku. Specyfikacja dostawcy wymaga nacisku umownego oraz datowanej eskalacji przez opiekuna klienta. Urlop inżyniera wymaga przyspieszenia szkoleń krzyżowych i zaplanowanego zastępstwa, najlepiej przed rozpoczęciem urlopu, a teraz ograniczania szkód pożyczonymi mocami integracyjnymi. Ciągła ponowna ocena domyka pętlę: interwencje sprawdza się co tydzień pod kątem efektu, a nieskuteczne strategie zastępuje się zamiast je powtarzać. Interwencja bez ponownej oceny staje się rytualnym teatrem procesowym wokół niezmienionych blokad.
 
-**Strategia interwencji odpowiada rodzajowi blokady**: Określenie i zastosowanie strategii interwencji wymaga zdiagnozowania każdej przeszkody. Opóźnienia procesowe, zależności zewnętrzne, brak zasobów i brak decyzji wymagają różnych interwencji. Dostęp do środowiska wymaga przeprojektowania procesu i przygotowanych wcześniej standardowych środowisk, a nie heroicznych eskalacji dla każdego wniosku. W sprawie specyfikacji dostawcy należy wykorzystać zapisy umowy i wyznaczyć termin eskalacji przez opiekuna klienta. Nieobecność inżyniera wymaga przyspieszenia szkoleń krzyżowych i zaplanowania zastępstwa. Najlepiej byłoby zrobić to przed rozpoczęciem urlopu, ale teraz trzeba ograniczyć szkody, pożyczając zasoby do integracji. Ciągła ponowna ocena zamyka pętlę: co tydzień sprawdza się skuteczność interwencji, a nieskuteczne strategie zastępuje się nowymi zamiast powtarzać. Interwencja bez ponownej oceny staje się rytuałem procesowym, który niczego nie zmienia.
+Oceń interwencje po tym, czy strategia odpowiada typowi blokady, a cotygodniowa ponowna ocena zastępuje niepowodzenia.
 
-Oceń interwencje, sprawdzając, czy strategia pasuje do rodzaju blokady, a cotygodniowa ponowna ocena prowadzi do zastępowania nieskutecznych działań.
+### Problemy to ryzyka, które się zmaterializowały i wymagają ścieżek rozwiązania
 
-### Problemy to zmaterializowane ryzyka, które wymagają ścieżek rozwiązania
+**Problemy to ryzyka, które się zmaterializowały i wymagają ścieżek rozwiązania**: Rozpoznanie, kiedy ryzyko staje się problemem, oznacza, że niepewne zdarzenie już nastąpiło i wymaga teraz rozwiązania zamiast monitorowania. Dostawca materiałów eksploatacyjnych opuszczający dostawy nie jest już ryzykiem do omawiania; to problem ze skutkami dla zapasów w tym tygodniu. Kierownik projektu przenosi go do rejestru problemów z właścicielem, wpływem, decyzją o obejściu oraz uzgodnionym z interesariuszami podejściem do rozwiązania: w tym miesiącu podzielić zamówienia między dwóch dostawców przy jednoczesnej kwalifikacji stałego drugiego źródła. Współpraca z interesariuszami nad rozwiązaniem ma znaczenie, ponieważ obejścia często wymagają zgody operacji, zakupów i jakości. Zamknięcie problemu wymaga dowodów ustania wpływu, a nie tylko odbycia spotkań. Rejestr ryzyk aktualizuje wtedy zmaterializowaną pozycję o rzeczywiste poznane konsekwencje, zasilając przyszłe szacunki.
 
-**Problemy to zmaterializowane ryzyka, które wymagają ścieżek rozwiązania**: Rozpoznanie, że ryzyko stało się problemem, oznacza ustalenie, że niepewne zdarzenie już nastąpiło i wymaga rozwiązania, a nie dalszego monitorowania. Opóźnione dostawy materiałów eksploatacyjnych nie są już ryzykiem do omawiania, lecz problemem, którego skutki dla zapasów wystąpią w tym tygodniu. Kierownik projektu przenosi go do rejestru problemów, wskazując właściciela, wpływ, decyzję o obejściu problemu i uzgodniony z interesariuszami sposób rozwiązania: w tym miesiącu podzielić zamówienia między dwóch dostawców, a równolegle zakwalifikować stałego drugiego dostawcę. Współpraca z interesariuszami przy rozwiązaniu ma znaczenie, ponieważ rozwiązania tymczasowe często wymagają uzgodnień z operacjami, działem zakupów i jakością. Zamknięcie problemu wymaga dowodów, że jego wpływ ustał, a nie tylko informacji, że odbyły się spotkania. Następnie rejestr ryzyk aktualizuje zmaterializowane ryzyko, uwzględniając rzeczywiste konsekwencje i wnioski do przyszłych szacunków.
+Oceń obsługę problemów po tym, czy zmaterializowane ryzyka trafiają na ścieżki rozwiązania z właścicielami i dowodami zamknięcia.
 
-Oceń obsługę problemów, sprawdzając, czy zmaterializowane ryzyka trafiają na ścieżki rozwiązania z przypisanymi właścicielami i dowodami zamknięcia.
+## Doprowadzanie aktywnych problemów do rozliczalnego zamknięcia
 
-Weryfikacja wymaga nowej obserwacji, a nie przypomnienia sobie właśnie wykonanej czynności. Otwórz ponownie wpis tablicy przeszkód i konwersje ryzyk na problemy, a następnie porównaj wcześniejszą wartość, podjętą decyzję i wartość po zmianie w tych samych polach. Sprawdź również trwałość skutku, nie tylko wynik bezpośrednio po działaniu: umowa zapisana w złym miejscu, zmieniona data, której nie uwzględniono we wspólnym harmonogramie, albo notatka o interesariuszu przypisana do niewłaściwej grupy przejdą pobieżną kontrolę, ale zostaną wykryte podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodną odpowiedź w dowód, a scenariuszowe pytania premiują dowody, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Usuń przeszkody automatyzacji laboratorium i przekształć zmaterializowane ryzyka w problemy z przypisanymi właścicielami.
 
-## Jak to działa w praktyce
-
-Usuń przeszkody w projekcie automatyzacji laboratorium i przekształć zmaterializowane ryzyka w problemy z przypisanymi właścicielami.
-
-1. Mierz każdą blokadę zgłaszaną na stand-upie według kosztu opóźnienia i zakresu zależności względem planu kamieni milowych.
-2. Uszereguj przeszkody według wpływu na przepływ pracy i opublikuj kolejność wraz z terminami uwagi dla mniej pilnych pozycji.
-3. Stosuj interwencje dobrane do rodzaju przeszkody: przeprojektowanie procesu dostępu do środowiska, eskalację do dostawcy, zastępstwo dla integracji.
-4. Co tydzień ponownie oceniaj skuteczność interwencji i zastępuj strategie, które nie przywracają przepływu pracy.
-5. Przekształć ryzyka dotyczące materiałów eksploatacyjnych i nieobecności inżyniera w problemy z właścicielami, rozwiązaniami zastępczymi i uzgodnieniami z interesariuszami.
-6. Zamykaj problemy dopiero po uzyskaniu dowodów, że ich wpływ ustał, i aktualizuj rejestr ryzyk o rzeczywiste konsekwencje.
+1. Zmierz każdą blokadę ze stand-upu według kosztu opóźnienia i rozległości zależności względem planu kamieni milowych.
+2. Uszereguj przeszkody według wpływu na przepływ i opublikuj kolejność z datowaną uwagą dla niższych pozycji.
+3. Zastosuj typowane interwencje: przeprojektowanie procesu środowiska, eskalację do dostawcy, zastępstwo integracyjne.
+4. Co tydzień oceniaj ponownie efekt interwencji i zastępuj strategie nieprzywracające przepływu.
+5. Przekształć ryzyka materiałów eksploatacyjnych i urlopu inżyniera w problemy z właścicielami, obejściami i uzgodnieniem interesariuszy.
+6. Zamykaj problemy wyłącznie na podstawie dowodów ustania wpływu i aktualizuj rejestr ryzyk o rzeczywiste konsekwencje.
 
 ```text
-tablica przeszkód i problemów (fragment)
-P1 dostęp do środowiska: 9 dni: przygotowano wcześniej standardowe środowiska, oczekiwanie krótsze niż 1 dzień
-przyczyna: specyfikacja analizatora od dostawcy, eskalacja przez opiekuna klienta, termin: dzień 10
-P1 nieobecność inżyniera integracji: pożyczone zasoby 3 dni w tygodniu, rozpoczęto szkolenia krzyżowe
-problem I-07 materiały eksploatacyjne: podzielono zamówienie, trwa kwalifikacja drugiego dostawcy
-problem I-08 nieobecność inżyniera: przeplanowano strumień prac z uwzględnieniem harmonogramu zastępstw
-cotygodniowa ponowna ocena: uszeregowano wpływ na przepływ, zastąpiono 2 interwencje
+impediment and issue board (extract)
+P1 environment access 9 days: standard environments pre approved, wait under 1 day
+driver: vendor analyser spec, escalation via account manager, date day 10
+P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
+issue I-07 consumables: split order placed, second supplier qualifying
+issue I-08 engineer absence: workstream replanned around cover roster
+weekly reassessment: flow impact ranked, 2 interventions replaced
 ```
 
-Tablica pokazuje zarządzanie według wpływu na przepływ pracy, a nie według liczby skarg. Zmiana procesu dostępu do środowiska usuwa przeszkodę, której wpływ narastał, i kończy konieczność bohaterskich działań przy każdym wniosku. Sprawa dostawcy jest eskalowana z wykorzystaniem środków handlowych i z wyznaczonym terminem, zgodnie z jej rodzajem zależności. Zmaterializowane ryzyka stają się problemami z rozwiązaniami zastępczymi uzgodnionymi przez interesariuszy, których będą one dotyczyć, a zamknięcie wymaga dowodów. Cotygodniowa ponowna ocena zapobiega przekształcaniu nieskutecznych interwencji w trwałe rytuały.
+Tablica pokazuje zarządzanie według wpływu na przepływ zamiast głośności skarg. Reforma środowiska atakuje blokadę mnożnikową zmianą procesu, kończąc doraźny heroizm na pojedynczych wnioskach. Pozycja dostawcy eskaluje poprzez nacisk handlowy z wyznaczoną datą, odpowiadając swojemu typowi zależności. Zmaterializowane ryzyka stają się problemami z obejściami uzgodnionymi przez interesariuszy, którzy muszą z nimi żyć, a zamknięcie czeka na dowody. Cotygodniowa ponowna ocena powstrzymuje nieskuteczne interwencje przed zamianą w stałe rytuały.
 
-| Blokada | Rodzaj | Interwencja |
+| Blokada | Typ | Interwencja |
 |---|---|---|
-| Dostęp do środowiska | Opóźnienie procesu | Przygotowane wcześniej standardowe środowiska |
-| Specyfikacja dostawcy | Zależność zewnętrzna | Eskalacja na podstawie umowy z wyznaczonym terminem |
-| Opóźnione dostawy dostawcy | Problem wynikający ze zmaterializowanego ryzyka | Podział zamówienia, kwalifikacja drugiego źródła |
+| Dostęp do środowiska | Opóźnienie procesowe | Wstępnie zatwierdzone standardowe środowiska |
+| Specyfikacja dostawcy | Zależność zewnętrzna | Datowana eskalacja umowna |
+| Opuszczone dostawy dostawcy | Problem ze zmaterializowanego ryzyka | Podział zamówienia, kwalifikacja drugiego źródła |
 
-## Częste pułapki
+## Gdzie plany projektów zawodzą
 
-- **Powtarzanie na stand-upie bez ustalania kolejności.** Te same blokady są co tydzień wyliczane, ale ich wpływ na przepływ pracy nie jest mierzony.
-- **Priorytet dla najgłośniejszych skarg.** Liczba skarg odsuwa na dalszy plan przeszkody o narastającym wpływie, które faktycznie zatrzymują dostawę.
-- **Jeden rodzaj interwencji do wszystkiego.** Heroiczne eskalacje nie naprawią źle zaprojektowanego procesu ani nie zastąpią nieobecnych osób.
-- **Monitorowanie ryzyka po jego materializacji.** Zdarzenia, które już nastąpiły, wymagają ścieżek rozwiązania, a nie języka monitorowania.
-- **Zamknięcie po odbytym spotkaniu.** Problemy zamyka się na podstawie dowodów ustania wpływu, a nie samej obecności na spotkaniu.
+- **Powtarzanie na stand-upie bez rankingu.** Te same blokady recytowane co tydzień bez pomiaru wpływu na przepływ.
+- **Priorytetyzacja najgłośniejszych.** Głośność skarg głodzi blokady mnożnikowe, które faktycznie zatrzymują dostarczanie.
+- **Jeden styl interwencji.** Heroiczne eskalacje nie naprawią źle zaprojektowanego procesu ani nieobecnych ludzi.
+- **Obserwowanie ryzyk po materializacji.** Zaistniałe zdarzenia wymagają ścieżek rozwiązania, a nie języka monitorowania.
+- **Zamknięcie przez odbycie spotkania.** Problemy zamyka się na dowodach ustania wpływu, a nie na liście obecności.
 
-## Na egzaminie
+:::predict Zespół zwinny zgłasza to samo opóźnienie udostępniania środowiska jako przeszkodę na czterech kolejnych codziennych spotkaniach stand-up, lecz żaden właściciel nie podjął działania. Co powinien zrobić kierownik projektu?
+Przekształć powtarzającą się przeszkodę w śledzony problem z jednym odpowiedzialnym właścicielem, docelową datą rozwiązania oraz jawnym wyzwalaczem eskalacji, jeśli pozostanie nierozwiązana przed kolejnym zobowiązaniem sprintu.
+:::
 
-- Oceniaj przeszkody według wpływu na przepływ pracy i zakresu zależności.
-- Ustalaj kolejność interwencji według zmierzonego kosztu opóźnienia i jasno podawaj terminy oczekiwania.
-- Dopasowuj strategię interwencji do rodzaju blokady i co tydzień ponownie oceniaj jej skuteczność.
-- Przenoś zmaterializowane ryzyka do rejestru problemów, przypisuj im właścicieli i dokumentuj dowody zamknięcia.
+:::warning Oddzielaj aktywne problemy od potencjalnych ryzyk
+Ryzyko to niepewne zdarzenie, które może nastąpić; problem to aktywna trudność występująca teraz. Utrzymuj ryzyka w rejestrze ryzyk wraz z planami reakcji i wyzwalaczami, a zrealizowane zagrożenia przenoś do rejestru problemów z natychmiastową odpowiedzialnością naprawczą.
+:::
 
-## Podsumowanie
+### Czysta eskalacja uporczywych przeszkód
 
-- Przeszkody ocenia się pod kątem wpływu na przepływ pracy: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Priorytety kierują interwencje tam, gdzie ustaje przepływ pracy: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Strategia interwencji odpowiada rodzajowi blokady: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Problemy to zmaterializowane ryzyka, które wymagają ścieżek rozwiązania: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad tablicą przeszkód i przenoszeniem ryzyk do rejestru problemów w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie opcję, która tylko sprawia wrażenie aktywnej.
+Gdy blokada przekracza uprawnienia zespołu projektowego (na przykład międzydziałowa akceptacja bezpieczeństwa lub współdzielony dostęp do laboratorium), powiąż wpis problemu bezpośrednio z zagrożonym kamieniem milowym lub celem sprintu, aby sponsorzy widzieli konkretny wpływ na dostarczanie. Utrzymuj jednego odpowiedzialnego właściciela przypisanego do każdego aktywnego problemu, potwierdź datę kolejnego przeglądu i zweryfikuj, czy poprawka faktycznie usunęła wąskie gardło przed zmianą statusu pozycji na zamknięty.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Oceniać przeszkody według wpływu na przepływ i rozległości zależności.
+- Priorytetyzować interwencje według zmierzonego kosztu opóźnienia z otwarcie wskazanymi oczekiwaniami.
+- Dopasowywać strategię interwencji do typu blokady i oceniać ponownie co tydzień.
+- Przenosić zmaterializowane ryzyka do rozwiązywania problemów z właścicielem i dowodami zamknięcia.
+:::
+
+### Przegląd tablicy laboratorium na kolejnym cotygodniowym punkcie kontrolnym
+
+Pierwszą miarą zespołu jest rzeczywisty czas oczekiwania, a nie liczba skarg. Dostęp do środowiska trwał dziewięć dni na wniosek. Proponowane wstępnie zatwierdzone standardowe środowisko obniża docelowy czas oczekiwania poniżej jednego dnia; właściciel musi porównać znaczniki czasu dla kolejnych wniosków, aby potwierdzić, czy zmiana zadziałała. Specyfikacja analizatora pozostaje u dostawcy. Opiekun klienta jest właścicielem eskalacji z datą odpowiedzi wyznaczoną na 10. dzień. Do czasu nadejścia dokumentu zespół interfejsu zapisuje, które prace mogą postępować, a które są zablokowane. Nie deklaruje się żadnego odzyskania harmonogramu, dopóki zależność nie zostanie rozwiązana, a plan przeliczony.
+
+Zmaterializowały się dwa zdarzenia. Przedłużony urlop inżyniera integracji jest teraz problemem I-08, ze strumieniem prac przeplanowanym wokół grafiku zastępstw. Pożyczone moce wynoszą trzy dni tygodniowo i rozpoczęto szkolenia krzyżowe. Kierownik projektu śledzi, które zadania integracyjne zastępstwo potrafi wykonać, oraz jakie luki przekazania nadal występują. Dostawca materiałów eksploatacyjnych opuścił dwie dostawy, więc I-07 zapisuje stan zapasów na miejscu, kolejną wymaganą datę dostawy, zatwierdzenie jakościowe dla podzielonych zamówień oraz właściciela zakupów. Trwa kwalifikacja drugiego dostawcy, ale kwalifikacji nie zalicza się jako źródła dostaw, dopóki jakość i zakupy jej nie zaakceptują.
+
+Na cotygodniowym przeglądzie kierownik projektu porównuje rzeczywiste dni oczekiwania, zablokowane elementy pracy, prognozę kamieni milowych oraz działania właścicieli z poprzednim przeglądem. Jeśli standardowe środowiska nadal trwają dłużej niż cel, właściciel procesu bada kolejkę zamiast powtarzać to samo obejście dla pojedynczego wniosku. Jeśli dostawca przekroczy 10. dzień, opiekun klienta uruchamia potwierdzoną ścieżkę eskalacji z umowy. Jeśli zapas nie pokrywa kolejnego okresu prac, zakupy i jakość decydują, czy podzielone zamówienie jest akceptowalne. Problem pozostaje otwarty, dopóki wpływ nie zostanie opanowany, a dowody nie uzasadnią zamknięcia.
+
+Te liczby i daty przypadku mają charakter ilustracyjny. Nie zakłada się tu żadnego środka umownego ani zasady kwalifikacji dostawcy. Publiczna strona PMI dotycząca [egzaminu PMP](https://www.pmi.org/certifications/project-management-pmp) jest odniesieniem do zakresu egzaminu, a nie źródłem lokalnych progów operacyjnych.

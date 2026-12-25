@@ -1,90 +1,103 @@
 ---
 id: pmp-l-ppl-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: pl
 title: "Zarządzanie konfliktami: źródła i kontekst"
-summary: "Ustal, skąd bierze się konflikt, i poznaj jego kontekst, zanim wybierzesz sposób reakcji."
+summary: "Zidentyfikuj, skąd pochodzi konflikt, i odczytaj jego kontekst przed wyborem reakcji."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Projekt cyfryzacji urzędu miejskiego zatrzymuje się w szóstym tygodniu. Lider ochrony danych blokuje etap migracji danych, powołując się na zasady retencji. Lider dostarczania twierdzi, że blokada zagraża kamieniowi milowemu dotacji. Zasłyszane uwagi korytarzowe twardnieją w obozy, z których każdy cytuje inny punkt karty projektu. Kierownik projektu nie ma spisanego uzgodnionego podejścia do obsługi konfliktów, nie ma zapisu, kiedy spór się zaczął, a za trzy dni ma spotkanie grupy sterującej, na którym obaj liderzy przedstawią przeciwstawne wnioski o rozstrzygnięcie. Kierownik musi zmapować źródła, odczytać kontekst oraz przygotować ścieżkę rozwiązania, którą grupa sterująca będzie mogła faktycznie przyjąć.
+:::
 
-Projekt cyfryzacji urzędu miejskiego zatrzymuje się w szóstym tygodniu. Osoba odpowiedzialna za ochronę danych blokuje etap migracji danych, powołując się na zasady przechowywania. Kierownik realizacji twierdzi, że blokada zagraża terminowi kamienia milowego powiązanego z dotacją. Zasłyszane na korytarzu uwagi przeradzają się w podziały, a każda ze stron cytuje inny punkt karty projektu. Kierownik projektu nie ma spisanego uzgodnionego sposobu postępowania w konfliktach, zapisu daty rozpoczęcia sporu ani ustalenia, że za trzy dni odbędzie się spotkanie grupy sterującej, na którym obie osoby przedstawią sprzeczne wnioski i poproszą o rozstrzygnięcie. Kierownik musi określić źródła konfliktu, rozpoznać jego kontekst i przygotować ścieżkę rozwiązania, którą grupa sterująca będzie mogła przyjąć.
-
-## Co trzeba wiedzieć
+## Źródła i kontekst konfliktu w projekcie
 
 ### Źródła konfliktu tkwią w strukturze, a nie w osobowości
 
-**Źródła konfliktu tkwią w strukturze, a nie w osobowości**: Większość konfliktów projektowych wynika z możliwych do zidentyfikowania przyczyn strukturalnych: ograniczonych zasobów, niejasnych uprawnień, sprzecznych celów, presji harmonogramu oraz odmiennych wartości lub standardów zawodowych. Blokada migracji danych wynika ze standardów, termin dotacji wiąże się z harmonogramem i finansowaniem, a różne interpretacje karty projektu ujawniają problem z uprawnieniami, ponieważ nie wiadomo, który punkt ma zastosowanie. Nazwanie źródła ma znaczenie, ponieważ każde źródło wymaga innego rozwiązania. Konflikt o zasoby można rozwiązać przez ich ponowny przydział lub zmianę kolejności prac, natomiast konflikt dotyczący standardów wymaga uzgodnionej interpretacji uprawnionej osoby. Uznanie problemu ze standardami za problem osobowościowym marnuje tygodnie i niszczy zaufanie do specjalisty, który zgłosił uzasadnione ograniczenie.
+**Źródła konfliktu tkwią w strukturze, a nie w osobowości**: Większość konfliktów projektowych prowadzi do dających się zidentyfikować źródeł strukturalnych: rzadkich zasobów, niejasnych uprawnień, sprzecznych celów, presji harmonogramu oraz wartości lub standardów zawodowych ciągnących w różnych kierunkach. Blokada ochrony danych jest źródłem ze standardów, kamień milowy dotacji jest źródłem harmonogramu i finansowania, a cytowania karty projektu pokazują źródło uprawnień, ponieważ nikt nie potrafi powiedzieć, który punkt rządzi. Nazwanie źródła ma znaczenie, ponieważ każde źródło przyjmuje inny środek zaradczy. Starcie o zasoby reaguje na przesunięcie przydziału lub zmianę kolejności prac, podczas gdy starcie o standardy reaguje na uzgodnioną interpretację od odpowiedzialnego organu. Nazwanie problemu standardów problemem osobowości marnuje tygodnie i niszczy zaufanie do specjalisty, który zgłosił uzasadnione ograniczenie.
 
-Oceniaj analizę, sprawdzając, czy każdą skargę przypisano do strukturalnego źródła i osoby odpowiedzialnej, zamiast opisywać ją jako problem osobowości.
+Oceń analizę po tym, czy każda skarga została wpisana pod źródłem strukturalnym wraz z właścicielem, a nie pod etykietą osobowości.
 
 ### Kontekst rozstrzyga, która reakcja jest sprawiedliwa i wykonalna
 
-**Kontekst rozstrzyga, która reakcja jest sprawiedliwa i wykonalna**: Ten sam spór wymaga innego sposobu postępowania w zależności od terminu, stawki, relacji i odwracalności decyzji. Konflikt w szóstym tygodniu projektu o sztywnym terminie dotacji, obejmujący nieodwracalny etap migracji, wymaga wczesnego przekazania sprawy uprawnionej osobie, a nie przedłużania dyskusji w zespole. W elastycznym środowisku agile, gdzie kroki można cofnąć, zespół może przeprowadzić małą próbę i rozstrzygnąć spór na podstawie dowodów. Czynniki kontekstowe obejmują to, kto ma prawo podjąć decyzję, jak szybko trzeba ją podjąć, czy strony zgadzają się co do faktów oraz czy po rozstrzygnięciu nadal muszą codziennie współpracować. Zapisanie tych czynników powstrzymuje kierownika przed stosowaniem ulubionej techniki niezależnie od sytuacji.
+**Kontekst rozstrzyga, która reakcja jest sprawiedliwa i wykonalna**: Ten sam spór wymaga odmiennego prowadzenia w zależności od czasu, stawki, relacji i odwracalności. Konflikt w szóstym tygodniu projektu ze sztywną dotacją, przy nieodwracalnym etapie migracji, wymaga wczesnej eskalacji do odpowiedzialnego organu zamiast przedłużającej się dyskusji zespołu. W elastycznym środowisku zwinnym z odwracalnymi krokami zespół może przetestować małą próbę i pozwolić, by dowody rozstrzygnęły spór. Czynniki kontekstu obejmują to, kto posiada prawa decyzyjne, jak szybko decyzja wywołuje skutek, czy fakty są uzgodnione oraz czy strony muszą po rozstrzygnięciu nadal codziennie ze sobą pracować. Zapisanie tych czynników powstrzymuje kierownika przed stosowaniem ulubionej techniki niezależnie od sytuacji przed nim.
 
-Oceń plan, zanim wskażesz technikę, wypisując uprawnienia decyzyjne, presję terminów, odwracalność i relacje robocze.
+Oceń swój plan, wypisując prawa decyzyjne, presję terminu, odwracalność oraz relacje robocze przed nazwaniem techniki.
 
-### Zasady współpracy zmieniają prywatną frustrację w zachowanie, o którym można rozmawiać
+### Zasady podstawowe zamieniają prywatną frustrację w zachowanie do omówienia
 
-**Zasady współpracy zmieniają prywatną frustrację w zachowanie, o którym można rozmawiać**: Zespół, który wcześnie uzgodni zasady współpracy, może mówić o zachowaniu bez wskazywania osób. Przydatne zasady określają, jak zgłaszać spory, jakie dowody są istotne, kto może zarządzić przerwę i jak dokumentować decyzje. Zespół cyfryzacji nie miał takich zasad, więc obawy krążyły po korytarzach i doprowadziły do podziałów. Wprowadzenie zasad w trakcie konfliktu może się powieść, jeśli kierownik przedstawi je jako proces obowiązujący wszystkich, także kierownictwo, i zastosuje je do pierwszej bieżącej kwestii, zamiast pouczać o wcześniejszym zachowaniu. Zasady chronią też specjalistów: osoba odpowiedzialna za ochronę danych może zgłosić problem z retencją uzgodnionym kanałem, zamiast zostać uznaną za osobę utrudniającą pracę tylko za to, że go zgłosiła.
+**Zasady podstawowe zamieniają prywatną frustrację w zachowanie do omówienia**: Zespół, który wcześnie uzgodni zasady podstawowe, potrafi nazywać zachowania bez nazywania ludzi. Użyteczne zasady obejmują sposób zgłaszania sporów, jakie dowody się liczą, kto może ogłosić przerwę i jak zapisuje się decyzje. Zespół cyfryzacji nie miał takich zasad, więc obawy wędrowały korytarzem i stały się obozami. Wprowadzenie zasad w trakcie konfliktu działa, jeśli kierownik ujmie je jako proces dla każdego, włącznie z kierownictwem, i zastosuje je do pierwszej bieżącej sprawy zamiast pouczać o przeszłym zachowaniu. Zasady chronią także specjalistów: lider ochrony danych może zgłosić obawę dotyczącą retencji uzgodnionym kanałem zamiast być przedstawianym jako przeszkadzający tylko za samo zgłoszenie.
 
-Oceniaj zasady współpracy, sprawdzając, czy można na ich podstawie zgłosić obawę bez etykietowania zgłaszającej osoby jako trudnej.
+Oceń zasady podstawowe po tym, czy obawę można przez nie zgłosić bez przyklejania zgłaszającemu etykiety trudnego.
 
-### Wczesne zgłoszenie problemu jest lepsze niż późniejsza eskalacja
+### Wczesne wydobycie na powierzchnię wygrywa z późną eksplozją
 
-**Wczesne zgłoszenie problemu jest lepsze niż późniejsza eskalacja**: Konflikty stają się kosztowniejsze, gdy strony umacniają swoje stanowiska, a spór poznaje coraz więcej osób. Prywatne zgłoszenie obawy po warsztatach wymaga jednej rozmowy. Ta sama obawa przedstawiona na spotkaniu grupy sterującej, gdy zagrożone jest finansowanie z dotacji, podważa wiarygodność i może wymusić publiczne rozstrzygnięcie, nad którym żadna ze stron nie ma kontroli. Dlatego kierownik projektu wbudowuje regularne okazje do zgłaszania problemów w plan pracy: krótką część spotkań stand-up poświęconą ryzykom i sporom, cotygodniowy przegląd rejestru konfliktów oraz zasadę, że za wczesne zgłoszenie obawy dziękuje się zamiast obwiniać zgłaszającego. Wczesne zgłoszenie dostarcza też lepszych dowodów, ponieważ pamięć zdarzeń jest świeża, a sporny krok zazwyczaj jeszcze nie został wykonany.
+**Wczesne wydobycie na powierzchnię wygrywa z późną eksplozją**: Konflikty drożeją w miarę twardnienia stanowisk i mnożenia się widowni. Obawa zgłoszona prywatnie po warsztacie kosztuje jedną rozmowę. Ta sama obawa podniesiona na spotkaniu sterującym przy zagrożonym finansowaniu dotacji kosztuje wiarygodność i może wymusić publiczne rozstrzygnięcie, którego żadna ze stron nie kontroluje. Kierownik projektu wbudowuje zatem rutynowe punkty wydobywania spraw w plan: krótki blok ryzyk i sporów na spotkaniach stand-up, cotygodniowo przeglądany rejestr konfliktów oraz normę, że wczesne zgłoszenie obawy przynosi podziękowanie zamiast obwiniania. Wczesne wydobycie daje także lepsze dowody, ponieważ pamięć jest świeża, a sporny krok zazwyczaj jeszcze nie nastąpił.
 
-Oceniaj praktykę zgłaszania problemów, sprawdzając, jak wcześnie trafiają one do rejestru względem daty wykonania danego kroku.
+Oceń nawyki wydobywania spraw po tym, jak wcześnie obawy trafiają do rejestru w stosunku do daty wystąpienia leżącego u podstaw kroku.
 
-Weryfikacja wymaga świeżej obserwacji, a nie przypominania sobie właśnie wykonanej czynności. Otwórz ponownie rejestr konfliktów, zapisane w nim źródła i notatki dotyczące kontekstu, a następnie porównaj w tych samych polach wartości sprzed decyzji, podjętą decyzję i wartości po jej wdrożeniu. Sprawdź trwałość rezultatu, a nie tylko bezpośredni efekt: umowa zapisana w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, lecz nie wytrzymają kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, z którego skorzystano, datę oraz pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia cię o odtworzenie toku rozumowania. Taki nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód. Właśnie na dowody premiowane są odpowiedzi w pytaniach scenariuszowych, gdy dwie opcje wydają się pomocne, ale tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Diagnozowanie sporów, zanim stwardnieją
 
-## Jak to działa w praktyce
+Zmapuj konflikt cyfryzacji przed spotkaniem sterującym i przygotuj własny zapis źródeł oraz kontekstu po stronie kierownika.
 
-Przed spotkaniem grupy sterującej rozpoznaj źródła konfliktu dotyczącego cyfryzacji i przygotuj zapis źródeł oraz kontekstu.
-
-1. Zapisz każdą aktywną skargę w jednym wierszu, a następnie oznacz jej strukturalne źródło: zasoby, uprawnienia, cel, harmonogram lub standard.
-2. W sporze o kartę projektu zaznacz dwa sprzeczne punkty i wskaż rolę uprawnioną do ich interpretacji.
-3. Przy każdej skardze zapisz czynniki kontekstowe: termin decyzji, odwracalność, uzgodnione fakty i trwającą relację roboczą.
-4. Przygotuj pięć zasad współpracy dotyczących zgłaszania obaw, dowodów, przerw, dokumentowania decyzji i eskalacji, a następnie przekaż je do konsultacji.
-5. Otwórz rejestr konfliktów zawierający datę zgłoszenia, źródło, kontekst, osobę odpowiedzialną i następny krok dotyczący sporu o migrację danych.
-6. Osobno poinformuj obie osoby odpowiedzialne o ścieżce eskalacji, aby na spotkaniu grupy sterującej przedstawić dostępne rozwiązania zamiast ultimatum.
+1. Wypisz każdą aktywną skargę w jednym wierszu, a następnie oznacz jej źródło strukturalne: zasób, uprawnienia, cel, harmonogram lub standard.
+2. W sporze o kartę projektu zaznacz dwa sprzeczne punkty i wskaż rolę upoważnioną do ich interpretacji.
+3. Wpisz czynniki kontekstu obok każdej skargi: termin decyzji, odwracalność, uzgodnione fakty oraz bieżąca relacja robocza.
+4. Naszkicuj pięć zasad podstawowych obejmujących zgłaszanie obaw, dowody, przerwy, zapisywanie decyzji oraz eskalację i przekaż je do uwag.
+5. Otwórz rejestr konfliktów z datą zgłoszenia, źródłem, kontekstem, właścicielem i kolejnym krokiem dla sporu o migrację danych.
+6. Omów osobno z obydwoma liderami ścieżkę eskalacji, aby spotkanie sterujące usłyszało warianty zamiast ultimatum.
 
 ```text
-wpis 14 w rejestrze konfliktów
-źródło: standard (zasada retencji) oraz uprawnienia (sprzeczne punkty 3 i 7 karty projektu)
-kontekst: kamień milowy dotacji za 9 dni, etap migracji jest nieodwracalny
-uprawnienia decyzyjne: osoba odpowiedzialna za ochronę danych interpretuje zasady retencji, sponsor rozstrzyga kompromis dotyczący harmonogramu
-test zasady współpracy: zgłosić obawę w rejestrze w ciągu 1 dnia roboczego
+conflict log entry 14
+source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
+context: grant milestone in 9 days, migration step irreversible
+decision right: data protection lead interprets retention, sponsor decides schedule trade off
+ground rule test: concern raised in log within 1 working day
 ```
 
-Wpis w rejestrze rozdziela kwestie według tego, kto może je rozstrzygnąć. W korytarzowych rozmowach kwestie te zlały się w jedną kłótnię. Interpretacja standardu należy do wyznaczonego specjalisty, natomiast kompromis dotyczący harmonogramu rozstrzyga sponsor odpowiedzialny za konsekwencje finansowania. Test zasady współpracy pozwala mierzyć wczesne zgłaszanie problemów, dzięki czemu kierownik może pokazać grupie sterującej, że naprawiany jest proces, a nie ludzie.
+Przed spotkaniem sterującym za trzy dni poproś lidera ochrony danych o wskazanie właściwego punktu retencji i dostarczenie interpretacji na piśmie. Utrzymaj etap migracji wstrzymany, dopóki ta interpretacja pozostaje nierozstrzygnięta, ponieważ scenariusz mówi, że krok jest nieodwracalny. Równolegle poproś lidera dostarczania o wycenę skutku harmonogramowego dziewięciodniowego terminu dotacji i przygotowanie wariantu zmiany kolejności prac dla sponsora. Lider interpretujący standard nie powinien być naciskany, by go przehandlować, a specjalista nie powinien być proszony o rozstrzyganie kompromisu finansowania. Decyzja sterująca może wtedy zapisać dwa odrębne fakty: ścieżkę zgodną z retencją oraz wybór harmonogramu dokonany przez sponsora. Dodaj datę, właściciela oraz kolejne sprawdzenie do rejestru konfliktów, aby zespoły widziały, że spór przeszedł z twierdzeń korytarzowych do rozliczalnej decyzji.
 
-| Źródło | Typowe rozwiązanie | Błędne rozwiązanie |
+| Źródło | Typowy środek zaradczy | Niewłaściwy środek zaradczy |
 |---|---|---|
-| Ograniczone zasoby | Zmienić przydział zasobów lub kolejność prac | Nawoływać zespół do większego wysiłku |
-| Niejasne uprawnienia | Wskazać uprawnienie do decyzji i przekazać sprawę dalej | Przeprowadzić głosowanie wśród osób o równym głosie |
-| Sprzeczne standardy | Uzyskać interpretację uprawnionej osoby | Argumentować presją harmonogramu |
+| Rzadki zasób | Przesuń przydział lub zmień kolejność prac | Nawołuj zespół, by starał się bardziej |
+| Niejasne uprawnienia | Wskaż prawo decyzyjne i eskaluj | Głosuj wśród równych głosów |
+| Sprzeczne standardy | Odpowiedzialna interpretacja | Presja harmonogramu jako argument |
 
-## Częste pułapki
+## Praktyczne pułapki w realizacji
 
-- **Nazywanie obaw dotyczących standardów utrudnianiem pracy.** Specjalista, który chroni obowiązek prawny, zostaje obwiniony za wykonywanie swojej pracy.
-- **Stosowanie jednej ulubionej techniki w każdej sytuacji.** Reakcję determinuje kontekst, a warsztaty nie rozstrzygną kwestii prawnej interpretacji.
-- **Pozwalanie, by obawy krążyły po korytarzach.** Podziały powstają za kulisami na długo przed tym, zanim kierownik usłyszy problem w formie, którą można rozwiązać.
-- **Ustalanie zasad tylko dla zespołu.** Zasady, które nie obowiązują kierownictwa, uczą wszystkich, że są jedynie ozdobą.
-- **Czekanie z przedstawieniem faktów do spotkania grupy sterującej.** Wczesne i świeże dowody są lepsze niż późne, wyćwiczone stanowiska.
+- **Etykietowanie obawy o standardy jako utrudniania.** Specjalista chroniący obowiązek prawny zostaje obwiniony za wykonywanie pracy.
+- **Stosowanie jednej ulubionej techniki wszędzie.** Kontekst rozstrzyga o reakcji, a warsztat nie rozstrzygnie interpretacji prawnej.
+- **Puszczanie obaw korytarzem.** Obozy formują się prywatnie na długo, zanim kierownik usłyszy wersję możliwą do przeprocesowania.
+- **Pisanie zasad podstawowych wyłącznie dla zespołu.** Zasady wyłączające kierownictwo uczą wszystkich, że reguły są ozdobne.
+- **Czekanie na spotkanie sterujące z ujawnieniem faktów.** Świeże dowody wcześnie wygrywają z wyćwiczonymi stanowiskami późno.
 
-## Wskazówki egzaminacyjne
+:::predict Dwóch specjalistów spiera się o to, czy użyć komponentu AI dostawcy, czy zbudować wewnętrzny silnik reguł. Obaj przedstawiają trafne dowody ryzyka. Czy ten konflikt jest szkodliwy?
+Niekoniecznie. Konflikt skoncentrowany na zadaniu i oparty na dowodach poprawia decyzje architektoniczne, gdy zarządza się nim otwarcie. Zaadresuj go wcześnie przez ustrukturyzowane kryteria kompromisów (koszt, stronniczość, utrzymywalność, zgodność), zanim przerodzi się w spór osobisty.
+:::
 
-- Przed wyborem reakcji przypisz każdą skargę do strukturalnego źródła.
-- Dla każdego konfliktu zapisz uprawnienia decyzyjne, termin, odwracalność i relacje jako czynniki kontekstowe.
-- Stosuj uzgodnione zasady współpracy, aby wiązać obawy z zachowaniem i procesem, a nie z osobami.
-- Zgłaszaj spory wcześnie przez rejestr i regularny punkt spotkań, póki dowody są świeże.
+:::warning Odróżniaj przyczyny źródłowe od powierzchownego tarcia
+Ostry ton na spotkaniu stand-up często odzwierciedla wcześniejszą niejednoznaczność, taką jak niejasna własność, sprzeczne metryki lub nierealistyczne terminy. Zdiagnozuj źródła strukturalne przed udzielaniem wskazówek dotyczących nawyków interpersonalnych i zapisuj uzgodnione fakty obiektywnie w rejestrze problemów lub konfliktów.
+:::
 
-## Podsumowanie
-
-- Źródła konfliktu tkwią w strukturze, a nie w osobowości: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Kontekst rozstrzyga, która reakcja jest sprawiedliwa i wykonalna: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Zasady współpracy zmieniają prywatną frustrację w zachowanie, o którym można rozmawiać: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Wczesne zgłoszenie problemu jest lepsze niż późniejsza eskalacja: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad rejestrem konfliktów, zapisanymi w nim źródłami i notatkami dotyczącymi kontekstu w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj, ponownie odczytując dane.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która tylko sprawia wrażenie aktywności.
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Wpisać każdą skargę pod źródłem strukturalnym przed wyborem reakcji.
+- Zapisać prawa decyzyjne, termin, odwracalność oraz relacje jako kontekst dla każdego konfliktu.
+- Stosować uzgodnione zasady podstawowe, aby obawy wiązały się z zachowaniem i procesem, a nie z ludźmi.
+- Wydobywać spory wcześnie przez rejestr i stały punkt spotkań, dopóki dowody są świeże.
+:::

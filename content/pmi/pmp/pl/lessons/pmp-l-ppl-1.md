@@ -1,90 +1,103 @@
 ---
 id: pmp-l-ppl-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-1]
 lang: pl
 title: "Wypracowanie wspólnej wizji"
-summary: "Stwórz i utrzymuj wspólną wizję projektu, którą kluczowi interesariusze potrafią powtórzyć i wykorzystać przy podejmowaniu decyzji."
+summary: "Utwórz i utrzymuj wspólną wizję projektu, którą kluczowi interesariusze potrafią powtórzyć i stosować w decyzjach."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Regionalna grupa szpitalna uruchamia projekt zastąpienia systemu umawiania wizyt w dziewięciu klinikach. Sponsor opisuje sukces jako mniej pustych okienek. Kierownicy klinik opisują sukces jako krótsze kolejki telefoniczne. Chirurdzy opisują sukces jako chroniony czas sali operacyjnej. Kierownik projektu znajduje w obiegu trzy różne prezentacje, z których każda twierdzi, że przedstawia wizję projektu, a grupa sterująca nie potrafi uzgodnić, czy proponowana funkcja samodzielnej rezerwacji wspiera wizję, czy od niej odciąga. Kierownik musi zbudować jedno wspólne zdanie wizji, przetestować je w bieżących decyzjach i utrzymywać aktualnym w miarę zmian priorytetów klinik podczas wdrożenia.
+:::
 
-Regionalna sieć szpitali rozpoczyna projekt zastąpienia systemu rezerwacji wizyt w dziewięciu klinikach. Sponsor określa sukces jako zmniejszenie liczby wolnych terminów. Kierownicy klinik uznają za sukces skrócenie kolejek telefonicznych. Chirurdzy chcą chronić czas przeznaczony na zabiegi operacyjne. Kierownik projektu odkrywa, że w obiegu są trzy różne prezentacje, z których każda rzekomo przedstawia wizję projektu, a grupa sterująca nie może uzgodnić, czy proponowana funkcja samodzielnej rezerwacji wizyt wspiera wizję, czy odwraca od niej uwagę. Kierownik musi sformułować jedno wspólne zdanie opisujące wizję, sprawdzać je w kontekście bieżących decyzji i aktualizować, gdy w trakcie wdrażania zmieniają się priorytety klinik.
+## Podstawy wspólnej wizji
 
-## Co trzeba wiedzieć
+### Wspólna wizja nazywa rezultat prostymi słowami
 
-### Wspólna wizja prostymi słowami określa oczekiwany rezultat
+**Wspólna wizja nazywa rezultat prostymi słowami**: Wspólna wizja to krótkie stwierdzenie przyszłego stanu, dla którego stworzenia projekt istnieje, napisane tak, aby zapracowany interesariusz potrafił je dokładnie powtórzyć bez otwierania karty projektu. Wskazuje beneficjenta, rezultat ulegający poprawie oraz miarę dowodzącą poprawy, unikając nazw funkcji produktu oraz wewnętrznego żargonu metodycznego. W przypadku szpitalnym użyteczna wizja mogłaby brzmieć: pacjenci w każdej klinice otrzymują odpowiednią wizytę szybciej, przy zmniejszeniu liczby pustych okienek o połowę w ciągu sześciu miesięcy. Każde słowo daje się tam sprawdzić w danych klinik. Wizja wymieniająca wyłącznie nowe oprogramowanie nie rozstrzyga sporów o funkcje, ponieważ każda grupa wyobraża sobie inny system kryjący się za tymi samymi słowami.
 
-**Wspólna wizja prostymi słowami określa oczekiwany rezultat**: Wspólna wizja to krótkie stwierdzenie opisujące przyszły stan, który projekt ma osiągnąć. Powinna być napisana tak, by zapracowany interesariusz potrafił ją dokładnie powtórzyć bez otwierania karty projektu. Wskazuje beneficjenta, oczekiwaną poprawę i miarę potwierdzającą tę poprawę, a unika nazw funkcji produktu i wewnętrznego żargonu metodycznego. W przypadku szpitali użyteczna wizja mogłaby brzmieć: pacjenci w każdej klinice szybciej otrzymują odpowiedni termin wizyty, a liczba wolnych terminów spada o połowę w ciągu sześciu miesięcy. Każde słowo można sprawdzić w danych klinik. Wizja, która opisuje tylko nowe oprogramowanie, nie rozstrzyga sporów o funkcje, ponieważ każda grupa wyobraża sobie inny system kryjący się za tymi samymi słowami.
+Oceń wizję, prosząc dwoje interesariuszy o niezależne powtórzenie jej, a następnie porównaj powtórzenie z miarą na stronie.
 
-Oceniaj wizję, prosząc dwie osoby o niezależne powtórzenie jej, a następnie porównaj ich wersje z miarą zapisaną w dokumencie.
+### Promowanie wizji oznacza używanie jej w decyzjach
 
-### Promowanie wizji polega na stosowaniu jej w decyzjach
+**Promowanie wizji oznacza używanie jej w decyzjach**: Promowanie to nie plakat na start ani jedno przemówienie otwierające. Kierownik projektu powtarza wizję na spotkaniach sterujących, otwiera dokumenty decyzyjne rezultatem, któremu służą, i prosi każdą propozycję o wskazanie, którą część wizji posuwa naprzód. Gdy proponowana jest funkcja samodzielnej rezerwacji, testem jest to, czy skraca drogę do odpowiedniej wizyty pacjentom mającym trudności z rezerwacją telefoniczną, a nie czy funkcja jest nowoczesna lub tania w budowie. Powtarzane użycie uczy interesariuszy, że wizja jest roboczym filtrem. W ciągu dwóch cykli spotkań ludzie zaczynają przynosić propozycje już przypisane do wizji, co ogranicza późne niespodzianki i chroni rzadki czas analityków dla prawdziwych kompromisów.
 
-**Promowanie wizji polega na stosowaniu jej w decyzjach**: Promowanie wizji nie oznacza plakatu z okazji uruchomienia projektu ani jednorazowego przemówienia inauguracyjnego. Kierownik projektu przypomina wizję na spotkaniach grupy sterującej, rozpoczyna dokumenty decyzyjne od wskazania oczekiwanego rezultatu i prosi, aby każda propozycja określała, którą część wizji wspiera. Przy propozycji funkcji samodzielnej rezerwacji należy sprawdzić, czy skraca ona pacjentom, którzy mają trudności z rezerwacją telefoniczną, drogę do uzyskania odpowiedniego terminu, a nie to, czy jest nowoczesna lub tania w budowie. Regularne odwoływanie się do wizji uczy interesariuszy, że jest ona praktycznym kryterium oceny. Po dwóch cyklach spotkań ludzie zaczynają przynosić propozycje już powiązane z wizją. Ogranicza to późne niespodzianki i pozwala przeznaczyć ograniczony czas analityków na rzeczywiste kompromisy.
+Oceń promowanie po tym, czy propozycje docierają już powiązane z wizją, a nie po tym, ile plakatów wydrukowano.
 
-Oceniaj promowanie wizji po tym, czy propozycje są z nią powiązane już w chwili ich zgłaszania, a nie po liczbie wydrukowanych plakatów.
+### Utrzymywanie aktualności wizji jest działaniem zarządzanym
 
-### Utrzymywanie aktualności wizji wymaga zaplanowanych działań
+**Utrzymywanie aktualności wizji jest działaniem zarządzanym**: Wizja zapisana na inicjacji staje się nieaktualna, gdy zmieniają się regulacje, finansowanie, wzorce popytu albo priorytety organizacyjne. Utrzymywanie jej aktualności oznacza przegląd na bramkach etapów oraz po istotnych zdarzeniach zewnętrznych, a następnie zapisanie, co pozostało takie samo, a które sformułowania uległy zmianie. Jeśli ograniczanie pustych okienek przestaje mieć znaczenie, ponieważ wiążącym ograniczeniem stają się listy oczekujących, wizja powinna przesunąć się w stronę czasu oczekiwania i powiedzieć to otwarcie. Zagrożeniem jest cichy dryf: zespoły nadal budują pod stare zdanie, podczas gdy kierownictwo po cichu oczekuje nowego. Datowany wiersz wizji w zapisie projektu, przeglądany co kwartał, zapobiega takiemu dryfowi i daje nowym członkom zespołu bieżący powód wykonywanej pracy.
 
-**Utrzymywanie aktualności wizji wymaga zaplanowanych działań**: Wizja sformułowana na początku projektu dezaktualizuje się, gdy zmieniają się przepisy, finansowanie, wzorce popytu lub priorytety organizacji. Jej aktualność utrzymuje się przez przegląd na etapach kontrolnych i po istotnych zdarzeniach zewnętrznych, a następnie zapisanie, co pozostało bez zmian i które sformułowania zmieniono. Jeśli ograniczanie liczby wolnych terminów przestaje być ważne, ponieważ głównym ograniczeniem stają się listy oczekujących, wizja powinna jawnie skupić się na czasie oczekiwania. Zagrożeniem jest niezauważalny dryf: zespół nadal buduje zgodnie ze starym zdaniem, podczas gdy kierownictwo po cichu oczekuje już innego rezultatu. Opatrzony datą zapis wizji w dokumentacji projektu, przeglądany co kwartał, zapobiega takiemu dryfowi i wyjaśnia nowym członkom zespołu aktualny cel prac.
+Oceń aktualność po dacie przeglądu w stwierdzeniu wizji, a nie po zaufaniu do pierwotnych warsztatów.
 
-Oceniaj aktualność wizji na podstawie daty jej przeglądu, a nie przekonania, że pierwotne warsztaty wystarczyły.
+### Nieporozumienie zwykle prowadzi do ukrytej przyczyny źródłowej
 
-### Nieporozumienia zwykle mają ukrytą przyczynę źródłową
+**Nieporozumienie zwykle prowadzi do ukrytej przyczyny źródłowej**: Gdy interesariusze powtarzają wizję odmiennie, rozbieżność rzadko wynika z niedbalstwa. Zwykłe przyczyny to słowo określające rezultat znaczące różne rzeczy dla różnych grup, pominięty beneficjent albo miara, której nikt nie jest właścicielem. Rozłożenie sytuacji oznacza rozmowę ze stronami, które się nie zgadzają, porównanie ich powtórzeń słowo po słowie oraz nazwanie dokładnego terminu, który się rozszedł. W jednej klinice „szybciej” oznaczało szybciej na linii telefonicznej, a w innej szybciej klinicznie. Po nazwaniu rozbieżności kierownik przepisuje ten termin ze wspólną definicją oraz miarą uzgodnioną między klinikami. Leczenie objawu większą ilością komunikacji powiela zamieszanie; naprawienie źródłowego terminu je usuwa.
 
-**Nieporozumienia zwykle mają ukrytą przyczynę źródłową**: Gdy interesariusze różnie powtarzają wizję, rzadko wynika to z niedbałości. Typowe przyczyny to określenie rezultatu, które różne grupy rozumieją inaczej, niewskazany beneficjent albo miara, za którą nikt nie odpowiada. Rozłożenie sytuacji na czynniki oznacza rozmowę z osobami, które się nie zgadzają, porównanie ich wersji słowo po słowie i wskazanie dokładnego terminu, co do którego pojawiła się rozbieżność. W jednej klinice „szybciej” oznaczało krótszy czas oczekiwania na połączenie telefoniczne, a w innej wcześniejszy termin z medycznego punktu widzenia. Gdy rozbieżność zostanie nazwana, kierownik przeredagowuje ten termin, podając wspólną definicję i miarę uzgodnioną przez kliniki. Próba leczenia objawu przez częstsze komunikaty powiela nieporozumienie. Usunięcie niejasności w definicji likwiduje jego przyczynę.
+Oceń diagnozę po tym, czy potrafisz wskazać pojedyncze słowo lub miarę, przy której powtórzenia się rozeszły.
 
-Oceniaj diagnozę, sprawdzając, czy potrafisz wskazać pojedyncze określenie lub miarę, które różnie interpretowano.
+## Wyrównywanie zespołu wokół jednego rezultatu
 
-Weryfikacja wymaga świeżej obserwacji, a nie przypominania sobie właśnie wykonanej czynności. Otwórz ponownie zapis wspólnej wizji i powiązanych z nią decyzji grupy sterującej, a następnie porównaj w tych samych polach wartości sprzed decyzji, podjętą decyzję i wartości po jej wdrożeniu. Sprawdź trwałość rezultatu, a nie tylko bezpośredni efekt: umowa zapisana w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, lecz nie wytrzymają kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, z którego skorzystano, datę oraz pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia cię o odtworzenie toku rozumowania. Taki nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód. Właśnie na dowody premiowane są odpowiedzi w pytaniach scenariuszowych, gdy dwie opcje wydają się pomocne, ale tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Zbuduj zapis wspólnej wizji dla projektu umawiania wizyt w szpitalach i przetestuj go wobec spornej propozycji samodzielnej rezerwacji.
 
-## Jak to działa w praktyce
-
-Utwórz zapis wspólnej wizji dla projektu systemu rezerwacji wizyt w szpitalach i oceń według niej sporną propozycję samodzielnej rezerwacji.
-
-1. Zbierz trzy dotychczasowe wersje wizji i wypisz wszystkie deklarowane rezultaty, beneficjentów i miary.
-2. Przygotuj jedno zdanie określające wizję, beneficjenta, rezultat, miarę i horyzont czasowy, a następnie przeczytaj je osobie z każdej grupy klinicznej.
-3. Przeredaguj każde określenie, które czytelnicy różnie interpretują, i dodaj wspólną definicję obok zdania w dokumentacji projektu.
-4. W dwóch zdaniach powiąż propozycję samodzielnej rezerwacji z wizją: określ wspierany rezultat i miarę, która ma się zmienić.
-5. Umieść treść wizji, datę przeglądu i nazwisko osoby odpowiedzialnej na początku szablonu materiałów dla grupy sterującej.
-6. Zapisz decyzję grupy sterującej w sprawie propozycji i odnieś ją do wizji, aby wszyscy widzieli, że służy ona jako kryterium.
+1. Zbierz trzy istniejące brzmienia wizji i wypisz każdy rezultat, beneficjenta oraz miarę, jaką każde z nich deklaruje.
+2. Naszkicuj jedno zdanie wizji z beneficjentem, rezultatem, miarą i horyzontem czasowym, a następnie przeczytaj je na głos jednej osobie z każdej grupy klinicznej.
+3. Przepisz każdy termin interpretowany odmiennie przez czytelników, dodając wspólną definicję obok zdania w zapisie projektu.
+4. Powiąż propozycję samodzielnej rezerwacji z wizją w dwóch wierszach: rezultat, który posuwa naprzód, oraz miarę, która by się zmieniła.
+5. Umieść wiersz wizji, jej datę przeglądu oraz właściciela na górze szablonu pakietu sterującego.
+6. Zapisz decyzję sterującą w sprawie propozycji w odniesieniu do wizji, aby było widać publicznie, że filtr działa.
 
 ```text
-wizja: pacjenci w każdej klinice szybciej otrzymują odpowiedni termin wizyty
-miara: liczba wolnych terminów spada o 50 procent w ciągu 6 miesięcy
-osoba odpowiedzialna: kierownik projektu, przegląd na każdym spotkaniu grupy sterującej
-test propozycji: samodzielna rezerwacja dla pacjentów mających trudności z rezerwacją telefoniczną
-zasada decyzji: zatwierdzić tylko wtedy, gdy poprawi się miara dotycząca wizyt
+vision: patients in every clinic get a suitable appointment sooner
+measure: empty slots down 50 percent within 6 months
+owner: project manager, reviewed at each steering meeting
+proposal test: self service booking for patients who struggle by phone
+decision rule: approve only if the appointment measure improves
 ```
 
-Ten artefakt zmienia wizję ze sloganu w kryterium podejmowania decyzji. Miara uniemożliwia poszczególnym grupom klinicznym przypisywanie słowu „szybciej” własnego znaczenia. Osoba odpowiedzialna i rytm przeglądów utrzymują aktualność zdania, gdy listy oczekujących staną się głównym ograniczeniem zamiast wolnych terminów. Zasada decyzji daje grupie sterującej kryterium, które można zastosować do dowolnej propozycji w mniej niż minutę.
+Na każdym spotkaniu sterującym porównuj miarę pustych okienek z tą samą linią bazową i raportuj ją dla wszystkich dziewięciu klinik, a nie wyłącznie jako sumę regionalną. Poprawa regionalna może ukryć klinikę, w której dostępność się pogorszyła, więc właściciel powinien pokazać zarówno wynik zagregowany, jak i wzorzec na poziomie klinik przed poproszeniem grupy o skalowanie samodzielnej rezerwacji. Propozycja nie odnosi sukcesu tylko dlatego, że funkcję dostarczono albo rezerwacje przeniosły się do sieci. Zapis decyzji powinien stwierdzać, czy uzgodniona miara się zmieniła, którzy pacjenci skorzystali oraz jakie dowody dostępności lub wsparcia telefonicznego pozostają otwarte. Jeśli sześciomiesięczny cel nie zostanie osiągnięty, przejrzyj sformułowanie i założenia z przedstawicielami klinik przed zmianą wizji; nie obniżaj celu wyłącznie po to, aby opisać dostawę jako sukces.
 
-| Element wizji | Dobra forma | Błędna forma |
+| Element wizji | Dobra postać | Postać wadliwa |
 |---|---|---|
-| Rezultat | Mniej wolnych terminów, krótsze oczekiwanie | Wdrożenie nowego oprogramowania do rezerwacji |
-| Beneficjent | Pacjenci we wszystkich dziewięciu klinikach | Użytkownicy, bez wskazania kto |
-| Miara | Liczba wolnych terminów spada o 50 procent w ciągu 6 miesięcy | Sukces określony tylko na początku projektu |
+| Rezultat | Mniej pustych okienek, krótsze oczekiwanie | Dostarczono nowe oprogramowanie do umawiania wizyt |
+| Beneficjent | Pacjenci we wszystkich dziewięciu klinikach | Użytkownicy, nienazwani |
+| Miara | Puste okienka w dół o 50 procent w 6 miesięcy | Sukces zdefiniowany tylko na uruchomieniu |
 
-## Częste pułapki
+## Typowe błędy do uniknięcia
 
-- **Opisywanie wizji jako listy produktów.** Funkcje nie rozstrzygną sporów o priorytety, ponieważ każda grupa wyobraża sobie za nimi inny produkt.
-- **Traktowanie promowania wizji jako wydarzenia inauguracyjnego.** Wizja przedstawiona tylko na początku projektu nie ma znaczenia, gdy pojawia się pierwsza sporna decyzja.
-- **Dopuszczanie do niezauważalnego dryfu wizji.** Zespoły pracują według starego sformułowania, a kierownictwo oczekuje nowych rezultatów, przez co obie strony czują się zawiedzione.
-- **Powtarzanie komunikatów, gdy określenia są rozbieżnie rozumiane.** Więcej wiadomości zawierających tę samą niejednoznaczność pogłębia nieporozumienie.
-- **Brak osoby odpowiedzialnej za miarę.** Nikt nie obserwuje wskaźnika, więc nikt nie zauważa, że wizja przestała odpowiadać rzeczywistości.
+- **Pisanie wizji jako listy produktów.** Funkcje nie rozstrzygną sporów o priorytety, ponieważ każda grupa wyobraża sobie za nimi inny produkt.
+- **Traktowanie promowania jako wydarzenia startowego.** Wizja użyta raz na otwarciu nie ma mocy, gdy nadchodzi pierwsza sporna decyzja.
+- **Pozwalanie wizji na cichy dryf.** Zespoły budują pod stare sformułowania, podczas gdy liderzy oczekują nowych rezultatów, i obie strony czują się zdradzone.
+- **Powtarzanie komunikacji, gdy terminy się rozchodzą.** Więcej wiadomości z tym samym niejednoznacznym słowem pogłębia nieporozumienie.
+- **Pozostawienie miary bez właściciela.** Nikt nie obserwuje liczby, więc nikt nie zauważa, kiedy wizja przestaje odpowiadać rzeczywistości.
 
-## Wskazówki egzaminacyjne
+:::predict W połowie hybrydowego wdrożenia podzespół optymalizuje szybkość swojego sprintu, pomijając kontrole dostępności należące do wspólnej wizji produktu. Do czego kierownik projektu powinien wrócić najpierw?
+Wróć do wspólnej wizji oraz definicji ukończenia (Definition of Done) z całym zespołem, aby lokalne cele wydajności pozostały zakotwiczone w rezultacie dla klienta, który wszyscy zgodzili się dostarczyć.
+:::
 
-- W jednym zdaniu określ beneficjenta, rezultat, miarę i horyzont czasowy, które interesariusz potrafi powtórzyć.
-- Publicznie stosuj wizję jako pierwsze kryterium oceny każdej spornej propozycji.
-- Przeglądaj wizję na etapach kontrolnych i po istotnych zmianach zewnętrznych, zapisując datę zmian.
-- Gdy powtarzane wersje się różnią, znajdź dokładne określenie lub miarę, która spowodowała rozbieżność, i popraw ją.
+:::warning Utrzymuj stwierdzenia wizji testowalnymi
+Hasło, które nie potrafi rozstrzygnąć rzeczywistego kompromisu między zakresem, szybkością i jakością, zawodzi, gdy rośnie presja dostawy. Zakotwicz wizję w mierzalnych kryteriach sukcesu i wracaj do niej zawsze, gdy zmieniają się sponsorzy, regulacje lub kluczowe założenia AI.
+:::
 
-## Podsumowanie
-
-- Wspólna wizja prostymi słowami określa oczekiwany rezultat: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Promowanie wizji polega na stosowaniu jej w decyzjach: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Utrzymywanie aktualności wizji wymaga zaplanowanych działań: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Nieporozumienia zwykle mają ukrytą przyczynę źródłową: w jednym zapisie przechowuj wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad zapisem wspólnej wizji i powiązanymi decyzjami grupy sterującej w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj, ponownie odczytując dane.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która tylko sprawia wrażenie aktywności.
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Określać beneficjenta, rezultat, miarę i horyzont w jednym zdaniu, które interesariusz potrafi powtórzyć.
+- Używać wizji jako otwierającego testu dla każdej spornej propozycji, publicznie.
+- Przeglądać wizję na bramkach oraz po dużej zmianie zewnętrznej i datować zmianę.
+- Gdy powtórzenia się rozchodzą, znaleźć dokładny termin lub miarę powodującą rozbieżność i naprawić ten termin.
+:::

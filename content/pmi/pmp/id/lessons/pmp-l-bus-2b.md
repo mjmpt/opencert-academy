@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-2]
 lang: id
 title: "Merencanakan dan mengelola kepatuhan: konsekuensi dan pengukuran"
-summary: "Analisis konsekuensi ketidakpatuhan, bertindak atas kebutuhan, dan ukur sejauh mana kepatuhan."
+summary: "Menganalisis konsekuensi ketidakpatuhan, menindaklanjuti kebutuhan, serta mengukur tingkat kepatuhan secara kredibel."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Empat bulan sebelum lini pengemasan dibuka, pra-audit menemukan tiga celah. Desain karya seni pelabelan alergen pada satu kelompok produk tidak mencantumkan peringatan wajib. Giliran malam untuk tenaga kerja agensi melampaui batas perhitungan jam kerja pada dua minggu dalam jadwal jaga. Catatan keterlacakan tersedia untuk bahan baku tetapi terputus pada putaran pengerjaan ulang, sehingga simulasi penarikan produk (mock recall) gagal mengidentifikasi palet yang terdampak. Kode peritel menjadikan celah pelabelan risiko pencabutan daftar produk, hukum ketenagakerjaan menjadikan jadwal jaga risiko denda, dan hukum keamanan pangan menjadikan keterlacakan larangan beroperasi. Manajer proyek harus menganalisis konsekuensi tiap celah, menentukan tindakan yang proporsional, dan mengukur tingkat kepatuhan secara kredibel sebelum pembukaan.
+:::
 
-Empat bulan sebelum lini pengemasan dibuka, pra audit menemukan tiga celah. Karya pelabelan alergen pada satu keluarga produk kekurangan peringatan wajib. Shift malam untuk staf agensi melebihi hitungan waktu kerja dalam dua minggu roster. Catatan ketertelusuran ada untuk bahan tetapi putus di loop pengerjaan ulang, jadi penarikan tiruan tidak dapat mengidentifikasi palet terpengaruh. Kode pengecer membuat celah pelabelan menjadi risiko pencatatan, hukum tenaga kerja membuat roster menjadi risiko penalti, dan hukum keamanan pangan membuat ketertelusuran menjadi larangan operasi. Manajer proyek (project manager) harus menganalisis konsekuensi per celah, memutuskan tindakan proporsional terhadap konsekuensi, dan mengukur sejauh mana kepatuhan (compliance) dapat dipercaya sebelum pembukaan.
+## Konsekuensi dan pengukuran kepatuhan
 
-## Hal yang perlu Anda ketahui
+### Analisis konsekuensi menimbang ukuran setiap pelanggaran sebelum bertindak
 
-### Analisis konsekuensi menakar setiap pelanggaran sebelum bertindak
+**Analisis konsekuensi menimbang ukuran setiap pelanggaran sebelum bertindak**: Menganalisis konsekuensi ketidakpatuhan menelaah sanksi hukum, larangan beroperasi, sanksi kontrak, kehilangan pendapatan, dan kerusakan reputasi untuk setiap celah. Celah pelabelan berisiko pencabutan satu kelompok produk dari rak peritel. Celah jadwal jaga berisiko sanksi regulator dan kewajiban penyesuaian kepegawaian. Terputusnya keterlacakan berisiko pelarangan operasi lini sampai kemampuan penarikan produk terbukti, konsekuensi paling berat meskipun terdengar paling teknis. Penakaran konsekuensi menentukan urutan respons: perbaikan keterlacakan mendapat prioritas desain dan anggaran lembur, jadwal jaga langsung direvisi polanya, dan pelabelan diperbaiki dalam siklus persetujuan desain. Tanpa analisis konsekuensi, tim memperbaiki celah yang paling mudah terlebih dahulu dan menghadapi audit dengan celah fatal masih terbuka.
 
-**Analisis konsekuensi menakar setiap pelanggaran sebelum bertindak**: Menganalisis konsekuensi ketidakpatuhan memeriksa penalti legal, larangan operasi, remedis kontrak, kehilangan pendapatan, dan bahaya reputasi per celah. Celah pelabelan berisiko pengecer mencabut satu keluarga. Celah roster berisiko penalti regulasi dan perubahan staf paksa. Putusnya ketertelusuran berisiko lini dilarang beroperasi sampai kemampuan penarikan terbukti, konsekuensi terberat meski terdengar paling teknis. Penakaran konsekuensi mengurutkan respons: perbaikan ketertelusuran mendapat prioritas desain dan anggaran overtime, roster mendapat revisi pola segera, pelabelan mendapat koreksi karya di dalam siklus persetujuan. Tanpa analisis konsekuensi, tim memperbaiki celah termudah dulu dan menghadapi audit dengan celah fatal tak tersentuh.
+Nilailah analisis konsekuensi dengan memeriksa apakah dampak sanksi, larangan operasi, kontrak, dan pendapatan ditakar untuk tiap celah.
 
-Nilailah analisis konsekuensi dari apakah efek penalti, larangan, kontrak, dan pendapatan ditakar per celah.
+### Tindakan harus proporsional terhadap konsekuensi dan penyebabnya
 
-### Tindakan proporsional terhadap konsekuensi dan penyebab
+**Tindakan harus proporsional terhadap konsekuensi dan penyebabnya**: Tentukan tindakan yang diperlukan per celah berdasarkan akar penyebabnya, bukan perbaikan generik. Koreksi karya seni kemasan memerlukan otoritas persetujuan serta keputusan cetak ulang. Jadwal jaga memerlukan perancangan ulang pola kerja bersama penasihat ketenagakerjaan yang memeriksa perhitungan jam, bukan sekadar imbauan kepada manajer. Keterlacakan memerlukan perancangan ulang pencatatan putaran pengerjaan ulang yang diuji lewat simulasi penarikan produk. Setiap tindakan memuat pemilik, tanggal, dan metode verifikasi. Disiplin akar penyebab penting karena gejala akan berulang selama penyebabnya bertahan. Perbaikan pelabelan yang hanya mengganti satu berkas karya seni membiarkan gerbang persetujuan yang meloloskannya tetap rusak, sehingga kelompok produk berikutnya pasti gagal dengan cara yang sama. Tindakan yang diverifikasi lewat uji ulang benar-benar menutup celah; tindakan yang hanya diverifikasi lewat janji lisan akan terbuka kembali saat audit.
 
-**Tindakan proporsional terhadap konsekuensi dan penyebab**: Tentukan tindakan perlu per celah berdasarkan penyebab, bukan remediasi generik. Koreksi karya membutuhkan otoritas persetujuan dan keputusan cetak ulang. Roster membutuhkan desain ulang pola dengan penasihat tenaga kerja memeriksa hitungan, bukan dorongan kepada manajer. Ketertelusuran membutuhkan desain ulang pencatatan loop pengerjaan ulang, diuji melalui penarikan tiruan. Setiap tindakan membawa pemilik, tanggal, dan metode verifikasi. Disiplin penyebab akar penting karena gejala berulang ketika penyebab tetap. Perbaikan pelabelan yang hanya mengoreksi karya ini membiarkan gerbang persetujuan yang meloloskannya tak berubah, menjamin keluarga berikutnya gagal dengan cara sama. Tindakan diverifikasi melalui uji ulang menutup celah. Tindakan diverifikasi melalui jaminan membuka ulangnya di audit.
+Nilailah tindakan dengan memeriksa apakah penyebab, pemilik, tanggal, dan uji verifikasi tercatat untuk setiap celah.
 
-Nilailah tindakan dari apakah penyebab, pemilik, tanggal, dan uji verifikasi dicatat per celah.
+### Tingkat kepatuhan diukur, bukan sekadar dideklarasikan
 
-### Sejauh mana kepatuhan diukur, bukan dinyatakan
+**Tingkat kepatuhan diukur, bukan sekadar dideklarasikan**: Mengukur tingkat kepatuhan menguji sampel bukti terhadap setiap persyaratan pada skala yang jelas: patuh penuh dengan bukti, patuh secara desain sambil menunggu verifikasi, patuh sebagian dengan jadwal perbaikan bertanggal, atau tidak patuh. Program pengemasan mengukur baris demi baris pada empat puluh dua persyaratan, lalu melaporkan jumlah dan celah yang diberi bobot menurut konsekuensinya. Simulasi penarikan produk menjadi ukuran keterlacakan: apakah palet teridentifikasi dalam target waktu atau tidak. Kepatuhan jadwal jaga mengukur jam kerja terhitung per pekerja per minggu langsung dari sistem absensi aktual, bukan dari kebijakan di atas kertas. Pengukuran mengubah pelaporan dewan dari klaim sepihak menjadi bukti, dan memperlihatkan bahwa keputusan pembukaan bertumpu pada bukti sampel lintas kategori, bukan pada ketiadaan keluhan.
 
-**Sejauh mana kepatuhan diukur, bukan dinyatakan**: Mengukur sejauh mana kepatuhan menyampel bukti terhadap setiap persyaratan pada skala terdefinisi: patuh penuh dengan bukti, patuh berdasarkan desain menunggu verifikasi, parsial dengan remediasi bertanggal, atau tidak patuh. Program pengemasan mengukur baris demi baris di empat puluh dua persyaratan, melaporkan hitungan dan celah tertimbang konsekuensi. Penarikan tiruan menjadi ukuran ketertelusuran: palet teridentifikasi dalam waktu target atau tidak. Kepatuhan roster mengukur jam terhitung per pekerja per minggu dari sistem roster aktual, bukan kebijakan terencana. Pengukuran mengubah pelaporan dewan dari asersi menjadi bukti, dan ia menunjukkan keputusan pembukaan bertumpu pada bukti tersampel antar kategori bukan pada ketiadaan keluhan.
+Nilailah pengukuran dengan memeriksa apakah bukti sampel per persyaratan mendukung tingkat kepatuhan yang dilaporkan.
 
-Nilailah pengukuran dari apakah bukti tersampel per persyaratan mendukung sejauh yang dilaporkan.
+### Ketidakpatuhan residual dikelola secara terbuka hingga tuntas
 
-### Ketidakpatuhan sisa diatur terbuka sampai tertutup
+**Ketidakpatuhan residual dikelola secara terbuka hingga tuntas**: Sebagian celah tidak dapat ditutup sebelum pembukaan tanpa menghancurkan kelangsungan proyek, sehingga tata kelola harus mengawalnya secara terbuka. Program mencatat butir residual lengkap dengan pengendalian sementara (interim controls): jam lembur tenaga agensi dibatasi lewat peringatan sistem otomatis, kelompok produk terdampak ditahan dari daftar jual sampai persetujuan karya seni turun, dan palet pengerjaan ulang dikarantina sambil menunggu verifikasi keterlacakan. Setiap butir residual memiliki syarat kedaluwarsa yang memaksa penutupan atau eskalasi. Tata kelola terbuka melindungi perusahaan dalam pemeriksaan penegak hukum, karena pengelolaan yang terdokumentasi atas celah yang diketahui dipandang sangat berbeda dari penyembunyian. Hal itu juga melindungi keputusan pembukaan: dewan tahu persis risiko mana yang diterima, untuk berapa lama, dan bukti apa yang akan menutupnya.
 
-**Ketidakpatuhan sisa diatur terbuka sampai tertutup**: Beberapa celah tidak dapat tertutup sebelum pembukaan tanpa menghancurkan proyek, dan tata kelola harus membawanya terbuka. Program mencatat item sisa dengan kontrol sementara: jam agensi shift malam dibatasi alert sistem, keluarga produk terpengaruh ditahan dari pencatatan sampai persetujuan karya mendarat, palet pengerjaan ulang dikarantina menunggu verifikasi ketertelusuran. Setiap sisa membawa syarat kedaluwarsa memaksa penutupan atau eskalasi. Tata kelola terbuka melindungi perusahaan dalam pengaturan penegakan, karena manajemen terlihat celah diketahui terbaca berbeda dari penyembunyian. Tata kelola terbuka juga melindungi keputusan pembukaan: dewan mengetahui tepat risiko mana yang diterimanya, untuk berapa lama, dan bukti apa yang akan memensiunkannya.
+Nilailah tata kelola residual dengan memeriksa apakah pengendalian sementara, syarat kedaluwarsa, dan pemilik tercatat pada setiap celah terbuka.
 
-Nilailah tata kelola sisa dari apakah kontrol sementara, syarat kedaluwarsa, dan pemilik dicatat per celah terbuka.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk pengukuran kepatuhan dan kontrol sisa serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Membuktikan kepatuhan melalui bukti audit
 
-## Cara kerja dalam praktik
+Tangani celah pra-audit lini pengemasan dengan analisis konsekuensi, tindakan korektif, dan tingkat kepatuhan yang terukur.
 
-Respons celah pra audit lini pengemasan dengan analisis konsekuensi, tindakan korektif, dan sejauh kepatuhan terukur.
-
-1. Takar konsekuensi per celah antar penalti, larangan, kontrak, dan pendapatan, dan urutkan respons.
-2. Tugaskan tindakan berbasis penyebab dengan pemilik, tanggal, dan uji verifikasi termasuk penarikan tiruan.
-3. Ukur sejauh kepatuhan persyaratan demi persyaratan dari bukti tersampel, tertimbang konsekuensi.
-4. Tempatkan celah sisa di bawah kontrol sementara dengan syarat kedaluwarsa dan pemicu eskalasi.
-5. Laporkan posisi terukur ke dewan pembukaan dengan sumber bukti dinyatakan.
-6. Tutup dan uji ulang setiap celah, perbarui register sampai item sisa mencapai nol atau kedaluwarsa diterima.
+1. Takar konsekuensi per celah di seluruh aspek sanksi, larangan operasi, kontrak, dan pendapatan, lalu urutkan responsnya.
+2. Tetapkan tindakan berbasis penyebab lengkap dengan pemilik, tanggal, serta uji verifikasi termasuk simulasi penarikan produk.
+3. Ukur tingkat kepatuhan persyaratan demi persyaratan dari bukti sampel yang diberi bobot menurut konsekuensi.
+4. Tempatkan celah residual di bawah pengendalian sementara dengan syarat kedaluwarsa dan pemicu eskalasi.
+5. Laporkan posisi terukur kepada dewan pembukaan dengan menyertakan sumber buktinya secara jelas.
+6. Tutup dan uji ulang setiap celah, perbarui register hingga butir residual mencapai nol atau batas kedaluwarsa yang disetujui.
 
 ```text
 compliance measurement (extract, pre opening)
@@ -58,34 +73,53 @@ roster: 2 weeks breach calculated, pattern revised, system alert live
 residuals: 3 items under interim controls with expiry dates
 ```
 
-Pengukuran mengganti keyakinan pembukaan dengan sejauh tersampel. Waktu penarikan tiruan membuat ketertelusuran menjadi vonis bukti bukan niat desain, dan keputusan lini ditahan mengikuti analisis konsekuensi secara jujur. Kontrol sementara menjaga risiko sisa diatur dan bertanggal bukan dilupakan. Dewan membuka dengan mata terbuka: tiga puluh lima persyaratan terbukti, tujuh item dikelola rencana tertimbang konsekuensi, nol item tersembunyi.
+Pengukuran tersebut menggantikan keyakinan sebelum pembukaan dengan tingkat kepatuhan yang teruji. Catatan waktu simulasi penarikan produk menjadikan keterlacakan sebuah putusan berbasis bukti, bukan niat desain semata, dan keputusan menahan operasi lini mengikuti analisis konsekuensi secara jujur. Pengendalian sementara menjaga risiko residual tetap dikelola serta bertanggal alih-alih terlupakan. Dewan membuka operasi dengan mata terbuka: tiga puluh lima persyaratan memiliki bukti lengkap, tujuh butir dikelola melalui rencana berbobot konsekuensi, dan nol butir disembunyikan.
 
-| Celah | Konsekuensi | Kontrol sementara |
+| Celah | Konsekuensi | Pengendalian sementara |
 |---|---|---|
-| Putus ketertelusuran | Operasi dilarang | Lini ditahan, pengerjaan ulang karantina |
-| Karya alergen | Kehilangan pencatatan | Keluarga ditahan dari peluncuran |
-| Jam roster | Penalti statutori | Pola revisi, alert sistem |
+| Terputusnya keterlacakan | Operasi dilarang | Lini ditahan, pengerjaan ulang dikarantina |
+| Karya seni alergen | Pencabutan daftar produk | Kelompok produk ditahan dari peluncuran |
+| Jam jadwal jaga | Sanksi undang-undang | Pola direvisi, peringatan sistem aktif |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Perbaikan termudah dulu.** Menutup celah sepele sementara celah fatal menua menjamin kegagalan postur audit.
-- **Jaminan sebagai verifikasi.** Tidak menguji ulang apa pun dan percaya rencana membuka ulang celah di penegakan.
-- **Sejauh berdasarkan deklarasi.** Persentase dewan tanpa bukti tersampel menyesatkan keputusan pembukaan.
-- **Sisa tersembunyi.** Celah diketahui disembunyikan dari tata kelola menjadi kesalahan ketika ditemukan.
-- **Perbaikan gejala saja.** Gerbang persetujuan tak berubah mereproduksi pelanggaran sama produk berikutnya.
+- **Memperbaiki yang termudah lebih dulu.** Menutup celah kecil sementara celah fatal dibiarkan menua menjamin kegagalan saat audit.
+- **Janji dianggap sebagai verifikasi.** Tidak menguji ulang dan hanya percaya pada rencana membuka kembali celah saat penegakan aturan.
+- **Tingkat kepatuhan sekadar deklarasi.** Persentase untuk dewan tanpa bukti sampel menyesatkan keputusan pembukaan.
+- **Residual yang disembunyikan.** Celah yang diketahui namun ditutupi dari tata kelola menjadi bukti kelalaian saat terungkap.
+- **Hanya mengobati gejala.** Gerbang persetujuan yang tidak diubah akan melahirkan pelanggaran yang sama pada produk berikutnya.
 
-## Fokus ujian
+:::predict Seorang auditor eksternal meminta bukti bahwa setiap rilis pada kuartal lalu lolos pemeriksaan aksesibilitas dan retensi data. Tim Anda berkata "kami selalu menjalankannya", tetapi tidak menyimpan catatan. Apa risiko kepatuhannya?
+Kepatuhan yang tidak dapat diverifikasi dihitung sebagai ketidakpatuhan dalam audit formal. Otomatiskan perekaman bukti yang ringan (laporan pengujian, stempel waktu persetujuan, log persetujuan, metrik karbon atau energi jika disyaratkan) sebagai bagian dari setiap alur kerja rilis agar bukti selalu siap diaudit.
+:::
 
-- Takar konsekuensi per pelanggaran antar penalti, larangan, kontrak, dan pendapatan.
-- Tindaklanjuti penyebab dengan pemilik, tanggal, dan uji verifikasi per celah.
-- Ukur sejauh kepatuhan dari bukti tersampel, persyaratan demi persyaratan.
-- Atur sisa terbuka dengan kontrol sementara dan syarat kedaluwarsa.
+:::warning Ukur tren kepatuhan, bukan sekadar lulus atau gagal biner
+Melacak kejadian nyaris celaka yang berulang, waktu siklus perbaikan, dan pengendalian yang diberi pengecualian mengungkap celah proses sistemik sejak dini sebelum kelalaian kecil berkembang menjadi sanksi regulasi atau kerusakan reputasi.
+:::
 
-## Ringkasan
+### Membangun kesiapan audit yang berkelanjutan
 
-- Analisis konsekuensi menakar setiap pelanggaran sebelum bertindak: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Tindakan proporsional terhadap konsekuensi dan penyebab: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Sejauh mana kepatuhan diukur, bukan dinyatakan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Ketidakpatuhan sisa diatur terbuka sampai tertutup: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan pengukuran kepatuhan dan kontrol sisa dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Persiapkan diri menghadapi audit eksternal secara terus-menerus, bukan panik pada minggu terakhir menjelang peluncuran. Tanamkan verifikasi kepatuhan langsung ke dalam pemeriksaan CI/CD, paket onboarding pemasok, dan daftar periksa penerimaan milestone. Saat pengecualian atau pelepasan sementara diberikan, catat otoritas yang menyetujui, pengendalian kompensasi, dan tanggal kedaluwarsa yang tegas agar perbaikan tidak pernah berhenti diam-diam setelah go-live.
+
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menakar konsekuensi tiap pelanggaran mencakup sanksi, larangan operasi, kontrak, dan pendapatan.
+- Menangani penyebab dengan pemilik, tanggal, dan uji verifikasi untuk tiap celah.
+- Mengukur tingkat kepatuhan dari bukti sampel, persyaratan demi persyaratan.
+- Mengelola butir residual secara terbuka dengan pengendalian sementara dan syarat kedaluwarsa.
+:::
+
+
+### Keputusan pembukaan: tampilkan bukti dan kewenangan secara jelas
+
+Dewan pembukaan harus menerima status kepatuhan bertanggal dengan satu baris untuk setiap persyaratan dan satu baris terpisah untuk setiap sampel bukti. Pada register ilustratif berisi 42 butir ini, 35 butir memiliki bukti lengkap, lima butir memiliki perbaikan bertanggal, dan dua butir saat ini tidak patuh. Angka tersebut sekadar menggambarkan status. Angka itu bukan persentase kelulusan kecuali organisasi telah mendefinisikan penyebut yang bermakna serta perlakuan bagi status sebagian. Hasil simulasi penarikan produk adalah enam jam berbanding target ilustratif dua jam. Catatan pengujian harus mencantumkan lot, waktu mulai dan selesai, catatan yang ditinjau, palet yang ditemukan, celah, pengamat, serta hasil uji ulang. Sebelum otoritas yang bertanggung jawab menerima hasil terhadap persyaratan aktual, proyek tidak boleh menyebut persyaratan tersebut sudah patuh.
+
+Makalah keputusan dewan memisahkan penetapan hukum atau regulasi dari pengendalian proyek. Manajer proyek dapat merekomendasikan penahanan satu kelompok produk, penugasan tindakan korektif, atau permohonan keputusan dari peran yang berwenang. Manajer tidak boleh mengklaim bahwa suatu lini dilarang secara hukum untuk beroperasi kecuali otoritas yang berwenang atau sumber terverifikasi menetapkan kesimpulan itu. Jika sumber atau keberlakuan masih dalam tahap konfirmasi, tandai statusnya sebagai belum terselesaikan dan tahan aktivitas terdampak di bawah pengendalian konservatif yang disetujui organisasi. Catat pengambil keputusan, dasar pertimbangan, syarat, serta tanggal kedaluwarsa atau peninjauan.
+
+Untuk setiap butir yang patuh sebagian, pemilik memaparkan akar penyebab, penahanan sementara, tindakan korektif, bukti yang disyaratkan untuk penutupan, dan tanggal uji ulang. Pimpinan kualitas memverifikasi bukti penutupan secara independen dari pihak yang melakukan perbaikan apabila pengendalian proyek mensyaratkan pemisahan tugas. Dewan memantau jumlah hari terbuka, butir yang melewati tenggat, temuan berulang, dan tingkat kelulusan uji ulang. Ukuran operasional ini menunjukkan apakah perbaikan berjalan, bukan pengganti penetapan kepatuhan yang kompeten.
+
+Jumlah butir, hasil simulasi enam jam, target dua jam, risiko pencabutan daftar, dan konsekuensi operasi dalam contoh ini bersifat ilustratif. Angka tersebut bukan ambang hukum, regulasi, peritel, atau PMI yang terkonfirmasi. Pastikan persyaratan yang berlaku serta kewenangan keputusan sebelum memakainya pada keputusan pembukaan nyata.
+
+## Catatan sumber
+
+Halaman PMI untuk [pembaruan ujian PMP](https://www.pmi.org/certifications/project-management-pmp/new-exam) menyediakan konteks versi ujian. Pengukuran dan ambang batas dalam pelajaran ini merupakan asumsi latihan. Tetapkan status kepatuhan serta konsekuensi yang sebenarnya menggunakan sumber otoritatif terkini dan tinjauan spesialis berwenang di organisasi.

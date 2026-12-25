@@ -1,94 +1,156 @@
 ---
 id: pmp-l-bus-1b
 exam: pmp
-exam_version: Exam Content Outline, July 2026 update
-objective_ids:
-- pmp-bus-1
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
 lang: pl
-title: 'Określanie i ustanawianie ładu zarządczego projektu: eskalacja'
-summary: Określ ścieżki i progi eskalacji, aby problemy trafiały na właściwy poziom,
-  zanim przerodzą się w kryzys.
+title: "Określanie i ustanawianie ładu zarządczego projektu: eskalacja"
+summary: "Wyznacz ścieżki i progi eskalacji, aby problemy trafiały na właściwy poziom, zanim przerodzą się w kryzys."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-## Scenariusz
 
-Dwa miesiące po rozpoczęciu programu modernizacji sygnalizacji kolejowej rada regionalna odkrywa, że braki sprzętu testowego opóźnią prace na dwóch stacjach o sześć tygodni. Region liczy, że nadgodziny pozwolą nadrobić zaległości, i nie informuje przełożonych. Cztery tygodnie później opóźnienie wynosi już osiem tygodni, koszt pojawia się na rachunkach programu bez wyjaśnienia, a regulator pyta, dlaczego w pakiecie dla rady widniał zielony status. Kierownik programu musi określić ścieżki eskalacji z jednoznacznymi progami, aby problemy z harmonogramem, kosztami, bezpieczeństwem i jakością trafiały do poziomu mającego rzeczywiste uprawnienia do decyzji, zanim podjęcie działania przestanie być użyteczne.
+:::brief Scenariusz projektu
+Dwa miesiące po rozpoczęciu programu sygnalizacji kolejowej rada regionalna odkrywa, że braki sprzętu testowego opóźnią prace na dwóch stacjach o sześć tygodni. Region liczy na nadrobienie zaległości nadgodzinami i nie przekazuje żadnej informacji w górę. Cztery tygodnie później opóźnienie wynosi osiem tygodni, koszt pojawia się na kontach programu bez wyjaśnienia, a regulator pyta, dlaczego pakiet dla rady pokazywał kolor zielony. Kierownik programu musi zbudować ścieżki eskalacji z jawnymi progami, tak aby problemy z harmonogramem, kosztami, bezpieczeństwem i jakością docierały na poziom mogący podjąć realną decyzję w chwili, gdy ta decyzja jest jeszcze użyteczna.
+:::
 
-## Co trzeba wiedzieć
+## Ścieżki eskalacji i prawa decyzyjne
 
-### Ścieżki eskalacji określają drogę i termin
+### Ścieżki eskalacji wyznaczają drogę i zegar
 
-**Ścieżki eskalacji określają drogę i termin**: Ścieżka eskalacji to zdefiniowana droga od poziomu, na którym wykryto problem, do poziomu posiadającego prawo do podjęcia decyzji, wraz z określonym terminem. W programie kolejowym zespół przekazuje problem radzie regionalnej w ciągu dwóch dni roboczych od jego wykrycia, rada regionalna przekazuje go radzie programu w ciągu pięciu dni roboczych po przekroczeniu progów, a rada programu tego samego dnia informuje sponsora lub osobę kontaktową regulatora o problemach dotyczących dowodów bezpieczeństwa. Określenie terminu jest istotne, bo nieokreślona pilność zwykle oznacza oczekiwanie do cotygodniowego spotkania. Ścieżki wskazują też, kto może eskalować: każda osoba, która wykryje przekroczenie progu, a nie tylko kierownik ponoszący odpowiedzialność. Dzięki temu łatwiej zgłaszać złe wiadomości. Ścieżka wymagająca uzyskania zgody nie zadziała, gdy sama konieczność uzyskania zgody stanowi problem.
+**Ścieżki eskalacji wyznaczają drogę i zegar**: Ścieżka eskalacji to zdefiniowana droga od poziomu wykrywającego problem do poziomu posiadającego prawo decyzyjne, powiązana z określonym limitem czasu. Ścieżka kolejowa prowadzi od zespołu do rady regionalnej w ciągu dwóch dni roboczych od wykrycia, od rady regionalnej do rady programu w ciągu pięciu dni roboczych po przekroczeniu progów oraz od rady programu do sponsora lub łącznika z regulatorem tego samego dnia w przypadku problemów z dowodami bezpieczeństwa. Wskazanie zegara ma znaczenie, ponieważ nieokreślona pilność domyślnie oznacza oczekiwanie do cotygodniowego spotkania. Ścieżki określają też, kto może eskalować: każda osoba wykrywająca przekroczenie progu, a nie tylko kierownik ponoszący odpowiedzialność, co chroni przepływ złych wiadomości. Ścieżka wymagająca zgody na jej użycie nie zostanie użyta wtedy, gdy to właśnie zgoda jest problemem.
 
-Oceń ścieżkę, sprawdzając, czy dla każdej kategorii problemu zapisano drogę, osobę uprawnioną do podjęcia decyzji i termin.
+Oceń ścieżkę, sprawdzając, czy droga, posiadacz prawa decyzyjnego oraz oczekiwany czas są zapisane dla każdej klasy problemów.
 
-### Progi zmieniają ocenę sytuacji w konkretne wyzwalacze
+### Progi przekształcają subiektywną ocenę w wyzwalacze
 
-**Progi zmieniają ocenę sytuacji w konkretne wyzwalacze**: Progi eskalacji określają mierzalne warunki wymuszające przekazanie problemu na wyższy poziom: odchylenie harmonogramu o ponad pięć dni roboczych dla poprzednika etapu kontrolnego, odchylenie kosztów o ponad dwa procent rachunku kontrolnego, każda luka w dowodach bezpieczeństwa na etapie kontrolnym lub przekroczenie uzgodnionego wskaźnika usterek, które przedostały się do kolejnego etapu. Progi eliminują społeczne negocjowanie, czy eskalować. W opisanym scenariuszu region uznał, że warto poczekać i mieć nadzieję, a właśnie takiemu zachowaniu zapobiegają progi, zastępując je automatycznymi wyzwalaczami. Progi ustala się osobno dla każdego wymiaru, ponieważ kwestie pieniędzy, czasu, bezpieczeństwa i jakości wymagają różnych reakcji. Luki w dowodach bezpieczeństwa wymagają natychmiastowej eskalacji niezależnie od skali, natomiast odchylenie kosztów może mieć określony poziom tolerancji. Zapisane progi chronią też osobę eskalującą: zgłoszenie przekroczenia progu to działanie zgodne z zasadami, a nie przejaw braku lojalności.
+**Progi przekształcają subiektywną ocenę w wyzwalacze**: Progi eskalacji definiują mierzalne warunki wymuszające ruch w górę: odchylenie harmonogramu powyżej pięciu dni roboczych dla poprzednika etapu kontrolnego, odchylenie kosztów powyżej dwóch procent rachunku kontrolnego, każdą lukę w dowodach bezpieczeństwa na etapie kontrolnym oraz usterki jakościowe przekraczające uzgodniony wskaźnik. Progi usuwają społeczne negocjacje wokół eskalacji. Region w scenariuszu zastosował własną ocenę, by czekać i liczyć na poprawę, czyli dokładnie to zachowanie, które progi zastępują automatycznymi wyzwalaczami. Progi ustala się osobno dla każdego wymiaru, ponieważ pieniądze, czas, bezpieczeństwo i jakość eskalują inaczej. Luki w dowodach bezpieczeństwa eskalują natychmiast przy dowolnej skali, natomiast odchylenie kosztów ma pasmo tolerancji. Zapisane progi chronią również osobę eskalującą: zgłoszenie przekroczenia wyzwalacza to przestrzeganie zasad, a nie brak lojalności.
 
-Oceń progi, sprawdzając, czy warunki ich przekroczenia są mierzalne dla poszczególnych wymiarów i automatycznie uruchamiają eskalację.
+Oceń progi, sprawdzając, czy warunki przekroczenia są mierzalne w każdym wymiarze i uruchamiają eskalację bez uznaniowości.
 
-### Eskalacja przekazuje warianty działania, a nie tylko problemy
+### Eskalacja niesie warianty, a nie tylko problemy
 
-**Eskalacja przekazuje warianty działania, a nie tylko problemy**: Skuteczna eskalacja zawiera analizę wpływu i wycenione warianty działania odpowiednie dla poziomu, do którego trafia. Gdyby brak sprzętu testowego zgłoszono w drugim tygodniu, na poziomie programu można byłoby rozważyć przeniesienie sprzętu z regionu wyprzedzającego harmonogram, wynajęcie sprzętu z puli rezerwowej albo zmianę kolejności prac na stacjach z powiadomieniem regulatora. W szóstym tygodniu jedyną opcją pozostaje kosztowne nadrabianie zaległości. Kierownik programu uczy zespoły stałej praktyki: każda eskalacja określa wpływ na etapy kontrolne, warianty wraz z kosztami i ryzykiem oraz termin, do którego trzeba podjąć decyzję. Otrzymujący eskalację mogą wtedy podjąć decyzję zamiast zlecać dalsze analizy, gdy czas ucieka. Jakość eskalacji mierzy się szybkością podejmowania decyzji na wyższych szczeblach, która zależy od kompletności informacji z niższych poziomów.
+**Eskalacja niesie warianty, a nie tylko problemy**: Skuteczna eskalacja przychodzi z analizą wpływu oraz wariantami wycenionymi na poziomie odbiorcy. Brak sprzętu testowego eskalowany w drugim tygodniu otworzyłby opcje programowe: przeniesienie sprzętu z regionu wyprzedzającego harmonogram, wynajem z puli rezerwowej albo zmianę kolejności prac na stacjach z powiadomieniem regulatora. Eskalowany w szóstym tygodniu ten sam problem daje już tylko kosztowne nadrabianie strat. Kierownik programu wyrabia nawyk: każda eskalacja podaje wpływ na etapy kontrolne, warianty z kosztami i ryzykiem oraz termin wymaganej decyzji. Poziomy odbierające podejmują wtedy decyzję zamiast zlecać kolejne analizy, gdy zegar tyka. Jakość eskalacji mierzy się szybkością decyzji na górze, która zależy od kompletności na dole.
 
-Oceń jakość eskalacji, sprawdzając, czy wraz z problemem przekazano warianty, skutki i terminy decyzji.
+Oceń jakość eskalacji, sprawdzając, czy razem z problemem przekazywane są warianty, skutki i terminy decyzji.
 
-### Przegląd ładu zarządczego sprawdza skuteczność eskalacji
+### Przegląd ładu zarządczego sprawdza, czy eskalacja naprawdę działa
 
-**Przegląd ładu zarządczego sprawdza skuteczność eskalacji**: Ustanowione ścieżki tracą skuteczność, jeśli nie są regularnie weryfikowane w ramach ładu zarządczego. Rada programu co kwartał analizuje wybrane eskalacje: czas od wykrycia do otrzymania zgłoszenia, trafność progów i wyniki. Przegląd programu kolejowego wykazuje, że progi kosztowe są zbyt łagodne w przypadku opóźnień dostaw sprzętu, dlatego rada zaostrza próg odchylenia harmonogramu dla poprzedników etapów kontrolnych. Ujawnia też, że jeden region wielokrotnie eskaluje problemy z opóźnieniem; rada reaguje szkoleniem i zapewnieniem odpowiednich zasobów, a nie obwinianiem. Przegląd eskalacji oznacza, że ład zarządczy utrzymuje własny układ nerwowy. Ścieżki istniejące na papierze, gdy kultura organizacyjna karze za ich używanie, są gorsze od braku ścieżek, ponieważ dają radzie fałszywe poczucie bezpieczeństwa. Kolor statusu w pakiecie rady staje się wtedy osobnym miernikiem kondycji eskalacji.
+**Przegląd ładu zarządczego sprawdza, czy eskalacja naprawdę działa**: Ustanowione ścieżki tracą skuteczność, jeśli ład zarządczy ich nie weryfikuje. Rada programu co kwartał bada próbkę eskalacji: czas od wykrycia do otrzymania, trafność progów oraz rezultaty. Przegląd kolejowy stwierdza, że progi kosztowe są zbyt luźne dla opóźnień sprzętowych, i zaostrza wyzwalacz harmonogramu dla poprzedników etapów kontrolnych. Wykrywa też, że jeden region regularnie eskaluje z opóźnieniem, i reaguje wsparciem szkoleniowym oraz zasobami zamiast obwinianiem. Przegląd eskalacji to utrzymywanie przez ład zarządczy własnego układu nerwowego. Ścieżki istniejące na papierze przy kulturze karzącej za ich użycie są gorsze niż brak ścieżek, ponieważ tworzą na poziomie rady fałszywe poczucie pewności. Kolor pakietu rady odzwierciedla wtedy kondycję eskalacji jako osobny miernik ładu zarządczego.
 
-Oceń kondycję ścieżek, mierząc czas od wykrycia do decyzji i przeprowadzając kwartalny przegląd na poziomie rady.
+Oceń kondycję ścieżek na podstawie mierzonego czasu od wykrycia do decyzji, weryfikowanego co kwartał na poziomie rady.
 
-Weryfikacja wymaga świeżej obserwacji, a nie polegania na pamięci o właśnie wykonanym działaniu. Otwórz ponownie zapisy dotyczące ścieżek eskalacji, progów i testu odtworzeniowego, a następnie porównaj w tych samych polach wartości przed zmianą, podjętą decyzję i stan po zmianie. Sprawdź trwałość rezultatu, a nie tylko bezpośredni efekt: uzgodnienie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, lecz zawiodą podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna wskazuje aktualną wersję. Zapisz dokładne źródło, z którego skorzystano, datę i pole potwierdzające sukces, aby inna osoba mogła powtórzyć kontrolę bez proszenia cię o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód, a w pytaniach scenariuszowych dowody są nagradzane wtedy, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Kierowanie blokad do odpowiedzialnego właściciela
 
-## Jak zastosować to w praktyce
+Zbuduj ścieżki i progi eskalacji dla programu kolejowego oraz przetestuj je na przykładzie braku sprzętu.
 
-Zbuduj ścieżki eskalacji i progi dla programu kolejowego, a następnie sprawdź je na przykładzie braku sprzętu.
-
-1. Określ drogi eskalacji dla poszczególnych kategorii problemów, wskazując osoby decyzyjne i terminy.
-2. Ustal mierzalne progi dla harmonogramu, kosztów, dowodów bezpieczeństwa i usterek jakościowych.
+1. Zdefiniuj drogi eskalacji dla poszczególnych klas problemów z nazwanymi decydentami i oczekiwanym czasem reakcji.
+2. Ustal mierzalne progi dla harmonogramu, kosztów, dowodów bezpieczeństwa oraz usterek jakościowych.
 3. Upoważnij każdego członka zespołu do uruchomienia eskalacji po przekroczeniu progu.
-4. Wymagaj, aby każde zgłoszenie eskalacyjne zawierało wpływ, warianty i terminy decyzji.
-5. Odtwórz przebieg problemu z brakiem sprzętu według nowych progów i zapisz, kiedy doszłoby do eskalacji.
-6. Co kwartał przeglądaj wskaźniki eskalacji i zaostrzaj progi tam, gdzie wykryto opóźnione przekazanie problemu.
+4. Wymagaj analizy wpływu, wariantów i terminów decyzji w każdym komunikacie eskalacyjnym.
+5. Odtwórz przypadek braku sprzętu przez nowe progi i zapisz, kiedy doszłoby do eskalacji.
+6. Przeglądaj mierniki eskalacji co kwartał i zaostrzaj progi tam, gdzie wykryto spóźnione reakcje.
 
 ```text
-progi eskalacji (fragment)
-harmonogram: odchylenie poprzednika etapu kontrolnego o ponad 5 dni roboczych, eskalacja z regionu do programu w ciągu 5 dni
-koszty: odchylenie rachunku kontrolnego o ponad 2 procent, eskalacja wraz z prognozą
-bezpieczeństwo: dowolna luka w dowodach na etapie kontrolnym, tego samego dnia do rady programu i osoby kontaktowej regulatora
-jakość: liczba usterek wykrytych po przeoczeniu powyżej uzgodnionego wskaźnika przez 2 kolejne tygodnie
-test odtworzeniowy: brak sprzętu uruchamia eskalację w 2. tygodniu, a wycenione warianty są dostępne przed rozliczeniami z 4. tygodnia
+escalation thresholds (extract)
+schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
+cost: control account variance over 2 percent, escalate with forecast
+safety evidence: any gap at gate, same day to programme board and regulator liaison
+quality: defect escapes above agreed rate for 2 consecutive weeks
+replay: equipment shortage triggers at week 2, options priced before week 4 accounts
 ```
 
-Test odtworzeniowy określa wartość zmiany w ładzie zarządczym: ten sam brak sprzętu zostaje zgłoszony cztery tygodnie wcześniej, gdy przeniesienie sprzętu i jego wynajęcie wciąż są dostępne i wycenione. Progi dla poszczególnych wymiarów uwzględniają, że dowody bezpieczeństwa nie mogą czekać na zakończenie okresu tolerancji, natomiast odchylenie kosztów uzasadnia proporcjonalną reakcję. Pomiar czasu od wykrycia do decyzji sprawia, że sama eskalacja staje się mierzalna. Dzięki temu rada może wykryć, że zielony status oznaczał ciszę, a nie dobrą kondycję programu.
+Odtworzenie mierzy poprawę ładu zarządczego: ten sam brak wypływa cztery tygodnie wcześniej, gdy opcje przeniesienia i wynajmu pozostają wycenione i dostępne. Progi właściwe dla danego wymiaru respektują fakt, że dowody bezpieczeństwa nie mogą czekać na pasma tolerancji, podczas gdy odchylenie kosztów zasługuje na proporcjonalną reakcję. Przegląd czasu od wykrycia do decyzji czyni samą eskalację mierzalną, dzięki czemu rada odkryła, że jej zielony pakiet raportował milczenie zamiast dobrej kondycji.
 
 | Wymiar | Próg | Szybkość ścieżki |
 |---|---|---|
-| Dowody bezpieczeństwa | Dowolna luka na etapie kontrolnym | Tego samego dnia na wyższy poziom |
-| Harmonogram | 5 dni odchylenia poprzednika etapu kontrolnego | 5 dni roboczych |
+| Dowody bezpieczeństwa | Dowolna luka na etapie kontrolnym | Tego samego dnia w górę |
+| Harmonogram | 5 dni na poprzedniku etapu kontrolnego | 5 dni roboczych |
 | Koszty | 2 procent rachunku kontrolnego | Wraz z aktualizacją prognozy |
 
-## Typowe pułapki
+## Praktyczne pułapki w realizacji
 
-- **Eskalacja z grzeczności.** Oczekiwanie na cotygodniowe spotkanie, gdy progi są już przekroczone, marnuje czas, w którym decyzję można podjąć niewielkim kosztem.
-- **Progi ustalane intuicyjnie.** Nieudokumentowane wyzwalacze zamieniają eskalację w negocjowanie lojalności.
-- **Problemy bez wariantów.** Sam alarm zużywa czas organów zarządczych na analizy, podczas gdy termin ucieka.
-- **Ścieżki wymagające zgody.** Drogi wymagające zatwierdzenia zawodzą właśnie wtedy, gdy zatwierdzenie stanowi przeszkodę.
-- **Ścieżki bez przeglądu.** Formalne eskalowanie, za którego użycie spotyka kara, tworzy fałszywe poczucie bezpieczeństwa rady.
+- **Eskalacja przez grzeczność.** Oczekiwanie na cotygodniowe spotkanie, gdy progi płoną, marnuje okno taniej decyzji.
+- **Progi ustalane na wyczucie.** Nieudokumentowane wyzwalacze zamieniają eskalację w negocjacje o lojalności.
+- **Problemy bez wariantów.** Gołe alarmy pochłaniają czas ładu zarządczego na analizy, podczas gdy zegar biegnie.
+- **Ścieżki wymagające zgody.** Drogi wymagające akceptacji zawodzą dokładnie wtedy, gdy przeszkodą jest sama akceptacja.
+- **Nieprzeglądane ścieżki.** Eskalacja na papierze przy karaniu za użycie produkuje fałszywe uspokojenie rady.
 
-## Zagadnienia egzaminacyjne
+```oca-lab
+{
+  "id": "pmp-l-bus-1b-governance-escalation",
+  "type": "branch",
+  "title": "Skuteczne kierowanie eskalacji ładu zarządczego",
+  "prompt": "Wybierz ścieżkę eskalacji respektującą progi i prawa decyzyjne.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "Opóźnienie dostawcy grozi przesunięciem kamienia milowego o 3 tygodnie powyżej zatwierdzonego przez sponsora progu tolerancji wynoszącego 5 dni. Co należy zrobić?",
+      "choices": [
+        {
+          "label": "Niezwłocznie eskalować do komitetu sterującego lub sponsora wraz z wariantami i analizą wpływu",
+          "verdict": "best",
+          "outcome": "Świadoma decyzja ładu zarządczego",
+          "explain": "Gdy odchylenie przekracza uzgodnioną tolerancję, eskaluj z faktami, wariantami i rekomendowaną ścieżką."
+        },
+        {
+          "label": "Ukrywać opóźnienie do przyszłego miesiąca w nadziei, że dostawca nadrobi stratę",
+          "verdict": "avoid",
+          "outcome": "Odbiera opcje naprawcze",
+          "explain": "Opóźniona eskalacja zawęża możliwości reakcji i podważa zaufanie sponsora."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Określaj drogi dla poszczególnych kategorii problemów, wskazując osoby decyzyjne i terminy.
-- Ustalaj mierzalne progi dla każdego wymiaru, które automatycznie uruchamiają eskalację.
-- Do każdej eskalacji dołączaj warianty, skutki i terminy decyzji.
-- Co kwartał oceniaj czas od wykrycia do decyzji i dostosowuj progi.
+:::predict Kierownik projektu zauważa we wtorek po południu ryzyko dostawcy przekraczające tolerancję, ale czeka ze zgłoszeniem do piątkowego spotkania komitetu sterującego. Jaki jest realny koszt czekania?
+Utracone opcje odzyskania planu. Skuteczna eskalacja kieruje pilne przekroczenia progów niezwłocznie wraz ze sprawdzonymi faktami, dwoma lub trzema ocenionymi wariantami, kompromisami kosztów i harmonogramu oraz jasną rekomendacją decyzji, aby sponsorzy mogli działać, dopóki alternatywy są wykonalne.
+:::
 
-## Podsumowanie
+:::warning Nigdy nie eskaluj bez kontekstu i wariantów
+Przekazanie kadrze kierowniczej surowego problemu („dostawca się spóźnia”) wymusza doraźne zgadywanie. Do każdej eskalacji dołącz odniesienie do linii bazowej, dokładne odchylenie, przyczynę źródłową, porównanie wariantów oraz wymagany termin decyzji.
+:::
 
-- Ścieżki eskalacji określają drogę i termin: przechowuj w jednym zapisie wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Progi zmieniają ocenę sytuacji w konkretne wyzwalacze: przechowuj w jednym zapisie wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Eskalacja przekazuje warianty działania, a nie tylko problemy: przechowuj w jednym zapisie wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Przegląd ładu zarządczego sprawdza skuteczność eskalacji: przechowuj w jednym zapisie wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad ścieżkami eskalacji, progami i testem odtworzeniowym w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybieraj opcję chroniącą cel projektu i osoby, które będą korzystać z rezultatu, a nie tę, która jedynie sprawia wrażenie aktywnej.
+### Przygotowywanie przejrzystych notatek eskalacyjnych
+
+Skuteczna notatka eskalacyjna mieści się na jednej stronie: przekroczona linia bazowa lub tolerancja, zweryfikowane bieżące dane o wynikach, dotychczas potwierdzona przyczyna źródłowa, dwa lub trzy warianty pokazujące kompromisy kosztów, harmonogramu, jakości i zrównoważonego rozwoju, rekomendowana ścieżka oraz dokładny termin podjęcia decyzji. Zapisanie rozstrzygnięcia sponsora bezpośrednio z powrotem w rejestrze decyzji utrzymuje jasną rozliczalność na potrzeby przyszłych przeglądów i audytów.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Definiować ścieżki dla każdej klasy problemów wraz z decydentami i zegarami.
+- Ustalać mierzalne progi dla każdego wymiaru uruchamiające ruch automatycznie.
+- Wysyłać warianty, skutki i terminy decyzji przy każdej eskalacji.
+- Co kwartał weryfikować czas od wykrycia do decyzji i korygować progi.
+:::
+
+### Odtworzenie niedoboru za pomocą datowanego zapisu eskalacji
+
+Przy pierwszym wykryciu regionalny kierownik testów tworzy zapis problemu zamiast czekać na cotygodniowy pakiet rady. Zapis wskazuje objęte stacje, bazowe daty zakończenia, potwierdzenie dostawcy, liczbę dostępnych zestawów testowych oraz datę weryfikacji niedoboru. Regionalny kierownik realizacji odpowiada za natychmiastowe ograniczenie skutków. Problem przekracza przykładowy próg pięciu dni roboczych na poprzedniku etapu kontrolnego, więc kierownik kontroli programu otrzymuje go zgodnie ze ścieżką i zegarem zatwierdzonymi w planie ładu zarządczego. Odbierający właściciel decyzji jest wskazany z imienia lub roli. Wiadomość wysłana na skrzynkę nie jest eskalacją, dopóki ten właściciel nie potwierdzi odbioru i nie zostanie ustalony termin decyzji.
+
+Notatka decyzyjna porównuje trzy wykonalne działania. Przeniesienie zestawu testowego z regionu będącego przed harmonogramem może ochronić zagrożony etap kontrolny, ale może zużyć zapas czasu tego regionu. Wynajem może zachować kolejność prac, lecz wymaga sprawdzenia dostępności, kalibracji, transportu i procedur zakupowych. Zmiana kolejności stacji może ograniczyć bezpośredni wpływ, ale wymaga uzgodnień na stykach prac oraz z regulatorem. Każdy wariant pokazuje prognozowane zakończenie, podstawę kosztów, ekspozycję jakościową lub bezpieczeństwa, właściciela zasobów oraz założenia. Notatka rekomenduje jeden wariant i podaje najpóźniejszą datę, do której rada musi zdecydować. Niepoparte dowodami obietnice dostawcy zapisuje się jako niezweryfikowane, a nie jako prognozowane odzyskanie czasu.
+
+Aby przetestować ścieżkę po decyzji, porównaj znaczniki czasu wykrycia, przeglądu regionalnego, odbioru na poziomie programu, decyzji oraz zamknięcia. Policz także, ile eskalacji dotarło kompletnych przy pierwszym zgłoszeniu oraz ile przekroczyło termin decyzji. Rada może wtedy ustalić, czy próg zadziałał za późno, odbiorcy zabrakło uprawnień, czy analiza dotarła niekompletna. Jeśli zatwierdzone progi lub ścieżki ulegną zmianie, właściciel ładu zarządczego aktualizuje kontrolowany plan, informuje wszystkie regiony i w kolejnym cyklu sprawdza przyjęcie zmian.
+
+Wyzwalacz w drugim tygodniu oraz próg pięciu dni w tym przykładzie są założeniami ilustracyjnymi. Żadne źródło PMI ich nie narzuca i nie stwierdza się tu żadnej reguły regulatora. Potwierdź rzeczywiste uprawnienia, obowiązki powiadamiania oraz terminy raportowania bezpieczeństwa u odpowiedzialnych specjalistów organizacji przed zastosowaniem realnej ścieżki eskalacji.
+
+## Nota źródłowa
+
+Strona PMI dotycząca [przewodnika praktycznego Governance of Portfolios, Programs, and Projects](https://www.pmi.org/standards/governance) opisuje wdrażanie ładu zarządczego na poziomach projektu, programu i portfela. Czasy eskalacji, progi kosztowe i szczegóły sprzętowe są założeniami na potrzeby tego ćwiczenia. Progi operacyjne ustalaj z upoważnionym właścicielem decyzji.

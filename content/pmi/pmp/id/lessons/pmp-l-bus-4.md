@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-4]
 lang: id
 title: "Menghilangkan hambatan dan mengelola isu"
-summary: "Evaluasi, prioritaskan, dan hilangkan hambatan, dan selesaikan isu ketika risiko terwujud."
+summary: "Mengevaluasi, memprioritaskan, dan menghilangkan hambatan, serta menyelesaikan isu ketika risiko benar-benar terjadi."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah proyek otomasi laboratorium rumah sakit menjalankan standup harian tempat penghalang yang sama terus berulang. Akses lingkungan pengujian memakan waktu sembilan hari untuk setiap permintaan. Spesifikasi antarmuka alat penganalisis kritis dipegang oleh vendor yang hanya merespons sebulan sekali. Dua risiko dari register diam-diam sudah berubah menjadi isu: satu-satunya insinyur integrasi mengambil cuti panjang, dan pemasok bahan habis pakai steril melewatkan dua kali pengiriman. Tim bekerja lebih keras setiap minggu namun menghasilkan lebih sedikit. Manajer proyek harus mengevaluasi dampak hambatan, memprioritaskan secara tegas, menerapkan intervensi yang cocok untuk tiap penghalang, dan menangani risiko yang telah terjadi sebagai isu dengan pemilik serta jalur penyelesaian yang jelas.
+:::
 
-Proyek otomasi laboratorium rumah sakit menjalankan standup harian di mana penghambat sama berulang. Akses lingkungan uji memakan sembilan hari per permintaan. Spesifikasi antarmuka analyser kritis dimiliki vendor yang menjawab bulanan. Dua risiko dari register diam diam menjadi isu: insinyur integrasi tunggal sedang cuti panjang, dan pemasok bahan habis pakai steril melewatkan dua pengiriman. Tim bekerja lebih keras setiap minggu dan mengirim lebih sedikit. Manajer proyek (project manager) harus mengevaluasi dampak hambatan, prioritaskan tanpa ampun, terapkan intervensi cocok setiap penghambat, dan perlakukan risiko terwujud sebagai isu dengan pemilik dan jalur resolusi.
+## Menghilangkan hambatan dan mengelola isu
 
-## Hal yang perlu Anda ketahui
+### Hambatan dievaluasi berdasarkan dampaknya terhadap aliran kerja
 
-### Hambatan dievaluasi berdasarkan dampak pada aliran
+**Hambatan dievaluasi berdasarkan dampaknya terhadap aliran kerja**: Mengevaluasi hambatan (impediments) berarti mengukur bagaimana setiap penghalang memengaruhi aliran pengiriman, risiko milestone, dan waktu tunggu tim, bukan sekadar mendaftar keluhan. Akses lingkungan pengujian selama sembilan hari menunda setiap siklus pengujian, sehingga dampaknya berlipat ganda di seluruh rencana. Penundaan spesifikasi vendor menahan satu antarmuka sementara pekerjaan lain masih bisa berjalan memutarinya. Cuti panjang satu-satunya insinyur integrasi menghentikan seluruh alur kerja, dampak tertinggi meskipun jarang ramai dibicarakan di standup. Evaluasi dampak memeringkat penghalang menurut biaya keterlambatan dan keluasan ketergantungan, yang sering kali mengejutkan tim: keluhan yang paling sopan diulang jarang sekali merupakan yang paling mahal. Dampak yang terukur mengubah keluhan standup menjadi masukan prioritas yang dapat didanai dan dieskalasi oleh tata kelola.
 
-**Hambatan dievaluasi berdasarkan dampak pada aliran**: Mengevaluasi hambatan berarti mengukur cara setiap penghambat memengaruhi aliran pengiriman, risiko tonggak, dan waktu tunggu tim, bukan sekadar mendaftar frustrasi. Akses lingkungan sembilan hari menunda setiap siklus uji, jadi dampaknya berlipat antar rencana. Penundaan spesifikasi vendor menggerbang satu antarmuka sementara pekerjaan lain berjalan di sekitarnya. Cuti panjang insinyur integrasi tunggal menghentikan aliran kerja utuh, dampak tertinggi meski visibilitas rendah dalam obrolan standup. Evaluasi dampak memeringkat penghambat berdasarkan biaya penundaan dan keluasan dependensi, yang biasanya mengejutkan tim: keluhan berulang tersopan jarang yang paling mahal. Dampak terkuantifikasi mengubah ventilasi standup menjadi input prioritisasi yang dapat didanai dan dieskalasi tata kelola.
+Nilailah evaluasi dengan memeriksa apakah setiap hambatan mencantumkan biaya keterlambatan dan keluasan ketergantungannya terhadap rencana.
 
-Nilailah evaluasi dari apakah setiap hambatan membawa biaya penundaan dan keluasan dependensi terhadap rencana.
+### Prioritas memfokuskan intervensi di titik aliran kerja berhenti
 
-### Prioritisasi memfokuskan intervensi di tempat aliran berhenti
+**Prioritas memfokuskan intervensi di titik aliran kerja berhenti**: Memprioritaskan hambatan menerapkan logika yang sama dengan memprioritaskan pekerjaan: dampak aliran tertinggi didahulukan, dengan usia hambatan sebagai sinyal sekunder. Manajer proyek menangani daftar sesuai urutan dampak, membenahi akses lingkungan pengujian sebelum mengejar spesifikasi vendor, karena kelancaran pengujian membuka jalan bagi sepuluh pengembang sementara spesifikasi hanya menahan satu antarmuka yang masih memiliki solusi sementara. Menyampaikan hambatan ke tata kelola menggunakan bukti peringkat yang sama, menggantikan keluhan paling keras dengan biaya keterlambatan terukur. Prioritas juga menetapkan apa yang harus menunggu. Hambatan berdampak lebih rendah memperoleh jadwal penanganan bertanggal alih-alih aksi heroik instan, sehingga tim melihat urutan yang disengaja alih-alih siapa yang terakhir berteriak. Pemeringkatan yang terbuka membangun keyakinan bahwa perhatian manajemen mengikuti bukti.
 
-**Prioritisasi memfokuskan intervensi di tempat aliran berhenti**: Memprioritaskan hambatan menerapkan logika sama seperti memprioritaskan pekerjaan: dampak aliran tertinggi dulu, dengan penuaan sebagai sinyal sekunder. Manajer proyek mengerjakan daftar dalam urutan dampak, mengamankan reformasi akses lingkungan sebelum mengejar spesifikasi vendor, karena aliran uji membuka blokir sepuluh pengembang sedangkan spesifikasi menggerbang satu antarmuka dengan jalan pintas tersedia. Menyoroti hambatan kepada tata kelola menggunakan bukti berperingkat sama, mengganti keluhan terkeras dengan biaya penundaan terukur. Prioritisasi juga mendefinisikan apa yang menunggu. Hambatan dampak lebih rendah menerima perhatian bertanggal bukan heroik instan, dan tim melihat urutan sengaja bukan siapa pun berteriak terakhir. Peringkat terlihat membangun kepercayaan bahwa perhatian manajemen mengikuti bukti.
+Nilailah pemrioritasan dengan memeriksa apakah urutan intervensi mengikuti dampak aliran terukur, disertai daftar tunggu yang dinyatakan terbuka.
 
-Nilailah prioritisasi dari apakah urutan intervensi mengikuti dampak aliran terukur, dengan tunggu dinyatakan terbuka.
+### Strategi intervensi harus sesuai dengan jenis penghalangnya
 
-### Strategi intervensi cocok jenis penghambat
+**Strategi intervensi harus sesuai dengan jenis penghalangnya**: Menentukan dan menerapkan strategi intervensi berarti mendiagnosis tiap hambatan: keterlambatan proses, ketergantungan eksternal, ketiadaan sumber daya, atau kekosongan keputusan, yang masing-masing menuntut intervensi berbeda. Akses lingkungan pengujian membutuhkan perancangan ulang proses melalui lingkungan standar yang sudah disetujui sebelumnya, bukan aksi eskalasi heroik di setiap permintaan. Spesifikasi vendor membutuhkan daya ungkit kontraktual dan eskalasi bertanggal melalui manajer akun. Cuti insinyur membutuhkan percepatan pelatihan silang serta cadangan terencana, idealnya dijalankan sebelum cuti dimulai, dan kini sebagai pengendalian kerusakan memakai kapasitas integrasi pinjaman. Penilaian ulang terus-menerus menutup siklusnya: efektivitas intervensi diperiksa mingguan, dan strategi yang gagal diganti alih-alih diulang terus. Intervensi tanpa penilaian ulang berubah menjadi ritual proses di sekitar penghalang yang tidak bergerak.
 
-**Strategi intervensi cocok jenis penghambat**: Menentukan dan menerapkan strategi intervensi berarti mendiagnosis setiap hambatan: penundaan proses, dependensi eksternal, ketiadaan sumber daya, atau kekosongan keputusan, masing masing menerima intervensi berbeda. Akses lingkungan membutuhkan desain ulang proses dengan lingkungan standar pra persetujuan, bukan heroik eskalasi per permintaan. Spesifikasi vendor membutuhkan leverage kontraktual dan eskalasi bertanggal melalui manajer akun. Cuti insinyur membutuhkan akselerasi pelatihan silang dan cakupan terencana, diterapkan sebelum cuti mulai idealnya, sekarang sebagai pengendalian kerusakan dengan kapasitas integrasi pinjaman. Menilai ulang berkelanjutan menutup loop: intervensi diperiksa mingguan efeknya, dan strategi gagal diganti bukan diulang. Intervensi tanpa penilaian ulang menjadi teater proses ritual di sekitar penghambat tak berubah.
+Nilailah intervensi dengan memeriksa apakah strategi cocok dengan jenis penghalang dan penilaian ulang mingguan mengganti pendekatan yang gagal.
 
-Nilailah intervensi dari apakah strategi cocok jenis penghambat dan penilaian ulang mingguan mengganti kegagalan.
+### Isu adalah risiko yang telah terjadi dan memerlukan jalur penyelesaian
 
-### Isu adalah risiko yang terwujud dan membutuhkan jalur resolusi
+**Isu adalah risiko yang telah terjadi dan memerlukan jalur penyelesaian**: Mengenali saat suatu risiko berubah menjadi isu berarti peristiwa tak pasti itu sudah terjadi dan kini menuntut penyelesaian, bukan lagi pemantauan. Pemasok bahan habis pakai yang melewatkan pengiriman bukan lagi risiko untuk didiskusikan; itu sudah menjadi isu dengan dampak stok pada minggu ini. Manajer proyek memindahkannya ke log isu lengkap dengan pemilik, dampak, keputusan solusi sementara, dan pendekatan penyelesaian yang disepakati pemangku kepentingan: membagi pesanan ke dua pemasok bulan ini sambil mengkualifikasi sumber kedua permanen. Berkolaborasi dengan pemangku kepentingan dalam penyelesaian itu penting karena solusi sementara sering membutuhkan persetujuan operasi, pengadaan, dan kualitas. Penutupan isu menuntut bukti bahwa dampaknya telah berakhir, bukan sekadar rapat telah dilaksanakan. Register risiko kemudian diperbarui dengan konsekuensi aktual yang terjadi sebagai masukan estimasi berikutnya.
 
-**Isu adalah risiko yang terwujud dan membutuhkan jalur resolusi**: Mengenali ketika risiko menjadi isu berarti peristiwa tak pasti telah terjadi dan sekarang membutuhkan resolusi bukan pemantauan. Pemasok bahan habis pakai melewatkan pengiriman bukan lagi risiko didiskusikan; ia isu dengan konsekuensi stok minggu ini. Manajer proyek mengubahnya ke log isu dengan pemilik, dampak, keputusan jalan pintas, dan pendekatan resolusi disepakati pemangku kepentingan (stakeholder): bagi pesanan antar dua pemasok bulan ini sambil mengkualifikasi sumber kedua permanen. Berkolaborasi dengan pemangku kepentingan soal resolusi penting karena jalan pintas sering membutuhkan kesepakatan operasi, pengadaan, dan kualitas. Penutupan isu membutuhkan bukti dampak berakhir, bukan sekadar rapat terjadi. Register risiko lalu memperbarui item terwujud ke konsekuensi aktual terpelajari, memberi makan estimasi masa depan.
+Nilailah penanganan isu dengan memeriksa apakah risiko yang terjadi berpindah ke jalur penyelesaian berpemilik disertai bukti penutupan.
 
-Nilailah penanganan isu dari apakah risiko terwujud bergerak ke jalur resolusi dimiliki dengan bukti penutupan.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk papan hambatan dan konversi isu serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Mendorong masalah aktif menuju penutupan yang akuntabel
 
-## Cara kerja dalam praktik
+Bersihkan hambatan otomasi laboratorium dan ubah risiko yang telah terjadi menjadi isu berpemilik.
 
-Bersihkan hambatan otomasi laboratorium dan ubah risiko terwujud menjadi isu dimiliki.
-
-1. Ukur setiap penghambat standup berdasarkan biaya penundaan dan keluasan dependensi terhadap rencana tonggak.
-2. Peringkatkan hambatan berdasarkan dampak aliran dan terbitkan urutan dengan perhatian bertanggal untuk item lebih rendah.
-3. Terapkan intervensi bertipe: desain ulang proses lingkungan, eskalasi vendor, cakupan integrasi.
-4. Nilai ulang efek intervensi mingguan dan ganti strategi yang gagal memulihkan aliran.
-5. Ubah risiko bahan habis pakai dan cuti insinyur menjadi isu dengan pemilik, jalan pintas, dan kesepakatan pemangku kepentingan.
-6. Tutup isu hanya pada bukti dampak berakhir, dan perbarui register risiko dengan konsekuensi aktual.
+1. Ukur setiap penghalang standup berdasarkan biaya keterlambatan dan keluasan ketergantungan terhadap rencana milestone.
+2. Peringkat hambatan menurut dampak aliran lalu terbitkan urutannya bersama jadwal penanganan untuk butir yang lebih rendah.
+3. Terapkan intervensi bertipe tepat: desain ulang proses lingkungan uji, eskalasi vendor, dan cadangan integrasi.
+4. Nilai ulang efek intervensi setiap minggu dan ganti strategi yang gagal memulihkan aliran kerja.
+5. Ubah risiko bahan habis pakai dan cuti insinyur menjadi isu berpemilik, dengan solusi sementara dan kesepakatan pemangku kepentingan.
+6. Tutup isu hanya setelah ada bukti dampaknya berakhir, lalu perbarui register risiko dengan konsekuensi aktual.
 
 ```text
 impediment and issue board (extract)
@@ -59,34 +74,49 @@ issue I-08 engineer absence: workstream replanned around cover roster
 weekly reassessment: flow impact ranked, 2 interventions replaced
 ```
 
-Papan menunjukkan manajemen berdasarkan dampak aliran bukan volume keluhan. Reformasi lingkungan menyerang penghambat pengali dengan perubahan proses, mengakhiri heroik per permintaan. Item vendor eskalasi melalui leverage komersial dengan tanggal, cocok jenis dependensinya. Risiko terwujud menjadi isu dengan jalan pintas disepakati pemangku kepentingan yang harus hidup dengannya, dan penutupan menunggu bukti. Penilaian ulang mingguan menjaga intervensi gagal tidak menjadi ritual permanen.
+Papan tersebut memperlihatkan pengelolaan berbasis dampak aliran, bukan volume keluhan. Reformasi akses lingkungan menyerang penghalang pengali dengan perubahan proses, mengakhiri aksi heroik per permintaan. Butir vendor dieskalasi lewat jalur komersial bertanggal sesuai tipe ketergantungannya. Risiko yang terwujud menjadi isu dengan solusi sementara yang disepakati pemangku kepentingan yang harus menjalaninya, sementara penutupan menunggu bukti. Penilaian ulang mingguan mencegah intervensi yang gagal berubah menjadi kebiasaan permanen.
 
-| Penghambat | Jenis | Intervensi |
+| Penghalang | Tipe | Intervensi |
 |---|---|---|
-| Akses lingkungan | Penundaan proses | Lingkungan standar pra persetujuan |
-| Spesifikasi vendor | Dependensi eksternal | Eskalasi kontraktual bertanggal |
-| Pengiriman pemasok terlewat | Isu risiko terwujud | Pesanan bagi, kualifikasi sumber kedua |
+| Akses lingkungan | Keterlambatan proses | Lingkungan standar yang disetujui sebelumnya |
+| Spesifikasi vendor | Ketergantungan eksternal | Eskalasi kontraktual bertanggal |
+| Pengiriman pemasok terlewat | Isu dari risiko yang terjadi | Bagi pesanan, kualifikasi sumber kedua |
 
-## Kesalahan umum
+## Titik kegagalan rencana proyek
 
-- **Pengulangan standup tanpa peringkat.** Penghambat sama diucapkan mingguan sementara dampak aliran tak terukur.
-- **Prioritisasi terkeras dulu.** Volume keluhan membuat penghambat pengali yang benar benar menghentikan pengiriman kelaparan.
-- **Satu gaya intervensi.** Heroik eskalasi tidak dapat memperbaiki desain proses atau orang absen.
-- **Risiko diawasi setelah terwujud.** Peristiwa terjadi membutuhkan jalur resolusi, bukan bahasa pemantauan.
-- **Penutupan melalui rapat terselenggara.** Isu tertutup pada bukti dampak berakhir, bukan kehadiran.
+- **Pengulangan di standup tanpa pemeringkatan.** Penghalang yang sama diucapkan tiap minggu sementara dampak alirannya tidak pernah diukur.
+- **Prioritas berdasarkan suara paling keras.** Volume keluhan membuat penghalang pengali yang benar-benar menghentikan pengiriman terabaikan.
+- **Satu gaya intervensi untuk semua.** Eskalasi heroik tidak dapat memperbaiki desain proses ataupun ketidakhadiran personel.
+- **Risiko terus dipantau setelah terjadi.** Peristiwa yang sudah terjadi membutuhkan jalur penyelesaian, bukan bahasa pemantauan.
+- **Penutupan hanya karena rapat selesai.** Isu ditutup atas bukti berakhirnya dampak, bukan daftar hadir rapat.
 
-## Fokus ujian
+:::predict Sebuah tim agile melaporkan penundaan penyediaan lingkungan yang sama sebagai hambatan dalam empat standup harian berturut-turut, namun belum ada pemilik yang bertindak. Apa yang harus dilakukan manajer proyek?
+Ubah hambatan berulang tersebut menjadi isu terlacak dengan satu pemilik akuntabel, tanggal target penyelesaian, dan pemicu eskalasi eksplisit apabila belum selesai sebelum komitmen sprint berikutnya.
+:::
 
-- Evaluasi hambatan berdasarkan dampak aliran dan keluasan dependensi.
-- Prioritaskan intervensi berdasarkan biaya penundaan terukur, dengan tunggu dinyatakan terbuka.
-- Cocokkan strategi intervensi dengan jenis penghambat dan nilai ulang mingguan.
-- Gerakkan risiko terwujud ke resolusi isu dimiliki dengan bukti penutupan.
+:::warning Pisahkan isu aktif dari risiko potensial
+Risiko adalah peristiwa tidak pasti yang mungkin terjadi; isu adalah masalah aktif yang sedang berlangsung saat ini. Simpan risiko di dalam register risiko lengkap dengan rencana respons dan pemicunya, lalu pindahkan ancaman yang telah terwujud ke log isu dengan kepemilikan tindakan korektif segera.
+:::
 
-## Ringkasan
+### Mengeskalasi hambatan membandel secara bersih
 
-- Hambatan dievaluasi berdasarkan dampak pada aliran: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Prioritisasi memfokuskan intervensi di tempat aliran berhenti: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Strategi intervensi cocok jenis penghambat: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Isu adalah risiko yang terwujud dan membutuhkan jalur resolusi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan papan hambatan dan konversi isu dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Ketika suatu penghalang melampaui kewenangan tim proyek (seperti persetujuan keamanan lintas departemen atau akses laboratorium bersama), tautkan entri isu langsung ke milestone atau tujuan sprint yang terdampak agar sponsor melihat dampak pengiriman yang nyata. Tetapkan satu pemilik akuntabel pada setiap isu aktif, pastikan tanggal tinjauan berikutnya, dan verifikasi bahwa perbaikan benar-benar menghilangkan sumbatan sebelum memindahkan butir tersebut ke status tertutup.
+
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengevaluasi hambatan berdasarkan dampak aliran dan keluasan ketergantungan.
+- Memprioritaskan intervensi menurut biaya keterlambatan terukur, dengan daftar tunggu dinyatakan terbuka.
+- Menyesuaikan strategi intervensi dengan tipe penghalang dan menilai ulang setiap minggu.
+- Memindahkan risiko yang terjadi ke penyelesaian isu berpemilik disertai bukti penutupan.
+:::
+
+
+### Tinjau papan laboratorium pada titik pemeriksaan mingguan berikutnya
+
+Ukuran pertama tim adalah waktu tunggu yang berlangsung, bukan jumlah keluhan. Akses lingkungan pengujian selama ini memakan waktu sembilan hari per permintaan. Lingkungan standar yang diusulkan dan disetujui sebelumnya memangkas target waktu tunggu menjadi di bawah satu hari; pemilik harus membandingkan stempel waktu untuk permintaan berikutnya guna memastikan perubahan itu berhasil. Spesifikasi alat penganalisis masih berada di pihak vendor. Manajer akun memegang eskalasi dengan tenggat tanggapan pada hari ke-10. Sambil menunggu dokumen tiba, tim antarmuka mencatat pekerjaan apa yang dapat berlanjut dan apa yang terblokir. Tidak ada pemulihan jadwal yang diklaim sebelum ketergantungan terselesaikan dan rencana dihitung ulang.
+
+Dua peristiwa telah terwujud. Cuti panjang insinyur integrasi kini menjadi isu I-08, dengan alur kerja dijadwalkan ulang mengelilingi daftar jaga pengganti. Kapasitas pinjaman tersedia tiga hari setiap minggu dan pelatihan silang telah dimulai. Pimpinan proyek melacak tugas integrasi mana yang dapat diselesaikan tenaga pengganti serta celah serah terima yang masih tersisa. Pemasok bahan habis pakai telah melewatkan dua pengiriman, sehingga I-07 mencatat stok di tangan, tanggal pengiriman wajib berikutnya, persetujuan kualitas untuk pembagian pesanan, dan pemilik pengadaan. Pemasok kedua sedang dalam tahap kualifikasi, namun kualifikasi belum dihitung sebagai pasokan sampai bagian kualitas dan pengadaan menerimanya.
+
+Pada tinjauan mingguan, manajer proyek membandingkan hari tunggu aktual, butir kerja yang terblokir, prakiraan milestone, dan tindakan pemilik dengan tinjauan sebelumnya. Jika lingkungan standar masih memakan waktu melampaui target, pemilik proses menyelidiki antrean alih-alih mengulang solusi sementara permintaan demi permintaan. Jika vendor melewati hari ke-10, manajer akun menggunakan jalur eskalasi resmi dalam kontrak. Jika stok tidak mencukupi periode kerja berikutnya, pengadaan dan kualitas memutuskan apakah pembagian pesanan dapat diterima. Isu tetap terbuka sampai dampaknya tertahan dan bukti mendukung penutupan.
+
+Angka dan tanggal kasus ini bersifat ilustratif. Tidak ada sanksi kontraktual atau aturan kualifikasi pemasok yang diasumsikan. Halaman publik PMI untuk [halaman ujian PMP](https://www.pmi.org/certifications/project-management-pmp) merupakan rujukan cetak biru ujian, bukan sumber bagi ambang batas operasional lokal.

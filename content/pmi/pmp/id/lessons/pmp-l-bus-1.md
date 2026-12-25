@@ -1,53 +1,72 @@
 ---
 id: pmp-l-bus-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-1]
 lang: id
 title: "Mendefinisikan dan menetapkan tata kelola proyek: struktur"
-summary: "Tetapkan struktur tata kelola, aturan, dan pelaporan menggunakan aset proses organisasional, dengan metrik keberhasilan terdefinisi."
+summary: "Menetapkan struktur tata kelola, aturan, dan pelaporan menggunakan aset proses organisasi, dengan metrik keberhasilan yang jelas."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+  - url: https://www.pmi.org/standards/governance
+    title: "Governance of Portfolios, Programs, and Projects (PMI)"
+    checked: 2026-12-24
+    expect: ["governance framework", "different levels of governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah pembaruan sistem persinyalan kereta nasional berjalan di empat wilayah dengan peralatan warisan yang berbeda, dua kontraktor, dan regulator keselamatan yang mensyaratkan bukti pada setiap gerbang (gate). Tiap wilayah mengambil keputusan lokal yang saling bertentangan mengenai rezim pengujian. Dewan program menerima laporan dalam empat format berbeda sehingga tidak dapat memastikan apakah program berjalan aman, tepat waktu, atau menyimpang. Manajer program harus menetapkan satu struktur tata kelola (governance) yang bersumber dari aset proses organisasi, mendefinisikan alur keputusan, pelaporan, etika, serta eskalasi, dan menetapkan metrik keberhasilan yang dapat digunakan dewan di keempat wilayah tersebut.
+:::
 
-Peningkatan sinyal kereta nasional berjalan di empat wilayah dengan peralatan warisan berbeda, dua kontraktor, dan regulator keselamatan mengharapkan bukti di setiap gerbang. Wilayah membuat keputusan lokal tidak kompatibel tentang rezim pengujian. Dewan program menerima laporan dalam empat format dan tidak dapat mengatakan apakah program aman, tepat waktu, atau menyimpang. Manajer program harus menetapkan satu struktur tata kelola (governance) digambar dari aset proses organisasional, mendefinisikan cara keputusan, pelaporan, etika, dan eskalasi mengalir, dan menetapkan metrik keberhasilan yang dapat digunakan dewan di keempat wilayah.
+## Merancang struktur tata kelola proyek
 
-## Hal yang perlu Anda ketahui
+### Struktur tata kelola menentukan siapa memutuskan apa dan di mana
 
-### Struktur tata kelola menamai siapa memutuskan apa, di mana
+**Struktur tata kelola menentukan siapa memutuskan apa dan di mana**: Tata kelola proyek adalah kerangka hak keputusan, akuntabilitas, proses, dan pelaporan yang mengarahkan jalannya proyek. Menetapkannya berarti memetakan badan mana yang berwenang mengambil tiap jenis keputusan: dewan program menyetujui baseline dan kelulusan gerbang, dewan regional mengelola pelaksanaan dalam batas delegasi, dan fungsi otoritas keselamatan berinteraksi langsung dengan gerbang bukti regulator. Struktur yang ditarik dari aset proses organisasi memanfaatkan ulang templat teruji untuk kerangka acuan, ritme rapat, dan format pelaporan alih-alih menciptakan varian regional baru. Satu struktur dengan batas delegasi regional mengakhiri perbedaan rezim pengujian, karena pilihan lokal kini berlangsung dalam batas yang dinyatakan jelas dengan jalur eskalasi ke atas. Kejelasan tata kelola terlihat dari seberapa cepat sebuah persoalan menemukan pengambil keputusannya.
 
-**Struktur tata kelola menamai siapa memutuskan apa, di mana**: Tata kelola proyek adalah kerangka hak keputusan, akuntabilitas, proses, dan pelaporan yang mengarahkan proyek. Menetapkannya berarti memetakan badan mana memutuskan apa: dewan program menyetujui baseline dan lolos gerbang, dewan regional mengelola pengiriman dalam batas terdelegasi, dan fungsi otoritas keselamatan saling kunci dengan gerbang bukti regulator. Struktur digambar dari aset proses organisasional menggunakan ulang templat terbukti untuk kerangka acuan, irama rapat, dan format pelaporan alih alih menciptakan varian regional. Satu struktur dengan batas delegasi regional mengakhiri divergensi rezim pengujian, karena pilihan lokal sekarang terjadi di dalam batas dinyatakan dengan rute eskalasi ke atas. Kejelasan tata kelola terlihat dari seberapa cepat pertanyaan menemukan pembuat keputusannya.
+Nilailah struktur dengan memeriksa apakah setiap kelas keputusan yang berulang terpetakan ke badan bernama beserta batas delegasinya.
 
-Nilailah struktur dari apakah setiap kelas keputusan berulang terpetakan ke badan bernama dengan batas delegasi.
+### Aturan, prosedur, dan kebijakan bersumber dari aset proses
 
-### Aturan, prosedur, dan kebijakan datang dari aset proses
+**Aturan, prosedur, dan kebijakan bersumber dari aset proses**: Tata kelola berjalan melalui aturan, prosedur, etika, dan kebijakan, idealnya disesuaikan dari aset proses organisasi yang sudah dipercaya. Program kereta mengadopsi kebijakan manajemen perubahan yang sudah ada, prosedur pelaporan keselamatan, dan kode etik, lalu menambahkan ambang batas khusus program jika pengiriman regional memerlukannya. Penyesuaian (tailoring) mencatat bagian mana yang diubah dan alasannya, sehingga auditor melihat pilihan yang disengaja dan bukan penyimpangan liar. Aturan etika memerlukan tempat yang eksplisit: konflik kepentingan pengadaan, kejujuran bukti kepada regulator, serta pemberian hadiah dari kontraktor diatur secara tertulis lengkap dengan jalur deklarasi. Prosedur yang hanya bertahan dalam utas surel akan gagal pada pergantian staf pertama. Dokumen tata kelola yang terkendali dengan pemilik dan nomor versi tetap bertahan melewati rotasi personel.
 
-**Aturan, prosedur, dan kebijakan datang dari aset proses**: Tata kelola beroperasi melalui aturan, prosedur, etika, dan kebijakan, sebaiknya disesuaikan dari aset proses organisasional yang sudah dipercaya organisasi. Program kereta mengadopsi kebijakan perubahan existing, prosedur pelaporan keselamatan, dan kode etik, lalu menambah ambang spesifik program di tempat pengiriman regional membutuhkannya. Penyesuaian mencatat apa yang diadaptasi dan mengapa, agar auditor melihat pilihan sengaja bukan penyimpangan. Aturan etika layak tempat eksplisit: konflik kepentingan pengadaan, kejujuran bukti kepada regulator, dan hadiah dari kontraktor diatur tertulis dengan rute deklarasi. Prosedur yang hanya hidup dalam utas surel gagal pada rotasi staf pertama. Dokumen tata kelola terkendali dengan pemilik dan versi bertahan dari perubahan personel.
+Nilailah aturan dengan memeriksa apakah setiap dokumen pengendali merupakan penyesuaian berversi dari aset organisasi dengan pemilik yang ditunjuk.
 
-Nilailah aturan dari apakah setiap dokumen tata kelola adalah penyesuaian berversi dari aset organisasional dengan pemilik.
+### Garis pelaporan membuat seluruh portofolio mudah dibaca
 
-### Garis pelaporan membuat seluruh portofolio dapat dibaca
+**Garis pelaporan membuat seluruh portofolio mudah dibaca**: Menetapkan tata kelola mencakup merumuskan pelaporan: informasi apa yang mengalir ke atas, dalam format apa, seberapa sering, dan keputusan apa yang didukung setiap laporan. Empat format regional dilebur menjadi satu paket program dengan lampiran regional, metrik bersama, dan halaman keputusan di bagian depan. Garis pelaporan juga bergerak ke samping: wilayah yang berbagi fasilitas uji melaporkan konflik kapasitas ke forum operasi program sebelum masalah itu berubah menjadi klaim keterlambatan jadwal. Keterbacaan adalah ujian utamanya. Anggota dewan yang membaca lampiran wilayah mana pun harus dapat menjawab lima pertanyaan yang sama di posisi halaman yang sama. Ketika format diseragamkan, perbandingan menjadi mungkin, dan perbandingan itulah yang memungkinkan dewan mengarahkan sumber daya ke wilayah yang benar-benar membutuhkannya, bukan ke wilayah yang melapor paling vokal.
 
-**Garis pelaporan membuat seluruh portofolio dapat dibaca**: Menetapkan tata kelola mencakup mendefinisikan pelaporan: apa mengalir ke atas, dalam format apa, seberapa sering, dan keputusan apa yang didukung setiap laporan. Empat format regional menjadi satu paket program dengan lampiran regional, metrik bersama, dan halaman keputusan. Garis pelaporan juga berjalan menyamping: wilayah berbagi fasilitas uji melaporkan konflik kapasitas ke forum operasi program sebelum menjadi klaim jadwal. Keterbacaan adalah ujiannya. Anggota dewan yang membaca lampiran wilayah mana pun dapat menjawab lima pertanyaan sama di tempat sama. Ketika format menyatu, perbandingan menjadi mungkin, dan perbandingan adalah yang memungkinkan dewan mengarahkan sumber daya ke wilayah yang membutuhkannya alih alih wilayah yang melapor terkeras.
+Nilailah pelaporan dengan memeriksa apakah setiap wilayah dapat dibandingkan pada kolom yang sama di posisi yang sama.
 
-Nilailah pelaporan dari apakah wilayah mana pun dapat dibandingkan pada bidang sama dalam posisi sama.
+### Metrik keberhasilan ditetapkan di tingkat tata kelola
 
-### Metrik keberhasilan didefinisikan di tingkat tata kelola
+**Metrik keberhasilan ditetapkan di tingkat tata kelola**: Tata kelola menetapkan metrik keberhasilan sebelum tim pengiriman mulai menilai kinerjanya sendiri. Program kereta menetapkan kelengkapan bukti keselamatan gerbang, kepatuhan terhadap milestone, varians biaya, dan tingkat lolos cacat sebagai ukuran keberhasilan program, masing-masing dengan ambang batas yang menjadi dasar keputusan dewan. Metrik yang ditetapkan tata kelola mencegah tim regional mengoptimalkan ukuran lokal yang merugikan program, seperti mengejar tingginya jumlah pengujian dengan mengurangi kelengkapan bukti. Metrik keberhasilan juga terhubung langsung ke manfaat: peningkatan keandalan persinyalan yang menjadi tujuan utama pembaruan, dilacak dari kasus bisnis (business case). Menetapkan keberhasilan di tingkat dewan lalu menurunkannya ke tingkat wilayah menjaga setiap tim tetap berorientasi pada hasil program, bukan sekadar warna dasbornya sendiri.
 
-**Metrik keberhasilan didefinisikan di tingkat tata kelola**: Tata kelola mendefinisikan metrik keberhasilan sebelum pengiriman mulai menilai dirinya. Program kereta menetapkan kelengkapan bukti keselamatan gerbang, kepatuhan tonggak, varians biaya, dan tingkat lolos cacat sebagai ukuran keberhasilan program, masing masing dengan ambang memberi makan keputusan dewan. Metrik yang didefinisikan tata kelola mencegah tim regional mengoptimalkan ukuran lokal yang membahayakan program, seperti throughput uji dicapai dengan menipiskan bukti. Metrik keberhasilan juga terhubung manfaat: perbaikan keandalan sinyal yang ingin diserahkan peningkatan, dilacak dari kasus bisnis. Mendefinisikan keberhasilan di tingkat dewan, lalu menguraikan ukuran ke wilayah, menjaga setiap tim membidik hasil program bukan warna dasbornya sendiri.
+Nilailah definisi keberhasilan dengan memeriksa apakah metrik dewan terurai menjadi ukuran regional dengan ambang batas yang dinyatakan tegas.
 
-Nilailah definisi keberhasilan dari apakah metrik dewan terurai menjadi ukuran regional dengan ambang dinyatakan.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk struktur tata kelola, format paket, dan metrik keberhasilan serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Memperjelas peran, gerbang, dan pengawasan
 
-## Cara kerja dalam praktik
+Tetapkan tata kelola program persinyalan kereta: struktur, aturan, pelaporan, dan metrik keberhasilan.
 
-Tetapkan tata kelola program sinyal kereta: struktur, aturan, pelaporan, dan metrik keberhasilan.
-
-1. Petakan kelas keputusan ke badan dengan batas delegasi dan rute eskalasi.
-2. Adopsi dan sesuaikan dokumen tata kelola dari aset proses organisasional, catat adaptasi.
-3. Terbitkan aturan etika dan konflik dengan rute deklarasi untuk semua staf dewan dan pengiriman.
-4. Satukan pelaporan regional menjadi satu paket program dengan bidang bersama dan halaman keputusan.
-5. Tetapkan metrik keberhasilan program dengan ambang, terurai ke ukuran regional.
-6. Jalankan siklus dewan pertama pada struktur baru dan catat keputusan diambil di tingkat benar.
+1. Petakan kelas keputusan ke badan yang berwenang lengkap dengan batas delegasi dan jalur eskalasi.
+2. Adopsi dan sesuaikan dokumen tata kelola dari aset proses organisasi, serta catat setiap adaptasinya.
+3. Terbitkan aturan etika dan konflik kepentingan beserta jalur deklarasi untuk seluruh staf dewan dan tim pengiriman.
+4. Satukan pelaporan regional ke dalam satu paket program dengan kolom bersama dan halaman keputusan.
+5. Tetapkan metrik keberhasilan program beserta ambang batasnya, lalu turunkan menjadi ukuran regional.
+6. Jalankan siklus dewan pertama menggunakan struktur baru dan catat keputusan yang diambil di tingkat yang tepat.
 
 ```text
 governance pack (extract)
@@ -58,34 +77,53 @@ success metrics: gate evidence complete, milestone adherence, cost variance, def
 escalation: region to programme within 5 working days on threshold breach
 ```
 
-Struktur mengakhiri empat dialek pelaporan tidak kompatibel dengan membuat satu paket menjadi bahasa dewan dan detail regional lampiran. Batas delegasi melindungi kecepatan regional pada keputusan pengurutan sementara menjaga penerimaan baseline dan keselamatan di tingkat program di tempat eksposur regulator berada. Metrik keberhasilan didefinisikan di tingkat dewan menghentikan wilayah menang lokal dengan membuat bukti kelaparan, karena kelengkapan gerbang diukur identik di mana mana. Aturan eskalasi lima hari memberi masalah regional yang berkembang rute bertanggal ke atas.
+Struktur ini mengakhiri empat gaya pelaporan yang tidak kompatibel dengan menjadikan satu paket sebagai bahasa resmi dewan dan detail regional sebagai lampiran. Batas delegasi menjaga kecepatan wilayah dalam mengambil keputusan pengurutan kerja, sekaligus mempertahankan persetujuan baseline dan penerimaan keselamatan di tingkat program tempat eksposur terhadap regulator berada. Metrik keberhasilan di tingkat dewan menghentikan kebiasaan suatu wilayah meraih angka lokal yang bagus dengan mengorbankan bukti, karena kelengkapan gerbang diukur secara identik di mana pun. Aturan eskalasi lima hari memberi masalah regional yang mulai muncul jalur bertanggal ke atas.
 
 | Badan | Memutuskan | Mengeskalasi |
 |---|---|---|
 | Dewan program | Baseline, gerbang, penerimaan keselamatan | Ke sponsor dan regulator |
-| Dewan regional | Pengurutan, pemberian sumber daya lokal | Pelanggaran ambang dalam 5 hari |
+| Dewan regional | Pengurutan kerja, alokasi sumber daya lokal | Pelanggaran ambang dalam 5 hari |
 | Forum operasi | Kapasitas fasilitas bersama | Konflik ke dewan program |
 
-## Kesalahan umum
+## Kesalahan umum yang perlu dihindari
 
-- **Struktur berdasarkan bagan organisasi.** Garis pelaporan disalin dari departemen melewatkan hak keputusan proyek seluruhnya.
-- **Dokumen tata kelola diciptakan.** Memintas aset proses membuang templat terbukti dan riwayat audit.
-- **Empat format laporan.** Paket regional tak dapat dibandingkan membuat pengarahan dewan mustahil.
-- **Metrik ditetapkan tim lokal.** Optimisasi lokal membuat hasil program seperti bukti keselamatan kelaparan.
-- **Etika dibiarkan tak tertulis.** Kepentingan kontraktor tak dideklarasikan muncul di audit sebagai kegagalan tata kelola.
+- **Meniru struktur bagan organisasi.** Garis pelaporan fungsional departemen sepenuhnya mengabaikan hak keputusan proyek.
+- **Membuat dokumen tata kelola dari nol.** Melewati aset proses membuat organisasi kehilangan templat teruji dan jejak audit.
+- **Empat format laporan berbeda.** Paket regional yang tidak dapat dibandingkan membuat pengarahan dewan mustahil dilakukan.
+- **Metrik ditetapkan secara lokal oleh tim.** Optimasi lokal melemahkan hasil program seperti kelengkapan bukti keselamatan.
+- **Aturan etika dibiarkan tidak tertulis.** Kepentingan kontraktor yang tidak dideklarasikan muncul saat audit sebagai kegagalan tata kelola.
 
-## Fokus ujian
+:::predict Dua unit bisnis meluncurkan alat pelaporan keberlanjutan yang saling tumpang tindih di dalam satu portofolio karena kedua proyek tidak melapor kepada komite pengarah yang sama. Celah tata kelola apa yang memungkinkan hal ini terjadi?
+Ketiadaan penyelarasan tata kelola di tingkat portofolio. Tetapkan pengawasan komite pengarah yang jelas, kriteria stage-gate bersama, dan hak keputusan yang eksplisit agar investasi yang tumpang tindih, ketergantungan, serta hambatan sumber daya bersama diselesaikan sebelum pendanaan berlanjut.
+:::
 
-- Petakan kelas keputusan ke badan dengan batas delegasi dari aset proses.
-- Sesuaikan aturan, prosedur, etika, dan kebijakan sebagai dokumen terkendali berversi.
-- Satukan pelaporan menjadi satu paket terbaca dengan lampiran regional.
-- Definisikan metrik keberhasilan program dengan ambang, terurai ke tim.
+:::warning Sesuaikan ukuran tata kelola dengan kecepatan pengiriman
+Dewan persetujuan yang terlalu birokratis mendorong tim agile mencari jalan pintas, sedangkan ketiadaan tata kelola membuka risiko kepatuhan dan anggaran yang tidak terkendali. Sesuaikan frekuensi gerbang, ambang eskalasi, dan kedalaman artefak dengan skala proyek, profil risiko, serta tingkat pengawasan regulasi.
+:::
 
-## Ringkasan
+### Tata kelola pada portofolio hybrid dan berbasis AI
 
-- Struktur tata kelola menamai siapa memutuskan apa, di mana: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Aturan, prosedur, dan kebijakan datang dari aset proses: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Garis pelaporan membuat seluruh portofolio dapat dibaca: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Metrik keberhasilan didefinisikan di tingkat tata kelola: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan struktur tata kelola, format paket, dan metrik keberhasilan dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Ketika proyek hybrid menggabungkan gerbang regulasi prediktif dengan sprint perangkat lunak agile, rancanglah tata kelola berdasarkan **bobot keputusan**, bukan jumlah rapat yang seragam. Wajibkan persetujuan formal komite pengarah untuk ambang pendanaan, kewajiban regulasi, dan kebijakan penerapan model AI, sembari mendelegasikan pengurutan backlog sprint kepada product owner dan tim pengiriman. Tinjau ulang kewenangan pada charter setiap kali sponsor berganti atau mandat keberlanjutan mengubah batas toleransi risiko yang dapat diterima.
+
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Memetakan kelas keputusan ke badan yang berwenang dengan batas delegasi dari aset proses.
+- Menyesuaikan aturan, prosedur, etika, dan kebijakan sebagai dokumen terkendali berversi.
+- Menyatukan pelaporan ke dalam satu paket yang mudah dibaca dengan lampiran regional.
+- Menetapkan metrik keberhasilan program berambang batas yang diturunkan ke tim.
+:::
+
+
+### Siklus dewan pertama: membuktikan struktur bekerja
+
+Sekretariat program dapat menguji struktur ini pada siklus dewan bulanan pertama. Sebelum rapat dimulai, setiap wilayah mengirimkan enam kolom yang sama: tanggal perkiraan gerbang, varians terhadap baseline yang disetujui, status bukti keselamatan, keputusan yang masih terbuka, pemilik yang bertanggung jawab, dan tenggat keputusan. Sekretariat memeriksa apakah total regional cocok dengan tampilan program dan menandai bukti yang belum ada sebagai tidak diketahui, bukan hijau. Langkah ini mencegah kolom kosong diperlakukan seolah-olah hasil yang berhasil.
+
+Selama rapat berlangsung, ketua memisahkan keputusan yang menjadi wewenang dewan program dari pilihan eksekusi regional. Suatu wilayah boleh menjadwalkan ulang pekerjaan lokal di dalam baseline dan dokumen keselamatan yang sudah disetujui. Permintaan untuk mengubah milestone program, menyetujui dana di luar kewenangan delegasi, atau menerima bukti gerbang yang belum lengkap diteruskan ke badan yang tercantum dalam kerangka acuan. Dewan mencatat keputusan, alasan, syarat, pemilik, dan tanggal peninjauan dalam log keputusan. Jika dewan tidak memiliki kewenangan delegasi atau spesialis yang diperlukan, butir yang belum terselesaikan itu dicatat lalu diteruskan kepada sponsor atau pimpinan keselamatan berkualifikasi, tanpa memberi kesan bahwa dewan program dapat menggantikan peran regulator.
+
+Ukuran bulanan yang praktis adalah latensi keputusan: jumlah hari kerja dari permintaan yang lengkap hingga keputusan resmi diterbitkan. Padukan indikator ini dengan kelengkapan paket laporan, jumlah tindakan yang melewati tenggat, dan jumlah wilayah yang menerapkan definisi metrik bersama. Indikator tersebut menguji apakah mekanisme tata kelola berjalan baik, tetapi belum membuktikan bahwa sistem persinyalan sudah aman atau manfaat yang diharapkan telah tercapai. Penerimaan keselamatan dan realisasi manfaat tetap memerlukan bukti tersendiri serta pemilik yang akuntabel.
+
+Ambang batas ilustratif dalam skenario kereta ini, termasuk delegasi anggaran dua persen dan batas eskalasi lima hari, merupakan usulan aturan lokal. Angka tersebut bukan ketentuan PMI maupun ambang hukum yang terkonfirmasi. Sponsor serta fungsi keselamatan dan keuangan yang berwenang di organisasi harus menyetujuinya untuk program yang sesungguhnya.
+
+## Catatan sumber
+
+Halaman PMI untuk [panduan praktik Governance of Portfolios, Programs, and Projects](https://www.pmi.org/standards/governance) menjelaskan kerangka tata kelola di berbagai tingkat organisasi. Peran perkeretaapian, ambang batas, metrik, dan alur keputusan dalam pelajaran ini bersifat ilustratif. Dapatkan persetujuan lokal terlebih dahulu sebelum menerapkannya pada proyek nyata.
