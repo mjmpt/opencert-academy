@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-6
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-6]
 lang: id
 title: "Perbaikan berkelanjutan"
-summary: "Gunakan pelajaran terpetik, jaga proses perbaikan terkini, dan perbarui aset proses organisasional."
+summary: "Memanfaatkan lessons learned, menjaga proses perbaikan tetap mutakhir, serta memperbarui aset proses organisasi."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah perusahaan jasa fasilitas mengelola empat puluh kontrak pemeliharaan dengan tim terpisah yang terus mengulang kesalahan yang sama dari kontrak ke kontrak. Satu tim mendapati bahwa rapat klien bulanan tanpa log tindakan menghasilkan komitmen yang terlupakan. Tim lain mempelajari pelajaran yang sama dua tahun kemudian dengan biaya lebih mahal. Tinjauan pascaproyek dilakukan, catatan diarsipkan, dan tidak ada yang berubah karena tidak seorang pun bertanggung jawab mengubah pelajaran itu menjadi pembaruan aset proses. Pimpinan perbaikan berkelanjutan harus membangun siklus utuh: menangkap pelajaran, memperbarui proses perbaikan, merevisi aset organisasi yang benar-benar dipakai tim, dan memverifikasi bahwa kontrak berikutnya bertindak berbeda.
+:::
 
-Perusahaan layanan fasilitas menjalankan empat puluh kontrak pemeliharaan dengan tim terpisah yang mengulang kesalahan sama kontrak demi kontrak. Satu tim belajar bahwa rapat klien bulanan tanpa log tindakan menghasilkan komitmen terlupakan. Tim lain belajar pelajaran sama dua tahun kemudian dengan biaya lebih tinggi. Peninjauan pasca proyek terjadi, catatan diajukan, dan tidak ada yang berubah karena tidak ada yang memiliki mengubah pelajaran menjadi aset proses diperbarui. Pemimpin perbaikan berkelanjutan harus membangun loop: tangkap pelajaran, perbarui proses perbaikan, revisi aset organisasional yang benar benar digunakan tim, dan verifikasi kontrak berikutnya berperilaku berbeda.
+## Perbaikan berkelanjutan lintas iterasi
 
-## Hal yang perlu Anda ketahui
+### Lessons learned perlu ditangkap tepat pada saat pembelajaran terjadi
 
-### Pelajaran terpetik membutuhkan penangkapan pada momen belajar
+**Lessons learned perlu ditangkap tepat pada saat pembelajaran terjadi**: Memanfaatkan lessons learned dimulai dari disiplin pencatatan selama pengiriman berlangsung, bukan penggalian arsip saat penutupan. Tim mencatat pelajaran tepat ketika peristiwa mengajarkannya: pola komitmen yang terlupakan masuk ke log setelah tindakan ketiga terlewat, lengkap dengan penyebab dan buktinya. Retrospektif penutupan kemudian memanen log tersebut bersama refleksi segar guna menangkap pelajaran yang baru tampak setelah proyek berjalan. Kualitas pencatatan memisahkan pelajaran yang dapat dipakai ulang dari sekadar kisah perang. Pelajaran yang dapat dipakai ulang menyebutkan konteks, penyebab, tindakan, dan efek yang diharapkan; kisah perang hanya menghibur saat makan malam. Siklus fasilitas menstandardisasi templat pelajaran di keempat puluh kontrak agar agregasi menjadi mungkin, menyingkap pola yang tidak dapat dilihat sendiri oleh satu tim kontrak tunggal.
 
-**Pelajaran terpetik membutuhkan penangkapan pada momen belajar**: Memanfaatkan pelajaran terpetik (lessons learned) dimulai dengan disiplin penangkapan selama pengiriman, bukan arkeologi di penutupan. Tim mencatat pelajaran ketika peristiwa mengajarkannya: pola komitmen terlupakan masuk log setelah tindakan terlewat ketiga, dengan penyebab dan bukti. Retrospektif penutupan lalu memanen log di samping refleksi segar, menangkap pelajaran yang hanya terlihat dalam kilas balik. Kualitas penangkapan memisahkan pelajaran dapat digunakan ulang dari kisah perang. Pelajaran dapat digunakan ulang menamai konteks, penyebab, tindakan, dan efek ekspektasi. Kisah perang menghibur makan malam. Loop fasilitas menstandardkan templat pelajaran di empat puluh kontrak agar agregasi menjadi mungkin, mengungkap pola yang tidak dapat dilihat tim kontrak tunggal sendiri.
+Nilailah pencatatan dengan memeriksa apakah pelajaran memuat konteks, penyebab, tindakan, dan bukti dalam satu templat standar.
 
-Nilailah penangkapan dari apakah pelajaran membawa konteks, penyebab, tindakan, dan bukti dalam satu templat standar.
+### Proses perbaikan diperbarui atau pelajaran sekadar menjadi hiasan
 
-### Proses perbaikan diperbarui atau pelajaran tetap dekoratif
+**Proses perbaikan diperbarui atau pelajaran sekadar menjadi hiasan**: Memastikan proses perbaikan berkelanjutan diperbarui berarti sistem operasi bagi perbaikan itu sendiri ikut berevolusi. Tinjauan tahunan menemukan tindakan retrospektif ditugaskan ke peran yang sudah dihapus, templat pelajaran diabaikan oleh tiga kontrak, dan tidak ada pemilik untuk pola lintas kontrak. Pembaruan membenahi mesin perbaikannya: menunjuk pemilik perbaikan di tiap kontrak, menggelar tinjauan pola lintas kontrak setiap kuartal, dan menyederhanakan templat menjadi satu halaman. Pembaruan proses juga menghentikan formalitas perbaikan kosong, seperti kotak saran yang tidak pernah dibaca siapa pun. Memperbarui proses berbeda dari sekadar memetik pelajaran di dalamnya. Perusahaan dapat mengumpulkan ratusan pelajaran lewat proses yang rusak tanpa mengubah apa pun, persis seperti kondisi perusahaan fasilitas sebelum pembenahan mesin tersebut.
 
-**Proses perbaikan diperbarui atau pelajaran tetap dekoratif**: Membantu memastikan proses perbaikan berkelanjutan diperbarui berarti sistem operasi perbaikan itu sendiri berevolusi. Peninjauan tahunan menemukan tindakan retrospektif ditugaskan ke peran yang tidak lagi ada, templat pelajaran diabaikan tiga kontrak, dan tanpa pemilik pola lintas kontrak. Pembaruan memperbaiki mesinnya: pemilik perbaikan bernama per kontrak, peninjauan pola lintas kontrak triwulanan, templat disederhanakan menjadi satu halaman. Pembaruan proses juga memensiunkan teater perbaikan, seperti skema saran yang tidak dibaca siapa pun. Memperbarui proses berbeda dari mempelajari pelajaran di dalamnya. Perusahaan dapat menangkap ratusan pelajaran melalui proses rusak dan tidak mengubah apa pun, yang tepat menggambarkan keadaan fasilitas sebelum perbaikan mesin.
+Nilailah pembaruan proses dengan memeriksa apakah pemilik, irama tinjauan, dan templat berubah di bawah otoritas bernama.
 
-Nilailah pembaruan proses dari apakah pemilik, irama, dan templat berubah di bawah kewenangan bernama.
+### Aset proses organisasi membawa pembelajaran ke proyek berikutnya
 
-### Aset proses organisasional membawa pembelajaran ke proyek berikutnya
+**Aset proses organisasi membawa pembelajaran ke proyek berikutnya**: Memperbarui aset proses organisasi adalah titik saat pelajaran berubah menjadi warisan kerja. Pelajaran komitmen yang terlupakan menjadi klausul standar dalam buku panduan kontrak: setiap rapat klien menghasilkan log tindakan dalam satu hari kerja, lalu ditinjau di pembukaan rapat berikutnya. Panduan estimasi menyerap pola estimasi terlalu rendah yang dialami bersama oleh tiga kontrak. Templat, daftar periksa, dan prosedur memuat nomor versi serta rujukan pelajaran yang melandasi setiap perubahan. Tim yang memulai kontrak baru langsung mewarisi aset yang sudah disempurnakan alih-alih mengalami ulang kerugian secara pribadi. Disiplin pembaruan aset mencakup tanggal tinjauan ulang, sebab perbaikan kemarin bisa melapuk menjadi birokrasi hari ini bila tidak pernah diperiksa lagi terhadap kondisi terkini.
 
-**Aset proses organisasional membawa pembelajaran ke proyek berikutnya**: Memperbarui aset proses organisasional adalah tempat pelajaran menjadi warisan. Pelajaran komitmen terlupakan menjadi klausul standar dalam playbook kontrak: setiap rapat klien menghasilkan log tindakan dalam satu hari kerja, ditinjau pembuka rapat berikutnya. Panduan estimasi menyerap pola underestimasi yang dibagi tiga kontrak. Templat, checklist, dan prosedur membawa nomor versi dan referensi pelajaran yang membenarkan setiap perubahan. Tim memulai kontrak baru mewarisi aset membaik alih alih menemukan ulang pelajaran secara pribadi. Disiplin pembaruan aset mencakup tanggal peninjauan, karena perbaikan kemarin meluruh menjadi birokrasi hari ini ketika tidak ada yang meninjaunya kembali terhadap kondisi saat ini.
+Nilailah pembaruan aset dengan memeriksa apakah tim baru langsung mewarisi pelajaran tersebut di dalam dokumen standarnya.
 
-Nilailah pembaruan aset dari apakah tim baru mewarisi pelajaran di dalam dokumen standarnya.
+### Perbaikan diverifikasi melalui perubahan perilaku dan hasil
 
-### Perbaikan diverifikasi berdasarkan perilaku berubah dan hasil
+**Perbaikan diverifikasi melalui perubahan perilaku dan hasil**: Verifikasi menutup siklus perbaikan. Pimpinan perbaikan mengambil sampel kontrak setelah pembaruan aset: apakah log tindakan terbit dalam satu hari kerja, apakah komitmen yang terlupakan menurun, apakah estimasi semakin mendekati realitas? Perubahan perilaku adalah buktinya, ditopang oleh ukuran hasil. Perbaikan yang gagal verifikasi dikembalikan untuk dirancang ulang alih-alih membela peluncuran awalnya. Siklus kemudian berulang di tingkat portofolio, dengan tinjauan pola triwulanan mempromosikan eksperimen kontrak yang berhasil ke dalam aset resmi serta memensiunkan intervensi yang tidak lagi memberi nilai. Perbaikan berkelanjutan dengan demikian merupakan siklus terkelola berukur, bukan poster budaya. Kredibilitasnya lahir dari disiplin amati, ubah, dan verifikasi yang sama dengan yang diajarkan kepada tim proyek di mana pun.
 
-**Perbaikan diverifikasi berdasarkan perilaku berubah dan hasil**: Verifikasi menutup loop. Pemimpin perbaikan menyampel kontrak setelah pembaruan aset: apakah log tindakan muncul dalam satu hari kerja, apakah komitmen terlupakan turun, apakah estimasi mendarat lebih dekat? Perubahan perilaku adalah buktinya, didukung ukuran hasil. Perbaikan yang gagal verifikasi kembali untuk desain ulang bukan membela penerapan asli. Loop lalu berulang di tingkat portofolio, dengan peninjauan pola triwulanan mempromosikan eksperimen kontrak berhasil menjadi aset dan memensiunkan intervensi yang berhenti membayar. Perbaikan berkelanjutan karena itu adalah siklus terkelola dengan ukuran, bukan poster budaya. Kredibilitasnya berasal dari disiplin amati, ubah, verifikasi sama yang diajarkan pelajaran kepada tim proyek di mana mana.
+Nilailah verifikasi dengan memeriksa apakah perilaku dan hasil yang disampel benar-benar berubah setelah pembaruan aset.
 
-Nilailah verifikasi dari apakah perilaku tersampel dan hasil berubah setelah pembaruan aset.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk register loop perbaikan dan sampel verifikasi serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Mengubah retrospektif menjadi perubahan teruji
 
-## Cara kerja dalam praktik
+Bangun siklus perbaikan berkelanjutan di keempat puluh kontrak fasilitas.
 
-Bangun loop perbaikan berkelanjutan di empat puluh kontrak fasilitas.
-
-1. Standardkan penangkapan pelajaran selama pengiriman dengan bidang konteks, penyebab, tindakan, dan bukti.
-2. Panen pelajaran di retrospektif penutupan ke log lintas kontrak.
-3. Angkat pemilik perbaikan, tetapkan peninjauan pola triwulanan, dan sederhanakan templat.
-4. Ubah pelajaran tervalidasi menjadi playbook, panduan, dan checklist diperbarui dengan versi.
-5. Sampel kontrak baru untuk perilaku berubah dan gerakan hasil setelah pembaruan aset.
-6. Desain ulang atau pensiunkan perbaikan yang gagal verifikasi, dan tinjau kemutakhiran aset setiap tahun.
+1. Standardisasi pencatatan pelajaran selama pengiriman dengan kolom konteks, penyebab, tindakan, dan bukti.
+2. Kumpulkan pelajaran pada retrospektif penutupan ke dalam log lintas kontrak.
+3. Tunjuk pemilik perbaikan, tetapkan tinjauan pola triwulanan, dan sederhanakan templat.
+4. Ubah pelajaran tervalidasi menjadi buku panduan, panduan kerja, dan daftar periksa berversi terbaru.
+5. Ambil sampel kontrak baru untuk memeriksa perubahan perilaku dan pergerakan hasil setelah pembaruan aset.
+6. Rancang ulang atau pensiunkan perbaikan yang gagal verifikasi, serta tinjau kemutakhiran aset setiap tahun.
 
 ```text
 improvement loop register (extract)
@@ -58,34 +73,41 @@ verification sample: 6 new contracts, log compliance 5 of 6, missed actions down
 next: promote estimating guide change from pattern P-09
 ```
 
-Register melacak satu pelajaran dari nyeri kontrak ke aset portofolio ke perubahan perilaku terukur. Agregasi antar kontrak adalah yang mengekspos pola; tidak ada tim tunggal memiliki bukti cukup untuk bertindak sendiri. Bahasa playbook berversi membuat pelajaran dapat diwariskan tim yang tidak pernah bertemu klien asli. Sampel verifikasi mencegah pembaruan aset menjadi dekorasi rak, dan pengurangan empat puluh persen memberi loop kredibilitasnya untuk promosi pola berikutnya.
+Register ini melacak satu pelajaran dari masalah di kontrak menuju aset portofolio hingga perubahan perilaku yang terukur. Agregasi lintas kontrak itulah yang menyingkap pola; tidak ada satu tim pun yang memiliki cukup bukti untuk bertindak sendirian. Bahasa buku panduan berversi membuat pelajaran dapat diwarisi oleh tim yang belum pernah bertemu klien aslinya. Pengambilan sampel verifikasi mencegah pembaruan aset menjadi pajangan rak semata, dan penurunan empat puluh persen memberi kredibilitas bagi siklus untuk mempromosikan pola berikutnya.
 
-| Tahap loop | Artefak | Bukti |
+| Tahap siklus | Artefak | Bukti |
 |---|---|---|
-| Penangkapan | Templat pelajaran standar | Konteks penyebab tindakan bukti |
-| Pembaruan aset | Klausul playbook v4.2 | Kontrak baru mewarisinya |
+| Pencatatan | Templat pelajaran standar | Konteks penyebab tindakan bukti |
+| Pembaruan aset | Klausul buku panduan v4.2 | Kontrak baru mewarisinya |
 | Verifikasi | Sampel perilaku | Tindakan terlewat turun 40 persen |
 
-## Kesalahan umum
+## Jebakan praktis dalam pengiriman
 
-- **Arkeologi penutupan saja.** Pelajaran dipanen berbulan bulan kemudian kehilangan penyebab, bukti, dan pemilik.
-- **Penangkapan kisah perang.** Anecdot tanpa struktur dapat digunakan ulang tidak dapat agregasi menjadi pola.
-- **Mesin perbaikan rusak.** Ratusan pelajaran melalui proses tanpa pemilik tidak mengubah apa pun.
-- **Aset tidak pernah diperbarui.** Pembelajaran diajukan dalam catatan sementara playbook tetap salah mengulang biaya per kontrak.
-- **Penerapan tanpa verifikasi.** Perbaikan tak tersampel dapat menjadi teater dengan nomor versi.
+- **Hanya penggalian saat penutupan.** Pelajaran yang dipanen berbulan-bulan kemudian kehilangan penyebab, bukti, dan pemiliknya.
+- **Mencatat sekadar kisah perang.** Anekdot tanpa struktur yang dapat dipakai ulang tidak dapat diagregasi menjadi pola.
+- **Mesin perbaikan yang rusak.** Ratusan pelajaran melalui proses tanpa pemilik tidak mengubah apa pun.
+- **Aset tidak pernah diperbarui.** Pembelajaran yang diarsipkan di catatan sementara buku panduan tetap salah mengulang biaya di setiap kontrak.
+- **Peluncuran tanpa verifikasi.** Perbaikan yang tidak disampel bisa jadi hanyalah formalitas berlabel nomor versi.
 
-## Fokus ujian
+:::predict Sebuah tim mengadakan retrospektif sprint yang bersemangat setiap dua minggu, namun cacat penerapan yang persis sama terus berulang tiga bulan kemudian. Langkah apa yang hilang?
+Ubah wawasan retrospektif menjadi **satu atau dua tindakan perbaikan kecil yang berpemilik dan berbatas waktu** di dalam backlog sprint berikutnya, tetapkan cara mengukur keberhasilannya, lalu periksa hasilnya pada retrospektif berikutnya sebelum menambah eksperimen baru.
+:::
 
-- Tangkap pelajaran selama pengiriman dalam templat standar dapat digunakan ulang.
-- Pelihara proses perbaikan itu sendiri: pemilik, irama, templat saat ini.
-- Ubah pelajaran menjadi aset organisasional berversi yang diwarisi tim baru.
-- Verifikasi berdasarkan perubahan perilaku tersampel dan gerakan hasil, lalu iterasi.
+:::warning Utamakan eksperimen kecil teruji dibanding perombakan besar
+Perbaikan berkelanjutan bekerja paling baik saat tim mengisolasi satu sumbatan pada satu waktu, menguji penyesuaian, memverifikasi metriknya membaik, dan membagikan praktik terbukti ke tim tetangga melalui repositori lessons learned.
+:::
 
-## Ringkasan
+### Menjaga perbaikan berkelanjutan di tim prediktif maupun agile
 
-- Pelajaran terpetik membutuhkan penangkapan pada momen belajar: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Proses perbaikan diperbarui atau pelajaran tetap dekoratif: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Aset proses organisasional membawa pembelajaran ke proyek berikutnya: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Perbaikan diverifikasi berdasarkan perilaku berubah dan hasil: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan register loop perbaikan dan sampel verifikasi dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Perbaikan berkelanjutan berlaku pada setiap model pengiriman, bukan hanya retrospektif Scrum. Tim prediktif dapat menjalankan lokakarya pelajaran akhir fase yang ringkas, mengumpankan metrik proses kembali ke templat organisasi, dan memangkas rapat status yang berulang. Lacak apakah setiap perbaikan yang diadopsi benar-benar menggerakkan indikator nyata (tingkat lolos cacat, waktu siklus, jam pengerjaan ulang, atau kepuasan pemangku kepentingan) sebelum menstandardisasikannya di seluruh proyek serumpun.
+
+### Pemeriksaan cepat di lingkungan prediktif, agile, dan hybrid
+
+Gunakan sampel enam kontrak sebagai gerbang keputusan, bukan klaim kemenangan. Lima dari enam kontrak baru memenuhi aturan log satu hari kerja, sehingga kepatuhannya 83% (5 ÷ 6, dibulatkan). Tindakan yang terlewat turun 40%, hasil yang menggembirakan, namun satu kontrak masih gagal memenuhi standar perilaku. Tanyakan kepada pimpinan kontrak tersebut apakah keterlambatan berasal dari kepemilikan yang kabur, templat rapat, atau pengecualian beban kerja; tetapkan satu tindakan korektif lalu ambil sampel ulang kontrak itu bulan depan. Pertahankan buku panduan versi 4.2 berlaku selama bukti belum lengkap. Pada tinjauan pola triwulanan berikutnya, bandingkan sampel ulang dengan definisi yang sama serta ungkapkan baik tingkat kepatuhan maupun ukuran sampelnya. Promosikan aturan tersebut sebagai aset portofolio hanya ketika bukti menunjukkan aturan itu dapat diikuti di berbagai tim kontrak, bukan karena satu tim merasa redaksi barunya tampak lebih jelas.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mencatat pelajaran selama pengiriman dalam satu templat standar yang dapat dipakai ulang.
+- Memelihara proses perbaikan itu sendiri: pemilik, irama, dan templat terkini.
+- Mengubah pelajaran menjadi aset organisasi berversi yang diwarisi tim baru.
+- Memverifikasi lewat sampel perubahan perilaku dan pergerakan hasil, lalu mengiterasi.
+:::

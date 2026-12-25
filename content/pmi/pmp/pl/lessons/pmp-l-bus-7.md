@@ -5,51 +5,63 @@ exam_version: "Exam Content Outline, July 2026 update"
 objective_ids: [pmp-bus-7]
 lang: pl
 title: "Wspieranie zmiany organizacyjnej"
-summary: "Oceniaj kulturę organizacyjną i wpływ zmian na projekt oraz określaj wymagane działania."
+summary: "Oceniaj kulturę organizacyjną oraz wpływ zmian na projekt wraz z wymaganymi działaniami."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Krajowy bank łączy operacje hipoteczne dwóch dawnych banków w jedną usługę podczas migracji systemów. Kultury różnią się ostro: jeden bank podejmuje decyzje przez dokument komitetu, drugi przez rozmowę korytarzową z odpowiedzialnym dyrektorem. Pracownicy słyszą pogłoski o zamykaniu oddziałów przed jakimkolwiek oficjalnym komunikatem. Harmonogram migracji zakłada decyzje w czterdzieści osiem godzin, podczas gdy połowa kadry czeka na formalne dokumenty trwające dwa tygodnie. Kierownik projektu musi ocenić rzeczywistość kulturową, oszacować, jak zmiana organizacyjna oddziałuje na projekt, oraz określić działania czyniące dostawę możliwą wewnątrz restrukturyzującej się organizacji.
+:::
 
-Krajowy bank łączy obsługę kredytów hipotecznych dwóch dawnych banków w jedną usługę podczas migracji systemów. Kultury organizacyjne znacznie się różnią: jeden bank podejmuje decyzje na podstawie dokumentów rozpatrywanych przez komitet, a drugi w rozmowach na korytarzu z kierownikiem odpowiedzialnym za decyzję. Pracownicy słyszą pogłoski o zamykaniu oddziałów, zanim pojawi się oficjalna informacja. Harmonogram migracji zakłada podejmowanie decyzji w ciągu czterdziestu ośmiu godzin, podczas gdy połowa pracowników czeka na formalne dokumenty, których przygotowanie trwa dwa tygodnie. Kierownik projektu musi ocenić rzeczywistą kulturę, przeanalizować wpływ zmiany organizacyjnej na projekt i określić działania umożliwiające realizację w organizacji przechodzącej restrukturyzację.
+## Wspieranie adopcji zmiany organizacyjnej
 
-## Co trzeba wiedzieć
+### Ocena kultury sprawdza, jak decyzje naprawdę zapadają
 
-### Ocena kultury pokazuje, jak naprawdę podejmuje się decyzje
+**Ocena kultury sprawdza, jak decyzje naprawdę zapadają**: Ocena kultury organizacyjnej bada niepisany system operacyjny: jak faktycznie zapadają decyzje, jak wędruje informacja, co bywa nagradzane i jak przyjmowana jest zmiana. W połączonym banku współistnieją kultura dokumentu komitetowego i kultura korytarza, więc ta sama prośba o decyzję podróżuje z dwiema prędkościami zależnie od tego, która dawna grupa ją odbiera. Metody oceny obejmują wywiady z interesariuszami, śledzenie decyzji na niedawnych przykładach oraz obserwację zachowań na spotkaniach wobec deklarowanego procesu. Kierownik mapuje kulturę dla każdej dotkniętej grupy zamiast przypisywać całej organizacji jedną osobowość. Wynik oceny jest praktyczny: ścieżki decyzyjne, zaufane kanały i wrażliwe tematy, takie jak pogłoski o zamknięciach, które oficjalne milczenie wzmacnia. Projekty zaplanowane wyłącznie pod deklarowany proces zderzają się z rzeczywistą kulturą na każdej bramce.
 
-**Ocena kultury pokazuje, jak naprawdę podejmuje się decyzje**: Ocena kultury organizacyjnej obejmuje niepisane zasady działania: sposób podejmowania decyzji, przepływ informacji, zachowania nagradzane przez organizację i stosunek do zmian. W połączonym banku współistnieje kultura dokumentów komitetowych i kultura rozmów na korytarzu, dlatego ta sama prośba o decyzję jest rozpatrywana w różnym tempie, zależnie od dawnej grupy bankowej, do której trafia. Metody oceny obejmują rozmowy z interesariuszami, śledzenie niedawnych przykładów procesu decyzyjnego i obserwację przebiegu spotkań w zestawieniu z deklarowanymi procedurami. Kierownik sporządza mapę kultury dla każdej grupy, której dotyczy zmiana, zamiast przypisywać całej organizacji jedną osobowość. Wynik oceny jest praktyczny: pokazuje ścieżki podejmowania decyzji, zaufane kanały i wrażliwe kwestie, takie jak pogłoski o zamykaniu oddziałów, które nasilają się przy braku oficjalnych informacji. Projekty planowane wyłącznie na podstawie deklarowanych procedur zderzają się z rzeczywistą kulturą na każdym punkcie kontrolnym.
-
-Oceniaj analizę po tym, czy ścieżki decyzyjne i przepływy informacji zostały dla każdej grupy określone na podstawie obserwowanych zachowań.
+Oceń analizę po tym, czy ścieżki decyzyjne i przepływy informacji są zmapowane z obserwowanych zachowań dla każdej grupy.
 
 ### Ocena wpływu zmiany łączy restrukturyzację ze zmiennymi projektu
 
-**Ocena wpływu zmiany łączy restrukturyzację ze zmiennymi projektu**: Ocena wpływu zmiany organizacyjnej na projekt wiąże skutki restrukturyzacji z zakresem, harmonogramem, zasobami, interesariuszami i ryzykiem. Niepewność dotycząca zamknięcia oddziałów powoduje odejścia doświadczonych doradców kredytowych, których potrzebuje migracja. Kultura decyzji komitetowych wydłuża czas oczekiwania na decyzje ponad przyjęte czterdzieści osiem godzin i skraca okna testowe. Liderzy z kultury korytarzowej odchodzą w czasie połączenia banków, co usuwa nieformalnych decydentów, na których po cichu polegał plan. Każdy wpływ łączy się z wymaganym działaniem i terminem: środki utrzymujące rzadkich specjalistów przed falą odejść, bufory na czas oczekiwania na decyzje w harmonogramie oraz formalne zapisywanie decyzji korytarzowych jako zatwierdzeń. Ocena wpływu przekłada niepokój związany z połączeniem na zarządzane zmienne projektu i przypisane im osoby odpowiedzialne.
+**Ocena wpływu zmiany łączy restrukturyzację ze zmiennymi projektu**: Ocena wpływu zmiany organizacyjnej na projekt przenosi skutki restrukturyzacji na zakres, harmonogram, zasoby, interesariuszy oraz ryzyko. Niepewność wokół zamykania oddziałów napędza odejścia doświadczonych doradców hipotecznych potrzebnych migracji. Kultura komitetowa wydłuża opóźnienie decyzyjne poza założenie czterdziestu ośmiu godzin, ściskając okna testowe. Liderzy kultury korytarzowej rezygnują w trakcie połączenia, usuwając nieformalnych decydentów, na których plan po cichu polegał. Każdy wpływ łączy się z wymaganym działaniem i terminem: środki utrzymania dla rzadkich doradców przed falami odejść, bufory opóźnień decyzyjnych w harmonogramie oraz formalizacja decyzji korytarzowych jako zapisanych zatwierdzeń. Ocena wpływu przekłada lęk przed fuzją na zarządzane zmienne projektowe z przypisanymi właścicielami.
 
-Oceniaj analizę po tym, czy każdy wpływ kultury został powiązany ze zmienną projektu, działaniem i osobą odpowiedzialną.
+Oceń analizę po tym, czy każdy wpływ kulturowy prowadzi do zmiennej projektu, działania oraz właściciela.
 
-### Działania łączą tempo, komunikację i sposób podejmowania decyzji
+### Działania łączą tempo, komunikację i projektowanie decyzji
 
-**Działania łączą tempo, komunikację i sposób podejmowania decyzji**: Wymagane działania odpowiadają rzeczywistości kulturowej, zamiast zakładać, że ona zniknie. Projekt bankowy publikuje dla każdego tematu ścieżki decyzyjne ze wskazaniem osób zatwierdzających w trybie dokumentowym i korytarzowym, określa czas obsługi każdej ścieżki w dniach, a decyzje podjęte na korytarzu wpisuje do rejestru projektu w ciągu jednego dnia, aby zachować ślad audytowy. Komunikacja bezpośrednio odnosi się do próżni informacyjnej i podaje datowane fakty o harmonogramie przeglądu oddziałów, nawet jeśli są niepełne, ponieważ milczenie pozwala rozpowszechniać najgorsze wersje wydarzeń. Wsparcie zmiany obejmuje także układanie kamieni milowych projektu wokół szczytowych okresów połączenia, tak aby uniknąć uruchomienia usługi podczas ogłoszonych fal restrukturyzacji, kiedy uwaga pracowników jest rozproszona. Połączone działania szanują obie kultury i jednocześnie kierują organizację ku jednemu wzorcowi działania, według którego projekt można planować.
+**Działania łączą tempo, komunikację i projektowanie decyzji**: Wymagane działania odpowiadają na rzeczywistość kulturową zamiast udawać, że jej nie ma. Projekt bankowy publikuje ścieżki decyzyjne według tematu, wskazując posiadaczy decyzji dokumentowych i korytarzowych, wyznacza oczekiwania obsługi w dniach na ścieżkę oraz zapisuje decyzje korytarzowe w rejestrze projektu w ciągu jednego dnia, aby przetrwały ślady audytowe. Komunikacja uderza bezpośrednio w próżnię plotek za pomocą datowanych faktów o harmonogramach przeglądu oddziałów, nawet niepełnych, ponieważ milczenie pozwala krążyć najgorszej wersji. Wsparcie zmiany układa także kamienie milowe projektu wokół szczytów fuzji, unikając uruchomienia produkcyjnego podczas ogłoszonych fal restrukturyzacji, gdy uwaga personelu załamuje się. Połączone działania szanują obie kultury, prowadząc organizację ku jednemu wzorcowi działania, pod który projekt może planować.
 
-Oceniaj działania po tym, czy sposób podejmowania decyzji, komunikacja i kolejność prac uwzględniają wszystkie zmapowane elementy kultury.
+Oceń działania po tym, czy projektowanie decyzji, komunikacja i kolejność prac odzwierciedlają zmapowaną kulturę.
 
-### Wzmacnianie zmiany utrwala nowy wzorzec po uruchomieniu usługi
+### Wzmacnianie utrzymuje nowy wzorzec po uruchomieniu produkcyjnym
 
-**Wzmacnianie zmiany utrwala nowy wzorzec po uruchomieniu usługi**: Wspieranie zmiany organizacyjnej wykracza poza realizację projektu i obejmuje utrwalanie nowych sposobów działania: korzystanie z nowych ścieżek decyzyjnych w codziennej pracy, szkolenia przejściowo skuteczne w obu kulturach oraz przykład kierownictwa pokazujący docelowy wzorzec. Po migracji bank co tydzień śledzi czas oczekiwania na decyzję i publikuje postępy w kierunku standardu czterdziestu ośmiu godzin w miarę zanikania dawnych nawyków związanych z dokumentami. Kanały opinii pracowników pozwalają wcześnie wykryć regres, gdy pod presją powracają skróty korytarzowe lub kolejki dokumentów. Utrwalanie zmienia dostosowania z okresu projektu w nawyk organizacji. Bez tego zespoły wracają do dawnych wzorców, gdy tylko uwaga przenosi się z projektu, a połączona usługa działa jak dwa banki korzystające z jednego systemu. To najdroższy skutek, jaki może przynieść restrukturyzacja.
+**Wzmacnianie utrzymuje nowy wzorzec po uruchomieniu produkcyjnym**: Wspieranie zmiany organizacyjnej wykracza poza dostawę projektu w stronę wzmacniania: nowe ścieżki decyzyjne używane w operacjach, szkolenia działające przejściowo w obu kulturach oraz zachowanie liderów modelujące docelowy wzorzec. Bank co tydzień po migracji śledzi opóźnienie decyzyjne, publikując poprawę ku standardowi czterdziestu ośmiu godzin w miarę zanikania starych nawyków papierowych. Kanały opinii pracowników wcześnie wyłapują regres, gdy pod presją powracają skróty korytarzowe albo kolejki dokumentów. Wzmacnianie przekształca adaptacje z czasu projektu w nawyk organizacyjny. Bez niego zespoły wracają do dawnych wzorców w chwili, gdy uwaga projektu odchodzi, a połączona usługa działa jak dwa banki dzielące jeden system, czyli najdroższy wynik, jaki restrukturyzacja potrafi wytworzyć.
 
-Oceniaj utrwalanie zmiany po tym, czy wskaźniki po uruchomieniu usługi pokazują, że nowy sposób podejmowania decyzji sprawdza się przy normalnym obciążeniu.
+Oceń wzmacnianie po tym, czy metryki po uruchomieniu produkcyjnym pokazują utrzymanie nowego wzorca decyzyjnego pod normalną presją.
 
-Weryfikacja wymaga nowej obserwacji, a nie pamięci o właśnie podjętym działaniu. Otwórz ponownie ocenę wpływu kultury i zapis działań, a następnie porównaj w tych samych polach wartość sprzed decyzji, podjętą decyzję i wartość po jej wdrożeniu. Sprawdź również trwałość zmiany, nie tylko jej bezpośredni wynik: umowa zapisana w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, lub notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a nie przejść kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że odpowiedni rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby osoba kontrolująca mogła powtórzyć sprawdzenie bez odtwarzania Twojego rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód. To dowód decyduje o wyborze odpowiedzi scenariuszowej, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Przygotowanie zespołów do nowych sposobów pracy
 
-## Jak to działa w praktyce
+Oceń kulturę fuzji w migracji bankowej i wbuduj działania wynikające z wpływu w plan projektu.
 
-Oceń kulturę połączonego banku w projekcie migracji i uwzględnij działania wynikające z oceny w planie projektu.
-
-1. Na podstawie obserwowanych zachowań zmapuj ścieżki decyzyjne, przepływy informacji i wrażliwe kwestie dotyczące zmian dla każdej dawnej grupy bankowej.
-2. Powiąż wpływ restrukturyzacji z zakresem, harmonogramem, zasobami, interesariuszami i ryzykiem.
-3. Przypisz działaniom osoby odpowiedzialne i terminy: środki utrzymujące pracowników, bufory na czas oczekiwania na decyzje i zapisywanie decyzji korytarzowych.
-4. Aby ograniczyć próżnię informacyjną i pogłoski, publikuj datowane fakty o przeglądach oddziałów i aktualizuj je w ustalonym rytmie.
-5. Układaj kamienie milowe migracji poza okresami szczytowej restrukturyzacji i chroń okna testowe.
-6. Po uruchomieniu usługi śledź czas oczekiwania na decyzje i korzystaj z kanałów opinii, aż nowy wzorzec się utrwali.
+1. Zmapuj ścieżki decyzyjne, przepływy informacji oraz wrażliwości na zmianę dla każdej dawnej grupy z obserwowanych zachowań.
+2. Przełóż skutki restrukturyzacji na zakres, harmonogram, zasoby, interesariuszy i ryzyka.
+3. Przypisz działania z właścicielami i terminami: utrzymanie kadr, bufory opóźnień, zapisywane decyzje korytarzowe.
+4. Publikuj datowane fakty o przeglądzie oddziałów, aby zamknąć próżnię plotek, aktualizowane w stałym rytmie.
+5. Układaj kamienie milowe migracji z dala od szczytów restrukturyzacji i chroń okna testowe.
+6. Śledź opóźnienie decyzyjne i kanały opinii po uruchomieniu produkcyjnym, aż nowy wzorzec się utrzyma.
 
 ```text
 culture and impact assessment (extract)
@@ -60,34 +72,39 @@ communication: branch review facts published fortnightly, dates stated
 reinforcement metric: decision latency weekly, target 2 days by month 6
 ```
 
-Ocena traktuje kulturę jako mierzalną rzeczywistość operacyjną, a nie atmosferę. Czas podejmowania decyzji w każdej dawnej grupie wyjaśnia skrócenie harmonogramu, którego doświadczył projekt, i pozwala właściwie określić bufor. Zapisywanie decyzji korytarzowych zachowuje szybkość, a zarazem tworzy ślad audytowy. Szanuje kulturę B i naprawia jej słabość. Datowane informacje publikowane co dwa tygodnie konkurują z pogłoskami, bo tylko tak oficjalna komunikacja może im przeciwdziałać. Wskaźnik utrwalania zmiany pokazuje, czy po uruchomieniu usługi rzeczywiście pojawia się jeden wspólny sposób działania.
+Ocena traktuje kulturę jako mierzalną rzeczywistość operacyjną, a nie atmosferę. Opóźnienie decyzyjne dla każdej dawnej grupy wyjaśnia ściśnięcie harmonogramu, którego doznał plan, i uczciwie wymiaruje bufor. Zapisywanie decyzji korytarzowych zachowuje szybkość, tworząc jednocześnie ślad audytowy, co szanuje kulturę B przy naprawie jej słabości. Datowane fakty co dwa tygodnie konkurują z plotką według harmonogramu, co jest jedynym sposobem, w jaki oficjalna komunikacja wygrywa. Miernik wzmacniania dowodzi, czy po uruchomieniu produkcyjnym faktycznie wyłania się jeden wzorzec działania.
 
-| Cechy kultury | Wpływ na projekt | Działanie |
+| Cecha kultury | Wpływ na projekt | Działanie |
 |---|---|---|
-| Opóźnienie decyzji dokumentowych wynosi 10 dni | Skrócone okna testowe | Bufory na punktach kontrolnych i standardy czasu obsługi ścieżek |
-| Decyzje korytarzowe nie są zapisywane | Luki w śladzie audytowym | Zapisywać decyzje w ciągu 1 dnia |
-| Pogłoski o zamykaniu oddziałów | Ryzyko odejść doradców | Datowane fakty co dwa tygodnie |
+| Opóźnienie dokumentów 10 dni | Ściśnięte okna testowe | Bufory bramek i SLA ścieżek |
+| Niezapisane decyzje korytarzowe | Luki w śladzie audytowym | Zapisywanie decyzji w 1 dzień |
+| Pogłoski o zamknięciach | Ryzyko odejść doradców | Datowane fakty co dwa tygodnie |
 
-## Częste pułapki
+## Gdzie plany projektów zawodzą
 
-- **Planowanie na podstawie deklarowanych procedur.** Schematy organizacyjne i podręczniki na każdym etapie decyzji rozmijają się z rzeczywistością korytarzową.
-- **Jedna etykieta kultury.** Połączone organizacje mogą mieć wiele sposobów działania, które trzeba osobno zmapować.
-- **Ignorowanie sygnałów o odejściach.** Podczas próżni informacyjnej odchodzą rzadcy specjaliści, zanim zostaną podjęte działania, by ich zatrzymać.
-- **Milczenie jako komunikacja.** Na nieodpowiedziane pytania odpowiadają kanały nieoficjalne, przedstawiając najgorszy możliwy scenariusz.
-- **Uruchomienie usługi i porzucenie zmiany.** Niewzmacniana zmiana pod pierwszą presją ustępuje dawnym wzorcom.
+- **Planowanie pod deklarowany proces.** Schematy organizacyjne i podręczniki rozmijają się z rzeczywistością korytarzową przy każdej decyzji.
+- **Jedna etykieta kultury.** Połączone organizacje mieszczą wiele systemów operacyjnych wymagających osobnych map.
+- **Ignorowanie sygnałów odejść.** Rzadcy pracownicy odchodzą podczas próżni plotek, zanim zadziałają środki utrzymania.
+- **Milczenie jako komunikacja.** Pytania bez odpowiedzi dostają najgorsze odpowiedzi z kanałów nieoficjalnych.
+- **Uruchomienie i porzucenie.** Niewzmocniona zmiana wraca do dawnych wzorców pod pierwszą presją.
 
-## Zakres egzaminu
+:::predict Nowo wdrożona platforma analityczna przechodzi każdy techniczny test akceptacyjny, jednak 70% kierowników regionalnych nadal eksportuje dane do dawnych arkuszy kalkulacyjnych. Który wymiar projektu został niedofinansowany?
+Zarządzanie zmianą organizacyjną. Połącz dostawę techniczną z celowanymi szkoleniami opartymi na rolach, lokalnymi liderami zmiany, wzmacnianiem ze strony kadry kierowniczej, zaktualizowanymi zachętami oraz dostępnymi kanałami wsparcia, aby użytkownicy końcowi faktycznie przyjęli nowy sposób pracy.
+:::
 
-- Oceniaj kulturę na podstawie zaobserwowanych decyzji i przepływu informacji w każdej grupie.
-- Powiąż wpływ zmiany organizacyjnej ze zmiennymi projektu oraz przypisanymi działaniami i osobami odpowiedzialnymi.
-- Projektuj sposób podejmowania decyzji, komunikację i kolejność prac z uwzględnieniem rzeczywistości kulturowej.
-- Utrwalaj zmianę za pomocą wskaźników po uruchomieniu usługi, aż nowy wzorzec się utrzyma.
+:::warning Oceny gotowości wygrywają z niespodziankami dnia uruchomienia
+Mierz gotowość operacyjną, nastroje interesariuszy oraz tarcia w przepływach pracy na tygodnie przed przełączeniem. Wczesne zaadresowanie oporu kosztuje ułamek tego, co ratowanie niskiej adopcji po obowiązkowej dacie uruchomienia produkcyjnego.
+:::
 
-## Podsumowanie
+### Utrzymywanie adopcji po uruchomieniu produkcyjnym
 
-- Ocena kultury pokazuje, jak naprawdę podejmuje się decyzje: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Ocena wpływu zmiany łączy restrukturyzację ze zmiennymi projektu: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Działania łączą tempo, komunikację i sposób podejmowania decyzji: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Wzmacnianie zmiany utrwala nowy wzorzec po uruchomieniu usługi: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad oceną wpływu kultury i działaniami według stałej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybieraj opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie tę, która jedynie sprawia wrażenie aktywnej.
+Uruchomienie nowego przepływu pracy lub narzędzia wspomaganego przez AI to półmetek zmiany organizacyjnej, a nie linia mety. Mierz wskaźniki adopcji po 30, 60 i 90 dniach od uruchomienia, łącz niechętne zespoły z cenionymi liderami zmiany wśród współpracowników, usuwaj tarcia w przewodnikach szkoleniowych oraz wycofuj dawne arkusze kalkulacyjne lub procesy cienia po osiągnięciu celów gotowości, aby zespoły w pełni przeszły na nowy model operacyjny.
+
+Na kolejną bramkę migracji nie traktuj obu dawnych kultur jak jednej kolejki akceptacji. Skieruj decyzję o dużym wpływie przez komitet dokumentowy i zarezerwuj w planie bramki jej zaobserwowany dziesięciodniowy roboczy czas realizacji. Dla decyzji operacyjnej, którą grupa korytarzowa może podjąć tego samego dnia, przechwyć decyzję w rejestrze projektu w ciągu jednego dnia roboczego, aby szybkość nie usuwała identyfikowalności. Obecny plan zakładał czterdzieści osiem godzin; założenie to zostało obalone przez zaobserwowaną ścieżkę dokumentową, więc pięciodniowy bufor na bramkę jest tylko częściowym złagodzeniem i potrzebuje właściciela do sprawdzenia, czy chroni okno testowe. Działania utrzymujące dla czternastu rzadkich doradców należy sprawdzić, zanim pogłoski o przeglądzie oddziałów przyspieszą odejścia. Śledź cotygodniowe opóźnienie względem dwudniowego celu na szósty miesiąc i raportuj grupę oraz próbkę stojącą za każdym wynikiem. Jeśli trend mija cel, dostosuj uprawnienia decyzyjne lub kolejność prac z odpowiedzialnym sponsorem zamiast przypisywać opóźnioną akceptację problemowi wydajności zespołu.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Oceniać kulturę z obserwowanych decyzji i przepływów informacji w każdej grupie.
+- Przekładać wpływy zmiany organizacyjnej na zmienne projektu z działaniami i właścicielami.
+- Projektować decyzje, komunikację i kolejność prac wokół rzeczywistości kulturowej.
+- Wzmacniać zmianę metrykami po uruchomieniu produkcyjnym, aż nowy wzorzec się utrzyma.
+:::

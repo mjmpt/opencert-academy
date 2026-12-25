@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-5b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: id
-title: "Merencanakan dan mengelola risiko: pantau, kendalikan, dan komunikasikan"
-summary: "Pantau dan kendalikan risiko, eksekusi respons, dan komunikasikan status dampak risiko kepada pemangku kepentingan."
+title: "Merencanakan dan mengelola risiko: pemantauan, pengendalian, dan komunikasi"
+summary: "Memantau dan mengendalikan risiko, mengeksekusi respons, serta mengomunikasikan status dampak risiko kepada pemangku kepentingan."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Enam bulan setelah membangun ulang register, mitigasi program tanggul banjir baru berjalan sebagian. Kualifikasi pemasok ganda tertinggal dua bulan, sehingga paparan baja tetap ada. Revisi tinggi gelombang pasang berhasil diserap ke dalam desain dengan kenaikan biaya moderat. Risiko baru muncul: galangan fabrikasi melaporkan kekurangan tenaga kerja di seluruh wilayah. Dewan kota mempertanyakan apakah penyelesaian tanggul sebelum musim dingin masih kredibel. Manajer program harus memantau dan mengendalikan risiko berdasarkan data terkini, mengeksekusi serta menyesuaikan respons, dan mengomunikasikan status dampak risiko dalam ukuran yang dapat diputuskan oleh dewan kota serta dewan program.
+:::
 
-Enam bulan setelah membangun ulang register, mitigasi program banjir sebagian bekerja. Kualifikasi sumber ganda dua bulan tertinggal, jadi eksposur baja tetap ada. Level lonjakan revisi terserap ke desain dengan kenaikan biaya moderat. Risiko baru muncul: yard fabrikasi melaporkan kekurangan tenaga kerja di seluruh wilayah. Dewan bertanya apakah penyelesaian penghalang sebelum musim dingin tetap kredibel. Manajer proyek (project manager) harus memantau dan mengendalikan risiko dengan data saat ini, mengeksekusi dan menyesuaikan respons, dan mengkomunikasikan status dampak risiko dalam istilah yang dapat diputuskan dewan dan dewan kota.
+## Memantau risiko dan mengeksekusi respons
 
-## Hal yang perlu Anda ketahui
+### Pemantauan mengganti usia register dengan paparan terkini
 
-### Pemantauan mengganti usia register dengan eksposur saat ini
+**Pemantauan mengganti usia register dengan paparan terkini**: Memantau dan mengendalikan risiko berjalan di atas masukan segar: kemajuan respons, kedekatan pemicu, informasi baru, dan paparan residual yang dihitung ulang pada setiap tinjauan. Kualifikasi pemasok ganda yang tertinggal jadwal berarti paparan kegagalan baja tetap mendekati EMV awal meskipun uang sudah dibelanjakan, fakta yang dilaporkan manajer secara terus terang. Paparan risiko gelombang pasang turun setelah desain menyerapnya, membebaskan perhatian serta sebagian dasar cadangan kontinjensi. Kekurangan tenaga kerja masuk sebagai risiko baru dengan perumusan penyebab dari informasi galangan. Keluaran pemantauan adalah laporan perubahan (delta): paparan yang ditutup, paparan yang membesar, respons yang meleset, dan pemicu yang mendekat. Tanpa penghitungan ulang, program merayakan aktivitas mitigasi sementara paparan tidak berkurang sama sekali, pola pelaporan paling berbahaya dalam manajemen risiko.
 
-**Pemantauan mengganti usia register dengan eksposur saat ini**: Memantau dan mengendalikan risiko berjalan pada input segar: kemajuan respons, kedekatan pemicu, informasi baru, dan eksposur sisa dihitung ulang di setiap peninjauan. Sumber ganda tertinggal jadwal berarti eksposur kegagalan baja tetap dekat EMV asli meski uang dibelanjakan, fakta yang dilaporkan manajer terus terang. Eksposur risiko lonjakan turun setelah penyerapan desain, membebaskan perhatian dan sebagian rasional kontinjensi. Kekurangan tenaga kerja masuk sebagai risiko baru dengan rumusan penyebab dari intelijen yard. Keluaran pemantauan adalah laporan delta: eksposur pensiun, eksposur tumbuh, respons melorot, dan pemicu mendekat. Tanpa kalkulasi ulang, program merayakan aktivitas mitigasi sementara eksposur berdiri tak berubah, pola pelaporan paling berbahaya dalam manajemen risiko.
+Nilailah pemantauan dengan memeriksa apakah paparan residual dihitung ulang dari kemajuan respons di setiap siklus.
 
-Nilailah pemantauan dari apakah eksposur sisa dihitung ulang dari kemajuan respons setiap siklus.
+### Eksekusi respons mencakup aktivasi kontinjensi dan rencana cadangan
 
-### Mengeksekusi respons mencakup aktivasi kontinjensi dan fallback
+**Eksekusi respons mencakup aktivasi kontinjensi dan rencana cadangan**: Mengeksekusi rencana manajemen risiko berarti menjalankan respons hingga tuntas: mengkualifikasi sumber baja kedua, menahan slot fabrikasi awal, dan melibatkan dewan kota mengenai jendela penutupan jalan. Ketika pemicu aktif, rencana cadangan (fallback) diaktifkan berdasarkan kesepakatan awal, bukan dikarang secara darurat. Pemicu kekurangan tenaga kerja, yaitu utilisasi galangan melampaui ambang selama dua bulan berturut-turut, mengaktifkan rencana cadangan membagi fabrikasi ke dua galangan dengan biaya premi yang sudah disetujui dalam rencana respons awal di dalam batas tertentu. Eksekusi respons melacak biaya terhadap anggaran respons agar belanja mitigasi tetap proporsional dengan paparan yang dikurangi. Respons yang menelan biaya lebih besar daripada paparan yang ditutupnya harus dipertanyakan saat tinjauan, betapa pun sibuknya aktivitas itu terlihat.
 
-**Mengeksekusi respons mencakup aktivasi kontinjensi dan fallback**: Mengeksekusi rencana manajemen risiko berarti membawa respons melalui: mengkualifikasi sumber baja kedua, menahan slot fabrikasi awal, dan melibatkan dewan soal jendela penutupan. Ketika pemicu menyala, fallback aktif dengan pra kesepakatan bukan invensi darurat. Pemicu kekurangan tenaga kerja, utilisasi yard di atas ambang dua bulan berturut, mengaktifkan fallback membagi fabrikasi antar dua yard dengan biaya premium, disetujui dalam rencana respons asli dalam batas dinyatakan. Eksekusi respons melacak biaya terhadap anggaran respons agar belanja mitigasi tetap proporsional terhadap eksposur berkurang. Respons yang menelan biaya lebih daripada eksposur yang dipensiunkannya ditantang di peninjauan, seberapa pun rajin aktivitas terasa.
+Nilailah eksekusi dengan memeriksa apakah pemicu, rencana cadangan, dan belanja respons terhadap paparan dilacak untuk tiap risiko.
 
-Nilailah eksekusi dari apakah pemicu, fallback, dan belanja respons terhadap eksposur dilacak per risiko.
+### Status risiko dikomunikasikan sebagai dampak terhadap sasaran
 
-### Status risiko dikomunikasikan sebagai dampak pada tujuan
+**Status risiko dikomunikasikan sebagai dampak terhadap sasaran**: Mengomunikasikan status dampak risiko menerjemahkan pergerakan register ke bahasa sasaran proyek: kredibilitas selesai sebelum musim dingin, prakiraan anggaran, dan kepatuhan kewajiban keselamatan. Dewan kota menerima tiga angka yang benar-benar penting: paparan baja setelah kemajuan mitigasi, desain gelombang pasang yang tuntas di dalam kontinjensi, dan biaya rencana cadangan tenaga kerja jika terpicu. Pelaporan dewan mencerminkan disiplin hambatan dengan memeringkat berdasarkan dampak terhadap sasaran. Komunikasi juga mencakup peluang: penguncian harga baja lebih awal yang berhasil dimanfaatkan, menghemat terhadap pergerakan indeks harga, dilaporkan sebagai manfaat nyata dengan bukti. Komunikasi dampak yang jujur memberi ruang bagi tata kelola untuk menyesuaikan tanggal, anggaran, atau tingkat penerimaan selagi penyesuaian masih mungkin, alih-alih baru mengetahui realitas risiko pada tenggat musim dingin.
 
-**Status risiko dikomunikasikan sebagai dampak pada tujuan**: Mengkomunikasikan status dampak risiko menerjemahkan gerakan register menjadi bahasa tujuan: kredibilitas penyelesaian musim dingin, perkiraan anggaran, kepatuhan tugas keselamatan. Dewan kota menerima tiga angka yang penting: eksposur baja setelah kemajuan mitigasi, desain lonjakan selesai dalam kontinjensi, dan biaya fallback tenaga kerja jika dipicu. Pelaporan dewan mencerminkan disiplin hambatan peringkat berdasarkan dampak tujuan. Komunikasi juga mencakup peluang: kunci harga baja awal dimanfaatkan, hemat terhadap gerakan indeks, dilaporkan sebagai manfaat terealisasi dengan bukti. Komunikasi dampak jujur memungkinkan tata kelola menyesuaikan tanggal, anggaran, atau tingkat penerimaan sementara penyesuaian masih mungkin, alih alih menemukan kenyataan risiko di tenggat musim dingin.
+Nilailah komunikasi dengan memeriksa apakah pemangku kepentingan menerima dampak terhadap sasaran beserta keputusan yang dibutuhkan, bukan sekadar hitungan entri register.
 
-Nilailah komunikasi dari apakah pemangku kepentingan (stakeholder) menerima dampak tujuan dan keputusan, bukan hitungan register.
+### Risiko sekunder dan paparan residual tetap terlihat
 
-### Risiko sekunder dan eksposur sisa tetap terlihat
+**Risiko sekunder dan paparan residual tetap terlihat**: Respons menciptakan risikonya sendiri. Pemasok ganda memunculkan variasi kualitas antar pemasok, menuntut kapasitas inspeksi yang belum dianggarkan rencana awal. Slot fabrikasi awal mengonsumsi arus kas lebih cepat daripada asumsi profil pendanaan. Pemantauan mengamati risiko yang lahir dari respons dan menambahkannya ke register beserta pemiliknya. Paparan residual setelah seluruh respons dilaporkan sebagai posisi risiko diterima yang didanai dewan melalui kontinjensi. Risiko keberlanjutan mengikuti pola serupa: baja dari sumber kedua mungkin membawa jejak karbon terwujud yang lebih tinggi, pertukaran yang dicatat program secara eksplisit alih-alih baru ditemukan dalam laporan keberlanjutan. Residual yang terlihat mengubah penerimaan risiko menjadi keputusan tata kelola yang sadar.
 
-**Risiko sekunder dan eksposur sisa tetap terlihat**: Respons menciptakan risikonya sendiri. Sumber ganda memperkenalkan varians kualitas antar pemasok, membutuhkan kapasitas inspeksi yang tidak dianggarkan rencana asli. Slot fabrikasi awal mengonsumsi arus kas lebih awal daripada profil pendanaan asumsi. Pemantauan mengawasi risiko lahir respons dan menambahkannya ke register dengan pemilik. Eksposur sisa setelah semua respons dilaporkan sebagai posisi risiko diterima yang didanai dewan melalui kontinjensi. Risiko keberlanjutan mengikuti pola sama: baja dari sumber kedua dapat membawa karbon embodied lebih tinggi, pertukaran yang dicatat program eksplisit bukan ditemukan dalam laporan keberlanjutannya. Sisa terlihat mengubah penerimaan risiko menjadi keputusan tata kelola.
+Nilailah visibilitas dengan memeriksa apakah risiko yang lahir dari respons dan paparan residual tampil di laporan yang sama dengan mitigasi.
 
-Nilailah visibilitas dari apakah risiko lahir respons dan eksposur sisa muncul dalam laporan sama seperti mitigasi.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk laporan status risiko dengan eksposur sisa serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Melacak risiko residual dan cadangan dana
 
-## Cara kerja dalam praktik
+Pantau risiko program banjir melalui kemajuan mitigasi lalu komunikasikan paparan revisi kepada dewan kota dan dewan program.
 
-Pantau risiko program banjir melalui kemajuan mitigasi dan komunikasikan eksposur revisi ke dewan kota dan dewan.
-
-1. Hitung ulang eksposur sisa per risiko dari kemajuan mitigasi aktual dan kedekatan pemicu.
-2. Lacak eksekusi respons, belanja terhadap eksposur pensiun, dan kesiapan aktivasi fallback.
-3. Laporkan dampak tujuan: penyelesaian musim dingin, perkiraan anggaran, tugas keselamatan, dengan keputusan dibutuhkan.
-4. Tambahkan risiko lahir respons seperti varians kualitas pemasok dan waktu arus kas ke register.
-5. Nyatakan eksposur diterima sisa dan basis kontinjensi untuk keputusan pendanaan dewan.
-6. Catat peluang terealisasi dengan bukti di samping ancaman dalam produk status sama.
+1. Hitung ulang paparan residual per risiko dari kemajuan mitigasi aktual dan kedekatan pemicu.
+2. Lacak eksekusi respons, belanja terhadap paparan yang ditutup, dan kesiapan aktivasi rencana cadangan.
+3. Laporkan dampak terhadap sasaran: penyelesaian musim dingin, prakiraan anggaran, kewajiban keselamatan, beserta keputusan yang dibutuhkan.
+4. Tambahkan risiko turunan respons seperti variasi kualitas pemasok dan waktu arus kas ke dalam register.
+5. Nyatakan paparan residual yang diterima serta dasar kontinjensi untuk keputusan pendanaan dewan.
+6. Catat peluang yang terealisasi disertai bukti berdampingan dengan ancaman dalam produk status yang sama.
 
 ```text
 risk status report (extract, month 15)
@@ -58,34 +73,87 @@ secondary: supplier quality variance, inspection resource added
 board decision: approve fallback envelope, winter date credibility restated
 ```
 
-Laporan menolak kenyamanan berbasis aktivitas. Uang mitigasi dibelanjakan tanpa kemajuan kualifikasi membuat eksposur tak berubah, dan status mengatakannya. Pensiun lonjakan membebaskan rasional kontinjensi yang dapat dialokasikan ulang dewan secara sadar. Pemicu tenaga kerja mendekati aktivasi dilaporkan dengan biaya fallbacknya sebelum pemicu menyala, agar dewan kota mendengar pertanyaan kredibilitas musim dingin saat opsi tetap ada. Risiko sekunder dari sumber ganda bergabung register segera, menjaga efek samping respons diatur.
+Laporan tersebut menolak kenyamanan berbasis aktivitas belaka. Uang mitigasi yang sudah dibelanjakan tanpa kemajuan kualifikasi membuat paparan tetap utuh, dan laporan status menyatakannya apa adanya. Penutupan risiko gelombang pasang membebaskan dasar kontinjensi yang dapat dialihkan dewan secara sadar. Pemicu tenaga kerja yang mendekati aktivasi dilaporkan bersama biaya cadangannya sebelum pemicu menyala, sehingga dewan kota mendengar persoalan kredibilitas musim dingin selagi opsi masih tersedia. Risiko sekunder dari pemasok ganda langsung masuk register, menjaga efek samping respons tetap terkendali.
 
-| Risiko | Posisi sisa | Keputusan dibutuhkan |
+| Risiko | Posisi residual | Keputusan dibutuhkan |
 |---|---|---|
-| Kegagalan baja | EMV sekitar 60000 tetap | Tahan slot fallback |
-| Revisi lonjakan | Pensiun dalam kontinjensi | Rasional alokasi ulang dicatat |
-| Kekurangan tenaga | Pemicu dekat, fallback 55000 | Setujui amplop |
+| Kegagalan pasokan baja | EMV sekitar 60000 tersisa | Tahan slot cadangan |
+| Revisi gelombang pasang | Ditutup di dalam kontinjensi | Dasar realokasi dicatat |
+| Kekurangan tenaga kerja | Pemicu dekat, cadangan 55000 | Setujui plafon dana |
 
-## Kesalahan umum
+## Kesalahan umum yang perlu dihindari
 
-- **Aktivitas sebagai kemajuan.** Upaya mitigasi dilaporkan sementara eksposur berdiri diam memproduksi jaminan palsu.
-- **Pemicu tanpa fallback.** Sinyal pra peringatan tanpa aktivasi pra disepakati membuang peringatan.
-- **Hitungan register sebagai komunikasi.** Pemangku kepentingan membutuhkan dampak tujuan, bukan total entri.
-- **Risiko sekunder tak terlihat.** Respons menciptakan eksposur baru tak terpantau berlipat diam diam.
-- **Sisa tersembunyi.** Dewan tidak dapat mendanai risiko diterima yang tidak dapat mereka lihat.
+- **Aktivitas dianggap kemajuan.** Upaya mitigasi yang dilaporkan sementara paparan tidak bergerak memproduksi keyakinan semu.
+- **Pemicu tanpa rencana cadangan.** Sinyal peringatan dini tanpa aktivasi yang disepakati sebelumnya menyia-nyiakan peringatan itu.
+- **Jumlah entri register dijadikan komunikasi.** Pemangku kepentingan membutuhkan dampak terhadap sasaran, bukan total baris register.
+- **Risiko sekunder tidak terlihat.** Respons yang memicu paparan baru tanpa pemantauan menumpuk secara diam-diam.
+- **Residual disembunyikan.** Dewan tidak dapat mendanai risiko diterima yang tidak dapat mereka lihat.
 
-## Fokus ujian
+```oca-lab
+{
+  "id": "pmp-l-bus-5b-risk-response",
+  "type": "branch",
+  "title": "Pilih strategi respons risiko yang tepat",
+  "prompt": "Pilih strategi yang cocok dengan setiap ancaman atau peluang.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "r1",
+  "nodes": {
+    "r1": {
+      "prompt": "Pemasok cloud pihak ketiga yang kritis berisiko tinggi gagal memperoleh sertifikasi regulasi. Anda beralih ke penyedia yang sudah tersertifikasi sebelum kontrak diberikan. Strategi apakah ini?",
+      "choices": [
+        {
+          "label": "Hindari (Avoid)",
+          "next": "r2",
+          "verdict": "best",
+          "outcome": "Ancaman dihilangkan",
+          "explain": "Mengubah rencana untuk menyingkirkan ancaman sepenuhnya adalah penghindaran risiko."
+        },
+        {
+          "label": "Terima (Accept)",
+          "verdict": "avoid",
+          "outcome": "Tidak sesuai dengan penghapusan aktif",
+          "explain": "Penerimaan tidak mengambil tindakan proaktif untuk menghilangkan ancaman."
+        }
+      ]
+    },
+    "r2": {
+      "prompt": "Anda melihat peluang menghemat biaya energi 20% dengan memakai wilayah hosting yang lebih berkelanjutan, asalkan tim Anda segera tersertifikasi. Strategi mana yang mempercepat perolehan hasil ini?",
+      "choices": [
+        {
+          "label": "Manfaatkan (Exploit) atau Tingkatkan (Enhance)",
+          "verdict": "best",
+          "outcome": "Menangkap peluang secara aktif",
+          "explain": "Exploit mengambil tindakan tegas agar peluang positif tersebut pasti terwujud."
+        },
+        {
+          "label": "Mitigasi (Mitigate)",
+          "verdict": "avoid",
+          "outcome": "Berlaku untuk ancaman, bukan peluang",
+          "explain": "Mitigasi menurunkan probabilitas atau dampak ancaman negatif."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Hitung ulang eksposur sisa dari kemajuan mitigasi setiap siklus.
-- Eksekusi respons dengan pemicu, fallback, dan belanja proporsional terhadap eksposur.
-- Komunikasikan risiko sebagai dampak pada tujuan dengan keputusan terlampir.
-- Lacak risiko sekunder dan eksposur sisa dalam produk status sama.
+:::predict Setelah memitigasi risiko gangguan vendor dengan menambah pemasok sekunder, tim mendapati integrasi dua pemasok menimbulkan bug ketidakcocokan skema baru. Jenis risiko apakah ini?
+Sebuah **risiko sekunder**: risiko baru yang tercipta langsung akibat menjalankan suatu respons risiko. Catat risiko sekunder beserta **risiko residual** yang tersisa di dalam register risiko segera, tunjuk pemiliknya, dan perbarui cadangan kontinjensi bila beralasan.
+:::
 
-## Ringkasan
+:::warning Periksa pemicu secara proaktif sebelum cadangan habis
+Rencana respons hanya bekerja jika ada yang mengawasi kondisi pemicunya. Tinjau pemicu prioritas tinggi dan laju pemakaian cadangan pada setiap rapat status, serta tutup risiko yang sudah kedaluwarsa secara bersih setelah jendela paparannya berlalu.
+:::
 
-- Pemantauan mengganti usia register dengan eksposur saat ini: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Mengeksekusi respons mencakup aktivasi kontinjensi dan fallback: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Status risiko dikomunikasikan sebagai dampak pada tujuan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Risiko sekunder dan eksposur sisa tetap terlihat: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan laporan status risiko dengan eksposur sisa dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Meninjau risiko residual dan sekunder
+
+Setiap respons risiko mengubah peta proyek. Setelah menjalankan mitigasi atau rencana kontinjensi, evaluasi seberapa besar **risiko residual** yang masih tertinggal dan apakah respons tersebut menimbulkan **risiko sekunder** (misalnya, beralih ke wilayah cloud baru yang menambah latensi atau pemeriksaan residensi data). Lacak penarikan cadangan terhadap sisa durasi proyek agar sponsor tidak pernah mendapati penyangga kontinjensi kosong di akhir eksekusi.
+
+Untuk tinjauan dewan kota berikutnya, pisahkan bukti dari prakiraan. Respons baja belum menurunkan EMV sekitar $60,000 karena sumber kedua masih tertinggal dua bulan; biaya yang dikeluarkan untuk kualifikasi bukanlah bukti berkurangnya paparan. Desain ulang gelombang pasang menambah $38,000, namun kontinjensi yang disetujui masih menampungnya, jadi catat biaya tersebut dan paparan yang berhasil ditutup sebagai dua fakta terpisah. Pemicu tenaga kerja tinggal satu bulan dari aktivasi. Bandingkan rencana cadangan pemisahan galangan senilai $55,000 dengan sasaran penyelesaian musim dingin sekarang, tetapkan pemilik persetujuan, dan catat tanggal pemeriksaan ulang pemicu berikutnya. Jika ambang batas terlampaui, aktifkan rencana cadangan yang telah disepakati sebelumnya sesuai kewenangannya; jangan menunggu rapat rutin berikutnya. Pada tinjauan selanjutnya, verifikasi bukti kualifikasi pemasok dan perbarui paparan residual sebelum menyatakan risiko baja telah membaik.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menghitung ulang paparan residual dari kemajuan mitigasi pada setiap siklus.
+- Mengeksekusi respons lengkap dengan pemicu, rencana cadangan, dan belanja yang proporsional terhadap paparan.
+- Mengomunikasikan risiko sebagai dampak terhadap sasaran beserta keputusan yang menyertainya.
+- Melacak risiko sekunder dan paparan residual dalam produk status yang sama.
+:::

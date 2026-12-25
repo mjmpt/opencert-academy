@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
 lang: id
 title: "Mengelola dan mengendalikan perubahan: komunikasi dan penutupan"
-summary: "Komunikasikan status perubahan, implementasikan perubahan disetujui, dan perbarui dokumentasi mencerminkan kenyataan."
+summary: "Mengomunikasikan status perubahan, menerapkan perubahan yang disetujui, serta memperbarui dokumentasi agar mencerminkan realitas."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Dewan perubahan proyek migrasi perpustakaan kini menyetujui perubahan setiap minggu, namun keluhan tetap bermunculan. Para pengusul tidak dapat melihat posisi proposal mereka saat ini. Sebuah permintaan integrasi jadwal yang sudah ditolak muncul kembali sebagai janji lisan di lorong yang dibuat oleh pemimpin tim yang bermaksud baik. Perubahan yang disetujui sudah sampai ke pemasok, tetapi manual operasi masih menjelaskan proses lama dan para pelatih mengajarkan layar aplikasi yang sudah tidak ada. Manajer proyek harus mengomunikasikan status perubahan secara terbuka, menerapkan perubahan yang disetujui secara tuntas termasuk dokumentasinya, dan menutup siklus agar penolakan benar-benar berarti ditolak serta persetujuan benar-benar dibangun, didokumentasikan, dan dilatihkan.
+:::
 
-Dewan perubahan migrasi perpustakaan sekarang menyetujui perubahan mingguan, namun keluhan tetap ada. Peminta tidak dapat melihat di mana usulan mereka berada. Permintaan integrasi jadwal ditolak muncul lagi sebagai janji koridor oleh pemimpin tim berniat baik. Perubahan disetujui mencapai pemasok tetapi manual operasi masih menggambarkan proses lama, dan pelatih mengajarkan layar yang tidak lagi ada. Manajer proyek (project manager) harus mengkomunikasikan status perubahan terlihat, mengimplementasikan perubahan disetujui lengkap termasuk dokumentasi, dan menutup loop agar ditolak berarti ditolak dan disetujui berarti dibangun, didokumentasikan, dan dilatih.
+## Mengomunikasikan perubahan yang disetujui dan menutup siklus
 
-## Hal yang perlu Anda ketahui
+### Status perubahan dikomunikasikan kepada pengusul dengan jelas
 
-### Status perubahan dikomunikasikan kepada peminta dengan nama
+**Status perubahan dikomunikasikan kepada pengusul dengan jelas**: Mengomunikasikan status usulan perubahan berarti setiap pengusul menerima hasil bertanggal: diterima, sedang dianalisis, disetujui dengan syarat, ditunda beserta alasan dan tanggal tinjauan ulang, atau ditolak beserta alasannya. Proyek perpustakaan menerbitkan buletin perubahan mingguan yang mencantumkan setiap catatan terbuka, tahapannya, serta tanggal keputusan berikutnya, lalu mengirimkannya ke pengusul dan tim terdampak. Keterbukaan mematikan janji lorong karena status resmi lebih mudah ditemukan daripada rumor. Permintaan yang ditolak mendapat alasan yang santun berbasis bukti dampak, sambil membuka peluang pengajuan ulang sebagai kandidat fase kedua bila relevan. Penolakan yang tidak dikomunikasikan membusuk menjadi lingkup bayangan (shadow scope), ketika tim diam-diam membangun hal yang ditolak oleh tata kelola.
 
-**Status perubahan dikomunikasikan kepada peminta dengan nama**: Mengkomunikasikan status perubahan diusulkan berarti setiap peminta menerima hasil bertanggal: diterima, dalam analisis, disetujui dengan syarat, ditunda dengan alasan dan tanggal peninjauan, atau ditolak dengan alasan. Proyek perpustakaan menerbitkan buletin perubahan mingguan mendaftar setiap catatan terbuka, tahapnya, dan tanggal keputusan berikutnya, dikirim kepada peminta dan tim terpengaruh. Visibilitas mematikan janji koridor karena status otoritatif lebih mudah ditemukan daripada rumor. Permintaan ditolak mendapat alasan sopan terikat bukti dampak, mengundang pengajuan ulang sebagai kandidat fase dua bila tepat. Penolakan tak dikomunikasikan membusuk menjadi lingkup bayangan, di mana tim diam diam membangun apa yang ditolak tata kelola.
-
-Nilailah komunikasi dari apakah setiap peminta dapat menyatakan tahap perubahan dan tanggal berikutnya dari buletin.
+Nilailah komunikasi dengan memeriksa apakah setiap pengusul dapat menyebutkan tahap perubahan dan tanggal berikutnya langsung dari buletin.
 
 ### Implementasi mencakup dokumentasi, pelatihan, dan konfigurasi
 
-**Implementasi mencakup dokumentasi, pelatihan, dan konfigurasi**: Mengimplementasikan perubahan disetujui mencakup lebih daripada kode atau konstruksi. Pembaruan dokumentasi, revisi materi pelatihan, baseline konfigurasi, dan prosedur dukungan semuanya membawa perubahan atau proyek menyerahkan sistem baru dibungkus instruksi lama. Kasus perpustakaan gagal tepat di sana: layar berubah, manual dan pelatihan tertinggal. Checklist implementasi per perubahan menamai setiap artefak untuk diperbarui dengan pemilik dan verifikasi. Verifikasi menggabungkan pengujian pengiriman dengan inspeksi dokumentasi, agar perubahan tidak dapat tertutup sementara pelatih mengajarkan layar tergantikan. Implementasi lengkap adalah yang membuat perubahan disetujui nyata di tangan pengguna bukan nyata hanya dalam catatan proyek.
+**Implementasi mencakup dokumentasi, pelatihan, dan konfigurasi**: Menerapkan perubahan yang disetujui mencakup lebih dari sekadar kode atau pekerjaan fisik. Pembaruan dokumentasi, revisi materi pelatihan, baseline konfigurasi, dan prosedur dukungan semuanya membawa perubahan tersebut; jika tidak, proyek menyerahkan sistem baru yang terbungkus petunjuk lama. Kasus perpustakaan gagal persis di titik ini: tampilan layar berubah, sedangkan manual dan pelatihan tertinggal. Daftar periksa implementasi untuk setiap perubahan menamai tiap artefak yang wajib diperbarui lengkap dengan pemilik dan verifikasinya. Verifikasi memadukan pengujian serahan dengan inspeksi dokumentasi, sehingga suatu perubahan tidak dapat ditutup selama pelatih masih mengajarkan layar yang sudah diganti. Implementasi yang tuntas menjadikan perubahan yang disetujui nyata di tangan pengguna, bukan sekadar nyata dalam catatan proyek.
 
-Nilailah implementasi dari apakah pembaruan dokumentasi, pelatihan, dan konfigurasi tertutup bersama pengiriman teknis.
+Nilailah implementasi dengan memeriksa apakah pembaruan dokumentasi, pelatihan, dan konfigurasi ditutup bersamaan dengan serahan teknis.
 
-### Dokumentasi mencerminkan perubahan di bawah kontrol versi
+### Dokumentasi mencerminkan perubahan di bawah kendali versi
 
-**Dokumentasi mencerminkan perubahan di bawah kontrol versi**: Memperbarui dokumentasi proyek mencerminkan perubahan berarti dokumen baseline, rencana, dan manual membawa kenyataan baru dengan kenaikan versi dan referensi perubahan. CR-014 muncul dalam riwayat versi jadwal, variasi kontrak tujuh, versi materi pelatihan tiga, dan lampiran manual operasi. Disiplin versi memungkinkan pembaca mana pun menjawab apa berubah, kapan, dan di bawah kewenangan mana. Disiplin versi juga melindungi proyek saat penerimaan, karena lingkup terserahkan terlacak ke perubahan disetujui bukan ingatan. Dokumentasi yang tertinggal implementasi bukan keterlambatan kecil; ia adalah kebenaran proyek kedua menyimpang yang akhirnya akan diikuti operasi ke kesalahan.
+**Dokumentasi mencerminkan perubahan di bawah kendali versi**: Memperbarui dokumentasi proyek agar mencerminkan perubahan berarti dokumen baseline, rencana, dan manual memuat realitas baru beserta kenaikan nomor versi serta rujukan perubahannya. CR-014 tercantum dalam riwayat versi jadwal, variasi kontrak tujuh, materi pelatihan versi tiga, dan lampiran manual operasi. Disiplin versi memungkinkan siapa pun menjawab apa yang berubah, kapan, dan di bawah kewenangan mana. Hal itu juga melindungi proyek saat serah terima, karena lingkup yang diserahkan tertelusur ke perubahan yang disetujui, bukan ke ingatan orang. Dokumentasi yang tertinggal dari implementasi bukanlah keterlambatan kecil; ia menciptakan kebenaran proyek kedua yang menyimpang yang kelak akan diikuti bagian operasi menuju kesalahan.
 
-Nilailah dokumentasi dari apakah artefak berubah mengutip catatan perubahan dan versi saat ini di mana mana pengguna melihat.
+Nilailah dokumentasi dengan memeriksa apakah artefak yang berubah mencantumkan catatan perubahan dan versi terkini di setiap tempat pengguna merujuknya.
 
-### Penutupan perubahan mengaudit seluruh rantai
+### Penutupan perubahan mengaudit seluruh rantai proses
 
-**Penutupan perubahan mengaudit seluruh rantai**: Menutup perubahan mengaudit rantai ujung ke ujung: tercatat saat tiba, dianalisis, diputuskan tingkat tepat, dikomunikasikan, diimplementasikan lengkap, didokumentasikan, dan diverifikasi. Audit triwulanan perpustakaan menyampel catatan tertutup dan menemukan keterlambatan pelatihan pada dua perubahan, yang menjadi perbaikan proses menambah verifikasi pelatihan ke checklist penutupan. Audit juga mengawasi lingkup bayangan: pekerjaan terserahkan tanpa catatan perubahan, janji koridor menjadi daging. Disiplin sunset penting saat fase berakhir mendekat, ketika tekanan menyelundupkan tambahan sebelum penutupan memuncak. Penutupan teraudit adalah yang memungkinkan proyek mengklaim lingkup akhirnya jujur saat serah terima, perubahan demi perubahan, ke persetujuan atau penolakan.
+**Penutupan perubahan mengaudit seluruh rantai proses**: Menutup perubahan berarti mengaudit seluruh rantai dari awal hingga akhir: dicatat saat tiba, dianalisis, diputuskan oleh tingkatan yang tepat, dikomunikasikan, diterapkan sepenuhnya, didokumentasikan, dan diverifikasi. Audit triwulanan proyek perpustakaan mengambil sampel catatan yang ditutup dan menemukan keterlambatan pelatihan pada dua perubahan, yang lalu mendorong perbaikan proses dengan menambahkan verifikasi pelatihan ke daftar periksa penutupan. Audit juga memburu lingkup bayangan: pekerjaan yang diserahkan tanpa catatan perubahan, yaitu janji lorong yang terwujud nyata. Disiplin menjelang akhir fase sangat penting saat tekanan untuk menyelipkan tambahan sebelum penutupan memuncak. Penutupan yang diaudit memungkinkan proyek menyatakan lingkup akhirnya secara jujur saat serah terima, perubahan demi perubahan, merujuk pada persetujuan atau penolakan resmi.
 
-Nilailah penutupan dari audit rantai tersampel dengan lingkup bayangan secara eksplisit dicari dan dilaporkan.
+Nilailah penutupan dengan memeriksa hasil audit sampel seluruh rantai yang secara eksplisit mencari dan melaporkan lingkup bayangan.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk buletin perubahan dan temuan audit penutupan serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Menjaga sinkronisasi baseline dan log
 
-Tutup celah komunikasi dan dokumentasi dalam kontrol perubahan migrasi perpustakaan.
+Tutup celah komunikasi dan dokumentasi dalam pengendalian perubahan migrasi perpustakaan.
 
-1. Terbitkan buletin perubahan mingguan dengan tahap, tanggal keputusan, dan hasil per peminta.
-2. Beri setiap permintaan ditolak respons beralasan bertanggal dengan rute fase dua mana pun dinyatakan.
-3. Tambahkan pembaruan dokumentasi, pelatihan, dan konfigurasi ke setiap checklist implementasi perubahan.
-4. Verifikasi implementasi dengan menguji pengiriman dan menginspeksi artefak diperbarui sebelum penutupan.
-5. Versikan semua dokumen diperbarui dengan referensi perubahan dalam jadwal, kontrak, manual, dan pelatihan.
-6. Audit perubahan tertutup triwulanan ujung ke ujung, termasuk pencarian lingkup bayangan tak tercatat.
+1. Terbitkan buletin perubahan mingguan berisi tahap, tanggal keputusan, dan hasil untuk setiap pengusul.
+2. Berikan tanggapan beralasan dan bertanggal untuk setiap permintaan yang ditolak beserta jalur kandidat fase kedua jika ada.
+3. Tambahkan pembaruan dokumentasi, pelatihan, dan konfigurasi ke dalam setiap daftar periksa implementasi perubahan.
+4. Verifikasi implementasi dengan menguji hasil serahan serta menginspeksi artefak yang diperbarui sebelum penutupan.
+5. Beri nomor versi pada semua dokumen yang diperbarui disertai rujukan perubahan dalam jadwal, kontrak, manual, dan pelatihan.
+6. Audit perubahan yang ditutup setiap kuartal dari hulu ke hilir, termasuk pencarian lingkup bayangan yang tidak tercatat.
 
 ```text
 change bulletin (extract, week 34)
@@ -57,34 +72,52 @@ CR-017 corridor promise item: no record found, returned to log by manager
 closure audit: 2 changes lagged training, checklist fix applied
 ```
 
-Buletin membuat status dapat ditemukan lebih cepat daripada rumor, yang merupakan uji operasional komunikasi. Janji koridor dinamai dan dikembalikan ke tata kelola tanpa teatrikal, mengajarkan tim di mana lingkup hidup. Verifikasi pelatihan bergabung checklist penutupan setelah audit menemukan keterlambatan, menunjukkan sistem kontrol memperbaiki dirinya. Setiap perubahan disetujui sekarang mendarat sebagai dibangun, didokumentasikan, dan diajarkan, yang merupakan satu satunya bentuk yang dialami pengguna.
+Buletin membuat status lebih cepat ditemukan daripada rumor, yang merupakan uji operasional bagi komunikasi. Janji lorong disebutkan secara jelas dan dikembalikan ke jalur tata kelola tanpa drama, mengajari tim tempat lingkup resmi berada. Verifikasi pelatihan masuk ke daftar periksa penutupan setelah audit menemukan ketertinggalan, menunjukkan sistem pengendalian mampu memperbaiki dirinya sendiri. Setiap perubahan yang disetujui kini hadir sebagai hasil yang dibangun, didokumentasikan, dan dilatihkan, yaitu satu-satunya bentuk yang benar-benar dirasakan pengguna.
 
-| Tahap perubahan | Audiens diberitahu | Artefak diperbarui |
+| Tahap perubahan | Audiens yang diberitahu | Artefak yang diperbarui |
 |---|---|---|
-| Disetujui | Peminta dan tim | Jadwal, kontrak, manual |
-| Ditunda | Peminta dengan alasan | Daftar kandidat fase 2 |
-| Diimplementasikan | Pelatih dan dukungan | Baseline pelatihan dan config |
+| Disetujui | Pengusul dan tim | Jadwal, kontrak, manual |
+| Ditunda | Pengusul disertai alasan | Daftar kandidat fase 2 |
+| Diterapkan | Pelatih dan tim dukungan | Baseline pelatihan dan konfigurasi |
 
-## Kesalahan umum
+## Jebakan praktis dalam pengiriman
 
-- **Antrean diam.** Peminta menebak status membangun lingkup bayangan di sekitar usulan tak terjawab.
-- **Janji koridor dihormati informal.** Lingkup verbal memintas analisis dampak dan pendanaan seluruhnya.
-- **Kode tanpa dokumentasi.** Pengguna mengikuti manual lama mengubah pengiriman baru menjadi kesalahan operasional.
-- **Keterlambatan dokumentasi ditoleransi.** Kebenaran menyimpang menjamin seseorang akhirnya mengoperasikan versi salah.
-- **Penutupan tanpa audit.** Rantai tak tersampel menyembunyikan keterlambatan pelatihan dan lingkup bayangan sampai serah terima.
+- **Antrean senyap.** Pengusul yang menebak-nebak status akan membangun lingkup bayangan di sekitar proposal yang tak terjawab.
+- **Janji lorong dipenuhi secara informal.** Lingkup lisan melewati analisis dampak dan pendanaan sepenuhnya.
+- **Kode tanpa dokumentasi.** Pengguna yang mengikuti manual lama mengubah serahan baru menjadi kesalahan operasional.
+- **Ketertinggalan dokumentasi ditoleransi.** Kebenaran ganda menjamin seseorang pada akhirnya mengoperasikan versi yang salah.
+- **Penutupan tanpa audit.** Rantai yang tidak disampel menyembunyikan ketertinggalan pelatihan dan lingkup bayangan hingga serah terima.
 
-## Fokus ujian
+:::predict Setelah CCB menyetujui perpanjangan jadwal dua minggu untuk pembaruan regulasi, satu vendor tetap mengirim berdasarkan tanggal lama dan menimbulkan biaya percepatan yang sebenarnya dapat dihindari. Kegagalan apa yang menyebabkannya?
+Penutupan perubahan yang tidak tuntas. Setiap perubahan yang disetujui harus memperbarui **seluruh** baseline, kontrak, jadwal, dan register risiko yang terdampak, diikuti komunikasi terarah yang memastikan konfirmasi penerimaan dari setiap tim internal maupun pemasok eksternal terdampak.
+:::
 
-- Komunikasikan tahap, hasil, dan tanggal berikutnya kepada setiap peminta mingguan.
-- Implementasikan perubahan lengkap: pengiriman, dokumentasi, pelatihan, dan konfigurasi bersama.
-- Versikan dokumen diperbarui dengan referensi perubahan yang dapat dilacak pengguna.
-- Audit rantai penuh saat penutupan, berburu lingkup bayangan eksplisit.
+:::warning Arsipkan pula perubahan yang ditolak dan ditunda
+Menyimpan alasan yang rapi untuk permintaan perubahan yang ditolak atau ditunda mencegah tim memperdebatkan ulang usulan yang sama di setiap sprint serta menjaga keterlacakan audit yang utuh selama tinjauan proyek.
+:::
 
-## Ringkasan
+### Menyinkronkan artefak setelah persetujuan
 
-- Status perubahan dikomunikasikan kepada peminta dengan nama: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Implementasi mencakup dokumentasi, pelatihan, dan konfigurasi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Dokumentasi mencerminkan perubahan di bawah kontrol versi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Penutupan perubahan mengaudit seluruh rantai: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan buletin perubahan dan temuan audit penutupan dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Setelah suatu keputusan dicatat, jalankan penyisiran cepat terhadap artefak mulai dari baseline lingkup, kamus WBS, jadwal, baseline biaya, register risiko, log pengadaan, hingga rencana komunikasi. Pastikan setiap vendor hilir dan pimpinan internal mengonfirmasi target tanggal terbaru secara tertulis. Menutup lingkaran komunikasi dengan bersih mengubah pemungutan suara dewan menjadi eksekusi terkoordinasi, bukan rencana paralel yang saling bertabrakan.
+
+### Pemeriksaan cepat di lingkungan prediktif, agile, dan hybrid
+
+Pada ujian Juli 2026, jawaban yang kuat secara konsisten mengikuti tiga kebiasaan disiplin tanpa memandang metodologinya. Pertama, verifikasi fakta terkini di dalam artefak yang relevan (register, baseline, backlog, dasbor, atau kontrak) sebelum mengeskalasi atau mengubah arah. Kedua, pilih respons yang kolaboratif, transparan, dan proporsional yang melibatkan pemilik akuntabel yang tepat alih-alih mengeluarkan arahan sepihak. Ketiga, timbang dampak hilir pada lingkup, jadwal, biaya, kualitas, risiko, keberlanjutan, dan kewajiban AI yang bertanggung jawab, lalu perbarui catatan terdampak setelah keputusan dibuat agar seluruh pemangku kepentingan tetap selaras pada kebenaran terverifikasi.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengomunikasikan tahap, hasil, dan tanggal berikutnya kepada setiap pengusul setiap minggu.
+- Menerapkan perubahan secara tuntas: serahan, dokumentasi, pelatihan, dan konfigurasi bersama-sama.
+- Memberi nomor versi pada dokumen yang diperbarui dengan rujukan perubahan yang dapat ditelusuri pengguna.
+- Mengaudit seluruh rantai saat penutupan sambil secara eksplisit memburu lingkup bayangan.
+:::
+
+
+### Tutup lingkaran komunikasi minggu ke-34
+
+Pada batas waktu buletin minggu ke-34, pemilik perubahan mencocokkan setiap status dengan catatan keputusan yang ditandatangani. CR-014 disetujui sebagai irisan lingkup yang diperkecil untuk dikirim pada minggu ke-37. Buletin menyebutkan pengusul, batas lingkup yang disetujui, pemilik pengiriman, titik pemeriksaan penerimaan berikutnya, dan versi pelatihan yang akan diterbitkan. Buletin itu tidak menyiratkan bahwa pemuatan data historis yang dikecualikan ikut disetujui. Product owner dan pimpinan pemasok mengonfirmasi lingkup serta target yang sama dalam catatan proyek. Jika surat perintah kerja pemasok masih mencantumkan modul penuh, pemilik perubahan menandai ketidaksesuaian tersebut sebelum pekerjaan berlanjut.
+
+CR-016 tetap berstatus ditunda sebagai kandidat fase kedua dengan tinjauan ulang pada bulan kedua. Status "ditunda" tidak memberi wewenang untuk pekerjaan desain ataupun pembangunan. Pengusul menerima alasan, tanggal tinjauan ulang, dan bukti yang diperlukan untuk mempertimbangkannya kembali. CR-017 adalah janji lorong tanpa entri di register. Manajer mencatat permintaan yang baru ditemukan tersebut demi keterlacakan, memberi tahu tim bahwa tidak ada pekerjaan yang diotorisasi, dan meneruskannya untuk analisis dampak normal. Catatan tidak boleh melabeli butir itu disetujui semata-mata karena seseorang sempat membuat komitmen lisan.
+
+Audit penutupan menemukan dua perubahan yang pembaruan pelatihannya tertinggal. Untuk masing-masing perubahan, pemilik pelatihan mencatat versi lama, kelompok peserta terdampak, tanggal perbaikan, dan bukti bahwa materi revisi telah diterbitkan. Pemilik perubahan memverifikasi manual, konfigurasi, pelatihan, instruksi pemasok, dan bukti penerimaan yang berlaku bagi perubahan tersebut. Suatu perubahan hanya ditutup apabila artefak wajib serta komunikasi penggunanya tuntas atau pengecualian berwenang telah dicatat. Audit berikutnya memeriksa apakah daftar periksa yang direvisi berhasil menangkap celah serupa.
+
+Nomor minggu, ID perubahan, dan sampel audit merupakan fakta kasus ilustratif. Halaman publik PMI mengenai [panduan praktik tata kelola](https://www.pmi.org/standards/governance) menyajikan konteks tata kelola umum; panduan tersebut tidak mewajibkan irama buletin maupun daftar periksa penutupan ini.

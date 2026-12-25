@@ -1,92 +1,182 @@
 ---
 id: pmp-l-bus-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-5]
 lang: pl
 title: "Planowanie i zarządzanie ryzykiem: identyfikacja i analiza"
-summary: "Identyfikuj ryzyka, analizuj ich prawdopodobieństwo i wpływ oraz aktualizuj odpowiedzi w rejestrze ryzyk."
+summary: "Identyfikuj ryzyka, analizuj prawdopodobieństwo i wpływ oraz utrzymuj reakcje w rejestrze ryzyk."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Program bariery przeciwpowodziowej dla nadmorskiego miasta ma rejestr ryzyk ostatnio zaktualizowany przy zatwierdzeniu, dziewięć miesięcy temu. Od tego czasu spółka siostrzana dostawcy stali weszła w stan upadłości, nowe dane o spiętrzeniach sztormowych podniosły projektowe poziomy wody, a wybory do rady miasta zmieniły polityczną gotowość do zamykania dróg. Rejestr nadal wymienia ogólne ryzyko pogodowe bez właścicieli. Kierownik programu musi odbudować identyfikację ryzyk na podstawie bieżących warunków, przeanalizować ryzyka ilościowo w stopniu wystarczającym do ustalenia priorytetów, opracować plan zarządzania ryzykiem oraz realizować reakcje wytrzymujące zderzenie z zakupami i polityką.
+:::
 
-Program budowy bariery przeciwpowodziowej dla nadmorskiego miasta ma rejestr ryzyk, który ostatnio zaktualizowano podczas zatwierdzania projektu, dziewięć miesięcy temu. Od tego czasu dostawca stali ogłosił upadłość swojej spółki siostrzanej, nowe dane dotyczące spiętrzeń sztormowych podniosły projektowane poziomy wody, a wybory do rady miasta zmieniły polityczne podejście do zamykania dróg. Rejestr nadal wymienia ogólne ryzyko pogodowe bez przypisanych właścicieli. Kierownik programu musi ponownie zidentyfikować ryzyka na podstawie aktualnych warunków, przeprowadzić analizę ilościową wystarczającą do ustalenia priorytetów, opracować plan zarządzania ryzykiem i wdrożyć odpowiedzi, które sprawdzą się w realiach zakupów i polityki.
+## Identyfikowanie i analizowanie ryzyk projektowych
 
-## Co trzeba wiedzieć
+### Identyfikacja opiera się na bieżących dowodach, a nie pamięci z okresu zatwierdzania
 
-### Identyfikacja opiera się na aktualnych dowodach, a nie wspomnieniach z czasu zatwierdzenia
+**Identyfikacja opiera się na bieżących dowodach, a nie pamięci z okresu zatwierdzania**: Identyfikowanie ryzyk oznacza świeże skanowanie projektu: przyczyny wewnętrzne, zagrożenia zewnętrzne, dostawców, regulacje, otoczenie oraz założenia, które wygasły. Program przeciwpowodziowy dodaje koncentrację dostaw stali po upadłości spółki siostrzanej, skorygowane poziomy spiętrzeń unieważniające założenia projektowe oraz politykę rady wpływającą na pozwolenia na zamknięcia. Metody identyfikacji łączą listy kontrolne z minionych programów, warsztaty ze specjalistami, przeglądy założeń oraz wywiad o dostawcach. Każde ryzyko formułuje się jako przyczynę, zdarzenie i skutek: ponieważ dostawy stali są skoncentrowane, upadek dostawcy mógłby opóźnić produkcję bariery o miesiące. Sformułowanie z przyczyną ma znaczenie, ponieważ reakcje uderzają w przyczyny, podczas gdy opis samego zdarzenia zaprasza do biernej nadziei. Świeża identyfikacja na bramkach zastępuje rejestr z okresu zatwierdzania, który po cichu przestał opisywać projekt.
 
-**Identyfikacja opiera się na aktualnych dowodach, a nie wspomnieniach z czasu zatwierdzenia**: Identyfikacja ryzyk wymaga ponownego zbadania projektu: jego przyczyn wewnętrznych, zagrożeń zewnętrznych, dostawców, regulacji, środowiska oraz założeń, które straciły aktualność. W programie przeciwpowodziowym należy uwzględnić koncentrację dostaw stali po upadłości spółki siostrzanej, nowe poziomy spiętrzeń, które unieważniają założenia projektowe, oraz politykę rady miasta wpływającą na pozwolenia na zamykanie dróg. Metody identyfikacji obejmują listy kontrolne z wcześniejszych programów, warsztaty ze specjalistami, przeglądy założeń i informacje o dostawcach. Każde ryzyko opisuj jako przyczynę, zdarzenie i skutek: ponieważ dostawy stali są skoncentrowane u jednego dostawcy, jego upadłość może opóźnić produkcję bariery o wiele miesięcy. Wskazanie przyczyny ma znaczenie, ponieważ odpowiedzi przeciwdziałają przyczynom, a samo opisanie zdarzenia zachęca do biernego liczenia na szczęście. Ponowna identyfikacja przy kluczowych punktach kontrolnych zastępuje rejestr z czasu zatwierdzenia, który po cichu przestał opisywać projekt.
-
-Oceń identyfikację, sprawdzając, czy każde ryzyko opisuje przyczynę, zdarzenie i skutek na podstawie aktualnych dowodów.
+Oceń identyfikację po tym, czy każde ryzyko określa przyczynę, zdarzenie i skutek na podstawie bieżących dowodów.
 
 ### Analiza ustala priorytety według prawdopodobieństwa, wpływu i ekspozycji
 
-**Analiza ustala priorytety według prawdopodobieństwa, wpływu i ekspozycji**: Analiza ryzyk przypisuje prawdopodobieństwo i wpływ, aby ustalić kolejność uwagi, a następnie określa ekspozycję liczbowo tam, gdzie decyzje dotyczą pieniędzy. Prawdopodobieństwo awarii dostaw stali wynosi 30 procent, a jej skutek kosztowy to 200 000, więc oczekiwana wartość pieniężna wynosi 60 000. Prawdopodobieństwo opóźnienia drenażu to 20 procent, a skutek kosztowy 50 000, zatem wartość wynosi 10 000. Łączna wyceniona ekspozycja w wysokości 70 000 stanowi podstawę rozmowy o rezerwie, popartą obliczeniami zamiast przymiotnikami. Ocena jakościowa służy pozostałej części rejestru: zmiana poziomu spiętrzeń ma duży wpływ, ponieważ dotyczy projektu, pozwoleń i obowiązków w zakresie bezpieczeństwa publicznego. Analiza oddziela też zagrożenia od szans, ponieważ zmienione zasady finansowania mogą sprzyjać przyspieszeniu zakupów. Ranking kieruje budżety odpowiedzi na ryzyka według ekspozycji, a nie według tego, który właściciel najdłużej argumentuje.
+**Analiza ustala priorytety według prawdopodobieństwa, wpływu i ekspozycji**: Analiza ryzyk punktuje prawdopodobieństwo i wpływ, aby uszeregować uwagę, a następnie kwantyfikuje ekspozycję tam, gdzie w ślad za nią idą decyzje pieniężne. Awaria dostaw stali przy trzydziestu procentach prawdopodobieństwa ze skutkiem kosztowym 200 000 $ daje oczekiwaną wartość pieniężną (EMV) równą 60 000 $. Opóźnienie drenażu przy dwudziestu procentach ze skutkiem 50 000 $ daje 10 000 $. Łączna wyceniona ekspozycja 70 000 $ informuje rozmowy o rezerwie arytmetyką zamiast przymiotnikami. Ocena jakościowa obsługuje szerszy rejestr: rewizja poziomu spiętrzeń uzyskuje wysoki wpływ, ponieważ dotyka projektu, pozwoleń i obowiązków bezpieczeństwa publicznego. Analiza oddziela również zagrożenia od szans, ponieważ zmienione zasady finansowania mogą sprzyjać przyspieszonym zakupom. Uszeregowana analiza kieruje budżety reakcji ku ekspozycji, a nie ku właścicielowi ryzyka, który argumentuje najdłużej.
 
-Oceń analizę, sprawdzając, czy zapisano prawdopodobieństwo, wpływ, ekspozycję i oczekiwaną wartość pieniężną oraz obliczono sumę tam, gdzie chodzi o środki finansowe.
+Oceń analizę po tym, czy prawdopodobieństwo, wpływ, ekspozycja oraz EMV są zapisane i zsumowane tam, gdzie w grę wchodzą pieniądze.
 
-### Odpowiedzi dobiera się do każdego ryzyka i przypisuje do nich właścicieli oraz wyzwalacze
+### Reakcje dobiera się dla każdego ryzyka z właścicielami i wyzwalaczami
 
-**Odpowiedzi dobiera się do każdego ryzyka i przypisuje do nich właścicieli oraz wyzwalacze**: Odpowiedzi na zagrożenia obejmują unikanie, przeniesienie, łagodzenie i akceptację. Wybiera się je według efektywności kosztowej i możliwości kontroli. Koncentrację dostaw stali można ograniczyć przez zakwalifikowanie dwóch źródeł dostaw i wcześniejsze zarezerwowanie terminów produkcji, a zaakceptowane ryzyko resztkowe uwzględnić w rezerwie. Ryzyko wynikające z nowych danych o spiętrzeniach należy ograniczyć, weryfikując projekt względem nowych poziomów, zanim produkcja zostanie zablokowana. Ryzyko polityczne związane z pozwoleniami można częściowo przenieść dzięki wczesnym rozmowom z radą miasta i umowie prawnej określającej terminy zamknięć. Każda odpowiedź zawiera właściciela, wyzwalacz lub termin, koszt i ekspozycję resztkową po zastosowaniu działań. Odpowiedzi na szanse opierają się na podobnej logice: można wykorzystać przyspieszone finansowanie, wcześniej ustalając ceny stali. Odpowiedzi bez właścicieli są życzeniami, a życzenia zapełniają rejestry, które wyglądają na zarządzane, podczas gdy ekspozycja rośnie bez kontroli.
+**Reakcje dobiera się dla każdego ryzyka z właścicielami i wyzwalaczami**: Reakcje na ryzyko w przypadku zagrożeń obejmują unikanie, przeniesienie, łagodzenie oraz akceptację, dobierane według efektywności kosztowej i kontroli. Koncentrację stali łagodzi się przez kwalifikację dwóch źródeł oraz wczesne rezerwacje produkcji, z zaakceptowaną ekspozycją rezydualną wycenioną w rezerwie. Ryzyko danych o spiętrzeniach łagodzi się przez przegląd projektu pod kątem nowych poziomów przed zablokowaniem produkcji. Ryzyko polityczne pozwoleń przenosi się częściowo przez wczesne uzgodnienia z radą oraz umowę prawną dotyczącą okien zamknięć. Każda reakcja niesie właściciela, wyzwalacz lub moment działania, koszt oraz ekspozycję rezydualną po działaniu. Reakcje na szanse odzwierciedlają tę samą logikę: wykorzystać przyspieszone finansowanie przez wcześniejsze zablokowanie cen stali. Reakcje bez właścicieli są życzeniami, a życzenia zapełniają rejestry wyglądające na zarządzane, gdy ekspozycja rośnie bez nadzoru.
 
-Oceń odpowiedzi, sprawdzając, czy dla każdego ryzyka zapisano strategię, właściciela, termin lub wyzwalacz, koszt i ekspozycję resztkową.
+Oceń reakcje po tym, czy strategia, właściciel, termin wyzwalacza, koszt i ekspozycja rezydualna są zapisane dla każdego ryzyka.
 
-### Rejestr i plan są utrzymywane jako bieżące narzędzia
+### Rejestr i plan utrzymuje się jako żywe instrumenty
 
-**Rejestr i plan są utrzymywane jako bieżące narzędzia**: Plan zarządzania ryzykiem określa role, częstotliwość przeglądów, skale ocen, budżety i raporty wykorzystywane w pracy z ryzykiem. Utrzymywanie rejestru oznacza comiesięczne przeglądy na poziomie programu, aktualizacje po zdarzeniach, gdy zmienia się sytuacja dostawców lub regulacje, oraz wycofywanie ryzyk, które minęły albo zmaterializowały się jako problemy. Podobnie jak słabe praktyki związane z bezpieczeństwem IT w innych programach, ryzyka w rejestrze zmieniają się w fikcję, jeśli brakuje rytmu przeglądów. Komunikacja statusu przekazuje radzie miasta informacje o największych ekspozycjach i postępach w odpowiedziach, tak jak w przypadku przeszkód omawianych w poprzedniej lekcji. Utrzymywany rejestr odróżnia zarządzanie ryzykiem jako zdolność projektu od zarządzania ryzykiem jako segregatora do zatwierdzenia, którego nikt już nie otwiera.
+**Rejestr i plan utrzymuje się jako żywe instrumenty**: Opracowanie planu zarządzania ryzykiem określa role, rytm przeglądów, skale ocen, budżety oraz raporty dla pracy z ryzykiem. Utrzymywanie rejestru oznacza comiesięczny przegląd na poziomie programu, aktualizacje wywołane zdarzeniami przy ruchach dostawców lub regulacji oraz zamykanie ryzyk, które minęły albo zmaterializowały się jako problemy. Słabsze ryzyka typu bezpieczeństwa IT w innych programach podlegają temu samemu schematowi: wpisy w rejestrze zamieniają się w fikcję bez rytmu przeglądów. Komunikacja statusu przekazuje zarządowi główne ekspozycje wraz z postępem reakcji, odzwierciedlając praktykę przeszkód z poprzedniej lekcji. Utrzymywany rejestr stanowi różnicę między zarządzaniem ryzykiem jako zdolnością projektu a zarządzaniem ryzykiem jako segregatorem zatwierdzeniowym, którego nikt więcej nie otwiera.
 
-Oceń utrzymanie rejestru, sprawdzając, czy regularne przeglądy aktualizują wpisy, wycofują nieaktualne ryzyka i przekazują najważniejsze ekspozycje kierownictwu.
+Oceń utrzymanie po tym, czy regularne przeglądy aktualizują wpisy, wycofują martwe ryzyka i raportują główne ekspozycje w górę.
 
-Weryfikacja wymaga nowej obserwacji, a nie przypomnienia sobie właśnie wykonanej czynności. Otwórz ponownie przebudowany rejestr ryzyk z rankingiem według oczekiwanej wartości pieniężnej, a następnie porównaj wcześniejszą wartość, podjętą decyzję i wartość po zmianie w tych samych polach. Sprawdź również trwałość skutku, nie tylko wynik bezpośrednio po działaniu: umowa zapisana w złym miejscu, zmieniona data, której nie uwzględniono we wspólnym harmonogramie, albo notatka o interesariuszu przypisana do niewłaściwej grupy przejdą pobieżną kontrolę, ale zostaną wykryte podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodną odpowiedź w dowód, a scenariuszowe pytania premiują dowody, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Punktowanie prawdopodobieństwa, wpływu i wyzwalaczy
 
-## Jak to działa w praktyce
+Odbuduj identyfikację ryzyk bariery przeciwpowodziowej, analizę, reakcje oraz rytm utrzymania.
 
-Odtwórz identyfikację ryzyk, analizę i odpowiedzi dla bariery przeciwpowodziowej oraz ustal rytm ich przeglądu.
-
-1. Ponownie zidentyfikuj ryzyka, uwzględniając dostawców, dane projektowe, politykę, regulacje, pogodę i nieaktualne założenia.
-2. Opisuj każde ryzyko jako przyczynę, zdarzenie i skutek, przypisując odpowiedzialnego właściciela.
-3. Oceń prawdopodobieństwo i wpływ, oblicz oczekiwaną wartość pieniężną dla ryzyk z wyceną i uszereguj je według ekspozycji.
-4. Dla każdego ryzyka wybierz unikanie, przeniesienie, łagodzenie albo akceptację, wskazując wyzwalacze, koszty i wartości resztkowe.
-5. Opracuj plan zarządzania ryzykiem: role, częstotliwość przeglądów, skale, budżety i raportowanie radzie miasta.
-6. Ustal comiesięczne i uruchamiane zdarzeniami przeglądy rejestru, wycofując ryzyka, które minęły lub się zmaterializowały.
+1. Przeprowadź świeżą identyfikację wśród dostawców, danych projektowych, polityki, regulacji, pogody i wygasłych założeń.
+2. Sformułuj każde ryzyko jako przyczynę, zdarzenie i skutek wraz z odpowiedzialnym właścicielem.
+3. Oceń prawdopodobieństwo i wpływ, oblicz EMV dla ryzyk wycenianych oraz uszereguj według ekspozycji.
+4. Wybierz unikanie, przeniesienie, łagodzenie lub akceptację dla każdego ryzyka z wyzwalaczami, kosztami i wartościami rezydualnymi.
+5. Napisz plan zarządzania ryzykiem: role, rytm, skale, budżety i raportowanie dla zarządu.
+6. Ustaw comiesięczne oraz uruchamiane zdarzeniami przeglądy rejestru, wycofując pozycje minione i zmaterializowane.
 
 ```text
-fragment rejestru ryzyk (odtworzony, miesiąc 9)
-R-03 awaria dostawcy stali: 30 procent x 200000 = oczekiwana wartość 60000, łagodzenie przez dwa źródła dostaw
-R-07 opóźnienie drenażu: 20 procent x 50000 = oczekiwana wartość 10000, łagodzenie przez zmianę kolejności prac
-łączna wyceniona oczekiwana wartość: 70000, podstawa rozmowy o rezerwie
-R-11 zmienione poziomy spiętrzeń: duży wpływ, przegląd projektu przed produkcją
-R-14 polityczne uwarunkowania pozwoleń na zamknięcie: przeniesienie przez umowę z radą miasta, właściciel: sponsor
-częstotliwość przeglądów: co miesiąc na poziomie programu, a po informacjach o dostawcy także w reakcji na zdarzenia
+risk register extract (rebuilt, month 9)
+R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
+R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
+total priced EMV: 70000, contingency discussion basis
+R-11 surge levels revised: impact high, design review before fabrication
+R-14 closure permit politics: transfer via council agreement, owner sponsor
+review cadence: monthly programme, event driven on supplier news
 ```
 
-Odtworzony rejestr wycenia to, co rada miasta musi sfinansować, i ustala kolejność działań zespołu. Oczekiwana wartość pieniężna zmienia koncentrację dostaw stali z obawy w ekspozycję 60 000, którą można ograniczyć działaniem o koszcie dającym się uczciwie porównać. Opisanie przyczyn wskazuje interwencje: dwa źródła dostaw przeciwdziałają koncentracji, a przegląd projektu nieaktualnym założeniom dotyczącym spiętrzeń. Comiesięczne przeglądy i wyzwalacze zdarzeniowe sprawiają, że rejestr nadal opisuje aktualny projekt, a nie okoliczności z czasu zatwierdzania.
+Odbudowany rejestr wycenia to, co zarząd musi sfinansować, i szereguje, na czym zespół musi zadziałać najpierw. Oczekiwana wartość pieniężna przekształca koncentrację stali ze zmartwienia w ekspozycję 60 000 $ z działaniem łagodzącym, którego koszt można uczciwie porównać. Sformułowanie przyczynowe odsłania interwencje: dwa źródła uderzają w koncentrację, przegląd projektu uderza w nieaktualne założenia spiętrzeń. Comiesięczny rytm wraz z wyzwalaczami zdarzeniowymi sprawiają, że rejestr opisuje bieżący projekt zamiast ceremonii zatwierdzania.
 
-| Ryzyko | Ekspozycja | Odpowiedź |
+| Ryzyko | Ekspozycja | Reakcja |
 |---|---|---|
-| Awaria dostawcy stali | Oczekiwana wartość 60000 | Łagodzenie przez dwa źródła dostaw |
-| Poziomy spiętrzeń | Duży wpływ na projekt | Łagodzenie przez wcześniejszy przegląd |
-| Polityczne uwarunkowania pozwoleń | Zagrożenie dla harmonogramu | Przeniesienie przez umowę |
+| Awaria dostaw stali | EMV 60 000 $ | Łagodzić dwoma źródłami |
+| Poziomy spiętrzeń | Wysoki wpływ na projekt | Łagodzić najpierw przeglądem |
+| Polityka pozwoleń | Zagrożenie harmonogramu | Przenieść przez umowę |
 
-## Częste pułapki
+## Pułapki realizacyjne do obserwacji
 
-- **Rejestry z czasu zatwierdzenia.** Nieaktualne ryzyka opisują projekt, który już nie istnieje.
-- **Opis samego zdarzenia.** Bez przyczyn odpowiedzi nie mają na co oddziaływać.
-- **Analiza oparta na przymiotnikach.** Określenia „duże” i „groźne” bez prawdopodobieństwa ani oczekiwanej wartości pieniężnej nie pomagają ustalać budżetów.
-- **Odpowiedzi bez właścicieli.** Strategie bez przypisanych osób są tylko życzeniami zapisanymi jako działania zarządcze.
-- **Rejestr, którego się nie przegląda.** Comiesięczny rytm odróżnia narzędzie od segregatora.
+- **Rejestry z okresu zatwierdzania.** Nieaktualne ryzyka opisują projekt, który już nie istnieje.
+- **Sformułowanie samego zdarzenia.** Bez przyczyn reakcje nie mają w co uderzyć.
+- **Analiza przymiotnikowa.** „Wysokie” i „groźne” bez prawdopodobieństwa lub EMV nie potrafi uszeregować budżetów.
+- **Reakcje bez właścicieli.** Strategie przypisane nikomu są życzeniami złożonymi jako zarządzanie.
+- **Rejestr nieprzeglądany nigdy.** Comiesięczny rytm stanowi różnicę między instrumentem a segregatorem.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "pmp-l-bus-5-risk-lifecycle",
+  "mode": "flow",
+  "platform": "PMI Risk Management",
+  "title": "Kompleksowy przebieg zarządzania ryzykiem projektu",
+  "caption": "Identyfikowanie, punktowanie, ustalanie priorytetów i planowanie reakcji zarówno dla zagrożeń, jak i dla szans.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identyfikacja ryzyk",
+      "sub": "Zagrożenia i szanse"
+    },
+    {
+      "id": "qual",
+      "label": "Analiza jakościowa",
+      "sub": "Punktacja Prawd. \u00d7 Wpływ"
+    },
+    {
+      "id": "resp",
+      "label": "Planowanie reakcji",
+      "sub": "Właściciel i wyzwalacze"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorowanie i przegląd",
+      "sub": "Ryzyka rezydualne i nowe"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Wczesna identyfikacja",
+      "note": "Wydobywaj ryzyka przez warsztaty, listy kontrolne, założenia, zależności AI oraz skany zewnętrzne.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analiza i priorytety",
+      "note": "Oceniaj prawdopodobieństwo, wpływ i pilność, aby skupić uwagę na pozycjach o wysokiej ekspozycji.",
+      "activeNodes": [
+        "qual"
+      ]
+    },
+    {
+      "label": "3. Przypisanie reakcji",
+      "note": "Wskaż jednego właściciela ryzyka, konkretną strategię reakcji, warunek wyzwalacza oraz rezerwę na nieprzewidziane zdarzenia w razie potrzeby.",
+      "activeNodes": [
+        "resp"
+      ]
+    },
+    {
+      "label": "4. Ciągłe monitorowanie",
+      "note": "Wracaj do rejestru ryzyk na regularnych spotkaniach, aby wycofywać zamknięte ryzyka i wyłapywać ryzyka wtórne.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identyfikuj ryzyka na nowo jako przyczynę, zdarzenie i skutek, przypisując im właścicieli.
-- Analizuj prawdopodobieństwo, wpływ i ekspozycję, a gdy chodzi o pieniądze, obliczaj oczekiwaną wartość pieniężną.
-- Dobieraj odpowiedzi do każdego ryzyka, wskazując wyzwalacze, koszty i ekspozycję resztkową.
-- Utrzymuj rejestr według ustalonego rytmu i raportuj kierownictwu najważniejsze ekspozycje.
+:::predict Zespół identyfikuje 45 potencjalnych ryzyk na warsztatach otwierających i natychmiast prosi sponsora o budżet rezerwy pokrywający wszystkie 45. Dlaczego jest to przedwczesne?
+Przeprowadź najpierw jakościową (a tam, gdzie to uzasadnione, ilościową) analizę ryzyka, aby ustalić priorytety według prawdopodobieństwa, wpływu, bliskości czasowej i pilności. Skoncentruj budżety reakcji i uwagę właścicieli na ryzykach o wysokiej ekspozycji zamiast rozpraszać wysiłek równomiernie po błahych pozycjach.
+:::
 
-## Podsumowanie
+:::warning Uwzględniaj szanse obok zagrożeń
+Zarządzanie ryzykiem nie jest wyłącznie defensywne. Rozmyślnie skanuj pod kątem pozytywnych szans (takich jak wielokrotnego użytku narzędzia AI, rabaty na niskoemisyjną infrastrukturę czy równoległe synergie dostawców), które potrafią przyspieszyć wartość lub obniżyć całkowity koszt cyklu życia.
+:::
 
-- Identyfikacja opiera się na aktualnych dowodach, a nie wspomnieniach z czasu zatwierdzenia: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Analiza ustala priorytety według prawdopodobieństwa, wpływu i ekspozycji: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Odpowiedzi dobiera się do każdego ryzyka i przypisuje do nich właścicieli oraz wyzwalacze: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Rejestr i plan są utrzymywane jako bieżące narzędzia: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad odtworzonym rejestrem ryzyk z rankingiem według oczekiwanej wartości pieniężnej w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie opcję, która tylko sprawia wrażenie aktywnej.
+### Poszerzanie źródeł identyfikacji ryzyk
+
+Unikaj polegania wyłącznie na jednej sesji burzy mózgów na otwarciu. Pobieraj potencjalne zagrożenia i szanse z dzienników założeń, wcześniejszych wniosków z doświadczeń, kontroli kondycji finansowej dostawców, map drogowych regulacji, ocen zrównoważonego rozwoju oraz przeglądów zależności AI. Spójne punktowanie prawdopodobieństwa, wpływu i bliskości pozwala zespołowi kierować budżety łagodzenia ku nielicznym ekspozycjom zdolnym wykoleić wartość biznesową.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Identyfikować ryzyka na świeżo jako przyczynę, zdarzenie i skutek z właścicielami.
+- Analizować prawdopodobieństwo, wpływ i ekspozycję, używając EMV tam, gdzie w ślad idą pieniądze.
+- Dobierać reakcje dla każdego ryzyka z wyzwalaczami, kosztami i ekspozycją rezydualną.
+- Utrzymywać rejestr w stałym rytmie wraz z raportowaniem ekspozycji do zarządu.
+:::
+
+### Przegląd ryzyk i decyzja o finansowaniu w dziewiątym miesiącu
+
+Przegląd w dziewiątym miesiącu zaczyna się od aktualizacji w sprawie dostawcy stali, skorygowanych informacji o spiętrzeniach sztormowych oraz dyskusji o pozwoleniach na zamknięcia. Właściciel ryzyka dla R-03 potwierdza źródło i datę informacji o dostawcy, a następnie zapisuje przyczynę, możliwe zdarzenie oraz skutek dla harmonogramu lub kosztów. Przy prawdopodobieństwie 30 procent i konsekwencji 200 000 $ prosta oczekiwana wartość pieniężna wynosi 60 000 $. Prawdopodobieństwo 20 procent dla R-07 i konsekwencja 50 000 $ dają 10 000 $. Ich łączne 70 000 $ stanowi planistyczną ekspozycję do dyskusji, a nie gwarantowaną stratę ani automatyczny wniosek o rezerwę. Właściciel finansów sprawdza, czy konsekwencje nakładają się na siebie, czy szacunki są aktualne oraz czy wybrana przez organizację metoda ilościowa dopuszcza ich sumowanie.
+
+Przed sfinansowaniem podwójnego zaopatrzenia zakupy ustalają czas realizacji kwalifikacji, moce produkcyjne, dowody jakości oraz podstawę cenową. Właściciel ryzyka porównuje koszt reakcji z ekspozycją 60 000 $ oraz zapisuje rezydualne prawdopodobieństwo i wpływ po złagodzeniu. Zmiany poziomu spiętrzeń nie sprowadza się do samej etykiety „wysoki wpływ”: inżynieria nazywa zaktualizowane dane wejściowe, datę decyzji projektowej, wymaganą analizę oraz punkt wstrzymania produkcji. Sponsor jest w tym ilustracyjnym przypadku właścicielem relacji dotyczącej pozwoleń na zamknięcia, ale zespół projektowy potwierdza rzeczywiste uprawnienia i wymagane procedury publiczne przed oparciem się na porozumieniu.
+
+Przegląd rejestru zapisuje decyzję dla każdej pozycji: kontynuować reakcję, zmienić reakcję, zaakceptować ekspozycję rezydualną, eskalować, przekształcić zmaterializowane zdarzenie w problem albo wycofać z uzasadnieniem. Comiesięczny przegląd jest w tym scenariuszu planowanym rytmem, podczas gdy zweryfikowane zmiany po stronie dostawców, projektu lub polityki wyzwalają wcześniejszą aktualizację. Zarząd otrzymuje główne ekspozycje, właścicieli reakcji, terminy, zmienione założenia oraz potrzebne decyzje. Reakcja nie jest kompletna tylko dlatego, że przypisano działanie; właściciel raportuje dowody oraz pozostałą ekspozycję na kolejnym przeglądzie.
+
+Wszystkie prawdopodobieństwa, skutki w dolarach, daty oraz założenia reakcji są tutaj fikcyjnymi danymi przypadku. Arytmetyka ilustruje oczekiwaną wartość pieniężną i nie ustanawia rzeczywistej rezerwy projektu. Publiczna [strona certyfikacji PMP](https://www.pmi.org/certifications/project-management-pmp) oraz [strona nowego egzaminu](https://www.pmi.org/certifications/project-management-pmp/new-exam) PMI dostarczają kontekstu egzaminacyjnego, a nie szacunków ryzyka właściwych dla konkretnego projektu.

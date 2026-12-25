@@ -1,90 +1,121 @@
 ---
 id: pmp-l-bus-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-3]
 lang: pl
-title: "Zarządzanie zmianami i ich kontrola: komunikacja i zamknięcie"
+title: "Zarządzanie i kontrola zmian: komunikacja i zamknięcie"
 summary: "Informuj o statusie zmian, wdrażaj zatwierdzone zmiany i aktualizuj dokumentację, aby odzwierciedlała rzeczywistość."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Rada zmian migracji biblioteki zatwierdza teraz zmiany co tydzień, lecz skargi nie ustają. Wnioskodawcy nie widzą, na jakim etapie znajdują się ich propozycje. Odrzucony wniosek o integrację planów zajęć powraca jako korytarzowa obietnica złożona przez życzliwego lidera zespołu. Zatwierdzone zmiany trafiają do dostawcy, ale instrukcja operacyjna nadal opisuje stary proces, a trenerzy uczą obsługi ekranów, które już nie istnieją. Kierownik projektu musi jawnie komunikować status zmian, wdrażać zatwierdzone zmiany w pełni łącznie z dokumentacją oraz zamknąć pętlę tak, by odrzucone oznaczało odrzucone, a zatwierdzone oznaczało zbudowane, udokumentowane i objęte szkoleniem.
+:::
 
-Komitet ds. zmian w projekcie migracji biblioteki zatwierdza teraz zmiany co tydzień, ale skargi nie ustają. Wnioskodawcy nie wiedzą, na jakim etapie są ich propozycje. Odrzucony wniosek o integrację harmonogramów powraca jako nieformalna obietnica złożona na korytarzu przez życzliwego lidera zespołu. Zatwierdzone zmiany trafiają do dostawcy, ale instrukcja operacyjna nadal opisuje stary proces, a trenerzy uczą obsługi ekranów, które już nie istnieją. Kierownik projektu musi w widoczny sposób informować o statusie zmian, w pełni wdrażać zatwierdzone zmiany, łącznie z dokumentacją, oraz doprowadzać sprawy do końca: odrzucone oznacza odrzucone, a zatwierdzone oznacza zbudowane, udokumentowane i omówione podczas szkolenia.
+## Komunikowanie zatwierdzonych zmian i zamykanie pętli
 
-## Co trzeba wiedzieć
+### Status zmian jest komunikowany wnioskodawcom imiennie
 
-### Status zmian jest przekazywany imiennie wnioskodawcom
+**Status zmian jest komunikowany wnioskodawcom imiennie**: Informowanie o statusie proponowanych zmian oznacza, że każdy wnioskodawca otrzymuje opatrzony datą wynik: przyjęto, w trakcie analizy, zatwierdzono warunkowo, odroczono z uzasadnieniem i datą przeglądu albo odrzucono z uzasadnieniem. Projekt biblioteczny publikuje cotygodniowy biuletyn zmian wymieniający każdy otwarty wpis, jego etap oraz datę kolejnej decyzji, rozsyłany do wnioskodawców i objętych zespołów. Widoczność ucina obietnice korytarzowe, ponieważ wiarygodny status łatwiej znaleźć niż plotkę. Odrzucone wnioski otrzymują pełne szacunku uzasadnienie powiązane z dowodami wpływu, zachęcające do ponownego zgłoszenia jako kandydat do fazy drugiej tam, gdzie to właściwe. Niezakomunikowane odmowy przeradzają się w ukryty zakres, gdy zespoły po cichu budują to, czego ład zarządczy odmówił.
 
-**Status zmian jest przekazywany imiennie wnioskodawcom**: Informowanie o statusie proponowanych zmian oznacza, że każdy wnioskodawca otrzymuje opatrzoną datą decyzję: wniosek przyjęto, jest analizowany, zatwierdzono go pod warunkami, odroczono z podaniem przyczyny i daty przeglądu albo odrzucono z podaniem przyczyny. Projekt migracji biblioteki publikuje cotygodniowy biuletyn zmian z wykazem każdego otwartego wpisu, jego etapem i terminem podjęcia kolejnej decyzji. Biuletyn trafia do wnioskodawców i zainteresowanych zespołów. Widoczność ucina nieformalne obietnice, ponieważ oficjalny status łatwiej znaleźć niż plotkę. Wnioskodawcy otrzymujący odmowę dostają pełne szacunku uzasadnienie oparte na dowodach dotyczących wpływu, a tam, gdzie to właściwe, także zaproszenie do ponownego zgłoszenia propozycji jako kandydata do drugiej fazy. Brak informacji o odrzuceniu prowadzi do powstawania ukrytego zakresu, gdy zespoły po cichu wdrażają to, czego nie zatwierdził organ nadzoru.
-
-Oceń komunikację, sprawdzając, czy każdy wnioskodawca potrafi na podstawie biuletynu określić etap swojej zmiany i kolejny termin.
+Oceń komunikację po tym, czy każdy wnioskodawca potrafi podać etap swojej zmiany oraz kolejną datę na podstawie biuletynu.
 
 ### Wdrożenie obejmuje dokumentację, szkolenia i konfigurację
 
-**Wdrożenie obejmuje dokumentację, szkolenia i konfigurację**: Wdrożenie zatwierdzonych zmian to coś więcej niż kodowanie czy prace budowlane. Aktualizacja dokumentacji, poprawki w materiałach szkoleniowych, konfiguracje bazowe i procedury wsparcia muszą uwzględniać zmianę. W przeciwnym razie projekt dostarcza nowy system w opakowaniu ze starymi instrukcjami. W projekcie bibliotecznym problem wystąpił właśnie w tym miejscu: zmieniły się ekrany, ale instrukcja i szkolenia pozostały nieaktualne. Lista kontrolna wdrożenia dla każdej zmiany wskazuje wszystkie artefakty do aktualizacji, osobę odpowiedzialną i sposób weryfikacji. Weryfikacja obejmuje testy dostawy oraz przegląd dokumentacji, dzięki czemu nie można zamknąć zmiany, gdy trenerzy nadal uczą obsługi nieaktualnych ekranów. Pełne wdrożenie sprawia, że zatwierdzone zmiany stają się rzeczywistością dla użytkowników, a nie tylko wpisem w dokumentacji projektu.
+**Wdrożenie obejmuje dokumentację, szkolenia i konfigurację**: Wdrażanie zatwierdzonych zmian obejmuje więcej niż kod czy prace budowlane. Aktualizacje dokumentacji, poprawki materiałów szkoleniowych, linie bazowe konfiguracji oraz procedury wsparcia muszą przenieść zmianę, inaczej projekt dostarcza nowy system owinięty starymi instrukcjami. Przypadek biblioteczny zawiódł dokładnie w tym miejscu: zmieniły się ekrany, a instrukcja i szkolenia zostały w tyle. Lista kontrolna wdrożenia dla każdej zmiany wskazuje każdy artefakt do aktualizacji wraz z właścicielem i weryfikacją. Weryfikacja łączy testy dostawy z inspekcją dokumentacji, dzięki czemu zmiana nie może zostać zamknięta, dopóki trenerzy uczą nieaktualnych ekranów. Pełne wdrożenie sprawia, że zatwierdzone zmiany stają się realne w rękach użytkowników, a nie tylko w zapisach projektu.
 
-Oceń wdrożenie, sprawdzając, czy aktualizacje dokumentacji, szkoleń i konfiguracji są zamykane razem z dostawą techniczną.
+Oceń wdrożenie po tym, czy aktualizacje dokumentacji, szkoleń i konfiguracji zamykają się razem z dostawą techniczną.
 
-### Dokumentacja odzwierciedla zmiany i podlega kontroli wersji
+### Dokumentacja odzwierciedla zmiany pod kontrolą wersji
 
-**Dokumentacja odzwierciedla zmiany i podlega kontroli wersji**: Aktualizowanie dokumentacji projektu tak, aby odzwierciedlała zmiany, oznacza, że dokumenty bazowe, plany i instrukcje przedstawiają nowy stan, mają podniesione wersje i odwołania do zmian. CR-014 widnieje w historii wersji harmonogramu, jako siódma zmiana umowy, w trzeciej wersji materiałów szkoleniowych oraz w dodatku do instrukcji operacyjnej. Dyscyplina wersjonowania pozwala każdemu ustalić, co się zmieniło, kiedy i na jakiej podstawie. Chroni też projekt podczas odbioru, ponieważ zakres dostawy można powiązać z zatwierdzonymi zmianami, a nie z czyjąś pamięcią. Opóźniona aktualizacja dokumentacji to nie drobne zaniedbanie. Powstaje druga, rozbieżna wersja rzeczywistości projektu, którą dział operacyjny prędzej czy później zastosuje błędnie.
+**Dokumentacja odzwierciedla zmiany pod kontrolą wersji**: Aktualizowanie dokumentacji projektu tak, aby odzwierciedlała zmiany, oznacza, że dokumenty bazowe, plany i instrukcje niosą nową rzeczywistość z podbiciem wersji i odwołaniami do zmian. CR-014 pojawia się w historii wersji harmonogramu, siódmej zmianie umowy, trzeciej wersji materiałów szkoleniowych oraz w załączniku do instrukcji operacyjnej. Dyscyplina wersjonowania pozwala każdemu czytelnikowi odpowiedzieć, co się zmieniło, kiedy i z czyjego upoważnienia. Chroni również projekt przy odbiorze, ponieważ dostarczony zakres daje się prześledzić do zatwierdzonych zmian zamiast do pamięci. Dokumentacja opóźniona względem wdrożenia nie jest drobnym poślizgiem; to druga, rozbieżna prawda projektowa, za którą dział operacyjny w końcu podąży w błąd.
 
-Oceń dokumentację, sprawdzając, czy zmienione artefakty zawierają odwołania do wpisu zmiany i aktualnej wersji w każdym miejscu, z którego korzystają użytkownicy.
+Oceń dokumentację po tym, czy zmienione artefakty przywołują wpis zmiany oraz aktualną wersję wszędzie tam, gdzie zaglądają użytkownicy.
 
 ### Audyt zamknięcia zmiany obejmuje cały łańcuch
 
-**Audyt zamknięcia zmiany obejmuje cały łańcuch**: Zamknięcie zmiany wymaga prześledzenia całego procesu: od zarejestrowania wniosku, przez analizę, decyzję podjętą na właściwym szczeblu, przekazanie informacji, pełne wdrożenie i udokumentowanie, aż po weryfikację. Kwartalny audyt projektu bibliotecznego obejmuje próbkę zamkniętych wpisów i wykrywa opóźnienie szkoleń przy dwóch zmianach. W wyniku audytu proces zostaje poprawiony: do listy kontrolnej zamknięcia dodaje się weryfikację szkoleń. Audyt poszukuje też ukrytego zakresu, czyli prac dostarczonych bez wpisu zmiany, będących nieformalną obietnicą z korytarza, która stała się faktem. Dyscyplina wygaszania ma znaczenie w miarę zbliżania się końca fazy, gdy rośnie presja, by przed zamknięciem przemycić dodatkowy zakres. Audytowane zamknięcie pozwala projektowi uczciwie wykazać ostateczny zakres podczas przekazania, rozpatrując każdą zmianę pod kątem zatwierdzenia lub odrzucenia.
+**Audyt zamknięcia zmiany obejmuje cały łańcuch**: Zamknięcie zmiany audytuje łańcuch od początku do końca: rejestracja przy wpływie, analiza, decyzja właściwego poziomu, zakomunikowanie, pełne wdrożenie, udokumentowanie i weryfikacja. Kwartalny audyt biblioteczny bada próbkę zamkniętych wpisów i wykrywa opóźnienie szkoleń przy dwóch zmianach, co staje się poprawką procesową dodającą weryfikację szkoleń do listy kontrolnej zamknięcia. Audyt wypatruje także ukrytego zakresu: prac dostarczonych bez wpisu zmiany, czyli obietnicy korytarzowej wcielonej w życie. Dyscyplina wygaszania ma znaczenie w miarę zbliżania się końców faz, gdy rośnie presja na przemycenie dodatków przed zamknięciem. Audytowane zamknięcie pozwala projektowi uczciwie wykazać końcowy zakres przy przekazaniu, zmiana po zmianie, aż do zatwierdzenia lub odrzucenia.
 
-Oceń zamknięcie na podstawie audytów próbkowych całego łańcucha, w których wyraźnie wyszukuje się i raportuje ukryty zakres.
+Oceń zamknięcie na podstawie próbkowych audytów całego łańcucha z jawnym poszukiwaniem i raportowaniem ukrytego zakresu.
 
-Weryfikacja wymaga nowej obserwacji, a nie przypomnienia sobie właśnie wykonanej czynności. Otwórz ponownie wpis biuletynu zmian i ustalenia z audytu zamknięcia, a następnie porównaj wcześniejszą wartość, podjętą decyzję i wartość po zmianie w tych samych polach. Sprawdź również trwałość skutku, nie tylko wynik bezpośrednio po działaniu: umowa zapisana w złym miejscu, zmieniona data, której nie uwzględniono we wspólnym harmonogramie, albo notatka o interesariuszu przypisana do niewłaściwej grupy przejdą pobieżną kontrolę, ale zostaną wykryte podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodną odpowiedź w dowód, a scenariuszowe pytania premiują dowody, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Utrzymywanie synchronizacji linii bazowych i rejestrów
 
-## Jak to działa w praktyce
+Zamknij luki komunikacyjne i dokumentacyjne w kontroli zmian migracji bibliotecznej.
 
-Usuń luki w komunikacji i dokumentacji dotyczące kontroli zmian w projekcie migracji biblioteki.
-
-1. Publikuj cotygodniowy biuletyn zmian z etapem, terminem decyzji i wynikiem dla każdego wnioskodawcy.
-2. Każdy odrzucony wniosek opatruj uzasadnioną, datowaną odpowiedzią, wskazując możliwość zgłoszenia go do drugiej fazy, jeśli taka istnieje.
-3. Dodaj aktualizację dokumentacji, szkoleń i konfiguracji do listy kontrolnej wdrożenia każdej zmiany.
-4. Przed zamknięciem zmiany zweryfikuj wdrożenie: przetestuj dostawę i sprawdź zaktualizowane artefakty.
-5. Wersjonuj wszystkie zaktualizowane dokumenty i dodawaj odwołania do zmian w harmonogramie, umowie, instrukcji i materiałach szkoleniowych.
-6. Co kwartał audytuj zamknięte zmiany od początku do końca, szukając również niezarejestrowanego ukrytego zakresu.
+1. Publikuj cotygodniowy biuletyn zmian z etapem, datą decyzji i wynikiem dla każdego wnioskodawcy.
+2. Przekazuj każdemu odrzuconemu wnioskowi uzasadnioną, datowaną odpowiedź wraz ze wskazaniem ewentualnej ścieżki do fazy drugiej.
+3. Dodaj aktualizacje dokumentacji, szkoleń i konfiguracji do każdej listy kontrolnej wdrożenia zmiany.
+4. Zweryfikuj wdrożenie przez przetestowanie dostawy i inspekcję zaktualizowanych artefaktów przed zamknięciem.
+5. Wersjonuj wszystkie zaktualizowane dokumenty z odwołaniami do zmian w harmonogramie, umowie, instrukcji i szkoleniach.
+6. Co kwartał audytuj zamknięte zmiany od początku do końca, w tym pod kątem niezarejestrowanego ukrytego zakresu.
 
 ```text
-biuletyn zmian (fragment, tydzień 34)
-CR-014 ograniczenie zakresu raportowania egzaminów: zatwierdzono, dostawa w tygodniu 37, wydano materiały szkoleniowe w wersji 3
-CR-016 historyczne wczytanie harmonogramu: odroczono, kandydat do fazy 2, przegląd w miesiącu 2
-CR-017 nieformalna obietnica z korytarza: nie znaleziono wpisu, kierownik zwrócił sprawę do rejestru
-audyt zamknięcia: dwie zmiany nie uwzględniały aktualizacji szkoleń, poprawiono listę kontrolną
+change bulletin (extract, week 34)
+CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
+CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
+CR-017 corridor promise item: no record found, returned to log by manager
+closure audit: 2 changes lagged training, checklist fix applied
 ```
 
-Biuletyn pozwala znaleźć status szybciej niż plotkę, co jest praktycznym sprawdzianem komunikacji. Nieformalna obietnica zostaje nazwana i przekazana do nadzoru bez robienia z tego widowiska, dzięki czemu zespół wie, gdzie określa się zakres. Po wykryciu opóźnienia audyt doprowadza do dodania weryfikacji szkoleń do listy kontrolnej zamknięcia, pokazując, że system kontroli sam się doskonali. Każda zatwierdzona zmiana jest teraz dostarczana, dokumentowana i omawiana podczas szkolenia. Tylko taką postać zmiany widzą użytkownicy.
+Biuletyn czyni status możliwym do odnalezienia szybciej niż plotka, co jest operacyjnym testem komunikacji. Obietnica korytarzowa zostaje nazwana i zwrócona do ładu zarządczego bez zbędnej teatralności, ucząc zespół, gdzie mieszka zakres. Weryfikacja szkoleń dołącza do listy kontrolnej zamknięcia po tym, jak audyt wykrył opóźnienie, pokazując system kontroli doskonalący sam siebie. Każda zatwierdzona zmiana trafia teraz jako zbudowana, udokumentowana i objęta szkoleniem, czyli w jedynej postaci, jakiej doświadczają użytkownicy.
 
-| Etap zmiany | Kto otrzymuje informację | Aktualizowany artefakt |
+| Etap zmiany | Informowani odbiorcy | Aktualizowany artefakt |
 |---|---|---|
 | Zatwierdzona | Wnioskodawca i zespoły | Harmonogram, umowa, instrukcja |
-| Odroczona | Wnioskodawca wraz z uzasadnieniem | Lista kandydatów do fazy 2 |
-| Wdrożona | Trenerzy i zespół wsparcia | Podstawy szkoleń i konfiguracji |
+| Odroczona | Wnioskodawca z uzasadnieniem | Lista kandydatów fazy 2 |
+| Wdrożona | Trenerzy i wsparcie | Linie bazowe szkoleń i konfiguracji |
 
-## Częste pułapki
+## Praktyczne pułapki w realizacji
 
-- **Wnioski bez informacji zwrotnej.** Wnioskodawcy, którzy muszą zgadywać status, tworzą ukryty zakres wokół propozycji bez odpowiedzi.
-- **Nieformalne spełnianie obietnic z korytarza.** Ustnie uzgodniony zakres całkowicie omija analizę wpływu i finansowanie.
+- **Ciche kolejki.** Wnioskodawcy zgadujący status budują ukryty zakres wokół nieodpowiedzianych propozycji.
+- **Nieformalnie spełniane obietnice korytarzowe.** Ustny zakres całkowicie omija analizę wpływu i finansowanie.
 - **Kod bez dokumentacji.** Użytkownicy korzystający ze starych instrukcji zamieniają nową dostawę w błąd operacyjny.
-- **Tolerowanie opóźnień w dokumentacji.** Rozbieżne wersje rzeczywistości sprawiają, że ktoś prędzej czy później zacznie pracować na niewłaściwej wersji.
-- **Zamknięcie bez audytu.** Niesprawdzone łańcuchy ukrywają opóźnienia szkoleń i ukryty zakres aż do przekazania projektu.
+- **Tolerowane opóźnienie dokumentacji.** Rozbieżne prawdy gwarantują, że ktoś w końcu obsłuży niewłaściwą wersję.
+- **Zamknięcie bez audytu.** Niepróbkowane łańcuchy ukrywają opóźnienia szkoleń i ukryty zakres aż do przekazania.
 
-## Na egzaminie
+:::predict Po zatwierdzeniu przez CCB dwutygodniowego wydłużenia harmonogramu dla aktualizacji regulacyjnej jeden z dostawców nadal dostarcza według starej daty i ponosi możliwe do uniknięcia koszty przyspieszenia. Jakie załamanie procesu to spowodowało?
+Niepełne zamknięcie zmiany. Każda zatwierdzona zmiana musi zaktualizować **wszystkie** objęte linie bazowe, umowy, harmonogramy i rejestry ryzyk, a następnie zostać przekazana w ukierunkowanej komunikacji potwierdzającej przyjęcie do wiadomości przez każdy objęty zespół wewnętrzny i zewnętrznego dostawcę.
+:::
 
-- Co tydzień informuj każdego wnioskodawcę o etapie, wyniku i kolejnym terminie.
-- Wdrażaj zmiany w pełni: dostawa, dokumentacja, szkolenia i konfiguracja muszą iść w parze.
-- Wersjonuj zaktualizowane dokumenty i dodawaj możliwe do prześledzenia odwołania do zmian.
-- Podczas zamknięcia audytuj cały łańcuch i wyraźnie szukaj ukrytego zakresu.
+:::warning Archiwizuj także odrzucone i odroczone zmiany
+Utrzymywanie czystego uzasadnienia dla odrzuconych lub odroczonych wniosków o zmianę powstrzymuje zespoły przed ponownym debatowaniem nad tą samą propozycją w każdym sprincie i zachowuje pełną ścieżkę audytową podczas przeglądów projektu.
+:::
 
-## Podsumowanie
+### Synchronizacja artefaktów po zatwierdzeniu
 
-- Status zmian jest przekazywany imiennie wnioskodawcom: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Wdrożenie obejmuje dokumentację, szkolenia i konfigurację: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Dokumentacja odzwierciedla zmiany i podlega kontroli wersji: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Audyt zamknięcia zmiany obejmuje cały łańcuch: przechowuj w jednym wpisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad biuletynem zmian i ustaleniami audytu zamknięcia w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie opcję, która tylko sprawia wrażenie aktywnej.
+Po zapisaniu decyzji przeprowadź szybki przegląd artefaktów obejmujący linię bazową zakresu, słownik WBS, harmonogram, linię bazową kosztów, rejestr ryzyk, dzienniki zakupów oraz plan komunikacji. Zweryfikuj, czy każdy podwykonawca i lider wewnętrzny potwierdził na piśmie zaktualizowaną datę docelową. Czyste domknięcie pętli komunikacyjnej zamienia głosowanie rady w skoordynowaną realizację zamiast równoległych, sprzecznych planów.
+
+### Szybka kontrola w środowiskach predykcyjnych, zwinnych i hybrydowych
+
+Na egzaminie z lipca 2026 silne odpowiedzi konsekwentnie opierają się na trzech zdyscyplinowanych nawykach niezależnie od metodyki. Po pierwsze, zweryfikuj bieżące fakty we właściwym artefakcie (rejestrze, linii bazowej, backlogu, pulpicie lub umowie) przed eskalacją lub zmianą kursu. Po drugie, wybierz odpowiedź opartą na współpracy, przejrzystości i proporcjonalności, która angażuje właściwego odpowiedzialnego właściciela zamiast wydawać jednostronne polecenia. Po trzecie, zważ skutki następcze dla zakresu, harmonogramu, kosztów, jakości, ryzyka, zrównoważonego rozwoju i obowiązków odpowiedzialnej AI oraz zaktualizuj objęte zapisy po podjęciu decyzji, aby każdy interesariusz pozostawał wyrównany na zweryfikowanej prawdzie.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Co tydzień komunikować każdemu wnioskodawcy etap, wynik oraz kolejną datę.
+- Wdrażać zmiany kompletnie: dostawę, dokumentację, szkolenia i konfigurację razem.
+- Wersjonować zaktualizowane dokumenty z odwołaniami do zmian, które użytkownicy mogą prześledzić.
+- Audytować cały łańcuch przy zamknięciu, aktywnie wyszukując ukryty zakres.
+:::
+
+### Zamknięcie pętli komunikacyjnej z 34. tygodnia
+
+Na moment odcięcia biuletynu z 34. tygodnia właściciel zmian uzgadnia każdy status z podpisanym zapisem decyzji. CR-014 jest zatwierdzone jako ograniczony wycinek z dostawą w 37. tygodniu. Biuletyn podaje wnioskodawcę, zatwierdzoną granicę zakresu, właściciela dostawy, kolejny punkt kontroli akceptacji oraz wersję szkoleń, która zostanie wydana. Nie sugeruje, że wykluczone wczytanie historycznych danych zostało zatwierdzone. Właściciel produktu i lider po stronie dostawcy potwierdzają ten sam zakres oraz termin w zapisach projektu. Jeśli zlecenie pracy dostawcy nadal zawiera pełny moduł, właściciel zmian zgłasza rozbieżność przed rozpoczęciem prac.
+
+CR-016 pozostaje odroczone jako kandydat do fazy drugiej z przeglądem w drugim miesiącu. Status „odroczone” nie autoryzuje prac projektowych ani wytwórczych. Wnioskodawca otrzymuje uzasadnienie, datę przeglądu oraz dowody potrzebne do ponownego rozpatrzenia. CR-017 jest obietnicą korytarzową bez wpisu w rejestrze. Kierownik rejestruje wykrytą prośbę dla zachowania ścieżki śladu, informuje zespół, że żadne prace nie są autoryzowane, i kieruje ją do zwykłej analizy wpływu. Zapis nie powinien oznaczać tej pozycji jako zatwierdzonej tylko dlatego, że ktoś złożył ustne zobowiązanie.
+
+Audyt zamknięcia wykrył dwie zmiany, przy których aktualizacje szkoleń pozostały w tyle. Dla każdej z nich właściciel szkoleń zapisuje starą wersję, objętą grupę uczących się, datę korekty oraz dowód wydania poprawionych materiałów. Właściciel zmian weryfikuje instrukcję, konfigurację, szkolenia, instrukcję dla dostawcy oraz dowody akceptacji odnoszące się do tej zmiany. Zmiana zamyka się dopiero wtedy, gdy jej wymagane artefakty i komunikacja do użytkowników są kompletne albo zapisano autoryzowany wyjątek. Kolejny audyt sprawdza, czy poprawiona lista kontrolna wyłapała te luki.
+
+Numery tygodni, identyfikatory zmian oraz próbka audytowa są ilustracyjnymi faktami przypadku. Publiczna strona PMI dotycząca [przewodnika praktycznego ładu zarządczego](https://www.pmi.org/standards/governance) daje ogólny kontekst ładu zarządczego; nie narzuca ona przedstawionej częstotliwości biuletynu ani listy kontrolnej zamknięcia.

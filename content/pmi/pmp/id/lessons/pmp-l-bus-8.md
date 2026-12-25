@@ -1,53 +1,68 @@
 ---
 id: pmp-l-bus-8
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-bus-8]
 lang: id
 title: "Mengevaluasi perubahan lingkungan bisnis eksternal"
-summary: "Survey perubahan eksternal, nilai dan prioritaskan dampaknya pada lingkup dan backlog, dan tinjau berkelanjutan."
+summary: "Memindai perubahan eksternal, menilai dan memprioritaskan dampaknya terhadap lingkup dan backlog, serta meninjau secara berkesinambungan."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah operator feri regional merencanakan peremajaan kapal listrik di enam rute. Harga solar turun tajam, aturan emisi baru untuk zona pelabuhan diumumkan dengan masa tenggang delapan belas bulan, pemasok baterai melaporkan kelangkaan sel baterai, dan operator pesaing menerima subsidi untuk kapal hybrid. Backlog peremajaan diprioritaskan demi kenyamanan penumpang tiga tahun lalu. Manajer proyek harus memindai lingkungan eksternal secara sistematis, menilai dampak tiap perubahan pada lingkup dan backlog, memprioritaskan ulang berdasarkan bukti, dan menjaga pemindaian tersebut tetap hidup sebagai siklus tata kelola berulang alih-alih lokakarya strategi satu kali saja.
+:::
 
-Operator feri regional merencanakan refit kapal listrik di enam rute. Harga diesel anjlok, aturan emisi baru untuk zona pelabuhan diumumkan dengan waktu tunggu delapan belas bulan, pemasok baterai melaporkan kekurangan sel, dan operator pesaing menerima subsidi kapal hybrid. Backlog refit diprioritaskan untuk kenyamanan penumpang tiga tahun lalu. Manajer proyek (project manager) harus menyurvey lingkungan eksternal sistematis, menilai dampak setiap perubahan pada lingkup dan backlog, prioritaskan ulang dengan bukti, dan jaga survei tetap hidup sebagai siklus tata kelola berulang bukan lokakarya strategis sekali jalan.
+## Mengevaluasi pergeseran lingkungan bisnis eksternal
 
-## Hal yang perlu Anda ketahui
+### Pemindaian mencakup regulasi, teknologi, pasar, dan geopolitik
 
-### Survey mencakup regulasi, teknologi, pasar, dan geopolitik
+**Pemindaian mencakup regulasi, teknologi, pasar, dan geopolitik**: Memindai perubahan lingkungan eksternal berarti mengamati kategori yang ditetapkan secara berkala: regulasi, teknologi, ekonomi pasar, persaingan, geopolitik dan rantai pasok, serta ekspektasi sosial. Pemindaian feri melacak lini masa aturan emisi, pasokan dan harga sel baterai, keekonomian operasi solar dibanding listrik, subsidi pesaing, serta tekanan kualitas udara komunitas pelabuhan. Sumber dinamai per kategori: publikasi regulator, intelijen pemasok, data pasar, dan pengajuan publik pesaing. Pemindaian dengan sumber bernama dan tanggal menggantikan kesan selentingan lorong sebagai masukan perencanaan. Struktur kategori mencegah kebutaan tren, ketika tim memantau harga secara obsesif namun melewatkan regulasi yang menulis ulang seluruh kasus bisnisnya.
 
-**Survey mencakup regulasi, teknologi, pasar, dan geopolitik**: Mensurvey perubahan lingkungan eksternal berarti memindai kategori terdefinisi pada irama: regulasi, teknologi, ekonomi pasar, kompetisi, geopolitik dan rantai pasokan, dan ekspektasi sosial. Survei feri melacak linimasa aturan emisi, pasokan dan harga sel baterai, ekonomi operasi diesel versus listrik, subsidi pesaing, dan tekanan kualitas udara komunitas pelabuhan. Sumber dinamai per kategori: publikasi regulator, intelijen pemasok, data pasar, dan pengajuan pesaing. Survei dengan sumber dan tanggal dinamai mengganti kesan koridor sebagai input perencanaan. Struktur kategori mencegah kebutaan mode, di mana tim terobsesi melacak harga dan melewatkan regulasi yang menulis ulang seluruh kasus.
+Nilailah pemindaian dengan memeriksa apakah setiap kategori memiliki sumber bernama, tanggal, dan pemilik pemindaian.
 
-Nilailah survei dari apakah setiap kategori memiliki sumber dinamai, tanggal, dan pemilik pemindaian.
+### Penilaian dampak menerjemahkan perubahan ke dalam lingkup dan backlog
 
-### Asesmen dampak menerjemahkan perubahan menjadi istilah lingkup dan backlog
+**Penilaian dampak menerjemahkan perubahan ke dalam lingkup dan backlog**: Menilai dampak menjawab apa pengaruh tiap perubahan eksternal terhadap lingkup proyek, prioritas backlog, biaya, jadwal, dan manfaat. Aturan emisi mempercepat peremajaan rute pelabuhan dan berpotensi membuat fitur kenyamanan yang diprioritaskan untuk rute laut terbuka menjadi usang. Kelangkaan baterai menunda dua kapal dan memperkuat alasan peremajaan bertahap yang dimulai dari rute terpendek tempat paket baterai lebih kecil sudah mencukupi. Anjloknya harga solar melemahkan narasi penghematan operasi untuk rute jauh, sementara kepatuhan pelabuhan justru memperkuatnya. Penilaian dampak memberi skor setiap perubahan terhadap butir backlog saat ini secara eksplisit, menghasilkan usulan pemrioritasan ulang untuk diputuskan dewan berdasarkan bukti. Perubahan yang tidak menyentuh butir backlog mana pun tetap dicatat penilaiannya, sehingga ketiadaan tindakan merupakan keputusan sadar alih-alih kelalaian.
 
-**Asesmen dampak menerjemahkan perubahan menjadi istilah lingkup dan backlog**: Menilai dampak menjawab apa yang dilakukan setiap perubahan eksternal pada lingkup proyek, prioritas backlog, biaya, jadwal, dan manfaat. Aturan emisi mempercepat refit rute pelabuhan dan dapat mengusangkan fitur kenyamanan diprioritaskan untuk rute laut terbuka. Kekurangan baterai menunda dua kapal dan menaikkan kasus refit bertahap dimulai rute terpendek di mana pack lebih kecil cukup. Anjlok harga diesel melemahkan cerita penghematan operasi rute jauh sedangkan kepatuhan pelabuhan memperkuatnya. Asesmen dampak menilai setiap perubahan terhadap item backlog saat ini eksplisit, menghasilkan usulan prioritisasi ulang yang diputuskan dewan berdasarkan bukti. Perubahan yang tidak menyentuh item backlog tetap mencatat asesmen, agar ketiadaan tindakan adalah keputusan bukan kelalaian.
+Nilailah penilaian dengan memeriksa apakah setiap perubahan diberi skor terhadap butir backlog dan manfaat yang bernama.
 
-Nilailah asesmen dari apakah setiap perubahan dinilai terhadap item backlog bernama dan manfaat.
+### Pemrioritasan merevisi backlog secara terbuka dan melacak konsekuensi
 
-### Prioritisasi merevisi backlog terbuka dan melacak konsekuensi
+**Pemrioritasan merevisi backlog secara terbuka dan melacak konsekuensi**: Memprioritaskan ulang berdasarkan penilaian mengatur ulang lingkup dengan pertukaran yang tampak jelas. Rute pelabuhan maju lebih dulu demi kepatuhan, fitur kenyamanan ditunda ke fase kedua, dan satu peremajaan laut terbuka dibatalkan demi langkah sementara hybrid yang sepadan dengan lanskap subsidi pesaing. Konsekuensi yang terlacak mencakup perubahan pesanan pemasok, penjadwalan ulang pelatihan awak kapal, dan syarat pendanaan yang terikat pada tanggal aturan emisi. Alasan pemrioritasan ulang dicatat merujuk bukti pemindaian agar peninjau di kemudian hari melihat mengapa backlog bergerak. Revisi terbuka melindungi tim dari tuduhan penyimpangan lingkup: backlog berubah karena lingkungan berubah, didokumentasikan pada saat keputusan dibuat. Backlog yang membeku di lingkungan yang bergerak hanya menyerahkan strategi kemarin tepat waktu.
 
-**Prioritisasi merevisi backlog terbuka dan melacak konsekuensi**: Memprioritaskan ulang berdasarkan asesmen mengacak ulang lingkup dengan pertukaran terlihat. Rute pelabuhan bergerak dulu untuk kepatuhan, fitur kenyamanan ditunda fase dua, dan satu refit laut terbuka dibatalkan demi ukuran hybrid sementara cocok lanskap subsidi pesaing. Konsekuensi terlacak mencakup perubahan pesanan pemasok, pengurutan ulang pelatihan kru, dan syarat pendanaan terikat tanggal emisi. Rasional prioritisasi dicatat terhadap bukti survei agar peninjau kemudian melihat mengapa backlog bergerak. Revisi terbuka melindungi tim dari tuduhan penyimpangan: backlog berubah karena lingkungan berubah, terdokumentasi pada waktu keputusan. Backlog beku dalam lingkungan bergerak menyerahkan strategi kemarin tepat waktu.
+Nilailah pemrioritasan dengan memeriksa apakah pergeseran urutan membawa bukti, konsekuensi terlacak, dan keputusan tercatat.
 
-Nilailah prioritisasi dari apakah pengacakan ulang membawa bukti, konsekuensi terlacak, dan keputusan tercatat.
+### Tinjauan berkelanjutan menjadikan pemindaian lingkungan kebiasaan tata kelola
 
-### Peninjauan berkelanjutan membuat pemindaian lingkungan kebiasaan tata kelola
+**Tinjauan berkelanjutan menjadikan pemindaian lingkungan kebiasaan tata kelola**: Meninjau lingkungan eksternal secara berkesinambungan menjadwalkan pemindaian ke dalam irama tata kelola: pemindaian kategori triwulanan, tinjauan berbasis peristiwa saat pengumuman regulasi atau kegagalan pemasok, dan pemeriksaan kesesuaian backlog tahunan terhadap manfaat. Operator feri menunjuk pemilik pemindaian per kategori lalu menyalurkan perubahannya ke proses pengendalian perubahan dan risiko yang sama dengan usulan internal. Disiplin tinjauan juga mengawasi peluang: harga baterai yang turun lebih cepat dari prakiraan akan mempercepat peremajaan jika aturan pelepasan modal mengizinkan. Tinjauan lingkungan menutup lingkaran dengan pelajaran pengiriman nilai, tempat manfaat dan prioritas diuji ulang terhadap realitas terkini. Proyek yang meninjau secara berkesinambungan beradaptasi lewat keputusan; proyek yang tidak pernah meninjau beradaptasi secara kebetulan dan biasanya mahal.
 
-**Peninjauan berkelanjutan membuat pemindaian lingkungan kebiasaan tata kelola**: Meninjau berkelanjutan lingkungan eksternal menjadwalkan survei ke ritme tata kelola: pindaian kategori triwulanan, peninjauan berbasis peristiwa pada pengumuman regulasi atau kegagalan pemasok, dan pemeriksaan kesesuaian backlog tahunan terhadap manfaat. Operator feri menugaskan pemilik pemindaian per kategori dan memberi makan delta ke proses perubahan dan risiko sama yang digunakan usulan internal. Disiplin peninjauan juga mengawasi peluang: harga baterai turun lebih cepat daripada perkiraan akan mempercepat refit jika aturan pelepasan modal memungkinkan. Peninjauan lingkungan menutup loop dengan pelajaran pengiriman nilai, di mana manfaat dan prioritas diuji ulang terhadap kenyataan saat ini. Proyek yang meninjau berkelanjutan beradaptasi melalui keputusan. Proyek yang tidak pernah meninjau beradaptasi melalui kecelakaan, biasanya mahal.
+Nilailah kebiasaan tinjauan dengan memeriksa apakah pemindaian berulang sesuai irama dan pergeseran masuk ke keputusan backlog berdasarkan bukti.
 
-Nilailah kebiasaan peninjauan dari apakah pindaian berulang pada irama dan delta masuk keputusan backlog berdasarkan bukti.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk survei lingkungan dan prioritisasi ulang backlog serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Menyesuaikan rencana terhadap perubahan pasar, regulasi, dan AI
 
-## Cara kerja dalam praktik
+Pindai lingkungan operator feri dan prioritaskan ulang backlog peremajaan listrik berdasarkan bukti.
 
-Survey lingkungan operator feri dan prioritaskan ulang backlog refit listrik berdasarkan bukti.
-
-1. Pindai kategori regulasi, teknologi, pasar, kompetisi, rantai pasokan, dan sosial dengan sumber dan pemilik dinamai.
-2. Nilai setiap perubahan material terhadap item backlog, biaya, jadwal, dan manfaat eksplisit.
-3. Prioritaskan ulang backlog dengan rasional tercatat dan konsekuensi pemasok, pelatihan, dan pendanaan terlacak.
-4. Sajikan pengacakan ulang ke dewan sebagai bukti lingkungan, opsi, dan pekerjaan tergantikan dinyatakan.
-5. Pasang irama peninjauan triwulanan dan berbasis peristiwa dengan pemilik kategori.
-6. Masukkan perubahan backlog disetujui melalui kontrol perubahan dan perbarui perkiraan manfaat.
+1. Pindai kategori regulasi, teknologi, pasar, persaingan, rantai pasok, dan sosial dengan sumber serta pemilik bernama.
+2. Beri skor tiap perubahan material terhadap butir backlog, biaya, jadwal, dan manfaat secara eksplisit.
+3. Prioritaskan ulang backlog beserta alasan tercatat serta konsekuensi pemasok, pelatihan, dan pendanaan yang terlacak.
+4. Sajikan pengurutan ulang kepada dewan berupa bukti lingkungan, opsi, dan pekerjaan yang tergeser secara tegas.
+5. Terapkan irama tinjauan triwulanan dan berbasis peristiwa bersama pemilik tiap kategori.
+6. Salurkan perubahan backlog yang disetujui melalui pengendalian perubahan dan perbarui prakiraan manfaat.
 
 ```text
 environment survey and reprioritisation (extract)
@@ -58,34 +73,39 @@ competition: rival hybrid subsidy, interim hybrid retained for route 5
 backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
 ```
 
-Pengacakan ulang menunjukkan bukti lingkungan mengatur urutan backlog alih alih preferensi kenyamanan asli. Regulasi memenangkan prioritas karena tanggal kepatuhan mengungguli fasilitas, sedangkan kelangkaan baterai membentuk pentahapan berdasarkan panjang rute. Refit dibatalkan dicatat sebagai keputusan lingkungan dengan bukti subsidi, melindungi tim dari tuduhan penyimpangan. Konsekuensi terlacak melalui kontrol perubahan mengubah survei menjadi urutan didanai bukan komentar strategis.
+Pengurutan ulang tersebut menunjukkan bukti lingkungan mengendalikan urutan backlog, alih-alih preferensi kenyamanan awal. Regulasi memenangkan prioritas karena tenggat kepatuhan mengungguli fasilitas kenyamanan, sedangkan kelangkaan baterai membentuk penahapan menurut panjang rute. Peremajaan yang dibatalkan dicatat sebagai keputusan lingkungan dengan bukti subsidi, melindungi tim dari tuduhan penyimpangan. Konsekuensi yang terlacak melalui pengendalian perubahan mengubah pemindaian menjadi urutan kerja berdana, bukan sekadar komentar strategis.
 
 | Perubahan | Efek backlog | Sumber bukti |
 |---|---|---|
-| Aturan emisi | Rute pelabuhan dulu | Publikasi regulator |
-| Kekurangan baterai | Rute terpendek bertahap | Intelijen pemasok |
-| Anjlok diesel | Kasus hemat jauh melemah | Seri harga pasar |
+| Aturan emisi | Rute pelabuhan didahulukan | Publikasi regulator |
+| Kelangkaan baterai | Penahapan rute terpendek | Intelijen pemasok |
+| Anjloknya harga solar | Kasus penghematan rute jauh melemah | Rangkaian harga pasar |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Lokakarya strategi sekali jalan.** Peninjauan lingkungan segar diajukan sementara pasar bergerak triwulanan.
-- **Memindai kategori favorit.** Pengawasan harga yang melewatkan regulasi menulis ulang strategi melalui kejutan.
-- **Dampak tanpa penilaian backlog.** Kekhawatiran umum tidak pernah mengacak ulang satu prioritas pun.
-- **Backlog beku.** Prioritas kemarin diserahkan tepat waktu ke dunia berubah.
-- **Pengacakan ulang diam.** Prioritisasi ulang tak terdokumentasi terbaca sebagai penyimpangan dan menghancurkan kepercayaan pada perencanaan.
+- **Lokakarya strategi satu kali.** Tinjauan lingkungan segar hanya diarsipkan sementara pasar bergerak tiap kuartal.
+- **Memindai kategori favorit saja.** Pemantauan harga yang melewatkan regulasi menulis ulang strategi secara mengejutkan.
+- **Dampak tanpa pemberian skor backlog.** Kekhawatiran umum tidak pernah menggeser satu pun prioritas.
+- **Backlog yang membeku.** Prioritas kemarin dikirim tepat waktu ke dunia yang sudah berubah.
+- **Pengurutan ulang yang senyap.** Pemrioritasan ulang tanpa dokumentasi tampak seperti penyimpangan lingkup dan merusak kepercayaan pada perencanaan.
 
-## Fokus ujian
+:::predict Di tengah pembangunan produk 12 bulan, regulasi transparansi AI regional yang baru mulai berlaku dan pesaing meluncurkan alternatif berharga lebih murah. Apa yang harus dilakukan manajer proyek pertama kali?
+Evaluasi business case, kewajiban kepatuhan, register risiko, dan hipotesis nilai segera bersama sponsor dan product owner. Rekomendasikan penyesuaian adaptif (memprioritaskan ulang fitur, menambah pengendalian kepatuhan, membelokkan lingkup, atau berhenti secara terhormat apabila manfaat tidak lagi membenarkan investasi).
+:::
 
-- Survey kategori terdefinisi dengan sumber, pemilik, dan tanggal dinamai.
-- Nilai setiap perubahan terhadap backlog, biaya, jadwal, dan manfaat.
-- Prioritaskan ulang terbuka dengan bukti dan konsekuensi terlacak melalui kontrol perubahan.
-- Tinjau berkelanjutan pada irama dan pada peristiwa, memberi makan delta ke tata kelola.
+:::warning Pantau sinyal eksternal sepanjang eksekusi
+Proyek tidak pernah berjalan di ruang hampa. Lacak pergeseran regulasi, harga pasar, gangguan rantai pasok, mandat keberlanjutan, dan kapabilitas AI yang bermunculan pada setiap gerbang fase agar rencana tetap selaras dengan realitas strategis saat ini, bukan asumsi tahun lalu.
+:::
 
-## Ringkasan
+### Menghubungkan pemindaian eksternal dengan nilai bisnis
 
-- Survey mencakup regulasi, teknologi, pasar, dan geopolitik: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Asesmen dampak menerjemahkan perubahan menjadi istilah lingkup dan backlog: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Prioritisasi merevisi backlog terbuka dan melacak konsekuensi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Peninjauan berkelanjutan membuat pemindaian lingkungan kebiasaan tata kelola: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan survei lingkungan dan prioritisasi ulang backlog dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Jadwalkan pemindaian lingkungan yang ringan menjelang gerbang fase utama dan tinjauan perencanaan triwulanan. Evaluasi pergeseran pada penawaran pesaing, ketersediaan rantai pasok, undang-undang pelaporan energi atau karbon, ekspektasi pelanggan, dan kapabilitas AI yang berkembang. Terjemahkan pergeseran eksternal yang material menjadi penyesuaian backlog yang konkret, entri risiko, atau permintaan perubahan formal agar proyek terus menghasilkan nilai strategis nyata alih-alih mengeksekusi charter yang sudah usang.
+
+Pada tinjauan triwulanan berikutnya, urutkan perubahan berdasarkan kewajiban, manfaat, dan kendala pengiriman, bukan berdasarkan seberapa mencolok beritanya. Aturan emisi pelabuhan memiliki masa tenggang delapan belas bulan dan mengubah kasus kepatuhan, sehingga rute pelabuhan bergerak mendahului pekerjaan kenyamanan. Pasokan baterai terbatas, yang mendukung penahapan rute terpendek terlebih dahulu tempat paket baterai lebih kecil sesuai dengan desain; pastikan asumsi tersebut dengan bukti teknik dan pemasok sebelum melepas pesanan. Penurunan harga solar melemahkan kasus penghematan untuk rute jauh, sehingga pertahankan pekerjaan itu hanya jika manfaat terbarunya membenarkan modal dan jadwal. Catat subsidi hybrid pesaing sebagai bukti bagi opsi sementara rute lima, lalu nyatakan pembatalan rute enam secara eksplisit dalam backlog versi 9 beserta pekerjaan yang tergeser dan konsekuensi pendanaannya. Tunjuk pemilik pemindaian untuk setiap kategori dan buka kembali keputusan apabila tanggal regulasi, alokasi sel baterai, atau asumsi harga berubah. Cara ini membuat revisi backlog dapat ditinjau ulang dan dibalik berdasarkan bukti, bukan reaksi tanpa dokumen terhadap berita utama.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Memindai kategori yang ditetapkan dengan sumber, pemilik, dan tanggal bernama.
+- Menilai setiap perubahan terhadap backlog, biaya, jadwal, dan manfaat.
+- Memprioritaskan ulang secara terbuka dengan bukti serta konsekuensi terlacak melalui pengendalian perubahan.
+- Meninjau berkesinambungan sesuai irama maupun peristiwa, menyalurkan perubahannya ke tata kelola.
+:::

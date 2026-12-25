@@ -5,51 +5,63 @@ exam_version: "Exam Content Outline, July 2026 update"
 objective_ids: [pmp-bus-6]
 lang: pl
 title: "Ciągłe doskonalenie"
-summary: "Wykorzystuj wnioski, aktualizuj procesy doskonalenia i zasoby procesów organizacyjnych."
+summary: "Wykorzystuj wnioski z doświadczeń, aktualizuj procesy doskonalenia i uaktualniaj zasoby procesów organizacyjnych."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Firma usług obiektowych prowadzi czterdzieści kontraktów utrzymaniowych z odrębnymi zespołami, które powtarzają te same błędy kontrakt po kontrakcie. Jeden zespół uczy się, że comiesięczne spotkania z klientem bez rejestru działań skutkują zapomnianymi zobowiązaniami. Inny wyciąga tę samą lekcję dwa lata później po wyższym koszcie. Odbywają się przeglądy pokontraktowe, notatki trafiają do archiwum i nic się nie zmienia, ponieważ nikt nie odpowiada za przekuwanie wniosków w zaktualizowane zasoby procesów. Kierownik ciągłego doskonalenia musi zbudować pętlę: wychwytywać wnioski, aktualizować procesy doskonalenia, zmieniać zasoby organizacyjne faktycznie używane przez zespoły i weryfikować, czy kolejne kontrakty zachowują się inaczej.
+:::
 
-Firma świadcząca usługi w zakresie infrastruktury zarządza czterdziestoma oddzielnymi kontraktami serwisowymi. Zespoły w kolejnych kontraktach powtarzają te same błędy. Jeden zespół zauważa, że comiesięczne spotkania z klientami bez rejestru działań prowadzą do zapominania o zobowiązaniach. Inny zespół wyciąga ten sam wniosek dwa lata później i ponosi większe koszty. Przeglądy po zakończeniu projektów się odbywają, a notatki są archiwizowane, ale nic się nie zmienia, bo nikt nie odpowiada za przekształcenie wniosków w zaktualizowane zasoby procesowe. Osoba kierująca ciągłym doskonaleniem musi zbudować pełny cykl: gromadzić wnioski, aktualizować procesy doskonalenia, zmieniać zasoby organizacyjne rzeczywiście używane przez zespoły i sprawdzać, czy kolejne kontrakty przebiegają inaczej.
+## Ciągłe doskonalenie w kolejnych iteracjach
 
-## Co trzeba wiedzieć
+### Wnioski z doświadczeń wymagają uchwycenia w chwili uczenia się
 
-### Wnioski należy zapisywać w chwili ich wyciągnięcia
+**Wnioski z doświadczeń wymagają uchwycenia w chwili uczenia się**: Wykorzystywanie wniosków z doświadczeń zaczyna się od dyscypliny zapisywania w trakcie dostarczania, a nie od archeologii przy zamknięciu. Zespoły zapisują wnioski, gdy zdarzenia ich uczą: wzorzec zapomnianych zobowiązań trafia do rejestru po trzecim pominiętym działaniu, wraz z przyczyną i dowodem. Retrospektywy zamknięcia zbierają następnie rejestr obok świeżej refleksji, wychwytując wnioski widoczne dopiero z perspektywy czasu. Jakość zapisu odróżnia wnioski wielokrotnego użytku od opowieści z pola bitwy. Wniosek wielokrotnego użytku podaje kontekst, przyczynę, działanie i oczekiwany efekt. Opowieści bawią podczas kolacji. Pętla w firmie usług obiektowych standaryzuje szablon wniosków w czterdziestu kontraktach, dzięki czemu możliwa staje się agregacja ujawniająca wzorce, których żaden pojedynczy zespół kontraktowy nie dostrzegłby w pojedynkę.
 
-**Wnioski należy zapisywać w chwili ich wyciągnięcia**: Wykorzystywanie wniosków zaczyna się od systematycznego ich zapisywania podczas realizacji prac, a nie od archeologicznego przeszukiwania dokumentacji po ich zakończeniu. Zespoły zapisują wnioski, gdy wydarzenia je ujawniają: powtarzający się problem z zapomnianymi zobowiązaniami trafia do rejestru po trzecim pominiętym działaniu, wraz z przyczyną i dowodami. Podczas retrospektywnego przeglądu na zakończenie zbiera się wnioski z rejestru i dodaje nowe spostrzeżenia, wychwytując to, co stało się widoczne dopiero z perspektywy czasu. Jakość zapisu odróżnia wniosek możliwy do ponownego wykorzystania od opowieści o zdarzeniu. Przydatny wniosek określa kontekst, przyczynę, działanie i oczekiwany efekt. Opowieści o zdarzeniach mogą umilać kolację. Firma stosuje ten sam wzorzec zapisu wniosków we wszystkich czterdziestu kontraktach, co umożliwia ich agregowanie i ujawnia wzorce niedostrzegalne dla pojedynczego zespołu.
+Oceń uchwycenie po tym, czy wnioski zawierają kontekst, przyczynę, działanie i dowody w jednym standardowym szablonie.
 
-Oceniaj zapisywanie wniosków po tym, czy w standardowym wzorcu znajdują się kontekst, przyczyna, działanie i dowody.
+### Procesy doskonalenia są aktualizowane albo wnioski pozostają ozdobą
 
-### Bez aktualizacji procesów doskonalenia wnioski pozostają ozdobą
+**Procesy doskonalenia są aktualizowane albo wnioski pozostają ozdobą**: Dbanie o aktualizację procesów ciągłego doskonalenia oznacza, że sam system operacyjny doskonalenia ewoluuje. Roczny przegląd odkrywa działania z retrospektyw przypisane do ról, które już nie istnieją, szablony wniosków ignorowane przez trzy kontrakty oraz brak właściciela dla wzorców międzykontraktowych. Aktualizacje naprawiają mechanizm: wskazany właściciel doskonalenia dla każdego kontraktu, kwartalny przegląd wzorców między kontraktami, szablon uproszczony do jednej strony. Aktualizacje procesu wycofują także teatr doskonalenia, taki jak skrzynki sugestii, których nikt nie czyta. Aktualizowanie procesu różni się od wyciągania wniosków wewnątrz niego. Firma może zapisać setki wniosków przez zepsuty proces i niczego nie zmienić, co dokładnie opisuje stan firmy przed naprawą mechanizmu.
 
-**Bez aktualizacji procesów doskonalenia wnioski pozostają ozdobą**: Dbanie o aktualność procesów ciągłego doskonalenia oznacza rozwijanie samego mechanizmu doskonalenia. Roczny przegląd ujawnia, że działania z retrospektyw przypisano do ról, które już nie istnieją, trzy kontrakty ignorują wzorce wniosków, a za obserwowanie powtarzających się problemów w różnych kontraktach nikt nie odpowiada. Aktualizacje naprawiają mechanizm: wyznaczają osobę odpowiedzialną za doskonalenie dla każdego kontraktu, ustalają kwartalny przegląd wzorców między kontraktami i upraszczają wzorzec do jednej strony. Aktualizacje procesów eliminują również pozorne działania doskonalące, takie jak programy zgłoszeń, których nikt nie czyta. Aktualizacja procesu różni się od wyciągania wniosków w jego ramach. Firma może zapisać setki wniosków za pomocą wadliwego procesu i niczego nie zmienić. Tak właśnie wyglądała sytuacja firmy przed naprawą mechanizmu.
+Oceń aktualizacje procesu po tym, czy właściciele, rytm i szablony zmieniły się pod wskazanym upoważnieniem.
 
-Oceniaj aktualizacje procesu po tym, czy odpowiedzialne osoby, częstotliwość przeglądów i wzorce zmieniły się z upoważnienia wskazanych osób.
+### Zasoby procesów organizacyjnych przenoszą naukę na kolejny projekt
 
-### Zasoby procesów organizacyjnych przenoszą wnioski do kolejnego projektu
+**Zasoby procesów organizacyjnych przenoszą naukę na kolejny projekt**: Aktualizowanie zasobów procesów organizacyjnych to miejsce, gdzie wnioski stają się dziedzictwem. Wniosek o zapomnianych zobowiązaniach staje się standardową klauzulą w podręczniku kontraktu: każde spotkanie z klientem tworzy rejestr działań w ciągu jednego dnia roboczego, przeglądany na otwarciu kolejnego spotkania. Przewodniki szacowania wchłaniają wzorzec niedoszacowania dzielony przez trzy kontrakty. Szablony, listy kontrolne i procedury niosą numery wersji oraz odwołania do wniosków uzasadniających każdą zmianę. Zespoły uruchamiające nowe kontrakty dziedziczą ulepszone zasoby zamiast odkrywać lekcje osobiście. Dyscyplina aktualizacji zasobów obejmuje daty przeglądów, ponieważ wczorajsze usprawnienia gniją w dzisiejszą biurokrację, gdy nikt nie weryfikuje ich wobec bieżących warunków.
 
-**Zasoby procesów organizacyjnych przenoszą wnioski do kolejnego projektu**: Aktualizowanie zasobów procesów organizacyjnych sprawia, że wnioski stają się częścią dziedzictwa organizacji. Wniosek o zapomnianych zobowiązaniach zostaje zapisany jako standardowy punkt w podręczniku kontraktowym: po każdym spotkaniu z klientem w ciągu jednego dnia roboczego powstaje rejestr działań, omawiany na początku następnego spotkania. Przewodniki szacowania uwzględniają wspólny dla trzech kontraktów wzorzec zaniżania szacunków. Wzorce, listy kontrolne i procedury mają numery wersji oraz odwołania do wniosków uzasadniających każdą zmianę. Zespoły rozpoczynające nowe kontrakty otrzymują ulepszone zasoby, zamiast samodzielnie odkrywać znane już wnioski. Dyscyplina aktualizacji zasobów obejmuje terminy przeglądów, ponieważ wczorajsze usprawnienia stają się dzisiejszą biurokracją, jeśli nikt nie ocenia ich pod kątem aktualnych warunków.
+Oceń aktualizacje zasobów po tym, czy nowy zespół dziedziczy wniosek wewnątrz swoich standardowych dokumentów.
 
-Oceniaj aktualizacje zasobów po tym, czy nowy zespół otrzymuje wniosek w standardowych dokumentach.
+### Doskonalenie weryfikuje się zmianą zachowania i wyników
 
-### Doskonalenie potwierdza się zmianą zachowania i wyników
+**Doskonalenie weryfikuje się zmianą zachowania i wyników**: Weryfikacja domyka pętlę. Kierownik doskonalenia bada próbkę kontraktów po aktualizacjach zasobów: czy rejestry działań pojawiają się w ciągu jednego dnia roboczego, czy spada liczba zapomnianych zobowiązań, czy szacunki trafiają bliżej? Zmiana zachowania jest dowodem, wspieranym przez miary wyników. Usprawnienia nieprzechodzące weryfikacji wracają do przeprojektowania zamiast bronienia pierwotnego wdrożenia. Pętla powtarza się następnie na poziomie portfela, gdzie kwartalny przegląd wzorców promuje udane eksperymenty kontraktowe do zasobów i wycofuje interwencje, które przestały się spłacać. Ciągłe doskonalenie jest zatem zarządzanym cyklem z miarami, a nie plakatem kulturowym. Jego wiarygodność pochodzi z tej samej dyscypliny obserwuj, zmieniaj, weryfikuj, której wnioski uczą zespoły projektowe wszędzie.
 
-**Doskonalenie potwierdza się zmianą zachowania i wyników**: Weryfikacja zamyka cykl. Po aktualizacji zasobów osoba kierująca doskonaleniem sprawdza próbkę kontraktów: czy rejestry działań powstają w ciągu jednego dnia roboczego, czy rzadziej dochodzi do zapominania o zobowiązaniach i czy szacunki są dokładniejsze. Dowodem są zmiany zachowania poparte miarami wyników. Usprawnienia, które nie przechodzą weryfikacji, wracają do przeprojektowania, zamiast być bronione jako udane wdrożenie. Cykl powtarza się na poziomie portfela. Kwartalny przegląd wzorców przenosi udane eksperymenty kontraktowe do zasobów organizacyjnych i wycofuje działania, które przestały przynosić korzyści. Ciągłe doskonalenie jest więc zarządzanym cyklem opartym na miarach, a nie plakatem o kulturze organizacyjnej. Jego wiarygodność wynika z tej samej dyscypliny: obserwuj, zmieniaj, weryfikuj, której wnioski uczą zespoły projektowe.
+Oceń weryfikację po tym, czy próbkowane zachowanie i wyniki zmieniły się po aktualizacji zasobu.
 
-Oceniaj weryfikację po tym, czy po aktualizacji zasobów zmieniły się zachowania i wyniki w sprawdzonej próbce.
+## Przekuwanie retrospektyw w przetestowane zmiany
 
-Weryfikacja wymaga nowej obserwacji, a nie pamięci o właśnie podjętym działaniu. Otwórz ponownie rejestr cyklu doskonalenia i próbki weryfikacyjnej, a następnie porównaj w tych samych polach wartość sprzed decyzji, podjętą decyzję i wartość po jej wdrożeniu. Sprawdź również trwałość zmiany, nie tylko jej bezpośredni wynik: umowa zapisana w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, lub notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a nie przejść kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że odpowiedni rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby osoba kontrolująca mogła powtórzyć sprawdzenie bez odtwarzania Twojego rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód. To dowód decyduje o wyborze odpowiedzi scenariuszowej, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Zbuduj pętlę ciągłego doskonalenia w czterdziestu kontraktach usług obiektowych.
 
-## Jak to działa w praktyce
-
-Zbuduj cykl ciągłego doskonalenia obejmujący czterdzieści kontraktów na usługi infrastrukturalne.
-
-1. Ujednolić zapisywanie wniosków podczas realizacji prac, uwzględniając pola kontekstu, przyczyny, działania i dowodów.
-2. Podczas retrospektyw na zakończenie zebrać wnioski do wspólnego rejestru kontraktów.
-3. Wyznaczyć osoby odpowiedzialne za doskonalenie, ustalić kwartalne przeglądy wzorców i uprościć wzorce zapisu.
-4. Przekształcać potwierdzone wnioski w zaktualizowane podręczniki, przewodniki i listy kontrolne z numerami wersji.
-5. Po aktualizacji zasobów sprawdzać w nowych kontraktach zmiany zachowania i wyników.
-6. Przeprojektowywać lub wycofywać usprawnienia, które nie przechodzą weryfikacji, a aktualność zasobów przeglądać co roku.
+1. Ujednolić zapisywanie wniosków podczas dostarczania z polami kontekstu, przyczyny, działania i dowodów.
+2. Zbieraj wnioski na retrospektywach zamknięcia do wspólnego rejestru międzykontraktowego.
+3. Wskaż właścicieli doskonalenia, ustal kwartalne przeglądy wzorców i uprość szablony.
+4. Przekształcaj zwalidowane wnioski w zaktualizowane podręczniki, przewodniki i listy kontrolne z wersjami.
+5. Badaj próbkę nowych kontraktów pod kątem zmienionego zachowania i ruchu wyników po aktualizacjach zasobów.
+6. Przeprojektowuj lub wycofuj usprawnienia nieprzechodzące weryfikacji oraz przeglądaj aktualność zasobów co roku.
 
 ```text
 improvement loop register (extract)
@@ -60,34 +72,41 @@ verification sample: 6 new contracts, log compliance 5 of 6, missed actions down
 next: promote estimating guide change from pattern P-09
 ```
 
-Rejestr śledzi jeden wniosek od problemu w kontrakcie, przez zasób portfelowy, po zmierzoną zmianę zachowania. Agregowanie informacji z kontraktów ujawnia wzorzec. Żaden pojedynczy zespół nie miał wystarczających dowodów, by samodzielnie podjąć działania. Wersjonowane zapisy w podręczniku pozwalają przejąć wniosek zespołom, które nigdy nie pracowały z pierwotnym klientem. Kontrola próbki zapobiega temu, by aktualizacje zasobów stały się ozdobą na półce, a ograniczenie liczby pominiętych działań o czterdzieści procent potwierdza wiarygodność cyklu przy wdrażaniu kolejnego wzorca.
+Rejestr śledzi jeden wniosek od bólu kontraktowego przez zasób portfelowy po zmierzoną zmianę zachowania. Agregacja w kontraktach odsłania wzorzec; żaden pojedynczy zespół nie posiadał dość dowodów do samodzielnego działania. Wersjonowany język podręcznika czyni wniosek dziedziczonym przez zespoły, które nigdy nie spotkały pierwotnego klienta. Próbkowanie weryfikacyjne zapobiega temu, by aktualizacje zasobów stały się dekoracją na półce, a redukcja o czterdzieści procent daje pętli wiarygodność do promocji kolejnego wzorca.
 
-| Etap cyklu | Artefakt | Dowód |
+| Etap pętli | Artefakt | Dowód |
 |---|---|---|
-| Zapisanie | Standardowy wzorzec wniosków | Kontekst, przyczyna, działanie, dowody |
-| Aktualizacja zasobu | Punkt w podręczniku, wersja 4.2 | Nowe kontrakty go przejmują |
-| Weryfikacja | Próbka zachowań | Liczba pominiętych działań spadła o 40 procent |
+| Uchwycenie | Standardowy szablon wniosku | Kontekst, przyczyna, działanie, dowody |
+| Aktualizacja zasobu | Klauzula podręcznika v4.2 | Nowe kontrakty ją dziedziczą |
+| Weryfikacja | Próbka zachowań | Pominięte działania w dół o 40 procent |
 
-## Częste pułapki
+## Praktyczne pułapki w realizacji
 
-- **Wyłącznie przegląd po zakończeniu.** Wnioski zebrane po wielu miesiącach tracą przyczyny, dowody i osoby odpowiedzialne.
-- **Zapisywanie opowieści o zdarzeniach.** Anegdoty bez struktury umożliwiającej ponowne wykorzystanie nie dają się agregować we wzorce.
-- **Wadliwy mechanizm doskonalenia.** Setki wniosków nie zmienią niczego, jeśli proces nie ma właściciela.
-- **Brak aktualizacji zasobów.** Wnioski zapisane w notatkach, podczas gdy podręczniki pozostają nieaktualne, powodują powtarzanie kosztów w kolejnych kontraktach.
-- **Wdrożenie bez weryfikacji.** Usprawnienia nieobjęte próbą mogą być pozornymi działaniami z numerami wersji.
+- **Wyłącznie archeologia zamknięcia.** Wnioski zebrane po miesiącach tracą przyczyny, dowody i właścicieli.
+- **Zapisywanie opowieści z pola bitwy.** Anegdoty bez struktury wielokrotnego użytku nie agregują się we wzorce.
+- **Zepsuta maszyneria doskonalenia.** Setki wniosków przez proces bez właściciela niczego nie zmieniają.
+- **Zasoby nigdy nieaktualizowane.** Nauka złożona w notatkach przy błędnych podręcznikach powtarza koszty w każdym kontrakcie.
+- **Wdrożenie bez weryfikacji.** Niepróbkowane usprawnienia mogą być teatrem z numerami wersji.
 
-## Zakres egzaminu
+:::predict Zespół prowadzi co dwa tygodnie pełne energii retrospektywy sprintu, jednak te same usterki wdrożeniowe powracają trzy miesiące później. Jakiego kroku brakuje?
+Przekształć spostrzeżenia z retrospektywy w **jedno lub dwa małe, przypisane właścicielowi, ograniczone czasowo działania doskonalące** w backlogu kolejnego sprintu, zdefiniuj sposób pomiaru sukcesu i sprawdź wynik na następnej retrospektywie przed dodaniem nowych eksperymentów.
+:::
 
-- Zapisuj wnioski podczas realizacji prac, stosując standardowy wzorzec umożliwiający ponowne wykorzystanie.
-- Utrzymuj aktualność samego procesu doskonalenia: odpowiedzialne osoby, częstotliwość i aktualne wzorce.
-- Przekształcaj wnioski w wersjonowane zasoby organizacyjne przekazywane nowym zespołom.
-- Weryfikuj zmiany zachowania na podstawie próbki i zmian wyników, a następnie wprowadzaj kolejne usprawnienia.
+:::warning Przedkładaj małe przetestowane eksperymenty nad wielkie rewolucje
+Ciągłe doskonalenie działa najlepiej, gdy zespoły izolują jedno wąskie gardło naraz, testują korektę, weryfikują poprawę miernika i dzielą się sprawdzonymi praktykami z sąsiednimi zespołami przez repozytoria wniosków z doświadczeń.
+:::
 
-## Podsumowanie
+### Utrzymywanie doskonalenia w zespołach predykcyjnych i zwinnych
 
-- Wnioski należy zapisywać w chwili ich wyciągnięcia: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Bez aktualizacji procesów doskonalenia wnioski pozostają ozdobą: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Zasoby procesów organizacyjnych przenoszą wnioski do kolejnego projektu: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Doskonalenie potwierdza się zmianą zachowania i wyników: przechowuj w jednym zapisie nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad rejestrem cyklu doskonalenia i próbką weryfikacyjną według stałej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybieraj opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie tę, która jedynie sprawia wrażenie aktywnej.
+Ciągłe doskonalenie należy do każdego modelu dostarczania, nie tylko do retrospektyw Scrum. Zespoły predykcyjne mogą prowadzić zwięzłe warsztaty wniosków na koniec fazy, zasilać szablonami organizacyjnymi metryki procesowe oraz przycinać zbędne przeglądy statusu. Śledź, czy każde przyjęte usprawnienie rzeczywiście poruszyło konkretny wskaźnik (odsetek przepuszczonych usterek, czas cyklu, godziny poprawek lub satysfakcję interesariuszy), zanim ustandaryzujesz je w bliźniaczych projektach.
+
+### Szybka kontrola w środowiskach predykcyjnych, zwinnych i hybrydowych
+
+Traktuj próbkę sześciu kontraktów jako bramkę decyzyjną, a nie ogłoszenie zwycięstwa. Pięć z sześciu nowych kontraktów spełniło regułę rejestru w jednym dniu roboczym, więc zgodność wynosi 83% (5 ÷ 6, w zaokrągleniu). Liczba pominiętych działań spadła o 40%, co jest zachęcającym wynikiem, lecz jeden kontrakt nadal nie spełnił standardu zachowania. Zapytaj jego kierownika kontraktu, czy opóźnienie wynikało z niejasnej odpowiedzialności, szablonu spotkania czy wyjątku obciążenia pracą; przypisz jedno działanie korygujące i sprawdź ten kontrakt ponownie w przyszłym miesiącu. Utrzymuj wersję 4.2 podręcznika w mocy, dopóki dowody są niepełne. Na kolejnym kwartalnym przeglądzie wzorców porównaj powtórną próbkę przy tej samej definicji i ujawnij zarówno odsetek, jak i wielkość próbki. Promuj regułę jako zasób portfelowy dopiero wtedy, gdy dowody pokażą, że różne zespoły kontraktowe potrafią jej przestrzegać, a nie dlatego, że jeden zespół zgłasza, iż nowe sformułowanie wydaje się jaśniejsze.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Wychwytywać wnioski podczas dostarczania w standardowym szablonie wielokrotnego użytku.
+- Utrzymywać sam proces doskonalenia: właścicieli, rytm i bieżące szablony.
+- Przekształcać wnioski w wersjonowane zasoby organizacyjne dziedziczone przez nowe zespoły.
+- Weryfikować przez próbkowaną zmianę zachowania i ruch wyników, a następnie iterować.
+:::
