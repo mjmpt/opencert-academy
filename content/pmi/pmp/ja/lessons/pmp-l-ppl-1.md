@@ -65,11 +65,11 @@ status: draft
 6. フィルターが公に機能していることを示すため、ビジョンに照らしたステアリング会議の提案判断を記録します。
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+ビジョン: すべての診療所の患者が、より早く適切な予約を取れる
+指標: 6 か月以内に空き枠を 50 パーセント削減
+オーナー: プロジェクトマネジャー、各ステアリング会議でレビュー
+提案の検証: 電話での予約が難しい患者向けにセルフサービス予約を試す
+意思決定ルール: 予約に関する指標が改善する場合に限り承認
 ```
 
 毎回のステアリング会議で、空き予約枠の指標を同じベースラインと比較し、地域全体の合計だけでなく 9 つの診療科すべてについて報告します。全体の改善は一部の診療科でアクセスが悪化した実態を隠してしまうことがあるため、オーナーはセルフサービスの拡大を求める前に集計結果と診療科別パターンの両方を示す必要があります。機能がリリースされたこと、あるいは予約がオンラインに移ったことだけでは提案の成功とは言えません。意思決定記録には、合意した指標が動いたか、どの患者が恩恵を受けたか、アクセシビリティや電話サポートの証跡として何が未確認のままかを明記します。6 か月の目標を達成できなかった場合は、ビジョンを変える前に診療科代表者と文言および前提条件を見直します。デリバリーを成功に見せるためだけに目標を引き下げてはなりません。

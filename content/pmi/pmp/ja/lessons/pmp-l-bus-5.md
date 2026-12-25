@@ -65,13 +65,13 @@ status: draft
 6. 月次および事象駆動の登録簿レビューを設定し、過ぎた項目と顕在化した項目を整理します。
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+リスク登録簿（再構成、9 か月目の抜粋）
+R-03、鋼材サプライヤーの倒産: 30 パーセント × 200000 = EMV 60000、複数調達で軽減
+R-07、排水設備の遅延: 20 パーセント × 50000 = EMV 10000、作業順序の調整で軽減
+金額評価済み EMV の合計: 70000、コンティンジェンシーの協議根拠
+R-11、高潮水位を改訂: 影響度は高、製作前に設計レビュー
+R-14、閉鎖許可を巡る政治的リスク: 市議会との合意を通じて移転、オーナーはスポンサー
+レビュー周期: プログラムでは毎月、サプライヤー情報の変化時は随時
 ```
 
 再構築された登録簿は、ボードが予算を手当てすべき規模と、チームが最初に着手すべき対象を明確にします。期待金額（EMV）は鋼材供給集中への不安を 60,000 のエクスポージャーへ変換し、軽減策のコストを正直に比較できるようにします。原因の記述によって介入先が浮かび上がります。デュアルソーシングは集中に対処し、設計レビューは古い高潮の前提に対処します。月次サイクルと事象トリガーの組み合わせにより、登録簿は承認式典の時点ではなく現在のプロジェクトを映し続けます。

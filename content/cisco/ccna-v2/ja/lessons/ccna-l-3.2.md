@@ -1,14 +1,31 @@
 ---
 id: ccna-l-3.2
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.2]
 lang: ja
 title: "IPv4 と IPv6 のスタティックルートのトラブルシューティング: デフォルト、ネットワーク、ホスト、フローティングスタティック"
 summary: "IPv4 と IPv6 で、IOS 上の各種スタティックルートを設定する方法、各ネクストホップの形式と必要な場面、そしてスタティックルートを静かに失敗させる誤り (決して引き継がないフローティングスタティックを含む) を説明します。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-24
+  - url: https://www.rfc-editor.org/rfc/rfc8200
+    title: "RFC 8200, Internet Protocol, Version 6 (IPv6) Specification (IETF)"
+    checked: 2026-11-24
+    expect: ["IPv6"]
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR) (IETF)"
+    checked: 2026-11-24
+    expect: ["Classless Inter-domain Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief 支店回線切替の事後検証: 上流 fiber 断後も backup LTE 静的経路が有効にならない
 支店のルーターには、ISP への光ファイバのリンクと、バックアップの LTE ルーターがあります。エンジニアは、光ファイバ経由のスタティックのデフォルトルート、LTE 経由のフローティングスタティックのデフォルトルート、パートナーのサブネットへのネットワークルート、監視サーバへのホストルートを設定していました。先週、光ファイバの事業者で、支店自身の機器の範囲を超える障害がありました。光ファイバのインターフェイスは up のままで、トラフィックは LTE に移らず、支店は 3 時間オフラインになりました。インシデントレビューでは、その理由を説明し、他のスタティックルートに隠れた障害がないかを確認し、次の変更作業時間の修正案を出すよう求められています。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,19 +74,7 @@ IPv6 では、**リンクローカル** のネクストホップは 1 つのリ�
 
 まず設定とテーブルを確認します。
 
-```text
-Branch# show running-config | include ip route|ipv6 route
-ip route 0.0.0.0 0.0.0.0 203.0.113.1
-ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
-ip route 10.80.0.0 255.255.255.0 10.1.1.2
-ip route 10.9.9.9 255.255.255.255 10.1.1.6
-ipv6 route ::/0 fe80::1
 
-Branch# show ip route static
-S*    0.0.0.0/0 [1/0] via 203.0.113.1
-      10.0.0.0/8 is variably subnetted
-S        10.80.0.0/24 [1/0] via 10.1.1.2
-```
 
 ### 見つかった障害
 
@@ -80,57 +85,55 @@ S        10.80.0.0/24 [1/0] via 10.1.1.2
 
 ### 修正後の設定
 
-```text
-ip sla 1
- icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
- frequency 10
-ip sla schedule 1 life forever start-time now
-track 1 ip sla 1 reachability
-!
-no ip route 0.0.0.0 0.0.0.0 203.0.113.1
-ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
-ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
-no ip route 10.80.0.0 255.255.255.0 10.1.1.2
-ip route 10.80.0.0 255.255.0.0 10.1.1.2
-no ip route 10.9.9.9 255.255.255.255 10.1.1.6
-ip route 10.9.9.9 255.255.255.255 10.1.1.2
-no ipv6 route ::/0 fe80::1
-ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1
-```
+
 
 実際のネットワークでは、プローブの宛先は ISP の最初の機器より先にあるもの、たとえば、事業者が ping を許可しているサーバにするべきです。そうすると、テストが失敗した経路をカバーできます。
 
 ### 確認
 
-```text
-show ip route static
-show ipv6 route static
-show ip route 10.80.1.5
-show track 1
-```
+
 
 次の変更作業時間に、チームはテストとして ISP 側の光ファイバのインターフェイスをシャットダウンし、`show track 1` が down になるのを確認し、`show ip route 0.0.0.0` が、AD 5 の LTE のネクストホップを表示することを確認します。
 
-## よくある落とし穴
+:::predict upstream fiber が down したとき、floating static LTE route が RIB に現れる条件は何ですか？
+primary route が routing table から消え、floating route の AD が残った route source より高く、next hop が解決できる必要があります。interface state だけでなく追跡対象も確認します。
+:::
 
-- **プライマリと同じか、それより低い AD のフローティングスタティック。** その場合、プライマリと競合するか、置き換えてしまいます。
-- **スタティックルートがリモートの障害を検出すると期待する。** そのネクストホップが解決可能、またはインターフェイスが up している限り、ルートは残ります。
-- **誤ったマスク。** ルートはインストールされますが、誤った範囲に対してです。確認しないと、見つけにくいです。
-- **到達できないネクストホップ。** ルートは静かにインストールされません。`show ip route static` で確認してください。
-- **インターフェイスのないリンクローカルの IPv6 ネクストホップ**、または `ipv6 unicast-routing` を忘れる。
+:::warning Static route のよくある失敗
+- exit interface だけの Ethernet static route は隣接 subnet に広く ARP することがあります。適切な next-hop、または fully specified route を選びます。
+- recursive next hop が別 route で解決されるか確認します。IPv6 link-local next hop には interface を指定します。
+- floating static の AD が primary route より低いと、backup でなく通常の route になります。
+- upstream reachability を判定するには必要に応じて object tracking/IP SLA を使います。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 3.2 static routes
+- default、network、host、floating static route の prefix と用途を判別します。
+- recursive、directly attached、fully specified next-hop form を選びます。
+- IPv4/IPv6 の route、AD、next-hop resolution から failover 条件を説明します。
+:::
 
-- IPv4 と IPv6 について、デフォルト、ネットワーク、ホスト、フローティングスタティックを設定し、認識する。
-- フローティングスタティックが、プライマリのルートより高い AD を必要とする理由を説明する。
-- ネクストホップの IP、出力インターフェイス、完全指定の形式を選ぶ。リンクローカルの IPv6 のネクストホップを含む。
-- 設定されているが、インストールされていない、または使われていないスタティックルートをトラブルシューティングする。
-- 双方向の通信には、遠い側の戻りのルートが必要であることを覚えておく。
+## IOS XE の参照出力と console example
 
-## まとめ
+```text
+Branch# show running-config | include ip route|ipv6 route
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
+ip route 10.80.0.0 255.255.255.0 10.1.1.2
+ip route 10.9.9.9 255.255.255.255 10.1.1.6
+ipv6 route ::/0 fe80::1
+```
 
-- デフォルトルートは 0.0.0.0/0 または ::/0 を使います。ホストルートは /32 または /128 を使います。
-- フローティングスタティックは、AD が高く、プライマリが消えたときだけテーブルに入ります。
-- トラッキングを追加しない限り、スタティックルートはネクストホップを超える障害を検出しません。
-- IPv6 のリンクローカルのネクストホップには、出力インターフェイスを含める必要があります。
-- スタティックルートが何もしていないように見えたら、マスク、ネクストホップの到達性、戻りのルートを確認してください。
+```text
+! Corrected config with IP SLA object tracking for real failover
+ip sla 1
+ icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
+ frequency 10
+ip sla schedule 1 life forever start-time now
+track 1 ip sla 1 reachability
+
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
+ip route 10.80.0.0 255.255.0.0 10.1.1.2
+ip route 10.9.9.9 255.255.255.255 10.1.1.2
+ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1
+```

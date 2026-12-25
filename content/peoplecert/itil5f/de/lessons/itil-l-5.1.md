@@ -1,90 +1,115 @@
 ---
 id: itil-l-5.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.1]
 lang: de
-title: "Wertströme: Kern, Ermöglichung und Komplexität"
-summary: "Definieren Sie Wertströme, trennen Sie Kern- von Ermöglichungsströmen und wenden Sie Komplexitätsdenken auf die Arbeitsablaufgestaltung an."
+title: "Wertströme: Kern-, Ermöglichungsströme und Komplexität"
+summary: "Wertströme definieren, Kern- und Ermöglichungsströme unterscheiden und Komplexitätsdenken auf Arbeitsabläufe anwenden."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Verzögerung bei der Kreditvergabe
+Ein Einzelhandels-Kreditgeber drängt sein Kreditprüfungsteam, Anträge schneller zu bearbeiten. Die Prüfenden verkürzen ihre interne Bearbeitungszeit um **30 %**. Kreditnehmende warten trotzdem fast **zwei Wochen** auf ein Angebot, weil Anträge bei fehlenden Unterlagen, in Warteschlangen zur Identitätsprüfung und durch Rückläufer unvollständiger Erfassungsformulare stecken bleiben. Eine Ende-zu-Ende-Karte mit **Kern- und Ermöglichungswertströmen** zeigt, wo der eigentliche Engpass liegt.
+:::
 
-Ein Kreditgeber versucht, Genehmigungszeiten zu beheben, indem er dem Krediteam sagt, schneller zu arbeiten. Die Genehmigungszeiten bewegen sich kaum, weil die Verzögerungen beim Nachfordern von Dokumenten, in Systemwarteschlangen und bei Übergaben außerhalb des Teams sitzen. Die Verbesserungsleitung zeichnet die Arbeit als Wertstrom neu: die Schritte, denen eine Anforderung vom Erstkontakt bis zur Entscheidung folgt, plus die unterstützenden Ströme, die Daten, Zugang und Spezialprüfungen liefern. Erst dann werden die Einschränkungsschritte sichtbar, und erst dann kann der Kreditgeber den Fluss verbessern, statt Menschen zu ermahnen.
+## Kernwertströme und Ermöglichungswertströme unterscheiden
 
-## Was Sie wissen müssen
+Ein **Wertstrom** ist die vollständige Abfolge von Schritten, mit der eine Organisation einen konkreten Nachfrageauslöser, etwa einen Kreditantrag oder einen größeren Ausfall, in ein Ergebnis für Konsumentinnen und Konsumenten umwandelt. Der Weg kann Abteilungen, automatisierte Werkzeuge und externe Lieferanten umfassen.
 
-### Ein Wertstrom folgt einem Ergebnis durchgängig
+Die Unterscheidung zwischen **Kern-** und **Ermöglichungswertströmen** verhindert, dass Teams nur sichtbare Frontline-Aufgaben optimieren, während ein unbeobachteter unterstützender Strom den gesamten Durchsatz begrenzt:
 
-Ein Wertstrom (value stream) ist die Folge von Aktivitäten, die eine bestimmte Nachfrage, etwa einen Kreditantrag oder eine Vorfallsbehebung, vom Auslöser zum Ergebnis für einen Konsumenten führt. Schritte können aus mehreren Teams, Lieferanten und automatisierten Systemen kommen, sodass der Strom Organisationsgrenzen überschreitet, die Projektpläne und Team Backlogs zu verbergen neigen. Den Strom abzubilden zeigt, wo Arbeit wartet, wo sie nachgearbeitet wird und wo eine Entscheidung zweimal getroffen wird. Die Analyseeinheit ist der ganze Pfad zum Wert und nicht die geschäftigste Aufgabe innerhalb eines Teams.
+| Stromtyp | Sichtbarkeit für Konsumentinnen und Konsumenten | Zweck | Beispiel Kreditvergabe | Wichtigster Verbesserungshebel |
+|---|---|---|---|---|
+| **Kernwertstrom** | Das interne oder externe Gegenüber erlebt ihn direkt | Liefert das angefragte Hauptergebnis durchgängig | Antragseingang -> Kreditbewertung -> Kreditentscheidung -> endgültiges Angebot | Wartezeiten an Übergaben, Nacharbeit und unnötige Genehmigungen entfernen |
+| **Ermöglichungswertstrom** | Wirkt indirekt, indem er interne Schritte versorgt | Stellt Daten, Identitätsprüfung, Zugriff, Werkzeuge oder Kapazität für Kernströme bereit | KYC-Identitätsprüfung, Dokumentenprüfung, Kreditauskunfts-API und Plattforminfrastruktur | Vollständigkeit, Bearbeitungs-SLAs und Datenqualität der Zulieferung verbessern |
 
-Wenn ein Szenario eine Warteschlange, eine Übergabe oder Nacharbeit zwischen Teams benennt, denken Sie an Wertstrom. Lokale Geschwindigkeit ohne Stromsichtbarkeit verschiebt in der Regel die Verzögerung, statt sie zu beseitigen.
+Prüfen Sie einen Schritt mit einer kurzen Frage: *Würde die kreditnehmende Person direkt bemerken, wenn dieses Ergebnis ausbleibt?* Wenn ja, gehört der Schritt zu einem **Kernwertstrom**. Dient er dazu, einen anderen internen Schritt zu versorgen oder zu unterstützen, ist er ein **Ermöglichungswertstrom**.
 
-### Kernströme schaffen das Ergebnis, Ermöglichungsströme unterstützen sie
+Vernachlässigte Ermöglichungsströme begrenzen den Kreditgeber auf unterschiedliche Weise:
 
-Ein Kernwertstrom (core value stream) liefert das Ergebnis, um das der Konsument gebeten hat, etwa einen Kunden einzuarbeiten oder einen Service wiederherzustellen. Ermöglichende Wertströme (enabling value streams) liefern, was Kernströme zum Laufen brauchen, etwa Identitätsprüfungen, Datenaufbereitung, Lieferantenlieferung oder Plattformkapazität. Ermöglichende Ströme zählen, weil Verzögerungen im Kernstrom oft in einem unterstützenden Strom entstehen, den niemand misst. Die beiden Arten zu trennen verhindert einen üblichen Fehler: die sichtbaren Kernschritte zu optimieren, während der unterstützende Schritt still den ganzen Fluss deckelt.
+- Liefert die **KYC-Identitätsprüfung** mehrdeutige Treffercodes, stoppt die Kernprüfung, während Mitarbeitende manuell nach Passkopien per E-Mail suchen.
+- Akzeptiert der **Dokumentenprüfdienst** bereits beim Eingang unscharfe oder unvollständige Uploads, schicken Kreditprüfende **40 %** ihrer Prüfungsplätze mit Rückfragen an die Kundschaft zurück.
+- Wird die **Kreditauskunfts-API** abends zur Spitzenzeit langsam, brechen Online-Antragstellende ab, bevor eine menschliche Prüfung beginnt.
 
-Stufen Sie jeden Schritt ein, indem Sie fragen, ob Konsumenten seine Abwesenheit direkt bemerken würden. Schritte, die Konsumenten spüren, sind Kern. Schritte, die andere Schritte speisen, sind ermöglichend.
+Eine bessere Kreditvergabe hängt deshalb direkt von Genauigkeit, Vollständigkeit und Durchlaufzeit der Ermöglichungsströme ab, die den Kernstrom versorgen.
 
-### Komplexitätsdenken verändert die Verwaltung von Arbeitsabläufen
+## Komplexitätsdenken auf reale Arbeitsabläufe anwenden
 
-Komplexitätsdenken (complexity thinking) behandelt einen Wertstrom als System, in dem kleine Änderungen ungleiche Wirkungen haben können, Rückmeldung spät eintrifft und dieselbe Intervention in verschiedenen Kontexten anders wirkt. Unter Komplexität tritt detaillierte Vorhersage an kurze Rückmeldungsschleifen, kleine Lose, sichtbare Warteschlangen und häufige Ergebnisprüfungen zurück. Teams sondieren mit einer Änderung, beobachten die Wirkung auf den ganzen Strom und passen an. Deshalb paart das Management von Wertströmen Abbildung mit laufender Messung, statt die Karte als einmaliges Projektartefakt zu behandeln.
+Wertströme in Unternehmen sind **komplexe adaptive Systeme**, keine vorhersagbaren Fließbänder. Eine kleine Änderung kann mit Verzögerung und nichtlinear an einer drei Übergaben entfernten Stelle einen Engpass verursachen. Was in einer Regionalfiliale funktioniert, muss in einer anderen nicht dieselbe Wirkung haben. Menschen, externe Kreditauskunfteien und regulatorische Kontrollen beeinflussen sich laufend. Eine Tabellenkalkulation kann deshalb nicht alle Folgen vorhersagen.
 
-Wählen Sie Sprache zu Rückmeldung und Anpassung gegenüber festen langfristigen Plänen, wenn ein Szenario Unvorhersehbarkeit, Abhängigkeiten oder Wirkungen betont, die fern von der verursachenden Änderung erscheinen.
+Mit **Komplexitätsdenken** ersetzt die Leitung starre mehrjährige Vorhersagepläne durch vier anpassungsfähige Gewohnheiten:
 
-### Optimieren Sie den Strom, bevor Sie seine Schritte optimieren
+1. **Kurze Feedbackschleifen:** Flusskennzahlen wöchentlich betrachten statt erst beim Jahres-Audit. So werden Nebenwirkungen sichtbar, solange die Änderung noch klein ist.
+2. **Kleine Batches und WIP-Grenzen:** Work-in-Progress begrenzen, damit Warteschlangen sichtbar bleiben, Rückläufer sich nicht unbemerkt stapeln und die Durchlaufzeit sinken kann.
+3. **Sondieren, wahrnehmen, reagieren:** Eine gezielte Änderung am gemessenen Engpass testen, etwa eine Vollständigkeitsprüfung in einer Regionalfiliale. Die Wirkung auf den ganzen Strom beobachten und erst danach anpassen oder skalieren.
+4. **Den Engpass optimieren, nicht jedes Team:** Mehr Personal in einem Schritt, der **nicht** der Engpass ist, erhöht die Kosten, ohne die Wartezeit der Kundschaft zu verkürzen.
 
-Einen einzelnen Schritt zu verbessern kann die Gesamtflusszeit unverändert lassen, wenn die Einschränkung anderswo sitzt. Stromoptimierung beginnt daher beim längsten Warten, der am stärksten nachgearbeiteten Übergabe oder dem Schritt, an dem Nachfrage am häufigsten wegen fehlender Informationen zurückkehrt. Kapazität, Grenzen für laufende Arbeit und klare Eintrittskriterien für jeden Schritt schützen dann die Verbesserung. Der Kreditgeber in dem Szenario verbesserte den Fluss erst, nachdem er die Vollständigkeit der Dokumente am Eintritt behoben hatte, ein Schritt, der einem ermöglichenden Strom gehört, statt das Krediteam zu bitten, schneller zu genehmigen.
+### Warum eine WIP-Grenze Kreditzusagen beschleunigt
 
-Reihen Sie Verbesserungskandidaten nach ihrer Wirkung auf durchgängige Flusszeit und Ergebnisqualität. Ein Schritt, der lokal beschäftigt ist, aber nicht die Einschränkung darstellt, ist selten das richtige erste Ziel.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Kreditgenehmigungsstrom erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Bilden Sie den Kreditgenehmigungsstrom ab und markieren Sie Kernschritte, ermöglichende Schritte, Wartezeiten und Nacharbeitsschleifen.
-
-1. Listen Sie den Auslöser, das Konsumentenergebnis und jeden Schritt zwischen Erstkontakt und Entscheidung auf.
-2. Kennzeichnen Sie jeden Schritt als Kern oder ermöglichend und benennen Sie das besitzende Team oder den Lieferanten für jeden Schritt.
-3. Erfassen Sie die durchschnittliche Wartezeit und Arbeitszeit pro Schritt aus jüngsten Fällen und nicht nur aus Schätzungen.
-4. Markieren Sie Übergaben, an denen Arbeit wegen fehlender Informationen zurückkehrt, und zählen Sie diese Rückkehr pro hundert Fälle.
-5. Ermitteln Sie den längsten Gesamtverzögerungsblock und testen Sie eine Änderung dort, bevor Sie andere Schritte berühren.
-6. Messen Sie die durchgängige Flusszeit nach der Änderung erneut und halten Sie die Karte unter wöchentlicher Prüfung.
+Schieben Teams jeden unvollständigen Antrag sofort in die Kreditprüfung, damit der eigene Tisch leer aussieht, füllen defekte Akten die Warteschlange der Prüfenden. Eine Grenze für **Work-in-Progress (WIP)** und eine verpflichtende Vollständigkeitsprüfung vor der Übergabe verhindern, dass halbfertige Anträge die Kreditprüfung überfluten. Die verfügbare Prüfkapazität wechselt von der Suche nach fehlenden Unterlagen zur Fertigstellung vollständiger Angebote. So sinkt die Wartezeit, ohne zusätzliche Kreditprüfende einzustellen.
 
 ```text
-stream: loan application to decision
-core steps: intake, assessment, decision, offer
-Enabling steps: identity data, document service, credit bureau feed
-largest delay block: document chase between intake and assessment
-first change: completeness checklist at entry
+Aufteilung des Kreditgenehmigungsstroms:
+- Kernpfad:             Antragseingang -> Kreditbewertung -> Entscheidung -> Angebot
+- Ermöglichungszufluss: KYC-Identitätsprüfung, Dokumentenprüfung, Kreditauskunfts-API
+- Gemessener Engpass:   fehlende Unterlagen zwischen Antragseingang und Bewertung
+- Erste Maßnahme:       Pflichtprüfung der Vollständigkeit vor Übergabe an die Bewertung
+- Erwartetes Ergebnis:  weniger Rückläufer und kürzere Gesamtwartezeit ohne Beschleunigungsdruck
 ```
 
-Das Beispiel funktioniert, weil die erste Änderung in einem ermöglichenden Schritt sitzt, der den Kernstrom aushungerte. Wertstromdenken findet diese Art von Ursache, indem es der Nachfrage folgt und nicht dem Organigramm. Es erklärt auch, warum Komplexitätsdenken hierher gehört: Rückmeldung zur Flusszeit trifft nach Losen von Fällen ein, sodass Teams kurze Messzyklen und die Disziplin brauchen, jeweils eine Einschränkung zu ändern.
+### Die Maßnahme nach zwei Wochen prüfen
 
-| Stromtyp | Zweck | Typischer Verbesserungshebel |
-|---|---|---|
-| Kernwertstrom | Liefert das Konsumentenergebnis durchgängig | Wartezeiten und Nacharbeit zwischen Schritten beseitigen |
-| Ermöglichender Wertstrom | Liefert Daten, Zugang oder Kapazität an Kernschritte | Eintrittsqualität und Lieferanten Durchlaufzeit beheben |
-| Management von Wertströmen | Hält die Karte über die Zeit gemessen und verbessert | Flusskennzahlen prüfen und jeweils eine Einschränkung anpassen |
+Zwei Wochen nach Einführung der Vollständigkeitsprüfung in der Pilotfiliale überprüft die verantwortliche Person für den Wertstrom drei Belege, bevor die Änderung erweitert wird:
 
-## Häufige Fehler
+1. **Rückläuferquote:** Ist der Anteil unvollständiger Dokumente, die zwischen Antragseingang und Kreditbewertung zurückgesendet werden, gegenüber der Baseline deutlich gesunken?
+2. **Gesamtwartezeit:** Hat die frühe Vollständigkeitsprüfung die Ende-zu-Ende-Tage bis zum Angebot verkürzt, oder ist die Wartezeit nur an den Anfang des Stroms verschoben worden?
+3. **SLA der Ermöglichungszuflüsse:** Bleiben Reaktionszeiten von KYC und Kreditauskunfts-API innerhalb ihrer Grenzwerte, wenn sauberere Pakete ankommen?
 
-- **Beschäftigte Teams statt Fluss optimieren.** Die Gesamtzeit sinkt nur, wenn sich der Einschränkungsblock verbessert.
-- **Die Karte als Plakat behandeln.** Eine ungemessene Karte altert innerhalb von Wochen und führt Verbesserungsentscheidungen in die Irre.
-- **Ermöglichende Ströme ignorieren.** Unterstützende Schritte setzen oft die Kapazitätsdecke für den Kernstrom.
-- **Komplexen Fluss in festen Details vorhersagen.** Kurze Rückmeldungsschleifen schlagen unter Komplexität lange Prognosen.
-- **Überall Kapazität hinzufügen.** Zusätzliche Kapazität außerhalb der Einschränkung fügt Kosten hinzu, ohne Fluss hinzuzufügen.
+### Ermöglichungsströme mit ausdrücklichen Serviceerwartungen steuern
 
-## Prüfungsschwerpunkt
+Kreditnehmende rufen den KYC-Dienst oder die Dokumentenprüfung nicht direkt an. Deshalb haben Ermöglichungsströme oft keine klaren, an Konsumenten ausgerichteten SLAs. Beim Kreditgeber führten unsichtbare interne Hilfsdienste zu nicht gemessenen **48 Stunden** Wartezeit in der Identitätsprüfung. Damit wurden alle Kreditprodukte gleichzeitig gebremst.
 
-- Definieren Sie Wertstrom, Kernwertstrom und ermöglichenden Wertstrom in je einem Satz.
-- Nutzen Sie Komplexitätsdenken, um kurze Rückmeldungsschleifen und kleine Lose zu rechtfertigen.
-- Verfolgen Sie eine Verzögerung zu dem Stromschritt zurück, der sie verursacht, einschließlich ermöglichender Schritte.
-- Trennen Sie Abbildungsbelege von Managementhandlungen, wenn ein Szenario beides vermischt.
+Die Kernstromleitung und jede Leitung eines Ermöglichungsstroms vereinbaren drei einfache Regeln:
 
-## Zusammenfassung
+- **Klare Eintrittskriterien:** Format, Vollständigkeitswert und Identitätstoken festlegen, die ein Antrag erfüllen muss, bevor er von der Erfassung zur Kreditbewertung geht.
+- **Gemessene Durchlaufziele:** Wartezeit und Fehlerrate des Ermöglichungsschritts neben der Kernflusszeit überwachen. So fallen langsame APIs sofort auf und verstecken sich nicht in der Warteschlange der Kreditprüfung.
+- **Gemeinsame Engpassproben:** Ändert eine Regel die erforderlichen KYC-Belege, zunächst **50 Anträge** in einer kleinen Charge testen. Kernangebotstempo und Alter der Ermöglichungswarteschlange gemeinsam beobachten. So werden regionale Ausnahmen innerhalb von Tagen sichtbar statt als mehrwöchige Kreditstaus.
 
-- Beginnen Sie bei dem Kreditgenehmigungsstrom mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Ein Wertstrom folgt einem Ergebnis durchgängig**: Ein Wertstrom ist die Folge von Aktivitäten, die eine bestimmte Nachfrage, etwa einen Kreditantrag oder eine Vorfallsbehebung, vom Auslöser zum Ergebnis für einen Konsumenten führt.
-- **Kernströme schaffen das Ergebnis, Ermöglichungsströme unterstützen sie**: Ein Kernwertstrom liefert das Ergebnis, um das der Konsument gebeten hat, etwa einen Kunden einzuarbeiten oder einen Service wiederherzustellen.
-- **Komplexitätsdenken verändert die Verwaltung von Arbeitsabläufen**: Komplexitätsdenken behandelt einen Wertstrom als System, in dem kleine Änderungen ungleiche Wirkungen haben können, Rückmeldung spät eintrifft und dieselbe Intervention in verschiedenen Kontexten anders wirkt.
-- **Optimieren Sie den Strom, bevor Sie seine Schritte optimieren**: Einen einzelnen Schritt zu verbessern kann die Gesamtflusszeit unverändert lassen, wenn die Einschränkung anderswo sitzt.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+### Ähnliche Prüfungsoptionen zu itil-5.1 unterscheiden
+
+Prüfungsfragen zu Wertströmen und Komplexitätsdenken testen die Diagnose des Gesamtsystems, nicht isolierte Geschwindigkeitsgewinne:
+
+- **Kernwertströme** liefern ein Konsumentenergebnis direkt. **Ermöglichungswertströme** liefern interne Prüfungen, Daten, Werkzeuge oder Support, die Kernschritte benötigen.
+- Mehr Personal oder Tempo an einem **nicht gemessenen Engpass** behebt den Gesamtfluss nicht. Starre mehrjährige Vorhersagen passen ebenfalls schlecht zu komplexen, veränderlichen Abläufen.
+- Bevorzugen Sie **kurze Feedbackschleifen**, **WIP-Grenzen**, kleine Probeänderungen am Engpass und bessere Qualität der **ermöglichenden Eingaben**.
+
+:::predict Vorhersage: Warum führte eine um **30 %** schnellere Kreditprüfung nicht zu kürzerer Gesamtwartezeit?
+**Der Engpass des Systems lag außerhalb der Kreditprüfung, bei einem Ermöglichungs- oder Übergabeschritt mit unvollständigen Dokumenten und wiederholten Rückläufern.** Wird ein Schritt optimiert, der nicht die Einschränkung des Stroms ist, verschiebt sich Arbeit in die nächste Warteschlange. Die Ende-zu-Ende-Flusszeit verbessert sich dadurch nicht.
+:::
+
+:::warning Fehlmuster bei der Gestaltung von Wertströmen
+- **Teams einfach zu mehr Tempo auffordern:** Appelle entfernen keine strukturellen Übergabewartezeiten und Nacharbeitschleifen.
+- **Ermöglichungsströme übersehen:** Langsame Identitätsprüfung, schlechte Eingabedaten und verspätete Lieferantendaten begrenzen oft den ganzen Kernstrom.
+- **Komplexe Abläufe wie sichere Prognosen behandeln:** Kleine Experimente, sichtbare Warteschlangen und schnelles Feedback sind starren Langzeitplänen vorzuziehen.
+- **Überall gleich viel Kapazität ergänzen:** Zuerst gezielt am gemessenen Engpass investieren.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-5.1
+- **Wertstrom** als Ende-zu-Ende-Abfolge definieren, die Team- und Lieferantengrenzen überschreitet und eine konkrete Nachfrage in Konsumentenwert umwandelt.
+- **Kernwertströme** (liefern Ergebnisse direkt) von **Ermöglichungswertströmen** (stellen Kernströmen Fähigkeiten, Daten oder Prüfungen bereit) unterscheiden.
+- **Komplexitätsdenken** anwenden: kurze Feedbackschleifen, kleine Batches, Probeänderungen und Optimierung des gemessenen Engpasses statt lokaler Geschwindigkeitsgewinne.
+:::

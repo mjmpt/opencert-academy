@@ -65,13 +65,13 @@ status: draft
 6. 影響が終了した証拠を確認してから課題をクローズし、実際の帰結でリスク登録簿を更新します。
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+障害・課題ボード（抜粋）
+優先度 1、環境アクセスに 9 日: 標準環境を事前承認し、待ち時間を 1 日未満に短縮
+要因: ベンダーのアナライザー仕様、アカウントマネージャー経由でエスカレーション、対応期限は 10 日目
+優先度 1、統合エンジニアの休暇: 週 3 日分の応援要員を確保し、クロストレーニングを開始
+課題 I-07、消耗品: 分割発注済み、第二サプライヤーの認定中
+課題 I-08、エンジニア不在: 代替要員の勤務表に合わせて作業ストリームを再計画
+週次再評価: フローへの影響を順位付けし、2 件の介入策を差し替え
 ```
 
 このボードは、不満の量ではなくフローへの影響に基づく管理を示しています。環境改革はその場限りの力業を終わらせるプロセス変更によって、影響の乗数が大きいブロッカーへ切り込みます。ベンダー案件は外部依存という種別に合わせ、日付付きの商業的てこ入れでエスカレーションします。顕在化したリスクは影響を受けるステークホルダーが合意した回避策を持つ課題となり、証拠が揃うまでクローズしません。週次の再評価により、効果のない介入が恒久的な儀式になるのを防ぎます。

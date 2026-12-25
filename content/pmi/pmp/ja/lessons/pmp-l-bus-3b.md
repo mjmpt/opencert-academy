@@ -65,11 +65,11 @@ status: draft
 6. 記録外のシャドースコープの調査を含め、クローズ済み変更を四半期ごとに端から端まで監査します。
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+変更通知（第 34 週の抜粋）
+CR-014 試験報告の縮小範囲: 承認済み、第 37 週に納品、トレーニング v3 を発行
+CR-016 時間割の過去データ読み込み: フェーズ 2 の候補として延期、第 2 か月にレビュー
+CR-017 廊下での約束事項: 記録が見つからず、マネジャーがログへ戻した
+クローズ監査: 2 件の変更に対するトレーニングが遅れていたため、チェックリストを修正
 ```
 
 広報により噂より速くステータスを見つけられるようになり、これが伝達における実務上のテストとなります。廊下での口約束は曖昧にせず名指しでガバナンスへ戻され、スコープがどこで決まるかをチームに示します。監査で遅れが見つかった後に研修検証がクロージングチェックリストに加わったことは、統制の仕組み自体が自己改善している証拠です。こうして承認された各変更は、構築され、文書化され、教育された状態で届くようになり、利用者が体験する唯一の形として定着します。

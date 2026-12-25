@@ -65,12 +65,12 @@ status: draft
 6. 検証に失敗した改善は再設計または廃止し、毎年資産の最新性をレビューします。
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+改善ループ登録簿（抜粋）
+教訓 L-118: アクションログのない会議ではコミットメントが失われ、3 件の契約に影響
+組織資産の更新: プレイブック条項、1 営業日以内に記録、バージョン 4.2
+プロセスの修正: 四半期ごとの傾向レビューのオーナーを指名し、テンプレートを 1 ページに短縮
+検証サンプル: 新規契約 6 件、ログ遵守は 6 件中 5 件、アクション漏れは 40 パーセント減少
+次の対応: 傾向 P-09 に基づく見積もりガイドの変更を展開
 ```
 
 この登録簿は、1 つの教訓を現場の痛みからポートフォリオ資産、そして測定された行動変化まで追跡します。契約横断での集計がパターンを露わにしました。単独のチームでは行動を裏付けるだけの十分な証拠を持っていなかったのです。版管理されたプレイブックの文言により、元の顧客に会ったことのないチームでも教訓を継承できます。検証サンプリングは資産更新が棚の飾りに終わるのを防ぎ、40% の削減実績が次のパターン昇格への信頼性を与えます。

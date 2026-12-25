@@ -65,12 +65,12 @@ status: draft
 6. 各ギャップをクローズして再テストし、残存項目がゼロになるか承認済み失効期限に達するまで登録簿を更新します。
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+コンプライアンス測定（開業前の抜粋）
+サンプル要件: 42 件、証跡完備 35 件、期限付きで一部完備 5 件、非準拠 2 件
+トレーサビリティ: 模擬リコールでパレット特定に 6 時間、目標は 2 時間、ラインは稼働停止中
+表示: 1 商品群の版下が承認待ち、その商品群は掲載保留
+勤務表: 2 週間分の違反を算出、パターンを改訂し、システムアラートを稼働
+残存事項: 期限付きの暫定管理下にある項目が 3 件
 ```
 
 測定は「稼働できそうだ」という主観的確信を、サンプリングされた達成度合いへ置き換えます。模擬リコールの所要時間により、トレーサビリティは設計意図ではなく証跡に基づく判定となり、ライン稼働保留の判断は帰結分析に誠実に従った結果となります。暫定統制により残存リスクは忘れ去られることなく期限付きで統治されます。ボードは 35 要件が証跡済み、7 項目が帰結重み付け計画のもとで管理中、隠された項目はゼロという明確な視界で稼働を判断できます。

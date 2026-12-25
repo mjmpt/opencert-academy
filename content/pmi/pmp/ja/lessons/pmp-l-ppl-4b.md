@@ -65,12 +65,12 @@ status: draft
 6. ゲートでステークホルダーの権力とニーズを再分析し、オーナーと日付付きで計画変更を記録します。
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+整合性比較表（資金ゲートの抜粋）
+選択肢 A、堤防: 洪水対策の目標を達成、生息地ルールに不適合、コスト高
+選択肢 B、低コストの壁: 2 つの農業クラスターで洪水対策目標を未達、コスト低
+選択肢 C、ルート変更: 洪水対策目標を達成、生息地への影響を軽減、コスト中
+約束の履行: 補償に関する回答を期限どおり 2 回実施
+次の対応: 第 10 日にスポンサーが選択肢 C のトレードオフを決定
 ```
 
 この表により 3 つの会議室へ 1 つの共通証拠基盤が持ち込まれ、各グループは同じ事実に対して交渉することになります。案 C は説得の声量からではなく、すべてのグループがすでに受け入れた基準から浮かび上がります。守った約束の行は、なぜ農家や水道事業会社が今も出席し続けているのかをスポンサーに思い出させます。小さな約束を期限どおりに守ったことが、1 つの大きな争点となる決定に向けた信頼を買い取ったのです。

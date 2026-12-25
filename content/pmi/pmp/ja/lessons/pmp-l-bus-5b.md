@@ -65,12 +65,12 @@ status: draft
 6. 同じ状況報告の中で、脅威と並べて実現した機会も証拠付きで記録します。
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+リスク状況報告（15 か月目の抜粋）
+鋼材: 複数調達は 2 か月遅れ、残存 EMV は約 60000 のまま、代替枠を確保
+高潮: 設計に反映済み、コストはコンティンジェンシー内の +38000、エクスポージャーを解消
+労務: 造船所の稼働率トリガーは発動まで 1 か月、代替策のコストは 55000
+二次リスク: サプライヤーの品質差異に対し、検査要員を追加
+ボードの決定: 代替策の予算枠を承認し、冬季日程の確実性を再確認
 ```
 
 この報告は作業量に基づく見せかけの安心感を拒否します。認定が進まないまま軽減費用を払っていればエクスポージャーは減っておらず、状況報告はその事実をそのまま伝えます。高潮リスクの解消によって解放された予備費根拠は、ボードが認識したうえで再配分できます。労働力不足のトリガーが発動に近づいている事実は、発動前にフォールバック費用とともに報告されるため、町議会は選択肢が残っている間に冬期完成の信頼性を検討できます。デュアルソーシングによる二次リスクも直ちに登録簿へ入り、対応の副作用を統制下に置きます。

@@ -65,12 +65,12 @@ status: draft
 6. 記録をアーカイブし、ふりかえりを実施して、組織プロセス資産へ教訓を移します。
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+クローズチェックリスト（フェーズ 1 の抜粋）
+基準達成: スキャン量を受け入れ済み、ポータル稼働中、欠陥はしきい値未満
+条件: 第 2 か月までにオペレーター 2 名分のポストを補充、メタデータ形式は第 30 日に合意
+承認: スポンサーが署名、運用部門は人員配置条件付きで署名、ユーザーは受け入れ済み
+移行リハーサル: サポート手順書を実行し、フェーズ 2 チームがメタデータのサンプルを取り込み
+完了: サプライヤー精算済み、会計照合済み、記録をアーカイブ、振り返りを実施
 ```
 
 このチェックリストはクロージングを儀式ではなく検証として示しています。条件が明示され日付が付いているため、本番稼働の圧力が高まる前に運用人員リスクが所有されます。移行リハーサルは文書だけでは決して証明できない「受け手が運用し取り込めること」を証明しています。承認の横に財務および調達の完結が置かれており、クローズしたはずのプロジェクトが何年も請求書や記録照会を生み続けるよくある尾引きを防ぎます。

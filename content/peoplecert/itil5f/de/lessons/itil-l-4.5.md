@@ -1,91 +1,119 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: de
 title: "Management Practices und Practice Guides"
-summary: "Erklären Sie Management Practices, Practice Guides und ihre lokale Einführung."
+summary: "Management Practices, Practice Guides und ihre lokale Einführung erklären."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Einheitliche Abläufe in mehreren Depots einführen
+Eine landesweite Facility-Organisation bearbeitet Ausfälle, Ursachenanalysen und Wartungsänderungen anhand ungeschriebener Gewohnheiten, die erfahrene Depotkoordinatorinnen und -koordinatoren weitergeben. Als eine erfahrene Person in den Ruhestand geht, sinkt die Reaktionsqualität deutlich. Neue Mitarbeitende erfinden widersprüchliche Ticketschritte, und Compliance-Prüfungen finden in den Depots keine einheitlichen Belege. Aus persönlicher, fragiler Routine muss eine verlässliche organisatorische Fähigkeit werden. Dafür führt die Organisation **ITIL Management Practices** mithilfe offizieller **Practice Guides** ein und passt sie sinnvoll an ihre örtliche Realität an.
+:::
 
-Eine Einrichtungsgesellschaft betreibt Vorfallsbearbeitung, Problemprüfung und Änderungsgenehmigung mit respektierten lokalen Gewohnheiten, die niemand aufgeschrieben hat. Verlässt eine erfahrene Koordinatorin beziehungsweise ein erfahrener Koordinator die Gruppe, schwankt die Reaktionsqualität je nach Depot, neue Mitarbeitende erfinden Schritte, und Prüferinnen und Prüfer fragen, welcher bewährten Practice jedes Team folgt. Die Betriebsleitung möchte Management Practices über offizielle Guides eingeführt, an den lokalen Kontext angepasst und nach Ergebnissen gemessen sehen statt nach Dokumentenbesitz.
+## Was eine Management Practice ist
 
-## Was Sie wissen müssen
+Eine **Management Practice** ist eine Kombination organisatorischer Ressourcen: geschulte Menschen, festgelegte Prozesse und Verfahren, Werkzeuge, Informationen, Regeln für Partner und Kennzahlen für Ergebnisse. Sie dient dazu, wiederkehrende Arbeit auszuführen und ein bestimmtes Ziel konsistent zu erreichen.
 
-### Practices sind bewährte Arbeitsweisen
+Eine Practice ist deshalb mehr als ein Ablaufdiagramm oder eine PDF-Datei. Sie umfasst alle vier Dimensionen:
 
-Eine Management Practice (practice) ist ein Satz von Organisationsressourcen, Fähigkeiten und Arbeitsweisen, der sich als Lieferant einer Art von Ergebnis bewährt hat. Practices decken Bereiche ab wie Vorfallsbearbeitung, Problemmanagement, Änderungsermöglichung, Service Level Management, kontinuierliche Verbesserung und Lieferantenmanagement. Der Wert einer Practice liegt in wiederverwendbarer Fähigkeit: geschulte Menschen, vereinbarte Verfahren, Werkzeuge und Kennzahlen, die ein anderes Team übernehmen kann, ohne jede Lehre neu zu entdecken. Lokale Gewohnheit allein ist zerbrechlich, weil sie mit einzelnen Personen geht.
+- **Incident Management** stellt den normalen Servicebetrieb zuverlässig und schnell wieder her.
+- **Problem Management** verringert Wahrscheinlichkeit und Auswirkungen wiederkehrender Incidents, indem es Ursachen untersucht und Workarounds sowie bekannte Fehler verwaltet.
+- **Change Enablement** erhöht den Erfolg von Serviceänderungen und steuert zugleich das Risiko.
+- **Service Level Management**, **Supplier Management** und **Continual Improvement** verantworten jeweils andere wiederkehrende Ergebnisse im Value System.
 
-Benennen Sie die Practice nach dem Ergebnis, das sie zuverlässig erzeugt. Beschreibt ein Szenario wiederkehrendes Vorfallschaos, ist das fehlende Element in der Regel die Einführung einer Practice mit Verfahren und Kennzahlen und nicht Aufwand.
+Verlässt sich eine Organisation nur auf nicht dokumentiertes Heldentum einzelner Personen, geht Fähigkeit verloren, sobald jemand die Stelle wechselt. In der Facility-Organisation bedeutet die Umwandlung von Depotwissen in echte Management Practices, alle vier Dimensionen einzubeziehen:
 
-### Practice Guides unterstützen konsistente Einführung
+- **Organisationen und Menschen:** Für jede Practice eine verantwortliche **Practice Owner** benennen und Depotkoordinatorinnen und -koordinatoren in gemeinsamen Regeln für Triage und Eskalation schulen.
+- **Information und Technologie:** Pflichtfelder für Ticketklassifizierung, bekannte Fehler und Änderungsrisiken in der gemeinsamen Serviceplattform einrichten, statt private Notizbücher zu verwenden.
+- **Partner und Lieferanten:** Externe Wartungsfirmen auf dieselben Incident-Prioritäten und Ankündigungsfristen für Änderungen verpflichten wie die internen Depots.
+- **Wertströme und Prozesse:** Kurze, einseitige Verfahren in den täglichen Dispositionsablauf einbetten. So entstehen Belege während der Arbeit, statt dass sie Wochen später für Auditoren rekonstruiert werden müssen.
 
-Offizielle Practice Guides beschreiben Zweck, Schlüsselkonzepte, Aktivitäten, Rollen, Kennzahlen und Beziehungen für jede Practice. Sie geben Teams eine gemeinsame Referenz, die an Kontext, Regulierung, Größe und Technologie angepasst werden kann. Ein Guide ersetzt kein Urteil, und jede Aktivität in ein kleines Team zu kopieren kann Verschwendung erzeugen. Gute Einführung wählt relevante Aktivitäten aus, definiert lokale Verfahren, weist verantwortliche Personen zu und beginnt früh, Ergebnisse zu messen.
+## Practice Guides sinnvoll verwenden: anpassen statt blind kopieren
 
-Bevorzugen Sie in Prüfungsoptionen angeleitete Anpassung mit lokaler Verantwortung gegenüber starrer Kopie oder vollständiger Neuerfindung.
+Offizielle **ITIL Practice Guides** dokumentieren Zweck, zentrale Konzepte, Rollen, Abläufe, Erfolgsfaktoren, Kennzahlen und Beziehungen zu anderen Practices. Eine gute Einführung liegt zwischen zwei problematischen Extremen:
 
-### Die Einführung von Practices sollte beim Schmerz beginnen
+| Einführungsstil | Vorgehen der Teams | Vorhersehbares Scheitern |
+|---|---|---|
+| **Alles lokal neu erfinden** | Bewährte Guides ignorieren und in jedem Depot eigene Gewohnheiten entwickeln | Uneinheitliche Qualität, langsame Einarbeitung und wiederholbare Fehler |
+| **Unverändert alles kopieren** | Rollen, Gremien und Dokumente aus **30 Guides** gleichzeitig einem kleinen Team auferlegen | Bürokratie und „Shelfware“, die Mitarbeitende im Frontline-Betrieb umgehen |
+| **Schmerzgeleitete, geführte Anpassung (empfohlen)** | Mit den **2 oder 3** Practices beginnen, die Ergebnisse heute am stärksten beeinträchtigen; offizielle Strukturen zu schlanken lokalen Abläufen anpassen, Owners benennen und Ergebnisse messen | Schnelle Glaubwürdigkeit, gemeinsame Sprache und belastbare Auditbelege |
 
-Eine Organisation braucht selten alle Practices auf einmal. Einführung, die vom aktuellen Schmerz her gereiht wird, funktioniert am besten: Beginnen Sie dort, wo Vorfälle, Änderungen oder Lieferantenprobleme am meisten schmerzen, übernehmen Sie die Struktur der Practice Guides für diesen Bereich, beweisen Sie Wert mit Kennzahlen und erweitern Sie dann. Big Bang Practice Programme brechen unter ihrem eigenen Papierkram zusammen. Gereiht Einführung baut auch die gemeinsame Sprache schrittweise auf, die spätere Practices wiederverwenden können, statt sie neu zu definieren.
+Ein offizieller Practice Guide ist eine bewährte architektonische Referenz, kein starres Gesetzbuch. Ein Depot-Supportteam mit **15 Personen** braucht für **Change Enablement** keine fünf getrennten Prüfungsgremien. Es braucht klare Risikostufen, vorab genehmigte Standardwartungsvorlagen und eine schnelle Peer-Prüfung für risikoreichere Änderungen.
 
-Wählen Sie schmerzgeleitete Reihenfolge gegenüber vollständigkeitsgeleiteten Einführungen. Frühe Gewinne finanzieren Glaubwürdigkeit für die nächste Practice.
+## Practices in den Fluss der Wertschöpfungskette einbetten
 
-### Practices passen im Wertsystem zusammen
+Practices sind keine voneinander getrennten Silos. Sie arbeiten *innerhalb* der Aktivitäten der **Wertschöpfungskette**, werden von **Guiding Principles** gelenkt und durch **Governance** begrenzt. Ein Ende-zu-Ende-Wertstrom für einen Nutzerincident nutzt regelmäßig **Service Desk**, **Incident Management**, **Problem Management**, **Change Enablement** und **Knowledge Management**.
 
-Practices wirken innerhalb von Aktivitäten der Wertschöpfungskette, geleitet durch Prinzipien und begrenzt durch Governance. Die Vorfalls Practice unterstützt die Aktivitäten Lieferung und Support, während die Verbesserungspractice jede Aktivität mit Belegen speist. Überschneidung ist normal, weil ein Ergebnis mehrere Practices in Folge brauchen kann. Die Nutzung von Practices dem Kettenfluss zuzuordnen verhindert doppelte Verfahren für denselben Schritt und Lücken, in denen niemand eine wiederkehrende Aufgabe besitzt.
+Wenn genau festgelegt ist, wo jede Practice in den Wertstrom eingreift, werden zwei dauerhafte Lücken geschlossen:
 
-Verfolgen Sie eine wiederkehrende Szenarioaufgabe zu der Practice, die sie besitzt. Ungeordnete wiederkehrende Arbeit ist eine Practice Lücke, selbst wenn beschäftigte Menschen sie derzeit absorbieren.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Einführungsplan der Practices der Einrichtungen erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Führen Sie drei Kern Practices für die Einrichtungsgesellschaft mit Guides, lokalen Verfahren und Ergebnis kennzahlen ein.
-
-1. Wählen Sie die Practices Vorfall, Problem und Änderung als ersten Einführungssatz aus Belegen zu wiederkehrenden Fehlern.
-2. Weisen Sie pro Practice eine verantwortliche Person zu und veröffentlichen Sie die Referenz auf den offiziellen Guide im Service Datensatz.
-3. Schreiben Sie kurze lokale Verfahren, die erforderliche Aktivitäten behalten und Schritte entfernen, die keine Kontrolle hinzufügen.
-4. Definieren Sie Kennzahlen pro Practice: Wiederherstellungsergebnis, Beseitigung der Ursache wiederkehrender Vorfälle und Erfolgsquote von Änderungen.
-5. Schulen Sie Koordinatorinnen und Koordinatoren je Depot in derselben Verfahrenssprache und mit einem gemeinsamen Standard für Ticketbelege.
-6. Prüfen Sie Ergebnisse monatlich und überarbeiten Sie lokale Verfahren, wo Guideschritte in der Depotrealität scheitern.
+1. Zwei Teams schreiben nicht unabhängig voneinander doppelte lokale Verfahren für dieselbe Übergabe.
+2. Wiederkehrende Arbeit bleibt nicht ohne Owner und Kennzahl, nur weil beschäftigte Mitarbeitende sie bisher informell übernommen haben.
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Stufenplan für die Practices in den Facility-Depots:
+- Welle 1 (nach aktuellem Schmerz): Incident Management, Problem Management, Change Enablement
+- Verantwortung:              je Practice eine benannte Practice Owner mit Bezug zum offiziellen Practice Guide
+- Lokales Verfahren:          knappe einseitige Depotanleitung + Pflichtfelder für Ticketbelege
+- Ergebniskennzahlen:         Wiederherstellungszeit | beseitigte Wiederholungsincidents | Erfolgsrate von Changes
+- Prüfrhythmus:                monatliche Ergebnisprüfung, lokale Verfahren an veränderte Depotrealität anpassen
 ```
 
-Die Einführung verwandelt persönliches Können in Organisationsfähigkeit. Depots behalten lokale Anpassung dort, wo sie zählt, während Belege und Kennzahlen vergleichbar werden. Der Weggang einer Expertin beziehungsweise eines Experten hört auf, ein Servicerisiko zu sein, weil Verfahren, Schulung und Kennzahlen die Practice tragen. Prüferinnen und Prüfer erhalten eine Spur vom Guide zur lokalen Verfahrensanweisung zum Ergebnisdatensatz.
+### Prüfen, ob die Practices in den Depots wirklich eingeführt sind
 
-| Practice Element | Beispiel aus den Einrichtungen | Schwacher Ersatz |
-|---|---|---|
-| Zweck und Ergebnis | Service wiederherstellen, Ursachen beseitigen | Die ganze Schicht beschäftigt bleiben |
-| Guide | Offizielle Referenz pro Practice | Erinnerung der erfahrenen Mitarbeitenden |
-| Lokales Verfahren | Kurze Depotschritte, Belegregeln | Kopiertes Handbuch, das niemand nutzt |
-| Kennzahlen | Ergebniserfolg pro Practice | Ticketarbeiten allein |
+Neunzig Tage nach dem Start der ersten Welle prüfen die Practice Owners die gelebte Einführung anhand operativer Belege, nicht anhand unterschriebener Handbücher:
 
-## Häufige Fehler
+1. **Tickets im Betrieb auditieren:** Zwanzig aktuelle Depotstörungen stichprobenartig prüfen. Koordinatorinnen und Koordinatoren sollen Priorität, Workaround-Status und Wiederherstellungszeit konsistent dokumentiert haben, ohne erfahrene Kolleginnen und Kollegen anrufen zu müssen.
+2. **Wiederholungsincidents verfolgen:** Prüfen, ob wiederkehrende Klima- und Elektrofehler aus Incident-Warteschlangen in **Problem Management** überführt wurden. Dort sollen dauerhafte Wartungsmaßnahmen entstehen, nicht immer neue temporäre Rücksetzungen.
+3. **Change-Erfolg messen:** Bestätigen, dass Routinewartung zügig und ohne zentrale Blockade durchgeführt wird, während riskante Abschaltungen am Wochenende dokumentierte Risikoprüfungen enthalten.
 
-- **Gewohnheit für Practice stehen lassen.** Undokumentiertes Können geht mit der Person, die es hält.
-- **Guides starr kopieren.** Unangepasste Einführung erzeugt Arbeit, die kleine Teams nicht tragen können.
-- **Jede Practice neu erfinden.** Lokale Erfindung verschwendet bewährte Anleitung und verlangsamt das Lernen.
-- **Den Besitz von Dokumenten messen.** Ergebnisse beweisen die Einführung und nicht Regalware.
-- **Practices unzugeordnet lassen.** Doppelte Verfahren und verwaiste Aufgaben folgen aus fehlender Verantwortung.
+Sobald sich die Kennzahlen der ersten Welle stabilisieren, kann die Organisation mit einer zweiten Welle beginnen, etwa **Supplier Management** und **Knowledge Management**.
 
-## Prüfungsschwerpunkt
+### Practice Guides bei Einarbeitung und Audits praktisch halten
 
-- Definieren Sie eine Practice nach dem Ergebnis, das sie zuverlässig erzeugt.
-- Verwenden Sie offizielle Guides als Einführungbasis und passen Sie dann lokale Verfahren an.
-- Weisen Sie jeder eingeführten Practice eine verantwortliche Person und Ergebnis kennzahlen zu.
-- Ordnen Sie Practices in den Fluss der Wertschöpfungskette ein, um Verantwortungslücken zu schließen.
+Einer neuen Depotkoordination einen kopierten **90-seitigen** ITIL-Guide zu überreichen, verlangsamt die Einarbeitung. Unter dem Druck eines Freitags entstehen dann fast sicher improvisierte Abkürzungen. Jede Practice Owner hält stattdessen zwei miteinander verbundene Hilfen aktuell:
 
-## Zusammenfassung
+- **Ein einseitiges Arbeitsblatt für den Betrieb:** Es nennt die fünf verpflichtenden Ticketfelder, Schweregrade, vorab genehmigte Wartungsvorlagen und Eskalationsfristen für den täglichen Einsatz in jedem Depot.
+- **Einen kurzen Verweis zur Practice-Governance:** Er verbindet das Arbeitsblatt mit Zweck, Erfolgsfaktoren und monatlichen Auditprüfungen im offiziellen Practice Guide und nennt die Practice Owner. Auditoren erkennen so die Grundlage, ohne dass Frontline-Teams mit ungenutzten Handbüchern belastet werden.
 
-- Beginnen Sie bei dem Einführungsplan der Practices der Einrichtungen mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Practices sind bewährte Arbeitsweisen**: Eine Management Practice ist ein Satz von Organisationsressourcen, Fähigkeiten und Arbeitsweisen, der sich als Lieferant einer Art von Ergebnis bewährt hat.
-- **Practice Guides unterstützen konsistente Einführung**: Offizielle Practice Guides beschreiben Zweck, Schlüsselkonzepte, Aktivitäten, Rollen, Kennzahlen und Beziehungen für jede Practice.
-- **Die Einführung von Practices sollte beim Schmerz beginnen**: Eine Organisation braucht selten alle Practices auf einmal.
-- **Practices passen im Wertsystem zusammen**: Practices wirken innerhalb von Aktivitäten der Wertschöpfungskette, geleitet durch Prinzipien und begrenzt durch Governance.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Diese Balance hält die organisatorische Fähigkeit konsistent, auch wenn erfahrene Depotkoordinatorinnen und -koordinatoren ausscheiden oder in eine andere Region wechseln.
+
+### Ähnliche Prüfungsoptionen zu itil-4.5 unterscheiden
+
+Prüfungsfragen zu Management Practices testen, ob Sie eine praktikable Einführung zwischen Bürokratie und persönlichem Heldentum erkennen:
+
+- Eine **Management Practice** ist eine vollständige Kombination organisatorischer Ressourcen für ein wiederkehrendes Ziel, mit Menschen, Werkzeugen, Partnern, Verfahren und Kennzahlen. Sie ist nicht bloß ein Ablaufdiagramm.
+- Antworten mit einem gleichzeitigen Big-Bang-Rollout aller **34 ITIL Practices** oder mit unverändert kopierten Practice Guides ohne Anpassung an Teamgröße und Risiko sind unplausibel.
+- Bevorzugen Sie eine **schmerzgeleitete Einführung in Stufen**, angeleitet durch offizielle **Practice Guides**, mit benannten **Practice Owners** und **Ergebniskennzahlen** für nachweisbare operative Verbesserungen.
+
+:::predict Vorhersage: Ein mittelgroßes Unternehmen erhält Zugriff auf alle **34 ITIL Practice Guides**. Es ordnet an, jede Practice in einem **90-tägigen** „Vollständigkeitsprogramm“ gleichzeitig einzuführen. Als Erfolg zählt, ob jedes Team ein unterschriebenes Verfahrenshandbuch in SharePoint abgelegt hat. Nennen Sie zwei Gründe, warum das scheitert.
+**Erstens erzeugt eine vollständigkeitsgetriebene Big-Bang-Einführung Papierarbeit, statt nach den größten betrieblichen Problemen zu priorisieren. Zweitens belegt der Besitz von Dokumenten („Shelfware“) nichts.** Eine eingeführte Practice zeigt sich an besseren Ergebnissen, etwa schnellerer Wiederherstellung, weniger Wiederholungsincidents und höherem Change-Erfolg.
+:::
+
+:::warning Fehlmuster bei der Einführung von Practices
+- **Persönliches Heldentum mit einer Practice verwechseln:** Ungeschriebene Einzelroutine ist fragil und verschwindet bei einem Personalwechsel.
+- **Alle Practices gleichzeitig einführen:** Zuerst dort beginnen, wo der operative Schmerz am größten ist, messbaren Wert nachweisen und danach erweitern.
+- **Guides unverändert kopieren:** Erforderliche Kontrollen bewahren und Schritte entfernen, die im lokalen Kontext keinen Wert schaffen.
+- **Einführung anhand der Dokumentenzahl beurteilen:** Ergebnisse und auditfähige Betriebsaufzeichnungen belegen, ob eine Practice gelebt wird, nicht ungenutzte Ordner.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-4.5
+- **Management Practice** als vollständiges Set organisatorischer Ressourcen (Menschen, Verfahren, Werkzeuge, Partner und Kennzahlen) für ein bestimmtes wiederkehrendes Ergebnis definieren.
+- Eine **schmerzgeleitete Einführung in Stufen** mit angepassten offiziellen **Practice Guides**, schlanken lokalen Verfahren, benannten **Practice Owners** und **Ergebniskennzahlen** bevorzugen.
+- Verstehen, wie mehrere Practices über Aktivitäten der **Wertschöpfungskette** hinweg zusammenarbeiten, um doppelte Verfahren und wiederkehrende Arbeit ohne Owner zu beseitigen.
+:::

@@ -65,12 +65,12 @@ status: draft
 6. 設計ゲートで登録簿を見直し、サプライヤーや人員モデルが固まるにつれて脅威を更新します。
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+コンプライアンス登録簿（抜粋）
+食品安全と衛生: 法的要件、専門家による設計レビュー、設備の洗浄性が後から問題になるリスク
+表示とアレルゲン: 法的要件、版下承認ゲート、小売業者の版下提出が承認より遅れるリスク
+機械の適合性: 規制要件、購入契約条項に文書の使用言語を明記
+派遣労働者の労働時間: 法的要件、労働アドバイザーがシフト計画を承認
+小売業者の監査基準: 実質的には契約要件、トレーサビリティ記録を生産ラインに組み込む
 ```
 
 この登録簿は小売業者コードを本来の重みで扱っています。取引継続の前提条件として機能するため、監査週間のその場しのぎではなく設計段階でのアクションが割り当てられます。各脅威が発注条項での文書言語の欠落といった具体的メカニズムを特定しているため、予防策は抽象的な研修スローガンではなく調達文書の改定という実行可能な処置になります。帰結別の分類により、罰則や売上が実際に集中する領域へ専門家の労力を配分できます。

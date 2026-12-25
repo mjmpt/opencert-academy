@@ -65,12 +65,12 @@ status: draft
 6. 実績を統合計画と比較する月次データレビューを設定し、差異に対する是正アクションを割り当てます。
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+統合計画 v3（抜粋）
+建屋引き渡し: 14 か月目、取付具の設置を 13.5 か月目へ前倒し、オーナーは建設リード
+キュレーター需要: 2 名の稼働率 120 パーセント、0.4 FTE 不足、採用アクションは第 20 日
+サステナビリティ報告、第 12 か月: エネルギーモデルを委託し、第 10 か月に納品
+月次レビュー: 実績と計画を比較し、5 パーセント超の差異をエスカレーション
+バージョン: スポンサー向けには統合計画 v3 がサブ計画 v1〜v6 に優先
 ```
 
 この抜粋は統合が実際に仕事をしている姿を示しています。取付日の衝突は 13 か月目に表面化するのではなく、統合された順序の中で解消されます。学芸員の過剰割り当ては燃え尽きのサプライズではなく期限付きの採用アクションになります。サステナビリティのギャップは報告が必要になる 2 か月前にエネルギーモデルを発注することで閉じられます。これが「依存関係を発見する」ことと「依存関係に苦しむ」ことの違いです。

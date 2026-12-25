@@ -65,12 +65,12 @@ status: draft
 6. 双方のダッシュボードを毎月レビューし、各期待を「達成」「リスクあり」「調整済み」のいずれかとして証拠付きで記録します。
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+期待値トラッカー（4 か月目の抜粋）
+住民: 15 日以内の決定を希望、憲章では 20 日、現在の中央値は 17 日
+指標: アンケートで 82 パーセントが満足、フォーム離脱率は 6 パーセント
+職員: 二重入力を解消、暫定マクロをリリース済み
+指標: やり直しのループを週 31 件から 19 件へ削減
+次の対応: 完全修正をリリース 2 に含め、日付を公表
 ```
 
 このトラッカーは、混合スコアが隠していた 2 つの顧客グループを並べて可視化します。住民にはシステムがまだ守れない約束ではなく、正直な憲章数値に対する正直な中央値が示されます。職員には最大の不満に対する日付入りの暫定対応とリリース約束が示されます。離脱率と差し戻しループという行動指標が、アンケートの礼儀正しさの裏に隠れた実態を捉えます。

@@ -65,12 +65,12 @@ status: draft
 6. すべての名前付き社内リソースについて、部門長から書面による稼働確約を取得します。
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+リソース計画（4 か月目のピーク時点の抜粋）
+スタジオ内装: 第 15〜20 週にエンジニア 3 名が必要
+伝送リンク: 同じ第 15〜20 週に同じ 3 名が必要
+解決策: スタジオの手直しを第 21〜22 週へ移動、オーナーはプログラムマネジャー
+アーカイブ: 専門家 2 名と第 1 か月に契約、第 5 か月に着手、後任者とのペアを第 1 か月から開始
+副担当の指名: 伝送の試運転を担当し、第 2 か月に着任
 ```
 
 この抜粋は、隠れていた衝突を日付付きの決定に変えています。是正手直しを後ろへずらすことで、規制上の帰結を伴う伝送マイルストーンを守ります。4 か月前にアーキビストと契約することで退職予告期間の制約を尊重し、1 か月目からの後任ペアリングによって退職前に知識を移転します。名前付きの代理担当者は、頭数計画なら見落としていた単一障害点を解消します。

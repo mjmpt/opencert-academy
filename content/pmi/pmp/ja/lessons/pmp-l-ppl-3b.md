@@ -65,12 +65,12 @@ status: draft
 6. 今週中に、文書サマリーや柔軟な勤務時間といった目に見える支援規範を 1 つ合意し、チームへ公開します。
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+ステアリングメモ（チームの声、第 12 週）
+見積もり: 不正検知は 6〜10 週間、主な要因はベンダーのテスト環境
+要求: 環境を 3 週間早く用意し、匿名化データ v1 を使用
+会議での決定: 先行サンプルを匿名化し、第 2 日にコンプライアンス確認
+判断基準: 日程リスクを優先し、規制上の安全性をゲートとする
+支援ルール: 決定から 1 時間以内に議事要約を文書で共有
 ```
 
 ステアリング向けメモは見積りの幅と依存関係をそのまま保持しており、それがスポンサーの決定を儀式ではなく情報に基づく判断にします。セッションの決定は若手テスターの観察とシニアのコンプライアンス確認を組み合わせたもので、どちらか一方のグループだけでは到達できなかった結論です。支援規範は多様なニーズを公開されたルールへ変換するため、メンバーは個人的な例外交渉をせずに制度を利用できます。

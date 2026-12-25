@@ -1,14 +1,31 @@
 ---
 id: ccna-l-3.1
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.1]
 lang: ja
 title: "ルーティングテーブルの読み方: コード、プレフィックス、管理距離、メトリック、デフォルトルート"
 summary: "IOS が最長プレフィックス一致、管理距離、メトリックを使って、パケットのネクストホップをどう選ぶか、show ip route と show ipv6 route の各フィールドの読み方、そしてデフォルトルートがいつ使われるかを説明します。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-24
+  - url: https://www.rfc-editor.org/rfc/rfc4632
+    title: "RFC 4632, Classless Inter-domain Routing (CIDR) (IETF)"
+    checked: 2026-11-24
+    expect: ["Classless Inter-domain Routing"]
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-24
+    expect: ["OSPF Version 2"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief 支店経路の対応案件: 給与サーバ宛て通信が優先回線でなく予備 WAN を通る
 支店チームからチケットが届きました。「給与サーバ 172.16.5.20 へのトラフィックが、光ファイバではなく、バックアップの WAN リンクを通っています。」支店のルータには、インターネットへのデフォルトルートがあり、光ファイバ経由で学習した 172.16.0.0/16 への OSPF のルートがあります。また、先月テストの最中に誰かが追加した、バックアップリンクを指す 172.16.5.0/24 へのスタティックルートがあります。さらに、古いパートナー接続から来た 172.16.5.0/24 への EIGRP のルートもあります。今夜の変更作業時間に誰かが設定を変える前に、ルーティングテーブルを読み、ルーターが 172.16.5.20 にどのエントリを使っているかを示し、その理由を説明する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -18,9 +35,7 @@ summary: "IOS が最長プレフィックス一致、管理距離、メトリッ
 
 ### 1 行を読む
 
-```text
-O     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1
-```
+
 
 | フィールド | 値 | 意味 |
 |---|---|---|
@@ -87,18 +102,7 @@ AD はルーターごとのローカルな値で、隣接機器に送られる�
 
 支店のルーターでテーブルを取得します。
 
-```text
-Branch# show ip route
-Gateway of last resort is 203.0.113.1 to network 0.0.0.0
 
-S*    0.0.0.0/0 [1/0] via 203.0.113.1
-      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
-C        10.1.1.0/30 is directly connected, GigabitEthernet0/0/1
-L        10.1.1.1/32 is directly connected, GigabitEthernet0/0/1
-O     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1
-      172.16.0.0/16 is variably subnetted
-S        172.16.5.0/24 [1/0] via 198.51.100.2
-```
 
 ### 判断を進める
 
@@ -108,13 +112,7 @@ S        172.16.5.0/24 [1/0] via 198.51.100.2
 
 ### 1 つの宛先について確認する
 
-```text
-Branch# show ip route 172.16.5.20
-Routing entry for 172.16.5.0/24
-  Known via "static", distance 1, metric 0
-  Routing Descriptor Blocks:
-  * 198.51.100.2
-```
+
 
 このコマンドは、宛先がどのエントリを使っているかを、AD とネクストホップとともに正確に示します。テーブル全体を目で読むよりも速く、安全です。
 
@@ -122,32 +120,71 @@ Routing entry for 172.16.5.0/24
 
 変更作業時間に、テストの残りのルートを削除すると、OSPF の /16 が給与サーバを再びカバーできるようになります。
 
-```text
-Branch(config)# no ip route 172.16.5.0 255.255.255.0 198.51.100.2
-```
+
 
 変更後、`show ip route 172.16.5.20` は、「Known via ospf 1, distance 110」とネクストホップ 10.1.1.2 を表示するはずです。すると、EIGRP の /24 は、より低い AD のスタティックと競合しなくなるため表示されるようになり、最長一致によって勝ちます。そのため、チームはチケットを閉じる前に、古いパートナーの EIGRP のルートも削除し、結果をもう一度確認します。
 
-## よくある落とし穴
+:::predict `172.16.5.20` に static `/24` AD 1、OSPF `/16` AD 110、default `/0` が一致します。どの経路が使われますか？
+AD より先に Longest Prefix Match を適用するため `/24` が選ばれます。static `/24` を除去して failover する場合、隠れた EIGRP `/24` AD 90 も確認します。
+:::
 
-- **プレフィックス長より先に AD を比べる。** 最長一致が先に来ます。どの情報源から来た /24 も、AD が低い情報源から来た /16 に勝ちます。
-- **プロトコルを超えてメトリックを比べる。** OSPF のコストと EIGRP のメトリックは、異なる尺度です。プロトコル同士の選択は AD が決めます。
-- **`[110/3]` を逆に読む。** 最初の数字は AD、2 番目はメトリックです。
-- **見えない競合相手を忘れる。** AD で負けたルートは表示されません。勝ったルートを削除すると、それがテーブルに入ることがあります。
-- **デフォルトルートが常に使われると思い込む。** より具体的なルートが一致しない場合にだけ使われます。
+:::warning Routing table のよくある誤読
+- route code (`S`, `O`, `D`) と AD を混同しません。
+- prefix length を先に比べ、同じ prefix の候補で AD、同じ protocol の候補で metric を比べます。
+- 宛先付き `show ip route <address>` で next hop を確認します。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 3.1 routing table
+- route code、prefix、next hop、metric、AD、gateway of last resort を読みます。
+- Longest Prefix Match、AD、protocol metric の順で選択します。
+- IPv4/IPv6 table を確認し、具体的な backup route と競合する protocol route を見つけます。
+:::
 
-- `show ip route` または `show ipv6 route` の 1 行を読み、情報源、プレフィックス、AD、メトリック、ネクストホップ、出力インターフェイスを挙げる。
-- パケットが使うルートを、最長一致、次に AD、次にメトリックの順で選ぶ。
-- 接続、スタティック、OSPF などの既定の AD を思い出す。
-- gateway of last resort と、それがいつ適用されるかを特定する。
-- プロトコルが提供したルートが、テーブルにない理由を説明する。
+## IOS XE の参照出力と console example
 
-## まとめ
+```text
+O     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1
+```
 
-- ルーティングテーブルには、接続、スタティック、動的な情報源からの、プレフィックスごとの最良のルートが入ります。
-- パケットは、テーブル内で最も長く一致するプレフィックスを使います。
-- 同じプレフィックスを提供する情報源の間では、管理距離が最も低いものが勝ちます。
-- 1 つのプロトコル内では、メトリックが最も低いものが勝ち、メトリックが等しい場合はトラフィックを分け合えます。
-- デフォルトルートはすべてに一致し、最後の手段としてだけ使われます。
+```oca-lab
+{
+  "id": "ccna-l-3-1-rib-cli",
+  "type": "terminal",
+  "title": "Branch の Routing Table で Longest Prefix Match と AD を調べる",
+  "prompt": "Branch#",
+  "welcome": "Cisco IOS XE 17.9 Router Branch (lab console)\nTicket: payroll server 172.16.5.20 宛の traffic が fiber (10.1.1.2) でなく backup WAN (198.51.100.2) を通ります。\nIOS XE command を試してください: show ip route, show ip route 172.16.5.20, show ip route ospf, show ip route static",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip route": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks\nC        10.1.1.0/30 is directly connected, GigabitEthernet0/0/1\nL        10.1.1.1/32 is directly connected, GigabitEthernet0/0/1\nO     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1\n      172.16.0.0/16 is variably subnetted\nS        172.16.5.0/24 [1/0] via 198.51.100.2",
+    "show ip route 172.16.5.20": "Routing entry for 172.16.5.0/24\n  Known via \"static\", distance 1, metric 0\n  Routing Descriptor Blocks:\n  * 198.51.100.2\n      Route metric is 0, traffic share count is 1",
+    "show ip route ospf": "O     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1",
+    "show ip route static": "S*    0.0.0.0/0 [1/0] via 203.0.113.1\nS     172.16.5.0/24 [1/0] via 198.51.100.2"
+  },
+  "tasks": [
+    {
+      "prompt": "IPv4 routing table 全体を show ip route で表示します",
+      "accept": [
+        "^show\\s+ip\\s+route$"
+      ],
+      "hint": "show ip route を実行",
+      "success": "172.16.5.20 に一致する 3 prefix を確認: S* 0.0.0.0/0、O 172.16.0.0/16 (fiber 10.1.1.2)、S 172.16.5.0/24 (backup 198.51.100.2)。"
+    },
+    {
+      "prompt": "show ip route 172.16.5.20 で宛先の選択 route を確認します",
+      "accept": [
+        "^show\\s+ip\\s+route\\s+172\\.16\\.5\\.20$"
+      ],
+      "hint": "show ip route 172.16.5.20 を実行",
+      "success": "Longest Prefix Match により 172.16.5.0/24 (static, AD 1) が勝ちます (/24 > /16 > /0)。next hop は backup 198.51.100.2 です。"
+    },
+    {
+      "prompt": "show ip route ospf で OSPF route を表示します",
+      "accept": [
+        "^show\\s+ip\\s+route\\s+ospf$"
+      ],
+      "hint": "show ip route ospf を実行",
+      "success": "OSPF route 172.16.0.0/16 [110/3] via 10.1.1.2 は正常です。stale static /24 を削除する時は隠れた EIGRP /24 competitor (AD 90) も確認します。"
+    }
+  ]
+}
+```

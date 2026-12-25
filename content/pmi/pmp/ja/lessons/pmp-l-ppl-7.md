@@ -65,12 +65,12 @@ status: draft
 6. 未完了のまま残った知識を追跡対象リスクとして記録し、名前付きのコールバックセッションを緩和策に設定します。
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+重要知識ログ（抜粋）
+暴風雨時のポンプ運転順序: 影響は浸水、知識保有者は 2 名、離任予定は第 35 日
+テレメトリ喪失時の代替手順: 影響はサービス停止、後任者 3 名が訓練に合格
+最古区間のバルブ特性: 影響は危険な運転、調査は一部のみ
+軽減策: 呼び戻しセッションを予約し、暴風雨シーズン中はペアで勤務
+用語集: 84 語を両運転担当者が確認
 ```
 
 このログは帰結に基づいて労力を集中させているため、浸水防止の知識が最優先かつ最も厳密にテストされます。文書のページ数よりも訓練結果が重要です。後任者は実際のツールで補助なしにフォールバックを実行しました。一部しか解明されていないバルブ項目は、完了した引き継ぎマイルストーンの裏に隠さずリスクとして可視化し、コールバックセッションによって日付付きの緩和策を持たせています。

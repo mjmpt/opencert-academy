@@ -65,14 +65,14 @@ status: draft
 6. 決定結果と納品日を依頼者および関係チームへ伝達します。
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+変更記録 CR-014（抜粋）
+要求: 試験監督報告モジュール、試験事務局、第 28 週
+要求全体の見積もり: 3 週間延長、42,000 ドル、分析担当者をテストから転用、時間割データのリスク
+累計: このフェーズで 9 件目の変更、マイルストーンのフロートは 4 日
+決定: 変更管理委員会はスコープ縮小を承認。データ確約に関するスポンサー権限を確認する
+縮小スコープの予測: 分析に 1 週間追加、サプライヤーの改訂見積もりは未受領
+承認待ち: 契約変更案 7、改訂スケジュール、資金に関する決定
+予備費のリリース: 記録なし
 ```
 
 この記録は、要望がアナリストの稼働能力や時間割データリスクに与える影響を紐付けています。累積変更を点検することで、作業を承認する前に残余フロートが 4 日間しかないことが可視化されます。作業指示書を発行する前に、調達、スケジュール担当、および財務がスコープ、スケジュール、承認済み予算を照合する必要があります。
