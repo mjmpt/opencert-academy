@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: pl
 title: "Planowanie i optymalizacja jakości: koszty, zgodność i doskonalenie"
-summary: "Zarządzaj kosztami jakości, zapewniaj zgodność z przepisami i rozwijaj ciągłe doskonalenie na podstawie przeglądów."
+summary: "Zarządzaj kosztem jakości, zapewniaj zgodność z regulacjami i napędzaj ciągłe doskonalenie na podstawie przeglądów."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Rok po ponownym uruchomieniu pulpitu lider jakości przegląda księgę kosztów. Przeglądy zapobiegawcze i testy oceny kosztują 50 000 rocznie. Błędy wewnętrzne wyłapane przed wydaniem kosztują 45 000 w poprawkach. Błędy zewnętrzne docierające do szpitali kosztują 60 000 we wsparciu, potrąceniach oraz jednej karze umownej. Audyt regulatora stwierdza również, że zapisy kalibracji są kompletne, lecz historia zmian leżała w wątkach e-mailowych zamiast w systemie kontrolowanym. Lider musi zarządzać kosztem jakości jako problemem optymalizacji, zamknąć lukę archiwizacji zgodności oraz przekuć przeglądy jakości w doskonalenie obniżające koszt całkowity zamiast dokładać ciężaru procesowego.
+:::
 
-Rok po ponownym uruchomieniu pulpitu lider ds. jakości analizuje rejestr kosztów. Przeglądy zapobiegawcze i testy oceniające kosztują rocznie 50000. Awarie wewnętrzne wykryte przed wydaniem generują 45000 kosztów przeróbek. Awarie zewnętrzne, które docierają do szpitali, kosztują 60000 w obsłudze, rekompensatach i karze umownej. Audyt regulatora wykazuje też kompletne zapisy kalibracji, ale historię zmian przechowywaną w wątkach poczty zamiast w kontrolowanym systemie. Lider musi traktować koszty jakości jako problem optymalizacyjny, zamknąć lukę w dokumentowaniu zgodności oraz przekształcić przeglądy jakości w doskonalenie obniżające koszt całkowity, a nie dodające obciążenia procesowego.
+## Koszt jakości, zgodność i doskonalenie
 
-## Co trzeba wiedzieć
+### Koszt jakości czyni optymalizację problemem liczbowym
 
-### Koszty jakości sprawiają, że optymalizacja staje się problemem liczbowym
+**Koszt jakości czyni optymalizację problemem liczbowym**: Koszt jakości sumuje koszty zapobiegania, oceny, błędów wewnętrznych oraz błędów zewnętrznych, aby wydatki na jakość dało się optymalizować zamiast o nich dyskutować. Księga pulpitu wykazuje zapobieganie 20 000, ocenę 30 000, błędy wewnętrzne 45 000, błędy zewnętrzne 60 000, co daje łącznie 155 000 rocznie. Dominują błędy zewnętrzne, co sygnalizuje niedoinwestowanie zapobiegania i oceny mimo ich widocznego kosztu. Przesunięcie 15 000 w przeglądy projektu i automatyczne testy odtwarzania wiarygodnie tnie błędy wewnętrzne i zewnętrzne o więcej, niż kosztuje to przesunięcie. Zasada optymalizacji jest krańcowa: wydaj następną jednostkę tam, gdzie najmocniej obniża koszt całkowity, i zatrzymaj się, gdy dalsze koszty zapobiegania przewyższają usuwany przez nie błąd. Bez księgi debaty o jakości wymieniają anegdoty, podczas gdy najdroższa kategoria pozostaje ukryta.
 
-**Koszty jakości sprawiają, że optymalizacja staje się problemem liczbowym**: Koszty jakości obejmują koszty zapobiegania, oceny, awarii wewnętrznych i awarii zewnętrznych. Dzięki temu wydatki na jakość można optymalizować zamiast opierać dyskusję na opiniach. Rejestr na pulpicie wykazuje: zapobieganie 20000, ocena 30000, awarie wewnętrzne 45000, awarie zewnętrzne 60000, łącznie 155000 rocznie. Awarie zewnętrzne dominują, co wskazuje na zbyt małe inwestycje w zapobieganie i ocenę, mimo widocznych kosztów tych działań. Przesunięcie 15000 na przeglądy projektowe i zautomatyzowane testy odtworzeniowe może wiarygodnie ograniczyć awarie wewnętrzne i zewnętrzne o więcej niż wynosi koszt tej zmiany. Zasada optymalizacji dotyczy wartości krańcowej: kolejną jednostkę środków przeznacz tam, gdzie najbardziej zmniejszy koszt całkowity, i zakończ inwestycje, gdy dalsze zapobieganie kosztuje więcej niż usuwana przez nie awaria. Bez rejestru dyskusje o jakości sprowadzają się do anegdot, a najdroższa kategoria pozostaje ukryta.
+Oceń koszt jakości po tym, czy wszystkie cztery kategorie są zsumowane, a kolejny wydatek podąża za krańcową redukcją.
 
-Oceniaj koszty jakości, sprawdzając, czy zsumowano wszystkie cztery kategorie i czy kolejny wydatek wynika z krańcowego ograniczenia kosztów.
+### Zrównoważony rozwój wchodzi do obrazu kosztu jakości
 
-### Zrównoważony rozwój wpływa na obraz kosztów jakości
+**Zrównoważony rozwój wchodzi do obrazu kosztu jakości**: Koszt jakości obejmuje skutki marnotrawstwa i poprawek wykraczające poza faktury. Odrzucone wydania spalają czas klinicystów szpitalnych, powtórne przebiegi aparatury zużywają odczynniki, a awaryjne cykle poprawek niosą ryzyko incydentów. Przeglądy jakości pulpitu zapisują zatem skutki zrównoważonego rozwoju obok pieniędzy: uniknięte powtórne przebiegi, zaoszczędzoną energię z powstrzymanych cykli przebudowy oraz zwrócone godziny klinicystów. Te wpisy wzmacniają uzasadnienia zapobiegania, które same koszty licencji zaniżają, ponieważ przegląd projektu zapobiegający jednemu odrzuceniu przez szpital oszczędza godziny klinicystów w dziewięciu lokalizacjach. Zrównoważony rozwój kształtuje też wybór narzędzi, faworyzując tanie automatyczne sprawdzenia nad ręcznymi cyklami wielokrotnie spalającymi czas rzadkich specjalistów. Zoptymalizowana jakość chroni pacjentów, budżety i moce kadrowe razem.
 
-**Zrównoważony rozwój wpływa na obraz kosztów jakości**: Koszty jakości obejmują skutki marnotrawstwa i przeróbek, a nie tylko pozycje na fakturach. Odrzucone wydania pochłaniają czas personelu klinicznego w szpitalach, ponowne uruchomienia aparatury zużywają odczynniki, a awaryjne cykle poprawek wiążą się z ryzykiem incydentu. Dlatego przeglądy jakości na pulpicie uwzględniają wpływ na zrównoważony rozwój obok kosztów pieniężnych: uniknięte powtórzenia badań, energię zaoszczędzoną dzięki niewykonanym cyklom odtworzeniowym oraz odzyskane godziny pracy personelu klinicznego. Te pozycje wzmacniają uzasadnienie działań zapobiegawczych, których wartość zaniżają same koszty licencji. Przegląd projektu, który zapobiega jednemu odrzuceniu przez szpital, oszczędza godziny pracy personelu w dziewięciu placówkach. Zrównoważony rozwój wpływa też na wybór narzędzi. Preferowane są niedrogie kontrole automatyczne zamiast wielokrotnie powtarzanych cykli ręcznych, które zużywają ograniczony czas specjalistów. Zoptymalizowana jakość wspólnie chroni pacjentów, budżety i możliwości pracowników.
+Oceń włączenie zrównoważonego rozwoju po tym, czy uniknięte marnotrawstwo i godziny widnieją obok pieniędzy w księdze jakości.
 
-Oceniaj uwzględnienie zrównoważonego rozwoju, sprawdzając, czy w rejestrze kosztów jakości obok pieniędzy zapisano uniknięte odpady i zaoszczędzony czas.
+### Zgodność regulacyjna potrzebuje kontrolowanych dowodów, a nie e-maila
 
-### Zgodność z przepisami wymaga kontrolowanych dowodów, a nie poczty
+**Zgodność regulacyjna potrzebuje kontrolowanych dowodów, a nie e-maila**: Zgodność zawodzi po cichu, gdy dowody mieszkają w niekontrolowanych miejscach. Zapisy kalibracji były kompletne merytorycznie, lecz historia zmian spoczywała w wątkach e-mailowych, na których audytor nie mógł polegać jako na zapisach kontrolowanych. Wzorzec naprawczy jest systemowy: zdefiniuj kontrolowaną lokalizację dla każdego typu zapisu, zmigruj historię z wątków, ogranicz prawa edycji i dodaj kontrolę archiwizacji do bramki wydania. Przeglądy zgodności próbkują wtedy bezpośrednio system kontrolowany. Nie jest to biurokracja dla samej siebie. W domenie regulowanej zapis jest częścią produktu, ponieważ szpitale i regulatorzy działają na podstawie historii w takim samym stopniu jak na podstawie bieżącego odczytu. Dyscyplina archiwizacji na wydaniu zapobiega ustaleniom audytowym, których żadna ilość poprawnej inżynierii nie zrównoważy.
 
-**Zgodność z przepisami wymaga kontrolowanych dowodów, a nie poczty**: Zgodność może zawieść po cichu, gdy dowody są przechowywane w niekontrolowanych miejscach. Zapisy kalibracji były kompletne merytorycznie, ale historia zmian znajdowała się w wątkach poczty, których audytor nie mógł uznać za kontrolowaną dokumentację. Działania naprawcze powinny objąć cały system: określ kontrolowane miejsce dla każdego typu dokumentu, przenieś historię zmian z wątków poczty, ogranicz uprawnienia do edycji i dodaj kontrolę kompletności dokumentacji do bramki wydania. Następnie podczas przeglądów zgodności pobieraj próbki bezpośrednio z kontrolowanego systemu. Nie chodzi o biurokrację dla niej samej. W regulowanej branży dokumentacja jest częścią produktu, ponieważ szpitale i regulatorzy opierają swoje decyzje na historii równie mocno jak na bieżącym odczycie. Dbałość o dokumentację przy wydaniu zapobiega ustaleniom audytowym, których nie zrównoważy nawet poprawna praca inżynierska.
+Oceń zgodność po tym, czy audytor potrafi bezpośrednio próbkować zapisy kontrolowane bez proszenia o eksporty e-maili.
 
-Oceniaj zgodność, sprawdzając, czy audytor może samodzielnie pobrać próbki z kontrolowanej dokumentacji bez proszenia o eksport wiadomości.
+### Ciągłe doskonalenie pochodzi z dowodów przeglądów
 
-### Ciągłe doskonalenie wynika z dowodów z przeglądów
+**Ciągłe doskonalenie pochodzi z dowodów przeglądów**: Bieżące przeglądy jakości generują doskonalenie wtedy, gdy ustalenia zamieniają się w posiadane przez właścicieli zmiany z oczekiwanymi skutkami kosztowymi. Przeglądy pulpitu przynoszą trzy usprawnienia: automatyczne sprawdzenia konwencji flag w potoku budowania, kontrolę archiwizacji kalibracji na bramce wydania oraz wytyczne obsady czasu realizacji z dowodów karty kontrolnej. Każde usprawnienie wskazuje kategorię błędu, w którą uderza, oraz wiersz księgi, który powinno obniżyć w przyszłym roku. Dyscyplina doskonalenia wycofuje też narzędzia przestające zarabiać na swój koszt. Coroczne przeglądanie samego systemu jakości utrzymuje procesy proporcjonalnymi w miarę przesuwania się wzorców awarii. Optymalizacja jakości jest zatem pętlą: zmierz koszt, ulepsz proces wywołujący dominujący koszt, zmierz ponownie.
 
-**Ciągłe doskonalenie wynika z dowodów z przeglądów**: Regularne przeglądy jakości prowadzą do doskonalenia, gdy ustalenia przekładają się na przypisane właścicielom zmiany o oczekiwanym wpływie na koszty. Przeglądy na pulpicie wskazują trzy usprawnienia: automatyczne sprawdzanie konwencji flag w potoku kompilacji, kontrolę dokumentowania kalibracji na bramce wydania oraz wytyczne dotyczące obsady dla czasu realizacji, oparte na danych z kart kontrolnych. Każde usprawnienie określa kategorię awarii, na którą ma wpływać, oraz pozycję rejestru, którą powinno obniżyć w przyszłym roku. Zdyscyplinowane doskonalenie pozwala też wycofywać narzędzia, których koszt przestał się zwracać. Coroczny przegląd samego systemu jakości utrzymuje proporcjonalność procesów w miarę zmian wzorców awarii. Optymalizacja jakości tworzy zatem pętlę: zmierz koszty, usprawnij proces powodujący dominujący koszt i zmierz ponownie.
+Oceń doskonalenie po tym, czy ustalenia z przeglądów stają się przypisanymi właścicielom zmianami celującymi w nazwaną kategorię kosztów.
 
-Oceniaj doskonalenie, sprawdzając, czy ustalenia z przeglądów prowadzą do przypisanych właścicielom zmian ukierunkowanych na określoną kategorię kosztów.
+## Ważenie kosztów zapobiegania wobec kosztów błędów
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wykonanym działaniu. Otwórz ponownie rejestr kosztów jakości i działań doskonalących, a następnie porównaj w tych samych polach wartość przed zmianą, podjętą decyzję i wartość po zmianie. Sprawdź również trwałość rezultatu, a nie tylko natychmiastowy efekt: ustalenie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka interesariusza przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a zawieść przy kolejnym przeglądzie. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez odtwarzania toku rozumowania. Ten nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód, a w pytaniach scenariuszowych dowody pomagają wybrać właściwą odpowiedź, gdy dwie opcje wydają się pomocne, ale tylko jedna pasuje do określonego celu, ograniczenia i etapu cyklu życia projektu.
+Zoptymalizuj koszt jakości pulpitu, zamknij lukę archiwizacji zgodności oraz przekształć przeglądy w działania doskonalące.
 
-## Jak to działa w praktyce
-
-Zoptymalizuj koszty jakości na pulpicie, zamknij lukę w dokumentowaniu zgodności i przekształć przeglądy w działania doskonalące.
-
-1. Zsumuj koszty jakości w podziale na kategorie i wskaż dominujący koszt awarii, który wpływa na sumę.
-2. Przesuń wydatki w stronę zapobiegania i oceny tam, gdzie krańcowe ograniczenie awarii przewyższa dodatkowy koszt.
-3. Dodaj do rejestru jakości obok kosztów pieniężnych odpady z przeróbek, powtórne uruchomienia i godziny pracy personelu klinicznego.
-4. Przenieś historię zmian do kontrolowanego systemu z uprawnieniami do edycji i kontrolą dokumentacji na bramce wydania.
-5. Przekształć ustalenia z przeglądów w przypisane właścicielom usprawnienia, z których każde jest ukierunkowane na określoną kategorię kosztów.
-6. Ponownie zmierz koszty w kolejnym kwartale i wycofaj działania jakościowe, które przestały się opłacać.
+1. Zsumuj koszt jakości według kategorii i wskaż dominujący koszt błędów napędzający sumę.
+2. Przesuń wydatki ku zapobieganiu i ocenie tam, gdzie krańcowa redukcja błędów przewyższa dodany koszt.
+3. Dodaj marnotrawstwo poprawek, powtórne przebiegi oraz godziny klinicystów do księgi jakości obok kosztów pieniężnych.
+4. Przenieś historię zmian do systemu kontrolowanego z prawami edycji oraz kontrolą archiwizacji na bramce wydania.
+5. Przekształć ustalenia przeglądów w posiadane przez właścicieli usprawnienia, z których każde celuje w nazwaną kategorię kosztów.
+6. Zmierz księgę ponownie w kolejnym kwartale i wycofaj działania jakościowe, które już się nie spłacają.
 
 ```text
-rejestr kosztów jakości (wyciąg, rocznie)
-zapobieganie 20000, ocena 30000, awarie wewnętrzne 45000, awarie zewnętrzne 60000
-suma 155000, awarie zewnętrzne stanowią 39 procent sumy
-decyzja: dodać 15000 na zapobieganie, automatyczne kontrole flag i odtwarzania
-zrównoważony rozwój: uniknięte powtórne uruchomienia i godziny pracy personelu klinicznego rejestrowane przy każdym wydaniu
-zgodność: historia zmian przeniesiona, kontrola dokumentacji na bramce działa
+cost of quality ledger (extract, annual)
+prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
+total 155000, external failure is 39 percent of total
+decision: add 15000 prevention, automated flag and reconstruction checks
+sustainability: avoided repeat runs and clinician hours logged per release
+compliance: change history migrated, gate filing check live
 ```
 
-Rejestr sprawia, że argument za optymalizacją opiera się na liczbach, a nie retoryce. Awarie zewnętrzne za sześćdziesiąt tysięcy, przy pięćdziesięciu tysiącach wydanych na zapobieganie i ocenę, dowodzą, że obecny podział środków prowadzi do kosztownych awarii. Przesunięcie piętnastu tysięcy uzasadnia kategoria, na którą ma ono wpływać, a pomiar w kolejnym kwartale pozwoli sprawdzić to założenie. Przeniesienie historii zmian zamyka ustalenie audytowe u jego systemowego źródła, zamiast wymagać przeprosin za dokumentację w poczcie.
+Księga czyni argument optymalizacji arytmetyką zamiast retoryką. Błędy zewnętrzne na poziomie sześćdziesięciu tysięcy wobec pięćdziesięciu tysięcy na zapobieganie i ocenę dowodzą, że obecna równowaga drogo kupuje porażki. Przesunięcie piętnastu tysięcy jest uzasadnione kategorią, w którą uderza, a ponowny pomiar w przyszłym kwartale przetestuje to twierdzenie. Migracja historii zmian zamyka ustalenie audytowe u jego systemowego źródła zamiast przepraszać za archiwizację w e-mailach.
 
-| Kategoria | Koszt | Wskazówka optymalizacyjna |
-|---|---:|---|
-| Zapobieganie i ocena | 50000 | Niedofinansowane w porównaniu z kosztami awarii |
-| Awarie wewnętrzne | 45000 | Nadal dużo przeróbek |
-| Awarie zewnętrzne | 60000 | Dominują, zajmij się nimi w pierwszej kolejności |
+| Kategoria | Koszt | Sygnał optymalizacji |
+|---|---|---|
+| Zapobieganie plus ocena | 50 000 | Niedofinansowane wobec błędów |
+| Błędy wewnętrzne | 45 000 | Poprawki nadal wysokie |
+| Błędy zewnętrzne | 60 000 | Dominujące, uderz najpierw |
 
-## Częste pułapki
+## Gdzie plany projektów zawodzą
 
-- **Dyskusja o jakości bez rejestru.** Anegdoty chronią ulubione działania, a dominujący koszt pozostaje ukryty.
-- **Więcej zapobiegania wszędzie.** Wydatki przekraczające korzyść krańcową zwiększają koszt całkowity, choć mogą sprawiać wrażenie rozsądnych.
-- **Zgodność dokumentowana pocztą.** Poprawne merytorycznie zapisy w niekontrolowanych miejscach nadal nie spełniają wymogów audytu.
-- **Przeglądy, które tylko archiwizują ustalenia.** Ustalenia, które nie prowadzą do zmian, to pozór doskonalenia podparty protokołami.
-- **Pomijanie kosztów marnotrawstwa.** Godziny przeróbek i powtórne uruchomienia należą do ekonomiki jakości.
+- **Debatowanie o jakości bez księgi.** Anegdoty chronią ulubione zajęcia, podczas gdy dominujący koszt się ukrywa.
+- **Więcej zapobiegania wszędzie.** Wydatki powyżej korzyści krańcowej podnoszą koszt całkowity, sprawiając pozory cnoty.
+- **Zgodność przez e-mail.** Poprawna treść w niekontrolowanych miejscach nadal nie przechodzi wiarygodności audytowej.
+- **Przeglądy odkładające ustalenia do akt.** Nieprzekształcony wynik przeglądu to teatr doskonalenia z załączonym protokołem.
+- **Ignorowanie kosztów marnotrawstwa.** Godziny poprawek i powtórne przebiegi należą do ekonomiki jakości.
 
-## Zakres egzaminu
+:::predict Finanse pytają, dlaczego projekt budżetuje dodatkowy czas na testy automatyczne, przeglądy koleżeńskie oraz kontrole stronniczości AI przed uruchomieniem. Jak Koszt Jakości (COQ) to uzasadnia?
+Koszty zapobiegania i oceny (koszty zgodności) są znacznie niższe niż koszty **błędów wewnętrznych i zewnętrznych** (poprawki, awarie produkcyjne, kary regulacyjne, odpływ klientów oraz szkody reputacyjne) ponoszone, gdy usterki wymkną się poza projekt.
+:::
 
-- Zsumuj wszystkie cztery kategorie kosztów jakości i optymalizuj wydatki na marginesie.
-- Uwzględniaj odpady, przeróbki i czas personelu klinicznego w kosztach jakości, wraz ze wskazaniem skutków dla zrównoważonego rozwoju.
-- Przechowuj dowody zgodności w kontrolowanych systemach, z których audytorzy mogą bezpośrednio pobierać próbki.
-- Przekształcaj ustalenia z przeglądów w przypisane właścicielom usprawnienia ukierunkowane na określone kategorie kosztów, a następnie ponownie mierz wyniki.
+:::warning Weryfikuj zgodność obok wad produktu
+Produkt dostarczalny może przejść każdy test funkcjonalny, a mimo to oblać standardy dostępności, prywatności albo zrównoważonego rozwoju. Uwzględniaj kryteria zgodności jawnie w listach kontrolnych i audytach jakości.
+:::
 
-## Podsumowanie
+### Równoważenie budżetów zapobiegania z ekspozycją ryzyka
 
-- Koszty jakości sprawiają, że optymalizacja staje się problemem liczbowym: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zrównoważony rozwój wpływa na obraz kosztów jakości: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zgodność z przepisami wymaga kontrolowanych dowodów, a nie poczty: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Ciągłe doskonalenie wynika z dowodów z przeglądów: przechowuj w jednym rejestrze nazwę właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj z rejestrem kosztów jakości i działaniami doskonalącymi według stałej kolejności: obserwuj, podejmij decyzję z odpowiednimi osobami, zapisz ją, a potem zweryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie opcję, która tylko wygląda na aktywne działanie.
+Dopasuj inwestycję w jakość proporcjonalnie do kosztu porażki. Urządzenie bezpieczeństwa pacjenta albo regulowana księga finansowa wymagają rygorystycznej weryfikacji, identyfikowalności i niezależnych audytów, podczas gdy jednorazowy wewnętrzny prototyp może preferować lżejsze sprawdzenia eksploracyjne bez naruszania podstawowych granic bezpieczeństwa lub prywatności.
+
+### Zamknięcie luki audytowej i przetestowanie inwestycji w jakość
+
+Lider jakości jest właścicielem księgi kosztów oraz zapisu działań korygujących. Menedżer wydań jest właścicielem nowej kontroli archiwizacji w systemie kontrolowanym, a opiekun zapisów kalibracji jest właścicielem przeniesienia historii z wątków e-mailowych do tego systemu. Przed kolejną bramką wydania opiekun musi powiązać każdy wpis historii zmian z jego zapisem kalibracji, podczas gdy kontrola dostępu zapobiega nieśledzonym edycjom. Audytor powinien móc wybrać próbkę z lokalizacji kontrolowanej i prześledzić ją bez proszenia członka zespołu o eksport e-maila. Zamyka to wadę systemu dowodowego zamiast jedynie powtarzać, że same zapisy kalibracji były kompletne.
+
+Księga stanowi linię bazową dla decyzji o zapobieganiu: 20 000 zapobiegania plus 30 000 oceny, 45 000 błędów wewnętrznych oraz 60 000 błędów zewnętrznych, dające 155 000 całkowitego rocznego kosztu. Lider może przenieść 15 000 w przeglądy projektu i automatyczne sprawdzenia odtwarzania, lecz nie powinien deklarować oszczędności przed zaobserwowaniem wyników. Właściciel automatyzacji zapisuje, które wydania pulpitu otrzymują te sprawdzenia; lider jakości zapisuje przepuszczone usterki, poprawki, wsparcie i potrącenia szpitalne oraz marnotrawstwo powtórnych przebiegów według tych samych definicji kategorii. Na kolejnym kwartalnym przeglądzie porównaj cztery kategorie z tą linią bazową i sprawdź, czy łączny koszt błędów wewnętrznych i zewnętrznych spadł o więcej niż dodane 15 000. Jeśli zmierzona redukcja nie przewyższa wydatku, zrewiduj interwencję zamiast utrzymywać ją tylko dlatego, że została zatwierdzona. Zapisz ustalenia przeglądów jako działania z właścicielem, terminem, kategorią docelową oraz kolejną datą pomiaru. Dowodem zamknięcia jest zatem kontrolowany ślad audytowy, wydane sprawdzenia i porównywalna księga, a nie ogólne stwierdzenie, że jakość wzrosła.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Sumować wszystkie cztery kategorie kosztu jakości i optymalizować na krańcu.
+- Ujmować marnotrawstwo, poprawki i czas klinicystów w koszcie jakości, ze wskazaniem skutków zrównoważonego rozwoju.
+- Utrzymywać dowody zgodności w systemach kontrolowanych próbkowanych bezpośrednio przez audytorów.
+- Przekładać ustalenia przeglądów na posiadane przez właścicieli usprawnienia celujące w nazwane kategorie kosztów, a następnie mierzyć ponownie.
+:::

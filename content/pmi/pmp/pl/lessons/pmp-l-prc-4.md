@@ -1,92 +1,116 @@
 ---
 id: pmp-l-prc-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: pl
 title: "Planowanie i zarządzanie zasobami: określanie i planowanie"
 summary: "Określ wymagania dotyczące zasobów na podstawie zakresu oraz zaplanuj dostępność, umiejętności i terminy przed rozpoczęciem prac."
-objective_ids: [pmp-prc-4]
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Regionalny nadawca przenosi usługi emisyjne do nowego obiektu w ciągu dziewięciu miesięcy. Zakres wymienia systemy studyjne, łącza transmisyjne oraz konwersję archiwum, ale nikt nie przełożył tego zakresu na ludzi. Dwa działy zakładają, że ci sami trzej inżynierowie są dostępni. Konwersja archiwum wymaga specjalistów istniejących wyłącznie w jednym zespole odchodzącym na emeryturę. Kierownik projektu musi określić wymagania zasobowe według pakietów prac, zaplanować umiejętności i dostępność wobec harmonogramu oraz ujawnić niedobory, gdy rekrutacja lub zmiana kolejności prac mogą je jeszcze naprawić.
+:::
 
-Regionalny nadawca przez dziewięć miesięcy przenosi usługi emisji do nowego obiektu. Zakres obejmuje systemy studyjne, łącza transmisyjne i konwersję archiwum, ale nikt nie przełożył go na wymagania dotyczące personelu. Dwa działy zakładają, że tych samych trzech inżynierów będzie dostępnych. Konwersja archiwum wymaga specjalistów, którzy pracują tylko w jednym zespole, a zespół ten wkrótce przestanie istnieć. Kierownik projektu musi określić wymagania dotyczące zasobów dla pakietów roboczych, zaplanować umiejętności i dostępność w odniesieniu do harmonogramu oraz ujawnić braki, póki można je jeszcze rozwiązać przez zatrudnienie lub zmianę kolejności prac.
+## Określanie i planowanie zasobów projektu
 
-## Co trzeba wiedzieć
+### Określanie zasobów przekłada zakres na ludzi i środki
 
-### Określenie zasobów przekłada zakres na ludzi i środki
+**Określanie zasobów przekłada zakres na ludzi i środki**: Planowanie zasobów zaczyna się od przełożenia zakresu na konkretne wymagania: role, umiejętności, liczby, ramy czasowe oraz zasoby pozaludzkie, takie jak licencje, środowiska i sprzęt. Konwersja archiwum staje się dwoma archiwistami mediów na pięć miesięcy plus przepustowością pamięci masowej na tydzień, a nie akapitem w dokumencie zakresu. Każde wymaganie prowadzi do pakietu prac, dzięki czemu niedobory wiążą się z produktami dostarczalnymi zamiast unosić się jako ogólny niepokój. Wymagania określają również poziomy biegłości. Inżynier transmisji, który uruchomił dwa obiekty, różni się od takiego, który obserwował uruchomienie, a planowanie pomijające tę różnicę tworzy pewne siebie grafiki zawodzące przy pierwszej usterce. Jakość definicji rozstrzyga, czy zakupy, rekrutacja i układanie harmonogramu mają w ogóle na czym realnie pracować.
 
-**Określenie zasobów przekłada zakres na ludzi i środki**: Planowanie zasobów zaczyna się od przełożenia zakresu na konkretne wymagania: role, umiejętności, liczebność, terminy i zasoby nieosobowe, takie jak licencje, środowiska i sprzęt. Konwersja archiwum wymaga dwóch archiwistów mediów przez pięć miesięcy oraz określonej przepustowości pamięci masowej tygodniowo, a nie tylko akapitu w dokumencie zakresu. Każde wymaganie jest powiązane z pakietem roboczym, dzięki czemu braki dotyczą konkretnych produktów prac, zamiast pozostawać ogólnym źródłem niepokoju. Wymagania określają również poziom biegłości. Inżynier transmisji, który uruchomił dwie placówki, różni się od osoby, która jedynie obserwowała takie uruchomienie. Pominięcie tej różnicy prowadzi do pozornie pewnych planów obsady, które zawodzą przy pierwszej usterce. Jakość określenia zasobów decyduje o tym, czy dział zakupów, rekrutacja i harmonogramowanie mają konkretne podstawy do działania.
+Oceń definicję po tym, czy każdy pakiet prac wymienia role, umiejętności, liczby, terminy i biegłość powiązane z zakresem.
 
-Oceniaj określenie zasobów po tym, czy dla każdego pakietu roboczego podano role, umiejętności, liczebność, terminy i poziom biegłości, powiązane z zakresem.
+### Dostępność planuje się wobec harmonogramu, a nie życzeń
 
-### Dostępność planuje się zgodnie z harmonogramem, a nie życzeniami
+**Dostępność planuje się wobec harmonogramu, a nie życzeń**: Planowane zasoby spotykają kalendarz w planie zasobów zestawiającym zapotrzebowanie tydzień po tygodniu z podażą według osoby i umiejętności. Wykres nadawcy pokazuje tych samych trzech inżynierów żądanych przez wykończenie studia i łącza transmisyjne w czwartym miesiącu, czyli przeciążenie, które zmiana kolejności prac rozwiązuje przez przesunięcie niekrytycznych poprawek studyjnych o dwa tygodnie później. Dostępność uwzględnia także urlopy, szkolenia, dyżury wsparcia oraz daty odejścia emerytalnego archiwistów, czyli fakty pomijane przez optymistyczne plany. Tam, gdzie zapotrzebowanie przewyższa podaż, plan zapisuje wybraną reakcję: zmianę kolejności, zatrudnienie, zlecenie zewnętrzne albo ograniczenie zakresu, z nazwanym właścicielem decyzji. Plan zasobów jedynie wyliczający potrzeby bez konfrontacji z podażą jest życzeniem podanym w tabeli.
 
-**Dostępność planuje się zgodnie z harmonogramem, a nie życzeniami**: Zasoby planowane są dopasowywane do kalendarza w planie, który przedstawia tygodniowe zapotrzebowanie w zestawieniu z dostępnością konkretnych osób o wymaganych umiejętnościach. Plan nadawcy pokazuje, że tych samych trzech inżynierów potrzebują prace instalacyjne w studiu i łącza transmisyjne w czwartym miesiącu. To nadmierna alokacja, którą można rozwiązać przez zmianę kolejności prac i przesunięcie niekrytycznych poprawek w studiu o dwa tygodnie. Plan dostępności uwzględnia też urlopy, szkolenia, obowiązki wsparcia i datę odejścia archiwistów, czyli fakty pomijane w optymistycznych planach. Gdy zapotrzebowanie przekracza dostępność, plan odnotowuje wybrany sposób reakcji: zmianę kolejności prac, zatrudnienie, kontrakt lub ograniczenie zakresu, oraz wskazuje osobę odpowiedzialną za decyzję. Plan zasobów, który tylko wylicza potrzeby i nie konfrontuje ich z dostępnością, jest tabelą życzeń.
+Oceń plan po tym, czy tygodniowe zapotrzebowanie jest zestawione z nazwaną podażą, z przeciążeniami rozwiązanymi na piśmie.
 
-Oceniaj plan po tym, czy tygodniowe zapotrzebowanie zestawiono z dostępnością konkretnych osób i czy nadmierne alokacje rozwiązano na piśmie.
+### Umiejętności i zdolność przerobowa uwzględniają ludzi za nazwiskami
 
-### Umiejętności i wydajność uwzględniają ludzi stojących za nazwiskami
+**Umiejętności i zdolność przerobowa uwzględniają ludzi za nazwiskami**: Plany zasobów zawodzą, gdy liczą etaty, a ignorują zdolność, kontekst i ciągłość. Zespół archiwum potrzebuje archiwistów znających specyfikę dawnych metadanych, czyli wiedzę posiadaną przez odchodzącą parę, więc plan łączy następców w pary od pierwszego miesiąca zamiast zakładać, że ogólne zasoby przychodzą od razu produktywne. Planowanie zdolności przerobowej uwzględnia czas wdrożenia nowych osób, ekspertów dzielących czas między projekty oraz zależność od kluczowej osoby, gdy jedna osoba bramkuje pakiet prac. Kierownik zapisuje nazwanego zastępcę dla każdego bramkowanego pakietu. Takie korekty wyglądają pesymistycznie obok czystego arkusza obsady i to właśnie one oddzielają plany przetrzymujące trzeci miesiąc od planów załamujących się w opowieści o heroicznych nadgodzinach.
 
-**Umiejętności i wydajność uwzględniają ludzi stojących za nazwiskami**: Plany zasobów zawodzą, gdy liczą osoby, pomijając ich możliwości, kontekst i ciągłość pracy. Zespół archiwum potrzebuje archiwistów znających specyfikę starszych metadanych. Wiedzę tę posiada para odchodzących pracowników, dlatego plan od pierwszego miesiąca łączy z nimi następców, zamiast zakładać, że dowolny nowy pracownik od razu będzie wydajny. Planowanie wydajności uwzględnia też okres wdrożenia nowych osób, ekspertów dzielących czas między projekty oraz zależność od kluczowej osoby, gdy jedna osoba warunkuje realizację pakietu roboczego. Kierownik wyznacza zastępcę dla każdego takiego pakietu. Te korekty wyglądają pesymistycznie w porównaniu z przejrzystym arkuszem obsady. Właśnie one odróżniają plany, które przetrwają trzeci miesiąc, od planów kończących się opowieściami o bohaterskich nadgodzinach.
-
-Oceniaj realizm planu wydajności po tym, czy jawnie uwzględniono okres wdrożenia, częściową alokację i zastępców dla kluczowych osób.
+Oceń realizm zdolności po tym, czy czas wdrożenia, przydziały częściowe i zastępcy kluczowych osób są jawni.
 
 ### Wczesne pozyskanie rzadkich zasobów chroni ścieżkę krytyczną
 
-**Wczesne pozyskanie rzadkich zasobów chroni ścieżkę krytyczną**: Niektórych zasobów nie da się szybko pozyskać. Specjaliści od archiwizacji, środowiska testowe i zestawy transmisyjne wymagają czasu realizacji liczonego w miesiącach. Planowanie wcześnie identyfikuje pozycje o długim czasie realizacji i rozpoczyna ich pozyskiwanie, zanim nadejdzie termin zapotrzebowania. Nadawca zawiera umowy ze specjalistami archiwalnymi w pierwszym miesiącu, aby mogli rozpocząć pracę w piątym miesiącu i by upłynął wymagany okres wypowiedzenia. Wczesne działania obejmują też pisemne zobowiązania kierowników działów do udostępnienia zasobów wewnętrznych, ponieważ zakładana dostępność znika, gdy konkuruje z incydentami operacyjnymi. Plan zasobów zawiera więc działania związane z pozyskaniem, osoby odpowiedzialne i daty obok wykresu zapotrzebowania. Dzięki temu obsada przestaje być powracającą niespodzianką, a staje się zarządzanym procesem pozyskiwania uwzględniającym wymagane terminy.
+**Wczesne pozyskanie rzadkich zasobów chroni ścieżkę krytyczną**: Niektórych zasobów nie da się zdobyć szybko: archiwiści specjalistyczni, środowiska testowe i zestawy transmisyjne mają czasy realizacji liczone w miesiącach. Planowanie wcześnie identyfikuje pozycje o długim czasie pozyskania i uruchamia nabycie, zanim data zapotrzebowania zacznie uwierać. Nadawca kontraktuje specjalistów archiwum w pierwszym miesiącu z myślą o starcie w piątym miesiącu, dając czas na bieg okresów wypowiedzenia. Wczesne działanie obejmuje również uzyskanie na piśmie zobowiązań wewnętrznych od kierowników działów, ponieważ zakładana dostępność wyparowuje, gdy konkurują o nią incydenty operacyjne. Plan zasobów zawiera zatem działania pozyskania z właścicielami i datami obok wykresu zapotrzebowania, zamieniając obsadę z powtarzającej się niespodzianki w zarządzane pozyskiwanie honorujące czasy realizacji.
 
-Oceniaj wczesne planowanie po tym, czy dla zasobów o długim czasie realizacji rozpoczęto pozyskiwanie przed terminem zapotrzebowania.
+Oceń wczesne planowanie po tym, czy zasoby o długim czasie pozyskania mają działania nabycia startujące przed datami zapotrzebowania.
 
-Weryfikacja wymaga nowej obserwacji, a nie przypomnienia sobie właśnie wykonanej czynności. Otwórz ponownie plan zasobów z wykresem zapotrzebowania i działaniami związanymi z pozyskaniem, a następnie porównaj w tych samych polach wartości początkowe, podjętą decyzję i wartości końcowe. Sprawdź trwałość zapisu, a także bezpośredni rezultat: umowa przechowywana w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, ale nie wytrzymają kolejnego przeglądu. Sprawdź również sąsiednie elementy. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, rejestr prac lub lista komunikacji nadal wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby osoba weryfikująca mogła powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodnie brzmiącą odpowiedź w dowód. W pytaniach scenariuszowych dowody decydują, gdy dwie opcje wydają się pomocne, ale tylko jedna odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Dopasowywanie umiejętności, zdolności i sprzętu
 
-## Jak to działa w praktyce
+Określ i zaplanuj zasoby dla migracji emisji nadawcy we wszystkich trzech strumieniach prac.
 
-Określ i zaplanuj zasoby dla trzech strumieni prac związanych z przeniesieniem usług emisji nadawcy.
-
-1. Przełóż każdy pakiet roboczy na role, umiejętności, liczebność, terminy, poziom biegłości i wymagany sprzęt.
-2. Zestaw tygodniowe zapotrzebowanie z dostępnością konkretnych osób, uwzględniając urlopy, obowiązki wsparcia i daty odejścia.
-3. Rozwiąż nadmierną alokację przez zmianę kolejności prac, zatrudnienie, kontrakt lub ograniczenie zakresu. Zapisz decyzje i osoby odpowiedzialne.
-4. Uwzględnij okres wdrożenia i częściową alokację, a dla każdego pakietu zależnego od jednej osoby wyznacz zastępcę.
-5. Rozpocznij pozyskiwanie specjalistów i sprzętu o długim czasie realizacji, ustalając daty umów przed terminami zapotrzebowania.
-6. Uzyskaj od kierowników działów pisemne potwierdzenie dostępności każdej wskazanej osoby z wewnątrz organizacji.
+1. Przełóż każdy pakiet prac na role, umiejętności, liczby, ramy czasowe, biegłość oraz potrzeby sprzętowe.
+2. Zestaw tygodniowe zapotrzebowanie z nazwaną podażą, wliczając urlopy, dyżury wsparcia i daty emerytur.
+3. Rozwiąż przeciążenia decyzjami o zmianie kolejności, zatrudnieniu, kontrakcie lub ograniczeniu zakresu, zapisanymi z właścicielami.
+4. Pomniejsz zdolność o czas wdrożenia oraz przydziały częściowe i wskaż zastępcę dla każdego bramkowanego pakietu.
+5. Rozpocznij działania pozyskania dla specjalistów i sprzętu o długim czasie realizacji, z datami umów wyprzedzającymi daty zapotrzebowania.
+6. Uzyskaj pisemne zobowiązania dostępności od kierowników działów dla każdego nazwanego zasobu wewnętrznego.
 
 ```text
-plan zasobów (wyciąg, szczyt zapotrzebowania w miesiącu 4)
-instalacja studia: zapotrzebowanie na 3 inżynierów w tygodniach 15 do 20
-łącza transmisyjne: zapotrzebowanie na tych samych 3 inżynierów w tygodniach 15 do 20
-rozwiązanie: poprawki w studiu przesunięte na tygodnie 21 do 22, osoba odpowiedzialna: kierownik programu
-archiwum: umowa z 2 specjalistami zawarta w miesiącu 1, start w miesiącu 5, następcy dołączają w miesiącu 1
-wyznaczony zastępca: uruchomienie transmisji, zastępca zaczyna w miesiącu 2
+resource plan (extract, month 4 peak)
+studio fit out: 3 engineers demanded weeks 15 to 20
+transmission links: same 3 engineers demanded weeks 15 to 20
+resolution: studio snagging moved weeks 21 to 22, owner programme manager
+archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
+deputy named: transmission commissioning, deputy starts month 2
 ```
 
-Wyciąg zamienia ukryty konflikt w decyzję z określoną datą. Przesunięcie poprawek chroni kamień milowy transmisji, który ma konsekwencje regulacyjne. Zawarcie umów z archiwistami z czteromiesięcznym wyprzedzeniem uwzględnia okres wypowiedzenia i ograniczenia związane z jego udzieleniem, a rozpoczęcie współpracy z następcami w pierwszym miesiącu pozwala przekazać wiedzę odchodzących pracowników, zanim odejdą. Wyznaczenie zastępcy usuwa pojedynczy punkt awarii, który plan oparty wyłącznie na liczebności personelu by ukrył.
+Wyciąg zamienia ukrytą kolizję w datowaną decyzję. Przesunięcie poprawek studyjnych na później chroni kamień milowy transmisji, który niesie konsekwencję regulacyjną. Zakontraktowanie archiwistów na cztery miesiące naprzód honoruje ich okresy wypowiedzenia, podczas gdy łączenie następców w pary od pierwszego miesiąca przenosi odchodzącą wiedzę, zanim ta opuści firmę. Wskazany zastępca kończy pojedynczy punkt awarii, który plan liczbowy etatów by ukrył.
 
-| Ryzyko dotyczące zasobów | Sygnał w planie | Działanie |
+| Ryzyko zasobowe | Sygnał w planie | Działanie |
 |---|---|---|
-| Nadmierna alokacja | Te same nazwiska powtarzają się w tygodniach szczytowego zapotrzebowania | Zmień kolejność jednego strumienia prac |
-| Umiejętność wymagająca długiego czasu pozyskania | Zapotrzebowanie w miesiącu 5, trzymiesięczny okres wypowiedzenia | Zawrzyj umowę w miesiącu 1 |
-| Zależność od kluczowej osoby | Wskazano jedną osobę uruchamiającą system | Zastępca od miesiąca 2 |
+| Przeciążenie | Te same nazwiska dwukrotnie w tygodniach szczytu | Zmiana kolejności jednego strumienia |
+| Umiejętność o długim pozyskaniu | Potrzeba miesiąc 5, wypowiedzenie 3 miesiące | Kontrakt w miesiącu 1 |
+| Bramka kluczowej osoby | Wskazana jedna osoba uruchamiająca | Zastępca od miesiąca 2 |
 
-## Częste pułapki
+## Pułapki realizacyjne do obserwacji
 
-- **Zakres bez przełożenia na zasoby.** Akapitów nie można obsadzić personelem, obsadzić w drodze rekrutacji ani dopasować do kalendarza przez zmianę kolejności.
-- **Liczenie osób bez uwzględniania biegłości.** Pewne siebie plany obsady zawodzą przy pierwszej rzeczywistej usterce.
-- **Zakładanie pełnej dostępności.** Urlopy, prace wsparcia i odejścia zużywają zasoby, których nikt nie uwzględnił na wykresie.
-- **Brak zastępcy dla pracy zależnej od jednej osoby.** Jedna nieobecność zatrzymuje pakiet, który harmonogram traktuje jak niezagrożony.
-- **Opóźnione pozyskanie.** Specjaliści zamówieni dopiero w dniu zapotrzebowania przybędą o okres wypowiedzenia za późno.
+- **Zakres bez przełożenia na zasoby.** Akapitów tekstu nie da się wpisać w grafik, zatrudnić ani ułożyć w kalendarzu.
+- **Liczenie głów z pominięciem biegłości.** Pewne siebie grafiki zawodzą przy pierwszej prawdziwej usterce.
+- **Zakładanie pełnej dostępności.** Urlopy, prace utrzymaniowe i emerytury zużywają zdolność, której nikt nie naniósł na wykres.
+- **Brak zastępcy dla bramkowanych prac.** Jedna nieobecność zatrzymuje pakiet, który harmonogram traktuje jako nie do zatrzymania.
+- **Późne pozyskanie.** Specjaliści zamówieni w dniu zapotrzebowania docierają o cały okres wypowiedzenia za późno.
 
-## Najważniejsze zagadnienia egzaminacyjne
+:::predict Plan projektu zakłada 100% dostępności dwóch współdzielonych inżynierów bezpieczeństwa chmury, którzy pełnią również produkcyjne dyżury incydentowe. Co dzieje się w trzecim tygodniu?
+Poważny poślizg harmonogramu i wypalenie. Modeluj **realistyczną zdolność produktywną** (uwzględniając bieżące wsparcie utrzymaniowe, spotkania, urlopy i krzywe uczenia się) oraz potwierdzaj zobowiązania bezpośrednio z kierownikami funkcjonalnymi przed zamknięciem linii bazowej.
+:::
 
-- Przełóż zakres na powiązane z nim wymagania: rolę, umiejętność, liczebność, termin i poziom biegłości.
-- Zestawiaj tygodniowe zapotrzebowanie z dostępnością konkretnych osób i zapisuj sposób rozwiązania nadmiernej alokacji.
-- Uwzględniaj okres wdrożenia i częściową alokację oraz wyznaczaj zastępcę dla każdego pakietu zależnego od jednej osoby.
-- Wcześnie rozpoczynaj pozyskiwanie zasobów o długim czasie realizacji i uzyskuj pisemne potwierdzenia dostępności.
+:::warning Planuj zasoby pozaludzkie obok ludzi
+Brakujące środowiska testowe, limity mocy obliczeniowej GPU, specjalistyczny sprzęt lub licencje API AI zatrzymują zespoły równie dotkliwie jak brakujący personel. Śledź zasoby fizyczne, cyfrowe oraz zasoby dostawców w tym samym planie zasobów.
+:::
 
-## Podsumowanie
+### Uwzględnianie czasu wdrożenia i zrównoważonego rozwoju w planach
 
-- Określenie zasobów przekłada zakres na ludzi i środki: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Dostępność planuje się zgodnie z harmonogramem, a nie życzeniami: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Umiejętności i wydajność uwzględniają ludzi stojących za nazwiskami: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Wczesne pozyskanie rzadkich zasobów chroni ścieżkę krytyczną: w jednym zapisie przechowuj nazwisko osoby odpowiedzialnej, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad planem zasobów z wykresem zapotrzebowania i działaniami związanymi z pozyskaniem w stałej kolejności: obserwuj, podejmuj decyzje z właściwymi osobami, zapisuj je, a potem weryfikuj na podstawie nowego odczytu.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która tylko sprawia wrażenie aktywności.
+Nowi członkowie zespołu oraz zewnętrzni specjaliści potrzebują czasu na wdrożenie przed osiągnięciem pełnej produktywności, a rozproszona lub energochłonna infrastruktura (taka jak klastry treningowe AI) niesie realne kompromisy kosztów i zrównoważonego rozwoju. Uwzględniaj realistyczne krzywe wdrożenia, dni wolne oraz czasy realizacji zasobów pozaludzkich w bazowych planach zasobów od początku.
+
+### Zatwierdzenie planu zasobów z czwartego miesiąca na podstawie dowodów kolizji
+
+Kierownik programu powinien rozwiązać kolizję z tygodni od 15 do 20, zanim linia bazowa potraktuje tych samych trzech inżynierów jako dostępnych równocześnie dla wykończenia studia i łączy transmisyjnych. Decyzją w wyciągu planu zasobów jest przeniesienie poprawek studyjnych na tygodnie 21 i 22, pozostawiając inżynierów przy uruchomieniu transmisji, ponieważ niesie ono konsekwencję regulacyjną. Kierownik programu jest właścicielem tej decyzji o kolejności prac i potwierdza z oboma kierownikami działów, że skorygowane przydziały są rzeczywistymi zobowiązaniami, a nie rezerwacjami w arkuszu. Lider studia jest właścicielem przesuniętych dat poprawek; lider transmisji jest właścicielem sprawdzenia gotowości uruchomienia i potwierdza, że zapotrzebowanie z czwartego miesiąca nie uległo zmianie.
+
+Praca nad archiwum ma inne ograniczenie. Dwóch specjalistów zakontraktowano w pierwszym miesiącu ze startem w piątym miesiącu, a następcy pracują z nimi w parach od pierwszego miesiąca. Kierownik archiwum jest właścicielem cotygodniowego rejestru transferu i weryfikuje, czy każdy następca potrafi ukończyć reprezentatywne zadanie konwersji z zasadami dawnych metadanych. Kierownik dostarczania śledzi daty wypowiedzeń specjalistów wobec daty zapotrzebowania pakietu prac. Jeśli następcy nie potrafią wykonać zadania bez pomocy przed odejściem specjalistów, kierownik zgłasza ryzyko wiedzy rezydualnej i proponuje nazwane przedłużenie albo inne zatwierdzone złagodzenie zamiast zaliczania roli jako obsadzonej.
+
+Plan zostaje przyjęty do kolejnego przeglądu harmonogramu dopiero po tym, jak tygodniowy wykres zapotrzebowania wykaże brak podwójnych rezerwacji w tygodniach od 15 do 22, przydziały wsparcia i urlopów trzech inżynierów będą uwzględnione, dostępność specjalistów archiwum potwierdzona, a zastępca wskazany dla uruchomienia transmisji. Dowody obejmują pisemne zobowiązania kierowników funkcjonalnych, histogram zasobów, skorygowaną sekwencję studia oraz zapis ćwiczeń archiwum. Kierownik przegląda plan co tydzień w okresie szczytu i eskaluje każdy nowy incydent lub konflikt urlopowy, dopóki pozostają warianty zmiany kolejności. Sama lista nazwisk nie jest dowodem, że zasób jest dostępny w wymaganej biegłości i dacie.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Przekładać zakres na powiązane wymagania: rola, umiejętność, liczba, termin, biegłość.
+- Zestawiać zapotrzebowanie z nazwaną podażą tydzień po tygodniu i rozwiązywać przeciążenia na piśmie.
+- Pomniejszać o czas wdrożenia i przydziały częściowe oraz wyznaczać zastępcę dla każdego bramkowanego pakietu.
+- Zaczynać wcześnie pozyskanie o długim czasie realizacji i zabezpieczać pisemne zobowiązania dostępności.
+:::
