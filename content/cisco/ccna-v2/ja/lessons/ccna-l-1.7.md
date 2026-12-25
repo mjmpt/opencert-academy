@@ -1,65 +1,118 @@
 ---
 id: ccna-l-1.7
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.7]
 lang: ja
-title: "IOS での DHCPv4: DORA、サーバプール、リレーエージェント、トラブルシューティング"
-summary: "クライアントが IPv4 アドレスを取得する仕組み、IOS の DHCP サーバとリレーの設定方法、そしてクライアントがリースを得られなかった理由を見つける方法を説明します。"
+title: "IOS における DHCPv4：DORA、サーバプール、リレーエージェント、トラブルシューティング"
+summary: "クライアントが IPv4 アドレスを取得する流れ、IOS DHCP サーバとリレーの設定方法、そしてリースが取得できない原因の切り分け手順を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-23
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-23
+    expect: ["DHCPDISCOVER"]
+  - url: https://www.rfc-editor.org/rfc/rfc2132
+    title: "RFC 2132, DHCP Options and BOOTP Vendor Extensions"
+    checked: 2026-11-23
+    expect: ["DHCP Options"]
+  - url: https://www.rfc-editor.org/rfc/rfc3046
+    title: "RFC 3046, DHCP Relay Agent Information Option"
+    checked: 2026-11-23
+    expect: ["Relay Agent Information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 倉庫切替アラート：新設 VLAN 40 のスキャナがすべて `169.254.x.x` のまま
+倉庫 VLAN 40（`10.40.0.0/24`）を開通させた直後、すべてのバーコードスキャナが `169.254.x.x` の APIPA アドレスで起動してしまいました。企業の DHCP サーバ（`10.10.10.5`）はレイヤ 3 ルータ境界を越えた中央データセンターにあり、`Vlan40` にはリレー設定が入っていません。一方、自身の DHCP サーバを動かしている小規模拠点ルータでは、誰かが動的プール内の IP をプリンタに静的設定したため IP 競合が報告されています。
+:::
 
-倉庫のスキャナ用の新しい VLAN 40 が稼働を開始しましたが、スキャナは 169.254 のアドレスを表示しています。DHCP サーバはデータセンターにあり、別のサブネットにあります。スイッチには VLAN 40 の SVI がありますが、誰もリレーを設定していません。別の件では、小さな支店のルータが DHCP サーバを兼ねていますが、プール内のアドレスを、誰かがプリンタに静的に割り当てたため、アドレスが足りなくなっています。
+## 4 ステップ DORA 交換とサブネット間 DHCP リレー（`giaddr`）
 
-## 押さえておくべきこと
+DHCPv4（RFC 2131）は **UDP ポート 67**（サーバおよびリレー）と **UDP ポート 68**（クライアント）を使用します。起動直後のクライアントは `DHCPDISCOVER` を `255.255.255.255` 宛てブロードキャストで送信し、**ルータはレイヤ 3 ブロードキャストを転送しない**ため、別サブネットにある DHCP サーバを使うにはクライアント側ゲートウェイインターフェイス上に **DHCP リレーエージェント（`ip helper-address`）** が不可欠です。
 
-### DORA の流れ
-
-DHCP (RFC 2131) は、サーバとリレーでは UDP ポート 67、クライアントではポート 68 を使います。アドレスのないクライアントは、4 つの手順を踏みます。
-
-| 手順 | メッセージ | 方向 | 補足 |
-|---|---|---|---|
-| **D**iscover | DHCPDISCOVER | クライアントからブロードキャスト | 任意のサーバを探す |
-| **O**ffer | DHCPOFFER | サーバからクライアント | 提案されたアドレス、マスク、リース、オプション |
-| **R**equest | DHCPREQUEST | クライアントからブロードキャスト | 1 つの Offer を受け入れる。これは他のサーバにも伝わる |
-| **A**cknowledge | DHCPACK | サーバからクライアント | リースを確定する |
-
-Discover はブロードキャストなので、ルータを越えません。サーバが別のサブネットにある場合は、ルータのインターフェイス上の**リレーエージェント**が、そのブロードキャストをサーバ向けのユニキャストに変換します。リレーは自身のインターフェイスアドレスを **giaddr** フィールドに入れるため、サーバはどのプールを使うべきかが分かります。
-
-### オプションとリース
-
-サーバは、構成情報をオプションとして送ります。たとえば、デフォルトゲートウェイ (オプション 3)、DNS サーバ (6)、ドメイン名 (15)、リース時間 (51)、特定の機器向けのその他のオプションです。たとえば、IP 電話のプロビジョニング用のオプション 150 や、アクセスポイントがコントローラを見つけるためのオプション 43 があります。リースはリース時間の半分 (T1) で更新され、87.5 パーセント (T2) でリバインディングが始まります。IOS の既定のリースは 1 日です。
-
-### IOS サーバの設定
-
-ルータまたはレイヤ3スイッチは、DHCP サーバになれます。
-
-- `ip dhcp excluded-address` は、ゲートウェイ、サーバ、静的アドレスを持つプリンタなど、プールからアドレスを除外します。
-- `ip dhcp pool NAME` は、ネットワーク、デフォルトルータ、DNS、リースを定義します。
-
-### リレーの設定
-
-クライアント側のインターフェイスで `ip helper-address <server>` を設定すると、DHCP のブロードキャストがユニキャストで転送されます。既定では、このコマンドは他のいくつかの UDP ブロードキャスト (TFTP、DNS、NetBIOS、TACACS など) も転送します。DHCP だけが必要な場合は、グローバルに `no ip forward-protocol udp <port>` で転送するプロトコルを制限することを検討してください。リレーのオプション 82 (RFC 3046) では、リレーがポートや回線の情報を追加でき、一部のサーバはそれを使ってポリシーを適用します。
-
-### ルータ上の DHCP クライアント
-
-IOS のインターフェイスはクライアントにもなれます。`ip address dhcp` を使います。これは、プロバイダから WAN アドレスを受け取る支店のルータでよく使われます。
-
-## 実際の仕組み
-
-DHCP サーバ 10.10.10.5 がデータセンターにある、倉庫の VLAN 40 です。
-
+```oca-walkthrough
+{
+  "id": "ccna-l-1-7-dhcp-dora-flow",
+  "mode": "flow",
+  "title": "レイヤ 3 ルータを越えるリレー付き DHCPv4 DORA 交換",
+  "caption": "Vlan40 上の ip helper-address がローカルブロードキャスト DHCPDISCOVER を giaddr=10.40.0.1 付きのユニキャストへ変換し、遠隔サーバが正しい 10.40.0.0/24 スコープを選択する流れ。",
+  "trademark": "Original OpenCert Academy instructional diagram based on RFC 2131 DHCPv4 and Cisco IOS XE relay behavior. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    { "id": "cli", "label": "スキャナ (VLAN 40)", "sub": "0.0.0.0 -> UDP 68" },
+    { "id": "rel", "label": "SW-CORE SVI Vlan40", "sub": "10.40.0.1 + helper-address" },
+    { "id": "srv", "label": "DHCP サーバ", "sub": "10.10.10.5 (UDP 67)" },
+    { "id": "lease", "label": "有効なリース", "sub": "10.40.0.37/24 + GW + DNS" }
+  ],
+  "edges": [
+    { "from": "cli", "to": "rel" },
+    { "from": "rel", "to": "srv" },
+    { "from": "srv", "to": "rel" },
+    { "from": "rel", "to": "lease" }
+  ],
+  "steps": [
+    {
+      "active": ["cli", "rel"],
+      "label": "1. D - Discover（VLAN 40 上のブロードキャスト）",
+      "note": "クライアントは 0.0.0.0（UDP 68）から 255.255.255.255（UDP 67）へ DHCPDISCOVER を送ります。リレーがなければルータ SVI はこのブロードキャストを破棄します。"
+    },
+    {
+      "active": ["rel", "srv"],
+      "label": "2. リレーがユニキャストへ変換し giaddr = 10.40.0.1 を刻印",
+      "note": "ip helper-address 10.10.10.5 が宛先 IP を 10.10.10.5 へ書き換え、送信元 IP と giaddr フィールドに 10.40.0.1 をセットするため、サーバは 10.40.0.0/24 プールから払い出すべきと判断できます。"
+    },
+    {
+      "active": ["srv", "rel"],
+      "label": "3. O - Offer をリレー（10.40.0.1）へ返送",
+      "note": "DHCP サーバは giaddr を確認して空きアドレス 10.40.0.37 と各種オプション（Option 3 GW、Option 6 DNS、Option 51 リース時間）を選び、10.40.0.1 宛てユニキャストで DHCPOFFER を返して VLAN 40 へ届けます。"
+    },
+    {
+      "active": ["cli", "lease"],
+      "label": "4. R & A - Request（ブロードキャスト）-> Acknowledge（リース確定）",
+      "note": "クライアントは 10.40.0.37 を受諾する DHCPREQUEST をブロードキャストし（他の DHCP サーバの提案を辞退）、サーバが DHCPACK で確定します。更新はリース期間の 50%（T1）、再バインドは 87.5%（T2）で始まります。"
+    }
+  ]
+}
 ```
+
+CCNA で押さえるべき主要 DHCPv4 オプション：
+- **Option 3**：デフォルトルータ（ゲートウェイ）
+- **Option 6**：DNS サーバ
+- **Option 15**：DNS ドメイン名
+- **Option 43**：無線 AP による WLC IP の検出
+- **Option 51**：リース時間（Cisco IOS の既定値は **1 日**、T1 更新 = **50%**、T2 再バインド = **87.5%**）
+- **Option 82**（RFC 3046）：リレーエージェント情報（スイッチポート／サーキット ID）
+- **Option 150**：Cisco IP 電話向け TFTP サーバ IP
+
+## リレー、サーバ、クライアントとしての Cisco IOS XE 設定
+
+### 1. DHCP リレー（クライアント側 SVI への `ip helper-address` 設定）
+
+```text
 SW-CORE(config)# interface Vlan40
 SW-CORE(config-if)# ip address 10.40.0.1 255.255.255.0
 SW-CORE(config-if)# ip helper-address 10.10.10.5
 SW-CORE(config-if)# no shutdown
 ```
 
-DHCP サーバには、ルータ 10.40.0.1 を持つ 10.40.0.0/24 のスコープが必要です。サーバは、転送された Discover の giaddr の値 10.40.0.1 により、そのスコープを選びます。
+`ip helper-address` は既定で DHCP 67/68、TFTP 69、DNS 53、NetBIOS 137/138、TACACS 49、Time 37 など **8 種類の UDP ブロードキャストサービス**を転送する点に注意してください。セキュリティ方針上 DHCP のみに絞る場合は `no ip forward-protocol udp <port>` で不要ポートを遮断します。
 
-自分のユーザーにサービスを提供する支店のルータの場合は次のとおりです。
+### リレーエージェントの `giaddr`、複数スコープ、DHCP スヌーピングとの連携
 
-```
+大規模キャンパスでサブネット間 DHCP が確実に動く背景には、2 つの設計上の仕組みがあります。
+- **`giaddr` が正確なプールを選ぶ仕組み**：1 台の中央 DHCP サーバ（`10.10.10.5`）で数十の VLAN（`10.20.0.0/24`、`10.30.0.0/24`、`10.40.0.0/24`）を同時に収容できるのは、リレールータが受信元クライアント SVI のアドレス（`10.40.0.1`）を中継後の `DHCPDISCOVER` の **`giaddr`（Gateway IP Address）** フィールドへ刻印するためです。サーバは `10.40.0.1` に合致するスコープを選び、`10.40.0.37/24` を確保して `10.40.0.1` へ `DHCPOFFER` をユニキャスト返送します。
+- **除外設定とプール作成の順序**：IOS XE ルータをローカル DHCP サーバとして使う場合は、必ず `ip dhcp pool` の `network` 範囲を定義する**前に** **`ip dhcp excluded-address`** を設定してください（または後から競合バインディングをクリアします）。そうしないと、ルータが自身の SVI ゲートウェイ `.1` や静的サーバ `.10` を起動直後に誤って払い出してしまいます。
+- **DHCP スヌーピングの信頼境界**：`ip dhcp snooping` が動くアクセススイッチはクライアントポートを **untrusted（非信頼）** として扱い、untrusted ポートから届く `DHCPOFFER` や `DHCPACK` を不正 DHCP サーバ対策としてすべて破棄します。`ip helper-address` が正しくても、`SW-CORE` 側のアップリンクポートで **`ip dhcp snooping trust`** を忘れると正規リースも通らなくなります。
+
+### 2. IOS XE ローカル DHCP サーバ（先に除外設定、次にプール）
+
+```text
 BR1(config)# ip dhcp excluded-address 192.168.40.1 192.168.40.20
 BR1(config)# ip dhcp pool USERS
 BR1(dhcp-config)# network 192.168.40.0 255.255.255.0
@@ -69,85 +122,60 @@ BR1(dhcp-config)# domain-name corp.example
 BR1(dhcp-config)# lease 3
 ```
 
-`lease 3` は 3 日間です。では確認します。
+プール競合の恐れなく静的プリンタ用予約を行うには、**手動ホストバインディング**（`host 192.168.40.15 255.255.255.0` ＋ `hardware-address` または `client-identifier`）を作成します。ルータの WAN インターフェイス自身を DHCP クライアントにして IP を取得させるには、そのインターフェイス上で **`ip address dhcp`** を設定します。
 
-```
+### 3. 必須の検証コマンドと IP 競合診断
+
+```text
 BR1# show ip dhcp binding
 IP address      Client-ID/Hardware address   Lease expiration        Type
-192.168.40.21   0100.1a2b.3c.4d.5e            Dec 02 2026 08:14 AM    Automatic
-192.168.40.22   0100.5056.a100.01            Dec 02 2026 09:02 AM    Automatic
+192.168.40.21   0100.1a2b.3c4d.5e            Dec 02 2026 08:14 AM    Automatic
 
 BR1# show ip dhcp pool USERS
-Pool USERS :
- Utilization mark (high/low)    : 100 / 0
- Subnet size (first/next)       : 0 / 0
- Total addresses                : 254
- Leased addresses               : 2
- Excluded addresses             : 20
- Pending event                  : none
- 1 subnet is currently in the pool :
- Current index        IP address range                    Leased/Excluded/Total
- 192.168.40.21        192.168.40.1 to 192.168.40.254    2     / 20     / 254
+ Total addresses : 254   Leased : 2   Excluded : 20
 
 BR1# show ip dhcp conflict
 ```
 
-プールは、リースされたアドレス、除外されたアドレス、合計を数えます。競合リストには、サーバが他の誰かによって使われていると判断したアドレスが表示されます。通常は、プール内にある静的なホストです。サーバは、アドレスを提供する前に ping でテストし、再び提供する代わりに競合として記録します。
+IOS DHCP サーバは IP を提案する前にそのアドレスへ ping を打ち、静的設定された機器から応答があると **`show ip dhcp conflict`** に記録してその IP の払い出しを停止します。競合復旧では 2 点に留意してください。まず静的プリンタを動的プールの外へ移す（または明示的な `ip dhcp excluded-address` とホスト予約を設定する）こと、そして重複機器を撤去した後に特権 EXEC モードで **`clear ip dhcp conflict *`**（または特定 IP 指定）を実行して健全なアドレスをプールへ戻すことです。
 
-### ワイヤ上の DHCP のやり取りを読む
+### リース更新タイマー（`T1` と `T2`）およびオプション検証
 
-正常なやり取りのパケットキャプチャには、4 つのパケットが表示されます。アドレスを見ると、やり取りがどこで失敗しているかを確認できます。
+通常運用では、クライアントは毎回ブロードキャスト `DHCPDISCOVER` を流さずに 2 段階の更新タイマーでリースを延長します。
+- **リース期間の 50%（`T1`）時点**：クライアントは現在のリースを発行した DHCP サーバ IP 宛てに**ユニキャストの `DHCPREQUEST`** を送り、静かにリース期間を延長します。
+- **リース期間の 87.5%（`T2`）時点**：`T1` に対して応答が得られない場合（例：プライマリ DHCP サーバ停止）、クライアントは残存する同期済みサーバを探すため **`DHCPREQUEST` をブロードキャスト**し、100% 期限切れになる前に更新を試みます。
 
-```
-1 0.0.0.0        255.255.255.255  DHCP Discover  Transaction ID 0x3a1f09c2
-2 10.40.0.1      10.10.10.5       DHCP Discover  (relayed, giaddr 10.40.0.1)
-3 10.10.10.5     10.40.0.1        DHCP Offer     your IP 10.40.0.37
-4 10.40.0.1      10.40.0.37       DHCP Offer     (unicast to the client MAC)
-```
+### 試験選択肢の見極め：DORA のどこが壊れているか切り分ける
 
-サーバ側のキャプチャに、転送された Discover だけが表示され、Offer がない場合は、サーバに giaddr 10.40.0.1 用のプールがないか、スコープが一杯です。クライアントの VLAN のキャプチャで Discover が繰り返され、転送されたパケットがルータから出ていかない場合は、リレーがないか、ヘルパーアドレスへのルートがありません。Offer は戻ってくるのに、クライアントが Request を送らない場合は、アクセススイッチ上の何かが Offer を破棄しています。DHCP スヌーピングまたはフィルタが疑われます。
+CCNA の問題文で「ある VLAN では正常なのに別の VLAN の端末だけ `169.254.x.x` になる」とあったら、次の選択肢の差異を確認してください。
+- **VLAN 10 のローカルサーバ配下では動くのに L3 境界を越えた VLAN 40 で失敗する**：`interface Vlan40` 上の **`ip helper-address`** 欠落（またはクライアント側 SVI ではなくサーバ側アップリンクに誤配置）。
+- **クライアントは IP を受け取りローカル端末へ ping できるがリモートサブネットへ届かない**：DHCP プール内の **`default-router`**（Option 3）欠落。
+- **社内サーバではなく不正なノート PC から IP を受け取る**：アクセス VLAN 上の **`ip dhcp snooping`** 欠落（逆に正規オファーが消える場合はサーバ／リレー側アップリンクの **`ip dhcp snooping trust`** 欠落）。
+- **プールが `254` 中 `Leased = 234`、`Excluded = 20`、さらに `show ip dhcp conflict` に 5 件記録**：スコープ枯渇または競合枯渇。期限切れリースや競合を回収するかサブネットを拡張します。
 
-### 静的アドレスと手動のバインディング
+## 体系的な 5 項目 DHCP 障害チェックリスト
 
-常に同じアドレスを受け取る必要のある機器には、機器に静的アドレスを設定する代わりに、`host` と `client-identifier` または `hardware-address` を使ったホストプールを設定します。これにより、すべてのアドレス設定を 1 か所にまとめ、競合を避けられます。
+1. **アクセス VLAN とトランク経路**：`show vlan brief`、`show interfaces trunk`（そもそも `DHCPDISCOVER` が SVI まで届いているか）。
+2. **リレーの配置**：`show running-config interface Vlan40`（`ip helper-address` がアップリンクではなく**クライアント側**インターフェイスにあるか）。
+3. **サーバ側スコープと枯渇**：`show ip dhcp pool`（`giaddr` に合致するスコープがあるか、空きアドレスは残っているか、`show ip dhcp conflict` はどうか）。
+4. **`giaddr` への戻り経路**：遠隔 DHCP サーバ側に `10.40.0.1` への戻りルートがあるか。
+5. **隠れた L2 遮断（DHCP スヌーピング）**：アクセススイッチで DHCP スヌーピングが有効になっていて DHCP サーバ／リレー側アップリンクに **`ip dhcp snooping trust`** が付いていない場合、スイッチはすべての `DHCPOFFER` と `DHCPACK` を無音で破棄します。
 
-```
-BR1(config)# ip dhcp pool PRINTER-3F
-BR1(dhcp-config)# host 192.168.40.15 255.255.255.0
-BR1(dhcp-config)# hardware-address 0021.5a3c.7788 ieee802
-BR1(dhcp-config)# default-router 192.168.40.1
-```
+:::predict 確認前の診断：`ip helper-address` を入れたのに、なぜスキャナがまだ `169.254.x.x` のままなのでしょうか？
+`SW-CORE` のデータセンター側アップリンク `Gi1/0/48` に `ip helper-address 10.10.10.5` を設定してしまい、`interface Vlan40` には入れていません。
+`DHCPDISCOVER` ブロードキャストは **`Vlan40`** に到着し、`Gi1/0/48` へ届く前にその場で破棄されます。**`ip helper-address`** は必ず**クライアント側**のルータインターフェイスまたは SVI（`interface Vlan40`）に設定してください。
+:::
 
-### トラブルシューティングの順序
+:::warning DHCPv4 のよくある落とし穴
+- **サーバ側アップリンクに `ip helper-address` を設定する**：ブロードキャストが着信する**クライアント側**のインターフェイス／SVI に置く必要があります。
+- **ゲートウェイや静的サーバ用に `ip dhcp excluded-address` を入れ忘れる**：IP 重複障害を起こし、`show ip dhcp conflict` を埋め尽くします。
+- **IOS DHCP プールで `default-router` を省く**：クライアントは有効な IP を得てローカル通信はできますが、リモートサブネットへ一切出られません。
+- **DHCP スヌーピング下の非信頼アップリンクを見落とす**：非信頼のままのトランクは正規の `DHCPOFFER` パケットも黙って落とします。
+- **UDP 67 と UDP 68 を取り違える**：**サーバ = UDP 67**、**クライアント = UDP 68** です。
+:::
 
-1. クライアントはその VLAN に到達できるか。`show vlan brief`、`show interfaces trunk`。
-2. その VLAN のゲートウェイにサーバまたはリレーがあるか。`show running-config interface Vlan40`。
-3. サーバにそのサブネット用のプールがあるか。空きアドレスはあるか。`show ip dhcp pool`。
-4. トラフィックが届いているか。サーバで `debug ip dhcp server packet` または `debug ip dhcp server events`。デバッグは、静かなシステムで短時間だけ行ってください。
-5. UDP 67 と 68 がブロックされていないか。経路上のアクセスリストや DHCP スヌーピング (レイヤ2セキュリティのレッスンを参照)。
-
-DHCP スヌーピングは、よくある見えない原因です。有効になっていて、アップリンクが信頼されていない場合、スイッチは Offer を破棄し、すべてのクライアントが失敗します。
-
-## よくある落とし穴
-
-- **`ip helper-address` の設定がない。** Discover が VLAN から出ていきません。
-- **ヘルパーを誤ったインターフェイスに設定する。** クライアント側の SVI またはインターフェイスに設定し、アップリンクには設定しません。
-- **静的ホストを除外しない。** サーバが、すでにプリンタが使っているアドレスを提供し、ユーザーに競合が発生します。
-- **プールが小さすぎる。** 長いリースと多くのゲストがいる /26 のプールは、枯渇します。リースを短くするか、サブネットを広げてください。
-- **1 つの VLAN に 2 つの DHCP サーバがある。** 机の上の不正なルータが、誤ったゲートウェイを配布します。DHCP スヌーピングがこれを防ぎます。
-- **プールにデフォルトルータを入れ忘れる。** クライアントはアドレスを得られますが、サブネットの外に出られません。
-
-## 試験のポイント
-
-- DHCP の 4 つのメッセージを順に並べ、どれがブロードキャストかを答える。
-- `ip helper-address` をどこに設定するか、giaddr が何をするかを答える。
-- 除外アドレス、デフォルトルータ、DNS を含む IOS のプールを設定する。
-- `show ip dhcp binding` と `show ip dhcp pool` を読み、アドレスのないクライアントを説明する。
-
-## まとめ
-
-- DORA は Discover、Offer、Request、Acknowledge です。クライアントは UDP 68、サーバは UDP 67 を使います。
-- リレーは、クライアントのブロードキャストを、リモートのサーバ向けのユニキャストに変換し、giaddr を設定します。
-- IOS のプールには、ネットワーク、デフォルトルータ、通常は DNS が必要です。静的アドレスは除外してください。
-- VLAN、リレー、プール、空きアドレス、フィルタリングを、この順で確認します。
-- アップリンクが信頼されていない場合、DHCP スヌーピングは正当なサーバを黙ってブロックすることがあります。
+:::exam-lens CCNA 200-301 v2.0 試験範囲 1.7 DHCPv4 チェックリスト
+- 4 ステップの **DORA** シーケンス（Discover ブロードキャスト、Offer、Request ブロードキャスト、Ack）、UDP ポート（サーバ `67` / クライアント `68`）、リースタイマー（`T1=50%`, `T2=87.5%`）、主要オプション（`3, 6, 15, 43, 51, 82, 150`）を辿る。
+- IOS XE DHCP サーバ（`ip dhcp excluded-address`、`ip dhcp pool`、`network`、`default-router`、`dns-server`）、リレー（`ip helper-address`＋`giaddr` の役割）、クライアント（`ip address dhcp`）を設定する。
+- `show ip dhcp binding`、`show ip dhcp pool`、`show ip dhcp conflict`、トランク確認、DHCP スヌーピングの trust 検証を用いて障害を切り分ける。
+:::

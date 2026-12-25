@@ -1,86 +1,127 @@
 ---
 id: ccna-l-1.1
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-1.1]
 lang: ja
-title: "インターフェイスの障害切り分け: エラーカウンタ、デュプレックスとスピードの不一致、衝突、ケーブル障害"
-summary: "Cisco スイッチでインターフェイスの状態とカウンタを読む方法、デュプレックス不一致と不良ケーブルを見分ける方法、そして最も一般的なレイヤ1とレイヤ2のインターフェイス障害の直し方を説明します。"
+title: "インターフェイスの障害切り分け：エラーカウンタ、デュプレックスとスピードの不一致、衝突、ケーブル障害"
+summary: "Cisco スイッチでインターフェイスの状態とカウンタを読み取り、デュプレックス不一致とケーブル不良を見分け、代表的なレイヤ 1 およびレイヤ 2 障害を修復する方法を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-23
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-23
+    expect: ["Ethernet"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-23
+    expect: ["Address Resolution"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 変更ウィンドウ中の障害対応：経理部プリンタが大容量 PDF 印刷時だけ停止する
+経理部門から、1 ページの領収書は問題なく印刷できるのに、複数ページの PDF レポートになると停止またはタイムアウトするという報告が入りました。プリンタが接続されているスイッチポートはオートネゴシエーションのまま残されており、数か月前にプリンタ側の NIC だけ手動で `100 Mbps full duplex` に固定されていました。10 分間のメンテナンス時間内に Cisco IOS XE のインターフェイスカウンタを読み取り、原因がデュプレックス不一致なのかパッチケーブル不良なのかを証拠付きで切り分け、安全に復旧する必要があります。
+:::
 
-経理部から、共有プリンタは大きな PDF を印刷するときだけ遅いと連絡がありました。プリンタに接続しているスイッチポートには、印刷中に増え続ける遅延衝突と CRC エラーが表示されています。プリンタは数か月前に手動で 100 Mbps 全二重に設定されていましたが、スイッチポートは auto のままでした。プリンタのファームウェアには触れずに、10 分の変更作業時間内で原因を示し、修正する必要があります。
+## インターフェイス状態の見方：レイヤ 1 ラインとレイヤ 2 プロトコル
 
-## 押さえておくべきこと
+すべての Cisco IOS XE インターフェイスは 2 つの状態（`GigabitEthernet1/0/5 is up, line protocol is up`）を報告します。**line 状態**はレイヤ 1 の物理キャリア／信号の有無を示し、**line protocol 状態**はレイヤ 2 のフレーミングやキープアライブの成立を示します。
 
-### インターフェイスの状態: 最初の 2 つの語
-
-すべてのインターフェイスは 2 つの状態を報告します。1 つ目は **line** (レイヤ1) で、信号が来ているかどうかを示します。2 つ目は **protocol** (レイヤ2) で、キープアライブやフレームが処理されているかどうかを示します。`show interfaces` は「GigabitEthernet1/0/5 is up, line protocol is up」のように表示します。この組み合わせによって、問題のあるレイヤが分かります。
-
-| 表示される状態 | 意味 | よくある原因 |
+| 状態の組み合わせ | 疑うべきレイヤ | 主な根本原因 |
 |---|---|---|
-| up / up | 正常 | レイヤ1とレイヤ2に問題なし |
-| up / down | 信号はあるがプロトコルが動いていない | カプセル化やクロック設定の不一致 (シリアル)、キープアライブの失敗 |
-| down / down | 信号なし | 抜けている、ケーブル不良、相手側が停止、トランシーバの種類が違う |
-| administratively down | 管理者が停止した | 設定に `shutdown` がある |
-| err-disabled | スイッチがポートを自動的に無効化した | ポートセキュリティ、BPDU ガード、ループバック、リンクの不安定化 |
+| **`up / up`** | レイヤ 1・2 ともに正常 | リンクは稼働中（ただしカウンタにデュプレックスやケーブルエラーが隠れている場合があります） |
+| **`up / down`** | レイヤ 2 プロトコル | カプセル化やクロック設定の不一致（シリアル）、キープアライブの欠落 |
+| **`down / down`** | レイヤ 1 物理層 | パッチコード抜け、ケーブル断線、対向ポートの停止、非対応 SFP 光モジュール |
+| **`administratively down / down`** | ローカル設定 | インターフェイス上で `shutdown` が設定されている |
+| **`err-disabled`** | スイッチ保護機能 | ポートセキュリティ違反、BPDU Guard 発動、UDLD、ループバック、リンクフラップ |
 
-スイッチでは `show interfaces status` がポートごとに 1 行ずつ、状態、VLAN、デュプレックス、スピード、種類を表示します。隣接機器が 1000 full で動いているのに、10 Mbps half duplex で接続しているポートを見つける最も速い方法です。
+Catalyst スイッチでは **`show interfaces status`** を使うと、ポート状態、VLAN、デュプレックス、スピード、トランシーバ種別を 1 ポート 1 行ですばやく確認できます（`a-half` や `a-100` はオートネゴシエーション結果、`a-` が付かない `full` や `100` は手動固定設定を意味します）。
 
-### スピードとデュプレックス
+## IEEE 802.3 オートネゴシエーションと高負荷時に通信が崩れる理由
 
-銅線の Ethernet では、オートネゴシエーション (IEEE 802.3 で定義) がスピードとデュプレックスを決めます。両端が自分の対応能力を通知し、共通で最も良いモードを選びます。知っておくと役立つ規則は次のとおりです。
+- **1000BASE-T（ギガビット銅線）はオートネゴシエーションが必須です**：双方が対応能力を広告し、共通する最良の動作モードへ収束させます。
+- **固定設定と自動設定の混在ルール**：片側を手動で `100 / full` に固定し、対向を `auto` のままにすると、auto 側は物理リンクパルスからのパラレル検出によって**スピード（`100`）**は認識できますが、**デュプレックス情報を受信できない**ため IEEE 802.3 の規定により **half duplex（`a-half`）** へフォールバックします。
+- **典型的な症状**：軽い ping 応答は正常に見える一方、双方向の大量データ転送では通信が崩壊します。full-duplex 側が回線状態を気にせず送信するのに対し、half-duplex 側は同時送信を **late collisions** や **CRC** エラーとして処理するためです。
+- **運用の鉄則**：**両端とも `auto`** に統一する（推奨）か、**両端とも同じスピードとデュプレックスを手動一致**させてください。片側固定と auto の混在は厳禁です。
 
-- ギガビット以上の銅線では、オートネゴシエーションが必要です。1000 Mbps に固定するために無効にすることはできません。
-- 片側が固定設定で、もう片側が auto の場合、auto 側は信号から**スピード**は通常検出できますが、**デュプレックス**は検出できません。その場合は half duplex に切り替わります。
-- 結果が**デュプレックス不一致**です。片側は全二重だと考えて、いつでも送信します。一方の half duplex 側は、回線が空くまで待つことを想定しています。half duplex 側は自分が起こしていない衝突を見ることになります。負荷がかかるとスループットが急落しますが、ping のような小さな通信は正常に見えます。
-- 両端を同じ値に固定するか、両端とも auto のままにしてください。混在させてはいけません。
+## IOS XE エラーカウンタと根本原因の対応表
 
-### 重要なカウンタ
-
-`show interfaces <id>` はカウンタを表示します。それぞれが何を示すかを覚えてください。
-
-| カウンタ | 意味 | 一般的な原因 |
+| `show interfaces` のカウンタ | 計測対象 | 主な障害シグネチャ |
 |---|---|---|
-| **CRC** | チェックサムが不正なフレームを受信した | ケーブル不良、EMI、トランシーバ不良、デュプレックス不一致 |
-| **runts** | 64 バイトより短いフレーム | 衝突、デュプレックス不一致 |
-| **giants** | 許容される最大長より長いフレーム | ジャンボフレームや MTU の不一致、NIC の不良 |
-| **input errors** | runts、giants、CRC、frame、overrun、ignored の合計 | まずここを確認し、その後に各種類を見る |
-| **collisions** | 送信中の衝突 | half duplex のみ。half duplex では想定内 |
-| **late collisions** | 512 ビット時間を過ぎてからの衝突 | デュプレックス不一致、またはケーブルが長すぎる。正常な状態では決して起きない |
-| **output drops** | 出力キューが満杯 | 出口ポートの輻輳 |
-| **interface resets** | インターフェイスが再起動した | キープアライブの喪失、ケーブル、キャリアの変化 |
+| **CRC** | FCS チェックサムに失敗したフレーム | 不良ケーブル、EMI ノイズ、汚損／故障した光モジュール、デュプレックス不一致 |
+| **runts** | 64 バイト未満のフレーム（かつ FCS 不正） | half-duplex リンク上の衝突、またはデュプレックス不一致 |
+| **giants** | 1518 バイト超のフレーム（802.1Q タグ除く） | MTU／ジャンボフレーム設定の不一致、または NIC 故障 |
+| **input errors** | runts、giants、CRC、frame、overrun、ignored の総和 | まず見る見出しカウンタ。続いて内訳の各サブカウンタを確認します |
+| **collisions** | 最初の 512 ビット時間内の CSMA/CD 衝突 | 共有 half-duplex では通常動作。**full-duplex では決して発生しません** |
+| **late collisions** | 512 ビット時間**経過後**の衝突 | **デュプレックス不一致**、または銅線長が **100 m 超過** |
+| **output drops** | 送信キューが満杯で破棄されたフレーム | 出力インターフェイスの帯域輻輳またはマイクロバースト |
+| **interface resets** | コントローラハードウェアの再初期化 | キャリアフラップ、トランシーバ不良、継続的なキープアライブ喪失 |
 
-カウンタを消去して問題が解消したと考えてはいけません。`clear counters` で消去し、トラフィックを発生させ、もう一度読んでください。増え続けるカウンタは現在も発生している問題です。古くから残っている大きな数値は過去の記録にすぎません。
+作業前には必ず、**何も消去する前の `show interfaces <id>` スナップショットをタイムスタンプ付きで保存**してください。半年前から残る大きな累積値だけでは現在の障害証明になりませんが、一方で **`clear counters <id>` を実行すると変更前のベースラインが消去**されます。また、CLI カウンタと **SNMP の `ifInErrors`／`ifOutErrors` カウンタ**（装置再起動時から単調増加を続ける）は別物です。先にチケットへ変更前数値を転記してから CLI カウンタをクリアし、制御されたテストトラフィックを流して時間差で再取得することで、CRC や late collisions が今も増加中であるかを立証します。
 
-### 距離、ピン配置、信号レベル (入門)
+### 運用比較：CLI カウンタ、SNMP ポーリング、インターフェイス設定確認
 
-100 m を超える銅線は Ethernet の上限を超え、負荷とともに増える CRC エラーを発生させます。ペアの交差や分割、不良なクリンプ、1000BASE-T を想定しているのに Cat 5 のケーブルを使うことも、エラーの原因になります。次のレッスンでは、配線、光モジュール、信号レベルを詳しく扱います。
+10 分間の変更ウィンドウ中に断続的な遅延を切り分ける際は、次の 3 つの運用上の事実を混同しないようにしてください。
+- **変更前ベースライン保全**：`clear counters Gi1/0/5` を打つ前に、入出力レート、CRC、runts、giants、collisions、および `Last clearing of "show interface" counters` の時刻を必ずチケットへ控えます。この事前記録がなければ、作業前後でのエラー増加率を比較できません。
+- **CLI クリアと SNMP テレメトリの違い**：`clear counters` は IOS XE の CLI 表示用ベースラインだけをリセットし（`Last clearing` が `00:00:00` になります）、外部 NMS／SNMP ポーラーが読み取る起動時からの 32 ビット／64 ビットハードウェア MIB カウンタはゼロに戻りません。CLI がゼロでも NMS グラフが上昇し続ける動作は異常ではありません。
+- **スピードとデュプレックスの手がかり**：`show interfaces status` で `a-` 接頭辞（`a-full`、`a-1000`）が表示されていれば IEEE 802.3 オートネゴシエーションが成立しています。ギガビット対応ポートで `a-100` と `a-half` が並んでいたら、スイッチ ASIC の故障ではなく対向側が `100/full` に手動固定されている可能性が極めて高いと判断できます。
 
-## 実際の仕組み
+## インタラクティブ Cisco IOS XE CLI コンソール：`Gi1/0/5` の診断と修復
 
-アクセススイッチに接続し、プリンタのポートを確認します。
+`SW1#` 上で直接トリアージを進めましょう。ポート状態の一覧を確認し、`GigabitEthernet1/0/5` の詳細カウンタを読んでデュプレックス不一致を特定したうえで、設定一致後の再検証用にカウンタをクリアします。
 
+```oca-lab
+{
+  "id": "ccna-l-1-1-ios-cli",
+  "type": "terminal",
+  "title": "SW1 での Cisco IOS XE インターフェイスカウンタ切り分け",
+  "prompt": "SW1#",
+  "welcome": "Catalyst 9300 IOS XE 17.9（ラボコンソール）\nチケット：Gi1/0/5 接続の経理プリンタが大容量 PDF 印刷時に停止。プリンタ側は 100/full に固定設定。\n実行できる IOS XE コマンド：show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled, clear counters Gi1/0/5",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show interfaces status err-disabled": "Port      Name               Status       Reason               Err-disabled Vlans\n(none currently err-disabled)",
+    "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+    "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
+    "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
+    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5."
+  },
+  "tasks": [
+    {
+      "prompt": "show interfaces status でスイッチポートのスピードとデュプレックス一覧を確認してください",
+      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "hint": "実行コマンド：show interfaces status",
+      "success": "隣接ポートが a-full / a-1000 で動作する中、Gi1/0/5 だけが a-half / a-100 になっていることを確認しました。"
+    },
+    {
+      "prompt": "show interfaces Gi1/0/5 で GigabitEthernet1/0/5 の詳細エラーカウンタを確認してください",
+      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "hint": "実行コマンド：show interfaces Gi1/0/5",
+      "success": "Half-duplex 100Mb/s ポート上で 1867 件の CRC エラーと 812 件の late collision を確認しました。典型的なデュプレックス不一致です。"
+    },
+    {
+      "prompt": "デュプレックス一致後のエラーゼロを確認するため clear counters Gi1/0/5 でカウンタをリセットしてください",
+      "accept": ["^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "hint": "実行コマンド：clear counters Gi1/0/5",
+      "success": "カウンタをリセットしました。Gi1/0/5 に speed 100 と duplex full を設定する（またはプリンタ側を auto に戻す）後、再読込して新たな CRC や late collision が 0 であることを確認します。"
+    }
+  ]
+}
 ```
-SW1# show interfaces status | include Gi1/0/5
-Gi1/0/5   printer-3F     connected    20         a-half   a-100  10/100/1000BaseTX
-```
 
-`a-` の接頭辞は、オートネゴシエーションで学習された値であることを意味します。ポートは half duplex でネゴシエーションしています。次にカウンタを読みます。
+## 不一致の解消とエラー再発ゼロの検証
 
-```
-SW1# show interfaces GigabitEthernet1/0/5
-GigabitEthernet1/0/5 is up, line protocol is up (connected)
-  Full-duplex? no. Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
-  5 minute input rate 412000 bits/sec, 380 packets/sec
-     0 runts, 0 giants, 0 throttles
-     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored
-     0 output errors, 3411 collisions, 0 interface resets
-     812 late collision, 0 deferred
-```
+対向機器をオートネゴシエーションへ戻せない場合は、スイッチポート側でスピードとデュプレックスを明示的に一致させ、カウンタをクリアした上でテストトラフィックを流し、カウンタが `0` のまま増えないことを確認します。
 
-プリンタは全二重で、スイッチは half duplex です。遅延衝突と CRC エラーは不一致を裏付けています。対処方法は 2 つあります。より良い方法は、プリンタをオートネゴシエーションに戻すことです。プリンタがそれに対応できない場合は、両端を固定してください。
-
-```
+```text
 SW1# configure terminal
 SW1(config)# interface GigabitEthernet1/0/5
 SW1(config-if)# speed 100
@@ -89,38 +130,31 @@ SW1(config-if)# end
 SW1# clear counters GigabitEthernet1/0/5
 ```
 
-数分間印刷したあと、カウンタをもう一度読みます。遅延衝突と CRC はゼロのままである必要があります。両端が全二重でも CRC が増え続ける場合は、プリンタを疑う前にパッチケーブルを交換して再テストしてください。
+両端が full duplex で一致（かつ collisions がゼロ）になった**後でも** CRC エラーが増え続ける場合は、レイヤ 1 に降りて調査します。配線距離（`<= 100 m`）の点検、パッチケーブル交換、SFP トランシーバの清掃／交換、さらに `show logging` によるリンクフラップ確認を実施してください。`err-disabled` 状態のポートは、`shutdown` からの `no shutdown` で再起動する前に、必ず `show interfaces status err-disabled` で発動原因を特定して根本解消します。
 
-### 短いトラブルシューティングの順序
+### 試験選択肢の見極め：カウンタパターンと対処の対応付け
 
-1. `show interfaces status` で、全ポートの状態、スピード、デュプレックスを確認する。
-2. `show interfaces <id>` でカウンタとエラーの種類を確認する。
-3. リンクの片側だけでなく、両端を比較する。
-4. 設定に `speed`、`duplex`、`shutdown` がないか確認する。
-5. ケーブル、次にトランシーバ、次にポートを、一度に 1 つずつ交換する。
-6. `show logs` (または `show logging`) でリンクのアップ/ダウンと err-disable のメッセージを確認する。
+試験問題で `show interfaces` の出力が示され「**次に取るべき最善の対応**」を問われた場合は、次の 4 パターンを即座に切り分けてください。
+- **`Half-duplex, 100Mb/s` のポートで `CRC`＋`late collisions`＋`runts` が増加**：デュプレックス不一致（通常は片側 auto、片側 `100/full` 固定）。両端を `auto` にする（推奨）か、両端とも `speed 100` および `duplex full` に揃えます。
+- **`Full-duplex, 1000Mb/s` のポートで `CRC` のみ増加（`collisions = 0` かつ `late collisions = 0`）**：レイヤ 1 物理障害（破損ケーブル、100 m 超過の過長配線、モーター／安定器付近の EMI ノイズ、光コネクタ端面の汚れ、SFP 故障）。
+- **`collisions = 0` のまま `giants` が増加**：スイッチトランク間またはルーテッドリンク間の MTU 不一致（例：片側が 9000 バイトのジャンボフレームを 1500 バイト設定のポートへ送信している）。
+- **`input errors = 0` かつ `CRC = 0` のまま `output drops` が増加**：物理回線は健全ですが、出力ポートの帯域上限や QoS キュー容量を超える輻輳／マイクロバーストが発生しています。
 
-## よくある落とし穴
+:::predict 確認前の予測：これらのカウンタは何の障害を示していますか？
+あるポートで `Full-duplex, 1000Mb/s`、`0 collisions`、`0 late collisions`、`0 runts`、`0 giants`、そして `4,210 CRC` が毎分着実に増加しています。
+full-duplex リンク上で collisions と late collisions がともに **`0`** であるため、これはデュプレックス不一致**ではありません**。衝突ゼロで CRC だけが増加し続ける場合は、損傷した銅線ケーブルや 100 m 超過配線、EMI 干渉、光端面の汚れ、または SFP トランシーバ故障といった **レイヤ 1 物理障害**を直ちに示しています。
+:::
 
-- **片端だけを固定する。** これは避けたかった不一致そのものを生みます。両端を変えるか、どちらも変えないでください。
-- **ギガビット銅線でスピードを強制する。** ギガビット銅線にはオートネゴシエーションが必要です。1000 Mbps を強制すると、リンクがダウンしたり不安定になったりすることがあります。
-- **古いカウンタを読む。** 去年からの大きなカウンタは、現在の状態について何も示しません。消去して、待って、読んでください。
-- **全二重ポートの衝突をエラーと見なす。** 全二重のリンクで衝突が起きることは決してありません。衝突の数字が出ていれば、どこかが half duplex です。
-- **err-disabled を無視する。** スイッチはポートを意図的に停止しています。`shutdown` と `no shutdown` を実行する前に、`show interfaces status err-disabled` で原因を調べてください。
-- **最初にケーブルのせいにする。** CRC と遅延衝突が同時に出ている場合は、デュプレックスが原因を示しています。衝突なしで CRC が全スピードで増えている場合は、ケーブルかトランシーバが原因を示しています。
+:::warning レイヤ 1／レイヤ 2 インターフェイス切り分けのよくある落とし穴
+- **片側だけスピード／デュプレックスを固定する**：auto 側がパラレル検出で `a-half` にフォールバックし、防ぎたかったはずのデュプレックス不一致を自ら作ってしまいます。
+- **過去の古い累積値だけで現在の障害と断定する**：必ず `clear counters` 後にトラフィックを通し、現在も増加しているかを確かめてください。
+- **「CRC＋late collisions」と「CRC 単独」を混同する**：衝突を伴う場合はデュプレックス不一致または 100 m 超過、衝突ゼロの CRC は不良ケーブル・EMI・光モジュール故障です。
+- **原因を直さずに `err-disabled` ポートをバウンスさせる**：根本原因がそのままでは、ポートセキュリティや BPDU Guard が直ちにポートを再度遮断します。
+- **`giants` が MTU 不一致のサインであることを見落とす**：スイッチ間のジャンボフレーム設定不整合により giants カウンタが増加します。
+:::
 
-## 試験のポイント
-
-- `show interfaces` と `show interfaces status` の出力を読み、障害の名前を答える: デュプレックス不一致、ケーブル不良、スピードの誤り、無効化されたポート。
-- どのカウンタがどの原因に結びつくかを知る: 遅延衝突はデュプレックスまたは距離、CRC は物理経路、giants は MTU。
-- 最もリスクの少ない修正を決める: 両端を auto に戻す、または両端で固定値を一致させる。
-- up/down、down/down、administratively down、err-disabled を見分け、それぞれがどのレイヤの問題を示すかを説明する。
-
-## まとめ
-
-- インターフェイスの状態は、line 部分 (レイヤ1) と protocol 部分 (レイヤ2) からなります。
-- オートネゴシエーションがスピードとデュプレックスを決めます。auto の相手に対して片端だけを固定すると、デュプレックス不一致が起きやすくなります。
-- 遅延衝突、runts、CRC が同時に出ていれば、デュプレックスかケーブル長が原因です。
-- カウンタを消去し、トラフィックを発生させ、もう一度読むと、現在発生しているエラーが分かります。
-- 両端を比較してください。ケーブル、トランシーバ、ポートは一度に 1 つずつ交換します。
-- err-disabled は、スイッチが自分を保護した状態を意味します。まず原因を調べてください。
+:::exam-lens CCNA 200-301 v2.0 試験範囲 1.1 インターフェイス診断チェックリスト
+- レイヤ 1 およびレイヤ 2 における `up/up`、`up/down`、`down/down`、`administratively down`、`err-disabled` の各状態を正しく解釈する。
+- `show interfaces status`（`a-half`、`a-100`）と `show interfaces <id>` のカウンタ（CRC、runts、giants、collisions、late collisions、output drops）を読み分け、デュプレックス不一致、物理ケーブル／光モジュール障害、MTU 不一致を特定する。
+- 安全な復旧手順（両端 auto または両端一致、ベースライン記録後のカウンタクリアと再計測、復旧前の `show interfaces status err-disabled` 確認）を実行する。
+:::
