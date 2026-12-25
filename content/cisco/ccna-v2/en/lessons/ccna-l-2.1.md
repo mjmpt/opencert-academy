@@ -53,7 +53,7 @@ An **SVI (`interface Vlan10`)** is a virtual Layer 3 gateway interface inside a 
 2. At least **one Layer 2 port** carrying that VLAN (either an up access port in VLAN 10 or an up trunk allowing VLAN 10) is in **STP forwarding state**.
 3. The SVI itself is **not administratively shut down** (`no shutdown`).
 
-Even when both SVIs are `up/up`, the switch will **not forward packets between VLANs** until global **`ip routing`** is enabled.
+Even when both SVIs are `up/up`, the switch will **not forward packets between VLANs** until global **`ip routing`** is enabled. Note also how Catalyst Layer 3 switchports differ from pure Layer 2 access/trunk switches: an access switch (`Switchport: Enabled` on all ports) can host a single management SVI (`Vlan99`) with an `ip default-gateway` purely for SSH management, whereas a multilayer distribution switch running **`ip routing`** ignores `ip default-gateway` and routes traffic across SVIs and `no switchport` links using its full IP routing table (`ip route 0.0.0.0 0.0.0.0 ...`).
 
 ### Inter-VLAN routing designs compared
 
@@ -78,7 +78,7 @@ Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed 
   "commands": {
     "show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
     "show ip int brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
-    "show ip route": "Gateway of last resort is 10.1.255.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.1.255.2\n      10.0.0.0/8 is variably subnetted, 6 subnets, 2 masks\nC        10.1.10.0/24 is directly connected, Vlan10\nL        10.1.10.1/32 is directly connected, Vlan10\nC        10.1.20.0/24 is directly connected, Vlan20\nL        10.1.20.1/32 is directly connected, Vlan20\nC        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48\nL        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48",
+    "show ip route": "Gateway of last resort is 10.1.255.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.1.255.2\n      10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks\nC        10.1.10.0/24 is directly connected, Vlan10\nL        10.1.10.1/32 is directly connected, Vlan10\nC        10.1.20.0/24 is directly connected, Vlan20\nL        10.1.20.1/32 is directly connected, Vlan20\nC        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48\nL        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48",
     "show interfaces Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
@@ -130,7 +130,22 @@ DS1(config-if)# exit
 DS1(config)# ip route 0.0.0.0 0.0.0.0 10.1.255.2
 ```
 
-When PC `10.1.10.50` sends a print job to `10.1.20.15`, the PC ARPs for its gateway `10.1.10.1` (SVI `Vlan10`). `DS1` strips the ingress Ethernet header, decrements the IPv4 **TTL by 1** (keeping Source IP `10.1.10.50` and Destination IP `10.1.20.15` unchanged!), looks up `10.1.20.0/24` on `Vlan20`, resolves `10.1.20.15`'s MAC via ARP in VLAN 20, and wraps the packet in a fresh Ethernet header (`src MAC = Vlan20 SVI`, `dst MAC = printer MAC`).
+When PC `10.1.10.50` sends a print job to `10.1.20.15`, the PC ARPs for its gateway `10.1.10.1` (SVI `Vlan10`). `DS1` strips the ingress Ethernet header, decrements the IPv4 **TTL by 1** (keeping Source IP `10.1.10.50` and Destination IP `10.1.20.15` unchanged), looks up `10.1.20.0/24` on `Vlan20`, resolves `10.1.20.15`'s MAC via ARP in VLAN 20, and wraps the packet in a fresh Ethernet header (`src MAC = Vlan20 SVI`, `dst MAC = printer MAC`).
+
+### Reading `show ip route` subnet/mask summaries and isolating SVI vs ARP failures
+
+Two verification habits prevent subtle misdiagnoses when inspecting a multilayer switch during a cutover:
+
+1. **Audit actual prefix entries in `show ip route` rather than skimming the header line**: notice the connected (`C`) and local host (`L`) routes inside `10.0.0.0/8` above include **`10.1.10.0/24`**, **`10.1.10.1/32`**, **`10.1.20.0/24`**, **`10.1.20.1/32`**, **`10.1.255.0/30`**, and **`10.1.255.1/32`**. That is **6 subnets across 3 distinct mask lengths (`/24`, `/30`, and `/32`)** (an IOS header showing `2 masks` would only match if the `/30` uplink were absent or sitting in another major network). Always inspect every `/24`, `/30`, and `/32` route entry directly to confirm the SVI and uplink prefixes are actually installed in the RIB.
+2. **Distinguish missing forwarding VLAN members from post-SVI ARP failure**:
+   - **Missing forwarding VLAN member (`Vlan20` is `down/down`)**: the SVI itself fails Condition 2 because no active access port (`show vlan brief`) or unpruned forwarding trunk port (`show interfaces trunk`) currently carries VLAN 20. Until a port enters STP forwarding in VLAN 20, `10.1.20.0/24` does not even appear in `show ip route`.
+   - **ARP failure after SVI `up/up` (`Vlan20` is `up/up`, yet printer unreachable)**: `10.1.20.0/24` *is* in the RIB because at least one port is forwarding VLAN 20, yet **`show ip arp vlan 20`** shows **`Incomplete`** (or no entry) for `10.1.20.15`. That points immediately to a Layer 2 isolation issue on the printer side (printer plugged into wrong access VLAN, trunk pruned VLAN 20 downstream, or printer powered off/wrong local subnet mask).
+
+### Exam-option differentiation: Catalyst multilayer vs ROAS vs L2 management SVI
+
+- **Routed uplink port rejects `ip address`**: missing **`no switchport`** on the physical interface (`show interfaces <id> switchport` still reads `Switchport: Enabled`).
+- **Both SVIs show `up/up`, host pings own SVI, cross-VLAN pings fail**: missing global **`ip routing`** command.
+- **VLAN 10 reaches VLAN 20 locally, yet Internet/WAN pings fail**: missing **`ip route 0.0.0.0 0.0.0.0 <next-hop>`** default static route (or dynamic routing neighbor) on the distribution switch.
 
 :::predict Diagnose before checking: why does `Vlan20` show `down/down` right after `no shutdown`?
 You created `vlan 20`, assigned `ip address 10.1.20.1 255.255.255.0`, and ran `no shutdown` on `interface Vlan20`, yet `show ip interface brief` reports `Vlan20 down down`.

@@ -64,6 +64,12 @@ Radio waves weaken naturally with distance (**Free-Space Path Loss**) and whenev
 
 Higher frequencies suffer greater free-space path loss and wall attenuation, explaining why 5 GHz and 6 GHz cells shrink faster than 2.4 GHz. **Multipath** occurs when reflected copies of the same signal arrive out of phase; modern **MIMO** antennas leverage moderate multipath, yet heavy metallic reflections in narrow warehouse aisles still trigger CRC failures and retries.
 
+### Directional vs omnidirectional antennas and minimum data rates
+
+Two practical RF adjustments fix warehouse and auditorium instability faster than increasing transmit power:
+- **Antenna selection**: standard indoor ceiling APs use **omnidirectional** antennas radiating in a wide donut pattern for open offices. Narrow warehouse pallet aisles or long corridors benefit from **patch / directional** antennas that focus RF energy straight down the aisle rather than reflecting off steel racking above and behind the AP.
+- **Disabling slow legacy rates (`1, 2, 5.5, 11 Mbps`)**: because 802.11 uses shared half-duplex airtime, one distant client transmitting management beacons or retries at `1 Mbps` or `6 Mbps` occupies the channel far longer than a nearby client at `400 Mbps`. Disabling the lowest legacy data rates encourages sticky clients to roam smoothly to the closer AP.
+
 ## Separating interference types from controller telemetry
 
 | Interference category | Root source | Exact controller / RF clue |
@@ -87,6 +93,10 @@ AP WH-AP-07 radio 2.4 GHz
 ```
 
 Notice the smoking gun: the 5 GHz radio is spotless (`SNR 34 dB`, `6%` retries), while the 2.4 GHz radio shows a **raised `-81 dBm` noise floor** and **41% non-Wi-Fi interference** triggered by forklift motors and a nearby microwave. Confirm the wired switch uplink first (`show interfaces Gi1/0/9` showing `0 CRC / 0 input errors`), then move voice/video SSIDs to 5 GHz, enable band steering, shift 2.4 GHz off channel 6 onto 1 or 11 at 20 MHz, and deploy directional/lower-power aisle APs designed for stocked metal racks. Raising **minimum mandatory data rates** also prevents distant low-rate clients (e.g., 6 Mbps frames consuming ~65x more airtime than 400 Mbps frames) from dragging down the entire cell.
+
+### Change-window verification and exam-option differentiation
+
+After re-tuning the warehouse RF profile, capture a post-change baseline during active forklift shifts rather than during an empty evening window: verify 5 GHz SNR stays at or above `25 dB` for voice scanners, confirm retries drop below `10%`, and check `show interfaces Gi1/0/9` on the wired switch for zero PoE resets or CRC growth. On CCNA scenario questions, match **raised noise floor (`-80 dBm` or worse)** directly to **non-Wi-Fi interference** (microwaves, motors, wireless cameras), whereas **high channel utilization with a normal `-92 dBm` noise floor** points to **co-channel contention** from overlapping APs on the same channel.
 
 :::predict Calculate SNR before checking: will voice calls stay stable here?
 A voice handset measures RSSI `-62 dBm` on 2.4 GHz channel 6 while a nearby break-room microwave raises the local noise floor to `-76 dBm`.

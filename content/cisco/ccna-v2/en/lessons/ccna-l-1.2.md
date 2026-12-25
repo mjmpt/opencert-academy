@@ -57,6 +57,12 @@ A **virtual machine (VM)** virtualizes hardware so every guest boots its own com
 
 Because containers share a single kernel, NIST SP 800-190 emphasizes image vulnerability scanning, least-privilege non-root execution, and strict network segmentation between container tiers.
 
+### Virtual switch mechanics: vSwitch vs Distributed vSwitch vs Linux Bridge
+
+From the physical switch's perspective, a hypervisor behaves like a downstream Layer 2 aggregation switch that **does not participate in campus Spanning Tree Protocol (STP)** unless specifically configured. Inside the host:
+- **Standard vSwitch / Linux Bridge**: configured per physical server; if an engineer forgets to add `VLAN 130` to Host 3's vSwitch port group while Hosts 1, 2, and 4 have it, VMs lose traffic the moment automated cluster balancing (vMotion / Live Migration) moves them onto Host 3.
+- **NIC Teaming / LACP (`802.3ad`) vs Active-Standby**: when a server connects two physical 10G uplinks to one Catalyst stack using **LACP (`channel-group <id> mode active`)**, both links forward load-balanced traffic simultaneously. When a server uses **Active-Standby NIC teaming** without LACP, leave the Catalyst ports as **independent 802.1Q trunks** rather than forcing an EtherChannel bundle, or one standby link will misbehave when failover occurs.
+
 ## How virtual workloads reach the physical network
 
 Inside a virtualization host, each VM connects via a **virtual NIC (vNIC)** to a software Layer 2 **virtual switch (vSwitch)**, which forwards frames out one or more physical **uplink NICs** (often teamed or bonded into a **Port-Channel / LACP** bundle) to the top-of-rack physical switch.
@@ -97,6 +103,13 @@ Vlan    Mac Address       Type        Ports
 ```
 
 Seeing multiple MAC addresses across VLANs 110, 120, and 130 on a single port (`Gi1/0/1`) confirms normal hypervisor vSwitch trunking.
+
+### Change-window verification and exam-option differentiation
+
+Before signing off on top-of-rack ports for a new server cluster or container node, verify three items across every host port:
+1. Run `show interfaces trunk` on every switch facing the cluster and confirm identical **`switchport trunk allowed vlan`** and **native VLAN** settings on all four hosts so live VM migrations never drop packets mid-transfer.
+2. Run `show spanning-tree interface Gi1/0/1 detail` to confirm **`portfast trunk`** is active only on host-facing uplinks, while switch-to-switch interlinks keep normal STP convergence and BPDU protection policies cleanly separated.
+3. On CCNA scenario questions comparing **VMs vs containers**, eliminate answers claiming containers run independent OS kernels (that is a **VM**), or claiming Type 2 hypervisors (VirtualBox, VMware Workstation) boot directly on bare-metal server hardware without a host OS (that is **Type 1**: ESXi, Hyper-V, KVM).
 
 :::predict Predict the operational failure before committing this config:
 An engineer enables `switchport port-security` (default `maximum 1`) on `Gi1/0/1` connected to an ESXi host running 15 VMs across VLANs 110 and 120.

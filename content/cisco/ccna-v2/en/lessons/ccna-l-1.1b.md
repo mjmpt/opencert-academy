@@ -39,7 +39,7 @@ Twisting copper wire pairs cancels electromagnetic interference (EMI) and near-e
 | **Cat 6** | 1000BASE-T to 100 m; 10GBASE-T to ~37 to 55 m | Tighter twist & spline reduce crosstalk |
 | **Cat 6A** | **10GBASE-T up to 100 m** | Augmented 500 MHz bandwidth; thicker jacket |
 
-Every twisted-pair copper Ethernet channel has a strict **100 m total limit** (up to 90 m permanent structured horizontal cabling plus up to 10 m combined patch cords). Stretching past 100 m causes rising CRC errors, speed down-shifts, and voltage drop for **Power over Ethernet (IEEE 802.3af/at/bt)** devices like APs and IP phones.
+Every twisted-pair copper Ethernet channel has a strict **100 m total limit** (up to 90 m permanent structured horizontal cabling plus up to 10 m combined patch cords). Stretching past 100 m causes rising CRC errors, speed down-shifts, and voltage drop for **Power over Ethernet (IEEE 802.3af/at/bt)** devices like APs and IP phones. Note also the PoE power tiers tested on operational tickets: **802.3af (PoE)** delivers up to `15.4 W` at the switch port, **802.3at (PoE+)** delivers up to `30 W`, and **802.3bt (UPOE / PoE++)** delivers `60 W` to `90 W` for multi-radio Wi-Fi 6/6E/7 APs and pan-tilt cameras. Under-sized Cat 5 cables or runs exceeding 100 m dissipate extra heat and cause high-draw APs to reset under load.
 
 ## RJ-45 pin-out: straight-through, crossover, and Auto-MDIX
 
@@ -85,6 +85,13 @@ Interpreting those two outputs solves both branch tickets immediately:
 - `Gi1/0/47` and `Gi1/0/48` linked at **`a-100`** on `10/100/1000BaseTX` ports -> inspect pins `4,5,7,8` on the contractor's terminations; re-terminating restores `a-1000`.
 - `Te1/1/1` shows healthy **`Tx Power -2.1 dBm`** (local SFP+ laser is firing) but **`Rx Power -40.0 dBm`** (floor value meaning **zero incoming light**). Swapping the reversed Tx/Rx strands at Building B raises Rx power to ~`-4.0 dBm` and brings `Te1/1/1` `up/up`.
 - Conversely, if **Rx Power is too high** (above the receiver overload threshold, for instance connecting two long-range ER/ZR lasers over a 2 m lab patch cord), insert an **optical attenuator** so you do not saturate or damage the receiver photodiode.
+
+### Change-window verification and exam-option differentiation
+
+Before dispatching a field technician for a physical link outage, follow a consistent CLI verification sequence:
+1. Check `show interfaces status` and `show interfaces <id> capabilities` to verify the installed optic matches the port speed (`1000BASE-SX` vs `10GBASE-SR` vs `10GBASE-LR`).
+2. Check `show interfaces transceiver detail` (DOM) to separate dead local Tx (`Tx Power -40 dBm`), reversed/broken remote light (`Tx normal, Rx -40 dBm`), dirty connectors (degraded Rx such as `-19 dBm` with climbing CRC errors), and receiver saturation.
+3. For copper links stuck at `a-100` or failing to link without Auto-MDIX, remember why **router-to-PC** and **switch-to-switch** links require a **crossover** pin-out when `mdix auto` is inactive or disabled by hard-coded `speed`/`duplex`: both devices transmit on pins `1,2` and receive on pins `3,6`. Restoring `speed auto` and `duplex auto` re-enables Auto-MDIX on Catalyst ports automatically.
 
 :::predict Diagnose before checking: what should you inspect first?
 A newly installed link between Switch A (`SFP-10G-SR`) and Switch B (`SFP-10G-LR`) over yellow single-mode fiber stays `down/down`.

@@ -63,7 +63,14 @@ Use **`show interfaces status`** on Catalyst switches for a fast single-line ove
 | **output drops** | Frames dropped because egress queue is full | Interface bandwidth congestion / microbursts |
 | **interface resets** | Controller hardware reinitializations | Carrier flaps, failing transceiver, or persistent keepalive loss |
 
-Always **clear counters (`clear counters <id>`)**, pass live test traffic, and re-read before acting: large historical numbers from six months ago do not prove an active fault.
+Always capture and record a **baseline `show interfaces <id>` snapshot with timestamps BEFORE clearing anything**: large historical numbers from six months ago do not prove a live outage, yet **clearing CLI counters (`clear counters <id>`) wipes your pre-change baseline** and differs from **SNMP `ifInErrors` / `ifOutErrors` counters** (which continue incrementing monotonically since device reload). Record the pre-change figures in your maintenance ticket first, clear CLI counters only after preserving that baseline, pass controlled sample traffic, and take a timed second read to prove whether CRC or late collisions are actively climbing.
+
+### Operational comparison: CLI counters vs SNMP polling vs interface descriptions
+
+When diagnosing intermittent slowdowns during a 10-minute change window, keep three operational facts separate:
+- **Pre-change baseline discipline**: copy `show interfaces Gi1/0/5` input/output rates, CRC, runts, giants, collisions, and `Last clearing of "show interface" counters` into the ticket before running `clear counters Gi1/0/5`. Without that pre-change record, you cannot compare error rates across the maintenance boundary.
+- **CLI counter clearing vs SNMP telemetry**: `clear counters` resets only the IOS XE CLI display baseline (`Last clearing` timestamp updates to `00:00:00`), whereas external NMS/SNMP pollers still read cumulative 32-bit or 64-bit hardware MIB counters from uptime. Never confuse a cleared CLI counter with zero hardware errors in NMS graphs.
+- **Reading duplex and speed clues cleanly**: in `show interfaces status`, an `a-` prefix (`a-full`, `a-1000`) confirms IEEE 802.3 auto-negotiation succeeded. Seeing `a-half` beside `a-100` on a gigabit switch port almost always points to a hard-set `100/full` endpoint on the far side rather than a broken switch ASIC.
 
 ## Interactive Cisco IOS XE CLI console: diagnose and fix `Gi1/0/5`
 
@@ -124,6 +131,14 @@ SW1# clear counters GigabitEthernet1/0/5
 ```
 
 If CRC errors continue climbing **after** both sides confirm full duplex (with zero collisions), move down to Layer 1: inspect cabling length (`<= 100 m`), replace the patch cord, clean/swap the SFP transceiver, and check `show logging` for link flaps. For an `err-disabled` port, always identify and resolve the underlying cause first using `show interfaces status err-disabled` before bouncing the port (`shutdown` followed by `no shutdown`).
+
+### Exam-option differentiation: matching counter patterns to fixes
+
+When an exam question presents `show interfaces` output and asks for the **next best action**, separate these four patterns immediately:
+- **Climbing `CRC` + `late collisions` + `runts` on a `Half-duplex, 100Mb/s` port**: duplex mismatch (usually one side auto, one side forced `100/full`). Set both ends to `auto` (preferred) or match `speed 100` and `duplex full` on both sides.
+- **Climbing `CRC` + `0 collisions` + `0 late collisions` on a `Full-duplex, 1000Mb/s` port**: physical Layer 1 fault (damaged patch cord, excessive length over `100 m`, EMI near motors/ballasts, dirty fiber ferrule, or failing SFP).
+- **Climbing `giants` with `0 collisions`**: MTU mismatch between switch trunks or routed links (for example one switch sending 9000-byte jumbo frames into a 1500-byte default port).
+- **Climbing `output drops` with `0 input errors` and `0 CRC`**: healthy physical wire experiencing egress congestion or bursty microbursts exceeding port bandwidth or QoS queue depth.
 
 :::predict Diagnose before checking: what fault do these counters indicate?
 A port reports `Full-duplex, 1000Mb/s`, `0 collisions`, `0 late collisions`, `0 runts`, `0 giants`, and `4,210 CRC` errors climbing steadily every minute.
