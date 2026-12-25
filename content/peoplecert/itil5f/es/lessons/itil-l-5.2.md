@@ -1,92 +1,156 @@
 ---
 id: itil-l-5.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
 lang: es
-title: Mapeo y gestión del flujo de valor
-summary: Explicar la finalidad del mapeo y la gestión, la relación entre ambos y los
-  elementos de un mapa útil.
+title: "Mapeo y gestión de flujos de valor"
+summary: "Explicar el propósito del mapeo y la gestión, la relación entre ambos y los elementos de un mapa útil."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de esperas en camillas al alta hospitalaria
+Tras un invierno de graves esperas en camillas de urgencias, un equipo hospitalario dibujó su flujo de alta de pacientes en una pizarra de sala mostrando doce casillas y tres flechas. Nadie registró los minutos reales de trabajo, los minutos de espera en cola, los responsables por paso ni la frecuencia con que farmacia devolvía los informes de alta a planta por falta de firmas de dosificación. Dos meses después la pizarra estaba obsoleta y los cuellos de botella se habían desplazado. Convertir un póster estático en un motor operativo exige combinar el **mapeo de flujos de valor** con la **gestión continua de flujos de valor**.
+:::
 
-Tras un invierno de esperas en camillas, el equipo de altas de un hospital dibuja su flujo en una pizarra. El esquema muestra doce pasos y tres colas, pero nadie registra los tiempos, los responsables ni dónde se devuelven los informes de alta para corregirlos. Dos meses después, el cartel está desactualizado y las esperas se producen en otro punto. El responsable de operaciones retoma el trabajo correctamente: mapea el estado actual con tiempos medidos para cada paso, acuerda el estado futuro y, después, gestiona semanalmente el flujo según métricas para que el mapa siga siendo una herramienta útil y no un mero adorno en la pared.
+## El mapeo diagnostica; la gestión sostiene
 
-## Lo que necesita saber
+La relación entre el **mapeo de flujos de valor (VSM)** y la **gestión de flujos de valor** es directa y complementaria:
+- El **mapeo de flujos de valor** genera visibilidad medida y de extremo a extremo del **estado actual** (dónde espera, rebota o se detiene el trabajo) y define un **estado futuro** respaldado por evidencia dirigido a la restricción real.
+- La **gestión de flujos de valor** es la disciplina continua de gobernanza semanal o mensual que revisa métricas vivas de flujo, elimina bloqueos, sigue los cuellos de botella que migran y actualiza el mapa conforme cambian la demanda, el personal y el desempeño de proveedores.
 
-### El mapeo hace que el flujo sea visible y medible
+Mapear una vez sin gestión continua deja a los equipos corrigiendo el cuello de botella del trimestre pasado mientras las esperas migran aguas abajo. En el alta hospitalaria, eliminar el 38 % de devoluciones de farmacia recorta drásticamente la cola farmacéutica, lo que deja al descubierto de inmediato que la coordinación externa de transporte sanitario, antes oculta tras las demoras de farmacia, se ha convertido en la nueva restricción vinculante que retiene las camas de urgencias. Solo la **gestión continua de flujos de valor** detecta ese desplazamiento en días en lugar de esperar a la crisis del próximo invierno.
 
-El mapeo del flujo de valor registra los pasos que sigue una demanda, las colas entre esos pasos, los traspasos y el tiempo que se tarda en cada paso o se espera en él. Un buen mapa mide por separado el tiempo de trabajo y el tiempo de espera, porque las esperas suelen dominar el tiempo total de flujo y quedan ocultas en los traspasos. También señala los ciclos de retrabajo, en los que la falta de información hace que el trabajo retroceda. Su finalidad es mejorar la calidad de las decisiones: los esfuerzos de mejora se dirigen a la restricción medida, en lugar de a la queja más insistente.
+### Recopilar evidencia real del estado actual sin frenar las plantas clínicas
 
-Evalúe un mapa según si registra los tiempos, las colas y los responsables. Un diagrama de cajas sin mediciones es una opinión, no un mapa del estado actual.
+Los equipos hospitalarios suelen resistirse al mapeo porque imaginan meses de consultores con cronómetro. En realidad, un mapeo eficaz toma una muestra de **20 a 30 altas completadas recientes** directamente de las marcas horarias de la historia clínica electrónica, farmacia y transporte, complementada con un recorrido de 45 minutos junto a una enfermera de planta, un farmacéutico y un coordinador de transporte. Muestrear altas reales en franjas pico (como mañanas de lunes y tardes de viernes) evita que los promedios tranquilos de domingo noche oculten las colas que retienen a los pacientes en urgencias.
 
-### La gestión mantiene la mejora del flujo después del mapa
-
-La gestión del flujo de valor es la disciplina continua que revisa las métricas de flujo, elimina bloqueos y ajusta el flujo a medida que cambian la demanda y la capacidad. El mapeo responde a dónde estamos ahora y adónde queremos llegar. La gestión responde a cómo funciona el flujo esta semana, qué ha cambiado y qué restricción debe abordarse a continuación. Los equipos que mapean una vez y nunca gestionan suelen ver cómo la restricción se desplaza a otro paso mientras sus mejoras siguen dirigidas al anterior.
-
-Elija la opción que hable de gestión cuando el escenario incluya revisiones semanales, cuellos de botella que se desplazan o un mapa que ha dejado de reflejar la realidad.
-
-### Elementos de un mapa útil del flujo de valor
-
-Un mapa útil muestra el evento desencadenante, cada paso en secuencia, el responsable de cada paso, el tamaño de las colas o los tiempos de espera, los tiempos de trabajo, los traspasos y sus tasas de fallo, y la medida del resultado al final. Señala los pasos facilitadores y los proveedores externos con el mismo cuidado que los pasos internos. Las fechas y las fuentes de datos son importantes, porque un mapa dibujado de memoria en enero puede llevar a tomar decisiones equivocadas en junio. El último elemento es el conjunto de medidas: tiempo de flujo, rendimiento, tasa de retrabajo y calidad del resultado.
-
-Cuando una opción del examen enumere los elementos del mapa, prefiera el conjunto completo: pasos, responsables, esperas, traspasos, retrabajo y métricas de resultados, cada uno vinculado a una fuente de datos.
-
-### El diseño del estado futuro sigue la restricción medida
-
-Una vez medido el estado actual, el equipo diseña un estado futuro que aborda el bloque que constituye la restricción, lo protege con criterios de entrada y límites de trabajo, y especifica la mejora esperada en el tiempo de flujo. Los cambios pequeños y reversibles, probados en el flujo real, dan mejor resultado que los grandes rediseños elaborados en talleres. Cada cambio del estado futuro tiene un responsable y una fecha de revisión, lo que convierte el mapa de análisis en gestión. El caso del alta hospitalaria solo mejoró cuando se midió y corrigió la calidad de los informes en el paso de planta, reduciendo las devoluciones que volvían a llenar la cola.
-
-Vincule cada afirmación sobre el estado futuro con un valor medido del estado actual. Los beneficios no medidos son esperanzas, y en los exámenes rara vez se premian las esperanzas por encima de las pruebas.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizarse. Vuelva a abrir el registro de la incidencia del flujo de altas hospitalarias y compare el valor anterior, la acción realizada y el valor posterior en los mismos campos. Compruebe que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión superficial, pero fallarán en la siguiente auditoría o incidencia. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio sigue apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que el responsable y los recuentos actuales de pasos siguen coincidiendo con el panel del equipo. Si se ha actualizado una guía de prácticas, confirme que el procedimiento local apunta a la nueva versión y no a una copia descargada que ya no tiene responsable. Registre la fuente exacta que ha consultado, la fecha y el campo que demuestra que el resultado es correcto, para que un revisor pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en una respuesta respaldada por pruebas. Las pruebas son lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Elabore un mapa del estado actual del proceso de alta hospitalaria y, después, diseñe y gestione el estado futuro.
-
-1. Siga veinte altas recientes de principio a fin y mida cada paso y cada cola a partir de los registros del sistema.
-2. Añada al mapa los responsables, el número de fallos en los traspasos y los motivos de las devoluciones de cada paso.
-3. Publique el estado actual, desglosando el tiempo de flujo en tiempo de trabajo y tiempo de espera para cada paso.
-4. Diseñe el estado futuro en torno al bloque de espera más largo y establezca criterios de entrada para ese paso.
-5. Asigne la responsabilidad del flujo y establezca una revisión semanal que mida el tiempo de flujo, el rendimiento y el retrabajo.
-6. Actualice el mapa después de cada cambio para que la siguiente decisión sobre la restricción se base en mediciones recientes.
-
-```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Flujo de valor de alta hospitalaria: visibilizar esperas ocultas y bucles de retrabajo",
+  "caption": "Separar el tiempo de trabajo del tiempo de espera en cola y el retrabajo por devoluciones revela la verdadera restricción del alta para que la gestión semanal corrija el paso exacto.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "trig", "role": "Desencadenante", "label": "Orden de alta" },
+    { "id": "ward", "role": "Paso 1 (Planta)", "label": "Informe de alta" },
+    { "id": "pharm", "role": "Paso 2 (Farmacia)", "label": "Dispensación médica" },
+    { "id": "trans", "role": "Paso 3 (Proveedor)", "label": "Transporte sanitario" },
+    { "id": "bed", "role": "Resultado", "label": "Cama liberada" }
+  ],
+  "edges": [
+    { "from": "trig", "to": "ward", "label": "espera 25m" },
+    { "from": "ward", "to": "pharm", "label": "38% devoluciones" },
+    { "from": "pharm", "to": "trans", "label": "espera 95m" },
+    { "from": "trans", "to": "bed", "label": "limpia y libre" }
+  ],
+  "steps": [
+    {
+      "label": "1. Anclar el mapa al desencadenante y al estado actual medido",
+      "note": "Recorra 20 altas recientes usando marcas horarias reales del sistema en lugar de conjeturas. Registre por separado los minutos de trabajo activo y los minutos de espera en cola en cada paso.",
+      "activeNodes": ["trig", "ward"],
+      "activeEdge": "trig->ward",
+      "states": { "trig": "Firma clínica", "ward": "Trabajo 15m / Espera 25m" },
+      "badge": "Casillas sin tiempos medidos son opiniones, no un mapa"
+    },
+    {
+      "label": "2. Exponer la restricción medida y el bucle de retrabajo",
+      "note": "La medición revela que el 38 % de los informes de planta rebotan desde Farmacia por falta de firmas, rellenando colas y añadiendo más de 95 minutos de demora posterior.",
+      "activeNodes": ["ward", "pharm"],
+      "activeEdge": "ward->pharm",
+      "states": { "pharm": "Bucle de retrabajo hallado" },
+      "badge": "Corregir la completitud en planta recorta rápido colas en farmacia"
+    },
+    {
+      "label": "3. Incluir proveedores externos y traspasos habilitadores",
+      "note": "La programación externa de transporte sanitario se mapea con su propio responsable y tiempo de espera para que los cuellos de botella externos sigan visibles junto a las plantas internas.",
+      "activeNodes": ["pharm", "trans"],
+      "activeEdge": "pharm->trans",
+      "states": { "trans": "SLA de proveedor medido" },
+      "badge": "Dejar fuera a proveedores oculta esperas reales del consumidor"
+    },
+    {
+      "label": "4. Gestionar semanalmente el estado futuro conforme migran las restricciones",
+      "note": "La persona propietaria del flujo revisa semanalmente el tiempo total de flujo, la tasa de devoluciones y las camas liberadas, actualizando el mapa cuando el cuello de botella pasa de Farmacia a Transporte.",
+      "activeNodes": ["trans", "bed"],
+      "activeEdge": "trans->bed",
+      "states": { "bed": "Revisión VSM semanal" },
+      "badge": "El mapeo diagnostica una vez; la gestión mantiene la mejora"
+    }
+  ]
+}
 ```
 
-Observe cómo estos elementos convierten un cartel en un instrumento. Los responsables permiten actuar sobre los pasos, las mediciones de espera dejan al descubierto la verdadera restricción y el ritmo de gestión semanal mantiene el mapa actualizado a medida que esta se desplaza. Esta relación es importante para el examen: el mapeo diagnostica y la gestión mantiene las mejoras. Los escenarios que elogian un ejercicio puntual de mapeo, pero nunca revisan el flujo, describen una gestión incompleta del flujo de valor.
+## Elementos esenciales de un mapa de flujo de valor útil para actuar
 
-| Elemento del mapa | Qué registrar | A qué pregunta responde |
+Un boceto de sala con casillas anónimas no puede orientar la inversión. Un mapa accionable registra seis elementos concretos vinculados a fuentes de datos fechadas:
+
+| Elemento del mapa | Qué debe capturarse | Decisión que respalda |
 |---|---|---|
-| Pasos y responsables | Secuencia y equipo o proveedor responsable | ¿Adónde va el trabajo y quién es responsable de cada paso? |
-| Tiempos y colas | Tiempo de trabajo, tiempo de espera y tamaño de la cola en cada paso | ¿En qué punto se acumula realmente el tiempo de flujo? |
-| Traspasos y retrabajo | Número de fallos y motivos de devolución | ¿En qué punto se pierde calidad entre pasos? |
-| Medidas de resultados | Tiempo de flujo, rendimiento y calidad del resultado | ¿Está mejorando el flujo para el consumidor? |
+| **Desencadenante y resultado** | Evento exacto de inicio (orden clínica de alta) y resultado para el consumidor (alta segura + cama liberada) | Define con limpieza los límites de extremo a extremo |
+| **Pasos y propietarios designados** | Cada paso interno, paso habilitador y paso de proveedor externo con un propietario responsable | Muestra exactamente quién puede modificar un paso defectuoso |
+| **Tiempo de trabajo frente a espera** | Minutos activos de proceso separados de los minutos de espera en cola (incluidas franjas pico, no solo promedios tranquilos) | Expone dónde se acumula realmente el tiempo de flujo transcurrido |
+| **Traspasos y bucles de retrabajo** | Recuentos de devoluciones, porcentaje completo y exacto (`%C&A`) y motivos principales de rechazo | Señala dónde los datos faltantes rellenan colas anteriores |
+| **Fuente de datos y fecha** | Fuente de registro del sistema y fecha del muestreo | Evita actuar sobre estimaciones caducadas de hace seis meses |
+| **Métricas de resultado y flujo** | Tiempo total de flujo, capacidad (altas al día), tasa de retrabajo y salvaguarda de calidad (vigilancia de reingresos) | Verifica si los cambios de estado futuro mejoraron de verdad el valor |
 
-## Errores habituales
+## Diseñar el estado futuro desde la realidad medida
 
-- **Dibujar los pasos sin mediciones.** Las esperas ocultan el tiempo de flujo, por lo que los mapas sin mediciones desvían los esfuerzos.
-- **Mapear una vez y no volver a gestionar.** Las restricciones se desplazan, por lo que el cartel pronto describe la situación del trimestre anterior.
-- **Eliminar los picos al calcular promedios.** El comportamiento de las colas en los periodos de mayor actividad determina el tiempo de flujo, no los promedios de los periodos tranquilos.
-- **Rediseñarlo todo de una vez.** Pruebe los cambios en la restricción medida, aprenda y luego amplíelos.
-- **Omitir a los proveedores del mapa.** Los traspasos externos determinan los tiempos de espera y las tasas de devolución reales.
+Diseñe el **estado futuro** atacando la mayor espera o bucle de retrabajo medido mediante cambios pequeños y reversibles (como una comprobación obligatoria de completitud en planta antes del traspaso a Farmacia), en lugar de lanzar un rediseño disruptivo de doce meses en todo el hospital. Designe a una persona **propietaria del flujo de valor** para vigilar si la restricción se desplaza hacia otro punto tras aterrizar la primera mejora.
 
-## Enfoque del examen
+### Dirigir la reunión semanal de gestión del flujo de valor en el hospital
 
-- Indique la finalidad del mapeo del flujo de valor: hacer visible el flujo mediante mediciones.
-- Indique la finalidad de la gestión del flujo de valor: revisar y ajustar el flujo de forma continua.
-- Enumere los elementos del mapa y relacione cada uno con la decisión que permite tomar.
-- Prefiera eliminar restricciones medidas antes que exhortar de forma genérica a trabajar más rápido.
+Una vez entra en vigor el control de completitud en planta, la persona propietaria del flujo celebra una reunión breve semanal de 20 minutos con los responsables de Planta, Farmacia y Transporte Sanitario revisando cuatro cifras en un tablero compartido:
 
-## Resumen
+```text
+Hospital discharge VSM weekly scorecard:
+- Flow time:        Clinician discharge order -> Bed released (Baseline 265m -> Current 175m)
+- Rework (%C&A):    Ward -> Pharmacy clean pass rate (Baseline 62% -> Current 91%)
+- Migrating wait:   Pharmacy -> Transport wait (rising to 95m during 16:00 shift change)
+- Safety guardrail: 7-day unplanned readmission rate stable (no premature discharges)
+```
 
-- el flujo de altas hospitalarias: Empiece por el resultado indicado, identifique al responsable y compruebe el registro que demuestra el resultado.
-- **El mapeo hace que el flujo sea visible y medible**: El mapeo del flujo de valor registra los pasos que sigue una demanda, las colas entre esos pasos, los traspasos y el tiempo que se tarda en cada paso o se espera en él.
-- **La gestión mantiene la mejora del flujo después del mapa**: La gestión del flujo de valor es la disciplina continua que revisa las métricas de flujo, elimina bloqueos y ajusta el flujo a medida que cambian la demanda y la capacidad.
-- **Elementos de un mapa útil del flujo de valor**: Un mapa útil muestra el evento desencadenante, cada paso en secuencia, el responsable de cada paso, el tamaño de las colas o los tiempos de espera, los tiempos de trabajo, los traspasos y sus tasas de fallo, y la medida del resultado al final.
-- **El diseño del estado futuro sigue la restricción medida**: Una vez medido el estado actual, el equipo diseña un estado futuro que aborda el bloque que constituye la restricción, lo protege con criterios de entrada y límites de trabajo, y especifica la mejora esperada en el tiempo de flujo.
-- Cierre la incidencia solo cuando una comprobación reciente confirme que se ha cumplido el objetivo y las pruebas queden registradas.
+Observe cómo la **salvaguarda de seguridad** (tasa de reingreso no planificado a 7 días) protege la calidad clínica frente a altas apresuradas solo para maquillar minutos de liberación de camas. Al mismo tiempo, vigilar la **espera migratoria** saca a la luz de inmediato el atasco de recogidas de transporte en el cambio de turno de las 16:00 para que la persona propietaria y el proveedor externo reajusten franjas la semana siguiente.
+
+### Evitar los tres errores más graves al mapear flujos de valor
+
+Incluso equipos clínicos o de TI bienintencionados arruinan el mapeo de flujos de valor cuando descuidan la disciplina de datos u omiten traspasos previos:
+- **Mapear la política ideal en lugar de la conducta real**: dibujar en un póster cómo *debería* funcionar el alta oculta las llamadas informales, las comprobaciones duplicadas de medicación y las firmas ausentes que consumen 95 minutos por paciente. Trace siempre marcas horarias reales de las últimas 20 a 30 altas completadas.
+- **Mezclar periodos pico y valle en un solo promedio**: promediar altas tranquilas de las 03:00 con los picos de cambio de turno de las 16:00 oculta exactamente la saturación de cola que llena las camillas de urgencias. Mida explícitamente los tiempos de flujo en ventana pico junto a las medianas globales.
+- **Dejar fuera del mapa a proveedores externos**: cuando el transporte sanitario o la autenticación externa en la nube quedan fuera del diagrama como una caja negra, los equipos no ven ni pueden negociar las esperas en fronteras organizativas. Incluya todo equipo habilitador interno y proveedor externo con un responsable designado y fuente de SLA.
+
+### Ejecutar un experimento de estado futuro en bucle cerrado
+
+En lugar de reescribir la política de alta de todo el hospital a la vez, la persona propietaria del flujo pilota la comprobación obligatoria de completitud del informe en la Planta B durante diez días hábiles. Enfermería y farmacia revisan a diario el `%C&A` y los minutos de espera; en cuanto las devoluciones de farmacia bajan del 10 %, el equipo estandariza la lista en las demás plantas y concentra su atención en la cola de recogida de transporte de las 16:00. Cada actualización del mapa registra la fecha de muestreo y la fuente de datos para que la dirección clínica sepa siempre si las cifras reflejan el pico invernal reciente o una línea base antigua. Comparar cada semana frente a esa línea base fechada demuestra si la comprobación de la Planta B acortó de verdad las esperas sin elevar los reingresos.
+
+### Diferenciar opciones similares del examen en itil-5.2
+
+Los escenarios sobre mapeo y gestión de flujos de valor evalúan qué distingue un mapa accionable y una gobernanza viva del flujo de simples murales estáticos:
+- Distinga el **mapeo de flujos de valor** (crear visibilidad medida del estado actual y futuro) de la **gestión de flujos de valor** (cadencia continua que sigue métricas de flujo, salvaguardas de calidad y cuellos de botella que migran).
+- Descarte respuestas basadas en diagramas de casillas sin medir, promedios de horas tranquilas o mapas que omitan proveedores externos, pasos habilitadores, bucles de retrabajo `%C&A` o fuentes de datos fechadas.
+- Prefiera respuestas que separen el **tiempo activo de trabajo** del **tiempo de espera en cola**, ataquen iterativamente la mayor restricción medida y combinen métricas de velocidad con salvaguardas de calidad y seguridad bajo una persona **propietaria del flujo de valor** designada.
+
+:::predict Anticipe antes de comprobar: ¿por qué el mapeo de flujos de valor exige registrar por separado el **tiempo activo de trabajo** y el **tiempo de espera en cola** en cada paso?
+Porque en casi todos los flujos de trabajo de TI y servicios, **la espera en colas de traspaso representa la mayor parte del tiempo total transcurrido**. Mezclar trabajo y espera en una sola cifra oculta las colas inactivas y engaña a los gestores para que intenten acelerar la escritura activa en lugar de eliminar esperas de traspaso y bucles de retrabajo.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-5.2 de ITIL Foundation (Version 5)
+- Distinga el **mapeo de flujos de valor** (crear visibilidad medida del estado actual y futuro) de la **gestión de flujos de valor** (cadencia continua que revisa métricas de flujo y resuelve restricciones que migran).
+- Recuerde todos los elementos esenciales del mapa: **desencadenante**, **pasos y responsables** (incluidos pasos habilitadores y proveedores), **tiempos de trabajo frente a espera**, **traspasos y bucles de retrabajo**, **fuentes de datos fechadas** y **métricas de resultado**.
+- Base los cambios de estado futuro en **restricciones medidas en franja pico** probadas iterativamente, no en bocetos estáticos de pizarra ni en promedios de horas tranquilas.
+:::

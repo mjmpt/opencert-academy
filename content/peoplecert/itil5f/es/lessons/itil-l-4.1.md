@@ -1,91 +1,157 @@
 ---
 id: itil-l-4.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
 lang: es
-title: El sistema de valor de ITIL
-summary: Explicar los componentes del sistema de valor de ITIL y su propósito.
+title: "El sistema de valor de ITIL"
+summary: "Explicar los componentes del sistema de valor de ITIL y su propósito."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Alineación del modelo operativo en un minorista nacional
+Un minorista nacional operó durante años los sistemas TPV de sus tiendas, los servicios web de comercio electrónico y la TI de la cadena de suministro de almacenes bajo tres manuales de dirección separados. Cada silo optimizaba sus propios indicadores, los proveedores compartidos recibían avisos de cambio contradictorios y tres iniciativas de mejora competían por los mismos especialistas en bases de datos. El director de operaciones necesita una única visión coherente del sistema que muestre cómo la **oportunidad y la demanda** se convierten en **valor**, sin permitir que los silos locales tiren en direcciones opuestas.
+:::
 
-Un minorista nacional reorganiza el soporte tras años de estrategias separadas para las tiendas, el comercio electrónico y los sistemas de la cadena de suministro. Cada área optimiza sus propios indicadores, los proveedores reciben avisos de cambio contradictorios y los proyectos de mejora compiten por los mismos especialistas. El director de operaciones pide una visión única del sistema que muestre cómo la oportunidad y la demanda se convierten en valor, dónde se ejerce la gobernanza, dónde se realiza el trabajo diario de la cadena de valor y cómo las prácticas y la mejora mantienen la coherencia del conjunto.
+## Cómo el sistema de valor de ITIL transforma la oportunidad y la demanda en valor
 
-## Lo que necesita saber
+El **sistema de valor de ITIL** (a menudo abreviado **SVS** o sistema de valor) describe cómo todos los componentes y actividades de una organización trabajan juntos como un sistema coordinado para transformar la **oportunidad** (nuevas aperturas de mercado, potencial de automatización o mejoras de eficiencia) y la **demanda** (necesidades de los consumidores, incidentes de soporte, solicitudes de cambio u obligaciones normativas) en **valor** efectivo.
 
-### El sistema de valor conecta la demanda con el valor
+Su propósito central es la **coherencia organizativa**: sustituir la optimización local en silos por una dirección compartida, límites claros, ejecución coordinada y aprendizaje en todo el sistema. En el caso del minorista nacional, los equipos de TPV en tienda, comercio electrónico y cadena de suministro de almacén funcionaban antes como tres islas desconectadas. Incluso cuando cada isla alcanzaba sus propios objetivos trimestrales, los avisos contradictorios a proveedores causaban interrupciones en los almacenes los viernes y los ingenieros de bases de datos recibían tres prioridades incompatibles a la vez. Conectar a todos los equipos dentro de un único sistema de valor resuelve esos fallos sin necesidad de fusionar a todos los especialistas bajo una única línea jerárquica plana.
 
-El sistema de valor de ITIL describe cómo una organización transforma la oportunidad y la demanda en valor mediante componentes coordinados. Los principios rectores orientan las decisiones. La gobernanza proporciona dirección, supervisión y rendición de cuentas. La cadena de valor lleva a cabo las actividades que crean y entregan valor. Las prácticas de gestión proporcionan formas de trabajo probadas. La mejora continua permite que todos los componentes aprendan y se adapten. El propósito es lograr coherencia: que las partes que, de otro modo, optimizarían sus resultados locales empiecen a contribuir a un mismo resultado.
+### Seguir la oportunidad y la demanda a lo largo de un ciclo de gobernanza minorista
 
-Cuando un escenario muestra optimización local y avisos contradictorios, identifique la conexión que falta en el sistema. La respuesta correcta suele reforzar la gobernanza, el flujo de la cadena, el uso de las prácticas o la conexión con la mejora.
+Considere cómo un único desencadenante concreto, como un pico de recogida en tienda durante las fiestas o una actualización normativa de tarjetas de pago, recorre el sistema de valor cuando funciona según lo previsto:
+1. **Llegan la oportunidad y la demanda**: Comercio electrónico prevé el pico de tráfico de recogida mientras operaciones de tienda advierte sobre la lentitud de la conciliación en TPV. Ambos desencadenantes entran en una única cola visible de admisión, en lugar de quedar en tres hojas de cálculo departamentales separadas.
+2. **Los principios rectores y la gobernanza evalúan la prioridad**: La dirección contrasta cada petición frente al valor para el consumidor y la capacidad compartida de bases de datos, fija límites explícitos de seguridad y riesgo de cambio, y rechaza ajustes de funcionalidades de bajo valor que saturarían a los especialistas compartidos.
+3. **La cadena de valor y las prácticas de gestión ejecutan la entrega**: Las actividades de la cadena de valor coordinan la implicación con las partes interesadas, la planificación, la construcción y pruebas, la transición y el soporte en tienda, invocando la habilitación del cambio, la gestión de proveedores y la gestión de incidentes de forma coherente en tiendas, web y almacenes.
+4. **La mejora continua verifica los resultados efectivos**: Las colas reales de cobro en tienda, los tiempos de preparación en almacén y las tendencias de incidentes regresan al sistema de valor para que el siguiente ciclo corrija los cuellos de botella raíz en lugar de repetir parches locales.
 
-### Los componentes orientan, gobiernan, ejecutan y aprenden
-
-Cada componente responde a una pregunta de gestión distinta. Los principios plantean qué aspecto tienen las buenas decisiones. La gobernanza determina quién decide, dentro de qué límites y cómo se evalúa el rendimiento. La cadena de valor plantea qué actividades deben realizarse para acercar la demanda al valor. Las prácticas indican cómo llevar a cabo correctamente el trabajo recurrente. La mejora continua plantea qué indica la evidencia que debería cambiarse a continuación. Confundir estas preguntas da lugar a reuniones en las que nadie sabe si está orientando o ejecutando.
-
-Clasifique las acciones del escenario según el componente antes de evaluarlas. Un nuevo límite de aprobación pertenece a la gobernanza. Un paso de cumplimiento revisado forma parte del trabajo de la cadena de valor. Un hábito mejorado para gestionar incidentes corresponde a una práctica en uso.
-
-### La oportunidad y la demanda activan el sistema
-
-El sistema de valor no empieza con actividad por sí misma. Empieza cuando surge una oportunidad o una demanda: una necesidad del consumidor, una oportunidad de mercado, una obligación normativa o una brecha de rendimiento. Es importante controlar la entrada, porque la demanda sin filtrar satura la cadena con trabajo de poco valor mientras las oportunidades estratégicas quedan a la espera. La gobernanza y los principios determinan qué desencadenantes se aceptan, se priorizan y reciben financiación, para que la cadena emplee su capacidad donde más valor se genera.
-
-Pregúntese qué desencadenó el trabajo y quién lo aceptó. El trabajo frenético sin un desencadenante constituye un fallo en la entrada al sistema de valor, por mucha energía que se le dedique.
-
-### La oportunidad y la demanda entran como desencadenantes
-
-La creación de valor empieza cuando surge una oportunidad o una demanda: una oportunidad de mercado, una necesidad del consumidor, una obligación normativa o una brecha de rendimiento. El sistema responde implicando a las partes interesadas, diseñando u obteniendo capacidades, entregando valor y mejorando a partir de los comentarios recibidos. Los desencadenantes aún no son valor. Son entradas que el sistema debe transformar mediante decisiones y trabajo. Un registro claro de los desencadenantes evita que toda petición insistente se convierta en trabajo urgente.
-
-Siga el recorrido desde el desencadenante hasta el resultado. Las opciones que pasan directamente de la demanda a la entrega suelen omitir los vínculos con la gobernanza, el diseño y la mejora que espera el examen.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket del mapa del sistema de valor del minorista y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una revisión rápida y fallar en la siguiente auditoría o ante el próximo incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta que consultó, la fecha y el campo que demuestra que el resultado es correcto, para que una persona revisora pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia. La evidencia es lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Dibuje el sistema de valor del minorista en una página e incluya en él los avisos contradictorios.
-
-1. Registre los desencadenantes actuales: crecimiento del comercio electrónico, demanda de servicio en las tiendas y riesgo de interrupciones en el suministro.
-2. Sitúe las decisiones de gobernanza: quién establece los límites de cambio, la dirección de los proveedores y la financiación de las mejoras.
-3. Sitúe las actividades de la cadena de valor para cada desencadenante, desde la implicación hasta la entrega y el soporte.
-4. Indique las prácticas que ya se utilizan y los procedimientos que se repiten en las tres áreas.
-5. Canalice la evidencia del rendimiento hacia la mejora continua y asigne responsables a las correcciones que afecten a varias áreas.
-6. Publique el sistema en una página y retire las vías de comunicación contradictorias que eluden la gobernanza.
-
-```text
-triggers: demand and opportunity recorded
-governance: direction, limits, accountability
-value chain: activities that create and deliver value
-practices: proven recurring ways of work
-improvement: evidence routed to owners
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "De la oportunidad y la demanda al valor mediante los cinco componentes del sistema de valor",
+  "caption": "La oportunidad y la demanda entran en el sistema de valor, donde los principios rectores, la gobernanza, la cadena de valor, las prácticas y la mejora continua se coordinan para crear valor.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "in", "role": "Entradas", "label": "Oportunidad y demanda" },
+    { "id": "gov", "role": "Orientación", "label": "Principios y gobernanza" },
+    { "id": "vc", "role": "Ejecución", "label": "Cadena de valor y prácticas" },
+    { "id": "ci", "role": "Aprendizaje", "label": "Mejora continua" },
+    { "id": "val", "role": "Salida", "label": "Valor" }
+  ],
+  "edges": [
+    { "from": "in", "to": "gov", "label": "filtrar y priorizar" },
+    { "from": "gov", "to": "vc", "label": "dirección y límites" },
+    { "from": "vc", "to": "ci", "label": "evidencia en vivo" },
+    { "from": "ci", "to": "val", "label": "resultados sostenidos" }
+  ],
+  "steps": [
+    {
+      "label": "1. La oportunidad y la demanda activan el sistema",
+      "note": "El trabajo entra únicamente cuando surgen demandas reales del consumidor, deberes normativos, brechas de desempeño u oportunidades estratégicas. Filtrar las entradas evita que el ruido de bajo valor sature a especialistas escasos.",
+      "activeNodes": ["in"],
+      "states": { "in": "Desencadenantes validados" },
+      "badge": "El trabajo sin desencadenante desperdicia capacidad escasa"
+    },
+    {
+      "label": "2. Los principios rectores y la gobernanza orientan las decisiones",
+      "note": "Los principios rectores dan forma a decisiones coherentes entre equipos, mientras que la gobernanza establece límites de autoridad, fronteras de cumplimiento y rendición de cuentas en tiendas, comercio electrónico y cadena de suministro.",
+      "activeNodes": ["in", "gov"],
+      "activeEdge": "in->gov",
+      "states": { "gov": "Límites y prioridades fijados" },
+      "badge": "Pone fin a los avisos contradictorios a proveedores"
+    },
+    {
+      "label": "3. La cadena de valor y las prácticas de gestión ejecutan el trabajo",
+      "note": "Las actividades de la cadena de valor coordinan el flujo integral (implicar, planificar, diseñar, construir, entregar y dar soporte), apoyándose en prácticas de gestión probadas (incidentes, cambio, proveedores, problemas) para ejecutar con coherencia.",
+      "activeNodes": ["gov", "vc"],
+      "activeEdge": "gov->vc",
+      "states": { "vc": "Entrega coordinada" },
+      "badge": "Las prácticas aportan capacidades probadas dentro del flujo"
+    },
+    {
+      "label": "4. La mejora continua convierte la retroalimentación en valor duradero",
+      "note": "La evidencia de desempeño procedente de tiendas, comercio electrónico y almacenes se canaliza hacia la mejora continua en todos los componentes, de modo que el valor materializado mejora de forma constante.",
+      "activeNodes": ["vc", "ci", "val"],
+      "activeEdge": "ci->val",
+      "states": { "ci": "Aprendizaje entre silos", "val": "Valor coherente" },
+      "badge": "El sistema de valor es un sistema operativo, no un organigrama"
+    }
+  ]
+}
 ```
 
-El sistema en una página proporciona al minorista un mapa compartido. Los avisos contradictorios quedan a la vista como elusiones de la gobernanza, en lugar de parecer conflictos personales. Ahora la evidencia de mejora puede circular entre las tiendas, el comercio electrónico y los sistemas de suministro, porque cada componente tiene un lugar en el mapa y una persona responsable asignada.
+## Qué responde cada uno de los cinco componentes del sistema de valor
 
-| Componente | Pregunta de gestión | Ejemplo en el comercio minorista |
+Difuminar la orientación, la gobernanza, la ejecución y el aprendizaje genera reuniones en las que nadie sabe quién decide qué. Clasifique cada acción de gestión según su componente exacto:
+
+| Componente del sistema de valor | Pregunta de gestión que responde | Ejemplo concreto en el minorista |
 |---|---|---|
-| Principios rectores | ¿Qué hace que una decisión sea acertada? | Colaborar y mantener visibles los comentarios |
-| Gobernanza | ¿Quién decide dentro de los límites establecidos? | Autoridad sobre cambios y proveedores |
-| Cadena de valor | ¿Qué actividades crean valor? | Implicar, diseñar, entregar, dar soporte |
-| Prácticas y mejora | ¿Cómo trabajamos y aprendemos? | Procedimientos compartidos, evidencia canalizada |
+| **Principios rectores** | ¿Qué hace que una decisión sea acertada en cualquier situación? | Enfocarse en el valor, colaborar y promover la visibilidad entre los equipos de tienda y web |
+| **Gobernanza** | ¿Quién dirige, fija límites, supervisa el cumplimiento y rinde cuentas? | Límites unificados de autoridad sobre cambios y política de comunicación con proveedores |
+| **Cadena de valor** | ¿Qué actividades conectadas transforman la demanda en productos y servicios en vivo? | Implicar a operaciones de tienda, planificar lanzamientos, obtener o construir funcionalidades, entregar y dar soporte |
+| **Prácticas de gestión** | ¿Qué conjuntos probados de recursos organizativos ejecutan trabajo recurrente con coherencia? | Gestión de incidentes, habilitación del cambio, gestión de problemas, gestión de proveedores |
+| **Mejora continua** | ¿Qué indica la evidencia de desempeño que debe perfeccionarse a continuación en cada componente? | Canalizar patrones de defectos de cobro entre canales hacia responsables de mejora designados |
 
-## Errores habituales
+## Disciplina de entrada: oportunidad y demanda son desencadenantes, no trabajo automático
 
-- **Tratar el sistema de valor como un organigrama.** Los componentes describen la orientación y el flujo, no las líneas jerárquicas.
-- **Permitir que cada área optimice por separado.** Los éxitos locales que trasladan costes a otras áreas perjudican el propósito del sistema.
-- **No situar la gobernanza.** Si nadie es responsable de los límites, surgen avisos contradictorios y cambios arriesgados.
-- **Confundir las prácticas con las actividades de la cadena.** Las prácticas orientan el trabajo recurrente dentro del flujo de la cadena.
-- **Privar a la mejora de evidencia.** El aprendizaje entre áreas se detiene cuando los indicadores permanecen en informes locales.
+No toda petición insistente merece esfuerzo de ingeniería inmediato. La **oportunidad y la demanda** son entradas que acceden al sistema de valor, donde la **gobernanza** y los **principios rectores** priorizan, secuencian y financian lo que entra en la cadena de valor. Sin disciplina de entrada, las peticiones locales urgentes dejan sin capacidad compartida de bases de datos y red a las mejoras estratégicas de toda la empresa.
 
-## Enfoque del examen
+### Realizar una auditoría transversal del sistema de valor en el minorista
 
-- Nombre los cinco componentes y la pregunta que responde cada uno.
-- Siga los desencadenantes desde la oportunidad o la demanda hasta el valor obtenido.
-- Sitúe los límites de gobernanza y la rendición de cuentas antes de evaluar las acciones locales.
-- Canalice la evidencia del rendimiento hacia la mejora de todos los componentes.
+Antes de aprobar el calendario de lanzamientos del próximo trimestre, el director de operaciones contrasta el sistema de valor unificado frente a cuatro comprobaciones operativas en los equipos de TPV, comercio electrónico y almacenes:
 
-## Resumen
+```text
+Retailer Value System alignment record:
+- Shared intake:       Single prioritized backlog across POS, web, and warehouse DB engineers
+- Governance limits:   Unified supplier change window + risk tiers replacing contradictory notices
+- Value chain flow:    Engage -> Plan -> Obtain/Build -> Transition -> Deliver & Support mapped
+- Practice alignment:  Change Enablement + Incident + Problem + Supplier guides tailored once
+- Improvement loop:    Weekly cross-channel checkout & inventory defect review with named owners
+```
 
-- En el mapa del sistema de valor del minorista, parta del resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **El sistema de valor conecta la demanda con el valor**: El sistema de valor de ITIL describe cómo una organización transforma la oportunidad y la demanda en valor mediante componentes coordinados.
-- **Los componentes orientan, gobiernan, ejecutan y aprenden**: Cada componente responde a una pregunta de gestión distinta.
-- **La oportunidad y la demanda activan el sistema**: El sistema de valor no empieza con actividad por sí misma.
-- **La oportunidad y la demanda entran como desencadenantes**: La creación de valor empieza cuando surge una oportunidad o una demanda: una oportunidad de mercado, una necesidad del consumidor, una obligación normativa o una brecha de rendimiento.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la evidencia quede registrada.
+Cada comprobación ataca un fallo específico de silo del año anterior. La admisión compartida evita que tres responsables reserven por triplicado a los mismos ingenieros de bases de datos. Las ventanas unificadas de cambio para proveedores impiden que los socios externos reciban instrucciones contradictorias los viernes por la tarde. Canalizar los defectos de cobro multicanal hacia una única cola de mejora garantiza que una promoción web nunca interrumpa en silencio la liquidación de los TPV en tienda.
+
+### Conectar la cadena de valor y las prácticas de gestión sin confundir roles
+
+Observe cómo el minorista separa las actividades de la **cadena de valor** de las **prácticas de gestión** dentro de una misma revisión mensual. Cuando un terminal de pago en tienda falla durante el pico del sábado, la actividad de la cadena de valor **entregar y dar soporte** invoca la **gestión de incidentes** (restaurar el cobro en 15 minutos), la **mesa de servicio** (comunicar el estado con claridad a los encargados de tienda) y la **gestión de proveedores** (activar al proveedor del terminal conforme al SLA). Si tres tiendas sufren el mismo error de firmware del terminal, la **gestión de problemas** impulsa una solución permanente a través de **obtener o construir** y la **habilitación del cambio**, mientras que la **mejora continua** verifica si los fallos de cobro en fin de semana realmente descendieron en todas las tiendas. Ningún componente sustituye al otro; las prácticas aportan los recursos y rutinas especializadas de los que dependen los flujos de la cadena de valor. Del mismo modo, la **gobernanza** nunca aplica parches de firmware por sí misma, sino que establece el límite de riesgo que exige pruebas de laboratorio en dos modelos de terminal antes de autorizar cualquier despliegue nacional.
+
+### Diferenciar opciones similares del examen en itil-4.1
+
+Las preguntas de examen sobre el sistema de valor de ITIL evalúan si usted identifica con precisión los límites entre componentes y descarta concepciones erróneas de organigrama:
+- Separe con claridad las **entradas** (**oportunidad y demanda**) y la **salida** (**valor**) de los **cinco componentes internos** (**principios rectores**, **gobernanza**, **cadena de valor**, **prácticas de gestión**, **mejora continua**).
+- Relacione las pistas del escenario con el componente exacto: fronteras normativas y límites de riesgo apuntan a **gobernanza**; criterios reutilizables para decisiones diarias apuntan a **principios rectores**; actividades de entrega de extremo a extremo apuntan a la **cadena de valor**; recursos de capacidad recurrente apuntan a **prácticas de gestión**; y perfeccionamiento guiado por evidencia entre ciclos apunta a **mejora continua**.
+- Descarte opciones que afirmen que el sistema de valor exige dividir los equipos en cinco departamentos jerárquicos separados; los componentes interactúan simultáneamente en todos los equipos para eliminar los silos.
+
+:::predict Anticipe antes de comprobar: un director propone resolver los avisos contradictorios a proveedores reorganizando la empresa en cinco departamentos rígidos llamados "Depto. de Gobernanza", "Depto. de Cadena de Valor", "Depto. de Prácticas", "Depto. de Principios" y "Depto. de Mejora". ¿Por qué esta idea interpreta mal el sistema de valor de ITIL?
+**El sistema de valor describe capacidades y flujos que interactúan entre sí, no un organigrama jerárquico.** Dividir los componentes en cinco departamentos separados crearía nuevos silos; por el contrario, los principios rectores, las prácticas, la gobernanza y la mejora continua operan de forma conjunta en todos los equipos.
+:::
+
+:::warning Antipatrones del sistema de valor
+- **Tratar el sistema de valor como un organigrama**: los componentes representan funciones coordinadas del sistema, no líneas de mando.
+- **Permitir que la demanda sin filtrar sature la cadena de valor**: todo desencadenante aceptado consume capacidad especializada finita; priorice primero mediante la gobernanza y los principios.
+- **Confundir las prácticas de gestión con las actividades de la cadena de valor**: las prácticas son conjuntos de recursos y capacidades invocados en múltiples actividades de la cadena de valor.
+- **Mantener la evidencia de mejora atrapada dentro de departamentos locales**: los cuellos de botella transversales solo desaparecen cuando la evidencia alimenta la mejora continua de todo el sistema.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-4.1 de ITIL Foundation (Version 5)
+- Nombre con exactitud las entradas (**oportunidad y demanda**), la salida (**valor**) y los **cinco componentes** (**principios rectores**, **gobernanza**, **cadena de valor**, **prácticas de gestión**, **mejora continua**).
+- Clasifique con precisión las acciones del escenario: umbrales de aprobación equivalen a **gobernanza**; guías de capacidad recurrente a **prácticas**; flujo integral de entrega a **cadena de valor**; criterios de decisión a **principios rectores**; y perfeccionamiento recurrente basado en evidencia a **mejora continua**.
+- Reconozca el propósito central del sistema: **eliminar los silos organizativos** y alinear todos los componentes hacia una creación de valor coherente.
+:::

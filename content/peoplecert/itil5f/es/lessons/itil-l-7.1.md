@@ -1,91 +1,105 @@
 ---
 id: itil-l-7.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.1]
 lang: es
-title: ITIL con DevOps
-summary: Explicar cómo se complementan ITIL y DevOps a lo largo del ciclo de vida
-  del producto y del servicio.
+title: "ITIL con DevOps"
+summary: "Explicar cómo ITIL y DevOps se complementan mutuamente a lo largo del ciclo de vida de productos y servicios."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Bloqueo entre el pipeline de entregas y el comité de cambios
+Un equipo de ingeniería de producto digital compila y prueba software varias veces al día mediante pipelines automatizados de CI/CD, pero las entregas permanecen paradas tres semanas esperando la firma mensual de un comité asesor de cambios (CAB) manual. Mientras tanto, operaciones se resiste a desplegar más rápido porque ingeniería lanza versiones sin paneles de monitorización, guías operativas de soporte ni planes probados de reversión. Poner fin al bloqueo exige reconocer que **ITIL y DevOps son complementarios** a lo largo de un mismo ciclo de vida compartido de productos y servicios.
+:::
 
-Un equipo de software publica compilaciones a diario, mientras que la operación del servicio sigue celebrando comités de cambios mensuales y exigiendo autorizaciones en papel. Las versiones avanzan sin problemas por desarrollo, pero se detienen al introducirse el servicio porque la supervisión, las instrucciones de soporte y los planes de reversión llegan tarde. Los dos responsables dejan de discutir sobre qué proceso debe imponerse. Trazan un único ciclo de vida en el que las prácticas de DevOps alimentan las prácticas de ITIL: las canalizaciones generan evidencias, operaciones establece objetivos de servicio y los incidentes dan lugar a correcciones del producto en vez de buscar culpables.
+## Complementariedad frente a rivalidad: qué aporta cada enfoque a un único ciclo de vida
 
-## Lo que necesita saber
+Plantear "ITIL frente a DevOps" como bandos enfrentados es un error organizativo clásico. Cada uno resuelve una mitad distinta de la creación integral de valor digital:
+- **DevOps sin disciplina ITIL** entrega código con rapidez hacia deuda operativa sin documentar, desalineación con proveedores, umbrales de riesgo poco claros y recuperación inconsistente ante incidentes.
+- **ITIL sin retroalimentación DevOps** gobierna lotes de lanzamiento lentos e infrecuentes que aprenden de los consumidores meses tarde y dependen de formularios manuales por encima de pruebas automatizadas.
 
-### Un ciclo de vida, fortalezas complementarias
+Combinados dentro de un mismo ciclo de vida, **DevOps aporta velocidad, automatización y retroalimentación rápida**, mientras que **ITIL aporta objetivos de servicio, gobernanza del riesgo y prácticas estructuradas del ciclo de vida**. Juntos eliminan la cola de tres semanas del comité de cambios sin dejar producción expuesta a despliegues sin monitorización ni capacidad de reversión.
 
-ITIL y DevOps se complementan cuando se aplican a lo largo de un mismo ciclo de vida del producto y del servicio. DevOps aporta comentarios rápidos, canalizaciones automatizadas de compilación y pruebas, infraestructura como código y una estrecha responsabilidad de los equipos de producto sobre los resultados. ITIL aporta objetivos de servicio, gobernanza, disciplina en materia de proveedores y riesgos, y prácticas estructuradas para incidentes, problemas, cambios y mejora continua. Ninguno sustituye al otro. Sin disciplina de servicio, DevOps publica rápidamente y acumula deuda operativa. Sin los comentarios de DevOps, ITIL gobierna una canalización lenta que aprende demasiado tarde.
+### Cómo la habilitación del cambio por niveles de riesgo habilita pipelines rápidos de CI/CD
 
-Opte por la complementariedad en lugar de la sustitución. Las opciones del examen que obligan a elegir entre ITIL y DevOps suelen describir la trampa, no la respuesta.
+Los comités manuales mensuales fracasan en los equipos modernos de software porque someten una corrección de estilo de bajo riesgo exactamente a la misma ceremonia de revisión que una migración de esquema de base de datos de pagos. Sustituir colas manuales por **habilitación del cambio por niveles de riesgo** alinea ambos mundos:
+- **Cambios estándar preautorizados**: las entregas rutinarias y reversibles que superan pruebas automatizadas unitarias y de integración, análisis de seguridad, revisión entre pares y comprobación de reversión dentro del pipeline de CI/CD se despliegan automáticamente siempre que el servicio siga dentro de su **presupuesto de error** mensual de fiabilidad.
+- **Cambios normales evaluados por riesgo**: las modificaciones de esquema de alto impacto, cambios de pasarela de pagos de terceros o cambios normativos activan una revisión enfocada entre pares y de riesgos apoyada en la misma evidencia automatizada del pipeline, sin formularios manuales en Word.
+- **Cambios de emergencia**: las correcciones críticas de caídas avanzan con rapidez mediante aprobación de la persona propietaria designada del servicio y documentación obligatoria posterior para que la velocidad nunca borre la auditabilidad.
 
-### Dónde se conectan las prácticas
+## Puntos concretos de engranaje entre prácticas de DevOps e ITIL
 
-Las prácticas de ITIL se conectan con las rutinas de DevOps en puntos concretos. La habilitación del cambio utiliza evidencias de la canalización, como pruebas automatizadas, revisiones por pares e historial de despliegues, en lugar de recopilar firmas. La gestión de incidentes aporta al backlog del producto datos sobre las causas de los fallos, mientras que la gestión de problemas convierte los incidentes recurrentes en correcciones de ingeniería. Los objetivos de nivel de servicio establecen metas de fiabilidad que se comprueban en las canalizaciones. Las revisiones de mejora continua combinan métricas de entrega con resultados del servicio, de modo que la velocidad y la estabilidad mejoran conjuntamente en lugar de competir entre sí.
+| Capacidad del ciclo de vida | Aportación de DevOps | Aportación de ITIL | Resultado operativo combinado |
+|---|---|---|---|
+| **Decisiones de cambio** | Pruebas automatizadas unitarias/integración, revisión de código entre pares, análisis de seguridad y registros inmutables de despliegue | Niveles de riesgo, preautorización de cambios estándar y gobernanza de **habilitación del cambio** | Los cambios de bajo riesgo pasan automáticamente con evidencia verificada del pipeline; los de alto riesgo escalan con limpieza |
+| **Fiabilidad y operabilidad** | Infraestructura como código, telemetría, reversión automatizada y propiedad de producto en guardia | **Objetivos de nivel de servicio (SLO)**, presupuestos de error y rendición de cuentas de un propietario designado | Monitorización, guías operativas y reversión entran en la Definición de Terminado antes de liberar |
+| **Aprendizaje ante fallos** | Revisiones posincidente sin culpas e iteración rápida de correcciones | **Gestión de incidentes**, **gestión de problemas** y **mejora continua** | Los incidentes repetidos pasan directamente a los backlogs de ingeniería de producto como arreglos permanentes |
+| **Medición del valor** | Frecuencia de despliegue, tiempo de entrega de cambios y tiempo medio de restauración | Resultados integrales para el consumidor, puntuaciones de experiencia y coste total del servicio | Velocidad y estabilidad mejoran juntas en lugar de sacrificarse entre sí |
 
-Identifique el punto de conexión del escenario: evidencias de la canalización en las decisiones sobre cambios, datos de incidentes en elementos del backlog, objetivos de servicio en pruebas de la canalización.
+## Sustituir los muros de traspaso por propiedad compartida y evidencia automatizada
 
-### La responsabilidad compartida supera los muros entre equipos
-
-El enfoque de responsabilidad de DevOps significa que los equipos de producto se hacen cargo de los servicios en producción, con la supervisión, los manuales de operaciones y la preparación del soporte ya integrados. La responsabilidad del servicio según ITIL implica que una persona responsable identificada supervise los resultados, la experiencia y la mejora continua entre proveedores y equipos. La combinación elimina el muro donde desarrollo declara que ha terminado y operaciones hereda sorpresas. Los turnos de guardia, las revisiones sin culpabilización y los objetivos de servicio compartidos hacen realidad este modelo. La gobernanza garantiza entonces los resultados y la gestión de riesgos sin reconstruir el muro mediante papeleo.
-
-Prefiera las opciones que incluyan responsabilidad conjunta, objetivos compartidos y ciclos de retroalimentación. Descarte los modelos de traspaso en los que cada parte optimiza únicamente su propia etapa.
-
-### La automatización sirve a resultados gobernados
-
-La automatización de canalizaciones destaca en tareas mecánicas y repetibles: compilar, probar, desplegar y revertir. La gobernanza de ITIL decide qué resultados debe demostrar la automatización antes de una publicación y qué riesgos requieren criterio humano. Las evidencias automatizadas permiten que la habilitación del cambio avance a la velocidad de la canalización y mantenga la calidad de auditoría. Las prácticas de fiabilidad, como los presupuestos de error, convierten los objetivos de servicio en decisiones de publicación. La combinación funciona cuando la automatización aporta evidencias y la gobernanza establece umbrales, en lugar de que una de las partes pretenda asumir todo el trabajo.
-
-Asocie cada afirmación sobre automatización con el resultado gobernado que demuestra. La velocidad respaldada por evidencias es el patrón complementario.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket correspondiente al bloqueo de la publicación del equipo de software y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además del resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio que no corresponde pueden superar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que la persona responsable y el recuento de pasos actual sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de prácticas, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene una persona responsable. Registre la fuente exacta que consultó, la fecha y el campo que demostró que la operación tuvo éxito, para que una persona revisora pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en una respuesta respaldada por evidencias, y eso es lo que valoran las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Conecte una canalización de DevOps con las prácticas de ITIL para un servicio digital.
-
-1. Defina los objetivos de servicio y los presupuestos de error con la persona responsable del servicio antes de empezar a trabajar en la canalización.
-2. Integre las evidencias de la canalización (pruebas, revisiones e historial de despliegues) en las decisiones de habilitación del cambio.
-3. Envíe los incidentes y los fallos recurrentes al backlog del producto con los datos sobre sus causas.
-4. Incluya la supervisión, los manuales de operaciones y las pruebas de reversión en los criterios de finalización de cada versión.
-5. Revise las métricas de entrega junto con los resultados del servicio en un único foro de mejora continua.
-6. Mantenga a una persona responsable del servicio identificada y accountable de los resultados en las etapas de compilación, operación y relación con proveedores.
+Los muros tradicionales de traspaso ("ingeniería lanza código por encima del muro hacia operaciones") causan tanto entregas lentas como sistemas productivos frágiles. La adopción conjunta de DevOps e ITIL derriba ese muro de dos maneras:
+1. **La evidencia automatizada sustituye a las firmas en papel**: la habilitación del cambio consume resultados reales de pruebas CI/CD, revisiones entre pares y estado del presupuesto de error directamente desde el pipeline en lugar de obligar a los ingenieros a pegar capturas en formularios manuales.
+2. **Rendición de cuentas compartida del servicio**: los equipos de producto incluyen monitorización, alertas, guías operativas y pruebas de reversión en cada sprint, mientras una persona propietaria del servicio sigue los resultados del consumidor, las dependencias de proveedores y la mejora continua en todo el ciclo de vida.
 
 ```text
-service objectives: availability, response, error budget
-pipeline evidence: tests, review, deploy history
-change decision: evidence plus risk tier
-feedback: incidents and problems into backlog
-review: delivery metrics with service outcomes
+Interlocked DevOps + ITIL release contract:
+- Service target:   99.9% checkout SLO + monthly error budget defined by Service Owner
+- Pipeline proof:   Automated tests + security scan + peer review + rollback verified
+- Change rule:      Standard tier auto-authorizes when pipeline passes & error budget > 20%
+- Feedback loop:    P1/P2 incidents & Problem records auto-link into next sprint backlog
 ```
 
-Repase el patrón: DevOps aporta comentarios rápidos respaldados por evidencias dentro del ciclo de vida. ITIL aporta objetivos, gobernanza y prácticas que convierten esos comentarios en resultados de servicio fiables. Los escenarios valoran los puntos de conexión: evidencias en las decisiones sobre cambios, fallos en el backlog y objetivos en las pruebas. Penalizan los muros entre equipos y la rivalidad entre procesos, porque ambos ralentizan el aprendizaje mientras los consumidores sufren las demoras.
+### Aplicar presupuestos de error y Definición de Terminado en la práctica
 
-| Capacidad | Aportación de DevOps | Aportación de ITIL |
-|---|---|---|
-| Decisiones sobre versiones | Pruebas automatizadas y evidencias de despliegue | Niveles de riesgo y gobernanza del cambio |
-| Fiabilidad | Observabilidad y reversión rápida | Objetivos de servicio y presupuestos de error |
-| Ciclos de aprendizaje | Revisiones sin culpabilización y comentarios rápidos | Gestión de problemas y mejora continua |
+Observe cómo el contrato de liberación anterior responde automáticamente ante una caída de fiabilidad en producción. Suponga que tres despliegues rápidos introducen tiempos de espera agotados en el pago que consumen el 85 % del presupuesto mensual de error en diez días (dejando solo el 15 % restante, por debajo del umbral del 20 %). La autoautorización se pausa automáticamente y desplaza la capacidad del sprint desde nuevas funcionalidades hacia correcciones de causa raíz de **gestión de problemas**, mejoras de telemetría y refuerzo de reversión hasta estabilizar la fiabilidad del pago.
 
-## Errores habituales
+Al comprobar si una alianza DevOps + ITIL es saludable, audite mensualmente tres hechos operativos:
+1. Porcentaje de entregas estándar del pipeline desplegadas sin demoras de comités manuales manteniendo el SLO del 99,9 %.
+2. Presencia de alertas de monitorización, guías de soporte y scripts probados de reversión dentro de la **Definición de Terminado** de cada sprint.
+3. Porcentaje de causas raíz de incidentes P1/P2 recurrentes incorporadas directamente en el siguiente sprint backlog de ingeniería de producto.
 
-- **Presentar ITIL o DevOps como la opción ganadora.** El ciclo de vida necesita tanto rapidez en la retroalimentación como disciplina de servicio.
-- **Anteponer los comités de cambios en papel a las evidencias de la canalización.** Las decisiones basadas en evidencias son más rápidas y fáciles de auditar.
-- **Entregar compilaciones terminadas al otro equipo.** La responsabilidad debe incluir la operabilidad desde el primer sprint.
-- **Medir únicamente el número de despliegues.** Combine las métricas de entrega con los resultados y la experiencia del servicio.
-- **Dejar que los incidentes queden archivados en los tickets.** La gestión de problemas debe convertir los fallos recurrentes en correcciones del backlog.
+### Hacer real la rendición de cuentas compartida de construir y operar entre sprints
 
-## Enfoque del examen
+Derribar el muro de traspaso exige más que rebautizar a un grupo de operaciones como "DevOps". En el equipo de producto digital, cada sprint de funcionalidades reserva capacidad explícita para la preparación operativa y la ingeniería de fiabilidad:
+- **Operabilidad dentro de la Definición de Terminado**: una funcionalidad de pago no se da por terminada al fusionarse en la rama principal; en esa misma solicitud de cambio deben integrarse alertas de salud automatizadas, guías de soporte actualizadas y un script verificado de reversión.
+- **Revisiones posincidente sin culpas alimentando la gestión de problemas**: cuando un despliegue provoca errores de pago, ingenieros y analistas de soporte celebran una revisión conjunta de 30 minutos dentro de las 48 horas siguientes para aislar causas raíz y añadir pruebas permanentes de regresión al pipeline en lugar de intercambiar culpas en colas separadas.
+- **Cuadro unificado de valor**: responsables de producto y líderes de operaciones revisan juntos la frecuencia de despliegue y el tiempo de entrega junto a la tasa de finalización de pagos, la salud del presupuesto de error y el coste total de soporte por transacción. Revisar ambas mitades juntas evita celebrar 20 despliegues semanales mientras se deteriora en silencio la fiabilidad para el cliente.
 
-- Explique la complementariedad: la rapidez de retroalimentación de DevOps junto con la disciplina de servicio de ITIL.
-- Identifique conexiones concretas: evidencias en los cambios, incidentes en el backlog y objetivos en las pruebas.
-- Prefiera la responsabilidad compartida y los objetivos conjuntos a los muros entre equipos.
-- Relacione la automatización con los resultados gobernados y sus umbrales.
+### Diferenciar opciones similares del examen en itil-7.1
 
-## Resumen
+Los escenarios de examen sobre ITIL con DevOps evalúan la complementariedad y la evidencia automatizada de gobernanza:
+- Descarte opciones que presenten **DevOps como sustituto de ITIL** o que propongan **aprobación manual del CAB para cada commit rutinario de CI/CD**.
+- Prefiera opciones que alimenten **evidencia automatizada de pruebas CI/CD, seguridad y revisión entre pares directamente hacia una habilitación del cambio por niveles de riesgo**, gobernada por **SLO y presupuestos de error**.
+- Elija respuestas que destaquen la **propiedad compartida del ciclo de vida**, la operabilidad integrada (monitorización, guías operativas, reversión) y la **gestión de problemas** conectando causas raíz recurrentes directamente con los backlogs de producto.
 
-- el bloqueo de la publicación del equipo de software Empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Un ciclo de vida, fortalezas complementarias**: ITIL y DevOps se complementan cuando se aplican a lo largo de un mismo ciclo de vida del producto y del servicio.
-- **Dónde se conectan las prácticas**: las prácticas de ITIL se conectan con las rutinas de DevOps en puntos concretos.
-- **La responsabilidad compartida supera los muros entre equipos**: el enfoque de responsabilidad de DevOps significa que los equipos de producto se hacen cargo de los servicios en producción, con la supervisión, los manuales de operaciones y la preparación del soporte ya integrados.
-- **La automatización sirve a resultados gobernados**: la automatización de canalizaciones destaca en tareas mecánicas y repetibles: compilar, probar, desplegar y revertir.
-- Cierre el ticket solo cuando una comprobación reciente confirme que se ha cumplido el objetivo y las evidencias estén anotadas en el registro.
+:::predict Anticipe antes de comprobar: un equipo automatiza el despliegue continuo para lanzar 20 entregas semanales, pero los fallos de pago para clientes se duplican porque el equipo ignoró los presupuestos de error de fiabilidad y omitió paneles de monitorización. ¿Qué mitad de la alianza DevOps + ITIL faltaba?
+**La gobernanza de servicio y objetivos de fiabilidad de ITIL (SLO, presupuestos de error, estándares de operabilidad y retroalimentación de gestión de problemas).** La automatización destaca en la mecánica repetible de compilación y despliegue, mientras que la gobernanza de ITIL define los umbrales de resultado y controles de riesgo que los pipelines automatizados deben demostrar antes de liberar.
+:::
+
+:::warning Antipatrones frecuentes al combinar ITIL y DevOps
+- **Tratar ITIL y DevOps como excluyentes**: ninguno sustituye al otro; ambos fortalecen un mismo ciclo de vida.
+- **Forzar despliegues automatizados de bajo riesgo a pasar por comités mensuales manuales**: consuma la evidencia de pruebas del pipeline para la autorización por niveles de riesgo.
+- **Medir solo el número de despliegues**: una frecuencia alta de publicación sin métricas de resultado y estabilidad para el consumidor mide movimiento, no valor.
+- **Dejar morir los incidentes repetidos en colas de mesa de servicio**: conecte directamente la gestión de problemas con los backlogs de ingeniería de producto.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-7.1 de ITIL Foundation (Version 5)
+- Seleccione siempre la **complementariedad** (ITIL + DevOps trabajando juntos en un único ciclo de vida) frente a la sustitución.
+- Reconozca los engranajes concretos: **evidencia de pipelines CI/CD alimentando la habilitación del cambio**, **SLO y presupuestos de error regulando entregas**, y **datos de incidentes y problemas alimentando backlogs de producto**.
+- Favorezca la **propiedad compartida** con operabilidad integrada (monitorización, guías operativas, reversión) frente a muros de traspaso entre desarrollo y operaciones.
+:::

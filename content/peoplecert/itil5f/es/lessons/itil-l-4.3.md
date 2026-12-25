@@ -1,98 +1,109 @@
 ---
 id: itil-l-4.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.3]
 lang: es
-title: Gobernanza y actividades que la hacen posible
-summary: Explicar la gobernanza, su propósito y las actividades que la hacen posible.
+title: "La gobernanza y sus actividades habilitadoras"
+summary: "Explicar la gobernanza, su propósito y las actividades que la habilitan."
+origin: ai-draft
+sources:
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Auditoría de cumplimiento en una comercializadora regional de energía
+Una auditoría interna en una comercializadora de energía descubre dos años de decisiones regionales descoordinadas: los responsables regionales firmaron contratos independientes con proveedores, concedieron excepciones puntuales a la retención de datos de clientes y autorizaron cambios arriesgados de facturación en fin de semana sin visibilidad central. Cada equipo regional actuó con buena intención, pero el consejo no puede demostrar ante los reguladores quién aceptó el riesgo empresarial total. Restaurar la **gobernanza** exige una dirección clara, umbrales explícitos de decisión y aseguramiento activo sin arrastrar cada ticket operativo rutinario ante un comité ejecutivo.
+:::
 
-Una comercializadora de energía descubre que, durante dos años, los equipos regionales han aprobado sus propios contratos con proveedores, excepciones a la conservación de datos y cambios en los sistemas durante los fines de semana. Cada decisión tenía sentido a nivel local, pero la organización no puede responder quién aceptó el riesgo total ni si los reguladores recibirán una postura coherente. El consejo de administración pide una gobernanza que dirija y supervise sin convertir cada decisión operativa en un asunto de comité, así como las actividades que hagan efectiva esa dirección: políticas, derechos de decisión, revisión del rendimiento y pruebas de auditoría.
+## Evaluar, dirigir y monitorizar: qué posee la gobernanza (y qué no posee)
 
-## Lo que necesita saber
+La **gobernanza** es el sistema mediante el cual una organización es **dirigida y controlada**. Dentro del sistema de valor de ITIL, la gobernanza opera a través de tres deberes esenciales:
+- **Evaluar**: revisar las necesidades de las partes interesadas, las obligaciones normativas, la estrategia y la evidencia actual de desempeño y riesgo.
+- **Dirigir**: asignar responsabilidades, establecer políticas, definir el apetito de riesgo y fijar **derechos de decisión y umbrales** claros.
+- **Monitorizar**: seguir el cumplimiento, los resultados de desempeño y las tendencias de excepciones para comprobar que las políticas funcionan realmente en la práctica.
 
-### La gobernanza dirige, supervisa y rinde cuentas
+De manera crucial, **la gobernanza no es la ejecución operativa diaria**. Cuando un consejo de gobernanza intenta microgestionar tickets rutinarios o aprobar cambios estándar menores, las colas se bloquean y los equipos ocultan el trabajo fuera de los canales oficiales. Por el contrario, cuando la gobernanza desaparece, los equipos locales acumulan riesgo empresarial invisible.
 
-La gobernanza es el medio por el que una organización dirige y controla sus actividades. Establece una dirección alineada con la estrategia, define los derechos y límites de decisión, supervisa el rendimiento y el riesgo, y garantiza la rendición de cuentas. La gobernanza no gestiona las operaciones diarias; confundir la supervisión con la ejecución ralentiza ambas. El problema de la comercializadora es precisamente un fallo de gobernanza: la ejecución local siguió adelante sin problemas, mientras desaparecían la dirección y la rendición de cuentas generales.
+Considere por qué ambos extremos fallaron en la comercializadora regional de energía:
+- Durante los últimos dos años, la ausencia de umbrales claros en el deber de **dirigir** permitió que los responsables regionales firmaran acuerdos sin validar con proveedores y dispensaran localmente reglas de retención de datos de clientes, generando una responsabilidad regulatoria que el consejo ni siquiera podía inventariar.
+- Sin embargo, responder llevando cada compra rutinaria de 500 dólares o cada parche estándar de cortafuegos a la agenda del consejo ejecutivo central provoca un atasco de aprobaciones de varias semanas que empuja a los equipos a fraccionar facturas o trabajar informalmente fuera del sistema.
 
-Clasifique como gobernanza la dirección, los límites y la garantía definidos por el consejo de administración. Clasifique la gestión de un cambio o el cierre de un ticket como ejecución dentro de los límites de la gobernanza.
+Un desempeño eficaz de **evaluar, dirigir y monitorizar** mantiene nítidos la dirección estratégica y los límites de riesgo en lo alto mientras delega la ejecución operativa ágil dentro de salvaguardas acordadas de antemano.
 
-### Las actividades habilitadoras hacen que la gobernanza sea útil
+## Convertir las políticas en realidad operativa mediante actividades habilitadoras y umbrales
 
-La gobernanza funciona mediante actividades habilitadoras: definir estructuras y derechos de decisión, establecer políticas, planificar y priorizar, supervisar el rendimiento, gestionar el riesgo y garantizar que existan pruebas de cumplimiento. Cada actividad necesita una persona responsable y una periodicidad. La priorización conecta la estrategia con la capacidad limitada. La supervisión conecta los resultados con las correcciones. Las actividades de riesgo y cumplimiento conectan la tolerancia al riesgo con las decisiones que se acercan a los límites.
+Las políticas solo orientan la conducta diaria cuando se respaldan en **actividades habilitadoras** concretas y en **umbrales numéricos o de riesgo explícitos** que cualquier equipo puede citar sin llamar a un comité:
 
-En un escenario, busque la actividad habilitadora que falta. Los contratos sin aprobar apuntan a los derechos de decisión. Los hallazgos inesperados apuntan a deficiencias de supervisión o de pruebas.
+| Actividad habilitadora de gobernanza | Pregunta práctica que responde | Control concreto en la comercializadora | Señal de fallo cuando falta |
+|---|---|---|---|
+| **Derechos de decisión y estructuras** | ¿Quién puede decidir en los niveles regional, central y de consejo? | Autoridad regional para cambios estándar; aprobación central para esquemas de facturación; consejo para exposición regulatoria | Aprobaciones imposibles de rastrear y contratos contradictorios |
+| **Políticas y umbrales de riesgo** | ¿Dónde termina la autonomía local y empieza el escalado? | Topes de gasto, límites de retención de datos, presupuestos de error y umbrales de cambio en fin de semana | O cuellos de botella universales o riesgo local invisible |
+| **Planificación y priorización** | ¿Qué demandas reciben financiación y personal escasos? | Priorización de cartera vinculada al riesgo normativo y de cliente | Proyectos locales favoritos que dejan sin recursos el cumplimiento obligatorio |
+| **Monitorización y aseguramiento** | ¿Se respetan los límites y generan los resultados previstos? | Revisión mensual conjunta de resultados, registros de excepciones y evidencia de auditoría | Fracasos inesperados en auditorías regulatorias |
+| **Aprendizaje de políticas y umbrales** | ¿Han quedado nuestras salvaguardas desconectadas de la realidad? | Revisiones programadas de umbrales activadas por patrones repetidos de excepciones | Salvaguardas obsoletas que los equipos rodean en silencio |
 
-### Los umbrales hacen operativa la gobernanza
+## Equilibrar libertad y control mediante el escalado basado en el riesgo
 
-La gobernanza se hace efectiva mediante umbrales: límites de gasto, niveles de riesgo, presupuestos de error y condiciones de escalado que cualquiera pueda citar sin llamar a un comité. Por debajo del umbral, los equipos actúan y aprenden. Por encima, los foros definidos deciden con rapidez y con las pruebas adecuadas. Los umbrales evitan tanto la microgestión como la dejación de responsabilidades. La ausencia de umbrales explica un patrón habitual en las revisiones: muchas personas informadas, nadie autorizado y decisiones que llegan después del daño.
-
-En los escenarios, busque la cifra o la condición que obliga a escalar. Sin umbrales, la gobernanza se queda en comentarios.
-
-### La gobernanza revisa sus propios umbrales
-
-Los umbrales envejecen. Un límite de gasto establecido cuando los proyectos eran pequeños puede bloquear el trabajo normal años después, mientras que un umbral de riesgo redactado antes de una nueva normativa puede permitir comportamientos que la organización ya no acepta. Las revisiones periódicas de gobernanza eliminan umbrales obsoletos, añaden los que faltan y comprueban que las vías de escalado sigan llegando a personas con autoridad para decidir. Si nunca se revisa, la gobernanza pasa de habilitar a convertirse en arqueología que los equipos esquivan.
-
-Programe las revisiones de los umbrales con la misma seriedad que las auditorías. Las salvaguardas obsoletas son peores que no tener ninguna porque generan una falsa confianza.
-
-### La gobernanza equilibra la libertad y el control
-
-Una buena gobernanza concede libertad operativa dentro de límites explícitos y reserva las excepciones para quienes toman decisiones y rinden cuentas por ellas. Una gobernanza insuficiente produce el patrón de la comercializadora, con compromisos locales invisibles. Una gobernanza excesiva crea colas en las que cada pequeña decisión espera la aprobación de la dirección. El equilibrio depende del riesgo: el trabajo rutinario dentro de la política sigue adelante con libertad, los casos límite se escalan con pruebas y los patrones de excepciones activan una revisión de la política.
-
-Elija el escalado basado en el riesgo, en lugar de la aprobación universal o la libertad sin límites. Las opciones del examen favorecen la vía intermedia, con límites definidos y responsables de las excepciones.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizar. Vuelva a abrir el registro del ticket del restablecimiento de la gobernanza de la comercializadora y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión rápida, pero fallarán en la siguiente auditoría o incidencia. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que la persona responsable y los recuentos actuales de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tenga responsable. Anote la fuente exacta que consultó, la fecha y el campo que demostró que el cambio tuvo éxito, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Ese hábito convierte una respuesta plausible en pruebas, y las pruebas son lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Diseñe el restablecimiento de la gobernanza de la comercializadora con derechos de decisión, límites y una periodicidad de garantía.
-
-1. Haga un inventario de las aprobaciones locales existentes y clasifique cada una según el riesgo, el coste y la exposición normativa.
-2. Publique los derechos de decisión: qué pueden decidir las regiones por su cuenta, qué requiere consentimiento central y qué se reserva el consejo de administración.
-3. Establezca límites de política para los contratos, las excepciones a la conservación de datos y los cambios de fin de semana, con responsables de las excepciones identificados.
-4. Cree una revisión mensual del rendimiento y el riesgo que examine conjuntamente los resultados, las excepciones y las pruebas de auditoría.
-5. Canalice las excepciones repetidas hacia la revisión de la política, para que los límites aprendan en lugar de limitarse a bloquear.
-6. Registre cada decisión reservada en el registro de gobernanza, con su justificación y fecha de revisión.
+Una buena gobernanza concede a los equipos **autonomía ágil por debajo del umbral** y **escalado ágil y respaldado por evidencia por encima del umbral**:
+- **Por debajo del umbral**: el trabajo rutinario dentro de la política avanza de inmediato sin esperar a comités superiores.
+- **Por encima del umbral**: los casos límite escalan hacia una persona propietaria designada de excepciones con justificación documentada y fecha de caducidad.
+- **Excepciones repetidas**: cuando una misma política genera excepciones legítimas frecuentes, la gobernanza trata ese patrón como retroalimentación para **revisar y actualizar el propio umbral**, en lugar de forzar soluciones alternativas permanentes.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+Energy retailer governance reset:
+- Decision tiers:    Regional (standard ops) | Central (billing/vendor > $50k) | Board (statutory/data)
+- Exception rule:    Named exception owner + documented risk + mandatory 90-day expiry review
+- Threshold hygiene: Semi-annual audit retiring stale limits and adding new regulatory rules
 ```
 
-El restablecimiento recupera la dirección sin centralizar todas las decisiones. Las regiones mantienen la agilidad dentro de los límites publicados. Las excepciones cuentan con responsables y pruebas. Las excepciones repetidas muestran a la política cómo ha cambiado la realidad, lo que mantiene la legitimidad de la gobernanza y evita que se convierta en una mera puesta en escena.
+### Auditar si el marco de gobernanza restablecido funciona en la práctica
 
-| Elemento de gobernanza | Pregunta a la que responde | Fallo si falta |
-|---|---|---|
-| Dirección | ¿Hacia dónde nos dirigimos? | Los planes locales divergen |
-| Derechos de decisión | ¿Quién puede decidir qué? | Aprobaciones imposibles de rastrear |
-| Límites y políticas | ¿Qué libertad existe? | Acumulación oculta de riesgos |
-| Supervisión y garantía | ¿Funciona conforme a la normativa? | Hallazgos inesperados en auditorías |
+Publicar una tabla de decisión en tres niveles no demuestra que la gobernanza sea saludable. Noventa días después de entrar en vigor el restablecimiento en la comercializadora de energía, la persona responsable de aseguramiento interno comprueba cuatro puntos de prueba operativa:
+1. **Prueba de claridad de umbrales**: seleccione una muestra de cinco responsables regionales y confirme que cada uno puede enunciar el límite de 50.000 dólares para proveedores, la frontera de aprobación de facturación en fin de semana y la ruta de escalado de retención de datos sin adivinar.
+2. **Higiene del registro de excepciones**: inspeccione las excepciones activas para confirmar que cada entrada cuenta con una persona propietaria del riesgo designada, un control compensatorio documentado y una fecha firme de caducidad a 90 días, cerrando o renovando formalmente las vencidas en lugar de prorrogarlas en silencio.
+3. **Velocidad por debajo del umbral**: mida el tiempo de ciclo de los cambios regionales estándar rutinarios para verificar que la supervisión central no ralentizó las operaciones diarias de bajo riesgo.
+4. **Bucle de retroalimentación hacia la política**: revise si alguna política generó cinco o más excepciones legítimas en un trimestre; de ser así, active una revisión del umbral en lugar de castigar a los equipos por operar bajo reglas desajustadas.
 
-## Errores habituales
+### Diseñar niveles prácticos de decisión para proveedores, facturación y datos
 
-- **Confundir la gobernanza con las operaciones.** Una supervisión que gestiona tareas ralentiza la ejecución y difumina la rendición de cuentas.
-- **Aprobarlo todo de forma centralizada.** Las colas universales enseñan a los equipos a ocultar sus decisiones.
-- **Establecer límites sin responsables.** En pocas semanas, las excepciones sin responsable se convierten en la política real.
-- **Supervisar sin consecuencias.** Las revisiones que nunca cambian los límites ni la financiación son una puesta en escena.
-- **Ignorar las excepciones repetidas.** Los patrones indican que la realidad ha superado a la política.
+Observe cómo el modelo de umbrales en tres niveles frena los cuellos de botella mientras protege la rendición de cuentas empresarial en el trabajo diario:
+- **Nivel regional (autonomía local ágil)**: aprueba actualizaciones rutinarias de tarifas, avisos estándar a clientes y renovaciones de proveedores por debajo de 50.000 dólares dentro de los términos contractuales preacordados, manteniendo el servicio diario ágil sin colas centrales.
+- **Nivel central (control de riesgo interregional)**: revisa modificaciones en el esquema de facturación, contratos multirregionales de proveedores superiores a 50.000 dólares y ventanas de mantenimiento en fin de semana con riesgo de interrupción para clientes, asegurando una valoración coherente del riesgo entre regiones.
+- **Nivel de consejo ejecutivo (riesgo legal y corporativo)**: fija los estándares de retención de datos, aprueba concesiones de cumplimiento normativo y revisa tendencias semestrales de auditoría en lugar de leer tickets rutinarios.
 
-## Enfoque del examen
+Combinar umbrales explícitos con una caducidad de excepciones a 90 días devuelve los riesgos a la vista antes de que los atajos temporales se conviertan en hábitos permanentes sin responsable. Además, seguir qué políticas generan excepciones repetidas indica al equipo central de aseguramiento dónde las directrices han quedado poco realistas bajo carga operativa máxima, permitiendo actualizar los umbrales de forma deliberada en lugar de erosionar la confianza con rodeos silenciosos.
 
-- Diferencie la dirección y supervisión de la gobernanza de la ejecución operativa.
-- En las respuestas sobre gobernanza, indique los derechos de decisión, los límites de la política y las personas responsables de las excepciones.
-- Aplique el escalado basado en el riesgo dentro de límites claros.
-- Cierre el ciclo entre las pruebas de supervisión y el aprendizaje de las políticas.
+### Diferenciar opciones similares del examen en itil-4.3
 
-## Resumen
+Las preguntas de examen sobre gobernanza evalúan la frontera entre **dirección y supervisión** frente a **ejecución diaria**, así como la adaptación de los umbrales con el tiempo:
+- Asigne la fijación del apetito de riesgo, los derechos de decisión, las políticas y el aseguramiento del cumplimiento a la **gobernanza** (**evaluar, dirigir, monitorizar**), y asigne la entrega del trabajo rutinario dentro de esos límites a los equipos operativos.
+- Descarte respuestas que propongan o bien aprobación del consejo central para cada cambio operativo menor, o bien autonomía local ilimitada sin umbrales de escalado.
+- Prefiera respuestas que combinen **niveles claros de escalado basados en riesgo**, **excepciones documentadas con plazo limitado y propietarios designados**, y **revisiones periódicas de políticas y umbrales** informadas por patrones de excepciones.
 
-- el restablecimiento de la gobernanza de la comercializadora: empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **La gobernanza dirige, supervisa y rinde cuentas**: La gobernanza es el medio por el que una organización dirige y controla sus actividades.
-- **Las actividades habilitadoras hacen que la gobernanza sea útil**: La gobernanza funciona mediante actividades habilitadoras: definir estructuras y derechos de decisión, establecer políticas, planificar y priorizar, supervisar el rendimiento, gestionar el riesgo y garantizar que existan pruebas de cumplimiento.
-- **Los umbrales hacen operativa la gobernanza**: La gobernanza se hace efectiva mediante umbrales: límites de gasto, niveles de riesgo, presupuestos de error y condiciones de escalado que cualquiera pueda citar sin llamar a un comité.
-- **La gobernanza revisa sus propios umbrales**: Los umbrales envejecen.
-- **La gobernanza equilibra la libertad y el control**: Una buena gobernanza concede libertad operativa dentro de límites explícitos y reserva las excepciones para quienes toman decisiones y rinden cuentas por ellas.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y las pruebas queden anotadas en el registro.
+:::predict Anticipe antes de comprobar: tras descubrir una auditoría contratos regionales no autorizados, un ejecutivo propone exigir que el consejo central apruebe personalmente cada compra de TI y cada solicitud de cambio superior a 500 dólares. ¿Por qué esta medida incumple los principios de gobernanza de ITIL?
+**Confunde la supervisión de gobernanza con la ejecución operativa.** Forzar decisiones rutinarias de bajo riesgo a pasar por un consejo central crea graves colas de aprobación, frena la entrega de valor e incentiva a los equipos a eludir los controles. Una gobernanza eficaz utiliza **umbrales basados en riesgo** que otorgan libertad local dentro de límites claros y reservan la revisión central para el riesgo material.
+:::
+
+:::warning Modos de fallo de la gobernanza
+- **Confundir supervisión con ejecución**: los consejos dirigen, fijan límites y monitorizan; los equipos operativos entregan dentro de esos límites.
+- **Redactar políticas sin umbrales**: las directrices vagas ("tengan cuidado con los datos") dejan a todo el mundo sin saber cuándo es obligatorio escalar.
+- **Dejar los umbrales sin revisar durante años**: los límites desactualizados o asfixian la operación normal o no bloquean nuevos riesgos normativos.
+- **Ignorar excepciones repetidas**: las excepciones frecuentes señalan una política obsoleta que requiere actualización, no meros sermones más estrictos.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-4.3 de ITIL Foundation (Version 5)
+- Separe la **gobernanza** (evaluar, dirigir, monitorizar, fijar derechos de decisión y límites) de la **ejecución operativa**.
+- Busque **escalado basado en riesgo**, **umbrales explícitos** y **propietarios designados de excepciones** en lugar de aprobación central universal o libertad local absoluta.
+- Reconozca que la gobernanza debe **monitorizar y revisar sus propios umbrales** utilizando tendencias de excepciones y evidencia de auditoría.
+:::

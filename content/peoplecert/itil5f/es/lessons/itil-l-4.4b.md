@@ -1,99 +1,106 @@
 ---
 id: itil-l-4.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: es
-title: Métricas de la cadena de valor y sus indicadores
-summary: Explique los indicadores de la cadena de valor que demuestran el flujo, los
-  resultados y la mejora.
+title: "Actividades y métricas de la cadena de valor"
+summary: "Explicar las métricas de la cadena de valor que demuestran flujo, resultado y mejora."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Cuello de botella de 40 días en la concesión de hipotecas
+Una entidad hipotecaria evalúa a cada departamento interno según su producción local: el personal de admisión cuenta solicitudes registradas, los analistas de riesgo cuentan expedientes revisados y los agentes telefónicos cuentan llamadas atendidas. Todos los equipos cumplen su objetivo mensual en verde, pero los compradores siguen esperando **40 días naturales** por una oferta hipotecaria, los expedientes incompletos rebotan una y otra vez entre equipos y los solicitantes abandonan sus peticiones tras semanas de silencio. Medir correctamente una cadena de valor requiere **métricas de flujo de extremo a extremo, calidad, resultado, coste y experiencia leídas en pares equilibrados**.
+:::
 
-Una entidad hipotecaria mide a cada equipo por su producción local: solicitudes tramitadas, llamadas atendidas y documentos reclamados. El tiempo total desde la solicitud hasta la oferta sigue siendo de cuarenta días, el retrabajo circula entre equipos y quienes solicitan una hipoteca abandonan el proceso, que describen como silencioso. La responsable de calidad propone indicadores de cadena que sigan una solicitud de principio a fin: tiempo de flujo, corrección a la primera, demora en las transferencias, éxito de los resultados y coste por oferta satisfactoria, revisados conjuntamente cada mes.
+## Por qué las métricas de flujo de extremo a extremo revelan lo que ocultan los KPI locales
 
-## Qué necesita saber
+Sumar los tiempos locales de procesamiento casi siempre oculta el verdadero cuello de botella en el trabajo intelectual: el **tiempo de espera entre traspasos** suele superar con creces al tiempo activo de trabajo dentro de cada equipo.
 
-### Los indicadores de flujo revelan el comportamiento del sistema
+| Familia de métricas | Métrica específica | Qué mide | Señal en la entidad hipotecaria |
+|---|---|---|---|
+| **Flujo** | **Tiempo de flujo integral** y **demora en traspasos** | Total de días transcurridos desde la entrada de la solicitud hasta la oferta, separando la espera en cola del trabajo activo | 40 días transcurridos, de los cuales 31 días corresponden a esperas entre equipos |
+| **Calidad** | **Exactitud a la primera** | Porcentaje de expedientes que superan cada traspaso con limpieza, sin rebotes ni retrabajo | Alta tasa de devolución por faltas de justificantes de ingresos detectadas solo en riesgos |
+| **Resultado y coste** | **Tasa de finalización** y **coste por oferta exitosa** | Coste total real (incluidas llamadas de seguimiento y retrabajo) dividido por ofertas completadas | Un procesamiento económico por paso oculta un enorme esfuerzo desperdiciado en expedientes fallidos o abandonados |
+| **Experiencia** | **Tasa de abandono** y **quejas por silencio** | Evidencia conductual de cómo viven realmente la espera los solicitantes | Los solicitantes desisten en silencio durante vacíos de información de 14 días en análisis de riesgos |
 
-El tiempo de flujo mide el tiempo transcurrido desde que entra la demanda hasta que se entrega el resultado. La corrección a la primera cuenta los elementos que superan cada transferencia sin ser devueltos. La demora en las transferencias aísla el tiempo de espera entre actividades del tiempo de trabajo dedicado a ellas. En conjunto, estos indicadores localizan colas y retrabajos que las cifras de producción local ocultan. En el caso hipotecario, los equipos rápidos aún pueden formar parte de una cadena lenta cuando los documentos esperan días entre ellos.
+## Conectar las medidas de equipo hacia arriba mediante árboles de métricas
 
-Dé prioridad al tiempo de flujo integral frente a la suma de los tiempos de tramitación locales. En las cadenas de valor administrativas, la espera suele representar la mayor parte del tiempo transcurrido.
+Una métrica de actividad aislada (como "llamadas atendidas por hora") invita a manipular el indicador: los agentes despachan con prisa al solicitante sin resolver su duda, elevando el volumen de llamadas mientras aumentan las rellamadas y el abandono.
 
-### Los indicadores de resultados evitan el fracaso disfrazado de actividad
+Construya un **árbol de métricas** que trace cada indicador de equipo directamente hacia arriba hasta un resultado del consumidor:
+- La calidad de entrada del equipo (precisión de la lista de control de admisión) reduce los rebotes desde análisis de riesgos, lo que acorta el tiempo de flujo integral, eleva las **ofertas hipotecarias puntuales** y rebaja el **coste por oferta exitosa**.
+- Las notificaciones claras de hitos desde análisis de riesgos hacia los solicitantes eliminan los silencios de 14 días, reducen las llamadas repetidas de consulta y evitan abandonos a mitad de solicitud.
+- Si una métrica de equipo propuesta no puede conectarse lógicamente hacia arriba con un resultado del consumidor, mide movimiento, no valor.
 
-La tasa de finalización, la calidad de los resultados y la experiencia de quienes reciben el servicio muestran si la actividad generó valor. El coste por resultado satisfactorio evita celebrar un procesamiento barato de elementos que después fracasan. La tasa de abandono refleja el criterio de quienes reciben el servicio mediante su comportamiento. Un conjunto de indicadores sin medidas de resultados recompensa a los departamentos por desplazar el trabajo de un lado a otro mientras quienes solicitan una hipoteca esperan en silencio.
+Observe por qué sustituir "llamadas atendidas por hora" por un árbol de métricas cambia de inmediato la conducta diaria en los equipos. Cuando el personal de admisión sabe que su métrica compartida conecta con la **tasa de aprobación a la primera en riesgos**, detecta los justificantes de ingresos que faltan antes de pasar el expediente, en lugar de empujar carpetas incompletas al otro lado de la mesa para cumplir una cuota diaria de registros.
 
-Combine cada indicador de productividad con uno de resultados. La velocidad sin éxito es movimiento, no progreso.
+## Revisar siempre las métricas en pares equilibrados con responsables designados
 
-### Los árboles de indicadores conectan las medidas de los equipos con los resultados
+Los indicadores únicos estrella distorsionan inevitablemente el comportamiento. Una gobernanza madura revisa **pares compensatorios** juntos con una cadencia fija y una persona responsable designada por cada métrica:
+- **Velocidad** emparejada con **calidad** (tiempo de flujo integral junto a exactitud a la primera).
+- **Coste** emparejado con **resultado** (gasto por paso de proceso junto a coste total por oferta exitosa).
+- **Capacidad de proceso** emparejada con **experiencia** (expedientes tramitados junto a abandono de solicitantes y llamadas repetidas de estado).
 
-Los indicadores de actividad individual inducen a error cuando no están vinculados a los resultados. Un árbol de indicadores conecta medidas del equipo, como la frecuencia de despliegue o el tiempo hasta la primera respuesta, con resultados del servicio, como la finalización de tareas, las puntuaciones de experiencia y el coste por resultado. Cada nivel explica el siguiente, de modo que se hacen visibles cuanto antes las mejoras locales que perjudican los resultados. Las personas responsables de cada nivel revisan conjuntamente su rama y la rama de resultados.
-
-Siga cualquier indicador hacia arriba. Si no puede vincularse con un resultado para quienes reciben el servicio, mide movimiento, no progreso.
-
-### Revise los indicadores por pares, nunca de forma aislada
-
-La revisión por pares evita las distorsiones habituales. Los indicadores de velocidad se leen junto a los de calidad, el coste junto a los resultados y la actividad junto a la experiencia. Así, una mejora conseguida a costa del indicador asociado no puede pasar inadvertida. Las reuniones de revisión que presentan una sola cifra destacada enseñan a los equipos a optimizar esa cifra. Las que presentan pares equilibrados, con objetivos y tendencias, enseñan a optimizar el servicio. Adoptar el hábito de emparejar indicadores cuesta poco y cambia el comportamiento en cuestión de semanas.
-
-No acepte nunca un indicador presentado sin su contrapartida equilibradora. Pregunte qué podría estar perjudicando la cifra destacada sin que se vea.
-
-### Los conjuntos de indicadores necesitan equilibrio y responsables
-
-Un conjunto útil de indicadores de cadena equilibra flujo, calidad, resultados, coste y experiencia; asigna una persona responsable a cada indicador y establece una cadencia de revisión que permita actuar basándose en pruebas. Un exceso de indicadores dispersa la atención, mientras que un único indicador principal invita a manipular las cifras. En las reuniones de revisión se deben analizar los indicadores en conjunto, rastrear las variaciones hasta las transferencias y asignar las mejoras a los eslabones de la cadena, no solo al esfuerzo de los equipos.
-
-En las opciones del examen, elija el conjunto equilibrado de indicadores con responsables identificados en lugar de la única cifra impresionante. La resistencia a la manipulación es una característica de diseño, no una consideración posterior.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizar. Vuelva a abrir el registro del ticket correspondiente al conjunto de indicadores de la cadena hipotecaria y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión rápida, pero fallarán en la siguiente auditoría o ante el siguiente incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro de quien recibe el servicio sigue apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que la persona responsable y el recuento actual de pasos siguen coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunta a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta que consultó, la fecha y el campo que demostró el éxito, para que una persona revisora pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en pruebas, y las pruebas son lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Elabore el conjunto de indicadores de la cadena hipotecaria y realice la primera revisión mensual a partir del seguimiento de una solicitud.
-
-1. Siga de principio a fin cincuenta solicitudes recientes y registre el tiempo de flujo por actividad y transferencia.
-2. Cuente las devoluciones y el retrabajo en cada transferencia e indique la causa del defecto con palabras sencillas.
-3. Calcule el coste por oferta satisfactoria, incluido el trabajo de seguimiento que absorben los equipos de llamadas.
-4. Añada pruebas sobre la experiencia de quienes solicitan una hipoteca: puntos de abandono, quejas por falta de comunicación y comentarios de las encuestas.
-5. Asigne una persona responsable a cada indicador y acuerde el umbral que activa una acción a nivel de cadena.
-6. Realice una revisión mensual y financie primero la solución de la mayor demora en una transferencia, antes de aumentar la capacidad local.
+Al revisar la traza hipotecaria mensual, financie primero la corrección de la **mayor espera en traspaso o bucle de retrabajo**, en lugar de contratar personal extra en un equipo local ya veloz. Incorporar cuatro analistas de riesgos adicionales cuando 31 de los 40 días se consumen esperando en colas de admisión y rebotes aporta una mejora casi nula al consumidor mientras encarece cada oferta completada.
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+Balanced mortgage value-chain scorecard (reviewed monthly):
+- Flow:       End-to-end days (Target <= 15d) | Handoff wait share (Target < 35%)
+- Quality:    First-time-right intake -> underwriting pass rate (Target >= 90%)
+- Outcome:    Cost per completed offer (includes rework + call chasing)
+- Experience: Applicant abandonment rate + zero-update gaps > 3 business days
 ```
 
-El conjunto de indicadores cambia la conversación: pasa del esfuerzo de los equipos al comportamiento de la cadena. Quienes solicitan una hipoteca experimentan un único flujo, así que la entidad ahora gestiona un único flujo. La solución de la mayor demora recibe financiación antes que la contratación local porque las pruebas muestran que la espera, y no el trabajo, es lo que más influye en los cuarenta días. El coste por oferta satisfactoria impide que el retrabajo barato se presente como eficiencia.
+### Auditar el cuadro de mando hipotecario en la revisión mensual de la cadena de valor
 
-| Familia de indicadores | Pregunta a la que responde | Señal hipotecaria |
-|---|---|---|
-| Flujo | ¿Cuánto se tarda de principio a fin? | Cuarenta días, con predominio de la espera |
-| Calidad | ¿Cuánto se devuelve? | Retrabajo entre equipos |
-| Resultados y coste | ¿Qué se consigue y a qué coste? | Coste por oferta satisfactoria |
-| Experiencia | ¿Qué experiencia ofrece? | Abandono y quejas por falta de comunicación |
+Durante la revisión mensual de la cadena de valor, la persona propietaria del flujo hipotecario verifica tres vínculos operativos en lugar de celebrar casillas verdes aisladas por departamento:
+1. **Descomposición espera frente a trabajo**: tome una muestra de veinte ofertas cerradas y separe las horas activas de tramitación de los días en cola entre admisión, riesgos y cierre legal. Cualquier cola que supere el 35 % del tiempo total transcurrido recibe prioridad inmediata.
+2. **Contabilidad del coste de retrabajo**: incluya las horas del centro de llamadas reclamando documentación y las revisiones repetidas de expedientes devueltos dentro del **coste por oferta completada**, de modo que métricas baratas por paso no oculten el desperdicio aguas abajo.
+3. **Propiedad de la acción**: confirme que cada par compensatorio en rojo o ámbar cuenta con una persona responsable designada, un experimento financiado y una fecha objetivo, en lugar de quedar como mero comentario pasivo.
 
-## Errores habituales
+### Frenar la manipulación de métricas entre admisión, riesgos y agentes telefónicos
 
-- **Sumar los tiempos de tramitación locales.** Ese cálculo omite las colas entre actividades.
-- **Celebrar solo la productividad.** Desplazar elementos de un lado a otro aún puede impedir que se alcance el resultado.
-- **Usar un único indicador principal.** Las medidas aisladas invitan a manipular las cifras y ocultan la pérdida de calidad.
-- **Revisar indicadores sin responsables.** Las variaciones sin responsable se convierten en comentarios mensuales.
-- **Ignorar el abandono.** Quienes solicitan una hipoteca manifiestan su opinión sobre la experiencia antes de que los responsables lean las encuestas.
+Observe qué ocurre cuando la dirección implanta pares de métricas equilibrados en toda la cadena de valor hipotecaria:
+- Antes, los agentes telefónicos cortaban las llamadas rápido para cumplir una cuota de "tiempo medio de atención", haciendo que los clientes inquietos llamaran tres veces la misma semana. Emparejar el volumen de llamadas con la **tasa de rellamadas de estado** y los **vacíos sin actualización superiores a 3 días hábiles** premia de inmediato dar respuestas completas y tranquilizadoras en la primera llamada.
+- Antes, admisión pasaba solicitudes incompletas para cumplir cuotas diarias de registro, inundando a riesgos con carpetas inutilizables. Emparejar el volumen de admisión con la **tasa de aprobación a la primera** desplaza el esfuerzo hacia detectar documentos faltantes en la entrada, recortando la espera total del solicitante de 40 días hacia el objetivo de 15 días sin contratar más analistas de riesgos.
+- Antes, riesgos solo medía "expedientes tocados al día", ocultando las devoluciones. Emparejar el recuento de revisiones con el **coste por oferta completada** expone el coste del retrabajo y mantiene cada paso orientado a ofertas hipotecarias cerradas y exactas.
 
-## Enfoque del examen
+En cada caso, asignar un único propietario designado por métrica impide que los cuadros equilibrados se conviertan en gráficos sin responsable. Cuando la **tasa de aprobación a la primera** cae por debajo del 90 %, el responsable de admisión asume probar un aviso de comprobación más claro antes de la siguiente revisión mensual, en vez de discutir sobre la rapidez de riesgos.
 
-- Mida conjuntamente el tiempo de flujo, la demora en las transferencias y la corrección a la primera.
-- Combine la productividad con los resultados y el coste por resultado satisfactorio.
-- Equilibre flujo, calidad, coste y experiencia con responsables identificados para cada indicador.
-- Financie la solución de la mayor demora de la cadena antes de añadir capacidad local.
+### Diferenciar opciones similares del examen en itil-4.4b
 
-## Resumen
+Las preguntas de examen sobre métricas de la cadena de valor evalúan si usted detecta KPI locales engañosos y diseña una gobernanza de flujo equilibrada:
+- Prefiera el **tiempo de flujo integral transcurrido** (separando la espera en cola del trabajo activo) y la **exactitud a la primera** frente a la suma de estimaciones internas de procesamiento por equipo.
+- Descarte objetivos de métrica única (como llamadas por hora, tickets cerrados o solicitudes registradas) en favor de **pares equilibrados** que combinen velocidad, calidad, coste por resultado y experiencia del consumidor.
+- Trace los KPI locales hacia arriba mediante un **árbol de métricas** hasta los resultados del consumidor e invierta en la **restricción medida de cola o retrabajo**, no en un paso local ya veloz.
 
-- el conjunto de indicadores de la cadena hipotecaria Empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Los indicadores de flujo revelan el comportamiento del sistema**: El tiempo de flujo mide el tiempo transcurrido desde que entra la demanda hasta que se entrega el resultado.
-- **Los indicadores de resultados evitan el fracaso disfrazado de actividad**: La tasa de finalización, la calidad de los resultados y la experiencia de quienes reciben el servicio muestran si la actividad generó valor.
-- **Los árboles de indicadores conectan las medidas de los equipos con los resultados**: Los indicadores de actividad individual inducen a error cuando no están vinculados a los resultados.
-- **Revise los indicadores por pares, nunca de forma aislada**: La revisión por pares evita las distorsiones habituales.
-- **Los conjuntos de indicadores necesitan equilibrio y responsables**: Un conjunto útil de indicadores de cadena equilibra flujo, calidad, resultados, coste y experiencia, asigna una persona responsable a cada indicador y establece una cadencia de revisión que permita actuar basándose en pruebas.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y las pruebas estén anotadas en el registro.
+:::predict Anticipe antes de comprobar: análisis de riesgos contrata a cuatro analistas adicionales y reduce su revisión interna activa de 2 días a 1 día, pero el plazo total hipotecario apenas baja de 40 días a 39 días. ¿Qué métrica habría evitado financiar el cuello de botella equivocado?
+**El tiempo de flujo integral desglosado por demora en traspasos y tasa de retrabajo.** Como más de 30 días se consumían esperando en colas de traspaso y devolviendo expedientes incompletos entre admisión y riesgos, añadir capacidad a un paso local de 2 días apenas redujo la espera de 40 días del consumidor.
+:::
+
+:::warning Trampas de diseño de métricas en cadenas de valor
+- **Sumar tiempos locales de tarea como velocidad total**: la espera en cola entre departamentos desaparece salvo que mida el tiempo real transcurrido.
+- **Dirigir mediante un único KPI titular**: cualquier cifra única sin contrapeso acaba manipulándose a costa de la calidad, el coste o la confianza del usuario.
+- **Financiar contrataciones locales antes de mapear traspasos**: añadir plantilla en un paso que no es cuello de botella eleva el coste sin acelerar resultados para el consumidor.
+- **Revisar métricas sin propietarios designados ni disparadores de acción**: los gráficos sin responsable se vuelven comentario mensual en lugar de motor de mejora.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-4.4 sobre métricas de ITIL Foundation (Version 5)
+- Mida el **tiempo de flujo integral**, la **demora en traspasos** y la **exactitud a la primera** para sacar a la luz colas y retrabajo ocultos.
+- Empareje siempre **capacidad/velocidad** con **calidad, resultado, coste por resultado exitoso y experiencia** para evitar la manipulación de indicadores.
+- Trace los KPI locales de equipo hacia arriba mediante un **árbol de métricas** hasta resultados del consumidor y asigne **propietarios designados** a cada métrica.
+:::

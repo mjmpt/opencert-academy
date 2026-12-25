@@ -1,92 +1,113 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: es
-title: Prácticas de gestión y guías de prácticas
-summary: Explique las prácticas de gestión, las guías de prácticas y cómo adoptarlas
-  localmente.
+title: "Prácticas de gestión y guías de práctica"
+summary: "Explicar las prácticas de gestión, las guías de práctica y su adopción en el contexto local."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Estandarización operativa en múltiples depósitos
+Una organización nacional de instalaciones gestiona caídas, investigaciones de causa raíz y cambios de mantenimiento mediante hábitos informales no escritos transmitidos por coordinadores veteranos de cada depósito. Cuando un coordinador experto se jubila, la calidad de respuesta cae de golpe, los nuevos ingresos improvisan pasos distintos en los tickets y los auditores de cumplimiento no encuentran evidencia coherente entre depósitos. Pasar de hábitos personales frágiles a capacidad organizativa fiable exige adoptar **prácticas de gestión de ITIL** usando las **guías de práctica oficiales**, adaptadas con criterio a la realidad local.
+:::
 
-Un equipo de instalaciones gestiona incidentes, revisa problemas y aprueba cambios siguiendo prácticas locales respetadas que nadie ha documentado. Cuando se marcha una persona coordinadora con experiencia, la calidad de la respuesta varía de un depósito a otro, las nuevas incorporaciones se inventan los pasos y los auditores preguntan qué práctica probada sigue cada equipo. La persona responsable de operaciones quiere adoptar prácticas de gestión mediante guías oficiales, adaptarlas al contexto local y medir los resultados, en lugar de limitarse a comprobar que existen documentos.
+## Qué es en realidad una práctica de gestión
 
-## Lo que necesita saber
+Una **práctica de gestión** es un conjunto de recursos organizativos (personas capacitadas, procesos y procedimientos definidos, herramientas, información, reglas con socios y medidas de resultado) diseñado para ejecutar trabajo recurrente y lograr un objetivo específico de forma coherente.
 
-### Las prácticas son formas de trabajar probadas
+Dado que una práctica abarca las cuatro dimensiones en lugar de ser solo un diagrama en PDF:
+- La **gestión de incidentes** restaura de forma fiable la operación normal del servicio con rapidez.
+- La **gestión de problemas** reduce la probabilidad y el impacto de incidentes recurrentes identificando causas raíz y gestionando soluciones temporales y errores conocidos.
+- La **habilitación del cambio** maximiza los cambios de servicio exitosos mientras controla el riesgo.
+- La **gestión de niveles de servicio**, la **gestión de proveedores** y la **mejora continua** poseen cada una resultados recurrentes diferenciados en todo el sistema de valor.
 
-Una práctica de gestión es un conjunto de recursos, capacidades y formas de trabajar de la organización que han demostrado producir un tipo de resultado. Las prácticas abarcan áreas como la gestión de incidentes, la gestión de problemas, la habilitación del cambio, la gestión de niveles de servicio, la mejora continua y la gestión de proveedores. El valor de una práctica reside en una capacidad reutilizable: personas formadas, procedimientos acordados, herramientas y medidas que otro equipo puede adoptar sin tener que volver a descubrir cada aprendizaje. Las costumbres locales por sí solas son frágiles porque desaparecen cuando se marcha quien las conoce.
+Cuando una organización depende únicamente de héroes individuales sin documentar, la capacidad sale por la puerta cada vez que un empleado cambia de puesto. En la organización de instalaciones con varios depósitos, convertir el conocimiento tácito de los coordinadores en una práctica real de gestión exige equipar las **cuatro dimensiones** en torno a cada práctica:
+- **Organizaciones y personas**: designar una persona **propietaria de la práctica** responsable por cada práctica y formar a los coordinadores de depósito en reglas compartidas de triaje y escalado.
+- **Información y tecnología**: configurar clasificación obligatoria de tickets, campos de errores conocidos y registros de riesgo de cambio dentro de la plataforma compartida de servicio en lugar de cuadernos privados.
+- **Socios y proveedores**: alinear a los contratistas externos de mantenimiento exactamente con las mismas definiciones de prioridad de incidentes y ventanas de aviso de cambio utilizadas por los depósitos internos.
+- **Flujos de valor y procesos**: integrar procedimientos ágiles de una página directamente en los flujos de despacho de cada depósito para capturar evidencia como parte del trabajo diario, sin reconstruirla semanas después para auditoría.
 
-Denomine la práctica según el resultado que produce de forma fiable. Si un escenario describe un caos recurrente en la gestión de incidentes, normalmente falta adoptar una práctica con procedimientos y medidas, no aumentar el esfuerzo.
+## Usar las guías de práctica con criterio: adaptar, no copiar a ciegas
 
-### Las guías de prácticas facilitan una adopción coherente
+Las **guías de práctica oficiales de ITIL** documentan el propósito, conceptos clave, roles, flujos de trabajo, factores de éxito, métricas y relaciones de cada práctica con las demás. Una adopción eficaz se sitúa justo en el punto medio entre dos extremos frecuentes:
 
-Las guías oficiales de prácticas describen el propósito, los conceptos clave, las actividades, las funciones, las métricas y las relaciones de cada práctica. Ofrecen a los equipos una referencia común que pueden adaptar al contexto, la normativa, el tamaño y la tecnología. Una guía no sustituye al criterio profesional, y trasladar todas las actividades a un equipo pequeño puede generar trabajo innecesario. Una buena adopción selecciona las actividades pertinentes, define procedimientos locales, asigna responsables y empieza pronto a medir los resultados.
+| Postura de adopción | Qué hacen los equipos | Fallo previsible |
+|---|---|---|
+| **Reinvención local pura** | Ignorar las guías probadas e inventar hábitos improvisados depósito a depósito | Calidad desigual, incorporación lenta y repetición de errores evitables |
+| **Adopción rígida por copia literal** | Copiar cada rol, comité y documento de 30 guías a la vez en un equipo pequeño | Burocracia documental pesada ("documentación de estantería") que el personal de primera línea abandona |
+| **Adaptación guiada por el dolor (Mejor)** | Empezar por las 2 o 3 prácticas que hoy dañan más los resultados, adaptar estructuras de las guías oficiales a procedimientos locales sencillos, designar propietarios y medir resultados | Credibilidad rápida, vocabulario compartido y evidencia de auditoría sostenible |
 
-En las opciones del examen, prefiera una adaptación guiada con responsabilidad local frente a la copia rígida o la reinvención completa.
+Considere una guía de práctica oficial como una referencia arquitectónica probada, no como un código legal rígido. Una mesa de soporte de depósitos de 15 personas no necesita cinco comités distintos de revisión para practicar la **habilitación del cambio**; necesita niveles claros de riesgo, plantillas preautorizadas de mantenimiento estándar y una regla rápida de revisión entre pares para cambios de mayor riesgo.
 
-### La adopción de prácticas debe partir de los problemas
+## Integrar las prácticas en el flujo de la cadena de valor
 
-Rara vez una organización necesita adoptar todas las prácticas a la vez. La adopción funciona mejor cuando se ordena según los problemas actuales: empiece por donde más afectan los incidentes, los cambios o los problemas con proveedores; adopte la estructura de las guías de prácticas para esa área, demuestre su valor con métricas y, después, amplíe el alcance. Los programas de adopción masiva fracasan por el exceso de documentación que generan. Adoptar las prácticas por etapas también permite desarrollar poco a poco un lenguaje común que las prácticas posteriores pueden reutilizar, en lugar de definirlo de nuevo.
+Las prácticas no son silos independientes; operan *dentro* de las actividades de la **cadena de valor**, orientadas por los **principios rectores** y delimitadas por la **gobernanza**. Un flujo de valor integral para incidentes de usuarios invoca de forma habitual la **mesa de servicio**, la **gestión de incidentes**, la **gestión de problemas**, la **habilitación del cambio** y la **gestión del conocimiento** en secuencia.
 
-Elija una secuencia guiada por los problemas, no un despliegue que priorice la exhaustividad. Los primeros logros dan credibilidad a la siguiente práctica.
-
-### Las prácticas encajan en el sistema de valor
-
-Las prácticas se aplican dentro de las actividades de la cadena de valor, están guiadas por principios y se rigen por la gobernanza. La práctica de gestión de incidentes respalda las actividades de entrega y soporte, mientras que la práctica de mejora aporta evidencias a todas las actividades. Es normal que haya solapamientos, porque un resultado puede requerir varias prácticas en secuencia. Vincular el uso de las prácticas al flujo de la cadena evita duplicar procedimientos para un mismo paso y dejar tareas recurrentes sin responsable.
-
-Asocie cada tarea recurrente de un escenario con la práctica responsable de ella. Si nadie es responsable de un trabajo recurrente, existe una carencia en las prácticas, aunque actualmente se ocupen de él personas con mucho trabajo.
-
-La verificación requiere una observación nueva, no confiar en lo que se recuerda del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket del plan de adopción de prácticas del equipo de instalaciones y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe tanto la persistencia como el resultado inmediato: un ajuste guardado en el lugar equivocado, una función asignada al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión superficial, pero fallarán en la siguiente auditoría o ante el próximo incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y los recuentos actuales de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de prácticas, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta que ha consultado, la fecha y el campo que demuestra que la comprobación ha sido satisfactoria, para que otra persona pueda repetirla sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y el examen premia la evidencia cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Adopte tres prácticas básicas para el equipo de instalaciones mediante guías, procedimientos locales y medidas de resultados.
-
-1. Seleccione las prácticas de gestión de incidentes, problemas y cambios como primer conjunto de adopción, a partir de las evidencias de fallos recurrentes.
-2. Asigne una persona responsable a cada práctica y publique la referencia a la guía oficial en el registro del servicio.
-3. Redacte procedimientos locales breves que mantengan las actividades necesarias y eliminen los pasos que no aportan ningún control.
-4. Defina medidas para cada práctica: resultado de la restauración, eliminación de las causas de incidentes recurrentes y tasa de éxito de los cambios.
-5. Forme a las personas coordinadoras de cada depósito con el mismo lenguaje para los procedimientos y un criterio común para las evidencias de los tickets.
-6. Revise los resultados mensualmente y modifique los procedimientos locales cuando los pasos de la guía no funcionen en la realidad de los depósitos.
+Mapear exactamente dónde se conecta cada práctica dentro del flujo de valor cierra dos brechas crónicas:
+1. Elimina los **procedimientos locales duplicados** redactados por separado por dos equipos para el mismo traspaso.
+2. Cierra el **trabajo recurrente huérfano** que el personal saturado absorbía antes informalmente sin responsable ni medida.
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Facilities phased practice adoption plan:
+- Wave 1 (pain-led): Incident Management, Problem Management, Change Enablement
+- Ownership:         One named Practice Owner per practice linked to official Practice Guides
+- Local procedure:   Concise 1-page depot steps + mandatory ticket evidence fields
+- Outcome metrics:   Service restoration time | Repeat-incident removal | Change success rate
+- Review cadence:    Monthly outcome review refining local procedures where depot reality shifts
 ```
 
-La adopción convierte la experiencia individual en capacidad de la organización. Cada depósito mantiene la adaptación local cuando es necesaria, mientras que las evidencias y las medidas pasan a ser comparables. La marcha de una persona experta deja de ser un riesgo para el servicio porque los procedimientos, la formación y las medidas mantienen la práctica. Los auditores pueden seguir el rastro desde la guía hasta el procedimiento local y el registro de resultados.
+### Comprobar si las prácticas de la Ola 1 se han adoptado realmente en los depósitos
 
-| Elemento de la práctica | Ejemplo del equipo de instalaciones | Alternativa deficiente |
-|---|---|---|
-| Propósito y resultado | Restaurar el servicio, eliminar las causas | Mantenerse ocupado durante todo el turno |
-| Guía | Referencia oficial para cada práctica | Recuerdos del personal con más experiencia |
-| Procedimiento local | Pasos breves para cada depósito, reglas sobre evidencias | Manual copiado que nadie utiliza |
-| Medidas | Éxito de los resultados por práctica | Solo recuentos de tickets |
+Noventa días después de desplegar la Ola 1 en los depósitos de instalaciones, los propietarios de las prácticas verifican la adopción en vivo mediante evidencia operativa en lugar de contar manuales firmados:
+1. **Auditoría de tickets en vivo**: revise una muestra de veinte interrupciones recientes de depósito y confirme que los coordinadores registraron la prioridad, el estado de la solución temporal y las marcas horarias de restauración de forma coherente sin tener que llamar a veteranos por teléfono.
+2. **Seguimiento de incidentes repetidos**: compruebe que los fallos recurrentes de climatización y electricidad pasaron de las colas de incidentes a la **gestión de problemas**, generando reparaciones definitivas de mantenimiento en lugar de reinicios temporales repetidos.
+3. **Tasa de éxito de cambios**: confirme que los cambios estándar rutinarios de mantenimiento se ejecutaron con rapidez sin cuellos de botella centrales, mientras que las paradas arriesgadas de fin de semana contaron con análisis de riesgo documentados.
 
-## Errores habituales
+Una vez estabilizadas las métricas de la Ola 1, la organización avanza hacia prácticas de la Ola 2 como la **gestión de proveedores** y la **gestión del conocimiento**.
 
-- **Confundir las costumbres con una práctica.** Las habilidades no documentadas desaparecen cuando se marcha quien las posee.
-- **Copiar las guías sin adaptarlas.** Adoptarlas sin adaptar genera trabajo que los equipos pequeños no pueden mantener.
-- **Reinventar cada práctica.** La invención local desaprovecha las directrices probadas y ralentiza el aprendizaje.
-- **Medir si se tienen documentos.** Los resultados demuestran la adopción, no la acumulación de documentos sin uso.
-- **No asignar prácticas.** La falta de responsables provoca procedimientos duplicados y tareas sin dueño.
+### Mantener prácticas las guías durante la incorporación de personal y auditorías
 
-## En qué se centra el examen
+Cuando nuevos coordinadores se incorporan a un depósito regional, entregarles una guía de ITIL de 90 páginas copiada literalmente frena la incorporación y garantiza atajos improvisados bajo la presión del viernes. En su lugar, cada propietario de práctica mantiene dos artefactos complementarios:
+- **Una ayuda laboral operativa de una página**: enumera los cinco campos obligatorios del ticket, las definiciones de gravedad, las plantillas de mantenimiento preautorizadas y los temporizadores de escalado que todo coordinador usa a diario.
+- **Un breve vínculo de gobernanza de práctica**: conecta esa ayuda laboral con el propósito, los factores de éxito, el propietario designado y las comprobaciones mensuales de auditoría de la guía oficial para que los auditores vean trazabilidad clara sin cargar al personal operativo con manuales de estantería.
 
-- Defina una práctica por el resultado que produce de forma fiable.
-- Utilice las guías oficiales como base para la adopción y, después, adapte los procedimientos locales.
-- Asigne una persona responsable y medidas de resultados a cada práctica adoptada.
-- Integre las prácticas en el flujo de la cadena de valor para cerrar las lagunas de responsabilidad.
+Este equilibrio preserva una capacidad organizativa coherente incluso cuando los coordinadores veteranos se jubilan o rotan entre depósitos.
 
-## Resumen
+### Diferenciar opciones similares del examen en itil-4.5
 
-- el plan de adopción de prácticas del equipo de instalaciones: Empiece por el resultado indicado, nombre a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Las prácticas son formas de trabajar probadas**: Una práctica de gestión es un conjunto de recursos, capacidades y formas de trabajar de la organización que han demostrado producir un tipo de resultado.
-- **Las guías de prácticas facilitan una adopción coherente**: Las guías oficiales de prácticas describen el propósito, los conceptos clave, las actividades, las funciones, las métricas y las relaciones de cada práctica.
-- **La adopción de prácticas debe partir de los problemas**: Rara vez una organización necesita adoptar todas las prácticas a la vez.
-- **Las prácticas encajan en el sistema de valor**: Las prácticas se aplican dentro de las actividades de la cadena de valor, están guiadas por principios y se rigen por la gobernanza.
-- Cierre el ticket solo cuando una nueva comprobación confirme que se ha cumplido el objetivo y la evidencia esté anotada en el registro.
+Las preguntas de examen sobre prácticas de gestión evalúan el criterio práctico de adopción frente a la burocracia y al heroísmo individual:
+- Defina una **práctica de gestión** como un conjunto completo de recursos organizativos (personas, herramientas, socios y procesos) construido para alcanzar un objetivo recurrente, nunca solo un documento de diagrama de flujo.
+- Descarte respuestas que promuevan un **despliegue masivo simultáneo** de las 34 prácticas de ITIL o la **copia literal** de las guías sin adaptación al tamaño ni al riesgo local.
+- Prefiera una **adopción por fases guiada por el dolor**, orientada por las **guías de práctica oficiales**, con **propietarios de práctica designados** y **métricas de resultado** que demuestren una mejora operativa real.
+
+:::predict Anticipe antes de comprobar: una empresa mediana adquiere acceso a las 34 guías de práctica de ITIL y ordena desplegar todas las prácticas a la vez en un plan de "adopción completa" de 90 días, midiendo el éxito por si cada equipo tiene un manual de procedimiento firmado en SharePoint. Indique dos motivos por los que este despliegue fracasará.
+**1. La adopción masiva guiada por completitud crea sobrecarga documental** en lugar de secuenciar desde los problemas operativos más urgentes. **2. Medir la posesión de documentos ("documentación de estantería") no demuestra nada**; la adopción genuina de una práctica se demuestra únicamente mediante mejores resultados operativos (restauración más rápida, menos incidentes repetidos y mayor tasa de éxito en cambios).
+:::
+
+:::warning Antipatrones en la adopción de prácticas
+- **Confundir el heroísmo informal con una práctica**: la pericia personal no escrita es frágil y desaparece con la rotación de personal.
+- **Adoptar todas las prácticas a la vez**: empiece donde el dolor operativo sea mayor, demuestre valor medible y luego amplíe.
+- **Copiar guías al pie de la letra sin adaptación local**: conserve los controles requeridos y retire los pasos que aportan valor nulo en su contexto.
+- **Juzgar la adopción por el número de documentos**: los resultados y los registros operativos auditables demuestran que una práctica está viva, no las carpetas intactas.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-4.5 de ITIL Foundation (Version 5)
+- Defina una **práctica de gestión** como un conjunto completo de recursos organizativos (personas, procedimientos, herramientas, socios y medidas) creado para lograr un resultado recurrente específico.
+- Prefiera una **adopción por fases guiada por el dolor** utilizando **guías de práctica oficiales** adaptadas a procedimientos locales ágiles con **propietarios de práctica** designados y **medidas de resultado**.
+- Comprenda cómo colaboran varias prácticas a través de las actividades de la **cadena de valor** para eliminar procedimientos duplicados y tareas recurrentes sin responsable.
+:::
