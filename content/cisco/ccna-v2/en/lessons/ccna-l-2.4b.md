@@ -110,6 +110,17 @@ Success rate is 0 percent (0/5)
 
 Receiving `M` proves a router along the path needs to fragment the 1500-byte frame over a lower-MTU tunnel (e.g., 1400 bytes) yet cannot because the **Don't Fragment (DF)** bit is set. Lowering the test size until probes succeed (for example `1400` succeeds, `1420` returns `M`) measures the exact Path MTU, which you remediate with tunnel `ip mtu 1400` and **`ip tcp adjust-mss 1360`**.
 
+### Asymmetric routing, IPv6 traceroute, and TCP vs ICMP blind spots
+
+Two subtleties separate junior guesswork from fast root-cause isolation with `ping` and `traceroute`:
+- **Asymmetric routing and stateful firewalls**: if `BR1` sends traffic to `HQ` over fiber (`Gi0/0/0`) while `HQ` returns packets through a backup tunnel (`Tu1`), plain `ping` may succeed if routers forward statelessly, yet an inline stateful firewall drops the return TCP `SYN-ACK` because it never saw the outbound `SYN`. Running `traceroute 10.100.5.20 source 192.168.40.1` from `BR1` AND running `traceroute 192.168.40.50 source 10.100.5.20` from the HQ side exposes asymmetric hops immediately.
+- **IPv6 ICMPv6 and link-local pings**: IPv6 has no separate ARP; `ping 2001:db8:acad:10::50` relies on ICMPv6 Neighbor Solicitation (`FF02::1:FF00:0050`). When pinging a directly connected router's **`FE80::` link-local address**, IOS XE prompts for `Output Interface:` because `FE80::/10` is valid on every interface. Moreover, **never block all ICMPv6** at edge ACLs: blocking ICMPv6 Type 2 (`Packet Too Big`) breaks IPv6 Path MTU Discovery completely because IPv6 routers **never fragment packets in transit**.
+- **Testing L4 reachability when ICMP is blocked**: if a server firewall drops ICMP Echo (`. . . . .`), `ping` proves nothing about port 443. Verify ARP/ND first (`show ip arp`), verify routing (`show ip route <dest>`), or test from the router/server with `telnet <ip> 443` / `curl` / `Test-NetConnection` to prove TCP three-way handshake completion.
+
+### Change-window verification and exam-option differentiation
+
+After adding the missing HQ return route for `192.168.40.0/24` and setting `ip tcp adjust-mss 1360` on the GRE tunnel, validate from `BR1` using both `ping 10.100.5.20 source 192.168.40.1 repeat 20` (expect 100% `!`) and `ping 10.100.5.20 size 1400 df-bit` (expect `!`), then run `traceroute 10.100.5.20 source 192.168.40.1` to confirm the final hop answers and no `* * *` stalls remain past hop 3. On CCNA exam questions, discard choices that blame hop 2 for printing `* * *` when hops 3 and 4 respond cleanly, that claim a passing plain `ping` proves an application port (TCP 443) is open, or that test Path MTU without `df-bit`.
+
 :::predict Diagnose before checking: why does `traceroute` show `* * *` at hop 2 yet reach hop 5 cleanly in 24 ms?
 Hop 2 is typically a security firewall or hardened core router configured **not to generate ICMP Time Exceeded** messages (or rate-limiting them). Because hops 3, 4, and 5 all respond normally with low latency, **hop 2 is forwarding user traffic cleanly** and is not dropping packets.
 :::

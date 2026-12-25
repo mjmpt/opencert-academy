@@ -89,6 +89,17 @@ ipv6 route ::/0 GigabitEthernet0/0/0 fe80::1
 
 Verify installation with `show ip route static`, `show ipv6 route static`, `show ip route 10.80.1.5`, and `show track 1`. Remember also that routing is **bidirectional**: a perfect static route from Branch to HQ still fails if HQ lacks a return route back to the branch LAN.
 
+### Floating static failover timing, Proxy ARP hazards, and IPv6 details
+
+Several subtle IOS XE behaviors separate reliable static backups from silent blackholes:
+- **Why exit-interface-only static routes hurt Ethernet LANs**: writing `ip route 10.80.0.0 255.255.0.0 GigabitEthernet0/0/1` without a next-hop IP tells the router that **every IP inside `10.80.0.0/16`** is directly attached on that Ethernet segment. The router sends a separate ARP broadcast for every single remote server IP (`10.80.1.10`, `10.80.1.11`, ...), bloating the ARP table and relying on the upstream router having **Proxy ARP** enabled. Using a **next-hop IP** or **fully specified (`Gi0/0/1 10.1.1.2`)** static route resolves only one ARP entry for `10.1.1.2` and keeps routing crisp even when Proxy ARP is disabled.
+- **Tuning IP SLA thresholds to avoid route flapping**: a single dropped ping over LTE/WAN should never flip a branch default route back and forth every 10 seconds. Production IP SLA templates combine `frequency 10` with `timeout 3000` and `track 1` `delay down 15 up 30` so three consecutive missed probes withdraw the primary route cleanly and the fiber link must stay healthy for 30 seconds before reclaiming traffic.
+- **IPv6 static routes with Global Unicast vs Link-Local next hops**: `ipv6 route ::/0 2001:db8:f::1` works recursively when the ISP uses a stable GUA gateway, whereas ISP handoffs using `FE80::1` require **`ipv6 route ::/0 GigabitEthernet0/0/0 FE80::1`** (and always verify `ipv6 unicast-routing` is present globally, or IOS XE accepts the static route without forwarding transit packets).
+
+### Change-window verification and exam-option differentiation
+
+After applying the four static-route fixes on `Branch`, verify four outputs: `show track 1` must report `State is Up`, `show ip route static` must show `S* 0.0.0.0/0 [1/0] via 203.0.113.1` active (while the AD `5` LTE backup stays hidden in `running-config` until `track 1` goes `Down`), `show ip route 10.80.1.5` must resolve via `10.1.1.2`, and `show ipv6 route ::/0` must list `via FE80::1, GigabitEthernet0/0/0`. Then shut down the primary test condition during maintenance to prove `track 1` drops `Down` and `198.51.100.1 [5/0]` enters the RIB within seconds. On CCNA exam questions, rule out any answer using AD `<=` the primary protocol for a floating backup, omitting the exit interface on an `FE80::` next hop, or using an exit-interface-only static route over multi-access Ethernet without noting the Proxy ARP risk.
+
 :::predict Predict before checking: why does this floating static route immediately hijack primary OSPF traffic?
 `R1` learns `172.20.0.0/16` via OSPF (`AD 110`). An engineer adds a "backup" floating static route: `ip route 172.20.0.0 255.255.0.0 198.51.100.2 95`.
 Because AD **`95`** is **lower** than OSPF's default AD **`110`**, IOS XE prefers the static route immediately and drops the OSPF route from the RIB. To float cleanly behind OSPF, configure an AD strictly greater than `110` (for example `120` or `200`).

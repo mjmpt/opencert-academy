@@ -99,6 +99,20 @@ SW-F2# show spanning-tree vlan 10
 
 Also use `show spanning-tree summary` to confirm `Switch is in rapid-pvst mode` and which VLANs each switch owns as root, and `show spanning-tree detail | include occurr|from` whenever repeated Topology Change Notifications (TCNs) flush MAC tables (most commonly caused by flapping host ports missing PortFast).
 
+### How Root Path Cost and upstream tie-breakers select the winning path
+
+When a non-root switch receives BPDUs on multiple uplinks for the same VLAN, it compares **four deterministic tie-breakers** in exact order:
+1. **Lowest cumulative Root Path Cost** toward the Root Bridge: remember every switch adds the **ingress** port cost when a BPDU arrives. A direct 1 Gbps link (`cost 4`) to `DS1` beats a 10 Gbps link (`cost 2`) via `DS2` if `DS2` itself reaches `DS1` over a 100 Mbps link (`total = 2 + 19 = 21`).
+2. **Lowest Sender Bridge ID (BID)**: if two paths tie on cumulative cost (for instance both cost `4` or both cost `6`), the switch picks the link connected to the neighbor advertising the lower BID.
+3. **Lowest Sender Port Priority (`Prio.Nbr`)**: if two parallel cables connect to the **exact same upstream neighbor** (for instance `Gi1/0/49` and `Gi1/0/50` both wired to `DS1`), the neighbor's BID ties too, so the downstream switch inspects the **upstream sender's** port priority (default `128`, adjustable in multiples of `16`).
+4. **Lowest Sender Port Number**: when upstream port priorities also tie at `128`, the downstream switch picks the upstream neighbor's lower port number (for example `Gi1/0/11` beats `Gi1/0/12`).
+
+Notice also why mixing `short` (`1G = 4`, `10G = 2`) and `long` (`1G = 20,000`, `10G = 2,000`) path-cost modes breaks traffic engineering: a switch using `short` cost `4` looks vastly "cheaper" than a switch advertising `long` cost `2,000`, driving traffic across slower 1G backup links instead of 10G/100G cores.
+
+### Change-window verification and exam-option differentiation
+
+During a campus STP standardization window, verify three items across every VLAN before leaving: confirm `show spanning-tree summary` prints `Switch is in rapid-pvst mode` on every Catalyst switch (no fallback to legacy 802.1D), confirm `show spanning-tree vlan 10,20,30` prints `This bridge is the root` on `DS1` for VLANs 10 and 20 and on `DS2` for VLAN 30, and confirm `show spanning-tree detail | include occurr|from` shows zero rapid TCN spikes over a 5-minute soak. On CCNA exam questions, immediately rule out answers that suggest priorities not divisible by `4096` (such as `4000` or `5000`), that run `root primary` on two switches in the same VLAN expecting primary/backup redundancy, or that compare MAC addresses before Bridge Priority.
+
 :::predict Determine the Root Bridge for VLAN 20 before checking:
 Three switches run Rapid PVST+ for VLAN 20: Switch A (`priority 32768`, MAC `0001.aaaa.1111`), Switch B (`priority 8192`, MAC `ffff.9999.8888`), Switch C (`priority 8192`, MAC `00aa.1111.2222`).
 **Switch C** wins Root Bridge. First compare priority: `8192 + 20 = 8212` (Switch B & C) beats `32788` (Switch A), even though Switch A has the lowest MAC. Between tied priority `8212` switches B and C, lowest MAC (`00aa...` < `ffff...`) elects **Switch C**.

@@ -121,6 +121,19 @@ Internet  10.40.0.114        2   0050.b6a1.0e14  ARPA   Vlan40
 
 Matching MAC `0050.b6a1.0e14` in both the access switch MAC table and the gateway ARP table proves L1 and L2 end-to-end; if ERP still fails after that, inspect `show ip route <erp-ip>` and any SVI ACLs. Avoid running raw `debug` commands on busy production devices (they can spike CPU to 100%); prefer non-intrusive `show` commands and always finish any controlled debug session with `undebug all`.
 
+### Reading interface error counters and CPU/control-plane health
+
+When `show interfaces status` reports `connected` yet users report severe slowness or intermittent drops, inspect `show interfaces GigabitEthernet1/0/14` directly:
+- **Rising `CRC` and `input errors`** alongside `runts` or `giants`: points to a damaged copper patch cord, dirty SFP/LC fiber optic, or failing transceiver at Layer 1.
+- **`late collisions`** on a 100 Mbps copper port: classic **duplex mismatch** (one side hardcoded full duplex, the other auto-negotiating to half duplex).
+- **`output drops`**: port queue congestion (for instance a 10G server pushing bursts down to a 1G printer/access port), whereas **`reliability 255/255`** and zero errors exonerate the physical cable.
+- **Control-plane vs data-plane checks**: running `show processes cpu sorted` confirms whether a broadcast storm or STP recalculation (`Spanning Tree` / `IP Input` high 5-second CPU%) is starving routing protocols, while `show logging | include CONFIG_I|LINK-3-UPDOWN` exposes unauthorized mid-day config edits (`%SYS-5-CONFIG_I: Configured from console by ...`) or flapping uplinks immediately.
+- **Reading syslog severity traps vs local buffer**: remember `logging buffered 32768 informational` captures severities `0` through `6` (`emergencies` down to `informational`) in RAM, whereas `logging trap warnings` filters remote syslog exports to severities `0` through `4` only. If you set `logging trap errors` (severity `3`), helpful `%LINK-5-CHANGED` and `%LINEPROTO-5-UPDOWN` (severity `5` notifications) or `%SYS-5-CONFIG_I` audit events never reach your central syslog server, leaving blind spots during post-incident reviews.
+
+### Change-window verification and exam-option differentiation
+
+Before declaring the `SW-FIN` incident resolved, verify four states in order: `show interfaces Gi1/0/14 status` must read `connected` on VLAN 40 with expected `a-full` / `a-1000` negotiation, `show mac address-table interface Gi1/0/14` must list the workstation's `DYNAMIC` MAC, `DS1# show ip arp 10.40.0.114` must resolve the identical MAC, and `show logging | include Gi1/0/14` must show zero new `%PM-4-ERR_DISABLE` alerts after port recovery. On CCNA exam questions, reject answers that advise wiping counters (`clear counters`) or clearing logs before diagnosing, bouncing an `err-disabled` port before unplugging the offending loop/rogue switch, or running broad `debug ip packet` on a live core switch.
+
 :::predict Decode this syslog message before checking: what subsystem, severity level, and fault occurred?
 `Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
 Facility = **`SW_MATM`** (switch MAC address table manager), Severity = **`4` (Warning)**, Mnemonic = **`MACFLAP_NOTIF`**. The same MAC address is rapidly alternating between two different switch ports, which is the classic signature of a **Layer 2 switching loop** (or a misconfigured NIC team / duplicate MAC).

@@ -113,6 +113,17 @@ Inspect `Branch#`'s RIB directly to see Longest Prefix Match and Administrative 
 
 Why did the EIGRP route to `172.16.5.0/24` not appear in `show ip route`? Because Static (`AD 1`) beat EIGRP (`AD 90`) for the **exact same `/24` prefix**, so EIGRP sat hidden outside the RIB. The instant you run `no ip route 172.16.5.0 255.255.255.0 198.51.100.2`, EIGRP's `172.16.5.0/24` pops into the RIB and **still beats OSPF's `172.16.0.0/16`** by Longest Prefix Match (`/24 > /16`). Always re-run `show ip route 172.16.5.20` after removing a stale route and clean up any hidden competing `/24` entry too.
 
+### Recursive lookups, CEF forwarding, and IPv6 RIB parity
+
+Three routing table mechanics appear repeatedly in real troubleshooting and CCNA scenarios:
+- **Recursive next-hop resolution**: when a route shows `via 198.51.100.2` without an exit interface (`S 172.16.5.0/24 [1/0] via 198.51.100.2`), IOS XE performs a **recursive lookup** in the RIB to find which connected interface reaches `198.51.100.2`. If the WAN link holding `198.51.100.0/30` goes `down/down`, `198.51.100.2` becomes unresolvable and IOS XE withdraws the static route automatically.
+- **Equal-Cost Multipath (ECMP) vs CEF per-destination hashing**: when two paths share the same prefix, same protocol, and identical lowest metric (for instance two OSPF `[110/3]` paths), IOS XE installs both next hops under one RIB entry and populates the **CEF (Cisco Express Forwarding) FIB** (`show ip cef 172.16.5.20`) so packets forward in hardware without interrupting CPU.
+- **Reading `show ipv6 route`**: IPv6 follows the identical Longest Prefix Match -> Lowest AD -> Lowest Metric order (`show ipv6 route 2001:db8:acad:10::50`), using **`::/0`** for the default route, **`L .../128`** for local interface receive entries, and **`FE80::`** link-local addresses as dynamic routing next hops.
+
+### Change-window verification and exam-option differentiation
+
+Before closing the `Branch` payroll routing ticket, remove both the stale static `172.16.5.0/24` route and the backup EIGRP advertisement, then run `show ip route 172.16.5.20` to confirm IOS XE resolves `172.16.0.0/16 [110/3] via 10.1.1.2, GigabitEthernet0/0/1`, run `show ip cef 172.16.5.20` to confirm hardware adjacency, and verify bidirectional traffic with `traceroute 172.16.5.20 source <branch-lan-ip>`. On CCNA exam questions, immediately eliminate any choice that compares Administrative Distance before prefix length, compares raw OSPF cost against EIGRP composite metrics across protocols, or forgets that `/32` (`L`) host routes represent local router interface IPs rather than remote hosts.
+
 :::predict Decide which installed route forwards a packet to `10.20.30.5` before checking:
 Installed routes:
 - `S* 0.0.0.0/0 [1/0] via 203.0.113.1`
