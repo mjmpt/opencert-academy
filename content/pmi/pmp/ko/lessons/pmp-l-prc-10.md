@@ -64,12 +64,12 @@ status: draft
 6. 기록을 아카이빙하고, 회고를 진행하며, 교훈을 조직 프로세스 자산으로 이전합니다.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+종료 체크리스트 (1단계 발췌)
+충족 기준: 스캔 물량 승인, 포털 가동, 결함이 임계값 미만
+조건: 2개월 차까지 운영자 정원 2명 충원, 30일 차에 메타데이터 형식 합의
+승인: 스폰서 서명 완료, 운영 부서는 인력 배치 조건으로 서명, 사용자 승인 완료
+전환 리허설: 지원 플레이북 실행, 2단계 팀이 메타데이터 샘플을 사용
+종료: 공급업체 정산, 계정 대사, 기록 보관, 회고 실시
 ```
 
 체크리스트는 종료가 의식이 아니라 검증임을 보여 줍니다. 조건들이 명시적이고 기한이 정해져 있으므로 가동 압박이 치솟기 전에 운영 인력 리스크가 소유됩니다. 전환 리허설은 문서만으로는 결코 증명할 수 없는 사실, 즉 인수 주체가 실제로 운영하고 데이터를 처리할 수 있음을 입증합니다. 재무 및 조달 종결이 승인 옆에 나란히 놓임으로써, 종료된 프로젝트가 몇 년 동안 계속 청구서와 기록 요청을 낳는 흔한 후유증을 예방합니다.

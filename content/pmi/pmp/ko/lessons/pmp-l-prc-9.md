@@ -64,12 +64,12 @@ status: draft
 6. 유지할 가치가 있는 산출물이 무엇인지 검토하고 그에 따라 폐기하거나 추가합니다.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+대사 발췌 (북부 역 그룹)
+납품서: 게이트 세트 40개, 청구서상 3개 중복 청구 의심
+현장 조사: 34개 설치, 6개는 전력 연결을 기다리며 차량기지에 보관
+교육: 추적표가 3주간 미갱신, 역 11곳이 90% 임계값 미만
+상태 결정: 역 3곳 적색, 가동 보류, 중복 청구에 이의 제기
+산출물 수정: 주간 추적표 업데이트 오너 지정, 역 6곳 전력 조사
 ```
 
 이 대조 조정은 녹색 팩 실패의 원인을 한눈에 설명합니다. 하드웨어는 존재하지만 전력이 없어 대기 중이고, 리스크가 집중된 곳에서 교육 증빙이 낡아 있으며, 재무 산출물이 납품서에 숨겨진 중복 청구를 잡아냈습니다. 각 불일치는 소유자와 상태 결과를 수반하며, 특히 합의된 교육 임계값과 연결된 활성화 일시 중지가 그러합니다. 이사회는 색상 대신 의사결정 안건을 받으며, 그것이 상태를 평가하는 본래 목적입니다.

@@ -64,12 +64,12 @@ status: draft
 6. 매월 두 대시보드를 모두 검토하고 증빙과 함께 각 기대를 충족, 위험 또는 조정됨으로 기록합니다.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+기대사항 추적표 (4개월 차 발췌)
+주민: 15일 이내 결정을 원함, 헌장 기준 20일, 현재 중앙값 17일
+측정: 설문 만족도 82%, 양식 이탈률 6%
+직원: 중복 입력 제거, 현재 임시 매크로 배포 완료
+측정: 재작업 반복을 주 31회에서 19회로 감소
+다음 대응: 전체 수정은 릴리스 2에 포함하고 날짜 공개
 ```
 
 이 추적기는 혼합 점수가 가렸던 두 고객 그룹을 나란히 가시화합니다. 주민들은 시스템이 아직 지킬 수 없는 약속 대신 정직한 헌장 기준 대비 정직한 중앙값을 확인합니다. 직원들은 가장 큰 고충이 날짜가 정해진 임시 조치와 릴리스 약정으로 응답되었음을 봅니다. 이탈률과 재작업 루프 같은 행동 지표는 예의 바른 설문 응답 뒤에 숨은 문제를 포착합니다.

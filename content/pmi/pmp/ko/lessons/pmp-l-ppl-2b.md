@@ -64,12 +64,12 @@ status: draft
 6. 다음 스탠드업에서 재결을 확인하고 이어지는 주간 회의에서 이행 여부를 검토합니다.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+해결 기록 31
+결정: 마스킹된 발췌본을 계약업체에 제공하고 원본 기록은 제공하지 않음
+의사결정 권한: 보안 리드가 해석하고 스폰서는 작업을 2일 미루는 데 동의
+위반 대응: 그룹 채팅의 비판을 갈등 로그 항목 32로 유도
+계획 업데이트 기한: 2일 이내에 조달 작업과 릴리스 계획을 업데이트
+후속 조치: 7일 차 주간 검토
 ```
 
 다음 릴리스를 기록 31에 대한 인수 점검으로 활용하십시오. 계약업체가 접근하기 전에 보안 리드는 추출본이 마스킹되었고 원본 레코드가 제외되었는지 검증하며, 프로젝트 관리자는 조달 작업과 릴리스 계획이 승인된 2일 일정 이동을 반영하는지 확인합니다. 엔지니어의 우려 사항은 갈등 로그 항목 32에 남기고, 비공개 코칭 기록은 기밀로 유지합니다. 7일 차 검토에서는 계약업체가 승인된 추출본만 사용했는지, 두 계획 업데이트가 모두 2일 이내에 반영되었는지, 그리고 우려 제기가 단체 채팅방이 아니라 합의된 로그로 돌아왔는지 점검합니다. 점검 항목 중 하나라도 실패하면 원래 재결을 구현 성공의 증거로 치부하지 말고 책임 소유자와 함께 해당 통제를 다시 열어 시정합니다.

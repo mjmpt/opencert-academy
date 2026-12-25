@@ -64,12 +64,12 @@ status: draft
 6. 전환율, 신뢰 및 정산 증빙과 연계된 월간 우선순위 재조정 검토를 설정합니다.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+가치 구성 요소 (발췌)
+신뢰 회복: 사기 손실률과 차지백 건수, 오너는 재무 리드
+전환 회복: 결제 완료율, 오너는 제품 리드
+정기 기부: 월간 신규 정기 기부자 수, 오너는 모금 리드
+우선순위 1: 사기 수정, 신뢰 가치가 높고 모금 캠페인을 가능하게 함
+우선순위 2: 결제 속도 개선 범위, 3주 내 전환 효과를 입증
 ```
 
 이제 이사회 우선순위는 발표 선호가 아니라 소유자가 지정된 성과에 근거합니다. 사기 수리가 맨 앞에 서는 이유는 회복된 신뢰라는 가치 요소가 이후 모금 캠페인으로 들어오는 모든 기부금을 보호하기 때문입니다. 결제 슬라이스는 3주 안에 전환율 이동을 입증할 수 있는 크기로 잡혀, 더 큰 월간 정기 기부 투자 전에 가치 가설을 증빙으로 바꿉니다. 각 요소는 이를 판정할 이해관계자를 함께 담고 있어 의견이 갈릴 때도 우선순위 결정을 정직하게 유지해 줍니다.

@@ -64,13 +64,13 @@ status: draft
 6. 설계 관문에서 분석을 재검토하고 우선순위 변동 사항과 사유를 모두 기록합니다.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+이해관계자 분석 (게이트 2 발췌)
+수도 사업자 자산 관리자: 권력 높음, 관심 높음, 설계 데이터 접근 필요
+맞춤 방식: 자산 데이터를 공유하는 엔지니어링 워크숍, 매월 개최
+농민 조합 대변인: 권력 중간, 관심 높음, 현장 지도와 보상 정보 필요
+맞춤 방식: 저녁 세션, 쉬운 표현의 지도, 모델링 전에 답변 제공
+규제기관 심사 담당자: 게이트 권한, 관심 낮음, 증거 자료 묶음 필요
+맞춤 방식: 법정 제출 일정 준수
 ```
 
 이 분석은 기관명을 서로 다른 필요를 가진 책임 있는 사람들로 분해합니다. 공기업 항목은 왜 주니어 참석이 실패했는지 설명합니다. 채널이 애초에 의사결정 권한자에게 닿지 않았던 것입니다. 농민 항목은 높은 필요와 실제로 참석할 수 있는 형식을 짝지었고, 규제기관 항목은 인허가 일정을 보호합니다. 이제 우선순위는 수신된 이메일 양이 아니라 필요와 권력의 조합을 따릅니다.

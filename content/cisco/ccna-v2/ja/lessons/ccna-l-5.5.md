@@ -1,16 +1,37 @@
 ---
 id: ccna-l-5.5
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.5]
 lang: ja
 title: "Ansible による構成管理: インベントリ、プレイブック、コマンドの実行"
 summary: "Ansible がエージェントなしでネットワーク デバイスに接続する仕組み、インベントリ、プレイブック、モジュール、コレクションの関係、多数の機器に対して show コマンドと設定コマンドを安全に実行する方法を扱います。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-25
+  - url: https://docs.ansible.com/ansible/latest/network/getting_started/index.html
+    title: "Network Getting Started (Ansible documentation)"
+    checked: 2026-11-25
+    expect: ["network"]
+  - url: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_command_module.html
+    title: "cisco.ios.ios_command module (Ansible documentation)"
+    checked: 2026-11-25
+    expect: ["ios_command"]
+  - url: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html
+    title: "How to build your inventory (Ansible documentation)"
+    checked: 2026-11-25
+    expect: ["inventory"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
+:::brief 全拠点向け変更依頼: 150 台の IOS XE version を確認し、NTP を更新
+あるセキュリティ勧告が、一連のスイッチ ソフトウェア バージョンに影響します。ネットワーク チームは、保有する 150 台のアクセス スイッチのうち、どれが該当するバージョンで動いているかを調べなければなりません。同じ週に、セキュリティ チームはそれらすべてに新しい NTP サーバーを設定したいと考えています。手作業で各スイッチにログインすると、2 人のエンジニアで 2 日かかり、ほぼ確実に数台を見落とすでしょう。チーム リーダーは、この 2 つの作業をどちらも Ansible で行い、まず 1 台のスイッチでテストし、結果を変更依頼に添付するよう求めています。
+:::
 
-## シナリオ
-
-あるセキュリティ勧告が、一連のスイッチ ソフトウェア バージョンに影響します。ネットワーク チームは、保有する 150 台のアクセス スイッチのうち、どれが該当するバージョンで動いているかを調べなければなりません。同じ週に、セキュリティ チームはそれらすべてに新しい NTP サーバーを設定したいと考えています。手作業で各スイッチにログインすると、2 人のエンジニアで 2 日かかり、ほぼ確実に数台を見落とすでしょう。チーム リーダーは、この 2 つの作業をどちらも Ansible で行い、まず 1 台のスイッチでテストし、結果を変更チケットに添付するよう求めています。
-
-## 押さえておくべきこと
+## Ansible の構成要素と playbook
 
 ### Ansible の仕組み
 
@@ -52,45 +73,17 @@ summary: "Ansible がエージェントなしでネットワーク デバイス�
 
 Ansible は、実行のたびに、ホストごとの recap (要約) の行を表示します。そこには、ok、changed、unreachable、failed などの件数が含まれます。unreachable は通常、SSH またはネットワークの問題を意味します。たとえば、誤ったアドレスやブロックされたポートです。failed は、Ansible は接続できたものの、タスクが成功しなかったことを意味します。たとえば、デバイスが拒否したコマンドです。チームは、どのデバイスが変更され、どのデバイスがフォローアップを必要とするかの証拠として、recap を変更チケットに保存します。
 
-## 実際の仕組み
+## 安全な段階展開と実行結果の確認
 
 ### インベントリ
 
-```text
-[access_switches]
-sw-store-001 ansible_host=10.10.1.11
-sw-store-002 ansible_host=10.10.2.11
 
-[access_switches:vars]
-ansible_network_os=cisco.ios.ios
-ansible_connection=ansible.netcommon.network_cli
-ansible_user=automation
-```
 
 実際のファイルには、150 台すべてのスイッチが記載されます。パスワードはインベントリには書きません。Ansible Vault またはシークレット マネージャーから取得します。`ansible-inventory -i inventory.ini --graph` は、グループとホストを表示します。何かを実行する前の簡単な確認に使います。
 
 ### プレイブック
 
-```text
-- name: バージョンを確認して NTP を設定
-  hosts: access_switches
-  gather_facts: false
-  tasks:
-    - name: バージョンを表示
-      cisco.ios.ios_command:
-        commands: show version | include Version
-      register: ver
 
-    - name: バージョンを出力
-      ansible.builtin.debug:
-        var: ver.stdout_lines
-
-    - name: NTP サーバーを設定
-      cisco.ios.ios_config:
-        lines:
-          - ntp server 10.0.0.10
-        save_when: modified
-```
 
 - `register` は、コマンドの出力を変数に保存します。
 - `debug` はその出力を表示するため、実行ログには各スイッチのバージョンが記録されます。
@@ -98,11 +91,7 @@ ansible_user=automation
 
 ### 安全な実行
 
-```text
-ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001 --check --diff
-ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001
-ansible-playbook -i inventory.ini ntp.yml
-```
+
 
 1. 1 台のスイッチで **チェック モード** (`--check --diff`) を実行すると、モジュールがチェック モードに対応している場合、変更せずに、何が変わるかを表示します。
 2. 1 台のスイッチで実際に実行し、結果を確認します。エンジニアはログインし、`show running-config | include ntp` を実行します。
@@ -114,34 +103,73 @@ ansible-playbook -i inventory.ini ntp.yml
 
 一度きりの簡単な確認には、プレイブックを書かずに、アドホック コマンドを使えます。
 
-```text
-ansible access_switches -i inventory.ini -m cisco.ios.ios_command -a "commands='show clock'"
-```
+
 
 ### ベスト プラクティス
 
 インベントリとプレイブックは Git に保存します。変更はコードと同じようにレビューします。認証情報は Ansible Vault またはシークレット マネージャーに保存します。必要な権限だけを持つ、専用の自動化アカウントを使います。そして、必ずラボのデバイスか、本番のデバイス 1 台で先にテストします。
 
-## よくある落とし穴
+:::predict `--check --diff` で NTP task の差分が正しいと確認できました。150 台へ安全に展開する次の手順は何ですか？
+少数の試験対象を `--limit` で選び、変更時間帯と同時実行数を制限して実行します。実行後は play recap、NTP の状態、必要なら保存状態を確認し、段階的に対象を広げます。
+:::
 
-- **設定を変更するために `ios_command` を使うこと。** 設定には `ios_config` またはリソース モジュールを使ってください。
-- **インベントリにパスワードを平文で保存すること。** Vault またはシークレット マネージャーを使ってください。
-- **最初にすべてのデバイスに対して実行すること。** `--limit` とチェック モードを使い、1 台のデバイスでテストしてください。
-- **`ansible_network_os` または接続の種類を誤ること。** その結果、ログインや解析の段階でタスクが失敗します。
-- **保存を忘れること。** 実行中の設定に適用した変更は、保存しなければ再起動時に失われます。
+:::warning Ansible network automation の注意
+- inventory の group/host var を確認し、credential は vault 等で保護します。
+- check mode と diff を先に確認し、`--limit` で対象範囲を絞ります。
+- module が intended state を実現すること、繰返し実行が idempotent であることを確かめます。
+- play recap の failed/unreachable を見落とさず、post-change assertion と rollback を用意します。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 5.5 Ansible
+- control node、inventory、playbook、module、collection、managed device の関係を説明します。
+- network_cli と Cisco IOS collection/module の役割を理解します。
+- `--limit`、`--check --diff`、idempotency、保存/検証手順を選びます。
+:::
 
-- Ansible がエージェントレスであり、ネットワーク デバイスには SSH を使うことを説明できること。
-- インベントリ、プレイブック、タスク、モジュール、コレクションの役割を特定できること。
-- show コマンドには `ios_command`、設定には `ios_config` を使えること。
-- 簡単なプレイブックを読み、その動作を予測できること。
-- チェック モード、ホストの制限、1 台のデバイスでのテスト、認証情報の保護といった安全な方法を説明できること。
+## Ansible YAML lab と安全な実行例
 
-## まとめ
+```oca-lab
+{
+  "id": "ccna-l-5-5-ansible-yaml",
+  "type": "code",
+  "lang": "yaml",
+  "file": "ntp.yml",
+  "title": "Ansible Cisco IOS playbook で NTP を安全に設定・保存",
+  "prompt": "ntp.yml の 2 つ目の task を cisco.ios.ios_config module の lines: と save_when: modified に修正し、NTP を idempotent に設定して startup-config に保存してください。",
+  "trademark": "Simulated Ansible YAML playbook exercise. Cisco and CCNA are registered trademarks of Cisco Systems, Inc. Ansible is a registered trademark of Red Hat, Inc. OpenCert Academy is not affiliated with either company.",
+  "starter": "- name: Check version and set NTP\n  hosts: access_switches\n  gather_facts: false\n  tasks:\n    - name: Show version\n      cisco.ios.ios_command:\n        commands: show version | include Version\n      register: ver\n\n    - name: Set NTP server\n      cisco.ios.ios_command:\n        commands:\n          - ntp server 10.0.0.10",
+  "hint": "cisco.ios.ios_config を使い、lines: に NTP server command、save_when: modified を指定します。",
+  "diagnostics": [
+    {
+      "match": "Set NTP server[\\s\\S]*cisco\\.ios\\.ios_command",
+      "why": "ios_command は show version などの運用 EXEC command を実行します。設定行を冪等に適用するには cisco.ios.ios_config を使います。"
+    },
+    {
+      "match": "ios_config[\\s\\S]*commands:",
+      "why": "cisco.ios.ios_config で設定文を指定するキーは 'commands:' ではなく 'lines:' です。"
+    }
+  ],
+  "tests": [
+    {
+      "name": "lines と save_when: modified を指定して cisco.ios.ios_config を使う",
+      "mustMatch": "cisco\\.ios\\.ios_config[\\s\\S]*lines:[\\s\\S]*ntp server 10\\.0\\.0\\.10[\\s\\S]*save_when:\\s*modified",
+      "okMsg": "Playbook は cisco.ios.ios_config の lines と save_when: modified を使い、変更を冪等に NVRAM へ保存します。",
+      "failMsg": "Set NTP server task を cisco.ios.ios_config に変更し、lines: と save_when: modified を指定してください。"
+    }
+  ]
+}
+```
 
-- Ansible はコントロール ノードから実行され、デバイスには何もインストールせずに SSH でプッシュします。
-- インベントリはデバイスと接続用の変数を一覧にします。プレイブックはモジュールを呼び出すタスクを一覧にします。
-- `ios_command` は EXEC コマンドを実行します。`ios_config` は設定を冪等に適用します。
-- チェック モード、`--limit`、1 台のデバイスでのテストによって、大規模なミスのリスクを減らせます。
-- バージョン管理されたプレイブックは、自動化されたすべての変更にレビューと履歴を与えます。
+```text
+# 1. Dry-run preview on ONE pilot switch first (no live changes)
+ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001 --check --diff
+
+# 2. Apply to ONE pilot switch and verify via SSH
+ansible-playbook -i inventory.ini ntp.yml --limit sw-store-001
+
+# 3. Roll out to all 150 switches
+ansible-playbook -i inventory.ini ntp.yml
+
+# Quick one-off ad-hoc read check without writing a playbook
+ansible access_switches -i inventory.ini -m cisco.ios.ios_command -a "commands='show clock'"
+```

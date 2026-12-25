@@ -64,12 +64,12 @@ status: draft
 6. 거점별 롤아웃 때마다 레지스터를 재검토해 기대 표류가 저항으로 번지기 전에 기록합니다.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+기대사항 등록부 (발췌)
+본사 표준 프로세스: 모든 차량기지에서 핵심 단계 동일, 오너는 프로세스 리드
+차량기지별 차이: 배치 단계에만 허용, 차이 3종을 등록
+운전자 기대사항: 팔레트당 스캔 12회 미만, 등록 정보 재입력 없음
+재무: 12개월 차까지 라이선스 수를 줄이며 차량기지 통합을 조건으로 함
+상태: 4일 차 워크숍에서 차이에 합의, 멘토링 조 편성 운영 중
 ```
 
 이 레지스터는 네 가지 합리적이지만 경쟁하는 희망 사항을 날짜와 소유자가 정해진 입장으로 전환합니다. 승인된 변형이라는 문구가 중요합니다. 배치가 요구하는 지점에서는 변형을 허용하되 본사가 감사할 수 있는 표준 틀 안에서 관리되기 때문입니다. 기사들의 기대는 이제 단말기에서 측정 가능하므로 인수 테스트로 입증할 수 있습니다. 멘토링 페어는 설계 팀이 경험해 보지 못한 계절적 성수기 앞에서도 합의된 표준이 현실성을 잃지 않게 지켜 줍니다.

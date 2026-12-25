@@ -64,12 +64,12 @@ status: draft
 6. 이번 주에 서면 요약이나 유연 근무 같은 가시적 지원 규범 하나에 합의하고 팀에 게시합니다.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+운영위원회 메모 (팀 의견, 12주 차)
+예측: 사기 심사는 6~10주, 주요 원인은 공급업체 테스트 환경
+요청: 환경을 3주 앞당기고 익명화 데이터 v1 사용
+회의 결정: 초기 샘플을 익명화하고 2일 차에 컴플라이언스 확인
+기준: 일정 위험을 우선하고 규제 안전을 게이트로 적용
+지원 규범: 결정 후 1시간 이내에 서면 요약 제공
 ```
 
 운영위원회 메모는 추정 범위와 의존성을 그대로 보존함으로써 후원자의 결정을 연극이 아닌 정보 기반 선택으로 만듭니다. 세션 결정은 주니어 테스터의 관찰과 시니어의 규정 준수 점검을 결합한 것으로, 어느 한쪽 집단만으로는 도달할 수 없던 해법입니다. 지원 규범은 다양한 필요를 공개된 규칙으로 전환하여 팀원이 비공식 예외를 협상하지 않고도 이를 활용할 수 있게 합니다.

@@ -64,12 +64,12 @@ status: draft
 6. 잔여 미완료 지식은 지정된 콜백 세션을 완화책으로 삼아 추적 가능한 리스크로 기록합니다.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+핵심 지식 로그 (발췌)
+폭풍 시 펌프 운전 순서: 결과는 침수, 지식 보유자 2명, 퇴직 예정일 35일 차
+텔레메트리 손실 시 대체 절차: 결과는 서비스 중단, 후임자 3명이 훈련 통과
+가장 오래된 구간의 밸브 특성: 결과는 위험한 운전, 일부만 조사됨
+완화: 재호출 세션을 예약하고 폭풍철 동안 교대 근무를 짝으로 편성
+용어집: 두 운전자가 용어 84개를 확인
 ```
 
 이 로그는 결과의 크기에 따라 노력을 집중하므로 침수 예방 지식이 가장 먼저 이전되고 가장 강하게 검증됩니다. 문서 페이지 수보다 훈련 결과가 더 중요합니다. 후임자들이 실제 도구에서 도움 없이 폴백을 수행해 냈기 때문입니다. 부분적으로만 탐색된 밸브 항목은 완료된 인수인계 마일스톤 뒤에 숨겨지지 않고 리스크로 가시화되며, 콜백 세션 예약은 프로젝트에 날짜가 정해진 완화책을 제공합니다.

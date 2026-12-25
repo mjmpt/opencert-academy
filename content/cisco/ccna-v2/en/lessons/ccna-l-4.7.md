@@ -31,6 +31,26 @@ sources:
     title: "MAC limiting (Juniper documentation, the equivalent of port security)"
     checked: 2026-11-25
     expect: ["MAC limiting"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/ip/b_1715_ip_9300_cg/configuring_dhcp.html
+    title: "IP Addressing Services Configuration Guide, Cisco IOS XE 17.15.x (Catalyst 9300 Switches), Configuring DHCP (Cisco)"
+    checked: 2026-12-25
+    expect: ["DHCP Snooping", "trusted interfaces", "DHCP snooping binding database"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/sec/b_1713_sec_9300_cg/configuring_dynamic_arp_inspection.html
+    title: "Security Configuration Guide, Cisco IOS XE 17.13.x (Catalyst 9300 Switches), Configuring Dynamic ARP Inspection (Cisco)"
+    checked: 2026-12-25
+    expect: ["Configuring Dynamic ARP Inspection", "DHCP snooping binding database", "IP-to-MAC address bindings"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_port_based_traffic_control.html
+    title: "Security Configuration Guide, Cisco IOS XE 17.15.x (Catalyst 9300 Switches), Port-Based Traffic Control (Cisco)"
+    checked: 2026-12-25
+    expect: ["Port-Based Traffic Control", "Storm Control", "threshold level"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ipv6_first_hop_security.html
+    title: "Security Configuration Guide, Cisco IOS XE 17.15.x (Catalyst 9300 Switches), Configuring IPv6 First Hop Security (Cisco)"
+    checked: 2026-12-25
+    expect: ["IPv6 Router Advertisement Guard", "block or reject unwanted or rogue Router Advertisement", "the RA is dropped"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/port_security.html
+    title: "Security Configuration Guide, Cisco IOS XE 17.15.x (Catalyst 9300 Switches), Port Security (Cisco)"
+    checked: 2026-12-25
+    expect: ["Port Security", "restrict input to an interface by limiting and identifying MAC addresses"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -64,12 +64,12 @@ status: draft
 6. 인수를 위해 릴리스 버전에 연결된 증빙 팩과 함께 병원에 재배포합니다.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+품질 계획 게이트 증거 (발췌)
+상태 플래그 규칙: 설계 검토 서명 완료, 시공 전 색상 결함 2건 수정
+감사 추적: 재구성 테스트에서 수정 사항 40건 중 40건 추적, 증거를 릴리스 2.1에 연결
+교정: 장비별 게이트 기록, 완료될 때까지 릴리스 차단
+처리 시간: 시간별 관리도, 편차 원인을 야간 근무 인력 배치로 추적
+승인: 병원이 증거 자료와 함께 릴리스를 승인
 ```
 
 이 관문 증빙은 품질이 사후 주장이 아니라 구축 중에 실행되었음을 보여 줍니다. 플래그 검토는 설계 단계에서 색상 규칙을 잡아내어 병원 인수 거부 대신 몇 시간 만에 수정하게 했습니다. 재구성 테스트는 의견이 아니라 건수로 감사 요구 사항을 입증합니다. 증빙을 릴리스 2.1에 연결하면 나중에 병원 질의가 들어왔을 때 논란이 된 결과를 생성한 정확한 빌드에 대조해 답변할 수 있습니다.

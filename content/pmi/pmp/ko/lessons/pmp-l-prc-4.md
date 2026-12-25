@@ -64,12 +64,12 @@ status: draft
 6. 명시된 모든 내부 자원에 대해 부서장으로부터 서면 가용성 확약을 확보합니다.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+자원 계획 (4개월 차 피크 발췌)
+스튜디오 인테리어 공사: 15~20주 차에 엔지니어 3명 필요
+전송 링크: 같은 15~20주 차에 동일한 엔지니어 3명 필요
+해결: 스튜디오 마무리 작업을 21~22주 차로 이동, 오너는 프로그램 관리자
+아카이브: 전문가 2명과 1개월 차에 계약, 5개월 차에 착수, 후임자와의 짝 근무를 1개월 차부터 시작
+부책임자 지정: 전송 시운전 담당, 부책임자는 2개월 차에 시작
 ```
 
 이 발췌본은 숨은 충돌을 날짜가 정해진 의사결정으로 바꿉니다. 스튜디오 잔손질 작업을 뒤로 배치하면 규제 결과가 따르는 전송 마일스톤을 보호할 수 있습니다. 아카이비스트를 4개월 앞서 계약하면 예고 기간 제약을 존중하면서도 1개월 차부터 후임자를 짝지어 퇴직 전에 지식을 이전할 수 있습니다. 지정된 대리인은 머릿수 계획이라면 숨겼을 단일 실패 지점을 없애 줍니다.

@@ -64,12 +64,12 @@ status: draft
 6. 수정된 배정, 소유자 및 검토 일자를 기록하고, 마일스톤 변경 사항이 있으면 규제기관에 조기에 알립니다.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+재최적화 기록 (17주 차 발췌)
+리드 엔지니어: 17~19주 차 인시던트 대응, 20주 차 시운전 보호
+마무리 작업: 여유 시간 내 20~22주 차로 순서 변경, 오너는 스튜디오 리드
+아카이브 처리량: 조사 증거에 따라 주당 800건에서 520건으로 기준선 수정
+기록관리자 부족 대안: 프리미엄 계약, 은퇴자 컨설팅, 규제기관 통지를 포함한 순서 변경
+거버넌스 결정 기한: 18주 차, 대안 자료 발행 완료
 ```
 
 이 기록은 최적화가 구두 독려가 아니라 증빙에 기반한 재계획임을 보여 줍니다. 처리량이 조사된 속도로 내려오면서 이후 마일스톤 논의가 정직해집니다. 페어링과 보호된 슬롯은 부족분을 이리저리 옮기는 대신 희소 엔지니어의 역량을 배가시킵니다. 선택지 문서는 세 가지 대응이 아직 가능한 시점, 즉 선택 비용이 아직 저렴한 마지막 순간에 사직의 결과를 거버넌스 앞에 올려놓습니다.
