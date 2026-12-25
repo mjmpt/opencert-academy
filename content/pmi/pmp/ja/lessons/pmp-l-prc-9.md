@@ -65,12 +65,12 @@ status: draft
 6. どの成果物が保守の手間に見合っているかをレビューし、それに応じて廃止または追加を行います。
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+照合作業の抜粋（北部の駅グループ）
+納品書: ゲートセット 40 台、請求書では 3 台に二重請求の疑い
+現地調査: 34 台を設置済み、6 台は電源接続待ちで車両基地に保管
+トレーニング: トラッカーが 3 週間更新されず、11 駅が 90 パーセントのしきい値未満
+状況の決定: 3 駅を赤判定とし、稼働開始を一時停止、二重請求に異議を申し立て
+成果物の修正: 週次トラッカー更新のオーナーを指名し、6 駅の電源調査を実施
 ```
 
 この照合によって、緑色パックが失敗した理由を 1 つの視点で説明できます。ハードウェアは存在するものの電源未接続で置かれており、研修証跡はまさにリスクが集中する箇所で古くなっており、財務成果物は納品書が隠していた重複請求を捕捉しました。各不一致にはオーナーとステータス上の帰結（特に合意された研修しきい値に連動する稼働停止）が伴います。理事会は色の代わりに決定事項を受け取ることになり、それこそが状況を評価する意味です。

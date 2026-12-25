@@ -64,12 +64,12 @@ status: draft
 6. 검증에 실패한 개선은 재설계하거나 폐기하고, 매년 자산의 최신성을 검토합니다.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+개선 루프 등록부 (발췌)
+교훈 L-118: 실행 항목 로그가 없는 회의에서는 약속이 사라지고 계약 3건에 영향
+자산 업데이트: 플레이북 조항, 1영업일 이내 기록, 버전 4.2
+프로세스 개선: 분기별 패턴 검토 오너를 지정하고 템플릿을 1페이지로 축소
+검증 샘플: 신규 계약 6건, 로그 준수 6건 중 5건, 누락 실행 항목 40% 감소
+다음 단계: 패턴 P-09에서 추출한 견적 가이드 변경을 확대 적용
 ```
 
 이 레지스터는 하나의 교훈이 계약 현장의 고통에서 포트폴리오 자산으로, 다시 측정된 행동 변화로 이어지는 과정을 추적합니다. 계약 간 집계가 이루어져야 패턴이 드러나며, 단일 팀 혼자서는 행동에 옮길 만큼 충분한 증거를 갖지 못합니다. 버전 관리되는 플레이북 문구는 원래 고객을 만나 본 적 없는 팀도 그 교훈을 물려받을 수 있게 합니다. 검증 표본 점검은 자산 업데이트가 서가 장식으로 전락하는 것을 막고, 40퍼센트 감소라는 결과는 다음 패턴 승격을 위한 루프의 신뢰성을 입증합니다.

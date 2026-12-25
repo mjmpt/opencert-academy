@@ -64,11 +64,11 @@ status: draft
 6. 미기록 그림자 범위 탐색을 포함해 분기마다 종결된 변경을 처음부터 끝까지 감사로 점검합니다.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+변경 공지 (34주 차 발췌)
+CR-014 시험 보고 축소 범위: 승인, 37주 차 납품, 교육 v3 발행
+CR-016 시간표 과거 데이터 적재: 2단계 후보로 연기, 2개월 차 검토
+CR-017 구두 약속 항목: 기록을 찾지 못해 관리자가 로그에 다시 등록
+종료 감사: 변경 2건에 교육이 뒤처져 체크리스트 수정 적용
 ```
 
 변경 공지는 소문보다 빠르게 상태를 확인할 수 있게 하며, 이것이 커뮤니케이션의 실무 검증 기준입니다. 복도 약속은 과장 없이 실명으로 지적되어 거버넌스 로그로 회수됨으로써 팀에게 범위가 어디에서 관리되는지 일깨워 줍니다. 감사에서 지연이 발견된 후 교육 검증이 종결 체크리스트에 추가된 것은 통제 시스템이 스스로를 개선함을 보여 줍니다. 이제 모든 승인된 변경은 구축, 문서화 및 교육까지 완료된 형태로 착지하며, 이것이 사용자가 실제로 체감하는 유일한 형태입니다.

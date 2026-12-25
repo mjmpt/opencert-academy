@@ -64,12 +64,12 @@ status: draft
 6. 새로운 패턴이 자리 잡을 때까지 가동 이후 의사결정 지연 시간과 피드백 채널을 추적합니다.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+문화 및 영향 평가 (발췌)
+기존 조직 A: 위원회 문서로 결정, 처리 지연 10영업일
+기존 조직 B: 복도에서 결정, 당일 처리, 기록 없음
+영향 대응: 결정을 1일 이내 기록, 게이트별 일정 버퍼 +5일, 부족한 자문가 14명 유지
+커뮤니케이션: 지점 검토 사실을 격주로 공개하고 날짜 명시
+강화 지표: 의사결정 지연을 매주 측정, 6개월 차까지 2일 목표
 ```
 
 이 평가는 문화를 막연한 분위기가 아니라 측정 가능한 운영 현실로 다룹니다. 기존 그룹별 의사결정 지연 시간은 계획이 겪은 일정 압축 현상을 설명하고 버퍼 크기를 정직하게 산정하게 해 줍니다. 복도 결정을 기록으로 남기면 속도는 유지하면서도 감사 추적을 확보하여, 기존 B그룹 문화를 존중하면서 약점을 보완합니다. 격주로 발행하는 날짜별 사실 공지는 일정한 주기로 소문과 경쟁하며, 이것이 공식 커뮤니케이션이 이기는 유일한 방법입니다. 강화 지표는 가동 이후 실제로 단일 운영 패턴이 자리 잡았는지 증명합니다.

@@ -69,21 +69,21 @@ status: draft
 6. 選ばれた回復策を記録し、毎週予測を更新し、ベースライン差異の記録をそのまま保持します。
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+クリティカルパスの確認（計算例の抜粋）
+ステータス日: 第 30 週末、承認済み試運転ゲート: 第 48 週
+カレンダー: 週 5 営業日、終了-開始のリンク、リード・ラグなし、リソース平準化なし
+クレーン製造: 第 30 週に完了、輸送: 6 週間で第 36 週に完了
+岸壁補強と受入準備: ベースラインでは第 36 週に完了、現在予測は第 38 週で 2 週間遅れ
+据付は輸送と岸壁準備の完了を待つ。第 38 週から 6 週間で第 44 週に完了
+試運転: 2 週間、現在の支配的な完了予測は第 46 週
+ベースラインの支配パス: 30 + max(輸送 6、岸壁準備 6) + 据付 6 + 試運転 2 = 44 週間
+ベースラインのゲート余裕: 48 - 44 = 4 週間 = 20 営業日
+現在のゲート余裕: 48 - 46 = 2 週間 = 10 営業日。既存の遅れで 20 日中 10 日を消費
+追加で 10 営業日遅れると第 48 週に到達。それ以上は回復策または変更がなければゲートに遅れる
+輸送枝の相対フロート: 第 38 週 - 第 36 週 = 2 週間 = 10 営業日
+バースパス: ベースライン第 42 週 + 3 営業日 = 予測第 42.6 週
+バースのゲートフロート: 48 - 42.6 = 5.4 週間 = 27 営業日
+バースの相対フロート: 46 - 42.6 = 3.4 週間 = 17 営業日
 ```
 
 この計算は、岸壁遅延が第 48 週の外部マイルストーンを動かさずに残しつつ、当初のゲート余裕の半分を消費したことを示しています。輸送と岸壁準備は並行する先行作業であるため、両者の最新完了予測の 2 週間差が輸送側のネットワーク相対フロートになります。バースパスにはゲートまで 27 営業日、現在の第 46 週完了予測に対して 17 営業日の余裕があります。これらの数値により、運用ボードは次にどの遅延が支配的になり得るかを検証できます。なお、どの回復提案もコミットメント前にリソースおよび品質レビューが必要です。

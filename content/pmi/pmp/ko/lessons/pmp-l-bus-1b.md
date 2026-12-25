@@ -68,12 +68,12 @@ status: draft
 6. 분기마다 에스컬레이션 지표를 검토하고 지연 이동이 발견된 영역의 임계값을 강화합니다.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+에스컬레이션 임계값 (발췌)
+일정: 게이트 선행 작업 편차가 5영업일 초과 시 5일 이내에 지역에서 프로그램으로 에스컬레이션
+비용: 관리 계정 편차가 2% 초과 시 예측을 첨부해 에스컬레이션
+안전 증거: 게이트에서 누락이 하나라도 있으면 당일 프로그램 위원회와 규제기관 연락 담당자에게 보고
+품질: 합의된 비율을 초과하는 결함 유출이 2주 연속 발생
+재현 검토: 장비 부족이 2주 차에 트리거되고, 4주 차 결산 전에 선택지 비용을 산정
 ```
 
 사후 재현(replay)은 거버넌스 개선 효과를 정량적으로 보여 줍니다. 동일한 장비 부족이 4주 더 일찍 표면화되며, 장비 이전과 임차 선택지 모두 비용이 산정된 상태로 선택 가능하게 남습니다. 차원별 임계값은 안전 증빙은 허용 범위를 기다릴 수 없지만 비용 편차에는 비례적 대응이 적합하다는 점을 반영합니다. 탐지부터 결정까지의 시간을 검토함으로써 에스컬레이션 자체가 측정 가능해지며, 이것이 바로 이사회가 기존 녹색 보고 팩이 건전성이 아니라 침묵을 보고하고 있었음을 밝혀낸 방식입니다.

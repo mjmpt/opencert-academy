@@ -64,14 +64,14 @@ status: draft
 6. 결정된 결과와 인도 날짜를 요청자와 영향받는 팀에 전달합니다.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+변경 기록 CR-014 (발췌)
+요청: 시험 감독 보고 모듈, 시험 사무국, 28주 차
+전체 요청 예상: +3주, 42,000달러, 분석 담당자를 테스트에서 전환, 시간표 데이터 위험
+누계: 이번 단계의 9번째 변경, 마일스톤 여유는 현재 4일
+결정: 변경 위원회가 축소된 범위를 승인, 데이터 약정에 대한 스폰서 권한 확인 필요
+축소 범위 예측: 분석에 +1주, 공급업체 수정 견적 대기 중
+승인 대기: 계약 변경안 7, 수정 일정 및 자금 결정
+예비비 해제: 기록 없음
 ```
 
 이 기록은 해당 요청을 분석가 역량에 미치는 영향 및 시간표 데이터 리스크와 직접 연결합니다. 누적 변경 이력을 검토하면 작업 승인 전에 잔여 여유 시간(float) 4일이 가시화됩니다. 작업 지시서를 발행하기 전에 조달, 일정 담당자 및 재무 담당자가 범위, 일정 및 승인 예산을 일치시켜야 합니다.

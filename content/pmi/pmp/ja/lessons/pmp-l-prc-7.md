@@ -65,12 +65,12 @@ status: draft
 6. 受け入れに向けて、リリース版数に紐付けたゲート証跡パックを添えて病院へ再発行します。
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+品質計画のゲート証跡（抜粋）
+ステータスフラグ: 設計レビューに署名し、建設前に色の不具合 2 件を修正
+監査証跡: 再構成テストで 40 件中 40 件の修正を追跡し、証跡をリリース 2.1 に紐付け
+校正: 機器ごとにゲート記録を作成し、完了までリリースをブロック
+処理時間: 時間単位の管理図を用い、差異を夜勤の人員配置に追跡
+受け入れ: 病院が証跡資料一式とともにリリースを受け入れ
 ```
 
 ゲート証跡は、品質が事後に主張されたのではなく構築中に実行されたことを示しています。フラグレビューは設計段階で色分け規則を捉えたため、病院からの拒否ではなく数時間の修正で済みました。復元テストは監査要件を感想ではなく件数で証明しています。証跡をリリース 2.1 へ紐付けておくことで、後から病院の照会があっても争点となった結果を生成した正確なビルドに対して回答できます。

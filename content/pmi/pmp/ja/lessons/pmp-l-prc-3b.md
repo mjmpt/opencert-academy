@@ -69,12 +69,12 @@ status: draft
 6. 1 つのキャンペーンセグメントでストーリーテリング刷新をパイロット実施し、測定された反応で全面予算をゲート管理します。
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
-CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+ベネフィットとアーンドバリューのレビュー（抜粋）
+コンバージョン: 41 から 48 パーセントへ、同じトラフィック定義を使用、苦情は横ばい
+継続寄付: 新規月次寄付者が 640 人増、コホート確認で区分変更による増加を除外
+アーンドバリュー: PV 100000、EV 85000、AC 95000
+CV -10000、SV -15000、CPI 0.89、SPI 0.85
+EAC 447059、BAC 400000 に対し、現在の効率では約 47059 の予算超過を予測
 ```
 
 このレビューは定義を一定に保ちコホートを検証することで、理事会の因果関係への問いに誠実に答えています。ラベルの付け替えは主張ではなくデータによって除外されており、それが資金根拠を守ります。アーンドバリューはデリバリー効率がベネフィットの成功に遅れていることを示しているため、理事会は成果が改善する一方でフェーズ 2 拡大前にコストとスケジュール効率の是正が必要だという 2 つの真実を把握できます。

@@ -65,12 +65,12 @@ status: draft
 6. 翌四半期に元帳を再測定し、費用対効果に見合わなくなった品質活動を廃止します。
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+品質コスト台帳（年間抜粋）
+予防 20000、評価 30000、内部失敗 45000、外部失敗 60000
+合計 155000、外部失敗は全体の 39 パーセント
+決定: 予防に 15000 を追加し、フラグ付けと再構成チェックを自動化
+サステナビリティ: 回避した再実行と臨床担当者の時間をリリースごとに記録
+コンプライアンス: 変更履歴を移行し、ゲート申請チェックを稼働
 ```
 
 この元帳は最適化の議論を修辞ではなく算数に変えます。予防と評価の合計 50,000 に対して外部失敗が 60,000 に達している事実は、現在の配分が失敗を高値で買っていることを証明しています。15,000 の追加シフトは標的とするカテゴリで正当化され、翌四半期の再測定がその主張を検証します。変更履歴の移行はメール保管を謝罪して済ませるのではなく、システム上の根本原因で監査指摘を閉じます。

@@ -1,90 +1,99 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
 lang: de
-title: "ITIL mit PRINCE2 und Projektmanagement"
-summary: "Erklären Sie, warum Projektmanagement in ITIL zählt und wie PRINCE2 den Produkt- und Servicelebenszyklus ergänzt."
+title: "ITIL, PRINCE2 und Projektmanagement"
+summary: "Erklären, warum Projektmanagement in ITIL wichtig ist und wie PRINCE2 den Produkt- und Servicelebenszyklus ergänzt."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Enttäuschung nach dem Start eines Fallmanagementsystems
+Ein Stadtrat führt über **neun Monate** ein Upgrade des Fallmanagementsystems als Projekt mit festem Budget durch. Das Projekt erreicht jeden Meilenstein pünktlich und innerhalb des Budgets, schließt sein Projektgremium und löst sich auf. **Drei Monate** später haben Frontline-Teams Schwierigkeiten mit Abläufen, die nicht zu den Schichtplänen passen. Dem Support fehlt eine Schulung, die spät aus dem Budget gestrichen wurde, um „im Kostenrahmen“ zu bleiben. Niemand kann belegen, ob die versprochenen Einsparungen des Business Case erreicht wurden. Das Projekt lieferte seine Outputs erfolgreich, doch der Service verfehlte die Ergebnisse, weil **Projektmanagement (PRINCE2)** und **Service Management (ITIL)** an der Übergabe getrennt waren.
+:::
 
-Ein Rat finanziert eine Aktualisierung des Fallmanagements als neunmonatiges Projekt mit festem Umfang und einem Phasentor bei der Einführung. Drei Monate nach der Einführung entdeckt das Serviceteam, dass die neuen Arbeitsabläufe mit den Personaldienstplänen kollidieren, die Schulung aus Budgetgründen übersprungen wurde und der Business Case Effizienzen annahm, die niemand misst. Das Projekt lieferte seine Outputs pünktlich. Der Service erhielt niemals das Ergebnis. Die folgende Prüfung bringt Projektdisziplin und Servicemanagement in einen Lebenszyklus: Projekte schaffen oder ändern Services, und Servicemanagement beweist, ob die Änderung Wert lieferte.
+## Warum Projektmanagement und PRINCE2 ITIL ergänzen
 
-## Was Sie wissen müssen
+Neue Angebote, Plattformwechsel und umfangreiche regulatorische Änderungen lassen sich selten allein durch den täglichen Betrieb umsetzen. Sie brauchen eine **temporäre Projektorganisation** mit begrenzter Finanzierung, klaren Meilensteinen und formeller Risikosteuerung. Genau das bietet **PRINCE2** ergänzend zum fortlaufenden ITIL-Produkt- und Servicelebenszyklus:
 
-### Projekte sind der Weg, wie viele Änderungen geliefert werden
+| Übergabe | PRINCE2-Fokus | ITIL-Fokus | Warum beides nötig ist |
+|---|---|---|---|
+| **Initiierung und Business Case** | Projektauftrag, Tragfähigkeit des Business Case, Rollen für Lenken, Managen und Liefern sowie Toleranzen für Kosten, Zeit, Umfang, Qualität, Risiko und Nutzen | Nachfrage entdecken, aktuelle Servicekennzahlen als Baseline aufnehmen, messbare Ergebnisse definieren | Finanzierung mit realen Ausgangswerten und Ergebnissen nach dem Start verbinden |
+| **Kontrollierte Lieferung** | **Management by stages**, **manage by exception** innerhalb der Toleranzen und Fortsetzungsprüfung an Phasengrenzen | **Design, Acquire/Build und Transition**, Betriebsbereitschaft, Runbooks, Schulung und Lieferantenabdeckung | Umfangsdrift begrenzen, ohne Betriebsfähigkeit aus Budgetgründen zu streichen |
+| **Übergabe und Abschluss** | **Closing a project:** Outputs, Dokumentation, offene Risiken und Lessons Learned formell übergeben | Abnahme durch **Service Owner**, Early Life Support, Incident-/Problembehandlung und laufender Betrieb | Verhindern, dass unvollständige Outputs bei unvorbereiteten Supportteams landen |
+| **Nutzenrealisierung** | Zuständigkeit für den **Benefits Review Plan** nach Projektende übertragen | Liveergebnisse, Erfahrung und Kosten mit Baseline vergleichen und **Continual Improvement** speisen | Monate nach Auflösung des Projekts belegen, ob der erwartete Wert eintrat |
 
-Projektmanagement zählt in ITIL, weil neue oder geänderte Produkte und Services selten allein über routinemäßige Betriebe eintreffen. Ein Projekt ist eine zeitweilige Organisation mit definiertem Ergebnis, Budget, Zeitplan und Governance, die Arbeit zuweist und Risiko für eine begrenzte Anstrengung akzeptiert. Aktivitäten im ITIL Lebenszyklus wie entdecken, gestalten, bauen und überführen laufen oft als Projekte oder projektähnliche Anstrengungen. Ohne Projektdisziplin driften Finanzierung, Verantwortlichkeiten und Akzeptanzkriterien, und Services erben halb fertige Änderungen.
+## Die Übergabe nach dem Go-live absichern
 
-Wenn ein Szenario begrenzte Finanzierung, eine Frist oder eine Einführungsentscheidung umfasst, ist Projektmanagement im Umfang, selbst innerhalb einer ITIL Organisation.
+Der häufigste Fehler zwischen Projekt- und Serviceteams passiert bei **Projektabschluss**. Ein Projekt endet, wenn seine **Outputs** (konfigurierte Software, migrierte Daten, Runbooks und geschulte Mitarbeitende) in den Livebetrieb übernommen wurden. **Wert und Nutzen** entstehen aber erst *nach* dem Abschluss, wenn Menschen den geänderten Service über Monate mit ITIL Practices nutzen.
 
-### PRINCE2 bringt kontrollierte Phasen und Verantwortung
+Wer im achten Monat Schulung, Monitoring oder Support-Runbooks streicht, um ein Projekt „im Budget“ zu halten, verlagert versteckte Kosten in den Betrieb. Werden **Betriebsbereitschaftsprodukte zu verpflichtenden PRINCE2-Phasentor-Artefakten** und vom empfangenden **Service Owner** mitunterzeichnet, schließt sich diese Lücke dauerhaft.
 
-PRINCE2 bietet eine strukturierte Projektmethode: definierte Themen wie Organisation, Pläne, Risiko und Fortschritt, Prozesse vom Aufsetzen bis zum Abschließen eines Projekts und Governance durch Ausnahme innerhalb vereinbarter Toleranzen. Phasengrenzen erzwingen belegbasierte Entscheidungen über Fortsetzung, Korrektur oder Stopp. Rollen trennen Leiten, Managen und Liefern, sodass Verantwortung klar ist. Für ITIL Kontexte schützt PRINCE2 Disziplin Serviceänderungen vor vager Sponsorschaft und Umfangswachstum mitten im Flug.
+### PRINCE2-Toleranzen und Phasentore schützen Betriebsfähigkeit
 
-Ordnen Sie PRINCE2 Begriffe ihrer Aufgabe zu: Toleranzen begrenzen Ausnahmen, Phasentore belegen die Fortsetzung, der Abschluss prüft die Übergabe an die Serviceverantwortung.
+Im Upgrade des Fallmanagementsystems verstärken sich **Management by exception** in PRINCE2 und die ITIL-Verantwortung für den Lebenszyklus:
 
-### Projekte enden bei der Übergabe, Services beweisen den Wert
-
-Die Ergänzung sitzt in der Übergabe. Der PRINCE2 Abschluss überträgt Produkte, Dokumentation, Schulungsbedarfe und Betriebsbereitschaft in die Serviceverantwortung. ITIL Practices betreiben dann den Service, messen Ergebnisse und Erfahrung, managen auftretende Vorfälle und Probleme und speisen kontinuierliche Verbesserung. Nutzenprüfungen nach der Einführung testen, ob der Business Case des Projekts echt war. Der Ratsfall scheiterte genau an dieser Nahtstelle: Outputs wurden ohne Betriebsbereitschaft oder Nutzenkennzahlen akzeptiert, sodass Wert nach dem Abschluss auslief.
-
-Vervollständigen Sie den Lebenszyklus in Ihrer Begründung über die Einführung hinaus. Akzeptanz durch den Betrieb und gemessene Nutzen gehören in die Antwort.
-
-### Governance verbindet Projekt- und Serviceentscheidungen
-
-Geteilte Governance verhindert, dass die Welt des Projekts und die Welt des Services gegeneinander optimieren. Investitionsentscheidungen wägen die Projektkosten gegen Serviceergebnisse über das ganze Leben ab. Risikoregister tragen Projektrisiken in das Problem- und Lieferantenmanagement, wo sie relevant sind. Erfahrungen der kontinuierlichen Verbesserung aus dem Betrieb formen den nächsten Projektauftrag neu. ITIL arbeitet neben PRINCE2 und anderen Governance- und Projektframeworks, um Organisationen zu helfen, Änderungen verantwortlich einzuführen, wobei jedes Framework die Aufgabe tut, für die es gebaut ist.
-
-Bevorzugen Sie Optionen, die Projektgovernance mit Serviceergebnissen, Betriebsbereitschaft und Nutzenprüfung nach dem Projekt verbinden.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Aktualisierung des Fallmanagements des Rates erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Verbinden Sie ein Projekt im Stil von PRINCE2 mit Serviceübergabe und Nutzenprüfung für eine Ratsaktualisierung.
-
-1. Schreiben Sie den Business Case in Begriffen des Serviceergebnisses, mit Kennzahlen, die nach der Einführung besessen werden.
-2. Führen Sie Phasentore auf Belegen durch: Bereitschaft, Schulung, Support und Lieferantenbedingungen und nicht nur Daten.
-3. Definieren Sie Toleranzgrenzen, sodass Ausnahmen eskalieren, bevor sie das Budget still verbrauchen.
-4. Schließen Sie das Projekt, indem Sie Produkte, Runbooks, Schulung und offene Risiken an die verantwortliche Person für den Service übertragen.
-5. Prüfen Sie den Nutzen zu vereinbarten Zeitpunkten nach der Einführung gegen die zu Beginn aufgezeichnete Baseline.
-6. Führen Sie Betriebserfahrungen durch kontinuierliche Verbesserung in den nächsten Projektauftrag ein.
+- Bei der Initiierung stützt sich der **Business Case** auf ITIL-**Discover**-Baselines: aktuelle durchschnittliche Fallbearbeitungszeit, Überstunden des Personals und Nacharbeits-Fehlerrate statt optimistische Anbieterannahmen.
+- An jeder **Phasengrenze** prüft der empfangende **Service Owner** Betriebsbereitschaftsprodukte: Vereinbarkeit mit Schichtplänen, geschultes Supportpersonal, getestete Rollbackverfahren und abgestimmte migrierte Daten. Erst danach wird die Fortsetzung bis zum endgültigen Cutover genehmigt.
+- Drohen im achten Monat Kostendruck und gestrichene Schulung, verhindern **PRINCE2-Toleranzen**, dass Training still entfernt wird, um „im Budget“ zu erscheinen. Eine Überschreitung von Umfangs- oder Qualitätstoleranzen löst einen ausdrücklichen **Exception Report** an das Project Board aus. Dort werden Einsparungen beim Bau gegen mehrjährige Supportfolgen abgewogen.
+- Bei **Closing a project** gehen Restrisiken, bekannte Fehler und **Benefits Review Plan** an den Service Owner. Der Wert wird **90 und 180 Tage** nach dem Start geprüft.
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+Integrierte Übergabe von PRINCE2 und ITIL (Fallmanagement-Upgrade):
+- Business Case:    aktuelle Fallzeit und Kosten messen; Begründung an Live-Serviceergebnisse binden
+- Phasentore:       Schulung, Support-Runbooks und Schichtplanpassung verpflichtend prüfen
+- Toleranzen:       Kosten-/Zeit-/Umfangsgrenzen lösen Eskalation vor Kürzung der Betriebsfähigkeit aus
+- Projektabschluss: Service, offenes Risikoregister und Benefits Review Plan an Service Owner übergeben
+- Nach Abschluss:   Nutzen nach 90 und 180 Tagen gegen Baseline prüfen; Lessons in Continual Improvement leiten
 ```
 
-Das Prüfungsmuster ist Nahtarbeit. PRINCE2 kontrolliert die begrenzte Projektanstrengung mit Phasen, Toleranzen und verantwortlichen Rollen. ITIL stellt sicher, dass der geänderte Service in einem verwalteten Lebenszyklus mit Verantwortung, Kennzahlen und Verbesserung landet. Antworten, die bei der Einführung stoppen, verfehlen den Punkt der Paarung, weil Wert nur erscheint, wenn der Betrieb die Änderung betreibt und Nutzenbelege den Fall bestätigen.
+### Nutzenprüfung 90 Tage nach Projektabschluss durchführen
 
-| Anliegen | Behandlung in PRINCE2 | Behandlung im ITIL Lebenszyklus |
-|---|---|---|
-| Die Änderung beginnen | Business Case, Rollen, Toleranzen | Nachfrage und erwartete Ergebnisse entdecken |
-| Die Änderung liefern | Phasenpläne und Ausnahmenkontrolle | Aktivitäten zu Gestaltung, Bau und Überführung |
-| Wert beweisen | Abschlussbericht und Erfahrungen | Betreiben, Ergebnisse messen, kontinuierlich verbessern |
+Drei Monate nach Auflösung des Projektgremiums vergleichen **Service Owner** und Business Sponsor die Ergebnisse mit der vor Projektstart dokumentierten Baseline:
 
-## Häufige Fehler
+1. **Ergebnisse vergleichen:** Aktuelle Fallbearbeitungszeit und Fehlerraten den Werten aus der Initiierung gegenüberstellen. So wird sichtbar, ob die versprochenen Einsparungen eingetreten sind.
+2. **Betriebskosten und Stabilität prüfen:** Warteschlangen der Supporttickets, Konflikte mit Schichtplänen und Überstunden darauf prüfen, ob sie im erwarteten Betriebsbudget blieben oder nach Projektende anstiegen.
+3. **An Continual Improvement übergeben:** Verbleibende Reibung aus Early Life Support und der 90-Tage-Prüfung mit benannten Verantwortlichen in das ITIL **Continual Improvement Register (CIR)** eintragen.
 
-- **Den Sieg bei der Einführung erklären.** Übergabebereitschaft und Nutzen entscheiden über den echten Erfolg.
-- **Fester Umfang bei sich verschiebenden Servicebedürfnissen.** Phasenbelege müssen Ergebnisse testen und nicht nur Outputs.
-- **Betriebsbereitschaft überspringen.** Schulung, Support und Runbooks sind ebenfalls Projektprodukte.
-- **Die Baseline verlieren.** Nutzenprüfungen brauchen die zu Beginn aufgezeichneten Vorherkennzahlen.
-- **Projekt- und Servicegovernance getrennt betreiben.** Eine Investitionslogik deckt Bau und Betrieb ab.
+### Das „verwaiste Service“-Problem nach dem Projekt verhindern
 
-## Prüfungsschwerpunkt
+Wenn sich ein temporäres Projektteam direkt nach dem Go-live auflöst, geht vor allem operative Verantwortung verloren. **Sechs Monate** später kommt eine neue gesetzliche Formularänderung, eine Datenbanklizenz wird fällig oder Schichtmuster ändern sich. Niemand weiß, wer Update oder Finanzierung verantwortet. Die Verbindung von **Closing a project** in PRINCE2 mit **Service Ownership** in ITIL stellt sicher, dass Budgetlinien, Lieferantenverträge, offene bekannte Fehler und Early-Life-Support-Punkte an einen dauerhaften Service Owner gehen, bevor das Project Board den Abschluss freigibt.
 
-- Erklären Sie, warum Projektmanagement innerhalb der Arbeit im ITIL Lebenszyklus notwendig ist.
-- Beschreiben Sie die Kontrolle durch PRINCE2 über Phasen, Toleranzen, Rollen und Ausnahmenbehandlung.
-- Vervollständigen Sie die Geschichte über den Abschluss hinaus: Übergabe an die Serviceverantwortung und Nutzenprüfung.
-- Verbinden Sie Projektgovernance mit Serviceergebnissen und Erfahrungen der kontinuierlichen Verbesserung.
+### Ähnliche Prüfungsoptionen zu itil-7.2 unterscheiden
 
-## Zusammenfassung
+Prüfungsfragen testen, ob temporäre Projektlieferung an dauerhafte Serviceverantwortung anschließt:
 
-- Beginnen Sie bei der Aktualisierung des Fallmanagements des Rates mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Projekte sind der Weg, wie viele Änderungen geliefert werden**: Projektmanagement zählt in ITIL, weil neue oder geänderte Produkte und Services selten allein über routinemäßige Betriebe eintreffen.
-- **PRINCE2 bringt kontrollierte Phasen und Verantwortung**: PRINCE2 bietet eine strukturierte Projektmethode: definierte Themen wie Organisation, Pläne, Risiko und Fortschritt, Prozesse vom Aufsetzen bis zum Abschließen eines Projekts und Governance durch Ausnahme innerhalb vereinbarter Toleranzen.
-- **Projekte enden bei der Übergabe, Services beweisen den Wert**: Die Ergänzung sitzt in der Übergabe.
-- **Governance verbindet Projekt- und Serviceentscheidungen**: Geteilte Governance verhindert, dass die Welt des Projekts und die Welt des Services gegeneinander optimieren.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+- **ITIL und PRINCE2 ergänzen sich:** PRINCE2 steuert temporäre Projekte mit Business-Case-Begründung, Management by stages, Toleranzen und Rollen zum Lenken, Managen und Liefern. ITIL steuert den laufenden Produkt- und Servicelebenszyklus.
+- Aussagen ablehnen, nach denen **am Tag des Projektabschlusses bereits Wert realisiert ist**, oder Schulung, Runbooks und Rollbacktests still gestrichen werden dürfen, um Budgettoleranzen einzuhalten.
+- Antworten bevorzugen, die an Phasentoren die Betriebsbereitschaft durch den **Service Owner** bestätigen lassen, offene Risiken, Dokumentation und Benefits Review Plan formell übergeben und den Nutzen nach dem Start gegen eine Baseline prüfen.
+
+:::predict Vorhersage: Eine PRINCE2-Projektleitung liefert eine neue HR-Lohnplattform **zwei Wochen früher** und **5 % unter Budget**. Sie hat Supportschulung verschoben und Rollbacktests gestrichen, um den Termin zu halten. Kann die Organisation beim Projektabschluss den gesamten Wert als realisiert erklären?
+**Nein.** Pünktliche, günstige Software-Outputs belegen nur die Projektlieferung. Ohne Betriebsbereitschaftsabnahme durch den Service Owner und spätere Nutzenprüfung gegen die Ausgangsbaseline ist Wert nicht belegt. Werden Betriebsfähigkeiten gekürzt, geht das Risiko direkt in den täglichen Servicebetrieb über.
+:::
+
+:::warning Häufige Fehler an der Projekt-Service-Nahtstelle
+- **Wert am Go-live-Tag für realisiert erklären:** Projekte liefern Outputs; der Betrieb realisiert und belegt Nutzen über Zeit.
+- **Schulung oder Runbooks fürs Projektbudget kürzen:** Kleine Einsparungen beim Bau können über Jahre Incidentkosten verursachen.
+- **Projekt- und Servicegovernance getrennt führen:** Investitionsentscheidungen müssen Baukosten und mehrjährige Betriebskosten abwägen.
+- **Baseline vor dem Projekt vergessen:** Ohne Vorhermessung kann die Nutzenprüfung keine Verbesserung belegen.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-7.2
+- **ITIL arbeitet neben PRINCE2**: Projekte liefern begrenzte Änderungen sicher; ITIL steuert den laufenden Produkt- und Servicelebenszyklus.
+- PRINCE2-Stärken kennen: **Business-Case-Begründung**, **Management by stages**, **manage by exception über Toleranzen** und klare Rollen für **Lenken, Managen und Liefern**.
+- Über den Projektabschluss hinaus auf **formelle Betriebsübergabe an einen benannten Service Owner**, Betriebsbereitschaftsprodukte, **Nutzenprüfung gegen die Baseline** und Lessons Learned in Continual Improvement achten.
+:::

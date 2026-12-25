@@ -65,12 +65,12 @@ status: draft
 6. 改定された割り当て、オーナー、見直し日を記録し、マイルストーンが変わる場合は早期に規制当局へ通知します。
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+再最適化記録（第 17 週の抜粋）
+リードエンジニア: 第 17〜19 週にインシデント対応を担い、第 20 週の試運転を保護
+手直し: フロート内の第 20〜22 週へ順序変更、オーナーはスタジオリード
+アーカイブ処理量: 調査証拠に基づき、週 800 件から 520 件へベースラインを改訂
+アーキビスト不足への選択肢: 優先契約、退職者コンサルタント、規制当局への通知を伴う順序変更
+ガバナンス決定の期限: 第 18 週、選択肢資料を発行済み
 ```
 
 この記録は最適化を精神論ではなく証拠に基づく再計画として示しています。処理量が調査実測値まで引き下げられたことで、続くマイルストーンの会話が誠実なものになります。ペアリングと保護された時間帯は、不足をたらい回しにするのではなく希少なエンジニアの力を倍増させます。選択肢文書は、3 つの対応がまだ利用可能な、つまり選択がまだ安価な最後のタイミングで退職の影響をガバナンスの前に置いています。

@@ -1,16 +1,33 @@
 ---
 id: ccna-l-4.3
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.3]
 lang: ja
 title: "IOS XE での NAT と PAT: スタティック、ダイナミック、オーバーロード"
 summary: "インサイドとアウトサイト、ローカルアドレスとグローバルアドレス、IOS XE でのスタティック NAT、ダイナミック NAT、PAT の設定、変換テーブルの読み方、変換が失敗する一般的な原因を扱います。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-25
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022, Traditional IP Network Address Translator (IETF)"
+    checked: 2026-11-25
+    expect: ["Network Address Port Translation"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918, Address Allocation for Private Internets (IETF)"
+    checked: 2026-11-25
+    expect: ["10.0.0.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief 拠点ルーター交換後の障害: 同時に 1 台しか閲覧できず、顧客向け HTTPS も停止
 ある小規模な企業には、192.168.1.0/24 上の 80 台の PC があります。顧客が インターネットから到達する必要がある Web サーバーは 192.168.1.10 です。ISP 回線のルーター インターフェイスには公開アドレスが 1 つ (203.0.113.5) あり、予備の公開アドレスが 1 つ (203.0.113.6) あります。先週末にルーターを交換してから、PC はときどきしかインターネットを閲覧できず、外部から Web サーバーに到達できません。チケットでは、新しい IOS XE ルーターで NAT を正しく設定し、確認結果の出力を残すことが求められています。
+:::
 
-## 押さえておくべきこと
+## NAT の address 用語と変換方式
 
 ### NAT が必要な理由
 
@@ -40,43 +57,25 @@ RFC 1918 で定義されたプライベート IPv4 範囲 (10.0.0.0/8、172.16.0
 
 NAT 設定はすべて、どのインターフェイスがインサイドとアウトサイトに面しているかをルーターに伝えることから始まります。変換は、パケットがこの 2 つの間を移動するときに行われます。
 
-```text
-interface GigabitEthernet0/0/1
- description LAN
- ip nat inside
-interface GigabitEthernet0/0/0
- description ISP
- ip nat outside
-```
+
 
 ### スタティック NAT
 
-```text
-ip nat inside source static 192.168.1.10 203.0.113.6
-```
+
 
 インターフェイス アドレスを共有するスタティック PAT (1 つのポート):
 
-```text
-ip nat inside source static tcp 192.168.1.10 443 203.0.113.5 443
-```
+
 
 ### ダイナミック NAT
 
-```text
-access-list 1 permit 192.168.1.0 0.0.0.255
-ip nat pool PUB 203.0.113.20 203.0.113.30 netmask 255.255.255.0
-ip nat inside source list 1 pool PUB
-```
+
 
 ACL は、変換の対象にできるインサイド アドレスを選択します。プールのすべてのアドレスが使用中の場合、新しいホストはエントリがタイムアウトするまで外部に出られません。
 
 ### PAT
 
-```text
-access-list 1 permit 192.168.1.0 0.0.0.255
-ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
-```
+
 
 PAT はプールを使うこともできます: `ip nat inside source list 1 pool PUB overload`。各セッションはインサイド アドレスとポートで追跡され、公開アドレス上の一意のポートに対応付けられます。
 
@@ -88,17 +87,11 @@ PAT はプールを使うこともできます: `ip nat inside source list 1 poo
 
 IOS ルーターでは、インサイド インターフェイスの受信 ACL は変換の前に評価されるため、プライベートなインサイド ローカル アドレスに一致する必要があります。アウトサイト インターフェイスの ACL は、公開のインサイド グローバル アドレスを見ます。変換の誤った側に ACL を書くことは、正しい NAT 設定がそれでも動かないように見える一般的な原因です。
 
-## 実際の仕組み
+## NAT/PAT の設定と変換表の確認
 
 ### 何が問題だったのか
 
-```text
-Router# show running-config | include ip nat
- ip nat outside
- ip nat inside
-ip nat inside source list 1 pool PUB
-ip nat pool PUB 203.0.113.5 203.0.113.5 netmask 255.255.255.252
-```
+
 
 問題は 3 つありました。
 
@@ -108,23 +101,139 @@ ip nat pool PUB 203.0.113.5 203.0.113.5 netmask 255.255.255.252
 
 ### 修正後の設定
 
-```text
-interface GigabitEthernet0/0/1
- no ip nat outside
- ip nat inside
-interface GigabitEthernet0/0/0
- no ip nat inside
- ip nat outside
-!
-no ip nat inside source list 1 pool PUB
-no ip nat pool PUB
-ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
-ip nat inside source static 192.168.1.10 203.0.113.6
-```
+
 
 ISP は 203.0.113.6 をルーターに向けてルーティングする必要があります。両方のアドレスは顧客に割り当てられたブロック内にあるため、ISP はこれを行います。
 
 ### 変換テーブルの読み方
+
+
+
+- 1 行目は、サーバー用の永続的なスタティック エントリです。
+- 2 行目は、Web サーバーへの顧客のセッションです。
+- 最後の 2 行は PAT です。2 台の PC が異なるポートを使って 203.0.113.5 を共有しています。
+
+`show ip nat statistics` では、ヒット数、ミス数、インサイドとアウトサイトのインターフェイスが表示されます。インターフェイスの役割を素早く確認するのに役立ちます。`clear ip nat translation *` は、変更後にダイナミック エントリを消去します。
+
+:::predict 同じ `Inside Local` host の HTTPS session が PAT table に 2 行作るのはなぜですか？
+PAT は source address に加えて source port も変換します。複数 host/session は public IP を共有しながら異なる port で区別されます。inside inbound ACL は変換前 private address、outside outbound ACL は変換後 public address を評価します。
+:::
+
+:::warning NAT/PAT の切り分け
+- `ip nat inside` と `ip nat outside` の役割を取り違えると変換表が作られません。
+- NAT ACL は変換対象を選びます。`permit` は通常 packet filter の意味で全 traffic を許可するという意味ではありません。
+- route が inside/outside interface を通るか確認し、`show ip nat translations` と `show ip nat statistics` を照合します。
+- VPN site-to-site traffic は必要に応じて NAT exemption を設定します。
+:::
+
+:::exam-lens CCNA 200-301 v2.0 objective 4.3 NAT/PAT
+- Inside/Outside Local/Global の 4 用語を packet の視点で定義します。
+- static NAT、dynamic NAT、PAT/overload の mapping と pool behavior を比べます。
+- ACL 評価順、interface role、routing prerequisite、translation table を確認します。
+:::
+
+## NAT/PAT の IOS XE reference output
+
+```oca-walkthrough
+{
+  "id": "ccna-l-4-3-nat-pat-flow",
+  "mode": "flow",
+  "title": "PAT による NAT 変換と inbound ACL の評価順",
+  "caption": "2 台の private host が一つの public IP を異なる source TCP port で共有し、inside/outside ACL が見る address の違いを確認します。",
+  "trademark": "Original OpenCert Academy instructional diagram based on RFC 3022 NAPT and Cisco IOS XE NAT architecture. Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    {
+      "id": "pc",
+      "label": "LAN 内 host",
+      "sub": "192.168.1.25 と .31 (Inside Local)"
+    },
+    {
+      "id": "in",
+      "label": "Gi0/0/1 (ip nat inside)",
+      "sub": "inbound ACL は private IP を照合"
+    },
+    {
+      "id": "nat",
+      "label": "IOS XE PAT table",
+      "sub": "192.168.1.25:51000 ↔ 203.0.113.5:1025"
+    },
+    {
+      "id": "out",
+      "label": "Gi0/0/0 (ip nat outside)",
+      "sub": "outbound ACL は public IP を照合"
+    },
+    {
+      "id": "web",
+      "label": "Internet server",
+      "sub": "93.184.216.34:443 (Outside Global)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pc",
+      "to": "in"
+    },
+    {
+      "from": "in",
+      "to": "nat"
+    },
+    {
+      "from": "nat",
+      "to": "out"
+    },
+    {
+      "from": "out",
+      "to": "web"
+    }
+  ],
+  "steps": [
+    {
+      "active": [
+        "pc",
+        "in"
+      ],
+      "label": "Step 1: private packet が Gi0/0/1 (ip nat inside) に入る",
+      "note": "PC1 は src 192.168.1.25:51000 -> dst 93.184.216.34:443 を送信します。inside から outside へ進む通信では、Gi0/0/1 の inbound ACL が NAT より先に評価され、private IP 192.168.1.25 に一致する必要があります。"
+    },
+    {
+      "active": [
+        "nat"
+      ],
+      "label": "Step 2: PAT が source IP と一意な source port を変換",
+      "note": "ACL 1 は 192.168.1.0/24 を許可します。overload により PC1 は 203.0.113.5:1025、PC2 (192.168.1.31:49822) は 203.0.113.5:1026 となり、一つの public IP で多数の session を扱えます。"
+    },
+    {
+      "active": [
+        "out",
+        "web"
+      ],
+      "label": "Step 3: 変換後 packet が Gi0/0/0 (ip nat outside) から出る",
+      "note": "Internet server が見る source は 203.0.113.5:1025 (Inside Global) で、reply も同じ address/port に返します。"
+    },
+    {
+      "active": [
+        "nat",
+        "pc"
+      ],
+      "label": "Step 4: PAT table が戻り通信を PC1 に戻す",
+      "note": "outside から inside への reply では NAT が 203.0.113.5:1025 を 192.168.1.25:51000 に戻して LAN へ転送します。dynamic entry は idle timeout 後に消え、static entry は残ります。"
+    }
+  ]
+}
+```
+
+```text
+interface GigabitEthernet0/0/1
+ description LAN
+ ip nat inside
+interface GigabitEthernet0/0/0
+ description ISP
+ ip nat outside
+!
+access-list 1 permit 192.168.1.0 0.0.0.255
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
+ip nat inside source static 192.168.1.10 203.0.113.6
+```
 
 ```text
 Router# show ip nat translations
@@ -134,33 +243,3 @@ tcp  203.0.113.6:443     192.168.1.10:443     198.51.100.7:52114  198.51.100.7:5
 tcp  203.0.113.5:1025    192.168.1.25:51000   93.184.216.34:443   93.184.216.34:443
 tcp  203.0.113.5:1026    192.168.1.31:49822   93.184.216.34:443   93.184.216.34:443
 ```
-
-- 1 行目は、サーバー用の永続的なスタティック エントリです。
-- 2 行目は、Web サーバーへの顧客のセッションです。
-- 最後の 2 行は PAT です。2 台の PC が異なるポートを使って 203.0.113.5 を共有しています。
-
-`show ip nat statistics` では、ヒット数、ミス数、インサイドとアウトサイトのインターフェイスが表示されます。インターフェイスの役割を素早く確認するのに役立ちます。`clear ip nat translation *` は、変更後にダイナミック エントリを消去します。
-
-## よくある落とし穴
-
-- インターフェイスの **インサイドとアウトサイトの指定が逆になっている**。`show ip nat statistics` で確認します。
-- **インサイド ホストに一致しない ACL**。たとえばワイルドカード マスクが誤っている場合です。
-- **`overload` の指定漏れ**。オーバーロードなしのダイナミック NAT では、ホストごとに 1 つのアドレスしか使えません。
-- ISP 側に、公開アドレスへの **戻りのルートがない**。
-- サーバー用の **スタティック NAT を設定し忘れる**。PAT だけでは、外部から始まるセッションを許可できません。
-
-## 試験のポイント
-
-- インサイド ローカル、インサイド グローバル、アウトサイト ローカル、アウトサイト グローバルを定義できること。
-- IOS XE で、スタティック NAT、プールを使ったダイナミック NAT、オーバーロードを使った PAT を設定できること。
-- `ip nat inside` と `ip nat outside` でインターフェイスを指定できること。
-- `show ip nat translations` と `show ip nat statistics` を読めること。
-- 変換が行われない場合や、アドレスが枯渇する場合のトラブルシューティングができること。
-
-## まとめ
-
-- NAT はプライベート アドレスを公開アドレスに対応付けます。PAT はポートの対応付けを加えるため、多数のホストが 1 つのアドレスを共有できます。
-- インサイド ローカルは実際のプライベート アドレスです。インサイド グローバルは、それを表す公開アドレスです。
-- スタティック NAT はサーバーを公開し、オーバーロード付きの PAT はサイト全体にインターネット接続を提供します。
-- インターフェイスの役割と、インサイド ホストを選択する ACL が正しくなければなりません。
-- 変換テーブルと統計情報により、NAT が設計どおりに動作しているかを確認できます。

@@ -64,12 +64,12 @@ status: draft
 6. 설계 관문에서 레지스터를 검토하고 공급업체와 인력 모델이 확정됨에 따라 위협을 업데이트합니다.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+컴플라이언스 등록부 (발췌)
+식품 안전과 위생: 법적 요구사항, 전문가 설계 검토, 장비 세척성이 뒤늦게 문제가 될 위험
+표시와 알레르기 유발 성분: 법적 요구사항, 아트워크 승인 게이트, 소매업체 아트워크가 승인보다 늦어질 위험
+기계 적합성: 규제 요구사항, 구매 조항에 문서 언어 명시
+파견 근로시간: 법적 요구사항, 노동 자문가가 교대 근무 패턴 승인
+소매업체 감사 기준: 실질적인 계약 요구사항, 추적 기록을 생산 라인에 반영
 ```
 
 이 레지스터는 소매업체 강령을 실질적 무게에 맞게 다룹니다. 사실상 거래 허가 요건으로 작동하므로, 감사 주간에 임기응변으로 대응하는 대신 설계 조치를 배정합니다. 각 위협은 구매 조항에서 문서 언어가 누락되는 구체적 메커니즘을 명시하므로, 예방 조치가 모호한 교육 구호가 아니라 조달 문서 수정 작업으로 구체화됩니다. 결과 중심 분류는 벌칙과 매출 리스크가 실제로 집중되는 영역에 전문가 역량을 투입할 수 있게 합니다.

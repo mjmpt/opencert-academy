@@ -65,12 +65,12 @@ status: draft
 6. テンプレートと日付を添えて、チーム、財務委員会、助成機関向けの 3 つの報告成果物を定義します。
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+財務計画（抜粋）
+建設ベースライン: 3 つの資金源で合計 6.2m、資金源ごとに条件を対応付け
+コンティンジェンシー: リスク登録簿から算出した 420k、ベースライン内に保持し、プロジェクトボードがリリース
+マネジメント予備費: 財務委員会が 250k を保持し、決定に基づく場合に限りリリース
+31 か月目以降の運用コスト: 助成金の対象外、大学の予算資料は 18 か月目が期限
+追跡: コミットメントは毎週、アーンドバリューは毎月、助成金の確認は四半期ごと
 ```
 
 この計画は備えを可視化します。価格試算リスクから定量化されたコンティンジェンシー予備費は 1 行ずつ根拠を示して説明でき、プロジェクト権限の外に置かれたマネジメント予備費は勝手な流用を防ぎます。運用コストの行は、建物はできたのに技術者の予算がないという開館日の典型的な罠を防ぎます。支出タイミングを補助金失効に重ねることで、財務カレンダーがチームで管理できるデリバリー制約に変わります。
