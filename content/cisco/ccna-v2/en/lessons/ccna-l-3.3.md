@@ -58,6 +58,17 @@ You can also enable OSPFv2 with `network 10.0.0.0 0.0.0.255 area 0` (wildcard ma
 3. Highest IPv4 address on an **up physical** interface.
 (On an **IPv6-only** router with no IPv4 interfaces, OSPFv3 **will not start** until you manually configure `router-id`.)
 
+### Reference bandwidth tuning and network-type mismatches
+
+Two subtle OSPF rules explain strange path selection and broken adjacencies in real Catalyst/IOS XE deployments:
+- **Default `auto-cost reference-bandwidth 100` math**: because `Cost = Reference BW / Interface BW` rounds down to a minimum of `1`, a 100 Mbps FastEthernet link (`100 / 100 = 1`), a 1 Gbps link (`100 / 1000 -> 1`), and a 10 Gbps link (`100 / 10000 -> 1`) **all share identical OSPF cost `1`**. Raising **`auto-cost reference-bandwidth 100000`** (100 Gbps, applied identically on **every** router in the area) separates `10G = 10`, `1G = 100`, and `100M = 1000` cleanly so traffic stops crossing slow 1G backups alongside 10G cores.
+- **Broadcast vs Point-to-Point network-type mismatch**: if `HQ`'s `Gi0/0/1` uses `ip ospf network point-to-point` (no DR/BDR, Hello `10` / Dead `40`) while `Branch2` was left at default `BROADCAST` (elects a DR, Hello `10` / Dead `40`), the neighbor actually reaches `FULL` because timers match, yet **neither router installs routes** from the other's LSAs because their Router LSAs disagree on whether the link is a transit network (Type 2 LSA) or a point-to-point link. Always match `ip ospf network point-to-point` on both ends of a dedicated two-router link.
+- **Comparing `default-information originate` and OSPFv3**: injecting a branch Internet default route from an edge router into OSPF uses `default-information originate` (advertising `O*E2 0.0.0.0/0` only if a default route already exists in the edge RIB, or adding `always` to advertise unconditionally). Meanwhile, OSPFv3 still authenticates or protects neighbors cleanly, transports IPv6 prefixes natively over `FE80::` next hops, and verifies adjacencies with `show ipv6 ospf neighbor` and `show ipv6 route ospf`.
+
+### Change-window verification and exam-option differentiation
+
+During an Area 0 rollout window, confirm four checkpoints across `HQ` and every branch: `show ip ospf neighbor` (and `show ipv6 ospf neighbor`) shows **`FULL`** with expected DR/BDR/DROTHER roles (`2WAY/DROTHER` is healthy between two non-DR routers), `show ip ospf interface brief` confirms `P2P` on dedicated links and `passive` status on user LAN SVIs, `show ip route ospf` confirms expected `O` subnets and next hops, and `show ip ospf database` shows identical Router/Network LSAs across the area. On CCNA exam questions, immediately reject choices claiming OSPF process IDs must match between neighbors, claiming `priority 255` preempts an active DR without clearing the OSPF process, or attributing an `EXSTART` stall to area mismatch (area mismatch drops Hellos before `Init`, whereas MTU mismatch stalls in `EXSTART`/`EXCHANGE`).
+
 ## Adjacency match criteria, states, and DR/BDR election
 
 OSPF routers exchange Hellos every **10 s** (Dead interval **40 s**) on broadcast and point-to-point links to multicast `224.0.0.5` (`FF02::5` in OSPFv3; DR/BDR listen on `224.0.0.6` / `FF02::6`):

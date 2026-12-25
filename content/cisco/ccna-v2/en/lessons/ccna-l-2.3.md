@@ -96,6 +96,17 @@ Because discovery frames broadcast device hostnames, hardware models, software v
 
 Also note: if an unmanaged switch or hub sits between two managed switches, one port may show **multiple** neighbors at once; conversely, seeing zero neighbors does not automatically mean the link is down (the remote peer may simply have discovery disabled).
 
+### Interpreting `detail` output for hidden L2 mismatches
+
+Beyond verifying physical patch cords, `show cdp neighbors detail` and `show lldp neighbors detail` catch two classic Layer 2 configuration bugs in seconds:
+- **Native VLAN mismatch**: CDP explicitly advertises each switch's trunk native VLAN ID. If `DS1`'s `Gi1/0/24` uses native VLAN `999` while `SW-F3`'s `Gi1/0/48` was left at default native VLAN `1`, IOS XE logs `%CDP-4-NATIVE_VLAN_MISMATCH` and `show cdp neighbors Gi1/0/24 detail` exposes `Native VLAN: 1` right on `DS1` before you even SSH to `SW-F3`.
+- **Duplex mismatch on older copper uplinks**: if one port is hardcoded `100/full` and the partner is set to `auto` (which falls back to `100/half` when auto-negotiation fails), late collisions and slow throughput appear. CDP prints `%CDP-4-DUPLEX_MISMATCH` and displays the remote port's duplex in `detail` output.
+- **Port-by-port voice verification**: when an IP phone fails to register, `show lldp neighbors Gi1/0/5 detail` shows `MED Information` (`Power: 6.3 W`, `Network Policy: Voice VLAN 130`), proving whether the phone and switch actually negotiated PoE and Voice VLAN TLVs.
+
+### Change-window verification and exam-option differentiation
+
+During a campus cabling audit or firewall cutover, run `show cdp neighbors` and `show lldp neighbors` across core and distribution switches, reconcile `Local Intrfce` (local port) against `Port ID` (remote port) in the rack spreadsheet, and run `clear cdp table` or `clear lldp table` after moving patch cables so stale 180-second or 120-second cache entries do not confuse documentation. Verify per-interface hardening by checking `show cdp interface` and `show lldp interface` on every WAN/ISP handoff and guest jack to confirm `no cdp enable`, `no lldp transmit`, and `no lldp receive` are applied. On CCNA exam questions, reject options claiming CDP discovers devices across a Layer 3 router hop, claiming LLDP is enabled by default on Cisco IOS XE, or confusing `Local Intrfce` with the neighbor's `Port ID`.
+
 :::predict Read this `show cdp neighbors` line carefully before answering:
 On `SW-A`, `show cdp neighbors` displays: `Device ID: SW-B | Local Intrfce: Gig 1/0/12 | Holdtme: 145 | Capability: S I | Platform: C9200L | Port ID: Gig 1/0/48`. Which switch owns port `Gig 1/0/48`?
 **`SW-B`** owns `Gig 1/0/48`, and **`SW-A`** owns `Gig 1/0/12`. Reversing `Local Intrfce` and `Port ID` is the most common mistake when sketching topology diagrams from CDP/LLDP tables.

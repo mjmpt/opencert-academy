@@ -102,6 +102,17 @@ Gi1/0/3   auto   off        0.0            n/a                 n/a   30.0
 
 Notice `show vlan brief` lists `Gi1/0/1` inside **both** VLAN 30 and VLAN 130 even though `Operational Mode` remains `static access`. Also confirm phone discovery with `show cdp neighbors Gi1/0/1 detail` or `show lldp neighbors Gi1/0/1 detail`.
 
+### PoE allocation mechanics, LLDP-MED negotiation, and budget math
+
+Understanding how IOS XE allocates PoE and prevents switch power exhaustion saves hours during floor cutovers:
+- **IEEE 802.3af/at/bt hardware classification vs CDP/LLDP-MED**: before enabling 48 V DC power, the PSE performs low-voltage resistance detection (confirming a valid PD signature around 25 kOhm so it never damages a non-PoE PC NIC) and classification (Classes 0 through 8). A Class 3 phone initially reserves **15.4 W** from the switch's PoE budget at boot even if it actually draws only **6.3 W**. Once the phone boots and runs **CDP** or **LLDP-MED** power negotiation (`TLV`), the switch fine-tunes the allocation down to the exact requested wattage (for example 6.3 W or 7.1 W), freeing unused watts back into `Remaining` budget for the rest of the closet.
+- **Planning switch PoE budgets for mixed 48-port switches**: a 48-port Catalyst switch with a single 740 W power supply provides `740 W` minus switch chassis overhead (check `Available` in `show power inline`). Forty Cisco 8851 phones drawing `6.3 W` consume roughly `252 W`, leaving generous headroom; however, adding twenty Wi-Fi 6E PoE+ (`30 W`) or PoE++ (`60 W`) access points quickly hits the `740 W` ceiling unless you add a second PSU or deploy UPOE+ switches. If the budget is exhausted, higher-numbered ports or lower-priority ports stay **`off`** (`Power denied`) and log `%ILPOWER-3-CONTROLLER_PORT_ERR`.
+- **Voice QoS trust boundary on desk ports**: phones mark RTP audio with **DSCP EF (46)** / **CoS 5**, whereas untrusted PCs plugged behind the phone might mark bulk downloads with high CoS values. Catalyst access templates often add `mls qos trust device cisco-phone` or `auto qos voip cisco-phone` so the switch trusts DSCP/CoS markings arriving from the authenticated IP phone while remarking untagged PC traffic down to best-effort `0`.
+
+### Change-window verification and exam-option differentiation
+
+When turning up new Floor-3 desk jacks, run three verification checks in sequence: run `show interfaces Gi1/0/1 switchport` to verify `Operational Mode: static access`, `Access Mode VLAN: 30`, and `Voice VLAN: 130`; run `show power inline` to confirm `Oper: on` and healthy `Remaining` wattage; and run `show cdp neighbors Gi1/0/1 detail` (or `show lldp neighbors detail`) to confirm the phone pulled an IP in VLAN 130. On CCNA exam questions, reject answers recommending `switchport mode trunk` for standard desk IP phones, disabling CDP/LLDP globally on a voice switch, or enabling `spanning-tree portfast` without `bpduguard` on user wall jacks.
+
 :::predict Diagnose before checking: why does the PC work perfectly while the Cisco IP Phone plugged into the same jack never registers?
 Both PC and phone get power and link up on `Gi1/0/5`, the PC pulls `10.30.0.45` and browses fine, yet the phone pulls `10.30.0.46` (data VLAN) instead of a `10.130.x.x` voice IP.
 Either **`switchport voice vlan 130`** was omitted on `Gi1/0/5`, or **CDP/LLDP** was disabled on that port (`no cdp enable` / `no lldp transmit`), preventing the switch from telling the phone to tag VLAN 130.
