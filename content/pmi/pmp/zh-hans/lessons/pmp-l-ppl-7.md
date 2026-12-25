@@ -64,12 +64,12 @@ status: draft
 6. 将剩余未完整知识记录为受追踪风险，并以预约回访会话作为减轻措施。
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+关键知识日志（摘录）
+暴雨泵启动顺序：后果为洪水，知识持有人 2 人，第 35 天离职
+遥测丢失时的备用方案：后果为服务中断，3 名接任者通过演练
+最老区段阀门的特殊情况：后果为操作不安全，目前仅部分查明
+缓解措施：已预约回访，整个风暴季安排搭档轮班
+术语表：两名操作员已确认 84 个术语
 ```
 
 这份日志按后果集中精力，因此防内涝知识最先转移、测试最严。演练结果比文档页数更重要：继任者在真实工具中独立完成了后备操作。仅部分摸清的阀门问题作为风险保持可见，而不是藏在已完成的移交里程碑背后；预约回访会话则为项目提供了带日期的减轻措施。

@@ -64,12 +64,12 @@ status: draft
 6. 连同关联到具体发布版本号的门禁证据包一并重新发版，提交医院验收。
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+质量计划关口证据（摘录）
+标记规则：设计审查已签字，2 个颜色错误在施工前修复
+审计轨迹：复原测试已追踪 40 项修订中的全部 40 项，证据关联到发布 2.1
+校准：每台仪器都有关口记录，完成前阻止发布
+周转时间：按小时绘制控制图，偏差追溯到夜班人员配置
+验收：医院凭证据包验收发布版本
 ```
 
 这段门禁证据节选展示的是构建过程中的真实质量执行，而非事后口头宣称。标识评审在设计阶段就拦下了两处颜色差错，修复代价仅为数小时，免去了再次被医院退回的重创。审计还原测试用“40 项修订全部 40 项可追溯”的实测计数替代了主观信心。把证据绑定至 2.1 发布版本，则保证未来医院对任何检测结果提出质疑时，都能精准对应到生成该结果的软件版本。

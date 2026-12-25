@@ -64,12 +64,12 @@ status: draft
 6. 设立月度数据审查，对比实际值与综合计划，并为偏差指派行动。
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+集成计划 v3（摘录）
+外壳移交：第 14 月，支架安装提前至第 13.5 月，负责人为施工主管
+策展人员需求：120% 的工作量按 2 人计算，缺口 0.4 FTE，第 20 天启动招聘
+第 12 月可持续发展报告：已委托能源模型，交付时间为第 10 月
+月度复核：实际值对照计划，偏差超过 5% 时升级
+版本：集成计划 v3 取代 v1 到 v6 子计划，供发起人使用
 ```
 
 这份节选展示整合正在做实事。支架日期碰撞在合并顺序里得到解决，而不是等到第 13 个月浮出水面。策展人超负荷分配转化为带日期的招聘行动，而不是过劳意外。可持续发展缺口通过在报告需要前两个月委托能耗模型得以关闭，这就是“提前发现依赖”与“被迫承受依赖”的区别。

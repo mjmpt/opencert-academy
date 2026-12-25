@@ -68,15 +68,15 @@ status: draft
 6. 公布時程管理計畫：更新節奏、差異門檻與變更路線。
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+進度基準摘錄
+碼頭土建工程：預測型網路計劃，受潮汐視窗約束，第 40 週為里程碑
+起重機：第 30 週製造完成，第 36 週運輸完成
+並行的碼頭加固：第 36 週就緒
+第 36 到 42 週安裝，之後試運轉至第 44 週
+試運轉關口：第 48 週，與港口運營共用
+軟體：每 3 週一個增量，第 44 週進行整合活動
+三點估算示例：(10 + 4x14 + 18) / 6 = 14 週
+基準版本 1.0，已通知相關的疏浚專案
 ```
 
 基準節錄展現了混合式規劃作為單一產出運作的實況。敏捷軟體細節維持在近期視窗，同時將其整合事件鎖定至起重機作業鏈，使雙方都不致假裝對方的節奏不存在。三點估算計算連同輸入參數一併保存，使十四週估算在實際數據到達時仍可受稽核。在基準化當下即通知鄰近疏浚專案，則把協調從日後驚覺轉化為受控相依性。

@@ -64,12 +64,12 @@ status: draft
 6. 在每座站點陸續上線時重新檢視登錄冊，趁期望漂移演變為抗拒前先記錄處置。
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+期望登記冊（摘錄）
+總部標準流程：所有車庫的核心步驟相同，負責人為流程主管
+車庫差異：僅允許調整佈局步驟，列出 3 種變體
+司機期望：每托盤少於 12 次掃描，不重複輸入登記資訊
+財務：到第 12 月減少許可證數量，條件是合併車庫
+狀態：第 4 天研討會已同意變體，導師配對已啟動
 ```
 
 這份登錄冊將四個合理卻彼此競合的期盼，轉化為附日期且有負責人的明確立場。採用「核准變體」的措辭極具意義：凡是實體配置確有需要之處允許保留變體，但仍納入總部可稽核的標準架構之內。司機期望如今可在手持裝置上實測，因此驗收測試能直接證明是否達標。導師配對則讓商定標準在設計團隊未曾歷練過的季節性尖峰面前依然務實可行。

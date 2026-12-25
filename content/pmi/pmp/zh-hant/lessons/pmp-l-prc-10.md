@@ -64,12 +64,12 @@ status: draft
 6. 歸檔專案紀錄、舉辦回顧會議，並將經驗教訓移轉至組織流程資產。
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+收尾檢查清單（第 1 階段摘錄）
+已滿足標準：掃描量已驗收、門戶已上線、缺陷低於閾值
+條件：第 2 月前補齊 2 個操作員崗位，第 30 天前商定後設資料格式
+批准：發起人簽字，運營部門在人員配置條件下簽字，使用者已驗收
+過渡演練：執行支援手冊，第 2 階段團隊已使用後設資料樣本
+結項：供應商已結算、賬戶已對賬、記錄已歸檔、已召開復盤會
 ```
 
 這份檢查清單證明收尾是實證驗證而非形式儀式。附帶條件皆明確寫下並訂定截止日期，使營運人力風險在承受上線壓力前便已有主可追；過渡演練證明接收方真正有能力維運與讀取資料，這是單靠移交文件永遠證明不了的事。財務與採購收尾與核准並列呈現，防止專案結案後還多年持續冒出帳單與調閱請求。

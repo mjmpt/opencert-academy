@@ -64,12 +64,12 @@ status: draft
 6. 連同連結至該發布版本的關卡證據包重新交付醫院驗收。
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+質量計劃關口證據（摘錄）
+標記規則：設計審查已簽字，2 個顏色錯誤在施工前修復
+審計軌跡：復原測試已追蹤 40 項修訂中的全部 40 項，證據關聯到釋出 2.1
+校準：每臺儀器都有關口記錄，完成前阻止釋出
+週轉時間：按小時繪製控制圖，偏差追溯到夜班人員配置
+驗收：醫院憑證據包驗收發布版本
 ```
 
 這份關卡證據展現品質是在建置過程中被執行，而非事後才主張。標記審查在設計階段便抓住色彩慣例錯置，當時修正只需幾小時而非換來醫院退件；重建測試以精確計數而非個人意見證明稽核合規；將證據連結至 2.1 發布版，則確保日後任何醫院查詢都能精準回溯至產出爭議結果的那個建置版本。

@@ -68,12 +68,12 @@ status: draft
 6. 每季檢視升級指標，並在發現通報延遲之處收緊門檻。
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+升級閾值（摘錄）
+進度：關口前置活動偏差超過 5 個工作日，區域須在 5 天內上報專案群
+成本：控制賬戶偏差超過 2%，升級時附上預測
+安全證據：關口發現任何缺口，當天報告專案群委員會和監管機構聯絡人
+質量：漏檢缺陷連續 2 週超過約定比率
+複核：第 2 週觸發裝置短缺；第 4 週結賬前完成方案報價
 ```
 
 案例重演量化了治理改善幅度：同樣的短缺提前四週浮現，且調撥與租賃方案皆仍處於已估價且可行的狀態。分維度門檻尊重一個事實：安全證據不能等待容忍區間，而成本差異則適用比例原則回應。檢視從偵測到決策的時間讓升級本身變得可衡量，這正是委員會發現先前綠燈報告包其實一直在報告「沉默」而非「健康」的原因。

@@ -64,12 +64,12 @@ status: draft
 6. 建立每月數據審查，比較實際值與整合計畫並指派差異處理行動。
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+整合計劃 v3（摘錄）
+外殼移交：第 14 月，支架安裝提前至第 13.5 月，負責人為施工主管
+策展人員需求：120% 的工作量按 2 人計算，缺口 0.4 FTE，第 20 天啟動招聘
+第 12 月可持續發展報告：已委託能源模型，交付時間為第 10 月
+月度複核：實際值對照計劃，偏差超過 5% 時升級
+版本：整合計劃 v3 取代 v1 到 v6 子計劃，供發起人使用
 ```
 
 這份節錄展現了整合真正發揮作用的效果。掛點日期衝突在整合順序內獲得化解，而不必等到第 13 個月才爆發；策展人員超額配置化為附日期的招募行動，而非突發的過勞危機；永續報告缺口透過在報告需要前兩個月即委託建置能源模型而弭平，這正是「主動發現相依性」與「被動承受相依性災難」的差別。

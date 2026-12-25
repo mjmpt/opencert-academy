@@ -64,12 +64,12 @@ status: draft
 6. 記錄附複核日期的補救計畫，並將績效歷史投入未來的採購決策。
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+供應商績效記錄（第 1 季度摘錄）
+響應：工作日 94% 達到目標，週末晚間 71%，已應用抵扣
+清潔：7 個場地通過，2 個場地再次未通過審計，第 30 天完成整改計劃
+談判結果：商定出院準備就緒通知流程；縮減午間服務，為週末溢價提供資金
+驗證：抽查 120 趟行程；達到目標的場地為 7 個（共檢查 9 個）
+下一關口：複審未通過場地，第 6 月審查合同
 ```
 
 這份紀錄將績效細分呈現，使週末失敗無法藏身於平日平均之中。依約執行扣款證明協議具備牙齒，同時不至於擴大為對立衝突；協商交換真實利益而非死守立場，讓營運商取得週末資金、委員會保住覆蓋率，且雙方聯手修復了造成部分違約的出院介面。抽樣行程驗證則讓委員會的判斷始終紮根於各站點的真實結果。

@@ -64,12 +64,12 @@ status: draft
 6. 本周商定一项可见的支持规范（如书面纪要或弹性工时）并向团队发布。
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+指导委员会备注（团队口吻，第 12 周）
+估算：欺诈筛查需 6 到 10 周，原因是供应商测试环境
+请求：提前 3 周提供环境，匿名化数据 v1
+会议决策：提前匿名化样本，第 2 天进行合规检查
+标准：首先考虑日期风险，以监管安全作为关口
+支持规范：决策后 1 小时内提供书面摘要
 ```
 
 汇报说明保留了区间和依赖，这正是让发起人的决策成为知情决定而非演戏的原因。会议决定结合了初级测试员的观察与资深人员的合规检查，任何一组单独都达不到这个结果。支持规范把多样需求转化为发布出来的规则，团队成员无需私下协商例外即可依赖它。

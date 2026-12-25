@@ -64,12 +64,12 @@ status: draft
 6. 审计可追溯性：抽查五项近期决定，确认每项均出现在已更新的计划行中。
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+决策包（第 4 月摘录）
+决策 1：展品停留时间比目标低 40%
+选项：重新设计互动（成本 85k，6 周）、重新分配空间、通过活动接受现状
+建议：重新设计，使用保留的应急储备资金
+定义检查：按承诺金额核算支出，财务和施工团队已对齐
+行动：发布集成计划 v4，更新预算基准
 ```
 
 这份报告包把三段互相冲突的轶事转化为一项可追溯的决定。停留时间偏差带着原因和标价选项到来，使发起人能够选择而不只是被动反应。定义检查通过在词典中固定度量口径，永久终结了支出口径争议。重新发布第 4 版证明决定进入了计划，而这正是区分“管理”与“做会议纪要”的分水岭。

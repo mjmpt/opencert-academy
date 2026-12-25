@@ -64,12 +64,12 @@ status: draft
 6. 复盘哪些工件真正创造决策价值，相应精简或补齐工件清单。
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+对账摘录（北部站点组）
+交货单：40 套闸机，发票显示 3 套可能重复收费
+现场调查：已安装 34 套，6 套在库房等待供电连接
+培训：跟踪表滞后 3 周，11 个站点低于 90% 阈值
+状态决策：3 个站点标红，暂停启用，对重复发票提出争议
+工件修正：指定每周更新跟踪表负责人，调查 6 个站点的供电情况
 ```
 
 这份对账节选一页纸就解释了原本全绿汇报失真的根源：硬件确实已运抵但因缺电滞留仓库，培训台账恰恰在风险最集中之处断更三周，财务核对则揪出了送货单掩盖的重复计费。每项差异都附带了具名责任人与明确状态后果，尤其是依据既定培训阈值自动触发的启用暂停措施。委员会收到的不是美化后的颜色灯号，而是可直接拍板的决策事项，这才是评估状态的全部意义。

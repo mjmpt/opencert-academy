@@ -64,12 +64,12 @@ status: draft
 6. 稽核可追溯性：抽樣最近五項決策，確認每一項都已出現在更新後的計畫列中。
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+決策包（第 4 月摘錄）
+決策 1：展品停留時間比目標低 40%
+選項：重新設計互動（成本 85k，6 週）、重新分配空間、通過活動接受現狀
+建議：重新設計，使用保留的應急儲備資金
+定義檢查：按承諾金額核算支出，財務和施工團隊已對齊
+行動：釋出整合計劃 v4，更新預算基準
 ```
 
 這份決策包把三段互相衝突的印象轉化為一項可追溯的決策。停留時間差異帶著成因與已估價方案送達，讓贊助者能夠選擇而非被動反應；定義查核在數據字典中固定衡量基礎，一勞永逸結束支出爭論；第四版計畫的重新發布則證明決策確實進入了計畫，這正是實質管理與單純記會議紀錄的差別。

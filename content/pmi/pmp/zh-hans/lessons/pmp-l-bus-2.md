@@ -64,12 +64,12 @@ status: draft
 6. 在设计关口审查登记册，并在供应商与用工模式敲定时更新威胁。
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+合规登记册（摘录）
+食品安全卫生：法律要求；由专员审查设计；风险：设备清洁性太晚才得到确认
+标签和过敏原：法律要求；设置包装图稿审批关口；风险：零售商图稿晚于审批时间
+机械设备合规：监管要求；采购条款规定文件所用语言
+派遣人员工时：法律要求；劳动顾问审批轮班安排
+零售商审计规范：实际具有合同约束力；生产线设计纳入追溯记录
 ```
 
 该登记册按真实权重对待零售商规范。由于它在实质上相当于营业许可，因此获得设计阶段行动，而不是审计周才临时应对。每项威胁都点明了具体机制，例如采购条款遗漏文件语言，这使预防工作变成修改采购文件，而不是空喊培训口号。按后果分类使团队能够把专家精力投入到处罚和收入真正集中的地方。

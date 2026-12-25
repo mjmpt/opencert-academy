@@ -68,12 +68,12 @@ status: draft
 6. 每季度审查升级指标，在发现迟缓移动之处收紧阈值。
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+升级阈值（摘录）
+进度：关口前置活动偏差超过 5 个工作日，区域须在 5 天内上报项目群
+成本：控制账户偏差超过 2%，升级时附上预测
+安全证据：关口发现任何缺口，当天报告项目群委员会和监管机构联络人
+质量：漏检缺陷连续 2 周超过约定比率
+复核：第 2 周触发设备短缺；第 4 周结账前完成方案报价
 ```
 
 重演量化了治理改进：同样的短缺提前四周浮现，此时调拨和租借选项仍然标价可用。按维度设定的阈值尊重这样的事实：安全证据经不起容忍带等待，而成本偏差则值得相称的响应。审查从发现到决定的耗时使升级本身变得可衡量，董事会就是这样发现其绿色报告包报告的是沉默，而不是健康。

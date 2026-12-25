@@ -64,12 +64,12 @@ status: draft
 6. 在下一次站会上确认裁决，并在随后的周会上复查。
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+解决记录 31
+决策：向承包商提供脱敏摘录，不提供原始记录
+决策权：安全负责人解释要求，发起人接受任务延后 2 天
+违规处理：将群聊中的批评转至冲突日志条目 32
+计划更新截止：2 天内更新采购任务和发布计划
+后续跟进：每周复核，第 7 天
 ```
 
 把下一次发布作为记录 31 的验收检查。在承包商获得访问权限前，安全负责人核实提取数据已脱敏且已排除原始记录；项目经理确认采购任务和发布计划反映了获批的两天调整。该工程师的顾虑保留在冲突日志第 32 条，而私下辅导记录则保持保密。在第 7 天审查时，核对承包商是否仅使用了获批提取数据、两项计划更新是否在两天内落地，以及顾虑是否回到了商定日志而非群聊。若任何一项检查未通过，应与问责负责人重新打开相关控制，而不能把原裁决当作实施已成功的证明。

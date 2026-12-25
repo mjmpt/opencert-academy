@@ -64,12 +64,12 @@ status: draft
 6. 針對團隊、財務委員會與補助機構定義三套具備範本與日期的報告產出。
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+財務計劃（摘錄）
+建設基準：總額 6.2m，分佈在 3 個資金渠道，已逐項對映各渠道的條件
+應急儲備：根據風險登記冊量化為 420k，納入基準，由專案委員會釋放
+管理儲備：財務委員會持有 250k，僅通過決策釋放
+第 31 月起的運營成本：不納入撥款，第 18 月前提交大學預算檔案
+跟蹤：每週跟蹤承諾、每月跟蹤掙值、每季度檢查撥款
 ```
 
 這份計畫讓風險防護清楚可見。從已估價風險量化而來的應急預備金可以逐項防守，而留在專案權限之外的管理預備金則防止遭私下挪用。營運成本一列預防了「蓋好的實驗室卻沒有編列技術人員薪資」的開幕日經典陷阱；將支出時程疊加在補助失效日曆上，更把財務行事曆轉譯為團隊可主動管理的交付限制。

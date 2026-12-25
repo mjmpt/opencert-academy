@@ -16,6 +16,18 @@ sources:
     title: "Table relationships (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["create relationships between tables by extending tables"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html
+    title: "Important fields (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["Watch list", "watch_list"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateANotification.html
+    title: "Create an email notification (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["notification recipients must have the appropriate notification"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/access-control-rules.html
+    title: "Access Control Lists (ACLs) (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["restrict access to data by requiring users to pass a set of requirements"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -67,7 +79,7 @@ ServiceNow stores all assignable IT work inside tables that **extend the base `t
     {
       "active": ["collab"],
       "label": "Step 4: Separate internal Work Notes from caller-facing Additional Comments",
-      "note": "Work notes stay internal to fulfillers; Additional comments are visible to the Caller and trigger customer notifications. Curate Watch list carefully so updates do not spam distribution lists."
+      "note": "Use Work notes for internal diagnostics and Additional comments for customer updates. Preview the notification to check its recipients before adding a distribution list."
     }
   ]
 }
@@ -80,9 +92,9 @@ ServiceNow stores all assignable IT work inside tables that **extend the base `t
 | **`Assignment group`** | Owning fulfillment team | **Set first** (manually or via **Assignment Rules** / Data Lookup); guarantees queue visibility if an individual is out |
 | **`Assigned to`** | Individual accountable fulfiller | Filtered to members of the selected `Assignment group`; never leave populated while `Assignment group` is blank |
 | **`State`** | Process lifecycle stage (`New`, `In Progress`, `On Hold`, `Resolved`, `Closed`) | Controls **SLA timers** (start/pause/stop), notifications, and KPI metrics; transitions require process evidence (e.g., Resolution code + notes) |
-| **`Work notes`** | Internal technical troubleshooting notes | **Internal fulfillers only** (never visible to end-user Caller) |
-| **`Additional comments`** | Customer-facing status updates | **Visible to the Caller** and Watch list; normally triggers outbound email notifications |
-| **`Watch list` / `Work notes list`** | Extra subscribed users | `Watch list` receives customer-facing comment notifications; `Work notes list` receives internal work-note notifications |
+| **`Work notes`** | Internal technical troubleshooting notes | Restrict access to authorized support staff through record and field ACLs |
+| **`Additional comments`** | Customer-facing status updates | Callers can see the update. Notification rules determine whether the system sends it by email. |
+| **`Watch list` / `Work notes list`** | Additional notification recipients | Check which notifications use each list for customer comments and internal notes. |
 
 ### Table inheritance, Dictionary Overrides, and parent vs child behavior
 
@@ -94,7 +106,7 @@ Understanding the `task` inheritance tree prevents subtle cross-table mistakes o
 
 ### Why field-level security and work notes separation protect audit integrity
 
-Because `task` workflows span HR, Security, and IT operations, ACLs evaluate both **table level** (`task.*` or `incident.*`) and **field level** (`incident.work_notes`). Even if a caller can read their own Incident record in Employee Center (`Additional comments` visible), table/field ACLs restrict `Work notes` strictly to fulfillers (`itil`). Never bypass that boundary by copying internal triage diagnostics into `Additional comments` or emailing them to `Watch list` recipients by default.
+Check two permissions separately. Can the caller read this Incident record? Can the caller read the `incident.work_notes` field? A record-level rule on `incident` and a field-level rule on `incident.work_notes` protect different objects. A wildcard such as `incident.*` applies to fields. In a test instance, verify that a caller can read the public update without seeing the internal investigation. Then preview the notification separately. A list of recipients is not an access rule.
 
 ## Auditing orphaned tasks across every child table in one query
 
@@ -116,7 +128,7 @@ Opening `task.list` (filtered by `Assigned to is (dynamic) Me` or `Assignment gr
 Keep these three operational traps clear when routing work across `task` tables:
 
 - **Selecting `Assigned to` before `Assignment group`**: `Assigned to` uses a dependent reference qualifier tied to `Assignment group`. Picking a person first clears or restricts choices inconsistently if the analyst changes the group afterward; set `Assignment group` first so only valid members appear.
-- **Writing internal troubleshooting steps into `Additional comments`**: `Additional comments` exposes every keystroke to the end user (`Caller`) and everyone on the `Watch list`, triggering customer-facing notifications. Internal technical handoffs, restarts, and vendor escalations belong strictly in **`Work notes`**.
+- **Posting diagnostics in `Additional comments`**: a saved comment can reach customers by email as well as through the portal. Put the technical handoff in **`Work notes`** and write a separate customer update with the next action and expected follow-up time.
 - **Choosing `sc_request` vs `sc_req_item` vs `sc_task` during fulfillment**: `sc_request` (`REQ`) is the parent shopping-cart wrapper, `sc_req_item` (`RITM`) tracks the requested catalog item, and `sc_task` (`SCTASK`) is the actionable fulfillment ticket worked by technicians. Closing an `SCTASK` advances the item flow rather than prematurely closing the entire `REQ`.
 
 ### Worked SLA, Assignment Rule, and Child Task governance scenario
@@ -129,14 +141,14 @@ Consider a laptop hardware failure incident (`INC0021044`) that turns out to aff
 4. **Unified oversight through `task.list`**: during Monday morning standup, the Infrastructure Lead opens `task.list` filtered by `Assignment group = Network Operations` and `Active = true`. Incidents, Problem Tasks, Change Tasks, and Catalog Tasks appear in one sorted priority view because every child table shares `task.number`, `task.short_description`, `task.state`, `task.priority`, and `task.assignment_group`.
 
 :::predict Predict before hitting Post: an engineer pastes a database root-cause hypothesis and internal IP table into **Additional comments** instead of **Work notes** on an Incident. Who sees it?
-The **Caller (end user)** and everyone on the **Watch list** see it immediately (and typically receive an email notification containing the text). Internal technical diagnostics must always go into **Work notes** (yellow/internal stream), never **Additional comments**.
+Treat the saved comment as visible to the **Caller**. A notification may also send it to **Watch list** recipients, depending on the notification conditions, recipient settings and message template. Check **Preview Notification** for the selected incident. Move the internal analysis to **Work notes** before posting and give the caller a progress update without the internal addresses.
 :::
 
 :::warning Common ServiceNow task management pitfalls
 - **Assigning a ticket to an individual while leaving `Assignment group` empty**: hides the work from team queues and breaks group SLA/backlog reports.
 - **Querying `incident.list` when a manager asks for "all open work assigned to our group"**: misses Change Tasks, Problem Tasks, and Catalog Tasks; query the parent **`task`** table instead.
 - **Changing `State` casually to tidy a queue**: state values drive SLA clocks, automatic closure jobs, and executive KPIs.
-- **Adding an entire company distribution list to a ticket's `Watch list`**: spams every subscriber on every comment update.
+- **Adding a company-wide distribution list to the `Watch list`**: a matching notification can distribute incident details far beyond the support team.
 - **Confusing `Work notes` with `Additional comments`**: `Work notes` = internal fulfillers; `Additional comments` = Caller-visible.
 :::
 

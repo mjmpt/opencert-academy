@@ -68,12 +68,12 @@ status: draft
 6. 在新结构下运行第一个董事会周期，并记录在正确层级作出的决定。
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+治理包（摘录）
+委员会决策：基准、关口、超过 2% 的预算、安全证据验收
+区域授权：在基准范围内安排工作顺序和本地资源
+报告：一份总包，各区域作为附件，决策页置于首页
+成功指标：关口证据完整度、里程碑达成情况、成本偏差、漏检缺陷
+升级：超过阈值后，区域须在 5 个工作日内上报项目群
 ```
 
 这套结构终结了四种互不兼容的报告方言：统一的报告包成为董事会所用的语言，区域细节退为附件。委派限额保护了区域在排序决策上的速度，同时把基准和安全接受保留在项目集层面，因为监管风险就在那里。董事会层面定义的成功指标阻止某个地区以牺牲证据的方式在本地取胜，因为关口完整性在各处都用相同方式衡量。五天升级规则为正在酝酿的区域问题提供了一条有明确日期的向上路径。

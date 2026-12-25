@@ -64,12 +64,12 @@ status: draft
 6. 下一季重新衡量品質總帳，淘汰不再具備投入產出效益的品質活動。
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+質量成本臺賬（年度摘錄）
+預防 20000，鑑定 30000，內部失敗 45000，外部失敗 60000
+合計 155000，外部失敗佔總額的 39%
+決策：增加 15000 預防投入，增加自動標記和復原檢查
+可持續性：每次釋出記錄避免的重複執行次數和臨床人員工時
+合規：已遷移變更歷史，關口材料歸檔檢查已啟用
 ```
 
 這份總帳把最佳化論點從修辭變成算術。相對於 50,000 預防加評估投入卻高達 60,000 的外部失敗，證明現行結構正用昂貴的代價購買失敗；新增 15,000 投入的合理性源自其所瞄準的失敗類別，下一季重測將檢驗這項主張；將變更歷史遷入受控系統則從系統根因關閉稽核缺失，而非只為電郵歸檔道歉。

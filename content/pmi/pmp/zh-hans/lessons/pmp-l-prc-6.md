@@ -64,12 +64,12 @@ status: draft
 6. 为项目团队、财务委员会和资助机构分别定义三份带模板与日期的财务报告产品。
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+财务计划（摘录）
+建设基准：总额 6.2m，分布在 3 个资金渠道，已逐项映射各渠道的条件
+应急储备：根据风险登记册量化为 420k，纳入基准，由项目委员会释放
+管理储备：财务委员会持有 250k，仅通过决策释放
+第 31 月起的运营成本：不纳入拨款，第 18 月前提交大学预算文件
+跟踪：每周跟踪承诺、每月跟踪挣值、每季度检查拨款
 ```
 
 该计划让所有保护缓冲透明可见。基于已定价风险量化的应急储备可以逐项论证，而留在项目经理权限之外的管理储备则杜绝了私下挪用。单独列出的第 31 个月运维费用线，防范了“楼盖好了、仪器买了，开馆却发不出技术人员工资”的经典窘境。把支出节奏叠加上拨款有效期，则把原本静止的财务日历变成了团队可以主动管控的交付约束。

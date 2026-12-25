@@ -64,12 +64,12 @@ status: draft
 6. 將尚未完成的殘餘知識記為受追蹤風險，並預約具名回撥諮詢時段作為減輕措施。
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+關鍵知識日誌（摘錄）
+暴雨泵啟動順序：後果為洪水，知識持有人 2 人，第 35 天離職
+遙測丟失時的備用方案：後果為服務中斷，3 名接任者通過演練
+最老區段閥門的特殊情況：後果為操作不安全，目前僅部分查明
+緩解措施：已預約回訪，整個風暴季安排搭檔輪班
+術語表：兩名操作員已確認 84 個術語
 ```
 
 這份日誌依後果嚴重度集中投入心力，使防淹水知識最先移轉且接受最嚴格測試。演練結果遠比文件頁數重要，因為接班人是在真實工具裡無人輔助下親自跑通備援程序。僅探索部分的閥門項目沒有被藏在「移交完成」里程碑背後，而是保留為清楚可見的風險，並透過預約回撥諮詢取得附日期的減輕措施。

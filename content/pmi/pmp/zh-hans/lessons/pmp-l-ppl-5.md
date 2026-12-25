@@ -64,12 +64,12 @@ status: draft
 6. 在每个仓库上线时重访登记册，在期望漂移变成阻力前加以记录。
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+期望登记册（摘录）
+总部标准流程：所有车库的核心步骤相同，负责人为流程主管
+车库差异：仅允许调整布局步骤，列出 3 种变体
+司机期望：每托盘少于 12 次扫描，不重复输入登记信息
+财务：到第 12 月减少许可证数量，条件是合并车库
+状态：第 4 天研讨会已同意变体，导师配对已启动
 ```
 
 这份登记册把四个合理但互相竞争的愿望，转化成带日期和负责人的立场。获批变体的措辞很关键：在总部可以审计的标准内部，为布局所需的环节保留了变体空间。司机期望现在可在设备上度量，验收测试能够证明它。辅导结对确保商定标准面对设计团队从未经历过的季节性高峰仍然经得起检验。

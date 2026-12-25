@@ -64,13 +64,13 @@ status: draft
 6. 唯有取得影響已結束的證據時才將議題結案，並以實際後果更新風險登錄冊。
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+障礙與問題看板（摘錄）
+P1 環境訪問延遲 9 天：標準環境已預先批准，等待時間低於 1 天
+原因：供應商分析儀規格；通過客戶經理升級，第 10 天處理
+P1 整合工程師休假：每週借調 3 天的人力，已開始交叉培訓
+問題 I-07 耗材：已拆分下單，正在認證第二家供應商
+問題 I-08 工程師缺勤：根據替班表重新安排工作流
+每週複核：按對工作流的影響排序，替換了 2 項干預措施
 ```
 
 這份看板展現的是依流量影響而非抱怨聲量進行的管理。環境改革以流程變更直擊具有乘數效應的阻礙，終結逐案救火；廠商項目透過附帶日期的商業槓桿升級，吻合其外部相依類型；已實現風險轉為具備與受影響利害關係人商定之變通方案的議題，結案則等待實證；每週重估則避免失效的干預演變成永久僵化儀式。

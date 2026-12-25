@@ -64,12 +64,12 @@ status: draft
 6. 下季度重新盘点台账，淘汰不再产生净收益的质量活动。
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+质量成本台账（年度摘录）
+预防 20000，鉴定 30000，内部失败 45000，外部失败 60000
+合计 155000，外部失败占总额的 39%
+决策：增加 15000 预防投入，增加自动标记和复原检查
+可持续性：每次发布记录避免的重复运行次数和临床人员工时
+合规：已迁移变更历史，关口材料归档检查已启用
 ```
 
 这本台账把质量优化的论证从口舌之争变成清晰算术。面对 50,000 的预防加评估投入，高达 60,000 的外部失败（占总成本 39%）证明现有配置是在花大钱买失败。增加 15,000 预防预算直接瞄准它所攻击的失败类别，下一季度的重新度量将负责检验这一判断是否成立。迁移变更历史则从系统性根源上关闭了审计缺陷，而不是仅就邮件存档一事口头致歉。

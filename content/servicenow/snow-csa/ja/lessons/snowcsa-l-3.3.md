@@ -16,6 +16,18 @@ sources:
     title: "Table relationships (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["create relationships between tables by extending tables"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/table-administration-and-data-management/r_ImportantTaskTableFields.html
+    title: "Important fields (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["Watch list", "watch_list"]
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateANotification.html
+    title: "Create an email notification (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["notification recipients must have the appropriate notification"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/access-control-rules.html
+    title: "Access Control Lists (ACLs) (ServiceNow Docs)"
+    checked: 2026-12-25
+    expect: ["restrict access to data by requiring users to pass a set of requirements"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -67,7 +79,7 @@ ServiceNow は割り当て可能なすべての IT 作業を、親テーブル�
     {
       "active": ["collab"],
       "label": "ステップ 4: 社内向けの Work Notes と申請者向けの Additional Comments を分離する",
-      "note": "Work notes は担当者間の社内メモに留まり、Additional comments は Caller に表示されて顧客通知をトリガーします。Watch list に配布リストを入れて通知スパムを起こさないよう注意して管理してください。"
+      "note": "内部の調査記録には Work notes を、顧客への報告には Additional comments を使います。配布リストを追加する前に、通知のプレビューで宛先を確認してください。"
     }
   ]
 }
@@ -80,9 +92,9 @@ ServiceNow は割り当て可能なすべての IT 作業を、親テーブル�
 | **`Assignment group`** | 所有する担当チーム | **最初に設定**します（手動、または **Assignment Rules** / Data Lookup 経由）。担当者が不在でもキューの可視性を保てます |
 | **`Assigned to`** | 責任を持つ個々の担当者 | 選択した `Assignment group` のメンバーに絞り込まれます。`Assignment group` が空のまま個人だけを入れてはいけません |
 | **`State`** | プロセスのライフサイクル段階（`New`、`In Progress`、`On Hold`、`Resolved`、`Closed`） | **SLA タイマー**（開始・一時停止・停止）、通知、KPI 指標を制御します。状態遷移にはプロセス上の根拠（Resolution code + notes など）が必要です |
-| **`Work notes`** | 社内の技術的な調査・対応メモ | **社内の担当者専用**（エンド ユーザーの Caller には一切表示されません） |
-| **`Additional comments`** | 顧客向けの状況報告アップデート | **Caller と Watch list に表示**され、通常は外部向けのメール通知を送信します |
-| **`Watch list` / `Work notes list`** | 追加で購読するユーザー | `Watch list` は顧客向けコメント通知を受け取り、`Work notes list` は社内用作業メモの通知を受け取ります |
+| **`Work notes`** | 社内の技術的な調査・対応メモ | レコードとフィールドの ACL で、閲覧できる担当者を制限します |
+| **`Additional comments`** | 顧客向けの進捗報告 | 申請者に表示されます。メール送信の有無は通知ルールで決まります |
+| **`Watch list` / `Work notes list`** | 通知先の追加 | 顧客向けコメントと社内メモの各通知がどのリストを使用するか確認します |
 
 ### テーブル継承、Dictionary Overrides、親と子の挙動
 
@@ -94,7 +106,7 @@ ServiceNow は割り当て可能なすべての IT 作業を、親テーブル�
 
 ### フィールド レベル セキュリティと Work notes 分離が監査整合性を守る理由
 
-`task` ワークフローは HR、セキュリティ、IT 運用にまたがるため、ACL は**テーブル レベル**（`task.*` または `incident.*`）と**フィールド レベル**（`incident.work_notes`）の双方を評価します。たとえ申請者（Caller）が Employee Center で自分のインシデント レコード（`Additional comments` を含む）を閲覧できたとしても、テーブルおよびフィールド ACL が `Work notes` を担当者（`itil`）のみに厳しく制限しています。内部の切り分けメモを `Additional comments` に貼り付けたり、無造作に `Watch list` の受信者へメール送信したりしてその境界を回避してはなりません。
+権限の確認は二段階です。申請者はこの Incident レコードを読めますか。さらに `incident.work_notes` フィールドを読めますか。`incident` のレコード ACL と `incident.work_notes` のフィールド ACL では保護対象が異なります。`incident.*` はフィールドに対するワイルドカードです。テスト環境で、申請者が公開コメントを読めても内部の調査記録は見えないことを確認します。通知の宛先は別途プレビューで確認してください。宛先リストはアクセス権を付与する仕組みではありません。
 
 ## 1 つのクエリで全子テーブルの孤立タスクを監査する
 
@@ -116,7 +128,7 @@ gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCou
 `task` テーブル間で作業をルーティングする際は、次の 3 つの運用上の罠を明確に区別してください。
 
 - **`Assignment group` より先に `Assigned to` を選択する**: `Assigned to` は `Assignment group` に連動した依存参照修飾子を使用しています。先に個人を選んでから後でグループを変更すると選択肢がクリアされたり不整合になったりするため、有効なメンバーだけが出るよう必ず先に `Assignment group` を設定してください。
-- **内部の技術調査手順を `Additional comments` に書き込む**: `Additional comments` は入力した内容をすべてエンド ユーザー（`Caller`）と `Watch list` の全員に公開し、顧客向け通知を送信します。社内の引き継ぎ、サーバー再起動、ベンダーへのエスカレーション内容は必ず **`Work notes`** に書いてください。
+- **内部の調査結果を `Additional comments` に投稿する**と、ポータルだけでなくメールでも顧客に届くことがあります。技術的な引き継ぎは **`Work notes`** に記録し、次の対応と報告予定時刻は別途顧客向けに書きます。
 - **フルフィルメントにおける `sc_request`、`sc_req_item`、`sc_task` の混同**: `sc_request`（`REQ`）は親となるショッピング カートのラッパー、`sc_req_item`（`RITM`）は注文されたカタログ アイテムの追跡レコード、`sc_task`（`SCTASK`）は技術者が実際に処理する実行タスクです。1 つの `SCTASK` をクローズするとアイテムのフローが進みますが、カート全体の `REQ` を即座にクローズするわけではありません。
 
 ### SLA、Assignment Rule、子タスク連携の実践ガバナンス シナリオ
@@ -129,14 +141,14 @@ gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCou
 4. **`task.list` による統合監督**: 月曜朝のスタンドアップでインフラ リードが `Assignment group = Network Operations` かつ `Active = true` で絞り込んだ `task.list` を開きます。すべての子テーブルが `task.number`、`task.short_description`、`task.state`、`task.priority`、`task.assignment_group` を共有しているため、Incident、Problem Task、Change Task、Catalog Task が優先度順に並んだ 1 つのビューで把握できます。
 
 :::predict Post を押す前に予測してください: あるエンジニアが、データベースの根本原因仮説と社内 IP 一覧表をインシデントの **Work notes** ではなく **Additional comments** に貼り付けました。誰がそれを見るでしょうか。
-**Caller（エンド ユーザー）**と **Watch list** 上の全員が即座に閲覧できます（通常は本文を含むメール通知も届きます）。社内の技術調査内容は必ず **Work notes**（黄色の社内ストリーム）に記入し、**Additional comments** には決して書かないでください。
+保存すると **Caller** が読める内容として扱われます。通知条件、受信者の設定、メールのテンプレートによっては **Watch list** の宛先にも届きます。対象のインシデントを選び、**Preview Notification** で確認してください。投稿前に内部の調査結果は **Work notes** に移し、申請者には内部アドレスを含まない進捗報告を書きます。
 :::
 
 :::warning ServiceNow タスク管理におけるよくある落とし穴
 - **`Assignment group` を空のまま個人にチケットを割り当てる**: チーム キューから作業が消え、グループ単位の SLA/バックログ レポートが壊れます。
 - **マネージャーが「自グループに割り当てられたすべての未処理作業」を求めているのに `incident.list` をクエリする**: Change Task、Problem Task、Catalog Task が漏れます。代わりに親の **`task`** テーブルをクエリしてください。
 - **キューを整理する目的で安易に `State` を変更する**: State の値は SLA クロック、自動クローズ ジョブ、経営 KPI を駆動します。
-- **チケットの `Watch list` に全社メーリング リストを追加する**: コメント更新のたびに全購読者へ通知スパムが飛びます。
+- **全社配布リストを `Watch list` に追加する**と、条件に合う通知がサポートチーム以外にも広くインシデントの詳細を送信するおそれがあります。
 - **`Work notes` と `Additional comments` を混同する**: `Work notes` = 社内担当者向け、`Additional comments` = 申請者（Caller）向けです。
 :::
 

@@ -64,13 +64,13 @@ status: draft
 6. 设定月度与事件驱动的登记册审查，退役已过去和已实现的条目。
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+风险登记册摘录（第 9 月重建）
+R-03 钢材供应商失效：30% x 200000 = EMV 60000；通过双重来源降低风险
+R-07 排水延误：20% x 50000 = EMV 10000；通过调整顺序降低风险
+定价后的 EMV 合计：70000；作为讨论应急储备的依据
+R-11 风暴潮水位修订：影响高；制造前审查设计
+R-14 封路许可的政治风险：通过市政协议转移，负责人为发起人
+复核频率：项目群每月复核，收到供应商消息时触发复核
 ```
 
 重建后的登记册标明了董事会必须拨款的数额，并排定了团队必须优先处理的事项。预期货币价值把钢材集中度从担忧转化成 60000 敞口，使其减轻措施的成本可以诚实比较。原因表述揭示了干预点：双源采购针对集中度，设计审查针对过时的风暴潮假设。月度节奏加事件触发器让登记册持续反映当前项目，而不是停留在批准仪式。

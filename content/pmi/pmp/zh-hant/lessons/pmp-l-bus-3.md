@@ -64,14 +64,14 @@ status: draft
 6. 將決策結果與交付日期傳達給請求者與受影響團隊。
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+變更記錄 CR-014（摘錄）
+請求：考試監考報告模組，考試辦公室，第 28 週
+完整請求估算：+3 週，$42,000，分析師從測試工作調離，排期資料存在風險
+累計：本階段第 9 次變更，里程碑浮時現為 4 天
+決策：變更委員會批准縮減範圍；需核實發起人是否有權承諾資料事項
+縮減範圍預測：分析需 +1 週，等待供應商修訂報價
+待授權：擬議合同變更 7、修訂後的進度表和資金決策
+釋放儲備：無記錄
 ```
 
 此紀錄將該請求與其對分析師產能的影響及課表資料風險直接連結。檢視累積變更讓僅剩的四天浮時（float）在授權開工前清楚可見。發出工作訂單前，採購、時程人員與財務人員必須先協調一致的範圍、時程與核准預算。

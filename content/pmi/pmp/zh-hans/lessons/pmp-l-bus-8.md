@@ -64,12 +64,12 @@ status: draft
 6. 让获批待办列表变更走完变更控制流程，并更新效益预测。
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+环境调查与优先级重排（摘录）
+法规：港口排放规则，准备期 18 个月；加快港口线路
+供应：电池单体短缺，优先改装最短线路，采用较小电池组
+市场：柴油价格大跌，削弱远途线路的节省成本理由
+竞争：竞争者补贴混合动力，线路 5 暂时保留混合动力方案
+待办列表 v9：先做港口线路 1 到 3；舒适功能移至第 2 阶段；取消线路 6 改装
 ```
 
 重排表明由环境证据而非原先的舒适偏好主导待办列表顺序。法规赢得优先，因为合规日期压倒舒适设施，而电池稀缺按航线长度塑造分期策略。被取消的改造作为附补贴证据的环境决策记录下来，保护团队免受漂移指责。通过变更控制追踪后果，使普查转化为已拨款的实施顺序，而不是战略空谈。

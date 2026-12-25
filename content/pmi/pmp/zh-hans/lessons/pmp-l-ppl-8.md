@@ -64,12 +64,12 @@ status: draft
 6. 在周会上抽查回路闭环，并公布答复率及作出的任何模板修改。
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+沟通矩阵（摘录）
+工会代表：提前 4 周协调值班安排，正式材料包，每月会议，答复记入会议纪要
+车库经理：提前 2 周提供排班包，通过系统和电子邮件沟通，在系统中评论，2 天内答复
+司机：提前 48 小时发送个人变更通知，短信，短代码回复，同一班次内答复
+指导委员会材料包：每月一次，固定模板，决策页置于首页
+第 6 周沟通闭环抽样：94% 在规定时限内回复
 ```
 
 该矩阵用按受众决策卡点的产品取代了无人阅读的每周 PDF。提前期源自各群体必须作出的决策，而不是项目方的方便。回路抽查证明反馈在既定规范内闭环，司机措辞更正也公开展示了反馈如何改变内容。治理层拿到固定的月度报告包，而车场拿到他们真正会打开的每日例外清单。

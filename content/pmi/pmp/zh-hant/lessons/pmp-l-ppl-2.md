@@ -64,11 +64,11 @@ status: draft
 6. 分別向兩位主管簡報升級路徑，使指導會議聽到的是選項比較而非最後通牒。
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+衝突日誌條目 14
+來源：標準（保留規則）與授權方（章程第 3 和第 7 條衝突）
+背景：距離撥款里程碑還有 9 天，遷移步驟不可逆
+決策權：資料保護負責人解釋保留規則，發起人決定進度取捨
+基本規則檢查：在 1 個工作日內將問題記入日誌
 ```
 
 在三天後召開指導會議前，請要求資料保護主管指明適用的保留條文並提供書面解釋。由於本情境註明該遷移步驟不可逆，在解釋尚未釐清期間須讓該步驟保持暫停。同時，請交付主管評估九天後補助期限的時程後果，並為贊助者準備重新排序的替代方案。負責解釋標準的主管不應被迫在壓力下拿標準做交易，而專家也不應被要求替資金權衡作主。如此一來，指導決策便可清晰記錄兩項各自獨立的事實：合乎保留規範的路徑，以及贊助者的時程選擇。請將日期、負責人與下次查核點補入衝突日誌，讓團隊看見爭議已從走廊抱怨走向當責決策。

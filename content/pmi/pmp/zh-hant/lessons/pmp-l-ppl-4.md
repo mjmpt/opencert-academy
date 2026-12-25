@@ -64,13 +64,13 @@ status: draft
 6. 在設計關卡覆核整份分析，並記錄每項優先順序變動及其原因。
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+利益相關方分析（關口 2 摘錄）
+水務公司資產經理：權力高、關注度高、需要訪問設計資料
+適配方式：工程研討會，現場檢視資產資料，每月舉行
+農民協會發言人：權力中等、關注度高、需要田地地圖和補償資訊
+適配方式：晚間會議，提供通俗地圖，在建模前答覆問題
+監管機構案件專員：擁有關口許可權、關注度低、需要證據包
+適配方式：按法定提交時間表辦理
 ```
 
 這份分析把抽象機構拆解為具備不同需求的當責個人。自來水機構的紀錄說明了為何先前派資淺代表出席會失敗：管道從未觸及決策權所在。農民紀錄則將高需求與他們真正能出席的傍晚時段配對，監管機關紀錄則守護了法定送件時程。優先順序如今依循「需求與權力」的結合，而非誰寄來最多電子郵件。

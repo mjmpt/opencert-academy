@@ -64,12 +64,12 @@ status: draft
 6. 本週商定一項清楚可見的支援規範（例如書面摘要或彈性工時），並向全團隊公布。
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+指導委員會備註（團隊口吻，第 12 週）
+估算：欺詐篩查需 6 到 10 週，原因是供應商測試環境
+請求：提前 3 週提供環境，匿名化資料 v1
+會議決策：提前匿名化樣本，第 2 天進行合規檢查
+標準：首先考慮日期風險，以監管安全作為關口
+支援規範：決策後 1 小時內提供書面摘要
 ```
 
 指導會議備忘完整保留了估算區間與相依性，這才讓贊助者作出的決策是充分知情的治理選擇而非作秀。問題解決會議的決策結合了資淺測試員的現場觀察與資深人員的合規查核，這是任一方單獨都無法到達的解答。支援規範則將多元需求轉化為公開規則，讓團隊成員無須私下討價還價也能安心運用。

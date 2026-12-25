@@ -64,13 +64,13 @@ status: draft
 6. 仅在有证据表明影响已经结束时关闭问题，并用实际后果更新风险登记册。
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+障碍与问题看板（摘录）
+P1 环境访问延迟 9 天：标准环境已预先批准，等待时间低于 1 天
+原因：供应商分析仪规格；通过客户经理升级，第 10 天处理
+P1 集成工程师休假：每周借调 3 天的人力，已开始交叉培训
+问题 I-07 耗材：已拆分下单，正在认证第二家供应商
+问题 I-08 工程师缺勤：根据替班表重新安排工作流
+每周复核：按对工作流的影响排序，替换了 2 项干预措施
 ```
 
 看板显示按流动影响管理，而不是按抱怨声量管理。环境改革以流程变更直击倍增型阻碍，终结逐次申请救火。供应商事项按其依赖类型通过带日期的商业手段升级。已实现风险变成问题，权宜方案由必须承担其影响的利益相关者商定，关闭则等待证据。每周重估防止失效干预演变为永久仪式。
