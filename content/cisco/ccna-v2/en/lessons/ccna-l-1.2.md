@@ -111,8 +111,9 @@ Before signing off on top-of-rack ports for a new server cluster or container no
 2. Run `show spanning-tree interface Gi1/0/1 detail` to confirm **`portfast trunk`** is active only on host-facing uplinks, while switch-to-switch interlinks keep normal STP convergence and BPDU protection policies cleanly separated.
 3. On CCNA scenario questions comparing **VMs vs containers**, eliminate answers claiming containers run independent OS kernels (that is a **VM**), or claiming Type 2 hypervisors (VirtualBox, VMware Workstation) boot directly on bare-metal server hardware without a host OS (that is **Type 1**: ESXi, Hyper-V, KVM).
 
-:::predict Predict the operational failure before committing this config:
 An engineer enables `switchport port-security` (default `maximum 1`) on `Gi1/0/1` connected to an ESXi host running 15 VMs across VLANs 110 and 120.
+
+:::predict Predict the operational failure before committing this config:
 As soon as the second VM transmits a frame through the vSwitch, `Gi1/0/1` hits a Port Security violation and transitions to **`err-disabled`**, disconnecting **all 15 VMs** on that host at once. Never apply default 1-MAC port security to virtualization host uplinks.
 :::
 

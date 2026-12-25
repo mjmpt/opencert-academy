@@ -128,8 +128,9 @@ Internet  10.40.0.114        2   0050.b6a1.0e14  ARPA   Vlan40
 
 復旧を宣言する前に `show interfaces Gi1/0/14 status` が VLAN 40、`connected`、`a-full`/`a-1000` を示すこと、MAC table に workstation の `DYNAMIC` MAC があること、`DS1# show ip arp 10.40.0.114` が同じ MAC を解決すること、port recovery 後に `%PM-4-ERR_DISABLE` が再発していないことを確認します。試験では、証拠保存前の `clear counters`/log、loop 原因を外す前の bounce、production core での広範な `debug ip packet` を避けます。
 
-:::predict この syslog を解析してください。どの subsystem、severity、障害ですか？
 `Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
+
+:::predict この syslog を解析してください。どの subsystem、severity、障害ですか？
 Facility は **`SW_MATM`**、severity は **`4` (Warning)**、mnemonic は **`MACFLAP_NOTIF`** です。同じ MAC が 2 つの switch port 間で交互に学習されています。典型的には **レイヤ2 switching loop** (または誤った NIC team/重複 MAC) です。
 :::
 

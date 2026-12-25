@@ -107,8 +107,9 @@ Beyond verifying physical patch cords, `show cdp neighbors detail` and `show lld
 
 During a campus cabling audit or firewall cutover, run `show cdp neighbors` and `show lldp neighbors` across core and distribution switches, reconcile `Local Intrfce` (local port) against `Port ID` (remote port) in the rack spreadsheet, and run `clear cdp table` or `clear lldp table` after moving patch cables so stale 180-second or 120-second cache entries do not confuse documentation. Verify per-interface hardening by checking `show cdp interface` and `show lldp interface` on every WAN/ISP handoff and guest jack to confirm `no cdp enable`, `no lldp transmit`, and `no lldp receive` are applied. On CCNA exam questions, reject options claiming CDP discovers devices across a Layer 3 router hop, claiming LLDP is enabled by default on Cisco IOS XE, or confusing `Local Intrfce` with the neighbor's `Port ID`.
 
-:::predict Read this `show cdp neighbors` line carefully before answering:
 On `SW-A`, `show cdp neighbors` displays: `Device ID: SW-B | Local Intrfce: Gig 1/0/12 | Holdtme: 145 | Capability: S I | Platform: C9200L | Port ID: Gig 1/0/48`. Which switch owns port `Gig 1/0/48`?
+
+:::predict Read this `show cdp neighbors` line carefully before answering:
 **`SW-B`** owns `Gig 1/0/48`, and **`SW-A`** owns `Gig 1/0/12`. Reversing `Local Intrfce` and `Port ID` is the most common mistake when sketching topology diagrams from CDP/LLDP tables.
 :::
 

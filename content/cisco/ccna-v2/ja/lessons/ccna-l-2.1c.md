@@ -145,8 +145,9 @@ DS1(config-if-range)# channel-group 2 mode active
 
 `Gi1/0/47` と `Gi1/0/48` を `Po1` にまとめる前に、物理ポートを shutdown するか保守時間帯に Port-Channel を準備します。トランクの native と許可 VLAN は `interface Port-channel1` に設定し、両方のメンバーを一緒に起動します。チケットを閉じる前に、`show etherchannel summary` の `Po1(SU)` と全メンバーの `(P)`、`show lacp neighbor` の各メンバーにある Device ID、`show spanning-tree interface Port-channel1` の単一転送ポート表示を確認します。
 
-:::predict 確認前に診断する: `Gi1/0/48` は `(s)` suspended、`Gi1/0/47` は `(P)` です。なぜですか？
 両端は `channel-group 1 mode active` ですが、`Gi1/0/48` だけ `switchport trunk native vlan 1` で、`Po1` は native VLAN `999` を使います。
+
+:::predict 確認前に診断する: `Gi1/0/48` は `(s)` suspended、`Gi1/0/47` は `(P)` です。なぜですか？
 メンバーは速度、デュプレックス、trunk モード、native VLAN、許可 VLAN リストが同一でなければなりません。このため IOS XE は `Gi1/0/48` を **`(s)` suspended** にします。`Port-channel1` と一致させてください。
 :::
 

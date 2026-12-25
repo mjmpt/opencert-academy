@@ -113,8 +113,9 @@ Notice also why mixing `short` (`1G = 4`, `10G = 2`) and `long` (`1G = 20,000`, 
 
 During a campus STP standardization window, verify three items across every VLAN before leaving: confirm `show spanning-tree summary` prints `Switch is in rapid-pvst mode` on every Catalyst switch (no fallback to legacy 802.1D), confirm `show spanning-tree vlan 10,20,30` prints `This bridge is the root` on `DS1` for VLANs 10 and 20 and on `DS2` for VLAN 30, and confirm `show spanning-tree detail | include occurr|from` shows zero rapid TCN spikes over a 5-minute soak. On CCNA exam questions, immediately rule out answers that suggest priorities not divisible by `4096` (such as `4000` or `5000`), that run `root primary` on two switches in the same VLAN expecting primary/backup redundancy, or that compare MAC addresses before Bridge Priority.
 
-:::predict Determine the Root Bridge for VLAN 20 before checking:
 Three switches run Rapid PVST+ for VLAN 20: Switch A (`priority 32768`, MAC `0001.aaaa.1111`), Switch B (`priority 8192`, MAC `ffff.9999.8888`), Switch C (`priority 8192`, MAC `00aa.1111.2222`).
+
+:::predict Determine the Root Bridge for VLAN 20 before checking:
 **Switch C** wins Root Bridge. First compare priority: `8192 + 20 = 8212` (Switch B & C) beats `32788` (Switch A), even though Switch A has the lowest MAC. Between tied priority `8212` switches B and C, lowest MAC (`00aa...` < `ffff...`) elects **Switch C**.
 :::
 

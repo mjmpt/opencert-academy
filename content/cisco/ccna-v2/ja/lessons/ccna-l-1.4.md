@@ -148,8 +148,9 @@ IPv6 が IPv4 の ARP をどのように置き換えているかを理解する�
 
 本番 SVI で IPv6 を有効化する際は、事前に 3 項目を確認してください。グローバルに `ipv6 unicast-routing` が入っていること、`show ipv6 interface brief` で `[up/up]` と想定どおりの `FE80::`＋`2001:...` が表示されていること、そして `show ipv6 route connected` で **`C`（`/64` 直接接続サブネット）** と **`L`（`/128` ルータ受信ローカルルート）** が揃っていることです。試験問題では、1 つのアドレスに `::` を 2 回含む選択肢や、ユーザー用 SLAAC VLAN に `/80` を推奨する選択肢を直ちに除外してください。
 
-:::predict 確認前の予測：なぜ LAN ホストが Router Advertisement を受け取れないのでしょうか？
 新しい IOS XE ルータの `Vlan10`（`up/up`）に `ipv6 address 2001:db8:acad:10::1/64` を設定しましたが、VLAN 10 のクライアントがグローバルアドレスもデフォルトゲートウェイも学習しません。
+
+:::predict 確認前の予測：なぜ LAN ホストが Router Advertisement を受け取れないのでしょうか？
 グローバルコマンド **`ipv6 unicast-routing`** が抜けています。この設定がないと IOS XE は単なる IPv6 ホストとして振る舞い、インターフェイス間のパケット転送も ICMPv6 Router Advertisement の送信も行いません。
 :::
 

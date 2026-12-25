@@ -103,8 +103,9 @@ After updating the clinic's channel plan and switch PoE budgets, validate three 
 2. Confirm on the WLC RF summary that neighboring 2.4 GHz APs sit strictly on channels `1, 6, 11` at `20 MHz`, while 5 GHz cells reuse non-overlapping `20 MHz` or `40 MHz` channels without relying on DFS channels next to helipads or coastal radar.
 3. On CCNA scenario questions, keep **SSID** (network name), **BSSID** (single AP radio MAC for that SSID), and **ESS** (multiple APs sharing one SSID for roaming) cleanly separated, and remember **802.11ac (Wi-Fi 5)** operates exclusively in **5 GHz** while **6 GHz** mandates **WPA3**.
 
-:::predict Diagnose before changing RF settings: why did all clients on AP3 drop simultaneously at 14:05?
 AP3 is operating on 5 GHz channel `52` (a **DFS** channel) near a hospital helipad, and the WLC log shows a channel move to channel `149` at 14:05.
+
+:::predict Diagnose before changing RF settings: why did all clients on AP3 drop simultaneously at 14:05?
 Channel `52` lies in the **Dynamic Frequency Selection (DFS)** sub-band shared with weather/aviation radar. When AP3 detected a radar pulse, regulatory rules forced it to immediately vacate channel `52` and shift clients to a non-DFS channel (`149`).
 :::
 

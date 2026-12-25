@@ -148,8 +148,9 @@ Understanding how IPv6 replaces IPv4 ARP explains several CLI outputs and failur
 
 Before turning up IPv6 on a production SVI, verify three items: confirm `ipv6 unicast-routing` exists globally, check `show ipv6 interface brief` to verify both `[up/up]` status and expected `FE80::` plus `2001:...` addresses, and inspect `show ipv6 route connected` to distinguish **`C` (`/64` connected subnet routes)** from **`L` (`/128` local router receive routes)**. On exam questions, never select an option proposing two `::` blocks in one address or recommending `/80` for an end-user SLAAC VLAN.
 
-:::predict Diagnose before checking: why are LAN hosts failing to receive Router Advertisements?
 An engineer assigns `ipv6 address 2001:db8:acad:10::1/64` to `Vlan10` (`up/up`) on a fresh IOS XE router, yet clients on VLAN 10 never learn a global address or default gateway.
+
+:::predict Diagnose before checking: why are LAN hosts failing to receive Router Advertisements?
 The global command **`ipv6 unicast-routing`** was omitted. Without it, IOS XE behaves as an IPv6 host: it refuses to forward packets between interfaces and does **not** transmit ICMPv6 Router Advertisements.
 :::
 

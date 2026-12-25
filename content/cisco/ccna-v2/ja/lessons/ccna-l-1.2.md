@@ -111,8 +111,9 @@ Vlan    Mac Address       Type        Ports
 2. `show spanning-tree interface Gi1/0/1 detail` で、ホスト側アップリンクにだけ **`portfast trunk`** が有効になっており、スイッチ間リンクは通常の STP 収束と BPDU 保護ポリシーを維持していることを確認します。
 3. **VM とコンテナ**を比較する CCNA 問題では、「コンテナがそれぞれ独立した OS カーネルを持つ」とする選択肢（それは **VM** です）や、「タイプ 2 ハイパーバイザ（VirtualBox、VMware Workstation）がホスト OS なしでベアメタル上に直接起動する」とする選択肢（それは **タイプ 1** の ESXi、Hyper-V、KVM です）を即座に除外してください。
 
-:::predict 設定投入前の予測：何が起きるでしょうか？
 あるエンジニアが、VLAN 110 と 120 にまたがる 15 台の VM を動かす ESXi ホスト向けの `Gi1/0/1` に `switchport port-security`（デフォルト `maximum 1`）を設定しました。
+
+:::predict 設定投入前の予測：何が起きるでしょうか？
 vSwitch 越しに 2 台目の VM がフレームを送信した瞬間、`Gi1/0/1` はポートセキュリティ違反を起こして **`err-disabled`** へ移行し、そのホスト上の **15 台すべての VM** が同時に切断されます。仮想化ホストのアップリンクにデフォルトの 1-MAC 制限ポートセキュリティを適用してはいけません。
 :::
 

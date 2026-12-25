@@ -93,8 +93,9 @@ Before dispatching a field technician for a physical link outage, follow a consi
 2. Check `show interfaces transceiver detail` (DOM) to separate dead local Tx (`Tx Power -40 dBm`), reversed/broken remote light (`Tx normal, Rx -40 dBm`), dirty connectors (degraded Rx such as `-19 dBm` with climbing CRC errors), and receiver saturation.
 3. For copper links stuck at `a-100` or failing to link without Auto-MDIX, remember why **router-to-PC** and **switch-to-switch** links require a **crossover** pin-out when `mdix auto` is inactive or disabled by hard-coded `speed`/`duplex`: both devices transmit on pins `1,2` and receive on pins `3,6`. Restoring `speed auto` and `duplex auto` re-enables Auto-MDIX on Catalyst ports automatically.
 
-:::predict Diagnose before checking: what should you inspect first?
 A newly installed link between Switch A (`SFP-10G-SR`) and Switch B (`SFP-10G-LR`) over yellow single-mode fiber stays `down/down`.
+
+:::predict Diagnose before checking: what should you inspect first?
 Both **transceiver wavelength/mode mismatch** (`SR` 850 nm multimode vs `LR` 1310 nm single-mode) and fiber type mismatch prevent link establishment. Replace the `SFP-10G-SR` optic on Switch A with a matching `SFP-10G-LR` optic (and verify Tx/Rx polarity with `show interfaces transceiver detail`).
 :::
 

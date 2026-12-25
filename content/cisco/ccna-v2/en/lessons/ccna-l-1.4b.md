@@ -115,8 +115,9 @@ On CCNA exam questions, separate these three high-frequency distractors immediat
 - **Gateway delivery**: reject any option claiming DHCPv6 Option 3 supplies the IPv6 default gateway; Router Advertisements always supply the router's **`FE80::`** link-local gateway.
 - **Privacy addresses vs broken DHCPv6**: temporary rotating IPv6 client addresses on Windows and macOS come from **RFC 4941 / 8981 privacy extensions** running alongside SLAAC, not from short DHCPv6 lease timers.
 
-:::predict Compute the Modified EUI-64 address before checking:
 Prefix `2001:db8:10:20::/64`, MAC address `A4:11:22:33:44:55`.
+
+:::predict Compute the Modified EUI-64 address before checking:
 Split + insert `FFFE` gives `A411:22FF:FE33:4455`. Flip bit 7 (`4 XOR 2 = 6`) -> `A611:22FF:FE33:4455`. Full compressed IPv6 address: **`2001:db8:10:20:a611:22ff:fe33:4455`**.
 :::
 

@@ -147,9 +147,10 @@ Every Northbound, Southbound, and IaC workflow relies on structured data encodin
 
 Controller-based platforms such as Cisco Catalyst Center also replace periodic 5-minute SNMP polling with **model-driven streaming telemetry** (switches push YANG-modeled metrics continuously over gRPC/RESTCONF subscriptions when thresholds cross) and **Software Image Management (SWIM)**, which stages golden IOS XE releases, validates MD5/SHA hashes, checks flash space, and flags switches with non-compliant images or configuration drift across all 300 stores from one screen. When an unscheduled outage requires an emergency manual SSH edit during business hours, record the exception in the incident ticket and immediately backport that change into the Git IaC repository via pull request; otherwise, the next automated CI/CD run will treat the emergency fix as drift and revert it silently.
 
-:::predict Distinguish before checking: which API direction and protocol pair match each need?
 1. A ticketing application queries Cisco Catalyst Center for switch health scores over HTTPS JSON.
 2. Catalyst Center pushes a validated XML interface configuration over SSH directly to a Catalyst 9300 switch.
+
+:::predict Distinguish before checking: which API direction and protocol pair match each need?
 Requirement 1 uses a **Northbound API** (app <-> controller, REST/HTTPS/JSON). Requirement 2 uses a **Southbound API** (controller <-> device) running **NETCONF** over SSH (XML, structured by a YANG model).
 :::
 

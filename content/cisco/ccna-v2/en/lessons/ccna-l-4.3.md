@@ -143,8 +143,9 @@ Three subtle operational traps often break NAT deployments even when the base `i
 - **External users cannot initiate sessions to an internal server behind PAT**: add **Static NAT** (`1:1` dedicated IP) or **Static PAT** (`tcp` / `udp` port forwarding).
 - **Troubleshooting an empty NAT table**: verify **`ip nat inside`** and **`ip nat outside`** placement in `show ip nat statistics` and confirm the matching ACL actually permits the private source subnet.
 
-:::predict Diagnose before checking: why does `show ip nat translations` stay completely empty even though ACL 1 matches `192.168.1.0/24` and `overload` is configured?
 Checking `show ip nat statistics` shows `Outside interfaces: Gi0/0/1` (LAN) and `Inside interfaces: Gi0/0/0` (ISP).
+
+:::predict Diagnose before checking: why does `show ip nat translations` stay completely empty even though ACL 1 matches `192.168.1.0/24` and `overload` is configured?
 **`ip nat inside` and `ip nat outside` are reversed**. IOS XE only evaluates `ip nat inside source ...` rules on packets crossing from an **`ip nat inside`** interface to an **`ip nat outside`** interface.
 :::
 

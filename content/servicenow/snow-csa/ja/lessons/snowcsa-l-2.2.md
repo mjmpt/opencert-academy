@@ -94,8 +94,9 @@ CSA のシナリオで管理者の要件が提示されたら、選択肢を選�
    DEVとTESTのbanner captionとaccent colorがProductionと区別できることを確認します。
 ```
 
-:::predict 編集する前に影響範囲を予測してください:
 ある担当者が「使わないのでインシデント リストから `Category` 列を消してほしい」と依頼してきました。**Configure > List Layout** を編集すべきでしょうか、それとも **Personalize List（歯車アイコン）** を使うよう案内すべきでしょうか。
+
+:::predict この担当者だけに反映される変更はどちらですか？
 **Personalize List**（個人レイヤー）を使うよう案内してください。**Configure > List Layout** を編集すると**インスタンス上の全ユーザー**の共有既定列が変更されてしまいますが、Personalize List はその本人のアカウントのみに影響する `sys_user_preference` を保存します（本人はいつでも *Reset to column defaults* で元に戻せます）。
 :::
 

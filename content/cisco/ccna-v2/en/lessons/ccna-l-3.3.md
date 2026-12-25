@@ -142,8 +142,9 @@ Inspect OSPFv2/OSPFv3 adjacencies and interface roles on `HQ#`:
 }
 ```
 
-:::predict Diagnose before checking: why is an OSPF neighbor stuck permanently in `EXSTART/BDR`?
 Two Ethernet-connected routers have matching Area 0, matching `/30` subnet, matching 10/40 timers, and unique Router IDs, yet `show ip ospf neighbor` never progresses past `EXSTART`.
+
+:::predict Diagnose before checking: why is an OSPF neighbor stuck permanently in `EXSTART/BDR`?
 The two interfaces have an **IP MTU mismatch** (for example `1500` on one router and `1400` or `9000` on the other). Hello packets are tiny and pass (`2-Way`), yet Database Description (DBD) packets compare MTU values during **`ExStart`/`Exchange`** and stall until the MTUs match.
 :::
 

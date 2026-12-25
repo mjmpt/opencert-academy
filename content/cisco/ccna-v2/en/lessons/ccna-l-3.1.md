@@ -124,12 +124,13 @@ Three routing table mechanics appear repeatedly in real troubleshooting and CCNA
 
 Before closing the `Branch` payroll routing ticket, remove both the stale static `172.16.5.0/24` route and the backup EIGRP advertisement, then run `show ip route 172.16.5.20` to confirm IOS XE resolves `172.16.0.0/16 [110/3] via 10.1.1.2, GigabitEthernet0/0/1`, run `show ip cef 172.16.5.20` to confirm hardware adjacency, and verify bidirectional traffic with `traceroute 172.16.5.20 source <branch-lan-ip>`. On CCNA exam questions, immediately eliminate any choice that compares Administrative Distance before prefix length, compares raw OSPF cost against EIGRP composite metrics across protocols, or forgets that `/32` (`L`) host routes represent local router interface IPs rather than remote hosts.
 
-:::predict Decide which installed route forwards a packet to `10.20.30.5` before checking:
 Installed routes:
 - `S* 0.0.0.0/0 [1/0] via 203.0.113.1`
 - `S  10.20.0.0/16 [1/0] via 192.168.1.2`
 - `D  10.20.30.0/24 [90/2816] via 192.168.2.2`
 - `O  10.20.30.0/26 [110/20] via 192.168.3.2`
+
+:::predict Decide which installed route forwards a packet to `10.20.30.5` before checking:
 The router forwards via **`192.168.3.2` (`O 10.20.30.0/26`)**. Even though OSPF has the highest AD (`110`) and Static has AD `1`, **Longest Prefix Match ALWAYS wins first** (`/26 > /24 > /16 > /0`).
 :::
 

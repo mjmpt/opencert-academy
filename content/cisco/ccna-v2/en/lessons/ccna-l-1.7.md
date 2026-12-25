@@ -161,8 +161,9 @@ When a CCNA question states that clients in one VLAN pull `169.254.x.x` while an
 4. **Routing back to `giaddr`**: does the remote DHCP server have a return route to `10.40.0.1`?
 5. **Hidden L2 blocker (DHCP Snooping)**: if DHCP Snooping is active on an access switch and the uplink port toward the DHCP server/relay was not marked **`ip dhcp snooping trust`**, the switch silently drops every `DHCPOFFER` and `DHCPACK`.
 
-:::predict Diagnose before checking: why does every scanner still get `169.254.x.x` after adding `ip helper-address`?
 You configured `ip helper-address 10.10.10.5` on `SW-CORE`'s uplink interface `Gi1/0/48` (facing the data center) instead of on `interface Vlan40`.
+
+:::predict Diagnose before checking: why does every scanner still get `169.254.x.x` after adding `ip helper-address`?
 `DHCPDISCOVER` broadcasts arrive on **`Vlan40`** and are dropped right there before ever reaching `Gi1/0/48`. Always configure **`ip helper-address`** on the **client-facing** router interface or SVI (`interface Vlan40`).
 :::
 

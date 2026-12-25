@@ -137,8 +137,10 @@ SW-F2# show spanning-tree vlan 10
              Port        49 (GigabitEthernet1/0/49)
 ```
 
+Switch A は priority 32768、MAC `0001.aaaa.1111`、Switch B は priority 8192、MAC `ffff.9999.8888`、Switch C は priority 8192、MAC `00aa.1111.2222` です。
+
 :::predict VLAN 20 の Root Bridge を確認前に決めてください。
-Switch A は priority 32768、MAC `0001.aaaa.1111`、Switch B は priority 8192、MAC `ffff.9999.8888`、Switch C は priority 8192、MAC `00aa.1111.2222` です。System ID Extension を加えると A は 32788、B と C は 8212 です。最小 priority の B と C を比べ、MAC が小さい Switch C が Root Bridge になります。
+System ID Extension を加えると A は 32788、B と C は 8212 です。最小 priority の B と C を比べ、MAC が小さい Switch C が Root Bridge になります。
 :::
 
 :::warning STP root election と設定でよくある誤り

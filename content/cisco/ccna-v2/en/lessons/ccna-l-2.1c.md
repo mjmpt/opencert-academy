@@ -145,8 +145,9 @@ Understanding LACP control-plane timers and hardware hashing prevents subtle per
 
 During a change window to bundle `Gi1/0/47` and `Gi1/0/48` into `Po1`, shut down the physical member interfaces (or stage the new Port-Channel during maintenance) before adding `channel-group 1 mode active`, apply trunk native and allowed VLAN rules onto `interface Port-channel1`, and bring both members up together. Verify three outputs before closing the ticket: `show etherchannel summary` must report **`Po1(SU)`** with **`(P)`** beside every member (never `(s)` or `(I)`), `show lacp neighbor` must list the expected peer Device ID on every member, and `show spanning-tree interface Port-channel1` must show STP treating the entire bundle as a single forwarding logical port with lower aggregate cost. On CCNA exam questions, immediately eliminate answers recommending `mode passive` on both switches, pairing `mode on` with `mode active`, changing VLANs on only one member port after bundling, or claiming EtherChannel doubles throughput for one single TCP session.
 
-:::predict Diagnose before checking: why does `Gi1/0/48` show `(s)` suspended while `Gi1/0/47` shows `(P)`?
 Both switches run `channel-group 1 mode active`, yet someone manually ran `switchport trunk native vlan 1` on `Gi1/0/48` while `Po1` uses native VLAN `999`.
+
+:::predict Diagnose before checking: why does `Gi1/0/48` show `(s)` suspended while `Gi1/0/47` shows `(P)`?
 Because member ports must have **identical** speed, duplex, trunk mode, native VLAN, and allowed VLAN list, IOS XE immediately places mismatched member `Gi1/0/48` into **`(s)` suspended** state until its settings match `Port-channel1`.
 :::
 

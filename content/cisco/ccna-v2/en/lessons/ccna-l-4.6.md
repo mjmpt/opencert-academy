@@ -139,11 +139,13 @@ When maintaining live named ACLs during a change window, never remove the whole 
 
 - **Exam-option differentiation**: **Standard ACLs (`1..99`, `1300..1999`)** match **source IP only** and go **close to destination** (or on `line vty` with **`access-class`**); **Extended ACLs (`100..199`, `2000..2699`, named)** match protocol + source/destination IPs and L4 ports and go **close to source** with **`ip access-group`**. If an option applies `ip access-group` under `line vty 0 15`, reject it immediately.
 
-:::predict Predict the outcome before checking:
 An extended ACL contains:
+
 `10 permit tcp 192.168.20.0 0.0.0.255 any eq 443`
+
 `20 deny ip 192.168.20.0 0.0.0.255 host 10.1.1.10`
-A student opens `https://10.1.1.10` (TCP 443). Is the packet permitted or denied?
+
+:::predict A student opens `https://10.1.1.10` (TCP 443). Is the packet permitted or denied?
 **Permitted.** Because ACLs evaluate strictly **top to bottom and stop at the first match**, line `10` matches `any eq 443` immediately and line `20` is **never evaluated**. Always place more specific `deny` statements **above** broader `permit` statements.
 :::
 

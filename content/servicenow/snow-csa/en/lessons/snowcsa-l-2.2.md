@@ -94,8 +94,9 @@ When a CSA scenario describes an administrator requirement, match the scope of t
    Confirm DEV and TEST banner captions and accent colors remain distinct from Production.
 ```
 
-:::predict Predict the blast radius before editing:
 One analyst asks you to remove the `Category` column from the Incident list because she never uses it. Should you edit **Configure > List Layout** or instruct her to use **Personalize List (gear icon)**?
+
+:::predict Which change affects only this analyst?
 Instruct her to use **Personalize List** (personal layer). Editing **Configure > List Layout** changes the shared default columns for **every user on the instance**, whereas Personalize List saves a `sys_user_preference` affecting only her account (and she can click *Reset to column defaults* anytime).
 :::
 

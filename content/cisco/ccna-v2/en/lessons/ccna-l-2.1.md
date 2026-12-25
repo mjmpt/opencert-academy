@@ -154,8 +154,9 @@ Two verification habits prevent subtle misdiagnoses when inspecting a multilayer
 - **Both SVIs show `up/up`, host pings own SVI, cross-VLAN pings fail**: missing global **`ip routing`** command.
 - **VLAN 10 reaches VLAN 20 locally, yet Internet/WAN pings fail**: missing **`ip route 0.0.0.0 0.0.0.0 <next-hop>`** default static route (or dynamic routing neighbor) on the distribution switch.
 
-:::predict Diagnose before checking: why does `Vlan20` show `down/down` right after `no shutdown`?
 You created `vlan 20`, assigned `ip address 10.1.20.1 255.255.255.0`, and ran `no shutdown` on `interface Vlan20`, yet `show ip interface brief` reports `Vlan20 down down`.
+
+:::predict Diagnose before checking: why does `Vlan20` show `down/down` right after `no shutdown`?
 Check `show vlan brief` and `show interfaces trunk`: **no active up access port or trunk currently carries VLAN 20** in forwarding state. An SVI automatically stays `down/down` until at least one forwarding port belongs to that VLAN.
 :::
 

@@ -100,8 +100,9 @@ Rather than dumping a 1,500-line running configuration, follow a repeatable four
 
 When the first structured AI table identifies a plausible root cause (such as mismatched OSPF `Hello`/`Dead` timers on `Gi0/0/1`), avoid applying a raw remediation snippet straight from chat. Use a concise second prompt under the same constraints asking specifically for: (1) **read-only pre-check commands** to record baseline state (`show ip ospf neighbor`, `show ip route ospf`), (2) **exact configuration lines** scoped solely to `Gi0/0/1`, (3) **post-check verification commands** proving `FULL` adjacency recovery, and (4) **explicit one-line rollback commands** if the adjacency fails to reform within 60 seconds. Keeping pre-checks, edits, post-checks, and rollback cleanly separated makes peer review and CAB approval rapid and auditable.
 
-:::predict Choose the best prompt option before checking:
 You must pick between (1) a 400-word prompt with persona, constraints, table format, and the complete unsanitized `running-config` pasted into a public chatbot, OR (2) a 90-word prompt in the approved enterprise AI tool containing persona, specific task, sanitized `show ip ospf interface` outputs, IOS XE constraints, and a requested table format.
+
+:::predict Choose the best prompt option before checking:
 **Option 2 wins.** Prompt quality is measured by **specificity, data safety, and structure**, never raw word count. Pasting unsanitized secrets into a public chatbot immediately disqualifies Option 1.
 :::
 

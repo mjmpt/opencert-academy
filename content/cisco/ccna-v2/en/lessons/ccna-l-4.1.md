@@ -164,8 +164,9 @@ Always keep a second privileged SSH session open while testing AAA changes. Run 
 }
 ```
 
-:::predict Predict before checking: what happens when a fired engineer enters the local emergency `netops` password while `ISE1` is online?
 The switch has `aaa authentication login default group ADMIN-AAA local`. The engineer types username `netops` and the valid local password; `ISE1` is online and does not recognize `netops`, returning an explicit **Reject**.
+
+:::predict Predict before checking: what happens when a fired engineer enters the local emergency `netops` password while `ISE1` is online?
 Login **FAILS**. Because `ISE1` answered with a rejection, IOS XE does **not** fall back to `local`. Local fallback triggers **only** when every TACACS+ server in `ADMIN-AAA` times out / is unreachable.
 :::
 

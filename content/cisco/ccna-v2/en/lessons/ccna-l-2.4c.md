@@ -98,9 +98,10 @@ Knowing the exact frame sequence of common infrastructure protocols lets you rea
 
 Before starting a Catalyst SPAN session (`monitor session 1`), verify that the analyzer port is dedicated (no production hosts plugged in), keep `monitor session` temporary during the ticket, and remove it immediately afterward (`no monitor session 1`) so switch backplane CPU/ASIC resources stay clean. When running IOS XE Embedded Packet Capture (`EPC`), apply a strict ACL filter (`match access-list EPC-FILTER`) and cap the buffer size so a 10 Gbps link never exhausts router memory. On CCNA exam questions, reject answers that confuse BPF capture filters (`host ... and port ...`) with Wireshark display filters (`ip.addr == ...`), claim Wireshark decrypts TLS payloads automatically without private/session keys, or interpret a `SYN` followed immediately by `RST` as a silent Layer 3 route drop.
 
-:::predict Diagnose before checking: what does this single capture exchange prove?
 Client `10.10.1.50.54102 > 10.20.5.10.22: Flags [S]` followed 1 ms later by `10.20.5.10.22 > 10.10.1.50.54102: Flags [R.], ack 1`.
-Layer 3 routing works cleanly in both directions (the reply returned in 1 ms!), yet **TCP port 22 is closed** on `10.20.5.10` (for example `sshd` is stopped or listening on another port) or an inline firewall actively sent a TCP Reset (`RST`). Unlike silent drops (`SYN` repeating), `RST` confirms the packet reached an active stack.
+
+:::predict Diagnose before checking: what does this single capture exchange prove?
+The client received a reset within 1 ms. The destination may have no listener on TCP port 22, or a firewall along the path may have rejected the connection. The reset alone cannot prove the SYN reached the server. Compare a server-side capture with the firewall log to identify the sender.
 :::
 
 :::warning Common packet capture pitfalls on CCNA 200-301 v2.0

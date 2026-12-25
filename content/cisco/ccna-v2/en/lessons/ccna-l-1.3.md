@@ -107,8 +107,9 @@ ping <hostname>           # 5. DNS name resolution
 
 On Cisco IOS XE routers, `show ip interface brief` verifies active interface IPs quickly; IOS XE also blocks overlapping subnets on the same router (`% 10.1.1.0 overlaps with Vlan10`), alerting you immediately to an addressing plan mistake. Always distinguish **APIPA (`169.254.0.0/16`)** (indicates local DHCP discovery failed after Layer 2 connected) from **local-only reachability** (gateway ping works, remote IP fails, pointing to a missing default route or wrong gateway IP) and **IP-works/DNS-fails** (`ping 8.8.8.8` succeeds while hostname lookups fail).
 
-:::predict Diagnose before checking: which address is PUBLIC, not RFC 1918 private?
 Consider these four addresses: `10.255.0.1`, `172.16.254.1`, `172.32.1.10`, `192.168.100.5`.
+
+:::predict Diagnose before checking: which address is PUBLIC, not RFC 1918 private?
 **`172.32.1.10`** is a **public** Internet address. RFC 1918's `/12` block runs strictly from **`172.16.0.0` through `172.31.255.255`**; `172.32.0.0` begins public space.
 :::
 
