@@ -1,91 +1,99 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: es
-title: Valor y creación conjunta de valor
-summary: Explique el valor, sus componentes y cómo proveedor y consumidor crean valor
-  conjuntamente.
+title: "Valor y cocreación de valor"
+summary: "Explique el valor, sus componentes y cómo proveedor y consumidor crean valor juntos."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión mensual de informes
+Un equipo de analítica entregó un cuadro de mando de informes financieros que cumplía cada línea de la especificación original. Tres meses después, los responsables de departamento siguen exportando cifras en bruto a hojas de cálculo privadas, ajustan totales a mano y envían por correo electrónico cifras contradictorias al director financiero horas después del plazo. La construcción superó todas las pruebas técnicas, pero la organización apenas recibe valor. Su labor es diagnosticar por qué el cumplimiento de la especificación no produjo valor y cómo proveedor y consumidor cocrean o erosionan el valor durante el uso real.
+:::
 
-El responsable de un servicio de informes presenta a los directivos un panel que el equipo de análisis ha creado siguiendo unas especificaciones precisas. Aun así, los directivos exportan los datos a hojas de cálculo, corrigen los totales a mano y envían sus propias versiones al director financiero. El desarrollo cumplió todos los requisitos escritos, pero el informe mensual para el consejo llega tarde y nadie confía dos veces en la misma cifra. El responsable debe explicar por qué una entrega correcta generó poco valor y cómo las prácticas del consumidor durante el uso protegen o destruyen el beneficio que pretendía aportar el proveedor.
+## El valor pondera el beneficio percibido frente al coste y al riesgo
 
-## Lo que necesita saber
+En ITIL Foundation (Version 5), el **valor** es el beneficio, la utilidad y la importancia percibidos de algo, evaluados de forma continua frente al **coste**, el **riesgo**, la **experiencia** y la **sostenibilidad**. El valor nunca queda demostrado por una única salida técnica ni por el precio de una licencia:
 
-### El valor combina beneficio, coste y riesgo
+| Componente del valor | Aportación del proveedor | Aportación del consumidor | Qué destruye el valor |
+|---|---|---|---|
+| **Beneficio (Resultado)** | Capacidades fiables, cálculos exactos y guía clara | Aplicar el cuadro de mando directamente a decisiones puntuales de dirección | Software correcto que aun así deja el informe directivo tarde y sin confianza |
+| **Coste** | Construcción, licencias, alojamiento y capacidad continua de soporte | Tiempo del personal aprendiendo, introduciendo datos y sosteniendo hábitos | Licencias baratas anuladas por 25 horas al mes de conciliación manual oculta en hojas de cálculo |
+| **Riesgo** | Control de defectos, seguridad, disponibilidad de datos y avisos de cambio | Envío puntual de datos origen, comprobaciones acordadas y reporte honesto de fallos | Entradas tardías o sin verificar que crean totales financieros contradictorios en dirección |
 
-El valor es el beneficio percibido de un resultado, ponderado frente a su coste y su riesgo. El beneficio se refiere a lo que mejora para el consumidor, el coste a lo que sacrifican el consumidor y el proveedor, y el riesgo a lo que podría reducir el beneficio o causar daños. La experiencia y la sostenibilidad también influyen en la valoración, porque un beneficio que agota al personal o genera exposición normativa conlleva costes ocultos. El precio o el número de usos, por sí solos, nunca resuelven la cuestión del valor.
+## El valor se cocrea durante el uso activo, no se entrega en un solo sentido
 
-Cuando un escenario presenta un ahorro junto con nuevas comprobaciones manuales, tenga en cuenta ambos aspectos. La respuesta correcta compara el beneficio neto en condiciones de uso reales, no solo el ahorro anunciado en el folleto.
+Antiguamente se hablaba de que TI «entregaba valor» como si el proveedor despachara una caja cerrada por un mostrador. La gestión moderna de servicios reconoce la **cocreación de valor**: el valor emerge únicamente cuando el **proveedor** y el **consumidor** cumplen ambos su papel durante el uso real del servicio.
 
-### El valor se crea conjuntamente durante el uso
+- El **proveedor** aporta capacidades de plataforma fiables, reglas de cálculo transparentes, definiciones de datos documentadas y soporte ágil durante la semana de cierre.
+- El **consumidor** aporta datos de entrada limpios y puntuales, sigue los procedimientos operativos acordados, asiste a comprobaciones breves de preparación e informa discrepancias en vez de rodearlas en silencio.
 
-La creación conjunta de valor significa que el proveedor y el consumidor contribuyen conjuntamente mientras se utiliza el servicio. El proveedor aporta capacidades, calidad y orientación. El consumidor las aplica correctamente, proporciona datos a tiempo, sigue los pasos acordados e informa de los problemas con honestidad. Si cualquiera de las partes retiene su contribución, el valor disminuye aunque la plataforma siga en línea. Por tanto, la creación conjunta es una responsabilidad de gestión, no un eslogan: cada parte necesita expectativas claras y ciclos de retroalimentación.
+Si el equipo de analítica publica un cuadro de mando impecable mientras los responsables regionales envían asientos tardíos y se niegan a unificar definiciones, el valor se desploma. Igualmente, si los responsables envían datos exactos a tiempo mientras fórmulas opacas del panel obligan a recomprobar manualmente cada total, el valor también se desploma. Ambas partes participan en el resultado.
 
-Busque acciones del consumidor en el escenario, como la calidad de la introducción de datos o el uso de la formación. Las opciones que atribuyen toda la responsabilidad al proveedor suelen pasar por alto el aspecto de creación conjunta que evalúa la pregunta.
+Observe cómo la cocreación transforma las revisiones de incidentes y mejora. En lugar de preguntar solo «¿cumplió TI la especificación?», la revisión mensual conjunta plantea tres preguntas operativas:
+1. **¿Coincidieron las capacidades y guías del proveedor con el flujo real de cierre?** Compruebe si las reglas de redondeo al exportar y el linaje de fórmulas son visibles dentro del propio panel y no enterrados en notas técnicas de versión.
+2. **¿Llegaron completos y en plazo los datos del consumidor?** Verifique si los responsables de departamento respetaron el corte de entrada T-2 y usaron códigos compartidos de centro de coste en lugar de enviar correcciones manuales tardías.
+3. **¿Dónde se rompió la confianza entre ambas partes?** Cada hoja de cálculo privada exportada desde el panel marca el punto exacto donde falló la claridad del proveedor o la disciplina del consumidor.
 
-### El valor se evalúa con el tiempo, no en el lanzamiento
+## El valor caduca con el tiempo y no se demuestra por recuentos de acceso
 
-Las evaluaciones del valor caducan. Un servicio que generó valor en su lanzamiento puede destruirlo más adelante cuando cambian las necesidades de los usuarios, se extienden las soluciones alternativas o se deteriora la fiabilidad. Por tanto, la creación conjunta exige reevaluar periódicamente los resultados, costes y riesgos actuales, y no basarse en un caso de negocio puntual. Los compromisos también cambian: una mayor utilidad obtenida a costa de una garantía frágil puede parecer atractiva en una lista de funciones y poco conveniente tras un año de interrupciones. La revisión continua del valor, con pruebas actualizadas de los resultados, es lo que mantiene honesta la valoración original.
+El valor es dinámico, no estático. Una oferta que generó alto valor al lanzarse puede perderlo discretamente en un año conforme cambian reglas de negocio, exigencias normativas o hábitos de trabajo. Dos errores de medición distorsionan repetidamente las revisiones de valor:
 
-Pregunte cuándo se contrastó por última vez la valoración del valor con los resultados reales. Las afirmaciones antiguas sobre el valor son hipótesis, no hechos.
-
-### El uso sin resultados es una prueba débil
-
-Un uso elevado puede indicar dependencia, obligación o falta de alternativas. El valor se manifiesta cuando los resultados mejoran de forma fiable y el consumidor sigue eligiendo esa vía bajo la presión habitual. El comportamiento de los directivos resulta revelador: el uso de hojas de cálculo privadas tras el lanzamiento de un panel indica que faltan confianza, puntualidad o adecuación. Considere las soluciones alternativas como indicios sobre el valor e investigue qué debe cambiar en las prácticas del consumidor o en la orientación del proveedor para eliminarlas.
-
-Combine las cifras de uso con pruebas de resultados y de experiencia. Un aumento de los inicios de sesión junto con un informe para el consejo que llega tarde es una señal de alarma. La respuesta correcta mejora la práctica conjunta en lugar de celebrar el número de inicios de sesión.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizar. Vuelva a abrir el registro del ticket para la revisión del valor del servicio de informes y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el resultado persiste: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y los recuentos actuales de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local remita a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta que consultó, la fecha y el campo que demostró el éxito, para que quien revise pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Ese hábito convierte una respuesta plausible en una prueba, y las pruebas son lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Realice una revisión del valor del servicio de informes que distinga la calidad del desarrollo del beneficio obtenido.
-
-1. Exprese en una frase el resultado que necesita el consumidor, incluidos los requisitos de plazo y confianza.
-2. Enumere las contribuciones del proveedor: calidad de los datos, orientación, rapidez de respuesta del soporte y avisos de cambios.
-3. Enumere las contribuciones del consumidor: aportaciones puntuales, comprobaciones acordadas e informes honestos de defectos.
-4. Compare los costes y riesgos de ambas partes, incluido el tiempo dedicado a correcciones manuales y la exposición a cifras incorrectas.
-5. Elija una solución alternativa que eliminar mediante cambios conjuntos, con una persona responsable por cada parte y una fecha.
-6. Vuelva a medir tras un ciclo mensual, usando la puntualidad del resultado y la eliminación de las hojas de cálculo como pruebas.
+1. **Tratar los casos de negocio del lanzamiento como hechos permanentes**: las necesidades de los usuarios evolucionan, las leyes cambian y la fiabilidad se degrada. El valor debe volver a contrastarse periódicamente frente a resultados, costes y riesgos actuales en lugar de asumirse según una presentación de hace dos años.
+2. **Equiparar alto volumen de inicios de sesión con alto valor**: las herramientas corporativas obligatorias producen mucho tráfico incluso cuando el personal desconfía de ellas. Un volumen creciente de accesos acompañado de hojas de cálculo privadas paralelas indica **uso cautivo**, no creación saludable de valor.
+3. **Ignorar el esfuerzo oculto del consumidor en el cálculo de costes**: las licencias de software y las facturas de nube aparecen con claridad en las facturas de TI, mientras que 25 horas mensuales de administrativos financieros tecleando y conciliando cifras quedan ocultas en nóminas departamentales. Una gobernanza fiel suma el esfuerzo del proveedor y del consumidor al juzgar el beneficio neto.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Reporting value diagnostic (shared provider + consumer record):
+- Target outcome:       One trusted monthly board pack delivered on schedule
+- Provider actions:     Publish formula lineage, fix export rounding, staff close-week support
+- Consumer actions:     Enforce T-2 input cutoff, retire private adjustment spreadsheets
+- Proof of value:       Zero conflicting totals and zero parallel spreadsheet packs for 2 cycles
 ```
 
-La revisión transforma la asignación de culpas en una lista de prácticas conjuntas. La calidad del desarrollo sigue siendo importante, pero es solo una de las contribuciones. La retirada de las hojas de cálculo se convierte en el indicador de éxito compartido, porque demuestra que los consumidores confían en el proceso cuando hay presión real y que el proveedor ha eliminado el motivo de la solución alternativa.
+### Cerrar la brecha de valor en la revisión mensual de informes
 
-| Elemento de valor | Parte del proveedor | Parte del consumidor |
-|---|---|---|
-| Beneficio | Capacidad fiable y orientación | Aplicación correcta en las decisiones |
-| Coste | Esfuerzo de desarrollo y soporte | Tiempo del personal y hábitos que deben cambiar |
-| Riesgo | Defectos y retrasos del proveedor | Datos tardíos o de mala calidad |
+Para pasar del simple cumplimiento de especificaciones al valor verificado, el propietario del servicio de analítica y el director financiero ejecutan un reajuste conjunto de dos ciclos anotado en el diagnóstico anterior:
 
-## Errores habituales
+- **Semana 1 (Transparencia y corrección de redondeos)**: El proveedor de analítica publica el linaje de fórmulas pulsable junto a cada métrica del consejo y corrige el desajuste de redondeo en la exportación CSV que antes provocaba ediciones manuales. Cada indicador muestra ahora su tabla origen de mayor, marca temporal de refresco y regla de redondeo directamente en la descripción emergente para que los gerentes dejen de dudar del origen de un subtotal.
+- **Semana 2 (Disciplina de entradas)**: Finanzas hace cumplir el corte T-2 entre los responsables regionales y señala de forma visible los asientos tardíos para que la falta de datos origen nunca se confunda con un defecto del panel. Un analista financiero designado verifica las reglas de mapeo de centros de coste antes de abrir la semana de cierre, asegurando códigos normalizados en lugar de texto libre.
+- **Puntos de control de Mes 1 y Mes 2**: Ambas partes comparan los totales del paquete final frente a las cifras oficiales del libro mayor y verifican el retiro de las hojas de cálculo paralelas de ajuste. El proveedor registra además tiempos de respuesta de soporte durante el cierre mientras Finanzas mide las horas ahorradas de conciliación manual. Solo tras dos cierres limpios consecutivos sin conciliación manual informa el propietario del restablecimiento del valor.
 
-- **Equiparar la entrega con el valor.** Cumplir una especificación puede dejar el resultado retrasado y generar desconfianza.
-- **Celebrar solo el uso.** Los inicios de sesión pueden indicar obligación, mientras que las hojas de cálculo privadas revelan pérdida de confianza.
-- **Culpar únicamente al proveedor.** Las aportaciones tardías del consumidor pueden destruir el valor de una plataforma sólida.
-- **Ignorar el coste para el consumidor.** El tiempo dedicado a correcciones manuales es un coste real, aunque las licencias sean baratas.
-- **Omitir el ciclo de retroalimentación.** Sin una revisión conjunta, cada parte repite el comportamiento que provoca la solución alternativa.
+### Diferenciar opciones similares del examen en itil-1.4
 
-## Enfoque del examen
+Las preguntas sobre valor y cocreación suelen contraponer la entrega unidireccional tradicional de TI frente a la responsabilidad compartida moderna. Utilice estos criterios para descartar distractores:
+- Descarte opciones que afirmen que el trabajo del proveedor termina cuando el software coincide con la especificación funcional inicial; el valor se juzga por resultados del consumidor durante el uso vivo.
+- Descarte opciones que empleen totales de acceso, vistas de página o ahorros brutos de licencia como prueba aislada de valor sin ponderar retrabajo manual, riesgo y experiencia.
+- Prefiera opciones que emparejen **acciones explícitas del proveedor** con **responsabilidades explícitas del consumidor** bajo un objetivo de resultado compartido.
 
-- Pondere el beneficio frente al coste y el riesgo en ambas partes de la relación.
-- Identifique las contribuciones del proveedor y del consumidor antes de atribuir responsabilidades.
-- Considere las soluciones alternativas como pruebas del valor obtenido, no como obstinación de los usuarios.
-- Exija pruebas de resultados en condiciones de presión habituales, no el entusiasmo del día del lanzamiento.
+:::predict Anticipe antes de comprobar: una nueva herramienta de gastos muestra un 98 % de adopción de inicios de sesión y redujo el gasto en licencias un 15 %, pero los administrativos financieros dedican ahora 40 horas extra al mes a corregir recibos mal clasificados porque los empleados encuentran confusas las pantallas de categorías. ¿Ha aumentado claramente el valor total?
+**No.** Un menor coste de licencia y la adopción obligatoria son solo métricas parciales. Al ponderar el coste oculto de retrabajo manual del consumidor, el retraso en aprobaciones y la mala experiencia frente al ahorro de licencia, el valor neto probablemente haya bajado hasta que mejoren tanto la guía del sistema como la práctica del consumidor.
+:::
 
-## Resumen
+:::warning Antipatrones frecuentes al evaluar el valor
+- **Confundir cumplimiento de especificación con valor**: entregar cada función solicitada a tiempo genera valor nulo si los consumidores siguen sin fiarse del resultado.
+- **Asignar el 100 % de responsabilidad al proveedor**: ignorar la calidad de entrada, plazos y hábitos de uso del consumidor rompe la cocreación.
+- **Ocultar costes laborales del consumidor**: las correcciones manuales en hojas de cálculo son costes organizativos reales aunque no figuren en la factura de TI.
+- **Celebrar métricas de uso obligatorio**: combine los recuentos de uso con puntualidad del resultado, tasas de error y eliminación de soluciones alternativas.
+:::
 
-- la revisión del valor de los informes: empiece por el resultado indicado, nombre a la persona responsable y compruebe el registro que demuestra el resultado.
-- **El valor combina beneficio, coste y riesgo**: el valor es el beneficio percibido de un resultado, ponderado frente a su coste y su riesgo.
-- **El valor se crea conjuntamente durante el uso**: la creación conjunta de valor significa que el proveedor y el consumidor contribuyen conjuntamente mientras se utiliza el servicio.
-- **El valor se evalúa con el tiempo, no en el lanzamiento**: las evaluaciones del valor caducan.
-- **El uso sin resultados es una prueba débil**: un uso elevado puede indicar dependencia, obligación o falta de alternativas.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la prueba quede anotada en el registro.
+:::exam-lens Puntos de control del objetivo itil-1.4 de ITIL Foundation (Version 5)
+- Evalúe el **valor** ponderando el **beneficio/resultado** percibido frente a **coste**, **riesgo** y **experiencia** en ambos lados, proveedor y consumidor.
+- Identifique explícitamente la **cocreación de valor**: busque aportaciones activas exigidas tanto al proveedor como al consumidor durante el uso real.
+- Rechace las respuestas que tratan la entrega técnica del lanzamiento o los accesos brutos como prueba aislada de valor continuo.
+:::

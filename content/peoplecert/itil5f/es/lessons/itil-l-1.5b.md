@@ -1,92 +1,106 @@
 ---
 id: itil-l-1.5b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: es
-title: Clientes, usuarios, patrocinadores y socios
-summary: Distinguir entre cliente, usuario, patrocinador y socio al tomar decisiones
-  sobre las relaciones de servicio.
+title: "Clientes, usuarios, patrocinadores y socios"
+summary: "Distinga cliente, usuario, patrocinador y socio en las decisiones de relaciones de servicio."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Disputa sobre computación de investigación universitaria
+Una universidad opera un servicio de computación de alto rendimiento utilizado a diario por investigadores de doctorado, financiado con presupuestos de facultad, patrocinado por el Vicerrectorado Adjunto y co-operado con un socio externo de nube. Para recortar el gasto trimestral, la dirección reduce las cuotas de almacenamiento de un día para otro. El patrocinador aplaude el ahorro presupuestario, los doctorandos pierden simulaciones activas y compran almacenamiento personal en la nube sin autorización, y el socio externo señala el incumplimiento de una cláusula de compromiso mínimo. Separar las voces de **cliente**, **usuario**, **patrocinador** y **socio** resulta esencial antes de tomar cualquier decisión de compromiso.
+:::
 
-Una universidad implanta un servicio de computación para investigación que utilizan los doctorandos, que se financia con los presupuestos de las facultades, que patrocina el vicerrector adjunto y que se presta con un socio externo de servicios en la nube. Un cambio en la cuota de almacenamiento satisface al patrocinador, enfada a los usuarios intensivos y vulnera una cláusula de asistencia del socio que nadie leyó en voz alta. El responsable del servicio debe distinguir quién paga, quién utiliza, quién decide y quién presta el servicio, porque en la revisión del incidente se mezclan continuamente todas esas voces en una reunión tensa donde nadie asume una decisión.
+## Dividir el lado del consumidor: Cliente, Usuario y Patrocinador
 
-## Qué necesita saber
+«Consumidor del servicio» es un término paraguas que abarca tres roles diferenciados cuyas prioridades a menudo chocan en organizaciones grandes:
 
-### El cliente, el usuario y el patrocinador desempeñan funciones distintas
+| Rol consumidor | Ejemplo universitario | Enfoque principal | Autoridad típica de decisión |
+|---|---|---|---|
+| **Usuario (User)** | Investigadores de doctorado ejecutando simulaciones | Realización de tareas diarias, velocidad, fiabilidad y claridad | Usa el servicio, informa experiencia y adopta o crea soluciones alternativas |
+| **Cliente (Customer)** | Responsables de presupuesto de facultad que definen requisitos | Requisitos del servicio y resultados frente al gasto total | Define requisitos, selecciona ofertas y aprueba financiación departamental |
+| **Patrocinador (Sponsor)** | Vicerrectorado Adjunto impulsando TI de investigación | Alineación estratégica, riesgo institucional y retorno de inversión | Autoriza el presupuesto global e impulsa el compromiso organizativo |
 
-El usuario utiliza el servicio directamente y experimenta su calidad al realizar cada tarea. El cliente es la organización o el grupo que selecciona y financia el servicio, y evalúa su valor desde la perspectiva presupuestaria. El patrocinador impulsa la inversión y asume la responsabilidad organizativa de la decisión de seguir adelante. En una organización pequeña, una persona puede desempeñar los tres papeles. Sin embargo, en las organizaciones grandes suelen estar separados, y los escenarios del examen aprovechan deliberadamente esa distinción.
+Observe cómo **la influencia de compra difiere de la experiencia de uso**. Un recorte de cuota que complace al **patrocinador** en una diapositiva financiera puede destruir igualmente los resultados diarios del **usuario**, provocando gasto en TI en la sombra que borra el ahorro aparente. Cuando los doctorandos pierden simulaciones activas de la noche a la mañana, no aceptan pasivamente una investigación más lenta: pasan tarjetas de laboratorio para contratar cubos externos no autorizados, generando exposición de seguridad y gobernanza de datos además de costes duplicados. Una gobernanza eficaz expone ambas visiones abiertamente para que el **propietario del servicio** responsable diseñe mitigaciones para el usuario (niveles de archivo, ventanas de gracia para finalizar trabajos y aviso de migración a 30 días) antes de aplicar cambios presupuestarios.
 
-Pregúntese a quién corresponde la opinión que describe el escenario. Tanto la queja de un usuario por la lentitud como la preocupación de un cliente por el coste total pueden ser válidas, aunque requieran acciones distintas.
+En la práctica, separar estas tres voces del consumidor evita tres fallos frecuentes de decisión:
+- **Recortes de coste sin protección del flujo de trabajo**: Los patrocinadores aprueban una reducción porcentual mientras nadie diseña cómo migrar con seguridad trabajos en curso.
+- **Sobredimensionamiento funcional sin precio**: Los usuarios piden rendimiento premium sin alineación presupuestaria del cliente, dejando a los departamentos incapaces de sostener la operación.
+- **Falta de comunicación de transición**: Los clientes firman cambios de política con TI, mientras que los usuarios diarios se enteran del cambio cuando se rompe un flujo en vivo.
 
-### Los socios y los proveedores prestan apoyo con condiciones distintas
+## Suministradores frente a Socios en el lado externo
 
-Un proveedor proporciona bienes o servicios en virtud de un contrato con entregables definidos. Un socio trabaja en una relación de colaboración más estrecha para lograr un resultado compartido, a menudo con planificación conjunta y riesgos compartidos. Esta distinción afecta a las vías de escalamiento, la transparencia y los derechos de cambio. Tratar a un socio como a un proveedor distante dificulta la resolución conjunta de problemas, mientras que tratar a un proveedor como a un socio puede generar compromisos sin financiación.
+No toda organización externa opera bajo el mismo modelo de gobernanza:
 
-Busque indicios en el lenguaje contractual del escenario. Los entregables definidos y las penalizaciones indican condiciones propias de un proveedor. Los objetivos y la planificación compartidos indican una relación de colaboración. La acción adecuada depende del tipo de relación real.
+- **Suministrador (Supplier)**: entrega bienes o servicios claramente acotados frente a un contrato formal con especificaciones, entregables y penalizaciones de nivel de servicio definidas (por ejemplo, suministro estándar de portátiles o circuitos de red normalizados). Los cambios se gobiernan principalmente mediante notas de cambio contractual y créditos de SLA.
+- **Socio (Partner)**: colabora estrechamente con la organización hacia un **resultado de negocio compartido**, implicando normalmente planificación conjunta, transparencia compartida de hoja de ruta y cláusulas de riesgo o gobernanza compartida (por ejemplo, un socio estratégico de nube científica que codiseña la arquitectura del clúster, capacidad de ráfaga y controles de residencia de datos).
 
-### El énfasis en cada papel cambia a lo largo del ciclo de vida
+Tratar a un **socio** estratégico como a un suministrador puramente transaccional desperdicia la resolución conjunta de problemas y arriesga incumplir cláusulas de preaviso o compromiso mínimo. A la inversa, tratar a un **suministrador** acotado como a un socio sin límites crea expectativas informales que nadie financió en el contrato. Antes de anunciar cualquier cambio de cuota, nivel o arquitectura, el propietario del servicio revisa los plazos de preaviso contractual y deberes conjuntos de gobernanza con Compras y el responsable de cuenta del socio.
 
-Las mismas personas pueden desempeñar los papeles de patrocinador, cliente y usuario, pero el énfasis cambia con el tiempo. Durante la inversión, el patrocinador y el cliente predominan en las decisiones sobre financiación y requisitos. Durante la operación, predominan los usuarios a través de su experiencia, adopción y comentarios. Los socios y proveedores mantienen sus respectivas posiciones contractuales en todo momento. La gestión de relaciones adapta sus foros y métricas al énfasis del momento, en lugar de tratar la relación como algo invariable desde la fecha de firma.
+## Variación del peso de los roles a lo largo del ciclo de vida del servicio
 
-Relacione el papel predominante con la fase del ciclo de vida. Las preguntas sobre financiación corresponden a los patrocinadores; las preguntas sobre el valor cotidiano, a los usuarios.
+Las mismas personas ocupan estos roles todo el año, pero su peso operativo cambia según la fase del ciclo de vida:
 
-### Influir en la compra no equivale a tener experiencia de uso
-
-Los patrocinadores y los clientes determinan la demanda, la financiación y los criterios de aceptación. Los usuarios determinan el valor mediante su práctica diaria y sus comentarios. Una decisión que satisface al patrocinador pero dificulta las tareas de los usuarios acabará dando lugar a soluciones alternativas, compras al margen o una baja adopción. Por ello, la gestión de relaciones reúne evidencias de ambos niveles y explicita las concesiones cuando entran en conflicto, en vez de dejar que quien controle el presupuesto y alce más la voz decida sobre la experiencia de uso.
-
-Cuando la satisfacción del patrocinador entra en conflicto con la experiencia de los usuarios, busque la opción que exponga ambas métricas y asigne la decisión sobre la concesión a la persona responsable. Pasar por alto a los usuarios sin comunicarlo propicia problemas de adopción.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket correspondiente a las partes interesadas del servicio de computación para investigación y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persista, además del resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio erróneo pueden superar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local remita a la versión nueva y no a una copia descargada que ya no tenga responsable. Anote la fuente exacta consultada, la fecha y el campo que confirmó el resultado, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y los exámenes premian la evidencia cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, el alcance y la limitación indicados.
-
-## Cómo funciona en la práctica
-
-Prepare el registro de decisiones de las partes interesadas para el cambio de la cuota de almacenamiento, de modo que cada papel quede reflejado según sus responsabilidades.
-
-1. Registre el impacto para los usuarios en términos de tareas, e indique los grupos afectados y las soluciones alternativas que utilizan.
-2. Registre el efecto en los costes para el cliente y la justificación del patrocinador en términos presupuestarios.
-3. Indique qué cláusula del socio afecta al cambio y qué consentimiento o aviso exige.
-4. Asigne la decisión sobre la concesión al responsable del servicio designado, con visibilidad para el patrocinador.
-5. Elija medidas de mitigación para los usuarios antes de la fecha del cambio, no después de que las quejas alcancen su punto máximo.
-6. Publique el registro para que en las revisiones posteriores pueda saberse qué criterio de cada papel motivó la decisión.
+1. **Fase de estrategia e inversión**: Los roles de **Patrocinador** y **Cliente** dominan las decisiones sobre financiación, prioridades y criterios de aceptación.
+2. **Fase de diseño y transición**: **Cliente**, **representantes de Usuarios** y **Socios** dan forma a flujos de trabajo, cláusulas de preaviso y comprobaciones de preparación.
+3. **Operación en vivo y mejora**: Los **Usuarios** aportan la evidencia diaria más elocuente mediante adopción, patrones de defectos y soluciones alternativas, mientras **Cliente** y **Patrocinador** evalúan si el valor continuo justifica mantener el gasto.
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+Stakeholder trade-off record (Research Storage Quota Change):
+- Users (Doctoral researchers):  Active runs interrupted -> requires 30-day archive migration path
+- Customer (Faculties):          Needs predictable per-lab storage chargeback tiers
+- Sponsor (Deputy VC):           Requires 12% quarterly storage cost reduction
+- Partner (Cloud provider):      Minimum-commit clause requires 45-day notice before tier drop
+- Accountable Owner:             Research Service Owner coordinates phased rollout with zero job loss
 ```
 
-El registro evita que se confundan los papeles durante una revisión tensa. La satisfacción del patrocinador sigue siendo una evidencia válida, pero no puede anular que los usuarios no puedan realizar sus tareas solo porque se exprese con más fuerza. Se leen las condiciones del socio antes de asumir compromisos. El responsable designado puede decidir abiertamente qué se prioriza y financiar medidas de mitigación mientras los usuarios aún confían en el servicio.
+### Resolver la disyuntiva universitaria de almacenamiento sin dañar investigación ni contratos
 
-| Papel | Evalúa según | Derecho de decisión habitual |
-|---|---|---|
-| Usuario | Realización de tareas y experiencia | Informa, adopta y busca soluciones alternativas |
-| Cliente | Valor de los resultados frente al coste | Selecciona y financia el servicio |
-| Patrocinador | Adecuación estratégica y responsabilidad | Impulsa la inversión |
-| Socio | Condiciones para lograr resultados conjuntos | Da su consentimiento conforme a las condiciones de colaboración |
+Utilizando el registro de compensaciones anterior, el Propietario del Servicio de Investigación secuencia el cambio de cuota en cuatro pasos concretos en lugar de ejecutar un recorte nocturno:
+1. **Verificar primero las cláusulas contractuales del socio**: Confirme el preaviso de 45 días en la cláusula de compromiso mínimo en la nube para que la universidad no active una penalización evitable que anule el ahorro objetivo del 12 %.
+2. **Proteger las cargas activas de usuario**: Introduzca un nivel de archivo frío y dé a los doctorandos una ventana de migración de 30 días con reglas automáticas de protección de trabajos para que las simulaciones en curso terminen sin cortes.
+3. **Alinear reglas de cargo a clientes**: Acuerde tramos predecibles de cuota por laboratorio con los responsables presupuestarios de facultad para que los grupos con mayor uso paguen el crecimiento de forma justa sin sorprender a laboratorios pequeños.
+4. **Verificar reducción de TI en la sombra**: Supervise gastos externos no autorizados en nube y tickets de soporte durante los dos trimestres siguientes para demostrar que el ahorro se mantuvo sin perjudicar la producción científica.
 
-## Errores habituales
+### Por qué la confusión de roles escala conflictos presupuestarios y con proveedores
 
-- **Dejar que quien paga hable en nombre de los usuarios.** La aprobación presupuestaria no demuestra que las tareas cotidianas se realicen correctamente.
-- **Dejar que los usuarios decidan por sí solos sobre las concesiones presupuestarias.** La experiencia importa, pero las decisiones de financiación corresponden a los papeles del cliente.
-- **Ignorar las cláusulas del socio.** Las condiciones de colaboración también contienen reglas vinculantes sobre avisos y consentimientos.
-- **Confundir al patrocinador con el responsable del servicio.** El patrocinador financia la decisión; el responsable del servicio asume el riesgo operativo.
-- **Ocultar los conflictos.** Las concesiones que no se registran reaparecen más adelante como fallos de adopción y gastos al margen.
+Cuando un único directivo actúa desde el rol de Patrocinador sin revisar impactos sobre Cliente y Usuario, los objetivos de coste se vuelven directrices frágiles. En el caso universitario, el Vicerrectorado Adjunto ve un ahorro del 12 % en una diapositiva trimestral, mientras los Clientes de facultad ven retrasarse plazos de becas y los Usuarios de doctorado eluden por completo la gobernanza del campus. Entretanto, el Socio en la nube invoca el preaviso de 45 días sobre compromisos mínimos, convirtiendo un recorte nocturno descoordinado en una disputa contractual. Registrar las cuatro perspectivas en un documento compartido de compromisos antes de ejecutar cambios de cuota o nivel mantiene sincronizados la disciplina financiera, la continuidad investigadora y los deberes con el socio bajo el Propietario del servicio.
 
-## Enfoque del examen
+### Diferenciar opciones similares del examen en itil-1.5b
 
-- Distinga entre usuario, cliente, patrocinador y proveedor o socio antes de valorar las evidencias.
-- Relacione cada criterio del escenario con el papel autorizado para expresarlo.
-- Exponga explícitamente los conflictos entre el patrocinador y los usuarios, y asigne la responsabilidad de decidir qué se prioriza.
-- Compruebe las condiciones de colaboración o de suministro antes de comprometer fechas para los cambios.
+Cuando los escenarios evalúan roles de partes interesadas en cadenas complejas de financiación y entrega, aplique tres comprobaciones rápidas:
+- Separe **Usuario** (realiza tareas diarias), **Cliente** (define requisitos y paga desde presupuesto departamental) y **Patrocinador** (autoriza la inversión global y dirección estratégica).
+- Separe **Suministrador** (entregables acotados por contrato) de **Socio** (planificación compartida, riesgo compartido y responsabilidad conjunta de resultado).
+- Rechace respuestas donde la firma presupuestaria de un Cliente o Patrocinador baste por sí sola sin comprobar el impacto en tareas del Usuario ni las cláusulas de preaviso del Socio bajo el Propietario responsable.
 
-## Resumen
+:::predict Anticipe antes de comprobar: un responsable presupuestario de facultad (**cliente**) aprueba eliminar el soporte nocturno por chat en vivo para ahorrar dinero, sin consultar a los investigadores de doctorado (**usuarios**) que ejecutan trabajos nocturnos en el clúster. Dos meses después, los investigadores comienzan a comprar créditos externos de cálculo con tarjetas del laboratorio. ¿Qué error de gobernanza ocurrió?
+**La autoridad de compra prevaleció sobre la experiencia del usuario sin un plan explícito de compromiso o mitigación.** El cliente ostenta autoridad presupuestaria, pero ignorar la realidad de las tareas del usuario impulsa soluciones alternativas en la sombra que debilitan tanto el control de costes como la gobernanza.
+:::
 
-- el registro de las partes interesadas del servicio de computación para investigación: parta del resultado indicado, nombre a la persona responsable y compruebe el registro que acredita el resultado.
-- **El cliente, el usuario y el patrocinador desempeñan funciones distintas**: El usuario utiliza el servicio directamente y experimenta su calidad al realizar cada tarea.
-- **Los socios y los proveedores prestan apoyo con condiciones distintas**: Un proveedor proporciona bienes o servicios en virtud de un contrato con entregables definidos.
-- **El énfasis en cada papel cambia a lo largo del ciclo de vida**: Las mismas personas pueden desempeñar los papeles de patrocinador, cliente y usuario, pero el énfasis cambia con el tiempo.
-- **Influir en la compra no equivale a tener experiencia de uso**: Los patrocinadores y los clientes determinan la demanda, la financiación y los criterios de aceptación.
-- Cierre el ticket solo cuando una comprobación reciente confirme que se ha alcanzado el objetivo y la evidencia conste en el registro.
+:::warning Trampas al mezclar roles en decisiones de gobernanza
+- **Dejar que quien paga hable por los usuarios diarios**: la aprobación ejecutiva o presupuestaria nunca demuestra que las tareas reales de usuario sigan funcionando.
+- **Permitir que los usuarios comprometan presupuestos por su cuenta**: la frustración del usuario es evidencia vital, pero las decisiones de financiación pertenecen a los roles de cliente y patrocinador.
+- **Ignorar cláusulas vinculantes del socio**: las alianzas colaborativas siguen incluyendo reglas contractuales de preaviso, capacidad y consentimiento que deben verificarse antes de anunciar fechas.
+- **Fundir Patrocinador y Propietario del servicio**: el patrocinador impulsa la financiación; el propietario del servicio gestiona el riesgo operativo y las compensaciones equilibradas.
+:::
+
+:::exam-lens Puntos de control de partes interesadas del objetivo itil-1.5 de ITIL Foundation (Version 5)
+- Distinga **Usuario** (consume a diario), **Cliente** (define requisitos y paga) y **Patrocinador** (autoriza presupuesto e impulsa inversión estratégica).
+- Separe **Suministrador** (entregables definidos por contrato) de **Socio** (planificación conjunta colaborativa y responsabilidad compartida de resultado).
+- Cuando metas de ahorro del patrocinador choquen con la experiencia de usuario, elija la respuesta que expone ambos conjuntos de evidencias, verifica cláusulas de socios y sitúa el compromiso y mitigación bajo el propietario responsable.
+:::

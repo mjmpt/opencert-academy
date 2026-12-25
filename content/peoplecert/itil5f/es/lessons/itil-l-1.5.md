@@ -1,92 +1,112 @@
 ---
 id: itil-l-1.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: es
-title: Relaciones de servicio y funciones de las partes interesadas
-summary: Explique las relaciones de servicio y las funciones que asumen la responsabilidad
-  dentro de ellas.
+title: "Relaciones de servicio y roles de las partes interesadas"
+summary: "Explique las relaciones de servicio y los roles que asumen responsabilidad dentro de ellas."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Auditoría de TI en clínicas tras una fusión
+Un grupo hospitalario fusionó tres clínicas regionales en una organización compartida de servicios de TI. Seis meses después, los superusuarios de las clínicas siguen evitando el centro de servicio para llamar directamente a su técnico local preferido, Finanzas pregunta quién autorizó un cambio arriesgado de base de datos en fin de semana que retrasó las citas del lunes y un proveedor externo culpa a un «retraso contractual» sin nombre ni rastro documental. Antes de que otro cambio de fin de semana afecte la agenda de pacientes, la dirección del servicio debe asignar **roles de partes interesadas** con responsabilidad clara dentro de la relación de servicio.
+:::
 
-Un grupo hospitalario fusiona los equipos de TI de tres clínicas en una única organización de servicios. El superusuario de cada clínica sigue llamando a su técnico de confianza, el responsable financiero pregunta quién aceptó un cambio arriesgado durante el fin de semana y el gestor de cuenta de un proveedor insiste en que el gestor del contrato causó un retraso que nadie puede rastrear. La nueva directora de servicios necesita que las funciones estén claras y resistan la presión: quién presta el servicio, quién lo consume, quién lo patrocina, quién lo suministra y quién responde del resultado cuando una decisión afecta a todos los grupos a la vez.
+## Cómo conectan las relaciones de servicio los roles en un flujo de valor
 
-## Lo que necesita saber
+Una **relación de servicio** es la cooperación continua entre un **proveedor de servicio** y un **consumidor de servicio** (a menudo respaldada por equipos internos, **suministradores** y **socios**) para cocrear valor mediante la provisión del servicio, el consumo del servicio y la gestión de relaciones.
 
-### Una relación de servicio conecta funciones en un mismo flujo
+Las relaciones saludables se gestionan de forma activa como cualquier activo organizativo. Tras una fusión como la consolidación de las tres clínicas, los hábitos antiguos persisten: superusuarios siguen llamando a contactos personales, gerentes solicitan ajustes de base de datos en fin de semana de forma informal y proveedores externos operan según cláusulas estrechas de hardware asumiendo que otro responde por la estabilidad de la agenda. Cuando expectativas, autoridad de riesgo y rutas de escalado quedan sin escribir, los canales paralelos personales reemplazan a los flujos oficiales y nadie puede explicar quién aceptó el riesgo tras un incidente.
 
-Una relación de servicio conecta a un proveedor de servicios, un consumidor del servicio y, a menudo, a proveedores y socios que respaldan la oferta. El valor fluye cuando cada función cumple su parte y la información circula entre ellas. La relación se gestiona como un activo y un riesgo: la confianza y el conocimiento crecen con una buena gestión, mientras que la opacidad y las soluciones alternativas se acumulan cuando se descuida. Los fallos en las relaciones suelen manifestarse primero como decisiones lentas y falta de pruebas.
+Establecer una gobernanza clara de relaciones resuelve tres problemas a la vez:
+1. **Elimina canales paralelos de soporte**: Todos los incidentes y cambios fluyen por vías de servicio registradas para que las interrupciones recurrentes se conviertan en datos de tendencia visibles y no en favores privados.
+2. **Vincula la aceptación del riesgo a una responsabilidad nominativa**: Cada vez que un cambio de fin de semana o una solución temporal introduce riesgo operativo o de cumplimiento, un único rol responsable aprueba y firma la decisión.
+3. **Separa la entrega del suministrador de la propiedad del resultado**: Los vendedores externos responden por sus entregables contratados, mientras que el proveedor interno responde por ensamblar una experiencia de agenda clínica segura y fiable.
 
-Ante un escenario, enumere las funciones presentes y la contribución que corresponde a cada una. La mayoría de los problemas en las relaciones se explican por contribuciones ausentes, no por malas intenciones.
+## Roles principales de partes interesadas y límites de decisión
 
-### Las funciones de las partes interesadas tienen deberes distintos
+Una misma persona puede desempeñar más de un papel en una clínica pequeña, pero dejar por escrito **qué rol** tiene autoridad para cada acción evita decisiones sin trazabilidad:
 
-Los consumidores utilizan el servicio y evalúan los resultados. Los proveedores prestan y respaldan el servicio. Los suministradores aportan bienes o servicios en virtud de un acuerdo. Los patrocinadores financian y asumen la responsabilidad a nivel organizativo. Las funciones de relación con el negocio hacen de enlace entre el proveedor y el consumidor, mientras que los propietarios del servicio responden de los resultados de un servicio concreto. Una persona puede desempeñar varias funciones, pero confundirlas por escrito dificulta rastrear las decisiones.
+| Rol de parte interesada | Deber principal en la relación | Límite de autoridad | Confusión frecuente que debe evitarse |
+|---|---|---|---|
+| **Consumidor del servicio** | Usa el servicio, aporta entradas operativas y juzga resultados logrados | Informa sobre experiencia e impacto en resultados | Suponer que todo consumidor tiene también firma presupuestaria |
+| **Proveedor del servicio** | Construye, opera y soporta las capacidades del servicio | Entrega conforme a ofertas y niveles de servicio acordados | Suponer que los técnicos pueden aceptar unilateralmente riesgo clínico |
+| **Suministrador** | Aporta hardware, software o soporte especialista bajo contrato | Ejecuta entregables contractuales definidos e informa defectos | Tratar a un vendedor contratado como propietario del resultado integral |
+| **Patrocinador (Sponsor)** | Autoriza el presupuesto e impulsa la inversión estratégica a nivel directivo | Aprueba financiación y alcance estratégico | Esperar que el patrocinador ejecutivo gestione el riesgo operativo diario |
+| **Propietario del servicio (Service Owner)** | Asume responsabilidad integral por resultado y riesgo operativo de un servicio concreto | Acepta soluciones temporales operativas y autoriza compromisos de riesgo | Dejar que la aceptación de riesgo se diluya en chats informales |
+| **Rol de relación de negocio** | Traduce entre restricciones del proveedor y prioridades del consumidor | Facilita revisiones de servicio, alineación de demanda y planes conjuntos de mejora | Convertir las revisiones en sesiones unilaterales de defensa de SLA |
 
-Asocie cada acción de un escenario con la función autorizada para llevarla a cabo. Un suministrador puede informar de un defecto, pero solo el propietario del servicio designado puede aceptar una solución alternativa que cambie el riesgo para el consumidor.
+## Gestionar activamente intereses divergentes
 
-### La gestión de las relaciones equilibra intereses divergentes
+Las distintas partes interesadas optimizan naturalmente aspectos diferentes: los proveedores cuidan el esfuerzo operativo y la estabilidad, los consumidores impulsan resultados más rápidos y menor fricción, y los patrocinadores protegen el retorno de la inversión. Esos intereses coinciden en parte, aunque rara vez se alinean por sí solos.
 
-Los proveedores optimizan el margen y el esfuerzo. Los consumidores optimizan los resultados y los costes. Los patrocinadores optimizan la rentabilidad de la inversión. Estos intereses se solapan, pero rara vez coinciden, por lo que las relaciones requieren una gestión activa: revisiones del servicio, diálogo sincero sobre el rendimiento y planes de mejora conjuntos. La gestión de las relaciones hace aflorar los conflictos pronto, antes de que se conviertan en disputas contractuales o en una desvinculación silenciosa. En las relaciones colaborativas, las partes planifican juntas y comparten la responsabilidad de los resultados. Esto solo funciona cuando cada parte puede expresar sus limitaciones con claridad.
-
-Busque revisiones, planes conjuntos y conversaciones abiertas sobre las limitaciones como indicios de una relación gestionada. El silencio suele indicar que las divergencias no se están gestionando.
-
-### La gestión de las relaciones es un trabajo activo
-
-Las buenas relaciones requieren acuerdos explícitos, revisiones periódicas, escalados sinceros y medidas compartidas. Las expectativas sobre resultados, costes, riesgos y periodicidad de las revisiones deben quedar registradas, no depender de la memoria personal. Cuando cambian las expectativas, también debe actualizarse el registro de la relación. Esta gestión activa evita que cada parte mantenga su propia versión de la verdad y que las reuniones se conviertan en negociaciones sobre los hechos.
-
-Prefiera una periodicidad breve de revisión y pruebas compartidas de los resultados a una representación anual del contrato. Las pequeñas correcciones frecuentes cuestan menos que descubrir una vez al año que cada parte entendía algo distinto.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizarse. Vuelva a abrir el registro de la incidencia para consultar el mapa de funciones de las clínicas fusionadas y compare el valor anterior, la acción realizada y el valor posterior en los mismos campos. Compruebe tanto la persistencia como el resultado inmediato: una configuración guardada en el lugar equivocado, una función asignada al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una comprobación superficial y fallar en la siguiente auditoría o incidencia. Compruebe también los elementos relacionados. Si se ha modificado un registro de proveedor, confirme que el registro del consumidor del servicio sigue apuntando al contrato vigente. Si se ha modificado un mapa de flujo de valor, confirme que el propietario y los recuentos actuales de pasos siguen coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunta a la nueva versión y no a una copia descargada que ya no tiene propietario. Anote la fuente exacta que consultó, la fecha y el campo que confirmó el resultado, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en pruebas, y las pruebas son lo que se valora en las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la limitación indicados.
-
-## Cómo funciona en la práctica
-
-Prepare el mapa de funciones del servicio de las clínicas fusionadas y compárelo con el cambio del fin de semana que está en disputa.
-
-1. Enumere una sola vez cada grupo como consumidor, proveedor, suministrador, patrocinador o propietario del servicio para este servicio.
-2. Escriba la contribución mensual que corresponde a cada función, incluida la información y las decisiones.
-3. Identifique al propietario del servicio que acepta el riesgo para el consumidor en los cambios y las soluciones alternativas.
-4. Registre quién financia, quién suministra y a quién hay que consultar antes de realizar trabajos durante el fin de semana.
-5. Establezca la periodicidad de las revisiones y las medidas compartidas de resultados que consultarán ambas partes.
-6. Publique el mapa en el registro del servicio y vincule a él la decisión sobre el cambio en disputa.
+Una **gestión activa de relaciones** saca a la luz las tensiones a tiempo mediante:
+- **Revisiones de servicio breves y recurrentes** que analizan evidencias compartidas de resultado en lugar de ceremonias contractuales anuales.
+- **Registros explícitos de aceptación de riesgo** que nombran al Propietario del servicio que aprobó una solución temporal o ventana de cambio en fin de semana.
+- **Registros de relación publicados** actualizados cada vez que cambia el alcance clínico, un contrato de proveedor o un contacto clave, poniendo fin a «versiones privadas de la verdad».
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+Merged clinic scheduling service role map:
+- Service:        Clinic Workplace & Patient Scheduling Support
+- Consumer:       Regional clinic staff and clinic practice managers
+- Provider:       Merged Hospital IT Service Organization
+- Suppliers:      Network carrier and medical workstation vendor
+- Sponsor:        Chief Operating Officer (authorizes annual funding)
+- Service Owner:  Clinical Systems Service Owner (sole authority to accept operational change risk)
+- Review cadence: Bi-weekly shared outcome review + logged weekend change sign-offs
 ```
 
-El mapa pone fin a la costumbre de acudir al técnico de confianza porque deja visible la vía de responsabilidad. Las conversaciones informales siguen siendo útiles para pedir consejo, pero las decisiones se tramitan mediante funciones designadas. La pregunta financiera sobre el cambio del fin de semana obtiene una respuesta rastreable porque la aceptación del riesgo corresponde a una función, no a quien estuviera presente en la reunión.
+### Auditar el mapa de roles tras la fusión antes del siguiente cambio en fin de semana
 
-| Función | Contribución principal | Confusión habitual |
-|---|---|---|
-| Consumidor | Utiliza el servicio y evalúa el resultado | Se confunde con quien lo financia |
-| Proveedor | Presta y respalda el servicio | Se confunde con quien acepta el riesgo |
-| Suministrador | Aporta los elementos contratados | Se confunde con el propietario del servicio |
-| Propietario del servicio | Responde del resultado y de las decisiones sobre riesgos | Queda diluido entre quienes prestan ayuda |
+Para comprobar que el mapa de roles funciona bajo presión real en lugar de quedar como un organigrama en la pared, el director de servicio ejecuta tres comprobaciones operativas antes de la siguiente ventana programada de mantenimiento de base de datos:
 
-## Errores habituales
+1. **Comprobación de cumplimiento de canales**: Revise las dos últimas semanas de tickets de las clínicas y confirme que las peticiones de superusuarios entraron por el centro de servicio y no al teléfono móvil del técnico local. Cualquier solicitud por canal paralelo se registra retroactivamente y se orienta al ingreso estándar.
+2. **Trazabilidad de cambio y firma de riesgo**: Inspeccione el próximo ticket de mantenimiento en fin de semana para verificar que conste el impacto en citas del lunes por la mañana, el tiempo de reversión y la firma de aceptación de riesgo operativo por el **Propietario de Sistemas Clínicos** (no por un técnico ni por un representante de proveedor).
+3. **Alineación de límites con suministradores**: Confirme que el fabricante de estaciones médicas y el operador de red disponen de contactos escritos de escalado y expectativas de respuesta ligadas al orden del día quincenal, eliminando excusas ambiguas de «retraso contractual».
 
-- **Permitir que las relaciones personales sustituyan a las funciones.** Acudir siempre a los mismos contactos dificulta la supervisión y deja sin pruebas.
-- **Confundir al suministrador con el proveedor.** Los elementos contratados no responden del resultado para el consumidor.
-- **Ocultar quién acepta el riesgo.** Las decisiones de fin de semana requieren una función designada que haya aceptado el riesgo para el consumidor.
-- **No dejar por escrito las expectativas.** Las versiones privadas de la verdad afloran como disputas durante las incidencias.
-- **Revisar solo una vez al año.** La desviación gradual se vuelve costosa antes de que la revisión anual la detecte.
+Cuando el director de operaciones (patrocinador), gerentes de clínica (consumidores), Propietario de Sistemas Clínicos (responsabilidad del proveedor) y vendedores (suministradores) actúan dentro de su autoridad definida, el mantenimiento de fin de semana deja de generar sorpresas el lunes.
 
-## Enfoque del examen
+### Evitar los tres fallos relacionales más frecuentes tras una fusión
 
-- Enumere las funciones de proveedor, consumidor, suministrador, patrocinador y propietario antes de valorar cualquier acción.
-- Asigne la aceptación del riesgo a la función de propietario del servicio, no a quien hable más alto.
-- Trate los registros de las relaciones como activos gestionados con periodicidad de revisión y medidas compartidas.
-- Descarte las decisiones tomadas por canales informales cuando el escenario haga hincapié en la trazabilidad.
+Las organizaciones de servicio fusionadas rara vez fallan por falta de capacidad técnica; fallan cuando los hábitos informales heredados chocan con la nueva gobernanza compartida. Tres salvaguardas prácticas cierran esas brechas de inmediato:
+- **Retirar con transparencia las vías directas a técnicos**: Combine una sesión informativa de 15 minutos en clínicas con un formulario urgente de un solo clic para que los superusuarios reciban ayuda oficial más rápido que llamando a móviles personales.
+- **Exigir registros visibles de traspaso a suministradores**: Requiera que el proveedor de estaciones y el operador de red anoten cada marca de despacho y estado de defecto dentro del sistema compartido de tickets en lugar de usar hilos privados de correo.
+- **Publicar una matriz de autoridad de una página**: Indique con claridad qué cambios puede aplicar un técnico bajo criterios estándar preaprobados frente a qué compromisos de riesgo operativo exigen firma escrita del Propietario del servicio.
 
-## Resumen
+### Diferenciar opciones similares del examen en itil-1.5
 
-- el mapa de funciones de las clínicas fusionadas Empiece por el resultado indicado, identifique al propietario y compruebe el registro que demuestra el resultado.
-- **Una relación de servicio conecta funciones en un mismo flujo**: Una relación de servicio conecta a un proveedor de servicios, un consumidor del servicio y, a menudo, a proveedores y socios que respaldan la oferta.
-- **Las funciones de las partes interesadas tienen deberes distintos**: Los consumidores utilizan el servicio y evalúan los resultados.
-- **La gestión de las relaciones equilibra intereses divergentes**: Los proveedores optimizan el margen y el esfuerzo.
-- **La gestión de las relaciones es un trabajo activo**: Las buenas relaciones requieren acuerdos explícitos, revisiones periódicas, escalados sinceros y medidas compartidas.
-- Cierre la incidencia solo cuando una nueva comprobación confirme que se ha cumplido el objetivo y las pruebas estén anotadas en el registro.
+Las preguntas sobre relaciones de servicio comprueban si usted atribuye la autoridad al rol exacto de ITIL que la ostenta:
+- Asigne **autorización presupuestaria y patrocinio estratégico** al **Patrocinador**, **uso diario y reporte de resultados** a los **Consumidores**, y **entrega de componentes contratados** a los **Suministradores**.
+- Asigne la **responsabilidad integral del resultado y aceptación de riesgo operativo** (por soluciones temporales o cambios arriesgados) al **Propietario del servicio** designado, nunca a un vendedor externo ni a un técnico de primera línea.
+- Elija **revisiones regulares de servicio basadas en evidencias** y **registros de relación documentados** frente a confianza informal, favores del técnico preferido o controles contractuales únicamente anuales.
+
+:::predict Anticipe antes de comprobar: durante una incidencia un viernes por la tarde, un proveedor externo de estaciones de trabajo propone una solución temporal que omite el registro habitual de auditoría hasta el lunes por la mañana. ¿Puede el gestor de cuenta del proveedor autorizar esa solución temporal en nombre del hospital?
+**No.** El suministrador puede proponer opciones y explicar el impacto técnico, pero **únicamente el Propietario del servicio interno responsable** (con consulta clínica o de gobernanza cuando proceda) posee autoridad para aceptar riesgo operativo y de cumplimiento en nombre del consumidor.
+:::
+
+:::warning Patrones de fallo en la gobernanza de relaciones
+- **Apoyarse en canales traseros del «técnico favorito»**: los favores informales destruyen la visibilidad, vacían los datos de tendencia y dejan cero rastro de auditoría cuando algo falla.
+- **Dejar anónima la aceptación de riesgo**: los cambios en fin de semana y las soluciones temporales deben nombrar al rol responsable que aceptó el impacto en el consumidor.
+- **Confundir entregables de suministrador con propiedad del servicio**: los elementos contratados apoyan el servicio, mientras que el proveedor interno responde por el resultado ensamblado.
+- **Celebrar revisiones solo anuales**: esperar doce meses para contrastar expectativas permite que desalineaciones silenciosas se conviertan en disputas formales.
+:::
+
+:::exam-lens Puntos de control del objetivo itil-1.5 de ITIL Foundation (Version 5)
+- Identifique los **roles exactos de partes interesadas** presentes en el escenario (consumidor, proveedor, suministrador, patrocinador, propietario del servicio, rol de relación de negocio) antes de seleccionar una acción.
+- Asigne la **aceptación de riesgo operativo** para cambios y soluciones temporales al **Propietario del servicio** designado, nunca a un contacto informal ni a un suministrador externo.
+- Prefiera **revisiones de servicio activas y regulares** respaldadas por registros compartidos frente a supuestos tácitos o rituales contractuales anuales.
+:::

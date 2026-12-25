@@ -1,91 +1,111 @@
 ---
 id: itil-l-2.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.2]
 lang: es
-title: Factores internos y externos en las dimensiones
-summary: Analizar los factores internos y externos que influyen en las cuatro dimensiones.
+title: "Factores internos y externos a través de las dimensiones"
+summary: "Analice los factores internos y externos que influyen en las cuatro dimensiones."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de planificación para soporte vespertino bancario
+Un banco regional quiere lanzar soporte vespertino ampliado para cuentas de pequeñas empresas después de que un competidor introdujera alta instantánea desde el móvil. Internamente, el banco afronta escasez de personal en turno de tarde, pantallas heredadas de verificación de identidad y una política de riesgo redactada estrictamente para horario comercial de sucursal. Externamente, entran en vigor nuevas normas bancarias para pymes, un proveedor central de software subió las cuotas anuales un 18 % y los empresarios esperan servicio móvil prioritario. Antes de financiar el despliegue, la dirección debe separar **factores internos** de **factores externos** y mapear cada presión directamente sobre las **cuatro dimensiones**.
+:::
 
-Un banco regional planea ofrecer asistencia por la tarde a las pequeñas empresas que utilizan sus servicios bancarios, después de que un competidor lance un proceso de alta rápido. Internamente, el banco se enfrenta a falta de personal, controles de identidad heredados y una política de riesgos concebida para el horario de las sucursales. Externamente, cambia la regulación que afecta a las pequeñas empresas, un proveedor de software clave sube los precios y los clientes esperan experiencias diseñadas primero para el móvil. La persona responsable de la planificación debe separar lo que el banco controla de las presiones externas y, antes de comprometer fondos, mostrar cómo afecta cada factor a las personas, los procesos, la tecnología y los socios.
+## Separar factores internos de factores externos
 
-## Lo que debe saber
+Las cuatro dimensiones no operan en el vacío. Tanto las restricciones internas como las fuerzas externas (a menudo examinadas mediante **PESTLE**: factores Políticos, Económicos, Sociales, Tecnológicos, Legales y Ambientales) reconfiguran de manera continua el coste, el riesgo y el diseño del servicio.
 
-### Los factores internos están más cerca del control
+| Clasificación | Origen y control | Ejemplos en el escenario bancario | Respuesta de gestión correcta |
+|---|---|---|---|
+| **Factor interno** | Se origina dentro de la organización; es controlable por un propietario interno responsable (aunque cambiarlo resulte lento políticamente) | Escasez de personal vespertino, verificación de identidad heredada, política de riesgo limitada a horario de sucursal | Asignar un propietario interno, financiar un cambio o contingencia concreta y supervisar su cierre |
+| **Factor externo** | Presiona desde fuera de la organización; no puede ordenarse directamente | Nueva regulación bancaria pyme, lanzamiento móvil competidor, subida del 18 % del proveedor, expectativa móvil | Adaptar diseño del servicio, renegociar condiciones con socios, cubrir capacidad o ajustar alcance |
 
-Los factores internos surgen dentro de la organización: personal, competencias, cultura, procesos internos, tecnología heredada, normas de financiación y hábitos de gobernanza. Por lo general, son más controlables, aunque el cambio puede ser lento y difícil desde el punto de vista político. Los controles de identidad heredados del escenario son internos, aunque parezcan inamovibles. Identificar un factor como interno permite saber quién puede cambiarlo y a qué dimensión afecta principalmente.
+Preste atención a una frontera sutil de clasificación: **separe el detonante externo de la respuesta interna**. Una subida de tarifas del proveedor o una nueva ley bancaria es un **factor externo**; rediseñar aprobaciones internas o reorganizar turnos para absorberlo es una **respuesta interna** con un propietario interno designado.
 
-Cuando un escenario mencione las competencias del personal, una política interna o sistemas antiguos, clasifíquelo como interno y busque entre las opciones quién es la persona responsable dentro de la organización.
+Observe por qué esta distinción cambia la rendición de cuentas en la práctica. Cuando un directivo llama «restricción externa» a una política interna lenta de riesgo, los equipos la tratan como intocable y cancelan el soporte de tarde. Clasificar la política correctamente como **interna** nombra al responsable de Riesgos como propietario y abre opciones concretas: límites acotados de transacción vespertina, controles automáticos antifraude y autoridad de aprobación actualizada. A la inversa, cuando un equipo trata una nueva normativa bancaria nacional como algo negociable en un comité interno, desperdicia semanas antes de que Asesoría Jurídica imponga plazos legales obligatorios.
 
-### Los factores externos ejercen presión desde fuera
+Examinar las categorías **PESTLE** ayuda a detectar presiones externas antes del lanzamiento:
+- **Político y Legal**: Nuevas protecciones bancarias para pymes, deberes de retención de auditoría y plazos legales de respuesta a disputas.
+- **Económico**: Alza anual del 18 % en licencias del proveedor central y tarifas ajustadas del mercado laboral vespertino.
+- **Social y Tecnológico**: Propietarios de pequeñas empresas trabajando fuera de horario que esperan alta móvil instantánea y estado en vivo.
+- **Ambiental**: Menor necesidad de desplazarse en coche a sucursales físicas para verificaciones rutinarias de tarde.
 
-Los factores externos incluyen la regulación, la competencia del mercado, los precios de los proveedores, las expectativas de los clientes, las condiciones económicas y los cambios tecnológicos generales. La organización no puede controlar estos factores, pero debe responder a ellos de forma deliberada. El lanzamiento de un competidor y la subida de precios de un proveedor son factores externos, aunque sus efectos parezcan internos el lunes por la mañana. Clasificarlos como externos centra la atención en la adaptación, la cobertura de riesgos y la negociación con los socios, en lugar de en buscar culpables.
+## Mapear factores sobre las cuatro dimensiones
 
-Distinga el factor de su efecto interno. La subida de precios es externa; rediseñar los pasos de aprobación para absorberla es una respuesta interna. Las opciones suelen difuminar esa distinción para poner a prueba la clasificación.
+Listar tendencias externas en una presentación no logra nada hasta mapear cada presión sobre la dimensión o dimensiones y la métrica de resultado que amenaza:
 
-### El análisis del entorno es una práctica continua
+| Factor | Origen | Dimensión principal presionada | Decisión interna financiada |
+|---|---|---|---|
+| Escasez de personal vespertino | Interno | **Organizaciones y Personas** | Financiar cobertura rotatoria de tarde y formación cruzada de especialistas de sucursal |
+| Verificación heredada de identidad | Interno | **Información y Tecnología** | Automatizar verificación de identidad por API vespertina para evitar detenciones |
+| Política de riesgo en horario de sucursal | Interno | **Flujos de valor y Procesos** | Actualizar reglas de aprobación de riesgo para umbrales de horario ampliado |
+| Nueva regulación pyme | Externo (Legal) | **Flujos de valor y Procesos** + **Organizaciones y Personas** | Integrar avisos obligatorios de cumplimiento en guiones de alta |
+| Subida del 18 % del proveedor central | Externo (Económico) | **Socios y Suministradores** | Revisar niveles de contrato, recortar módulos sin uso y negociar tope plurianual |
+| Lanzamiento móvil de competidor | Externo (Social / Tech) | **Flujos de valor y Procesos** + **Información y Tecnología** | Priorizar velocidad de alta móvil y confirmación clara de estado |
 
-Los factores internos y externos cambian continuamente, por lo que un taller PESTLE puntual queda obsoleto enseguida. Las organizaciones que gestionan bien las dimensiones mantienen un registro de factores actualizado: cada factor significativo, su probable impacto en las dimensiones, una persona responsable de vigilarlo y un desencadenante que obligue a revisarlo. Así, la nueva regulación, los cambios en el mercado laboral y las discontinuidades tecnológicas se incorporan a la planificación por una vía conocida, en lugar de aparecer por sorpresa en una reunión de crisis.
+## Mantener un registro vivo de factores en lugar de un taller único
 
-Busque responsables, desencadenantes de revisión y un registro actualizado. Un cartel de un taller con fecha no equivale a gestionar el entorno.
+Los mercados externos, la regulación y las condiciones laborales cambian cada trimestre. Un cartel PESTLE creado una sola vez al arrancar el proyecto queda obsoleto en meses y obliga a reaccionar en modo crisis.
 
-### Los factores afectan a las dimensiones, no se quedan en lo abstracto
-
-Todo factor significativo influye en al menos una dimensión y, a menudo, en varias. La regulación determina funciones del personal y controles de procesos. Los precios de los proveedores influyen en las condiciones con los socios y en las decisiones tecnológicas. Las expectativas de los clientes transforman los flujos de valor y las métricas de experiencia. Un registro de factores que nunca se vincula con una dimensión genera comentarios, pero no decisiones. Asocie cada factor con la dimensión sobre la que ejerce presión y con el indicador de resultados que pone en riesgo.
-
-En los escenarios de examen, elija la respuesta que vincule el factor con la dimensión y esta con la decisión. Las afirmaciones genéricas sobre estar al tanto suelen obtener malos resultados frente a opciones que modifican la dotación de personal, los procesos, la tecnología o los acuerdos con los socios.
-
-La verificación requiere una observación reciente, no recordar el cambio que acaba de realizarse. Vuelva a abrir el registro del ticket correspondiente al mapa de factores de la asistencia por la tarde y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además del resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una comprobación rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que la persona responsable y los recuentos actuales de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de prácticas, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene una persona responsable. Anote la fuente exacta consultada, la fecha y el campo que demuestra que la comprobación fue satisfactoria, para que otra persona pueda repetirla sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Elabore el mapa de factores para la decisión sobre la asistencia por la tarde y conviértalo en respuestas internas con financiación.
-
-1. Enumere los factores internos, su responsable y la dimensión sobre la que más presión ejerce cada uno.
-2. Enumere los factores externos con la fecha de la evidencia, como un aviso normativo o una carta del proveedor.
-3. Para cada factor externo, anote la respuesta interna que exige y su coste.
-4. Marque los factores que no pueden cambiarse y registre la decisión de contingencia o aceptación.
-5. Financie las respuestas que protegen el indicador de resultados antes de aprobar las fechas de lanzamiento.
-6. Revise el mapa cada trimestre para incorporar las nuevas presiones externas a la planificación antes de que se conviertan en incidentes.
+Una gobernanza madura mantiene un **registro ligero de factores** ligado a la planificación trimestral:
+- Cada factor relevante indica su **origen** (interno frente a externo), **fecha de evidencia** (aviso regulatorio, carta del proveedor) y **dimensión presionada**.
+- Cada factor tiene un **propietario de seguimiento** y un **disparador de revisión** (por ejemplo, renovación del proveedor menos 120 días o publicación de borrador normativo).
+- Los factores que no pueden cambiarse de inmediato llevan un **registro explícito de contingencia o aceptación de riesgo** en vez de optimismo silencioso.
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+Evening banking factor register excerpt:
+- Internal owned:  staffing cover (Ops Lead), legacy ID check (Tech Lead), policy hours (Risk Lead)
+- External tracked: regulatory notice (Legal, Q3 review), vendor renewal +18% (Vendor Mgr, T-120d)
+- Rule:            launch date is gated until internal responses for all four dimensions are funded
 ```
 
-El mapa convierte la preocupación en respuestas con responsables. La presión externa permanece visible sin fingir que el banco puede controlarla. Las personas responsables internas reciben acciones financiadas y vinculadas a las dimensiones. Ese es precisamente el análisis que premia un escenario de examen cuando pregunta qué hacer a continuación.
+### Validar la preparación antes de abrir el soporte vespertino
 
-| Factor | Origen | Presión sobre la dimensión |
-|---|---|---|
-| Falta de personal | Interno | Organizaciones y personas |
-| Controles de identidad heredados | Interno | Información y tecnología |
-| Lanzamiento de un competidor | Externo | Flujos de valor y expectativas de los clientes |
-| Subida de precios del proveedor | Externo | Socios y proveedores |
+Antes de fijar una fecha pública de apertura para el soporte vespertino ampliado, el responsable de planificación audita el registro de factores con cuatro comprobaciones:
+1. **Confirmación de propietarios**: Confirme que cada restricción interna (turno vespertino, API automatizada de identidad, política revisada de riesgo vespertino) tiene propietario designado, horas financiadas y fecha verificada de cierre.
+2. **Alineación con plazos externos**: Verifique con Legal que los avisos obligatorios de cumplimiento coinciden exactamente con la fecha de entrada en vigor de la nueva normativa pyme.
+3. **Revisión de margen con proveedor**: Confirme si la revisión de niveles contractuales del gestor de proveedores compensa el alza del 18 % antes de que el volumen vespertino aumente el consumo de licencias.
+4. **Disparador continuo de vigilancia**: Programe la siguiente revisión trimestral de factores y mantenga activa la alerta T-120 días de renovación para que cambios externos nunca sorprendan a la operación.
 
-## Errores frecuentes
+### Trazar impactos en cascada cuando chocan factores externos e internos
 
-- **Considerarlo todo externo.** Las políticas internas y las decisiones heredadas tienen responsables que pueden actuar.
-- **Considerar interna la regulación.** El banco responde a la regulación, no la redacta.
-- **Enumerar factores sin asignarles una dimensión.** La presión sin asignar produce comentarios, no decisiones.
-- **Culpar a los proveedores por los efectos internos.** El precio es externo, mientras que rediseñar las aprobaciones es trabajo interno.
-- **Dejar el mapa congelado en la planificación.** Los factores externos cambian, así que el registro necesita revisiones periódicas.
+Las presiones externas rara vez golpean una sola dimensión aislada. Cuando los empresarios exigen alta móvil instantánea (**factor externo Social/Tecnológico**) justo cuando una nueva ley bancaria endurece la prueba de identidad (**factor externo Legal**), ambas fuerzas externas chocan directamente con las pantallas heredadas de verificación (**Información y Tecnología**) y las reglas de aprobación de sucursal (**Flujos de valor y Procesos**). Mapear juntas ambas presiones garantiza que el banco no lance una pantalla rápida que incumpla controles legales ni mantenga aprobaciones lentas que empujen a las pymes hacia la competencia.
 
-## Enfoque del examen
+### Diferenciar opciones similares del examen en itil-2.2
 
-- Clasifique cada factor como interno o externo según quién pueda cambiarlo.
-- Vincule cada factor con la dimensión sobre la que ejerce presión y con el resultado que está en riesgo.
-- Responda a las presiones externas con respuestas y contingencias internas asignadas a responsables.
-- Actualice el mapa de factores periódicamente, no solo después de los incidentes.
+Los escenarios sobre factores internos y externos evalúan precisión de clasificación y disciplina de propiedad:
+- Clasifique cultura organizativa, sistemas heredados, falta de personal y políticas internas como **factores internos** (controlables dentro de la organización, aunque tarden en cambiar).
+- Clasifique leyes, reguladores, competidores, precios de mercado y tendencias macro laborales o tecnológicas como **factores externos** (fuerzas PESTLE que exigen adaptación en vez de mando directo).
+- Elija respuestas que mapeen cada factor material sobre las **cuatro dimensiones** afectadas, asignen un propietario de respuesta interna y mantengan una cadencia viva de revisión frente a una diapositiva única inicial.
 
-## Resumen
+:::predict Anticipe antes de comprobar: un gerente de operaciones dice «nuestra anticuada política de riesgo de horario de sucursal es una restricción externa que no podemos cambiar antes de lanzar la banca vespertina». ¿Cómo debe clasificar esa política el responsable de planificación?
+**Como un factor interno.** Aunque una política interna parezca lenta o rígida políticamente, está redactada y gobernada dentro de la organización, lo que significa que un propietario interno de riesgo puede revisarla, modificarla o conceder excepciones acotadas para operaciones vespertinas (a diferencia de una ley externa dictada por reguladores).
+:::
 
-- el mapa de factores de la asistencia por la tarde Empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Los factores internos están más cerca del control**: Los factores internos surgen dentro de la organización: personal, competencias, cultura, procesos internos, tecnología heredada, normas de financiación y hábitos de gobernanza.
-- **Los factores externos ejercen presión desde fuera**: Los factores externos incluyen la regulación, la competencia del mercado, los precios de los proveedores, las expectativas de los clientes, las condiciones económicas y los cambios tecnológicos generales.
-- **El análisis del entorno es una práctica continua**: Los factores internos y externos cambian continuamente, por lo que un taller PESTLE puntual queda obsoleto enseguida.
-- **Los factores afectan a las dimensiones, no se quedan en lo abstracto**: Todo factor significativo influye en al menos una dimensión y, a menudo, en varias.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la evidencia quede registrada.
+:::warning Errores frecuentes de análisis de factores en revisiones de gobernanza
+- **Etiquetar hábitos internos difíciles como «externos»**: sistemas heredados y políticas internas antiguas tienen propietarios internos capaces de cambiarlos.
+- **Tratar regulación o precios de mercado como controlables**: las organizaciones se adaptan a factores externos mediante respuestas internas con dueño; no dan órdenes a reguladores ni competidores.
+- **Listar tendencias PESTLE sin impacto en dimensiones**: tendencias sin mapear producen comentarios en lugar de decisiones concretas de plantilla, flujo, tecnología o proveedores.
+- **Analizar el entorno una sola vez al lanzar**: sin un disparador recurrente de revisión, los cambios regulatorios y de proveedor llegan como emergencias.
+:::
+
+:::exam-lens Puntos de control del objetivo itil-2.2 de ITIL Foundation (Version 5)
+- Clasifique con precisión los factores como **internos** (controlables dentro de la organización) frente a **externos** (fuerzas PESTLE que presionan desde fuera).
+- Distinga un **factor externo** (como una subida de tarifa del proveedor o una nueva ley) de la **respuesta interna** (rediseñar flujos, financiar personal, renegociar términos).
+- Prefiera respuestas que mapeen cada factor relevante directamente sobre las **cuatro dimensiones** afectadas, un propietario responsable y una cadencia recurrente de revisión.
+:::

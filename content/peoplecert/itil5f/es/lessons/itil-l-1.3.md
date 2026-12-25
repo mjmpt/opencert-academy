@@ -1,91 +1,160 @@
 ---
 id: itil-l-1.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
 lang: es
-title: Ofertas de servicio e interacciones de servicio
-summary: Explicar las ofertas de servicio y las interacciones que conectan al proveedor,
-  al consumidor y a los socios.
+title: "Ofertas de servicio e interacciones de servicio"
+summary: "Explique las ofertas de servicio y las interacciones que conectan al proveedor, al consumidor y a los socios."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Escalado de operaciones del lugar de trabajo
+Los gerentes de oficinas regionales escalan un problema recurrente durante la semana de nóminas: el personal no logra iniciar sesión en las impresoras compartidas, los tickets rebotan entre Instalaciones, Identidad TI y un proveedor externo de impresión, y el proveedor insiste en que su contrato cubre únicamente reparación de hardware. Cada grupo afirma haber completado su propia cola, pero el personal regional sigue sin poder imprimir los paquetes de nómina a tiempo. Su tarea es definir una **oferta de servicio** clara con límites explícitos y corregir las **interacciones de servicio** rotas entre equipos.
+:::
 
-Un equipo de instalaciones e informática presta apoyo a un servicio compartido de impresión e identidad para oficinas regionales. Los responsables de oficina se quejan de que los tickets van pasando de un equipo a otro, mientras que el proveedor afirma que su contrato solo cubre los dispositivos. Los usuarios sufren problemas al iniciar sesión, bloqueos de cuentas e impresoras que fallan durante la semana de nóminas. El propietario del servicio debe describir la oferta en términos que permitan actuar a cada parte e indicar quién presta qué, quién consume qué y en qué traspasos se puede perder tiempo o responsabilidad.
+## Empaquetar una oferta de servicio en torno a resultados del consumidor
 
-## Qué necesita saber
+Una **oferta de servicio** es una descripción formal de uno o más servicios empaquetados para atender las necesidades de un grupo específico de consumidores. Una oferta bien redactada elimina discusiones de alcance antes de que surja una caída estableciendo explícitamente cinco elementos:
 
-### Una oferta define el valor y los límites
+1. **Grupo consumidor objetivo**: quién tiene derecho a utilizar la oferta (personal de oficinas regionales).
+2. **Resultado previsto**: qué logra el consumidor (inicio de sesión e impresión fiables durante la semana pico de nóminas).
+3. **Capacidades incluidas**: bienes, acceso a recursos y acciones de servicio agrupados (resolución de identidad, acceso a colas de impresión y reparación gestionada de impresoras).
+4. **Exclusiones explícitas**: qué NO está incluido (por ejemplo, soporte de impresoras personales domésticas).
+5. **Condiciones de uso**: requisitos previos y rutas de escalado acordadas.
 
-Una oferta de servicio es el conjunto definido de capacidades y resultados que se pone a disposición de un consumidor, con límites explícitos. Una descripción útil de la oferta indica quién es el consumidor, cuál es el resultado, qué capacidades incluye, qué excluye y en qué condiciones se materializa el valor. Los límites son importantes porque un contrato que solo cubre dispositivos y un resultado integral en el lugar de trabajo son ofertas distintas, con costes diferentes. La mayoría de las disputas sobre responsabilidades empiezan con una descripción imprecisa de la oferta.
+Diseñe el empaquetado según la **integridad del resultado para el consumidor**, no según cómo resulten organizados los departamentos internos de TI. Cuando una oferta carece de exclusiones, toda petición imprevista genera reproches; cuando una oferta divide pasos estrechamente acoplados entre silos descoordinados, los consumidores terminan ensamblando el servicio por su cuenta.
 
-Redacte la oferta de modo que una persona recién incorporada pueda decidir si una solicitud está dentro del alcance. Si dos lectores razonables llegan a respuestas opuestas, hace falta otra frase que aclare el límite, no otra reunión.
+Observe cómo cada uno de los cinco elementos evita un fallo operativo concreto en semana de nóminas:
+- Nombrar el **grupo consumidor objetivo** impide que solicitudes sin derecho consuman capacidad durante la semana pico sin ocultar oficinas legítimas.
+- Definir el **resultado previsto** obliga a Identidad, Instalaciones y el proveedor de impresión a optimizar la impresión puntual de nóminas en lugar de cerrar tareas aisladas de cola.
+- Agrupar las **capacidades incluidas** en una oferta asegura que el personal envíe una sola solicitud en lugar de adivinar si un fallo del lector de tarjeta pertenece a Identidad TI o a Instalaciones.
+- Publicar **exclusiones explícitas** (como impresoras domésticas o periféricos USB no estándar) da al centro de servicio autoridad clara para rechazar con cortesía tickets fuera de alcance en minutos.
+- Especificar **condiciones de uso** (credenciales de directorio válidas, hardware aprobado en oficina regional y tiempos de escalado durante la semana de nóminas) aclara qué debe aportar el consumidor para que el proveedor entregue con fluidez.
 
-### Las interacciones crean y consumen valor
+## Trazar interacciones de servicio y traspasos con responsable
 
-El valor se materializa mediante interacciones. El proveedor ofrece capacidades, el consumidor las aplica a su propio trabajo y los socios pueden aportar elementos intermedios. Cada interacción puede aportar claridad o generar fricción: un formulario de solicitud claro ayuda, un restablecimiento repetido de contraseña hace perder confianza y un retraso del proveedor sin comunicar interrumpe la cadena. Las interacciones de servicio incluyen solicitudes, incidentes, cambios, asesoramiento y el propio uso; por eso, el registro del servicio debe mostrar el recorrido que realmente sigue el usuario.
+El valor no nace de una entrada estática del catálogo; se materializa mediante **interacciones de servicio** (solicitudes, reportes de incidentes, cambios, orientación y uso diario) que conectan al consumidor, al proveedor y a los suministradores de apoyo. Los tickets rebotan cuando cada equipo optimiza su propia bandeja mientras nadie responde por la ruta de traspaso.
 
-Trace los traspasos, no solo el estado final. Que los tickets vayan pasando de un equipo a otro es un fallo de interacción, aunque cada equipo acabe realizando bien su tarea. La solución adecuada corrige el traspaso o designa a su responsable.
+En el escalado de la oficina regional, tres defectos de interacción provocaron el retraso de 48 horas aunque cada equipo cumplió su meta interna:
+1. **Entrada no estructurada**: El personal regional llamó directamente a Instalaciones por el hardware mientras enviaba correos a Identidad TI por errores de sesión, dividiendo un único incidente en dos tickets desconectados.
+2. **Pérdida de evidencias en el traspaso**: Cuando Instalaciones reenvió un ticket al proveedor de impresión, faltaban el identificador de activo de la impresora y los códigos de error del lector, por lo que el proveedor rechazó el despacho.
+3. **Ausencia de temporizador de extremo a extremo**: El proveedor medía su SLA de reparación de 4 horas desde la aceptación válida del despacho, mientras nadie medía el tiempo total de espera del consumidor desde que se detuvo la impresión de nóminas.
 
-### Las ofertas se preparan para responder a una necesidad del consumidor
+Corregir las interacciones exige asignar **una persona propietaria responsable del traspaso** (aquí, el centro de servicio) para sostener la relación con el consumidor desde la entrada hasta la verificación, definir las evidencias mínimas estándar antes de reenviar un ticket y medir el tiempo total de restauración frente al plazo de nóminas del consumidor.
 
-Una oferta de servicio se diseña en torno a una necesidad del consumidor, no al catálogo interno del proveedor. El empaquetado determina qué capacidades se ofrecen juntas, cuáles son extras opcionales y cuáles debe aportar el propio consumidor. Un buen empaquetado permite alcanzar el resultado con un conjunto coherente de acciones, bienes y derechos de acceso. Un empaquetado deficiente obliga a los consumidores a ensamblar el servicio a partir de elementos sueltos y después culpar al proveedor cuando el resultado conjunto está incompleto. En los escenarios del examen se evalúa este aspecto preguntando quién es responsable del resultado ensamblado cuando sus componentes proceden de varios proveedores.
-
-Evalúe el empaquetado por la integridad del resultado para el consumidor, no por lo ordenado que parezca el catálogo del proveedor.
-
-### Consumidor y proveedor son funciones, no edificios
-
-Un mismo equipo puede actuar como proveedor hacia niveles superiores y como consumidor hacia niveles inferiores. Un servicio de oficina consume servicios de red e identidad y, a su vez, proporciona resultados para el lugar de trabajo a la plantilla. Esta perspectiva basada en funciones evita confusiones cuando los equipos internos se facturan, financian o dependen unos de otros. Las funciones también aclaran quién puede aceptar riesgos, quién evalúa la experiencia y a quién hay que consultar antes de un cambio. Los edificios y los nombres de los departamentos cambian; las funciones dentro de una interacción concreta siguen siendo útiles.
-
-En un escenario, determine las funciones de cada parte para esa interacción antes de evaluar una acción. El proveedor es proveedor para la reparación de dispositivos y, al mismo tiempo, consumidor de credenciales de acceso; cada función conlleva responsabilidades distintas.
-
-La verificación requiere una observación nueva, no confiar en la memoria del cambio que acaba de realizar. Vuelva a abrir el registro del ticket para la descripción de la oferta compartida para el lugar de trabajo y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, una función asignada al grupo incorrecto o un documento vinculado desde el registro de servicio equivocado pueden pasar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta que ha consultado, la fecha y el campo que demuestra que la comprobación se ha superado, para que una persona revisora pueda repetirla sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y las opciones del examen premian la evidencia cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Redacte la descripción de la oferta y el recorrido de interacción para el servicio compartido del lugar de trabajo y, después, compruébelos frente al fallo durante la semana de nóminas.
-
-1. Indique el grupo de consumidores, el resultado y las condiciones mensuales en las que ese resultado es más importante.
-2. Enumere las capacidades incluidas y las dos exclusiones más discutidas con palabras sencillas.
-3. Trace el recorrido de la solicitud desde el usuario de oficina hasta el centro de servicio, el equipo de identidad, el equipo de red y el proveedor.
-4. Asigne a cada traspaso un responsable identificado y especifique la evidencia que acompaña al ticket.
-5. Convierta un tipo de ticket que va pasando de un equipo a otro en un único recorrido con un responsable claro y un plazo para la escalación.
-6. Publique la descripción donde puedan leerla tanto quienes solicitan el servicio como los proveedores, y vincúlela desde el registro de servicio.
-
-```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "Eliminar tickets rebotados con una ruta responsable de interacción de servicio",
+  "caption": "El valor fluye cuando roles, evidencias de traspaso y un punto único de responsabilidad conectan al proveedor, equipos internos y suministradores contratados.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "user", "role": "Consumidor", "label": "Personal regional" },
+    { "id": "desk", "role": "Propietario del traspaso", "label": "Centro de servicio" },
+    { "id": "idteam", "role": "Proveedor interno", "label": "Equipo de Identidad" },
+    { "id": "vendor", "role": "Suministrador", "label": "Proveedor de impresión" }
+  ],
+  "edges": [
+    { "from": "user", "to": "desk", "label": "entrada única" },
+    { "from": "desk", "to": "idteam", "label": "revisión de autenticación" },
+    { "from": "idteam", "to": "vendor", "label": "despacho de equipo" }
+  ],
+  "steps": [
+    {
+      "label": "1. El consumidor entra por un límite de oferta único y claro",
+      "note": "El personal regional reporta el fallo de acceso e impresión en nóminas a través de una sola oferta publicada en lugar de adivinar entre TI e Instalaciones.",
+      "activeNodes": ["user", "desk"],
+      "activeEdge": "user->desk",
+      "states": { "user": "Nóminas bloqueadas", "desk": "Asume ruta de usuario" },
+      "badge": "El centro de servicio conserva la responsabilidad de extremo a extremo"
+    },
+    {
+      "label": "2. Evidencia estructurada viaja en el traspaso interno",
+      "note": "El centro de servicio captura una sola vez el ID de usuario, ID de impresora y código de error, y lo enruta a Identidad con temporizador de escalado definido.",
+      "activeNodes": ["desk", "idteam"],
+      "activeEdge": "desk->idteam",
+      "states": { "idteam": "Verifica tarjeta y SSO" },
+      "badge": "Evidencias claras evitan repetir preguntas a usuarios frustrados"
+    },
+    {
+      "label": "3. El suministrador contratado ejecuta la reparación acotada",
+      "note": "Una vez confirmadas las credenciales por Identidad, la avería física se despacha bajo contrato mientras el centro de servicio mide el tiempo total hasta la restauración.",
+      "activeNodes": ["idteam", "vendor"],
+      "activeEdge": "idteam->vendor",
+      "states": { "vendor": "Repara hardware" },
+      "badge": "El contrato de hardware respalda la oferta; el proveedor responde por el resultado"
+    }
+  ]
+}
 ```
 
-La descripción resuelve la disputa con el proveedor al separar la reparación de dispositivos del resultado más amplio para el lugar de trabajo. El responsable del traspaso se ocupa del recorrido del usuario, aunque los equipos especializados realicen las reparaciones. Los escenarios del examen valoran esta separación porque muestra dónde recae la responsabilidad sin negar que los socios realizan tareas reales dentro del servicio.
+## Proveedor y consumidor son roles de interacción, no casillas del organigrama
 
-| Elemento | Pregunta a la que responde | Fallo cuando falta |
-|---|---|---|
-| Límites de la oferta | ¿Qué se incluye y qué se excluye? | Disputas sobre el alcance y tickets que van pasando de un equipo a otro |
-| Recorrido de interacción | ¿Cómo se transmite el valor? | En los traspasos se pierde evidencia y tiempo |
-| Perspectiva de las funciones | ¿Quién presta el servicio y quién lo consume en este caso? | La responsabilidad se atribuye según los edificios |
+Un mismo equipo interno actúa habitualmente como **proveedor** en una interacción y como **consumidor** en otra:
 
-## Errores habituales
+| Contexto de interacción | Rol de TI del lugar de trabajo | Rol del equipo de Identidad | Rol del proveedor externo de impresión |
+|---|---|---|---|
+| **Entregar impresión en oficina regional** | **Proveedor** (responde por el resultado ensamblado) | Proveedor interno de apoyo | **Suministrador** (entrega reparación contratada de hardware) |
+| **Consumir tokens de directorio SSO** | **Consumidor** | **Proveedor** | No interviene |
+| **Aprovisionar tarjetas para técnicos externos** | **Proveedor** (concede acceso temporal) | Autorizador de acceso | **Consumidor** (consume acceso por credencial) |
 
-- **Redactar una oferta sin exclusiones.** Parece que todo está incluido, así que cada fallo acaba siendo culpa de otra persona.
-- **Representar los equipos, pero no los traspasos.** Los equipos pueden parecer completos mientras se desmorona el recorrido del usuario entre ellos.
-- **Tratar los departamentos como funciones.** Un equipo puede prestar un servicio y consumir otro durante la misma semana.
-- **Permitir que el proveedor defina el resultado para el usuario.** Una cláusula sobre dispositivos no cubre la experiencia al iniciar sesión ni las exigencias de la semana de nóminas.
-- **Dejar la descripción en una presentación.** Publíquela en el registro del servicio, donde quienes solicitan el servicio puedan actuar conforme a ella.
+Fijar los roles por interacción aclara la responsabilidad al instante: el suministrador aporta reparaciones de dispositivos según contrato, mientras que el proveedor interno del servicio sigue siendo responsable de ensamblar la experiencia completa del lugar de trabajo para la plantilla.
 
-## Enfoque del examen
+```text
+Published offering record (Regional Workplace Sign-In & Printing):
+- Consumer:       Regional office employees
+- Outcome:        Staff sign in and print payroll packets without delay
+- Included:       Identity troubleshooting, print queue access, vendor hardware dispatch
+- Excluded:       Personal home printers (out of scope)
+- Handoff owner:  Service Desk owns end-to-end user communication and escalation timers
+```
 
-- Indique el consumidor, el resultado, las inclusiones y las exclusiones antes de evaluar cuestiones sobre el alcance.
-- Siga el recorrido de interacción cuando el escenario describa tickets que van pasando de un equipo a otro o pérdida de evidencia.
-- Determine las funciones de proveedor y consumidor para cada interacción, no según el organigrama de los departamentos.
-- Elija al responsable del traspaso frente al equipo especializado más cercano.
+### Verificar la oferta corregida durante la siguiente semana de nóminas
 
-## Resumen
+Antes de dar por resuelto el escalado de impresión regional, el propietario del servicio de TI comprueba cuatro señales operativas concretas durante la siguiente ventana mensual de nóminas:
+1. **Cumplimiento de entrada única**: Confirme que el 100 % de los incidentes regionales de acceso e impresión entran por la única oferta publicada y no mediante buzones privados de equipo.
+2. **Cero tickets rebotados**: Audite los traspasos entre Centro de servicio, Equipo de Identidad y proveedor externo para verificar que ID de usuario, ID de activo de impresora y códigos de error viajan completos en la primera transferencia.
+3. **Tiempo de restauración de extremo a extremo**: Compare el reloj de reparación de 4 horas del proveedor frente al tiempo total transcurrido para el consumidor desde el envío del ticket hasta la impresión correcta de los paquetes de nómina.
+4. **Claridad de exclusiones**: Compruebe que cualquier petición fuera de alcance (como impresoras domésticas) se cerró con cortesía citando la exclusión publicada en lugar de debatirse caso por caso.
 
-- la descripción de la oferta compartida para el lugar de trabajo. Empiece por el resultado indicado, nombre al responsable y compruebe el registro que demuestra el resultado.
-- **Una oferta define el valor y los límites**: Una oferta de servicio es el conjunto definido de capacidades y resultados que se pone a disposición de un consumidor, con límites explícitos.
-- **Las interacciones crean y consumen valor**: El valor se materializa mediante interacciones.
-- **Las ofertas se preparan para responder a una necesidad del consumidor**: Una oferta de servicio se diseña en torno a una necesidad del consumidor, no al catálogo interno del proveedor.
-- **Consumidor y proveedor son funciones, no edificios**: Un mismo equipo puede actuar como proveedor hacia niveles superiores y como consumidor hacia niveles inferiores.
-- Cierre el ticket solo cuando una comprobación nueva confirme que se ha cumplido el objetivo y la evidencia conste en el registro.
+Si los despachos del proveedor cumplen los términos del contrato mientras la espera total del consumidor sigue incumpliendo plazos de nómina, el propietario ajusta los temporizadores internos de traspaso con Identidad en lugar de culpar al suministrador.
+
+### Diferenciar opciones similares del examen en itil-1.3
+
+Las preguntas sobre ofertas e interacciones de servicio evalúan si usted confunde la **estructura organizativa interna** con los **roles orientados al consumidor**. Aplique tres reglas al comparar respuestas:
+- Prefiera **ofertas de servicio empaquetadas orientadas a resultados completos** con exclusiones explícitas frente a catálogos organizados únicamente según nombres internos de equipos de TI.
+- Sitúe la **responsabilidad del resultado de extremo a extremo para el consumidor** en el proveedor interno del servicio, incluso cuando un suministrador externo ejecute parte del trabajo técnico bajo contrato.
+- Identifique **proveedor**, **consumidor** y **suministrador** de forma dinámica según la interacción descrita en el enunciado en vez de tratar el título de un departamento como fijo.
+
+:::predict Anticipe antes de comprobar: un proveedor externo de impresoras cumple su SLA de reparación de hardware en 4 horas, pero el personal regional esperó 2 días porque el ticket rebotó entre TI e Instalaciones sin identificadores de impresora. ¿Quién responde por corregir la experiencia ensamblada del usuario?
+**El proveedor interno del servicio (y su propietario de servicio designado).** El suministrador cumplió su entregable acotado de hardware, pero ensamblar capacidades, traspasos y resultados completos de extremo a extremo corresponde al proveedor del servicio de lugar de trabajo.
+:::
+
+:::warning Errores frecuentes en ofertas e interacciones de servicio
+- **Publicar ofertas sin exclusiones explícitas**: los límites imprecisos convierten cada caso especial en una disputa territorial entre departamentos.
+- **Diseñar departamentos sin traspasos**: equipos individualmente rápidos fallan al consumidor cuando los tickets rebotan y pierden contexto entre colas.
+- **Confundir etiquetas del organigrama con roles de interacción**: un equipo puede proveer un servicio hacia arriba mientras consume servicios de red o identidad hacia abajo.
+- **Dejar que un contrato estrecho de proveedor defina el resultado del consumidor**: las cláusulas de hardware no sustituyen la responsabilidad integral sobre el puesto de trabajo.
+:::
+
+:::exam-lens Puntos de control del objetivo itil-1.3 de ITIL Foundation (Version 5)
+- Defina una **oferta de servicio** con consumidor objetivo claro, resultado, capacidades incluidas y **exclusiones explícitas**.
+- Reconozca que **el valor se realiza mediante interacciones de servicio**; los tickets rebotados y la pérdida de contexto en traspasos son fallos de interacción que exigen un propietario responsable.
+- Asigne **proveedor**, **consumidor** y **suministrador** como **roles dinámicos por interacción**, no como títulos permanentes de departamento.
+:::
