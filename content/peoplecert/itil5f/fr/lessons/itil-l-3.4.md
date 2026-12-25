@@ -1,91 +1,104 @@
 ---
 id: itil-l-3.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: fr
 title: "Activités de transition"
-summary: "Expliquez le travail de transition qui fait passer les offres en usage réel en toute sécurité."
+summary: "Expliquez le travail de transition qui fait passer les offres en production en toute sécurité."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Échec de bascule estivale du service de planification des examens
+Un réseau scolaire migre sa plateforme de planification d'examens pendant la coupure d'été. Les tests fonctionnels du logiciel ont réussi en mai, les webinaires enseignants ont eu lieu en juin et le fournisseur a tamponné « Prêt » en juillet. Le matin des inscriptions d'août, des dizaines de salles manquent dans les données migrées, l'accessibilité par lecteur d'écran échoue pour les candidats et le centre de services lit encore des procédures rédigées pour l'ancien outil. La **Transition** a échoué parce que la réussite des tests fonctionnels ne représente qu'une fraction du passage sûr d'un service complet en production.
+:::
 
-Un groupe scolaire migre la planification des examens vers une nouvelle plateforme pendant les vacances d'été. La construction a passé les tests en mai, la formation du personnel s'est terminée en juin et le fournisseur déclare la préparation en juillet. L'inscription d'août révèle alors des données de salles manquantes, des contrôles d'accessibilité non testés et un script de service desk écrit pour l'ancien système. Le responsable de la transition doit expliquer pourquoi tester des fonctions n'a jamais équivalu à transiter un service, et quelle preuve de préparation aurait dû conditionner la date de mise en service.
+## La Transition prépare les quatre dimensions pour l'usage en production
 
-## Ce qu'il faut savoir
+Les activités de **Transition** comblent l'écart entre une réalisation testée et une exploitation quotidienne sûre et maîtrisée. Vérifier uniquement que le code tourne laisse personnes, données migrées, procédures d'assistance et fournisseurs externes vulnérables le matin du lancement.
 
-### La transition fait passer un service en usage réel
+| Dimension de préparation | Preuve de Transition exigée avant mise en ligne | Défaillance d'août qui aurait été évitée |
+|---|---|---|
+| **Information et Technologie** | Données salles/examens rapprochées et signées par les secrétariats ; charge pointe et accessibilité assistée testées | Salles manquantes et échecs d'accessibilité |
+| **Organisations et Personnes** | Analystes support formés et entraînés sur de vrais incidents ; établissements informés des contacts jour J | Agents du support désorientés lisant d'anciennes fiches |
+| **Flux de valeur et Processus** | Procédures actualisées, avis limpides et **plan de retour arrière répété** avec seuil de décision et propriétaire | Panique improvisée et retour aux feuilles papier |
+| **Partenaires et Fournisseurs** | Permanence pic fournisseur confirmée, contacts d'escalade et délais de réponse contractualisés | Escalades fournisseurs lentes en pleine matinée d'inscription |
 
-Les activités de transition préparent les personnes, les processus, l'information, la technologie et les partenaires à l'exploitation réelle. Les tests de publication en sont une partie, aux côtés des contrôles de migration de données, de l'achèvement de la formation, de la préparation du support, de la communication, de la planification du retour en arrière et du support de début de vie. Chaque élément protège contre une classe d'échec différente. Des données de salles manquantes relèvent de la préparation de l'information, des scripts obsolètes relèvent de la préparation des processus et une accessibilité non testée relève de la préparation du consommateur.
+## Les jalons de préparation l'emportent sur la pression du calendrier
 
-Dans un scénario, listez la préparation par dimension au lieu d'accepter un tampon unique de prêt. L'élément manquant nomme la lacune de transition que la question teste.
+Un **jalon de préparation (readiness gate)** confronte des preuves objectives à des critères de go/no-go convenus avant la bascule en production. Ces jalons ne sont pas de la bureaucratie dès lors que chaque critère correspond directement à un mode de défaillance réel (données rapprochées, seuil d'anomalies, couverture support formée, retour arrière testé, permanence fournisseur confirmée).
 
-### Les portes de préparation protègent la date de mise en service
+Voyez comment chaque contrôle révèle une faille cachée avant l'arrivée des élèves :
+1. **Preuve de réconciliation des données** : Un simple comptage automatique de lignes ne suffit pas ; les secrétariats scolaires doivent rapprocher capacité des salles, aménagements d'examen et listes de candidats avec les sources et valider zéro salle manquante.
+2. **Vérification accessibilité assistée et charge de pointe** : Tester en mai avec dix comptes pilotes rate la concurrence du matin d'août et les pièges de focus pour lecteurs d'écran. La Transition valide le double de la charge prévue avec outils d'assistance actifs.
+3. **Contrôle des guides et exercices du centre de services** : Plutôt que de miser sur les webinaires enseignants de juin, la Transition vérifie que les analystes résolvent dix pannes réalistes avec les nouveaux guides opératoires.
+4. **Seuil et autorité de retour arrière répétés** : Fixez des critères précis de repli (par exemple, échec d'import ou blocage critique d'accessibilité non résolu sous 45 minutes) et prouvez que le Propriétaire de service peut revenir en arrière proprement sans corrompre les réservations actives.
 
-Une porte de préparation examine la preuve au regard de critères convenus avant qu'une publication ne procède. Les critères peuvent comprendre des seuils de défauts, une réconciliation des données, une couverture de support formé, une communication envoyée, un retour en arrière répété et une capacité fournisseur confirmée au pic de demande. Les portes ne sont pas de la bureaucratie lorsque les critères remontent à des modes d'échec connus. Elles empêchent l'optimisme de se convertir directement en risque réel pendant la semaine d'inscription.
+Lorsqu'une date figée au calendrier entre en collision avec des preuves de préparation manquantes, foncer malgré tout transforme l'optimisme en risque direct pour les usagers. Comblez l'écart bloquant, restreignez le périmètre initial (en basculant d'abord un groupement régional) ou exécutez explicitement le plan de repli sous le propriétaire responsable.
 
-Préférez la preuve de porte à la pression du calendrier lorsqu'un scénario mélange les deux. Une date sans preuve de préparation est un espoir assorti d'une échéance.
+## Le Support de vie précoce (ELS) boucle l'apprentissage en production
 
-### La transition apprend de la preuve réelle précoce
+Même les transitions les mieux répétées rencontrent des imprévus en production : pics réels, questions inédites et latences inter-équipes diffèrent du laboratoire. Le **Support de vie précoce (ELS / hypercare)** fournit une protection renforcée temporaire durant la première fenêtre active :
 
-Le support de début de vie existe parce que les conditions réelles enseignent toujours quelque chose que les environnements de test ont manqué. Les formes de volume, le comportement des utilisateurs et les temps de réponse des fournisseurs en production diffèrent des répétitions. Les équipes de transition qui instrumentent les premières semaines et les revoient chaque jour peuvent corriger la formation, les seuils et la capacité avant que de petites lacunes ne deviennent des habitudes enracinées. Cet apprentissage alimente l'amélioration continue et revient souvent vers la conception ou la construction pour la publication suivante.
+- Renfort d'effectif support dédié et escalade directe rapide vers ingénieurs de construction et spécialistes fournisseur.
+- Revue quotidienne des thèmes d'incidents, anomalies de données et résultats usagers dans les établissements.
+- Routage structuré des constats terrain vers **Concevoir**, **Construire** et **Amélioration continue** avant que des accrocs précoces ne se figent en défiance durable.
+- Critères explicites de sortie précisant quand l'hypercare redevient exploitation courante (par exemple cinq jours d'inscription consécutifs sans anomalie critique de données ni d'accessibilité).
 
-Cherchez des mesures d'hypercare, des revues précoces quotidiennes et des correctifs acheminés vers la construction ou la conception. Le courage seul n'est pas un support de début de vie.
+Dimensionnez l'ELS selon le **risque et la pointe d'usage** : une plateforme d'examens fortement sollicitée pendant les inscriptions d'août réclame une couverture renforcée cette semaine-là puis un régime normal plus léger ensuite.
 
-### Le support de début de vie boucle la boucle
+### Prendre une décision disciplinée de bascule quand les preuves sont incomplètes
 
-Le support de début de vie fournit une attention accrue après la transition : dotation supplémentaire, triage rapide des défauts, contrôles quotidiens du résultat et escalade claire vers les constructeurs. Les conclusions alimentent l'amélioration et ramènent parfois le travail vers la conception ou la construction. Sans support de début de vie, le bruit normal de transition devient de la méfiance des utilisateurs, et le personnel reconstruit des processus cachés pendant les semaines mêmes où le nouveau service a le plus besoin d'un usage honnête.
+Voyez comment le réseau scolaire traite un dilemme fréquent deux jours avant l'ouverture d'août : 98 % des salles sont réconciliées, mais trois tables d'aménagements spécifiques affichent encore des capacités discordantes et le vendeur externe n'a pas confirmé ses numéros d'astreinte week-end. Passer en force garantit le désordre à l'ouverture. À la place, le Propriétaire de service mène une revue structurée go/no-go :
+1. **Distinguer blocages critiques et défauts mineurs** : Des capacités manquantes pour candidats à besoins spécifiques menacent directement la conformité légale et l'accès ; un léger décalage de police sur un rapport interne d'administration ne bloque rien.
+2. **Exiger correction sous délai strict ou isolement de périmètre** : Imposez aux secrétariats et ingénieurs de corriger les trois tables et d'effectuer un appel de test d'astreinte avec le vendeur sous 24 heures, ou maintenez ces trois établissements sur la procédure de secours pendant que basculent les sites vérifiés.
+3. **Consigner les points de surveillance ELS** : Tout défaut esthétique mineur accepté entre dans le suivi quotidien ELS avec responsable et date cible afin de ne rien oublier au démarrage.
 
-Adaptez l'intensité du début de vie au risque et à la nouveauté. Une plateforme utilisée une fois par an à l'inscription mérite une couverture intense dans cette fenêtre et une couverture plus légère ensuite.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la porte de préparation à la transition scolaire et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Reconstruisez le plan de transition scolaire avec des portes de préparation qui auraient attrapé les échecs d'août.
-
-1. Réconciliez les données migrées de salles, de personnel et d'examens avec une validation de chaque secrétariat scolaire.
-2. Menéz des contrôles d'accessibilité et de charge de pointe avec de vrais volumes d'inscription et des outils d'assistance.
-3. Formez le personnel de support aux nouveaux scripts et répétez les principaux types d'incidents d'inscription.
-4. Confirmez la couverture du fournisseur pour la fenêtre d'inscription, y compris les délais d'escalade et les interlocuteurs.
-5. Répétez le retour en arrière vers l'ancien processus d'horaires et le déclencheur de décision.
-6. Dotez le support de début de vie chaque jour pendant l'inscription, puis réduisez-le au regard des mesures de résultat.
+Rendre explicites les critères de décision empêche l'agenda de primer sur la sécurité des usagers et protège la confiance des chefs d'établissement.
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+Rebuilt transition readiness checklist (Exam Timetabling):
+- Data gate:       100% room & candidate tables reconciled + signed by school registrars
+- Peak & access:   Load-tested at 2x peak registration + assistive screen-reader pass
+- Support gate:    New help desk scripts live; top 10 incident drills rehearsed
+- Rollback gate:   Rehearsed fallback trigger + named Service Owner go/no-go authority
+- Early life:      Daily ELS huddle during registration week; taper only after 5 stable days
 ```
 
-Le plan reconstruit traite la préparation comme une preuve entre les dimensions. Les données, les personnes, le processus, la technologie et la couverture des partenaires conditionnent chacun la date. Le support de début de vie transforme la première semaine d'inscription en apprentissage supervisé au lieu d'un échec public, ce qui protège la confiance dans un service que les écoles utilisent au moment le plus pressé.
+### Différencier des options d'examen proches sur itil-3.4
 
-| Domaine de préparation | Preuve | Échec d'août évité |
-|---|---|---|
-| Information | Données de salles et d'examens réconciliées | Enregistrements de salles manquants |
-| Personnes | Support et écoles formés | Réponses confuses du service desk |
-| Processus | Scripts actuels et retour en arrière | Reprise des anciens contournements |
-| Partenaires | Couverture de pointe confirmée | Retards d'escalade fournisseur |
+Les scénarios sur la Transition vérifient si vous confondez **fin de recette QA fournisseur** et **préparation globale d'un service pour la production**. Appliquez trois vérifications :
+- Rejetez les options déclarant une mise en ligne prête au seul motif que les tests fonctionnels logiciels ont réussi ou que des webinaires utilisateurs ont eu lieu.
+- Préférez les options exigeant des **preuves sur les quatre dimensions** (données migrées rapprochées, support formé avec guides à jour, seuils de repli répétés et permanence pointe fournisseur confirmée) avant de franchir le jalon.
+- Choisissez les réponses intégrant un **Support de vie précoce (ELS)** calibré sur le risque, doté de critères de sortie et d'un retour structuré vers Concevoir et Améliorer au lieu de relâcher le suivi le jour du lancement.
 
-## Pièges courants
+:::predict Anticipez avant de vérifier : un sponsor projet soutient que, comme la suite QA fournisseur a validé 100 % des cas fonctionnels, le centre de services n'a besoin ni de scripts actualisés ni d'exercices de repli avant la mise en ligne. Quels deux domaines de préparation manquent ?
+**La préparation Personnes/Processus (procédures de support à jour et exercices équipe répétés) et la maîtrise du risque de Transition (seuil et propriétaire de retour arrière répétés).** Les tests fonctionnels prouvent le comportement isolé du logiciel ; ils ne prouvent jamais que le support saura dépanner les usagers en direct ni revenir en arrière proprement si l'ouverture échoue.
+:::
 
-- **Assimiler les tests de fonctions à la préparation.** L'usage réel exige aussi une preuve sur les données, les personnes, le processus et les partenaires.
-- **Laisser le calendrier passer outre les portes.** Des dates sans preuve convertissent l'optimisme en risque réel.
-- **Former les utilisateurs, mais pas le support.** Les service desks échouent publiquement lorsque les scripts sont en retard sur le nouveau service.
-- **Sauter la répétition du retour en arrière.** Un retour en arrière non répété devient de l'improvisation au pic de demande.
-- **Arrêter l'attention à la mise en service.** Le support de début de vie attrape le bruit de transition avant que la méfiance ne s'installe.
+:::warning Antipatrons de Transition qui brisent la semaine de lancement
+- **Assimiler recette logicielle et préparation du service** : données non rapprochées, scripts dépassés et astreintes fournisseurs non confirmées font chuter des versions techniquement saines.
+- **Laisser la date du calendrier écraser un jalon rouge** : une échéance sans preuves transforme l'espoir en incident public.
+- **Former les utilisateurs finaux en oubliant le centre de services** : des agents armés des procédures d'hier perdent la confiance dès la première heure.
+- **Rédiger un plan de repli sans répéter les déclencheurs** : un retour arrière non testé devient improvisation sous forte pression.
+- **Relâcher l'attention dès l'ouverture** : supprimer l'ELS laisse les frictions précoces pousser les équipes vers d'anciens tableurs.
+:::
 
-## Points clés de l'examen
-
-- Séparez la préparation à la transition des tests de construction dans chaque scénario.
-- Conditionnez les dates de mise en service à une preuve sur les personnes, le processus, l'information, la technologie et les partenaires.
-- Répétez le retour en arrière et nommez son déclencheur et son responsable.
-- Financez un support de début de vie adapté au risque et aux pics d'usage.
-
-## Résumé
-
-- la porte de préparation à la transition scolaire Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La transition fait passer un service en usage réel** : Les activités de transition préparent les personnes, les processus, l'information, la technologie et les partenaires à l'exploitation réelle.
-- **Les portes de préparation protègent la date de mise en service** : Une porte de préparation examine la preuve au regard de critères convenus avant qu'une publication ne procède.
-- **La transition apprend de la preuve réelle précoce** : Le support de début de vie existe parce que les conditions réelles enseignent toujours quelque chose que les environnements de test ont manqué.
-- **Le support de début de vie boucle la boucle** : Le support de début de vie fournit une attention accrue après la transition : dotation supplémentaire, triage rapide des défauts, contrôles quotidiens du résultat et escalade claire vers les constructeurs.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::exam-lens Points de contrôle Transition de l'objectif itil-3.4 d'ITIL Foundation (Version 5)
+- Distinguez **tests de construction/fonctions** et **préparation à la Transition** sur personnes, processus, données migrées, technologie et partenaires.
+- Subordonnez la mise en production à des **preuves objectives de préparation** plutôt qu'à la pression du calendrier, incluant un **plan de retour arrière répété** avec seuil et propriétaire nommés.
+- Déployez un **Support de vie précoce (ELS)** proportionné au risque et aux pointes pour stabiliser le service et réinjecter les constats réels vers la conception et l'amélioration continue.
+:::

@@ -1,90 +1,150 @@
 ---
 id: itil-l-3.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
 lang: fr
 title: "Activités d'acquisition et de construction"
-summary: "Expliquez l'acquisition et la construction des offres, y compris les choix faire, acheter et s'associer."
+summary: "Expliquez l'acquisition et la construction des offres, y compris les choix faire, acheter ou s'associer."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Décision de remplacement de flotte logistique
+Une entreprise logistique régionale doit remplacer son logiciel vieillissant de planification de tournées sur douze entrepôts. La finance compare trois propositions très contrastées : un outil SaaS standard affichant la redevance la plus basse en année un, un développement interne complet et une plateforme régionale d'un partenaire adaptée à trois entrepôts sous température dirigée. Choisir avec justesse dans **Acquérir et Construire** impose d'évaluer le coût complet sur tout le cycle de vie (intégration, formation, support et conditions de sortie), de préserver les mises à jour standards via la discipline de configuration et de prouver l'**opérabilité** avant la Transition.
+:::
 
-Un groupe logistique doit remplacer les outils de planification de tournées dans ses dépôts. Un fournisseur propose un produit standard aux règles locales faibles, une équipe interne propose une construction sur mesure et un partenaire régional suggère d'adapter sa plateforme pour trois dépôts. Finance voit trois prix, les opérations voient trois profils de risque et le parrain veut une règle de décision qui pèse l'adéquation au résultat, le coût total, la rapidité, les compétences et le coût de sortie avant que quiconque ne signe. L'étape du cycle de vie est acquérir et construire, et l'enregistrement doit prouver le choix.
+## Comparer Faire, Acheter et S'associer sur la valeur totale du cycle de vie
 
-## Ce qu'il faut savoir
+Le tarif initial de licence ou de développement ne raconte qu'une fraction de la réalité financière et opérationnelle. Un abonnement SaaS 40 % moins cher la première année devient souvent la piste la plus onéreuse dès la troisième année une fois ajoutés connecteurs spécifiques, formation en dépôt, frais de modification éditeur et pénalités de résiliation. Tout choix d'Acquérir ou Construire doit évaluer six facteurs ensemble sur la durée de vie utile :
+1. **Adéquation au résultat** : Avec quelle justesse l'option couvre-t-elle contraintes de tournée, seuils thermiques et fiabilité de dispatch des douze entrepôts ?
+2. **Coût complet de cycle de vie** : Additionnez licences ou développement, reprise de données, intégrations API, formation des équipes, masse salariale de support et **coût de sortie ou de remplacement** sur trois à cinq ans.
+3. **Délai d'obtention de valeur** : À quelle vitesse les dépôts obtiennent-ils des gains mesurables sans attendre dix-huit mois un développement sur mesure ?
+4. **Risque opérationnel et de livraison** : Que se passe-t-il si des développeurs clés quittent l'entreprise, ou si un éditeur SaaS relève ses prix ou supprime une règle locale ?
+5. **Compétences internes requises** : L'entreprise dispose-t-elle réellement des compétences d'ingénierie produit, correctifs sécurité et astreinte 24/7 pour porter une application propre à long terme ?
+6. **Souplesse d'évolution et de sortie** : L'entreprise peut-elle absorber les correctifs éditeur sans heurts et exporter l'historique des tournées sans frais prohibitifs en cas de changement ?
 
-### Acquérir ou construire est une décision de valeur
+| Option d'approvisionnement | Atout majeur | Coût caché de cycle de vie à chiffrer d'avance | Discipline de gouvernance exigée |
+|---|---|---|---|
+| **Acquérir (Acheter standard)** | Délai court, feuille de route et support éditeur | Effort d'intégration, écarts fonctionnels, migration et verrouillage contractuel | Privilégier la **configuration** plutôt que la modification lourde du noyau pour garder les mises à jour |
+| **Construire (Faire en interne)** | Adéquation exacte aux règles légales ou différenciantes uniques | Salaires continus d'ingénierie, correctifs sécurité, astreinte, risque de rotation | Intégrer l'**opérabilité** (supervision, procédures, repli, contrôle d'accès) dès le code |
+| **S'associer (Coadapter)** | Savoir-faire métier et livraison régionale partagée | Dépendance partenaire, droits partagés sur évolutions, clauses de préavis | Encadrer strictement le périmètre adapté, la gouvernance conjointe et les clauses de sortie |
 
-Les activités d'acquisition et de construction créent ou obtiennent les éléments de l'offre nécessaires au résultat : logiciels, appareils, services du fournisseur, configuration, données et documentation. La décision compare l'adéquation au résultat, le coût total sur la durée utile, le délai de valeur, le risque, les compétences requises et la capacité à sortir ou à changer plus tard. Le prix de licence seul trompe, car le support, l'intégration, la formation et le remplacement coûtent souvent plus. Les scénarios d'examen cachent ces coûts à la vue du lecteur attentif.
+### Discipliner configuration contre personnalisation sur les outils acquis
 
-Lisez chaque mention de coût comme une partie de la décision. La formation, l'intégration et les termes de sortie appartiennent à côté du prix affiché dans le tableau de comparaison.
+Lorsque les dépôts réclament des adaptations sur un SaaS standard, séparez **configuration** (paramétrages natifs, règles métier et champs supportés) de **personnalisation** (réécriture du coeur logiciel ou branches dédiées). La configuration préserve les mises à jour automatiques de l'éditeur et les SLA standards. La personnalisation profonde casse la compatibilité ascendante, alourdit les tests de non-régression à chaque correctif de sécurité et enferme l'acheteur dans des contrats captifs. Réservez le code spécifique aux obligations légales prouvées ou aux vrais avantages concurrentiels, et simplifiez les vieilles habitudes locales dès lors que le résultat reste intact.
 
-### La configuration protège l'adéquation standard
+## Atelier interactif de décision : choisir et verrouiller l'étape du logiciel de tournées
 
-Lorsqu'on achète un produit standard, la configuration adapte les paramètres, les flux de travail et les données aux besoins locaux sans réécrire le cœur. Une personnalisation excessive peut détruire les parcours de mise à niveau et la valeur du support fournisseur. L'enregistrement de conception doit énoncer quelles règles locales comptent vraiment, quelles habitudes peuvent changer et où le produit doit rester standard. Cette discipline maintient les décisions d'acquisition économiques dans l'ensemble de la flotte.
+Prenez deux décisions consécutives de gouvernance dans Acquérir et Construire pour le déploiement sur les douze entrepôts.
 
-Préférez la configuration pour la variation locale, sauf si une règle légale ou critique pour le résultat exige un changement plus profond. Les options qui personnalisent tout signalent en général un risque de coût et de support.
-
-### Les livrables de construction doivent prouver la préparation à la transition
-
-Le travail de construction produit plus qu'un service configuré. Il produit une preuve de tests, des points de surveillance, des procédures de déploiement et de retour en arrière, et une documentation opérationnelle sur laquelle la transition s'appuiera. Lorsque les équipes de construction traitent ces artefacts comme de la paperasse, la transition hérite d'une offre non prouvée et découvre les lacunes en conditions réelles. Les activités d'acquisition et de construction portent donc des critères de sortie explicites partagés avec la transition, afin que la préparation soit démontrée par des artefacts plutôt qu'affirmée en réunion.
-
-Jugez l'exhaustivité de la construction aux artefacts de transition : retour en arrière testé, tableaux de bord, manuels d'exploitation et préparation du support, et pas seulement des listes de fonctions.
-
-### Le travail de construction exige l'exploitabilité dès le départ
-
-Construire comprend le codage, la configuration, les tests, la documentation, les supports de formation et la préparation opérationnelle. L'exploitabilité signifie que la surveillance, les procédures de support, le contrôle d'accès, la sauvegarde et la gestion des échecs connus existent avant la transition. Une construction qui ne peut pas être soutenue devient un générateur d'incidents avec une date de lancement. La pensée du cycle de vie juge donc les livrables de construction à la charge d'exploitation qu'ils créent, et pas seulement à l'exhaustivité des fonctions.
-
-Demandez ce que l'équipe de support reçoit au transfert. Les manuels, les mesures et le personnel formé sont des livrables de construction, et non des pensées après coup de la transition.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la décision d'acquisition de la planification de tournées et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Comparez les trois options de planification de tournées au moyen d'un seul enregistrement de décision auquel Finance et les opérations font tous deux confiance.
-
-1. Notez chaque option au regard des règles de résultat, y compris les différences de dépôts et les limites légales de conduite.
-2. Totalisez le coût sur la durée attendue : licence ou construction, intégration, formation, support et sortie.
-3. Mettez à l'épreuve la profondeur de personnalisation au regard des conséquences de mise à niveau et de support pour le produit standard.
-4. Évaluez les compétences nécessaires en interne et chez les partenaires, avec des actions de recrutement ou de formation chiffrées.
-5. Pilotez l'option de tête dans un dépôt et mesurez le résultat, l'expérience et la charge de support.
-6. Signez seulement lorsque la préparation à la transition, l'exploitabilité et les termes de sortie siègent dans le même enregistrement.
-
-```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Gouverner le choix faire, acheter ou s'associer pour la planification de tournées",
+  "prompt": "Prenez deux décisions consécutives dans Acquérir et Construire protégeant la valeur totale du cycle de vie et la préparation opérationnelle.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Étape 1 : L'éditeur SaaS standard affiche la licence la moins chère la première année, mais les chefs d'entrepôt exigent de réécrire 14 modules centraux pour reproduire chaque particularité de leurs anciens tableurs. Que doit recommander le propriétaire de service ?",
+      "choices": [
+        {
+          "label": "Comparer le coût complet de cycle de vie (intégration, formation, support, sortie) entre options, configurer le standard uniquement pour les règles légales ou de résultat prouvées et mener un pilote sur un entrepôt avant généralisation",
+          "outcome": "Protège l'ajustement standard et la valeur du cycle de vie",
+          "verdict": "best",
+          "explain": "La configuration préserve le support éditeur et les futures montées de version tout en gardant un coût complet réaliste. Un pilote sur un site révèle les écarts avant d'engager toute la flotte.",
+          "next": "a2"
+        },
+        {
+          "label": "Signer aussitôt la licence SaaS la moins chère en année un et payer l'éditeur pour personnaliser en profondeur les 14 anciens flux locaux",
+          "outcome": "Détruit la trajectoire de mise à jour et masque le coût de cycle de vie",
+          "verdict": "avoid",
+          "explain": "Modifier en profondeur un produit standard brise les évolutions futures, gonfle les frais continus de maintenance et annule l'intérêt d'un achat standard."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Étape 2 : Le développement termine les fonctions d'optimisation de tournées deux semaines en avance, mais les alertes de supervision, les guides d'exploitation dépôt et les procédures de retour arrière ne sont ni construits ni testés. L'ingénierie demande de passer en Transition dès lundi. Comment décidez-vous ?",
+      "choices": [
+        {
+          "label": "Valider immédiatement la Transition puisque les tests unitaires fonctionnels sont verts et que le support rédigera les guides après lancement",
+          "outcome": "Livre un service inopérable en Transition",
+          "verdict": "avoid",
+          "explain": "Une réalisation fonctionnellement achevée sans supervision, procédures, contrôle d'accès ni retour arrière testé transforme le lancement en usine à incidents."
+        },
+        {
+          "label": "Bloquer le jalon de sortie tant que les livrables d'opérabilité (tableaux de supervision, repli testé, guides support et transfert formé) ne sont pas vérifiés aux côtés des fonctions",
+          "outcome": "Impose l'opérabilité intégrée",
+          "verdict": "best",
+          "explain": "Les livrables d'Acquérir et Construire incluent dès le départ l'opérabilité et la préparation à la Transition, et non le seul code ou des écrans paramétrés."
+        }
+      ]
+    }
+  }
+}
 ```
 
-L'enregistrement remplace l'achat au prix le plus bas par un jugement de cycle de vie. La licence la moins chère peut perdre une fois que le coût d'intégration et de sortie entre en ligne de compte. L'option partenaire obtient une audition équitable, car la profondeur d'adaptation et les termes de support sont explicites. Les opérations font davantage confiance à la preuve du pilote qu'aux démonstrations du fournisseur.
+## L'opérabilité comme livrable non négociable de Construction
 
-| Choix | Force | Coût caché à chiffrer |
-|---|---|---|
-| Acquérir le standard | Rapidité et support fournisseur | Lacunes d'adéquation et termes de sortie |
-| Construire sur mesure | Adéquation exacte aux règles | Compétences, support, entretien à long terme |
-| Adapter le partenaire | Expertise locale | Dépendance et droits de changement |
+Que l'on achète, construise ou s'associe, **Construire n'est jamais fini quand le code compile**. L'opérabilité doit être conçue et testée dans Acquérir et Construire avant d'ouvrir la Transition :
+- **Télémétrie et alertes** : Contrôles automatisés de santé, seuils de latence et alertes de rupture de flux visibles sur des tableaux partagés d'exploitation.
+- **Déploiement et retour arrière éprouvés** : Procédures de repli documentées et répétées en préproduction pour annuler en quelques minutes une table défectueuse sans bloquer douze entrepôts.
+- **Preuves sécurité, accès et reprise** : Droits par rôle par dépôt, tests de sauvegarde/restauration et fiches d'erreurs connues prêtes pour le niveau 1.
+- **Passage de relais formé au support** : Équipes du centre de services et coordinateurs formés aux incidents courants de dispatch avant le premier pilote.
 
-## Pièges courants
+### Encadrer le déploiement sur douze dépôts par un pilote ciblé
 
-- **Comparer seulement le prix de licence.** Le coût total sur la durée décide de la valeur, et non la première facture.
-- **Personnaliser un produit standard à mort.** Les mises à niveau et le support s'effondrent sous des changements profonds.
-- **Traiter la construction comme du seul code.** Les livrables d'exploitabilité évitent les surprises de transition.
-- **Sauter le pilote.** La réalité des dépôts expose des problèmes d'adéquation que le matériel de vente cache.
-- **Ignorer le coût de sortie.** Les termes de verrouillage façonnent chaque négociation et chaque remplacement futurs.
+Au lieu de signer un engagement figé sur douze entrepôts sur la foi d'une démonstration commerciale, le propriétaire du service logistique structure Acquérir et Construire autour d'un jalon mesurable de sortie :
 
-## Points clés de l'examen
+```text
+Acquire & Build exit record (Route-Planning Platform):
+- Sourcing mix:    Standard SaaS core configured for 9 depots + partner cold-chain module for 3 depots
+- Lifecycle cost:  3-year TCO modeled (licenses + API integration + training + exit data-export clause)
+- Customization:   12 of 14 legacy spreadsheet quirks dropped; 2 statutory cold-chain rules configured
+- Operability:     Alert thresholds, tested rollback (< 15 min), and depot runbooks verified in pilot
+- Gate rule:       Multi-depot Transition opens only after 14-day pilot passes operability & dispatch SLA
+```
 
-- Comparez les options faire, acheter et s'associer sur l'adéquation, le coût total, le risque, la rapidité et la sortie.
-- Chiffrez l'intégration, la formation, le support et la sortie à côté du coût affiché.
-- Protégez la valeur du produit standard par une discipline de configuration.
-- Exigez une preuve d'exploitabilité avant l'approbation de la transition.
+Si le pilote révèle une alerte GPS manquante ou un cas thermique ambigu, la correction s'opère à bas coût dans Construire avant que onze autres entrepôts n'en dépendent.
 
-## Résumé
+### Encadrer dépendances partenaires et clauses de sortie avant signature
 
-- la décision d'acquisition de la planification de tournées Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Acquérir ou construire est une décision de valeur** : Les activités d'acquisition et de construction créent ou obtiennent les éléments de l'offre nécessaires au résultat : logiciels, appareils, services du fournisseur, configuration, données et documentation.
-- **La configuration protège l'adéquation standard** : Lorsqu'on achète un produit standard, la configuration adapte les paramètres, les flux de travail et les données aux besoins locaux sans réécrire le cœur.
-- **Les livrables de construction doivent prouver la préparation à la transition** : Le travail de construction produit plus qu'un service configuré.
-- **Le travail de construction exige l'exploitabilité dès le départ** : Construire comprend le codage, la configuration, les tests, la documentation, les supports de formation et la préparation opérationnelle.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Lorsqu'une organisation s'associe avec un acteur régional pour des briques spécialisées, telles que les tournées sous température dirigée de trois des douze sites, la gouvernance d'Acquérir et Construire doit verrouiller les frontières commerciales et opérationnelles avant l'intégration technique :
+- **Frontière d'adaptation** : Précisez quelles règles de chaîne du froid relèvent du paramétrage partenaire versus code spécifique, et qui maintient ces extensions lorsque les API centrales évoluent.
+- **Protocole partagé d'incidents et changements** : Définissez délais de prise en charge et co-diagnostic quand une alerte thermique échoue entre le coeur SaaS et le module froid partenaire.
+- **Sortie propre et portabilité des données** : Exigez formats standards d'export de l'historique de tournées, préavis de dépréciation d'API et tarifs d'accompagnement encadrés pour éviter tout verrouillage bloquant en année quatre.
+
+### Vérifier l'opérabilité intégrée via un exercice réel à blanc
+
+Les listes de contrôle sur papier ne prouvent jamais l'opérabilité. Avant de quitter Acquérir et Construire, l'équipe logistique exécute un exercice de panne en environnement de test : simulez un import corrompu de planning d'entrepôt, vérifiez le déclenchement de l'alerte automatique sous cinq minutes, confirmez que l'analyste retrouve la fiche exacte d'erreur connue, contrôlez la trace propre dans le journal d'audit des accès et exécutez le retour arrière complet en moins de quinze minutes. Réussir cet exercice réel garantit à la Transition un service exploitable plutôt qu'un simple jeu de fonctionnalités.
+
+### Différencier des options d'examen proches sur itil-3.3
+
+Les questions sur Acquérir et Construire testent réalisme financier, discipline d'évolution et opérabilité intégrée. Appliquez trois repères :
+- Écartez les choix comparant les offres uniquement sur le **prix de licence année un** ou les **heures initiales de code** ; exigez le **coût complet du cycle de vie**, incluant intégration, support durable, formation et clauses de sortie.
+- Préférez la **configuration standard** (et la simplification des anciens usages) à la personnalisation lourde des progiciels pour préserver support et mises à jour éditeur.
+- Écartez les réponses transférant le code en Transition avant validation des **livrables d'opérabilité** (supervision, repli testé, sécurité, procédures et support formé).
+
+:::predict Anticipez avant de vérifier : pourquoi ITIL met-il fortement en garde contre la personnalisation lourde d'un progiciel standard acquis lorsqu'une configuration native associée à une légère adaptation des habitudes atteint le même résultat métier ?
+Parce que **la personnalisation lourde brise les montées de version standards**, multiplie les coûts de tests de non-régression à chaque correctif fournisseur et affaiblit le support éditeur, transformant un achat économique en dette de maintenance permanente.
+:::
+
+:::exam-lens Points de contrôle de l'objectif itil-3.3 d'ITIL Foundation (Version 5)
+- Évaluez les choix **Faire, Acheter et S'associer** sur le **coût total du cycle de vie** (licence/build, intégration, formation, support et **conditions de sortie**), adéquation, délai, compétences et risque, jamais sur la seule année un.
+- Privilégiez la **configuration** plutôt que la personnalisation profonde afin de préserver les mises à jour standards et le support fournisseur.
+- Exigez les **livrables d'opérabilité** (supervision, repli testé, procédures, sécurité, support formé) comme **critères obligatoires de sortie d'Acquérir et Construire** avant d'entrer en Transition.
+:::
