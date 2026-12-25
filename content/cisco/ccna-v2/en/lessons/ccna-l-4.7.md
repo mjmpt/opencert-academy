@@ -61,8 +61,9 @@ Within 30 days, a university campus suffers five Layer 2 incidents that perimete
 
 ### Two critical operational dependencies
 
-1. **DHCP Snooping MUST populate its binding table BEFORE enabling DAI**: turning on `ip arp inspection vlan 10,20` while the binding table is empty (or without ARP ACLs for static printers/servers) drops legitimate ARP traffic across the VLAN.
-2. **Option 82 caveat (`no ip dhcp snooping information option`)**: Cisco switches inject DHCP Option 82 by default on untrusted ports with `giaddr = 0.0.0.0`, which many DHCP relays/servers drop unless disabled on access switches.
+1. **DHCP Snooping MUST populate its binding table BEFORE enabling DAI**: turning on `ip arp inspection vlan 10,20` while the binding table is empty (or without ARP ACLs for static printers/servers) drops legitimate ARP traffic across the VLAN. In production cutovers, enable `ip dhcp snooping vlan 10,20` first, wait at least one full DHCP lease cycle (or trigger client `ipconfig /renew` across classrooms) while verifying entries in `show ip dhcp snooping binding`, and only then activate `ip arp inspection vlan 10,20`. For devices with static IPs (printers, cameras, servers), create an **`arp access-list STATIC-HOSTS`** (`permit ip host 10.10.0.10 mac host 0011.2233.4455`) and bind it via **`ip arp inspection filter STATIC-HOSTS vlan 10`** before turning on DAI.
+2. **Option 82 caveat (`no ip dhcp snooping information option`)**: Cisco switches inject DHCP Option 82 (Circuit ID / Remote ID) by default on untrusted ports with **`giaddr = 0.0.0.0`**, which many DHCP relays and servers reject as malformed unless you disable Option 82 insertion on Layer 2 access switches. Also set **`ip dhcp snooping limit rate <pps>`** (for example `10` pps) on host ports so a rogue client running a DHCP starvation attack cannot flood `DHCPDISCOVER` frames and exhaust the entire DHCP scope.
+3. **Inter-switch trunks need explicit trust for BOTH DHCP Snooping and DAI**: every trunk link leading toward the distribution switch, DHCP server, or IPv6 first-hop router requires **`ip dhcp snooping trust`** and **`ip arp inspection trust`**, while **`ipv6 nd raguard attach-policy HOSTS`** (`device-role host`) belongs strictly on host-facing access ports (apply a `device-role router` policy or omit RA Guard on router uplinks).
 
 ## Interactive Cisco IOS XE CLI console: audit Layer 2 defenses on `SW-DORM#`
 
@@ -140,7 +141,21 @@ interface GigabitEthernet1/0/20
  switchport port-security violation restrict
 ```
 
-Support all five controls with baseline Layer 2 hygiene: `shutdown` unused ports in a parking VLAN, enforce `switchport mode access` + `switchport nonegotiate` on host jacks, move users off VLAN 1, and align unused native VLANs on trunks.
+Support all five controls with baseline Layer 2 hygiene: `shutdown` unused ports in a parking VLAN, enforce `switchport mode access` + `switchport nonegotiate` on host jacks, move users off VLAN 1, and align unused native VLANs on trunks. When using **`switchport port-security mac-address sticky`**, remember that learned sticky MAC addresses are written dynamically into `running-config` (`switchport port-security mac-address sticky 0050.56aa.1020`), so you must run **`copy running-config startup-config`** if those port bindings must survive a switch reload.
+
+## Diagnosing err-disabled ports, recovery options, and exam differentiation
+
+When Port Security (`violation shutdown`), Storm Control (`action shutdown`), or BPDU Guard trips, the switch places the interface into **`err-disabled`** (`line protocol down (err-disabled)`). Troubleshoot and recover safely in three steps:
+- Run **`show interfaces status err-disabled`** and **`show errdisable recovery`** to identify the exact trigger (`psecure-violation`, `storm-control`, `bpduguard`, or `dhcp-rate-limit`) rather than blindly bouncing ports.
+- Clear the offending rogue hub, loop, or unauthorized device first, then either reset manually (**`shutdown`** followed by **`no shutdown`**) or configure controlled auto-recovery (**`errdisable recovery cause psecure-violation`** with **`errdisable recovery interval 300`**).
+- Inspect per-feature counters via **`show storm-control`**, **`show ipv6 nd raguard policy`**, and **`show port-security address`** during routine audits.
+
+### Exam-option differentiation: choosing the exact Layer 2 defense
+
+- **Symptom: users receive `192.168.x.x` leases from a student's Wi-Fi router**: enable **DHCP Snooping** (untrusted host ports, **`trust`** on server uplink).
+- **Symptom: workstation ARP cache maps the gateway IP to an attacker laptop MAC**: enable **DAI** (backed by DHCP Snooping bindings + **ARP ACLs** for static hosts).
+- **Symptom: Port Security stops unknown MACs silently vs logs vs disables port**: **`protect`** = drop silently; **`restrict`** = drop + syslog/counter (port stays up); **`shutdown`** = drop + syslog/counter + **`err-disabled`**.
+- **Symptom: switch drops legitimate DHCP immediately after enabling snooping**: missing **`ip dhcp snooping trust`** on the uplink or missing **`no ip dhcp snooping information option`**.
 
 :::predict Diagnose before checking: why did every client on VLAN 10 lose DHCP immediately after `ip dhcp snooping vlan 10` was applied?
 Because **every port starts untrusted by default**, and the engineer forgot **`ip dhcp snooping trust`** on uplink `Te1/1/1` (or left Option 82 enabled when the relay rejects `giaddr=0.0.0.0` Option 82 packets). Trusting the uplink toward the DHCP server/relay immediately allows `DHCPOFFER` and `DHCPACK` through.

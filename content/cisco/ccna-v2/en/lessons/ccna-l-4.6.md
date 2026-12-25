@@ -129,7 +129,15 @@ Choose a test workstation on Vlan20 and an approved endpoint for each expected o
 
 Exercise the approved DNS resolver on UDP and TCP. A client can retry over TCP when the UDP response is truncated, so allowing UDP alone can leave a case intermittent. The lab tests a single UDP request to keep the rule-order exercise short. The device example includes both. Test the managed router's SSH policy from a student workstation and from a separate admin workstation on `192.168.99.0/24`. The VTY policy protects remote access to the router itself. The interface ACL applies to the packets that enter Vlan20 at the routed interface.
 
-An IPv4 ACL does not establish an IPv6 policy. If the student network runs both families, check the equivalent IPv6 policy independently. Keep a working management session or console during the change. Verify the list name and direction before committing the change to startup configuration. Save the verified config and the counter observations in the change ticket so a second operator can reproduce the tests.
+An IPv4 ACL does not establish an IPv6 policy. If the student network runs both families, check the equivalent IPv6 policy independently (`ipv6 access-list` and `ipv6 traffic-filter`). Keep a working management session or console during the change. Verify the list name and direction before committing the change to startup configuration. Save the verified config and the counter observations in the change ticket so a second operator can reproduce the tests.
+
+## Safe sequence editing, return traffic (`established`), and exam differentiation
+
+Standard IOS XE ACLs are **stateless**: they evaluate every packet independently rather than tracking a session table like a next-generation firewall. Notice how `STUDENTS-IN` sits **inbound** on `Vlan20`: it inspects outgoing student requests (`192.168.20.x -> Internet:443`). Because no outbound ACL is placed on `Vlan20`, return packets from Internet web servers (`source port 443 -> 192.168.20.x:ephemeral`) re-enter `Vlan20` toward student PCs unobstructed. If security policy ever forces an **inbound ACL on an external/WAN interface** to allow return TCP replies for internally initiated connections while blocking unsolicited inbound TCP SYNs, add the **`established`** keyword (e.g., `permit tcp any 192.168.20.0 0.0.0.255 established`), which matches TCP packets carrying the **`ACK` or `RST`** bit set.
+
+When maintaining live named ACLs during a change window, never remove the whole list while `ip access-group` stays bound or type `no ip access-list extended STUDENTS-IN` while traffic relies on it. Instead, edit individual numbered ACEs inside `ip access-list extended STUDENTS-IN` (`15 deny ...`, `no 35`) and tidy spacing later with **`ip access-list resequence STUDENTS-IN 10 10`**.
+
+- **Exam-option differentiation**: **Standard ACLs (`1..99`, `1300..1999`)** match **source IP only** and go **close to destination** (or on `line vty` with **`access-class`**); **Extended ACLs (`100..199`, `2000..2699`, named)** match protocol + source/destination IPs and L4 ports and go **close to source** with **`ip access-group`**. If an option applies `ip access-group` under `line vty 0 15`, reject it immediately.
 
 :::predict Predict the outcome before checking:
 An extended ACL contains:
