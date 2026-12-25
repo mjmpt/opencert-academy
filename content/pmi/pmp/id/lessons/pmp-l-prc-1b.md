@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: id
-title: "Mengembangkan rencana terintegrasi: pembangunan dan ketergantungan"
-summary: "Buat rencana terintegrasi, estimasikan upaya dan sumber daya, dan periksa rencana terkonsolidasi untuk celah dan nilai."
+title: "Menyusun rencana terintegrasi: pembangunan rencana dan ketergantungan"
+summary: "Membuat rencana terintegrasi, mengestimasi upaya dan sumber daya, serta memeriksa rencana gabungan terhadap celah dan nilai."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sponsor program museum menyetujui pendekatan hybrid. Enam minggu kemudian rencana-rencana subproyek berdiri berdampingan dan saling bertentangan. Tim konstruksi menjadwalkan serah terima galeri pada bulan keempat belas. Tim pameran membutuhkan dudukan terpasang pada bulan ketiga belas. Lembaga pendanaan mengharapkan laporan keberlanjutan pada bulan kedua belas yang membutuhkan data energi dari model bangunan yang belum ditugaskan ke siapa pun. Manajer program kini harus menyusun satu rencana terintegrasi dari bagian-bagian tersebut, mengestimasi gabungan upaya serta kebutuhan sumber daya, dan menyingkap celah ketergantungan selagi penutupannya masih murah.
+:::
 
-Sponsor program museum menyetujui pendekatan hybrid. Enam minggu kemudian rencana subproyek ada berdampingan dan saling bertentangan. Tim bangunan menjadwalkan serah terima galeri pada bulan empat belas. Tim pameran membutuhkan mounts terpasang pada bulan tiga belas. Badan pendanaan mengharapkan laporan keberlanjutan pada bulan dua belas yang membutuhkan data energi dari model bangunan yang tidak dikomitmenkan siapa pun. Manajer program sekarang harus membuat satu rencana terintegrasi dari bagian bagiannya, mengestimasi upaya terkonsolidasi dan permintaan sumber daya, dan mengekspos celah ketergantungan saat masih murah ditutup.
+## Membangun rencana terintegrasi dan ketergantungan
 
-## Hal yang perlu Anda ketahui
+### Rencana terintegrasi adalah satu artefak, bukan sekumpulan rencana dalam folder
 
-### Rencana terintegrasi adalah satu artefak, bukan folder rencana
+**Rencana terintegrasi adalah satu artefak, bukan sekumpulan rencana dalam folder**: Rencana manajemen proyek terintegrasi memadukan lingkup, jadwal, anggaran, sumber daya, kualitas, komunikasi, dan tata kelola ke dalam satu kesatuan utuh dengan rujukan silang dan satu nomor versi. Rencana subproyek memberi masukan kepadanya, bukan menggantikannya. Folder museum gagal karena tiap rencana mengoptimalkan secara lokal: konstruksi memenuhi tanggal serah terimanya, pameran memenuhi kebutuhan dudukannya, dan kedua kebenaran itu bertabrakan di bulan ketiga belas. Integrasi berarti membaca lintas rencana untuk menemukan milestone bersama, personel bersama, dana bersama, dan risiko bersama, lalu menulis ulang bagian yang bertentangan menjadi satu urutan tunggal dengan satu pemilik akuntabel per sambungan. Sponsor membaca rencana terintegrasi; tidak ada yang membaca enam subrencana berharap melihat kontradiksi secara kebetulan.
 
-**Rencana terintegrasi adalah satu artefak, bukan folder rencana**: Rencana manajemen proyek terintegrasi (integrated plan) mengkonsolidasikan lingkup, jadwal, anggaran, sumber daya, kualitas, komunikasi, dan tata kelola menjadi keseluruhan koheren dengan referensi silang dan satu versi. Rencana subproyek memberinya makan, tetapi tidak menggantikannya. Folder museum gagal karena setiap rencana mengoptimalkan lokal: bangunan memenuhi tanggal serah terimanya, pameran memenuhi kebutuhan mounts mereka, dan kedua kebenaran itu bertabrakan pada bulan tiga belas. Integrasi berarti membaca antar rencana untuk tonggak bersama, orang bersama, uang bersama, dan risiko bersama, lalu menulis ulang potongan yang bertentangan menjadi urutan tunggal dengan satu pemilik bertanggung jawab per jahitan. Sponsor membaca rencana terintegrasi. Tidak ada yang membaca enam subrencana berharap menemukan kontradiksi.
+Nilailah integrasi dengan memeriksa apakah tersedia satu versi terkonsolidasi yang dapat disetujui sponsor tanpa harus membuka subrencana di sampingnya.
 
-Nilailah integrasi dari apakah satu versi terkonsolidasi ada yang dapat disetujui sponsor tanpa subrencana di sampingnya.
+### Estimasi harus menggabungkan upaya dan permintaan sumber daya
 
-### Estimasi harus mengkonsolidasikan upaya dan permintaan sumber daya
+**Estimasi harus menggabungkan upaya dan permintaan sumber daya**: Estimasi terkonsolidasi menjumlahkan upaya kerja dan kebutuhan sumber daya di seluruh komponen, lalu mengujinya terhadap ketersediaan nyata. Tim kurator muncul di tiga subrencana masing-masing empat puluh persen, yang berarti seratus dua puluh persen dari dua orang, celah yang tidak terlihat sebelum konsolidasi. Histogram sumber daya bulanan menyingkap puncak instalasi pameran bertabrakan dengan puncak penyempurnaan konstruksi pada teknisi listrik yang sama. Estimasi juga memakai rentang di titik ketidakpastian yang jujur, seperti estimasi tiga titik yang digulung ke dalam rencana dengan kontinjensi disimpan secara terlihat. Konsolidasi mengubah optimisme lokal menjadi uji realitas program selagi penyesuaian staf masih mungkin dilakukan.
 
-**Estimasi harus mengkonsolidasikan upaya dan permintaan sumber daya**: Estimasi terkonsolidasi menjumlahkan upaya pekerjaan dan persyaratan sumber daya antar komponen, lalu mengujinya terhadap ketersediaan. Tim kurator muncul dalam tiga subrencana masing masing empat puluh persen, yang merupakan seratus dua puluh persen dari dua orang, celah tak terlihat sampai konsolidasi. Histogram sumber daya per bulan mengungkap puncak instalasi pameran bertabrakan dengan puncak snagging bangunan untuk teknisi listrik yang sama. Estimasi juga menggunakan rentang di mana ketidakpastian jujur, seperti tiga estimasi titik digulung ke rencana dengan kontinjensi dipegang terlihat. Konsolidasi mengubah optimisme lokal menjadi pemeriksaan kenyataan program saat perubahan staf masih mungkin.
+Nilailah konsolidasi dengan memeriksa apakah personel bersama, beban puncak, dan dana dijumlahkan serta diuji terhadap ketersediaan.
 
-Nilailah konsolidasi dari apakah orang bersama, puncak, dan uang dijumlahkan dan diuji terhadap ketersediaan.
+### Tinjauan ketergantungan menemukan celah, benturan, dan nilai yang hilang
 
-### Peninjauan ketergantungan menemukan celah, bentrokan, dan nilai hilang
+**Tinjauan ketergantungan menemukan celah, benturan, dan nilai yang hilang**: Menilai rencana terkonsolidasi berarti melacak setiap ketergantungan antar komponen dan memverifikasi keberlanjutan nilai bisnis. Laporan keberlanjutan bulan kedua belas belum memiliki model energi yang ditugaskan, celah yang hanya ditemukan dengan melacak ketergantungan laporan ke belakang. Ketergantungan instalasi dudukan menambah satu bulan pada urutan serah terima cangkang. Tinjauan nilai menanyakan apakah setiap komponen masih melayani hasil program: satu subproyek pameran ternyata menyimpang menjadi atraksi mandiri yang tidak lagi didanai sponsor. Tinjauan ketergantungan dan nilai adalah pekerjaan terjadwal dengan daftar periksa, bukan harapan bahwa peninjau melihat tabrakan saat membaca sepintas.
 
-**Peninjauan ketergantungan menemukan celah, bentrokan, dan nilai hilang**: Menilai rencana terkonsolidasi berarti melacak setiap ketergantungan antar komponen dan memverifikasi nilai bisnis berkelanjutan. Laporan keberlanjutan bulan dua belas tidak memiliki model energi yang dikomitmenkan, celah ditemukan hanya dengan melacak ketergantungan laporan mundur. Ketergantungan instalasi mounts menambahkan sebulan ke urutan serah terima shell. Peninjauan nilai bertanya apakah setiap komponen masih melayani hasil program: satu subproyek pameran telah menyimpang menjadi atraksi mandiri yang tidak lagi didanai sponsor. Peninjauan ketergantungan dan nilai adalah pekerjaan terjadwal dengan checklist, bukan harapan peninjau memperhatikan tabrakan saat membaca cepat.
-
-Nilailah peninjauan dari apakah setiap ketergantungan dilacak ke pemilik, tanggal, dan pendahulu terserahkan.
+Nilailah tinjauan dengan memeriksa apakah setiap ketergantungan tertelusur ke pemilik, tanggal, dan pendahulu yang terserahkan.
 
 ### Pemeliharaan menjaga rencana terintegrasi tetap hidup
 
-**Pemeliharaan menjaga rencana terintegrasi tetap hidup**: Rencana terintegrasi yang disetujui sekali dan tidak pernah dipelihara menjadi fiksi historis dalam satu kuartal. Pemeliharaan berarti menerapkan perubahan yang disetujui antar semua komponen terpengaruh, memperbarui baseline melalui tata kelola, dan menerbitkan kembali versi terkonsolidasi dengan log perubahan. Ketika dewan menggeser dengar pendapat izin tiga minggu, tanggal bangunan, penyesuaian pameran, dan laporan pendanaan semuanya bergeser bersama melalui satu pembaruan terkelola. Manajer juga mengumpulkan dan menganalisis data pengiriman bulanan, membandingkan kemajuan aktual terhadap rencana terintegrasi, agar keputusan bertumpu pada fakta terkini. Rencana yang dipelihara adalah sumber kebenaran tunggal program, dan disiplin versinya adalah yang membuat klaim itu dapat dipercaya.
+**Pemeliharaan menjaga rencana terintegrasi tetap hidup**: Rencana terintegrasi yang disetujui sekali dan tidak pernah dipelihara berubah menjadi fiksi sejarah dalam satu kuartal. Pemeliharaan berarti menerapkan perubahan yang disetujui di semua komponen terdampak, memperbarui baseline melalui tata kelola, dan menerbitkan ulang versi terkonsolidasi disertai log perubahan. Ketika dewan kota menggeser sidang perizinan tiga minggu, tanggal konstruksi, pemasangan pameran, dan laporan pendanaan ikut bergeser bersama melalui satu pembaruan terkelola. Manajer juga mengumpulkan dan menganalisis data pengiriman setiap bulan, membandingkan realisasi terhadap rencana terintegrasi sehingga keputusan berpijak pada fakta terkini. Rencana yang terpelihara menjadi sumber kebenaran tunggal program, dan disiplin versinya membuat klaim tersebut dapat dipercaya.
 
-Nilailah pemeliharaan dari apakah perubahan disetujui terbaru tercermin konsisten dalam setiap tanggal komponen terpengaruh.
+Nilailah pemeliharaan dengan memeriksa apakah perubahan disetujui terbaru tercermin konsisten di setiap tanggal komponen terdampak.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk rencana terintegrasi terkonsolidasi dan tindakan celah serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Menghubungkan lingkup, jadwal, biaya, dan risiko
 
-Konsolidasikan enam rencana subproyek museum menjadi satu rencana terintegrasi dan tutup celah ketergantungan yang ditemukan.
+Konsolidasikan keenam subrencana proyek museum menjadi satu rencana terintegrasi dan tutup celah ketergantungan yang ditemukan.
 
-1. Gabungkan elemen lingkup, jadwal, anggaran, sumber daya, kualitas, dan tata kelola menjadi satu rencana terintegrasi berversi.
-2. Jumlahkan upaya dan permintaan sumber daya antar komponen per bulan, dan uji orang bersama terhadap ketersediaan.
-3. Lacak setiap ketergantungan lintas komponen ke pendahulu, pemilik, dan tanggal, dan daftar celah ditemukan.
-4. Periksa setiap komponen terhadap nilai bisnis berkelanjutan dan tandai penyimpangan untuk keputusan sponsor.
-5. Terapkan geseran dengar pendapat izin melalui satu pembaruan terkelola antar bangunan, pameran, dan laporan pendanaan.
-6. Tetapkan peninjauan data bulanan membandingkan aktual terhadap rencana terintegrasi, dengan tindakan varians ditugaskan.
+1. Gabungkan elemen lingkup, jadwal, anggaran, sumber daya, kualitas, dan tata kelola ke dalam satu rencana terintegrasi berversi.
+2. Jumlahkan upaya dan permintaan sumber daya lintas komponen per bulan, lalu uji personel bersama terhadap ketersediaan.
+3. Lacak setiap ketergantungan lintas komponen ke pendahulu, pemilik, dan tanggalnya, lalu daftarkan celah yang ditemukan.
+4. Periksa setiap komponen terhadap keberlanjutan nilai bisnis dan tandai penyimpangan untuk keputusan sponsor.
+5. Terapkan pergeseran sidang perizinan melalui satu pembaruan terkelola pada konstruksi, pameran, dan laporan pendanaan.
+6. Tetapkan tinjauan data bulanan yang membandingkan realisasi terhadap rencana terintegrasi beserta penugasan tindakan varians.
 
 ```text
 integrated plan v3 (extract)
@@ -58,34 +73,43 @@ monthly review: actuals vs plan, variances over 5 percent escalated
 version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
 ```
 
-Ekstrak menunjukkan integrasi melakukan pekerjaan nyata. Bentrokan tanggal mounts diselesaikan dalam urutan terkonsolidasi alih alih muncul pada bulan tiga belas. Alokasi berlebih kurator menjadi tindakan perekrutan dengan tanggal, bukan kejutan burnout. Celah keberlanjutan tertutup dengan mengomitmenkan model energi dua bulan sebelum laporan membutuhkannya, yang merupakan perbedaan antara ketergantungan ditemukan dan ketergantungan diderita.
+Kutipan tersebut menunjukkan integrasi melakukan kerja nyata. Tabrakan tanggal dudukan diselesaikan dalam urutan terkonsolidasi alih-alih meledak pada bulan ketiga belas. Kelebihan beban kurator berubah menjadi tindakan perekrutan bertanggal, bukan kejutan kelelahan kerja. Celah keberlanjutan tertutup dengan menugaskan model energi dua bulan sebelum laporan membutuhkannya, pembeda antara ketergantungan yang ditemukan dini dan ketergantungan yang diderita terlambat.
 
-| Jenis celah | Ditemukan oleh | Perbaikan tercatat |
+| Jenis celah | Ditemukan melalui | Perbaikan tercatat |
 |---|---|---|
-| Bentrokan tanggal | Pelacakan ketergantungan | Mounts ke bulan 13.5 |
-| Alokasi berlebih | Konsolidasi sumber daya | Tindakan rekrut hari 20 |
+| Benturan tanggal | Pelacakan ketergantungan | Dudukan ke bulan 13,5 |
+| Kelebihan alokasi | Konsolidasi sumber daya | Tindakan rekrut hari 20 |
 | Pendahulu hilang | Pelacakan mundur | Model energi bulan 10 |
 
-## Kesalahan umum
+## Jebakan praktis dalam pengiriman
 
-- **Folder yang disebut rencana.** Subrencana yang dioptimalkan lokal bertabrakan tepat di jahitan yang tidak dimiliki siapa pun.
-- **Hanya mengestimasi per komponen.** Orang bersama yang dipesan tiga kali tetap tak terlihat sampai bulan puncak.
-- **Membaca cepat untuk ketergantungan.** Pendahulu tak terlacak seperti model energi tiba sebagai kejutan di tenggat.
-- **Peninjauan nilai dilewatkan.** Komponen menyimpang mengonsumsi upaya konsolidasi lama setelah logika pendanaannya mati.
-- **Menyetujui sekali, tidak pernah memelihara.** Perubahan pertama membuat rencana terkonsolidasi fiktif.
+- **Folder disebut rencana.** Subrencana yang dioptimalkan lokal bertabrakan tepat di sambungan yang tidak dimiliki siapa pun.
+- **Mengestimasi per komponen saja.** Personel bersama yang dipesan tiga kali tidak terlihat hingga bulan puncak tiba.
+- **Mencari ketergantungan sepintas.** Pendahulu yang tidak dilacak seperti model energi muncul sebagai kejutan di tenggat akhir.
+- **Melewatkan tinjauan nilai.** Komponen yang menyimpang menguras upaya konsolidasi lama setelah logika pendanaannya mati.
+- **Menyetujui sekali tanpa pemeliharaan.** Perubahan pertama langsung membuat rencana gabungan menjadi fiksi.
 
-## Fokus ujian
+:::predict Dua tim yang bekerja di dalam satu rencana terintegrasi terus menemukan serah terima API terlewat dua hari sebelum akhir sprint. Artefak perencanaan apa yang menutup celah ini?
+Pelihara **peta ketergantungan** yang eksplisit (di dalam rencana terintegrasi atau papan lintas tim) yang menyebutkan setiap serahan hulu, penerima hilir, tanggal serah terima, kriteria penerimaan, dan pimpinan akuntabel, lalu ditinjau dalam sinkronisasi mingguan.
+:::
 
-- Konsolidasikan semua elemen manajemen menjadi satu rencana berversi yang dapat disetujui sponsor.
-- Jumlahkan upaya dan sumber daya antar komponen dan uji terhadap ketersediaan nyata.
-- Lacak setiap ketergantungan ke pemilik dan tanggal, dan tinjau komponen untuk nilai berkelanjutan.
-- Pelihara rencana melalui pembaruan terkelola dan perbandingan aktual bulanan.
+:::warning Jangan menyusun rencana dalam silo terpisah
+Jadwal yang dibangun terpisah dari anggaran, register risiko, dan rencana sumber daya langsung menyembunyikan konflik. Validasi konsistensi lintas rencana setiap kali baseline atau asumsi besar berubah.
+:::
 
-## Ringkasan
+### Menguji ketahanan asumsi rencana terintegrasi
 
-- Rencana terintegrasi adalah satu artefak, bukan folder rencana: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Estimasi harus mengkonsolidasikan upaya dan permintaan sumber daya: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Peninjauan ketergantungan menemukan celah, bentrokan, dan nilai hilang: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Pemeliharaan menjaga rencana terintegrasi tetap hidup: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan rencana terintegrasi terkonsolidasi dan tindakan celah dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Telusuri rencana terintegrasi Anda dari hulu ke hilir bersama pimpinan fungsional sebelum menetapkan baseline untuk menangkap ketergantungan melingkar, hari libur yang terlewat, celah waktu tunggu pada lingkungan vendor, dan jendela tinjauan kepatuhan yang hilang. Validasi lintas tim sejak awal mencegah kejutan berantai di tengah eksekusi yang memaksa pemulihan jadwal darurat berbiaya tinggi.
+
+### Tutup rencana museum pada sambungan ketergantungannya
+
+Manajer program memegang rencana terintegrasi serta menyimpan register ketergantungan bersamanya. Setiap pimpinan subproyek memegang tanggal dan bukti bagi hasil serahannya; manajer menyelesaikan sambungan lintas tim, sementara sponsor memutuskan pertukaran lingkup, pendanaan, atau nilai yang belum terselesaikan. Sebelum tinjauan bulanan berikutnya, pimpinan konstruksi dan pimpinan pameran harus menuntaskan benturan antara serah terima cangkang bulan ke-14 dan milestone dudukan bulan ke-13,5. Mereka memeriksa pendahulu aktual dan mengusulkan satu urutan yang layak; sponsor menyetujui perubahan tanggal baseline apa pun. Sebelum ketergantungan itu eksplisit, rencana harus menampilkan sambungan tersebut sebagai belum terselesaikan alih-alih menyiratkan kedua tanggal dapat berdiri apa adanya. Pimpinan fasilitas wajib menugaskan model energi pada tanggal yang tercatat agar datanya siap untuk laporan keberlanjutan bulan ke-12. Pemilik sumber daya wajib menyelesaikan permintaan kurator sebesar 120 persen atas dua orang, dengan tindakan perekrutan jatuh tempo pada hari ke-20. Semua itu adalah pekerjaan dan tanggal bernama di dalam rencana berversi.
+
+Bukti penerimaannya adalah kutipan rencana terkonsolidasi dengan setiap ketergantungan lintas komponen menampilkan pendahulu, pemilik akuntabel, dan tanggal wajib; total sumber daya bulanan yang tidak menyisakan puncak tak bertuan di atas kapasitas tersedia; serta log perubahan yang mengaitkan setiap pembaruan disetujui ke komponen terdampak. Pada setiap tinjauan bulanan, manajer membandingkan realisasi terhadap rencana dan mengeskalasi varians di atas ambang 5 persen yang berlaku lengkap dengan penyebab dan keputusan pemulihan. Sponsor baru menerima versi terintegrasi apabila keenam subrencana berkesesuaian dengannya dan laporan pendanaan, konstruksi, serta tanggal pameran menceritakan urutan yang sama. Jika suatu tanggal atau asumsi berubah, pimpinan terdampak memperbarui entrinya sebelum rilis berikutnya, dan manajer menerbitkan ulang satu versi pengganti.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menggabungkan seluruh elemen manajemen ke dalam satu rencana berversi yang dapat disetujui sponsor.
+- Menjumlahkan upaya dan sumber daya lintas komponen serta mengujinya terhadap ketersediaan nyata.
+- Melacak setiap ketergantungan ke pemilik dan tanggal, serta meninjau komponen demi keberlanjutan nilai.
+- Memelihara rencana melalui pembaruan terkelola dan perbandingan bulanan terhadap realisasi.
+:::

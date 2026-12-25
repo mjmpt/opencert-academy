@@ -1,91 +1,110 @@
 ---
 id: pmp-l-ppl-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
 lang: pl
 title: "Uzgadnianie oczekiwań interesariuszy"
-summary: "Kategoryzuj interesariuszy, ujawniaj ich oczekiwania i uzgadniaj je podczas moderowanych dyskusji."
+summary: "Kategoryzuj interesariuszy, wydobywaj ich oczekiwania i uzgadniaj je podczas moderowanych dyskusji."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Firma logistyczna wymienia system zarządzania magazynem w pięciu centrach dystrybucyjnych. Centrala oczekuje jednego standardowego procesu wszędzie. Kierownicy centrów oczekują przetrwania lokalnych wariantów. Kierowcy oczekują mniej kroków na urządzeniu przenośnym. Finanse oczekują oszczędności na licencjach w pierwszym roku. Każde oczekiwanie z osobna jest rozsądne, a razem nie mogą zostać spełnione w całości. Kierownik projektu zastępuje skrzynkę sugestii ustrukturyzowaną kategoryzacją, moderowanymi warsztatami oczekiwań w dwóch centrach oraz jednym rejestrem oczekiwań łączącym każde oczekiwanie z uzgodnioną odpowiedzią i właścicielem, aby konflikty ujawniały się, gdy wybory projektowe są jeszcze tanie.
+:::
 
-Firma logistyczna zastępuje system zarządzania magazynem w pięciu składach. Centrala oczekuje jednego standardowego procesu we wszystkich lokalizacjach. Kierownicy składów chcą zachować lokalne różnice. Kierowcy oczekują mniejszej liczby czynności na urządzeniach przenośnych. Dział finansowy oczekuje oszczędności na licencjach w pierwszym roku. Każde z tych oczekiwań z osobna jest uzasadnione, ale nie da się spełnić wszystkich w pełni jednocześnie. Kierownik projektu zastępuje skrzynkę sugestii uporządkowaną kategoryzacją, moderowanymi warsztatami dotyczącymi oczekiwań w dwóch składach oraz jednym rejestrem oczekiwań, który łączy każde oczekiwanie z uzgodnioną odpowiedzią i osobą odpowiedzialną. Dzięki temu konflikty wychodzą na jaw, gdy zmiany w projekcie są jeszcze tanie.
+## Uzgadnianie zróżnicowanych oczekiwań interesariuszy
 
-## Co musisz wiedzieć
+### Kategoryzacja czyni pracę z oczekiwaniami wykonalną
 
-### Kategoryzacja ułatwia zarządzanie oczekiwaniami
+**Kategoryzacja czyni pracę z oczekiwaniami wykonalną**: Interesariuszy o podobnych prawach decyzyjnych, wpływie i obawach można prowadzić jako kategorię ze wspólnym podejściem do angażowania. Projekt logistyczny dzieli ludzi na operacje centrów, właścicieli procesów centrali, kierowców, finanse oraz wsparcie systemów, a następnie prowadzi dialog z każdą kategorią zamiast gonić czterdzieści indywidualnych opinii. Kategoryzacja ujawnia również brakujące głosy: wsparcie systemów nie widnieje na żadnej wczesnej liście, a przecież dziedziczy każdy wariant procesu zatwierdzony przez centralę. Kategorie są narzędziami roboczymi, a nie biurokracją. Pozwalają kierownikowi przygotować właściwe dowody na właściwą salę, porównać zestawy oczekiwań między grupami i zauważyć, kiedy dwie kategorie chcą wzajemnie wykluczających się rezultatów, zanim umowy zakodują ten konflikt.
 
-**Kategoryzacja ułatwia zarządzanie oczekiwaniami**: Interesariuszy o podobnych prawach decyzyjnych, skutkach i obawach można obsługiwać jako jedną kategorię, stosując wspólny sposób angażowania. W projekcie logistycznym osoby dzieli się na pracowników operacyjnych składów, właścicieli procesów w centrali, kierowców, dział finansowy i zespół wsparcia systemów. Następnie prowadzi się dialog z każdą kategorią zamiast zbierać osobno czterdzieści opinii. Kategoryzacja ujawnia też brakujące głosy: zespół wsparcia systemów nie pojawia się na żadnej wczesnej liście, a jednak przejmie obsługę każdej różnicy procesowej zatwierdzonej przez centralę. Kategorie są narzędziami pracy, a nie biurokracją. Pozwalają kierownikowi przygotować właściwe dowody na właściwe spotkanie, porównać zestawy oczekiwań różnych grup i wykryć sprzeczne wymagania, zanim konflikt zostanie zapisany w umowach.
+Oceń kategoryzację po tym, czy każda kategoria dzieli prawa decyzyjne i obawy uzasadniające jedno podejście do angażowania.
 
-Oceń kategoryzację na podstawie tego, czy w każdej kategorii wspólne prawa decyzyjne i obawy uzasadniają jeden sposób angażowania.
+### Oczekiwania muszą być określane w języku zachowań
 
-### Oczekiwania trzeba opisywać jako konkretne zachowania
+**Oczekiwania muszą być określane w języku zachowań**: Niejasnych oczekiwań nie da się uzgodnić. Stwierdzenie kierowców, że obsługa urządzenia musi być łatwiejsza, staje się użyteczne dopiero po przełożeniu na mierzalne kryteria: mniej niż dwanaście skanów na paletę, brak ponownego wpisywania numeru rejestracyjnego pojazdu, sygnał potwierdzenia w ciągu jednej sekundy. Oczekiwanie oszczędności przez finanse staje się datowaną liczbą licencji oraz warunkiem konsolidacji centrów. Kierownik przeprowadza wywiady z każdą kategorią, zapisuje oczekiwania w testowalnym języku i odczytuje je z powrotem do potwierdzenia. Sformułowania behawioralne wcześnie ujawniają także ukryte konflikty: standardowy proces centrali oraz lokalny wariant centrum brzmią rozsądnie, dopóki oba nie zostaną zapisane jako konkretna reguła dla tego samego kroku przyjęcia towaru.
 
-**Oczekiwania trzeba opisywać jako konkretne zachowania**: Niejasnych oczekiwań nie da się uzgodnić. Stwierdzenie kierowców, że obsługa urządzenia powinna być łatwiejsza, staje się użyteczne dopiero po przełożeniu na mierzalne warunki: mniej niż dwanaście skanów na paletę, brak ponownego wpisywania numeru rejestracyjnego pojazdu, sygnał potwierdzający w ciągu jednej sekundy. Oczekiwanie działu finansowego dotyczące oszczędności można przełożyć na liczbę licencji w określonym terminie i warunek konsolidacji składów. Kierownik przeprowadza rozmowę z każdą kategorią, zapisuje oczekiwania w języku umożliwiającym testowanie i odczytuje je grupie do potwierdzenia. Sformułowanie oczekiwań jako konkretnych zachowań wcześnie ujawnia też ukryte konflikty: standardowy proces centrali i lokalne różnice w składach brzmią rozsądnie, dopóki oba nie zostaną zapisane jako konkretne reguły dla tego samego etapu przyjęcia towaru.
+Oceń oczekiwanie po tym, czy dwie osoby na sali zgadzają się co do tego, jaki dowód potwierdzi jego spełnienie.
 
-Oceń oczekiwanie na podstawie tego, czy dwie osoby obecne na spotkaniu zgodziłyby się, jakie dowody potwierdzają jego spełnienie.
+### Moderacja uzgadnia oczekiwania szybciej niż obieg dokumentów
 
-### Moderowanie uzgadnia oczekiwania szybciej niż zbieranie uwag w obiegu
+**Moderacja uzgadnia oczekiwania szybciej niż obieg dokumentów**: Rozsyłanie projektu standardu do uwag zbiera silosowe zastrzeżenia, których nikt nie widzi razem. Moderowana dyskusja stawia sprzeczne oczekiwania w jednym pokoju, na jednej ścianie, z kierownikiem projektu prowadzącym ku decyzji. Na pierwszych warsztatach w centrum zarówno standardowe kroki centrali, jak i lokalne warianty przyjęcia w centrum rozrysowano na tej samej mapie procesu, a grupa wynegocjowała, które kroki naprawdę wymagają wariantu z powodów układu fizycznego. Wynik, czyli standardowy rdzeń z trzema zatwierdzonymi lokalnymi wariantami, spełnił ducha obu oczekiwań. Moderacja kosztuje jeden dzień. Seryjne negocjacje e-mailowe nad tym samym konfliktem kosztują miesiąc i zostawiają po sobie urazę.
 
-**Moderowanie uzgadnia oczekiwania szybciej niż zbieranie uwag w obiegu**: Rozesłanie projektu standardu do komentowania zbiera odosobnione zastrzeżenia, których nikt nie widzi jednocześnie. Moderowana dyskusja gromadzi sprzeczne oczekiwania w jednym miejscu i przedstawia je na wspólnej tablicy, a kierownik projektu prowadzi grupę do decyzji. Podczas pierwszych warsztatów w składzie standardowe czynności centrali i lokalne różnice w przyjmowaniu towaru przedstawiono na tej samej mapie procesu. Grupa uzgodniła, które czynności rzeczywiście wymagają zmian ze względu na układ fizyczny. Rezultat, standardowy proces podstawowy z trzema zatwierdzonymi wariantami lokalnymi, uwzględnił istotę obu oczekiwań. Moderowanie wymaga jednego dnia. Uzgadnianie tego samego konfliktu w kolejnych wiadomościach e-mail trwa miesiąc i pozostawia po sobie urazę.
+Oceń moderację po tym, czy sprzeczne oczekiwania wynegocjowano twarzą w twarz i zapisano tego samego dnia.
 
-Oceń moderowanie na podstawie tego, czy sprzeczne oczekiwania uzgodniono bezpośrednio podczas spotkania i zapisano tego samego dnia.
+### Mentoring i wsparcie sponsorskie utrwalają uzgodnienie
 
-### Mentoring i sponsoring utrwalają uzgodnienia
+**Mentoring i wsparcie sponsorskie utrwalają uzgodnienie**: Uzgodnienie słabnie, gdy wysłuchane grupy obejmują osoby, których zrozumienie dopiero się kształtuje. Organizowanie możliwości mentoringu, łączenie liderów centrów z właścicielami procesów podczas projektowania oraz działanie na podstawie wniosków z mentoringu utrzymuje oczekiwania zakotwiczone w rzeczywistości operacyjnej. Lider centrum przekazujący analitykowi centrali wiedzę o szczytach przyjęć zapobiega standardowi, który zawodzi każdego listopada. Kierownik projektu traktuje mentoring jako utrzymywanie oczekiwań: relacje przenoszą uzgodnione stanowiska do codziennej pracy po zakończeniu warsztatów. Działanie na podstawie wniosków z mentoringu sygnalizuje też, że wiedza interesariuszy zmienia decyzje, co jest najsilniejszą zachętą dla interesariuszy do dalszego wnoszenia szczerych oczekiwań.
 
-**Mentoring i sponsoring utrwalają uzgodnienia**: Uzgodnienia słabną, gdy wśród wysłuchanych grup są osoby, które dopiero rozwijają swoje rozumienie tematu. Organizowanie możliwości mentoringu, łączenie liderów zmian ze składów z właścicielami procesów w centrali podczas projektowania oraz wykorzystywanie wniosków z mentoringu pomaga zachować zgodność oczekiwań z realiami operacyjnymi. Lider zmiany ze składu, który podczas mentoringu wyjaśni analitykowi z centrali szczytowe obciążenie przy przyjmowaniu towaru, może uchronić zespół przed przyjęciem standardu, który zawiedzie każdego listopada. Kierownik projektu traktuje mentoring jako sposób podtrzymywania uzgodnionych oczekiwań: relacje pomagają stosować uzgodnione stanowiska w codziennej pracy po zakończeniu warsztatów. Wykorzystywanie możliwości mentoringu pokazuje też, że wiedza interesariuszy wpływa na decyzje. To najsilniejsza zachęta, by nadal przedstawiali szczere oczekiwania.
+Oceń mentoring po tym, czy wiedza interesariusza widocznie zmieniła decyzję projektową w kolejnym miesiącu.
 
-Oceń mentoring na podstawie tego, czy wiedza interesariuszy widocznie wpłynęła na decyzję projektową w ciągu kolejnego miesiąca.
+## Jawne rozstrzyganie konkurujących priorytetów
 
-Weryfikacja wymaga świeżej obserwacji, a nie wspomnienia właśnie wykonanej czynności. Otwórz ponownie rejestr oczekiwań i zapis wyników warsztatów, a następnie porównaj w tych samych polach wartości przed zmianą, podjętą decyzję oraz stan po zmianie. Sprawdź również trwałość rezultatu, a nie tylko jego bezpośredni efekt. Uzgodnienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy pobieżnym przeglądzie i ujawnić się dopiero podczas kolejnej kontroli. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że właściwa wersja widnieje w rejestrze, backlogu lub wykazie komunikacji. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodnie brzmiącą odpowiedź w dowód, a dowody pomagają wybrać właściwą odpowiedź w scenariuszu, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Przeprowadź uzgodnienie oczekiwań dla wymiany systemu magazynowego we wszystkich pięciu centrach.
 
-## Jak to działa w praktyce
-
-Przeprowadź uzgadnianie oczekiwań podczas zastępowania systemu magazynowego we wszystkich pięciu składach.
-
-1. Podziel interesariuszy według praw decyzyjnych, skutków i obaw, a następnie sprawdź, czy w wykazach kategorii nie brakuje ważnych głosów.
-2. Porozmawiaj z każdą kategorią, zapisz każde oczekiwanie jako testowalne zachowanie, a potem odczytaj je grupie do potwierdzenia.
-3. Przeprowadź moderowane warsztaty w dwóch pierwszych składach, przedstawiając sprzeczne oczekiwania na jednej wspólnej mapie procesu.
-4. Zapisz uzgodnione stanowisko wobec każdego oczekiwania: zaakceptować, dostosować lub odrzucić wraz z uzasadnieniem i osobą odpowiedzialną.
-5. Połącz liderów zmian ze składów z właścicielami procesów w centrali na etapie projektowania i zapisuj decyzje, na które wpłynął mentoring.
-6. Ponownie przejrzyj rejestr przy wdrażaniu systemu w każdym składzie i zapisz zmiany oczekiwań, zanim doprowadzą do oporu.
+1. Skategoryzuj interesariuszy według praw decyzyjnych, wpływu i obaw oraz sprawdź listy kategorii pod kątem brakujących głosów.
+2. Przeprowadź wywiady z każdą kategorią, przepisz każde oczekiwanie w testowalnym języku behawioralnym i odczytaj je do potwierdzenia.
+3. Poprowadź moderowane warsztaty w dwóch pierwszych centrach ze sprzecznymi oczekiwaniami rozrysowanymi na jednej wspólnej mapie procesu.
+4. Zapisz wynegocjowane stanowisko dla każdego oczekiwania: przyjąć, dostosować albo odrzucić z uzasadnieniem i właścicielem w rejestrze.
+5. Połącz liderów centrów w pary z właścicielami procesów centrali na fazę projektowania i zapisuj decyzje zmienione przez ich mentoring.
+6. Wracaj do rejestru przy wdrożeniu w każdym centrum i odnotowuj dryf oczekiwań, zanim zamieni się w opór.
 
 ```text
 expectations register (extract)
 HQ standard process: core steps identical at all depots, owner process lead
 depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
+driver expectation: under 12 scans per pallet, no retyping of registration
 finance: licence count down by month 12, condition depot consolidation
 status: variants agreed in workshop day 4, mentoring pairs active
 ```
 
-Rejestr przekształca cztery uzasadnione, lecz konkurujące oczekiwania w stanowiska z terminami i osobami odpowiedzialnymi. Sformułowanie o zatwierdzonych wariantach ma znaczenie: różnice pozostają tam, gdzie wymaga ich układ składu, a centrala nadal może kontrolować standard. Oczekiwanie kierowców można teraz zmierzyć na urządzeniu, więc testy akceptacyjne potwierdzą jego spełnienie. Pary mentorskie pomagają sprawdzić, czy uzgodniony standard uwzględnia sezonowe szczyty obciążenia, z którymi zespół projektowy nie miał wcześniej do czynienia.
+Rejestr przekształca cztery rozsądne, lecz konkurujące nadzieje w datowane stanowiska z właścicielami. Sformułowanie zatwierdzonych wariantów ma znaczenie: wariant przetrwa tam, gdzie wymaga tego układ budynku, wewnątrz standardu, który centrala potrafi audytować. Oczekiwanie kierowców jest teraz mierzalne na urządzeniu, więc testy akceptacyjne potrafią je udowodnić. Pary mentoringowe pilnują, by uzgodniony standard był uczciwy wobec sezonowych szczytów, w których zespół projektowy nigdy nie pracował.
 
 | Kategoria | Główne oczekiwanie | Uzgodniona odpowiedź |
 |---|---|---|
-| Centrala | Jeden standardowy proces podstawowy | Przyjęto standardowy proces podstawowy |
-| Składy | Lokalne potrzeby wynikające z układu | 3 zatwierdzone warianty |
-| Kierowcy | Mniej czynności na urządzeniu | Limit 12 skanów uwzględniony w projekcie |
+| Centrala | Jeden standardowy rdzeń | Przyjęto standardowy rdzeń |
+| Centra | Lokalne potrzeby układu | 3 zatwierdzone warianty |
+| Kierowcy | Mniej kroków na urządzeniu | Limit 12 skanów w projekcie |
 
-## Częste pułapki
+## Pułapki realizacyjne do obserwacji
 
-- **Zbieranie oczekiwań przez skrzynkę sugestii.** Odosobnione uwagi nie są ze sobą konfrontowane, a konflikty wychodzą na jaw dopiero na etapie zawierania umowy.
-- **Akceptowanie niejasnych oczekiwań.** Łatwiejsze i lepsze nie dają się przetestować, więc rozczarowanie jest pewne i nikt nie musi brać za nie odpowiedzialności.
-- **Rozsyłanie projektów zamiast moderowania dyskusji.** Kolejne wiadomości e-mail pozwalają wymieniać stanowiska, ale nie prowadzą do stworzenia wspólnej mapy.
-- **Pominięcie mniej widocznych kategorii.** Zespoły wsparcia pominięte na liście przejmują różnice, których nie zgodziły się obsługiwać.
-- **Dopuszczenie do osłabienia uzgodnień po warsztatach.** Bez mentoringu i przeglądów rejestru wcześniejsze oczekiwania po cichu wracają.
+- **Zbieranie oczekiwań przez skrzynkę sugestii.** Silosowe uwagi nigdy nie konfrontują się ze sobą, a konflikty docierają na etap umowy.
+- **Akceptowanie niejasnych sformułowań oczekiwań.** „Łatwiej” i „lepiej” nie dają się przetestować, więc rozczarowanie jest gwarantowane i bez wskazania winnego.
+- **Rozsyłanie projektów zamiast moderacji.** Seryjne e-maile wymieniają stanowiska bez zbudowania wspólnej mapy.
+- **Pomijanie cichych kategorii.** Zespoły wsparcia nieobecne na liście dziedziczą warianty, których przyjęcia nigdy nie uzgodniły.
+- **Pozwalanie, by uzgodnienie wygasło po warsztatach.** Bez mentoringu i przeglądów rejestru dawne oczekiwania po cichu wracają.
 
-## Wskazówki egzaminacyjne
+:::predict Marketing chce natychmiastowego wydania beta dla widoczności, podczas gdy Bezpieczeństwo żąda dwóch dodatkowych tygodni testów penetracyjnych na przepływach danych klientów. Jak uzgodnić oczekiwania?
+Moderuj wspólny przegląd kompromisów porównujący wartość biznesową, narażenie regulacyjne oraz warianty uruchomienia (na przykład terminowe wydanie wersji demonstracyjnej tylko do odczytu bez danych osobowych przy jednoczesnym zabezpieczeniu pełnego przepływu przed wydaniem produkcyjnym). Eskaluj nierozstrzygnięte konflikty tolerancji do sponsora wraz z pisemną rekomendacją.
+:::
 
-- Przed zebraniem oczekiwań podziel interesariuszy według praw, skutków i obaw.
-- Zapisz każde oczekiwanie jako testowalne zachowanie i potwierdź je z grupą.
-- Moderuj bezpośrednią rozmowę o sprzecznych oczekiwaniach na jednym wspólnym narzędziu, a wynik zapisz tego samego dnia.
-- Wykorzystuj pary mentorskie, aby uzgodnione oczekiwania odzwierciedlały realia operacyjne.
+:::warning Zapisuj uzgodnienie w mierzalnych kategoriach
+Sformułowania takie jak „szybkie wdrożenie” czy „wysoka niezawodność” znaczą co innego dla różnych działów. Przełóż każde uzgodnione oczekiwanie na konkretne kryteria akceptacji, cele usługowe oraz jawne wyłączenia zapisane w karcie projektu, backlogu lub planie interesariuszy.
+:::
 
-## Podsumowanie
+### Nawigowanie między konkurującymi priorytetami działów
 
-- Kategoryzacja ułatwia zarządzanie oczekiwaniami: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Oczekiwania trzeba opisywać jako konkretne zachowania: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Moderowanie uzgadnia oczekiwania szybciej niż zbieranie uwag w obiegu: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Mentoring i sponsoring utrwalają uzgodnienia: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Przeprowadź pracę z rejestrem oczekiwań i wynikami warsztatów w ustalonej kolejności: obserwuj, podejmuj decyzje z właściwymi osobami, zapisuj je, a następnie sprawdzaj ponownie na podstawie świeżych danych.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie tę, która tylko sprawia wrażenie aktywnej.
+Gdy dwie jednostki biznesowe żądają wzajemnie wykluczających się rezultatów, zbierz obu liderów wokół zatwierdzonej karty projektu i mierzalnych kryteriów wartości biznesowej. Moderowanie widocznego kompromisu zapobiega prywatnym porozumieniom bocznym, które później rozbijają harmonogramy dostaw, podważają zaufanie sponsora lub wymuszają niebudżetowane poprawki w ostatniej chwili.
+
+Wykorzystaj warsztaty projektowe w dwóch centrach jako sprawdzenie akceptacyjne, zanim umowa zamknie przepływ pracy. Lider procesów jest właścicielem standardowego rdzenia; kierownicy centrów potwierdzają, że trzy wymienione warianty układu pokrywają ich rzeczywiste ograniczenia; a przedstawiciel kierowców sprawdza limit dwunastu skanów i regułę braku ponownego wpisywania na zadaniu paletowym. Finanse są właścicielem miary liczby licencji w dwunastym miesiącu i potwierdzają, czy konsolidacja centrów jest założeniem, czy zatwierdzoną decyzją. Zapisz każdy wynik w rejestrze oczekiwań, włącznie z każdym wyjątkiem i jego właścicielem. Jeśli któreś z centrów pilotażowych potrzebuje czwartego wariantu układu albo kierowcy przekraczają limit skanów, otwórz ponownie projekt z dotkniętymi kategoriami przed zakupami. Pary mentoringowe sprawdzają następnie, czy pisemne porozumienie nadal pasuje do sezonowej zmiany roboczej, a nie tylko do przykładu z warsztatów.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Kategoryzować interesariuszy według praw, wpływu i obaw przed zbieraniem oczekiwań.
+- Przepisywać każde oczekiwanie na testowalny język behawioralny i potwierdzać je z grupą.
+- Moderować sprzeczne oczekiwania twarzą w twarz na jednym wspólnym artefakcie i zapisać wynik tego samego dnia.
+- Wykorzystywać pary mentoringowe, aby utrzymywać uzgodnione oczekiwania w rzeczywistości operacyjnej.
+:::

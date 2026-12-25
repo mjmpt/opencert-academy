@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-1c
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: pl
-title: "Opracuj zintegrowany plan: decyzje dotyczące realizacji i dane"
-summary: "Zaplanuj rytm realizacji, wykorzystuj dane do podejmowania świadomych decyzji i dbaj o zgodność planu w miarę postępu prac."
+title: "Opracowanie zintegrowanego planu: decyzje dotyczące realizacji i dane"
+summary: "Zaplanuj rytm realizacji, wykorzystuj dane do świadomych decyzji i utrzymuj zgodność planu w miarę postępu prac."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+W trzecim miesiącu realizacji muzeum zintegrowany plan już istnieje, lecz decyzje nadal zapadają na podstawie anegdot. Lider budowy raportuje, że bryła ma się dobrze. Lider ekspozycji raportuje, że zwiedzający pokochają prototypy. Lider finansów raportuje, że wydatki są z grubsza na ścieżce. Każdy raport używa innych liczb, innych dat i innych definicji ukończenia. Sponsor zadaje proste pytanie, na które program nie potrafi odpowiedzieć: co na podstawie planu powinniśmy zdecydować inaczej w tym miesiącu. Kierownik programu musi wprowadzić rytm dostarczania i dopasowany do celu zestaw danych, aby decyzje oparte na planie zastąpiły anegdoty w każdym punkcie ładu zarządczego.
+:::
 
-Trzy miesiące po rozpoczęciu realizacji projektu muzeum zintegrowany plan już istnieje, ale decyzje nadal opierają się na anegdotach. Kierownik budowy twierdzi, że stan surowy jest w porządku. Kierownik wystawy uważa, że odwiedzającym spodobają się prototypy. Kierownik finansowy informuje, że wydatki zasadniczo mieszczą się w planie. Każdy raport zawiera inne liczby, daty i definicje ukończenia. Sponsor zadaje proste pytanie, na które program nie potrafi odpowiedzieć: co w tym miesiącu powinniśmy zmienić w decyzjach, biorąc pod uwagę plan? Kierownik programu musi ustanowić rytm realizacji oraz zestaw danych dostosowany do potrzeb, aby w każdym punkcie nadzoru decyzje wynikały z planu, a nie z anegdot.
+## Decyzje dotyczące realizacji i dane o wynikach
 
-## Co trzeba wiedzieć
+### Planowanie realizacji zamienia zintegrowany plan w rytm
 
-### Planowanie realizacji przekłada zintegrowany plan na rytm pracy
+**Planowanie realizacji zamienia zintegrowany plan w rytm**: Planowanie realizacji oznacza przełożenie skonsolidowanego planu na roboczy rytm: granice iteracji dla komponentów adaptacyjnych, bramki etapów dla komponentów predykcyjnych, punkty kontrolne integracji na szwach oraz punkty decyzyjne, w których działa sponsor. Rytm muzeum prowadzi demonstracje ekspozycji co trzy tygodnie, comiesięczne przeglądy kamieni milowych budowy oraz wspólne przeglądy integracji w każdej dacie szwu. Rytm ma znaczenie, ponieważ decyzje podejmowane dopiero w kryzysach są decyzjami drogimi. Stały rytm ujawnia odchylenie, gdy korekta jest tania, i daje każdemu zespołowi przewidywalną datę, na którą jego dowody muszą być gotowe. Plan przestaje być dokumentem i staje się kalendarzem, którym program faktycznie żyje.
 
-**Planowanie realizacji przekłada zintegrowany plan na rytm pracy**: Planowanie realizacji oznacza przekształcenie skonsolidowanego planu w roboczy harmonogram: granice iteracji dla elementów adaptacyjnych, bramki etapów dla elementów predykcyjnych, punkty kontrolne integracji na styku prac oraz momenty podejmowania decyzji przez sponsora. W muzeum demonstracje wystaw odbywają się co trzy tygodnie, przeglądy kamieni milowych budowy raz w miesiącu, a wspólne przeglądy integracyjne w terminach styku. Rytm ma znaczenie, ponieważ decyzje podejmowane dopiero w kryzysie są kosztowne. Stały harmonogram ujawnia odchylenia, gdy ich korekta jest jeszcze tania, i zapewnia każdemu zespołowi przewidywalny termin przygotowania dowodów. Plan przestaje być dokumentem, a staje się harmonogramem, według którego program faktycznie działa.
+Oceń planowanie realizacji po tym, czy dla każdego komponentu istnieją stałe punkty decyzyjne z terminami przedstawienia dowodów.
 
-Oceniaj planowanie realizacji po tym, czy dla każdego elementu istnieją stałe punkty decyzyjne i terminy dostarczenia dowodów.
+### Zbieranie danych musi odpowiadać decyzjom, które zasila
 
-### Gromadzenie danych musi odpowiadać decyzjom, którym służy
+**Zbieranie danych musi odpowiadać decyzjom, które zasila**: Świadome decyzje potrzebują danych zaprojektowanych pod pytanie, a nie czegokolwiek, co narzędzia akurat eksportują. Comiesięczna decyzja sponsora dotyczy tego, czy uwolnić dalsze finansowanie ekspozycji, więc zestaw danych śledzi wyniki demonstracji prototypów, odchylenie kamieni milowych budowy, wydatki wobec zintegrowanego budżetu oraz gotowość szwu. Każda miara ma definicję, źródło, właściciela oraz datę odświeżenia, zapisane w małym słowniku danych. Gdy lider budowy i lider finansów nie zgadzali się co do wydatków, słownik to rozstrzygnął: ujęcie zobowiązań wobec ujęcia kasowego, określone raz, stosowane przez obu. Definiowanie miar, zanim staną się sporami, usuwa całą kategorię marnotrawstwa na spotkaniach.
 
-**Gromadzenie danych musi odpowiadać decyzjom, którym służy**: Do podejmowania świadomych decyzji potrzebne są dane przygotowane z myślą o konkretnym pytaniu, a nie dowolne zestawienia eksportowane przez używane narzędzia. Comiesięczna decyzja sponsora dotyczy uwolnienia kolejnych środków na wystawy, więc zestaw danych śledzi wyniki demonstracji prototypów, odchylenia kamieni milowych budowy, wydatki względem zintegrowanego budżetu i gotowość na styku prac. Każda miara ma definicję, źródło, właściciela i datę odświeżenia, zapisane w krótkim słowniku danych. Gdy kierownik budowy i kierownik finansowy nie zgodzili się co do wydatków, słownik rozstrzygnął sprawę: podstawą było zobowiązanie albo przepływ gotówki, co jednoznacznie zapisano i zastosowano po obu stronach. Ustalenie miar przed sporem eliminuje całe źródło niepotrzebnych dyskusji.
-
-Oceniaj dane po tym, czy każda miara ma definicję, źródło, właściciela i datę odświeżenia.
+Oceń dane po tym, czy każda miara ma definicję, źródło, właściciela i datę odświeżenia.
 
 ### Analiza przekształca dane w warianty i rekomendacje
 
-**Analiza przekształca dane w warianty i rekomendacje**: Samo zebranie danych nikomu nie wystarcza. Analiza porównuje wartości rzeczywiste ze zintegrowanym planem, wyjaśnia przyczyny odchyleń i przedstawia warianty wraz z konsekwencjami. Demonstracje prototypów pokazują, że czas przebywania odwiedzających jest o czterdzieści procent niższy od celu. Analiza przedstawia więc trzy warianty: przeprojektować interakcję, zmienić układ przestrzeni galerii albo zaakceptować krótszy czas, organizując w zamian wydarzenia programowe. Każdy wariant ma określony koszt i termin. Sponsor decyduje na podstawie wariantów, a nie surowych wykresów. Dyscyplina analityczna chroni także przed pozorną analizą danych, gdy efektowne pulpity pochłaniają wysiłek, lecz niczego nie zmieniają. Każdy wykres w miesięcznym pakiecie raportowym musi prowadzić do decyzji, działania albo jawnej akceptacji odchylenia.
+**Analiza przekształca dane w warianty i rekomendacje**: Zbieranie danych nie satysfakcjonuje nikogo. Analiza porównuje wykonania ze zintegrowanym planem, wyjaśnia odchylenie za pomocą przyczyn i przedstawia warianty z konsekwencjami. Demonstracje prototypów pokazują czas skupienia zwiedzających o czterdzieści procent poniżej celu, więc analiza oferuje trzy warianty: przeprojektować interakcję, przesunąć przestrzeń galerii albo zaakceptować krótsze skupienie z kompensującymi wydarzeniami programu, każdy wyceniony i opatrzony datą. Sponsor decyduje na podstawie wariantów, a nie surowych wykresów. Dyscyplina analizy chroni również przed teatrem danych, gdzie efektowne pulpity pochłaniają wysiłek i niczego nie zmieniają. Każdy wykres w miesięcznym pakiecie musi kończyć się decyzją, działaniem albo jawną akceptacją odchylenia.
 
-Oceniaj analizę po tym, czy dla każdego odchylenia podano przyczynę, warianty i rekomendację dla osoby podejmującej decyzję.
+Oceń analizę po tym, czy każde odchylenie ma przyczynę, warianty i rekomendację dla decydenta.
 
-### Zgodność planu należy ponownie sprawdzać po każdej istotnej decyzji
+### Zgodność planu sprawdza się ponownie po każdej istotnej decyzji
 
-**Zgodność planu należy ponownie sprawdzać po każdej istotnej decyzji**: Decyzje zmieniają plan, a plan musi widocznie uwzględniać te zmiany. Zatwierdzenie przeprojektowania interakcji zwiększa koszty, przesuwa dwa kamienie milowe wystawy i wykorzystuje rezerwę, którą raport finansowania zakładał jako nienaruszoną. Kierownik aktualizuje zintegrowany plan, plany dotyczące poszczególnych elementów i pakiet dla sponsora na podstawie tego samego rejestru zmian, a następnie publikuje ponownie skonsolidowane terminy. Ponowne sprawdzenie zgodności pozwala też wykryć osierocone decyzje: warianty zatwierdzone na spotkaniu demonstracyjnym, które nigdy nie trafiły do bazowego budżetu. W ciągu jednego cyklu każda istotna decyzja powinna być możliwa do prześledzenia od protokołu spotkania do zaktualizowanego wiersza planu. Taka identyfikowalność pozwala nowemu kierownikowi programu przejąć plan i mu zaufać.
+**Zgodność planu sprawdza się ponownie po każdej istotnej decyzji**: Decyzje zmieniają plan, a plan musi je wchłonąć w widoczny sposób. Zatwierdzenie przeprojektowania interakcji dodaje koszty, przesuwa dwa kamienie milowe ekspozycji i zużywa rezerwę, którą raport finansowania zakładał jako nienaruszoną. Kierownik aktualizuje zintegrowany plan, objęte plany komponentów oraz pakiet sponsora z tego samego zapisu zmiany, a następnie ponownie wydaje skonsolidowane daty. Ponowne sprawdzenie zgodności wyłapuje także osierocone decyzje: warianty zatwierdzone na spotkaniu demonstracyjnym, które nigdy nie trafiły do linii bazowej budżetu. W ciągu jednego cyklu każda istotna decyzja powinna dać się prześledzić od protokołu spotkania do zaktualizowanego wiersza planu. Ta identyfikowalność pozwala nowemu kierownikowi programu przejąć plan i mu zaufać.
 
-Oceniaj zgodność po tym, czy niedawne decyzje trafiają do zaktualizowanych pozycji planu w ciągu jednego cyklu.
+Oceń wyrównanie po tym, czy niedawne decyzje prowadzą do zaktualizowanych wierszy planu w ciągu jednego cyklu.
 
-Weryfikacja wymaga nowej obserwacji, a nie wspomnienia o wykonanej czynności. Otwórz ponownie rejestr rytmu realizacji, słownik danych i pakietu decyzyjnego. Porównaj w tych samych polach wartość przed zmianą, podjętą decyzję i wartość po zmianie. Sprawdź trwałość zmiany, a nie tylko jej bezpośredni skutek: uzgodnienie zapisane w niewłaściwym miejscu, nowy termin, który nie trafił do wspólnego harmonogramu, albo notatka interesariusza przypisana do niewłaściwej grupy mogą umknąć przy pobieżnej kontroli, a ujawnić się podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna nadal wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodną odpowiedź w dowód, a w zadaniach scenariuszowych dowody są ważne, gdy dwa warianty brzmią rozsądnie, ale tylko jeden odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Dopasowywanie ładu zarządczego za pomocą realnych metryk
 
-## Jak to działa w praktyce
+Wdróż rytm dostarczania oraz zestaw danych decyzyjnych dla programu muzeum, a następnie przeprowadź pierwszy cykl decyzyjny sponsora.
 
-Ustanów rytm realizacji i zestaw danych decyzyjnych dla programu muzealnego, a następnie przeprowadź pierwszy cykl decyzji sponsora.
-
-1. Opublikuj harmonogram demonstracji, przeglądów budowy, punktów kontrolnych integracji i decyzji sponsora wraz z terminami dostarczenia dowodów.
-2. Utwórz jednostronicowy słownik danych: miara, definicja, system źródłowy, właściciel i data odświeżenia.
-3. Przebuduj miesięczny pakiet wokół decyzji sponsora. Dla każdej pozycji podaj odchylenie, przyczynę, warianty i rekomendację.
-4. Przeanalizuj odchylenie czasu przebywania przy wystawie, przedstaw warianty i zapisz decyzję sponsora w rejestrze zmian.
-5. Wprowadź zatwierdzoną decyzję do zintegrowanego planu, bazowego budżetu i planów poszczególnych elementów podczas jednej aktualizacji.
-6. Skontroluj identyfikowalność: wybierz pięć niedawnych decyzji i sprawdź, czy każda pojawia się w zaktualizowanym wierszu planu.
+1. Opublikuj rytm: daty demonstracji, przeglądy budowy, punkty kontrolne integracji i punkty decyzyjne sponsora z terminami dowodów.
+2. Stwórz jednostronicowy słownik danych: miara, definicja, system źródłowy, właściciel, data odświeżenia.
+3. Przebuduj miesięczny pakiet wokół decyzji sponsora, z odchyleniem, przyczyną, wariantami i rekomendacją dla każdej pozycji.
+4. Przeprowadź odchylenie czasu skupienia przez analizę wariantów i zapisz decyzję sponsora w rejestrze zmian.
+5. Rozprowadź zatwierdzoną decyzję do zintegrowanego planu, linii bazowej budżetu i planów komponentów w jednej aktualizacji.
+6. Audytuj identyfikowalność: sprawdź próbkę pięciu niedawnych decyzji i potwierdź, że każda widnieje w zaktualizowanym wierszu planu.
 
 ```text
-pakiet decyzyjny (wyciąg, miesiąc 4)
-decyzja 1: czas przebywania przy wystawie jest o 40 procent niższy od celu
- warianty: przeprojektować interakcję (koszt 85 tys., 6 tygodni), zmienić układ przestrzeni, zaakceptować wynik i zorganizować wydarzenia
-rekomendacja: przeprojektowanie, finansowane z zachowanej rezerwy
-kontrola definicji: wydatki liczone na podstawie zobowiązań, finanse i budowa stosują tę samą podstawę
-działanie: wydano zintegrowany plan v4, zaktualizowano bazowy budżet
+decision pack (extract, month 4)
+decision 1: exhibit dwell time 40 percent below target
+ options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
+recommendation: redesign, funded from retained contingency
+definition check: spend on commitment basis, finance and build aligned
+action: integrated plan v4 issued, budget baseline updated
 ```
 
-Pakiet przekształca trzy sprzeczne anegdoty w jedną możliwą do prześledzenia decyzję. Odchylenie czasu przebywania jest przedstawione wraz z przyczynami i wariantami, których koszty oszacowano, więc sponsor wybiera, zamiast jedynie reagować. Kontrola definicji trwale kończy spór o wydatki, ustalając podstawę pomiaru w słowniku. Ponowne wydanie wersji 4 potwierdza, że decyzja trafiła do planu. To odróżnia zarządzanie od samego sporządzania protokołów.
+Pakiet przekształca trzy sprzeczne anegdoty w jedną możliwą do prześledzenia decyzję. Odchylenie czasu skupienia dociera z przyczynami i wycenionymi wariantami, więc sponsor wybiera zamiast reagować. Sprawdzenie definicji kończy spór o wydatki na stałe poprzez ustalenie podstawy pomiaru w słowniku. Ponowne wydanie v4 dowodzi, że decyzja weszła do planu, co odróżnia zarządzanie od protokołowania.
 
-| Dane wejściowe decyzji | Źródło | Decyzja, której służą |
+| Dane do decyzji | Źródło | Decyzja, której służy |
 |---|---|---|
-| Czas przebywania podczas demonstracji | Testy prototypu | Uwolnienie środków na wystawę |
-| Odchylenie kamieni milowych | Zintegrowany harmonogram | Wykorzystanie rezerwy budowy |
-| Wydatki wynikające z zobowiązań | System finansowy | Przesunięcie budżetu |
+| Czas skupienia na demo | Testy prototypu | Uwolnienie finansowania ekspozycji |
+| Odchylenie kamienia milowego | Zintegrowany harmonogram | Użycie rezerwy budowy |
+| Wydatki zaciągnięte | System finansowy | Realokacja budżetu |
 
-## Częste błędy
+## Gdzie plany projektów zawodzą
 
-- **Nadzór oparty na anegdotach.** Sprzeczne wrażenia zastępują dowody z planu na każdym spotkaniu ze sponsorem.
-- **Definiowanie danych podczas sporu.** Każda ze stron eksportuje dane na innej podstawie, a spotkanie zmienia się w debatę o definicjach.
-- **Wykresy bez decyzji.** Pulpity, które nie prowadzą do działania ani akceptacji, są dekoracją z licencjami.
-- **Decyzje, które nie trafiają do planu.** Zatwierdzone zmiany pozostawione w protokołach zniekształcają wszystkie późniejsze terminy.
-- **Rytm wyznaczany przez kryzysy.** Dowody przygotowywane wyłącznie pod presją pojawiają się zbyt późno, by tanio skorygować sytuację.
+- **Ład zarządczy oparty na anegdotach.** Sprzeczne wrażenia zastępują dowody planu na każdym spotkaniu sponsora.
+- **Dane definiowane w trakcie sporów.** Każda strona eksportuje inną podstawę i spotkanie zmienia się w debatę o definicjach.
+- **Wykresy bez decyzji.** Pulpity kończące się bez działania lub akceptacji to dekoracja z licencjami.
+- **Decyzje nigdy niedocierające do planu.** Zatwierdzone zmiany osierocone w protokołach psują każdą dalszą datę.
+- **Rytm wyznaczany kryzysem.** Dowody składane dopiero pod presją docierają za późno na tanią korektę.
 
-## Na egzaminie
+:::predict Interesariusz pyta, dlaczego dwa odrębne zespoły raportują różne wartości „procentu ukończenia” dla tego samego programu hybrydowego. Jaka jest przyczyna źródłowa?
+Niespójne definicje pomiaru. Ujednolić obiektywne metryki wykonania pracy (ukończone zaakceptowane produkty, wykresy spalania w górę, kamienie milowe wartości wypracowanej), aby kierownictwo przeglądało porównywalne dowody zamiast subiektywnych szacunków.
+:::
 
-- Przełóż zintegrowany plan na rytm realizacji ze stałymi punktami decyzyjnymi.
-- Zdefiniuj każdą miarę jeden raz: definicja, źródło, właściciel i data odświeżenia.
-- Przeanalizuj odchylenie, wskazując jego przyczyny, warianty i rekomendację dla wskazanej osoby decyzyjnej.
-- Wprowadź każdą istotną decyzję do zintegrowanego planu w ciągu jednego cyklu.
+:::warning Oddzielaj surowe dane od użytecznych informacji decyzyjnych
+Zrzucanie nieosadzonych w kontekście arkuszy kalkulacyjnych na komitety sterujące spowalnia decyzje. Przedstawiaj zwięzłe wskaźniki trendów, wyjaśnienia odchyleń, prognozowane skutki oraz jasne warianty decyzji dopasowane do odbiorców ładu zarządczego.
+:::
 
-## Podsumowanie
+### Zamiana metryk w terminowe decyzje
 
-- Planowanie realizacji przekłada zintegrowany plan na rytm pracy: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Gromadzenie danych musi odpowiadać decyzjom, którym służy: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Analiza przekształca dane w warianty i rekomendacje: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zgodność planu należy ponownie sprawdzać po każdej istotnej decyzji: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz wariant, który chroni cel projektu i osoby korzystające z rezultatu, a nie ten, który jedynie sprawia wrażenie aktywnego działania.
+Wybierz zwięzłą kartę wyników łączącą wskaźniki wyprzedzające (zablokowane elementy, tempo wykrywania usterek, zmiany założeń) ze wskaźnikami opóźnionymi (CPI, SPI, zaakceptowane produkty). Wspólny przegląd obu pozwala kierownictwu korygować plany wcześnie zamiast jedynie opisywać minione poślizgi po wydaniu budżetów.
+
+### Zamknięcie pierwszego cyklu decyzyjnego sponsora z możliwymi do prześledzenia dowodami
+
+Kierownik programu jest właścicielem kalendarza decyzji oraz zintegrowanego słownika danych. Liderzy komponentów są właścicielami miar źródłowych: lider ekspozycji raportuje czas skupienia na prototypach i wyniki demonstracji, lider budowy raportuje odchylenie kamieni milowych i gotowość szwów, a finanse raportują wydatki w uzgodnionym ujęciu zobowiązań. Kierownik sprawdza definicje przed wydaniem miesięcznego pakietu, aby żaden lider nie mógł zmienić mianownika ani reguły statusu w trakcie spotkania. Dowody są wymagalne przed punktem decyzyjnym sponsora, a nie składane po nim. Demonstracje ekspozycji pozostają w swoim trzytygodniowym rytmie, przeglądy budowy pozostają miesięczne, a wspólne przeglądy integracji odbywają się w datach szwów, gdy wybór nadal może chronić dalsze prace.
+
+W tym cyklu pakiet musi wykazać zaobserwowany czas skupienia o 40 procent poniżej celu, przyczynę popartą dowodami z prototypu oraz trzy warianty z konsekwencjami kosztowymi i harmonogramowymi. Rekomendacją jest sześciotygodniowe przeprojektowanie interakcji za 85 tysięcy z utrzymanej rezerwy. Sponsor jest właścicielem decyzji finansowej; lider ekspozycji jest właścicielem wyniku przeprojektowania i planu testów; kierownik programu jest właścicielem propagacji do zintegrowanego planu i budżetu. Akceptacja jest mierzalna: sponsor zapisuje decyzję wobec pakietu, słownik danych wskazuje definicję, źródło, właściciela i datę odświeżenia dla każdej miary, a zatwierdzony wybór pojawia się w planie v4 i linii bazowej budżetu w ciągu jednego cyklu. Kierownik sprawdza następnie próbkę pięciu niedawnych decyzji. Wszystkie pięć musi prowadzić od datowanego zapisu decyzji do zmienionego wiersza planu albo jawnego zapisu zaakceptowanego odchylenia. Brakujące powiązanie przydziela się właścicielowi artefaktu przed kolejnym comiesięcznym przeglądem.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Przekładać zintegrowany plan na rytm dostarczania ze stałymi punktami decyzyjnymi.
+- Definiować każdą miarę raz: definicja, źródło, właściciel, data odświeżenia.
+- Analizować odchylenia pod kątem przyczyn, wariantów i rekomendacji dla wskazanego decydenta.
+- Rozprowadzać każdą istotną decyzję do zintegrowanego planu w ciągu jednego cyklu.
+:::

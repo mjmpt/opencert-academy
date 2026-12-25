@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-2]
 lang: id
 title: "Mengelola konflik: resolusi dan aturan dasar"
-summary: "Sepakati strategi resolusi, terapkan aturan dasar secara adil, dan perbaiki pelanggaran tanpa merusak kepercayaan."
+summary: "Menyepakati strategi resolusi, menerapkan aturan dasar secara adil, dan meluruskan pelanggaran tanpa merusak kepercayaan."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Kelompok pengarah memutuskan bahwa pimpinan perlindungan data akan menafsirkan aturan retensi, dan sponsor menerima penundaan migrasi lima hari untuk melindungi hibah dengan mengurutkan ulang pekerjaan lain. Dua minggu kemudian pola yang sama mengancam dasbor pelaporan: pimpinan analitik ingin catatan mentah diserahkan ke kontraktor, pimpinan keamanan berkeberatan, dan seorang anggota tim melanggar aturan dasar baru dengan mengkritik rekan di obrolan grup alih-alih mencatat kekhawatiran ke log. Manajer proyek harus menjalankan strategi resolusi yang disepakati pada sengketa dasbor, meluruskan pelanggaran aturan dasar secara proporsional, serta menjaga kedua pimpinan tetap bekerja sama menjelang rilis berikutnya dalam enam hari.
+:::
 
-Kelompok pengarah memutuskan bahwa pemimpin perlindungan data akan menafsirkan retensi, dan sponsor menerima penundaan migrasi lima hari untuk melindungi hibah dengan mengurutkan ulang pekerjaan lain. Dua minggu kemudian pola yang sama mengancam dasbor pelaporan: pemimpin analitik menginginkan catatan mentah dirilis ke kontraktor, pemimpin keamanan keberatan, dan anggota tim melanggar aturan dasar (ground rules) baru dengan mengkritik kolega dalam grup chat alih alih mengangkat kekhawatiran dalam log. Manajer proyek (project manager) harus menjalankan strategi resolusi yang disepakati pada sengketa dasbor, memperbaiki pelanggaran aturan dasar secara proporsional, dan menjaga kedua pemimpin tetap bekerja bersama pada rilis berikutnya, yang dimulai dalam enam hari.
-
-## Hal yang perlu Anda ketahui
+## Strategi resolusi dan aturan dasar tim
 
 ### Strategi resolusi yang disepakati mengalahkan improvisasi
 
-**Strategi resolusi yang disepakati mengalahkan improvisasi**: Strategi resolusi yang disepakati di muka menamai urutan langkah sebelum posisi mengeras: diskusi langsung antara para pihak, sesi terfasilitasi dengan manajer proyek, eskalasi ke hak keputusan yang dinamai dalam rencana, lalu keputusan tercatat. Menyepakati urutan saat tim tenang menghilangkan kecurigaan bahwa eskalasi adalah hukuman. Dalam kasus dasbor, strategi mengirim pertanyaan rilis data kepada pemimpin keamanan untuk interpretasi terlebih dulu, karena hak keputusan itu sudah ditetapkan dalam keputusan migrasi. Manajer memfasilitasi, spesialis yang bertanggung jawab menafsirkan, dan sponsor memiliki konsekuensi jadwal apa pun. Setiap langkah memiliki batas waktu, agar diskusi yang macet bergerak di rel bukan berputar.
+**Strategi resolusi yang disepakati mengalahkan improvisasi**: Strategi resolusi yang disepakati di muka menetapkan urutan langkah sebelum posisi mengeras: diskusi langsung antar pihak, sesi terfasilitasi bersama manajer proyek, eskalasi ke pemegang hak keputusan yang tercantum dalam rencana, lalu putusan tercatat. Menyepakati urutan saat tim tenang menghilangkan kecurigaan bahwa eskalasi adalah hukuman. Pada kasus dasbor, strategi mengarahkan pertanyaan pelepasan data ke pimpinan keamanan untuk ditafsirkan lebih dulu, karena hak keputusan itu sudah ditetapkan dalam putusan migrasi sebelumnya. Manajer memfasilitasi, spesialis akuntabel menafsirkan, dan sponsor menanggung konsekuensi jadwal apa pun. Tiap langkah memiliki batas waktu, sehingga diskusi yang macet bergerak di atas rel alih-alih berputar di tempat.
 
-Nilailah strategi dari apakah langkah berikutnya dan pemiliknya tertulis sebelum rapat dimulai.
+Nilailah strategi dengan memeriksa apakah langkah berikutnya beserta pemiliknya sudah tertulis sebelum rapat dimulai.
 
-### Memperbaiki pelanggaran melindungi aturan dan orangnya
+### Meluruskan pelanggaran melindungi aturan sekaligus orangnya
 
-**Memperbaiki pelanggaran melindungi aturan dan orangnya**: Ketika anggota tim melanggar aturan dasar, manajer menangani perilaku spesifik, dampaknya, dan alternatif yang disepakati, secara pribadi, segera, dan tanpa melabel ulang orangnya. Kritik grup chat ditangani dengan menamai aturan, bertanya kekhawatiran apa yang ada di baliknya, dan mengalihkan kekhawatiran itu ke log di mana ia menerima dengar pendapat yang adil. Mempermalukan publik mengajarkan penyembunyian, sedangkan mengabaikan pelanggaran mengajarkan bahwa aturan hanya berlaku bila nyaman. Perbaikan proporsional juga mencakup pemeriksaan apakah aturan itu sendiri gagal: jika log lambat atau diabaikan, anggota akan menggunakan saluran informal yang lebih cepat, dan manajer harus memperbaiki saluran serta perilakunya.
+**Meluruskan pelanggaran melindungi aturan sekaligus orangnya**: Ketika seorang anggota tim melanggar aturan dasar, manajer membahas perilaku spesifiknya, dampaknya, dan alternatif yang disepakati secara pribadi, segera, dan tanpa memberi label buruk kepada orangnya. Kritik di obrolan grup ditangani dengan menyebutkan aturannya, menanyakan kekhawatiran apa yang mendasarinya, dan mengarahkan kekhawatiran itu ke log agar memperoleh penanganan yang adil. Mempermalukan di depan umum mengajarkan penyembunyian, sedangkan mengabaikan pelanggaran mengajarkan bahwa aturan hanya berlaku saat nyaman. Pelurusan yang proporsional juga memeriksa apakah aturannya sendiri bermasalah: jika log lambat atau diabaikan, anggota akan memakai saluran informal yang lebih cepat, dan manajer wajib memperbaiki saluran maupun perilakunya.
 
-Nilailah perbaikan dari apakah perilaku berhenti, kekhawatiran yang mendasari masuk ke saluran yang tepat, dan kepercayaan bertahan.
+Nilailah pelurusan dengan memeriksa apakah perilaku berhenti, kekhawatiran mendasar masuk ke saluran yang benar, dan kepercayaan tetap terjaga.
 
-### Aturan dasar bersama disepakati, terlihat, dan simetris
+### Aturan dasar bersama harus disepakati, terlihat, dan simetris
 
-**Aturan dasar bersama disepakati, terlihat, dan simetris**: Aturan menumbuhkan kepatuhan ketika tim menyusunnya, melihatnya dipasang di tempat pekerjaan terjadi, dan melihat kepemimpinan mengikutinya. Aturan yang efektif singkat, perilaku, dan dapat diuji: angkat kekhawatiran dalam log dalam satu hari kerja, kritik usulan bukan orang, izinkan anggota mana pun meminta jeda, catat keputusan di tempat yang dapat dibaca seluruh tim. Simetri paling penting. Jika manajer proyek menyela dengan bebas sambil menegakkan giliran bicara pada orang lain, kepatuhan runtuh. Peninjauan berkala menjaga aturan tetap realistis saat tim berubah, dan anggota baru menerima aturan bersama penugasan pertama mereka daripada mempelajarinya setelah pelanggaran pertama.
+**Aturan dasar bersama harus disepakati, terlihat, dan simetris**: Aturan menumbuhkan kepatuhan apabila tim ikut menyusunnya, melihatnya terpampang di tempat kerja berlangsung, dan menyaksikan pimpinan ikut menaatinya. Aturan yang efektif bersifat ringkas, berfokus pada perilaku, dan dapat diuji: angkat kekhawatiran ke log dalam satu hari kerja, kritik usulan bukan orangnya, izinkan anggota mana pun meminta jeda, dan catat keputusan di tempat seluruh tim dapat membacanya. Simetri sangat menentukan. Jika manajer proyek bebas memotong pembicaraan sementara orang lain diwajibkan bergiliran, kepatuhan runtuh. Tinjauan berkala menjaga aturan tetap realistis saat komposisi tim berubah, dan anggota baru menerima aturan bersama tugas pertamanya alih-alih mempelajarinya setelah pelanggaran pertama.
 
-Nilailah aturan dari apakah anggota baru dapat menyatakannya setelah minggu pertama dan melihat pemimpin mematuhinya.
+Nilailah aturan dengan memeriksa apakah anggota baru dapat menyebutkannya setelah minggu pertama dan melihat pemimpin mematuhinya.
 
-### Resolusi berakhir dengan hasil tercatat yang diimplementasikan
+### Resolusi berakhir dengan hasil tercatat yang dijalankan
 
-**Resolusi berakhir dengan hasil tercatat yang diimplementasikan**: Diskusi yang berakhir tanpa catatan adalah jeda, bukan resolusi. Manajer menutup setiap konflik dengan keputusan, hak keputusan yang digunakan, tindakan yang mengikuti, dan tanggal kapan potongan rencana yang terpengaruh akan diperbarui. Dalam kasus dasbor, keputusan, ekstrak data tersamar alih alih catatan mentah, memicu pembaruan tugas pengadaan dan rencana rilis dalam dua hari. Kedua pemimpin kemudian mengonfirmasi pekerjaan yang diurutkan ulang pada standup berikutnya, secara publik, yang membangun kembali hubungan kerja yang tegang akibat sengketa. Tindak lanjut pada peninjauan berikutnya memeriksa apakah keputusan bertahan atau apakah kekhawatiran yang kalah sebenarnya peringatan yang harus didengar proyek.
+**Resolusi berakhir dengan hasil tercatat yang dijalankan**: Diskusi yang berakhir tanpa catatan hanyalah jeda, bukan resolusi. Manajer menutup setiap konflik dengan putusan, hak keputusan yang digunakan, tindakan lanjutan, dan tanggal pembaruan bagian rencana yang terdampak. Pada kasus dasbor, putusan berupa ekstrak data tersamarkan alih-alih catatan mentah memicu pembaruan tugas pengadaan dan rencana rilis dalam dua hari. Kedua pimpinan lalu mengonfirmasi pekerjaan yang diurutkan ulang dalam standup berikutnya secara terbuka, memulihkan relasi kerja yang sempat menegang. Tindak lanjut pada tinjauan berikutnya memeriksa apakah putusan bertahan atau apakah kekhawatiran pihak yang kalah ternyata merupakan peringatan yang patut diperhatikan proyek.
 
-Nilailah penutupan dari catatan bertanggal dan potongan rencana yang diperbarui, bukan dari wajah yang rileks di akhir rapat.
+Nilailah penutupan dari catatan bertanggal dan pembaruan bagian rencana, bukan dari wajah lega di akhir rapat.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk catatan resolusi sengketa dasbor dan bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Menjalankan urutan sengketa yang disepakati
 
-Jalankan sengketa data dasbor melalui strategi yang disepakati dan tangani pelanggaran aturan dasar minggu yang sama.
+Jalankan sengketa data dasbor melalui strategi yang disepakati dan tangani pelanggaran aturan dasar dalam minggu yang sama.
 
-1. Tulis urutan resolusi dengan pemilik dan batas waktu untuk setiap langkah, dan bagikan kepada kedua pemimpin sebelum rapat bersama mana pun.
-2. Selenggarakan sesi terfasilitasi, konfirmasi fakta yang disepakati, dan kirim pertanyaan interpretasi kepada pemimpin keamanan.
-3. Temui anggota tim yang memposting dalam grup chat: namai aturan, alihkan kekhawatiran ke log, sepakati saluran alternatif.
-4. Periksa apakah proses log itu sendiri berkontribusi pada pelanggaran, dan perbaiki penundaan atau celah yang Anda temukan.
-5. Catat keputusan, keputusan ekstrak tersamar, dan dua pembaruan rencana dengan pemilik dan tanggal.
-6. Konfirmasi keputusan pada standup berikutnya dan tinjau pada rapat mingguan berikutnya.
+1. Tulis urutan resolusi beserta pemilik dan batas waktu untuk setiap langkah, lalu bagikan kepada kedua pimpinan sebelum rapat bersama.
+2. Gelar sesi terfasilitasi, konfirmasikan fakta yang disepakati, dan kirim pertanyaan penafsiran ke pimpinan keamanan.
+3. Temui anggota tim yang menulis di obrolan grup: sebut aturannya, arahkan kekhawatiran ke log, dan sepakati saluran pengganti.
+4. Periksa apakah proses log itu sendiri turut memicu pelanggaran, lalu perbaiki keterlambatan atau celah yang ditemukan.
+5. Catat putusan, keputusan ekstrak tersamarkan, dan dua pembaruan rencana lengkap dengan pemilik serta tanggalnya.
+6. Konfirmasikan putusan pada standup berikutnya dan tinjau kembali pada rapat mingguan selanjutnya.
 
 ```text
 resolution record 31
@@ -58,34 +73,81 @@ plan updates due: procurement task and release plan within 2 days
 follow up: weekly review, day 7
 ```
 
-Catatan menunjukkan tiga hasil yang harus berjalan bersama: keputusan, kepatuhan aturan yang diperbaiki, dan perubahan rencana. Penerimaan sponsor atas pergeseran dua hari membuat pertukaran terlihat alih alih membiarkannya muncul kemudian sebagai keterlambatan. Mengalihkan kritik chat ke log mempertahankan kekhawatiran sambil menghilangkan serangan pribadi, dan tanggal tindak lanjut menguji apakah keputusan bertahan dari kontak dengan tekanan pengiriman.
+Perlakukan rilis berikutnya sebagai pemeriksaan penerimaan untuk catatan 31. Sebelum kontraktor memperoleh akses, pimpinan keamanan memverifikasi bahwa ekstrak sudah disamarkan dan catatan mentah dikecualikan; manajer proyek memastikan tugas pengadaan dan rencana rilis mencerminkan pergeseran dua hari yang disetujui. Kekhawatiran insinyur tetap tercatat di entri log konflik 32, sementara catatan pembinaan pribadi tetap bersifat rahasia. Pada tinjauan hari ketujuh, periksa apakah kontraktor hanya memakai ekstrak yang disetujui, apakah kedua pembaruan rencana masuk dalam dua hari, dan apakah kekhawatiran kembali masuk ke log yang disepakati alih-alih obrolan grup. Jika ada pemeriksaan yang gagal, buka kembali pengendalian terkait bersama pemilik akuntabelnya alih-alih menganggap putusan awal sebagai bukti keberhasilan implementasi.
 
 | Langkah | Pemilik | Batas waktu |
 |---|---|---|
-| Diskusi langsung | Kedua pemimpin | 2 hari kerja |
-| Sesi terfasilitasi | Manajer proyek | Hari ke 3 |
-| Keputusan interpretasi | Spesialis yang bertanggung jawab | Hari ke 4, tercatat |
+| Diskusi langsung | Kedua pimpinan | 2 hari kerja |
+| Sesi terfasilitasi | Manajer proyek | Hari 3 |
+| Putusan penafsiran | Spesialis akuntabel | Hari 4, tercatat |
 
-## Kesalahan umum
+## Titik kegagalan rencana proyek
 
-- **Mengimprovisasi eskalasi sebagai hukuman.** Tim menyembunyikan kekhawatiran ketika mengangkat satu kekhawatiran memicu rapat penyergapan.
-- **Memperbaiki orang alih alih perilaku.** Rasa malu menghasilkan penyembunyian, dan kekhawatiran pergi ke bawah tanah bersama pelajarannya.
-- **Menegakkan aturan secara asimetris.** Satu pemimpin yang dikecualikan memensiunkan seluruh rangkaian aturan.
-- **Berakhir dengan jabat tangan dan tanpa catatan.** Keputusan tanpa dokumen diperdebatkan ulang pada tenggat berikutnya.
-- **Mengabaikan saluran yang rusak.** Jika log lambat, saluran informal akan menang terlepas dari pengingat.
+- **Mengimprovisasi eskalasi sebagai hukuman.** Tim menyembunyikan kekhawatiran ketika mengangkatnya memicu rapat penyergapan.
+- **Meluruskan orangnya alih-alih perilakunya.** Rasa malu melahirkan penyembunyian, dan kekhawatiran bergerak ke bawah tanah bersama pelajarannya.
+- **Menegakkan aturan secara asimetris.** Satu pemimpin yang kebal aturan langsung membatalkan wibawa seluruh perangkat aturan.
+- **Berakhir dengan jabat tangan tanpa catatan.** Putusan tidak terdokumentasi akan diperdebatkan ulang pada tenggat berikutnya.
+- **Mengabaikan saluran yang rusak.** Jika log lambat, saluran informal akan selalu menang betapapun seringnya diingatkan.
 
-## Fokus ujian
+```oca-lab
+{
+  "id": "pmp-l-ppl-2b-conflict-triage",
+  "type": "branch",
+  "title": "Selesaikan konflik tim dan pelanggaran aturan dasar",
+  "prompt": "Pilih tindakan yang melindungi keamanan psikologis sekaligus aturan dasar proyek yang disepakati.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Seorang insinyur senior mengkritik rekan kerjanya secara terbuka di obrolan grup alih-alih memakai log konflik yang disepakati. Apa yang harus dilakukan manajer proyek pertama kali?",
+      "choices": [
+        {
+          "label": "Temui insinyur tersebut secara pribadi untuk membahas perilaku, dampak, dan saluran log",
+          "next": "c2",
+          "verdict": "best",
+          "outcome": "Kepercayaan dan aturan sama-sama terjaga",
+          "explain": "Pembinaan pribadi yang cepat menangani perilaku tanpa mempermalukan di depan umum dan mengarahkan kekhawatiran mendasar ke saluran yang disepakati."
+        },
+        {
+          "label": "Tegur insinyur tersebut di dalam obrolan grup publik yang sama",
+          "verdict": "avoid",
+          "outcome": "Merusak keamanan psikologis",
+          "explain": "Teguran di depan umum mematahkan keterbukaan di masa depan dan mendorong ketidaksepakatan ke bawah tanah."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Dua pimpinan teknis tetap menemui jalan buntu terkait pelepasan data pelanggan mentah ke kontraktor analitik. Siapa yang harus memutuskan penafsiran pelepasan data?",
+      "choices": [
+        {
+          "label": "Arahkan pertanyaan penafsiran ke pimpinan keamanan atau perlindungan data yang akuntabel",
+          "verdict": "best",
+          "outcome": "Menggunakan hak keputusan yang disepakati",
+          "explain": "Ikuti hak keputusan tata kelola yang sudah ditetapkan alih-alih berimprovisasi atau memungut suara atas kebijakan keamanan."
+        },
+        {
+          "label": "Kesampingkan kedua pimpinan sendiri agar sprint tetap berjalan",
+          "verdict": "avoid",
+          "outcome": "Menimbulkan paparan kepatuhan",
+          "explain": "Melewati spesialis yang akuntabel melemahkan tata kelola dan memaparkan proyek pada risiko regulasi."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Sepakati urutan resolusi, pemilik, dan batas waktu sebelum sengketa memuncak.
-- Kirim pertanyaan interpretasi ke hak keputusan yang dinamai, dan pertukaran jadwal ke sponsor.
-- Perbaiki pelanggaran secara pribadi dan proporsional: perilaku, dampak, alternatif yang disepakati.
-- Tutup setiap konflik dengan catatan bertanggal dan pembaruan rencana yang dihasilkan.
+:::predict Setelah pelanggaran aturan dasar ditangani secara pribadi, seorang rekan bertanya pada retrospektif berikutnya mengapa tidak ada teguran terbuka. Bagaimana seharusnya manajer proyek menjawab?
+Konfirmasikan dengan tenang bahwa perilaku tersebut telah ditangani melalui jalur pembinaan yang disepakati tanpa membagikan rincian personel yang bersifat rahasia, lalu tegaskan kembali norma bersama tim untuk mengangkat kekhawatiran mendatang secara cepat di dalam log konflik.
+:::
 
-## Ringkasan
+:::warning Tinjau ulang aturan ketika saluran kerja berubah
+Tim yang bekerja lintas zona waktu, alat obrolan, dan dokumentasi berbantuan AI cepat menciptakan saluran sampingan informal. Periksa apakah alur log yang lambat memicu jalan pintas tersebut, perbaiki sumbatannya, dan konfirmasikan ulang aturan dasar bersama anggota baru saat onboarding.
+:::
 
-- Strategi resolusi yang disepakati mengalahkan improvisasi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Memperbaiki pelanggaran melindungi aturan dan orangnya: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Aturan dasar bersama disepakati, terlihat, dan simetris: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Resolusi berakhir dengan hasil tercatat yang diimplementasikan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan catatan resolusi sengketa dasbor dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menyepakati urutan resolusi, pemilik, dan batas waktu sebelum sengketa memuncak.
+- Mengirim pertanyaan penafsiran ke pemegang hak keputusan bernama, dan pertukaran jadwal ke sponsor.
+- Meluruskan pelanggaran secara pribadi dan proporsional: perilaku, dampak, alternatif yang disepakati.
+- Menutup setiap konflik dengan catatan bertanggal dan pembaruan rencana yang menyertainya.
+:::

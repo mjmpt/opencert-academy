@@ -1,53 +1,67 @@
 ---
 id: pmp-l-ppl-4b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: pl
 title: "Angażowanie interesariuszy: zaufanie, wpływ i zgodność"
 summary: "Realizuj plan angażowania, buduj zaufanie i uzgadniaj potrzeby interesariuszy z celami projektu."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Program odporności przeciwpowodziowej wchodzi w projektowanie szczegółowe. Menedżer aktywów przedsiębiorstwa wodociągowego uczestniczy już w warsztatach, rolnicy dobrze przyjmują sesje wieczorne, a regulator przyjmuje pakiety dowodów na czas. Jednak instytucja finansująca sygnalizuje, że preferowany przebieg wału zagraża chronionemu siedlisku, a dwaj liderzy rad gminnych rozpoczynają kampanię na rzecz tańszego wariantu, któremu sprzeciwiają się rolnicy. Kierownik programu musi utrzymać zaufanie każdej grupy, prowadząc je ku jednemu uzgodnionemu projektowi, wykorzystując wpływ zdobyty dotrzymanymi obietnicami zamiast nacisku, oraz musi pokazać instytucji finansującej skorygowaną koncepcję przebiegu nadal spełniającą cele przeciwpowodziowe.
+:::
 
-Program zwiększania odporności na powodzie wchodzi w etap szczegółowego projektowania. Kierownik ds. infrastruktury przedsiębiorstwa wodociągowego uczestniczy teraz w warsztatach, rolnicy chętnie przychodzą na wieczorne spotkania, a regulator terminowo przyjmuje pakiety dowodów. Mimo to instytucja finansująca sygnalizuje, że preferowany przebieg wału zagraża chronionemu siedlisku, a dwóch liderów rad samorządowych zaczyna promować tańszy wariant, któremu sprzeciwiają się rolnicy. Kierownik programu musi utrzymać zaufanie każdej grupy i doprowadzić do uzgodnienia wspólnego projektu. Powinien wykorzystywać wpływ zdobyty dzięki dotrzymywaniu obietnic, a nie wywierać presję, oraz przedstawić instytucji finansującej zmieniony wariant, który nadal spełnia cele ochrony przeciwpowodziowej.
+## Budowanie zaufania, wpływu i wyrównania
 
-## Co musisz wiedzieć
+### Zaufanie buduje się na dotrzymywanych drobnych obietnicach
 
-### Zaufanie buduje się przez dotrzymywanie drobnych obietnic
+**Zaufanie buduje się na dotrzymywanych drobnych obietnicach**: Zaufanie interesariuszy nie jest kampanią komunikacyjną. Narasta wtedy, gdy projekt robi to, co zapowiedział, w terminach, które obiecał, szczególnie w sprawach najważniejszych dla interesariuszy. Program przeciwpowodziowy obiecał odpowiedzi o odszkodowaniach przed sesjami modelowania i dostarczył je dwukrotnie na czas. Ten dorobek sprawia, że rolnicy zgłaszają teraz obawy na warsztatach zamiast przez lokalną prasę. Zaufanie przetrwa także różnicę zdań, gdy proces jest przewidywalny: interesariusze otrzymujący złe wiadomości wcześnie, z dowodami, nadal się angażują. Jedna złamana obietnica w widocznej sprawie potrafi wymazać miesiące starannej pracy, ponieważ interesariusze rozsądnie aktualizują swoje oczekiwania wobec każdej kolejnej obietnicy projektu.
 
-**Zaufanie buduje się przez dotrzymywanie drobnych obietnic**: Zaufanie interesariuszy nie powstaje w wyniku kampanii komunikacyjnej. Rośnie, gdy projekt realizuje to, co zapowiedział, w obiecanych terminach, zwłaszcza w sprawach najważniejszych dla interesariuszy. Program przeciwpowodziowy obiecał odpowiedzieć na pytania o odszkodowania przed sesjami modelowania i dwukrotnie zrobił to na czas. Dlatego rolnicy zgłaszają teraz obawy podczas warsztatów, zamiast kierować je do lokalnych mediów. Zaufanie przetrwa też niezgodę, jeśli proces jest przewidywalny: interesariusze, którzy wcześnie otrzymują niekorzystne wiadomości wraz z dowodami, nadal uczestniczą w pracach. Jedna złamana obietnica w widocznej sprawie może przekreślić miesiące starannej pracy, ponieważ interesariusze słusznie zmieniają oczekiwania wobec każdej kolejnej obietnicy projektu.
+Oceń zaufanie po tym, czy interesariusze zgłaszają problemy tobie wcześnie i bezpośrednio zamiast przez osoby trzecie.
 
-Oceniaj zaufanie na podstawie tego, czy interesariusze zgłaszają problemy wcześnie i bezpośrednio, zamiast przez pośredników.
+### Wpływ działa przez prawowitość, a nie głośność
 
-### Wpływ opiera się na wiarygodności, a nie natężeniu przekazu
+**Wpływ działa przez prawowitość, a nie głośność**: Wywieranie wpływu na interesariuszy oznacza dawanie każdej grupie powodów ujętych w jej własnych uzasadnionych obawach, popartych dowodami. Instytucja finansująca dba o zgodność siedliskową i wartość za pieniądze. Rolnicy dbają o zajęcie gruntów i pewność odszkodowań. Rady gminne dbają o koszt całkowity i ryzyko wyborcze. Kierownik przygotowuje zatem trzy spójne wersje uzasadnienia skorygowanego przebiegu, każdą uczciwą, każdą otwierającą od obawy będącej własnością danej grupy. Powtarzanie tej samej prezentacji technicznej głośniej traktuje interesariuszy jak przeszkody. Dopasowany wpływ szanuje ich prawa decyzyjne i czyni porozumienie racjonalnym wyborem dla każdej grupy według jej własnych kryteriów, dzięki czemu sporne projekty faktycznie uzyskują zatwierdzenie.
 
-**Wpływ opiera się na wiarygodności, a nie natężeniu przekazu**: Wywieranie wpływu na interesariuszy polega na przedstawianiu każdej grupie uzasadnień odnoszących się do jej uzasadnionych obaw i popartych dowodami. Instytucję finansującą interesuje zgodność z wymogami ochrony siedlisk oraz opłacalność. Rolników interesuje zajęcie gruntów i pewność co do odszkodowań. Rady samorządowe zwracają uwagę na całkowity koszt i ryzyko wyborcze. Kierownik przygotowuje więc trzy zgodne ze sobą wersje uzasadnienia zmienionego przebiegu, każdą rzetelną i każdą rozpoczynającą od kwestii ważnej dla danej grupy. Głośniejsze powtarzanie tej samej prezentacji technicznej traktuje interesariuszy jak przeszkody. Dostosowany sposób wywierania wpływu respektuje ich prawa decyzyjne i sprawia, że porozumienie staje się racjonalnym wyborem według kryteriów każdej grupy. Właśnie tak zatwierdza się sporne projekty.
+Oceń wpływ po tym, czy każda grupa potrafi wskazać, dlaczego propozycja służy jej własnej uzasadnionej obawie.
 
-Oceniaj wpływ na podstawie tego, czy każda grupa potrafi wyjaśnić, w jaki sposób propozycja odpowiada na jej uzasadnione obawy.
+### Wyrównanie negocjuje się wobec celów, a nie głośności
 
-### Zgodność uzgadnia się na podstawie celów, a nie natężenia przekazu
+**Wyrównanie negocjuje się wobec celów, a nie głośności**: Optymalizowanie wyrównania oznacza łączne sprawdzenie potrzeb interesariuszy, oczekiwań i celów projektu oraz jawne negocjowanie kompromisów. Tańszy przebieg rad gminnych oszczędza pieniądze, ale nie spełnia celu przeciwpowodziowego dla dwóch skupisk gospodarstw. Pierwotny wał spełnia cel, ale nie spełnia zasad siedliskowych. Kierownik zestawia każdy wariant wobec trzech zestawów kryteriów w jednej wspólnej tabeli, aby żadna grupa nie argumentowała z prywatnego arkusza kalkulacyjnego. Tam, gdzie cele stoją w nieusuwalnej sprzeczności, kierownik eskaluje ze zmapowanym kompromisem zamiast wymuszać fałszywy konsensus. Widoczne kompromisy chronią program także później: gdy koszty rosną, zapis pokazuje, które kryterium zostało świadomie postawione wyżej i przez kogo.
 
-**Zgodność uzgadnia się na podstawie celów, a nie natężenia przekazu**: Optymalizacja zgodności oznacza wspólne sprawdzanie potrzeb i oczekiwań interesariuszy oraz celów projektu, a także jawne negocjowanie kompromisów. Tańszy wariant proponowany przez rady pozwala zaoszczędzić pieniądze, ale nie spełnia celu przeciwpowodziowego dla dwóch skupisk gospodarstw. Pierwotny przebieg wału spełnia ten cel, lecz narusza przepisy ochrony siedlisk. Kierownik zestawia każdy wariant z trzema grupami kryteriów w jednej wspólnej tabeli, aby żadna grupa nie argumentowała na podstawie własnego arkusza kalkulacyjnego. Jeśli celów nie da się pogodzić, kierownik eskaluje sprawę wraz z przedstawionym kompromisem zamiast wymuszać pozorny konsensus. Jawny zapis kompromisów chroni również program na późniejszym etapie: gdy wzrosną koszty, dokumentacja pokaże, które kryterium świadomie uznano za ważniejsze i kto podjął tę decyzję.
+Oceń wyrównanie po tym, czy jedna wspólna tabela kompromisów niesie kryteria każdej grupy oraz cel przeciwpowodziowy.
 
-Oceniaj zgodność na podstawie tego, czy jedna wspólna tabela kompromisów uwzględnia kryteria każdej grupy oraz cel przeciwpowodziowy.
+### Angażowanie dostosowuje się w miarę przechodzenia przez bramki
 
-### Angażowanie dostosowuje się do postępów projektu i kolejnych bramek
+**Angażowanie dostosowuje się w miarę przechodzenia przez bramki**: Potrzeby interesariuszy przesuwają się między bramkami. Na etapie koncepcji rolnicy potrzebowali być wysłuchani. Na etapie projektowania szczegółowego potrzebują pewności co do zajęcia gruntów. Instytucja finansująca przechodzi z roli obserwatora do strażnika bramki w miarę zbliżania się zatwierdzenia. Kierownik ponawia analizę interesariuszy na każdej bramce, wycofuje kanały, które już nie pasują, i dodaje nowych decydentów, gdy uruchamiają się ich uprawnienia. Liderzy rad gminnych prowadzący późną kampanię nie są wyłącznie porażką komunikacji; są interesariuszem, którego siła urosła przed wyborami, i plan angażowania musi rosnąć razem z tym faktem. Zdolność adaptacji utrzymuje wysiłek tam, gdzie decyzje faktycznie zapadają, a nie w relacjach mających znaczenie sześć miesięcy temu.
 
-**Angażowanie dostosowuje się do postępów projektu i kolejnych bramek**: Potrzeby interesariuszy zmieniają się między bramkami. Na etapie koncepcji rolnicy potrzebowali, by ich wysłuchano. Przy szczegółowym projektowaniu potrzebują pewności co do zajęcia gruntów. W miarę zbliżania się zatwierdzenia instytucja finansująca zmienia rolę obserwatora na podmiot kontrolujący bramkę. Kierownik ponownie analizuje interesariuszy przy każdej bramce, rezygnuje z kanałów, które przestały odpowiadać potrzebom, i uwzględnia nowych decydentów, gdy zaczynają korzystać ze swoich uprawnień. Późna kampania liderów rad nie oznacza wyłącznie porażki komunikacyjnej. Są oni interesariuszami, których władza wzrosła wraz ze zbliżającymi się wyborami, a plan angażowania musi uwzględniać tę zmianę. Elastyczność kieruje wysiłek tam, gdzie rzeczywiście zapadają decyzje, zamiast skupiać go na relacjach ważnych sześć miesięcy wcześniej.
+Oceń zdolność adaptacji po tym, czy plan angażowania zmienia się na bramkach w reakcji na przesuwającą się siłę i potrzebę.
 
-Oceniaj elastyczność na podstawie tego, czy plan angażowania zmienia się przy kolejnych bramkach w odpowiedzi na zmiany władzy i potrzeb.
+## Utrzymywanie zaangażowania interesariuszy w kolejnych fazach
 
-Weryfikacja wymaga świeżej obserwacji, a nie wspomnienia właśnie wykonanej czynności. Otwórz ponownie zapis tabeli uzgodnień oraz zapis decyzji z bramki i porównaj w tych samych polach wartości przed zmianą, podjętą decyzję oraz stan po zmianie. Sprawdź również trwałość rezultatu, a nie tylko jego bezpośredni efekt. Uzgodnienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy pobieżnym przeglądzie i ujawnić się dopiero podczas kolejnej kontroli. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że właściwa wersja widnieje w rejestrze, backlogu lub wykazie komunikacji. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodnie brzmiącą odpowiedź w dowód, a dowody pomagają wybrać właściwą odpowiedź w scenariuszu, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
-
-## Jak to działa w praktyce
-
-Przeprowadź program przeciwpowodziowy od spornych wariantów do jednej uzgodnionej decyzji projektowej przed bramką finansowania.
+Przesuń program przeciwpowodziowy od spornych wariantów do jednej uzgodnionej decyzji projektowej przed bramką finansowania.
 
 1. Wypisz drobne obietnice złożone każdej grupie i zaznacz, które dotrzymano w obiecanym terminie.
-2. Przygotuj trzy rzetelne wersje uzasadnienia zmienionego przebiegu, każdą rozpoczynając od uzasadnionych obaw danej grupy.
-3. Zbuduj jedną wspólną tabelę kompromisów, oceniając każdy wariant według celów przeciwpowodziowych, wymogów ochrony siedlisk, kosztów i pewności co do odszkodowań.
-4. Zorganizuj oddzielne sesje robocze z instytucją finansującą, radami i związkiem rolników, wykorzystując w każdej sali tę samą tabelę.
-5. Każdy nierozwiązywalny konflikt eskaluj do sponsora wraz z przedstawionym kompromisem, a nie z preferowaną odpowiedzią ukrytą pod pozorem konsensusu.
-6. Ponownie przeanalizuj władzę i potrzeby interesariuszy przy bramce oraz zapisz zmiany w planie, wskazując odpowiedzialne osoby i terminy.
+2. Przygotuj uzasadnienie skorygowanego przebiegu w trzech uczciwych wersjach, z których każda zaczyna od uzasadnionej obawy danej grupy.
+3. Zbuduj jedną wspólną tabelę kompromisów punktującą każdy wariant według celów przeciwpowodziowych, zasad siedliskowych, kosztu i pewności odszkodowań.
+4. Przeprowadź osobne sesje robocze z instytucją finansującą, radami gminnymi oraz związkiem rolników, korzystając z tej samej tabeli w każdym pokoju.
+5. Eskaluj każdy nieusuwalny konflikt do sponsora ze zmapowanym kompromisem, a nie z preferowaną odpowiedzią przebraną za konsensus.
+6. Ponów analizę siły i potrzeby interesariuszy na bramce i zapisz zmiany planu wraz z właścicielami i datami.
 
 ```text
 alignment table (extract, funding gate)
@@ -58,34 +72,39 @@ promises kept: compensation answers on date, twice
 next: sponsor decision on option C trade off, day 10
 ```
 
-Tabela wprowadza tę samą bazę dowodową do trzech sal, dzięki czemu każda grupa negocjuje na podstawie tych samych faktów. Wariant C zyskuje poparcie dzięki kryteriom zaakceptowanym już przez wszystkie grupy, a nie sile przekonywania. Zapis o dotrzymanych obietnicach przypomina sponsorowi, dlaczego rolnicy i przedsiębiorstwo wodociągowe nadal uczestniczą w pracach: terminowo zrealizowane drobne zobowiązania zbudowały wiarygodność potrzebną przy jednej dużej i spornej decyzji.
+Tabela wymusza jedną wspólną bazę dowodową w trzech pokojach, dzięki czemu każda grupa negocjuje wobec tych samych faktów. Wariant C wyłania się nie z siły perswazji, lecz z kryteriów, które każda grupa już zaakceptowała. Wiersz dotrzymanych obietnic przypomina sponsorowi, dlaczego rolnicy i przedsiębiorstwo wodociągowe nadal uczestniczą: drobne zobowiązania dotrzymano na czas, co wykupiło wiarygodność dla jednej dużej spornej decyzji.
 
-| Grupa na etapie bramki | Odpowiada za kryterium | Potrzebne dowody |
+| Grupa bramki | Własne kryterium | Potrzebne dowody |
 |---|---|---|
-| Instytucja finansująca | Zgodność z wymogami ochrony siedlisk | Plan działań łagodzących |
-| Rady samorządowe | Całkowity koszt | Porównanie kosztów wariantów |
-| Związek rolników | Grunty i odszkodowania | Mapy terenowe, odpowiedzi |
+| Instytucja finansująca | Zgodność siedliskowa | Plan łagodzenia wpływu |
+| Rady gminne | Koszt całkowity | Porównanie kosztów wariantów |
+| Związek rolników | Grunty i odszkodowania | Mapy pól, odpowiedzi |
 
-## Częste pułapki
+## Gdzie plany projektów zawodzą
 
-- **Próba zdobycia zaufania natężeniem przekazu.** Głośniejsze prezentacje dla interesariuszy, którzy już cię wysłuchali, osłabiają wpływ zamiast go budować.
-- **Negocjowanie w osobnych arkuszach kalkulacyjnych.** Każda grupa broniąca własnych danych uniemożliwia rzeczywistą rozmowę o kompromisach.
-- **Wymuszanie pozornego konsensusu.** Eskalacja wraz z opisanym kompromisem świadczy o przywództwie, a ukrywanie konfliktu prowadzi do poważniejszych problemów.
-- **Pozostawienie planu angażowania z poprzedniej bramki.** Władza zmienia się między bramkami, a nieaktualne kanały pomijają nowych decydentów.
-- **Niedotrzymywanie drobnych obietnic.** Jedno opóźnienie odpowiedzi o odszkodowaniu waży więcej niż cały sezon starannie przygotowanych biuletynów.
+- **Wydawanie zaufania na głośność.** Głośniejsze prezentacje dla interesariuszy, którzy już cię słyszeli, osłabiają zamiast budować wpływ.
+- **Negocjowanie w prywatnych arkuszach.** Każda grupa broniąca własnych liczb uniemożliwia prawdziwą rozmowę o kompromisie.
+- **Wymuszanie fałszywego konsensusu.** Eskalacja zmapowanego kompromisu jest przywództwem, a ukrywanie go gromadzi gorszy konflikt.
+- **Utrzymywanie planu z poprzedniej bramki.** Siła przesuwa się między bramkami, a nieaktualne kanały omijają nowych decydentów.
+- **Łamanie drobnych obietnic.** Jedna przegapiona data odszkodowań przeważa nad sezonem zgrabnie złożonych biuletynów.
 
-## Wskazówki egzaminacyjne
+:::predict Kierownik funkcjonalny nadal opiera się przed zwolnieniem mocy QA mimo trzech e-maili statusowych wyjaśniających ryzyko kamienia milowego. Jaka korekta angażowania jest najskuteczniejsza?
+Przejdź z jednokierunkowych e-maili statusowych do bezpośredniej, interaktywnej rozmowy. Wysłuchaj konkurujących presji operacyjnych tego kierownika, przedstaw zweryfikowane warianty wpływu na harmonogram i współtwórz kompromis obsady, którego obie strony mogą bronić przed kierownictwem.
+:::
 
-- Buduj zaufanie przez dotrzymywanie obietnic w określonych terminach, zwłaszcza w sprawach najważniejszych dla interesariuszy.
-- Wywieraj wpływ na każdą grupę, odwołując się do jej uzasadnionych kryteriów i wspólnych dowodów.
-- Negocjuj kompromisy w jednej wspólnej tabeli, uwzględniającej potrzeby interesariuszy i cele projektu.
-- Ponawiaj analizę i dostosowuj angażowanie przy każdej bramce, gdy zmieniają się władza i potrzeby.
+:::warning Zaufanie kruszy się najszybciej, gdy złe wieści docierają późno
+Przejrzyste, wczesne aktualizacje połączone z konkretnymi wariantami łagodzenia budują wiarygodność nawet wtedy, gdy harmonogramy się przesuwają. Ukrywanie bursztynowych wskaźników aż do minięcia terminu niszczy wpływ szybciej niż uczciwe zaraportowanie odchylenia z wielotygodniowym wyprzedzeniem.
+:::
 
-## Podsumowanie
+### Dopasowanie działań budujących zaufanie
 
-- Zaufanie buduje się przez dotrzymywanie drobnych obietnic: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Wpływ opiera się na wiarygodności, a nie natężeniu przekazu: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zgodność uzgadnia się na podstawie celów, a nie natężenia przekazu: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Angażowanie dostosowuje się do postępów projektu i kolejnych bramek: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Przeprowadź pracę z tabelą uzgodnień i zapisem decyzji z bramki w ustalonej kolejności: obserwuj, podejmuj decyzje z właściwymi osobami, zapisuj je, a następnie sprawdzaj ponownie na podstawie świeżych danych.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie tę, która tylko sprawia wrażenie aktywnej.
+Różni interesariusze definiują wiarygodność odmiennie: finanse ufają uzgodnionym prognozom, operacje ufają przetestowanym procedurom awaryjnym, a sponsorzy ufają zwięzłej szczerości co do ryzyk. Dopasuj swoje przygotowanie i rytm przejrzystości do tego, co każdy decydent ceni najbardziej.
+
+Decyzja sponsora dziesiątego dnia w sprawie wariantu C jest punktem akceptacji dla tego wyrównania. Przed tą datą instytucja finansująca otrzymuje plan łagodzenia wpływu na siedliska, rady gminne otrzymują to samo porównanie kosztów wariantów, a związek rolników otrzymuje mapy pól z odpowiedziami o odszkodowaniach. Kierownik programu jest właścicielem wspólnego pakietu dowodowego; odpowiedni lider grupy potwierdza, że jej kryterium uzyskało odpowiedź. Wariant A pozostaje nieakceptowalny, dopóki zasada siedliskowa jest niespełniona, a wariant B pozostaje nieakceptowalny, dopóki dwa skupiska gospodarstw tracą cel przeciwpowodziowy. Zapisz wariant C jako wyrównany dopiero wtedy, gdy złagodzenie wpływu na siedliska jest poparte dowodami, a cel przeciwpowodziowy nadal się utrzymuje. Jeśli któreś kryterium nie jest spełnione, eskaluj ten jawny kompromis do sponsora zamiast przedstawiać samą obecność interesariuszy jako konsensus.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Budować zaufanie przez dotrzymywane datowane obietnice, zwłaszcza w sprawach najważniejszych dla interesariuszy.
+- Wywierać wpływ na każdą grupę poprzez jej własne uzasadnione kryteria, ze wspólnymi dowodami.
+- Negocjować kompromisy na jednej wspólnej tabeli wobec potrzeb interesariuszy i celów projektu.
+- Ponawiać analizę i dostosowywać angażowanie na każdej bramce w miarę zmian siły i potrzeb.
+:::

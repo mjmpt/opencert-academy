@@ -1,53 +1,67 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: pl
 title: "Angażowanie interesariuszy: identyfikacja i analiza"
-summary: "Zidentyfikuj interesariuszy, przeanalizuj ich potrzeby i wpływ oraz dostosuj sposób angażowania do każdej grupy."
+summary: "Identyfikuj interesariuszy, analizuj ich potrzeby i wpływ oraz dopasowuj zaangażowanie do każdej grupy."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Program odporności przeciwpowodziowej dotyczy rolników, przedsiębiorstwa wodociągowego, dwóch rad gminnych, regulatora środowiskowego oraz krajowej instytucji finansującej. Wczesne spotkania konsultacyjne przyciągają głównie rolników, podczas gdy przedsiębiorstwo wodociągowe, którego infrastruktura leży w centrum projektu, przysyła młodych pracowników bez mandatu decyzyjnego. Kierownik programu odkrywa, że lista interesariuszy wymienia organizacje, a nie rzeczywistych ludzi, których decyzje mają znaczenie, oraz że komunikacja była identyczna dla każdej grupy mimo skrajnie różnych potrzeb. Przed następną bramką projektową musi zidentyfikować prawdziwych interesariuszy, przeanalizować siłę, zainteresowanie i potrzebę każdego z nich oraz dopasować podejście do angażowania dla każdej grupy.
+:::
 
-Program zwiększania odporności na powodzie wpływa na rolników, przedsiębiorstwo wodociągowe, dwie rady samorządowe, regulatora środowiskowego oraz krajową instytucję finansującą. We wczesnych konsultacjach uczestniczą głównie rolnicy, a przedsiębiorstwo wodociągowe, którego infrastruktura ma kluczowe znaczenie dla projektu, wysyła młodszych pracowników bez uprawnień decyzyjnych. Kierownik programu odkrywa, że na liście interesariuszy figurują organizacje, a nie konkretne osoby podejmujące istotne decyzje. Komunikacja jest też identyczna dla wszystkich grup, mimo że ich potrzeby znacznie się różnią. Przed kolejną bramką projektową musi wskazać rzeczywistych interesariuszy, przeanalizować władzę, zainteresowanie i potrzeby każdej grupy oraz dostosować do niej sposób angażowania.
+## Identyfikowanie i analizowanie interesariuszy
 
-## Co musisz wiedzieć
+### Identyfikacja oznacza ludzi i role, a nie tylko organizacje
 
-### Identyfikacja obejmuje osoby i role, a nie tylko organizacje
+**Identyfikacja oznacza ludzi i role, a nie tylko organizacje**: Lista interesariuszy wymieniająca organizacje nie potrafi napędzać działań, ponieważ organizacje nie przychodzą na spotkania ani nie zatwierdzają projektów. Identyfikacja znajduje konkretne role i, tam gdzie to możliwe, wskazane z nazwiska osoby posiadające prawa decyzyjne, kontrolujące zasoby, ponoszące skutki albo mogące zablokować postęp. Dla programu przeciwpowodziowego oznacza to menedżera aktywów przedsiębiorstwa wodociągowego zamiast całego przedsiębiorstwa, rzecznika ds. wody związku rolników zamiast rolników ogółem oraz inspektora prowadzącego sprawę u regulatora zamiast agencji. Każdy wpis odnotowuje również, dlaczego ten interesariusz jest ważny dla tego projektu, co chroni listę przed zamianą w katalog wszystkich, których organizacja kiedykolwiek spotkała. Listę przegląda się ponownie na każdej bramce, ponieważ kadry i wpływ przesuwają się w miarę materializacji projektu.
 
-**Identyfikacja obejmuje osoby i role, a nie tylko organizacje**: Lista interesariuszy zawierająca wyłącznie nazwy organizacji nie wystarczy do podjęcia działań, ponieważ organizacje nie uczestniczą w spotkaniach ani nie zatwierdzają projektów. Identyfikacja wskazuje konkretne role, a tam, gdzie to możliwe, także osoby, które mają prawo podejmować decyzje, kontrolują zasoby, ponoszą skutki działań lub mogą zablokować postępy. W przypadku programu przeciwpowodziowego chodzi o kierownika ds. infrastruktury przedsiębiorstwa wodociągowego, a nie samo przedsiębiorstwo, rzecznika ds. wody ze związku rolników, a nie ogół rolników, oraz urzędnika prowadzącego sprawę po stronie regulatora, a nie całą agencję. Każdy wpis powinien też wyjaśniać, dlaczego dany interesariusz jest ważny dla tego projektu. Dzięki temu lista nie zmienia się w katalog wszystkich osób, z którymi organizacja kiedykolwiek się kontaktowała. Listę należy ponownie przeglądać przy każdej bramce, ponieważ wraz z konkretyzowaniem się projektu zmieniają się osoby i ich wpływ.
+Oceń listę po tym, czy każdy wpis wskazuje rolę, powód oraz decyzję lub wpływ wiążący go z projektem.
 
-Oceń listę na podstawie tego, czy każdy wpis wskazuje rolę, powód oraz decyzję lub skutek związany z projektem.
+### Analiza waży łącznie siłę, zainteresowanie i potrzebę
 
-### Analiza uwzględnia łącznie władzę, zainteresowanie i potrzeby
+**Analiza waży łącznie siłę, zainteresowanie i potrzebę**: Analiza interesariuszy bada co najmniej trzy wymiary: siłę wpływania na wyniki, zainteresowanie rezultatami oraz potrzebę, jaką projekt musi wobec nich spełnić. Instytucja finansująca ma wysoką siłę i umiarkowane zainteresowanie. Rolnicy mają indywidualnie niską siłę formalną, lecz wysokie zainteresowanie i największą potrzebę, ponieważ to ich grunty zalewa jako pierwsze. Regulator ma siłę bramkową poprzez zgody i niskie zainteresowanie szczegółami projektu. Osobne zestawienie tych wymiarów zatrzymuje częsty błąd angażowania wyłącznie silnych: rolnicy włączeni późno stają się przeciwnikami ze wsparciem lokalnej prasy, podczas gdy instytucja finansująca angażowana codziennie nie zyskuje niczego, czego potrzebuje. Wynikiem analizy jest kolejność priorytetów wysiłku angażującego, przeglądana w miarę posuwania się projektu.
 
-**Analiza uwzględnia łącznie władzę, zainteresowanie i potrzeby**: Analiza interesariuszy obejmuje co najmniej trzy wymiary: władzę wpływania na wyniki, zainteresowanie rezultatami oraz potrzeby, które projekt ma zaspokoić. Instytucja finansująca ma dużą władzę i umiarkowane zainteresowanie. Pojedynczy rolnicy mają niewielką władzę formalną, ale duże zainteresowanie i największe potrzeby, ponieważ ich grunty zalewane są jako pierwsze. Regulator ma władzę na etapie bramki dzięki uprawnieniom do wydawania zgód, lecz niewielkie zainteresowanie szczegółami projektu. Oddzielna ocena tych wymiarów zapobiega częstemu błędowi polegającemu na angażowaniu wyłącznie osób wpływowych. Rolnicy zaangażowani zbyt późno mogą stać się przeciwnikami wspieranymi przez lokalne media, a codzienny kontakt z instytucją finansującą nie przyniesie korzyści, jeśli nie odpowiada na jej potrzeby. Wynikiem analizy jest priorytetowa kolejność działań angażujących, którą należy aktualizować w miarę postępów projektu.
+Oceń analizę po tym, czy siła, zainteresowanie i potrzeba są punktowane osobno przed ustaleniem priorytetów.
 
-Oceń analizę na podstawie tego, czy władzę, zainteresowanie i potrzeby punktuje się oddzielnie przed ustaleniem priorytetów.
+### Dopasowana komunikacja szanuje sposób pracy każdej grupy
 
-### Dostosowana komunikacja uwzględnia sposób działania każdej grupy
+**Dopasowana komunikacja szanuje sposób pracy każdej grupy**: Różni interesariusze potrzebują różnej treści, kanału, terminu oraz języka. Regulator potrzebuje formalnych zgłoszeń z pakietami dowodowymi według ustawowego kalendarza. Rolnicy potrzebują map na poziomie pól napisanych prostym językiem, sesji wieczornych oraz odpowiedzi o odszkodowaniach, zanim włączą się w modelowanie hydrauliczne. Przedsiębiorstwo wodociągowe potrzebuje warsztatów inżynieryjnych z danymi o jego aktywach na stole. Wysłanie jednego biuletynu do całej trójki marnuje czas regulatora, mija się z ograniczeniami rolników i nigdy nie dociera do decydenta w przedsiębiorstwie wodociągowym. Dopasowanie nie jest faworyzowaniem: każda grupa otrzymuje to, czego potrzebuje, aby odegrać swoją rolę, a kierownik projektu zapisuje to dopasowanie, aby zastępcy mogli je utrzymać.
 
-**Dostosowana komunikacja uwzględnia sposób działania każdej grupy**: Różni interesariusze potrzebują innych treści, kanałów, terminów i języka. Regulator potrzebuje formalnych wniosków z pakietami dowodów, składanych w terminach określonych przepisami. Rolnicy potrzebują map terenowych w przystępnym języku, wieczornych spotkań i odpowiedzi na pytania o odszkodowania, zanim będą mogli uczestniczyć w analizie modelowania hydraulicznego. Przedsiębiorstwo wodociągowe potrzebuje warsztatów inżynierskich z dostępem do danych o swojej infrastrukturze. Wysłanie wszystkim jednego biuletynu marnuje czas regulatora, nie uwzględnia ograniczeń rolników i nie dociera do decydenta w przedsiębiorstwie. Dostosowanie nie oznacza faworyzowania: każda grupa otrzymuje to, czego potrzebuje, by odegrać swoją rolę. Kierownik projektu dokumentuje te ustalenia, aby zastępcy mogli je podtrzymać.
+Oceń dopasowanie po tym, czy każda grupa otrzymuje treść, kanał i czasowanie, jakich jej rola rzeczywiście wymaga.
 
-Oceń dostosowanie na podstawie tego, czy każda grupa otrzymuje treści, kanał i terminy odpowiednie do jej roli.
+### Angażowanie jest realizowane i korygowane, a nie ogłaszane raz
 
-### Angażowanie wymaga realizacji i korekt, a nie jednorazowego ogłoszenia
+**Angażowanie jest realizowane i korygowane, a nie ogłaszane raz**: Plan angażowania leżący w szufladzie nie angażuje nikogo. Realizacja oznacza zaplanowane interakcje dla każdej grupy, nazwanych właścicieli relacji oraz informacje zwrotne wychwytywane do procesu projektowania. Gdy przedsiębiorstwo wodociągowe przestaje przysyłać umocowany personel, jest to informacja o zaangażowaniu: obecny kanał zawodzi, a kierownik eskaluje bezpośrednio do menedżera aktywów zamiast powtarzać zaproszenia. Optymalizacja wyrównania oznacza okresowe sprawdzanie, czy potrzeby interesariuszy, oczekiwania i cele projektu nadal się pokrywają, oraz korygowanie planu tam, gdzie się rozchodzą. Zaufanie budowane przez dotrzymywane obietnice w drobnych sprawach, takich jak odpowiedzi o odszkodowaniach dostarczone w obiecanym terminie, przenosi program przez sporną bramkę projektową.
 
-**Angażowanie wymaga realizacji i korekt, a nie jednorazowego ogłoszenia**: Plan angażowania schowany w szufladzie nikogo nie angażuje. Realizacja wymaga zaplanowanych kontaktów z poszczególnymi grupami, wskazanych właścicieli relacji oraz uwzględniania informacji zwrotnych w procesie projektowym. Gdy przedsiębiorstwo wodociągowe przestaje wysyłać osoby z uprawnieniami, jest to informacja o zaangażowaniu: obecny kanał nie działa, więc kierownik kontaktuje się bezpośrednio z kierownikiem ds. infrastruktury, zamiast ponawiać zaproszenia. Optymalizacja zgodności oznacza okresowe sprawdzanie, czy potrzeby i oczekiwania interesariuszy nadal są zbieżne z celami projektu, oraz korygowanie planu, gdy pojawią się rozbieżności. Zaufanie budowane przez dotrzymywanie drobnych obietnic, na przykład przekazanie odpowiedzi o odszkodowaniu w ustalonym terminie, pomaga przeprowadzić program przez sporną bramkę projektową.
+Oceń realizację po zaplanowanych interakcjach na grupę z właścicielami oraz dowodach, że informacja zwrotna zmieniła element projektu lub planu.
 
-Oceń realizację na podstawie zaplanowanych kontaktów dla każdej grupy, wskazanych właścicieli relacji oraz dowodów, że informacje zwrotne wpłynęły na projekt lub plan.
+## Mapowanie siły, zainteresowania i wpływu
 
-Weryfikacja wymaga świeżej obserwacji, a nie wspomnienia właśnie wykonanej czynności. Otwórz ponownie zapis analizy interesariuszy z dostosowanym angażowaniem poszczególnych grup i porównaj w tych samych polach wartości przed zmianą, podjętą decyzję oraz stan po zmianie. Sprawdź również trwałość rezultatu, a nie tylko jego bezpośredni efekt. Uzgodnienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy pobieżnym przeglądzie i ujawnić się dopiero podczas kolejnej kontroli. Sprawdź też powiązane elementy. Jeśli zmienił się plan, potwierdź, że właściwa wersja widnieje w rejestrze, backlogu lub wykazie komunikacji. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodnie brzmiącą odpowiedź w dowód, a dowody pomagają wybrać właściwą odpowiedź w scenariuszu, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Odbuduj identyfikację interesariuszy, analizę oraz dopasowane angażowanie dla programu odporności przeciwpowodziowej.
 
-## Jak to działa w praktyce
-
-Odtwórz identyfikację i analizę interesariuszy oraz dostosowane angażowanie na potrzeby programu zwiększania odporności na powodzie.
-
-1. Przepisz listę interesariuszy, wskazując role, powód ich znaczenia oraz podejmowane przez nich decyzje lub skutki, którym podlegają.
-2. Oceń każdego interesariusza pod względem władzy, zainteresowania i potrzeb, a następnie ustal priorytet angażowania na podstawie łącznej oceny.
-3. Dla sześciu najważniejszych interesariuszy opisz dostosowane podejście: treści, kanał, termin, właściciela relacji i datę kolejnego kontaktu.
-4. Zaplanuj spotkanie z kierownikiem ds. infrastruktury przedsiębiorstwa wodociągowego, zastępując udział młodszego pracownika obecnością decydenta z odpowiednimi uprawnieniami.
-5. Zaplanuj wieczorne spotkania z rolnikami oraz przygotuj wcześniej mapy terenowe i odpowiedzi dotyczące odszkodowań.
-6. Przejrzyj analizę przy bramce projektowej i zapisz każdą zmianę priorytetu wraz z uzasadnieniem.
+1. Przepisz listę interesariuszy z nazwanymi rolami, powodem znaczenia każdego z nich oraz decyzją lub wpływem, jaki posiada.
+2. Oceń każdego interesariusza pod kątem siły, zainteresowania i potrzeby oraz ustal priorytet angażowania z połączonego obrazu.
+3. Dla sześciu kluczowych interesariuszy napisz dopasowane podejście: treść, kanał, czasowanie, właściciel oraz data kolejnej interakcji.
+4. Zaplanuj rozmyślnie sesję z menedżerem aktywów przedsiębiorstwa wodociągowego, zastępując obecność młodszej kadry umocowanym decydentem.
+5. Ustal angażowanie rolników na wieczory z mapami pól oraz odpowiedziami o odszkodowaniach przygotowanymi z wyprzedzeniem.
+6. Przejrzyj analizę na bramce projektowej i zapisz każdą zmianę priorytetu wraz z jej przyczyną.
 
 ```text
 stakeholder analysis (extract, gate 2)
@@ -59,34 +73,100 @@ regulator case officer: power gate, interest low, need evidence pack
 tailor: statutory submission timetable
 ```
 
-Analiza zastępuje nazwy organizacji konkretnymi osobami odpowiedzialnymi za odrębne potrzeby. Wpis dotyczący przedsiębiorstwa wodociągowego wyjaśnia, dlaczego udział młodszego pracownika się nie sprawdził: kanał kontaktu nie docierał do osoby mającej prawo podejmować decyzje. Wpis o rolnikach łączy duże potrzeby z formą spotkań, w których mogą rzeczywiście uczestniczyć. Wpis o regulatorze chroni harmonogram uzyskiwania zgód. Priorytety wynikają teraz łącznie z potrzeb i władzy, a nie z liczby otrzymanych wiadomości e-mail.
+Analiza rozbija nazwy organizacyjne na rozliczalnych ludzi o odrębnych potrzebach. Wpis przedsiębiorstwa wodociągowego wyjaśnia, dlaczego obecność młodszej kadry zawiodła: kanał nigdy nie dotarł do prawa decyzyjnego. Wpis rolników łączy wysoką potrzebę z formatem, w którym faktycznie mogą uczestniczyć, podczas gdy wpis regulatora chroni kalendarz zgód. Priorytet podąża teraz za potrzebą i siłą razem zamiast za liczbą otrzymanych e-maili.
 
-| Interesariusz | Główna potrzeba | Forma angażowania |
+| Interesariusz | Dominująca potrzeba | Forma angażowania |
 |---|---|---|
-| Kierownik ds. infrastruktury przedsiębiorstwa wodociągowego | Dostęp do danych projektowych | Warsztaty inżynierskie |
-| Związek rolników | Mapy i odpowiedzi o odszkodowaniach | Spotkania wieczorne |
-| Urzędnik regulatora | Pakiet dowodów | Terminy ustawowe |
+| Menedżer aktywów wodociągowych | Dostęp do danych projektowych | Warsztat inżynieryjny |
+| Związek rolników | Mapy i odpowiedzi o odszkodowaniach | Sesje wieczorne |
+| Inspektor regulatora | Pakiet dowodów | Kalendarz ustawowy |
 
-## Częste pułapki
+## Praktyczne pułapki w realizacji
 
-- **Wpisywanie organizacji zamiast osób.** Nikt nie odpowiada za relację, a w spotkaniach nadal uczestniczą młodsi pracownicy bez uprawnień.
-- **Angażowanie wyłącznie osób wpływowych.** Grupy o dużych potrzebach, pominięte na początku, później wracają jako zorganizowany sprzeciw.
-- **Wysyłanie wszystkim identycznej komunikacji.** Jeden biuletyn nie uwzględnia żadnej z odrębnych potrzeb.
-- **Ogłoszenie planu i odłożenie go do akt.** Angażowanie, które nie jest zaplanowane i przypisane do odpowiedzialnych osób, nie dochodzi do skutku.
-- **Ocena wyłącznie wpływu.** Sama władza, bez uwzględnienia zainteresowania i potrzeb, prowadzi do błędnego uporządkowania całego wysiłku angażującego.
+- **Wpisywanie organizacji zamiast ludzi.** Nikt nie jest właścicielem relacji, a na spotkania trafia kadra bez mandatu.
+- **Angażowanie wyłącznie silnych.** Grupy o wysokiej potrzebie zignorowane na początku wracają później jako zorganizowana opozycja.
+- **Wysyłanie identycznej komunikacji do wszystkich.** Jeden biuletyn mija się z każdą odrębną potrzebą naraz.
+- **Ogłoszenie planu i schowanie go do akt.** Angażowanie, które nie jest zaplanowane i nie ma właściciela, nie dochodzi do skutku.
+- **Ocenianie wyłącznie wpływu.** Siła bez zainteresowania i potrzeby źle układa kolejność całego wysiłku angażującego.
 
-## Wskazówki egzaminacyjne
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Cykl od identyfikacji interesariuszy do ciągłego monitorowania",
+  "caption": "Ciągły proces mapowania interesariuszy, planowania angażowania i zamykania luk oczekiwań.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identyfikacja",
+      "sub": "Rejestr i role"
+    },
+    {
+      "id": "ana",
+      "label": "Analiza",
+      "sub": "Siatka siły / zainteresowania"
+    },
+    {
+      "id": "plan",
+      "label": "Angażowanie",
+      "sub": "Dopasowana strategia"
+    },
+    {
+      "id": "mon",
+      "label": "Monitorowanie",
+      "sub": "Korekty wraz ze zmianą projektu"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Wczesna identyfikacja",
+      "note": "Ujmij w rejestrze interesariuszy każdą objętą grupę, sponsora, użytkownika końcowego oraz regulatora.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analiza wpływu",
+      "note": "Oceń siłę, zainteresowanie, wpływ oraz obecny w zestawieniu z pożądanym poziom zaangażowania.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Dopasowanie angażowania",
+      "note": "Skup aktywną współpracę na interesariuszach o dużej sile, utrzymując grupy o małym wpływie odpowiednio poinformowane.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Monitorowanie i adaptacja",
+      "note": "Ponownie oceniaj interesariuszy na bramkach fazowych lub przy dużych zmianach, aby nigdy nie pominąć nowo dotkniętych głosów.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Wskazuj konkretne role i powody związane z decyzją, zasobem lub skutkiem.
-- Analizuj oddzielnie władzę, zainteresowanie i potrzeby, a następnie ustalaj priorytet angażowania.
-- Dostosowuj treści, kanał, termin i właściciela relacji do każdej kluczowej grupy interesariuszy.
-- Działaj zgodnie z harmonogramem, uwzględniaj informacje zwrotne w decyzjach i ponawiaj analizę przy każdej bramce.
+:::predict W połowie wdrożenia CRM nowo powołany radca prawny podnosi zastrzeżenia dotyczące rezydencji danych, których nikt wcześniej nie śledził. Jaki krok procesu zapobiega takim niespodziankom?
+Utrzymuj rejestr interesariuszy jako żywy artefakt. Ponawiaj identyfikację i analizę interesariuszy na każdej bramce fazy, przy zmianie kierownictwa, dodaniu dostawcy lub rozszerzeniu funkcji AI, aby nowo objęte podmioty weszły do planu angażowania, zanim zablokują dostarczanie.
+:::
 
-## Podsumowanie
+:::warning Nie myl głośnych głosów z dużym wpływem
+Interesariusz wysyłający częste e-maile może mieć niewielkie uprawnienia decyzyjne, podczas gdy cichy regulator lub kierownik operacji może całkowicie wstrzymać uruchomienie produkcyjne. Rozpisuj zarówno siłę, jak i zainteresowanie obiektywnie oraz sprawdzaj obecny wobec pożądanego poziomu zaangażowania na każdej kontroli kamienia milowego.
+:::
 
-- Identyfikacja obejmuje osoby i role, a nie tylko organizacje: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Analiza uwzględnia łącznie władzę, zainteresowanie i potrzeby: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Dostosowana komunikacja uwzględnia sposób działania każdej grupy: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Angażowanie wymaga realizacji i korekt, a nie jednorazowego ogłoszenia: zapisuj w jednym rejestrze wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Przeprowadź analizę interesariuszy i dostosuj angażowanie każdej grupy w ustalonej kolejności: obserwuj, podejmuj decyzje z właściwymi osobami, zapisuj je, a następnie sprawdzaj ponownie na podstawie świeżych danych.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego rezultatu, a nie tę, która tylko sprawia wrażenie aktywnej.
+### Utrzymywanie aktualności analizy interesariuszy
+
+Przed następną bramką projektową zweryfikuj, czy menedżer aktywów przedsiębiorstwa wodociągowego ma mandat do zatwierdzania dostępu do danych projektowych; młodszy delegat uczestniczący we wcześniejszych warsztatach nie może zastąpić tego prawa decyzyjnego. Utrzymuj rzecznika ds. wody związku rolników na ścieżce sesji wieczornych, a inspektorowi prowadzącemu regulatora dostarczaj pakiet dowodów w kalendarzu ustawowym. Kierownik programu jest właścicielem odświeżonego rejestru, podczas gdy każdy właściciel angażowania zapisuje reakcję i nierozwiązaną potrzebę. Pakiet na bramkę powinien pokazywać, kto przejrzał każdy wariant, jakie dowody otrzymał oraz która decyzja o zgodzie lub projekcie pozostaje otwarta. Jeśli pojawi się nowy radca prawny, grupa właścicieli gruntów lub rola operacyjna, dodaj ją przed decyzją bramki zamiast po zakwestionowaniu wyniku.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Identyfikować wskazane role wraz z powodem powiązanym z decyzją, zasobem lub wpływem.
+- Analizować siłę, zainteresowanie i potrzebę osobno, a następnie ustalać priorytet angażowania.
+- Dopasowywać treść, kanał, czasowanie i właściciela do każdej kluczowej grupy interesariuszy.
+- Realizować zgodnie z harmonogramem, włączać informacje zwrotne do decyzji i powtarzać analizę na każdej bramce.
+:::

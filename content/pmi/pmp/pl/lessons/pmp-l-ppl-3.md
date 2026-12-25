@@ -1,53 +1,67 @@
 ---
 id: pmp-l-ppl-3
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: pl
 title: "Kierowanie zespołem projektowym: oczekiwania i uprawnienia"
-summary: "Ustal oczekiwania na poziomie zespołu, wyjaśnij role i przyznaj ludziom uprawnienia, by mogli jak najlepiej wykonywać swoją pracę."
+summary: "Ustal oczekiwania na poziomie zespołu, doprecyzuj role i przyznaj ludziom uprawnienia do wykonywania pracy na najwyższym poziomie."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Zespół platformy płatniczej liczący jedenaście osób rozrasta się do dziewiętnastu po połączeniu dwóch jednostek realizacyjnych. Praca zwalnia mimo większej liczby ludzi. Nowe osoby nie wiedzą, kto zatwierdza zmiany w bazie danych, retrospektywy przynoszą skargi bez decyzji, a dwóch silnych liderów technicznych po cichu wykonuje nawzajem swoją pracę od nowa. Kierownik projektu przejmuje zespół o wysokich umiejętnościach i niskiej jasności. W ciągu miesiąca musi ustanowić wspólne oczekiwania, widoczne role oraz realne uprawnienia decyzyjne dla osób najbliższych pracy, utrzymując jednocześnie bramki jakościowe, których obszar płatności rzeczywiście wymaga.
+:::
 
-Zespół platformy płatniczej powiększa się z jedenastu do dziewiętnastu osób po połączeniu dwóch jednostek realizacyjnych. Mimo większej liczby osób praca zwalnia. Nowi członkowie nie wiedzą, kto zatwierdza zmiany w bazie danych, retrospektywy przynoszą skargi, ale nie decyzje, a dwóch świetnych liderów technicznych po cichu wykonuje ponownie pracę drugiego. Kierowniczka projektu przejmuje zespół o wysokich umiejętnościach, ale niejasnych zasadach działania. W ciągu miesiąca musi ustalić wspólne oczekiwania, jasno określić role i przyznać rzeczywiste uprawnienia decyzyjne osobom najbliżej pracy, zachowując jednocześnie kontrole jakości wymagane w branży płatności.
-
-## Co trzeba wiedzieć
+## Oczekiwania przywódcze i uprawnienia decyzyjne
 
 ### Oczekiwania działają, gdy ustala się je na poziomie zespołu
 
-**Oczekiwania działają, gdy ustala się je na poziomie zespołu**: Indywidualne cele są ważne, ale oczekiwania zespołowe określają codzienne zachowania wpływające na realizację prac: tempo podejmowania zadań, sposób sygnalizowania przekazania pracy, kryteria ukończenia oraz zgłaszanie przeszkód. Ustalanie oczekiwań na poziomie zespołu oznacza, że grupa wspólnie je opracowuje, umieszcza w miejscu wykonywania pracy i przegląda podczas retrospektyw. W zespole płatności oczekiwania takie jak zakaz cichego powtarzania pracy, zgłaszanie przeszkód w ciągu godziny i kończenie przeglądów w ciągu jednego dnia roboczego bezpośrednio odpowiadają zaobserwowanym problemom. Ta sama lista napisana wyłącznie przez kierowniczkę sprawiałaby wrażenie nadzoru. Opracowana przez zespół po szczerej rozmowie o powtarzaniu pracy staje się wspólnym zobowiązaniem, na które kierowniczka może się powołać bez przypisywania winy konkretnej osobie.
+**Oczekiwania działają, gdy ustala się je na poziomie zespołu**: Cele indywidualne mają znaczenie, ale to oczekiwania na poziomie zespołu regulują codzienne zachowania decydujące o dostarczaniu: jak szybko praca jest podejmowana, jak sygnalizuje się przekazania, co znaczy ukończenie i jak zgłasza się blokady. Ustalanie oczekiwań na poziomie zespołu oznacza, że grupa opracowuje je wspólnie, wywiesza tam, gdzie toczy się praca, i przegląda na retrospektywach. W zespole płatności oczekiwania takie jak brak cichego przerabiania pracy, zgłaszanie blokad w ciągu godziny oraz przeglądy kończone w jeden dzień roboczy bezpośrednio uderzają w zaobserwowane tryby awarii. Ta sama lista napisana wyłącznie przez kierownika brzmiałaby jak nadzór. Opracowana przez zespół po szczerej dyskusji o problemie powielanej pracy staje się wzajemnym zobowiązaniem, na które kierownik może wskazać bez personalizowania winy.
 
-Oceń oczekiwania, sprawdzając, czy zespół je opracował i potrafi je przytoczyć bez zaglądania do dokumentu.
+Oceń oczekiwania po tym, czy zespół sam je sformułował i potrafi je przytoczyć bez zaglądania do dokumentu.
 
-### Jasne role eliminują powielanie i pomijanie pracy
+### Jasne role kończą powieloną i porzuconą pracę
 
-**Jasne role eliminują powielanie i pomijanie pracy**: Powtarzanie pracy przez dwóch świetnych liderów wskazuje na problem z zakresem ról, a nie z motywacją. Jasne role określają dla każdej decyzji, kto za nią odpowiada, kto wnosi wkład, z kim należy się skonsultować i kogo należy poinformować, zamiast opierać się na nieprecyzyjnych nazwach stanowisk. Zespół płatności sporządza mapę powtarzających się decyzji: zmiany schematu, zatwierdzanie wydań, reagowanie na incydenty i eskalacje do dostawców otrzymują wskazane osoby odpowiedzialne. Prosta tabela odpowiedzialności umieszczona obok tablicy pozwala nowej osobie w kilka sekund ustalić, do kogo skierować pytanie. Jasne role pomagają także podczas przeglądu, ponieważ odpowiedzialność za zły wynik wynika z widocznego dla wszystkich sposobu podejmowania decyzji, a nie z tego, kto akurat znajdował się najbliżej, gdy problem się ujawnił.
+**Jasne role kończą powieloną i porzuconą pracę**: Dwóch silnych liderów przerabiających nawzajem swoją pracę sygnalizuje problem granic ról, a nie problem motywacji. Jasne role wskazują, kto jest właścicielem każdej decyzji, kto wnosi wkład, z kim się konsultuje i kogo informuje, decyzja po decyzji zamiast ogólnikowych nazw stanowisk. Zespół płatności mapuje powtarzalne decyzje: zmiany schematu bazy, akceptacje wydań, prowadzenie incydentów i eskalacje do dostawców otrzymują nazwanego właściciela. Prosty schemat odpowiedzialności wywieszony przy tablicy pozwala nowej osobie skierować pytanie w kilka sekund. Role chronią też zespół w trakcie przeglądów, ponieważ rozliczalność za zły wynik wiąże się z widoczną strukturą decyzji, a nie z osobą, która akurat stała najbliżej przy jego ujawnieniu.
 
-Oceń jasność ról, sprawdzając, czy nowa osoba potrafi skierować dziesięć najczęstszych pytań do właściwych osób bez pytania kierowniczki.
+Oceń jasność ról po tym, czy nowa osoba potrafi skierować dziesięć najczęstszych pytań bez pytania kierownika.
 
-### Uprawnienia oznaczają rzeczywiste prawa do podejmowania decyzji i jasne granice
+### Uprawnienia oznaczają realne prawa decyzyjne z wyraźnymi granicami
 
-**Uprawnienia oznaczają rzeczywiste prawa do podejmowania decyzji i jasne granice**: Uprawnienia bywają błędnie rozumiane jako brak zarządzania. Właściwie stosowane przyznają prawo do podejmowania decyzji w określonych obszarach pracy, z wcześniej określonym budżetem, kontrolami jakości i progami eskalacji. Zespół płatności może sam ustalać kolejność prac w sprincie i swobodnie wybierać rozwiązania wdrożeniowe, natomiast zmiany schematu i wydania produkcyjne pozostają objęte kontrolą ze względu na konsekwencje regulacyjne. Jasno określona granica daje zespołowi swobodę działania: ludzie przestają się zastanawiać, czy ich decyzja zostanie cofnięta, a eskalacja staje się ustaloną ścieżką, a nie powodem do utraty twarzy. Kierowniczka usuwa też przeszkody, zapewnia brakujący dostęp i chroni zespół przed nadmiarem spotkań statusowych. To aktywna praca, a nie uchylanie się od obowiązków.
+**Uprawnienia oznaczają realne prawa decyzyjne z wyraźnymi granicami**: Uprawnienia bywają błędnie rozumiane jako brak zarządzania. Stosowane właściwie przyznają prawo decyzyjne dla zdefiniowanych klas prac, z budżetami, bramkami jakościowymi oraz progami eskalacji określonymi z góry. Zespół płatności może swobodnie układać kolejność swojej pracy w sprincie i wybierać podejścia implementacyjne, podczas gdy zmiany schematu i wydania produkcyjne pozostają na bramkach z powodu konsekwencji regulacyjnych. Sama ta granica daje przyzwolenie: ludzie przestają zgadywać, czy ich decyzja zostanie cofnięta, a eskalacja staje się zdefiniowaną ścieżką zamiast utratą twarzy. Kierownik usuwa również przeszkody, zapewnia brakujące dostępy i chroni zespół przed rozrostem spotkań statusowych, co jest aktywną pracą, a nie rezygnacją z roli.
 
-Oceń zakres uprawnień, sprawdzając pisemną listę decyzji, które zespół może podejmować bez pytania, oraz obowiązujących kontroli.
+Oceń uprawnienia po spisanej liście decyzji, które zespół podejmuje bez pytania o zgodę, oraz bramek, które pozostają.
 
-### Styl przywództwa zależy od sytuacji i osoby
+### Styl przywództwa podąża za sytuacją i osobą
 
-**Styl przywództwa zależy od sytuacji i osoby**: Nie ma jednego stylu odpowiedniego dla zespołu, w którym doświadczeni pracownicy potrzebują samodzielności, a nowi członkowie struktury. Kierowniczka ocenia doświadczenie, ryzyko zadania i presję czasu, a następnie dostosowuje podejście: wydaje bezpośrednie instrukcje dotyczące kroku w procesie regulowanego wydania, zadaje pytania coachingowe liderowi technicznemu ustalającemu oczekiwania, a doświadczonemu zespołowi zleca zaplanowanie iteracji. Styl zmienia się także w trakcie cyklu życia projektu: staje się bardziej rygorystyczny przed audytem i bardziej elastyczny na etapie odkrywania. Niezmienna pozostaje intencja: kierowniczka świadomie dobiera styl do osoby i chwili oraz potrafi uzasadnić swój wybór. Nawyki stosowane bez względu na kontekst albo tłumią ekspertów, albo pozostawiają nowych członków bez wsparcia. Oba błędy wyglądają jak słabe wyniki w połączonym zespole.
+**Styl przywództwa podąża za sytuacją i osobą**: Żaden pojedynczy styl nie pasuje do zespołu złożonego z weteranów potrzebujących autonomii oraz nowych osób potrzebujących struktury. Kierownik odczytuje doświadczenie, ryzyko zadania oraz presję czasu, a następnie dopasowuje się: bezpośrednia instrukcja dla regulacyjnego kroku wydania, pytania coachingowe dla lidera technicznego ustalającego oczekiwania oraz delegowanie dla doświadczonej grupy planującej iterację. Styl zmienia się również w cyklu życia projektu, zaostrzając się przed audytami i rozluźniając podczas odkrywania. Stałą jest intencja: kierownik wybiera styl świadomie dla osoby i chwili i potrafi ten wybór wyjaśnić. Nawykowy styl stosowany niezależnie od kontekstu albo dusi ekspertów, albo porzuca nowicjuszy, a oba błędy w połączonym zespole wyglądają jak słaba wydajność.
 
-Oceń wybór stylu, sprawdzając, czy potrafisz wskazać osobę, ryzyko i powód, dla którego dziś kierujesz nią w ten sposób.
+Oceń dobór stylu po tym, czy potrafisz wskazać osobę, ryzyko i powód, dla którego dziś poprowadziłeś ją w ten sposób.
 
-Weryfikacja wymaga nowej obserwacji, a nie wspomnienia właśnie podjętego działania. Otwórz ponownie zapis oczekiwań zespołu, tabeli ról i granic uprawnień, a następnie porównaj w tych samych polach wartości początkowe, podjęte decyzje i wartości końcowe. Sprawdź również trwałość rezultatu, a nie tylko natychmiastowy efekt: porozumienie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka dotycząca interesariusza przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a nie sprawdzić się podczas kolejnego przeglądu. Sprawdź także powiązane elementy. Jeśli zmienił się plan, potwierdź, że odnośny rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, z którego skorzystano, datę oraz pole potwierdzające powodzenie, tak aby osoba weryfikująca mogła powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Dzięki temu wiarygodnie brzmiąca odpowiedź staje się dowodem. Dowód jest tym, co liczy się w pytaniach scenariuszowych, gdy dwie odpowiedzi wydają się pomocne, ale tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+## Prowadzenie zespołów za pomocą jasnych barier ochronnych
 
-## Jak to działa w praktyce
+Odbuduj oczekiwania zespołu, role i uprawnienia decyzyjne dla połączonego zespołu płatności w ciągu jednego miesiąca.
 
-W ciągu miesiąca odbuduj oczekiwania, role i zakresy uprawnień decyzyjnych w połączonym zespole płatności.
-
-1. Przeprowadź ukierunkowaną retrospektywę na temat powtarzania pracy i zbierz zachowania, które sam zespół chce widzieć.
-2. Na podstawie rozmowy opracuj pięć oczekiwań zespołowych, umieść je przy tablicy i uzgodnij termin przeglądu.
-3. Przypisz osoby odpowiedzialne za dziesięć najczęstszych decyzji, korzystając z prostej tabeli odpowiedzialności, a następnie ją opublikuj.
-4. Zapisz granice uprawnień: decyzje podejmowane samodzielnie przez zespół, decyzje wymagające konsultacji oraz decyzje objęte kontrolą.
-5. W tym tygodniu usuń jedną przeszkodę strukturalną, na przykład zapewnij brakujący dostęp albo zlikwiduj zbędne spotkanie statusowe, i poinformuj o tym publicznie.
-6. W drugim tygodniu omów tabelę i oczekiwania z nowymi członkami, a jeśli trzeba, zaktualizuj nazwiska, nie standardy.
+1. Przeprowadź ukierunkowaną retrospektywę na temat problemu powielanej pracy i zbierz zachowania, które sam zespół chce widzieć.
+2. Naszkicuj pięć oczekiwań na poziomie zespołu z tej dyskusji, wywieś je przy tablicy i uzgodnij datę przeglądu.
+3. Przypisz dziesięć najczęstszych decyzji do właścicieli na prostym schemacie odpowiedzialności i opublikuj go.
+4. Zapisz granicę uprawnień: decyzje podejmowane przez zespół samodzielnie, decyzje wymagające konsultacji oraz decyzje bramkowane.
+5. Usuń w tym tygodniu jedną przeszkodę strukturalną, na przykład brakujący dostęp lub zbędne spotkanie statusowe, i powiedz o tym publicznie.
+6. Przejrzyj schemat i oczekiwania z nowymi osobami w drugim tygodniu i koryguj nazwiska, a nie standardy.
 
 ```text
 team expectations (drafted by team, day 5)
@@ -58,34 +72,85 @@ team decides alone: sprint sequencing, implementation approach
 gated: schema change and production release (regulatory)
 ```
 
-Artefakt ujawnia niewidoczną wcześniej strukturę. Oczekiwania opracowane przez zespół zmieniają skargę na powtarzanie pracy we wspólną normę, której przestrzegania członkowie pilnują nawzajem. Tabela odpowiedzialności kończy powtarzanie pracy przez dwóch liderów, wskazując jedną osobę odpowiedzialną za każdą decyzję, zanim dojdzie do dublowania zadań. Granice uprawnień chronią samodzielność tam, gdzie jest bezpieczna, i jasno określają kontrole regulacyjne, dzięki czemu nikt nie pomyli swobody działania z brakiem nadzoru.
+Wykorzystaj pierwsze dwa tygodnie po wywieszeniu schematu v1 jako test nowych barier ochronnych. Gdy rutynowa zamiana zadań dotyczy wyłącznie kolejności w sprincie, zespół decyduje i zapisuje zmianę bez czekania na kierownika projektu. Gdy propozycja zmienia schemat bazy danych lub wydanie produkcyjne, wskazana osoba zatwierdzająca otrzymuje dowody i podejmuje bramkowaną decyzję. Śledź powielaną pracę oraz blokady bez właściciela na tablicy zespołu, a następnie przejrzyj wzorzec z jedenastoma dotychczasowymi i ośmioma nowymi członkami w uzgodnionym punkcie kontrolnym. Jeśli ci sami dwaj liderzy nadal przerabiają nawzajem swoją pracę, sprawdź, czy schemat przypisuje jednego rozliczalnego właściciela, czy jedynie wymienia obu jako współtwórców. Zmień przypisanie ról, gdy dowody pokażą lukę kierowania spraw, utrzymując uzgodnione standardy zachowań zespołu stabilnymi dla nowych osób.
 
-| Kategoria decyzji | Kto decyduje | Przykład |
+| Klasa decyzji | Kto decyduje | Przykład |
 |---|---|---|
-| Decyzje zespołu | Zespół | Kolejność prac w sprincie, podejście |
-| Konsultowane | Lider techniczny i zespół | Zmiana narzędzi |
-| Objęte kontrolą | Wskazana osoba zatwierdzająca | Zmiana schematu, wydanie |
+| Decyzja zespołu | Zespół realizacyjny | Kolejność w sprincie, podejście |
+| Konsultowana | Lider techniczny i zespół | Zmiana narzędzi |
+| Bramkowana | Wskazana osoba zatwierdzająca | Zmiana schematu, wydanie |
 
-## Częste błędy
+## Pułapki realizacyjne do obserwacji
 
-- **Ogłaszanie oczekiwań odgórnie.** Lista, której zespół nie opracował, sprawia wrażenie nadzoru i zachęca do cichego nieprzestrzegania zasad.
-- **Pozostawianie ról jako nazw stanowisk.** Nazwy stanowisk nie wskazują, do kogo kierować pytania, a powielanie pracy wypełnia tę lukę.
-- **Mylenie uprawnień z brakiem nadzoru.** Uprawnienia bez granic prowadzą albo do nieśmiałości, albo do nieodpowiedzialnych decyzji.
-- **Nieusuwanie przeszkód.** Kierownik, który dodaje spotkania zamiast usuwać przeszkody, nie kieruje zespołem.
-- **Jeden styl dla wszystkich.** Eksperci są tłumieni, a nowi członkowie zostają bez wsparcia przy takim samym traktowaniu.
+- **Ogłaszanie oczekiwań z góry.** Lista, której zespół nigdy nie współtworzył, brzmi jak inwigilacja i zaprasza do cichego niestosowania się.
+- **Pozostawienie ról jako nazw stanowisk.** Tytuły nie kierują pytań, a pustkę wypełnia powielana praca.
+- **Nazywanie braku zarządzania uprawnieniami.** Uprawnienia bez granic dają albo lękliwość, albo lekkomyślne decyzje.
+- **Brak ochrony zespołu.** Kierownik dokładający spotkań zamiast usuwać przeszkody nie przewodzi zespołowi.
+- **Jeden styl dla wszystkich.** Eksperci duszą się, a nowicjusze toną przy tym samym traktowaniu.
 
-## Na egzaminie
+```oca-lab
+{
+  "id": "pmp-l-ppl-3-leadership-style",
+  "type": "branch",
+  "title": "Dobór właściwej reakcji przywódczej",
+  "prompt": "Dopasuj działanie przywódcze do dojrzałości zespołu i kontekstu decyzji.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "l1",
+  "nodes": {
+    "l1": {
+      "prompt": "Samoorganizujący się zespół zwinny jest blokowany przez opóźnienie akceptacji międzydziałowej spowalniające zobowiązanie sprintu. Jak powinieneś poprowadzić zespół?",
+      "choices": [
+        {
+          "label": "Usunąć zewnętrzną przeszkodę i pozwolić zespołowi zachować własność wykonania technicznego",
+          "next": "l2",
+          "verdict": "best",
+          "outcome": "Przywództwo służebne w działaniu",
+          "explain": "Liderzy służebni usuwają blokady organizacyjne, chroniąc jednocześnie autonomię zespołu."
+        },
+        {
+          "label": "Samodzielnie przydzielać codzienne zadania każdemu programiście, aż opóźnienie minie",
+          "verdict": "avoid",
+          "outcome": "Mikrozarządzanie osłabia odpowiedzialność",
+          "explain": "Przejmowanie wykonania sygnalizuje brak zaufania i nie usuwa rzeczywistej blokady zewnętrznej."
+        }
+      ]
+    },
+    "l2": {
+      "prompt": "Nowo sformowany zespół prosi o jasność, które zmiany architektoniczne może zatwierdzać bez eskalacji. Co powinieneś ustanowić?",
+      "choices": [
+        {
+          "label": "Przejrzystą kartę delegowania wskazującą progi zespołu i wyzwalacze eskalacji",
+          "verdict": "best",
+          "outcome": "Szybkie, rozliczalne decyzje",
+          "explain": "Jawne granice decyzyjne wzmacniają zespoły, informując jednocześnie sponsorów o zmianach o dużym wpływie."
+        },
+        {
+          "label": "Wymagać podpisu sponsora przy każdej drobnej zmianie",
+          "verdict": "avoid",
+          "outcome": "Tworzy poważne wąskie gardło",
+          "explain": "Nadmierna eskalacja zatrzymuje dostarczanie i zniechęca kompetentnych specjalistów."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Opracuj oczekiwania wspólnie z zespołem, opublikuj je i wyznacz termin przeglądu.
-- Przypisz powtarzające się decyzje wskazanym osobom za pomocą tabeli, z której mogą korzystać nowi członkowie.
-- Przyznaj określone uprawnienia decyzyjne z jasno opisanymi kontrolami i progami eskalacji.
-- Dostosuj styl przywództwa do osoby, ryzyka zadania i chwili oraz potraf uzasadnić wybór.
+:::predict Doświadczony zespół zwinny przegapia zależność wydania, ponieważ czekał, aż kierownik projektu zatwierdzi rutynową wewnętrzną zamianę zadań. Jaką lukę przywódczą to ujawnia?
+Niejasne uprawnienia decyzyjne. Opublikuj jawne bariery ochronne zespołu wskazujące, które bieżące wybory wykonawcze należą do zespołu, a które progi zakresu, kosztów lub zgodności wymagają eskalacji do kierownika projektu lub sponsora.
+:::
 
-## Podsumowanie
+:::warning Dostosowuj styl przywództwa bez rezygnacji z rozliczalności
+Przywództwo służebne usuwa przeszkody i buduje autonomię; nie znosi jasnych celów, standardów jakości ani terminowego coachingu, gdy zobowiązania powtarzalnie nie są dotrzymywane. Dopasuj poziom wskazówek do znajomości domeny przez zespół oraz narażenia na ryzyko regulacyjne.
+:::
 
-- Oczekiwania działają, gdy ustala się je na poziomie zespołu: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Jasne role eliminują powielanie i pomijanie pracy: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Uprawnienia oznaczają rzeczywiste prawa do podejmowania decyzji i jasne granice: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Styl przywództwa zależy od sytuacji i osoby: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad oczekiwaniami zespołu, tabelą ról i granicami uprawnień w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj na podstawie nowych danych.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie tę, która tylko sprawia wrażenie aktywnego działania.
+### Prowadzenie członków zespołu ku autonomii
+
+Wspieraj rozwijających się specjalistów ukierunkowaną informacją zwrotną, jasnymi celami wynikowymi oraz chronionym czasem skupienia zamiast instrukcji krok po kroku dla każdego zadania. W miarę wzrostu kompetencji odpowiednio poszerzaj uprawnienia decyzyjne, utrzymując widoczne kryteria jakości i progi eskalacji.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Opracować oczekiwania razem z zespołem, wywiesić je i przeglądać w wyznaczonej dacie.
+- Przypisać powtarzalne decyzje do nazwanych właścicieli na schemacie użytecznym dla nowych osób.
+- Przyznać określone uprawnienia decyzyjne z jawnymi bramkami i progami eskalacji.
+- Dopasowywać styl przywództwa do osoby, ryzyka zadania i chwili oraz umieć uzasadnić dlaczego.
+:::

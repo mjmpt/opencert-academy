@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: id
-title: "Mengembangkan dan mengelola lingkup: rincian dan kontrol"
-summary: "Rinci lingkup menjadi paket pekerjaan yang dapat dikelola dan kendalikan lingkup sampai penerimaan."
+title: "Menyusun dan mengelola lingkup: pemecahan dan pengendalian"
+summary: "Memecah lingkup menjadi paket kerja yang dapat dikelola dan mengendalikan lingkup hingga penerimaan."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Baseline lingkup rekam medis pasien sudah ditandatangani, namun perencanaan pengiriman tersendat. Modul catatan klinik saja mencakup pencatatan triase, dukungan peresepan, dan pembuatan surat, yang diestimasi tiga tim dengan tiga total angka berbeda. Manajer klinik tidak dapat mengetahui apa yang benar-benar dapat dipakai pada go-live pertama karena lingkup masih hidup sebagai paragraf, bukan sebagai potongan hasil serahan. Manajer proyek harus memecah lingkup yang disepakati menjadi work breakdown structure beserta kamusnya, menyelaraskan paket kerja dengan kepemilikan tim dan estimasi, serta menetapkan pengendalian yang memverifikasi lingkup terserahkan terhadap baseline saat penerimaan.
+:::
 
-Baseline lingkup rekam pasien ditandatangani, namun perencanaan pengiriman terhenti. Modul catatan sendiri berisi pencatatan triase, dukungan peresepan, dan pembuatan surat, diestimasi tiga tim dengan tiga total berbeda. Manajer klinik tidak dapat mengatakan apa yang akan dapat digunakan pada go live pertama karena lingkup hidup sebagai paragraf, bukan sebagai potongan dapat diserahkan. Manajer proyek (project manager) harus merinci lingkup yang disepakati menjadi struktur rincian kerja dengan kamus, menyelaraskan paket pekerjaan dengan kepemilikan tim dan estimasi, dan menetapkan kontrol yang memverifikasi lingkup terserahkan terhadap baseline saat penerimaan.
+## Pemecahan lingkup dan pengendalian perubahan
 
-## Hal yang perlu Anda ketahui
+### Pemecahan mengubah prosa lingkup menjadi potongan hasil serahan
 
-### Rincian mengubah prosa lingkup menjadi potongan dapat diserahkan
+**Pemecahan mengubah prosa lingkup menjadi potongan hasil serahan**: Work breakdown structure (WBS) menguraikan lingkup yang disepakati menjadi komponen berorientasi hasil serahan yang dapat dikelola hingga setiap potongan dapat diestimasi, ditugaskan, dan diverifikasi. Pendaftaran diuraikan menjadi pencocokan pasien, perekaman persetujuan, dan check-in kunjungan. Catatan diuraikan menjadi ketiga subfungsi yang diestimasi berbeda oleh tim, yang langsung menyingkap bahwa pembuatan surat bergantung pada templat rujukan yang dikecualikan. Pemecahan menghormati baseline: bagian di luar lingkup disepakati tetap di luar, betapapun praktisnya terlihat. Orientasi pada hasil serahan itu penting karena daftar aktivitas saja menyembunyikan keluaran yang hilang. Cabang yang berakhir dengan kata benda yang dapat diterima sponsor dapat diverifikasi; cabang yang berakhir dengan kata kerja seperti merancang hanyalah panggung kemajuan sampai keluarannya muncul.
 
-**Rincian mengubah prosa lingkup menjadi potongan dapat diserahkan**: Struktur rincian kerja (work breakdown structure) menguraikan lingkup yang disepakati menjadi komponen berorientasi hasil dapat dikelola sampai setiap potongan dapat diestimasi, ditugaskan, dan diverifikasi. Registrasi terurai menjadi pencocokan pasien, penangkapan persetujuan, dan check in kunjungan. Catatan terurai menjadi tiga subfungsi yang diestimasi tim berbeda, yang segera mengekspos bahwa pembuatan surat bergantung pada templat rujukan yang dikecualikan. Rincian menghormati baseline: potongan di luar lingkup yang disepakati tetap di luar, seberapa pun nyamannya. Orientasi hasil penting karena aktivitas saja menyembunyikan keluaran hilang. Cabang yang berakhir pada kata benda yang dapat diterima sponsor dapat diverifikasi. Cabang yang berakhir pada kata kerja seperti merancang adalah teater kemajuan sampai keluarannya muncul.
-
-Nilailah rincian dari apakah setiap potongan terendah menamai hasil yang dapat diterima atau diukur selesai.
+Nilailah pemecahan dengan memeriksa apakah setiap potongan terbawah menamai hasil serahan yang dapat diterima atau diukur tuntas.
 
 ### Kamus membuat setiap paket tidak ambigu
 
-**Kamus membuat setiap paket tidak ambigu**: Setiap elemen rincian membawa entri kamus: deskripsi, hasil, pemilik, estimasi, asumsi, dan kriteria penerimaan. Entri kamus untuk catatan klinik menyatakan jenis catatan mana, alert peresepan mana, dan templat mana, menyelesaikan sengketa tiga total dengan memberi estimator batas yang sama. Disiplin kamus juga menugaskan kepemilikan, mengakhiri pola di mana semua orang berkontribusi dan tidak ada yang menyerahkan. Ketika pertanyaan lingkup muncul di tengah pembangunan, kamus menjawab pertama dan rapat kedua. Menjaga entri kamus ringkas tetapi lengkap adalah keterampilan: terlalu tipis dan ambiguitas bertahan, terlalu tebal dan pemeliharaan runtuh di bawah bobotnya sendiri pada perubahan pertama.
+**Kamus membuat setiap paket tidak ambigu**: Setiap elemen pemecahan memiliki entri kamus WBS: deskripsi, hasil serahan, pemilik, estimasi, asumsi, dan kriteria penerimaan. Entri kamus untuk catatan klinik menyatakan jenis catatan mana, peringatan peresepan mana, dan templat mana, menuntaskan sengketa tiga total angka dengan memberi para pengestimasi batas yang sama. Disiplin kamus juga menetapkan kepemilikan, mengakhiri pola saat semua orang berkontribusi tetapi tidak ada yang menyerahkan. Ketika pertanyaan lingkup muncul di tengah pembangunan, kamus menjawab lebih dulu dan rapat menyusul. Menjaga entri kamus tetap ringkas namun utuh adalah keterampilan tersendiri: terlalu tipis membuat ambiguitas bertahan, terlalu tebal membuat pemeliharaannya runtuh pada perubahan pertama.
 
-Nilailah kamus dari apakah dua estimator yang membaca satu entri menghasilkan estimasi yang kompatibel.
+Nilailah kamus dengan memeriksa apakah dua pengestimasi yang membaca satu entri menghasilkan estimasi yang sepadan.
 
-### Roll up menghubungkan paket ke biaya, jadwal, dan penerimaan
+### Penggulungan ke atas menghubungkan paket ke biaya, jadwal, dan penerimaan
 
-**Roll up menghubungkan paket ke biaya, jadwal, dan penerimaan**: Paket pekerjaan roll up menjadi akun kontrol yang membawa anggaran, tonggak jadwal, dan pemeriksaan kualitas, menghubungkan lingkup ke rencana terintegrasi dari pelajaran sebelumnya. Anggaran paket catatan roll up menjadi akun kontrol alur kerja klinik, yang tonggaknya menggerbang go live pertama. Roll up mengekspos celah: paket dengan biaya tetapi tanpa tonggak, atau tonggak tanpa paket pemilik, menandakan kesalahan dekomposisi saat koreksi murah. Kriteria penerimaan juga naik, agar penerimaan sponsor di tingkat akun kontrol bertumpu pada kriteria paket yang sudah diuji tim. Lingkup, belanja, dan pembuktian kemudian menjadi satu struktur alih alih tiga dokumen yang direkonsiliasi dengan harapan.
+**Penggulungan ke atas menghubungkan paket ke biaya, jadwal, dan penerimaan**: Paket kerja digulung ke dalam akun kontrol yang memuat anggaran, milestone jadwal, dan pemeriksaan kualitas, mengaitkan lingkup dengan rencana terintegrasi dari pelajaran sebelumnya. Anggaran paket catatan masuk ke akun kontrol alur kerja klinik, yang milestone-nya menjaga gerbang go-live pertama. Penggulungan ke atas menyingkap celah: paket dengan biaya tanpa milestone, atau milestone tanpa paket pemilik, menandakan galat dekomposisi selagi perbaikannya masih murah. Kriteria penerimaan ikut naik ke atas, sehingga penerimaan sponsor di tingkat akun kontrol bertumpu pada kriteria paket yang sudah diuji tim. Lingkup, belanja, dan pembuktian pun menjadi satu struktur tunggal alih-alih tiga dokumen yang didamaikan oleh harapan.
 
-Nilailah roll up dari apakah setiap paket terikat ke anggaran, tonggak, dan kriteria penerimaan ke atas.
+Nilailah penggulungan dengan memeriksa apakah setiap paket terikat ke atas pada anggaran, milestone, dan kriteria penerimaan.
 
-### Kontrol lingkup memverifikasi pengiriman terhadap baseline
+### Pengendalian lingkup memverifikasi pengiriman terhadap baseline
 
-**Kontrol lingkup memverifikasi pengiriman terhadap baseline**: Kontrol berarti membandingkan pekerjaan terserahkan terhadap lingkup yang disepakati pada titik ditentukan, bukan hanya di rapat penerimaan akhir. Peninjauan paket di gerbang alur kerja klinik mengonfirmasi setiap hasil ada, bekerja, dan cocok dengan kriteria kamusnya. Celah menjadi pekerjaan korektif di dalam lingkup atau permintaan perubahan di luarnya, berharga dan diputuskan. Ketergantungan pembuatan surat muncul di sini: templat berada dalam daftar dikecualikan, jadi catatan live dengan surat ketik klinik dan fitur rujukan masuk sebagai opsi fase dua berharga. Kontrol mencegah substitusi diam diam hasil cukup dekat, yang ditemukan sponsor saat go live ketika substitusi paling mahal.
+**Pengendalian lingkup memverifikasi pengiriman terhadap baseline**: Pengendalian berarti membandingkan pekerjaan yang diserahkan terhadap lingkup yang disepakati pada titik tertentu, bukan hanya pada rapat penerimaan akhir. Tinjauan paket di gerbang alur kerja klinik memastikan setiap hasil serahan ada, berfungsi, dan cocok dengan kriteria kamusnya. Celah menjadi pekerjaan korektif di dalam lingkup atau permintaan perubahan di luarnya, diberi harga dan diputuskan. Ketergantungan pembuatan surat muncul di sini: templatnya berada di daftar pengecualian, sehingga catatan go-live dengan surat yang diketik klinik dan fitur rujukan masuk sebagai opsi fase kedua berharga jelas. Pengendalian mencegah penggantian diam-diam oleh hasil serahan yang "hampir cukup", yang baru ditemukan sponsor saat go-live ketika biaya penggantian paling mahal.
 
-Nilailah kontrol dari apakah penerimaan paket terjadi di gerbang terhadap kriteria kamus, sebelum go live bergantung padanya.
+Nilailah pengendalian dengan memeriksa apakah penerimaan paket terjadi di gerbang terhadap kriteria kamus, sebelum go-live bergantung padanya.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk struktur rincian kerja dengan kamus dan akun kontrol serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Mencegah pelebaran lingkup diam-diam
 
-Rinci lingkup rekam pasien menjadi paket, tulis kamus, dan jalankan peninjauan kontrol gerbang pertama.
+Pecah lingkup rekam medis pasien menjadi paket kerja, tulis kamusnya, dan jalankan tinjauan pengendalian gerbang pertama.
 
-1. Uraikan lingkup yang disepakati menjadi komponen berorientasi hasil sampai paket dapat diestimasi, ditugaskan, diverifikasi.
-2. Tulis entri kamus per paket: hasil, pemilik, estimasi, asumsi, kriteria penerimaan.
-3. Roll up paket menjadi akun kontrol dengan anggaran, tonggak, dan gerbang kualitas, dan periksa total yatim.
-4. Selesaikan sengketa estimasi catatan dengan mengestimasi ulang dari batas kamus tunggal.
-5. Jalankan peninjauan gerbang membandingkan paket terserahkan terhadap kriteria kamus, mencatat celah sebagai pekerjaan korektif atau perubahan.
-6. Hargai fitur surat rujukan yang dikecualikan sebagai opsi fase dua dengan dampak biaya dan jadwal.
+1. Uraikan lingkup disepakati menjadi komponen berorientasi hasil serahan hingga paket yang dapat diestimasi, ditugaskan, dan diverifikasi.
+2. Tulis satu entri kamus per paket: hasil serahan, pemilik, estimasi, asumsi, dan kriteria penerimaan.
+3. Gulung paket ke akun kontrol bersama anggaran, milestone, dan gerbang kualitas, lalu periksa total tanpa pemilik.
+4. Selesaikan sengketa estimasi catatan dengan mengestimasi ulang dari satu batas kamus yang sama.
+5. Jalankan tinjauan gerbang membandingkan paket terserahkan terhadap kriteria kamus, mencatat celah sebagai kerja korektif atau perubahan.
+6. Beri harga fitur surat rujukan yang dikecualikan sebagai opsi fase kedua lengkap dengan dampak biaya serta jadwalnya.
 
 ```text
 work breakdown roll up (extract)
@@ -58,34 +73,91 @@ control account 1: budget 1.4m, gate at notes acceptance week 26
 excluded dependency: referral templates out of scope, phase 2 priced option 180k
 ```
 
-Rincian mengekspos ketergantungan tersembunyi antara catatan dan templat rujukan yang dikecualikan sebelum pembangunan berkomitmen padanya. Satu batas kamus mengganti tiga estimasi tidak kompatibel, yang merupakan hasil praktis dekomposisi. Baris akun kontrol mengikat lingkup ke uang dan gerbang bertanggal, agar sponsor dapat melihat apa yang dikomitmenkan penerimaan paket catatan terhadap anggaran. Opsi fase dua berharga menjaga fitur yang dikecualikan tetap hidup secara jujur alih alih menyelundupkannya.
+Pemecahan tersebut menyingkap ketergantungan tersembunyi antara catatan dan templat rujukan yang dikecualikan sebelum pembangunan terikat padanya. Satu batas kamus menggantikan tiga estimasi yang tidak sebanding, manfaat praktis langsung dari dekomposisi. Baris akun kontrol mengikat lingkup pada dana dan gerbang bertanggal, sehingga sponsor melihat apa yang dikomitmenkan anggaran saat menerima paket catatan. Opsi fase kedua berharga menjaga fitur yang dikecualikan tetap hidup secara jujur alih-alih menyelundupkannya masuk.
 
-| Paket | Hasil | Uji penerimaan |
+| Paket | Hasil serahan | Uji penerimaan |
 |---|---|---|
-| Check in registrasi | Alur check in bekerja | Waktu antre terukur di klinik |
-| Dukungan peresepan | Set alert live | Log alert ditinjau klinisi |
-| Surat ketik | Surat dari catatan | Contoh surat disetujui |
+| Check-in pendaftaran | Alur check-in berfungsi | Waktu antre diukur di klinik |
+| Dukungan peresepan | Rangkaian peringatan aktif | Log peringatan ditinjau klinisi |
+| Surat ketikan | Surat dari catatan klinik | Sampel surat disetujui |
 
-## Kesalahan umum
+## Kesalahan umum yang perlu dihindari
 
-- **Mengurai berdasarkan aktivitas.** Cabang kata kerja melaporkan upaya sementara hasil diam diam tidak pernah muncul.
-- **Rincian tanpa kamus.** Paket ambigu mereproduksi sengketa estimasi di setiap tingkat.
-- **Paket tidak tertaut ke atas.** Anggaran atau tonggak yatim dari lingkup menandakan kesalahan dekomposisi.
-- **Penerimaan hanya di akhir.** Substitusi yang ditemukan saat go live menelan biaya berkali lipat penemuan di gerbang.
-- **Menyelundupkan item dikecualikan.** Ketergantungan pada potongan di luar lingkup harus muncul sebagai perubahan atau opsi.
+- **Memecah berdasarkan aktivitas.** Cabang kata kerja melaporkan upaya sementara hasil serahan diam-diam tidak pernah muncul.
+- **Pemecahan tanpa kamus.** Paket ambigu mereproduksi sengketa estimasi di setiap tingkatan.
+- **Paket tidak tertaut ke atas.** Anggaran atau milestone tanpa induk lingkup menandakan galat dekomposisi.
+- **Penerimaan hanya di akhir.** Penggantian yang baru ditemukan saat go-live berbiaya berlipat dibanding temuan di gerbang.
+- **Menyelundupkan butir dikecualikan.** Ketergantungan pada bagian di luar lingkup wajib muncul sebagai perubahan atau opsi.
 
-## Fokus ujian
+```oca-lab
+{
+  "id": "pmp-l-prc-2b-scope-creep",
+  "type": "branch",
+  "title": "Tanggapi permintaan lingkup yang belum disetujui",
+  "prompt": "Pilih tindakan disiplin untuk melindungi baseline lingkup.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "sc1",
+  "nodes": {
+    "sc1": {
+      "prompt": "Selama pengujian, seorang kepala departemen meminta langsung kepada pengembang untuk menambah format ekspor baru yang tidak ada di WBS yang disetujui. Apa yang harus dilakukan manajer proyek?",
+      "choices": [
+        {
+          "label": "Catat permintaan perubahan formal dan nilai dampak jadwal, biaya, kualitas, serta risikonya",
+          "next": "sc2",
+          "verdict": "best",
+          "outcome": "Baseline lingkup terlindungi",
+          "explain": "Evaluasi setiap perubahan pasca-baseline melalui pengendalian perubahan terintegrasi sebelum memodifikasi pekerjaan."
+        },
+        {
+          "label": "Setujui secara lisan karena pengembang mengatakan hanya memakan waktu satu hari",
+          "verdict": "avoid",
+          "outcome": "Mendorong pelebaran lingkup diam-diam",
+          "explain": "Tambahan sampingan tanpa penilaian menumpuk menjadi milestone terlewat dan pengujian tanpa anggaran."
+        }
+      ]
+    },
+    "sc2": {
+      "prompt": "Change Control Board menyetujui format ekspor baru tersebut. Apa yang harus terjadi sebelum pengembang mulai menulis kode?",
+      "choices": [
+        {
+          "label": "Perbarui baseline lingkup, WBS, jadwal, biaya, dan beri tahu pemangku kepentingan terdampak",
+          "verdict": "best",
+          "outcome": "Eksekusi tersinkronisasi",
+          "explain": "Memperbarui baseline dan catatan memastikan semua pihak mengukur kemajuan terhadap kebenaran yang baru disetujui."
+        },
+        {
+          "label": "Suruh pengembang langsung memulai dan rapikan dokumen saat penutupan",
+          "verdict": "avoid",
+          "outcome": "Menimbulkan penyimpangan baseline",
+          "explain": "Baseline yang usang menggugurkan metrik earned value dan pelaporan pemangku kepentingan."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Uraikan lingkup yang disepakati menjadi paket berorientasi hasil, dapat diestimasi, ditugaskan.
-- Tulis entri kamus yang membuat estimasi dan penerimaan tidak ambigu.
-- Roll up paket menjadi akun kontrol yang membawa anggaran, tonggak, dan gerbang kualitas.
-- Verifikasi lingkup terserahkan terhadap baseline di gerbang, dan rutekan celah dengan benar.
+:::predict Selama tinjauan sprint, seorang pengembang dengan bangga mendemonstrasikan filter pelaporan tambahan tak diminta yang dibuat semalam "untuk menyenangkan klien". Bagaimana seharusnya manajer proyek merespons?
+Akui inisiatif pengembang secara pribadi, lalu jelaskan mengapa **gold plating** tanpa persetujuan menguras anggaran, menambah beban pengujian serta pemeliharaan, dan melewati pemrioritasan produk. Salurkan gagasan fitur mendatang melalui Product Owner atau proses pengendalian perubahan.
+:::
 
-## Ringkasan
+:::warning Periksa Kamus WBS sebelum menerima pekerjaan
+Label WBS yang singkat dapat menyembunyikan selisih upaya yang sangat besar. Pertahankan entri Kamus WBS yang ringkas yang merinci pekerjaan termasuk, pekerjaan dikecualikan, kriteria penerimaan, dan pemilik akuntabel untuk setiap hasil serahan utama.
+:::
 
-- Rincian mengubah prosa lingkup menjadi potongan dapat diserahkan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kamus membuat setiap paket tidak ambigu: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Roll up menghubungkan paket ke biaya, jadwal, dan penerimaan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kontrol lingkup memverifikasi pengiriman terhadap baseline: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan struktur rincian kerja dengan kamus dan akun kontrol dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Mengedukasi pemangku kepentingan tentang perlindungan lingkup
+
+Membingkai pengendalian perubahan sebagai perlindungan nilai alih-alih birokrasi meraih kerja sama dari pemangku kepentingan yang sibuk. Jelaskan secara gamblang bagaimana menilai tiap usulan tambahan terhadap jadwal, biaya, kualitas, dan sasaran keberlanjutan memungkinkan bisnis menukar pekerjaan bernilai lebih rendah secara sadar alih-alih diam-diam membebani tim pengiriman secara berlebihan.
+
+### Tutup gerbang paket pertama terhadap baseline
+
+Manajer proyek memegang WBS, kamus, dan log pengendalian lingkup. Pemilik operasi klinik menerima pendaftaran dan check-in; pimpinan klinis menerima catatan dan dukungan peresepan; sponsor menerima pendanaan akun kontrol serta usulan perubahan lingkup apa pun. Pemilik paket menyerahkan bukti uji sebelum tiap gerbang. Paket catatan tidak boleh lulus hanya berdasarkan demo: paket itu harus memenuhi batas kamus untuk pencatatan triase, dukungan peresepan, dan surat ketikan, sementara templat rujukan tetap dikecualikan. Ketiga tim mengestimasi ulang dari entri yang sama itu, dan manajer proyek mencatat satu estimasi terekonsiliasi alih-alih membawa tiga total tak sebanding ke dalam akun kontrol.
+
+Pada milestone pendaftaran minggu ke-20, pemilik operasi klinik mencatat uji alur check-in serta waktu antre terukur. Pada gerbang penerimaan catatan minggu ke-26, pimpinan klinis meninjau log peringatan dan sampel surat ketikan terhadap kriteria kamus. Manajer mencatat setiap hasil sebagai diterima, pekerjaan korektif di dalam baseline, atau usulan perubahan di luar baseline. Paket penerimaan harus menautkan tiap paket ke pemilik akuntabel, estimasi, anggaran akun kontrol, milestone, dan hasil ujinya. Akun kontrol tetap berada di dalam anggaran 1,4m, dan tidak ada paket yang dapat dilaporkan selesai selagi uji wajib atau keputusan masih kurang. Templat rujukan tetap menjadi opsi fase kedua dengan penilaian biaya 180k dan jadwal yang ada. Sponsor memutuskan apakah akan mendanai opsi tersebut; tim pengiriman tidak menyerapnya sebagai lingkup diam-diam. Bukti gerbang ini membuat sponsor dapat memverifikasi isi go-live pertama dan memberi tim berikutnya catatan bertanggal mengenai apa yang masih dikecualikan.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menguraikan lingkup disepakati menjadi paket berorientasi hasil serahan yang dapat diestimasi dan ditugaskan.
+- Menulis entri kamus yang membuat estimasi dan penerimaan bebas ambiguitas.
+- Menggulung paket ke dalam akun kontrol yang membawa anggaran, milestone, dan gerbang kualitas.
+- Memverifikasi lingkup terserahkan terhadap baseline di gerbang, dan menyalurkan celah secara tepat.
+:::

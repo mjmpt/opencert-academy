@@ -1,53 +1,68 @@
 ---
 id: pmp-l-ppl-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-4]
 lang: id
 title: "Melibatkan pemangku kepentingan: identifikasi dan analisis"
-summary: "Identifikasi pemangku kepentingan (stakeholder), analisis kebutuhan dan pengaruh mereka, dan sesuaikan keterlibatan untuk setiap kelompok."
+summary: "Mengidentifikasi pemangku kepentingan, menganalisis kebutuhan dan pengaruh mereka, serta menyesuaikan pelibatan tiap kelompok."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["Business Environment 26%", "180 questions", "4 hours"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah program ketahanan banjir memengaruhi petani, perusahaan air minum, dua pemerintah daerah, regulator lingkungan, dan lembaga pendanaan nasional. Acara konsultasi awal sebagian besar dihadiri petani, sementara perusahaan air yang asetnya berada di pusat desain justru mengirim staf junior tanpa mandat. Manajer program mendapati daftar pemangku kepentingan hanya mencantumkan nama organisasi bukan orang-orang yang keputusannya menentukan, dan komunikasi dikirim seragam ke setiap kelompok meski kebutuhannya sangat berbeda. Sebelum gerbang desain berikutnya ia harus mengidentifikasi pemangku kepentingan yang sesungguhnya, menganalisis kekuasaan, minat, dan kebutuhan masing-masing, serta menyesuaikan pendekatan pelibatan per kelompok.
+:::
 
-Program ketahanan banjir memengaruhi petani, perusahaan utilitas air, dua dewan, regulator lingkungan, dan badan pendanaan nasional. Peristiwa konsultasi awal menarik terutama petani, sedangkan utilitas, yang asetnya berada di pusat desain, mengirim staf junior tanpa mandat. Manajer program menemukan bahwa daftar pemangku kepentingan menamai organisasi tetapi bukan orang sebenarnya yang keputusannya penting, dan bahwa komunikasi telah identik untuk setiap kelompok meski kebutuhan sangat berbeda. Sebelum gerbang desain berikutnya ia harus mengidentifikasi pemangku kepentingan nyata, menganalisis kekuasaan, minat, dan kebutuhan untuk masing-masing, dan menyesuaikan pendekatan keterlibatan per kelompok.
+## Mengidentifikasi dan menganalisis pemangku kepentingan
 
-## Hal yang perlu Anda ketahui
+### Identifikasi berarti orang dan peran, bukan sekadar organisasi
 
-### Identifikasi berarti orang dan peran, bukan hanya organisasi
+**Identifikasi berarti orang dan peran, bukan sekadar organisasi**: Daftar pemangku kepentingan yang hanya menyebut nama organisasi tidak mampu menggerakkan tindakan, sebab organisasi tidak menghadiri rapat atau menyetujui desain. Identifikasi menemukan peran spesifik dan, bila memungkinkan, individu bernama yang memegang hak keputusan, mengendalikan sumber daya, menanggung dampak, atau dapat menghambat kemajuan. Bagi program banjir, itu berarti manajer aset perusahaan air alih-alih perusahaan airnya, juru bicara air serikat petani alih-alih petani secara umum, dan petugas kasus regulator alih-alih lembaganya. Setiap entri juga mencatat alasan pemangku kepentingan itu penting bagi proyek ini, mencegah daftar berubah menjadi buku telepon semua orang yang pernah ditemui organisasi. Daftar ditinjau ulang di setiap gerbang karena personel dan pengaruh bergeser saat proyek menjadi nyata.
 
-**Identifikasi berarti orang dan peran, bukan hanya organisasi**: Daftar pemangku kepentingan yang menamai organisasi tidak dapat mendorong tindakan, karena organisasi tidak menghadiri rapat atau menyetujui desain. Identifikasi menemukan peran spesifik dan, bila mungkin, individu bernama yang memegang hak keputusan, mengendalikan sumber daya, menanggung dampak, atau dapat memblokir kemajuan. Untuk program banjir itu berarti manajer aset utilitas bukan utilitasnya, juru bicara air serikat petani bukan petani secara umum, dan petugas kasus regulator bukan agensinya. Setiap entri juga mencatat mengapa pemangku kepentingan ini penting bagi proyek ini, yang mencegah daftar menjadi direktori semua orang yang pernah ditemui organisasi. Daftar ditinjau kembali di setiap gerbang, karena personel dan pengaruh bergeser saat proyek menjadi nyata.
-
-Nilailah daftar dari apakah setiap entri menamai peran, alasan, dan keputusan atau dampak yang mengikatnya ke proyek.
+Nilailah daftar dengan memeriksa apakah setiap entri mencantumkan peran, alasan, serta keputusan atau dampak yang mengaitkannya dengan proyek.
 
 ### Analisis menimbang kekuasaan, minat, dan kebutuhan bersama
 
-**Analisis menimbang kekuasaan, minat, dan kebutuhan bersama**: Analisis pemangku kepentingan memeriksa setidaknya tiga dimensi: kekuasaan untuk memengaruhi hasil, minat yang mereka miliki pada hasil, dan kebutuhan yang harus dipenuhi proyek bagi mereka. Badan pendanaan memegang kekuasaan tinggi dan minat sedang. Petani memegang kekuasaan formal rendah secara individu tetapi minat tinggi dan kebutuhan tertinggi, karena tanah mereka banjir pertama. Regulator memegang kekuasaan gerbang melalui izin dan minat rendah pada detail desain. Memplot dimensi ini secara terpisah menghentikan kesalahan umum melibatkan hanya yang berkuasa: petani yang dilibatkan terlambat menjadi lawan dengan dukungan pers lokal, sedangkan badan pendanaan yang dilibatkan setiap hari tidak memperoleh apa yang dibutuhkannya. Hasil analisis adalah urutan prioritas untuk upaya keterlibatan, ditinjau saat proyek bergerak.
+**Analisis menimbang kekuasaan, minat, dan kebutuhan bersama**: Analisis pemangku kepentingan menelaah sedikitnya tiga dimensi: kekuasaan memengaruhi hasil, minat terhadap hasilnya, dan kebutuhan yang harus dipenuhi proyek bagi mereka. Lembaga pendanaan memegang kekuasaan tinggi dan minat moderat. Petani secara individu memegang kekuasaan formal rendah tetapi minat tinggi serta kebutuhan tertinggi, karena lahan merekalah yang pertama kali terendam banjir. Regulator memegang kekuasaan gerbang lewat perizinan dan minat rendah terhadap rincian desain. Memetakan ketiga dimensi itu secara terpisah mencegah kekeliruan umum untuk hanya melibatkan pihak yang berkuasa: petani yang baru dilibatkan belakangan berubah menjadi penentang dengan dukungan pers lokal, sementara lembaga pendanaan yang dihubungi setiap hari tidak mendapat apa pun yang dibutuhkannya. Keluaran analisis adalah urutan prioritas upaya pelibatan, ditinjau seiring bergeraknya proyek.
 
-Nilailah analisis dari apakah kekuasaan, minat, dan kebutuhan dinilai terpisah sebelum prioritas ditetapkan.
+Nilailah analisis dengan memeriksa apakah kekuasaan, minat, dan kebutuhan diberi skor terpisah sebelum prioritas ditetapkan.
 
-### Komunikasi yang disesuaikan menghormati cara setiap kelompok bekerja
+### Komunikasi yang disesuaikan menghormati cara kerja tiap kelompok
 
-**Komunikasi yang disesuaikan menghormati cara setiap kelompok bekerja**: Pemangku kepentingan berbeda membutuhkan konten, saluran, waktu, dan bahasa berbeda. Regulator membutuhkan penyerahan formal dengan paket bukti pada jadwal statutori. Petani membutuhkan peta tingkat lapangan bahasa sederhana, sesi malam, dan jawaban tentang kompensasi sebelum mereka dapat terlibat dengan pemodelan hidrolik. Utilitas membutuhkan lokakarya rekayasa dengan data asetnya di meja. Mengirim satu buletin ke ketiganya membuang waktu regulator, melewatkan kendala petani, dan tidak pernah mencapai pembuat keputusan utilitas. Penyesuaian bukan favoritisme: setiap kelompok menerima yang dibutuhkannya untuk memainkan bagiannya, dan manajer proyek mencatat penyesuaian agar deputi dapat mempertahankannya.
+**Komunikasi yang disesuaikan menghormati cara kerja tiap kelompok**: Pemangku kepentingan yang berbeda membutuhkan isi, saluran, waktu, dan bahasa yang berbeda pula. Regulator membutuhkan pengajuan formal lengkap dengan paket bukti sesuai jadwal undang-undang. Petani membutuhkan peta tingkat lahan dalam bahasa sederhana, sesi pertemuan malam hari, dan jawaban mengenai kompensasi sebelum mereka bersedia membahas pemodelan hidraulik. Perusahaan air membutuhkan lokakarya teknik dengan data asetnya terhampar di meja. Mengirim satu buletin yang sama kepada ketiganya membuang waktu regulator, melewatkan kendala petani, dan tidak pernah menjangkau pengambil keputusan di perusahaan air. Penyesuaian bukan pilih kasih: setiap kelompok menerima apa yang diperlukan untuk menjalankan perannya, dan manajer proyek mencatat penyesuaian itu agar wakilnya dapat menjaganya tetap berjalan.
 
-Nilailah penyesuaian dari apakah setiap kelompok menerima konten, saluran, dan waktu yang sungguh sungguh dibutuhkan perannya.
+Nilailah penyesuaian dengan memeriksa apakah setiap kelompok menerima isi, saluran, dan waktu yang benar-benar dibutuhkan perannya.
 
-### Keterlibatan dieksekusi dan disesuaikan, bukan diumumkan sekali
+### Pelibatan dieksekusi dan disesuaikan, bukan diumumkan sekali
 
-**Keterlibatan dieksekusi dan disesuaikan, bukan diumumkan sekali**: Rencana keterlibatan yang berada di laci tidak melibatkan siapa pun. Eksekusi berarti interaksi terjadwal per kelompok, pemilik hubungan bernama, dan umpan balik ditangkap ke proses desain. Ketika utilitas berhenti mengirim staf bermandat, itu adalah data keterlibatan: saluran saat ini gagal, dan manajer eskalasi langsung kepada manajer aset daripada mengulang undangan. Mengoptimalkan keselarasan berarti secara berkala memeriksa apakah kebutuhan pemangku kepentingan, ekspektasi, dan tujuan proyek masih bertepatan, dan menyesuaikan rencana di tempat mereka menyimpang. Kepercayaan yang dibangun melalui janji ditepati pada item kecil, seperti jawaban kompensasi tiba pada tanggal yang dijanjikan, adalah yang membawa program melewati gerbang desain yang diperdebatkan.
+**Pelibatan dieksekusi dan disesuaikan, bukan diumumkan sekali**: Rencana pelibatan yang tersimpan di laci tidak melibatkan siapa pun. Eksekusi berarti interaksi terjadwal per kelompok, pemilik hubungan yang bernama, dan umpan balik yang diserap ke dalam proses desain. Ketika perusahaan air berhenti mengirim staf bermandat, itu adalah data pelibatan: saluran saat ini gagal, dan manajer langsung mengeskalasi ke manajer asetnya alih-alih sekadar mengulang undangan. Mengoptimalkan penyelarasan berarti memeriksa berkala apakah kebutuhan pemangku kepentingan, ekspektasi, dan sasaran proyek masih beririsan, lalu menyesuaikan rencana di titik pergeseran. Kepercayaan yang dibangun melalui janji kecil yang ditepati, seperti jawaban kompensasi tiba tepat pada tanggal yang dijanjikan, adalah modal yang membawa program melewati gerbang desain yang penuh perdebatan.
 
-Nilailah eksekusi dari interaksi terjadwal per kelompok dengan pemilik, dan bukti bahwa umpan balik mengubah item desain atau rencana.
+Nilailah eksekusi dari interaksi terjadwal per kelompok beserta pemiliknya, serta bukti bahwa umpan balik mengubah satu butir desain atau rencana.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk analisis pemangku kepentingan dengan keterlibatan yang disesuaikan per kelompok serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Memetakan kekuasaan, minat, dan dampak
 
-Bangun ulang identifikasi pemangku kepentingan, analisis, dan keterlibatan yang disesuaikan untuk program ketahanan banjir.
+Bangun ulang identifikasi pemangku kepentingan, analisis, dan pelibatan yang disesuaikan untuk program ketahanan banjir.
 
-1. Tulis ulang daftar pemangku kepentingan dengan peran bernama, alasan setiap peran penting, dan keputusan atau dampak yang mereka pegang.
-2. Nilai setiap pemangku kepentingan untuk kekuasaan, minat, dan kebutuhan, dan tetapkan prioritas keterlibatan dari gambaran gabungan.
-3. Untuk enam pemangku kepentingan teratas, tulis pendekatan yang disesuaikan: konten, saluran, waktu, pemilik, dan tanggal interaksi berikutnya.
-4. Jadwalkan dengan sengaja sesi manajer aset utilitas, ganti kehadiran junior dengan pembuat keputusan bermandat.
-5. Tetapkan keterlibatan petani pada malam hari dengan peta lapangan dan jawaban kompensasi disiapkan sebelumnya.
-6. Tinjau analisis di gerbang desain dan catat setiap perubahan prioritas dengan alasannya.
+1. Tulis ulang daftar pemangku kepentingan dengan peran bernama, alasan masing-masing penting, dan keputusan atau dampak yang dipegangnya.
+2. Beri skor setiap pemangku kepentingan untuk kekuasaan, minat, dan kebutuhan, lalu tetapkan prioritas pelibatan dari gambaran gabungannya.
+3. Untuk enam pemangku kepentingan teratas, tulis pendekatan yang disesuaikan: isi, saluran, waktu, pemilik, dan tanggal interaksi berikutnya.
+4. Jadwalkan secara sengaja sesi manajer aset perusahaan air, menggantikan kehadiran staf junior dengan pengambil keputusan bermandat.
+5. Atur pelibatan petani pada malam hari lengkap dengan peta lahan dan jawaban kompensasi yang disiapkan di muka.
+6. Tinjau ulang analisis pada gerbang desain dan catat setiap perubahan prioritas beserta alasannya.
 
 ```text
 stakeholder analysis (extract, gate 2)
@@ -59,34 +74,100 @@ regulator case officer: power gate, interest low, need evidence pack
 tailor: statutory submission timetable
 ```
 
-Analisis memisahkan nama organisasi menjadi orang yang bertanggung jawab dengan kebutuhan berbeda. Entri utilitas menjelaskan mengapa kehadiran junior gagal: saluran tidak pernah mencapai hak keputusan. Entri petani memasangkan kebutuhan tinggi dengan format yang benar benar dapat mereka hadiri, sedangkan entri regulator melindungi jadwal izin. Prioritas sekarang mengikuti kebutuhan dan kekuasaan bersama alih alih volume surel yang diterima.
+Analisis tersebut memecah nama organisasi menjadi orang-orang akuntabel dengan kebutuhan yang berbeda. Entri perusahaan air menjelaskan mengapa kehadiran staf junior gagal: salurannya tidak pernah menjangkau pemegang hak keputusan. Entri petani memasangkan kebutuhan tinggi dengan format pertemuan yang benar-benar dapat mereka hadiri, sedangkan entri regulator melindungi lini masa perizinan. Prioritas kini mengikuti kebutuhan dan kekuasaan secara bersama alih-alih volume surel yang masuk.
 
-| Pemangku kepentingan | Kebutuhan dominan | Bentuk keterlibatan |
+| Pemangku kepentingan | Kebutuhan dominan | Bentuk pelibatan |
 |---|---|---|
-| Manajer aset utilitas | Akses data desain | Lokakarya rekayasa |
-| Serikat petani | Peta dan jawaban kompensasi | Sesi malam |
-| Petugas regulator | Paket bukti | Jadwal statutori |
+| Manajer aset perusahaan air | Akses data desain | Lokakarya teknik |
+| Serikat petani | Peta dan jawaban kompensasi | Sesi malam hari |
+| Petugas regulator | Paket bukti | Jadwal pengajuan undang-undang |
 
-## Kesalahan umum
+## Jebakan praktis dalam pengiriman
 
-- **Mendaftar organisasi alih alih orang.** Tidak ada yang memiliki hubungan, dan kehadiran tetap junior dan tanpa mandat.
-- **Melibatkan hanya yang berkuasa.** Kelompok kebutuhan tinggi yang diabaikan awal kembali kemudian sebagai oposisi terorganisasi.
-- **Mengirim komunikasi identik ke semua.** Satu buletin melewatkan setiap kebutuhan berbeda sekaligus.
-- **Mengumumkan rencana dan mengarsipkannya.** Keterlibatan yang tidak dijadwalkan dan dimiliki tidak terjadi.
-- **Menilai hanya pengaruh.** Kekuasaan tanpa minat dan kebutuhan salah mengurutkan seluruh upaya keterlibatan.
+- **Mendaftar organisasi alih-alih orang.** Tidak ada yang memiliki hubungan tersebut, dan kehadiran rapat tetap diwakili staf junior tanpa mandat.
+- **Hanya melibatkan yang berkuasa.** Kelompok berkebutuhan tinggi yang diabaikan di awal akan kembali sebagai oposisi terorganisir.
+- **Mengirim komunikasi identik ke semua pihak.** Satu buletin melewatkan seluruh kebutuhan berbeda sekaligus.
+- **Mengumumkan rencana lalu mengarsipkannya.** Pelibatan yang tidak dijadwalkan dan tidak berpemilik tidak akan terjadi.
+- **Hanya memberi skor pengaruh.** Kekuasaan tanpa minat dan kebutuhan mengacaukan urutan seluruh upaya pelibatan.
 
-## Fokus ujian
+```oca-walkthrough
+{
+  "id": "pmp-l-ppl-4-stakeholder-engagement",
+  "mode": "flow",
+  "platform": "PMI Stakeholder Engagement",
+  "title": "Siklus identifikasi hingga pemantauan pemangku kepentingan berkelanjutan",
+  "caption": "Proses berkelanjutan untuk memetakan pemangku kepentingan, merencanakan pelibatan, dan menutup celah ekspektasi.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "id",
+      "label": "Identifikasi",
+      "sub": "Register & peran"
+    },
+    {
+      "id": "ana",
+      "label": "Analisis",
+      "sub": "Kisi Kekuasaan / Minat"
+    },
+    {
+      "id": "plan",
+      "label": "Libatkan",
+      "sub": "Strategi disesuaikan"
+    },
+    {
+      "id": "mon",
+      "label": "Pantau",
+      "sub": "Sesuaikan saat proyek bergeser"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Identifikasi Sejak Dini",
+      "note": "Catat setiap kelompok terdampak, sponsor, pengguna akhir, dan regulator di dalam register pemangku kepentingan.",
+      "activeNodes": [
+        "id"
+      ]
+    },
+    {
+      "label": "2. Analisis Pengaruh",
+      "note": "Nilai kekuasaan, minat, dampak, serta tingkat pelibatan saat ini dibanding tingkat yang diinginkan.",
+      "activeNodes": [
+        "ana"
+      ]
+    },
+    {
+      "label": "3. Sesuaikan Pelibatan",
+      "note": "Pusatkan kolaborasi aktif pada pemangku kepentingan berkuasa tinggi sembari menjaga kelompok berdampak rendah tetap terinformasi proporsional.",
+      "activeNodes": [
+        "plan"
+      ]
+    },
+    {
+      "label": "4. Pantau & Adaptasi",
+      "note": "Evaluasi ulang pemangku kepentingan pada gerbang fase atau perubahan besar agar suara pihak yang baru terdampak tidak pernah terlewat.",
+      "activeNodes": [
+        "mon"
+      ]
+    }
+  ]
+}
+```
 
-- Identifikasi peran bernama dengan alasan yang terikat pada keputusan, sumber daya, atau dampak.
-- Analisis kekuasaan, minat, dan kebutuhan secara terpisah, lalu tetapkan prioritas keterlibatan.
-- Sesuaikan konten, saluran, waktu, dan pemilik untuk setiap kelompok pemangku kepentingan kunci.
-- Eksekusi sesuai jadwal, tangkap umpan balik ke keputusan, dan analisis ulang di setiap gerbang.
+:::predict Di tengah penerapan CRM, penasihat hukum yang baru diangkat mengajukan keberatan terkait residensi data yang sebelumnya tidak terlacak. Langkah proses apa yang mencegah kejutan seperti ini?
+Pelihara register pemangku kepentingan sebagai artefak yang hidup. Jalankan ulang identifikasi dan analisis pemangku kepentingan pada setiap gerbang fase, pergantian kepemimpinan, penambahan vendor, atau perluasan fitur AI agar otoritas yang baru terdampak masuk ke rencana pelibatan sebelum mereka memblokir pengiriman.
+:::
 
-## Ringkasan
+:::warning Jangan menyamakan suara paling nyaring dengan dampak tertinggi
+Pemangku kepentingan yang sering mengirim surel mungkin memegang kewenangan keputusan rendah, sementara regulator atau pimpinan operasi yang diam dapat menghentikan go-live sepenuhnya. Petakan kekuasaan dan minat secara objektif, lalu tinjau tingkat pelibatan saat ini versus yang diinginkan di setiap pemeriksaan milestone.
+:::
 
-- Identifikasi berarti orang dan peran, bukan hanya organisasi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Analisis menimbang kekuasaan, minat, dan kebutuhan bersama: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Komunikasi yang disesuaikan menghormati cara setiap kelompok bekerja: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Keterlibatan dieksekusi dan disesuaikan, bukan diumumkan sekali: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan analisis pemangku kepentingan dengan keterlibatan yang disesuaikan per kelompok dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Menjaga analisis pemangku kepentingan tetap mutakhir
+
+Sebelum gerbang desain berikutnya, pastikan manajer aset perusahaan air memiliki mandat menyetujui akses ke data desain; delegasi junior yang menghadiri lokakarya awal tidak dapat menggantikan hak keputusan tersebut. Pertahankan juru bicara air serikat petani pada rute sesi malam hari dan berikan paket bukti kepada petugas kasus regulator sesuai jadwal undang-undang. Manajer program memiliki register yang diperbarui, sementara setiap pemilik pelibatan mencatat tanggapan dan kebutuhan yang belum tuntas. Paket gerbang harus memperlihatkan siapa yang meninjau tiap opsi, bukti apa yang mereka terima, dan keputusan izin atau desain mana yang masih terbuka. Jika penasihat hukum baru, kelompok pemilik lahan, atau peran operasi baru muncul, tambahkan sebelum keputusan gerbang diambil alih-alih setelah muncul gugatan.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengidentifikasi peran bernama dengan alasan yang terikat pada keputusan, sumber daya, atau dampak.
+- Menganalisis kekuasaan, minat, dan kebutuhan secara terpisah, lalu menetapkan prioritas pelibatan.
+- Menyesuaikan isi, saluran, waktu, dan pemilik bagi tiap kelompok pemangku kepentingan kunci.
+- Mengeksekusi sesuai jadwal, menyerap umpan balik ke dalam keputusan, dan menganalisis ulang di setiap gerbang.
+:::

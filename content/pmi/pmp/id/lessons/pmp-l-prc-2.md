@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-2
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: id
-title: "Mengembangkan dan mengelola lingkup: definisi dan kesepakatan"
-summary: "Definisikan lingkup proyek, peroleh kesepakatan pemangku kepentingan, dan lindungi batas yang disepakati."
+title: "Menyusun dan mengelola lingkup: definisi dan kesepakatan"
+summary: "Mendefinisikan lingkup proyek, memperoleh kesepakatan pemangku kepentingan, dan melindungi batas yang disepakati."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah grup rumah sakit menandatangani kontrak pengiriman rekam medis pasien elektronik untuk klinik rawat jalan. Pernyataan lingkup menjanjikan pendaftaran, penjadwalan, dan catatan klinis. Enam minggu memasuki tahap desain, manajer klinik meminta layar ruang tunggu, pengingat kode tagihan, dan surat rujukan otomatis, masing-masing digambarkan sebagai tambahan kecil. Pemasok memberi harga setiap butir sebagai perubahan. Sponsor bersikeras kontrak sudah mencakup apa pun yang dilakukan sistem rekam medis modern. Manajer proyek harus menyusun definisi lingkup yang cukup presisi untuk menuntaskan apa yang termasuk dan dikecualikan, memperoleh kesepakatan pemangku kepentingan yang tercatat, dan memberi setiap tambahan di kemudian hari jalur yang adil serta terlihat.
+:::
 
-Kelompok rumah sakit menandatangani kontrak untuk menyerahkan rekam pasien elektronik untuk klinik rawat jalan. Pernyataan lingkup menjanjikan registrasi, penjadwalan, dan catatan. Enam minggu dalam desain, manajer klinik meminta tampilan ruang tunggu, prompt kode penagihan, dan surat rujukan otomatis, masing masing digambarkan sebagai tambahan kecil. Pemasok menghargai masing masing sebagai perubahan. Sponsor bersikeras kontrak sudah mencakup apa pun yang dilakukan sistem rekam modern. Manajer proyek (project manager) harus menghasilkan definisi lingkup cukup tepat untuk menyelesaikan inklusi dan eksklusi, memperoleh kesepakatan pemangku kepentingan (stakeholder) tercatat, dan memberi setiap tambahan kemudian rute yang adil dan terlihat.
-
-## Hal yang perlu Anda ketahui
+## Mendefinisikan dan menyepakati lingkup proyek
 
 ### Definisi lingkup memisahkan yang termasuk, dikecualikan, dan diasumsikan
 
-**Definisi lingkup memisahkan yang termasuk, dikecualikan, dan diasumsikan**: Definisi lingkup (scope) yang dapat digunakan mendaftar apa yang akan diserahkan proyek, apa yang secara eksplisit tidak akan diserahkan, dan asumsi serta kendala yang diandalkannya. Termasuk di sini berarti registrasi, penjadwalan, dan catatan klinik dengan antarmuka bernama. Dikecualikan berarti tampilan ruang tunggu, prompt penagihan, dan surat rujukan, seberapa pun masuk akal terdengarnya. Asumsi mencakup kesiapan perangkat keras klinik dan kapasitas jaringan. Daftar yang dikecualikan melakukan lebih banyak pekerjaan daripada bagian lain mana pun, karena tambahan yang diperdebatkan selalu mengklaim jelas termasuk. Eksklusi yang disepakati tertulis mengubah argumen kemudian dari kontes ingatan menjadi pencarian. Asumsi melindungi tim ketika kondisi yang diandalkan gagal, memberi rute perubahan basis faktual alih alih pertukaran kesalahan.
+**Definisi lingkup memisahkan yang termasuk, dikecualikan, dan diasumsikan**: Definisi lingkup yang dapat dipakai mendaftar apa yang akan diserahkan proyek, apa yang secara eksplisit tidak diserahkan, serta asumsi dan batasan yang menjadi sandarannya. Termasuk di sini berarti pendaftaran, penjadwalan, dan catatan klinik beserta antarmuka bernama. Dikecualikan berarti layar ruang tunggu, pengingat kode tagihan, dan surat rujukan, betapapun wajar kedengarannya. Asumsi mencakup kesiapan perangkat keras klinik dan kapasitas jaringan. Daftar pengecualian melakukan kerja lebih besar daripada bagian lain, karena tambahan yang diperdebatkan selalu diklaim sudah jelas termasuk. Pengecualian yang disepakati tertulis mengubah argumen di kemudian hari dari adu ingatan menjadi pemeriksaan daftar. Asumsi melindungi tim ketika kondisi sandaran gagal, memberi jalur perubahan dasar faktual alih-alih saling menyalahkan.
 
-Nilailah definisi lingkup dari apakah item yang diperdebatkan dapat diselesaikan dengan pencarian dalam termasuk, dikecualikan, atau asumsi.
+Nilailah definisi lingkup dengan memeriksa apakah suatu butir yang diperdebatkan dapat diputuskan lewat pencarian di bagian termasuk, dikecualikan, atau asumsi.
 
 ### Kesepakatan berarti penerimaan tercatat oleh pemegang hak keputusan
 
-**Kesepakatan berarti penerimaan tercatat oleh pemegang hak keputusan**: Kesepakatan pemangku kepentingan bukan tepuk tangan di presentasi. Kesepakatan adalah penerimaan tercatat dari peran pemegang hak keputusan: sponsor untuk lingkup pendanaan, pemimpin klinik untuk lingkup alur kerja klinis, dan pemasok untuk lingkup pengiriman. Proyek rumah sakit mengumpulkan tanda tangan atau persetujuan tercatat terhadap versi lingkup bertanggal, dengan perbedaan dicatat dan diselesaikan dengan keputusan sponsor bila perlu. Kesepakatan pada versi lingkup satu tidak membekukan proyek; kesepakatan menetapkan baseline yang dibanding perubahan setiap berikutnya. Tanpa kesepakatan tercatat, setiap pihak membawa lingkup pribadi, dan setiap rapat desain menegosiasikan ulang batas dari ingatan. Disiplin baseline adalah yang membuat fleksibilitas kemudian aman bukan kacau.
+**Kesepakatan berarti penerimaan tercatat oleh pemegang hak keputusan**: Kesepakatan pemangku kepentingan bukanlah tepuk tangan di akhir presentasi. Kesepakatan adalah penerimaan tercatat dari peran pemegang hak keputusan: sponsor untuk lingkup pendanaan, pimpinan klinik untuk lingkup alur kerja klinis, dan pemasok untuk lingkup pengiriman. Proyek rumah sakit mengumpulkan tanda tangan atau persetujuan tercatat terhadap versi lingkup bertanggal, dengan perbedaan pendapat dicatat dan diputuskan melalui ketetapan sponsor bila perlu. Kesepakatan atas lingkup versi satu tidak membekukan proyek; ia menetapkan baseline sebagai pembanding setiap perubahan. Tanpa kesepakatan tercatat, masing-masing pihak membawa lingkup pribadi, dan setiap rapat desain menegosiasikan ulang batasnya dari ingatan. Disiplin baseline membuat keluwesan berikutnya aman alih-alih kacau.
 
-Nilailah kesepakatan dari apakah penerimaan bertanggal ada dari setiap pemegang hak keputusan untuk versi yang sama.
+Nilailah kesepakatan dengan memeriksa apakah ada penerimaan bertanggal dari setiap pemegang hak keputusan untuk versi yang sama.
 
-### Batas diuji dengan contoh konkret awal
+### Batas diuji dengan contoh konkret sejak dini
 
-**Batas diuji dengan contoh konkret awal**: Pernyataan lingkup abstrak menyembunyikan divergensi sampai pembangunan. Menguji batas dengan contoh konkret mengeksposnya pada minggu keenam bukan bulan sembilan. Manajer menelusuri setiap kelompok pemangku kepentingan melalui sepuluh item perbatasan: tampilan ruang tunggu, prompt penagihan, surat rujukan, pengingat teks pasien, dan enam lagi, mencatat masuk atau keluar untuk masing masing. Manajer klinik menemukan inklusi asumsi mereka berada dalam daftar dikecualikan sementara tanda tangan mereka masih murah didiskusikan. Pemasok menemukan daftar dikecualikan melindungi mereka dari perayapan tak dibayar. Uji contoh mengubah lingkup dari prosa menjadi model mental bersama, dan hasil amendemen pernyataan lingkup sebelum persetujuan baseline.
+**Batas diuji dengan contoh konkret sejak dini**: Pernyataan lingkup yang abstrak menyembunyikan perbedaan tafsir sampai tahap pembangunan. Menguji batas dengan contoh konkret menyingkapnya pada minggu keenam alih-alih bulan kesembilan. Manajer mengajak setiap kelompok pemangku kepentingan menelaah sepuluh butir perbatasan: layar ruang tunggu, pengingat kode tagihan, surat rujukan, pengingat SMS pasien, dan enam butir lainnya, lalu mencatat masuk atau keluar untuk masing-masing. Manajer klinik menyadari hal yang mereka kira otomatis termasuk ternyata berada di daftar pengecualian selagi tanda tangan mereka masih murah dibahas. Pemasok melihat daftar pengecualian melindungi mereka dari pelebaran lingkup tanpa bayaran. Pengujian contoh mengubah lingkup dari prosa menjadi model mental bersama, dan hasilnya menyempurnakan pernyataan lingkup sebelum persetujuan baseline.
 
-Nilailah pengujian batas dari apakah item perbatasan diklasifikasikan tertulis dengan setiap kelompok pemangku kepentingan.
+Nilailah pengujian batas dengan memeriksa apakah butir perbatasan diklasifikasikan secara tertulis bersama setiap kelompok pemangku kepentingan.
 
-### Lingkup dikelola berkelanjutan setelah kesepakatan
+### Lingkup dikelola terus-menerus setelah kesepakatan
 
-**Lingkup dikelola berkelanjutan setelah kesepakatan**: Kesepakatan memulai manajemen lingkup bukan mengakhirinya. Manajer meninjau kesesuaian lingkup di setiap gerbang desain, memeriksa permintaan baru terhadap baseline, dan merutekan tambahan sejati melalui kontrol perubahan dengan konsekuensi biaya dan jadwal dinyatakan. Permintaan di dalam batas yang disepakati berjalan sebagai pekerjaan terencana. Permintaan di luarnya menerima opsi berharga, termasuk penundaan ke fase kemudian. Melindungi batas bukan menolak perbaikan; melindungi batas adalah memastikan perbaikan bersaing adil untuk uang dan waktu alih alih masuk gratis melalui antusiasme. Baseline lingkup, log perubahan, dan peninjauan gerbang bersama menjaga proyek menyerahkan apa yang disepakati sambil tetap memungkinkannya berevolusi secara sengaja.
+**Lingkup dikelola terus-menerus setelah kesepakatan**: Kesepakatan memulai pengelolaan lingkup, bukan mengakhirinya. Manajer meninjau kesesuaian lingkup di setiap gerbang desain, memeriksa permintaan baru terhadap baseline, dan menyalurkan tambahan nyata melalui pengendalian perubahan disertai konsekuensi biaya dan jadwalnya. Permintaan di dalam batas yang disepakati berjalan sebagai pekerjaan terencana. Permintaan di luarnya menerima opsi berharga, termasuk penundaan ke fase berikutnya. Melindungi batas bukan berarti menolak perbaikan; melainkan memastikan perbaikan bersaing secara adil memperebutkan dana dan waktu alih-alih masuk gratis lewat antusiasme. Baseline lingkup, log perubahan, dan tinjauan gerbang bersama-sama menjaga proyek menyerahkan apa yang disepakati sekaligus membiarkannya berevolusi secara sadar.
 
-Nilailah manajemen dari apakah setiap permintaan baru diklasifikasikan terhadap baseline dalam satu siklus peninjauan.
+Nilailah pengelolaan dengan memeriksa apakah setiap permintaan baru diklasifikasikan terhadap baseline dalam satu siklus tinjauan.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk baseline lingkup dan catatan penerimaannya serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Mengunci persyaratan sebelum eksekusi
 
-Definisikan lingkup rekam pasien, uji batasnya dengan pemangku kepentingan, dan amankan kesepakatan tercatat.
+Definisikan lingkup rekam medis pasien, uji batasnya bersama pemangku kepentingan, dan amankan kesepakatan tercatat.
 
-1. Susun pernyataan lingkup dengan item termasuk, eksklusi eksplisit, asumsi, dan kendala dalam daftar terpisah.
-2. Bangun sepuluh contoh perbatasan dan klasifikasikan masing masing dengan pemimpin klinik, sponsor, dan pemasok secara terpisah.
-3. Amendemen pernyataan lingkup di tempat klasifikasi mengungkap kesalahpahaman bersama, dan catat alasannya.
-4. Kumpulkan penerimaan bertanggal dari sponsor, pemimpin klinik, dan pemasok terhadap satu versi lingkup bernomor.
-5. Siapkan rute perubahan lingkup: klasifikasi terhadap baseline, opsi berharga, keputusan, pembaruan baseline.
-6. Tinjau tiga permintaan tambahan pertama terhadap baseline dan catat hasil dalam log lingkup.
+1. Susun pernyataan lingkup berisi butir termasuk, pengecualian eksplisit, asumsi, dan batasan dalam daftar terpisah.
+2. Buat sepuluh contoh perbatasan dan klasifikasikan masing-masing bersama pimpinan klinik, sponsor, dan pemasok secara terpisah.
+3. Revisi pernyataan lingkup di titik klasifikasi menyingkap kesalahpahaman bersama, lalu catat alasannya.
+4. Kumpulkan penerimaan bertanggal dari sponsor, pimpinan klinik, dan pemasok terhadap satu versi lingkup bernomor.
+5. Siapkan jalur perubahan lingkup: klasifikasi terhadap baseline, opsi berharga, keputusan, pembaruan baseline.
+6. Tinjau tiga permintaan tambahan pertama terhadap baseline dan catat hasilnya di dalam log lingkup.
 
 ```text
 scope baseline v1 (extract)
@@ -58,34 +73,43 @@ acceptance: sponsor, 4 clinic leads, supplier, dated week 7
 borderline test: 10 items classified, 3 moved from assumed included to excluded
 ```
 
-Baseline mengubah argumen bulan sembilan menjadi pencarian minggu tujuh. Daftar dikecualikan adalah inti protektif: setiap tambahan populer dinamai dan dihargai keluar sebelumnya, agar permintaan sekarang masuk sebagai perubahan jujur dengan opsi. Jumlah uji perbatasan menunjukkan kesepakatan diuji pada item konkret bukan diasumsikan dari presentasi. Penerimaan tercatat dari tiga jenis pemegang hak keputusan membuat baseline dapat ditegakkan.
+Baseline tersebut mengubah perdebatan bulan kesembilan menjadi pemeriksaan daftar pada minggu ketujuh. Daftar pengecualian adalah inti pelindungnya: setiap tambahan populer sudah dinamai dan dikeluarkan harganya di muka, sehingga permintaan kini masuk sebagai perubahan jujur beserta opsi. Jumlah uji perbatasan memperlihatkan kesepakatan diuji pada butir konkret alih-alih diasumsikan dari presentasi. Penerimaan tercatat dari tiga jenis pemegang hak keputusan membuat baseline dapat ditegakkan.
 
-| Elemen lingkup | Contoh | Melindungi terhadap |
+| Elemen lingkup | Contoh | Melindungi dari |
 |---|---|---|
-| Termasuk | Modul catatan klinik | Pengiriman terlewat |
-| Dikecualikan | Surat rujukan | Pertumbuhan lingkup tak dibayar |
-| Diasumsikan | Kesiapan workstation | Kesalahan atas kondisi gagal |
+| Termasuk | Modul catatan klinik | Serahan yang terlewat |
+| Dikecualikan | Surat rujukan | Pertumbuhan lingkup tak berbayar |
+| Diasumsikan | Kesiapan stasiun kerja | Saling menyalahkan saat syarat gagal |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Lingkup hanya sebagai prosa.** Pernyataan ambigu membiarkan setiap pihak membawa versi pribadi ke pembangunan.
-- **Kesepakatan dengan tepuk tangan.** Penerimaan tak tercatat menguap pada tagihan diperdebatkan pertama.
-- **Melewatkan daftar dikecualikan.** Item tak dinamai secara default menjadi termasuk dalam pikiran setiap peminta.
-- **Pengujian batas opsional.** Divergensi yang ditemukan bulan sembilan menelan biaya sepuluh kali perbaikan minggu keenam.
-- **Menolak semua tambahan.** Batas yang tidak pernah menerima perubahan berharga mengundang perayapan koridor alih alih.
+- **Lingkup hanya berupa prosa.** Pernyataan ambigu membiarkan tiap pihak membawa versi pribadi ke tahap pembangunan.
+- **Kesepakatan lewat tepuk tangan.** Penerimaan tidak tercatat langsung menguap pada sengketa faktur pertama.
+- **Melewatkan daftar pengecualian.** Butir yang tidak dinamai otomatis dianggap termasuk di benak setiap pengusul.
+- **Pengujian batas dianggap opsional.** Perbedaan tafsir yang baru ditemukan bulan kesembilan berbiaya sepuluh kali lipat perbaikan minggu keenam.
+- **Menolak semua tambahan.** Batas yang tidak pernah menerima perubahan berharga justru mengundang pelebaran lingkup di lorong.
 
-## Fokus ujian
+:::predict Sebuah tim mulai merancang arsitektur sebelum memastikan fitur mana yang secara eksplisit berada di **luar lingkup** untuk rilis satu. Risiko apa yang langsung meningkat?
+Perluasan persyaratan tanpa batas dan asumsi pemangku kepentingan yang saling bertabrakan. Dokumentasikan pengecualian eksplisit berdampingan dengan kriteria penerimaan dan asumsi agar setiap anggota tim serta sponsor berbagi batas yang sama.
+:::
 
-- Definisikan termasuk, dikecualikan, asumsi, dan kendala sebagai daftar terpisah yang dapat diuji.
-- Uji batas dengan item perbatasan konkret dari setiap kelompok pemangku kepentingan.
-- Catat penerimaan bertanggal dari setiap pemegang hak keputusan terhadap satu versi lingkup.
-- Kelola lingkup berkelanjutan: klasifikasikan permintaan terhadap baseline dan hargai perubahan sejati.
+:::warning Keterlacakan persyaratan mencegah pekerjaan yatim
+Tautkan setiap persyaratan utama dari sasaran bisnis melalui hasil serahan, kasus uji, hingga pengesahan penerimaan. Keterlacakan menangkap kewajiban wajib yang terlewat maupun fitur berlebih (gold plating) yang tidak diminta siapa pun.
+:::
 
-## Ringkasan
+### Menyelaraskan kriteria penerimaan dengan pengguna
 
-- Definisi lingkup memisahkan yang termasuk, dikecualikan, dan diasumsikan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kesepakatan berarti penerimaan tercatat oleh pemegang hak keputusan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Batas diuji dengan contoh konkret awal: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Lingkup dikelola berkelanjutan setelah kesepakatan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan baseline lingkup dan catatan penerimaannya dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Tulis kriteria penerimaan persyaratan dalam bahasa yang dapat diamati dan diuji agar insinyur QA, pengguna akhir, dan sponsor menafsirkannya secara identik. Menyertakan kasus negatif, standar aksesibilitas, pengaman privasi, dan target kinerja sejak dini menjaga sengketa persyaratan keluar dari pengujian penerimaan akhir.
+
+### Tutup baseline lingkup sebelum desain melebar
+
+Manajer proyek memegang baseline lingkup dan log permintaan. Sponsor memegang pendanaan dan keputusan batas akhir, keempat pimpinan klinik memegang penerimaan alur kerja klinis, dan pemasok memastikan apa yang dicakup estimasi pengirimannya. Sebelum desain melangkah melewati gerbang minggu ketujuh, manajer menjalankan uji batas sepuluh butir bersama tiap kelompok pemegang hak keputusan dan mencatat setiap klasifikasi terhadap versi lingkup bernomor yang sama. Layar ruang tunggu, pengingat tagihan, surat rujukan, dan pengingat SMS tetap dikecualikan secara eksplisit pada versi satu kecuali jalur perubahan berwenang menyetujuinya. Ketidaksepakatan apa pun dicatat beserta dampaknya lalu dikirim ke sponsor untuk putusan bertanggal; kehadiran rapat atau antusiasme lisan tidak dihitung sebagai penerimaan.
+
+Paket penerimaan memuat daftar termasuk, dikecualikan, asumsi, dan batasan; sepuluh klasifikasi butir perbatasan; serta persetujuan bertanggal dari sponsor, keempat pimpinan klinik, dan pemasok. Paket juga memperlihatkan asumsi kesiapan stasiun kerja klinik yang terikat pada survei jaringan bulan Maret dan menunjuk siapa yang memverifikasinya sebelum penerapan. Untuk masing-masing dari tiga permintaan tambahan pertama, log permintaan mencatat klausul baseline yang diperiksa, apakah butir berada di dalam atau di luar lingkup, opsi jadwal dan biaya berharga saat berada di luar, pemilik keputusan, serta tanggal keputusan. Manajer proyek meninjau permintaan baru di setiap gerbang desain dan mengembalikan klasifikasi awal dalam satu siklus tinjauan. Suatu permintaan hanya boleh berjalan sebagai pekerjaan terencana apabila sesuai dengan baseline yang diterima. Tambahan nyata baru berjalan setelah persetujuan dan pembaruan baseline terkait, sehingga pemasok tidak membangun fitur tak berdana dan klinik tidak mendapati alur kerja yang hilang saat go-live.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mendefinisikan yang termasuk, dikecualikan, asumsi, dan batasan sebagai daftar terpisah yang dapat diuji.
+- Menguji batas memakai butir perbatasan konkret bersama setiap kelompok pemangku kepentingan.
+- Mencatat penerimaan bertanggal dari setiap pemegang hak keputusan terhadap satu versi lingkup.
+- Mengelola lingkup secara berkesinambungan: mengklasifikasikan permintaan terhadap baseline dan memberi harga perubahan nyata.
+:::

@@ -1,91 +1,162 @@
 ---
 id: pmp-l-prc-1
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: pl
 title: "Opracowanie zintegrowanego planu: podejście i strategia"
-summary: "Oceń potrzeby i złożoność projektu, a następnie zalec podejście predykcyjne, zwinne lub hybrydowe oraz strategię realizacji."
+summary: "Oceń potrzeby i złożoność projektu, a następnie zarekomenduj podejście predykcyjne, zwinne lub hybrydowe oraz strategię realizacji."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Muzeum narodowe otwiera trzyletni program o dwóch bardzo różnych połowach. Prace budowlane dla nowej galerii podlegają sztywnym zasadom bezpieczeństwa, sezonowym oknom pogodowym oraz terminowi zgody rady miejskiej, którego nie da się przesunąć. Ekspozycje cyfrowe przeciwnie, zależą od odkrywania przez kuratorów tego, co podoba się zwiedzającym, czego nikt nie potrafi w pełni wyspecyfikować na starcie. Sponsor prosi o jeden plan obejmujący obie połowy. Kierownik programu musi ocenić potrzeby, złożoność i skalę dla każdej połowy, zarekomendować podejście dla każdej połowy i napisać strategię realizacji, którą sponsor może zatwierdzić, zamiast wymuszać jedną metodę na pracach, które wyraźnie się różnią.
+:::
 
-Muzeum narodowe rozpoczyna trzyletni program składający się z dwóch bardzo różnych części. Prace budowlane przy nowej galerii podlegają stałym zasadom bezpieczeństwa, sezonowym oknom pogodowym i terminowi uzyskania zgody rady, którego nie można przesunąć. Wystawy cyfrowe zależą natomiast od tego, czy kuratorzy odkryją, co podoba się zwiedzającym, a tego nikt nie potrafi w pełni określić na początku. Sponsor prosi o jeden plan obejmujący obie części. Kierownik programu musi ocenić potrzeby, złożoność i skalę każdej części, zalecić podejście dla każdej z nich oraz opracować strategię realizacji, którą sponsor może zatwierdzić, zamiast narzucać jedną metodę pracom, które wyraźnie się różnią.
+## Wybór dostarczania predykcyjnego, adaptacyjnego lub hybrydowego
 
-## Co trzeba wiedzieć
+### Ocena zaczyna się od potrzeby, złożoności i zmiany
 
-### Ocena zaczyna się od potrzeb, złożoności i zmian
+**Ocena zaczyna się od potrzeby, złożoności i zmiany**: Zintegrowany plan zaczyna się od oceny tego, czego praca potrzebuje od zarządzania. Stabilne wymagania, sztywne daty zewnętrzne i wysokie konsekwencje regulacyjne wskazują na planowanie predykcyjne ze szczegółowymi liniami bazowymi. Wymagania wyłaniające się w trakcie użycia, niski koszt zmiany i częsta informacja zwrotna od interesariuszy wskazują na dostarczanie adaptacyjne w przyrostach. Złożoność ma osobne znaczenie: wiele współzależnych części wymaga dyscypliny integracji niezależnie od podejścia. Budynek muzeum potrzebuje kontroli predykcyjnej, ponieważ zgoda i okna pogodowe ustalają sekwencję. Ekspozycje cyfrowe potrzebują cykli adaptacyjnych, ponieważ reakcja zwiedzających jest specyfikacją. Zapisanie czynników oceny dla każdego komponentu zapobiega temu, by debaty o podejściu stały się konkursem mody między obozami.
 
-**Ocena zaczyna się od potrzeb, złożoności i zmian**: Zintegrowany plan rozpoczyna się od oceny tego, czego dane prace wymagają od kierownictwa. Stabilne wymagania, nieprzesuwalne terminy zewnętrzne i poważne konsekwencje regulacyjne przemawiają za planowaniem predykcyjnym ze szczegółowymi liniami bazowymi. Wymagania ujawniające się w trakcie użytkowania, niski koszt zmian i częste informacje zwrotne od interesariuszy przemawiają za adaptacyjną realizacją w przyrostach. Złożoność ma odrębne znaczenie: wiele wzajemnie zależnych elementów wymaga dyscypliny integracyjnej niezależnie od wybranego podejścia. Budowa muzeum wymaga kontroli predykcyjnej, ponieważ zgoda i okna pogodowe wyznaczają kolejność prac. Wystawy cyfrowe wymagają cykli adaptacyjnych, ponieważ ich specyfikację określa reakcja zwiedzających. Zapisywanie czynników oceny dla każdego komponentu zapobiega przekształcaniu dyskusji o podejściu w spór o chwilowe mody między obozami.
+Oceń analizę po tym, czy każdy komponent wymienia stabilność wymagań, presję zewnętrznych dat oraz konsekwencje zmiany.
 
-Ocenę uznaj za właściwą, jeśli dla każdego komponentu wymieniono stabilność wymagań, presję związaną z terminami zewnętrznymi i konsekwencje zmian.
+### Podejście rekomenduje się dla komponentu, a nie ideologii
 
-### Podejście zaleca się dla każdego komponentu, a nie według ideologii
+**Podejście rekomenduje się dla komponentu, a nie ideologii**: Rekomendowanie podejścia predykcyjnego, adaptacyjnego lub hybrydowego to decyzja projektowa podejmowana komponent po komponencie. Budowa galerii dostaje plan predykcyjny ze zbazowanym harmonogramem i kontrolą zmian. Ekspozycje cyfrowe dostają zwinne iteracje z kuratorowanym backlogiem i rytmem demonstracji. Styk między nimi, czyli zasilanie i punkty mocowania ekspozycji wewnątrz stałej bryły, dostaje traktowanie hybrydowe: daty predykcyjne dla gotowości bryły, adaptacyjne wypełnianie treścią. Dokument rekomendacji pokazuje sponsorowi rozumowanie: co jest stałe, co odkrywalne i gdzie leżą szwy. Sponsorzy zatwierdzają rozumowanie, za którym potrafią podążyć. Jedna metoda narzucona obu połowom albo zamroziłaby ekspozycje w błędnych specyfikacjach, albo rozpuściła budowę w cotygodniowej improwizacji.
 
-**Podejście zaleca się dla każdego komponentu, a nie według ideologii**: Zalecenie podejścia predykcyjnego, adaptacyjnego lub hybrydowego jest decyzją projektową podejmowaną osobno dla każdego komponentu. Budowa galerii otrzymuje plan predykcyjny z harmonogramem bazowym i kontrolą zmian. Wystawy cyfrowe są realizowane w zwinnych iteracjach, z uporządkowanym backlogiem i regularnymi demonstracjami. Interfejs między nimi, czyli zasilanie wystaw i punkty mocowania wewnątrz stałej konstrukcji, wymaga podejścia hybrydowego: predykcyjnych terminów gotowości konstrukcji oraz adaptacyjnego wypełniania jej treścią. Dokument z rekomendacją przedstawia sponsorowi uzasadnienie: co jest ustalone, co można odkryć w toku prac i gdzie znajdują się styki. Sponsorzy zatwierdzają uzasadnienie, które potrafią prześledzić. Narzucenie jednej metody obu częściom albo zamroziłoby wystawy w błędnych specyfikacjach, albo zmieniłoby budowę w cotygodniową improwizację.
+Oceń rekomendację po tym, czy komponenty stałe, odkrywalne i na styku niosą zadeklarowane podejście.
 
-Ocenę rekomendacji oprzyj na tym, czy komponenty o ustalonych wymaganiach, odkrywalne oraz stykowe mają przypisane określone podejście.
+### Strategia realizacji łączy podejście z rzeczywistością dostarczania
 
-### Strategia realizacji łączy podejście z praktyką dostarczania
+**Strategia realizacji łączy podejście z rzeczywistością dostarczania**: Strategia realizacji określa, jak praca będzie faktycznie płynąć: kto dostarcza, w jakiej kolejności, przez jakie środowiska, z jakimi dostawcami i pod jakimi punktami ładu zarządczego. Dla muzeum układa budowę bryły pod kamienie milowe zgody, prowadzi odkrywanie ekspozycji równolegle od drugiego miesiąca i wyznacza punkty kontrolne integracji tam, gdzie treść adaptacyjna spotyka predykcyjną konstrukcję. Strategia nazywa także krytyczne potrzeby informacyjne, takie jak raportowanie zrównoważonego rozwoju dla instytucji finansującej i standardy dostępności dla ekspozycji, aby wymagania te kształtowały wczesne projektowanie zamiast przychodzić jako późne ograniczenia. Bez strategii realizacji etykieta podejścia pozostaje abstrakcyjna, a zespoły improwizują połączenia decydujące o sukcesie.
 
-**Strategia realizacji łączy podejście z praktyką dostarczania**: Strategia realizacji określa, jak prace będą faktycznie przebiegać: kto je wykona, w jakiej kolejności, w jakich środowiskach, z udziałem jakich dostawców i w ramach jakich punktów nadzoru. W przypadku muzeum ustala kolejność budowy konstrukcji zgodnie z kamieniami milowymi uzyskania zgody, rozpoczyna równoległe rozpoznanie potrzeb wystaw w drugim miesiącu i wyznacza punkty kontrolne integracji, w których adaptacyjne treści spotykają się z predykcyjną konstrukcją. Strategia określa również krytyczne potrzeby informacyjne, takie jak raportowanie zrównoważonego rozwoju dla instytucji finansującej i standardy dostępności wystaw, aby wymagania te wpływały na wczesny projekt, zamiast pojawiać się później jako ograniczenia. Bez strategii realizacji nazwa podejścia pozostaje abstrakcyjna, a zespoły improwizują połączenia, od których zależy powodzenie.
+Oceń strategię po tym, czy kolejność, właściciele, punkty integracji i krytyczne potrzeby informacyjne są nazwane.
 
-Oceń strategię pod kątem tego, czy wymienia kolejność, osoby odpowiedzialne, punkty integracji i krytyczne potrzeby informacyjne.
+### Skalowanie wielkości i zależności zapobiega fałszywej precyzji
 
-### Uwzględnienie skali i zależności zapobiega pozornej precyzji
+**Skalowanie wielkości i zależności zapobiega fałszywej precyzji**: Szacunki i plany muszą odpowiadać profilowi wielkości i zależności prac. Trzyletni program z zależnościami od rady miejskiej, sieci przesyłowych i kuratorów potrzebuje skonsolidowanego planowania między podprojektami, podczas gdy dwutygodniowy prototyp ekspozycji potrzebuje jednostronicowego planu. Ocena wielkości oznacza zmapowanie zależności między komponentami, wskazanie współdzielonych zasobów i sprawdzenie, gdzie jedno opóźnienie wywołuje kaskadę. Bryła muzeum opóźnia każdą ekspozycję niezależnie od ich zwinnego postępu, więc zintegrowany plan chroni daty bryły większą rezerwą i uwagą ładu zarządczego niż jakąkolwiek pojedynczą ekspozycję. Proporcjonalność powstrzymuje małe komponenty przed niesieniem dokumentacji klasy programowej i powstrzymuje duże zależności przed chowaniem się w lekkich planach.
 
-**Uwzględnienie skali i zależności zapobiega pozornej precyzji**: Szacunki i plany muszą odpowiadać rozmiarowi prac i profilowi ich zależności. Trzyletni program zależny od rady, dostawcy mediów i kuratorów wymaga skonsolidowanego planowania podprojektów, podczas gdy dwutygodniowy prototyp wystawy potrzebuje jednostronicowego planu. Ocena skali polega na mapowaniu zależności między komponentami, identyfikowaniu współdzielonych zasobów i sprawdzaniu, gdzie opóźnienie powoduje dalsze opóźnienia. Opóźnienie konstrukcji muzeum wpływa na każdą wystawę, niezależnie od postępów jej prac zwinnych. Dlatego zintegrowany plan zapewnia terminom budowy większy zapas czasu i więcej uwagi w ramach nadzoru niż jakiejkolwiek pojedynczej wystawie. Proporcjonalność zapobiega obciążaniu małych komponentów dokumentacją typową dla programu i ukrywaniu dużych zależności w uproszczonych planach.
+Oceń skalowanie po tym, czy kaskady zależności są zmapowane, a ciężar planowania podąża za nimi.
 
-Oceń planowanie skali pod kątem tego, czy rozrysowano skutki kaskadowe zależności i dostosowano do nich wagę planowania.
+## Dopasowanie podejścia do niepewności
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o dopiero co wykonanej czynności. Otwórz ponownie zapis rekomendacji podejścia i strategii realizacji, a następnie porównaj w tych samych polach wartości sprzed decyzji, podjętą decyzję i wartości po niej. Sprawdź również trwałość zapisu, a nie tylko natychmiastowy rezultat: porozumienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy szybkim sprawdzeniu, a wyjdą na jaw podczas kolejnego przeglądu. Przyjrzyj się też powiązanym elementom. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazuje aktualną wersję. Zapisz dokładne sprawdzone źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód, a w zadaniach sytuacyjnych dowody pomagają wybrać właściwą opcję, gdy dwie brzmią użytecznie, lecz tylko jedna odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Oceń komponenty programu muzeum i naszkicuj rekomendację podejścia oraz strategii realizacji do zatwierdzenia przez sponsora.
 
-## Jak to działa w praktyce
-
-Oceń komponenty programu muzealnego i przygotuj rekomendację podejścia oraz strategii realizacji do zatwierdzenia przez sponsora.
-
-1. Dla każdego komponentu wymień stabilność wymagań, nieprzesuwalne terminy zewnętrzne, konsekwencje zmian i liczbę zależności.
-2. Zalecaj podejście predykcyjne, adaptacyjne lub hybrydowe dla każdego komponentu, podając obok rekomendacji czynniki oceny.
-3. Opracuj strategię realizacji: kolejność, osoby odpowiedzialne za dostarczenie, punkty kontrolne integracji, udział dostawców i punkty nadzoru.
-4. Wymień krytyczne wymagania informacyjne, w tym raportowanie zrównoważonego rozwoju i standardy dostępności, oraz wskaż, w którym miejscu planu każde z nich jest uwzględniane.
-5. Zmapuj zależności między komponentami i zaznacz, które opóźnienia powodują dalsze opóźnienia, a następnie odpowiednio ustal rezerwy i zakres przeglądów.
-6. Przedstaw rekomendację jako krótką notatkę decyzyjną zawierającą opcje, uzasadnienie i decyzję oczekiwaną od sponsora.
+1. Dla każdego komponentu wypisz stabilność wymagań, sztywne daty zewnętrzne, konsekwencje zmiany i liczbę zależności.
+2. Zarekomenduj podejście predykcyjne, adaptacyjne lub hybrydowe dla każdego komponentu z podanymi obok czynnikami oceny.
+3. Napisz strategię realizacji: kolejność, właściciele dostaw, punkty integracji, udział dostawców oraz punkty ładu zarządczego.
+4. Wymień krytyczne wymagania informacyjne, w tym raportowanie zrównoważonego rozwoju i standardy dostępności, oraz miejsce wejścia każdego z nich do planu.
+5. Zmapuj zależności między komponentami i zaznacz, które opóźnienia tworzą kaskady, a następnie ustaw odpowiednio rezerwę i wagę przeglądów.
+6. Przedstaw rekomendację jako krótki dokument decyzyjny z wariantami, uzasadnieniem i wnioskowaną decyzją sponsora.
 
 ```text
-rekomendacja podejścia (wyciąg)
-budowa galerii: predykcyjne, zgoda i okna pogodowe ustalone, harmonogram bazowy
-wystawy dla zwiedzających: adaptacyjne, backlog i demonstracja co 3 tygodnie
-zasilanie i mocowania wystaw: hybrydowe, terminy konstrukcji predykcyjne, dopasowanie adaptacyjne
-krytyczne informacje: kwartalny raport zrównoważonego rozwoju, standard dostępności EN 301 549
-punkty kontrolne integracji: gotowość konstrukcji w 14. miesiącu, dopasowanie wystaw od 15. do 20. miesiąca
+approach recommendation (extract)
+gallery build: predictive, consent + weather windows fixed, baseline schedule
+visitor exhibits: adaptive, backlog + demo every 3 weeks
+exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
+critical info: sustainability report quarterly, accessibility standard EN 301 549
+integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
 ```
 
-Rekomendacja zyskuje akceptację sponsora, ponieważ uzasadnienie jest widoczne dla każdego komponentu. Hybrydowy styk przy zasilaniu i mocowaniach to miejsce, w którym wiele programów po cichu zawodzi, ponieważ każda ze stron zakłada, że za interfejs odpowiada druga. Nazwanie go osobnym komponentem i przypisanie obu dyscyplin zapobiega tej luce. Uwzględnienie krytycznych informacji wciąga zrównoważony rozwój i dostępność do planowania już w pierwszym miesiącu, zamiast odkrywać je dopiero podczas audytu.
+Rekomendacja zyskuje zatwierdzenie sponsora, ponieważ rozumowanie jest widoczne dla każdego komponentu. Szew hybrydowy przy zasilaniu i mocowaniach jest miejscem, gdzie większość programów zawodzi po cichu, ponieważ każda strona zakłada, że druga jest właścicielem styku. Nazwanie go osobnym komponentem z przypisanymi obiema dyscyplinami zapobiega tej luce. Wiersz krytycznych informacji wciąga zrównoważony rozwój i dostępność do planowania w pierwszym miesiącu zamiast odkrywania ich na audycie.
 
-| Komponent | Podejście | Czynnik decydujący |
+| Komponent | Podejście | Czynnik rozstrzygający |
 |---|---|---|
-| Budowa galerii | Predykcyjne | Ustalone terminy zgody i okna pogodowe |
-| Wystawy cyfrowe | Adaptacyjne | Specyfikację określa reakcja zwiedzających |
-| Zasilanie i mocowania | Hybrydowe | Stała konstrukcja, adaptacyjna treść |
+| Budowa galerii | Predykcyjne | Sztywne okna zgody i pogody |
+| Ekspozycje cyfrowe | Adaptacyjne | Reakcja zwiedzających jest specyfikacją |
+| Zasilanie i mocowania | Hybrydowe | Stała bryła, adaptacyjna treść |
 
-## Częste pułapki
+## Pułapki realizacyjne do obserwacji
 
-- **Jedna metoda dla całego programu.** Wtłoczenie prac o ustalonym i odkrywalnym zakresie w jedno podejście zawodzi na obu krańcach.
-- **Wybór podejścia pod wpływem mody.** Lojalność wobec danego obozu zastępuje czynniki oceny, a sponsor nie widzi uzasadnienia, które mógłby zatwierdzić.
-- **Pominięcie strategii realizacji.** Sama etykieta podejścia bez kolejności i osób odpowiedzialnych pozostawia integrację improwizacji.
-- **Zbyt późne uwzględnienie krytycznych informacji.** Odkrycie wymagań dotyczących zrównoważonego rozwoju i dostępności podczas audytu wymusza kosztowne przeprojektowanie.
-- **Ignorowanie kaskadowych skutków zależności.** Opóźnienie konstrukcji po cichu unieważnia plan każdej zależnej od niej wystawy.
+- **Jedna metoda dla całego programu.** Prace stałe i odkrywalne wciśnięte w jedno podejście zawodzą na obu końcach.
+- **Wybór podejścia według mody.** Lojalność wobec obozu zastępuje czynniki oceny, a sponsor nie widzi rozumowania do zatwierdzenia.
+- **Pominięcie strategii realizacji.** Etykieta podejścia bez kolejności i właścicieli zostawia integrację improwizacji.
+- **Późne informacje krytyczne.** Zrównoważony rozwój i dostępność odkryte na audycie wymuszają drogie przeprojektowanie.
+- **Ignorowanie kaskad zależności.** Opóźniona bryła po cichu unieważnia plan każdej zależnej ekspozycji.
 
-## Na egzaminie
+```oca-lab
+{
+  "id": "pmp-l-prc-1-approach-selection",
+  "type": "branch",
+  "title": "Wybór dostarczania predykcyjnego, adaptacyjnego lub hybrydowego",
+  "prompt": "Dopasuj podejście dostarczania projektu do pewności wymagań i ograniczeń regulacyjnych.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Projekt budowy mostu ma sztywne przepisy bezpieczeństwa, dobrze poznane specyfikacje inżynieryjne i wysoki koszt późnych poprawek. Które podejście pasuje najlepiej?",
+      "choices": [
+        {
+          "label": "Predykcyjne (kaskadowe) z bramkowanymi akceptacjami faz",
+          "next": "d2",
+          "verdict": "best",
+          "outcome": "Odpowiada niskiej niepewności",
+          "explain": "Dobrze zdefiniowane prace o dużych wymaganiach zgodności i kosztownych późnych zmianach pasują do planowania predykcyjnego."
+        },
+        {
+          "label": "Czysto adaptacyjne bez wstępnej linii bazowej projektu",
+          "verdict": "avoid",
+          "outcome": "Wysokie ryzyko poprawek i bezpieczeństwa",
+          "explain": "Pominięcie wstępnych specyfikacji konstrukcyjnych zaprasza niebezpieczne i kosztowne zmiany."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Bank korporacyjny modernizuje aplikację mobilną (ewoluujący UX) przy integracji z głównym rejestrem podlegającym sztywnym kwartalnym audytom regulacyjnym. Które podejście pasuje najlepiej?",
+      "choices": [
+        {
+          "label": "Hybrydowe: iteracyjne sprinty zwinne dla UX, bramki predykcyjne dla wydań zgodności",
+          "verdict": "best",
+          "outcome": "Równoważy szybkość i kontrolę",
+          "explain": "Dostosowanie hybrydowe stosuje zwinne uczenie tam, gdzie niepewność jest wysoka, oraz ład predykcyjny tam, gdzie regulacje wymagają sztywnych bramek."
+        },
+        {
+          "label": "Wtłoczyć cały program w sztywne roczne bramki fazowe",
+          "verdict": "avoid",
+          "outcome": "Traci informację zwrotną klientów",
+          "explain": "Zamknięcie mobilnego UX na rok z góry ignoruje ewoluujące potrzeby użytkowników."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Oceniaj stabilność, presję terminów, konsekwencje i zależności osobno dla każdego komponentu.
-- Zalecaj dla każdego komponentu podejście predykcyjne, adaptacyjne lub hybrydowe i uzasadniaj wybór.
-- Opracuj strategię realizacji określającą kolejność, osoby odpowiedzialne, punkty integracji i krytyczne informacje.
-- Dostosowuj intensywność planowania do skali i ryzyka skutków kaskadowych, a nie do widoczności komponentu.
+:::predict Sponsor żąda sztywnej całościowej daty dostarczenia dla zupełnie nowego produktu badawczego AI, którego wymagania użytkowników nadal zmieniają się co tydzień. Jaką wskazówkę planistyczną powinien przedstawić kierownik projektu?
+Wyjaśnij kompromis przejrzyście: zastosuj iteracyjne lub hybrydowe przyrosty odkrywcze z kamieniami milowymi ograniczonymi czasowo oraz regularną zmianą priorytetów, aby wczesne odkrycia zmniejszyły niepewność przed zamknięciem długoterminowych zobowiązań.
+:::
 
-## Podsumowanie
+:::warning Dopasuj metodykę do cech projektu, a nie z przyzwyczajenia
+Wybieranie agile tylko dlatego, że brzmi nowocześnie (albo podejścia predykcyjnego tylko dlatego, że istnieją szablony) podważa dostarczanie. Dopasuj rytm, głębokość dokumentacji oraz bramki ładu zarządczego do stabilności wymagań, kontroli regulacyjnej i kosztu zmiany.
+:::
 
-- Ocena zaczyna się od potrzeb, złożoności i zmian: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Podejście zaleca się dla każdego komponentu, a nie według ideologii: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Strategia realizacji łączy podejście z praktyką dostarczania: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Uwzględnienie skali i zależności zapobiega pozornej precyzji: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Opracuj rekomendację podejścia i strategię realizacji w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która jedynie sprawia wrażenie aktywności.
+### Złożenie strategii na poziomie komponentów do zatwierdzenia przez sponsora
+
+Rekomendacja kierownika programu polega na zbazowaniu bryły galerii predykcyjnie oraz prowadzeniu ekspozycji dla zwiedzających adaptacyjnie, z planem hybrydowym dla zasilania i styków mocowania. Ten wybór wynika z dowodów, a nie z preferencji metody: zgoda rady miejskiej i sezonowa pogoda ograniczają sekwencję bryły; reakcje zwiedzających nie są poznawalne, dopóki ludzie nie skorzystają z ekspozycji; a fizyczny interfejs musi być gotowy, zanim będzie można zainstalować adaptacyjną treść. Interfejs jest zatem nazwanym komponentem prac z właścicielami ze strony budownictwa i technologii kuratorskiej, a nie założeniem ukrytym między dwoma planami.
+
+Sponsor jest właścicielem zatwierdzenia zintegrowanej strategii i dokumentu decyzyjnego. Kierownik budowy jest właścicielem prognozy bryły i raportuje, czy zgoda oraz okno pogodowe nadal wspierają punkt kontrolny gotowości bryły w 14. miesiącu. Lider produktowy kuratorów jest właścicielem backlogu ekspozycji i demonstracji co trzy tygodnie. Lider integracji jest właścicielem zapisu decyzji dla zasilania i mocowań, potwierdzając predykcyjne daty gotowości bryły przy jednoczesnym dopuszczeniu adaptacyjnych decyzji montażowych w miesiącach od 15 do 20. Poślizg gotowości bryły raportuje się jako zależność wpływającą na instalację ekspozycji, a nie jedynie jako odchylenie budowlane.
+
+Kierownik programu wyznacza comiesięczny przegląd integracji i zapisuje dowody: status zgody, prognozę bryły, nierozstrzygnięte decyzje interfejsowe, weryfikację dostępności wobec normy EN 301 549 oraz kwartalny raport zrównoważonego rozwoju dla instytucji finansującej. Dostępność sprawdza się podczas projektowania ekspozycji i na każdej demonstracji, a nie odkłada na audyt. Dane o zrównoważonym rozwoju mają nazwane źródło oraz właściciela raportowania na koniec kwartału. Jeśli wymagana decyzja interfejsowa jest nadal otwarta na bramce 14. miesiąca, sponsor przegląda warianty takie jak zmiana kolejności instalacji lub wstrzymanie objętej ekspozycji, z określonymi skutkami dla harmonogramu i wartości dla zwiedzających. Zespół nie ukrywa tej niepewności pod jednym zielonym statusem programu.
+
+Strategia zostaje zaakceptowana dopiero wtedy, gdy sponsor zatwierdzi podejścia dla komponentów, właścicieli, punkty kontrolne integracji, krytyczne potrzeby informacyjne oraz ścieżkę eskalacji dla poślizgu zależności. Zapis odróżnia zbazowane daty bryły i pułap budżetu od ewoluującego backlogu ekspozycji. Ta granica umożliwia odkrywanie bez sugerowania, że zatwierdzenia regulacyjne albo zobowiązania dostawców również są elastyczne. Na każdej trzytygodniowej demonstracji lider kuratorski aktualizuje backlog na podstawie dowodów od zwiedzających; na każdym comiesięcznym przeglądzie integracji sponsor widzi, czy stała bryła i zmieniające się prace ekspozycyjne nadal spotykają się na zaplanowanym szwie.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Oceniać stabilność, presję dat, konsekwencje i zależności dla każdego komponentu.
+- Rekomendować podejście predykcyjne, adaptacyjne lub hybrydowe dla komponentu z podanym uzasadnieniem.
+- Napisać strategię realizacji wskazującą kolejność, właścicieli, punkty integracji i informacje krytyczne.
+- Skalować ciężar planowania do wielkości i ryzyka kaskad, a nie do widoczności komponentu.
+:::
