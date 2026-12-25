@@ -1,91 +1,111 @@
 ---
 id: pmp-l-ppl-5
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-5]
 lang: id
 title: "Menyelaraskan ekspektasi pemangku kepentingan"
-summary: "Kategorikan pemangku kepentingan, kemukakan ekspektasi mereka, dan selaraskan melalui diskusi terfasilitasi."
+summary: "Mengkategorikan pemangku kepentingan, memunculkan ekspektasi mereka, dan menyelaraskannya melalui diskusi terfasilitasi."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah perusahaan logistik mengganti sistem manajemen gudangnya di lima depo. Kantor pusat mengharapkan satu proses standar di semua tempat. Manajer depo mengharapkan variasi lokal tetap dipertahankan. Pengemudi mengharapkan langkah pada perangkat genggam berkurang. Keuangan mengharapkan penghematan lisensi pada tahun pertama. Setiap ekspektasi masuk akal secara terpisah, namun semuanya tidak dapat dipenuhi penuh secara bersamaan. Manajer proyek mengganti kotak saran dengan kategorisasi terstruktur, lokakarya ekspektasi terfasilitasi di dua depo, dan satu register ekspektasi yang memasangkan setiap ekspektasi dengan respons disepakati serta pemiliknya, sehingga konflik muncul selagi pilihan desain masih murah.
+:::
 
-Sebuah perusahaan logistik mengganti sistem manajemen gudang di lima depot. Kantor pusat mengharapkan satu proses standar di mana mana. Manajer depot mengharapkan variasi lokal bertahan. Pengemudi mengharapkan langkah perangkat genggam lebih sedikit. Keuangan mengharapkan penghematan lisensi pada tahun pertama. Setiap ekspektasi masuk akal sendiri, dan bersama mereka tidak dapat semuanya dipenuhi penuh. Manajer proyek (project manager) mengganti kotak saran dengan kategorisasi terstruktur, lokakarya ekspektasi terfasilitasi di dua depot, dan register ekspektasi tunggal yang memasangkan setiap ekspektasi dengan respons yang disepakati dan pemilik, agar konflik muncul saat pilihan desain masih murah.
+## Menyelaraskan ekspektasi pemangku kepentingan yang beragam
 
-## Hal yang perlu Anda ketahui
+### Kategorisasi membuat pengelolaan ekspektasi dapat dikerjakan
 
-### Kategorisasi membuat pekerjaan ekspektasi dapat dikelola
+**Kategorisasi membuat pengelolaan ekspektasi dapat dikerjakan**: Pemangku kepentingan dengan hak keputusan, dampak, dan kekhawatiran yang serupa dapat ditangani sebagai satu kategori dengan pendekatan pelibatan bersama. Proyek logistik memilah orang ke dalam operasi depo, pemilik proses kantor pusat, pengemudi, keuangan, dan dukungan sistem, lalu berdialog dengan tiap kategori alih-alih mengejar empat puluh opini individu. Kategorisasi juga menyingkap suara yang terlewat: dukungan sistem tidak muncul di daftar awal mana pun, padahal merekalah yang mewarisi setiap variasi proses yang disetujui kantor pusat. Kategori adalah alat kerja, bukan birokrasi. Kategori membantu manajer menyiapkan bukti yang tepat untuk ruangan yang tepat, membandingkan rangkaian ekspektasi antar kelompok, dan menyadari saat dua kategori menginginkan hasil yang saling meniadakan sebelum kontrak mengunci konflik tersebut.
 
-**Kategorisasi membuat pekerjaan ekspektasi dapat dikelola**: Pemangku kepentingan (stakeholder) dengan hak keputusan, dampak, dan kekhawatiran serupa dapat ditangani sebagai kategori dengan pendekatan keterlibatan bersama. Proyek logistik menyortir orang menjadi operasi depot, pemilik proses kantor pusat, pengemudi, keuangan, dan dukungan sistem, lalu berdialog dengan setiap kategori alih alih mengejar empat puluh opini individu. Kategorisasi juga mengekspos suara yang hilang: dukungan sistem muncul di daftar awal mana pun, namun mereka mewarisi setiap variasi proses yang disetujui kantor pusat. Kategori adalah alat kerja, bukan birokrasi. Kategori memungkinkan manajer menyiapkan bukti yang tepat untuk ruang yang tepat, membandingkan set ekspektasi antar kelompok, dan memperhatikan ketika dua kategori menginginkan hasil saling eksklusif sebelum kontrak mengkodekan konfliknya.
+Nilailah kategorisasi dengan memeriksa apakah tiap kategori berbagi hak keputusan dan kekhawatiran yang membenarkan satu pendekatan pelibatan.
 
-Nilailah kategorisasi dari apakah setiap kategori berbagi hak keputusan dan kekhawatiran yang membenarkan satu pendekatan keterlibatan.
+### Ekspektasi harus diidentifikasi dalam istilah perilaku yang teruji
 
-### Ekspektasi harus diidentifikasi dalam istilah perilaku
+**Ekspektasi harus diidentifikasi dalam istilah perilaku yang teruji**: Ekspektasi yang kabur tidak dapat diselaraskan. Pengemudi berkata pekerjaan perangkat harus lebih mudah baru berguna setelah diterjemahkan ke istilah yang dapat diamati: kurang dari dua belas pemindaian per palet, tidak ada pengetikan ulang nomor kendaraan, nada konfirmasi muncul dalam satu detik. Keuangan mengharapkan penghematan menjadi hitungan lisensi bertanggal dan syarat konsolidasi depo. Manajer mewawancarai tiap kategori, mencatat ekspektasi dalam bahasa yang dapat diuji, lalu membacakannya ulang untuk konfirmasi. Rumusan perilaku juga menyingkap konflik tersembunyi sejak dini: proses standar kantor pusat dan variasi lokal depo keduanya terdengar wajar sampai masing-masing ditulis sebagai aturan konkret untuk langkah penerimaan barang yang sama.
 
-**Ekspektasi harus diidentifikasi dalam istilah perilaku**: Ekspektasi samar tidak dapat diselaraskan. Pengemudi mengatakan pekerjaan perangkat harus lebih mudah menjadi berguna hanya ketika diterjemahkan ke istilah teramati: kurang dari dua belas pemindaian per palet, tanpa mengetik ulang registrasi kendaraan, nada konfirmasi dalam satu detik. Keuangan mengharapkan penghematan menjadi jumlah lisensi bertanggal dan kondisi konsolidasi depot. Manajer mewawancarai setiap kategori, mencatat ekspektasi dalam bahasa dapat diuji, dan membacakannya kembali untuk konfirmasi. Rumusan perilaku juga mengungkap konflik tersembunyi awal: proses standar kantor pusat dan variasi lokal depot keduanya terdengar masuk akal sampai masing masing ditulis sebagai aturan konkret untuk langkah penerimaan yang sama.
+Nilailah ekspektasi dengan memeriksa apakah dua orang di ruangan sepakat mengenai bukti apa yang membuktikan ekspektasi itu terpenuhi.
 
-Nilailah ekspektasi dari apakah dua orang di ruangan sepakat tentang bukti apa yang akan membuktikan terpenuhi.
+### Fasilitasi menyelaraskan ekspektasi lebih cepat daripada sirkulasi draf
 
-### Fasilitasi menyelaraskan ekspektasi lebih cepat daripada sirkulasi
+**Fasilitasi menyelaraskan ekspektasi lebih cepat daripada sirkulasi draf**: Mengedarkan draf standar untuk dikomentari hanya mengumpulkan keberatan terkotak-kotak yang tidak pernah dilihat bersama. Diskusi terfasilitasi mempertemukan ekspektasi yang bertabrakan di satu ruangan, di atas satu dinding, dengan manajer proyek menengahi menuju keputusan. Pada lokakarya depo pertama, langkah standar kantor pusat dan variasi penerimaan depo digambar pada peta proses yang sama, dan kelompok menegosiasikan langkah mana yang benar-benar butuh variasi karena tata letak fisik. Hasilnya, inti standar dengan tiga varian lokal yang disahkan, memenuhi roh kedua ekspektasi. Fasilitasi memakan satu hari. Negosiasi surel berantai atas konflik yang sama memakan satu bulan dan menyisakan rasa kesal.
 
-**Fasilitasi menyelaraskan ekspektasi lebih cepat daripada sirkulasi**: Mengirim draf standar untuk komentar mengumpulkan keberatan silo yang tidak dilihat bersama oleh siapa pun. Diskusi terfasilitasi menempatkan ekspektasi yang bertentangan dalam satu ruang, di satu dinding, dengan manajer proyek arbitrase menuju keputusan. Pada lokakarya depot pertama, langkah standar kantor pusat dan variasi penerimaan depot keduanya digambar pada peta proses yang sama, dan kelompok menegosiasikan langkah mana yang sungguh sungguh membutuhkan variasi karena alasan tata letak fisik. Hasilnya, inti standar dengan tiga varian lokal yang disahkan, memuaskan semangat kedua ekspektasi. Fasilitasi menelan biaya sehari. Negosiasi surel serial atas konflik yang sama menelan biaya sebulan dan meninggalkan kebencian di belakangnya.
+Nilailah fasilitasi dengan memeriksa apakah ekspektasi yang bertentangan dinegosiasikan tatap muka dan hasilnya dicatat hari itu juga.
 
-Nilailah fasilitasi dari apakah ekspektasi yang bertentangan dinegosiasikan tatap muka dan dicatat hari itu juga.
+### Pendampingan dan pensponsoran memperkuat penyelarasan
 
-### Mentoring dan sponsor mengonsolidasikan keselarasan
+**Pendampingan dan pensponsoran memperkuat penyelarasan**: Penyelarasan meluntur apabila kelompok yang didengar mencakup pihak yang pemahamannya masih berkembang. Mengatur kesempatan pendampingan (mentoring), memasangkan penggerak depo dengan pemilik proses selama desain, dan menindaklanjuti wawasan pendampingan menjaga ekspektasi tetap berpijak pada realitas operasional. Seorang penggerak depo yang mendampingi analis kantor pusat saat puncak penerimaan mencegah lahirnya standar yang gagal setiap bulan November. Manajer proyek memperlakukan pendampingan sebagai pemeliharaan ekspektasi: relasi kerja membawa posisi yang disepakati ke dalam rutinitas harian setelah lokakarya usai. Menindaklanjuti hasil pendampingan juga memberi sinyal bahwa pengetahuan pemangku kepentingan benar-benar mengubah keputusan, dorongan terkuat agar pemangku kepentingan terus menyumbangkan ekspektasi yang jujur.
 
-**Mentoring dan sponsor mengonsolidasikan keselarasan**: Keselarasan meluruh ketika kelompok yang didengar mencakup orang yang pemahamannya masih terbentuk. Mengorganisasi peluang mentoring, memasangkan juara depot dengan pemilik proses selama desain, dan bertindak atas wawasan mentoring menjaga ekspektasi berakar pada kenyataan operasional. Juara depot yang menjadi mentor bagi analis kantor pusat tentang puncak penerimaan mencegah standar yang gagal setiap November. Manajer proyek memperlakukan mentoring sebagai pemeliharaan ekspektasi: hubungan membawa posisi yang disepakati ke pekerjaan harian setelah lokakarya berakhir. Bertindak atas peluang mentoring juga menandakan bahwa pengetahuan pemangku kepentingan mengubah keputusan, yang merupakan insentif terkuat bagi pemangku kepentingan untuk terus berkontribusi ekspektasi jujur.
+Nilailah pendampingan dengan memeriksa apakah pengetahuan pemangku kepentingan terlihat nyata mengubah suatu keputusan desain dalam bulan berikutnya.
 
-Nilailah mentoring dari apakah pengetahuan pemangku kepentingan secara terlihat mengubah keputusan desain dalam sebulan berikutnya.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk register ekspektasi dan hasil lokakarya serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Menyelesaikan prioritas yang bersaing secara eksplisit
 
-## Cara kerja dalam praktik
+Jalankan penyelarasan ekspektasi untuk penggantian sistem gudang di kelima depo.
 
-Jalankan penyelarasan ekspektasi untuk penggantian sistem gudang di kelima depot.
-
-1. Kategorikan pemangku kepentingan berdasarkan hak keputusan, dampak, dan kekhawatiran, dan periksa daftar kategori untuk suara yang hilang.
-2. Wawancarai setiap kategori dan tulis ulang setiap ekspektasi dalam bahasa perilaku yang dapat diuji, lalu bacakan kembali untuk konfirmasi.
-3. Jalankan lokakarya terfasilitasi di dua depot pertama dengan ekspektasi yang bertentangan digambar pada satu peta proses bersama.
-4. Catat posisi yang dinegosiasikan per ekspektasi: terima, adaptasikan, atau tolak dengan alasan dan pemilik dalam register.
-5. Pasangkan juara depot dengan pemilik proses kantor pusat untuk fase desain dan catat keputusan yang diubah mentoring mereka.
-6. Tinjau kembali register di setiap penerapan depot dan catat penyimpangan ekspektasi sebelum menjadi resistensi.
+1. Kategorikan pemangku kepentingan menurut hak keputusan, dampak, dan kekhawatiran, lalu periksa daftar kategori untuk suara yang terlewat.
+2. Wawancarai tiap kategori dan tulis ulang setiap ekspektasi dalam bahasa perilaku yang dapat diuji, lalu bacakan kembali untuk konfirmasi.
+3. Gelar lokakarya terfasilitasi di dua depo pertama dengan ekspektasi yang bertentangan digambar di satu peta proses bersama.
+4. Catat posisi hasil negosiasi per ekspektasi: terima, adaptasi, atau tolak beserta alasan dan pemiliknya dalam register.
+5. Pasangkan penggerak depo dengan pemilik proses kantor pusat selama fase desain dan catat keputusan yang berubah berkat pendampingan mereka.
+6. Tinjau ulang register pada setiap penerapan depo dan catat pergeseran ekspektasi sebelum berubah menjadi resistensi.
 
 ```text
 expectations register (extract)
 HQ standard process: core steps identical at all depots, owner process lead
 depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
+driver expectation: under 12 scans per pallet, no retyping of registration
 finance: licence count down by month 12, condition depot consolidation
 status: variants agreed in workshop day 4, mentoring pairs active
 ```
 
-Register mengubah empat harapan masuk akal tetapi bersaing menjadi posisi bertanggal dan dimiliki. Rumusan varian yang disahkan penting: variasi bertahan di tempat tata letak membutuhkannya, di dalam standar yang dapat diaudit kantor pusat. Ekspektasi pengemudi sekarang terukur pada perangkat, agar pengujian penerimaan dapat membuktikannya. Pasangan mentoring menjaga standar yang disepakati tetap jujur terhadap puncak musiman yang belum pernah dikerjakan tim desain.
+Register ini mengubah empat harapan yang masuk akal tetapi saling bersaing menjadi posisi bertanggal dan berpemilik. Rumusan varian yang disahkan itu penting: variasi tetap hidup di tempat tata letak menuntutnya, di dalam standar yang tetap dapat diaudit kantor pusat. Ekspektasi pengemudi kini terukur pada perangkat, sehingga pengujian penerimaan dapat membuktikannya. Pasangan pendamping menjaga standar yang disepakati tetap jujur menghadapi puncak musiman yang belum pernah dialami tim desain.
 
 | Kategori | Ekspektasi inti | Respons yang disepakati |
 |---|---|---|
 | Kantor pusat | Satu inti standar | Inti standar diadopsi |
-| Depot | Kebutuhan tata letak lokal | 3 varian disahkan |
+| Depo | Kebutuhan tata letak lokal | 3 varian disahkan |
 | Pengemudi | Langkah perangkat lebih sedikit | Batas 12 pemindaian dalam desain |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Mengumpulkan ekspektasi melalui kotak saran.** Komentar silo tidak pernah saling berhadapan, dan konflik tiba di tahap kontrak.
-- **Menerima rumusan ekspektasi samar.** Lebih mudah dan lebih baik tidak dapat diuji, jadi kekecewaan terjamin dan tanpa kesalahan.
-- **Mengedarkan draf alih alih memfasilitasi.** Surel serial menukar posisi tanpa pernah membangun peta bersama.
-- **Melewatkan kategori diam.** Tim dukungan yang absen dari daftar mewarisi variasi yang tidak pernah mereka setujui untuk diserap.
-- **Membiarkan keselarasan meluruh setelah lokakarya.** Tanpa mentoring dan peninjauan register, ekspektasi lama diam diam menegaskan diri kembali.
+- **Mengumpulkan ekspektasi lewat kotak saran.** Komentar terpisah tidak pernah saling berhadapan, dan konflik baru tiba di tahap kontrak.
+- **Menerima rumusan ekspektasi yang kabur.** Lebih mudah dan lebih baik tidak dapat diuji, sehingga kekecewaan pasti datang tanpa pemilik yang jelas.
+- **Mengedarkan draf alih-alih memfasilitasi.** Surel berantai menukar posisi tanpa pernah membangun peta bersama.
+- **Melewatkan kategori yang diam.** Tim dukungan yang absen dari daftar mewarisi variasi yang tidak pernah mereka setujui untuk ditanggung.
+- **Membiarkan penyelarasan meluntur setelah lokakarya.** Tanpa pendampingan dan tinjauan register, ekspektasi lama diam-diam muncul kembali.
 
-## Fokus ujian
+:::predict Pemasaran menginginkan peluncuran beta segera demi visibilitas, sementara Keamanan menuntut dua minggu tambahan uji penetrasi pada alur data pelanggan. Bagaimana Anda menyelaraskan ekspektasi?
+Fasilitasi tinjauan pertukaran bersama yang membandingkan nilai bisnis, paparan regulasi, dan opsi peluncuran (misalnya merilis demo baca-saja tanpa PII tepat waktu sambil mengamankan alur kerja penuh sebelum rilis umum). Eskalasi konflik toleransi yang belum terselesaikan kepada sponsor beserta rekomendasi tertulis.
+:::
 
-- Kategorikan pemangku kepentingan berdasarkan hak, dampak, dan kekhawatiran sebelum mengumpulkan ekspektasi.
-- Tulis ulang setiap ekspektasi dalam bahasa perilaku yang dapat diuji dan konfirmasi dengan kelompok.
-- Fasilitasi ekspektasi yang bertentangan tatap muka pada satu artefak bersama, dan catat hasil hari itu juga.
-- Gunakan pasangan mentoring untuk menjaga ekspektasi yang disepakati berakar pada kenyataan operasional.
+:::warning Catat penyelarasan secara tertulis dengan istilah terukur
+Ungkapan seperti "peluncuran cepat" atau "keandalan tinggi" bermakna berbeda bagi tiap departemen. Terjemahkan setiap ekspektasi yang disepakati menjadi kriteria penerimaan konkret, target layanan, dan pengecualian eksplisit yang tercatat di dalam charter proyek, backlog, atau rencana pemangku kepentingan.
+:::
 
-## Ringkasan
+### Menavigasi prioritas antar departemen yang bersaing
 
-- Kategorisasi membuat pekerjaan ekspektasi dapat dikelola: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Ekspektasi harus diidentifikasi dalam istilah perilaku: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Fasilitasi menyelaraskan ekspektasi lebih cepat daripada sirkulasi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Mentoring dan sponsor mengonsolidasikan keselarasan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan register ekspektasi dan hasil lokakarya dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Ketika dua unit bisnis meminta hasil yang saling meniadakan, pertemukan kedua pimpinan di sekitar charter proyek yang disetujui dan kriteria nilai bisnis yang terukur. Memfasilitasi pertukaran yang terlihat mencegah kesepakatan sampingan pribadi yang kelak mematahkan jadwal pengiriman, mengikis kepercayaan sponsor, atau memaksa pengerjaan ulang mendadak tanpa anggaran.
+
+Gunakan lokakarya desain dua depo sebagai pemeriksaan penerimaan sebelum kontrak mengunci alur kerja. Pimpinan proses memiliki inti standar; manajer depo memastikan bahwa ketiga varian tata letak yang terdaftar mencakup kendala nyata mereka; dan perwakilan pengemudi memeriksa batas dua belas pemindaian serta aturan tanpa pengetikan ulang terhadap satu tugas palet. Keuangan memiliki ukuran lisensi bulan kedua belas dan mengonfirmasi apakah konsolidasi depo merupakan asumsi atau keputusan yang sudah disetujui. Catat tiap hasil dalam register ekspektasi, termasuk pengecualian apa pun beserta pemiliknya. Jika salah satu depo percontohan membutuhkan varian tata letak keempat atau pengemudi melampaui batas pemindaian, buka kembali desain bersama kategori terdampak sebelum pengadaan. Pasangan pendamping kemudian menguji apakah kesepakatan tertulis itu tetap cocok dengan giliran kerja musiman, bukan sekadar contoh di ruang lokakarya.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengkategorikan pemangku kepentingan menurut hak, dampak, dan kekhawatiran sebelum mengumpulkan ekspektasi.
+- Menulis ulang setiap ekspektasi dalam bahasa perilaku yang dapat diuji lalu mengonfirmasinya dengan kelompok.
+- Memfasilitasi ekspektasi yang bertentangan secara tatap muka di satu artefak bersama, lalu mencatat hasilnya hari itu.
+- Memanfaatkan pasangan pendamping agar ekspektasi yang disepakati tetap berpijak pada realitas operasi.
+:::

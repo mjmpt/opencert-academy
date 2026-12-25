@@ -1,91 +1,162 @@
 ---
 id: pmp-l-prc-2b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-2]
 lang: pl
-title: "Opracuj i zarządzaj zakresem: podział i kontrola"
-summary: "Podziel zakres na możliwe do zarządzania pakiety prac i kontroluj zakres aż do odbioru."
+title: "Opracowanie i zarządzanie zakresem: podział i kontrola"
+summary: "Podziel zakres na pakiety prac możliwe do zarządzania i kontroluj zakres aż do odbioru."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Linia bazowa zakresu dokumentacji pacjenta jest podpisana, lecz planowanie dostawy staje w miejscu. Sam moduł notatek zawiera zapis triażu, wsparcie wystawiania recept oraz generowanie pism, wycenione przez trzy zespoły na trzy różne sumy. Kierownicy przychodni nie potrafią powiedzieć, co będzie użyteczne przy pierwszym uruchomieniu produkcyjnym, ponieważ zakres żyje jako akapity tekstu, a nie jako elementy dostarczalne. Kierownik projektu musi rozbić uzgodniony zakres na strukturę podziału pracy (WBS) ze słownikiem, powiązać pakiety prac z własnością zespołów i szacunkami oraz ustanowić kontrolę weryfikującą dostarczony zakres wobec linii bazowej przy odbiorze.
+:::
 
-Punkt odniesienia zakresu systemu dokumentacji pacjenta został podpisany, ale planowanie realizacji utknęło. Sam moduł notatek obejmuje rejestrowanie wstępnej oceny, wsparcie przepisywania leków i generowanie listów. Trzy zespoły oszacowały go na trzy różne sposoby. Kierownicy poradni nie wiedzą, z czego będzie można korzystać podczas pierwszego uruchomienia, ponieważ zakres opisano akapitami, a nie elementami dostarczanymi. Kierownik projektu musi podzielić uzgodniony zakres w strukturze podziału pracy, wraz ze słownikiem, powiązać pakiety prac z odpowiedzialnością zespołów i szacunkami, a także ustanowić kontrolę, która podczas odbioru sprawdzi dostarczony zakres względem punktu odniesienia.
+## Podział zakresu i kontrola zmian
 
-## Co trzeba wiedzieć
+### Podział zamienia prozę zakresu w elementy dostarczalne
 
-### Podział przekształca opis zakresu w elementy dostarczane
+**Podział zamienia prozę zakresu w elementy dostarczalne**: Struktura podziału pracy rozkłada uzgodniony zakres na zarządzalne komponenty zorientowane na produkty dostarczalne, dopóki każdego kawałka nie da się oszacować, przypisać i zweryfikować. Rejestracja rozkłada się na dopasowanie pacjenta, zebranie zgody oraz meldowanie wizyty. Notatki rozkładają się na trzy podfunkcje wycenione odmiennie przez zespoły, co natychmiast ujawnia, że generowanie pism zależy od wyłączonych szablonów skierowań. Podział szanuje linię bazową: elementy spoza uzgodnionego zakresu pozostają na zewnątrz, choćby były wygodne. Orientacja na produkty dostarczalne ma znaczenie, ponieważ same czynności ukrywają brakujące rezultaty. Gałąź kończąca się rzeczownikiem, który sponsor potrafi zaakceptować, jest weryfikowalna. Gałąź kończąca się czasownikiem, takim jak projektowanie, jest teatrem postępu, dopóki nie pojawi się jej rezultat.
 
-**Podział przekształca opis zakresu w elementy dostarczane**: Struktura podziału pracy rozkłada uzgodniony zakres na możliwe do zarządzania składniki, zorientowane na elementy dostarczane, aż każdy z nich da się oszacować, przypisać i zweryfikować. Rejestrację dzieli się na dopasowywanie pacjenta, uzyskiwanie zgody i rejestrację przybycia na wizytę. Moduł notatek dzieli się na trzy funkcje podrzędne, które zespoły różnie oszacowały. Od razu ujawnia się, że generowanie listów zależy od szablonów skierowań, które są wyłączone z zakresu. Podział musi respektować punkt odniesienia: elementy spoza uzgodnionego zakresu pozostają poza nim, niezależnie od tego, jak przydatne się wydają. Orientacja na elementy dostarczane ma znaczenie, ponieważ same czynności mogą ukrywać brakujące wyniki. Gałąź kończąca się rzeczownikiem, który sponsor może odebrać, jest możliwa do zweryfikowania. Gałąź kończąca się czasownikiem, na przykład „projektowanie”, pokazuje jedynie pozory postępu, dopóki nie pojawi się jej wynik.
+Oceń podział po tym, czy każdy najniższy element wskazuje produkt dostarczalny możliwy do zaakceptowania lub zmierzenia jako ukończony.
 
-Oceniaj podział po tym, czy każdy element najniższego poziomu wskazuje rezultat, który można odebrać lub uznać za ukończony na podstawie pomiaru.
+### Słownik czyni każdy pakiet jednoznacznym
 
-### Słownik jednoznacznie opisuje każdy pakiet
+**Słownik czyni każdy pakiet jednoznacznym**: Każdy element podziału niesie wpis słownika: opis, produkty dostarczalne, właściciela, szacunki, założenia i kryteria akceptacji. Wpis słownika dla notatek klinicznych stwierdza, które typy notatek, które alerty receptowe oraz które szablony, rozstrzygając spór trzech sum poprzez danie estymatorom tej samej granicy. Dyscyplina słownika przypisuje też własność, kończąc wzorzec, w którym wszyscy wnoszą wkład, a nikt nie dostarcza. Gdy w środku budowy pojawiają się pytania o zakres, najpierw odpowiada słownik, a spotkania dopiero w drugiej kolejności. Utrzymanie wpisów słownika zwięzłych, lecz kompletnych to umiejętność: zbyt cienki i niejasność przetrwa, zbyt gruby i utrzymanie załamie się pod własnym ciężarem przy pierwszej zmianie.
 
-**Słownik jednoznacznie opisuje każdy pakiet**: Każdemu elementowi struktury podziału odpowiada pozycja w słowniku: opis, elementy dostarczane, właściciel, szacunki, założenia i kryteria odbioru. Pozycja słownika dla notatek z poradni określa rodzaje notatek, alerty dotyczące przepisywania leków i szablony. Dzięki temu rozstrzyga spór o trzy szacunki, zapewniając osobom szacującym ten sam zakres. Dyscyplina słownika przypisuje też odpowiedzialność i kończy sytuację, w której wszyscy współuczestniczą, ale nikt nie dostarcza wyniku. Gdy podczas budowy pojawiają się pytania o zakres, najpierw odpowiada słownik, a dopiero później spotkanie. Zwięzłe, ale kompletne wpisy w słowniku wymagają umiejętności: zbyt krótkie pozostawiają niejasności, a zbyt długie powodują, że przy pierwszej zmianie utrzymanie ich staje się zbyt obciążające.
+Oceń słownik po tym, czy dwóch estymatorów czytających jeden wpis tworzy zgodne szacunki.
 
-Oceniaj słownik po tym, czy dwie osoby szacujące na podstawie jednego wpisu uzyskują zgodne wyniki.
+### Zwinięcie w górę łączy pakiety z kosztem, harmonogramem i odbiorem
 
-### Zestawienie zbiorcze łączy pakiety z kosztami, harmonogramem i odbiorem
+**Zwinięcie w górę łączy pakiety z kosztem, harmonogramem i odbiorem**: Pakiety prac zwijają się w górę do rachunków kontrolnych niosących budżet, kamienie milowe harmonogramu oraz sprawdzenia jakości, łącząc zakres ze zintegrowanym planem z wcześniejszej lekcji. Budżet pakietu notatek zwija się do rachunku kontrolnego obiegu klinicznego, którego kamień milowy bramkuje pierwsze uruchomienie produkcyjne. Zwinięcie w górę ujawnia luki: pakiet z kosztem bez kamienia milowego albo kamień milowy bez pakietu będącego właścicielem sygnalizuje błąd dekompozycji, gdy poprawka jest tania. Kryteria akceptacji także wędrują w górę, więc akceptacja sponsora na poziomie rachunku kontrolnego opiera się na kryteriach pakietu już przetestowanych przez zespoły. Zakres, wydatki i udowadnianie są wtedy jedną strukturą zamiast trzema dokumentami uzgadnianymi siłą nadziei.
 
-**Zestawienie zbiorcze łączy pakiety z kosztami, harmonogramem i odbiorem**: Pakiety prac są grupowane w konta kontrolne, które obejmują budżet, kamienie milowe harmonogramu i kontrole jakości. W ten sposób zakres łączy się ze zintegrowanym planem z poprzedniej lekcji. Budżet pakietu notatek jest włączony do konta kontrolnego przebiegu pracy w poradni, a kamień milowy tego konta warunkuje pierwsze uruchomienie. Zestawienie zbiorcze ujawnia luki: pakiet z kosztem, ale bez kamienia milowego albo kamień milowy bez przypisanego pakietu sygnalizuje błąd dekompozycji, gdy jego poprawa jest jeszcze tania. Kryteria odbioru również przechodzą na wyższe poziomy, więc odbiór przez sponsora na poziomie konta kontrolnego opiera się na kryteriach pakietów, które zespoły już sprawdziły. Zakres, wydatki i potwierdzanie realizacji tworzą wówczas jedną strukturę zamiast trzech dokumentów uzgadnianych na zasadzie nadziei.
+Oceń zwinięcie po tym, czy każdy pakiet wiąże się w górę z budżetem, kamieniem milowym i kryteriami akceptacji.
 
-Oceniaj zestawienie zbiorcze po tym, czy każdy pakiet jest powiązany z budżetem, kamieniem milowym i kryteriami odbioru na wyższym poziomie.
+### Kontrola zakresu weryfikuje dostawę wobec linii bazowej
 
-### Kontrola zakresu porównuje realizację z punktem odniesienia
+**Kontrola zakresu weryfikuje dostawę wobec linii bazowej**: Kontrola oznacza porównywanie dostarczonej pracy z uzgodnionym zakresem w wyznaczonych punktach, a nie wyłącznie na końcowym spotkaniu odbiorowym. Przeglądy pakietów na bramkach obiegu klinicznego potwierdzają, że każdy produkt dostarczalny istnieje, działa i odpowiada swoim kryteriom słownika. Luki stają się albo pracą korygującą wewnątrz zakresu, albo wnioskami o zmianę poza nim, wycenionymi i rozstrzygniętymi. Zależność generowania pism wypływa tutaj: szablony leżą na liście wyłączeń, więc notatki ruszają z pismami wpisywanymi w klinice, a funkcja skierowań wchodzi jako wyceniony wariant fazy drugiej. Kontrola zapobiega cichemu podmienianiu produktów na „prawie wystarczające”, które sponsorzy odkrywają przy uruchomieniu produkcyjnym, gdy podmiana jest najdroższa.
 
-**Kontrola zakresu porównuje realizację z punktem odniesienia**: Kontrola oznacza porównywanie wykonanych prac z uzgodnionym zakresem w określonych momentach, a nie dopiero podczas końcowego spotkania odbiorowego. Przeglądy pakietów na bramkach przebiegu pracy w poradni potwierdzają, że każdy rezultat istnieje, działa i spełnia kryteria słownikowe. Luki prowadzą do prac korygujących mieszczących się w zakresie albo do wniosków o zmianę poza zakresem, które są wyceniane i rozstrzygane. Ujawnia się zależność generowania listów: szablony znajdują się na liście wyłączeń, więc notatki są uruchamiane z listami wpisywanymi przez personel, a funkcja skierowań trafia do wycenionego wariantu drugiej fazy. Kontrola zapobiega cichej zamianie na rezultaty, które są jedynie wystarczająco podobne. Sponsor odkryłby ją podczas uruchomienia, gdy taka zamiana jest najdroższa.
+Oceń kontrolę po tym, czy akceptacja pakietów odbywa się na bramkach wobec kryteriów słownika, zanim zawiśnie na niej uruchomienie produkcyjne.
 
-Oceniaj kontrolę po tym, czy odbiór pakietów odbywa się na bramkach według kryteriów słownikowych, zanim od danego pakietu zacznie zależeć uruchomienie.
+## Zapobieganie cichemu pełzaniu zakresu
 
-Weryfikacja wymaga nowej obserwacji, a nie wspomnienia o wykonanej czynności. Otwórz ponownie zapisy struktury podziału pracy, słownika i kont kontrolnych. Porównaj w tych samych polach wartość przed zmianą, podjętą decyzję i wartość po zmianie. Sprawdź trwałość zmiany, a nie tylko jej bezpośredni skutek: uzgodnienie zapisane w niewłaściwym miejscu, nowy termin, który nie trafił do wspólnego harmonogramu, albo notatka interesariusza przypisana do niewłaściwej grupy mogą umknąć przy pobieżnej kontroli, a ujawnić się podczas kolejnego przeglądu. Sprawdź też powiązane elementy. Jeśli zmienił się plan, upewnij się, że odpowiedni rejestr, backlog lub lista komunikacyjna nadal wskazuje aktualną wersję. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, tak aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zmienia wiarygodną odpowiedź w dowód, a w zadaniach scenariuszowych dowody są ważne, gdy dwa warianty brzmią rozsądnie, ale tylko jeden odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Podziel zakres dokumentacji pacjenta na pakiety, napisz słownik i przeprowadź pierwszy przegląd kontroli na bramce.
 
-## Jak to działa w praktyce
-
-Podziel zakres systemu dokumentacji pacjenta na pakiety, przygotuj słownik i przeprowadź pierwszy przegląd kontrolny na bramce.
-
-1. Rozłóż uzgodniony zakres na składniki zorientowane na elementy dostarczane, aż powstaną pakiety, które można oszacować, przypisać i zweryfikować.
-2. Przygotuj wpis słownika dla każdego pakietu: elementy dostarczane, właściciel, szacunek, założenia i kryteria odbioru.
-3. Zgrupuj pakiety w konta kontrolne z budżetem, kamieniami milowymi i bramkami jakości. Sprawdź, czy żadne wartości nie pozostały bez przypisania.
-4. Rozstrzygnij spór o szacunki notatek, ponownie szacując zakres na podstawie jednej granicy opisanej w słowniku.
-5. Przeprowadź przeglądy bramek, porównując dostarczone pakiety z kryteriami słownikowymi. Rejestruj luki jako prace korygujące lub zmiany.
-6. Wyceń wyłączoną funkcję listów skierowań jako wariant drugiej fazy, podając wpływ na koszt i harmonogram.
+1. Zdekomponuj uzgodniony zakres na komponenty zorientowane na produkty dostarczalne aż do pakietów możliwych do oszacowania, przypisania i weryfikacji.
+2. Napisz wpis słownika dla każdego pakietu: produkty dostarczalne, właściciel, szacunek, założenia, kryteria akceptacji.
+3. Zwiń pakiety do rachunków kontrolnych z budżetem, kamieniami milowymi i bramkami jakościowymi oraz sprawdź osierocone sumy.
+4. Rozwiąż spór o szacunek notatek przez ponowne oszacowanie z jednej granicy słownika.
+5. Prowadź przeglądy bramkowe porównujące dostarczone pakiety z kryteriami słownika, zapisując luki jako pracę korygującą lub zmiany.
+6. Wyceń wyłączoną funkcję skierowań jako wariant fazy drugiej ze skutkami dla kosztów i harmonogramu.
 
 ```text
-zestawienie zbiorcze struktury podziału pracy (wyciąg)
-1.1 rejestracja: dopasowanie, zgoda, rejestracja przybycia, właściciel: obsługa poradni, kamień milowy: tydzień 20
-1.2 notatki z poradni: zapis wstępnej oceny, wsparcie przepisywania leków, listy wpisywane przez personel, właściciel: kierownik kliniczny
-słownik ustala granice, szacunek zmieniono z 3 wartości zespołów na 1
-konto kontrolne 1: budżet 1,4 mln, bramka odbioru notatek w tygodniu 26
-wyłączona zależność: szablony skierowań poza zakresem, wyceniony wariant fazy 2 za 180 tys.
+work breakdown roll up (extract)
+1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
+1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
+ dictionary fixes boundary, estimate revised from 3 team totals to 1
+control account 1: budget 1.4m, gate at notes acceptance week 26
+excluded dependency: referral templates out of scope, phase 2 priced option 180k
 ```
 
-Podział ujawnia ukrytą zależność między notatkami a wyłączonymi szablonami skierowań, zanim budowa zostanie do niej zobowiązana. Jeden wpis słownika zastępuje trzy niezgodne szacunki, co jest praktyczną korzyścią z dekompozycji. Wiersz konta kontrolnego wiąże zakres z budżetem i datowaną bramką, więc sponsor widzi, z jakim zobowiązaniem budżetowym wiąże się odbiór pakietu notatek. Wyceniony wariant drugiej fazy pozwala uczciwie zachować wyłączoną funkcję jako możliwość zamiast przemycać ją do zakresu.
+Podział ujawnia ukrytą zależność między notatkami a wyłączonymi szablonami skierowań, zanim budowa się do niej zobowiąże. Jedna granica słownika zastępuje trzy niekompatybilne szacunki, co jest praktyczną korzyścią dekompozycji. Wiersz rachunku kontrolnego wiąże zakres z pieniędzmi i datowaną bramką, dzięki czemu sponsor widzi, do czego zobowiązuje budżet akceptacja pakietu notatek. Wyceniony wariant fazy drugiej utrzymuje wyłączoną funkcję przy życiu uczciwie zamiast przemycać ją do środka.
 
-| Pakiet | Element dostarczany | Test odbioru |
+| Pakiet | Produkt dostarczalny | Test akceptacyjny |
 |---|---|---|
-| Rejestracja pacjenta | Działający przebieg rejestracji | Pomiar czasu oczekiwania w poradni |
-| Wsparcie przepisywania leków | Aktywny zestaw alertów | Przegląd rejestru alertów przez klinicystów |
-| Listy wpisywane przez personel | List wygenerowany z notatki | Zatwierdzenie przykładowych listów |
+| Meldowanie rejestracji | Działający obieg meldowania | Czas kolejki zmierzony w przychodni |
+| Wsparcie recept | Zestaw alertów na żywo | Dziennik alertów przejrzany przez klinicystów |
+| Pisma wpisywane | Pismo z notatek | Próbki pism zatwierdzone |
 
-## Częste błędy
+## Typowe błędy do uniknięcia
 
-- **Podział według czynności.** Gałęzie opisane czasownikami pokazują wysiłek, podczas gdy elementy dostarczane po cichu nie powstają.
+- **Dekompozycja według czynności.** Gałęzie czasownikowe raportują wysiłek, podczas gdy produkty dostarczalne po cichu nigdy się nie pojawiają.
 - **Podział bez słownika.** Niejednoznaczne pakiety odtwarzają spór o szacunki na każdym poziomie.
-- **Pakiety niepowiązane z wyższymi poziomami.** Budżet lub kamienie milowe bez powiązania z zakresem sygnalizują błąd dekompozycji.
-- **Odbiór dopiero na końcu.** Zamiany wykryte podczas uruchomienia kosztują wielokrotnie więcej niż te odkryte na bramkach.
-- **Przemycanie wyłączonych elementów.** Zależności od elementów poza zakresem muszą ujawnić się jako zmiany albo warianty.
+- **Pakiety niepowiązane w górę.** Budżet lub kamienie milowe oderwane od zakresu sygnalizują błędy dekompozycji.
+- **Akceptacja wyłącznie na końcu.** Podmiany odkryte przy uruchomieniu kosztują wielokrotność odkryć na bramkach.
+- **Przemycanie pozycji wyłączonych.** Zależności od elementów spoza zakresu muszą wypłynąć jako zmiany lub warianty.
 
-## Na egzaminie
+```oca-lab
+{
+  "id": "pmp-l-prc-2b-scope-creep",
+  "type": "branch",
+  "title": "Reakcja na niezatwierdzony wniosek o zmianę zakresu",
+  "prompt": "Wybierz zdyscyplinowane działanie chroniące linię bazową zakresu.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "start": "sc1",
+  "nodes": {
+    "sc1": {
+      "prompt": "Podczas testów kierownik działu prosi bezpośrednio programistę o dodanie zupełnie nowego formatu eksportu nieujętego w zatwierdzonym WBS. Co kierownik projektu powinien zrobić?",
+      "choices": [
+        {
+          "label": "Zarejestrować formalny wniosek o zmianę i ocenić wpływ na harmonogram, koszty, jakość i ryzyko",
+          "next": "sc2",
+          "verdict": "best",
+          "outcome": "Linia bazowa zakresu chroniona",
+          "explain": "Oceniaj każdą zmianę po ustaleniu linii bazowej przez zintegrowaną kontrolę zmian przed modyfikacją prac."
+        },
+        {
+          "label": "Zatwierdzić to ustnie, ponieważ programista twierdzi, że zajmie to tylko jeden dzień",
+          "verdict": "avoid",
+          "outcome": "Zachęca do cichego pełzania zakresu",
+          "explain": "Nieocenione dodatki boczne kumulują się w pominięte kamienie milowe i niebudżetowane testy."
+        }
+      ]
+    },
+    "sc2": {
+      "prompt": "Rada Kontroli Zmian zatwierdza nowy format eksportu. Co musi nastąpić, zanim programiści zaczną kodować?",
+      "choices": [
+        {
+          "label": "Zaktualizować linię bazową zakresu, WBS, harmonogram, koszty oraz powiadomić objętych interesariuszy",
+          "verdict": "best",
+          "outcome": "Zsynchronizowana realizacja",
+          "explain": "Aktualizacja linii bazowych i zapisów zapewnia, że wszyscy mierzą postęp wobec nowo zatwierdzonej prawdy."
+        },
+        {
+          "label": "Kazać programistom zacząć natychmiast i poprawić dokumenty przy zamknięciu",
+          "verdict": "avoid",
+          "outcome": "Tworzy dryf linii bazowej",
+          "explain": "Nieaktualne linie bazowe unieważniają metryki wartości wypracowanej oraz raportowanie do interesariuszy."
+        }
+      ]
+    }
+  }
+}
+```
 
-- Rozłóż uzgodniony zakres na pakiety zorientowane na elementy dostarczane, możliwe do oszacowania i przypisania.
-- Przygotuj wpisy słownika, które jednoznacznie określają szacunki i odbiór.
-- Grupuj pakiety w konta kontrolne obejmujące budżet, kamienie milowe i bramki jakości.
-- Na bramkach sprawdzaj dostarczony zakres względem punktu odniesienia i właściwie kieruj obsługą luk.
+:::predict Podczas przeglądu sprintu programista z dumą demonstruje dodatkowy, niezamawiany filtr raportowy zbudowany przez noc, „żeby sprawić klientowi przyjemność”. Jak kierownik projektu powinien odpowiedzieć?
+Doceń inicjatywę programisty na osobności, a następnie wyjaśnij, dlaczego niezatwierdzone **pozłacanie zakresu (gold plating)** zużywa budżet, dokłada ciężaru testowania i utrzymania oraz omija priorytetyzację produktu. Kieruj przyszłe pomysły funkcji przez Właściciela Produktu lub proces kontroli zmian.
+:::
 
-## Podsumowanie
+:::warning Sprawdzaj słownik WBS przed przyjęciem pracy
+Krótka etykieta WBS potrafi ukrywać ogromne różnice nakładu. Utrzymuj zwięzłe wpisy słownika WBS precyzujące prace włączone, wyłączone, kryteria akceptacji oraz odpowiedzialnego właściciela dla każdego głównego produktu dostarczalnego.
+:::
 
-- Podział przekształca opis zakresu w elementy dostarczane: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Słownik jednoznacznie opisuje każdy pakiet: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Zestawienie zbiorcze łączy pakiety z kosztami, harmonogramem i odbiorem: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Kontrola zakresu porównuje realizację z punktem odniesienia: w jednym rejestrze zapisuj wskazanego właściciela, aktualne dowody i termin kolejnego przeglądu.
-- Korzystaj ze struktury podziału pracy, słownika i kont kontrolnych w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz wariant, który chroni cel projektu i osoby korzystające z rezultatu, a nie ten, który jedynie sprawia wrażenie aktywnego działania.
+### Edukowanie interesariuszy w zakresie ochrony zakresu
+
+Przedstawianie kontroli zmian jako ochrony wartości zamiast biurokracji zyskuje współpracę zapracowanych interesariuszy. Wyjaśnij jasno, jak ocena każdego proponowanego dodatku wobec celów harmonogramu, kosztów, jakości i zrównoważonego rozwoju pozwala biznesowi świadomie wymienić pracę o niższej wartości zamiast po cichu przeciążać zespół realizacyjny.
+
+### Zamknięcie pierwszej bramki pakietu wobec linii bazowej
+
+Kierownik projektu jest właścicielem WBS, słownika oraz dziennika kontroli zakresu. Właściciel operacji przychodni akceptuje rejestrację i meldowanie; lider kliniczny akceptuje notatki i wsparcie recept; sponsor akceptuje finansowanie rachunku kontrolnego oraz każdą proponowaną zmianę zakresu. Właściciele pakietów dostarczają dowody testowe przed każdą bramką. Pakiet notatek nie może przejść na samej demonstracji: musi spełnić granicę słownika dla zapisu triażu, wsparcia recept i pism wpisywanych, podczas gdy szablony skierowań pozostają wyłączone. Trzy zespoły szacują ponownie na podstawie tego samego wpisu, a kierownik projektu zapisuje jeden uzgodniony szacunek zamiast przenosić trzy nieporównywalne sumy do rachunku kontrolnego.
+
+Na kamieniu milowym rejestracji w 20. tygodniu właściciel operacji przychodni zapisuje test obiegu meldowania i zmierzony czas kolejki. Na bramce akceptacji notatek w 26. tygodniu lider kliniczny przegląda dziennik alertów i próbki pism wpisywanych wobec kryteriów słownika. Kierownik zapisuje każdy wynik jako zaakceptowany, pracę korygującą wewnątrz linii bazowej albo proponowaną zmianę poza linią bazową. Pakiet akceptacyjny musi powiązać każdy pakiet z jego odpowiedzialnym właścicielem, szacunkiem, budżetem rachunku kontrolnego, kamieniem milowym oraz wynikiem testu. Rachunek kontrolny pozostaje wewnątrz swojego budżetu 1,4 mln, a żaden pakiet nie może zostać zaraportowany jako ukończony, dopóki brakuje wymaganego testu lub decyzji. Szablony skierowań pozostają wariantem fazy drugiej z obowiązującą oceną kosztu 180 tysięcy i wpływu na harmonogram. Sponsor decyduje, czy sfinansować ten wariant; zespół realizacyjny nie wchłania go jako cichego zakresu. Te dowody bramkowe pozwalają sponsorowi zweryfikować, co zawiera pierwsze uruchomienie produkcyjne, i dają kolejnemu zespołowi datowany zapis tego, co nadal pozostaje wyłączone.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Rozkładać uzgodniony zakres na zorientowane na produkty, szacowalne i przypisywalne pakiety.
+- Pisać wpisy słownika czyniące szacunki i akceptację jednoznacznymi.
+- Zwijać pakiety w górę do rachunków kontrolnych niosących budżet, kamienie milowe i bramki jakościowe.
+- Weryfikować dostarczony zakres wobec linii bazowej na bramkach i właściwie kierować luki.
+:::

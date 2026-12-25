@@ -1,53 +1,67 @@
 ---
 id: pmp-l-ppl-3b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-ppl-3]
 lang: pl
 title: "Kierowanie zespołem projektowym: głos zespołu, różnorodność i rozwiązywanie problemów"
-summary: "Przedstawiaj głos zespołu, korzystaj z różnorodnego doświadczenia i rozwiązuj problemy jako lider obecny w zespole."
+summary: "Reprezentuj głos zespołu, wykorzystuj różnorodne doświadczenie i rozwiązuj problemy jako lider w zespole."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+W trzecim miesiącu prac nad platformą płatniczą grupa sterująca naciska na sztywną datę wydania za dziewięć tygodni, podczas gdy zespół raportuje, że integracja weryfikacji nadużyć może zająć sześć lub dziesięć tygodni zależnie od środowiska testowego dostawcy. Kierownik projektu przenosi obawy zespołu na spotkanie sterujące bez wygładzania ich w fałszywą pewność, a osobno prowadzi sesję rozwiązywania problemu, podczas której młodsza testerka zauważa, że ryzyko opóźnienia po stronie dostawcy maleje, jeśli dane testowe uda się zanonimizować wcześniej. Kierownik musi wiernie reprezentować głos zespołu, czerpać z różnorodnego doświadczenia na sali i rozwiązać problem planistyczny bez rezygnacji ze stanowiska zespołu ani blokowania sponsora.
+:::
 
-Po trzech miesiącach prac nad platformą płatniczą grupa sterująca naciska na ustalenie daty wydania za dziewięć tygodni. Zespół informuje, że integracja kontroli oszustw może zająć sześć albo dziesięć tygodni, zależnie od dostępności środowiska testowego dostawcy. Kierowniczka projektu przedstawia obawy zespołu na spotkaniu grupy sterującej, nie łagodząc ich do postaci fałszywie pewnych zapewnień. Osobno prowadzi sesję rozwiązywania problemów, podczas której młodsza testerka zauważa, że ryzyko opóźnienia ze strony dostawcy zmniejszy się, jeśli dane testowe zostaną wcześniej zanonimizowane. Kierowniczka musi wiernie przekazać głos zespołu, wykorzystać różnorodne doświadczenie uczestników i rozwiązać problem planowania, nie rezygnując ze stanowiska zespołu ani nie blokując sponsora.
+## Bezpieczeństwo psychologiczne i wspólne rozwiązywanie problemów
 
-## Co trzeba wiedzieć
+### Reprezentowanie głosu oznacza raportowanie bez wygładzania odwagi
 
-### Reprezentowanie głosu zespołu oznacza wierne przekazywanie jego stanowiska
+**Reprezentowanie głosu oznacza raportowanie bez wygładzania odwagi**: Kierownik projektu jest kanałem zespołu do ładu zarządczego. Wierna reprezentacja przekazuje szacunki wraz z ich przedziałami, ryzyka z ich dowodami oraz sprzeciw z jego uzasadnieniem, nawet gdy wiadomość rozczarowuje sponsora. Redagowanie przekazu, aby brzmiał pewniej, niszczy informację potrzebną ładowi zarządczemu i uczy zespół, że szczerość jest karana, po czym kierownik słyszy już tylko przefiltrowane dobre wieści. Na spotkaniu sterującym kierownik przedstawia przedział od sześciu do dziesięciu tygodni, leżącą u podstaw zależność od dostawcy oraz prośbę zespołu o wcześniejsze środowisko testowe, dokładnie tak, jak przedstawił to zespół. Sponsor nadal może wybrać datę, lecz wybiera ją z realnymi informacjami, a zespół widzi, że jego głos dociera do decydentów w nienaruszonym stanie.
 
-**Reprezentowanie głosu zespołu oznacza wierne przekazywanie jego stanowiska**: Kierownik projektu jest łącznikiem zespołu z organami nadzoru. Wierne przedstawienie stanowiska obejmuje przekazywanie przedziałów szacunków, popartych dowodami zagrożeń oraz przyczyn sprzeciwu, nawet gdy wiadomości rozczarują sponsora. Ubarwianie przekazu, by brzmiał pewniej, pozbawia organy nadzoru potrzebnych informacji i uczy zespół, że szczerość jest karana. W efekcie kierownik słyszy tylko przefiltrowane dobre wiadomości. Na spotkaniu grupy sterującej kierowniczka przedstawia przedział od sześciu do dziesięciu tygodni, zależność od dostawcy oraz prośbę zespołu o wcześniejsze udostępnienie środowiska testowego, dokładnie tak, jak zespół je sformułował. Sponsor może mimo to wybrać datę, ale podejmuje decyzję na podstawie rzetelnych informacji, a zespół widzi, że jego głos dociera do decydentów bez zniekształceń.
+Oceń reprezentację po tym, czy zespół rozpoznaje własne słowa w raporcie przekazywanym w górę.
 
-Oceń sposób reprezentowania zespołu, sprawdzając, czy w przedstawionym stanowisku zespół rozpoznaje własne słowa.
+### Różnorodne doświadczenie jest zasobem w rozwiązywaniu problemów
 
-### Różnorodne doświadczenie jest atutem w rozwiązywaniu problemów
+**Różnorodne doświadczenie jest zasobem w rozwiązywaniu problemów**: Zespoły lepiej rozwiązują problemy, gdy rozmyślnie włącza się różne poziomy doświadczenia i perspektywy. Młodsza testerka dostrzega skrót przez anonimizację, ponieważ w zeszłym tygodniu uruchamiała skrypty testowe dostawcy, podczas gdy starsi architekci widzą wokół niego ograniczenia zgodności. Kierownik układa sesję tak, aby oba wkłady trafiły na stół: najpierw obserwacja, potem sprawdzenie ograniczeń, następnie wspólny plan. Tym zasobem rządzi bezpieczeństwo psychologiczne. Jeśli młodsza kadra nauczy się, że jej obserwacje są zbywane, zespół traci najświeższe spojrzenie, którym w połączonym zespole często dysponują osoby najbliższe najnowszym narzędziom i najstarszym obejściom. Włączanie jest zatem zaprojektowaną praktyką z kolejnością zabierania głosu i zasadami uznawania autorstwa, a nie samą nadzieją.
 
-**Różnorodne doświadczenie jest atutem w rozwiązywaniu problemów**: Zespoły lepiej rozwiązują problemy, gdy celowo włącza się osoby o różnym stażu i różnych perspektywach. Młodsza testerka dostrzega możliwość wcześniejszej anonimizacji, ponieważ w poprzednim tygodniu uruchamiała skrypty testowe dostawcy. Starsi architekci znają ograniczenia dotyczące zgodności. Kierowniczka tak organizuje sesję, by uwzględnić oba wkłady: najpierw obserwacja, następnie sprawdzenie ograniczeń, a potem wspólny plan. Warunkiem wykorzystania tego atutu jest bezpieczeństwo psychologiczne. Jeśli młodsi pracownicy nauczą się, że ich obserwacje są odrzucane, zespół straci świeże spojrzenie. W połączonym zespole często mają je właśnie osoby najbliżej nowych narzędzi i starych sposobów obchodzenia trudności. Włączenie uczestników trzeba więc zaplanować poprzez kolejność wypowiedzi i zasady doceniania wkładu, a nie pozostawiać przypadkowi.
+Oceń włączanie po tym, czy przyjęte rozwiązanie zawiera wkład możliwy do powiązania z różnymi poziomami doświadczenia.
 
-Oceń włączenie uczestników, sprawdzając, czy przyjęte rozwiązanie zawiera wkłady, które można powiązać z osobami o różnym stażu.
+### Rozwiązywanie problemów przebiega w widocznej sekwencji
 
-### Rozwiązywanie problemów przebiega według jawnej kolejności
+**Rozwiązywanie problemów przebiega w widocznej sekwencji**: Skuteczne rozwiązywanie problemów na sali oddziela zrozumienie od decydowania. Kierownik definiuje problem jednym zdaniem akceptowanym przez obie strony, zbiera fakty i ograniczenia, generuje warianty bez ich oceniania, ocenia według kryteriów już zasygnalizowanych przez sponsora, a potem decyduje i zapisuje. Przeskoczenie od razu do oceny zabija pomysł anonimizacji, zanim zgodność zdąży ukształtować go w bezpieczny wariant. Sekwencja chroni też przed zwycięstwem najgłośniejszego głosu: kryteria uzgodnione wcześnie, takie jak ryzyko daty i bezpieczeństwo regulacyjne, dyscyplinują późniejszy wybór. Zapisanie decyzji i jej właściciela zamyka sesję, dzięki czemu problem nie otwiera się ponownie na korytarzu w kolejnym tygodniu.
 
-**Rozwiązywanie problemów przebiega według jawnej kolejności**: Skuteczne rozwiązywanie problemów podczas spotkania oddziela zrozumienie sytuacji od podejmowania decyzji. Kierowniczka ujmuje problem w jednym zdaniu zaakceptowanym przez obie strony, zbiera fakty i ograniczenia, generuje możliwe rozwiązania bez ich oceniania, ocenia je według kryteriów wcześniej wskazanych przez sponsora, a następnie podejmuje decyzję i ją zapisuje. Przedwczesne przejście do oceny odrzuciłoby pomysł anonimizacji, zanim można by go dostosować do wymagań zgodności. Ustalona kolejność zapobiega też zwycięstwu najgłośniejszego uczestnika: kryteria uzgodnione wcześniej, takie jak ryzyko dla terminu i bezpieczeństwo regulacyjne, porządkują późniejszy wybór. Zapis decyzji i wskazanie osoby odpowiedzialnej zamykają sesję, dzięki czemu problem nie wraca w formie rozmów na korytarzu w kolejnym tygodniu.
+Oceń sesję po tym, czy kryteria zostały uzgodnione przed punktowaniem wariantów.
 
-Oceń sesję, sprawdzając, czy kryteria uzgodniono przed ocenianiem rozwiązań.
+### Wsparcie dla różnorodnych potrzeb utrzymuje różnice produktywnymi
 
-### Wsparcie zróżnicowanych potrzeb sprawia, że różnice przynoszą korzyści
+**Wsparcie dla różnorodnych potrzeb utrzymuje różnice produktywnymi**: Członkowie zespołu wnoszą różne umiejętności, ograniczenia oraz uwarunkowania: obowiązki opiekuńcze, potrzeby dostępności, zaplecze językowe oraz etapy kariery. Wspieranie tych różnic jest praktycznym przywództwem, a nie ozdobą. Elastyczne godziny dla kluczowej testerki w czasie ferii szkolnych, pisemne podsumowania dla osób lepiej przyswajających tekst oraz praca w parach przekazująca wiedzę o dostawcy od starszego do młodszego utrzymują produktywność zespołu. Kierownik organizuje takie wsparcie przez widoczne normy zamiast prywatnych przysług, aby dostosowanie nie było odbierane jako niesprawiedliwość. Gdy wsparcie jest widoczne i oparte na zasadach, różnorodność staje się produktywna: zespół pokrywa więcej sytuacji i zatrzymuje ludzi, których nie może sobie pozwolić stracić.
 
-**Wsparcie zróżnicowanych potrzeb sprawia, że różnice przynoszą korzyści**: Członkowie zespołu mają różne umiejętności, ograniczenia i sytuacje życiowe: obowiązki opiekuńcze, potrzeby związane z dostępnością, różne języki ojczyste oraz różny etap kariery. Uwzględnianie tych różnic to praktyka przywódcza, a nie ozdobnik. Elastyczne godziny pracy dla kluczowej testerki podczas wakacji szkolnych, pisemne podsumowania dla osób lepiej przetwarzających informacje w formie tekstowej oraz dobieranie w pary starszych i młodszych pracowników, by przekazywać wiedzę o dostawcy, pomagają zespołowi dostarczać wyniki. Kierowniczka wspiera takie potrzeby za pomocą jawnych zasad, a nie specjalnych przysług, dzięki czemu dostosowania nie są postrzegane jako niesprawiedliwość. Gdy wsparcie jest widoczne i oparte na zasadach, różnorodność staje się atutem: zespół lepiej radzi sobie z różnymi sytuacjami i zatrzymuje osoby, na których utratę nie może sobie pozwolić.
+Oceń wsparcie po tym, czy dostosowania wynikają z ogłoszonych norm, na które może powołać się każdy członek zespołu.
 
-Oceń wsparcie, sprawdzając, czy dostosowania wynikają z jawnych zasad, z których może skorzystać każdy członek zespołu.
+## Przekuwanie różnych perspektyw w lepsze decyzje
 
-Weryfikacja wymaga nowej obserwacji, a nie wspomnienia właśnie podjętego działania. Otwórz ponownie notatkę ze spotkania grupy sterującej i zapis sesji rozwiązywania problemów, a następnie porównaj w tych samych polach wartości początkowe, podjęte decyzje i wartości końcowe. Sprawdź również trwałość rezultatu, a nie tylko natychmiastowy efekt: porozumienie zapisane w niewłaściwym miejscu, zmieniona data, która nie trafiła do wspólnego harmonogramu, albo notatka dotycząca interesariusza przypisana do niewłaściwej grupy mogą przejść pobieżną kontrolę, a nie sprawdzić się podczas kolejnego przeglądu. Sprawdź także powiązane elementy. Jeśli zmienił się plan, potwierdź, że odnośny rejestr, backlog lub lista komunikacji nadal wskazują aktualną wersję. Zapisz dokładne źródło, z którego skorzystano, datę oraz pole potwierdzające powodzenie, tak aby osoba weryfikująca mogła powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Dzięki temu wiarygodnie brzmiąca odpowiedź staje się dowodem. Dowód jest tym, co liczy się w pytaniach scenariuszowych, gdy dwie odpowiedzi wydają się pomocne, ale tylko jedna odpowiada wskazanemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Przygotuj reprezentację dla grupy sterującej i poprowadź sesję rozwiązywania problemu weryfikacji nadużyć dla zespołu płatności.
 
-## Jak to działa w praktyce
-
-Przygotuj reprezentację stanowiska zespołu dla grupy sterującej i poprowadź sesję rozwiązywania problemu kontroli oszustw w zespole płatności.
-
-1. Zapisz stanowisko zespołu jego własnymi słowami: przedział szacunku, zależność oraz konkretną prośbę o środowisko testowe.
-2. Przećwicz prezentację dla grupy sterującej tak, aby przedziały i zagrożenia pozostały niezmienione. Zapisz kryteria sponsora dotyczące decyzji o terminie.
-3. Rozpocznij sesję rozwiązywania problemu od uzgodnienia z osobą odpowiedzialną za dostawcę, architektami i testerami jednozdaniowej definicji problemu.
-4. Wygeneruj możliwe rozwiązania, zanim zaczniesz je oceniać. Uwzględnij pomysł testerki dotyczący wcześniejszej anonimizacji.
-5. Oceń rozwiązania pod kątem ryzyka dla terminu i bezpieczeństwa regulacyjnego, podejmij decyzję, a następnie zapisz osobę odpowiedzialną i następne działanie.
-6. W tym tygodniu uzgodnij jedną jawną zasadę wsparcia, taką jak pisemne podsumowania albo elastyczne godziny pracy, i opublikuj ją zespołowi.
+1. Zapisz stanowisko zespołu własnymi słowami zespołu: szacunek przedziałowy, zależność oraz konkretna prośba o środowisko testowe.
+2. Przećwicz prezentację dla grupy sterującej, aby przedziały i ryzyka przetrwały w całości, i zanotuj kryteria sponsora dla decyzji o dacie.
+3. Otwórz sesję rozwiązywania problemu jednym zdaniem definicji problemu uzgodnionym przez lidera ds. dostawcy, architektów i testerów.
+4. Wygeneruj warianty przed oceną któregokolwiek z nich, włącznie z pomysłem wczesnej anonimizacji zgłoszonym przez testerkę.
+5. Oceń warianty według ryzyka daty i bezpieczeństwa regulacyjnego, podejmij decyzję oraz zapisz właściciela i kolejne działanie.
+6. Uzgodnij w tym tygodniu jedną widoczną normę wsparcia, na przykład pisemne podsumowania lub elastyczne godziny, i opublikuj ją zespołowi.
 
 ```text
 steering note (team voice, week 12)
@@ -58,34 +72,39 @@ criteria: date risk first, regulatory safety as gate
 support norm: written summaries within 1 hour of decisions
 ```
 
-Notatka dla grupy sterującej zachowuje przedział i zależność, dzięki czemu decyzja sponsora jest oparta na informacjach, a nie stanowi jedynie pozoru. Decyzja z sesji łączy obserwację młodszej testerki ze sprawdzeniem wymagań zgodności przez starszych członków zespołu. Żadna z tych grup nie wypracowałaby jej samodzielnie. Zasada wsparcia zamienia uwzględnianie różnych potrzeb w opublikowaną regułę, na której członkowie zespołu mogą polegać bez uzgadniania prywatnych wyjątków.
+Notatka dla grupy sterującej zachowuje przedział oraz zależność, co czyni decyzję sponsora świadomą zamiast teatralną. Decyzja sesji łączy obserwację młodszej testerki ze sprawdzeniem zgodności przez starszych specjalistów, czego żadna grupa nie osiągnęłaby osobno. Norma wsparcia przekształca zróżnicowane potrzeby w opublikowaną regułę, na której członkowie zespołu mogą polegać bez negocjowania prywatnych wyjątków.
 
-| Etap sesji | Cel | Wynik |
+| Etap sesji | Cel | Rezultat |
 |---|---|---|
-| Definiowanie | Jedno uzgodnione zdanie opisujące problem | Wspólny cel |
-| Generowanie | Rozwiązania bez oceniania | Co najmniej 3 rozwiązania |
-| Podejmowanie decyzji | Ocena według wcześniej uzgodnionych kryteriów | Zapisana osoba odpowiedzialna i termin |
+| Zdefiniuj | Jedno uzgodnione zdanie problemu | Wspólny cel |
+| Generuj | Warianty bez oceniania | Co najmniej 3 warianty |
+| Zdecyduj | Ocena według wcześniejszych kryteriów | Zapisany właściciel i data |
 
-## Częste błędy
+## Typowe błędy do uniknięcia
 
-- **Łagodzenie przedziałów do postaci fałszywej pewności.** Organy nadzoru podejmują decyzje na podstawie fikcji, a gdy rzeczywistość wystawia rachunek, obwiniają zespół.
-- **Przyznawanie pierwszeństwa pomysłom osób o wyższym stażu.** Najświeższa obserwacja często pochodzi od najmniej doświadczonej osoby w pokoju.
-- **Ocenianie rozwiązań w trakcie ich generowania.** Przedwczesna ocena blokuje powstanie rozwiązań łączących różne pomysły.
-- **Traktowanie wsparcia jako prywatnej przysługi.** Niejawne wyjątki wyglądają na niesprawiedliwe i niszczą zaufanie.
-- **Kończenie sesji bez decyzji.** Niezapisana dyskusja po kilku dniach wraca w rozmowach na korytarzu.
+- **Wygładzanie przedziałów w fałszywą pewność.** Ład zarządczy decyduje na fikcji i obwinia zespół, gdy rzeczywistość wystawi rachunek.
+- **Pozwalanie, by starszeństwo ustawiało ranking pomysłów.** Najświeższa obserwacja często leży po stronie najnowszej osoby na sali.
+- **Ocenianie wariantów w trakcie ich generowania.** Wczesna ocena zabija rozwiązania hybrydowe, zanim zdążą powstać.
+- **Traktowanie wsparcia jako prywatnych przysług.** Niewidoczne wyjątki są odbierane jako niesprawiedliwość i niszczą zaufanie.
+- **Pozostawienie sesji bez rozstrzygnięcia.** Niezapisana dyskusja otwiera się ponownie na korytarzu w ciągu kilku dni.
 
-## Na egzaminie
+:::predict Podczas przeglądu sprintu młodsi członkowie zespołu milczą, podczas gdy dwóch starszych liderów debatuje nad podejściem pomijającym regionalne wymagania zrównoważonego rozwoju. Jaki ruch facylitacyjny pomaga?
+Zastosuj ustrukturyzowaną rundę wypowiedzi po kolei lub cichą burzę mózgów na piśmie przed otwartą debatą, aby cichsi specjaliści ujawnili ryzyka zgodności, dostępności i zrównoważonego rozwoju bez konkurowania o czas głosu.
+:::
 
-- Przekazuj wyżej szacunki, przedziały i sprzeciw zespołu, nie zmieniając ich znaczenia.
-- Organizuj sesje tak, by osoby o różnym doświadczeniu wnosiły wkład i były doceniane za wynik.
-- Rozwiązuj problemy według kolejności: zdefiniuj, wygeneruj opcje, oceń według kryteriów, podejmij decyzję, zapisz ją.
-- Wprowadź jawne zasady wspierające różne potrzeby, z których może skorzystać każdy członek zespołu.
+:::warning Śledź decyzje obok różnorodnych perspektyw
+Zapraszanie do szerokiego wkładu frustruje zespoły, jeśli nikt nie domyka pętli. Podsumuj wysłuchane punkty widzenia, jasno przedstaw decyzję i jej uzasadnienie, zapisz sprzeciw obiektywnie do przyszłego monitorowania ryzyka i potwierdź odpowiedzialnego właściciela kolejnych kroków.
+:::
 
-## Podsumowanie
+### Równoważenie szybkości i włączającego dialogu
 
-- Reprezentowanie głosu zespołu oznacza wierne przekazywanie jego stanowiska: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Różnorodne doświadczenie jest atutem w rozwiązywaniu problemów: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Rozwiązywanie problemów przebiega według jawnej kolejności: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Wsparcie zróżnicowanych potrzeb sprawia, że różnice przynoszą korzyści: zapisz razem wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Pracuj nad notatką dla grupy sterującej i zapisem sesji rozwiązywania problemów w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj na podstawie nowych danych.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z jego wyniku, a nie tę, która tylko sprawia wrażenie aktywnego działania.
+Ustrukturyzowana facylitacja utrzymuje wspólne sesje sprawne bez zagłuszania głosów mniejszościowych. Wyznaczaj ramy czasowe dla rund eksploracyjnych, zapisuj w widoczny sposób dowody sprzeciwu i zamykaj każdą sesję konkretnymi właścicielami, datami oraz krótkim pisemnym podsumowaniem.
+
+Na kolejnym przeglądzie sterującym utrzymuj szacunek od sześciu do dziesięciu tygodni jako przedział, dopóki dostawca nie potwierdzi daty swojego środowiska testowego. Kierownik projektu jest właścicielem tego dalszego działania i zapisuje dowód dostawcy, zanim sponsor wybierze zobowiązanie wydania. Równolegle lider zgodności sprawdza próbkę zanonimizowanych danych drugiego dnia, zgodnie z wymogiem zapisu sesji. Akceptacją nie jest „środowisko dotarło”; jest nią użyteczne środowisko dostawcy plus zatwierdzone dane testowe oraz skorygowany szacunek nadal wskazujący zależność. Jeśli sprawdzenie zawiedzie, utrzymuj ryzyko daty widocznym i wróć z wariantami do sponsora zamiast zamieniać niepewność w sztywną obietnicę. Zespół powinien otrzymać krótkie pisemne podsumowanie decyzji w ciągu jednej godziny, zachowując normę wsparcia i jednocześnie jasno wskazując kolejnego właściciela oraz punkt przeglądu.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Przenosić w górę szacunki zespołu, przedziały oraz sprzeciw bez zmieniania ich sensu.
+- Projektować sesje tak, aby różnorodne doświadczenie wnosiło wkład i otrzymywało uznanie w wyniku.
+- Prowadzić rozwiązywanie problemów w sekwencji: zdefiniuj, generuj, oceń według kryteriów, zdecyduj, zapisz.
+- Uczynić wsparcie dla różnorodnych potrzeb widoczną normą, na którą może powołać się każdy członek zespołu.
+:::

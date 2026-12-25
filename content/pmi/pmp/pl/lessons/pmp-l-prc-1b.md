@@ -1,91 +1,114 @@
 ---
 id: pmp-l-prc-1b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-1]
 lang: pl
 title: "Opracowanie zintegrowanego planu: budowa i zależności"
 summary: "Utwórz zintegrowany plan, oszacuj nakład pracy i zasoby oraz sprawdź plany skonsolidowane pod kątem luk i wartości."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Scenariusz projektu
+Sponsor programu muzeum zatwierdza podejście hybrydowe. Sześć tygodni później plany podprojektów istnieją obok siebie i są ze sobą sprzeczne. Zespół budowlany planuje przekazanie galerii w czternastym miesiącu. Zespół ekspozycji potrzebuje zamontowanych mocowań w trzynastym miesiącu. Instytucja finansująca oczekuje raportu zrównoważonego rozwoju w dwunastym miesiącu, który wymaga danych energetycznych z modelu budynku, którego nikt nie zlecił. Kierownik programu musi teraz stworzyć jeden zintegrowany plan z tych części, oszacować skonsolidowany nakład pracy i zapotrzebowanie na zasoby oraz ujawnić luki zależności, dopóki ich zamknięcie jest jeszcze tanie.
+:::
 
-Sponsor programu muzealnego zatwierdza podejście hybrydowe. Sześć tygodni później plany podprojektów istnieją obok siebie i są ze sobą sprzeczne. Zespół budowlany planuje przekazanie galerii w czternastym miesiącu. Zespół wystaw potrzebuje zamontowanych mocowań w trzynastym miesiącu. Instytucja finansująca oczekuje w dwunastym miesiącu raportu zrównoważonego rozwoju, do którego potrzebne są dane energetyczne z modelu budynku, którego nikt nie zlecił. Kierownik programu musi teraz utworzyć jeden zintegrowany plan z poszczególnych części, oszacować łączny nakład pracy i zapotrzebowanie na zasoby oraz ujawnić luki w zależnościach, póki ich usunięcie jest jeszcze tanie.
+## Budowanie zintegrowanych planów i zależności
 
-## Co trzeba wiedzieć
+### Zintegrowany plan jest jednym artefaktem, a nie folderem planów
 
-### Plan zintegrowany jest jednym dokumentem, a nie folderem planów
+**Zintegrowany plan jest jednym artefaktem, a nie folderem planów**: Zintegrowany plan zarządzania projektem konsoliduje zakres, harmonogram, budżet, zasoby, jakość, komunikację i ład zarządczy w spójną całość z odniesieniami krzyżowymi i jedną wersją. Plany podprojektów zasilają go, ale go nie zastępują. Folder muzeum zawiódł, ponieważ każdy plan optymalizował lokalnie: budowa dotrzymała swojej daty przekazania, ekspozycje dotrzymały swoich potrzeb mocowań, a obie prawdy zderzyły się w trzynastym miesiącu. Integracja oznacza czytanie w poprzek planów pod kątem wspólnych kamieni milowych, wspólnych ludzi, wspólnych pieniędzy i wspólnych ryzyk, a następnie przepisanie sprzecznych fragmentów w jedną sekwencję z jednym odpowiedzialnym właścicielem na każdym szwie. Sponsor czyta zintegrowany plan. Nikt nie czyta sześciu podplanów w nadziei na wypatrzenie sprzeczności.
 
-**Plan zintegrowany jest jednym dokumentem, a nie folderem planów**: Zintegrowany plan zarządzania projektem łączy zakres, harmonogram, budżet, zasoby, jakość, komunikację i nadzór w spójną całość z odsyłaczami i jedną wersją. Plany podprojektów są jego źródłem, ale go nie zastępują. Folder muzeum zawiódł, ponieważ każdy plan optymalizował lokalny wynik: budowa dotrzymywała terminu przekazania, wystawy zapewniały sobie potrzebne mocowania, a oba te fakty zderzały się w trzynastym miesiącu. Integracja polega na porównaniu planów w celu znalezienia wspólnych kamieni milowych, osób, pieniędzy i ryzyk, a następnie na przepisaniu sprzecznych elementów do jednej kolejności prac z jedną osobą odpowiedzialną za każdy styk. Sponsor czyta plan zintegrowany. Nikt nie powinien przeglądać sześciu podplanów w nadziei, że dostrzeże sprzeczność.
+Oceń integrację po tym, czy istnieje jedna skonsolidowana wersja, którą sponsor może zatwierdzić bez podplanów leżących obok.
 
-Oceń integrację pod kątem tego, czy istnieje jedna skonsolidowana wersja, którą sponsor może zatwierdzić bez zaglądania do podplanów.
+### Szacunki muszą konsolidować nakład pracy i zapotrzebowanie na zasoby
 
-### Szacunki muszą uwzględniać łączny nakład pracy i zapotrzebowanie na zasoby
+**Szacunki muszą konsolidować nakład pracy i zapotrzebowanie na zasoby**: Skonsolidowane szacowanie sumuje nakład pracy i zapotrzebowanie na zasoby między komponentami, a następnie sprawdza je wobec dostępności. Zespół kuratorski pojawia się w trzech podplanach po czterdzieści procent w każdym, co daje sto dwadzieścia procent dwóch osób, czyli lukę niewidoczną aż do konsolidacji. Miesięczne histogramy zasobów ujawniają szczyt instalacji ekspozycji zderzający się ze szczytem poprawek budowlanych o tych samych elektryków. Szacowanie stosuje także przedziały tam, gdzie niepewność jest uczciwa, na przykład szacunki trzypunktowe zwinięte do planu z rezerwą utrzymywaną jawnie. Konsolidacja zamienia lokalny optymizm w sprawdzenie rzeczywistości programu, dopóki zmiany obsady są jeszcze możliwe.
 
-**Szacunki muszą uwzględniać łączny nakład pracy i zapotrzebowanie na zasoby**: Skonsolidowane szacowanie sumuje nakład pracy i wymagania dotyczące zasobów we wszystkich komponentach, a następnie porównuje je z dostępnością. Zespół kuratorów figuruje w trzech podplanach, w każdym z obciążeniem wynoszącym czterdzieści procent. Łącznie oznacza to obciążenie dwóch osób na poziomie stu dwudziestu procent, czyli lukę, której nie widać przed konsolidacją. Miesięczne histogramy zasobów ujawniają szczyt instalacji wystaw nakładający się na szczyt prac wykończeniowych budowy, w których uczestniczą ci sami elektrycy. Szacowanie uwzględnia też zakresy tam, gdzie niepewność jest realna, na przykład trzy oszacowania punktowe połączone w plan z jawnie wykazaną rezerwą. Konsolidacja zamienia lokalny optymizm w sprawdzian realności programu, gdy zmiany w obsadzie są jeszcze możliwe.
+Oceń konsolidację po tym, czy wspólne osoby, szczyty i środki są zsumowane oraz sprawdzone wobec dostępności.
 
-Oceń konsolidację pod kątem tego, czy wspólne zasoby, szczytowe obciążenia i koszty zostały zsumowane i porównane z dostępnością.
+### Przegląd zależności znajduje luki, kolizje i brakującą wartość
 
-### Przegląd zależności wykrywa luki, kolizje i utratę wartości
+**Przegląd zależności znajduje luki, kolizje i brakującą wartość**: Ocena skonsolidowanych planów oznacza prześledzenie każdej zależności między komponentami oraz weryfikację utrzymującej się wartości biznesowej. Raport zrównoważonego rozwoju z dwunastego miesiąca nie ma zleconego modelu energetycznego, co jest luką wykrytą wyłącznie przez prześledzenie zależności raportu wstecz. Zależność instalacji mocowań dodaje miesiąc do sekwencji przekazania bryły. Przegląd wartości pyta, czy każdy komponent nadal służy wynikowi programu: jeden podprojekt ekspozycji zdryfował w stronę samodzielnej atrakcji, której sponsor już nie finansuje. Przegląd zależności i wartości jest zaplanowaną pracą z listą kontrolną, a nie nadzieją, że recenzenci zauważą kolizje przy pobieżnym przeglądaniu.
 
-**Przegląd zależności wykrywa luki, kolizje i utratę wartości**: Ocena planów skonsolidowanych polega na prześledzeniu każdej zależności między komponentami i potwierdzeniu, że wartość biznesowa nadal jest aktualna. Raport zrównoważonego rozwoju zaplanowany na dwunasty miesiąc nie ma zleconego modelu energetycznego. Lukę wykryto dopiero po prześledzeniu zależności raportu wstecz. Zależność dotycząca instalacji mocowań wydłuża o miesiąc kolejność przekazania konstrukcji. Ocena wartości sprawdza, czy każdy komponent nadal służy rezultatowi programu: jeden podprojekt wystaw przerodził się w niezależną atrakcję, której sponsor już nie finansuje. Przegląd zależności i wartości to zaplanowane działanie z listą kontrolną, a nie nadzieja, że osoby przeglądające pobieżnie zauważą kolizje.
+Oceń przegląd po tym, czy każda zależność prowadzi do właściciela, daty i dostarczonego poprzednika.
 
-Oceń przegląd pod kątem tego, czy każdą zależność prześledzono do wskazanej osoby odpowiedzialnej, terminu i poprzedzającego rezultatu.
+### Utrzymanie utrzymuje zintegrowany plan przy życiu
 
-### Utrzymywanie planu zintegrowanego zapewnia jego aktualność
+**Utrzymanie utrzymuje zintegrowany plan przy życiu**: Zintegrowany plan zatwierdzony raz i nigdy nieutrzymywany staje się w ciągu kwartału fikcją historyczną. Utrzymanie oznacza stosowanie zatwierdzonych zmian we wszystkich dotkniętych komponentach, aktualizowanie linii bazowych przez ład zarządczy i ponowne wydawanie skonsolidowanej wersji z dziennikiem zmian. Gdy rada miejska przesuwa posiedzenie w sprawie zgody o trzy tygodnie, daty budowy, montażu ekspozycji i raportu finansującego przesuwają się razem w jednej zarządzanej aktualizacji. Kierownik zbiera też i analizuje co miesiąc dane z dostarczania, porównując rzeczywisty postęp ze zintegrowanym planem, aby decyzje opierały się na bieżących faktach. Utrzymywany plan jest jedynym źródłem prawdy programu, a dyscyplina wersji czyni to stwierdzenie wiarygodnym.
 
-**Utrzymywanie planu zintegrowanego zapewnia jego aktualność**: Plan zintegrowany, zatwierdzony raz i nigdy nieaktualizowany, w ciągu kwartału staje się historyczną fikcją. Utrzymywanie planu oznacza wdrażanie zatwierdzonych zmian we wszystkich objętych nimi komponentach, aktualizowanie linii bazowych zgodnie z zasadami nadzoru oraz ponowne wydawanie wersji skonsolidowanej z dziennikiem zmian. Gdy rada przesuwa posiedzenie dotyczące zgody o trzy tygodnie, daty budowy, dopasowanie wystaw i raport finansującego przesuwają się razem w ramach jednej zarządzanej aktualizacji. Kierownik co miesiąc zbiera i analizuje także dane o realizacji, porównując rzeczywisty postęp z planem zintegrowanym, aby decyzje opierały się na aktualnych faktach. Utrzymywany plan jest jednym wiarygodnym źródłem informacji dla programu, a dyscyplina wersjonowania sprawia, że to twierdzenie jest wiarygodne.
+Oceń utrzymanie po tym, czy ostatnia zatwierdzona zmiana jest spójnie odzwierciedlona w dacie każdego dotkniętego komponentu.
 
-Oceń utrzymywanie planu pod kątem tego, czy ostatnia zatwierdzona zmiana jest spójnie odzwierciedlona w terminach wszystkich objętych nią komponentów.
+## Łączenie zakresu, harmonogramu, kosztów i ryzyka
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o dopiero co wykonanej czynności. Otwórz ponownie skonsolidowany plan zintegrowany i działania naprawcze dotyczące luk, a następnie porównaj w tych samych polach wartości sprzed decyzji, podjętą decyzję i wartości po niej. Sprawdź również trwałość zapisu, a nie tylko natychmiastowy rezultat: porozumienie zapisane w niewłaściwym miejscu, zmieniony termin, który nie trafił do wspólnego harmonogramu, albo notatka o interesariuszu przypisana do niewłaściwej grupy mogą umknąć przy szybkim sprawdzeniu, a wyjdą na jaw podczas kolejnego przeglądu. Przyjrzyj się też powiązanym elementom. Jeśli zmienił się plan, potwierdź, że powiązany rejestr, backlog lub lista komunikacji nadal wskazuje aktualną wersję. Zapisz dokładne sprawdzone źródło, datę i pole potwierdzające powodzenie, aby recenzent mógł powtórzyć kontrolę bez proszenia o odtworzenie toku rozumowania. Ten nawyk zamienia wiarygodną odpowiedź w dowód, a w zadaniach sytuacyjnych dowody pomagają wybrać właściwą opcję, gdy dwie brzmią użytecznie, lecz tylko jedna odpowiada określonemu celowi, ograniczeniu i etapowi cyklu życia projektu.
+Skonsoliduj sześć planów podprojektów muzeum w jeden zintegrowany plan i zamknij wykryte luki zależności.
 
-## Jak to działa w praktyce
-
-Skonsoliduj sześć planów podprojektów muzealnych w jeden zintegrowany plan i usuń wykryte luki w zależnościach.
-
-1. Połącz zakres, harmonogram, budżet, zasoby, jakość i elementy nadzoru w jeden wersjonowany plan zintegrowany.
-2. Zsumuj miesięczny nakład pracy i zapotrzebowanie na zasoby we wszystkich komponentach oraz porównaj dostępność wspólnych osób.
-3. Prześledź każdą zależność między komponentami do poprzedzającego rezultatu, osoby odpowiedzialnej i terminu, a następnie wymień wykryte luki.
-4. Sprawdź, czy każdy komponent nadal zapewnia wartość biznesową, i zgłoś sponsorowi zauważone odejście od celu.
-5. Wprowadź przesunięcie posiedzenia dotyczącego zgody poprzez jedną zarządzaną aktualizację obejmującą budowę, wystawy i raport dla instytucji finansującej.
-6. Zaplanuj comiesięczny przegląd danych porównujący rzeczywiste wyniki z planem zintegrowanym i przypisz działania dotyczące odchyleń.
+1. Połącz elementy zakresu, harmonogramu, budżetu, zasobów, jakości i ładu zarządczego w jeden wersjonowany zintegrowany plan.
+2. Zsumuj nakład pracy i zapotrzebowanie na zasoby między komponentami według miesięcy i sprawdź wspólne osoby wobec dostępności.
+3. Prześledź każdą zależność między komponentami do poprzednika, właściciela i daty oraz wypisz wykryte luki.
+4. Sprawdź każdy komponent pod kątem utrzymującej się wartości biznesowej i oznacz dryf do decyzji sponsora.
+5. Wprowadź przesunięcie posiedzenia w sprawie zgody przez jedną zarządzaną aktualizację w budowie, ekspozycjach i raporcie finansowania.
+6. Ustaw comiesięczny przegląd danych porównujący wykonania z planem zintegrowanym, z przypisanymi działaniami na odchylenia.
 
 ```text
-plan zintegrowany v3 (wyciąg)
-przekazanie konstrukcji: 14. miesiąc, montaż mocowań przesunięty na 13,5 miesiąca, osoba odpowiedzialna: kierownik budowy
-zapotrzebowanie kuratorów: 120 procent obciążenia 2 osób, luka 0,4 etatu, działanie: zatrudnienie do 20. dnia
-raport zrównoważonego rozwoju w 12. miesiącu: zlecono model energetyczny, dostarczenie w 10. miesiącu
-przegląd comiesięczny: wyniki rzeczywiste względem planu, odchylenia powyżej 5 procent przekazywane wyżej
-wersja: plan zintegrowany v3 zastępuje podplany od v1 do v6 na potrzeby sponsora
+integrated plan v3 (extract)
+shell handover: month 14, mounts install pulled to month 13.5, owner build lead
+curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
+sustainability report month 12: energy model commissioned, delivery month 10
+monthly review: actuals vs plan, variances over 5 percent escalated
+version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
 ```
 
-Wyciąg pokazuje, że integracja rozwiązuje rzeczywiste problemy. Kolizję terminów mocowań rozwiązano w skonsolidowanej kolejności prac, zamiast czekać, aż ujawni się w trzynastym miesiącu. Nadmierne obciążenie kuratorów staje się działaniem rekrutacyjnym z terminem, zamiast niespodziewanego wypalenia. Lukę dotyczącą zrównoważonego rozwoju zamknięto, zlecając model energetyczny dwa miesiące przed terminem raportu. To różnica między wykryciem zależności a poniesieniem jej skutków.
+Wyciąg pokazuje integrację wykonującą realną pracę. Kolizja dat mocowań zostaje rozwiązana w skonsolidowanej sekwencji zamiast wypłynąć w trzynastym miesiącu. Przeciążenie kuratorów staje się działaniem rekrutacyjnym z datą, a nie niespodzianką wypalenia. Luka zrównoważonego rozwoju zamyka się przez zlecenie modelu energetycznego dwa miesiące przed tym, jak raport go potrzebuje, co stanowi różnicę między zależnością odkrytą a zależnością odczutą boleśnie.
 
-| Rodzaj luki | Sposób wykrycia | Zapisane rozwiązanie |
+| Typ luki | Wykryto przez | Zapisana poprawka |
 |---|---|---|
-| Kolizja terminów | Śledzenie zależności | Mocowania w 13,5 miesiąca |
-| Nadmierne obciążenie | Konsolidacja zasobów | Działanie rekrutacyjne do 20. dnia |
-| Brak poprzedzającego rezultatu | Śledzenie wstecz | Model energetyczny w 10. miesiącu |
+| Kolizja dat | Śledzenie zależności | Mocowania przesunięte na miesiąc 13,5 |
+| Przeciążenie | Konsolidacja zasobów | Działanie rekrutacyjne dzień 20 |
+| Brakujący poprzednik | Śledzenie wstecz | Model energetyczny miesiąc 10 |
 
-## Częste pułapki
+## Praktyczne pułapki w realizacji
 
-- **Folder nazwany planem.** Podplany optymalizowane lokalnie zderzają się dokładnie na stykach, za które nikt nie odpowiada.
-- **Szacowanie tylko dla poszczególnych komponentów.** Wspólne osoby zapisane w trzech planach pozostają niewidoczne aż do miesiąca szczytowego obciążenia.
-- **Pobieżne szukanie zależności.** Nieprześledzone poprzedzające rezultaty, takie jak model energetyczny, stają się niespodzianką tuż przed terminem.
-- **Pominięcie przeglądu wartości.** Komponenty, które odeszły od celu, pochłaniają wysiłek integracyjny długo po utracie uzasadnienia finansowego.
-- **Jednorazowe zatwierdzenie bez dalszego utrzymywania planu.** Pierwsza zmiana sprawia, że plan skonsolidowany staje się fikcją.
+- **Folder nazwany planem.** Lokalnie zoptymalizowane podplany zderzają się dokładnie na szwach, których nikt nie jest właścicielem.
+- **Szacowanie wyłącznie na komponent.** Wspólne osoby rezerwowane trzykrotnie pozostają niewidoczne aż do miesiąca szczytu.
+- **Pobieżne szukanie zależności.** Nieprześledzeni poprzednicy, jak model energetyczny, pojawiają się jako niespodzianki w dniu terminu.
+- **Pominięty przegląd wartości.** Dryfujące komponenty pochłaniają wysiłek konsolidacji długo po wygaśnięciu logiki ich finansowania.
+- **Zatwierdzenie raz, brak utrzymania.** Pierwsza zmiana czyni skonsolidowany plan fikcją.
 
-## Na egzaminie
+:::predict Dwa zespoły pracujące w ramach jednego zintegrowanego planu wciąż odkrywają pominięte przekazania API na dwa dni przed końcem sprintu. Jaki artefakt planistyczny zamyka tę lukę?
+Utrzymuj jawną **mapę zależności** (wewnątrz zintegrowanego planu lub na tablicy międzyzespołowej) wskazującą każdy produkt nadrzędny, odbiorcę podrzędnego, datę przekazania, kryterium akceptacji i odpowiedzialnego lidera, przeglądaną na cotygodniowych synchronizacjach.
+:::
 
-- Skonsoliduj wszystkie elementy zarządzania w jeden wersjonowany plan, który może zatwierdzić sponsor.
-- Zsumuj nakład pracy i zasoby dla wszystkich komponentów oraz porównaj je z rzeczywistą dostępnością.
-- Prześledź każdą zależność do osoby odpowiedzialnej i terminu, a także sprawdź, czy komponenty nadal mają wartość.
-- Utrzymuj plan za pomocą zarządzanych aktualizacji i comiesięcznego porównania z rzeczywistymi wynikami.
+:::warning Nie składaj planów w odizolowanych silosach
+Harmonogram zbudowany osobno od budżetu, rejestru ryzyk i planu zasobów natychmiast ukrywa konflikty. Weryfikuj spójność między planami zawsze, gdy zmienia się dowolna linia bazowa lub główne założenie.
+:::
 
-## Podsumowanie
+### Testowanie założeń zintegrowanego planu w warunkach skrajnych
 
-- Plan zintegrowany jest jednym dokumentem, a nie folderem planów: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Szacunki muszą uwzględniać łączny nakład pracy i zapotrzebowanie na zasoby: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Przegląd zależności wykrywa luki, kolizje i utratę wartości: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Utrzymywanie planu zintegrowanego zapewnia jego aktualność: zapisuj w jednym miejscu wskazaną osobę odpowiedzialną, aktualne dowody i termin kolejnego przeglądu.
-- Przeprowadź przegląd skonsolidowanego planu zintegrowanego i działań dotyczących luk w ustalonej kolejności: obserwuj, podejmij decyzję z właściwymi osobami, zapisz ją, a następnie zweryfikuj przez ponowny odczyt.
-- Wybierz opcję, która chroni cel projektu i osoby korzystające z rezultatu, a nie tę, która jedynie sprawia wrażenie aktywności.
+Przejdź przez zintegrowany plan od początku do końca z liderami funkcjonalnymi przed zbazowaniem, aby wyłapać zależności cykliczne, pominięte dni wolne, luki czasów realizacji po stronie środowisk dostawców oraz brakujące okna przeglądów zgodności. Wczesna walidacja międzyzespołowa pozwala uniknąć kaskadowych niespodzianek w środku realizacji, które wymuszają drogie awaryjne odzyskiwanie harmonogramu.
+
+### Zamknięcie planu muzeum na jego stykach zależności
+
+Kierownik programu jest właścicielem zintegrowanego planu i utrzymuje wraz z nim rejestr zależności. Każdy lider podprojektu jest właścicielem dat i dowodów swoich produktów; kierownik rozwiązuje styki międzyzespołowe, podczas gdy sponsor rozstrzyga nierozwiązane kompromisy zakresu, finansowania lub wartości. Przed kolejnym comiesięcznym przeglądem lider budowy i lider ekspozycji muszą rozwiązać pozorną kolizję między przekazaniem bryły w 14. miesiącu a kamieniem milowym mocowań w 13,5 miesiąca. Sprawdzają rzeczywistego poprzednika i proponują jedną wykonalną sekwencję; sponsor zatwierdza każdą zmianę daty bazowej. Dopóki ta zależność nie jest jawna, plan musi pokazywać szew jako nierozstrzygnięty zamiast sugerować, że obie daty mogą obowiązywać tak, jak zapisano. Lider obiektów musi zlecić model energetyczny do zapisanej daty, aby jego dane były gotowe na raport zrównoważonego rozwoju w 12. miesiącu. Właściciel zasobów musi rozwiązać zapotrzebowanie na kuratorów wynoszące 120 procent na dwie osoby, z działaniem rekrutacyjnym wyznaczonym na 20. dzień. Są to nazwane prace i daty w wersjonowanym planie.
+
+Dowodem akceptacji jest wyciąg ze zintegrowanego planu, w którym każda zależność między komponentami wskazuje poprzednika, odpowiedzialnego właściciela i wymaganą datę; miesięczne sumy zasobów nie wykazują żadnego nieprzypisanego szczytu powyżej dostępnej mocy; a dziennik zmian łączy każdą zatwierdzoną aktualizację z dotkniętymi komponentami. Na każdym comiesięcznym przeglądzie kierownik porównuje wykonania z planem i eskaluje odchylenia powyżej obowiązującego progu 5 procent wraz z przyczyną oraz decyzją naprawczą. Sponsor akceptuje zintegrowaną wersję dopiero wtedy, gdy sześć podplanów uzgadnia się z nią, a raport finansowania, budowa oraz daty ekspozycji opowiadają tę samą sekwencję. Jeśli data lub założenie ulegnie zmianie, objęci liderzy aktualizują swoje wpisy przed kolejnym wydaniem, a kierownik publikuje jedną wersję zastępującą poprzednią.
+
+:::exam-lens Co sprawdza zakres ECO z lipca 2026
+- Skonsolidować wszystkie elementy zarządzania w jeden wersjonowany plan do zatwierdzenia przez sponsora.
+- Zsumować nakład i zasoby między komponentami i sprawdzić je wobec realnej dostępności.
+- Prześledzić każdą zależność do właściciela i daty oraz przeglądać komponenty pod kątem utrzymującej się wartości.
+- Utrzymywać plan przez zarządzane aktualizacje i comiesięczne porównanie wykonań z planem.
+:::
