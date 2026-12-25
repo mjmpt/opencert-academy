@@ -65,12 +65,12 @@ status: draft
 6. 承認されたバックログ変更を変更管理に通し、ベネフィット予測を更新します。
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+外部環境調査と優先順位の見直し（抜粋）
+規制: 港湾排出規則まで 18 か月、港湾航路の改装を前倒し
+供給: バッテリーセルが不足、最短航路から段階的に改装し、小型パックを使用
+市場: 軽油価格の急落により、遠距離航路のコスト削減効果が弱まる
+競争: 競合へのハイブリッド補助金、航路 5 では暫定ハイブリッド案を維持
+バックログ v9: 港湾航路 1〜3 を先行、快適性機能をフェーズ 2 へ、航路 6 の改装を中止
 ```
 
 組み替えは、当初の快適性重視ではなく環境上の証拠がバックログ順序を支配していることを示しています。コンプライアンス期限がアメニティより優先されるため規制が優先度を勝ち取り、バッテリー不足が航路長に応じた段階投入の形を決めています。取り消された改装は補助金証拠に基づく環境上の意思決定として記録され、チームを漂流批判から守ります。変更管理を通じて追跡された帰結により、調査は単なる戦略コメントではなく予算化された実行順序へ変わります。

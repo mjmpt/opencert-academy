@@ -65,12 +65,12 @@ status: draft
 6. 2 週目に新規参入者と一緒に分担表と期待値を見直し、行動基準は維持したまま担当者名を調整します。
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+チームの期待事項（第 5 日にチームが作成）
+黙ってやり直さない: 作業の重複は当日のスタンドアップで共有
+ブロッカーは 1 時間以内に提起し、レビューは 1 営業日以内に実施
+意思決定オーナー: スキーマ、リリース、インシデント、ベンダー（チャート v1 を掲示）
+チームが単独で決定: スプリント内の作業順序、実装方法
+ゲート対象: スキーマ変更と本番リリース（規制要件）
 ```
 
 分担表 v1 を掲示した後の最初の 2 週間を、新しいガードレールの検証期間として使います。日常的なタスクの入れ替えがスプリント順序付けだけに影響する場合、スクワッドはプロジェクトマネジャーを待たずに決定し記録します。一方、提案がデータベーススキーマや本番リリースを変える場合は、名指しされた承認者が証跡を受け取ってゲート判断を下します。チームボード上で重複作業とオーナー不在のブロッカーを追跡し、合意したチェックポイントで既存メンバー 11 名および新規メンバー 8 名とともに傾向をレビューします。同じ 2 名のリードが依然として互いの作業をやり直しているなら、分担表が 1 名の説明責任あるオーナーを割り当てているか、それとも両名を単に貢献者として並記しているだけかを点検します。新規メンバー向けにチームで合意した行動基準を安定させたまま、経路の不備が証拠として見えた箇所の役割マッピングを修正します。

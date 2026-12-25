@@ -65,11 +65,11 @@ status: draft
 6. 双方のリードにエスカレーション経路を個別に説明し、ステアリング会議で最後通牒ではなく選択肢が提示されるようにします。
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+コンフリクトログ項目 14
+発生源: 標準（保持ルール）と権限（憲章の条項 3 と 7 が競合）
+状況: 助成金のマイルストーンまで 9 日、移行手順は元に戻せない
+意思決定権: データ保護リードが保持を解釈し、スポンサーがスケジュールのトレードオフを決定
+グラウンドルールの確認: 懸念を 1 営業日以内にログへ記録
 ```
 
 3 日後のステアリング会議の前に、データ保護リードへ該当する保持条項を特定し、書面で解釈を示すよう依頼します。このシナリオでは移行ステップが元に戻せないため、その解釈が確定するまでは移行作業を停止したままにします。並行して、デリバリーリードには 9 日後の補助金期限に対するスケジュール影響を見積もらせ、スポンサー向けの作業順序再編案を準備してもらいます。基準を解釈するリードにスケジュール上の妥協を迫ってはならず、専門家に資金上のトレードオフを決めさせてもなりません。そうすればステアリングの決定では、保持ルールに準拠した経路とスポンサーによるスケジュール選択という 2 つの別々の事実を記録できます。日付、オーナー、次回確認日をコンフリクトログに追記し、対立が廊下の主張から説明責任ある意思決定へ移ったことをチームに示します。

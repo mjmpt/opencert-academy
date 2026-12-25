@@ -65,12 +65,12 @@ status: draft
 6. 追跡可能性を監査します。最近の 5 つの決定をサンプリングし、それぞれが更新された計画行に現れていることを確認します。
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+意思決定資料（4 か月目の抜粋）
+決定 1: 展示の滞在時間が目標を 40 パーセント下回る
+選択肢: インタラクションを再設計（費用 85k、6 週間）、スペースを再配分、イベント実施で受容
+推奨: 再設計、留保済みコンティンジェンシーから資金を拠出
+定義の確認: コミットメントベースで支出を計上し、財務と建設で定義を統一
+アクション: 統合計画 v4 を発行し、予算ベースラインを更新
 ```
 
 このパックは 3 つの食い違った逸話を 1 つの追跡可能な決定へ変えます。滞在時間差異が原因とコスト見積り付き選択肢を伴って届くため、スポンサーは場当たり的に反応するのではなく選択できます。定義チェックにより、辞書上で測定基準を固定することで支出を巡る議論を恒久的に終わらせます。v4 の再発行は決定が計画へ入ったことを証明しており、これが単なる議事録作成とマネジメントを分ける違いです。

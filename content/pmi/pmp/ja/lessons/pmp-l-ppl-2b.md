@@ -65,12 +65,12 @@ status: draft
 6. 次のスタンドアップで裁定内容を確認し、翌週の定例会議でフォローアップします。
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+解決記録 31
+決定: マスキング済みの抜粋を請負業者へ提供し、生データは渡さない
+意思決定権: セキュリティリードが解釈し、スポンサーがタスクの 2 日延期を受け入れる
+違反への対応: グループチャットでの批判をコンフリクトログ項目 32 へ誘導
+計画の更新期限: 2 日以内に調達タスクとリリース計画を更新
+フォローアップ: 第 7 日に週次レビュー
 ```
 
 次のリリースを、記録 31 の受け入れ確認の場として扱います。請負業者へアクセスを付与する前に、セキュリティリードが抽出データのマスク処理と生データの除外を検証し、プロジェクトマネジャーが調達タスクおよびリリース計画に承認済みの 2 日シフトが反映されているか確認します。エンジニアの懸念そのものはコンフリクトログ項目 32 に残し、個別のコーチング記録は機密として保持します。7 日目のレビューでは、請負業者が承認済み抽出データだけを使ったか、2 件の計画更新が 2 日以内に完了したか、懸念の提起がグループチャットではなく合意されたログへ戻ったかを点検します。いずれかの確認に失敗した場合は、当初の裁定をもって実施成功とみなすのではなく、説明責任を持つオーナーとともに該当統制を再開します。

@@ -65,12 +65,12 @@ status: draft
 6. 各デポへの展開時点で登録簿を見直し、抵抗へ変わる前に期待値のずれを記録します。
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+期待事項登録簿（抜粋）
+本社標準プロセス: すべての車両基地で主要手順を統一、オーナーはプロセスリード
+車両基地ごとの差異: レイアウト手順に限り許可、3 種類の差異を記録
+運転手の期待: パレット 1 件あたりのスキャンを 12 回未満とし、登録情報の再入力をなくす
+財務: 第 12 か月までにライセンス数を削減、車両基地の統合が条件
+状況: 第 4 日のワークショップで差異に合意し、メンタリングペアが稼働中
 ```
 
 この登録簿は、妥当でありながら競合する 4 つの希望を、日付とオーナー付きの合意された立場へ変換します。「認可されたバリエーション」という表現が重要です。レイアウト上必要な箇所ではバリエーションが認められつつ、本社が監査できる標準の枠内に収まります。ドライバーの期待は端末上で測定可能になったため、受け入れテストで証明できます。メンタリングのペアは、設計チームが経験したことのない繁忙期ピークに対しても合意済み標準の妥当性を保ち続けます。

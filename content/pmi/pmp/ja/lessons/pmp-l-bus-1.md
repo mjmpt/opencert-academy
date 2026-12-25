@@ -69,12 +69,12 @@ status: draft
 6. 新しい構造で最初のボードサイクルを運用し、適切な階層で下された意思決定を記録します。
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+ガバナンス資料（抜粋）
+ボードの決定事項: ベースライン、ゲート、2 パーセント超の予算、安全証跡の受け入れ
+地域への権限委譲: ベースライン内での順序付けと地域内のリソース配分
+報告: 1 つの資料に地域別の別添をまとめ、意思決定ページを先頭に配置
+成功指標: ゲート証跡の完全性、マイルストーン遵守、コスト差異、流出欠陥
+エスカレーション: しきい値超過時は 5 営業日以内に地域からプログラムへ報告
 ```
 
 この構造は、1 つのプログラムパックをボード共通の言語とし、地域詳細を別添とすることで、互換性のない 4 種類の報告様式を解消します。委任限度は作業順序付けなどの迅速な地域判断を守る一方で、規制当局への責任が伴うベースラインと安全性の受け入れはプログラムレベルに保持します。ボードレベルで定義された成功指標により、ゲート完全性が全地域で同一に測定されるため、証跡を削って局所的に成果を出そうとする動きを止められます。5 営業日以内のエスカレーションルールにより、進行中の地域課題に期限付きの上位報告経路が確保されます。

@@ -65,12 +65,12 @@ status: draft
 6. 最初の 3 件の追加要望をベースラインに照らしてレビューし、結果をスコープログに記録します。
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+スコープベースライン v1（抜粋）
+対象範囲: 登録、スケジュール、診療記録、名称を定めた 2 つのインターフェース
+対象外: 待合室ディスプレイ、請求案内、紹介状、テキストリマインダー
+前提条件: 診療所のワークステーションを準備済み、ネットワーク容量は 3 月付の調査に基づく
+受け入れ: スポンサー、診療所リード 4 名、サプライヤーが第 7 週付で承認
+境界の確認: 10 項目を分類し、3 項目を対象範囲とみなす前提から対象外へ移動
 ```
 
 ベースラインにより、9 か月目の口論が 7 週目の台帳照会に変わります。対象外リストが防御の核です。人気のある追加要望があらかじめ名指しされて価格から外されているため、要望は選択肢を伴う正直な変更として入ってくるようになります。境界テストの件数は、合意がプレゼンの印象ではなく具体項目で検証されたことを示しています。3 種類の意思決定権者からの記録された受け入れにより、ベースラインが実効性のある基準になります。

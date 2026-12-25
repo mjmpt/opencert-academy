@@ -65,12 +65,12 @@ status: draft
 6. 選択肢、推論、および求めるスポンサー判断を記した短い意思決定文書として推奨案を提示します。
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+アプローチの推奨（抜粋）
+ギャラリー建設: 予測型、同意事項と天候条件が固定、スケジュールをベースライン化
+来館者向け展示: 適応型、バックログを用い、3 週間ごとにデモ
+展示の電源と取付具: ハイブリッド型、建屋の日程は予測型、適合調整は適応型
+重要情報: サステナビリティ報告は四半期ごと、アクセシビリティ規格は EN 301 549
+統合チェックポイント: 建屋は 14 か月目に準備完了、展示は 15〜20 か月目に設置
 ```
 
 構成要素ごとの根拠が可視化されているため、この推奨案はスポンサーの承認を得やすくなります。ほとんどのプログラムが静かに破綻するのは電源と取付金具のハイブリッド境界であり、双方の陣営が相手側の担当だと思い込む箇所です。これを両分野の担当を付けた独立の構成要素として名指しすることで、その空白を防げます。重要情報の行は、サステナビリティとアクセシビリティを監査時の発見事項ではなく 1 か月目の計画へ引き込みます。

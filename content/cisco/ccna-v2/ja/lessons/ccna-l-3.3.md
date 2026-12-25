@@ -1,14 +1,31 @@
 ---
 id: ccna-l-3.3
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.3]
 lang: ja
 title: "シングルエリアの OSPFv2 と OSPFv3: 隣接関係、ネットワークの種類、DR/BDR、ルーター ID"
 summary: "IPv4 と IPv6 で 1 つのエリアに OSPF を設定する方法、隣接機器が形成されるために一致させる必要があるもの、ポイントツーポイントとブロードキャストのネットワークの違い、ルーター ID と DR の選ばれ方、そしてそのすべての確認方法を説明します。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-24
+  - url: https://www.rfc-editor.org/rfc/rfc2328
+    title: "RFC 2328, OSPF Version 2 (IETF)"
+    checked: 2026-11-24
+    expect: ["OSPF Version 2", "Designated Router"]
+  - url: https://www.rfc-editor.org/rfc/rfc5340
+    title: "RFC 5340, OSPF for IPv6 (IETF)"
+    checked: 2026-11-24
+    expect: ["OSPF for IPv6"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief backbone 導入 ticket: Branch4 の neighbor 欠落と DR 選出の不安定
 3 台の支店ルーターが、本社のルーターと共有の Ethernet セグメントに接続しています。また、2 つの支店は互いに直接の Ethernet リンクも持っています。ネットワークは、IPv4 と IPv6 の両方について、エリア 0 で OSPF を動かす必要があります。最初の設定変更の後、ある支店が本社の隣接機器になりません。チームリーダーは、共有セグメントで毎回、本社が指定ルーター (DR) になることを望んでいます。変更チケットでは、隣接関係の障害を見つけ、DR の動作を設定し、支店間のリンクを効率的にし、確認の出力をチケットに残すことが求められています。
+:::
 
 ## 押さえておくべきこと
 
@@ -20,25 +37,13 @@ OSPF はリンクステートのルーティングプロトコルです。各ル
 
 インターフェイスの方式は明確で正確です。
 
-```text
-router ospf 1
- router-id 1.1.1.1
- passive-interface GigabitEthernet0/0/2
-interface GigabitEthernet0/0/0
- ip ospf 1 area 0
-```
+
 
 古い方式は、プロセスの下で、ワイルドカードマスクを使った `network` 文を使います。`network 10.0.0.0 0.0.0.255 area 0` は、アドレスがその範囲にあるすべてのインターフェイスで OSPF を有効にします。プロセス ID (ここでは 1) はルーターごとにローカルで、隣接機器の間で一致させる必要はありません。
 
 ### IPv6 のための OSPFv3 の有効化
 
-```text
-ipv6 unicast-routing
-ipv6 router ospf 1
- router-id 1.1.1.1
-interface GigabitEthernet0/0/0
- ipv6 ospf 1 area 0
-```
+
 
 OSPFv3 はインターフェイスのリンクローカルアドレスの上で動作します。それでも、IPv4 アドレスのように書かれる 32 ビットのルーター ID を使います。IPv4 アドレスを持たないルーターでは、ルーター ID を手動で設定しなければなりません。さもないと、プロセスが起動しません。
 
@@ -97,71 +102,104 @@ Down、Init、2-Way、ExStart、Exchange、Loading、**Full**。Full は、デ�
 
 本社で隣接機器を確認します。
 
-```text
-HQ# show ip ospf neighbor
-Neighbor ID     Pri   State           Dead Time   Address         Interface
-2.2.2.2           1   FULL/DROTHER    00:00:35    10.0.0.2        Gi0/0/0
-3.3.3.3           1   FULL/BDR        00:00:31    10.0.0.3        Gi0/0/0
-```
+
 
 支店 4 (10.0.0.4) がありません。支店 4 で確認します。
 
-```text
-Branch4# show ip ospf interface GigabitEthernet0/0/0
-  Internet Address 10.0.0.4/25, Area 0
-  Timer intervals configured, Hello 10, Dead 40
-```
+
 
 このセグメントは、ほかの場所ではすべて 10.0.0.0/24 ですが、支店 4 は /25 のマスクを持っています。サブネットが一致しないため、hello は無視されます。
 
 ### 変更
 
-```text
-Branch4(config)# interface GigabitEthernet0/0/0
-Branch4(config-if)# ip address 10.0.0.4 255.255.255.0
-HQ(config)# interface GigabitEthernet0/0/0
-HQ(config-if)# ip ospf priority 255
-Branch2(config)# interface GigabitEthernet0/0/0
-Branch2(config-if)# ip ospf priority 0
-Branch2(config)# interface GigabitEthernet0/0/1
-Branch2(config-if)# ip ospf network point-to-point
-Branch3(config)# interface GigabitEthernet0/0/1
-Branch3(config-if)# ip ospf network point-to-point
-```
+
 
 支店 3 と支店 4 も、共有セグメントでプライオリティ 0 にします。選出はプリエンプトしないため、チームは変更作業時間内に、セグメントのルーターで OSPF プロセスをクリアし、本社が DR になるようにします。
 
 ### チケットのための確認
 
-```text
-show ip ospf neighbor
-show ip ospf interface brief
-show ipv6 ospf neighbor
-show ip route ospf
-```
+
 
 `show ip ospf interface brief` は、本社のセグメントのインターフェイスでは状態の列に DR、支店間のリンクでは P2P を表示します。`show ipv6 ospf neighbor` は、OSPFv3 について同じ隣接機器を、ルーター ID で識別して表示します。
 
-## よくある落とし穴
+:::predict Branch4 の OSPFv2 neighbor が FULL にならない場合、最初に何を比較しますか？
+Area 0 broadcast segment の subnet mask を両端で比較します。/24 と /25 の mismatch は adjacency を妨げます。次に Hello/Dead timer、area、authentication、network type、MTU、router ID の重複を確認します。
+:::
 
-- **マスクやタイマーの不一致。** 隣接機器がまったく現れません。両端で `show ip ospf interface` を比べてください。
-- **ルーター ID の重複。** 設定を複製した後によく起きます。
-- **新しい DR がすぐに引き継ぐと期待する。** 選出はプリエンプトしません。
-- **隣接機器が必要なリンク上のパッシブインターフェイス。** そこでは hello が送られません。
-- **ルーター ID のない IPv6 だけのルーターでの OSPFv3。** プロセスが起動できません。
+:::warning OSPF adjacency と DR election の注意
+- neighbor が表示されることと FULL adjacency は同じではありません。state を確認します。
+- DR/BDR は broadcast network で選び、P2P network では election しません。
+- priority が高い router が優先され、同点なら router ID が高い方が選ばれます。priority 0 は DR/BDR になりません。
+- DR election は non-preemptive です。後から高 priority router が来ても既存 DR が直ちに交代するとは限りません。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 3.3 OSPF
+- OSPFv2/v3 の single-area setup と neighbor の一致条件を確認します。
+- Hello/Dead、area、subnet、authentication、network type、MTU、router ID を比較します。
+- broadcast の DR/BDR と P2P の違いを説明し、neighbor/interface output を読みます。
+:::
 
-- インターフェイスのコマンドまたは `network` 文で、シングルエリアの OSPFv2 と OSPFv3 を設定する。
-- 隣接関係のために一致させる必要があるものを挙げ、不一致の症状を認識する。
-- ルーター ID の選び方と、DR/BDR の選出を説明する。プライオリティ 0 とプリエンプトしないことを含む。
-- ブロードキャストとポイントツーポイントのネットワークの種類を選ぶ。
-- 隣接機器、インターフェイス、ルートのコマンドで OSPF を確認する。
+## IOS XE の参照出力と console example
 
-## まとめ
+```text
+! OSPFv2 (interface method - crisp and exact; process ID 1 is locally significant)
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface GigabitEthernet0/0/2
+interface GigabitEthernet0/0/0
+ ip ospf 1 area 0
 
-- OSPF は、エリアのマップを作り、SPF で最小コストの経路を選びます。
-- 隣接機器には、一致するエリア、サブネット、タイマー、認証、MTU と、一意のルーター ID が必要です。
-- ルーター ID は、設定された値、次に最も大きいループバック、次に最も大きいインターフェイスアドレスの順で決まります。
-- ブロードキャストのセグメントでは、最も高いプライオリティ、次に最も大きいルーター ID が DR になり、プリエンプトはしません。
-- ポイントツーポイントのネットワークの種類は、2 台のルーターのリンクで DR の選出を省きます。
+! OSPFv3 (IPv6 - runs over FE80:: link-local; STILL requires a 32-bit IPv4-style router-id)
+ipv6 unicast-routing
+ipv6 router ospf 1
+ router-id 1.1.1.1
+interface GigabitEthernet0/0/0
+ ipv6 ospf 1 area 0
+```
+
+```oca-lab
+{
+  "id": "ccna-l-3-3-ospf-cli",
+  "type": "terminal",
+  "title": "HQ で OSPF neighbor、DR/BDR、interface parameter を確認",
+  "prompt": "HQ#",
+  "welcome": "Cisco IOS XE 17.9 Router HQ (lab console)\nArea 0 broadcast segment は Gi0/0/0 (10.0.0.1/24)、Gi0/0/1 は P2P link です。\nIOS XE command を試してください: show ip ospf neighbor, show ip ospf interface brief, show ip ospf interface Gi0/0/0, show ipv6 ospf neighbor",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip ospf neighbor": "Neighbor ID     Pri   State           Dead Time   Address         Interface\n2.2.2.2           0   FULL/DROTHER    00:00:35    10.0.0.2        GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:31    10.0.0.3        GigabitEthernet0/0/0\n4.4.4.4           0   FULL/DROTHER    00:00:38    10.0.0.4        GigabitEthernet0/0/0",
+    "show ip ospf interface brief": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nLo0          1     0               1.1.1.1/32         1     LOOP  0/0\nGi0/0/0      1     0               10.0.0.1/24        1     DR    3/3\nGi0/0/1      1     0               10.1.12.1/30       1     P2P   1/1",
+    "show ip ospf int brief": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nLo0          1     0               1.1.1.1/32         1     LOOP  0/0\nGi0/0/0      1     0               10.0.0.1/24        1     DR    3/3\nGi0/0/1      1     0               10.1.12.1/30       1     P2P   1/1",
+    "show ip ospf interface Gi0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ip ospf interface GigabitEthernet0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ipv6 ospf neighbor": "OSPFv3 Router with ID (1.1.1.1) (Process ID 1)\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\n2.2.2.2           0   FULL/DROTHER    00:00:34    4               GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:37    4               GigabitEthernet0/0/0",
+    "show ip ospf int Gi0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ip ospf int GigabitEthernet0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5"
+  },
+  "tasks": [
+    {
+      "prompt": "show ip ospf neighbor で OSPFv2 adjacency と state を確認します",
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+neighbor$"
+      ],
+      "hint": "show ip ospf neighbor を実行",
+      "success": "mask mismatch を修正後、3 branch (2.2.2.2、3.3.3.3、4.4.4.4) はすべて FULL/DROTHER、Pri 0 です。"
+    },
+    {
+      "prompt": "show ip ospf interface brief で HQ interface state を確認します",
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+int(erface)?\\s+brief$"
+      ],
+      "hint": "show ip ospf interface brief を実行",
+      "success": "Gi0/0/0 は State DR (neighbor 3/3 Full)、Gi0/0/1 は Network Type P2P で DR overhead がありません。"
+    },
+    {
+      "prompt": "show ip ospf interface Gi0/0/0 で Hello/Dead timer、Area、priority を確認します",
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+int(erface)?\\s+(GigabitEthernet|Gi)0/0/0$"
+      ],
+      "hint": "show ip ospf interface Gi0/0/0 を実行",
+      "success": "Hello 10、Dead 40、Area 0、subnet /24、Priority 255、State DR を確認します。"
+    }
+  ]
+}
+```

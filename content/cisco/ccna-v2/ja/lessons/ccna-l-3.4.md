@@ -1,14 +1,31 @@
 ---
 id: ccna-l-3.4
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-3.4]
 lang: ja
 title: "最初のホップの冗長化: HSRP と VRRP の状態の読み方"
 summary: "ルーターが故障したときに仮想ゲートウェイがホストの接続を維持する仕組み、HSRP と VRRP が転送するルーターを選ぶ方法、そして show の出力で active、standby、master、backup の状態を解釈する方法を説明します。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-24
+  - url: https://www.rfc-editor.org/rfc/rfc2281
+    title: "RFC 2281, Cisco Hot Standby Router Protocol (IETF, informational)"
+    checked: 2026-11-24
+    expect: ["Hot Standby Router Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc9568
+    title: "RFC 9568, Virtual Router Redundancy Protocol Version 3 (IETF)"
+    checked: 2026-11-24
+    expect: ["Virtual Router Redundancy Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief 病院の切替監査: Building A は HSRP 切替成功、Building B は二重 Active
 病院の VLAN には、ルーティングができる 2 台のディストリビューションスイッチ、DS1 と DS2 があります。すべての PC は、デフォルトゲートウェイとして 10.10.10.1 を使っています。昨夜の変更作業時間に、DS1 がソフトウェアの更新のために再起動しましたが、DS2 が引き継いだため、臨床スタッフは何も気づきませんでした。今朝、別の建物では、別のベンダーのルーター 2 台で VRRP を動かしていますが、両方のルーターが転送していると主張していると報告がありました。ネットワーク管理者は、両方のサイトの状態の出力を読み、それぞれで何が起きたかを説明し、2 つ目の建物の何が間違っているかを言うよう求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -31,14 +48,7 @@ summary: "ルーターが故障したときに仮想ゲートウェイがホス�
 
 DS1 の典型的なインターフェイス設定は次のとおりです。
 
-```text
-interface Vlan10
- ip address 10.10.10.2 255.255.255.0
- standby version 2
- standby 1 ip 10.10.10.1
- standby 1 priority 110
- standby 1 preempt
-```
+
 
 DS2 は同じグループと仮想 IP を持ち、独自の実アドレス 10.10.10.3 と、既定のプライオリティ 100 を持ちます。
 
@@ -77,31 +87,63 @@ DS2 は同じグループと仮想 IP を持ち、独自の実アドレス 10.10
 
 ### 病院での HSRP の状態を読む
 
-```text
-DS1# show standby brief
-                     P indicates configured to preempt.
-Interface   Grp  Pri P State   Active          Standby         Virtual IP
-Vl10        1    110 P Active  local           10.10.10.3      10.10.10.1
-```
+
 
 1 行で読みます。VLAN 10 のグループ 1、プライオリティ 110、preempt が設定されている、状態は Active です。Active の列の「local」は DS1 自身を意味します。10.10.10.3 の DS2 は Standby です。仮想 IP は 10.10.10.1 です。
 
 昨夜起きたことを順に示します。
 
-```text
-22:01  DS1 reloads. DS2 misses hellos for 10 seconds (hold time).
-22:01  DS2 becomes Active for 10.10.10.1. PCs keep the same gateway MAC.
-22:09  DS1 returns with priority 110 and preempt.
-22:09  DS1 takes the Active role back; DS2 returns to Standby.
-```
+
 
 DS1 に `standby 1 preempt` がなければ、DS1 が戻った後も DS2 が Active のままだったでしょう。それでも動きますが、この設計では DS1 が VLAN 10 を転送することが想定されています。
 
 ### HSRP の詳細な出力
 
+
+
+仮想 MAC は 001 で終わります。これはグループ番号の 16 進数で、HSRP バージョン 2 と一致します。
+
+### 2 つ目の建物での VRRP の状態を読む
+
+
+
+両方のルーターが、同じ仮想アドレスの Master ですが、R1 はグループ 10、R2 はグループ 11 を使っています。異なる VRRP グループにあるため、それぞれが自分だけだと考えています。修正は、両方を同じグループ番号にすることです。2 つの転送役の別の原因は、アドバタイズメントをブロックする ACL や VLAN の不一致です。VRRP の正確な設定の構文は、IOS と IOS XE のリリースで異なるため、変更するときはプラットフォームのガイドを確認してください。
+
+:::predict Building B の VLAN 20 で 2 台とも HSRP Active と表示されます。何を疑い、何を確認しますか？
+同じ virtual IP/standby group の hello が相互に届かない split-brain を疑います。VLAN 20 の L2 continuity、trunk allowed VLAN、group number、authentication、timer、interface ACL を両 router で比べます。host gateway は virtual IP のままです。
+:::
+
+:::warning FHRP status のよくある誤読
+- HSRP は Cisco protocol で Active/Standby、VRRP は標準 protocol で Master/Backup を使います。
+- preemption が無効なら、復旧 router が自動で forwarding role を奪わない場合があります。
+- tracking decrement が priority 差より小さいと、uplink 障害 router が Active のままの場合があります。
+- host の default gateway は物理 IP ではなく virtual IP に設定します。
+:::
+
+:::exam-lens CCNA 200-301 v2.0 objective 3.4 first-hop redundancy
+- HSRP Active/Standby と VRRP Master/Backup の role を区別します。
+- virtual IP/MAC、priority、preemption、tracking による forwarding router の選出を説明します。
+- `show standby` / `show vrrp` から正常な failover と split-brain を判断します。
+:::
+
+## IOS XE の参照出力と console example
+
 ```text
+! DS1 (Active, pri 110, preempt ON; DS2 has 10.10.10.3, default pri 100)
+interface Vlan10
+ ip address 10.10.10.2 255.255.255.0
+ standby version 2
+ standby 1 ip 10.10.10.1
+ standby 1 priority 110
+ standby 1 preempt
+
+DS1# show standby brief
+                     P indicates configured to preempt.
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        1    110 P Active  local           10.10.10.3      10.10.10.1
+
 DS1# show standby Vlan10
-Vlan10: Group 1 (version 2)
+Vlan10 - Group 1 (version 2)
   State is Active
   Virtual IP address is 10.10.10.1
   Active virtual MAC address is 0000.0c9f.f001
@@ -109,12 +151,7 @@ Vlan10: Group 1 (version 2)
   Preemption enabled
   Active router is local
   Standby router is 10.10.10.3, priority 100
-  Priority 110 (configured 110)
 ```
-
-仮想 MAC は 001 で終わります。これはグループ番号の 16 進数で、HSRP バージョン 2 と一致します。
-
-### 2 つ目の建物での VRRP の状態を読む
 
 ```text
 R1# show vrrp brief
@@ -125,29 +162,3 @@ R2# show vrrp brief
 Interface  Grp  Pri  Time  Own Pre State   Master addr  Group addr
 Gi0/0/1    11   100  3609       Y  Master  10.20.0.3    10.20.0.1
 ```
-
-両方のルーターが、同じ仮想アドレスの Master ですが、R1 はグループ 10、R2 はグループ 11 を使っています。異なる VRRP グループにあるため、それぞれが自分だけだと考えています。修正は、両方を同じグループ番号にすることです。2 つの転送役の別の原因は、アドバタイズメントをブロックする ACL や VLAN の不一致です。VRRP の正確な設定の構文は、IOS と IOS XE のリリースで異なるため、変更するときはプラットフォームのガイドを確認してください。
-
-## よくある落とし穴
-
-- **HSRP が既定でプリエンプトすると思い込む。** しません。ルーターが役割を取り戻すべき場合は、preempt を設定してください。
-- **VRRP はプリエンプトしないと思い込む。** 既定ではします。
-- **2 台の Active または 2 台の Master。** hello またはアドバタイズメントが受信されていません。グループ番号、VLAN、ACL を確認してください。
-- **ピア同士で仮想 IP が一致しない。** その場合、各ルーターが異なるゲートウェイを提供します。
-- **プリエンプトなしでトラッキングする。** プライオリティは下がりますが、引き継ぎは起きません。
-
-## 試験のポイント
-
-- ホストが FHRP を必要とする理由と、仮想 IP と MAC が何をするかを説明する。
-- `show standby` と `show vrrp` の出力を解釈する: 状態、プライオリティ、プリエンプト、active と standby のアドレス。
-- HSRP (Active/Standby、プリエンプトはオフ) と VRRP (Master/Backup、プリエンプトはオン) を比較する。
-- 障害の後と回復の後に、どのルーターが転送するかを予測する。
-- 2 つの転送役を、通信または設定の不一致として診断する。
-
-## まとめ
-
-- FHRP は、複数のルーターが共有する 1 つの仮想ゲートウェイをホストに与えます。
-- HSRP は Active と Standby の役割を使い、設定しない限りプリエンプトしません。
-- VRRP は Master と Backup の役割を使い、既定でプリエンプトします。
-- 最も高いプライオリティが勝ちます。既定は 100 です。HSRP では、インターフェイスアドレスが同点の決着に使われます。
-- 1 つの仮想 IP に対して 2 つの転送役がいるのは、ルーター同士が互いの声を聞けないか、異なるグループにいることを意味します。

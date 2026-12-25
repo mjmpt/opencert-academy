@@ -65,12 +65,12 @@ status: draft
 6. 週次レビューでループ完了状況をサンプリングし、応答率と実施したテンプレート変更を公開します。
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+コミュニケーションマトリクス（抜粋）
+労働組合代表: 勤務パターンを 4 週間前に正式資料で共有、月例会を実施、議事録で回答
+車両基地マネジャー: 勤務表資料を 2 週間前にシステムとメールで配信、システム上でコメント、2 日以内に回答
+運転手: 個別の変更通知を 48 時間前にテキストメッセージで送信、短いコードで返信、同じシフト内に回答
+ステアリング資料: 毎月、固定テンプレートを使用し、決定事項ページを先頭に配置
+ループのサンプル、第 6 週: 94 パーセントが基準時間内に回答
 ```
 
 このマトリックスは、読まれない週次 PDF を対象者ごとの意思決定タイミングに合わせた成果物へ置き換えます。リードタイムはプロジェクト側の都合ではなく、各グループが下すべき意思決定から導かれています。ループのサンプルは定められた基準内でフィードバックが閉じていることを証明し、運転士向け文言の修正はループが公の場で内容を変えたことを示しています。ガバナンスには固定の月次パックが、基地には実際に開かれる日次例外リストが届きます。

@@ -69,12 +69,12 @@ status: draft
 6. 四半期ごとにエスカレーション指標をレビューし、伝達の遅れが見つかった箇所のしきい値を引き締めます。
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+エスカレーションしきい値（抜粋）
+スケジュール: ゲート先行作業の差異が 5 営業日超なら、5 日以内に地域からプログラムへエスカレーション
+コスト: コントロールアカウントの差異が 2 パーセント超なら、予測を添えてエスカレーション
+安全証跡: ゲートで欠落があれば、当日中にプログラムボードと規制当局連絡窓口へ報告
+品質: 合意済みの率を超える欠陥流出が 2 週連続で発生
+再現検証: 機器不足は第 2 週にトリガー、選択肢の費用は第 4 週の決算前に見積もる
 ```
 
 再現検証によってガバナンス改善の効果が定量化されます。同じ機器不足が 4 週間早く表面化し、機器転用やレンタルといった選択肢のコスト試算と選択余地が保たれた状態で判断できていました。評価軸ごとのしきい値は、コスト差異には一定の対応幅を認めつつ、安全証跡は許容幅を待てないという性質の違いを反映しています。検知から意思決定までの時間をレビューすることでエスカレーション自体が測定可能になり、ボードは緑色の報告が健全さではなく「沈黙」を報告していただけだったと気付けます。

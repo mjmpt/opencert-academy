@@ -65,13 +65,13 @@ status: draft
 6. 設計ゲートで分析を見直し、優先順位のあらゆる変更を理由とともに記録します。
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+ステークホルダー分析（ゲート 2 の抜粋）
+水道事業者の資産管理者: 権力は高、関心は高、設計データへのアクセスが必要
+調整策: エンジニアリングワークショップで資産データを共有、毎月開催
+農業組合の代表: 権力は中、関心は高、圃場マップと補償情報が必要
+調整策: 夕方のセッション、平易な地図、モデリング前に回答
+規制当局の審査担当者: ゲート決定権あり、関心は低、証跡資料一式が必要
+調整策: 法定提出スケジュールに従う
 ```
 
 この分析は組織名を、それぞれ異なるニーズを持つ説明責任ある個人へと分解しています。水道事業会社の項目はなぜ若手出席で失敗したのかを説明しています。チャネルが意思決定権者に届いていなかったのです。農家の項目は高いニーズを実際に参加できる形式と結び付け、規制当局の項目は許認可スケジュールを保護しています。これにより優先順位は、受信メールの多さではなくニーズと権力の組み合わせに従うようになります。

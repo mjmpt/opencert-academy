@@ -65,12 +65,12 @@ status: draft
 6. 新しいパターンが定着するまで、本番稼働後の意思決定レイテンシとフィードバックチャネルを追跡します。
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+文化・影響評価（抜粋）
+旧組織 A: 委員会資料による決定、所要時間は 10 営業日
+旧組織 B: 廊下での決定、所要時間は当日、記録なし
+影響への対応: 決定を 1 日以内に記録、各ゲートに 5 日のスケジュールバッファ、希少なアドバイザー 14 名の定着策
+コミュニケーション: 支店見直しの事実を隔週で公表し、日付を明記
+強化指標: 意思決定所要時間を毎週測定し、6 か月目までに 2 日を目標
 ```
 
 この評価は文化を雰囲気ではなく測定可能な運用現実として扱います。旧組織グループごとの意思決定レイテンシが計画で起きていたスケジュール圧迫を説明し、バッファを正直に見積もる根拠を与えます。廊下での決定を記録することで、文化 B のスピードを保ちながらその弱点であった監査証跡の欠落を補います。隔週で日付入りの事実を出すことは噂とスケジュール上で対抗する手段であり、公式コミュニケーションが勝つ唯一の方法です。強化指標は、本番稼働後に本当に 1 つの運用パターンが生まれたかを証明します。
