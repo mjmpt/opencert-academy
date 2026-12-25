@@ -1,92 +1,104 @@
 ---
 id: itil-l-3.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: es
-title: Actividades de transición
-summary: Explique el trabajo de transición que prepara las ofertas para su puesta
-  en servicio con seguridad.
+title: "Actividades de transición"
+summary: "Explique el trabajo de transición que traslada las ofertas de forma segura al uso en vivo."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Fallo de puesta en marcha del sistema de calendarios de examen de verano
+Una red escolar migra su servicio de programación de exámenes a una nueva plataforma durante las vacaciones de verano. Las pruebas funcionales de software aprobaron en mayo, los seminarios web para docentes terminaron en junio y el proveedor estampó «Listo» en julio. La mañana de matriculación de agosto faltan decenas de aulas en los datos migrados, falla la accesibilidad por lector de pantalla para candidatos y el centro de servicio sigue leyendo guiones escritos para el sistema retirado. **Transición** fracasó porque superar pruebas de funciones es solo una parte de trasladar todo un servicio con seguridad al uso en vivo.
+:::
 
-Un grupo escolar migra la planificación de exámenes a una nueva plataforma durante las vacaciones de verano. La versión superó las pruebas en mayo, la formación del personal terminó en junio y el proveedor declara que todo está listo en julio. En agosto, el periodo de inscripción revela que faltan datos de aulas, no se han probado las comprobaciones de accesibilidad y el guion del servicio de asistencia corresponde al sistema antiguo. El responsable de transición debe explicar por qué probar las funcionalidades nunca equivalió a realizar la transición de un servicio y qué evidencias de preparación deberían haber condicionado la fecha de puesta en servicio.
+## Transición prepara las cuatro dimensiones para el uso en vivo
 
-## Lo que debe saber
+Las actividades de **Transición** salvan la brecha entre una construcción probada y una operación diaria segura y fiable. Comprobar únicamente si el código funciona deja expuestas en la mañana del lanzamiento a las personas, los datos migrados, los procedimientos de soporte y a los proveedores externos.
 
-### La transición pone un servicio en funcionamiento
+| Dimensión de preparación | Evidencia de Transición exigida antes del lanzamiento | Fallo de agosto que habría detectado |
+|---|---|---|
+| **Información y Tecnología** | Datos de aulas y exámenes conciliados y firmados por secretarías escolares; carga pico de matrícula y accesibilidad asistiva probadas | Aulas faltantes y fallos de comprobación de accesibilidad |
+| **Organizaciones y Personas** | Analistas de soporte formados y ensayados en incidentes reales de matrícula; centros informados de contactos de lanzamiento | Agentes del centro de ayuda confundidos leyendo procedimientos obsoletos |
+| **Flujos de valor y Procesos** | Guías operativas actualizadas, avisos claros y un **plan de reversión ensayado** con disparador y propietario de decisión | Pánico improvisado y vuelta a hojas antiguas en papel |
+| **Socios y Suministradores** | Cobertura confirmada del proveedor en ventana pico, contactos de escalado y tiempos de respuesta | Escalados lentos del proveedor durante la mañana pico de matrícula |
 
-Las actividades de transición preparan a las personas, los procesos, la información, la tecnología y los socios para la operación en vivo. Las pruebas de la versión son una parte del proceso, junto con las comprobaciones de migración de datos, la finalización de la formación, la preparación del soporte, la comunicación, la planificación de la reversión y el soporte inicial. Cada elemento protege frente a un tipo de fallo distinto. La falta de datos de aulas es una carencia de preparación de la información, los guiones desactualizados reflejan una carencia de preparación de los procesos y la falta de pruebas de accesibilidad indica que no se ha comprobado la preparación de los consumidores.
+## Las puertas de preparación vencen a la presión del calendario
 
-En un escenario, enumere la preparación por dimensión en vez de aceptar una única declaración de que todo está listo. El elemento que falta señala la brecha de transición que evalúa la pregunta.
+Una **puerta de preparación** evalúa evidencias objetivas frente a criterios acordados de continuación o detención antes del corte a producción. Las puertas no son burocracia cuando cada criterio corresponde directamente a un fallo operativo real (datos conciliados, umbral de defectos, soporte formado, reversión ensayada y cobertura confirmada de proveedor).
 
-### Las puertas de preparación protegen la fecha de puesta en servicio
+Observe cómo cada prueba de puerta de preparación expone un fallo oculto en la migración escolar antes de que lleguen los alumnos:
+1. **Prueba de conciliación de datos**: Los recuentos automáticos de filas no bastan; las secretarías escolares deben conciliar capacidad de aulas, adaptaciones de examen por necesidades especiales y horarios de candidatos contra registros origen y firmar cero aulas faltantes.
+2. **Verificación de accesibilidad asistiva y carga pico**: Ejecutar pruebas funcionales en mayo con diez usuarios de prueba no detecta la concurrencia de la mañana de agosto ni trampas de foco en lectores de pantalla. Transición prueba el doble de carga del día de matrícula con herramientas asistivas activas.
+3. **Comprobación de guiones y simulacros del centro de servicio**: En lugar de fiarse de los seminarios de junio para docentes, Transición comprueba que los analistas resuelven realmente diez fallos verosímiles de matrícula usando las nuevas guías operativas.
+4. **Disparador y autoridad de reversión ensayados**: Defina criterios exactos de repliegue (por ejemplo, fallo de importación de horarios o ruptura crítica de accesibilidad sin resolver tras 45 minutos) y compruebe que el Propietario del servicio puede revertir con limpieza sin corromper reservas activas.
 
-Una puerta de preparación evalúa las evidencias con respecto a criterios acordados antes de autorizar una versión. Entre los criterios pueden figurar los umbrales de defectos, la conciliación de datos, la cobertura de soporte con personal formado, el envío de las comunicaciones, un ensayo de reversión y la capacidad del proveedor confirmada para los picos de demanda. Las puertas no son burocracia cuando sus criterios se vinculan a modos de fallo conocidos. Evitan que el optimismo se convierta directamente en riesgo operativo durante la semana de inscripción.
+Cuando una fecha fija de calendario choca con evidencias fallidas de preparación, seguir adelante convierte el optimismo en riesgo directo para los consumidores. Corrija la brecha bloqueante, reduzca el alcance inicial (migrando primero un grupo regional de escuelas) o ejecute el plan de contingencia explícitamente bajo el propietario responsable.
 
-Cuando un escenario combine ambas cosas, dé prioridad a las evidencias de la puerta frente a la presión del calendario. Una fecha sin evidencias de preparación es una esperanza con una fecha límite.
+## El Soporte de Vida Temprana (ELS) cierra el bucle de aprendizaje
 
-### La transición aprende de las primeras evidencias en vivo
+Incluso las transiciones mejor ensayadas encuentran sorpresas en producción: picos reales de tráfico, dudas imprevistas y demoras de traspaso con proveedores se comportan distinto que en laboratorio. El **Soporte de Vida Temprana (ELS / hiperatención)** aporta protección reforzada temporal durante la primera ventana en vivo:
 
-El soporte inicial existe porque las condiciones reales siempre revelan algo que las pruebas no detectaron. El volumen, el comportamiento de los usuarios y los tiempos de respuesta de los proveedores en producción difieren de los de los ensayos. Los equipos de transición que instrumentan las primeras semanas y las revisan a diario pueden corregir la formación, los umbrales y la capacidad antes de que las pequeñas carencias se conviertan en hábitos arraigados. Este aprendizaje alimenta la mejora continua y a menudo vuelve al diseño o a la construcción para la siguiente versión.
+- Dotación extra dedicada de soporte y escalado rápido directo hacia ingenieros de construcción y especialistas del proveedor.
+- Revisión diaria de temas de incidentes, anomalías de calidad de datos y resultados de consumidores en los centros escolares.
+- Enrutamiento estructurado de hallazgos reales hacia **Diseño**, **Construcción** y **Mejora Continua** antes de que pequeños tropiezos de transición se consoliden en desconfianza permanente.
+- Criterios explícitos de salida que definen cuándo la hiperatención vuelve a operación estándar (por ejemplo, cinco días consecutivos de matrícula sin defectos graves de datos ni accesibilidad).
 
-Busque medidas de hypercare, revisiones diarias iniciales y correcciones que vuelvan a los equipos de construcción o diseño. El valor por sí solo no constituye soporte inicial.
+Dimensione el Soporte de Vida Temprana según **riesgo y demanda pico**: una plataforma de exámenes muy exigida durante la matrícula de agosto necesita cobertura intensa en esa semana y operación normal más ligera después.
 
-### El soporte inicial cierra el ciclo
+### Tomar una decisión disciplinada de lanzamiento cuando faltan evidencias
 
-El soporte inicial proporciona una atención reforzada tras la transición: más personal, clasificación rápida de defectos, comprobaciones diarias de resultados y una vía clara de escalado a los equipos de construcción. Los hallazgos alimentan la mejora y, en ocasiones, hacen que el trabajo vuelva a diseño o construcción. Sin soporte inicial, el ruido normal de la transición se convierte en desconfianza de los usuarios, y el personal reconstruye procesos paralelos justo durante las semanas en que el nuevo servicio más necesita un uso sincero.
+Considere cómo gestiona la red escolar un dilema frecuente dos días antes de abrir la matrícula de agosto: el 98 % de las aulas concilió sin fallos, pero tres tablas de adaptaciones por necesidades especiales siguen mostrando capacidades discordantes y el proveedor externo aún no confirmó teléfonos de escalado en fin de semana. Avanzar a ciegas garantiza el caos el día de apertura. En su lugar, el Propietario del servicio ejecuta una revisión estructurada de continuación o freno:
+1. **Separar brechas bloqueantes de detalles estéticos menores**: Capacidades ausentes para alumnos con adaptaciones amenazan directamente el cumplimiento legal y el acceso; una desalineación menor de fuente tipográfica en un informe interno administrativo no.
+2. **Imponer remediación acotada o contención de alcance**: Exija a secretarías e ingenieros de migración conciliar las tres tablas y realizar una llamada real de prueba de escalado con el proveedor en 24 horas, o mantenga esos tres centros en el proceso de contingencia mientras migran los centros verificados.
+3. **Registrar puntos de vigilancia de ELS**: Todo defecto estético menor aprobado entra en el seguimiento diario de ELS con propietario asignado y fecha objetivo para que nada se olvide al comenzar la semana de matrícula.
 
-Adapte la intensidad del soporte inicial al riesgo y a la novedad. Una plataforma que se utiliza una vez al año para las inscripciones necesita una cobertura intensa durante ese periodo y más ligera después.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizar. Vuelva a abrir el registro de la incidencia relacionada con la puerta de preparación de la transición escolar y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además del resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio que no corresponde superarán una revisión rápida, pero fallarán en la siguiente auditoría o incidencia. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que el responsable y los recuentos de pasos actuales sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local remita a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta consultada, la fecha y el campo que demuestra el éxito, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta verosímil en evidencia, y las opciones del examen premian las evidencias cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Rehaga el plan de transición escolar con puertas de preparación que habrían detectado los fallos de agosto.
-
-1. Concilie los datos migrados de aulas, personal y exámenes, con la aprobación de cada administración escolar.
-2. Realice comprobaciones de accesibilidad y carga máxima con volúmenes de inscripción reales y herramientas de asistencia.
-3. Forme al personal de soporte con los nuevos guiones y ensaye los principales tipos de incidencias durante la inscripción.
-4. Confirme la cobertura del proveedor durante el periodo de inscripción, incluidos los tiempos de escalado y los contactos.
-5. Ensaye la reversión al proceso anterior de planificación de exámenes y el criterio que la activa.
-6. Asigne personal al soporte inicial a diario durante la inscripción y reduzca la cobertura después según las medidas de resultados.
+Al hacer explícitos los criterios de lanzamiento o pausa, Transición evita que plazos de calendario prevalezcan sobre la seguridad del consumidor y preserva la confianza de las direcciones escolares.
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+Rebuilt transition readiness checklist (Exam Timetabling):
+- Data gate:       100% room & candidate tables reconciled + signed by school registrars
+- Peak & access:   Load-tested at 2x peak registration + assistive screen-reader pass
+- Support gate:    New help desk scripts live; top 10 incident drills rehearsed
+- Rollback gate:   Rehearsed fallback trigger + named Service Owner go/no-go authority
+- Early life:      Daily ELS huddle during registration week; taper only after 5 stable days
 ```
 
-El plan actualizado considera la preparación como un conjunto de evidencias en varias dimensiones. Los datos, las personas, los procesos, la tecnología y la cobertura de los socios condicionan cada uno la fecha. El soporte inicial convierte la primera semana de inscripción en un periodo de aprendizaje supervisado, en vez de un fallo público, y protege la confianza en un servicio que las escuelas utilizan en su momento de mayor presión.
+### Diferenciar opciones similares del examen en itil-3.4
 
-| Área de preparación | Evidencia | Fallo de agosto evitado |
-|---|---|---|
-| Información | Datos de aulas y exámenes conciliados | Registros de aulas que faltan |
-| Personas | Personal de soporte y centros escolares formados | Respuestas confusas del servicio de asistencia |
-| Proceso | Guiones actualizados y plan de reversión | Resurgimiento de soluciones provisionales antiguas |
-| Socios | Cobertura confirmada para los picos de demanda | Retrasos en el escalado al proveedor |
+Los escenarios sobre Transición comprueban si usted confunde la **finalización de pruebas del proveedor** con la **preparación completa para producción del servicio**. Aplique tres comprobaciones para elegir la respuesta más sólida:
+- Rechace opciones que den por lista una publicación únicamente porque pasaron pruebas funcionales del software o se impartieron seminarios web a usuarios.
+- Prefiera opciones que exijan **evidencias en las cuatro dimensiones** (datos migrados conciliados, personal de soporte formado con guiones nuevos, disparadores ensayados de reversión y cobertura confirmada del proveedor en picos) antes de superar la puerta de preparación.
+- Elija respuestas que incluyan **Soporte de Vida Temprana** ajustado al riesgo con criterios definidos de salida y retorno estructurado hacia Diseño y Mejora, en lugar de retirar la atención el día de lanzamiento.
 
-## Errores habituales
+:::predict Anticipe antes de comprobar: un patrocinador de proyecto sostiene que, como la batería QA del proveedor superó el 100 % de casos funcionales, el centro de servicio no necesita guiones actualizados ni ensayos de reversión antes del lanzamiento. ¿Qué dos áreas de preparación faltan?
+**Preparación de Personas/Procesos (guiones actualizados de soporte y simulacros ensayados del centro) y control de riesgo en Transición (disparador ensayado de reversión y propietario).** Las pruebas funcionales demuestran el comportamiento del software aislado; nunca demuestran que el equipo de soporte pueda recuperar a usuarios en vivo ni replegar con seguridad si falla el pico de matrícula.
+:::
 
-- **Equiparar las pruebas de funcionalidades con la preparación.** El uso en vivo también requiere evidencias sobre datos, personas, procesos y socios.
-- **Dejar que el calendario prevalezca sobre las puertas.** Las fechas sin evidencias convierten el optimismo en riesgo operativo.
-- **Formar a los usuarios, pero no al soporte.** Los servicios de asistencia fallan públicamente cuando sus guiones no están al día con el nuevo servicio.
-- **Omitir el ensayo de reversión.** Una reversión que no se ha ensayado se convierte en improvisación durante los picos de demanda.
-- **Dejar de prestar atención tras la puesta en servicio.** El soporte inicial detecta el ruido de la transición antes de que surja la desconfianza.
+:::warning Antipatrones de Transición que rompen la semana de lanzamiento
+- **Equiparar QA de software con preparación del servicio**: migraciones de datos sin probar, guiones obsoletos y picos sin confirmar de proveedor hunden versiones técnicamente funcionales.
+- **Permitir que fechas del calendario anulen puertas fallidas**: una fecha límite sin evidencia de preparación convierte la esperanza en caída pública.
+- **Formar a usuarios finales olvidando al centro de servicio**: agentes con guiones de ayer pierden la confianza del usuario en la primera hora.
+- **Escribir planes de reversión sin ensayar disparadores**: una vuelta atrás sin probar se vuelve improvisación bajo presión máxima.
+- **Retirar el foco al entrar en producción**: saltarse el Soporte de Vida Temprana deja fricciones tempranas sin atender hasta que el personal vuelve a hojas paralelas.
+:::
 
-## Enfoque del examen
-
-- Diferencie la preparación para la transición de las pruebas de construcción en todos los escenarios.
-- Condicione las fechas de puesta en servicio a evidencias sobre personas, procesos, información, tecnología y socios.
-- Ensaye la reversión e indique su criterio de activación y responsable.
-- Financie un soporte inicial adaptado al riesgo y a los picos de uso.
-
-## Resumen
-
-- la puerta de preparación de la transición escolar Parta del resultado indicado, identifique al responsable y compruebe el registro que demuestra el resultado.
-- **La transición pone un servicio en funcionamiento**: Las actividades de transición preparan a las personas, los procesos, la información, la tecnología y los socios para la operación en vivo.
-- **Las puertas de preparación protegen la fecha de puesta en servicio**: Una puerta de preparación evalúa las evidencias con respecto a criterios acordados antes de autorizar una versión.
-- **La transición aprende de las primeras evidencias en vivo**: El soporte inicial existe porque las condiciones reales siempre revelan algo que las pruebas no detectaron.
-- **El soporte inicial cierra el ciclo**: El soporte inicial proporciona una atención reforzada tras la transición: más personal, clasificación rápida de defectos, comprobaciones diarias de resultados y una vía clara de escalado a los equipos de construcción.
-- Cierre la incidencia solo cuando una comprobación reciente confirme el objetivo y la evidencia quede registrada.
+:::exam-lens Puntos de control de Transición del objetivo itil-3.4 de ITIL Foundation (Version 5)
+- Distinga **pruebas de construcción/funciones** de la **preparación de Transición** en personas, procesos, datos migrados, tecnología y socios.
+- Condicione la puesta en producción a **evidencias objetivas de preparación** antes que a presión de calendario, incluido un **plan de reversión ensayado** con disparador y propietario designado.
+- Utilice **Soporte de Vida Temprana (ELS)** dimensionado al riesgo y uso pico para estabilizar el servicio vivo y alimentar evidencia operativa real de vuelta a diseño y mejora continua.
+:::

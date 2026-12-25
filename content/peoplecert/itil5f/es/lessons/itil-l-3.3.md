@@ -1,91 +1,150 @@
 ---
 id: itil-l-3.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
 lang: es
-title: Actividades de adquisición y construcción
-summary: Explicar la adquisición y construcción de ofertas, incluidas las opciones
-  de crear, comprar y colaborar con un socio.
+title: "Actividades de adquirir y construir"
+summary: "Explique cómo adquirir y construir ofertas, incluidas las decisiones de hacer, comprar o asociarse."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Decisión de sustitución de software de flota logística
+Una empresa logística regional debe sustituir su antiguo software de planificación de rutas en doce delegaciones. Finanzas analiza tres propuestas muy distintas: una herramienta SaaS estándar con la cuota de licencia más baja el primer año, un desarrollo interno desde cero y una plataforma regional de socio adaptada para tres delegaciones especializadas de cadena de frío. Elegir bien en **Adquirir y Construir** exige evaluar el coste total del ciclo de vida (integración, formación, soporte y condiciones de salida), proteger las actualizaciones del producto estándar mediante disciplina de configuración y demostrar **operabilidad** antes de Transición.
+:::
 
-Un grupo logístico debe sustituir las herramientas de planificación de rutas de sus centros. Un proveedor ofrece un producto estándar que se adapta poco a las normas locales, un equipo interno propone crear una solución a medida y un socio regional sugiere adaptar su plataforma para tres centros. Finanzas ve tres precios y operaciones, tres perfiles de riesgo. La persona patrocinadora quiere una regla de decisión que valore el ajuste a los resultados, el coste total, la rapidez, las competencias y el coste de salida antes de firmar nada. La etapa del ciclo de vida es la de adquisición y construcción, y el registro debe justificar la decisión.
+## Comparar Hacer, Comprar y Asociarse sobre el valor total del ciclo de vida
 
-## Lo que necesita saber
+El precio inicial de licencia o el coste de desarrollo muestra solo una parte de la historia financiera y operativa. Una suscripción SaaS que parece un 40 % más barata el primer año suele convertirse en la opción más cara en el tercer año al sumar conectores a medida, formación por delegación, cargos de cambio del proveedor y penalizaciones contractuales de salida. Toda decisión de Adquirir o Construir debe ponderar seis factores en conjunto durante la vida útil de la oferta:
+1. **Ajuste al resultado**: ¿Con qué limpieza soporta la opción las restricciones de ruta, normas térmicas y exactitud de despacho de las doce delegaciones?
+2. **Coste total del ciclo de vida**: Sume licencias o desarrollo, migración de datos, integración por API, formación del personal, nóminas continuas de soporte y **coste de salida o sustitución contractual** en un horizonte realista de tres a cinco años.
+3. **Tiempo hasta el valor**: ¿Con qué rapidez logran las delegaciones mejoras medibles de ruta sin esperar dieciocho meses por un desarrollo propio?
+4. **Riesgo operativo y de entrega**: ¿Qué sucede si se marchan desarrolladores internos clave, o si el proveedor SaaS sube precios o retira una función normativa regional?
+5. **Competencias internas requeridas**: ¿Posee realmente la empresa las capacidades de ingeniería de producto, parcheo de seguridad y soporte 24/7 necesarias para sostener una aplicación propia a largo plazo?
+6. **Flexibilidad de actualización y salida**: ¿Puede la empresa adoptar actualizaciones de seguridad y funcionalidad sin trabas y exportar su historial de rutas sin tarifas prohibitivas si cambia más adelante?
 
-### Adquirir o construir es una decisión de valor
+| Opción de aprovisionamiento | Fortaleza principal | Coste oculto de ciclo de vida a valorar antes | Disciplina de gobernanza requerida |
+|---|---|---|---|
+| **Adquirir (Comprar estándar)** | Menor tiempo hasta el valor, hoja de ruta y soporte del fabricante | Esfuerzo de integración, brechas de ajuste, migración de datos y bloqueo de salida contractual | Preferir **configuración** frente a personalización profunda para conservar actualizaciones |
+| **Construir (Hacer internamente)** | Ajuste exacto a normas legales o ventajas competitivas únicas | Nómina continua de ingeniería, parches de seguridad, guardias y riesgo de rotación | Construir **operabilidad** (supervisión, guías operativas, reversión, control de acceso) junto al código |
+| **Asociarse (Coadaptar)** | Conocimiento de dominio y entrega regional compartida | Dependencia del socio, derechos compartidos de propiedad/cambio y plazos contractuales de preaviso | Definir límites claros de adaptación, gobernanza conjunta y cláusulas limpias de salida |
 
-Las actividades de adquisición y construcción crean u obtienen los elementos de la oferta necesarios para alcanzar los resultados: software, dispositivos, servicios de proveedores, configuración, datos y documentación. La decisión compara el ajuste a los resultados, el coste total durante la vida útil, el tiempo hasta obtener valor, el riesgo, las competencias necesarias y la posibilidad de abandonar o cambiar más adelante. El precio de la licencia por sí solo resulta engañoso, porque los costes de soporte, integración, formación y sustitución suelen ser los más importantes. En las preguntas del examen, quien lee con atención detecta esos costes, aunque estén a simple vista.
+### Disciplinar la configuración frente a la personalización en herramientas adquiridas
 
-Interprete cada mención a un coste como parte de la decisión. La formación, la integración y las condiciones de salida deben figurar junto al precio principal en la tabla comparativa.
+Cuando las delegaciones piden cambios sobre un producto SaaS estándar, distinga **configuración** (usar ajustes integrados del fabricante, reglas de negocio y campos soportados) de **personalización** (reescribir código nuclear o mantener bifurcaciones a medida). La configuración preserva las actualizaciones automáticas del fabricante y los SLA estándar de soporte. La personalización profunda rompe las rutas de actualización, obliga a costosas pruebas de regresión ante cada parche de seguridad y ata al comprador a contratos exclusivos de mantenimiento. Reserve extensiones a medida estrictamente para mandatos legales verificados o diferenciadores competitivos reales, y simplifique hábitos heredados de delegación para encajar en el estándar siempre que el resultado permanezca intacto.
 
-### La configuración preserva el ajuste estándar
+## Laboratorio interactivo de decisión: elegir y controlar el paso del software de rutas
 
-Al comprar un producto estándar, la configuración adapta los parámetros, los flujos de trabajo y los datos a las necesidades locales sin reescribir el núcleo. Una personalización excesiva puede eliminar las vías de actualización y el valor del soporte del proveedor. El registro de diseño debe indicar qué normas locales son realmente importantes, qué hábitos pueden cambiar y en qué aspectos el producto debe seguir siendo estándar. Esta disciplina mantiene económicas las decisiones de adquisición en toda la organización.
+Trabaje dos decisiones consecutivas de gobernanza en Adquirir y Construir para el despliegue logístico de doce delegaciones.
 
-Priorice la configuración para las variaciones locales, salvo que una norma legal o un requisito esencial para los resultados exija cambios más profundos. Las opciones que lo personalizan todo suelen indicar riesgos de coste y soporte.
-
-### Los resultados de la construcción deben demostrar que todo está listo para la transición
-
-El trabajo de construcción produce más que un servicio configurado. También produce evidencias de pruebas, puntos de integración para la supervisión, procedimientos de despliegue y reversión, y documentación operativa en la que se apoyará la transición. Cuando los equipos de construcción tratan estos elementos como simples trámites, la transición recibe una oferta sin validar y descubre las carencias una vez en producción. Por tanto, las actividades de adquisición y construcción incluyen criterios de salida explícitos, acordados con la transición, de modo que la preparación se demuestra con artefactos y no se afirma en una reunión.
-
-Evalúe si la construcción está completa por los artefactos de transición: reversión probada, paneles, manuales operativos y preparación del soporte, no solo listas de funciones.
-
-### El trabajo de construcción debe contemplar la operatividad desde el principio
-
-La construcción incluye programación, configuración, pruebas, documentación, material formativo y preparación operativa. La operatividad significa que existen la supervisión, los procedimientos de soporte, el control de acceso, las copias de seguridad y los procedimientos conocidos para gestionar fallos antes de la transición. Una construcción que no se puede soportar genera incidentes desde el día de su lanzamiento. Por tanto, el enfoque del ciclo de vida evalúa los resultados de la construcción según la carga operativa que generan, no solo por la integridad de sus funciones.
-
-Pregúntese qué recibe el equipo de soporte en la entrega. Los manuales operativos, las métricas y el personal formado son entregables de la construcción, no detalles que puedan dejarse para después de la transición.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket de la decisión de adquisición de la herramienta de planificación de rutas y compare los valores anteriores, la acción realizada y los valores posteriores en los mismos campos. Compruebe también que los cambios persisten, además del resultado inmediato: un parámetro guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden pasar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y los recuentos actuales de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Registre la fuente exacta consultada, la fecha y el campo que demostró el resultado correcto, para que una persona revisora pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y el examen premia la evidencia cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Compare las tres opciones de planificación de rutas en un único registro de decisión que inspire confianza tanto a finanzas como a operaciones.
-
-1. Puntúe cada opción según las reglas de resultados, incluidas las diferencias entre centros y los límites legales de conducción.
-2. Calcule el coste total durante la vida útil prevista: licencia o construcción, integración, formación, soporte y salida.
-3. Evalúe hasta qué punto la personalización del producto estándar afectaría a las actualizaciones y al soporte.
-4. Analice las competencias que se necesitan internamente y las que aportarán los socios, y calcule el coste de las medidas de contratación o formación.
-5. Pruebe la opción mejor valorada en un centro y mida los resultados, la experiencia y la carga de soporte.
-6. Firme solo cuando el registro incluya la preparación para la transición, la operatividad y las condiciones de salida.
-
-```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Gobernar la decisión de hacer, comprar o asociarse para planificación de rutas",
+  "prompt": "Tome dos decisiones consecutivas en Adquirir y Construir que protejan el valor total del ciclo de vida y la preparación operativa.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Paso 1: El proveedor SaaS estándar ofrece la cuota de licencia más baja el primer año, pero los jefes de delegación exigen reescribir 14 módulos centrales del fabricante para imitar cada particularidad de sus antiguas hojas de cálculo. ¿Qué debe recomendar el propietario del servicio?",
+      "choices": [
+        {
+          "label": "Comparar el coste total del ciclo de vida (integración, formación, soporte y salida) entre opciones, adaptar el producto estándar mediante configuración solo para reglas legales o de resultado reales y pilotar en una delegación antes del despliegue global",
+          "outcome": "Protege el ajuste estándar y el valor del ciclo de vida",
+          "verdict": "best",
+          "explain": "La configuración conserva el soporte del fabricante y las futuras actualizaciones manteniendo honesto el coste total de ciclo de vida. Un piloto en una delegación expone brechas operativas antes de comprometer a toda la flota.",
+          "next": "a2"
+        },
+        {
+          "label": "Firmar de inmediato la licencia SaaS más barata del primer año y pagar al fabricante para personalizar a fondo los 14 flujos heredados",
+          "outcome": "Destruye la ruta de actualización y oculta costes de ciclo de vida",
+          "verdict": "avoid",
+          "explain": "Personalizar en profundidad un producto estándar rompe futuras actualizaciones, dispara tarifas continuas de soporte y anula la ventaja económica de comprar estándar."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Paso 2: Desarrollo termina todas las funciones de optimización de rutas dos semanas antes, pero aún no se han construido ni probado las alertas de supervisión, las guías operativas de delegación ni los procedimientos de reversión. Ingeniería pide pasar directamente a Transición el lunes. ¿Cómo debe decidir usted?",
+      "choices": [
+        {
+          "label": "Aprobar Transición de inmediato puesto que todas las funciones superaron pruebas unitarias y Soporte podrá redactar guías tras el lanzamiento",
+          "outcome": "Entrega un servicio inoperable a Transición",
+          "verdict": "avoid",
+          "explain": "Una construcción funcionalmente completa sin supervisión, guías operativas, controles de acceso ni reversión probada convierte el día de lanzamiento en una fábrica de incidentes."
+        },
+        {
+          "label": "Retener la puerta de salida hasta verificar los artefactos de operabilidad (paneles de supervisión, reversión probada, guías de soporte y traspaso formado al centro de servicio) junto con las funciones",
+          "outcome": "Exige operabilidad integrada",
+          "verdict": "best",
+          "explain": "Los entregables de Adquirir y Construir incluyen desde el inicio artefactos de operabilidad y preparación para Transición, no solo código operativo o pantallas configuradas."
+        }
+      ]
+    }
+  }
+}
 ```
 
-El registro sustituye la comparación de precios por una evaluación del ciclo de vida. La licencia más barata puede dejar de serlo al incluir los costes de integración y salida. La opción del socio recibe una evaluación justa porque se explicitan el alcance de la adaptación y las condiciones de soporte. Para operaciones, las evidencias del proyecto piloto son más fiables que las demostraciones del proveedor.
+## La operabilidad como entregable innegociable de Construcción
 
-| Opción | Ventaja | Coste oculto que debe calcularse |
-|---|---|---|
-| Adquirir un producto estándar | Rapidez y soporte del proveedor | Carencias de ajuste y condiciones de salida |
-| Construir a medida | Ajuste exacto a las normas | Competencias, soporte y mantenimiento a largo plazo |
-| Adaptar con un socio | Conocimiento local | Dependencia y derechos de cambio |
+Ya sea comprando, construyendo o asociándose, **Construir nunca termina cuando compila el código**. La operabilidad debe diseñarse y probarse dentro de Adquirir y Construir antes de iniciar Transición:
+- **Telemetría y alertas**: Comprobaciones automáticas de salud, umbrales de latencia y alertas de fallo en flujos de despacho visibles en paneles operativos compartidos.
+- **Despliegue y reversión probados**: Pasos de vuelta atrás documentados y ensayados en preproducción para revertir en minutos una tabla de rutas defectuosa sin dejar paradas doce delegaciones.
+- **Pruebas de seguridad, acceso y recuperación**: Controles de acceso por rol por delegación, simulacros verificados de copia/restauración y guías de errores conocidos listas para analistas de primera línea.
+- **Traspaso formado a soporte**: Personal del centro de servicio y coordinadores de delegación entrenados en fallos frecuentes de despacho antes de abrir el primer piloto en vivo.
 
-## Errores habituales
+### Controlar el despliegue en doce delegaciones con un piloto en una sola delegación
 
-- **Comparar solo el precio de la licencia.** El valor depende del coste total durante la vida útil, no de la primera factura.
-- **Personalizar en exceso un producto estándar.** Los cambios profundos hacen peligrar las actualizaciones y el soporte.
-- **Tratar la construcción como si fuera solo programación.** Los entregables de operatividad evitan sorpresas durante la transición.
-- **Saltarse el proyecto piloto.** La realidad de cada centro revela problemas de ajuste que el material comercial oculta.
-- **Ignorar el coste de salida.** Las condiciones de dependencia determinan cada negociación y sustitución futuras.
+En lugar de atarse a un contrato corporativo para doce delegaciones basado en promesas comerciales, el propietario del servicio logístico estructura Adquirir y Construir en torno a una puerta medible de salida:
 
-## Aspectos clave para el examen
+```text
+Acquire & Build exit record (Route-Planning Platform):
+- Sourcing mix:    Standard SaaS core configured for 9 depots + partner cold-chain module for 3 depots
+- Lifecycle cost:  3-year TCO modeled (licenses + API integration + training + exit data-export clause)
+- Customization:   12 of 14 legacy spreadsheet quirks dropped; 2 statutory cold-chain rules configured
+- Operability:     Alert thresholds, tested rollback (< 15 min), and depot runbooks verified in pilot
+- Gate rule:       Multi-depot Transition opens only after 14-day pilot passes operability & dispatch SLA
+```
 
-- Compare las opciones de crear, comprar y colaborar con un socio según el ajuste, el coste total, el riesgo, la rapidez y la salida.
-- Calcule los costes de integración, formación, soporte y salida junto al coste principal.
-- Preserve el valor del producto estándar mediante una configuración disciplinada.
-- Exija evidencias de operatividad antes de aprobar la transición.
+Si el piloto en una delegación detecta falta de alertas GPS o gestión confusa de excepciones térmicas, se corrige barato dentro de Construir antes de que dependan once delegaciones más.
 
-## Resumen
+### Gestionar dependencias de socios y cláusulas de salida antes de firmar
 
-- En la decisión de adquisición de la herramienta de planificación de rutas, empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Adquirir o construir es una decisión de valor**: Las actividades de adquisición y construcción crean u obtienen los elementos de la oferta necesarios para alcanzar los resultados: software, dispositivos, servicios de proveedores, configuración, datos y documentación.
-- **La configuración preserva el ajuste estándar**: Al comprar un producto estándar, la configuración adapta los parámetros, los flujos de trabajo y los datos a las necesidades locales sin reescribir el núcleo.
-- **Los resultados de la construcción deben demostrar que todo está listo para la transición**: El trabajo de construcción produce más que un servicio configurado.
-- **El trabajo de construcción debe contemplar la operatividad desde el principio**: La construcción incluye programación, configuración, pruebas, documentación, material formativo y preparación operativa.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la evidencia esté registrada.
+Cuando la organización se asocia con un proveedor regional para capacidades especializadas, como adaptar rutas de cadena de frío en tres de las doce delegaciones, la gobernanza de Adquirir y Construir debe cerrar límites comerciales y operativos antes de integrar código:
+- **Límite del alcance de adaptación**: Especifique qué reglas de frío se configuran dentro del módulo del socio frente a qué se programa a medida, y confirme quién mantiene esas extensiones cuando cambian las API de la plataforma base.
+- **Protocolo compartido de incidentes y cambios**: Defina tiempos de respuesta y propiedad conjunta de triaje cuando falla una alerta térmica entre el planificador SaaS central y el módulo de frío del socio.
+- **Salida limpia y portabilidad de datos**: Exija formatos estándar de exportación del historial de rutas, ventanas documentadas de obsolescencia de API y tarifas fijas de apoyo en transición para evitar un bloqueo prohibitivo si cambia de proveedor en el año cuatro.
+
+### Verificar la operabilidad integrada mediante un simulacro real
+
+Las listas en papel por sí solas no demuestran operabilidad. Antes de salir de Adquirir y Construir, el equipo logístico ejecuta un simulacro práctico de fallo en entorno de pruebas: simula la importación corrupta de horarios de una delegación, confirma que la telemetría automática lanza una alerta en menos de cinco minutos, verifica que el analista de soporte localiza la guía exacta de error conocido, comprueba que los registros de auditoría de acceso anotan limpiamente la acción del operador y ejecuta la reversión a la tabla previa en menos de quince minutos. Superar esa prueba real asegura que Transición recibe un servicio operable y soportable, no un conjunto sin probar de funciones.
+
+### Diferenciar opciones similares del examen en itil-3.3
+
+Las preguntas sobre Adquirir y Construir evalúan realismo financiero, disciplina de actualización y operabilidad integrada. Aplique tres reglas para elegir la opción correcta:
+- Rechace opciones que comparen propuestas únicamente por **cuota del primer año** o **horas iniciales de desarrollo**; exija **coste total del ciclo de vida**, incluyendo integración, soporte continuo, formación y condiciones de salida.
+- Prefiera **configuración estándar** (y simplificación de hábitos heredados) frente a personalización profunda de productos comerciales para proteger soporte del fabricante y actualizaciones.
+- Rechace respuestas que pasen código a Transición antes de verificar **artefactos de operabilidad** (supervisión, reversión probada, controles de seguridad, guías operativas y soporte formado).
+
+:::predict Anticipe antes de comprobar: ¿por qué advierte firmemente ITIL contra la personalización profunda de un producto comercial adquirido cuando una configuración estándar más una ligera adaptación del proceso lograrían el mismo resultado de negocio?
+Porque **la personalización profunda rompe las rutas estándar de actualización**, multiplica el coste de pruebas de regresión en cada parche del proveedor y debilita el soporte estándar del fabricante, convirtiendo una compra económica en una deuda permanente de mantenimiento.
+:::
+
+:::exam-lens Puntos de control del objetivo itil-3.3 de ITIL Foundation (Version 5)
+- Evalúe decisiones de **Hacer, Comprar y Asociarse** por **coste total del ciclo de vida** (licencia/desarrollo, integración, formación, soporte y **condiciones de salida**), ajuste, rapidez, competencias y riesgo, nunca solo por precio del primer año.
+- Favorezca la **configuración** frente a la personalización pesada para proteger actualizaciones estándar del producto y soporte del proveedor.
+- Trate los **artefactos de operabilidad** (supervisión, reversión probada, guías operativas, seguridad y soporte formado) como **criterios obligatorios de salida de Adquirir y Construir** antes de iniciar Transición.
+:::

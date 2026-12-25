@@ -1,91 +1,149 @@
 ---
 id: itil-l-1.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: es
-title: La cocreación de valor en la práctica
-summary: Aplicar la cocreación de valor al uso del servicio, la retroalimentación
-  y las decisiones conjuntas de mejora.
+title: "La cocreación de valor en la práctica"
+summary: "Aplique la cocreación de valor al uso del servicio, la retroalimentación y las decisiones conjuntas de mejora."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation", "Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Crisis anual de inscripción en beneficios
+Cada año, durante la primera semana de inscripción en beneficios sociales, se disparan los defectos en deducciones de nómina. Los coordinadores de RR. HH. pegan listas desactualizadas desde hojas antiguas, los gerentes aprueban cambios de cobertura después de la hora de corte y los empleados reciben tres avisos ambiguos por correo electrónico, por lo que reenvían selecciones duplicadas por ansiedad. El proveedor de TI ajustó dos veces el rendimiento de la base de datos, pero la tasa de error apenas varió. Llevar la cocreación de valor a la práctica exige fijar un ritmo operativo conjunto con compromisos observables del consumidor, confirmaciones inequívocas y bucles rápidos de retroalimentación compartida.
+:::
 
-Un servicio de administración de prestaciones gestiona las inscripciones y las deducciones de nómina de una gran empresa. Los errores se concentran durante la primera semana de cada campaña, cuando el personal de recursos humanos pega datos antiguos, los responsables aprueban tarde y los empleados no saben qué confirmación es la definitiva. El proveedor ajusta la aplicación cada mes, pero la tasa de errores apenas cambia. El responsable del servicio propone establecer un ritmo operativo conjunto: plazos de entrega acordados, confirmaciones más claras, una reunión semanal para revisar defectos y un único indicador compartido de inscripciones correctas a la primera.
+## Diseñar la práctica del consumidor dentro del servicio
 
-## Lo que necesita saber
+La cocreación de valor fracasa cuando los deberes del consumidor permanecen informales («por favor envíen datos limpios con tiempo»). Las semanas de campaña intensas siempre regresan a ritmos escritos o viejas costumbres. Cuando los defectos de deducción en nómina alcanzan el 14 % durante la semana de inscripción, añadir capacidad de base de datos o presionar a Soporte de TI para cerrar tickets más rápido atiende un solo lado de la relación. Operativizar la cocreación exige volver las **responsabilidades del consumidor** tan concretas, calendarizadas y observables como los niveles de servicio del proveedor.
 
-### La cocreación requiere prácticas acordadas por el consumidor
+Observe por qué cada palanca de cocreación en la tabla siguiente cierra un modo concreto de fallo entre RR. HH., gerentes, empleados y TI:
 
-Las prácticas del consumidor forman parte del diseño del servicio, no son algo secundario. Los plazos de entrega, las reglas de calidad de los datos, el comportamiento durante las aprobaciones y la formación determinan si la capacidad del proveedor se traduce en resultados. Cuando esas prácticas son imprecisas, se culpa al proveedor de variaciones que no puede controlar y el consumidor repite errores que no detecta. Un acuerdo sólido especifica las contribuciones del consumidor con el mismo cuidado que los niveles de servicio del proveedor.
+| Palanca de cocreación | Acción concreta del proveedor | Acción concreta del consumidor | Fuga de valor evitada |
+|---|---|---|---|
+| **Ritmo de campaña acordado** | Publicar ventanas de congelación y dotar triaje de defectos en el mismo día | Hacer cumplir corte T-48h de datos y designar responsable previo de verificación en RR. HH. | Registros pegados erróneos y aprobaciones tardías que corrompen nóminas |
+| **Confirmaciones fiables** | Mostrar un único estado final inequívoco, fecha de vigencia y ruta de corrección | Comunicar la regla oficial de confirmación a los empleados antes de abrir | Empleados ansiosos que envían duplicados y saturan Soporte |
+| **Bucle rápido compartido** | Compartir desglose diario de causa raíz de defectos con RR. HH. | Ajustar recordatorios a gerentes y plantillas de entrada en la misma semana | Presentaciones trimestrales separadas que llegan meses después del error en nómina |
+| **Métrica compartida de resultado** | Medir conjuntamente **inscripciones correctas a la primera** (no solo tickets de TI) | Asumir la parte de exactitud de datos en la misma métrica única | Optimización local donde TI cierra rápido mientras la exactitud sigue plana |
 
-Redacte las responsabilidades del consumidor como acciones observables, con plazos y responsables. Un consejo impreciso de que se tenga cuidado no sirve durante la primera semana de mayor actividad; en cambio, un plazo límite concreto y una función de verificación asignada resisten la presión.
+### Incorporar los compromisos del consumidor en el manual operativo
 
-### Los ciclos de retroalimentación convierten el uso en aprendizaje
+Las expectativas informales se evaporan bajo presión de campaña. Antes de abrir la inscripción, el propietario del servicio documenta tres compromisos explícitos del consumidor junto con los SLA técnicos:
+1. **Puerta de comprobación previa a la carga**: El coordinador designado de RR. HH. ejecuta una validación automática de formato y elegibilidad 48 horas antes de abrir y resuelve identificadores de empleado ausentes antes de la importación por lotes.
+2. **Ventana de aprobación gerencial**: Los gerentes de departamento completan las aprobaciones de cobertura antes de la marca temporal de congelación publicada, en lugar de enviar excepciones por correo tras el cierre.
+3. **Regla de confirmación oficial única**: Las comunicaciones de RR. HH. instruyen a la plantilla a guiarse por el único comprobante final del portal y usar la vía publicada de edición si cambia una selección, eliminando reenvíos duplicados por ansiedad.
 
-El valor cocreado mejora cuando la retroalimentación llega rápidamente a ambas partes desde el uso del servicio. Las confirmaciones, los informes de errores y las notas de soporte revelan qué instrucciones confunden a las personas y cuándo llegan los datos demasiado tarde para corregirlos. Una revisión semanal conjunta de los defectos convierte las quejas en cambios por ambas partes. Sin ese ciclo, cada parte ajusta su propio ámbito y el resultado conjunto no mejora, como ocurre con las inscripciones del escenario.
+Cuando cualquiera de las partes omite un paso, el registro de defectos anota el punto exacto de traspaso (por ejemplo, aprobación tardía del gerente frente a texto confuso en pantalla) para corregir el mecanismo conjunto en lugar de repartir culpas tras el pago.
 
-Es preferible un ciclo breve y periódico con un indicador de resultados compartido a informes mensuales independientes. El indicador compartido centra la conversación en la exactitud de las inscripciones, en lugar de en el número de incidencias de cada parte.
+### Diagnosticar por qué las correcciones técnicas unilaterales se estancan en el 14 % de error
 
-### Las fugas de valor se manifiestan en soluciones provisionales
+Observe qué ocurre cuando una organización responde a los defectos de inscripción exclusivamente dentro de Ingeniería de TI. Los ingenieros amplían réplicas de lectura en base de datos, acortan tiempos de espera de API e imponen un SLA de cierre de tickets de 4 horas. La latencia del servidor cae de 450 a 120 milisegundos. Sin embargo, los errores de deducción en la primera semana siguen estancados en el 14 %. ¿Por qué? Porque servidores más rápidos procesan más deprisa hojas desactualizadas, y cierres de ticket más rápidos premian a los agentes por marcar duplicados como «Resuelto (duplicado)» sin corregir el aviso confuso de confirmación que empujó al empleado a pulsar enviar tres veces.
 
-Cuando los consumidores crean hojas de cálculo, duplican registros o llaman a un técnico de confianza en lugar de seguir el procedimiento oficial, se está perdiendo valor. Las soluciones provisionales indican que la utilidad, la experiencia o la confianza han fallado en un paso concreto, aunque los informes del proveedor parezcan indicar que todo va bien. Considerarlas una conducta indebida hace que se pase por alto la evidencia. Interpretarlas como retroalimentación sobre el diseño permite ver exactamente dónde falla la cocreación y qué paso requiere un nuevo diseño, formación o una promesa diferente.
+La cocreación auténtica rompe ese bloqueo alineando cuatro elementos entre ambas organizaciones:
+- **Calendario compartido y disciplina de congelación**: TI publica la ventana de corte de lotes mientras RR. HH. asigna un coordinador que ejecuta la verificación previa 48 horas antes para que las filas corruptas no entren a la cola de nóminas.
+- **Retroalimentación inequívoca en el punto de acción**: El portal sustituye tres correos contradictorios por una única insignia de confirmación con marca temporal mostrando el ciclo efectivo de nómina y un enlace único para editar la selección.
+- **Propiedad conjunta de causa raíz**: En lugar de separar tickets técnicos de quejas de datos en RR. HH., ambos equipos etiquetan cada defecto bajo una taxonomía única (fila origen antigua, firma tardía de gerente, estado confuso de interfaz o fallo de cálculo).
+- **Métrica única de resultado conjunto**: Tanto el propietario del servicio de TI como el director de campaña de RR. HH. rinden cuentas sobre **inscripciones correctas a la primera** en la reunión semanal, evitando que nadie declare éxito mientras la plantilla sigue sufriendo errores en nómina.
 
-Cuente las soluciones provisionales como evidencia de pérdida de valor. Cada una señala un paso en el que el servicio oficial no ha creado valor durante su uso.
+## Laboratorio interactivo de decisión: convertir la cocreación en ritmo operativo
 
-### La confianza es un componente del valor
+Avance por dos decisiones consecutivas de gobernanza durante la revisión de inscripción para eliminar defectos recurrentes y reconstruir la confianza de los empleados.
 
-La confianza crece cuando las confirmaciones son claras, los errores se asumen con rapidez y las promesas coinciden con el comportamiento observado. Durante la semana de inscripciones, los empleados juzgan principalmente el servicio según puedan confiar o no en la confirmación definitiva. Un registro técnicamente correcto acompañado de una confirmación confusa también destruye valor, porque las personas persiguen duplicados y pierden confianza. La claridad del proveedor y la disciplina del consumidor protegen la confianza de forma conjunta.
-
-Si una opción mejora la velocidad, pero resta claridad a la confirmación, tenga en cuenta el coste para la confianza. En periodos de mucha incertidumbre, un estado final inequívoco suele importar más que ahorrar unos minutos en un paso administrativo interno.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizar. Vuelva a abrir el registro de la incidencia del ritmo operativo de la campaña de inscripciones y compare el valor anterior, la acción realizada y el valor posterior en los mismos campos. Compruebe que el cambio persiste, además del resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio que no corresponde superarán una revisión rápida, pero fallarán en la siguiente auditoría o ante la próxima incidencia. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que el responsable y el número actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local remita a la nueva versión y no a una copia descargada que ya no tenga responsable. Anote la fuente exacta que consultó, la fecha y el campo que demostró el resultado correcto, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que se evalúa en las opciones del examen cuando dos respuestas parecen útiles, pero solo una coincide con el objetivo, el alcance y la limitación indicados.
-
-## Cómo funciona en la práctica
-
-Establezca el ritmo operativo conjunto para una campaña de inscripciones y compruébelo frente al patrón de errores conocido.
-
-1. Acuerde el calendario de la campaña, con plazos límite para entregar los datos, fechas límite para las aprobaciones y reglas de congelación, antes del lanzamiento.
-2. Reescriba la confirmación para el empleado de modo que el estado definitivo, la fecha de entrada en vigor y el procedimiento de corrección aparezcan primero.
-3. Asigne una función de verificación al consumidor para los datos pegados y un contacto del proveedor para los defectos que deban atenderse en el mismo día.
-4. Celebre una breve revisión semanal de defectos y analice conjuntamente la tasa de inscripciones correctas a la primera y las causas principales.
-5. Cambie una instrucción del proveedor y una práctica del consumidor a partir de la misma evidencia.
-6. Al finalizar la campaña, retire la solución provisional basada en hojas de cálculo que sustituye el nuevo ritmo.
-
-```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "Operativizar la cocreación de valor durante la inscripción en beneficios",
+  "prompt": "Tome dos decisiones consecutivas de gestión de servicio para pasar de ajustes técnicos unilaterales a cocreación eficaz entre proveedor y consumidor.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Paso 1: Tras dos meses de ajuste de servidores en TI, los errores de inscripción en la primera semana siguen en el 14 %. Los registros muestran que la mitad proviene de cargas desactualizadas de RR. HH. y aprobaciones tardías, y la otra mitad de pantallas confusas de confirmación. ¿Qué debe proponer el propietario del servicio?",
+      "choices": [
+        {
+          "label": "Establecer un ritmo operativo conjunto de campaña: cortes escritos de entrada en RR. HH. con verificador designado, confirmaciones finales reescritas y una revisión semanal compartida que mida inscripciones correctas a la primera",
+          "outcome": "Ritmo verdadero de cocreación conjunta",
+          "verdict": "best",
+          "explain": "La cocreación de valor exige aportaciones observables de proveedor y consumidor gobernadas por una métrica compartida de resultado y un bucle rápido de retroalimentación.",
+          "next": "s2"
+        },
+        {
+          "label": "Pedir a Ingeniería de TI añadir más capacidad de servidor y endurecer el SLA de cierre de tickets de TI de 8 horas a 4 horas",
+          "outcome": "Optimización local unilateral",
+          "verdict": "avoid",
+          "explain": "Servidores más rápidos y cierres de ticket más veloces no evitan cargas desactualizadas ni confirmaciones confusas; la exactitud de inscripción seguirá estancada."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Paso 2: Durante la semana de campaña, un desarrollador sugiere quitar el paso resumen de confirmación final para ahorrar 90 segundos en el procesamiento por lotes nocturno, aunque el personal dejará de ver con claridad qué envío es definitivo. ¿Cómo debe decidir el propietario del servicio?",
+      "choices": [
+        {
+          "label": "Aprobar la eliminación para maximizar el rendimiento del procesamiento interno por lotes",
+          "outcome": "Erosiona la confianza del consumidor y dispara trabajo duplicado",
+          "verdict": "avoid",
+          "explain": "La confianza es un componente central del valor percibido. Confirmaciones ambiguas durante semanas sensibles de nómina provocan reenvíos duplicados y llamadas a Soporte."
+        },
+        {
+          "label": "Mantener visible el estado final inequívoco para los empleados y comprobar si bajan los envíos duplicados",
+          "outcome": "Protege la confianza en el punto de uso",
+          "verdict": "best",
+          "explain": "En momentos críticos, un estado final claro y fiable protege el valor percibido y evita tickets duplicados mucho más que ahorrar 90 segundos en un proceso de fondo."
+        }
+      ]
+    }
+  }
+}
 ```
 
-El ritmo hace visible la cocreación. Cada parte asume acciones que la otra puede observar, y el indicador compartido impide atribuirse el éxito por procesar más rápido datos incorrectos. La nueva confirmación protege la confianza en el momento en que los empleados juzgan el servicio en su conjunto.
+## Interpretar soluciones alternativas y señales de confianza
 
-| Contribución | Acción observable | Valor protegido |
-|---|---|---|
-| Consumidor | Respeto de los plazos límite y verificación de los datos | Los datos correctos llegan a la plataforma |
-| Proveedor | Confirmación definitiva clara | Los empleados confían en el resultado |
-| Conjunta | Revisión semanal de defectos | Ambas partes corrigen las causas reales |
+Cada solución alternativa es un mapa diagnóstico de dónde se filtró la cocreación. Cuando los coordinadores de RR. HH. guardan listas paralelas de respaldo o los empleados llaman a su administrativo de nóminas habitual para preguntar «¿llegó realmente mi cambio?», la ruta oficial ha fallado en utilidad, claridad o confianza. Tomar esas llamadas por impaciencia del usuario ignora la prueba objetiva: las personas actúan de manera racional cuando tres avisos ambiguos por correo dejan dudas sobre qué deducción aparecerá en la nómina.
 
-## Errores habituales
+Celebre una breve **reunión semanal de defectos** durante los ciclos de alto volumen en lugar de esperar a un comité directivo trimestral. Analizar juntos las causas principales permite al proveedor aclarar una pantalla mientras el consumidor corrige un hábito de entrada esa misma semana, demostrando que ambas partes aprenden del uso vivo.
 
-- **Ajustar solo la aplicación.** Las correcciones del proveedor no pueden compensar datos tardíos o de mala calidad por parte del consumidor.
-- **Culpar solo al consumidor.** Las confirmaciones confusas generan trabajo duplicado incluso cuando los usuarios actúan con cuidado.
-- **Medir incidencias en lugar de resultados.** El número de actividades puede mejorar mientras la exactitud de las inscripciones sigue igual.
-- **Esperar a la revisión trimestral.** Los ciclos semanales detectan defectos de la campaña cuando todavía resulta barato corregirlos.
-- **No dejar las prácticas por escrito.** En las semanas de mayor actividad se siguen los ritmos documentados o los hábitos antiguos, y rara vez las buenas intenciones.
+### Cerrar el bucle de retroalimentación en cinco días laborables
 
-## Enfoque del examen
+Durante la semana de campaña, el propietario del servicio de TI y el responsable de campaña de RR. HH. revisan un resumen diario compacto con tres cifras: **tasa de inscripción correcta a la primera**, **número de envíos duplicados** y **excepciones por carga tardía**. El día dos, si 40 envíos duplicados apuntan a una etiqueta confusa de tramo de cobertura, TI actualiza de noche el texto de la pantalla de confirmación mientras RR. HH. envía a la mañana siguiente una nota aclaratoria dirigida a los gerentes afectados.
 
-- Identifique contribuciones observables del proveedor y del consumidor en cada escenario de cocreación.
-- Utilice un indicador de resultados compartido para promover el aprendizaje conjunto.
-- Proteja la confianza en el momento de la confirmación que los empleados juzgan realmente.
-- Cambie las prácticas de ambas partes a partir de la misma evidencia sobre los defectos.
+```text
+Enrolment co-creation operating log (Week 1 check):
+- Shared outcome:       First-time-correct enrolments moved from 86% to 97%
+- Provider fix:         Single final confirmation badge + effective date live before day 3
+- Consumer fix:         T-48h HR pre-check caught 22 stale spreadsheet rows before import
+- Trust indicator:      Duplicate employee re-submissions dropped by 70%
+- Next review:          Post-campaign retrospective within 5 working days of close
+```
 
-## Resumen
+Tras cerrar la inscripción, ambos equipos celebran una retrospectiva de 30 minutos en un plazo de cinco días laborables mientras los hechos están frescos, fijando las comprobaciones previas y plantillas validadas en el manual anual estándar.
 
-- el ritmo operativo de la campaña de inscripciones Empiece por el resultado indicado, identifique al responsable y compruebe el registro que demuestra el resultado.
-- **La cocreación requiere prácticas acordadas por el consumidor**: Las prácticas del consumidor forman parte del diseño del servicio, no son algo secundario.
-- **Los ciclos de retroalimentación convierten el uso en aprendizaje**: El valor cocreado mejora cuando la retroalimentación llega rápidamente a ambas partes desde el uso del servicio.
-- **Las fugas de valor se manifiestan en soluciones provisionales**: Cuando los consumidores crean hojas de cálculo, duplican registros o llaman a un técnico de confianza en lugar de seguir el procedimiento oficial, se está perdiendo valor.
-- **La confianza es un componente del valor**: La confianza crece cuando las confirmaciones son claras, los errores se asumen con rapidez y las promesas coinciden con el comportamiento observado.
-- Cierre la incidencia solo cuando una comprobación reciente confirme el objetivo y la evidencia conste en el registro.
+### Diferenciar opciones similares del examen en itil-1.4b
+
+Los escenarios sobre cocreación práctica suelen tentar a los candidatos con ajustes técnicos rápidos o metas internas más estrictas de tickets. Aplique tres pruebas para escoger la mejor opción:
+- Descarte opciones donde el proveedor de TI optimice únicamente velocidad de servidor o SLA de cierre de tickets sin abordar calidad de datos del consumidor, aprobaciones o claridad de confirmación.
+- Prefiera opciones que establezcan **compromisos observables del consumidor** (verificadores designados, horas de corte, comunicación clara) unidos a **bucles rápidos y conjuntos de retroalimentación**.
+- Favorezca respuestas que midan el éxito con una **métrica compartida de resultado** bajo propiedad conjunta de proveedor y consumidor frente a indicadores departamentales separados.
+
+:::predict Anticipe antes de comprobar: ¿por qué medir la velocidad de resolución de tickets de TI por separado de la exactitud de datos de RR. HH. mantiene estancados año tras año los errores de inscripción?
+Porque métricas separadas de actividad recompensan a cada grupo por optimizar su propio silo (TI cierra tickets más deprisa; RR. HH. termina cargas en fecha) sin exponer cómo interactúan los traspasos, aprobaciones tardías y confirmaciones confusas. Una única **métrica compartida de resultado** (inscripciones correctas a la primera) obliga a ambos lados a corregir juntos las causas raíz.
+:::
+
+:::exam-lens Puntos de control prácticos del objetivo itil-1.4 de ITIL Foundation (Version 5)
+- Traduzca la cocreación de valor en **acciones observables del consumidor** (cortes, verificadores, aprobaciones) emparejadas con acciones del proveedor (confirmaciones claras, triaje ágil de defectos).
+- Favorezca **bucles cortos y compartidos de retroalimentación** gobernados por una sola medida conjunta de resultado frente a informes departamentales separados y lentos.
+- Trate las **soluciones alternativas** y la **erosión de confianza** (estados finales ambiguos) como retroalimentación accionable de diseño y no como culpa del usuario.
+:::

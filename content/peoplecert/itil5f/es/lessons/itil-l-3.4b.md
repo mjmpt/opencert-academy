@@ -1,98 +1,106 @@
 ---
 id: itil-l-3.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: es
-title: Operar, entregar y dar soporte a las actividades
-summary: Explicar las actividades de operación, entrega y soporte de los servicios
-  tras la transición.
+title: "Actividades de operar, entregar y soportar"
+summary: "Explique la operación, entrega y soporte de servicios después de la transición."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión del servicio eléctrico e hídrico durante semana de tormenta
+Una empresa regional de aguas opera alertas de fugas, avisos SMS a residentes y despacho de cuadrillas de campo sobre una misma plataforma digital. Durante una semana de tormenta severa se triplica el tráfico de alertas: los servidores se mantienen en un 99,98 % de disponibilidad, pero dos colas descoordinadas envían partes duplicados a las cuadrillas y plantillas SMS ambiguas disparan una avalancha de llamadas repetidas. Explicar por qué un «panel de servidores 100 % en verde» coincidió con clientes indignados exige separar las actividades de **Operar**, **Entregar** y **Soportar**.
+:::
 
-Una empresa de suministro de agua gestiona las alertas de fugas, los mensajes a clientes y la coordinación de los equipos de campo mediante una plataforma. Durante una semana de tormentas, el volumen de alertas se triplica, las plantillas de mensajes confunden a los residentes y los equipos reciben trabajos duplicados desde dos colas. La plataforma siguió disponible, pero los clientes juzgaron el servicio por las visitas incumplidas y los mensajes imprecisos. La persona responsable de guardia debe distinguir entre operar la plataforma, entregar el resultado y dar soporte a quienes dependen de ambos.
+## Trazar límites claros: Operar frente a Entregar frente a Soportar
 
-## Qué necesita saber
+Cuando un servicio supera Transición hacia uso en vivo, tres actividades operativas diferenciadas protegen el valor cada día. Cada actividad es dueña de un objeto distinto y de un conjunto distinto de medidas de desempeño:
 
-### La operación mantiene las capacidades en funcionamiento
+| Actividad en vivo | Objeto del que responde | Pregunta central | Evidencia en semana de tormenta |
+|---|---|---|---|
+| **Operar** | Capacidades técnicas e infraestructura en ejecución | ¿Están los componentes disponibles, seguros, parcheados y dentro de capacidad? | Disponibilidad de plataforma 99,98 %, margen de capacidad en nube mantenido |
+| **Entregar** | Traspaso continuo del resultado acordado a los consumidores | ¿Llegan resultados exactos a residentes y cuadrillas con limpieza y a tiempo? | **Falló**: dos colas solapadas despacharon trabajos duplicados; subieron visitas fallidas |
+| **Soportar** | Restablecer y guiar a las personas cuando ocurren fallos o dudas | ¿Reciben información, asistencia y recuperación rápida residentes y personal afectados? | **Falló**: plantillas SMS vagas provocaron llamadas repetidas y largas esperas |
 
-La operación abarca el funcionamiento diario de las capacidades: supervisión, capacidad, fiabilidad, seguridad y administración rutinaria. Incluye las métricas de disponibilidad, así como la aplicación de parches, la verificación de copias de seguridad y las comprobaciones del rendimiento de los proveedores. La operación es necesaria y, cuando funciona bien, suele pasar inadvertida. Sus medidas describen el estado de la plataforma, una evidencia importante, pero nunca toda la historia del servicio.
+Observe por qué mezclar estas tres actividades oculta daños reales: celebrar paneles verdes de **Operar** (disponibilidad) enmascara flujos rotos de **Entregar** (partes duplicados) y comunicaciones débiles de **Soportar** (avisos confusos a residentes). Cada actividad exige también métricas propias para que la dirección vea las tres con nitidez en semanas normales y picos de tormenta:
+- **Métricas de Operar**: Disponibilidad de infraestructura, margen de autoescalado en nube, cumplimiento de parches de seguridad y latencia de entrega en pasarela SMS externa.
+- **Métricas de Entregar**: Tasa de reparación completa en primera visita, porcentaje de despachos sin partes duplicados y cumplimiento puntual de ventanas de aislamiento de fugas.
+- **Métricas de Soportar**: Tiempo hasta la primera actualización clara al residente, tasa de abandono telefónico, volumen de llamadas repetidas por estado y tiempo medio para restablecer orientación al usuario.
 
-Cuando un escenario destaca el tiempo de actividad durante una semana con malos resultados, clasifique ese dato como evidencia de operación y siga buscando evidencias de entrega y soporte.
+Cuando los tres grupos de métricas figuran juntos en un mismo panel operativo, un gráfico verde de servidor nunca puede disfrazar despachos duplicados en campo ni una centralita desbordada.
 
-### La entrega genera el resultado para el consumidor
+## Convertir Soportar en sensor del ciclo de vida en lugar de sumidero de defectos
 
-La entrega es la prestación continua del resultado del servicio a los consumidores: alertas enviadas correctamente, trabajos coordinados una sola vez, mensajes comprendidos y compromisos cumplidos en los plazos prometidos. Las medidas de entrega evalúan la puntualidad, la precisión y la experiencia del resultado en condiciones normales y de máxima demanda. Los trabajos duplicados y las plantillas imprecisas son fallos de entrega, aunque los servidores sigan funcionando sin problemas.
+Los equipos de soporte escuchan la primera verdad honesta sobre cada producto y servicio. Si tendencias de incidentes, llamadas repetidas y soluciones alternativas de cuadrillas quedan atrapadas dentro de los KPI de atención, **Diseño** y **Construcción** vuelven a publicar exactamente los mismos defectos en la siguiente versión. Tratar Soportar como una cola pasiva de tickets obliga a los agentes a pedir disculpas más deprisa por el mismo SMS confuso en cada temporada de lluvias.
 
-Evalúe la entrega mediante los registros de resultados para el consumidor, no mediante recuentos de actividad interna. Que los equipos reciban un único trabajo correcto a tiempo demuestra más que un panel lleno de comprobaciones verdes de la plataforma.
+Las organizaciones maduras conectan una **ruta estructurada de retorno** desde Soportar hacia **Gestión de Problemas** y los backlogs de producto:
+- Cuantifique temas recurrentes de soporte (por ejemplo, 420 llamadas repetidas ligadas a redacción ambigua de SMS y 68 despachos duplicados ligados a colas de entrada sin fusionar).
+- Enrute causas raíz verificadas (las dos colas de despacho y las plantillas poco claras) directamente hacia ingeniería y diseño del servicio con evidencia real de tickets y códigos postales afectados.
+- Empareje soluciones temporales (como deduplicación manual de despachos) con un propietario designado de corrección y un sprint objetivo para que parches temporales no se conviertan en esfuerzo operativo permanente.
+- Mida cuántos defectos recurrentes de soporte se convierten realmente en soluciones definitivas para que los clientes sufran menos fallos en lugar de recibir disculpas más rápidas.
 
-### Límites entre operar, entregar y dar soporte
+## Coordinar disparadores de modo pico en las tres actividades
 
-Operar mantiene la capacidad en funcionamiento: capacidad, disponibilidad y estado de la plataforma. Entregar pone el valor al alcance de los consumidores: aprovisionamiento, cumplimiento y transferencia del resultado. Dar soporte ayuda a las personas a alcanzar sus objetivos y a recuperarse cuando algo falla. Confundir estas responsabilidades provoca errores habituales, como equipos de soporte centrados en los tickets mientras los defectos de entrega siguen generándolos. Unos límites claros permiten que cada actividad mida aquello de lo que es responsable: el estado, la recepción del resultado y la calidad de la recuperación, respectivamente.
-
-Clasifique el trabajo según su objeto: la capacidad en funcionamiento, el resultado para el consumidor o la persona que necesita ayuda. Las tres medidas son distintas.
-
-### La información del soporte debe llegar al diseño
-
-Los equipos de soporte escuchan la primera versión sincera de cada servicio. Cuando los tickets, las quejas y las soluciones provisionales se quedan dentro de las métricas de soporte, el diseño y el desarrollo repiten los mismos defectos en la siguiente versión. Las vías estructuradas de comunicación trasladan los temas recurrentes a la gestión de problemas y a elementos de la cartera de producto, junto con las evidencias correspondientes. Así, la mesa de soporte se convierte en un sensor del ciclo de vida, en lugar de ser un receptáculo para sus defectos, y los consumidores perciben las correcciones en vez de recibir explicaciones.
-
-Realice un seguimiento de cuántos temas del soporte se convierten en elementos de la cartera de trabajo. Una organización de soporte cuyas conclusiones nunca llegan al diseño es un callejón sin salida para el aprendizaje.
-
-### El soporte ayuda y guía a las personas
-
-El soporte ayuda a los consumidores a recuperar el valor cuando algo falla o les genera confusión. Incluye la gestión de incidentes, el cumplimiento de solicitudes, la orientación, las soluciones provisionales y una comunicación honesta hasta que se resuelve el problema. La calidad del soporte influye en la confianza tanto como el fallo original. Un mensaje claro durante una tormenta puede mantener la confianza mientras trabajan los equipos de reparación; por eso, las plantillas de comunicación forman parte de la preparación del soporte.
-
-En los escenarios, distinga entre corregir la causa técnica y ayudar a las personas afectadas. A menudo, la respuesta correcta hace ambas cosas, en ese orden de visibilidad para el consumidor.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizar. Vuelva a abrir el registro del ticket para la revisión del servicio de la semana de tormentas y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe tanto la persistencia como el resultado inmediato: una configuración guardada en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una comprobación superficial y fallar en la siguiente auditoría o ante el siguiente incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y los recuentos actuales de pasos sigan coincidiendo con el panel del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tenga responsable. Anote la fuente exacta que consultó, la fecha y el campo que demostró que la comprobación fue satisfactoria, para que una persona revisora pueda repetirla sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y las opciones del examen premian la evidencia cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Revise la semana de tormentas desde las perspectivas de operación, entrega y soporte, y después corrija la causa de los trabajos duplicados.
-
-1. Confirme los datos de operación: disponibilidad, margen de capacidad y rendimiento de los proveedores durante el pico de la tormenta.
-2. Mida los datos de entrega: precisión de las alertas, tasa de trabajos duplicados, quejas sobre la claridad de los mensajes y visitas completadas.
-3. Revise los datos de soporte: tiempo de espera para contactar, claridad de las plantillas, actualizaciones sobre la resolución y contactos repetidos.
-4. Rastree los trabajos duplicados hasta las dos colas y asigne a una persona responsable de una de ellas, con una regla para combinar los trabajos.
-5. Reescriba las plantillas para residentes, de modo que se adapten a las tormentas e indiquen con claridad el siguiente paso y el plazo.
-6. Defina los activadores del modo de máxima demanda para que la dotación de personal, las plantillas y las reglas de las colas cambien conjuntamente antes de la siguiente tormenta.
+Temporales severos, plazos fiscales y picos estacionales de comercio tensionan simultáneamente **Operar**, **Entregar** y **Soportar**. En lugar de improvisar en plena crisis, defina **disparadores de modo pico** preacordados que activen cambios coordinados en los tres frentes:
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+Water utility storm-mode trigger (Alert rate > 2x baseline):
+- Operate:  Verify auto-scaling capacity and supplier SMS gateway throughput
+- Deliver:  Enforce single merged crew dispatch queue with deduplication rule
+- Support:  Activate plain-language storm SMS templates (next step + ETA) + surge call rota
+- Proof:    First-visit repair accuracy holds; repeat status-check calls drop by half
 ```
 
-La revisión reconoce la importancia de la operación sin permitir que determine por sí sola el veredicto. Las evidencias de entrega identifican el perjuicio para el consumidor y las evidencias de soporte, el perjuicio para la confianza. Corregir a la vez las colas y las plantillas muestra por qué, durante los picos de demanda, las tres actividades necesitan una única persona responsable de guardia, en lugar de tres informes separados.
+### Revisar la recuperación tras la tormenta en las tres actividades en vivo
 
-| Actividad | Pregunta clave | Evidencia de la semana de tormentas |
-|---|---|---|
-| Operar | ¿Están funcionando las capacidades? | La plataforma siguió disponible |
-| Entregar | ¿Está llegando el resultado a las personas? | Trabajos duplicados y visitas incumplidas |
-| Dar soporte | ¿Se guía a las personas para que se recuperen? | Plantillas imprecisas y llamadas repetidas |
+Tras pasar la semana de tormenta, el propietario del servicio hídrico dirige una revisión de operaciones vivas de 45 minutos inspeccionando los tres pilares juntos antes de la siguiente alerta meteorológica:
+1. **Comprobación de Operar**: Confirme que el autoescalado absorbió un volumen triple de alertas sin limitación de pasarela ni bloqueos de base de datos.
+2. **Comprobación de Entregar**: Audite registros de despacho de campo para demostrar que la regla de deduplicación eliminó envíos duplicados y preservó la reparación en primera visita.
+3. **Comprobación de Soportar y retorno**: Confirme que las llamadas repetidas de consulta bajaron tras cambiar a plantillas claras con hora estimada, y verifique que ambos tickets de causa raíz entraron en el backlog de ingeniería con fechas objetivo.
 
-## Errores habituales
+### Evitar que soluciones temporales operativas se conviertan en carga permanente
 
-- **Presentar el tiempo de actividad como prueba del éxito del servicio.** Los clientes valoran las visitas y los mensajes, no solo el estado de los servidores.
-- **Contar la actividad interna como entrega.** Crear trabajos por duplicado puede dar sensación de actividad, pero los resultados siguen fallando.
-- **Corregir la tecnología sin revisar las plantillas.** Los residentes necesitan orientación mientras los equipos se desplazan para realizar las reparaciones.
-- **Activar el modo de máxima demanda por costumbre.** Los activadores de tormenta deben cambiar conjuntamente la dotación de personal, las colas y los mensajes.
-- **Pasar por alto las colas duplicadas.** Dos colas que parecen correctas pueden, aun así, perjudicar un mismo resultado.
+Durante una semana de tormenta, los supervisores de despacho suelen sobrevivir ejecutando deduplicación manual en hojas de cálculo cada dos horas para impedir que dos cuadrillas acudan a la misma tubería rota. Esa solución temporal protege a los vecinos el martes, pero se convierte en deuda organizativa peligrosa si queda intacta tras escampar.
 
-## Enfoque del examen
+En una operación en vivo saludable, cada solución temporal activa tres acciones de seguimiento dentro de Soportar y Gestión de Problemas:
+1. **Documentar claramente el error conocido**: Publique los pasos temporales de deduplicación y la firma de síntomas en la base de conocimiento de soporte para que cada turno actúe de forma coherente mientras se construye la solución.
+2. **Cuantificar el coste laboral oculto**: Registre cuántas horas de supervisor y retrasos de despacho consumió la solución alternativa durante la semana para que los propietarios de producto prioricen con rigor la fusión de colas frente a nuevas funciones.
+3. **Verificar el cierre definitivo en uso vivo**: Cuando ingeniería fusione ambas colas de despacho, audite la siguiente alerta de lluvias intensas para confirmar que los duplicados caen a cero, compruebe con las cuadrillas un enrutamiento único exacto y retire formalmente la hoja manual de las listas de turno.
 
-- Distinga las medidas de operación, entrega y soporte en las revisiones de incidentes.
-- Evalúe la entrega según la puntualidad, la precisión y la experiencia del resultado para el consumidor.
-- Considere la calidad de la comunicación una actividad de soporte que requiere preparación.
-- Use activadores de máxima demanda que ajusten conjuntamente la operación, la entrega y el soporte.
+### Diferenciar opciones similares del examen en itil-3.4b
 
-## Resumen
+Las preguntas sobre Operar, Entregar y Soportar evalúan si usted separa la salud técnica del traspaso de resultados y de la recuperación humana:
+- Asigne salud de infraestructura, capacidad, parcheo y supervisión de seguridad a **Operar**, traspaso exacto y puntual de resultados al consumidor a **Entregar**, y restablecimiento/guía de personas afectadas a **Soportar**.
+- Rechace opciones que den por exitoso un servicio únicamente porque la disponibilidad de **Operar** es del 99,98 % mientras fallan los resultados de **Entregar** o se desbordan las colas de **Soportar**.
+- Prefiera opciones que conecten incidentes recurrentes y soluciones alternativas de **Soportar** hacia **Gestión de Problemas** y backlogs de **Diseño/Construcción** bajo un único Propietario del servicio responsable.
 
-- la revisión del servicio de la semana de tormentas Empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **La operación mantiene las capacidades en funcionamiento**: La operación abarca el funcionamiento diario de las capacidades: supervisión, capacidad, fiabilidad, seguridad y administración rutinaria.
-- **La entrega genera el resultado para el consumidor**: La entrega es la prestación continua del resultado del servicio a los consumidores: alertas enviadas correctamente, trabajos coordinados una sola vez, mensajes comprendidos y compromisos cumplidos en los plazos prometidos.
-- **Límites entre operar, entregar y dar soporte**: Operar mantiene la capacidad en funcionamiento: capacidad, disponibilidad y estado de la plataforma.
-- **La información del soporte debe llegar al diseño**: Los equipos de soporte escuchan la primera versión sincera de cada servicio.
-- **El soporte ayuda y guía a las personas**: El soporte ayuda a los consumidores a recuperar el valor cuando algo falla o les genera confusión.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la evidencia quede registrada.
+:::predict Anticipe antes de comprobar: durante un corte por tormenta invernal, los ingenieros restauran la base de datos de respaldo en 20 minutos, pero la satisfacción del cliente cae en picado porque los residentes no recibieron actualizaciones durante dos horas y colapsaron la línea telefónica. ¿Qué dos actividades en vivo divergieron?
+**Operar** tuvo éxito rápido (restauración técnica en 20 minutos), mientras que **Soportar** (y la comunicación al consumidor) falló al no orientar a las personas afectadas durante la recuperación. En ITIL, restablecer componentes técnicos y apoyar a las personas afectadas son deberes diferenciados que deben ejecutarse juntos.
+:::
+
+:::warning Antipatrones en operación en vivo
+- **Informar disponibilidad de servidores como éxito total del servicio**: los clientes experimentan visitas completadas y avisos claros, no gráficos verdes de CPU.
+- **Medir actividad intensa como entrega**: despachar partes duplicados infla el volumen de actividad mientras degrada los resultados reales.
+- **Corregir causas técnicas sin actualizar la comunicación de soporte**: plantillas claras para residentes preservan la confianza mientras las cuadrillas siguen en ruta.
+- **Tratar Soportar como un callejón sin salida de tickets**: incidentes recurrentes y soluciones alternativas deben alimentar Gestión de Problemas y backlogs de Diseño.
+:::
+
+:::exam-lens Puntos de control de servicio en vivo del objetivo itil-3.4 de ITIL Foundation (Version 5)
+- Separe **Operar** (salud y capacidad de ejecución técnica), **Entregar** (traspaso exacto y puntual del resultado al consumidor) y **Soportar** (restaurar y guiar a personas ante incidentes y solicitudes).
+- Juzgue **Entregar** por exactitud y puntualidad del resultado para el consumidor, nunca por volumen interno de actividad ni disponibilidad aislada de servidor.
+- Enrute tendencias recurrentes de **Soportar** y soluciones temporales hacia **Gestión de Problemas** y backlogs de **Diseño/Construcción** como entrada continua del ciclo de vida.
+:::

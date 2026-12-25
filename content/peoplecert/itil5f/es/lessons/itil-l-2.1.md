@@ -1,92 +1,156 @@
 ---
 id: itil-l-2.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.1]
 lang: es
-title: Las cuatro dimensiones y la gestión holística
-summary: Explique las cuatro dimensiones de la gestión de productos y servicios y
-  el enfoque holístico.
+title: "Las cuatro dimensiones y la gestión holística"
+summary: "Explique las cuatro dimensiones de la gestión de productos y servicios y el enfoque holístico."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de fallos en cajas de autopago en tiendas minoristas
+Una cadena minorista despliega una nueva aplicación móvil para reportar averías de hardware en cajas de autopago. La aplicación supera todas las pruebas de ingeniería, pero dos semanas después los gerentes de tienda vuelven a acumular formularios en papel, los técnicos de campo llegan sin escáneres de repuesto y el proveedor externo de reparación rechaza tickets porque su centro de ayuda usa códigos de avería incompatibles. Corregir únicamente la aplicación móvil no desbloqueará las colas de tienda; el fallo abarca simultáneamente las **cuatro dimensiones** de la gestión de productos y servicios.
+:::
 
-Una cadena de tiendas pone en marcha reparaciones de cajas de autopago mediante una nueva aplicación, pero las tiendas siguen acumulando formularios en papel, los técnicos no disponen de piezas y el servicio de asistencia del proveedor utiliza códigos de incidencia distintos. Las ventas mejoraron durante una semana, pero después volvieron las quejas. El director de operaciones pregunta por qué una aplicación bien diseñada ha fallado en las tiendas, y la responsable de mejora insiste en que la respuesta implica a las personas, el flujo de trabajo, la tecnología y los socios en su conjunto, en lugar de otro parche para la aplicación. La revisión necesita las cuatro dimensiones como lista de comprobación práctica para la próxima incidencia.
+## Las cuatro dimensiones que configuran cada producto y servicio digital
 
-## Lo que necesita saber
+ITIL Foundation (Version 5) evalúa cada producto, servicio y mejora mediante **cuatro dimensiones interdependientes** (mientras factores externos políticos, económicos, sociales, tecnológicos, legales y ambientales presionan sobre las cuatro desde fuera):
 
-### Las cuatro dimensiones determinan todos los servicios
+| Dimensión | Qué abarca | Señal en el fallo de autopago minorista | Foco de remediación conjunta |
+|---|---|---|---|
+| **Organizaciones y Personas** | Roles, competencias, cultura, cobertura de turnos, comunicación e incentivos | Los turnos pico carecen de personal formado en diagnóstico; gerentes vuelven al papel | Alinear cobertura de turnos, formación práctica breve y roles claros de escalado |
+| **Información y Tecnología** | Aplicaciones, bases de datos, telemetría, bases de conocimiento y calidad de datos | Técnicos de campo no ven historial previo de fallos desde la aplicación en tienda | Mostrar historial de activos y averías con claridad en dispositivos móviles del técnico |
+| **Socios y Suministradores** | Vendedores externos, contratos, logística de repuestos y condiciones compartidas | El proveedor externo usa códigos de fallo distintos y retrasa repuestos | Sincronizar mapeos de códigos y exigir compromiso previo de stock de repuestos |
+| **Flujos de valor y Procesos** | Flujos de extremo a extremo, traspasos, aprobaciones y pasos de coordinación | Formularios en papel eluden la app; pedido de piezas empieza tras la llegada del técnico | Unificar entrada y despacho de piezas en un solo flujo medido por reparación en primera visita |
 
-Las cuatro dimensiones de la gestión de productos y servicios son las organizaciones y las personas, los flujos de valor y los procesos, la información y la tecnología, y los socios y proveedores. Cada dimensión influye en el coste, el riesgo, la experiencia y los resultados, y una debilidad en cualquiera de ellas puede contrarrestar la fortaleza de las demás. La aplicación del escenario se sitúa principalmente en la dimensión de información y tecnología. Las colas, la falta de piezas y la discordancia entre los códigos de incidencia corresponden a las otras tres dimensiones.
+La debilidad en cualquier dimensión puede anular la excelencia de las otras tres. Una aplicación bien diseñada (**Información y Tecnología**) fracasa por completo cuando la logística de repuestos (**Socios y Suministradores**), los flujos de despacho (**Flujos de valor y Procesos**) y las competencias en turno (**Organizaciones y Personas**) quedan desalineados.
 
-Cuando una solución afecta únicamente a la tecnología, compruebe las otras tres dimensiones antes de aceptarla. En las opciones del examen se valora un diagnóstico equilibrado por encima del entusiasmo por una sola dimensión.
+Observe cómo cada dimensión se conecta directamente con el fallo de las cajas de autopago:
+1. **Organizaciones y Personas**: Los turnos pico de tarde y fin de semana cuentan con personal a tiempo parcial que nunca recibió formación básica sobre diagnóstico de escáneres, por lo que los gerentes vuelven a portapapeles de papel en dos semanas.
+2. **Información y Tecnología**: La aplicación registra el parte inicial de fallo correctamente, pero los técnicos de campo llegan al establecimiento sin visibilidad sobre intentos previos de sustitución ni sobre el estado de red local de la tienda.
+3. **Socios y Suministradores**: El proveedor externo rechaza despachos electrónicos cuando el personal selecciona categorías internas que no coinciden con la taxonomía contractual de averías del proveedor, retrasando el envío de escáneres de reemplazo.
+4. **Flujos de valor y Procesos**: El pedido de piezas comienza únicamente después de que un técnico visita la tienda y confirma el fallo, convirtiendo un simple cambio de escáner en un bloqueo de cola de dos visitas y cuatro días.
 
-### Holístico significa optimizar en conjunto
+Reparar una sola pieza de forma aislada deja las líneas de cobro bloqueadas. Únicamente una acción coordinada en las cuatro dimensiones restablece la reparación completa en la primera visita.
 
-Un enfoque holístico considera las dimensiones en conjunto y optimiza el resultado global en lugar de una sola parte. La optimización local es un patrón de fallo recurrente: un paso más rápido en la aplicación que genera una cola más lenta en la tienda, o una cláusula más barata con el proveedor que aumenta el coste de gestión interno. La gestión holística vigila las interacciones, equilibra las compensaciones y acepta una pequeña pérdida en una dimensión a cambio de una mejora mayor en el resultado total.
+## Laboratorio interactivo de decisión: diagnosticar en las cuatro dimensiones
 
-Evalúe las opciones según el resultado total en todas las dimensiones. Una respuesta que mejora una medida mientras traslada costes a los usuarios o los socios suele incumplir el criterio holístico.
+Recorra dos decisiones de gobernanza en la revisión de operaciones minoristas para evitar parches de una sola dimensión y no crear nuevos silos departamentales.
 
-### Las compensaciones entre dimensiones deben decidirse explícitamente
-
-La gestión holística se pone a prueba cuando las dimensiones entran en conflicto. Un socio más barato debilita el control. Una mayor seguridad tecnológica ralentiza el proceso para quienes trabajan con mucha carga. Una mayor automatización reduce los costes de personal y aumenta las exigencias de cualificación. Ninguna de estas compensaciones se resuelve por sí sola, y fingir lo contrario permite que la dimensión más visible se imponga por defecto. Un diseño de servicios maduro registra la compensación, identifica quién la decidió e indica qué se medirá para comprobar si la decisión fue acertada.
-
-Prefiera las respuestas que ponen de manifiesto la compensación y asignan quién debe tomar la decisión. Las palabras que apelan a la armonía sin un mecanismo de decisión son una señal de alerta.
-
-### Las dimensiones orientan el diagnóstico, no crean silos
-
-Las dimensiones son una ayuda para el análisis, no cuatro nuevos feudos departamentales. Asignar permanentemente una dimensión a cada equipo reproduce el problema de los silos que el modelo pretende evitar. En su lugar, utilice las dimensiones en las revisiones, el aprendizaje de incidentes y la planificación de mejoras para que los factores relacionados con las personas, los procesos, la información o los socios salgan a la luz cuanto antes. La responsabilidad por el resultado global sigue correspondiendo al responsable del servicio.
-
-En un escenario, espere que la acción correcta reúna las dimensiones afectadas para revisar un resultado común. Descarte las opciones que asignan el problema a un único responsable de dimensión y lo dan por cerrado ahí.
-
-La verificación requiere una observación reciente, no confiar en la memoria del cambio que acaba de realizarse. Vuelva a abrir el registro de la incidencia para la revisión de las cuatro dimensiones en la tienda y compare el valor anterior, la acción realizada y el valor posterior en los mismos campos. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una comprobación superficial, pero fallarán en la siguiente auditoría o incidencia. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que la persona responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tenga responsable. Registre la fuente exacta que ha consultado, la fecha y el campo que demostró el éxito, para que una persona revisora pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y las opciones del examen premian la evidencia cuando dos alternativas parecen útiles, pero solo una se ajusta al objetivo, el alcance y la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Realice la revisión de la incidencia en la tienda considerando las cuatro dimensiones y elabore una única lista conjunta de acciones.
-
-1. Reformule el fallo en el mostrador de la tienda, incluidos el tiempo de espera en la cola y las visitas repetidas.
-2. Examine las organizaciones y las personas: competencias, dotación de personal, incentivos y comunicación durante las horas punta.
-3. Examine los flujos de valor y los procesos: gestión de formularios, flujo de piezas y alineación de los códigos de incidencia.
-4. Examine la información y la tecnología: comportamiento de la aplicación, calidad de los datos y acceso de los técnicos a los registros.
-5. Examine los socios y proveedores: disponibilidad de piezas, códigos del servicio de asistencia y compromisos de respuesta.
-6. Acuerde una solución conjunta por cada dimensión débil, con una medida compartida del resultado y una fecha de revisión.
-
-```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "Equilibrar las cuatro dimensiones en la recuperación de cajas de autopago",
+  "prompt": "Tome dos decisiones consecutivas de gestión para reparar las averías de autopago en tienda como un único sistema conectado.",
+  "trademark": "Illustrative service management exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Paso 1: Tras aumentar las quejas, el equipo de producto de la app propone lanzar la próxima semana una interfaz móvil más rápida para enviar tickets 30 segundos antes. Mientras tanto, los técnicos siguen sin repuestos y los códigos del proveedor rebotan. ¿Cómo debe responder el director de operaciones?",
+      "choices": [
+        {
+          "label": "Reunir a operaciones de tienda, ingeniería de la app, responsables del flujo de despacho y proveedor de piezas en torno a un resultado común (reparación en primera visita) y corregir el eslabón débil en las cuatro dimensiones juntas",
+          "outcome": "Recuperación equilibrada transversal a las dimensiones",
+          "verdict": "best",
+          "explain": "Optimizar una dimensión (interfaz más rápida) ignorando dotación de personal, flujo de despacho y desajuste de códigos con el suministrador es optimización local. La optimización conjunta en las cuatro dimensiones repara el resultado real en tienda.",
+          "next": "d2"
+        },
+        {
+          "label": "Financiar primero la interfaz móvil más rápida y ordenar a las tiendas dejar de usar formularios en papel de inmediato",
+          "outcome": "Optimización tecnológica local",
+          "verdict": "avoid",
+          "explain": "Ahorrar 30 segundos al abrir un parte no sirve de nada cuando las piezas llegan tarde y los códigos rebotan; las tiendas seguirán usando soluciones alternativas hasta corregir las otras tres dimensiones."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Paso 2: Alguien sugiere designar directivos permanentes para cuatro «Departamentos de Dimensión» separados para que cada área optimice su propia dimensión de forma independiente. ¿Debe el director adoptar esa estructura?",
+      "choices": [
+        {
+          "label": "Sí, departamentos permanentes separados por dimensión aseguran que cada dimensión tenga sus propios objetivos KPI",
+          "outcome": "Recrea silos organizativos",
+          "verdict": "avoid",
+          "explain": "Las cuatro dimensiones son una lente de diagnóstico, no cuatro nuevos silos. Imperios separados por dimensión optimizan métricas locales a costa del resultado del consumidor."
+        },
+        {
+          "label": "No, mantener la propiedad del resultado en el Propietario del servicio y usar las cuatro dimensiones como lente compartida entre equipos, registrando disyuntivas explícitas cuando compiten entre sí",
+          "outcome": "Gobernanza integral del sistema preservada",
+          "verdict": "best",
+          "explain": "Mantener una propiedad unificada del resultado mientras se revisan juntas las cuatro dimensiones garantiza que las disyuntivas (seguridad frente a rapidez, o coste frente a control) se decidan explícitamente por el valor total."
+        }
+      ]
+    }
+  }
+}
 ```
 
-La revisión evita que la conversación se limite a la aplicación. Cada dimensión aporta una debilidad comprobable y una solución, todas vinculadas a la resolución en la primera visita. Ese resultado compartido evita que una persona responsable de una dimensión declare la victoria mientras persisten las colas en las tiendas.
+## Hacer explícitas las disyuntivas entre dimensiones
 
-| Dimensión | Señal del fallo en la tienda | Enfoque de la solución conjunta |
-|---|---|---|
-| Organizaciones y personas | Horas punta sin cubrir | Cobertura de personal y competencias |
-| Flujos de valor y procesos | Los formularios en papel evitan la aplicación | Una única vía de gestión de incidencias alineada |
-| Información y tecnología | Los técnicos no tienen acceso a los registros | Datos compartidos y precisos |
-| Socios y proveedores | Las piezas y los códigos no coinciden | Compromisos alineados |
+Una gestión equilibrada no significa que cada dimensión obtenga todo a la vez. Las dimensiones tiran habitualmente en direcciones opuestas:
+- Controles de acceso más estrictos en **tecnología** pueden ralentizar los **procesos** del personal en tienda.
+- Un contrato más barato de **suministrador** puede elevar la carga interna de coordinación de **personas**.
+- Mayor **automatización** recorta trabajo repetitivo mientras eleva la exigencia de competencias especializadas.
 
-## Errores habituales
+La gestión madura saca esas disyuntivas a la luz, nombra a la persona responsable de decidir y juzga la elección por el **resultado total para el consumidor** en lugar de permitir que un departamento imponga su métrica estrecha trasladando costes a los demás.
 
-- **Limitarse a corregir la aplicación.** La solidez de la tecnología no puede resolver carencias de personal, procesos o socios.
-- **Crear cuatro silos por dimensión.** Los feudos permanentes por dimensión reproducen el problema que el modelo pretende evitar.
-- **Optimizar una sola medida.** Un paso más rápido que alarga las colas perjudica el resultado total.
-- **Culpar a las tiendas de oponer resistencia.** La resistencia suele señalar una debilidad real en alguna dimensión.
-- **Revisar las dimensiones por separado.** Las interacciones entre dimensiones causan la mayoría de los fallos de servicio.
+### Ejecutar una revisión de recuperación en cuatro dimensiones para el servicio de autopago
 
-## Enfoque del examen
+Antes de financiar la siguiente versión de la aplicación móvil de reportes, el Propietario del servicio recorre junto con operaciones de tienda, ingeniería de la app, responsables de despacho y el proveedor de reparación una lista operativa compartida:
 
-- Nombre las cuatro dimensiones y determine en cuál se encuentra el fallo en cada caso antes de elegir una solución.
-- Evalúe las opciones por el resultado total, no por una medida de una sola dimensión.
-- Mantenga en la persona responsable del servicio la responsabilidad por el resultado en todas las dimensiones.
-- Considere los silos por dimensión como un patrón de respuesta incorrecta.
+```text
+Four-dimension checkout recovery record:
+- Organizations & People: 15-minute peak-shift refresher + named store triage lead per shift
+- Information & Technology: Technician mobile view exposes last 3 store faults + live asset ID
+- Partners & Suppliers:   Unified 12-code fault mapping + pre-staged spare scanners at regional hubs
+- Value Streams & Proc:   Single intake-to-parts dispatch triggered automatically at ticket triage
+- Shared outcome proof:   First-visit fix rate >= 85% and paper workaround forms retired
+```
 
-## Resumen
+Cada equipo sigue la misma **tasa de reparación en primera visita** junto con la retirada de formularios en papel. Si las tiendas dejan de usar papel pero los técnicos siguen haciendo dos desplazamientos porque los repuestos siguen en un almacén central, el Propietario del servicio detecta al instante que **Socios y Suministradores** y **Flujos de valor y Procesos** aún requieren ajuste en vez de culpar a la adopción de la app.
 
-- la revisión de las cuatro dimensiones en la tienda Empiece por el resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Las cuatro dimensiones determinan todos los servicios**: Las cuatro dimensiones de la gestión de productos y servicios son las organizaciones y las personas, los flujos de valor y los procesos, la información y la tecnología, y los socios y proveedores.
-- **Holístico significa optimizar en conjunto**: Un enfoque holístico considera las dimensiones en conjunto y optimiza el resultado global en lugar de una sola parte.
-- **Las compensaciones entre dimensiones deben decidirse explícitamente**: La gestión holística se pone a prueba cuando las dimensiones entran en conflicto.
-- **Las dimensiones orientan el diagnóstico, no crean silos**: Las dimensiones son una ayuda para el análisis, no cuatro nuevos feudos departamentales.
-- Cierre la incidencia únicamente cuando una comprobación reciente confirme el objetivo y la evidencia quede registrada.
+### Cómo condicionan las fuerzas externas PESTLE a las cuatro dimensiones
+
+Incluso un modelo operativo interno equilibrado actúa dentro de fuerzas externas políticas, económicas, sociales, tecnológicas, legales y ambientales que presionan a la vez sobre las cuatro dimensiones. En el ejemplo minorista, las expectativas de los clientes (**Social**) exigen filas ágiles de autopago en horas punta de fin de semana; el encarecimiento de mano de obra de campo y repuestos (**Económico**) estrecha los márgenes de mantenimiento; los estándares de seguridad de terminales de pago (**Legal/Regulatorio**) restringen qué empleados de tienda pueden abrir carcasas físicas; y reducir desplazamientos duplicados de técnicos disminuye combustible y huella de carbono (**Ambiental**).
+
+Observar las cuatro dimensiones dentro de ese entorno evita parches estrechos. Enviar dos veces a un técnico porque no se preposicionaron escáneres malgasta presupuesto y emisiones mientras las cajas siguen cerradas. Al sincronizar códigos con el proveedor, mostrar historial en el móvil del técnico, automatizar el envío de repuestos desde el triaje y dar repasos breves por turno, la cadena mejora la experiencia del comprador, elimina desplazamientos duplicados y controla el coste en todo el sistema.
+
+### Verificar el equilibrio dimensional durante las revisiones en tienda
+
+Una vez en marcha el plan conjunto de recuperación, el Propietario del servicio dirige una revisión mensual de 30 minutos comprobando cuatro evidencias concretas juntas en lugar de leer informes aislados por departamento:
+- **Organizaciones y Personas**: Audite cuadrantes de fin de semana para verificar al menos una persona formada en diagnóstico por tienda y confirme el abandono de formularios en papel.
+- **Información y Tecnología**: Muestree diez partes cerrados de campo para confirmar que los técnicos vieron historial previo completo e ID de activo antes de llegar al local.
+- **Socios y Suministradores**: Controle tasas de rechazo de códigos del proveedor y roturas de stock de escáneres en centros regionales antes de que crezcan las colas.
+- **Flujos de valor y Procesos**: Mida el tiempo de ciclo completo de reparación desde el envío de la tienda hasta la restauración verificada en primera visita.
+
+### Diferenciar opciones similares del examen en itil-2.1
+
+Las preguntas sobre las cuatro dimensiones evalúan el pensamiento sistémico holístico frente a parches aislados. Aplique tres reglas al escoger una respuesta:
+- Rechace opciones que parchen solo **Información y Tecnología** (pantallas más rápidas o alertas adicionales) cuando los síntomas muestren claramente brechas de competencias, contratos con suministradores o traspasos de flujo.
+- Rechace opciones que conviertan las cuatro dimensiones en cuatro departamentos permanentes con KPI locales enfrentados; mantenga unificada la propiedad del resultado en el Propietario del servicio.
+- Prefiera opciones que evalúen juntas las cuatro dimensiones, expliciten disyuntivas transversales y gobiernen las decisiones por valor completo al consumidor.
+
+:::predict Anticipe antes de comprobar: reforzar la autenticación de seguridad en la app minorista mejora un 100 % la puntuación de cumplimiento técnico, pero añade cuatro pantallas manuales adicionales de inicio de sesión en hora punta y duplica la longitud de las colas en caja. ¿Representa esto una gestión equilibrada en las cuatro dimensiones?
+**No.** Es **optimización local** de una sola dimensión (seguridad en Información y Tecnología) degradando resultados en Personas y Flujos de valor. Un diseño equilibrado logra el control de seguridad de forma limpia (por ejemplo, toque de tarjeta SSO) sin trasladar demoras excesivas al personal en hora punta.
+:::
+
+:::exam-lens Puntos de control del objetivo itil-2.1 de ITIL Foundation (Version 5)
+- Memore las **cuatro dimensiones**: **Organizaciones y Personas**, **Información y Tecnología**, **Socios y Suministradores**, y **Flujos de valor y Procesos**.
+- Rechace soluciones de una sola dimensión (especialmente parches puramente tecnológicos) cuando los síntomas revelen brechas de personas, flujo o suministradores.
+- Trate las cuatro dimensiones como una **lente de revisión conjunta**, nunca como cuatro silos departamentales permanentes.
+- Evalúe disyuntivas por el **resultado total de extremo a extremo** y documente decisiones explícitas cuando las dimensiones tiren en sentido contrario.
+:::
