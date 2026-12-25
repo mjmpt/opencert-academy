@@ -30,12 +30,12 @@ A service desk manager opens a quarterly review after three departments describe
 
 In ITIL Foundation (Version 5), digital product and service management relies on a shared understanding of how value is defined and delivered across teams:
 
-- **Product**: a tangible or digital offering that an organization makes available, such as a payroll software application, a managed cloud tenant, or a corporate laptop.
-- **Service**: a means of delivering value to consumers by facilitating outcomes they want to achieve without requiring them to own or manage all underlying operational costs and risks (for example, pay-run support, access administration, hosting operations, and incident recovery).
-- **Outcome**: the tangible result the consumer actually cares about (employees paid accurately on payday).
-- **Resources**: finite inputs consumed or applied during management, including people, budget, facilities, suppliers, and information.
+- **Product**: a tangible or digital offering that an organization makes available, such as a payroll software application, a managed cloud tenant, or a corporate laptop. A product is a configuration of resources created or acquired to be offered to consumers. By itself, an unconfigured software binary or unprovisioned cloud account sits idle without delivering day-to-day business results.
+- **Service**: a means of delivering value to consumers by facilitating outcomes they want to achieve without requiring them to own or manage all underlying operational costs and risks (for example, pay-run support, access administration, hosting operations, and incident recovery). The consumer relies on the service so that payroll specialists focus on pay accuracy and statutory rules rather than database patching or server failover.
+- **Outcome**: the tangible result the consumer actually cares about (employees paid accurately on payday, tax filings submitted cleanly, and audit records retrievable on request). Outcomes sit with the consumer's business goals, whereas technical availability or deployed features are **outputs** produced by the provider.
+- **Resources**: finite inputs consumed or applied during management, including people, budget, facilities, suppliers, technology, and accurate information. Every change, support shift, and license renewal draws from this finite pool, so capacity and funding limits must shape lifecycle decisions from day one.
 
-Many real offerings blend goods and services together. A laptop is a physical good, while imaging, security patching, warranty replacement, and help desk support are the surrounding services that keep the employee productive.
+Many real offerings blend goods and services together. A laptop is a physical good, while imaging, security patching, warranty replacement, and help desk support are the surrounding services that keep the employee productive. In the same way, the payroll platform pairs a software product (calculation engine, tax tables, reporting screens) with ongoing services (release testing, identity access provisioning, pay-run monitoring, and urgent incident recovery). Separating what is built from what keeps it usable stops engineering and support from talking past each other.
 
 | Governance layer | Payroll platform example | Core management question |
 |---|---|---|
@@ -44,9 +44,22 @@ Many real offerings blend goods and services together. A laptop is a physical go
 | Outcome | Staff paid accurately and on time | What value breaks if this fails? |
 | Resource | Specialist engineering hours, vendor fees, reliable HR data | Which scarce inputs constrain delivery and carry cost? |
 
+### Connecting build choices, operational costs, and consumer risk
+
+When engineering evaluates a payroll feature solely as a product release, hidden support work is easy to overlook. Suppose engineering ships a new tax-export screen without automated validation or clear error messages. The launch checklist looks green because the feature compiles and passes unit tests. Yet during each monthly pay run, payroll clerks encounter cryptic export failures, open 40 urgent tickets, and spend 30 staff hours reconciling CSV files by hand. Those 30 hours and the delayed filings are part of the true cost and risk of the offering.
+
+Financing both licenses and support under one shared lifecycle view forces teams to weigh build shortcuts against ongoing operational effort. Investing two extra days in input validation and support runbooks during build can remove hundreds of support hours over the next three years. Conversely, keeping an aging custom payroll module alive only because its software license is already paid ignores the rising engineering hours, compliance risk, and staff burnout required to nurse it through every pay cycle.
+
 ## Full-lifecycle management and measurable value creation
 
-Product and service management spans the entire lifecycle: deciding what to build or acquire, designing and transitioning it, operating and supporting it in live use, measuring performance, improving continuously, and retiring or replacing it when value declines.
+Product and service management spans the entire lifecycle: deciding what to build or acquire, designing and transitioning it, operating and supporting it in live use, measuring performance, improving continuously, and retiring or replacing it when value declines. Treating launch day as the finish line leaves an offering without clear funding for upgrades, security compliance, or eventual decommissioning.
+
+To govern the full lifecycle cleanly, each stage answers a concrete management question before work moves forward:
+1. **Concept and funding**: Which consumer outcome justifies spending scarce people and money here, and what alternatives were rejected?
+2. **Design and build or acquisition**: Does the design include operability (monitoring, access control, backup, runbooks) alongside functional features?
+3. **Transition and live operation**: Are support teams trained, data feeds verified, and escalation triggers active before consumers depend on the offering?
+4. **Measurement and continual improvement**: Do outcome timeliness, cost per pay cycle, operational risk, and user experience confirm that value is holding?
+5. **Retirement or replacement**: When maintenance toil, vendor risk, or regulatory gaps outweigh benefits, how will historical payroll records be archived and users migrated cleanly?
 
 ```oca-walkthrough
 {
@@ -162,6 +175,24 @@ next lifecycle review: end of quarter
 ```
 
 This single record lets finance track both license and staffing inputs together, gives support clarity on the consumer outcome their rota protects, and names who holds authority to invest in fixes or retire the offering when risk outweighs value.
+
+### Running the quarterly payroll review with verifiable evidence
+
+During the quarterly governance review, the payroll service owner tests the shared record against four concrete evidence checks rather than relying on anecdotal confidence:
+
+1. **Outcome verification**: Check whether all scheduled pay runs closed accurately on payday and whether statutory filings met deadlines without manual emergency adjustments.
+2. **Resource and cost reconciliation**: Add vendor license fees, cloud hosting spend, 0.5 FTE support rota hours, and the 30 monthly hours of payroll clerk manual workarounds to see the true cost per pay cycle.
+3. **Risk and resilience inspection**: Review near-miss incidents, unpatched dependencies, and single-point-of-failure knowledge gaps across the support rota.
+4. **Experience and workaround check**: Interview payroll clerks directly to spot shadow spreadsheets or repeated help-desk complaints that uptime charts conceal.
+
+If manual workarounds stay above threshold for two consecutive quarters or compliance risk climbs, the service owner uses this evidence to fund targeted automation or schedule orderly platform replacement, recording the decision, budget impact, and next review date in the shared service record.
+
+### Differentiating similar exam options on itil-1.1
+
+Exam scenarios on this objective frequently test whether you can separate **outputs** from **outcomes** and **isolated launch projects** from **full-lifecycle management**. When two options both sound constructive, compare them against three filters:
+- If one option focuses on finishing software code on schedule while the other links build choices to live support capacity and payday outcomes, pick the lifecycle option.
+- If one option uses login counts, feature velocity, or 99.95% server uptime as proof of value while the other weighs consumer outcome achievement against cost, risk, and experience, pick the measurable-value option.
+- If one option treats an internal team's engineering hours as free because salaries are already paid while the other counts staff time as a finite resource, pick the resource-aware option.
 
 :::predict Predict before checking: an application has 99.95% uptime and 10,000 daily logins, yet requires constant manual workarounds to avoid billing errors. Does high uptime prove the service delivers strong value?
 No. Uptime measures a technical output of the product, and login volume can simply reflect mandatory use. Value depends on whether the consumer achieves the desired outcome at acceptable cost, risk, and experience.

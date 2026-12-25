@@ -34,7 +34,12 @@ A city council wants to unify six aging permit websites, four shared email inbox
 - **Observed frontline workarounds**: shadowing clerks during peak weeks to uncover hidden legal exceptions and informal spreadsheets.
 - **Hard constraints**: statutory deadlines, accessibility regulations, data-retention rules, and realistic staffing limits.
 
-Crucially, disciplined discovery **grades evidence quality** and states what remains unknown. Design commits firmly where evidence is solid (statutory clocks) and keeps options flexible where uncertainty remains (new permit volume forecasts).
+Crucially, disciplined discovery **grades evidence quality** and states what remains unknown. Design commits firmly where evidence is solid (statutory clocks verified by legal counsel) and keeps options flexible where uncertainty remains (how quickly residents will shift from telephone calls to online forms). Assigning confidence grades, such as High for verified legal duties, Medium for historical channel mix, and Low for future adoption forecasts, prevents unverified guesses from hardening into fixed vendor scope.
+
+Notice why skipping discovery turns into expensive rework later in the municipal portal project:
+- A vendor quoting within 48 hours prices the happy-path form screens while ignoring six separate statutory approval timers across building, event, and parking permits.
+- Without shadowing frontline clerks during post-election spikes, designers miss the manual exception checks clerks run on incomplete heritage filings.
+- Without testing assistive screen-reader navigation early, accessibility defects surface only at final acceptance testing when layout changes cost ten times more.
 
 ## Design: shaping the full offering, not just screen mockups
 
@@ -46,6 +51,10 @@ Crucially, disciplined discovery **grades evidence quality** and states what rem
 | **Legal & Accessibility Constraints** | Mandatory statutory timers, audit logs, and assistive-technology conformance | Launching a sleek portal that misses legal deadlines or fails accessibility audits |
 | **Operating Model & Roles** | Frontline clerk handoffs, escalation owners, peak-week staffing, supplier boundaries | Building software nobody is staffed or trained to operate |
 | **Prototypes of Hard Paths** | Lightweight prototypes tested with real residents and clerks on the two trickiest permit workflows | Discovering unworkable edge cases only after spending full build budget |
+
+### Prototyping the hardest paths first
+
+Teams frequently waste early design weeks polishing login screens and standard profile pages while leaving complex legal exceptions until last. Strong design reverses that order: build rough clickable prototypes of the two hardest permit workflows, specifically multi-party event permits with overlapping noise rules and post-election commercial sign renewals, and watch real residents and frontline clerks walk through them with assistive screen readers active. Watching five users stall on an ambiguous statutory question reveals more design truth in two afternoons than a 60-page requirements specification reviewed in isolation.
 
 ## Keeping Discovery open after Design sign-off
 
@@ -61,6 +70,28 @@ Pre-procurement Discover & Design decision record:
 - Prototype proof:     2 hardest permit flows tested with residents, clerks, and screen readers
 - Gate to Acquire:     Named owner, operating model, accessibility pass, and unresolved risks logged
 ```
+
+### Passing the pre-procurement gate to Acquire and Build
+
+Before the council issues a formal tender or signs any build contract, the service owner verifies four concrete readiness items against the decision record above:
+1. **Verified scope boundary**: Building, event, and parking permits sit inside scope with statutory clocks documented, while heritage appeals sit explicitly in the phase-two exclusion list.
+2. **Evidence-graded assumptions**: Every uncertain volume assumption (such as the expected percentage of telephone callers switching online) carries a Medium confidence rating and a flexible licensing or support-tier buffer.
+3. **Signed operating model**: Frontline clerk supervisors, legal compliance leads, and support teams have confirmed peak-week staffing coverage and exception handoffs.
+4. **Dissent and risk log**: Remaining objections from clerks or accessibility testers are recorded with named owners rather than smoothed over to hit Friday's vendor discount deadline.
+
+### Connecting Discover and Design choices to measurable operational outcomes
+
+Before passing the gate into Acquire and Build, the municipal portal team translates design choices into concrete baseline metrics so downstream build and transition teams know what success looks like:
+- **Statutory deadline compliance**: Zero missed legal approval clocks across building, event, and parking permit categories during post-election demand spikes.
+- **First-time application completeness**: Reduction in incomplete resident submissions (currently driving clerk rework) through plain-language validation prompts tested in prototypes.
+- **Assistive access verification**: Confirmed screen-reader and keyboard-only task completion across the two trickiest permit flows before writing production procurement specifications.
+
+### Differentiating similar exam options on itil-3.2
+
+Questions on Discover and Design test sequence discipline and scope clarity. Use three filters when comparing choices:
+- Place **Discover** (demand evidence, workarounds, legal constraints, evidence grading) strictly ahead of fixed vendor quoting or solution commitment.
+- Reject answers treating **Design** as user-interface screens alone; look for operating roles, legal/accessibility rules, measures, and **explicit scope exclusions**.
+- Prefer answers that involve affected residents, frontline staff, and specialists **before** contract commitment and keep discovery feedback open into live operations.
 
 :::predict Predict before checking: a vendor offers a 20% discount if the council signs a fixed-scope portal contract this Friday before shadowing frontline clerks or checking permit-specific statutory deadlines. Why should the sponsor pause procurement?
 **Quoting and signing a build before Discovery and Design locks the council into pricing an unverified problem.** Hidden statutory clocks, accessibility mandates, and peak-week clerk constraints will surface mid-build as costly change orders or a portal that fails live compliance on day one.

@@ -89,7 +89,14 @@ In ITIL Foundation (Version 5), the **product and service lifecycle** spans ever
 
 ## Matching iteration cadence to risk and reversibility
 
-Iteration does not mean skipping governance or rushing high-risk changes without testing. It means selecting the right cycle length for each class of work inside one continuous service frame:
+Iteration does not mean skipping governance or rushing high-risk changes without testing. It means selecting the right cycle length, evidence depth, and approval path for each class of work inside one continuous service frame. In the transit platform review, forcing weekly bus timetable updates through the same eight-week procurement board used for a ticketing supplier replacement wastes governance capacity and delays passengers. Equally dangerous, pushing a major accessibility layout change into production without screen-reader testing exposes the authority to legal failure and excludes riders.
+
+Three practical criteria determine the right iteration speed for any lifecycle change:
+1. **Reversibility**: Can the team roll back a timetable data import in five minutes without corrupting passenger records, or does the change alter physical hardware or binding supplier contracts?
+2. **Consequence of failure**: Does an error confuse one bus stop notice briefly, or does it break statutory accessibility compliance or halt fare collection across the network?
+3. **Feedback speed**: How quickly does live use reveal whether the change helped? Live passenger alert clicks arrive within hours, whereas supplier reliability patterns take weeks to verify.
+
+Matching governance weight to these three criteria keeps fast updates fast while reserving deep readiness gates for high-consequence shifts.
 
 | Lifecycle stage | Typical decision | Core evidence required | Iteration cadence example |
 |---|---|---|---|
@@ -101,9 +108,41 @@ Iteration does not mean skipping governance or rushing high-risk changes without
 
 ## Lifecycle ownership outlives temporary projects
 
-Projects have fixed end dates; products and services keep running for years. When a project team disbands right after go-live and hands an undocumented service to operations, **orphan services** emerge: nobody owns ageing dependencies, accumulating workarounds, or eventual decommissioning.
+Projects have fixed end dates; products and services keep running for years. When a project team disbands right after go-live and hands an undocumented service to operations, **orphan services** emerge: nobody owns ageing dependencies, accumulating workarounds, or eventual decommissioning. In the transit authority, four separate suppliers accumulated overlapping alert feeds precisely because earlier launch projects closed without transferring ongoing lifecycle accountability to one named owner.
 
 Assigning one accountable **service owner** across all lifecycle stages guarantees continuity from initial concept through years of iterative releases right up to orderly retirement.
+
+### Governing the transit platform across all five stages
+
+To end ad-hoc crisis releases, the transit service owner establishes one lightweight lifecycle map covering every active feed and supplier:
+
+```text
+Transit platform lifecycle governance record:
+- Service Owner:     Passenger Information Service Owner (cross-supplier accountability)
+- Fast loop (weekly): Timetable feeds -> automated schema/rollback check -> Transition -> Live
+- Gated loop (major): Accessibility/supplier contract shifts -> Discover/Design -> full readiness gate
+- Feedback loop:     Support themes + missed-alert logs reviewed bi-weekly into Design backlog
+- Retirement action: Duplicate legacy SMS alert feed scheduled for decommission in Q3 after user notice
+```
+
+Every quarterly review checks two concrete health indicators: whether weekly timetable releases stayed inside automated safety checks without emergency rollbacks, and whether overlapping legacy channels actually closed on schedule instead of draining ongoing supplier fees.
+
+### Avoiding the twin traps of frozen plans and ungoverned speed
+
+Teams adopting an iterative product and service lifecycle often fall into one of two opposite errors:
+- **Waterfall disguised as lifecycle governance**: Treating Discover, Design, Acquire/Build, Transition, and Operate as a once-only conveyor belt means operational insights discovered six months after launch never enter the design backlog cleanly. Instead, frontline staff invent informal workarounds around stale alert formats.
+- **Unchecked speed disguised as agility**: Bypassing Transition readiness checks and accessibility validation because "we release every week" turns fast iterations into recurring passenger disruptions. Reversibility and consequence must dictate assurance weight: automated schema validation and five-minute rollback cover weekly timetable data, whereas accessibility audits, multi-supplier SLA alignments, and contract changes require full readiness gates.
+
+### Managing planned retirement as a first-class lifecycle stage
+
+Leaving duplicate legacy channels running forever is one of the quietest value leaks in digital operations. In the transit authority, maintaining an older SMS alert feed alongside the unified passenger platform forces operations to update two feeds during every storm disruption, doubles supplier maintenance invoices, and confuses riders when two channels display conflicting arrival times. Planned retirement treats decommissioning with the same discipline as launch: verify passenger migration metrics, publish advance shutdown notices, archive compliance logs, terminate supplier licences, confirm downstream reporting feeds no longer query retired endpoints, and verify zero orphan dependencies remain.
+
+### Differentiating similar exam options on itil-3.1
+
+Exam scenarios on the product and service lifecycle often contrast rigid linear processes with iterative, risk-matched governance:
+- Reject answers treating the lifecycle as a one-time straight line where Discovery and Design end permanently on go-live day.
+- Reject answers imposing identical heavy governance boards on routine, reversible updates or skipping assurance on high-risk regulatory changes.
+- Prefer answers that maintain **named lifecycle ownership** beyond initial projects, loop live operational feedback back into design, and govern **orderly retirement** when value declines.
 
 :::predict Predict before checking: a transport manager proposes forcing every weekly bus timetable data refresh through the exact same 8-week governance board required for a multi-million-dollar ticketing supplier replacement. What lifecycle principle is being violated?
 **Matching iteration speed to risk and reversibility.** Weekly timetable updates are frequent, low-risk, and easily reversible, so they belong in a fast, standardized iteration loop. Heavy multi-week assurance should be reserved for high-risk, hard-to-reverse changes such as major accessibility shifts or supplier contracts.

@@ -36,16 +36,21 @@ A university operates a high-performance research computing service used daily b
 | **Customer** | Faculty budget holders defining requirements | Service requirements, outcomes versus total spend | Defines service requirements, selects offerings, approves departmental funding |
 | **Sponsor** | Deputy Vice Chancellor championing research IT | Strategic alignment, institutional risk, investment return | Authorizes overall budget and champions organizational commitment |
 
-Notice how **buying influence differs from using experience**. A quota cut that delights the **sponsor** on a finance slide can still destroy daily **user** outcomes, triggering shadow IT spending that erases the apparent savings. Effective governance surfaces both views openly so the accountable **service owner** can design user mitigation (such as archival tiers and migration notice) before enforcing budget changes.
+Notice how **buying influence differs from using experience**. A quota cut that delights the **sponsor** on a finance slide can still destroy daily **user** outcomes, triggering shadow IT spending that erases the apparent savings. When doctoral researchers lose active simulation runs overnight, they do not simply accept slower research; they swipe lab credit cards for unauthorized external cloud buckets, creating new data-governance and security exposures alongside duplicate cost. Effective governance surfaces both views openly so the accountable **service owner** can design user mitigation (such as archival tiers, job-completion grace windows, and 30-day migration notice) before enforcing budget changes.
+
+In practice, separating these three consumer voices prevents three common decision failures:
+- **Cost cuts without workflow protection**: Sponsors approve a percentage reduction, while nobody designs how active jobs migrate safely.
+- **Unpriced feature gold-plating**: Users request premium performance without customer budget alignment, leaving departments unable to fund ongoing operations.
+- **Missing transition communication**: Customers sign policy changes with IT, while daily users first learn about the change when a live workflow breaks.
 
 ## Suppliers versus Partners on the external side
 
 Not every external organization operates under the same governance model:
 
-- **Supplier**: delivers clearly bounded goods or services against a formal contract with defined specifications, deliverables, and service-level penalties (for example, commodity laptop hardware delivery).
-- **Partner**: collaborates closely with the organization toward a **shared business outcome**, typically involving joint planning, shared roadmap transparency, and shared risk or governance clauses (for example, a strategic cloud research partner co-designing cluster architecture).
+- **Supplier**: delivers clearly bounded goods or services against a formal contract with defined specifications, deliverables, and service-level penalties (for example, commodity laptop hardware delivery or standardized network circuits). Changes are governed primarily through contract change notices and SLA credits.
+- **Partner**: collaborates closely with the organization toward a **shared business outcome**, typically involving joint planning, shared roadmap transparency, and shared risk or governance clauses (for example, a strategic cloud research partner co-designing cluster architecture, burst capacity, and data-residency controls).
 
-Treating a strategic **partner** like an arm's-length transactional supplier forfeits joint problem-solving and risks breaching notice or commitment clauses. Conversely, treating a narrow **supplier** like an open-ended partner creates informal expectations that nobody actually funded in the contract.
+Treating a strategic **partner** like an arm's-length transactional supplier forfeits joint problem-solving and risks breaching notice or minimum-commitment clauses. Conversely, treating a narrow **supplier** like an open-ended partner creates informal expectations that nobody actually funded in the contract. Before announcing any quota, tier, or architecture change, the service owner checks contractual notice periods and joint governance duties with both procurement and the partner account lead.
 
 ## Shifting role emphasis across the service lifecycle
 
@@ -63,6 +68,25 @@ Stakeholder trade-off record (Research Storage Quota Change):
 - Partner (Cloud provider):      Minimum-commit clause requires 45-day notice before tier drop
 - Accountable Owner:             Research Service Owner coordinates phased rollout with zero job loss
 ```
+
+### Resolving the university storage trade-off without breaking research or contracts
+
+Using the trade-off record above, the Research Service Owner sequences the quota change in four concrete steps instead of executing an overnight cut:
+1. **Verify partner contract terms first**: Confirm the 45-day notice requirement on the cloud minimum-commit clause so the university does not trigger an avoidable penalty that wipes out the 12% target saving.
+2. **Protect active user workloads**: Introduce a cold archival tier and give doctoral researchers a 30-day migration window with automated job-protection rules so running simulations finish cleanly.
+3. **Align customer chargeback rules**: Agree predictable per-lab quota tiers with faculty budget holders so heavy storage groups pay fairly for growth without surprising small labs.
+4. **Verify shadow IT reduction**: Monitor unauthorized personal cloud expenses and support tickets across the following two quarters to prove the cost reduction held without harming research output.
+
+### Why role confusion escalates vendor and budget conflicts
+
+When a single executive wears the Sponsor hat without checking Customer and User impacts, cost targets turn into brittle directives. In the university case, the Deputy Vice Chancellor sees a 12% storage saving on a quarterly slide, while faculty Customers watch grant deadlines slip and doctoral Users bypass campus governance altogether. Meanwhile, the cloud Partner cites the 45-day notice clause on minimum capacity commitments, turning an uncoordinated overnight quota cut into a contractual dispute. Writing all four perspectives into one shared trade-off record before executing any quota or service-tier change keeps financial discipline, research continuity, and partner obligations synchronized under the Research Service Owner.
+
+### Differentiating similar exam options on itil-1.5b
+
+When exam scenarios test stakeholder roles across complex funding and delivery chains, apply three quick checks:
+- Separate **User** (performs daily tasks), **Customer** (defines requirements and pays from departmental budget), and **Sponsor** (authorizes overall investment and strategic direction).
+- Separate **Supplier** (bounded contract deliverables) from **Partner** (shared planning, shared risk, and joint outcome accountability).
+- Reject answers where a budget sign-off by a Customer or Sponsor is treated as sufficient without checking User task impact and Partner contractual notice clauses under the accountable Service Owner.
 
 :::predict Predict before checking: a faculty budget holder (**customer**) signs off on removing evening live chat support to save money, without consulting doctoral researchers (**users**) who run overnight cluster jobs. Two months later, researchers begin buying unauthorized external compute credits on lab credit cards. What governance mistake occurred?
 **Buying authority overrode user experience without an explicit trade-off or mitigation plan.** The customer holds budget authority, yet ignoring user task reality drives shadow workarounds that undermine both cost control and governance.
