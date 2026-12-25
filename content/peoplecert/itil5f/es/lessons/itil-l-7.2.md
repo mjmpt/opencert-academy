@@ -1,91 +1,98 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
 lang: es
-title: ITIL con PRINCE2 y la gestión de proyectos
-summary: Explique por qué la gestión de proyectos es importante en ITIL y cómo PRINCE2
-  complementa el ciclo de vida de productos y servicios.
+title: "ITIL con PRINCE2 y la gestión de proyectos"
+summary: "Explicar por qué importa la gestión de proyectos en ITIL y cómo PRINCE2 complementa el ciclo de vida de productos y servicios."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Decepción tras la puesta en marcha de gestión de expedientes
+Un ayuntamiento ejecuta durante nueve meses la renovación de su sistema de gestión de expedientes como un proyecto de presupuesto cerrado. El proyecto cumple cada hito en plazo y presupuesto, cierra su junta de proyecto y se disuelve. Tres meses más tarde, operaciones de primera línea sufre flujos que chocan con los turnos del personal, soporte carece de formación recortada al final para mantenerse "en coste" y nadie sabe confirmar si se materializaron los ahorros previstos del caso de negocio. El proyecto triunfó en salidas, pero el servicio fracasó en resultados porque la **gestión de proyectos (PRINCE2)** y la **gestión de servicios (ITIL)** estuvieron desconectadas en la costura de entrega.
+:::
 
-Un ayuntamiento financia una actualización del sistema de gestión de expedientes como un proyecto de nueve meses, con un alcance fijo y una puerta de control en la puesta en producción. Tres meses después del lanzamiento, el equipo de servicio descubre que los nuevos flujos de trabajo entran en conflicto con los turnos del personal, que se omitió la formación para cuadrar el presupuesto y que el caso de negocio daba por supuestas unas eficiencias que nadie mide. El proyecto entregó sus resultados a tiempo. El servicio nunca alcanzó el resultado previsto. La revisión posterior integra la disciplina de proyectos y la gestión de servicios en un mismo ciclo de vida: los proyectos crean o modifican servicios, y la gestión de servicios demuestra si el cambio aportó valor.
+## Por qué la gestión de proyectos y PRINCE2 complementan a ITIL
 
-## Lo que necesita saber
+Las grandes ofertas nuevas, sustituciones de plataforma y renovaciones normativas complejas rara vez se ejecutan únicamente mediante operaciones diarias rutinarias. Exigen una **organización temporal de proyecto** con financiación acotada, hitos claros y control formal de riesgos, que es exactamente lo que aporta **PRINCE2** junto al ciclo de vida continuo de productos y servicios de **ITIL**:
 
-### Muchos cambios se entregan mediante proyectos
+| Costura del ciclo de vida | Enfoque de PRINCE2 (gestión de proyectos) | Enfoque de ITIL (gestión de productos y servicios) | Por qué ambos son necesarios |
+|---|---|---|---|
+| **Inicio y caso de negocio** | Acta temporal de proyecto, viabilidad del caso de negocio, roles (dirigir, gestionar, entregar) y **tolerancias** (coste, tiempo, alcance, calidad, riesgo, beneficios) | **Descubrir** demanda del consumidor, medir línea base del servicio actual y definir **resultados medibles de servicio** | Ancla la financiación del proyecto en métricas reales de línea base y resultados posteriores al lanzamiento |
+| **Entrega controlada** | **Gestión por fases**, **gestión por excepción** dentro de tolerancias y revisiones de continuidad entre fases | Actividades de **Diseñar, Adquirir/Construir y Transición**, incluidas preparación operativa, guías operativas, formación y cobertura de proveedores | Frena el desvío de alcance a mitad de camino evitando que se recorten entregables de operabilidad para ahorrar presupuesto |
+| **Traspaso y cierre** | **Cierre de proyecto**: transferencia formal de salidas, documentación, riesgos abiertos y lecciones aprendidas | **Aceptación del propietario del servicio**, soporte en vida temprana, gestión de incidentes y problemas y operación continua | Evita que salidas huérfanas caigan sin preparación sobre equipos de soporte no preparados |
+| **Materialización del valor** | Traspaso de la propiedad del **plan de revisión de beneficios** posterior al proyecto | Medición en vivo de resultados, experiencia y coste frente a línea base, alimentando la **mejora continua** | Demuestra si el valor prometido llegó de verdad meses después de cerrarse el proyecto temporal |
 
-La gestión de proyectos es importante en ITIL porque los productos y servicios nuevos o modificados rara vez surgen únicamente de las operaciones habituales. Un proyecto es una organización temporal con un resultado, un presupuesto, un plazo y una gobernanza definidos, que asigna el trabajo y acepta los riesgos de una iniciativa acotada. Las actividades del ciclo de vida de ITIL, como descubrir, diseñar, construir y realizar la transición, suelen desarrollarse como proyectos o iniciativas similares a proyectos. Sin disciplina de proyectos, la financiación, las responsabilidades y los criterios de aceptación quedan poco definidos, y los servicios heredan cambios sin terminar.
+## Proteger la costura de entrega más allá de la puesta en producción
 
-Cuando un escenario incluye financiación limitada, una fecha límite o una decisión de puesta en producción, la gestión de proyectos forma parte del ámbito, incluso dentro de una organización ITIL.
+El punto de fallo más frecuente entre los equipos de proyecto y los equipos de servicio ocurre justo en el **cierre del proyecto**:
+- Un proyecto concluye cuando sus **salidas** (software configurado, datos migrados, guías operativas, personal formado) son aceptadas en uso en vivo.
+- El **valor y los beneficios** surgen solo *después* del cierre, cuando los usuarios reales operan el servicio modificado durante meses bajo prácticas de ITIL.
 
-### PRINCE2 aporta etapas controladas y rendición de cuentas
+Recortar en el mes ocho la formación del personal, la monitorización o las guías de soporte para mantener el proyecto "en verde de presupuesto" traslada costes ocultos mucho mayores a operaciones durante años. Tratar los **entregables de preparación operativa como productos obligatorios de fin de fase de PRINCE2**, cofirmados por la persona receptora **propietaria del servicio**, cierra esa brecha de forma permanente.
 
-PRINCE2 proporciona un método de proyectos estructurado: temas definidos, como organización, planes, riesgo y progreso; procesos que van desde la puesta en marcha hasta el cierre de un proyecto; y una gobernanza por excepción dentro de tolerancias acordadas. Los límites entre etapas obligan a tomar decisiones basadas en evidencias sobre si continuar, corregir o detenerse. Las funciones separan la dirección, la gestión y la ejecución para que la rendición de cuentas quede clara. En contextos ITIL, la disciplina de PRINCE2 protege los cambios en los servicios frente a un patrocinio impreciso y a la ampliación del alcance durante el proyecto.
+### Cómo las tolerancias y puertas de fase de PRINCE2 evitan recortes de operabilidad
 
-Relacione los términos de PRINCE2 con su función: las tolerancias delimitan las excepciones, las puertas de control aportan evidencias para decidir si se continúa y el cierre verifica el traspaso a la propiedad del servicio.
-
-### Los proyectos terminan con el traspaso; los servicios demuestran el valor
-
-La complementariedad se concreta en el traspaso. El cierre de PRINCE2 transfiere los productos, la documentación, las necesidades de formación y la preparación operativa a la propiedad del servicio. A continuación, las prácticas ITIL gestionan el servicio, miden los resultados y la experiencia, gestionan los incidentes y problemas que surjan y alimentan la mejora continua. Las revisiones de beneficios posteriores a la puesta en producción comprueban si el caso de negocio del proyecto se hizo realidad. El caso del ayuntamiento falló precisamente en esta conexión: se aceptaron los resultados sin preparación operativa ni medidas de beneficios, por lo que el valor se perdió tras el cierre.
-
-En su razonamiento, complete el ciclo de vida más allá de la puesta en producción. La aceptación por parte de Operaciones y la medición de beneficios deben formar parte de la respuesta.
-
-### La gobernanza conecta las decisiones del proyecto y del servicio
-
-Una gobernanza compartida evita que los ámbitos del proyecto y del servicio optimicen sus decisiones en perjuicio mutuo. Las decisiones de inversión sopesan el coste del proyecto frente a los resultados del servicio a lo largo de todo su ciclo de vida. Cuando corresponda, los registros de riesgos trasladan los riesgos del proyecto a la gestión de problemas y de proveedores. Las lecciones de la mejora continua obtenidas en las operaciones reformulan el siguiente encargo del proyecto. ITIL trabaja junto con PRINCE2 y otros marcos de gobernanza y de gestión de proyectos para ayudar a las organizaciones a adoptar cambios de forma responsable; cada marco cumple la función para la que está diseñado.
-
-Prefiera las opciones que conecten la gobernanza del proyecto con los resultados del servicio, la preparación operativa y la revisión de beneficios posterior al proyecto.
-
-La verificación requiere una observación nueva, no confiar en el recuerdo del cambio que acaba de realizarse. Vuelva a abrir el registro del ticket de la actualización del sistema de gestión de expedientes del ayuntamiento y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión rápida, pero fallarán en la siguiente auditoría o ante el siguiente incidente. Compruebe también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y el recuento de pasos actual sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya nadie mantiene. Anote la fuente exacta que consultó, la fecha y el campo que demostró el éxito, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y los exámenes premian la evidencia cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Vincule un proyecto al estilo PRINCE2 con el traspaso al servicio y la revisión de beneficios para una actualización del ayuntamiento.
-
-1. Redacte el caso de negocio en términos de resultados del servicio e indique quién será responsable de las medidas después de la puesta en producción.
-2. Base las decisiones en las puertas de control en evidencias: preparación, formación, soporte y condiciones del proveedor, no solo en las fechas.
-3. Defina límites de tolerancia para que las excepciones se escalen antes de consumir el presupuesto de forma silenciosa.
-4. Cierre el proyecto transfiriendo los productos, los procedimientos de operación, la formación y los riesgos abiertos al responsable del servicio.
-5. Revise los beneficios en los momentos acordados después de la puesta en producción, comparándolos con la referencia registrada al inicio.
-6. Incorpore las lecciones operativas al siguiente encargo del proyecto mediante la mejora continua.
+Observe cómo la **gestión por excepción de PRINCE2** y la **rendición de cuentas del ciclo de vida de ITIL** se refuerzan mutuamente dentro de la renovación municipal de gestión de expedientes:
+- Durante el inicio, el **caso de negocio** del proyecto se apoya en la línea base de **Descubrir** de ITIL (tiempo medio actual de tramitación de expedientes, horas extra del personal y tasa de errores de retrabajo) en lugar de estimaciones optimistas del proveedor.
+- A lo largo de la entrega, los **límites de fase** exigen que la persona **propietaria del servicio** receptora inspeccione los productos de preparación operativa (encaje con los turnos de trabajo, personal de soporte formado, procedimientos probados de reversión y datos migrados conciliados) antes de aprobar el paso hacia la fase final de corte.
+- Cuando las presiones de coste en el mes ocho amenazan el presupuesto de formación, las **tolerancias de PRINCE2** prohíben suprimir en silencio la capacitación para aparentar estar "dentro de presupuesto"; cualquier reducción de alcance o calidad más allá de la tolerancia activa un **informe de excepción** explícito a la junta de proyecto, donde se ponderan abiertamente tanto el ahorro de construcción como las consecuencias operativas de varios años.
+- Al **cerrar un proyecto**, la transferencia formal entrega riesgos residuales, errores conocidos y el **plan de revisión de beneficios** al propietario del servicio para verificar el valor real a los 90 y 180 días.
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+Integrated PRINCE2 + ITIL governance seam (Case Management Upgrade):
+- Business case:   Baseline current case cycle time & cost; tie project case to live service outcomes
+- Stage gates:     Require training, support runbooks, and shift-rota fit as mandatory gate products
+- Tolerances:      Cost/time/scope thresholds trigger exception escalation before cutting operability
+- Project closure: Formal handover of service, open risk register, and Benefits Review Plan to Service Owner
+- Post-closure:    90-day & 180-day benefits review against baseline; lessons routed to Continual Improvement
 ```
 
-En el examen, el patrón consiste en conectar ambas partes. PRINCE2 controla la iniciativa acotada mediante etapas, tolerancias y funciones con responsabilidades claras. ITIL garantiza que el servicio modificado se integre en un ciclo de vida gestionado, con responsables, medidas y mejora. Las respuestas que se detienen en la puesta en producción pasan por alto el propósito de combinar ambos marcos, porque el valor solo aparece cuando Operaciones gestiona el cambio y las evidencias de los beneficios confirman el caso de negocio.
+### Auditar la revisión de beneficios a 90 días tras el cierre
 
-| Aspecto | Gestión según PRINCE2 | Gestión del ciclo de vida según ITIL |
-|---|---|---|
-| Inicio del cambio | Caso de negocio, funciones, tolerancias | Descubrir la demanda y los resultados esperados |
-| Entrega del cambio | Planes por etapas y control de excepciones | Actividades de diseño, construcción y transición |
-| Demostración del valor | Informe de cierre y lecciones | Operar, medir los resultados y mejorar continuamente |
+Tres meses después de disolverse la junta del proyecto municipal de gestión de expedientes, la persona **propietaria del servicio** y el patrocinador de negocio realizan la revisión programada de beneficios a 90 días frente a la línea base previa al proyecto:
+1. **Comparación de resultados**: contrastar el tiempo vivo actual de tramitación y las tasas de error frente a la línea base registrada al iniciar el proyecto, comprobando si los ahorros prometidos llegaron realmente.
+2. **Comprobación de coste operativo y estabilidad**: auditar si las colas de tickets de soporte, la fricción con los turnos y las horas extra se mantuvieron dentro de los presupuestos operativos previstos en lugar de dispararse tras el cierre.
+3. **Traspaso a mejora continua**: canalizar las fricciones operativas detectadas durante el soporte en vida temprana y la revisión a 90 días directamente hacia el **registro de mejora continua (CIR)** de ITIL con propietarios designados.
 
-## Errores habituales
+### Evitar la trampa del "servicio huérfano" tras el proyecto
 
-- **Dar el éxito por alcanzado en la puesta en producción.** La preparación para el traspaso y los beneficios determinan el éxito real.
-- **Mantener un alcance fijo mientras cambian las necesidades del servicio.** Las evidencias de cada etapa deben comprobar los resultados, no solo los productos.
-- **Omitir la preparación operativa.** La formación, el soporte y los procedimientos de operación también son productos del proyecto.
-- **Perder la referencia inicial.** Las revisiones de beneficios necesitan que las medidas anteriores queden registradas desde el inicio.
-- **Gestionar por separado la gobernanza del proyecto y la del servicio.** Una misma lógica de inversión debe abarcar la construcción y la operación.
+Cuando los equipos temporales de proyecto se disuelven de inmediato tras el lanzamiento, la mayor víctima rara vez es el código base; es la rendición de cuentas operativa. Seis meses después de la puesta en marcha llega un cambio normativo de formularios, vence una licencia de base de datos o cambian los turnos de atención al público, y nadie sabe a quién corresponde financiar o actualizar el sistema. Conectar directamente el **cierre de proyecto de PRINCE2** con la **propiedad del servicio de ITIL** garantiza que las partidas presupuestarias, los contratos con proveedores, los errores conocidos abiertos y los puntos de vigilancia del soporte temprano pasen limpiamente a un propietario permanente del servicio antes de firmar el cierre final.
 
-## Enfoque del examen
+### Diferenciar opciones similares del examen en itil-7.2
 
-- Explique por qué es necesaria la gestión de proyectos en el trabajo del ciclo de vida de ITIL.
-- Describa el control de PRINCE2 mediante etapas, tolerancias, funciones y gestión de excepciones.
-- Complete el proceso más allá del cierre: traspaso a la propiedad del servicio y revisión de beneficios.
-- Conecte la gobernanza del proyecto con los resultados del servicio y las lecciones de la mejora continua.
+Las preguntas de examen sobre ITIL con PRINCE2 y gestión de proyectos evalúan cómo enlaza la entrega temporal del proyecto con la propiedad permanente del servicio:
+- Reconozca que **ITIL y PRINCE2 se complementan**: PRINCE2 aporta gobernanza estructurada de proyecto temporal (**justificación por caso de negocio**, **gestión por fases**, **tolerancias**, **roles de dirigir, gestionar y entregar**), mientras que ITIL gobierna el ciclo de vida continuo de productos y servicios.
+- Descarte respuestas que afirmen que **el valor se materializa el día del cierre del proyecto** o que permitan recortar en silencio formación, guías operativas o pruebas de reversión para respetar tolerancias presupuestarias del proyecto.
+- Prefiera respuestas que exijan la **aprobación del propietario del servicio sobre la preparación operativa en las puertas de fase**, un **traspaso formal de cierre** (riesgos abiertos, documentación, plan de revisión de beneficios) y **revisiones de beneficios posteriores al lanzamiento** frente a una línea base previa al proyecto.
 
-## Resumen
+:::predict Anticipe antes de comprobar: un jefe de proyecto PRINCE2 entrega una nueva plataforma de nóminas de RR. HH. dos semanas antes y un 5 % por debajo del presupuesto, pero aplazó la formación de la mesa de servicio y eliminó las pruebas de reversión para cumplir la fecha. ¿Puede la organización declarar materializado todo el valor al cierre del proyecto?
+**No.** Entregar salidas de software a tiempo y por debajo de presupuesto solo demuestra la entrega de salidas del proyecto. Sin una preparación operativa aceptada por el propietario del servicio y una **revisión de beneficios** posterior al lanzamiento que pruebe resultados en vivo frente a la línea base inicial, el valor no se ha materializado y recortar la operabilidad traslada el riesgo directamente a la operación diaria.
+:::
 
-- Actualización del sistema de gestión de expedientes del ayuntamiento: parta del resultado indicado, nombre a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Muchos cambios se entregan mediante proyectos**: La gestión de proyectos es importante en ITIL porque los productos y servicios nuevos o modificados rara vez surgen únicamente de las operaciones habituales.
-- **PRINCE2 aporta etapas controladas y rendición de cuentas**: PRINCE2 proporciona un método de proyectos estructurado: temas definidos, como organización, planes, riesgo y progreso; procesos que van desde la puesta en marcha hasta el cierre de un proyecto; y una gobernanza por excepción dentro de tolerancias acordadas.
-- **Los proyectos terminan con el traspaso; los servicios demuestran el valor**: La complementariedad se concreta en el traspaso.
-- **La gobernanza conecta las decisiones del proyecto y del servicio**: Una gobernanza compartida evita que los ámbitos del proyecto y del servicio optimicen sus decisiones en perjuicio mutuo.
-- Cierre el ticket solo cuando una nueva comprobación confirme que se ha alcanzado el objetivo y las evidencias queden anotadas en el registro.
+:::warning Fallos frecuentes en la costura entre proyecto y servicio
+- **Declarar materializado el valor el día de la puesta en producción**: los proyectos entregan salidas; la operación continua del servicio materializa y demuestra beneficios con el tiempo.
+- **Recortar formación o guías operativas para mantenerse dentro del presupuesto del proyecto**: sacrificar la operabilidad ahorra céntimos en construcción y cuesta miles en años de incidentes.
+- **Ejecutar la gobernanza de proyectos y servicios en mundos separados**: una lógica de inversión compartida debe sopesar juntos el coste de construcción y el coste operativo plurianual.
+- **Olvidar capturar una línea base previa al proyecto**: sin medidas anteriores, las revisiones posteriores al cierre no pueden demostrar si mejoraron los resultados.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-7.2 de ITIL Foundation (Version 5)
+- Reconozca que **ITIL trabaja junto a PRINCE2** y los marcos de gestión de proyectos: los proyectos entregan cambios acotados con seguridad, mientras ITIL gobierna el ciclo de vida continuo de productos y servicios.
+- Conozca las fortalezas centrales de **PRINCE2**: **justificación por caso de negocio**, **gestión por fases**, **gestión por excepción mediante tolerancias** y **roles claros de dirigir, gestionar y entregar**.
+- Mire siempre más allá del cierre del proyecto buscando **traspaso operativo formal a un propietario de servicio designado**, **productos de preparación operativa**, **revisión de beneficios tras el lanzamiento frente a línea base** y **lecciones operativas alimentando la mejora continua**.
+:::

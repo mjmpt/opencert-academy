@@ -1,92 +1,163 @@
 ---
 id: itil-l-4.6
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
 lang: es
-title: El modelo de mejora continua
-summary: Explique el modelo de mejora continua y su función en todo el sistema de
-  valor.
+title: "El modelo de mejora continua"
+summary: "Explicar el modelo de mejora continua y su papel en todo el sistema de valor."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Ciclo de fallos recurrentes en un operador minorista de telecomunicaciones
+Un operador minorista de telecomunicaciones lanza cada otoño una gran campaña puntual de "excelencia del servicio". Los equipos corren para parchear la queja ejecutiva más ruidosa, declaran victoria el día de la puesta en marcha y se disuelven. Seis meses después regresan exactamente los mismos fallos de pago y aprovisionamiento porque nadie midió una línea base inicial, nadie comprobó si las métricas en vivo mejoraron de verdad y nadie asumió sostener el avance. Sustituir campañas anuales por **mejora continua** permanente exige aplicar el **modelo de mejora continua de ITIL** como un bucle cerrado y repetible en todo el sistema de valor.
+:::
 
-Un minorista de telecomunicaciones mejora sus servicios mediante proyectos intensivos anuales. Los equipos resuelven la queja más sonada, celebran el lanzamiento y, seis meses después, observan cómo se repite el mismo fallo porque nunca se establecieron medidas, responsables ni revisiones de seguimiento. El director de servicios quiere que la mejora continua sea un componente permanente del sistema, con un modelo que parta de la visión y la realidad actual, defina el estado objetivo, planifique acciones, las ejecute y compruebe los resultados en un ciclo que nunca dé el trabajo por terminado.
+## Recorrer los siete pasos del modelo de mejora continua
 
-## Qué necesita saber
+El **modelo de mejora continua de ITIL** ofrece una secuencia estructurada y repetible que escala desde corregir una sola cola de mesa de servicio hasta una transformación empresarial:
 
-### La mejora es un componente permanente
-
-La mejora continua en el sistema de valor permite que todos los demás componentes aprendan. La información de las operaciones, los consumidores, los proveedores y las auditorías se incorpora a la mejora, y las acciones acordadas se trasladan de nuevo a la gobernanza, las actividades de la cadena y las prácticas. Permanente no significa frenética. Significa que la mejora cuenta con responsables, medidas, una periodicidad y una lista de tareas pendientes que perdura cuando terminan los proyectos. Los esfuerzos anuales intensivos fracasan porque el aprendizaje se pierde entre uno y otro, mientras los servicios siguen cambiando.
-
-En un escenario, busque quién es responsable del ciclo de mejora y con qué frecuencia se revisa. La falta de una periodicidad suele explicar mejor los fallos recurrentes que la falta de esfuerzo.
-
-### El modelo parte de la intención y la realidad
-
-El modelo de mejora continua empieza por aclarar por qué importa la mejora: a qué visión, misión, objetivos y estrategia contribuye. Establece una situación actual de referencia con medidas fiables y, después, define un estado objetivo que merezca la pena alcanzar. Si se omite la situación de referencia, no se pueden verificar las afirmaciones de progreso; si se omite la intención, los cambios localmente eficientes pueden perjudicar al conjunto. Respetar la secuencia de intención, situación de referencia y objetivo evita convertir la mejora en una mera apariencia.
-
-Evalúe los planes de mejora según si registran tanto la situación de referencia como el objetivo. Sin una situación de referencia, las opiniones no pueden demostrar avances.
-
-### Las comprobaciones pueden revisar el objetivo, no solo el plan
-
-La fase de comprobación del modelo de mejora compara los resultados reales con la situación de referencia y el objetivo. A veces, la conclusión honesta es que el propio objetivo era incorrecto: se fijó a partir de referencias comparativas, datos obsoletos o unas condiciones que han cambiado. Revisar el objetivo y registrar los motivos es una adaptación disciplinada, no un fracaso. Lo que el modelo prohíbe es declarar el éxito sin hacer la comparación o cambiar los criterios de forma silenciosa y sin pruebas. Los objetivos son hipótesis que pueden revisarse a la luz de la evidencia.
-
-Distinga entre una adaptación planificada, documentada y respaldada por pruebas, y un cambio oportunista de los criterios. En ambos casos, el modelo exige realizar la comparación.
-
-### Las acciones, la ejecución y las comprobaciones cierran el ciclo
-
-Una vez definido el estado objetivo, la planificación de la mejora selecciona acciones priorizadas, con responsables y recursos asignados. La ejecución lleva a cabo esas acciones dentro de la gobernanza habitual, y la comprobación compara las nuevas medidas con la situación de referencia en condiciones reales. Los resultados alimentan el siguiente ciclo, en el que la situación actual ya ha cambiado y el objetivo puede revisarse. El ciclo se repite en los niveles de servicio, práctica y organización, y vincula los pequeños logros con la intención estratégica.
-
-Dé prioridad a las pruebas de que se ha cerrado el ciclo frente a los anuncios de lanzamiento. Una medida comprobada que avanza hacia el objetivo demuestra una mejora. Un proyecto terminado, por sí solo, no.
-
-La verificación requiere una observación nueva, no el recuerdo del cambio que acaba de realizarse. Vuelva a abrir el registro de la incidencia del ciclo de mejora de telecomunicaciones y compare, en los mismos campos, el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: un ajuste guardado en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado superarán una revisión rápida, pero fallarán en la siguiente auditoría o ante la próxima incidencia. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que el responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta consultada, la fecha y el campo que confirmó el éxito, para que otra persona pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y en los exámenes se valoran las pruebas cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Configure el ciclo de mejora continua de un servicio siguiendo la secuencia del modelo.
-
-1. Indique en un párrafo la visión y los objetivos a los que contribuye esta mejora, vinculándolos con la estrategia.
-2. Establezca los valores de referencia de las medidas de resultados, costes, riesgos y experiencia, junto con las fechas y las fuentes.
-3. Defina el estado objetivo mediante niveles de resultados medibles y un horizonte de revisión.
-4. Planifique acciones priorizadas con responsables, recursos y dependencias de prácticas y socios.
-5. Ejecute las acciones mediante la gobernanza habitual y vuelva a medir en condiciones reales, una vez que se hayan asentado los cambios.
-6. Compare la situación de referencia con los nuevos resultados, revise los objetivos e incorpore las acciones que sigan vigentes al siguiente ciclo.
-
-```text
-intent: vision and goals recorded
-baseline: outcome, cost, risk, experience measured
-target state: measurable levels and horizon
-actions: prioritised, owned, resourced
-execution and check: live measures compared to baseline
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "El ciclo de siete pasos de mejora continua desde la visión hasta mantener el impulso",
+  "caption": "La mejora parte de una visión estratégica y una línea base honesta, verifica avances reales frente a metas y fija los logros en los hábitos diarios antes de iniciar el ciclo siguiente.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "vis", "role": "Paso 1", "label": "¿Cuál es la visión?" },
+    { "id": "now", "role": "Paso 2", "label": "¿Dónde estamos ahora?" },
+    { "id": "tgt", "role": "Paso 3", "label": "¿Dónde queremos estar?" },
+    { "id": "plan", "role": "Pasos 4-5", "label": "Planificar y actuar" },
+    { "id": "chk", "role": "Pasos 6-7", "label": "Verificar y sostener" }
+  ],
+  "edges": [
+    { "from": "vis", "to": "now", "label": "alinear metas" },
+    { "from": "now", "to": "tgt", "label": "brecha base" },
+    { "from": "tgt", "to": "plan", "label": "acciones con dueño" },
+    { "from": "plan", "to": "chk", "label": "control vivo -> repetir" }
+  ],
+  "steps": [
+    {
+      "label": "1. Aclarar la intención estratégica (¿Cuál es la visión?)",
+      "note": "Vincule la mejora directamente con la visión, misión, objetivos y valor para las partes interesadas, de modo que los ajustes locales no perjudiquen la estrategia general.",
+      "activeNodes": ["vis"],
+      "states": { "vis": "Visión alineada" },
+      "badge": "Evita perseguir a ciegas la queja más ruidosa"
+    },
+    {
+      "label": "2. Medir una línea base honesta (¿Dónde estamos ahora?)",
+      "note": "Realice evaluaciones objetivas de línea base sobre resultados, coste, riesgo y experiencia actuales antes de cambiar nada; sin línea base no es posible demostrar avance.",
+      "activeNodes": ["vis", "now"],
+      "activeEdge": "vis->now",
+      "states": { "now": "Línea base registrada" },
+      "badge": "Sin línea base las opiniones no prueban mejora"
+    },
+    {
+      "label": "3. Fijar estados objetivo medibles (¿Dónde queremos estar?)",
+      "note": "Defina objetivos concretos y medibles (CSF y KPI) junto con un horizonte temporal realista que represente una mejora genuina de valor.",
+      "activeNodes": ["now", "tgt"],
+      "activeEdge": "now->tgt",
+      "states": { "tgt": "Meta medible" },
+      "badge": "Las metas son hipótesis explícitas para comprobar"
+    },
+    {
+      "label": "4. Construir el plan y actuar (Pasos 4 y 5)",
+      "note": "Priorice acciones concretas con propietarios designados y financiación, y ejecútelas iterativamente a través de prácticas normales de gobernanza y cambio.",
+      "activeNodes": ["tgt", "plan"],
+      "activeEdge": "tgt->plan",
+      "states": { "plan": "Ejecución iterativa" },
+      "badge": "La fecha de lanzamiento por sí sola no prueba mejora"
+    },
+    {
+      "label": "5. Verificar resultados y mantener el impulso (Pasos 6 y 7)",
+      "note": "Compare las métricas en vivo tras el cambio frente a la línea base (¿Llegamos allí?). Consolide avances verificados en procedimientos diarios o ajuste metas y acciones alimentando el siguiente ciclo (¿Cómo mantenemos el impulso?).",
+      "activeNodes": ["plan", "chk"],
+      "activeEdge": "plan->chk",
+      "states": { "chk": "Verificado y sostenido" },
+      "badge": "Cierra el ciclo para que no vuelvan viejos fallos"
+    }
+  ]
+}
 ```
 
-El ciclo convierte la mejora de una serie de esfuerzos intensivos en una realidad operativa. La disciplina de establecer valores de referencia evita las discusiones sobre si las cosas han mejorado. Revisar los objetivos permite mantener una ambición realista a medida que cambian las condiciones. En la práctica, la misma secuencia sirve tanto para corregir una cola de incidencias como para cambiar una cartera, por lo que los escenarios de examen evalúan la secuencia y no la magnitud del cambio.
+## Por qué importan la disciplina de línea base y la verificación honesta de metas
 
-| Fase del modelo | Pregunta clave | Síntoma de que falta una fase |
+Dos puntos de control separan la mejora continua real del teatro anual de mejoras:
+
+| Punto de control del modelo | Qué hacen los equipos disciplinados | Qué se rompe al omitirlo |
 |---|---|---|
-| Motivo y situación actual | ¿Por qué mejorar y cuál es la situación actual? | Proyectos basados en eslóganes, sin valores de referencia |
-| Estado objetivo | ¿Qué aspecto tiene un buen resultado? | Actividad interminable, sin destino |
-| Planificación y ejecución | ¿Quién hace qué y para cuándo? | Buenas intenciones, sin responsables |
-| Comprobación y adaptación | ¿Han mejorado los resultados? | Se repiten los fallos |
+| **Paso 2: Línea base (`¿Dónde estamos ahora?`)** | Capturan métricas actuales fechadas y verificables (tiempo de restauración, tasa de defectos, quejas de clientes, coste) | Los equipos discuten sin fin tras el lanzamiento sobre si el desempeño mejoró realmente |
+| **Paso 6: Verificar (`¿Llegamos allí?`)** | Miden el desempeño en producción tras el periodo de estabilización y comparan objetivamente con la línea base y la meta | Los equipos celebran la puesta en producción mientras los fallos al cliente continúan igual |
+| **Paso 7: Impulso (`¿Cómo mantenemos el impulso?`)** | Integran los cambios verificados en procedimientos estándar, comparten logros y registran brechas pendientes en el **registro de mejora continua (CIR)** | Los viejos hábitos regresan en seis meses en cuanto se disuelve el equipo del proyecto |
 
-## Errores habituales
+En ocasiones el **Paso 6 (`¿Llegamos allí?`)** revela que la meta original era poco realista o quedó superada por nuevas condiciones del mercado. Revisar la meta de forma explícita con evidencia documentada constituye adaptación disciplinada, mientras que mover el listón en silencio sin registrar la comparación incumple el modelo.
 
-- **Limitar la mejora a esfuerzos intensivos anuales.** El aprendizaje se pierde mientras los servicios siguen cambiando a diario.
-- **Omitir la situación de referencia.** Sin medidas iniciales, no se pueden verificar las afirmaciones de progreso.
-- **Resolver solo la queja más sonada.** La prioridad debe basarse en la intención y el objetivo, no en el volumen del ruido.
-- **Declarar la victoria en el lanzamiento.** La mejora se demuestra con resultados reales comprobados, no con fechas de entrega.
-- **Dejar las acciones sin responsable.** Las acciones sin responsable se convierten en otra tanda de iniciativas olvidadas.
+### Recorrer los siete pasos con el fallo de pago del operador de telecomunicaciones
 
-## En qué se centra el examen
+Para sustituir las campañas urgentes de otoño por progreso constante, la persona propietaria del servicio minorista de telecomunicaciones pasa un problema concreto, los fallos repetidos en cobro y aprovisionamiento de SIM, por cada paso del modelo de mejora continua:
+1. **¿Cuál es la visión?**: alinear con la estrategia minorista de pedidos en autoservicio fiables para que los clientes activen sus tarjetas SIM sin saturar las líneas de soporte.
+2. **¿Dónde estamos ahora?**: medir dos semanas de telemetría en vivo antes de tocar código: 11,4 % de tasa de fallo en cobro, 38 % de demoras de aprovisionamiento superiores a dos horas y 620 llamadas semanales de soporte debidas a códigos de error ambiguos.
+3. **¿Dónde queremos estar?**: fijar una meta medible a 90 días: bajar los fallos de cobro por debajo del 3 %, mantener el aprovisionamiento en menos de 15 minutos para el 98 % de los pedidos y reducir a la mitad las llamadas de soporte sin elevar el riesgo de fraude.
+4. **¿Cómo llegamos allí?**: priorizar tres acciones concretas en el **registro de mejora continua (CIR)** (corregir la validación de direcciones, aclarar los errores de reintento de pago y automatizar alertas de estado de aprovisionamiento), cada una con propietario designado y ventana de cambio.
+5. **Actuar**: desplegar las tres correcciones de forma iterativa mediante ventanas estándar de habilitación del cambio, muestreando registros de errores tras cada entrega en lugar de esperar a un gran despliegue de otoño.
+6. **¿Llegamos allí?**: medir el tráfico en vivo durante cuatro semanas tras el cambio. Los fallos de cobro bajan al 2,7 % y las llamadas de aprovisionamiento caen un 54 %, demostrando la mejora frente a la línea base fechada del Paso 2.
+7. **¿Cómo mantenemos el impulso?**: actualizar la guía operativa de soporte de cobro y las pruebas automatizadas de regresión, compartir el resultado verificado con operaciones minoristas y promover el siguiente elemento de mayor impacto del CIR (fricción en la verificación de cambio de SIM).
 
-- Siga la secuencia de mejora: intención, situación de referencia, objetivo, planificación, ejecución y comprobación.
-- Exija pruebas de la situación de referencia antes de aceptar afirmaciones de progreso.
-- Asigne responsables, recursos y una periodicidad de revisión a cada acción de mejora.
-- Cierre el ciclo comparando los resultados reales y revisando el objetivo.
+## La mejora continua opera en todo el sistema de valor
 
-## Resumen
+La mejora continua no es un equipo aislado. Cada componente del sistema de valor de ITIL (gobernanza, actividades de la cadena de valor, prácticas de gestión y servicios) aporta evidencia a un **registro de mejora continua (CIR)** priorizado con propietarios designados y cadencia de revisión, garantizando avance incremental constante en lugar de estallidos esporádicos de crisis.
 
-- el ciclo de mejora de telecomunicaciones Parta del resultado indicado, identifique al responsable y compruebe el registro que demuestra el resultado.
-- **La mejora es un componente permanente**: La mejora continua en el sistema de valor permite que todos los demás componentes aprendan.
-- **El modelo parte de la intención y la realidad**: El modelo de mejora continua empieza por aclarar por qué importa la mejora: a qué visión, misión, objetivos y estrategia contribuye.
-- **Las comprobaciones pueden revisar el objetivo, no solo el plan**: La fase de comprobación del modelo de mejora compara los resultados reales con la situación de referencia y el objetivo.
-- **Las acciones, la ejecución y las comprobaciones cierran el ciclo**: Una vez definido el estado objetivo, la planificación de la mejora selecciona acciones priorizadas, con responsables y recursos asignados.
-- Cierre la incidencia solo cuando una nueva comprobación confirme que se ha alcanzado el objetivo y las pruebas queden registradas.
+Para evitar que el **CIR** se convierta en una lista olvidada de deseos, realice una breve revisión quincenal comprobando tres preguntas sencillas:
+- ¿Qué elementos activos del CIR avanzaron en este ciclo hacia su meta medible del Paso 3?
+- ¿Qué cambios completados necesitan aún verificación del Paso 6 frente a su línea base del Paso 2 antes de cerrarse?
+- ¿Qué tendencias emergentes de incidentes, hallazgos de auditoría o quejas de clientes merecen añadirse como nuevos elementos ordenados en el CIR?
+
+### Evitar el regreso de las "campañas de mejora" de otoño
+
+¿Por qué se desvanecen en seis meses las campañas episódicas de mejora? Porque los grupos temporales eluden la propiedad operativa normal, nunca actualizan las guías estándar y se disuelven justo después del día de lanzamiento. En cambio, consolidar el Paso 7 (**¿Cómo mantenemos el impulso?**) exige arraigar tres hábitos permanentes en la operación diaria:
+1. **Estandarizar los cambios verificados en los procedimientos diarios**: cuando los fallos de cobro caen al 2,7 %, actualice las pruebas automatizadas de regresión CI/CD, los guiones de soporte y las reglas de validación con proveedores para que futuras entregas de código no reintroduzcan el antiguo fallo de validación de direcciones.
+2. **Publicar abiertamente la evidencia antes y después**: compartir la línea base del Paso 2 junto al descenso verificado de llamadas en el Paso 6 genera credibilidad ante la dirección y anima al personal de primera línea a aportar ideas prácticas al CIR.
+3. **Retirar con honestidad los elementos caducos del CIR**: si cambian las prioridades del mercado o una mejora resulta ineficaz en el Paso 6, cierre o redefina la entrada con justificación registrada en lugar de dejar elementos obsoletos atascando el registro.
+
+### Conectar la mejora continua con las prácticas diarias de servicio
+
+Advierta que la mejora continua nunca funciona como un taller trimestral desconectado. La gestión de incidentes aporta recuentos de fallos recurrentes, la gestión de problemas aporta tendencias de causa raíz, la habilitación del cambio aporta ventanas seguras de despliegue y la gestión de niveles de servicio aporta retroalimentación sobre la experiencia del consumidor. Juntas, esas entradas mantienen el **registro de mejora continua** anclado en evidencia operativa viva en lugar de conjeturas ejecutivas.
+
+:::predict Anticipe antes de comprobar: un equipo de telecomunicaciones omite medir las tasas base de error de aprovisionamiento para ahorrar dos semanas, despliega una nueva pantalla de pedidos y declara una "gran mejora" porque el personal de tienda siente que el nuevo formulario parece más limpio. ¿Qué dos pasos del modelo de mejora continua se incumplieron?
+**El Paso 2 (`¿Dónde estamos ahora?`, evaluación de línea base)** y el **Paso 6 (`¿Llegamos allí?`, verificación objetiva tras el cambio frente a la línea base y la meta).** Las impresiones subjetivas el día del lanzamiento no pueden demostrar una mejora medible sin evidencia comparativa de antes y después.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-4.6 de ITIL Foundation (Version 5)
+- Conozca los **siete pasos** del modelo de mejora continua en orden exacto:
+  1. *¿Cuál es la visión?*
+  2. *¿Dónde estamos ahora?*
+  3. *¿Dónde queremos estar?*
+  4. *¿Cómo llegamos allí?*
+  5. *Actuar*
+  6. *¿Llegamos allí?*
+  7. *¿Cómo mantenemos el impulso?*
+- Exija **evidencia de línea base** antes de los cambios y **comparación verificada de resultados en vivo** después de los cambios en lugar de celebraciones de lanzamiento.
+- Emplee un **registro de mejora continua (CIR)** mantenido con propietarios designados y ritmo periódico de revisión para sostener los logros en todo el sistema de valor.
+
+### Diferenciar opciones similares del examen en itil-4.6
+
+Las preguntas de examen sobre el modelo de mejora continua evalúan el orden exacto de los pasos y la disciplina de la evidencia:
+- Descarte opciones que salten directamente de una queja a la solución (`Actuar`) sin aclarar el encaje estratégico (**Paso 1**) ni medir una **línea base** objetiva (**Paso 2**).
+- Descarte opciones que declaren completada la mejora el día de la puesta en producción o por impresiones subjetivas; exija medición posterior frente a la línea base inicial (**Paso 6: ¿Llegamos allí?**).
+- Prefiera opciones que integren las mejoras verificadas en los estándares diarios y alimenten el siguiente ciclo mediante un **registro de mejora continua** priorizado (**Paso 7: ¿Cómo mantenemos el impulso?**).
+:::

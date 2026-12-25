@@ -1,91 +1,154 @@
 ---
 id: itil-l-6.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
 lang: es
-title: Gobernanza de la IA y capacidad
-summary: Explique la gobernanza de la IA y utilice la evaluación de capacidades para
-  ampliar su uso de forma responsable dentro del sistema de valor.
+title: "Gobernanza y capacidad de IA"
+summary: "Explicar la gobernanza de la IA y utilizar la evaluación de capacidad para ampliar de forma responsable el uso de la IA dentro del sistema de valor."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de riesgos de IA en un banco minorista
+Tres divisiones de un banco regional adoptaron asistentes de IA con rapidez y sin supervisión compartida. En noventa días, operaciones de clientes envió cartas de préstamo redactadas por IA sin revisar, compras pegó contratos confidenciales con proveedores en una herramienta pública no aprobada y marketing proclamó grandes ahorros de tiempo sin ninguna pista de auditoría. La dirección de riesgos rechaza tanto una prohibición total de la IA como el descontrol, e integra en su lugar la **gobernanza de IA** y la **evaluación de capacidad de IA de ITIL** directamente en el sistema de valor de ITIL existente.
+:::
 
-Un banco permite que las unidades de negocio adopten asistentes de IA con rapidez. En un trimestre, una unidad redacta cartas a clientes sin revisión, otra introduce datos de contratos en una herramienta no aprobada y una tercera comunica un ahorro de tiempo excelente que nadie puede auditar. El director de riesgos no prohíbe la IA. En su lugar, el banco establece una gobernanza de la IA: casos de uso aprobados, reglas sobre datos, responsabilidad humana, niveles de riesgo y pruebas de capacidad por unidad. El uso de la IA continúa, pero ahora cada unidad debe demostrar que tiene capacidad para ejecutar su caso de uso de forma segura antes de ampliar su alcance.
+## La gobernanza de IA opera dentro del sistema de valor, nunca aislada
 
-## Lo que necesita saber
+La **gobernanza de IA** es el sistema de responsabilidades, políticas, niveles de riesgo, reglas de datos y evidencia de verificación que dirige cómo se selecciona, despliega, supervisa y retira la IA en productos y servicios. De manera crucial, **la gobernanza de IA no opera en aislamiento**:
 
-### La gobernanza de la IA dirige y controla su uso
+| Lugar en el sistema de valor | Papel en la gobernanza de IA | Ejemplo operativo en el banco |
+|---|---|---|
+| **Principios rectores** | Mantiene la IA alineada con el valor, la visibilidad, la sencillez y el apetito de riesgo | Enfocarse en resultados verificados para el cliente y no en la moda |
+| **Gobernanza** | Fija niveles de riesgo, fronteras de privacidad de datos, umbrales de aprobación y rendición de cuentas | Los borradores internos de bajo riesgo avanzan rápido; las salidas reguladas o hacia clientes exigen aprobación obligatoria |
+| **Cadena de valor y prácticas** | Aplica controles dentro de flujos vivos, contratos con proveedores, revisiones de seguridad y registros de incidentes | Gestión de proveedores revisa términos del proveedor del modelo; seguridad de la información impone flujos aprobados de datos; gestión de incidentes registra errores de IA |
+| **Mejora continua** | Muestrea la calidad viva de las salidas, financia brechas de capacidad y retira usos con bajo desempeño | La revisión trimestral del registro de casos de uso amplía los usos probados y detiene los imprecisos |
 
-La gobernanza de la IA es el sistema de responsabilidades, políticas, controles de riesgos y evidencias que dirige cómo se selecciona, implanta y supervisa la IA en productos y servicios. Vincula las decisiones sobre IA con la gobernanza de la organización para que la rapidez no supere la supervisión, la rendición de cuentas, la gestión de riesgos y la confianza. Los niveles de gobernanza clasifican los casos de uso según el daño potencial: redactar un resumen interno requiere menos controles que las acciones que afectan a clientes, dinero o registros regulados. La gobernanza no funciona de forma aislada: se integra en la gobernanza de servicios existente, la gestión de proveedores y la mejora continua.
+Distribuir los controles entre la gobernanza y las prácticas existentes impide que la gobernanza de IA se convierta en un comité central saturado que el personal esquiva con herramientas en la sombra. Observe cómo tres prácticas de ITIL absorben de inmediato los riesgos detectados en el banco en noventa días sin inventar una burocracia paralela:
+- La **gestión de la seguridad de la información** define puntos finales empresariales aprobados y reglas de anonimización para que compras nunca pegue contratos confidenciales en asistentes públicos de consumo.
+- La **gestión de proveedores** evalúa a los proveedores externos de modelos en retención de datos, exclusión de entrenamiento, cifrado y cláusulas de salida antes de que ningún equipo contrate con tarjetas departamentales.
+- La **gestión de incidentes y problemas** registra cartas inventadas a clientes o puntuaciones sesgadas como defectos reales de servicio con responsables de causa raíz, en lugar de minimizarlos como rarezas del modelo.
 
-Seleccione opciones de gobernanza que especifiquen responsables, niveles de riesgo, reglas sobre datos y pruebas de revisión. Rechace por igual las prohibiciones generales y los permisos sin restricciones.
+Cuando los controles de IA residen dentro de prácticas normales de servicio, los equipos siguen un único camino familiar de gobernanza desde la propuesta hasta la retirada.
 
-### El modelo de capacidad de IA evalúa la preparación para ampliar su uso
+## Laboratorio de decisiones interactivo: escalar la IA con seguridad mediante evidencia de capacidad
 
-El Modelo de Capacidad de IA de ITIL ayuda a una organización a determinar en qué aspectos su capacidad de IA es sólida o débil antes de ampliar su uso. La evaluación examina la capacidad práctica para utilizar la IA en flujos de valor reales: liderazgo y rendición de cuentas, calidad de los datos y reglas de acceso, herramientas bajo control, personal cualificado y medición de resultados y riesgos. Las unidades puntúan su capacidad actual, identifican el elemento más débil y lo mejoran antes de ampliar la adopción. La evaluación de capacidades convierte las conversaciones sobre madurez en un plan de inversión secuenciado.
+Tome dos decisiones consecutivas de gobernanza de riesgos para la dirección de riesgos del banco con el fin de sustituir experimentos descontrolados de IA por capacidad fiable y por niveles.
 
-Utilice el lenguaje de capacidades cuando un escenario pregunte qué debe corregirse antes de ampliar la IA. El elemento evaluado más débil marca el ritmo, no el más sólido.
-
-### La gobernanza se integra en el sistema de valor
-
-Las actividades de gobernanza de la IA se distribuyen por todo el sistema de valor. Los principios rectores mantienen el uso alineado con el valor y la propensión al riesgo. La gobernanza establece políticas y umbrales de escalado. Las actividades de la cadena de valor aplican controles cuando la IA facilita el trabajo, desde el descubrimiento hasta el soporte. Las prácticas de gestión se ocupan de los detalles: controles de proveedores para quienes proporcionan modelos, revisiones de seguridad de los flujos de datos y mejora continua que toma muestras de la calidad de los resultados de la IA y retira los usos que no funcionan. Esta distribución evita que la gobernanza se convierta en un cuello de botella central que los equipos eludan.
-
-Relacione cada control de IA con su lugar en el sistema de valor. Las políticas corresponden a la gobernanza. La ejecución corresponde a las actividades de la cadena y a las prácticas. El aprendizaje corresponde a la mejora continua.
-
-### Las pruebas mantienen la confianza en el uso de la IA
-
-El uso fiable de la IA genera pruebas: inventarios de casos de uso, decisiones sobre niveles de riesgo, muestras de precisión, registros de incidentes por fallos de la IA y revisiones periódicas de capacidades. Estas pruebas permiten a los responsables ampliar el alcance cuando los resultados se mantienen y reducirlo cuando no es así. En el caso del banco, el registro de casos de uso, las revisiones por niveles y las pruebas trimestrales de capacidad sustituyeron la improvisación de cada unidad. Las afirmaciones de ahorro de tiempo solo se mantuvieron cuando las muestras las respaldaron, y dos usos de alto riesgo pasaron a la redacción humana hasta que mejoró la calidad de los datos.
-
-Prefiera respuestas que exijan registros, muestras y revisiones frente a las que se basan en intenciones o afirmaciones de proveedores.
-
-La verificación requiere una observación reciente, no el recuerdo del cambio que acaba de realizar. Vuelva a abrir el registro del ticket de implantación de la gobernanza de IA del banco y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe también que el cambio persiste, además de verificar el resultado inmediato: una configuración guardada en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una comprobación rápida y fallar en la siguiente auditoría o ante el próximo incidente. Revise también los elementos relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa de flujo de valor, confirme que el responsable y el recuento actual de pasos coincidan con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tiene responsable. Anote la fuente exacta consultada, la fecha y el campo que demostró el resultado correcto, para que un revisor pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en una prueba, y las pruebas son lo que el examen valora cuando dos opciones parecen útiles, pero solo una se ajusta al objetivo, al alcance y a la restricción indicados.
-
-## Cómo funciona en la práctica
-
-Establezca la gobernanza de la IA y una referencia inicial de capacidades para las unidades de negocio del banco que adoptan asistentes.
-
-1. Registre cada caso de uso de IA con su responsable, actividad del ciclo de vida, datos utilizados y nivel de riesgo.
-2. Establezca reglas de aprobación para cada nivel: qué puede ejecutarse automáticamente, qué requiere revisión y qué necesita la aprobación de la dirección.
-3. Evalúe las capacidades de cada unidad en materia de rendición de cuentas, datos, herramientas, competencias y medición.
-4. Financie primero la mejora del elemento de capacidad más débil y mantenga en espera la ampliación hasta que mejoren las pruebas.
-5. Tome muestras de la calidad de los resultados y registre los incidentes de IA en los registros habituales de gestión de servicios.
-6. Revise el registro cada trimestre: retire los usos que no funcionan, amplíe los que han demostrado su eficacia y publique las pruebas.
-
-```text
-register: use case, owner, data, risk tier
-rules per tier: auto-run, review, sign-off
-capability baseline: accountability, data, tooling, skills, measurement
-weakest element funded first
-evidence: quality samples, incident log, quarterly review
+```oca-lab
+{
+  "id": "itil-l-6-2-aigov-branch",
+  "type": "branch",
+  "title": "Establecer gobernanza por niveles de IA y preparación de capacidad",
+  "prompt": "Tome dos decisiones consecutivas de gobernanza para controlar el riesgo de la IA sin frenar el valor legítimo para el negocio.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "Paso 1: Tras descubrir que un equipo pegó contratos de proveedores en una herramienta pública no aprobada y otro envió cartas de IA sin revisar a clientes, ¿qué modelo de gobernanza debe implantar la dirección de riesgos?",
+      "choices": [
+        {
+          "label": "Crear un registro central de casos de uso de IA con niveles explícitos de riesgo (borradores internos de bajo riesgo frente a salidas reguladas o de cliente de alto riesgo), reglas aprobadas de datos, propietarios designados y revisiones muestrales dentro de las prácticas existentes del sistema de valor",
+          "outcome": "Gobernanza de IA equilibrada y habilitadora",
+          "verdict": "best",
+          "explain": "La gobernanza por niveles protege datos regulados y clientes mientras deja avanzar rápido las ayudas internas de bajo riesgo, evitando tanto la exposición temeraria como los rodeos con IA en la sombra.",
+          "next": "g2"
+        },
+        {
+          "label": "Imponer una prohibición indefinida en toda la empresa sobre todas las herramientas de IA hasta que un nuevo departamento aislado de IA apruebe manualmente cada prompt individual",
+          "outcome": "Genera IA en la sombra y bloquea valor",
+          "verdict": "avoid",
+          "explain": "Las prohibiciones totales y los cuellos de botella de microaprobación central empujan a los equipos hacia herramientas personales no aprobadas mientras frenan mejoras seguras y verificables de productividad."
+        }
+      ]
+    },
+    "g2": {
+      "prompt": "Paso 2: Una unidad de negocio pide escalar su asistente de IA al asesoramiento hipotecario regulado el próximo mes. Una evaluación de capacidad de IA de ITIL muestra herramientas sólidas y dirección entusiasta, pero baja calidad de datos y cero muestreo de precisión. ¿Qué debe regir la decisión de escalar?",
+      "choices": [
+        {
+          "label": "Aprobar el escalado inmediato porque las pruebas de referencia del proveedor muestran un 96 % de precisión y la dirección apoya el proyecto",
+          "outcome": "Escala por encima del eslabón más débil de capacidad",
+          "verdict": "avoid",
+          "explain": "Las cifras de referencia del proveedor nunca sustituyen a la propia calidad de datos ni al muestreo interno de precisión. Escalar sobre datos débiles multiplica los fallos de cumplimiento regulatorio."
+        },
+        {
+          "label": "Pausar el escalado al asesoramiento regulado, financiar primero la corrección de los elementos evaluados más débiles (calidad de datos y muestreo de salidas) y ampliar el alcance solo cuando la evidencia en vivo confirme un desempeño seguro",
+          "outcome": "Progresión de capacidad guiada por evidencia",
+          "verdict": "best",
+          "explain": "El modelo de capacidad de IA de ITIL marca el ritmo de adopción reforzando primero el eslabón evaluado más débil (rendición de cuentas, datos, herramientas, competencias o medición) antes de expandirse a casos de mayor riesgo."
+        }
+      ]
+    }
+  }
+}
 ```
 
-El ejemplo del banco muestra la gobernanza como facilitadora, no como freno. Las reglas por niveles permiten que la redacción de bajo riesgo avance con rapidez, mientras que los usos que afectan a clientes se ganan la confianza mediante pruebas de capacidad. La evaluación de capacidades establece la secuencia: corregir el elemento más débil, demostrar la mejora con muestras y, después, ampliar el alcance. Esta secuencia refleja la mejora continua y mantiene el crecimiento de la IA dentro del sistema de valor, en lugar de al margen de este.
+## Usar el modelo de capacidad de IA de ITIL para dosificar la inversión
 
-| Elemento de gobernanza | Decisión que controla | Pruebas que genera |
-|---|---|---|
-| Niveles de riesgo y aprobaciones | Cuánta supervisión necesita cada caso de uso | Decisiones sobre niveles registradas para cada caso de uso |
-| Evaluación de capacidades | Qué debilidad debe corregirse antes de ampliar el uso | Puntuaciones de referencia y acciones financiadas |
-| Supervisión y mejora | Si el uso de la IA se mantiene, se amplía o se detiene | Muestras de calidad y tendencias de incidentes |
+El **modelo de capacidad de IA de ITIL** evalúa si una unidad puede operar realmente la IA con seguridad dentro de flujos de valor vivos a lo largo de cinco pilares prácticos:
+1. **Liderazgo y rendición de cuentas**: ¿cuenta cada caso de uso de IA con una persona propietaria de negocio designada, un nivel de riesgo y autoridad clara para pausarlo o retirarlo?
+2. **Calidad de datos y reglas de acceso**: ¿están limpias, actualizadas, controladas en acceso y libres de fugas sensibles las fuentes de entrenamiento y recuperación?
+3. **Herramientas controladas**: ¿están evaluados los modelos aprobados por gestión de proveedores y seguridad de la información con registro activo de prompts y salidas?
+4. **Personal capacitado**: ¿sabe el personal operativo verificar borradores de IA, detectar alucinaciones y escalar conductas inesperadas?
+5. **Medición de resultados y riesgo**: ¿muestrea el equipo la precisión real de las salidas, el coste de errores y el impacto en clientes en lugar de fiarse de cifras comerciales del proveedor?
 
-## Errores habituales
+Recuerde la regla de ritmo: **su pilar de capacidad más débil marca la velocidad segura de escalado**, nunca la demostración más llamativa de la herramienta. Mantenga un **registro auditable de casos de uso de IA** revisado trimestralmente para ampliar el alcance donde la evidencia muestreada responde y retirar ayudas que no sostienen la calidad.
 
-- **Gobernar mediante eslóganes.** Las reglas sin registros, niveles y muestras no cambian nada.
-- **Centralizar todas las aprobaciones.** Una gobernanza que crea cuellos de botella empuja a los equipos a usar herramientas no aprobadas.
-- **Ampliar el uso basándose en afirmaciones de proveedores.** Las pruebas de capacidad obtenidas con sus propios datos determinan el alcance.
-- **Ignorar la IA de los proveedores.** Los proveedores de modelos necesitan los mismos controles contractuales y de datos que cualquier otro proveedor.
-- **No retirar nunca un uso que ha fallado.** La mejora continua debe permitir detener una ayuda basada en IA.
+### Mantener trimestralmente el registro de casos de uso de IA del banco
 
-## Enfoque del examen
+```text
+Regional bank AI Use-Case Register (Q2 Governance Review):
+- UC-01 Internal ops summarizer:   Tier Low  | Owner Ops Lead   | Accuracy 96% -> Widen access
+- UC-02 Procurement clause check:  Tier Med  | Owner Legal Lead | Approved endpoint enforced -> Monitor
+- UC-03 Customer loan letters:     Tier High | Owner Credit Dir | Mandatory human sign-off gate active
+- UC-04 Mortgage advice assistant: Hold      | Weak data + zero sampling -> Fix data before scaling
+```
 
-- Defina la gobernanza de la IA como un sistema de rendición de cuentas, políticas, controles de riesgos y pruebas.
-- Utilice el modelo de capacidad para encontrar el elemento más débil antes de ampliar el uso de la IA.
-- Sitúe los controles de IA en la gobernanza, las actividades de la cadena, las prácticas y la mejora.
-- Exija registros, muestras y revisiones como base probatoria de la confianza.
+Cada revisión trimestral comprueba la precisión muestreada, el número de incidentes y el estado de cumplimiento de datos de cada entrada. Las herramientas de bajo riesgo y alto desempeño se amplían con fluidez, mientras que propuestas prematuras de alto riesgo como UC-04 permanecen retenidas hasta superar la verificación de calidad de datos y controles muestrales.
 
-## Resumen
+### Ajustar los niveles de riesgo a deberes concretos de aprobación y supervisión
 
-- el despliegue de la gobernanza de IA del banco Empiece por el resultado indicado, nombre al responsable y compruebe el registro que demuestra el resultado.
-- **La gobernanza de la IA dirige y controla su uso**: la gobernanza de la IA es el sistema de responsabilidades, políticas, controles de riesgos y pruebas que dirige cómo se selecciona, implanta y supervisa la IA en productos y servicios.
-- **El modelo de capacidad de IA evalúa la preparación para ampliar su uso**: el Modelo de Capacidad de IA de ITIL ayuda a una organización a determinar en qué aspectos su capacidad de IA es sólida o débil antes de ampliar su uso.
-- **La gobernanza se integra en el sistema de valor**: las actividades de gobernanza de la IA se distribuyen por todo el sistema de valor.
-- **Las pruebas mantienen la confianza en el uso de la IA**: el uso fiable de la IA genera pruebas: inventarios de casos de uso, decisiones sobre niveles de riesgo, muestras de precisión, registros de incidentes por fallos de la IA y revisiones periódicas de capacidades.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y las pruebas queden registradas.
+La gobernanza por niveles de IA mantiene en marcha las ganancias de productividad de bajo riesgo sin exponer las operaciones bancarias reguladas:
+- **Nivel bajo (borradores internos, búsqueda, resúmenes)**: preaprobado dentro de puntos finales empresariales validados con registro de prompts y muestreo mensual de precisión. El personal puede adoptarlo tras completar una breve verificación de manejo de datos de 20 minutos.
+- **Nivel medio (apoyo interno a decisiones, revisión de contratos con proveedores)**: exige verificación de fronteras de datos por seguridad de la información, revisión contractual por gestión de proveedores y verificación humana obligatoria antes de que ninguna acción pase a registros oficiales.
+- **Nivel alto (cartas hacia clientes, elegibilidad crediticia, asesoramiento hipotecario regulado)**: exige aprobación formal del propietario del servicio, pruebas documentadas de sesgos y alucinaciones, aprobación humana previa en toda comunicación al cliente y un procedimiento de respaldo inmediato si cae la calidad del modelo.
+
+Advierta por qué la clasificación por niveles supera ambos extremos: las prohibiciones totales empujan a los equipos activos hacia herramientas personales no revisadas, mientras que el autoservicio uniforme deja entrar cartas hipotecarias sin validar en buzones regulados de clientes.
+
+### Convertir las brechas de capacidad en trabajo de mejora financiado
+
+Cuando la evaluación de capacidad de IA de ITIL detecta entusiasmo directivo junto a datos deficientes y ausencia de muestreo de precisión (como en UC-04), el banco traduce esas brechas en paquetes de trabajo financiados dentro de mejora continua en lugar de aprobar un despliegue prematuro. Los responsables de datos depuran y etiquetan los repositorios normativos hipotecarios, riesgos define una prueba de referencia de 50 casos contrastados y soporte registra los errores asistidos por IA bajo gestión de incidentes. Solo cuando la precisión interna en vivo y el cumplimiento se mantienen durante dos ciclos de prueba, el consejo de gobernanza autoriza un piloto limitado para UC-04.
+
+### Retirar con limpieza los casos de uso de IA con bajo desempeño
+
+La gobernanza de IA también abarca la **retirada ordenada** cuando un asistente deja de aportar valor neto. Si el muestreo semanal de calidad revela que un asistente genera alucinaciones frecuentes o consume más minutos humanos de revisión de los que ahorra, la persona propietaria designada registra la decisión de retirada en el **registro de casos de uso de IA**, revoca el acceso al punto final mediante seguridad de la información, avisa al personal operativo y archiva los registros de prompts para conservación de auditoría. Tratar la retirada como higiene normal del ciclo de vida impide que experimentos abandonados acumulen exposición silenciosa de seguridad y cumplimiento.
+
+### Diferenciar opciones similares del examen en itil-6.2
+
+Las preguntas de examen sobre gobernanza y capacidad de IA evalúan la integración en el sistema de valor y el ritmo disciplinado de despliegue:
+- Descarte opciones que establezcan **silos aislados de gobernanza de IA** o prohibiciones indefinidas generalizadas que fomenten el uso en la sombra.
+- Prefiera opciones que integren la **gobernanza de IA dentro de las prácticas existentes del sistema de valor** (gobernanza, gestión de proveedores, seguridad de la información, incidentes y problemas, mejora continua) con **niveles de riesgo** y un **registro de casos de uso de IA**.
+- Al escalar una capacidad de IA, marque siempre el paso fortaleciendo el **pilar de capacidad evaluado más débil** con evidencia interna en vivo y no con afirmaciones comerciales del proveedor.
+
+:::predict Anticipe antes de comprobar: ¿por qué deben gobernarse los proveedores externos de modelos de IA a través de las prácticas existentes de **gestión de proveedores** y **seguridad de la información** en lugar de altas informales con tarjeta corporativa de equipo?
+Porque los proveedores de modelos tratan datos organizativos, implican condiciones de disponibilidad y precio e introducen obligaciones de retención de datos y cumplimiento idénticas a las de cualquier proveedor tecnológico estratégico. Gobernarlos dentro de prácticas ITIL existentes asegura contratos, fronteras de datos y rutas de incidentes exigibles antes de introducir registros sensibles en la herramienta.
+:::
+
+:::exam-lens Puntos de decisión del objetivo itil-6.2 de ITIL Foundation (Version 5)
+- Recuerde que la **gobernanza de IA se integra en el sistema de valor de ITIL existente** (políticas en gobernanza, ejecución en cadena de valor y prácticas, revisiones de calidad en mejora continua); nunca opera aislada.
+- Emplee **niveles de riesgo** y un **registro de casos de uso de IA** (propietario, datos, nivel de riesgo, precisión muestreada, criterios de retirada) en lugar de prohibiciones totales o permisos sin control.
+- Aplique el **modelo de capacidad de IA de ITIL** antes de escalar: identifique y refuerce el **elemento de capacidad más débil** usando evidencia interna real, nunca demostraciones del proveedor por sí solas.
+:::

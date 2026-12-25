@@ -1,95 +1,101 @@
 ---
 id: itil-l-4.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: es
-title: Los siete principios rectores
-summary: Explique los siete principios rectores y cómo interactúan en la toma de decisiones.
+title: "Los siete principios rectores"
+summary: "Explicar los siete principios rectores y cómo interactúan en la toma de decisiones."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Escenario
+:::brief Revisión de automatización de conciliación de facturas
+Un centro de servicios compartidos financieros planea automatizar la conciliación de facturas de proveedores. En la reunión inicial, operaciones invoca "enfocarse en el valor" para exigir rapidez inmediata, el personal administrativo invoca "mantenerlo sencillo y práctico" para defender aprobaciones manuales heredadas y auditoría interna insiste en que nada avance sin evidencia transparente. Cuando los equipos usan los principios rectores de ITIL como eslóganes aislados, las decisiones se bloquean. Una gestión eficaz aplica los **siete principios rectores** en conjunto como un sistema interactivo.
+:::
 
-Un servicio compartido de finanzas introduce la conciliación automatizada de facturas. Un equipo cita el principio de centrarse en el valor para justificar un proceso más rápido; otro invoca mantener las cosas sencillas para defender las antiguas comprobaciones manuales, y un tercero advierte que el progreso debe ser visible antes de que los auditores acepten los ahorros. La persona responsable del servicio necesita que los siete principios se expresen con claridad, junto con indicaciones sobre cuál debe prevalecer en cada situación y cómo resolver los conflictos sin convertirlos en lemas para justificar proyectos predilectos.
+## Los siete principios rectores de ITIL en acción
 
-## Lo que necesita saber
+Cada principio rector es una recomendación universal que orienta las decisiones con independencia del tamaño de la organización, la pila tecnológica o la estructura de gobernanza. Conozca con exactitud los siete nombres y vincule cada uno con conductas observables concretas:
 
-### Los siete principios orientan, pero no dictan cada paso
+| Principio rector | Conducta observable en la práctica | Aplicación en la conciliación de facturas |
+|---|---|---|
+| **1. Enfocarse en el valor** | Vincular directa o indirectamente cada actividad con los resultados, costes, riesgos y experiencia del consumidor | Definir la mejora en tiempo de ciclo y reducción de errores aceptada por auditoría, no el número bruto de automatizaciones |
+| **2. Empezar donde se está** | Medir y observar directamente la realidad actual antes de reconstruir desde cero; reutilizar lo que funciona | Inventariar las comprobaciones vigentes, las tasas de excepción y el conocimiento del personal antes de rediseñar |
+| **3. Progresar iterativamente con retroalimentación** | Dividir cambios grandes en incrementos pequeños y verificables, adaptando según la respuesta real | Probar la conciliación automatizada en una familia de proveedores de bajo riesgo antes del despliegue general |
+| **4. Colaborar y promover la visibilidad** | Implicar pronto a los grupos afectados y publicar abiertamente el trabajo real, los cuellos de botella y los indicadores | Compartir semanalmente la precisión del piloto y las tendencias de excepciones con finanzas, auditoría y proveedores |
+| **5. Pensar y trabajar holísticamente** | Considerar cómo interactúan personas, procesos, tecnología y socios en todo el flujo | Contemplar juntos los picos de cierre mensual, los retrasos de pago a proveedores y las pistas de auditoría |
+| **6. Mantenerlo sencillo y práctico** | Utilizar el número mínimo de pasos necesario para lograr el resultado; suprimir lo que no aporta valor | Eliminar sellos de aprobación manuales redundantes conservando los controles legales obligatorios |
+| **7. Optimizar y automatizar** | Simplificar y estabilizar primero el flujo de trabajo y automatizar después las tareas repetitivas bien comprendidas | Automatizar reglas probadas de baja excepción solo tras limpiar el desorden manual |
 
-Los siete principios rectores son: centrarse en el valor, partir de la situación actual, progresar iterativamente mediante la retroalimentación, colaborar y promover la visibilidad, pensar y trabajar de forma holística, mantener las cosas sencillas y prácticas, y optimizar y automatizar. Orientan las decisiones, pero no prescriben cada paso de todas las tareas. Un principio debe prevalecer cuando la situación destaca la preocupación que aborda, mientras que los demás siguen sirviendo como comprobaciones. En las opciones del examen, a menudo se cita correctamente un principio y se describen incorrectamente los otros seis, por lo que conviene memorizar la formulación exacta de cada uno.
+## Secuenciar los principios en lugar de citar eslóganes aislados
 
-Memorice los siete nombres exactamente y asocie a cada uno un comportamiento observable. Reconocerlos rápidamente es importante, porque la redacción de las situaciones puede variar, mientras que los nombres de los principios se mantienen estables.
+Las decisiones reales rara vez dependen de un único principio. Aplicar un principio sin los demás provoca fallos previsibles:
+- **Automatizar sin simplificar** (**Optimizar y automatizar** sin **Mantenerlo sencillo y práctico**) ejecuta un proceso roto más deprisa y multiplica las excepciones erróneas.
+- **Simplificar sin verificar la realidad** (**Mantenerlo sencillo y práctico** sin **Empezar donde se está**) elimina por accidente un control manual que existía por una norma fiscal o legal vinculante.
+- **Iterar sin visibilidad** (**Progresar iterativamente** sin **Colaborar y promover la visibilidad**) alarma a auditores y socios que observan cambios rápidos sin evidencia compartida.
 
-### Los principios interactúan como conjunto
+Encabece el análisis con el principio que responde al riesgo principal del escenario y utilice los otros seis como salvaguardas. Observe cómo cada salvaguarda corrige una decisión estrecha en el proyecto de conciliación de facturas:
+- Cuando operaciones exige despliegue inmediato bajo **Enfocarse en el valor**, **Empezar donde se está** obliga a medir primero la tasa actual del 35 % de excepciones manuales para no codificar errores ocultos de códigos fiscales.
+- Cuando los administrativos defienden las 19 firmas heredadas bajo **Mantenerlo sencillo y práctico** ("no cambien nuestra rutina"), **Colaborar y promover la visibilidad** reúne a auditoría interna y contabilidad ante una misma pizarra para separar los controles legales obligatorios de las costumbres históricas.
+- Cuando ingeniería propone construir una única gran entrega durante seis meses, **Progresar iterativamente con retroalimentación** divide el despliegue comenzando por una sola familia de proveedores de bajo riesgo, demostrando precisión real en dos semanas antes de ampliar el alcance.
+- Cuando los ingenieros escriben scripts RPA directamente sobre aprobaciones caóticas por correo electrónico, **Pensar y trabajar holísticamente** junto con **Optimizar y automatizar** exige estandarizar los formatos entrantes de facturas y suprimir pasos redundantes antes de programar automatización.
 
-En la práctica, rara vez se respeta un único principio de forma aislada. La automatización sin visibilidad preocupa a los auditores. Simplificar sin analizar la situación de partida puede quebrantar controles exigidos por ley. Iterar sin pensar de forma holística puede agilizar un paso y, a la vez, cargar de trabajo a los equipos financieros que intervienen después. La habilidad consiste en establecer una secuencia: dar prioridad al principio que responde al riesgo predominante y aplicar después los demás como condiciones y medidas de control.
+## Integrar los principios en las rutinas diarias
 
-Cuando parezca que dos principios entran en conflicto, busque la opción que los ordena mediante retroalimentación y visibilidad. El absolutismo que consiste en aferrarse a un solo principio es un patrón habitual de respuesta incorrecta.
+Unos principios impresos en un cartel no cambian nada. Modifican los resultados reales cuando se integran en las ceremonias operativas y de gobernanza ya existentes:
+- **Revisiones de planificación**: preguntan *¿A qué resultado del consumidor sirve esto (**Enfocarse en el valor**) y qué activos o datos probados de la operación actual podemos reutilizar (**Empezar donde se está**)?*
+- **Revisiones de diseño y arquitectura**: preguntan *¿Cómo afecta esto a los proveedores aguas arriba, al cierre mensual y a las pistas de auditoría (**Pensar y trabajar holísticamente**), y qué pasos manuales redundantes podemos retirar antes de automatizar (**Mantenerlo sencillo y práctico** seguido de **Optimizar y automatizar**)?*
+- **Revisiones de sprint y publicación**: preguntan *¿Qué retroalimentación real llegó del último incremento pequeño y qué partes interesadas necesitan aún acceso abierto a las tendencias de excepciones (**Progresar iterativamente con retroalimentación** y **Colaborar y promover la visibilidad**)?*
 
-### Los principios se convierten en hábitos mediante rutinas
-
-Los principios rectores sirven de poco como simples carteles. Cambian el comportamiento cuando se incorporan a las rutinas: en las revisiones de planificación se pregunta qué significa el valor y para quién; en las revisiones de arquitectura, qué permite la situación actual; y en las revisiones de mejora, qué comentarios se han recibido. Los equipos que integran comprobaciones de los principios en sus reuniones habituales obtienen sus beneficios sin añadir burocracia. Los equipos que los recitan una vez al año y deciden por costumbre no obtienen ninguno.
-
-Busque los principios en las decisiones y revisiones periódicas. Los carteles en las paredes sin rutinas que los respalden son mera decoración.
-
-### Los principios se relacionan con el sistema de valor
-
-Los principios orientan las decisiones por encima de la gobernanza y las prácticas. La gobernanza establece los límites dentro de los cuales se aplican las decisiones guiadas por los principios. Las prácticas aportan métodos probados que los principios ayudan a seleccionar y adaptar. La mejora continua contrasta con los resultados las decisiones guiadas por los principios y revisa los hábitos. Esta ubicación explica por qué los principios aparecen a la vez en respuestas sobre estrategia, gobernanza y mejora.
-
-Clasifique una acción basada en un principio como orientación, no como ejecución. Elegir un piloto con retroalimentación es una decisión de gobernanza del trabajo guiada por principios, mientras que ejecutar el piloto es una actividad de la cadena de valor.
-
-La verificación requiere una observación reciente, no confiar en el recuerdo del cambio que acaba de realizar. Vuelva a abrir el registro del ticket sobre la secuencia de principios aplicada a la conciliación de facturas y compare en los mismos campos el valor anterior, la acción realizada y el valor posterior. Compruebe tanto la persistencia como el resultado inmediato: una configuración guardada en el lugar equivocado, un rol asignado al grupo incorrecto o un documento vinculado al registro de servicio equivocado pueden superar una revisión rápida y fallar en la siguiente auditoría o ante el siguiente incidente. Compruebe también los registros relacionados. Si ha cambiado un registro de proveedor, confirme que el registro del consumidor del servicio siga apuntando al contrato vigente. Si ha cambiado un mapa del flujo de valor, confirme que la persona responsable y el recuento actual de pasos sigan coincidiendo con el tablero del equipo. Si se ha actualizado una guía de práctica, confirme que el procedimiento local apunte a la nueva versión y no a una copia descargada que ya no tenga persona responsable. Anote la fuente exacta que consultó, la fecha y el campo que demuestra el éxito, para que quien revise pueda repetir la comprobación sin pedirle que vuelva a iniciar sesión. Este hábito convierte una respuesta plausible en evidencia, y la evidencia es lo que premian las opciones del examen cuando dos respuestas parecen útiles, pero solo una se ajusta al objetivo, el alcance y las restricciones indicados.
-
-## Cómo funciona en la práctica
-
-Aplique los siete principios a la decisión sobre la conciliación de facturas y explique la secuencia que propone.
-
-1. Centrarse en el valor: defina los ahorros aceptados por auditoría y la reducción del tiempo del ciclo en términos comprensibles para quienes consumen el servicio.
-2. Partir de la situación actual: haga un inventario de las comprobaciones vigentes, las excepciones y la experiencia del personal antes de rediseñar el proceso.
-3. Progresar iterativamente: pruebe el proceso con una familia de facturas y recoja comentarios antes de extenderlo a toda la cartera.
-4. Colaborar y promover la visibilidad: publique las métricas del piloto para los equipos de finanzas y auditoría, así como para los proveedores.
-5. Pensar y trabajar de forma holística: incluya el riesgo de pago, las relaciones con los proveedores y los picos de trabajo de cierre de mes.
-6. Mantener las cosas sencillas y prácticas; después, optimizar y automatizar solo los pasos cuya estabilidad se haya demostrado.
+### Ejecutar el piloto de conciliación de facturas con los siete principios
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+Invoice-matching pilot record (7 principles applied):
+- Focus on value:        Target = shorter supplier payment cycle + zero audit exceptions
+- Start where you are:   Observed 19 steps -> 6 statutory checks kept, 7 redundant sign-offs cut
+- Iterate + Visibility:  Pilot 1 supplier category for 14 days; daily exception log open to audit
+- Holistic + Optimize:   Standardized supplier PDF intake before configuring RPA matching rules
 ```
 
-La justificación muestra una secuencia, en lugar de un intercambio de lemas. Centrarse en el valor no elimina la necesidad de controles, por lo que el piloto se desarrolla con visibilidad para auditoría. La automatización espera a que se demuestre la estabilidad del proceso simplificado. Este orden respeta todos los principios y da prioridad a la iteración mientras haya incertidumbre sobre la implantación.
+Al cabo de catorce días, el equipo de servicios compartidos financieros revisa junto con auditoría interna el número de excepciones y los minutos de trabajo ahorrados. Al haberse eliminado primero las aprobaciones redundantes y haberse estandarizado la recepción de facturas de proveedores, la automatización procesa con fiabilidad las coincidencias limpias mientras las discrepancias fiscales complejas siguen dirigiéndose a personal capacitado.
 
-| Principio | Comportamiento observable | Comprobación asociada |
-|---|---|---|
-| Centrarse en el valor | Medir primero los resultados | Incluir el coste para quienes consumen el servicio |
-| Partir de la situación actual | Inventariar la realidad vigente | Reutilizar los puntos fuertes probados |
-| Progresar iterativamente | Probar y recoger comentarios | Ampliar la visibilidad |
-| Colaborar y promover la visibilidad | Compartir métricas y decisiones | Considerar el resultado global |
-| Pensar y trabajar de forma holística | Considerar el flujo completo | Aplicar pasos sencillos y prácticos |
-| Mantener las cosas sencillas y prácticas | Eliminar pasos innecesarios | Automatizar el trabajo estable |
-| Optimizar y automatizar | Automatizar los pasos probados | Recoger comentarios después del cambio |
+### Evitar el uso indebido de los principios bajo recortes presupuestarios e incidentes urgentes
 
-## Errores habituales
+Bajo presión trimestral de costes, los equipos suelen invocar **Mantenerlo sencillo y práctico** para saltarse revisiones entre pares, o citar **Progresar iterativamente con retroalimentación** para entregar flujos a medio probar sin formación al personal financiero. Esos atajos incumplen **Enfocarse en el valor** y **Pensar y trabajar holísticamente**, porque exportan horas ocultas de corrección de errores al personal receptor. Siempre que un equipo proponga suprimir un paso, compruebe antes si ese paso protege una pista de auditoría obligatoria, un control de seguridad del consumidor o un contrato de datos aguas arriba. La sencillez elimina el desperdicio, nunca los controles esenciales de riesgo.
 
-- **Memorizar lemas sin asociarlos a un comportamiento.** Las situaciones del examen evalúan acciones observables, no la repetición de frases.
-- **Permitir que un principio invalide todos los demás.** Los principios interactúan, por lo que normalmente es mejor establecer una secuencia que imponer un único principio.
-- **Automatizar antes de simplificar.** Automatizar un proceso desordenado conserva el desorden, pero a mayor velocidad.
-- **Ocultar los resultados del piloto.** La visibilidad permite que auditores y colaboradores confíen en la iteración.
-- **Ignorar la situación de partida.** Puede haber controles vigentes por razones legales que el diseño debe respetar.
+### Diferenciar opciones similares del examen en itil-4.2
 
-## Enfoque del examen
+Los escenarios de examen sobre los siete principios rectores evalúan tanto el reconocimiento exacto del principio como su **secuenciación correcta**:
+- Sitúe **Empezar donde se está** antes de rediseñar desde cero, y sitúe **Mantenerlo sencillo y práctico** junto con **Optimizar** estrictamente antes de **Automatizar**.
+- Descarte opciones donde un equipo invoca un principio (como **Enfocarse en el valor** para ganar velocidad o **Optimizar y automatizar** para recortar gasto) con el fin de eludir controles legales esenciales, ignorar la realidad actual u ocultar el trabajo a las partes afectadas.
+- Prefiera opciones que aplican **varios principios combinados** como salvaguardas mutuas en iteraciones pequeñas y visibles.
 
-- Recite exactamente los siete principios y asocie un comportamiento a cada nombre.
-- Dé prioridad al principio que corresponda al riesgo predominante y aplique después los demás como comprobaciones.
-- En situaciones de eficiencia, simplifique antes de automatizar.
-- Utilice la visibilidad y la retroalimentación para resolver los conflictos entre principios.
+:::predict Anticipe antes de comprobar: un responsable de TI quiere desplegar de inmediato automatización robótica de procesos (RPA) sobre un proceso manual de aprobación de facturas de 19 pasos que presenta un 35 % de retrabajo y tres firmas gerenciales redundantes. ¿Qué dos principios rectores demuestran por qué automatizar de inmediato es la secuencia incorrecta?
+**Mantenerlo sencillo y práctico** y **Optimizar y automatizar.** Primero debe **optimizar y simplificar** el flujo de trabajo (eliminando aprobaciones redundantes y estabilizando las causas de ese 35 % de retrabajo) antes de automatizar; automatizar un proceso defectuoso simplemente produce errores más deprisa.
+:::
 
-## Resumen
+:::warning Errores habituales con los principios rectores
+- **Tratar los principios como eslóganes enfrentados**: el absolutismo de un solo principio ignora las salvaguardas que aportan los otros seis.
+- **Automatizar flujos de trabajo desordenados**: simplifique y estabilice siempre antes de introducir automatización.
+- **Desechar controles que funcionan**: `Empezar donde se está` exige observar directamente lo que ya funciona (y por qué existen controles legales) antes de rediseñar.
+- **Tratar los principios como guiones de ejecución**: los principios se sitúan en el nivel de orientación del sistema de valor; las actividades de la cadena de valor y las prácticas de gestión ejecutan el trabajo.
+:::
 
-- La secuencia de principios aplicada a la conciliación de facturas: parta del resultado indicado, identifique a la persona responsable y compruebe el registro que demuestra el resultado.
-- **Los siete principios orientan, pero no dictan cada paso**: Los siete principios rectores son: centrarse en el valor, partir de la situación actual, progresar iterativamente mediante la retroalimentación, colaborar y promover la visibilidad, pensar y trabajar de forma holística, mantener las cosas sencillas y prácticas, y optimizar y automatizar.
-- **Los principios interactúan como conjunto**: En la práctica, rara vez se respeta un único principio de forma aislada.
-- **Los principios se convierten en hábitos mediante rutinas**: Los principios rectores sirven de poco como simples carteles.
-- **Los principios se relacionan con el sistema de valor**: Los principios orientan las decisiones por encima de la gobernanza y las prácticas.
-- Cierre el ticket solo cuando una comprobación reciente confirme el objetivo y la evidencia quede anotada en el registro.
+:::exam-lens Puntos de decisión del objetivo itil-4.2 de ITIL Foundation (Version 5)
+- Reconozca los **siete principios rectores** por su nombre exacto y relacione cada uno con conductas operativas concretas.
+- Ordene **Mantenerlo sencillo y práctico** y **Optimizar** estrictamente antes de **Automatizar**.
+- Busque respuestas que **combinen varios principios** (por ejemplo, iterar con retroalimentación visible partiendo de la realidad observada) en lugar de dejar que un principio anule a todos los demás.
+:::
