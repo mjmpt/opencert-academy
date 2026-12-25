@@ -30,9 +30,13 @@ After a winter of severe emergency-department trolley waits, a hospital team ske
 
 The relationship between **Value Stream Mapping (VSM)** and **Value Stream Management** is direct and complementary:
 - **Value Stream Mapping** creates measured, end-to-end visibility of the **current state** (where work waits, bounces back, or stalls) and defines an evidence-backed **future state** targeting the real constraint.
-- **Value Stream Management** is the continuous weekly/monthly governance discipline that reviews live flow metrics, removes blockers, tracks migrating bottlenecks, and updates the map as demand and staffing shift.
+- **Value Stream Management** is the continuous weekly or monthly governance discipline that reviews live flow metrics, removes blockers, tracks migrating bottlenecks, and updates the map as demand, staffing, and supplier performance shift.
 
-Mapping once without ongoing management leaves teams fixing last quarter's bottleneck while waits migrate downstream.
+Mapping once without ongoing management leaves teams fixing last quarter's bottleneck while waits migrate downstream. In the hospital discharge case, eliminating the 38% pharmacy bounce-back cuts pharmacy queue time dramatically, which immediately reveals that external patient transport scheduling, previously hidden behind pharmacy delays, has become the new binding constraint holding up emergency-department bed release. Only ongoing **Value Stream Management** catches that shift within days rather than waiting for next winter's crisis audit.
+
+### Gathering real current-state evidence without slowing clinical wards
+
+Hospital teams often resist VSM because they picture months of consultants with stopwatches. Instead, effective mapping samples **20 to 30 recent completed discharges** directly from electronic health-record, pharmacy, and transport timestamps, supplemented by a 45-minute walkthrough with one ward nurse, one pharmacist, and one transport coordinator. Sampling real peak-period discharges (such as Monday morning and Friday afternoon surges) prevents quiet Sunday-night averages from disguising the queues that actually strand patients on emergency trolleys.
 
 ```oca-walkthrough
 {
@@ -108,6 +112,38 @@ A conference-room sketch with anonymous boxes cannot guide investment. An action
 ## Designing the Future State from measured reality
 
 Design the **future state** by attacking the single largest measured wait or rework loop with small, reversible changes (such as a ward mandatory completeness check before handing off to Pharmacy) rather than launching a disruptive 12-month full-hospital redesign. Assign one named **Value Stream Owner** to track whether the constraint shifts elsewhere after the first fix lands.
+
+### Running the weekly hospital Value Stream Management huddle
+
+Once the ward completeness check goes live, the Value Stream Owner holds a 20-minute weekly huddle with Ward, Pharmacy, and Patient Transport leads reviewing four numbers on one shared dashboard:
+
+```text
+Hospital discharge VSM weekly scorecard:
+- Flow time:        Clinician discharge order -> Bed released (Baseline 265m -> Current 175m)
+- Rework (%C&A):    Ward -> Pharmacy clean pass rate (Baseline 62% -> Current 91%)
+- Migrating wait:   Pharmacy -> Transport wait (rising to 95m during 16:00 shift change)
+- Safety guardrail: 7-day unplanned readmission rate stable (no premature discharges)
+```
+
+Notice how the **safety guardrail** (7-day readmission rate) protects clinical quality against rushing discharges just to make bed-release minutes look faster. Meanwhile, tracking the **migrating wait** surfaces the 16:00 patient-transport shift bottleneck immediately so the Stream Owner and external transport supplier can adjust pickup slots next week.
+
+### Avoiding the three deadliest Value Stream Mapping errors
+
+Even well-intentioned clinical or IT teams undermine Value Stream Mapping when they skip data discipline or ignore upstream handoffs:
+- **Mapping ideal policy instead of real behaviour**: Drawing how discharge is *supposed* to work on a poster hides the informal phone calls, duplicate medication checks, and missing dosage signatures that actually consume 95 minutes per patient. Always trace real completed timestamps from the last 20 to 30 discharges.
+- **Combining peak and off-peak periods into one average**: Averaging quiet 03:00 discharges with 16:00 shift-change rushes conceals the exact queue spike that fills emergency-department trolleys. Measure peak-window flow times explicitly alongside overall medians.
+- **Leaving external suppliers off the map**: When patient transport or external cloud authentication sits outside the diagram as a black box, teams cannot see or negotiate the wait times sitting across organizational boundaries. Include every internal enabling team and external supplier step with a named owner and SLA source.
+
+### Running a closed-loop future-state experiment
+
+Rather than rewriting hospital discharge policy for every ward at once, the Value Stream Owner pilots the mandatory summary completeness check on Ward B for ten working days. Ward nurses and pharmacists review `%C&A` and wait minutes daily; once Pharmacy bounce-backs drop below 10%, the team standardizes the checklist across remaining wards and turns its focus to the 16:00 transport pickup queue. Every map update records the sampling date and data source so clinical leadership always knows whether numbers reflect last week's winter surge or an outdated baseline. Comparing weekly metrics against that dated baseline proves whether the Ward B completeness check truly shortened discharge waits without increasing readmissions.
+
+### Differentiating similar exam options on itil-5.2
+
+Exam scenarios on Value Stream Mapping and Management test what separates an actionable map and living flow governance from static wall charts:
+- Distinguish **Value Stream Mapping** (creating measured current-state and future-state visibility) from **Value Stream Management** (ongoing cadence tracking flow, quality guardrails, and migrating bottlenecks).
+- Reject answers relying on unmeasured box diagrams, quiet-period averages, or maps that omit external suppliers, enabling steps, `%C&A` rework loops, or dated data sources.
+- Prefer answers that separate **active work time** from **queue wait time**, attack the single largest measured constraint iteratively, and pair speed metrics with quality/safety guardrails under one named **Value Stream Owner**.
 
 :::predict Predict before checking: why does Value Stream Mapping insist on recording **active work time** and **queue wait time** separately for every step?
 Because in almost all IT and service workflows, **waiting in handoff queues accounts for the majority of total elapsed flow time**. Combining work and wait into one blended number hides idle queues and tricks managers into trying to speed up active typing instead of removing handoff waits and rework loops.

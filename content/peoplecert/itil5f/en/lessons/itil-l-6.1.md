@@ -50,12 +50,16 @@ AI adds measurable value across every lifecycle stage **only when paired with ex
 
 ## Guardrails: Assist, Threshold, Evidence
 
-Automating unmeasured AI outputs into official production records scales quiet data corruption at machine speed. Safe lifecycle adoption applies four concrete guardrails:
+Automating unmeasured AI outputs into official production records scales quiet data corruption at machine speed. In the retail support copilot pilot, average reading time dropped because agents skimmed fluent summaries, yet thin historical tickets caused the model to invent registry keys and refund codes that broke live customer escalations. Safe lifecycle adoption applies four concrete guardrails:
 
-1. **Start on low-risk, reversible tasks**: begin with internal ticket summarization or draft knowledge suggestions before touching customer-facing actions.
-2. **Require source links and confidence thresholds**: auto-accept only reversible, high-confidence outputs; route low-confidence or consumer-affecting drafts to a human review queue.
-3. **Sample accuracy and fix root data quality**: review sampled outputs weekly and trace hallucinations back to thin CMDB or knowledge data.
+1. **Start on low-risk, reversible tasks**: begin with internal ticket summarization or draft knowledge suggestions before touching customer-facing actions or production configuration changes.
+2. **Require source links and confidence thresholds**: auto-accept only reversible, high-confidence outputs; route low-confidence or consumer-affecting drafts to a human review queue. Any draft lacking cited ticket IDs or verified knowledge articles is flagged automatically as ungrounded.
+3. **Sample accuracy and fix root data quality**: review sampled outputs weekly and trace hallucinations back to thin CMDB or knowledge data. Often, an AI hallucination is a symptom of missing service-mapping records rather than a prompt defect alone.
 4. **Assign an owner, audit log, and kill switch**: treat every AI copilot as a managed service component with prompt/action audit trails, an incident path, and a named owner authorized to pause it immediately if quality degrades.
+
+### Separating GenAI drafting from Agentic AI execution risk
+
+Organizations frequently blur **Generative AI** with **Agentic AI** when designing permissions. A GenAI assistant that proposes a draft incident summary inside a read-only preview pane can be checked by a support analyst in seconds. By contrast, an **Agentic AI** workflow that queries monitoring telemetry, inspects CMDB dependency graphs, and submits a production change ticket touches live systems through API tools. Agentic workflows therefore require strict least-privilege API scopes, explicit step-by-step approval thresholds, immutable action logs, and automated circuit breakers if error rates spike.
 
 ```text
 Retail copilot operating guardrail card:
@@ -65,6 +69,24 @@ Retail copilot operating guardrail card:
 - Quality KPI: Weekly sampled accuracy rate + minutes saved + data-gap root causes
 - Control:     Named Service Owner, full prompt/action log, documented kill switch
 ```
+
+### Auditing copilot value after four weeks in live support
+
+Rather than counting total AI summaries generated, the retail Service Desk owner evaluates four weekly metrics together:
+- **Sampled factual accuracy**: Percentage of 25 randomly audited summaries containing zero fabricated troubleshooting steps or broken source links.
+- **Net resolution time**: Total minutes from ticket intake to verified fix (catching cases where plausible wrong drafts actually cost analysts extra rework time).
+- **Data-gap fixes triggered**: Number of missing CMDB dependencies or stale KB articles repaired after copilot hallucinations exposed them.
+
+### Preventing silent model drift and knowledge staleness
+
+AI copilots do not degrade only on launch day; live product catalogs, refund policies, and application topologies change every month. Without ongoing accuracy sampling, a copilot that scored 94% factual accuracy in month one quietly drifts toward 72% as it cites retired knowledge articles or outdated service owners. Scheduling a 20-ticket weekly sample review alongside Knowledge Management archiving keeps source retrieval clean, while giving the Service Owner clear authority to flip the kill switch whenever sampled hallucination rates cross threshold.
+
+### Differentiating similar exam options on itil-6.1
+
+Exam scenarios on AI in the product and service lifecycle test vocabulary precision and accountability boundaries:
+- Separate **AI** (broad context-sensitive tasks), **GenAI** (creating text/code/summary drafts), **Agentic AI** (multi-step tool-calling goal execution requiring strict permissions), and **AI Maturity** (governed organizational integration, never a license purchase).
+- Keep **human accountability** attached to consumer commitments, risk calls, and official record writes across Discover, Design, Build, and Operate/Support.
+- Prefer options enforcing **source links, confidence thresholds, sampled quality metrics, audit trails, and a named owner with kill-switch authority**.
 
 :::predict Predict before checking: an IT director buys enterprise licenses for the latest frontier AI model and claims the company has achieved "high AI maturity." Why does that claim fail the ITIL definition of AI maturity?
 **AI maturity is an organizational capability, not a software purchase.** High maturity requires governed routine use inside value streams: approved data standards, trained staff, sampled quality metrics, clear human accountability, and incident handling when AI assists fail.

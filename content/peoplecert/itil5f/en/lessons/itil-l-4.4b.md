@@ -42,18 +42,21 @@ Summing local processing times almost always hides the true bottleneck in knowle
 An activity metric floating in isolation (such as "calls answered per hour") invites gaming: agents rush callers off the phone without solving their problem, boosting call throughput while increasing repeat calls and applicant abandonment.
 
 Build a **metric tree** that traces every team measure directly upward to a consumer outcome:
-- Team input quality (intake checklist accuracy) -> reduces underwriting rework -> cuts end-to-end flow time -> raises **on-time mortgage offers** and lowers **cost per successful offer**.
+- Team input quality (intake checklist accuracy) leads to fewer underwriting bounce-backs, which lowers end-to-end flow time, which raises **on-time mortgage offers** and lowers **cost per successful offer**.
+- Clear milestone notifications from underwriting to applicants reduce 14-day status blackouts, which lowers repeat status-check calls and prevents mid-application abandonment.
 - If a proposed team metric cannot trace logically up to a consumer outcome, it measures motion rather than value.
+
+Notice why replacing "calls answered per hour" with a metric tree changes daily behaviour across teams immediately. When intake clerks know their shared metric traces to **first-time underwriting pass rate**, they catch missing income statements before passing files forward instead of pushing incomplete folders across the desk to hit a daily logging quota.
 
 ## Always review metrics in balanced pairs with named owners
 
 Single "hero metrics" inevitably distort behaviour. Mature governance reviews **balancing pairs** together on a fixed cadence, with one named owner per metric:
 
-- **Speed** paired with **Quality** (flow time beside first-time correctness).
-- **Cost** paired with **Outcome** (processing spend beside cost per successful offer).
-- **Throughput** paired with **Experience** (files handled beside abandonment and repeat status calls).
+- **Speed** paired with **Quality** (end-to-end flow time beside first-time correctness).
+- **Cost** paired with **Outcome** (per-step processing spend beside total cost per successful offer).
+- **Throughput** paired with **Experience** (files handled beside applicant abandonment and repeat status calls).
 
-When reviewing the monthly mortgage trace, fund fixing the **largest handoff wait or rework loop** first rather than hiring extra staff inside an already-fast local team.
+When reviewing the monthly mortgage trace, fund fixing the **largest handoff wait or rework loop** first rather than hiring extra staff inside an already-fast local team. Adding four extra underwriters when 31 of 40 days are consumed waiting in intake and bounce-back queues buys almost zero consumer improvement while inflating cost per completed offer.
 
 ```text
 Balanced mortgage value-chain scorecard (reviewed monthly):
@@ -62,6 +65,29 @@ Balanced mortgage value-chain scorecard (reviewed monthly):
 - Outcome:    Cost per completed offer (includes rework + call chasing)
 - Experience: Applicant abandonment rate + zero-update gaps > 3 business days
 ```
+
+### Auditing the mortgage scorecard at the monthly value-chain review
+
+During the monthly value-chain review, the Mortgage Stream Owner verifies three operational links rather than celebrating isolated green department cells:
+1. **Wait-versus-work decomposition**: Sample twenty closed offers and separate active processing hours from queue waiting days across intake, underwriting, and legal closing. Any queue exceeding 35% of total elapsed time receives immediate priority.
+2. **Rework cost accounting**: Include call-center status-chasing hours and bounced-file re-reviews inside **cost per completed offer** so cheap per-step intake metrics cannot hide downstream waste.
+3. **Action ownership**: Confirm every red or amber balancing pair carries one named owner, a funded experiment, and a target date rather than drifting as passive commentary.
+
+### Stopping metric gaming across intake, underwriting, and call agents
+
+Observe what happens when leadership introduces balanced metric pairs across the mortgage value chain:
+- Previously, call-center agents cut calls short to beat an "average handle time" quota, which caused anxious borrowers to call back three times the same week. Pairing call throughput with **repeat status-call rate** and **silence gaps over 3 business days** immediately rewards agents for giving complete, reassuring milestone answers on the first call.
+- Previously, intake clerks pushed incomplete applications forward to meet daily logging quotas, flooding underwriters with unusable files. Pairing intake volume with **first-time-right pass rate** shifts effort toward catching missing income documents at intake, cutting total borrower wait from 40 days toward the 15-day target without extra underwriting hires.
+- Previously, underwriters tracked only "files touched per day," concealing bounced folders. Pairing review count with **cost per completed offer** exposes rework waste and keeps every step focused on closed, accurate mortgage offers.
+
+In every case, assigning one named metric owner prevents balanced scorecards from turning into unowned charts. When the **first-time-right pass rate** dips below 90%, the Intake Lead owns testing a clearer checklist prompt before the next monthly review rather than debating underwriting speed.
+
+### Differentiating similar exam options on itil-4.4b
+
+Exam questions on value chain metrics test whether you can spot misleading local KPIs and design balanced flow governance:
+- Prefer **end-to-end elapsed flow time** (separating queue wait from active work) and **first-time correctness** over summing internal team processing estimates.
+- Reject single-metric targets (such as calls per hour, tickets closed, or applications logged) in favor of **balanced pairs** combining speed, quality, cost per outcome, and consumer experience.
+- Trace local metrics upward through a **metric tree** to consumer outcomes and invest at the **measured queue or rework constraint**, not at an already-fast local step.
 
 :::predict Predict before checking: underwriting hires four extra underwriters and cuts active underwriting review time from 2 days to 1 day, yet total mortgage turnaround only drops from 40 days to 39 days. What metric would have prevented funding the wrong bottleneck?
 **End-to-end flow time broken down by handoff delay and rework rate.** Because 30+ days were spent waiting in handoff queues and bouncing incomplete intake packets back and forth, adding capacity inside a 2-day local step barely moved the consumer's 40-day wait.
