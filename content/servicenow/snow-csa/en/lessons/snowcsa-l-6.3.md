@@ -31,14 +31,16 @@ status: draft
 
 ## Sorting every scripting task into Client versus Server
 
-Before writing a single line of JavaScript in ServiceNow, classify whether the requirement controls **browser form experience** or **database records and enforcement**:
+Before writing a single line of JavaScript in ServiceNow, classify whether your automation controls the **interactive browser form** or **server-side database records and validation**. Client code runs inside the user's browser against loaded DOM form fields, whereas server code runs inside the ServiceNow application node with direct access to database tables and system services:
 
 | Context | Runs where | Trigger types | Core Glide APIs | What it MUST and MUST NOT do |
 |---|---|---|---|---|
 | **Client-side** | User's web browser | Client Scripts (`onLoad`, `onChange`, `onSubmit`, `onCellEdit`), UI Policy scripts | `g_form` (`GlideForm`), `g_user` (`GlideUser`), `GlideAjax` (async call to server) | **Must**: instant field feedback, messages, show/hide, dynamic mandatory. **Must not**: direct DB queries or security enforcement |
 | **Server-side** | ServiceNow application node | Business Rules, Script Includes, Scheduled Jobs, Flow script actions | `GlideRecord`, `GlideAggregate`, `gs` (`GlideSystem`), `current`, `previous` | **Must**: read/write tables, validate data before save, enforce business rules. **Must not**: call `g_form` or `alert()` |
 
-When a form genuinely needs server data dynamically while an agent is typing (for example, fetching a caller's VIP SLA tier from another table), split the hybrid design deliberately: the **Client Script** calls a **Client-callable Script Include** asynchronously using **`GlideAjax`** (or reads data preloaded into `g_scratchpad` by a `Display` Business Rule).
+On the client side, **`g_form` (`GlideForm`)** provides clean form manipulation methods such as `getValue()`, `setValue()`, `setMandatory()`, `setReadOnly()`, `setVisible()` (leaves empty form space vs `setDisplay()`, which collapses space), `addOption()` / `removeOption()`, and `showFieldMsg()`. Notice an easy optimization when setting Reference fields in `g_form`: passing the display name alongside the `sys_id` (`g_form.setValue('caller_id', userId, userName)`) avoids forcing an extra background lookup to resolve the display label. Meanwhile, **`g_user` (`GlideUser`)** exposes quick session helpers like `g_user.userID`, `g_user.userName`, and `g_user.hasRole('itil')` (bearing in mind `hasRole` also returns true for `admin`, whereas `hasRoleExactly` checks strictly without admin override). Treat `g_user` checks strictly as UI convenience rather than access control.
+
+When a form genuinely needs dynamic server data while an agent edits fields (for example, checking a caller's VIP SLA tier or active asset count in another table), never run `GlideRecord` or synchronous `getXMLWait()` in the browser. Both block the browser UI thread and fail inside Service Portal and Next Experience workspaces. Instead, pair an asynchronous **`GlideAjax`** call (`getXMLAnswer(callback)` or `getXML(callback)`) with a vetted **Client-callable Script Include** extending `AbstractAjaxProcessor`, or preload read-only context into **`g_scratchpad`** via a `Display` Business Rule when the form first loads.
 
 ## Interactive lab: write a clean `onChange` Client Script
 
@@ -92,9 +94,11 @@ Fix the form guidance script below so it runs cleanly in the browser when `prior
 }
 ```
 
+Notice how clean that separation is: the browser script checks `isLoading` first, evaluates `newValue`, updates `g_form` directly with zero synchronous server latency, and shows an inline field guidance prompt right beside `assignment_group`. Remember that `g_form` messages and mandatory checks protect form usability only; pair critical data rules with a server-side **Data Policy** or **Before Business Rule** whenever REST APIs or Import Sets can write to the same table.
+
 ## The core `GlideRecord` pattern on the server
 
-On the server side, **`GlideRecord`** is the standard API for querying, reading, inserting, and updating rows using exact **column names** from `sys_dictionary`:
+On the server side, **`GlideRecord`** is the foundational API for querying, reading, inserting, and updating database tables using exact **column names** from `sys_dictionary`. The illustrative server script below demonstrates querying active Priority 1 incidents cleanly:
 
 ```javascript
 // Server-side GlideRecord pattern (Business Rule or Script Include)
@@ -107,17 +111,31 @@ while (inc.next()) {
 }
 ```
 
-Notice the habit of calling **`getValue('field')`** (returns a plain JavaScript string) instead of storing raw `GlideElement` references across loop iterations, and **`getDisplayValue('caller_id')`** when you need the human-readable name instead of a 32-character `sys_id`.
+Three server-side habits separate reliable scripts from slow, buggy ones:
+
+1. **Always call `getValue('field')` and `getDisplayValue('field')`**: in server-side JavaScript, reading `inc.number` directly returns a mutable `GlideElement` reference rather than a primitive string. If you push `inc.number` into an array inside a `while (inc.next())` loop, every array slot ends up pointing to the final row's value. Calling `inc.getValue('number')` returns a clean string primitive, while `inc.getDisplayValue('caller_id')` resolves the referenced user's readable name rather than a raw 32-character `sys_id`.
+2. **Use `GlideAggregate` when you only need counts or sums**: calling `inc.query()` followed by `inc.getRowCount()` pulls every matching record and column across the database connection just to count rows. **`GlideAggregate`** with `addAggregate('COUNT')` executes `SELECT COUNT(*)` inside the database engine and returns only the aggregate integer. Similarly, use `setLimit(1)` whenever you only need to verify existence via `hasNext()`.
+3. **Avoid `GlideRecord` name collisions and unsafe bulk updates**: name your variables descriptively (`inc`, `chgGr`) rather than shadowing global `gr` or `current`, and check **GlideSystem (`gs`)** helpers such as `gs.getUserID()`, `gs.hasRole()`, `gs.info()`, and `gs.addErrorMessage()` rather than reinventing session utilities.
+
+### Hybrid patterns: `GlideAjax` and `Display` Business Rules
+
+When a client script genuinely needs server-derived values (such as calculating open P1 tickets for the selected CI or checking a caller's support contract tier), keep browser rendering responsive using asynchronous **`GlideAjax`**:
+
+1. Create a **Client callable Script Include** extending `AbstractAjaxProcessor`, reading parameters safely with `this.getParameter('sysparm_<name>')`, querying via `GlideRecord` or `GlideRecordSecure`, and returning a compact string or JSON payload.
+2. In the Client Script, instantiate `new GlideAjax('<ScriptIncludeName>')`, append `ga.addParam('sysparm_name', '<method>')` plus input parameters, and call `ga.getXMLAnswer(callback)` so the browser handles the response asynchronously without freezing the form.
+3. For static form-load context known when opening the record, populate `g_scratchpad` inside a **`Display` Business Rule** instead so the `onLoad` Client Script reads it with zero extra network calls.
 
 ## Understanding the four Client Script types
 
-- **`onLoad`**: executes once as the form finishes rendering, before the user interacts with fields.
-- **`onChange`**: executes whenever a specific watched field changes value. Always guard with `if (isLoading || newValue === '') return;` when you only want to react to user edits after initial load.
-- **`onSubmit`**: executes right when the user clicks Save/Submit; returning `false` cancels form submission in the browser.
-- **`onCellEdit`**: executes when a user modifies a field directly inside a **List** cell (ordinary `onChange` scripts do not fire in list view).
+Every Client Script (`sys_script_client`) must match one of four browser execution hooks and specify the right **UI Type** (*Desktop*, *Mobile / Service Portal*, or *All*) plus **Inherited** behavior if defined on a parent table like `task`:
+
+- **`onLoad()`**: executes once as the form finishes rendering before the user edits fields. Ideal for initial form banners or field-option filtering based on `g_scratchpad`.
+- **`onChange(control, oldValue, newValue, isLoading, isTemplate)`**: executes whenever a single watched field changes value (including during initial load). Always guard with `if (isLoading || newValue === '') return;` whenever logic should react only to deliberate user changes after load rather than misfiring every time an existing record opens. Note `isTemplate` indicates whether a template populated the change.
+- **`onSubmit()`**: executes right as the user clicks Save, Update, or Submit. Returning `false` cancels submission in the browser so you can run multi-field cross-checks before data leaves the client.
+- **`onCellEdit(sysIDs, table, oldValues, newValue, callback)`**: executes when an analyst edits a field directly inside a **List** cell (`onChange` does not run in lists). Remember that `onCellEdit` receives an array of selected `sysIDs` and concludes asynchronously by invoking `callback(true)` to save or `callback(false)` to reject the cell edit.
 
 :::warning Configure before you script
-Every custom script adds maintenance and upgrade review cost. Before creating a Client Script, ask whether a declarative **UI Policy** handles the requirement without code. Before writing a server Business Rule, ask whether a **Data Policy** or **Flow Designer** flow achieves the same outcome cleanly.
+Every custom script introduces ongoing maintenance, performance scrutiny, and upgrade skip review cost. Before creating a Client Script, confirm whether a declarative **UI Policy** handles the requirement without code. Before writing a server Business Rule, ask whether a **Data Policy** or **Workflow Studio Flow** achieves the same result declaratively and transparently.
 :::
 
 :::predict Predict the error: a developer copies `g_form.setValue('caller_id', parentGr.getValue('caller_id'));` into a `Before` Business Rule on `incident`. What happens when an agent saves an incident?
@@ -125,8 +143,8 @@ Every custom script adds maintenance and upgrade review cost. Before creating a 
 :::
 
 :::exam-lens CSA Client and Server Scripting checkpoints
-- Keep **client-side APIs** (`g_form`, `g_user`) in Client Scripts / UI Policies, and **server-side APIs** (`GlideRecord`, `gs`, `current`, `previous`) in Business Rules / Script Includes.
-- Know the four Client Script types (`onLoad`, `onChange`, `onSubmit`, `onCellEdit`) and remember `isLoading` checks in `onChange`.
-- For hybrid browser-to-server data lookups, use asynchronous **`GlideAjax`** calling a client-callable **Script Include** (or a `Display` Business Rule with `g_scratchpad`), never synchronous `GlideRecord` in the browser.
-- Always prefer declarative tools (UI Policies, Data Policies, Flow Designer) before writing custom scripts.
+- Keep **client-side APIs** (`g_form`, `g_user`, `GlideAjax`) in Client Scripts / UI Policies, and **server-side APIs** (`GlideRecord`, `GlideAggregate`, `gs`, `current`, `previous`) in Business Rules / Script Includes / Scheduled Jobs.
+- Know the four Client Script types (`onLoad`, `onChange`, `onSubmit`, `onCellEdit`), check **UI Type** (`All` vs `Desktop`), and remember `isLoading` guards in `onChange`.
+- Use **`getValue()` / `getDisplayValue()`** inside `GlideRecord` loops and choose **`GlideAggregate`** instead of `getRowCount()` for counting records.
+- For browser-to-server data lookups, use asynchronous **`GlideAjax`** calling a client-callable **Script Include** (or `Display` Business Rule with `g_scratchpad`), never synchronous client `GlideRecord` or `getXMLWait()`.
 :::

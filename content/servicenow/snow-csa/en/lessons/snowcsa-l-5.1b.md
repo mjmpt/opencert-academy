@@ -27,7 +27,7 @@ status: draft
 
 ## Comparing the four ServiceNow table relationship patterns
 
-ServiceNow links tables through four core mechanisms: **table extension**, **reference fields**, **Glide lists**, and **many-to-many (M2M) tables** (plus read-only **Database Views** for reporting joins). Picking the right one up front prevents reporting dead ends and duplicate tables.
+ServiceNow connects records across tables through four primary structural mechanisms: **table extension**, **reference fields**, **Glide lists**, and **many-to-many (M2M) tables**, supplemented by read-only **Database Views** (`sys_db_view`) when reporting requires cross-table joins. Selecting the exact pattern before creating a single table prevents reporting dead ends, redundant fields, and orphaned records during later releases.
 
 | Mechanism | Cardinality | How it is stored | Best fit | Built-in platform example |
 |---|---|---|---|---|
@@ -36,14 +36,18 @@ ServiceNow links tables through four core mechanisms: **table extension**, **ref
 | **Glide List** | One-to-Many (small set) | Comma-separated list of `sys_id` values in one column | Lightweight multi-select when you do not need attributes on the link itself | `incident.watch_list` selects multiple `sys_user` records |
 | **Many-to-Many (M2M) Table** | Many-to-Many (M:N) | Dedicated junction table (`sys_m2m`) storing one row per pair of parent `sys_id` keys | Bi-directional related lists, accurate counts from either side, or extra link metadata | `task_ci` linking `task` records to affected `cmdb_ci` records |
 
+Before deciding among these patterns, inspect the **Schema Map** from **System Definition > Tables** on the candidate tables. The Schema Map shows which existing Reference links, child extensions, and M2M tables already connect `task`, `incident`, and `cmdb_ci` so you never build a custom relationship where ServiceNow already ships one out of the box.
+
 ## Table extension: inheritance across `task` and `cmdb_ci`
 
-When you create a child table by extending a parent table (marked **Extensible**), ServiceNow links the new table to the parent and copies down access to every parent column, system field, and parent-level business rule or workflow capability.
+You can extend only tables whose **Extensible** checkbox is selected on their `sys_db_object` definition (for example `task` or `cmdb_ci`). When you create a child table by extending an extensible parent table, ServiceNow links the new table to the parent and grants the child every parent column, system field, ACL inheritance behavior, UI action, SLA engine support, and parent-level business rule.
 
-- **Task family**: `incident`, `problem`, `change_request`, and `sc_req_item` all extend `task`. Because they share `task`, a manager can open **My Groups Work** on `task` and see mixed work types in one queue, with `sys_class_name` identifying each row's exact child table.
-- **CMDB family**: `cmdb_ci_computer`, `cmdb_ci_linux_server`, `cmdb_ci_appl`, and `cmdb_ci_database` extend the `cmdb_ci` hierarchy so every CI shares core ownership and lifecycle attributes while storing class-specific properties (such as RAM or database version) only where they apply.
+- **Task family**: `incident`, `problem`, `change_request`, and `sc_req_item` all extend `task`. Because they share `task`, a service desk supervisor can open **My Groups Work** on `task` and manage mixed ticket queues in one list, while `sys_class_name` identifies each row's exact child table. All `task` extensions automatically inherit Assignment Rules, Approvals, Activity Stream work notes, and Task SLAs without re-engineering any workflow engine.
+- **CMDB family**: `cmdb_ci_computer`, `cmdb_ci_linux_server`, `cmdb_ci_appl`, and `cmdb_ci_database` extend the `cmdb_ci` hierarchy so every Configuration Item shares core ownership, support group, and lifecycle attributes while keeping class-specific attributes (such as CPU count, kernel version, or database port) strictly on the subclass where they apply.
 
-For the Facilities Work Order request, **extending `task`** delivers assignment, SLAs, work notes, and shared queues immediately, leaving only the two building-specific columns to define on the child table.
+For the Facilities Work Order request, **extending `task`** delivers assignment routing, priority matrices, SLAs, work notes, and unified queues on day one, leaving only the two building-specific columns (`u_building_wing` and `u_badge_escort_required`, or scoped prefixes in a scoped app) to define on the child table itself. By contrast, creating a completely standalone table with no parent would force you to rebuild assignment, state tracking, and SLA linkage manually, while also triggering custom-table licensing considerations unnecessarily if an out-of-box extensible process already exists.
+
+The illustrative server snippet below shows how querying a parent table (`task`) retrieves child rows while `sys_class_name` reveals the concrete child table:
 
 ```javascript
 // Verify which child class owns a record queried through the parent table
@@ -55,14 +59,20 @@ if (t.next()) {
 }
 ```
 
+Note that child tables can also refine inherited column behavior safely using **Dictionary Overrides** (`sys_dictionary_override`). For example, if Facilities Work Orders require `assigned_to` mandatory on closure while Incidents do not, override that dictionary attribute specifically on the Facilities table rather than editing the shared `task` parent.
+
 ## Reference fields versus Glide lists versus M2M tables
 
-- **Reference fields** are the daily workhorse when one record relates to a single target record. Because the column holds a `sys_id`, you gain automatic **related lists** on the target form (for example, all incidents on a User's form) and **dot-walking** across tables. Add a **Reference Qualifier** when users should only pick records matching a condition (such as active users in a specific company).
-- **Glide lists** let users select multiple records directly inside a single field (such as `watch_list`). They are convenient for small sets, but storing comma-separated keys inside one string makes complex grouping, counting, and per-link status tracking awkward in reports.
-- **Many-to-many tables** store each link as its own row referencing both tables. Both tables display the other side in a **Related List**, analysts can report and count cleanly from either direction, and you can even track attributes about the relationship itself. For linking incidents to many affected CIs, an **M2M table** (like the platform's built-in `task_ci` Affected CIs table) is the right model.
+- **Reference fields (N:1)** are the everyday relational backbone when one record points to a single parent target record. Because the column stores a `sys_id`, ServiceNow automatically generates an **inbound Related List** on the referenced parent form (for example, pointing `incident.caller_id` to `sys_user` automatically lets you add the *Incidents by Caller* Related List on User forms without creating any junction table). Reference fields also power **dot-walking** across server scripts, condition builders, form layouts, list columns, and notifications (such as `caller_id.manager.email` or `cmdb_ci.support_group.manager`). Always pair Reference fields with an appropriate **Reference Qualifier** (**Simple**, **Dynamic** such as *Is one of my groups*, or **Advanced** encoded query) so users pick only valid active records.
+- **Glide lists** let users select multiple records directly inside a single compact field (such as `watch_list` or `work_notes_list` on `task`). They work nicely for small notification sets where you simply store recipients, because comma-separated `sys_id` values render in one form slot. However, storing multiple keys inside one flat string column means you cannot add relationship attributes (such as *Primary Root Cause* vs *Secondary Symptom*), cannot easily group or count cleanly per linked record in standard reports, and do not get symmetric out-of-box related lists on the target table.
+- **Many-to-many (M2M) tables (`sys_m2m`)** create a dedicated junction table storing one row per pair of linked `sys_id` keys via **System Definition > Many to Many Definitions** (or via existing platform M2M tables such as `task_ci` Affected CIs and `sys_user_grmember` Group Membership). Both sides display clean **Related Lists**, analysts can group and count accurately from either direction (for example, *Incidents per Server* or *Servers per Incident*), and administrators can add extra columns directly onto the junction table itself. For the major incident requirement linking dozens of affected CIs with bidirectional visibility, the built-in **`task_ci`** M2M pattern is the exact right architecture.
+
+### When read-only Database Views solve reporting without schema edits
+
+When stakeholders simply need a cross-table report joining columns from two related tables (for instance joining `incident` and `task_sla` via `incident_sla` to compare caller department against SLA breach percentage), do not duplicate columns across tables or invent redundant M2M tables. Use a **Database View (`sys_db_view`)**, defining table aliases, a `Where clause` join expression (matching `sys_id` or a Reference column), and optional **Left join** settings. Remember the CSA exam rule: **Database Views are strictly read-only virtual joins** for lists and reports; users cannot edit or save records through a Database View.
 
 :::warning Parent queries only see parent columns
-Querying the parent `task` table returns records from all child tables (`incident`, `problem`, `change_request`), but a report or filter built directly on `task` can only reference columns defined on `task` unless you enable extended-table field selection or query the specific child table directly. Also remember that M2M junction rows can become orphaned if parent deletion cleanup is ignored.
+Querying the parent `task` table returns records from all child tables (`incident`, `problem`, `change_request`), but a report or filter built directly on `task` can only reference columns defined on `task` unless you enable extended-table field selection (`glide.ui.list.allow_extended_fields`) or query the specific child table directly. Also remember that custom M2M junction rows can become orphaned if parent deletion cleanup or cascading delete rules are ignored, and remember that client-side scripts cannot dot-walk across Reference fields synchronously the way server-side Business Rules can without triggering `GlideAjax` or `g_form.getReference()` callbacks.
 :::
 
 :::predict Predict the design choice: a product owner asks to store multiple affected servers inside a single Glide list column on `incident` so the CMDB team can run monthly reports counting how many P1 incidents hit each Linux server. Should you approve the Glide list or recommend a Many-to-Many table?
@@ -70,8 +80,8 @@ Querying the parent `task` table returns records from all child tables (`inciden
 :::
 
 :::exam-lens CSA Relationship Design checkpoints
-- Extend `task` or `cmdb_ci` whenever a new record type genuinely shares parent fields, queues, and lifecycle logic ("is-a" inheritance).
-- Use **Reference fields** for N:1 links that need dot-walking and referential integrity; never store related names as free text.
-- Use **Glide lists** for lightweight multi-select lists without per-link reporting requirements; use **M2M tables** when both sides need related lists and accurate counts.
-- Remember **Database Views** exist for read-only reporting joins across tables without altering the underlying schema.
+- Extend `task` or `cmdb_ci` (when **Extensible** is checked on `sys_db_object`) whenever a new record type genuinely shares parent fields, queues, SLAs, and lifecycle logic ("is-a" inheritance).
+- Use **Reference fields** (with **Reference Qualifiers**) for N:1 links that need dot-walking, inbound related lists, and referential integrity; never store related names as free text.
+- Use **Glide lists** for lightweight multi-select lists without per-link reporting requirements; use **M2M tables (`sys_m2m` / `task_ci`)** when both sides need related lists, accurate counts, or link-level metadata.
+- Remember **Database Views (`sys_db_view`)** exist for read-only reporting joins across tables without altering the underlying schema.
 :::

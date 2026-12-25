@@ -27,25 +27,28 @@ status: draft
 
 ## How ServiceNow evaluates Access Control Lists (ACLs)
 
-Access control rules restrict access to data by requiring a user to pass a defined set of requirements for a specific **object** (table, field, UI page, scripted REST endpoint) and **operation** (`create`, `read`, `write`, `delete`, `execute`).
+Access control rules enforce row-level and column-level authorization across forms, lists, workspaces, reports, and REST APIs by requiring a user to pass a defined set of requirements for a specific **Type** (such as `record`, `ui_page`, `rest_endpoint`, or `client_callable_script_include`), **Object** (table or `table.field`), and **Operation** (`create`, `read`, `write`, `delete`, `list_edit`, `report_on`, or `execute`). ServiceNow defaults to **deny by default**: if no matching ACL permits an operation, access is denied even if the user holds an application menu role.
 
-Inside a single ACL rule, all populated checks are **conjunctive (AND)**:
-1. **Requires role**: the user must hold at least one listed role (or satisfy the security attribute).
-2. **Condition**: the record must match the condition builder filter.
-3. **Script**: if Advanced is checked, the script must set `answer = true`.
+Inside a single **Allow-If** ACL rule, all populated checks are **conjunctive (AND)**:
 
-If **any** populated check inside an ACL evaluates to false, that ACL fails. Conversely, if **multiple** ACLs match the same object and operation, passing **any one** matching ACL satisfies that level (OR across peer rules), unless an explicit **Deny-Unless** rule blocks access.
+1. **Requires role / Security attribute**: the user must hold at least one listed role (or satisfy the attached security attribute).
+2. **Condition**: the record must satisfy the condition builder expression (for example `active=true^caller_idDYNAMIC...`).
+3. **Script**: if **Advanced** is checked, the server script must evaluate `answer = true`.
+
+If **any** populated requirement inside an ACL evaluates to false, that individual rule fails. Conversely, when **multiple** `Allow-If` ACLs match the exact same object and operation, passing **any one** matching rule satisfies that level (logical **OR** across peer rules). Note also that modern ServiceNow security rules support **Deny-Unless** ACLs alongside standard `Allow-If` rules: if a matching `Deny-Unless` rule fails for the user, access is blocked even when another `Allow-If` rule would have granted it. Finally, remember the **`Admin overrides`** checkbox on each ACL: when checked (the default on many rules), `admin` bypasses the role, condition, and script; when unchecked, even an administrator must satisfy the rule explicitly.
 
 ## Table-level ACLs versus Field-level ACLs
 
-To interact with a field (such as writing to `incident.work_notes`), a user must pass **both** the **table-level** ACL and the **field-level** ACL for that operation. ServiceNow evaluates from **most specific to most general** at each level:
+To read or update a specific column (such as writing to `incident.work_notes`), a user must pass **both** the **table-level** ACL and the **field-level** ACL for that operation. At each level, ServiceNow searches from **most specific to most general**, stopping at the first specificity tier that contains one or more matching rules:
 
 | Evaluation layer | Target naming pattern | What it controls | Typical symptom when denied |
 |---|---|---|---|
 | **Table-level (row)** | `incident` (None) -> `task` (None) -> `*` (None) | Whether the user can see or modify rows at all in lists, forms, reports, and APIs | "Number of rows removed from this list by Security constraints" or form cannot save |
 | **Field-level (column)** | `incident.work_notes` -> `incident.*` -> `task.work_notes` -> `task.*` -> `*.*` | Whether the user can read or edit a specific column on rows they can already access | Record opens fine, but one specific field is hidden or read-only |
 
-Notice the debugging order: **check table-level access first, then field-level access**. If a user fails the table-level `write` ACL on `incident`, granting them a field-level `write` ACL on `incident.work_notes` still leaves the field locked.
+Two distinctions catch CSA candidates repeatedly. First, **`incident` (`None`)** is the **table-level** rule controlling the row itself, whereas **`incident.*`** is a **wildcard field-level** rule covering every column on `incident` that lacks a more specific `incident.<field>` rule. If an admin creates `incident.*` (`write`) for `itil`, then `incident.work_notes` inherits that wildcard rule **unless** an explicit `incident.work_notes` (`write`) rule exists; as soon as a specific `incident.work_notes` rule exists, ServiceNow evaluates **only** the `incident.work_notes` rule(s) at the field level and stops walking upward to `incident.*`.
+
+Second, debug from coarse to fine: **check table-level access first, then field-level access**. If a user fails the table-level `write` ACL on `incident` (`None`), creating an open field-level `write` ACL on `incident.work_notes` leaves `work_notes` locked because the user never cleared the table-level gate. Conversely, if a custom report leaks HR cases, inspect the table-level `read` and `report_on` ACLs on that HR table first rather than masking individual fields in a list layout.
 
 ## Interactive lab: debug an Incident ACL policy set
 
@@ -153,12 +156,17 @@ Toggle the ACL rules below and run the access test suite. Observe why both table
 }
 ```
 
+Notice what the failing and passing cases teach together: restoring `acl-worknotes-write-itil` restores write permission on `work_notes` for agents, while removing `acl-worknotes-write-caller-leak` shuts down unauthorized internal note edits by callers. Meanwhile, `delete` stays isolated to `admin` because each CRUD operation is governed independently. Note also how an administrator can combine `Allow-If` rules with a `Deny-Unless` rule when an explicit condition (such as requiring active membership in the assigned group or restricting a sensitive HR subclass) must block access even if another broad `Allow-If` rule matches elsewhere in the hierarchy.
+
 ## Operations, `security_admin`, and deny-by-default auditing
 
-- **Activate `security_admin` privilege first**: editing ACL records requires activating the **`security_admin`** role from the user menu for the current session.
-- **Operations are independent**: holding `read` never grants `write`; holding `write` never grants `delete`. Keep `delete` grants narrowest to prevent accidental data loss.
-- **Avoid empty ACL rules**: an ACL with no role, no condition, and no script passes for every authenticated user. Regularly audit `sys_security_acl` for blank rules and inactive/invalid roles.
-- **Use Debug Security Rules**: enable **System Security > Debugging > Debug Security Rules** in sub-production, then impersonate both a user who **should pass** and a user who **should fail**. Green checks and red X icons show the exact table and field rules evaluated.
+- **Activate `security_admin` privilege first**: even full `admin` users cannot create, edit, or delete `sys_security_acl` records until they explicitly switch on the **`security_admin`** high-security role from the user profile menu. Activated `security_admin` sessions time out automatically after a brief period, minimizing the window during which security rules remain editable.
+- **Operations are strictly independent**: holding `read` never implies `write`; holding `write` never implies `delete` or `create`; UI inline list editing requires `list_edit` alongside `write`; and exposing columns inside reports or list builders honors `report_on` and `add_to_list`. Keep `delete` grants tightly constrained (often restricted to `admin` or cancelled via workflow state rather than physical deletion) so audit trails stay intact.
+- **Eliminate empty ACL rules**: an active `Allow-If` ACL with no role, no condition, and no script evaluates to true for every authenticated user. Regularly audit `sys_security_acl` for blank rules or references to deprecated roles.
+- **Understand ACL post-filtering versus Query Business Rules**: when a list query includes rows a user fails table-level `read` ACLs on, ServiceNow removes those rows and prints `"Number of rows removed from this list by Security constraints"`. On very high-volume tables, administrators sometimes add a **Before Query Business Rule** (which appends a `current.addQuery(...)` filter before SQL runs) to improve pagination cleanliness and speed, while always retaining the authoritative **ACLs** as the true server enforcement layer across REST APIs, reports, and direct record loads.
+- **Use Debug Security Rules and Access Analyzer**: in a sub-production `TEST` instance, enable **System Security > Debugging > Debug Security Rules**, then impersonate both a persona who **should pass** and a persona who **should fail**. Green checkmarks (`✓`) and red cross icons (`✗`) appear alongside each evaluated object path (`record/incident/read`, `record/incident.work_notes/write`) showing whether role, condition, or script failed.
+
+The illustrative server query below shows how an administrator inventories active ACLs targeting `incident.work_notes` across operations before modifying security rules:
 
 ```javascript
 // Audit active ACL rules targeting incident.work_notes by operation
@@ -173,7 +181,7 @@ while (acl.next()) {
 ```
 
 :::warning Negative testing is mandatory
-Testing an ACL only with an account that should succeed proves half the requirement. Every ACL change must also be verified by impersonating an unauthorized account (such as a standard caller with no `itil` role) to prove that deny-by-default holds on lists, forms, reports, and APIs.
+Testing an ACL only with an `admin` or `itil` account that should succeed proves only half the requirement (and `Admin overrides` often masks subtle condition errors when tested as `admin`). Every ACL change must also be verified in sub-production by impersonating an unauthorized account (such as a standard caller with no `itil` role) to prove that deny-by-default holds across lists, forms, reports, and Table API queries.
 :::
 
 :::predict Predict the outcome: an administrator creates a field-level `write` ACL on `incident.work_notes` requiring the `itil` role, and leaves the condition and script blank. A user has the `itil` role, passes the `incident.work_notes` write rule, but FAILS the table-level `incident` (None) `write` ACL. Can the user edit `work_notes`?
@@ -181,8 +189,8 @@ Testing an ACL only with an account that should succeed proves half the requirem
 :::
 
 :::exam-lens CSA Access Control List checkpoints
-- Inside one ACL rule, Role + Condition + Script are **AND** (all must pass). Across multiple matching ACLs for the same object and operation, passing one satisfies that level unless a deny rule blocks it.
-- Field access requires passing **both** table-level (`table` None) and field-level (`table.field` or `table.*`) checks, evaluated most-specific to most-general.
-- Modifying ACLs requires activating the **`security_admin`** role for the session.
-- Verify ACL changes with **Debug Security Rules** and impersonation of both passing and failing users.
+- Inside one `Allow-If` ACL rule, Role + Security Attribute + Condition + Script are **AND** (all populated checks must pass). Across multiple matching `Allow-If` ACLs for the same object and operation, passing one satisfies that level (OR), unless a **Deny-Unless** rule blocks access.
+- Field access requires passing **both** table-level (`table` None -> `parent` None -> `*` None) and field-level (`table.field` -> `table.*` -> `parent.field` -> `*.*`) checks, evaluated most-specific to most-general.
+- Modifying ACLs requires elevating to the **`security_admin`** role for the active session, and remembering how **`Admin overrides`** behaves when testing.
+- Verify ACL changes with **Debug Security Rules** and impersonation of both passing and failing non-admin users in sub-production.
 :::

@@ -32,7 +32,7 @@ Access-request approvals stall in manager inboxes because a legacy Workflow Edit
 
 ## Workflow Studio architecture: Triggers, Actions, Flow Logic, and Data Pills
 
-**Workflow Studio** is ServiceNow's unified process automation builder (housing **Flow Designer**, Subflows, Actions, Decision Tables, and Playbooks) and replaces the legacy **Workflow Editor** for all new automation. ServiceNow recommends Flows over legacy Workflows because Flows use natural-language low-code steps, stay upgrade-safe, reuse modular Actions/Spokes, and capture rich step-by-step **Execution Details**.
+**Workflow Studio** is ServiceNow's unified process automation builder (housing **Flow Designer**, Subflows, Actions, Decision Tables, and Playbooks) and replaces the legacy **Workflow Editor** for all new automation. ServiceNow recommends Flows over legacy Workflows because Flows express record operations in readable natural-language steps without custom scripting, remain upgrade-safe across releases, reuse modular Actions and Spokes, and preserve detailed step-by-step **Execution Details** for troubleshooting.
 
 ```oca-walkthrough
 {
@@ -77,6 +77,26 @@ Access-request approvals stall in manager inboxes because a legacy Workflow Edit
 }
 ```
 
+Every Flow begins with a single **Trigger** that defines when automation fires and determines which initial **Data Pills** appear in the right-hand Data Panel. Once triggered, the Flow proceeds sequentially through **Actions** and **Flow Logic**. Because every preceding step publishes its output back into the Data Panel as structured pills, an administrator can dot-walk from the triggering Requested Item directly to `Requested Item -> Requested for -> Manager` inside **Ask for Approval** without writing a single line of `GlideRecord` code. When minor string cleanup or date formatting is needed, built-in **Data Pill Transforms** reshape values inline while keeping the Flow readable.
+
+### Designing maintainable Triggers and avoiding update storms
+
+Choosing the right trigger category and run option protects instance throughput:
+
+- **Record triggers** fire on `Created`, `Updated`, or `Created or Updated` against a specific table and condition filter. Pay close attention to the **Run Trigger** setting on `Updated` and `Created or Updated` triggers: choosing **Once** runs the Flow only the first time a record satisfies the condition, **For every update** (or **Always**) fires on every matching save, and **Only if not currently running** prevents duplicate concurrent Flow contexts on rapidly edited tickets.
+- **Date / Scheduled triggers** execute on a calendar cadence (`Daily`, `Weekly`, `Monthly`, `Repeat`, or `Run Once`), ideal for nightly overdue-task reminders or weekly stale-CI sweeps.
+- **Application triggers** connect Flows natively to platform subsystems, including **Service Catalog** (required when attaching a Flow to a Catalog Item), **SLA Task** (for SLA percentage milestone escalations), **Knowledge Management**, and **Inbound Email**. Inbound Email triggers offer finer control over sender validation, attachment handling, and stop-processing conditions than legacy Inbound Email Actions, making mail-driven ticket creation easier to audit.
+- **REST API triggers** allow authorized external systems to initiate a Flow asynchronously through an endpoint with structured request payloads.
+
+### Using Actions, Spokes, Subflows, and Decision Tables
+
+Modular composition keeps large enterprise automation readable:
+
+- **Actions** execute discrete operations such as *Look Up Record*, *Create Task*, *Update Record*, *Wait for Condition*, *Ask for Approval*, or *Send Email*. Administrators configure Action inputs by dragging Data Pills rather than hard-coding `sys_id` values.
+- **Spokes** are scoped application packages (often delivered through **Integration Hub**) that expose prebuilt, vendor-specific Actions such as creating a Microsoft Teams channel, updating a Jira issue, or provisioning an identity group.
+- **Subflows** package a multi-step sequence with explicit **Inputs** and **Outputs**, but **no Trigger of its own**. Multiple Catalog Flows, UI Actions, or server scripts (via `sn_fd.FlowAPI`) can invoke one shared Subflow so security-group provisioning or audit logging changes in only one place.
+- **Decision Tables** decouple fast-changing routing matrices (such as approval groups by region and spend threshold) from the Flow diagram. Calling **Make a Decision** lets process owners update threshold rows in a spreadsheet-like table without editing or re-testing the surrounding Flow structure.
+
 ## Choosing Triggers, Subflows, Spokes, and Flows vs Business Rules
 
 | Workflow Studio Element | Purpose | Key CSA Exam Detail |
@@ -87,10 +107,23 @@ Access-request approvals stall in manager inboxes because a legacy Workflow Edit
 | **Flow Logic** | `If`, `Else If`, `Else`, `For Each`, `Do the following until`, `Wait for a duration`, `Try` | Keep nesting shallow so an on-call admin can read the flow at 03:00 |
 | **Execution Details** | Complete runtime trace of every run (inputs, resolved Data Pills, branch taken, state, errors) | Always verify **both** true and false branches in TEST before clicking **Activate** |
 
+### Runtime security, `Run As`, and permission boundaries
+
+Flow execution crosses security boundaries that administrators must govern deliberately. Authoring and managing Flows requires delegated roles such as `flow_designer` (or `flow_operator` for monitoring executions) rather than handing out global `admin`. Inside Flow Properties, the **Run As** setting determines whose permissions apply while Actions read and write records:
+
+1. **System User**: executes database steps with full system privileges even when an end user with minimal roles submitted the triggering Catalog Item. Use this thoughtfully for backend fulfillment updates that the requester should never perform manually, while still protecting sensitive inputs.
+2. **User who initiates session**: enforces the triggering user's own ACLs during Flow execution. If a low-privilege requester triggers a Flow set to run as the initiating user and that Flow attempts to update a restricted `cmdb_ci` table, the step fails with an authorization error in Execution Details.
+
+Understanding this difference solves one of the most frequent Flow production surprises: a Flow tested by an `admin` succeeds under **User who initiates session**, then immediately errors out when a standard employee submits a request after go-live.
+
 ### When to pick Workflow Studio Flow vs Business Rule
 
-- Choose a **Workflow Studio Flow** for multi-step business processes, human approvals, scheduled jobs, Catalog Item fulfillment, notifications, and cross-system integrations (low-code, visual audit history, async-friendly).
-- Choose a **Business Rule** for synchronous, immediate database validation right before save (`Before` Business Rule with `current.setAbortAction(true)`) or ultra-lightweight single-field calculations directly inside the transaction.
+- Choose a **Workflow Studio Flow** for multi-step business processes, human approvals (`Ask for Approval`), waiting for time durations or external milestones, Service Catalog fulfillment, notifications, and Integration Hub Spoke calls. Flows provide low-code maintainability, asynchronous background execution, and rich visual execution history.
+- Choose a **Business Rule** for synchronous, immediate database enforcement right before commit (`Before` Business Rule with `current.setAbortAction(true)` to block invalid saves in real time) or ultra-lightweight synchronous single-field updates that must complete inside the exact transaction before the form reloads for the user.
+
+### Testing safely and diagnosing Execution Details
+
+Before activating a Flow, use the **Test** button inside Workflow Studio against a controlled sub-production record (`TEST` instance). Testing immediately generates an **Execution Details** trace showing each step's state (*Complete*, *Waiting*, *Error*, or *Cancelled*), the exact evaluated input values, resolved Data Pills, and outputs returned by Actions. Always test **both** the approval-granted and approval-rejected paths, plus edge cases where an expected Data Pill (such as a user's `Manager`) is blank. When an execution lands in *Error*, inspect the **Error Handler / Try** block and the failing Action's step message first rather than blindly re-triggering records. Finally, remember that clicking **Save** stores a draft revision only; a Flow does not fire automatically on live events until you click **Activate** (and confirm the Flow itself is active in the promoted Update Set).
 
 :::predict Distinguish before building: three separate Catalog Flows all need the exact same 4-step "Provision AD Group + Log Audit + Notify Manager" routine. Should you copy-paste those 4 actions into all three Flows or build a **Subflow**?
 Build a **Subflow**. A **Subflow** has **Inputs and Outputs** (no Trigger of its own) and can be invoked by all three Flows, keeping changes in one central place instead of duplicating logic across three separate diagrams.
@@ -98,7 +131,8 @@ Build a **Subflow**. A **Subflow** has **Inputs and Outputs** (no Trigger of its
 
 :::warning Common Workflow Studio / Flow Designer pitfalls
 - **Building brand-new automation in the legacy Workflow Editor**: ServiceNow recommends Workflow Studio Flows for new processes; only maintain legacy workflows when modifying an existing estate with explicit cause.
-- **Triggering a Flow on `Updated` without tight filter conditions on a high-volume table**: fires thousands of unnecessary executions and slows the instance.
+- **Triggering a Flow on `Updated` without tight filter conditions on a high-volume table**: fires thousands of unnecessary executions and slows the instance; combine narrow filter criteria with the proper **Run Trigger** mode (*Once* vs *For every update*).
+- **Testing with an `admin` account while `Run As` is set to *User who initiates session***: hides ACL failures that hit normal requesters in production; test by impersonating a real requester or setting *Run As: System User* intentionally where appropriate.
 - **Activating a Flow after only reading the diagram**: always run the **Test** button on both happy-path and exception records and inspect **Execution Details** for blank Data Pills or unexpected branches.
 - **Forgetting to save and `Activate` (not just `Save`)**: a saved Flow stays inactive in draft until explicitly activated (and tested in TEST before promotion).
 - **Confusing a Flow with a Subflow**: a **Flow** starts automatically from a **Trigger**; a **Subflow** has no Trigger and runs only when called.
@@ -106,6 +140,6 @@ Build a **Subflow**. A **Subflow** has **Inputs and Outputs** (no Trigger of its
 
 :::exam-lens ServiceNow CSA objective snc-4.3 Workflow Studio checklist
 - Explain why **Workflow Studio / Flow Designer** replaces the legacy Workflow Editor for new process automation.
-- Identify all core Flow components: **Triggers** (Record, Scheduled, Service Catalog, Inbound Email), **Actions**, **Spokes**, **Flow Logic**, **Data Pills**, and **Subflows** (no Trigger; reusable Inputs/Outputs).
-- Validate Flows via the **Test** action and **Execution Details** before **Activating**, and choose appropriately between Flows and synchronous Business Rules.
+- Identify all core Flow components: **Triggers** (Record, Scheduled, Service Catalog, Inbound Email, REST), **Actions**, **Spokes**, **Flow Logic**, **Decision Tables**, **Data Pills**, and **Subflows** (no Trigger; reusable Inputs/Outputs).
+- Validate Flows via the **Test** action and **Execution Details** before **Activating**, manage `Run As` permissions (`System User` vs initiating user), and choose appropriately between asynchronous Flows and synchronous `Before` Business Rules.
 :::

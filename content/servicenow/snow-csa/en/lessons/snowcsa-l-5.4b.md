@@ -27,13 +27,13 @@ status: draft
 
 ## Why CSDM is a framework, not a plugin to install
 
-The **Common Service Data Model (CSDM)** is the standardized ServiceNow data model that prescribes **which CMDB tables store which service entities** and **how those tables relate**. CSDM is not a separate application or SKU you purchase; it is the shared blueprint that ServiceNow products (ITSM, ITOM, SPM, SecOps, CSM) expect out of the box.
+The **Common Service Data Model (CSDM)** is the standard, shared data framework that prescribes **which CMDB tables store which service entities** and **how those tables relate**. CSDM is not a paid SKU, separate module, or plugin you activate to fix bad data automatically; rather, it is the architectural contract that ServiceNow applications (ITSM, ITOM Visibility and Health, Strategic Portfolio Management, Customer Service Management, and Security Operations) depend on out of the box.
 
-When an organization invents custom tables or stores Business Applications directly inside Business Service tables, every newly activated ServiceNow product breaks or demands expensive custom scripts to bridge the gap.
+When an organization invents custom CMDB classes for applications, stores Business Applications directly inside Business Service tables, or omits intermediate service layers, cross-product reporting fails silently. Incident forms cannot roll server outages up to impacted business offerings, Event Management alerts cannot identify which customer service just degraded, and Change risk engines miss production dependencies until an engineer discovers them mid-outage.
 
 ## The CSDM domains and Foundation layer
 
-CSDM organizes records by their **role in the service lifecycle**, anchored by shared **Foundation** data:
+CSDM organizes records according to their **role in the service lifecycle**, anchored underneath by shared **Foundation** data used by every domain:
 
 | CSDM layer / domain | Representative tables & concepts | Purpose | Symptom when skipped |
 |---|---|---|---|
@@ -43,9 +43,21 @@ CSDM organizes records by their **role in the service lifecycle**, anchored by s
 | **Service Delivery (Build / Run)** | Application Service (`cmdb_ci_service_auto` / service instances), Infrastructure CIs | Operational running instances (PROD vs TEST) linking infrastructure to services | Incidents cannot map a failing server to the specific running service instance |
 | **Sell / Consume** | Business Service (`cmdb_ci_service`), Business Service Offering, Service Portfolio | What end users and customers request, subscribe to, and measure SLAs against | Consumption dashboards float without real underlying operational components |
 
+### Ownership and governance across domains
+
+CSDM also clarifies **who owns which data**, preventing Operations from inventing strategic portfolios or Enterprise Architects from editing live server attributes:
+
+- **Foundation data** (`sys_user`, `sys_user_group`, `cmn_location`, `core_company`, `cmn_cost_center`) is maintained by Platform Administration and HR/Finance sync pipelines. Without reliable Support Groups and Locations, even a flawlessly mapped server cannot route an auto-generated Incident to the right team.
+- **Design domain** records (`cmdb_ci_business_app`) belong to Enterprise Architects and Application Portfolio owners who track business criticality, software lifecycle stage, and architecture compliance.
+- **Manage Technical Services** records (`cmdb_ci_service_technical`, Technical Service Offerings, and **Dynamic CI Groups**) belong to Infrastructure and Platform Operations leads. Notice how powerful **Dynamic CI Groups** (`cmdb_ci_query_based_service`) are here: instead of manually linking 1,500 Linux servers one by one to a patching team, a Dynamic CI Group uses a saved CMDB Group query (such as *All active Linux servers in EU-West Production*) to bind those CIs dynamically to a Technical Service Offering, propagating Support Group and Change Approval ownership cleanly.
+- **Service Delivery** records (Application Services and discovered CIs) reflect live operational reality discovered by ITOM Discovery, Service Mapping, or Service Graph Connectors.
+- **Sell / Consume** records (Business Services and Business Service Offerings) belong to Service Owners who define catalog exposure, Gold/Silver SLA commitments, and subscriber visibility on Employee Center.
+
 ## Bridging Design to Consumption with Service Instances
 
-One of the most frequent CMDB modelling errors is linking a **Business Application** (logical design record, such as "SAP ERP") directly to raw servers or opening incidents directly against the Business Application instead of the running **Application Service / Service Instance** (such as "SAP ERP Production EU").
+One of the highest-frequency CMDB modeling errors is linking a **Business Application** (logical design record, such as *"SAP ERP"*) directly to raw Linux servers, or allowing Service Desk agents to select a Business Application in the `Service` field on an Incident or Change Request. In CSDM, a **Business Application** represents the conceptual application across all environments and is **not an operational CI** for tickets or alerts.
+
+Instead, each deployed environment (such as *"SAP ERP Production EU"* versus *"SAP ERP UAT"*) is modeled as an **Application Service** (service instance). That Application Service sits right at the bridge: it connects downward to the specific servers, databases, and load balancers hosting that environment, connects upward via `Consumes::Consumed by` to the **Business Application** for portfolio visibility, and feeds upward via `Depends on::Used by` into the **Business Service Offering** that end users see on Service Portal and Incident forms.
 
 ```text
 Expected end-to-end traceability chain:
@@ -56,19 +68,21 @@ Business Service -> Business Service Offering -> Application Service (Instance) 
                                                Business Application (Design)
 ```
 
-Walking that chain in both directions proves conformance: an outage on a database CI traces upward to the exact **Application Service** (Production, not Dev), which traces to the impacted **Business Service Offering** and its SLA commitments.
+Walking that chain in both directions demonstrates why strict table separation matters: when `pay-db-01` fires a critical database alert at 03:00, Event Management and Dependency Views walk upward to the exact **Production Application Service** (immediately telling responders that Production, not UAT, is degraded), trace across to the **Business Service Offering** (*Online Customer Checkout (Gold Tier)*) to determine outage severity and SLA breach risk, and simultaneously report reliability trends back to the **Business Application** owner. Meanwhile, patching the underlying OS hosts still stays cleanly grouped under the **Technical Service Offering** (*Linux Platform Support*) via Dynamic CI Groups without breaking business impact paths.
 
 ## Validating conformance with CSDM Data Foundations
 
-Do not declare CSDM conformance from an architecture slide deck. Use the **CMDB and CSDM Data Foundations Dashboards** to run automated checks across your actual instance data, then remediate in phased order:
+Never certify CSDM alignment from an architecture slide deck alone. Install and review the **CMDB and CSDM Data Foundations Dashboards** (available to inspect conformance metrics continuously against live instance tables) and execute remediation strictly in ServiceNow's phased maturity sequence:
 
-1. **Foundation first**: populate clean Users, Groups, Locations, Companies, and Support Groups.
-2. **Crawl (Core CMDB + Application Services)**: link running infrastructure CIs to Application Services and tie them to Business Applications.
-3. **Walk (Technical Services)**: group infrastructure under Technical Services and Technical Service Offerings.
-4. **Run / Fly (Business Consumption & Portfolio)**: connect Business Services, Offerings, Catalog Items, and portfolio metrics end to end.
+1. **Foundation first**: cleanse Users, Groups (ensuring active managers and group types), Locations, Companies, and Product Models so every subsequent CI has valid ownership references.
+2. **Crawl (Core CMDB + Application Services)**: classify hardware, databases, and applications in their canonical CMDB classes, create **Application Services** for critical production workloads, link them to underlying infrastructure CIs, and connect each Application Service to its parent **Business Application**.
+3. **Walk (Technical Services)**: stand up **Technical Services**, **Technical Service Offerings**, and **Dynamic CI Groups** so infrastructure operations teams gain ownership visibility, automated Incident routing, and maintenance-window governance across server and database fleets.
+4. **Run / Fly (Business Consumption & Portfolio)**: establish **Business Services** and **Business Service Offerings**, bind Catalog Items and SLA commitments to Offerings, and connect **Business Capabilities** at the top for end-to-end executive portfolio and value-stream analytics.
+
+Review the CSDM Data Foundations metrics on a recurring schedule with CMDB and Service Owners so failed relationship indicators (such as Business Applications lacking Application Services or CIs missing support groups) enter tracked backlog sprints rather than accumulating silently.
 
 :::warning Never rename tables to fake CSDM alignment
-Renaming a custom table's label to "Application Service" does not make ServiceNow products recognize it. Out-of-the-box workflows, Event Management, Change Impact, and Portfolio dashboards query the exact canonical CSDM tables and relationship types. Migrate data into the prescribed tables class by class.
+Renaming a custom table's label to "Application Service" or repurposing `cmdb_ci_service` for conceptual design records does not make ServiceNow products recognize your hierarchy. Out-of-box workflows, Event Management, Change Impact Calculation, and Portfolio dashboards query the exact canonical CSDM tables (`cmdb_ci_business_app`, `cmdb_ci_service_auto`, `cmdb_ci_service`, `service_offering`) and relationship types (`Depends on::Used by`, `Consumes::Consumed by`). Migrate misclassified records into the prescribed tables class by class.
 :::
 
 :::predict Predict the audit gap: a team populates 5,000 Linux server CIs and creates 20 Business Services, skipping Foundation support groups and Application Services completely. Which two CSDM capabilities fail immediately?
@@ -76,8 +90,8 @@ Renaming a custom table's label to "Application Service" does not make ServiceNo
 :::
 
 :::exam-lens CSA CSDM checkpoints
-- **CSDM is a prescriptive data model**, not a paid plugin or standalone app; ServiceNow products assume your CMDB follows its tables and relationships.
-- **Foundation data** (Users, Groups, Locations, Companies) underpins every CSDM domain and must be healthy first.
-- Distinguish **Business Application** (design/portfolio record, non-operational) from **Application Service** (running operational instance such as PROD vs DEV where incidents and changes happen).
-- Validate progress using the **CSDM Data Foundations Dashboard** and adopt incrementally (Foundation -> Crawl -> Walk -> Run).
+- **CSDM is a prescriptive data model framework**, not a paid plugin or standalone app; ServiceNow products assume your CMDB follows its canonical tables and relationship types.
+- **Foundation data** (Users, Groups, Locations, Companies) underpins every CSDM domain and must be healthy before Crawl/Walk/Run adoption.
+- Distinguish **Business Application** (`cmdb_ci_business_app`, design/portfolio record, non-operational) from **Application Service** (running operational instance such as PROD vs DEV where incidents and changes happen) and **Business Service Offering** (end-user consumption and SLA layer).
+- Use **Dynamic CI Groups** under **Technical Service Offerings** to manage large infrastructure groups dynamically, and validate progress continuously via the **CSDM Data Foundations Dashboard**.
 :::
