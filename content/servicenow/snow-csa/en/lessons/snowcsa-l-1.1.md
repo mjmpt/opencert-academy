@@ -42,6 +42,12 @@ The base platform supplies shared services used everywhere: tables, lists, forms
 
 Before designing a custom table for a stakeholder request, check what a delivered application already provides. Extending or configuring a delivered application keeps reporting, security, and upgrades aligned with the platform.
 
+### Core platform mechanics and `sys_id` identity
+
+Every record in every ServiceNow table carries a globally unique 32-character hexadecimal `sys_id`. Even when two groups temporarily share a human-readable display name or an incident number changes prefix during a merger, references, update sets, and REST integrations track the underlying `sys_id` rather than the display label. When configuring lists, notifications, or Access Control Lists (ACLs), understanding whether a step evaluates table identity (`incident.write`), record scope, or field level (`incident.priority`) keeps permissions predictable across upgrades.
+
+Administrators also separate **data** from **configuration** before touching any instance. Configuration records (forms, UI policies, business rules, system properties, and ACLs) belong inside an Update Set captured in Development. Operational data records (incidents, users, CMDB configuration items, and knowledge articles) are generally excluded from Update Sets and move either through import sets, XML export/import when strictly controlled, or full instance cloning downward from Production.
+
 ### Tables, records, and why `sys_id` matters
 
 All operational data lives in tables. Incident records sit in the `incident` table, and user accounts sit in `sys_user`. Each row is a record with fields such as Short description, State, and Assignment group.
@@ -129,6 +135,14 @@ The standard three-instance pipeline separates building, testing, and live opera
 3. **Production**: only approved, tested update sets are committed during an authorized change window.
 
 Cloning copies a snapshot from production down into a lower environment (such as test or development) to refresh realistic data before upgrade testing. Cloning overwrites data in the target instance, so any uncommitted work sitting only in the target environment is lost unless preserved or exported first.
+
+### Failure modes and exam-option differentiation
+
+Three promotion traps show up repeatedly on CSA scenarios:
+
+- **Editing directly in Production**: bypassing DEV and TEST skips preview collision detection and makes rollback slow during an outage. Even a small UI Policy change belongs in a DEV Update Set.
+- **Confusing Update Sets with Cloning**: an Update Set promotes **configuration forward** (DEV -> TEST -> PROD), whereas Cloning copies an **entire database snapshot downward** (PROD -> TEST/DEV) and wipes unexported work in the target unless excluded or preserved.
+- **Testing only as `admin`**: an administrator bypasses many role checks and sees extra modules. A change is not verified until an impersonated non-admin user in TEST confirms the form, list, and ACL behavior end to end.
 
 ```oca-lab
 {

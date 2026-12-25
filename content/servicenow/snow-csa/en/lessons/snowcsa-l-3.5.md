@@ -83,6 +83,18 @@ Every ServiceNow Email Notification (`sysevent_email_action`) is configured acro
 | **Only one user misses emails** | User's `sys_user` email + Notification Preferences + `Send to event creator` | User opted out in Preferences, missing email address, or user triggered the update themselves with `Send to event creator` unchecked |
 | **Entire team spammed unexpectedly** | `Who will receive` | Selected **`Assignment group`** (emails every group member) instead of **`Assigned to`** (single assignee) |
 
+### Anatomy of a reliable Notification (`sysevent_email_action`)
+
+Every core Notification balances three tabs so messages fire only once for the intended audience:
+
+1. **When to send**: choose **Record inserted or updated** for direct table changes (`Priority changes to 1`), **Triggered** for Workflow Studio Flow `Send Notification` actions, or **Event is fired** when a Business Rule queues a custom event (`gs.eventQueue()`). Always compare **`Changes to`** (fires only on the transition) against **`Is`** (fires on *every* subsequent save while the condition remains true!).
+2. **Who will receive**: pick dynamic fields (`Assigned to`, `Caller`, `Watch list`) or static groups/users cleanly. Watch two crucial checkboxes: **Send to event creator** (checked only when the person who updated the ticket should also receive the email, such as a password reset confirmation) and **Subscribable** (lets end users manage personal opt-in/opt-out preferences when appropriate).
+3. **What it will contain**: combine plain text, HTML formatting, **Email Templates (`sysevent_email_template`)**, and dynamic `${field}` syntax (including dot-walked fields such as `${assignment_group.manager}` and `${URI_REF}` for a clickable record link).
+
+### Why `sys_email` outbound logs and User Notification Preferences matter
+
+When a user claims "ServiceNow never emailed me," administrators inspect **`sys_email`** (`System Logs > Emails`) before editing the Notification rule. Checking `sys_email` distinguishes **non-generation** (the `When to send` condition never matched, so zero rows exist), **skipped recipient** (`Send to event creator` unchecked or user disabled notification preference / empty email address), and **SMTP delivery delay** (`send-ready` vs `sent`). Note also that sub-production instances (DEV and TEST) normally route outbound email to a redirect test address (`glide.email.test.user`) or hold mail disabled so test tickets never spam real customers.
+
 ### Verifying the latest generated email in `sys_email`
 
 ```javascript
@@ -98,6 +110,23 @@ if (gr.next()) {
 ```
 
 Use **Preview Notification** directly on the Notification form against a real test Incident in DEV/TEST to verify exact rendered subject, resolved `${variables}`, and computed recipient list (including why any recipient was skipped!) before enabling the notification for production.
+
+### Failure modes and exam-option differentiation
+
+Keep these three notification traps separated on CSA scenario questions:
+
+- **`Is` vs `Changes to` flood**: setting `Priority is 1 (Critical)` without `Changes to` fires an email on *every* work note or field save for the entire life of the P1 outage. Pair **`Priority changes to 1 (Critical)`** (or **`State changes to Resolved`**) whenever a notification marks a state transition.
+- **`Assignment group` vs `Assigned to` broadcast**: selecting `Assignment group` in `Who will receive` emails every member of that group, which is appropriate when a ticket arrives unassigned (`Assigned to is empty`), yet causes alert fatigue if fired on every routine update once an owner is set.
+- **Assuming `Preview Notification` sends live email**: **Preview Notification** renders the simulated recipient evaluation, subject, and body safely inside the form dialog without transmitting real SMTP traffic. Always verify test conditions in DEV/TEST first and never present a preview simulation as live production email delivery.
+
+### Worked Notification design walkthrough for P1 Major Incident alerts
+
+Imagine designing a notification alerting the Duty Manager group when an Incident escalates to `Priority = 1 (Critical)`:
+
+1. **When to send**: set Table = `Incident [incident]`, Trigger = `Record inserted or updated`, `Inserted = true`, `Updated = true`, and Condition = `Priority changes to 1 (Critical)` (so follow-up work notes never re-fire the alert).
+2. **Who will receive**: choose `Assignment group` (or `Duty Managers` group) dynamically, leave `Send to event creator` unchecked unless self-escalating engineers also expect confirmation, and leave `Weight` balanced against any duplicate Major Incident rule.
+3. **What it will contain**: apply a clean corporate **Email Template**, embed `${number}`, `${short_description}`, `${priority}`, `${caller_id.name}`, and `${URI_REF}`, and avoid pasting sensitive internal diagnostics when external watchers might be copied.
+4. **Preview and `sys_email` check in TEST**: run **Preview Notification** on a sample P1 record, trigger one controlled test transition in TEST (with `glide.email.test.user` active), and confirm a single clean `sys_email` row appears with zero missing variables.
 
 :::predict Diagnose before editing SMTP settings: a caller says she never got an "On Hold" email for `INC0012345`, and checking `sys_email.list` shows ZERO records referencing `INC0012345`. Where is the fault?
 The fault is **inside ServiceNow before delivery**: either the `When to send` condition never matched, the Notification is inactive, or the recipient was filtered out (for example disabled notification preference or `Send to event creator` unchecked while testing as yourself). Because nothing entered `sys_email`, SMTP relays are not the cause.

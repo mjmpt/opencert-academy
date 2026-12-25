@@ -44,6 +44,20 @@ The **Next Experience Unified Navigation** header sits permanently at the top of
 - **All menu filter**: finds **applications and modules** (navigation paths, e.g., typing `Incidents` locates `Incident > Open`). Typing `INC0012345` into the All menu filter finds nothing.
 - **Global Search**: finds **data records** (e.g., typing `INC0012345` opens that incident record directly). Typing a module name into Global Search will not tell you why a menu is hidden.
 
+### Next Experience Unified Navigation vs Core UI left navigator
+
+Many legacy runbooks and exam distractors still reference the older **Core UI (UI16)** layout, where an always-pinned Application Navigator sidebar sat on the left beside a Favorites tab and a History tab. In **Next Experience Unified Navigation**, those fixed sidebars move into top-bar dropdown menus (`All`, `Favorites`, `History`, `Workspaces`) that can be pinned open by the user or kept collapsed to maximize form space. Knowing both layouts prevents confusion when a caller reports "my left sidebar disappeared" after a UI upgrade: they can click the pin icon inside the `All` menu instead of requesting a role change.
+
+### Role-dependent landing pages and Workspace routing
+
+Landing behavior also changes by role and user preference:
+
+- A **self-service requester** with no fulfillment roles normally lands on the **Employee Center** or Service Portal rather than the internal platform UI.
+- A **Tier-1 ITIL agent** (`itil` role) typically lands on **Service Operations Workspace** or a configured ITIL dashboard, depending on instance properties and `sys_user_preference` records (`my_home_navigation_page`).
+- An **administrator** sees every configuration application (`System Security`, `System Properties`, `Update Sets`) and may land on an admin overview dashboard.
+
+Because landing pages and `All` menu modules depend directly on granted roles, an analyst missing `sn_incident_read` or `itil` can see a blank Workspace or an empty `All` menu even though their account is active. Always test menu visibility and landing redirects by impersonating the affected user's exact role profile in a sub-production instance rather than assuming your admin view matches theirs.
+
 ## Separating roles, personal preferences, and Workspaces during triage
 
 When one user claims a menu or field is "missing" while peers see it cleanly:
@@ -51,7 +65,24 @@ When one user claims a menu or field is "missing" while peers see it cleanly:
 1. **Check the user's roles & groups first**: an application module only renders in the All menu if the user holds the module's required role (for example `itil`).
 2. **Check personal settings**: favorites, pinned menus, default landing page, and notification channels belong strictly to the individual user account (`sys_user_preference`) and never affect colleagues.
 3. **Check which Workspace or View they opened**: **Agent Workspace / Configurable Workspaces** display the **exact same underlying tables** (`incident`, `problem`, `change_request`) using different layouts, tabs, and views. A field hidden in a Workspace view still holds its stored value in the database and may remain visible in the classic Core UI form.
-4. **Prove with Impersonation (in Test first)**: rather than trading cropped screenshots, use **User Menu > Impersonate User** (permitted for admins with a documented ticket reason; logged automatically in the system log) in a sub-production instance to see the exact header, menus, and workspace rendered for that user.
+4. **Prove with Impersonation (in Test first)**: rather than trading cropped screenshots, use **User Menu > Impersonate User** (permitted for admins with a documented ticket reason; logged automatically in the system log) in a sub-production instance to see the exact header, menus, and workspace rendered for that user. Never treat a simulated example or an admin session as proof of a live non-admin user view.
+
+### Failure modes and exam-option differentiation
+
+Keep these three navigation traps separated on scenario questions:
+
+- **Typing a record number into `All`**: returns zero results because `All` filters navigation modules (`sys_app_module`), not table records. Use **Global Search** for `INC0012345` or `CHG0004012`.
+- **Confusing `History` with `Favorites`**: `History` tracks the user's recently visited records and lists automatically in reverse chronological order, while `Favorites` stores explicitly starred lists, records, and modules across sessions.
+- **Fixing a user-specific layout globally**: if one analyst accidentally clears a personal favorite or hides their contextual side panel, guide them through their **User Menu > Preferences** or pin toggle rather than modifying global `sys_properties`.
+
+### Worked verification flow for a missing menu report
+
+When a Service Desk team lead files a ticket saying "our new tier-1 analyst cannot see `Incident > Open` or the Service Operations Workspace icon," walk through four quick checks before touching role grants:
+
+1. **Confirm UI shell and pinned menus**: ask whether they are using **Next Experience** (`All` dropdown in the header) or a legacy Core UI preference, and have them click the pin icon if they expected a persistent sidebar.
+2. **Search `All` for the module label, not a ticket ID**: confirm they typed `Open` or `Incident` in `All`, not `INC0012345` (which belongs in Global Search).
+3. **Inspect group membership and roles (`sys_user_has_role`)**: verify the analyst inherits `itil` or `sn_incident_read` cleanly from an assignment group rather than waiting on an unapproved access request.
+4. **Verify via impersonation in TEST**: impersonate the analyst's exact profile in TEST, open `All` and `Workspaces`, confirm their landing page routes properly, and capture the verified role fix in the ticket.
 
 ### Reproducing the ticket cleanly
 

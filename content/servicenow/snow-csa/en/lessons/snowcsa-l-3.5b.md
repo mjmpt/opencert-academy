@@ -51,7 +51,13 @@ gr.query();
 gs.info('Sent messages matching Major incident: ' + gr.getRowCount());
 ```
 
-If two distinct `sys_email` rows exist for the exact same state change, inventory **both** `sysevent_email_action` definitions on `incident` **and** any Workflow Studio Flow `Send Email` actions firing on that table.
+If two distinct `sys_email` rows exist for the exact same state change, inventory **both** `sysevent_email_action` definitions on `incident` **and** any Workflow Studio Flow `Send Email` actions firing on that table. Also check **Weight** values on competing notifications: if two notifications target the same recipient on the same event or condition, ServiceNow suppresses the lower-weight notification (higher weight wins, while Weight `0` always sends regardless of other notifications!).
+
+### Outbound safety in sub-production instances
+
+Before testing outbound notifications in DEV or TEST, confirm email properties so test saves never escape to real customers:
+- **`glide.email.test.user`**: when populated in DEV or TEST, redirects **all** outbound emails to a single safe test mailbox instead of real `Caller` or `Watch list` addresses.
+- **Disabling SMTP sending in DEV**: many organizations disable `glide.email.smtp.active` in DEV so notifications remain inspectable inside `sys_email` (`send-ready` / `send-ignored`) without leaving the instance. Always check `sys_properties` rather than guessing whether a sub-production instance will transmit real email.
 
 ## How Inbound Email Actions (`sysevent_in_email_action`) classify mail
 
@@ -60,8 +66,27 @@ When email arrives in the instance mailbox, ServiceNow classifies it as **New**,
 - **Reply detection**: matches a **Watermark** (`Ref:MSG0012345` embedded in the email body) or a valid record number (`INC0012345`) plus `Re:` prefix -> routes to a **`Reply`** inbound action that appends the email text to `Comments` or `Work notes` on the existing record.
 - **Forward detection**: detects `Fw:` / `Fwd:` prefix -> often invokes a **`Forward`** inbound action configured to **create a brand-new record** rather than updating an existing ticket (which explains why forwarding an outage thread spawned a duplicate Incident!).
 - **New mail**: no watermark or matching record -> invokes a **`New`** inbound action (typically opening a new Incident).
+- **Sender identification and security**: ServiceNow matches the `From` email address against `sys_user`. If the sender matches an active user, that user's roles and ACLs apply unless an Inbound Action explicitly handles guest or unknown callers.
 
 Modern instances can also use **Workflow Studio Inbound Email Triggers** for richer conditional routing and attachment handling. Always test `New`, `Reply`, and `Forward` email shapes inside a **sub-production test instance** before editing production inbound actions.
+
+### Failure modes and exam-option differentiation
+
+Three email troubleshooting traps recur on CSA scenario questions:
+
+- **Missing Watermark (`Ref:MSG...`) causes duplicate tickets**: if an external mail gateway strips the hidden ServiceNow watermark or rewrites the subject line completely, ServiceNow classifies an incoming customer reply as **`New`** instead of **`Reply`**, opening a brand-new Incident instead of updating the open thread.
+- **Forgetting `Stop processing` on specialized Inbound Actions**: creating a dedicated Inbound Action (`Order: 10`) to route security alerts to a specialized table without checking **Stop processing** lets the default `Create Incident` action (`Order: 100`) run right afterward and generate two tickets from one email.
+- **Misreading `send-ignored` in `sys_email`**: `send-ignored` means the platform intentionally blocked or discarded the message (for example because the recipient had notifications disabled, lacked a valid email address, or email sending was disabled/filtered on that instance), not that the notification trigger failed to match.
+
+### Worked 4-stage incident triage for missing and duplicate email
+
+Suppose two tickets hit the Platform Admin queue at once: a VIP caller says they received **zero** confirmation emails after logging `INC0041200`, while a Network lead reports receiving **two** identical alert emails whenever an outage transitions to `Resolved`.
+
+Walking the four-stage ladder isolates both issues in five minutes:
+- **Stage 1 (Generation in `sys_email`)**: searching `Target = INC0041200` shows zero rows -> checking the VIP's `sys_user` record reveals their `Notification` field was set to `Disable` (`sys_email` suppressed or skipped before send).
+- **Stage 2 & 3 (Duplicate `Resolved` alerts)**: searching `sys_email` for the Network lead's email shows **two** `sent` rows two seconds apart with slightly different subjects -> inspecting `sysevent_email_action` uncovers a legacy `Incident Resolved` Notification (`Weight = 0`) firing alongside a newer Workflow Studio Flow `Send Email` step (`Weight = 0` notifications always send regardless of competition!). Deactivating the redundant rule in DEV and promoting cleanly removes the duplicate alert without breaking other queues.
+
+Verify every outbound and inbound adjustment in TEST first using `sys_email`, `glide.email.test.user`, and controlled `New`/`Reply`/`Forward` test payloads rather than guessing in Production.
 
 :::predict Diagnose before changing anything: an outbound `sys_email` row for `INC0012345` shows `Type = send-ignored` and `Recipients = (empty)` in TEST. Why?
 Either the recipient has **Notification disabled** on their `sys_user` record / personal **Notification Preferences**, their email address is empty, or the user triggered the update themselves with **`Send to event creator`** unchecked. Inspect the user's preferences and `Preview Notification` rather than rewriting the `When to send` condition.

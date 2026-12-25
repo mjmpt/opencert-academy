@@ -46,12 +46,37 @@ After building and verifying a row count in the Condition Builder, clicking **Sa
 
 Treat every Group or Global saved filter as an **owned operational asset**: assign a clear team owner and review after reorganizations so a retired group reference never silently hides incoming tickets.
 
+### Scope of `sys_filter` vs `sys_ui_view` vs Personal List Columns
+
+CSA questions often test which artifact governs rows, which governs columns, and who sees the change:
+
+- **Saved Filters (`sys_filter`)**: govern **which rows** appear by storing a Condition Builder query string. When `Visible to` is `Group`, only members of that assignment group (or users with filter administration roles) see it in their filter list. When `Visible to` is `Everyone`, it appears globally across the table.
+- **List Views (`sys_ui_view`)**: govern **which columns** appear by default for an audience (`Default view`, `Self Service`, `Workspace`). Views are configured via **Configure > List Layout** inside a DEV Update Set and affect every user viewing that layout, unless overridden by a personal preference.
+- **Personal List Columns (`sys_user_preference`)**: created automatically when a user clicks the gear icon on a list header and moves columns around. Personalizations apply **only to that single user**, never override Update Set layouts for teammates, and can be cleared with **Reset to column defaults**.
+
 ### 2. Tags: flexible bookmarks, never a replacement for team queues
 
 **Tags** let a user label individual records across multiple tables (for instance tagging an Incident, a Problem, and a Change with `shift-handover-follow`) and retrieve them via **My Tagged Documents**. Key exam facts about Tags:
-- Tags are **metadata labels**, not fields on the underlying table.
+- Tags are **metadata labels** (`label` and `label_entry` tables), not fields on the underlying task table.
 - Adding a tag **never grants read access** (if a shared tag is applied to a restricted HR or security record, users without ACL permission still cannot see that record).
 - Tags do **not** send email notifications or enforce SLA/assignment workflows; use a **Group Saved Filter** (or Assignment Group queue) for operational shift queues.
+- Because `label_entry` records are user-generated operational tags rather than application configuration, they are **not** captured in Update Sets as team workflow definitions.
+
+### Failure modes and exam-option differentiation
+
+Keep these three operational traps straight when choosing between filters, views, and tags:
+- **Reaching for `Personalize List` to fix a team column**: clicking the gear icon fixes only your own screen. To add `Caller.Location` or `SLA due` for every Tier-1 analyst, edit the target `sys_ui_view` via **Configure > List Layout** in DEV.
+- **Sharing a `Tag` instead of a `Group Saved Filter` for shift handoffs**: a tag requires manual click work on every record and breaks down as ticket volume climbs, whereas a Group Saved Filter evaluates live ticket conditions dynamically (`Assignment group = Network Operations AND Assigned to is empty`).
+- **Forgetting ACL filtering inside shared views and filters**: neither a `Visible to: Everyone` filter nor a `Global` List View bypasses table or field ACLs. Restricted records stay hidden from unauthorized viewers.
+
+### Worked governance example: Shift-Handoff Queue vs Personal Bookmarks
+
+Consider a 24x7 Network Operations Center with three rotating shifts. Earlier, analysts flagged urgent tickets using an ad-hoc tag named `handover`, yet two problems emerged within a week: newly promoted contractors could not see records tagged earlier if they lacked `read` access, and tickets tagged yesterday remained on the list even after moving to `Resolved`.
+
+Replacing that tag workflow with a governed **`Group` Saved Filter (`sys_filter`)** solved both gaps cleanly:
+1. **Filter conditions**: `Active = true`, `Assignment group = Network Operations`, `State is not Resolved`, and `Priority is one of 1 (Critical), 2 (High)`.
+2. **List View alignment**: team leads confirmed via **Configure > List Layout** in DEV (`Default view`) that `Priority`, `State`, `Assigned to`, and `Updated` appear without requiring every analyst to rearrange personal columns.
+3. **Dynamic updates**: the moment an engineer resolves an incident, it drops off the shift queue automatically, while **Tags (`My Tagged Documents`)** remain available strictly as optional individual bookmarks during active triage.
 
 ## Step-by-step team setup & handover verification
 
@@ -62,7 +87,7 @@ Treat every Group or Global saved filter as an **owned operational asset**: assi
 4. Impersonate a second Network Operations member in TEST:
    - Confirm "Duty Queue: Network Open" appears under List Context Menu > Filters and returns exact rows.
    - Confirm the analyst's private "watch-shift" tag is NOT visible to teammates.
-5. Document the filter owner in the team handover runbook.
+5. Document the filter owner in the team handover runbook, and verify via non-admin impersonation in TEST that restricted HR or security records tagged during triage remain hidden by table ACLs.
 ```
 
 :::predict Predict before answering: if an analyst applies a shared tag called `network-review` to an HR case, can teammates in `Network Operations` open that HR case from the tag list?

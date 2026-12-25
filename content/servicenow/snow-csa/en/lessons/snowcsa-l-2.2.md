@@ -44,11 +44,36 @@ Because changing one property value alters behavior immediately across the whole
 2. **Record the exact previous value** in the change ticket so rollback is deterministic.
 3. Make the edit inside a named **Update Set in DEV**, test in TEST, and promote upward rather than hand-typing property values independently in DEV, TEST, and PROD (which guarantees silent environment drift).
 
+### Instance-wide `sys_properties` vs per-user `sys_user_preference`
+
+CSA questions frequently test whether a setting belongs in **System Properties (`sys_properties`)**, **User Preferences (`sys_user_preference`)**, or **List/Form Layout**:
+
+- **System Properties (`sys_properties`)**: instance-wide rules such as session timeout duration, attachment size limits, email test redirects, Next Experience theme defaults, and global header tool toggles. Changes affect every user on the instance.
+- **User Preferences (`sys_user_preference`)**: personal display defaults such as rows per page, time zone override, date format, or pinned Favorites/Workspaces for a specific user (or system-wide defaults when `System = true` and `User` is empty, which users can still override locally).
+- **Configure > List Layout / Form Layout**: table metadata defining which columns or fields appear in a specific view (`Default view`, `Self Service`, `Workspace`) for everyone using that view, unless a user applies Personalize List Columns.
+
 ## Branding, Next Experience landing pages, and verifying as a real user
 
 - **Company branding** (logo, instance banner caption such as `DEVELOPMENT: DO NOT USE FOR LIVE TICKETS`, accent colors, browser tab title) gives instant visual recognition between DEV, TEST, and PROD so administrators never edit the wrong tab. Remember: branding is purely cosmetic and **never enforces security**.
 - **Landing pages**: Next Experience landing pages surface role-relevant queues, metrics, and workspaces in the first 10 seconds after login. After an upgrade, verify landing links do not point at retired classic homepages or deleted dashboards.
-- **Verification rule**: **never prove a landing-page fix solely while signed in as `admin`**. Administrators see extra menus and bypass role filters; always test via a **fresh login (or impersonation in TEST) as an ordinary agent** to verify the landing page, header tools row, and personal favorite independently.
+- **Verification rule**: **never prove a landing-page fix solely while signed in as `admin`**. Administrators see extra menus and bypass role filters; always test via a **fresh login (or impersonation in TEST) as an ordinary agent** to verify the landing page, header tools row, and personal favorite independently. Do not present a simulated walkthrough as a live tenant authentication test.
+
+### Common failure modes during branding and property updates
+
+Watch out for three recurring rollout mistakes:
+
+1. **Cloning overwrites PROD-only branding clues**: if `glide.product.description` or banner colors are not re-applied cleanly via post-clone scripts or preserved system property exclusions, TEST and DEV briefly look identical to Production right after a clone.
+2. **Stale cache after property edits**: if a UI banner or Next Experience theme fails to update immediately, flush instance UI cache or test in a clean incognito browser session before assuming the property failed.
+3. **Confusing `Personalize` with global layout**: changing a user preference or clicking the list gear icon fixes only your own session, leaving every other analyst unchanged. Use an Update Set in DEV to fix global properties or list layouts.
+
+### Exam-option differentiation: `sys_properties` vs `sys_user_preference` vs `Configure`
+
+When a CSA scenario describes an administrator requirement, match the scope of the request to the right mechanism before picking an answer:
+
+- **"Show a company-wide banner naming `TEST INSTANCE` and enforce a 30-minute idle timeout for every user"**: edit **System Properties (`sys_properties`)** in a DEV Update Set and promote to TEST and PROD (adjusting environment-specific banner text cleanly post-promotion).
+- **"Change default rows per page to 50 for new analysts while allowing senior agents to pick 100 locally"**: create or adjust a **User Preference (`sys_user_preference`)** marked `System = true` with an empty `User` field so it acts as a default without locking personal overrides.
+- **"Remove the `Assigned to` column for all agents viewing `Self Service` Incident lists"**: edit **Configure > List Layout** on the exact target view (`Self Service`) inside an Update Set rather than editing `sys_properties`.
+- **"Disable the instance tools row only on Next Experience headers"**: verify the exact system property description (`glide.ui.next_experience.instance_tools_disabled`) and test as an impersonated non-admin ITIL user in TEST to prove admin bypasses do not mask a permission problem.
 
 ### Layered remediation summary for the service desk ticket
 
@@ -66,6 +91,7 @@ Because changing one property value alters behavior immediately across the whole
 
 4. Validation:
    Fresh login in TEST as a standard ITIL analyst confirms landing queue + header tools + personal favorite.
+   Confirm DEV and TEST banner captions and accent colors remain distinct from Production.
 ```
 
 :::predict Predict the blast radius before editing:

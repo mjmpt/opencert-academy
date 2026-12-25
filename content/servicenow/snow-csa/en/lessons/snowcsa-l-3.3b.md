@@ -38,6 +38,14 @@ ServiceNow supports **Freeform** boards and two **Data-Driven** board modes (**F
 
 **Fast creation shortcut**: open any filtered list on a `task`-extended table (such as `incident.list`), right-click any choice/reference column header (like `State` or `Assigned to`), and select **Show Visual Task Board** to launch a live Data-Driven board immediately.
 
+### Guided vs Flexible vs Freeform: operational trade-offs on CSA
+
+Choosing the right VTB mode determines whether board actions mutate real enterprise tickets or stay purely local:
+
+- **Data-Driven: Guided** is ideal for live operational triage because lanes map straight to a field such as `State` or `Assigned to`. Dragging a card updates the real ticket column immediately, fires Business Rules, updates SLAs, and triggers Notifications if configured.
+- **Data-Driven: Flexible** keeps cards linked to live `task` records so opening a card displays current ticket fields and updates, yet lanes are private visual groupings (`Today`, `Waiting on Vendor`, `Follow-up`) rather than database fields. Dragging cards across Flexible lanes never alters `State` or `Assignment group` in the underlying table.
+- **Freeform** creates standalone `vtb_card` records that do **not** exist in `incident`, `problem`, or `task.list`. Freeform boards work well for sprint retrospectives or temporary admin checklists, yet they must never replace auditable Incident or Change records because they lack ITIL SLAs, catalog workflows, and standard operational reporting.
+
 ## Swimlanes, labels, WIP limits, and Card View customization
 
 - **Swimlanes**: add horizontal rows grouped by a second field (such as `Priority` or `Assignment group`) to spot P1 bottlenecks at a glance.
@@ -59,6 +67,22 @@ Verification:
 ```
 
 Also note: if an agent drags a card to `Resolved` on a Guided VTB and a **Data Policy or Business Rule** requires `Resolution code` and `Resolution notes`, the server enforces those mandatory fields rather than letting the VTB bypass governance.
+
+### Card access, ACL visibility, and Data-Driven board limits
+
+Adding someone as a **board member** on a Visual Task Board lets them view the board layout, yet **table and field ACLs still control every ticket card**. If a board tracks Incidents across multiple departments and an analyst lacks `read` permission on restricted security incidents, those cards are hidden on the board just as they are in `incident.list`. Similarly, if a user lacks `write` permission on `incident.state`, dragging a card on a Guided VTB fails with an access error instead of forcing an unauthorized state transition.
+
+### Failure modes and exam-option differentiation
+
+Three VTB exam traps appear regularly:
+
+- **Assuming Flexible VTB moves alter ticket `State`**: only **Guided** Data-Driven boards update the lane's underlying field (`State`, `Priority`, or `Assigned to`) when you drag cards between columns.
+- **Using a Freeform board for live incident queuing**: Freeform cards live in `vtb_card` rather than `task`, so managers filtering `incident.list` or SLA reports will never see Freeform work items.
+- **Deleting a card vs closing a ticket**: removing a private card on a Freeform board only removes the card, whereas archiving or removing cards from a Guided Data-Driven board follows underlying filter and record rules rather than erasing production incidents. Always validate board behavior with a non-admin team member in TEST before rolling out a shared triage board.
+
+### Quick VTB governance checklist for team leads
+
+Before sharing a new Visual Task Board with an operational queue, verify four items: confirm the board uses **Guided** mode if drags must update `State` or `Assigned to`, configure **WIP limits** on high-volume columns so bottlenecks stand out visually, customize **Card View** to show `Priority` and `SLA due` without clutter, and verify via non-admin impersonation in TEST that restricted tickets remain filtered by ACLs.
 
 :::predict Predict before answering: an engineer drags an Incident card from `In Progress` to `On Hold` on a **Flexible** Data-Driven VTB, then checks `incident.list` and sees the Incident is still `In Progress`. Why?
 A **Flexible** VTB pulls live records yet uses freeform custom lane names that are **not bound to a table field**. To make lane drags automatically update the underlying record's `State` (or `Assigned to`), create a **Guided** Data-Driven board bound to that field.
