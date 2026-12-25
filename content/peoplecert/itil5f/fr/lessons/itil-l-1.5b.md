@@ -1,91 +1,106 @@
 ---
 id: itil-l-1.5b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: fr
-title: "Clients, utilisateurs, parrains et partenaires"
-summary: "Distinguez client, utilisateur, parrain et partenaire dans les décisions de relation de service."
+title: "Clients, utilisateurs, sponsors et partenaires"
+summary: "Distinguez client, utilisateur, sponsor et partenaire dans les décisions liées aux relations de service."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Différend sur le calcul scientifique universitaire
+Une université exploite un service de calcul haute performance utilisé quotidiennement par des doctorants, financé sur les budgets des facultés, parrainé par le vice-président délégué et co-exploité avec un partenaire cloud externe. Pour réduire la dépense trimestrielle, la direction abaisse les quotas de stockage du jour au lendemain. Le sponsor salue l'économie budgétaire, les chercheurs perdent des simulations en cours et achètent du stockage cloud personnel sans autorisation, et le partenaire externe signale le non-respect d'une clause d'engagement minimal. Distinguer les voix de **client**, **utilisateur**, **sponsor** et **partenaire** est indispensable avant tout arbitrage de service.
+:::
 
-Une université introduit un service de calcul pour la recherche, utilisé par des doctorants, acheté par les budgets des facultés, parrainé par le vice-président délégué et exploité avec un partenaire cloud externe. Un changement de quota de stockage ravit le parrain, irrite les utilisateurs intensifs et enfreint une clause de support du partenaire que personne n'a lue à voix haute. Le responsable de service doit séparer qui paie, qui utilise, qui décide et qui approvisionne, car la revue d'incident continue de mélanger ces voix en une réunion irritée sans décision responsable.
+## Séparer le versant consommateur : Client, Utilisateur et Sponsor
 
-## Ce qu'il faut savoir
+« Consommateur de service » est un terme générique qui recouvre trois rôles distincts dont les priorités s'opposent souvent dans les grandes organisations :
 
-### Client, utilisateur et parrain jouent des rôles différents
+| Rôle consommateur | Exemple universitaire | Angle prioritaire | Autorité de décision habituelle |
+|---|---|---|---|
+| **Utilisateur (User)** | Doctorants exécutant des simulations | Réalisation quotidienne des tâches, rapidité, fiabilité et clarté | Utilise le service, remonte l'expérience, adopte ou crée des contournements |
+| **Client (Customer)** | Gestionnaires budgétaires de faculté fixant les besoins | Exigences de service et résultats face à la dépense globale | Définit les exigences, choisit les offres et valide le financement départemental |
+| **Sponsor** | Vice-président délégué soutenant l'IT recherche | Alignement stratégique, risque institutionnel et retour sur investissement | Autorise le budget global et porte l'engagement institutionnel |
 
-L'utilisateur consomme le service directement et en éprouve la qualité au niveau de la tâche. Le client est l'organisation ou le groupe qui sélectionne et finance le service et qui juge la valeur au niveau budgétaire. Le parrain défend l'investissement et porte la responsabilité organisationnelle de la décision d'aller de l'avant. Une personne peut tenir les trois rôles dans un petit contexte, mais les grandes organisations les séparent, et les scénarios d'examen exploitent délibérément cette séparation.
+Notez combien **le pouvoir d'achat diffère de l'expérience d'usage**. Une coupe de quota qui ravit le **sponsor** sur une présentation financière peut néanmoins ruiner les résultats quotidiens de l'**utilisateur**, provoquant du shadow IT qui efface l'économie apparente. Lorsque les doctorants perdent des calculs actifs du jour au lendemain, ils n'acceptent pas passivement un ralentissement : ils utilisent les cartes bancaires de laboratoire pour louer des espaces cloud externes non autorisés, créant de nouveaux risques de sécurité et de gouvernance des données en plus de coûts doublons. Une gouvernance efficace met ouvertement les deux réalités sur la table afin que le **propriétaire de service** responsable conçoive des mesures d'atténuation (niveaux d'archivage, délais de grâce pour terminer les tâches et préavis de migration de 30 jours) avant d'appliquer les restrictions budgétaires.
 
-Demandez quel jugement le scénario décrit. Une plainte d'utilisateur sur la rapidité et une préoccupation du client sur le coût total peuvent être toutes deux valides tout en pointant vers des actions différentes.
+En pratique, séparer ces trois voix consommatrices évite trois erreurs fréquentes de décision :
+- **Coupes budgétaires sans protection des travaux** : Des sponsors approuvent une baisse en pourcentage sans que personne n'organise la migration sûre des tâches actives.
+- **Surenchère fonctionnelle non financée** : Des utilisateurs réclament des performances premium sans accord budgétaire du client, rendant l'exploitation financièrement intenable.
+- **Absence de communication de transition** : Les clients signent des changements de règle avec l'IT, tandis que les utilisateurs quotidiens les découvrent au moment où leur flux en production casse.
 
-### Partenaires et approvisionneurs soutiennent selon des termes différents
+## Fournisseurs externes (Suppliers) contre Partenaires sur le versant externe
 
-Un approvisionneur fournit des biens ou des services selon un contrat avec des livrables définis. Un partenaire travaille dans une relation collaborative plus proche vers un résultat partagé, souvent avec une planification conjointe et un risque partagé. La distinction affecte l'escalade, la transparence et les droits de changement. Traiter un partenaire comme un approvisionneur distant perd la résolution conjointe de problèmes, tandis que traiter un approvisionneur comme un partenaire peut créer des engagements que personne n'a financés.
+Toutes les organisations externes ne relèvent pas du même modèle de gouvernance :
 
-Lisez le langage contractuel du scénario pour y trouver des indices. Des livrables définis et des pénalités signalent des termes d'approvisionneur. Des objectifs conjoints et une planification partagée signalent des termes de partenaire. La bonne action suit le type de relation réel.
+- **Fournisseur externe (Supplier)** : fournit des biens ou services clairement délimités selon un contrat formel assorti de spécifications, livrables et pénalités de niveau de service définis (par exemple, livraison standard de portables ou liaisons réseau normalisées). Les évolutions passent surtout par avenants contractuels et avoirs de SLA.
+- **Partenaire (Partner)** : collabore étroitement avec l'organisation vers un **résultat métier partagé**, impliquant généralement planification conjointe, transparence sur la feuille de route et clauses de risque ou gouvernance partagés (par exemple, un partenaire cloud scientifique qui coconçoit l'architecture du cluster, la capacité de débordement et les contrôles de résidence des données).
 
-### L'accent mis sur les rôles change au fil du cycle de vie
+Traiter un **partenaire** stratégique comme un fournisseur transactionnel à distance prive d'une résolution conjointe des problèmes et expose à enfreindre des clauses de préavis ou d'engagement minimal. À l'inverse, traiter un **fournisseur externe** étroit comme un partenaire ouvert crée des attentes informelles que personne n'a budgétées au contrat. Avant d'annoncer toute modification de quota, de palier ou d'architecture, le propriétaire de service vérifie délais de préavis et obligations conjointes avec les achats et le responsable de compte du partenaire.
 
-Les mêmes personnes tiennent les rôles de parrain, de client et d'utilisateur, mais l'accent change dans le temps. Pendant l'investissement, le parrain et le client dominent les décisions de financement et d'exigences. Pendant l'exploitation, les utilisateurs dominent par l'expérience, l'adoption et le retour. Les partenaires et les approvisionneurs siègent dans leurs propres positions contractuelles tout au long. La gestion des relations adapte ses forums et ses mesures à l'accent actuel au lieu de traiter la relation comme fixée à la date de signature.
+## Évolution du poids des rôles sur le cycle de vie du service
 
-Associez le rôle dominant à l'étape du cycle de vie. Les questions de financement appartiennent aux parrains, les questions de valeur quotidienne appartiennent aux utilisateurs.
+Les mêmes personnes occupent ces rôles tout au long de l'année, mais leur poids opérationnel change selon la phase :
 
-### L'influence d'achat n'est pas l'expérience d'usage
-
-Les parrains et les clients façonnent la demande, le financement et les critères d'acceptation. Les utilisateurs façonnent la valeur par la pratique quotidienne et le retour. Une décision qui plaît au parrain tout en brisant les tâches des utilisateurs resurgira plus tard sous forme de contournements, d'achats cachés ou d'une faible adoption. La gestion des relations collecte donc les preuves des deux niveaux et rend les arbitrages explicites lorsqu'ils sont en conflit, au lieu de laisser le détenteur de budget le plus bruyant régler les questions d'expérience.
-
-Lorsque la satisfaction du parrain et l'expérience de l'utilisateur entrent en conflit, cherchez l'option qui fait remonter les deux mesures et attribue l'arbitrage au responsable. Passer les utilisateurs sous silence en douceur accumule un échec d'adoption.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour l'enregistrement des parties prenantes du calcul pour la recherche et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Préparez l'enregistrement de décision des parties prenantes pour le changement de quota de stockage, afin que chaque rôle parle en son propre nom.
-
-1. Enregistrez l'impact sur les utilisateurs en termes de tâche, avec les groupes touchés et le comportement de contournement.
-2. Enregistrez l'effet sur le coût du client et la justification du parrain en termes budgétaires.
-3. Énoncez la clause du partenaire touchée par le changement et le consentement ou l'avis qu'elle exige.
-4. Attribuez la décision d'arbitrage au responsable de service nommé, avec la visibilité du parrain.
-5. Choisissez des mesures d'atténuation pour les utilisateurs avant la date du changement, et non après le pic des plaintes.
-6. Publiez l'enregistrement afin que les revues ultérieures voient quel jugement de rôle a motivé la décision.
+1. **Phase de stratégie et d'investissement** : Les rôles **Sponsor** et **Client** dominent les décisions sur le financement, les priorités et les critères d'acceptation.
+2. **Phase de conception et de transition** : **Client**, **représentants des Utilisateurs** et **Partenaires** façonnent flux de travail, clauses de préavis et contrôles de préparation.
+3. **Exploitation en production et amélioration** : Les **Utilisateurs** fournissent les preuves quotidiennes les plus nettes via adoption, défauts et contournements, tandis que **Client** et **Sponsor** vérifient si la valeur continue justifie la dépense.
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+Stakeholder trade-off record (Research Storage Quota Change):
+- Users (Doctoral researchers):  Active runs interrupted -> requires 30-day archive migration path
+- Customer (Faculties):          Needs predictable per-lab storage chargeback tiers
+- Sponsor (Deputy VC):           Requires 12% quarterly storage cost reduction
+- Partner (Cloud provider):      Minimum-commit clause requires 45-day notice before tier drop
+- Accountable Owner:             Research Service Owner coordinates phased rollout with zero job loss
 ```
 
-L'enregistrement empêche le mélange des rôles pendant une revue tendue. La satisfaction du parrain reste une preuve réelle, mais elle ne peut pas annuler l'échec de tâche des utilisateurs par son volume. Les termes du partenaire sont lus avant que les engagements ne durcissent. Le responsable peut maintenant arbitrer ouvertement et financer l'atténuation pendant que les utilisateurs font encore confiance au service.
+### Résoudre l'arbitrage de stockage universitaire sans briser recherche ni contrats
 
-| Rôle | Juge selon | Droit de décision typique |
-|---|---|---|
-| Utilisateur | Réussite de la tâche et expérience | Signale, adopte, contourne |
-| Client | Valeur du résultat face au coût | Sélectionne et finance le service |
-| Parrain | Adéquation stratégique et responsabilité | Défend l'investissement |
-| Partenaire | Termes du résultat conjoint | Consentement selon les termes du partenariat |
+À l'aide du relevé d'arbitrage ci-dessus, le Propriétaire du service Recherche séquence le changement de quota en quatre étapes concrètes au lieu d'une coupure nocturne brutale :
+1. **Vérifier d'abord les clauses contractuelles du partenaire** : Confirmez le préavis de 45 jours lié à la clause d'engagement minimal cloud afin que l'université ne déclenche pas une pénalité évitable annulant les 12 % d'économie visés.
+2. **Protéger les calculs actifs des utilisateurs** : Introduisez un niveau d'archivage froid et offrez aux doctorants une fenêtre de migration de 30 jours avec protection automatique des simulations en cours jusqu'à achèvement propre.
+3. **Aligner les règles de refacturation clients** : Convenez de paliers prévisibles par laboratoire avec les gestionnaires budgétaires de faculté afin que les équipes très consommatrices financent leur croissance sans pénaliser les petits laboratoires.
+4. **Contrôler la baisse du shadow IT** : Surveillez les dépenses cloud personnelles non autorisées et les tickets support sur les deux trimestres suivants pour prouver que la baisse des coûts tient sans nuire à la production scientifique.
 
-## Pièges courants
+### Pourquoi la confusion des rôles envenime conflits budgétaires et fournisseurs
 
-- **Laisser le payeur parler au nom des utilisateurs.** L'approbation budgétaire ne prouve pas la réussite quotidienne des tâches.
-- **Laisser les utilisateurs fixer seuls les arbitrages budgétaires.** L'expérience compte, mais les choix de financement appartiennent aux rôles clients.
-- **Ignorer les clauses du partenaire.** Les termes collaboratifs contiennent toujours des règles contraignantes d'avis et de consentement.
-- **Fusionner parrain et responsable.** Le parrainage finance la décision, tandis que le responsable de service porte le risque opérationnel.
-- **Cacher les conflits.** Les arbitrages non enregistrés reviennent plus tard comme un échec d'adoption et des dépenses cachées.
+Lorsqu'un dirigeant porte seul la casquette Sponsor sans vérifier les impacts Client et Utilisateur, les objectifs d'économie deviennent des directives fragiles. Dans le cas universitaire, le vice-président délégué voit une baisse de 12 % sur une diapositive trimestrielle, pendant que les Clients facultaires voient glisser leurs échéances de bourses et que les Utilisateurs doctorants contournent toute gouvernance du campus. Parallèlement, le Partenaire cloud invoque le préavis de 45 jours sur engagements minimums, transformant une coupure nocturne non coordonnée en différend contractuel. Rassembler les quatre angles dans un relevé partagé d'arbitrage avant d'exécuter un changement de palier ou de quota maintient alignés rigueur financière, continuité scientifique et engagements partenaires sous le Propriétaire de service.
 
-## Points clés de l'examen
+### Différencier des options d'examen proches sur itil-1.5b
 
-- Séparez utilisateur, client, parrain et approvisionneur ou partenaire avant de peser les preuves.
-- Associez chaque jugement du scénario au rôle autorisé à le porter.
-- Faites remonter explicitement les conflits entre parrain et utilisateurs et attribuez le responsable de l'arbitrage.
-- Vérifiez les termes de partenariat ou d'approvisionnement avant de promettre des dates de changement.
+Lorsque les scénarios examinent les rôles des parties prenantes à travers des chaînes complexes de financement et de livraison, appliquez trois vérifications rapides :
+- Distinguez **Utilisateur** (accomplit les tâches quotidiennes), **Client** (définit les besoins et paie sur budget départemental) et **Sponsor** (autorise l'investissement global et le cap stratégique).
+- Distinguez **Fournisseur externe (Supplier)** (livrables contractuels bornés) de **Partenaire** (planification partagée, risque partagé et responsabilité conjointe du résultat).
+- Rejetez les réponses où la signature budgétaire d'un Client ou Sponsor suffit sans vérifier l'impact sur les tâches Utilisateur ni les délais de préavis du Partenaire sous le Propriétaire de service responsable.
 
-## Résumé
+:::predict Anticipez avant de vérifier : un gestionnaire budgétaire de faculté (**client**) valide la suppression du support par messagerie instantanée en soirée pour économiser du budget, sans consulter les doctorants (**utilisateurs**) qui lancent leurs calculs de nuit sur le cluster. Deux mois plus tard, les chercheurs achètent des crédits de calcul externes sur cartes de laboratoire. Quelle erreur de gouvernance s'est produite ?
+**Le pouvoir d'achat a primé sur l'expérience utilisateur sans plan explicite d'arbitrage ni d'atténuation.** Le client détient l'autorité budgétaire, mais ignorer la réalité des tâches utilisateur déclenche des contournements clandestins qui affaiblissent autant la maîtrise des coûts que la gouvernance.
+:::
 
-- l'enregistrement des parties prenantes du calcul pour la recherche Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Client, utilisateur et parrain jouent des rôles différents** : L'utilisateur consomme le service directement et en éprouve la qualité au niveau de la tâche.
-- **Partenaires et approvisionneurs soutiennent selon des termes différents** : Un approvisionneur fournit des biens ou des services selon un contrat avec des livrables définis.
-- **L'accent mis sur les rôles change au fil du cycle de vie** : Les mêmes personnes tiennent les rôles de parrain, de client et d'utilisateur, mais l'accent change dans le temps.
-- **L'influence d'achat n'est pas l'expérience d'usage** : Les parrains et les clients façonnent la demande, le financement et les critères d'acceptation.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::warning Pièges du mélange de rôles dans les décisions de gouvernance
+- **Laisser le payeur parler au nom des utilisateurs quotidiens** : une approbation exécutive ou budgétaire ne prouve jamais que les tâches réelles continuent de fonctionner.
+- **Laisser les utilisateurs engager seuls les budgets** : la frustration utilisateur est une preuve essentielle, mais les décisions financières relèvent du client et du sponsor.
+- **Ignorer les clauses contraignantes du partenaire** : les partenariats collaboratifs comportent toujours des règles contractuelles de préavis, capacité et consentement à vérifier avant d'annoncer des dates.
+- **Fusionner Sponsor et Propriétaire de service** : le sponsor appuie le financement ; le propriétaire de service gère le risque opérationnel et les arbitrages équilibrés.
+:::
+
+:::exam-lens Points de contrôle parties prenantes de l'objectif itil-1.5 d'ITIL Foundation (Version 5)
+- Distinguez **Utilisateur** (consomme au quotidien), **Client** (définit les besoins et paie) et **Sponsor** (autorise le budget et soutient l'investissement stratégique).
+- Séparez **Fournisseur externe** (livrables définis par contrat) de **Partenaire** (planification conjointe collaborative et responsabilité partagée du résultat).
+- Lorsque les cibles d'économie du sponsor entrent en conflit avec l'expérience utilisateur, choisissez la réponse qui expose les deux jeux de preuves, vérifie les clauses partenaires et place l'arbitrage et l'atténuation sous le propriétaire responsable.
+:::

@@ -1,91 +1,162 @@
 ---
 id: itil-l-3.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
 lang: fr
 title: "Le cycle de vie des produits et des services"
 summary: "Expliquez le cycle de vie, ses étapes et son usage itératif dans les décisions de gestion."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue du cycle de vie de la plateforme de transport
+Une autorité de transport public exploite une plateforme d'information voyageurs née cinq ans plus tôt comme petit pilote urbain. Aujourd'hui, horaires de bus en temps réel, alertes de perturbation, liens billettiques et notices d'accessibilité proviennent de quatre fournisseurs différents, mais personne ne peut dire quelle étape du cycle de vie gouverne chaque capacité. Les mises à jour d'horaires exigent des publications hebdomadaires rapides, tandis que l'accessibilité et les contrats fournisseurs exigent une assurance approfondie. Sans **cycle de vie des produits et des services** partagé ni boucles claires d'itération, chaque mise en production ordinaire prend des allures de crise improvisée.
+:::
 
-Une autorité de transport exploite un service d'information voyageurs qui a commencé comme un pilote dans une seule ville. Cinq ans plus tard, les horaires, les alertes, les liens de billetterie et les indications d'accessibilité arrivent de différents fournisseurs, et aucune équipe ne peut dire quelle étape de la vie du service vient ensuite. Un changement majeur d'horaires force des publications hebdomadaires, pourtant les incidents majeurs attendent toujours un cycle de planification trimestriel. Le responsable de service doit montrer le cycle de vie complet, expliquer où l'itération se produit en son sein et cesser de traiter chaque publication comme un redémarrage ou une crise.
+## Comment fonctionne itérativement le cycle de vie des produits et des services
 
-## Ce qu'il faut savoir
+Dans ITIL Foundation (Version 5), le **cycle de vie des produits et des services** couvre chaque étape depuis la découverte d'un besoin consommateur jusqu'à la conception, l'acquisition/construction, la transition, l'exploitation/fourniture/support, l'amélioration continue et le retrait final. Point essentiel, le cycle de vie **n'est pas un tapis roulant figé à sens unique** : les retours de l'exploitation réelle rebouclent de façon itérative vers découverte, conception et construction.
 
-### Les étapes du cycle de vie suivent la valeur, et non les dates de projet
-
-Le cycle de vie des produits et des services décrit la durée qui va de la découverte d'un besoin, par la conception, la construction ou l'acquisition, la transition, l'exploitation, la fourniture et le support, jusqu'à l'amélioration et au retrait. Les étapes se chevauchent en pratique, car un retour d'exploitation peut déclencher une refonte pendant que le service fonctionne encore. Les décisions d'achat, de dotation et de gouvernance diffèrent selon l'étape, donc mal lire l'étape conduit à de mauvaises approbations et à de mauvaises mesures. Un service stable a besoin de mesures d'exploitation, alors qu'une nouvelle offre a besoin de preuves de découverte et de conception.
-
-Situez le scénario dans le cycle de vie avant de juger l'urgence. Une demande de retrait d'un canal d'alerte redondant relève d'un type de décision différent d'une demande de découverte de la demande pour un nouveau canal.
-
-### L'itération se produit à l'intérieur du cycle de vie
-
-L'itération signifie répéter le travail par étapes en cycles courts au moyen du retour, plutôt que d'accomplir chaque étape une fois dans une longue séquence. La découverte peut être revisitée après l'arrivée de données d'exploitation. La conception peut être ajustée après les leçons de la transition. Le travail de construction peut avancer par incréments que les clients testent tôt. L'itération ne supprime pas les étapes ; elle les programme à répétition à une échelle adaptée au risque et à la vitesse du retour. Les publications hebdomadaires d'horaires exigent des cycles internes rapides dans un cadre stable d'exploitation.
-
-Choisissez l'itération lorsque le retour est fréquent et que la réversibilité est élevée. Choisissez une assurance plus complète lorsque le risque, la réglementation ou le coût de retour en arrière est élevé. Les options d'examen testent ce jugement d'adéquation.
-
-### La propriété du cycle de vie survit aux fins de projets
-
-Les projets se terminent, les produits et les services persistent. Le cycle de vie a besoin d'un responsable qui porte la responsabilité au-delà des frontières de projets : qualité du résultat, expérience du consommateur, performance du fournisseur et moment du retrait. Sans cette continuité, chaque projet optimise son propre livrable et personne ne possède le service vieillissant, les contournements accumulés ou la décision de retrait. La pensée du cycle de vie attribue la vue longue à un rôle nommé même lorsque la fourniture est organisée en projets temporaires.
-
-Demandez qui possède l'offre après la clôture du projet. Une propriété orpheline est la lacune que le concept de cycle de vie existe pour éviter.
-
-### Le cycle de vie empêche la propriété orpheline
-
-Les services orphelins apparaissent lorsque les équipes de construction se dispersent au lancement et que les exploitants héritent de choix non documentés. La gestion du cycle de vie maintient la propriété, les mesures et les critères de retrait attachés à l'offre entre les étapes. L'amélioration continue alimente chaque étape, tandis que la gouvernance surveille les transitions d'étape où le coût et le risque sautent. La durabilité appartient aussi ici : retirer des canaux en double réduit à la fois le coût fournisseur et la confusion des utilisateurs.
-
-Demandez à quelle étape appartient la décision en cours et quel enregistrement prouve que l'offre y appartient. Une preuve d'étape manquante signifie en général que la propriété, et non l'effort, est la vraie lacune.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la carte du cycle de vie de l'information voyageurs et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Cartographiez le service d'information voyageurs sur son cycle de vie et fixez les règles d'itération pour le changement hebdomadaire d'horaires.
-
-1. Placez chaque capacité actuelle dans découvrir, concevoir, acquérir ou construire, transition, exploiter, fournir et soutenir, ou retirer.
-2. Marquez les capacités sans responsable ou sans mesures comme des risques de cycle de vie dans l'enregistrement.
-3. Définissez la boucle d'itération hebdomadaire : contrôle des données d'horaires, petite publication, avis aux utilisateurs, surveillance des incidents.
-4. Définissez la boucle plus lente pour les changements d'accessibilité et d'approvisionnement qui exigent une assurance plus complète.
-5. Fixez les critères de retrait pour les canaux d'alerte en double, avec des périodes d'avis aux consommateurs.
-6. Publiez la carte du cycle de vie dans l'enregistrement de service et revoyez-la à chaque réunion de planification trimestrielle.
-
-```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Étapes itératives à travers le cycle de vie des produits et des services",
+  "caption": "Les étapes se chevauchent et itèrent selon les retours opérationnels et le risque plutôt que de s'enchaîner une seule fois en ligne droite figée.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "disc", "role": "Étape 1", "label": "Découvrir et Concevoir" },
+    { "id": "build", "role": "Étape 2", "label": "Acquérir et Construire" },
+    { "id": "trans", "role": "Étape 3", "label": "Transition" },
+    { "id": "ops", "role": "Étape 4", "label": "Exploiter, Délivrer et Supporter" },
+    { "id": "ret", "role": "Étape 5", "label": "Améliorer ou Retirer" }
+  ],
+  "edges": [
+    { "from": "disc", "to": "build", "label": "périmètre validé" },
+    { "from": "build", "to": "trans", "label": "version opérable" },
+    { "from": "trans", "to": "ops", "label": "jalon de préparation" },
+    { "from": "ops", "to": "ret", "label": "preuves en production" }
+  ],
+  "steps": [
+    {
+      "label": "1. Découvrir la demande réelle et cadrer les contraintes",
+      "note": "Validez la demande voyageurs, les lois d'accessibilité et le périmètre budgétaire avant d'engager des dépenses d'ingénierie ou d'achat.",
+      "activeNodes": ["disc"],
+      "states": { "disc": "Demande et conception fixées" },
+      "badge": "Des mesures d'étape inadaptées produisent de mauvaises approbations"
+    },
+    {
+      "label": "2. Acquérir ou construire des incréments opérables",
+      "note": "Développez les flux horaires ou achetez des modules partenaires avec supervision, procédures et critères de retour arrière dès le premier jour.",
+      "activeNodes": ["disc", "build"],
+      "activeEdge": "disc->build",
+      "states": { "build": "Incrément construit" },
+      "badge": "Les projets s'achèvent ; la responsabilité de cycle de vie continue"
+    },
+    {
+      "label": "3. Assurer la transition sûre vers l'usage en production",
+      "note": "Adaptez la vitesse d'assurance au risque : contrôles automatisés rapides pour les mises à jour hebdomadaires réversibles ; jalons approfondis pour accessibilité ou contrats.",
+      "activeNodes": ["build", "trans", "ops"],
+      "activeEdge": "trans->ops",
+      "states": { "trans": "Jalon franchi", "ops": "Service en production" },
+      "badge": "Le rythme d'itération correspond à la réversibilité et au risque"
+    },
+    {
+      "label": "4. Utiliser les retours réels pour itérer ou retirer les canaux doublons",
+      "note": "Les preuves d'exploitation retournent vers Découvrir/Concevoir pour amélioration ou déclenchent le retrait planifié d'anciens canaux redondants.",
+      "activeNodes": ["ops", "ret"],
+      "activeEdge": "ops->ret",
+      "states": { "ret": "Itérer ou retirer" },
+      "badge": "Retirer les canaux redondants réduit les coûts et la confusion"
+    }
+  ]
+}
 ```
 
-La carte met fin à l'habitude du redémarrage. Le changement hebdomadaire devient une itération planifiée à l'intérieur de l'exploitation au lieu d'une crise trimestrielle. Les décisions lentes gardent leur parcours d'assurance. La propriété par étape survit aux changements de fournisseur, car l'enregistrement, et non la mémoire personnelle, porte l'historique de l'offre.
+## Adapter le rythme d'itération au risque et à la réversibilité
 
-| Étape du cycle de vie | Décision typique | Preuve nécessaire |
-|---|---|---|
-| Découvrir et concevoir | Forme du problème et de la solution | Preuve de demande et de faisabilité |
-| Acquérir et construire | Faire, acheter ou s'associer | Coût, risque et tests d'adéquation |
-| Transition | Publication en usage réel | Préparation et plan de retour en arrière |
-| Exploiter et soutenir | Exécuter et améliorer | Mesures de résultat et d'expérience |
+Itérer ne signifie pas contourner la gouvernance ni précipiter des changements risqués sans tests. Cela signifie choisir la durée de cycle, la profondeur de preuve et le circuit de validation justes pour chaque catégorie de travail au sein d'un cadre continu de service. Dans la revue de la plateforme transport, soumettre les mises à jour hebdomadaires d'horaires au même comité d'achat de huit semaines qu'un changement de fournisseur billettique gaspille la capacité de gouvernance et retarde l'information voyageurs. Inversement, déployer une refonte majeure d'accessibilité sans tests lecteur d'écran expose l'autorité au risque juridique et exclut des usagers.
 
-## Pièges courants
+Trois critères pratiques déterminent la bonne cadence d'itération pour tout changement du cycle de vie :
+1. **Réversibilité** : L'équipe peut-elle annuler un import d'horaires en cinq minutes sans corrompre les dossiers voyageurs, ou la modification touche-t-elle du matériel physique ou des contrats engageants ?
+2. **Conséquence d'un échec** : Une erreur perturbe-t-elle brièvement un affichage d'arrêt de bus, ou rompt-elle la conformité légale d'accessibilité ou la perception des titres sur tout le réseau ?
+3. **Vitesse de retour** : À quelle vitesse l'usage réel indique-t-il si le changement a aidé ? Les clics sur alertes voyageurs arrivent en quelques heures, alors que la fiabilité d'un fournisseur prend des semaines à vérifier.
 
-- **Traiter le cycle de vie comme un tapis roulant à sens unique.** Le retour ramène légitimement le travail vers des étapes antérieures.
-- **Itérer tout à la même vitesse.** Les changements à haut risque exigent une assurance plus complète que les corrections de données d'horaires.
-- **Disperser la propriété au lancement.** Les exploitants héritent d'un coût et d'un risque que les constructeurs doivent aider à éviter.
-- **Ignorer le retrait.** Les canaux en double consomment de l'argent et perturbent les utilisateurs jusqu'à ce que quelqu'un les retire.
-- **Confondre les dates de projet avec les étapes.** Un jalon de calendrier ne prouve pas la préparation au cycle de vie.
+Ajuster le poids de gouvernance à ces trois critères garde agiles les mises à jour rapides tout en réservant les jalons approfondis aux évolutions à fort enjeu.
 
-## Points clés de l'examen
+| Étape du cycle de vie | Décision type | Preuve centrale exigée | Exemple de rythme d'itération |
+|---|---|---|---|
+| **Découvrir et Concevoir** | La demande est-elle réelle ? Quel résultat et quelles limites ? | Données d'usage, obligations légales, faisabilité, exclusions | Revisité en continu au fil des tendances de support |
+| **Acquérir et Construire** | Faire, acheter ou s'associer ? Est-ce opérable ? | Coût total de cycle de vie, tests, procédures, plan de repli | Petites livraisons hebdomadaires pour flux horaires réversibles |
+| **Transition** | Personnes, données, support et partenaires sont-ils prêts ? | Jalons de préparation, données réconciliées, centre formé | Contrôles automatisés légers pour faible risque ; jalon complet pour risque élevé |
+| **Exploiter, Délivrer et Supporter** | Les voyageurs obtiennent-ils le résultat chaque jour ? | Ponctualité des résultats, exactitude des alertes, tendances incidents | Supervision quotidienne avec retour structuré vers la conception |
+| **Améliorer et Retirer** | Affiner, remplacer ou décommissionner ? | Preuves valeur face coût/risque, plan d'avis consommateurs | Retrait planifié d'anciens canaux SMS redondants |
 
-- Situez l'étape de l'offre avant de juger quelle décision ou quelle mesure convient.
-- Adaptez la vitesse d'itération à la fréquence du retour et au coût d'inversion.
-- Maintenez la propriété et les critères de retrait attachés entre toutes les étapes.
-- Écartez les descriptions du cycle de vie en un seul passage dans les options de scénario.
+## La propriété du cycle de vie survit aux projets temporaires
 
-## Résumé
+Les projets ont une date de fin fixe ; les produits et services fonctionnent pendant des années. Lorsqu'une équipe projet se dissout aussitôt après la mise en production en remettant un service non documenté à l'exploitation, des **services orphelins** apparaissent : personne ne porte les dépendances vieillissantes, l'accumulation de contournements ni le retrait futur. À l'autorité des transports, quatre fournisseurs ont empilé des flux d'alerte concurrents précisément parce que d'anciens projets de lancement avaient clos sans transférer la responsabilité continue à un propriétaire nommé.
 
-- la carte du cycle de vie de l'information voyageurs Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Les étapes du cycle de vie suivent la valeur, et non les dates de projet** : Le cycle de vie des produits et des services décrit la durée qui va de la découverte d'un besoin, par la conception, la construction ou l'acquisition, la transition, l'exploitation, la fourniture et le support, jusqu'à l'amélioration et au retrait.
-- **L'itération se produit à l'intérieur du cycle de vie** : L'itération signifie répéter le travail par étapes en cycles courts au moyen du retour, plutôt que d'accomplir chaque étape une fois dans une longue séquence.
-- **La propriété du cycle de vie survit aux fins de projets** : Les projets se terminent, les produits et les services persistent.
-- **Le cycle de vie empêche la propriété orpheline** : Les services orphelins apparaissent lorsque les équipes de construction se dispersent au lancement et que les exploitants héritent de choix non documentés.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Désigner un **propriétaire de service** comptable sur toutes les étapes garantit la continuité depuis le concept initial, à travers des années d'itérations, jusqu'au retrait ordonné.
+
+### Gouverner la plateforme de transport sur les cinq étapes
+
+Pour mettre fin aux livraisons improvisées dans l'urgence, le propriétaire de la plateforme établit une carte légère de cycle de vie couvrant chaque flux actif et chaque fournisseur :
+
+```text
+Transit platform lifecycle governance record:
+- Service Owner:     Passenger Information Service Owner (cross-supplier accountability)
+- Fast loop (weekly): Timetable feeds -> automated schema/rollback check -> Transition -> Live
+- Gated loop (major): Accessibility/supplier contract shifts -> Discover/Design -> full readiness gate
+- Feedback loop:     Support themes + missed-alert logs reviewed bi-weekly into Design backlog
+- Retirement action: Duplicate legacy SMS alert feed scheduled for decommission in Q3 after user notice
+```
+
+Chaque revue trimestrielle contrôle deux indicateurs concrets : si les livraisons hebdomadaires d'horaires sont restées dans les garde-fous automatisés sans repli d'urgence, et si les anciens canaux redondants ont réellement fermé dans les délais au lieu de continuer à consommer des redevances fournisseur.
+
+### Éviter le double écueil des plans figés et de la vitesse sans maîtrise
+
+Les équipes adoptant un cycle de vie itératif tombent fréquemment dans l'une de deux erreurs opposées :
+- **Cycle en cascade déguisé en gouvernance** : Traiter Découvrir, Concevoir, Acquérir/Construire, Transition et Exploiter comme un tunnel unique empêche les enseignements de production découverts six mois après lancement de revenir proprement au backlog de conception. Le terrain bricole alors des contournements sur des formats figés.
+- **Vitesse incontrôlée déguisée en agilité** : Contourner les contrôles de Transition et les tests d'accessibilité sous prétexte « qu'on publie chaque semaine » transforme des itérations rapides en incidents voyageurs récurrents. Réversibilité et gravité doivent dicter l'assurance : validation automatique de schéma et retour arrière en cinq minutes suffisent aux horaires hebdomadaires, tandis que audits d'accessibilité, alignement multi-fournisseurs et changements de contrat exigent des jalons complets.
+
+### Gérer le retrait planifié comme étape à part entière
+
+Laisser tourner indéfiniment d'anciens canaux doublons constitue l'une des fuites de valeur les plus discrètes en exploitation numérique. À l'autorité de transport, conserver un vieux canal d'alerte SMS en parallèle de la plateforme unifiée force l'exploitation à mettre à jour deux systèmes lors de chaque intempérie, double les factures fournisseurs et sème le doute quand deux canaux affichent des horaires contradictoires. Le retrait planifié applique la même discipline que le lancement : vérifier les métriques de migration des usagers, publier des préavis de fermeture, archiver les journaux réglementaires, résilier les licences fournisseurs, s'assurer que les rapports aval n'interrogent plus d'anciens points d'accès et vérifier qu'il ne subsiste aucune dépendance orpheline.
+
+### Différencier des options d'examen proches sur itil-3.1
+
+Les scénarios d'examen sur le cycle de vie opposent des processus linéaires rigides à une gouvernance itérative proportionnée au risque :
+- Rejetez les réponses traitant le cycle de vie comme une ligne droite unique où Découvrir et Concevoir s'arrêtent définitivement le jour du lancement.
+- Rejetez les réponses imposant des comités lourds identiques aux mises à jour routinières réversibles ou supprimant l'assurance sur les évolutions réglementaires à haut risque.
+- Préférez les réponses qui maintiennent une **propriété nominative du cycle de vie** au-delà des projets initiaux, réinjectent les retours d'exploitation réelle dans la conception et pilotent un **retrait ordonné** lorsque la valeur décline.
+
+:::predict Anticipez avant de vérifier : un responsable transport propose de faire passer chaque actualisation hebdomadaire des horaires de bus devant exactement le même comité de gouvernance de 8 semaines que le remplacement d'un fournisseur billettique à plusieurs millions. Quel principe du cycle de vie est enfreint ?
+**Adapter le rythme d'itération au risque et à la réversibilité.** Les mises à jour hebdomadaires d'horaires sont fréquentes, peu risquées et facilement réversibles ; elles relèvent donc d'une boucle itérative rapide et standardisée. L'assurance lourde sur plusieurs semaines doit être réservée aux changements risqués et difficiles à annuler comme l'accessibilité majeure ou les contrats fournisseurs.
+:::
+
+:::warning Idées reçues courantes sur le cycle de vie
+- **Prendre le cycle de vie pour une cascade en un passage** : les preuves d'exploitation réelle bouclent régulièrement vers découverte, conception et construction.
+- **Imposer une vitesse unique à tout changement** : les évolutions réglementaires critiques exigent plus d'assurance que des données routinières réversibles.
+- **Dissoudre la responsabilité à la clôture du projet de lancement** : les services orphelins accumulent du coût caché et ne sont jamais retirés proprement.
+- **Négliger le retrait** : laisser actifs d'anciens canaux doublons gaspille le budget fournisseurs et désoriente les usagers.
+:::
+
+:::exam-lens Points de contrôle de l'objectif itil-3.1 d'ITIL Foundation (Version 5)
+- Situez tout scénario dans l'**étape exacte du cycle de vie** (Découvrir, Concevoir, Acquérir/Construire, Transition, Exploiter/Délivrer/Supporter, Améliorer/Retirer) avant de choisir mesures ou validations.
+- Maîtrisez la **progression itérative** : les étapes se répètent par cycles pilotés par les retours et dimensionnés selon **risque, rapidité de retour et coût de réversibilité**.
+- Maintenez une **propriété nominative du cycle de vie** et des **critères explicites de retrait** rattachés à l'offre bien après la fin des projets initiaux.
+:::

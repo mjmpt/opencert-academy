@@ -1,91 +1,112 @@
 ---
 id: itil-l-1.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: fr
 title: "Relations de service et rôles des parties prenantes"
-summary: "Expliquez les relations de service et les rôles qui portent la responsabilité en leur sein."
+summary: "Expliquez les relations de service et les rôles qui assument la responsabilité en leur sein."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Audit IT clinique après fusion
+Un groupe hospitalier a fusionné trois cliniques régionales au sein d'une organisation de services IT partagée. Six mois plus tard, des super-utilisateurs de clinique contournent toujours le centre de services pour appeler directement leur technicien local favori, la finance demande qui a autorisé un changement risqué de base de données durant le week-end ayant retardé les consultations du lundi, et un fournisseur externe invoque un « retard contractuel » anonyme sans aucune trace écrite. Avant qu'un autre changement du week-end ne perturbe le planning des patients, le directeur des services doit attribuer des **rôles de parties prenantes** clairement responsables au sein de la relation de service.
+:::
 
-Un groupe hospitalier fusionne trois équipes informatique de cliniques en une seule organisation de service. Chaque superutilisateur de clinique appelle toujours un technicien favori, le partenaire financier demande qui a accepté un changement risqué du week-end et un directeur de comptes fournisseur affirme que le responsable de contrat a causé un retard que personne ne peut retracer. La nouvelle direction du service a besoin d'une clarté des rôles qui résiste à la pression : qui fournit, qui consomme, qui parraine, qui approvisionne et qui possède le résultat lorsqu'une décision traverse tous les groupes à la fois.
+## Comment les relations de service relient les rôles dans un flux de valeur
 
-## Ce qu'il faut savoir
+Une **relation de service** est la coopération continue entre un **fournisseur de services** et un **consommateur de services** (souvent soutenue par des équipes internes, des **fournisseurs externes / suppliers** et des **partenaires**) afin de cocréer de la valeur via la fourniture de services, la consommation de services et la gestion des relations.
 
-### Une relation de service relie les rôles dans un même flux
+Des relations saines se gèrent activement comme tout actif organisationnel. Après une fusion telle que le rapprochement des trois cliniques, les anciennes pratiques persistent souvent : des super-utilisateurs contactent encore des numéros directs, des responsables demandent officieusement des ajustements de base le week-end et des prestataires externes s'en tiennent à des clauses matérielles étroites en supposant que quelqu'un d'autre assume la stabilité du planning. Lorsque attentes, autorité de risque et chemins d'escalade restent implicites, les canaux parallèles personnels remplacent les flux officiels et personne ne peut expliquer qui a accepté un risque métier après un incident.
 
-Une relation de service relie un fournisseur de service, un consommateur de service et souvent des fournisseurs et partenaires qui soutiennent l'offre. La valeur circule lorsque chaque rôle accomplit sa part et que l'information voyage entre eux. La relation se gère comme un actif et comme un risque : la confiance et les connaissances grandissent avec une bonne exploitation, tandis que l'opacité et les contournements s'accumulent après négligence. Les échecs de relation apparaissent en général d'abord sous forme de décisions lentes et de preuves manquantes.
+Établir une gouvernance nette des relations résout trois problèmes simultanément :
+1. **Supprime les canaux parallèles de support** : Tous les incidents et changements passent par des circuits enregistrés afin que les perturbations récurrentes deviennent des tendances mesurables plutôt que des faveurs privées.
+2. **Rattache l'acceptation du risque à une responsabilité nommée** : Chaque fois qu'un changement de week-end ou un contournement temporaire introduit un risque opérationnel ou de conformité, un seul rôle responsable l'approuve et le signe.
+3. **Distingue la livraison fournisseur de la propriété du résultat** : Les vendeurs externes répondent de leurs livrables contractuels, tandis que le fournisseur interne répond de l'assemblage d'un environnement de planification clinique sûr et fiable.
 
-Dans un scénario, listez les rôles présents et la contribution que chacun doit. Les contributions manquantes, et non les mauvaises intentions, expliquent la plupart des ruptures de relation.
+## Rôles clés des parties prenantes et limites décisionnelles
 
-### Les rôles des parties prenantes portent des devoirs distincts
+Une même personne peut porter plusieurs casquettes dans une petite clinique, mais consigner par écrit **quel rôle** détient l'autorité pour chaque acte évite les décisions sans traçabilité :
 
-Les consommateurs utilisent le service et jugent les résultats. Les fournisseurs livrent et soutiennent le service. Les approvisionneurs fournissent des biens ou des services selon un accord. Les parrains financent et acceptent la responsabilité au niveau de l'organisation. Les rôles de relation d'affaires traduisent entre le fournisseur et le consommateur, tandis que les responsables de service portent la responsabilité du résultat pour un service précis. Une personne peut tenir plusieurs rôles, mais les confondre par écrit crée des décisions intraçables.
+| Rôle de partie prenante | Devoir principal dans la relation | Limite d'autorité | Confusion fréquente à éviter |
+|---|---|---|---|
+| **Consommateur de service** | Utilise le service, fournit les intrants opérationnels et juge les résultats obtenus | Signale expérience et impact sur les résultats | Supposer que tout consommateur dispose aussi du pouvoir budgétaire |
+| **Fournisseur de service** | Construit, exploite et soutient les capacités du service | Délivre selon les offres et niveaux de service convenus | Supposer que les techniciens peuvent accepter seuls un risque clinique |
+| **Fournisseur externe (Supplier)** | Fournit matériel, logiciel ou support spécialisé sous contrat | Exécute les livrables contractuels définis et signale les défauts | Traiter un prestataire sous contrat comme propriétaire du résultat complet |
+| **Sponsor** | Autorise le budget et porte l'investissement stratégique au niveau exécutif | Approuve le financement et le périmètre stratégique | Attendre du sponsor exécutif qu'il gère le risque opérationnel quotidien |
+| **Propriétaire de service (Service Owner)** | Porte la responsabilité globale du résultat et du risque opérationnel d'un service nommé | Accepte les contournements opérationnels et autorise les arbitrages de risque | Laisser l'acceptation de risque se diluer dans des échanges informels |
+| **Rôle de relation métier** | Traduit entre contraintes du fournisseur et priorités du consommateur | Anime les revues de service, l'alignement de la demande et les plans conjoints d'amélioration | Transformer les revues en séances unilatérales de défense des SLA |
 
-Associez chaque action d'un scénario au rôle autorisé à l'accomplir. Un approvisionneur peut signaler un défaut, mais seul le responsable de service nommé peut accepter un contournement qui modifie le risque du consommateur.
+## Gérer activement des intérêts divergents
 
-### La gestion des relations équilibre des intérêts divergents
+Les différentes parties prenantes optimisent naturellement des priorités distinctes : les fournisseurs protègent l'effort opérationnel et la stabilité, les consommateurs poussent pour des résultats plus rapides avec moins de friction et les sponsors veillent au retour sur investissement. Ces intérêts convergent en partie, mais s'alignent rarement d'eux-mêmes.
 
-Les fournisseurs optimisent la marge et l'effort. Les consommateurs optimisent les résultats et le coût. Les parrains optimisent le retour sur investissement. Ces intérêts se recoupent mais coïncident rarement, donc les relations exigent une gestion active : des revues de service, un dialogue honnête sur la performance et des plans conjoints d'amélioration. La gestion des relations fait remonter le conflit tôt, avant qu'il ne devienne un litige contractuel ou un désengagement silencieux. Dans les relations collaboratives, les parties planifient ensemble et partagent la responsabilité du résultat, ce qui ne fonctionne que lorsque chaque côté peut énoncer ouvertement ses contraintes.
-
-Cherchez les revues, les plans conjoints et une discussion ouverte des contraintes comme des signes de relations gérées. Le silence signifie en général une divergence non gérée.
-
-### La gestion des relations est un travail actif
-
-De bonnes relations exigent des accords explicites, des revues régulières, une escalade honnête et des mesures partagées. Les attentes sur les résultats, les coûts, les risques et le rythme de revue appartiennent à l'enregistrement, et non à la mémoire personnelle. Lorsque les attentes changent, l'enregistrement de la relation change avec elles. Cette gestion active évite le modèle où chaque partie conserve une version privée de la vérité et où les réunions deviennent des négociations sur les faits.
-
-Préférez un rythme de revue court avec une preuve de résultat partagée au théâtre contractuel annuel. De petites corrections fréquentes coûtent moins qu'une découverte annuelle selon laquelle chaque côté entendait une chose différente.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la carte des rôles des cliniques fusionnées et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Rédigez la carte des rôles pour le service de clinique fusionné et mettez-la à l'épreuve sur le changement contesté du week-end.
-
-1. Listez chaque groupe une fois, comme consommateur, fournisseur, approvisionneur, parrain ou responsable de service pour ce service.
-2. Écrivez la contribution que chaque rôle doit chaque mois, y compris l'information et les décisions.
-3. Nommez le responsable de service qui accepte le risque du consommateur pour les changements et les contournements.
-4. Enregistrez qui finance, qui approvisionne et qui doit être consulté avant le travail du week-end.
-5. Fixez le rythme de revue et les mesures de résultat partagées que les deux côtés liront.
-6. Publiez la carte dans l'enregistrement de service et liez-y la décision contestée sur le changement.
+Une **gestion active des relations** fait émerger les tensions tôt grâce à :
+- **Des revues de service courtes et récurrentes** examinant des preuves partagées de résultat plutôt que des cérémonies contractuelles annuelles.
+- **Des enregistrements explicites d'acceptation de risque** nommant le Propriétaire de service ayant validé un contournement ou une fenêtre de changement du week-end.
+- **Des fiches de relation publiées** mises à jour dès qu'évoluent périmètre clinique, contrats ou interlocuteurs clés, mettant fin aux « versions privées de la vérité ».
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+Merged clinic scheduling service role map:
+- Service:        Clinic Workplace & Patient Scheduling Support
+- Consumer:       Regional clinic staff and clinic practice managers
+- Provider:       Merged Hospital IT Service Organization
+- Suppliers:      Network carrier and medical workstation vendor
+- Sponsor:        Chief Operating Officer (authorizes annual funding)
+- Service Owner:  Clinical Systems Service Owner (sole authority to accept operational change risk)
+- Review cadence: Bi-weekly shared outcome review + logged weekend change sign-offs
 ```
 
-La carte met fin au modèle du technicien favori en rendant le parcours responsable visible. Les conversations latérales restent utiles pour les conseils, mais les décisions voyagent par des rôles nommés. La question financière sur le changement du week-end obtient une réponse traçable, car l'acceptation du risque siège dans un rôle plutôt que chez la personne présente dans la salle.
+### Auditer la carte des rôles post-fusion avant le prochain changement du week-end
 
-| Rôle | Contribution centrale | Confusion typique |
-|---|---|---|
-| Consommateur | Utilise le service, juge le résultat | Confondu avec le financeur |
-| Fournisseur | Livre et soutient le service | Confondue avec l'acceptation du risque |
-| Approvisionneur | Fournit les éléments contractuels | Confondue avec le responsable de service |
-| Responsable de service | Possède le résultat et les décisions de risque | Perdue parmi les rôles d'aide |
+Pour prouver que la carte des rôles fonctionne sous contrainte réelle et ne reste pas un schéma mural, le directeur des services réalise trois contrôles opérationnels avant la prochaine fenêtre planifiée de maintenance de base de données :
 
-## Pièges courants
+1. **Contrôle du respect des canaux** : Examinez les deux dernières semaines de tickets cliniques et confirmez que les demandes des super-utilisateurs sont passées par le centre de services plutôt que par les téléphones mobiles de techniciens locaux. Toute demande hors circuit est consignée rétroactivement et réorientée vers l'entrée standard.
+2. **Traçabilité du changement et signature du risque** : Inspectez le prochain ticket de maintenance du week-end pour vérifier que l'impact sur les consultations du lundi matin figure au dossier, que le délai de retour arrière est précisé et que le **Propriétaire des systèmes cliniques** (et non un technicien ou un commercial fournisseur) a signé l'acceptation du risque opérationnel.
+3. **Alignement des frontières fournisseurs** : Vérifiez que le fournisseur de postes médicaux et l'opérateur réseau disposent de contacts d'escalade écrits et d'engagements de réponse liés à l'ordre du jour bimensuel, supprimant l'excuse vague de « retard contractuel ».
 
-- **Laisser les réseaux personnels remplacer les rôles.** Les contacts favoris brisent la supervision et ne laissent aucune preuve.
-- **Confondre approvisionneur et fournisseur.** Les éléments contractuels ne possèdent pas le résultat du consommateur.
-- **Cacher l'acceptation du risque.** Les décisions du week-end exigent un rôle nommé qui a accepté le risque du consommateur.
-- **Garder les attentes non écrites.** Les versions privées de la vérité resurgissent en litiges pendant les incidents.
-- **Revoir seulement une fois par an.** Une dérive lente devient coûteuse avant que la réunion annuelle ne la remarque.
+Lorsque le directeur des opérations (sponsor), les responsables cliniques (consommateurs), le Propriétaire des systèmes cliniques (responsabilité fournisseur) et les vendeurs (suppliers) agissent chacun dans leur mandat défini, la maintenance du week-end cesse de provoquer des surprises le lundi matin.
 
-## Points clés de l'examen
+### Prévenir les trois ruptures relationnelles les plus fréquentes après fusion
 
-- Listez les rôles de fournisseur, de consommateur, d'approvisionneur, de parrain et de responsable avant de juger toute action.
-- Attribuez l'acceptation du risque au rôle de responsable de service, et non au participant le plus bruyant.
-- Traitez les enregistrements de relation comme des actifs gérés, avec un rythme de revue et des mesures partagées.
-- Écartez les décisions par des canaux latéraux lorsque le scénario insiste sur la traçabilité.
+Les organisations de services fusionnées échouent rarement par manque de compétence technique ; elles cèdent lorsque d'anciennes habitudes informelles heurtent la nouvelle gouvernance partagée. Trois garde-fous pratiques comblent aussitôt ces brèches :
+- **Retirer en toute transparence les contournements directs vers les techniciens** : Associez un briefing de 15 minutes en clinique à un formulaire d'urgence en un clic afin que les super-utilisateurs obtiennent une aide officielle plus rapide qu'un appel sur portable privé.
+- **Imposer des journaux de transfert visibles aux fournisseurs** : Exigez du vendeur matériel et de l'opérateur réseau qu'ils consignent chaque horodatage d'intervention et statut d'anomalie dans l'outil partagé de tickets plutôt que dans des fils e-mail privés.
+- **Publier une matrice d'autorité d'une page** : Indiquez clairement quels changements un technicien peut exécuter selon des critères standards préapprobés par rapport aux arbitrages de risque exigeant l'accord écrit du Propriétaire de service.
 
-## Résumé
+### Différencier des options d'examen proches sur itil-1.5
 
-- la carte des rôles des cliniques fusionnées Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Une relation de service relie les rôles dans un même flux** : Une relation de service relie un fournisseur de service, un consommateur de service et souvent des fournisseurs et partenaires qui soutiennent l'offre.
-- **Les rôles des parties prenantes portent des devoirs distincts** : Les consommateurs utilisent le service et jugent les résultats.
-- **La gestion des relations équilibre des intérêts divergents** : Les fournisseurs optimisent la marge et l'effort.
-- **La gestion des relations est un travail actif** : De bonnes relations exigent des accords explicites, des revues régulières, une escalade honnête et des mesures partagées.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Les questions d'examen sur les relations de service vérifient si vous confiez l'autorité au rôle ITIL exact qui la détient :
+- Attribuez **l'autorisation budgétaire et le parrainage stratégique** au **Sponsor**, **l'usage quotidien et le retour d'expérience sur les résultats** aux **Consommateurs**, et **la livraison des composants sous contrat** aux **Fournisseurs externes (Suppliers)**.
+- Attribuez **la responsabilité de bout en bout du résultat et l'acceptation du risque opérationnel** (contournements ou changements risqués) au **Propriétaire de service** nommé, jamais à un vendeur externe ni à un technicien de terrain.
+- Retenez **des revues de service régulières fondées sur des preuves** et **des fiches de relation documentées** plutôt que la confiance informelle, les contacts privilégiés ou des points contractuels uniquement annuels.
+
+:::predict Anticipez avant de vérifier : un vendredi après-midi lors d'une panne, un fournisseur externe de postes de travail propose un contournement temporaire qui contourne la journalisation d'audit normale jusqu'au lundi matin. Le responsable de compte du fournisseur peut-il autoriser ce contournement au nom de l'hôpital ?
+**Non.** Le fournisseur externe peut proposer des options et expliquer l'impact technique, mais **seul le Propriétaire de service interne responsable** (après consultation clinique ou conformité le cas échéant) détient l'autorité d'accepter un risque opérationnel et réglementaire au nom du consommateur.
+:::
+
+:::warning Schémas d'échec dans la gouvernance des relations
+- **S'appuyer sur des circuits parallèles du « technicien favori »** : les faveurs informelles détruisent la visibilité, vident les données de tendance et laissent zéro piste d'audit en cas d'incident.
+- **Laisser l'acceptation de risque anonyme** : changements de week-end et contournements temporaires doivent nommer le rôle responsable ayant accepté l'impact consommateur.
+- **Confondre livrables fournisseur et propriété de service** : les éléments sous contrat soutiennent le service, tandis que le fournisseur interne porte le résultat assemblé.
+- **Tenir des revues uniquement annuelles** : attendre douze mois pour vérifier les attentes laisse les décalages silencieux dégénérer en litiges formels.
+:::
+
+:::exam-lens Points de contrôle de l'objectif itil-1.5 d'ITIL Foundation (Version 5)
+- Identifiez les **rôles exacts de parties prenantes** présents dans un scénario (consommateur, fournisseur, fournisseur externe/supplier, sponsor, propriétaire de service, rôle de relation métier) avant de choisir une action.
+- Attribuez **l'acceptation du risque opérationnel** pour changements et contournements au **Propriétaire de service** nommé, jamais à un contact informel ni à un prestataire externe.
+- Préférez des **revues de service actives et régulières** appuyées sur des dossiers partagés plutôt que des suppositions tacites ou des rituels contractuels annuels.
+:::

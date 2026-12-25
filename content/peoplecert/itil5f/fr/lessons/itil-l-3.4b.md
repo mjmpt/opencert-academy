@@ -1,97 +1,106 @@
 ---
 id: itil-l-3.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: fr
-title: "Activités d'exploitation, de fourniture et de support"
-summary: "Expliquez l'exploitation, la fourniture et le support des services après la transition."
+title: "Activités d'exploitation, de délivrance et de support"
+summary: "Expliquez comment exploiter, délivrer et supporter les services après la transition."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue de crise du service d'eau durant une semaine d'intempéries
+Une régie régionale des eaux gère alertes de fuite, notifications SMS aux habitants et envoi d'équipes terrain sur une même plateforme numérique. Lors d'une semaine de tempête sévère, le trafic d'alertes triple : les serveurs affichent 99,98 % de disponibilité, mais deux files d'envoi non coordonnées déclenchent des interventions en double sur le terrain et des modèles SMS ambigus provoquent une vague d'appels répétés. Expliquer pourquoi un « tableau serveurs 100 % vert » coïncide avec des usagers furieux exige de séparer les activités **Exploiter (Operate)**, **Délivrer (Deliver)** et **Supporter (Support)**.
+:::
 
-Un service des eaux exploite des alertes de fuites, la messagerie aux clients et la coordination des équipes de terrain par une seule plateforme. Pendant une semaine de tempête, le volume d'alertes triple, les modèles de messages perturbent les résidents et les équipes reçoivent des tâches en double de deux files. La plateforme est restée disponible, pourtant les clients ont jugé le service aux visites manquées et aux messages vagues. Le responsable de permanence doit séparer l'exploitation de la plateforme de la fourniture du résultat et du support des personnes qui en dépendent toutes deux.
+## Tracer des frontières nettes : Exploiter vs Délivrer vs Supporter
 
-## Ce qu'il faut savoir
+Dès qu'un service franchit la Transition vers l'usage actif, trois activités opérationnelles distinctes protègent la valeur au quotidien. Chacune porte un objet différent et un jeu spécifique de mesures de performance :
 
-### L'exploitation maintient les capacités en marche
+| Activité en production | Objet sous responsabilité | Question clé | Constat en semaine de tempête |
+|---|---|---|---|
+| **Exploiter (Operate)** | Capacités techniques et infrastructure en fonctionnement | Les composants sont-ils disponibles, sécurisés, patchés et dans leurs seuils de capacité ? | Disponibilité plateforme 99,98 %, réserve de capacité cloud maintenue |
+| **Délivrer (Deliver)** | Remise continue du résultat convenu aux consommateurs | Les résultats exacts arrivent-ils proprement et à temps aux habitants et équipes ? | **Échec** : deux files concurrentes ont envoyé des interventions doublons ; hausse des visites manquées |
+| **Supporter (Support)** | Rétablir et guider les personnes lors d'incidents ou d'incompréhensions | Les habitants et agents touchés sont-ils informés, aidés et dépannés rapidement ? | **Échec** : des modèles SMS flous ont causé appels répétés et longues attentes |
 
-L'exploitation couvre le fonctionnement quotidien des capacités : surveillance, capacité, fiabilité, sécurité et administration courante. Les mesures de disponibilité vivent ici, avec les correctifs, la vérification des sauvegardes et les contrôles de performance des fournisseurs. L'exploitation est nécessaire et souvent invisible lorsqu'elle fonctionne. Ses mesures décrivent la santé de la plateforme, ce qui est une preuve importante mais jamais toute l'histoire du service.
+Voyez pourquoi mélanger ces trois volets masque des dommages concrets : célébrer des indicateurs verts sur **Exploiter** (disponibilité) cache des flux défaillants de **Délivrer** (doublons terrain) et des messages défectueux de **Supporter** (avis confus). Chaque volet réclame aussi ses propres métriques pour que la direction voie les trois nettement en régime normal comme en crise :
+- **Métriques d'Exploiter** : Disponibilité infrastructure, marge d'autoscale cloud, conformité des correctifs sécurité et latence d'envoi de la passerelle SMS externe.
+- **Métriques de Délivrer** : Taux de réparation réussie en première visite, part d'ordres d'intervention sans doublon et respect des délais d'isolement de fuite.
+- **Métriques de Supporter** : Délai jusqu'au premier message clair aux riverains, taux d'abandon téléphonique, volume de rappels de suivi et délai moyen de rétablissement du guidage utilisateur.
 
-Lorsqu'un scénario vante la disponibilité pendant une semaine de mauvais résultat, classez la disponibilité comme une preuve d'exploitation et continuez à chercher à côté une preuve de fourniture et de support.
+Lorsque ces trois groupes d'indicateurs s'affichent côte à côte sur un même tableau de pilotage, une courbe serveur verte ne peut plus masquer des tournées en double ni un centre d'appels débordé.
 
-### La fourniture crée le résultat du consommateur
+## Faire du Support un capteur du cycle de vie plutôt qu'un puits à défauts
 
-La fourniture est la fourniture continue du résultat de service aux consommateurs : des alertes envoyées correctement, des tâches coordonnées une seule fois, des messages compris et des engagements respectés aux heures promises. La fourniture mesure la ponctualité, l'exactitude et l'expérience du résultat dans des conditions normales et de pointe. Les tâches en double et les modèles vagues sont des échecs de fourniture même lorsque les serveurs ronronnent paisiblement en arrière-plan.
+Les équipes support entendent la première vérité honnête sur chaque produit et service. Si tendances d'incidents, appels répétés et bricolages d'équipes restent enfermés dans les KPI d'assistance, **Concevoir** et **Construire** livrent exactement les mêmes défauts à la version suivante. Réduire le support à une file passive contraint les agents à s'excuser plus vite pour le même SMS incompréhensible à chaque épisode orageux.
 
-Jugez la fourniture aux enregistrements de résultat du consommateur, et non au nombre d'activités internes. Des équipes recevant une tâche correcte à temps prouvent plus qu'un tableau de bord plein de contrôles de plateforme verts.
+Les organisations matures câblent un **circuit structuré de remontée** depuis Supporter vers la **Gestion des problèmes** et les backlogs produit :
+- Quantifiez les motifs récurrents (par exemple 420 rappels liés à une formulation SMS ambiguë et 68 interventions doublons issues de deux files d'entrée non fusionnées).
+- Transférez les causes profondes vérifiées (double file et modèles flous) directement vers l'ingénierie et la conception de service avec preuves de tickets et codes postaux affectés.
+- Associez toute solution de contournement (tel le dédoublonnage manuel) à un responsable de correction durable et un sprint cible afin qu'un palliatif temporaire ne devienne pas une charge permanente.
+- Suivez la part de défauts récurrents réellement convertis en correctifs définitifs pour réduire les pannes subies par les usagers plutôt que d'accélérer seulement les excuses.
 
-### Frontières entre exploiter, fournir et soutenir
+## Coordonner les déclencheurs de mode pointe sur les trois activités
 
-Exploiter maintient la capacité en marche : capacité, disponibilité et santé de la plateforme. Fournir met la valeur entre les mains des consommateurs : mise à disposition, réalisation et remise du résultat. Soutenir aide les personnes à réussir et les rétablit lorsque les choses échouent. Confondre ces devoirs produit des erreurs familières, comme des équipes de support réglées pour les tickets pendant que des défauts de fourniture continuent de les créer. Des frontières claires permettent à chaque activité de mesurer ce qu'elle possède : respectivement la santé, la réception du résultat et la qualité de la reprise.
-
-Classez le travail par son objet : la capacité en marche, le résultat du consommateur ou la personne qui a besoin d'aide. Les trois mesures diffèrent.
-
-### Les enseignements du support doivent atteindre la conception
-
-Les équipes de support entendent la première version honnête de chaque service. Lorsque les tickets, les réclamations et les contournements restent dans les mesures du support, la conception et la construction répètent les mêmes défauts dans la publication suivante. Un retour structuré achemine les thèmes récurrents vers la gestion des problèmes et les éléments du backlog produit avec une preuve jointe. Le service desk devient alors un capteur du cycle de vie plutôt qu'un puits pour ses défauts, et les consommateurs ressentent des correctifs au lieu d'explications.
-
-Suivez combien de thèmes de support deviennent des éléments du backlog. Une organisation de support dont les enseignements n'atteignent jamais la conception est une impasse pour l'apprentissage.
-
-### Le support rétablit et guide les personnes
-
-Le support aide les consommateurs à retrouver la valeur lorsque quelque chose échoue ou les perturbe. Il comprend la gestion des incidents, la réalisation des demandes, les indications, les contournements et une communication honnête jusqu'à la résolution. La qualité du support façonne la confiance aussi fortement que l'échec initial. Un message clair pendant une tempête peut préserver la confiance pendant que les équipes de réparation travaillent, ce qui explique pourquoi les modèles de communication appartiennent à la préparation du support.
-
-Dans les scénarios, séparez la correction de la cause technique du soutien aux personnes touchées. La bonne réponse fait souvent les deux, dans cet ordre de visibilité pour le consommateur.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la revue de service de la semaine de tempête et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Menéz la revue de la semaine de tempête entre l'exploitation, la fourniture et le support, puis corrigez la cause des tâches en double.
-
-1. Confirmez les faits d'exploitation : disponibilité, marge de capacité et performance du fournisseur au pic de tempête.
-2. Mesurez les faits de fourniture : exactitude des alertes, taux de tâches en double, plaintes sur la clarté des messages et achèvement des visites.
-3. Revoyez les faits de support : attente de contact, clarté des modèles, mises à jour de résolution et contacts répétés.
-4. Retracez les tâches en double jusqu'aux deux files et attribuez un responsable de file unique avec une règle de fusion.
-5. Réécrivez les modèles aux résidents pour les conditions de tempête, avec une étape suivante simple et des informations de calendrier.
-6. Fixez des déclencheurs de mode de pointe pour que la dotation, les modèles et les règles de file changent ensemble avant la prochaine tempête.
+Tempêtes, échéances fiscales et pics commerciaux saisonniers sollicitent simultanément **Exploiter**, **Délivrer** et **Supporter**. Au lieu d'improviser dans l'urgence, prévoyez des **déclencheurs de mode pointe** convenus d'avance qui basculent les trois activités ensemble :
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+Water utility storm-mode trigger (Alert rate > 2x baseline):
+- Operate:  Verify auto-scaling capacity and supplier SMS gateway throughput
+- Deliver:  Enforce single merged crew dispatch queue with deduplication rule
+- Support:  Activate plain-language storm SMS templates (next step + ETA) + surge call rota
+- Proof:    First-visit repair accuracy holds; repeat status-check calls drop by half
 ```
 
-La revue honore l'exploitation sans la laisser revendiquer tout le verdict. La preuve de fourniture nomme le dommage au consommateur et la preuve de support nomme le dommage à la confiance. Corriger ensemble les files et les modèles montre pourquoi les trois activités exigent un responsable de permanence unique pendant les événements de pointe plutôt que trois rapports séparés.
+### Passer en revue le rétablissement post-tempête sur les trois activités actives
 
-| Activité | Question centrale | Preuve de la semaine de tempête |
-|---|---|---|
-| Exploiter | Les capacités tournent-elles ? | La plateforme est restée disponible |
-| Fournir | Le résultat atteint-il les personnes ? | Tâches en double et visites manquées |
-| Soutenir | Les personnes sont-elles guidées vers la reprise ? | Modèles vagues et appels répétés |
+Une fois l'épisode orageux passé, le propriétaire du service d'eau mène une revue d'exploitation de 45 minutes vérifiant ensemble les trois piliers avant la prochaine alerte météo :
+1. **Contrôle Exploiter** : Confirmez que l'autoscale a absorbé le triple de trafic sans bridage de passerelle SMS ni verrouillage base de données.
+2. **Contrôle Délivrer** : Auditez les journaux de dispatch terrain pour prouver que la règle de dédoublonnage a supprimé les envois doubles et préservé l'achèvement en première visite.
+3. **Contrôle Supporter et remontée** : Vérifiez la baisse des rappels après passage aux SMS clairs avec heure estimée, et confirmez que les deux fiches de cause racine figurent au backlog d'ingénierie avec échéances cibles.
 
-## Pièges courants
+### Empêcher les contournements opérationnels temporaires de devenir une charge permanente
 
-- **Rapporter la disponibilité comme un succès de service.** Les clients jugent les visites et les messages, et non la seule santé des serveurs.
-- **Compter l'activité interne comme de la fourniture.** Des tâches créées deux fois semblent occupées alors que les résultats échouent.
-- **Corriger la technologie sans modèles.** Les résidents ont besoin d'indications pendant que les équipes voyagent vers les réparations.
-- **Exécuter le mode de pointe par habitude.** Les déclencheurs de tempête doivent changer ensemble la dotation, les files et les messages.
-- **Oublier les files en double.** Deux files d'apparence correcte peuvent briser un seul résultat.
+Pendant la tempête, les superviseurs terrain tiennent souvent grâce à un tri manuel sur tableur toutes les deux heures pour éviter que deux équipes ne roulent vers la même canalisation rompue. Ce palliatif protège les habitants le mardi, mais devient une dette organisationnelle risquée s'il survit au retour du beau temps.
 
-## Points clés de l'examen
+En exploitation saine, chaque contournement temporaire déclenche trois suites dans Supporter et Gestion des problèmes :
+1. **Documenter proprement l'erreur connue** : Publiez la marche temporaire de dédoublonnage et la signature du symptôme dans la base de connaissances support afin que chaque vacation applique la même règle durant le développement du correctif.
+2. **Chiffrer la charge humaine cachée** : Consignez les heures de supervision et les retards absorbés sur la semaine pour que les propriétaires produit arbitrent justement la fusion des files face aux demandes de nouvelles fonctions.
+3. **Vérifier la fermeture définitive en production** : Une fois les deux files fusionnées en ingénierie, auditez la prochaine alerte de fortes pluies pour confirmer zéro doublon, vérifier l'envoi unique auprès des équipes et retirer officiellement le tableur manuel des fiches de poste.
 
-- Séparez les mesures d'exploitation, de fourniture et de support dans les revues d'incidents.
-- Jugez la fourniture à la ponctualité, à l'exactitude et à l'expérience du résultat du consommateur.
-- Traitez la qualité de la communication comme un travail de support avec des besoins de préparation.
-- Utilisez des déclencheurs de pointe qui ajustent ensemble l'exploitation, la fourniture et le support.
+### Différencier des options d'examen proches sur itil-3.4b
 
-## Résumé
+Les questions sur Exploiter, Délivrer et Supporter testent votre capacité à distinguer santé technique, remise du résultat et accompagnement humain :
+- Attribuez santé d'infrastructure, capacité, correctifs et surveillance sécurité à **Exploiter**, remise exacte et ponctuelle du résultat au consommateur à **Délivrer**, et rétablissement/guidage des personnes touchées à **Supporter**.
+- Rejetez les choix affirmant qu'un service fonctionne bien uniquement parce que la disponibilité **Exploiter** atteint 99,98 % alors que **Délivrer** échoue ou que les files **Supporter** saturent.
+- Préférez les choix reliant incidents récurrents et contournements de **Supporter** vers **Gestion des problèmes** et backlogs **Concevoir/Construire** sous un Propriétaire de service unique.
 
-- la revue de service de la semaine de tempête Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **L'exploitation maintient les capacités en marche** : L'exploitation couvre le fonctionnement quotidien des capacités : surveillance, capacité, fiabilité, sécurité et administration courante.
-- **La fourniture crée le résultat du consommateur** : La fourniture est la fourniture continue du résultat de service aux consommateurs : des alertes envoyées correctement, des tâches coordonnées une seule fois, des messages compris et des engagements respectés aux heures promises.
-- **Frontières entre exploiter, fournir et soutenir** : Exploiter maintient la capacité en marche : capacité, disponibilité et santé de la plateforme.
-- **Les enseignements du support doivent atteindre la conception** : Les équipes de support entendent la première version honnête de chaque service.
-- **Le support rétablit et guide les personnes** : Le support aide les consommateurs à retrouver la valeur lorsque quelque chose échoue ou les perturbe.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::predict Anticipez avant de vérifier : lors d'une panne hivernale, les ingénieurs rétablissent la base de données principale en 20 minutes, mais la satisfaction client chute car les habitants n'ont reçu aucune nouvelle pendant deux heures et ont saturé le centre d'appels. Quelles deux activités en production ont divergé ?
+**Exploiter** a réussi vite (remise en état technique en 20 minutes), tandis que **Supporter** (et la communication consommateur) a échoué à guider les personnes touchées durant l'incident. Dans ITIL, restaurer les composants techniques et assister les personnes affectées sont deux obligations distinctes qui doivent avancer de pair.
+:::
+
+:::warning Antipatrons en exploitation de production
+- **Présenter la disponibilité serveur comme le succès global du service** : les clients jugent les interventions accomplies et la clarté des avis, non des courbes CPU vertes.
+- **Confondre agitation et délivrance** : envoyer deux équipes sur une même fuite gonfle le volume d'activité tout en dégradant le résultat réel.
+- **Corriger la cause technique sans mettre à jour les messages support** : des consignes limpides préservent la confiance tant que les équipes sont encore en trajet.
+- **Traiter Supporter comme une voie sans issue** : incidents récurrents et contournements doivent alimenter Gestion des problèmes et backlogs de Conception.
+:::
+
+:::exam-lens Points de contrôle exploitation en production de l'objectif itil-3.4 d'ITIL Foundation (Version 5)
+- Séparez **Exploiter** (santé et capacité techniques), **Délivrer** (remise exacte et ponctuelle du résultat consommateur) et **Supporter** (rétablir et guider les personnes face aux incidents et demandes).
+- Évaluez **Délivrer** par l'exactitude et la ponctualité du résultat consommateur, jamais par le volume interne d'activité ni par la seule disponibilité serveur.
+- Acheminez les tendances récurrentes et contournements de **Supporter** vers la **Gestion des problèmes** et les backlogs **Concevoir/Construire** comme intrants permanents du cycle de vie.
+:::

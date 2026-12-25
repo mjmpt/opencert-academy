@@ -1,90 +1,99 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: fr
-title: "Valeur et co-création de valeur"
-summary: "Expliquez la valeur, ses composantes et la manière dont fournisseur et consommateur créent la valeur ensemble."
+title: "Valeur et cocréation de valeur"
+summary: "Expliquez la valeur, ses composantes et la manière dont fournisseur et consommateur cocréent de la valeur."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue mensuelle de reporting
+Une équipe d'analytique a livré un tableau de bord financier conforme à chaque ligne de la spécification d'origine. Trois mois plus tard, les chefs de département continuent d'exporter les chiffres bruts vers des tableurs privés, ajustent les totaux à la main et envoient par e-mail des montants divergents au directeur financier des heures après l'échéance. La réalisation a passé chaque test technique, mais l'organisation n'en retire presque aucune valeur. Votre rôle consiste à diagnostiquer pourquoi le respect du cahier des charges n'a pas produit de valeur et comment fournisseur et consommateur cocréent ou détruisent la valeur en usage réel.
+:::
 
-La responsable d'un service de reporting présente un tableau de bord que l'équipe analytique a construit selon une spécification précise. Les managers exportent toujours les données dans des tableurs, corrigent les totaux à la main et envoient leurs propres versions au directeur financier. La construction répondait à chaque exigence écrite, pourtant le dossier mensuel du conseil arrive en retard et personne ne fait confiance deux fois au même chiffre. La responsable doit expliquer pourquoi une livraison correcte a produit peu de valeur et comment la pratique du consommateur pendant l'usage protège ou détruit le bénéfice que le fournisseur visait.
+## La valeur pèse le bénéfice perçu face au coût et au risque
 
-## Ce qu'il faut savoir
+Dans ITIL Foundation (Version 5), la **valeur** désigne le bénéfice, l'utilité et l'importance perçus d'une chose, évalués en continu face au **coût**, au **risque**, à l'**expérience** et à la **durabilité**. La valeur n'est jamais prouvée par un extrant technique isolé ni par le prix d'une licence :
 
-### La valeur relie bénéfice, coût et risque
+| Composante de la valeur | Contribution du fournisseur | Contribution du consommateur | Ce qui détruit la valeur |
+|---|---|---|---|
+| **Bénéfice (Résultat)** | Capacités fiables, calculs exacts et guidage clair | Appliquer directement le tableau de bord aux décisions ponctuelles de direction | Logiciel exact qui laisse pourtant le dossier de direction en retard et contesté |
+| **Coût** | Construction, licences, hébergement et capacité continue de support | Temps d'apprentissage, saisie des entrées et maintien des pratiques | Licences bon marché annulées par 25 heures/mois de rapprochement manuel caché sur tableur |
+| **Risque** | Maîtrise des défauts, sécurité, disponibilité des données et avis de changement | Soumission ponctuelle des données sources, contrôles convenus et signalement honnête des défauts | Entrées tardives ou non vérifiées générant des totaux contradictoires au comité |
 
-La valeur est le bénéfice perçu d'un résultat, pesé au regard de son coût et de son risque. Le bénéfice concerne ce qui s'améliore pour le consommateur, le coût concerne ce que le consommateur et le fournisseur abandonnent, et le risque concerne ce qui pourrait réduire le bénéfice ou causer un dommage. L'expérience et la durabilité façonnent aussi le jugement, car un bénéfice qui épuise le personnel ou crée une exposition de conformité porte un coût caché. Un prix unique ou un nombre d'usages ne tranche jamais seul la question de la valeur.
+## La valeur est cocréée durant l'usage actif, non livrée à sens unique
 
-Lorsqu'un scénario place une économie à côté de nouveaux contrôles manuels, lisez les deux côtés. La bonne réponse compare le bénéfice net dans l'usage réel, et non la seule économie annoncée.
+On parlait autrefois de l'informatique qui « livre de la valeur » comme si un fournisseur remettait un colis fermé par-dessus un comptoir. La gestion moderne des services reconnaît la **cocréation de valeur** : la valeur n'émerge que lorsque le **fournisseur** et le **consommateur** assument tous deux leur rôle lors de l'usage réel du service.
 
-### La valeur est co-créée pendant l'usage
+- Le **fournisseur** apporte des capacités de plateforme fiables, des règles de calcul transparentes, des définitions de données documentées et un support réactif en semaine de clôture.
+- Le **consommateur** apporte des données d'entrée propres et ponctuelles, suit les procédures opérationnelles convenues, participe aux vérifications brèves de préparation et signale les écarts au lieu de les contourner en silence.
 
-La co-création de valeur signifie que le fournisseur et le consommateur contribuent ensemble pendant l'usage du service. Le fournisseur fournit des capacités, de la qualité et des indications. Le consommateur les applique correctement, fournit des données ponctuelles, suit les étapes convenues et signale honnêtement les problèmes. Si l'une des deux parties retient sa contribution, la valeur baisse alors même que la plateforme reste en ligne. La co-création est donc un devoir de gestion, et non un slogan : chaque partie a besoin d'attentes claires et de boucles de retour.
+Si l'équipe d'analytique publie un tableau de bord irréprochable tandis que les responsables régionaux transmettent des écritures tardives et refusent d'harmoniser les définitions, la valeur s'effondre. De même, si les responsables remettent des données exactes à temps mais que des formules opaques imposent une double vérification manuelle, la valeur s'effondre aussi. Les deux parties participent au résultat.
 
-Cherchez les actions du consommateur dans le scénario, comme la qualité de la saisie de données ou l'usage de la formation. Les options qui attribuent toute la responsabilité au fournisseur manquent en général le point de co-création que la question teste.
+Voyez comment la cocréation transforme les revues d'incidents et d'amélioration. Au lieu de demander uniquement « l'IT a-t-elle respecté la spécification ? », la revue mensuelle conjointe pose trois questions opérationnelles :
+1. **Les capacités et consignes du fournisseur correspondaient-elles au flux réel de clôture ?** Vérifiez si les règles d'arrondi à l'export et la traçabilité des formules apparaissent directement dans le tableau de bord plutôt qu'enfouies dans des notes techniques.
+2. **Les entrées du consommateur sont-elles arrivées complètes et à l'heure ?** Contrôlez si les chefs de service ont respecté la coupure T-2 et utilisé les codes analytiques partagés au lieu d'envoyer des corrections manuelles tardives.
+3. **Où la confiance s'est-elle rompue entre les deux camps ?** Chaque tableur privé exporté depuis le tableau de bord marque l'endroit exact où la clarté du fournisseur ou la discipline du consommateur a cédé.
 
-### La valeur se juge dans le temps, et non au lancement
+## La valeur s'érode dans le temps et ne se prouve pas par les connexions
 
-Les évaluations de valeur expirent. Un service qui créait de la valeur au lancement peut la détruire plus tard, à mesure que les besoins des utilisateurs changent, que les contournements se répandent ou que la fiabilité décline. La co-création exige donc une réévaluation périodique au regard des résultats, des coûts et des risques actuels, et non un dossier d'affaires ponctuel. Les arbitrages bougent aussi : une utilité supplémentaire achetée avec une garantie fragile peut sembler bonne dans une liste de fonctions et mauvaise après une année de pannes. Une revue continue de la valeur, avec des preuves de résultat fraîches, maintient l'honnêteté du jugement initial.
+La valeur est dynamique, jamais figée. Une offre très créatrice de valeur au lancement peut perdre discrètement sa pertinence en un an lorsque règles métier, exigences de conformité ou pratiques évoluent. Deux erreurs de mesure faussent fréquemment les revues de valeur :
 
-Demandez quand le jugement de valeur a été testé pour la dernière fois au regard de résultats réels. Les anciennes affirmations de valeur sont des hypothèses, et non des faits.
-
-### L'usage sans résultat est une preuve faible
-
-Un usage élevé peut montrer une dépendance, une obligation ou l'absence de choix. La valeur apparaît lorsque les résultats s'améliorent de façon fiable et que le consommateur continue de choisir ce parcours sous une pression normale. Le comportement des managers est révélateur ici : des tableurs privés après le lancement d'un tableau de bord signalent que la confiance, le calendrier ou l'adéquation manque. Traitez les contournements comme une preuve de valeur et enquêtez sur la pratique du consommateur ou les indications du fournisseur à changer pour les supprimer.
-
-Associez les chiffres d'usage aux preuves de résultat et d'expérience. Une hausse des connexions à côté d'un dossier du conseil en retard est un avertissement, et la bonne réponse améliore la pratique conjointe plutôt que de célébrer le nombre de connexions.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la revue de valeur du reporting et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Menez une revue de valeur pour le service de reporting qui sépare la qualité de construction du bénéfice réalisé.
-
-1. Reformulez le résultat du consommateur en une phrase, y compris les exigences de délai et de confiance.
-2. Listez les contributions du fournisseur : qualité des données, indications, réactivité du support et avis de changement.
-3. Listez les contributions du consommateur : intrants ponctuels, contrôles convenus et signalements honnêtes de défauts.
-4. Comparez le coût et le risque des deux côtés, y compris le temps de correction manuelle et l'exposition aux chiffres erronés.
-5. Choisissez un contournement à retirer par des changements conjoints, avec un responsable de chaque côté et une date.
-6. Remesurez après un cycle mensuel, en utilisant la ponctualité du résultat et le retrait des tableurs comme preuve.
+1. **Prendre le dossier d'affaires du lancement pour un acquis permanent** : les besoins évoluent, la réglementation change et la fiabilité dérive. La valeur doit être réévaluée régulièrement face aux résultats, coûts et risques actuels plutôt que supposée d'après une présentation vieille de deux ans.
+2. **Assimiler un fort volume de connexions à une forte valeur** : les outils internes obligatoires génèrent un trafic élevé même quand les équipes s'en méfient. Une hausse des connexions doublée de tableurs privés parallèles révèle un **usage captif**, non une création saine de valeur.
+3. **Ignorer le travail manuel caché du consommateur dans le calcul des coûts** : licences logicielles et factures cloud figurent nettement sur les lignes IT, alors que 25 heures mensuelles de ressaisie et réconciliation par des contrôleurs financiers restent noyées dans la masse salariale des services. Une gouvernance fidèle additionne effort fournisseur et effort consommateur pour juger du bénéfice net.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Reporting value diagnostic (shared provider + consumer record):
+- Target outcome:       One trusted monthly board pack delivered on schedule
+- Provider actions:     Publish formula lineage, fix export rounding, staff close-week support
+- Consumer actions:     Enforce T-2 input cutoff, retire private adjustment spreadsheets
+- Proof of value:       Zero conflicting totals and zero parallel spreadsheet packs for 2 cycles
 ```
 
-La revue déplace le blâme vers une liste de pratiques conjointes. La qualité de construction compte toujours, mais elle n'est qu'une contribution. Le retrait du tableur devient le point de preuve partagé, car il montre que les consommateurs font confiance au parcours sous une pression réelle et que le fournisseur a supprimé la raison du contournement.
+### Combler l'écart de valeur lors de la revue mensuelle de reporting
 
-| Élément de valeur | Côté fournisseur | Côté consommateur |
-|---|---|---|
-| Bénéfice | Capacité fiable et indications | Application correcte aux décisions |
-| Coût | Effort de construction et de support | Temps du personnel et habitudes changées |
-| Risque | Défauts et retard du fournisseur | Intrants tardifs ou de mauvaise qualité |
+Pour passer de la simple conformité aux spécifications à une valeur vérifiée, le propriétaire du service d'analytique et le directeur financier conduisent un réajustement conjoint sur deux cycles consigné dans le diagnostic ci-dessus :
 
-## Pièges courants
+- **Semaine 1 (Transparence et correction d'arrondi)** : Le fournisseur publie la traçabilité cliquable des formules à côté de chaque indicateur du comité et corrige l'écart d'arrondi d'export CSV qui provoquait des retouches manuelles. Chaque KPI affiche désormais sa table source du grand livre, l'horodatage d'actualisation et la règle d'arrondi en infobulle afin que les responsables cessent de douter d'un sous-total.
+- **Semaine 2 (Discipline des entrées)** : La finance impose la coupure T-2 aux responsables régionaux et signale visiblement les écritures tardives pour qu'une donnée source manquante ne soit plus prise pour un bogue de l'outil. Un analyste financier nommé vérifie les tables de correspondance des centres de coûts avant l'ouverture de la clôture afin d'obtenir des codes normalisés plutôt que du texte libre.
+- **Points de contrôle Mois 1 et Mois 2** : Les deux parties comparent les totaux du dossier final aux chiffres officiels du grand livre et confirment le retrait des tableurs parallèles d'ajustement. Le fournisseur suit aussi ses délais de réponse pendant la clôture tandis que la finance mesure les heures de réconciliation économisées. Ce n'est qu'après deux clôtures propres consécutives sans retraitement manuel que le propriétaire annonce le rétablissement de la valeur.
 
-- **Assimiler livraison et valeur.** Respecter une spécification peut laisser le résultat en retard et sans confiance.
-- **Célébrer le seul usage.** Les connexions peuvent montrer une obligation alors que des tableurs privés montrent une perte de confiance.
-- **Blâmer seulement le fournisseur.** Des intrants tardifs du consommateur peuvent détruire la valeur d'une plateforme saine.
-- **Ignorer le coût du consommateur.** Le temps de correction manuelle est un prix réel même lorsque les licences sont bon marché.
-- **Sauter la boucle de retour.** Sans revue conjointe, chaque côté répète le comportement qui cause le contournement.
+### Différencier des options d'examen proches sur itil-1.4
 
-## Points clés de l'examen
+Les questions sur la valeur et sa cocréation opposent souvent la livraison IT unilatérale traditionnelle à la responsabilité partagée moderne. Utilisez ces repères pour écarter les distracteurs :
+- Rejetez les choix affirmant que le rôle du fournisseur s'achève dès que le logiciel répond à la spécification fonctionnelle initiale ; la valeur se juge aux résultats du consommateur en usage actif.
+- Rejetez les choix utilisant connexions, pages vues ou économies brutes de licence comme preuve autonome de valeur sans peser retravail manuel, risque et expérience.
+- Préférez les choix qui associent **actions explicites du fournisseur** et **responsabilités explicites du consommateur** sous une cible commune de résultat.
 
-- Pesez le bénéfice au regard du coût et du risque des deux côtés de la relation.
-- Identifiez les contributions du fournisseur et du consommateur avant d'attribuer la faute.
-- Traitez les contournements comme une preuve sur la valeur réalisée, et non comme de l'entêtement des utilisateurs.
-- Exigez une preuve de résultat sous une pression normale, et non l'enthousiasme du jour du lancement.
+:::predict Anticipez avant de vérifier : un nouvel outil de notes de frais affiche 98 % d'adoption de connexion et réduit la dépense de licence de 15 %, mais les comptables passent désormais 40 heures supplémentaires par mois à corriger des justificatifs mal classés parce que les employés jugent les écrans confus. La valeur totale a-t-elle clairement augmenté ?
+**Non.** La baisse du coût de licence et l'adoption contrainte ne sont que des indicateurs partiels. En pesant le coût caché du retravail manuel consommateur, les retards de validation et la mauvaise expérience face à l'économie de licence, la valeur nette a probablement reculé tant que guidage et usage ne progressent pas ensemble.
+:::
 
-## Résumé
+:::warning Antipatrons courants d'évaluation de la valeur
+- **Confondre respect de la spécification et valeur** : livrer chaque fonctionnalité demandée dans les temps crée une valeur nulle si les consommateurs ne peuvent pas se fier au résultat.
+- **Imputer 100 % de la responsabilité au fournisseur** : négliger la qualité des données d'entrée, les délais et les pratiques du consommateur brise la cocréation.
+- **Dissimuler les coûts humains du consommateur** : les corrections manuelles sur tableur constituent de vrais coûts organisationnels même absentes des factures IT.
+- **Célébrer des métriques d'usage obligatoire** : associez toujours les volumes d'usage à la ponctualité des résultats, aux taux d'erreur et à la suppression des contournements.
+:::
 
-- la revue de valeur du reporting Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La valeur relie bénéfice, coût et risque** : La valeur est le bénéfice perçu d'un résultat, pesé au regard de son coût et de son risque.
-- **La valeur est co-créée pendant l'usage** : La co-création de valeur signifie que le fournisseur et le consommateur contribuent ensemble pendant l'usage du service.
-- **La valeur se juge dans le temps, et non au lancement** : Les évaluations de valeur expirent.
-- **L'usage sans résultat est une preuve faible** : Un usage élevé peut montrer une dépendance, une obligation ou l'absence de choix.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::exam-lens Points de contrôle de l'objectif itil-1.4 d'ITIL Foundation (Version 5)
+- Évaluez la **valeur** en mettant en balance **bénéfice/résultat** perçu, **coût**, **risque** et **expérience** côté fournisseur comme côté consommateur.
+- Identifiez explicitement la **cocréation de valeur** : recherchez les contributions actives exigées à la fois du fournisseur et du consommateur durant l'usage réel.
+- Rejetez les réponses traitant la livraison technique initiale ou le volume brut de connexions comme preuve suffisante de valeur durable.
+:::

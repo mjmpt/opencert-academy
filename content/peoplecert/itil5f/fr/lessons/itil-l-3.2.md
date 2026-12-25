@@ -1,97 +1,112 @@
 ---
 id: itil-l-3.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.2]
 lang: fr
 title: "Activités de découverte et de conception"
-summary: "Expliquez la découverte de la demande et la conception de produits et de services adaptés aux résultats."
+summary: "Expliquez comment découvrir la demande et concevoir des produits et des services adaptés aux résultats."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Note préalable aux achats du portail municipal des autorisations
+Une municipalité souhaite réunir six anciens sites d'autorisations d'urbanisme et de voirie, quatre boîtes mail partagées et une ligne téléphonique saturée au sein d'un portail citoyen unique. Un éditeur remet en 48 heures un devis séduisant, mais le service juridique avertit que les délais légaux d'instruction varient fortement selon la demande et les agents d'accueil signalent de fortes pointes après les élections locales. Avant de signer le moindre contrat d'achat, les activités de **Découvrir** et **Concevoir** doivent prouver la demande réelle, qualifier la fiabilité des preuves et figer contraintes et exclusions de périmètre.
+:::
 
-Un conseil municipal veut un portail unique pour les permis après que les résidents ont utilisé six sites web, des boîtes de messagerie et une file téléphonique pour des licences courantes. Les développeurs citent un prix de construction en quelques jours, tandis que les équipes métiers avertissent que les règles légales diffèrent selon le type de permis et que le personnel de première ligne attend des pics de demande après les élections. Le parrain demande ce que la découverte et la conception doivent trancher avant l'approvisionnement, afin que le conseil n'achète pas un élégant système de formulaires qui casse à la première échéance légale qu'il rencontre.
+## Découvrir : prouver le problème, la demande et la solidité des preuves
 
-## Ce qu'il faut savoir
+**Découvrir** répond à la question « quel problème réel de consommateur vaut la peine d'être résolu, pour qui et sous quelles contraintes ? » avant que quiconque ne chiffre un logiciel ou ne choisisse un fournisseur. Une découverte rigoureuse rassemble des faits opérationnels solides plutôt qu'une seule anecdote frappante de direction :
 
-### La découverte prouve le problème et la demande
+- **Volume de demande et d'échecs** : 12 mois d'historique de dossiers, pointes saisonnières, abandons en attente téléphonique et taux de reprise par catégorie d'autorisation.
+- **Contournements observés sur le terrain** : immersion aux côtés des agents en semaine de pointe pour repérer les exceptions légales cachées et les tableurs informels.
+- **Contraintes dures** : délais légaux d'instruction, obligations d'accessibilité, durées de conservation des données et limites réalistes d'effectifs.
 
-La découverte identifie le problème du consommateur, les groupes touchés, le coût actuel et la difficulté, et le résultat qui mérite un financement. Les preuves comprennent les volumes, la demande d'échec, les contraintes légales, les contournements du personnel et la recherche auprès des utilisateurs. La découverte teste aussi si la demande est réelle, récurrente et correctement dimensionnée. Sauter la découverte produit des constructions confiantes pour des problèmes inventés, c'est pourquoi les scénarios d'examen placent une demande floue tôt dans le cycle de vie.
+Point décisif, une découverte disciplinée **qualifie le niveau de preuve** et consigne ce qui reste incertain. La conception s'engage fermement là où les faits sont établis (délais légaux validés par les juristes) et garde de la souplesse là où l'incertitude demeure (vitesse à laquelle les habitants basculeront du téléphone vers le formulaire en ligne). Attribuer des niveaux de confiance, par exemple Élevé pour les obligations légales vérifiées, Moyen pour la répartition historique des canaux et Faible pour les projections d'adoption, empêche des hypothèses non vérifiées de se figer en clauses contractuelles rigides.
 
-Dans un scénario, cherchez la preuve recueillie avant tout discours de solution. Les volumes, les causes d'erreurs et les devoirs légaux relèvent de la découverte. Les écrans et les fournisseurs viennent plus tard.
+Constatez comment l'omission de Découvrir crée des surcoûts majeurs sur le portail municipal :
+- Un vendeur chiffrant en 48 heures tarifie le parcours idéal en ignorant six compteurs légaux distincts entre permis de construire, manifestations et stationnement.
+- Sans observation des agents après les élections, les concepteurs manquent les vérifications manuelles d'exception menées sur les dossiers patrimoniaux incomplets.
+- Sans tester tôt les lecteurs d'écran, les défauts d'accessibilité apparaissent seulement en recette finale, quand refondre l'interface coûte dix fois plus cher.
 
-### La conception adapte résultat, contexte et contraintes
+## Concevoir : façonner l'offre entière, pas seulement les maquettes d'écran
 
-La conception transforme le problème découvert en une forme d'offre : résultats, périmètre, interactions, rôles, besoins d'information, intrants des partenaires et mesures. Une bonne conception respecte à la fois la loi, l'accessibilité, la réalité de la dotation et les limites des fournisseurs. Elle décide aussi ce qui ne sera pas offert, ce qui protège le périmètre pendant la construction. La conception n'est pas un décor ni un simple polissage d'interface ; c'est l'enregistrement de décision que les constructeurs et les exploitants héritent.
+**Concevoir** traduit les constats validés de découverte en plan d'action couvrant les quatre dimensions. Les maquettes d'écran ne représentent qu'une fraction de la conception ; un dossier complet de décision de conception fixe :
 
-Mettez à l'épreuve les affirmations de conception en demandant quelles contraintes ont été honorées et quelles exclusions ont été écrites. Une conception sans exclusions et sans modèle d'exploitation grandira pendant la construction.
+| Domaine de conception | Ce qu'il tranche avant l'achat | Défaillance tardive évitée |
+|---|---|---|
+| **Résultats et exclusions de périmètre** | Familles exactes d'autorisations incluses, exclusions explicites et résultats ciblés pour les habitants | Dérive incontrôlée du périmètre en milieu de développement |
+| **Contraintes légales et d'accessibilité** | Compteurs réglementaires obligatoires, traces d'audit et conformité aux aides techniques | Lancement d'un portail esthétique qui manque les délais légaux ou échoue à l'audit d'accessibilité |
+| **Modèle opératoire et rôles** | Transferts des agents d'accueil, responsables d'escalade, renforts en période de pointe et limites fournisseurs | Construction d'un logiciel sans effectifs ni formation pour l'exploiter |
+| **Prototypes des parcours difficiles** | Prototypes légers testés avec de vrais habitants et agents sur les deux flux les plus complexes | Découverte de cas limites impossibles après avoir dépensé tout le budget de build |
 
-### La qualité de la preuve conditionne le passage de la découverte à la conception
+### Prototyper d'abord les parcours les plus ardus
 
-La découverte produit des conclusions de qualité inégale. Les entretiens, les données de tickets et les contournements observés portent un poids différent, et une conception bâtie sur une preuve mince hérite de cette minceur. Une étape de découverte disciplinée note sa preuve, énonce les niveaux de confiance et enregistre ce qui reste inconnu. La conception s'engage alors fermement là où la preuve est forte et garde des options ouvertes là où elle est faible. Cette notation évite l'échec courant où une anecdote vivante lance une construction coûteuse.
+Les équipes perdent souvent leurs premières semaines de conception à polir les écrans de connexion et fiches simples tout en repoussant les exceptions légales complexes à la fin. Une conception solide inverse cet ordre : réalisez des prototypes cliquables simples des deux parcours les plus difficiles, notamment les autorisations multi-acteurs d'événements à règles sonores croisées et les renouvellements d'enseignes commerciales après élection, et observez de vrais résidents et agents d'accueil les parcourir avec lecteur d'écran actif. Voir cinq usagers bloquer sur une question réglementaire ambiguë révèle davantage en deux après-midis qu'un cahier des charges de 60 pages relu en salle.
 
-Vérifiez si les livrables de découverte énoncent la force de la preuve et les inconnues. La conception doit hériter des niveaux de confiance, et pas seulement des conclusions.
+## Maintenir la découverte ouverte après validation du design
 
-### La découverte continue après la conception
+Découvrir ne s'arrête pas net le jour où un dossier de conception est signé. Les premiers prototypes, contraintes techniques des prestataires et premiers tickets en production mettent invariablement au jour des détails de demande manqués lors des entretiens initiaux. Traiter la découverte comme un **canal continu de retour** permet d'ajuster à bas coût tant que les changements sont modestes, au lieu de défendre des hypothèses erronées jusqu'à l'échec du lancement.
 
-Comprendre la demande n'est pas une phase qui se termine lorsque la conception commence. Les réactions aux prototypes, les contraintes de construction et le début de l'exploitation révèlent tous des détails de demande que la découverte a manqués. Traiter la découverte comme un réseau permanent de capteurs, alimenté par les thèmes de support et les mesures de résultat, garde la conception honnête à mesure que le réel arrive. Les équipes qui ferment la découverte tôt défendent leurs premières hypothèses. Les équipes qui continuent d'écouter révisent à bas prix, pendant que la révision reste possible.
-
-Gardez les canaux de découverte ouverts après la validation de la conception. Une preuve tardive de demande est normale, et le cycle de vie a des boucles prévues pour elle.
-
-### L'implication des parties prenantes améliore les deux étapes
-
-Les consommateurs, le personnel de première ligne, les responsables de risque et les fournisseurs révèlent des faits que les documents cachent. Les ateliers, l'observation du travail, les prototypes et les données de pilote font remonter les cas limites pendant que le changement coûte peu. L'implication doit être structurée, avec des décisions enregistrées et un désaccord conservé, sinon la voix la plus bruyante devient la conception. La découverte et la conception exigent donc une facilitation et une discipline de preuve, et pas seulement de l'enthousiasme et des notes adhésives.
-
-Choisissez les options qui impliquent tôt les rôles touchés et enregistrent leur preuve. Une consultation tardive après l'approvisionnement fonctionne en général comme une annonce, et non comme une conception.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour le sprint de découverte et de conception des permis et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Menéez la découverte et la conception du portail de permis comme un sprint de preuve pré-approvisionnement.
-
-1. Recueillez douze mois de volumes, d'erreurs, de demande téléphonique et de performance aux échéances légales par type de permis.
-2. Observez le personnel de première ligne pendant les semaines de pointe et enregistrez les contournements informels avec leurs causes.
-3. Interrogez résidents, entreprises, personnel juridique et spécialistes d'accessibilité sur les exigences de résultat.
-4. Rédigez le périmètre de l'offre avec inclusions, exclusions et contrôles légaux pour chaque famille de permis.
-5. Prototypez les deux parcours les plus difficiles et testez-les avec de vrais utilisateurs et le personnel avant l'approvisionnement.
-6. Publiez l'enregistrement de décision de conception avec mesures, responsables et risques non résolus pour le parrain.
+De même, impliquez **tôt** habitants, agents de guichet, juristes et spécialistes de l'accessibilité et consignez les avis divergents au relevé de décision. Consulter les équipes concernées *après* la signature du marché transforme la concertation en simple annonce unilatérale.
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+Pre-procurement Discover & Design decision record:
+- Discovery evidence:  12-month permit volumes, failure causes, post-election peak profile
+- Evidence confidence: High on statutory deadlines (legal verified); Medium on online shift rate
+- Design boundaries:   Building, event, and parking permits IN; heritage appeals OUT (phase 2)
+- Prototype proof:     2 hardest permit flows tested with residents, clerks, and screen readers
+- Gate to Acquire:     Named owner, operating model, accessibility pass, and unresolved risks logged
 ```
 
-Le sprint renverse l'habitude du devis d'abord. L'approvisionnement chiffre alors une offre définie au lieu d'une devination. Les contournements du personnel de première ligne deviennent des intrants de conception, ce qui protège la construction contre leur redécouverte pendant la transition. Le parrain peut financer les conclusions de découverte avec confiance, car chaque affirmation remonte à une demande observée ou à un devoir.
+### Franchir le jalon préalable aux achats vers Acquérir et Construire
 
-| Activité | Livrable clé | Échec tardif évité |
-|---|---|---|
-| Découvrir | Problème, demande, contraintes | Construire pour un besoin inventé |
-| Concevoir | Forme et frontières de l'offre | Croissance du périmètre pendant la construction |
-| Prototyper | Parcours difficiles testés | Surprises aux échéances légales |
+Avant que la ville ne publie l'appel d'offres ou ne signe un contrat de réalisation, le propriétaire de service contrôle quatre points concrets face au dossier ci-dessus :
+1. **Périmètre vérifié** : Permis de construire, manifestations et stationnement entrent dans le périmètre avec leurs compteurs légaux documentés, tandis que les recours patrimoniaux figurent explicitement dans les exclusions de phase deux.
+2. **Hypothèses qualifiées par preuve** : Toute estimation incertaine de volume (telle la part d'appels téléphoniques basculant vers le web) porte un indice de confiance Moyen et une marge souple de licences ou de support.
+3. **Modèle opératoire signé** : Responsables d'accueil, juristes conformité et support ont validé la couverture en semaine de pointe et les circuits d'exception.
+4. **Journal des réserves et risques** : Les réserves en suspens d'agents ou de testeurs d'accessibilité restent consignées avec propriétaires nommés au lieu d'être lissées pour profiter d'une remise fournisseur valable jusqu'à vendredi.
 
-## Pièges courants
+### Relier les choix de Découvrir et Concevoir aux résultats mesurables
 
-- **Chiffrer une construction avant la découverte.** Un prix précis pour le mauvais problème reste un gaspillage.
-- **Concevoir seulement des écrans.** Les rôles, la loi, les données et les partenaires décident du succès autant que les interfaces.
-- **Consulter après l'approvisionnement.** Une implication tardive annonce les décisions au lieu de les améliorer.
-- **Ignorer les contournements.** Les raccourcis du personnel encodent souvent des contraintes réelles que la conception doit honorer.
-- **Sauter les exclusions.** Un périmètre sans limites garantit un effort de construction et des délais contestés.
+Avant d'ouvrir l'étape Acquérir et Construire, l'équipe du portail municipal traduit ses décisions de conception en métriques de référence précises afin que construction et transition sachent mesurer la réussite :
+- **Respect des délais légaux** : Zéro échéance réglementaire dépassée sur les familles construction, événements et stationnement pendant les pointes post-électorales.
+- **Complétude dès le premier dépôt** : Baisse des dossiers incomplets (aujourd'hui source de reprises en guichet) grâce aux aides de saisie validées sur prototype.
+- **Validation d'accès assisté** : Achèvement confirmé au lecteur d'écran et au clavier seul sur les deux parcours les plus ardus avant rédaction du cahier des charges définitif.
 
-## Points clés de l'examen
+### Différencier des options d'examen proches sur itil-3.2
 
-- Placez la preuve de demande avant la sélection de solution dans les questions de découverte.
-- Jugez la conception sur les résultats, les contraintes, les frontières et le modèle d'exploitation ensemble.
-- Impliquez tôt les rôles touchés et conservez le désaccord dans l'enregistrement.
-- Utilisez des prototypes pour les parcours difficiles avant d'engager des fonds d'approvisionnement.
+Les questions sur Découvrir et Concevoir évaluent la discipline de séquence et la netteté de périmètre. Appliquez trois filtres lors du choix :
+- Placez **Découvrir** (preuves de demande, contournements, contraintes légales, qualification des preuves) strictement avant tout chiffrage ferme ou engagement fournisseur.
+- Rejetez les réponses réduisant **Concevoir** à des maquettes d'écran ; exigez rôles opératoires, obligations légales/accessibilité, métriques et **exclusions explicites de périmètre**.
+- Préférez les réponses impliquant habitants, agents terrain et spécialistes **avant** la signature contractuelle et maintenant les boucles de découverte ouvertes en exploitation.
 
-## Résumé
+:::predict Anticipez avant de vérifier : un éditeur propose 20 % de remise si la ville signe ce vendredi un marché à périmètre figé avant d'observer les agents de guichet ou de vérifier les délais légaux propres à chaque permis. Pourquoi le sponsor doit-il suspendre l'achat ?
+**Chiffrer et signer une réalisation avant Découvrir et Concevoir enferme la ville dans le prix d'un problème non vérifié.** Les délais réglementaires cachés, exigences d'accessibilité et contraintes d'accueil en pointe ressurgiront en cours de projet sous forme d'avenants coûteux ou d'un portail non conforme dès le premier jour.
+:::
 
-- le sprint de découverte et de conception des permis Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La découverte prouve le problème et la demande** : La découverte identifie le problème du consommateur, les groupes touchés, le coût actuel et la difficulté, et le résultat qui mérite un financement.
-- **La conception adapte résultat, contexte et contraintes** : La conception transforme le problème découvert en une forme d'offre : résultats, périmètre, interactions, rôles, besoins d'information, intrants des partenaires et mesures.
-- **La qualité de la preuve conditionne le passage de la découverte à la conception** : La découverte produit des conclusions de qualité inégale.
-- **La découverte continue après la conception** : Comprendre la demande n'est pas une phase qui se termine lorsque la conception commence.
-- **L'implication des parties prenantes améliore les deux étapes** : Les consommateurs, le personnel de première ligne, les responsables de risque et les fournisseurs révèlent des faits que les documents cachent.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::warning Pièges fréquents de Découvrir et Concevoir
+- **Passer directement aux devis fournisseurs** : un prix exact sur le mauvais périmètre reste une dépense gâchée.
+- **Réduire la conception à la finition graphique** : de belles interfaces ne remplacent ni conformité légale, ni rôles, ni capacité opératoire, ni exclusions.
+- **Prendre une anecdote frappante pour une demande validée** : qualifiez la fiabilité des preuves et consignez explicitement ce qui reste inconnu.
+- **Oublier les exclusions explicites de périmètre** : sans frontières écrites, chaque partie prenante suppose son cas particulier inclus.
+- **Consulter le terrain après signature du contrat** : une consultation tardive annonce des faits accomplis au lieu de détecter les défauts à moindre coût.
+:::
+
+:::exam-lens Points de contrôle de l'objectif itil-3.2 d'ITIL Foundation (Version 5)
+- Situez les **preuves de demande, volume, contournements et contraintes (Découvrir)** strictement avant tarification ou sélection fournisseur.
+- Jugez la complétude de **Concevoir** sur résultats, rôles opératoires, contraintes légales/accessibilité, mesures et **exclusions explicites**, jamais sur les seuls écrans.
+- Impliquez tôt consommateurs, équipes terrain et spécialistes, prototypez d'abord les flux difficiles et gardez les retours de découverte ouverts vers la construction et l'exploitation.
+:::

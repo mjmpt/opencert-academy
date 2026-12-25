@@ -1,85 +1,214 @@
 ---
 id: itil-l-1.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
 lang: fr
 title: "Concepts de gestion des produits et des services"
-summary: "Définissez produit, service et gestion des produits et des services en termes opérationnels simples."
+summary: "Définissez produit, service et gestion des produits et des services en termes opérationnels clairs."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Cas de revue de gouvernance exécutive
+Un responsable de centre de services ouvre une revue trimestrielle après que trois départements ont décrit la même plateforme de paie en termes incompatibles. L'ingénierie la qualifie de produit parce qu'elle développe et déploie du code. Le support la qualifie de service parce que les employés en dépendent à chaque cycle de paie. La finance demande pourquoi les licences logicielles relèvent d'un budget tandis que les astreintes relèvent d'un autre. Votre objectif est d'établir un vocabulaire opérationnel commun reliant ce qui est construit, la valeur perçue par les consommateurs et le responsable des décisions sur tout le cycle de vie, de la création au retrait.
+:::
 
-Une responsable du service desk ouvre une revue après que trois équipes ont décrit la même plateforme de trois façons différentes. L'équipe applicative l'appelle un produit, car elle le construit et le publie. L'équipe de support l'appelle un service, car les utilisateurs en dépendent chaque jour. Le service Finance demande pourquoi le coût des licences est enregistré sous le produit alors que le coût du personnel figure sous le service. La responsable a besoin d'un ensemble commun de définitions qui sépare l'élément construit, la valeur vécue et le travail de gestion qui maintient les deux utiles dans le temps, sans ajouter une chaîne d'approbation nouvelle à chaque discussion.
+## Distinguer produit, service, résultat et ressources
 
-## Ce qu'il faut savoir
+Dans ITIL Foundation (Version 5), la gestion des produits et des services numériques repose sur une compréhension partagée de la manière dont la valeur est définie et délivrée entre les équipes :
 
-### Produit, service et résultat
+- **Produit** : une offre tangible ou numérique qu'une organisation met à disposition, comme une application de paie, un environnement cloud géré ou un ordinateur portable d'entreprise. Un produit est une configuration de ressources créée ou acquise pour être proposée à des consommateurs. À lui seul, un binaire logiciel non configuré ou un compte cloud non provisionné reste inactif sans produire de résultats métier quotidiens.
+- **Service** : un moyen de délivrer de la valeur aux consommateurs en facilitant les résultats qu'ils souhaitent atteindre sans leur imposer de posséder ni de gérer tous les coûts et risques opérationnels sous-jacents (par exemple, support de paie, administration des accès, exploitation de l'hébergement et reprise sur incident). Le consommateur s'appuie sur le service afin que les spécialistes de paie se concentrent sur l'exactitude des versements et les règles légales plutôt que sur les correctifs de base de données ou le basculement serveur.
+- **Résultat (Outcome)** : le résultat concret qui importe réellement au consommateur (salariés payés exactement le jour de paie, déclarations fiscales transmises sans erreur et traces d'audit accessibles sur demande). Les résultats relèvent des objectifs métier du consommateur, tandis que la disponibilité technique ou les fonctionnalités déployées sont des **extrants (outputs)** produits par le fournisseur.
+- **Ressources** : intrants limités consommés ou mobilisés durant la gestion, incluant les personnes, le budget, les locaux, les fournisseurs, la technologie et des informations fiables. Chaque changement, rotation de support et renouvellement de licence puise dans ce volume limité ; les contraintes de capacité et de financement doivent donc orienter les décisions dès le premier jour.
 
-Un produit est une offre tangible ou numérique qu'une organisation met à disposition, par exemple une application logicielle, un appareil ou une plateforme gérée. Un service est une manière de créer de la valeur pour un consommateur grâce à un travail continu, au support et à l'accès à des capacités que le consommateur n'a pas besoin de posséder ou d'exploiter seul. La gestion des produits et des services couvre toute la durée, de l'idée au retrait, pour ces deux types d'offres. Une publication, une rotation de support et une décision d'utilisation relèvent donc d'une même discussion de gestion, même lorsque des équipes différentes accomplissent ce travail.
+De nombreuses offres réelles associent biens et services. Un ordinateur portable est un bien physique, tandis que le déploiement d'image, les correctifs de sécurité, le remplacement sous garantie et l'assistance du centre de services sont les services connexes qui maintiennent la productivité de l'employé. De la même façon, la plateforme de paie associe un produit logiciel (moteur de calcul, barèmes fiscaux, écrans de rapport) à des services continus (tests de mise en production, provisionnement des identités, surveillance du cycle de paie et reprise urgente sur incident). Séparer ce qui est construit de ce qui le maintient utilisable évite que l'ingénierie et le support dialoguent sans se comprendre.
 
-Nommez d'abord l'offre, puis le résultat qu'elle permet. Une application de paie est le produit. Le paiement mensuel correct et ponctuel est le résultat. Le service comprend l'hébergement, le support, le contrôle d'accès et le travail de reprise qui protègent ce résultat. Les options d'examen échangent souvent ces couches à dessein. Ancrez donc chaque terme ultérieur à la couche qu'il décrit.
+| Couche de gouvernance | Exemple sur la plateforme de paie | Question clé de gestion |
+|---|---|---|
+| Produit | Application de paie, module de reporting, environnement hébergé | Quelle configuration exacte a été construite ou achetée ? |
+| Service | Support du cycle de paie, gestion des accès, reprise sur incident | Quelle capacité continue protège le consommateur à chaque cycle ? |
+| Résultat | Personnel payé avec exactitude et ponctualité | Quelle valeur est compromise si cela échoue ? |
+| Ressource | Heures d'ingénierie spécialisée, frais fournisseurs, fiabilité des données RH | Quels intrants rares limitent la prestation et génèrent des coûts ? |
 
-### La gestion sur toute la durée
+### Relier les choix de construction, les coûts opérationnels et le risque consommateur
 
-La gestion ne se réduit pas à une seule approbation au lancement. Elle comprend la décision de construire ou d'acheter, la conception et la transition de l'offre, son exploitation et son support, l'apprentissage tiré de son usage, puis son retrait ou son remplacement lorsque la valeur diminue. La création de valeur s'inscrit dans ce travail de gestion, car le coût, le risque, l'expérience et la durabilité changent à chaque étape. Un lancement peu coûteux peut créer un support onéreux pendant des années, et un support solide peut protéger la valeur longtemps après le départ de l'équipe de construction.
+Lorsque l'ingénierie évalue une fonctionnalité de paie uniquement comme une livraison produit, la charge cachée de support passe facilement inaperçue. Supposez que l'ingénierie déploie un nouvel écran d'export fiscal sans validation automatique ni messages d'erreur clairs. La liste de lancement est au vert parce que le code compile et passe les tests unitaires. Pourtant, à chaque paie mensuelle, les gestionnaires subissent des échecs cryptiques d'export, ouvrent 40 tickets urgents et passent 30 heures à réconcilier des fichiers CSV à la main. Ces 30 heures et les déclarations retardées font pleinement partie du coût et du risque réels de l'offre.
 
-La pensée du cycle de vie évite la coupure fréquente où les constructeurs jugent le succès à la mise en service et où les exploitants héritent de toutes les conséquences. Demandez qui possède le résultat après la publication, quelles mesures prouvent la valeur mois après mois et quelle décision retirerait l'offre. Ces trois questions révèlent tôt les responsabilités manquantes.
+Financer ensemble licences et support sous une vue unifiée du cycle de vie oblige les équipes à peser les raccourcis de développement face à l'effort opérationnel durable. Investir deux jours supplémentaires dans la validation de saisie et les procédures d'exploitation lors de la construction peut éviter des centaines d'heures de support sur les trois années suivantes. Inversement, maintenir un ancien module de paie uniquement parce que sa licence est déjà payée ignore la hausse des heures d'ingénierie, le risque réglementaire et l'épuisement des équipes nécessaires pour le soutenir à chaque échéance.
 
-### Biens, services et ressources dans une même vue
+## Gestion complète du cycle de vie et création de valeur mesurable
 
-De nombreuses offres combinent biens et services. Un ordinateur portable est un bien, tandis que la mise à disposition, la réparation et la distribution de logiciels sont des services autour de lui. La capacité cloud fonctionne de façon similaire : le consommateur loue un accès et une compétence plutôt que de posséder chaque serveur. Les ressources, comme les personnes, l'argent, les locaux et l'information, sont consommées ou mobilisées pendant la gestion, et chacune a un coût et une limite. Enregistrer les ressources explicitement empêche un plan qui suppose un temps d'expert illimité ou une capacité fournisseur gratuite.
+La gestion des produits et des services couvre tout le cycle de vie : décider quoi développer ou acquérir, concevoir et assurer la transition, exploiter et supporter en usage réel, mesurer la performance, améliorer en continu, puis retirer ou remplacer lorsque la valeur diminue. Traiter le jour de lancement comme la ligne d'arrivée laisse l'offre sans financement clair pour les mises à niveau, la conformité ou le décommissionnement final.
 
-Lorsqu'un scénario mentionne le temps du personnel, les frais du fournisseur ou la qualité des données, traitez cette mention comme un fait de gestion, et non comme du décor. La bonne réponse protège en général la ressource rare, nomme son responsable et énonce l'arbitrage accepté.
+Pour gouverner rigoureusement tout le cycle de vie, chaque étape répond à une question concrète avant d'avancer :
+1. **Concept et financement** : Quel résultat consommateur justifie de mobiliser ici des personnes et un budget limités, et quelles alternatives ont été écartées ?
+2. **Conception et construction ou acquisition** : La conception inclut-elle l'opérabilité (supervision, contrôle d'accès, sauvegarde, procédures d'exploitation) en plus des fonctionnalités ?
+3. **Transition et exploitation en production** : Les équipes de support sont-elles formées, les flux de données vérifiés et les seuils d'escalade actifs avant que les consommateurs ne dépendent de l'offre ?
+4. **Mesure et amélioration continue** : La ponctualité du résultat, le coût par cycle de paie, le risque opérationnel et l'expérience utilisateur confirment-ils le maintien de la valeur ?
+5. **Retrait ou remplacement** : Lorsque la charge de maintenance, le risque fournisseur ou les écarts réglementaires dépassent les bénéfices, comment archiver les historiques de paie et migrer les utilisateurs proprement ?
 
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la revue des produits et des services et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "Comment la gestion des produits et des services relie les choix de construction à la valeur continue",
+  "caption": "La création de valeur exige des résultats mesurables et une responsabilité claire du concept au retrait, pas seulement au lancement.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "plan", "role": "Décider", "label": "Périmètre et ressources" },
+    { "id": "build", "role": "Créer", "label": "Livraison produit" },
+    { "id": "run", "role": "Exploiter", "label": "Fourniture du service" },
+    { "id": "eval", "role": "Gouverner", "label": "Mesurer et retirer" }
+  ],
+  "edges": [
+    { "from": "plan", "to": "build", "label": "budget et propriétaire" },
+    { "from": "build", "to": "run", "label": "transition" },
+    { "from": "run", "to": "eval", "label": "métriques de résultat" }
+  ],
+  "steps": [
+    {
+      "label": "1. Nommer résultat, propriétaire et ressources rares dès le départ",
+      "note": "Documentez effectifs, frais fournisseurs et résultats cibles avant de construire afin d'éviter des plans supposant du temps illimité.",
+      "activeNodes": ["plan"],
+      "states": { "plan": "Propriétaire et budget fixés" },
+      "badge": "Évite les transferts de support non financés"
+    },
+    {
+      "label": "2. Livrer le produit et assurer sa transition vers le service actif",
+      "note": "Une construction peu coûteuse dépourvue de supervision ou de procédures engendre des années de support coûteux après le lancement.",
+      "activeNodes": ["build", "run"],
+      "activeEdge": "build->run",
+      "states": { "build": "Application publiée", "run": "Support actif" },
+      "badge": "Le produit n'a de valeur que dans le cadre du service continu"
+    },
+    {
+      "label": "3. Mesurer les résultats et décider poursuivre, améliorer ou retirer",
+      "note": "Appuyez-vous sur une performance mesurable (coût, risque, expérience utilisateur et résultat) pour gouverner l'offre sur toute sa durée de vie.",
+      "activeNodes": ["run", "eval"],
+      "activeEdge": "run->eval",
+      "states": { "eval": "Revue trimestrielle" },
+      "badge": "La valeur se prouve par les résultats, non par les applaudissements au lancement"
+    }
+  ]
+}
+```
 
-## Comment cela fonctionne en pratique
+## Scénario interactif de décision : gouverner la revue de paie
 
-Traitez la revue comme un exercice de ticket court. La responsable doit produire une page utilisable à la fois par Finance et par le support, donc chaque phrase a besoin d'un sujet clair et d'une affirmation vérifiable.
+Parcourez la réunion trimestrielle de gouvernance ci-dessous. Choisissez l'action de gestion qui aligne le mieux produit, service, ressources et responsabilité sur le cycle de vie.
 
-1. Ouvrez l'enregistrement de service et écrivez le nom de l'offre, le groupe de consommateurs et le résultat, chacun sur une ligne.
-2. Listez les éléments du produit séparément des éléments de service continu que vivent les utilisateurs.
-3. Enregistrez les principales ressources consommées chaque mois, avec un responsable pour les personnes, l'argent, le fournisseur et les intrants d'information.
-4. Énoncez les signes actuels de valeur : résultat atteint, coût engagé, risque porté et expérience rapportée.
-5. Nommez le responsable de la décision de continuer, de changer ou de retirer, et écrivez la date de la prochaine revue dans l'enregistrement.
-6. Terminez en liant la page au ticket en cours, afin que le prochain relecteur lise des preuves plutôt que des opinions.
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "Résoudre la séparation de responsabilité entre produit et service de paie",
+  "prompt": "Prenez deux décisions de gouvernance consécutives pour établir une valeur mesurable et une responsabilité claire du cycle de vie.",
+  "trademark": "Illustrative management scenario. ITIL is a registered trademark of PeopleCert.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Étape 1 : L'ingénierie soutient que, comme l'application de paie a été lancée dans les temps avec zéro défaut de mise en production, son travail de gestion est terminé. Le support signale 40 tickets urgents à chaque cycle de paie. Que doit proposer le responsable du centre de services ?",
+      "choices": [
+        {
+          "label": "Définir une fiche de service partagée reliant livraisons produit, support continu, ressources rares et résultat du jour de paie sous un propriétaire désigné",
+          "outcome": "Gouvernance solide du cycle de vie",
+          "verdict": "best",
+          "explain": "La gestion des produits et des services couvre ensemble construction, exploitation, amélioration et retrait. Relier les livraisons au coût de support continu et au résultat consommateur met fin à la coupure entre build et run.",
+          "next": "n2"
+        },
+        {
+          "label": "Approuver un silo budgétaire séparé pour que l'ingénierie suive les métriques de lancement et que le support suive le volume de tickets indépendamment",
+          "outcome": "Renforce les silos organisationnels",
+          "verdict": "avoid",
+          "explain": "Séparer les métriques de construction des résultats opérationnels masque le coût réel de lancements rapides qui génèrent une lourde charge de support récurrent."
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "Étape 2 : Six mois plus tard, le volume d'utilisation est élevé car chaque salarié doit se connecter pour ses bulletins, mais les contournements manuels coûtent 30 heures par mois et menacent les déclarations légales. La finance demande si la plateforme délivre une forte valeur. Comment le propriétaire doit-il répondre ?",
+      "choices": [
+        {
+          "label": "Rapporter que le fort volume de connexions prouve une forte valeur et reporter les changements à l'an prochain",
+          "outcome": "Confond usage obligatoire et valeur",
+          "verdict": "avoid",
+          "explain": "La popularité ou l'usage contraint ne prouvent pas la valeur. La hausse des coûts opérationnels, la peine manuelle et le risque de non-conformité montrent une valeur en déclin."
+        },
+        {
+          "label": "Présenter des preuves mesurables de résultat, coût, risque et heures d'équipe pour déclencher une décision d'amélioration ou de remplacement",
+          "outcome": "Décision de cycle de vie fondée sur des preuves",
+          "verdict": "best",
+          "explain": "ITIL Version 5 met l'accent sur la performance mesurable et la prise de décision éclairée sur le coût, le risque, l'expérience et la durabilité pour décider de poursuivre, améliorer ou retirer."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Structurer un enregistrement de gestion partagé unique
+
+Pour aligner ingénierie, support et finance sur une même offre, tenez un enregistrement concis et auditable plutôt qu'une longue présentation :
 
 ```text
 offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+product: payroll application, reporting module, hosting tenant
+service: pay-run support, access administration, incident recovery
+outcome: employees paid accurately on payday
+resources: 0.5 FTE support rota, vendor license fee, HR feed quality
+decision owner: payroll service owner
+next lifecycle review: end of quarter
 ```
 
-La note sépare des couches que la revue avait confondues. Finance voit le coût du produit et le coût du service sur des lignes différentes. Le support voit quel résultat sa rotation protège. La ligne du responsable met fin à l'habitude de traiter un produit populaire comme si la popularité seule prouvait sa valeur. Un relecteur peut maintenant demander si le coût ou le risque a assez bougé pour changer la décision.
+Cet enregistrement unique permet à la finance de suivre licences et charge humaine ensemble, donne au support une vision nette du résultat protégé par ses astreintes et désigne qui détient l'autorité d'investir dans des correctifs ou de retirer l'offre lorsque le risque dépasse la valeur.
 
-| Couche | Exemple | Question de gestion |
-|---|---|---|
-| Produit | Application de paie et rapports | Qu'est-ce qui a été exactement construit ou acheté ? |
-| Service | Support, reprise, aide à l'accès | Quel résultat est protégé chaque semaine ? |
-| Résultat | Paiement correct le jour de paie | Quelle valeur les utilisateurs remarqueraient-ils en cas d'échec ? |
-| Ressource | Temps de spécialiste, frais du fournisseur | Quel intrant rare limite la fourniture ? |
+### Mener la revue trimestrielle de paie avec des preuves vérifiables
 
-## Pièges courants
+Lors de la revue trimestrielle de gouvernance, le propriétaire du service de paie vérifie la fiche partagée au regard de quatre contrôles factuels plutôt que de se fier à des impressions optimistes :
 
-- **Appeler le produit un service.** L'application peut exister alors que le service échoue, donc jugez chaque couche avec ses propres preuves.
-- **Juger la valeur au seul lancement.** Le coût, le risque et l'expérience continuent de bouger après la publication et peuvent renverser la décision initiale.
-- **Ignorer les ressources.** Un plan sans personnes nommées, sans argent et sans capacité fournisseur est un souhait, et non un enregistrement de gestion.
-- **Traiter la popularité comme de la valeur.** Un usage intense peut signaler une dépendance, une habitude ou l'absence d'alternative plutôt qu'un bon résultat.
-- **Laisser la responsabilité vague.** Un intérêt partagé est acceptable, mais un responsable nommé doit porter la décision de continuer ou de retirer.
+1. **Vérification du résultat** : Contrôlez si tous les cycles de paie planifiés ont clôturé avec exactitude le jour prévu et si les déclarations légales ont respecté les échéances sans ajustements manuels d'urgence.
+2. **Réconciliation des ressources et des coûts** : Additionnez licences fournisseur, hébergement cloud, 0,5 ETP d'astreinte support et les 30 heures mensuelles de contournements manuels des gestionnaires de paie pour connaître le coût réel par cycle.
+3. **Inspection du risque et de la résilience** : Passez en revue les quasi-incidents, dépendances non corrigées et points de défaillance uniques liés aux connaissances au sein de l'équipe d'astreinte.
+4. **Contrôle de l'expérience et des contournements** : Interrogez directement les gestionnaires de paie pour repérer les tableurs parallèles ou plaintes répétées que masquent les courbes de disponibilité.
 
-## Points clés de l'examen
+Si les contournements manuels restent au-dessus du seuil pendant deux trimestres consécutifs ou si le risque réglementaire augmente, le propriétaire utilise ces preuves pour financer une automatisation ciblée ou planifier un remplacement ordonné, en consignant la décision, l'impact budgétaire et la prochaine date de revue dans la fiche partagée.
 
-- Séparez produit, service, résultat et ressource dans toute question de définition avant de choisir une option.
-- Cherchez la durée complète, de la création au retrait, lorsqu'une option décrit un travail de gestion.
-- Écartez les réponses qui s'arrêtent au lancement, à l'achat ou à la popularité lorsque le scénario porte sur la valeur dans le temps.
-- Choisissez l'option qui nomme un responsable et une ressource rare lorsqu'un plan semble gratuit.
+### Différencier des options d'examen proches sur itil-1.1
 
-## Résumé
+Les scénarios d'examen portant sur cet objectif testent souvent votre capacité à distinguer **extrants** et **résultats**, ainsi que **projets ponctuels de lancement** et **gestion complète du cycle de vie**. Lorsque deux options semblent constructives, passez-les au crible de trois critères :
+- Si une option porte sur la livraison du code dans les délais tandis que l'autre relie les choix de conception à la capacité réelle de support et au résultat du jour de paie, retenez l'option cycle de vie.
+- Si une option cite le nombre de connexions, la vélocité ou 99,95 % de disponibilité serveur comme preuve de valeur tandis que l'autre compare l'atteinte du résultat face au coût, au risque et à l'expérience, retenez l'option valeur mesurable.
+- Si une option considère les heures d'ingénierie interne comme gratuites puisque les salaires sont déjà versés tandis que l'autre compte le temps des équipes comme une ressource limitée, retenez l'option attentive aux ressources.
 
-- la revue des produits et des services Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Produit, service et résultat** : Un produit est une offre tangible ou numérique qu'une organisation met à disposition, par exemple une application logicielle, un appareil ou une plateforme gérée.
-- **La gestion sur toute la durée** : La gestion ne se réduit pas à une seule approbation au lancement.
-- **Biens, services et ressources dans une même vue** : De nombreuses offres combinent biens et services.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::predict Anticipez avant de vérifier : une application affiche 99,95 % de disponibilité et 10 000 connexions quotidiennes, mais exige des contournements manuels permanents pour éviter des erreurs de facturation. Cette forte disponibilité prouve-t-elle que le service délivre une forte valeur ?
+Non. La disponibilité mesure un extrant technique du produit, et le volume de connexions peut simplement refléter une utilisation obligatoire. La valeur dépend de la capacité du consommateur à obtenir le résultat souhaité à un coût, un risque et une expérience acceptables.
+:::
+
+:::warning Antipatrons d'audit et d'examen en gouvernance de service
+- **Confondre produit et service** : un logiciel sain peut échouer en tant que service si le support, la gestion des accès ou la reprise défaillent.
+- **Arrêter la responsabilité à la mise en production** : la gestion du cycle de vie continue durant l'exploitation, l'amélioration et le retrait final.
+- **Omettre les ressources rares** : les plans qui ignorent la capacité des équipes, les coûts fournisseurs ou la qualité de l'information cèdent sous la charge réelle.
+- **Prendre le volume d'usage pour de la valeur** : des utilisateurs captifs génèrent un trafic élevé même lorsque l'offre reste coûteuse et source d'erreurs.
+- **Laisser la responsabilité décisionnelle diluée entre comités** : la collaboration est utile, mais un propriétaire nommé doit assumer le maintien, l'évolution ou le retrait.
+:::
+
+:::exam-lens Points de décision de l'objectif itil-1.1 d'ITIL Foundation (Version 5)
+- Classez avec précision les exemples en produit, service, résultat et ressource avant de sélectionner une réponse.
+- Privilégiez les réponses reflétant la gestion de bout en bout du cycle de vie (du concept au retrait) par rapport aux jalons ponctuels de lancement.
+- Reconnaissez que la décision éclairée s'appuie sur une performance mesurable en termes de résultat, coût, risque et expérience, et non de popularité.
+- Préférez les options qui intègrent explicitement des ressources limitées et une responsabilité de décision désignée.
+:::
