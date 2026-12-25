@@ -83,9 +83,16 @@ archive
   notify syslog
 ```
 
-- **`service sequence-numbers`** numbers every log line sequentially so missing numbers immediately reveal dropped UDP 514 packets.
-- **`logging source-interface Loopback0`** ensures the SIEM always sees one stable management IP per router.
-- **`archive` -> `log config` -> `notify syslog`** logs every individual configuration command with the exact username directly to syslog.
+- **`service sequence-numbers`** numbers every log line sequentially so missing numbers immediately reveal dropped **UDP 514** packets (remember syslog over UDP 514 is unacknowledged; if continuous audit delivery is mandatory, check whether your SIEM supports TCP/TLS syslog).
+- **`logging source-interface Loopback0`** ensures the SIEM always sees one stable management IP per router regardless of which uplink carries the packet.
+- **`archive` -> `log config` -> `notify syslog`** logs every individual configuration command with the exact username directly to syslog (complementing `%SYS-5-CONFIG_I`, which only records *who entered and exited config mode*, not what commands they typed).
+- **Rate-limiting syslog (`logging rate-limit 100 except warnings`)** protects the control-plane CPU and WAN bandwidth if a flapping port or ACL `log` hit floods thousands of informational (`6`) lines per second while still guaranteeing critical/warning (`0..4`) alerts pass.
+
+### NTP verification and security when interpreting timestamps
+
+Forensic correlation across multiple switches fails whenever clocks drift apart. When a log prefix shows `*` (unsynchronized) or `.` (previously synced, now lost), verify synchronization directly via **`show ntp status`** (confirm `Clock is synchronized, stratum <N>, reference is 10.0.0.10`) and **`show ntp associations`** (look for `*` indicating the active selected master peer and `+` indicating candidate backups). Enable **`ntp authenticate`** with trusted keys in production so a rogue host cannot inject fake time offsets and skew SIEM event ordering.
+
+Also inspect **`show logging`** carefully during triage: verify the configured `Trap logging: level notifications` counter (`X message lines logged, Y message lines rate-limited, Z message lines dropped`) so you know whether gaps on the central server came from a high `logging trap` threshold, an ACL blocking UDP 514, or buffer overflow.
 
 ### Reconstructing the 02:13 AM incident cleanly
 
@@ -98,6 +105,19 @@ Nov 22 02:17:20.118: %OSPF-5-ADJCHG: Nbr 10.255.0.1 on Gi0/0/0 from LOADING to F
 ```
 
 Because there is no `%SYS-5-RESTART` entry, the router did **not** reload: the evidence proves a 4-minute physical WAN link flap on `Gi0/0/0` ready to attach directly to a carrier ticket.
+
+### Exam-option differentiation: syslog levels, destinations, and timestamp prefixes
+
+- **`logging trap errors` (level `3`) configured, yet `%OSPF-5-ADJCHG` (level `5`) is missing on SIEM**: cumulative downward filtering sends **levels `0..3` only**; raise to `logging trap notifications` (`5`).
+- **Logs show `*Nov 22 02:13:07` vs `.Nov 22 02:13:07` vs `Nov 22 02:13:07`**: **`*`** = clock unsynchronized; **`.`** = previously synchronized to NTP, currently unreachable; **no prefix** = synchronized to NTP.
+- **Need persistent logs across a switch power outage**: **`logging host`** (`UDP 514` central syslog), never `logging buffered` alone (RAM is erased on reload).
+- **Configured `logging monitor informational` yet no live logs appear in SSH session**: missing EXEC-level **`terminal monitor`** command on that VTY session.
+
+## Separating RFC 5424 facilities, ACL `log` hits, and debug cleanup
+
+Two subtle operational details keep central SIEM pipelines clean and prevent CPU overload during live incident triage:
+- **IOS subsystem name vs RFC 5424 protocol facility (`local0` to `local7`)**: in `%OSPF-5-ADJCHG`, `OSPF` is the human-readable IOS subsystem name, whereas **`logging facility local7`** sets the numeric facility tag inside the UDP 514 packet header so a central `rsyslog` or SIEM server can route Catalyst switches (`local6`) and core WAN routers (`local7`) into separate retention indexes cleanly.
+- **ACL `log` vs `log-input` and mandatory `undebug all`**: adding `log` (level `6` Informational) to an ACL entry requires `logging trap informational` (`6`) to reach the central server (while `log-input` also records the ingress interface and source MAC). Remember that level `7` (`debug ip ospf adj`) bypasses normal rate limits when sent to the console or buffer, so always run **`undebug all`** (alias `u all`) immediately after capturing diagnostic output.
 
 :::predict Determine which messages reach the central syslog server before checking:
 A router has `logging host 10.0.0.20` and `logging trap warnings`. Which of these three events arrive at `10.0.0.20`: (A) `%LINK-3-UPDOWN`, (B) `%PM-4-ERR_DISABLE`, (C) `%OSPF-5-ADJCHG`?

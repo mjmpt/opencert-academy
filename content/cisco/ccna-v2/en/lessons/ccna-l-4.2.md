@@ -38,11 +38,14 @@ An internal security audit discovers that nightly router configuration backups (
 
 - **`running-config`**: live configuration in volatile **RAM** (lost on reload unless saved).
 - **`startup-config`**: saved boot configuration in non-volatile **NVRAM** (`copy running-config startup-config` or `write memory`).
-- **`flash:` / `bootflash:`**: persistent storage holding IOS XE `.bin` images and archived `.cfg` files (always check free space first via **`dir flash:`** before copying a large image).
+- **`flash:` / `bootflash:`**: persistent storage holding IOS XE `.bin` images, package files, and archived `.cfg` backups (always check free space first via **`dir flash:`** before copying a large image, and remove obsolete `.bin` files via `delete` or `install remove inactive` when space is tight).
+- **`show boot` / `show version`**: verifies the active boot variable (`BOOT variable = flash:packages.conf`) and distinguishes **Install mode** (modern Catalyst 9000 modular package boot via `install add file flash:... activate commit`) from legacy **Bundle mode** (monolithic single `.bin` boot). Always verify sufficient free flash before staging an upgrade, because running out of space mid-transfer leaves a truncated file.
 
 ## Configuring Cisco IOS XE as SCP/SFTP Client vs SCP Server
 
-Both directions require working **SSHv2** (`hostname`, `ip domain name`, RSA keys, `ip ssh version 2`) and a **privilege 15** user account.
+Both directions require working **SSHv2** (`hostname`, `ip domain name`, RSA keys, `ip ssh version 2`) and a **privilege 15** user account. On multi-homed routers or switches with redundant uplinks, bind **`ip ssh source-interface Loopback0`** so outbound SCP and SFTP client connections originate from a predictable management IP that matches firewall and bastion allowlists. When an SSH client connects for the first time, record the switch's public key fingerprint (`show ip ssh` or `show ip ssh pubkey-hash`) inside your inventory system; if an engineer later sees a host-key mismatch warning during a routine backup, halt the transfer and investigate potential man-in-the-middle interception or an unscheduled device replacement.
+
+Also note why legacy FTP fails in restricted enterprise topologies even beyond its cleartext credentials: FTP separates its control channel (`TCP 21`) from a second data channel (`TCP 20` active or dynamic high ports in passive mode), which frequently triggers stateful firewall blocks across WAN tunnels. Both **SCP** and **SFTP** multiplex authentication, control, and payload inside a single **`TCP 22`** SSH stream, making firewall rule maintenance trivial. Choose **SFTP** when automated tools or operators need interactive directory browsing (`ls`, `mkdir`, `rm`) or resumable partial transfers; choose **SCP** for fast single-file pushes and pulls from scripts or CLI.
 
 ### 1. Device as SCP / SFTP Client (router pulls/pushes files)
 
@@ -103,7 +106,14 @@ core-sw1# verify /md5 flash:cat9k_iosxe.17.12.bin
 | **`copy sftp://.../backup.cfg running-config`** | **MERGES** lines from the backup into the live config; **extra/unwanted lines already in RAM remain!** |
 | **`configure replace flash:backup.cfg`** | **REPLACES** `running-config` completely so it matches the backup file identically, removing stray commands |
 
-After verifying the restored running configuration, persist it to NVRAM with `copy running-config startup-config`.
+After verifying the restored running configuration, persist it to NVRAM with `copy running-config startup-config`. Before committing risky routing or ACL edits during a change window, stage a timed rollback safeguard: copy the known-good baseline to `flash:baseline.cfg`, verify differences with **`show archive config differences flash:baseline.cfg system:running-config`**, and apply **`configure replace flash:baseline.cfg`** (or enable **`configure terminal revert timer 5`** when making live edits so IOS XE automatically reverts `running-config` if you lock yourself out before running `configure confirm`).
+
+### Exam-option differentiation: protocols, directions, and restore commands
+
+- **Need encrypted single-file transfer without interactive directory listing**: choose **SCP** (`TCP 22`); choose **SFTP** (`TCP 22`) when interactive directory listing or resume is required.
+- **TFTP (`UDP 69`) or FTP (`TCP 21/20`) selected for WAN config backup**: reject immediately because both transmit sensitive credentials or configuration payloads in **cleartext** (TFTP lacks both authentication and encryption).
+- **Incoming `scp` push to IOS XE fails immediately despite valid local username**: check that `aaa new-model`, `aaa authentication login`, **`aaa authorization exec`**, and `ip scp server enable` are all configured together.
+- **Need exact rollback removing stray commands added in RAM**: choose **`configure replace`**, never `copy ... running-config` (which only merges lines).
 
 :::predict Predict before executing: what happens if you accidentally configured a bad ACL line in RAM and then run `copy sftp://10.0.0.30/good.cfg running-config`?
 The bad ACL line **stays in `running-config`**. Copying a file into `running-config` **merges** commands rather than removing lines absent from the backup file. To roll back cleanly and remove unwanted commands, use **`configure replace`** (or overwrite `startup-config` and reload inside a maintenance window).

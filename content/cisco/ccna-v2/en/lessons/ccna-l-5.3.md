@@ -100,11 +100,18 @@ Rolling out a new payment VLAN across 300 stores (1,800 devices) by SSHing into 
 
 ### Imperative vs Declarative & Idempotency
 
-- **Imperative**: specifies *step-by-step commands* ("enter vlan 40, name PAY, enter Gi1/0/48, add 40").
-- **Declarative**: specifies *desired end state* ("VLAN 40 named PAY exists and is allowed on uplink"); the tool calculates the exact delta.
-- **Idempotent**: applying the exact same playbook or IaC manifest twice produces the exact same end state without duplicating lines or failing.
+- **Imperative**: specifies *step-by-step commands* ("enter vlan 40, name PAY, enter Gi1/0/48, add 40"). If a step is interrupted mid-script, the device may end in a half-configured state.
+- **Declarative**: specifies *desired end state* ("VLAN 40 named PAY exists and is allowed on uplink"); the controller or IaC tool computes the exact configuration delta against live state.
+- **Idempotent**: applying the exact same playbook or IaC manifest twice produces the exact same end state without duplicating lines or failing on "already exists" errors.
 
-### Enabling NETCONF & RESTCONF on Cisco IOS XE
+### Datastores, RESTCONF HTTP verbs, and YANG model types
+
+Exam questions often test how **NETCONF**, **RESTCONF**, and **YANG** separate configuration state from operational telemetry:
+- **NETCONF datastores (`running`, `candidate`, `startup`)**: NETCONF lets an automation tool `<lock>` the `candidate` datastore, send multiple `<edit-config>` RPCs over SSH TCP 830, validate the complete transaction, and run `<commit>` atomically (or `<discard-changes>` on error), avoiding partial outages across multi-line WAN changes.
+- **RESTCONF HTTP methods and status codes**: **`GET`** reads configuration or operational state (`200 OK`), **`POST`** creates a new resource (`201 Created`), **`PUT`** creates or replaces an entire resource (`200`/`201`/`204`), **`PATCH`** partially updates specified fields (`204 No Content`), and **`DELETE`** removes a resource (`204 No Content`). Errors return standard `400 Bad Request`, `401/403` auth failures, or `404 Not Found`.
+- **YANG `config true` vs `config false` and model origins**: YANG schemas tag writable fields (`ip address`, `vlan` name) as **`config true`** and read-only operational counters (interface RX/TX packets, OSPF neighbor state) as **`config false`**. Models come in vendor-neutral standards (**IETF** like `ietf-interfaces`, **OpenConfig** like `openconfig-interfaces`) and vendor-native models (**Cisco IOS XE native** `Cisco-IOS-XE-native` covering platform-specific features).
+
+### Enabling and verifying NETCONF & RESTCONF on Cisco IOS XE
 
 ```text
 Router(config)# netconf-yang
@@ -112,12 +119,33 @@ Router(config)# restconf
 Router(config)# ip http secure-server
 ```
 
+Verify that IOS XE's YANG management daemons (`nesd`, `syncfd`, `restconfd`) are running and inspect active client sessions via **`show platform software yang-management process`** and **`show netconf-yang sessions`**. During change windows under IaC or controller management, never leave ad-hoc manual SSH edits on a switch without updating Git or controller templates; otherwise, **configuration drift** triggers and the next scheduled pipeline run automatically overwrites your emergency fix.
+
 Example RESTCONF structured `GET` request (no fragile CLI text parsing required):
 
 ```text
 GET https://10.10.1.1/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
 Accept: application/yang-data+json
 ```
+
+### Exam-option differentiation: management architectures and APIs
+
+- **Zero-touch provisioning (ZTP) via vendor-hosted multi-site SaaS dashboard**: **Cloud-based management** (e.g., Meraki).
+- **On-premises SDN intent policy, Plug and Play (PnP), and network assurance**: **Controller-based management** (e.g., Catalyst Center).
+- **Git repository + pull-request peer review + CI/CD applying desired state automatically**: **Infrastructure as Code (IaC)**.
+- **App-to-controller REST/JSON vs Controller-to-switch YANG config push**: **Northbound API** (app <-> controller) vs **Southbound API** (**NETCONF** `TCP 830` SSH/XML or **RESTCONF** `TCP 443` HTTPS/JSON|XML).
+
+## Structured data formats (JSON, YAML, XML) and model-driven telemetry
+
+Every Northbound, Southbound, and IaC workflow relies on structured data encodings rather than unstructured CLI screen-scraping:
+
+| Data Format | Syntax & Visual Markers | Comments Supported? | Typical CCNA v2.0 Role |
+|---|---|---|---|
+| **JSON** | Curly braces `{}` for objects, square brackets `[]` for arrays, double-quoted `"key": "value"` pairs | **No** (strict RFC 8259 forbids comments) | Northbound REST APIs, **RESTCONF** payloads, Ansible/Python `ios_facts` output |
+| **YAML** | **Indentation** (spaces, never tabs!), `key: value`, `- item` lists | **Yes** (`# comment`) | **Ansible playbooks**, GitOps IaC manifests, human-authored intent files |
+| **XML** | Opening/closing angle-bracket tags `<interface><name>Gi1</name></interface>` | **Yes** (`<!-- comment -->`) | **NETCONF** (`RFC 6241`) RPC envelopes and `<edit-config>` payloads |
+
+Controller-based platforms such as Cisco Catalyst Center also replace periodic 5-minute SNMP polling with **model-driven streaming telemetry** (switches push YANG-modeled metrics continuously over gRPC/RESTCONF subscriptions when thresholds cross) and **Software Image Management (SWIM)**, which stages golden IOS XE releases, validates MD5/SHA hashes, checks flash space, and flags switches with non-compliant images or configuration drift across all 300 stores from one screen. When an unscheduled outage requires an emergency manual SSH edit during business hours, record the exception in the incident ticket and immediately backport that change into the Git IaC repository via pull request; otherwise, the next automated CI/CD run will treat the emergency fix as drift and revert it silently.
 
 :::predict Distinguish before checking: which API direction and protocol pair match each need?
 1. A ticketing application queries Cisco Catalyst Center for switch health scores over HTTPS JSON.

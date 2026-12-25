@@ -70,6 +70,27 @@ Language models can **hallucinate** non-existent IOS XE syntax, reason cleanly o
 | **Proposed: `shutdown` / `no shutdown` `Gi0/0/0`** | Drops 100% of live branch traffic immediately and **cannot clean a dirty fiber optic or fix a damaged cable** | **REJECTED** |
 | Proposed: open carrier ticket | Low risk, proper next escalation step + schedule window to clean/reseat SFP & clear counters | **APPROVED** |
 
+Because the agent omitted far-end counter inspection and proposed a traffic-dropping interface bounce on a dirty optical link, the engineer rejects the `shutdown` / `no shutdown` step while approving carrier ticket creation inside the monitoring workflow.
+
+## Multi-agent orchestration, RBAC enforcement, and failure modes
+
+Production NOC architectures often split work across specialized agents coordinated by an **orchestrator** (for example, a Triage Agent triggers a Telemetry Collector Agent over RESTCONF/read-only SSH, hands correlated data to a Root-Cause Diagnostics Agent, and routes a structured draft to a Change-Ticket Agent). Passing strict **JSON schemas** between agents prevents free-form prose errors from compounding downstream, while terminating the loop cleanly after a fixed retry budget avoids infinite tool-call loops against busy routers.
+
+Bind every agent service account to a **read-only TACACS+ privilege profile** (`aaa authorization commands`) that explicitly permits `show` and `ping`/`traceroute` probes while denying `configure terminal`, `clear`, `debug`, and `reload`. Separating read credentials from write credentials ensures that even a prompt-injection payload hidden inside a BGP description or syslog message cannot trick the agent into altering live production state.
+
+### Recognizing subtle agent failure modes before trusting output
+
+- **Stale or cached telemetry**: an agent reading an NMS polling database updated every 5 minutes can mistake a recovered link for an active outage unless it checks live timestamps via `show interfaces` or `show clock`.
+- **Single-sided fault attribution**: CRC and input errors on local `Gi0/0/0` frequently stem from a failing far-end SFP, duplex mismatch, or carrier fiber splice; bouncing the local port fixes neither.
+- **Cross-OS command hallucination**: models trained on mixed documentation sometimes propose Cisco NX-OS or classic IOS 12 syntax (`show interface status` flags or non-existent pipe filters) on an IOS XE 17 router.
+- **Asymmetric path blindness**: in dual-ISP or ECMP topologies, checking only one router's interface counters misses drops occurring on the return path.
+
+### Exam-option differentiation: chatbot vs agentic AI vs safe autonomy
+
+- **Question contrasts single-turn Q&A with a goal-driven loop calling RESTCONF, syslog, and ticketing APIs**: choose **Agentic AI** (plan -> tool call -> observe -> decide).
+- **Pilot agent proposes a high-blast-radius command (`clear ip ospf process`, `reload`, or `shutdown` on a live WAN uplink)**: choose **human review, read-only verification on both link ends, and change-window approval** rather than automated execution.
+- **Need to verify whether an agent output is trustworthy**: prioritize **live device CLI/API evidence, blast-radius check, platform syntax check, and rollback readiness** over fluent confidence in the agent's summary.
+
 ## Production guardrails and graduated autonomy levels
 
 Following governance principles such as the **NIST AI Risk Management Framework (AI RMF)**, safe network teams enforce five technical controls:

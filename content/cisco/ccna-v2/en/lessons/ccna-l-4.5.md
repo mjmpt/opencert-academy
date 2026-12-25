@@ -48,7 +48,9 @@ A retailer plans to link 20 branch stores to HQ over commodity Internet circuits
 
 ## IPsec security services, protocols, and modes
 
-IPsec (RFC 4301) delivers four core guarantees: **Confidentiality** (AES-GCM / AES encryption; retire DES/3DES), **Integrity** (SHA-2 HMAC / AES-GCM; retire MD5), **Authentication** (X.509 certificates or pre-shared keys), and **Anti-replay** (monotonic sequence numbers).
+IPsec (RFC 4301) is a framework of open standards rather than a single algorithm, delivering four core guarantees: **Confidentiality** (AES-GCM or AES-CBC encryption; retire weak DES/3DES), **Integrity** (SHA-2 HMAC or AEAD authentication tag; retire MD5/SHA-1), **Authentication** (X.509 digital certificates or strong pre-shared keys), and **Anti-replay** (monotonic 32-bit or 64-bit extended sequence numbers tracked inside a sliding receive window so captured packets replayed by an attacker are discarded immediately).
+
+Because IPsec **Security Associations (SAs)** are strictly unidirectional, bidirectional traffic between Store and HQ requires **one inbound ESP SA and one outbound ESP SA** (each identified by a unique **Security Parameter Index (SPI)**, destination IP, and security protocol). **IKEv2** (RFC 7296) streamlines legacy IKEv1's six-message Phase 1 + three-message Phase 2 handshake into two round-trips (`IKE_SA_INIT` and `IKE_AUTH`), validates both peers, embeds **`NAT_DETECTION`** hashes to spot intermediate NAT devices automatically, and floats both control signaling and UDP-encapsulated ESP data onto **UDP 4500 (NAT-T)**. When a link drops silently without an interface down event, **Dead Peer Detection (DPD)** probes detect the failed remote gateway and tear down stale SAs so backup routes or secondary tunnels take over cleanly.
 
 | Component | Protocol / Port | Exact Role |
 |---|---|---|
@@ -133,8 +135,21 @@ HQ# show crypto ipsec sa peer 198.51.100.20
     #pkts decaps: 15391, #pkts decrypt: 15391
 ```
 
-- **No IKEv2 SA (`READY` absent)**: firewall blocking **UDP 500/4500**, mismatched pre-shared key/certificate, or mismatched IKE encryption/integrity/DH proposals.
-- **`#pkts encrypt` rising while `#pkts decrypt` stays `0`**: one-way encryption succeeded, yet return traffic never comes back -> check far-end routing, NAT exemptions, or an upstream firewall blocking **IP Protocol 50 (ESP)**.
+- **No IKEv2 SA (`READY` absent)**: firewall blocking **UDP 500/4500**, mismatched pre-shared key/certificate, unreachable tunnel destination, or mismatched IKE encryption/integrity/DH proposals. Inspect **`show crypto ikev2 sa detailed`** to confirm negotiated ciphers, local/remote SPIs, and NAT-T status.
+- **`#pkts encrypt` rising while `#pkts decrypt` stays `0`**: one-way encryption succeeded, yet return traffic never comes back -> check far-end routing, **NAT exemption** (`deny` rule in the NAT ACL so `10.20.1.0/24 -> 10.0.0.0/24` is not translated to the ISP IP), or an upstream firewall filtering **IP Protocol 50 (ESP)**.
+
+## GRE over IPsec Transport Mode, MTU/MSS tuning, and exam differentiation
+
+Understanding how **Tunnel mode** interacts with **GRE** and **MTU** resolves two classic architecture questions:
+
+- **Why GRE over IPsec uses Transport Mode**: pure IPsec Tunnel mode drops multicast packets (`224.0.0.5` OSPF Hellos) unless wrapped inside a Virtual Tunnel Interface (VTI) or a **GRE (`IP Protocol 47`)** tunnel. Because GRE already prepends an outer IP header (`198.51.100.20 <-> 203.0.113.10`) around the GRE header and original LAN packet, applying **`tunnel protection ipsec profile ...`** with **IPsec Transport Mode** encrypts from the GRE header inward without duplicating the outer gateway IP header (saving 20 bytes per packet).
+- **Preventing Path MTU black holes (`ip mtu` and `ip tcp adjust-mss`)**: adding a 20-byte outer IP header + ESP header/IV/trailer/padding (and optional 8-byte UDP 4500 NAT-T header) pushes 1,500-byte Ethernet frames past the WAN MTU. If ICMP "Fragmentation Needed" packets are blocked along the Internet path, small pings succeed while large HTTPS/SMB transfers hang silently. Standard remediation configures **`ip mtu 1400`** and **`ip tcp adjust-mss 1360`** directly on `interface Tunnel10`.
+
+### Exam-option differentiation: IPsec roles, modes, and fault isolation
+
+- **Transparent branch-to-HQ encryption for 20 stores with zero client agents**: **Site-to-Site IPsec VPN**; traveling staff laptops needing per-user auth behind hotel firewalls: **Remote-Access VPN** (TLS or IKEv2).
+- **Requirement mandates encryption AND compatibility through an ISP NAT router**: choose **ESP (`IP Protocol 50`)** with NAT-T (`UDP 4500`), never **AH (`IP Protocol 51`)**.
+- **`show crypto ipsec sa` shows `#pkts encrypt: 500, #pkts decrypt: 0`**: outbound SA is working; investigate return routing, missing NAT exemption on the far end, or a firewall dropping ESP (`IP 50`).
 
 :::predict Diagnose before checking: why does `AH` fail completely when the branch router sits behind an ISP NAT gateway?
 **AH (IP Protocol 51)** authenticates the **immutable fields of the outer IP header** (including source/destination IP) and provides **no encryption**. The instant an ISP NAT box rewrites the outer source IP, the AH integrity hash fails on the far end and every packet is dropped. Always deploy **ESP** (with **UDP 4500 NAT-T** when NAT is present).

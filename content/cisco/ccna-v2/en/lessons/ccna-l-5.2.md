@@ -37,7 +37,9 @@ CCNA v2.0 specifically asks candidates to construct and select optimal operation
 | **4. Constraints** | Prevents out-of-scope or wrong-platform guesses | *"Use only valid IOS XE 17 commands. Limit fixes to Gi0/0/1. State explicitly if provided data is insufficient."* |
 | **5. Output Format** | Forces actionable, structured output | *"Return a 4-column table: Root Cause, Evidence From Output, Verification Command, Remediation."* |
 
-Including a brief **few-shot example** of one table row further locks down consistent formatting when integrating AI responses into incident tickets.
+Including a brief **few-shot example** of one table row further locks down consistent formatting when integrating AI responses into incident tickets. Contrast **zero-shot** prompting (instructions only, useful for quick conceptual questions) with **few-shot** prompting (supplying 1 to 2 sample input/output pairs so the model mirrors exact column headers, IOS XE command style, and severity labels). Pair few-shot examples with explicit **negative constraints** such as *"Do not invent interface timers not shown in the pasted output"* and *"List missing evidence before suggesting any configuration change"* to suppress guesswork cleanly.
+
+Why does **context hygiene** matter as much as prompt phrasing? Pasting an entire 1,500-line `show running-config` dilutes attention across irrelevant QoS maps, banner text, and unused SVIs while simultaneously risking accidental exposure of secrets. Supplying only the 30 to 60 lines directly tied to the fault (`show ip ospf neighbor`, `show ip ospf interface Gi0/0/1`, and filtered syslog lines) yields sharper, faster diagnostics at a fraction of the security risk.
 
 ## Data classification and sanitization before pasting anything
 
@@ -75,9 +77,24 @@ Candidate C (BEST CHOICE):
 
 ### Collecting focused evidence and verifying AI hypotheses
 
-Rather than dumping a 1,500-line running configuration, pull only scoped outputs (`show ip ospf neighbor`, `show ip ospf interface Gi0/0/1`, `show logging | include ADJCHG`), strip any authentication keys, mask real IPs, and then **treat every AI conclusion as a hypothesis**:
-- If the assistant ranks **Hello/Dead timer mismatch** #1 (`R1 Hello 10` vs `R2 Hello 5`), verify directly against raw `show ip ospf interface` before scheduling the fix.
-- If it ranks **MTU mismatch** #2, reject that hypothesis immediately if logs prove neighbors already reached `FULL` before dropping (MTU mismatches stall in `EXSTART`/`EXCHANGE`, not after `FULL`).
+Rather than dumping a 1,500-line running configuration, follow a repeatable four-step **sanitization and validation workflow**:
+1. Pull only scoped diagnostic outputs (`show ip ospf neighbor`, `show ip ospf interface Gi0/0/1`, `show logging | include ADJCHG`).
+2. Strip every **Restricted** credential (Type 5/7/8/9 hashes, TACACS+/RADIUS keys, IPsec PSKs, SNMP communities, private certificates) and replace real public IPs, ASNs, and hostnames with RFC 5737 documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and neutral labels (`R1`, `R2`, `SITE_A`) unless operating inside an approved private enterprise AI tenant.
+3. Submit the structured prompt inside the approved tool and **treat every AI conclusion as a testable hypothesis**, never as ground truth.
+4. Cross-check each ranked hypothesis directly against IOS XE protocol state machines and live device counters:
+   - If the assistant ranks **Hello/Dead timer mismatch** #1 (`R1 Hello 10` vs `R2 Hello 5`), verify directly against raw `show ip ospf interface` before scheduling a maintenance window.
+   - If it ranks **MTU mismatch** #2, reject that hypothesis immediately when syslog proves neighbors already reached **`FULL`** before dropping (MTU mismatches stall adjacencies in **`EXSTART`/`EXCHANGE`**, not after `FULL`).
+   - If it suggests an IOS command, confirm valid syntax on the exact target IOS XE release inside a lab or CLI `?` help before touching production.
+
+### Exam-option differentiation: selecting the best prompt candidate
+
+- **Prompt A is detailed and well formatted yet contains a raw `enable secret`, TACACS+ key, or unapproved customer IP**: **disqualified immediately** (security/data-classification violation always overrides formatting quality).
+- **Prompt B is brief (`"troubleshoot OSPF"`) with no platform, output, or format**: **reject** (underspecified; triggers generic advice and wrong-OS syntax).
+- **Prompt C defines Persona + Task + Sanitized scoped `show` data + IOS XE Constraints + Table Output Format**: **best choice**, combining technical precision, deterministic output structure, and policy compliance.
+
+### Iterative follow-up prompts for change-window safety
+
+When the first structured AI table identifies a plausible root cause (such as mismatched OSPF `Hello`/`Dead` timers on `Gi0/0/1`), avoid applying a raw remediation snippet straight from chat. Use a concise second prompt under the same constraints asking specifically for: (1) **read-only pre-check commands** to record baseline state (`show ip ospf neighbor`, `show ip route ospf`), (2) **exact configuration lines** scoped solely to `Gi0/0/1`, (3) **post-check verification commands** proving `FULL` adjacency recovery, and (4) **explicit one-line rollback commands** if the adjacency fails to reform within 60 seconds. Keeping pre-checks, edits, post-checks, and rollback cleanly separated makes peer review and CAB approval rapid and auditable.
 
 :::predict Choose the best prompt option before checking:
 You must pick between (1) a 400-word prompt with persona, constraints, table format, and the complete unsanitized `running-config` pasted into a public chatbot, OR (2) a 90-word prompt in the approved enterprise AI tool containing persona, specific task, sanitized `show ip ospf interface` outputs, IOS XE constraints, and a requested table format.
