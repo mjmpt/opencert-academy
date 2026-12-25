@@ -109,12 +109,12 @@ STP 標準化の change window では、全 switch の `show spanning-tree summa
 ## DS1/DS2 の per-VLAN root 設定と確認
 
 ```text
-! DS1: primary root for VLANs 10 & 20, secondary for VLAN 30
+! DS1: VLAN 10 と 20 のプライマリ ルート、VLAN 30 のセカンダリ
 DS1(config)# spanning-tree mode rapid-pvst
 DS1(config)# spanning-tree vlan 10,20 priority 4096
 DS1(config)# spanning-tree vlan 30 priority 8192
 
-! DS2: primary root for VLAN 30, secondary for VLANs 10 & 20
+! DS2: VLAN 30 のプライマリ ルート、VLAN 10 と 20 のセカンダリ
 DS2(config)# spanning-tree mode rapid-pvst
 DS2(config)# spanning-tree vlan 30 priority 4096
 DS2(config)# spanning-tree vlan 10,20 priority 8192
@@ -148,7 +148,7 @@ Switch A は priority 32768、MAC `0001.aaaa.1111`、Switch B は priority 8192�
 - 冗長 link を変更する前に、STP の役割・状態と change plan を確認します。PortFast は end host の edge port に限定します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.5 STP basics
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.5 STP の基礎
 - loop が broadcast storm と MAC flapping を起こす理由を説明します。
 - Bridge ID、System ID Extension、priority、MAC address の順で Root Bridge election を判断します。
 - root path cost と tie-breaker を読み、Rapid PVST+ の設定後に VLAN ごとの Root/Root Port と forwarding state を検証します。

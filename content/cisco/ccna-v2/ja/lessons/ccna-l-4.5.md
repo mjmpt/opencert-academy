@@ -133,13 +133,13 @@ IPsec overhead で実効 MTU が小さくなると、大きな packet は fragme
 - SA up の表示だけで完了とせず、packet counter と実 application path を両方向で確認します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.5 IPsec VPN
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.5 IPsec VPN
 - site-to-site と remote-access VPN を区別し、IKE/ESP/AH の役割を説明します。
 - tunnel/transport mode の packet header の違いを判断します。
 - IKEv2 negotiation、ESP SA、encaps/decaps counters、MTU/MSS 問題を確認します。
 :::
 
-## IOS XE IPsec status output
+## IOS XE での IPsec の状態表示
 
 ```oca-walkthrough
 {

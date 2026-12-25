@@ -134,7 +134,7 @@ AD より先に Longest Prefix Match を適用するため `/24` が選ばれま
 - 宛先付き `show ip route <address>` で next hop を確認します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 3.1 routing table
+:::exam-lens CCNA 200-301 v2.0 試験範囲 3.1 ルーティングテーブル
 - route code、prefix、next hop、metric、AD、gateway of last resort を読みます。
 - Longest Prefix Match、AD、protocol metric の順で選択します。
 - IPv4/IPv6 table を確認し、具体的な backup route と競合する protocol route を見つけます。
@@ -152,7 +152,7 @@ O     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1
   "type": "terminal",
   "title": "Branch の Routing Table で Longest Prefix Match と AD を調べる",
   "prompt": "Branch#",
-  "welcome": "Cisco IOS XE 17.9 Router Branch (lab console)\nTicket: payroll server 172.16.5.20 宛の traffic が fiber (10.1.1.2) でなく backup WAN (198.51.100.2) を通ります。\nIOS XE command を試してください: show ip route, show ip route 172.16.5.20, show ip route ospf, show ip route static",
+  "welcome": "Cisco IOS XE 17.9 支店ルータ Branch（ラボコンソール）\nチケット：給与サーバ 172.16.5.20 宛ての通信が光回線（10.1.1.2）ではなく予備 WAN（198.51.100.2）を通っています。\n使用できるコマンド：show ip route, show ip route 172.16.5.20, show ip route ospf, show ip route static",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show ip route": "Gateway of last resort is 203.0.113.1 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 203.0.113.1\n      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks\nC        10.1.1.0/30 is directly connected, GigabitEthernet0/0/1\nL        10.1.1.1/32 is directly connected, GigabitEthernet0/0/1\nO     172.16.0.0/16 [110/3] via 10.1.1.2, 00:12:44, GigabitEthernet0/0/1\n      172.16.0.0/16 is variably subnetted\nS        172.16.5.0/24 [1/0] via 198.51.100.2",

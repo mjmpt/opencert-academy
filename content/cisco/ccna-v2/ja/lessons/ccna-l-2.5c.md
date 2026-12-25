@@ -128,16 +128,16 @@ Root Guard は Designated downlink に配置し、実際の Root Bridge へ向�
 - `show spanning-tree inconsistentports` と `show interfaces status err-disabled` で状態を分けて確認します。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.5 STP protection
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.5 STP の保護機能
 - PortFast、BPDU Guard、Root Guard、Loop Guard、UDLD を脅威と正しい port role に対応させます。
 - global default と per-interface guard を設定し、`err-disabled`、`root-inconsistent`、`loop-inconsistent` を区別します。
 - syslog mnemonic と show output から発動原因、recovery 方法を判断します。
 :::
 
-## IOS XE configuration and verification output
+## IOS XE の設定と確認コマンドの出力
 
 ```text
-! Access Switch SW-F3: PortFast + BPDU Guard on edge ports, Loop Guard on uplinks
+! アクセス スイッチ SW-F3: エッジ ポートで PortFast と BPDU Guard、有線アップリンクで Loop Guard
 SW-F3(config)# spanning-tree mode rapid-pvst
 SW-F3(config)# spanning-tree portfast default
 SW-F3(config)# spanning-tree portfast bpduguard default
@@ -146,7 +146,7 @@ SW-F3(config)# errdisable recovery interval 300
 SW-F3(config)# interface range GigabitEthernet1/0/49 - 50
 SW-F3(config-if-range)# spanning-tree guard loop
 
-! Distribution Switch DS1: Root Guard on downlinks toward access/lab switches
+! ディストリビューション スイッチ DS1: アクセス／ラボ スイッチ側のダウンリンクで Root Guard
 DS1(config)# interface TenGigabitEthernet1/1/1
 DS1(config-if)# spanning-tree guard root
 ```

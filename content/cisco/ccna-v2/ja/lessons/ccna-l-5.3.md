@@ -115,7 +115,7 @@ Northbound REST API で controller に宣言的な意図を渡します。contro
 - IaC は desired state を version control と review に置き、secret を repository に含めません。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.3 network management
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.3 ネットワーク管理
 - device-based、cloud-based、controller-based、automation、IaC model を比較します。
 - northbound/southbound API、NETCONF、RESTCONF、YANG の役割を説明します。
 - structured JSON/YAML/XML data と declarative/idempotent rollout を見分けます。

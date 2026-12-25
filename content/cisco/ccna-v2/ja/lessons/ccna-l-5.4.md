@@ -121,7 +121,7 @@ manager と agent 間のポーリング要求/応答と、agent から manager �
 - UDP 161 は polling、UDP 162 は notification receiver の基本 port です。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.4 SNMP
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.4 SNMP
 - manager、agent、MIB、OID、poll、trap/inform の役割を説明します。
 - SNMPv2c と SNMPv3 authNoPriv/authPriv の security を比較します。
 - device/manager の port、ACL、trap destination、NTP を検証します。

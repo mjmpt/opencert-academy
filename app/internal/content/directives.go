@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/ast"
+	"github.com/yuin/goldmark/text"
 )
 
 // ValidArchetypes lists the supported course pedagogical archetypes.
@@ -169,6 +171,36 @@ func lessonCallout(line string) (kind, title string) {
 	}
 }
 
+// calloutLabel allows inline code and emphasis without embedding links,
+// images or block elements in a heading or disclosure control.
+func calloutLabel(md goldmark.Markdown, label string) string {
+	if !strings.ContainsAny(label, "`*") {
+		return html.EscapeString(label)
+	}
+	source := []byte(label)
+	doc := md.Parser().Parse(text.NewReader(source))
+	if doc.ChildCount() != 1 || doc.FirstChild().Kind() != ast.KindParagraph {
+		return html.EscapeString(label)
+	}
+	var out bytes.Buffer
+	for child := doc.FirstChild().FirstChild(); child != nil; child = child.NextSibling() {
+		safe := true
+		_ = ast.Walk(child, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
+			switch n.Kind() {
+			case ast.KindText, ast.KindCodeSpan, ast.KindEmphasis:
+				return ast.WalkContinue, nil
+			default:
+				safe = false
+				return ast.WalkStop, nil
+			}
+		})
+		if !safe || md.Renderer().Render(&out, source, child) != nil {
+			return html.EscapeString(label)
+		}
+	}
+	return out.String()
+}
+
 // renderLessonBody preprocesses semantic callout fences (:::brief, :::exam-lens,
 // :::warning, :::predict) and interactive JSON widget fences (oca-walkthrough,
 // oca-lab, oca-figure), runs Goldmark in strict safe mode on Markdown prose,
@@ -291,31 +323,29 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 				}
 				innerBody := strings.Join(inner, "\n")
 				wordLines = append(wordLines, arg, innerBody)
+				// A one-line brief contains the scenario itself, not a short kicker.
+				if kind == "brief" && strings.TrimSpace(innerBody) == "" {
+					innerBody, arg = arg, ""
+				}
 				var ibuf bytes.Buffer
 				if err := md.Convert([]byte(innerBody), &ibuf); err != nil {
 					return res, err
 				}
 				switch kind {
-				case "brief":
-					res.CustomCallouts = true
+				case "brief", "exam-lens", "warning":
+					class := "callout-warn"
+					if kind != "warning" {
+						res.CustomCallouts = true
+						class = "callout-scenario"
+						if kind == "exam-lens" {
+							class = "callout-exam"
+						}
+					}
 					title := ""
 					if arg != "" {
-						title = `<p class="callout-kicker">` + html.EscapeString(arg) + `</p>`
+						title = `<p class="callout-kicker">` + calloutLabel(md, arg) + `</p>`
 					}
-					addBlock(`<div class="callout-scenario">` + title + ibuf.String() + `</div>`)
-				case "exam-lens":
-					res.CustomCallouts = true
-					title := ""
-					if arg != "" {
-						title = `<p class="callout-kicker">` + html.EscapeString(arg) + `</p>`
-					}
-					addBlock(`<div class="callout-exam">` + title + ibuf.String() + `</div>`)
-				case "warning":
-					title := ""
-					if arg != "" {
-						title = `<p class="callout-kicker">` + html.EscapeString(arg) + `</p>`
-					}
-					addBlock(`<div class="callout-warn">` + title + ibuf.String() + `</div>`)
+					addBlock(`<div class="` + class + `">` + title + ibuf.String() + `</div>`)
 				case "predict":
 					if strings.TrimSpace(innerBody) == "" {
 						res.Problems = append(res.Problems, ":::predict callout needs an answer")
@@ -324,7 +354,7 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 					if prompt == "" {
 						prompt = "Predict the result before checking"
 					}
-					addBlock(`<details class="oca-predict"><summary>` + html.EscapeString(prompt) + `</summary><div class="oca-predict-body">` + ibuf.String() + `</div></details>`)
+					addBlock(`<details class="oca-predict"><summary>` + calloutLabel(md, prompt) + `</summary><div class="oca-predict-body">` + ibuf.String() + `</div></details>`)
 				}
 				continue
 			}

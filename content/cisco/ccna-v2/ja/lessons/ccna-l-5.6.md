@@ -121,7 +121,7 @@ WAN インターフェイスは 02:13:07 にダウンし、02:17:11 に復旧し
 - ACL `log` は一致 event を記録します。広い ACL logging や debug は CPU/log volume を増やすため範囲を絞ります。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 5.6 syslog
+:::exam-lens CCNA 200-301 v2.0 試験範囲 5.6 syslog
 - IOS syslog header の timestamp、facility、severity、mnemonic を読む。
 - severity 0〜7 と console/buffer/terminal/remote logging destination を区別します。
 - NTP、remote syslog、configuration-change logging を組み合わせて event sequence を再構成します。

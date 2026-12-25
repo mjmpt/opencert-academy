@@ -58,7 +58,7 @@ $ dig @ns1.newhost.example shop.example A +short
 203.0.113.80                      # Authoritative server already serves new IPv4 cleanly
 
 $ dig shop.example AAAA +short
-2001:db8:old::40                  # Forgotten AAAA record -> IPv6 shoppers hit dead old host
+2001:db8:40::40                   # Forgotten AAAA record -> IPv6 shoppers hit dead old host
 
 $ dig shop.example MX +short
 10 mail.oldhost.example.          # Stale MX -> inbound store emails bounce

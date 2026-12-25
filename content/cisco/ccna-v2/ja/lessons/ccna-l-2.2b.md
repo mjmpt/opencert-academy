@@ -75,7 +75,7 @@ IoT 機器は古いことが多く、パッチを当てられず、セキュリ�
 次の設定では Local Mode AP、FlexConnect AP、隔離した IoT センサー、ハイパーバイザの uplink を、それぞれの役割に合わせます。
 
 ```text
-! 1. Local-Mode Lightweight AP (single VLAN via CAPWAP)
+! 1. ローカルモードの軽量 AP（CAPWAP 経由の単一 VLAN）
 SW-H2(config)# interface GigabitEthernet1/0/10
 SW-H2(config-if)# description AP-LOCAL-H2-01
 SW-H2(config-if)# switchport mode access
@@ -83,7 +83,7 @@ SW-H2(config-if)# switchport access vlan 50
 SW-H2(config-if)# spanning-tree portfast
 SW-H2(config-if)# power inline auto
 
-! 2. FlexConnect AP (trunk with native management VLAN 50 + local SSID VLANs 60,70)
+! 2. FlexConnect AP（native 管理 VLAN 50 とローカル SSID VLAN 60、70 を通すトランク）
 SW-H2(config)# interface GigabitEthernet1/0/11
 SW-H2(config-if)# description AP-FLEX-H2-02
 SW-H2(config-if)# switchport mode trunk
@@ -92,7 +92,7 @@ SW-H2(config-if)# switchport trunk allowed vlan 50,60,70
 SW-H2(config-if)# spanning-tree portfast trunk
 SW-H2(config-if)# power inline auto
 
-! 3. Isolated IoT Medical Sensor (strict MAC cap + broadcast storm control)
+! 3. 分離された医療用 IoT センサー（厳格な MAC アドレス上限とブロードキャスト storm control）
 SW-H2(config)# interface GigabitEthernet1/0/12
 SW-H2(config-if)# description IOT-PUMP-ROOM-14
 SW-H2(config-if)# switchport mode access
@@ -104,7 +104,7 @@ SW-H2(config-if)# switchport port-security maximum 1
 SW-H2(config-if)# switchport port-security violation restrict
 SW-H2(config-if)# storm-control broadcast level 5.00
 
-! 4. Hypervisor Cluster Host (LACP trunk carrying identical cluster VLANs, NO max-1 MAC cap)
+! 4. ハイパーバイザー クラスタ ホスト（同一のクラスタ VLAN を運ぶ LACP トランク、MAC アドレス上限 1 は設定しない）
 SW-H2(config)# interface range GigabitEthernet1/0/20 - 21
 SW-H2(config-if-range)# switchport mode trunk
 SW-H2(config-if-range)# switchport trunk allowed vlan 110,120,130
@@ -156,7 +156,7 @@ Po5       HYP-HOST-3        connected    trunk  a-full a-2000
 - 静的 NIC teaming の hypervisor に向かうスイッチポートで LACP を有効にする: 両側で 802.3ad LACP の設定を一致させます。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 2.2 複数ロールのエッジポート
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.2 複数ロールのエッジポート
 - Local Mode AP、FlexConnect/Autonomous AP、hypervisor、appliance、IoT sensor に access、802.1Q trunk、LACP Port-Channel のどれを選ぶか判断します。
 - multi-MAC host を壊さず `portfast`、`portfast trunk`、`bpduguard`、`port-security`、`storm-control`、PoE+、unused port parking を適用します。
 - `show interfaces status`、`show power inline`、`show port-security interface` で PoE -> DHCP -> routing/CAPWAP -> Option 43/DNS の WLC join を調べます。

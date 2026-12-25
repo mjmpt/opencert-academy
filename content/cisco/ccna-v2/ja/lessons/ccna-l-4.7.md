@@ -135,7 +135,7 @@ Snooping binding table が正しく学習されているか、DHCP server 側 up
 - err-disabled port を復旧する前に、rogue device や loop の原因を取り除きます。
 :::
 
-:::exam-lens CCNA 200-301 v2.0 objective 4.7 Layer 2 security
+:::exam-lens CCNA 200-301 v2.0 試験範囲 4.7 レイヤー 2 のセキュリティ
 - DHCP Snooping、DAI、storm control、RA Guard、port security が防ぐ攻撃を対応させます。
 - trusted/untrusted port と snooping binding の DAI 依存関係を説明します。
 - violation counter、err-disabled state、safe recovery を確認します。
@@ -188,7 +188,7 @@ Snooping binding table が正しく学習されているか、DHCP server 側 up
 ```
 
 ```text
-! 1. DHCP Snooping (enable FIRST + trust uplink + disable Option 82 on L2 access)
+! 1. DHCP Snooping（最初に有効化し、アップリンクを信頼し、L2 アクセス側では Option 82 を無効化）
 ip dhcp snooping
 ip dhcp snooping vlan 10,20
 no ip dhcp snooping information option
@@ -197,12 +197,12 @@ interface TenGigabitEthernet1/1/1
 interface range GigabitEthernet1/0/1 - 48
  ip dhcp snooping limit rate 10
 
-! 2. Dynamic ARP Inspection (depends on snooping bindings + trust uplink)
+! 2. Dynamic ARP Inspection（Snooping のバインディングと信頼済みアップリンクに依存）
 ip arp inspection vlan 10,20
 interface TenGigabitEthernet1/1/1
  ip arp inspection trust
 
-! 3. Storm Control & IPv6 RA Guard on host-facing ports ONLY
+! 3. Storm Control と IPv6 RA Guard はホスト接続ポートだけに設定
 ipv6 nd raguard policy HOSTS
  device-role host
 interface range GigabitEthernet1/0/1 - 48
@@ -210,7 +210,7 @@ interface range GigabitEthernet1/0/1 - 48
  storm-control action trap
  ipv6 nd raguard attach-policy HOSTS
 
-! 4. Port Security (requires static switchport mode access first!)
+! 4. Port Security（先に switchport mode access を静的に設定する必要がある）
 interface GigabitEthernet1/0/20
  switchport mode access
  switchport port-security
