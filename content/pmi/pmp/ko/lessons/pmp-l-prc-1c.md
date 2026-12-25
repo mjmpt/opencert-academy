@@ -64,12 +64,12 @@ status: draft
 6. 추적성을 감사 점검합니다. 최근 다섯 건의 결정을 표본 추출해 각각 업데이트된 계획 항목에 나타나는지 확인합니다.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+의사결정 자료 (4개월 차 발췌)
+결정 1: 전시 체류 시간이 목표보다 40% 낮음
+선택지: 상호작용 재설계 (비용 85k, 6주), 공간 재배치, 이벤트 운영으로 수용
+권고: 재설계, 보유한 예비비에서 자금 조달
+정의 확인: 약정 기준으로 지출을 기록하고 재무와 건설 기준을 일치시킴
+조치: 통합 계획 v4를 발행하고 예산 기준선을 업데이트
 ```
 
 이 팩은 서로 충돌하던 세 가지 일화를 추적 가능한 하나의 결정으로 바꿉니다. 체류 시간 편차가 원인과 비용이 산정된 선택지를 동반해 도착하므로 후원자는 즉흥 반응 대신 선택을 내릴 수 있습니다. 정의 점검은 사전에서 측정 기준을 고정함으로써 지출 논쟁을 영구히 종결합니다. 버전 4 재발행은 결정이 실제로 계획에 진입했음을 증명하며, 이것이 진정한 관리와 단순 회의록 작성의 차이입니다.

@@ -64,12 +64,12 @@ status: draft
 6. 템플릿과 날짜를 갖춘 팀, 재무위원회 및 보조금 기관용 세 가지 보고 산출물을 정의합니다.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+재무 계획 (발췌)
+건설 기준선: 3개 자금 흐름에 걸쳐 6.2m, 흐름별 조건 매핑
+예비비: 위험 등록부에서 산정한 420k, 기준선 내 보유, 프로젝트 위원회가 해제
+관리 예비비: 재무 위원회가 250k 보유, 의사결정에 따라서만 해제
+31개월 차부터 운영 비용: 보조금 범위에서 제외, 대학 예산 자료는 18개월 차까지 제출
+추적: 약정은 매주, 획득 가치는 매월, 보조금 점검은 분기별
 ```
 
 이 계획은 보호 장치를 가시화합니다. 리스크에서 정량화된 우발 예비비는 항목별로 방어할 수 있고, 프로젝트 권한 밖에 둔 관리 예비비는 조용한 전용을 막아 줍니다. 운영 비용 항목은 자금이 지원된 건물에 자금이 편성된 기술자가 없는 개관 당일의 전형적 함정을 예방합니다. 지출 시점을 보조금 만료에 겹쳐 두면 재무 달력이 팀이 관리할 수 있는 인도 제약으로 바뀝니다.

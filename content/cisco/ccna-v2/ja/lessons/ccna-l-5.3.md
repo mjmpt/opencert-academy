@@ -1,16 +1,37 @@
 ---
 id: ccna-l-5.3
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-5.3]
 lang: ja
 title: "ネットワーク管理のアプローチ: デバイスベース、クラウドベース、コントローラーベース、自動化、Infrastructure as Code"
 summary: "1 台ずつ CLI で設定する方法から、クラウド ダッシュボード、コントローラー、自動化、宣言的な Infrastructure as Code まで、ネットワークの管理方法を、ノースバウンドおよびサウスバウンドの API、NETCONF、RESTCONF、YANG とともに扱います。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-25
+  - url: https://www.rfc-editor.org/rfc/rfc6241
+    title: "RFC 6241, Network Configuration Protocol (NETCONF) (IETF)"
+    checked: 2026-11-25
+    expect: ["NETCONF"]
+  - url: https://www.rfc-editor.org/rfc/rfc8040
+    title: "RFC 8040, RESTCONF Protocol (IETF)"
+    checked: 2026-11-25
+    expect: ["RESTCONF"]
+  - url: https://www.rfc-editor.org/rfc/rfc8199
+    title: "RFC 8199, YANG Module Classification (IETF)"
+    checked: 2026-11-25
+    expect: ["YANG"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief 設計審査: 300 店舗へ VLAN を展開し、手作業による CLI 設定のばらつきを防ぐ
 ある小売チェーンは 300 店舗を管理しており、各店舗にはルーター 1 台、スイッチ 2 台、アクセス ポイント 3 台があります。現在、エンジニアは変更を行うために各デバイスへ SSH で接続しています。前四半期には、決済端末用の新しい VLAN の展開に 2 週間かかり、2 店舗が漏れ、1 店舗では入力ミスによってレジが午前中ずっと停止しました。IT ディレクターは、次の予算会議の前に、4 つの選択肢を比較するようネットワーク チームに求めています。その 4 つとは、クラウド管理のプラットフォーム、オンプレミスのコントローラー、自動化ツールチェーン、そして設定を Git に保存する Infrastructure as Code です。比較表を作成するのがあなたの仕事です。
+:::
 
-## 押さえておくべきこと
+## ネットワーク管理方式と API
 
 ### 5 つの管理アプローチ
 
@@ -63,60 +84,139 @@ IaC は通常、宣言型で **冪等** です。同じファイルを 2 回適�
 
 ドリフトとは、デバイスがどう設定されるべきかと、実際の状態との間に生じる、徐々に広がるずれのことです。たとえば、エンジニアが障害中にスイッチを手作業で直し、その記録を忘れることがあります。また、展開の際に 1 店舗が飛ばされることもあります。デバイスベースの管理では、デバイスを標準と比較する仕組みがないため、ドリフトが起きやすくなります。コントローラー、自動化ツール、IaC パイプラインは、いずれも実行中の設定とあるべき状態を比較し、差異を報告したり修正したりできます。定期的なドリフト レポートは、見えないずれを、次の障害を引き起こす前にチケットに変えます。
 
-## 実際の仕組み
+## controller と model-driven interface の流れ
 
 ### IOS XE でプログラマブル インターフェイスを有効にする
 
-```text
-netconf-yang
-restconf
-ip http secure-server
-```
+
 
 `netconf-yang` は NETCONF エージェントを起動します。`restconf` と HTTPS サーバーは RESTCONF を有効にします。アクセスには、ローカル アカウントまたは AAA を通じて、適切な権限を持つユーザーが引き続き必要です。
 
 ### RESTCONF の読み取り
 
-```text
-GET https://10.10.1.1/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
-Accept: application/yang-data+json
-```
+
 
 応答は JSON で、インターフェイスの名前、説明、有効状態が含まれます。スクリプトは CLI のテキストを解析せずに、そのまま利用できます。
 
 ### ディレクターのための比較
 
-```text
-必要な機能                          デバイス  クラウド  コントローラー  自動化  IaC
-300 店舗へ VLAN を素早く展開        いいえ    はい      はい            はい    はい
-新しい店舗をゼロタッチで展開         いいえ    はい      はい            一部    一部
-すべての変更のレビューと履歴         いいえ    一部      一部            一部    はい
-インターネット回線が停止しても動作   はい      限定的    はい            はい    はい
-低レベルのトラブルシューティング     はい      限定的    はい            はい    該当なし
-```
+
 
 チームは、ゼロタッチの店舗展開とアシュアランスのために中央のプラットフォーム (クラウドまたはコントローラー) を推奨します。その上に IaC を載せ、すべての変更がレビューを通り、履歴が残るようにします。トラブルシューティングには、デバイスの CLI を引き続き使います。決済用 VLAN の展開は、1 つのレビュー済みの変更となり、1 回のメンテナンス時間帯ですべての店舗に適用されます。
 
-## よくある落とし穴
+:::predict controller は「全 300 店舗に Payment VLAN 40 を作る」という意図を、どのように各 device の設定へ反映しますか？
+Northbound REST API で controller に宣言的な意図を渡します。controller は管理対象と現在の状態を、目標状態と比較して差分を把握し、Southbound NETCONF/RESTCONF を使って YANG model に沿う構造化データを device に送ります。同じ設定を再適用しても不要な変更が起きないことを確認します。
+:::
 
-- **ノースバウンドとサウスバウンドを混同すること。** ノースバウンドはアプリケーションに、サウスバウンドはデバイスに向かいます。
-- **NETCONF と RESTCONF の転送を混同すること。** NETCONF は SSH を使い、RESTCONF は HTTPS を使います。
-- **IaC を単なるスクリプトだと考えること。** IaC は、バージョン管理され、レビューされ、繰り返し適用できる、あるべき状態のことです。
-- **クラウド管理の依存関係を無視すること。** デバイスが管理変更を受け取るには、クラウドへの経路が必要です。
-- **パイプラインでレビューを省くこと。** 自動化は、ミスをすべての拠点に一度に適用してしまいます。
+:::warning Network management model の選択
+- device-based CLI は細かい直接制御に向きますが、大規模展開で手作業 drift が増えます。
+- controller/cloud は policy と inventory を集約しますが、API role、scope、controller reachability、rollback を設計します。
+- NETCONF/RESTCONF は device-facing southbound interface です。Northbound API は application/controller 間の interface です。
+- IaC は desired state を version control と review に置き、secret を repository に含めません。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 5.3 network management
+- device-based、cloud-based、controller-based、automation、IaC model を比較します。
+- northbound/southbound API、NETCONF、RESTCONF、YANG の役割を説明します。
+- structured JSON/YAML/XML data と declarative/idempotent rollout を見分けます。
+:::
 
-- デバイスベース、クラウドベース、コントローラーベース、自動化ベース、IaC の管理方法を説明できること。
-- シナリオに対して、それぞれの長所と短所を比較できること。
-- コントローラー アーキテクチャにおけるノースバウンド API とサウスバウンド API を説明できること。
-- NETCONF、RESTCONF、YANG と、それぞれの転送を認識できること。
-- 宣言型と手続き型を区別し、冪等性を説明できること。
+## controller architecture と structured data の例
 
-## まとめ
+```oca-walkthrough
+{
+  "id": "ccna-l-5-3-controller-flow",
+  "mode": "flow",
+  "title": "controller API: Northbound REST、Southbound NETCONF/RESTCONF、YANG",
+  "caption": "Git IaC/application intent が Northbound API から controller へ入り、structured data として Southbound protocol で IOS XE fleet へ配信されます。",
+  "trademark": "Original OpenCert Academy instructional diagram based on IETF RFC 6241 (NETCONF), RFC 8040 (RESTCONF), and RFC 8199 (YANG). Cisco and CCNA are registered trademarks of Cisco Systems, Inc.",
+  "nodes": [
+    {
+      "id": "iac",
+      "label": "Git IaC / application",
+      "sub": "宣言型 YAML と PR review"
+    },
+    {
+      "id": "nbi",
+      "label": "Northbound API",
+      "sub": "HTTPS 上の REST/JSON"
+    },
+    {
+      "id": "ctrl",
+      "label": "SDN controller",
+      "sub": "policy、inventory、assurance"
+    },
+    {
+      "id": "sbi",
+      "label": "Southbound API",
+      "sub": "NETCONF (SSH) / RESTCONF (HTTPS)"
+    },
+    {
+      "id": "dev",
+      "label": "IOS XE fleet",
+      "sub": "YANG model の structured config"
+    }
+  ],
+  "edges": [
+    {
+      "from": "iac",
+      "to": "nbi"
+    },
+    {
+      "from": "nbi",
+      "to": "ctrl"
+    },
+    {
+      "from": "ctrl",
+      "to": "sbi"
+    },
+    {
+      "from": "sbi",
+      "to": "dev"
+    }
+  ],
+  "steps": [
+    {
+      "active": [
+        "iac",
+        "nbi"
+      ],
+      "label": "Step 1: app と IaC pipeline が Northbound API で controller に接続",
+      "note": "Git の peer review 後、CI/CD pipeline は「Payment VLAN 40 を全 300 店舗に配置」のような declarative intent を Northbound REST/HTTPS API に送ります。"
+    },
+    {
+      "active": [
+        "ctrl"
+      ],
+      "label": "Step 2: controller が intent を device state と照合",
+      "note": "controller は desired state と live inventory を比較し、手作業変更による configuration drift を見つけます。"
+    },
+    {
+      "active": [
+        "ctrl",
+        "sbi"
+      ],
+      "label": "Step 3: controller が Southbound protocol で structured data を送信",
+      "note": "Southbound API は network device 側を向きます。NETCONF (RFC 6241、SSH TCP 830、XML) または RESTCONF (RFC 8040、HTTPS TCP 443、JSON/XML) で設定し、壊れやすい CLI screen scraping を置き換えます。"
+    },
+    {
+      "active": [
+        "dev"
+      ],
+      "label": "Step 4: IOS XE が YANG model で検証し idempotent に適用",
+      "note": "YANG (RFC 8199) は interface、VLAN、route の structured schema を定めます。desired state に達した後で同じ intent を再送しても不要な変更はありません。"
+    }
+  ]
+}
+```
 
-- デバイスベースの CLI は規模に対応できません。中央集権的で自動化されたアプローチは、ミスと時間を減らします。
-- クラウドベースの管理はベンダーのダッシュボードを使います。コントローラーベースの管理はオンプレミスのコントローラーを使います。
-- コントローラーは、アプリケーション向けにノースバウンド API を公開し、デバイスとはサウスバウンド プロトコルで通信します。
-- SSH 上の NETCONF と HTTPS 上の RESTCONF は、YANG で定義された構造化データをやり取りします。
-- Infrastructure as Code は、あるべき状態をレビュー、履歴、ロールバック付きでバージョン管理に保存します。
+```text
+Router(config)# netconf-yang
+Router(config)# restconf
+Router(config)# ip http secure-server
+```
+
+```text
+GET https://10.10.1.1/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+Accept: application/yang-data+json
+```

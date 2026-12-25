@@ -64,11 +64,11 @@ status: draft
 6. 비전 필터가 공개적으로 작동함을 보여 주도록 비전에 비춘 운영위원회 결정을 기록합니다.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+비전: 모든 진료소의 환자가 더 빨리 적절한 예약을 할 수 있음
+측정 지표: 빈 예약 슬롯 50% 감소, 기간은 6개월 이내
+오너: 프로젝트 관리자, 각 운영위원회 회의에서 검토
+제안 검증: 전화 예약에 어려움을 겪는 환자를 위한 셀프서비스 예약
+의사결정 규칙: 예약 지표가 개선되는 경우에만 승인
 ```
 
 매 운영위원회 회의에서 빈 슬롯 지표를 동일한 기준선과 비교하되, 지역 합계로만 보고하지 말고 9개 진료소 전체에 걸쳐 보고하십시오. 지역 전체 개선 수치 뒤에는 접근성이 오히려 악화된 특정 진료소가 가려질 수 있으므로, 소유자는 셀프서비스 확장을 요청하기 전에 전체 결과와 진료소별 패턴을 함께 제시해야 합니다. 기능이 출시되었거나 예약이 온라인으로 이동했다는 이유만으로 제안이 성공한 것은 아닙니다. 결정 기록에는 합의된 지표가 움직였는지, 어떤 환자가 혜택을 받았는지, 그리고 어떤 접근성 또는 전화 지원 증빙이 아직 미결인지 명시해야 합니다. 6개월 목표를 달성하지 못했다면 비전을 바꾸기 전에 진료소 대표들과 문구와 가정을 먼저 검토하십시오. 인도를 성공으로 포장하기 위해 목표치를 낮추어서는 안 됩니다.

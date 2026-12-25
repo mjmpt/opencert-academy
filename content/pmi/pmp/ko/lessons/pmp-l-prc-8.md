@@ -68,15 +68,15 @@ status: draft
 6. 업데이트 주기, 편차 임계값 및 변경 경로를 담은 일정 관리 계획을 게시합니다.
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+일정 기준선 발췌
+부두 토목 공사: 예측형 네트워크, 조수 작업 시간 반영, 마일스톤은 40주 차
+크레인: 제작은 30주 차 종료, 운송은 36주 차 종료
+병행 부두 보강: 36주 차 준비 완료
+설치는 36~42주 차, 이후 44주 차까지 시운전
+시운전 게이트: 48주 차, 항만 운영과 공유
+소프트웨어: 3주마다 증분, 통합 이벤트는 44주 차
+3점 추정 예: (10 + 4x14 + 18) / 6 = 14주
+기준선 버전 1.0, 종속 준설 프로젝트에 통지 완료
 ```
 
 기준선 발췌본은 하이브리드 계획이 하나의 산출물로 작동하는 모습을 보여 줍니다. 애자일 소프트웨어 상세 계획은 단기에 머물면서도 통합 이벤트는 크레인 사슬에 고정되므로 양측 모두 상대 리듬을 무시하지 않습니다. 3점 추정 계산은 입력값과 함께 기록되어 실적이 도착했을 때 14주 추정치를 감사할 수 있게 합니다. 기준선 시점에 인접 준설 프로젝트에 통지하면 조율이 뒤늦은 발견이 아니라 관리되는 의존성으로 바뀝니다.

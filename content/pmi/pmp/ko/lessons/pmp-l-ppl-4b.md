@@ -64,12 +64,12 @@ status: draft
 6. 관문에서 이해관계자의 권력과 필요를 재분석하고 소유자 및 날짜와 함께 계획 변경 사항을 기록합니다.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+공유 상충관계 표 (자금 게이트 발췌)
+선택지 A 제방: 홍수 방지 목표 달성, 서식지 규칙 미준수, 비용 높음
+선택지 B 저렴한 벽: 농업 구역 2곳에서 홍수 방지 목표 미달, 비용 낮음
+선택지 C 경로 변경: 홍수 방지 목표 달성, 서식지 영향 완화, 비용 중간
+약속 이행: 보상 관련 답변을 정해진 날짜에 두 차례 제공
+다음 단계: 10일 차에 스폰서가 선택지 C의 절충안을 결정
 ```
 
 이 테이블은 세 회의실에 하나의 공통 증빙 기반을 투입하므로 각 그룹이 동일한 사실을 놓고 협상하게 됩니다. 대안 C는 설득의 목소리가 커서가 아니라 모든 그룹이 이미 수용한 기준에서 도출됩니다. 지킨 약속 항목은 후원자에게 왜 농민과 공기업이 여전히 참석하는지 상기시켜 줍니다. 작은 약정을 일정대로 지켰기에 하나의 큰 논쟁적 결정을 위한 신뢰도를 확보한 것입니다.

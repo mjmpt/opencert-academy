@@ -64,11 +64,11 @@ status: draft
 6. 운영위원회 회의가 최후통첩이 아니라 선택지를 듣도록 양측 리드에게 에스컬레이션 경로를 개별적으로 사전 설명합니다.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+갈등 로그 항목 14
+원인: 표준 (보존 규칙)과 권한 (헌장 조항 3과 7이 충돌)
+상황: 보조금 마일스톤까지 9일, 마이그레이션 단계는 되돌릴 수 없음
+의사결정 권한: 데이터 보호 리드가 보존 규칙을 해석하고 스폰서가 일정 절충안을 결정
+그라운드 룰 확인: 우려 사항을 1영업일 이내 로그에 제기
 ```
 
 사흘 뒤 예정된 운영위원회 회의 전에 데이터 보호 리드에게 적용 가능한 보존 조항을 특정하고 서면 해석을 제공하도록 요청하십시오. 시나리오상 해당 마이그레이션 단계는 되돌릴 수 없으므로, 그 해석이 확정되지 않은 동안에는 해당 단계를 일시 중지 상태로 유지합니다. 동시에 인도 리드에게는 9일 남은 보조금 마감일의 일정 영향을 산정하고 후원자를 위한 작업 순서 재조정 대안을 준비하도록 요청합니다. 기준을 해석하는 리드가 일정 압박으로 기준을 거래하도록 강요받아서는 안 되며, 반대로 전문가에게 자금 상충 결정을 떠넘겨서도 안 됩니다. 그러면 운영위원회 결정은 보존 규정 준수 경로와 후원자의 일정 선택이라는 두 가지 별개 사실을 명확히 기록할 수 있습니다. 팀이 이 분쟁이 복도의 주장에서 책임 있는 의사결정으로 옮겨갔음을 확인할 수 있도록 날짜, 소유자 및 다음 점검 일자를 갈등 로그에 추가하십시오.

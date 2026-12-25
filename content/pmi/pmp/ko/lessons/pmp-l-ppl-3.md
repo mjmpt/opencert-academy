@@ -64,12 +64,12 @@ status: draft
 6. 2주차에 신규 합류자들과 차트 및 기대치를 검토하며, 행동 기준은 유지하되 담당자 이름만 최신화합니다.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+팀의 기대사항 (5일 차 팀 작성)
+조용히 재작업하지 않기: 중복 작업을 당일 스탠드업에서 알림
+블로커는 1시간 이내에 제기하고 검토는 1영업일 이내에 수행
+의사결정 오너: 스키마, 릴리스, 인시던트, 공급업체 (차트 v1 게시)
+팀 단독 결정: 스프린트 작업 순서, 구현 방식
+게이트 적용: 스키마 변경과 프로덕션 릴리스 (규제 요구사항)
 ```
 
 차트 v1을 게시한 후 처음 2주를 새로운 가드레일의 시험 기간으로 활용하십시오. 일상적인 작업 순서 교체가 스프린트 순서에만 영향을 준다면 스쿼드가 프로젝트 관리자를 기다리지 않고 결정하고 기록합니다. 반면 제안이 데이터베이스 스키마나 운영 릴리스를 변경한다면 지정된 승인자가 증빙을 검토해 관문 결정을 내립니다. 팀 보드에서 중복 작업과 소유자 없는 장애 요소를 추적한 뒤, 합의된 점검 시점에 기존 11명과 신규 8명 구성원 모두와 패턴을 검토합니다. 두 리드가 여전히 서로의 작업을 다시 하고 있다면 차트가 단일 책임 소유자를 지정했는지 아니면 둘 다 기여자로만 나열했는지 점검하십시오. 증빙이 경로 공백을 보여 주면 역할 매핑을 수정하되, 신규 합류자를 위해 팀이 합의한 행동 기준은 안정적으로 유지합니다.

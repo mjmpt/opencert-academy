@@ -64,12 +64,12 @@ status: draft
 6. 다음 분기에 원장을 다시 측정하고 더 이상 제값을 하지 못하는 품질 활동을 폐기합니다.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+품질 비용 원장 (연간 발췌)
+예방 20000, 평가 30000, 내부 실패 45000, 외부 실패 60000
+합계 155000, 외부 실패는 전체의 39%
+결정: 예방에 15000을 추가하고 플래그 및 재구성 검사를 자동화
+지속가능성: 회피한 반복 실행과 임상의 시간을 릴리스별로 기록
+컴플라이언스: 변경 이력 이전 완료, 게이트 제출 점검 가동
 ```
 
 이 원장은 최적화 주장을 수사적 표현이 아니라 산술 근거로 만듭니다. 예방과 평가 50,000 대비 60,000에 달하는 외부 실패는 현재 균형이 비싼 대가를 치르며 실패를 사들이고 있음을 증명합니다. 15,000 전환 투입은 공략 대상 범주에 의해 정당화되며, 다음 분기 재측정이 그 주장을 검증할 것입니다. 변경 이력 이관은 이메일 파일링을 사과하는 대신 시스템적 근본 원인에서 감사 지적 사항을 닫습니다.

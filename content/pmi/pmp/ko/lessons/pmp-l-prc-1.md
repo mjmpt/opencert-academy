@@ -64,12 +64,12 @@ status: draft
 6. 선택지, 논거 및 후원자에게 요청하는 결정을 담은 짧은 의사결정 문서로 권고안을 제출합니다.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+접근 방식 권고 (발췌)
+갤러리 건설: 예측형, 합의 사항과 기상 작업 가능 기간을 고정하고 일정 기준선을 설정
+방문객 전시: 적응형, 백로그를 사용하고 3주마다 데모
+전시 전력과 장착물: 하이브리드형, 건물 일정은 예측형으로, 설치 적합성은 적응형으로 관리
+주요 정보: 지속가능성 보고서는 분기별, 접근성 표준은 EN 301 549
+통합 점검 시점: 건물은 14개월 차 준비 완료, 전시는 15~20개월 차에 설치
 ```
 
 이 권고안은 컴포넌트별 논거가 분명히 보이기 때문에 후원자의 승인을 얻습니다. 전원 및 거치대라는 하이브리드 이음새는 양측이 서로 상대방이 인터페이스를 소유한다고 가정하기 때문에 대부분의 프로그램이 조용히 실패하는 지점입니다. 이를 양쪽 분야 담당자가 배정된 별도 컴포넌트로 명시하면 그 공백을 막을 수 있습니다. 핵심 정보 항목은 지속가능성과 접근성을 감사 시점이 아니라 1개월 차 계획으로 끌어옵니다.

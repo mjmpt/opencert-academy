@@ -64,12 +64,12 @@ status: draft
 6. 재감사 일자를 포함한 시정 계획을 기록하고 성과 이력을 향후 조달 결정에 반영합니다.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+공급업체 성과 기록 (1분기 발췌)
+응답: 평일 목표 달성 94%, 주말 저녁 71%, 크레딧 적용
+청소: 현장 7곳 통과, 2곳은 재감사에서 불합격, 시정 계획은 30일 차
+협상 결과: 출발 준비 완료 알림 절차를 마련하고 주말 할증 재원을 위해 정오 운행을 축소
+검증: 운행 120건 표본, 현장 9곳 중 7곳에서 목표 달성
+다음 게이트: 불합격 현장 재감사, 6개월 차 계약 검토
 ```
 
 이 기록은 주중 평균 속에 주말 실패가 숨지 않도록 성과를 세분화합니다. 적힌 대로 적용된 크레딧은 갈등으로 비화하지 않으면서도 합의서에 실행력이 있음을 입증합니다. 협상은 굳어진 입장이 아니라 이해관계를 교환합니다. 운영 업체는 주말 재원을 얻고, 위원회는 주말 커버리지를 확보하며, 양측은 위반 패턴의 일부를 일으켰던 퇴원 인터페이스를 함께 고칩니다. 표본 운행 검증은 이사회 판단이 각 현장의 실제 성과에 기반하도록 유지합니다.

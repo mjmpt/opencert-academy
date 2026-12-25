@@ -1,83 +1,116 @@
 ---
 id: itil-l-1.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
 lang: pt-br
 title: "Termos de experiência, estratégia e transformação"
-summary: "Explique experiência, estratégia e transformação e como cada termo muda uma decisão de gerenciamento."
+summary: "Explicar experiência, estratégia e transformação e como cada termo muda uma decisão de gestão."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Revisão de governança do programa
+O comitê de um programa de ambiente digital revisa um portal de funcionários recém-lançado. A disponibilidade do sistema é de **99,9 %**, mas a presença nos treinamentos caiu e dois departamentos financeiros continuam usando planilhas antigas em paralelo, porque o envio de dados no fechamento do mês parece mais lento e menos claro. Na reunião, uma executiva chama qualquer atualização de software de “transformação”, outra trata a planilha anual de orçamento como “estratégia” e Suporte aponta a frustração dos usuários. Antes de aprovar recursos para a segunda fase, o comitê precisa de definições operacionais precisas que orientem decisões de investimento e desativação.
+:::
 
-Um conselho de programa de ambiente de trabalho digital revisa um relançamento de portal. O uso subiu, a presença no treinamento caiu e dois departamentos mantiveram discretamente suas planilhas antigas porque as novas telas pareciam mais lentas sob pressão. O presidente do conselho pede definições claras de experiência, estratégia e transformação antes de aprovar mais dinheiro. Um executivo usa transformação para significar qualquer mudança, outro usa estratégia para significar o orçamento, e o líder de suporte quer a discussão ligada ao que a equipe realmente sente ao concluir uma tarefa no fim do mês. O presidente também quer cada termo ligado a uma decisão que o conselho deve tomar neste trimestre, porque o vocabulário solto já produziu três casos de negócio concorrentes para o mesmo trabalho no portal.
+## Definir experiência, estratégia e transformação com testes observáveis
 
-## O que você precisa saber
+No ITIL Foundation (Version 5), o vocabulário só é útil quando muda a forma como líderes avaliam evidências e comprometem recursos. Cada termo corresponde a um teste concreto de governança:
 
-### Experiência é medida no ponto de uso
+| Termo de governança | Definição operacional | Teste concreto | Imitação fraca a rejeitar |
+|---|---|---|---|
+| **Experiência** | Como o consumidor percebe e avalia uma oferta ao realizar tarefas reais | Tarefas concluídas sem contornos paralelos, instruções claras, confiança na recuperação de falhas | Disponibilidade técnica ou milissegundos para carregar uma página, isoladamente |
+| **Estratégia** | Conjunto deliberado de escolhas que direciona recursos finitos para resultados definidos durante um período | Resultado prioritário nomeado, mudança de financiamento **e exclusões explícitas** do que não será feito | Planilha anual de orçamento ou lista de desejos que aprova toda solicitação |
+| **Transformação** | Mudança sustentada na forma de criar e entregar valor, abrangendo estrutura, habilidades, tecnologia, parceiros e métricas | Meses de comportamento diário diferente, contornos antigos desativados e resultados melhores estáveis | Trocar uma ferramenta no lançamento e manter hábitos, incentivos e métricas antigos |
 
-Experiência descreve como um consumidor percebe e julga uma oferta enquanto a utiliza. Ela inclui facilidade, confiança, velocidade em condições reais, clareza das orientações e a sensação de ser apoiado quando algo dá errado. Experiência está relacionada a, mas não é idêntica a, uma medida técnica como o tempo de resposta. Uma tela rápida com rótulos confusos ainda pode produzir uma experiência ruim, e uma resposta mais lenta e correta pode parecer aceitável quando o usuário entende o que acontece em seguida.
+## A experiência é avaliada no momento do uso
 
-Use evidência de experiência de tarefas, reclamações, gambiarras e abandono, e não apenas de disponibilidade. Gambiarras são evidência forte: a equipe mantém uma planilha quando o caminho oficial lhe custa tempo ou confiança.
+Disponibilidade técnica e resposta rápida do servidor importam, mas não garantem uma boa experiência. Um portal que carrega em **200 milissegundos**, com rótulos confusos e erros silenciosos, ainda pode frustrar durante o fechamento do mês. Por outro lado, um fluxo um pouco mais lento pode inspirar confiança se as atualizações de estado forem claras, as mensagens explicarem como corrigir o dado e o suporte estiver disponível na semana de fechamento.
 
-### Estratégia conecta intenção a escolhas
+A experiência inclui três momentos práticos:
 
-Uma estratégia é o conjunto de escolhas que direciona recursos para resultados escolhidos ao longo de um período definido. Ela declara o que a organização perseguirá, o que não perseguirá e como as trocas serão resolvidas quando os objetivos competirem. Um orçamento apoia uma estratégia, mas um orçamento sozinho não prova que uma estratégia existe. Em um cenário de exame, procure prioridade, escopo e exclusão deliberada. Uma estratégia que aceita todos os pedidos não fez escolha alguma.
+- **Clareza antes da ação:** A pessoa da área financeira identifica rapidamente campos obrigatórios, prazo de envio e destino do valor informado?
+- **Confiança durante a execução:** O portal confirma o recebimento com carimbo de data e ID de referência, em vez de ficar carregando ou apagar linhas não salvas?
+- **Suporte durante a recuperação:** Quando surge um erro inesperado no **dia 28 do mês**, a pessoa consegue ajuda competente antes do prazo do relatório?
 
-Teste uma estratégia alegada perguntando o que foi interrompido. Se nada foi adiado, financiado de forma diferente ou encerrado, o documento provavelmente lista atividades em vez de estratégia. A opção certa geralmente nomeia o resultado, o período e a troca.
+Trate **contornos de processo** como evidência objetiva da experiência. Se funcionários mantêm planilhas paralelas junto ao sistema oficial, estão sinalizando que o caminho oficial custa tempo, clareza ou confiança. Interpretar isso como teimosia ou exigir conformidade por memorandos oculta lacunas reais de projeto e suporte.
 
-### Transformação muda o padrão operacional
+## Estratégia exige escolhas e exclusões explícitas
 
-Transformação é uma mudança substancial na forma como o valor é criado e entregue, afetando estrutura, habilidades, tecnologia, parceiros ou medidas em conjunto. Substituir uma ferramenta mantendo as mesmas funções, incentivos e medidas é uma atualização ou uma mudança, ainda não uma transformação. A transformação, portanto, precisa de atenção da governança porque hábitos antigos podem recriar o padrão antigo dentro da nova tecnologia. A evidência de experiência diz ao conselho se o novo padrão é realmente vivenciado pela equipe.
+Um orçamento permite executar uma estratégia, mas não é uma estratégia por si só. Da mesma forma, uma apresentação com **doze** prioridades desejáveis e sem renúncias não orienta decisões quando Engenharia e Suporte atingem limites de capacidade. Uma estratégia real declara:
 
-Vincule afirmações de transformação a mudanças sustentadas de comportamento e de medidas. Uma data de lançamento prova a entrega de uma mudança. Meses de trabalho modificado, gambiarras encerradas e resultados estáveis provam transformação.
+1. **O resultado escolhido** e o período definido, descritos em termos de negócio mensuráveis, não pelo nome de uma ferramenta.
+2. **As prioridades financiadas** que recebem primeiro a equipe escassa, capacidade de fornecedores e atenção executiva.
+3. **As exclusões deliberadas:** o que será adiado, deixará de receber recursos ou será desativado quando os objetivos competirem.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a revisão do conselho sobre o relançamento do portal e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
+Teste qualquer documento estratégico perguntando o que deixa de ser feito. Se nada foi excluído ou repriorizado, o documento é um catálogo de atividades, não uma escolha estratégica. Na revisão do portal, adiar por **dois trimestres** os portais iniciais personalizados de cada departamento libera capacidade de Engenharia para corrigir a validação guiada e formar uma escala de suporte durante o fechamento mensal. Sem essa exclusão, a equipe divide horas entre cinco portais personalizados, enquanto o fluxo central continua quebrado.
 
-## Como funciona na prática
+## Transformação muda o padrão operacional, não apenas o software
 
-Transforme a discussão do conselho em um registro de uma página que um novo membro possa ler em cinco minutos e contestar com evidência.
+Substituir um portal antigo por uma ferramenta SaaS mais recente e manter as mesmas cadeias de aprovação, silos de equipe e métricas de atividade é uma **atualização técnica**, não uma **transformação**. Uma transformação real altera funções, habilidades, fluxos, regras para parceiros, incentivos e medidas em conjunto, para que hábitos antigos não reconstruam o mesmo gargalo no software novo.
 
-1. Escreva a afirmação de experiência com as palavras da equipe e depois adicione a evidência de tarefa correspondente ao lado dela.
-2. Declare a estratégia em três linhas: resultado escolhido, prioridade financiada e exclusão explícita.
-3. Liste quais funções, habilidades, parceiros ou medidas precisam mudar para que a transformação se sustente.
-4. Nomeie o padrão antigo que será encerrado, incluindo a gambiarra da planilha e seu responsável.
-5. Defina o ponto de revisão em que as medidas de experiência e de resultado serão lidas juntas.
-6. Registre a decisão e a evidência divergente para que o próximo conselho veja por que o dinheiro se moveu.
+Para o portal dos funcionários representar uma transformação real, várias mudanças precisam se sustentar juntas:
+
+- **Estrutura e funções:** substituir filas de ajuda isoladas por uma pessoa responsável pelo serviço do portal entre departamentos, responsável pela conclusão do fechamento mensal.
+- **Habilidades e comportamentos:** treinar a equipe financeira no fluxo guiado e orientar analistas de suporte a resolver bloqueios do fechamento, em vez de apenas redefinir senhas.
+- **Processos e fluxos:** trocar aprovações por e-mail em várias etapas por validação automática e um único estado de envio auditável.
+- **Métricas e incentivos:** deixar de usar volume de tickets fechados como KPI principal e gerir o serviço pela conclusão correta na primeira tentativa e pela eliminação de planilhas paralelas.
+
+Só quando essas mudanças conectadas durarem por vários ciclos operacionais, demonstradas aqui por **três fechamentos mensais consecutivos** sem planilhas paralelas, o comitê poderá confirmar que a transformação ocorreu.
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+Registro de decisão do comitê (revisão Q2 do ambiente de trabalho):
+- Evidência de experiência: 2 departamentos mantêm planilhas paralelas apesar de 99,9 % de disponibilidade
+- Resultado estratégico: um fluxo confiável no portal para fechar o mês em 2 trimestres
+- Prioridade financiada: validação guiada das tarefas + suporte ao vivo no fechamento mensal
+- Exclusão explícita: portais iniciais personalizados adiados até o fluxo central ser confiável
+- Prova de transformação: planilhas paralelas eliminadas e zero abandono no fechamento por 3 ciclos consecutivos
 ```
 
-A nota força cada termo a carregar evidência. Experiência não é apenas uma nota de humor, porque a tarefa concluída e a gambiarra encerrada podem ser observadas. A estratégia é visível na linha de exclusão. A transformação é testada pela mudança de comportamento ao longo de meses, o que protege o conselho de declarar sucesso no lançamento.
+### Verificar o financiamento da segunda fase com os três testes
 
-| Termo | Teste central | Imitação fraca |
-|---|---|---|
-| Experiência | Sucesso da tarefa mais julgamento do usuário | Apenas disponibilidade |
-| Estratégia | Prioridade mais exclusão | Lista de orçamento sem escolhas |
-| Transformação | Novo padrão operacional sustentado | Troca de ferramenta com hábitos antigos intactos |
+Antes de liberar o dinheiro da segunda fase, a pessoa responsável pelo serviço avalia três verificações ligadas ao registro de decisão Q2:
 
-## Armadilhas comuns
+1. **Experiência:** Observar **cinco** envios reais do fechamento com funcionários dos dois departamentos atrasados. Confirmar se as orientações de validação evitam erros sem que as pessoas recorram a planilhas privadas de cálculo.
+2. **Estratégia:** Verificar se os portais iniciais personalizados permanecem visivelmente adiados segundo a exclusão explícita, concentrando horas de Engenharia em validação guiada e suporte de fechamento.
+3. **Transformação:** Acompanhar a eliminação das planilhas, a conclusão dos treinamentos e a taxa de envios corretos na primeira tentativa durante **três ciclos mensais consecutivos** antes de declarar que o padrão operacional mudou.
 
-- **Usar disponibilidade como experiência.** A disponibilidade técnica importa, mas os usuários também julgam clareza, confiança e recuperação.
-- **Chamar um orçamento de estratégia.** Dinheiro sem prioridade e sem exclusão deixa toda troca sem resolução.
-- **Declarar transformação no lançamento.** Comportamento e medidas precisam mudar e permanecer mudados para merecer o termo.
-- **Ignorar gambiarras.** Uma planilha oculta é evidência de que o novo padrão ainda não é confiável.
-- **Misturar os três termos.** Experiência descreve o uso, estratégia direciona escolhas e transformação muda o padrão.
+Se a disponibilidade continuar em **99,9 %**, mas as planilhas paralelas permanecerem, o comitê considera a transformação incompleta e segura a expansão da segunda fase. Métricas do lançamento não bastam para declarar vitória.
 
-## Foco do exame
+### Diferenciar opções semelhantes sobre itil-1.2
 
-- Defina cada termo pelo seu teste e depois associe a evidência do cenário a esse teste.
-- Trate a exclusão deliberada como um sinal forte de estratégia na redação das opções.
-- Exija mudança de comportamento sustentada antes de aceitar uma afirmação de transformação.
-- Use gambiarras e abandono de tarefas como evidência de experiência.
+Questões sobre esses três termos costumam contrapor uma métrica superficial a uma falha mais profunda de governança:
 
-## Resumo
+- Avalie **experiência** por conclusão de tarefas, clareza, confiança e ausência de contornos, não apenas por tempo de resposta ou disponibilidade.
+- Defina **estratégia** por escolhas, prioridades de recursos e **exclusões explícitas**, não pela aprovação de toda solicitação em uma planilha de orçamento.
+- Trate **transformação** como mudança sustentada, ao longo de vários ciclos, em pessoas, estrutura, fluxos, tecnologia, parceiros e métricas, não como uma migração de software em um dia.
 
-- A revisão do conselho sobre o relançamento do portal: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
-- **Experiência é medida no ponto de uso**: Experiência descreve como um consumidor percebe e julga uma oferta enquanto a utiliza.
-- **Estratégia conecta intenção a escolhas**: Uma estratégia é o conjunto de escolhas que direciona recursos para resultados escolhidos ao longo de um período definido.
-- **Transformação muda o padrão operacional**: Transformação é uma mudança substancial na forma como o valor é criado e entregue, afetando estrutura, habilidades, tecnologia, parceiros ou medidas em conjunto.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
+:::predict Pense antes de conferir: uma organização substitui sua ferramenta antiga de tickets de ITSM por uma plataforma moderna na nuvem em **seis semanas**, mantendo os mesmos gargalos de aprovação, transferências entre departamentos e KPIs de volume de tickets. No dia do go-live, o patrocinador declara “transformação digital concluída”. Isso atende à definição de transformação do ITIL?
+**Não.** Trocar a ferramenta sem mudar estrutura operacional, habilidades, fluxos, incentivos e medidas é uma mudança ou atualização tecnológica. A transformação só se comprova quando o padrão de criação de valor muda e permanece diferente ao longo do tempo.
+:::
+
+:::warning Armadilhas comuns do conselho sobre esses três termos
+- **Confundir disponibilidade técnica com experiência:** disponibilidade mede uma saída do sistema; experiência inclui confiança, clareza e recuperação em tarefas reais.
+- **Tratar uma lista orçamentária como estratégia:** financiamento sem prioridade e exclusão explícitas põe equipes em disputa pelos mesmos recursos escassos.
+- **Declarar transformação no lançamento:** o go-live comprova entrega de uma mudança; comportamento sustentado e contornos eliminados comprovam transformação.
+- **Ignorar planilhas paralelas:** contornos não oficiais são forte evidência de que a experiência oficial falha sob pressão.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), pontos de verificação de itil-1.2
+- Avalie cada afirmação sobre **experiência** por tarefas reais, julgamento do usuário e presença ou ausência de contornos.
+- Reconheça **estratégia** por prioridade explícita, direcionamento de recursos e **exclusão deliberada** de solicitações concorrentes.
+- Diferencie troca pontual de ferramenta de **transformação**, que muda estrutura, habilidades, tecnologia, parceiros e métricas de forma sustentável.
+:::

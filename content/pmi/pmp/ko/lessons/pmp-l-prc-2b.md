@@ -64,12 +64,12 @@ status: draft
 6. 제외된 의뢰서 서신 기능을 비용 및 일정 영향을 포함한 2단계 선택지로 가격 산정합니다.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+작업 분해 집계 (발췌)
+1.1 등록: 대조, 동의, 접수, 오너는 진료소 운영, 마일스톤은 20주 차
+1.2 진료 기록: 분류 기록, 처방 지원, 입력된 서신, 오너는 임상 리드
+WBS 사전으로 경계를 수정하고 팀별 합계 3개에서 견적을 1개로 개정
+관리 계정 1: 예산 1.4m, 진료 기록 승인 게이트는 26주 차
+제외된 의존성: 의뢰서 템플릿은 범위 밖, 2단계 가격 옵션 180k
 ```
 
 이 분해 구조는 구축에 돌입하기 전에 진료 기록과 제외된 의뢰서 템플릿 사이의 숨은 의존성을 드러냅니다. 하나의 사전 경계가 양립할 수 없던 세 가지 추정치를 대체하는 것이 분해의 실무적 성과입니다. 통제 계정 항목은 범위를 예산과 날짜가 정해진 관문에 연결하므로, 후원자는 진료 기록 패키지 인수가 예산을 어디에 약정하는지 확인할 수 있습니다. 가격이 산정된 2단계 선택지는 제외된 기능을 몰래 끼워 넣지 않고 정직하게 살려 둡니다.

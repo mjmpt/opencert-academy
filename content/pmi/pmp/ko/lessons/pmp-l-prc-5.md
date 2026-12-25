@@ -64,12 +64,12 @@ status: draft
 6. 초기 가동 일정, 계약 관리자 역할, 서비스 지표, 보고, 개입 권한 및 종료 절차를 포함한 인도 솔루션을 설계합니다.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+조달 전략 (발췌)
+차량: 사양 기준 고정 가격 공급, 공급업체 결함 위험은 공급업체 부담
+핵심 운행: 완료된 운행당 고정 가격, 응답 위반 시 서비스 크레딧
+수요 급증 대응: 감사된 비용 기준 실비 정산, 요율표 합의
+청소: 측정 가능한 기준, 월간 감사, 크레딧 제도
+낙찰 기준: 총가치 점수, 검증된 운영업체, 평가 기록 보관
 ```
 
 이 전략은 성격이 다른 리스크에 단일 계약 형태를 강요하지 않습니다. 차량 사양은 안정적이므로 차량 공급은 확정가로 묶을 수 있는 반면, 겨울철 피크는 누구도 정직하게 예측할 수 없으므로 급증 수요는 실비 정산으로 둡니다. 운행 건에 서비스 크레딧을 연계하면 응답 시간 약속이 실제 행동 유인으로 바뀝니다. 보존된 채점 기록은 저렴한 입찰이 복원력과 감사 증빙에서 탈락했다는 이사회 결정을 보호하며, 바로 그런 판단을 검증하기 위해 감사가 존재합니다.

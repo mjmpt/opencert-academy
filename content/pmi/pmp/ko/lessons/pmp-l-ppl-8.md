@@ -64,12 +64,12 @@ status: draft
 6. 주간 검토에서 루프 종결 여부를 표본 점검하고 응답률 및 템플릿 변경 내역을 공개합니다.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+커뮤니케이션 매트릭스 (발췌)
+노조 대표: 근무 패턴을 4주 전에 공식 자료로 공유, 월간 회의, 회의록에 답변 기록
+차량기지 관리자: 근무표 자료를 2주 전에 시스템과 이메일로 전달, 시스템에서 의견 작성, 2일 내 답변
+운전자: 개인별 변경 공지를 48시간 전에 문자로 전달, 짧은 코드로 회신, 같은 교대조 내에 답변
+운영위원회 자료: 매월 고정 템플릿으로 작성하고 결정 페이지를 앞에 배치
+피드백 표본 6주 차: 94%가 기준 시간 내 답변
 ```
 
 이 매트릭스는 읽히지 않는 주간 PDF를 청중별로 결정 시점에 맞춘 산출물로 대체합니다. 리드 타임은 프로젝트의 편의가 아니라 각 그룹이 내려야 할 결정에서 도출됩니다. 루프 표본 결과는 피드백이 명시된 규범 내에서 닫히고 있음을 입증하며, 기관사 문구 수정 사례는 루프가 공개적으로 콘텐츠를 개선함을 보여 줍니다. 거버넌스는 고정된 월간 팩을 받고 차고지는 실제로 열어 보게 될 일일 예외 목록을 받습니다.

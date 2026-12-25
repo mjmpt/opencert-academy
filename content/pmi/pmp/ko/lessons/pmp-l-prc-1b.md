@@ -64,12 +64,12 @@ status: draft
 6. 실적 대 통합 계획을 비교하고 편차 조치를 배정하는 월간 데이터 검토를 설정합니다.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+통합 계획 v3 (발췌)
+건물 인계: 14개월 차, 장착물 설치를 13.5개월 차로 앞당김, 오너는 건설 리드
+큐레이터 수요: 2명 기준 120%, 0.4 FTE 부족, 채용 조치는 20일 차
+지속가능성 보고서 12개월 차: 에너지 모델을 의뢰하고 10개월 차에 납품
+월간 검토: 실적과 계획을 비교하고 5% 초과 편차는 에스컬레이션
+버전: 스폰서용으로 통합 계획 v3이 하위 계획 v1~v6을 대체
 ```
 
 이 발췌본은 통합이 실제로 문제를 해결하는 모습을 보여 줍니다. 거치대 날짜 충돌은 13개월 차에 터지는 대신 통합 순서 안에서 해소됩니다. 큐레이터 초과 배정은 번아웃 돌발 사고가 아니라 날짜가 정해진 채용 조치로 전환됩니다. 지속가능성 공백은 보고서 마감 2개월 전에 에너지 모델을 발주함으로써 해결되며, 이것이 발견된 의존성과 뒤늦게 겪는 의존성의 차이입니다.

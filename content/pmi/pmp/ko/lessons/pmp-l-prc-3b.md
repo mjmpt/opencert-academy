@@ -68,12 +68,12 @@ status: draft
 6. 한 모금 세그먼트에서 스토리텔링 개편을 파일럿 시험하고 측정된 반응에 따라 전면 자금 투입 관문을 설정합니다.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
+편익 및 획득 가치 검토 (발췌)
+전환: 41%에서 48%로 상승, 동일한 트래픽 정의 사용, 불만은 변동 없음
+정기 기부: 신규 월간 기부자 640명 증가, 코호트 검사로 명칭 변경 효과 제외
+획득 가치: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+현재 효율 기준 EAC 447059, BAC 400000 대비 약 47059 초과 예측
 ```
 
 이 검토는 정의를 고정하고 코호트를 점검함으로써 이사회의 인과관계 질문에 정직하게 답합니다. 라벨 전환은 주장이 아니라 데이터로 배제되므로 자금 승인 논리가 보호됩니다. 획득 가치는 인도 효율성이 편익 성과를 따라가지 못하고 있음을 보여 주므로, 이사회는 성과는 개선되고 있지만 2단계 확대 전에 비용 및 일정 효율성을 교정해야 한다는 두 가지 진실을 모두 보게 됩니다.

@@ -68,21 +68,21 @@ status: draft
 6. 선택한 복구 방안을 기록하고, 매주 전망을 업데이트하며, 원래 기준선 편차 기록을 온전히 보존합니다.
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+크리티컬 패스 점검 (계산 발췌)
+상태 기준일: 30주 차 말, 승인된 시운전 게이트: 48주 차
+달력: 주 5영업일, 종료-시작 연결, 리드/래그 없음, 자원 평준화 없음
+크레인 제작: 30주 차 완료, 운송: 6주, 36주 차 완료
+부두 보강/준비: 기준선 완료는 36주 차, 현재 예측은 38주 차로 2주 지연
+설치는 운송과 부두 준비가 끝나야 시작, 38주 차부터 6주 후 44주 차 완료
+시운전: 2주, 현재 일정 지배 완료 시점은 46주 차
+기준선 지배 경로: 30 + max(운송 6, 부두 준비 6) + 설치 6 + 시운전 2 = 44주
+기준선 게이트 여유: 48 - 44 = 4주 = 20영업일
+현재 게이트 여유: 48 - 46 = 2주 = 10영업일; 기존 지연으로 20일 중 10일 소진
+추가 10영업일 지연이면 48주 차 도달; 회복 또는 변경이 없으면 그 이상의 지연은 게이트 위반
+운송 분기 상대 여유: 38주 차 - 36주 차 = 2주 = 10영업일
+부두 경로: 기준선 42주 차 + 3영업일 = 예측 42.6주 차
+부두 게이트 여유: 48 - 42.6 = 5.4주 = 27영업일
+부두 상대 여유: 46 - 42.6 = 3.4주 = 17영업일
 ```
 
 이 계산은 안벽 지연이 48주차 외부 마일스톤을 그대로 두면서 원래 관문 마진의 절반을 소진함을 보여 줍니다. 선적과 안벽 준비는 병렬 선행 작업이므로 현재 완료 예측 간의 2주 차이가 선적 분기의 네트워크 상대 여유 시간이 됩니다. 선석 경로는 관문까지 27영업일, 현재 46주차 지배 완료 시점 대비 17영업일의 여유를 갖습니다. 이 값들을 통해 운영 이사회는 다음에 어떤 지연이 지배적이 될지 검증할 수 있습니다. 모든 복구 제안에는 약정 전 자원 및 품질 검토가 여전히 필요합니다.

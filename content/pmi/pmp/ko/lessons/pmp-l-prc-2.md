@@ -64,12 +64,12 @@ status: draft
 6. 최초 3건의 추가 요청을 기준선과 대조 검토하고 결과를 범위 로그에 기록합니다.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+범위 기준선 v1 (발췌)
+포함: 등록, 일정 관리, 진료 기록, 이름을 지정한 인터페이스 2개
+제외: 대기실 디스플레이, 청구 안내, 의뢰서, 문자 알림
+가정: 진료소 워크스테이션 준비 완료, 네트워크 용량은 3월자 조사 기준
+승인: 스폰서, 진료소 리드 4명, 공급업체가 7주 차에 승인
+경계 확인: 항목 10개를 분류하고 3개를 포함 가정에서 제외로 이동
 ```
 
 이 기준선은 9개월 차의 논쟁을 7주차의 문서 조회로 바꿉니다. 제외 목록이 핵심 방어막입니다. 인기 있는 추가 요청들이 사전에 실명으로 제외되고 가격에서 빠졌으므로, 이제 요청들은 선택지를 동반한 정직한 변경으로 들어옵니다. 경계 테스트 건수는 합의가 발표회 인상이 아니라 구체적 항목 위에서 검증되었음을 보여 줍니다. 세 종류의 의사결정 권한 보유자가 남긴 기록된 수용은 기준선에 집행력을 부여합니다.
