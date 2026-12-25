@@ -69,12 +69,12 @@ Examinez ce qui doit bouger simultanément pour que le déploiement du portail d
 Ce n'est que lorsque ces changements interconnectés tiennent sur plusieurs cycles opérationnels, démontrés ici par trois clôtures mensuelles consécutives sans tableur parallèle, que le comité peut confirmer qu'une transformation a réellement eu lieu.
 
 ```text
-Board decision record (Q2 workplace review):
-- Experience evidence:  2 departments still run parallel month-end spreadsheets despite 99.9% uptime
-- Strategy outcome:     One trusted portal path for month-end closing within 2 quarters
-- Funded priority:      Guided task validation + live month-end support rota
-- Explicit exclusion:   Custom departmental starter portals deferred until core path is trusted
-- Transformation proof: Parallel spreadsheets retired and zero month-end abandonment for 3 consecutive cycles
+Compte rendu de décision du comité (revue du lieu de travail, T2) :
+- Constat sur l’expérience : 2 services utilisent toujours des feuilles de calcul parallèles en fin de mois malgré une disponibilité de 99,9 %
+- Résultat stratégique : un parcours portail fiable pour la clôture mensuelle sous 2 trimestres
+- Priorité financée : validation guidée des tâches et rotation de support active en fin de mois
+- Exclusion explicite : portails de départ personnalisés par service reportés jusqu’à ce que le parcours principal soit fiable
+- Preuve de transformation : feuilles parallèles retirées et aucun abandon en fin de mois pendant 3 cycles consécutifs
 ```
 
 ### Vérifier le financement de la phase deux face aux trois tests de gouvernance

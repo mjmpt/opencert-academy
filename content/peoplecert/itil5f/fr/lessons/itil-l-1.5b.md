@@ -61,12 +61,12 @@ Les mêmes personnes occupent ces rôles tout au long de l'année, mais leur poi
 3. **Exploitation en production et amélioration** : Les **Utilisateurs** fournissent les preuves quotidiennes les plus nettes via adoption, défauts et contournements, tandis que **Client** et **Sponsor** vérifient si la valeur continue justifie la dépense.
 
 ```text
-Stakeholder trade-off record (Research Storage Quota Change):
-- Users (Doctoral researchers):  Active runs interrupted -> requires 30-day archive migration path
-- Customer (Faculties):          Needs predictable per-lab storage chargeback tiers
-- Sponsor (Deputy VC):           Requires 12% quarterly storage cost reduction
-- Partner (Cloud provider):      Minimum-commit clause requires 45-day notice before tier drop
-- Accountable Owner:             Research Service Owner coordinates phased rollout with zero job loss
+Registre des arbitrages entre parties prenantes (changement de quota de stockage de recherche) :
+- Utilisateurs (doctorants) : interruption des traitements actifs -> parcours de migration vers les archives sur 30 jours requis
+- Client (facultés) : besoin de paliers prévisibles de refacturation du stockage par laboratoire
+- Sponsor (vice-président adjoint) : réduction de 12 % du coût trimestriel du stockage requise
+- Partenaire (fournisseur cloud) : la clause d’engagement minimal exige un préavis de 45 jours avant le passage à un palier inférieur
+- Responsable redevable : le responsable du service de recherche coordonne le déploiement par étapes sans perte de traitements
 ```
 
 ### Résoudre l'arbitrage de stockage universitaire sans briser recherche ni contrats

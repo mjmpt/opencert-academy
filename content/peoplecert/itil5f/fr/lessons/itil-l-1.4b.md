@@ -121,12 +121,12 @@ Tenez un bref **point hebdomadaire sur les défauts** pendant les pics de volume
 Durant la semaine de campagne, le propriétaire du service IT et le responsable de campagne RH passent en revue un relevé quotidien concis sur trois chiffres : **taux d'inscription exacte du premier coup**, **nombre d'envois en double** et **exceptions pour dépôt tardif**. Au deuxième jour, si 40 doublons proviennent d'un intitulé confus d'option de couverture, l'IT corrige le libellé de confirmation durant la nuit tandis que les RH adressent dès le lendemain matin un rappel ciblé aux managers concernés.
 
 ```text
-Enrolment co-creation operating log (Week 1 check):
-- Shared outcome:       First-time-correct enrolments moved from 86% to 97%
-- Provider fix:         Single final confirmation badge + effective date live before day 3
-- Consumer fix:         T-48h HR pre-check caught 22 stale spreadsheet rows before import
-- Trust indicator:      Duplicate employee re-submissions dropped by 70%
-- Next review:          Post-campaign retrospective within 5 working days of close
+Journal opérationnel de cocréation des inscriptions (contrôle de la semaine 1) :
+- Résultat partagé : les inscriptions correctes dès la première tentative sont passées de 86% à 97%
+- Correction du fournisseur : badge de confirmation final unique et date de prise d’effet visibles avant le jour 3
+- Correction du consommateur : contrôle RH préalable à T-48h ayant repéré 22 lignes obsolètes avant l’import
+- Indicateur de confiance : les renvois en double par les salariés ont diminué de 70%
+- Prochaine revue : rétrospective après campagne dans les 5 jours ouvrés suivant la clôture
 ```
 
 Après la clôture, les deux équipes tiennent une rétrospective de 30 minutes sous cinq jours ouvrés tant que la mémoire est fraîche, inscrivant les pré-contrôles et modèles éprouvés dans le manuel annuel de référence.

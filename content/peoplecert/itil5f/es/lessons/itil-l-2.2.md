@@ -68,10 +68,10 @@ Una gobernanza madura mantiene un **registro ligero de factores** ligado a la pl
 - Los factores que no pueden cambiarse de inmediato llevan un **registro explícito de contingencia o aceptación de riesgo** en vez de optimismo silencioso.
 
 ```text
-Evening banking factor register excerpt:
-- Internal owned:  staffing cover (Ops Lead), legacy ID check (Tech Lead), policy hours (Risk Lead)
-- External tracked: regulatory notice (Legal, Q3 review), vendor renewal +18% (Vendor Mgr, T-120d)
-- Rule:            launch date is gated until internal responses for all four dimensions are funded
+Extracto del registro de factores de la banca nocturna:
+- Factores internos: cobertura de personal (responsable de Operaciones), verificación de ID heredada (responsable técnico), horario de política (responsable de Riesgos)
+- Factores externos supervisados: aviso normativo (Legal, revisión Q3), renovación del proveedor +18% (responsable de proveedores, T-120d)
+- Regla: la fecha de lanzamiento queda condicionada hasta financiar las respuestas internas de las cuatro dimensiones
 ```
 
 ### Validar la preparación antes de abrir el soporte vespertino

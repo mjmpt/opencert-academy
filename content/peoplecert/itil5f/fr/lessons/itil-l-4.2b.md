@@ -1,97 +1,160 @@
 ---
 id: itil-l-4.2b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: fr
-title: "Appliquer les principes directeurs aux conflits"
-summary: "Appliquez les principes directeurs lorsque ceux-ci tirent une décision dans des directions différentes."
+title: "Appliquer les principes directeurs face aux conflits"
+summary: "Appliquer les principes directeurs lorsqu'ils orientent une décision dans des directions opposées."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Conflit sur les canaux de prise de rendez-vous en santé communautaire
+Un service régional de santé communautaire doit réduire les erreurs de prise de rendez-vous clinique dans 14 quartiers, dont des secteurs mal desservis en haut débit et des habitants âgés dépendant de la réservation téléphonique. Un éditeur logiciel pousse vers l'automatisation numérique intégrale et la fermeture immédiate du guichet téléphonique pour maximiser les économies. Les cliniciens invoquent **Commencer là où vous êtes** et **Opter pour la simplicité**, les gestionnaires invoquent **Se concentrer sur la valeur** et les associations de patients exigent **Collaborer et promouvoir la visibilité**. Résoudre les vrais conflits entre principes suppose de transformer les débats de slogans en expérimentations bornées et visibles dotées de journaux explicites d'arbitrage.
+:::
 
-Un service de santé communautaire doit réduire les erreurs de réservation de rendez-vous sans perdre la confiance dans des quartiers défavorisés où l'accès numérique est inégal. Un fournisseur propose une automatisation complète et la fermeture du canal téléphonique. Les cliniciens citent le fait de commencer là où l'on est et de garder les choses simples, les managers citent la valeur et la visibilité et les groupes de patients exigent une collaboration avant toute fermeture de canal. Le responsable de service doit résoudre la tension des principes en public, avec un pilote qui prouve le progrès au lieu d'un débat qui répète des slogans.
+## Pourquoi les principes directeurs tirent en sens opposés
 
-## Ce qu'il faut savoir
+La tension entre principes n'est pas un défaut d'ITIL ; elle survient parce que chaque principe protège un bien organisationnel différent :
+- **Optimiser et automatiser** protège l'efficacité d'échelle et le coût unitaire prévisible.
+- **Penser et travailler de façon holistique** protège les groupes d'utilisateurs exclus, les dépendances entre équipes et l'impact en aval sur les cliniques.
+- **Opter pour la simplicité et la pratique** protège la facilité d'usage, la compréhension rapide et la faible charge cognitive.
+- **Progresser par itérations avec des retours** protège la vitesse d'apprentissage, la détection précoce des risques et la réversibilité à faible coût.
+- **Commencer là où vous êtes** protège le savoir-faire opérationnel qui fonctionne et les garanties légales contraignantes contre les suppressions hâtives.
+- **Collaborer et promouvoir la visibilité** protège la confiance des parties prenantes et empêche les angles morts de s'aggraver en silence.
+- **Se concentrer sur la valeur** ancre chaque arbitrage sur le résultat net pour le consommateur plutôt que sur des économies isolées par service.
 
-### Les conflits sont normaux et informatifs
+Lorsque les parties prenantes s'opposent à coups de noms de principes, traduisez chaque position en **risque précis qu'elle redoute** et en **preuve capable de le tester**. Dans le conflit de santé communautaire, l'éditeur craint de manquer les objectifs de coût si le téléphone reste ouvert sans fin, les cliniciens craignent le temps administratif perdu sur des formulaires erronés et les représentants de patients craignent que les habitants peu connectés ratent des soins médicaux et saturent les urgences sans rendez-vous. Transformer ces craintes en questions mesurables de pilote fait immédiatement passer la salle de l'échange d'opinions à une gouvernance vérifiable.
 
-Les principes directeurs entrent en conflit, car chacun protège un bien différent. Se concentrer sur la valeur protège les résultats. Commencer là où vous êtes protège la capacité éprouvée. L'itération protège la vitesse d'apprentissage. La collaboration protège la compréhension partagée. La pensée holistique protège le flux entier. La simplicité protège l'utilisabilité. L'automatisation protège l'efficience à grande échelle. Nommer le bien que chaque côté protège transforme une lutte de slogans en une discussion d'arbitrage avec des besoins de preuve.
+### Pourquoi les moyennes globales à l'échelle de la ville faussent l'arbitrage
 
-Dans un scénario, reformulez chaque position comme le principe qu'elle sert et le risque qu'elle craint. Cette reformulation révèle en général quelle preuve trancherait l'argument.
+Avant de lancer toute automatisation sur des populations variées, la mesure segmentée est déterminante. Supposez que le formulaire automatisé fonctionne sans heurt dans 80 % des quartiers, réduisant le coût moyen par rendez-vous de 25 % à l'échelle de la ville. Si deux secteurs mal desservis subissent une hausse de 100 % des rendez-vous manqués et que des patients âgés se présentent sans annonce aux accueils d'urgence déjà encombrés, le coût sanitaire global et le risque clinique ont en réalité augmenté. **Penser et travailler de façon holistique** impose de suivre les résultats quartier par quartier en plus des moyennes globales afin qu'une économie budgétaire locale n'exporte jamais un préjudice clinique plus grave ailleurs dans le système de santé.
 
-### Le retour tranche ce que le débat ne peut pas trancher
+## Atelier de décision interactif : résoudre le conflit du canal de réservation
 
-L'itération avec du retour convertit la tension des principes en affirmations vérifiables. Un pilote borné sur un mélange de canaux peut montrer ensemble les erreurs de réservation, les lacunes d'accès, la charge du personnel et la confiance des patients. La visibilité partage ces résultats avec chaque groupe touché, y compris les patients qui n'utilisent pas les canaux numériques. Les décisions prises après un retour visible portent une légitimité que les prévisions seules ne peuvent pas fabriquer.
+Prenez deux décisions consécutives pour le propriétaire du service de santé communautaire afin d'équilibrer efficacité, équité d'accès, simplicité et gouvernance auditable.
 
-Préférez un pilote avec des mesures de succès convenues à l'avance à toute plaidoirie supplémentaire. L'option qui définit les mesures avant le déploiement reflète en général plusieurs principes à la fois.
-
-### Enregistrez l'arbitrage lorsque les principes entrent en conflit
-
-Les principes entrent en conflit dans les décisions réelles. La simplicité s'oppose à un contrôle que la pensée holistique exige. La vitesse d'itération s'oppose à la profondeur de retour que le souci de la valeur exige. Les équipes matures ne prétendent pas qu'un principe gagne toujours. Elles enregistrent le conflit, l'équilibre choisi, le responsable et la preuve qui rouvrirait la décision. Cet enregistrement transforme l'usage des principes, de rhétorique en jugement auditable.
-
-Préférez les réponses avec un arbitrage nommé, un responsable et un déclencheur de réouverture. Invoquer un principe en silence ne tranche rien.
-
-### Clôturez les conflits par une décision enregistrée
-
-Les conflits de principes se résolvent rarement par davantage de débat. Ils se résolvent lorsqu'un décideur nommé enregistre l'équilibre choisi, la preuve considérée et la date ou le déclencheur de revue. L'enregistrement libère l'équipe pour exécuter sans relitiger, et il donne à l'amélioration continue quelque chose de concret à tester plus tard. Les règlements non documentés dégénèrent en folklore, où chaque côté se souvient d'un accord différent et où le conflit revient au prochain incident.
-
-Un conflit est réglé lorsque l'arbitrage, le responsable et le déclencheur de revue sont écrits. Tout le reste est une pause, et non un règlement.
-
-### La pensée holistique protège les exclus
-
-L'application holistique demande qui supporte le coût lorsqu'un choix localement efficient gagne. Fermer les téléphones peut accélérer la réservation numérique tout en excluant les résidents à l'accès inégal, en déplaçant le coût vers des rendez-vous manqués et des files de clinique. Un enregistrement holistique nomme les groupes touchés, l'accès alternatif et l'atténuation avant que les affirmations d'efficience ne soient acceptées. L'équité et l'accès sont ici des composantes de la valeur, et non une décoration de relations publiques.
-
-Cherchez une analyse des groupes touchés dans les bonnes réponses. Les options qui comptent seulement les économies moyennes tout en ignorant les utilisateurs exclus échouent au test holistique.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour le pilote de réservation santé et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Résolvez la décision de canal de réservation par un pilote visible avec des garde-fous d'accès.
-
-1. Cartographiez la réalité actuelle de réservation par quartier, canal, type d'erreur et effort du personnel.
-2. Co-concevez le pilote avec les groupes de patients, les cliniciens et le fournisseur sous des mesures de succès partagées.
-3. Pilotez des invitations numériques en gardant l'accès téléphonique, et mesurez les erreurs ainsi que les résultats des groupes exclus.
-4. Simplifiez le formulaire de réservation avant d'automatiser les rappels, en utilisant le retour du personnel et des patients.
-5. Publiez les résultats hebdomadaires à tous les groupes et ajustez le mélange de canaux à partir de la preuve.
-6. Décidez de l'avenir des canaux seulement après que les résultats du pilote prouvent la valeur pour chaque groupe touché.
-
-```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Résoudre les conflits entre principes directeurs pour la prise de rendez-vous en santé",
+  "prompt": "Prenez deux décisions de gouvernance consécutives équilibrant efficacité, équité d'accès, preuve itérative et clôture de la décision.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Étape 1 : L'éditeur présente un tableur prévoyant 32 % d'économies si le guichet téléphonique ferme le jour du lancement et si tous les patients passent sur un formulaire web automatisé. Les associations de patients avertissent que les quartiers peu connectés perdront des consultations. Que doit décider le propriétaire du service ?",
+      "choices": [
+        {
+          "label": "Mener un pilote borné et visible avec les associations de patients et les cliniciens : simplifier d'abord le formulaire web, maintenir l'accès téléphonique ouvert et publier par quartier erreurs de saisie, rendez-vous manqués et écarts d'accès",
+          "outcome": "Équilibre accès holistique, itération, visibilité et simplicité",
+          "verdict": "best",
+          "explain": "Penser de façon holistique met au jour qui supporte le coût caché de la fermeture du téléphone (rendez-vous manqués et afflux aux urgences). Piloter par itérations avec des données ouvertes par quartier tranche le conflit par les faits plutôt que par des prévisions moyennes.",
+          "next": "c2"
+        },
+        {
+          "label": "Fermer immédiatement le canal téléphonique sur la base de l'économie moyenne de 32 % prévue par l'éditeur afin d'atteindre plus vite l'échelle complète",
+          "outcome": "Optimise le coût local tout en lésant des patients exclus",
+          "verdict": "avoid",
+          "explain": "Les économies moyennes masquent un préjudice sévère pour les publics exclus et exportent un coût supérieur en aval vers des consultations ratées et des arrivées sans rendez-vous, violant Se concentrer sur la valeur et Penser et travailler de façon holistique."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Étape 2 : Après six semaines de données pilote, des libellés web simplifiés ont réduit les erreurs en ligne de 60 %, tandis que deux quartiers dépendent encore fortement du téléphone. Cliniciens et gestionnaires s'accordent sur un compromis maintenant une couverture téléphonique ciblée avec des rappels en ligne simplifiés. Comment le propriétaire du service doit-il clore ce conflit entre principes ?",
+      "choices": [
+        {
+          "label": "Conserver le compromis de façon informelle dans les notes de réunion afin de garder de la souplesse sans documentation supplémentaire",
+          "outcome": "Les accords non consignés dégénèrent en débats répétés",
+          "verdict": "avoid",
+          "explain": "Les accords informels dérivent vers des souvenirs contradictoires et sont remis en cause lors de la revue budgétaire suivante ou au prochain incident."
+        },
+        {
+          "label": "Enregistrer l'équilibre retenu, les preuves du pilote par quartier, le propriétaire responsable de la décision et le déclencheur précis qui rouvrirait la répartition des canaux ultérieurement",
+          "outcome": "Accord de gouvernance auditable",
+          "verdict": "best",
+          "explain": "Un conflit entre principes est réellement clos lorsque le compromis, les preuves à l'appui, le propriétaire nommé et le critère de réexamen sont consignés afin d'exécuter sereinement et de vérifier plus tard via l'amélioration continue."
+        }
+      ]
+    }
+  }
+}
 ```
 
-Le pilote honore des principes concurrents sans capituler devant aucun d'eux. La simplicité et le souci du point de départ façonnent la conception. La valeur et la visibilité façonnent les mesures. L'analyse holistique protège les résidents que les moyennes cacheraient. L'automatisation gagne sa place seulement après que le parcours simplifié a fait ses preuves avec de vraies réservations.
+## Protéger les usagers exclus et clore proprement les conflits
 
-| Tension | Principe qui mène | Preuve qui la tranche |
+| Tension récurrente | Garde-fou principal | Preuve qui tranche l'arbitrage |
 |---|---|---|
-| Automatisation face à l'accès | Penser de façon holistique | Résultats du pilote par quartier |
-| Vitesse face à la confiance | Avancer par itérations | Retour visible et taux d'erreurs |
-| Simplicité face aux contrôles | Commencer là où vous êtes | Inventaire du processus actuel |
+| **Automatisation face à équité et accès** | **Penser et travailler de façon holistique** | Résultats segmentés par quartier ou groupe, jamais de moyennes agrégées |
+| **Vitesse face à confiance** | **Progresser par itérations** + **Promouvoir la visibilité** | Taux d'erreur du pilote et retours usagers publiés ouvertement |
+| **Simplicité face aux contrôles de conformité** | **Commencer là où vous êtes** | Inventaire des contrôles légaux obligatoires face aux étapes héritées supprimables |
+| **Lassitude de débat face à exécution** | **Gouvernance + Journal de décision** | Arbitrage écrit, propriétaire nommé et critère explicite de révision |
 
-## Pièges courants
+### Rédiger un enregistrement auditable de règlement du conflit
 
-- **Déclarer un principe vainqueur.** Des victoires déséquilibrées créent des échecs que les autres principes avaient prédits.
-- **Fermer des canaux sur des économies prévisionnelles.** Les utilisateurs exclus paient des coûts que les moyennes dissimulent.
-- **Piloter sans mesures publiées.** Des pilotes cachés ne convainquent que leurs parrains.
-- **Automatiser un formulaire confus.** La vitesse appliquée à la confusion multiplie les abandons.
-- **Consulter après la décision.** La collaboration avant l'engagement améliore la qualité de la conception.
+Une fois le pilote de six semaines achevé en santé communautaire, le propriétaire du service clôt le conflit entre principes par un court relevé de décision qui empêche exactement la même querelle de reprendre au trimestre suivant :
 
-## Points clés de l'examen
+```text
+Compte rendu d’arbitrage de la prise de rendez-vous en santé communautaire :
+- Conflit résolu : réservation web automatisée face à l’accès téléphonique de proximité dans 14 districts
+- Preuves du pilote : les erreurs web ont baissé de 60% ; 2 districts peu couverts par le haut débit restent dépendants du téléphone à 65%
+- Compromis retenu : formulaire web simplifié comme canal principal et guichet téléphonique dédié maintenu pour 2 districts
+- Responsable redevable : responsable du service d’accès à la santé communautaire
+- Critère de réexamen : accès au haut débit > 85% ou écart de rendez-vous manqués < 2% pendant 2 trimestres
+```
 
-- Reformulez les conflits comme des biens concurrents avec des risques nommés.
-- Tranchez la tension par des pilotes bornés et des mesures visibles convenues à l'avance.
-- Vérifiez les groupes exclus avant d'accepter les affirmations d'efficience.
-- Séquencez la simplification et les points de départ éprouvés avant l'automatisation.
+Notez pourquoi la mention du **déclencheur de réouverture** compte tant. Le règlement ne fige pas le guichet téléphonique éternellement et ne le laisse pas non plus exposé à des coupes arbitraires lors du prochain budget. Associations de patients et responsables financiers voient tous deux le seuil objectif exact requis pour réexaminer la répartition des canaux.
 
-## Résumé
+### Tester ensemble l'équité des canaux et la charge clinique durant le pilote de six semaines
 
-- le pilote de réservation santé Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Les conflits sont normaux et informatifs** : Les principes directeurs entrent en conflit, car chacun protège un bien différent.
-- **Le retour tranche ce que le débat ne peut pas trancher** : L'itération avec du retour convertit la tension des principes en affirmations vérifiables.
-- **Enregistrez l'arbitrage lorsque les principes entrent en conflit** : Les principes entrent en conflit dans les décisions réelles.
-- **Clôturez les conflits par une décision enregistrée** : Les conflits de principes se résolvent rarement par davantage de débat.
-- **La pensée holistique protège les exclus** : L'application holistique demande qui supporte le coût lorsqu'un choix localement efficient gagne.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Pendant les six semaines du pilote en santé communautaire, le propriétaire du service refuse de se fier aux seuls compteurs bruts d'adoption numérique. À la place, les revues hebdomadaires croisent quatre indicateurs opérationnels dans les quatorze districts :
+- **Taux segmenté de rendez-vous manqués** : vérifier que les districts à faible haut débit conservent une assiduité au niveau des quartiers bien connectés plutôt que de se cacher derrière une moyenne municipale.
+- **Saisie du formulaire en ligne sans nouvel essai** : mesurer si la simplification des libellés a réellement réduit les erreurs de soumission avant d'ajouter des rappels automatisés.
+- **Afflux en consultations sans rendez-vous** : surveiller les files d'accueil dans les cliniques accueillant des personnes âgées ; une hausse des passages imprévus alerte aussitôt que les horaires téléphoniques ont été réduits trop vite.
+- **Minutes administratives du personnel par réservation** : confirmer que cliniciens et agents d'accueil passent moins de temps total à corriger des réservations incohérentes, prouvant que la simplicité a amélioré l'expérience des patients comme celle des équipes internes.
+
+Si le flux sans rendez-vous grimpe en troisième semaine alors que les erreurs web baissent, l'équipe pilote ajuste aussitôt les plages d'accueil téléphonique sans attendre le comité de pilotage de fin de mois.
+
+### Pourquoi les conflits entre principes affinent la conception lorsqu'ils sont bien documentés
+
+Éviter tout conflit en laissant gagner le service le plus bruyant laisse des risques réels sans gestion. Lorsque cliniciens, éditeurs et représentants de patients mettent leurs objections fondées sur les principes à l'épreuve d'une courte expérimentation de six semaines, le propriétaire obtient des faits locaux vérifiés : combien de seniors dépendent d'une aide vocale, quels champs web provoquent des rejets et quels effectifs maintiennent les deux canaux sûrs dans le budget. Consigner cet équilibre retenu avec un propriétaire nommé et un seuil explicite de réexamen transforme la friction émotionnelle en gouvernance durable et auditable.
+
+### Vérifier cinq étapes pratiques lorsque des tensions entre principes apparaissent
+
+Chaque fois que deux groupes de parties prenantes tirent en sens opposé à partir des principes ITIL, appliquez cette séquence en cinq étapes :
+1. Nommez précisément les principes en tension et formulez le résultat métier ou le risque légitime défendu par chaque partie.
+2. Séparez les exigences légales ou de sécurité non négociables (**Commencer là où vous êtes**) des habitudes anciennes pouvant être simplifiées (**Opter pour la simplicité et la pratique**).
+3. Concevez un pilote borné dans le temps (**Progresser par itérations avec des retours**) qui collecte des preuves segmentées (**Penser et travailler de façon holistique**) plutôt que de se fier aux moyennes prévues par un fournisseur.
+4. Publiez ouvertement les résultats du pilote à toutes les parties concernées (**Collaborer et promouvoir la visibilité**) pour détecter les surprises tôt.
+5. Consignez dans les dossiers de gouvernance l'arbitrage choisi, le propriétaire nommé et le critère objectif de révision afin que l'exécution se poursuive sereinement.
+
+### Différencier des options d'examen proches sur itil-4.2b
+
+Les questions sur la résolution de conflits entre principes directeurs évaluent le jugement équilibré face aux positions extrêmes :
+- Rejetez les choix où un principe balaie entièrement les risques valides soulevés par un autre (comme précipiter une automatisation totale en ignorant les publics exclus ou la sécurité réglementaire).
+- Rejetez les choix qui laissent un compromis non documenté ou s'appuient sur des moyennes agrégées masquant des échecs locaux graves.
+- Préférez les choix recourant à des **expérimentations bornées et visibles**, des **preuves segmentées** et des **décisions d'arbitrage enregistrées** avec un propriétaire nommé et un déclencheur clair de révision.
+
+:::predict Anticipez avant de vérifier : un déploiement de réservation numérique réduit de 25 % le coût moyen par rendez-vous sur une ville, mais les rendez-vous manqués doublent dans deux quartiers modestes manquant d'accès fiable au smartphone. Pourquoi les moyennes agrégées urbaines contreviennent-elles aux principes directeurs ITIL ?
+**Les moyennes agrégées masquent les groupes exclus et les coûts systémiques en aval.** Sous **Penser et travailler de façon holistique** et **Se concentrer sur la valeur**, la direction doit examiner séparément les segments affectés afin qu'une économie locale ne reporte pas un dommage bien supérieur sur des consommateurs vulnérables et des cliniques sans rendez-vous saturées.
+:::
+
+:::exam-lens Points de décision de l'objectif itil-4.2 sur les conflits d'ITIL Foundation (Version 5)
+- Traduisez les positions opposées en **principes directeurs et risques précis** protégés par chaque partie.
+- Tranchez les débats prévisionnels par des **pilotes bornés**, des **mesures visibles convenues d'avance** et une **analyse segmentée des groupes touchés**.
+- Clôturez durablement les conflits entre principes en consignant l'**arbitrage**, les **preuves**, le **propriétaire nommé** et le **déclencheur de réouverture**.
+:::

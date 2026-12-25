@@ -1,90 +1,100 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
 lang: fr
-title: "ITIL avec PRINCE2 et la gestion de projets"
-summary: "Expliquez pourquoi la gestion de projets compte dans ITIL et la manière dont PRINCE2 complète le cycle de vie des produits et des services."
+title: "ITIL, PRINCE2 et la gestion de projets"
+summary: "Expliquez pourquoi la gestion de projets compte dans ITIL et comment PRINCE2 complète le cycle de vie des produits et des services."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "FAQ ITIL (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Déception après le lancement d'un système de gestion de dossiers
+Un conseil municipal modernise son système de gestion des dossiers dans le cadre d'un projet de neuf mois au budget fixe. Le projet respecte les jalons et le budget, clôture le comité de projet, puis l'équipe se disperse. Trois mois plus tard, les opérations de première ligne peinent avec des flux de travail incompatibles avec les horaires d'équipe. Le support n'a pas reçu la formation supprimée en fin de projet pour tenir le budget. Personne ne sait si les économies promises dans le dossier d'affaires se sont réalisées. Le projet a livré ses résultats, mais le service n'a pas atteint ses objectifs : **la gestion de projets (PRINCE2)** et **la gestion des services (ITIL)** étaient déconnectées au moment du transfert.
+:::
 
-Un conseil finance une mise à niveau de gestion de cas comme un projet de neuf mois à périmètre fixe et franchissement de porte à la mise en service. Trois mois après le lancement, l'équipe de service découvre que les nouveaux flux de travail heurtent les rotations du personnel, que la formation a été sautée pour équilibrer le budget et que le dossier de bénéfices supposait des efficiences que personne ne mesure. Le projet a livré ses extrants à temps. Le service n'a jamais gagné le résultat. La revue qui suit place la discipline de projet et la gestion de services dans un seul cycle de vie : les projets créent ou changent des services, et la gestion de services prouve si le changement a livré de la valeur.
+## Pourquoi la gestion de projets et PRINCE2 complètent ITIL
 
-## Ce qu'il faut savoir
+Les nouvelles offres, les remplacements de plateforme et les changements réglementaires complexes se réalisent rarement par les seules activités quotidiennes. Ils nécessitent une organisation de projet temporaire, avec financement borné, jalons clairs et contrôle formel du risque. C'est le rôle de **PRINCE2**, en complément du cycle de vie continu des produits et services **ITIL**.
 
-### Les projets sont la manière dont de nombreux changements sont livrés
+| Couture du cycle de vie | Gestion de projet PRINCE2 | Gestion de produit et service ITIL | Pourquoi les deux sont nécessaires |
+|---|---|---|---|
+| **Démarrage et dossier d'affaires** | Organisation temporaire, viabilité du dossier d'affaires, rôles de direction, gestion et livraison, tolérances de coût, délai, périmètre, qualité, risque et bénéfices | **Découvrir** la demande, établir une mesure de référence du service et définir des résultats mesurables | Relier le financement aux mesures de départ et aux résultats attendus après lancement |
+| **Livraison contrôlée** | **Gestion par étapes**, gestion par exception dans les tolérances et revues de passage de jalon | **Concevoir, acquérir/construire et transiter**, avec préparation opérationnelle, guides, formation et couverture fournisseur | Maîtriser la dérive du périmètre sans couper les produits nécessaires à l'exploitation |
+| **Transfert et clôture** | **Clôturer un projet** : transférer officiellement les résultats, la documentation, les risques ouverts et les leçons | Acceptation par le **responsable de service**, Early Life Support, gestion des incidents et problèmes et exploitation continue | Éviter qu'un résultat orphelin arrive dans une équipe de support non préparée |
+| **Réalisation de la valeur** | Transfert de responsabilité du **plan de revue des bénéfices** après projet | Mesurer résultats réels, expérience et coûts par rapport à la référence, puis alimenter l'**amélioration continue** | Vérifier si la valeur promise est apparue après la fin de l'organisation temporaire |
 
-La gestion de projets compte dans ITIL, car de nouveaux produits et services ou des produits et services modifiés arrivent rarement par la seule exploitation courante. Un projet est une organisation temporaire avec un résultat défini, un budget, un calendrier et une gouvernance qui attribue le travail et accepte le risque pour un effort borné. Les activités du cycle de vie ITIL comme découvrir, concevoir, construire et transiter passent souvent par des projets ou des efforts de type projet. Sans discipline de projet, le financement, les responsabilités et les critères d'acceptation dérivent, et les services héritent de changements à moitié finis.
+## Protéger le passage de relais après la mise en service
 
-Lorsqu'un scénario implique un financement borné, une échéance ou une décision de mise en service, la gestion de projets relève du périmètre même à l'intérieur d'une organisation ITIL.
+Le point de rupture le plus fréquent entre équipe projet et équipe de service survient à la **clôture du projet** :
 
-### PRINCE2 apporte des étapes contrôlées et une responsabilité
+- Un projet se termine lorsque ses **résultats** (logiciel configuré, données migrées, guides, personnel formé) sont acceptés pour l'usage réel.
+- La **valeur et les bénéfices** apparaissent après la clôture, quand les utilisateurs font fonctionner le service modifié pendant plusieurs mois sous les pratiques ITIL.
 
-PRINCE2 fournit une méthode de projet structurée : des thèmes définis comme l'organisation, les plans, le risque et les progrès, des processus du démarrage à la clôture d'un projet, et une gouvernance par exception à l'intérieur de tolérances convenues. Les frontières d'étape forcent des décisions fondées sur la preuve quant à continuer, corriger ou arrêter. Les rôles séparent la direction, la gestion et la fourniture afin que la responsabilité soit claire. Pour les contextes ITIL, la discipline PRINCE2 protège les changements de service d'un parrainage vague et d'une croissance du périmètre en plein vol.
+Supprimer la formation, la surveillance ou les guides au huitième mois pour garder le projet « dans le vert » transfère des coûts cachés bien plus élevés aux opérations. Faire des livrables de préparation opérationnelle des produits obligatoires aux jalons PRINCE2 et les faire accepter par le responsable de service receveur ferme cette brèche.
 
-Associez les termes PRINCE2 à leur tâche : les tolérances bornent l'exception, les portes d'étape prouvent la continuation, la clôture vérifie le transfert à la propriété du service.
+### Les tolérances et jalons PRINCE2 préviennent les coupes d'exploitabilité
 
-### Les projets se terminent au transfert, les services prouvent la valeur
+Dans la modernisation du système municipal, la gestion par exception de PRINCE2 et la responsabilité ITIL du cycle de vie se renforcent :
 
-La complémentarité siège dans le transfert. La clôture PRINCE2 transfère les produits, la documentation, les besoins de formation et la préparation opérationnelle dans la propriété du service. Les pratiques ITIL font alors tourner le service, mesurent les résultats et l'expérience, gèrent les incidents et les problèmes qui émergent et alimentent l'amélioration continue. Des revues de bénéfices après la mise en service testent si le dossier d'affaires du projet était réel. Le cas du conseil a échoué exactement à cette couture : les extrants ont été acceptés sans préparation opérationnelle ni mesures de bénéfices, donc la valeur a fui après la clôture.
-
-Complétez le cycle de vie au-delà de la mise en service dans votre raisonnement. L'acceptation par les opérations et les bénéfices mesurés appartiennent à la réponse.
-
-### La gouvernance relie les décisions de projet et de service
-
-Une gouvernance partagée empêche les mondes du projet et du service d'optimiser les uns contre les autres. Les décisions d'investissement pèsent le coût du projet au regard des résultats de service sur toute la durée. Les registres de risques portent les risques de projet vers la gestion des problèmes et des fournisseurs lorsque c'est pertinent. Les leçons d'amélioration continue tirées des opérations remodelent le prochain brief de projet. ITIL travaille aux côtés de PRINCE2 et d'autres cadres de gouvernance et de projets pour aider les organisations à adopter le changement de façon responsable, chaque cadre accomplissant le travail pour lequel il est conçu.
-
-Préférez les options qui relient la gouvernance de projet aux résultats de service, à la préparation opérationnelle et à la revue des bénéfices après le projet.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la mise à niveau de gestion de cas du conseil et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Reliez un projet de type PRINCE2 au transfert de service et à la revue des bénéfices pour une mise à niveau du conseil.
-
-1. Écrivez le dossier d'affaires en termes de résultat de service, avec des mesures possédées après la mise en service.
-2. Menéz les portes d'étape sur la preuve : préparation, formation, support et termes fournisseurs, et pas seulement les dates.
-3. Définissez des limites de tolérance afin que les exceptions escaladent avant de consommer le budget en silence.
-4. Clôturez le projet en transférant les produits, les manuels, la formation et les risques ouverts au responsable de service.
-5. Revoyez les bénéfices à des points convenus après la mise en service au regard de la référence enregistrée au départ.
-6. Alimentez le prochain brief de projet avec les leçons opérationnelles par l'amélioration continue.
+- Au démarrage, le **dossier d'affaires** s'appuie sur la référence **Découvrir** d'ITIL : délai moyen actuel de traitement, heures supplémentaires et taux d'erreur de reprise, et non sur les estimations optimistes du fournisseur.
+- Aux frontières d'étape, le **responsable de service receveur** vérifie les livrables de préparation opérationnelle : compatibilité avec les horaires, personnel de support formé, retour arrière testé et données migrées rapprochées, avant d'autoriser l'étape finale de bascule.
+- Si la pression budgétaire du huitième mois menace la formation, les **tolérances PRINCE2** empêchent de la supprimer en silence pour paraître « dans le budget ». Une réduction au-delà des tolérances déclenche un **rapport d'exception** au comité de projet. Celui-ci examine ouvertement les économies de construction et les effets sur plusieurs années de support.
+- À **Clôturer un projet**, le transfert formel remet au responsable de service les risques résiduels, erreurs connues et le **plan de revue des bénéfices**, à vérifier 90 et 180 jours après le lancement.
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+Passage de gouvernance PRINCE2 et ITIL intégré (modernisation du système) :
+- Dossier d'affaires : référence du délai et du coût actuels, liée aux résultats du service en production
+- Jalons : formation, guides de support et compatibilité avec les horaires comme livrables obligatoires
+- Tolérances : seuils de coût, délai et périmètre déclenchant l'escalade avant une coupe d'exploitabilité
+- Clôture : transfert officiel du service, des risques ouverts et du plan de revue au responsable de service
+- Après clôture : revues de bénéfices à 90 et 180 jours, leçons vers l'amélioration continue
 ```
 
-Le modèle d'examen est le travail de couture. PRINCE2 contrôle l'effort borné du projet par des étapes, des tolérances et des rôles responsables. ITIL assure que le service modifié atterrit dans un cycle de vie géré avec une propriété, des mesures et une amélioration. Les réponses qui s'arrêtent à la mise en service manquent l'objet de l'association, car la valeur n'apparaît que lorsque les opérations font tourner le changement et que la preuve des bénéfices confirme le dossier.
+### Auditer la revue des bénéfices 90 jours après la clôture
 
-| Enjeu | Traitement PRINCE2 | Traitement du cycle de vie ITIL |
-|---|---|---|
-| Démarrer le changement | Dossier d'affaires, rôles, tolérances | Découvrir la demande et les résultats attendus |
-| Livrer le changement | Plans d'étape et contrôle des exceptions | Activités de conception, de construction et de transition |
-| Prouver la valeur | Rapport de clôture et leçons | Exploiter, mesurer les résultats, améliorer en continu |
+Trois mois après la dissolution du comité de projet, le **responsable de service** et le sponsor métier examinent les bénéfices par rapport à la référence de départ :
 
-## Pièges courants
+1. **Comparer les résultats.** Comparer le délai de traitement et le taux d'erreur en service aux mesures consignées au démarrage pour vérifier les économies promises.
+2. **Contrôler le coût et la stabilité opérationnels.** Vérifier les files de tickets, les frictions d'horaires et les heures supplémentaires. Ils ne doivent pas dépasser les prévisions après la clôture.
+3. **Transmettre à l'amélioration continue.** Inscrire les frictions restantes relevées pendant Early Life Support et la revue à 90 jours dans le registre d'amélioration continue ITIL, avec des responsables nommés.
 
-- **Déclarer la victoire à la mise en service.** La préparation au transfert et les bénéfices décident du vrai succès.
-- **Un périmètre fixe avec des besoins de service changeants.** La preuve d'étape doit tester les résultats, et pas seulement les extrants.
-- **Sauter la préparation opérationnelle.** La formation, le support et les manuels sont aussi des produits du projet.
-- **Perdre la référence.** Les revues de bénéfices ont besoin des mesures d'avant enregistrées au départ.
-- **Mener séparément la gouvernance de projet et de service.** Une seule logique d'investissement couvre la construction et l'exploitation.
+### Éviter le piège du service orphelin après le projet
 
-## Points clés de l'examen
+Quand l'équipe temporaire se dissout dès la mise en service, la principale victime n'est souvent pas le code, mais la responsabilité opérationnelle. Six mois plus tard, un nouveau formulaire légal arrive, une licence de base de données doit être renouvelée ou les équipes de première ligne changent d'horaires, sans que personne ne sache qui finance ou met à jour le système. Relier **Clôturer un projet** dans PRINCE2 à la **propriété du service** dans ITIL garantit que budget, contrats fournisseurs, erreurs connues et éléments à surveiller pendant Early Life Support sont transférés à un responsable permanent avant la clôture finale.
 
-- Expliquez pourquoi la gestion de projets est nécessaire à l'intérieur du travail du cycle de vie ITIL.
-- Décrivez le contrôle PRINCE2 par des étapes, des tolérances, des rôles et la gestion des exceptions.
-- Complétez l'histoire au-delà de la clôture : un transfert à la propriété du service et une revue des bénéfices.
-- Reliez la gouvernance de projet aux résultats de service et aux leçons d'amélioration continue.
+### Distinguer les réponses d'examen proches pour itil-7.2
 
-## Résumé
+- ITIL et PRINCE2 sont complémentaires. PRINCE2 gouverne le projet temporaire par le dossier d'affaires, la gestion par étapes, les tolérances et des rôles de direction, gestion et livraison. ITIL gouverne le cycle de vie continu du produit et du service.
+- Rejetez les réponses qui déclarent la valeur réalisée le jour de la clôture ou autorisent la suppression silencieuse de la formation, des guides ou des tests de retour arrière pour tenir le budget.
+- Préférez l'acceptation de la préparation opérationnelle par le responsable de service aux jalons, le transfert formel des risques, documents et plan de bénéfices, puis une revue après lancement comparée à une référence.
 
-- la mise à niveau de gestion de cas du conseil Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Les projets sont la manière dont de nombreux changements sont livrés** : La gestion de projets compte dans ITIL, car de nouveaux produits et services ou des produits et services modifiés arrivent rarement par la seule exploitation courante.
-- **PRINCE2 apporte des étapes contrôlées et une responsabilité** : PRINCE2 fournit une méthode de projet structurée : des thèmes définis comme l'organisation, les plans, le risque et les progrès, des processus du démarrage à la clôture d'un projet, et une gouvernance par exception à l'intérieur de tolérances convenues.
-- **Les projets se terminent au transfert, les services prouvent la valeur** : La complémentarité siège dans le transfert.
-- **La gouvernance relie les décisions de projet et de service** : Une gouvernance partagée empêche les mondes du projet et du service d'optimiser les uns contre les autres.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::predict Prédisez avant de vérifier : un chef de projet PRINCE2 livre une nouvelle plateforme de paie RH deux semaines en avance et 5 % sous le budget, mais reporte la formation du service desk et supprime les tests de retour arrière. L'organisation peut-elle déclarer la valeur pleinement réalisée à la clôture ?
+**Non.** Livrer le logiciel à temps et sous le budget prouve seulement la livraison des résultats du projet. Sans préparation opérationnelle acceptée par le responsable de service et revue des bénéfices après lancement comparée à la référence de départ, la valeur n'est pas démontrée. Couper l'exploitabilité transfère le risque aux opérations quotidiennes.
+:::
+
+:::warning Échecs fréquents au passage de relais entre projet et service
+- Déclarer la valeur réalisée le jour du lancement. Le projet livre des résultats ; l'exploitation continue du service réalise et prouve les bénéfices au fil du temps.
+- Couper formation ou guides pour rester dans le budget. Une économie de construction mineure peut coûter des années de support et d'incidents.
+- Séparer complètement les gouvernances projet et service. Une logique d'investissement commune doit considérer ensemble coût de construction et coût d'exploitation pluriannuel.
+- Oublier la référence de départ. Sans mesures avant projet, la revue après clôture ne peut pas prouver l'amélioration des résultats.
+:::
+
+:::exam-lens Repères pour l'objectif itil-7.2 d'ITIL Foundation (Version 5)
+- ITIL fonctionne avec PRINCE2 et les cadres de gestion de projet : le projet livre un changement borné, tandis qu'ITIL gouverne le cycle de vie continu.
+- Connaissez les apports PRINCE2 : justification par dossier d'affaires, gestion par étapes, gestion par exception à l'aide des tolérances et rôles de direction, gestion et livraison.
+- Regardez au-delà de la clôture : transfert formel à un responsable de service nommé, livrables de préparation opérationnelle, revue des bénéfices comparée à la référence et leçons intégrées à l'amélioration continue.
+:::

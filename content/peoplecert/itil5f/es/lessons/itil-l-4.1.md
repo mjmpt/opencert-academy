@@ -118,12 +118,12 @@ No toda petición insistente merece esfuerzo de ingeniería inmediato. La **opor
 Antes de aprobar el calendario de lanzamientos del próximo trimestre, el director de operaciones contrasta el sistema de valor unificado frente a cuatro comprobaciones operativas en los equipos de TPV, comercio electrónico y almacenes:
 
 ```text
-Retailer Value System alignment record:
-- Shared intake:       Single prioritized backlog across POS, web, and warehouse DB engineers
-- Governance limits:   Unified supplier change window + risk tiers replacing contradictory notices
-- Value chain flow:    Engage -> Plan -> Obtain/Build -> Transition -> Deliver & Support mapped
-- Practice alignment:  Change Enablement + Incident + Problem + Supplier guides tailored once
-- Improvement loop:    Weekly cross-channel checkout & inventory defect review with named owners
+Registro de alineación del Value System del minorista:
+- Entrada compartida: backlog priorizado único entre los equipos de ingeniería de POS, web y bases de datos del almacén
+- Límites de gobernanza: ventana unificada de cambios de proveedores y niveles de riesgo que sustituyen avisos contradictorios
+- Flujo de la cadena de valor: mapa de Engage -> Plan -> Obtain/Build -> Transition -> Deliver & Support
+- Alineación de prácticas: guías de Change Enablement + Incident + Problem + Supplier adaptadas una sola vez
+- Ciclo de mejora: revisión semanal de defectos de caja e inventario entre canales, con responsables asignados
 ```
 
 Cada comprobación ataca un fallo específico de silo del año anterior. La admisión compartida evita que tres responsables reserven por triplicado a los mismos ingenieros de bases de datos. Las ventanas unificadas de cambio para proveedores impiden que los socios externos reciban instrucciones contradictorias los viernes por la tarde. Canalizar los defectos de cobro multicanal hacia una única cola de mejora garantiza que una promoción web nunca interrumpa en silencio la liquidación de los TPV en tienda.

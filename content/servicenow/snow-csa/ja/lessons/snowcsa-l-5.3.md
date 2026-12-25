@@ -1,89 +1,125 @@
 ---
 id: snowcsa-l-5.3
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.3]
 lang: ja
-title: "インポート セットと変換マップによるデータ インポート"
-summary: "インポート セット テーブルに外部データをステージングし、変換マップでフィールドをマッピングし、コーレスを正しく扱い、件数でインポートを証明します。"
+title: "インポート セットと変換マップでデータを取り込む"
+summary: "外部データをステージングし、変換マップで対応付け、コーレスを使い、件数で結果を証明します。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/import-sets-landing-page.html
+    title: "Import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Import sets enable administrators to import data from various data sources"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_CreatingNewTransformMaps.html
+    title: "Transform maps (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["fields in an import set and fields in an existing ServiceNow table"]
+  - url: https://www.servicenow.com/docs/r/integrate-applications/system-import-sets/c_ImportDataUsingImportSets.html
+    title: "Importing data using import sets (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["define a data source and transform map"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief HRから新入社員90人と既存従業員40人の綴り修正を含む130行のCSVが届きました。照合せず`sys_user`へ直接読み込むと40件の重複ができ、チケット所有者との対応も崩れます。Import Setでステージングし、`user_name`をコーレスにしたTransform Mapを使い、Transform Historyですべての行を照合します。
+:::
 
-新しいユーザーのスプレッドシートが、既存アカウント 40 件の修正された綴りと新入者 90 人と共に届きます。それをユーザーレコードとして直接読み込むと 40 件が重複します。管理者はファイルをインポート セット ステージング テーブルに読み込み、ユーザー名にコーレス フィールドを持つ変換マップを構築し、テストでインポートを実行し、誰かが本番ユーザーデータに触れる前に挿入、更新、エラー件数を調整します。
+## Import Setの取込経路
 
-## 押さえておくべきこと
+外部ファイルは本番テーブルへ直接入れず、**Import Set**で2段階に分けます。まず一時ステージング テーブルに読み込み、次にField Map、Choice Action、コーレスに従い対象へ変換します。`import_admin`、`import_transformer`または`admin`などのロールで、取込とセキュリティ管理を分離できます。
 
-### インポート セットはデータが着地する前にステージングします
-
-インポート セットにより管理者はさまざまなデータ ソースからデータをインポートし、そのデータを ServiceNow テーブルにマッピングできます。データ ソースは、ソース ファイルに列が一致するステージング テーブルに行を読み込むため、不良データはライブ テーブルを爆発させる代わりに、検査のためにステージングに着地します。データをインポートするにはデータ ソースと変換マップを定義し、インポートを実行またはスケジュールします。その 2 段階設計が安全の物語です。ステージングをレビューし、意図的に変換し、件数を調整してください。
-
-ステージングが最初で、変換が 2 番目です。外部ファイルをライブ テーブルに直接読み込まないでください。
-
-### 変換マップはソース フィールドを対象フィールドにリンクします
-
-変換マップはインポート セット内のフィールドと既存テーブル内のフィールドとの関係を確立します。Incident や User などであり、異なるインポート セットから同じ対象テーブルへのデータのマッピングに再利用できます。フィールド マップは、ソース フィールド、対象フィールド、クリーンアップを必要とする値向けの任意スクリプトを表明します。ヘッダーを読まずに位置や似た名前でマッピングすることは、電話番号がメール フィールドに着地する方法です。管理者はスプレッドシートの記憶からではなく、ステージング ディクショナリ ビューからマッピングします。
-
-ステージング スキーマ ビューからマッピングしてください。読まなかったヘッダーもなおマッピングされます。
-
-### コーレスが挿入と更新を決めます
-
-変換マップ上のコーレス フィールドは、受信行を既存の対象レコードと一致させます。一致すれば既存レコードを更新し、一致しなければ新しいものを挿入します。ユーザー インポートをユーザー名でコーレスすると、修正 40 件が更新になり、新行 90 件が挿入になり、望まれる空港スプレッドシートの結果が正確に得られます。表示名などの可変フィールドでコーレスすると、ファイル間で名前が変わったときに壊れます。コーレス キーは、データ所有者と共に選択された、ソース システムが保証する安定したビジネス キーにすべきです。
-
-コーレスは挿入と更新の決定です。ソースが保証する安定キーを選んでください。
-
-### 変換履歴がすべての実行を調整します
-
-各インポート実行は、行ごとの挿入、更新、スキップ、メッセージ付きエラー状態という結果件数を持つ変換履歴を残します。調整はステージング行数を対象結果と比較し、次の読み込み前にすべてのエラー行を調査します。重複コーレス一致からのスキップ行はインポートにおける静かなデータ損失です。ファイルが完全に読み込まれたように見えたからです。管理者は、処理した読み込みを安全に繰り返したり前方へ進めたりできるよう、チケットにインポート セット、マップ バージョン、履歴識別子を保持します。
-
-調整なければインポートなしです。入れた件数、出た件数、エラーを説明してください。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。ユーザースプレッドシート インポートのために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-ユーザースプレッドシートをコーレス変換マップと共にステージングを通じて読み込み、3 つの結果件数すべてを調整してください。
-
-1. テスト インスタンスで新しいインポート セット ステージング テーブルにファイルを読み込みます。
-2. ファイル ヘッダーに対してステージング行と列タイプを検査します。
-3. ユーザー名をコーレス フィールドとしてユーザーテーブルへの変換マップを構築します。
-4. 変換を実行し、履歴から挿入、更新、エラー件数を読みます。
-5. 対象テーブルで更新ユーザー 3 件と挿入ユーザー 3 件をスポットチェックします。
-
-```text
-File rows staged: 130
-Transform map: User import v3, coalesce on user_name
-Outcomes: inserted 90, updated 40, errors 0
-Proof: spot checks match staging values in sys_user
+```oca-walkthrough
+{
+  "id": "snowcsa-l-5-3-import-flow",
+  "mode": "flow",
+  "title": "ServiceNowインポート セットとコーレスの流れ",
+  "caption": "HRファイルをImport Setテーブルにステージングし、コーレス照合でsys_userへ変換し、Transform Historyで件数を照合する流れです。",
+  "trademark": "Original OpenCert Academy architectural diagram based on ServiceNow Platform documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "src", "label": "1. データ ソース", "sub": "CSV / Excel / JDBC / HTTP" },
+    { "id": "stg", "label": "2. インポート セット テーブル", "sub": "Staging rows (sys_import_set_row)" },
+    { "id": "map", "label": "3. 変換マップ", "sub": "Field Maps + Coalesce: user_name" },
+    { "id": "tgt", "label": "4. 対象テーブル", "sub": "sys_user (Update 40 / Insert 90)" },
+    { "id": "hist", "label": "5. 変換履歴", "sub": "Inserted, Updated, Skipped, Errors" }
+  ],
+  "edges": [
+    { "from": "src", "to": "stg" },
+    { "from": "stg", "to": "map" },
+    { "from": "map", "to": "tgt" },
+    { "from": "map", "to": "hist" }
+  ],
+  "steps": [
+    {
+      "active": ["src", "stg"],
+      "label": "外部行を安全にステージング",
+      "note": "Load DataでCSVの130行を一時Import Setステージング テーブルに読み込みます。sys_userを変更する前に見出し、文字コード、空欄を確認できます。"
+    },
+    {
+      "active": ["stg", "map"],
+      "label": "ステージング列を対象フィールドに対応付け",
+      "note": "Transform Mapでステージング列とsys_userフィールドを対応付けます。Auto Map Matching Fields、Mapping Assist、または値を整えるフィールド スクリプトを使えます。"
+    },
+    {
+      "active": ["map", "tgt"],
+      "label": "コーレスで更新または挿入を決定",
+      "note": "user_nameでCoalesce=trueにすると、既存ユーザー40件は重複せず更新され、未登録ユーザー90件はsys_userに新規挿入されます。"
+    },
+    {
+      "active": ["map", "hist"],
+      "label": "変換履歴で件数を照合",
+      "note": "Inserted (90) + Updated (40) + Ignored/Skipped (0) + Errors (0)がステージングした130行と一致することを確かめ、sys_userの対象レコードを抜き取り確認します。"
+    }
+  ]
+}
 ```
 
-調整ブロックは監査可能な形式でのインポート結果です。ステージング件数、そのコーレス キーを持つマップ識別、結果件数により、レビュアーは盲目的に再実行せずに読み込みを繰り返すか任意の行に挑戦できます。
+単発取込は**System Import Sets > Load Data**、定期取込は**Data Source（`sys_data_source`）**と**Scheduled Data Import（`scheduled_import_set`）**を使えます。ソースはCSV、Excel、XML、JSON、JDBC、LDAP、HTTP/SCP/SFTPなどです。社内ネットワークから取得する場合MID Serverを経由することがあります。読み込み行は`sys_import_set_row`を拡張したステージング テーブルに置き、文字コード、切り詰め、空値を対象変更前に調べます。Import Set Cleanerが古いステージングを削除するため、恒久的な業務データをそこに置きません。
 
-| 段階 | オブジェクト | 答える問い |
+## Transform Mapとコーレス
+
+**Transform Map（`sys_transform_map`）**は1つのステージング テーブルと1つの対象テーブル（`sys_user`、`cmn_location`など）の対応を定義します。検証後はそのステージング テーブルに読み込む次回以降にも再利用できます。複数フィードからCMDBへ取り込む場合は、単一テーブルのコーレスより、IREを使うIntegrationHub ETL / Robust Import Set Transformsを検討します。
+
+| 機能 | 動作 | 注意点 |
 |---|---|---|
-| 読み込み | インポート セット ステージング テーブル | ソースから正確に何が届きましたか |
-| マッピング | 変換マップ フィールド マップ | 各列はどこに属しますか |
-| コーレス | 対象テーブル上の一致フィールド | 既存を更新するか新しいものを挿入するか |
-| 調整 | 変換履歴 | 件数はすべての行を説明しますか |
+| **Auto Map Matching Fields** | 名前が一致する列を自動対応 | 見出しと内部名が同じとは限らず、全件確認 |
+| **Mapping Assist** | 名前の違う列を画面で選んで対応 | ステージング ディクショナリで型を確認 |
+| **Coalesce = true** | 一致なら更新、不一致なら挿入 | `user_name`、`employee_number`など安定キー |
+| **複数Coalesce列** | すべて一致した場合だけ既存扱い（AND） | 1列でも違えば新規挿入 |
+| **Coalesceなし** | 毎回すべて新規挿入 | 再実行すると重複 |
 
-## よくある落とし穴
+`Coalesce empty fields`を有効にすると空キー同士が一致し誤更新する場合があります。主キーでは、nullを照合する意図がなければ無効にします。大小文字の違いを含む識別子では`Coalesce case sensitive`も確認します。ReferenceまたはChoice Field Mapの**Choice action**は未知の値への対応を決めます。`create`は未知の参照や選択肢を作る場合があり、`Austin Annex`の誤記から不要な場所レコードができる恐れがあります。`ignore`はそのフィールドだけ適用せず行を処理し、`reject`は行全体を拒否して履歴にエラーを残します。
 
-- **ファイルをライブ テーブルに直接読み込むこと。** ステージングは安全に検査し拒否するために存在します。
-- **可変な表示値でコーレスすること。** リネームが更新を重複に変えます。安定キーを使ってください。
-- **スプレッドシートの記憶からマッピングすること。** マッピング前にステージング ヘッダーとタイプを読んでください。
-- **スキップ行を無視すること。** 重複コーレス一致は静かに消えます。すべての結果を調整してください。
-- **異なる対象にマップを軽率に再利用すること。** マップは対象テーブル 1 つ向けに構築されます。対象ごとに再構築してください。
+**Run business rules**は変換時にBusiness Rule、Flow、通知を動かします。無効化は大量処理で性能を上げても監査や参照整合性の自動処理を飛ばすため、承認が必要です。**Enforce mandatory fields**の`None`、`Only mapped fields`、`All fields`も確認します。`sys_transform_script`には`onStart`、`onBefore`、`onAfter`、`onComplete`、`onForeignInsert`、`onChoiceCreate`があります。例えば`onBefore`で`source.u_user_name`が空なら`ignore = true;`として不正行を除外します。
 
-## 試験のポイント
+## Transform Historyで照合する
 
-- インポートをまずインポート セット テーブルにステージングします。
-- 検査済みステージング スキーマから変換マップを構築します。
-- コーレス フィールドを安定したビジネス キーとして選択します。
-- 実行ごとに挿入、更新、スキップ、エラー件数を調整します。
+進捗バーが100%でも完了とは限りません。**System Import Sets > Administration > Transform History**から`sys_import_set_run`を開き、結果と入力数を照合します。
 
-## まとめ
+```text
+Import Set:     ISET0010482 (ステージング済み130行)
+Transform Map:  HR User Sync v3 (Coalesce: user_name)
+Transform Run:  Inserted 90 | Updated 40 | Ignored 0 | Skipped 0 | Errors 0
+Spot Checks:    sys_userで更新ユーザー3件 + 新規挿入ユーザー3件を確認済み
+```
 
-- ユーザースプレッドシート インポートが最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **インポート セットはデータが着地する前にステージングします**: インポート セットにより管理者はさまざまなデータ ソースからデータをインポートし、そのデータを ServiceNow テーブルにマッピングできます。
-- **変換マップはソース フィールドを対象フィールドにリンクします**: 変換マップはインポート セット内のフィールドと既存テーブル内のフィールドとの関係を確立します。Incident や User などであり、異なるインポート セットから同じ対象テーブルへのデータのマッピングに再利用できます。
-- **コーレスが挿入と更新を決めます**: 変換マップ上のコーレス フィールドは、受信行を既存の対象レコードと一致させます。一致すれば既存レコードを更新し、一致しなければ新しいものを挿入します。
-- **変換履歴がすべての実行を調整します**: 各インポート実行は、行ごとの挿入、更新、スキップ、メッセージ付きエラー状態という結果件数を持つ変換履歴を残します。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+この照合は件数だけの作業ではありません。更新対象は既存ユーザーの同じ`sys_id`を保ち、担当チケットやグループ所属が別アカウントへ分離されないことを確認します。挿入されたユーザーには正しい部門や拠点の参照が設定されているかも見ます。異常行を直して再取込する場合は、元のImport SetとTransform Runをチケットに記録し、同じ行を二重処理していないか確かめます。TESTでの記録例です。130行は`Inserted + Updated + Ignored + Skipped + Errors`で説明します。Error、Ignored、Skippedは定期実行前に調査します。更新専用のはずなのにInsertedが多ければ、空白、大小文字、重複キーを疑います。更新3件と挿入3件以上を対象テーブルで確認し、参照が正しい`sys_id`を指すことも調べます。
+
+:::warning 変更される表示名でコーレスしない
+`name`のような可変値でユーザーをコーレスすると、氏名変更が重複アカウントになることがあります。Choice actionが`create`のままだと、部署や場所の誤記から不要レコードが作られます。不変のキーを確認し、`ignore`または`reject`を意図して選びます。
+:::
+
+:::predict どのフィールドにも`Coalesce = true`を付けずに、130行のHRファイルをTESTで2回変換したら、2回目はどうなりますか。
+**130件がさらに挿入されます（2回で計260件）。** コーレスや重複を拒否するScriptがなければ各行は新規として処理されます。
+:::
+
+:::exam-lens CSA Import SetsとTransform Mapsの確認点
+- **Load Data**またはData Sourceから、外部データをステージング テーブルへ読み込みます。
+- Transform Mapはステージング列を1つの対象へ対応させます。Choice action、Run business rules、Transform Scriptも確認します。
+- コーレス一致は更新、不一致は挿入です。複数列はANDで照合し、空値の扱いを確認します。
+- Transform HistoryのInserted、Updated、Ignored、Skipped、Errorsを入力総数と照合し、本番前に対象レコードを確認します。
+:::

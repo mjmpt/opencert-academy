@@ -70,12 +70,12 @@ Considere cómo gestiona la red escolar un dilema frecuente dos días antes de a
 Al hacer explícitos los criterios de lanzamiento o pausa, Transición evita que plazos de calendario prevalezcan sobre la seguridad del consumidor y preserva la confianza de las direcciones escolares.
 
 ```text
-Rebuilt transition readiness checklist (Exam Timetabling):
-- Data gate:       100% room & candidate tables reconciled + signed by school registrars
-- Peak & access:   Load-tested at 2x peak registration + assistive screen-reader pass
-- Support gate:    New help desk scripts live; top 10 incident drills rehearsed
-- Rollback gate:   Rehearsed fallback trigger + named Service Owner go/no-go authority
-- Early life:      Daily ELS huddle during registration week; taper only after 5 stable days
+Lista reconstruida de preparación para Transition (planificación de exámenes):
+- Control de datos: 100% de las tablas de aulas y candidatos conciliadas y aprobadas por las secretarías escolares
+- Carga punta y acceso: prueba de carga a 2x el pico de inscripciones y validación con lector de pantalla
+- Control de soporte: nuevos scripts del help desk en producción; ensayados los 10 simulacros de incidentes principales
+- Control de rollback: activador de contingencia ensayado y autoridad go/no-go asignada a un Service Owner
+- Operación inicial: reunión diaria ELS durante la semana de inscripciones; reducir la frecuencia solo tras 5 días estables
 ```
 
 ### Diferenciar opciones similares del examen en itil-3.4

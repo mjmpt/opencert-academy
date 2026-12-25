@@ -61,12 +61,12 @@ Bajo el **pensamiento de complejidad**, la dirección del flujo sustituye los pl
 Cuando los equipos de admisión empujan toda solicitud incompleta directamente hacia análisis de riesgos para despejar su propia mesa, las colas de riesgos se inflan con expedientes rotos. Limitar el **trabajo en curso (WIP)** junto con una puerta obligatoria de completitud de entrada impide que las solicitudes a medio preparar saturen a los analistas. La capacidad activa de análisis se desplaza de inmediato de perseguir documentos faltantes a finalizar ofertas completas, reduciendo la espera del prestatario sin contratar analistas adicionales.
 
 ```text
-Loan approval stream breakdown:
-- Core path:          Intake -> Credit Assessment -> Decision -> Offer
-- Enabling feeds:     KYC identity check, Document verification service, Credit bureau API
-- Measured bottleneck: Document chase between Intake and Assessment (enabling input quality)
-- First intervention: Mandatory entry completeness check before handing files to Assessment
-- Expected result:    Bounce-backs fall; total borrower wait drops without rushing underwriters
+Desglose del flujo de aprobación de préstamos:
+- Recorrido principal: recepción -> evaluación de crédito -> decisión -> oferta
+- Fuentes habilitadoras: comprobación de identidad KYC, servicio de verificación documental, API de la agencia de crédito
+- Cuello de botella medido: seguimiento de documentos entre recepción y evaluación (calidad de la información de entrada)
+- Primera intervención: comprobación obligatoria de integridad antes de pasar los expedientes a evaluación
+- Resultado esperado: menos devoluciones de expedientes y menor espera total del prestatario sin apresurar a los analistas de crédito
 ```
 
 ### Auditar la intervención en el flujo de préstamos tras dos semanas

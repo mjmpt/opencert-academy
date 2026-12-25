@@ -118,11 +118,11 @@ Diseñe el **estado futuro** atacando la mayor espera o bucle de retrabajo medid
 Una vez entra en vigor el control de completitud en planta, la persona propietaria del flujo celebra una reunión breve semanal de 20 minutos con los responsables de Planta, Farmacia y Transporte Sanitario revisando cuatro cifras en un tablero compartido:
 
 ```text
-Hospital discharge VSM weekly scorecard:
-- Flow time:        Clinician discharge order -> Bed released (Baseline 265m -> Current 175m)
-- Rework (%C&A):    Ward -> Pharmacy clean pass rate (Baseline 62% -> Current 91%)
-- Migrating wait:   Pharmacy -> Transport wait (rising to 95m during 16:00 shift change)
-- Safety guardrail: 7-day unplanned readmission rate stable (no premature discharges)
+Cuadro semanal de VSM de altas hospitalarias:
+- Tiempo de flujo: orden de alta del profesional clínico -> cama liberada (línea base 265m -> actual 175m)
+- Retrabajo (%C&A): unidad -> tasa de transferencia limpia a Farmacia (línea base 62% -> actual 91%)
+- Espera desplazada: Farmacia -> espera de Transporte (sube a 95m durante el cambio de turno de 16:00)
+- Salvaguarda de seguridad: tasa de reingreso no planificado a 7 días estable (sin altas prematuras)
 ```
 
 Observe cómo la **salvaguarda de seguridad** (tasa de reingreso no planificado a 7 días) protege la calidad clínica frente a altas apresuradas solo para maquillar minutos de liberación de camas. Al mismo tiempo, vigilar la **espera migratoria** saca a la luz de inmediato el atasco de recogidas de transporte en el cambio de turno de las 16:00 para que la persona propietaria y el proveedor externo reajusten franjas la semana siguiente.

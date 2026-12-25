@@ -58,11 +58,11 @@ Les organisations matures câblent un **circuit structuré de remontée** depuis
 Tempêtes, échéances fiscales et pics commerciaux saisonniers sollicitent simultanément **Exploiter**, **Délivrer** et **Supporter**. Au lieu d'improviser dans l'urgence, prévoyez des **déclencheurs de mode pointe** convenus d'avance qui basculent les trois activités ensemble :
 
 ```text
-Water utility storm-mode trigger (Alert rate > 2x baseline):
-- Operate:  Verify auto-scaling capacity and supplier SMS gateway throughput
-- Deliver:  Enforce single merged crew dispatch queue with deduplication rule
-- Support:  Activate plain-language storm SMS templates (next step + ETA) + surge call rota
-- Proof:    First-visit repair accuracy holds; repeat status-check calls drop by half
+Déclencheur du mode tempête pour le service d’eau (taux d’alerte > 2x la référence) :
+- Exploiter : vérifier la capacité de mise à l’échelle automatique et le débit de la passerelle SMS du fournisseur
+- Fournir : imposer une seule file consolidée d’affectation des équipes avec dédoublonnage
+- Soutenir : activer les modèles SMS de tempête en langage clair (prochaine étape et heure estimée) et la rotation d’appels renforcée
+- Preuve : l’exactitude des réparations dès la première visite est maintenue ; les appels répétés de suivi diminuent de moitié
 ```
 
 ### Passer en revue le rétablissement post-tempête sur les trois activités actives

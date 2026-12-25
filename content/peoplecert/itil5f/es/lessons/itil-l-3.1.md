@@ -117,12 +117,12 @@ Asignar un **propietario del servicio** responsable a través de todas las etapa
 Para terminar con las publicaciones improvisadas en crisis, el propietario del servicio de transporte establece un mapa ligero de ciclo de vida que cubre cada flujo activo y proveedor:
 
 ```text
-Transit platform lifecycle governance record:
-- Service Owner:     Passenger Information Service Owner (cross-supplier accountability)
-- Fast loop (weekly): Timetable feeds -> automated schema/rollback check -> Transition -> Live
-- Gated loop (major): Accessibility/supplier contract shifts -> Discover/Design -> full readiness gate
-- Feedback loop:     Support themes + missed-alert logs reviewed bi-weekly into Design backlog
-- Retirement action: Duplicate legacy SMS alert feed scheduled for decommission in Q3 after user notice
+Registro de gobernanza del ciclo de vida de la plataforma de transporte:
+- Service Owner: responsable del servicio de información al pasajero (responsabilidad transversal entre proveedores)
+- Ciclo rápido (semanal): fuentes de horarios -> comprobación automatizada del esquema y rollback -> Transition -> producción
+- Ciclo con aprobación (cambio importante): cambios de accesibilidad o de contrato del proveedor -> Discover/Design -> control completo de preparación
+- Ciclo de feedback: temas de soporte y registros de alertas perdidas revisados cada dos semanas e incorporados al backlog de diseño
+- Acción de retirada: fuente duplicada de alertas SMS heredada programada para su desmantelamiento en Q3 tras avisar a los usuarios
 ```
 
 Cada revisión trimestral verifica dos indicadores concretos de salud: si las publicaciones semanales de horarios permanecieron dentro de controles automáticos de seguridad sin reversiones de emergencia, y si los canales heredados solapados cerraron realmente en fecha en lugar de seguir consumiendo cuotas de proveedor.

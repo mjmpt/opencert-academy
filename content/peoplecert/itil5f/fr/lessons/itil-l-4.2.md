@@ -1,95 +1,101 @@
 ---
 id: itil-l-4.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: fr
 title: "Les sept principes directeurs"
-summary: "Expliquez les sept principes directeurs et la manière dont ils interagissent dans les décisions."
+summary: "Expliquer les sept principes directeurs et comment ils interagissent dans la prise de décision."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue d'automatisation du rapprochement des factures
+Un centre de services partagés financiers prévoit d'automatiser le rapprochement des factures fournisseurs. Lors de la réunion de lancement, l'exploitation invoque « se concentrer sur la valeur » pour exiger une vitesse immédiate, les comptables invoquent « opter pour la simplicité et la pratique » pour défendre d'anciennes validations manuelles et l'audit interne exige qu'aucun changement n'avance sans preuves transparentes. Lorsque les équipes brandissent les principes directeurs d'ITIL comme des slogans isolés, les décisions s'enlisent. Une gestion efficace applique les **sept principes directeurs** ensemble comme un système interactif.
+:::
 
-Un service financier partagé introduit le rapprochement automatisé des factures. Une équipe cite le principe de se concentrer sur la valeur pour justifier un processus plus rapide, une autre cite le fait de garder les choses simples pour défendre les anciens contrôles manuels et une troisième avertit que les progrès doivent être visibles avant que les auditeurs n'acceptent les économies. Le responsable de service a besoin que les sept principes soient énoncés clairement, avec des indications sur le principe qui mène dans quelle situation et sur la manière de résoudre les conflits sans transformer les principes en slogans pour des projets favoris.
+## Les sept principes directeurs d'ITIL en action
 
-## Ce qu'il faut savoir
+Chaque principe directeur est une recommandation universelle qui guide les décisions, quelle que soit la taille de l'organisation, sa pile technique ou sa structure de gouvernance. Connaissez précisément les sept intitulés et associez chacun à des comportements concrets observables :
 
-### Sept principes orientent sans script
+| Principe directeur | Comportement observable en pratique | Application au rapprochement des factures |
+|---|---|---|
+| **1. Se concentrer sur la valeur** | Relier directement ou indirectement chaque activité aux résultats, coûts, risques et à l'expérience du consommateur | Définir un gain de temps de cycle et une baisse d'erreurs validés par l'audit, non un nombre brut d'automatisations |
+| **2. Commencer là où vous êtes** | Mesurer et observer directement la réalité actuelle avant de tout reconstruire ; réutiliser ce qui fonctionne | Inventorier les contrôles de factures existants, les taux d'exception et le savoir des équipes avant de reconcevoir |
+| **3. Progresser par itérations avec des retours** | Découper les grands changements en petits incréments testables et s'adapter selon les retours réels | Piloter le rapprochement automatisé sur une seule famille de fournisseurs à faible risque avant le déploiement global |
+| **4. Collaborer et promouvoir la visibilité** | Associer tôt les groupes concernés et publier ouvertement le travail réel, les goulots et les indicateurs | Partager chaque semaine la précision du pilote et les tendances d'exceptions avec la finance, l'audit et les fournisseurs |
+| **5. Penser et travailler de façon holistique** | Examiner comment personnes, processus, technologies et partenaires interagissent sur tout le flux | Prendre en compte ensemble les pics de fin de mois, les délais de paiement fournisseurs et les pistes d'audit |
+| **6. Opter pour la simplicité et la pratique** | Employer le nombre minimal d'étapes nécessaires au résultat ; supprimer les étapes sans valeur ajoutée | Éliminer les visas manuels redondants tout en conservant les contrôles légaux obligatoires |
+| **7. Optimiser et automatiser** | Simplifier et stabiliser d'abord le flux de travail, puis automatiser les tâches répétitives bien maîtrisées | Automatiser des règles de facturation éprouvées à faible exception uniquement après avoir éliminé l'encombrement manuel |
 
-Les sept principes directeurs sont : se concentrer sur la valeur, commencer là où vous êtes, avancer par itérations avec du retour, collaborer et promouvoir la visibilité, penser et travailler de façon holistique, garder les choses simples et pratiques, et optimiser et automatiser. Ils guident les décisions au lieu de prescrire des étapes pour chaque tâche. Un principe mène lorsque le scénario insiste sur son enjeu, tandis que les autres principes restent comme des contrôles. Les options d'examen citent souvent un principe correctement et les six autres incorrectement, donc chaque principe a besoin d'un libellé exact en mémoire.
+## Séquencer les principes plutôt que citer des slogans isolés
 
-Apprenez les sept noms exactement et attachez un comportement observable à chacun. La rapidité de reconnaissance compte, car le libellé du scénario varie alors que les noms des principes restent stables.
+Les décisions réelles reposent rarement sur un seul principe. Appliquer un principe sans les autres entraîne des échecs prévisibles :
+- **Automatiser sans simplifier** (**Optimiser et automatiser** sans **Opter pour la simplicité et la pratique**) exécute un processus défaillant plus vite et multiplie les exceptions erronées.
+- **Simplifier sans vérifier la réalité** (**Opter pour la simplicité et la pratique** sans **Commencer là où vous êtes**) supprime accidentellement un contrôle manuel imposé par une règle fiscale ou légale contraignante.
+- **Itérer sans visibilité** (**Progresser par itérations** sans **Collaborer et promouvoir la visibilité**) inquiète les auditeurs et partenaires confrontés à des évolutions rapides sans preuves partagées.
 
-### Les principes interagissent comme un ensemble
+Placez en tête le principe qui répond au risque principal du scénario, puis utilisez les six autres comme garde-fous. Voyez comment chaque garde-fou corrige une décision étroite dans le projet de rapprochement des factures :
+- Quand l'exploitation réclame un déploiement instantané au nom de **Se concentrer sur la valeur**, **Commencer là où vous êtes** impose de mesurer d'abord les 35 % actuels d'exceptions manuelles pour ne pas figer des erreurs de codes fiscaux dans le code.
+- Quand les comptables défendent les 19 signatures historiques au nom de **Opter pour la simplicité et la pratique** (« ne changez pas notre routine »), **Collaborer et promouvoir la visibilité** réunit audit interne et comptabilité devant un même tableau pour séparer les contrôles légaux obligatoires des habitudes anciennes.
+- Quand l'ingénierie veut livrer un seul grand lot d'automatisation sur six mois, **Progresser par itérations avec des retours** découpe le déploiement sur une seule catégorie de fournisseurs à faible risque, prouvant la précision réelle en deux semaines avant d'élargir.
+- Quand les développeurs écrivent des scripts RPA directement par-dessus des validations chaotiques par e-mail, **Penser et travailler de façon holistique** associé à **Optimiser et automatiser** impose de standardiser d'abord les formats entrants de factures et de supprimer les étapes redondantes avant d'écrire du code d'automatisation.
 
-Les décisions réelles honorent rarement un principe isolément. L'automatisation sans visibilité inquiète les auditeurs. La simplification sans analyse du point de départ peut briser des contrôles qui existent pour des raisons légales. L'itération sans pensée holistique peut accélérer une étape tout en chargeant les partenaires financiers en aval. La compétence est le séquencement : menez avec le principe qui correspond au risque dominant, puis appliquez les principes restants comme des contraintes et des mesures.
+## Ancrer les principes dans les routines quotidiennes
 
-Lorsque deux principes semblent entrer en conflit, cherchez l'option qui les séquence avec du retour et de la visibilité. L'absolutisme d'un seul principe est un modèle fiable de mauvaise réponse.
+Des principes affichés au mur ne changent rien. Ils transforment les résultats lorsqu'ils s'intègrent aux cérémonies existantes de gouvernance et d'exploitation :
+- **Revues de planification** : demandent *Quel résultat consommateur cela sert-il (**Se concentrer sur la valeur**) et quels actifs ou données éprouvés de l'exploitation actuelle pouvons-nous réutiliser (**Commencer là où vous êtes**) ?*
+- **Revues de conception et d'architecture** : demandent *Comment cela affecte-t-il les fournisseurs en amont, la clôture mensuelle et les pistes d'audit (**Penser et travailler de façon holistique**), et quelles étapes manuelles redondantes pouvons-nous retirer avant d'automatiser (**Opter pour la simplicité et la pratique** suivi d'**Optimiser et automatiser**) ?*
+- **Revues de sprint et de mise en production** : demandent *Quel retour réel est arrivé du dernier petit incrément et quelles parties prenantes ont encore besoin d'un accès ouvert aux tendances d'exceptions (**Progresser par itérations avec des retours** et **Collaborer et promouvoir la visibilité**) ?*
 
-### Les principes deviennent des habitudes par les routines
-
-Les principes directeurs changent peu comme des affiches. Ils changent le comportement lorsque des routines les invoquent : les revues de planification demandent ce que la valeur signifie et pour qui, les revues d'architecture demandent ce que l'état actuel soutient et les revues d'amélioration demandent quel retour est arrivé. Les équipes qui intègrent des contrôles de principes dans des cérémonies existantes obtiennent le bénéfice sans bureaucratie supplémentaire. Les équipes qui récitent les principes chaque année et décident par habitude n'obtiennent ni l'un ni l'autre.
-
-Cherchez les principes à l'intérieur des décisions et revues récurrentes. Des tableaux muraux sans routines sont de la décoration.
-
-### Les principes se relient au système de valeur
-
-Les principes siègent au-dessus de la gouvernance et des pratiques comme des indications de décision. La gouvernance fixe des limites à l'intérieur desquelles les choix menés par les principes opèrent. Les pratiques fournissent des méthodes éprouvées que les principes aident à sélectionner et à adapter. L'amélioration continue teste les choix menés par les principes au regard des résultats et révise les habitudes. Ce placement explique pourquoi les principes apparaissent à la fois dans les réponses de stratégie, de gouvernance et d'amélioration.
-
-Classez une action de principe comme de l'orientation, et non de l'exécution. Choisir de piloter avec du retour relève de la gouvernance menée par les principes sur le travail, tandis que mener le pilote relève de l'activité de la chaîne de valeur.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la séquence de principes du rapprochement des factures et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Appliquez les sept principes à la décision de rapprochement des factures et écrivez la justification du séquencement.
-
-1. Se concentrer sur la valeur : définissez les économies acceptées par les auditeurs et le gain de temps de cycle en termes de consommateur.
-2. Commencer là où vous êtes : inventoriez les contrôles actuels, les exceptions et l'expertise du personnel avant de refondre.
-3. Avancer par itérations : pilotez sur une famille de factures avec du retour avant le déploiement général.
-4. Collaborer et promouvoir la visibilité : publiez les mesures du pilote à Finance, à l'audit et aux fournisseurs.
-5. Penser et travailler de façon holistique : incluez le risque de paiement, les relations fournisseurs et les pics de fin de mois.
-6. Garder les choses simples et pratiques, puis optimiser et automatiser seulement les étapes stables et éprouvées.
+### Mener le pilote de rapprochement des factures avec les sept principes
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+Compte rendu du pilote de rapprochement des factures (7 principes appliqués) :
+- Se concentrer sur la valeur : objectif = cycle de paiement fournisseur plus court et aucune exception d’audit
+- Commencer là où vous êtes : 19 étapes observées -> 6 contrôles légaux conservés, 7 approbations redondantes supprimées
+- Itérer et promouvoir la visibilité : pilote sur 1 catégorie fournisseur pendant 14 jours ; journal quotidien des exceptions consultable en audit
+- Penser globalement et optimiser : standardiser la réception des PDF fournisseurs avant de configurer les règles de rapprochement RPA
 ```
 
-La justification montre un séquencement au lieu d'un échange de slogans. Le souci de la valeur ne peut pas effacer le besoin de contrôle, donc le pilote tourne à l'intérieur de la visibilité de l'audit. L'automatisation attend que le processus simplifié prouve sa stabilité. Cet ordre respecte chaque principe tout en donnant à l'itération le rôle de tête pendant l'incertitude du déploiement.
+Au bout de quatorze jours, l'équipe des services financiers partagés examine le nombre d'exceptions et les minutes gagnées conjointement avec l'audit interne. Comme les validations redondantes ont été retirées d'abord et la réception fournisseurs standardisée, l'automatisation traite les correspondances simples de manière fiable tandis que les écarts fiscaux complexes restent dirigés vers des gestionnaires formés.
 
-| Principe | Comportement observable | Contrôle associé |
-|---|---|---|
-| Se concentrer sur la valeur | Mesures de résultat en premier | Inclure le coût du consommateur |
-| Commencer là où vous êtes | Inventorier la réalité actuelle | Réutiliser les forces éprouvées |
-| Avancer par itérations | Piloter avec du retour | Élargir la visibilité |
-| Collaborer et promouvoir la visibilité | Mesures et décisions partagées | Vue holistique du résultat |
-| Penser et travailler de façon holistique | Flux entier considéré | Étapes simples et pratiques |
-| Garder les choses simples et pratiques | Supprimer les étapes inutiles | Automatiser le travail stable |
-| Optimiser et automatiser | Automatiser les étapes éprouvées | Retour après le changement |
+### Éviter le détournement des principes lors de coupes budgétaires et d'incidents urgents
 
-## Pièges courants
+Sous pression budgétaire trimestrielle, des équipes invoquent souvent **Opter pour la simplicité et la pratique** pour justifier de sauter des revues par les pairs, ou citent **Progresser par itérations avec des retours** pour livrer aux comptables des flux insuffisamment testés sans formation. Ces raccourcis enfreignent **Se concentrer sur la valeur** et **Penser et travailler de façon holistique**, car ils reportent des heures cachées de correction d'erreurs sur le personnel en aval. Chaque fois qu'une équipe propose de supprimer une étape, vérifiez d'abord si elle protège une piste d'audit obligatoire, un contrôle de sécurité consommateur ou un contrat de données en amont. La simplicité supprime le gaspillage, jamais les contrôles essentiels de risque.
 
-- **Apprendre des slogans sans comportement.** Les scénarios d'examen testent l'action observable, et non la récitation.
-- **Laisser un principe exercer un veto sur tous les autres.** Les principes interagissent, donc le séquencement bat en général l'absolutisme.
-- **Automatiser avant de simplifier.** Automatiser un processus en désordre préserve le désordre à une vitesse supérieure.
-- **Cacher les résultats du pilote.** La visibilité est ce qui permet aux auditeurs et aux partenaires de faire confiance à l'itération.
-- **Ignorer le point de départ.** Les contrôles actuels peuvent exister pour des raisons légales que la conception doit honorer.
+### Différencier des options d'examen proches sur itil-4.2
 
-## Points clés de l'examen
+Les scénarios d'examen sur les sept principes directeurs vérifient autant l'identification exacte du principe que le **bon ordonnancement** :
+- Placez **Commencer là où vous êtes** avant toute refonte de zéro, et placez **Opter pour la simplicité et la pratique** ainsi qu'**Optimiser** strictement avant **Automatiser**.
+- Rejetez les options où une équipe brandit un principe (comme **Se concentrer sur la valeur** pour aller vite ou **Optimiser et automatiser** pour réduire les coûts) afin de contourner des contrôles légaux essentiels, ignorer la réalité actuelle ou cacher le travail aux parties concernées.
+- Préférez les choix qui combinent **plusieurs principes ensemble** comme garde-fous mutuels à travers des itérations courtes et visibles.
 
-- Récitez les sept principes exactement et attachez un comportement à chaque nom.
-- Menez avec le principe qui correspond au risque dominant, puis appliquez les autres comme des contrôles.
-- Séquencez la simplification avant l'automatisation dans les scénarios d'efficience.
-- Utilisez la visibilité et le retour pour résoudre les conflits de principes.
+:::predict Anticipez avant de vérifier : un responsable informatique veut déployer immédiatement une automatisation robotisée des processus (RPA) sur un circuit manuel d'approbation de factures en 19 étapes présentant 35 % de reprises et trois signatures managériales redondantes. Quels deux principes directeurs montrent pourquoi automatiser tout de suite suit le mauvais ordre ?
+**Opter pour la simplicité et la pratique** et **Optimiser et automatiser.** Vous devez d'abord **optimiser et simplifier** le flux de travail (en supprimant les validations redondantes et en stabilisant les causes de ces 35 % de reprises) avant d'automatiser ; automatiser un processus défectueux ne fait que produire des erreurs plus vite.
+:::
 
-## Résumé
+:::warning Erreurs courantes avec les principes directeurs
+- **Traiter les principes comme des slogans concurrents** : l'absolutisme d'un seul principe ignore les garde-fous apportés par les six autres.
+- **Automatiser des flux désordonnés** : simplifiez et stabilisez toujours avant d'introduire l'automatisation.
+- **Jeter des contrôles qui fonctionnent** : `Commencer là où vous êtes` exige d'observer directement ce qui fonctionne déjà (et pourquoi les contrôles légaux existent) avant de reconcevoir.
+- **Prendre les principes pour des scripts d'exécution** : les principes se situent au niveau d'orientation du système de valeur ; les activités de la chaîne de valeur et les pratiques exécutent le travail.
+:::
 
-- la séquence de principes du rapprochement des factures Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Sept principes orientent sans script** : Les sept principes directeurs sont : se concentrer sur la valeur, commencer là où vous êtes, avancer par itérations avec du retour, collaborer et promouvoir la visibilité, penser et travailler de façon holistique, garder les choses simples et pratiques, et optimiser et automatiser.
-- **Les principes interagissent comme un ensemble** : Les décisions réelles honorent rarement un principe isolément.
-- **Les principes deviennent des habitudes par les routines** : Les principes directeurs changent peu comme des affiches.
-- **Les principes se relient au système de valeur** : Les principes siègent au-dessus de la gouvernance et des pratiques comme des indications de décision.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::exam-lens Points de décision de l'objectif itil-4.2 d'ITIL Foundation (Version 5)
+- Reconnaissez les **sept principes directeurs** par leur nom exact et reliez chacun à un comportement opérationnel concret.
+- Ordonnez **Opter pour la simplicité et la pratique** et **Optimiser** strictement avant **Automatiser**.
+- Recherchez les réponses qui **combinent plusieurs principes** (par exemple itérer avec des retours visibles en partant de la réalité observée) plutôt que de laisser un principe écraser tous les autres.
+:::

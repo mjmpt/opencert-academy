@@ -68,10 +68,10 @@ Une gouvernance mûre tient un **registre léger des facteurs** rattaché à la 
 - Les facteurs impossibles à modifier aussitôt portent un **enregistrement explicite de contingence ou d'acceptation de risque** plutôt qu'un espoir tacite.
 
 ```text
-Evening banking factor register excerpt:
-- Internal owned:  staffing cover (Ops Lead), legacy ID check (Tech Lead), policy hours (Risk Lead)
-- External tracked: regulatory notice (Legal, Q3 review), vendor renewal +18% (Vendor Mgr, T-120d)
-- Rule:            launch date is gated until internal responses for all four dimensions are funded
+Extrait du registre des facteurs pour les services bancaires du soir :
+- Facteurs internes : couverture du personnel (responsable des opérations), contrôle d’identité hérité (responsable technique), horaires de politique (responsable des risques)
+- Facteurs externes suivis : avis réglementaire (juridique, revue au T3), renouvellement fournisseur à +18 % (responsable fournisseurs, T-120 j)
+- Règle : la date de lancement reste bloquée tant que les réponses internes aux quatre dimensions ne sont pas financées
 ```
 
 ### Valider la préparation avant l'ouverture du support en soirée

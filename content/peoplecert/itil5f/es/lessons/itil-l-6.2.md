@@ -110,11 +110,11 @@ Recuerde la regla de ritmo: **su pilar de capacidad más débil marca la velocid
 ### Mantener trimestralmente el registro de casos de uso de IA del banco
 
 ```text
-Regional bank AI Use-Case Register (Q2 Governance Review):
-- UC-01 Internal ops summarizer:   Tier Low  | Owner Ops Lead   | Accuracy 96% -> Widen access
-- UC-02 Procurement clause check:  Tier Med  | Owner Legal Lead | Approved endpoint enforced -> Monitor
-- UC-03 Customer loan letters:     Tier High | Owner Credit Dir | Mandatory human sign-off gate active
-- UC-04 Mortgage advice assistant: Hold      | Weak data + zero sampling -> Fix data before scaling
+Registro de casos de uso de IA del banco regional (revisión de gobernanza Q2):
+- UC-01 Resumen de operaciones internas: Nivel bajo | Responsable: líder de Operaciones | Precisión 96% -> Ampliar acceso
+- UC-02 Revisión de cláusulas de compras: Nivel medio | Responsable: líder Legal | Punto de acceso aprobado aplicado -> Supervisar
+- UC-03 Cartas de préstamo para clientes: Nivel alto | Responsable: director de Crédito | Aprobación humana obligatoria activa
+- UC-04 Asistente de asesoramiento hipotecario: En espera | Datos deficientes + cero muestreo -> Corregir datos antes de escalar
 ```
 
 Cada revisión trimestral comprueba la precisión muestreada, el número de incidentes y el estado de cumplimiento de datos de cada entrada. Las herramientas de bajo riesgo y alto desempeño se amplían con fluidez, mientras que propuestas prematuras de alto riesgo como UC-04 permanecen retenidas hasta superar la verificación de calidad de datos y controles muestrales.

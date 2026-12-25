@@ -117,12 +117,12 @@ Un mismo equipo interno actúa habitualmente como **proveedor** en una interacci
 Fijar los roles por interacción aclara la responsabilidad al instante: el suministrador aporta reparaciones de dispositivos según contrato, mientras que el proveedor interno del servicio sigue siendo responsable de ensamblar la experiencia completa del lugar de trabajo para la plantilla.
 
 ```text
-Published offering record (Regional Workplace Sign-In & Printing):
-- Consumer:       Regional office employees
-- Outcome:        Staff sign in and print payroll packets without delay
-- Included:       Identity troubleshooting, print queue access, vendor hardware dispatch
-- Excluded:       Personal home printers (out of scope)
-- Handoff owner:  Service Desk owns end-to-end user communication and escalation timers
+Registro de la oferta publicada (acceso e impresión en oficinas regionales):
+- Consumidores: empleados de oficinas regionales
+- Resultado: el personal inicia sesión e imprime los paquetes de nómina sin demoras
+- Incluye: diagnóstico de identidad, acceso a la cola de impresión y despacho de hardware del proveedor
+- Excluye: impresoras personales domésticas (fuera del alcance)
+- Responsable del traspaso: el Service Desk gestiona la comunicación integral con el usuario y los tiempos de escalamiento
 ```
 
 ### Verificar la oferta corregida durante la siguiente semana de nóminas

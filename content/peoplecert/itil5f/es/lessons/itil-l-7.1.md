@@ -57,11 +57,11 @@ Los muros tradicionales de traspaso ("ingeniería lanza código por encima del m
 2. **Rendición de cuentas compartida del servicio**: los equipos de producto incluyen monitorización, alertas, guías operativas y pruebas de reversión en cada sprint, mientras una persona propietaria del servicio sigue los resultados del consumidor, las dependencias de proveedores y la mejora continua en todo el ciclo de vida.
 
 ```text
-Interlocked DevOps + ITIL release contract:
-- Service target:   99.9% checkout SLO + monthly error budget defined by Service Owner
-- Pipeline proof:   Automated tests + security scan + peer review + rollback verified
-- Change rule:      Standard tier auto-authorizes when pipeline passes & error budget > 20%
-- Feedback loop:    P1/P2 incidents & Problem records auto-link into next sprint backlog
+Contrato de publicación coordinado entre DevOps e ITIL:
+- Objetivo del servicio: SLO de caja del 99.9% y presupuesto mensual de errores definido por el Service Owner
+- Evidencia del pipeline: pruebas automatizadas + análisis de seguridad + revisión por pares + rollback verificado
+- Regla de cambios: el nivel estándar se autoriza automáticamente si el pipeline pasa y el presupuesto de errores > 20%
+- Ciclo de feedback: los incidentes P1/P2 y los registros de Problem se vinculan automáticamente al backlog del siguiente sprint
 ```
 
 ### Aplicar presupuestos de error y Definición de Terminado en la práctica

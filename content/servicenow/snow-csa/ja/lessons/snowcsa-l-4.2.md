@@ -1,89 +1,157 @@
 ---
 id: snowcsa-l-4.2
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.2]
 lang: ja
-title: "Service Catalog の設定: 項目、変数、履行"
-summary: "要求が完全でルーティング可能な状態で届くよう、適切な変数、変数セット、履行タスクを持つカタログ項目を構築します。"
+title: "Service Catalog の設定: アイテム、変数、フルフィルメント"
+summary: "要求が漏れなく適切な経路で届くように、適切な変数、変数セット、フルフィルメント タスクを備えたカタログ アイテムを構築する方法を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_ServiceCatalogVariables.html
+    title: "Service catalog variables (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Service catalog variables capture and pass on information"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/t_CreateAVariableForACatalogItem.html
+    title: "Create a service catalog variable (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["gather information from users ordering a catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief カタログ再設計チケット: ノート PC 申請が不要な項目を集め、廃止されたグループへ承認を回している
+標準ノート PC を注文する社員が、無線接続モデルなのに無関係な「壁面 LAN ポート」の質問に答えさせられ、自由記述のオフィス所在地がルーティングを壊し、さらに承認先が退職・廃止済みのグループを指しているために何日も待たされています。適切な **Variable 型**、再利用可能な **Variable Sets**、**Catalog UI Policies**、**User Criteria**、そして **`REQ -> RITM -> SCTASK`** のエンドツーエンド検証を用いてカタログ アイテムを再設計することで、申請をクリーンで自動化されたフルフィルメントへ変えられます。
+:::
 
-ノートPC 要求項目が誤ったデータを集めています。ネットワーク ジャック タイプがワイヤレス要求でも尋ねられ、承認が削除されたグループへルーティングされます。管理者は項目変数を再構築し、該当しない質問を取り除き、割り当てルールへの入力を修正し、テスト注文が適切なカタログ タスクを作成することを証明します。このチケットはカタログ フォームを履行との契約として扱い、作業を行うチームがレビューします。
+## Service Catalog の注文が `REQ -> RITM -> SCTASK` を生成する仕組み
 
-## 押さえておくべきこと
+Service Catalog の注文を送信すると、3 層構造のレコード階層（各テーブルは `task` を拡張）が作成され、送信された **Catalog Variables（カタログ変数）**が承認とフルフィルメント タスクへ確実に引き継がれます。これら 3 つのテーブルの関連を理解することで、停滞した要求の原因究明、より明確なフルフィルメント フロー設計、およびショッピング カート全体の合計と個別タスク キューの切り分けが行えます。
 
-### 変数は履行が必要とするデータを集めます
-
-Service Catalog 変数は、顧客がカタログ項目を注文するときに行う選択に関する情報を捉え引き渡します。各変数はタイプ、名前、ヘルプ テキストを持つ質問であり、変数の集合が履行が依拠できるものを定義します。catalog_admin ロールでカタログ変数を定義でき、それらは注文後に要求済み項目とカタログ タスクに表示できます。履行が決して読まない変数も要求者に時間を負わせるため、履行所有者は本番移行前に質問リストを承認します。
-
-すべての変数は履行に読まれるか、項目から削除しなければなりません。
-
-### 変数タイプは回答の形状に合わせます
-
-テキスト変数は自由入力を集め、選択変数は回答をリストに制約し、参照変数は別のテーブルのレコードを指し、はいまたはいいえ変数は確認に適します。人物や場所に参照を選択すると、割り当てルールを壊す入力された自由テキストのバリエーションが防げます。選択リストには下流プロセスが理解する値が必要です。どのルールも一致しない親しみやすいラベルは作業をどこへもルーティングしないからです。タイプ選択はデータ品質設計であり、フォーム構築時に安価に行われ、電話がかかる履行時に行われるのではありません。
-
-下流ルールがクリーンな値を必要とする場所ではタイプで制約してください。
-
-### 変数セットは証明済みの質問グループを再利用します
-
-変数セットは、多くの項目が使う標準的な場所ブロックなど、複数項目が共有する再利用可能な変数をグループ化します。再利用により文面、タイプ、ヘルプ テキストが一貫し、1 回の修正がそのセットを使うすべての項目に伝播します。コストは結合です。共有セットの変更はすべての項目を一度に変えるため、変数セット編集は共有フィルターと同等の変更ケアを経ます。管理者は編集前にどの項目がセットを使うかを記録します。5 項目横断の意外性が注文フォームの障害になるからです。
-
-共有セットは利益と影響範囲の両方を増やします。編集前にユーザーを一覧化してください。
-
-### 履行タスクは変数を前へ運びます
-
-注文すると、要求、要求済み項目、送信された変数値を継承する履行カタログ タスクが作成されます。変数に関するタスク フォーム可視性は設定に依存しますが、値は作業を行うチームのために保持されます。承認と割り当てルールも変数を消費するため、善意の編集者が変数名を変更するとルーティングが静かに壊れます。したがってカタログ テストではテスト インスタンスで注文し、各承認パスを実行し、項目をポータルに公開する前に作成されたタスクを読みます。
-
-注文をテストで端から端まで証明してください。変数はタスクとルーティングに生き残らなければなりません。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。ノートPC カタログ再構築のために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-ノートPC 項目変数を再構築し、ルーティング入力を修正し、カタログ タスクまでのテスト注文を証明してください。
-
-1. 現在の変数を一覧化し、履行と共に各変数を必要なもの、再利用可能なもの、取り除くべきものとしてマークします。
-2. 場所の質問を参照タイプに、アセット種別を制約された選択に変換します。
-3. 共通の質問を変数セットへ移動し、どの項目がそれを使うかを記録します。
-4. テスト インスタンスで項目を注文し、作成された要求済み項目とカタログ タスクを読みます。
-5. 承認と割り当ての入力が送信された変数値と一致することを確認します。
-
-```text
-Item: Standard laptop (rebuilt)
-Variables kept: location (reference), asset kind (choice), justification (text)
-Variable set: Site details, used by 4 items (recorded before edit)
-Proof: test order tasks show submitted values; routing group correct
+```oca-walkthrough
+{
+  "id": "snowcsa-l-4-2-catalog-flow",
+  "mode": "flow",
+  "title": "Service Catalog フルフィルメント階層: REQ -> RITM -> SCTASK",
+  "caption": "1 回のチェックアウト カートから 1 件の Request (sc_request)、変数を添付した注文アイテムごとの Requested Item (sc_req_item)、および履行用 Catalog Tasks (sc_task) がどのように生成されるかを確認します。",
+  "trademark": "Original OpenCert Academy instructional diagram based on ServiceNow Service Catalog documentation. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "nodes": [
+    { "id": "item", "label": "Catalog Item フォーム", "sub": "Variables + Variable Sets + UI Policy" },
+    { "id": "req", "label": "Request (REQ)", "sub": "sc_request | カート注文全体" },
+    { "id": "ritm", "label": "Requested Item (RITM)", "sub": "sc_req_item | 承認とフロー" },
+    { "id": "task", "label": "Catalog Task (SCTASK)", "sub": "sc_task | 割り当て済み実作業" }
+  ],
+  "edges": [
+    { "from": "item", "to": "req" },
+    { "from": "req", "to": "ritm" },
+    { "from": "ritm", "to": "task" }
+  ],
+  "steps": [
+    {
+      "active": ["item"],
+      "label": "ステップ 1: 申請者がポータル上で Catalog Item の変数を入力する",
+      "note": "catalog_admin が定義した Reference（Location、Requested for）、Select Box（Laptop model）、共有 Variable Sets が構造化された入力を収集し、Catalog UI Policies が該当しない質問を非表示にします。"
+    },
+    {
+      "active": ["item", "req"],
+      "label": "ステップ 2: チェックアウトにより 1 つの親 Request (REQ / sc_request) が作成される",
+      "note": "REQ はショッピング カートのチェックアウト全体（注文番号）を表します。1 つの REQ が複数の異なる注文アイテムを保持できます。"
+    },
+    {
+      "active": ["req", "ritm"],
+      "label": "ステップ 3: 注文アイテムごとに Requested Item (RITM / sc_req_item) が作成される",
+      "note": "各 RITM は紐づく Workflow Studio Flow（または Execution Plan）を起動し、送信された Variables を使って上長/グループ承認を評価し、アイテムのステージを追跡します。"
+    },
+    {
+      "active": ["ritm", "task"],
+      "label": "ステップ 4: 承認された RITM が Catalog Tasks (SCTASK / sc_task) を生成する",
+      "note": "フルフィルメント チーム（調達、キッティング、配送など）は、送信された Variables が Variable Editor に表示された状態で各グループ キューの SCTASK を処理します。すべてのタスクがクローズされると RITM と REQ もクローズされます。"
+    }
+  ]
+}
 ```
 
-再構築項目は各変数をその消費者に結び付けます。参照タイプと選択タイプはルーティング入力を保護し、変数セット棚卸しは将来編集の影響範囲を境界付け、テスト注文は値が履行タスクに生き残ることを証明します。
+チェックアウト時、ServiceNow はカート全体のコンテナと注文された各成果物を分けて管理します。**`sc_request`（REQ）**レコードは全体の注文番号、申請者（`requested_for`）、合計金額や配送状況を保持します。その REQ の配下に、ServiceNow は注文されたアイテムおよび数量単位ごとに 1 件の **`sc_req_item`（RITM）**レコードを作成し、ユーザーが送信した変数の回答をその特定の RITM へ紐づけます。関連する **Flow**（または旧ワークフロー / 実行プラン）を所有しているのは RITM であるため、1 つのカートにノート PC とソフトウェア ライセンスが入っていても、ノート PC はハードウェア調達へ、ライセンスはソフトウェア資産管理へとそれぞれ独立してルーティングできます。
 
-| 変数の決定 | タイプ選択 | 下流への影響 |
-|---|---|---|
-| 人物または場所 | 参照 | 割り当てルール向けクリーン キー |
-| 固定カテゴリ リスト | 選択 | 予測可能なルーティング値 |
-| 自由な説明 | 複数行テキスト | 人間が読むためだけ |
-| 共有質問ブロック | 変数セット | 1 回の編集がすべてのユーザー項目に届く |
+各 RITM は **Stages**（*Waiting for Approval*、*Fulfillment*、*Delivery*、*Completed* など）を通じて可視進捗を追跡し、内部のグループ名を晒すことなく Service Portal 上の社員へ正確な状況を見せます。承認が完了すると、Flow は担当チームへ割り当てる 1 つ以上の **`sc_task`（SCTASK）**レコードを生成します。なお、Variables は `sc_req_item` 上の物理列ではなく質問回答テーブル（`sc_item_option` および `sc_item_option_mtom`）に格納される点に注意してください。担当者がタスク内でその回答を閲覧・編集できるようにするには、RITM と SCTASK のフォーム レイアウトに **Variable Editor** フォーマッターが配置されている必要があり、各変数の **Global** チェックボックス（または Flow のタスク変数選択）が下流の Catalog Task に回答を表示するかどうかを決定します。
 
-## よくある落とし穴
+### カタログ所有権を安全に委任する
 
-- **履行が決して読まない質問を尋ねること。** 要求者は死んだ変数すべてに代価を払います。削除してください。
-- **ルールがキーを必要とする場所で自由テキストを使うこと。** 入力バリエーションがルーティングを壊します。参照タイプと選択タイプを使ってください。
-- **変数を軽率にリネームすること。** 承認とタスクは名前を読みます。API 変更と同様にリネームしてください。
-- **棚卸しなしに共有変数セットを編集すること。** まず依存項目を一覧化してください。
-- **テスト注文なしに項目を公開すること。** ポータル ユーザーが来る前にタスクとルーティングを証明してください。
+カタログ管理には明確な権限境界が設けられており、業務部門のオーナーがプラットフォーム全体の `admin` 権限を持たずにアイテムを保守できるようになっています。
 
-## 試験のポイント
+- **`catalog_admin`**: 全カタログにわたる Service Catalog 設定、カテゴリ、Catalog Items、Variables、Variable Sets、Catalog UI Policies、User Criteria に対する完全な管理権限を持ちます。
+- **`catalog_manager`**: カタログ レコード上で割り当てられた特定のカタログとそのカテゴリを管理し、対象カタログ内のアイテム公開を承認します。
+- **`catalog_editor`**: グローバルなカタログ プロパティを変更することなく、割り当てられたカタログまたはカテゴリ内のアイテムとカテゴリを保守します。
 
-- 下流データの必要性によって変数タイプを選択します。
-- 記録済み項目棚卸しと共に変数セットを再利用します。
-- 変数名を統合契約として扱います。
-- タスクまでのテスト注文で項目を証明します。
+完全な `admin` ではなく `catalog_admin` や `catalog_editor` を付与することで、HR や総務のアイテム所有者をコア セキュリティ テーブル、ACL 定義、システム スクリプトから隔離したまま、フォームやフルフィルメント説明を維持してもらえます。
 
-## まとめ
+## Variable 型、Variable Sets、Record Producers vs Order Guides の選定
 
-- ノートPC カタログ再構築が最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **変数は履行が必要とするデータを集めます**: Service Catalog 変数は、顧客がカタログ項目を注文するときに行う選択に関する情報を捉え引き渡します。
-- **変数タイプは回答の形状に合わせます**: テキスト変数は自由入力を集め、選択変数は回答をリストに制約し、参照変数は別のテーブルのレコードを指し、はいまたはいいえ変数は確認に適します。
-- **変数セットは証明済みの質問グループを再利用します**: 変数セットは、多くの項目が使う標準的な場所ブロックなど、複数項目が共有する再利用可能な変数をグループ化します。
-- **履行タスクは変数を前へ運びます**: 注文すると、要求、要求済み項目、送信された変数値を継承する履行カタログ タスクが作成されます。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+適切なカタログ成果物と Variable 型を選ぶことで、Flow、承認、レポートにおける脆い場当たり対応を防げます。自由記述欄はタイプミスを誘発して条件分岐を壊しますが、構造化された参照型は信頼できる `sys_id` キーをそのまま自動化へ引き渡します。
+
+| カタログの概念 | 役割と CSA 試験の重要ルール |
+|---|---|
+| **Catalog Item** | **`REQ -> RITM -> SCTASK`** を生成する標準的な注文可能な製品またはサービス |
+| **Record Producer** | Service Portal 上ではカタログ フォームのように見えますが、`REQ`/`RITM` ではなく**タスクベースのレコード（`Incident` や `HR Case` など）を直接作成**します |
+| **Order Guide** | **Rule Base** ロジックと **Cascade Variables** を使い、複数の関連 Catalog Item（例: *新入社員オンボーディング*: ノート PC + 入館証 + VPN アクセス）を 1 つのガイド付きウィザードに束ねます |
+| **Catalog Variables** | アイテム上の質問項目（`catalog_admin` が構築）。下流の Flow や承認が自由記述の誤字ではなく正確なキーを受け取れるよう、ユーザー・拠点・グループには **Reference**、固定選択肢には **Select Box / Choice** を使います |
+| **Variable Sets** | 多くの Catalog Item で共有される再利用可能な変数セット（Single-Row または Multi-Row。例: `Requested For + Site Location`）。**警告**: Variable Set を編集するとそれを参照する**すべての** Catalog Item が即座に変わるため、必ず依存アイテムを先に確認してください |
+| **Catalog UI Policies** | スクリプトを書かずに、カタログ フォーム、RITM、SCTASK 上の特定 Variables を動的に表示/非表示、必須、読み取り専用に切り替えます |
+
+### 下流の自動化に適した Variable 型の選定
+
+アイテムの Variables を設計するときは、承認、Flow、担当チームがその回答をどのように読み取るかを基準に選びます。
+
+- **Reference**: `sys_user`、`cmn_location`、`sys_user_group` などのプラットフォーム テーブルに直接紐づきます。無効化されたアカウント、廃止拠点、空の割り当てグループを選ばれないよう、Reference 変数には必ず **Reference Qualifier**（たとえば `active=true`）を組み合わせてください。
+- **Select Box / Lookup Select Box**: 安定したバックエンド値を持つ事前定義選択肢またはテーブル参照に入力を制限します。Flow が *Standard 14"* と *Engineering 16"* で分岐する場合、Select Box によって大文字小文字の揺れや誤字を防げます。
+- **Yes / No と CheckBox**: 明確な真偽条件を収集します。ユーザーに必ず片方を選ばせたい（または既定値を置きたい）場合は **Yes / No** を使い、複数の独立した追加オプションを選ぶ場合は **Label** 変数の下に **CheckBox** フィールドをまとめます。
+- **Multi-Row Variable Set（MRVS）**: `port_1`、`port_2`、`port_3` のような番号付き重複質問を廃止し、申請者が 1 行以上の構造化データ（例: ファイアウォールの送信元、宛先、TCP ポート）を追加できるインラインのミニ テーブルを提供します。Single-Row Variable Set は `Requested For` や `Cost Center` といった単一メタデータに適し、MRVS は複数行の繰り返し明細に適しています。
+- **Masked**: 一時 PIN や機密トークンなどの機微な入力値を画面上で伏せ字にし、フォーム上に平文で見えないように保護します。
+
+### 可視性と動的フォーム挙動の制御
+
+チェックアウト前に申請者へ何を見せるかと、入力中のフォーム挙動は 2 つの独立した仕組みが制御します。
+
+1. **User Criteria（`Available For` / `Not Available For`）**: 部署、拠点、会社、グループ、ロール、またはスクリプトに基づいて、**誰が Catalog Item やカテゴリを閲覧・注文できるか**を制御します。役員専用のハードウェア アイテムを User Criteria で制限すれば、カスタム ACL の細工なしに一般社員の検索結果から除外できます。
+2. **Catalog UI Policies と Catalog Client Scripts**: **開いているフォーム内部のフィールド挙動**を制御します。変数の非表示・必須化・ロックには、宣言的な **Catalog UI Policies**（`Applies on a Catalog Item view`、`Applies on Requested Items`、`Applies on Catalog Tasks` チェックボックスと `Reverse if false` を設定）を優先してください。**Catalog Client Scripts**（`onLoad`、`onChange`、`onSubmit`）は、希望開始日が 5 営業日以上先であることの検証や `GlideAjax` を使った上長メールアドレスの自動入力など、UI ポリシーでは対応しにくい処理のみに留めます。
+
+実行時によく起きる罠にも注意してください。Catalog UI Policy で変数を非表示のまま必須（Mandatory）にしてしまったり、同じ `Order` を持つ 2 つの Catalog UI Policy が同じ変数を逆向きに切り替えたりすると、画面上に必須項目が見えないまま送信がブロックされます。UI Policy の `Order` 値は重複させず、表示状態と必須フラグを必ずセットで検証してください。
+
+### 公開前のエンドツーエンド検証コントラクト
+
+Catalog Item を更新セットで昇格させる前に、ACL、User Criteria、Flow 権限が実態どおりに動作するよう、非生産テスト インスタンス（`TEST`）で非管理者申請者になりすました例示的な検証チェックリストを実行してください。
+
+```text
+Catalog Item: Standard Corporate Laptop
+Variables:
+  - requested_for (Reference -> sys_user, 共有Variable Set「Requester Details」内)
+  - delivery_location (Reference -> cmn_location, 共有Variable Set内)
+  - laptop_model (Select Box: Standard 14" | Engineering 16")
+  - business_justification (Multi-line text; Engineering 16"選択時はCatalog UI Policyで必須)
+TESTでのテスト注文:
+  - REQ -> RITM -> Manager Approval -> Hardware Fulfillmentへ割り当てられたSCTASKの流れを確認。
+  - SCTASKのVariable Editorに送信した値がすべて正しく表示されることを確認。
+```
+
+テストでは**両方の**パスを確認してください。Standard 14" の申請を 1 件送信して `business_justification` が非表示かつ任意のまま保たれること、そして Engineering 16" の申請を 1 件送信して `business_justification` が必須になり SCTASK の Variable Editor に正しく表示されることを確認します。また、すべての SCTASK をキャンセルまたはクローズした際に親 RITM のステージが更新され、孤立した未完了 REQ を残さず REQ が意図どおりクローズされることも確かめてください。
+
+:::predict 構築する前に区別してください: HR 部門が、標準の **`incident`** レコードを直接開く（「`REQ`/`RITM`」ではなく）社員向けセルフサービス ポータル フォーム「破損したデスク モニターの報告」を作りたいと考えています。どの Service Catalog オブジェクトを構築すべきでしょうか。
+**Record Producer** です。標準の **Catalog Item** が `REQ -> RITM -> SCTASK` を作成するのに対し、**Record Producer** はエンド ユーザーに親しみやすいカタログ変数フォームを提示し、回答内容を `incident` などの対象テーブルへ直接マッピングします。
+:::
+
+:::warning ServiceNow CSA における Service Catalog のよくある落とし穴
+- **Flow ルーティングに使われる拠点、ユーザー、モデルに Single-Line Text 変数を使う**: ユーザーの誤字で条件判定が壊れます。Reference Qualifier 付きで **Reference** や **Select Box** 型を使ってください。
+- **どの Catalog Item が使っているか確認せずに共有 Variable Set を編集する**: 1 回のうっかり変更で 5 つの別フォームを同時に壊す恐れがあります。まず Variable Set の **Catalog Items** 関連リストを確認してください。
+- **Flow や Client Script が参照した後に Variable のバックエンド `Name` を変更する**: `current.variables.<name>`、Record Producer の `producer.<name>` マッピング、Flow のデータ ピル紐づけが静かに壊れます。
+- **Catalog Items、Record Producers、Order Guides を混同する**: Catalog Item = `REQ/RITM/SCTASK`、Record Producer = 直接ターゲット テーブル レコード（`incident`）、Order Guide = Rule Base と Cascade Variables を使う複数アイテム ウィザードです。
+- **`Applies on Catalog Tasks` のチェック漏れやタスク フォームへの Variable Editor 配置忘れ**: 担当者に、申請者が何を注文したかまったく見えない SCTASK が届いてしまいます。
+- **TEST で一般ユーザーとしてのチェックアウトを完結させずに Catalog Item を公開する**: User Criteria、承認、生成された SCTASK 割り当てグループ、変数の引き継ぎを検証するため、必ず標準社員になりすましてテストしてください。
+:::
+
+:::exam-lens ServiceNow CSA 試験目標 snc-4.2 Service Catalog チェックリスト
+- **`REQ (sc_request)` -> `RITM (sc_req_item)` -> `SCTASK (sc_task)`** 階層を追い、**Catalog Items**、**Record Producers**、**Order Guides** を対比できること。
+- **Catalog Variables**（`catalog_admin` ロール、Reference Qualifier 付き Reference、Select Box、Yes/No、Multi-line Text）、再利用可能な **Variable Sets**（Single-Row vs Multi-Row、編集前の依存アイテム確認）、**User Criteria**、**Catalog UI Policies** を適切に設定できること。
+- サブプロダクション環境でのエンドツーエンドのテスト注文を通じて、承認、ルーティング、フルフィルメント タスクへの変数引き継ぎを検証できること。
+:::

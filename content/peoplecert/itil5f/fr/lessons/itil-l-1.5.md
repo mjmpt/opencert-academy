@@ -60,14 +60,14 @@ Une **gestion active des relations** fait émerger les tensions tôt grâce à :
 - **Des fiches de relation publiées** mises à jour dès qu'évoluent périmètre clinique, contrats ou interlocuteurs clés, mettant fin aux « versions privées de la vérité ».
 
 ```text
-Merged clinic scheduling service role map:
-- Service:        Clinic Workplace & Patient Scheduling Support
-- Consumer:       Regional clinic staff and clinic practice managers
-- Provider:       Merged Hospital IT Service Organization
-- Suppliers:      Network carrier and medical workstation vendor
-- Sponsor:        Chief Operating Officer (authorizes annual funding)
-- Service Owner:  Clinical Systems Service Owner (sole authority to accept operational change risk)
-- Review cadence: Bi-weekly shared outcome review + logged weekend change sign-offs
+Carte consolidée des rôles du service de planification clinique :
+- Service : environnement de travail clinique et support à la planification des patients
+- Consommateurs : personnel des cliniques régionales et responsables de cabinet
+- Fournisseur : organisation consolidée des services informatiques hospitaliers
+- Fournisseurs externes : opérateur réseau et fournisseur des postes médicaux
+- Sponsor : directeur des opérations (autorise le financement annuel)
+- Responsable de service : responsable des systèmes cliniques (seule autorité habilitée à accepter le risque opérationnel d’un changement)
+- Cadence de revue : revue partagée des résultats toutes les deux semaines et approbations de changements du week-end consignées
 ```
 
 ### Auditer la carte des rôles post-fusion avant le prochain changement du week-end

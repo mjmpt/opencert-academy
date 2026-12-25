@@ -69,12 +69,12 @@ Considere qué debe cambiar de forma simultánea para que el despliegue del port
 Solo cuando esos cambios interconectados se sostienen durante varios ciclos operativos, demostrados aquí mediante tres cierres mensuales consecutivos sin hojas de cálculo en la sombra, puede el comité verificar que hubo una transformación real.
 
 ```text
-Board decision record (Q2 workplace review):
-- Experience evidence:  2 departments still run parallel month-end spreadsheets despite 99.9% uptime
-- Strategy outcome:     One trusted portal path for month-end closing within 2 quarters
-- Funded priority:      Guided task validation + live month-end support rota
-- Explicit exclusion:   Custom departmental starter portals deferred until core path is trusted
-- Transformation proof: Parallel spreadsheets retired and zero month-end abandonment for 3 consecutive cycles
+Registro de decisiones del comité (revisión del entorno de trabajo, Q2):
+- Evidencia de experiencia: 2 departamentos aún usan hojas de cálculo paralelas al cierre de mes pese a una disponibilidad del 99.9%
+- Resultado estratégico: un único recorrido fiable en el portal para el cierre mensual en un plazo de 2 trimestres
+- Prioridad financiada: validación guiada de tareas y rotación de soporte activa al cierre de mes
+- Exclusión explícita: los portales iniciales personalizados por departamento se aplazan hasta que el recorrido principal sea fiable
+- Evidencia de transformación: hojas de cálculo paralelas retiradas y ningún abandono al cierre de mes durante 3 ciclos consecutivos
 ```
 
 ### Comprobar la financiación de la fase dos frente a las tres pruebas de gobernanza

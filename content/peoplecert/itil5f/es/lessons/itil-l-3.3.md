@@ -111,12 +111,12 @@ Ya sea comprando, construyendo o asociándose, **Construir nunca termina cuando 
 En lugar de atarse a un contrato corporativo para doce delegaciones basado en promesas comerciales, el propietario del servicio logístico estructura Adquirir y Construir en torno a una puerta medible de salida:
 
 ```text
-Acquire & Build exit record (Route-Planning Platform):
-- Sourcing mix:    Standard SaaS core configured for 9 depots + partner cold-chain module for 3 depots
-- Lifecycle cost:  3-year TCO modeled (licenses + API integration + training + exit data-export clause)
-- Customization:   12 of 14 legacy spreadsheet quirks dropped; 2 statutory cold-chain rules configured
-- Operability:     Alert thresholds, tested rollback (< 15 min), and depot runbooks verified in pilot
-- Gate rule:       Multi-depot Transition opens only after 14-day pilot passes operability & dispatch SLA
+Registro de salida de Acquire y Build (plataforma de planificación de rutas):
+- Combinación de aprovisionamiento: núcleo SaaS estándar configurado para 9 depósitos y módulo de cadena de frío del socio para 3 depósitos
+- Coste del ciclo de vida: TCO de 3 años modelado (licencias + integración API + formación + cláusula de exportación de datos al salir)
+- Personalización: descartadas 12 de las 14 particularidades heredadas de las hojas de cálculo; configuradas 2 reglas legales de cadena de frío
+- Operabilidad: umbrales de alerta, rollback probado (< 15 min) y runbooks de los depósitos verificados en el piloto
+- Regla de paso: Transition para varios depósitos solo comienza cuando un piloto de 14 días supera las comprobaciones de operabilidad y el SLA de despacho
 ```
 
 Si el piloto en una delegación detecta falta de alertas GPS o gestión confusa de excepciones térmicas, se corrige barato dentro de Construir antes de que dependan once delegaciones más.

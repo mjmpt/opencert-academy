@@ -98,7 +98,7 @@ If you mark a `task` column mandatory, read-only, or change its default value or
 **No.** Scripts, encoded queries, and REST APIs bind to the **Column name** (`short_description`), not the human-readable **Column label**. Changing the label updates forms and list headers only, whereas altering a column name breaks every downstream consumer.
 :::
 
-:::exam-lens CSA Domain 3 / Data Schema checkpoints
+:::exam-lens CSA objective snc-5.1 Data Schema checkpoints
 - Inspect `sys_dictionary`, `sys_db_object`, and the **Schema Map** (including parent tables) before adding columns to avoid duplicate schema debt.
 - Distinguish **Column label** (`sys_documentation`, safe UI text) from **Column name** (`sys_dictionary.element`, immutable machine contract used by scripts, queries, and APIs).
 - Use **Dictionary Overrides (`sys_dictionary_override`)** to tailor an inherited column's default value, mandatory flag, read-only state, or reference qualifier for one child table without affecting sibling tables.

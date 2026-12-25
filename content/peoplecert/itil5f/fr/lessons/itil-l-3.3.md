@@ -111,12 +111,12 @@ Que l'on achète, construise ou s'associe, **Construire n'est jamais fini quand 
 Au lieu de signer un engagement figé sur douze entrepôts sur la foi d'une démonstration commerciale, le propriétaire du service logistique structure Acquérir et Construire autour d'un jalon mesurable de sortie :
 
 ```text
-Acquire & Build exit record (Route-Planning Platform):
-- Sourcing mix:    Standard SaaS core configured for 9 depots + partner cold-chain module for 3 depots
-- Lifecycle cost:  3-year TCO modeled (licenses + API integration + training + exit data-export clause)
-- Customization:   12 of 14 legacy spreadsheet quirks dropped; 2 statutory cold-chain rules configured
-- Operability:     Alert thresholds, tested rollback (< 15 min), and depot runbooks verified in pilot
-- Gate rule:       Multi-depot Transition opens only after 14-day pilot passes operability & dispatch SLA
+Compte rendu de sortie d’Acquérir et Construire (plateforme de planification des itinéraires) :
+- Répartition des approvisionnements : cœur SaaS standard configuré pour 9 dépôts et module de chaîne du froid partenaire pour 3 dépôts
+- Coût du cycle de vie : coût total de possession modélisé sur 3 ans (licences, intégration API, formation, clause d’export des données à la sortie)
+- Personnalisation : 12 des 14 particularités héritées des feuilles de calcul abandonnées ; 2 règles légales de chaîne du froid configurées
+- Exploitabilité : seuils d’alerte, retour arrière testé (< 15 min) et guides d’exploitation des dépôts vérifiés pendant le pilote
+- Règle de passage : la transition multi-dépôts ne s’ouvre qu’après validation de l’exploitabilité et du SLA d’expédition pendant un pilote de 14 jours
 ```
 
 Si le pilote révèle une alerte GPS manquante ou un cas thermique ambigu, la correction s'opère à bas coût dans Construire avant que onze autres entrepôts n'en dépendent.

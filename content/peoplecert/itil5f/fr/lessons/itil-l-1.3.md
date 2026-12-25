@@ -117,12 +117,12 @@ Une même équipe interne agit couramment comme **fournisseur** dans une interac
 Fixer les rôles par interaction clarifie immédiatement les responsabilités : le prestataire fournit des réparations matérielles sous contrat, tandis que le fournisseur interne reste comptable de l'assemblage du résultat complet pour les employés.
 
 ```text
-Published offering record (Regional Workplace Sign-In & Printing):
-- Consumer:       Regional office employees
-- Outcome:        Staff sign in and print payroll packets without delay
-- Included:       Identity troubleshooting, print queue access, vendor hardware dispatch
-- Excluded:       Personal home printers (out of scope)
-- Handoff owner:  Service Desk owns end-to-end user communication and escalation timers
+Fiche de l’offre publiée (connexion et impression dans les bureaux régionaux) :
+- Consommateurs : employés des bureaux régionaux
+- Résultat : le personnel se connecte et imprime les dossiers de paie sans délai
+- Inclus : dépannage d’identité, accès à la file d’impression, intervention matérielle du fournisseur
+- Exclu : imprimantes personnelles à domicile (hors périmètre)
+- Responsable du transfert : le service desk gère les communications avec l’utilisateur de bout en bout et les délais d’escalade
 ```
 
 ### Vérifier l'offre corrigée lors de la semaine de paie suivante

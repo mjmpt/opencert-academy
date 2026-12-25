@@ -54,12 +54,12 @@ Observe cómo la **gestión por excepción de PRINCE2** y la **rendición de cue
 - Al **cerrar un proyecto**, la transferencia formal entrega riesgos residuales, errores conocidos y el **plan de revisión de beneficios** al propietario del servicio para verificar el valor real a los 90 y 180 días.
 
 ```text
-Integrated PRINCE2 + ITIL governance seam (Case Management Upgrade):
-- Business case:   Baseline current case cycle time & cost; tie project case to live service outcomes
-- Stage gates:     Require training, support runbooks, and shift-rota fit as mandatory gate products
-- Tolerances:      Cost/time/scope thresholds trigger exception escalation before cutting operability
-- Project closure: Formal handover of service, open risk register, and Benefits Review Plan to Service Owner
-- Post-closure:    90-day & 180-day benefits review against baseline; lessons routed to Continual Improvement
+Punto de conexión de gobernanza integrada PRINCE2 e ITIL (actualización de gestión de casos):
+- Business case: línea base del tiempo y coste actuales del ciclo de casos; vincular el caso del proyecto con resultados del servicio en producción
+- Puertas de etapa: exigir formación, runbooks de soporte y compatibilidad con los turnos como productos obligatorios de cada puerta
+- Tolerancias: los umbrales de coste/tiempo/alcance activan la escalación de excepción antes de reducir la operabilidad
+- Cierre del proyecto: traspaso formal del servicio, registro de riesgos abierto y Benefits Review Plan al Service Owner
+- Tras el cierre: revisión de beneficios a 90 y 180 días frente a la línea base; lecciones enviadas a Continual Improvement
 ```
 
 ### Auditar la revisión de beneficios a 90 días tras el cierre

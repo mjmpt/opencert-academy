@@ -61,10 +61,10 @@ Una buena gobernanza concede a los equipos **autonomía ágil por debajo del umb
 - **Excepciones repetidas**: cuando una misma política genera excepciones legítimas frecuentes, la gobernanza trata ese patrón como retroalimentación para **revisar y actualizar el propio umbral**, en lugar de forzar soluciones alternativas permanentes.
 
 ```text
-Energy retailer governance reset:
-- Decision tiers:    Regional (standard ops) | Central (billing/vendor > $50k) | Board (statutory/data)
-- Exception rule:    Named exception owner + documented risk + mandatory 90-day expiry review
-- Threshold hygiene: Semi-annual audit retiring stale limits and adding new regulatory rules
+Reinicio de la gobernanza de la empresa minorista de energía:
+- Niveles de decisión: regional (operaciones estándar) | central (facturación/proveedor > $50k) | comité (regulación/datos)
+- Regla de excepción: responsable de excepción asignado + riesgo documentado + revisión obligatoria de vencimiento a 90 días
+- Mantenimiento de umbrales: auditoría semestral que retira límites obsoletos y añade nuevas reglas normativas
 ```
 
 ### Auditar si el marco de gobernanza restablecido funciona en la práctica

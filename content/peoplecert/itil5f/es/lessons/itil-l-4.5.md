@@ -63,12 +63,12 @@ Mapear exactamente dónde se conecta cada práctica dentro del flujo de valor ci
 2. Cierra el **trabajo recurrente huérfano** que el personal saturado absorbía antes informalmente sin responsable ni medida.
 
 ```text
-Facilities phased practice adoption plan:
-- Wave 1 (pain-led): Incident Management, Problem Management, Change Enablement
-- Ownership:         One named Practice Owner per practice linked to official Practice Guides
-- Local procedure:   Concise 1-page depot steps + mandatory ticket evidence fields
-- Outcome metrics:   Service restoration time | Repeat-incident removal | Change success rate
-- Review cadence:    Monthly outcome review refining local procedures where depot reality shifts
+Plan de adopción gradual de prácticas para instalaciones:
+- Ola 1 (guiada por problemas): Incident Management, Problem Management, Change Enablement
+- Responsabilidad: un Practice Owner asignado por práctica y vinculado a las Practice Guides oficiales
+- Procedimiento local: pasos concisos de 1 página para el depósito y campos obligatorios de evidencia en los tickets
+- Métricas de resultado: tiempo de restauración del servicio | eliminación de incidentes repetidos | tasa de éxito de cambios
+- Frecuencia de revisión: revisión mensual de resultados para ajustar los procedimientos locales a cambios en la realidad del depósito
 ```
 
 ### Comprobar si las prácticas de la Ola 1 se han adoptado realmente en los depósitos

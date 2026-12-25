@@ -1,91 +1,156 @@
 ---
 id: itil-l-5.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
 lang: fr
 title: "Cartographie et gestion des flux de valeur"
-summary: "Expliquez l'objectif de la cartographie et de la gestion, leur relation et les éléments d'une carte utile."
+summary: "Expliquer l'objectif de la cartographie et de la gestion, le lien entre les deux et les éléments d'une carte utile."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue d'attente sur brancard à la sortie d'hospitalisation
+Après un hiver de lourdes attentes sur brancard aux urgences, une équipe hospitalière a esquissé son parcours de sortie de patients sur un tableau blanc de salle de réunion montrant douze cases et trois flèches. Personne n'a consigné les minutes réelles de travail, les minutes d'attente en file, les responsables par étape ni la fréquence à laquelle la pharmacie renvoyait les comptes rendus en service faute de signatures de posologie. Deux mois plus tard le tableau était périmé et les goulots s'étaient déplacés. Transformer une affiche figée en moteur opérationnel suppose d'associer la **cartographie des flux de valeur** à une **gestion continue des flux de valeur**.
+:::
 
-Une équipe de sortie d'hôpital dessine son flux sur un tableau blanc après un hiver d'attentes de chariots. L'image montre douze étapes et trois files, mais personne n'enregistre les temps, les responsables ou l'endroit où les résumés de sortie reviennent pour correction. Deux mois plus tard, l'affiche est périmée et les attentes siègent à un autre endroit. La responsable des opérations reprend le travail correctement : cartographiez l'état actuel avec des temps d'étapes mesurés, convenez de l'état futur, puis gérez le flux chaque semaine au regard des métriques de flux pour que la carte reste un outil de travail au lieu d'une décoration murale.
+## La cartographie diagnostique ; la gestion pérennise
 
-## Ce qu'il faut savoir
+La relation entre **cartographie des flux de valeur (VSM)** et **gestion des flux de valeur** est directe et complémentaire :
+- La **cartographie des flux de valeur** établit une visibilité mesurée de bout en bout de l'**état actuel** (où le travail attend, rebondit ou bloque) et définit un **état futur** étayé par des preuves visant la contrainte réelle.
+- La **gestion des flux de valeur** est la discipline hebdomadaire ou mensuelle continue de gouvernance qui examine les métriques de flux en direct, lève les blocages, suit la migration des goulots et actualise la carte selon l'évolution de la demande, des effectifs et des fournisseurs.
 
-### La cartographie rend le flux visible et mesurable
+Cartographier une fois sans gestion continue laisse les équipes corriger le goulot du trimestre précédent tandis que l'attente migre en aval. Dans le parcours de sortie hospitalière, supprimer les 38 % de renvois de pharmacie réduit fortement la file pharmaceutique, ce qui révèle aussitôt que la planification du transport sanitaire externe, jusqu'alors masquée par les délais de pharmacie, est devenue la nouvelle contrainte bloquant la libération des lits d'urgences. Seule une **gestion continue des flux de valeur** détecte ce basculement en quelques jours au lieu d'attendre la crise de l'hiver suivant.
 
-La cartographie des flux de valeur enregistre les étapes qu'une demande suit, les files entre les étapes, les transferts et le temps que chaque étape prend ou attend. Une bonne carte mesure le temps de travail séparément du temps d'attente, car les attentes dominent en général le temps de flux et se cachent dans les transferts. Elle marque aussi les boucles de reprise, où une information manquante renvoie le travail en arrière. L'objectif est la qualité de la décision : l'effort d'amélioration va à la contrainte mesurée au lieu de la plainte la plus bruyante.
+### Collecter de vraies preuves de l'état actuel sans freiner les services cliniques
 
-Jugez une carte selon que les temps, les files et les responsables sont enregistrés. Un schéma de cases sans mesures est une opinion, et non une carte de l'état actuel.
+Les équipes hospitalières redoutent souvent la VSM parce qu'elles imaginent des mois de consultants armés de chronomètres. En pratique, une cartographie efficace échantillonne **20 à 30 sorties récentes achevées** directement depuis les horodatages du dossier patient informatisé, de la pharmacie et du transport, complétées par une visite de 45 minutes avec une infirmière de service, un pharmacien et un régulateur de transport. Échantillonner des sorties réelles en heures de pointe (lundi matin et vendredi après-midi) évite que les moyennes calmes du dimanche soir masquent les files qui bloquent vraiment les patients aux urgences.
 
-### La gestion garde le flux en amélioration après la carte
-
-La gestion des flux de valeur est la discipline continue qui revoit les métriques de flux, supprime les blocages et ajuste le flux à mesure que la demande et la capacité changent. La cartographie répond à la question où en sommes-nous maintenant et où voulons-nous aller. La gestion répond à la manière dont le flux performe cette semaine, à ce qui a changé et à la contrainte à attaquer ensuite. Les équipes qui cartographient une fois et ne gèrent jamais regardent en général la contrainte migrer vers une nouvelle étape pendant que leurs améliorations ciblent l'ancienne.
-
-Choisissez le langage de gestion lorsqu'un scénario implique des revues hebdomadaires, des goulots qui migrent ou une carte qui a cessé de correspondre au réel.
-
-### Éléments d'une carte utile de flux de valeur
-
-Une carte utilisable montre l'événement déclencheur, chaque étape en séquence, le responsable de chaque étape, les tailles de file ou les temps d'attente, les temps de travail, les transferts et leurs taux d'échec, et la mesure de résultat à la fin. Elle marque les étapes habilitantes et les fournisseurs externes avec le même soin que les étapes internes. Les dates et les sources de données comptent, car une carte dessinée de mémoire en janvier trompe les décisions de juin. Le dernier élément est le jeu de mesures : temps de flux, débit, taux de reprise et qualité du résultat.
-
-Lorsqu'une option d'examen liste des éléments de carte, préférez le jeu complet : étapes, responsables, attentes, transferts, reprises et métriques de résultat, chacun lié à une source de données.
-
-### La conception de l'état futur suit la contrainte mesurée
-
-Après la mesure de l'état actuel, l'équipe conçoit un état futur qui attaque le bloc de contrainte, le protège par des critères d'entrée et des limites de travail et énonce le gain attendu de temps de flux. De petits changements réversibles testés sur le flux réel battent les grandes refontes dessinées en atelier. Chaque changement de l'état futur reçoit un responsable et une date de revue, ce qui convertit la carte d'analyse en gestion. Le cas de la sortie d'hôpital ne s'est amélioré que lorsque la qualité du résumé à l'étape du service a été mesurée et corrigée, en coupant les retours qui remplissaient à nouveau la file.
-
-Reliez chaque affirmation de l'état futur à une valeur mesurée de l'état actuel. Les bénéfices non mesurés sont des espoirs, et les réponses d'examen récompensent rarement les espoirs plutôt que la preuve.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour le flux de sortie d'hôpital et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Construisez une carte de l'état actuel pour la sortie d'hôpital, puis concevez et gérez l'état futur.
-
-1. Parcourez vingt sorties récentes de bout en bout et chronométrez chaque étape et chaque file à partir des enregistrements système.
-2. Ajoutez les responsables, les nombres d'échecs de transfert et les raisons de retour à chaque étape de la carte.
-3. Publiez l'état actuel avec le temps de flux réparti en temps de travail et temps d'attente par étape.
-4. Concevez l'état futur autour du plus grand bloc d'attente, avec des critères d'entrée pour cette étape.
-5. Attribuez la propriété du flux et une revue hebdomadaire qui suit le temps de flux, le débit et les reprises.
-6. Mettez à jour la carte après chaque changement afin que la prochaine décision sur la contrainte utilise des mesures fraîches.
-
-```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Flux de sortie hospitalière : révéler attentes cachées et boucles de reprise",
+  "caption": "Séparer le temps de travail du temps d'attente en file et des reprises par renvoi révèle la vraie contrainte de sortie afin que le pilotage hebdomadaire corrige la bonne étape.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "trig", "role": "Déclencheur", "label": "Décision de sortie" },
+    { "id": "ward", "role": "Étape 1 (Service)", "label": "Compte rendu de sortie" },
+    { "id": "pharm", "role": "Étape 2 (Pharmacie)", "label": "Délivrance traitement" },
+    { "id": "trans", "role": "Étape 3 (Fournisseur)", "label": "Transport sanitaire" },
+    { "id": "bed", "role": "Résultat", "label": "Lit libéré" }
+  ],
+  "edges": [
+    { "from": "trig", "to": "ward", "label": "attente 25m" },
+    { "from": "ward", "to": "pharm", "label": "38% de renvois" },
+    { "from": "pharm", "to": "trans", "label": "attente 95m" },
+    { "from": "trans", "to": "bed", "label": "propre et libre" }
+  ],
+  "steps": [
+    {
+      "label": "1. Ancrer la carte sur le déclencheur et l'état actuel mesuré",
+      "note": "Parcourez 20 sorties récentes à l'aide des horodatages réels du système au lieu d'estimations. Consignez séparément les minutes de travail actif et les minutes d'attente en file à chaque étape.",
+      "activeNodes": ["trig", "ward"],
+      "activeEdge": "trig->ward",
+      "states": { "trig": "Signature médicale", "ward": "Travail 15m / Attente 25m" },
+      "badge": "Des cases sans temps mesurés sont des avis, pas une carte"
+    },
+    {
+      "label": "2. Exposer la contrainte mesurée et la boucle de reprise",
+      "note": "La mesure révèle que 38 % des synthèses de service reviennent de la Pharmacie faute de signatures, remplissant les files et ajoutant plus de 95 minutes de délai en aval.",
+      "activeNodes": ["ward", "pharm"],
+      "activeEdge": "ward->pharm",
+      "states": { "pharm": "Boucle de reprise détectée" },
+      "badge": "Corriger la complétude en service réduit vite l'attente pharmacie"
+    },
+    {
+      "label": "3. Inclure fournisseurs externes et relais habilitants",
+      "note": "La programmation du transport sanitaire externe est cartographiée avec son propre responsable et son attente afin que les goulots externes restent visibles face aux services internes.",
+      "activeNodes": ["pharm", "trans"],
+      "activeEdge": "pharm->trans",
+      "states": { "trans": "SLA fournisseur suivi" },
+      "badge": "Omettre les fournisseurs cache des attentes réelles du patient"
+    },
+    {
+      "label": "4. Gérer chaque semaine l'état futur à mesure que les contraintes migrent",
+      "note": "Le propriétaire du flux examine chaque semaine délai global, taux de renvoi et lits libérés, mettant à jour la carte lorsque le goulot passe de la Pharmacie au Transport.",
+      "activeNodes": ["trans", "bed"],
+      "activeEdge": "trans->bed",
+      "states": { "bed": "Revue VSM hebdomadaire" },
+      "badge": "La cartographie diagnostique ; la gestion pérennise le flux"
+    }
+  ]
+}
 ```
 
-Remarquez comment les éléments transforment une affiche en instrument. Les responsables rendent les étapes actionnables, les mesures d'attente exposent la vraie contrainte et le rythme hebdomadaire de gestion garde la carte honnête à mesure que la contrainte bouge. La relation compte pour l'examen : la cartographie diagnostique, la gestion soutient. Les scénarios qui louent un exercice ponctuel de cartographie sans jamais revoir le flux décrivent une gestion incomplète des flux de valeur.
+## Éléments essentiels d'une carte de flux de valeur exploitable
 
-| Élément de la carte | Quoi enregistrer | Question à laquelle il répond |
+Un croquis de salle aux cases anonymes ne peut pas orienter l'investissement. Une carte exploitable consigne six éléments précis reliés à des sources de données datées :
+
+| Élément de carte | Ce qui doit être capturé | Décision qu'il éclaire |
 |---|---|---|
-| Étapes et responsables | Séquence plus équipe ou fournisseur responsable | Où va le travail, et qui possède chaque étape ? |
-| Temps et files | Temps de travail, temps d'attente, taille de file par étape | Où le temps de flux s'accumule-t-il réellement ? |
-| Transferts et reprises | Nombres d'échecs et raisons de retour | Où la qualité fuit-elle entre les étapes ? |
-| Mesures de résultat | Temps de flux, débit, qualité du résultat | Le flux s'améliore-t-il pour le consommateur ? |
+| **Déclencheur et résultat** | Événement exact de départ (ordre médical de sortie) et résultat consommateur (sortie sûre + lit libéré) | Délimite proprement les bornes de bout en bout |
+| **Étapes et propriétaires nommés** | Chaque étape interne, habilitante et de fournisseur externe avec un propriétaire responsable | Montre exactement qui peut modifier une étape défaillante |
+| **Temps de travail face à attente** | Minutes actives de traitement séparées des minutes en file d'attente (y compris en pointe, jamais seules les périodes calmes) | Révèle où s'accumule réellement le délai écoulé |
+| **Relais et boucles de reprise** | Nombre de renvois, pourcentage complet et exact (`%C&A`) et motifs principaux de rejet | Localise où les données manquantes engorgent l'amont |
+| **Source de données et date** | Source applicative et date d'échantillonnage | Évite d'agir sur des chiffres obsolètes vieux de six mois |
+| **Métriques de résultat et de flux** | Temps total de flux, débit (sorties/jour), taux de reprise et garde-fou qualité (suivi des réadmissions) | Prouve si les évolutions d'état futur ont vraiment amélioré la valeur |
 
-## Pièges courants
+## Concevoir l'état futur à partir de la réalité mesurée
 
-- **Dessiner des étapes sans mesures.** Le temps de flux se cache dans les attentes, donc des cartes non mesurées égarent l'effort.
-- **Cartographier une fois et ne jamais gérer.** Les contraintes migrent, donc l'affiche décrit bientôt le trimestre dernier.
-- **Moyenner les pics.** Le comportement des files aux heures chargées décide du temps de flux, et non les moyennes tranquilles.
-- **Tout refondre à la fois.** Testez les changements à la contrainte mesurée, apprenez, puis étendez.
-- **Laisser les fournisseurs hors de la carte.** Les transferts externes fixent de vraies attentes et de vrais taux de retour.
+Concevez l'**état futur** en ciblant la plus forte attente ou boucle de reprise mesurée par de petits changements réversibles (tels qu'un contrôle obligatoire de complétude en service avant transfert vers la pharmacie), plutôt que d'engager une refonte hospitalière disruptive de douze mois. Nommez un **propriétaire du flux de valeur** pour vérifier si la contrainte se déplace ailleurs après le premier correctif.
 
-## Points clés de l'examen
+### Animer le point hebdomadaire de gestion du flux de valeur à l'hôpital
 
-- Énoncez l'objectif de la cartographie des flux de valeur : une visibilité mesurée du flux.
-- Énoncez l'objectif de la gestion des flux de valeur : une revue et un ajustement durables du flux.
-- Listez les éléments de la carte et associez chaque élément à la décision qu'il soutient.
-- Préférez la suppression mesurée de la contrainte aux exhortations générales à travailler plus vite.
+Une fois le contrôle de complétude en service activé, le propriétaire du flux anime un point hebdomadaire de 20 minutes avec les responsables Service, Pharmacie et Transport Sanitaire autour de quatre chiffres sur un tableau commun :
 
-## Résumé
+```text
+Tableau de bord hebdomadaire VSM des sorties hospitalières :
+- Durée du flux : ordre de sortie du médecin -> lit libéré (référence 265m -> actuel 175m)
+- Reprises (%C&A) : service -> taux de transfert sans reprise vers la pharmacie (référence 62% -> actuel 91%)
+- Attente déplacée : pharmacie -> attente du transport (en hausse jusqu’à 95m pendant le changement d’équipe de 16:00)
+- Garde-fou de sécurité : taux de réadmission imprévue sur 7 jours stable (aucune sortie prématurée)
+```
 
-- le flux de sortie d'hôpital Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La cartographie rend le flux visible et mesurable** : La cartographie des flux de valeur enregistre les étapes qu'une demande suit, les files entre les étapes, les transferts et le temps que chaque étape prend ou attend.
-- **La gestion garde le flux en amélioration après la carte** : La gestion des flux de valeur est la discipline continue qui revoit les métriques de flux, supprime les blocages et ajuste le flux à mesure que la demande et la capacité changent.
-- **Éléments d'une carte utile de flux de valeur** : Une carte utilisable montre l'événement déclencheur, chaque étape en séquence, le responsable de chaque étape, les tailles de file ou les temps d'attente, les temps de travail, les transferts et leurs taux d'échec, et la mesure de résultat à la fin.
-- **La conception de l'état futur suit la contrainte mesurée** : Après la mesure de l'état actuel, l'équipe conçoit un état futur qui attaque le bloc de contrainte, le protège par des critères d'entrée et des limites de travail et énonce le gain attendu de temps de flux.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Notez comment le **garde-fou de sécurité** (taux de réadmission imprévue à 7 jours) protège la qualité clinique contre des sorties précipitées visant seulement à embellir les minutes de libération de lits. Parallèlement, suivre l'**attente migrante** expose tout de suite le pic d'attente du transport au changement d'équipe de 16 h 00 afin que le propriétaire du flux et le prestataire ajustent les créneaux la semaine suivante.
+
+### Éviter les trois erreurs les plus graves de cartographie des flux de valeur
+
+Même des équipes cliniques ou informatiques motivées fragilisent la VSM lorsqu'elles négligent la discipline des données ou ignorent les transferts amont :
+- **Cartographier la politique idéale au lieu du comportement réel** : dessiner sur une affiche comment la sortie *devrait* se dérouler dissimule les appels informels, doubles contrôles de médicaments et signatures manquantes qui consomment 95 minutes par patient. Suivez toujours les horodatages réels des 20 à 30 dernières sorties achevées.
+- **Fusionner heures de pointe et heures creuses en une seule moyenne** : moyenner des sorties calmes de 3 h du matin avec les pointes de relève de 16 h masque exactement la saturation de file qui remplit les brancards des urgences. Mesurez explicitement les temps en fenêtre de pointe aux côtés des médianes globales.
+- **Laisser les fournisseurs externes hors de la carte** : quand le transport sanitaire ou l'authentification cloud externe reste hors schéma comme une boîte noire, les équipes ne voient ni ne négocient les attentes aux frontières organisationnelles. Incluez chaque équipe habilitante interne et prestataire externe avec un responsable nommé et une source de SLA.
+
+### Conduire une expérimentation en boucle fermée vers l'état futur
+
+Au lieu de réécrire d'un bloc la procédure de sortie pour tout l'hôpital, le propriétaire du flux pilote le contrôle de complétude du dossier dans le service B pendant dix jours ouvrés. Infirmières et pharmaciens examinent chaque jour `%C&A` et minutes d'attente ; dès que les renvois de pharmacie passent sous 10 %, l'équipe généralise la liste de contrôle aux autres unités et s'attaque à la file de prise en charge transport de 16 h. Chaque mise à jour de carte indique la date de prélèvement et la source afin que la direction sache si les chiffres traduisent le pic hivernal récent ou une référence ancienne. Comparer chaque semaine à cette référence datée démontre si le contrôle du service B a vraiment réduit les attentes sans hausser les réadmissions.
+
+### Différencier des options d'examen proches sur itil-5.2
+
+Les scénarios sur la cartographie et la gestion des flux de valeur testent ce qui sépare une carte exploitable et un pilotage vivant du flux de simples fresques murales :
+- Distinguez la **cartographie des flux de valeur** (produire une visibilité mesurée de l'état actuel et futur) de la **gestion des flux de valeur** (cadence continue suivant métriques de flux, garde-fous qualité et goulots qui migrent).
+- Rejetez les réponses appuyées sur des schémas non mesurés, des moyennes en heures creuses ou des cartes omettant fournisseurs externes, étapes habilitantes, boucles de reprise `%C&A` ou sources datées.
+- Préférez les réponses qui séparent **temps de travail actif** et **temps d'attente en file**, traitent par itérations la plus forte contrainte mesurée et associent métriques de vitesse et garde-fous qualité/sécurité sous un **propriétaire du flux de valeur** nommé.
+
+:::predict Anticipez avant de vérifier : pourquoi la cartographie des flux de valeur impose-t-elle d'enregistrer séparément le **temps actif de travail** et le **temps d'attente en file** à chaque étape ?
+Parce que dans presque tous les flux informatiques et de services, **l'attente dans les files de relais représente l'essentiel du temps total écoulé**. Fusionner travail et attente en un seul chiffre masque les files inactives et trompe les responsables en les poussant à accélérer la saisie active au lieu de supprimer attentes de transfert et reprises.
+:::
+
+:::exam-lens Points de décision de l'objectif itil-5.2 d'ITIL Foundation (Version 5)
+- Distinguez la **cartographie des flux de valeur** (visibilité mesurée des états actuel et futur) de la **gestion des flux de valeur** (cadence continue examinant les métriques de flux et traitant les contraintes qui migrent).
+- Retenez tous les éléments clés de la carte : **déclencheur**, **étapes et responsables** (étapes habilitantes et fournisseurs inclus), **temps de travail face à attente**, **relais et boucles de reprise**, **sources de données datées** et **métriques de résultat**.
+- Fondez les évolutions vers l'état futur sur des **contraintes mesurées en période de pointe** testées par itérations plutôt que sur des esquisses figées ou des moyennes en heures calmes.
+:::

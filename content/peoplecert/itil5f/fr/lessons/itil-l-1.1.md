@@ -165,13 +165,13 @@ Parcourez la réunion trimestrielle de gouvernance ci-dessous. Choisissez l'acti
 Pour aligner ingénierie, support et finance sur une même offre, tenez un enregistrement concis et auditable plutôt qu'une longue présentation :
 
 ```text
-offering: payroll platform
-product: payroll application, reporting module, hosting tenant
-service: pay-run support, access administration, incident recovery
-outcome: employees paid accurately on payday
-resources: 0.5 FTE support rota, vendor license fee, HR feed quality
-decision owner: payroll service owner
-next lifecycle review: end of quarter
+offre : plateforme de paie
+produit : application de paie, module de reporting, environnement d’hébergement
+service : support des cycles de paie, administration des accès, rétablissement après incident
+résultat : salariés payés correctement à la date prévue
+ressources : rotation de support de 0.5 ETP, frais de licence fournisseur, qualité du flux RH
+responsable de décision : responsable du service de paie
+prochaine revue du cycle de vie : fin du trimestre
 ```
 
 Cet enregistrement unique permet à la finance de suivre licences et charge humaine ensemble, donne au support une vision nette du résultat protégé par ses astreintes et désigne qui détient l'autorité d'investir dans des correctifs ou de retirer l'offre lorsque le risque dépasse la valeur.

@@ -1,89 +1,188 @@
 ---
 id: snowcsa-l-5.2b
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.2]
 lang: ja
-title: "ACL: テーブルおよびフィールド ルール、操作、評価"
-summary: "オブジェクトと操作ごとに ACL ルールを設計し、既定で拒否の考え方を適用し、誰が各ルールに合格し不合格になるかを予測します。"
+title: "ACL: テーブル、フィールド、操作の評価"
+summary: "ACLを対象と操作ごとに設計し、既定拒否を適用して、許可または拒否される利用者を判断します。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/access-control-rules.html
+    title: "Access Control Lists (ACLs) (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["restrict access to data by requiring users to pass a set of requirements"]
+  - url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
+    title: "Explore Access Control Lists (ServiceNow Docs)"
+    checked: 2026-12-17
+    expect: ["the conditions required to access the object"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief セキュリティ エスカレーション: Service Desk担当者（`itil`）はIncidentを開いて`short_description`を編集できますが、`work_notes`は読み取り専用です。同時に、社内HRケースを本来見られないユーザーへカスタム レポートが公開されています。どちらも**Access Control List（ACL）**（`sys_security_acl`）を調べ、テーブル単位の行アクセスとフィールド単位の列アクセスを分けて直します。
+:::
 
-担当者はインシデントを開けますが作業メモ フィールドを更新できません。一方レポートは担当者が決して見てはならないレコードを表示します。管理者はテーブル レベルの読み取りアクセスとフィールド レベルの書き込みアクセスを分離し、各ルールがカバーする操作を確認して、更新をブロックするロールのないフィールド ルールを見つけます。再設計では、何かを保存する前にすべてのオブジェクト、操作、条件を一覧化します。
+## ACLの評価方法
 
-## 押さえておくべきこと
+ACLはフォーム、リスト、Workspace、レポート、REST APIなどで行または列へのアクセスを制御します。ルールは**Type**（例:`record`、`rest_endpoint`）、**Object**（テーブルまたは`table.field`）、**Operation**（`create`、`read`、`write`、`delete`、`list_edit`、`report_on`、`execute`）に対して設定します。該当ACLが許可しなければ既定で拒否されます。アプリケーション メニューのロールがあっても、データアクセスが自動的に許可されるわけではありません。
 
-### ACL は要件によってデータへのアクセスを制限します
+1つの**Allow-If**ルール内では、設定された条件はすべてANDです。ユーザーが必要なロールまたはSecurity Attributeを持つこと、Conditionを満たすこと、Advancedスクリプトが`answer = true`を返すことを確認します。いずれかが偽なら、そのルールは失敗です。同じObjectとOperationに複数のAllow-Ifがある場合、いずれか1つの成功でその段階を通過できます。**Deny-Unless**ルールが失敗すると、別のAllow-Ifが許可しても拒否されます。**Admin overrides**が有効なら`admin`は条件等を迂回できます。テスト時にこの設定を確認します。
 
-アクセス制御リストは、ユーザーがデータとやり取りできる前に要件の集合に合格することを要求することで、データへのアクセスを制限します。ACL の対象はテーブル、フィールド、レコード、UI ページ、スクリプト化 API などのオブジェクトであり、操作は作成、読み取り、書き込み、削除、実行などです。アクセスを得るためにユーザーは、一致するオブジェクトと操作に対するアクセス制御に記載されたすべての条件に合格しなければなりません。その連言こそが中核となる試験事実です。適用可能なルール集合で条件 1 つでも失敗するとやり取りは拒否されます。
+## テーブルACLとフィールドACL
 
-適用可能な ACL 条件は連言的です。失敗 1 つでアクセスが拒否されます。
+特定列（例:`incident.work_notes`）を読んだり書いたりするには、**テーブルACLとフィールドACLの両方**を通過します。各段階でServiceNowは具体的なルールから一般的なルールへ調べます。
 
-### テーブル ルールはレコードを門かけし、フィールド ルールは列を門かけします
+| 段階 | 対象名の例 | 制御対象 | 拒否時の症状 |
+|---|---|---|---|
+| **テーブル（行）** | `incident`（None）→`task`（None）→`*`（None） | 行をリスト、フォーム、レポート、APIで見られるか、変更できるか | Security constraintsで行が除外、または保存不可 |
+| **フィールド（列）** | `incident.work_notes`→`incident.*`→`task.work_notes`→`task.*`→`*.*` | 許可された行の特定列を読めるか、編集できるか | レコードは開くが特定フィールドだけ非表示または読み取り専用 |
 
-テーブル レベル ルールは、行がユーザーに対してそもそも存在するかどうかを決め、フォームが開く前にリスト、レポート、API 結果に影響を与えます。フィールド レベル ルールは、ユーザーがすでに到達できるレコードについて列を読めるか書けるかを決めます。インシデント チケットには両レイヤーが関与しました。テーブル読み取りは合格し、作業メモについてはフィールド書き込みが失敗しました。管理者はその順序で調査します。レコードが最初で、列が 2 番目です。到達できないレコードに対するフィールド症状はチームを誤ったレイヤーへ狩らせるからです。
+`incident`（None）は行のテーブルACLで、`incident.*`はより具体的なフィールドACLがない列を対象にするワイルドカードです。特定の`incident.work_notes` ACLがあれば、そのルールがフィールド段階で評価されます。まずテーブルアクセス、次にフィールドアクセスの順に調べます。テーブル`write`に失敗した人に、フィールド`write`だけ追加しても書き込みは許可されません。HRケースのレポート漏えいなら、列のレイアウト変更より先にテーブルの`read`と`report_on`を確認します。
 
-テーブル ACL は行の可視性を決めます。フィールド ACL は見える行上の列の権利を決めます。
+## Incident ACLの演習
 
-### 操作は別々の門です
+次のACLを切り替えてテストを実行します。テーブルとフィールドの両方が必要な理由、広すぎるルールが情報を漏らす仕組みを確認してください。
 
-作成、読み取り、書き込み、削除、実行は別々の操作であり、別々のルールを持ちます。ユーザーは書き込みなしに読み取りを持て、その場合に慣れ親しんだフォームは読み取り専用で開きます。広範な削除付与が誤りをデータ損失に変えるため、削除ルールには特別な注意が必要です。実行ルールはテーブル CRUD にマッピングされない UI ページとスクリプト化エンドポイントを統治します。チケットの言い回しは失敗の操作を名指すべきです。作成できない、読めない、削除できないは 3 つの異なる修正です。
+```oca-lab
+{
+  "id": "snowcsa-l-5-2b-acl-policy",
+  "type": "policy",
+  "title": "ServiceNow ACL評価: Incidentテーブルとwork_notes",
+  "prompt": "以下のACLを切り替え、itil_agentがIncidentを読み書きしwork_notesを更新できるようにします。callerは自分のIncidentを読めますが、work_notesの書き込みとIncident削除は拒否されます。",
+  "trademark": "Simulated ServiceNow ACL policy exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "rules": [
+    {
+      "id": "acl-inc-read-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "read",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-read-caller",
+      "effect": "ALLOW",
+      "subject": "caller",
+      "action": "read",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-write-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident",
+      "enabled": true
+    },
+    {
+      "id": "acl-worknotes-write-itil",
+      "effect": "ALLOW",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "enabled": false
+    },
+    {
+      "id": "acl-worknotes-write-caller-leak",
+      "effect": "ALLOW",
+      "subject": "caller",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "enabled": true
+    },
+    {
+      "id": "acl-inc-delete-admin",
+      "effect": "ALLOW",
+      "subject": "admin",
+      "action": "delete",
+      "resource": "incident",
+      "enabled": true
+    }
+  ],
+  "requests": [
+    {
+      "label": "ITIL担当者がIncidentを読む",
+      "subject": "itil_agent",
+      "action": "read",
+      "resource": "incident",
+      "expect": "ALLOW",
+      "explain": "テーブルのread ACLによりitil_agentはIncident行を閲覧できます。"
+    },
+    {
+      "label": "ITIL担当者がincident.work_notesを更新する",
+      "subject": "itil_agent",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "expect": "ALLOW",
+      "explain": "acl-worknotes-write-itilを有効にすると担当者のフィールド書き込みが戻ります。"
+    },
+    {
+      "label": "callerが自分のIncidentを読む",
+      "subject": "caller",
+      "action": "read",
+      "resource": "incident",
+      "expect": "ALLOW",
+      "explain": "セルフサービスのcallerは自分のIncidentをテーブルレベルで読めます。"
+    },
+    {
+      "label": "callerが内部work_notesを書こうとする",
+      "subject": "caller",
+      "action": "write",
+      "resource": "incident.work_notes",
+      "expect": "DENY",
+      "explain": "acl-worknotes-write-caller-leakを無効にすると内部work notesは既定拒否になります。"
+    },
+    {
+      "label": "ITIL担当者がIncidentを削除しようとする",
+      "subject": "itil_agent",
+      "action": "delete",
+      "resource": "incident",
+      "expect": "DENY",
+      "explain": "deleteは独立した操作です。既定拒否によりadminだけに制限されます。"
+    }
+  ]
+}
+```
 
-失敗している操作を名指してください。読み取り、書き込み、削除の付与は独立した決定です。
+合格と失敗の両方を読みます。`acl-worknotes-write-itil`を有効にすると担当者のフィールド書き込みが戻ります。`acl-worknotes-write-caller-leak`を無効にするとcallerによる内部メモ編集を防げます。各CRUD操作は独立しているため、`delete`はadminに限定されたままです。条件が明示的にアクセスを遮断すべき場合、Allow-IfとDeny-Unlessを組み合わせる設計もあります。
 
-### 既定で拒否が設計姿勢です
+## 運用、`security_admin`、拒否を既定とする監査
 
-実務的な ACL ガイダンスは、既定で拒否ポリシー、すべてのルール上の有効なロールと条件、不正ロールやセキュリティ属性に対する定期監査を強調します。有効な条件を持たないルールは全員に付与し、多くの監査所見の背後にある静かな侵害です。管理者はテーブルごとにルールを棚卸しし、空の付与を取り除き、合格すべきアカウントと不合格になるべきアカウントで各ルールをテストします。負のテストは任意ではありません。失敗側からテストされていないルールはコントロールではなく仮定です。
+- **`security_admin`を有効化してから変更**: `admin`でも、ユーザー プロファイル メニューから高セキュリティ ロールを有効化しないと`sys_security_acl`を作成、編集、削除できません。有効セッションは短時間でタイムアウトします。
+- **操作は独立**: `read`は`write`を意味せず、`write`は`delete`や`create`を許可しません。リスト内編集には`write`に加えて`list_edit`が必要です。レポート列やリスト ビルダーは`report_on`、`add_to_list`も評価します。監査履歴を保つため`delete`は狭く制限します。
+- **空のACLをなくす**: ロール、条件、スクリプトが空のAllow-Ifは、認証済みユーザー全員に通る場合があります。`sys_security_acl`を監査します。
+- **ACLとQuery Business Ruleを区別**: ACLで読めない行はリストから除外され、除外件数が表示されます。Before Query Business RuleはSQL前に条件を加えて表示や速度を補助できますが、REST、レポート、直接アクセスを守る正式な制御はACLです。
+- **Debug Security RulesとAccess Analyzerを使う**: `TEST`で**System Security > Debugging > Debug Security Rules**を有効にし、通るべき利用者と拒否されるべき利用者をImpersonateします。評価された`record/incident/read`や`record/incident.work_notes/write`のどの条件で失敗したかを確認します。
 
-空の条件は誰でもアクセスできます。それらを監査し、失敗側をテストしてください。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。作業メモ ACL 修復のために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-テーブルとフィールドのルールの組で作業メモ フィールド アクセスを修復し、合格と不合格アカウントを証明してください。
-
-1. 操作ごとに incident テーブルの ACL ルールを一覧化し、各条件を記録します。
-2. 作業メモのフィールド ルールを一覧化し、空または誤ったロール条件を特定します。
-3. 意図した条件を持つインシデント処理ロールにフィールド書き込みルールを設定します。
-4. 担当者アカウントをなりすまし、テスト インシデントで作業メモを更新します。
-5. 通常の発信者アカウントをなりすまし、そのフィールドがルールにより読み取り専用または非表示のままであることを確認します。
+次の例は、変更前に`incident.work_notes`の有効ACLと操作を調べます。
 
 ```javascript
+// Audit active ACL rules targeting incident.work_notes by operation
 var acl = new GlideRecord('sys_security_acl');
 acl.addQuery('name', 'incident.work_notes');
 acl.query();
-while (acl.next()) { gs.info(acl.getValue('operation') + ' active=' + acl.getValue('active')); }
+while (acl.next()) {
+  gs.info('operation=' + acl.getValue('operation') +
+    ' active=' + acl.getValue('active') +
+    ' admin_overrides=' + acl.getValue('admin_overrides'));
+}
 ```
 
-このスクリプトは操作ごとに作業メモ フィールドを保護するルールを一覧化します。それが再設計の出発点となった棚卸しです。アクティブ フラグの横に操作を読むことで、ブロックするルールが非アクティブな設計だったかアクティブなポリシーだったかを示します。その区別はチケットが保持しなければなりません。
+:::warning 拒否ケースも必ずテストする
+`admin`や`itil`だけでACLを試すと、許可される側しか検証できません。`Admin overrides`が条件の誤りを隠すこともあります。サブプロダクションで`itil`を持たないcallerをImpersonateし、リスト、フォーム、レポート、Table APIで拒否が保たれることも確認します。
+:::
 
-| ルール レイヤー | 決めるもの | 誤ったときの症状 |
-|---|---|---|
-| テーブル読み取り | リストと API に見える行 | ユーザーに対してレコードがどこでも欠ける |
-| テーブル書き込みまたは作成 | 変更が保存できるかどうか | フォームは開くが送信に失敗する |
-| フィールド読み取りまたは書き込み | 見える行上の列の権利 | 1 フィールドだけロックされ他は機能する |
-| 削除操作 | 行を取り除けるかどうか | 予期しない削除またはブロックされたクリーンアップ |
+:::predict `incident.work_notes`のフィールド`write` ACLは`itil`を要求し、ConditionとScriptは空です。ユーザーはこのフィールドACLを通過しますが、テーブル`incident`（None）の`write` ACLに失敗しています。`work_notes`を編集できますか。
+**できません。** フィールド書き込みにはテーブル（`incident` None）とフィールド（`incident.work_notes`）の両方の`write` ACLを通過する必要があります。
+:::
 
-## よくある落とし穴
-
-- **空の条件が全員に付与すること。** 有効な要件を持たないルールについて監査してください。
-- **ユーザーが読めない行上のフィールドを調査すること。** テーブル アクセスが最初で、フィールド アクセスが 2 番目です。
-- **読み取り付与を書き込み付与として扱うこと。** 操作は独立しています。失敗している操作を名指してください。
-- **合格すべきアカウントだけをテストすること。** コントロールには失敗側の証明も必要です。
-- **利便性のための広範な削除ルール。** 削除付与は設計で最も狭いスコープに値します。
-
-## 試験のポイント
-
-- オブジェクトと操作を明示的に ACL を対象とします。
-- 診断でテーブルの可視性とフィールドの権利を分離します。
-- 監査済み条件で既定で拒否を適用します。
-- なりすましで合格と不合格アカウントをテストします。
-
-## まとめ
-
-- 作業メモ ACL 修復が最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **ACL は要件によってデータへのアクセスを制限します**: アクセス制御リストは、ユーザーがデータとやり取りできる前に要件の集合に合格することを要求することで、データへのアクセスを制限します。
-- **テーブル ルールはレコードを門かけし、フィールド ルールは列を門かけします**: テーブル レベル ルールは、行がユーザーに対してそもそも存在するかどうかを決め、フォームが開く前にリスト、レポート、API 結果に影響を与えます。
-- **操作は別々の門です**: 作成、読み取り、書き込み、削除、実行は別々の操作であり、別々のルールを持ちます。
-- **既定で拒否が設計姿勢です**: 実務的な ACL ガイダンスは、既定で拒否ポリシー、すべてのルール上の有効なロールと条件、不正ロールやセキュリティ属性に対する定期監査を強調します。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+:::exam-lens CSA Access Control Listの確認点
+- 1つのAllow-IfではRole、Security Attribute、Condition、ScriptはANDです。同一Object/Operationの複数Allow-If間はORですが、Deny-Unlessが拒否する場合があります。
+- フィールドアクセスにはテーブルACLとフィールドACLの両方が必要です。各段階で具体的な対象から一般的な対象へ評価します。
+- ACL変更時は`security_admin`を有効化し、テスト時に`Admin overrides`を確認します。
+- `TEST`でDebug Security RulesとImpersonationを使い、許可される利用者と拒否される利用者の両方を確認します。
+:::

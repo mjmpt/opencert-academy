@@ -70,12 +70,12 @@ Voyez comment le réseau scolaire traite un dilemme fréquent deux jours avant l
 Rendre explicites les critères de décision empêche l'agenda de primer sur la sécurité des usagers et protège la confiance des chefs d'établissement.
 
 ```text
-Rebuilt transition readiness checklist (Exam Timetabling):
-- Data gate:       100% room & candidate tables reconciled + signed by school registrars
-- Peak & access:   Load-tested at 2x peak registration + assistive screen-reader pass
-- Support gate:    New help desk scripts live; top 10 incident drills rehearsed
-- Rollback gate:   Rehearsed fallback trigger + named Service Owner go/no-go authority
-- Early life:      Daily ELS huddle during registration week; taper only after 5 stable days
+Liste reconstruite de préparation à la transition (planification des examens) :
+- Contrôle des données : rapprochement de 100 % des tables de salles et de candidats, avec validation des secrétariats scolaires
+- Pointe et accès : test de charge à 2x le pic d’inscription et validation avec lecteur d’écran
+- Contrôle du support : nouveaux scripts du service desk en production ; exercices sur les 10 incidents principaux répétés
+- Contrôle du retour arrière : déclencheur de repli répété et autorité go/no-go attribuée à un responsable de service nommé
+- Début d’exploitation : point ELS quotidien pendant la semaine d’inscription ; réduire la cadence après 5 jours stables
 ```
 
 ### Différencier des options d'examen proches sur itil-3.4

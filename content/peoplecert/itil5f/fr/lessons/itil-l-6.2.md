@@ -1,90 +1,154 @@
 ---
 id: itil-l-6.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
 lang: fr
 title: "Gouvernance et capacité de l'IA"
-summary: "Expliquez la gouvernance de l'IA et utilisez l'évaluation de capacité pour développer l'usage de l'IA de façon responsable à l'intérieur du système de valeur."
+summary: "Expliquez la gouvernance de l'IA et utilisez l'évaluation de capacité pour développer son usage de façon responsable dans le système de valeur."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "FAQ ITIL (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Revue des risques liés à l'IA dans une banque de détail
+Trois divisions d'une banque régionale adoptent rapidement des assistants d'IA, sans contrôle commun. En trois mois, le service client envoie des lettres de prêt rédigées par l'IA sans les vérifier, les achats collent des contrats fournisseurs confidentiels dans un outil public non approuvé et le marketing annonce d'importants gains de temps sans aucune trace d'audit. Le directeur des risques refuse à la fois l'interdiction générale et le libre accès. Il intègre la **gouvernance de l'IA** et l'**évaluation de la capacité IA selon ITIL** au système de valeur ITIL existant.
+:::
 
-Une banque autorise les unités métiers à adopter à grande vitesse des assistants d'IA. En un trimestre, une unité rédige des lettres aux clients sans revue, une autre alimente un outil non approuvé avec des données de contrats et une troisième rapporte d'excellents gains de temps que personne ne peut auditer. Le directeur des risques n'interdit pas l'IA. La banque fixe plutôt une gouvernance de l'IA : des cas d'usage approuvés, des règles de données, une responsabilité humaine, des niveaux de risque et une preuve de capacité par unité. L'usage de l'IA continue, mais chaque unité doit maintenant montrer la capacité à mener son cas d'usage en sécurité avant que le périmètre ne s'élargisse.
+## La gouvernance de l'IA s'intègre au système de valeur
 
-## Ce qu'il faut savoir
+La **gouvernance de l'IA** regroupe les responsabilités, politiques, niveaux de risque, règles de données et preuves de vérification qui encadrent la sélection, le déploiement, la surveillance et le retrait de l'IA dans les produits et services. Elle ne fonctionne pas isolément :
 
-### La gouvernance de l'IA dirige et contrôle l'usage de l'IA
+| Partie du système de valeur | Rôle dans la gouvernance de l'IA | Exemple pour la banque |
+|---|---|---|
+| **Principes directeurs** | Maintenir l'alignement sur la valeur, la visibilité, la simplicité et l'appétit pour le risque | Rechercher des résultats clients vérifiés plutôt que du battage médiatique |
+| **Gouvernance** | Définir les niveaux de risque, les limites de confidentialité, les seuils d'approbation et les responsabilités | Laisser avancer les résumés internes peu risqués ; exiger une approbation pour les contenus clients ou réglementés |
+| **Chaîne de valeur et pratiques** | Intégrer les contrôles aux flux de travail, contrats fournisseurs, revues de sécurité et journaux d'incident | La gestion des fournisseurs examine les conditions du modèle ; la sécurité de l'information contrôle les flux ; la gestion des incidents consigne les erreurs d'IA |
+| **Amélioration continue** | Échantillonner la qualité réelle, financer les lacunes de capacité et retirer les usages insuffisants | Revoir le registre des cas d'usage chaque trimestre, élargir ceux qui sont prouvés et arrêter ceux qui sont inexacts |
 
-La gouvernance de l'IA est le système de responsabilités, de politiques, de contrôles de risque et de preuves qui dirige la sélection, le déploiement et la surveillance de l'IA entre les produits et les services. Elle relie les décisions d'IA à la gouvernance organisationnelle afin que la vitesse ne dépasse pas la surveillance, la responsabilité, la gestion du risque et la confiance. La gouvernance borne les cas d'usage par le dommage potentiel : rédiger un résumé interne exige un contrôle plus léger que des actions qui affectent les clients, l'argent ou des enregistrements réglementés. La gouvernance de l'IA n'opère pas isolément ; elle se branche sur la gouvernance existante des services, la gestion des fournisseurs et l'amélioration continue.
+Répartir les contrôles dans la gouvernance et les pratiques existantes évite de créer un comité central surchargé que les équipes contourneraient avec des outils parallèles. Trois pratiques ITIL peuvent traiter immédiatement les risques rencontrés par la banque :
 
-Sélectionnez les options de gouvernance qui nomment des responsables, des niveaux de risque, des règles de données et une preuve de revue. Écartez tout autant les interdictions générales et les autorisations générales.
+- **Gestion de la sécurité de l'information** : définir les points d'accès d'entreprise approuvés et les règles de masquage, pour empêcher les achats d'envoyer des contrats confidentiels à des chatbots publics.
+- **Gestion des fournisseurs** : examiner la conservation des données, l'exclusion de l'entraînement, le chiffrement et les conditions de sortie avant qu'une équipe ne s'abonne avec sa carte de paiement.
+- **Gestion des incidents et des problèmes** : traiter une lettre client inventée ou une notation biaisée comme un défaut de service avec un responsable de cause racine, pas comme une bizarrerie du modèle.
 
-### Le modèle de capacité de l'IA évalue la préparation à passer à l'échelle
+Quand les contrôles de l'IA sont intégrés aux pratiques de service normales, les équipes suivent un chemin de gouvernance connu, de la proposition au retrait.
 
-Le modèle de capacité d'IA d'ITIL aide une organisation à juger où sa capacité d'IA est forte ou faible avant d'étendre l'usage de l'IA. L'évaluation regarde la capacité pratique à exécuter l'IA à l'intérieur de vrais flux de valeur : leadership et responsabilité, qualité des données et règles d'accès, outillage sous contrôle, personnes compétentes et mesure des résultats et des risques. Les unités notent leur capacité actuelle, identifient l'élément le plus faible et améliorent cet élément avant une adoption plus large. L'évaluation de capacité transforme le discours sur la maturité en un plan d'investissement séquencé.
+## Atelier de décision : développer l'IA en s'appuyant sur des preuves de capacité
 
-Utilisez le langage de capacité lorsqu'un scénario demande quoi corriger avant de passer l'IA à l'échelle. C'est l'élément le plus faible évalué qui fixe le rythme, et non le plus fort.
+Prenez deux décisions successives pour aider le directeur des risques de la banque à remplacer les essais non contrôlés par une capacité fiable et graduée.
 
-### La gouvernance se branche dans le système de valeur
-
-Les activités de gouvernance de l'IA se répartissent dans le système de valeur. Les principes directeurs gardent l'usage aligné sur la valeur et l'appétit pour le risque. La gouvernance fixe la politique et les seuils d'escalade. Les activités de la chaîne de valeur appliquent les contrôles là où l'IA assiste le travail, de la découverte au support. Les pratiques de gestion possèdent le détail : les contrôles fournisseurs pour les fournisseurs de modèles, les revues de sécurité pour les flux de données et l'amélioration continue qui échantillonne la qualité des extrants et retire les usages défaillants. Cette répartition empêche la gouvernance de devenir un goulot central que les équipes contournent.
-
-Retracez un contrôle d'IA jusqu'à son domicile dans le système de valeur. La politique vit dans la gouvernance. L'exécution vit dans les activités de la chaîne et les pratiques. L'apprentissage vit dans l'amélioration continue.
-
-### La preuve garde l'usage de l'IA digne de confiance
-
-Un usage de l'IA digne de confiance produit une preuve : des inventaires de cas d'usage, des décisions de niveaux de risque, des échantillons d'exactitude, des enregistrements d'incidents pour des échecs de l'IA et des revues périodiques de capacité. La preuve permet aux dirigeants d'élargir le périmètre là où les résultats tiennent et de le resserrer là où ils ne tiennent pas. Le cas de la banque a remplacé l'improvisation au niveau des unités par un registre de cas d'usage, une revue par niveaux et une preuve trimestrielle de capacité. Les affirmations de gains de temps n'ont survécu que là où l'échantillonnage les soutenait, et deux usages à haut risque sont passés à une rédaction humaine jusqu'à l'amélioration de la qualité des données.
-
-Préférez les réponses qui exigent des registres, des échantillons et des revues plutôt que celles qui s'appuient sur des intentions ou des affirmations des fournisseurs.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour le déploiement de la gouvernance de l'IA de la banque et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Construisez la gouvernance de l'IA et une référence de capacité pour les unités métiers de la banque qui adoptent des assistants.
-
-1. Enregistrez chaque cas d'usage de l'IA avec son responsable, son activité du cycle de vie, les données utilisées et son niveau de risque.
-2. Fixez des règles d'approbation par niveau : ce qui peut tourner automatiquement, ce qui exige une revue, ce qui exige une validation de la direction.
-3. Évaluez la capacité par unité entre responsabilité, données, outillage, compétences et mesure.
-4. Financez d'abord l'élément de capacité le plus faible, et retenez le déploiement plus large jusqu'à l'amélioration de la preuve.
-5. Échantillonnez la qualité des extrants et consignez les incidents d'IA à l'intérieur des enregistrements normaux de gestion des services.
-6. Revoyez le registre chaque trimestre : retirez les usages défaillants, élargissez ceux qui sont prouvés, publiez la preuve.
-
-```text
-register: use case, owner, data, risk tier
-rules per tier: auto-run, review, sign-off
-capability baseline: accountability, data, tooling, skills, measurement
-weakest element funded first
-evidence: quality samples, incident log, quarterly review
+```oca-lab
+{
+  "id": "itil-l-6-2-aigov-branch",
+  "type": "branch",
+  "title": "Mettre en place une gouvernance de l'IA graduée et vérifier la capacité",
+  "prompt": "Prenez deux décisions de gouvernance successives pour maîtriser le risque IA sans bloquer une valeur commerciale légitime.",
+  "trademark": "Exercice de gouvernance illustratif. ITIL est une marque déposée de PeopleCert. OpenCert Academy n'est ni affilié à PeopleCert ni approuvé par PeopleCert.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "Étape 1 : une équipe a collé des contrats fournisseurs dans un outil public non approuvé et une autre a envoyé des lettres client rédigées par l'IA sans revue. Quel modèle de gouvernance le directeur des risques doit-il instaurer ?",
+      "choices": [
+        {
+          "label": "Créer un registre central des cas d'usage avec des niveaux de risque explicites, des règles de données approuvées, des responsables nommés et des revues de qualité échantillonnées dans les pratiques du système de valeur existant",
+          "outcome": "Gouvernance équilibrée qui permet l'usage",
+          "verdict": "best",
+          "explain": "Les niveaux de risque protègent les données réglementées et les clients tout en laissant avancer les assistances internes à faible risque. Ils évitent l'exposition irréfléchie et les contournements par des outils parallèles.",
+          "next": "g2"
+        },
+        {
+          "label": "Interdire tous les outils d'IA sans échéance jusqu'à la création d'un service autonome qui approuvera manuellement chaque invite",
+          "outcome": "Crée des usages parallèles et bloque la valeur",
+          "verdict": "avoid",
+          "explain": "Une interdiction générale et des approbations centrales au cas par cas poussent les équipes vers des outils personnels non approuvés et empêchent les gains sûrs et vérifiables."
+        }
+      ]
+    },
+    "g2": {
+      "prompt": "Étape 2 : une unité veut étendre son assistant au conseil hypothécaire réglementé dès le mois prochain. L'évaluation de capacité IA selon ITIL montre de bons outils et un leadership engagé, mais des données de faible qualité et aucun échantillonnage de l'exactitude. Que faut-il faire ?",
+      "choices": [
+        {
+          "label": "Autoriser immédiatement l'extension, car les tests du fournisseur annoncent 96 % d'exactitude et la direction soutient le projet",
+          "outcome": "Ignore le maillon de capacité le plus faible",
+          "verdict": "avoid",
+          "explain": "Les chiffres du fournisseur ne remplacent ni la qualité de vos données ni l'échantillonnage de vos résultats. Passer outre des données faibles multiplie les risques réglementaires."
+        },
+        {
+          "label": "Suspendre l'extension au conseil réglementé, financer d'abord l'amélioration des données et l'échantillonnage, puis élargir le périmètre seulement lorsque les preuves en exploitation confirment un fonctionnement sûr",
+          "outcome": "Progression de capacité guidée par les preuves",
+          "verdict": "best",
+          "explain": "Le modèle de capacité IA selon ITIL fait progresser l'adoption en renforçant le maillon évalué le plus faible, qu'il s'agisse des responsabilités, des données, des outils, des compétences ou des mesures, avant d'élargir à des usages plus risqués."
+        }
+      ]
+    }
+  }
+}
 ```
 
-L'exemple de la banque montre la gouvernance comme un facilitateur plutôt qu'un frein. Des règles par niveaux laissent une rédaction à faible risque avancer vite pendant que les usages affectant les clients gagnent de la confiance par une preuve de capacité. L'évaluation de capacité donne la séquence : corrigez l'élément le plus faible, prouvez-le par des échantillons, puis élargissez le périmètre. Cette séquence reflète l'amélioration continue et garde la croissance de l'IA à l'intérieur du système de valeur au lieu de le longer.
+## Utiliser le modèle de capacité IA selon ITIL pour guider l'investissement
 
-| Élément de gouvernance | Décision qu'il contrôle | Preuve qu'il produit |
-|---|---|---|
-| Niveaux de risque et approbations | La surveillance dont chaque cas d'usage a besoin | Décisions de niveau enregistrées par cas d'usage |
-| Évaluation de capacité | La faiblesse à corriger avant le passage à l'échelle | Scores de référence et actions financées |
-| Surveillance et amélioration | Si l'usage de l'IA reste, s'élargit ou s'arrête | Échantillons de qualité et tendances d'incidents |
+Le **modèle de capacité IA selon ITIL** évalue si une unité peut exploiter l'IA de façon sûre dans les flux de valeur réels. Il couvre cinq piliers pratiques :
 
-## Pièges courants
+1. **Leadership et responsabilité** : chaque cas d'usage a-t-il un responsable métier, un niveau de risque et une autorité claire pour le suspendre ou le retirer ?
+2. **Qualité et accès aux données** : les sources d'entraînement et de recherche sont-elles fiables, actuelles, protégées par des contrôles d'accès et exemptes de fuites de données sensibles ?
+3. **Outils contrôlés** : les modèles approuvés sont-ils examinés par la sécurité de l'information et la gestion des fournisseurs, avec journalisation des invites et des réponses ?
+4. **Compétences du personnel** : les équipes savent-elles vérifier un brouillon, repérer une hallucination et signaler un comportement inattendu ?
+5. **Mesure des résultats et du risque** : l'équipe échantillonne-t-elle l'exactitude réelle, le coût des erreurs et l'impact client plutôt que de reprendre les chiffres publicitaires du fournisseur ?
 
-- **Gouverner par slogans.** Des règles sans registres, niveaux et échantillons ne changent rien.
-- **Centraliser chaque approbation.** Une gouvernance goulot pousse les équipes vers des outils non approuvés.
-- **Passer à l'échelle sur les affirmations des fournisseurs.** La preuve de capacité tirée de vos propres données décide du périmètre.
-- **Ignorer l'IA des fournisseurs.** Les fournisseurs de modèles exigent les mêmes contrôles de contrat et de données que tout fournisseur.
-- **Ne jamais retirer un usage défaillant.** L'amélioration continue doit pouvoir arrêter une assistance de l'IA.
+Règle de progression : **le pilier de capacité le plus faible détermine la vitesse d'expansion sûre**, jamais la meilleure démonstration d'outil. Tenez un **registre des cas d'usage IA** vérifiable et revu chaque trimestre. Les responsables élargissent les usages lorsque les preuves tiennent et retirent les assistances dont la qualité ne se maintient pas.
 
-## Points clés de l'examen
+### Revoir chaque trimestre le registre des cas d'usage IA de la banque
 
-- Définissez la gouvernance de l'IA comme responsabilité, politique, contrôle du risque et preuve.
-- Utilisez le modèle de capacité pour trouver l'élément le plus faible avant de passer l'usage de l'IA à l'échelle.
-- Placez les contrôles de l'IA à l'intérieur de la gouvernance, des activités de la chaîne, des pratiques et de l'amélioration.
-- Exigez des registres, des échantillons et des revues comme base de preuve de la confiance.
+```text
+Registre des cas d'usage IA de la banque régionale (revue du T2) :
+- UC-01 Résumé des opérations internes : Faible | Resp. opérations | Exactitude 96 % -> Élargir l'accès
+- UC-02 Vérification des clauses achats : Moyen | Resp. juridique | Point d'accès approuvé -> Surveiller
+- UC-03 Lettres de prêt client : Élevé | Resp. crédit | Approbation humaine obligatoire active
+- UC-04 Conseil hypothécaire : Suspendu | Données faibles, aucun échantillonnage -> Corriger avant extension
+```
 
-## Résumé
+Chaque revue trimestrielle vérifie l'exactitude échantillonnée, le nombre d'incidents et la conformité des données. Les outils peu risqués et performants peuvent s'étendre progressivement. Les propositions à risque élevé, comme UC-04, restent bloquées tant que la qualité des données et les contrôles d'échantillonnage ne sont pas vérifiés.
 
-- le déploiement de la gouvernance de l'IA de la banque Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La gouvernance de l'IA dirige et contrôle l'usage de l'IA** : La gouvernance de l'IA est le système de responsabilités, de politiques, de contrôles de risque et de preuves qui dirige la sélection, le déploiement et la surveillance de l'IA entre les produits et les services.
-- **Le modèle de capacité de l'IA évalue la préparation à passer à l'échelle** : Le modèle de capacité d'IA d'ITIL aide une organisation à juger où sa capacité d'IA est forte ou faible avant d'étendre l'usage de l'IA.
-- **La gouvernance se branche dans le système de valeur** : Les activités de gouvernance de l'IA se répartissent dans le système de valeur.
-- **La preuve garde l'usage de l'IA digne de confiance** : Un usage de l'IA digne de confiance produit une preuve : des inventaires de cas d'usage, des décisions de niveaux de risque, des échantillons d'exactitude, des enregistrements d'incidents pour des échecs de l'IA et des revues périodiques de capacité.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+### Associer les niveaux de risque à des contrôles précis
+
+- **Niveau faible :** brouillons internes, recherche et résumés. Préautorisation sur des points d'accès d'entreprise approuvés, journalisation des invites et échantillonnage mensuel de l'exactitude. Le personnel suit une courte formation de 20 minutes sur le traitement des données.
+- **Niveau moyen :** aide à la décision interne et revue de contrats fournisseurs. La sécurité de l'information vérifie les limites de données, la gestion des fournisseurs examine le contrat et une personne valide le résultat avant son inscription dans un enregistrement officiel.
+- **Niveau élevé :** lettres clients, admissibilité au crédit et conseils hypothécaires réglementés. Exiger l'accord formel du responsable de service, des tests documentés sur les biais et les hallucinations, une approbation humaine avant chaque communication et un retour de secours immédiat si la qualité baisse.
+
+La gradation évite les deux extrêmes. Une interdiction générale pousse des équipes pressées vers des outils personnels non évalués. Le libre-service uniforme peut envoyer des lettres de prêt non vérifiées dans les boîtes de réception des clients.
+
+### Transformer les lacunes de capacité en travaux financés
+
+Lorsque l'évaluation révèle un leadership motivé, mais des données de faible qualité et aucun échantillonnage, la banque finance des travaux d'amélioration continue au lieu d'autoriser un déploiement prématuré. Les responsables de données nettoient et étiquettent les règles hypothécaires. L'équipe Risque définit un jeu de 50 cas de référence. Le support enregistre les erreurs d'assistance IA dans la gestion des incidents. Ce n'est que lorsque l'exactitude interne et la conformité tiennent lors de deux cycles de test que le comité autorise un pilote limité.
+
+### Retirer proprement un cas d'usage IA insuffisant
+
+La gouvernance couvre aussi le retrait ordonné d'une assistance qui n'apporte plus de valeur nette. Si l'échantillonnage hebdomadaire révèle des hallucinations fréquentes, ou si la revue humaine prend plus de temps que l'outil n'en économise, le responsable consigne la décision de retrait dans le registre. Il révoque l'accès au point de terminaison avec la sécurité de l'information, informe les équipes et archive les journaux d'invites selon les règles de conservation. Traiter le retrait comme une étape normale du cycle de vie évite que des essais abandonnés créent des risques silencieux.
+
+### Distinguer les réponses d'examen proches pour itil-6.2
+
+- Rejetez les options qui isolent la gouvernance de l'IA dans un silo ou imposent une interdiction permanente qui encourage les usages parallèles.
+- Préférez une gouvernance intégrée aux pratiques du système de valeur ITIL : gouvernance, gestion des fournisseurs, sécurité de l'information, incidents et problèmes, amélioration continue. Utilisez des niveaux de risque et un registre des cas d'usage.
+- Lors d'une extension, renforcez le pilier évalué le plus faible à partir de preuves internes réelles, et non de chiffres avancés par le fournisseur.
+
+:::predict Prédisez avant de vérifier : pourquoi faut-il encadrer les fournisseurs de modèles d'IA par les pratiques existantes de **gestion des fournisseurs** et de **sécurité de l'information**, plutôt que par des abonnements informels payés par les équipes ?
+Les fournisseurs traitent des données de l'organisation, fixent des engagements de disponibilité et de prix et imposent des obligations de conservation et de conformité. Les pratiques ITIL existantes rendent exécutoires les contrats, les limites de données et les voies de traitement des incidents avant que des informations sensibles n'entrent dans l'outil.
+:::
+
+:::exam-lens Repères pour l'objectif itil-6.2 d'ITIL Foundation (Version 5)
+- La gouvernance de l'IA s'intègre au système de valeur ITIL : politiques dans la gouvernance, exécution dans la chaîne de valeur et les pratiques, revues de qualité dans l'amélioration continue.
+- Utilisez des niveaux de risque et un registre indiquant responsable, données, risque, exactitude échantillonnée et critères de retrait. Évitez l'interdiction générale et les permissions sans contrôle.
+- Évaluez la capacité IA avant l'extension. Repérez et renforcez l'élément le plus faible à partir de preuves internes, jamais à partir d'une démonstration fournisseur seule.
+:::

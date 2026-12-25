@@ -104,7 +104,7 @@ CSA 試験では次の 3 つのリスト フィルターの罠が頻繁に登場
   ],
   "tests": [
     {
-      "name": "Uses AND (^) encoded query priority=1^state!=6^state!=7",
+      "name": "AND (^)区切りのEncoded Query priority=1^state!=6^state!=7を使用",
       "mustMatch": "addEncodedQuery\\(\\s*['\"]priority=1\\^state!=6\\^state!=7['\"]\\s*\\)",
       "okMsg": "正確な AND Encoded Query を確認しました: priority=1 AND state!=6 AND state!=7。",
       "failMsg": "^ (AND) 区切りを使って addEncodedQuery を 'priority=1^state!=6^state!=7' に更新してください。"
@@ -113,8 +113,8 @@ CSA 試験では次の 3 つのリスト フィルターの罠が頻繁に登場
 }
 ```
 
-:::predict Run をクリックする前に予測してください: `priority=1^state!=7^ORassignment_group=Network` が何百件ものクローズ済み優先度 4 インシデントを返してしまうのはなぜでしょうか。
-条件チェーン内で **`^OR`** が緩く結合するため、優先度やクローズ状態にかかわらず `Network` に割り当てられたチケットがすべて条件に一致してしまいます。3 条件すべてに `AND`（`^`）を適用するか、独立した `OR` 分岐を組み合わせるときは明示的な **`^NQ`**（New Query）境界を配置してください。
+:::predict `priority=1^ORstate=7`はどのレコードを返しますか。Priority 4でClosedのIncidentも含まれますか。
+**含まれます。** 条件は「Priority 1、またはstate 7」です。したがってPriority 4でもstate 7のIncidentが一致します。
 :::
 
 :::warning リスト フィルタリングと Condition Builder におけるよくある落とし穴

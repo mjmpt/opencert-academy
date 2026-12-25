@@ -1,98 +1,109 @@
 ---
 id: itil-l-4.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.3]
 lang: fr
 title: "La gouvernance et ses activités habilitantes"
-summary: "Expliquez la gouvernance, son objectif et les activités qui la rendent possible."
+summary: "Expliquer la gouvernance, son objectif et les activités qui la rendent possible."
+origin: ai-draft
+sources:
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Audit de conformité chez un fournisseur régional d'énergie
+Un audit interne chez un fournisseur d'énergie révèle deux années de décisions régionales non coordonnées : les directeurs régionaux ont signé des contrats fournisseurs indépendants, accordé des dérogations ponctuelles à la conservation des données clients et autorisé des changements risqués de facturation le week-end sans visibilité centrale. Chaque équipe régionale a agi avec de bonnes intentions, mais le conseil ne peut pas prouver aux régulateurs qui a accepté le risque global de l'entreprise. Rétablir la **gouvernance** exige une direction claire, des seuils décisionnels explicites et une assurance active sans traîner chaque ticket opérationnel courant devant un comité exécutif.
+:::
 
-Un détaillant d'énergie découvre que des équipes régionales ont approuvé leurs propres contrats fournisseurs, exceptions de conservation de données et changements de système du week-end pendant deux ans. Chaque décision avait un sens localement, pourtant l'organisation ne peut pas répondre qui a accepté le risque total ni si les régulateurs verront une position cohérente. Le conseil demande une gouvernance qui dirige et surveille sans transformer chaque choix opérationnel en article de comité, et les activités habilitantes qui rendent la direction réelle : politiques, droits de décision, revue de performance et preuve d'audit.
+## Évaluer, diriger et surveiller : ce que la gouvernance détient (et ce qu'elle ne détient pas)
 
-## Ce qu'il faut savoir
+La **gouvernance** est le système par lequel une organisation est **dirigée et contrôlée**. Au sein du système de valeur ITIL, la gouvernance s'exerce via trois devoirs essentiels :
+- **Évaluer** : examiner les besoins des parties prenantes, les obligations réglementaires, la stratégie ainsi que les preuves actuelles de performance et de risque.
+- **Diriger** : attribuer les responsabilités, fixer les politiques, définir l'appétit pour le risque et établir des **droits de décision et seuils** clairs.
+- **Surveiller** : suivre la conformité, les résultats de performance et les tendances de dérogation pour vérifier que les politiques fonctionnent réellement en pratique.
 
-### La gouvernance dirige, surveille et rend compte
+Fait crucial, **la gouvernance n'est pas l'exécution opérationnelle quotidienne**. Lorsqu'un conseil de gouvernance tente de microgérer des tickets courants ou d'approuver des changements standard mineurs, les files s'encombrent et les équipes dissimulent le travail hors des canaux officiels. Inversement, lorsque la gouvernance s'efface, les équipes locales accumulent des risques d'entreprise invisibles.
 
-La gouvernance est le moyen par lequel une organisation dirige et contrôle ses activités. Elle fixe une direction alignée sur la stratégie, définit les droits de décision et les limites, surveille la performance et le risque et assure la responsabilité. La gouvernance ne mène pas les opérations quotidiennes, et confondre surveillance et exécution ralentit les deux. L'échec du détaillant est un échec de gouvernance précisément parce que l'exécution locale a continué joyeusement pendant que la direction totale et la responsabilité disparaissaient.
+Voyez pourquoi les deux extrêmes ont échoué chez le fournisseur régional d'énergie :
+- Au cours des deux dernières années, l'absence de seuils clairs au titre de **Diriger** a laissé les responsables régionaux signer des accords fournisseurs non évalués et lever localement des règles de conservation de données clients, créant une responsabilité réglementaire que le conseil ne pouvait même pas inventorier.
+- À l'inverse, réagir en portant chaque achat courant de 500 dollars ou chaque correctif pare-feu standard à l'ordre du jour du conseil exécutif central crée un goulet d'approbation de plusieurs semaines qui pousse les équipes à fractionner les factures ou à travailler officieusement hors système.
 
-Classez la direction, les limites et l'assurance au niveau du conseil comme de la gouvernance. Classez la conduite d'un changement ou la clôture d'un ticket comme de l'exécution à l'intérieur des limites de gouvernance.
+Un exercice efficace d'**évaluer, diriger et surveiller** maintient nets l'orientation stratégique et les bornes de risque au sommet tout en déléguant une exécution opérationnelle rapide à l'intérieur de garde-fous convenus d'avance.
 
-### Les activités habilitantes rendent la gouvernance utilisable
+## Transformer les politiques en réalité opérationnelle par les activités habilitantes et les seuils
 
-La gouvernance fonctionne par des activités habilitantes : définir les structures et les droits de décision, fixer des politiques, planifier et prioriser, surveiller la performance, gérer le risque et assurer la preuve de conformité. Chaque activité a besoin d'un responsable et d'un rythme. La priorisation relie la stratégie à une capacité limitée. La surveillance relie les résultats aux corrections. L'activité de risque et de conformité relie l'appétit aux décisions qui approchent des limites.
+Les politiques ne gouvernent les comportements quotidiens que si elles s'appuient sur des **activités habilitantes** concrètes et des **seuils numériques ou de risque explicites** que chaque équipe peut citer sans appeler un comité :
 
-Dans un scénario, cherchez l'activité habilitante manquante. Des contrats non approuvés pointent vers les droits de décision. Des conclusions surprises pointent vers la surveillance ou des lacunes de preuve.
+| Activité habilitante de gouvernance | Question pratique traitée | Contrôle concret chez le fournisseur d'énergie | Signal d'échec en cas d'absence |
+|---|---|---|---|
+| **Droits de décision et structures** | Qui peut décider aux niveaux régional, central et du conseil ? | Autorité régionale pour changements standard ; validation centrale pour schéma de facturation ; conseil pour exposition réglementaire | Approbations intraçables et contrats contradictoires |
+| **Politiques et seuils de risque** | Où s'arrête l'autonomie locale et où commence l'escalade ? | Plafonds de dépense, durées de conservation, budgets d'erreur et seuils de changement de week-end | Soit goulots universels, soit risque local invisible |
+| **Planification et priorisation** | Quelles demandes reçoivent financements et effectifs limités ? | Classement du portefeuille lié au risque réglementaire et client | Projets locaux favoris privant la conformité obligatoire de ressources |
+| **Surveillance et assurance** | Les limites sont-elles respectées et produisent-elles les effets prévus ? | Revue mensuelle conjointe des résultats, registres de dérogations et preuves d'audit | Échecs imprévus lors d'audits réglementaires |
+| **Apprentissage des politiques et seuils** | Nos garde-fous sont-ils devenus déconnectés du terrain ? | Revues programmées des seuils déclenchées par des motifs répétés de dérogation | Garde-fous obsolètes contournés en silence par les équipes |
 
-### Les seuils rendent la gouvernance opérationnelle
+## Équilibrer liberté et contrôle grâce à l'escalade fondée sur le risque
 
-La gouvernance devient réelle aux seuils : limites de dépenses, niveaux de risque, budgets d'erreurs et déclencheurs d'escalade que tout le monde peut citer sans appeler un comité. Sous le seuil, les équipes agissent et apprennent. Au-dessus, des forums définis décident vite avec la bonne preuve. Les seuils remplacent à la fois la microgestion et l'abdication. L'absence de seuils explique un modèle familier dans les revues : beaucoup de personnes informées, personne d'autorisé, des décisions qui arrivent après le dommage.
-
-Dans les scénarios, cherchez le nombre ou la condition qui force l'escalade. Une gouvernance sans seuils est du commentaire.
-
-### La gouvernance revoit ses propres seuils
-
-Les seuils vieillissent. Une limite de dépenses fixée lorsque les projets étaient petits étouffe des années plus tard le travail normal, alors qu'un seuil de risque écrit avant une nouvelle réglementation autorise un comportement que l'organisation n'accepte plus. Une revue périodique de gouvernance retire les seuils périmés, ajoute ceux qui manquent et vérifie que les parcours d'escalade atteignent toujours des personnes ayant l'autorité de décider. Une gouvernance qui ne se revoit jamais passe de facilitateur à un assemblage archéologique que les équipes contournent.
-
-Programmez les revues de seuils avec la même gravité que les audits. Des garde-fous périmés sont pires que leur absence, car ils prêtent une fausse confiance.
-
-### La gouvernance équilibre liberté et contrôle
-
-Une bonne gouvernance accorde une liberté opérationnelle à l'intérieur de limites explicites et réserve les exceptions aux décideurs responsables. Trop peu de gouvernance produit le modèle du détaillant d'engagements locaux invisibles. Trop de gouvernance produit des files où chaque petit choix attend la bénédiction des seniors. L'équilibre repose sur le risque : le travail courant à l'intérieur de la politique circule librement, les cas limites escaladent avec une preuve et les modèles d'exceptions déclenchent une revue de politique.
-
-Choisissez une escalade fondée sur le risque plutôt qu'une approbation universelle ou une liberté universelle. Les options d'examen récompensent le juste milieu avec des limites nommées et des responsables d'exceptions.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour la réinitialisation de la gouvernance du détaillant et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Concevez la réinitialisation de la gouvernance du détaillant avec des droits de décision, des limites et un rythme d'assurance.
-
-1. Inventoriez les approbations locales existantes et classez chacune selon le risque, le coût et l'exposition réglementaire.
-2. Publiez les droits de décision : ce que les régions décident seules, ce qui exige un consentement central, ce que le conseil réserve.
-3. Fixez des limites de politique pour les contrats, les exceptions de conservation et les changements du week-end, avec des responsables d'exceptions nommés.
-4. Créez une revue mensuelle de performance et de risque qui lit ensemble les résultats, les exceptions et la preuve d'audit.
-5. Acheminez les exceptions répétées vers une revue de politique, afin que les limites apprennent au lieu de seulement bloquer.
-6. Enregistrez chaque décision réservée dans le registre de gouvernance avec sa justification et sa date de revue.
+Une bonne gouvernance donne aux équipes une **autonomie rapide sous le seuil** et une **escalade rapide et documentée au-dessus du seuil** :
+- **Sous le seuil** : le travail courant conforme à la politique avance aussitôt sans attendre de comités supérieurs.
+- **Au-dessus du seuil** : les cas limites remontent vers un propriétaire de dérogation nommé avec justification écrite et date d'expiration.
+- **Dérogations répétées** : lorsqu'une même politique engendre de fréquentes dérogations légitimes, la gouvernance traite ce motif comme un retour pour **revoir et ajuster le seuil lui-même**, au lieu d'imposer des contournements permanents.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+Réorganisation de la gouvernance chez un fournisseur d’énergie :
+- Niveaux de décision : régional (opérations standard) | central (facturation/fournisseur > 50 k$) | conseil (réglementation/données)
+- Règle d’exception : responsable nommé, risque documenté et revue obligatoire de l’expiration sous 90 jours
+- Entretien des seuils : audit semestriel pour retirer les limites obsolètes et ajouter les nouvelles règles réglementaires
 ```
 
-La réinitialisation rétablit la direction sans nationaliser chaque choix. Les régions gardent de la rapidité à l'intérieur des limites publiées. Les exceptions gagnent des responsables et une preuve. Les exceptions répétées enseignent à la politique où le réel a bougé, ce qui garde la gouvernance légitime au lieu de théâtrale.
+### Vérifier par audit si le cadre de gouvernance rétabli fonctionne en pratique
 
-| Élément de gouvernance | Question à laquelle il répond | Échec lorsqu'il manque |
-|---|---|---|
-| Direction | Où allons-nous ? | Les plans locaux dérivent |
-| Droits de décision | Qui peut décider de quoi ? | Approbations intraçables |
-| Limites et politiques | Quelle liberté existe-t-il ? | Accumulation cachée de risque |
-| Surveillance et assurance | Cela fonctionne-t-il légalement ? | Conclusions d'audit surprises |
+Publier une grille décisionnelle à trois niveaux ne prouve pas que la gouvernance est saine. Quatre-vingt-dix jours après l'entrée en vigueur de la réinitialisation chez le fournisseur d'énergie, le responsable de l'assurance interne contrôle quatre preuves opérationnelles :
+1. **Test de clarté des seuils** : interrogez cinq responsables régionaux et vérifiez que chacun cite sans deviner le plafond fournisseur de 50 000 dollars, la limite de validation de facturation le week-end et le circuit d'escalade sur la conservation des données.
+2. **Hygiène du registre des dérogations** : examinez les dérogations actives pour confirmer que chaque entrée porte un propriétaire de risque nommé, un contrôle compensatoire documenté et une date ferme d'expiration à 90 jours, en clôturant ou renouvelant formellement les dérogations échues plutôt que de les reconduire en silence.
+3. **Vitesse sous le seuil** : mesurez le délai des changements régionaux standard courants pour vérifier que la supervision centrale n'a pas ralenti les opérations quotidiennes à faible risque.
+4. **Boucle de retour vers la politique** : vérifiez si une politique a généré cinq dérogations légitimes ou plus sur un trimestre ; dans ce cas, déclenchez une révision du seuil plutôt que de sanctionner les équipes travaillant sous des règles inadaptées.
 
-## Pièges courants
+### Concevoir des paliers décisionnels pratiques pour fournisseurs, facturation et données
 
-- **Confondre gouvernance et opérations.** Une surveillance qui exécute les tâches ralentit l'exécution et brouille la responsabilité.
-- **Tout approuver au centre.** Des files universelles apprennent aux équipes à cacher leurs décisions à la place.
-- **Fixer des limites sans responsables.** Les exceptions sans responsable deviennent la vraie politique en quelques semaines.
-- **Surveiller sans conséquences.** Des revues qui ne changent jamais les limites ni le financement sont du théâtre.
-- **Ignorer les exceptions répétées.** Les modèles signalent une politique que le réel a dépassée.
+Voyez comment le modèle à trois paliers supprime les blocages tout en préservant la responsabilité d'entreprise au quotidien :
+- **Palier régional (autonomie locale rapide)** : approuve les mises à jour tarifaires courantes, les notifications clients standard et les renouvellements fournisseurs sous 50 000 dollars dans le cadre contractuel convenu, gardant le service quotidien réactif sans file centrale.
+- **Palier central (maîtrise du risque interrégional)** : examine les évolutions de schéma de facturation, les contrats fournisseurs multirégionaux au-dessus de 50 000 dollars et les fenêtres de maintenance de week-end comportant un risque de coupure client, garantissant une appréciation cohérente du risque entre régions.
+- **Palier conseil exécutif (risque légal et d'entreprise)** : fixe les normes de conservation des données, arbitre les compromis de conformité réglementaire et examine les tendances semestrielles d'audit plutôt que des tickets courants.
 
-## Points clés de l'examen
+Associer des seuils explicites à une expiration des dérogations à 90 jours ramène les risques à la lumière avant que des raccourcis provisoires ne deviennent des habitudes permanentes sans propriétaire. De plus, suivre quelles politiques produisent des dérogations répétées indique à l'équipe centrale d'assurance où les consignes deviennent irréalistes sous forte charge, permettant d'actualiser délibérément les seuils plutôt que d'éroder la confiance par des contournements silencieux.
 
-- Séparez la direction et la surveillance de gouvernance de l'exécution opérationnelle.
-- Nommez les droits de décision, les limites de politique et les responsables d'exceptions dans les réponses de gouvernance.
-- Utilisez une escalade fondée sur le risque à l'intérieur de limites claires.
-- Bouclez la boucle de la preuve de surveillance à l'apprentissage des politiques.
+### Différencier des options d'examen proches sur itil-4.3
 
-## Résumé
+Les questions d'examen sur la gouvernance testent la frontière entre **direction et supervision** et **exécution quotidienne**, ainsi que l'ajustement des seuils dans le temps :
+- Attribuez la définition de l'appétit pour le risque, des droits de décision, des politiques et de l'assurance conformité à la **gouvernance** (**évaluer, diriger, surveiller**), et attribuez la livraison du travail courant dans ces limites aux équipes opérationnelles.
+- Rejetez les réponses proposant soit une validation par le conseil central pour tout petit changement opérationnel, soit une autonomie locale illimitée sans seuils d'escalade.
+- Préférez les réponses qui associent **paliers d'escalade clairs fondés sur le risque**, **dérogations documentées limitées dans le temps avec propriétaires nommés** et **revues périodiques des politiques et seuils** nourries par les tendances de dérogations.
 
-- la réinitialisation de la gouvernance du détaillant Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **La gouvernance dirige, surveille et rend compte** : La gouvernance est le moyen par lequel une organisation dirige et contrôle ses activités.
-- **Les activités habilitantes rendent la gouvernance utilisable** : La gouvernance fonctionne par des activités habilitantes : définir les structures et les droits de décision, fixer des politiques, planifier et prioriser, surveiller la performance, gérer le risque et assurer la preuve de conformité.
-- **Les seuils rendent la gouvernance opérationnelle** : La gouvernance devient réelle aux seuils : limites de dépenses, niveaux de risque, budgets d'erreurs et déclencheurs d'escalade que tout le monde peut citer sans appeler un comité.
-- **La gouvernance revoit ses propres seuils** : Les seuils vieillissent.
-- **La gouvernance équilibre liberté et contrôle** : Une bonne gouvernance accorde une liberté opérationnelle à l'intérieur de limites explicites et réserve les exceptions aux décideurs responsables.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+:::predict Anticipez avant de vérifier : après qu'un audit a révélé des contrats régionaux non autorisés, un dirigeant propose d'exiger que le conseil central approuve personnellement chaque achat informatique et chaque demande de changement au-dessus de 500 dollars. Pourquoi cela va-t-il à l'encontre des principes de gouvernance ITIL ?
+**Cela confond la supervision de gouvernance avec l'exécution opérationnelle.** Faire passer des décisions courantes à faible risque par un conseil central crée de lourdes files d'attente, ralentit la livraison de valeur et pousse les équipes à contourner les contrôles. Une gouvernance efficace utilise des **seuils fondés sur le risque** offrant une liberté locale dans des bornes nettes tout en réservant la revue centrale aux risques matériels.
+:::
+
+:::warning Modes d'échec de la gouvernance
+- **Confondre supervision et exécution** : les conseils dirigent, fixent des limites et surveillent ; les équipes opérationnelles livrent dans ces limites.
+- **Écrire des politiques sans seuils** : des consignes vagues (« soyez prudents avec les données ») laissent chacun ignorer quand escalader.
+- **Laisser des seuils inchangés pendant des années** : des limites périmées étouffent l'exploitation normale ou laissent passer de nouveaux risques réglementaires.
+- **Ignorer les dérogations répétées** : des dérogations fréquentes signalent une politique obsolète à actualiser, pas de simples rappels à l'ordre plus sévères.
+:::
+
+:::exam-lens Points de décision de l'objectif itil-4.3 d'ITIL Foundation (Version 5)
+- Séparez la **gouvernance** (évaluer, diriger, surveiller, fixer droits de décision et limites) de l'**exécution opérationnelle**.
+- Recherchez l'**escalade fondée sur le risque**, les **seuils explicites** et les **propriétaires de dérogation nommés** plutôt qu'une approbation centrale universelle ou une liberté locale totale.
+- Reconnaissez que la gouvernance doit **surveiller et réviser ses propres seuils** à partir des tendances de dérogations et des preuves d'audit.
+:::

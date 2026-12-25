@@ -63,12 +63,12 @@ Descubrir no se cierra de golpe en el instante en que se aprueba un documento de
 Asimismo, involucre **pronto** a residentes, personal de atención, asesores jurídicos y especialistas en accesibilidad y conserve las evidencias discrepantes en el registro de decisión. Consultar a los grupos afectados *después* de firmar la compra convierte la participación en diseño en un anuncio unilateral.
 
 ```text
-Pre-procurement Discover & Design decision record:
-- Discovery evidence:  12-month permit volumes, failure causes, post-election peak profile
-- Evidence confidence: High on statutory deadlines (legal verified); Medium on online shift rate
-- Design boundaries:   Building, event, and parking permits IN; heritage appeals OUT (phase 2)
-- Prototype proof:     2 hardest permit flows tested with residents, clerks, and screen readers
-- Gate to Acquire:     Named owner, operating model, accessibility pass, and unresolved risks logged
+Registro de decisiones de Discover y Design previo a la adquisición:
+- Evidencias de Discovery: volúmenes de permisos de 12 meses, causas de fallos y perfil de demanda punta tras las elecciones
+- Confianza en la evidencia: alta para los plazos legales (verificados por Legal); media para la tasa de migración a canales online
+- Límites de Design: permisos de construcción, eventos y estacionamiento IN; apelaciones patrimoniales OUT (fase 2)
+- Prueba del prototipo: los 2 flujos de permisos más complejos probados con residentes, funcionarios y lectores de pantalla
+- Puerta hacia Acquire: Service Owner asignado, modelo operativo, aprobación de accesibilidad y riesgos pendientes registrados
 ```
 
 ### Superar la puerta previa a contratación hacia Adquirir y Construir

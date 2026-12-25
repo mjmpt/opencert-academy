@@ -117,12 +117,12 @@ Désigner un **propriétaire de service** comptable sur toutes les étapes garan
 Pour mettre fin aux livraisons improvisées dans l'urgence, le propriétaire de la plateforme établit une carte légère de cycle de vie couvrant chaque flux actif et chaque fournisseur :
 
 ```text
-Transit platform lifecycle governance record:
-- Service Owner:     Passenger Information Service Owner (cross-supplier accountability)
-- Fast loop (weekly): Timetable feeds -> automated schema/rollback check -> Transition -> Live
-- Gated loop (major): Accessibility/supplier contract shifts -> Discover/Design -> full readiness gate
-- Feedback loop:     Support themes + missed-alert logs reviewed bi-weekly into Design backlog
-- Retirement action: Duplicate legacy SMS alert feed scheduled for decommission in Q3 after user notice
+Registre de gouvernance du cycle de vie de la plateforme de transport :
+- Responsable de service : responsable du service d’information voyageurs (redevabilité entre fournisseurs)
+- Boucle rapide (hebdomadaire) : flux d’horaires -> contrôle automatisé du schéma et du retour arrière -> transition -> production
+- Boucle avec jalon (changement majeur) : évolutions d’accessibilité ou de contrat fournisseur -> découvrir/concevoir -> contrôle complet de préparation
+- Boucle de retour : thèmes du support et journaux d’alertes manquées revus toutes les deux semaines et versés au backlog de conception
+- Retrait : flux d’alertes SMS hérité en double à décommissionner au T3 après avis aux utilisateurs
 ```
 
 Chaque revue trimestrielle contrôle deux indicateurs concrets : si les livraisons hebdomadaires d'horaires sont restées dans les garde-fous automatisés sans repli d'urgence, et si les anciens canaux redondants ont réellement fermé dans les délais au lieu de continuer à consommer des redevances fournisseur.
