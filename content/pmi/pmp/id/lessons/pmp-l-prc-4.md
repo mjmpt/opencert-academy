@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-4
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-4]
 lang: id
-title: "Merencanakan dan mengelola sumber daya: definisikan dan rencanakan"
-summary: "Definisikan persyaratan sumber daya dari lingkup dan rencanakan ketersediaan, keterampilan, dan waktu sebelum pekerjaan dimulai."
+title: "Merencanakan dan mengelola sumber daya: definisi dan rencana"
+summary: "Mendefinisikan kebutuhan sumber daya dari lingkup serta merencanakan ketersediaan, keterampilan, dan waktu sebelum pekerjaan dimulai."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah lembaga penyiaran regional memigrasikan layanan siaran (playout) ke fasilitas baru selama sembilan bulan. Lingkup mencantumkan sistem studio, tautan transmisi, dan konversi arsip, tetapi belum ada yang menerjemahkan lingkup itu menjadi kebutuhan personel. Dua departemen mengasumsikan tiga insinyur yang sama tersedia bersamaan. Konversi arsip membutuhkan spesialis yang hanya ada di satu tim yang akan pensiun. Manajer proyek harus mendefinisikan kebutuhan sumber daya per paket kerja, merencanakan keterampilan dan ketersediaan terhadap jadwal, serta menyingkap kekurangan selagi perekrutan atau pengurutan ulang masih mampu mengatasinya.
+:::
 
-Penyiar regional memigrasikan layanan playout ke fasilitas baru selama sembilan bulan. Lingkup mendaftar sistem studio, tautan transmisi, dan konversi arsip, tetapi tidak ada yang menerjemahkan lingkup itu menjadi orang. Dua departemen mengasumsikan tiga insinyur yang sama tersedia. Konversi arsip membutuhkan spesialis yang hanya ada di satu tim pensiun. Manajer proyek (project manager) harus mendefinisikan persyaratan sumber daya per paket pekerjaan, merencanakan keterampilan dan ketersediaan terhadap jadwal, dan mengekspos kekurangan saat perekrutan atau pengurutan masih dapat memperbaikinya.
-
-## Hal yang perlu Anda ketahui
+## Mendefinisikan dan merencanakan sumber daya proyek
 
 ### Definisi sumber daya menerjemahkan lingkup menjadi orang dan sarana
 
-**Definisi sumber daya menerjemahkan lingkup menjadi orang dan sarana**: Perencanaan sumber daya dimulai dengan mengonversi lingkup menjadi persyaratan konkret: peran, keterampilan, jumlah, waktu, dan sumber daya non manusia seperti lisensi, lingkungan, dan peralatan. Konversi arsip menjadi dua arsiparis media selama lima bulan plus throughput penyimpanan per minggu, bukan paragraf dalam dokumen lingkup. Setiap persyaratan terlacak ke paket pekerjaan, agar kekurangan melekat pada hasil alih alih melayang sebagai kecemasan umum. Persyaratan juga menyatakan tingkat kecakapan. Insinyur transmisi yang telah mengomitmenkan dua fasilitas berbeda dari yang telah membayangi komisioning, dan perencanaan yang mengabaikan perbedaan menghasilkan roster percaya diri yang gagal pada kesalahan pertama. Kualitas definisi menentukan apakah pengadaan, perekrutan, dan penjadwalan memiliki sesuatu nyata untuk dikerjakan.
+**Definisi sumber daya menerjemahkan lingkup menjadi orang dan sarana**: Perencanaan sumber daya dimulai dengan mengubah lingkup menjadi kebutuhan konkret: peran, keterampilan, jumlah, waktu, serta sumber daya nonmanusia seperti lisensi, lingkungan, dan peralatan. Konversi arsip menjadi dua pengarsip media selama lima bulan ditambah kapasitas penyimpanan per minggu, bukan sekadar satu paragraf di dokumen lingkup. Setiap kebutuhan tertelusur ke satu paket kerja, sehingga kekurangan menempel pada hasil serahan alih-alih mengambang sebagai kecemasan umum. Kebutuhan juga menyebutkan tingkat kemahiran. Insinyur transmisi yang sudah melakukan komisioning dua fasilitas berbeda dari yang baru pernah mendampingi satu komisioning, dan perencanaan yang mengabaikan perbedaan itu melahirkan daftar jaga optimistis yang gagal pada gangguan pertama. Mutu definisi menentukan apakah pengadaan, perekrutan, dan penjadwalan memiliki dasar nyata untuk bekerja.
 
-Nilailah definisi dari apakah setiap paket pekerjaan mendaftar peran, keterampilan, jumlah, waktu, dan kecakapan terlacak ke lingkup.
+Nilailah definisi dengan memeriksa apakah setiap paket kerja mencantumkan peran, keterampilan, jumlah, waktu, dan kemahiran yang tertelusur ke lingkup.
 
-### Ketersediaan direncanakan terhadap jadwal, bukan diharapkan
+### Ketersediaan direncanakan terhadap jadwal, bukan sekadar diharapkan
 
-**Ketersediaan direncanakan terhadap jadwal, bukan diharapkan**: Sumber daya terencana bertemu kalender dalam rencana sumber daya yang memplot permintaan per minggu terhadap pasokan per orang dan keterampilan. Plot penyiar menunjukkan tiga insinyur yang sama diminta penyesuaian studio dan tautan transmisi pada bulan empat, alokasi berlebih yang pengurutan selesaikan dengan menggeser snagging studio non kritis dua minggu kemudian. Ketersediaan juga memperhitungkan cuti, pelatihan, tugas dukungan, dan tanggal akhir arsiparis pensiun, fakta yang rencana optimistis lewatkan. Di mana permintaan melebihi pasokan, rencana mencatat respons dipilih: urutkan ulang, rekrut, kontrak, atau kurangi lingkup, dengan pemilik keputusan dinamai. Rencana sumber daya yang hanya mendaftar kebutuhan tanpa menghadapi pasokan adalah harapan yang disajikan sebagai tabel.
+**Ketersediaan direncanakan terhadap jadwal, bukan sekadar diharapkan**: Kebutuhan terencana bertemu kalender di dalam rencana sumber daya yang memetakan permintaan per minggu terhadap pasokan berdasarkan nama dan keterampilan. Peta lembaga penyiaran memperlihatkan tiga insinyur yang sama diminta oleh penyiapan studio dan tautan transmisi pada bulan keempat, kelebihan alokasi yang diselesaikan lewat pengurutan dengan menggeser penyempurnaan studio nonkritis dua minggu lebih lambat. Ketersediaan juga memperhitungkan cuti, pelatihan, tugas dukungan, dan tanggal pensiun pengarsip, fakta yang sering dihilangkan rencana optimistis. Ketika permintaan melebihi pasokan, rencana mencatat respons yang dipilih: urutkan ulang, rekrut, kontrak, atau kurangi lingkup, lengkap dengan pemilik keputusannya. Rencana sumber daya yang hanya mendaftar kebutuhan tanpa menghadapkannya dengan pasokan adalah harapan yang disajikan dalam tabel.
 
-Nilailah rencana dari apakah permintaan mingguan diplot terhadap pasokan bernama, dengan alokasi berlebih diselesaikan tertulis.
+Nilailah rencana dengan memeriksa apakah permintaan mingguan dipetakan terhadap pasokan bernama, disertai penyelesaian tertulis atas kelebihan alokasi.
 
 ### Keterampilan dan kapasitas mencakup orang di balik nama
 
-**Keterampilan dan kapasitas mencakup orang di balik nama**: Rencana sumber daya gagal ketika menghitung kepala dan mengabaikan kapabilitas, konteks, dan kontinuitas. Tim arsip membutuhkan arsiparis yang mengetahui keunikan metadata warisan, pengetahuan yang dipegang pasangan pensiun, jadi rencana memasangkan penerus dari bulan satu daripada mengasumsikan kapasitas generik tiba produktif. Perencanaan kapasitas mendiskon ramp up anggota baru, pakar subjek yang membagi waktu antar proyek, dan dependensi orang kunci di mana satu individu menggerbang paket pekerjaan. Manajer mencatat deputi bernama untuk setiap paket tergerbang. Penyesuaian ini tampak pesimistis di samping spreadsheet staf bersih, dan penyesuaian ini tepatnya yang memisahkan rencana yang bertahan bulan tiga dari rencana yang runtuh menjadi narasi overtime heroik.
+**Keterampilan dan kapasitas mencakup orang di balik nama**: Rencana sumber daya gagal ketika menghitung kepala sambil mengabaikan kapabilitas, konteks, dan kesinambungan. Tim arsip membutuhkan pengarsip yang memahami keanehan metadata warisan, pengetahuan yang dipegang oleh pasangan yang akan pensiun, sehingga rencana memasangkan penerus sejak bulan pertama alih-alih berasumsi tenaga umum langsung produktif saat masuk. Perencanaan kapasitas memotong waktu adaptasi personel baru, pakar subjek yang terbagi waktunya di beberapa proyek, dan ketergantungan pada satu orang kunci yang menjaga gerbang paket kerja. Manajer mencatat wakil bernama untuk setiap paket bergerbang. Penyesuaian ini tampak pesimistis di sebelah lembar kerja staf yang rapi, dan justru itulah yang membedakan rencana yang bertahan melewati bulan ketiga dari rencana yang runtuh menjadi kisah lembur heroik.
 
-Nilailah realisme kapasitas dari apakah ramp up, alokasi paruh waktu, dan deputi orang kunci eksplisit.
+Nilailah realisme kapasitas dengan memeriksa apakah masa adaptasi, alokasi paruh waktu, dan wakil personel kunci dinyatakan secara eksplisit.
 
-### Pengadaan awal sumber daya langka melindungi jalur kritis
+### Pengadaan dini sumber daya langka melindungi jalur kritis
 
-**Pengadaan awal sumber daya langka melindungi jalur kritis**: Beberapa sumber daya tidak dapat diperoleh cepat: arsiparis spesialis, lingkungan uji, dan kit transmisi membawa waktu tunggu dihitung dalam bulan. Perencanaan mengidentifikasi item waktu tunggu panjang awal dan memulai akuisisi sebelum tanggal kebutuhan mengikat. Penyiar mengontrak spesialis arsip pada bulan satu untuk mulai bulan lima, memberi periode pemberitahuan waktu berjalan. Tindakan awal juga mencakup mengamankan komitmen internal tertulis dari kepala departemen, karena ketersediaan asumsi menguap ketika insiden operasional bersaing. Rencana sumber daya karena itu berisi tindakan akuisisi dengan pemilik dan tanggal di samping bagan permintaan, mengubah staf dari kejutan berulang menjadi pengadaan terkelola dengan waktu tunggu dihormati.
+**Pengadaan dini sumber daya langka melindungi jalur kritis**: Sebagian sumber daya tidak dapat diperoleh cepat: pengarsip spesialis, lingkungan pengujian, dan perangkat transmisi memiliki waktu tunggu berbulan-bulan. Perencanaan mengidentifikasi butir berwaktu tunggu panjang sejak dini dan memulai perolehan sebelum tanggal kebutuhan mendesak. Lembaga penyiaran mengontrak spesialis arsip pada bulan pertama untuk mulai bertugas bulan kelima, memberi waktu bagi masa pemberitahuan kerja mereka. Tindakan dini juga mencakup mengamankan komitmen internal tertulis dari kepala departemen, sebab ketersediaan asumsi langsung menguap saat insiden operasional berebut tenaga. Rencana sumber daya karenanya memuat tindakan perolehan berpemilik dan bertanggal di samping grafik permintaan, mengubah pemenuhan staf dari kejutan berulang menjadi pengadaan terkelola yang menghormati waktu tunggu.
 
-Nilailah perencanaan awal dari apakah sumber daya waktu tunggu panjang menunjukkan tindakan akuisisi dimulai sebelum tanggal kebutuhannya.
+Nilailah perencanaan dini dengan memeriksa apakah sumber daya berwaktu tunggu panjang memiliki tindakan perolehan yang dimulai sebelum tanggal kebutuhannya.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk rencana sumber daya dengan plot permintaan dan tindakan akuisisi serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Mencocokkan keterampilan, kapasitas, dan peralatan
 
-Definisikan dan rencanakan sumber daya untuk migrasi playout penyiar di ketiga aliran kerja.
+Definisikan dan rencanakan sumber daya bagi migrasi siaran lembaga penyiaran di ketiga alur kerjanya.
 
-1. Terjemahkan setiap paket pekerjaan menjadi peran, keterampilan, jumlah, waktu, kecakapan, dan kebutuhan peralatan.
-2. Plot permintaan mingguan terhadap pasokan bernama, termasuk cuti, tugas dukungan, dan tanggal pensiun.
-3. Selesaikan alokasi berlebih dengan keputusan urutkan ulang, rekrut, kontrak, atau kurangi lingkup tercatat dengan pemilik.
-4. Diskon kapasitas untuk ramp up dan alokasi paruh waktu, dan namai deputi untuk setiap paket tergerbang.
-5. Mulai tindakan akuisisi untuk spesialis dan peralatan waktu tunggu panjang, dengan tanggal kontrak mendahului tanggal kebutuhan.
-6. Peroleh komitmen ketersediaan tertulis dari kepala departemen untuk setiap sumber daya internal bernama.
+1. Terjemahkan tiap paket kerja menjadi peran, keterampilan, jumlah, waktu, kemahiran, dan kebutuhan peralatan.
+2. Petakan permintaan mingguan terhadap pasokan bernama, mencakup cuti, tugas dukungan, dan tanggal pensiun.
+3. Selesaikan kelebihan alokasi melalui keputusan urutkan ulang, rekrut, kontrak, atau kurangi lingkup yang dicatat beserta pemiliknya.
+4. Kurangi kapasitas untuk masa adaptasi dan alokasi parsial, lalu tunjuk wakil bagi tiap paket bergerbang.
+5. Mulai tindakan perolehan bagi spesialis dan peralatan berwaktu tunggu panjang dengan tanggal kontrak mendahului tanggal kebutuhan.
+6. Dapatkan komitmen ketersediaan tertulis dari kepala departemen untuk setiap sumber daya internal bernama.
 
 ```text
 resource plan (extract, month 4 peak)
@@ -58,34 +73,45 @@ archive: 2 specialists contracted month 1, start month 5, successors paired from
 deputy named: transmission commissioning, deputy starts month 2
 ```
 
-Ekstrak mengubah tabrakan tersembunyi menjadi keputusan bertanggal. Mengurutkan snagging kemudian melindungi tonggak transmisi, yang membawa konsekuensi regulasi. Mengontrak arsiparis empat bulan sebelumnya menghormati pemberitahuan dan kendala pemberi pemberitahuan mereka, sedangkan memasangkan penerus dari bulan satu mentransfer pengetahuan pensiun sebelum pergi. Deputi bernama mengakhiri titik kegagalan tunggal yang disembunyikan rencana headcount.
+Kutipan tersebut mengubah tabrakan tersembunyi menjadi keputusan bertanggal. Menggeser penyempurnaan studio lebih belakangan melindungi milestone transmisi yang membawa konsekuensi regulasi. Mengontrak pengarsip empat bulan di muka menghormati masa pemberitahuan pengunduran diri mereka, sementara memasangkan penerus sejak bulan pertama memindahkan pengetahuan sebelum senior pergi. Wakil bernama mengakhiri titik kegagalan tunggal yang disembunyikan oleh rencana hitungan kepala.
 
 | Risiko sumber daya | Sinyal rencana | Tindakan |
 |---|---|---|
-| Alokasi berlebih | Nama sama dua kali pada minggu puncak | Urutkan ulang satu aliran |
-| Keterampilan waktu tunggu panjang | Butuh bulan 5, pemberitahuan 3 bulan | Kontrak bulan 1 |
-| Gerbang orang kunci | Satu komisioner dinamai | Deputi dari bulan 2 |
+| Kelebihan alokasi | Nama yang sama muncul ganda di minggu puncak | Urutkan ulang satu alur |
+| Keahlian waktu tunggu panjang | Butuh bulan 5, pemberitahuan 3 bulan | Kontrak pada bulan 1 |
+| Gerbang personel kunci | Satu petugas komisioning bernama | Wakil sejak bulan 2 |
 
-## Kesalahan umum
+## Waspadai jebakan pengiriman berikut
 
-- **Lingkup tanpa translasi sumber daya.** Paragraf tidak dapat diroster, direkrut, atau diurutkan terhadap kalender.
-- **Menghitung kepala mengabaikan kecakapan.** Roster percaya diri gagal pada kesalahan nyata pertama.
-- **Mengasumsikan ketersediaan penuh.** Cuti, pekerjaan dukungan, dan pensiun mengonsumsi kapasitas yang tidak diplot siapa pun.
-- **Tanpa deputi untuk pekerjaan tergerbang.** Satu absen menghentikan paket yang diperlakukan jadwal sebagai tak terhentikan.
-- **Akuisisi terlambat.** Spesialis yang dipesan pada tanggal kebutuhan tiba satu periode pemberitahuan terlambat.
+- **Lingkup tanpa terjemahan sumber daya.** Paragraf tidak dapat dijadwalkan jaga, direkrut, atau diurutkan terhadap kalender.
+- **Menghitung kepala mengabaikan kemahiran.** Daftar jaga optimistis gagal pada gangguan nyata pertama.
+- **Mengasumsikan ketersediaan penuh.** Cuti, pekerjaan dukungan, dan pensiun menyedot kapasitas yang tidak pernah dipetakan.
+- **Tanpa wakil untuk pekerjaan bergerbang.** Satu ketidakhadiran menghentikan paket yang dianggap jadwal tak terhentikan.
+- **Perolehan terlambat.** Spesialis yang dipesan tepat di tanggal kebutuhan tiba terlambat sepanjang masa pemberitahuan.
 
-## Fokus ujian
+:::predict Sebuah rencana proyek mengasumsikan ketersediaan 100% dari dua insinyur keamanan cloud bersama yang juga memikul tugas siaga produksi. Apa yang terjadi pada minggu ketiga?
+Keterlambatan jadwal parah dan kelelahan tim. Modelkan **kapasitas produktif yang realistis** (memperhitungkan dukungan operasional rutin, rapat, cuti, dan kurva belajar) serta konfirmasikan komitmen langsung dengan manajer fungsional sebelum mengunci baseline.
+:::
 
-- Terjemahkan lingkup menjadi persyaratan terlacak: peran, keterampilan, jumlah, waktu, kecakapan.
-- Plot permintaan terhadap pasokan bernama per minggu dan selesaikan alokasi berlebih tertulis.
-- Diskon untuk ramp up dan alokasi paruh, dan beri deputi setiap paket tergerbang.
-- Mulai akuisisi waktu tunggu panjang awal dan amankan komitmen ketersediaan tertulis.
+:::warning Rencanakan sumber daya nonmanusia berdampingan dengan manusia
+Lingkungan pengujian yang belum ada, kuota komputasi GPU, perangkat keras khusus, atau lisensi API AI menghentikan tim sama parahnya dengan kekurangan staf. Lacak sumber daya fisik, digital, dan vendor di dalam rencana sumber daya yang sama.
+:::
 
-## Ringkasan
+### Memperhitungkan masa adaptasi dan keberlanjutan ke dalam rencana
 
-- Definisi sumber daya menerjemahkan lingkup menjadi orang dan sarana: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Ketersediaan direncanakan terhadap jadwal, bukan diharapkan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Keterampilan dan kapasitas mencakup orang di balik nama: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Pengadaan awal sumber daya langka melindungi jalur kritis: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan rencana sumber daya dengan plot permintaan dan tindakan akuisisi dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Anggota tim baru dan spesialis eksternal membutuhkan waktu onboarding sebelum mencapai produktivitas penuh, dan infrastruktur terdistribusi atau padat energi (seperti klaster pelatihan AI) membawa pertukaran biaya serta keberlanjutan nyata. Masukkan kurva adaptasi realistis, hari libur, dan waktu tunggu nonmanusia ke dalam rencana sumber daya baseline sejak awal.
+
+### Setujui rencana sumber daya bulan keempat dari bukti tabrakan
+
+Manajer program harus menyelesaikan tabrakan minggu ke-15 hingga ke-20 sebelum baseline memperlakukan tiga insinyur yang sama seolah tersedia bagi penyiapan studio dan tautan transmisi sekaligus. Keputusan dalam kutipan rencana sumber daya adalah memindahkan penyempurnaan studio ke minggu ke-21 dan ke-22, membiarkan para insinyur tetap pada komisioning transmisi karena membawa konsekuensi regulasi. Manajer program memegang keputusan urutan tersebut dan memastikan bersama kedua kepala departemen bahwa penugasan revisi itu merupakan komitmen nyata, bukan reservasi di lembar kerja. Pimpinan studio memegang tanggal penyempurnaan yang digeser; pimpinan transmisi memegang pemeriksaan kesiapan komisioning dan memastikan permintaan bulan keempat tidak berubah.
+
+Pekerjaan arsip memiliki batasan berbeda. Dua spesialis dikontrak pada bulan pertama untuk mulai bulan kelima, dan penerus sudah berpasangan dengan mereka sejak bulan pertama. Manajer arsip memegang log transfer mingguan dan memverifikasi bahwa tiap penerus mampu menuntaskan tugas konversi representatif dengan aturan metadata warisan. Manajer pengiriman melacak tanggal pemberitahuan spesialis terhadap tanggal kebutuhan paket kerja. Jika penerus belum mampu menuntaskan tugas tanpa bantuan sebelum spesialis pergi, manajer mengangkat risiko pengetahuan residual dan mengusulkan perpanjangan bernama atau mitigasi disetujui lainnya alih-alih menghitung peran tersebut sudah tertutup.
+
+Rencana baru diterima untuk tinjauan jadwal berikutnya setelah grafik permintaan mingguan memperlihatkan nol pemesanan ganda pada minggu ke-15 hingga ke-22, alokasi dukungan serta cuti ketiga insinyur sudah dimasukkan, ketersediaan spesialis arsip terkonfirmasi, dan seorang wakil sudah ditunjuk untuk komisioning transmisi. Buktinya mencakup komitmen tertulis manajer fungsional, histogram sumber daya, urutan studio revisi, dan catatan latihan arsip. Manajer meninjau rencana setiap minggu selama periode puncak dan mengeskalasi konflik insiden atau cuti baru selagi opsi pengurutan ulang masih tersedia. Daftar nama saja bukanlah bukti bahwa sumber daya tersedia pada kemahiran dan tanggal yang dibutuhkan.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menerjemahkan lingkup menjadi kebutuhan tertelusur: peran, keterampilan, jumlah, waktu, kemahiran.
+- Memetakan permintaan terhadap pasokan bernama per minggu dan menyelesaikan kelebihan alokasi secara tertulis.
+- Mengurangi kapasitas untuk adaptasi dan alokasi parsial, serta menunjuk wakil di tiap paket bergerbang.
+- Memulai perolehan berwaktu tunggu panjang sejak dini dan mengamankan komitmen ketersediaan tertulis.
+:::

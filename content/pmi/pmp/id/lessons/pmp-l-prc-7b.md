@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-7b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-7]
 lang: id
 title: "Merencanakan dan mengoptimalkan kualitas: biaya, kepatuhan, dan perbaikan"
-summary: "Kelola biaya kualitas, pastikan kepatuhan regulasi, dan dorong perbaikan berkelanjutan dari peninjauan."
+summary: "Mengelola biaya kualitas, memastikan kepatuhan regulasi, dan mendorong perbaikan berkelanjutan dari tinjauan."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%", "Business Environment 26%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Satu tahun setelah peluncuran ulang dasbor, pimpinan kualitas meninjau buku besar biaya. Tinjauan pencegahan dan pengujian penilaian berbiaya 50.000 per tahun. Kegagalan internal yang tertangkap sebelum rilis berbiaya 45.000 dalam pengerjaan ulang. Kegagalan eksternal yang mencapai rumah sakit berbiaya 60.000 dalam dukungan, kredit layanan, dan satu sanksi kontrak. Audit regulator juga menemukan catatan kalibrasi lengkap tetapi riwayat perubahan diarsipkan dalam utas surel, bukan di dalam sistem terkendali. Pimpinan harus mengelola biaya kualitas sebagai masalah optimasi, menutup celah pengarsipan kepatuhan, dan mengubah tinjauan kualitas menjadi perbaikan yang menekan total biaya alih-alih menambah bobot proses.
+:::
 
-Satu tahun setelah peluncuran ulang dasbor, pemimpin kualitas meninjau buku besar biaya. Peninjauan pencegahan dan pengujian penilaian menelan biaya 50000 setiap tahun. Kegagalan internal yang tertangkap sebelum rilis menelan biaya 45000 dalam pengerjaan ulang. Kegagalan eksternal yang mencapai rumah sakit menelan biaya 60000 dalam dukungan, kredit, dan satu penalti kontrak. Audit regulator juga menemukan catatan kalibrasi lengkap tetapi riwayat perubahan diajukan dalam utas surel bukan sistem terkendali. Pemimpin harus mengelola biaya kualitas sebagai masalah optimisasi, menutup celah pengajuan kepatuhan, dan mengubah peninjauan kualitas menjadi perbaikan yang mengurangi total biaya bukan menambah bobot proses.
+## Biaya kualitas, kepatuhan, dan perbaikan
 
-## Hal yang perlu Anda ketahui
+### Biaya kualitas menjadikan optimasi persoalan angka
 
-### Biaya kualitas membuat optimisasi menjadi masalah angka
+**Biaya kualitas menjadikan optimasi persoalan angka**: Biaya kualitas (cost of quality) menjumlahkan biaya pencegahan, penilaian, kegagalan internal, dan kegagalan eksternal agar belanja kualitas dapat dioptimalkan alih-alih sekadar diperdebatkan. Buku besar dasbor mencatat pencegahan 20.000, penilaian 30.000, kegagalan internal 45.000, kegagalan eksternal 60.000, dengan total 155.000 per tahun. Kegagalan eksternal mendominasi, menandakan kurangnya investasi pada pencegahan dan penilaian meskipun biayanya terlihat langsung. Mengalihkan 15.000 ke tinjauan desain dan uji rekonstruksi otomatis secara masuk akal memangkas kegagalan internal dan eksternal lebih besar daripada biaya pergeseran tersebut. Aturan optimasinya bersifat marjinal: belanjakan satuan berikutnya di titik yang menurunkan total biaya paling besar, dan berhenti ketika tambahan biaya pencegahan melampaui biaya kegagalan yang disingkirkannya. Tanpa buku besar, debat kualitas hanya bertukar anekdot sementara kategori termahal bersembunyi.
 
-**Biaya kualitas membuat optimisasi menjadi masalah angka**: Biaya kualitas (cost of quality) menjumlahkan biaya pencegahan, penilaian, kegagalan internal, dan kegagalan eksternal agar belanja kualitas dapat dioptimalkan bukan diperdebatkan. Buku besar dasbor terbaca pencegahan 20000, penilaian 30000, kegagalan internal 45000, kegagalan eksternal 60000, total 155000 setiap tahun. Kegagalan eksternal mendominasi, yang menandakan investasi kurang pada pencegahan dan penilaian meski biayanya terlihat. Menggeser 15000 ke peninjauan desain dan pengujian rekonstruksi otomatis secara masuk akal memotong kegagalan internal dan eksternal lebih daripada biaya geseran. Aturan optimisasi bersifat marginal: belanjakan unit berikutnya di tempat ia mengurangi total biaya paling banyak, dan berhenti ketika pencegahan lebih lanjut menelan biaya melebihi kegagalan yang dihilangkannya. Tanpa buku besar, debat kualitas menukar anekdot sementara kategori mahal bersembunyi.
-
-Nilailah biaya kualitas dari apakah keempat kategori dijumlahkan dan belanja berikutnya mengikuti pengurangan marginal.
+Nilailah biaya kualitas dengan memeriksa apakah keempat kategori dijumlahkan dan belanja berikutnya mengikuti penurunan marjinal.
 
 ### Keberlanjutan masuk ke gambaran biaya kualitas
 
-**Keberlanjutan masuk ke gambaran biaya kualitas**: Biaya kualitas mencakup konsekuensi limbah dan pengerjaan ulang melampaui faktur. Rilis tertolak membakar waktu klinisi rumah sakit, jalan instrumen berulang mengonsumsi reagen, dan siklus patch darurat membawa risiko insiden. Peninjauan kualitas dasbor karena itu mencatat efek keberlanjutan di samping uang: jalan ulang dihindari, energi dari siklus pembangunan ulang dicegah, dan jam klinisi dikembalikan. Entri ini memperkuat kasus pencegahan yang diremehkan biaya lisensi murni, karena peninjauan desain yang mencegah satu penolakan rumah sakit menghemat jam klinisi di sembilan situs. Keberlanjutan juga membentuk pilihan alat, memfavoritkan pemeriksaan otomatis yang berjalan murah daripada siklus manual yang berulang kali membakar waktu spesialis langka. Kualitas teroptimisasi melindungi pasien, anggaran, dan kapasitas staf bersama.
+**Keberlanjutan masuk ke gambaran biaya kualitas**: Biaya kualitas mencakup pemborosan dan konsekuensi pengerjaan ulang melampaui nilai faktur. Rilis yang ditolak membakar waktu klinisi rumah sakit, pengujian instrumen ulang mengonsumsi reagen, dan siklus tambalan darurat membawa risiko insiden. Tinjauan kualitas dasbor karena itu mencatat efek keberlanjutan di samping uang: pengujian ulang yang terhindarkan, energi dari siklus bangun ulang yang dicegah, dan jam kerja klinisi yang kembali produktif. Entri tersebut memperkuat argumen pencegahan yang diremehkan jika hanya melihat biaya lisensi, karena satu tinjauan desain yang mencegah satu penolakan rumah sakit menghemat jam kerja klinisi di sembilan lokasi. Keberlanjutan juga membentuk pilihan alat, mengutamakan pemeriksaan otomatis yang berjalan hemat alih-alih siklus manual yang terus menyedot waktu spesialis langka. Kualitas yang dioptimalkan melindungi pasien, anggaran, dan kapasitas staf sekaligus.
 
-Nilailah integrasi keberlanjutan dari apakah limbah dihindari dan jam muncul di samping uang dalam buku besar kualitas.
+Nilailah integrasi keberlanjutan dengan memeriksa apakah pemborosan dan jam kerja yang terhindarkan tampil berdampingan dengan uang di dalam buku besar kualitas.
 
 ### Kepatuhan regulasi membutuhkan bukti terkendali, bukan surel
 
-**Kepatuhan regulasi membutuhkan bukti terkendali, bukan surel**: Kepatuhan gagal diam diam ketika bukti hidup di tempat tak terkendali. Catatan kalibrasi lengkap secara substansi, namun riwayat perubahan berada dalam utas surel yang tidak dapat diandalkan auditor sebagai catatan terkendali. Pola korektif bersifat sistemik: definisikan lokasi terkendali per jenis catatan, migrasikan riwayat berbasis utas, batasi hak edit, dan tambahkan pemeriksaan pengajuan ke gerbang rilis. Peninjauan kepatuhan lalu menyampel sistem terkendali langsung. Ini bukan birokrasi sebagai tujuan sendiri. Dalam domain teregulasi catatan adalah bagian dari produk, karena rumah sakit dan regulator bertindak atas riwayat sebanyak atas bacaan saat ini. Disiplin pengajuan saat rilis mencegah temuan audit yang tidak dapat diimbangi rekayasa benar mana pun.
+**Kepatuhan regulasi membutuhkan bukti terkendali, bukan surel**: Kepatuhan gagal diam-diam ketika bukti berada di tempat yang tidak terkendali. Catatan kalibrasi lengkap secara substansi, namun riwayat perubahan tersimpan di utas surel yang tidak dapat diandalkan auditor sebagai catatan terkendali. Pola perbaikannya bersifat sistemik: tetapkan lokasi terkendali per jenis catatan, migrasikan riwayat dari utas surel, batasi hak penyuntingan, dan tambahkan pemeriksaan pengarsipan ke gerbang rilis. Tinjauan kepatuhan lalu mengambil sampel langsung dari sistem terkendali. Ini bukan birokrasi demi bentuk belaka. Di domain teregulasi, catatan adalah bagian dari produk karena rumah sakit dan regulator bertindak berdasarkan riwayat sama pentingnya dengan angka pembacaan terkini. Disiplin pengarsipan saat rilis mencegah temuan audit yang tidak dapat ditebus oleh rekayasa sebaik apa pun.
 
-Nilailah kepatuhan dari apakah auditor dapat menyampel catatan terkendali langsung tanpa meminta ekspor surel.
+Nilailah kepatuhan dengan memeriksa apakah auditor dapat mengambil sampel catatan terkendali secara langsung tanpa meminta ekspor surel.
 
-### Perbaikan berkelanjutan berasal dari bukti peninjauan
+### Perbaikan berkelanjutan lahir dari bukti tinjauan
 
-**Perbaikan berkelanjutan berasal dari bukti peninjauan**: Peninjauan kualitas berkelanjutan menghasilkan perbaikan ketika temuan berubah menjadi perubahan dimiliki dengan efek biaya ekspektasi. Peninjauan dasbor menghasilkan tiga perbaikan: pemeriksaan konvensi flag otomatis dalam pipeline pembangunan, pemeriksaan pengajuan kalibrasi di gerbang rilis, dan panduan staf penyelesaian dari bukti bagan kontrol. Setiap perbaikan menyatakan kategori kegagalan yang diserangnya dan baris buku besar yang harus dikuranginya tahun depan. Disiplin perbaikan juga memensiunkan alat yang berhenti menghasilkan biayanya. Meninjau sistem kualitas itu sendiri, setiap tahun, menjaga proses proporsional saat pola kegagalan bergeser. Optimisasi kualitas karena itu adalah loop: ukur biaya, perbaiki proses penyebab biaya dominan, ukur ulang.
+**Perbaikan berkelanjutan lahir dari bukti tinjauan**: Tinjauan kualitas berkelanjutan melahirkan perbaikan ketika temuan berubah menjadi perubahan berpemilik dengan efek biaya yang diharapkan. Tinjauan dasbor menghasilkan tiga perbaikan: pemeriksaan konvensi penanda otomatis di jalur pembangunan, pemeriksaan pengarsipan kalibrasi di gerbang rilis, dan panduan penempatan staf waktu penyelesaian dari bukti bagan kendali. Tiap perbaikan menyatakan kategori kegagalan yang diserangnya dan pos buku besar yang harus turun tahun depan. Disiplin perbaikan juga memensiunkan alat yang tidak lagi sebanding dengan biayanya. Meninjau sistem kualitas itu sendiri setiap tahun menjaga proses tetap proporsional saat pola kegagalan bergeser. Optimasi kualitas karenanya adalah sebuah lingkaran: ukur biaya, perbaiki proses penyebab biaya dominan, lalu ukur ulang.
 
-Nilailah perbaikan dari apakah temuan peninjauan menjadi perubahan dimiliki menargetkan kategori biaya bernama.
+Nilailah perbaikan dengan memeriksa apakah temuan tinjauan menjadi perubahan berpemilik yang menyasar kategori biaya bernama.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk buku besar biaya kualitas dan tindakan perbaikan serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Menimbang pencegahan terhadap biaya kegagalan
 
-Optimalkan biaya kualitas dasbor, tutup celah pengajuan kepatuhan, dan ubah peninjauan menjadi tindakan perbaikan.
+Optimalkan biaya kualitas dasbor, tutup celah pengarsipan kepatuhan, dan ubah tinjauan menjadi tindakan perbaikan.
 
-1. Jumlahkan biaya kualitas per kategori dan identifikasi biaya kegagalan dominan yang mendorong total.
-2. Geser belanja menuju pencegahan dan penilaian di mana pengurangan kegagalan marginal melebihi biaya tambahan.
-3. Tambahkan limbah pengerjaan ulang, jalan ulang, dan jam klinisi ke buku besar kualitas di samping biaya uang.
-4. Pindahkan riwayat perubahan ke sistem terkendali dengan hak edit dan pemeriksaan pengajuan gerbang rilis.
-5. Ubah temuan peninjauan menjadi perbaikan dimiliki, masing masing menargetkan kategori biaya bernama.
-6. Ukur ulang buku besar kuartal berikutnya dan pensiunkan aktivitas kualitas yang tidak lagi membayar dirinya.
+1. Jumlahkan biaya kualitas per kategori lalu identifikasi biaya kegagalan dominan yang menggerakkan totalnya.
+2. Geser belanja ke pencegahan dan penilaian di titik penurunan marjinal kegagalan melampaui biaya tambahannya.
+3. Tambahkan pemborosan pengerjaan ulang, pengulangan uji, dan jam klinisi ke buku besar kualitas di samping biaya uang.
+4. Pindahkan riwayat perubahan ke sistem terkendali lengkap dengan pembatasan hak sunting dan pemeriksaan pengarsipan gerbang rilis.
+5. Ubah temuan tinjauan menjadi perbaikan berpemilik yang masing-masing menyasar kategori biaya bernama.
+6. Ukur ulang buku besar kuartal depan lalu pensiunkan aktivitas kualitas yang tidak lagi memberi nilai sepadan.
 
 ```text
 cost of quality ledger (extract, annual)
@@ -58,34 +73,43 @@ sustainability: avoided repeat runs and clinician hours logged per release
 compliance: change history migrated, gate filing check live
 ```
 
-Buku besar membuat argumen optimisasi menjadi aritmetika bukan retorika. Kegagalan eksternal enam puluh ribu terhadap lima puluh ribu pencegahan dan penilaian membuktikan keseimbangan saat ini membeli kegagalan mahal. Geseran lima belas ribu dibenarkan oleh kategori yang diserangnya, dan pengukuran ulang kuartal berikutnya akan menguji klaim itu. Memigrasikan riwayat perubahan menutup temuan audit pada akar sistemiknya bukan dengan meminta maaf atas pengajuan surel.
+Buku besar menjadikan argumen optimasi berbasis aritmetika alih-alih retorika. Kegagalan eksternal enam puluh ribu berbanding lima puluh ribu pencegahan dan penilaian membuktikan perimbangan saat ini membeli kegagalan dengan harga mahal. Pergeseran lima belas ribu dibenarkan oleh kategori yang diserangnya, dan pengukuran ulang kuartal depan akan menguji klaim tersebut. Memigrasikan riwayat perubahan menutup temuan audit pada akar sistemiknya alih-alih sekadar meminta maaf atas pengarsipan di surel.
 
-| Kategori | Biaya | Sinyal optimisasi |
+| Kategori | Biaya | Sinyal optimasi |
 |---|---|---|
-| Pencegahan plus penilaian | 50000 | Kurang didanai vs kegagalan |
-| Kegagalan internal | 45000 | Pengerjaan ulang masih tinggi |
-| Kegagalan eksternal | 60000 | Dominan, serang pertama |
+| Pencegahan plus penilaian | 50.000 | Kurang didanai vs kegagalan |
+| Kegagalan internal | 45.000 | Pengerjaan ulang masih tinggi |
+| Kegagalan eksternal | 60.000 | Dominan, serang lebih dulu |
 
-## Kesalahan umum
+## Titik kegagalan rencana proyek
 
 - **Berdebat kualitas tanpa buku besar.** Anekdot melindungi aktivitas favorit sementara biaya dominan bersembunyi.
-- **Lebih banyak pencegahan di mana mana.** Belanja melampaui manfaat marginal menaikkan total biaya sambil terasa berbudi.
-- **Kepatuhan melalui surel.** Substansi benar di tempat tak terkendali tetap gagal keandalan audit.
-- **Peninjauan yang mengarsipkan temuan.** Keluaran peninjauan tak terkonversi adalah teater perbaikan dengan menit terlampir.
-- **Mengabaikan biaya limbah.** Jam pengerjaan ulang dan jalan ulang milik ekonomi kualitas.
+- **Menambah pencegahan di mana saja.** Belanja melampaui manfaat marjinal menaikkan total biaya meski terasa mulia.
+- **Kepatuhan lewat surel.** Substansi benar di tempat tak terkendali tetap gagal diandalkan audit.
+- **Tinjauan sekadar mengarsip temuan.** Keluaran tinjauan yang tidak ditindaklanjuti adalah formalitas perbaikan beserta notulennya.
+- **Mengabaikan biaya pemborosan.** Jam pengerjaan ulang dan pengulangan pengujian termasuk dalam ekonomi kualitas.
 
-## Fokus ujian
+:::predict Keuangan mempertanyakan mengapa proyek menganggarkan waktu ekstra untuk pengujian otomatis, tinjauan sejawat, dan pemeriksaan bias AI sebelum peluncuran. Bagaimana Cost of Quality (COQ) membenarkannya?
+Biaya pencegahan dan penilaian (cost of conformance) jauh lebih rendah daripada **biaya kegagalan** internal maupun eksternal (pengerjaan ulang, gangguan produksi, denda regulasi, kehilangan pelanggan, dan kerusakan reputasi) yang muncul ketika cacat lolos.
+:::
 
-- Jumlahkan keempat kategori biaya kualitas dan optimalkan pada margin.
-- Sertakan limbah, pengerjaan ulang, dan waktu klinisi dalam biaya kualitas, dengan efek keberlanjutan dinyatakan.
-- Pegang bukti kepatuhan dalam sistem terkendali yang disampel auditor langsung.
-- Ubah temuan peninjauan menjadi perbaikan dimiliki menargetkan kategori biaya bernama, lalu ukur ulang.
+:::warning Verifikasi kepatuhan berdampingan dengan cacat produk
+Suatu hasil serahan dapat lulus setiap uji fungsional namun gagal memenuhi standar aksesibilitas, privasi, atau keberlanjutan. Cantumkan kriteria kepatuhan secara eksplisit di dalam daftar periksa dan audit kualitas.
+:::
 
-## Ringkasan
+### Menyeimbangkan anggaran pencegahan dengan paparan risiko
 
-- Biaya kualitas membuat optimisasi menjadi masalah angka: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Keberlanjutan masuk ke gambaran biaya kualitas: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kepatuhan regulasi membutuhkan bukti terkendali, bukan surel: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Perbaikan berkelanjutan berasal dari bukti peninjauan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan buku besar biaya kualitas dan tindakan perbaikan dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Cocokkan investasi kualitas secara proporsional dengan biaya kegagalan. Perangkat keselamatan pasien atau buku besar keuangan teregulasi menuntut verifikasi ketat, keterlacakan, dan audit independen, sedangkan prototipe internal sekali pakai cukup memilih pemeriksaan eksploratif yang lebih ringan tanpa mengorbankan batas keamanan atau privasi inti.
+
+### Tutup celah audit dan uji investasi kualitas
+
+Pimpinan kualitas memegang buku besar biaya dan catatan tindakan korektif. Manajer rilis memegang pemeriksaan pengarsipan sistem terkendali yang baru, dan pengelola catatan kalibrasi memegang pemindahan riwayat dari utas surel ke sistem tersebut. Sebelum gerbang rilis berikutnya, pengelola harus menautkan tiap entri riwayat perubahan ke catatan kalibrasinya, sementara kendali akses mencegah penyuntingan tak terlacak. Auditor harus mampu mengambil sampel dari lokasi terkendali dan menelusurinya tanpa meminta anggota tim mengekspor surel. Langkah ini menutup cacat sistem bukti alih-alih sekadar mengulang pernyataan bahwa catatan kalibrasinya sendiri sudah lengkap.
+
+Buku besar menjadi baseline bagi keputusan pencegahan: 20.000 pencegahan ditambah 30.000 penilaian, 45.000 kegagalan internal, dan 60.000 kegagalan eksternal, dengan total biaya tahunan 155.000. Pimpinan dapat menggeser 15.000 ke tinjauan desain dan pemeriksaan rekonstruksi otomatis, tetapi tidak boleh mengklaim penghematan sebelum mengamati hasilnya. Pemilik otomasi mencatat rilis dasbor mana yang menerima pemeriksaan tersebut; pimpinan kualitas mencatat cacat lolos, pengerjaan ulang, dukungan serta kredit rumah sakit, dan pemborosan pengujian ulang menurut definisi kategori yang sama. Pada tinjauan triwulanan berikutnya, bandingkan keempat kategori dengan baseline ini dan periksa apakah gabungan biaya kegagalan internal dan eksternal turun lebih besar daripada tambahan 15.000. Jika penurunan terukur tidak melampaui belanja tersebut, revisi intervensinya alih-alih mempertahankannya hanya karena sudah disetujui. Catat temuan tinjauan sebagai tindakan berpemilik, bertanggal jatuh tempo, menyasar kategori tertentu, beserta tanggal pengukuran berikutnya. Bukti penutupan dengan demikian berupa jejak audit terkendali, pemeriksaan yang dirilis, dan buku besar yang sebanding, bukan pernyataan umum bahwa kualitas membaik.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menjumlahkan keempat kategori biaya kualitas dan mengoptimalkan di titik marjinal.
+- Memasukkan pemborosan, pengerjaan ulang, dan waktu klinisi ke biaya kualitas dengan efek keberlanjutan dinyatakan.
+- Menyimpan bukti kepatuhan di sistem terkendali yang disampel langsung oleh auditor.
+- Mengubah temuan tinjauan menjadi perbaikan berpemilik yang menyasar kategori biaya bernama, lalu mengukur ulang.
+:::

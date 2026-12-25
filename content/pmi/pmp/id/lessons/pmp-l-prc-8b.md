@@ -1,91 +1,191 @@
 ---
 id: pmp-l-prc-8b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-8]
 lang: id
-title: "Merencanakan dan mengelola jadwal: analisis dan kontrol"
-summary: "Eksekusi rencana manajemen jadwal, analisis variasi, dan pulihkan jalur kritis."
+title: "Merencanakan dan mengelola jadwal: menganalisis dan mengendalikan"
+summary: "Mengeksekusi rencana manajemen jadwal, menganalisis variasi, dan memulihkan jalur kritis."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+  - url: https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701
+    title: "Scheduling 101 (PMI)"
+    checked: 2026-12-24
+    expect: ["longest path through the project", "critical path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Pada akhir minggu status ke-30, tim peningkatan terminal meninjau dua keterlambatan jalur. Pembuatan derek (crane) diprakirakan selesai pada minggu ke-30. Pengiriman lalu memakan waktu enam minggu. Penguatan dan kesiapan dermaga adalah pendahulu paralel, juga direncanakan selesai pada minggu ke-36, namun prakiraan terbarunya adalah minggu ke-38, terlambat dua minggu. Pemasangan (erection) baru dapat dimulai setelah pengiriman maupun kesiapan dermaga selesai, lalu memakan waktu enam minggu, diikuti dua minggu komisioning. Pekerjaan pengerukan dan tambatan membentuk jalur terpisah sepanjang 42 minggu, dan serah terimanya terlambat tiga hari kerja. Gerbang komisioning yang disetujui adalah minggu ke-48. Gunakan lima hari kerja per minggu, tautan finish-to-start, tanpa lead atau lag, dan tanpa perataan sumber daya dalam model sederhana ini. Manajer proyek harus membedakan float jalur jaringan dari margin gerbang.
+:::
 
-Pada minggu tiga puluh program terminal melaporkan penundaan. Penguatan dermaga selesai dua minggu terlambat. Proyek pengerukan serah terima tiga hari terlambat. Manufaktur crane tepat waktu. Increment perangkat lunak berlanjut stabil. Operasi pelabuhan bertanya apakah gerbang komisioning minggu empat puluh delapan masih bertahan. Manajer program harus menganalisis variasi jadwal terhadap baseline, mengidentifikasi jalur kritis dari logika jaringan, dan menyajikan opsi pemulihan yang melindungi gerbang tanpa berpura pura float ada di tempat jaringan mengatakan tidak ada.
+## Menganalisis varians dan mengendalikan jadwal
 
-## Hal yang perlu Anda ketahui
+### Analisis jalur kritis menemukan di mana keterlambatan benar-benar berdampak
 
-### Analisis jalur kritis menemukan di mana penundaan benar benar mengikat
+**Analisis jalur kritis menemukan di mana keterlambatan benar-benar berdampak**: Analisis variasi jadwal dimulai dari logika jaringan, bukan dari aktivitas terlambat yang paling ramai dibahas. Urutan ketergantungannya tegas: pembuatan derek selesai pada minggu ke-30, lalu pengiriman berjalan hingga minggu ke-36. Penguatan dan kesiapan dermaga adalah pendahulu paralel dengan baseline selesai minggu ke-36 dan prakiraan saat ini minggu ke-38. Pemasangan menunggu kedua pendahulu tersebut, sehingga baru dimulai pada minggu ke-38, selesai minggu ke-44, dan komisioning selesai minggu ke-46. Jalur baseline yang disetujui adalah 30 + 6 + 6 + 2 = 44 minggu. Cabang kesiapan dermaga yang terlambat kini mengendalikan prakiraan pada minggu ke-46. Pengiriman memiliki dua minggu, atau 10 hari kerja, float relatif jaringan terhadap kesiapan dermaga. Prakiraan saat ini tetap memenuhi gerbang minggu ke-48 dengan sisa dua minggu, atau 10 hari kerja, margin gerbang. Keterlambatan yang sudah terjadi menghabiskan separuh dari margin awal 20 hari kerja, namun belum menggeser gerbang eksternal. Tambahan 10 hari kerja keterlambatan lagi akan menghabiskan sisa margin dan menempatkan prakiraan selesai tepat di gerbang; keterlambatan lebih jauh akan melanggar gerbang tanpa pemulihan atau perubahan gerbang yang disetujui. Keterlambatan pengerukan tiga hari berada di jalur lain dan tidak mengubah prakiraan pengendali ini selama float-nya tetap positif.
 
-**Analisis jalur kritis menemukan di mana penundaan benar benar mengikat**: Analisis variasi jadwal mulai dengan logika jaringan, bukan dengan aktivitas tertunda terkeras. Segmen rantai crane berjalan manufaktur ke pengiriman ke kesiapan dermaga ke ereksi ke komisioning. Penundaan dermaga dua minggu berada langsung pada jalur itu, jadi ia menggerakkan gerbang kecuali dipulihkan. Penundaan serah terima pengerukan memengaruhi pekerjaan dermaga dengan float tersedia, jadi ia kurang mengancam meski didiskusikan dulu dalam rapat. Menghitung panjang jalur membuat argumen konkret: jalur melalui dermaga dan ereksi crane total terpanjang dan mendorong tanggal gerbang. Upaya pemulihan yang dibelanjakan di luar jalur itu adalah teater terbuang, seberapa pun sibuk terlihat dalam laporan mingguan.
+Nilailah analisis dengan memeriksa apakah dampak keterlambatan dihitung menelusuri jaringan, jalur demi jalur.
 
-Nilailah analisis dari apakah dampak penundaan dihitung melalui jaringan, jalur demi jalur.
+### Float adalah aset bersama yang dipakai secara sadar
 
-### Float adalah properti bersama dibelanjakan secara sengaja
+**Float adalah aset bersama yang dipakai secara sadar**: Float wajib dilaporkan terhadap rujukan bernama. Untuk jalur derek dan dermaga, prakiraan selesai minggu ke-46 berjarak 10 hari kerja sebelum gerbang minggu ke-48. Cabang pengiriman selesai pada minggu ke-36, dua minggu sebelum kesiapan dermaga pada minggu ke-38, sehingga memiliki 10 hari kerja float relatif jaringan. Kedua angka itu terpisah: satu adalah ruang sebelum gerbang, satu lagi adalah ruang sebelum penerus dapat dimulai. Untuk jalur tambatan, baseline selesai minggu ke-42 ditambah keterlambatan tiga hari kerja memberi minggu ke-42,6. Jalur ini memiliki 27 hari kerja menuju gerbang minggu ke-48 dan 17 hari kerja relatif terhadap selesai pengendali minggu ke-46. Keterlambatan tersebut mengonsumsi tiga hari kerja dari masing-masing ukuran float tambatan. Memperbarui kedua perbandingan tiap minggu memperlihatkan kapan suatu jalur menjadi pengendali dan apakah gerbang tetap dapat dicapai. Float adalah sifat terhitung dari jaringan ini beserta batasannya yang dinyatakan, bukan cadangan yang boleh dibelanjakan masing-masing tim secara sepihak.
 
-**Float adalah properti bersama dibelanjakan secara sengaja**: Float total pada jalur non kritis menyerap penundaan kecil tanpa menggerakkan tonggak, dan mengonsumsi float adalah keputusan terkelola, bukan kecelakaan yang ditemukan kemudian. Float pekerjaan dermaga menyerap penundaan pengerukan, melindungi tonggak minggu empat puluh. Manajer melacak konsumsi float per jalur dalam pembaruan mingguan, karena float yang dibelanjakan diam diam oleh satu tim menjadi kekritisan yang dipaksakan pada semua orang. Jalur dekat kritis menerima status pantau: jika floatnya jatuh di bawah ambang pelaporan, ia bergabung agenda pemulihan sebelum menjadi jalur kritis. Disiplin float mengubah pelaporan jadwal dari pengumuman tanggal menjadi peringatan dini tentang di mana gerbang sungguh sungguh terancam.
+Nilailah pengelolaan float dengan memeriksa apakah konsumsi dilacak per jalur disertai ambang pantau yang disepakati.
 
-Nilailah manajemen float dari apakah konsumsi dilacak per jalur dengan ambang pantau disepakati.
+### Opsi pemulihan dihitung biayanya terhadap gerbang
 
-### Opsi pemulihan berharga terhadap gerbang
+**Opsi pemulihan dihitung biayanya terhadap gerbang**: Memulihkan gerbang yang terancam berarti memilih di antara pengurutan ulang, penambahan sumber daya, penahapan lingkup, dan penerimaan pergeseran tanggal, masing-masing dihitung biayanya dalam konsekuensi uang, risiko, dan kualitas. Karena prakiraan saat ini adalah minggu ke-46, manajer tidak boleh menggambarkan gerbang sudah bergeser. Opsi harus menunjukkan apakah ia melindungi sebagian atau seluruh sisa 10 hari kerja. Tim dapat menelaah giliran kerja kedua untuk kesiapan dermaga, persiapan rekayasa dan inspeksi awal yang tidak melanggar logika mulai, atau komisioning bertahap jika kriteria penerimaan mengizinkannya. Tiap opsi membutuhkan pemeriksaan sumber daya, tambahan biaya, implikasi kualitas serta keselamatan, dan prakiraan selesai yang jelas. Fast tracking tidak bisa sekadar memulai pemasangan sebelum kedua pendahulu wajib selesai. Mempercepat (crashing) pekerjaan kritis tanpa menghitung risiko kualitas pada pengerasan beton dermaga hanya mengulang galat awal dalam bentuk baru. Opsi berharga memungkinkan operasi pelabuhan memilih secara sadar antara biaya, gangguan penahapan, dan pergeseran tanggal.
 
-**Opsi pemulihan berharga terhadap gerbang**: Memulihkan gerbang terancam berarti memilih antara pengurutan ulang, sumber daya tambahan, pentahapan lingkup, dan pergerakan tanggal diterima, masing masing berharga dalam biaya, risiko, dan konsekuensi kualitas. Opsi pemulihan dermaga mencakup kerja malam pada sisa penguatan dengan biaya premium, memparalelkan persiapan ereksi, dan mempentahap komisioning agar integrasi perangkat lunak berjalan pada dermaga satu sementara dermaga dua selesai. Manajer menyajikan opsi terhadap gerbang minggu empat puluh delapan dengan efek float dinyatakan. Memecahkan pekerjaan kritis tanpa menghargai risiko kualitas pada pengeringan beton dermaga mengulang kesalahan asli dalam bentuk baru. Opsi berharga memungkinkan operasi pelabuhan memilih sadar antara uang, gangguan pentahapan, dan pergerakan tanggal.
+Nilailah pemulihan dengan memeriksa apakah opsi menyatakan efek gerbang, biaya, dan risiko kualitas sebelum keputusan diminta.
 
-Nilailah pemulihan dari apakah opsi menyatakan efek gerbang, biaya, dan risiko kualitas sebelum pilihan diminta.
+### Mengeksekusi rencana menjaga varians tetap terlihat mingguan
 
-### Mengeksekusi rencana menjaga varians terlihat mingguan
+**Mengeksekusi rencana menjaga varians tetap terlihat mingguan**: Eksekusi jadwal di bawah rencana manajemen berarti pembaruan mingguan dari tanggal mulai dan selesai aktual, penghitungan ulang jaringan, dan pelaporan varians terhadap ambang baseline. Varians prakiraan kesiapan dermaga dua minggu melampaui ambang eskalasi lima hari kerja dalam rencana manajemen jadwal. Pada minggu ke-30, tim mencatat prakiraan selesai minggu ke-38, memeriksa asumsi pengiriman serta sumber daya, dan mengeskalasi sisa 10 hari kerja margin gerbang. Penghitungan ulang mingguan juga menangkap perubahan logika: jika satu pendahulu selesai lebih awal di luar urutan, penerusnya tidak otomatis ditarik maju tanpa pemeriksaan sumber daya. Disiplin ini menjaga jadwal tetap menjadi instrumen prakiraan alih-alih ritual pelaporan, dan setiap keputusan pemulihan baru memperbarui baseline melalui pengendalian perubahan, menjaga catatan varians awal utuh untuk lessons learned.
 
-**Mengeksekusi rencana menjaga varians terlihat mingguan**: Eksekusi jadwal di bawah rencana manajemen berarti pembaruan mingguan dari mulai dan selesai aktual, kalkulasi ulang jaringan, dan pelaporan varians terhadap ambang baseline. Dua minggu keterlambatan dermaga memicu agenda pemulihan dalam satu siklus pembaruan karena ambang ditetapkan lima hari pada aktivitas jalur kritis. Kalkulasi ulang mingguan juga menangkap perubahan logika: jika pendahulu selesai awal di luar urutan, penerus tidak otomatis ditarik maju tanpa pemeriksaan sumber daya. Disiplin menghasilkan jadwal yang tetap menjadi instrumen peramalan bukan ritual pelaporan, dan setiap keputusan pemulihan memperbarui baseline hanya melalui kontrol perubahan, menjaga catatan varians asli untuk pelajaran terpetik.
+Nilailah eksekusi dengan memeriksa apakah penghitungan ulang mingguan menggerakkan keputusan pemulihan dalam satu siklus sejak pelanggaran ambang.
 
-Nilailah eksekusi dari apakah kalkulasi ulang mingguan menggerakkan keputusan pemulihan di dalam satu siklus pelanggaran ambang.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk analisis jalur kritis dan opsi pemulihan serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
+## Menggunakan crashing dan fast tracking secara aman
 
-## Cara kerja dalam praktik
+Analisis variasi jadwal terminal pada minggu ketiga puluh dan siapkan opsi pemulihan berbiaya untuk gerbang komisioning.
 
-Analisis variasi jadwal terminal pada minggu tiga puluh dan siapkan opsi pemulihan berharga untuk gerbang komisioning.
-
-1. Kalkulasi ulang jaringan dari aktual dan hitung panjang jalur untuk mengidentifikasi jalur kritis.
-2. Alokasikan penundaan dermaga dan penundaan pengerukan ke jalurnya dan nyatakan efek gerbang terpisah.
-3. Lacak konsumsi float per jalur dan tempatkan jalur dekat kritis pada status pantau.
-4. Hargai opsi pemulihan: kerja malam, persiapan paralel, komisioning bertahap, pergerakan tanggal.
-5. Sajikan opsi ke operasi pelabuhan dengan konsekuensi biaya, risiko, kualitas, dan float dinyatakan.
-6. Catat pemulihan terpilih, perbarui perkiraan mingguan, dan jaga catatan varians baseline utuh.
+1. Hitung ulang jaringan dari realisasi dan hitung panjang jalur untuk mengidentifikasi jalur kritis.
+2. Alokasikan keterlambatan dermaga dan keterlambatan pengerukan ke jalurnya masing-masing dan nyatakan efek gerbangnya secara terpisah.
+3. Lacak konsumsi float per jalur dan tempatkan jalur mendekati kritis pada status pantau.
+4. Hitung biaya opsi pemulihan: kerja malam, persiapan paralel, komisioning bertahap, pergeseran tanggal.
+5. Sajikan opsi ke operasi pelabuhan lengkap dengan konsekuensi biaya, risiko, kualitas, dan float.
+6. Catat pemulihan terpilih, perbarui prakiraan setiap minggu, dan pertahankan catatan varians baseline tetap utuh.
 
 ```text
 critical path check (worked extract)
-path via quay and erection: manufacture 30 + ship 6 + erection 6 + commissioning 2 = 44 weeks driving gate
-path via berth works: total 42 weeks, float 2 weeks absorbs dredging delay
-quay delay +2 weeks sits on driving path, gate at risk without recovery
-options: night working +18k protects gate, phased commissioning protects gate with disruption
-float watch: berth path float now 1 week, weekly review
+status date: end of week 30; approved commissioning gate: week 48
+calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
+crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
+quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
+erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
+commissioning: 2 weeks; current controlling finish week 46
+baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
+baseline gate margin: 48 - 44 = 4 weeks = 20 working days
+current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
+additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
+shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
+berth path: baseline week 42 + 3 working days = week 42.6 forecast
+berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
+berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
 ```
 
-Perhitungan menunjukkan mengapa urutan rapat penting: penundaan pengerukan yang didiskusikan dulu membawa perlindungan float, sedangkan penundaan dermaga menggerakkan gerbang. Total jalur mengubah kecemasan jadwal menjadi aritmetika yang dapat diaudit dewan operasi. Status pantau float pada jalur dermaga berarti penundaan terserap dipantau bukan dilupakan. Opsi pemulihan berharga sebelum komitmen, termasuk risiko kualitas yang dibawa kerja malam pada beton.
+Perhitungan tersebut menunjukkan keterlambatan dermaga menghabiskan separuh margin gerbang awal sembari menjaga milestone eksternal minggu ke-48 tetap utuh. Pengiriman dan kesiapan dermaga merupakan pendahulu paralel, sehingga selisih dua minggu antara prakiraan selesainya saat ini menjadi float relatif jaringan pada pengiriman. Jalur tambatan memiliki 27 hari kerja ke gerbang dan 17 hari kerja relatif terhadap selesai minggu ke-46 saat ini. Nilai-nilai ini memungkinkan dewan operasi menguji keterlambatan mana yang berpotensi menjadi pengendali berikutnya. Usulan pemulihan apa pun tetap memerlukan tinjauan sumber daya dan kualitas sebelum dikomitmenkan.
 
 | Jalur | Panjang | Efek gerbang |
 |---|---|---|
-| Dermaga dan ereksi | 44 minggu | Mendorong, penundaan menggerakkan gerbang |
-| Pekerjaan dermaga | 42 minggu | Float 2 minggu menyerap penundaan |
-| Increment perangkat lunak | Selaras integrasi | Dilindungi opsi pentahapan |
+| Pengiriman dan kesiapan dermaga, paralel | Pengiriman minggu 36, dermaga siap minggu 38 | Cabang pengiriman punya 10 hari kerja float relatif |
+| Pemasangan dan komisioning | Mulai minggu 38, selesai minggu 46 | Sisa 10 hari kerja ke gerbang minggu 48 |
+| Pekerjaan tambatan | Baseline minggu 42, prakiraan minggu 42,6 | 17 hari kerja float relatif, 27 ke gerbang |
+| Inkremen perangkat lunak | Selaras ke integrasi | Dilindungi opsi penahapan |
 
-## Kesalahan umum
+## Kesalahan umum yang perlu dihindari
 
-- **Penundaan terkeras dulu.** Perhatian rapat mengikuti volume keluhan alih alih logika jaringan.
-- **Float dibelanjakan diam diam.** Konsumsi tak terlacak mengubah jalur sehat menjadi kritis tanpa peringatan.
-- **Pemulihan tanpa harga.** Memecahkan tanpa biaya menukar risiko jadwal dengan kegagalan kualitas.
-- **Pembaruan bulanan saja.** Pelanggaran ambang ditemukan terlambat kehilangan jendela pemulihan murah.
-- **Baseline ulang menghapus varians.** Menghapus tanggal asli menghancurkan akuntabilitas dan pembelajaran.
+- **Keterlambatan paling nyaring didahulukan.** Perhatian rapat mengikuti volume keluhan alih-alih logika jaringan.
+- **Float dibelanjakan diam-diam.** Pemakaian tak terlacak mengubah jalur sehat menjadi kritis tanpa peringatan.
+- **Pemulihan tanpa perhitungan biaya.** Crashing tanpa perhitungan biaya menukar risiko jadwal dengan kegagalan kualitas.
+- **Hanya pembaruan bulanan.** Pelanggaran ambang yang ditemukan terlambat kehilangan jendela pemulihan murah.
+- **Menghapus varians lewat baseline ulang.** Menghapus tanggal awal merusak akuntabilitas dan pembelajaran.
 
-## Fokus ujian
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-8b-schedule-control",
+  "mode": "flow",
+  "platform": "PMI Schedule Control",
+  "title": "Alur pemantauan jalur kritis dan kompresi jadwal",
+  "caption": "Melindungi milestone dengan melacak float, varians, dan opsi kompresi yang terkendali.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "cp",
+      "label": "Jalur Kritis",
+      "sub": "Float jalur dan gerbang"
+    },
+    {
+      "id": "var",
+      "label": "Varians Jadwal",
+      "sub": "Aktual vs Baseline"
+    },
+    {
+      "id": "comp",
+      "label": "Opsi Kompresi",
+      "sub": "Crash atau Fast Track"
+    },
+    {
+      "id": "upd",
+      "label": "Baseline Ulang / Pantau",
+      "sub": "Cek risiko & biaya"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Pantau Jalur Kritis",
+      "note": "Bandingkan jalur prakiraan terpanjang dengan gerbang minggu ke-48; selesai minggu ke-46 saat ini menyisakan 10 hari kerja margin gerbang.",
+      "activeNodes": [
+        "cp"
+      ]
+    },
+    {
+      "label": "2. Ukur Varians",
+      "note": "Pada minggu ke-30, catat prakiraan siap dermaga minggu ke-38 terhadap baseline minggu ke-36 dan perbarui tanggal jalur.",
+      "activeNodes": [
+        "var"
+      ]
+    },
+    {
+      "label": "3. Evaluasi Kompresi",
+      "note": "Nilai crashing atau fast tracking hanya setelah memeriksa logika pendahulu, ketersediaan sumber daya, biaya, dan risiko pengerjaan ulang.",
+      "activeNodes": [
+        "comp"
+      ]
+    },
+    {
+      "label": "4. Perbarui & Komunikasikan",
+      "note": "Prakiraan saat ini minggu ke-46 terhadap gerbang minggu ke-48 yang tidak berubah; eskalasi jika margin prakiraan mendekati nol.",
+      "activeNodes": [
+        "upd"
+      ]
+    }
+  ]
+}
+```
 
-- Analisis variasi melalui logika jaringan dan panjang jalur terhitung.
-- Lacak float per jalur sebagai properti bersama dengan ambang pantau.
-- Hargai opsi pemulihan terhadap gerbang dengan biaya dan risiko kualitas dinyatakan.
-- Perbarui mingguan dari aktual dan jaga varians baseline terlihat di bawah kontrol perubahan.
+:::predict Seorang sponsor menuntut pemulihan dua minggu pada peluncuran bertenggat tetap. Anda mempertimbangkan **fast tracking** dua fase berurutan (menjalankan tinjauan keamanan paralel dengan pengkodean fitur). Pertukaran apa yang wajib Anda tandai lebih dulu?
+**Fast tracking** menghindari tambahan biaya tenaga langsung dibanding **crashing**, tetapi meningkatkan risiko **pengerjaan ulang, cacat, dan temuan kepatuhan yang terlewat**. Dokumentasikan kenaikan risiko tersebut dan dapatkan persetujuan sponsor sebelum melanjutkannya.
+:::
 
-## Ringkasan
+:::warning Kompres hanya aktivitas pada jalur kritis
+Menambah lembur atau sumber daya pada tugas dengan float berlimpah membelanjakan uang ekstra tanpa memendekkan tanggal selesai proyek satu hari pun.
+:::
 
-- Analisis jalur kritis menemukan di mana penundaan benar benar mengikat: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Float adalah properti bersama dibelanjakan secara sengaja: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Opsi pemulihan berharga terhadap gerbang: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Mengeksekusi rencana menjaga varians terlihat mingguan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan analisis jalur kritis dan opsi pemulihan dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Mengomunikasikan opsi pemulihan secara jujur
+
+Saat pergeseran jalur kritis mengancam milestone yang dikomitmenkan, sajikan kepada sponsor alternatif pemulihan konkret yang membandingkan biaya ekstra (**crashing**), tambahan risiko pengerjaan ulang (**fast tracking**), pelepasan lingkup bertahap (**de-scoping**), atau tanggal baseline yang direvisi. Pertukaran yang transparan membangun kepercayaan jangka panjang dan mencegah jadwal lembur paksa yang tidak realistis.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Menganalisis variasi melalui logika jaringan dan panjang jalur terhitung.
+- Melacak float per jalur sebagai aset bersama dengan ambang pantau.
+- Menghitung biaya opsi pemulihan terhadap gerbang dengan risiko biaya dan kualitas dinyatakan.
+- Memperbarui mingguan dari realisasi serta menjaga varians baseline tetap terlihat di bawah pengendalian perubahan.
+:::
+
+
+## Catatan sumber
+
+[Scheduling 101 milik PMI](https://www.pmi.org/learning/library/schedule-101-basic-best-practices-6701) menguraikan jalur terpanjang melalui jaringan aktivitas dan perlunya meninjau jalur ber-slack rendah. Durasi terhitung dan gerbang dalam pelajaran ini merupakan asumsi kasus. Validasi kalender aktual, tautan, batasan, dan penugasan sumber daya dalam jadwal disetujui sebelum berkomitmen pada tanggal pemulihan.

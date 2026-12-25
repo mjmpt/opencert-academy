@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-5b
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-5]
 lang: id
 title: "Merencanakan dan mengelola pengadaan: eksekusi dan vendor"
-summary: "Eksekusi pengadaan, negosiasikan perjanjian, kelola pemasok, dan verifikasi tujuan terpenuhi."
+summary: "Mengeksekusi pengadaan, menegosiasikan kesepakatan, mengelola pemasok, dan memverifikasi ketercapaian sasaran."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "New PMP exam (PMI)"
+    checked: 2026-12-11
+    expect: ["July 2026"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Empat bulan setelah penetapan kontrak, operator transportasi berkinerja tidak merata. Waktu respons melanggar batas pada malam akhir pekan. Register pembersihan menunjukkan tujuh lokasi lulus dan dua lokasi gagal berulang kali. Operator menyalahkan keterlambatan pemulangan pasien rumah sakit, yang memang memengaruhi kesiapan, serta meminta kenaikan tarif yang tidak jelas diizinkan oleh kontrak. Manajer kontrak dewan kesehatan harus mengelola pemasok sesuai perjanjian, mengevaluasi kinerja vendor dengan bukti, menegosiasikan masalah antarmuka pemulangan secara jujur, dan memverifikasi bahwa sasaran pengadaan, yakni transportasi aman dan tepat waktu di sembilan lokasi, benar-benar terpenuhi alih-alih sekadar dikontrakkan.
+:::
 
-Empat bulan setelah pemberian, operator transportasi tampil tak merata. Waktu respons melanggar pada malam akhir pekan. Audit pembersihan lolos di dua rumah sakit dan gagal di satu. Operator menyalahkan penundaan pemulangan rumah sakit, yang memang memengaruhi kesiapan, dan meminta kenaikan tarif yang tidak jelas diizinkan kontrak. Manajer kontrak dewan kesehatan harus mengelola pemasok terhadap perjanjian, mengevaluasi kinerja vendor dengan bukti, menegosiasikan masalah antarmuka pemulangan secara jujur, dan memverifikasi bahwa tujuan pengadaan, transportasi aman tepat waktu di sembilan situs, benar benar terpenuhi bukan sekadar dikontrakkan.
-
-## Hal yang perlu Anda ketahui
+## Eksekusi vendor, klaim, dan penerimaan
 
 ### Mengeksekusi rencana pengadaan berarti mengelola perjanjian setiap hari
 
-**Mengeksekusi rencana pengadaan berarti mengelola perjanjian setiap hari**: Eksekusi pengadaan berlanjut setelah tanda tangan. Manajer kontrak menjalankan checklist mobilisasi, mengonfirmasi roster kru dan alokasi kendaraan terhadap solusi pengiriman, dan institusikan peninjauan operasional mingguan. Isu masuk log pemasok dengan bukti: pelanggaran respons akhir pekan bertanda waktu terhadap catatan pengiriman, kegagalan pembersihan difoto terhadap standar. Mengelola pemasok adalah disiplin catatan dan irama, bukan sentimen hubungan. Klaim penundaan pemulangan diuji terhadap catatan yang sama, memisahkan penundaan yang dapat dikendalikan operator dari penundaan akibat rumah sakit, yang menentukan apa yang perubahan negosiasi dapat sah ubah. Negosiasi bukti dulu mencegah anekdot terkeras menulis ulang kontrak.
+**Mengeksekusi rencana pengadaan berarti mengelola perjanjian setiap hari**: Eksekusi pengadaan berlanjut setelah penandatanganan. Manajer kontrak menjalankan daftar periksa mobilisasi, mengonfirmasi jadwal awak dan alokasi kendaraan terhadap solusi pengiriman, serta menetapkan tinjauan operasional mingguan. Isu masuk ke log pemasok beserta bukti: pelanggaran respons akhir pekan berstempel waktu terhadap catatan pengiriman, kegagalan pembersihan difoto terhadap standar. Mengelola pemasok adalah disiplin catatan dan irama, bukan sentimen hubungan. Klaim keterlambatan pemulangan diuji terhadap catatan yang sama, memisahkan keterlambatan yang dapat dikendalikan operator dari keterlambatan yang disebabkan rumah sakit, yang menentukan apa yang sah diubah oleh negosiasi. Negosiasi berbasis bukti lebih dulu mencegah anekdot paling nyaring menulis ulang kontrak.
 
-Nilailah eksekusi dari apakah isu kinerja masuk log bertanggal dengan bukti dari sistem kedua pihak.
+Nilailah eksekusi dengan memeriksa apakah isu kinerja masuk ke log bertanggal lengkap dengan bukti dari sistem kedua belah pihak.
 
-### Kinerja vendor dievaluasi terhadap ukuran terkontrak
+### Kinerja vendor dievaluasi terhadap ukuran yang dikontrakkan
 
-**Kinerja vendor dievaluasi terhadap ukuran terkontrak**: Mengevaluasi kinerja vendor menilai pengiriman terhadap ukuran layanan dalam perjanjian: waktu respons per situs dan periode, hasil audit pembersihan, penyelesaian perjalanan, dan tema keluhan. Malam akhir pekan gagal sedangkan rata rata hari kerja lolos, pola yang disembunyikan rata rata dan diekspos ukuran tersegmentasi. Evaluasi juga mencakup perilaku transisi dan kualitas kerja sama, karena pemasok yang memainkan ukuran sambil menghalangi perbaikan gagal tujuan. Skor memberi diskusi konsekuensi secara proporsional: kredit layanan untuk pelanggaran terukur, rencana perbaikan untuk pola, dan langkah eskalasi tertulis dalam perjanjian ketika ambang berulang. Evaluasi kinerja mengubah klausul kontrak dari dekorasi menjadi kenyataan operasi.
+**Kinerja vendor dievaluasi terhadap ukuran yang dikontrakkan**: Mengevaluasi kinerja vendor menilai pengiriman terhadap ukuran layanan dalam perjanjian: waktu respons menurut lokasi dan periode, hasil audit pembersihan, penyelesaian perjalanan, dan tema keluhan. Malam akhir pekan gagal sementara rata-rata hari kerja lulus, pola yang disembunyikan angka rata-rata namun disingkap ukuran tersegmentasi. Evaluasi juga mencakup perilaku transisi dan kualitas kerja sama, sebab pemasok yang mengakali ukuran sambil menghambat perbaikan sebenarnya menggagalkan sasaran. Skor mengumpani diskusi konsekuensi secara proporsional: kredit layanan untuk pelanggaran terukur, rencana perbaikan untuk pola berulang, dan langkah eskalasi tertulis dalam perjanjian ketika ambang terlampaui berulang kali. Evaluasi kinerja mengubah klausul kontrak dari hiasan menjadi realitas operasional.
 
-Nilailah evaluasi dari apakah ukuran tersegmentasi per situs dan periode, dengan konsekuensi diterapkan tertulis.
+Nilailah evaluasi dengan memeriksa apakah ukuran disegmentasikan per lokasi dan periode, dengan konsekuensi diterapkan sesuai tulisan kontrak.
 
 ### Strategi negosiasi memisahkan kepentingan dari posisi
 
-**Strategi negosiasi memisahkan kepentingan dari posisi**: Memasuki negosiasi dengan strategi berarti menyiapkan kepentingan, alternatif, dan batas konsesi sebelum rapat. Posisi operator adalah kenaikan tarif. Kepentingannya adalah margin pada staf akhir pekan. Posisi dewan adalah tanpa kenaikan. Kepentingannya adalah cakupan akhir pekan andal dalam anggaran. Antarmuka pemulangan adalah masalah bersama sejati yang dapat diperbaiki kedua pihak dengan protokol notifikasi siap. Negosiasi mengeksplorasi kepentingan itu: notifikasi kesiapan pengiriman revisi, premium roster akhir pekan didanai dengan menghilangkan layanan tengah hari bernilai rendah yang dapat hidup dewan tanpanya, dalam batas pra persetujuan. Perjanjian yang dicapai dari kepentingan bertahan, karena setiap pihak dapat menjelaskan hasil internal sebagai melayani kekhawatiran nyatanya.
+**Strategi negosiasi memisahkan kepentingan dari posisi**: Memasuki negosiasi dengan strategi berarti menyiapkan kepentingan, alternatif, dan batas konsesi sebelum rapat dimulai. Posisi operator adalah kenaikan tarif; kepentingannya adalah margin pada penempatan staf akhir pekan. Posisi dewan adalah tidak ada kenaikan; kepentingannya adalah jangkauan akhir pekan yang andal di dalam anggaran. Antarmuka pemulangan adalah masalah bersama nyata yang dapat diperbaiki kedua sisi lewat protokol pemberitahuan siap-angkut. Negosiasi menggali kepentingan tersebut: protokol pemberitahuan kesiapan pengiriman revisi, premi jadwal jaga akhir pekan yang didanai dengan memangkas satu layanan tengah hari bernilai rendah yang dapat dilepas dewan, di dalam batas yang disetujui sebelumnya. Kesepakatan yang lahir dari kepentingan akan bertahan, karena tiap pihak dapat menjelaskannya di internal sebagai jawaban atas kekhawatiran nyatanya.
 
-Nilailah negosiasi dari apakah kepentingan, alternatif, dan batas konsesi disiapkan sebelum posisi ditukar.
+Nilailah negosiasi dengan memeriksa apakah kepentingan, alternatif, dan batas konsesi disiapkan sebelum posisi dipertukarkan.
 
-### Verifikasi menutup loop terhadap tujuan pengadaan
+### Verifikasi menutup lingkaran terhadap sasaran pengadaan
 
-**Verifikasi menutup loop terhadap tujuan pengadaan**: Memverifikasi tujuan pengadaan terpenuhi menguji hasil, bukan aktivitas. Triwulanan, manajer kontrak menyampel perjalanan antar situs, meninjau tren audit, dan melapor ke dewan terhadap tujuan layanan lima tahun: transportasi aman tepat waktu untuk kesembilan rumah sakit. Dua rumah sakit masih gagal pembersihan, jadi verifikasi memicu rencana remedial dengan tanggal audit ulang bukan jaminan naratif. Manajemen pemasok juga memberi kontinuitas: riwayat kinerja menginformasikan keputusan ekstensi, tender ulang, atau langkah dalam bertahun tahun kemudian. Disiplin verifikasi adalah yang mengubah pengadaan dari peristiwa pembelian menjadi layanan terkelola dengan bukti di setiap gerbang.
+**Verifikasi menutup lingkaran terhadap sasaran pengadaan**: Memverifikasi bahwa sasaran pengadaan terpenuhi menguji hasil akhir, bukan aktivitas. Setiap kuartal, manajer kontrak menyampel perjalanan di berbagai lokasi, meninjau tren audit, dan melapor kepada dewan terhadap sasaran layanan lima tahun: transportasi aman dan tepat waktu bagi kesembilan rumah sakit. Dua rumah sakit masih gagal pembersihan, sehingga verifikasi memicu rencana pemulihan dengan tanggal audit ulang alih-alih jaminan naratif. Manajemen pemasok juga memberi umpan balik bagi kesinambungan: riwayat kinerja menjadi dasar keputusan perpanjangan, tender ulang, atau ambil alih (step-in) bertahun-tahun kemudian. Disiplin verifikasi mengubah pengadaan dari peristiwa pembelian menjadi layanan terkelola dengan bukti di setiap gerbang.
 
-Nilailah verifikasi dari apakah hasil tersampel, bukan laporan pemasok saja, menentukan penilaian triwulanan.
+Nilailah verifikasi dengan memeriksa apakah hasil sampel, bukan laporan pemasok semata, menentukan penilaian triwulanan.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk catatan kinerja pemasok dan negosiasi serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Mengawasi pemasok sepanjang pengiriman
 
-Kelola pemasok transportasi melalui kuartal pertama tak merata dan negosiasikan isu akhir pekan dan pemulangan.
+Kelola pemasok transportasi melewati kuartal pertama yang tidak merata serta negosiasikan isu akhir pekan dan pemulangan pasien.
 
-1. Jalankan log pemasok dari bukti pengiriman dan audit, tersegmentasi per situs, hari, dan periode.
-2. Nilai kinerja vendor terhadap ukuran terkontrak dan terapkan kredit dan rencana perbaikan tertulis.
-3. Siapkan kepentingan negosiasi, alternatif, dan batas konsesi untuk dewan sebelum bertemu operator.
-4. Negosiasikan protokol notifikasi pemulangan dan pertukaran cakupan akhir pekan dalam batas disetujui.
-5. Verifikasi tujuan triwulanan melalui perjalanan tersampel dan tren audit di kesembilan situs.
-6. Catat rencana remedial dengan tanggal audit ulang dan umpan riwayat kinerja ke keputusan pengadaan masa depan.
+1. Jalankan log pemasok dari bukti pengiriman dan audit, tersegmentasi menurut lokasi, hari, dan periode.
+2. Beri skor kinerja vendor terhadap ukuran kontrak lalu terapkan kredit layanan dan rencana perbaikan sesuai ketentuan tertulis.
+3. Siapkan kepentingan negosiasi, alternatif, dan batas konsesi bagi dewan sebelum bertemu operator.
+4. Negosiasikan protokol pemberitahuan pemulangan dan pertukaran jangkauan akhir pekan dalam batas yang disetujui.
+5. Verifikasi sasaran setiap kuartal lewat sampel perjalanan dan tren audit di kesembilan lokasi.
+6. Catat rencana pemulihan beserta tanggal audit ulang dan salurkan riwayat kinerja ke keputusan sumber berikutnya.
 
 ```text
 supplier performance record (extract, quarter 1)
@@ -58,34 +73,51 @@ verification: sampled 120 trips, objective met at 7 of 9 sites
 next gate: re audit failed sites, contract review month 6
 ```
 
-Catatan menyegmentasikan kinerja agar kegagalan akhir pekan tidak bersembunyi dalam rata rata hari kerja. Kredit diterapkan tertulis membuktikan perjanjian bergigi tanpa eskalasi ke konflik. Negosiasi menukar kepentingan bukan posisi mengakar: operator memperoleh pendanaan akhir pekan, dewan memperoleh cakupan, dan keduanya memperbaiki antarmuka pemulangan yang menyebabkan sebagian pola pelanggaran. Verifikasi melalui perjalanan tersampel menjaga penilaian dewan berakar pada hasil di setiap situs.
+Catatan tersebut menyegmentasikan kinerja agar kegagalan akhir pekan tidak bersembunyi di dalam rata-rata hari kerja. Kredit yang diterapkan sesuai tulisan membuktikan perjanjian bertaring tanpa harus meningkat menjadi konflik. Negosiasi mempertukarkan kepentingan alih-alih mempertahankan posisi kaku: operator memperoleh pendanaan akhir pekan, dewan memperoleh keandalan jangkauan, dan keduanya memperbaiki antarmuka pemulangan yang memicu sebagian pola pelanggaran. Verifikasi melalui sampel perjalanan menjaga penilaian dewan tetap berpijak pada hasil nyata di setiap lokasi.
 
 | Ukuran | Hasil | Konsekuensi |
 |---|---|---|
-| Respons akhir pekan | 71 persen dalam target | Kredit plus perbaikan roster |
-| Audit pembersihan | 2 situs gagal ulang | Rencana remedial, audit ulang |
-| Antarmuka pemulangan | Penyebab penundaan bersama | Protokol notifikasi disepakati |
+| Respons akhir pekan | 71 persen sesuai target | Kredit plus perbaikan jadwal jaga |
+| Audit pembersihan | 2 lokasi gagal berulang | Rencana pemulihan, audit ulang |
+| Antarmuka pemulangan | Penyebab keterlambatan bersama | Protokol pemberitahuan disepakati |
 
-## Kesalahan umum
+## Titik kegagalan rencana proyek
 
-- **Menandatangani dan rileks.** Perjanjian tak terkelola hanyut sampai pelanggaran menjadi percakapan nyata pertama.
-- **Kinerja rata rata.** Keberhasilan hari kerja menyembunyikan kegagalan akhir pekan menyesatkan tata kelola sepenuhnya.
-- **Hanya menukar posisi.** Tuntutan tarif bertemu penolakan, dan masalah pemulangan bersama bertahan tak tersentuh.
-- **Laporan sendiri pemasok.** Verifikasi dari dasbor pemasok saja melewatkan kenyataan tingkat situs.
-- **Klausul tidak pernah diterapkan.** Kredit tertulis tetapi tidak pernah dikenakan mengajarkan ukuran dekoratif.
+- **Menandatangani lalu santai.** Perjanjian tak terkelola melenceng sampai pelanggaran menjadi percakapan nyata pertama.
+- **Kinerja dirata-ratakan.** Keberhasilan hari kerja yang menutupi kegagalan akhir pekan sepenuhnya menyesatkan tata kelola.
+- **Hanya bertukar posisi.** Tuntutan tarif bertemu penolakan, dan masalah pemulangan bersama bertahan tak tersentuh.
+- **Pelaporan mandiri pemasok.** Verifikasi hanya dari dasbor pemasok melewatkan realitas tingkat lokasi.
+- **Klausul tak pernah diterapkan.** Kredit yang tertulis namun tidak pernah ditagihkan mengajari pemasok bahwa ukuran hanyalah hiasan.
 
-## Fokus ujian
+:::predict Seorang vendor mengajukan faktur dengan mengklaim satu milestone telah selesai, namun pimpinan QA Anda menunjukkan dua cacat keamanan wajib masih terbuka. Apa yang harus dilakukan manajer proyek?
+Tahan penerimaan milestone formal dan persetujuan faktur hingga hasil serahan memenuhi **kriteria penerimaan** yang dikontrakkan, dokumentasikan cacat spesifik tersebut secara tertulis, dan rujuk klausul pemulihan yang disepakati.
+:::
 
-- Eksekusi pengadaan melalui irama, log, dan bukti dari kedua sistem.
-- Evaluasi kinerja vendor tersegmentasi, dengan konsekuensi tertulis diterapkan proporsional.
-- Negosiasikan dari kepentingan, alternatif, dan batas konsesi yang disiapkan.
-- Verifikasi tujuan pengadaan melalui hasil tersampel di setiap gerbang.
+:::warning Kelola klaim vendor secara objektif melalui ketentuan kontrak
+Emosi cepat memanas selama sengketa pemasok. Simpan korespondensi bertanggal, notulen rapat bertanda tangan, bukti pengujian, dan perintah perubahan secara tertata agar negosiasi (dan bila perlu, penyelesaian sengketa alternatif) bertumpu ketat pada fakta.
+:::
 
-## Ringkasan
+### Menjaga catatan administrasi kontrak yang rapi
 
-- Mengeksekusi rencana pengadaan berarti mengelola perjanjian setiap hari: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kinerja vendor dievaluasi terhadap ukuran terkontrak: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Strategi negosiasi memisahkan kepentingan dari posisi: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Verifikasi menutup loop terhadap tujuan pengadaan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan catatan kinerja pemasok dan negosiasi dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+Tetapkan kepemilikan internal yang jelas untuk melacak hasil serahan vendor, metrik SLA, rekonsiliasi faktur, dan log perintah perubahan sepanjang eksekusi. Catatan objektif yang konsisten melindungi pembeli maupun penjual apabila personel berganti atau sengketa komersial muncul menjelang pembayaran milestone atau penutupan proyek.
+
+### Selesaikan klaim layanan akhir pekan dengan paket bukti berimbang
+
+Manajer kontrak harus memisahkan tiga pertanyaan sebelum bernegosiasi: apa yang diukur perjanjian, pihak mana yang mengendalikan setiap keterlambatan, dan perubahan apa yang diizinkan perjanjian. Catatan pengiriman memperlihatkan kapan permintaan masuk, kapan rumah sakit menandai pasien siap, kapan awak ditugaskan, dan kapan kendaraan tiba. Bandingkan stempel waktu tersebut dengan aturan jam penghitungan kontrak alih-alih menganggap setiap keterlambatan ujung ke ujung sebagai kegagalan operator. Penjelasan operator tentang keterlambatan pemulangan hanya relevan untuk selang waktu yang ditetapkan kontrak sebagai kendali rumah sakit atau dikecualikan. Simpan catatan dasar dan komentar kedua pihak agar tinjauan dapat direproduksi.
+
+Untuk ukuran respons akhir pekan, laporkan hasil 71 persen sesuai target dari kutipan kuartal berdampingan dengan ambang kontrak, lokasi terdampak, jendela malam, dan kredit layanan yang diterapkan. Jangan melarutkannya dengan hasil 94 persen hari kerja. Untuk pembersihan, lampirkan catatan audit dua lokasi yang gagal berulang kali dan milestone pemulihan hari ke-30. Minta pemasok menetapkan pemilik tindakan korektif beserta buktinya, lalu jadwalkan audit ulang. Protokol pemberitahuan yang diterima harus menamai siapa yang mengirim sinyal "siap", saluran mana yang otoritatif, respons yang diharapkan dari bagian pengiriman, dan bagaimana pesan terlewat dicatat. Hal ini menangani penyebab bersama tanpa menghapus kegagalan penjadwalan staf yang dikendalikan vendor.
+
+Dewan harus mengotorisasi ruang batas negosiasi sebelum rapat berlangsung. Dalam kasus ini, skenario mengizinkan pemangkasan layanan tengah hari bernilai rendah untuk mendanai premi akhir pekan, tetapi manajer proyek harus memverifikasi bahwa perubahan tersebut tetap berada di dalam sasaran layanan yang disetujui, kewenangan anggaran, dan pengendalian perubahan kontrak. Catat layanan baseline, pertukaran yang diusulkan, dampak bagi rumah sakit yang mengandalkan perjalanan tengah hari, tanggal berlaku, dan pemilik persetujuan. Jika pertukaran itu tidak dapat melindungi akses esensial, eskalasi bersama alternatif alih-alih menjanjikan penyesuaian tarif di luar kewenangan. Setelah disepakati, perbarui catatan kontrak, jadwal operasi, ukuran kinerja, dasar faktur, dan komunikasi pemangku kepentingan secara bersamaan.
+
+Verifikasi triwulanan harus memakai sampel perjalanan yang representatif di kesembilan rumah sakit dan merekonsiliasinya dengan catatan pengiriman, audit, keluhan, serta faktur. Kutipan melaporkan sasaran terpenuhi di tujuh dari sembilan lokasi; itu bukanlah kelulusan menyeluruh selama dua lokasi masih gagal pembersihan. Dewan membutuhkan daftar pengecualian per lokasi, pemilik, tanggal audit ulang, serta pernyataan jelas apakah layanan aman dan tepat waktu terpenuhi di setiap lokasi. Tinjauan kontrak bulan keenam harus memeriksa apakah pemulihan sudah ditutup, apakah jadwal jaga akhir pekan mengubah ukuran kinerja, dan apakah protokol hasil negosiasi menekan keterlambatan yang dapat diatribusikan. Simpan jejak keputusan agar keputusan perpanjangan atau tender ulang di masa depan memakai kinerja terbukti alih-alih ingatan.
+
+### Tinjauan kontrak bulan keenam menutup lingkaran operasi
+
+Pada tinjauan bulan keenam, bandingkan jadwal jaga akhir pekan dan protokol pengiriman dengan laporan respons tersegmentasi berikutnya. Pastikan apakah masing-masing dari kedua lokasi pembersihan yang gagal telah lulus audit ulang terjadwalnya, dan pertahankan hasilnya terpisah per rumah sakit. Rekonsiliasikan kredit, faktur, dan catatan perjalanan yang diterima pada periode kontrak yang sama. Jika suatu tindakan korektif yang dijanjikan terlambat, catat tanggal yang terlewat, pemilik bertanggung jawab, dan langkah kontraktual berikutnya; jangan menandai isu selesai hanya karena rapat sudah dilakukan. Keputusan dewan harus menyatakan apakah sasaran layanan terpenuhi di setiap lokasi, apa yang masih terbuka, dan apakah pertukaran yang diotorisasi tetap melindungi akses. Tinjauan ini memberi keputusan perpanjangan atau tender ulang riwayat kinerja terdokumentasi, bukan sekadar ringkasan dari pemasok.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mengeksekusi pengadaan melalui irama tinjauan, log, dan bukti dari kedua sistem.
+- Mengevaluasi kinerja vendor secara tersegmentasi, dengan konsekuensi tertulis diterapkan proporsional.
+- Bernegosiasi berdasarkan kepentingan, alternatif, dan batas konsesi yang disiapkan di muka.
+- Memverifikasi sasaran pengadaan lewat sampel hasil nyata di setiap gerbang.
+:::

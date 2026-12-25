@@ -1,53 +1,68 @@
 ---
 id: pmp-l-prc-10
 exam: pmp
+exam_version: "Exam Content Outline, July 2026 update"
+objective_ids: [pmp-prc-10]
 lang: id
 title: "Mengelola penutupan proyek: persetujuan dan transisi"
-summary: "Peroleh persetujuan penyelesaian, validasi kesiapan transisi, dan tutup aktivitas dengan bersih."
+summary: "Memperoleh persetujuan penyelesaian, memvalidasi kesiapan transisi, dan menutup aktivitas secara bersih."
+origin: ai-draft
+sources:
+  - url: https://www.pmi.org/certifications/project-management-pmp
+    title: "Project Management Professional (PMP) (PMI)"
+    checked: 2026-12-11
+    expect: ["180 questions", "4 hours", "People 33%", "Process 41%"]
+  - url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    title: "PMP exam update and domain weights (PMI)"
+    checked: 2026-12-12
+    expect: ["Business Environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Skenario
+:::brief Skenario proyek
+Sebuah layanan arsip kota mendigitalkan empat puluh tahun catatan dewan kota dalam dua fase. Fase satu berakhir dengan pemindaian tuntas dan portal publik berjalan langsung. Fase dua, pengayaan metadata, bergantung pada keluaran fase satu namun memiliki pendanaan terpisah. Sponsor menanyakan apakah fase satu sudah ditutup. Pemasok mengklaim selesai. Tim operasi arsip belum merekrut dua staf untuk menjalankan portal. Format serah terima metadata katalog belum pernah disepakati. Manajer proyek harus menetapkan kriteria penutupan, memperoleh persetujuan pemangku kepentingan atas penyelesaian, memvalidasi kesiapan transisi ke operasi maupun fase dua, serta menuntaskan aktivitas pengadaan, keuangan, dan pembelajaran secara tepat.
+:::
 
-Layanan arsip kota mendigitalkan empat puluh tahun catatan dewan dalam dua fase. Fase satu berakhir dengan pemindaian selesai dan portal publik live. Fase dua, pengayaan metadata, bergantung pada keluaran fase satu tetapi pendanaan terpisah. Sponsor bertanya apakah fase satu tertutup. Pemasok mengklaim selesai. Tim operasi arsip belum merekrut dua staf untuk menjalankan portal. Format serah terima metadata katalog tidak pernah disepakati. Manajer proyek (project manager) harus menentukan kriteria penutupan, memperoleh persetujuan pemangku kepentingan (stakeholder) atas penyelesaian, memvalidasi kesiapan transisi ke operasi dan fase dua, dan menyimpulkan aktivitas pengadaan, keuangan, dan pembelajaran dengan benar.
-
-## Hal yang perlu Anda ketahui
+## Penerimaan formal, transisi, dan penutupan
 
 ### Kriteria penutupan disepakati sebelum penyelesaian diklaim
 
-**Kriteria penutupan disepakati sebelum penyelesaian diklaim**: Menentukan kriteria untuk menutup proyek atau fase berarti mendefinisikan, di muka, arti selesai: hasil diterima, cacat di bawah ambang, dokumentasi lengkap, rekonsiliasi keuangan selesai, dan pemilik transisi dinamai. Kriteria fase satu digitalisasi tidak pernah ditulis, jadi penyelesaian menjadi argumen antara hitungan pemindaian dan kesiapan operasional. Kriteria tertulis mengubah rapat penutupan menjadi latihan verifikasi. Kriteria juga membedakan penutupan fase dari penutupan proyek: fase satu dapat tertutup dengan portal live dan format metadata disepakati sebagai syarat masuk fase dua, tanpa berpura pura seluruh program selesai. Menyepakati kriteria awal adalah yang mencegah penutupan menjadi negosiasi disandera siapa pun yang takut menandatangani.
+**Kriteria penutupan disepakati sebelum penyelesaian diklaim**: Menentukan kriteria untuk menutup proyek atau fase berarti mendefinisikan, di muka, apa arti selesai: hasil serahan diterima, cacat di bawah ambang, dokumentasi lengkap, rekonsiliasi keuangan tuntas, dan pemilik transisi dinamai. Kriteria fase satu digitalisasi tidak pernah ditulis, sehingga penyelesaian berubah menjadi perdebatan antara jumlah pemindaian dan kesiapan operasional. Kriteria tertulis mengubah rapat penutupan menjadi latihan verifikasi. Kriteria juga membedakan penutupan fase dari penutupan proyek: fase satu dapat ditutup dengan portal berjalan langsung dan format metadata disepakati sebagai syarat masuk fase dua, tanpa berpura-pura seluruh program selesai. Menyepakati kriteria sejak dini mencegah penutupan berubah menjadi negosiasi yang disandera oleh siapa pun yang takut menandatangani.
 
-Nilailah kriteria dari apakah syarat selesai per jenis hasil ditulis sebelum penyelesaian diklaim.
+Nilailah kriteria dengan memeriksa apakah syarat selesai per jenis hasil serahan ditulis sebelum penyelesaian diklaim.
 
 ### Persetujuan pemangku kepentingan dicatat terhadap kriteria
 
-**Persetujuan pemangku kepentingan dicatat terhadap kriteria**: Memperoleh persetujuan pemangku kepentingan berarti peran pemegang hak penerimaan menandatangani bukti penyelesaian: sponsor untuk hasil bisnis, operasi untuk dapat didukung, dan pengguna atau wakilnya untuk kegunaan. Persetujuan fase satu mencatat penerimaan portal oleh layanan arsip, konfirmasi sponsor volume pemindaian terhadap kontrak, dan penerimaan operasi model dukungan sekali staf didanai. Perbedaan dicatat dengan syarat bukan memblokir tanpa batas: operasi menandatangani dengan perekrutan staf sebagai syarat terlacak dan tanggal. Persetujuan tercatat melindungi semua orang kemudian, karena sengketa tentang apa yang diterima delapan belas bulan kemudian terselesaikan terhadap kriteria dan bukti ditandatangani, bukan terhadap ingatan.
+**Persetujuan pemangku kepentingan dicatat terhadap kriteria**: Memperoleh persetujuan pemangku kepentingan berarti peran pemegang hak penerimaan menandatangani bukti penyelesaian: sponsor untuk hasil bisnis, operasi untuk keterdukungan, dan pengguna atau perwakilannya untuk kegunaan. Persetujuan fase satu mencatat penerimaan portal oleh layanan arsip, konfirmasi sponsor atas volume pemindaian terhadap kontrak, dan penerimaan operasi atas model dukungan setelah staf didanai. Perbedaan pendapat dicatat dengan syarat alih-alih memblokir tanpa batas: operasi menandatangani dengan perekrutan staf sebagai syarat terlacak beserta tanggalnya. Persetujuan tercatat melindungi semua pihak di kemudian hari, sebab sengketa tentang apa yang diterima delapan belas bulan sesudahnya diselesaikan terhadap kriteria dan bukti bertanda tangan, bukan terhadap ingatan.
 
-Nilailah persetujuan dari apakah tanda tangan bertanggal dari setiap pemegang hak penerimaan melekat pada bukti kriteria.
+Nilailah persetujuan dengan memeriksa apakah tanda tangan bertanggal dari tiap pemegang hak penerimaan melekat pada bukti kriteria.
 
 ### Kesiapan transisi divalidasi, bukan diasumsikan
 
-**Kesiapan transisi divalidasi, bukan diasumsikan**: Memvalidasi kesiapan transisi menguji apakah tim penerima atau fase berikutnya benar benar dapat mengambil alih. Transisi portal gagal kesiapan pada dua hitungan: jabatan operator tak terisi dan format metadata tak disepakati untuk pengayaan fase dua. Validasi kesiapan menggunakan checklist dan latihan: staf operasi menjalankan playbook dukungan portal, tim fase dua mengonsumsi sampel batch metadata dalam format disepakati. Celah yang ditemukan menjadi syarat penutupan dengan pemilik dan tanggal, dieskalasi ke sponsor ketika memblokir transisi. Menyatakan transisi siap hanya dari penyelesaian pemasok mentransfer risiko tak terlihat ke operasi, di mana ia muncul sebagai kegagalan layanan diatribusikan pada tim salah.
+**Kesiapan transisi divalidasi, bukan diasumsikan**: Memvalidasi kesiapan transisi menguji apakah tim penerima atau fase berikutnya benar-benar sanggup mengambil alih. Transisi portal gagal kesiapan pada dua hitungan: dua posisi operator belum terisi dan format metadata belum disepakati untuk pengayaan fase dua. Validasi kesiapan memakai daftar periksa dan gladi resik: staf operasi menjalankan buku panduan dukungan portal, sementara tim fase dua memproses satu kumpulan sampel metadata dalam format yang disepakati. Celah yang ditemukan menjadi syarat penutupan lengkap dengan pemilik dan tanggalnya, dieskalasi ke sponsor apabila memblokir transisi. Menyatakan transisi siap semata dari klaim penyelesaian pemasok memindahkan risiko secara tak terlihat ke operasi, tempat risiko itu muncul sebagai kegagalan layanan yang dituduhkan kepada tim yang keliru.
 
-Nilailah kesiapan dari apakah penerima melakukan pekerjaan dalam latihan, bukan dari apakah dokumen diserahkan.
+Nilailah kesiapan dengan memeriksa apakah penerima menjalankan pekerjaan dalam gladi resik, bukan sekadar apakah dokumen telah diserahkan.
 
-### Penutupan menyimpulkan pengadaan, keuangan, sumber daya, dan pembelajaran
+### Penutupan menuntaskan pengadaan, keuangan, sumber daya, dan pembelajaran
 
-**Penutupan menyimpulkan pengadaan, keuangan, sumber daya, dan pembelajaran**: Menyimpulkan aktivitas menutup setiap utas terbuka: kontrak pemasok selesai dengan penerimaan akhir dan pembayaran, akun keuangan direkonsiliasi dengan aktual terhadap baseline, sumber daya dilepas dengan terima kasih dan catatan lengkap, dan pelajaran terpetik ditangkap saat ingatan segar. Penutupan digitalisasi menyelesaikan faktur pemindaian terhadap batch diterima, melepas kontrak pemindai, mengarsipkan catatan proyek dapat diakses, dan menyelenggarakan retrospektif yang tindakannya memberi makan aset proses organisasional untuk fase dua. Utas terbuka yang ditinggalkan di penutupan menjadi arkeologi mahal kemudian. Checklist penutupan dimiliki manajer proyek, ditinjau di rapat persetujuan, memastikan proyek berakhir sebagai kesimpulan terkelola bukan tim bubar sementara ujung longgar menagih diri mereka bertahun tahun.
+**Penutupan menuntaskan pengadaan, keuangan, sumber daya, dan pembelajaran**: Menuntaskan aktivitas menutup setiap utas terbuka: kontrak pemasok diselesaikan dengan penerimaan akhir dan pelunasan, akun keuangan direkonsiliasi antara realisasi dan baseline, sumber daya dilepas disertai apresiasi serta catatan lengkap, dan lessons learned ditangkap selagi ingatan masih segar. Penutupan digitalisasi menuntaskan faktur pemindaian terhadap kumpulan yang diterima, menutup kontrak pemindai, mengarsipkan catatan proyek agar mudah diakses, dan menggelar retrospektif yang tindakannya memperbarui aset proses organisasi bagi fase dua. Utas terbuka yang ditinggalkan saat penutupan berubah menjadi penggalian arsip mahal di kemudian hari. Daftar periksa penutupan yang dipegang manajer proyek dan ditinjau pada rapat persetujuan memastikan proyek berakhir sebagai penutupan terkelola, bukan tim yang membubarkan diri sementara ujung longgar terus menagih selama bertahun-tahun.
 
-Nilailah penutupan dari apakah kontrak, akun, sumber daya, catatan, dan pelajaran semuanya menunjukkan status selesai dengan pemilik.
+Nilailah penutupan dengan memeriksa apakah kontrak, akun, sumber daya, catatan, dan pelajaran semuanya menunjukkan status tuntas berpemilik.
 
-Verifikasi membutuhkan observasi baru, bukan ingatan tentang tindakan yang baru saja diambil. Buka kembali catatan untuk checklist penutupan fase dan catatan persetujuan serta bandingkan nilai sebelum, keputusan yang dibuat, dan nilai sesudah dalam bidang yang sama. Periksa persistensi serta hasil langsungnya: kesepakatan yang disimpan di tempat yang salah, tanggal revisi yang tidak pernah mencapai jadwal bersama, atau catatan pemangku kepentingan yang diajukan di bawah kelompok yang salah akan lolos sekilas dan gagal pada peninjauan berikutnya. Lihat juga ke samping pada tetangga. Jika sebuah rencana berubah, pastikan register, backlog, atau daftar komunikasi terkait masih menunjuk ke versi terkini. Catat sumber tepat yang dikonsultasikan, tanggalnya, dan bidang yang membuktikan keberhasilan, agar peninjau dapat mengulang pemeriksaan tanpa meminta Anda merekonstruksi penalaran. Kebiasaan itu mengubah jawaban yang masuk akal menjadi bukti, dan bukti adalah apa yang dihargai opsi skenario ketika dua pilihan terdengar membantu tetapi hanya satu yang cocok dengan tujuan, kendala, dan momen yang dinyatakan dalam siklus hidup proyek.
 
-## Cara kerja dalam praktik
+## Menuntaskan kontrak, arsip, dan lessons learned
 
-Tutup fase satu digitalisasi terhadap kriteria tertulis, dengan validasi transisi untuk operasi dan fase dua.
+Tutup digitalisasi fase satu terhadap kriteria tertulis, lengkap dengan validasi transisi bagi operasi dan fase dua.
 
-1. Tulis kriteria penutupan fase per jenis hasil, bedakan penyelesaian fase dari penyelesaian program.
-2. Verifikasi setiap kriteria terhadap bukti dan daftar celah dengan pemilik sebelum rapat persetujuan.
-3. Latihkan operasi portal dengan tim penerima dan uji sampel metadata dengan tim fase dua.
-4. Peroleh persetujuan bertanggal dari sponsor, operasi, dan wakil pengguna terhadap bukti kriteria.
-5. Selesaikan kontrak pemasok dan pembayaran terhadap batch diterima, rekonsiliasi akun akhir, lepas sumber daya.
-6. Arsipkan catatan, selenggarakan retrospektif, dan transfer pelajaran ke aset proses organisasional.
+1. Tulis kriteria penutupan fase per jenis hasil serahan, membedakan penyelesaian fase dari penyelesaian program.
+2. Verifikasi setiap kriteria terhadap bukti dan daftarkan celah beserta pemiliknya sebelum rapat persetujuan.
+3. Latihkan operasi portal bersama tim penerima dan uji satu sampel metadata bersama tim fase dua.
+4. Peroleh persetujuan bertanggal dari sponsor, operasi, dan perwakilan pengguna terhadap bukti kriteria.
+5. Selesaikan kontrak pemasok dan pembayaran terhadap kumpulan diterima, rekonsiliasi akun akhir, lalu lepas sumber daya.
+6. Arsipkan catatan, selenggarakan retrospektif, dan salurkan pelajaran ke dalam aset proses organisasi.
 
 ```text
 closure checklist (extract, phase 1)
@@ -58,34 +73,106 @@ transition rehearsal: support playbook run, metadata sample consumed by phase 2 
 concluded: supplier settled, accounts reconciled, records archived, retrospective held
 ```
 
-Checklist menunjukkan penutupan sebagai verifikasi bukan seremoni. Syarat eksplisit dan bertanggal, agar risiko staf operasi dimiliki sebelum tekanan go live memuncak. Latihan transisi membuktikan penerima dapat beroperasi dan mengonsumsi, yang tidak pernah dibuktikan dokumen sendiri. Kesimpulan keuangan dan pengadaan berada di samping persetujuan, mencegah ekor umum di mana proyek tertutup terus menghasilkan faktur dan permintaan catatan bertahun tahun.
+Daftar periksa tersebut menunjukkan penutupan sebagai verifikasi alih-alih seremoni. Syarat-syarat dinyatakan eksplisit dan bertanggal, sehingga risiko penempatan staf operasi dimiliki sebelum tekanan operasional memuncak. Gladi resik transisi membuktikan penerima mampu mengoperasikan dan mengonsumsi keluaran, hal yang tidak pernah dibuktikan dokumen semata. Penutupan keuangan dan pengadaan duduk berdampingan dengan persetujuan, mencegah ekor panjang saat proyek yang dinyatakan tutup tetap melahirkan faktur dan permintaan catatan bertahun-tahun kemudian.
 
 | Elemen penutupan | Bukti | Status |
 |---|---|---|
-| Hasil | Volume diterima, portal live | Kriteria terpenuhi |
-| Transisi | Latihan dengan penerima | 2 syarat bertanggal |
-| Penutup | Pemasok dan akun selesai | Selesai, pelajaran diajukan |
+| Hasil serahan | Volume diterima, portal aktif | Kriteria terpenuhi |
+| Transisi | Gladi resik bersama penerima | 2 syarat bertanggal |
+| Penutupan | Pemasok dan akun dituntaskan | Selesai, pelajaran diarsipkan |
 
-## Kesalahan umum
+## Kesalahan umum yang perlu dihindari
 
-- **Penyelesaian melalui pengumuman.** Klaim pemasok dan optimisme sponsor mengganti verifikasi kriteria.
-- **Persetujuan tanpa bukti.** Tanda tangan lepas dari kriteria tidak melindungi siapa pun dalam sengketa kemudian.
-- **Transisi diasumsikan siap.** Penerima menemukan celah di serah terima mengubah penutupan menjadi kegagalan layanan.
-- **Ujung longgar saat bubar.** Kontrak dan akun terbuka menagih diri lama setelah tim pergi.
-- **Pelajaran dilewatkan.** Nilai retrospektif meluruh dalam beberapa minggu sementara fase berikutnya mengulang kesalahan.
+- **Penyelesaian lewat pengumuman.** Klaim pemasok dan optimisme sponsor menggantikan verifikasi kriteria.
+- **Persetujuan tanpa bukti.** Tanda tangan yang lepas dari kriteria tidak melindungi siapa pun dalam sengketa kelak.
+- **Transisi diasumsikan siap.** Penerima yang baru menemukan celah saat serah terima mengubah penutupan menjadi kegagalan layanan.
+- **Ujung longgar saat bubar.** Kontrak dan akun terbuka terus menagih lama setelah tim meninggalkan proyek.
+- **Pelajaran dilewatkan.** Nilai retrospektif memudar dalam hitungan minggu sementara fase berikutnya mengulang kesalahan yang sama.
 
-## Fokus ujian
+```oca-walkthrough
+{
+  "id": "pmp-l-prc-10-closure-flow",
+  "mode": "flow",
+  "platform": "PMI Project Closure",
+  "title": "Urutan penutupan proyek dan transisi terstruktur",
+  "caption": "Memastikan penerimaan formal, penutupan kontrak yang bersih, serah terima operasi, dan pengarsipan pelajaran.",
+  "trademark": "Illustrative scenario simulation based on the PMP Examination Content Outline (July 2026 update). PMP and PMI are registered trademarks of Project Management Institute, Inc. OpenCert Academy is not affiliated with or endorsed by PMI.",
+  "nodes": [
+    {
+      "id": "acc",
+      "label": "Penerimaan Formal",
+      "sub": "Verifikasi kriteria terpenuhi"
+    },
+    {
+      "id": "ops",
+      "label": "Serah Terima",
+      "sub": "Transisi ke operasi"
+    },
+    {
+      "id": "proc",
+      "label": "Tutup Kontrak",
+      "sub": "Pembayaran akhir & pelepasan"
+    },
+    {
+      "id": "ll",
+      "label": "Arsip & Pelajaran",
+      "sub": "Perbarui aset organisasi"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Pastikan Penerimaan",
+      "note": "Peroleh penerimaan hasil serahan bertanda tangan dari sponsor atau pelanggan terhadap kriteria yang disepakati.",
+      "activeNodes": [
+        "acc"
+      ]
+    },
+    {
+      "label": "2. Alihkan Kepemilikan",
+      "note": "Serahkan dokumentasi, buku panduan operasi, dan tanggung jawab dukungan secara bersih ke tim operasi.",
+      "activeNodes": [
+        "ops"
+      ]
+    },
+    {
+      "label": "3. Tutup Pengadaan & Tim",
+      "note": "Lunasi faktur vendor, arsipkan catatan, dan lepas anggota tim secara resmi.",
+      "activeNodes": [
+        "proc"
+      ]
+    },
+    {
+      "label": "4. Tangkap Pelajaran",
+      "note": "Catat keberhasilan, jebakan, dan metrik AI/proses ke dalam repositori lessons learned.",
+      "activeNodes": [
+        "ll"
+      ]
+    }
+  ]
+}
+```
 
-- Definisikan kriteria penutupan per hasil sebelum penyelesaian diklaim.
-- Catat persetujuan penerimaan dari setiap pemegang hak terhadap bukti kriteria.
-- Validasi transisi melalui latihan dengan penerima, dengan celah sebagai syarat bertanggal.
-- Simpulkan pengadaan, keuangan, sumber daya, catatan, dan pelajaran pada satu checklist.
+:::predict Sebuah proyek menyelesaikan milestone teknis terakhirnya dan tim merayakan, namun dua kontrak vendor masih terbuka dan tim operasi belum pernah menerima buku panduan operasi. Apakah proyek sudah ditutup?
+Belum. Penutupan formal menuntut **penerimaan pelanggan bertanda tangan**, **serah terima operasi** yang tuntas, **pengadaan tertutup** beserta pelunasan akhir, **sumber daya tim dilepas**, catatan proyek terarsip, serta **lessons learned** terdokumentasi.
+:::
 
-## Ringkasan
+:::warning Jalankan penutupan bahkan pada proyek yang dibatalkan
+Apabila sponsor menghentikan proyek lebih awal karena kondisi pasar eksternal bergeser, tetap jalankan penutupan formal untuk mengarsipkan produk kerja, menuntaskan kewajiban pemasok secara bersih, merekam alasan keputusan penghentian, dan melepas staf secara layak.
+:::
 
-- Kriteria penutupan disepakati sebelum penyelesaian diklaim: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Persetujuan pemangku kepentingan dicatat terhadap kriteria: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kesiapan transisi divalidasi, bukan diasumsikan: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Penutupan menyimpulkan pengadaan, keuangan, sumber daya, dan pembelajaran: pertahankan pemilik yang dinamai, bukti terkini, dan titik peninjauan berikutnya bersama dalam satu catatan.
-- Kerjakan checklist penutupan fase dan catatan persetujuan dalam urutan tetap: amati, putuskan bersama orang yang tepat, catat, lalu verifikasi dengan pembacaan baru.
-- Pilih opsi yang melindungi tujuan proyek dan orang yang harus menggunakan hasilnya, bukan opsi yang hanya tampak aktif.
+### Mengaudit kesiapan penutupan secara sistematis
+
+Gunakan daftar periksa penutupan singkat yang mencakup penerimaan hasil serahan, disposisi cacat terbuka, pelatihan operasi, penyelesaian faktur vendor, penutupan kontrak, pengindeksan arsip, pencabutan akses, pengakuan tim, dan pencatatan lessons learned. Menelusuri tiap butir secara eksplisit mencegah tagihan terbuka berkepanjangan atau kerja dukungan tak berpemilik muncul kembali berbulan-bulan setelah peluncuran.
+
+### Tutup fase satu dengan syarat transisi bertanggal
+
+Manajer proyek memegang daftar periksa penutupan fase dan paket buktinya. Sponsor memegang keputusan penerimaan bisnis, operasi arsip memegang kesiapan operasional, dan pimpinan fase dua memegang penerimaan serah terima metadata. Klaim pemasok bahwa pemindaian selesai saja tidak cukup: sponsor memverifikasi volume pemindaian yang diterima terhadap bukti kontrak, pengguna mengonfirmasi hasil portal, dan operasi melatihkan buku panduan dukungan. Format metadata wajib disepakati dan satu kumpulan sampel diproses oleh fase dua sebelum serah terima dinyatakan siap. Pengecualian apa pun ditulis sebagai syarat lengkap dengan pemilik dan tanggal, tidak disembunyikan di dalam persetujuan umum.
+
+Paket persetujuan mencatat bahwa sponsor menandatangani, pengguna menerima, dan operasi menandatangani dengan syarat pengisian staf. Dua posisi operator tetap jatuh tempo pada bulan kedua, dan format metadata tetap jatuh tempo pada hari ke-30. Operasi melaporkan bukti kepegawaian dan gladi resik; pimpinan fase dua mencatat apakah sampel terimpor dalam format yang disepakati; pengadaan dan keuangan mencatat kumpulan diterima, rekonsiliasi faktur akhir, dan penyelesaian pemasok. Manajer proyek baru menutup fase satu apabila kriteria tertulis terpenuhi atau pemberi persetujuan berwenang telah menerima tiap syarat bertanggal. Pemilik transisi mengonfirmasi jalur dukungan, akses, lokasi catatan, dan kontak eskalasi. Audit akhir memeriksa bahwa catatan proyek terindeks, akun terekonsiliasi, sumber daya dilepas, dan tindakan retrospektif ditugaskan sebelum tim bubar. Jika suatu syarat melewati tanggalnya, sponsor meninjau dampak serta kepemilikannya alih-alih membiarkan transisi tak lengkap diam-diam menjadi kebiasaan operasional.
+
+:::exam-lens Apa yang diuji ECO Juli 2026
+- Mendefinisikan kriteria penutupan per hasil serahan sebelum penyelesaian diklaim.
+- Mencatat persetujuan penerimaan dari tiap pemegang hak terhadap bukti kriteria.
+- Memvalidasi transisi lewat gladi resik bersama penerima, dengan celah dicatat sebagai syarat bertanggal.
+- Menuntaskan pengadaan, keuangan, sumber daya, catatan, dan pelajaran dalam satu daftar periksa.
+:::
